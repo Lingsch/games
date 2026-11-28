@@ -32,6 +32,13 @@ const LANDS = {
   mr15: { tint: '#e4e6ff', lift: '#080a20', sat: 1, con: 1.16, cloud: .15, bloom: 1 },
   sh15: { tint: '#f0ecff', lift: '#14082a', sat: 1.1, con: 1.16, cloud: 0, bloom: 1.05 },
   wh15: { exp: .78, tint: '#e8ecff', lift: '#000008', sat: .9, con: 1.2, cloud: 0, bloom: 1.1 },
+  // Build 16: the wider world. Two night lands (the capital and the Market) kept dark and lamplit; the Isles hot and
+  // smoky; the Steppe wide and pale; the Observatory cold and clear, with the moon getting bigger over all of them.
+  co16: { exp: .86, fill: .9, char: .2, tint: '#ffe6c8', lift: '#02030a', sat: .92, con: 1.18, cloud: .1, bloom: 1.05 },
+  ei16: { tint: '#ffe4d0', lift: '#100604', sat: .98, con: 1.12, cloud: .5, bloom: .95 },
+  nm16: { exp: .86, fill: .9, char: .2, tint: '#f0dcff', lift: '#06020e', sat: 1.04, con: 1.16, cloud: .1, bloom: 1.1 },
+  gs16: { tint: '#fff4dc', lift: '#0a0804', sat: 1.04, con: 1.08, cloud: .7, bloom: .7 },
+  os16: { tint: '#e8ecff', lift: '#04060e', sat: .98, con: 1.14, cloud: .3, bloom: .9 },
 };
 let INST = null;
 function landOf(zone) {
@@ -67,6 +74,11 @@ const AIR = {
   mr15: { col: [.9, .88, 1], rate: 8, size: .12, vel: [0, .9, 0], life: 4, glow: 1, low: 6 },
   sh15: { col: [.7, .45, 1], rate: 9, size: .16, vel: [0, .2, 0], life: 6, glow: 1, low: 5 },
   wh15: { col: [.9, .9, 1], rate: 6, size: .1, vel: [0, .15, 0], life: 7, glow: 1, low: 2 },                // moon dust, slow to fall
+  co16: { col: [1, .8, .5], rate: 3, size: .09, vel: [0, .1, 0], life: 5, glow: 1, low: 3 },                // lamp-motes in the dark streets
+  ei16: { col: [1, .5, .2], rate: 10, size: .14, vel: [.1, .9, 0], life: 4, glow: 1, low: 5 },              // embers off the Caldera
+  nm16: { col: [.7, .6, 1], rate: 6, size: .12, vel: [.1, .2, 0], life: 6, glow: 1, low: 4 },               // moth-dust and kept light
+  gs16: { col: [1, 1, .85], rate: 5, size: .1, vel: [1.2, .2, .3], life: 6 },                              // seed-fluff on the wind
+  os16: { col: [.85, .9, 1], rate: 7, size: .1, vel: [0, .3, 0], life: 6, glow: 1, low: 4 },                // starglass glints
 };
 const FIREFLY = { col: [.75, 1, .35], rate: 7, size: .2, vel: [0, .05, 0], life: 4, glow: 1, low: 2.5 };
 const CAVE = { col: [.8, .75, .6], rate: 4, size: .1, vel: [0, .05, 0], life: 6, glow: 1, low: 4 };
