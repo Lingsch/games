@@ -278,7 +278,7 @@ export const NEW14 = NEW;
 // Every level from 17 to 40 that doesn't bring a new ability brings a version: the class's core spells take turns.
 const NEW_LVLS = new Set([18, 21, 24, 27, 30, 33, 36, 39]);
 const VER_LVLS = []; for (let L = 17; L <= 40; L++) if (!NEW_LVLS.has(L)) VER_LVLS.push(L);
-const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI'];
+const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
 export const VERS = {};
 const fxSrc = a => { try { return a.fx ? a.fx.toString() : ''; } catch (e) { return ''; } };
 for (const [cls, C] of Object.entries(CLASSES)) {

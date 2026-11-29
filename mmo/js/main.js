@@ -84,6 +84,7 @@ import './script13.js';
 import './spells14.js';
 import './spells15.js';
 import './spells16.js';
+import './ladder16.js';
 import './ally13.js';
 import './perf13.js';
 import * as P8 from './party8.js';
