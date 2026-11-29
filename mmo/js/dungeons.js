@@ -3,7 +3,7 @@
 // the Blighted Grove (open-world, 4-6) deep in the wood, and two instanced dungeons in the far Waste:
 // the Choir Catacombs and the Mines under the Waste (8-10). Each has its own quest chain and 4-5 bosses.
 import * as THREE from './three.js';
-import { WH, TAU } from './core.js';
+import { WH, TAU, X, S } from './core.js';
 import { world, H, HN, hgt, addWall, valeHooks, mat4, meshWithOutline, mergeBuilt, campVisual, registerZone, zoneMarker, linkDoors, ruinWallGeo, pillarGeo } from './world.js';
 import { groundMesh } from './zones.js';
 import * as M from './models.js';
@@ -365,3 +365,5 @@ QUESTS.push(
     say: ["Whatever is giving the orders down there lives in the deep vault. The old miners called it the Deepwarden. I called it a story. I was wrong.", "End it. Then bring whatever you find to the hermit. He'll know what it means."],
     done: [['corwin', "Thirty-two bodies shipped east, to the coast, for the master's fleet. He is building a navy out of the dead, {hero}."], ['corwin', "That's where he's going. The sea. Well. At least now we know which way to look."]] },
 );
+// Build 16c: is this a 5-person dungeon instance (for the dungeon toughness in combat.js)? Raids are not.
+X.isDungeon5 = z => !!INSTANCES[z] && !X.RAIDS?.has(z) && !INSTANCES[z].raid && z !== 'between';

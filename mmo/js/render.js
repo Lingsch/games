@@ -319,9 +319,21 @@ export function chunkGround(mesh, N = 8) {
   const mat0 = mesh.material; delete mesh.material; mesh._mat = mat0;
   Object.defineProperty(mesh, 'material', { configurable: true, get() { return this._mat; }, set(v) { this._mat = v; for (const c of this.children) if (c.userData.groundTile) c.material = v; } });
 }
+let sizedW = 0, sizedH = 0;
 export function resize() {
+  sizedW = innerWidth; sizedH = innerHeight;
   renderer.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix();
   const sc = renderer.domElement.height / (2 * Math.tan(cam.fov * Math.PI / 360));
   magic.mat.uniforms.uScale.value = dust.mat.uniforms.uScale.value = sc;
 }
 addEventListener('resize', resize); resize();
+// Build 16c: on iPhone, coming back from the app switcher (or turning the phone) can leave the game sized for the wrong shape:
+// half the screen black and the bar laid out for portrait. iOS does not always send a resize when it finishes, so check
+// again a few times after any such moment, and once a second anyway. A size change is passed on as a normal resize event,
+// so the interface lays itself out again too.
+function recheck() { if (innerWidth !== sizedW || innerHeight !== sizedH) dispatchEvent(new Event('resize')); }
+function soon() { for (const t of [0, 150, 400, 900, 2000]) setTimeout(recheck, t); }
+for (const ev of ['orientationchange', 'pageshow', 'focus']) addEventListener(ev, soon);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) soon(); });
+if (window.visualViewport) visualViewport.addEventListener('resize', soon);
+setInterval(recheck, 1000);

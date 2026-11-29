@@ -646,7 +646,7 @@ export function summonArmory() {
   const k = S.heroCls, q = QUESTS.find(x => x.id === 'sum_' + k);
   if (!q || S.hero.lvl < 10 || S.quests[q.id] || ['active', 'done', 'turned'].includes(S.quests['w_' + k]?.state) || !weaponChoices().length) return;
   S.quests[q.id] = { state: 'done', n: 0 };
-  chat('sys', null, `A runner in armory colours catches up with you, out of breath. "Master Corvin's compliments, and would you come and see him at the armory in ${world.names?.town || 'town'}? He says you're ready for another weapon."`);
+  chat('sys', null, `A runner in armory colours catches up with you, out of breath. "The armory master's compliments, and would you come to the armory in ${world.names?.town || 'town'}? You're ready for another weapon, they say."`);
   X.ui?.toast?.('New quest: A Summons from the Armory'); save();
 }
 // ---------- quests ----------

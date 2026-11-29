@@ -63,6 +63,7 @@ export function recalc(e) {
     let hpM = M.hpM * (e.elite ? 3.5 : 1) * (e.named && !e.boss ? (e.boss2 ? 14 : BAL.namedHp) : 1) * (e.boss ? (M.raidBoss || e.worldBoss ? BAL.raidBossHp : BAL.bossHp) : 1);
     e.maxHp = Math.round(mobHp(L) * hpM * (e.hpMul || 1));
     e.power = mobDmg(L) * BAL.mobDmg * (wild(e) ? BAL.wildDmg : 1) * M.dmgM * (e.elite ? 1.35 : 1) * (e.named ? 1.5 : 1) * (e.boss ? (M.raidBoss || e.worldBoss ? 1.6 : BAL.bossDmg) : 1) * (1 + buffSum(e, 'pow')) * (e.dmgMul || 1);
+    const gk = groupK(e); if (gk) { e.maxHp = Math.round(e.maxHp * gk[0]); e.power *= gk[1]; }
     e.armor = L * 5; e.crit = .05; e.dodge = .03; e.parry = 0;
     if (e.pet && e.charmed) e.power *= 1.1;
   } else if (e.pet) recalcPet(e);
@@ -79,6 +80,14 @@ export function recalcPet(e) {
   e.power = (8 + 3.6 * L + (o.gearPow || 0) * .5) * D.powM * (1 + buffSum(e, 'pow')) * up;
   e.armor = L * (D.role === 'tank' ? 12 : 4); e.crit = .05; e.dodge = .03; e.parry = 0;
 }
+// Build 16c: dungeon instances (not raids, not the open world) get their own toughness
+function groupK(e) {
+  if (e.pet || e.charmed || e.team !== 'enemy') return null;
+  const z = (e.zone || S.zone || '').replace(/^x_/, '');
+  if (!X.isDungeon5?.(z)) return null;
+  const M = MOBS[e.mob], big = e.boss || e.named || e.boss2 || M?.raidBoss;
+  return big ? [BAL.dBossHp, BAL.dBossDmg] : [BAL.dHp, BAL.dDmg];
+}
 export const isEnemy = (a, b) => a && b && a.team !== 'npc' && b.team !== 'npc' && ((a.team === 'enemy') !== (b.team === 'enemy'));
 export const alive = e => e && !e.dead;
 export const inCombat = e => S.time - e.combatT < 6;
@@ -87,7 +96,11 @@ export const d = (a, b) => dist(a, b);
 let curRank = 1;
 // Build 13.3: WoW's AoE soft cap. An area spell hits everything, but past 5 targets each one takes sqrt(5 / n) of the damage,
 // so 20 enemies take about half each. Only the hero's side is capped; enemy AoE on you is not.
-const AOE_CAP = 5; let aoeN = 0, fxSrc = null;
+const AOE_CAP = 5; let aoeN = 0, fxSrc = null, ccN = 0;
+// Build 16c: area crowd control (sleep, stun, root) takes at most 4 enemies per cast and lasts at most 8 seconds on each, as
+// in EQ2, so it saves a bad pull for a while but cannot switch off a whole room. Rod's group mesmerized a room of 12.
+const CC_CAP = 4, CC_MAX = 8;
+const massCC = u => u === fxSrc && aoeN > 1 && u.team !== 'enemy';
 const aoeMul = src => src === fxSrc && aoeN > AOE_CAP ? Math.sqrt(AOE_CAP / aoeN) : 1;
 const aoeNear = (u, c, r) => { const L = enemiesNear(u, c, r); if (u === fxSrc && u.team !== 'enemy') aoeN = Math.max(aoeN, L.length); return L; };
 export const pw = e => e.power * curRank;
@@ -338,9 +351,10 @@ export function ward(u, t, amt, dur, ignoreLock) {
   R.burst(t.x, t.y + 1.2, t.z, 14, [.6, .85, 1], 1.5, .6, .5);
 }
 export function interrupt(t) { if (t.mcast) { t.mcast = null; floatText(t, 'Interrupted', '#ffd34d'); } if (t.casting) t.casting = null; }
-export function stun(u, t, dur) { if (IMMUNE(t)) { floatText(t, 'Immune', '#cfcfcf'); return; } buff(t, 'stun', dur, { stun: 1 }, u); t.mcast = null; addThreat(t, u, 5); }
+export function stun(u, t, dur) { if (IMMUNE(t)) { floatText(t, 'Immune', '#cfcfcf'); return; } if (massCC(u)) { if (++ccN > CC_CAP) return; dur = Math.min(dur, CC_MAX); } buff(t, 'stun', dur, { stun: 1 }, u); t.mcast = null; addThreat(t, u, 5); }
 export function mez(u, t, dur) {
   if (IMMUNE(t)) { floatText(t, 'Immune', '#cfcfcf'); return; }
+  if (massCC(u)) { if (++ccN > CC_CAP) return; dur = Math.min(dur, CC_MAX); }
   // Build 13.3: one caster can keep at most 2 enemies asleep with single-target spells (like FFXI and EQ2 crowd control, it buys
   // time on a big pull rather than switching it off); a third sleep wakes the oldest. Mass sleep is the cooldown for a bad pull.
   if (!(u === fxSrc && aoeN > 1)) {
@@ -479,8 +493,8 @@ function finish(e, key, tt) {
   if (ab.kind === 'ult') e.ult = 0;
   e.lastCast = S.time; e.anim.atk = 1; e.sit = false;
   if (ab.tgt === 'enemy' && tt && !e.autoOn && (CLASSES[e.cls].res !== 'mana' || e.cls === 'bard' || hasBuff(e, 'cat') || hasBuff(e, 'bear'))) { e.target = tt; e.autoOn = true; }
-  if (key === 'aimed' && hasBuff(e, 'deadeye')) { e.buffs = e.buffs.filter(b => b.id !== 'deadeye'); curRank = rankMul(e, ab); fxSrc = e; aoeN = 0; try { CLASSES.longwatch.abilities.aimed.fx(C, e, tt); } finally { curRank = 1; fxSrc = null; aoeN = 0; } const p = projectiles[projectiles.length - 1]; if (p) p.opts = { ...p.opts, sureCrit: true }; }
-  else { curRank = rankMul(e, ab); fxSrc = e; aoeN = 0; try { ab.fx(C, e, tt, ab); } finally { curRank = 1; fxSrc = null; aoeN = 0; } }
+  if (key === 'aimed' && hasBuff(e, 'deadeye')) { e.buffs = e.buffs.filter(b => b.id !== 'deadeye'); curRank = rankMul(e, ab); fxSrc = e; aoeN = 0; ccN = 0; try { CLASSES.longwatch.abilities.aimed.fx(C, e, tt); } finally { curRank = 1; fxSrc = null; aoeN = 0; } const p = projectiles[projectiles.length - 1]; if (p) p.opts = { ...p.opts, sureCrit: true }; }
+  else { curRank = rankMul(e, ab); fxSrc = e; aoeN = 0; ccN = 0; try { ab.fx(C, e, tt, ab); } finally { curRank = 1; fxSrc = null; aoeN = 0; } }
   if (ab.kind === 'attack' || ab.kind === 'util') { if (tt && tt !== e && tt.mob && !tt.engaged) addThreat(tt, e, 1); }
   const col = SC[ab.school || (ab.kind === 'heal' ? 'holy' : 'phys')] || SC.phys;
   R.burst(e.x, e.y + 1.6, e.z, 8, col, 1.5, .5, .4);
@@ -532,7 +546,7 @@ export function regen(e, dt) {
   if (hpR && e.hp < e.maxHp) e.hp = Math.min(e.maxHp, e.hp + e.maxHp * hpR * dt);
   if (e.resType === 'mana') {
     const five = S.time - e.lastCast > 5;
-    const r = (sit ? .06 : five ? (ooc ? .015 : .01) : BAL.castRegen) * inner;
+    const r = (sit ? .06 : five ? (ooc ? .015 : BAL.fiveRegen) : BAL.castRegen) * inner;
     e.res = Math.min(e.resMax, e.res + e.resMax * r * dt + (e.mreg || 0) / 5 * dt);
   } else if (RES[e.resType]?.kind === 'regen') e.res = Math.min(100, e.res + RES[e.resType].rate * (hasBuff(e, 'moon') ? 2 : 1) * (1 + (e.acct?.resP || 0)) * dt);
   else if (RES[e.resType]?.kind === 'build' && ooc) e.res = Math.max(0, e.res - RES[e.resType].decay * dt);

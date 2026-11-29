@@ -54,7 +54,7 @@ const NEW = {
     fortbrew: { name: 'Fortifying Brew', icon: '🍵', lvl: 12, kind: 'util', cd: 60, gcd: false, tgt: 'self', ai: 'def', desc: 'For 12 seconds you take 25% less damage and heal a little every second.',
       fx: (C, u) => { C.buff(u, 'fortbrew', 12, { dr: .25 }, u); C.hot(u, u, 'fortbrewh', u.maxHp * .15, 12); } },
     touchofdeath: { name: 'Touch of Death', icon: '☯️', lvl: 50, kind: 'attack', cost: 0, cd: 600, gcd: false, range: 3.2, tgt: 'enemy', ai: 'uBurst', uber: true, desc: 'Uber power. Damage equal to your maximum health, three times over (half against bosses), and everything else near it is stunned. Ten-minute cooldown.',
-      fx: (C, u, t) => { C.damage(u, t, u.maxHp * (noBoss(t) ? 3 : 1.5), 'phys'); for (const e of near(C, u, t, 8)) if (e !== t && noBoss(e)) C.stun(u, e, 3); C.fxRing(t, 8, WHITE); } },
+      fx: (C, u, t) => { C.damage(u, t, u.maxHp * (noBoss(t) ? 3 : 1.5), 'phys'); for (const e of near(C, u, t, 8)) if (e !== t && noBoss(e)) { C.buff(e, 'stun', 3, { stun: 1 }, u); e.mcast = null; } C.fxRing(t, 8, WHITE); } },
   },
   cleric: {
     renewprayer: { name: 'Renewing Prayer', icon: '🙏', lvl: 2, kind: 'heal', cost: 10, cd: 6, range: 30, tgt: 'ally', ai: 'hot', desc: 'A small heal over 12 seconds.',
@@ -168,7 +168,7 @@ const NEW = {
     breeze: { name: 'Breeze', icon: '🌬️', lvl: 14, kind: 'util', cost: 0, cd: 60, gcd: false, tgt: 'self', ai: 'mana', desc: 'A cool breeze through everyone\'s thoughts: every member of your group gets back 15% of their power.',
       fx: (C, u) => { for (const p of party(C, u, 30)) C.gain(p, p.resMax * .15); } },
     timestop: { name: 'Time Stop', icon: '⏳', lvl: 50, kind: 'util', cost: 0, cd: 600, gcd: false, range: 0, tgt: 'self', ai: 'uSave', uber: true, desc: 'Uber power. Every enemy within 30 m that is not a boss is frozen for 10 seconds, bosses are slowed by half, and every member of your raid gets back half their power. Ten-minute cooldown.',
-      fx: (C, u) => { for (const e of near(C, u, u, 30)) { if (noBoss(e)) C.mez(u, e, 10); else C.buff(e, 'timestop', 10, { slow: .5 }, u); } for (const p of raid(C, u)) C.gain(p, p.resMax * .5); C.fxRing(u, 30, [.8, .7, 1]); } },
+      fx: (C, u) => { for (const e of near(C, u, u, 30)) { if (noBoss(e)) { C.buff(e, 'mez', 10, { mez: 1 }, u); e.mcast = null; } else C.buff(e, 'timestop', 10, { slow: .5 }, u); } for (const p of raid(C, u)) C.gain(p, p.resMax * .5); C.fxRing(u, 30, [.8, .7, 1]); } },
   },
 };
 for (const [cls, list] of Object.entries(NEW)) for (const [k, a] of Object.entries(list)) { a.key = k; a.b14 = true; a.b15 = true; a.b16 = true; CLASSES[cls].abilities[k] = a; }

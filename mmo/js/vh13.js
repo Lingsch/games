@@ -37,7 +37,7 @@ export function addDungeon35(key, name, lvl) { X.VH_INST.add(key); LFG_D[key] = 
 export function finish35(list) { for (const q of list) { if (q.xp == null) q.xp = qx35(q.lvl, q.daily ? .3 : q.story ? (q.obj.named ? .75 : .5) : q.obj.named ? .65 : .42); if (q.gold == null) q.gold = qg35(q.lvl); if (!('text' in q)) Object.defineProperty(q, 'text', { get() { const s = q.say[0]; return typeof s === 'string' ? s : s[1]; }, enumerable: true, configurable: true }); } return list; }
 // everything in a 24-person raid is built for 24: more health, and the trash hits like raid bosses used to
 X.spawned = X.spawned || [];
-X.spawned.push(e => { if (!e.mob || !X.RAID24.has(S.zone.replace(/^x_/, ''))) return; e.hpMul = (e.hpMul || 1) * (e.boss || MOBS[e.mob]?.raidBoss ? 2.1 : 1.6); e.dmgMul = (e.dmgMul || 1) * 1.15; Cb.recalc(e); e.hp = e.maxHp; });
+X.spawned.push(e => { if (!e.mob || !X.RAID24.has((S.zone || '').replace(/^x_/, ''))) return; e.hpMul = (e.hpMul || 1) * (e.boss || MOBS[e.mob]?.raidBoss ? 2.1 : 1.6); e.dmgMul = (e.dmgMul || 1) * 1.15; Cb.recalc(e); e.hp = e.maxHp; });
 // the scenery of the new lands: blasted, lightless and frozen
 export const PAL_WOUND = { a: '#4a4038', b: '#3a322c', hi: '#6a4a3a', road: '#5a4a3a', cob: '#6a5a4a', low: '#2a2420' };
 export const PAL_DARK = { a: '#3a3a46', b: '#2e2e3a', hi: '#4a4a5a', road: '#4a4650', cob: '#5a5664', low: '#22222c' };

@@ -81,7 +81,12 @@ export function chat(ch, from, text) {
 }
 // floating combat text, drawn by the UI
 export const fct = [];
-export function floatText(e, text, col, big = false) { fct.push({ e, text, col, big, t: 0, ox: (Math.random() - .5) * 30 }); if (fct.length > 40) fct.shift(); }
+// Build 16c: two lines on the same person in the same moment (two quests ticking up from one kill) used to print on top of
+// each other; now each new one starts a line higher than any that is still fresh
+export function floatText(e, text, col, big = false) {
+  let oy = 0; for (const f of fct) if (f.e === e && f.t < .45) oy = Math.min(oy, (f.oy || 0) - 26);
+  fct.push({ e, text, col, big, t: 0, ox: oy ? 0 : (Math.random() - .5) * 30, oy }); if (fct.length > 40) fct.shift();
+}
 
 // Build 6: hooks so new systems plug in without touching the core loop
 // tick(dt) · zone(zone) after a zone is built · kill(mob) on a party kill · turnin(q) · accept(q)

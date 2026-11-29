@@ -78,7 +78,7 @@ const NEW = {
   bard: {
     marketsong: { name: 'Song of the Market', icon: '🎻', lvl: 42, kind: 'util', cost: 20, cd: 40, range: 0, tgt: 'self', ai: 'big', desc: 'Everybody haggles better to music: your group gets 10% more power and 10% faster attacks for 12 seconds.',
       fx: (C, u) => { for (const p of party(C, u, 40)) C.buff(p, 'marketsong', 12, { pow: .1, haste: .1 }, u); C.fxRing(u, 30, NIGHT); } },
-    eggsong: { name: 'The Egg-Song', icon: '🥚', lvl: 45, kind: 'util', cost: 30, cd: 60, range: 30, tgt: 'enemy', ai: 'cc', desc: 'Sing the giants\' oldest song: everything (not bosses) within 8 m of the target stops to listen for 6 seconds, and your group heals a little.',
+    eggsong: { name: 'The Egg-Song', icon: '🥚', lvl: 45, kind: 'util', cost: 30, cd: 60, range: 30, tgt: 'enemy', ai: 'cc', desc: 'Sing the giants\' oldest song: up to 4 enemies (not bosses) within 8 m of the target stops to listen for 6 seconds, and your group heals a little.',
       fx: (C, u, t) => { for (const e of near(C, u, t, 8)) if (noBoss(e)) C.mez(u, e, 6); for (const p of party(C, u, 30)) C.heal(u, p, C.pw(u) * .8 + 8); C.fxRing(t, 8, STEPPE); } },
   },
   elementalist: {
@@ -100,7 +100,7 @@ const NEW = {
       fx: (C, u, t) => { for (const e of near(C, u, t, 10)) { C.damage(u, e, C.pw(u) * 2 + 16, 'arcane'); C.buff(e, 'starbinding', 3, noBoss(e) ? { root: 1 } : { slow: .3 }, u); } C.fxRing(t, 10, [.9, .9, 1]); } },
   },
   illusionist: {
-    moththousand: { name: 'A Thousand Moths', icon: '🦋', lvl: 42, kind: 'util', cost: 24, cd: 45, range: 30, tgt: 'enemy', ai: 'cc', desc: 'A cloud of moths: everything (not bosses) within 7 m of the target is lost in them for 6 seconds.',
+    moththousand: { name: 'A Thousand Moths', icon: '🦋', lvl: 42, kind: 'util', cost: 24, cd: 45, range: 30, tgt: 'enemy', ai: 'cc', desc: 'A cloud of moths: up to 4 enemies (not bosses) within 7 m of the target is lost in them for 6 seconds.',
       fx: (C, u, t) => { for (const e of near(C, u, t, 7)) if (noBoss(e)) C.mez(u, e, 6); C.fxRing(t, 7, NIGHT); } },
     falsedawn: { name: 'False Dawn', icon: '🌅', lvl: 45, kind: 'attack', cost: 34, cd: 30, range: 32, tgt: 'enemy', school: 'arcane', ai: 'nuke', desc: 'Show the target a sunrise that is not there: huge arcane damage, and it hits 15% softer for 8 seconds.',
       fx: (C, u, t) => { C.damage(u, t, C.pw(u) * 3 + 26, 'arcane'); C.buff(t, 'falsedawn', 8, { pow: -.15 }, u); } },

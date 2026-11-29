@@ -251,6 +251,19 @@ function updateAct() {
     if (!label) { const a = Sea.action(); if (a) { label = a.label; actFn = a.fn; } }
   }
   b.classList.toggle('hide', !label); if (label && b.textContent !== label) b.textContent = label;
+  if (label) placeAct(b);
+}
+// Build 16c: with a full group the party frames grow down to where this button sits, and it covered Follow, Assist, Hold and
+// Pull. If it would touch the group's command row (or the party frames), it moves to the right of that row instead.
+let actT = 0;
+function placeAct(b) {
+  if (S.time - actT < .25) return; actT = S.time;
+  b.style.left = b.style.top = b.style.bottom = '';
+  const c = $('cmds'), p = $('party'); if (!c) return;
+  const a = b.getBoundingClientRect(), hit = el => { if (!el || el.offsetParent === null) return null; const r = el.getBoundingClientRect(); return r.height && !(a.right < r.left || a.left > r.right || a.bottom < r.top || a.top > r.bottom) ? r : null; };
+  const r = hit(c) || hit(p); if (!r) return;
+  const cr = c.getBoundingClientRect();
+  b.style.left = (Math.max(r.right, cr.right) + 8) + 'px'; b.style.top = (cr.top - 4) + 'px'; b.style.bottom = 'auto';
 }
 // what using a prop opens: a lore page, or a crafting station
 function propUse(r) { if (!r) return; if (r.station) openCraft(r.station); else openLore(r); }
@@ -391,7 +404,7 @@ function updateChat() {
 }
 
 // ---------- nameplates and floating text ----------
-const plates = [], fctEls = [];
+const plates = [], fctEls = []; let hudRects = null;
 function updatePlates(dt) {
   const box = $('plates'), h = S.hero;
   const list = [];
@@ -404,18 +417,28 @@ function updatePlates(dt) {
     if (e.prop && (dd > (e.prop.node || e.prop.station ? 10 : 22) || !Game.inspectLabel(e))) continue;
     list.push(e);
   }
-  list.sort((a, b) => dist(a, h) - dist(b, h)); list.length = Math.min(list.length, 26);
+  const imp = e => e === S.target ? 3 : e.inParty || e.boss ? 2 : e.giver && questMark(e.giver) ? 1 : 0;
+  for (const e of list) e._imp = imp(e);
+  list.sort((a, b) => b._imp - a._imp || dist(a, h) - dist(b, h)); list.length = Math.min(list.length, 26);
   while (plates.length < list.length) { const d = document.createElement('div'); d.className = 'np'; box.appendChild(d); plates.push(d); }
+  // Build 16c: in a busy town two-line labels (name and title) printed over each other and over the quest list and chat.
+  // Labels now know their real size, step up out of each other's way, and if there is still no room the less important
+  // one is hidden (your target, your group and anyone with a quest for you always show). Labels never sit on the HUD panels.
   const placed = [];
+  if (!(S.frame % 15) || !hudRects) hudRects = ['track', 'chat', 'tgt', 'mapbox', 'party', 'me'].map(id => $(id)).filter(x => x && x.offsetParent !== null).map(x => x.getBoundingClientRect()).filter(r => r.width && r.height);
   plates.forEach((d, i) => {
     const e = list[i]; if (!e || !e.name) { if (d._dsp !== 'none') { d._dsp = 'none'; d.style.display = 'none'; } return; }
     const s = screenOf(e, (e.mob ? 2.1 : 2.25) * (e.boss ? 1.4 : 1));
     if (s.behind || s.x < -50 || s.x > innerWidth + 50) { if (d._dsp !== 'none') { d._dsp = 'none'; d.style.display = 'none'; } return; }
     // nudge labels up so close neighbours don't print over each other
-    const w = Math.min(160, (e.name || '').length * 6.5 + 10), hh = 14;
-    let y = s.y;
-    for (let tries = 0; tries < 6; tries++) { const hit = placed.find(p => Math.abs(p.x - s.x) < (p.w + w) / 2 && Math.abs(p.y - y) < hh); if (!hit) break; y = hit.y - hh; }
-    placed.push({ x: s.x, y, w });
+    const sub = e.title || (e.fake?.guild && !e.inParty && dist(e, h) < 18) ? (e.title || e.fake.guild) : '';
+    const keep = e._imp > 0;
+    const w = Math.min(240, Math.max((e.name || '').length * 9 + (e.cls ? 16 : 0), sub.length * 6.6) + 12), hh = (sub ? 34 : 18) + (e.mob && !e.dead ? 6 : 0);
+    let y = s.y, free = false;
+    for (let tries = 0; tries < 6; tries++) { const hit = placed.find(p => Math.abs(p.x - s.x) < (p.w + w) / 2 && y > p.y - p.h + 1 && y - hh < p.y - 1); if (!hit) { free = true; break; } y = hit.y - hit.h; }
+    const onHud = hudRects.some(r => s.x + w / 2 > r.left && s.x - w / 2 < r.right && y > r.top && y - hh < r.bottom);
+    if (!keep && (!free || onHud)) { if (d._dsp !== 'none') { d._dsp = 'none'; d.style.display = 'none'; } return; }
+    placed.push({ x: s.x, y, w, h: hh });
     // Build 13.4.1: labels move by transform (the graphics chip slides them) instead of left/top (a page layout and repaint every frame)
     if (d._dsp !== '') { d._dsp = ''; d.style.display = ''; }
     { const tr = `translate3d(${Math.round(s.x)}px,${Math.round(y)}px,0) translate(-50%,-100%)`; if (d._tr !== tr) { d._tr = tr; d.style.transform = tr; } }
@@ -444,7 +467,7 @@ function updatePlates(dt) {
   fctEls.forEach((d, i) => {
     const f = fct[i]; if (!f) { d.style.display = 'none'; return; }
     const s = screenOf(f.e, 2); if (s.behind) { d.style.display = 'none'; return; }
-    d.style.display = ''; d.style.transform = `translate3d(${Math.round(s.x + f.ox)}px,${Math.round(s.y - f.t * 60)}px,0) translate(-50%,-50%)`; d.style.opacity = 1 - Math.max(0, f.t - .6) / .5;
+    d.style.display = ''; d.style.transform = `translate3d(${Math.round(s.x + f.ox)}px,${Math.round(s.y + (f.oy || 0) - f.t * 60)}px,0) translate(-50%,-50%)`; d.style.opacity = 1 - Math.max(0, f.t - .6) / .5;
     if (d.textContent !== f.text) d.textContent = f.text; d.style.color = f.col; d.classList.toggle('big', f.big);
   });
 }
@@ -515,7 +538,7 @@ function tabClasses(body) {
   body.appendChild(el(`<div class="card"><h3>Your classes</h3><p>Every class is a weapon. Equip a class's weapon below to play it; each class keeps its own level, gear and spells.</p>
     <div class="famrow">${fams.map(([f, L]) => `<div class="fam ${L >= (cap?.lvl || 0) ? 'ok' : 'miss'}"><span>${FAMILY_ICON[f]}</span><b>${f}</b><small>${L ? 'best level ' + L : 'none yet'}</small></div>`).join('')}</div>
     ${cap ? `<p class="capnote">🔒 ${esc(Game.capText(cap))}</p>` : ''}
-    ${!S.unlockPicks && Game.weaponChoices().length && !Game.owns(Game.weaponChoices()[0]) ? `<p>New weapons come from <b>Master Corvin</b> at the armory in ${esc(world.names?.town || 'town')}: get a class to level 10, pass his trial, and he'll let you choose one from a family you don't have yet.</p>` : ''}</div>`));
+    ${!S.unlockPicks && Game.weaponChoices().length && !Game.owns(Game.weaponChoices()[0]) ? `<p>New weapons come from the <b>armory master</b> in ${esc(world.names?.town || 'town')}: get a class to level 10, pass his trial, and he'll let you choose one from a family you don't have yet.</p>` : ''}</div>`));
   weaponRack(body);
 }
 // ---------- weapons: equip a class's weapon to play it ----------

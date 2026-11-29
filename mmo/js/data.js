@@ -349,12 +349,12 @@ const NEW = {
       fade: { name: 'Fade from Mind', icon: '🌫️', lvl: 5, kind: 'util', cd: 20, gcd: false, tgt: 'self', desc: 'Halves your threat on every enemy.', fx: (C, u) => C.dropThreat(u, .5) },
       charm: { name: 'Charm', icon: '💜', lvl: 6, kind: 'util', cost: 15, cast: 2.5, cd: 15, range: 25, tgt: 'enemy', desc: 'Charm a normal enemy no higher than your level to fight for you for 40 seconds. When it wears off, it remembers.',
         fx: (C, u, t) => C.charm(u, t, 40) },
-      massmez: { name: 'Mass Mesmerize', icon: '💤', lvl: 8, kind: 'util', cost: 25, cast: 2, cd: 30, range: 30, tgt: 'enemy', desc: 'Mesmerize every enemy within 8 m of the target for 12 seconds.', fx: (C, u, t) => { for (const e of C.enemiesNear(u, t, 8)) C.mez(u, e, 12); } },
+      massmez: { name: 'Mass Mesmerize', icon: '💤', lvl: 8, kind: 'util', cost: 25, cast: 2, cd: 45, range: 30, tgt: 'enemy', desc: 'Mesmerize up to 4 enemies within 8 m of the target for 8 seconds.', fx: (C, u, t) => { for (const e of C.enemiesNear(u, t, 8)) C.mez(u, e, 8); } },
       clarity: { name: 'Clarity', icon: '💎', lvl: 2, kind: 'buff', cost: 12, tgt: 'party', desc: 'Party buff: +60% mana regeneration for 15 minutes.', fx: (C, u) => C.partyBuff(u, 'clarity', 900, { regen: .6 }) },
       hasted: { name: 'Haste', icon: '⏩', lvl: 3, kind: 'buff', cost: 12, tgt: 'party', desc: 'Party buff: +15% attack speed for 15 minutes.', fx: (C, u) => C.partyBuff(u, 'haste', 900, { haste: .15 }) },
       insight: { name: 'Gift of Insight', icon: '👁️', lvl: 5, kind: 'buff', cost: 10, tgt: 'party', desc: 'Party buff: +5% crit chance for 15 minutes.', fx: (C, u) => C.partyBuff(u, 'insight', 900, { crit: .05 }) },
       grand: { name: 'Grand Illusion', icon: '🎭', lvl: 5, kind: 'ult', gcd: false, tgt: 'self', desc: 'Ultimate. Mesmerizes every non-boss enemy within 20 m for 10 seconds and halves the whole group’s threat.',
-        fx: (C, u) => { for (const e of C.enemiesNear(u, u, 20)) C.mez(u, e, 10); for (const p of C.partyOf(u)) C.dropThreat(p, .5); C.fxRing(u, 20, [.8, .5, 1]); } },
+        fx: (C, u) => { for (const e of C.enemiesNear(u, u, 20)) if (!e.boss && !e.raidBoss) { C.buff(e, 'mez', 10, { mez: 1 }, u); e.mcast = null; } for (const p of C.partyOf(u)) C.dropThreat(p, .5); C.fxRing(u, 20, [.8, .5, 1]); } },
     },
   },
 };
@@ -418,7 +418,10 @@ export const MOBS = {
 const early = (L, k) => L <= 10 ? k : L < 14 ? 1 + (k - 1) * (14 - L) / 4 : 1;
 // Build 13.2: the balance knobs, in one place. Tuned by simulated fights against pacing targets from the big MMOs:
 // a dungeon boss takes a group of four about two to three minutes, trash packs about half a minute, and the healer has to work.
-export const BAL = { bossHp: 18, raidBossHp: 80, namedHp: 8, grpHp: .55, bossDmg: 1.6, mobDmg: 1, wildDmg: 1.2, mana: 1, manaCost: .6, castRegen: .006 };
+export const BAL = { bossHp: 18, raidBossHp: 80, namedHp: 8, grpHp: .55, bossDmg: 1.6, mobDmg: 1, wildDmg: 1.2, mana: 1, manaCost: .6, castRegen: .0025, fiveRegen: .004,
+  // Build 16c: 5-person dungeons were far too easy (a whole room pulled at once in 13 s with no one hurt). Everything in a
+  // dungeon instance is tougher: trash (dHp, dDmg) and its bosses and named (dBossHp, dBossDmg). Raids are tuned on their own.
+  dHp: 2, dDmg: 3.5, dBossHp: 1.5, dBossDmg: 1.3 };
 export const mobHp = L => (42 + 28 * L) * 1.5 * early(L, 1.3);
 export const mobDmg = L => (4 + 2.3 * L) * 1.75 * early(L, 1.2);
 export const mobXp = L => 18 + 13 * L + .9 * L * L;
@@ -672,7 +675,7 @@ const NEW_SPELLS = {
   },
   bard: {
     seasong: { name: 'Song of the Sea', icon: '🌊', lvl: 12, kind: 'buff', song: true, cost: 3, tgt: 'party', desc: 'Song: the group never runs out of breath and swims 40% faster. 60 seconds.', fx: (C, u) => C.partyBuff(u, 'seasong', 60, { breath: 1, swim: .4 }) },
-    shriek: { name: 'Discordant Shriek', icon: '📢', lvl: 16, kind: 'util', cost: 15, cd: 30, tgt: 'self', desc: 'Stuns every non-boss enemy within 8 m for 3 seconds.', fx: (C, u) => { for (const e of C.enemiesNear(u, u, 8)) { C.interrupt(e); if (!e.boss && !e.named) C.stun(u, e, 3); } C.fxRing(u, 8, [1, .6, .8]); } },
+    shriek: { name: 'Discordant Shriek', icon: '📢', lvl: 16, kind: 'util', cost: 15, cd: 30, tgt: 'self', desc: 'Interrupts every enemy within 8 m and stuns up to 4 that are not bosses for 3 seconds.', fx: (C, u) => { for (const e of C.enemiesNear(u, u, 8)) { C.interrupt(e); if (!e.boss && !e.named) C.stun(u, e, 3); } C.fxRing(u, 8, [1, .6, .8]); } },
   },
   warlock: {
     rain: { name: 'Rain of Fire', icon: '🔥', lvl: 12, kind: 'attack', cost: 18, cast: 2.5, cd: 12, range: 32, tgt: 'enemy', school: 'fire', desc: 'Fire rains on every enemy within 8 m of the target.',

@@ -101,7 +101,7 @@ const NEW = {
   illusionist: {
     mirrormoon: { name: 'Mirror Moon', icon: '🪞', lvl: 47, kind: 'util', cd: 45, gcd: false, tgt: 'self', ai: 'def', desc: 'A reflection takes the blows: +50% dodge for 6 seconds.',
       fx: (C, u) => C.buff(u, 'mirrormoon', 6, { dodge: .5 }, u) },
-    sleeperdream: { name: 'Dream of the Sleeper', icon: '💤', lvl: 50, kind: 'util', cost: 30, cd: 60, range: 30, tgt: 'enemy', ai: 'cc', desc: 'Everything (not bosses) within 8 m of the target falls asleep for 8 seconds, and takes arcane damage when it wakes.',
+    sleeperdream: { name: 'Dream of the Sleeper', icon: '💤', lvl: 50, kind: 'util', cost: 30, cd: 60, range: 30, tgt: 'enemy', ai: 'cc', desc: 'Up to 4 enemies (not bosses) within 8 m of the target fall asleep for 8 seconds, and take arcane damage when they wake.',
       fx: (C, u, t) => { for (const e of near(C, u, t, 8)) if (noBoss(e)) { C.mez(u, e, 8); C.dot(u, e, 'sleeperdream', C.pw(u) * .2 + 2, 8, 'arcane'); } C.fxRing(t, 8, [.7, .5, 1]); } },
   },
 };
