@@ -366,9 +366,9 @@ function generateVale(seed) {
     gm.customProgramCacheKey = () => 'grass';
     addChunked(tuft, gm, tufts, 0, tcol.map(c => new THREE.Color(c[0], c[1], c[2])), 50);
   }
-  // distant mountains
+  // distant mountains (Build 16d: outside the square, corners included)
   const mts = [];
-  for (let i = 0; i < 110; i++) { const a = i / 110 * TAU + (rng() - .5) * .05, d = WH + 30 + rng() * 50; mts.push([Math.cos(a) * d, -2, Math.sin(a) * d, rng() * 6, 0, 0, 1]); }
+  for (let i = 0; i < 110; i++) { const a = i / 110 * TAU + (rng() - .5) * .05, d = WH / Math.max(Math.abs(Math.cos(a)), Math.abs(Math.sin(a))) + 46 + rng() * 40; mts.push([Math.cos(a) * d, -2, Math.sin(a) * d, rng() * 6, 0, 0, 1]); }
   const mtMesh = addInstanced(new THREE.ConeGeometry(1, 1, 6), toon({ color: '#626a88' }), mts);
   { const o = new THREE.Object3D(); mts.forEach((t, i) => { o.position.set(t[0], t[1], t[2]); o.rotation.y = t[3]; o.scale.set(20 + rng() * 22, 26 + rng() * 40, 20 + rng() * 22); o.updateMatrix(); mtMesh.setMatrixAt(i, o.matrix); }); }
 

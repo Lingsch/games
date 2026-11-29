@@ -75,7 +75,7 @@ function startWorld(opts = {}) {
   if (!opts.keepLog) S.log.length = 0;
   S.zone = zone; world.fleetT = 0; world.underwater = false;
   generateWorld(S.seed, zone); Craft.decorate(zone, S.seed); densify(zone); defineHuntZones();
-  const tw = world.town, a = opts.arrive || { x: tw.x + 1, z: tw.z + 4 };
+  const tw = world.town, a = (typeof opts.arrive === 'function' ? opts.arrive() : opts.arrive) || { x: tw.x + 1, z: tw.z + 4 };
   const hero = Cb.makeHuman(S.heroCls, S.classes[S.heroCls].lvl, { name: S.heroName, isHero: true, inParty: true, x: a.x, z: a.z, pal: 0 });
   hero.xp = S.classes[S.heroCls].xp; hero.kind = CLASSES[S.heroCls].models[0];
   hero.acct = acctBonus(); applyGear(hero, S.corpse ? {} : S.gear[S.heroCls]); hero.hp = hero.maxHp; hero.res = startRes(hero);
@@ -93,6 +93,21 @@ function startWorld(opts = {}) {
   Sea.setupZone();
   S.running = true;
   for (const f of X.zone) f(zone);
+  unclip();
+}
+// Build 16d: people, stones and doorways never stand inside a rock, a tree or a wall
+export function unclip() {
+  const pts = [];
+  for (const e of S.ents) {
+    if (e.dead || e.remove || e.mob || e.fake || e.isHero) continue;
+    if (e.team !== 'npc' && !e.guard) continue;
+    if (!e.prop && !e.corpse) { const x = e.x, z = e.z; collide(e, .45); if (x !== e.x || z !== e.z) e.y = hgt(e.x, e.z); }
+    pts.push({ x: e.x, z: e.z, r: e.prop ? .8 : e.bindstone ? 1.6 : 1.1 });
+  }
+  for (const l of world.zoneLines || []) pts.push({ x: l.x, z: l.z, r: (l.r || 2.4) + 3 });
+  for (const p of world.extraPlaces || []) if (p.kind === 'dungeon') pts.push({ x: p.x, z: p.z, r: 6 });
+  if (S.bind?.zone === S.zone) pts.push({ x: S.bind.x, z: S.bind.z, r: 1.2 });
+  return R.clearScatter(pts);
 }
 // Build 4.4: more enemies everywhere. Dungeons still give most spawns a partner standing close by.
 // Build 13.3: the open world follows EverQuest 2's linked encounters instead. Loose spawns become packs of 2 to 4 that fight together
@@ -329,6 +344,7 @@ export function storyFolk() {
     const e = Cb.makeEnt({ team: 'npc', maxHp: 1, hp: 1, prop: p, name: p.lore ? LORE[p.lore].title : p.name, kind: p.kind, x: p.x, z: p.z, scale: p.scale });
     e.yaw = p.yaw; e.y = p.y ?? hgt(e.x, e.z);
   }
+  if (S.running) unclip();
 }
 export function spawnProp(p) {
   if (!world.props.includes(p)) world.props.push(p);   // so storyFolk() brings it back when it rebuilds the town
@@ -424,7 +440,7 @@ export function nextShot() {
 export function endScene() { const sc = S.scene; S.scene = null; if (sc?.onEnd) sc.onEnd(); if (sc) Banter.onScene(sc.id); }
 // fill {town}, {hero} and friends into story text
 export function fill(t) {
-  return String(t).replace(/\{(\w+)\}/g, (m, k) => k === 'hero' ? S.heroName : k === 'cls' ? CLASSES[S.heroCls].name : world.names?.[k] || (k === 'town' ? 'town' : m));
+  return String(t).replace(/\{(\w+)\}/g, (m, k) => k === 'hero' ? S.heroName : k === 'armtown' ? S.quests['sum_' + S.heroCls]?.town || world.names?.town || 'town' : k === 'cls' ? CLASSES[S.heroCls].name : world.names?.[k] || (k === 'town' ? 'town' : m));
 }
 // a fake player (from saved data) joins your group beside you
 export function addMate(d, hero) {
@@ -444,7 +460,7 @@ function townsfolk(zone) {
     for (const [k, g] of Object.entries(GIVERS)) { const p = { warden: N.quest1, tanner: N.quest2, sister: N.quest3 }[k]; if (p) S.npcs[k] = npc({ name: g.name, title: g.title, kind: g.model, x: tw.x + p.x, z: tw.z + p.z, giver: k }); }
     S.npcs.vendor = npc({ name: S.flags?.case1 === 'odda' ? 'Tobb Coin-Purse' : 'Odda Coin-Purse', title: S.flags?.case1 === 'odda' ? 'Supplies (minding his aunt\'s stall)' : 'Supplies', kind: 'bandit', x: tw.x + N.vendor.x, z: tw.z + N.vendor.z, vendor: 'vale' });
     S.npcs.armorer = S.npcs.armory = npc({ name: 'Master Corvin', title: 'Armory · class trials', kind: 'guard', x: tw.x + N.armory.x, z: tw.z + N.armory.z, armory: true, giver: 'armorer' });
-    S.npcs.bind = npc({ name: 'Bind Stone', title: 'Bind here', kind: 'corpse', x: tw.x + N.bind.x, z: tw.z + N.bind.z, bindstone: true, scale: 1.6 });
+    S.npcs.bind = npc({ name: 'Waystone', title: 'Bind · travel', kind: 'corpse', x: tw.x + N.bind.x, z: tw.z + N.bind.z, bindstone: true, scale: 1.6 });
     if (!S.bind) S.bind = { zone: 'vale', x: S.npcs.bind.x, z: S.npcs.bind.z + 1.5 };
     for (const [x, z] of N.guards) guard(tw, tw.x + x, tw.z + z, 'Town Guard');
     storyFolk();
@@ -456,7 +472,7 @@ function townsfolk(zone) {
       const x = t.x + dx, z = t.z + dz;
       if (type === 'giver') S.npcs[key] = npc({ name: GIVERS[key].name, title: GIVERS[key].title, kind: GIVERS[key].model, x, z, giver: key });
       if (type === 'vendor') { const xv = X.VEND?.[key]; npc({ name: xv ? xv[0] : VEND[key], title: key === 'vill' ? 'Supplies and fishing poles' : 'Supplies', kind: xv ? xv[1] : key === 'light' ? 'villager2' : key === 'crook' || key === 'refuge' ? 'villager1' : key === 'ember' ? 'guard' : 'pirate1', x, z, vendor: key }); }
-      if (type === 'bind') npc({ name: 'Bind Stone', title: 'Bind here', kind: 'corpse', x, z, bindstone: true, scale: 1.6 });
+      if (type === 'bind') npc({ name: 'Waystone', title: 'Bind · travel', kind: 'corpse', x, z, bindstone: true, scale: 1.6 });
       if (type === 'armory') S.npcs.armorer = npc({ name: 'Mistress Hale', title: 'Armory · class trials', kind: 'guard', x, z, armory: true, giver: 'armorer' });
     }
     for (const [dx, dz] of t.guards) guard(t, t.x + dx, t.z + dz, t.guardName || (t.key === 'fort' ? 'Halyard Marine' : 'Port Watch'));
@@ -496,14 +512,21 @@ export function returnToGiver(q) {
   const k = turnToOf(q), h = S.hero; if (!h || h.dead) return false;
   if (Cb.inCombat(h) && S.ents.some(m => m.mob && !m.dead && m.threat?.has(h))) { chat('sys', null, "You can't do that in the middle of a fight."); return false; }
   const find = () => (S.npcs[k] && !S.npcs[k].remove && !S.npcs[k].dead ? S.npcs[k] : S.ents.find(e => e.giver === k && !e.dead && !e.remove));
-  let n = find();
-  for (const z of ['coast', 'vale']) { if (n || z === S.zone) continue; if (!travel(z, null, false)) return false; n = find(); }
+  // Build 16d: back to the one who gave it, in the zone they gave it in; never off to a land you haven't seen
+  const st = S.quests[q.id], from = st?.from && (k === q.giver || k === 'armorer') ? st.from : null;
+  const tries = [...new Set([from, k === 'armorer' ? null : X.giverZone?.(k), k === 'armorer' ? S.ext?.lastArmory?.zone : null, 'vale'].filter(Boolean))];
+  let n = from && from !== S.zone ? null : find();
+  for (const z of tries) { if (n) break; if (z !== S.zone && !travel(z, null, false)) return false; n = find(); }
   if (!n) { chat('sys', null, `You can't find ${GIVERS[k]?.name || 'them'} right now.`); return false; }
+  return teleportGroup(n.x + Math.sin(n.yaw || 0) * 2.6, n.z + Math.cos(n.yaw || 0) * 2.6, n);
+}
+// you and your group, in a flash of light, standing at x,z (facing someone, if given)
+export function teleportGroup(x, z, face) {
+  const h = S.hero; if (!h || h.dead) return false;
   S.campOrder = null; for (const p of S.party) p.pull = null;
   R.burst(h.x, h.y + 1, h.z, 30, [1, .9, .5], 2.5, 1, .6);
-  const spot = (dx, dz) => ({ x: n.x + dx, z: n.z + dz });
-  const at = spot(Math.sin(n.yaw || 0) * 2.6, Math.cos(n.yaw || 0) * 2.6);
-  h.x = at.x; h.z = at.z; collide(h, h.r); h.y = hgt(h.x, h.z); h.yaw = Math.atan2(n.x - h.x, n.z - h.z); S.camYaw = h.yaw;
+  h.x = x; h.z = z; collide(h, h.r); h.y = hgt(h.x, h.z);
+  if (face) { h.yaw = Math.atan2(face.x - h.x, face.z - h.z); S.camYaw = h.yaw; }
   for (const p of S.party) if (p !== h) { p.x = h.x + rnd(-2.5, 2.5); p.z = h.z + rnd(-2.5, 2.5); collide(p, p.r); p.y = hgt(p.x, p.z); p.rx = p.x; p.rz = p.z; }
   h.rx = h.x; h.rz = h.z;
   R.burst(h.x, h.y + 1, h.z, 40, [1, .9, .5], 3, 1.2, .7);
@@ -645,8 +668,11 @@ export function switchClass(cls) {
 export function summonArmory() {
   const k = S.heroCls, q = QUESTS.find(x => x.id === 'sum_' + k);
   if (!q || S.hero.lvl < 10 || S.quests[q.id] || ['active', 'done', 'turned'].includes(S.quests['w_' + k]?.state) || !weaponChoices().length) return;
-  S.quests[q.id] = { state: 'done', n: 0 };
-  chat('sys', null, `A runner in armory colours catches up with you, out of breath. "The armory master's compliments, and would you come to the armory in ${world.names?.town || 'town'}? You're ready for another weapon, they say."`);
+  // Build 16d: the armory here if this zone has one, else the last armory you stood in, else the Vale's
+  const here = S.npcs?.armorer && !S.npcs.armorer.remove && !INSTANCES[S.zone], la = S.ext?.lastArmory;
+  const from = here ? S.zone : la?.zone || 'vale', town = here ? (la?.zone === S.zone && la.town) || world.names?.town : la?.town || (from === S.zone ? world.names?.town : 'the Vale');
+  S.quests[q.id] = { state: 'done', n: 0, from, town };
+  chat('sys', null, `A runner in armory colours catches up with you, out of breath. "The armory master's compliments, and would you come to the armory in ${town || 'town'}? You're ready for another weapon, they say."`);
   X.ui?.toast?.('New quest: A Summons from the Armory'); save();
 }
 // ---------- quests ----------
@@ -675,7 +701,7 @@ export function askSuspect(q, key) {
 export const partyCap = () => S.ext?.raid12 ? (S.ext.raid24 ? 24 : 12) : 6;
 export function questState(q) { if (S.quests[q.id]) return S.quests[q.id].state; if (q.forCls && S.heroCls !== q.forCls) return 'locked'; if (q.when && !q.when()) return 'locked'; if (q.needLvl && levelOf(q.cls || S.heroCls) < q.needLvl) return 'locked'; if (q.pre && S.quests[q.pre]?.state !== 'turned' && !(X.preAlt?.[q.pre] || []).some(id => S.quests[id]?.state === 'turned')) return 'locked'; if (q.pre2 && S.quests[q.pre2]?.state !== 'turned') return 'locked'; if (q.pre3 && S.quests[q.pre3]?.state !== 'turned') return 'locked'; if (q.req && Object.entries(q.req).some(([k, v]) => S.flags[k] !== v)) return 'locked'; return 'open'; }
 export function acceptQuest(q) {
-  S.quests[q.id] = { state: q.obj.talk ? 'done' : 'active', n: 0 };
+  S.quests[q.id] = { state: q.obj.talk ? 'done' : 'active', n: 0, from: INSTANCES[S.zone]?.parent && !INSTANCES[INSTANCES[S.zone].parent] ? INSTANCES[S.zone].parent : S.zone };
   if (S.declined) delete S.declined[q.id];
   chat('sys', null, `Quest accepted: ${q.name}`);
   if (q.rival && S.zone === 'coast') spawnRival(q.rival);

@@ -246,7 +246,7 @@ function updateAct() {
       const pr = !body && S.ents.find(e => e.prop && !e.remove && dist(e, h) < 4.5 && Game.inspectLabel(e));
       if (pr) { label = Game.inspectLabel(pr); actFn = () => { propUse(Game.inspect(pr)); }; }
       else if (body) { label = 'Loot ' + body.name; actFn = () => openLoot(body); }
-      else { const n = S.ents.find(e => e.team === 'npc' && !e.corpse && !e.prop && !e.vanity && !e.remove && dist(e, h) < 4.5); if (n) { label = (n.bindstone ? 'Bind here' : 'Talk to ' + n.name.split(' ')[0]); actFn = () => interact(n); } }
+      else { const n = S.ents.find(e => e.team === 'npc' && !e.corpse && !e.prop && !e.vanity && !e.remove && dist(e, h) < 4.5); if (n) { label = (n.bindstone ? 'Waystone' : 'Talk to ' + n.name.split(' ')[0]); actFn = () => interact(n); } }
     }
     if (!label) { const a = Sea.action(); if (a) { label = a.label; actFn = a.fn; } }
   }
@@ -271,6 +271,7 @@ function interact(n) {
   if (n.vanity) return;
   if (dist(S.hero, n) > 8) { toast('Too far away'); return; }
   if (n.prop) { propUse(Game.inspect(n)); return; }
+  if (n.bindstone && X.waystone) { X.waystone(n); return; }
   if (n.bindstone) { S.bind = { zone: S.zone, x: n.x, z: n.z + 1.5 }; const pl = placeAt(n.x, n.z); chat('sys', null, 'You are bound here.'); toast('Bound to ' + (pl ? pl.name : world.names.town)); Game.save(); return; }
   if (n.corpse) return;
   if (n.team === 'npc' || n.guard) openTalk(n);
@@ -359,7 +360,7 @@ function updateFrames() {
     let btns = '';
     if (t.fake && !t.inParty && !t.dead) btns = `<button data-a="inv">Invite</button><button data-a="fr">${t.fake.friend ? 'Unfriend' : 'Friend'}</button>`;
     else if (t.fake && t.inParty) btns = `<button data-a="fr">${t.fake.friend ? 'Unfriend' : 'Friend'}</button><button data-a="kick">Remove</button>`;
-    else if ((t.team === 'npc' || t.guard) && !t.corpse && !t.prop) btns = `<button data-a="talk">${t.bindstone ? 'Bind' : 'Talk'}</button>`;
+    else if ((t.team === 'npc' || t.guard) && !t.corpse && !t.prop) btns = `<button data-a="talk">${t.bindstone ? 'Use' : 'Talk'}</button>`;
     else if (t.mob && t.dead && t.loot?.length && t.lootFor === 'party') btns = `<button data-a="loot">Loot</button>`;
     if (!t.prop && !t.corpse && !(t.mob && t.dead)) btns += '<button data-a="insp">Inspect</button>';
     if ($('tgtBtns')._s !== btns) { $('tgtBtns').innerHTML = btns; $('tgtBtns')._s = btns; }
@@ -1124,7 +1125,7 @@ export function update(dt) {
   $('death').classList.toggle('hide', !dead);
   if (dead) {
     const healer = S.party.find(p => p.cls === 'cleric' && !p.dead && p !== S.hero);
-    $('deathTxt').textContent = healer ? `${healer.name} can resurrect you once the fight is over. Or release now: you wake at the bind stone, lose some xp, and must run back to your corpse for your gear.` : 'Release to wake at the bind stone. You lose some xp, and your gear stays on your corpse until you run back for it.';
+    $('deathTxt').textContent = healer ? `${healer.name} can resurrect you once the fight is over. Or release now: you wake at your bind stone, lose some xp, and must run back to your corpse for your gear.` : 'Release to wake at the bind stone. You lose some xp, and your gear stays on your corpse until you run back for it.';
   }
   if (sheetOpen() && S.frame % 30 === 0 && sheetRender && bookTab === 'social' && $('sheetTitle').textContent === 'Book') { /* live list is fine to leave */ }
 }

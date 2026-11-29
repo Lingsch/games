@@ -222,7 +222,24 @@ export function addChunked(geo, mat, list, thick, colors = null, CH = 70) {
     const m = addInstanced(geo, mat, idx.map(i => list[i]), thick);
     if (colors) { idx.forEach((i, n) => m.setColorAt(n, colors[i])); m.instanceColor.needsUpdate = true; }
     m.computeBoundingSphere(); if (m.userData.ol) m.userData.ol.boundingSphere = m.boundingSphere;
+    if (thick) m.userData.scatter = idx.map(i => list[i]);
   }
+}
+// Build 16d: no rock or tree grows through a person, a bind stone or a doorway. Called once a zone is fully peopled.
+const ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
+export function clearScatter(pts) {
+  if (!pts.length) return 0;
+  let n = 0;
+  for (const m of worldGroup.children) {
+    const L = m.userData?.scatter; if (!L) continue;
+    let hit = false;
+    L.forEach((t, i) => {
+      const s = t[6] || 1;
+      for (const p of pts) { const r = p.r + 1.3 * s; if (Math.abs(t[0] - p.x) < r && Math.abs(t[2] - p.z) < r && Math.hypot(t[0] - p.x, t[2] - p.z) < r) { m.setMatrixAt(i, ZERO); hit = true; n++; break; } }
+    });
+    if (hit) m.instanceMatrix.needsUpdate = true;
+  }
+  return n;
 }
 
 // ---------- particles ----------

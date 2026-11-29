@@ -155,7 +155,7 @@ export function marks() {
         info: ins.length ? `Ready to hand in: ${ins.map(q => esc(q.name)).join(', ')}` : offer ? `New quest: ${esc(offer.name)}${offer.story ? ' (story)' : ''}` : 'Nothing for you right now.' });
     } else if (e.vendor || e.armory || e.banker || e.bindstone) {
       out.push({ layer: 'services', type: 'svc', icon: e.vendor ? '💰' : e.armory ? '⚔️' : e.banker ? '🏦' : '✦', x: e.x, z: e.z, e, title: e.name, sub: e.title || '',
-        info: e.vendor ? 'Buy supplies, sell loot.' : e.armory ? 'Gear and weapons for your classes.' : e.banker ? 'Your bank: shared by every class.' : 'Bind here to come back here when you die.' });
+        info: e.vendor ? 'Buy supplies, sell loot.' : e.armory ? 'Gear and weapons for your classes.' : e.banker ? 'Your bank: shared by every class.' : 'Waystone: bind here, or travel to any town you\'ve found.' });
     } else if (e.storyNpc && !e.prop && e.team === 'npc') {
       out.push({ layer: 'givers', type: 'npc', x: e.x, z: e.z, e, title: e.name, sub: e.title || 'Villager', info: 'Tap them in the world to talk.' });
     }

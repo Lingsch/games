@@ -265,7 +265,7 @@ QUESTS.push(...V);
 GIVERS.armorer = { get name() { const n = S.npcs?.armorer; return n && !n.remove ? n.name : S.zone === 'vale' ? 'Master Corvin' : 'the armory master'; }, title: 'Armory · class trials', model: 'guard' };
 for (const k of CLASS_KEYS) {
   // Build 13.2: the runner's summons, so nobody hits level 10 without knowing where to go
-  QUESTS.push({ id: 'sum_' + k, giver: 'armorer', cls: k, lvl: 10, needLvl: 99, name: 'A Summons from the Armory', xp: 0, gold: 0, obj: { talk: true, what: 'Report to the armory master in {town}' },
+  QUESTS.push({ id: 'sum_' + k, giver: 'armorer', cls: k, lvl: 10, needLvl: 99, name: 'A Summons from the Armory', xp: 0, gold: 0, obj: { talk: true, what: 'Report to the armory master in {armtown}' },
     say: ["The armory master's compliments, and would you come to the armory? You're ready for another weapon, they say."],
     done: ["There you are! The runner found you, then. Good lad, Pim. He only got lost twice.", "Right. You've gone as far as one weapon can take you on its own. Let's see about a second."] });
   QUESTS.push({ id: 'w_' + k, giver: 'armorer', cls: k, lvl: 10, needLvl: 10, unlock: true, name: `The ${CLASSES[k].name}'s Trial`, xp: qx(10, .45), gold: 25,
