@@ -87,11 +87,14 @@ import './spells16.js';
 import './ladder16.js';
 import './way16.js';
 import './qol16.js';
+import './quest17.js';
 import './ally13.js';
 import './perf13.js';
 import * as P8 from './party8.js';
 import './heroic7.js';
 import './ach7.js';
+import './rw17story.js';   // Build 17: the main story's new quests
+import './rw17side.js';    // Build 17b–e: side quests and dailies
 
 UI.init();
 window.__G = { S, Game, Cb, UI, Sea, world, Rep, Social, X, Vale6, Raid, P8 }; // a handle for testing from the console

@@ -1,5 +1,5 @@
 // The maps: a detailed north-up minimap, and a full-screen map with layers you can switch on and off.
-import { S, WH, TAU, clamp, dist } from './core.js';
+import { S, WH, TAU, clamp, dist, X } from './core.js';
 import { world, regionAt, REGION_NAMES, depthAt } from './world.js';
 import { MOBS, QUESTS, GIVERS } from './data.js';
 import { LORE } from './story.js';
@@ -92,6 +92,7 @@ function questTargets(q) {
 }
 function questTargets0(q) {
   const o = q.obj, out = [];
+  if (o.t17 && X.targets17) return X.targets17(q);
   if (o.zone && o.zone !== S.zone) return out;
   if (o.at) { const sp = world.spots?.[o.at]; if (sp && (q.zone || 'vale') === S.zone) out.push({ x: sp.x, z: sp.z, r: Math.max(8, o.r || 9) }); return out; }
   if (o.ask) {

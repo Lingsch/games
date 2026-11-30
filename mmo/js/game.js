@@ -715,10 +715,13 @@ export function turnIn(q, choice = null) {
   const st = S.quests[q.id]; if (!st || st.state !== 'done') return null;
   const ch = q.choices ? q.choices[choice ?? 0] : null;
   st.state = 'turned';
+  // Build 17: a replayed stealth or disguise quest pays nothing; it's for the clean run
+  if (st.replay) { st.replay = false; chat('sys', null, `${q.name}: ${st.clean ? 'clean run. Nobody saw a thing.' : 'done again, noisily.'}`); if (st.clean) { S.ext.ghost = (S.ext.ghost || 0) + 1; } save(); return null; }
   if (ch) { Object.assign(S.flags, ch.set || {}); if (ch.gold) S.gold += ch.gold; st.choice = choice ?? 0; }
-  S.gold += q.gold;
-  Cb.giveXp(S.hero, q.xp);
-  chat('sys', null, `Quest complete: ${q.name}. +${q.xp} xp, +${q.gold} gold.`);
+  const gk = st.wrong ? .5 : 1, xk = st.wrong ? .75 : 1;   // Build 17: naming the wrong culprit pays less
+  S.gold += Math.floor(q.gold * gk);
+  Cb.giveXp(S.hero, Math.round(q.xp * xk));
+  chat('sys', null, `Quest complete: ${q.name}.${st.wrong ? ' You named the wrong one.' : ''} +${Math.round(q.xp * xk)} xp, +${Math.floor(q.gold * gk)} gold.`);
   if (q.gear || ch?.gear) { const it = randomGear(q.lvl + 1, S.heroCls, .2); if (it.rarity < 1) { it.rarity = 1; } addToBag(it); chat('loot', null, `You receive ${it.name}.`); }
   if (q.signature) { const c = q.signature, t = WTYPE[c][0]; const it = makeItem({ name: SIGNATURE[c], slot: 'weapon', type: t, lvl: 16, rarity: 3, signature: true, stats: { pow: 32, sta: 14, crit: 3 }, value: 200 }); addToBag(it); chat('loot', null, `You receive your signature weapon: ${it.name}!`); }
   if (q.lore && !S.lore[q.lore]) { S.lore[q.lore] = true; chat('sys', null, `Lore found: ${LORE[q.lore].title}. (Book → Lore)`); }

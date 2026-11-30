@@ -294,7 +294,9 @@ function updateAct() {
   let label = null; actFn = null;
   if (h.dead) { b.classList.add('hide'); return; }
   const sa = (h.onBoat || Sea.sea.fish) ? Sea.action() : null;
+  const qa = !sa && X.act17 ? X.act17(h) : null;   // Build 17: the quest's own action (lead the way, plant a charge, free them...)
   if (sa) { label = sa.label; actFn = sa.fn; }
+  else if (qa) { label = qa.label; actFn = qa.fn; }
   else if (S.corpse && S.corpse.ent && dist(h, S.corpse) < 6) { label = 'Recover your gear'; actFn = () => Game.lootCorpse(); }
   else {
     const t = S.target;
@@ -331,6 +333,7 @@ function interact(n) {
   if (n.vanity) return;
   if (dist(S.hero, n) > 8) { toast('Too far away'); return; }
   if (n.prop) { propUse(Game.inspect(n)); return; }
+  if (n.q17 && X.use17) { X.use17(n); return; }
   if (n.bindstone && X.waystone) { X.waystone(n); return; }
   if (n.mailbox && X.openMail) { X.openMail(n); return; }
   if (n.bindstone) { S.bind = { zone: S.zone, x: n.x, z: n.z + 1.5 }; const pl = placeAt(n.x, n.z); chat('sys', null, 'You are bound here.'); toast('Bound to ' + (pl ? pl.name : world.names.town)); Game.save(); return; }
@@ -441,7 +444,7 @@ function updateFrames() {
   const T = tracked(), open = q => S.quests[q.id] && S.quests[q.id].state !== 'turned';
   const qs = T.map(id => QUESTS.find(q => q.id === id)).filter(q => q && open(q));
   if (qs.length < 3) qs.push(...QUESTS.filter(q => open(q) && !qs.includes(q)).sort((a, b) => (S.quests[b.id].state === 'done') - (S.quests[a.id].state === 'done') || (b.story ? 1 : 0) - (a.story ? 1 : 0)).slice(0, 3 - qs.length));
-  const tq = qs.map(q => { const st = S.quests[q.id], star = T.includes(q.id) ? '★ ' : ''; return st.state === 'done' ? `<div class="go" data-q="${q.id}">${star}${esc(q.name)}: <b>⤴ ${esc(GIVERS[Game.turnToOf(q)].name.split(' ').pop())}</b></div>` : `<div>${star}${esc(q.name)}: <b>${q.obj.at ? 'travel' : st.n + '/' + q.obj.n}</b></div>`; }).join('');
+  const tq = qs.map(q => { const st = S.quests[q.id], star = T.includes(q.id) ? '★ ' : ''; return st.state === 'done' ? `<div class="go" data-q="${q.id}">${star}${esc(q.name)}: <b>⤴ ${esc(GIVERS[Game.turnToOf(q)].name.split(' ').pop())}</b></div>` : `<div>${star}${esc(q.name)}: <b>${X.track17?.(q, st) ?? (q.obj.at ? 'travel' : st.n + '/' + q.obj.n)}</b></div>`; }).join('');
   if (tr._s !== tq) { tr.innerHTML = tq; tr._s = tq; }
   // xp, cast bar
   $('xpFill').style.width = h.lvl >= MAX_LVL ? '100%' : pct(h.xp, xpNeed(h.lvl)) + '%';
@@ -795,11 +798,15 @@ function tabQuests(body) {
     b.querySelector('[data-a=share]')?.addEventListener('click', () => { st.shared = !st.shared; if (st.shared) { const m = S.party.find(p => !p.isHero && !p.dead); if (m) chat('party', m.name, pick(["Got it. I'll keep count too.", 'Shared. Count me in.', "Sure, I'll help with that one."])); } Game.save(); refreshSheet(); });
     b.querySelector('[data-a=drop]').onclick = ev => { const bt = ev.currentTarget; if (!bt._arm) { bt._arm = 1; bt.textContent = 'Tap again to abandon'; return; } delete S.quests[q.id]; if (S.used) delete S.used[q.id]; track(q.id, false); chat('sys', null, `Quest abandoned: ${q.name}. ${GIVERS[q.giver]?.name || 'The giver'} will offer it again.`); Game.save(); refreshSheet(); };
     b.querySelector('[data-a=ret]')?.addEventListener('click', () => { if (Game.returnToGiver(q)) closeSheet(); });
+    if (st.solve && X.accuse17) { const nb = el('<button class="pri">Name who did it</button>'); nb.onclick = () => X.accuse17(q); b.prepend(nb); }
     b.querySelector('[data-a=trk]').onclick = () => { track(q.id, !on); refreshSheet(); };
     card.appendChild(b);
     body.appendChild(card);
   }
   const done = QUESTS.filter(q => S.quests[q.id]?.state === 'turned');
+  // Build 17: stealth and disguise quests can be played again for a clean run
+  const rep = done.filter(q => q.obj.t17 === 'stealth' || q.obj.t17 === 'disguise');
+  if (rep.length) { const c = el(`<div class="card"><h3>Play again</h3><p class="dim" style="margin:0 0 6px;font-size:12px">Stealth and disguise jobs, for a clean run. No reward but the satisfaction, and a count of clean runs.</p><div class="acts">${rep.map(q => `<button data-r="${q.id}">${esc(q.name)}${S.quests[q.id].clean ? ' ✓' : ''}</button>`).join('')}</div></div>`); c.onclick = ev => { const id = ev.target.closest('button')?.dataset.r; const q = id && QUESTS.find(x => x.id === id); if (q && X.replay17?.(q)) { toast('Back to work'); refreshSheet(); } }; body.appendChild(c); }
   if (done.length) body.appendChild(el(`<p class="dim" style="font-size:12px">Completed: ${done.map(q => esc(q.name)).join(', ')}</p>`));
 }
 const plural = w => /man$/.test(w) ? w.replace(/man$/, 'men') : /Bones$/.test(w) ? w : /(?:wolf|elf)$/i.test(w) ? w.replace(/f$/i, 'ves') : /(s|x|ch|sh)$/i.test(w) ? w + 'es' : /[^aeiou]y$/i.test(w) ? w.slice(0, -1) + 'ies' : w + 's';

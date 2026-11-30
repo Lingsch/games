@@ -83,7 +83,8 @@ export function mobAI(m, dt) {
       m.scanT = .35;
       for (const e of S.ents) {
         if (e.dead || e.team === 'enemy' || e.team === 'npc' || e.evading) continue;
-        if (e.lvl >= m.lvl + 4 && !m.boss) continue;           // too strong to bother
+        if (X.noAggro && X.noAggro(m, e)) continue;   // Build 17: disguises, stealth, borrowed shapes
+        if (e.lvl >= m.lvl + 4 && !m.boss && !m.q17) continue;           // too strong to bother
         const ar = M.aggro * (e.sit ? 1.2 : 1) + (m.lvl - e.lvl) * .8;
         if (Math.abs(e.x - m.x) > ar || Math.abs(e.z - m.z) > ar) continue;
         if (M.aquatic && depthAt(e.x, e.z) < 1.2) continue;
