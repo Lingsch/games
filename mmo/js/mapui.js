@@ -152,10 +152,10 @@ export function marks() {
       const offer = Game.nextOffer(e.giver), ins = Game.turnInsFor(e.giver);
       out.push({ layer: 'givers', type: 'giver', mk, x: e.x, z: e.z, e, story: mk === '!' ? offer?.story : ins[0]?.story,
         title: e.name, sub: e.title || 'Quest giver',
-        info: ins.length ? `Ready to hand in: ${ins.map(q => esc(q.name)).join(', ')}` : offer ? `New quest: ${esc(offer.name)}${offer.story ? ' (story)' : ''}` : 'Nothing for you right now.' });
+        info: ins.length ? `Ready to hand in: ${ins.map(q => `${esc(q.name)} (level ${q.lvl})`).join(', ')}` : offer ? `New quest: ${esc(offer.name)} · level ${offer.lvl}${offer.needLvl && offer.needLvl > (S.hero?.lvl || 0) ? ` (needs level ${offer.needLvl})` : ''}${offer.story ? ' (story)' : ''}` : 'Nothing for you right now.' });
     } else if (e.vendor || e.armory || e.banker || e.bindstone) {
       out.push({ layer: 'services', type: 'svc', icon: e.vendor ? '💰' : e.armory ? '⚔️' : e.banker ? '🏦' : '✦', x: e.x, z: e.z, e, title: e.name, sub: e.title || '',
-        info: e.vendor ? 'Buy supplies, sell loot.' : e.armory ? 'Gear and weapons for your classes.' : e.banker ? 'Your bank: shared by every class.' : 'Waystone: bind here, or travel to any town you\'ve found.' });
+        info: e.vendor ? 'Buy supplies, sell junk, repair your gear.' : e.armory ? 'Gear and weapons for your classes.' : e.banker ? 'Your bank: shared by every class.' : 'Waystone: bind here, or travel to any town you\'ve found.' });
     } else if (e.storyNpc && !e.prop && e.team === 'npc') {
       out.push({ layer: 'givers', type: 'npc', x: e.x, z: e.z, e, title: e.name, sub: e.title || 'Villager', info: 'Tap them in the world to talk.' });
     }

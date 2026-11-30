@@ -1,17 +1,22 @@
 // Player settings: camera and touch, interface and text size, graphics quality. Kept on this device.
 import * as R from './render.js';
 const KEY = 'mmo-settings';
-export const SET = { camSpeed: 1, joySize: 1, tapSens: 1, ui: 1, text: 1, gfx: 'high', loot: 'roll', fps: 60 };
+export const SET = { camSpeed: 1, joySize: 1, tapSens: 1, ui: 1, text: 1, gfx: 'high', loot: 'roll', fps: 60, autoLoot: 'on', bar2: 'off', meter: 'off', runBtn: 'off', sprint: 'on', keys: {}, hud: {} };
 try { Object.assign(SET, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { }
 export const OPTS = {
   camSpeed: ['Camera speed', [['Slow', .6], ['Normal', 1], ['Fast', 1.5], ['Very fast', 2.1]]],
   joySize: ['Joystick size', [['Small', .8], ['Normal', 1], ['Large', 1.25], ['Huge', 1.5]]],
   tapSens: ['Tap sensitivity', [['Precise', .75], ['Normal', 1], ['Forgiving', 1.4]]],
-  ui: ['Interface size', [['Small', .85], ['Normal', 1], ['Large', 1.15], ['Huge', 1.3]]],
+  ui: ['Interface size', [['Tiny', .75], ['Small', .85], ['Normal', 1], ['Large', 1.15], ['Huge', 1.3]]],
   text: ['Text size', [['Small', .9], ['Normal', 1], ['Large', 1.2], ['Huge', 1.4]]],
   gfx: ['Graphics quality', [['Low', 'low'], ['Medium', 'medium'], ['High', 'high']]],
   fps: ['Frame rate', [['60', 60], ['30 (cooler, saves battery)', 30]]],
   loot: ['Gear from bodies you open', [['Need or greed', 'roll'], ['I hand it out', 'master']]],
+  autoLoot: ['Auto-loot bodies after a fight', [['On', 'on'], ['Off', 'off']]],
+  bar2: ['Second action bar', [['Off', 'off'], ['On', 'on']]],
+  meter: ['Damage & healing meter', [['Off', 'off'], ['On', 'on']]],
+  runBtn: ['Auto-run button on screen (R on a keyboard)', [['Off', 'off'], ['On', 'on']]],
+  sprint: ['Run faster in towns', [['On', 'on'], ['Off', 'off']]],
 };
 // Build 13.4: dynamic resolution, the way console games hold their frame rate. When frames run slow for a couple of seconds the
 // picture is drawn at a slightly lower resolution (never below 60% of the setting); after a long smooth stretch it climbs back.

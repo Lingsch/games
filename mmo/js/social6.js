@@ -203,9 +203,9 @@ X.tick.push(dt => {
     const fair = l.mat ? matPrice(l.mat) * l.n : fairGear(l.item), ratio = l.price / Math.max(1, fair);
     const chance = ratio <= .8 ? .6 : ratio <= 1.05 ? .3 : ratio <= 1.4 ? .12 : ratio <= 2 ? .04 : .005;
     if (Math.random() < chance) {
-      l.sold = true; const got = Math.floor(l.price * .95); S.gold += got; S.ext.cnt = S.ext.cnt || {}; S.ext.cnt.sold = (S.ext.cnt.sold || 0) + 1;
+      l.sold = true; const got = Math.floor(l.price * .95); if (X.mailGold) X.mailGold(got, 'The Auction House', `Sold: ${l.mat ? l.n + ' ' + Craft.MATS[l.mat].name : l.item.name}`, `Your listing sold for ${l.price} gold. Here is ${got}, after the house's cut.`); else S.gold += got; S.ext.cnt = S.ext.cnt || {}; S.ext.cnt.sold = (S.ext.cnt.sold || 0) + 1;
       if (l.mat) a.price[l.mat] = clamp((a.price[l.mat] ?? 1) * .96, .4, 3);
-      chat('sys', null, `Auction house: ${pick(S.fakes.length ? S.fakes : [{ name: 'A buyer' }]).name} bought your ${l.mat ? l.n + ' ' + Craft.MATS[l.mat].name : l.item.name} for ${l.price} gold. You receive ${got} after the house's cut.`);
+      chat('sys', null, `Auction house: ${pick(S.fakes.length ? S.fakes : [{ name: 'A buyer' }]).name} bought your ${l.mat ? l.n + ' ' + Craft.MATS[l.mat].name : l.item.name} for ${l.price} gold. ${X.mailGold ? `${got} gold is waiting in your mailbox.` : `You receive ${got} after the house's cut.`}`);
     }
   }
   a.mine = a.mine.filter(l => !l.sold || S.time - (l.t || 0) < 3600).filter(l => !l.sold);

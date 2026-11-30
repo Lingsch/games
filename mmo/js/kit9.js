@@ -173,7 +173,7 @@ export function minimap(colorAt) {
 
 // ---------- instanced dungeons, from three floor plans ----------
 // every plan's entrance is at the top (z 52-74); packs and bosses are slotted into its rooms in order
-const PLANS = {
+export const PLANS = {
   nave: { rects: [[-8, 52, 8, 74], [-3, 38, 3, 52], [-18, 6, 18, 38], [-4, -6, 4, 6], [-26, -50, 26, -6], [-44, -40, -26, -16], [26, -40, 44, -16], [-3, -62, 3, -50], [-20, -92, 20, -62]],
     doors: [[0, 52], [0, 38], [0, 6], [0, -6], [-26, -28], [26, -28], [0, -50], [0, -62]],
     packs: [[-4, 60], [-10, 28], [10, 16], [-16, -20], [16, -20], [-38, -34], [38, -34], [-10, -40]], bosses: [[0, 22], [-36, -24], [36, -24], [0, -30], [0, -80]], props: [[-12, 30], [12, 30], [-12, 14], [12, 14], [-20, -14], [20, -14], [-20, -42], [20, -42], [-14, -80], [14, -80]] },
@@ -188,6 +188,7 @@ const PLANS = {
 export function defineDungeon(d) {
   const pl = PLANS[d.plan];
   INSTANCES[d.key] = INSTANCES[d.key] || { parent: d.parent, name: d.name };
+  Object.assign(INSTANCES[d.key], { lvl: d.lvl, plan: d.plan, raid: !!d.raid });   // Build 16f: for the dungeon journal
   ZONE_SIZE[d.key] = ZONE_SIZE[d.key] || 150;
   DBOSSES[d.key] = d.bosses.slice();
   if (!FINALS.includes(d.bosses[d.bosses.length - 1])) FINALS.push(d.bosses[d.bosses.length - 1]);

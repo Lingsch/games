@@ -96,7 +96,7 @@ function drawRolls() {
     return `<div class="roll" data-id="${r.id}" style="--c:${RARITY[it.rarity].c}"><b>${esc(it.name)}</b><small>${SLOT_NAMES[it.slot] || it.slot} · L${it.lvl}${can ? (it.book ? '' : !cmp || up > 0 ? ' · <i class="up">upgrade</i>' : ' · <i class="down">sidegrade</i>') : ' · ' + esc(it.book && it.book.cls === S.heroCls ? (X.whyNot(S.hero, it.book.cls, it.book.key, it.book.rank) || '').replace(/\.$/, '').toLowerCase() : 'not for you')}</small><small class="dim">${esc(statLine(it))}</small>
       <div class="rb"><button data-k="need" ${can ? '' : 'disabled'}>🎲 Need</button><button data-k="greed">💰 Greed</button><button data-k="pass">Pass</button></div><i class="rt"></i></div>`; }).join('') + (rolls.length > 3 ? `<div class="dim" style="font-size:11px;text-align:center">+${rolls.length - 3} more</div>` : '');
 }
-X.rollsOpen = () => rolls.length;
+X.rollsOpen = () => rolls.length; X.rollsList = () => rolls;
 X.rollItems = (items, from) => { for (const it of items) rolls.push({ it, t: ROLL_T, from, id: ++rollId }); drawRolls(); };
 
 // ---------- stats: you and everyone with you ----------

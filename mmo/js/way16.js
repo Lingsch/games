@@ -132,4 +132,4 @@ export function open(n) {
     }
   });
 }
-X.waystone = open; X.giverZone = giverZone;
+X.waystone = open; X.giverZone = giverZone; X.zoneName = zoneName;

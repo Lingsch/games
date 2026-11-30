@@ -33,7 +33,7 @@ export function canWear(cls, it) {
 export function applyGear(e, set) {
   e.gearPow = e.gearSta = e.gearArm = e.gearCrit = 0; const g = e.g13 = {};
   const sets = {};
-  for (const k in set) { const it = set[k]; if (!it) continue; if (it.stats?.pow) splitPow(it, e.cls, 1); const s = it.stats; e.gearPow += mainVal(s, e.cls); e.gearSta += s.sta || 0; e.gearArm += s.arm || 0; e.gearCrit += s.crit || 0; for (const q of SEC_KEYS) if (s[q]) g[q] = (g[q] || 0) + s[q]; if (it.set) sets[it.set] = (sets[it.set] || 0) + 1; }
+  for (const k in set) { const it = set[k]; if (!it || it.dur === 0) continue; if (it.stats?.pow) splitPow(it, e.cls, 1); const s = it.stats; e.gearPow += mainVal(s, e.cls); e.gearSta += s.sta || 0; e.gearArm += s.arm || 0; e.gearCrit += s.crit || 0; for (const q of SEC_KEYS) if (s[q]) g[q] = (g[q] || 0) + s[q]; if (it.set) sets[it.set] = (sets[it.set] || 0) + 1; }
   // armour sets: bonuses at 2 and 4 pieces (a set's Power counts as your main stat)
   for (const [id, n] of Object.entries(sets)) for (const [need, b] of Object.entries(SETS[id]?.bonus || {})) if (n >= +need) { e.gearPow += mainVal(b, e.cls); e.gearSta += b.sta || 0; e.gearCrit += b.crit || 0; for (const q of SEC_KEYS) if (b[q]) g[q] = (g[q] || 0) + b[q]; }
   e.hasShield = set.off?.type === 'shield';
@@ -217,7 +217,8 @@ const tankOf = () => S.party.find(p => !p.isHero && !p.dead && CLASSES[p.cls].ro
 export function campOrder(mode) {
   const h = S.hero, tank = tankOf();
   if (!tank) { chat('sys', null, CLASSES[S.heroCls].role === 'tank' ? "You're the tank: lead the way in yourself." : 'You need a tank in your group to pull or clear a camp.'); return; }
-  const t0 = S.target && S.target.mob && !S.target.dead && Cb.isEnemy(h, S.target) ? S.target : S.ents.filter(m => m.mob && !m.dead && !m.remove && Cb.isEnemy(h, m) && !m.charmed && dist(m, h) < 50).sort((a, b) => dist(a, h) - dist(b, h))[0];
+  const mk = S.ents.filter(m => m.mob && m.mark && !m.dead && !m.remove).sort((a, b) => a.mark - b.mark)[0];   // Build 16f: marked first
+  const t0 = S.target && S.target.mob && !S.target.dead && Cb.isEnemy(h, S.target) ? S.target : mk ? mk : S.ents.filter(m => m.mob && !m.dead && !m.remove && Cb.isEnemy(h, m) && !m.charmed && dist(m, h) < 50).sort((a, b) => dist(a, h) - dist(b, h))[0];
   if (!t0) { chat('sys', null, 'No camp nearby. Walk closer to the enemies you want cleared.'); return; }
   // the camp is everything that spawns with this enemy, or everything close around it
   const mates = t0.camp ? S.ents.filter(m => m.mob && !m.dead && m.camp === t0.camp) : [t0];
@@ -241,7 +242,7 @@ function campTick() {
     const ready = S.party.every(p => p.dead || (p.hp > p.maxHp * .7 && !(p.resType === 'mana' && p.res < p.resMax * .45)));
     if (!ready) { if (!o.said.rest) { o.said.rest = 1; chat('party', tank.name, 'Resting up before the next pull.'); } return; }
     o.said.rest = 0;
-    const t = left.sort((a, b) => Math.hypot(a.x - o.spot.x, a.z - o.spot.z) - Math.hypot(b.x - o.spot.x, b.z - o.spot.z))[0];
+    const t = left.sort((a, b) => (a.mark || 99) - (b.mark || 99) || Math.hypot(a.x - o.spot.x, a.z - o.spot.z) - Math.hypot(b.x - o.spot.x, b.z - o.spot.z))[0];
     tank.pull = { tgt: t, phase: 'go', spot: { ...o.spot } };
   }
 }
@@ -753,7 +754,9 @@ function questProgress(mob, near) {
 }
 
 // ---------- bags and loot ----------
-export function addToBag(it, back) { if (S.bag.length >= 30) { chat('sys', null, 'Your bags are full.'); return false; } if (it?.stats?.pow) splitPow(it, null); S.bag.push(it); if (!back) autoOnLoot(it); return true; }
+export function addToBag(it, back) {
+  if (it?.junk && it.slot === 'junk') { const same = S.bag.find(b => b.junk && b.slot === 'junk' && b.name === it.name); if (same) { same.n = (same.n || 1) + (it.n || 1); same.value += it.value; return true; } }   // Build 16f: trade goods stack
+  if (S.bag.length >= 30) { if (!back && X.mailItem) { X.mailItem(it, 'Your bags were full'); return true; } chat('sys', null, 'Your bags are full.'); return false; } if (it?.stats?.pow) splitPow(it, null); S.bag.push(it); if (!back) autoOnLoot(it); return true; }
 // ---------- gear focus: sorting and auto-equip (Build 13) ----------
 // The game has four gear stats. Power is both strength and magic: every class's attacks and spells scale off it.
 export const splitStats = it => splitPow(it, null);
@@ -775,7 +778,7 @@ export const itemScore = (it, W) => it && it.stats ? Object.entries(it.stats).re
 const wearable = it => it && it.stats && GEAR_SLOTS.includes(it.slot) && !it.book && !it.junk && canWear(S.heroCls, it);
 function loadScore(set, W) {
   let s = 0; const sets = {};
-  for (const k in set) { const it = set[k]; if (!it) continue; s += itemScore(it, W); if (it.set) sets[it.set] = (sets[it.set] || 0) + 1; }
+  for (const k in set) { const it = set[k]; if (!it || it.dur === 0) continue; s += itemScore(it, W); if (it.set) sets[it.set] = (sets[it.set] || 0) + 1; }
   for (const [id, n] of Object.entries(sets)) for (const [need, b] of Object.entries(SETS[id]?.bonus || {})) if (n >= +need) s += itemScore({ stats: b }, W);
   return s;
 }

@@ -131,7 +131,7 @@ export function takeSmall(it, quiet) {
   const say = t => quiet || chat('loot', null, t);
   if (it.pot) { S.pots[it.pot] = (S.pots[it.pot] || 0) + 1; say(`You take a ${it.name}.`); return true; }
   if (it.mat) { Craft.addMat(it.mat, it.n || 1, true); say(`You take ${it.n > 1 ? it.n + ' ' : 'a '}${it.name}${it.n > 1 ? 's' : ''}.`); return true; }
-  if (it.junk) { if (S.bag.length >= 30) return false; S.bag.push(it); say(`You take ${it.name}.`); return true; }
+  if (it.junk) { const same = S.bag.find(b => b.junk && b.slot === 'junk' && b.name === it.name && it.slot === 'junk'); if (same) { same.n = (same.n || 1) + 1; same.value += it.value; say(`You take ${it.name}.`); return true; } if (S.bag.length >= 30) return false; S.bag.push(it); say(`You take ${it.name}.`); return true; }
   return false;
 }
 X.takeSmall = takeSmall; X.isSmall = it => !!(it.pot || it.mat || it.junk);

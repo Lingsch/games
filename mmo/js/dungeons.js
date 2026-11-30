@@ -209,6 +209,7 @@ valeHooks.build = a => {
 
 // ---------- instanced dungeons: floor plans made of rooms and tunnels ----------
 export function buildInstance(seed, plan) {
+  X.lastPlan16 = plan;   // Build 16f: the journal draws its map from this
   const C = 2;                              // the floor grid, in world units
   const inFloor = (x, z) => plan.rects.some(([x0, z0, x1, z1]) => x >= x0 && x <= x1 && z >= z0 && z <= z1);
   // heights: flat floor inside, a rock face rising outside

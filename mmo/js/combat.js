@@ -491,7 +491,7 @@ function finish(e, key, tt) {
   e.res -= costOf(e, ab);
   if (ab.cd) e.cds[key] = ab.cd * cdMul(e, ab);
   if (ab.kind === 'ult') e.ult = 0;
-  e.lastCast = S.time; e.anim.atk = 1; e.sit = false;
+  e.lastCast = S.time; e.lastAb = key; e.anim.atk = 1; e.sit = false;
   if (ab.tgt === 'enemy' && tt && !e.autoOn && (e !== S.hero || S.ext?.autoAtk !== false || X.heroNoAtk?.()) && (CLASSES[e.cls].res !== 'mana' || e.cls === 'bard' || hasBuff(e, 'cat') || hasBuff(e, 'bear'))) { e.target = tt; e.autoOn = true; }
   if (key === 'aimed' && hasBuff(e, 'deadeye')) { e.buffs = e.buffs.filter(b => b.id !== 'deadeye'); curRank = rankMul(e, ab); fxSrc = e; aoeN = 0; ccN = 0; try { CLASSES.longwatch.abilities.aimed.fx(C, e, tt); } finally { curRank = 1; fxSrc = null; aoeN = 0; } const p = projectiles[projectiles.length - 1]; if (p) p.opts = { ...p.opts, sureCrit: true }; }
   else { curRank = rankMul(e, ab); fxSrc = e; aoeN = 0; ccN = 0; try { ab.fx(C, e, tt, ab); } finally { curRank = 1; fxSrc = null; aoeN = 0; } }
@@ -569,7 +569,7 @@ export function kill(e, src) {
 }
 let hooks = { onHumanDeath: () => { }, onMobDeath: () => { }, onLevel: () => { } };
 export function setHooks(h) { hooks = { ...hooks, ...h }; }
-function onHumanDeath(e, src) { hooks.onHumanDeath(e, src); }
+function onHumanDeath(e, src) { hooks.onHumanDeath(e, src); for (const f of X.humanDeath || []) f(e, src); }
 function mobDied(e, src) {
   e.threat.clear(); e.engaged = false;
   // who gets credit: the party or fake group that tagged it

@@ -1,6 +1,6 @@
 // The HUD, touch and keyboard input, nameplates, and every panel.
 import * as THREE from './three.js';
-import { S, WH, TAU, clamp, dist, fct, chat, X } from './core.js';
+import { S, WH, TAU, clamp, dist, fct, chat, X, pick } from './core.js';
 import { cam } from './render.js';
 import { world, hgt, regionAt, REGION_NAMES } from './world.js';
 import { CLASSES, CLASS_KEYS, FAMILIES, MOBS, QUESTS, GIVERS, ELEMENTS, RARITY, SLOTS, SLOT_NAMES, POTIONS, xpNeed, defaultBar, MAX_LVL, roleOf, rankOf, rankName, BOOK, WTYPE, BASE_NAMES, SETS, STAT_NAMES, PCT_STATS, mainsOf } from './data.js';
@@ -38,8 +38,11 @@ const keyEls = [];
 let swapPick = -1;
 function buildKeys() {
   const box = $('keys'); box.innerHTML = '';
+  let box2 = $('keys2');
+  if (!box2) { const st = document.createElement('div'); st.id = 'keyStack'; box.parentElement.insertBefore(st, box); box2 = document.createElement('div'); box2.id = 'keys2'; st.appendChild(box2); st.appendChild(box); }
+  box2.innerHTML = '';
   keyEls.length = 0;
-  for (let i = 0; i < 12; i++) {
+  for (let i = 0; i < 24; i++) {
     const b = document.createElement('button'); b.className = 'k'; b.innerHTML = '<span class="ic"></span><span class="sw"></span><span class="num"></span><span class="uf"></span><span class="lab"></span>';
     let pressT = 0, longT = null;
     b.addEventListener('pointerdown', ev => { ev.stopPropagation(); pressT = performance.now(); longT = setTimeout(() => { longT = null; showTip(i, b); }, 450); });
@@ -48,7 +51,8 @@ function buildKeys() {
     // Build 16e: on a PC, resting the mouse on a button says what it is
     b.addEventListener('pointerenter', ev => { if (ev.pointerType === 'mouse') showTip(i, b); });
     b.addEventListener('pointermove', ev => { if (ev.pointerType === 'mouse' && $('tip').classList.contains('hide') && !ev.buttons) showTip(i, b); });
-    box.appendChild(b); keyEls.push(b);
+    b.insertAdjacentHTML('beforeend', '<span class="hk"></span>');
+    (i < 12 ? box : box2).appendChild(b); keyEls.push(b);
   }
 }
 // a spell's rank: I as learned, II ten levels later, then Adept and Master from tomes
@@ -57,27 +61,37 @@ const RK_ROMAN = ['', 'I', 'II', 'A1', 'A2', 'A3', 'A4', 'M1', 'M2', 'M3', 'M4']
 export const spellTier = (h, ab) => !ab || !h ? 1 : BOOK.code ? BOOK.code(h, ab) : rankOf(h, ab) + (BOOK.rank(h, ab) || 0);
 const rkBadge = t => t > 1 ? `<span class="rk" style="--rk:${RK_COL[t]}">${RK_ROMAN[t]}</span>` : '';
 function barOf() { return S.bar[S.heroCls] || (S.bar[S.heroCls] = defaultBar(S.heroCls)); }
+// Build 16f: a second bar, kept per class, shown when it's switched on in the menu
+function barOf2() { const b = (S.ext.bar2 = S.ext.bar2 || {}); return b[S.heroCls] || (b[S.heroCls] = Array(12).fill(null)); }
+const learned = k => k && (k === 'attack' || (CLASSES[S.heroCls].abilities[k] && CLASSES[S.heroCls].abilities[k].lvl <= S.hero.lvl));
 // the bar shows only what you've learned, packed in your chosen order
-function shownBar() {
-  const h = S.hero;
-  return barOf().filter(k => k && (k === 'attack' || (CLASSES[S.heroCls].abilities[k] && CLASSES[S.heroCls].abilities[k].lvl <= h.lvl)));
+function shownBar() { return barOf().filter(learned); }
+function shownBar2() { return SET.bar2 === 'on' ? barOf2().filter(learned) : []; }
+const keyAt = i => i < 12 ? shownBar()[i] : shownBar2()[i - 12];
+const hasAtk = () => shownBar().includes('attack') || shownBar2().includes('attack');
+// Build 16f: with a friend targeted (say, the tank), your attacks go at whatever they're fighting
+export function assistOf(t) {
+  const h = S.hero; if (!t || t.dead || !h) return null;
+  if (Cb.isEnemy(h, t)) return null;
+  const v = t.target; return (t.cls || t.pet) && v && !v.dead && v.mob && Cb.isEnemy(h, v) && !v.evading ? v : null;
 }
+const foeOf = t => t && !t.dead && S.hero && Cb.isEnemy(S.hero, t) ? t : assistOf(t);
 // Build 16e: auto attack is a switch that stays where you put it
 export const autoPref = () => S.ext?.autoAtk !== false;
-X.heroNoAtk = () => !shownBar().includes('attack');
+X.heroNoAtk = () => !hasAtk();
 function stickyAuto() {
   const h = S.hero; if (!h || h.dead) return;
-  if (!shownBar().includes('attack')) return;   // no Attack button on the bar: you swing only when you ask to
+  if (!hasAtk()) return;   // no Attack button on the bar: you swing only when you ask to
   if (!autoPref()) { if (h.autoOn) h.autoOn = false; return; }
-  const t = S.target;
-  if (!h.autoOn && t && t.mob && !t.dead && Cb.isEnemy(h, t) && !t.evading && (t.engaged || t.target === h) && !(h.feignT > S.time)) { h.target = t; h.autoOn = true; }
+  const t = foeOf(S.target);
+  if (t && t.mob && !t.evading && (t.engaged || t.target === h) && !(h.feignT > S.time) && (!h.autoOn || (h.target !== t && t !== S.target))) { h.target = t; h.autoOn = true; }
 }
 export function pressKey(i) {
-  const key = shownBar()[i]; if (!key || !S.hero || S.hero.dead) return;
+  const key = keyAt(i); if (!key || !S.hero || S.hero.dead) return;
   const h = S.hero;
   let t = S.target;
   const ab = Cb.abilityOf(h, key);
-  if ((key === 'attack' || ab?.tgt === 'enemy') && (!t || t.dead || !Cb.isEnemy(h, t))) { t = autoTarget(); if (t) setTarget(t); }
+  if (key === 'attack' || ab?.tgt === 'enemy') { const via = assistOf(t); if (via) t = via; else if (!t || t.dead || !Cb.isEnemy(h, t)) { t = autoTarget(); if (t) setTarget(t); } }
   if (key === 'attack') {
     S.ext.autoAtk = !autoPref();
     if (!S.ext.autoAtk) h.autoOn = false; else if (t && Cb.isEnemy(h, t) && !t.dead) { h.target = t; h.autoOn = true; if (t.mob && !t.engaged) Cb.addThreat?.(t, h, 1); }
@@ -88,7 +102,7 @@ export function pressKey(i) {
   if (why) err(why);
 }
 function showTip(i, el) {
-  const key = shownBar()[i]; if (!key) return;
+  const key = keyAt(i); if (!key) return;
   const tip = $('tip');
   if (key === 'attack') tip.innerHTML = `<b>Auto Attack · ${autoPref() ? 'ON' : 'OFF'}</b><br>Tap to turn it ${autoPref() ? 'off' : 'on'}. It stays that way: while on, you swing at whatever you're fighting.`;
   else { const ab = CLASSES[S.heroCls].abilities[key]; const c = Cb.costOf(S.hero, ab); tip.innerHTML = `<b>${esc(rankName(S.hero, ab))}</b> ${ab.kind === 'ult' ? '· Ultimate' : ''}<br>${esc(ab.desc)}<br><span class="dim">${c ? c + ' ' + S.hero.resType + ' · ' : ''}${ab.cast ? ab.cast + ' s cast' : 'Instant'}${ab.cd ? ' · ' + ab.cd + ' s cooldown' : ''}</span>`; }
@@ -97,15 +111,19 @@ function showTip(i, el) {
 }
 function hideTip() { $('tip').classList.add('hide'); }
 let lastBarSig = '';
+export const refreshKeysPub = () => refreshKeys(true);
 function refreshKeys(force) {
-  const h = S.hero, bar = shownBar(), sig = S.heroCls + bar.map(k => k + (k === 'attack' ? '' : spellTier(h, CLASSES[S.heroCls].abilities[k]))).join(',');
+  const h = S.hero, b1 = shownBar(), b2 = shownBar2(), bar = [...b1, ...Array(12 - b1.length).fill(null), ...b2];
+  const sig = S.heroCls + SET.bar2 + (X.keyLabel ? X.keyLabel('sig') : '') + bar.map(k => k + (!k || k === 'attack' ? '' : spellTier(h, CLASSES[S.heroCls].abilities[k]))).join(',');
   if (force || sig !== lastBarSig) {
     lastBarSig = sig;
     // the bar is only as tall as it needs to be
-    const wide = innerWidth / innerHeight >= 4 / 3, rows = wide ? 1 : Math.max(1, Math.ceil(bar.length / 6));
-    document.documentElement.style.setProperty('--barH', `calc(var(--key)*${rows} + ${(rows - 1) * 4}px)`);
+    const wide = innerWidth / innerHeight >= 4 / 3, rw = n => !n ? 0 : wide ? 1 : Math.max(1, Math.ceil(n / 6)), rows = Math.max(1, rw(b1.length)) + rw(b2.length);
+    document.body.classList.toggle('bar2', b2.length > 0); $('keys2').style.display = b2.length ? '' : 'none';
+    document.documentElement.style.setProperty('--barH', `calc(var(--key)*${rows} + ${(rows - 1) * 5}px)`);
     keyEls.forEach((el, i) => {
       const key = bar[i];
+      el.querySelector('.hk').textContent = key && X.keyLabel ? X.keyLabel(i) : '';
       el.style.display = key ? '' : 'none';
       if (!key) return;
       el.classList.toggle('ultk', CLASSES[S.heroCls].abilities[key]?.kind === 'ult');
@@ -118,17 +136,21 @@ function refreshKeys(force) {
     });
   }
   bar.forEach((key, i) => {
+    if (!key) return;
     const el = keyEls[i];
     if (key === 'attack') { el.classList.toggle('on', autoPref()); el.classList.toggle('swing', h.autoOn); el.querySelector('.sw').style.setProperty('--p', '0%'); el.querySelector('.num').textContent = ''; return; }
     const ab = CLASSES[S.heroCls].abilities[key];
     const cd = h.cds[key] || 0;
-    const why = Cb.cantUse(h, key, S.target);
+    const why = Cb.cantUse(h, key, ab.tgt === 'enemy' ? assistOf(S.target) || S.target : S.target);
     el.classList.toggle('no', (why && why.startsWith('Not enough')) || (ab.kind === 'ult' && h.ult < 100));
     el.classList.toggle('oor', why === 'Out of range' || why === 'Not in line of sight' || why === 'Must be behind the target');
     el.classList.toggle('ultready', ab.kind === 'ult' && h.ult >= 100);
     const p = cd > 0 ? cd / ab.cd : (ab.gcd !== false && h.gcdT > 0 ? h.gcdT / 1.5 : 0);
     el.querySelector('.sw').style.setProperty('--p', (p * 100).toFixed(1) + '%');
-    el.querySelector('.num').textContent = cd > 1 ? Math.ceil(cd) : '';
+    // Build 16f: seconds left on every cooldown, tenths in the last three, and a flash the moment it's back
+    const ct = cd > .05 ? (cd < 3 ? cd.toFixed(1) : String(Math.ceil(cd))) : '', ne = el.querySelector('.num'); if (ne.textContent !== ct) ne.textContent = ct;
+    if (el._cd > .4 && cd <= 0) { el.classList.remove('rdy'); void el.offsetWidth; el.classList.add('rdy'); }
+    el._cd = cd;
     el.querySelector('.uf').style.width = ab.kind === 'ult' ? h.ult + '%' : '0';
   });
 }
@@ -223,21 +245,40 @@ function tapEntity(e) {
   setTarget(e);
 }
 const keys = {};
+// Build 16f: every key can be rebound (Menu → Keys); bar 2 sits on Shift+1 to Shift+=
+const KB_CODES = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0', 'Minus', 'Equal'];
+export const KB_DEF = { ...Object.fromEntries(KB_CODES.flatMap((c, i) => [['b1_' + i, c], ['b2_' + i, 'shift+' + c]])), act: 'KeyF', map: 'KeyM', sit: 'KeyX', tgt: 'Tab', run: 'KeyR', mark: 'KeyZ', ready: 'KeyY' };
+export const KB_NAME = { act: 'Talk / loot / use', map: 'Map', sit: 'Sit / stand', tgt: 'Next enemy target', run: 'Auto-run', mark: 'Mark target for the pull', ready: 'Ready check' };
+export const binds = () => ({ ...KB_DEF, ...(SET.keys || {}) });
+export const comboOf = ev => (ev.ctrlKey ? 'ctrl+' : '') + (ev.altKey ? 'alt+' : '') + (ev.shiftKey && !/^Shift/.test(ev.code) ? 'shift+' : '') + ev.code;
+export const comboName = c => !c ? '—' : c.replace(/shift\+/, 'Shift+').replace(/ctrl\+/, 'Ctrl+').replace(/alt\+/, 'Alt+').replace(/Digit|Key|Numpad/, '').replace('Minus', '-').replace('Equal', '=').replace('Bracket', '').replace('Backquote', '`');
+X.keyLabel = i => i === 'sig' ? JSON.stringify(SET.keys || {}) : comboName(binds()[(i < 12 ? 'b1_' : 'b2_') + (i % 12)]);
+export let kbCapture = null; export const setCapture = f => { kbCapture = f; };
+function runAction(a) {
+  if (/^b[12]_/.test(a)) { if (S.running && !sheetOpen()) pressKey((a[1] === '2' ? 12 : 0) + +a.slice(3)); return; }
+  if (a === 'tgt') cycleTarget();
+  if (a === 'act') doAct();
+  if (a === 'map') { if (MapUI.isOpen()) MapUI.closeBig(); else openMap(); }
+  if (a === 'sit') toggleSit();
+  if (a === 'run') S.autorun = !S.autorun;
+  if (X.keyAction) X.keyAction(a);
+}
 function onKey(ev, down) {
   if (ev.target.tagName === 'INPUT' || ev.target.tagName === 'TEXTAREA') return;
   const k = ev.key.toLowerCase(); keys[k] = down;
   if (!down) return;
-  if (k === 'tab') { ev.preventDefault(); cycleTarget(); }
-  const map = '1234567890-='; const i = map.indexOf(k); if (i >= 0 && S.running && !sheetOpen()) pressKey(i);
+  if (kbCapture) { ev.preventDefault(); kbCapture(ev); return; }
+  if ((k === 'w' || k === 'arrowup') && S.autorun) S.autorun = false;
+  const c = comboOf(ev), B = binds(), a = Object.keys(B).find(x => B[x] === c);
+  if (a) { if (c === 'Tab' || ev.shiftKey) ev.preventDefault(); if (!ev.repeat) runAction(a); return; }
   if (k === 'escape') { if (!$('sheet').classList.contains('hide')) closeSheet(); else S.target = null; }
-  if (k === 'f') doAct();
-  if (k === 'm') { if (MapUI.isOpen()) MapUI.closeBig(); else openMap(); }
-  if (BOOK_KEYS[k] && !ev.ctrlKey && !ev.metaKey) { const t = BOOK_KEYS[k]; if (sheetOpen() && $('sheetIn').classList.contains('book') && bookTab === t) closeSheet(); else openBook(t); }
-  if (k === 'x') toggleSit();
+  if (BOOK_KEYS[k] && !ev.ctrlKey && !ev.metaKey && !ev.shiftKey) { const t = BOOK_KEYS[k]; if (sheetOpen() && $('sheetIn').classList.contains('book') && bookTab === t) closeSheet(); else openBook(t); }
 }
 export function pollInput() {
   let mx = input.mx, mz = input.mz;
   if (keys.w || keys.arrowup) mz -= 1; if (keys.s || keys.arrowdown) mz += 1;
+  // Build 16f: auto-run keeps you going forward; steer with A/D or the stick, pull back (or press forward) to stop
+  if (S.autorun) { if (keys.s || keys.arrowdown || input.mz > .35 || S.hero?.dead || S.scene) S.autorun = false; else mz = Math.min(mz, 0) - 1; }
   if (keys.a) mx -= 1; if (keys.d) mx += 1;
   if (keys.q || keys.arrowleft) { S.camYaw += .04; input.lastDragT = S.time; } if (keys.e || keys.arrowright) { S.camYaw -= .04; input.lastDragT = S.time; }
   const l = Math.hypot(mx, mz); if (l > 1) { mx /= l; mz /= l; }
@@ -291,6 +332,7 @@ function interact(n) {
   if (dist(S.hero, n) > 8) { toast('Too far away'); return; }
   if (n.prop) { propUse(Game.inspect(n)); return; }
   if (n.bindstone && X.waystone) { X.waystone(n); return; }
+  if (n.mailbox && X.openMail) { X.openMail(n); return; }
   if (n.bindstone) { S.bind = { zone: S.zone, x: n.x, z: n.z + 1.5 }; const pl = placeAt(n.x, n.z); chat('sys', null, 'You are bound here.'); toast('Bound to ' + (pl ? pl.name : world.names.town)); Game.save(); return; }
   if (n.corpse) return;
   if (n.team === 'npc' || n.guard) openTalk(n);
@@ -374,7 +416,7 @@ function updateFrames() {
     cb.classList.toggle('hide', !cast);
     if (cast) { cb.firstElementChild.style.width = pct(cast.t, cast.total) + '%'; cb.lastElementChild.textContent = t.mcast ? (t.mcast.kind === 'heal' ? 'Healing chant' : 'Shadow bolt') : Cb.abilityOf(t, cast.key)?.name || ''; }
     const tot = t.target && !t.dead ? t.target : null;
-    $('tot').textContent = tot ? '→ ' + tot.name : '';
+    { const s2 = tot ? `→ ${tot === h ? 'You' : tot.name} · ${Math.round(pct(tot.hp, tot.maxHp))}%` : ''; if ($('tot').textContent !== s2) $('tot').textContent = s2; }   // Build 16f: and how they're doing
     // buttons: invite, friend, kick
     let btns = '';
     if (t.fake && !t.inParty && !t.dead) btns = `<button data-a="inv">Invite</button><button data-a="fr">${t.fake.friend ? 'Unfriend' : 'Friend'}</button>`;
@@ -412,7 +454,7 @@ function updateFrames() {
   const qn = QUESTS.filter(q => S.quests[q.id]?.state === 'done').length;
   if (qn) $('bookBtn').dataset.n = qn; else delete $('bookBtn').dataset.n;
 }
-const BUFF_ICON = { enrage: '💢', shield: '🛡️', scroll: '📜', mounted: '🐎', guildbanner: '🏳️', fed: '🍖', elixir: '🧪', frenzy: '😡', boneshield: '🦴', webbed: '🕸️', shout: '🎺', iron: '⚙️', fort: '🛐', inner: '🔆', eagle: '🦅', trueshot: '🎖️', kindle: '🕯️', eward: '🔮', shieldwall: '🧱', unbreak: '⛰️', moon: '🌙', deadeye: '👁️', slow: '🐌', root: '📌',
+const BUFF_ICON = { townstride: '👟', enrage: '💢', shield: '🛡️', scroll: '📜', mounted: '🐎', guildbanner: '🏳️', fed: '🍖', elixir: '🧪', frenzy: '😡', boneshield: '🦴', webbed: '🕸️', shout: '🎺', iron: '⚙️', fort: '🛐', inner: '🔆', eagle: '🦅', trueshot: '🎖️', kindle: '🕯️', eward: '🔮', shieldwall: '🧱', unbreak: '⛰️', moon: '🌙', deadeye: '👁️', slow: '🐌', root: '📌',
   focusmind: '🎯', wolfspirit: '🐺', markwild: '🐾', poisonblades: '🗡️', restsong: '🎼', hastesong: '🥁', haste: '⏩', ward: '🛡️', shelter: '🔯', renew: '🌱', rejuv: '🍃', wild: '🌳', regrowth: '🍀',
   bear: '🐻', cat: '🐆', chain: '🤺', untouch: '🌪️', crescendo: '🎺', empower: '💪', unbound: '🌋', treeoflife: '🌲', guard: '🛡️', evade: '💨', shadowstep: '🌑', fists: '👐', crescendo2: '🎶' };
 for (const c in CLASSES) for (const [k, a] of Object.entries(CLASSES[c].abilities)) if (!BUFF_ICON[k]) BUFF_ICON[k] = a.icon;
@@ -440,7 +482,7 @@ function updatePlates(dt) {
     if (e.prop && (dd > (e.prop.node || e.prop.station ? 10 : 22) || !Game.inspectLabel(e))) continue;
     list.push(e);
   }
-  const imp = e => e === S.target ? 3 : e.inParty || e.boss ? 2 : e.giver && questMark(e.giver) ? 1 : 0;
+  const imp = e => e === S.target ? 3 : e.inParty || e.boss || (e.mark && !e.dead) ? 2 : e.giver && questMark(e.giver) ? 1 : 0;
   for (const e of list) e._imp = imp(e);
   list.sort((a, b) => b._imp - a._imp || dist(a, h) - dist(b, h)); list.length = Math.min(list.length, 26);
   while (plates.length < list.length) { const d = document.createElement('div'); d.className = 'np'; box.appendChild(d); plates.push(d); }
@@ -474,7 +516,7 @@ function updatePlates(dt) {
       html = `${mk ? `<span class="mk">${mk}</span>` : ''}${esc(e.name)}${e.title ? `<small>${esc(e.title)}</small>` : ''}`;
     } else if (e.mob) {
       col = e.dead ? '#cfcfcf' : Cb.conColor(h.lvl, e.lvl);
-      html = `${e.dead ? '✦ ' : ''}${esc(e.name)}${e.dead ? '' : `<div class="bar"><i style="width:${pct(e.hp, e.maxHp)}%;background:var(--hp)"></i></div>`}`;
+      html = `${e.dead ? '✦ ' : ''}${e.mark && !e.dead ? `<b class="pmk">${['', '✖', '❷', '❸', '❹', '❺'][e.mark] || '✖'}</b>` : ''}${esc(e.name)}${e.dead ? '' : `<div class="bar"><i style="width:${pct(e.hp, e.maxHp)}%;background:var(--hp)"></i></div>`}`;
     } else {
       col = e.inParty ? '#8fd0ff' : e.guard ? '#c9ccd2' : '#e8e0c8';
       html = `${e.cls ? roleIcon(e.cls) + ' ' : ''}${esc(e.name)}${e.fake?.guild && !e.inParty && dist(e, h) < 18 ? `<small>&lt;${esc(e.fake.guild)}&gt;</small>` : ''}`;
@@ -519,20 +561,21 @@ export function refreshSheet() { if (!sheetRender) return; const st = $('sheetBo
 export function closeSheet() { $('sheet').classList.add('hide'); sheetRender = null; swapPick = swapPick; }
 const sheetOpen = () => !$('sheet').classList.contains('hide');
 function el(html) { const d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild || d; }
-Object.assign(X.ui, { rkBadge, spellTier, el, esc, toast, openSheet, refreshSheet, closeSheet, openBook: t => openBook(t), openTalk: n => openTalk(n), refreshKeys: f => refreshKeys(f) });
+Object.assign(X.ui, { itemHtml: (a, b) => itemHtml(a, b), rkBadge, spellTier, el, esc, toast, openSheet, refreshSheet, closeSheet, openBook: t => openBook(t), openTalk: n => openTalk(n), refreshKeys: f => refreshKeys(f) });
 function itemHtml(it, cmp) {
   const rc = RARITY[it.rarity].c, s = it.stats;
   if (s?.pow && it.slot !== 'recipe') Game.splitStats?.(it);
   const ks = [...Object.keys(s)]; if (cmp) for (const k in cmp.stats) if (!(k in s) && cmp.stats[k]) ks.push(k);
   const st = ks.map(k => { const v = s[k] || 0, dlt = cmp ? v - (cmp.stats[k] || 0) : 0; return `<span${v ? '' : ' class="dim"'}>${STAT_NAMES[k] || k} ${v}${PCT_STATS.has(k) ? '%' : ''}${cmp && dlt ? ` <i class="${dlt > 0 ? 'up' : 'down'}">${dlt > 0 ? '+' : ''}${Math.round(dlt * 10) / 10}</i>` : ''}</span>`; }).join('');
-  return `<b>${esc(it.name)}</b> <span class="dim">· ${SLOT_NAMES[it.slot]}${it.armorType ? ' · ' + it.armorType : it.type && it.type !== it.slot ? ' · ' + it.type : ''} · L${it.lvl}${it.crafted ? ' · crafted' : ''}</span><div class="st">${st}</div>${it.desc ? `<div style="font-size:12px;color:#d8c890">${esc(it.desc)}</div>` : ''}${it.ench ? `<div class="dim" style="font-size:11.5px;color:#8affff">✨ ${esc(it.ench.name)}</div>` : ''}${it.set && SETS[it.set] ? `<div style="font-size:11.5px;color:#d8b24a">Set: ${esc(SETS[it.set].name)}. ${esc(SETS[it.set].desc)}</div>` : ''}`;
+  const du = it.dur !== undefined && Game.GEAR_SLOTS.includes(it.slot) ? ` · <span style="color:${it.dur === 0 ? '#ff6a5a' : it.dur < 25 ? '#ffb03a' : 'inherit'}">${it.dur === 0 ? 'BROKEN' : 'durability ' + it.dur + '%'}</span>` : '';
+  return `<b>${esc(it.name)}${it.n > 1 ? ' ×' + it.n : ''}</b> <span class="dim">· ${SLOT_NAMES[it.slot]}${it.armorType ? ' · ' + it.armorType : it.type && it.type !== it.slot ? ' · ' + it.type : ''} · L${it.lvl}${it.crafted ? ' · crafted' : ''}${du}</span><div class="st">${st}</div>${it.desc ? `<div style="font-size:12px;color:#d8c890">${esc(it.desc)}</div>` : ''}${it.ench ? `<div class="dim" style="font-size:11.5px;color:#8affff">✨ ${esc(it.ench.name)}</div>` : ''}${it.set && SETS[it.set] ? `<div style="font-size:11.5px;color:#d8b24a">Set: ${esc(SETS[it.set].name)}. ${esc(SETS[it.set].desc)}</div>` : ''}`;
 }
 let bookTab = 'char';
 // Build 13.2: the Book, regrouped the way the big MMOs do it (FFXIV's main menu, WoW's micro-menu):
 // five groups, a sidebar on PC with hotkeys, and on phones a row of groups with that group's pages under it.
 const BOOK_GROUPS = [['hero', '🧙', 'Hero', ['char', 'classes', 'spells', 'talents', 'looks', 'deeds']], ['gear', '🎒', 'Gear', ['bags', 'trade', 'market']],
-  ['journal', '📜', 'Journal', ['quests', 'lore', 'rep', 'trials']], ['group', '⚔️', 'Group', ['friends', 'comp', 'lfg', 'raid', 'bg', 'war']], ['social', '🏰', 'Social', ['social', 'guild', 'home']]];
-const TAB_ICON = { char: '🧍', classes: '🗡️', spells: '✨', talents: '🌳', looks: '👘', deeds: '🏅', bags: '🎒', trade: '⚒️', market: '⚖️', quests: '📜', lore: '📖', rep: '🎖️', trials: '⏱️', friends: '💛', comp: '🐾', lfg: '🔍', raid: '🛡️', bg: '⚔️', war: '🚩', social: '💬', guild: '🏰', home: '🏠' };
+  ['journal', '📜', 'Journal', ['quests', 'dungeons', 'lore', 'rep', 'trials']], ['group', '⚔️', 'Group', ['friends', 'comp', 'lfg', 'raid', 'bg', 'war']], ['social', '🏰', 'Social', ['social', 'guild', 'home']]];
+const TAB_ICON = { char: '🧍', classes: '🗡️', spells: '✨', talents: '🌳', looks: '👘', deeds: '🏅', bags: '🎒', trade: '⚒️', market: '⚖️', quests: '📜', dungeons: '🗝️', lore: '📖', rep: '🎖️', trials: '⏱️', friends: '💛', comp: '🐾', lfg: '🔍', raid: '🛡️', bg: '⚔️', war: '🚩', social: '💬', guild: '🏰', home: '🏠' };
 export const BOOK_KEYS = { c: 'char', v: 'classes', b: 'bags', p: 'spells', n: 'talents', l: 'quests', o: 'friends', i: 'lfg', g: 'guild', k: 'trade', u: 'rep', h: 'home' };
 const KEY_OF = Object.fromEntries(Object.entries(BOOK_KEYS).map(([k, t]) => [t, k.toUpperCase()]));
 export function openBook(tab) {
@@ -658,27 +701,32 @@ function tabSpells(body) {
   const C = CLASSES[S.heroCls], h = S.hero, bar = barOf();
   body.appendChild(el(`<p class="dim" style="margin-top:0">Tap a spell to put it on the bar, then tap a bar slot below to place it. Swap two bar slots by tapping one, then the other. Default bars hold your active spells, then your buffs, then the ultimate.</p>`));
   const slots = el('<div id="barEdit" style="display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:10px"></div>');
-  bar.forEach((k, i) => {
+  const two = SET.bar2 === 'on', bar2 = barOf2(), slotArr = i => i < 12 ? [bar, i] : [bar2, i - 12];
+  const put = (i, v) => { const [a, j] = slotArr(i); a[j] = v; }, get = i => { const [a, j] = slotArr(i); return a[j]; };
+  const all24 = two ? [...bar, ...bar2] : bar;
+  if (two) slots.appendChild(el('<p class="dim" style="grid-column:1/-1;margin:0;font-size:12px">Bar 1 (bottom)</p>'));
+  all24.forEach((k, i) => {
+    if (two && i === 12) slots.appendChild(el('<p class="dim" style="grid-column:1/-1;margin:4px 0 0;font-size:12px">Bar 2 (top)</p>'));
     const ab = k && k !== 'attack' ? C.abilities[k] : null, known = !ab || ab.lvl <= h.lvl;
     const nm = k && known ? (k === 'attack' ? 'Auto Attack' : rankName(h, ab)) : '';
     const b = el(`<button title="${esc(nm)}" style="min-height:52px;font-size:20px;padding:2px 1px;line-height:1.05;${swapEdit === i ? 'box-shadow:0 0 0 2px var(--acc)' : ''}">${k && known ? (k === 'attack' ? '⚔️' : ab.icon) : '·'}${nm ? `<small style="display:block;font:600 9px/1.1 'Alegreya Sans',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">${esc(nm.replace(/ · .*$/, ''))}</small>` : ''}</button>`);
     b.onclick = () => {
-      if (pendingSpell !== null) { const j = bar.indexOf(pendingSpell); if (j >= 0) bar[j] = bar[i]; bar[i] = pendingSpell; pendingSpell = null; refreshKeys(true); refreshSheet(); return; }
-      if (swapEdit >= 0) { [bar[swapEdit], bar[i]] = [bar[i], bar[swapEdit]]; swapEdit = -1; refreshKeys(true); refreshSheet(); return; }
+      if (pendingSpell !== null) { const j = all24.indexOf(pendingSpell); if (j >= 0) put(j, get(i)); put(i, pendingSpell); pendingSpell = null; refreshKeys(true); refreshSheet(); return; }
+      if (swapEdit >= 0) { const a = get(swapEdit), b2v = get(i); put(swapEdit, b2v); put(i, a); swapEdit = -1; refreshKeys(true); refreshSheet(); return; }
       swapEdit = i; refreshSheet();
     };
     slots.appendChild(b);
   });
   body.appendChild(slots);
   const tools = el('<div class="acts" style="margin:-4px 0 10px"><button data-a="clear">Clear selected slot</button><button data-a="reset">Reset to default</button></div>');
-  tools.onclick = ev => { const a = ev.target.dataset.a; if (a === 'clear' && swapEdit >= 0) { bar[swapEdit] = null; swapEdit = -1; } if (a === 'reset') S.bar[S.heroCls] = defaultBar(S.heroCls); refreshKeys(true); refreshSheet(); };
+  tools.onclick = ev => { const a = ev.target.dataset.a; if (a === 'clear' && swapEdit >= 0) { put(swapEdit, null); swapEdit = -1; } if (a === 'reset') S.bar[S.heroCls] = defaultBar(S.heroCls); refreshKeys(true); refreshSheet(); };
   body.appendChild(tools);
   // Build 14: Master's Marks
   const mk = X.marks14 ? X.marks14.left() : 0;
   if (X.marks14) body.appendChild(el(`<p class="dim" style="margin:0 0 8px;font-size:12px">Master's Marks: <b style="color:#ff9a2a">${mk}</b>. You earn three every ten levels; each raises a spell already at Master by one tier.</p>`));
   const all = [['attack', { name: 'Auto Attack', icon: '⚔️', lvl: 1, kind: 'attack', desc: 'Toggle attacking your target with your weapon.' }], ...Object.entries(C.abilities).filter(([, a]) => a.lvl <= h.lvl)];
   for (const [k, ab] of all) {
-    const lock = false, cost = k === 'attack' ? 0 : Cb.costOf(h, ab), onBar = bar.includes(k);
+    const lock = false, cost = k === 'attack' ? 0 : Cb.costOf(h, ab), onBar = bar.includes(k) || (two && bar2.includes(k));
     const card = el(`<div class="card sp ${lock ? 'lock' : ''}" style="${pendingSpell === k ? 'box-shadow:0 0 0 2px var(--acc)' : ''}"><div class="ic" style="position:relative${!lock && k !== 'attack' && spellTier(h, ab) > 1 ? `;outline:2px solid ${RK_COL[spellTier(h, ab)]};outline-offset:1px;border-radius:8px` : ''}">${ab.icon}${!lock && k !== 'attack' ? rkBadge(spellTier(h, ab)) : ''}</div><div style="flex:1"><b>${esc(k === 'attack' ? ab.name : rankName(h, ab))}</b> <small>${ab.kind === 'ult' ? 'ULTIMATE' : ab.kind.toUpperCase()}</small> <p style="margin:2px 0">${esc(ab.desc)}</p><span class="dim" style="font-size:12px">${cost ? cost + ' ' + h.resType + ' · ' : ''}${ab.cast ? ab.cast + ' s cast' : 'Instant'}${ab.cd ? ' · ' + ab.cd + ' s cooldown' : ''}${onBar ? ' · on bar' : ''}</span></div></div>`);
     card.onclick = () => { pendingSpell = pendingSpell === k ? null : k; swapEdit = -1; refreshSheet(); };
     if (mk && k !== 'attack') { const q = BOOK.rank(h, ab); if (q >= 5 && q < 8) { const b = el(`<div class="acts" style="margin-top:4px"><button>Use a Master's Mark: ${esc(BOOK.names[q + 1])}</button></div>`); b.querySelector('button').onclick = ev => { ev.stopPropagation(); const why = X.marks14.use(k); if (why) toast(why); refreshSheet(); }; card.querySelector('div[style*="flex:1"]').appendChild(b); } }
@@ -737,13 +785,15 @@ function watchProgress() {
 function tabQuests(body) {
   const T = tracked();
   const act = QUESTS.filter(q => S.quests[q.id] && S.quests[q.id].state !== 'turned').sort((a, b) => (T.includes(a.id) ? T.indexOf(a.id) : 99) - (T.includes(b.id) ? T.indexOf(b.id) : 99));
-  if (act.length) body.appendChild(el(`<p class="dim" style="margin-top:0">★ quests show on screen, under the map. A quest you make progress on goes on screen by itself. Up to ${TRK_MAX}.</p>`));
+  if (act.length) body.appendChild(el(`<p class="dim" style="margin-top:0">★ quests show on screen, under the map. A quest you make progress on goes on screen by itself. Up to ${TRK_MAX}. Shared quests give your group members experience too when you hand them in.</p>`));
   if (!act.length) body.appendChild(el(`<p class="dim">No quests yet.</p>`));
   for (const q of act) {
     const st = S.quests[q.id];
     const card = el(`<div class="card"><h3>${esc(q.name)} <span class="dim" style="font:500 12px Alegreya Sans">· level ${q.lvl}</span></h3><p>${esc(Game.fill(q.text))}</p><p style="color:var(--ink)">${q.story ? '<b style="color:#c8a2ff">Main story</b> · ' : ''}${objText(q)}: <b style="color:var(--acc)">${st.state === 'done' ? (q.obj.talk || q.obj.at ? 'Talk to ' : 'Done. Return to ') + GIVERS[Game.turnToOf(q)].name + '.' : q.obj.at ? 'travel there' : st.n + ' / ' + q.obj.n}</b></p></div>`);
     const on = tracked().includes(q.id);
-    const b = el(`<div class="acts">${st.state === 'done' ? `<button class="pri" data-a="ret">⤴ Return to ${esc(GIVERS[Game.turnToOf(q)].name)}</button>` : ''}<button data-a="trk" ${on ? 'class="on"' : ''}>${on ? '★ On screen' : '☆ Show on screen'}</button></div>`);
+    const b = el(`<div class="acts">${st.state === 'done' ? `<button class="pri" data-a="ret">⤴ Return to ${esc(GIVERS[Game.turnToOf(q)].name)}</button>` : ''}<button data-a="trk" ${on ? 'class="on"' : ''}>${on ? '★ On screen' : '☆ Show on screen'}</button>${S.party.length > 1 ? `<button data-a="share" ${st.shared ? 'class="on"' : ''}>${st.shared ? '👥 Shared' : '👥 Share with group'}</button>` : ''}<button data-a="drop" style="color:#ff8a6a">Abandon</button></div>`);
+    b.querySelector('[data-a=share]')?.addEventListener('click', () => { st.shared = !st.shared; if (st.shared) { const m = S.party.find(p => !p.isHero && !p.dead); if (m) chat('party', m.name, pick(["Got it. I'll keep count too.", 'Shared. Count me in.', "Sure, I'll help with that one."])); } Game.save(); refreshSheet(); });
+    b.querySelector('[data-a=drop]').onclick = ev => { const bt = ev.currentTarget; if (!bt._arm) { bt._arm = 1; bt.textContent = 'Tap again to abandon'; return; } delete S.quests[q.id]; if (S.used) delete S.used[q.id]; track(q.id, false); chat('sys', null, `Quest abandoned: ${q.name}. ${GIVERS[q.giver]?.name || 'The giver'} will offer it again.`); Game.save(); refreshSheet(); };
     b.querySelector('[data-a=ret]')?.addEventListener('click', () => { if (Game.returnToGiver(q)) closeSheet(); });
     b.querySelector('[data-a=trk]').onclick = () => { track(q.id, !on); refreshSheet(); };
     card.appendChild(b);
@@ -1023,6 +1073,7 @@ export function openInspect(t) {
 function openVendor(n) {
   openSheet(n ? n.name : 'Supplies', body => {
     body.appendChild(el(`<p style="margin-top:0">Gold: <b style="color:var(--acc)">${S.gold}</b></p>`));
+    X.vendorExtra?.(body);
     for (const [k, p] of Object.entries(POTIONS)) {
       if (p.once && (world.zone !== 'coast' || S.pole)) continue;
       const c = el(`<div class="card sp"><div class="ic">${p.icon}</div><div style="flex:1"><b>${p.name}</b> <span class="dim">${p.once ? '' : '· you have ' + S.pots[k]}</span><p style="margin:2px 0">${p.desc}</p><div class="acts"><button ${S.gold < p.price ? 'disabled' : ''}>Buy for ${p.price}g</button></div></div></div>`);
@@ -1034,13 +1085,14 @@ function openVendor(n) {
   });
 }
 // master looter: you decide who gets each item
-export function openLoot(m) {
+export function openLoot(m, auto) {
   if (!m.loot?.length || m.lootFor !== 'party') return;
-  if (dist(S.hero, m) > 8) { toast('Too far away'); return; }
+  if (!auto && dist(S.hero, m) > 8) { toast('Too far away'); return; }
   if (m.lootGold) { S.gold += m.lootGold; chat('loot', null, `You loot ${m.lootGold} gold.`); m.lootGold = 0; }
   m.loot = m.loot.filter(it => !(X.isSmall(it) && X.takeSmall(it)));
   if (!m.loot.length) { Game.save(); return; }
   // Build 12: by default gear goes to need-or-greed rolls; recipes and collectibles are yours. A raid keeps its guild loot rule.
+  if (auto && SET.loot === 'master' && m.loot.length) { Game.save(); return; }   // auto-loot leaves the gear for you to hand out
   if (SET.loot !== 'master' && S.party.length <= 6 && X.rollItems) {
     const mine = m.loot.filter(it => it.recipe || it.collect), roll = m.loot.filter(it => !(it.recipe || it.collect));
     for (const it of mine) Game.assignLoot({ loot: [it] }, it, S.hero);
@@ -1050,9 +1102,10 @@ export function openLoot(m) {
   openSheet('Loot: ' + m.name, body => {
     if (!m.loot.length) { body.appendChild(el('<p class="dim">Nothing left.</p>')); setTimeout(closeSheet, 400); return; }
     body.appendChild(el('<p class="dim" style="margin-top:0">You are the master looter. Choose who gets each item. Your companions notice whether you\'re fair.</p>'));
+    { const all = el('<div class="acts" style="margin:0 0 8px"><button class="pri">Loot all to me</button></div>'); all.querySelector('button').onclick = () => { for (const it of [...m.loot]) Game.assignLoot(m, it, S.hero); refreshSheet(); }; body.appendChild(all); }
     for (const it of m.loot) {
       const who = S.party;
-      const c = el(`<div class="card it" style="--c:${RARITY[it.rarity].c}">${itemHtml(it)}<div class="acts">${who.map((p, i) => `<button data-i="${i}">${p.isHero ? 'Me' : esc(p.name)}${Game.canWear(p.cls, it) ? ' ✓' : ''}</button>`).join('')}</div></div>`);
+      const c = el(`<div class="card it" style="--c:${RARITY[it.rarity].c}">${itemHtml(it, Game.canWear(S.heroCls, it) ? S.gear[S.heroCls][it.slot] : null)}<div class="acts">${who.map((p, i) => `<button data-i="${i}">${p.isHero ? 'Me' : esc(p.name)}${Game.canWear(p.cls, it) ? ' ✓' : ''}</button>`).join('')}</div></div>`);
       c.onclick = ev => { const i = ev.target.dataset.i; if (i === undefined) return; Game.assignLoot(m, it, who[+i]); refreshSheet(); };
       body.appendChild(c);
     }
@@ -1065,7 +1118,8 @@ function renderSettings(box, inGame, back) {
   const info = Game.saveInfo();
   box.innerHTML = `${back ? '<button data-a="back" style="margin-bottom:8px">← Back</button>' : ''}
     <div class="card" style="text-align:left"><h3>Camera &amp; touch</h3>${['camSpeed', 'joySize', 'tapSens'].map(segHtml).join('')}</div>
-    <div class="card" style="text-align:left"><h3>Text &amp; interface size</h3>${['ui', 'text'].map(segHtml).join('')}</div>
+    <div class="card" style="text-align:left"><h3>Text &amp; interface size</h3>${['ui', 'text'].map(segHtml).join('')}${inGame ? '<div class="acts"><button data-a="hudmove">✥ Move the HUD around</button><button data-a="hudreset">Reset HUD positions</button></div>' : ''}</div>
+    ${inGame ? `<div class="card" style="text-align:left"><h3>Quality of life</h3>${['autoLoot', 'bar2', 'meter', 'runBtn', 'sprint'].map(segHtml).join('')}</div><div class="card" style="text-align:left" id="kbCard"></div>` : ''}
     <div class="card" style="text-align:left"><h3>Loot</h3>${segHtml('loot')}</div>
     <div class="card" style="text-align:left"><h3>Graphics</h3>${segHtml('gfx')}${segHtml('fps')}<p class="dim" style="font-size:12px;margin:0">Low and Medium draw fewer pixels, so the game runs smoother and the phone stays cooler.</p>${inGame ? '<div class="acts"><button data-a="speed">Speed test</button></div><p class="dim" style="font-size:12px;margin:0">About 30 seconds. It switches parts of the graphics off one at a time and times each, so we can see what slows your device down.</p>' : ''}</div>
     <div class="card" style="text-align:left"><h3>Save codes</h3>
@@ -1073,11 +1127,14 @@ function renderSettings(box, inGame, back) {
       <p style="margin:8px 0 4px">Load a save code:</p><textarea id="codeIn" placeholder="Paste a code starting OSSU1." style="height:60px"></textarea><div class="acts"><button data-a="paste">📥 Paste</button><button data-a="load">Load</button></div><p class="dim" style="font-size:12px;margin:4px 0 0">Copy the code on one device, send it to yourself, then paste it here on the other. The game saves every few seconds.</p>
       ${info ? `<p style="margin:10px 0 4px">Delete character: this can't be undone. Copy your save code first if you might want them back.</p><div class="acts"><button data-a="del" style="color:#ff8a6a">Delete ${esc(info.name)}</button></div>` : ''}</div>
     ${inGame ? `<div class="card" style="text-align:left"><h3>Controls</h3><p>Left thumb: move. Right thumb: turn the camera, pinch to zoom. Tap someone to target them; tap again to talk, loot or attack. 🎯 cycles enemy targets. Tap the minimap for the full map. On a keyboard: WASD, Q/E turn, Tab, 1-0 - =, F to interact, X to sit, M for the map.</p></div>` : ''}`;
+  if (inGame && X.kbCard) X.kbCard(box.querySelector('#kbCard'));
   let delArmed = false;
   box.onclick = async ev => {
     const b = ev.target.closest('button'); if (!b) return;
-    if (b.dataset.o) { setOpt(b.dataset.o, isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v); b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); return; }
+    if (b.dataset.o) { setOpt(b.dataset.o, isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v); b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); if (S.running) refreshKeys(true); X.qolApply?.(); return; }
     const a = b.dataset.a;
+    if (a === 'hudmove') { closeSheet(); X.hudEdit?.(true); return; }
+    if (a === 'hudreset') { X.hudReset?.(); toast('HUD back where it started'); return; }
     if (a === 'back') back();
     if (a === 'speed') { closeSheet(); X.speedTest?.(); }
     if (a === 'copy') { if (S.running) Game.save(); const code = await Game.makeCode(inGame ? null : true); const t = $('codeOut'); t.value = code; t.classList.remove('hide'); try { await navigator.clipboard.writeText(code); toast('Save code copied'); } catch (e) { t.select(); toast('Select and copy the code'); } }
