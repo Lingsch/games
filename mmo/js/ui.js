@@ -43,8 +43,11 @@ function buildKeys() {
     const b = document.createElement('button'); b.className = 'k'; b.innerHTML = '<span class="ic"></span><span class="sw"></span><span class="num"></span><span class="uf"></span><span class="lab"></span>';
     let pressT = 0, longT = null;
     b.addEventListener('pointerdown', ev => { ev.stopPropagation(); pressT = performance.now(); longT = setTimeout(() => { longT = null; showTip(i, b); }, 450); });
-    b.addEventListener('pointerup', ev => { ev.stopPropagation(); if (longT) { clearTimeout(longT); longT = null; pressKey(i); } hideTip(); });
+    b.addEventListener('pointerup', ev => { ev.stopPropagation(); if (longT) { clearTimeout(longT); longT = null; pressKey(i); } if (ev.pointerType !== 'mouse') hideTip(); });
     b.addEventListener('pointerleave', () => { if (longT) clearTimeout(longT); longT = null; hideTip(); });
+    // Build 16e: on a PC, resting the mouse on a button says what it is
+    b.addEventListener('pointerenter', ev => { if (ev.pointerType === 'mouse') showTip(i, b); });
+    b.addEventListener('pointermove', ev => { if (ev.pointerType === 'mouse' && $('tip').classList.contains('hide') && !ev.buttons) showTip(i, b); });
     box.appendChild(b); keyEls.push(b);
   }
 }
@@ -59,19 +62,35 @@ function shownBar() {
   const h = S.hero;
   return barOf().filter(k => k && (k === 'attack' || (CLASSES[S.heroCls].abilities[k] && CLASSES[S.heroCls].abilities[k].lvl <= h.lvl)));
 }
+// Build 16e: auto attack is a switch that stays where you put it
+export const autoPref = () => S.ext?.autoAtk !== false;
+X.heroNoAtk = () => !shownBar().includes('attack');
+function stickyAuto() {
+  const h = S.hero; if (!h || h.dead) return;
+  if (!shownBar().includes('attack')) return;   // no Attack button on the bar: you swing only when you ask to
+  if (!autoPref()) { if (h.autoOn) h.autoOn = false; return; }
+  const t = S.target;
+  if (!h.autoOn && t && t.mob && !t.dead && Cb.isEnemy(h, t) && !t.evading && (t.engaged || t.target === h) && !(h.feignT > S.time)) { h.target = t; h.autoOn = true; }
+}
 export function pressKey(i) {
   const key = shownBar()[i]; if (!key || !S.hero || S.hero.dead) return;
   const h = S.hero;
   let t = S.target;
   const ab = Cb.abilityOf(h, key);
   if ((key === 'attack' || ab?.tgt === 'enemy') && (!t || t.dead || !Cb.isEnemy(h, t))) { t = autoTarget(); if (t) setTarget(t); }
+  if (key === 'attack') {
+    S.ext.autoAtk = !autoPref();
+    if (!S.ext.autoAtk) h.autoOn = false; else if (t && Cb.isEnemy(h, t) && !t.dead) { h.target = t; h.autoOn = true; if (t.mob && !t.engaged) Cb.addThreat?.(t, h, 1); }
+    chat('sys', null, `Auto attack ${S.ext.autoAtk ? 'on' : 'off'}. It stays ${S.ext.autoAtk ? 'on' : 'off'} until you tap it again.`); Game.save(); refreshKeys(true);
+    return;
+  }
   const why = Cb.useAbility(h, key, t);
   if (why) err(why);
 }
 function showTip(i, el) {
   const key = shownBar()[i]; if (!key) return;
   const tip = $('tip');
-  if (key === 'attack') tip.innerHTML = '<b>Auto Attack</b><br>Toggle attacking your target with your weapon.';
+  if (key === 'attack') tip.innerHTML = `<b>Auto Attack · ${autoPref() ? 'ON' : 'OFF'}</b><br>Tap to turn it ${autoPref() ? 'off' : 'on'}. It stays that way: while on, you swing at whatever you're fighting.`;
   else { const ab = CLASSES[S.heroCls].abilities[key]; const c = Cb.costOf(S.hero, ab); tip.innerHTML = `<b>${esc(rankName(S.hero, ab))}</b> ${ab.kind === 'ult' ? '· Ultimate' : ''}<br>${esc(ab.desc)}<br><span class="dim">${c ? c + ' ' + S.hero.resType + ' · ' : ''}${ab.cast ? ab.cast + ' s cast' : 'Instant'}${ab.cd ? ' · ' + ab.cd + ' s cooldown' : ''}</span>`; }
   const r = el.getBoundingClientRect(); tip.classList.remove('hide');
   tip.style.left = clamp(r.left - 60, 6, innerWidth - 250) + 'px'; tip.style.top = (r.top - tip.offsetHeight - 8) + 'px';
@@ -100,7 +119,7 @@ function refreshKeys(force) {
   }
   bar.forEach((key, i) => {
     const el = keyEls[i];
-    if (key === 'attack') { el.classList.toggle('on', h.autoOn); el.querySelector('.sw').style.setProperty('--p', '0%'); el.querySelector('.num').textContent = ''; return; }
+    if (key === 'attack') { el.classList.toggle('on', autoPref()); el.classList.toggle('swing', h.autoOn); el.querySelector('.sw').style.setProperty('--p', '0%'); el.querySelector('.num').textContent = ''; return; }
     const ab = CLASSES[S.heroCls].abilities[key];
     const cd = h.cds[key] || 0;
     const why = Cb.cantUse(h, key, S.target);
@@ -199,7 +218,7 @@ function tapEntity(e) {
     // a second tap on someone acts: talk, loot, attack
     if (e.team === 'npc') interact(e);
     else if (e.mob && e.dead) openLoot(e);
-    else if (e.mob && !S.hero.autoOn) Cb.useAbility(S.hero, 'attack', e);
+    else if (e.mob && !S.hero.autoOn && autoPref()) Cb.useAbility(S.hero, 'attack', e);
   }
   setTarget(e);
 }
@@ -376,8 +395,11 @@ function updateFrames() {
     const mb = $('mapbox').getBoundingClientRect().bottom + 6; if (innerWidth / innerHeight >= 4 / 3 || top < mb) top = mb;
     if (tr._top !== top) { tr._top = top; tr.style.top = top + 'px'; }
   }
-  const qs = QUESTS.filter(q => S.quests[q.id] && S.quests[q.id].state !== 'turned').sort((a, b) => (b.story ? 1 : 0) - (a.story ? 1 : 0)).slice(0, 3);
-  const tq = qs.map(q => { const st = S.quests[q.id]; return st.state === 'done' ? `<div class="go" data-q="${q.id}">${esc(q.name)}: <b>⤴ ${esc(GIVERS[Game.turnToOf(q)].name.split(' ').pop())}</b></div>` : `<div>${esc(q.name)}: <b>${q.obj.at ? 'travel' : st.n + '/' + q.obj.n}</b></div>`; }).join('');
+  watchProgress(); stickyAuto();
+  const T = tracked(), open = q => S.quests[q.id] && S.quests[q.id].state !== 'turned';
+  const qs = T.map(id => QUESTS.find(q => q.id === id)).filter(q => q && open(q));
+  if (qs.length < 3) qs.push(...QUESTS.filter(q => open(q) && !qs.includes(q)).sort((a, b) => (S.quests[b.id].state === 'done') - (S.quests[a.id].state === 'done') || (b.story ? 1 : 0) - (a.story ? 1 : 0)).slice(0, 3 - qs.length));
+  const tq = qs.map(q => { const st = S.quests[q.id], star = T.includes(q.id) ? '★ ' : ''; return st.state === 'done' ? `<div class="go" data-q="${q.id}">${star}${esc(q.name)}: <b>⤴ ${esc(GIVERS[Game.turnToOf(q)].name.split(' ').pop())}</b></div>` : `<div>${star}${esc(q.name)}: <b>${q.obj.at ? 'travel' : st.n + '/' + q.obj.n}</b></div>`; }).join('');
   if (tr._s !== tq) { tr.innerHTML = tq; tr._s = tq; }
   // xp, cast bar
   $('xpFill').style.width = h.lvl >= MAX_LVL ? '100%' : pct(h.xp, xpNeed(h.lvl)) + '%';
@@ -638,7 +660,8 @@ function tabSpells(body) {
   const slots = el('<div id="barEdit" style="display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:10px"></div>');
   bar.forEach((k, i) => {
     const ab = k && k !== 'attack' ? C.abilities[k] : null, known = !ab || ab.lvl <= h.lvl;
-    const b = el(`<button style="min-height:46px;font-size:20px;padding:0;${swapEdit === i ? 'box-shadow:0 0 0 2px var(--acc)' : ''}">${k && known ? (k === 'attack' ? '⚔️' : ab.icon) : '·'}</button>`);
+    const nm = k && known ? (k === 'attack' ? 'Auto Attack' : rankName(h, ab)) : '';
+    const b = el(`<button title="${esc(nm)}" style="min-height:52px;font-size:20px;padding:2px 1px;line-height:1.05;${swapEdit === i ? 'box-shadow:0 0 0 2px var(--acc)' : ''}">${k && known ? (k === 'attack' ? '⚔️' : ab.icon) : '·'}${nm ? `<small style="display:block;font:600 9px/1.1 'Alegreya Sans',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">${esc(nm.replace(/ · .*$/, ''))}</small>` : ''}</button>`);
     b.onclick = () => {
       if (pendingSpell !== null) { const j = bar.indexOf(pendingSpell); if (j >= 0) bar[j] = bar[i]; bar[i] = pendingSpell; pendingSpell = null; refreshKeys(true); refreshSheet(); return; }
       if (swapEdit >= 0) { [bar[swapEdit], bar[i]] = [bar[i], bar[swapEdit]]; swapEdit = -1; refreshKeys(true); refreshSheet(); return; }
@@ -694,13 +717,36 @@ function updateScene() {
   const shot = sc.shots[sc.i], key = sc.id + sc.i;
   if (box._k !== key) { box._k = key; $('sceneWho').textContent = shot.who ? spName(shot.who) : ''; $('sceneWho').style.display = shot.who ? '' : 'none'; $('sceneTxt').textContent = Game.fill(shot.text); $('sceneTxt').classList.toggle('narr', !shot.who); }
 }
+// Build 16e: quests you choose (★) sit on screen; anything you just made progress on joins them at the top
+const TRK_MAX = 5;
+export const tracked = () => (S.ext.trk = (S.ext.trk || []).filter(id => S.quests[id] && S.quests[id].state !== 'turned'));
+export function track(id, on = true) {
+  const T = tracked(), i = T.indexOf(id); if (i >= 0) T.splice(i, 1);
+  if (on) { T.unshift(id); if (T.length > TRK_MAX) T.length = TRK_MAX; }
+  $('track')._s = null;
+}
+const lastN = {};
+function watchProgress() {
+  for (const id in S.quests) {
+    const st = S.quests[id], v = st.state === 'turned' ? -1 : (st.n || 0) + (st.state === 'done' ? 1000 : 0);
+    if (lastN[id] === undefined) { lastN[id] = v; continue; }
+    if (v > lastN[id] && v >= 0) track(id, true);
+    lastN[id] = v;
+  }
+}
 function tabQuests(body) {
-  const act = QUESTS.filter(q => S.quests[q.id] && S.quests[q.id].state !== 'turned');
+  const T = tracked();
+  const act = QUESTS.filter(q => S.quests[q.id] && S.quests[q.id].state !== 'turned').sort((a, b) => (T.includes(a.id) ? T.indexOf(a.id) : 99) - (T.includes(b.id) ? T.indexOf(b.id) : 99));
+  if (act.length) body.appendChild(el(`<p class="dim" style="margin-top:0">★ quests show on screen, under the map. A quest you make progress on goes on screen by itself. Up to ${TRK_MAX}.</p>`));
   if (!act.length) body.appendChild(el(`<p class="dim">No quests yet.</p>`));
   for (const q of act) {
     const st = S.quests[q.id];
     const card = el(`<div class="card"><h3>${esc(q.name)} <span class="dim" style="font:500 12px Alegreya Sans">· level ${q.lvl}</span></h3><p>${esc(Game.fill(q.text))}</p><p style="color:var(--ink)">${q.story ? '<b style="color:#c8a2ff">Main story</b> · ' : ''}${objText(q)}: <b style="color:var(--acc)">${st.state === 'done' ? (q.obj.talk || q.obj.at ? 'Talk to ' : 'Done. Return to ') + GIVERS[Game.turnToOf(q)].name + '.' : q.obj.at ? 'travel there' : st.n + ' / ' + q.obj.n}</b></p></div>`);
-    if (st.state === 'done') { const b = el(`<div class="acts"><button class="pri">⤴ Return to ${esc(GIVERS[Game.turnToOf(q)].name)}</button></div>`); b.querySelector('button').onclick = () => { if (Game.returnToGiver(q)) closeSheet(); }; card.appendChild(b); }
+    const on = tracked().includes(q.id);
+    const b = el(`<div class="acts">${st.state === 'done' ? `<button class="pri" data-a="ret">⤴ Return to ${esc(GIVERS[Game.turnToOf(q)].name)}</button>` : ''}<button data-a="trk" ${on ? 'class="on"' : ''}>${on ? '★ On screen' : '☆ Show on screen'}</button></div>`);
+    b.querySelector('[data-a=ret]')?.addEventListener('click', () => { if (Game.returnToGiver(q)) closeSheet(); });
+    b.querySelector('[data-a=trk]').onclick = () => { track(q.id, !on); refreshSheet(); };
+    card.appendChild(b);
     body.appendChild(card);
   }
   const done = QUESTS.filter(q => S.quests[q.id]?.state === 'turned');

@@ -388,8 +388,7 @@ export function defaultBar(cls) {
   const ab = CLASSES[cls].abilities, keys = Object.keys(ab);
   const act = keys.filter(k => ab[k].kind !== 'buff' && ab[k].kind !== 'ult'), buf = keys.filter(k => ab[k].kind === 'buff'), ult = keys.filter(k => ab[k].kind === 'ult');
   let bar = ['attack', ...act, ...buf, ...ult];
-  if (bar.length > 12) bar = bar.filter(k => k !== 'attack');
-  if (bar.length > 12) bar = [...act, ...buf].slice(0, 12 - ult.length).concat(ult);
+  if (bar.length > 12) bar = ['attack', ...act, ...buf].slice(0, 12 - ult.length).concat(ult);   // Build 16e: Attack always keeps its button (it's a switch now)
   while (bar.length < 12) bar.push(null);
   return bar.slice(0, 12);
 }
