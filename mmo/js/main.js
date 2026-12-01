@@ -109,6 +109,7 @@ import './talk18g.js';     // Build 18g: dailies and townsfolk
 import './talk18L1.js';    // Build 18i: lengthening, story 20-35
 import './talk18L2.js';    // Build 18i: lengthening, story 35-50
 import './talk18L3.js';    // Build 18i: lengthening, shared side-quest shapes
+import './talk18L4.js';    // Build 18i: lengthening, hand-written side quests (pooled)
 import './script18.js';    // Build 18: Rod's script edits, placed last
 
 UI.init();
