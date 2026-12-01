@@ -18,7 +18,7 @@ const kindOf = o => {
 // offer: [npc line, replies...]; o is the quest's objective, n its count
 const OFFER = {
   hunt: [
-    o => [`${o.n || 'A dozen'}. That's what it'll take before the rest think twice. Fewer and they'll just be annoyed.`, q('Why that many?', "Why that many?", "Because I counted the last time someone did fewer."), h("Then more.", "Then I'll do more.", "I won't stop you.")],
+    o => [`${o.n >= 4 ? o.n + '.' : 'Every one you find.'} That's what it'll take before the rest think twice. Fewer and they'll just be annoyed.`, q('Why that many?', "Why that many?", "Because I counted the last time someone did fewer."), h("Then more.", "Then I'll do more.", "I won't stop you.")],
     o => ["They hunt in threes. Two in front where you can see them. One behind where you can't.", b("Watch behind.", "I'll watch behind.", "Good."), f("I'll spin a lot.", "I'll just spin round a lot.", "That works too.")],
     o => ["Don't chase the ones that run. They run to where the others are waiting. Every time.", b("No chasing.", "No chasing.", "No chasing."), h("Let them wait.", "Let them wait for me.", "Your funeral.")],
     o => ["People here have stopped going out after dark. I'd like them to start again. That's all this is.", k("They will.", "They will.", "Thank you."), b("After dark.", "After dark, then.", "After dark.")],
@@ -34,7 +34,7 @@ const OFFER = {
     o => ["I've thought about doing it myself. Every night. Then I look at my hands and I think about paying someone.", f("Good thinking.", "Good thinking.", "I'm full of it."), k("Leave it to me.", "Leave it to me.", "Gladly.")],
   ],
   gather: [
-    o => [`${o.n || 'A handful'}${o.item ? ` ${o.item}` : ''}. Not all of them will have it. Don't be gentle with the ones that do.`, q('Not all of them?', "Why don't they all have it?", "Same reason not every apple has a worm."), b("I'll find enough.", "I'll find enough.", "Good.")],
+    o => ["Not every one of them will have what I need. Don't be gentle with the ones that do.", q('Not all of them?', "Why don't they all have it?", "Same reason not every apple has a worm."), b("I'll find enough.", "I'll find enough.", "Good.")],
     o => ["Whole ones, if you can. Broken ones I can use. Whole ones I can sell. I like selling.", f("Whole ones.", "Whole ones, for profit.", "For profit."), b("Whole.", "Whole, if I can.", "Thank you.")],
     o => ["Put them somewhere dry. Not your pockets. Everyone puts them in their pockets.", f("Not my pockets.", "Not my pockets.", "Never your pockets."), k("Somewhere dry.", "Somewhere dry.", "Thank you.")],
     o => ["It's not much to ask. That's what everyone says before they go and find out it is.", b("I'll find out.", "I'll find out.", "You will."), h("It's not much.", "It's not much.", "We'll see.")],
