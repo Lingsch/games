@@ -564,7 +564,7 @@ export function refreshSheet() { if (!sheetRender) return; const st = $('sheetBo
 export function closeSheet() { $('sheet').classList.add('hide'); sheetRender = null; swapPick = swapPick; }
 const sheetOpen = () => !$('sheet').classList.contains('hide');
 function el(html) { const d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild || d; }
-Object.assign(X.ui, { itemHtml: (a, b) => itemHtml(a, b), rkBadge, spellTier, el, esc, toast, openSheet, refreshSheet, closeSheet, openBook: t => openBook(t), openTalk: n => openTalk(n), refreshKeys: f => refreshKeys(f) });
+Object.assign(X.ui, { itemHtml: (a, b) => itemHtml(a, b), rkBadge, spellTier, el, esc, toast, openSheet, refreshSheet, closeSheet, openBook: t => openBook(t), openTalk: n => openTalk(n), openQuestTalk: (q, p) => openQuestTalk(q, p), refreshKeys: f => refreshKeys(f) });
 function itemHtml(it, cmp) {
   const rc = RARITY[it.rarity].c, s = it.stats;
   if (s?.pow && it.slot !== 'recipe') Game.splitStats?.(it);
@@ -931,6 +931,12 @@ const pickOf = a => a && a.length ? a[Math.floor(Math.random() * a.length)] : nu
 export const talkKey = n => n.giver ? n.giver : n.banker ? 'banker' : n.vendor ? 'vendor:' + n.vendor : n.armory ? 'armory' : n.guard ? 'guard' : 'villager:' + n.name;
 const talkOf = k => TALK[k] || (k.startsWith('villager:') ? TALK['villager:Hollin Villager'] : {});
 function openGiver(k) { const n = S.npcs?.[k]; openTalk(n && n.giver === k ? n : { giver: k, name: GIVERS[k].name, title: GIVERS[k].title }); }
+// Build 18d: open a quest's talk straight away (friends' stories, from the Friends page)
+export function openQuestTalk(q, part) {
+  const k = q.giver, g = GIVERS[k] || {};
+  conv = { k, n: { name: g.name, title: g.title }, view: part === 'done' ? 'done' : 'offer', q, cv: null, plain: false, lines: [] };
+  closeSheet(); openSheet(g.name, renderConv);
+}
 export function openTalk(n) {
   const k = talkKey(n), T = talkOf(k);
   const greet = pickOf(T.greet) || (Array.isArray(VILLAGER_LINES[n.name]) ? pickOf(VILLAGER_LINES[n.name]) : VILLAGER_LINES[n.name]) || 'Hello there.';
@@ -1010,6 +1016,7 @@ function renderConv(body) {
       const cc = ev.target.dataset.c; if (cc === undefined) return;
       const reply = Game.turnIn(q, +cc >= 0 ? +cc : null);
       refreshKeys(true);
+      if (q.friendQ) { closeSheet(); return; } // friends' stories go back to the Friends page
       if (q.unlock) { openWeaponPick(); return; }
       const lines = [...(reply ? [reply] : []), ['', `Quest complete: ${q.name}. You earn ${q.xp} xp and ${q.gold} gold.`]];
       if (S.pendingScene) { closeSheet(); return; }
@@ -1026,7 +1033,7 @@ function acceptOffer(q, k, go, lines) {
   else go({ view: 'reply', lines: lines || [pickOf(ACCEPT_LINES)], cv: null });
 }
 function talk18(body, c, q, part, go) {
-  const C18 = X.convo18, k = c.k, D = C18.CONVO[q.id][part];
+  const C18 = X.convo18, k = c.k, D = C18.convoOf(q)[part];
   if (!c.cv || c.cv.part !== part) C18.start(c, q, part);
   const v = c.cv;
   if (v.opened !== v.i && v.i < D.length) { v.log.push(...C18.openLines(q, part, v.i).map(([sp, t]) => [sp ?? (part === 'done' ? Game.turnToOf(q) : k), t])); v.opened = v.i; }

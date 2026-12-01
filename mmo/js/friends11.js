@@ -177,6 +177,9 @@ export function storyGo(n, choice) {
   if (s.wait) return 'Their story goes on, once the world gets darker. Level 30.';
   if (i === 5 && state === 'done') { Game.turnIn(q); bump(n, 15, 'you were there'); chat('sys', null, T.s5(n)[T.s5(n).length - 1]); return null; }
   if (!inParty(n)) return `${n} needs to be with you for this.`;
+  // Build 18d: a talk, when the story kind has one
+  if (!state && X.convo18?.has(q, 'offer') && X.ui?.openQuestTalk) { X.ui.openQuestTalk(q, 'offer'); return null; }
+  if (state === 'done' && i !== 3 && X.convo18?.has(q, 'done') && X.ui?.openQuestTalk) { X.ui.openQuestTalk(q, 'done'); return null; }
   if (!state) { Game.acceptQuest(q); chat('party', n, q.say[q.say.length - 1].replace(/^"|"$/g, '')); return null; }
   if (state !== 'done') return null;
   if (i === 3) {
@@ -187,8 +190,10 @@ export function storyGo(n, choice) {
     else { bump(n, c[1], 'your choice'); chat('sys', null, c[2].replace(/\{n\}/g, n)); }
     return null;
   }
-  Game.turnIn(q); bump(n, i === 2 ? 10 : 5); return null;
+  Game.turnIn(q); return null;
 }
+// loyalty for parts 1, 2 and 4, however they're handed in (the Friends page or a talk)
+X.turnin.push(q => { if (q.friendQ && [1, 2, 4].includes(q.fstep)) bump(q.friendQ, q.fstep === 2 ? 10 : 5); });
 export function endRomance() { const n = F().romance; if (!n) return; F().romance = null; bump(n, -30, 'you ended it'); chat('party', n, pick(["I see. I'll... I'll be fine. Let's just fight things for a while.", "Right. Okay. I'm going to go and hit something very hard."])); }
 
 // ---------- romance and rivalry among the others ----------

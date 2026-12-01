@@ -99,6 +99,8 @@ import './convo18.js';     // Build 18: real conversations
 import './talk18story.js'; // Build 18a: the story's conversations, levels 1-20
 import './talk18b.js';     // Build 18b: the story's conversations, levels 20-35
 import './talk18c.js';     // Build 18c: the story's conversations, levels 35-50
+import './talk18t.js';     // Build 18d: side quests that share a shape
+import './talk18d.js';     // Build 18d: side quests, levels 1-20, armory, soul weapons, festivals, friends
 
 UI.init();
 window.__G = { S, Game, Cb, UI, Sea, world, Rep, Social, X, Vale6, Raid, P8 }; // a handle for testing from the console

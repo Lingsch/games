@@ -12,6 +12,8 @@ export const CONVO = {};          // quest id -> { likes, dislikes, offer: [exch
 // a reply is [tone, short, full, answer, opts?]   tone: k kind, b blunt, f funny, h hard, ? a question (asked, then gone)
 // opts: { need: {race, cls:[...], over, gold, flag:[k,v], friend}, fx: {gold, xp, flag:[k,v], pay, regard}, end: 'decline'|'leave', react: {persona: line} }
 export function C(id, def) { CONVO[id] = def; }
+// Build 18d: friends' stories are made per friend (fs_<name>_<step>), so their talks are kept by story kind: 'fs:home:1'
+export const convoOf = q => q && (CONVO[q.id] || (q.friendQ && q.fstep && CONVO['fs:' + (S.ext.fr?.story?.[q.friendQ]?.kind || '') + ':' + q.fstep]));
 
 export const TONES = { k: ['Kind', '#6fd08c'], b: ['Blunt', '#7fb6ff'], f: ['Funny', '#ffd34d'], h: ['Hard', '#ff7a6a'] };
 const R = () => (S.ext.c18 = S.ext.c18 || { rg: {}, mn: { k: 0, b: 0, f: 0, h: 0 }, met: {} });
@@ -22,7 +24,7 @@ export const REGARD = [[-6, 'Cold', '#7fa0c8'], [-2, 'Wary', '#b0a890'], [2, 'Ne
 export const regardOf = k => R().rg[k] || 0;
 export const regardName = v => REGARD.find(r => v < r[0] || r[0] === 99);
 function tastes(k, q) {
-  const c = q && CONVO[q.id];
+  const c = convoOf(q);
   if (c?.likes) return [c.likes, c.dislikes];
   const g = GIVERS[k]; if (g?.likes) return [g.likes, g.dislikes];
   const t = 'kbfh', h = hash(k || 'x'), a = t[h % 4], b = t[(h >> 3) % 4] === a ? t[(h % 4 + 2) % 4] : t[(h >> 3) % 4];
@@ -92,10 +94,10 @@ export function canSay(o, q, k) {
 }
 
 // ---------- running a conversation ----------
-export const has = (q, part) => !!(q && CONVO[q.id]?.[part]?.length) && !(S.ext.c18skip);
+export const has = (q, part) => !!(convoOf(q)?.[part]?.length) && !(S.ext.c18skip);
 // c is the ui's conversation object; part is 'offer' or 'done'. Returns true when the talk is over.
 export function step(c, q, part, ri) {
-  const D = CONVO[q.id], ex = D[part], v = c.cv;
+  const D = convoOf(q), ex = D[part], v = c.cv;
   const cur = ex[v.i], rep = cur[ri + 1]; if (!rep) return false;
   const [tone, , full, ans, o] = rep, k = c.k;
   if (o?.need?.gold) { S.gold -= o.need.gold; chat('sys', null, `You pay ${o.need.gold} gold.`); }
@@ -123,7 +125,7 @@ export function step(c, q, part, ri) {
 export function start(c, q, part) { c.cv = { part, i: 0, log: [], asked: new Set() }; const k = c.k; R().met[k] = 1; }
 // the lines of an exchange's opening: null means the quest's own lines
 export function openLines(q, part, i) {
-  const cur = CONVO[q.id][part][i]; let npc = cur[0];
+  const cur = convoOf(q)[part][i]; let npc = cur[0];
   if (npc === null) { if (part === 'offer') npc = q.say || [q.text]; else npc = (typeof q.done === 'function' ? q.done(S.flags) : q.done) || ['Well done.']; }
   return [].concat(npc).map(l => Array.isArray(l) ? l : [null, l]);
 }
@@ -131,7 +133,7 @@ export function openLines(q, part, i) {
 X.turnin.push(q => {
   const st = S.quests[q.id], b = st?.b18;
   const rg = regardOf(q.turnTo || q.giver), extra = rg >= 6 ? .1 : rg >= 2 ? .05 : 0;
-  const g = (b?.gold || 0) + Math.round(q.gold * extra), xp = b?.xp || 0;
+  const g = Math.round((b?.gold || 0) * Math.max(1, (q.gold || 0) / 15)) + Math.round(q.gold * extra), xp = b?.xp || 0; // Build 18d: bonuses scale with the quest's own pay
   if (g) { S.gold += g; chat('sys', null, `+${g} gold${extra ? ` (${regardName(rg)[1].toLowerCase()} regard)` : ''}.`); }
   if (xp) Cb.giveXp(S.hero, xp);
   if (st) delete st.b18;
@@ -141,7 +143,7 @@ addEventListener('keydown', e => {
   const opts = document.querySelectorAll('#sheet:not(.hide) .t18 .opt'); if (!opts.length || e.repeat) return;
   const n = +e.key; if (n >= 1 && n <= opts.length) { e.preventDefault(); e.stopImmediatePropagation(); opts[n - 1].click(); }
 }, true);
-X.convo18 = { CONVO, has, step, start, openLines, canSay, tagOf, TONES };
+X.convo18 = { CONVO, convoOf, has, step, start, openLines, canSay, tagOf, TONES };
 
 // ---------- the Book: what people think of you ----------
 const PERSONA_PICK = { chill: 'Easygoing. Likes it kind or funny; hates it hard.', tryhard: 'Wants it done right. Likes it blunt; hates jokes.', joker: 'Never serious. Likes jokes; hates it hard.', newbie: 'Still learning. Likes it kind; hates it blunt.', veteran: 'Seen it all. Likes it blunt or hard; hates soft.', grumpy: 'Complains, shows up anyway. Likes it hard; hates nice.' };
