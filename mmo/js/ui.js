@@ -963,7 +963,7 @@ function renderConv(body) {
     if (nn?.banker || k === 'banker') list.push(["▸ I'd like to use my vault.", () => { closeSheet(); openBank(); }, 'hl']);
     if (nn?.armory) { list.push(["▸ I'd like to switch weapons.", () => { closeSheet(); openBook('char'); }, 'hl']); if (S.unlockPicks > 0) list.push(['▸ Show me the weapon rack.', () => { closeSheet(); openWeaponPick(); }, 'hl']); }
     for (const f of X.talk) list.push(...(f(k, nn, { go, close: closeSheet }) || []));
-    for (const t of (T.topics || [])) if ((!t.after || S.quests[t.after]?.state === 'turned') && (!t.when || t.when())) list.push([`▸ ${esc(Game.fill(t.q))}`, () => go({ view: 'topic', t })]);
+    (T.topics || []).forEach((t, ti) => { if ((!t.after || S.quests[t.after]?.state === 'turned') && (!t.when || t.when())) list.push([`▸ ${esc(Game.fill(t.q))}`, () => go({ view: 'topic', t, ti, tl: null })]); });
     list.push(['▸ Farewell.', () => closeSheet()]);
     opts(list);
     return;
@@ -976,7 +976,19 @@ function renderConv(body) {
     return;
   }
   if (c.view === 'topic') {
-    body.appendChild(el(sayHtml([['you', c.t.q], ...c.t.a], k)));
+    body.appendChild(el(sayHtml([['you', c.t.q], ...c.t.a, ...(c.tl || [])], k)));
+    // Build 18g: answer back, in one of the four tones
+    const reps = X.convo18?.topicReplies(k, c.ti);
+    if (reps && !c.tl) {
+      const C18 = X.convo18, box = el('<div class="opts t18"></div>'); let kn = 0;
+      reps.forEach(r => { const [tone, short, , , o] = r; if (o?.need && !C18.canSay(o, { lvl: S.hero.lvl }, k)) return; const T2 = C18.TONES[tone], tag = C18.tagOf(o, { lvl: S.hero.lvl });
+        const b = el(`<button class="opt${tag ? ' sp18' : ''}"><span class="kn">${++kn}</span>${tone === '?' ? '<i class="tq">?</i>' : `<i class="td" style="background:${T2[1]}" title="${T2[0]}"></i>`}${tag ? `<span class="tg">[${esc(tag)}]</span> ` : ''}${esc(Game.fill(tag ? short.replace(/^\[[^\]]*\]\s*/, '') : short))}</button>`);
+        b.onclick = () => go({ tl: C18.reactTo(k, r) }); box.appendChild(b); });
+      body.appendChild(box);
+      const ft = el(`<div class="acts f18"><button data-a="skip">Ask something else</button><button data-a="later">Farewell</button></div>`);
+      ft.onclick = ev => { const a = ev.target.dataset.a; if (a === 'skip') go({ view: 'menu', lines: [] }); if (a === 'later') closeSheet(); };
+      body.appendChild(ft); return;
+    }
     opts([['▸ I see. Let me ask you something else.', () => go({ view: 'menu', lines: [] })], ['▸ Farewell.', () => closeSheet()]]);
     return;
   }

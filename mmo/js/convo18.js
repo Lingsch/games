@@ -13,7 +13,9 @@ export const CONVO = {};          // quest id -> { likes, dislikes, offer: [exch
 // opts: { need: {race, cls:[...], over, gold, flag:[k,v], friend}, fx: {gold, xp, flag:[k,v], pay, regard}, end: 'decline'|'leave', react: {persona: line} }
 export function C(id, def) { CONVO[id] = def; }
 // Build 18d: friends' stories are made per friend (fs_<name>_<step>), so their talks are kept by story kind: 'fs:home:1'
-export const convoOf = q => q && (CONVO[q.id] || (q.friendQ && q.fstep && CONVO['fs:' + (S.ext.fr?.story?.[q.friendQ]?.kind || '') + ':' + q.fstep]));
+export const convoOf = q => q && (CONVO[q.id] || (q.friendQ && q.fstep && CONVO['fs:' + (S.ext.fr?.story?.[q.friendQ]?.kind || '') + ':' + q.fstep]) || (q.daily && dailyOf(q)));
+// Build 18g: dailies share a small pool of talks (picked by quest id), and only the first time you take each one
+const dailyOf = q => { if (R().dly?.[q.id]) return null; const pool = Object.keys(CONVO).filter(k => k.startsWith('daily:')); return pool.length ? CONVO[pool[hash(q.id) % pool.length]] : null; };
 
 export const TONES = { k: ['Kind', '#6fd08c'], b: ['Blunt', '#7fb6ff'], f: ['Funny', '#ffd34d'], h: ['Hard', '#ff7a6a'] };
 const R = () => (S.ext.c18 = S.ext.c18 || { rg: {}, mn: { k: 0, b: 0, f: 0, h: 0 }, met: {} });
@@ -131,6 +133,7 @@ export function openLines(q, part, i) {
 }
 // a stored bonus pays out when you hand the quest in; warm and trusting people pay a little more
 X.turnin.push(q => {
+  if (q.daily) { const r = R(); r.dly = r.dly || {}; r.dly[q.id] = 1; }
   const st = S.quests[q.id], b = st?.b18;
   const rg = regardOf(q.turnTo || q.giver), extra = rg >= 6 ? .1 : rg >= 2 ? .05 : 0;
   const g = Math.round((b?.gold || 0) * Math.max(1, (q.gold || 0) / 15)) + Math.round(q.gold * extra), xp = b?.xp || 0; // Build 18d: bonuses scale with the quest's own pay
@@ -143,7 +146,18 @@ addEventListener('keydown', e => {
   const opts = document.querySelectorAll('#sheet:not(.hide) .t18 .opt'); if (!opts.length || e.repeat) return;
   const n = +e.key; if (n >= 1 && n <= opts.length) { e.preventDefault(); e.stopImmediatePropagation(); opts[n - 1].click(); }
 }, true);
-X.convo18 = { CONVO, convoOf, has, step, start, openLines, canSay, tagOf, TONES };
+// Build 18g: townsfolk. After a topic's answer you get a few replies in the four tones; they move regard like quest talks.
+export const TOPIC18 = {};   // person key -> [replies for topic 0, replies for topic 1, ...]; a reply is [tone, short, full, answer, opts]
+export const T18 = (k, arr) => { TOPIC18[k] = arr; };
+export const topicReplies = (k, ti) => (TOPIC18[k] || (k?.startsWith('villager:') ? TOPIC18['villager:Hollin Villager'] : null))?.[ti] || null;
+export function reactTo(k, rep) {
+  const [tone, , full, ans, o] = rep, out = [['you', full]];
+  for (const a of [].concat(ans || [])) out.push(Array.isArray(a) ? a : [k, a]);
+  if ('kbfh'.includes(tone)) { const [lk, dk] = tastes(k, null); bumpRegard(k, tone === lk ? 2 : tone === dk ? -2 : 0); R().met[k] = 1; R().mn[tone]++; const r = react(tone, rep); if (r) out.push(r); }
+  const fx = o?.fx; if (fx) { if (fx.regard) bumpRegard(k, fx.regard); if (fx.flag) S.flags[fx.flag[0]] = fx.flag[1] ?? true; if (fx.now?.gold) { S.gold += fx.now.gold; chat('sys', null, `+${fx.now.gold} gold.`); } if (fx.now?.pot) { S.pots.hpot = (S.pots.hpot || 0) + fx.now.pot; chat('loot', null, `You receive ${fx.now.pot} healing potion${fx.now.pot > 1 ? 's' : ''}.`); } }
+  return out;
+}
+X.convo18 = { CONVO, convoOf, TOPIC18, topicReplies, reactTo, has, step, start, openLines, canSay, tagOf, TONES };
 
 // ---------- the Book: what people think of you ----------
 const PERSONA_PICK = { chill: 'Easygoing. Likes it kind or funny; hates it hard.', tryhard: 'Wants it done right. Likes it blunt; hates jokes.', joker: 'Never serious. Likes jokes; hates it hard.', newbie: 'Still learning. Likes it kind; hates it blunt.', veteran: 'Seen it all. Likes it blunt or hard; hates soft.', grumpy: 'Complains, shows up anyway. Likes it hard; hates nice.' };

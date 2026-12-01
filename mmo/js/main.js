@@ -105,6 +105,7 @@ import './talk18e.js';     // Build 18e: side quests, levels 20-35
 import './talk18f1.js';    // Build 18f: side quests, levels 35-40
 import './talk18f2.js';    // Build 18f: side quests, levels 41-45
 import './talk18f3.js';    // Build 18f: side quests, levels 45-50
+import './talk18g.js';     // Build 18g: dailies and townsfolk
 
 UI.init();
 window.__G = { S, Game, Cb, UI, Sea, world, Rep, Social, X, Vale6, Raid, P8 }; // a handle for testing from the console
