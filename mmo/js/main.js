@@ -107,6 +107,7 @@ import './talk18f2.js';    // Build 18f: side quests, levels 41-45
 import './talk18f3.js';    // Build 18f: side quests, levels 45-50
 import './talk18g.js';     // Build 18g: dailies and townsfolk
 import './talk18L1.js';    // Build 18i: lengthening, story 20-35
+import './talk18L2.js';    // Build 18i: lengthening, story 35-50
 import './script18.js';    // Build 18: Rod's script edits, placed last
 
 UI.init();
