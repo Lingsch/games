@@ -43,9 +43,12 @@ dark eyes). Nothing in the game's own model files changes. Every model is made i
   `golem`. Area versions and bosses add their own pieces. `beastFor(name, kind)` gives a creature that is not listed
   its family's ordinary model, so a creature added to the game later is not left on the old one.
   `beastkit.js` gives each listed creature a kind of its own (`art:<name>`).
-- `models/far.js`: the level 36 to 50 lands (builds 14 to 16). Adds to `BEASTS` by name. So far the sample of three:
-  `choir` (many singers grown into one; the game has no `choir` model at all, so these bosses are only drawn while the
-  new art is on), `unlit`, `angler`. `beastkit.js` holds the movement numbers for each new base kind.
+- `models/far.js`: the level 36 to 50 lands (builds 14 to 16), 218 creatures. Adds to `BEASTS` by name and to `FALLBACK` by kind.
+  New body plans: `choir` (many singers grown into one; the game has no `choir` model at all, so these bosses are only
+  drawn while the new art is on), `unlit`, `angler`, `construct`, `automaton`, `diver`, `mothfolk`, `drone`, `remnant`,
+  `eater`, `sleeper` (eye, tendril or hand), `antibody`, `machine` (antenna, hive, cradle, lens, coil, tank, mirror, gate,
+  lamp), `lizard`, `eel`. Hounds, grubs, moths, hill-beasts and giants reuse `quad`, `grub`, `bug` and `folk`.
+  `sized(fn, height)` fits each one to the height the game's own model has, because the game scales by that.
 - The other three peoples (`<class><0-2>_varr`, `_grael`, `_sallow`): the same class models with that people's skin
   and build, plus horns, pointed ears and a tail (Varr); a stone brow, shoulder rocks and embers (Grael); lit eyes (Sallow).
 - Area versions of people (`<kind>~ashen`, `~spectral`, `~gilded`, `~verdant`): `rig.js` rebuilds them from the plain

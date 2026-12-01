@@ -468,7 +468,9 @@ export const BEASTS = {
   'The Teeth of the World': [() => golem({ bulk: 1.65, fur: '#262224', fur2: '#3e3638', dark: '#0e0c0c', eye: '#ff5a1a', headK: .7, spikes: BONE, extra: [gMaw('#ff5a1a'), e => { for (let i = 0; i < 9; i++) A(e.B, cone(.07, .4, 4), mat(BONE), Math.sin(i * .7) * .66, .6 + Math.cos(i * .7) * .5, .3, 1.2, 0, -Math.sin(i * .7)); }, cracks('#ff5a1a')] }), 'golempet'],
 };
 
-const FALLBACK = { wolf: 'Plains Wolf', bear: 'Grizzled Bear', boar: 'Bristleback Boar', boarbig: 'Royal Forest Boar', wasp: 'Meadow Stinger', spider: 'Hollin Webspinner', crab: 'Shore Crab', crabbig: 'Old Snapper', shark: 'Reef Shark',
+export const FALLBACK = { wolf: 'Plains Wolf', bear: 'Grizzled Bear', boar: 'Bristleback Boar', boarbig: 'Royal Forest Boar', wasp: 'Meadow Stinger', spider: 'Hollin Webspinner', crab: 'Shore Crab', crabbig: 'Old Snapper', shark: 'Reef Shark',
   harpy: 'Crag Harpy', harpynamed: 'Shrieka', leviathan: 'The Leviathan of the Fleet', treant: 'Grandmother Root', golempet: 'Crystal Golem' };
 // the model for a creature: its own if it has one, else its family's ordinary one (so a creature added to the game later is not left behind)
 export function beastFor(name, kind) { if (BEASTS[name]) return name; const f = FALLBACK[String(kind || '').split('~')[0]]; return f && BEASTS[f] ? f : null; }
+
+export { WOLF, HOUND, BEAR, BOAR, RAT, STAG, Q, sores, bald, ribs, collar, chains, plates, blanket, antlers, icicles, mush, moss, crown, wisps, scars, arrows, flames, cracks, shards, tails, wingsOn, recolor, gShards, gBarn, gGears, gRibs, gPlates, gMaw, FLAME, GOLD, STEEL };
