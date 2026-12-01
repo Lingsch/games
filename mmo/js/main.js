@@ -104,6 +104,7 @@ import './talk18d.js';     // Build 18d: side quests, levels 1-20, armory, soul 
 import './talk18e.js';     // Build 18e: side quests, levels 20-35
 import './talk18f1.js';    // Build 18f: side quests, levels 35-40
 import './talk18f2.js';    // Build 18f: side quests, levels 41-45
+import './talk18f3.js';    // Build 18f: side quests, levels 45-50
 
 UI.init();
 window.__G = { S, Game, Cb, UI, Sea, world, Rep, Social, X, Vale6, Raid, P8 }; // a handle for testing from the console
