@@ -157,7 +157,11 @@ export function reactTo(k, rep) {
   const fx = o?.fx; if (fx) { if (fx.regard) bumpRegard(k, fx.regard); if (fx.flag) S.flags[fx.flag[0]] = fx.flag[1] ?? true; if (fx.now?.gold) { S.gold += fx.now.gold; chat('sys', null, `+${fx.now.gold} gold.`); } if (fx.now?.pot) { S.pots.hpot = (S.pots.hpot || 0) + fx.now.pot; chat('loot', null, `You receive ${fx.now.pot} healing potion${fx.now.pot > 1 ? 's' : ''}.`); } }
   return out;
 }
-X.convo18 = { CONVO, convoOf, TOPIC18, topicReplies, reactTo, has, step, start, openLines, canSay, tagOf, TONES };
+// Build 18g: a topic of their own for townsfolk who had none (added at the menu, never to TALK itself)
+export const EXTRA18 = {};   // person key -> [{ q, a: [lines], r: [replies] }]
+export const X18 = (key, q, a, r) => { (EXTRA18[key] = EXTRA18[key] || []).push({ q, a: [].concat(a), r }); };
+export const extraTopics = key => EXTRA18[key] || [];
+X.convo18 = { CONVO, convoOf, TOPIC18, EXTRA18, extraTopics, topicReplies, reactTo, has, step, start, openLines, canSay, tagOf, TONES };
 
 // ---------- the Book: what people think of you ----------
 const PERSONA_PICK = { chill: 'Easygoing. Likes it kind or funny; hates it hard.', tryhard: 'Wants it done right. Likes it blunt; hates jokes.', joker: 'Never serious. Likes jokes; hates it hard.', newbie: 'Still learning. Likes it kind; hates it blunt.', veteran: 'Seen it all. Likes it blunt or hard; hates soft.', grumpy: 'Complains, shows up anyway. Likes it hard; hates nice.' };
