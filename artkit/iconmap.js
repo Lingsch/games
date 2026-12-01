@@ -53,4 +53,9 @@ export const PLACED = [
   ['#hpotBtn', '🧪', 'health-potion', '#ff6a5a'], ['#mpotBtn', '💧', 'potion-ball', '#6fc0ff'], ['#cycle', '🎯', 'targeting', '#ffb0a0'], ['#sitBtn', '🪑', 'campfire', '#ffb060'],
 ];
 export const SCHOOL = { fire: FIRE, frost: ICE, storm: STORM, earth: EARTH, holy: HOLY, shadow: DARK, poison: POISON, nature: LIFE, arcane: '#e0b0ff', phys: STEEL };
+// What an ability does decides its colour, so the bar can be read at a glance. The order here is the order of the key.
+export const TYPE = {
+  attack: ['Attack', '#ff5f52'], dot: ['Damage over time', '#c77dff'], heal: ['Heal', '#5fe07a'], buff: ['Buff', '#5aa8ff'], defence: ['Defence', '#d5deea'],
+  taunt: ['Taunt', '#ff9a3c'], control: ['Stun or control', '#ff6fcf'], snare: ['Slow or weaken', '#7fe9ff'], utility: ['Utility', '#c9a57a'], ultimate: ['Ultimate', '#ffd34d'],
+};
 export const KIND = { attack: '#ffb38a', heal: '#8ff08a', buff: '#9fd4ff', util: '#d9c8ff', ult: GOLD, racial: FIRE };

@@ -1,6 +1,6 @@
 // Art layer, part 3: the interface skin. Adds the stylesheet, and swaps every emoji the game writes for a pictograph.
 // The game keeps writing emoji; a watcher replaces each one as it lands in the page (and on the map canvases).
-import { EMOJI, PLACED, SCHOOL, KIND } from './iconmap.js';
+import { EMOJI, PLACED, SCHOOL, KIND, TYPE } from './iconmap.js';
 export function initUi(G) {
   const { S, CLASSES, theme, SET } = G;
   const root = document.documentElement, url = n => `url("${G.base}icons/${n}.svg?v=${G.version}")`;
@@ -12,7 +12,30 @@ export function initUi(G) {
   // ability lookups, rebuilt when a name is missed (classes gain abilities as the game loads its modules)
   let byName = null, byKey = null;
   function index() { byName = {}; byKey = {}; for (const ck in CLASSES) { const A = CLASSES[ck].abilities || {}; for (const k in A) { const a = A[k]; if (!a || !a.name) continue; byName[a.name] = a; (byKey[k] || (byKey[k] = [])).push(a); } } }
-  const baseName = s => (s || '').replace(/\s+(?:I{1,3}|IV|V|\(.*\))$/, '').trim();
+  const baseName = s => (s || '').replace(/\s+(?:[IVX]+|\(.*\))$/, '').trim();
+  // What an ability does, read from its own effect code and its listing: the game keeps no such label.
+  // First match wins: an ultimate is an ultimate whatever it does; a taunt that also hits is a taunt.
+  const types = new WeakMap();
+  function typeOf(a) {
+    if (!a) return 'attack';
+    let t = types.get(a); if (t) return t;
+    let fx = '', ai = '', k = '', tgt = ''; try { fx = String(a.fx || ''); } catch (e) { } try { ai = typeof a.ai === 'string' ? a.ai : ''; } catch (e) { } try { k = a.kind; tgt = a.tgt; } catch (e) { }
+    const has = (...xs) => xs.some(x => fx.includes(x)), hit = has('C.damage(', 'C.bolt(', 'C.shoot(', 'C.chain('), foe = tgt === 'enemy';
+    const slow = /\b(slow|root|snare)\s*:/.test(fx) || fx.includes('slow('), weaken = foe && /C\.buff\(\s*(t|e|x|m)\s*,/.test(fx);
+    if (k === 'ult' || a.uber) t = 'ultimate';
+    else if (has('C.taunt(') || ai === 'taunt' || ai === 'uTaunt') t = 'taunt';
+    else if (has('C.stun(', 'C.mez(', 'C.fear(', 'C.charm(', 'C.interrupt(')) t = 'control';
+    else if (k === 'heal' || has('C.revive(') || (has('C.heal(', 'C.hot(') && !hit && !foe)) t = 'heal';
+    else if (has('C.dot(', 'C.poison(') && !['nuke', 'aoe', 'big', 'exec'].includes(ai)) t = 'dot';
+    else if (k === 'attack') t = slow && !hit ? 'snare' : 'attack';
+    else if (slow || (weaken && !hit)) t = 'snare';
+    else if (hit && foe) t = 'attack';
+    else if (has('C.ward(') || /\bdr\s*:/.test(fx) || ['def', 'gdef', 'tankSave', 'gdefAt', 'uSave'].includes(ai)) t = 'defence';
+    else if (k === 'buff' || has('C.partyBuff(') || (has('C.buff(') && !foe)) t = 'buff';
+    else t = 'utility';
+    types.set(a, t); return t;
+  }
+  G.abilityType = typeOf;
   function ability(el, emoji) {
     if (!byName) index();
     let name = null, key = null;
@@ -22,11 +45,11 @@ export function initUi(G) {
     if (!name) { const be = el.closest('#barEdit'); if (be && S.bar && S.heroCls) { const b = el.closest('button'), i = [...be.children].indexOf(b); key = (S.bar[S.heroCls] || [])[i]; if (key === 'attack') name = 'Attack'; else if (key) name = CLASSES[S.heroCls]?.abilities[key]?.name; } }
     if (!name) { const t = el.closest('[title]'); if (t && byKey[t.title]) { const a = byKey[t.title].find(a => a.icon === emoji) || byKey[t.title][0]; name = a.name; } }
     if (!name) return null;
-    name = baseName(name); if (theme.nameFix) name = theme.nameFix(name);
+    name = baseName(name.split(' · ')[0]); if (theme.nameFix) name = theme.nameFix(name);
     let a = byName[name]; if (!a && name !== 'Attack' && name !== 'Auto Attack') { index(); a = byName[name]; }
     const icon = ABILITY[name] || (theme.iconFor && theme.iconFor(name, a));
-    const col = a ? (SCHOOL[a.school] || (theme.kindCol && theme.kindCol(a)) || null) : null;
-    return icon || col ? { icon, col, a } : null;
+    const type = a || name === 'Attack' || name === 'Auto Attack' ? typeOf(a) : null, col = type ? TYPE[type][1] : null;
+    return icon || col ? { icon, col, a, type } : null;
   }
   function make(emoji, host) {
     const base = find(emoji); let icon = base && base[0], col = base && base[1];
@@ -37,6 +60,7 @@ export function initUi(G) {
     const s = document.createElement('span'); s.className = 'pic'; s.style.setProperty('--i', url(icon)); if (col) s.style.setProperty('--pc', col);
     const e = document.createElement('span'); e.className = 'pe'; e.textContent = emoji; s.appendChild(e);
     const tile = host.closest('.k,.sp .ic,.cls .ic,#barEdit button'); if (tile && col) tile.style.setProperty('--pc', col);
+    if (tile && ab && ab.type) tile.dataset.pt = ab.type;
     return s;
   }
   const SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1, CANVAS: 1 };
@@ -61,7 +85,7 @@ export function initUi(G) {
     const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT), list = []; let t;
     while ((t = w.nextNode())) if (t.nodeValue.length && t.nodeValue.charCodeAt(0) + t.nodeValue.length > 0) list.push(t);
     for (const x of list) swap(x);
-    if (n.querySelector) settingsRow(n);
+    if (n.querySelector) { settingsRow(n); key(n); }
   }
   // Settings → Graphics gets the switch for the whole layer, and a line saying what it does
   function settingsRow(n) {
@@ -72,7 +96,14 @@ export function initUi(G) {
     const c = document.createElement('p'); c.className = 'artnote'; c.textContent = 'New art adds sun shadows, glow, weather, combat effects, new models and the interface skin.';
     seg.after(p, s, c);
   }
-  function revert() { document.querySelectorAll('.pic').forEach(p => p.replaceWith(document.createTextNode(p.textContent))); document.querySelectorAll('[style*="--pc"]').forEach(e => e.style.removeProperty('--pc')); }
+  // the key to the colours, at the head of any list of abilities
+  function key(n) {
+    const sp = n.classList && n.classList.contains('sp') ? n : n.querySelector('.sp'); if (!sp || !sp.querySelector('.ic')) return;
+    const host = sp.parentElement; if (!host || host.querySelector(':scope > .artkey')) return;
+    const d = document.createElement('div'); d.className = 'artkey'; d.innerHTML = Object.values(TYPE).map(t => `<span><i style="background:${t[1]}"></i>${t[0]}</span>`).join('');
+    host.insertBefore(d, host.querySelector(':scope > .sp'));
+  }
+  function revert() { document.querySelectorAll('.pic').forEach(p => p.replaceWith(document.createTextNode(p.textContent))); document.querySelectorAll('[style*="--pc"]').forEach(e => e.style.removeProperty('--pc')); document.querySelectorAll('[data-pt]').forEach(e => delete e.dataset.pt); document.querySelectorAll('.artkey').forEach(e => e.remove()); }
 
   // the map canvases draw emoji as text; draw the pictograph instead once its picture has loaded
   const imgs = new Map(), C2D = CanvasRenderingContext2D.prototype, fill0 = C2D.fillText;

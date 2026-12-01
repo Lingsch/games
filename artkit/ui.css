@@ -101,3 +101,10 @@ html.art.art-scifi .ft,html.art.art-scifi .k .num,html.art.art-scifi .rk{font-fa
 html.art.art-scifi .k,html.art.art-scifi #cycle,html.art.art-scifi .cls .ic,html.art.art-scifi .sp .ic,html.art.art-scifi #barEdit button{background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--pc,var(--c,#4ad)) 30%,#06121e),#03080f 82%);clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
 html.art.art-scifi #titleIn h1{background:linear-gradient(180deg,#f2fdff,var(--on1) 50%,var(--on2));-webkit-background-clip:text;background-clip:text;letter-spacing:.12em}
 html.art.art-scifi .bar{border-radius:0}html.art.art-scifi #mini{box-shadow:0 0 0 1px #000,0 0 0 3px var(--a2),0 0 0 4px var(--edge),0 0 16px var(--glow)}
+
+/* ability colours by type: the key, and the ultimate's gold rim */
+html.art .artkey{display:flex;flex-wrap:wrap;gap:4px 10px;margin:2px 0 8px;font-size:11px;color:var(--dim,#b9ab90);line-height:1.2}
+html.art .artkey span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+html.art .artkey i{width:9px;height:9px;border-radius:2px;display:inline-block;box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+html.art .k[data-pt="ultimate"],html.art .sp .ic[data-pt="ultimate"],html.art #barEdit button[data-pt="ultimate"]{outline:1.5px solid #ffd34d;outline-offset:1px}
+html:not(.art) .artkey{display:none}
