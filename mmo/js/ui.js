@@ -947,9 +947,9 @@ function renderConv(body) {
   if (c.view === 'menu' || c.view === 'reply') {
     body.appendChild(el(sayHtml(c.lines, k)));
     const list = [];
-    for (const r of Game.turnInsFor(k)) list.push([`▸ I've done what you asked. <span class="qn">${esc(r.name)}</span>`, () => go({ view: 'done', q: r }), 'hl']);
+    for (const r of Game.turnInsFor(k)) list.push([`▸ I've done what you asked. <span class="qn">${esc(r.name)}</span>`, () => go({ view: 'done', q: r, cv: null, plain: false }), 'hl']);
     const off = Game.nextOffer(k);
-    if (off) list.push([`▸ ${off.story ? "What's going on?" : 'Is there anything I can help you with?'} <span class="qn">${off.story ? 'Main story · ' : ''}${esc(off.name)}</span>`, () => go({ view: 'offer', q: off }), 'hl']);
+    if (off) list.push([`▸ ${off.story ? "What's going on?" : 'Is there anything I can help you with?'} <span class="qn">${off.story ? 'Main story · ' : ''}${esc(off.name)}</span>`, () => go({ view: 'offer', q: off, cv: null, plain: false }), 'hl']);
     for (const a of Game.activeFrom(k)) list.push([`▸ About "${esc(a.name)}"…`, () => go({ view: 'active', q: a })]);
     for (const a of Game.asksFor(k)) list.push([`▸ I have some questions about the murder. <span class="qn">${esc(a.name)}</span>`, () => go({ view: 'ask', q: a }), 'hl']);
     for (const p of Craft.TRAINERS[k] || []) if (Craft.skill(p) === null) list.push([`▸ Teach me ${Craft.PROFS[p].name}. <span class="qn">${Craft.PROFS[p].icon}</span>`, () => { Craft.learn(p); Game.save(); go({ view: 'reply', lines: [`There. You know the basics of ${Craft.PROFS[p].name.toLowerCase()} now. The rest is practice, and practice, and a bit more practice.`] }); }, 'hl']);
@@ -975,6 +975,8 @@ function renderConv(body) {
     return;
   }
   body.appendChild(el(`<h3 class="qt">${esc(q.name)} <span class="dim">· level ${q.lvl}${q.story ? ' · main story' : ''}</span></h3>`));
+  if (c.view === 'offer' && X.convo18?.has(q, 'offer') && !c.plain) { talk18(body, c, q, 'offer', go); return; }
+  if (c.view === 'done' && X.convo18?.has(q, 'done') && !c.plain && !(c.cv?.part === 'done' && c.cv.end)) { talk18(body, c, q, 'done', go); return; }
   if (c.view === 'offer') {
     body.appendChild(el(sayHtml(q.say || [q.text], q.giver)));
     body.appendChild(el(`<p class="obj"><b>Objective:</b> ${esc(objText(q))}.<br><span class="dim">Reward: ${q.xp} xp and ${q.gold} gold${q.gear ? ', plus a piece of gear' : ''}.${q.lvl > h.lvl ? ` <span style="color:#ff8a6a">Level ${q.lvl} is recommended.</span>` : ''}</span></p>`));
@@ -1000,7 +1002,8 @@ function renderConv(body) {
   }
   if (c.view === 'done') {
     const def = Game.turnToOf(q);
-    body.appendChild(el(sayHtml((typeof q.done === 'function' ? q.done(S.flags) : q.done) || ['Well done, and thank you.'], def)));
+    if (c.cv?.part === 'done' && c.cv.end) body.appendChild(el(sayHtml(c.cv.log.slice(-6), def)));
+    else body.appendChild(el(sayHtml((typeof q.done === 'function' ? q.done(S.flags) : q.done) || ['Well done, and thank you.'], def)));
     const chOk = ch => !ch.if || Game.flagMatch(ch.if);
     const a = el(`<div class="acts col">${q.choices ? q.choices.map((ch, i) => chOk(ch) ? `<button class="pri" data-c="${i}">${esc(Game.fill(ch.t))}</button>` : '').join('') : '<button class="pri" data-c="-1">Complete the quest</button>'}</div>`);
     a.onclick = ev => {
@@ -1014,6 +1017,45 @@ function renderConv(body) {
     };
     body.appendChild(a);
   }
+}
+// ---------- Build 18: a real conversation ----------
+function acceptOffer(q, k, go, lines) {
+  Game.acceptQuest(q); refreshKeys(true);
+  if (S.pendingScene) { reopenAfterScene = q.obj.talk && Game.turnToOf(q) === k ? k : null; closeSheet(); return; }
+  if (q.obj.talk && Game.turnToOf(q) === k) go({ view: 'done', cv: null });
+  else go({ view: 'reply', lines: lines || [pickOf(ACCEPT_LINES)], cv: null });
+}
+function talk18(body, c, q, part, go) {
+  const C18 = X.convo18, k = c.k, D = C18.CONVO[q.id][part];
+  if (!c.cv || c.cv.part !== part) C18.start(c, q, part);
+  const v = c.cv;
+  if (v.opened !== v.i && v.i < D.length) { v.log.push(...C18.openLines(q, part, v.i).map(([sp, t]) => [sp ?? (part === 'done' ? Game.turnToOf(q) : k), t])); v.opened = v.i; }
+  body.appendChild(el(sayHtml(v.log.slice(-9), part === 'done' ? Game.turnToOf(q) : k)));
+  if (v.end) {
+    if (part === 'offer') {
+      if (v.end === 'done') { acceptOffer(q, k, go, v.log.slice(-2)); return; }
+      if (v.end === 'decline') { Game.declineQuest(q); go({ view: 'reply', lines: v.log.slice(-1), cv: null }); return; }
+      closeSheet(); return;
+    }
+    refreshSheet(); return;
+  }
+  const last = v.i === D.length - 1;
+  if (part === 'offer' && last) body.appendChild(el(`<p class="obj"><b>Objective:</b> ${esc(objText(q))}.<br><span class="dim">Reward: ${q.xp} xp and ${q.gold} gold${q.gear ? ', plus a piece of gear' : ''}.${q.lvl > S.hero.lvl ? ` <span style="color:#ff8a6a">Level ${q.lvl} is recommended.</span>` : ''}</span></p>`));
+  const box = el('<div class="opts t18"></div>'); let kn = 0;
+  D[v.i].slice(1).forEach((r, ri) => {
+    const [tone, short, , , o] = r;
+    if (tone === '?' && v.asked.has(v.i + ':' + ri)) return;
+    if (!C18.canSay(o, q, k)) return;
+    const tag = C18.tagOf(o, q), T = C18.TONES[tone];
+    const b = el(`<button class="opt${tag ? ' sp18' : ''}"><span class="kn">${++kn}</span>${tone === '?' ? '<i class="tq">?</i>' : `<i class="td" style="background:${T[1]}" title="${T[0]}"></i>`}${tag ? `<span class="tg">[${esc(tag)}]</span> ` : ''}${esc(Game.fill(short))}${last && part === 'offer' && tone !== '?' && !o?.end ? ' <span class="qn">Accept</span>' : ''}</button>`);
+    b.onclick = () => { C18.step(c, q, part, ri); refreshSheet(); };
+    box.appendChild(b);
+  });
+  body.appendChild(box);
+  const ft = el(`<div class="acts f18"><button data-a="skip">Skip</button><button data-a="later">Later</button></div>`);
+  ft.onclick = ev => { const a = ev.target.dataset.a; if (a === 'skip') go({ plain: true }); if (a === 'later') closeSheet(); };
+  body.appendChild(ft);
+  requestAnimationFrame(() => { const sb = $('sheetBody'); if (sb) sb.scrollTop = sb.scrollHeight; });
 }
 // ---------- talking to your group ----------
 function openSay() {
@@ -1063,7 +1105,7 @@ export function openInspect(t) {
       const C = CLASSES[t.cls], f = t.fake, fam = { Fighter: '🛡️', Healer: '💚', Rogue: '🗡️', Mage: '🔮' }[C.family];
       const rel = t.isHero ? 'This is you.' : f?.bff ? '' : t.inParty ? 'In your group.' : f?.friend ? 'On your friends list.' : '';
       body.appendChild(el(`<div class="card"><h3>${fam} ${esc(t.name)}</h3><p style="margin:2px 0">Level ${t.lvl} ${esc(C.name)} · ${esc(C.family)} · ${esc(C.role === 'dps' ? 'damage' : C.role)}</p>
-        ${f?.guild ? `<p class="dim" style="margin:2px 0">&lt;${esc(f.guild)}&gt;</p>` : ''}${f ? `<p style="margin:4px 0">${esc(PERSONA_TXT[f.bff ? 'friendly' : f.persona] || '')}</p>` : ''}${rel ? `<p class="dim" style="margin:2px 0">${rel}</p>` : ''}
+        ${f?.guild ? `<p class="dim" style="margin:2px 0">&lt;${esc(f.guild)}&gt;</p>` : ''}${f ? `<p style="margin:4px 0">${esc(PERSONA_TXT[f.persona] || PERSONA_TXT.friendly)}</p>` : ''}${rel ? `<p class="dim" style="margin:2px 0">${rel}</p>` : ''}
         <p class="dim" style="margin:4px 0 0">Health ${Math.round(t.hp)} / ${t.maxHp} · Power ${Math.round(t.power)} · Armor ${Math.round(t.armor)}</p></div>`));
       if (t.fake && (t.inParty || X.isCompanion?.(t)) && X.allyInspect) { X.allyInspect(t, body); return; }
       if (f && !t.inParty && !t.dead) { const a = el(`<div class="acts"><button class="pri">Invite to group</button><button>${f.friend ? 'Unfriend' : 'Add friend'}</button></div>`); a.children[0].onclick = () => { Game.invite(t); closeSheet(); }; a.children[1].onclick = () => { Game.befriend(t); refreshSheet(); }; body.appendChild(a); }
