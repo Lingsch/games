@@ -1047,7 +1047,7 @@ function talk18(body, c, q, part, go) {
     if (tone === '?' && v.asked.has(v.i + ':' + ri)) return;
     if (!C18.canSay(o, q, k)) return;
     const tag = C18.tagOf(o, q), T = C18.TONES[tone];
-    const b = el(`<button class="opt${tag ? ' sp18' : ''}"><span class="kn">${++kn}</span>${tone === '?' ? '<i class="tq">?</i>' : `<i class="td" style="background:${T[1]}" title="${T[0]}"></i>`}${tag ? `<span class="tg">[${esc(tag)}]</span> ` : ''}${esc(Game.fill(short))}${last && part === 'offer' && tone !== '?' && !o?.end ? ' <span class="qn">Accept</span>' : ''}</button>`);
+    const b = el(`<button class="opt${tag ? ' sp18' : ''}"><span class="kn">${++kn}</span>${tone === '?' ? '<i class="tq">?</i>' : `<i class="td" style="background:${T[1]}" title="${T[0]}"></i>`}${tag ? `<span class="tg">[${esc(tag)}]</span> ` : ''}${esc(Game.fill(tag ? short.replace(/^\[[^\]]*\]\s*/, '') : short))}${last && part === 'offer' && tone !== '?' && !o?.end ? ' <span class="qn">Accept</span>' : ''}</button>`);
     b.onclick = () => { C18.step(c, q, part, ri); refreshSheet(); };
     box.appendChild(b);
   });
