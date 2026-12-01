@@ -17,6 +17,11 @@ Everything visual that is not game rules lives here, so the games can keep chang
 - `ui.js` + `ui.css`: the interface skin (`fantasy` and `scifi`), and the swap from emoji to pictographs.
 - `iconmap.js`: emoji → pictograph and colour. `icons/`: the pictograph files.
 
+## Lamps
+- The game's hand lamp and wayshrines are point lights tuned for its own renderer. Under this layer's glow pipeline they
+  burned out (red ground, white figures), so `light.js` draws with every point light at a share of its strength: .35 by
+  default, or a land's own `lamp` value in its grade (`lr14` uses .5).
+
 ## Working alongside game development
 - A new ability with an emoji gets that emoji's pictograph automatically. To give it its own, add its name to the
   game's `art/icons.js` and copy the file into `artkit/icons/`.
@@ -38,6 +43,9 @@ dark eyes). Nothing in the game's own model files changes. Every model is made i
   `golem`. Area versions and bosses add their own pieces. `beastFor(name, kind)` gives a creature that is not listed
   its family's ordinary model, so a creature added to the game later is not left on the old one.
   `beastkit.js` gives each listed creature a kind of its own (`art:<name>`).
+- `models/far.js`: the level 36 to 50 lands (builds 14 to 16). Adds to `BEASTS` by name. So far the sample of three:
+  `choir` (many singers grown into one; the game has no `choir` model at all, so these bosses are only drawn while the
+  new art is on), `unlit`, `angler`. `beastkit.js` holds the movement numbers for each new base kind.
 - The other three peoples (`<class><0-2>_varr`, `_grael`, `_sallow`): the same class models with that people's skin
   and build, plus horns, pointed ears and a tail (Varr); a stone brow, shoulder rocks and embers (Grael); lit eyes (Sallow).
 - Area versions of people (`<kind>~ashen`, `~spectral`, `~gilded`, `~verdant`): `rig.js` rebuilds them from the plain
