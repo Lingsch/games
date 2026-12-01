@@ -39,6 +39,14 @@ export const EMOJI = {
   '🕊️': ['dove', W], '👣': ['footsteps', EARTH], '📢': ['shouting', GOLD], '🐢': ['turtle', LIFE], '👻': ['ghost', ICE], '🌤️': ['sun-cloud', GOLD], '⛵': ['sailboat', WATER],
   '❤️‍🔥': ['burning-passion', BLOOD], '🗼': ['stone-tower', STEEL], '🧑‍🚀': ['astronaut-helmet', ICE], '🏍️': ['scooter', STEEL], '🚀': ['rocket', FIRE], '🔧': ['spanner', STEEL], '🔫': ['ray-gun', ICE], '📡': ['radar-dish', ICE], '🧟': ['shambling-zombie', POISON],
   '🩹': ['sticking-plaster', W], '🫀': ['heart-organ', BLOOD], '💓': ['heart-beats', BLOOD], '⚰️': ['coffin', EARTH], '⚱️': ['soul-vessel', STEEL],
+  // added 2026-12-01 for builds 14 to 18
+  '🌅': ['sunrise', HOLY], '🔷': ['blue-diamond', ICE], '🛠️': ['toolbox', STEEL], '🐂': ['charging-bull', EARTH], '🐃': ['bison', EARTH], '⤴': ['arrow-turn-up', W], '🦎': ['lizard', FIRE],
+  '🏯': ['locked-fortress', STEEL], '😜': ['mocking-face', PINK], '😤': ['battle-trance', BLOOD], '🍵': ['tea-bowl', LIFE], '🫸': ['pushing-hand', HOLY], '🌨️': ['blizzard', ICE], '✊': ['fist', EARTH],
+  '🏃': ['dodge', W], '✉': ['letter', W], '🤝': ['clasped-hands', GOLD], '🩰': ['ballerina-shoes', PINK], '✝️': ['crossguard', STEEL], '🦩': ['crane-kick', PINK], '👉': ['pressure-point', GOLD],
+  '🪷': ['open-lotus', PINK], '⭕': ['light-circle', HOLY], '🌰': ['seed', LIFE], '🐝': ['bee-swarm', GOLD], '🏞️': ['grove', LIFE], '💣': ['explosive-shot', FIRE], '🙈': ['blind-eye', DARK],
+  '🧥': ['cloak', DARK], '🫗': ['pouring', WATER], '🟢': ['circle', LIFE], '⛈️': ['lightning-storm', STORM], '♾️': ['endless-knot', GOLD], '😵': ['dazed', STORM], '✋': ['open-palm', HOLY],
+  '⛲': ['fountain', WATER], '🌌': ['night-sky', DARK], '🦷': ['tooth', W], '🕳️': ['pit', DARK], '💡': ['lamp-light', GOLD], '🔭': ['telescope', STORM], '🫳': ['dropping-hand', W],
+  '🥚': ['plain-egg', W], '🦋': ['moth', STORM], '👟': ['wingfoot', W], '🗝️': ['old-key', GOLD],
 };
 // where an emoji sits changes what it means: [css selector, emoji] → pictograph
 export const PLACED = [

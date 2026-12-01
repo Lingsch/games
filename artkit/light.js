@@ -102,7 +102,7 @@ c+=(h21(gl_FragCoord.xy)-.5)/255.;gl_FragColor=vec4(c,1.);}`, outU);
   const tmpC = new THREE.Color();
   function grade(dt, space) {
     const g = theme.grade(world, S, space), k = Math.min(1, dt * 1.5);
-    for (const key of ['exp', 'bloom', 'sat', 'con', 'cloud', 'thr', 'fill', 'char']) cur[key] += ((g[key] ?? cur0[key]) - cur[key]) * k;
+    for (const key of ['exp', 'bloom', 'sat', 'con', 'cloud', 'thr', 'fill', 'char']) cur[key] += ((g[key] ?? cur0[key]) - cur[key]) * k; cur.lamp = g.lamp;
     cur.tint.lerp(tmpC.set(g.tint || '#ffffff'), k); cur.lift.lerp(tmpC.set(g.lift || '#000000'), k);
     outU.uExp.value = cur.exp; outU.uBloom.value = cur.bloom; outU.uSat.value = cur.sat; outU.uCon.value = cur.con; outU.uTint.value.copy(cur.tint); outU.uLift.value.copy(cur.lift);
     skyU.uCloud.value = cur.cloud;
@@ -139,6 +139,16 @@ c+=(h21(gl_FragCoord.xy)-.5)/255.;gl_FragColor=vec4(c,1.);}`, outU);
   }
   // on a phone the softer shadow filter costs several extra texture reads for every pixel on screen; the plain filter at this map size looks nearly the same
   const PHONE = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+  // Lamps. The game's hand lamp and wayshrines are point lights tuned for its own renderer, which stops at white. This
+  // pipeline keeps brightness above white (for glow), so the same lamp burned the ground red and the party white.
+  // Draw with the lamps turned down to what the eye should get; a land's grade can set its own share with `lamp`.
+  let pls = [], plT = 0; const plI = [];
+  function draw(scene, cam) {
+    const now = performance.now(); if (now > plT) { plT = now + 500; pls = scene.children.filter(o => o.isPointLight); }
+    const k = cur.lamp ?? .35; for (let i = 0; i < pls.length; i++) { plI[i] = pls[i].intensity; pls[i].intensity *= k; }
+    origRender(scene, cam);
+    for (let i = 0; i < pls.length; i++) pls[i].intensity = plI[i];
+  }
   function shadowBox() {
     const q = G.quality(), want = q === 'low' || window.__PERF?.noShadow ? 0 : q === 'medium' ? 1024 : 2048;
     if (want !== shSize) {
@@ -219,13 +229,13 @@ c+=(h21(gl_FragCoord.xy)-.5)/255.;gl_FragColor=vec4(c,1.);}`, outU);
     grade(dt, space);
     for (const f of hooks) f(dt, inside, space);
     const q = G.quality();
-    if (!canPost || q === 'low' || window.__PERF?.noGlow) { r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = cur.exp; origRender(scene, cam); return; }
+    if (!canPost || q === 'low' || window.__PERF?.noGlow) { r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = cur.exp; draw(scene, cam); return; }
     r.toneMapping = THREE.NoToneMapping;
     targets();
     r.setRenderTarget(rt);
     // a device that cannot draw into this kind of target gets the simpler path instead of a black screen
-    if (rtNew) { rtNew = false; if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) { canPost = false; console.info('art: glow pass not supported here, using the simple path'); r.setRenderTarget(null); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = cur.exp; origRender(scene, cam); return; } }
-    origRender(scene, cam);
+    if (rtNew) { rtNew = false; if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) { canPost = false; console.info('art: glow pass not supported here, using the simple path'); r.setRenderTarget(null); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = cur.exp; draw(scene, cam); return; } }
+    draw(scene, cam);
     const ac = r.autoClear;
     downM.uniforms.thr.value = cur.thr; let src = rt;
     for (let i = 0; i < mips.length; i++) { downM.uniforms.t.value = src.texture; downM.uniforms.px.value.set(.5 / src.width, .5 / src.height); pass(downM, mips[i]); src = mips[i]; downM.uniforms.thr.value = 0; }

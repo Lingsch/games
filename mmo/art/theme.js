@@ -21,7 +21,7 @@ const LANDS = {
   xt13: { tint: '#ffe2c8', lift: '#1a0806', sat: 1.14, con: 1.16, cloud: .6, bloom: .8 },
   // Build 14: the Lamplighters' road. The Reach is kept dark on purpose: low exposure, little character self-light,
   // so your lamp and the wayshrines are the only real light. The others are the sea, the crash and the Forge.
-  lr14: { exp: .62, fill: .7, char: .12, tint: '#ffe8cc', lift: '#000000', sat: .9, con: 1.22, cloud: 0, bloom: 1.05 },
+  lr14: { exp: .8, fill: .7, char: .12, lamp: .5, tint: '#fff0dc', lift: '#000000', sat: .72, con: 1.04, cloud: 0, bloom: .8 },
   dh14: { tint: '#d0f0ff', lift: '#021420', sat: 1.12, con: 1.1, cloud: 0, bloom: .9 },
   sf14: { tint: '#eae6ff', lift: '#0a0418', sat: 1.16, con: 1.14, cloud: .3, bloom: .95 },
   mf14: { tint: '#e8f6ff', lift: '#040c18', sat: 1.06, con: 1.18, cloud: .2, bloom: 1 },
