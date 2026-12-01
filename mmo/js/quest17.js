@@ -392,8 +392,9 @@ export function caseOf(q) {
   const h = hash(q.id), pickN = (arr, n, s) => { const a = [...arr], out = []; let x = s; for (let i = 0; i < n; i++) { x = Math.imul(x ^ (x >>> 13), 2654435761) >>> 0; out.push(a.splice(x % a.length, 1)[0]); } return out; };
   const people = q.obj.suspects || pickN(NAMES, 3, h).map((n, i) => ({ name: n, role: ['a carter', 'a lodger', 'the night watch', 'a cousin', 'a hired hand', 'a neighbour'][(h >> (i * 3)) % 6] }));
   const tr = pickN(TRAITS, 4, h ^ 99);
-  const who = h % 3;
-  people.forEach((p, i) => { p.traits = i === who ? [tr[0][0], tr[1][0]] : i === (who + 1) % 3 ? [tr[0][0], tr[2][0]] : [tr[1][0], tr[3][0]]; });
+  // a written case names its own culprit and its clues speak for themselves; a made-up case uses traits
+  const who = q.obj.culprit ?? h % 3;
+  people.forEach((p, i) => { p.traits = q.obj.clues ? [] : i === who ? [tr[0][0], tr[1][0]] : i === (who + 1) % 3 ? [tr[0][0], tr[2][0]] : [tr[1][0], tr[3][0]]; });
   return { people, who, clues: q.obj.clues || [tr[0][1], tr[1][1], pick(['Nothing was taken but the one thing.', 'The door was opened, not forced.', 'Whoever it was knew the place.'])] };
 }
 K.investigate = {
@@ -411,8 +412,8 @@ export function accuse(q) {
   const c = caseOf(q), st = S.quests[q.id];
   X.ui.openSheet('Who did it?', body => {
     body.appendChild(X.ui.el(`<p class="dim" style="margin-top:0">The clues: ${c.clues.map(t => X.ui.esc(t)).join(' ')}</p>`));
-    c.people.forEach((p, i) => { const card = X.ui.el(`<div class="card"><h3 style="margin:0">${X.ui.esc(p.name)}</h3><p style="margin:2px 0">${X.ui.esc(p.role)}: ${p.traits.join(', ')}.</p><div class="acts"><button>It was ${X.ui.esc(p.name.split(' ')[0])}</button></div></div>`);
-      card.querySelector('button').onclick = () => { X.ui.closeSheet(); st.solve = false; if (i === c.who) { chat('sys', null, `${p.name} goes quiet, then very loud, then confesses.`); } else { st.wrong = true; chat('sys', null, `${p.name} swears it wasn't them. Nobody listens. It'll come out, later, the way these things do.`); } finish(q); };
+    c.people.forEach((p, i) => { const card = X.ui.el(`<div class="card"><h3 style="margin:0">${X.ui.esc(p.name)}</h3><p style="margin:2px 0">${X.ui.esc(p.role)}${p.traits.length ? ': ' + p.traits.join(', ') : ''}.</p><div class="acts"><button>It was ${X.ui.esc(p.name.replace(/^The /, 'the ').replace(/^Something /, 'something '))}</button></div></div>`);
+      card.querySelector('button').onclick = () => { X.ui.closeSheet(); st.solve = false; if (i === c.who) { chat('sys', null, q.obj.solved || `${p.name} goes quiet, then very loud, then confesses.`); } else { st.wrong = true; chat('sys', null, q.obj.wrongText || `${p.name} swears it wasn't them. Nobody listens. It'll come out, later, the way these things do.`); } finish(q); };
       body.appendChild(card); });
   });
 }

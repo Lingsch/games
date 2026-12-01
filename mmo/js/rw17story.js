@@ -6,7 +6,7 @@ const R = (id, t17, obj, text, done) => rw(id, { t17, ...obj }, { text, done: do
 const SC = (id, beats, fight, choice, text, done, extra = {}) => rw(id, { t17: 'scene', n: 1, beats, fight, choice, ...extra }, { text, done: done ? [done] : undefined });
 
 // ---------- the Vale ----------
-R('m1', 'investigate', { n: 3, suspects: [{ name: 'Brother Linus', role: 'a travelling preacher' }, { name: 'Haskett the carter', role: 'a carter' }, { name: 'Dace Morrow', role: 'a gravedigger from Little Hollin' }], clues: ['The grave was dug from above, with a shovel. Not clawed. Someone wanted it to look clawed.', 'A shovel blade left a notch in the coffin lid: a chipped blade, an old one.', 'Fresh mud on the path, carted away. Whoever did it had a cart, and a reason.'] },
+R('m1', 'investigate', { n: 3, culprit: 2, suspects: [{ name: 'Brother Linus', role: 'a travelling preacher' }, { name: 'Haskett the carter', role: 'a carter' }, { name: 'Dace Morrow', role: 'a gravedigger from Little Hollin' }], clues: ['The grave was dug from above, with a shovel. Not clawed. Someone wanted it to look clawed.', 'A notch in the coffin lid from a chipped blade. Gravediggers keep the same shovel for twenty years.', 'Narrow cart wheels in the mud. Little Hollin carts its dead on narrow wheels.'] },
   "You! You've got a weapon. I'm Wick. I dig the graves for {town}. Somebody dug one back up last night, and I'd like to know who before they do it again. Look at the grave. Look properly.",
   "A cart and a shovel. So it wasn't the dead. That's something. I think that's something.");
 R('m4', 'disguise', { n: 1, thing: 'A brigand coat that smells of road', goal: 'The muddy shovel', verb: 'Take the shovel' },
@@ -59,7 +59,7 @@ SC('w6', [{ who: 'vael', text: 'The Black Legion. Knights, crossbows, the Deaths
 R('rv3', 'stealth', { n: 1, goal: 'The Choir\'s map of our woods', verb: 'Take the map' },
   "The Pale Choir. Human grave-robbers who sing over their work. They've brought shovels into our woods, and a map. Get the map. Don't let them see you; we want them to wonder.",
   "Every barrow in the Weald, marked in red. They know exactly where our dead lie. Now so do we.");
-R('rv4', 'investigate', { n: 3, suspects: [{ name: 'Tarn the Trader', role: 'a human trader' }, { name: 'Brother Selk', role: 'a Choir seeker' }, { name: 'Mossjaw', role: 'a Varr outcast' }], clues: ['The coins are stamped with a skull, and the die was cut by a trained hand.', 'They smell of lamp oil and incense: a temple smell.', 'One coin has a name scratched on the back. Selk.'] },
+R('rv4', 'investigate', { n: 3, culprit: 1, suspects: [{ name: 'Tarn the Trader', role: 'a human trader' }, { name: 'Brother Selk', role: 'a Choir seeker' }, { name: 'Mossjaw', role: 'a Varr outcast' }], clues: ['The coins are stamped with a skull, and the die was cut by a trained hand.', 'They smell of lamp oil and incense: a temple smell.', 'One coin has a name scratched on the back. Selk.'] },
   "The seekers carry coins made of bone. Bone coins, cub, stamped with a skull. Find out who's paying them. Look at the coins, ask around, then tell me a name.",
   "A name. Now we know who to watch.");
 R('rv5', 'rescue', { n: 2, npc: { names: ['A Varr cub', 'Young Brannet'] } },
@@ -128,7 +128,7 @@ R('yss1', 'build', { n: 3, thing: 'the mooring mast', doneKind: 'beacon14' },
 R('yws1', 'defend', { n: 3, npc: { name: 'Warden Tallis', kind: 'guard' }, leader: 'A Thunderhead Elemental' },
   "Seventeen Wardens came up the lift. We've taken Thunderhead Watch, and now the storm's taking it back. Hold the watch with Tallis until the lift comes round again.",
   "The lift's up. Twelve more Wardens. The watch is ours now, properly.");
-R('yss2', 'investigate', { n: 3, suspects: [{ name: 'Outrider Calix', role: 'a Halcyon outrider' }, { name: 'Sun-Priest Avedo', role: 'a sun-priest' }, { name: 'Sailor Dun', role: 'a hollowed sailor' }], clues: ['A name-seal, cracked: someone broke it to forget.', 'A sun-priest\'s ash on the seal\'s cord.', 'The hollowed don\'t remember their own names. The seals still do. One seal is warm.'] },
+R('yss2', 'investigate', { n: 3, culprit: 1, suspects: [{ name: 'Outrider Calix', role: 'a Halcyon outrider' }, { name: 'Sun-Priest Avedo', role: 'a sun-priest' }, { name: 'Sailor Dun', role: 'a hollowed sailor' }], clues: ['A name-seal, cracked: someone broke it to forget.', 'A sun-priest\'s ash on the seal\'s cord.', 'The hollowed don\'t remember their own names. The seals still do. One seal is warm.'] },
   "Halcyon soldiers wear their names on seals, in case they forget. The hollowed still have them. Someone is taking the names. Read the seals and tell me who.",
   "A priest, taking names. The Starwrights don't need an army if they have names.");
 R('ycs2', 'puzzle', { n: 4, thing: 'glass pillars', kind: 'wayshrine14', guardian: 'The Garden Warden' },
@@ -194,7 +194,7 @@ SC('zl5', [{ who: 'marrow14', text: 'The First Lamp\'s shrines are lit. Like sta
   { q: 'The Lamp-Eater falls. Brother Marrow kneels at the shrine.', opts: [{ t: 'Pray with him.', k: 'pray', line: ['marrow14', 'Every shrine a promise. Thank you, friend.'] }, { t: 'Keep watch while he prays.', k: 'watch', line: ['marrow14', 'Someone always has to keep watch. Thank you, friend.'] }] },
   "The First Lamp's shrines are lit. I saw them from here. Every shrine is a promise to keep it lit. Come and keep one with me.",
   "Every shrine a promise. We've kept one. That's how it starts.");
-R('zl6', 'investigate', { n: 3, suspects: [{ name: 'The lamps themselves', role: 'the light' }, { name: 'The Covenant', role: 'the Dusk-Heralds' }, { name: 'Something in the dark', role: 'the Unlit' }], clues: ['The swollen ones all fed at a lit shrine.', 'Their glands glow the same colour as lamp-flame.', 'Nothing grows like this in the dark. It needs light to grow.'] },
+R('zl6', 'investigate', { n: 3, culprit: 0, solved: 'It fits. Every clue points back at the light.', wrongText: 'It doesn\'t fit. Something else is feeding them, and you\'ve guessed.', suspects: [{ name: 'The lamps themselves', role: 'the light' }, { name: 'The Covenant', role: 'the Dusk-Heralds' }, { name: 'Something in the dark', role: 'the Unlit' }], clues: ['The swollen ones all fed at a lit shrine.', 'Their glands glow the same colour as lamp-flame.', 'Nothing grows like this in the dark. It needs light to grow.'] },
   "Something's wrong. The things near the shrines you lit are bigger. Faster. Glowing. Look at them, look at the shrines, and tell me what's doing it.",
   "The light. Our light is feeding them. That's the worst news I've had all year.");
 // ---------- the Dusk Hollows ----------
@@ -213,7 +213,7 @@ SC('zs2', [{ who: 'hollis14', text: 'Corrand sent me to find out what it is. I t
   { q: 'The guardian sparks and dies. Inside the wreck, a sealed core, still warm.', opts: [{ t: 'Give the core to Hollis.', k: 'hollis', line: ['hollis14', 'Oh. Oh, look at it. I need a bigger workshop.'] }, { t: 'Send it to Mira.', k: 'mira', line: ['hollis14', 'Fair. She\'ll want to know. But I get to look first.'] }] },
   "Corrand sent me to find out what it is. I'm an engineer. I find out what things are by taking them apart. Come and watch my back while I take it apart.",
   "It's a lamp. A ship-lamp. Someone built a ship to carry a lamp across the stars. Why?");
-R('zs3', 'investigate', { n: 3, suspects: [{ name: 'The Starwrights', role: 'the makers' }, { name: 'The Star-Eaters', role: 'something older' }, { name: 'The Covenant', role: 'their faithful' }], clues: ['The tooth is old. Older than any Starwright metal.', 'It bites through Starwright plating like bread.', 'The Covenant pray to "the makers". The makers would never have built this.'] },
+R('zs3', 'investigate', { n: 3, culprit: 1, solved: 'It fits. Not the makers. Something that eats makers.', wrongText: 'It doesn\'t fit, and you know it. You\'ve guessed.', suspects: [{ name: 'The Starwrights', role: 'the makers' }, { name: 'The Star-Eaters', role: 'something older' }, { name: 'The Covenant', role: 'their faithful' }], clues: ['The tooth is old. Older than any Starwright metal.', 'It bites through Starwright plating like bread.', 'The Covenant pray to "the makers". The makers would never have built this.'] },
   "The Covenant call it the makers. I've stood in a room with the makers. That's not them. Look at what it left behind and tell me what it is.",
   "Star-Eaters. Older than the Starwrights. And the Covenant have been praying to them by mistake.");
 // ---------- the Makers' Forge ----------
@@ -247,7 +247,7 @@ R('zc2', 'escort', { n: 1, npc: { name: 'Tobin Wick', kind: 'villager0' }, say0:
 R('zc4', 'disguise', { n: 1, thing: 'A Dimmed snuffer\'s grey hood', goal: 'Their sermon-book', verb: 'Take the sermon-book' },
   "You want to know why they snuff the lamps? Read their sermons. The snuffers keep a book. Wear their grey and walk into their meeting; nobody looks at a snuffer's face.",
   "\"The light is a debt. Every flame is borrowed. The lender is coming to collect.\" That's not a sermon. That's a bill.");
-R('zc7', 'investigate', { n: 3, tag: 'oilcask', suspects: [{ name: 'Harbourmaster Quell', role: 'the harbour' }, { name: 'The Regent\'s steward', role: 'the palace' }, { name: 'Captain Vey', role: 'a ship captain' }], clues: ['The casks are stencilled for the palace cellars.', 'The palace cellars don\'t burn oil. The palace has had gas for years.', 'The steward signs for every cask himself.'] },
+R('zc7', 'investigate', { n: 3, culprit: 1, tag: 'oilcask', suspects: [{ name: 'Harbourmaster Quell', role: 'the harbour' }, { name: 'The Regent\'s steward', role: 'the palace' }, { name: 'Captain Vey', role: 'a ship captain' }], clues: ['The casks are stencilled for the palace cellars.', 'The palace cellars don\'t burn oil. The palace has had gas for years.', 'The steward signs for every cask himself.'] },
   "The casks have stencils on. Destinations. I used to paint them. Look at them. Somebody in this city is buying all the oil, and it isn't for lamps.",
   "The palace. The Regent's own steward. All the oil in Corrandel, going under the palace.");
 // ---------- the Ember Isles ----------
@@ -291,7 +291,7 @@ R('zp7', 'rescue', { n: 2, npc: { names: ['A burned calf', 'A frightened calf'] 
   "The drovers tie fire-pots to the calves and drive them west. Two calves are penned at their camp. Get them out before the pots go on.",
   "Two calves home. Their mothers know. Listen to them.");
 // ---------- the Observatory of the Seven ----------
-R('zo4', 'investigate', { n: 3, tag: 'starlog', suspects: [{ name: 'The Seven', role: 'the watchers' }, { name: 'The moon', role: 'what they watched' }, { name: 'The Dimmed Matron', role: 'who came after' }], clues: ['The plates record the moon a little closer every night.', 'Ten thousand years of entries, then one line: "It is listening."', 'The last plate is newer than the rest, and signed by a woman.'] },
+R('zo4', 'investigate', { n: 3, culprit: 2, tag: 'starlog', suspects: [{ name: 'The Seven', role: 'the watchers' }, { name: 'The moon', role: 'what they watched' }, { name: 'The Dimmed Matron', role: 'who came after' }], clues: ['The plates record the moon a little closer every night.', 'Ten thousand years of entries, then one line: "It is listening."', 'The last plate is newer than the rest, and signed by a woman.'] },
   "There are plates round the base of the tower. Brass. One line a night, for ten thousand years. Read them, and tell me who wrote the last one.",
   "The Matron. She came here. She read the plates. She read them and she understood, and it didn't stop her.");
 R('zo7', 'stealth', { n: 1, goal: 'The Matron\'s letters', verb: 'Take the letters' },
