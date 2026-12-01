@@ -29,8 +29,10 @@ function setAt(o, p, i, text) {
   return false;
 }
 const missed = [];
+// Build 18: the same placing, callable again (script18.js runs it after everything's loaded)
+export function applyRod(MAP, missed = []) {
 const offer1 = {};
-for (const [key0, text] of Object.entries(ROD)) {
+for (const [key0, text] of Object.entries(MAP)) {
   const key = key0.replace(/ \[[^\]]*\]$/, ''), p = key.split('.'), kind = p[0];
   let ok = false;
   try {
@@ -65,5 +67,8 @@ for (const [key0, text] of Object.entries(ROD)) {
 }
 // a quest's log line was its first offer line; keep them together when only the offer changed
 for (const [id, t] of Object.entries(offer1)) if (t) { const q = QUESTS.find(x => x.id === id), d = desc(q, 'text'); if (q && !d?.get) q.text = t; }
+return missed;
+}
+applyRod(ROD, missed);
 export const scriptMissed = missed;
 if (missed.length) console.warn('script13: lines that found no home', missed);
