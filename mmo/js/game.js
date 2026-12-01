@@ -440,8 +440,9 @@ export function nextShot() {
 }
 export function endScene() { const sc = S.scene; S.scene = null; if (sc?.onEnd) sc.onEnd(); if (sc) Banter.onScene(sc.id); }
 // fill {town}, {hero} and friends into story text
+const PKEYS = new Set(['rel', 'name', 'she', 'her', 'She', 'Her', 'him']); // Build 18i: your parent, in any line (set by story12.js)
 export function fill(t) {
-  return String(t).replace(/\{(\w+)\}/g, (m, k) => k === 'hero' ? S.heroName : k === 'armtown' ? S.quests['sum_' + S.heroCls]?.town || world.names?.town || 'town' : k === 'cls' ? CLASSES[S.heroCls].name : world.names?.[k] || (k === 'town' ? 'town' : m));
+  return String(t).replace(/\{(\w+)\}/g, (m, k) => k === 'hero' ? S.heroName : k === 'armtown' ? S.quests['sum_' + S.heroCls]?.town || world.names?.town || 'town' : k === 'cls' ? CLASSES[S.heroCls].name : world.names?.[k] || (k === 'town' ? 'town' : PKEYS.has(k) && X.parent12 ? (k === 'him' ? (X.parent12().rel === 'mother' ? 'her' : 'him') : X.parent12()[k]) : m));
 }
 // a fake player (from saved data) joins your group beside you
 export function addMate(d, hero) {

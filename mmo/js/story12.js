@@ -14,10 +14,11 @@ import { boss, HU } from './hi9.js';
 import { EARLY } from './early12.js';
 
 // ---------- your missing parent ----------
+X.parent12 = () => parent(); // Build 18i: Game.fill uses it
 export function parent() {
-  if (S.ext.parent12) return S.ext.parent12;
+  if (S.ext.parent12?.name) return S.ext.parent12; // Build 18i: older saves could have lost the name (signed shift)
   let h = 0; for (const c of (S.heroName || 'x') + S.seed) h = (h * 31 + c.charCodeAt(0)) | 0; h >>>= 0;
-  const mother = h % 2 === 0, name = (mother ? ['Elspeth', 'Isolt', 'Brenna', 'Mairead', 'Rowan', 'Tessaly'] : ['Aldous', 'Corin', 'Hal', 'Tomas', 'Edric', 'Baird'])[(h >> 3) % 6];
+  const mother = h % 2 === 0, name = (mother ? ['Elspeth', 'Isolt', 'Brenna', 'Mairead', 'Rowan', 'Tessaly'] : ['Aldous', 'Corin', 'Hal', 'Tomas', 'Edric', 'Baird'])[(h >>> 3) % 6];
   return S.ext.parent12 = { rel: mother ? 'mother' : 'father', name, she: mother ? 'she' : 'he', her: mother ? 'her' : 'his', Her: mother ? 'Her' : 'His', She: mother ? 'She' : 'He' };
 }
 const fill = s => { const p = parent(); return s.replace(/\{rel\}/g, p.rel).replace(/\{name\}/g, p.name).replace(/\{she\}/g, p.she).replace(/\{her\}/g, p.her).replace(/\{Her\}/g, p.Her).replace(/\{She\}/g, p.She).replace(/\{you\}/g, S.heroName || 'you').replace(/\{town\}/g, S.ext.valeTown || 'the Vale'); };

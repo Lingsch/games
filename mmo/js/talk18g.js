@@ -84,7 +84,7 @@ T18('lirael', [[k("I'm sorry.", "I'm sorry. Twenty years.", "Twenty years.", rg(
 T18('astrin', [[b("It kept eating.", "It kept eating.", "It still does."), h("We stop it.", "Then we stop it.", "They won't like that.")], [k("It matters.", "It matters.", "I know. They don't.", rg(2)), q("Ithrel?", "Who's Ithrel?", "The one they sent ahead.")]]);
 T18('jack12', [[f("Every job?", "Fired from every job?", "Most. I left some."), b("Useful.", "Useful to know.", "Very.")]]);
 T18('post12', [[f("Third time lucky.", "Third sorting-house lucky.", "Very."), k("It got here.", "It got here.", "Eventually.")]]);
-T18('wenlock12', [[k("Tell me more.", "Tell me more about {her}.", "Another time. I promise.", rg(3)), b("Alone.", "{She} went in alone.", "Alone.")]]);
+T18('wenlock12', [[k("Tell me more.", "Tell me more about {name}.", "Another time. I promise.", rg(3)), b("Alone.", "{She} went in alone.", "Alone.")]]);
 T18('mabel12', [[f("Best honey?", "The best honey?", "And won't share!"), b("I'll find your flour.", "I'll find your flour.", "Bless you.")]]);
 T18('harrow12', [[f("A plum?", "An eye like a plum?", "A big plum."), b("All true?", "All of it true?", "Mostly.")]]);
 T18('lampwarden13', [[k("Then we stay bright.", "Then we stay bright.", "Every night.", rg(2)), h("Let it come.", "Let it come.", "It will.")]]);
@@ -95,7 +95,7 @@ T18('aldous13', [[q("Invited it in?", "Why would a king invite it in?", "Nobody 
 T18('nell13', [[k("Sleep.", "Sleep. Just a little.", "After. Bring me tallow.", rg(2)), b("I'll bring tallow.", "I'll bring tallow.", "Bless you.")]]);
 T18('mourne13', [[k("You didn't.", "But you didn't believe him.", "Not quite. Not all the way."), b("Kind dark.", "A kind dark.", "That's what he said.")]]);
 T18('astrid13', [[k("Children of the tithe.", "Children of the tithe.", "And proud of it.", rg(2)), h("No more tithes.", "No more tithes.", "Not one more.")]]);
-T18('hallvard13', [[k("Somebody came.", "Somebody came.", "{She} was right. You came.", rg(4)), b("Cell nine.", "Cell nine.", "Cell nine.")]]);
+T18('hallvard13', [[k("Somebody came.", "Somebody came.", "{name} was right. You came.", rg(4)), b("Cell nine.", "Cell nine.", "Cell nine.")]]);
 T18('mira13', [[h("We kill him.", "We kill him.", "Then we try.", rg(2)), b("He's tired.", "He's tired. Good.", "Good.")]]);
 T18('mira14', [[k("Better than a soldier.", "Better than a soldier.", "Much better.", rg(2)), f("Years?", "Years of lamps?", "Bring good boots.")], [b("Something's keeping it.", "Something's keeping the dark.", "Find it."), h("Then it goes.", "Then whatever it is goes.", "Good.")]]);
 T18('hesk14', [[q("What eats it?", "What eats a light that burns a hundred years?", "I'm starting to wonder."), b("Oil and a flame.", "Oil and a flame.", "That's all it ever was.")]]);

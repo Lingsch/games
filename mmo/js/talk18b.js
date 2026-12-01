@@ -492,22 +492,22 @@ C('xf1', { likes: 'b', dislikes: 'k', offer: [
   [null, b("Warm hands.", "Warm hands.", "Warm hands."), k("Thank you for the welcome.", "Thank you for the welcome.", "You earned it.", { fx: { regard: 2, gold: 4 } })],
 ] });
 C('xf2', { likes: 'k', dislikes: 'h', offer: [
-  [null, b("Mask. Ledger.", "Mask on, ledger out.", "Yes."), q('Cell nine?', "My {rel} had cell nine?", "When I escaped. I could hear {her} through the wall."), k("Was {she} all right?", "Was {she} all right?", "{She} was asking questions. That's all right, for {her}.")],
+  [null, b("Mask. Ledger.", "Mask on, ledger out.", "Yes."), q('Cell nine?', "My {rel} had cell nine?", "When I escaped. I could hear {him} through the wall."), k("Was {she} all right?", "Was {she} all right?", "{She} was asking questions. That's all right, for {him}.")],
   ["The tithe-takers don't talk to each other. Don't talk. Just carry things.", b("Carry things.", "Carry things.", "Good."), f("I'm an excellent carrier.", "I'm an excellent carrier.", "Carry the ledger, then.")],
 ], done: [
-  [null, k("Still alive.", "{She}'s still alive.", "Still alive."), b("Then we go.", "Then we go and get {her}.", "Not yet. Soon.", gold(5))],
+  [null, k("Still alive.", "{She}'s still alive.", "Still alive."), b("Then we go.", "Then we go and get {him}.", "Not yet. Soon.", gold(5))],
 ] });
 C('xf3', { likes: 'b', dislikes: 'f', offer: [
   [null, b("Take the ledger.", "Take the ledger.", "Then we'll know where to dig."), q('Every prisoner?', "Every prisoner in ten years?", "Every one. They're tidy."), h("The Tithe-Master falls.", "The Tithe-Master falls.", "He will.")],
   ["He meets the wagons at the toll-gate. He counts the prisoners twice. He enjoys it.", h("Then he won't count again.", "Then he won't count again.", "Good."), b("Understood.", "Understood.", "Go.")],
 ], done: [
-  [null, k("That's {her} writing.", "That's {her}. 'Still asking.'", "Oh, don't cry. ...All right. Cry. I'll hold your hood.", { fx: { regard: 3, gold: 5 } }), b("Cell nine.", "Cell nine.", "Cell nine.")],
+  [null, k("That's {her} writing.", "That's {him}. 'Still asking.'", "Oh, don't cry. ...All right. Cry. I'll hold your hood.", { fx: { regard: 3, gold: 5 } }), b("Cell nine.", "Cell nine.", "Cell nine.")],
 ] });
 C('xf4', { likes: 'k', dislikes: 'h', offer: [
   [null, k("Just look.", "Just look, this time.", "Just look."), q('Things keep it cold?', "Things keep the glacier cold?", "Hulks. Old ones. They breathe frost."), b("Let's go.", "Let's go.", "Quietly.")],
-  ["If you see {her}, don't call out. The ice carries sound. The wrong ears might hear.", b("I won't call.", "I won't call out.", "Good."), k("I'll wave.", "I'll wave. Quietly.", "Wave, then.")],
+  ["If you see {him}, don't call out. The ice carries sound. The wrong ears might hear.", b("I won't call.", "I won't call out.", "Good."), k("I'll wave.", "I'll wave. Quietly.", "Wave, then.")],
 ], done: [
-  [null, b("{She} knows.", "{She} knows we're coming.", "{She} knows."), ['k', 'My hand on the ice.', "I put my hand on the ice. {She} saw.", "{She} saw. I saw {her} see.", { need: { flag: ['xf4_pick', 'hand'] }, fx: { regard: 2 } }], ['b', 'My name in the ice.', "I carved my name.", "{She}'ll read it every day.", { need: { flag: ['xf4_pick', 'name'] }, fx: { regard: 2 } }]],
+  [null, b("{She} knows.", "{She} knows we're coming.", "{She} knows."), ['k', 'My hand on the ice.', "I put my hand on the ice. {She} saw.", "{She} saw. I saw {him} see.", { need: { flag: ['xf4_pick', 'hand'] }, fx: { regard: 2 } }], ['b', 'My name in the ice.', "I carved my name.", "{She}'ll read it every day.", { need: { flag: ['xf4_pick', 'name'] }, fx: { regard: 2 } }]],
 ] });
 C('xf5', { likes: 'h', dislikes: 'f', offer: [
   [null, h("Break it.", "Break the heart.", "Then go."), q('A heart in the glacier?', "There's a heart in the glacier?", "It beats. Slow. Like a man sleeping."), b("Then the cells open.", "Then the cells open.", "Then the cells open.")],
@@ -516,7 +516,7 @@ C('xf5', { likes: 'h', dislikes: 'f', offer: [
   [null, b("Water.", "Running water. In the Frostcrown.", "The ice is cracking."), k("Thank you, Astrid.", "Thank you, Astrid.", "Go. Now.", gold(5))],
 ] });
 C('xf6', { likes: 'k', dislikes: 'h', offer: [
-  [null, b("Cell nine.", "Cell nine. The bottom.", "It always is."), q('The Jailer?', "Who's the Jailer?", "Hrimgar. Every key in the Frostcrown. On his belt."), k("Build the fire up.", "Build the fire up for {her}.", "As big as a summer.")],
+  [null, b("Cell nine.", "Cell nine. The bottom.", "It always is."), q('The Jailer?', "Who's the Jailer?", "Hrimgar. Every key in the Frostcrown. On his belt."), k("Build the fire up.", "Build the fire up for {him}.", "As big as a summer.")],
   ["Ten years, Lightkeeper. Don't be surprised if {she}'s different. People are.", k("So am I.", "So am I.", "...Yes. Yes, you are."), b("Understood.", "Understood.", "Go.")],
 ], done: [
   [null, k("I'm here.", "I'm here. I came.", "You came. You came."), f("You've got my chin.", "Apparently I've got your chin.", "God help you. I'm sorry."), b("Ten years.", "Ten years.", "Ten years.")],
