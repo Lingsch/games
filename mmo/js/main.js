@@ -106,6 +106,8 @@ import './talk18f1.js';    // Build 18f: side quests, levels 35-40
 import './talk18f2.js';    // Build 18f: side quests, levels 41-45
 import './talk18f3.js';    // Build 18f: side quests, levels 45-50
 import './talk18g.js';     // Build 18g: dailies and townsfolk
+import './craft18.js';      // Build 18j: gold, platinum and mythril
+import * as Scenery18 from './scenery18.js';   // Build 18j: the scenery hook for the art layer
 import './talk18L1.js';    // Build 18i: lengthening, story 20-35
 import './talk18L2.js';    // Build 18i: lengthening, story 35-50
 import './talk18L3.js';    // Build 18i: lengthening, shared side-quest shapes
@@ -113,7 +115,7 @@ import './talk18L4.js';    // Build 18i: lengthening, hand-written side quests (
 import './script18.js';    // Build 18: Rod's script edits, placed last
 
 UI.init();
-window.__G = { S, Game, Cb, UI, Sea, world, Rep, Social, X, Vale6, Raid, P8 }; // a handle for testing from the console
+window.__G = { S, Game, Cb, UI, Sea, world, Rep, Social, X, Vale6, Raid, P8, SCENERY: Scenery18.SCENERY, rebuildScenery: Scenery18.rebuildScenery }; // a handle for testing from the console (and the art layer)
 generateWorld(7);                 // a backdrop for the title screen
 UI.showTitle();
 document.getElementById('load').remove();

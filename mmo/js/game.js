@@ -487,14 +487,14 @@ function townsfolk(zone) {
 }
 function guard(t, x, z, name) { return Cb.makeEnt({ team: 'ally', name, kind: t.guardKind || 'guard', x, z, guard: true, lvl: 30, maxHp: 9000, hp: 9000, power: 260, armor: 900, spd: 7, home: { x, z }, townC: { x: t.x, z: t.z, R: t.R } }); }
 // travelling between zones: your group comes with you, the zone you leave remembers its people
-export function travel(zone, arrive, force) {
+export function travel(zone, arrive, force, quiet) {
   if (!force && S.party.some(p => !p.dead && Cb.inCombat(p) && dist(p, S.hero) < 40 && S.ents.some(m => m.mob && !m.dead && m.threat.has(p)))) { chat('sys', null, "You can't leave while your group is fighting."); return false; }
   const from = S.zone;
   if (!INSTANCES[from]) { S.pops = S.pops || {}; S.pops[from] = S.fakes.filter(f => !f.inParty).map(fakeData); }
   const carry = S.party.filter(p => !p.isHero).map(p => ({ ...fakeData(p), hp: p.dead ? .5 : p.hp / p.maxHp, res: p.resMax ? p.res / p.resMax : 1 }));
   S.classes[S.heroCls] = { lvl: S.hero.lvl, xp: S.hero.xp };
   startWorld({ zone, arrive: arrive || arrivalFor(zone, from), carry, carryHero: true, keepLog: true });
-  chat('sys', null, `You enter ${world.names.zone || world.names.town}.`);
+  if (!quiet) chat('sys', null, `You enter ${world.names.zone || world.names.town}.`);
   save();
   return true;
 }

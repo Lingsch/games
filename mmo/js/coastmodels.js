@@ -1,6 +1,6 @@
 // Models for the Saltreach Coast: creatures, the drowned, the fleet's bosses, ships and harbour props.
 import * as THREE from './three.js';
-import { build, P, T, Box, Cyl, Sph, Cone, Tor, Oct, Dod } from './models.js';
+import { build, P, T, Box, Cyl, Sph, Cone, Tor, Oct, Dod, sceneryTry } from './models.js';
 import { figure } from './classmodels.js';
 const O = [0, 0, 0], LR = [1, -1], TAU = Math.PI * 2;
 
@@ -51,16 +51,19 @@ export function rowboatGeo() {
     ...LR.map(s => P(T(Box(.06, .06, 2.4), .9 * s, .6, 0, 0, 0, s * .5), 0, O, '#c9a060'))]);
 }
 export function dockGeo(len = 14) {
+  { const hg = sceneryTry('dock', arguments); if (hg) return hg; }
   const parts = [P(T(Box(3, .3, len), 0, 1.0, len / 2), 0, O, '#8a6a4a')];
   for (let k = 0; k <= len; k += 3.5) for (const s of LR) parts.push(P(T(Cyl(.15, .15, 3.4, 5), 1.3 * s, -.6, k), 0, O, '#5a3e28'));
   parts.push(P(T(Cyl(.08, .08, 1.6, 4), 1.3, 1.9, len - .4), 0, O, '#5a3e28'), P(T(Oct(.18), 1.3, 2.8, len - .4), 0, O, '#ffd34d', 2.5));
   return build(parts);
 }
 export function hutGeo(roof = '#b59a6a') {
+  { const hg = sceneryTry('hut', arguments); if (hg) return hg; }
   return build([P(T(Box(3.2, 2.2, 3), 0, 1.1, 0), 0, O, '#8a7a5a'), P(T(Cone(2.6, 2, 4), 0, 3.2, 0, 0, Math.PI / 4), 0, O, roof), P(T(Box(.8, 1.4, .05), 0, .7, 1.52), 0, O, '#3b2a1c'),
     ...LR.map(s => P(T(Box(.6, .5, .05), 1 * s, 1.4, 1.52), 0, O, '#2a3a4a'))]);
 }
 export function palmGeo() {
+  { const hg = sceneryTry('palm', arguments); if (hg) return hg; }
   const parts = [];
   for (let k = 0; k < 6; k++) parts.push(P(T(Cyl(.2 - k * .02, .22 - k * .02, 1, 6), k * .12, .5 + k * .95, 0, 0, 0, -.12), 0, O, '#8a6a42'));
   for (let k = 0; k < 7; k++) { const a = k / 7 * TAU; parts.push(P(T(Box(.5, .06, 2.6), .7 + Math.cos(a) * 1.2, 6, Math.sin(a) * 1.2, -.35, -a + Math.PI / 2), 0, O, k % 2 ? '#4a8a3a' : '#5a9a42')); }

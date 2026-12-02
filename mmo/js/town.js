@@ -6,6 +6,7 @@ import { mat4, addWall } from './world.js';
 const O = [0, 0, 0];
 // a house: walls, timber frame, a 45-degree gable roof, windows, a door, a chimney. Front faces local +z.
 export function houseGeo({ w = 6, d = 5, h = 3.4, wall = '#d8cdb5', trim = '#5a3e28', roof = '#8a4a32', floors = 1, stone = false, chimney = true, sign = null }) {
+  { const hg = M.sceneryTry('townhouse', arguments); if (hg) return hg; }
   const parts = [P(T(Box(w, h, d), 0, h / 2), 0, O, wall)];
   if (stone) parts.push(P(T(Box(w + .2, .5, d + .2), 0, .25), 0, O, '#7d786e'));
   else {

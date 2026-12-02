@@ -3,6 +3,16 @@
 import * as THREE from './three.js';
 const C = THREE, TAU = Math.PI * 2;
 
+// Build 18j: the scenery hook. The art layer can put its own geometry in SCENERY[name] = (zone, ...args) => geometry (not
+// indexed; position, normal, color and glow, like build() makes). Every tree, rock, wall and building the zones are made of
+// asks it first, with the zone being built; nothing there, or nothing returned, and the game's own shape is used.
+export const SCENERY = {};
+export function sceneryTry(name, args) {
+  const f = SCENERY[name]; if (!f) return null;
+  try { return f(globalThis.__G?.S?.zone, ...args) || null; } catch (e) { console.warn('scenery hook failed:', name, e); return null; }
+}
+export const sceneryHook = (name, fn) => function (...a) { return sceneryTry(name, a) || fn.apply(this, a); };
+
 export function T(g, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1) { return g.scale(sx, sy, sz).rotateX(rx).rotateY(ry).rotateZ(rz).translate(x, y, z); }
 export function P(g, part, pivot, col, glow = 0) { return { g: g.index ? g.toNonIndexed() : g, part, pivot, col: new THREE.Color(col), glow }; }
 export function build(parts) {
@@ -287,26 +297,28 @@ export const trollGeo = () => { const SK = '#6e7f8c', SK2 = '#55636e', HR = '#3b
     P(T(Cyl(.14, .26, 1.3, 6), -1.0, .55, .45, .9), 4, [-.85, 1.95, 0], '#5a3e28'), P(T(Sph(.24), .98, .72, .05), 3, [.85, 1.95, 0], SK2)]); };
 // a gatehouse that replaces one wall segment
 export function gateGeo(f, len) {
+  { const hg = sceneryTry('gate', arguments); if (hg) return hg; }
   const S1 = f === 'human' ? '#a39d8f' : '#5c3f27', S2 = f === 'human' ? '#8f897c' : '#4a3322';
   return build([...LR.map(s => P(T(Box(1.1, 4, 1.4), s * (len / 2 - .4), 2), 0, O, S1)), ...LR.map(s => P(T(Box(1.3, .3, 1.6), s * (len / 2 - .4), 4.15), 0, O, S2)),
     P(T(Box(len, .8, 1.1), 0, 3.4), 0, O, S1)]);
 }
-export const doorGeo = (len) => build([P(T(Box(len - 2, 3, .3), 0, 1.5), 0, O, '#5a3e28'), ...[-1, 0, 1].map(t => P(T(Box(.08, 3, .34), t * (len - 2) / 3, 1.5), 0, O, '#2b1d14')), P(T(Box(len - 2, .12, .34), 0, 2.2), 0, O, '#9aa3ab')]);
+const doorGeo0 = (len) => build([P(T(Box(len - 2, 3, .3), 0, 1.5), 0, O, '#5a3e28'), ...[-1, 0, 1].map(t => P(T(Box(.08, 3, .34), t * (len - 2) / 3, 1.5), 0, O, '#2b1d14')), P(T(Box(len - 2, .12, .34), 0, 2.2), 0, O, '#9aa3ab')]);
 
 // ---------- scenery ----------
-export const pineGeo = (snow) => build([P(T(Cyl(.16, .22, 1.4), 0, .7), 0, O, '#4a3322'), P(T(Cone(1.35, 1.7, 7), 0, 1.9), 0, O, snow ? '#3f5a4a' : '#2f5034'),
+const pineGeo0 = (snow) => build([P(T(Cyl(.16, .22, 1.4), 0, .7), 0, O, '#4a3322'), P(T(Cone(1.35, 1.7, 7), 0, 1.9), 0, O, snow ? '#3f5a4a' : '#2f5034'),
   P(T(Cone(1.05, 1.5, 7), 0, 2.7), 0, O, snow ? '#dfe8ea' : '#355a38'), P(T(Cone(.7, 1.3, 7), 0, 3.4), 0, O, snow ? '#f4f8f9' : '#3d653e')]);
-export const oakGeo = () => build([P(T(Cyl(.2, .3, 2, 6), 0, 1), 0, O, '#4e3524'), P(T(Ico(1.2, 0), 0, 2.6, 0, 0, 0, 0, 1.2, .9, 1.2), 0, O, '#c27a2c'),
+const oakGeo0 = () => build([P(T(Cyl(.2, .3, 2, 6), 0, 1), 0, O, '#4e3524'), P(T(Ico(1.2, 0), 0, 2.6, 0, 0, 0, 0, 1.2, .9, 1.2), 0, O, '#c27a2c'),
   P(T(Ico(.85, 0), .8, 2.3, .3), 0, O, '#d39a3a'), P(T(Ico(.8, 0), -.7, 2.4, -.4), 0, O, '#a85a26')]);
-export const deadGeo = () => build([P(T(Cyl(.12, .22, 2.6, 5), 0, 1.3), 0, O, '#3b3029'), P(T(Cyl(.05, .09, 1.2, 4), .35, 2.1, 0, 0, 0, -.9), 0, O, '#3b3029'),
+const deadGeo0 = () => build([P(T(Cyl(.12, .22, 2.6, 5), 0, 1.3), 0, O, '#3b3029'), P(T(Cyl(.05, .09, 1.2, 4), .35, 2.1, 0, 0, 0, -.9), 0, O, '#3b3029'),
   P(T(Cyl(.04, .08, 1, 4), -.3, 1.7, .1, 0, 0, .8), 0, O, '#3b3029')]);
-export const rockGeo = (c1, c2) => build([P(T(Dod(1), 0, .3, 0, 0, 0, 0, 1.2, .75, 1), 0, O, c1), P(T(Dod(.75), 0, .72, 0, 0, 0, 0, 1, .3, .9), 0, O, c2)]);
-export const cactusGeo = () => build([P(T(Cyl(.25, .28, 2.4, 7), 0, 1.2), 0, O, '#4f7a3a'), P(T(Cyl(.15, .15, .9, 6), .45, 1.5, 0, 0, 0, 0), 0, O, '#4f7a3a'),
+const rockGeo0 = (c1, c2) => build([P(T(Dod(1), 0, .3, 0, 0, 0, 0, 1.2, .75, 1), 0, O, c1), P(T(Dod(.75), 0, .72, 0, 0, 0, 0, 1, .3, .9), 0, O, c2)]);
+const cactusGeo0 = () => build([P(T(Cyl(.25, .28, 2.4, 7), 0, 1.2), 0, O, '#4f7a3a'), P(T(Cyl(.15, .15, .9, 6), .45, 1.5, 0, 0, 0, 0), 0, O, '#4f7a3a'),
   P(T(Cyl(.15, .15, .5, 6), .3, 1.1, 0, 0, 0, Math.PI / 2), 0, O, '#4f7a3a'), P(T(Cyl(.13, .13, .7, 6), -.38, 1.8), 0, O, '#58843f'),
   P(T(Cyl(.13, .13, .4, 6), -.24, 1.45, 0, 0, 0, Math.PI / 2), 0, O, '#58843f'), P(T(Sph(.1), 0, 2.45), 0, O, '#e86a8a', .3)]);
 
 // ---------- city pieces ----------
 export function wallGeo(f, len) {
+  { const hg = sceneryTry('wall', arguments); if (hg) return hg; }
   if (f === 'human') return build([P(T(Box(len, 2.6, .9), 0, 1.3), 0, O, '#9a958a'), P(T(Box(len + .02, .25, 1.0), 0, .12), 0, O, '#7d786e'),
     ...[-.35, 0, .35].map(t => P(T(Box(len * .18, .5, .95), t * len, 2.85), 0, O, '#a39d8f'))]);
   return build([...[-.4, -.2, 0, .2, .4].map((t, i) => P(T(Cyl(.2, .24, 2.6 + (i % 2) * .4, 6), t * len, 1.3 + (i % 2) * .2), 0, O, i % 2 ? '#6b4a2e' : '#5c3f27')),
@@ -314,6 +326,7 @@ export function wallGeo(f, len) {
     P(T(Box(len, .18, .3), 0, 1.6, .2), 0, O, '#4a3322')]);
 }
 export function towerGeo(f) {
+  { const hg = sceneryTry('tower', arguments); if (hg) return hg; }
   if (f === 'human') return build([P(T(Cyl(1.2, 1.4, 4.6, 8), 0, 2.3), 0, O, '#a39d8f'), P(T(Cyl(1.45, 1.45, .4, 8), 0, 4.7), 0, O, '#8f897c'),
     P(T(Cone(1.5, 1.8, 8), 0, 5.8), 0, O, '#3a5f9e'), P(T(Box(.06, .9, .5), 0, 7.0, .25), 0, O, '#d8b24a')]);
   return build([...[0, 1, 2, 3].map(k => P(T(Cyl(.16, .18, 4.4, 5), Math.cos(k * 1.57 + .78) * .9, 2.2, Math.sin(k * 1.57 + .78) * .9), 0, O, '#5c3f27')),
@@ -322,12 +335,14 @@ export function towerGeo(f) {
 }
 const HORN_C = '#e2d6b5';
 export function houseGeo(f, s = 1) {
+  { const hg = sceneryTry('house', arguments); if (hg) return hg; }
   if (f === 'human') return build([P(T(Box(2.2 * s, 1.6, 2.6 * s), 0, .8), 0, O, '#d8cdb5'), P(T(Cone(1.9 * s, 1.3, 4), 0, 2.25, 0, 0, Math.PI / 4), 0, O, '#8a4a32'),
     P(T(Box(.4, .7, .05), 0, .35, 1.31 * s), 0, O, '#5a3e28'), P(T(Box(.3, .9, .3), .6 * s, 2.6, -.5), 0, O, '#7d786e')]);
   return build([P(T(Cone(1.6 * s, 2.4, 6), 0, 1.2), 0, O, '#7a5a3a'), ...[0, 1, 2].map(k => P(T(Cyl(.05, .05, 1.2, 4), Math.cos(k * 2.1) * .2, 2.7, Math.sin(k * 2.1) * .2, Math.cos(k * 2.1) * .3, 0, Math.sin(k * 2.1) * .3), 0, O, '#3b2a1c')),
     P(T(Box(.6, .8, .05), 0, .4, 1.25 * s), 0, O, '#2b1d14')]);
 }
 export function keepGeo(f) {
+  { const hg = sceneryTry('keep', arguments); if (hg) return hg; }
   if (f === 'human') return build([P(T(Box(5, 5, 5), 0, 2.5), 0, O, '#a39d8f'), ...[[1, 1], [1, -1], [-1, 1], [-1, -1]].flatMap(([a, b]) => [P(T(Cyl(.8, .9, 7, 8), a * 2.5, 3.5, b * 2.5), 0, O, '#9a958a'), P(T(Cone(1, 1.6, 8), a * 2.5, 7.8, b * 2.5), 0, O, '#3a5f9e')]),
     P(T(Box(5.2, .4, 5.2), 0, 5.2), 0, O, '#8f897c'), P(T(Cyl(.06, .06, 3, 4), 0, 6.7), 0, O, '#5a3e28'), P(T(Box(.05, 1, 1.6), 0, 7.6, .8), 0, O, '#2e5a9e'), P(T(Box(1.2, 1.8, .1), 0, .9, 2.52), 0, O, '#5a3e28')]);
   return build([P(T(Cyl(3.2, 3.8, 4.5, 8), 0, 2.25), 0, O, '#5c3f27'), P(T(Cone(4.2, 3.2, 8), 0, 6.1), 0, O, '#7a5a3a'),
@@ -337,6 +352,7 @@ export function keepGeo(f) {
 // the elemental citadel a city becomes once taken
 const CIT = { elem: ['#3a3340', '#2a2430', '#ff7a2a', '#ffd34d', '#4fb0e8'], druid: ['#5a3f28', '#43301f', '#ffb43a', '#6aa844', '#5e9a3a'], necro: ['#c4b48e', '#3a2d47', '#8dff5a', '#ebdfc2', '#7a4a9a'] };
 export function citadelGeo(R, style = 'elem') {
+  { const hg = sceneryTry('citadel', arguments); if (hg) return hg; }
   const [B, B2, EM, GD, ALT] = CIT[style];
   const parts = [P(T(Cyl(3.4, 4.2, 2.4, 6), 0, 1.2), 0, O, B), P(T(Cyl(2, 2.8, 2.6, 6), 0, 3.7), 0, O, B2),
     P(T(Oct(1.2), 0, 6.4, 0, 0, 0, 0, 1, 1.8, 1), 0, O, EM, 1.6), P(T(Tor(3.6, .12, 4, 20), 0, 2.45, 0, Math.PI / 2), 0, O, GD, 1.2)];
@@ -359,3 +375,12 @@ export const buildingGeo = {
   trade: () => build([P(T(Box(2, 1.2, 1.6), 0, .6), 0, O, '#6b4a2e'), P(T(Cone(1.6, 1.3, 4), 0, 1.85, 0, 0, Math.PI / 4), 0, O, '#c27a2c'), P(T(Box(.6, .4, .5), 1.3, .2, .4), 0, O, '#d8b24a')]),
   bastion: () => build([P(T(Box(2.6, 2, 1), 0, 1), 0, O, '#6d685f'), ...[-1, 0, 1].map(t => P(T(Box(.5, .4, 1.05), t * .9, 2.2), 0, O, '#7d786e')), P(T(Cyl(.05, .05, 2.4, 4), .9, 3.2), 0, O, '#3b2a1c'), P(T(Box(.05, .8, 1), .9, 3.8, .5), 0, O, '#ff7a2a', .5)]),
 };
+
+// Build 18j: the scenery hook on the shapes above (see SCENERY at the top)
+export const doorGeo = sceneryHook('door', doorGeo0);
+export const pineGeo = sceneryHook('pine', pineGeo0);
+export const oakGeo = sceneryHook('oak', oakGeo0);
+export const deadGeo = sceneryHook('dead', deadGeo0);
+export const rockGeo = sceneryHook('rock', rockGeo0);
+export const cactusGeo = sceneryHook('cactus', cactusGeo0);
+for (const k of Object.keys(buildingGeo)) buildingGeo[k] = sceneryHook('building:' + k, buildingGeo[k]);

@@ -1,5 +1,5 @@
 // Build 4: new creatures, story characters and props for the Vale.
-import { build, P, T, Box, Cyl, Sph, Cone, Cap, Tor, Oct, Dod } from './models.js';
+import { build, P, T, Box, Cyl, Sph, Cone, Cap, Tor, Oct, Dod, sceneryHook } from './models.js';
 import { figure } from './classmodels.js';
 const O = [0, 0, 0], LR = [1, -1];
 
@@ -69,14 +69,19 @@ export const loreGeo = () => build([P(T(Cyl(.06, .08, .9, 5), 0, .45), 0, O, '#5
 export const bellGeo = () => build([...LR.map(s => P(T(Box(.12, 2.2, .12), .6 * s, 1.1, 0), 0, O, '#5a3e28')), P(T(Box(1.5, .14, .16), 0, 2.2, 0), 0, O, '#5a3e28'),
   P(T(Cone(.3, .5, 8), 0, 1.8, 0, Math.PI), 0, O, '#b8902a'), P(T(Sph(.08, 5, 4), 0, 1.5, 0), 0, O, '#8a6a1a')]);
 export const wardstoneGeo = () => build([P(T(Box(.6, 2, .5), 0, 1, 0), 0, O, '#6a6670'), P(T(Box(.4, .08, .02), 0, 1.4, .26), 0, O, '#8dc8ff', 2.5), P(T(Box(.4, .08, .02), 0, 1.1, .26), 0, O, '#8dc8ff', 2.5)]);
-export const chapelGeo = () => build([P(T(Box(5, 3.4, 7.5), 0, 1.7), 0, O, '#b8ac98'), P(T(Cone(4.6, 2.6, 4), 0, 4.7, 0, 0, Math.PI / 4, 0, 1, 1, 1.5), 0, O, '#5a4a5a'),
+const chapelGeo0 = () => build([P(T(Box(5, 3.4, 7.5), 0, 1.7), 0, O, '#b8ac98'), P(T(Cone(4.6, 2.6, 4), 0, 4.7, 0, 0, Math.PI / 4, 0, 1, 1, 1.5), 0, O, '#5a4a5a'),
   P(T(Box(1.6, 5.5, 1.6), 0, 2.75, 3.6), 0, O, '#b8ac98'), P(T(Cone(1.2, 2, 4), 0, 6.5, 3.6, 0, Math.PI / 4), 0, O, '#5a4a5a'), P(T(Box(1.1, 1.8, .1), 0, .9, 4.42), 0, O, '#3b2a1c'),
   P(T(Box(.12, .9, .1), 0, 7.9, 3.6), 0, O, '#c8a040'), P(T(Box(.5, .12, .1), 0, 8.0, 3.6), 0, O, '#c8a040')]);
-export const millGeo = () => build([P(T(Cyl(1.8, 2.3, 5, 8), 0, 2.5), 0, O, '#a89a80'), P(T(Cone(2.4, 2, 8), 0, 6), 0, O, '#6a4a3a'),
+const millGeo0 = () => build([P(T(Cyl(1.8, 2.3, 5, 8), 0, 2.5), 0, O, '#a89a80'), P(T(Cone(2.4, 2, 8), 0, 6), 0, O, '#6a4a3a'),
   ...[0, 1, 2, 3].map(k => P(T(Box(.5, 4.4, .08), 0, 4.5 + Math.cos(k * Math.PI / 2) * 2.2, 2.45, 0, 0, k * Math.PI / 2), 0, O, '#e8dcc0')), P(T(Cyl(.2, .2, .4, 6), 0, 4.5, 2.3, Math.PI / 2), 0, O, '#5a3e28')]);
-export const hermitTowerGeo = () => build([P(T(Cyl(3, 3.6, 13, 10), 0, 6.5), 0, O, '#7a7468'), P(T(Cyl(3.6, 3.6, .6, 10), 0, 13.2), 0, O, '#5e5850'),
+const hermitTowerGeo0 = () => build([P(T(Cyl(3, 3.6, 13, 10), 0, 6.5), 0, O, '#7a7468'), P(T(Cyl(3.6, 3.6, .6, 10), 0, 13.2), 0, O, '#5e5850'),
   ...[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(k => P(T(Box(.8, .9, .6), Math.cos(k * .628) * 3.3, 13.9, Math.sin(k * .628) * 3.3, 0, -k * .628), 0, O, '#6a6458')),
   P(T(Cone(3.2, 3.4, 10), 0, 16.2), 0, O, '#4a3a5a'), P(T(Box(1.3, 2.2, .3), 0, 1.1, 3.45), 0, O, '#3b2a1c'),
   ...[4, 8, 11].map(y => P(T(Box(.6, .9, .2), 0, y, 3.4 - y * .03), 0, O, '#ffd88a', 1.8)), P(T(Cyl(.12, .16, 1.6, 5), 1.8, 16.4, 1.2, 0, 0, -.6), 0, O, '#c8a040')]);
 export const shrineGeo = () => build([P(T(Box(1.6, .3, 1.6), 0, .15), 0, O, '#6a6670'), P(T(Box(1, 1.4, .3), 0, 1, 0), 0, O, '#8a8680'),
   ...[0, 1, 2, 3].map(k => P(T(Sph(.1, 5, 4), -.3 + k * .2, 1.85, 0), 0, O, ['#ff7a2a', '#4fb0e8', '#a8834a', '#e0d0ff'][k], 2))]);
+
+// Build 18j: the scenery hook (models.js SCENERY)
+export const chapelGeo = sceneryHook('chapel', chapelGeo0);
+export const millGeo = sceneryHook('mill', millGeo0);
+export const hermitTowerGeo = sceneryHook('hermittower', hermitTowerGeo0);
