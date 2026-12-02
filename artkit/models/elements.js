@@ -5,7 +5,7 @@ import { THREE, A, J, tag, mat, shade, sph, cyl, cone, box, tor, lathe, dome, ex
 import { BEASTS, FALLBACK } from './beasts.js';
 import { sized } from './far.js';
 const octa = r => fac(new THREE.OctahedronGeometry(r)), PI = Math.PI, UP = PI / 2;
-const ssph = (r = 1) => new THREE.SphereGeometry(r, 16, 11);   // a smooth ball, for liquid metal: everything else here is faceted
+const ssph = (r = 1) => new THREE.SphereGeometry(r, 11, 7);   // a smooth ball, for liquid metal: everything else here is faceted
 const FL = ['#ffe9a0', '#ffb347', '#ff7a2a', '#ff5a1a'];
 const ring = (n, f, a0 = 0) => { for (let i = 0; i < n; i++) f(a0 + i / n * PI * 2, i); };
 const arms = (B, x, y, o, f) => { for (const s of [-1, 1]) { const Sh = tag(s > 0 ? 4 : 3, J(B, s * x, y, 0, o.rx || 0, 0, s * (o.rz ?? .22))), El = tag(s > 0 ? 14 : 13, J(Sh, 0, -(o.len || .5), 0, o.bend ?? -.35, 0, 0)); f(Sh, El, s); } };
@@ -145,11 +145,11 @@ export function jar(o = {}) {
 
 // a lens in a frame: n small lenses on arms round one great one, a point of fire where they meet
 export function lens(o = {}) {
-  const g = new THREE.Group(), fr = mat(o.frame || '#c8963c'), fr2 = mat(shade(o.frame || '#c8963c', .66)), gl = mat(o.glass || '#fff3c4', 1), hot = mat('#ffffff', 1), fire = mat(o.fire || '#ffb347', 1), k = o.k || 1;
+  const g = new THREE.Group(), fr = mat(o.frame || '#c8963c'), fr2 = mat(shade(o.frame || '#c8963c', .66)), gl = mat(o.glass || '#f4e4a8'), hot = mat('#ffffff', 1), fire = mat(o.fire || '#ffb347', 1), k = o.k || 1;
   ring(3, a => { A(g, cyl(.05, .07, 1.1, 6), fr2, Math.sin(a) * .42, .5, Math.cos(a) * .42, Math.cos(a) * .5, 0, -Math.sin(a) * .5); A(g, sph(.09), fr, Math.sin(a) * .7, .06, Math.cos(a) * .7); }, .5);
   const B = J(g, 0, 1.0, 0); A(B, sph(.16), fr); A(B, cyl(.07, .07, .34, 6), fr2, 0, .2, 0);
   A(B, tor(.78 * k, .05, PI), fr2, 0, 1.12, 0, 0, 0, PI); for (const s of [-1, 1]) A(B, sph(.09), fr, s * .78 * k, 1.12, 0);
-  const H = tag(5, J(B, 0, 1.12, 0, o.tilt ?? -.12, 0, 0)); A(H, tor(.68 * k, .09), fr, 0, 0, 0); A(H, cyl(.64 * k, .64 * k, .07, 16), gl, 0, 0, 0, UP); A(H, sph(.36 * k), hot, 0, 0, .02, 0, 0, 0, 1, 1, .16); A(H, sph(.5 * k), mat(o.glass2 || '#ffe27a', 1), 0, 0, 0, 0, 0, 0, 1, 1, .1);
+  const H = tag(5, J(B, 0, 1.12, 0, o.tilt ?? -.12, 0, 0)); A(H, tor(.68 * k, .09), fr, 0, 0, 0); A(H, cyl(.64 * k, .64 * k, .07, 16), gl, 0, 0, 0, UP); A(H, sph(.26 * k), hot, 0, 0, .02, 0, 0, 0, 1, 1, .2); A(H, sph(.5 * k), mat(o.glass2 || '#ffe9a0'), 0, 0, 0, 0, 0, 0, 1, 1, .1); A(H, box(.05, .5 * k, .02), mat('#ffffff'), -.36 * k, .2 * k, .045, 0, 0, .5);
   ring(8, a => A(H, box(.07, .12, .16), fr2, Math.sin(a) * .68 * k, Math.cos(a) * .68 * k, 0, 0, 0, -a));
   eyes2(H, .2 * k, .1, .09, .07 * k, mat('#7a3a08'));
   // the beam and the point where it lands
@@ -203,9 +203,9 @@ const fallen = e => { const { g, H, c, c2, w } = e; tag(7, A(H, tor(.86, .035), 
 
 // a prism on a stand, the light inside it thrown out in its colours
 export function prism(o = {}) {
-  const g = new THREE.Group(), sil = mat('#c9d2e0'), sil2 = mat('#8a94a8'), w = mat('#ffffff', 1), pale = mat('#dff4ff', 1), RB = ['#ff5a5a', '#ffb347', '#fff07a', '#7ae08a', '#6ab8ff', '#b07aff'];
+  const g = new THREE.Group(), sil = mat('#c9d2e0'), sil2 = mat('#8a94a8'), w = mat('#ffffff', 1), pale = mat('#cfe6f4'), RB = ['#ff5a5a', '#ffb347', '#fff07a', '#7ae08a', '#6ab8ff', '#b07aff'];
   ring(3, a => { A(g, cyl(.04, .06, .9, 5), sil2, Math.sin(a) * .34, .42, Math.cos(a) * .34, Math.cos(a) * .5, 0, -Math.sin(a) * .5); A(g, sph(.07), sil, Math.sin(a) * .56, .05, Math.cos(a) * .56); }); A(g, cyl(.2, .14, .12, 6), sil, 0, .86, 0);
-  const B = J(g, 0, .92, 0), H = tag(5, J(B, 0, .78, 0, 0, .5, 0)); A(H, cyl(.5, .5, 1.3, 3), pale, 0, 0, 0); A(H, cyl(.28, .28, 1.0, 3), w, 0, 0, .0, 0, PI / 3, 0);
+  const B = J(g, 0, .92, 0), H = tag(5, J(B, 0, .78, 0, 0, .5, 0)); A(H, cyl(.5, .5, 1.3, 3), pale, 0, 0, 0); ring(3, a => A(H, box(.3, .8, .02), w, Math.sin(a + PI / 3) * .28, 0, Math.cos(a + PI / 3) * .28, 0, a + PI / 3, 0));
   ring(3, a => A(H, cyl(.03, .03, 1.34, 4), sil, Math.sin(a) * .5, 0, Math.cos(a) * .5)); for (const y of [-.66, .66]) { A(H, cyl(.54, .54, .05, 3), sil, 0, y, 0); } A(H, cone(.12, .3, 4), sil, 0, .86, 0); A(H, octa(.08), w, 0, 1.08, 0);
   eyes2(H, .1, .1, .27, .045, mat('#3a4a7a'));
   for (let i = 0; i < 6; i++) tag(7, A(B, box(.07, .05, 1.1 + (i % 2) * .15), mat(RB[i], 1), .0, .5 + i * .11, .95, -(i - 2.5) * .1, .1, 0));
@@ -464,7 +464,7 @@ Object.assign(BEASTS, {
   'The Jarred Fire': [F(() => jar({})), FP],
   'The Red Light': [F(() => redlight({})), FP],
   'The Focus': [F(() => lens({})), FP],
-  'The Burning Lens': [F(() => lens({ frame: '#a8742c', glass: '#ffe27a', glass2: '#ffb347', fire: '#ff5a1a', extra: burning })), FP],
+  'The Burning Lens': [F(() => lens({ frame: '#a8742c', glass: '#f0c860', glass2: '#ffb347', fire: '#ff5a1a', extra: burning })), FP],
   'The Heat': [F(() => heat({})), FP],
 });
 const WP = 'waterpet', SP = 'stormpet', ST = fn => sized(fn, 1.8);

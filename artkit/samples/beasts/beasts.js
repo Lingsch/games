@@ -16,7 +16,7 @@ for (let row = 0; row * per < names.length; row++) {
   set.forEach((n, i) => { const m = BEASTS[n][0](); m.position.x = (i - (per - 1) / 2) * (tall ? 2.85 : 2.62) * 6 / per; m.rotation.y = +(qs.get('yaw') || -1.0); if (qs.get('norm')) { m.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(m), sz = bb.getSize(new THREE.Vector3()); m.scale.multiplyScalar(Math.min(+qs.get('norm') / bb.max.y, 2.4 / Math.max(sz.x, sz.z))); } scn.add(m); });
   r.setSize(W, H); const cam = new THREE.PerspectiveCamera(+(qs.get('fov') || (tall ? 16 : 12)), W / H, .1, 80); cam.position.set(0, tall ? 2.6 : 1.5, tall ? 18.5 : 17); cam.lookAt(0, tall ? 1.75 : .72, 0); r.render(scn, cam);
   const box = document.createElement('div'); box.style.cssText = 'position:relative;width:' + W + 'px;margin:0 0 4px'; const im = new Image(); im.src = r.domElement.toDataURL(); im.style.cssText = 'display:block;width:' + W + 'px'; box.append(im);
-  set.forEach((n, i) => { const cp = document.createElement('div'); cp.style.cssText = 'position:absolute;top:6px;width:220px;text-align:center;left:' + (i * 220) + 'px;font:700 17px Georgia,serif;color:#1a120c'; cp.textContent = n; box.append(cp); });
+  set.forEach((n, i) => { const cp = document.createElement('div'); cp.style.cssText = 'position:absolute;top:6px;width:220px;text-align:center;left:' + (W / 2 + (i - (per - 1) / 2) * 1320 / per - 110) + 'px;font:700 17px Georgia,serif;color:#1a120c'; cp.textContent = n; box.append(cp); });
   document.body.append(box);
 }
 window.__done = 1;
