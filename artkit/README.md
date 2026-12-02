@@ -53,6 +53,16 @@ dark eyes). Nothing in the game's own model files changes. Every model is made i
   `wisp`, `jar`, `lens`, `redlight`, `hoard` (a heap of lamps; `melt` for the Lampmelt), `star`, `prism`, `gullet`, `glut`,
   `heat`; `wave`, `frost`, `glacier`, `whirl`, `ooze` (`lake` for the Silverblood Lake), `well`, `shellm`; `cloud`,
   `windcage`, `cyclone`, `twins`. A light is always held by something. Storms hang off the ground (fitted to 1.8, the rest to 2.3).
+- `models/foes.js`: the 471 human-shaped enemies, by name. A named one (boss, rare, raid or world boss) is one line:
+  `P(options, scale, pieces)` builds a person with `folk` and adds pieces from `X`, a library of about ninety things a
+  person can wear or carry (crown, cage, keys, kegs, anchor, mitre, gate, fist, noose, organ pipes). An ordinary kind is
+  `G(role, faction, scale, pieces)` = `[v => model, 'person', 8]`: eight variants of a role (`melee`, `shot`, `guard`,
+  `robe`, `brute`, `ghoul`, `bones`, `pirate`, `drowned`, `shaman`, `troll`, `abom`, `walks`) in a faction's colours, with
+  the mark every member wears. `WISP`, `RIVAL` and `MER` give eight wraiths, class heroes and merfolk; `GROUP` and `WGROUP`
+  stand several figures together as one enemy; `SPIRIT(class)` is a class hero drawn as a spirit. Built to their names
+  rather than person-shaped: `drownedBell`, `marrowEngine`, `handBeast`, `hungryDark`, `groundMouth`, and `choir` from
+  `far.js`. `beastkit.js` picks variant `id % 8` for each creature and registers `art:<name>#<v>`. Two enemies that share
+  a name (The Bellows, The Turnkey, The Bell-Ringer) share a model.
 - `models/pets.js`: companions, by the game's **kind** because a pet has no creature name (`PETS`). The Binder's fire, water
   and storm pets are `flame`, `wave` and `cloud` with the binding (`band: RUNE`): a glowing band round each wrist and the
   chest and a sigil over the heart, one colour for all. `guardian` (kind `golempet`) and `sapling` (kind `treant`, the
