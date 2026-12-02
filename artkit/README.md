@@ -110,3 +110,13 @@ stations, furniture, festival pieces, quest objects, graves, wagons, waystones, 
 - Not yet possible: houses, keeps, walls, gates, trees and rocks. They are plain geometry functions merged per zone by `mergeBuilt` in
   `world.js`. The hook they need from game development is written out in the project doc `claude/art-props-plan.md`.
 - Graphics: Low, or New art switched off, shows the game's own models.
+
+## Scenery (art step 7, sample so far)
+The game asks `window.__G.SCENERY[name](zone, ...args)` for a geometry before it builds its own house, wall, tower, tree or rock (Build 18j).
+- `scenekit.js` puts the art layer's builders there while the art is on (and Graphics is not Low), and calls `__G.rebuildScenery()` when
+  that changes. Geometry comes from `bake()` with every point set to part 0, because scenery does not move.
+- `models/scenery.js`: `house(style, n, o)` (eight shapes; `o` is what the game asked for: footprint `w` and `d`, `h`, `floors`, `stone`,
+  `sign`), `wall`, `tower`, and `treeOf(style, which)` for the game's three tree lists (needle, broad-leaved, bare). `HM` is how each area
+  builds its houses, `MIX` its three trees. Trees are drawn in their thousands: keep each under about 500 points.
+- Hooked so far: `townhouse`, `wall` and `tower` (human towns), `pine`, `oak`, `dead`. Still the game's own: keeps, gates, citadels, the
+  class buildings, rocks, palms, huts, docks, chapel, mill, and everything in kit9's `GEO` table (`geo:<key>`).
