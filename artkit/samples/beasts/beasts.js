@@ -2,6 +2,9 @@
 import { THREE, setStyle } from '../../models/people.js';
 import { BEASTS } from '../../models/beasts.js';
 import '../../models/far.js';
+import '../../models/elements.js';
+import { MOUNTS, MOUNT_NAMES } from '../../models/steeds.js';
+for (const k in MOUNTS) BEASTS[MOUNT_NAMES[k] || k] = [MOUNTS[k], 'wolf'];
 setStyle({ ink: true, hue: 0, pal: null, ghost: 0, det: .45 });
 const qs = new URLSearchParams(location.search), from = +(qs.get('from') || 0), to = +(qs.get('to') || 999), tall = +(qs.get('tall') || 0), only = qs.get('only'), names = only ? only.split('|') : Object.keys(BEASTS).slice(from, to), per = +(qs.get('per') || 6);
 const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setPixelRatio(1.3); r.outputColorSpace = THREE.SRGBColorSpace;

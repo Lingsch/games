@@ -4,16 +4,21 @@
 // Switching the art off, or Graphics: Low, puts every creature back on its original kind.
 import { BEASTS, beastFor } from './models/beasts.js';
 import './models/far.js';                 // adds the level 36 to 50 creatures to BEASTS
+import './models/elements.js';            // adds the elementals to BEASTS
+import { MOUNTS } from './models/steeds.js';
 import { setStyle, bake } from './models/people.js';
 export function initBeasts(G) {
   if (G.game !== 'mmo' || !G.MOBS || !G.rigAdopt) return { setOn() { } };
   const { R, S, MOBS } = G, AMP = { wolf: [[.75, 0, 0, .55], .07, .035], bear: [[.55, 0, 0, .5], .08, .04], boar: [[.8, 0, 0, .4], .06, .035], boarbig: [[.8, 0, 0, .4], .06, .04],
     wasp: [[0, 0, 0, .3], 0, .025], spider: [[.9, 0, 0, 0], .03, .03], crab: [[.9, 0, 1.2, 0], .03, .03], crabbig: [[.9, 0, 1.2, 0], .03, .035], shark: [[0, 0, 0, .3], 0, .03],
     harpy: [[.5, 1.2, 1.2, .3], 0, .03], leviathan: [[0, 0, 0, .2], 0, .05], treant: [[.45, .35, 1.4, .2], .05, .04], golempet: [[.45, .4, 1.6, .15], .05, .04],
+    firepet: [[.5, .45, 1.4, .2], .05, .03], waterpet: [[.5, .45, 1.2, .2], .05, .03], stormpet: [[0, .5, 1.4, .2], .02, .03],
     choir: [[0, .3, 1.3, .15], .08, .05], unlit14: [[.5, .5, 1.6, .25], .03, .03], angler14: [[0, 0, 0, .3], .1, .04],
     construct14: [[.5, .4, 1.6, .1], .04, .035], automaton14: [[0, .35, 1.4, .05], .03, .03], diver14: [[.6, .4, 1.6, .15], .05, .03], mothfolk16: [[.6, .4, 1.6, .15], .05, .03],
     eel14: [[0, 0, 0, .25], .1, .03], drone14: [[0, .3, 1.2, .1], .12, .03], remnant14: [[0, .3, 1.2, .1], .04, .05], eater14: [[.9, 0, 1, .2], .05, .04], sleeper15: [[0, .3, 1, .08], .05, .05],
     beacon14: [[0, 0, 0, .04], 0, .03], lampwalk: [[.5, 0, 0, .1], .03, .03], antibody15: [[.3, .5, 1.4, .15], .1, .035], hillbeast16: [[.4, 0, 0, .1], .02, .012], giant16: [[.3, .25, 1, .06], .02, .012], salamander16: [[.8, 0, 0, .3], .03, .03] };
+  // mounts are not creatures with names: the game draws a mount as an entity of kind horse_<coat>, so they go in by kind
+  G.rigPlans.unshift((old, name) => { const f = MOUNTS[name]; if (!f) return null; setStyle({ hue: 0, pal: null, ghost: 0, ink: false, det: .4 }); return bake(f(), 1); });
   const key = n => 'art:' + n;
   function make(name) {
     const b = BEASTS[name], k = key(name); if (R.kinds[k]) return k;

@@ -97,7 +97,7 @@ export function angler(o = {}) {
 
 
 // ---- fitting: the game sizes each creature for its own model, so a new one is built to the same height (or length)
-const sized = (fn, to, axis = 'y', fat = 1) => () => { const g = fn(), w = new THREE.Group(); w.add(g); g.updateMatrixWorld(true); const bb = new THREE.Box3(), t = new THREE.Box3(); g.traverse(o => { if (o.isMesh && !o.material.transparent) { o.geometry.computeBoundingBox(); bb.union(t.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld)); } }); const low = Math.min(0, bb.min.y), s = to / (axis === 'y' ? bb.max.y - low : bb.max.z - bb.min.z); g.scale.set(s * fat, s * fat, s); g.position.y = -low * s * fat; return w; };
+export const sized = (fn, to, axis = 'y', fat = 1) => () => { const g = fn(), w = new THREE.Group(); w.add(g); g.updateMatrixWorld(true); const bb = new THREE.Box3(), t = new THREE.Box3(); g.traverse(o => { if (o.isMesh && !o.material.transparent) { o.geometry.computeBoundingBox(); bb.union(t.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld)); } }); const low = Math.min(0, bb.min.y), s = to / (axis === 'y' ? bb.max.y - low : bb.max.z - bb.min.z); g.scale.set(s * fat, s * fat, s); g.position.y = -low * s * fat; return w; };
 const FL = ['#ffe9a0', '#ffb347', '#ff7a2a', '#ff5a1a'];
 
 // ---- Starwright constructs: plated machines with lit seams. Same parts as a person.
