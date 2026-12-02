@@ -3,6 +3,8 @@ import { THREE, setStyle } from '../../models/people.js';
 import { BEASTS } from '../../models/beasts.js';
 import '../../models/far.js';
 import '../../models/elements.js';
+import '../../models/foes.js';
+for (const n of Object.keys(BEASTS)) { const b = BEASTS[n]; if (b[2]) { for (let v = 0; v < b[2]; v++) BEASTS[n + ' ' + (v + 1)] = [() => b[0](v), b[1]]; delete BEASTS[n]; } }
 import { MOUNTS, MOUNT_NAMES } from '../../models/steeds.js';
 for (const k in MOUNTS) BEASTS[MOUNT_NAMES[k] || k] = [MOUNTS[k], 'wolf'];
 import { PETS, PET_NAMES } from '../../models/pets.js';
