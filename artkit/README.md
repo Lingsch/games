@@ -82,5 +82,31 @@ dark eyes). Nothing in the game's own model files changes. Every model is made i
   `&tall=1` for the big ones).
 - Still on the older pass (`rig.js` `person`, `creatures.js` `quad` and `soft`, which round off the game's own models):
   the fire, water and storm elementals, the Binder's and Druid's pets, horses, and all of Stars Beneath.
-- Static props (furniture, ore, signs) are left alone until art step 6.
+- Buildings, walls, trees and rocks are merged into one mesh per zone by the game and cannot be replaced from here yet (see "Props" below).
+
+## Props (art step 6)
+Every area has its own style of thing. A prop is any entity that is not a creature and whose kind is in `PROPS`: gathering nodes, crafting
+stations, furniture, festival pieces, quest objects, graves, wagons, waystones, mailboxes.
+- `models/propkit.js`: the 19 area **styles** (`STYLES`: wood, stone, metal, cloth, accent, glow, leaf, a *dress* and a *motif*), `styleOf(zone)`
+  (every land, dungeon and raid is listed by area in `LANDS`; `x_` and `h_` versions follow their base zone), `dress()` (what the land does to
+  a thing left in it: snow, moss, barnacles, ember cracks, bones, glow-caps...), `motif()` (the land's mark: rune, rope and anchor, crown,
+  star, moon...) and the shared parts (barrel, crate, book, candle, flame, lantern, wheel).
+- `models/props.js`: ore veins, herbs, fish, the eight stations, waystones, wrecks, wagons, dungeon doors, bells, ward stones, and the register:
+  `PROPS[kind] = [(style, variant, o) => model, variants, fit, entity => what it is, amp]`.
+  - `variants` is a number, or `{ what: n }` when only some looks of a kind vary. A thing keeps the variant its id gives it.
+  - `fit`: `'h'` scales the model to the game model's height (default), `'w'` to its width (flat and wide things), `0` leaves it as built.
+  - The fourth entry names **what the thing is**, because the game uses one kind for many things. An `oresilver` node is drawn by its
+    material (`prop.node.mat`: silver, crowngold, voidiron, moonsilver...), and the stand-in kinds by a word in the entity's name.
+  - `ORE` has a look for every ore in the game and three more (`gold`, `platinum`, `mythril`) for when the game has them: give a node that
+    material id and it is drawn. `HERB` is the same for herbs.
+- `models/furniture.js`: 22 pieces x 4 peoples (the hero's race) x plain or rich (rich in a guild hall or on a private plot) x the area of
+  the house's town. `kit()` holds each people's way of building. `tree(style, variant, size)` is the tree of each area, ready for scenery.
+- `models/propsfar.js`: festival pieces (8 of each), the level 36 to 50 objects (lit and unlit pairs share a shape), quest objects,
+  battleground pieces, mailboxes, and the giants who stand about as people.
+- `models/things.js`: about ninety things drawn by name for the stand-in kinds `cache14`, `altar14`, `carving14`, `lampwreck14`, `console14`,
+  `salvage14`, `opengrave`, `lorebook`. To give a new quest thing its own look, add a builder to the kind's table and a word to its `_OF` list.
+- The switch is in `beastkit.js`: the kind becomes `art:<kind>@<style>[:<people><R|P>][~<what>]#<variant>`. When the game changes a thing's
+  kind (a shrine lit, an egg broken) the art layer follows; switched off, it hands back the game's current kind.
+- Not yet possible: houses, keeps, walls, gates, trees and rocks. They are plain geometry functions merged per zone by `mergeBuilt` in
+  `world.js`. The hook they need from game development is written out in the project doc `claude/art-props-plan.md`.
 - Graphics: Low, or New art switched off, shows the game's own models.

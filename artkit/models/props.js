@@ -1,48 +1,173 @@
-// Props: gathering nodes, crafting stations, furniture, graves, wagons and the rest of the things that stand about.
-// Every area has its own style of thing. A STYLE is a palette and a motif; every prop builder takes one, so the same
-// headstone is plain grey in the Vale, rune-cut and snow-capped in the North and hung with rope on the coast.
-// Furniture takes its shape from the hero's people, comes plain or rich, and its wood and cloth from the area the house is in.
-// PROPS[kind] = [(style, v, o) => model, variants]. propkit (in beastkit.js) picks style by zone and variant by id.
-import { THREE, A, J, tag, mat, shade, sph, cyl, cone, box, tor, lathe, fac } from './people.js';
-const octa = r => fac(new THREE.OctahedronGeometry(r)), dod = r => fac(new THREE.DodecahedronGeometry(r)), PI = Math.PI, UP = PI / 2;
-const ring = (n, f, a0 = 0) => { for (let i = 0; i < n; i++) f(a0 + i / n * PI * 2, i); };
-const rnd = seed => { let s = (seed * 9301 + 49297) % 233280 || 7; return () => (s = (s * 9301 + 49297) % 233280) / 233280; };
+// Props: gathering nodes, crafting stations, world objects, and the register of every prop kind.
+// Every prop takes the style of the area it stands in (propkit.js). Many kinds in the game stand in for several
+// different things (an "oresilver" is silver, crown-gold, void-iron, moonsilver...), so a prop is also drawn by
+// what it is called: PROPS[kind] = [(style, variant, o) => model, variants, fit, entity => what it is, amp].
+//   fit: 'h' fits the model to the game model's height (default), 'w' to its width, 0 leaves it at its built size.
+import { THREE, A, J, tag, mat, shade, sph, cyl, cone, box, tor, lathe, dome, octa, dod, ico, PI, UP, ring, rnd, Gp, BONE, GOLD, SILV, DARK, PAPER,
+  STYLES, styleOf, dress, motif, flame, candle, barrel, crate, sack, book, openBook, paper, rock, mound, wheel, lantern, marker, arc } from './propkit.js';
+import { FURNITURE, PEOPLES, FURN_SAMPLES } from './furniture.js';
+import { FAR, FAR_SAMPLES } from './propsfar.js';
+import { THINGS, THING_SAMPLES } from './things.js';
+export { STYLES, styleOf, PEOPLES };
 
-export const STYLES = {
-  vale: { wood: '#7a5a3a', wood2: '#5a4028', stone: '#8e887c', stone2: '#6a655c', metal: '#74809a', cloth: '#5a6a4a', accent: '#c0392b', glow: '#ffd27a', dress: 'moss' },
-  north: { wood: '#5a4a3a', wood2: '#3a2e24', stone: '#9aa8b8', stone2: '#6a7a8a', metal: '#8a9aaa', cloth: '#3a4a7a', accent: '#9fd8f0', glow: '#9fe8ff', dress: 'snow', motif: 'rune' },
-  coast: { wood: '#8a7a62', wood2: '#5a5044', stone: '#7a8a8a', stone2: '#5a6a6a', metal: '#5a8a78', cloth: '#2a5a9a', accent: '#f0d8c0', glow: '#7dffe0', dress: 'sea', motif: 'rope' },
-  ash: { wood: '#3a3430', wood2: '#2a2420', stone: '#5a5654', stone2: '#3a3634', metal: '#3a3a3a', cloth: '#5a1210', accent: '#ff8a3a', glow: '#ff8a3a', dress: 'ember', motif: 'iron' },
-  grave: { wood: '#3a2e3a', wood2: '#2a2030', stone: '#8a8496', stone2: '#5a5466', metal: '#5a5a6a', cloth: '#3a2a4a', accent: '#b9a6ff', glow: '#b9a6ff', dress: 'bone', motif: 'bone' },
+// ================= ore veins: an outcrop of the land's own rock with the ore showing, bright enough to find
+// ore: [colour, glint, how it sits in the rock, its mark]. gold, platinum and mythril are ready for when the game has them.
+export const ORE = {
+  copper: ['#e08a3a', '#ffb870', 'nugget'], iron: ['#7a84a0', '#d8e0f0', 'cube', 'rust'], rimeiron: ['#7a9ab8', '#9fe8ff', 'cube', 'ice'], silver: ['#e4e8f4', '#ffffff', 'bead'],
+  crowngold: ['#e8bd4c', '#fff0a0', 'nugget', 'crown'], starsteel: ['#3a4a8a', '#9ab8ff', 'spike', 'star'], skysilver: ['#d8e8ff', '#ffffff', 'float'], voidiron: ['#2a2238', '#c88aff', 'cube', 'void'],
+  rimeglass: ['#bfe6ff', '#ffffff', 'spike', 'ice'], lumenite: ['#ffe08a', '#fff8d0', 'spike', 'lit'], emberite: ['#c8421a', '#ffb347', 'coal', 'lit'], moonsilver: ['#c9d2e0', '#b07aff', 'bead', 'moon'],
+  gold: ['#f0c040', '#fff4b0', 'nugget'], platinum: ['#d8dce4', '#f4f8ff', 'cube'], mythril: ['#7ae0d0', '#d8fff8', 'spike', 'lit'],
 };
-const ZONE_STYLE = [[/north|kald|glacier|winter|white|frost|rime|ice/, 'north'], [/coast|sea|reach|brine|wreck|fleet|tide|harbo/, 'coast'], [/waste|kiln|slag|ash|forge|caldera|fire/, 'ash'], [/cata|ossuar|hush|belfry|crypt|between|grave|barrow|cathedral|gaol/, 'grave']];
-export const styleOf = zone => { for (const [re, s] of ZONE_STYLE) if (re.test(zone || '')) return s; return 'vale'; };
-
-// what the land does to a thing left standing in it
-function dress(g, S, pts, r) { const d = S.dress;
-  pts.forEach(([x, y, z, k = 1], i) => {
-    if (d === 'snow') A(g, sph(.2 * k), mat('#ffffff'), x, y, z, 0, 0, 0, 1.3, .4, 1.2);
-    else if (d === 'moss') { A(g, sph(.17 * k), mat(i % 2 ? '#5a7a3a' : '#6a9a44'), x, y, z, 0, 0, 0, 1.3, .45, 1.2); if (i % 2) for (let j = 0; j < 3; j++) A(g, sph(.03), mat(j ? '#fff3c4' : '#ffd0e0'), x + (j - 1) * .07, y + .08, z + .05); }
-    else if (d === 'sea') { if (i % 2) for (let j = 0; j < 3; j++) A(g, cone(.04, .07, 5), mat('#c8c8b8'), x + (j - 1) * .07, y - .02, z + .02, r() * 1, 0, r() * 1); else tag(7, A(g, box(.07, .4, .012), mat('#3a6a4a'), x, y - .16, z + .04, .1, 0, .2)); }
-    else if (d === 'ember') { A(g, box(.03, .22, .02), mat(S.glow, 1), x, y - .1, z + .02, 0, 0, i % 2 ? .5 : -.5); if (i % 2) tag(7, A(g, octa(.03), mat('#ffb347', 1), x, y + .14, z)); }
-    else if (d === 'bone') { A(g, cyl(.02, .02, .22, 4), mat('#e6dcc2'), x, y, z + .03, 0, 0, i % 2 ? 1.2 : -.6); if (i % 3 === 0) { A(g, sph(.07), mat('#e6dcc2'), x + .1, y, z + .04); for (const s of [-1, 1]) A(g, sph(.015), mat('#1a1410'), x + .1 + s * .025, y + .01, z + .1); } }
-  }); }
-
-// ---- an ore vein: an outcrop of the land's own rock with the ore showing, bright enough to find
-const ORE = { orecopper: ['#e08a3a', '#ffb870'], oreiron: ['#8a94a8', '#d8e0f0'], oresilver: ['#e4e8f4', '#ffffff'] };
+const ORE_OF = { orecopper: 'copper', oreiron: 'iron', oresilver: 'silver' };
+function oreBit(g, O, x, y, z, s, i, r) { const om = mat(O[0], O[3] === 'lit' ? 1 : 0), sh = O[2];
+  if (sh === 'nugget') A(g, octa(.17 * s), om, x, y, z, r() * 2, i, 0, 1, 1.3, 1);
+  else if (sh === 'cube') { A(g, box(.2 * s, .2 * s, .2 * s), om, x, y, z, r(), r() * 2, r()); A(g, box(.12 * s, .12 * s, .12 * s), om, x + .1 * s, y + .08 * s, z + .04, r(), r(), r()); }
+  else if (sh === 'bead') { A(g, sph(.11 * s), om, x, y, z); A(g, sph(.07 * s), om, x + .1 * s, y - .06 * s, z + .03); A(g, box(.02, .3 * s, .02), om, x - .05, y - .1, z + .02, 0, 0, r() * 2); }
+  else if (sh === 'spike') { A(g, cone(.075 * s, .46 * s, 5), om, x, y + .08, z, z * .9, 0, -x * .9); A(g, cone(.05 * s, .28 * s, 5), om, x + .08, y, z + .05, z * .9 + .3, 0, -x * .9 - .3); }
+  else if (sh === 'float') { A(g, octa(.12 * s), om, x, y, z, r(), i, 0, .6, 1.5, .6); tag(7, A(g, octa(.09 * s), mat(O[1], 1), x * 1.15, y + .55 + r() * .3, z * 1.15, 0, i, 0, .6, 1.7, .6)); }
+  else A(g, dod(.15 * s), om, x, y, z, r(), r(), r());
+}
 export function vein(S, v, o = {}) {
-  const g = new THREE.Group(), r = rnd(v + 3), st = mat(S.stone), st2 = mat(S.stone2), oc = ORE[o.ore || 'orecopper'], om = mat(oc[0]), og = mat(oc[1], 1), n = 3 + (v % 3);
-  A(g, dod(.7), st2, 0, .3, 0, 0, v, 0, 1.3, .7, 1.1); const tops = [];
-  for (let i = 0; i < n; i++) { const a = i / n * PI * 2 + v, R = .34 + r() * .2, h = .6 + r() * .7; A(g, dod(.4), i % 2 ? st : st2, Math.sin(a) * R, h * .5, Math.cos(a) * R, r() * .4, a, r() * .4, .8 + r() * .3, h * 1.5, .8 + r() * .3); tops.push([Math.sin(a) * R, h * .95, Math.cos(a) * R]); }
-  for (let i = 0; i < 7; i++) { const a = i * 2.4 + v, R = .3 + r() * .4, y = .2 + r() * .8; A(g, octa(.17 + r() * .1), om, Math.sin(a) * R, y, Math.cos(a) * R + .05, r() * 2, a, 0, 1, 1.3, 1); if (i % 2) tag(7, A(g, octa(.08), og, Math.sin(a) * (R + .1), y + .16, Math.cos(a) * (R + .1) + .05)); }
-  for (let i = 0; i < 4; i++) A(g, box(.09, .6, .05), om, Math.sin(i * 2.1 + v) * .5, .5, Math.cos(i * 2.1 + v) * .5, 0, i * 2.1 + v, .4);
-  for (let i = 0; i < 3; i++) tag(7, A(g, octa(.035), og, Math.sin(i * 2.3) * .7, 1.1 + i * .22, Math.cos(i * 2.3) * .5));
+  const O = ORE[o.sub] || ORE.copper, g = Gp(), r = rnd(v + 3), st = mat(S.stone), st2 = mat(S.stone2), og = mat(O[1], 1), om = mat(O[0], O[3] === 'lit' ? 1 : 0), L = v % 3, tops = [], spots = [];
+  if (L === 0) { A(g, dod(.7), st2, 0, .3, 0, 0, v, 0, 1.3, .7, 1.1);
+    for (let i = 0; i < 4; i++) { const a = i / 4 * PI * 2 + v, R = .34 + r() * .2, h = .6 + r() * .7; A(g, dod(.4), i % 2 ? st : st2, Math.sin(a) * R, h * .5, Math.cos(a) * R, r() * .4, a, r() * .4, .8 + r() * .3, h * 1.5, .8 + r() * .3); tops.push([Math.sin(a) * R, h * .95, Math.cos(a) * R]); }
+    for (let i = 0; i < 7; i++) { const a = i * .9 + v, R = .66 + r() * .16; spots.push([Math.sin(a) * R, .24 + (i % 3) * .26 + r() * .1, Math.cos(a) * R]); } }
+  else if (L === 1) { A(g, dod(.6), st2, 0, .22, 0, 0, 1, 0, 1.2, .55, 1); A(g, dod(.45), st, -.12, .95, 0, .1, .5, .12, .8, 2.3, .8); A(g, dod(.36), st2, .44, .62, .1, 0, 1, -.25, .8, 1.8, .8); A(g, dod(.26), st, -.55, .22, .3, 1, 0, 0);
+    tops.push([-.12, 1.9, 0], [.5, 1.2, .1], [-.55, .42, .3]); for (let i = 0; i < 7; i++) spots.push([-.12 + Math.sin(i * 2.2) * .3 + (i > 4 ? .5 : 0), .3 + (i % 5) * .3, .26 + Math.cos(i * 2.2) * .1]); }
+  else { A(g, dod(.5), st2, -.4, .26, -.1, 0, 2, 0, 1, .6, 1); A(g, dod(.45), st2, .5, .22, .15, 1, 0, 0, 1, .55, 1); A(g, dod(.8), st, 0, .62, 0, 0, .4, .22, 1.35, .42, .95); A(g, dod(.3), st, .2, .95, -.2, 0, 1, .2, 1.2, .6, 1);
+    tops.push([-.5, .78, 0], [.3, 1.1, -.2], [.7, .9, .2]); for (let i = 0; i < 7; i++) { const x = -.8 + i * .27; spots.push([x, .52 + x * .22 + (i % 2) * .16, .5 + (i % 3) * .08]); } }
+  const mx = mat(shade(S.stone2, .5)); spots.forEach(([x, y, z], i) => { A(g, dod(.22), mx, x * .9, y, z * .9, i, i, 0, 1, .9, 1); oreBit(g, O, x, y, z, 1.25 + (i % 3) * .14, i, r); A(g, octa(.05), og, x * 1.1 + .06, y + .12, z * 1.1 + .05); if (i % 2) tag(7, A(g, octa(.07), og, x * 1.14, y + .3, z * 1.14 + .04)); });
+  for (let i = 0; i < 4; i++) A(g, box(.08, .55, .05), om, Math.sin(i * 2.1 + v) * .5, .5, Math.cos(i * 2.1 + v) * .5, 0, i * 2.1 + v, .4);
+  for (let i = 0; i < 3; i++) tag(7, A(g, octa(.04), og, Math.sin(i * 2.3) * .7, 1.15 + i * .22, Math.cos(i * 2.3) * .5));
+  const k = O[3];
+  if (k === 'ice') { for (let i = 0; i < 5; i++) A(g, cone(.06, .34, 4), mat('#dff4ff'), Math.sin(i * 1.4) * .7, .14, Math.cos(i * 1.4) * .6, Math.cos(i * 1.4) * .5, 0, -Math.sin(i * 1.4) * .5); A(g, sph(.3), mat('#ffffff'), 0, tops[0][1], tops[0][2], 0, 0, 0, 1.2, .3, 1); }
+  else if (k === 'rust') for (let i = 0; i < 3; i++) A(g, box(.1, .34, .03), mat('#8a4a2a'), Math.sin(i * 2 + 1) * .5, .36, Math.cos(i * 2 + 1) * .5 + .03, 0, i * 2 + 1, .1);
+  else if (k === 'crown') { for (let i = 0; i < 3; i++) A(g, cone(.05, .2, 4), mat(O[0]), tops[0][0] + (i - 1) * .1, tops[0][1] + .08, tops[0][2], 0, 0, (1 - i) * .3); A(g, sph(.5), mat('#c8a040'), .2, .02, .5, 0, 0, 0, 1, .08, .6); }
+  else if (k === 'star') for (let i = 0; i < 4; i++) { const s = tag(7, J(g, Math.sin(i * 1.7) * .6, 1 + i * .25, Math.cos(i * 1.7) * .5)); A(s, octa(.07), og, 0, 0, 0, 0, 0, 0, 1, .22, .22); A(s, octa(.07), og, 0, 0, 0, 0, 0, 0, .22, 1, .22); }
+  else if (k === 'void') for (let i = 0; i < 4; i++) tag(7, A(g, octa(.06), mat('#120e18'), Math.sin(i * 1.6) * .8, .7 + i * .22, Math.cos(i * 1.6) * .7, 0, 0, 0, .5, 2, .5));
+  else if (k === 'moon') for (let i = 0; i < 2; i++) tag(7, A(g, tor(.12, .025, PI * 1.2), og, i ? .5 : -.4, 1.5 + i * .3, .2, 0, i, .8));
   dress(g, S, tops, r); return g;
 }
 
-// ---- a grave marker: eight of them, cut the way this land cuts stone
+// ================= herbs: each plant by its name, three looks, standing on the land's own ground
+const stem = (g, x, z, h, c, lean = 0, a = 0) => A(g, cyl(.018, .026, h, 5), mat(c), x + Math.sin(a) * lean * h / 2, h / 2, z + Math.cos(a) * lean * h / 2, Math.cos(a) * lean, 0, -Math.sin(a) * lean);
+const leaf = (g, x, y, z, s, c, a, tilt = .9) => A(g, sph(s), mat(c), x + Math.sin(a) * s * .8, y, z + Math.cos(a) * s * .8, tilt, a, 0, .45, .14, 1);
+const HERB = {
+  meadowsweet: (g, r, n) => { for (let i = 0; i < n + 2; i++) { const a = i * 2.4, R = .08 + i * .06, x = Math.sin(a) * R, z = Math.cos(a) * R, h = .6 + r() * .4; stem(g, x, z, h, '#5a8a3a', .12, a); leaf(g, x, h * .4, z, .13, '#5a9a3a', a + 1); const tx = x + Math.sin(a) * .12 * h, tz = z + Math.cos(a) * .12 * h; for (let j = 0; j < 5; j++) A(g, sph(.055), mat(j % 2 ? '#fff3c4' : '#ffffff'), tx + Math.sin(j * 1.3) * .07, h + (j % 3) * .05, tz + Math.cos(j * 1.3) * .07); } tag(7, A(g, octa(.03), mat('#ffe25a', 1), 0, 1.15, 0)); },
+  graveroot: (g, r, n) => { for (let i = 0; i < n + 2; i++) { const a = i * 2.1; A(g, tor(.2 + i * .04, .035, PI * .9), mat(i % 2 ? '#3a2a34' : '#4a3040'), Math.sin(a) * .1, 0, Math.cos(a) * .1, 0, a, 0); tag(7, A(g, sph(.06), mat('#b06ad8', 1), Math.sin(a) * .1 + Math.cos(a) * (.2 + i * .04) * -1, .08, Math.cos(a) * .1 + Math.sin(a) * (.2 + i * .04))); leaf(g, Math.sin(a) * .2, .1, Math.cos(a) * .2, .14, '#3a4a3a', a, .5); } A(g, cone(.05, .5, 5), mat('#4a3040'), 0, .25, 0); tag(7, A(g, sph(.08), mat('#c88aff', 1), 0, .56, 0)); },
+  kelpbloom: (g, r, n) => { for (let i = 0; i < n + 3; i++) { const a = i * 1.5; tag(7, A(g, box(.09, .8 + r() * .3, .014), mat(i % 2 ? '#2a6a5a' : '#3a7a5a'), Math.sin(a) * .2, .4, Math.cos(a) * .2, Math.cos(a) * .25, a, -Math.sin(a) * .25)); } A(g, sph(.15), mat('#5ad8b8', 1), 0, .34, 0, 0, 0, 0, 1, .7, 1); for (let i = 0; i < 5; i++) A(g, sph(.07), mat('#9affe0', 1), Math.sin(i * 1.26) * .16, .3, Math.cos(i * 1.26) * .16, 0, 0, 0, 1, .5, 1); for (let i = 0; i < 3; i++) A(g, cone(.04, .07, 5), mat('#c8c8b8'), Math.sin(i * 2) * .3, .03, Math.cos(i * 2) * .3); },
+  cloudbloom: (g, r, n) => { for (let i = 0; i < n + 2; i++) { const a = i * 2.2, x = Math.sin(a) * .16, z = Math.cos(a) * .16, h = .5 + r() * .4; stem(g, x, z, h, '#6a8ab8', .1, a); leaf(g, x, h * .3, z, .12, '#7a9ac8', a + 2); for (let j = 0; j < 4; j++) A(g, sph(.09 + (j ? 0 : .03)), mat('#ffffff'), x + Math.sin(a) * .1 * h + Math.sin(j * 2) * .07, h + .04 + (j % 2) * .06, z + Math.cos(a) * .1 * h + Math.cos(j * 2) * .07); } tag(7, A(g, sph(.06), mat('#ffffff'), .2, 1.2, .1)); tag(7, A(g, octa(.03), mat('#bfe6ff', 1), -.1, 1.1, 0)); },
+  frostbloom: (g, r, n) => { for (let i = 0; i < 6; i++) leaf(g, 0, .08, 0, .22, i % 2 ? '#bfe0ee' : '#9ac8dc', i * 1.05, .35); for (let i = 0; i < n + 1; i++) { const a = i * 2.3, x = Math.sin(a) * .14, z = Math.cos(a) * .14, h = .4 + r() * .3; stem(g, x, z, h, '#8ab8c8'); const f = J(g, x, h + .04, z, .5, a, 0); for (let j = 0; j < 3; j++) A(f, octa(.12), mat('#9fe8ff', 1), 0, 0, 0, 0, j * PI / 3, 0, 1, .12, .3); A(f, sph(.04), mat('#ffffff', 1)); } A(g, sph(.25), mat('#ffffff'), .1, .02, -.1, 0, 0, 0, 1.2, .2, 1); },
+  kingsfoil: (g, r, n) => { for (let i = 0; i < 7; i++) leaf(g, 0, .1, 0, .26, i % 2 ? '#3a8a3a' : '#4a9a44', i * .9, .4); for (let i = 0; i < n; i++) { const a = i * 2.5, x = Math.sin(a) * .1 * i, z = Math.cos(a) * .1 * i, h = .7 + r() * .3; stem(g, x, z, h, '#4a7a3a'); for (let j = 0; j < 6; j++) A(g, sph(.05 - j * .004), mat(GOLD, j % 2 ? 1 : 0), x + Math.sin(j * 2.4) * .045, h - j * .07 + .05, z + Math.cos(j * 2.4) * .045); A(g, cone(.035, .12, 5), mat('#fff0a0', 1), x, h + .13, z); } },
+  gloomcap: (g, r, n) => { for (let i = 0; i < n + 2; i++) { const a = i * 2.2, R = i ? .22 : 0, x = Math.sin(a) * R, z = Math.cos(a) * R, h = (i ? .3 : .6) + r() * .2, c = i ? .16 : .26; A(g, cyl(.04, .06, h, 6), mat('#c8c0d0'), x, h / 2, z); A(g, dome(c), mat(i % 2 ? '#4a2a5a' : '#5a3070'), x, h, z, 0, 0, 0, 1, .8, 1); for (let j = 0; j < 4; j++) tag(7, A(g, sph(.028), mat('#d8a8ff', 1), x + Math.sin(j * 1.7) * c * .6, h + c * .5, z + Math.cos(j * 1.7) * c * .6)); A(g, cyl(c * .9, c * .9, .02, 8), mat('#e0d0f0'), x, h, z); } },
+  deepcap: (g, r, n) => { for (let i = 0; i < n + 2; i++) { const a = i * 2.3, R = i ? .18 : 0, x = Math.sin(a) * R, z = Math.cos(a) * R, h = .5 + r() * .6; A(g, cyl(.025, .04, h, 5), mat('#a8c8e0'), x, h / 2, z, 0, 0, (r() - .5) * .2); tag(7, A(g, dome(.1 + r() * .05, .6), mat('#5ad8ff', 1), x, h, z)); A(g, sph(.03), mat('#ffffff', 1), x, h + .04, z); } for (let i = 0; i < 4; i++) A(g, sph(.04), mat('#5ad8ff', 1), Math.sin(i * 1.6) * .32, .03, Math.cos(i * 1.6) * .32); },
+  emberroot: (g, r, n) => { for (let i = 0; i < 5; i++) A(g, cone(.05, .5, 4), mat('#1e1614'), Math.sin(i * 1.26) * .14, .22, Math.cos(i * 1.26) * .14, Math.cos(i * 1.26) * .7, 0, -Math.sin(i * 1.26) * .7); for (let i = 0; i < n + 2; i++) { const a = i * 2.1; tag(7, A(g, sph(.1 - i * .012), mat(i % 2 ? '#ff5a1a' : '#ff8a2a', 1), Math.sin(a) * .16, .08, Math.cos(a) * .16, 0, 0, 0, 1, 1.2, 1)); } A(g, cone(.04, .6, 5), mat('#2a1e1a'), 0, .3, 0); tag(7, A(g, octa(.035), mat('#ffb347', 1), .05, .75, 0)); tag(7, A(g, octa(.025), mat('#ffb347', 1), -.1, .95, .05)); },
+  duskbloom: (g, r, n) => { for (let i = 0; i < n + 1; i++) { const a = i * 2.3, x = Math.sin(a) * .15, z = Math.cos(a) * .15, h = .5 + r() * .4; stem(g, x, z, h, '#3a4a5a', .16, a); leaf(g, x, h * .3, z, .13, '#3a5a5a', a + 2); const f = J(g, x + Math.sin(a) * .16 * h, h, z + Math.cos(a) * .16 * h, .3, a, 0); for (let j = 0; j < 5; j++) A(f, cone(.06, .26, 4), mat(j % 2 ? '#4a3a9a' : '#6a4ab8'), Math.sin(j * 1.26) * .08, .08, Math.cos(j * 1.26) * .08, Math.cos(j * 1.26) * .7, 0, -Math.sin(j * 1.26) * .7); tag(7, A(f, sph(.055), mat('#ffb86a', 1), 0, .06, 0)); } },
+  moonmoss: (g, r, n) => { A(g, sph(.34), mat('#a8b0c0'), 0, .02, 0, 0, 0, 0, 1.2, .4, 1); A(g, sph(.2), mat('#c9d2e0'), .2, .05, .1, 0, 0, 0, 1.2, .5, 1); A(g, sph(.16), mat('#b8c0d0'), -.22, .04, -.1, 0, 0, 0, 1, .5, 1.2); for (let i = 0; i < n + 3; i++) { const a = i * 2.2, R = .1 + r() * .2, h = .3 + r() * .5; A(g, cyl(.006, .008, h, 3), mat('#d8e0f0'), Math.sin(a) * R, h / 2 + .08, Math.cos(a) * R); tag(7, A(g, sph(.045), mat(i % 2 ? '#e8e0ff' : '#b07aff', 1), Math.sin(a) * R, h + .1, Math.cos(a) * R)); } },
+};
+const HERB_OF = { herbmeadow: 'meadowsweet', herbgrave: 'graveroot', herbkelp: 'kelpbloom' };
+export function herb(S, v, o = {}) { const g = Gp(), r = rnd(v + 5), f = HERB[o.sub] || HERB.meadowsweet;
+  A(g, sph(.36), mat(shade(S.leaf, .8)), 0, 0, 0, 0, 0, 0, 1, .12, 1); f(g, r, 1 + (v % 3)); rock(g, S, .32, .05, -.2, .1, v); dress(g, S, [[-.3, .06, .14, .6]], r); return g; }
+
+// ================= fish: a school in calm water, and churning water with bigger fish in it
+const fish = (g, x, y, z, s, ry, rz, c = '#c8d8e0') => { const f = tag(7, J(g, x, y, z, 0, ry, rz)); A(f, sph(.16 * s), mat(c), 0, 0, 0, 0, 0, 0, 1.7, .7, .5); A(f, cone(.1 * s, .16 * s, 3), mat(shade(c, .8)), -.3 * s, 0, 0, 0, 0, -UP, 1, 1, .3); A(f, sph(.02 * s), mat(DARK), .18 * s, .03 * s, .06 * s); return f; };
+export function fishpool(S, v, o = {}) { const g = Gp(), rough = o.rough, R = rough ? 2 : 1.6, w = mat(rough ? '#e8ffff' : '#cff4ff'), w2 = mat(rough ? '#5aa8c8' : '#7fd0e0');
+  [1, .68, .38].forEach((k, i) => A(g, tor(R * k, .035, PI * 2), i % 2 ? w2 : w, 0, .03, 0, UP)); A(g, cyl(R * .3, R * .3, .02, 12), w2, 0, .02, 0);
+  if (rough) { for (let i = 0; i < 6; i++) { const a = i * 1.05 + v; tag(7, A(g, cone(.16, .5, 5), mat('#ffffff'), Math.sin(a) * 1.1, .2, Math.cos(a) * 1.1, .4, a, 0)); } for (let i = 0; i < 2; i++) { const a = i * PI + v; A(g, cone(.16, .36, 3), mat('#3a4a5a'), Math.sin(a) * .7, .16, Math.cos(a) * .7, 0, a, 0, 1, 1, .2); } fish(g, .3, .5, 0, 1.5, v, .7, '#8aa0b0'); fish(g, -.5, .3, .4, 1.2, v + 2, -.5, '#a8b8c8'); }
+  else for (let i = 0; i < 3 + (v % 3); i++) { const a = i * 2.1 + v; fish(g, Math.sin(a) * .8, .22 + (i % 2) * .16, Math.cos(a) * .8, .9, a + UP, i % 2 ? .6 : -.3); A(g, tor(.2, .02), w, Math.sin(a) * .8, .03, Math.cos(a) * .8, UP); }
+  for (let i = 0; i < 3; i++) tag(7, A(g, octa(.035), mat(S.glow, 1), Math.sin(i * 2.1) * R * .5, .5 + i * .15, Math.cos(i * 2.1) * R * .5)); return g; }
+
+// ================= crafting stations, built the way this land builds
+function forge(S) { const g = Gp(), st = mat(S.stone), st2 = mat(S.stone2), mt = mat(shade(S.metal, .6)), wd = mat(S.wood), X = .5;
+  A(g, box(1.7, 1.2, 1.4), st, X, .6, 0); for (let i = 0; i < 6; i++) A(g, dod(.24), i % 2 ? st : st2, X + (i % 2 ? .82 : -.82), .2 + Math.floor(i / 2) * .44, .5 - (i % 3) * .5, i, i, 0);
+  A(g, box(.9, .62, .1), mat(DARK), X, .5, .68); A(g, tor(.45, .09, PI), st2, X, .8, .7); A(g, box(.8, .12, .16), mat('#ffb347', 1), X, .26, .76); for (let i = 0; i < 5; i++) A(g, dod(.09), mat('#ff5a1a', 1), X - .32 + i * .16, .34, .8, i, i, 0); flame(g, X, .34, .8, 1.5, '#ff7a2a'); flame(g, X + .2, .34, .78, 1, '#ff9a3a'); flame(g, X - .2, .34, .78, .8, '#ffb347');
+  A(g, cyl(.75, 1.25, .9, 4), st2, X, 1.65, 0, 0, PI / 4, 0); A(g, cyl(.24, .32, 1.2, 6), st, X, 2.6, -.2); A(g, tor(.27, .05), mt, X, 3.1, -.2, UP); motif(g, S, X, 1.62, .74, 1.5);
+  const bl = J(g, X + 1.3, .55, .2, 0, 0, .2); A(bl, sph(.36), wd, 0, 0, 0, 0, 0, 0, 1, .4, 1.3); A(bl, sph(.36), mat('#8a6a48'), 0, .12, 0, 0, 0, 0, .95, .3, 1.25); A(bl, cone(.1, .5, 6), mt, -.5, -.1, 0, 0, 0, UP); A(bl, box(.08, .06, .7), wd, .1, .28, .2);
+  A(g, cyl(.32, .38, .55, 7), mat(S.wood2), -1.5, .27, .2); const an = J(g, -1.5, .55, .2); A(an, box(.3, .14, .26), mt, 0, .07, 0); A(an, box(.2, .16, .2), mt, 0, .2, 0); A(an, box(.72, .18, .3), mt, 0, .36, 0); A(an, cone(.14, .4, 6), mt, .5, .36, 0, 0, 0, -UP);
+  const hm = J(g, -1.5, 1.04, .2, 0, .6, 0); A(hm, box(.26, .12, .12), mt); A(hm, cyl(.025, .025, .5, 5), wd, 0, 0, .28, UP); tag(7, A(g, octa(.03), mat(S.glow, 1), -1.3, 1.2, .2));
+  const b = barrel(g, S, -1.1, .36, -.75, .3, .7); A(b, cyl(.24, .24, .02, 10), mat('#4a8ab8'), 0, .3, 0); A(g, box(.03, .9, .03), mt, -.95, .7, -.7, 0, 0, .2); A(g, box(.03, .9, .03), mt, -.9, .7, -.74, 0, 0, .28);
+  crate(g, S, 1.5, 0, -.7, .5, .3); for (let i = 0; i < 3; i++) A(g, box(.34, .07, .1), mat(S.metal), 1.5 - .04 * i, .54 + i * .07, -.7, 0, .3 + i * .5, 0);
+  dress(g, S, [[X - .6, 2.1, .2], [-1.5, .56, -.1, .6], [1.5, .52, -.5, .6]]); return g; }
+function tanrack(S) { const g = Gp(), wd = mat(S.wood), wd2 = mat(S.wood2), hide = mat('#a07850'), hide2 = mat('#c8a070');
+  for (const s of [-1, 1]) { A(g, cyl(.06, .08, 2.3, 6), wd2, s * 1.1, 1.1, 0, 0, 0, s * -.06); A(g, cyl(.05, .06, 1.2, 5), wd2, s * 1.15, .55, -.5, .7, 0, 0); } A(g, cyl(.05, .05, 2.5, 6), wd, 0, 2.15, 0, 0, 0, UP); A(g, cyl(.045, .045, 2.3, 6), wd, 0, .35, 0, 0, 0, UP);
+  A(g, sph(.8), hide, 0, 1.25, 0, 0, 0, 0, 1.1, 1.0, .03); A(g, sph(.6), hide2, 0, 1.25, .02, 0, 0, 0, 1.05, .95, .03); for (const [x, y] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) { A(g, sph(.2), hide, x * .72, 1.25 + y * .7, 0, 0, 0, x * y * .7, 1.3, .6, .08); A(g, box(.016, .34, .016), mat(PAPER), x * .95, 1.25 + y * .82, 0, 0, 0, x * y * -.9); }
+  for (let i = 0; i < 4; i++) A(g, box(.016, .22, .016), mat(PAPER), -.6 + i * .4, 2.05, 0);
+  A(g, cyl(.16, .16, 1.5, 7), wd2, 1.3, .5, .9, .5, .5, 0); A(g, sph(.4), hide2, 1.25, .78, .8, .5, .5, 0, 1, .12, 1.3); A(g, box(.3, .03, .08), mat(S.metal), 1.0, .9, 1.0, 0, .5, 0); A(g, cyl(.02, .02, .2, 4), wd, .84, .9, 1.1, 0, .5, UP);
+  A(g, cyl(.24, .2, .34, 8), wd, -1.3, .17, .8); A(g, tor(.23, .02), mat(S.metal), -1.3, .26, .8, UP); A(g, cyl(.2, .2, .02, 8), mat('#d8d0b8'), -1.3, .32, .8); motif(g, S, 0, 1.3, .06, 1.6); dress(g, S, [[-.8, 2.2, 0, .7], [.9, 2.2, 0, .7]]); return g; }
+function loom(S) { const g = Gp(), wd = mat(S.wood), wd2 = mat(S.wood2), cl = mat(S.cloth), ac = mat(S.accent);
+  for (const s of [-1, 1]) { A(g, box(.12, 1.9, .12), wd2, s * .95, .95, 0); A(g, box(.12, .1, 1.0), wd2, s * .95, .05, .1); A(g, box(.08, .9, .08), wd, s * .95, .5, .4, -.6, 0, 0); } A(g, cyl(.07, .07, 2.1, 7), wd, 0, 1.85, 0, 0, 0, UP); A(g, cyl(.11, .11, 1.9, 8), cl, 0, .5, .06, 0, 0, UP); A(g, cyl(.06, .06, 2.1, 7), wd, 0, .5, .06, 0, 0, UP);
+  for (let i = 0; i < 13; i++) A(g, box(.012, 1.3, .012), mat(PAPER), -.78 + i * .13, 1.2, 0, 0, 0, 0); A(g, box(1.66, .7, .03), cl, 0, .95, .02); for (let i = 0; i < 3; i++) A(g, box(1.66, .05, .034), i === 1 ? mat(S.glow) : ac, 0, .8 + i * .16, .02); A(g, box(1.9, .05, .06), wd, 0, 1.36, .04); A(g, box(1.9, .04, .05), wd, 0, 1.56, -.04);
+  A(g, box(.24, .04, .06), wd2, .3, 1.32, .1, 0, .3, 0); A(g, box(1.0, .08, .34), wd, 0, .5, .85); for (const s of [-1, 1]) A(g, box(.07, .5, .3), wd2, s * .42, .25, .85);
+  A(g, cyl(.26, .2, .26, 9), mat('#b89a62'), 1.4, .13, .5); A(g, tor(.26, .025), mat('#8a6a3a'), 1.4, .26, .5, UP); [[cl, 0, 0], [ac, .14, .1], [mat(S.glow), -.12, .1], [mat(PAPER), .02, -.14]].forEach(([m, x, z], i) => A(g, sph(.11), m, 1.4 + x, .32 + (i ? 0 : .08), .5 + z));
+  motif(g, S, 0, 1.0, .06, 1.3); dress(g, S, [[-.95, 1.92, 0, .6], [.95, 1.92, 0, .6]]); return g; }
+const flask = (g, x, y, z, s, c) => { A(g, sph(.13 * s), mat(c, 1), x, y + .13 * s, z); A(g, cyl(.04 * s, .05 * s, .16 * s, 6), mat('#d8e8ee'), x, y + .3 * s, z); A(g, cyl(.045 * s, .045 * s, .04 * s, 6), mat('#8a6a3a'), x, y + .4 * s, z); };
+function alchemy(S) { const g = Gp(), wd = mat(S.wood), wd2 = mat(S.wood2), T = .92;
+  A(g, box(2.1, .12, 1.05), wd, 0, T - .06, 0); for (const [x, z] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) A(g, box(.12, T - .1, .12), wd2, x * .92, (T - .1) / 2, z * .42); A(g, box(1.8, .06, .7), wd2, 0, .3, 0);
+  A(g, box(1.9, .5, .2), wd2, 0, T + .25, -.42); A(g, box(2.0, .05, .26), wd, 0, T + .52, -.42); for (let i = 0; i < 6; i++) { const c = ['#5ad85a', '#c85ad8', '#5a9aff', S.glow, '#ff7a5a', '#e8e0c0'][i]; A(g, cyl(.055, .065, .2, 6), mat(c, i < 4 ? 1 : 0), -.75 + i * .3, T + .65, -.42); A(g, cyl(.03, .03, .06, 5), mat('#8a6a3a'), -.75 + i * .3, T + .78, -.42); }
+  flask(g, -.6, T, .1, 1.4, '#5ad85a'); flask(g, .1, T, .25, 1, S.glow); const rt = J(g, .62, T, .05); A(rt, cyl(.1, .13, .1, 6), mat(S.metal), 0, .05, 0); flame(rt, 0, .1, 0, .5, '#5ab8ff', '#bfe6ff'); A(rt, sph(.14), mat('#c85ad8', 1), 0, .42, 0); A(rt, cyl(.03, .05, .4, 5), mat('#d8e8ee'), .2, .52, 0, 0, 0, -1.1); for (let i = 0; i < 3; i++) A(rt, box(.016, .3, .016), mat(S.metal), Math.sin(i * 2.1) * .12, .15, Math.cos(i * 2.1) * .12, Math.cos(i * 2.1) * .3, 0, -Math.sin(i * 2.1) * .3);
+  tag(7, A(g, sph(.04), mat('#c85ad8', 1), .62, T + .8, .05)); tag(7, A(g, sph(.03), mat('#5ad85a', 1), -.6, T + .75, .1));
+  A(g, cyl(.13, .09, .12, 7), mat(S.stone), -.15, T + .06, -.1); A(g, cyl(.025, .03, .26, 5), mat(S.stone2), -.1, T + .16, -.1, 0, 0, -.5); openBook(g, -.95 + 1.85, T + .05, .3, .7, S.cloth, 0, -.3);
+  for (let i = 0; i < 3; i++) leaf(g, -.9, T + .04, .32, .1, S.leaf, i * 2, .3); barrel(g, S, -.5, .5, 0, .16, .34); sack(g, .4, .33, 0, .16); motif(g, S, 0, T + .28, -.3, 1.2); dress(g, S, [[-.9, T + .56, -.42, .5], [.9, T + .56, -.42, .5]]); return g; }
+function cookfire(S) { const g = Gp(), st = mat(S.stone), wd2 = mat(S.wood2), ir = mat(shade(S.metal, .55));
+  ring(8, (a, i) => A(g, dod(.24), i % 2 ? st : mat(S.stone2), Math.sin(a) * .72, .14, Math.cos(a) * .72, i, i, 0, 1, .8, 1)); for (let i = 0; i < 4; i++) A(g, cyl(.08, .09, 1.0, 6), mat(i % 2 ? S.wood : '#2a1e16'), 0, .16, 0, UP, i * .8, 0); for (let i = 0; i < 5; i++) A(g, dod(.08), mat('#ff5a1a', 1), Math.sin(i * 1.3) * .25, .12, Math.cos(i * 1.3) * .25);
+  flame(g, 0, .2, 0, 2.2, '#ff7a2a'); flame(g, .16, .2, .1, 1.3, '#ff9a3a'); flame(g, -.14, .2, -.1, 1.1, '#ffb347');
+  for (let i = 0; i < 3; i++) { const a = i * 2.1 + .5; A(g, cyl(.035, .045, 2.1, 5), wd2, Math.sin(a) * .5, .95, Math.cos(a) * .5, Math.cos(a) * -.5, 0, Math.sin(a) * .5); } A(g, box(.016, .5, .016), ir, 0, 1.6, 0); const pot = J(g, 0, 1.05, 0); A(pot, lathe([[.1, -.24], [.3, -.14], [.36, .06], [.3, .2], [.32, .24]], 10), ir); A(pot, cyl(.29, .29, .02, 10), mat('#c8a060'), 0, .16, 0); A(pot, tor(.3, .02, PI), ir, 0, .22, 0); tag(7, A(pot, sph(.06), mat('#ffffff'), .1, .4, 0)); tag(7, A(pot, sph(.045), mat('#ffffff'), -.08, .56, .05));
+  A(g, cyl(.3, .36, .45, 7), wd2, 1.2, .22, .3); A(g, cyl(.16, .1, .1, 8), mat(S.wood), 1.2, .5, .3); A(g, cyl(.02, .02, .4, 4), wd2, 1.3, .6, .3, 0, 0, -.6); A(g, sph(.06), mat(S.wood), 1.42, .7, .3, 0, 0, 0, 1, .5, 1);
+  for (const s of [-1, 1]) A(g, cyl(.03, .04, .9, 5), wd2, s * .95 * 1.0 - .0, .45, -.75, 0, 0, 0); A(g, cyl(.02, .02, 2.0, 5), ir, 0, .86, -.75, 0, 0, UP); for (let i = 0; i < 3; i++) (S.dress === 'sea' ? fish(g, -.4 + i * .4, .8, -.75, .8, 0, -UP, '#b8a890') : A(g, sph(.11), mat('#8a4a2a'), -.4 + i * .4, .86, -.75, 0, 0, 0, 1, 1.3, 1));
+  A(g, cyl(.09, .09, .5, 6), mat(S.wood), -1.2, .09, .5, 0, .4, UP); A(g, cyl(.09, .09, .5, 6), mat(S.wood), -1.25, .09, .7, 0, .6, UP); A(g, cyl(.09, .09, .5, 6), wd2, -1.22, .25, .6, 0, .5, UP); dress(g, S, [[1.2, .46, .1, .5], [-.7, .26, .5, .6]]); return g; }
+function enchant(S) { const g = Gp(), st = mat(S.stone), st2 = mat(S.stone2), gl = mat(S.glow, 1);
+  A(g, cyl(1.45, 1.55, .14, 16), st2, 0, .07, 0); A(g, cyl(1.2, 1.25, .1, 16), st, 0, .17, 0); A(g, tor(1.02, .035), gl, 0, .23, 0, UP); A(g, tor(.55, .025), gl, 0, .23, 0, UP);
+  ring(5, (a, i) => { const x = Math.sin(a) * 1.05, z = Math.cos(a) * 1.05; A(g, cyl(.09, .13, .5, 5), st2, x, .46, z); A(g, cone(.1, .08, 5), mat(S.metal), x, .75, z, PI); tag(7, A(g, octa(.13), gl, x, 1.06, z, 0, a, 0, .7, 1.5, .7)); A(g, box(.03, .02, .5), gl, Math.sin(a) * .78, .225, Math.cos(a) * .78, 0, a, 0); A(g, box(.16, .02, .03), gl, Math.sin(a + .63) * .8, .225, Math.cos(a + .63) * .8, 0, a + .63, 0); });
+  A(g, cyl(.2, .3, .9, 6), st, 0, .66, 0); A(g, cyl(.34, .22, .12, 6), st2, 0, 1.16, 0); openBook(g, 0, 1.25, .04, .8, S.cloth, -.25); const G0 = tag(7, J(g, 0, 1.85, 0)); A(G0, octa(.2), mat('#8affff', 1), 0, 0, 0, 0, 0, 0, .8, 1.5, .8); A(G0, tor(.3, .015), gl, 0, 0, 0, UP); A(G0, tor(.3, .015), gl, 0, 0, 0, .5, 0, .5);
+  motif(g, S, 0, .7, .27, 1.3); dress(g, S, [[1.3, .16, .5, .7], [-1.2, .16, -.7, .7]]); return g; }
+function scribe(S) { const g = Gp(), wd = mat(S.wood), wd2 = mat(S.wood2);
+  A(g, box(.6, .1, .5), wd2, 0, .05, 0); A(g, cyl(.08, .13, 1.15, 6), wd2, 0, .65, 0); A(g, sph(.11), wd, 0, .5, 0, 0, 0, 0, 1, .6, 1); const top = J(g, 0, 1.26, .02, -.42, 0, 0); A(top, box(1.0, .07, .72), wd); A(top, box(1.0, .08, .05), wd2, 0, .06, .36); A(top, box(.04, .09, .72), mat(S.accent), 0, .03, 0); openBook(top, 0, .08, 0, 1.3, S.cloth, 0);
+  A(g, cyl(.02, .02, .5, 5), mat(S.metal), .52, 1.3, -.2, 0, 0, -.5); A(g, cyl(.07, .05, .03, 6), mat(S.metal), .64, 1.5, -.2); candle(g, .64, 1.5, -.2, .18, 1, '#f4ecd8', S.glow);
+  A(g, cyl(.06, .07, .1, 6), mat(DARK), -.56, 1.36, -.24); A(g, cone(.03, .34, 4), mat('#f4f0e8'), -.5, 1.56, -.24, 0, 0, -.4, 1, 1, .2); A(g, box(.2, .03, .16), wd2, -.56, 1.3, -.24);
+  A(g, cyl(.2, .17, .44, 7), mat('#b89a62'), .78, .22, .3); for (let i = 0; i < 4; i++) { A(g, cyl(.04, .04, .6, 6), mat(PAPER), .78 + Math.sin(i * 1.6) * .08, .46, .3 + Math.cos(i * 1.6) * .08, Math.cos(i) * .16, 0, Math.sin(i) * .16); A(g, tor(.042, .012), mat(S.accent), .78 + Math.sin(i * 1.6) * .08, .56, .3 + Math.cos(i * 1.6) * .08, UP); }
+  A(g, cyl(.24, .24, .08, 8), wd, 0, .5, .8); for (let i = 0; i < 3; i++) A(g, cyl(.03, .04, .5, 5), wd2, Math.sin(i * 2.1) * .17, .24, .8 + Math.cos(i * 2.1) * .17, Math.cos(i * 2.1) * .18, 0, -Math.sin(i * 2.1) * .18);
+  motif(g, S, 0, .86, .13, .9); dress(g, S, [[-.4, .12, .3, .5]]); return g; }
+function salvage(S) { const g = Gp(), wd = mat(S.wood), wd2 = mat(S.wood2), mt = mat(S.metal), ir = mat(shade(S.metal, .6));
+  A(g, box(2.4, .16, 1.1), wd, 0, .95, 0); for (const [x, z] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) A(g, box(.13, .9, .13), wd2, x * 1.05, .45, z * .44); A(g, box(2.1, .06, .08), wd2, 0, .3, .44); A(g, box(2.2, .06, .8), wd2, 0, .32, 0);
+  const vz = J(g, .8, 1.03, .3); A(vz, box(.3, .18, .2), ir, 0, .09, 0); A(vz, box(.08, .26, .24), ir, -.13, .2, 0); A(vz, box(.08, .26, .24), ir, .1, .2, 0); A(vz, cyl(.02, .02, .4, 5), mt, .2, .12, 0, 0, 0, UP); A(vz, box(.16, .05, .1), mat(GOLD), 0, .3, 0);
+  crate(g, S, -.6, 1.03, -.1, .46, .2); A(g, tor(.14, .04), mt, -.6, 1.56, -.1, UP, 0, 0); A(g, box(.3, .08, .12), mat(GOLD), -.5, 1.53, .05, 0, .5, .2); A(g, box(.5, .03, .14), mt, .1, 1.05, .32, 0, .3, 0); for (let i = 0; i < 5; i++) A(g, cone(.02, .05, 3), mt, -.1 + i * .08 * .95, 1.03, .26 + i * .03);
+  const hm = J(g, .2, 1.1, -.25, 0, .8, 0); A(hm, box(.24, .12, .12), ir); A(hm, cyl(.025, .025, .5, 5), wd2, 0, 0, .28, UP);
+  for (let i = 0; i < 7; i++) A(g, i % 3 ? box(.3, .05, .2) : tor(.13, .035), i % 2 ? mt : ir, 1.5 + Math.sin(i * 2) * .25, .06 + i * .06, .5 + Math.cos(i * 2) * .2, i * .4, i, i * .3); A(g, cyl(.03, .03, .9, 5), mt, 1.5, .4, .5, .4, 0, .3);
+  wheel(g, S, -1.5, .5, .3, .5, .2, 0); barrel(g, S, 0, .66, 0, .2, .5); motif(g, S, 0, .7, .5, 1.1); dress(g, S, [[-1.1, 1.04, -.4, .5], [1.5, .46, .5, .5]]); return g; }
+
+// ================= world objects
+// the Waystone: three looks, with the same blue-green stone in each so it is always known at a glance
+function waystone(S, v) { const g = Gp(), st = mat(S.stone), st2 = mat(S.stone2), gm = mat('#8dffef', 1), k = v % 3, r = rnd(v + 2), pts = [];
+  ring(6, (a, i) => A(g, dod(.11), i % 2 ? st : st2, Math.sin(a) * .5, .06, Math.cos(a) * .5, i, i, 0, 1, .7, 1));
+  if (k === 0) { for (let i = 0; i < 5; i++) A(g, dod(.3 - i * .035), i % 2 ? st : st2, Math.cos(i * 2.3) * .06, .2 + i * .25, Math.sin(i * 2.3) * .06, i, i * 2, 0, 1, .78, 1); tag(7, A(g, octa(.13), gm, 0, 1.52, 0, 0, 0, 0, .8, 1.4, .8)); A(g, tor(.2, .02), gm, 0, .82, 0, UP); pts.push([.1, 1.26, .1, .6]); }
+  else if (k === 1) { A(g, cyl(.2, .3, 1.3, 5), st, 0, .65, 0, 0, .3, .04); A(g, tor(.24, .09), st2, 0, 1.4, 0); tag(7, A(g, octa(.11), gm, 0, 1.4, 0, 0, 0, 0, .8, 1.3, .8)); for (let i = 0; i < 3; i++) A(g, box(.05, .03, .02), gm, 0, .5 + i * .2, .27 - i * .025); pts.push([0, 1.7, 0, .6]); }
+  else { for (const s of [-1, 1]) A(g, cyl(.13, .2, 1.3 + s * .15, 5), s > 0 ? st : st2, s * .28, .65 + s * .07, 0, 0, s, s * .12); A(g, box(.8, .12, .22), st2, 0, 1.2, 0, 0, 0, .06); tag(7, A(g, octa(.12), gm, 0, .86, 0, 0, 0, 0, .8, 1.5, .8)); A(g, tor(.17, .015), gm, 0, .86, 0); pts.push([-.3, 1.28, 0, .6], [.3, 1.5, 0, .5]); }
+  A(g, cyl(.03, .035, 1.5, 4), mat(S.wood2), .5, .75, .1, 0, 0, -.08); A(g, box(.36, .2, .04), mat(S.wood), .58, 1.3, .12); motif(g, S, .58, 1.3, .15, .7); A(g, box(.05, .3, .012), mat(S.cloth), .44, 1.02, .12, 0, 0, .1); dress(g, S, pts, r); return g; }
+// where you fell: a cairn over your pack, your sword stood in it, and a little light keeping watch
+function fallen(S) { const g = Gp(); for (let i = 0; i < 7; i++) rock(g, S, Math.sin(i * 1.3) * (i > 3 ? .12 : .32), i > 3 ? .34 : .14, Math.cos(i * 1.3) * (i > 3 ? .1 : .28), .2 - (i > 3 ? .05 : 0), i);
+  A(g, box(.07, .9, .02), mat(SILV), .1, .85, 0, 0, .3, .08); A(g, box(.3, .05, .05), mat(GOLD), .13, .5, 0, 0, .3, .08); A(g, cyl(.025, .025, .2, 5), mat(S.wood2), .14, .38, 0, 0, 0, .08); A(g, sph(.2), mat(S.cloth), -.3, .16, .3, 0, 0, 0, 1.2, .7, 1); A(g, cyl(.08, .08, .4, 6), mat('#8a6a48'), -.3, .32, .3, 0, 0, UP);
+  tag(7, A(g, octa(.12), mat('#8dffef', 1), .12, 1.5, 0)); tag(7, A(g, tor(.2, .015), mat('#8dffef', 1), .12, 1.5, 0, UP)); return g; }
+export const corpse = (S, v, o = {}) => o.sub === 'body' ? fallen(S) : waystone(S, v);
+
+function wreckbits(S, v) { const g = Gp(), r = rnd(v + 9), wd = mat(S.wood), wd2 = mat(S.wood2), pts = [];
+  const H = J(g, 0, .3, 0, 0, .3 + (v % 4) * .3, .25); A(H, box(3.0, .14, 1.3), wd2, 0, 0, 0); for (let i = 0; i < 6; i++) A(H, box(.46, .1, 1.34 - r() * .5), i % 2 ? wd : wd2, -1.25 + i * .5, .08, (r() - .5) * .2); for (let i = 0; i < 3 + (v % 2); i++) { A(H, tor(.6, .06, PI * .55), wd2, -1 + i * .8, .06, -.6, 0, -UP, 0); if (i % 2) A(H, box(.05, .5, .05), mat(BONE), -1 + i * .8, .3, .6); }
+  if (v > 3) { for (let i = 0; i < 4; i++) for (const q of [-1, 1]) A(g, tor(.8, .07, PI * .5), wd2, -1.0 + i * .6, .1, q * .1, 0, q > 0 ? -UP : UP, 0, 1, 1.5, 1); A(g, cone(.34, 1.5, 4), wd, 1.5, .7, 0, 0, .4, -.5, 1, 1, .5); A(g, cyl(.05, .07, 1.8, 5), wd2, -1.4, .9, .5, 0, 0, .14); tag(15, A(g, box(.5, .34, .012), mat(S.accent), -1.24, 1.6, .5)); }
+  else A(g, cyl(.1, .13, 3.0, 6), wd2, 1.2, .5, -.6, .1, .3, 1.2); if (v & 1) { for (let i = 0; i < 3; i++) tag(7, A(g, box(.9 - i * .2, .7, .015), mat(i % 2 ? '#c8c0a8' : '#b0a890'), .8 - i * .3, .95 - i * .1, -.5 + i * .1, .2, .3, .3 + i * .2)); } else { A(g, tor(.3, .05), mat('#a89a78'), 1.6, .12, .4, UP); A(g, tor(.2, .05), mat('#a89a78'), 1.6, .2, .4, UP); }
+  const k = v % 4; if (k === 0) { crate(g, S, -1.1, .16, -.6, .6, .5, .15); pts.push([-1.1, .8, -.6]); } else if (k === 1) { const an = J(g, -1.2, .5, -.5, 0, .4, .5); A(an, box(.08, 1.0, .08), mat(S.metal)); A(an, tor(.3, .05, PI), mat(S.metal), 0, -.45, 0, 0, 0, PI); A(an, tor(.1, .03), mat(S.metal), 0, .56, 0); A(an, box(.4, .06, .06), mat(S.metal), 0, .36, 0); }
+  else if (k === 2) { barrel(g, S, -1.1, .3, -.6, .3, .7, UP, 0, .5); barrel(g, S, -.5, .26, -1.0, .24, .56, 0, .2); } else { const c = J(g, -1.1, .3, -.6, 0, .5, .12); A(c, box(.7, .4, .46), wd); A(c, box(.72, .08, .48), mat(S.metal), 0, .14, 0); A(c, box(.7, .1, .46), wd2, 0, .32, -.2, -.8, 0, 0); for (let i = 0; i < 5; i++) A(c, sph(.06), mat(GOLD, 1), -.2 + i * .1, .24, (i % 2) * .1); tag(7, A(g, octa(.05), mat(GOLD, 1), -1.1, .9, -.6)); }
+  A(g, cyl(.25, .25, .06, 8), mat(GOLD), .4 + (v % 3) * .2, .72, .2, .3, 0, .4); tag(7, A(g, octa(.04), mat(S.glow, 1), .4, 1.1, .2)); pts.push([.6, .5, .5], [-.3, .46, .4], [1.4, .9, -.6]); dress(g, { ...S, dress: 'sea' }, pts, r); return g; }
+function wreckbig(S, v) { const g = Gp(), r = rnd(v + 13), wd = mat(S.wood), wd2 = mat(S.wood2), dk = mat(shade(S.wood2, .7)), pts = [];
+  const H = J(g, 0, .7, 0, 0, .2 + (v % 4) * .2, .3 + (v % 3) * .08); A(H, box(5, .3, .5), dk, 0, -.5, 0); for (const s of [-1, 1]) for (let i = 0; i < 3; i++) A(H, box(4.8 - i * .5, .42, .1), i % 2 ? wd : wd2, i * .2, -.3 + i * .42, s * (.6 + i * .24), s * -.5, 0, 0);
+  for (let i = 0; i < 7; i++) if ((i + v) % 5) for (const s of [-1, 1]) A(H, tor(1.0, .07, PI * .42), wd2, -2 + i * .68, .5, 0, 0, s > 0 ? -UP : UP, 0); A(H, box(4.4, .12, 2.0), wd, .2, .86, 0); for (let i = 0; i < 4; i++) A(H, box(.9, .13, 2.02), wd2, -1.6 + i * 1.2, .87, 0); A(H, box(.9, .1, .8), mat(DARK), .4, .9, 0);
+  A(H, cone(.5, 1.4, 4), dk, 2.9, .2, 0, 0, 0, -UP, 1, 1, .6); if (v % 2) { A(H, sph(.3), mat(S.accent), 3.5, .5, 0, 0, 0, 0, 1.3, 1, .8); A(H, cone(.14, .5, 5), mat(GOLD), 3.8, .7, 0, 0, 0, -1); } else A(H, cyl(.07, .1, 1.6, 5), wd2, 3.5, .7, 0, 0, 0, -1.1);
+  const M = J(H, .6, .9, 0, 0, 0, (v % 3 - 1) * .3 - .15); A(M, cyl(.16, .22, 4.4 - (v % 2) * 1.6, 7), wd2, 0, (4.4 - (v % 2) * 1.6) / 2, 0); A(M, cyl(.06, .08, 2.6, 5), wd2, 0, 2.2, 0, UP, 0, 0); if (v % 3) for (let i = 0; i < 4; i++) tag(7, A(M, box(.016, 1.3 - (i % 2) * .5, .6), mat(i % 2 ? '#c8c0a8' : '#a8a088'), 0, 1.5 - (i % 2) * .2, -1.1 + i * .7, 0, 0, .1)); A(M, cyl(.3, .26, .3, 8), wd, 0, 2.9 - (v % 2) * 1.2, 0);
+  A(H, box(1.6, .9, 1.9), wd, -1.7, 1.4, 0); A(H, box(1.7, .1, 2.0), wd2, -1.7, 1.9, 0); for (let i = 0; i < 3; i++) A(H, box(.04, .3, .3), mat(S.glow, v % 4 === 3 ? 1 : 0), -.88, 1.45, -.6 + i * .6);
+  crate(g, S, -2.4, .0, 1.6, .7, .4, .1); barrel(g, S, 2.2, .3, 1.5, .3, .7, UP, 0, .7); if (v % 4 === 1) { const c = J(g, 1.2, .2, 1.8, 0, .4, 0); A(c, box(.8, .44, .5), wd); A(c, box(.82, .08, .52), mat(S.metal), 0, .16, 0); for (let i = 0; i < 6; i++) A(c, sph(.07), mat(GOLD, 1), -.25 + i * .1, .28, (i % 2) * .1); }
+  tag(7, A(g, sph(.2), mat(GOLD, 1), 1.6, 1.9, -.4)); for (let i = 0; i < 3; i++) tag(7, A(g, octa(.05), mat(S.glow, 1), -1 + i, 2.6 + i * .3, .3)); pts.push([-2.4, .74, 1.6], [2.2, .66, 1.5], [0, 1.9, .6], [-1.7, 2.7, .3]); dress(g, { ...S, dress: 'sea' }, pts, r); return g; }
+
+// a grave marker: eight of them, cut the way this land cuts stone
 export function headstone(S, v) {
-  const g = new THREE.Group(), r = rnd(v + 11), st = mat(S.stone), st2 = mat(S.stone2), wd = mat(S.wood), ac = mat(S.accent, S.motif === 'rune' ? 1 : 0), lean = (r() - .5) * .3, pts = [];
+  const g = Gp(), r = rnd(v + 11), st = mat(S.stone), st2 = mat(S.stone2), wd = mat(S.wood), lean = (r() - .5) * .3, pts = [];
   A(g, sph(.6), mat(shade(S.stone2, .8)), 0, .02, .3, 0, 0, 0, 1, .16, 1.5);
   const B = J(g, 0, 0, 0, (r() - .5) * .16, (r() - .5) * .3, lean), k = v % 8;
   if (k === 0) { A(B, box(.7, 1.0, .18), st, 0, .5, 0); A(B, cyl(.35, .35, .18, 10), st, 0, 1.0, 0, UP); pts.push([0, 1.34, 0]); }
@@ -53,53 +178,82 @@ export function headstone(S, v) {
   else if (k === 5) { for (const s of [-1, 1]) { A(B, box(.44, .8 + s * .1, .16), s > 0 ? st : st2, s * .3, .4 + s * .05, 0, 0, 0, s * .06); A(B, cyl(.22, .22, .16, 8), s > 0 ? st : st2, s * .3, .8 + s * .1, 0, UP); pts.push([s * .3, 1.04 + s * .1, 0]); } }
   else if (k === 6) { A(B, box(.12, 1.3, .1), wd, 0, .65, 0); A(B, box(.7, .12, .1), wd, 0, .95, 0, 0, 0, .06); A(B, box(.5, .3, .06), mat(S.wood2), 0, .6, .06); pts.push([0, 1.3, 0]); }
   else { for (let i = 0; i < 7; i++) A(B, dod(.24 - (i > 3 ? .06 : 0)), i % 2 ? st : st2, Math.sin(i * 1.3) * (i > 3 ? .12 : .3), i > 3 ? .5 + (i - 4) * .22 : .16, Math.cos(i * 1.3) * (i > 3 ? .1 : .26), i, i, 0, 1, .8, 1); pts.push([0, 1.04, 0]); }
-  // the land's own cut
-  const y = k === 3 || k === 7 ? .34 : .62;
-  if (S.motif === 'rune') for (let i = 0; i < 3; i++) A(B, box(.04, .14, .02), ac, (i - 1) * .12, y + (i % 2) * .05, .1, 0, 0, i % 2 ? .4 : -.4);
-  else if (S.motif === 'rope') { A(B, tor(.2, .03), mat('#a89a78'), 0, y, .08, 0, 0, 0, 1, 1, .5); A(B, box(.03, .2, .02), mat(S.metal), 0, y - .26, .1); A(B, tor(.07, .02, PI), mat(S.metal), 0, y - .34, .1, 0, 0, PI); }
-  else if (S.motif === 'iron') { A(B, box(.5, .06, .22), mat(S.metal), 0, y - .2, 0); for (let i = 0; i < 3; i++) A(B, cone(.03, .2, 4), mat(S.metal), (i - 1) * .2, k === 3 ? .7 : 1.2 + (i === 1 ? .2 : 0), 0); }
-  else if (S.motif === 'bone') { A(B, sph(.09), mat('#e6dcc2'), 0, y + .05, .11, 0, 0, 0, 1, 1.1, .5); for (const s of [-1, 1]) { A(B, sph(.02), mat(S.glow, 1), s * .035, y + .07, .16); A(B, cyl(.015, .015, .26, 4), mat('#e6dcc2'), 0, y - .12, .11, 0, 0, s * .8); } }
-  else { A(B, box(.3, .03, .02), st2, 0, y + .06, .1); A(B, box(.22, .03, .02), st2, 0, y - .04, .1); if (v % 2) { A(g, cyl(.03, .035, .12, 6), mat('#f4e8c8'), .34, .06, .34); tag(7, A(g, cone(.02, .06, 4), mat(S.glow, 1), .34, .16, .34)); } else for (let i = 0; i < 3; i++) A(g, sph(.04), mat(i ? '#ffd0e0' : '#fff3c4'), -.3 + i * .06, .08, .36); }
+  const y = k === 3 || k === 7 ? .34 : .62; motif(B, S, k === 5 ? .3 : 0, y, k === 7 ? .3 : .11, k === 2 || k === 6 ? .8 : 1.2);
+  if (k !== 7) { A(B, box(.3, .03, .02), st2, k === 5 ? -.3 : 0, y - .2, .1); A(B, box(.22, .03, .02), st2, k === 5 ? -.3 : 0, y - .28, .1); }
+  if (v % 2) candle(g, .34, .04, .34, .12, 1, '#f4e8c8', S.glow); else for (let i = 0; i < 3; i++) A(g, sph(.04), mat(i ? '#ffd0e0' : '#fff3c4'), -.3 + i * .06, .08, .36);
   dress(g, S, pts, r); return g;
 }
 
-// ---- a bed. Shape by people, plain or rich, wood and cloth by the area the house stands in
-export const PEOPLES = ['human', 'varr', 'grael', 'sallow'];
-export function bed(S, v, o = {}) {
-  const g = new THREE.Group(), P = o.people || 'human', rich = o.rich, gold = mat('#e8bd4c'), W = 1.4, L = 2.3;
-  const cloth = mat(rich ? shade(S.cloth, 1.1) : shade(S.cloth, .85)), sheet = mat(rich ? '#f4f0e8' : '#d8cfc0'), pil = mat(rich ? '#ffffff' : '#e4dcc8');
-  if (P === 'human') { const wd = mat(S.wood), wd2 = mat(S.wood2);
-    for (const [x, z] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) { A(g, box(.16, rich ? 1.5 : (z < 0 ? 1.1 : .7), .16), wd2, x * W / 2, (rich ? 1.5 : (z < 0 ? 1.1 : .7)) / 2, z * L / 2); if (rich) A(g, sph(.11), gold, x * W / 2, 1.56, z * L / 2); }
-    A(g, box(W, .2, L), wd, 0, .4, 0); A(g, box(W, .7, .1), wd, 0, .8, -L / 2); A(g, box(W, .36, .1), wd, 0, .56, L / 2); A(g, box(W - .16, .16, L - .2), sheet, 0, .58, 0); A(g, box(W - .1, .14, L * .62), cloth, 0, .62, L * .16);
-    A(g, box(.5, .14, .34), pil, -.3, .7, -L * .36); A(g, box(.5, .14, .34), pil, .3, .7, -L * .36);
-    if (rich) { A(g, box(W + .2, .06, L + .2), mat(S.cloth), 0, 1.5, 0); for (const x of [-1, 1]) A(g, box(.04, .9, L), mat(shade(S.cloth, .8)), x * (W / 2 + .06), 1.02, 0); A(g, box(W - .1, .03, .1), gold, 0, .7, L * .46); A(g, octa(.08), mat(S.accent), 0, 1.2, -L / 2 + .06, 0, 0, 0, 1, 1, .4); }
-    else { A(g, box(W - .1, .03, .12), mat(S.accent), 0, .7, L * .2); for (let i = 0; i < 3; i++) A(g, box(.3, .02, .3), mat(i % 2 ? S.accent : shade(S.cloth, 1.3)), -.4 + i * .4, .7, L * .34); } }
-  else if (P === 'varr') { const wd = mat(shade(S.wood, .8)), hide = mat('#8a6a48'), fur = mat(rich ? '#e4dcc8' : '#6a5a48'), horn = mat('#e6dcc2');
-    for (const [x, z] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) A(g, cyl(.13, .16, .5, 6), wd, x * W / 2, .25, z * L / 2 * .9);
-    A(g, box(W + .1, .22, L), wd, 0, .5, 0); A(g, box(W - .1, .12, L - .2), hide, 0, .66, 0); for (let i = 0; i < 6; i++) A(g, sph(.3), fur, (i % 2 ? .28 : -.28), .74, -.2 + Math.floor(i / 2) * .5, 0, 0, 0, 1.2, .3, 1);
-    A(g, box(W + .1, .9, .14), wd, 0, .95, -L / 2); for (const s of [-1, 1]) { A(g, tor(.34, .07, PI * .7), horn, s * .5, 1.42, -L / 2, 0, 0, s > 0 ? -.3 : PI * .4); if (rich) A(g, tor(.07, .02), gold, s * .5, 1.2, -L / 2 + .08); }
-    A(g, sph(.22), fur, 0, .76, -L * .36, 0, 0, 0, 1.6, .5, 1); if (rich) { A(g, sph(.5), mat('#c8a060'), 0, .78, L * .3, 0, 0, 0, 1.3, .2, 1); for (let i = 0; i < 5; i++) A(g, cone(.035, .12, 4), horn, -W / 2 + .1 + i * .3, 1.46, -L / 2); } else A(g, box(W, .04, .1), mat(S.accent), 0, .64, L * .3); }
-  else if (P === 'grael') { const st = mat(S.stone), st2 = mat(S.stone2), em = mat('#ff8a3a', 1), ir = mat('#3a3a3a');
-    A(g, box(W + .2, .5, L + .1), st2, 0, .25, 0); A(g, box(W, .14, L - .1), st, 0, .57, 0); A(g, box(W + .2, 1.0, .24), st, 0, .9, -L / 2); A(g, box(W - .2, .1, L * .6), cloth, 0, .66, L * .14); A(g, box(.8, .12, .3), st, 0, .7, -L * .36);
-    for (let i = 0; i < (rich ? 5 : 2); i++) A(g, box(.05, .5, .02), em, -.4 + i * (rich ? .2 : .8), 1.0, -L / 2 + .13, 0, 0, i % 2 ? .3 : -.3); for (const s of [-1, 1]) A(g, box(.04, .04, L * .8), em, s * (W / 2 + .11), .3, 0);
-    if (rich) { for (const s of [-1, 1]) { A(g, cyl(.14, .18, 1.5, 6), st2, s * (W / 2 + .2), .75, -L / 2); A(g, cyl(.16, .1, .12, 6), ir, s * (W / 2 + .2), 1.56, -L / 2); tag(7, A(g, cone(.08, .2, 5), em, s * (W / 2 + .2), 1.72, -L / 2)); } A(g, box(W, .04, .12), gold, 0, .72, L * .4); } else A(g, box(.5, .04, .5), ir, 0, .6, L * .45); }
-  else { const wd = mat('#d8d4cc'), wd2 = mat('#a8a49c'), gl = mat('#e8ffb0', 1), sil = mat('#c9d2e0');
-    for (const [x, z] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) A(g, cyl(.04, .06, rich ? 1.9 : .6, 6), wd2, x * W / 2, (rich ? 1.9 : .6) / 2, z * L / 2);
-    A(g, box(W, .1, L), wd, 0, .5, 0); A(g, box(W - .1, .12, L - .14), sheet, 0, .6, 0); A(g, box(W - .06, .1, L * .6), mat(shade(S.cloth, 1.2)), 0, .64, L * .16); A(g, sph(.2), pil, 0, .72, -L * .36, 0, 0, 0, 1.8, .4, 1);
-    A(g, tor(W / 2, .04, PI), wd2, 0, .6, -L / 2, 0, 0, 0, 1, 1.5, 1); const Lm = tag(7, J(g, W / 2 + .2, 0, -L / 2 + .2)); A(Lm, cyl(.02, .04, 1.2, 5), sil, 0, .6, 0); A(Lm, sph(.1), gl, 0, 1.26, 0);
-    if (rich) { for (const x of [-1, 1]) for (let i = 0; i < 4; i++) A(g, box(.012, 1.3, .3), mat('#e4f0ee'), x * W / 2, 1.2, -L / 2 + .3 + i * .56); A(g, tor(W / 2, .03), sil, 0, 1.9, 0, UP, 0, 0, 1, L / W, 1); for (let i = 0; i < 4; i++) tag(7, A(g, octa(.04), gl, (i % 2 ? .5 : -.5), 1.7, -.8 + i * .5)); } else A(g, box(W, .03, .1), sil, 0, .66, L * .4); }
-  return g;
-}
+// a dungeon door, by the name over it
+function door(S, v, o = {}) { const g = Gp(), n = o.name || '', st = mat(S.stone), st2 = mat(S.stone2), wd = mat(S.wood), wd2 = mat(S.wood2), r = rnd(7), pts = [];
+  const arch = (lean = 0, broken = 0) => { const B = J(g, 0, 0, 0, 0, 0, lean); for (const s of [-1, 1]) { const h = broken && s > 0 ? 2.4 : 4; for (let i = 0; i < h / .8; i++) A(B, box(.95 - (i % 2) * .08, .8, .95 - (i % 2) * .08), i % 2 ? st : st2, s * 1.9, .4 + i * .8, 0, 0, (i % 2) * .1, 0); A(B, box(1.2, .3, 1.2), st2, s * 1.9, .15, 0); }
+    if (!broken) { A(B, tor(1.9, .45, PI), st, 0, 4, 0, 0, 0, 0, 1, .55, 1.1); A(B, box(.7, .9, 1.1), st2, 0, 5.0, 0); motif(B, S, 0, 5.0, .58, 2.6); pts.push([0, 5.5, 0], [-1.9, 4.3, .2], [1.9, 4.3, .2]); } else { A(B, box(2.4, .8, 1), st, -1.0, 4.4, 0, 0, 0, -.2); pts.push([-1.9, 4.9, 0], [1.9, 2.5, 0]); for (let i = 0; i < 5; i++) rock(g, S, 1.6 + r() * 1.4, .25, .8 + r() * .8, .34, i); }
+    A(B, box(2.9, 3.9, .2), mat('#0d0b0a'), 0, 1.95, -.2); return B; };
+  if (/Cellar/.test(n)) { const B = arch(); for (const s of [-1, 1]) { const d = J(B, s * 1.4, 1.7, .1, 0, s * -.5, 0); A(d, box(1.3, 3.3, .12), wd, s * -.6, 0, 0); for (let i = 0; i < 3; i++) A(d, box(1.34, .12, .14), mat(S.metal), s * -.6, -1.2 + i * 1.2, 0); A(d, tor(.1, .025), mat(S.metal), s * -1.0, 0, .08); } barrel(g, S, 3.0, .5, .8, .42, 1.0); barrel(g, S, 3.5, .36, 1.5, .32, .72, UP, 0, .4); crate(g, S, -3.1, 0, .9, .8, .3); crate(g, S, -3.0, .8, .9, .5, .7); lantern(B, S, -1.9, 3.3, .7, 1.4); A(B, box(.05, .05, .5), mat(S.metal), -1.9, 3.75, .5); }
+  else if (/Folly/.test(n)) { arch(.03, 1); for (let i = 0; i < 8; i++) A(g, sph(.2), mat(i % 2 ? '#3a6a3a' : '#4a7a3a'), -1.9 + Math.sin(i) * .5, .8 + i * .5, .5, 0, 0, i, 1, .7, .5); A(g, box(.8, .5, .08), wd, 2.6, 1.3, .9, 0, -.3, .1); A(g, cyl(.05, .06, 1.5, 5), wd2, 2.6, .7, .86); lantern(g, S, -1.9, 3.2, .7, 1.3); }
+  else if (/Undercroft|Brine/.test(n)) { const B = arch(); A(B, cone(1.0, 1.2, 4), st2, 0, 6.0, 0, 0, PI / 4, 0, 1, 1, .5); A(B, tor(.5, .06), mat('#a89a78'), 0, 3.6, .3); A(B, box(.3, .5, .3), st2, 1.9, 2.4, .6); candle(B, 1.9, 2.66, .6, .3, 1, '#f4ecd8', S.glow, .05); for (const s of [-1, 1]) A(B, cyl(.04, .04, 3.2, 5), mat('#a89a78'), s * 1.3, 2.4, .5, 0, 0, s * .08); const d = J(B, 0, 1.9, 0); A(d, box(2.7, 3.7, .12), wd2); for (let i = 0; i < 5; i++) A(d, box(.05, 3.7, .14), mat(S.metal), -1.1 + i * .55, 0, 0); pts.push([0, 6.5, 0]); }
+  else if (/Oak/.test(n)) { A(g, cyl(2.0, 2.8, 5.2, 9), wd, 0, 2.6, -.6); for (let i = 0; i < 7; i++) { const a = -1.3 + i * .43; A(g, cyl(.3, .5, 2.6, 5), wd2, Math.sin(a) * 2.7, .7, Math.cos(a) * 2.2 - .6, Math.cos(a) * .9, 0, -Math.sin(a) * .9); } A(g, sph(1.2), mat('#0d0b0a'), 0, 1.5, 1.6, 0, 0, 0, 1, 1.5, .5); A(g, tor(1.25, .22, PI), wd2, 0, 1.7, 1.75, 0, 0, 0, 1, 1.4, 1);
+    for (let i = 0; i < 6; i++) A(g, sph(1.3), mat(i % 2 ? S.leaf : shade(S.leaf, 1.2)), Math.sin(i * 1.05) * 1.8, 5.2 + (i % 2) * .5, Math.cos(i * 1.05) * 1.4 - .6, 0, 0, 0, 1, .7, 1); for (let i = 0; i < 4; i++) { const x = -1.7 + i * 1.1; A(g, cyl(.06, .08, .3, 5), mat('#e8e0cc'), x, 2.6 + (i % 2) * .5, 1.5 + (i % 2 ? .1 : .3)); A(g, dome(.24), mat(i % 2 ? '#c0392b' : S.accent), x, 2.75 + (i % 2) * .5, 1.5 + (i % 2 ? .1 : .3)); } lantern(g, S, 1.5, 2.2, 2.0, 1.2); A(g, cyl(.03, .03, .6, 4), wd2, 1.5, 2.7, 1.9, .5, 0, 0); pts.push([-2.2, .9, 1.2], [2.3, .8, 1.3]); }
+  else if (/Slag/.test(n)) { const B = arch(); for (let i = 0; i < 6; i++) A(B, cyl(.06, .06, 3.8, 5), mat(shade(S.metal, .6)), -1.25 + i * .5, 1.9, 0); for (let i = 0; i < 3; i++) A(B, box(2.8, .1, .1), mat(shade(S.metal, .6)), 0, .8 + i * 1.3, .02); for (const s of [-1, 1]) { A(g, sph(1.0), mat('#2a2422'), s * 3.3, 0, .8, 0, 0, 0, 1, .7, 1); for (let i = 0; i < 4; i++) A(g, dod(.2), mat('#ff5a1a', 1), s * 3.3 + Math.sin(i * 1.6) * .6, .45, .8 + Math.cos(i * 1.6) * .5); A(B, cyl(.2, .2, 1.6, 6), mat(S.metal), s * 1.9, 5.0, 0); flame(B, s * 1.9, 5.8, 0, 2.2); } A(B, box(.012, 1.4, .04), mat(S.metal), .8, 3.6, .4); }
+  else if (/Belfry/.test(n)) { const B = arch(-.12); const bl = J(B, 0, 3.7, .2); A(bl, lathe([[.75, -.6], [.62, -.4], [.42, .1], [.3, .4], [.12, .5]], 10), mat('#b8902a')); A(bl, sph(.16), mat('#8a6a1a'), 0, -.6, 0); A(bl, cyl(.04, .04, .7, 4), mat(S.metal), 0, .8, 0); A(g, tor(2.6, .08), mat('#7fd0e0'), .3, .04, .8, UP); A(g, tor(1.6, .06), mat('#cff4ff'), .3, .04, .8, UP); for (let i = 0; i < 6; i++) { const x = -3 + i * 1.2; A(g, cyl(.03, .04, 1.6, 4), mat('#6a7a4a'), x, .8, 1.2 + (i % 2) * .4); A(g, cyl(.07, .07, .3, 5), mat('#4a3a2a'), x, 1.6, 1.2 + (i % 2) * .4); } }
+  else { const B = arch(); const d = J(B, 0, 1.9, 0); A(d, box(2.7, 3.7, .12), wd2); for (let i = 0; i < 3; i++) A(d, box(2.74, .14, .14), mat(S.metal), 0, -1.2 + i * 1.2, 0); lantern(B, S, -1.9, 3.3, .7, 1.4); }
+  dress(g, S, pts, r); return g; }
 
+function bell(S, v) { const g = Gp(), wd = mat(S.wood), wd2 = mat(S.wood2), bz = mat('#b8902a');
+  for (const s of [-1, 1]) { A(g, cyl(.07, .1, 2.3, 6), wd2, s * .62, 1.15, 0); A(g, box(.1, .7, .08), wd, s * .4, 1.95, 0, 0, 0, s * .7); A(g, dod(.16), mat(S.stone), s * .62, .1, 0, s, 0, 0, 1.2, .7, 1.2); } A(g, box(1.7, .16, .2), wd, 0, 2.3, 0); A(g, cone(.6, .3, 4), wd2, 0, 2.52, 0, 0, PI / 4, 0, 1.6, 1, .5);
+  const b = tag(7, J(g, 0, 1.75, 0)); A(b, lathe([[.36, -.3], [.3, -.2], [.2, .06], [.15, .22], [.06, .28]], 10), bz); A(b, tor(.33, .025), mat(S.glow, 1), 0, -.24, 0, UP); A(b, sph(.07), mat('#8a6a1a'), 0, -.32, 0); A(b, tor(.06, .02), mat(S.metal), 0, .32, 0); for (let i = 0; i < 4; i++) A(b, box(.03, .1, .02), mat(S.glow, 1), Math.sin(i * UP) * .27, -.08, Math.cos(i * UP) * .27, 0, i * UP, 0);
+  A(g, cyl(.015, .015, 1.0, 4), mat('#a89a78'), .1, 1.0, .05, 0, 0, .05); A(g, sph(.04), mat('#a89a78'), .12, .5, .05); motif(g, S, 0, 2.3, .11, .8); dress(g, S, [[-.5, 2.62, 0, .6], [.5, 2.62, 0, .6]]); return g; }
+function wardstone(S, v) { const g = Gp(), st = mat(S.stone), st2 = mat(S.stone2), gl = mat('#8dc8ff', 1), k = v % 3, pts = [];
+  ring(7, (a, i) => A(g, dod(.1), i % 2 ? st : st2, Math.sin(a) * .6, .05, Math.cos(a) * .6, i, i, 0, 1, .7, 1));
+  if (k === 0) { A(g, cyl(.24, .36, 2.0, 5), st, 0, 1.0, 0, 0, .3, .03); A(g, cone(.26, .3, 5), st2, 0, 2.12, 0, 0, .3, 0); for (let i = 0; i < 3; i++) A(g, box(.36 - i * .05, .07, .03), gl, 0, 1.5 - i * .32, .3 - i * .01 + .02); pts.push([0, 2.26, 0, .7]); }
+  else if (k === 1) { for (const s of [-1, 1]) { A(g, cyl(.14, .22, 1.9 + s * .15, 5), s > 0 ? st : st2, s * .22, .95, 0, 0, s, s * .1); for (let i = 0; i < 2; i++) A(g, box(.2, .06, .03), gl, s * (.22 + (1.3 - i * .4) * .01), 1.3 - i * .4, .2); } tag(7, A(g, octa(.1), gl, 0, 1.5, 0, 0, 0, 0, .6, 2, .6)); pts.push([-.3, 1.86, 0, .6], [.3, 2.1, 0, .6]); }
+  else { A(g, box(.62, 2.0, .46), st, 0, 1.0, 0, 0, .1, -.12); for (let i = 0; i < 3; i++) A(g, box(.4, .07, .03), gl, .04 * i - .1, 1.5 - i * .3, .25); for (const s of [-1, 1]) { A(g, cyl(.016, .016, 1.2, 4), mat(S.metal), s * .5, .8, .1, 0, 0, s * .5); A(g, cyl(.04, .05, .2, 5), mat(S.metal), s * .78, .1, .1); } pts.push([-.2, 2.04, 0, .7]); }
+  const m = motif(g, S, 0, .6, k === 2 ? .27 : .36, 1.2); tag(7, A(g, octa(.05), gl, .1, 2.6, 0)); dress(g, S, pts); return g; }
+// the Old Altar: the four lights of the Fourfold Law over a stone table
+function shrine(S, v) { const g = Gp(), st = mat(S.stone), st2 = mat(S.stone2);
+  A(g, box(1.8, .16, 1.7), st2, 0, .08, 0); A(g, box(1.5, .14, 1.4), st, 0, .22, 0); for (const s of [-1, 1]) A(g, box(.26, .6, .7), st2, s * .5, .58, .1); A(g, box(1.4, .14, .86), st, 0, .94, .1); A(g, box(1.1, 1.5, .3), st, 0, 1.05, -.5); A(g, tor(.55, .15, PI), st2, 0, 1.8, -.5, 0, 0, 0, 1, .7, 1); motif(g, S, 0, 1.4, -.33, 1.7);
+  [['#ff7a2a', -.48], ['#4fb0e8', -.16], ['#a8834a', .16], ['#e0d0ff', .48]].forEach(([c, x], i) => { A(g, cyl(.09, .06, .07, 7), mat(S.metal), x, 1.05, .1); tag(7, A(g, sph(.075), mat(c, 1), x, 1.16, .1)); A(g, box(.05, .05, .02), mat(c, 1), x, 2.02 + (i % 3 ? .1 : 0), -.34); });
+  for (let i = 0; i < 3; i++) A(g, sph(.05), mat(i ? '#ffd0e0' : '#fff3c4'), -.5 + i * .08, .34, .6); candle(g, .55, .29, .58, .16, 1, '#f4ecd8', S.glow); dress(g, S, [[-.4, 1.86, -.5, .7], [.6, .3, -.5, .6]]); return g; }
+// a wagon: eight of them. Cover, load and state all vary
+function wagon(S, v) { const g = Gp(), r = rnd(v + 4), wd = mat(S.wood), wd2 = mat(S.wood2), cv = mat('#c8b890'), brk = v % 4 === 3, B = J(g, 0, 0, 0, 0, 0, brk ? .1 : 0), pts = [];
+  A(B, box(2.2, .14, 4.0), wd2, 0, .86, 0); for (const s of [-1, 1]) { A(B, box(.1, .5, 4.0), wd, s * 1.08, 1.16, 0); for (let i = 0; i < 4; i++) A(B, box(.12, .56, .1), wd2, s * 1.1, 1.16, -1.6 + i * 1.07); } A(B, box(2.2, .5, .1), wd, 0, 1.16, -1.98); A(B, box(2.2, .34, .1), wd, 0, 1.08, 1.98);
+  for (const s of [-1, 1]) for (const z of [-1.3, 1.3]) { if (brk && s > 0 && z > 0) wheel(g, S, 1.9, .12, 2.3, .58, 0, UP * .92); else wheel(B, S, s * 1.2, .58, z, .58); } A(B, cyl(.05, .05, 2.5, 5), mat(S.metal), 0, .58, -1.3, 0, 0, UP); A(B, cyl(.05, .05, 2.5, 5), mat(S.metal), 0, .58, 1.3, 0, 0, UP);
+  A(B, box(.1, .1, 2.4), wd2, 0, .7, 3.1, .14, 0, 0); A(B, box(1.4, .08, .08), wd2, 0, .55, 4.2); A(B, box(1.8, .1, .5), wd, 0, 1.5, 1.6); A(B, box(1.8, .5, .08), wd, 0, 1.75, 1.38, -.15, 0, 0);
+  const cover = v % 3; if (cover === 0) { for (let i = 0; i < 4; i++) A(B, tor(1.08, .04, PI), wd2, 0, 1.4, -1.8 + i * .95); A(B, arc(1.1, 2.9, 10, PI / 2, PI), cv, 0, 1.4, -.4, UP); A(B, box(2.3, .5, 3.0), wd, 0, 1.15, -.4); motif(B, S, 0, 1.9, 1.08, 2); pts.push([0, 2.52, -.4], [0, 2.52, -1.4]); }
+  else if (cover === 1) { for (let i = 0; i < 4; i++) A(B, tor(1.08, .04, PI), wd2, 0, 1.4, -1.8 + i * .95); for (let i = 0; i < 3; i++) tag(7, A(B, box(1.2, .9, .02), cv, (i - 1) * .5, 2.0 - Math.abs(i - 1) * .3, -1.6 + i * .8, .2, 0, (i - 1) * -.7)); }
+  const load = (v >> 1) % 4; if (cover) { if (load === 0) { crate(B, S, -.5, .93, -1.2, .8, .2); crate(B, S, .45, .93, -.3, .7, -.3); crate(B, S, -.3, 1.72, -1.1, .5, .5); pts.push([-.3, 2.24, -1.1]); } else if (load === 1) { for (let i = 0; i < 4; i++) barrel(B, S, i % 2 ? .5 : -.5, 1.34, -1.4 + Math.floor(i / 2) * .9, .38, .82); pts.push([.5, 1.78, -1.4]); }
+    else if (load === 2) { A(B, sph(1.0), mat('#d8b86a'), 0, 1.3, -.5, 0, 0, 0, 1, .7, 1.6); A(B, box(.04, 1.4, .04), wd2, .5, 1.9, -.2, .2, 0, .2); for (let i = 0; i < 3; i++) A(B, cone(.03, .3, 4), mat(S.metal), .56 + (i - 1) * .08, 2.66, -.34, .2, 0, .2); pts.push([0, 2.0, -.5]); } else { for (let i = 0; i < 5; i++) sack(B, (i % 2 ? .4 : -.4), .93 + (i > 3 ? .4 : 0), -1.4 + (i % 3) * .7, .36, i % 2 ? '#b8a070' : '#a89060'); pts.push([0, 1.7, -.7]); } }
+  if (brk) { crate(g, S, 2.2, 0, 1.0, .6, .5, .2); sack(g, 2.6, 0, .2, .3); A(g, box(.4, .28, .34), mat('#8a6a3a'), 1.9, .14, -.6, 0, .9, 0); } lantern(B, S, .98, 1.9, 1.5, .9, v % 2); A(B, cyl(.02, .02, .6, 4), mat(S.metal), .98, 1.75, 1.5);
+  if (v % 2) motif(B, S, 1.14, 1.2, 0, 1.6).rotation.y = UP; pts.push([-1.08, 1.44, .6, .7], [1.08, 1.44, -1, .7]); dress(g, S, pts, r); return g; }
+
+// ================= the register of every prop kind
+const slug = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const byName = e => slug(e.name || (e.prop && e.prop.name));
+const node = of => e => (e.prop && e.prop.node && e.prop.node.mat) || of;
+const one = f => [f, 1];
 export const PROPS = {
-  orecopper: [(S, v) => vein(S, v, { ore: 'orecopper' }), 3], oreiron: [(S, v) => vein(S, v, { ore: 'oreiron' }), 3], oresilver: [(S, v) => vein(S, v, { ore: 'oresilver' }), 3],
-  headstone: [headstone, 8], furn_bed: [bed, 1],
+  orecopper: [vein, 3, 'h', node('copper')], oreiron: [vein, 3, 'h', node('iron')], oresilver: [vein, 3, 'h', node('silver')],
+  herbmeadow: [herb, 3, 'h', node('meadowsweet')], herbgrave: [herb, 3, 'h', node('graveroot')], herbkelp: [herb, 3, 'h', node('kelpbloom')],
+  fishpool: [fishpool, 3, 'w'], fishrough: [(S, v) => fishpool(S, v, { rough: 1 }), 3, 'w'],
+  forge: one(forge), tanrack: one(tanrack), loom: one(loom), alchemy: one(alchemy), cookfire: one(cookfire), enchant: one(enchant), scribe: one(scribe), salvage: one(salvage),
+  corpse: [corpse, { way: 3 }, 'h', e => e.corpse ? 'body' : 'way'], wreckbits: [wreckbits, 8, 'w'], wreckbig: [wreckbig, 8, 'w'], door12: [door, 1, 'h', byName], headstone: [headstone, 8], bell: one(bell), wardstone: [wardstone, 3], shrine: one(shrine), wagon: [wagon, 8],
+  ...FURNITURE, ...FAR, ...THINGS,
 };
-// for the sample page: name -> model
+export { vein as oreVein, herb as herbPlant, ORE_OF, HERB_OF, HERB };
+
+// ================= for the sample page: name -> model
 export const PROP_SAMPLES = {};
-for (const s of ['vale', 'north', 'coast', 'ash', 'grave']) PROP_SAMPLES['Copper vein (' + s + ')'] = () => vein(STYLES[s], 1, { ore: 'orecopper' });
-PROP_SAMPLES['Silver vein (north)'] = () => vein(STYLES.north, 2, { ore: 'oresilver' });
-for (let v = 0; v < 8; v++) PROP_SAMPLES['Headstone ' + (v + 1) + ' (vale)'] = () => headstone(STYLES.vale, v);
-for (const s of ['north', 'coast', 'ash', 'grave']) for (const v of [0, 1]) PROP_SAMPLES['Headstone ' + (v + 1) + ' (' + s + ')'] = () => headstone(STYLES[s], v);
-for (const p of PEOPLES) for (const rich of [0, 1]) PROP_SAMPLES['Bed, ' + p + (rich ? ' rich' : ' plain')] = () => bed(STYLES.vale, 0, { people: p, rich });
-PROP_SAMPLES['Bed, human rich (north)'] = () => bed(STYLES.north, 0, { people: 'human', rich: 1 }); PROP_SAMPLES['Bed, human plain (coast)'] = () => bed(STYLES.coast, 0, { people: 'human', rich: 0 });
+{ const P = PROP_SAMPLES, ST = Object.keys(STYLES), add = (n, f) => { P[n] = f; };
+  Object.keys(ORE).forEach((o, i) => { add('Ore: ' + o, () => vein(STYLES[['vale', 'vale', 'north', 'coast', 'crown', 'deep', 'sky', 'void', 'north', 'lamp', 'ember', 'moon', 'vale', 'vale', 'vale'][i]], i, { sub: o })); });
+  for (const s of ST) add('Copper vein (' + s + ')', () => vein(STYLES[s], ST.indexOf(s), { sub: 'copper' }));
+  Object.keys(HERB).forEach((h, i) => { for (const v of [0, 2]) add('Herb: ' + h + ' ' + (v ? 3 : 1), () => herb(STYLES[['vale', 'grave', 'coast', 'sky', 'north', 'crown', 'void', 'deep', 'ember', 'lamp', 'moon'][i]], v, { sub: h })); });
+  add('Fish: school', () => fishpool(STYLES.coast, 1)); add('Fish: churning water', () => fishpool(STYLES.coast, 1, { rough: 1 }));
+  const each = (label, kind, styles, o, vs = [0]) => { const E = PROPS[kind]; for (const s of styles) for (const v of vs) add(label + (vs.length > 1 ? ' ' + (v + 1) : '') + ' (' + s + ')', () => E[0](STYLES[s], v, o || {})); };
+  for (const k of ['forge', 'tanrack', 'loom', 'alchemy', 'cookfire', 'enchant', 'scribe', 'salvage']) each('Station: ' + k, k, ['vale', 'north', 'coast', 'crown', 'deep']);
+  each('Waystone', 'corpse', ['vale', 'north', 'coast', 'ash', 'grave', 'crown'], { sub: 'way' }, [0, 1, 2]); each('Where you fell', 'corpse', ['vale'], { sub: 'body' });
+  each('Wreckage', 'wreckbits', ['coast'], null, [0, 1, 2, 3, 4, 5, 6, 7]); each('Broken hull', 'wreckbig', ['coast'], null, [0, 1, 2, 3, 4, 5, 6, 7]); each('Wagon', 'wagon', ['vale'], null, [0, 1, 2, 3, 4, 5, 6, 7]); each('Wagon', 'wagon', ['north', 'crown'], null, [0, 3]);
+  [["The Smugglers' Cellars", 'vale'], ["Thorne's Folly", 'vale'], ["Saint Brine's Undercroft", 'coast'], ['The Hollow Oak', 'weald'], ['The Slag Pits', 'ash'], ['The Sunken Belfry', 'marsh']].forEach(([n, s]) => add('Door: ' + n, () => door(STYLES[s], 0, { name: n })));
+  each('Warding bell', 'bell', ['vale', 'north', 'grave']); each('Ward stone', 'wardstone', ['vale', 'grave'], null, [0, 1, 2]); each('Old altar', 'shrine', ['vale', 'coast', 'grave']);
+  for (let v = 0; v < 8; v++) add('Headstone ' + (v + 1) + ' (vale)', () => headstone(STYLES.vale, v)); for (const s of ST) add('Headstone (' + s + ')', () => headstone(STYLES[s], ST.indexOf(s)));
+  Object.assign(P, FURN_SAMPLES, FAR_SAMPLES, THING_SAMPLES);
+}

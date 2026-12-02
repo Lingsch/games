@@ -2,7 +2,7 @@
 // (a mastiff and a stag were both "wolf"), so this registers a kind per creature in artkit/models/beasts.js and
 // points each matching creature at it, by its name. Nothing else in the game reads a creature's kind.
 // Switching the art off, or Graphics: Low, puts every creature back on its original kind.
-import { BEASTS, beastFor } from './models/beasts.js';
+import { BEASTS, beastFor, FALLBACK } from './models/beasts.js';
 import './models/far.js';                 // adds the level 36 to 50 creatures to BEASTS
 import './models/elements.js';            // adds the elementals to BEASTS
 import './models/foes.js';                // adds the human-shaped enemies to BEASTS
@@ -33,25 +33,31 @@ export function initBeasts(G) {
     setStyle({ hue: 0, pal: null, ghost: 0, ink: false, det: b[1] === 'person' ? .34 : .4 });
     const a = AMP[b[1]] || AMP.wolf; R.addKinds({ [k]: [bake(b[0](v), 1), a[0], a[1], a[2]] }); G.rigAdopt(R.kinds[k]); return k;
   }
-  const back = e => { e.kind = e.artK0; e.artK = undefined; };
+  const back = e => { if (String(e.kind).slice(0, 4) === 'art:') e.kind = e.artK0; e.artK = undefined; };
   // props. A prop takes the style of the area it stands in and one of its variants; furniture also takes the hero's people,
   // and comes rich in a guild hall or on a private plot and plain in a town house. Each is fitted to the game model's height.
-  const bb = new THREE.Box3();
+  const bb = new THREE.Box3(), b0 = new THREE.Box3(), sz = new THREE.Vector3();
   function prop(e) {
-    const P = PROPS[e.kind], zone = S.zone === 'house' ? (S.ext.home && S.ext.home.at) || 'vale' : S.zone, st = styleOf(zone), furn = e.kind.startsWith('furn_');
-    const o = furn ? { people: (S.hero && S.hero.race) || 'human', rich: S.zone === 'ghall' || S.zone === 'plot' ? 1 : 0 } : {}, v = P[1] > 1 ? (e.id >>> 0) % P[1] : 0;
-    const k = 'art:' + e.kind + '@' + st + (furn ? ':' + o.people + (o.rich ? 'R' : 'P') : '') + '#' + v; if (R.kinds[k]) return k;
-    const K0 = R.kinds[e.kind], g0 = K0 && (K0.artRig ? K0.artRig.old : K0.mesh.geometry); let h = 1; if (g0) { g0.computeBoundingBox(); h = g0.boundingBox.max.y || 1; }
+    const P = PROPS[e.kind], zone = S.zone === 'house' ? (S.ext.home && S.ext.home.at) || 'vale' : S.zone, st = styleOf(zone), furn = e.kind.startsWith('furn_'), sub = P[3] ? P[3](e) : '';
+    const o = { sub, name: e.name }; if (furn) { o.people = (S.hero && S.hero.race) || 'human'; o.rich = S.zone === 'ghall' || S.zone === 'plot' ? 1 : 0; }
+    const n = typeof P[1] === 'object' ? P[1][sub] || 1 : P[1], v = n > 1 ? (e.id >>> 0) % n : 0;
+    const k = 'art:' + e.kind + '@' + st + (furn ? ':' + o.people + (o.rich ? 'R' : 'P') : '') + (sub ? '~' + sub : '') + '#' + v; if (R.kinds[k]) return k;
     setStyle({ hue: 0, pal: null, ghost: 0, ink: false, det: .4 });
-    const fig = P[0](STYLES[st], v, o); fig.updateMatrixWorld(true); bb.setFromObject(fig); const sc = h / (bb.max.y || 1), w = new THREE.Group(); fig.scale.setScalar(sc); w.add(fig);
-    R.addKinds({ [k]: [bake(w, 1), [0, 0, 0, 0], 0, .03] }); G.rigAdopt(R.kinds[k]); return k;
+    const fig = P[0](STYLES[st], v, o), fit = P[2] === undefined ? 'h' : P[2], w = new THREE.Group(); let sc = 1; fig.updateMatrixWorld(true); bb.setFromObject(fig);
+    const K0 = R.kinds[e.kind], g0 = K0 && (K0.artRig ? K0.artRig.old : K0.mesh.geometry);
+    if (fit && g0) { g0.computeBoundingBox(); b0.copy(g0.boundingBox); if (fit === 'w') { b0.getSize(sz); const w0 = Math.max(sz.x, sz.z); bb.getSize(sz); sc = w0 / (Math.max(sz.x, sz.z) || 1); } else sc = (b0.max.y || 1) / (bb.max.y || 1); }
+    fig.scale.multiplyScalar(sc); w.add(fig); const a = P[4] || [[0, 0, 0, 0], 0, .03];
+    R.addKinds({ [k]: [bake(w, 1), a[0], a[1], a[2]] }); G.rigAdopt(R.kinds[k]); return k;
   }
   let on = false, raf = 0;
   function tick() {
     raf = requestAnimationFrame(tick); const live = G.quality() !== 'low'; let budget = 2;
     for (const e of S.ents) {
-      if (!e.mob) { if (!PROPS[e.kind] && !e.artK) continue; if (!live) { if (e.artK) back(e); continue; } if (e.artK !== undefined) continue;
-        if (budget-- <= 0) continue; try { const k0 = e.kind; e.kind = prop(e); e.artK0 = k0; e.artK = 1; } catch (err) { console.warn('art: prop', e.kind, err); e.artK = 0; } continue; }
+      if (!e.mob) {
+        if (e.artK === 1 && e.kind.slice(0, 4) !== 'art:') e.artK = undefined;          // the game changed what this thing is (a shrine was lit, an egg broken)
+        const thing = !PROPS[e.kind] && e.q17 && FALLBACK[e.kind];                        // a quest thing drawn with a creature's kind
+        if (!PROPS[e.kind] && !thing && !e.artK) continue; if (!live) { if (e.artK) back(e); continue; } if (e.artK !== undefined) continue;
+        if (budget-- <= 0) continue; try { const k0 = e.kind; e.kind = thing ? make(beastFor(null, k0), vOf(beastFor(null, k0), e)) : prop(e); e.artK0 = k0; e.artK = 1; } catch (err) { console.warn('art: prop', e.kind, err); e.artK = 0; } continue; }
       if (!live) { if (e.artK) back(e); continue; }
       if (e.artK !== undefined) continue;
       const m = MOBS[e.mob], name = BEASTS[e.name] ? e.name : (m ? beastFor(m.name, m.kind) : null);

@@ -370,7 +370,7 @@ const EYELESS = { ...HOUND, blind: 1, fur: '#2a2630', fur2: '#1a181e', dark: '#0
 const HILL = { ...BEAR, hh: .98, fur: '#7a6a4a', fur2: '#5a4a32', dark: '#3a2e1e', bulk: 1.9, len: 1.3, ears: 'side', earK: .8, noFang: 1, muzzle: [.8, 1.4] };
 const HB = o => sized(Q(HILL, o), 7.4);
 const GIANT = { c1: '#3a3a44', skin: '#8a8a8a', hair: '#e8e8e8', beard: 1, hairStyle: 'long', right: 'staff', wide: 1.2, thin: 1.3, belly: 1.1, glowEyes: EMB, brow: -.3, jaw: 1.2, legs: '#2a2a32', boots: '#3a2e20' };
-const GI = (o, fire) => sized(giantFx(fire)(() => folk({ ...GIANT, ...o })), 9.8);
+export const GI = (o, fire) => sized(giantFx(fire)(() => folk({ ...GIANT, ...o })), 9.8);
 
 Object.assign(BEASTS, {
   // ---- Choirs: many singers grown into one
