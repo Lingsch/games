@@ -115,8 +115,10 @@ stations, furniture, festival pieces, quest objects, graves, wagons, waystones, 
 The game asks `window.__G.SCENERY[name](zone, ...args)` for a geometry before it builds its own house, wall, tower, tree or rock (Build 18j).
 - `scenekit.js` puts the art layer's builders there while the art is on (and Graphics is not Low), and calls `__G.rebuildScenery()` when
   that changes. Geometry comes from `bake()` with every point set to part 0, because scenery does not move.
-- `models/scenery.js`: `house(style, n, o)` (eight shapes; `o` is what the game asked for: footprint `w` and `d`, `h`, `floors`, `stone`,
-  `sign`), `wall`, `tower`, and `treeOf(style, which)` for the game's three tree lists (needle, broad-leaved, bare). `HM` is how each area
+- `models/scenery.js`: `house(style, n, o)` (eight shapes that must not look alike: cottage, jettied gable-front, round tower house, L
+  with a cross wing, catslide, great roof on knee walls, shop with a bay, twin gables; built from `body` (leaning walls), `roofAt`
+  (sagging, flared, prowed or hull-shaped roofs from `roofGeo`), `turret`, `win`, `door`, `chimney`; `o` is what the game asked for:
+  footprint `w` and `d`, `h`, `floors`, `stone`, `sign`), `wall`, `tower`, and `treeOf(style, which)` for the game's three tree lists (needle, broad-leaved, bare). `HM` is how each area
   builds its houses, `MIX` its three trees. Trees are drawn in their thousands: keep each under about 500 points.
 - Hooked so far: `townhouse`, `wall` and `tower` (human towns), `pine`, `oak`, `dead`. Still the game's own: keeps, gates, citadels, the
   class buildings, rocks, palms, huts, docks, chapel, mill, and everything in kit9's `GEO` table (`geo:<key>`).

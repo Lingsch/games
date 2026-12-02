@@ -8,7 +8,7 @@ import { initScenery } from './scenekit.js';
 import { initLight } from './light.js';
 import { initFx } from './fx.js';
 import { initUi } from './ui.js';
-export const ART_VERSION = '18';
+export const ART_VERSION = '19';
 export function initArt(G) {
   const { SET } = G;
   if (SET.art === undefined) SET.art = 1;
