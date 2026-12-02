@@ -151,7 +151,7 @@ const candleTip = (Bm, x, y, z, i, s) => { if (i % 2) return; tag(7, A(Bm, cone(
 
 // ---- a wading bird as tall as a horse, with a body like a cloud
 export function wader(o = {}) {
-  const g = new THREE.Group(), wh = mat(o.c || '#f4f8fc'), wh2 = mat(o.c2 || '#d8e4f0'), bl = mat(o.accent || '#a8c8e8'), lgm = mat(o.leg || '#5a6a8a'), beak = mat(o.beak || '#e8a83c'), tack = mat(o.tack || '#3a6aaa'), dark = mat('#1a1410');
+  const g = new THREE.Group(), wh = mat(o.c || '#e6ecf2'), wh2 = mat(o.c2 || '#c8d6e6'), bl = mat(o.accent || '#a8c8e8'), lgm = mat(o.leg || '#5a6a8a'), beak = mat(o.beak || '#e8a83c'), tack = mat(o.tack || '#3a6aaa'), dark = mat('#1a1410');
   const B = J(g, 0, 1.62, 0);
   for (const [x, y, z, r, m] of [[0, 0, 0, .62, 0], [0, .06, .52, .5, 0], [0, .04, -.56, .52, 1], [.34, .16, .1, .36, 1], [-.34, .14, -.1, .38, 0], [.3, .1, -.5, .32, 0], [-.3, .12, .46, .32, 1], [0, .26, .3, .34, 0], [0, .1, -.96, .36, 0], [0, -.3, 0, .5, 1]]) A(B, sph(r), m ? wh2 : wh, x, y, z, 0, 0, 0, 1, .85, 1);
   for (const s of [-1, 1]) { const W = tag(s < 0 ? 28 : 29, J(B, s * .56, .1, .2, 0, 0, s * .1)); for (let i = 0; i < 5; i++) A(W, box(.05, .34 - i * .02, .6 + i * .07), i % 2 ? bl : wh, s * .02 * i, -.1 - i * .09, -.4 - i * .07, -.2 - i * .04); for (let i = 0; i < 3; i++) A(W, sph(.2 - i * .02), wh, 0, .08, .1 - i * .26, 0, 0, 0, .6, .8, 1); }
@@ -162,7 +162,7 @@ export function wader(o = {}) {
   for (let i = 0; i < 4; i++) tag(7, A(H, cone(R * .16, R * (2.0 - i * .3), 4), i % 2 ? bl : wh, (i - 1.5) * R * .2, -R * .9, -R * (.9 - i * .0), PI - .5 - i * .1, 0, 0));
   const T = tag(25, J(B, 0, .1, -1.1)); for (let i = 0; i < 5; i++) A(T, box(.16, .04, .8), i % 2 ? bl : wh, (i - 2) * .14, -.06, -.34, -.3, (i - 2) * .16, 0);
   // saddle
-  const bk = SEAT - 1.62; A(B, box(.84, .05, .86), tack, 0, bk, -.05); for (const s of [-1, 1]) { A(B, box(.04, .44, .8), tack, s * .46, bk - .2, -.05, 0, 0, s * .3); A(B, box(.045, .06, .82), mat('#f4f8fc'), s * .52, bk - .4, -.05, 0, 0, s * .3); } A(B, sph(.36), mat(LEATHER), 0, bk + .05, -.05, 0, 0, 0, .9, .3, 1.1); A(B, box(.3, .16, .08), mat(LEATHER), 0, bk + .15, .32, -.3); A(B, box(.44, .22, .08), mat(LEATHER), 0, bk + .15, -.44, .3);
+  const bk = SEAT - 1.62; A(B, box(.84, .05, .86), tack, 0, bk, -.05); for (const s of [-1, 1]) { A(B, box(.04, .44, .8), tack, s * .46, bk - .2, -.05, 0, 0, s * .3); A(B, box(.045, .06, .82), mat('#e6ecf2'), s * .52, bk - .4, -.05, 0, 0, s * .3); } A(B, sph(.36), mat(LEATHER), 0, bk + .05, -.05, 0, 0, 0, .9, .3, 1.1); A(B, box(.3, .16, .08), mat(LEATHER), 0, bk + .15, .32, -.3); A(B, box(.44, .22, .08), mat(LEATHER), 0, bk + .15, -.44, .3);
   for (let i = 0; i < 4; i++) tag(7, A(g, sph(.2 - i * .02), wh, Math.sin(i * 1.9) * .5, .12, -.3 - i * .3, 0, 0, 0, 1, .5, 1));
   return g;
 }
@@ -210,7 +210,7 @@ export const MOUNTS = {
   horse_ghost: () => steed({ coat: '#b8e0e8', belly: '#d4f0f4', mane: '#e8ffff', maneGlow: 1, maneStyle: 'flow', tail: 'long', bulk: .94, legW: .86, neckL: 1.1, eyeGlow: '#ffffff', nose: '#8ab8c4', socks: '#e8ffff', sockGlow: 1, hoof: '#e8ffff', hoofGlow: 1, cloth: '#5a8a9a', clothTrim: '#e8bd4c', tackC: '#3a6a7a', legFx: mist(), extra: hymnal }),
   // ---- ten beasts
   horse_royal: () => steed({ coat: '#f4f0e8', belly: '#e4dccc', mane: '#e8c468', maneStyle: 'flow', tail: 'lion', foot: 'cloven', feather: '#e8c468', hoof: '#e8bd4c', bulk: 1.12, neckL: 1.12, neckRx: .46, neckW: 1.1, nose: '#c8b8a8', forelock: 1, cloth: '#7a1f1c', caparison: '#7a1f1c', capTrim: '#f4f0e8', barding: '#e8bd4c', bardTrim: '#7a1f1c', tackC: '#5a1a16', extra: unicorn }),
-  horse_rimewool: () => steed({ body: 'wool', head: 'ram', wool: '#eef2f6', face: '#3a3e4a', legC: '#3a3e4a', hoof: '#1e2028', foot: 'cloven', horn: '#cfd8e0', eyeGlow: '#9fe8ff', bulk: 1.22, back: .78, neckL: .62, neckRx: .8, headRx: 1.0, headK: 1.25, maneStyle: 'shag', mane: '#dfe6ee', tail: 'tuft',
+  horse_rimewool: () => steed({ body: 'wool', head: 'ram', wool: '#e4e9ee', face: '#3a3e4a', legC: '#3a3e4a', hoof: '#1e2028', foot: 'cloven', horn: '#cfd8e0', eyeGlow: '#9fe8ff', bulk: 1.22, back: .78, neckL: .62, neckRx: .8, headRx: 1.0, headK: 1.25, maneStyle: 'shag', mane: '#dfe6ee', tail: 'tuft',
     tackC: '#2e4a7a', cloth: '#2e4a7a', banner: '#2e4a7a', legFx: (Kn, lo, k) => { A(Kn, cyl(.12 * k, .1 * k, .3, 6), mat('#8fb0d0'), 0, -lo * .45, 0); for (let i = 0; i < 4; i++) A(Kn, cone(.03, .14, 4), mat('#bfe8f4', 1), Math.sin(i * 1.57) * .1 * k, -lo + .02, Math.cos(i * 1.57) * .1 * k, PI); }, extra: [frostOn(), e => { A(e.N, tor(.36 * e.k, .06), mat('#8fb0d0'), 0, .12, 0, UP); A(e.N, octa(.1), mat('#9fe8ff', 1), 0, .04, .36 * e.k); }] }),
   horse_summit: () => steed({ body: 'shag', head: 'yak', coat: '#b8904a', belly: '#8a6a34', mane: '#f4ecd8', shag: '#f4ecd8', horn: '#e8dcc0', bulk: 1.3, back: .6, neckL: .5, neckRx: 1.0, neckW: 1.4, headRx: .75, headK: 1.3, legW: 1.3, foot: 'cloven', hoof: '#2a221a', feather: '#f4ecd8', maneStyle: 'shag', tail: 'long', cloth: '#7a2a2a', clothTrim: '#e8bd4c', tackC: '#5a2a22', extra: summit }),
   horse_cloud: () => wader({}),
