@@ -6,6 +6,7 @@ import { BEASTS, beastFor } from './models/beasts.js';
 import './models/far.js';                 // adds the level 36 to 50 creatures to BEASTS
 import './models/elements.js';            // adds the elementals to BEASTS
 import { MOUNTS } from './models/steeds.js';
+import { PETS } from './models/pets.js';
 import { setStyle, bake } from './models/people.js';
 export function initBeasts(G) {
   if (G.game !== 'mmo' || !G.MOBS || !G.rigAdopt) return { setOn() { } };
@@ -17,8 +18,9 @@ export function initBeasts(G) {
     construct14: [[.5, .4, 1.6, .1], .04, .035], automaton14: [[0, .35, 1.4, .05], .03, .03], diver14: [[.6, .4, 1.6, .15], .05, .03], mothfolk16: [[.6, .4, 1.6, .15], .05, .03],
     eel14: [[0, 0, 0, .25], .1, .03], drone14: [[0, .3, 1.2, .1], .12, .03], remnant14: [[0, .3, 1.2, .1], .04, .05], eater14: [[.9, 0, 1, .2], .05, .04], sleeper15: [[0, .3, 1, .08], .05, .05],
     beacon14: [[0, 0, 0, .04], 0, .03], lampwalk: [[.5, 0, 0, .1], .03, .03], antibody15: [[.3, .5, 1.4, .15], .1, .035], hillbeast16: [[.4, 0, 0, .1], .02, .012], giant16: [[.3, .25, 1, .06], .02, .012], salamander16: [[.8, 0, 0, .3], .03, .03] };
-  // mounts are not creatures with names: the game draws a mount as an entity of kind horse_<coat>, so they go in by kind
-  G.rigPlans.unshift((old, name) => { const f = MOUNTS[name]; if (!f) return null; setStyle({ hue: 0, pal: null, ghost: 0, ink: false, det: .4 }); return bake(f(), 1); });
+  // mounts and pets are not creatures with names: the game draws them as an entity of a kind (horse_<coat>, firepet), so they go in by kind.
+  // Every wild creature of a pet's kind has a model of its own by name, so the kind itself is only ever a pet
+  G.rigPlans.unshift((old, name) => { const f = MOUNTS[name] || PETS[name]; if (!f) return null; setStyle({ hue: 0, pal: null, ghost: 0, ink: false, det: .4 }); return bake(f(), 1); });
   const key = n => 'art:' + n;
   function make(name) {
     const b = BEASTS[name], k = key(name); if (R.kinds[k]) return k;

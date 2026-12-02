@@ -1,72 +1,225 @@
-// Mounts. The nine plain horses are horses of different breeds; each named mount is its own beast.
-// One skeleton serves them all: legs 21-24 with 31-34 below, neck and head 5, tail 25. The game lifts the rider by a
-// fixed amount for every horse kind, so every mount keeps its back at the same height (about 2.05) under the saddle.
+// Mounts. The nine plain horses are horses of different breeds, each with its own build, mane and tail, markings and tack.
+// Each named mount is its own beast: a ram, a yak, a wading bird, a walking mushroom, a lantern on legs.
+// One skeleton serves them all: legs 21-24 with 31-34 below, neck and head 5, tail 25. The game lifts the rider by the
+// same amount for every one of these kinds, so every mount carries its saddle at the same height (SEAT) whatever its build:
+// a heavier body gets shorter legs.
 import { THREE, A, J, tag, mat, shade, sph, cyl, cone, box, tor, lathe, dome, ext, fac } from './people.js';
-const octa = r => fac(new THREE.OctahedronGeometry(r));
-const LEATHER = '#6b3a22', STEEL = '#aab4c4';
+const octa = r => fac(new THREE.OctahedronGeometry(r)), PI = Math.PI, UP = PI / 2;
+const LEATHER = '#6b3a22', STEEL = '#aab4c4', SEAT = 2.13;
+const ring = (n, f, a0 = 0) => { for (let i = 0; i < n; i++) f(a0 + i / n * PI * 2, i); };
+
+// ---- heads. In a head +y runs down the muzzle and -z is the top of the skull
+const antler = (H, s, R, m, o = {}) => { const Nn = J(H, s * R * .5, R * .1, -R * .7, -UP - (o.back ?? .5), 0, 0), Bm = J(Nn, 0, 0, 0, 0, 0, -s * (o.spread ?? .6)), L = R * (o.len || 4.2);
+  A(Bm, cyl(R * .15, R * .26, L, 5), m, 0, L / 2, 0); (o.tines || [.25, .5, .75, 1]).forEach((t, i) => { const tl = R * (1.7 - i * .15); A(Bm, cone(R * .15, tl, 4), m, 0, L * t, tl * .4, .9 - i * .1, 0, 0); if (o.tip) o.tip(Bm, 0, L * t + tl * .34, tl * .82, i, s); }); return Bm; };
+const HEADS = {
+  horse(H, R, o, fc, dark, coat) { A(H, sph(R), fc, 0, R * .6, 0, 0, 0, 0, .85, 1.3, 1.0); A(H, cyl(R * .5, R * .8, R * 2.1, 7), fc, 0, R * 2.1, R * .08, 0, 0, 0, .8, 1, .9); A(H, sph(R * .52), mat(o.nose || shade(coat, .55)), 0, R * 3.15, R * .1, 0, 0, 0, .8, .7, .85);
+    for (const s of [-1, 1]) { A(H, sph(R * .15), dark, s * R * .7, R * .95, -R * .12, 0, 0, 0, .6, 1.2, 1); A(H, cone(R * .17, R * .6, 4), fc, s * R * .42, R * .12, -R * .82, -UP - .25, 0, s * .2); A(H, sph(R * .07), dark, s * R * .22, R * 3.3, -R * .1); A(H, sph(R * .5), fc, s * R * .42, R * .9, R * .4, 0, 0, 0, .6, 1, 1); }
+    if (o.eyeGlow) for (const s of [-1, 1]) A(H, sph(R * .14), mat(o.eyeGlow, 1), s * R * .74, R * .95, -R * .12);
+    if (o.blaze === 'star') A(H, octa(R * .24), mat('#f4f0e8'), 0, R * .9, -R * .86, 0, 0, 0, 1, 1.3, .3); else if (o.blaze) A(H, box(R * .34, R * 2.3, R * .06), mat(o.blaze), 0, R * 1.9, -R * .58, .12);
+    if (o.forelock !== 0) A(H, cone(R * .34, R * 1.1, 5), mat(o.mane || '#2a1a12', o.maneGlow), 0, R * .55, -R * .8, -.25, 0, 0, 1, 1, .5); },
+  ram(H, R, o, fc, dark) { A(H, sph(R * 1.15), fc, 0, R * .5, 0, 0, 0, 0, .95, 1.2, 1.05); A(H, cyl(R * .6, R * .95, R * 1.5, 7), fc, 0, R * 1.7, R * .1, 0, 0, 0, .85, 1, .95); A(H, sph(R * .55), dark, 0, R * 2.45, R * .12, 0, 0, 0, .8, .6, .8);
+    for (const s of [-1, 1]) { A(H, sph(R * .16), mat(o.eyeGlow || '#e8c860', o.eyeGlow ? 1 : 0), s * R * .82, R * .9, -R * .15); A(H, sph(R * .07), dark, s * R * .9, R * .9, -R * .15, 0, 0, 0, .5, 1.6, .6, false);
+      const Hn = J(H, s * R * .95, R * .25, -R * .45, .3, 0, s * .25); A(Hn, tor(R * 1.0, R * .3, PI * 1.55), mat(o.horn || '#cfc2a0'), 0, 0, -R * .2, 0, UP, 0); A(Hn, tor(R * .55, R * .2, PI * 1.3), mat(shade(o.horn || '#cfc2a0', .85)), s * R * .3, R * .1, R * .1, 2.4, UP, 0);
+      A(H, cone(R * .16, R * .5, 4), fc, s * R * .9, R * .5, -R * .1, 0, 0, -s * 1.5); } },
+  elk(H, R, o, fc, dark, coat) { A(H, sph(R), fc, 0, R * .6, 0, 0, 0, 0, .9, 1.3, 1.0); A(H, cyl(R * .46, R * .8, R * 2.6, 7), fc, 0, R * 2.3, R * .08, 0, 0, 0, .85, 1, .9); A(H, sph(R * .5), dark, 0, R * 3.6, R * .1, 0, 0, 0, .9, .6, .85); A(H, sph(R * .4), mat('#e8dcc8'), 0, R * 3.3, R * .34, 0, 0, 0, .8, .8, .5);
+    for (const s of [-1, 1]) { A(H, sph(R * .16), dark, s * R * .74, R * 1.0, -R * .12, 0, 0, 0, .6, 1.2, 1); A(H, cone(R * .24, R * .9, 4), fc, s * R * .86, R * .1, -R * .5, 0, 0, -s * 1.3, 1, 1, .5); antler(H, s, R, mat(o.horn || '#d8c8a0'), { tip: o.tip, len: 4.4, spread: .7, back: .45 }); } },
+  yak(H, R, o, fc, dark, coat) { A(H, sph(R * 1.25), fc, 0, R * .6, 0, 0, 0, 0, 1.1, 1.1, 1.0); A(H, cyl(R * .8, R * 1.05, R * 1.5, 7), fc, 0, R * 1.7, R * .1, 0, 0, 0, 1, 1, .85); A(H, sph(R * .7), dark, 0, R * 2.5, R * .12, 0, 0, 0, 1, .5, .8); A(H, tor(R * .22, R * .05), mat('#e8bd4c'), 0, R * 2.7, R * .4, UP);
+    for (let i = 0; i < 6; i++) A(H, sph(R * .42), mat(o.mane), (i % 3 - 1) * R * .5, R * (.1 + (i > 2 ? .5 : 0)), -R * .9, 0, 0, 0, 1, 1.2, .8);
+    for (const s of [-1, 1]) { A(H, sph(R * .15), dark, s * R * 1.0, R * 1.0, -R * .2); A(H, cone(R * .2, R * .7, 4), fc, s * R * 1.3, R * .7, -R * .2, 0, 0, -s * 1.6, 1, 1, .5);
+      const hn = mat(o.horn || '#e8dcc0'); A(H, cyl(R * .2, R * .27, R * 1.3, 6), hn, s * R * 1.6, R * .3, -R * .7, 0, 0, s * 1.35); A(H, cyl(R * .14, R * .2, R * 1.0, 6), hn, s * R * 2.4, R * .2, -R * 1.2, -1.0, 0, s * .5); A(H, cone(R * .14, R * 1.1, 6), mat(shade(o.horn || '#e8dcc0', .5)), s * R * 2.6, R * .1, -R * 2.2, -UP, 0, s * -.1); } },
+  antelope(H, R, o, fc, dark, coat) { A(H, sph(R), fc, 0, R * .6, 0, 0, 0, 0, .8, 1.3, .95); A(H, cyl(R * .36, R * .7, R * 2.3, 7), fc, 0, R * 2.2, R * .08, 0, 0, 0, .8, 1, .85); A(H, sph(R * .36), dark, 0, R * 3.4, R * .1, 0, 0, 0, .8, .6, .8);
+    for (const s of [-1, 1]) { A(H, sph(R * .2), mat(o.eyeGlow || '#1a1410', o.eyeGlow ? 1 : 0), s * R * .62, R * 1.0, -R * .14, 0, 0, 0, .6, 1.3, 1); A(H, cone(R * .22, R * 1.1, 4), fc, s * R * .7, R * .0, -R * .6, 0, 0, -s * 1.0, 1, 1, .5);
+      const hn = mat(o.horn || '#e4e8f0', o.hornGlow), Hn = J(H, s * R * .34, R * .2, -R * .8, -UP - .2, 0, -s * .12); for (let i = 0; i < 7; i++) { const t = i / 6; A(Hn, cyl(R * (.15 - t * .1), R * (.17 - t * .1), R * .9, 5), hn, s * Math.sin(t * 1.2) * R * .9, i * R * .8, -Math.sin(t * 2.6) * R * 1.3, -Math.cos(t * 2.6) * .5, 0, -s * t * .3); } }
+    if (o.brow) A(H, tor(R * .3, R * .07, PI * 1.2), mat(o.brow, 1), 0, R * 1.2, -R * .86, 0, 0, PI * .4); },
+  fox(H, R, o, fc, dark, coat) { A(H, sph(R * 1.1), fc, 0, R * .5, 0, 0, 0, 0, 1.05, 1.1, 1.0); A(H, cone(R * .7, R * 2.3, 7), fc, 0, R * 1.9, R * .16, 0, 0, 0, .9, 1, .75); A(H, cone(R * .5, R * 1.9, 6), mat('#fffaf0'), 0, R * 1.9, R * .34, 0, 0, 0, .8, 1, .5); A(H, sph(R * .2), dark, 0, R * 3.0, R * .1);
+    for (const s of [-1, 1]) { A(H, sph(R * .17), mat(o.eyeGlow || '#3a2008', o.eyeGlow ? 1 : 0), s * R * .56, R * 1.0, -R * .42, 0, 0, s * .5, .7, 1.5, .8); A(H, cone(R * .5, R * 1.0, 4), mat('#fffaf0'), s * R * 1.0, R * .7, R * .3, 0, 0, -s * 1.9, 1, 1, .5);
+      A(H, cone(R * .5, R * 1.6, 4), fc, s * R * .66, R * .0, -R * 1.2, -UP - .1, 0, s * .25, 1, 1, .5); A(H, cone(R * .3, R * 1.0, 4), dark, s * R * .66, R * .06, -R * 1.34, -UP - .1, 0, s * .25, 1, 1, .4); if (o.earTip) tag(7, A(H, cone(R * .2, R * .8, 5), mat(o.earTip, 1), s * R * .78, -R * .1, -R * 2.2, -UP)); } },
+  lizard(H, R, o, fc, dark, coat) { A(H, cyl(R * .7, R * 1.15, R * 3.2, 6), fc, 0, R * 1.5, 0, 0, 0, 0, 1, 1, .6); A(H, sph(R * 1.1), fc, 0, R * .2, 0, 0, 0, 0, 1, 1, .7); A(H, box(R * 1.3, R * 2.6, R * .26), mat(o.belly || shade(coat, 1.3)), 0, R * 1.7, R * .56, -.08);
+    for (let i = 0; i < 5; i++) for (const s of [-1, 1]) A(H, cone(R * .09, R * .3, 4), mat('#f0e8d0'), s * R * (.7 - i * .06), R * (1.0 + i * .46), R * .42, UP);
+    for (const s of [-1, 1]) { A(H, sph(R * .26), mat(o.eyeGlow || '#ffb347', 1), s * R * .8, R * .7, -R * .46, 0, 0, 0, .7, 1.3, .8); A(H, sph(R * .1), dark, s * R * .92, R * .72, -R * .5, 0, 0, 0, .5, 1.8, .6); A(H, box(R * .5, R * .8, R * .14), mat(shade(coat, .7)), s * R * .7, R * .6, -R * .76, 0, 0, s * .2); A(H, sph(R * .1), mat(o.eyeGlow || '#ffb347', 1), s * R * .3, R * 2.9, -R * .34);
+      for (let i = 0; i < 3; i++) A(H, cone(R * .2, R * (1.3 - i * .2), 4), mat(o.horn || shade(coat, .6)), s * R * (.5 + i * .34), -R * .5, -R * (.4 - i * .1), PI + .4, 0, s * (.2 + i * .3)); } },
+};
 
 export function steed(o = {}) {
-  const g = new THREE.Group(), coat = o.coat || '#8a5a3a', c = mat(coat), c2 = mat(o.belly || shade(coat, .84)), mc = o.mane || '#2a1a12', mn = mat(mc), hoofM = mat(o.hoof || '#2a221a'), sock = o.socks ? mat(o.socks) : null,
-    k = o.bulk || 1, lg = o.leg || 1, hip = 1.5 * lg, nl = o.neckL ?? 1, hk = o.headK || 1, w = .86 * k, lea = mat(o.tackC || LEATHER), cl = o.cloth ? mat(o.cloth) : null, tr = mat(o.trim || '#e8bd4c');
-  const B = J(g, 0, hip + .1, 0);
-  if (o.body === 'wool') { const wm = mat(o.wool || '#eef2f6'), wm2 = mat(shade(o.wool || '#eef2f6', .88));
+  const g = new THREE.Group(), coat = o.coat || '#8a5a3a', c = mat(coat, o.coatGlow), c2 = mat(o.belly || shade(coat, .84)), mc = o.mane || '#2a1a12', mn = mat(mc, o.maneGlow), hoofM = mat(o.hoof || '#2a221a', o.hoofGlow), sock = o.socks ? mat(o.socks, o.sockGlow) : null,
+    k = o.bulk || 1, bk = (o.back ?? .53) * k, lg = o.leg ?? (SEAT - .1 - bk) / 1.5, hip = 1.5 * lg, nl = o.neckL ?? 1, hk = o.headK || 1, w = .86 * k, lea = mat(o.tackC || LEATHER), cl = o.cloth ? mat(o.cloth) : null, tr = mat(o.trim || '#e8bd4c'), lw = o.legW || 1, bl = o.long || 1;
+  const B = J(g, 0, hip + .1, 0), body = o.body || 'barrel';
+  if (body === 'wool') { const wm = mat(o.wool || '#eef2f6'), wm2 = mat(shade(o.wool || '#eef2f6', .88));
     for (const [x, y, z, r] of [[0, .05, .6, .62], [0, .1, 0, .68], [0, .05, -.6, .64], [.3, .3, .3, .36], [-.32, .28, -.2, .38], [.28, .32, -.7, .34], [-.26, .34, .7, .32], [0, .5, .2, .34], [.36, -.1, -.1, .34], [-.36, -.12, .4, .34], [0, .46, -.5, .32]]) A(B, sph(r * k), (x + z) > 0 ? wm : wm2, x * k, y * k, z, x, y, z); }
-  else { A(B, lathe([[.01, -1.08], [.4, -.98], [.55, -.62], [.5, -.1], [.53, .42], [.5, .82], [.3, 1.06], [.01, 1.1]], 10), c, 0, -.03, 0, Math.PI / 2, 0, 0, w, 1.06, k * 1.08); A(B, sph(.4 * k), c2, 0, -.22 * k, .05, 0, 0, 0, .8, .6, 2.0); }
-  if (o.dapples) for (let i = 0; i < 9; i++) { const s = i % 2 ? 1 : -1; A(B, sph(.1), mat(o.dapples), s * w * .5, (.15 + (i % 3) * .12) * k, -.85 + i * .19, 0, 0, s * .5, .3, 1, 1); }
+  else { A(B, lathe([[.01, -1.08], [.4, -.98], [.55, -.62], [.5, -.1], [.53, .42], [.5, .82], [.3, 1.06], [.01, 1.1]], 10), c, 0, -.03, 0, UP, 0, 0, w * (o.wide || 1), bl, k * 1.08 * (o.flat || 1)); A(B, sph(.4 * k), c2, 0, -.22 * k, .05, 0, 0, 0, .8 * (o.wide || 1), .6, 2.0 * bl); }
+  if (body === 'shag') { const hm = mat(o.shag || mc), hm2 = mat(shade(o.shag || mc, .82)); for (const s of [-1, 1]) for (let i = 0; i < 9; i++) { const z = -.9 + i * .23; A(B, box(.07, .74 + (i % 3) * .1, .22), i % 2 ? hm : hm2, s * w * .56, -.2, z, 0, 0, s * .16); A(B, cone(.1, .3, 4), i % 2 ? hm : hm2, s * (w * .56 + .06), -.68 - (i % 3) * .05, z, PI, 0, s * .16); }
+    A(B, sph(.46 * k), c, 0, .46 * k, .5, 0, 0, 0, .9, .8, 1.1); for (let i = 0; i < 5; i++) A(B, sph(.2), hm, 0, .62 * k + .14, .2 + i * .16, 0, 0, 0, 1, .7, 1); }
+  if (o.dapples) for (let i = 0; i < 12; i++) { const s = i % 2 ? 1 : -1; A(B, sph(.09), mat(o.dapples), s * w * .5, (.05 + (i % 3) * .13) * k, -.9 + i * .15, 0, 0, s * .5, .3, 1, 1); }
   if (o.patches) for (const [s, y, z, r] of [[1, .2, .5, .34], [-1, .1, -.5, .4], [1, .25, -.7, .3], [-1, .3, .6, .26]]) A(B, sph(r), mat(o.patches), s * w * .36, y * k, z, 0, 0, 0, .55, .9, 1.2);
-  const leg = (s, z, part, hind) => { const L = tag(part, J(B, s * .3 * k, -.1, z, hind ? -.22 : .06, 0, 0)), up = .78 * lg, lo = .62 * lg, Kn = tag(part + 10, J(L, 0, -up, 0, hind ? .5 : -.08, 0, 0)), lm = o.body === 'wool' ? mat(o.legC || '#3a3a44') : c;
-    A(L, cyl(.17 * k, .11 * k, up, 7), lm, 0, -up / 2, 0); if (hind && o.body !== 'wool') A(L, sph(.23 * k), c, 0, -.08, .02, 0, 0, 0, .9, 1.25, 1.15);
-    A(Kn, sph(.105 * k), lm); A(Kn, cyl(.085 * k, .075 * k, lo, 6), sock || lm, 0, -lo / 2, 0); A(Kn, sph(.095 * k), sock || lm, 0, -lo, 0); A(Kn, cyl(.1 * k, .125 * k, .16, 7), hoofM, 0, -lo - .1, .02);
-    if (o.feather) for (let i = 0; i < 6; i++) A(Kn, cone(.05 * k, .26, 4), mat(o.feather), Math.sin(i * 1.05) * .09 * k, -lo + .04, Math.cos(i * 1.05) * .09 * k, Math.PI, 0, 0);
-    if (o.legFx) o.legFx(Kn, lo, k); };
+  if (o.stripe) A(B, box(.1, .04, 2.0), mat(o.stripe), 0, .53 * k, -.05);
+  if (o.rump) A(B, sph(.4 * k), mat(o.rump), 0, .1 * k, -.82, 0, 0, 0, .9, 1, .5);
+  if (o.ribs) for (const s of [-1, 1]) for (let i = 0; i < 5; i++) A(B, box(.03, .5, .03), mat(o.ribs), s * w * .56, -.05, -.4 + i * .2, .15, 0, s * .2);
+  const foot = o.foot || 'hoof', legs = [];
+  const leg = (s, z, part, hind) => { const L = tag(part, J(B, s * .3 * k * (o.stance || 1), -.1, z * bl, hind ? -.22 : .06, 0, s * (o.splay || 0))), up = .78 * lg, lo = .62 * lg, Kn = tag(part + 10, J(L, 0, -up, 0, hind ? .5 : -.08, 0, -s * (o.splay || 0))), lm = body === 'wool' || o.legC ? mat(o.legC || '#3a3a44') : c;
+    A(L, cyl(.17 * k * lw, .11 * k * lw, up, 7), lm, 0, -up / 2, 0); if (hind && body !== 'wool') A(L, sph(.23 * k * lw), c, 0, -.08, .02, 0, 0, 0, .9, 1.25, 1.15);
+    A(Kn, sph(.105 * k * lw), lm); A(Kn, cyl(.085 * k * lw, .075 * k * lw, lo, 6), sock || lm, 0, -lo / 2, 0); A(Kn, sph(.095 * k * lw), sock || lm, 0, -lo, 0);
+    if (foot === 'hoof') A(Kn, cyl(.1 * k, .125 * k, .16, 7), hoofM, 0, -lo - .1, .02);
+    else if (foot === 'cloven') for (const t of [-1, 1]) A(Kn, cyl(.055 * k, .07 * k, .16, 5), hoofM, t * .055 * k, -lo - .1, .03);
+    else if (foot === 'paw') { A(Kn, sph(.14 * k), hoofM, 0, -lo - .08, .06, 0, 0, 0, 1, .6, 1.3); for (let i = 0; i < 3; i++) A(Kn, sph(.05 * k), hoofM, (i - 1) * .08 * k, -lo - .1, .2); }
+    else if (foot === 'claw') { A(Kn, sph(.13 * k), lm, 0, -lo - .06, .04, 0, 0, 0, 1.2, .6, 1.3); for (let i = 0; i < 3; i++) A(Kn, cone(.04 * k, .26, 4), hoofM, (i - 1) * .1 * k, -lo - .12, .22, UP + .3, 0, -(i - 1) * .3); }
+    if (o.feather) for (let i = 0; i < 6; i++) A(Kn, cone(.05 * k, .26, 4), mat(o.feather), Math.sin(i * 1.05) * .09 * k, -lo + .04, Math.cos(i * 1.05) * .09 * k, PI);
+    if (o.legFx) o.legFx(Kn, lo, k, L, up, hind, s); legs.push({ L, Kn, lo, up, hind, s }); };
   leg(-1, .66, 21, 0); leg(1, .66, 22, 0); leg(-1, -.72, 23, 1); leg(1, -.72, 24, 1);
   // neck and head: +y runs along the neck, then along the muzzle; the top of the head is the -z side
-  const nlen = 1.05 * nl, N = tag(5, J(B, 0, .3 * k, .8, o.neckRx ?? .62, 0, 0)); A(N, cyl(.2 * k, .38 * k, nlen, 8), c, 0, nlen / 2, 0, 0, 0, 0, .72, 1, 1.15); A(B, sph(.4 * k), c, 0, .12 * k, .78, 0, 0, 0, .8, 1.05, .8);
-  const R = .23 * hk, H = J(N, 0, nlen, .03, o.headRx ?? 1.3, o.turn ?? 0, 0), hd = o.head || 'horse', fc = mat(o.face || coat), dark = mat('#1a1410');
-  if (hd === 'horse') { A(H, sph(R), fc, 0, R * .6, 0, 0, 0, 0, .85, 1.3, 1.0); A(H, cyl(R * .5, R * .8, R * 2.1, 7), fc, 0, R * 2.1, R * .08, 0, 0, 0, .8, 1, .9); A(H, sph(R * .52), mat(o.nose || shade(coat, .55)), 0, R * 3.15, R * .1, 0, 0, 0, .8, .7, .85);
-    for (const s of [-1, 1]) { A(H, sph(R * .15), dark, s * R * .7, R * .95, -R * .12, 0, 0, 0, .6, 1.2, 1); A(H, cone(R * .17, R * .6, 4), fc, s * R * .42, R * .12, -R * .82, -Math.PI / 2 - .25, 0, s * .2); A(H, sph(R * .07), dark, s * R * .22, R * 3.3, -R * .1); A(H, sph(R * .5), fc, s * R * .42, R * .9, R * .4, 0, 0, 0, .6, 1, 1); }
-    if (o.eyeGlow) for (const s of [-1, 1]) A(H, sph(R * .13), mat(o.eyeGlow, 1), s * R * .74, R * .95, -R * .12);
-    if (o.blaze) A(H, box(R * .34, R * 2.3, R * .06), mat(o.blaze), 0, R * 1.9, -R * .58, .12); }
-  else if (hd === 'ram') { A(H, sph(R * 1.15), fc, 0, R * .5, 0, 0, 0, 0, .95, 1.2, 1.05); A(H, cyl(R * .6, R * .95, R * 1.5, 7), fc, 0, R * 1.7, R * .1, 0, 0, 0, .85, 1, .95); A(H, sph(R * .55), dark, 0, R * 2.45, R * .12, 0, 0, 0, .8, .6, .8);
-    for (const s of [-1, 1]) { A(H, sph(R * .16), mat(o.eyeGlow || '#e8c860', o.eyeGlow ? 1 : 0), s * R * .82, R * .9, -R * .15); A(H, sph(R * .07), dark, s * R * .9, R * .9, -R * .15, 0, 0, 0, .5, 1.6, .6, false);
-      const Hn = J(H, s * R * .95, R * .25, -R * .45, .3, 0, s * .25); A(Hn, tor(R * 1.0, R * .3, Math.PI * 1.55), mat(o.horn || '#cfc2a0'), 0, 0, -R * .2, 0, Math.PI / 2, 0); A(Hn, tor(R * .55, R * .2, Math.PI * 1.3), mat(shade(o.horn || '#cfc2a0', .85)), s * R * .3, R * .1, R * .1, 2.4, Math.PI / 2, 0);
-      A(H, cone(R * .16, R * .5, 4), fc, s * R * .9, R * .5, -R * .1, 0, 0, -s * 1.5); } }
-  if (o.forelock !== 0 && hd === 'horse') A(H, cone(R * .34, R * 1.1, 5), mn, 0, R * .55, -R * .8, -.25, 0, 0, 1, 1, .5);
-  // mane: crest along the back of the neck
+  const nlen = 1.05 * nl, N = tag(5, J(B, 0, .3 * k, .8 * bl, o.neckRx ?? .62, 0, 0)); A(N, cyl(.2 * k, .38 * k, nlen, 8), c, 0, nlen / 2, 0, 0, 0, 0, .72 * (o.neckW || 1), 1, 1.15 * (o.neckW || 1)); if (body !== 'wool') A(B, sph(.4 * k), c, 0, .12 * k, .78 * bl, 0, 0, 0, .8, 1.05, .8);
+  const R = .23 * hk, H = J(N, 0, nlen, .03, o.headRx ?? 1.3, o.turn ?? 0, 0), hd = o.head || 'horse', fc = mat(o.face || coat, o.coatGlow), dark = mat('#1a1410');
+  HEADS[hd](H, R, o, fc, dark, coat);
+  // mane: a crest along the back of the neck
   const ms = o.maneStyle || 'long';
   if (ms === 'long') { A(N, box(.08, nlen * .95, .18), mn, 0, nlen / 2, -.3 * k); for (let i = 0; i < 6; i++) A(N, box(.04, nlen / 5, .42), mn, .13 * k, .12 + i * nlen / 6.4, -.14 * k, 0, .3, .2); }
   else if (ms === 'crop') A(N, box(.07, nlen * .92, .2), mn, 0, nlen / 2, -.33 * k);
   else if (ms === 'braid') for (let i = 0; i < 7; i++) { A(N, sph(.075), mn, 0, .1 + i * nlen / 7.2, -.36 * k); if (o.ribbon) A(N, sph(.035), mat(o.ribbon), 0, .1 + i * nlen / 7.2, -.44 * k); }
-  else if (ms === 'ragged') for (let i = 0; i < 8; i++) A(N, cone(.07, .32 + (i % 3) * .14, 4), mn, (i % 2 ? .08 : -.06) * k, .08 + i * nlen / 8.4, -.3 * k, -1.2 - (i % 2) * .4, 0, (i % 2 ? -.5 : .4));
+  else if (ms === 'ragged') for (let i = 0; i < 8; i++) tag(o.maneGlow ? 7 : 5, A(N, cone(.07, .32 + (i % 3) * .14, 4), mn, (i % 2 ? .08 : -.06) * k, .08 + i * nlen / 8.4, -.3 * k, -1.2 - (i % 2) * .4, 0, (i % 2 ? -.5 : .4)));
   else if (ms === 'shag') for (let i = 0; i < 9; i++) A(N, sph(.14), mn, Math.sin(i * 2.2) * .1 * k, .1 + i * nlen / 9.5, -.22 * k - (i % 2) * .05);
-  const T = tag(25, J(B, 0, .26 * k, -1.02, 0, 0, 0)), ts = o.tail || 'long';
-  if (ts === 'long') { A(T, cyl(.06, .17, 1.3, 6), mn, 0, -.6, -.28, .42); A(T, cone(.17, .4, 6), mn, 0, -1.32, -.6, Math.PI + .42); }
+  else if (ms === 'flow') { for (let i = 0; i < 9; i++) A(N, box(.05, nlen / 4, .5 + (i % 3) * .14), mn, (i % 2 ? .16 : -.14) * k, .1 + i * nlen / 9.6, -.14 * k, .3, (i % 2 ? .3 : -.3), (i % 2 ? .25 : -.25)); A(N, box(.1, nlen * .95, .2), mn, 0, nlen / 2, -.32 * k); }
+  else if (ms === 'ruff') { for (let i = 0; i < 10; i++) A(N, cone(.12, .5, 4), mn, Math.sin(i * .7) * .24 * k, .2 + (i % 3) * .14, Math.cos(i * .7) * .3 * k - .05, PI + Math.cos(i * .7) * .4, 0, -Math.sin(i * .7) * .4); A(N, box(.07, nlen * .8, .16), mn, 0, nlen / 2, -.32 * k); }
+  else if (ms === 'flame') for (let i = 0; i < 8; i++) tag(7, A(N, cone(.09, .4 + (i % 3) * .16, 5), mat(['#ffe9a0', '#ffb347', '#ff7a2a'][i % 3], 1), (i % 2 ? .05 : -.05), .08 + i * nlen / 8.4, -.36 * k, -1.3, 0, (i % 2 ? -.3 : .3)));
+  const T = tag(25, J(B, 0, .26 * k, -1.02 * bl, 0, 0, 0)), ts = o.tail || 'long';
+  if (ts === 'long') { A(T, cyl(.06, .17, 1.3, 6), mn, 0, -.6, -.28, .42); A(T, cone(.17, .4, 6), mn, 0, -1.32, -.6, PI + .42); }
   else if (ts === 'dock') A(T, cyl(.07, .13, .4, 6), mn, 0, -.16, -.1, .5);
   else if (ts === 'braid') { for (let i = 0; i < 6; i++) A(T, sph(.09 - i * .006), mn, 0, -.1 - i * .19, -.08 - i * .08); if (o.ribbon) A(T, sph(.06), mat(o.ribbon), 0, -1.2, -.56); }
-  else if (ts === 'ragged') for (let i = 0; i < 5; i++) A(T, cone(.07, .9 + (i % 2) * .4, 4), mn, (i - 2) * .05, -.5, -.25, Math.PI + .4 + (i % 2) * .15, 0, (i - 2) * .12);
+  else if (ts === 'ragged') for (let i = 0; i < 5; i++) A(T, cone(.07, .9 + (i % 2) * .4, 4), mn, (i - 2) * .05, -.5, -.25, PI + .4 + (i % 2) * .15, 0, (i - 2) * .12);
   else if (ts === 'tuft') A(T, sph(.2), mn, 0, 0, -.1);
+  else if (ts === 'lion') { A(T, cyl(.035, .05, 1.2, 5), c, 0, -.5, -.3, .5); A(T, sph(.16), mn, 0, -1.04, -.6, .5, 0, 0, 1, 1.5, 1); A(T, cone(.12, .3, 5), mn, 0, -1.3, -.74, PI + .5); }
+  else if (ts === 'flame') { const fl = ['#ff7a2a', '#ffb347', '#ffe9a0']; A(T, cyl(.05, .07, .4, 5), c, 0, .06, -.2, -1.2); for (let i = 0; i < 3; i++) tag(6, A(T, cone(.3 - i * .08, 1.1 - i * .26, 6), mat(fl[i], 1), 0, .5 - i * .12, -.5 - i * .03, -.5)); for (const s of [-1, 1]) tag(7, A(T, cone(.12, .5, 5), mat(fl[0], 1), s * .22, .3, -.44, -.6, 0, -s * .5)); }
+  else if (ts === 'lizard') { for (let i = 0; i < 7; i++) { const t = i / 6; tag(i > 3 ? 6 : 25, A(T, sph(.3 * k * (1 - t * .8)), i % 2 ? c2 : c, 0, -.1 - t * .9, -i * .3, 0, 0, 0, 1, .8, 1.5)); } if (o.tailTip) tag(7, A(T, octa(.14), mat(o.tailTip, 1), 0, -1.06, -2.0, 0, 0, 0, 1, 1, 2)); }
   // tack
-  const sd = o.saddle ?? 'riding', bk = (o.back ?? .53) * k;
-  if (sd) { A(B, tor(.535 * k, .035), lea, 0, 0, .12, 0, 0, 0, .86, 1, 1); A(B, box(w * 1.12, .05, .9), cl || mat('#8a7a5a'), 0, bk, -.05); for (const s of [-1, 1]) { A(B, box(.04, .42, .86), cl || mat('#8a7a5a'), s * w * .56, bk - .21, -.05, 0, 0, s * .22); A(B, box(.03, .5, .05), lea, s * w * .6, .0, .05); A(B, tor(.07, .016), mat(STEEL), s * w * .62, -.28, .05, 0, Math.PI / 2, 0); }
+  const sd = o.saddle ?? 'riding';
+  if (sd) { if (body === 'barrel' || body === 'shag') A(B, tor(.535 * k, .035), lea, 0, 0, .12, 0, 0, 0, .86 * (o.wide || 1), 1, 1); A(B, box(w * 1.12, .05, .9), cl || mat('#8a7a5a'), 0, bk, -.05); for (const s of [-1, 1]) { A(B, box(.04, .42, .86), cl || mat('#8a7a5a'), s * w * .56, bk - .21, -.05, 0, 0, s * .22); A(B, box(.03, .5, .05), lea, s * w * .6, bk - .5, .05); A(B, tor(.07, .016), mat(STEEL), s * w * .62, bk - .8, .05, 0, UP, 0); if (o.clothTrim) A(B, box(.045, .06, .88), mat(o.clothTrim), s * (w * .56 + .045), bk - .4, -.05, 0, 0, s * .22); }
     A(B, sph(.36), lea, 0, bk + .05, -.05, 0, 0, 0, .9 * k, .3, 1.1); A(B, box(.3 * k, .16, .08), lea, 0, bk + .15, .32, -.3); A(B, box(.44 * k, .22, .08), lea, 0, bk + .15, -.44, .3);
-    A(H, tor(R * .7, R * .05), lea, 0, R * 2.3, R * .08, Math.PI / 2, 0, 0, .82, .92, 1); A(H, tor(R * .95, R * .05), lea, 0, R * .95, R * .0, Math.PI / 2, 0, 0, .86, 1.05, 1); for (const s of [-1, 1]) A(H, box(R * .05, R * 1.4, R * .05), lea, s * R * .62, R * 1.6, R * .05); }
-  if (o.bags) for (const s of [-1, 1]) { A(B, box(.2, .34, .42), mat(o.bags), s * (w * .56 + .08), .2 * k, -.62); A(B, box(.21, .1, .44), mat(shade(o.bags, .75)), s * (w * .56 + .08), .36 * k, -.62); A(B, sph(.03), tr, s * (w * .56 + .19), .28 * k, -.62); }
-  if (o.roll) { A(B, cyl(.13, .13, .9, 8), mat(o.roll), 0, .64 * k, -.68, 0, 0, Math.PI / 2); for (const s of [-1, 1]) A(B, tor(.135, .02), lea, s * .28, .64 * k, -.68, 0, Math.PI / 2, 0); }
-  if (o.caparison) { const cm = mat(o.caparison), cm2 = mat(o.capTrim || shade(o.caparison, 1.4)); for (const s of [-1, 1]) { A(B, box(.04, .86, 2.0), cm, s * w * .58, -.1, .0, 0, 0, s * .1); A(B, box(.045, .09, 2.02), cm2, s * w * .62, -.5, .0, 0, 0, s * .1); } A(B, box(w * 1.1, .7, .05), cm, 0, -.08, 1.08, .15); A(B, box(w * 1.12, .09, .055), cm2, 0, -.4, 1.13, .15); A(B, box(w * 1.1, .6, .05), cm, 0, -.05, -1.05, -.15); }
-  if (o.barding) { const bm = mat(o.barding), bm2 = mat(shade(o.barding, .8)); if (hd === 'horse') { A(H, box(R * 1.15, R * 2.7, R * .16), bm, 0, R * 1.75, -R * .62, .12); A(H, cone(R * .14, R * .5, 4), bm2, 0, R * 1.0, -R * 1.0, -Math.PI / 2); }
-    for (let i = 0; i < 4; i++) A(N, box(.36 * k, nlen / 4.4, .12), i % 2 ? bm : bm2, 0, .14 + i * nlen / 4.3, -.26 * k, .08); A(B, sph(.5), bm, 0, -.02, .86, 0, 0, 0, 1.02 * w / .86 * .86, .86 * k, .5); A(B, sph(.55), bm, 0, .12 * k, -.7, 0, 0, 0, w, .7 * k, .75); A(B, box(w * 1.2, .06, .5), bm2, 0, .5 * k, -.78);
-    if (o.bardTrim) { A(B, tor(.5 * k, .03), mat(o.bardTrim), 0, -.02, .98, 0, 0, 0, .86, .86, 1); A(H, sph(R * .16), mat(o.bardTrim, 1), 0, R * 1.0, -R * .74); } }
-  if (o.banner) { A(B, cyl(.02, .02, 1.7, 5), mat('#5c3b22'), -.24, 1.3, -.56); A(B, box(.02, .55, .7), mat(o.banner), -.24, 1.82, -.93); A(B, octa(.05), tr, -.24, 2.18, -.56); }
-  if (o.plume) for (let i = 0; i < 4; i++) A(H, cone(R * .2, R * (1.4 - i * .2), 4), mat(o.plume), 0, R * (.3 + i * .12), -R * (1.2 + i * .1), -Math.PI / 2 + .5 + i * .2);
-  const e = { g, B, N, H, T, R, k, w, nlen, hip, c, mn }; for (const f of [].concat(o.extra || [])) f(e);
+    if (hd === 'horse' || hd === 'elk' || hd === 'antelope') { A(H, tor(R * .7, R * .05), lea, 0, R * 2.3, R * .08, UP, 0, 0, .82, .92, 1); A(H, tor(R * .95, R * .05), lea, 0, R * .95, R * .0, UP, 0, 0, .86, 1.05, 1); for (const s of [-1, 1]) A(H, box(R * .05, R * 1.4, R * .05), lea, s * R * .62, R * 1.6, R * .05); } }
+  if (o.bags) for (const s of [-1, 1]) { A(B, box(.2, .34, .42), mat(o.bags), s * (w * .56 + .08), bk - .33, -.62); A(B, box(.21, .1, .44), mat(shade(o.bags, .75)), s * (w * .56 + .08), bk - .17, -.62); A(B, sph(.03), tr, s * (w * .56 + .19), bk - .25, -.62); }
+  if (o.roll) { A(B, cyl(.13, .13, .9, 8), mat(o.roll), 0, bk + .11, -.68, 0, 0, UP); for (const s of [-1, 1]) A(B, tor(.135, .02), lea, s * .28, bk + .11, -.68, 0, UP, 0); }
+  if (o.caparison) { const cm = mat(o.caparison), cm2 = mat(o.capTrim || shade(o.caparison, 1.4)), rg = o.capRag; for (const s of [-1, 1]) { A(B, box(.04, .86, 2.0), cm, s * w * .58, -.1, .0, 0, 0, s * .1); if (rg) for (let i = 0; i < 7; i++) A(B, cone(.1, .3 + (i % 3) * .1, 4), cm, s * w * .62, -.62, -.84 + i * .28, PI, 0, s * .1); else A(B, box(.045, .09, 2.02), cm2, s * w * .62, -.5, .0, 0, 0, s * .1); }
+    A(B, box(w * 1.1, .7, .05), cm, 0, -.08, 1.08, .15); if (!rg) A(B, box(w * 1.12, .09, .055), cm2, 0, -.4, 1.13, .15); A(B, box(w * 1.1, .6, .05), cm, 0, -.05, -1.05, -.15); }
+  if (o.barding) { const bm = mat(o.barding), bm2 = mat(shade(o.barding, .8)); if (hd === 'horse') { A(H, box(R * 1.15, R * 2.7, R * .16), bm, 0, R * 1.75, -R * .62, .12); A(H, cone(R * .14, R * .5, 4), bm2, 0, R * 1.0, -R * 1.0, -UP); }
+    for (let i = 0; i < 4; i++) A(N, box(.36 * k, nlen / 4.4, .12), i % 2 ? bm : bm2, 0, .14 + i * nlen / 4.3, -.26 * k, .08); A(B, sph(.5), bm, 0, -.02, .86, 0, 0, 0, w, .86 * k, .5); A(B, sph(.55), bm, 0, .12 * k, -.7, 0, 0, 0, w, .7 * k, .75); A(B, box(w * 1.2, .06, .5), bm2, 0, .5 * k, -.78);
+    if (o.bardTrim) { A(B, tor(.5 * k, .03), mat(o.bardTrim), 0, -.02, .98, 0, 0, 0, .86, .86, 1); if (hd === 'horse') A(H, sph(R * .16), mat(o.bardTrim, 1), 0, R * 1.0, -R * .74); } }
+  if (o.banner) { A(B, cyl(.02, .02, 1.7, 5), mat('#5c3b22'), -.24, bk + .8, -.56); A(B, box(.02, .55, .7), mat(o.banner), -.24, bk + 1.3, -.93); A(B, octa(.05), tr, -.24, bk + 1.68, -.56); }
+  if (o.plume && hd === 'horse') for (let i = 0; i < 4; i++) A(H, cone(R * .2, R * (1.4 - i * .2), 4), mat(o.plume), 0, R * (.3 + i * .12), -R * (1.2 + i * .1), -UP + .5 + i * .2);
+  const e = { g, B, N, H, T, R, k, w, bk, nlen, hip, c, c2, mn, lea, tr, legs, lg }; for (const f of [].concat(o.extra || [])) f(e);
   return g;
 }
-const frost = (c = '#bfe8f4') => e => { for (const [x, y, z] of [[.3, .62, .5], [-.34, .66, -.1], [.2, .7, -.6], [-.2, .74, .3]]) A(e.B, octa(.07), mat(c, 1), x * e.k, y * e.k, z, .2, x, 0, .6, 2.2, .6); };
+// ---- pieces a mount can carry
+const frostOn = (c = '#bfe8f4') => e => { for (const [x, y, z] of [[.3, .62, .5], [-.34, .66, -.1], [.2, .7, -.6], [-.2, .74, .3]]) A(e.B, octa(.07), mat(c, 1), x * e.k, y * e.k + (e.bk - .53 * e.k) * .6, z, .2, x, 0, .6, 2.2, .6); };
+const lanternOn = (lit = '#ffd27a', fr = '#3a3640', hood) => e => { const L = tag(7, J(e.B, e.w * .62, e.bk - .2, .5)); A(L, cyl(.012, .012, .2, 4), mat(fr), 0, -.1, 0); A(L, cyl(.09, .09, .2, 6), mat(lit, 1), 0, -.32, 0); A(L, cone(.12, .1, 6), mat(fr), 0, -.18, 0); A(L, cyl(.1, .1, .04, 6), mat(fr), 0, -.44, 0); if (hood) A(L, cyl(.105, .105, .16, 6), mat(fr), 0, -.3, -.02, 0, 0, 0, 1, 1, .8); };
+const sacks = (c = '#e8e0d0') => e => { for (const s of [-1, 1]) { A(e.B, sph(.26), mat(c), s * (e.w * .56 + .1), e.bk - .2, -.6, 0, 0, 0, .8, 1.1, 1); A(e.B, cone(.08, .14, 5), mat(shade(c, .8)), s * (e.w * .56 + .1), e.bk + .12, -.6); A(e.B, tor(.08, .018), mat('#8a6a48'), s * (e.w * .56 + .1), e.bk + .05, -.6, UP); } A(e.B, box(e.w * 1.3, .03, .04), mat('#8a6a48'), 0, e.bk + .04, -.6); };
+const rope = e => { A(e.H, tor(e.R * .72, e.R * .06), mat('#c8a878'), 0, e.R * 2.3, e.R * .08, UP, 0, 0, .82, .92, 1); A(e.N, tor(.26 * e.k, .03), mat('#c8a878'), 0, .3, 0, UP, 0, 0, .72, 1.15, 1); };
+const wraps = (c = '#6a6258') => (Kn, lo, k) => { A(Kn, cyl(.14 * k, .15 * k, .22, 7), mat(c), 0, -lo - .08, .02); A(Kn, tor(.13 * k, .02), mat(shade(c, .7)), 0, -lo + .02, .02, UP); };
+const barnacles = (Kn, lo, k, L, up, hind, s) => { for (let i = 0; i < 4; i++) A(Kn, cone(.045, .08, 5), mat('#c8c8b8'), Math.sin(i * 2) * .08 * k, -lo * (.3 + i * .18), Math.cos(i * 2) * .08 * k, Math.cos(i * 2) * 1.2, 0, -Math.sin(i * 2) * 1.2); };
+const chainsOn = e => { const ir = mat('#5a5654'); for (const s of [-1, 1]) for (let i = 0; i < 6; i++) A(e.B, tor(.06, .018), ir, s * (e.w * .58 + .02), e.bk - .2 - i * .09, .5 - (i % 2) * .02, 0, i % 2 ? UP : 0, 0); A(e.N, tor(.3 * e.k, .03), ir, 0, .2, 0, UP, 0, 0, .72, 1.15, 1);
+  const An = J(e.B, -e.w * .64, e.bk - .5, -.5, 0, 0, .1); A(An, box(.04, .44, .04), ir, 0, 0, 0); A(An, tor(.16, .03, PI), ir, 0, -.2, 0, 0, 0, PI); A(An, tor(.05, .02), ir, 0, .26, 0); A(An, box(.2, .035, .035), ir, 0, .14, 0); };
+const kelpOn = e => { const km = mat('#3a6a4a'), km2 = mat('#2e5a3a'); for (let i = 0; i < 5; i++) tag(7, A(e.N, box(.08, .5 + (i % 2) * .2, .02), i % 2 ? km : km2, (i % 2 ? .2 : -.2) * e.k, .16 + i * .18, -.1, 0, 0, (i % 2 ? -.2 : .2))); for (let i = 0; i < 3; i++) tag(7, A(e.T, box(.07, .8, .02), km, (i - 1) * .1, -.5, -.3, .4)); };
+const anchorBadge = e => { const gd = mat('#e8bd4c'), S = J(e.B, 0, -.02, 1.36, .15); A(S, box(.04, .3, .03), gd, 0, 0, 0); A(S, tor(.11, .025, PI), gd, 0, -.12, 0, 0, 0, PI); A(S, box(.16, .03, .03), gd, 0, .09, 0); A(S, tor(.04, .015), gd, 0, .19, 0); };
+const badge = (c, c2) => e => { for (const s of [-1, 1]) { A(e.B, cyl(.13, .13, .03, 8), mat(c), s * (e.w * .56 + .03), e.bk - .2, -.05, 0, 0, UP + s * .22); A(e.B, octa(.07), mat(c2), s * (e.w * .56 + .05), e.bk - .2, -.05, 0, 0, 0, .4, 1, 1); } };
+const tassel = c => e => { A(e.H, sph(e.R * .2), mat(c), 0, e.R * 1.0, -e.R * .9); for (let i = 0; i < 3; i++) A(e.H, cone(e.R * .1, e.R * .7, 4), mat(c), (i - 1) * e.R * .14, e.R * 1.5, -e.R * .84, PI); A(e.B, sph(.07), mat(c), 0, -.3, 1.1); };
+// the Hymnal Steed: a halo, a stole lettered in gold, a censer, and legs that end in mist
+const hymnal = e => { const gd = mat('#fff3c4', 1), wh = mat('#f4f8ff'), gold = mat('#e8bd4c'); tag(7, A(e.H, tor(e.R * 1.0, e.R * .08), gd, 0, e.R * .2, -e.R * 1.9, UP - 1.2));
+  for (const s of [-1, 1]) { A(e.B, box(.03, .9, .4), wh, s * e.w * .6, e.bk - .5, .34, 0, 0, s * .12); for (let i = 0; i < 4; i++) A(e.B, box(.035, .03, .3), gold, s * (e.w * .6 + .01), e.bk - .2 - i * .16, .34, 0, 0, s * .12); A(e.B, cone(.04, .14, 4), gold, s * (e.w * .64), e.bk - 1.0, .34, PI); }
+  const C = tag(7, J(e.B, -e.w * .66, e.bk - .3, -.5)); for (let i = 0; i < 4; i++) A(C, tor(.03, .01), gold, 0, -i * .07, 0, 0, i % 2 ? UP : 0, 0); A(C, sph(.1), gold, 0, -.38, 0, 0, 0, 0, 1, 1.2, 1); A(C, sph(.05), gd, 0, -.38, .08); tag(7, A(C, sph(.07), mat('#e8ffff', 1), .04, -.16, .06));
+  A(e.B, sph(.07), gold, 0, -.34, 1.12); A(e.B, cone(.06, .1, 6), gold, 0, -.42, 1.12, PI); };
+const mist = (c = '#e8ffff') => (Kn, lo, k) => { for (let i = 0; i < 3; i++) tag(7, A(Kn, sph(.11 - i * .02), mat(c, 1), Math.sin(i * 2.1) * .06, -lo - .04 - i * .07, Math.cos(i * 2.1) * .06, 0, 0, 0, 1, .7, 1)); };
+// the Royal Destrier: the unicorn of the royal arms. A spiral horn, a beard, a crown at the brow, ermine on the cloth
+const unicorn = e => { const { H, R, B, w, bk } = e, gd = mat('#e8bd4c'), gl = mat('#fff3c4', 1); const Hn = J(H, 0, R * .9, -R * .9, -UP - .25); for (let i = 0; i < 7; i++) A(Hn, cyl(R * (.2 - i * .026), R * (.23 - i * .026), R * .5, 6), i % 2 ? gd : gl, 0, i * R * .46, 0, 0, i * .5, 0); A(Hn, cone(R * .05, R * .4, 5), gl, 0, R * 3.4, 0);
+  for (let i = 0; i < 3; i++) A(H, cone(R * .16, R * (1.0 - i * .2), 4), mat('#f0e8d8'), 0, R * (2.6 - i * .3), R * .7, UP + .9); A(H, tor(R * .62, R * .09), gd, 0, R * .5, -R * .5, UP - .6, 0, 0, 1, 1, 1); ring(5, a => A(H, cone(R * .1, R * .34, 4), gd, Math.sin(a) * R * .6, R * .3, -R * .8 + Math.cos(a) * R * .3, -UP - .3), .3);
+  for (const s of [-1, 1]) for (let i = 0; i < 6; i++) { A(B, sph(.035), mat('#1a1410'), s * (w * .62 + .03), -.5, -.8 + i * .32, 0, 0, 0, .5, 1.3, 1); } A(B, sph(.08), gd, 0, -.3, 1.14); };
+// prayer flags on a pole, bells, a woven blanket: the Summit Charger comes off a mountain
+const summit = e => { const { B, bk, w, N, k } = e, cols = ['#c0392b', '#e8bd4c', '#3a7ac0', '#5aa03a', '#f4f0e8']; A(B, cyl(.025, .025, 1.5, 5), mat('#5c3b22'), 0, bk + .8, -.62); A(B, cyl(.012, .012, 1.3, 4), mat('#c8a878'), 0, bk + 1.0, .0, UP * .68);
+  for (let i = 0; i < 6; i++) tag(7, A(B, box(.02, .2, .16), mat(cols[i % 5]), 0, bk + 1.42 - i * .16, -.5 + i * .19, UP * .68 - UP));
+  for (const s of [-1, 1]) for (let i = 0; i < 5; i++) A(B, box(.045, .12, .14), mat(cols[i % 4]), s * (w * .56 + .045), bk - .38, -.38 + i * .17, 0, 0, s * .22);
+  A(N, tor(.36 * k, .035), mat('#c0392b'), 0, .22, 0, UP, 0, 0, .8, 1.15, 1); for (let i = 0; i < 3; i++) { A(N, sph(.07), mat('#e8bd4c'), (i - 1) * .16, .14, .4 * k); } };
+// wax: drips off the belly and legs, a wick on the brow
+const waxDrip = (Kn, lo, k, L, up) => { for (let i = 0; i < 3; i++) A(L, cone(.05, .2 + i * .06, 5), mat('#fffaf0'), Math.sin(i * 2.1) * .13 * k, -up * .5 - i * .08, Math.cos(i * 2.1) * .13 * k, PI); };
+const wick = e => { const { B, H, R, k, w } = e, wx = mat('#fffaf0'); for (let i = 0; i < 8; i++) A(B, cone(.06, .2 + (i % 3) * .1, 5), wx, (i % 2 ? .3 : -.3) * w, -.56 * k - .06, -.8 + i * .22, PI); for (let i = 0; i < 4; i++) A(B, sph(.2), wx, (i % 2 ? .2 : -.2) * w, .5 * k, -.7 + i * .44, 0, 0, 0, 1.2, .3, 1.2);
+  A(H, cyl(R * .05, R * .05, R * .6, 4), mat('#3a2a22'), 0, R * .3, -R * 1.2, -UP); tag(7, A(H, cone(R * .26, R * .9, 5), mat('#ffd34d', 1), 0, R * .3, -R * 1.9, -UP)); tag(7, A(H, cone(R * .14, R * .5, 5), mat('#fff3c4', 1), 0, R * .3, -R * 1.8, -UP)); };
+// the moon's phases along the flank, and plates of worked silver
+const phases = e => { const { B, w, k } = e, wh = mat('#ffffff', 1), dk = mat('#4a4458'); for (const s of [-1, 1]) for (let i = 0; i < 5; i++) { A(B, cyl(.085, .085, .025, 10), dk, s * w * .575, .12 * k, -.72 + i * .3, 0, 0, UP); A(B, cyl(.085, .085, .03, 10), wh, s * w * .58, .12 * k, -.72 + i * .3 + (i - 2) * .035 * -1, 0, 0, UP, 1, 1, 1 - Math.abs(i - 2) * .42); }
+  A(B, sph(.5), mat('#e4e8f0'), 0, -.02, .86, 0, 0, 0, w, .86 * k, .5); A(B, octa(.09), mat('#b07aff', 1), 0, .0, 1.12, 0, 0, 0, 1, 1.4, .5); A(B, tor(.5 * k, .025), mat('#b07aff', 1), 0, -.02, .98, 0, 0, 0, .86, .86, 1); };
+// embers: a crest of them down the spine, cracks that glow, iron plates
+const embers = e => { const { B, N, k, bk, w, nlen } = e, gl = mat('#ff8a3a', 1), hot = mat('#ffe27a', 1), ir = mat('#2a1a14'); for (let i = 0; i < 5; i++) tag(7, A(N, cone(.07, .3 + (i % 2) * .12, 4), i % 2 ? gl : hot, 0, .1 + i * nlen / 5.2, -.34 * k, -1.2)); for (let i = 0; i < 5; i++) tag(7, A(B, cone(.09, .36 - i * .03, 4), i % 2 ? gl : hot, 0, .56 * k + .1, -.62 - i * .2, -.4));
+  for (const s of [-1, 1]) { for (const [y, z, rz, l] of [[.1, .5, .5, .4], [-.1, .1, -.4, .34], [.2, -.4, .8, .3], [-.2, -.7, -.3, .3]]) A(B, box(.03, l, .04), gl, s * w * .58, y * k, z, 0, 0, rz * s); A(B, box(.06, .5, .6), ir, s * w * .6, .2 * k, .56, 0, 0, s * .2); A(B, box(.06, .44, .56), ir, s * w * .6, .2 * k, -.62, 0, 0, s * .2); } A(B, sph(.4), ir, 0, .1, 1.0, 0, 0, 0, w * 1.1, .8 * k, .5); };
+// the Hearthfire Elk: a fire that burns between its antlers and does not burn them, a garland of fir and berries
+const hearth = e => { const { H, R, N, k, B, bk, w } = e, fl = ['#ff7a2a', '#ffb347', '#ffe9a0']; const F = tag(7, J(H, 0, -R * .8, -R * 3.2)); for (let i = 0; i < 3; i++) A(F, cone(R * (1.0 - i * .26), R * (2.6 - i * .6), 6), mat(fl[i], 1), 0, 0, -R * i * .1, -UP - .5); for (const s of [-1, 1]) A(F, cone(R * .4, R * 1.3, 5), mat(fl[0], 1), s * R * .8, R * .1, R * .3, -UP - .5, 0, 0);
+  ring(9, (a, i) => { A(N, sph(.11), mat(i % 2 ? '#2e6a34' : '#3a7a3a'), Math.sin(a) * .3 * k, .26, Math.cos(a) * .34 * k, 0, 0, 0, 1.2, .8, 1.2); if (i % 3 === 0) A(N, sph(.045), mat('#c0392b'), Math.sin(a) * .38 * k, .24, Math.cos(a) * .42 * k); });
+  for (const s of [-1, 1]) for (let i = 0; i < 6; i++) A(B, cone(.07, .16, 4), mat('#ff9a3a'), s * (w * .56 + .05), bk - .46, -.4 + i * .15, PI); };
+const candleTip = (Bm, x, y, z, i, s) => { if (i % 2) return; tag(7, A(Bm, cone(.035, .14, 4), mat('#ffb347', 1), x, y + .1, z + .04)); };
 
-// kind in the game -> the model. Names are what the game calls each mount.
+// ---- a wading bird as tall as a horse, with a body like a cloud
+export function wader(o = {}) {
+  const g = new THREE.Group(), wh = mat(o.c || '#f4f8fc'), wh2 = mat(o.c2 || '#d8e4f0'), bl = mat(o.accent || '#a8c8e8'), lgm = mat(o.leg || '#5a6a8a'), beak = mat(o.beak || '#e8a83c'), tack = mat(o.tack || '#3a6aaa'), dark = mat('#1a1410');
+  const B = J(g, 0, 1.62, 0);
+  for (const [x, y, z, r, m] of [[0, 0, 0, .62, 0], [0, .06, .52, .5, 0], [0, .04, -.56, .52, 1], [.34, .16, .1, .36, 1], [-.34, .14, -.1, .38, 0], [.3, .1, -.5, .32, 0], [-.3, .12, .46, .32, 1], [0, .26, .3, .34, 0], [0, .1, -.96, .36, 0], [0, -.3, 0, .5, 1]]) A(B, sph(r), m ? wh2 : wh, x, y, z, 0, 0, 0, 1, .85, 1);
+  for (const s of [-1, 1]) { const W = tag(s < 0 ? 28 : 29, J(B, s * .56, .1, .2, 0, 0, s * .1)); for (let i = 0; i < 5; i++) A(W, box(.05, .34 - i * .02, .6 + i * .07), i % 2 ? bl : wh, s * .02 * i, -.1 - i * .09, -.4 - i * .07, -.2 - i * .04); for (let i = 0; i < 3; i++) A(W, sph(.2 - i * .02), wh, 0, .08, .1 - i * .26, 0, 0, 0, .6, .8, 1); }
+  for (const s of [-1, 1]) { const L = tag(s < 0 ? 21 : 22, J(B, s * .26, -.3, -.05, .5, 0, 0)), Kn = tag(s < 0 ? 31 : 32, J(L, 0, -.66, 0, -.95, 0, 0)); A(L, cyl(.08, .05, .66, 6), lgm, 0, -.33, 0); A(L, sph(.2), wh, 0, 0, 0, 0, 0, 0, 1, 1.2, 1); A(Kn, sph(.07), lgm); A(Kn, cyl(.045, .04, .86, 6), lgm, 0, -.43, 0);
+    const Ft = J(Kn, 0, -.86, 0, .45, 0, 0); for (let i = 0; i < 3; i++) A(Ft, cone(.04, .4, 4), lgm, (i - 1) * .12, 0, .16, UP, 0, -(i - 1) * .4); A(Ft, cone(.035, .22, 4), lgm, 0, 0, -.1, -UP); }
+  const N = tag(5, J(B, 0, .2, .8, .5, 0, 0)); A(N, cyl(.12, .2, .6, 7), wh, 0, .3, 0); const N2 = J(N, 0, .58, 0, -.9, 0, 0); A(N2, sph(.13), wh); A(N2, cyl(.1, .12, .7, 7), wh, 0, .35, 0); A(N2, tor(.13, .03), tack, 0, .2, 0, UP);
+  const H = J(N2, 0, .7, 0, 1.75, 0, 0), R = .2; A(H, sph(R), wh, 0, R * .3, 0, 0, 0, 0, .9, 1.2, 1); A(H, cone(R * .42, R * 3.4, 5), beak, 0, R * 2.6, R * .1, 0, 0, 0, .7, 1, 1); for (const s of [-1, 1]) { A(H, sph(R * .2), dark, s * R * .72, R * .5, -R * .2); A(H, sph(R * .5), bl, s * R * .6, R * .3, -R * .1, 0, 0, 0, .5, 1.3, 1); }
+  for (let i = 0; i < 4; i++) tag(7, A(H, cone(R * .16, R * (2.0 - i * .3), 4), i % 2 ? bl : wh, (i - 1.5) * R * .2, -R * .9, -R * (.9 - i * .0), PI - .5 - i * .1, 0, 0));
+  const T = tag(25, J(B, 0, .1, -1.1)); for (let i = 0; i < 5; i++) A(T, box(.16, .04, .8), i % 2 ? bl : wh, (i - 2) * .14, -.06, -.34, -.3, (i - 2) * .16, 0);
+  // saddle
+  const bk = SEAT - 1.62; A(B, box(.84, .05, .86), tack, 0, bk, -.05); for (const s of [-1, 1]) { A(B, box(.04, .44, .8), tack, s * .46, bk - .2, -.05, 0, 0, s * .3); A(B, box(.045, .06, .82), mat('#f4f8fc'), s * .52, bk - .4, -.05, 0, 0, s * .3); } A(B, sph(.36), mat(LEATHER), 0, bk + .05, -.05, 0, 0, 0, .9, .3, 1.1); A(B, box(.3, .16, .08), mat(LEATHER), 0, bk + .15, .32, -.3); A(B, box(.44, .22, .08), mat(LEATHER), 0, bk + .15, -.44, .3);
+  for (let i = 0; i < 4; i++) tag(7, A(g, sph(.2 - i * .02), wh, Math.sin(i * 1.9) * .5, .12, -.3 - i * .3, 0, 0, 0, 1, .5, 1));
+  return g;
+}
+// ---- a mushroom that walks: a cap for a back, four stalks for legs, a smaller cap for a head
+export function capwalker(o = {}) {
+  const g = new THREE.Group(), cc = o.cap || '#5a3a7a', cap = mat(cc), cap2 = mat(shade(cc, 1.35)), st = mat(o.stalk || '#d8cce8'), st2 = mat(shade(o.stalk || '#d8cce8', .8)), gl = mat(o.glow || '#8affff', 1), tack = mat(o.tack || '#2a2a3a'), dark = mat('#1a1410');
+  const B = J(g, 0, 1.3, 0); A(B, cyl(.5, .6, .5, 9), st, 0, .0, 0, 0, 0, 0, 1, 1, 1.5); A(B, dome(1.0, .5), cap, 0, .2, 0, 0, 0, 0, 1.0, .64, 1.3); A(B, cyl(1.0, .8, .08, 14), gl, 0, .2, 0, 0, 0, 0, 1.0, 1, 1.3); A(B, cyl(.98, .6, .1, 14), st2, 0, .13, 0, 0, 0, 0, 1, 1, 1.3);
+  ring(14, a => A(B, box(.03, .06, .34), gl, Math.sin(a) * .74, .14, Math.cos(a) * .74 * 1.3, 0, a, 0));
+  for (const [x, z, r] of [[.5, .7, .14], [-.6, .3, .18], [.66, -.3, .16], [-.4, -.8, .14], [.2, -1.0, .12], [-.74, -.3, .1], [.76, .3, .1], [0, .98, .1]]) A(B, sph(r), gl, x, .3 + Math.sqrt(Math.max(0, 1 - x * x - z * z / 1.69)) * .64 - .04, z, 0, 0, 0, 1, .4, 1);
+  for (const [x, z, s] of [[-.8, -.6, .3], [.86, -.7, .26], [.7, .86, .2], [-.6, .9, .22]]) { const M = J(B, x, .3, z, 0, 0, -x * .5); A(M, cyl(.05 * s * 3, .06 * s * 3, s * 1.2, 6), st, 0, s * .6, 0); A(M, dome(s * 1.1, .5), cap2, 0, s * 1.1, 0, 0, 0, 0, 1, .7, 1); A(M, cyl(s * 1.1, s * .9, .03, 9), gl, 0, s * 1.1, 0); }
+  for (const [s, z, part] of [[-1, .7, 21], [1, .7, 22], [-1, -.7, 23], [1, -.7, 24]]) { const L = tag(part, J(B, s * .46, -.1, z, 0, 0, s * .16)), Kn = tag(part + 10, J(L, 0, -.6, 0, 0, 0, -s * .16)); A(L, cyl(.13, .1, .62, 7), st, 0, -.3, 0); A(Kn, sph(.12), st2); A(Kn, cyl(.09, .15, .6, 7), st, 0, -.3, 0); A(Kn, cyl(.2, .22, .06, 8), st2, 0, -.58, 0); for (let i = 0; i < 4; i++) A(Kn, sph(.05), gl, Math.sin(i * 1.57) * .15, -.5, Math.cos(i * 1.57) * .15); A(Kn, tor(.1, .02), gl, 0, -.1, 0, UP); }
+  const N = tag(5, J(B, 0, .1, 1.1, .7, 0, 0)); A(N, cyl(.16, .22, .8, 7), st, 0, .4, 0); const H = J(N, 0, .8, 0, -.5, 0, 0); A(H, cyl(.2, .17, .3, 7), st, 0, .1, 0); A(H, dome(.46, .5), cap, 0, .2, 0, 0, 0, 0, 1, .8, 1); A(H, cyl(.46, .34, .05, 10), gl, 0, .2, 0);
+  for (const s of [-1, 1]) { A(H, sph(.07), gl, s * .11, .08, .17); A(H, sph(.03), dark, s * .11, .08, .23); A(H, sph(.07), gl, s * .26, .44, .2, 0, 0, 0, 1, .4, 1); } A(H, sph(.09), gl, 0, .56, 0, 0, 0, 0, 1, .4, 1);
+  const T = tag(25, J(B, 0, .1, -1.26)); for (let i = 0; i < 4; i++) { tag(7, A(T, cyl(.012, .012, .5 + i * .1, 4), st2, (i - 1.5) * .12, -.3, 0, -.3)); tag(7, A(T, sph(.05), gl, (i - 1.5) * .12, -.6 - i * .05, .1)); }
+  const bk = SEAT - 1.3; A(B, box(.8, .05, .86), tack, 0, bk - .04, -.05); for (const s of [-1, 1]) A(B, box(.04, .3, .8), tack, s * .44, bk - .16, -.05, 0, 0, s * .5); A(B, sph(.36), mat(LEATHER), 0, bk + .01, -.05, 0, 0, 0, .9, .3, 1.1); A(B, box(.3, .16, .08), mat(LEATHER), 0, bk + .11, .32, -.3); A(B, box(.44, .22, .08), mat(LEATHER), 0, bk + .11, -.44, .3);
+  return g;
+}
+// ---- a lantern on legs: iron, brass, and a light that looks where it is going
+export function lampwalker(o = {}) {
+  const g = new THREE.Group(), ir = mat(o.iron || '#2a2430'), ir2 = mat(shade(o.iron || '#2a2430', 1.7)), br = mat(o.brass || '#a87a2c'), lit = mat(o.lit || '#ffd27a', 1), hot = mat('#fff3c4', 1), tack = mat(o.tack || '#5a4a3a');
+  const B = J(g, 0, 1.5, 0); A(B, box(.84, .7, 1.7), lit, 0, 0, 0); A(B, box(.5, .4, 1.3), hot, 0, 0, 0, 0, 0, 0, 1.7, 1, 1.02); A(B, box(.96, .1, 1.84), ir, 0, .38, 0); A(B, box(.96, .1, 1.84), ir, 0, -.38, 0);
+  for (const s of [-1, 1]) { for (let i = 0; i < 5; i++) A(B, box(.07, .74, .07), ir, s * .43, 0, -.84 + i * .42); for (const z of [-.86, .86]) A(B, box(.07, .74, .07), ir, s * .2, 0, z); A(B, box(.03, .03, 1.7), ir2, s * .44, 0, 0); for (let i = 0; i < 6; i++) A(B, sph(.035), br, s * .47, .38, -.8 + i * .32); }
+  A(B, box(.6, .14, 1.3), ir2, 0, .5, 0); for (const z of [-.5, .5]) { A(B, cyl(.1, .14, .2, 6), ir, 0, .66, z * 1.4); A(B, cone(.16, .14, 6), br, 0, .82, z * 1.4); }
+  for (const [s, z, part] of [[-1, .7, 21], [1, .7, 22], [-1, -.7, 23], [1, -.7, 24]]) { const L = tag(part, J(B, s * .5, -.3, z, z > 0 ? .3 : -.3, 0, s * .2)), Kn = tag(part + 10, J(L, 0, -.56, 0, z > 0 ? -.55 : .55, 0, -s * .2)); A(L, sph(.15), br); A(L, box(.11, .56, .14), ir, 0, -.28, 0); A(L, box(.04, .4, .16), ir2, s * .06, -.28, 0); A(Kn, sph(.11), lit); A(Kn, tor(.11, .03), br, 0, 0, 0, 0, UP, 0); A(Kn, box(.08, .64, .1), ir, 0, -.32, 0);
+    A(Kn, cyl(.05, .16, .12, 6), ir2, 0, -.62, 0); for (let i = 0; i < 3; i++) A(Kn, box(.05, .04, .2), ir, (i - 1) * .1, -.66, .1, 0, -(i - 1) * .4, 0); }
+  const N = tag(5, J(B, 0, .2, .9, .9, 0, 0)); A(N, sph(.14), br); A(N, box(.1, .5, .1), ir, 0, .25, 0); const N2 = J(N, 0, .5, 0, -.8, 0, 0); A(N2, sph(.1), br); A(N2, box(.08, .4, .08), ir, 0, .2, 0);
+  const H = J(N2, 0, .44, 0, 1.3, 0, 0); A(H, cyl(.2, .24, .44, 6), lit, 0, .26, 0); A(H, cyl(.26, .26, .06, 6), ir, 0, .02, 0); A(H, cyl(.26, .26, .06, 6), ir, 0, .5, 0); ring(6, a => A(H, box(.04, .46, .04), ir, Math.sin(a) * .23, .26, Math.cos(a) * .23), .52); A(H, cyl(.16, .16, .04, 8), hot, 0, .54, 0); A(H, cone(.28, .2, 6), br, 0, -.1, 0, PI); A(H, tor(.07, .02), br, 0, -.26, 0);
+  for (const s of [-1, 1]) A(H, box(.12, .1, .05), ir, s * .1, .3, -.24, 0, 0, s * .3); tag(7, A(H, cone(.14, .6, 6), mat('#ffe9a0', 1), 0, .86, 0));
+  const T = tag(25, J(B, 0, .2, -.92)); for (let i = 0; i < 5; i++) A(T, tor(.05, .016), ir2, 0, -i * .1, -.06 - i * .05, i % 2 ? UP : 0, 0, 0); const TL = tag(7, J(T, 0, -.56, -.34)); A(TL, cyl(.08, .08, .16, 6), lit, 0, -.1, 0); A(TL, cone(.11, .1, 6), ir, 0, .03, 0); A(TL, cyl(.09, .09, .03, 6), ir, 0, -.2, 0);
+  const bk = SEAT - 1.5; A(B, box(.8, .05, .86), tack, 0, bk, -.05); A(B, sph(.36), mat(LEATHER), 0, bk + .05, -.05, 0, 0, 0, .9, .3, 1.1); A(B, box(.3, .16, .08), mat(LEATHER), 0, bk + .15, .32, -.3); A(B, box(.44, .22, .08), mat(LEATHER), 0, bk + .15, -.44, .3); for (const s of [-1, 1]) { A(B, box(.03, .2, .5), br, s * .42, bk + .1, -.05); A(B, box(.03, .5, .05), mat(LEATHER), s * .5, bk - .2, .05); }
+  return g;
+}
+
+// kind in the game -> the model. Names are what the game calls the mount that uses each kind first.
 export const MOUNTS = {
+  // ---- nine horses
   horse_bay: () => steed({ coat: '#8a5a3a', mane: '#2a1a12', socks: '#e8dcc8', blaze: '#f0e8d8', bags: '#7a5a3a', roll: '#5a6a4a', cloth: '#5a6a4a' }),
-  horse_rimewool: () => steed({ body: 'wool', head: 'ram', wool: '#eef2f6', face: '#3a3e4a', legC: '#3a3e4a', hoof: '#1e2028', horn: '#cfd8e0', eyeGlow: '#9fe8ff', leg: .86, bulk: 1.22, neckL: .62, neckRx: .8, headRx: 1.0, headK: 1.25, maneStyle: 'shag', mane: '#dfe6ee', tail: 'tuft',
-    tackC: '#2e4a7a', cloth: '#2e4a7a', back: .78, banner: '#2e4a7a', legFx: (Kn, lo, k) => { A(Kn, cyl(.12 * k, .1 * k, .3, 6), mat('#8fb0d0'), 0, -lo * .45, 0); for (let i = 0; i < 4; i++) A(Kn, cone(.03, .14, 4), mat('#bfe8f4', 1), Math.sin(i * 1.57) * .1 * k, -lo + .02, Math.cos(i * 1.57) * .1 * k, Math.PI); }, extra: [frost(), e => { A(e.N, tor(.36 * e.k, .06), mat('#8fb0d0'), 0, .12, 0, Math.PI / 2); A(e.N, octa(.1), mat('#9fe8ff', 1), 0, .04, .36 * e.k); }] }),
+  horse_salt: () => steed({ coat: '#d8ccb0', belly: '#f0e8d8', mane: '#8a7a5a', maneStyle: 'shag', tail: 'long', bulk: 1.3, neckL: .78, neckRx: .78, neckW: 1.15, headK: 1.18, legW: 1.2, socks: '#8a7a5a', feather: '#c8b89a', stripe: '#8a7a5a', nose: '#5a4a3a', forelock: 1, cloth: '#3a6a8a', tackC: '#8a6a48', saddle: 'riding', extra: [sacks('#f0ece0'), rope] }),
+  horse_white: () => steed({ coat: '#f0ece0', belly: '#dcd6c8', mane: '#c8c0b0', maneStyle: 'crop', bulk: .88, legW: .86, neckL: 1.2, neckRx: .5, headK: .94, socks: '#b8b0a8', nose: '#8a8480', cloth: '#b83a32', clothTrim: '#e8bd4c', tackC: '#3a2a22', roll: '#b83a32', extra: [badge('#e8bd4c', '#b83a32'), tassel('#b83a32'), lanternOn('#ffd27a', '#3a3640')] }),
+  horse_black: () => steed({ coat: '#2a2622', belly: '#1e1a18', mane: '#121010', maneStyle: 'ragged', tail: 'ragged', bulk: .96, neckL: 1.05, blaze: 'star', nose: '#121010', cloth: '#3a342e', tackC: '#5a4a3a', bags: '#4a3a2a', roll: '#3a3a44', legFx: wraps('#6a6258'), hoof: '#6a6258', extra: [lanternOn('#ffb347', '#1e1a18', 1), e => { A(e.B, box(.5, .3, .4), mat('#5a4a3a'), 0, e.bk + .22, -.98); A(e.B, box(.52, .04, .42), mat('#3a2a22'), 0, e.bk + .22, -.98); A(e.B, box(.04, .32, .42), mat('#3a2a22'), 0, e.bk + .22, -.98); }] }),
+  horse_grey: () => steed({ coat: '#9a9aa0', belly: '#b8b8c0', dapples: '#c8c8d0', mane: '#4a4a52', maneStyle: 'crop', tail: 'braid', ribbon: '#2e4a7a', bulk: 1.1, neckW: 1.1, socks: '#4a4a52', nose: '#3a3a42', cloth: '#2e4a7a', caparison: '#2e4a7a', capTrim: '#c9d2e0', barding: '#aab4c4', bardTrim: '#2e4a7a', plume: '#2e4a7a', tackC: '#2a2a30', banner: '#2e4a7a' }),
+  horse_night: () => steed({ coat: '#1a1418', belly: '#120e12', mane: '#c0392b', maneGlow: 1, maneStyle: 'ragged', tail: 'ragged', bulk: .86, legW: .82, neckL: 1.12, headK: 1.0, eyeGlow: '#ff4a3a', nose: '#3a1a1a', ribs: '#3a2a30', forelock: 1, cloth: '#3a1a1a', tackC: '#3a1a1a', caparison: '#4a5a52', capRag: 1, legFx: barnacles, hoof: '#3a3a3a', extra: [chainsOn, kelpOn] }),
+  horse_war: () => steed({ coat: '#5a5a60', belly: '#4a4a50', mane: '#2a2a30', maneStyle: 'braid', ribbon: '#e8bd4c', tail: 'braid', bulk: 1.32, legW: 1.3, neckL: .9, neckW: 1.25, neckRx: .56, headK: 1.12, feather: '#d8d4cc', socks: '#d8d4cc', blaze: '#e8e4dc', nose: '#3a3a40', cloth: '#2e5a9e', caparison: '#2e5a9e', capTrim: '#e8bd4c', barding: '#3a4a6a', bardTrim: '#e8bd4c', plume: '#e8bd4c', tackC: '#2a2a30', extra: anchorBadge }),
+  horse_gilt: () => steed({ coat: '#d8ac54', belly: '#e8c478', mane: '#f4e8b8', maneStyle: 'braid', ribbon: '#a3323a', tail: 'long', bulk: 1.04, neckL: 1.08, neckRx: .48, socks: '#f4f0e8', blaze: '#f4f0e8', nose: '#8a6a48', cloth: '#7a1f1c', caparison: '#7a1f1c', capTrim: '#e8bd4c', barding: '#e8bd4c', bardTrim: '#a3323a', plume: '#a3323a', tackC: '#5a1a16', hoof: '#e8bd4c' }),
+  horse_ghost: () => steed({ coat: '#b8e0e8', belly: '#d4f0f4', mane: '#e8ffff', maneGlow: 1, maneStyle: 'flow', tail: 'long', bulk: .94, legW: .86, neckL: 1.1, eyeGlow: '#ffffff', nose: '#8ab8c4', socks: '#e8ffff', sockGlow: 1, hoof: '#e8ffff', hoofGlow: 1, cloth: '#5a8a9a', clothTrim: '#e8bd4c', tackC: '#3a6a7a', legFx: mist(), extra: hymnal }),
+  // ---- ten beasts
+  horse_royal: () => steed({ coat: '#f4f0e8', belly: '#e4dccc', mane: '#e8c468', maneStyle: 'flow', tail: 'lion', foot: 'cloven', feather: '#e8c468', hoof: '#e8bd4c', bulk: 1.12, neckL: 1.12, neckRx: .46, neckW: 1.1, nose: '#c8b8a8', forelock: 1, cloth: '#7a1f1c', caparison: '#7a1f1c', capTrim: '#f4f0e8', barding: '#e8bd4c', bardTrim: '#7a1f1c', tackC: '#5a1a16', extra: unicorn }),
+  horse_rimewool: () => steed({ body: 'wool', head: 'ram', wool: '#eef2f6', face: '#3a3e4a', legC: '#3a3e4a', hoof: '#1e2028', foot: 'cloven', horn: '#cfd8e0', eyeGlow: '#9fe8ff', bulk: 1.22, back: .78, neckL: .62, neckRx: .8, headRx: 1.0, headK: 1.25, maneStyle: 'shag', mane: '#dfe6ee', tail: 'tuft',
+    tackC: '#2e4a7a', cloth: '#2e4a7a', banner: '#2e4a7a', legFx: (Kn, lo, k) => { A(Kn, cyl(.12 * k, .1 * k, .3, 6), mat('#8fb0d0'), 0, -lo * .45, 0); for (let i = 0; i < 4; i++) A(Kn, cone(.03, .14, 4), mat('#bfe8f4', 1), Math.sin(i * 1.57) * .1 * k, -lo + .02, Math.cos(i * 1.57) * .1 * k, PI); }, extra: [frostOn(), e => { A(e.N, tor(.36 * e.k, .06), mat('#8fb0d0'), 0, .12, 0, UP); A(e.N, octa(.1), mat('#9fe8ff', 1), 0, .04, .36 * e.k); }] }),
+  horse_summit: () => steed({ body: 'shag', head: 'yak', coat: '#b8904a', belly: '#8a6a34', mane: '#f4ecd8', shag: '#f4ecd8', horn: '#e8dcc0', bulk: 1.3, back: .6, neckL: .5, neckRx: 1.0, neckW: 1.4, headRx: .75, headK: 1.3, legW: 1.3, foot: 'cloven', hoof: '#2a221a', feather: '#f4ecd8', maneStyle: 'shag', tail: 'long', cloth: '#7a2a2a', clothTrim: '#e8bd4c', tackC: '#5a2a22', extra: summit }),
+  horse_cloud: () => wader({}),
+  horse_glowcap: () => capwalker({}),
+  horse_wick: () => steed({ head: 'fox', coat: '#f4e8c8', belly: '#fffaf0', face: '#f4e8c8', mane: '#ffd34d', maneStyle: 'flame', tail: 'flame', foot: 'paw', hoof: '#5a3a2a', legC: '#e8d8b0', socks: '#5a3a2a', bulk: .92, legW: .9, neckL: .7, neckRx: .95, headRx: .7, headK: 1.25, earTip: '#ffb347', eyeGlow: '#ffb347', cloth: '#5a3a2a', clothTrim: '#ffd34d', tackC: '#5a3a2a', legFx: waxDrip, extra: wick }),
+  horse_lamp14: () => lampwalker({}),
+  horse_moon15: () => steed({ head: 'antelope', coat: '#d8dce8', belly: '#f0f2f8', face: '#e4e8f0', mane: '#b07aff', maneGlow: 1, maneStyle: 'crop', tail: 'tuft', foot: 'cloven', hoof: '#f4f6fa', socks: '#f4f6fa', bulk: .84, legW: .72, neckL: 1.15, neckRx: .4, headRx: 1.45, headK: .95, horn: '#f4f6fa', hornGlow: 1, eyeGlow: '#b07aff', brow: '#fff7d8', cloth: '#4a4458', clothTrim: '#b07aff', tackC: '#4a4458', extra: phases }),
+  horse_far16: () => steed({ head: 'lizard', coat: '#4a3028', belly: '#8a5a3a', mane: '#ff8a3a', maneStyle: 'none', tail: 'lizard', tailTip: '#ff8a3a', foot: 'claw', hoof: '#1a1410', bulk: 1.1, wide: 1.25, flat: .82, long: 1.12, back: .46, stance: 1.5, splay: .32, legW: 1.25, neckL: .66, neckRx: 1.05, neckW: 1.3, headRx: .6, headK: 1.5, horn: '#2a1a14', eyeGlow: '#ffb347', cloth: '#2a1a14', clothTrim: '#ff8a3a', tackC: '#2a1a14', extra: embers }),
+  horse_thaw: () => steed({ head: 'elk', coat: '#8a5a3a', belly: '#a87a52', face: '#7a4a30', mane: '#4a3020', maneStyle: 'ruff', tail: 'dock', rump: '#e8dcc8', foot: 'cloven', bulk: 1.12, legW: .95, neckL: 1.0, neckRx: .5, neckW: 1.15, headRx: 1.35, headK: 1.12, horn: '#e8dcc0', socks: '#4a3020', tip: candleTip, cloth: '#3a2a22', clothTrim: '#ff9a3a', tackC: '#3a2a22', extra: hearth }),
 };
-export const MOUNT_NAMES = { horse_bay: 'Vale Palfrey', horse_rimewool: 'Rimewool Charger' };
+export const MOUNT_NAMES = { horse_bay: 'Vale Palfrey', horse_salt: 'Brine, the Salt Pony', horse_white: 'Greywatch Courser', horse_black: "Smuggler's Black", horse_grey: "Marshal's Charger", horse_night: "Wreck-Queen's Nightmare", horse_war: 'Admiralty Warhorse', horse_gilt: "Varro's Gilded Charger", horse_ghost: 'Hymnal Steed',
+  horse_royal: 'Royal Destrier', horse_rimewool: 'Rimewool Charger', horse_summit: 'Summit Charger', horse_cloud: 'Cloudstrider', horse_glowcap: 'Glowcap Strider', horse_wick: 'Wickfire Steed', horse_lamp14: 'Wickstrider', horse_moon15: 'Silver Strider', horse_far16: 'Ember Strider', horse_thaw: 'Hearthfire Elk' };

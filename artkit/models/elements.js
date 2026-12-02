@@ -385,7 +385,7 @@ export function cloud(o = {}) {
   for (let i = 0; i < 6; i++) { const t = i / 5; const m = A(B, tor((.42 - t * .34) * k, .05 - t * .02), i % 2 ? md : dk, Math.sin(i * 1.7) * .05, -.25 - t * .6, Math.cos(i * 1.7) * .05, UP + Math.sin(i * 2) * .14, 0, 0); if (i % 2) tag(7, m); }
   for (let i = 0; i < 5; i++) tag(7, A(B, box(.02, .22, .02), mat('#9fc8e8'), Math.sin(i * 1.3) * .4, -.5 - (i % 2) * .2, Math.cos(i * 1.3) * .3, 0, 0, .15));
   puffs(B, [[0, .1, 0, .56 * k, 0], [-.46 * k, .12, .1, .4 * k, 0], [.48 * k, .1, .05, .42 * k, 0], [0, .1, -.4 * k, .44 * k, 0], [-.3 * k, .44, 0, .4 * k, 1], [.3 * k, .46, .05, .42 * k, 1], [0, .4, .3 * k, .36 * k, 1], [0, .76, -.05, .4 * k, 2], [-.34 * k, .7, -.1, .26 * k, 2], [.34 * k, .72, -.1, .28 * k, 2], [.1, 1.0, 0, .24 * k, 2]], ms);
-  chest(B, o, .66 * k, .04, .58 * k);
+  chest(B, o, .62 * k, -.14, .5 * k);
   const H = tag(5, J(B, 0, .22, .44 * k)); A(H, sph(.26 * k), mat(shade(o.dark || '#4a4e5e', .6)), 0, 0, 0, 0, 0, 0, 1.3, .8, .5); for (const s of [-1, 1]) { A(H, sph(.085 * k), zap, s * .15 * k, .02, .12 * k, 0, 0, s * .45, 1.4, .8, .6); A(H, box(.2 * k, .05, .06), dk, s * .15 * k, .13, .14 * k, 0, 0, -s * .4); }
   arms(B, .6 * k, .2, { len: .5, rz: .5, bend: -.6 }, (Sh, El, s) => { A(Sh, sph(.2 * k), md); if (o.arm) return o.arm(Sh, El, s, { dk, md, lt, zap, w, k }); bolt(Sh, .5, .13, zap, 3); bolt(El, .5, .1, w, 3); wrist(El, o, .1, -.06); });
   for (let i = 0; i < 4; i++) tag(7, A(B, octa(.04), w, Math.sin(i * 1.6) * .8, .3 + (i % 2) * .4, Math.cos(i * 1.6) * .6));
@@ -486,3 +486,7 @@ Object.assign(BEASTS, {
   'The Eye': [ST(() => cyclone({})), SP],
   'The Twin Bolts': [ST(() => twins({})), SP],
 });
+Object.assign(FALLBACK, { firepet: 'Cinder Elemental', waterpet: 'Brine Elemental', stormpet: 'Storm Elemental' });
+
+// the builders the pets are made from
+export { ring, arms, octa, chest, wrist };

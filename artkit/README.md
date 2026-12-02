@@ -49,6 +49,21 @@ dark eyes). Nothing in the game's own model files changes. Every model is made i
   `eater`, `sleeper` (eye, tendril or hand), `antibody`, `machine` (antenna, hive, cradle, lens, coil, tank, mirror, gate,
   lamp), `lizard`, `eel`. Hounds, grubs, moths, hill-beasts and giants reuse `quad`, `grub`, `bug` and `folk`.
   `sized(fn, height)` fits each one to the height the game's own model has, because the game scales by that.
+- `models/elements.js`: the 40 elementals, by name, each built to its name. Builders: `slag`, `flame`, `furnace`, `caldera`,
+  `wisp`, `jar`, `lens`, `redlight`, `hoard` (a heap of lamps; `melt` for the Lampmelt), `star`, `prism`, `gullet`, `glut`,
+  `heat`; `wave`, `frost`, `glacier`, `whirl`, `ooze` (`lake` for the Silverblood Lake), `well`, `shellm`; `cloud`,
+  `windcage`, `cyclone`, `twins`. A light is always held by something. Storms hang off the ground (fitted to 1.8, the rest to 2.3).
+- `models/pets.js`: companions, by the game's **kind** because a pet has no creature name (`PETS`). The Binder's fire, water
+  and storm pets are `flame`, `wave` and `cloud` with the binding (`band: RUNE`): a glowing band round each wrist and the
+  chest and a sigil over the heart, one colour for all. `guardian` (kind `golempet`) and `sapling` (kind `treant`, the
+  Druid's, with a charm instead of the binding) are their own designs. Every wild creature of these kinds has a model by
+  name, so the kind itself only ever draws a pet. The Slagback mount also uses kind `golempet`, so it shows the guardian.
+- `models/steeds.js`: mounts, by the game's kind (`MOUNTS`, 19 kinds; several mounts in the game share a kind). `steed(options)`
+  builds any four-legged one: nine horses that differ in build, mane and tail, markings and tack, and the unicorn, ram, yak,
+  wax fox, antelope, ember lizard and elk (`head`, `body`, `foot`, `tail`, `maneStyle`, and `extra` pieces). `wader`,
+  `capwalker` and `lampwalker` are the bird, the mushroom and the lantern. **The game lifts every rider by the same amount**,
+  so every mount carries its saddle at `SEAT` (2.13): `steed` works the leg length out from the bulk, and a heavier body
+  gets shorter legs.
 - The other three peoples (`<class><0-2>_varr`, `_grael`, `_sallow`): the same class models with that people's skin
   and build, plus horns, pointed ears and a tail (Varr); a stone brow, shoulder rocks and embers (Grael); lit eyes (Sallow).
 - Area versions of people (`<kind>~ashen`, `~spectral`, `~gilded`, `~verdant`): `rig.js` rebuilds them from the plain
