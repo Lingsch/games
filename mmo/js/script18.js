@@ -5,6 +5,24 @@
 import { applyRod } from './script13.js';
 import { CONVO, TOPIC18, EXTRA18, PLINES } from './convo18.js';
 import { ROD18 } from './script18data.js';
+import { QUESTS } from './data.js';
+
+// Build 18j: many quests share one talk object (the shared shapes, the pooled lines). An edit to one quest's copy must not
+// land on all of them, so every quest whose talk is edited gets its own copy first.
+const deep = v => Array.isArray(v) ? v.map(deep) : v && typeof v === 'object' && Object.getPrototypeOf(v) === Object.prototype ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, deep(x)])) : v;
+for (const id of new Set(Object.keys(ROD18).filter(k => k.startsWith('convo.')).map(k => k.split('.')[1]))) if (CONVO[id]) CONVO[id] = deep(CONVO[id]);
+// quest.ID.o.* : the parts of the Build 17 quest kinds (scenes, escorts, investigations), the way the exporter walks them
+function setPath(obj, segs, text) {
+  let cur = obj;
+  for (const s of segs.slice(0, -1)) { cur = /^\d+$/.test(s) && Array.isArray(cur) ? cur[+s - 1] : cur?.[s]; if (cur == null) return false; }
+  const last = segs[segs.length - 1];
+  if (last === 'line' && Array.isArray(cur.line)) { cur.line = [cur.line[0], text]; return true; }
+  const k = /^\d+$/.test(last) && Array.isArray(cur) ? +last - 1 : last, v = cur[k];
+  if (typeof v === 'string') { cur[k] = text; return true; }
+  if (Array.isArray(v) && v.length === 2 && typeof v[1] === 'string') { cur[k] = [v[0], text]; return true; }
+  if (v && typeof v === 'object' && typeof v.text === 'string') { v.text = text; return true; }
+  return false;
+}
 
 const missed = [], rest = {};
 // a reply's line: short, full, answer, answer.2..., react.P
@@ -43,6 +61,7 @@ for (const [key0, text] of Object.entries(ROD18)) {
     } else if (kind === 'react') {
       const L = PLINES[p[1]]?.[p[2] === 'likes' ? 'y' : 'n'], i = +p[3] - 1;
       if (L && i >= 0) { L[i] = text; ok = true; }
+    } else if (kind === 'quest' && p[2] === 'o') { const q = QUESTS.find(x => x.id === p[1]); ok = !!q?.obj && setPath(q.obj, p.slice(3), text);
     } else { rest[key0] = text; ok = true; }
   } catch (e) { ok = false; }
   if (!ok) missed.push(key0);
