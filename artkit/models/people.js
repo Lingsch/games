@@ -601,6 +601,8 @@ export { THREE, wolf, uLine, A, J, tag, mat, shade, sph, cyl, cone, cap, box, to
 
 // One geometry for the game engine: position, normal, colour, and for every vertex which joint moves it and where that joint is.
 // Parts: 0 body, 1/2 thighs, 11/12 shins, 3/4 upper arms, 13/14 forearms and whatever they hold, 5 head, 15 cloak.
+// the body parts, for gear.js (which dresses a figure from what it has equipped)
+export const KIT = { legsOf, armsOf, torsoOf, beltOf, robeOf, feetOf, capeOf, headOf, hairOf, beardOf, hat, hold, hand, st: () => S };
 export function bake(root, k = 1.1) {
   root.scale.setScalar(k); root.updateMatrixWorld(true);
   const pos = [], nor = [], col = [], piv = [], pv2 = [], prt = [], glw = [], v = new THREE.Vector3(), n = new THREE.Vector3(), nm = new THREE.Matrix3();
