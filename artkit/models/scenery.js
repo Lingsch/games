@@ -57,6 +57,7 @@ const HM = {
   coast: { walls: ['#f2ece0', '#e8e0d0', '#e0e8e4'], round: 1, flare: 0, pitch: .78, sag: 0, eave: .4, prow: .0, hull: 1, roofs: ['#3a5a8a', '#4a6a9a', '#a85a3a', '#3a7a7a'], win: 'port', hat: 'dome', deco: 'coast', top: 'gull', roof: 'low' },
   grave: { walls: ['#8a8496', '#7a748a'], flare: -.1, pitch: 1.8, sag: .34, eave: .3, prow: .35, roofs: ['#3a2a4a', '#2a2030', '#4a3a4a'], win: 'lancet', hat: 'cone', deco: 'grave', top: 'bone', roof: 'steep', lancet: 1 },
   north: { walls: ['#6a5238', '#5a4a3a', '#7a5a3a'], logs: 1, flare: -.14, pitch: 1.5, sag: .16, eave: .3, prow: 1.0, roofs: ['#4a5a4a', '#5a4a3a', '#3a4a5a'], win: 'small', hat: 'stave', deco: 'north', top: 'snow', roof: 'steep' },
+  night: { walls: ['#4a4a5e', '#3e3e52', '#55506a'], frame: 1, flare: .34, pitch: 1.7, sag: .3, eave: .5, prow: .4, bell: 1, roofs: ['#2a2a4a', '#3a2a4a', '#22283a'], win: 'lancet', hat: 'cone', deco: 'crown', top: 'soot', roof: 'steep', lancet: 1 },
   crown: { walls: ['#ece4d4', '#dcd4c4'], frame: 1, flare: .22, pitch: 1.35, sag: .12, eave: .5, prow: .2, bell: 1, roofs: ['#7a1a2a', '#2a3a6a', '#4a4a5a'], win: 'shut', hat: 'cone', deco: 'crown', top: 'gilt', roof: 'steep' },
 };
 const manner = S => HM[S.id] || { walls: [shade(S.stone, 1.15), S.stone], frame: 0, flare: .2, pitch: 1.0, sag: .2, eave: .5, prow: .25, bell: 1, roofs: [S.cloth, shade(S.cloth, .8), S.wood2], win: 'shut', hat: 'cone', deco: 'plain', top: S.dress, roof: 'tile' };
@@ -236,6 +237,7 @@ export function treeOf(S, which = 0) { const g = Gp(), [sp, o] = mixOf(S)[which]
 export const SCENE_SAMPLES = {};
 { const P = SCENE_SAMPLES, O = [{}, { floors: 2, h: 5.4 }, { w: 5.5 }, { stone: true, sign: '#9a2a2a' }, {}, { floors: 2, h: 5.2 }, { w: 7 }, { w: 10, d: 7, floors: 2, h: 5.6, sign: '#c8782a' }];
   for (const s of ['vale', 'north', 'coast']) for (let v = 0; v < 8; v++) P['House ' + (v + 1) + ' (' + s + ')'] = () => house(STYLES[s], v, O[v]);
+  for (const v of [1, 2, 9, 11]) P['House ' + (v + 1) + ' (night)'] = () => house(STYLES.night, v, O[v % 8]);
   for (const s of ['vale', 'grave', 'north', 'coast', 'weald', 'crown']) for (let v = 8; v < 12; v++) P['House ' + (v + 1) + ' (' + s + ')'] = () => house(STYLES[s], v, O[v - 8]);
   for (const s of ['weald', 'marsh', 'ash', 'grave', 'crown', 'deep', 'sky', 'moon']) for (const v of [0, 3]) P['House ' + (v + 1) + ' (' + s + ')'] = () => house(STYLES[s], v, O[v]);
   for (const s in STYLES) for (let i = 0; i < 3; i++) P['Trees: ' + s + ' ' + ['needle', 'leaf', 'bare'][i]] = () => treeOf(STYLES[s], i);

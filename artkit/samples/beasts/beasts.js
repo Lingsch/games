@@ -6,7 +6,7 @@ import '../../models/elements.js';
 import { PROP_SAMPLES } from '../../models/props.js';
 for (const n in PROP_SAMPLES) BEASTS[n] = [PROP_SAMPLES[n], 'wolf'];
 import { SCENE_SAMPLES } from '../../models/scenery.js';
-import '../../models/homes.js';
+import '../../models/homesfar.js';
 for (const n in SCENE_SAMPLES) BEASTS[n] = [SCENE_SAMPLES[n], 'wolf'];
 import '../../models/foes.js';
 for (const n of Object.keys(BEASTS)) { const b = BEASTS[n]; if (b[2]) { for (let v = 0; v < b[2]; v++) BEASTS[n + ' ' + (v + 1)] = [() => b[0](v), b[1]]; delete BEASTS[n]; } }
