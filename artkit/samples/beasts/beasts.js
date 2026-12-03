@@ -8,6 +8,7 @@ for (const n in PROP_SAMPLES) BEASTS[n] = [PROP_SAMPLES[n], 'wolf'];
 import { SCENE_SAMPLES } from '../../models/scenery.js';
 import '../../models/homesfar.js';
 import '../../models/landmarks.js';
+import '../../models/townbits.js';
 import { GEAR_SAMPLES } from '../../models/gear.js';
 for (const n in GEAR_SAMPLES) BEASTS[n] = [GEAR_SAMPLES[n], 'wolf'];
 for (const n in SCENE_SAMPLES) BEASTS[n] = [SCENE_SAMPLES[n], 'wolf'];

@@ -6,7 +6,7 @@
 // Rarity (0 common .. 4 legendary) adds to a piece: trim, then gems, then bigger shoulders and a cape, then glow.
 // This file is the SAMPLE: the Vale's nine sets. The game is not yet drawing from it.
 import { THREE, A, J, tag, mat, shade, sph, cyl, cone, cap, box, tor, lathe, dome, ext, KIT } from './people.js';
-import { STYLES, styleOf, motif, GOLD, BONE } from './propkit.js';
+import { STYLES, styleOf, motif, GOLD, BONE, octa, dod } from './propkit.js';
 const UP = Math.PI / 2, SILV = '#c9d2de';
 // what rarity adds: [trim colour, gem colour or null, glow]
 const RAR = [['#6a6258', null, 0], ['#9aa3ab', null, 0], [SILV, '#4fa0ff', 0], [GOLD, '#b86bff', 1], [GOLD, '#ff9a2a', 1]];
@@ -50,6 +50,7 @@ Object.keys(STYLES).forEach((area, ai) => { if (SETS[area]) return; const St = S
     for (let i = 0; i < 6; i++) { const at = (list, stride) => list[(i + k * stride) % 6], dyed = (i + ai) % 2 === 0, a = dyed ? H[(i + ai) % 6] : at(L.base, 1), c = H[(i * 2 + ai + (dyed ? 3 : 1)) % 6];
       o[['story', 'dungeon', 'craft'][i >> 1]].push({ n: LAND[area] + ' ' + L.role[i], kind: L.kind[i], a: wear === 'cloth' && !dyed ? a : dyed && wear !== 'cloth' ? shade(a, .82) : a, b: dyed ? at(L.base, 2) : shade(H[(i + ai + 4) % 6], .7), c: c === a ? WHEEL[(ai + i) % 8] : c,
         hat: at(L.hat, 1), sh: at(L.sh, 2), bd: at(L.bd, 3), ws: wear === 'cloth' ? L.ws[i] : at(L.ws, 4), back: at(L.back, 5) || null, lit: St.glow }); } } });
+for (const a in SETS) for (const w in SETS[a]) for (const c in SETS[a][w]) for (const st of SETS[a][w][c]) st.land = a;
 // a look for one piece of the game's gear: the land by its level, the context by where it came from. Returns the set
 const BANDS = [[7, 'vale'], [10, 'coast'], [12, 'weald'], [14, 'marsh'], [16, 'ash'], [19, 'grave'], [25, 0], [30, 'sky'], [35, 'void'], [37, 'lamp'], [40, 'dusk'], [42, 'night'], [43, 'ember'], [44, 'market'], [45, 1], [99, 'moon']];
 const hash = t => { let h = 7; for (const ch of String(t)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
@@ -61,7 +62,77 @@ export { P as piece };
 const gem = (g, p, x, y, z, s = 1) => { if (p.G) A(g, sph(.022 * s), mat(p.G, p.glow), x, y, z); };
 
 // what is held: the game's nine kinds of weapon and thirteen of off-hand (and the sample's plain names), with the piece's gem
-function held(H, kind, side, p, g, W, sh, hip) { const S = KIT.st(), w = S.weap, T = mat(p.T || GOLD), G = mat(p.G || p.c || '#c0392b', p.glow || 0), wood = mat('#6b4526'), steel = mat('#dfe6f0'), cl = mat(p.c || '#b8241c'), L = mat(p.lit || '#ffd27a', 1);
+// ---- weapons by land. Every land's smiths have their own blade, their own head for a mace, staff or wand, their own guard,
+// their own bow and their own shield; lands of one family differ by their light and the piece's own colours.
+const FAM = { vale: 'knight', crown: 'knight', market: 'gear', brass: 'gear', weald: 'wild', steppe: 'wild', marsh: 'bog', grave: 'bone', north: 'frost', ash: 'fire', ember: 'fire', coast: 'sea', dusk: 'sea', deep: 'crystal', lamp: 'lamp', night: 'lamp', void: 'void', moon: 'moon', sky: 'sky' };
+const METAL = { knight: '#dfe6f0', wild: '#b08a4a', bog: '#8a9a78', bone: BONE, frost: '#cfe8ff', fire: '#4c4144', gear: '#c9a04a', sea: '#a8d4cc', crystal: '#b9a8e8', lamp: '#d8d2c0', void: '#3d3556', moon: '#eef0ff', sky: '#f6f2e2' };
+const SHAFT = { knight: '#6b4526', wild: '#5a3d22', bog: '#4a4a38', bone: '#d8cfb4', frost: '#8a94a8', fire: '#3a3033', gear: '#7a5a2a', sea: '#9a8a70', crystal: '#5a5470', lamp: '#3a3a44', void: '#2c2640', moon: '#c8ccdc', sky: '#e8dcc0' };
+const wavy = (amp, n, sym) => { const R = [], Lf = []; for (let i = 0; i <= n; i++) { const y = i / n * .8, o = Math.sin(i / n * Math.PI * 3) * amp, hw = .045 * (1 - i / n * .3); R.push([hw + (sym ? Math.abs(o) : o), y]); Lf.unshift([-hw + (sym ? -Math.abs(o) : o), y]); } return [...R, [0, .92], ...Lf]; };
+const BLADE = { knight: [[-.055, 0], [.055, 0], [.045, .78], [0, .9], [-.045, .78]], wild: [[-.03, 0], [.03, 0], [.085, .45], [.05, .76], [0, .9], [-.05, .76], [-.085, .45]], bog: wavy(.03, 12, 0), fire: wavy(.032, 12, 1),
+  bone: [[-.05, 0], [.05, 0], [.05, .7], [0, .9], [-.05, .72], [-.09, .62], [-.05, .58], [-.09, .46], [-.05, .42], [-.09, .3], [-.05, .26], [-.09, .14], [-.05, .1]], frost: [[-.07, 0], [.07, 0], [.08, .6], [.11, .66], [.06, .72], [.02, .9], [-.06, .8], [-.08, .6]],
+  gear: [[-.04, 0], [.04, 0], [.04, .1], [.1, .14], [.1, .84], [.02, .9], [-.04, .84], [-.04, .7], [-.07, .66], [-.04, .62], [-.04, .48], [-.07, .44], [-.04, .4], [-.04, .26], [-.07, .22], [-.04, .18]], sea: [[-.045, 0], [.045, 0], [.045, .62], [.12, .56], [.09, .72], [.02, .9], [-.045, .74]],
+  crystal: [[-.04, 0], [.04, 0], [.09, .3], [.06, .7], [0, .92], [-.05, .6], [-.08, .25]], lamp: [[-.035, 0], [.035, 0], [.03, .8], [0, .92], [-.03, .8]], moon: [[-.04, 0], [.04, 0], [.085, .3], [.07, .6], [-.05, .92], [0, .6], [.01, .3]], sky: [[-.035, 0], [.035, 0], [.05, .5], [.03, .8], [0, .94], [-.03, .8], [-.05, .5]] };
+const VOIDB = [[[.012, 0], [.06, 0], [.07, .6], [.04, .9], [.012, .7]], [[-.06, 0], [-.012, 0], [-.012, .7], [-.04, .9], [-.07, .6]]];
+const bent = (pts, len, wid, curve) => pts.map(([x, y]) => [x * wid + curve * y * y, y * len]);
+// the hand-guard of a land, built in a joint the size of the weapon
+function guard(B, f, w, T, lit, gw = 1) { const Gd = J(B, 0, .09 * w, 0), L = mat(lit, 1), M = mat(METAL[f]); Gd.scale.setScalar(w);
+  if (f === 'knight') A(Gd, ext([[-.2 * gw, -.03], [-.2 * gw + .04, .04], [.2 * gw - .04, .04], [.2 * gw, -.03], [.06, -.02], [-.06, -.02]], .05, .01), T);
+  else if (f === 'wild') { A(Gd, tor(.05, .02), mat('#5c3b22'), 0, 0, 0, UP); for (const e of [-1, 1]) A(Gd, cone(.016, .16 * gw, 4), mat(BONE), e * .07, .06, 0, 0, 0, -e * .7); }
+  else if (f === 'bog') { A(Gd, tor(.07 * gw, .014), M, 0, 0, 0, UP); A(Gd, cyl(.003, .003, .1, 3), T, .08 * gw, -.05, 0); A(Gd, sph(.022), L, .08 * gw, -.11, 0); }
+  else if (f === 'bone') { A(Gd, cyl(.02, .02, .28 * gw, 5), M, 0, 0, 0, 0, 0, UP); for (const e of [-1, 1]) A(Gd, sph(.032), M, e * .14 * gw, 0, 0); }
+  else if (f === 'frost') { A(Gd, box(.26 * gw, .03, .045), T); A(Gd, tor(.045, .03), mat('#e8e0d0'), 0, -.04, 0, UP); }
+  else if (f === 'fire') { A(Gd, box(.24 * gw, .036, .05), M); for (const e of [-1, 1]) A(Gd, cone(.022, .1, 4), M, e * .11 * gw, .06, 0, 0, 0, -e * .3); A(Gd, sph(.02), L, 0, 0, .03); }
+  else if (f === 'gear') { A(Gd, cyl(.085 * gw, .085 * gw, .025, 8), T); for (let i = 0; i < 8; i++) A(Gd, box(.03, .025, .03), T, Math.cos(i * Math.PI / 4) * .095 * gw, 0, Math.sin(i * Math.PI / 4) * .095 * gw, 0, -i * Math.PI / 4, 0); }
+  else if (f === 'sea') { A(Gd, dome(.09 * gw, .5), mat('#e86a5a'), 0, .0, 0, Math.PI); A(Gd, tor(.09 * gw, .012), T, 0, 0, 0, UP); }
+  else if (f === 'crystal') for (const e of [-1, 0, 1]) A(Gd, octa(.034), e ? M : L, e * .07 * gw, e ? .0 : .01, e ? 0 : .03, 0, 0, -e * .5, 1, 1.7, 1);
+  else if (f === 'lamp') { A(Gd, box(.16 * gw, .026, .04), T); A(Gd, tor(.05, .01), T, .12 * gw, -.03, 0); A(Gd, octa(.028), L, .12 * gw, -.03, 0); }
+  else if (f === 'void') for (const e of [-1, 1]) A(Gd, octa(.03), L, e * .11, .05 + e * .03, 0, 0, 0, e * .4, 1, 1.8, .6);
+  else if (f === 'moon') { A(Gd, tor(.1 * gw, .016, Math.PI), T, 0, .07, 0, 0, 0, Math.PI); A(Gd, sph(.02), L, 0, -.02, .03); }
+  else if (f === 'sky') for (const e of [-1, 1]) for (let i = 0; i < 2; i++) A(Gd, cone(.04, .2 * gw - i * .06, 4), i ? M : T, e * (.09 - i * .02) * gw, .02 + i * .05, 0, 0, 0, -e * (1.25 - i * .4), 1, 1, .3);
+  return Gd; }
+// the head of a land's mace, staff or wand (about a hand across before it is scaled)
+function topper(B, f, y, k, T, lit, G) { const P = J(B, 0, y, 0), L = mat(lit, 1), M = mat(METAL[f]); P.scale.setScalar(k);
+  if (f === 'knight') { A(P, sph(.07), M); for (let i = 0; i < 6; i++) A(P, box(.035, .17, .06), T, Math.cos(i * 1.047) * .085, 0, Math.sin(i * 1.047) * .085, 0, -i * 1.047, 0); A(P, cone(.03, .08, 5), T, 0, .11, 0); }
+  else if (f === 'wild') { A(P, dod(.1), mat('#6b4526')); for (let i = 0; i < 5; i++) A(P, cone(.018, .09, 4), mat(BONE), Math.cos(i * 1.257) * .1, .02 * (i % 2), Math.sin(i * 1.257) * .1, 0, -i * 1.257, -UP); A(P, sph(.05), mat('#4f8a3a'), .02, .11, 0, 0, 0, 0, 1.2, .5, .8); }
+  else if (f === 'bog') { A(P, sph(.055), L); for (const r of [0, UP]) A(P, tor(.09, .01), M, 0, 0, 0, 0, r, 0); A(P, cone(.06, .07, 6), M, 0, .11, 0); A(P, cyl(.03, .04, .03, 6), M, 0, -.095, 0); }
+  else if (f === 'bone') { A(P, sph(.09), M, 0, .02, 0, 0, 0, 0, 1, 1.05, 1.1); A(P, box(.1, .05, .08), M, 0, -.07, .03); for (const e of [-1, 1]) A(P, sph(.024), L, e * .038, .025, .085); }
+  else if (f === 'frost') { A(P, octa(.085), M, 0, .03, 0, 0, 0, 0, 1, 1.7, 1); for (let i = 0; i < 3; i++) A(P, octa(.05), mat('#a8d4f4'), Math.cos(i * 2.1) * .075, -.02, Math.sin(i * 2.1) * .075, .5, i * 2.1, .5, 1, 1.6, 1); A(P, sph(.022), L, 0, .03, .05); }
+  else if (f === 'fire') { A(P, cyl(.1, .055, .08, 6), M, 0, -.03, 0); A(P, sph(.066), L, 0, .03, 0); for (let i = 0; i < 4; i++) A(P, cone(.02, .11, 4), M, Math.cos(i * UP) * .095, .06, Math.sin(i * UP) * .095); }
+  else if (f === 'gear') { A(P, cyl(.1, .1, .05, 8), M, 0, 0, 0, UP); for (let i = 0; i < 8; i++) A(P, box(.035, .04, .05), T, Math.cos(i * Math.PI / 4) * .115, Math.sin(i * Math.PI / 4) * .115, 0, 0, 0, i * Math.PI / 4); A(P, sph(.03), L, 0, 0, .03); A(P, sph(.03), L, 0, 0, -.03); }
+  else if (f === 'sea') { A(P, dod(.075), mat('#e86a5a'), 0, -.02, 0); for (const e of [-1, 0, 1]) A(P, cone(.018, e ? .15 : .2, 4), M, e * .06, e ? .08 : .11, 0, 0, 0, -e * .25); A(P, sph(.022), G, 0, -.02, .07); }
+  else if (f === 'crystal') { A(P, octa(.06), L, 0, .05, 0, 0, 0, 0, 1, 2.1, 1); for (let i = 0; i < 3; i++) A(P, octa(.04), M, Math.cos(i * 2.1) * .07, -.01, Math.sin(i * 2.1) * .07, .5, i * 2.1, .6, 1, 1.8, 1); }
+  else if (f === 'lamp') { for (const e of [-1, 1]) for (const q of [-1, 1]) A(P, box(.012, .14, .012), T, e * .05, 0, q * .05); A(P, box(.12, .014, .12), T, 0, -.07, 0); A(P, cone(.09, .06, 4), T, 0, .1, 0, 0, Math.PI / 4, 0); A(P, sph(.045), L); A(P, tor(.03, .008), T, 0, .15, 0); }
+  else if (f === 'void') { A(P, dod(.07), M); for (let i = 0; i < 4; i++) A(P, octa(.03), L, Math.cos(i * UP + .4) * .14, (i % 2 ? .06 : -.03), Math.sin(i * UP + .4) * .14, i, i, 0, 1, 1.9, .6); }
+  else if (f === 'moon') { A(P, tor(.09, .024, Math.PI * 1.25), M, 0, .06, 0, 0, 0, Math.PI * .875 + Math.PI); A(P, sph(.036), L, 0, .06, 0); }
+  else if (f === 'sky') { A(P, sph(.055), L); A(P, tor(.075, .01), T, 0, 0, 0, UP); for (const e of [-1, 1]) for (let i = 0; i < 2; i++) A(P, cone(.045, .2 - i * .06, 4), i ? T : M, e * (.08 + i * .0), .03 + i * .06, 0, 0, 0, -e * (1.1 - i * .45), 1, 1, .3); }
+  return P; }
+function landHeld(H, kind, side, p, w, G, T) { const S = KIT.st(), f = FAM[p.land] || 'knight', lit = p.lit || '#ffd27a', M = mat(METAL[f]), sh = mat(SHAFT[f]), L = mat(lit, 1), top = p.rar > 3;
+  const BL = { blade: [1, 1, 0, 1], greatsword: [1, 1.15, 0, 1.35], sabre: [.95, .9, .16, 1], dagger: [.46, .8, 0, 1], knife: [.44, .8, .1, 1] }[kind];
+  if (BL) { const ww = w * BL[3], B = J(H, 0, 0, 0, side > 0 ? 1.25 : 1.9, 0, side > 0 ? -1.05 : .5), put = pts => A(B, ext(bent(pts, BL[0], BL[1], BL[2]), .016, .006), M, 0, .1 * ww, 0, 0, 0, 0, ww, ww, ww);
+    if (f === 'void') { VOIDB.forEach(put); A(B, box(.012 * ww, .62 * BL[0] * ww, .01), L, 0, (.1 + .34 * BL[0]) * ww, 0); } else put(BLADE[f]);
+    if (f === 'fire' || f === 'crystal' || f === 'moon' || top) A(B, box(.01 * ww, .56 * BL[0] * ww, .022 * ww), L, f === 'moon' ? .03 * ww : 0, (.1 + .32 * BL[0]) * ww, 0);            // a vein of light down the blade
+    if (f === 'knight' || f === 'lamp') A(B, box(.014 * ww, .5 * BL[0] * ww, .02 * ww), mat(shade(METAL[f], .78)), 0, (.1 + .3 * BL[0]) * ww, 0);                                    // a fuller
+    guard(B, f, ww, T, lit, BL[0] < .6 ? .6 : kind === 'greatsword' ? 1.2 : 1); A(B, cyl(.022 * ww, .026 * ww, (kind === 'greatsword' ? .3 : .2) * ww, 8), mat(p.b || '#5c3b22'), 0, (kind === 'greatsword' ? -.08 : -.03) * ww, 0); A(B, sph(.045 * ww), T, 0, (kind === 'greatsword' ? -.25 : -.15) * ww, 0); A(B, sph(.026 * ww), G, 0, .09 * ww, .034 * ww);
+    if (top) for (let i = 0; i < 3; i++) A(B, octa(.022 * ww), L, Math.cos(i * 2.1) * .13 * ww, (.3 + i * .22) * BL[0] * ww, Math.sin(i * 2.1) * .13 * ww, i, i, 0, 1, 1.6, 1); return true; }
+  if (kind === 'mace') { const B = J(H, 0, 0, 0, side > 0 ? 1.25 : 1.9, 0, side > 0 ? -1.05 : .5); A(B, cyl(.022 * w, .026 * w, .7 * w, 6), sh, 0, .22 * w, 0); A(B, tor(.03 * w, .012 * w), T, 0, .44 * w, 0, UP); A(B, tor(.03 * w, .012 * w), T, 0, -.1 * w, 0, UP); topper(B, f, .62 * w, 1.15 * w, T, lit, G); A(B, sph(.024 * w), G, 0, .46 * w, .03 * w);
+    if (top) for (let i = 0; i < 3; i++) A(B, octa(.022 * w), L, Math.cos(i * 2.1) * .2 * w, (.5 + i * .1) * w, Math.sin(i * 2.1) * .2 * w, i, i, 0, 1, 1.6, 1); return true; }
+  if (kind === 'staff') { const B = J(H, 0, 0, 0, .95, 0, -.55), Ln = 1.5; A(B, cyl(.022, .03, Ln, 6), sh, 0, Ln * .12, 0); A(B, tor(.034, .012), T, 0, Ln * .52, 0, UP); A(B, tor(.03, .012), T, 0, -.1, 0, UP); A(B, box(.012, .2, .05), mat(p.c || '#b8241c'), 0, Ln * .44, .03); topper(B, f, Ln * .62 + .1, 1.25, T, lit, G); A(B, cone(.03, .08, 5), T, 0, -Ln * .38 - .04, 0, Math.PI);
+    if (top) for (let i = 0; i < 3; i++) A(B, octa(.024), L, Math.cos(i * 2.1) * .22, Ln * .62 + .02 + i * .09, Math.sin(i * 2.1) * .22, i, i, 0, 1, 1.6, 1); return true; }
+  if (kind === 'wand') { const B = J(H, 0, 0, 0, 1.0, 0, -.5); A(B, cyl(.012, .02, .5, 6), sh, 0, .2, 0); A(B, tor(.022, .008), T, 0, .02, 0, UP); A(B, tor(.02, .008), T, 0, .4, 0, UP); topper(B, f, .5, .5, T, lit, G); if (top) for (let i = 0; i < 2; i++) A(B, octa(.016), L, (i ? -1 : 1) * .1, .5 + i * .06, 0, i, i, 0, 1, 1.6, 1); return true; }
+  if (kind === 'rapier') { const B = J(H, 0, 0, 0, 1.25, 0, -1.05); A(B, cyl(.008 * w, .014 * w, .95 * w, 5), M, 0, .56 * w, 0); if (f === 'knight' || f === 'sea') A(B, dome(.09 * w, .5), f === 'sea' ? mat('#e86a5a') : T, 0, .08 * w, 0, Math.PI); else guard(B, f, w, T, lit, .7); A(B, cyl(.02 * w, .024 * w, .18 * w, 6), mat(p.c || '#b8241c'), 0, -.02 * w, 0); A(B, sph(.03 * w), G, 0, -.13 * w, 0);
+    if (top || f === 'fire' || f === 'crystal' || f === 'void') A(B, cyl(.004 * w, .004 * w, .8 * w, 4), L, 0, .56 * w, .012 * w); return true; }
+  if (kind === 'bow') { const B = J(H, 0, 0, 0, 1.2, 0, -.2), glow = top || /fire|crystal|void|moon|lamp/.test(f); A(B, tor(.5, .02, Math.PI * .8), sh, -.3, 0, 0, 0, 0, -Math.PI * .4); A(B, cyl(.004, .004, .95, 3), glow ? L : mat('#f1ece0'), .1, 0, 0); A(B, box(.05, .16, .04), mat(p.c || '#b8241c'), .19, 0, 0); A(B, sph(.02), G, .2, 0, .03);
+    for (const e of [-1, 1]) { const tip = J(B, .1, e * .475, 0, 0, 0, e > 0 ? 0 : Math.PI); if (f === 'wild' || f === 'bone' || f === 'frost') A(tip, cone(.02, .12, 4), mat(BONE), -.03, .04, 0, 0, 0, .9); else if (f === 'sky') A(tip, cone(.04, .16, 4), M, -.04, .03, 0, 0, 0, 1.1, 1, 1, .3); else if (f === 'knight' || f === 'gear' || f === 'lamp') A(tip, sph(.026), T, 0, .01, 0); else A(tip, octa(.03), f === 'sea' ? mat('#e86a5a') : L, 0, .02, 0, 0, 0, 0, 1, 1.7, 1); } return true; }
+  if (kind === 'shield') { const k = S.torso * .8 + .14, B = J(H, -S.limb * 1.5, 0, S.limb * .8, 1.25, .75, 0), face = mat(p.a || METAL[f]), round = /wild|bone|frost|gear|sea|lamp|moon/.test(f);
+    if (f === 'moon') { A(B, tor(k * .42, k * .13, Math.PI * 1.3), face, 0, 0, 0, 0, 0, Math.PI * .85, 1, 1, .5); A(B, sph(k * .1), L, 0, 0, .03); }
+    else if (round) { A(B, cyl(k * .5, k * .5, .05, f === 'gear' ? 8 : 12), face, 0, 0, 0, UP); A(B, tor(k * .5, .028, undefined), f === 'frost' ? mat('#e8e0d0') : T, 0, 0, 0); if (f === 'gear') for (let i = 0; i < 8; i++) A(B, box(k * .14, k * .1, .05), T, Math.cos(i * Math.PI / 4) * k * .54, Math.sin(i * Math.PI / 4) * k * .54, 0, 0, 0, i * Math.PI / 4); if (f === 'sea') for (let i = -2; i <= 2; i++) A(B, box(.02, k * .8, .03), T, i * k * .1, -k * .04, .03, 0, 0, -i * .28); if (f === 'bone') for (let i = 0; i < 6; i++) A(B, cone(k * .05, k * .2, 4), mat(BONE), Math.cos(i * 1.047) * k * .56, Math.sin(i * 1.047) * k * .56, 0, 0, 0, i * 1.047 - UP); }
+    else { const sp = f === 'void' || f === 'crystal' ? [[-.2, .56], [.2, .56], [.42, .1], [.12, -.66], [-.12, -.66], [-.42, .1]] : f === 'fire' ? [[-.42, .5], [-.2, .38], [0, .56], [.2, .38], [.42, .5], [.44, .05], [.3, -.32], [0, -.66], [-.3, -.32], [-.44, .05]] : [[-.42, .5], [.42, .5], [.44, .05], [.3, -.32], [0, -.6], [-.3, -.32], [-.44, .05]];
+      A(B, ext(sp, .06, .02), face, 0, 0, 0, 0, 0, 0, k, k, 1); A(B, box(k * .12, k * .9, .03), mat(p.c || '#b8241c'), 0, -k * .04, .04); if (f === 'sky') for (const e of [-1, 1]) A(B, cone(k * .12, k * .5, 4), T, e * k * .44, k * .3, 0, 0, 0, -e * .5, 1, 1, .3); }
+    const bs = J(B, 0, k * .06, .05, UP, 0, 0); if (f !== 'moon') topper(bs, f, 0, f === 'knight' ? k * .9 : k * 1.1, T, lit, G).scale.y *= .5; return true; }
+  return false; }
+function held(H, kind, side, p, g, W, sh, hip) { if (p.named != null) { A(H, box(.014, .2, .05), mat(WHEEL[p.named % 8]), 0, -.13, .03, .3); A(H, cone(.018, .08, 4), mat(BONE), 0, -.26, .06, Math.PI); }
+  if (landHeld(H, kind, side, p, KIT.st().weap, mat(p.G || p.c || '#c0392b', p.glow || 0), mat(p.T || GOLD))) return;
+  { const S = KIT.st(), w = S.weap, T = mat(p.T || GOLD), G = mat(p.G || p.c || '#c0392b', p.glow || 0), wood = mat('#6b4526'), steel = mat('#dfe6f0'), cl = mat(p.c || '#b8241c'), L = mat(p.lit || '#ffd27a', 1);
   const MAP = { blade: 'cutlass', greatsword: 'sword', knife: 'dagger', sabre: 'cutlass', tome: 'book', grimoire: 'book' }, k = MAP[kind] || kind;
   if (['mace', 'staff', 'dagger', 'sword', 'cutlass', 'axe', 'club', 'hammer', 'spear', 'scepter', 'crossbow', 'shield', 'round', 'book', 'lantern'].includes(k)) { const B = KIT.hold(H, k, side, kind === 'greatsword' ? w * 1.35 : w);
     if (k === 'staff') { A(B, sph(.045), G, 0, 1.5 * .62 + .13, 0); A(B, tor(.07, .012), T, 0, 1.5 * .62 + .13, 0, UP); A(B, box(.012, .2, .05), cl, 0, 1.5 * .5, .03); } else if (k === 'book') { A(B, sph(.03), G, 0, 0, .04); if (kind === 'grimoire') A(B, box(.21, .03, .07), mat('#1a1410'), 0, .08, 0); }
@@ -76,7 +147,7 @@ function held(H, kind, side, p, g, W, sh, hip) { const S = KIT.st(), w = S.weap,
   else if (kind === 'totem') { const B = J(H, 0, 0, 0, .9, 0, .4); A(B, cyl(.03, .035, .5, 6), wood, 0, .14, 0); A(B, box(.1, .1, .08), cl, 0, .32, 0); for (const e of [-1, 1]) A(B, cone(.02, .12, 4), mat(BONE), e * .07, .42, 0, 0, 0, -e * .6); A(B, sph(.02), L, 0, .32, .05); }
   else if (kind === 'vial') { A(H, cyl(.03, .04, .12, 6), mat('#8fe0a0', 1), 0, -.04, .12); A(H, cyl(.015, .015, .05, 5), mat('#5c3b22'), 0, .04, .12); }
   else if (kind === 'lute') { const B = J(H, 0, 0, .06, .9, .3, .6); A(B, sph(.12), wood, 0, 0, 0, 0, 0, 0, 1, 1.3, .5); A(B, box(.03, .34, .02), mat('#4a2f1a'), 0, .3, .02); A(B, sph(.03), mat('#1a1410'), 0, 0, .06, 0, 0, 0, 1, 1, .3); A(B, box(.07, .05, .03), T, 0, .48, .02); }
-  else if (kind === 'bond') { for (let i = 0; i < 4; i++) A(H, tor(.03, .008), T, 0, -.06 - i * .05, .04, i % 2 ? 0 : UP, i % 2 ? UP : 0); A(H, sph(.05), L, 0, -.3, .04); } }
+  else if (kind === 'bond') { for (let i = 0; i < 4; i++) A(H, tor(.03, .008), T, 0, -.06 - i * .05, .04, i % 2 ? 0 : UP, i % 2 ? UP : 0); A(H, sph(.05), L, 0, -.3, .04); } } }
 // o.gear: { head, chest, legs, feet, neck, ring } each a piece (a set with a rarity), or missing: then the body shows.
 // o.weapon, o.off: what is held. o.skin, o.hair: whose body it is
 export function dressed(o) { const g = new THREE.Group(), S = KIT.st(), G = o.gear || {}, r = S.limb, hip = S.leg, sh = hip + S.torso, R = S.head, W = S.sw * .95, skin = o.skin || '#d9a47c', sk = mat(skin), area = STYLES[o.area || 'vale'];
@@ -148,6 +219,7 @@ export function dressed(o) { const g = new THREE.Group(), S = KIT.st(), G = o.ge
     if (ch.rar > 1) gem(g, ch, 0, hip + S.torso * .8, W * .92, 1.6); if (ch.rar > 3) for (const e of [-1, 1]) A(g, box(.012, S.torso * .5, .012), mat(ch.G, 1), e * W * .5, hip + S.torso * .62, W * .88, 0, 0, e * .2); }
   const hs = KIT.armsOf(g, W, r, sh, up, fore, hm, { '-1': [-.15, .32, -.5], '1': [-.3, .55, -1.0] });
   if (ch && (ch.kind === 'robe' || ch.kind === 'silk')) for (const s of [-1, 1]) A(hs[s].parent, cone(r * 1.9, S.torso * .4, 8), mat(ch.kind === 'robe' ? ch.a : ch.c), 0, -S.torso * .34, 0, Math.PI);
+  if (ch && ch.named != null) { A(g, tor(W * 1.04, r * .32), mat(WHEEL[ch.named % 8]), 0, hip + S.torso * .62, 0, UP, .55, 0, 1, .8, 1); for (let i = -1; i <= 1; i++) A(g, cone(r * .3, r * 1.1, 4), mat(BONE), i * W * .3, sh - S.torso * .12 - Math.abs(i) * r * .2, W * .84, Math.PI); }   // a boss's own piece: its sash and its teeth
   if (o.weapon) held(hs[1], o.weapon, 1, G.weapon || ch || {}, g, W, sh, hip); if (o.off) held(hs[-1], o.off, -1, G.off || ch || {}, g, W, sh, hip);
   // ---- neck and ring
   if (G.neck) { A(g, tor(R * .52, R * .04), mat(G.neck.T), 0, sh + R * .1, R * .1, UP - .5); A(g, sph(R * .13), mat(G.neck.G || G.neck.T, G.neck.glow), 0, sh - R * .26, W * .86, 0, 0, 0, 1, 1.3, .5); }
@@ -184,6 +256,8 @@ export const GEAR_SAMPLES = {};
   for (const area of Object.keys(STYLES)) if (area !== 'vale') for (const wear of ['plate', 'leather', 'cloth']) for (const [ci, ctx] of ['story', 'dungeon', 'craft'].entries()) SETS[area][wear][ctx].forEach((st, i) => { const who = n++; GEAR_SAMPLES['Sets ' + area + ': ' + st.n + ' (' + wear + ')'] = () => { const p = P(st, 1 + ci); return dressed({ area, ...WHO[who % WHO.length], gear: { head: p, chest: p, legs: p, feet: p, neck: p, ring: p }, weapon: HW[wear][(ci * 2 + i) % 3], off: HO[wear][(ci * 2 + i) % 3] }); }; });
   for (const [i, k] of ['mace', 'staff', 'bow', 'blade', 'greatsword', 'wraps', 'dagger', 'rapier', 'wand'].entries()) GEAR_SAMPLES['Weapon: ' + k] = () => { const p = P(SETS.crown.plate.craft[0], 3); return dressed({ area: 'crown', gear: { chest: p, legs: p, feet: p, weapon: p }, weapon: k }); };
   for (const [i, k] of ['shield', 'tome', 'orb', 'quiver', 'sabre', 'charm', 'relic', 'totem', 'knife', 'vial', 'lute', 'grimoire', 'bond'].entries()) GEAR_SAMPLES['Off-hand: ' + k] = () => { const p = P(SETS.moon.cloth.craft[1], 3); return dressed({ area: 'moon', gear: { chest: p, legs: p, feet: p, off: p }, off: k }); };
+  for (const [area, wear] of [['vale', 'plate'], ['weald', 'leather'], ['marsh', 'cloth'], ['grave', 'plate'], ['north', 'plate'], ['ember', 'plate'], ['brass', 'plate'], ['coast', 'leather'], ['deep', 'cloth'], ['lamp', 'cloth'], ['void', 'cloth'], ['moon', 'cloth'], ['sky', 'leather']]) for (const [k, off] of [['blade', 'shield'], ['greatsword', null], ['mace', 'shield'], ['staff', null], ['dagger', 'knife'], ['bow', null], ['wand', 'sabre'], ['rapier', null]]) GEAR_SAMPLES['Arms ' + area + ': ' + k] = () => { const p = P(SETS[area][wear].story[0], k === 'greatsword' ? 4 : 2); return dressed({ area, gear: { chest: p, legs: p, feet: p, weapon: p, off: p }, weapon: k, off }); };
+  GEAR_SAMPLES['Named: a boss\'s own'] = () => { const p = { ...P(SETS.grave.plate.dungeon[0], 3), named: 5 }; return dressed({ area: 'grave', gear: { head: p, chest: p, legs: p, feet: p, weapon: p }, weapon: 'mace' }); };
   for (let rar = 0; rar < 5; rar++) GEAR_SAMPLES['Rarity: Hedge Knight ' + RN[rar]] = () => wearing('vale', 'plate', 'story', 1, rar);
   GEAR_SAMPLES['Slots: nothing on'] = () => dressed({ area: 'vale' }); const w = P(SETS.vale.leather.story[1], 1), k = P(SETS.vale.plate.craft[1], 3), v = P(SETS.vale.cloth.craft[1], 2);
   GEAR_SAMPLES['Slots: boots and legs only'] = () => dressed({ area: 'vale', gear: { legs: w, feet: w } }); GEAR_SAMPLES['Slots: chest added'] = () => dressed({ area: 'vale', gear: { legs: w, feet: w, chest: w } }); GEAR_SAMPLES['Slots: head added'] = () => dressed({ area: 'vale', gear: { legs: w, feet: w, chest: w, head: w }, weapon: 'crossbow' }); GEAR_SAMPLES['Slots: three sets mixed'] = () => dressed({ area: 'vale', gear: { head: k, chest: w, legs: v, feet: k, neck: v, ring: k }, weapon: 'axe', off: 'round' }); }

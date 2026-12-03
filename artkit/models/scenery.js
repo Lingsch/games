@@ -255,7 +255,11 @@ const mixOf = S => MIX[S.id] || [['pine', { leaves: [shade(S.leaf, .8), S.leaf, 
 // v: which of the three shapes of this kind (the game sorts each kind's trees into three lists): as drawn, tall and narrow and
 // leaning, low and broad and turned
 export function treeOf(S, which = 0, v = 0) { const g = Gp(), [sp, o] = mixOf(S)[which], B = Gp(); SP[sp](B, S, o); g.add(B); B.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(B), want = [4.6, 4.2, 3.4][which], k = want / (bb.max.y || 1), V = [[1, 1, 0, 0], [.84, 1.24, 2.1, .07], [1.2, .8, 4.2, -.05]][v % 3];
-  B.scale.set(k * V[0], k * V[1], k * V[0]); B.rotation.set(0, V[2], V[3]); return g; }
+  B.scale.set(k * V[0], k * V[1], k * V[0]); B.rotation.set(0, V[2], V[3]); const bark = mat(shade(S.wood, .78)), top = want * V[1];
+  // the second of a kind is an old one: roots gripping the ground and the stub of a limb it lost. The third has a young one coming up beside it and a stone at its foot
+  if (v % 3 === 1) { for (let i = 0; i < 3; i++) A(g, cone(.16, .9, 4), bark, Math.cos(i * 2.1 + .5) * .42, .1, Math.sin(i * 2.1 + .5) * .42, UP - .25, 0, -(i * 2.1 + .5) - UP, 1, 1, .7); A(g, c5(.07, .11, .8, 5), bark, -.32, top * .34, .1, 0, 0, 1.0); A(g, cone(.07, .2, 5), bark, -.72, top * .34 + .26, .1, 0, 0, 1.0); }
+  else if (v % 3 === 2) { const x = 1.15, h = top * .3; A(g, c5(.035, .06, h, 5), bark, x, h / 2, .5, 0, 0, -.06); if (which === 0) A(g, cone(.34, h * .9, 6), mat(shade(S.leaf, .92)), x + .02, h * 1.1, .5); else if (which === 1) A(g, ico(.36), mat(shade(S.leaf, 1.08)), x + .03, h + .2, .5, 0, 1, 0, 1, .9, 1); else for (const e of [-1, 1]) A(g, c5(.02, .035, h * .5, 4), bark, x + e * .12, h + .12, .5, 0, 0, -e * .7); A(g, ico(.3), mat(S.stone), -.7, .12, .55, 0, .7, 0, 1.3, .6, 1); }
+  return g; }
 
 // ================= for the sample page
 export const SCENE_SAMPLES = {};
@@ -265,4 +269,5 @@ export const SCENE_SAMPLES = {};
   for (const s of ['vale', 'grave', 'north', 'coast', 'weald', 'crown']) for (let v = 8; v < 12; v++) P['House ' + (v + 1) + ' (' + s + ')'] = () => house(STYLES[s], v, O[v - 8]);
   for (const s of ['weald', 'marsh', 'ash', 'grave', 'crown', 'deep', 'sky', 'moon']) for (const v of [0, 3]) P['House ' + (v + 1) + ' (' + s + ')'] = () => house(STYLES[s], v, O[v]);
   for (const s in STYLES) for (let i = 0; i < 3; i++) P['Trees: ' + s + ' ' + ['needle', 'leaf', 'bare'][i]] = () => treeOf(STYLES[s], i);
+  for (const s of ['vale', 'north', 'moon']) for (let i = 0; i < 3; i++) for (let v = 0; v < 3; v++) P['Tree kinds: ' + s + ' ' + ['needle', 'leaf', 'bare'][i] + ' ' + (v + 1)] = () => treeOf(STYLES[s], i, v);
   for (const s of ['vale', 'north', 'coast', 'grave', 'crown', 'ash']) { P['Town wall (' + s + ')'] = () => { const g = Gp(); for (let i = 0; i < 3; i++) { const w = wall(STYLES[s], 'human', 3.4); w.position.x = (i - 1) * 3.4; g.add(w); } return g; }; P['Town tower (' + s + ')'] = () => tower(STYLES[s], 'human'); } }

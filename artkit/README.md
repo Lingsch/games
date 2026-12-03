@@ -165,3 +165,20 @@ landmark (Build 18j). `scenekit.js` puts the art layer's builders there while th
   has a cooldown of twelve seconds or more, or a cast of two seconds or more.
 - A new ability with no entry in `icons.js` still gets its emoji's pictograph, and may then share: give it a line there.
 
+
+## The last pieces (2026-12-03, art version 25)
+After the dev chat's Builds 18k and 18l the art layer answers every scenery hook the game has.
+- **Town, ruin and dungeon pieces** (`models/townbits.js`): `town:lamp|barrel|crate|bench|flowers|fence|cart|tree|cells|temple|bank`,
+  `ruinwall` (also `dungeon:wall`), `pillar`, `dungeon:keephall|cryptdoor|minehead|hut|support|lantern`. Each is built to the
+  size of the game's own piece and in the land's colours; ruin walls carry moss, snow or a little light by land.
+- **Ground** (`scenekit.js`, `HOOKS.ground`): each land gets a ground picture by kind (grass, sand, snow, marsh, dust, rock; dungeons
+  get flagstones) and patchy colour over the game's own colours. The game lays a ground picture once over the whole land unless the
+  picture says otherwise, so the hook reads the land's size from the points it is asked to colour and sets `map.repeat` itself.
+  Known gap: with the art switched off inside a dungeon the floor keeps the art's picture until the dungeon is entered again.
+- **Trees**: the second of each kind is an old tree (roots, the stub of a lost limb), the third has a sapling and a stone at its foot.
+- **Weapons by land** (`models/gear.js`, `FAM`, `guard`, `topper`, `landHeld`): 13 families of smithing (knight, wild, bog, bone, frost,
+  fire, gear, sea, crystal, lamp, void, moon, sky) each with its own blade, guard, mace/staff/wand head, bow tips and shield. A set
+  knows its land (`set.land`). Legendary weapons carry a vein of light and three motes; a boss's own piece (`item.named`) carries a
+  sash and teeth on the chest and a ribbon on the weapon.
+- **Other players** (`gearkit.js`, `fakeGear`): every fake player is dressed for their level in one set of the land that level
+  belongs to, with a weapon of their trade. One new look is built per tick, so a crowd arrives a few at a time.
