@@ -11,6 +11,7 @@ import { groundMesh } from './zones.js';
 import { houseGeo } from './town.js';
 import { INSTANCES, DBOSSES, FINALS, buildInstance } from './dungeons.js';
 import { NODES } from './crafting.js';
+import { addChunkedV } from './scenevar.js';
 const O = [0, 0, 0];
 const sm = t => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
 const segD = (x, z, [ax, az, bx, bz]) => { const dx = bx - ax, dz = bz - az, L = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / L)); return Math.hypot(x - ax - dx * t, z - az - dz * t); };
@@ -153,7 +154,7 @@ export function defineZone(key, spec) {
       for (let i = 0; i < lists.length; i++) { const [, ch, s0, s1, hiOnly] = sc.kinds[i]; acc += ch * (sc.mask ? sc.mask(x, z, N, i) : 1); if (r < acc && (!hiOnly || h > (spec.hiH ?? 11))) { lists[i].push([x, h - .2, z, rng() * 6.3, 0, 0, s0 + rng() * (s1 - s0)]); placed = true; break; } }
       if (!placed && sc.tuft && r < acc + .25) { tufts.push([x, h - .05, z, rng() * 6.3, 0, 0, .6 + rng() * .6]); tcol.push(tc.clone().multiplyScalar(.85 + rng() * .3)); }
     }
-    lists.forEach((l, i) => { const [g, , , , , arg] = sc.kinds[i]; addChunked(GEO[g](arg), propMat, l, .04); });
+    lists.forEach((l, i) => { const [g, , , , , arg] = sc.kinds[i]; addChunkedV(['geo:' + g, g], () => GEO[g](arg), propMat, l, .04); });
     if (tufts.length) { const gg = new THREE.PlaneGeometry(1, .75); gg.translate(0, .37, 0); const g2 = gg.clone().rotateY(Math.PI / 2), tuft = new THREE.BufferGeometry();
       for (const k of ['position', 'normal', 'uv']) tuft.setAttribute(k, new THREE.BufferAttribute(new Float32Array([...gg.attributes[k].array, ...g2.attributes[k].array]), gg.attributes[k].itemSize));
       tuft.setIndex([...gg.index.array, ...Array.from(g2.index.array, i => i + 4)]);
@@ -198,7 +199,7 @@ export function defineDungeon(d) {
     const [l0, l1] = d.lvl, nP = pl.packs.length;
     const packs = pl.packs.map(([x, z], i) => { const L = Math.round(l0 + (l1 - l0) * i / Math.max(1, nP - 1)), n = d.raid ? 4 : 2 + (i % 2); return [x, z, Array.from({ length: n }, () => pk(d.mobs)), [L, L]]; });
     const bosses = d.bosses.map((b, i) => { const [x, z] = pl.bosses[i === d.bosses.length - 1 ? pl.bosses.length - 1 : i]; return [x, z, b, Math.round(l0 + (l1 - l0) * (i + 1) / d.bosses.length), i === d.bosses.length - 1]; });
-    const w = buildInstance(seed, { name: d.name, floor: d.floor, rock: d.rock, walls: d.walls !== false, fog: d.fog, light: d.light ?? .5, exitTo: d.parent, exitLabel: d.exitLabel || 'Back outside',
+    const w = buildInstance(seed, { name: d.name, plan: d.plan, floor: d.floor, rock: d.rock, walls: d.walls !== false, fog: d.fog, light: d.light ?? .5, exitTo: d.parent, exitLabel: d.exitLabel || 'Back outside',
       rects: pl.rects, doors: pl.doors, props: pl.props.map(([x, z]) => [x, z, () => GEO[d.prop || 'lantern'](d.propArg)]), packs, bosses });
     if (d.raid) for (const s of world.spawns) { s.elite = true; s.raid12 = true; }
     return w;

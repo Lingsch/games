@@ -7,9 +7,20 @@ const C = THREE, TAU = Math.PI * 2;
 // indexed; position, normal, color and glow, like build() makes). Every tree, rock, wall and building the zones are made of
 // asks it first, with the zone being built; nothing there, or nothing returned, and the game's own shape is used.
 export const SCENERY = {};
+// Build 18k: trees and rocks in variants. A call made inside withVariant(v, ...) hands the hook the variant number as one
+// more argument after the game's own: pine(zone, snow, v), oak(zone, v), rock(zone, c1, c2, v), palm(zone, v), geo:<key>(zone, arg, v).
+let VAR = null;
+export function withVariant(v, fn) { const o = VAR; VAR = v; try { return fn(); } finally { VAR = o; } }
+// how many variants to split a list into: SCENERY.variants[name] (or .default), 3 if the art layer hooks it, 1 if not
+export function variantsFor(...names) {
+  const hooked = names.some(n => SCENERY[n]); if (!hooked) return 1;
+  const V = SCENERY.variants || {};
+  for (const n of names) if (V[n] != null) return Math.max(1, V[n] | 0);
+  return Math.max(1, (V.default ?? 3) | 0);
+}
 export function sceneryTry(name, args) {
   const f = SCENERY[name]; if (!f) return null;
-  try { return f(globalThis.__G?.S?.zone, ...args) || null; } catch (e) { console.warn('scenery hook failed:', name, e); return null; }
+  try { return f(globalThis.__G?.S?.zone, ...(VAR == null ? args : [...args, VAR])) || null; } catch (e) { console.warn('scenery hook failed:', name, e); return null; }
 }
 export const sceneryHook = (name, fn) => function (...a) { return sceneryTry(name, a) || fn.apply(this, a); };
 

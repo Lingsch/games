@@ -8,6 +8,7 @@ import * as M from './models.js';
 import { build, P, T, Cone, Cyl, Box, Dod, Sph, Oct } from './models.js';
 import * as CO from './coastmodels.js';
 import { H, HN, hgt, world, addWall, linkDoors, mergeBuilt, mat4, meshWithOutline, ruinWallGeo, pillarGeo, campVisual, registerZone, zoneMarker, depthAt } from './world.js';
+import { addChunkedV } from './scenevar.js';
 const O = [0, 0, 0];
 
 // ---------- water ----------
@@ -213,7 +214,7 @@ registerZone('coast', seed => {
     else if (h > 5 && r < .05) rocks.push([x, h - .3, z, rng() * 6.3, 0, 0, .8 + rng() * 1.2]);
     else if (h > 1.8 && r < .5) { tufts.push([x, h - .05, z, rng() * 6.3, 0, 0, .7 + rng() * .7]); tcol.push(new THREE.Color(.62, .66, .36)); }
   }
-  addChunked(CO.palmGeo(), propMat, palms, .04); addChunked(M.rockGeo('#8a8478', '#6c8a46'), propMat, rocks, .04);
+  addChunkedV('palm', () => CO.palmGeo(), propMat, palms, .04); addChunkedV('rock', () => M.rockGeo('#8a8478', '#6c8a46'), propMat, rocks, .04);
   { const gg = new THREE.PlaneGeometry(1, .75); gg.translate(0, .37, 0); const g2 = gg.clone().rotateY(Math.PI / 2), tuft = new THREE.BufferGeometry();
     for (const k of ['position', 'normal', 'uv']) tuft.setAttribute(k, new THREE.BufferAttribute(new Float32Array([...gg.attributes[k].array, ...g2.attributes[k].array]), gg.attributes[k].itemSize));
     tuft.setIndex([...gg.index.array, ...Array.from(g2.index.array, i => i + 4)]);

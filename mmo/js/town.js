@@ -28,24 +28,37 @@ export function houseGeo({ w = 6, d = 5, h = 3.4, wall = '#d8cdb5', trim = '#5a3
   if (sign) parts.push(P(T(Box(.1, .1, 1.2), w / 2 - .6, 2.7, d / 2 + .6), 0, O, trim), P(T(Box(.08, .8, 1), w / 2 - .6, 2.2, d / 2 + .95), 0, O, sign));
   return build(parts);
 }
-const lamp = () => build([P(T(Cyl(.08, .11, 3, 6), 0, 1.5), 0, O, '#2a2a30'), P(T(Box(.5, .55, .5), 0, 3.2), 0, O, '#ffcf6a', 1.8), P(T(Cone(.45, .35, 4), 0, 3.6, 0, 0, Math.PI / 4), 0, O, '#2a2a30')]);
-const barrel = () => build([P(T(Cyl(.38, .38, .9, 8), 0, .45), 0, O, '#7a5a36'), P(T(Cyl(.4, .4, .08, 8), 0, .2), 0, O, '#3a3a40'), P(T(Cyl(.4, .4, .08, 8), 0, .7), 0, O, '#3a3a40')]);
-const crate = () => build([P(T(Box(.8, .8, .8), 0, .4), 0, O, '#9a7a4a'), P(T(Box(.82, .1, .82), 0, .8), 0, O, '#6b4a2e')]);
-const bench = () => build([P(T(Box(1.8, .1, .45), 0, .5), 0, O, '#7a5a36'), ...[-.7, .7].map(x => P(T(Box(.1, .5, .4), x, .25), 0, O, '#5a3e28'))]);
-const flowers = () => build([P(T(Box(2.2, .3, .9), 0, .15), 0, O, '#6b4a2e'), ...[-.8, -.3, .2, .7].map((x, i) => P(T(Sph(.28, 5, 4), x, .45, (i % 2) * .2 - .1), 0, O, ['#e04a6a', '#ffd34d', '#c88aff', '#ff8a3a'][i], .3))]);
-const fence = len => build([...Array(Math.max(2, Math.round(len / 1.2) + 1)).keys()].map(i => P(T(Box(.12, .9, .12), -len / 2 + i * len / Math.max(1, Math.round(len / 1.2)), .45), 0, O, '#8a6a44')).concat([P(T(Box(len, .1, .08), 0, .7), 0, O, '#8a6a44'), P(T(Box(len, .1, .08), 0, .35), 0, O, '#8a6a44')]));
-const cart = () => build([P(T(Box(1.6, .5, 2.6), 0, .8), 0, O, '#7a5a36'), ...[-1, 1].map(s => P(T(Cyl(.5, .5, .12, 10), s * .85, .5, -.4, 0, 0, Math.PI / 2), 0, O, '#4a3322')), P(T(Box(.1, .1, 1.8), .3, .6, 2), 0, O, '#5a3e28'), P(T(Dod(.4), 0, 1.3, .3), 0, O, '#c8a050')]);
-const tree = () => build([P(T(Cyl(.18, .25, 2.2, 6), 0, 1.1), 0, O, '#5a3e28'), P(T(Dod(1.3), 0, 2.9), 0, O, '#c8782a'), P(T(Dod(.9), .6, 3.5, .3), 0, O, '#d89a3a')]);
-const cells = () => build([P(T(Box(9.5, .3, 3.4), 0, .15), 0, O, '#6d685f'), P(T(Box(9.5, .25, 3.4), 0, 2.9), 0, O, '#4a4652'), P(T(Box(9.5, 2.9, .3), 0, 1.45, -1.6), 0, O, '#7d786e'),
+const lamp0 = () => build([P(T(Cyl(.08, .11, 3, 6), 0, 1.5), 0, O, '#2a2a30'), P(T(Box(.5, .55, .5), 0, 3.2), 0, O, '#ffcf6a', 1.8), P(T(Cone(.45, .35, 4), 0, 3.6, 0, 0, Math.PI / 4), 0, O, '#2a2a30')]);
+const barrel0 = () => build([P(T(Cyl(.38, .38, .9, 8), 0, .45), 0, O, '#7a5a36'), P(T(Cyl(.4, .4, .08, 8), 0, .2), 0, O, '#3a3a40'), P(T(Cyl(.4, .4, .08, 8), 0, .7), 0, O, '#3a3a40')]);
+const crate0 = () => build([P(T(Box(.8, .8, .8), 0, .4), 0, O, '#9a7a4a'), P(T(Box(.82, .1, .82), 0, .8), 0, O, '#6b4a2e')]);
+const bench0 = () => build([P(T(Box(1.8, .1, .45), 0, .5), 0, O, '#7a5a36'), ...[-.7, .7].map(x => P(T(Box(.1, .5, .4), x, .25), 0, O, '#5a3e28'))]);
+const flowers0 = () => build([P(T(Box(2.2, .3, .9), 0, .15), 0, O, '#6b4a2e'), ...[-.8, -.3, .2, .7].map((x, i) => P(T(Sph(.28, 5, 4), x, .45, (i % 2) * .2 - .1), 0, O, ['#e04a6a', '#ffd34d', '#c88aff', '#ff8a3a'][i], .3))]);
+const fence0 = len => build([...Array(Math.max(2, Math.round(len / 1.2) + 1)).keys()].map(i => P(T(Box(.12, .9, .12), -len / 2 + i * len / Math.max(1, Math.round(len / 1.2)), .45), 0, O, '#8a6a44')).concat([P(T(Box(len, .1, .08), 0, .7), 0, O, '#8a6a44'), P(T(Box(len, .1, .08), 0, .35), 0, O, '#8a6a44')]));
+const cart0 = () => build([P(T(Box(1.6, .5, 2.6), 0, .8), 0, O, '#7a5a36'), ...[-1, 1].map(s => P(T(Cyl(.5, .5, .12, 10), s * .85, .5, -.4, 0, 0, Math.PI / 2), 0, O, '#4a3322')), P(T(Box(.1, .1, 1.8), .3, .6, 2), 0, O, '#5a3e28'), P(T(Dod(.4), 0, 1.3, .3), 0, O, '#c8a050')]);
+const tree0 = () => build([P(T(Cyl(.18, .25, 2.2, 6), 0, 1.1), 0, O, '#5a3e28'), P(T(Dod(1.3), 0, 2.9), 0, O, '#c8782a'), P(T(Dod(.9), .6, 3.5, .3), 0, O, '#d89a3a')]);
+const cells0 = () => build([P(T(Box(9.5, .3, 3.4), 0, .15), 0, O, '#6d685f'), P(T(Box(9.5, .25, 3.4), 0, 2.9), 0, O, '#4a4652'), P(T(Box(9.5, 2.9, .3), 0, 1.45, -1.6), 0, O, '#7d786e'),
   ...[...Array(20).keys()].map(i => P(T(Box(.08, 2.6, .08), -4.6 + i * .48, 1.45, 1.6), 0, O, '#2a2a30')), ...[-2.4, 0, 2.4].map(x => P(T(Box(.15, 2.6, 3.2), x, 1.45), 0, O, '#7d786e')), P(T(Box(9.5, .12, .1), 0, 2.7, 1.6), 0, O, '#2a2a30')]);
-const temple = () => build([P(T(Box(7, 5, 10), 0, 2.5), 0, O, '#d8d2c4'), P(T(Box(7.4, .5, 10.4), 0, .25), 0, O, '#9a948a'),
+const temple0 = () => build([P(T(Box(7, 5, 10), 0, 2.5), 0, O, '#d8d2c4'), P(T(Box(7.4, .5, 10.4), 0, .25), 0, O, '#9a948a'),
   P(T(Box(6.95, 4.95, 4.95), 0, 5, 0, Math.PI / 4), 0, O, '#d8d2c4'), ...[-1, 1].map(sg => P(T(Box(7.6, .25, 5.4 * 1.414 / 1.414 * 1.05), 0, 5 + 2.5 + .1, sg * 2.5, sg * Math.PI / 4), 0, O, '#3a5a8a')),
   P(T(Box(2.2, 5, 2.2), 0, 8.5, 4), 0, O, '#d8d2c4'), P(T(Cone(1.8, 3, 4), 0, 12.5, 4, 0, Math.PI / 4), 0, O, '#3a5a8a'), P(T(Oct(.5), 0, 14.4, 4), 0, O, '#ffd34d', 1.2),
   P(T(Box(1.6, 2.8, .15), 0, 1.4, 5.05), 0, O, '#4a3322'), ...[-2.5, 2.5].map(x => P(T(Cyl(.35, .4, 4.5, 8), x, 2.25, 5.6), 0, O, '#e8e2d4')), P(T(Box(6.4, .4, 1.6), 0, 4.6, 5.4), 0, O, '#c8c2b4'),
   ...[-2.5, 2.5].flatMap(z => [-1, 1].map(x => P(T(Box(.08, 1.6, .7), x * 3.55, 2.8, z, 0, 0, 0), 0, O, '#8ac0ff', .5)))]);
-const bank = () => build([P(T(Box(7, 4.2, 6), 0, 2.1), 0, O, '#c8c2b4'), P(T(Box(7.6, .6, 6.6), 0, 4.5), 0, O, '#9a948a'), P(T(Box(7, .4, 6), 0, 5), 0, O, '#b8b2a4'),
+const bank0 = () => build([P(T(Box(7, 4.2, 6), 0, 2.1), 0, O, '#c8c2b4'), P(T(Box(7.6, .6, 6.6), 0, 4.5), 0, O, '#9a948a'), P(T(Box(7, .4, 6), 0, 5), 0, O, '#b8b2a4'),
   P(T(Box(6.95, 3, 3), 0, 5.1, 0, Math.PI / 4, 0, 0, 1, .55, 1), 0, O, '#9a948a'), ...[-2.6, -.9, .9, 2.6].map(x => P(T(Cyl(.28, .32, 4, 8), x, 2, 3.6), 0, O, '#e8e2d4')), P(T(Box(7.4, .4, 1.4), 0, 4.2, 3.5), 0, O, '#b8b2a4'),
   P(T(Box(1.4, 2.4, .12), 0, 1.2, 3.02), 0, O, '#3a2a1c'), P(T(Oct(.45), 0, 6.3, 3.3), 0, O, '#ffd34d', 1)]);
+
+// Build 18k: the scenery hook (models.js SCENERY)
+const lamp = M.sceneryHook('town:lamp', lamp0);
+const barrel = M.sceneryHook('town:barrel', barrel0);
+const crate = M.sceneryHook('town:crate', crate0);
+const bench = M.sceneryHook('town:bench', bench0);
+const flowers = M.sceneryHook('town:flowers', flowers0);
+const fence = M.sceneryHook('town:fence', fence0);
+const cart = M.sceneryHook('town:cart', cart0);
+const tree = M.sceneryHook('town:tree', tree0);
+const cells = M.sceneryHook('town:cells', cells0);
+const temple = M.sceneryHook('town:temple', temple0);
+const bank = M.sceneryHook('town:bank', bank0);
 // lays out everything inside the walls; returns merged items, and adds collision. tx,tz: town center
 export function buildTown(tx, tz, rng, items) {
   const box = (x, z, w, d, ry = 0) => {   // solid collision footprint, rotated

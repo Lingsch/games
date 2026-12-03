@@ -39,6 +39,7 @@ import './house10.js';
 import './vhorun10.js';
 import './ai10.js';
 import './look10.js';
+import * as Look18 from './look18.js';   // Build 18k: the gear-look wardrobe
 import './pvp10.js';
 import './holiday10.js';
 import './sky11.js';
@@ -115,7 +116,7 @@ import './talk18L4.js';    // Build 18i: lengthening, hand-written side quests (
 import './script18.js';    // Build 18: Rod's script edits, placed last
 
 UI.init();
-window.__G = { S, Game, Cb, UI, Sea, world, Rep, Social, X, Vale6, Raid, P8, SCENERY: Scenery18.SCENERY, rebuildScenery: Scenery18.rebuildScenery }; // a handle for testing from the console (and the art layer)
+window.__G = { S, Game, Cb, UI, Sea, world, Rep, Social, X, Vale6, Raid, P8, SCENERY: Scenery18.SCENERY, rebuildScenery: Scenery18.rebuildScenery, shownGear: Look18.shownGear }; // a handle for testing from the console (and the art layer)
 generateWorld(7);                 // a backdrop for the title screen
 UI.showTitle();
 document.getElementById('load').remove();

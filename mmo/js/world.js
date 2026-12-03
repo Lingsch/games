@@ -7,6 +7,7 @@ import { WH, setWH, TAU, clamp, lerp, smooth, mulberry32, makeNoise } from './co
 import { worldGroup, toon, detailTex, grassTex, uTime, addInstanced, addChunked, propMat, propOutline, chunkGround } from './render.js';
 import * as M from './models.js';
 import { build, P, T, Cone, Cyl, Box, Dod, Sph, Oct } from './models.js';
+import { addChunkedV } from './scenevar.js';
 const O = [0, 0, 0];
 
 export let HN = 2 * WH + 1;
@@ -130,9 +131,12 @@ export const mat4 = (x, y, z, ry = 0, s = 1) => new THREE.Matrix4().compose(new 
 export function meshWithOutline(geo, thick, parent = worldGroup) {
   const g = new THREE.Group(); g.add(new THREE.Mesh(geo, propMat), new THREE.Mesh(geo, propOutline(thick))); parent.add(g); return g;
 }
-export const ruinWallGeo = (len, h) => build([P(T(Box(len, h, .9), 0, h / 2), 0, O, '#6f6a72'), P(T(Box(len + .1, .25, 1.05), 0, h), 0, O, '#57525a'),
+const ruinWallGeo0 = (len, h) => build([P(T(Box(len, h, .9), 0, h / 2), 0, O, '#6f6a72'), P(T(Box(len + .1, .25, 1.05), 0, h), 0, O, '#57525a'),
   ...[-1, 1].map(s => P(T(Dod(.45), s * len * .3, h + .1, .1), 0, O, '#57525a'))]);
-export const pillarGeo = (h) => build([P(T(Cyl(.45, .55, h, 7), 0, h / 2), 0, O, '#7a7480'), P(T(Box(1.2, .35, 1.2), 0, h + .15), 0, O, '#5e5864'), P(T(Box(1.3, .3, 1.3), 0, .15), 0, O, '#5e5864')]);
+const pillarGeo0 = (h) => build([P(T(Cyl(.45, .55, h, 7), 0, h / 2), 0, O, '#7a7480'), P(T(Box(1.2, .35, 1.2), 0, h + .15), 0, O, '#5e5864'), P(T(Box(1.3, .3, 1.3), 0, .15), 0, O, '#5e5864')]);
+// Build 18k: the scenery hook (models.js SCENERY): ruin walls (also every dungeon's walls) and pillars
+export const ruinWallGeo = M.sceneryHook('ruinwall', ruinWallGeo0);
+export const pillarGeo = M.sceneryHook('pillar', pillarGeo0);
 
 export function disposeWorld() { worldGroup.traverse(o => { if (o.geometry) o.geometry.dispose(); }); worldGroup.clear(); world.walls = []; world.spawns = []; world.doors = []; }
 
@@ -348,8 +352,8 @@ function generateVale(seed) {
     if ((reg === 3 && rng() < .7) || clear(x, z)) continue;
     tufts.push([x, hgt(x, z) - .05, z, rng() * 6.3, 0, 0, .7 + rng() * .8]); tcol.push(tuftCol[reg]);
   }
-  addChunked(M.pineGeo(false), propMat, lists.pine, .05); addChunked(M.oakGeo(), propMat, lists.oak, .05); addChunked(M.deadGeo(), propMat, lists.dead, .03);
-  addChunked(M.rockGeo('#827c72', '#6c8a46'), propMat, lists.rock, .04); addChunked(M.rockGeo('#6a6670', '#55515a'), propMat, lists.grock, .04);
+  addChunkedV('pine', () => M.pineGeo(false), propMat, lists.pine, .05); addChunkedV('oak', () => M.oakGeo(), propMat, lists.oak, .05); addChunkedV('dead', () => M.deadGeo(), propMat, lists.dead, .03);
+  addChunkedV('rock', () => M.rockGeo('#827c72', '#6c8a46'), propMat, lists.rock, .04); addChunkedV('rock', () => M.rockGeo('#6a6670', '#55515a'), propMat, lists.grock, .04);
   // trees block movement a little: big trunks only
   world.trees = [...lists.pine, ...lists.oak].map(t => ({ x: t[0], z: t[2], r: .45 * t[6] }));
   {

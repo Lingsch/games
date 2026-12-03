@@ -99,18 +99,25 @@ export const FINALS = ['varro', 'syra', 'seln', 'korr'];
 export const dungeonOf = k => Object.keys(DBOSSES).find(d => DBOSSES[d].includes(k));
 
 // ---------- static models ----------
-const keepHallGeo = () => build([P(T(Box(16, 6, 11), 0, 3), 0, O, '#6e665c'), P(T(Box(16.6, .5, 11.6), 0, 6.2), 0, O, '#55504a'),
+const keepHallGeo0 = () => build([P(T(Box(16, 6, 11), 0, 3), 0, O, '#6e665c'), P(T(Box(16.6, .5, 11.6), 0, 6.2), 0, O, '#55504a'),
   P(T(Cone(10.5, 4, 4), 0, 8.4, 0, 0, Math.PI / 4, 0, 1, 1, .72), 0, O, '#7a2a20'), P(T(Box(3, 3.6, .3), 0, 1.8, 5.6), 0, O, '#2a1f16'),
   ...[-6, 6].map(x => P(T(Box(1.2, 2.2, .2), x, 3.6, 5.6), 0, O, '#2a2a30')), P(T(Box(.15, 2.6, .15), 0, 7.6, 5.4), 0, O, '#4a3322'), P(T(Box(1.6, 1, .05), .8, 8.4, 5.4), 0, O, '#d8b24a')]);
 const banner = c => build([P(T(Cyl(.08, .08, 4.5, 5), 0, 2.25), 0, O, '#4a3322'), P(T(Box(1.1, 1.6, .05), .55, 3.6), 0, O, c)]);
-const cryptDoorGeo = () => build([P(T(Box(7, 5.5, 4.5), 0, 2.75), 0, O, '#5e5966'), P(T(Cone(5, 2.4, 4), 0, 6.7, 0, 0, Math.PI / 4, 0, 1, 1, .7), 0, O, '#4a4652'),
+const cryptDoorGeo0 = () => build([P(T(Box(7, 5.5, 4.5), 0, 2.75), 0, O, '#5e5966'), P(T(Cone(5, 2.4, 4), 0, 6.7, 0, 0, Math.PI / 4, 0, 1, 1, .7), 0, O, '#4a4652'),
   P(T(Box(2.4, 3.4, .3), 0, 1.7, 2.3), 0, O, '#0b0a0e'), ...[-2.6, 2.6].map(x => P(T(Cyl(.3, .35, 5.6, 6), x, 2.8, 2.3), 0, O, '#6f6a72')), P(T(Oct(.4), 0, 4.6, 2.4), 0, O, '#8dff5a', 2)]);
-const mineHeadGeo = () => build([P(T(Dod(5), 0, 2.4, -1.5, 0, 0, 0, 1.4, .9, 1), 0, O, '#5e5a64'), P(T(Box(3.4, 3.4, 1), 0, 1.7, 2.6), 0, O, '#0b0a0e'),
+const mineHeadGeo0 = () => build([P(T(Dod(5), 0, 2.4, -1.5, 0, 0, 0, 1.4, .9, 1), 0, O, '#5e5a64'), P(T(Box(3.4, 3.4, 1), 0, 1.7, 2.6), 0, O, '#0b0a0e'),
   ...[-1.9, 1.9].map(x => P(T(Box(.4, 3.8, .4), x, 1.9, 3.1), 0, O, '#5a3e28')), P(T(Box(4.4, .45, .5), 0, 3.9, 3.1), 0, O, '#5a3e28'),
   P(T(Box(1.4, .9, 2), 3.6, .45, 4.4), 0, O, '#6b4a2e'), P(T(Dod(.6), 3.6, 1.1, 4.4), 0, O, '#9a8a70'), ...[-1, 1].map(s => P(T(Box(.12, .12, 7), s * .5, .06, 6.5), 0, O, '#4a4a50'))]);
-const hutGeo = () => build([P(T(Box(3, 2.2, 3), 0, 1.1), 0, O, '#7a6448'), P(T(Cone(2.6, 1.6, 4), 0, 3, 0, 0, Math.PI / 4), 0, O, '#5a6a3a')]);
-const supportGeo = () => build([...[-1.8, 1.8].map(x => P(T(Box(.35, 4, .35), x, 2), 0, O, '#5a3e28')), P(T(Box(4.2, .4, .45), 0, 4.1), 0, O, '#5a3e28')]);
-const lanternGeo = () => build([P(T(Box(.12, 2.6, .12), 0, 1.3), 0, O, '#3a3a40'), P(T(Box(.4, .5, .4), 0, 2.7), 0, O, '#ffcf6a', 1.6)]);
+const hutGeo0 = () => build([P(T(Box(3, 2.2, 3), 0, 1.1), 0, O, '#7a6448'), P(T(Cone(2.6, 1.6, 4), 0, 3, 0, 0, Math.PI / 4), 0, O, '#5a6a3a')]);
+const supportGeo0 = () => build([...[-1.8, 1.8].map(x => P(T(Box(.35, 4, .35), x, 2), 0, O, '#5a3e28')), P(T(Box(4.2, .4, .45), 0, 4.1), 0, O, '#5a3e28')]);
+const lanternGeo0 = () => build([P(T(Box(.12, 2.6, .12), 0, 1.3), 0, O, '#3a3a40'), P(T(Box(.4, .5, .4), 0, 2.7), 0, O, '#ffcf6a', 1.6)]);
+// Build 18k: the scenery hook (models.js SCENERY)
+const keepHallGeo = M.sceneryHook('dungeon:keephall', keepHallGeo0);
+const cryptDoorGeo = M.sceneryHook('dungeon:cryptdoor', cryptDoorGeo0);
+const mineHeadGeo = M.sceneryHook('dungeon:minehead', mineHeadGeo0);
+const hutGeo = M.sceneryHook('dungeon:hut', hutGeo0);
+const supportGeo = M.sceneryHook('dungeon:support', supportGeo0);
+const lanternGeo = M.sceneryHook('dungeon:lantern', lanternGeo0);
 
 // ---------- the Vale: flatten the sites, then build them ----------
 const smooth = t => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
@@ -231,7 +238,7 @@ export function buildInstance(seed, plan) {
   const items = [];
   for (const [ax, az, bx, bz] of segs) {
     addWall(ax, az, bx, bz, .5);
-    if (plan.walls) { const len = Math.hypot(bx - ax, bz - az), ry = Math.atan2(-(bz - az), bx - ax); items.push({ geo: ruinWallGeo(len + .4, 4.5), m: mat4((ax + bx) / 2, 0, (az + bz) / 2, ry) }); }
+    if (plan.walls) { const len = Math.hypot(bx - ax, bz - az), ry = Math.atan2(-(bz - az), bx - ax); items.push({ geo: M.sceneryTry('dungeon:wall', [len + .4, 4.5, plan.plan || null]) || ruinWallGeo(len + .4, 4.5), m: mat4((ax + bx) / 2, 0, (az + bz) / 2, ry) }); }
   }
   for (const [px, pz, geo, s] of plan.props || []) items.push({ geo: geo(), m: mat4(px, hgt(px, pz), pz, 0, s || 1) });
   if (items.length) meshWithOutline(mergeBuilt(items), .05);

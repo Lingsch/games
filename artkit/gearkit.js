@@ -27,7 +27,7 @@ export function initGear(G) {
   const back = e => { if (mine(e.kind) && e.gearK0) e.kind = e.gearK0; };
   function tick() { const W = window.__G, S = W && W.S; if (!S || !S.party) return; const live = on && G.quality() !== 'low';
     for (const e of S.party) { if (!e || !e.cls) continue; if (!live) { back(e); continue; }
-      const gear = e.isHero ? S.gear && S.gear[S.heroCls] : S.ext && S.ext.cgear && S.ext.cgear[e.name]; if (!gear || !gear.chest) { back(e); continue; }   // nothing on the chest (a companion nobody has dressed): the class outfit stays
+      const gear = W.shownGear ? W.shownGear(e) : e.isHero ? S.gear && S.gear[S.heroCls] : S.ext && S.ext.cgear && S.ext.cgear[e.name];   // dev chat, Build 18k: the wardrobe's chosen looks if (!gear || !gear.chest) { back(e); continue; }   // nothing on the chest (a companion nobody has dressed): the class outfit stays
       const cur = String(e.kind); if (!mine(cur)) e.gearK0 = cur; const k0 = e.gearK0; if (!k0) continue;
       let name = null; try { name = kindOf(e, gear, k0.split('^')[0]); } catch (err) { if (!e.gearErr) { e.gearErr = 1; console.warn('art: gear', err); } }
       if (!name) { back(e); continue; } const hat = k0.indexOf('^'), want = name.replace(/_(varr|grael|sallow)$/, '') + ((/_(varr|grael|sallow)$/.exec(name) || [''])[0]) + (hat < 0 ? '' : k0.slice(hat)); if (e.kind !== want) e.kind = want; } }

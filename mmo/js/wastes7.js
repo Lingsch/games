@@ -15,6 +15,7 @@ import { MOB_LORE } from './dialogue.js';
 import { houseGeo } from './town.js';
 import { INSTANCES, DBOSSES, FINALS, buildInstance } from './dungeons.js';
 import * as Cb from './combat.js';
+import { addChunkedV } from './scenevar.js';
 const O = [0, 0, 0];
 ZONE_SIZE.wastes = 630;
 
@@ -230,7 +231,7 @@ registerZone('wastes', seed => {
     else if (r < .05) bones.push([x, h - .05, z, rng() * 6.3, 0, 0, .7 + rng() * .6]);
     else if (r < .3) { tufts.push([x, h - .05, z, rng() * 6.3, 0, 0, .6 + rng() * .6]); tcol.push(new THREE.Color(.5, .55, .32)); }
   }
-  addChunked(M.deadGeo(), propMat, dead, .04); addChunked(M.rockGeo('#7a7268', '#5a6a3a'), propMat, rocks, .04);
+  addChunkedV('dead', () => M.deadGeo(), propMat, dead, .04); addChunkedV('rock', () => M.rockGeo('#7a7268', '#5a6a3a'), propMat, rocks, .04);
   addChunked(build([P(T(Sph(.2, 6, 5), 0, .15), 0, O, '#e8e0cc'), P(T(Cyl(.05, .05, .7, 4), .25, .05, .1, 0, 0, Math.PI / 2), 0, O, '#e8e0cc'), P(T(Cyl(.05, .05, .6, 4), -.2, .05, -.15, 0, .8, Math.PI / 2), 0, O, '#d8d0bc')]), propMat, bones, .02);
   { const gg = new THREE.PlaneGeometry(1, .75); gg.translate(0, .37, 0); const g2 = gg.clone().rotateY(Math.PI / 2), tuft = new THREE.BufferGeometry();
     for (const k of ['position', 'normal', 'uv']) tuft.setAttribute(k, new THREE.BufferAttribute(new Float32Array([...gg.attributes[k].array, ...g2.attributes[k].array]), gg.attributes[k].itemSize));

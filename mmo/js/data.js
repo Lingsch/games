@@ -452,7 +452,8 @@ export const WTYPE = { bulwark: ['mace', 'shield'], cleric: ['staff', 'tome'], l
   wardancer: ['blade', 'sabre'], bladewarden: ['greatsword', 'charm'], monk: ['wraps', 'charm'], aegis: ['wand', 'relic'], lifebinder: ['staff', 'totem'], druid: ['staff', 'totem'],
   knifeshade: ['dagger', 'knife'], blightblade: ['dagger', 'vial'], bard: ['rapier', 'lute'], warlock: ['staff', 'grimoire'], binder: ['wand', 'bond'], illusionist: ['wand', 'orb'] };
 let itemSeq = 1;
-export function makeItem(o) { const it = { uid: itemSeq++, ...o }; if (o.stats) it.stats = { ...o.stats }; if (it.stats?.pow) splitPow(it, o.forCls); delete it.forCls; return it; }
+// Build 18k: an item made in play remembers the land it came from (from: zone key; a dungeon's key inside one)
+export function makeItem(o) { const it = { uid: itemSeq++, ...o }; if (it.from == null && globalThis.__G?.S?.zone) it.from = globalThis.__G.S.zone; if (o.stats) it.stats = { ...o.stats }; if (it.stats?.pow) splitPow(it, o.forCls); delete it.forCls; return it; }
 // ---------- Build 13: the stat split. Power on gear became Strength, Agility or Intellect ----------
 // Each class counts its own main stats toward power; hybrids count two, both at full value.
 export const MAINS = { bulwark: ['str'], bladewarden: ['str'], wardancer: ['str', 'agi'], monk: ['agi', 'str'], longwatch: ['agi'], knifeshade: ['agi'], blightblade: ['agi', 'int'], bard: ['agi', 'int'],
