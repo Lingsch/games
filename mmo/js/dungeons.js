@@ -226,7 +226,8 @@ export function buildInstance(seed, plan) {
     H[zi * HN + xi] = d <= 0 ? 0 : Math.min(14, 2 + d * 3.5) + Math.sin(x * .7) * Math.cos(z * .6) * .8;
   }
   const floorC = new THREE.Color(plan.floor), rockC = new THREE.Color(plan.rock);
-  groundMesh((x, z) => { const h = hgt(x, z); return floorC.clone().lerp(rockC, smooth(h / 3)).multiplyScalar(.85 + ((Math.sin(x * 1.7) * Math.cos(z * 1.3)) + 1) * .08); });
+  groundMesh((x, z) => { const h = hgt(x, z); return floorC.clone().lerp(rockC, smooth(h / 3)).multiplyScalar(.85 + ((Math.sin(x * 1.7) * Math.cos(z * 1.3)) + 1) * .08); },
+    { kind: 'dungeon', plan: plan.plan || null, rooms: plan.rects, floor: plan.floor, rock: plan.rock, name: plan.name });   // Build 18l: the ground hook
   // walls along every floor edge, merged into long straight runs
   const segs = [];
   const x0 = -90, z0 = -100, nx = 90, nz = 100;

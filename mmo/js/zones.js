@@ -8,7 +8,7 @@ import * as M from './models.js';
 import { build, P, T, Cone, Cyl, Box, Dod, Sph, Oct } from './models.js';
 import * as CO from './coastmodels.js';
 import { H, HN, hgt, world, addWall, linkDoors, mergeBuilt, mat4, meshWithOutline, ruinWallGeo, pillarGeo, campVisual, registerZone, zoneMarker, depthAt } from './world.js';
-import { addChunkedV } from './scenevar.js';
+import { addChunkedV, groundMaterial, clearGroundAdd } from './scenevar.js';
 const O = [0, 0, 0];
 
 // ---------- water ----------
@@ -31,11 +31,11 @@ export function updateWater(t) { waterMat.uniforms.uTime.value = t; }
 function addWater() { const g = new THREE.PlaneGeometry(2 * WH + 400, 2 * WH + 400, 80, 80).rotateX(-Math.PI / 2); waterMesh = new THREE.Mesh(g, waterMat); waterMesh.position.y = 0; worldGroup.add(waterMesh); }
 
 // ---------- shared ground building ----------
-export function groundMesh(colorAt) {
+export function groundMesh(colorAt, info = {}) {
   const SZ = 2 * WH + 40, gGeo = new THREE.PlaneGeometry(SZ, SZ, 300, 300).rotateX(-Math.PI / 2), p = gGeo.attributes.position, col = new Float32Array(p.count * 3);
   for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); p.setY(i, hgt(x, z)); const c = colorAt(x, z); col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; }
   gGeo.setAttribute('color', new THREE.BufferAttribute(col, 3)); gGeo.computeVertexNormals();
-  const m = new THREE.Mesh(gGeo, new THREE.MeshLambertMaterial({ map: detailTex, vertexColors: true })); worldGroup.add(m); world.ground = m; chunkGround(m);
+  const m = new THREE.Mesh(gGeo, groundMaterial(gGeo, { hgt, colorAt, ...info })); worldGroup.add(m); world.ground = m; chunkGround(m);   // Build 18l: the ground hook
 }
 function minimapFrom(colorAt) {
   const mm = document.createElement('canvas'); mm.width = mm.height = 200;
@@ -131,7 +131,7 @@ registerZone('coast', seed => {
   dock('port', 'Saltmarrow', port, 0); dock('fort', 'Fort Halyard', fort, Math.PI / 2 + .3); dock('rock', "Smuggler's Rock", { x: ISLES.rock.x - 40, z: ISLES.rock.z }, Math.PI); dock('vill', 'Gullwick', vill, -Math.PI / 2 - .2);
   world.ferryRoute = ['port', 'fort', 'rock', 'vill'];
   // rebuild the ground now the docks raised it
-  worldGroup.remove(world.ground); world.ground.geometry.dispose(); groundMesh(colorAt); worldGroup.remove(waterMesh); addWater();
+  worldGroup.remove(world.ground); world.ground.geometry.dispose(); clearGroundAdd(); groundMesh(colorAt); worldGroup.remove(waterMesh); addWater();
 
   // ---------- the sea caves (open dungeon) on the east of Smuggler's Rock ----------
   { const R = caves.R, rockGeo = (len, h) => build([P(T(Box(len, h, 1.2), 0, h / 2), 0, O, '#6a6458'), ...[-1, 0, 1].map(k => P(T(Dod(1 + rng() * .6), k * len * .33, h + .2, (rng() - .5)), 0, O, '#5a554a'))]);
