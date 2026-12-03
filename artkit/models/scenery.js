@@ -44,7 +44,7 @@ function tube(P, R, n = 6, tw = 0, sz = 1) { const rings = [], V = [], tri = (a,
 function bow(g, m, a, c, b, r0, r1 = .03, n = 5, k = 8, tw = 0) { const P = [], R = []; for (let i = 0; i <= k; i++) { const t = i / k, u = 1 - t; P.push([0, 1, 2].map(j => u * u * a[j] + 2 * u * t * c[j] + t * t * b[j])); R.push(r0 + (r1 - r0) * t); } return A(g, tube(P, R, n, tw), m); }
 // a crescent moon standing up, horns to the sky
 function crescent(R, fat = .26, s = 2.1, n = 12) { const P = [], Rr = []; for (let i = 0; i <= n; i++) { const t = i / n * 2 - 1, a = -UP + t * s; P.push([Math.cos(a) * R, Math.sin(a) * R, 0]); Rr.push(Math.max(.02, R * fat * Math.cos(t * UP) ** .8)); } return tube(P, Rr, 6, 0, .45); }
-export { ico, c5, cn, gable, wedge, frust, roofGeo, strut, tube, bow, crescent };
+export { ico, c5, cn, gable, wedge, frust, roofGeo, strut, tube, bow, crescent, manner, body, roofAt, turret, win, door as houseDoor, chimney, lamp, SP };
 function strut(g, m, x0, y0, z0, x1, y1, z1, t = .16) { _d.set(x1 - x0, y1 - y0, z1 - z0); const l = _d.length(), me = A(g, box(t, l, t), m, (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); me.quaternion.setFromUnitVectors(_u, _d.normalize()); return me; }
 
 // how each area builds. flare: how far the walls lean out (in, if negative). pitch, sag, eave, prow, hull: the roof. win: its windows.
@@ -218,6 +218,14 @@ const SP = {
       if (o.few && i % 2 === 0) A(g, ico(.3), mat(o.few), bx + sx * l, y + cy * l + .1, sz * l, i, i, 0, 1, .6, 1); }); },
   apple: (g, S, o) => { trunk(g, o.bark || '#5a4028', 1.5, .24, .06); A(g, ico(1.25), mat(o.leaves[0]), .1, 2.3, 0, 0, 1, 0, 1.2, .8, 1.2); A(g, ico(.8), mat(o.leaves[1 % o.leaves.length]), -.6, 2.0, .4, 1, 0, 0); for (let i = 0; i < 6; i++) A(g, octa(.1), mat(o.fruit || '#c82a2a'), .1 + Math.sin(i * 1.05) * 1.1, 2.0 + (i % 3) * .3, Math.cos(i * 1.05) * 1.1); },
 };
+// the far lands' own: a thorn of black stone, a cap on a stalk, a coral, a pale weeping tree, a flat-topped steppe tree
+Object.assign(SP, {
+  thorn: (g, S, o) => { const dk = mat(o.bark || '#3c3648'); A(g, tube([[0, 0, 0], [.2, 1.2, 0], [-.1, 2.4, .1], [.3, 3.6, 0]], [.3, .22, .14, .03], 5, .4), dk); [[.9, 1.0, .5], [1.6, 3.6, -.6], [2.3, 5.4, .4], [2.9, 2.2, -.3]].forEach(([y, a, s], i) => { const c = Math.cos(a), sn = Math.sin(a); bow(g, dk, [0, y, 0], [c * .8, y + .2, sn * .8], [c * 1.1, y + .9, sn * 1.1], .1, .02, 4, 3); A(g, octa(.1), mat(o.tips || S.glow, 1), c * 1.12, y + 1.0, sn * 1.12, 0, 0, 0, .7, 1.5, .7); }); },
+  cap: (g, S, o) => { A(g, tube([[0, 0, 0], [.15, 1.2, 0], [-.05, 2.4, 0]], [.2, .14, .16], 5), mat('#cfc6b4')); A(g, new THREE.SphereGeometry(1, 7, 4, 0, PI * 2, 0, UP), mat(o.cap || S.cloth), -.05, 2.3, 0, 0, 0, .08, 1.3, .7, 1.3); A(g, cn(1.15, .3, 7), mat('#e8dcc8'), -.05, 2.2, 0, PI); for (let i = 0; i < 4; i++) A(g, ico(.14), mat(o.tips || S.glow, 1), -.05 + Math.cos(i * 1.7) * .7, 2.72 - (i % 2) * .1, Math.sin(i * 1.7) * .7, 0, 0, 0, 1, .4, 1); A(g, c5(.07, .1, .8, 4), mat('#cfc6b4'), .7, .4, .3); A(g, new THREE.SphereGeometry(1, 6, 3, 0, PI * 2, 0, UP), mat(o.cap2 || S.accent), .7, .8, .3, 0, 0, 0, .4, .26, .4); },
+  coral: (g, S, o) => { const c = mat(o.c || '#e07a6a'); bow(g, c, [0, 0, 0], [.1, 1.0, 0], [0, 1.8, 0], .22, .16, 5, 3); [[0, 1.0, .9], [2.1, .9, .8], [4.2, 1.1, .7], [1.0, 1.9, .6], [3.3, 2.0, .6]].forEach(([a, s, k], i) => { const cx = Math.cos(a), sz = Math.sin(a), y0 = 1.0 + (i > 2 ? .6 : 0); bow(g, c, [0, y0, 0], [cx * s, y0 + .3, sz * s], [cx * s * 1.1, y0 + 1.5 * k, sz * s * 1.1], .13, .06, 4, 4); A(g, ico(.1), mat(o.tips || S.glow, 1), cx * s * 1.1, y0 + 1.5 * k + .1, sz * s * 1.1); }); },
+  silver: (g, S, o) => { trunk(g, o.bark || '#c9d2e0', 2.4, .16, .06); A(g, ico(1.0), mat(o.leaves ? o.leaves[0] : '#b8b0e0'), .15, 3.1, 0, 0, 1, 0, 1.05, .95, 1.05); A(g, ico(.6), mat('#d8e0ff'), -.5, 2.7, .4, 1, 0, 0); for (let i = 0; i < 7; i++) { const a = i * .9, l = .7 + (i % 3) * .4; A(g, box(.05, l, .04), mat(i % 2 ? '#d8e0ff' : '#b8b0e0'), .15 + Math.sin(a) * .9, 2.7 - l / 2, Math.cos(a) * .9); if (i % 2) A(g, ico(.08), mat(S.glow, 1), .15 + Math.sin(a) * .9, 2.66 - l, Math.cos(a) * .9); } },
+  flat: (g, S, o) => { trunk(g, o.bark || '#5a4028', 2.2, .2, .1); for (const [a, l] of [[.6, 1.3], [3.5, 1.1], [5.0, .9]]) A(g, c5(.05, .1, l, 4), mat(o.bark || '#5a4028'), .22 + Math.sin(a) * l * .4, 2.3, Math.cos(a) * l * .4, Math.cos(a) * 1.0, 0, -Math.sin(a) * 1.0); [[.2, 2.9, 0, 1.6], [1.0, 2.7, .5, 1.0], [-.7, 2.75, -.4, 1.1]].forEach(([x, y, z, r], i) => A(g, ico(r), mat(o.leaves[i % o.leaves.length]), x, y, z, 0, i, 0, 1, .22, 1)); },
+});
 // [the needle-tree list, the broad-leaved list, the bare list] for each area
 const MIX = {
   vale: [['pine', { leaves: ['#2f5034', '#355a38', '#3d653e'] }], ['oak', { leaves: ['#c27a2c', '#d39a3a', '#a85a26'] }], ['bare', { few: '#8a5a2a' }]],
@@ -229,6 +237,19 @@ const MIX = {
   north: [['spruce', { leaves: ['#2e5a4a', '#356452'], snow: 1 }], ['birch', { leaves: ['#d8c86a', '#c8b85a'] }], ['bare', { bark: '#4a4038', tips: '#dff4ff' }]],
   crown: [['pine', { leaves: ['#2a5a3a', '#346a42', '#3e7a4a'] }], ['apple', { leaves: ['#4a7a3a', '#5a8a42'], fruit: GOLD }], ['birch', { leaves: ['#7aaa5a', '#8aba62'] }]],
 };
+Object.assign(MIX, {
+  deep: [['cap', { cap: '#2a3a6a', cap2: '#7ab8ff' }], ['cap', { cap: '#5a3a8a', cap2: '#2a3a6a', tips: '#c8f0ff' }], ['bare', { bark: '#4a4458', tips: '#7ad8ff', glow: 1 }]],
+  sky: [['pine', { leaves: ['#5aa06a', '#6ab07a', '#7ac08a'], bark: '#a89870' }], ['oak', { leaves: ['#f4f4fa', '#ffe9a0', '#e8eef8'], bark: '#c8b890' }], ['birch', { leaves: ['#ffd23a', '#f4c840'] }]],
+  void: [['thorn', {}], ['thorn', { bark: '#55506a', tips: '#b07aff' }], ['bare', { bark: '#3c3648', tips: '#c88aff', glow: 1 }]],
+  lamp: [['bare', { bark: '#3a3028', tips: '#ffd27a', glow: 1 }], ['bare', { bark: '#4a3e30', few: '#5a4a2a' }], ['bare', { bark: '#3a3028', tips: '#ffb84a', glow: 1 }]],
+  dusk: [['coral', { c: '#e07a6a' }], ['coral', { c: '#6ac8b8', tips: '#d8f0e8' }], ['bare', { bark: '#4a5a5a', tips: '#8affe0', glow: 1 }]],
+  moon: [['silver', {}], ['birch', { leaves: ['#c9d2e0', '#b8a8e0'] }], ['bare', { bark: '#8a8a98', tips: '#d8e0ff', glow: 1 }]],
+  ember: [['bare', { bark: '#2a2220', tips: '#ff7a2a', glow: 1 }], ['bare', { bark: '#3a302c', few: '#5a2a1a' }], ['bare', { bark: '#2a2220', tips: '#ffb347', glow: 1 }]],
+  night: [['spruce', { leaves: ['#22303a', '#2a3a44'], bark: '#2e2420' }], ['oak', { leaves: ['#2e4a3a', '#3a5a44', '#24403a'], bark: '#2e2420' }], ['bare', { bark: '#2e2420', tips: '#9ab8ff', glow: 1 }]],
+  market: [['spruce', { leaves: ['#3a4a5a', '#4a5a6a'] }], ['oak', { leaves: ['#6a3a7a', '#8a4a9a', '#5a2a6a'], bark: '#3a2440' }], ['bare', { bark: '#3a2440', tips: '#ffe8a0', glow: 1 }]],
+  steppe: [['flat', { leaves: ['#8a9a4a', '#9aaa52'] }], ['flat', { leaves: ['#b8a85a', '#a89848'] }], ['bare', { bark: '#5a4028', few: '#b8a85a' }]],
+  brass: [['pine', { leaves: ['#3a5a5a', '#446a66', '#4e7a72'] }], ['birch', { leaves: ['#c8a04a', '#d8b25a'] }], ['bare', { bark: '#4a3e28', tips: '#bfe6ff', glow: 1 }]],
+});
 const mixOf = S => MIX[S.id] || [['pine', { leaves: [shade(S.leaf, .8), S.leaf, shade(S.leaf, 1.15)] }], ['oak', { leaves: [S.leaf, shade(S.leaf, 1.2), shade(S.leaf, .85)], bark: S.wood2 }], ['bare', { bark: S.wood2, tips: S.glow, glow: 1 }]];
 // which: 0 the needle list, 1 the broad-leaved list, 2 the bare list. Fitted to the height of the game's own tree
 export function treeOf(S, which = 0) { const g = Gp(), [sp, o] = mixOf(S)[which], B = Gp(); SP[sp](B, S, o); g.add(B); B.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(B), want = [4.6, 4.2, 3.4][which]; B.scale.setScalar(want / (bb.max.y || 1)); return g; }

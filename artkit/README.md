@@ -111,22 +111,29 @@ stations, furniture, festival pieces, quest objects, graves, wagons, waystones, 
   `world.js`. The hook they need from game development is written out in the project doc `claude/art-props-plan.md`.
 - Graphics: Low, or New art switched off, shows the game's own models.
 
-## Scenery (art step 7, sample so far)
-The game asks `window.__G.SCENERY[name](zone, ...args)` for a geometry before it builds its own house, wall, tower, tree or rock (Build 18j).
-- `scenekit.js` puts the art layer's builders there while the art is on (and Graphics is not Low), and calls `__G.rebuildScenery()` when
-  that changes. Geometry comes from `bake()` with every point set to part 0, because scenery does not move.
-- `models/scenery.js`: `house(style, n, o)` (eight shapes that must not look alike: cottage, jettied gable-front, round tower house, L
-  with a cross wing, catslide, great roof on knee walls, shop with a bay, twin gables; built from `body` (leaning walls), `roofAt`
-  (sagging, flared, prowed or hull-shaped roofs from `roofGeo`), `turret`, `win`, `door`, `chimney`; `o` is what the game asked for:
-  footprint `w` and `d`, `h`, `floors`, `stone`, `sign`), `wall`, `tower`, and `treeOf(style, which)` for the game's three tree lists (needle, broad-leaved, bare). `HM` is how each area
-  builds its houses, `MIX` its three trees. Trees are drawn in their thousands: keep each under about 500 points.
-- Four more shapes after the eight (`oddHouse`, 9 to 12): a home dug under a mound with a round door, a tower of rooms each bigger
-  than the one below, a house in a great tree, and two narrow houses joined by a room over an archway. A town cycles through all twelve.
-- `models/homes.js`: the far lands' homes, which get stranger the nearer the moon. The game builds its later towns from `geo:tent`
-  (small, about 4 x 4), `geo:hut` (middle, 6 x 5) and `geo:hall` (big, 9 x 5, long side to the street); `home(style, size, n)` gives a
-  land's own. `HOMES` lists them by area; an area not in it keeps the game's shapes. So far: the Wound (`void`: a home hung from a
-  hooked thorn, a rib tent, a hollow fang, a house held in five claws, a rib hall, a hall with a broken floating spire) and the moon
-  lands (`moon`: pavilion, tusk-mast tent, crescent tower, bulb dome, twin-spire hall with a bridge, moon-boat hall on arches).
-  Shapes for these come from `tube` (a bent tapering tube through points), `bow` (a tube bowed through three points) and `crescent`.
-- Hooked so far: `townhouse`, `wall` and `tower` (human towns), `pine`, `oak`, `dead`, and `geo:tent`, `geo:hut`, `geo:hall` where the land has homes of its own. Still the game's own: keeps, gates, citadels, the
-  class buildings, rocks, palms, huts, docks, chapel, mill, and everything in kit9's `GEO` table (`geo:<key>`).
+## Scenery (art step 7)
+The game asks `window.__G.SCENERY[name](zone, ...args)` for a geometry before it builds its own house, wall, tower, tree, rock or
+landmark (Build 18j). `scenekit.js` puts the art layer's builders there while the art is on (and Graphics is not Low) and calls
+`__G.rebuildScenery()` when that changes. Geometry comes from `bake()` with every point set to part 0 (scenery does not move), and
+`soften()` turns down the glow of big lit faces (a lantern's pane, a pearl), which would bloom into a white blob in a dark land.
+- `models/scenery.js`: houses, town walls and towers, trees, and the shared shapes.
+  - `house(style, n, o)`: twelve shapes that must not look alike. Eight plain (cottage, jettied gable-front, round tower house, L
+    with a cross wing, catslide, great roof on knee walls, shop with a bay, twin gables) and four strange (`oddHouse`: a home under a
+    mound with a round door, a tower of rooms each bigger than the one below, a house in a great tree, two houses joined by a room
+    over an archway). Built from `body` (leaning walls), `roofAt` (sagging, flared, prowed or hull roofs from `roofGeo`), `turret`,
+    `win`, `door`, `chimney`. `o` is what the game asked for: footprint `w` and `d`, `h`, `floors`, `stone`, `sign`.
+  - `HM`: how each area builds (`manner(S)`; an area not in it builds the Vale's way in its own colours). `wall`, `tower`.
+  - `treeOf(style, which)` for the game's three tree lists; `SP` the kinds of tree, `MIX` each area's three. The game draws every tree
+    of a list with one shape, thousands of times: keep a tree under about 900 points.
+  - Shapes: `frust` (leaning block), `roofGeo`, `strut`, `tube` (a bent tapering tube: fangs, ribs, boughs), `bow` (a tube bowed
+    through three points), `crescent`, `gable`, `wedge`.
+- `models/homes.js` and `models/homesfar.js`: the far lands' homes, stranger the nearer the moon. The game builds its later towns from
+  `geo:tent` (small, about 4 x 4), `geo:hut` (middle, 6 x 5), `geo:hall` (big, 9 x 5, long side to the street), `geo:cavehouse`,
+  `geo:icehut`, `geo:giantyurt` and `geo:stall`. `HOMES[area][size]` lists each land's own; `homeFor(style, size, n)` gives the next
+  one, or for a land without strange homes a house in its own way of building, or a plain tent. To add a home: write
+  `(S, v) => group` with the door facing +z and put it in `HOMES`.
+- `models/landmarks.js`: `keep` (and the hordes' war lodge), `gate`, `gateDoor`, `citadel` (three hosts, the game's footprint),
+  `BUILDING` (the five class buildings), `chapel`, `mill`, `hermitTower`, `dock`, `palm`, `cactus`, `rock`, `palisade` and `watch`
+  (walls and towers of those who are not townsfolk, coloured for each host), and `PIECE` (kit9's small pieces: shroom, crystal,
+  icerock, stalag, birch, hedge, fence, bones, totem, the three lamps, statue, banner, stonecircle, pylon, techtree).
+- Not hooked (the game's own shapes): kit9's `nave`, `cells`, `winding`, and the town's temple, bank, fences and benches, which have no hook.
