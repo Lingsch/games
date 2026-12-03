@@ -16,7 +16,7 @@ const mat = (c, glow) => { if (S.pal && S.pal[c]) c = S.pal[c];
   const k = c + (glow ? 'g' : '') + S.sat + '/' + S.hue; if (!mats.has(k)) { const col = new THREE.Color(c); const h = {}; col.getHSL(h); col.setHSL((S.hue && !glow && h.s > .3 && !(h.h > .028 && h.h < .14)) ? (h.h + S.hue + 1) % 1 : h.h, Math.min(1, h.s * S.sat), h.l); mats.set(k, glow ? new THREE.MeshBasicMaterial({ color: col }) : new THREE.MeshToonMaterial({ color: col, gradientMap: ramp })); } return mats.get(k); };
 const ink = new THREE.MeshBasicMaterial({ color: '#1a120c', side: THREE.BackSide });
 ink.onBeforeCompile = s => { s.uniforms.uLine = uLine; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float uLine;').replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed += normalize(normal) * uLine;'); };
-const fac = g => { if (!S.facet) return g; const n = g.toNonIndexed(); n.computeVertexNormals(); return n; };
+const fac = g => { if (!S.facet) return g; const n = g.index ? g.toNonIndexed() : g; n.computeVertexNormals(); return n; };   // dev chat 18m: skip toNonIndexed on a geometry that already is (same result, no warning)
 const q = n => S.facet ? Math.max(4, Math.round(n * (S.det || .45))) : n;
 const sph = (r = 1) => fac(new THREE.SphereGeometry(r, q(18), q(12)));
 const cyl = (a, b, h, n = 14) => fac(new THREE.CylinderGeometry(a, b, h, q(n)));

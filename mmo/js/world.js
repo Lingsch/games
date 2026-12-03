@@ -155,6 +155,7 @@ export const depthAt = (x, z) => world.water === null ? 0 : Math.max(0, world.wa
 
 let zoneGens = {};
 export function registerZone(name, fn) { zoneGens[name] = fn; }
+export const zoneKeys = () => Object.keys(zoneGens);   // for tests
 export const zoneGen = name => zoneGens[name];
 // Build 4: the Vale's story places hook in here (js/valeplus.js)
 export const valeHooks = { terrain: null, build: null };
