@@ -7,6 +7,16 @@ window.SITE = {
 
 window.GAMES = [
   {
+    title: "Luckluster",
+    folder: "luckluster",
+    version: "Build 1",
+    updated: "December 2026",
+    kind: "Roguelite wizard",
+    blurb: "Hulrouhn, long before the Fourfold Law. The Luckluster Clan of merchant-mages will rewind you when you die, and bill you for it. Pick your runes, dive the drowned barrows of Duhrmarrow, and decide what to keep: die and lose your build, or recall and lose three quarters of your loot.",
+    facts: ["Rune magic", "Death costs 25%", "Recall costs 75%"],
+    accent: "#e0b040"
+  },
+  {
     title: "Summoners",
     folder: "summoners",          // folder name that holds the game's index.html
     version: "Milestone 3.4",

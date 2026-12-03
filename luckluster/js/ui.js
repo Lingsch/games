@@ -1,0 +1,238 @@
+// Screens and the HUD: title, character creator, the guild (menus), level-up offers, the return and the fee.
+import { SPELLS, COMBOS, UPGRADES, RUNES, SLOTS, SLOT_NAME, SLOT_ICON, RARITY, UNIQUES, SETS, FAMILIARS, REGIONS, travelCost, FEES, FACTOR, CONTRACTS, CONTRACT_CUT } from './data.js';
+import { S, save, wipe, newMeta, newChar, toast, stats, itemValue, affText, carried, payFee, fillContracts, takeLoan, bankSize, SHELVE_COST, spellKnown, upKnown, xpNeed, refreshMerchant } from './state.js';
+import { G, startRun, resumeRun, startOffers, takeStart, levelOffers, takeOffer, offerText, roman, defend, descend, startRecall, build, newBuild } from './game.js';
+import * as RD from './render.js';
+
+const $ = id => document.getElementById(id);
+export const ic = (n, cls = '') => `<i class="ic ${cls}" style="--i:url(../artkit/icons/${n}.svg)"></i>`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ui = $('ui'), modal = $('modal');
+export const view = { screen: 'title', tab: 'go', look: null, sel: null };
+const setUI = h => { ui.innerHTML = h; document.body.classList.toggle('menu', view.screen !== 'run'); };
+const openModal = h => { modal.innerHTML = h; modal.classList.remove('hide'); };
+export const closeModal = () => { modal.classList.add('hide'); modal.innerHTML = ''; };
+const on = (sel, ev, f, root = document) => root.querySelectorAll(sel).forEach(el => el.addEventListener(ev, f));
+
+// ---- title
+export function showTitle() {
+  view.screen = 'title'; $('hud').classList.add('hide'); RD.menu(true);
+  const has = S.meta && S.char;
+  setUI(`<div id="title" class="screen"><h1>Luckluster</h1><p>The Luckluster Clan will bring you back from the dead. They will also send you the bill.</p>
+    <div class="row">${has ? `<button class="pri" id="tCont">${S.run ? 'Continue expedition' : 'Continue'}</button>` : ''}<button id="tNew" class="${has ? '' : 'pri'}">${has ? 'New wizard' : 'Join the guild'}</button></div>
+    <p class="dim" style="font-size:12px;margin-top:6px">Build 1 · <a href="../" style="color:var(--dim)">Rod's Games</a></p></div>`);
+  $('tNew').onclick = () => { if (has && !confirm('Start over with a new wizard? The guild forgets everything: knowledge, bank and records.')) return; wipe(); S.meta = newMeta(); fillContracts(); showCreator(); };
+  if (has) $('tCont').onclick = () => { if (S.run) beginRunView(true); else showGuild(); };
+}
+
+// ---- character creator
+const L = () => view.look;
+export function showCreator() {
+  view.screen = 'create'; view.look = view.look || { race: 'human', face: 0, hair: 1, hairStyle: 0, skin: 1, robe: 0, hood: 0 }; RD.menu(true); RD.setHero(L());
+  const sw = (k, list, cls = 'sw') => list.map((c, i) => `<button class="${cls} ${L()[k] === i ? 'on' : ''}" data-k="${k}" data-v="${i}" style="background:${Array.isArray(c) ? `linear-gradient(90deg,${c[0]} 60%,${c[2]} 60%)` : c}"></button>`).join('');
+  const b = (k, labels) => labels.map((t, i) => `<button class="${L()[k] === i ? 'on' : ''}" data-k="${k}" data-v="${i}">${t}</button>`).join('');
+  setUI(`<div class="panel plate"><div class="hd"><h2>A new wizard</h2><div class="factor">"Name and face, for the records. We bill the dead by name."</div></div><div class="bd">
+    <div class="lab">Name</div><input id="cName" maxlength="18" placeholder="Name" value="${esc(view.name || '')}">
+    <div class="lab">People</div><div class="opts">${RD.LOOK.races.map(r => `<button class="${L().race === r ? 'on' : ''}" data-race="${r}">${RD.LOOK.raceName[r]}</button>`).join('')}</div>
+    <div class="lab">Face</div><div class="opts">${b('face', ['Plain', 'Bright', 'Bearded', 'Scarred', 'Old beard', 'Sly'])}</div>
+    <div class="lab">Hair</div><div class="opts">${b('hairStyle', ['Short', 'Long', 'Bun', 'None'])}</div><div class="opts" style="margin-top:6px">${sw('hair', RD.LOOK.hair)}</div>
+    <div class="lab">Skin</div><div class="opts">${sw('skin', RD.LOOK.skins[L().race])}</div>
+    <div class="lab">Robe</div><div class="opts">${sw('robe', RD.LOOK.robes, 'sw2')}</div><div class="opts" style="margin-top:6px">${b('hood', ['Bare head', 'Hood'])}</div>
+    </div><div class="ft"><button id="cBack">Back</button><button class="pri" id="cGo">Sign the ledger</button></div></div>`);
+  $('cName').oninput = e => view.name = e.target.value;
+  on('[data-k]', 'click', e => { const t = e.currentTarget; L()[t.dataset.k] = +t.dataset.v; showCreator(); }, ui);
+  on('[data-race]', 'click', e => { L().race = e.currentTarget.dataset.race; L().skin = 0; showCreator(); }, ui);
+  $('cBack').onclick = showTitle;
+  $('cGo').onclick = () => { const n = (view.name || '').trim() || 'Nameless'; S.meta = S.meta || newMeta(); S.char = newChar(n, { ...L() }); fillContracts(); save(); toast('Welcome to the Luckluster Clan. Your first expedition is on the house. The second one is not.'); showGuild(); };
+}
+
+// ---- the guild
+const TABS = [['go', 'Travel'], ['gear', 'Gear'], ['jobs', 'Contracts'], ['rec', 'Records'], ['svc', 'Services']];
+export function showGuild(tab) {
+  if (tab) view.tab = tab; view.screen = 'guild'; $('hud').classList.add('hide'); RD.menu(true); RD.setHero(S.char.look);
+  const m = S.meta, c = S.char, say = FACTOR[(m.returns + m.deaths) % FACTOR.length];
+  setUI(`<div class="panel plate"><div class="hd"><h2>The Luckluster Clan</h2><div class="factor">"${say}"</div>
+    <div class="money"><span>${esc(c.name)} · level ${c.level}</span><span class="gold">${ic('coins')} ${m.gold}</span>${m.debt ? `<span class="bad">Owes ${m.debt}</span>` : ''}</div></div>
+    <div class="tabs">${TABS.map(([k, t]) => `<button class="${view.tab === k ? 'on' : ''}" data-tab="${k}">${t}</button>`).join('')}</div>
+    <div class="bd" id="gBody"></div><div class="ft" id="gFoot"></div></div>`);
+  on('[data-tab]', 'click', e => showGuild(e.currentTarget.dataset.tab), ui);
+  ({ go: tabGo, gear: tabGear, jobs: tabJobs, rec: tabRec, svc: tabSvc })[view.tab]();
+}
+function tabGo() {
+  const m = S.meta, c = S.char, b = c.build, best = m.cleared.duhrmarrow || 0; view.tier = Math.min(view.tier || 1, best + 1);
+  const tiers = []; for (let t = 1; t <= best + 1; t++) tiers.push(t);
+  const cost = travelCost('duhrmarrow', view.tier), can = m.gold >= cost;
+  $('gBody').innerHTML = `<div class="card"><div class="region">${ic('tombstone')}<div><h3>Duhrmarrow</h3><div class="dim">${REGIONS.duhrmarrow.blurb}</div></div></div>
+      <div class="lab">Depth</div><div class="opts">${tiers.map(t => `<button class="${view.tier === t ? 'on' : ''}" data-tier="${t}">${t === 1 ? 'Shallow' : 'Tier ' + roman(t)}</button>`).join('')}</div>
+      <div style="margin-top:8px">Travel: <b class="gold">${cost ? cost + ' gold' : 'free'}</b></div></div>
+    ${m.glvl >= 3 ? `<div class="card dim"><div class="region">${ic('scroll-unfurled')}<div><h3>Brannoch</h3>The road is charted. No one has walked it yet.</div></div></div>` : ''}
+    <div class="card"><h3>Your wizard</h3>${b ? `<div class="dim">Carries a developed build into the field: ${buildLine(b)}</div>` : `<div class="dim">Freshly rewound. The guild will apply its mark and you will choose your runes at the start.</div>`}
+    <div class="dim" style="margin-top:6px">Everything you carry home is charged: ${FEES.death * 100}% if you die, ${FEES.recall * 100}% if you recall, ${FEES.finish * 100}% if you finish the region.</div></div>`;
+  $('gFoot').innerHTML = `<button id="gMenu">Title</button><button class="pri" id="gGo" ${can ? '' : 'disabled'}>Depart</button>`;
+  on('[data-tier]', 'click', e => { view.tier = +e.currentTarget.dataset.tier; tabGo(); }, ui);
+  $('gMenu').onclick = showTitle;
+  $('gGo').onclick = () => { if (!can) return; m.gold -= cost; startRun('duhrmarrow', view.tier); beginRunView(false); };
+}
+const buildLine = b => [...b.attack, ...b.def].map(id => (SPELLS[id] || COMBOS[id]).name + (SPELLS[id] ? ' ' + roman(b.ranks[id] || 1) : '')).join(', ') || 'nothing yet';
+function tabGear() {
+  const c = S.char, m = S.meta, st = stats();
+  $('gBody').innerHTML = `<div class="lab">Wearing (goes with you, and is charged with everything else)</div><div class="slots">${SLOTS.map(sl => slotHTML(sl, c.equip[sl])).join('')}</div>
+    <div class="dim" style="margin:8px 0;font-size:13px">Health ${st.hp} · Mana ${st.mana} · ${st.aslots} attack and ${st.dslots} defensive slots${st.dmg ? ' · +' + st.dmg + '% damage' : ''}</div>
+    <div class="lab">Guild bank (${m.bank.length}/${bankSize()}) · safe while you are away</div><div class="items">${m.bank.map(it => itemTile(it)).join('') || '<span class="dim">Empty.</span>'}</div>`;
+  $('gFoot').innerHTML = '';
+  on('[data-slot]', 'click', e => { const it = c.equip[e.currentTarget.dataset.slot]; if (it) itemModal(it, { where: 'equip', sl: e.currentTarget.dataset.slot }); }, ui);
+  on('[data-item]', 'click', e => { const it = m.bank.find(x => x.id === +e.currentTarget.dataset.item); if (it) itemModal(it, { where: 'bank' }); }, ui);
+}
+const slotHTML = (sl, it) => `<div class="slot ${it ? 'full' : ''}" data-slot="${sl}" style="${it ? 'border-color:' + RARITY[it.rar].col + ';color:' + RARITY[it.rar].col : ''}">${ic(it && it.fam ? 'plain-egg' : SLOT_ICON[sl])}<span>${it ? esc(short(it.name)) : SLOT_NAME[sl]}</span></div>`;
+const short = n => n.length > 14 ? n.split(' ').slice(-1)[0] : n;
+export const itemTile = (it, sel) => `<div class="item ${sel ? 'sel' : ''}" data-item="${it.id}" style="--rc:${RARITY[it.rar].col}">${ic(it.fam ? 'plain-egg' : SLOT_ICON[it.slot])}<span>${esc(short(it.name))}</span></div>`;
+export function itemHTML(it) {
+  const u = it.uniq && UNIQUES.find(x => x.id === it.uniq), set = it.set && SETS[it.set];
+  return `<div class="tip"><div class="nm" style="color:${RARITY[it.rar].col}">${esc(it.name)}</div><div class="dim">${RARITY[it.rar].name} ${it.fam ? 'familiar · level ' + it.fam.lvl : SLOT_NAME[it.slot]}${it.tier > 1 ? ' · tier ' + roman(it.tier) : ''}</div>
+    <ul>${Object.entries(it.aff).map(([k, v]) => `<li>${affText(k, v)}</li>`).join('')}${it.fam ? `<li>${FAMILIARS[it.fam.kind].desc}</li>` : ''}</ul>
+    ${u ? `<div style="color:${RARITY[3].col}">${u.fx}</div>` : ''}${set ? `<div style="color:${RARITY[4].col}">${set.name}: 2 pieces ${set.two}; 3 pieces ${set.three}.</div>` : ''}
+    <div class="gold" style="margin-top:4px">Worth ${itemValue(it)} gold</div></div>`;
+}
+function itemModal(it, ctx) {
+  const c = S.char, m = S.meta, sl = it.slot === 'ring1' ? (ctx.sl || (!c.equip.ring1 ? 'ring1' : !c.equip.ring2 ? 'ring2' : 'ring1')) : it.slot, cur = c.equip[sl];
+  const btn = [];
+  if (ctx.where === 'bank') { btn.push(`<button class="pri" id="iEq">Wear</button>`); btn.push(`<button id="iSell">Sell for ${itemValue(it)}</button>`); }
+  if (ctx.where === 'equip') btn.push(`<button class="pri" id="iOff" ${m.bank.length >= bankSize() ? 'disabled' : ''}>Take off</button>`);
+  openModal(`<div class="box plate"><div class="bd">${itemHTML(it)}${ctx.where === 'bank' && cur ? `<div class="lab">Now wearing</div>${itemHTML(cur)}` : ''}</div><div class="ft"><button id="iX">Close</button>${btn.join('')}</div></div>`);
+  $('iX').onclick = closeModal;
+  if ($('iEq')) $('iEq').onclick = () => { m.bank.splice(m.bank.indexOf(it), 1); if (cur) m.bank.push(cur); c.equip[sl] = it; save(); closeModal(); showGuild('gear'); };
+  if ($('iSell')) $('iSell').onclick = () => { m.bank.splice(m.bank.indexOf(it), 1); m.gold += itemValue(it); save(); closeModal(); showGuild('gear'); };
+  if ($('iOff')) $('iOff').onclick = () => { c.equip[ctx.sl] = null; m.bank.push(it); save(); closeModal(); showGuild('gear'); };
+}
+function tabJobs() {
+  const m = S.meta; fillContracts();
+  $('gBody').innerHTML = `<div class="dim" style="margin-bottom:8px">Paid on any return, death included, less the guild's ${CONTRACT_CUT * 100}% handling cut. Deeper tiers pay more.</div>` +
+    m.contracts.map(ct => { const C = CONTRACTS.find(x => x.id === ct.id); return `<div class="card"><div class="row">${ic('scroll-unfurled')}<div style="flex:1"><b>${C.text}</b><div class="gold">${C.gold} gold</div></div></div></div>`; }).join('');
+  $('gFoot').innerHTML = '';
+}
+function tabRec() {
+  const m = S.meta;
+  $('gBody').innerHTML = `<div class="dim" style="margin-bottom:8px">The hall of records. The rewind writes down every death. ${m.deaths ? '' : 'No deaths yet.'}</div>` +
+    m.records.map(r => `<div class="card"><div class="row">${ic('death-skull')}<div style="flex:1"><b>${esc(r.name)}, level ${r.level}</b><div class="dim">${esc(r.where)}${r.tier > 1 ? ' (tier ' + roman(r.tier) + ')' : ''} · killed by ${esc(r.cause)} · ${new Date(r.at).toLocaleDateString()}</div>
+      <div style="font-size:13px;margin-top:3px">${r.spells.map(([id, n]) => (SPELLS[id] || COMBOS[id]).name + (SPELLS[id] ? ' ' + roman(n || 1) : '')).join(', ') || 'no spells'} · ${r.kills} kills</div></div></div></div>`).join('');
+  $('gFoot').innerHTML = '';
+}
+function tabSvc() {
+  const m = S.meta; let h = `<div class="card"><h3>${ic('scales')} Loans</h3><div class="dim">The guild lends at fifty percent. It collects half of what you bring home until you are clear.</div>
+    <div class="row" style="margin-top:6px">${m.debt ? `<span class="bad">You owe ${m.debt}.</span>` : ''}<button id="sLoan">Borrow</button>${m.debt && m.gold ? `<button id="sPay">Repay ${Math.min(m.gold, m.debt)}</button>` : ''}</div></div>`;
+  if (m.glvl >= 2) {
+    const list = [...Object.keys(SPELLS).filter(id => spellKnown(id)).map(id => [id, SPELLS[id].name]), ...Object.keys(UPGRADES).filter(id => upKnown(id)).map(id => ['u:' + id, UPGRADES[id].name])];
+    h += `<div class="card"><h3>${ic('open-book')} Shelving</h3><div class="dim">Pay to keep an offer out of the draw, so it cannot come up on an expedition. ${SHELVE_COST} gold each. Taking one back off the shelf is free.</div>
+      <div class="opts" style="margin-top:6px">${list.map(([k, n]) => `<button data-shelf="${k}" class="${m.shelved[k] ? 'on' : ''}">${m.shelved[k] ? 'Shelved: ' : ''}${n}</button>`).join('')}</div></div>`;
+  }
+  if (m.glvl >= 3) { if (!m.merchant.length) refreshMerchant(); h += `<div class="card"><h3>${ic('coins')} The guild's merchant</h3><div class="dim">New stock after every return. Prices are what they are.</div><div class="items" style="margin-top:6px">${m.merchant.map(it => itemTile(it)).join('')}</div></div>`; }
+  $('gBody').innerHTML = h; $('gFoot').innerHTML = '';
+  $('sLoan').onclick = () => { const a = takeLoan(); toast('The guild lends you ' + a + ' gold. It has written down a larger number.'); showGuild('svc'); };
+  if ($('sPay')) $('sPay').onclick = () => { const p = Math.min(m.gold, m.debt); m.gold -= p; m.debt -= p; save(); showGuild('svc'); };
+  on('[data-shelf]', 'click', e => { const k = e.currentTarget.dataset.shelf; if (m.shelved[k]) delete m.shelved[k]; else { if (m.gold < SHELVE_COST) return toast('Not enough gold.'); m.gold -= SHELVE_COST; m.shelved[k] = 1; } save(); showGuild('svc'); }, ui);
+  on('[data-item]', 'click', e => { const it = m.merchant.find(x => x.id === +e.currentTarget.dataset.item); if (!it) return; const price = itemValue(it) * 3;
+    openModal(`<div class="box plate"><div class="bd">${itemHTML(it)}</div><div class="ft"><button id="iX">Close</button><button class="pri" id="iBuy" ${m.gold >= price && m.bank.length < bankSize() ? '' : 'disabled'}>Buy for ${price}</button></div></div>`);
+    $('iX').onclick = closeModal; $('iBuy').onclick = () => { m.gold -= price; m.merchant.splice(m.merchant.indexOf(it), 1); m.bank.push(it); save(); closeModal(); showGuild('svc'); }; }, ui);
+}
+
+// ---- into the field
+export function beginRunView(resume) {
+  view.screen = 'run'; setUI(''); closeModal(); RD.menu(false); RD.setHero(S.char.look); $('hud').classList.remove('hide');
+  if (resume) resumeRun(); buildDefs();
+}
+export function buildDefs() {
+  const b = build(); const d = $('defs'); if (!b) { d.innerHTML = ''; return; }
+  const keys = ['Space', 'Shift', 'F', 'G'];
+  d.innerHTML = b.def.map((id, i) => `<button class="db" data-def="${i}">${ic((SPELLS[id] || COMBOS[id]).icon)}<b></b><small>${keys[i] || ''}</small></button>`).join('');
+  on('[data-def]', 'pointerdown', e => { e.stopPropagation(); defend(+e.currentTarget.dataset.def); }, d);
+  $('atk').innerHTML = b.attack.map(id => `<div style="color:${RUNES[(SPELLS[id] || COMBOS[id]).rune].col}">${ic((SPELLS[id] || COMBOS[id]).icon)}<b></b></div>`).join('');
+}
+// opening offer: one attack, then one defence
+export function startPickModal(step = 'p') {
+  G.pause = 1; const offers = startOffers(step);
+  openModal(`<div class="box plate"><div class="hd"><h2>${step === 'p' ? 'The rewind mark is set' : 'And a defence'}</h2><div class="dim">${step === 'p' ? 'Choose the rune you will fight with.' : 'Choose what will keep you alive.'}</div></div>
+    <div class="bd"><div class="offers">${offers.map(id => offerCard(offerText({ kind: 'spell', id }), id)).join('')}</div></div></div>`);
+  on('[data-o]', 'click', e => { takeStart(e.currentTarget.dataset.o); if (step === 'p') startPickModal('d'); else { closeModal(); G.pause = 0; buildDefs(); } }, modal);
+}
+const offerCard = (t, key, extra = '') => `<button class="offer ${extra}" data-o="${key}" style="--rc:${t.rune ? RUNES[t.rune].col : 'var(--acc)'}">${ic(t.icon)}<div><b>${esc(t.name)}</b><br><small>${esc(t.tag)}</small><p>${esc(t.desc)}</p></div></button>`;
+let banMode = false;
+export function levelUpModal() {
+  if (!S.run || !S.run.picks.length) return; G.pause = 1; const run = S.run; let offers = view.offers || (view.offers = levelOffers());
+  if (!offers.length) { run.picks.shift(); view.offers = null; G.pause = 0; closeModal(); return; }
+  openModal(`<div class="box plate"><div class="hd"><h2>Level ${S.char.level - run.picks.length + 1}</h2><div class="dim">${banMode ? 'Tap an offer to ban it for the rest of this expedition.' : 'Choose one.'}</div></div>
+    <div class="bd"><div class="offers">${offers.map((o, i) => offerCard(offerText(o), i)).join('')}</div></div>
+    <div class="ft">${run.rerolls ? `<button id="lRe">${ic('return-arrow')} Reroll (${run.rerolls})</button>` : ''}${run.bans ? `<button id="lBan" class="${banMode ? 'on' : ''}">Ban (${run.bans})</button>` : ''}</div></div>`);
+  on('[data-o]', 'click', e => { const o = offers[+e.currentTarget.dataset.o];
+    if (banMode) { banMode = false; run.bans--; run.banned.push(o.k); view.offers = levelOffers(); return levelUpModal(); }
+    takeOffer(o); view.offers = null; buildDefs(); if (run.picks.length) levelUpModal(); else { closeModal(); G.pause = 0; } }, modal);
+  if ($('lRe')) $('lRe').onclick = () => { run.rerolls--; view.offers = levelOffers(); levelUpModal(); };
+  if ($('lBan')) $('lBan').onclick = () => { banMode = !banMode; levelUpModal(); };
+}
+// pause: bag, build, recall, settings
+export function pauseModal(tab = 'main') {
+  G.pause = 1; const run = S.run, b = build();
+  let body = '';
+  if (tab === 'main') body = `<div class="row" style="flex-direction:column;align-items:stretch">
+      <button id="pRes" class="pri">Resume</button><button id="pBag">Bag (${run.bag.length}/20)</button><button id="pBuild">Build</button>
+      <button id="pRec">${ic('return-arrow')} Recall home (the guild keeps 75%)</button>
+      <button id="pAim" class="${S.settings.autoAim ? 'on' : ''}">Auto-aim: ${S.settings.autoAim ? 'on' : 'off'}</button><button id="pQuit">Save and leave to title</button></div>`;
+  else if (tab === 'bag') body = `<div class="dim" style="margin-bottom:6px">Found on this expedition. Wear something now, or unforge it: the item is destroyed and half again of its best stat lasts until you return.</div><div class="items">${run.bag.map(it => itemTile(it, view.sel === it.id)).join('') || '<span class="dim">Nothing yet.</span>'}</div>
+      ${view.sel && run.bag.find(x => x.id === view.sel) ? '<div style="margin-top:10px">' + itemHTML(run.bag.find(x => x.id === view.sel)) + '</div>' : ''}${Object.keys(run.buffs).length ? `<div class="lab">Unforged</div>${Object.entries(run.buffs).map(([k, v]) => affText(k, Math.round(v))).join(' · ')}` : ''}`;
+  else if (tab === 'build') body = `<div class="lab">Attacks</div>${b ? b.attack.map(id => spellLine(id)).join('') : ''}<div class="lab">Defences</div>${b ? b.def.map(id => spellLine(id)).join('') : ''}
+      <div class="lab">Upgrades</div><div>${b ? Object.entries(b.ups).map(([k, n]) => UPGRADES[k].name + (n > 1 ? ' ' + roman(n) : '')).join(', ') || '<span class="dim">None yet.</span>' : ''}</div>`;
+  const sel = view.sel && run.bag.find(x => x.id === view.sel);
+  openModal(`<div class="box plate"><div class="hd"><h2>${tab === 'bag' ? 'Bag' : tab === 'build' ? 'Build' : 'Paused'}</h2><div class="dim">${esc(run.regionName)}, floor ${run.floor} · carrying <span class="gold">${run.purse}</span> gold</div></div><div class="bd">${body}</div>
+    ${tab !== 'main' ? `<div class="ft"><button id="pBack">Back</button>${sel ? `<button id="pUnf">Unforge</button><button class="pri" id="pWear">Wear</button>` : ''}</div>` : ''}</div>`);
+  const close = () => { closeModal(); G.pause = 0; view.sel = null; };
+  if (tab === 'main') { $('pRes').onclick = close; $('pBag').onclick = () => pauseModal('bag'); $('pBuild').onclick = () => pauseModal('build');
+    $('pRec').onclick = () => { close(); startRecall(); }; $('pAim').onclick = () => { S.settings.autoAim = !S.settings.autoAim; save(); pauseModal(); };
+    $('pQuit').onclick = () => { save(); close(); G.on = false; showTitle(); }; }
+  else { $('pBack').onclick = () => { view.sel = null; pauseModal(); };
+    on('[data-item]', 'click', e => { view.sel = +e.currentTarget.dataset.item; pauseModal('bag'); }, modal);
+    if (sel) { $('pUnf').onclick = () => { const [k, v] = Object.entries(sel.aff).sort((a, b) => b[1] - a[1])[0] || []; if (k) run.buffs[k] = (run.buffs[k] || 0) + v * 1.5; run.bag.splice(run.bag.indexOf(sel), 1); G.st = stats(); view.sel = null; save(); pauseModal('bag'); };
+      $('pWear').onclick = () => { const c = S.char, sl = sel.slot === 'ring1' ? (!c.equip.ring1 ? 'ring1' : !c.equip.ring2 ? 'ring2' : 'ring1') : sel.slot, cur = c.equip[sl]; run.bag.splice(run.bag.indexOf(sel), 1); if (cur) run.bag.push(cur); c.equip[sl] = sel; G.st = stats(); view.sel = null; save(); buildDefs(); pauseModal('bag'); }; } }
+}
+const spellLine = id => { const sp = SPELLS[id] || COMBOS[id], b = build(); return `<div class="row" style="margin:3px 0;color:${RUNES[sp.rune].col}">${ic(sp.icon)}<span style="color:var(--ink)">${sp.name}${SPELLS[id] ? ' ' + roman(b.ranks[id] || 1) : ' (' + COMBOS[id].parts.map(p => SPELLS[p].name + ' ' + roman(b.ranks[p] || 1)).join(' + ') + ')'}</span></div>`; };
+
+// ---- coming home: what happened, and the fee
+export function returnModal(sum) {
+  $('hud').classList.add('hide'); const sel = new Set();
+  const title = { death: 'Dead, and rewound', recall: 'Recalled', finish: 'Duhrmarrow cleared' }[sum.kind];
+  const sub = { death: `Killed by ${esc(sum.cause || 'something in the dark')}. The guild pulls you back. Your spells and levels are gone; your possessions are not, less ${sum.rate * 100}%.`, recall: `You walk back through the guild's door with your build intact. The guild takes ${sum.rate * 100}% for the privilege.`, finish: `The Barrow-Reeve is down. The guild takes ${sum.rate * 100}% and calls it a bargain.` }[sum.kind];
+  const draw = () => {
+    const sold = sum.items.filter(x => sel.has(x.it.id)), saleV = sold.reduce((a, x) => a + itemValue(x.it), 0), left = Math.max(0, sum.fee - sum.purse - saleV), m = S.meta;
+    openModal(`<div class="box plate"><div class="hd"><h2>${title}</h2><div class="dim">${sub}</div></div><div class="bd">
+      <div class="card">Carried home: <b class="gold">${sum.wealth}</b> gold in coin and goods<br>The guild's fee: <b class="bad">${sum.fee}</b><br>Your purse covers <b>${Math.min(sum.purse, sum.fee)}</b>${left ? `, leaving <b class="bad">${left}</b>` : '. Paid in full.'}</div>
+      ${sum.fee > sum.purse ? `<div class="lab">Sell to the guild to cover the rest</div>${sum.items.map(x => `<div class="sell ${sel.has(x.it.id) ? 'on' : ''}" data-sell="${x.it.id}">${ic(x.it.fam ? 'plain-egg' : SLOT_ICON[x.it.slot])}<span class="nm" style="color:${RARITY[x.it.rar].col}">${esc(x.it.name)}</span><span class="dim">${x.where === 'equip' ? 'worn' : 'bag'}</span><span class="gold">${itemValue(x.it)}</span></div>`).join('') || '<div class="dim">You carry nothing to sell.</div>'}` : ''}
+      ${sum.done.length ? `<div class="lab">Contracts</div>${sum.done.map(d => `<div>${ic('scroll-unfurled')} ${esc(d.text)} <span class="gold">+${d.gold - d.cut}</span> <span class="dim">(guild cut ${d.cut})</span></div>`).join('')}` : ''}
+      ${sum.know.length ? `<div class="lab">The guild has learned</div>${sum.know.map(t => `<div class="card" style="border-color:rgba(224,176,64,.5);color:#ffe8b0">${esc(t)}</div>`).join('')}` : ''}
+      </div><div class="ft">${left ? `<button id="rBank" ${m.gold >= left ? '' : 'disabled'}>Pay ${left} from the bank</button><button id="rDebt">Put it on your debt</button>` : `<button class="pri" id="rOk">Settle and go in</button>`}</div></div>`);
+    on('[data-sell]', 'click', e => { const id = +e.currentTarget.dataset.sell; sel.has(id) ? sel.delete(id) : sel.add(id); draw(); }, modal);
+    const fin = fromBank => { const sold2 = sum.items.filter(x => sel.has(x.it.id)); payFee(sum, sold2, fromBank); closeModal(); S.toasts.length = 0; if (sum.collected) toast('The guild collected ' + sum.collected + ' toward your debt.'); showGuild('go'); };
+    if ($('rOk')) $('rOk').onclick = () => fin(false); if ($('rBank')) $('rBank').onclick = () => fin(true); if ($('rDebt')) $('rDebt').onclick = () => fin(false);
+  };
+  S.toasts.length = 0; draw();
+}
+
+// ---- the HUD, every frame
+const hud = {};
+export function tickHud() {
+  if (view.screen !== 'run' || !G.P || !S.run) return; const P = G.P, st = G.st, c = S.char, run = S.run;
+  const set = (id, k, v) => { if (hud[id + k] !== v) { hud[id + k] = v; const el = $(id); if (k === 'w') el.style.width = v; else if (k === 't') el.textContent = v; else if (k === 'h') el.classList.toggle('hide', v); } };
+  set('hName', 't', c.name); set('hLvl', 't', 'Level ' + c.level);
+  set('hpB', 'w', (P.hp / st.hp * 100).toFixed(1) + '%'); set('hpT', 't', Math.ceil(P.hp) + ' / ' + st.hp);
+  set('mpB', 'w', (P.mana / st.mana * 100).toFixed(1) + '%'); set('mpT', 't', Math.floor(P.mana) + ' / ' + st.mana);
+  set('xpB', 'w', (c.xp / xpNeed(c.level) * 100).toFixed(1) + '%');
+  set('purse', 't', run.purse + ' gold'); set('where', 't', run.regionName + (run.tier > 1 ? ' ' + roman(run.tier) : '') + ' · floor ' + run.floor);
+  const boss = G.boss && !G.boss.dead ? G.boss : G.foes.find(e => e.named && !e.dead && e.rise <= 0);
+  set('bossBar', 'h', !boss); if (boss) { set('bossN', 't', boss.boss ? 'The Barrow-Reeve' : (boss.type === 'mother' ? 'Old Bog-Mother' : 'The Bog-Beast')); set('bossB', 'w', (boss.hp / boss.max * 100).toFixed(1) + '%'); }
+  set('stairB', 'h', !G.onStair); if (G.onStair) set('stairB', 't', G.stair.home ? 'Go home' : 'Descend');
+  set('recallBar', 'h', !P.recall); if (P.recall) set('recB', 'w', ((2.5 - P.recall) / 2.5 * 100).toFixed(0) + '%');
+  const b = build(); if (b) { const db = document.querySelectorAll('#defs .db b'); b.def.forEach((id, i) => { const cd = P.cds[id] || 0, mx = (P.cdMax || {})[id] || 1; if (db[i]) db[i].style.setProperty('--p', (cd / mx * 100).toFixed(0) + '%'); });
+    const ab = document.querySelectorAll('#atk b'); b.attack.forEach((id, i) => { const sp = SPELLS[id] || COMBOS[id], cd = Math.max(0, P.atk[id] || 0), mx = sp.cd / (1 + st.cast / 100); if (ab[i]) ab[i].style.height = (P.mana < sp.mana ? 100 : cd / mx * 100).toFixed(0) + '%'; }); }
+  $('hurt').style.opacity = P.fl > .3 ? .8 : P.hp < st.hp * .25 ? .35 : 0;
+}
+export function tickToasts() {
+  while (S.toasts.length && view.screen !== 'run-return') { const t = S.toasts.shift(); const d = document.createElement('div'); d.className = 'plate ' + (t.kind || ''); d.textContent = t.t; $('toasts').appendChild(d); setTimeout(() => d.remove(), t.kind === 'know' ? 7000 : 3500); }
+}
+export function bindHud(h) { $('pauseB').onclick = () => { if (!G.pause) pauseModal(); }; $('stairB').onclick = () => { descend(); }; }
