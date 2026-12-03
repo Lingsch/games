@@ -15,29 +15,68 @@ const RAR = [['#6a6258', null, 0], ['#9aa3ab', null, 0], [SILV, '#4fa0ff', 0], [
 // w, o: what such a wearer carries
 export const SETS = {
   vale: {
-    plate: { story: [{ n: 'Vale Militia', kind: 'mail', a: '#8a929e', b: '#5c6470', c: '#b8241c', hat: 'kettle', sh: 'dome', bd: 'tabard', ws: 'chain', w: 'spear', o: 'round' },
+    plate: { story: [{ n: 'Vale Militia', kind: 'mail', a: '#8a929e', b: '#5c6470', c: '#2f6ab0', hat: 'kettle', sh: 'dome', bd: 'tabard', ws: 'chain', w: 'spear', o: 'round' },
         { n: 'Hedge Knight', kind: 'plate', a: '#6a8a5a', b: '#3a5a34', c: '#efe4c4', hat: 'great', sh: 'wing', bd: 'ridge', ws: 'kilt', back: 'banner', w: 'sword', o: 'shield' }],
       dungeon: [{ n: 'Catacomb Warden', kind: 'plate', a: '#4c5160', b: '#2a2d38', c: '#5a2a8a', hat: 'visor', sh: 'spike', bd: 'bones', ws: 'tassets', back: 'cape', w: 'mace', o: 'shield' },
         { n: 'Mine Breaker', kind: 'plate', a: '#7a5a44', b: '#4a3628', c: '#c8782a', hat: 'lampcap', sh: 'slab', bd: 'apron', ws: 'none', back: 'pack', w: 'hammer', o: 'lantern' }],
-      craft: [{ n: "Valesmith's", kind: 'plate', a: '#b9c4d6', b: '#74809a', c: '#2f6a3a', hat: 'crest', sh: 'leaf', bd: 'rivets', ws: 'tassets', w: 'sword', o: 'shield' },
+      craft: [{ n: "Valesmith's", kind: 'plate', a: '#b9c4d6', b: '#2f6ab0', c: '#c0392b', hat: 'crest', sh: 'leaf', bd: 'rivets', ws: 'tassets', w: 'sword', o: 'shield' },
         { n: "Scalewright's", kind: 'mail', a: '#b08a4a', b: '#1f6a6a', c: '#1f8f8a', hat: 'coif', sh: 'fin', bd: 'scales', ws: 'kilt', w: 'axe', o: 'round' }] },
-    leather: { story: [{ n: 'Wayfarer', kind: 'leather', a: '#7a5a3a', b: '#4a3322', c: '#3f7a3a', hat: 'hood', sh: 'none', bd: 'straps', ws: 'pouches', back: 'pack', w: 'dagger' },
+    leather: { story: [{ n: 'Wayfarer', kind: 'leather', a: '#8a5a3a', b: '#4a3322', c: '#b03a3a', hat: 'hood', sh: 'none', bd: 'straps', ws: 'pouches', back: 'pack', w: 'dagger' },
         { n: 'Vale Ranger', kind: 'leather', a: '#3f6a3a', b: '#2a4a2b', c: '#cdb07a', hat: 'feather', sh: 'pad', bd: 'coat', ws: 'none', back: 'quiver', w: 'crossbow' }],
-      dungeon: [{ n: 'Mine-Crawler', kind: 'hide', a: '#5a4a3a', b: '#3a2e24', c: '#8a6a44', hat: 'antler', sh: 'fur', bd: 'teeth', ws: 'fur', w: 'club' },
+      dungeon: [{ n: 'Mine-Crawler', kind: 'hide', a: '#3a5a5a', b: '#2a3a3a', c: '#d8641a', hat: 'antler', sh: 'fur', bd: 'teeth', ws: 'fur', w: 'club' },
         { n: 'Grave-Robber', kind: 'leather', a: '#2e2a34', b: '#1c1a22', c: '#7a1e28', hat: 'mask', sh: 'pad', bd: 'straps', ws: 'pouches', back: 'coat', w: 'dagger', o: 'dagger' }],
-      craft: [{ n: "Tanner's", kind: 'leather', a: '#a0683a', b: '#5c3b22', c: '#c8a04a', hat: 'tricorn', sh: 'pad', bd: 'studs', ws: 'kilt', w: 'cutlass' },
-        { n: 'Wolfskin', kind: 'hide', a: '#8a8478', b: '#5a544a', c: '#3a3430', hat: 'wolf', sh: 'fur', bd: 'vest', ws: 'fur', back: 'pelt', w: 'axe' }] },
+      craft: [{ n: "Tanner's", kind: 'leather', a: '#b8782a', b: '#2a4a7a', c: '#e8bd4c', hat: 'tricorn', sh: 'pad', bd: 'studs', ws: 'kilt', w: 'cutlass' },
+        { n: 'Wolfskin', kind: 'hide', a: '#8a8478', b: '#5a544a', c: '#b8241c', hat: 'wolf', sh: 'fur', bd: 'vest', ws: 'fur', back: 'pelt', w: 'axe' }] },
     cloth: { story: [{ n: 'Hedge-Scholar', kind: 'robe', a: '#5a6a4a', b: '#3a4a34', c: '#c8b07a', hat: 'straw', sh: 'none', bd: 'sash', back: 'books', w: 'staff', o: 'book' },
-        { n: 'Pilgrim', kind: 'silk', a: '#e0d4b8', b: '#8a6a44', c: '#b8241c', hat: 'hood', sh: 'none', bd: 'poncho', ws: 'long', w: 'staff', o: 'lantern' }],
+        { n: 'Pilgrim', kind: 'silk', a: '#e0d4b8', b: '#2f6ab0', c: '#e8bd4c', hat: 'hood', sh: 'none', bd: 'poncho', ws: 'long', w: 'staff', o: 'lantern' }],
       dungeon: [{ n: 'Crypt Vestments', kind: 'robe', a: '#5a5466', b: '#3a3444', c: '#b9a6ff', hat: 'cowl', sh: 'mantle', bd: 'bones', w: 'staff', o: 'book' },
         { n: 'Gravesinger', kind: 'robe', a: '#26222e', b: '#3a2a4a', c: '#8dff5a', hat: 'mitre', sh: 'candles', bd: 'sash', w: 'scepter', o: 'lantern' }],
       craft: [{ n: "Loomwright's", kind: 'silk', a: '#efe4c4', b: '#c0392b', c: '#e8bd4c', hat: 'circlet', sh: 'mantle', bd: 'wrap', ws: 'kilt', w: 'staff' },
         { n: 'Star-Weaver', kind: 'robe', a: '#2a3a7a', b: '#1c2756', c: '#e8bd4c', hat: 'wizard', sh: 'orbs', bd: 'stars', w: 'staff', o: 'book' }] },
   },
 };
+// every other land's sets are put together from the same pieces, each land turning the lists its own way, in its own colours.
+// A land has six strong colours of its own (its cloth, accent, leaf and light, and two from the wheel), so its eighteen sets
+// run through every hue, with painted plate, dyed leather and bright cloth next to plain steel and brown.
+const LIB = {
+  plate: { kind: ['mail', 'plate', 'plate', 'plate', 'plate', 'mail'], hat: ['kettle', 'great', 'visor', 'lampcap', 'crest', 'coif'], sh: ['dome', 'wing', 'spike', 'slab', 'leaf', 'fin'], bd: ['tabard', 'ridge', 'bones', 'apron', 'rivets', 'scales'], ws: ['chain', 'kilt', 'tassets', 'none', 'tassets', 'kilt'], back: [0, 'banner', 'cape', 'pack', 0, 0], base: ['#8a929e', '#b9c4d6', '#4c5160', '#7a5a44', '#d8dce6', '#b08a4a'], role: ['Militia', 'Knight', 'Warden', 'Breaker', "Smith's", "Scalewright's"] },
+  leather: { kind: ['leather', 'leather', 'hide', 'leather', 'leather', 'hide'], hat: ['hood', 'feather', 'antler', 'mask', 'tricorn', 'wolf'], sh: ['none', 'pad', 'fur', 'pad', 'pad', 'fur'], bd: ['straps', 'coat', 'teeth', 'straps', 'studs', 'vest'], ws: ['pouches', 'none', 'fur', 'pouches', 'kilt', 'fur'], back: ['pack', 'quiver', 0, 'coat', 0, 'pelt'], base: ['#8a5a3a', '#a0683a', '#5a4a3a', '#2e2a34', '#b8782a', '#8a8478'], role: ['Wayfarer', 'Ranger', 'Crawler', 'Robber', "Tanner's", 'Pelt'] },
+  cloth: { kind: ['robe', 'silk', 'robe', 'robe', 'silk', 'robe'], hat: ['straw', 'hood', 'cowl', 'mitre', 'circlet', 'wizard'], sh: ['none', 'none', 'mantle', 'candles', 'mantle', 'orbs'], bd: ['sash', 'poncho', 'bones', 'sash', 'wrap', 'stars'], ws: ['none', 'long', 'none', 'none', 'kilt', 'none'], back: ['books', 0, 0, 0, 0, 0], base: ['#efe4c4', '#e0d4b8', '#3a3444', '#26222e', '#f4f0e8', '#d8dce6'], role: ['Scholar', 'Pilgrim', 'Vestments', 'Singer', "Loomwright's", 'Weaver'] },
+};
+const WHEEL = ['#c0392b', '#2f6ab0', '#2f8a4a', '#c8a02a', '#7a3ab0', '#1f8f8a', '#d8641a', '#b03a7a'];
+const LAND = { vale: 'Vale', weald: 'Weald', marsh: 'Hush', ash: 'Kiln', coast: 'Coast', grave: 'Wastes', north: 'Kaldmark', crown: 'Crownland', deep: 'Deep', sky: 'Sky', void: 'Wound', lamp: 'Lamplit', dusk: 'Dusk', moon: 'Moon', ember: 'Ember', night: 'Corrandel', market: 'Night Market', steppe: 'Steppe', brass: 'Observatory' };
+Object.keys(STYLES).forEach((area, ai) => { if (SETS[area]) return; const St = STYLES[area], H = [St.cloth, St.accent, WHEEL[ai % 8], St.leaf, WHEEL[(ai + 3) % 8], St.glow], out = SETS[area] = {};
+  for (const wear of ['plate', 'leather', 'cloth']) { const L = LIB[wear], o = out[wear] = { story: [], dungeon: [], craft: [] }, k = ai + (wear === 'leather' ? 2 : wear === 'cloth' ? 4 : 0);
+    for (let i = 0; i < 6; i++) { const at = (list, stride) => list[(i + k * stride) % 6], dyed = (i + ai) % 2 === 0, a = dyed ? H[(i + ai) % 6] : at(L.base, 1), c = H[(i * 2 + ai + (dyed ? 3 : 1)) % 6];
+      o[['story', 'dungeon', 'craft'][i >> 1]].push({ n: LAND[area] + ' ' + L.role[i], kind: L.kind[i], a: wear === 'cloth' && !dyed ? a : dyed && wear !== 'cloth' ? shade(a, .82) : a, b: dyed ? at(L.base, 2) : shade(H[(i + ai + 4) % 6], .7), c: c === a ? WHEEL[(ai + i) % 8] : c,
+        hat: at(L.hat, 1), sh: at(L.sh, 2), bd: at(L.bd, 3), ws: wear === 'cloth' ? L.ws[i] : at(L.ws, 4), back: at(L.back, 5) || null, lit: St.glow }); } } });
+// a look for one piece of the game's gear: the land by its level, the context by where it came from. Returns the set
+const BANDS = [[7, 'vale'], [10, 'coast'], [12, 'weald'], [14, 'marsh'], [16, 'ash'], [19, 'grave'], [25, 0], [30, 'sky'], [35, 'void'], [37, 'lamp'], [40, 'dusk'], [42, 'night'], [43, 'ember'], [44, 'market'], [45, 1], [99, 'moon']];
+const hash = t => { let h = 7; for (const ch of String(t)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
+export function areaOf(it) { const L = it.lvl || 1, h = hash(it.set || it.name || ''); for (const [top, a] of BANDS) if (L <= top) return a === 0 ? ['north', 'crown', 'deep'][h % 3] : a === 1 ? ['steppe', 'brass'][h % 2] : a; return 'moon'; }
+export function setOf(it, wear) { const area = areaOf(it), ctx = it.set ? 'dungeon' : it.crafted ? 'craft' : 'story', list = SETS[area][wear] ? SETS[area][wear][ctx] : SETS[area].cloth[ctx]; return { area, set: list[hash(it.set || it.name || '') % list.length] }; }
+export const lookOf = (it, wear) => { const { area, set } = setOf(it, wear); return area + '/' + set.n + '/' + (it.rarity || 0); };
 const P = (set, rar) => ({ ...set, rar, T: RAR[rar][0], G: RAR[rar][1], glow: RAR[rar][2] });
+export { P as piece };
 const gem = (g, p, x, y, z, s = 1) => { if (p.G) A(g, sph(.022 * s), mat(p.G, p.glow), x, y, z); };
 
+// what is held: the game's nine kinds of weapon and thirteen of off-hand (and the sample's plain names), with the piece's gem
+function held(H, kind, side, p, g, W, sh, hip) { const S = KIT.st(), w = S.weap, T = mat(p.T || GOLD), G = mat(p.G || p.c || '#c0392b', p.glow || 0), wood = mat('#6b4526'), steel = mat('#dfe6f0'), cl = mat(p.c || '#b8241c'), L = mat(p.lit || '#ffd27a', 1);
+  const MAP = { blade: 'cutlass', greatsword: 'sword', knife: 'dagger', sabre: 'cutlass', tome: 'book', grimoire: 'book' }, k = MAP[kind] || kind;
+  if (['mace', 'staff', 'dagger', 'sword', 'cutlass', 'axe', 'club', 'hammer', 'spear', 'scepter', 'crossbow', 'shield', 'round', 'book', 'lantern'].includes(k)) { const B = KIT.hold(H, k, side, kind === 'greatsword' ? w * 1.35 : w);
+    if (k === 'staff') { A(B, sph(.045), G, 0, 1.5 * .62 + .13, 0); A(B, tor(.07, .012), T, 0, 1.5 * .62 + .13, 0, UP); A(B, box(.012, .2, .05), cl, 0, 1.5 * .5, .03); } else if (k === 'book') { A(B, sph(.03), G, 0, 0, .04); if (kind === 'grimoire') A(B, box(.21, .03, .07), mat('#1a1410'), 0, .08, 0); }
+    else if (k !== 'lantern' && k !== 'crossbow') { A(B, sph(.026 * w), G, 0, (k === 'shield' || k === 'round') ? 0 : .09 * w, k === 'shield' || k === 'round' ? .07 : .03); if (p.rar > 3 && k !== 'shield' && k !== 'round') A(B, box(.008, .6 * w, .008), L, 0, .5 * w, .012); } return; }
+  if (kind === 'bow') { const B = J(H, 0, 0, 0, 1.2, 0, -.2); A(B, tor(.5, .02, Math.PI * .8), wood, -.3, 0, 0, 0, 0, -Math.PI * .4); A(B, cyl(.004, .004, .95, 3), mat('#f1ece0'), .1, 0, 0); A(B, box(.05, .16, .04), cl, .19, 0, 0); A(B, sph(.02), G, .2, 0, .03); }
+  else if (kind === 'rapier') { const B = J(H, 0, 0, 0, 1.25, 0, -1.05); A(B, cyl(.008 * w, .014 * w, .95 * w, 5), steel, 0, .56 * w, 0); A(B, dome(.09 * w, .5), T, 0, .08 * w, 0, Math.PI); A(B, cyl(.02 * w, .024 * w, .18 * w, 6), cl, 0, -.02 * w, 0); A(B, sph(.03 * w), G, 0, -.13 * w, 0); }
+  else if (kind === 'wand') { const B = J(H, 0, 0, 0, 1.0, 0, -.5); A(B, cyl(.012, .02, .5, 6), wood, 0, .2, 0); A(B, sph(.04), L, 0, .48, 0); A(B, tor(.05, .008), T, 0, .44, 0, UP); A(B, tor(.022, .008), T, 0, .02, 0, UP); }
+  else if (kind === 'wraps') { for (const hh of [H]) { A(hh, tor(S.limb * 1.5, S.limb * .5), cl, 0, S.limb * .6, 0, UP); A(hh, sph(S.limb * .5), T, 0, -S.limb * .3, S.limb * 1.5); A(hh, sph(S.limb * .4), G, S.limb * .9, -S.limb * .2, S.limb * 1.3); } }
+  else if (kind === 'orb') { A(H, sph(.085), L, 0, -.02, .16); A(H, tor(.1, .01), T, 0, -.02, .16, UP + .3); }
+  else if (kind === 'quiver') { A(g, cyl(W * .2, W * .16, S.torso * .9, 6), wood, W * .3, hip + S.torso * .8, -W * .8, 0, 0, -.4); for (let i = 0; i < 3; i++) A(g, cone(.02, .08, 3), cl, W * (.6 + i * .05), hip + S.torso * 1.5, -W * .8, 0, 0, -.4); }
+  else if (kind === 'charm' || kind === 'relic') { A(H, cyl(.004, .004, .2, 3), T, 0, -.14, .04); A(H, kind === 'relic' ? box(.09, .12, .03) : sph(.05), kind === 'relic' ? T : G, 0, -.28, .04); if (kind === 'relic') A(H, sph(.025), L, 0, -.28, .06); }
+  else if (kind === 'totem') { const B = J(H, 0, 0, 0, .9, 0, .4); A(B, cyl(.03, .035, .5, 6), wood, 0, .14, 0); A(B, box(.1, .1, .08), cl, 0, .32, 0); for (const e of [-1, 1]) A(B, cone(.02, .12, 4), mat(BONE), e * .07, .42, 0, 0, 0, -e * .6); A(B, sph(.02), L, 0, .32, .05); }
+  else if (kind === 'vial') { A(H, cyl(.03, .04, .12, 6), mat('#8fe0a0', 1), 0, -.04, .12); A(H, cyl(.015, .015, .05, 5), mat('#5c3b22'), 0, .04, .12); }
+  else if (kind === 'lute') { const B = J(H, 0, 0, .06, .9, .3, .6); A(B, sph(.12), wood, 0, 0, 0, 0, 0, 0, 1, 1.3, .5); A(B, box(.03, .34, .02), mat('#4a2f1a'), 0, .3, .02); A(B, sph(.03), mat('#1a1410'), 0, 0, .06, 0, 0, 0, 1, 1, .3); A(B, box(.07, .05, .03), T, 0, .48, .02); }
+  else if (kind === 'bond') { for (let i = 0; i < 4; i++) A(H, tor(.03, .008), T, 0, -.06 - i * .05, .04, i % 2 ? 0 : UP, i % 2 ? UP : 0); A(H, sph(.05), L, 0, -.3, .04); } }
 // o.gear: { head, chest, legs, feet, neck, ring } each a piece (a set with a rarity), or missing: then the body shows.
 // o.weapon, o.off: what is held. o.skin, o.hair: whose body it is
 export function dressed(o) { const g = new THREE.Group(), S = KIT.st(), G = o.gear || {}, r = S.limb, hip = S.leg, sh = hip + S.torso, R = S.head, W = S.sw * .95, skin = o.skin || '#d9a47c', sk = mat(skin), area = STYLES[o.area || 'vale'];
@@ -50,7 +89,7 @@ export function dressed(o) { const g = new THREE.Group(), S = KIT.st(), G = o.ge
     if (lg && lg.kind === 'silk') A(L, cyl(r * 1.5, r * 1.2, S.leg * .34, 8), mat(lg.a), 0, -S.leg * .28, 0);
     if (ft) { const k = ft.kind, fm = mat(k === 'plate' || k === 'mail' ? ft.a : ft.b); A(Kn, cyl(r * (k === 'hide' ? 1.44 : 1.28), r * .98, S.leg * .48), fm, 0, -S.leg * .23, 0); A(Kn, tor(r * 1.3, r * (k === 'hide' ? .46 : .24)), mat(k === 'hide' ? '#c8b890' : ft.T), 0, 0, 0, UP); A(Kn, sph(r), fm, 0, -S.leg * .55 + r * .6, r * .8, 0, 0, 0, 1.2 * S.foot, .8, 1.9 * S.foot);
       if (k === 'plate') A(Kn, sph(r * .7), mat(ft.T), 0, -S.leg * .55 + r * .6, r * 2.1, 0, 0, 0, 1, .7, 1); if (k === 'silk' || k === 'robe') A(Kn, cone(r * .4, r * 1.2, 5), fm, 0, -S.leg * .55 + r * .9, r * 2.5, 1.0); if (ft.rar > 1) gem(Kn, ft, 0, -S.leg * .1, r * 1.3, 1.3); if (ft.rar > 3) A(Kn, tor(r * 1.36, r * .1), mat(ft.G, 1), 0, -S.leg * .3, 0, UP); }
-    else { A(Kn, cyl(r * .9, r * .8, S.leg * .48), sk, 0, -S.leg * .23, 0); A(Kn, sph(r * .9), sk, 0, -S.leg * .55 + r * .6, r * .7, 0, 0, 0, 1.1 * S.foot, .7, 1.7 * S.foot); } }
+    else { const sm = o.shod ? mat('#5c3b22') : sk; A(Kn, cyl(r * .9, r * .8, S.leg * .48), o.shod ? under : sk, 0, -S.leg * .23, 0); A(Kn, sph(r * .9), sm, 0, -S.leg * .55 + r * .6, r * .7, 0, 0, 0, 1.1 * S.foot, .7, 1.7 * S.foot); } }
   if (lg && (lg.kind === 'robe' || lg.kind === 'silk') && !long) A(g, lathe([[W * 1.4, -S.leg * (lg.kind === 'robe' ? .8 : .5)], [W * 1.0, .02], [W * .5, .03]]), mat(lg.kind === 'robe' ? lg.a : lg.b), 0, hip + S.torso * .28, 0, 0, 0, 0, 1, 1, .8);
   // ---- chest
   let up = sk, fore = sk, hm = sk;
@@ -109,12 +148,12 @@ export function dressed(o) { const g = new THREE.Group(), S = KIT.st(), G = o.ge
     if (ch.rar > 1) gem(g, ch, 0, hip + S.torso * .8, W * .92, 1.6); if (ch.rar > 3) for (const e of [-1, 1]) A(g, box(.012, S.torso * .5, .012), mat(ch.G, 1), e * W * .5, hip + S.torso * .62, W * .88, 0, 0, e * .2); }
   const hs = KIT.armsOf(g, W, r, sh, up, fore, hm, { '-1': [-.15, .32, -.5], '1': [-.3, .55, -1.0] });
   if (ch && (ch.kind === 'robe' || ch.kind === 'silk')) for (const s of [-1, 1]) A(hs[s].parent, cone(r * 1.9, S.torso * .4, 8), mat(ch.kind === 'robe' ? ch.a : ch.c), 0, -S.torso * .34, 0, Math.PI);
-  if (o.weapon) KIT.hold(hs[1], o.weapon, 1); if (o.off) KIT.hold(hs[-1], o.off, -1);
+  if (o.weapon) held(hs[1], o.weapon, 1, G.weapon || ch || {}, g, W, sh, hip); if (o.off) held(hs[-1], o.off, -1, G.off || ch || {}, g, W, sh, hip);
   // ---- neck and ring
   if (G.neck) { A(g, tor(R * .52, R * .04), mat(G.neck.T), 0, sh + R * .1, R * .1, UP - .5); A(g, sph(R * .13), mat(G.neck.G || G.neck.T, G.neck.glow), 0, sh - R * .26, W * .86, 0, 0, 0, 1, 1.3, .5); }
   if (G.ring) { A(hs[1], tor(r * .5, r * .16), mat(G.ring.T), r * .6, -r * .5, r * .5, 0, UP); A(hs[1], sph(r * .26), mat(G.ring.G || G.ring.T, G.ring.glow), r * 1.1, -r * .5, r * .5); }
   // ---- head
-  const Hd = KIT.headOf(g, sh, R, { skin, iris: '#5a3a22', hair: o.hair || '#4a2e18', brow: -.1, mouth: 'stern', jaw: 1.05 }, 0, .15), hat = hd && hd.hat;
+  const Hd = KIT.headOf(g, sh, R, { iris: '#5a3a22', brow: -.1, mouth: 'stern', jaw: 1.05, ...(o.face || {}), skin, hair: o.hair || '#4a2e18' }, 0, .15), hat = hd && hd.hat;
   if (!hd || ['circlet', 'feather', 'straw', 'tricorn', 'mask', 'antler'].includes(hat)) KIT.hairOf(Hd, R, o.hair || '#4a2e18', o.long ? 1.6 : .6); if (o.beard && !['visor', 'great', 'mask', 'coif'].includes(hat)) KIT.beardOf(Hd, R, o.hair || '#4a2e18', o.beard);
   if (hd) { const a = mat(hd.a), b = mat(hd.b), c = mat(hd.c), t = mat(hd.T);
     if (hat === 'kettle') { A(Hd, dome(R * 1.08, .5), a, 0, R * .5, -R * .04, -.08); A(Hd, cyl(R * 1.7, R * 1.8, R * .1, 12), a, 0, R * .56, 0, -.08); A(Hd, tor(R * 1.74, R * .06), t, 0, R * .56, 0, UP - .08); A(Hd, cone(R * 1.24, R * .9, 10), b, 0, -R * .5, -R * .1, Math.PI, 0, 0, 1, 1, .9); }
@@ -138,9 +177,13 @@ export function dressed(o) { const g = new THREE.Group(), S = KIT.st(), G = o.ge
 // a whole set at one rarity, with what such a wearer carries. who: whose body (skin, hair, beard, long hair)
 const WHO = [{ skin: '#d9a47c', hair: '#4a2e18' }, { skin: '#8d5a3b', hair: '#1a1410', beard: .5 }, { skin: '#f0c9a6', hair: '#c8a04a', long: 1 }, { skin: '#c68e62', hair: '#7a2a1a', beard: 1 }, { skin: '#e0b08a', hair: '#d8d2c2', beard: .8 }, { skin: '#5a3a26', hair: '#2a1c14' }];
 export const wearing = (area, wear, ctx, i, rar, who = 0, full = 1) => { const p = P(SETS[area][wear][ctx][i], rar); return dressed({ area, ...WHO[who % WHO.length], gear: { head: p, chest: p, legs: p, feet: p, neck: full ? p : null, ring: full ? p : null }, weapon: p.w, off: p.o }); };
+const HW = { plate: ['mace', 'greatsword', 'blade'], leather: ['dagger', 'bow', 'rapier'], cloth: ['staff', 'wand', 'staff'] }, HO = { plate: ['shield', null, 'sabre'], leather: ['knife', 'quiver', 'lute'], cloth: ['tome', 'orb', 'grimoire'] };
 export const GEAR_SAMPLES = {};
 { const RN = ['common', 'uncommon', 'rare', 'epic', 'legendary'], CN = { story: 'story', dungeon: 'dungeon', craft: 'crafted' }; let n = 0;
   for (const wear of ['plate', 'leather', 'cloth']) for (const [ctx, rar] of [['story', 1], ['dungeon', 2], ['craft', 3]]) SETS.vale[wear][ctx].forEach((st, i) => { const who = n++; GEAR_SAMPLES['Gear: ' + st.n + ' (' + wear + ', ' + CN[ctx] + ', ' + RN[rar] + ')'] = () => wearing('vale', wear, ctx, i, rar, who); });
+  for (const area of Object.keys(STYLES)) if (area !== 'vale') for (const wear of ['plate', 'leather', 'cloth']) for (const [ci, ctx] of ['story', 'dungeon', 'craft'].entries()) SETS[area][wear][ctx].forEach((st, i) => { const who = n++; GEAR_SAMPLES['Sets ' + area + ': ' + st.n + ' (' + wear + ')'] = () => { const p = P(st, 1 + ci); return dressed({ area, ...WHO[who % WHO.length], gear: { head: p, chest: p, legs: p, feet: p, neck: p, ring: p }, weapon: HW[wear][(ci * 2 + i) % 3], off: HO[wear][(ci * 2 + i) % 3] }); }; });
+  for (const [i, k] of ['mace', 'staff', 'bow', 'blade', 'greatsword', 'wraps', 'dagger', 'rapier', 'wand'].entries()) GEAR_SAMPLES['Weapon: ' + k] = () => { const p = P(SETS.crown.plate.craft[0], 3); return dressed({ area: 'crown', gear: { chest: p, legs: p, feet: p, weapon: p }, weapon: k }); };
+  for (const [i, k] of ['shield', 'tome', 'orb', 'quiver', 'sabre', 'charm', 'relic', 'totem', 'knife', 'vial', 'lute', 'grimoire', 'bond'].entries()) GEAR_SAMPLES['Off-hand: ' + k] = () => { const p = P(SETS.moon.cloth.craft[1], 3); return dressed({ area: 'moon', gear: { chest: p, legs: p, feet: p, off: p }, off: k }); };
   for (let rar = 0; rar < 5; rar++) GEAR_SAMPLES['Rarity: Hedge Knight ' + RN[rar]] = () => wearing('vale', 'plate', 'story', 1, rar);
   GEAR_SAMPLES['Slots: nothing on'] = () => dressed({ area: 'vale' }); const w = P(SETS.vale.leather.story[1], 1), k = P(SETS.vale.plate.craft[1], 3), v = P(SETS.vale.cloth.craft[1], 2);
   GEAR_SAMPLES['Slots: boots and legs only'] = () => dressed({ area: 'vale', gear: { legs: w, feet: w } }); GEAR_SAMPLES['Slots: chest added'] = () => dressed({ area: 'vale', gear: { legs: w, feet: w, chest: w } }); GEAR_SAMPLES['Slots: head added'] = () => dressed({ area: 'vale', gear: { legs: w, feet: w, chest: w, head: w }, weapon: 'crossbow' }); GEAR_SAMPLES['Slots: three sets mixed'] = () => dressed({ area: 'vale', gear: { head: k, chest: w, legs: v, feet: k, neck: v, ring: k }, weapon: 'axe', off: 'round' }); }

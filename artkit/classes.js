@@ -28,6 +28,7 @@ function raceDress(fig, race) {
   if (race === 'grael') for (const s of sh) { A(s, sph(.14), mat('#6a6058'), 0, .08, -.02, .4, .3, 0, 1.1, .8, 1); A(s, sph(.07), mat('#7a7068'), .05, .16, .02); }
   if (race === 'varr' && lg.length === 2 && lg[0].parent === lg[1].parent) { const T = tag(6, new THREE.Group()); T.position.set(0, (lg[0].position.y + lg[1].position.y) / 2, Math.min(lg[0].position.z, lg[1].position.z) - .12); lg[0].parent.add(T); A(T, cone(.06, .62, 5), mat('#6a4a32'), 0, -.2, -.2, -2.3); A(T, sph(.07), mat('#3a2616'), 0, -.42, -.44); }
 }
+export { RACE, raceDress };
 export function initClasses(G) {
   if (G.game !== 'mmo') return { setOn() { } };      // Stars Beneath gets its own sci-fi set later
   const HUE = [0, .1, -.16];

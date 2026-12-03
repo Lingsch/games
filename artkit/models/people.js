@@ -51,7 +51,7 @@ function raceFace(p, R, o) {
   else if (r === 'sallow') for (const s of [-1, 1]) { A(p, sph(R * .1), mat('#9affff', 1), s * R * .36, R * .22, R * .88, 0, s * .2, 0, 1.2, .75, .4, false); A(p, box(R * .04, R * .3, R * .03), mat('#5a6a70'), s * R * .36, -R * .12, R * .86, 0, s * .3, 0, 1, 1, 1, false); }
 }
 function face(p, R, o) {
-  if (S.learn) S.learn.skin = o.skin;
+  if (S.learn) { S.learn.skin = o.skin; S.learn.face = o; }
   if (S.race) raceFace(p, R, o);
   const skin = mat(o.skin), sk2 = mat(shade(o.skin, .93)), dk = mat('#2a1c14'), wh = mat('#fbf7ee'), F = S.face, hair = mat(o.hair);
   A(p, headGeo(o.jaw || 1), skin, 0, 0, 0, 0, 0, 0, R, R, R);

@@ -138,12 +138,20 @@ landmark (Build 18j). `scenekit.js` puts the art layer's builders there while th
   icerock, stalag, birch, hedge, fence, bones, totem, the three lamps, statue, banner, stonecircle, pylon, techtree).
 - Not hooked (the game's own shapes): kit9's `nave`, `cells`, `winding`, and the town's temple, bank, fences and benches, which have no hook.
 
-## Gear you can see (art step 8, sample only: the game does not draw from it yet)
-- `models/gear.js`: `dressed({ area, gear: { head, chest, legs, feet, neck, ring }, weapon, off, skin, hair })` builds a figure slot
-  by slot; an empty slot shows the body. A piece is a set with a rarity (`P(set, rar)`).
-- `SETS[area][wear][context]` is a list of sets: wear is the game's `armorType` (plate, leather, cloth); context is `story`,
-  `dungeon` or `craft`. A set has a `kind` (plate, mail, leather, hide, robe, silk), two colours and a cloth colour, and picks its
-  own `hat`, `sh` (shoulders), `bd` (over the chest), `ws` (at the waist), `back`, and what it carries (`w`, `o`), so that no two
-  sets share an outline. Rarity 0 to 4 adds trim, gems, bigger shoulders and a cape, then glow. So far: the Vale's eighteen sets.
-- Body parts come from `KIT` in `models/people.js` (the same legs, arms, heads and held things the class figures are made of).
-
+## Gear you can see (art step 8)
+- `models/gear.js`: `dressed({ area, gear: { head, chest, legs, feet, neck, ring, weapon, off }, weapon, off, skin, hair, face })`
+  builds a figure slot by slot; an empty slot shows plain underclothes. A piece is a set with a rarity (`piece(set, rar)`).
+- `SETS[area][wear][context]` is a list of two sets: wear is the game's `armorType` (plate, leather, cloth); context is `story`,
+  `dungeon` or `craft`. 19 areas, 342 sets. A set has a `kind` (plate, mail, leather, hide, robe, silk), three colours, and picks
+  its own `hat`, `sh` (shoulders), `bd` (over the chest), `ws` (waist) and `back`, so no two in a land share an outline. The Vale's
+  are written by hand; the others are put together from `LIB`, each land turning the lists its own way and colouring them from six
+  strong colours of its own (its cloth, accent, leaf and light, and two from `WHEEL`). To hand-make a land's sets, write them into
+  `SETS` above the generator, which skips a land that is already there.
+- Rarity 0 to 4 adds trim, gems, bigger shoulders and a cape, then glow. `held()` draws the game's nine weapon and thirteen off-hand types.
+- Which look an item gets: `setOf(item, wear)`. The land comes from the item's level (`BANDS`; levels 20 to 25 and 45 are shared by
+  several lands, so the name decides), the context from `item.set` (dungeon), `item.crafted` (crafted) or neither (story).
+  `lookOf(item)` is the look's id (also `window.__ART_lookOf`), for a wardrobe that collects looks.
+- `gearkit.js`: in the MMO, pushes a function onto the game's `X.tick` list (so it runs after the game has set each kind) that gives
+  the hero (`S.gear[S.heroCls]`) and each companion with a chest piece (`S.ext.cgear[name]`) a kind `gear:<class>:<hash>[_people]`,
+  keeping the game's `^dye.skin.height` suffix. The class's own face and hair are read from its figure (`learn.face`). A shape
+  change (a kind that is not the class's own) is left alone. Art off or Graphics: Low hands the class outfits back.
