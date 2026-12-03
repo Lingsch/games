@@ -141,8 +141,9 @@ landmark (Build 18j). `scenekit.js` puts the art layer's builders there while th
 ## Gear you can see (art step 8, sample only: the game does not draw from it yet)
 - `models/gear.js`: `dressed({ area, gear: { head, chest, legs, feet, neck, ring }, weapon, off, skin, hair })` builds a figure slot
   by slot; an empty slot shows the body. A piece is a set with a rarity (`P(set, rar)`).
-- `SETS[area][wear][context]`: wear is the game's `armorType` (plate, leather, cloth); context is `story`, `dungeon` or `craft`.
-  A set has a `kind` (how it is made: plate, mail, leather, hide, robe, silk), two colours, a cloth colour and a head piece.
-  Rarity 0 to 4 adds trim, gems, bigger shoulders and a cape, then glow. So far: the Vale's nine sets.
+- `SETS[area][wear][context]` is a list of sets: wear is the game's `armorType` (plate, leather, cloth); context is `story`,
+  `dungeon` or `craft`. A set has a `kind` (plate, mail, leather, hide, robe, silk), two colours and a cloth colour, and picks its
+  own `hat`, `sh` (shoulders), `bd` (over the chest), `ws` (at the waist), `back`, and what it carries (`w`, `o`), so that no two
+  sets share an outline. Rarity 0 to 4 adds trim, gems, bigger shoulders and a cape, then glow. So far: the Vale's eighteen sets.
 - Body parts come from `KIT` in `models/people.js` (the same legs, arms, heads and held things the class figures are made of).
 
