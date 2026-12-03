@@ -28,11 +28,15 @@ export function initUi(G) {
     else if (k === 'heal' || has('C.revive(') || (has('C.heal(', 'C.hot(') && !hit && !foe)) t = 'heal';
     else if (has('C.dot(', 'C.poison(') && !['nuke', 'aoe', 'big', 'exec'].includes(ai)) t = 'dot';
     else if (k === 'attack') t = slow && !hit ? 'snare' : 'attack';
-    else if (slow || (weaken && !hit)) t = 'snare';
+    else if (weaken && !hit) t = 'debuff';
+    else if (slow) t = 'snare';
     else if (hit && foe) t = 'attack';
     else if (has('C.ward(') || /\bdr\s*:/.test(fx) || ['def', 'gdef', 'tankSave', 'gdefAt', 'uSave'].includes(ai)) t = 'defence';
     else if (k === 'buff' || has('C.partyBuff(') || (has('C.buff(') && !foe)) t = 'buff';
     else t = 'utility';
+    // a hit is a big hit if it is a finisher, waits twelve seconds or more between uses, or takes two seconds or more to cast.
+    // That puts about half of the game's 168 hits on each side
+    if (t === 'attack' && (['big', 'exec'].includes(ai) || (a.cd || 0) >= 12 || (a.cast || 0) >= 2)) t = 'big';
     types.set(a, t); return t;
   }
   G.abilityType = typeOf;

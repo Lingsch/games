@@ -155,3 +155,13 @@ landmark (Build 18j). `scenekit.js` puts the art layer's builders there while th
   the hero (`S.gear[S.heroCls]`) and each companion with a chest piece (`S.ext.cgear[name]`) a kind `gear:<class>:<hash>[_people]`,
   keeping the game's `^dye.skin.height` suffix. The class's own face and hair are read from its figure (`learn.face`). A shape
   change (a kind that is not the class's own) is left alone. Art off or Graphics: Low hands the class outfits back.
+
+## Ability icons: one pictograph each, coloured by type (2026-12-03)
+- Every MMO ability has a pictograph of its own: `mmo/art/icons.js` names one for each ability that used to fall back to its
+  emoji's and so shared it (the `ab-...` names, drawn from `artkit/draw/specs.mjs`). `node artkit/draw/build.mjs` reports
+  "same drawing" if two names come out identical; keep that at none.
+- Twelve types, each its own colour (`TYPE` in `iconmap.js`, worked out by `typeOf` in `ui.js`): small hit, big hit, damage over
+  time, heal, buff, weaken, defence, taunt, stun or control, slow or root, utility, ultimate. A hit is big if it is a finisher,
+  has a cooldown of twelve seconds or more, or a cast of two seconds or more.
+- A new ability with no entry in `icons.js` still gets its emoji's pictograph, and may then share: give it a line there.
+
