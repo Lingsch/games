@@ -6,7 +6,7 @@
 // Rarity (0 common .. 4 legendary) adds to a piece: trim, then gems, then bigger shoulders and a cape, then glow.
 // This file is the SAMPLE: the Vale's nine sets. The game is not yet drawing from it.
 import { THREE, A, J, tag, mat, shade, sph, cyl, cone, cap, box, tor, lathe, dome, ext, KIT } from './people.js';
-import { STYLES, motif, GOLD, BONE } from './propkit.js';
+import { STYLES, styleOf, motif, GOLD, BONE } from './propkit.js';
 const UP = Math.PI / 2, SILV = '#c9d2de';
 // what rarity adds: [trim colour, gem colour or null, glow]
 const RAR = [['#6a6258', null, 0], ['#9aa3ab', null, 0], [SILV, '#4fa0ff', 0], [GOLD, '#b86bff', 1], [GOLD, '#ff9a2a', 1]];
@@ -53,7 +53,7 @@ Object.keys(STYLES).forEach((area, ai) => { if (SETS[area]) return; const St = S
 // a look for one piece of the game's gear: the land by its level, the context by where it came from. Returns the set
 const BANDS = [[7, 'vale'], [10, 'coast'], [12, 'weald'], [14, 'marsh'], [16, 'ash'], [19, 'grave'], [25, 0], [30, 'sky'], [35, 'void'], [37, 'lamp'], [40, 'dusk'], [42, 'night'], [43, 'ember'], [44, 'market'], [45, 1], [99, 'moon']];
 const hash = t => { let h = 7; for (const ch of String(t)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
-export function areaOf(it) { const L = it.lvl || 1, h = hash(it.set || it.name || ''); for (const [top, a] of BANDS) if (L <= top) return a === 0 ? ['north', 'crown', 'deep'][h % 3] : a === 1 ? ['steppe', 'brass'][h % 2] : a; return 'moon'; }
+export function areaOf(it) { if (it.from) { const a = styleOf(it.from); if (SETS[a]) return a; } const L = it.lvl || 1, h = hash(it.set || it.name || ''); for (const [top, a] of BANDS) if (L <= top) return a === 0 ? ['north', 'crown', 'deep'][h % 3] : a === 1 ? ['steppe', 'brass'][h % 2] : a; return 'moon'; }
 export function setOf(it, wear) { const area = areaOf(it), ctx = it.set ? 'dungeon' : it.crafted ? 'craft' : 'story', list = SETS[area][wear] ? SETS[area][wear][ctx] : SETS[area].cloth[ctx]; return { area, set: list[hash(it.set || it.name || '') % list.length] }; }
 export const lookOf = (it, wear) => { const { area, set } = setOf(it, wear); return area + '/' + set.n + '/' + (it.rarity || 0); };
 const P = (set, rar) => ({ ...set, rar, T: RAR[rar][0], G: RAR[rar][1], glow: RAR[rar][2] });

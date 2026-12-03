@@ -252,7 +252,10 @@ Object.assign(MIX, {
 });
 const mixOf = S => MIX[S.id] || [['pine', { leaves: [shade(S.leaf, .8), S.leaf, shade(S.leaf, 1.15)] }], ['oak', { leaves: [S.leaf, shade(S.leaf, 1.2), shade(S.leaf, .85)], bark: S.wood2 }], ['bare', { bark: S.wood2, tips: S.glow, glow: 1 }]];
 // which: 0 the needle list, 1 the broad-leaved list, 2 the bare list. Fitted to the height of the game's own tree
-export function treeOf(S, which = 0) { const g = Gp(), [sp, o] = mixOf(S)[which], B = Gp(); SP[sp](B, S, o); g.add(B); B.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(B), want = [4.6, 4.2, 3.4][which]; B.scale.setScalar(want / (bb.max.y || 1)); return g; }
+// v: which of the three shapes of this kind (the game sorts each kind's trees into three lists): as drawn, tall and narrow and
+// leaning, low and broad and turned
+export function treeOf(S, which = 0, v = 0) { const g = Gp(), [sp, o] = mixOf(S)[which], B = Gp(); SP[sp](B, S, o); g.add(B); B.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(B), want = [4.6, 4.2, 3.4][which], k = want / (bb.max.y || 1), V = [[1, 1, 0, 0], [.84, 1.24, 2.1, .07], [1.2, .8, 4.2, -.05]][v % 3];
+  B.scale.set(k * V[0], k * V[1], k * V[0]); B.rotation.set(0, V[2], V[3]); return g; }
 
 // ================= for the sample page
 export const SCENE_SAMPLES = {};

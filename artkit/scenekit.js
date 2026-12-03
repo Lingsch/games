@@ -34,8 +34,8 @@ export function initScenery(G) {
     // landmarks, each to its own design
     keep: (zone, f) => one('keep', () => keep(st(zone), f)), gate: (zone, f, len) => one('gate', () => gate(st(zone), f, len)), door: (zone, len) => one('door', () => gateDoor(st(zone), len)),
     citadel: (zone, R, style) => one('citadel', () => citadel(st(zone), R, style)), chapel: zone => one('chapel', () => chapel(st(zone))), mill: zone => one('mill', () => mill(st(zone))), hermittower: zone => one('hermittower', () => hermitTower(st(zone))),
-    dock: (zone, len) => one('dock', () => dock(st(zone), len)), palm: zone => one('palm', () => palm(st(zone))), cactus: zone => one('cactus', () => cactus(st(zone))), rock: (zone, c1, c2) => one('rock', () => rock(st(zone), c1, c2)),
-    pine: zone => live() ? geo('pine', treeOf(st(zone), 0)) : null, oak: zone => live() ? geo('oak', treeOf(st(zone), 1)) : null, dead: zone => live() ? geo('dead', treeOf(st(zone), 2)) : null,
+    dock: (zone, len) => one('dock', () => dock(st(zone), len)), palm: zone => one('palm', () => palm(st(zone))), cactus: zone => one('cactus', () => cactus(st(zone))), rock: (zone, c1, c2, v) => one('rock', () => rock(st(zone), c1, c2, v | 0)),
+    pine: (zone, snow, v) => live() ? geo('pine', treeOf(st(zone), 0, v | 0)) : null, oak: (zone, v) => live() ? geo('oak', treeOf(st(zone), 1, v | 0)) : null, dead: (zone, v) => live() ? geo('dead', treeOf(st(zone), 2, v | 0)) : null,
   };
   for (const k in BUILDING) HOOKS['building:' + k] = zone => one('building:' + k, () => BUILDING[k](st(zone)));
   for (const k in PIECE) HOOKS['geo:' + k] = (zone, arg) => one(k, () => PIECE[k](st(zone), arg));
