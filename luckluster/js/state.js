@@ -79,7 +79,7 @@ export function affText(k, v) { const a = AFFIX[k]; return (a[0].startsWith('%')
 // ---- the numbers a wizard fights with
 export function stats() {
   const c = S.char, run = S.run, b = c.build || { ups: {} }, U = b.ups || {};
-  const s = { hp: 100, mana: 100, regen: 5, move: 4.4, cast: 0, dmg: 0, fire: 0, wind: 0, stone: 0, blood: 0, star: 0, taken: 1, thorns: 0, killMana: 0, area: 0, proj: 0, pierce: 0, cdr: 0, armor: 0, pickup: 2.6, gold: 0, xp: 0, reroll: 0, ban: 0, aslot: 0, dslot: 0, uniq: {}, killHeal: 0, searing: 0 };
+  const s = { hp: 100, mana: 100, regen: 6.67, move: 4.4, cast: 0, dmg: 0, fire: 0, wind: 0, stone: 0, blood: 0, star: 0, taken: 1, thorns: 0, killMana: 0, area: 0, proj: 0, pierce: 0, cdr: 0, armor: 0, pickup: 2.6, gold: 0, xp: 0, reroll: 0, ban: 0, aslot: 0, dslot: 0, uniq: {}, killHeal: 0, searing: 0 };
   const add = (aff, k = 1) => { for (const key in aff) { const v = aff[key] * k;
     switch (key) { case 'dmg': s.dmg += v; break; case 'fire': s.fire += v; break; case 'wind': s.wind += v; break; case 'stone': s.stone += v; break; case 'blood': s.blood += v; break; case 'star': s.star += v; break; case 'cast': s.cast += v; break;
       case 'mana': s.mana += v; break; case 'regen': s.regen *= 1 + v / 100; break; case 'hp': s.hp += v; break; case 'armor': s.armor += v; break; case 'move': s.move *= 1 + v / 100; break;
