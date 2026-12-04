@@ -1,7 +1,7 @@
 // Screens and the HUD: title, character creator, the guild (menus), level-up offers, the return and the fee.
 import { SPELLS, COMBOS, UPGRADES, RUNES, SLOTS, SLOT_NAME, SLOT_ICON, RARITY, UNIQUES, SETS, FAMILIARS, REGIONS, travelCost, FEES, FACTOR, CONTRACTS, CONTRACT_CUT } from './data.js';
 import { S, save, wipe, newMeta, newChar, toast, stats, itemValue, affText, carried, payFee, fillContracts, takeLoan, bankSize, SHELVE_COST, spellKnown, upKnown, xpNeed, refreshMerchant } from './state.js';
-import { G, startRun, resumeRun, startOffers, takeStart, levelOffers, takeOffer, offerText, roman, defend, descend, startRecall, build, newBuild } from './game.js';
+import { G, startRun, resumeRun, startOffers, takeStart, levelOffers, takeOffer, offerText, roman, defend, descend, startRecall, build, newBuild, selectAttack, manaCost } from './game.js';
 import * as RD from './render.js';
 
 const $ = id => document.getElementById(id);
@@ -20,7 +20,7 @@ export function showTitle() {
   const has = S.meta && S.char;
   setUI(`<div id="title" class="screen"><h1>Luckluster</h1><p>The Luckluster Clan will bring you back from the dead. They will also send you the bill.</p>
     <div class="row">${has ? `<button class="pri" id="tCont">${S.run ? 'Continue expedition' : 'Continue'}</button>` : ''}<button id="tNew" class="${has ? '' : 'pri'}">${has ? 'New wizard' : 'Join the guild'}</button></div>
-    <p class="dim" style="font-size:12px;margin-top:6px">Build 1 · <a href="../" style="color:var(--dim)">Rod's Games</a></p></div>`);
+    <p class="dim" style="font-size:12px;margin-top:6px">Build 1.1 · <a href="../" style="color:var(--dim)">Rod's Games</a></p></div>`);
   $('tNew').onclick = () => { if (has && !confirm('Start over with a new wizard? The guild forgets everything: knowledge, bank and records.')) return; wipe(); S.meta = newMeta(); fillContracts(); showCreator(); };
   if (has) $('tCont').onclick = () => { if (S.run) beginRunView(true); else showGuild(); };
 }
@@ -145,7 +145,10 @@ export function buildDefs() {
   const keys = ['Space', 'Shift', 'F', 'G'];
   d.innerHTML = b.def.map((id, i) => `<button class="db" data-def="${i}">${ic((SPELLS[id] || COMBOS[id]).icon)}<b></b><small>${keys[i] || ''}</small></button>`).join('');
   on('[data-def]', 'pointerdown', e => { e.stopPropagation(); defend(+e.currentTarget.dataset.def); }, d);
-  $('atk').innerHTML = b.attack.map(id => `<div style="color:${RUNES[(SPELLS[id] || COMBOS[id]).rune].col}">${ic((SPELLS[id] || COMBOS[id]).icon)}<b></b></div>`).join('');
+  $('atk').innerHTML = b.attack.map((id, i) => `<div data-atk="${i}" style="color:${RUNES[(SPELLS[id] || COMBOS[id]).rune].col}">${ic((SPELLS[id] || COMBOS[id]).icon)}<b></b><small>${i + 1}</small></div>`).join('');
+  on('[data-atk]', 'pointerdown', e => { e.stopPropagation(); selectAttack(+e.currentTarget.dataset.atk); }, $('atk'));
+  const sw = $('swapB'); sw.classList.toggle('hide', b.attack.length < 2); sw.onpointerdown = e => { e.stopPropagation(); selectAttack((G.P ? G.P.sel : 0) + 1); };
+  hud.sel = -1;
 }
 // opening offer: one attack, then one defence
 export function startPickModal(step = 'p') {
@@ -200,10 +203,13 @@ export function returnModal(sum) {
   const title = { death: 'Dead, and rewound', recall: 'Recalled', finish: 'Duhrmarrow cleared' }[sum.kind];
   const sub = { death: `Killed by ${esc(sum.cause || 'something in the dark')}. The guild pulls you back. Your spells and levels are gone; your possessions are not, less ${sum.rate * 100}%.`, recall: `You walk back through the guild's door with your build intact. The guild takes ${sum.rate * 100}% for the privilege.`, finish: `The Barrow-Reeve is down. The guild takes ${sum.rate * 100}% and calls it a bargain.` }[sum.kind];
   const draw = () => {
+    const worn = sum.items.filter(x => x.where === 'equip').reduce((a, x) => a + itemValue(x.it), 0), bagV = sum.wealth - sum.purse - worn;
     const sold = sum.items.filter(x => sel.has(x.it.id)), saleV = sold.reduce((a, x) => a + itemValue(x.it), 0), left = Math.max(0, sum.fee - sum.purse - saleV), m = S.meta;
     openModal(`<div class="box plate"><div class="hd"><h2>${title}</h2><div class="dim">${sub}</div></div><div class="bd">
-      <div class="card">Carried home: <b class="gold">${sum.wealth}</b> gold in coin and goods<br>The guild's fee: <b class="bad">${sum.fee}</b><br>Your purse covers <b>${Math.min(sum.purse, sum.fee)}</b>${left ? `, leaving <b class="bad">${left}</b>` : '. Paid in full.'}</div>
-      ${sum.fee > sum.purse ? `<div class="lab">Sell to the guild to cover the rest</div>${sum.items.map(x => `<div class="sell ${sel.has(x.it.id) ? 'on' : ''}" data-sell="${x.it.id}">${ic(x.it.fam ? 'plain-egg' : SLOT_ICON[x.it.slot])}<span class="nm" style="color:${RARITY[x.it.rar].col}">${esc(x.it.name)}</span><span class="dim">${x.where === 'equip' ? 'worn' : 'bag'}</span><span class="gold">${itemValue(x.it)}</span></div>`).join('') || '<div class="dim">You carry nothing to sell.</div>'}` : ''}
+      <div class="card">Carried home: coin <b class="gold">${sum.purse}</b> · worn gear <b class="gold">${worn}</b> · bag <b class="gold">${bagV}</b> = <b class="gold">${sum.wealth}</b><br>
+        The guild's fee, ${Math.round(sum.rate * 100)}% of everything carried: <b class="bad">${sum.fee}</b><br>Your purse covers <b>${Math.min(sum.purse, sum.fee)}</b>${left ? `, leaving <b class="bad">${left}</b>` : '. Paid in full.'}
+        ${sum.done.length ? `<br>Contracts pay <b class="gold">${sum.done.reduce((a, d) => a + d.gold - d.cut, 0)}</b> on top, straight to your bank (only the guild's ${CONTRACT_CUT * 100}% cut is taken).` : ''}</div>
+      ${sum.fee > sum.purse ? `<div class="lab">Sell to the guild to cover the rest</div>${sum.items.map(x => `<div class="sell ${sel.has(x.it.id) ? 'on' : ''}" data-sell="${x.it.id}">${ic(x.it.fam ? 'plain-egg' : SLOT_ICON[x.it.slot])}<span class="nm" style="color:${RARITY[x.it.rar].col}">${esc(x.it.name)}</span><span class="dim">${x.where === 'equip' ? 'worn' : x.where === 'egg' ? 'egg' : 'bag'}</span><span class="gold">${itemValue(x.it)}</span></div>`).join('') || '<div class="dim">You carry nothing to sell.</div>'}` : ''}
       ${sum.done.length ? `<div class="lab">Contracts</div>${sum.done.map(d => `<div>${ic('scroll-unfurled')} ${esc(d.text)} <span class="gold">+${d.gold - d.cut}</span> <span class="dim">(guild cut ${d.cut})</span></div>`).join('')}` : ''}
       ${sum.know.length ? `<div class="lab">The guild has learned</div>${sum.know.map(t => `<div class="card" style="border-color:rgba(224,176,64,.5);color:#ffe8b0">${esc(t)}</div>`).join('')}` : ''}
       </div><div class="ft">${left ? `<button id="rBank" ${m.gold >= left ? '' : 'disabled'}>Pay ${left} from the bank</button><button id="rDebt">Put it on your debt</button>` : `<button class="pri" id="rOk">Settle and go in</button>`}</div></div>`);
@@ -229,8 +235,22 @@ export function tickHud() {
   set('stairB', 'h', !G.onStair); if (G.onStair) set('stairB', 't', G.stair.home ? 'Go home' : 'Descend');
   set('recallBar', 'h', !P.recall); if (P.recall) set('recB', 'w', ((2.5 - P.recall) / 2.5 * 100).toFixed(0) + '%');
   const b = build(); if (b) { const db = document.querySelectorAll('#defs .db b'); b.def.forEach((id, i) => { const cd = P.cds[id] || 0, mx = (P.cdMax || {})[id] || 1; if (db[i]) db[i].style.setProperty('--p', (cd / mx * 100).toFixed(0) + '%'); });
-    const ab = document.querySelectorAll('#atk b'); b.attack.forEach((id, i) => { const sp = SPELLS[id] || COMBOS[id], cd = Math.max(0, P.atk[id] || 0), mx = sp.cd / (1 + st.cast / 100); if (ab[i]) ab[i].style.height = (P.mana < sp.mana ? 100 : cd / mx * 100).toFixed(0) + '%'; }); }
+    const ab = document.querySelectorAll('#atk b'); b.attack.forEach((id, i) => { const sp = SPELLS[id] || COMBOS[id], cd = Math.max(0, P.atk[id] || 0), mx = sp.cd / (1 + st.cast / 100); if (ab[i]) ab[i].style.height = (P.mana < manaCost(id) ? 100 : cd / mx * 100).toFixed(0) + '%'; });
+    if (hud.sel !== P.sel) { hud.sel = P.sel; document.querySelectorAll('#atk [data-atk]').forEach((el, i) => el.classList.toggle('sel', i === P.sel)); const id = b.attack[P.sel]; if (id) $('swapB').innerHTML = ic((SPELLS[id] || COMBOS[id]).icon) + '<small>swap</small>'; } }
+  $('mpB').parentElement.classList.toggle('dry', P.dry > 0);
+  if ((hud.mapT = (hud.mapT || 0) + 1) % 8 === 0) drawMini();
   $('hurt').style.opacity = P.fl > .3 ? .8 : P.hp < st.hp * .25 ? .35 : 0;
+}
+// the map: rooms you have seen, the ways between them, you, the stair, unopened chests
+function drawMini() {
+  const cv = $('mini'), m = G.map; if (!cv || !m) return; const g = cv.getContext('2d'), w = cv.width, k = w / Math.max(m.W, m.H), ox = (w - m.W * k) / 2, oy = (cv.height - m.H * k) / 2;
+  g.clearRect(0, 0, w, cv.height); g.lineWidth = 2; g.strokeStyle = 'rgba(238,228,204,.35)';
+  for (const [a, b] of m.links) { const A = m.rooms[a], B = m.rooms[b]; if (!A.seen && !B.seen) continue; g.beginPath(); g.moveTo(ox + A.cx * k, oy + A.cz * k); g.lineTo(ox + B.cx * k, oy + B.cz * k); g.stroke(); }
+  for (const r of m.rooms) { if (!r.seen) continue; g.fillStyle = r === G.active ? 'rgba(180,140,255,.55)' : r.type === 'boss' ? 'rgba(200,60,50,.5)' : 'rgba(70,80,60,.9)'; g.fillRect(ox + r.x0 * k, oy + r.z0 * k, (r.x1 - r.x0) * k, (r.z1 - r.z0) * k);
+    if ((r.type === 'trap' || r.type === 'elite') && !r.cleared) { g.strokeStyle = '#b48cff'; g.strokeRect(ox + r.x0 * k, oy + r.z0 * k, (r.x1 - r.x0) * k, (r.z1 - r.z0) * k); } }
+  for (const c of G.chests) { const r = m.rooms[c.room]; if (c.open || !r || !r.seen) continue; g.fillStyle = '#ffcf3a'; g.fillRect(ox + c.x * k - 2, oy + c.z * k - 2, 4, 4); }
+  if (G.stair) { const r = m.rooms.find(r => Math.abs(r.cx - G.stair.x) < 1 && Math.abs(r.cz - G.stair.z) < 1); if (r && r.seen) { g.fillStyle = G.stair.home ? '#ffd34d' : '#8affe0'; g.beginPath(); g.arc(ox + G.stair.x * k, oy + G.stair.z * k, 3.5, 0, 7); g.fill(); } }
+  if (G.P) { g.fillStyle = '#fff'; g.beginPath(); g.arc(ox + G.P.x * k, oy + G.P.z * k, 3, 0, 7); g.fill(); }
 }
 export function tickToasts() {
   while (S.toasts.length && view.screen !== 'run-return') { const t = S.toasts.shift(); const d = document.createElement('div'); d.className = 'plate ' + (t.kind || ''); d.textContent = t.t; $('toasts').appendChild(d); setTimeout(() => d.remove(), t.kind === 'know' ? 7000 : 3500); }

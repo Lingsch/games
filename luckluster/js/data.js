@@ -10,13 +10,14 @@ export const RUNES = {
 };
 export const START_RUNES = ['flame', 'wind'];
 
-// p = attack (fires on its own while you aim), d = defensive (a button with a cooldown)
-// r3 and r5 are what ranks 3 and 5 add. Damage grows 25% per rank.
+// p = attack (the selected one fires while you aim; swap between them), d = defensive (a button with a cooldown)
+// r3 and r5 are what ranks 3 and 5 add. Damage grows 25% per rank, and so does nothing else: mana cost grows 15% per rank.
+// A full bar (100) holds about 8 Firebolts; it refills in about 20 seconds.
 export const SPELLS = {
-  firebolt: { rune: 'flame', type: 'p', name: 'Firebolt', icon: 'fireball', cd: .55, mana: 3, dmg: 11, desc: 'A bolt of fire that sets foes burning.', r3: 'Burns hotter.', r5: 'Bursts on impact.' },
-  ember: { rune: 'flame', type: 'p', name: 'Ember Spray', icon: 'three-burning-balls', cd: .95, mana: 5, dmg: 6, desc: 'A short fan of embers.', r3: 'Two more embers.', r5: 'Embers set foes burning.' },
-  galeblade: { rune: 'wind', type: 'p', name: 'Gale Blade', icon: 'wind-slap', cd: .75, mana: 4, dmg: 9, desc: 'A blade of wind that cuts through two foes and pushes them back.', r3: 'Cuts through one more.', r5: 'Twice as wide.' },
-  shard: { rune: 'stone', type: 'p', name: 'Shard Toss', icon: 'stone-spear', cd: 1.25, mana: 6, dmg: 26, desc: 'A heavy shard that stuns what it hits.', r3: 'Stuns longer.', r5: 'Splits into three on impact.' },
+  firebolt: { rune: 'flame', type: 'p', name: 'Firebolt', icon: 'fireball', cd: .42, mana: 14, dmg: 12, desc: 'A bolt of fire that sets foes burning.', r3: 'Burns hotter.', r5: 'Bursts on impact.' },
+  ember: { rune: 'flame', type: 'p', name: 'Ember Spray', icon: 'three-burning-balls', cd: .8, mana: 18, dmg: 7, desc: 'A short fan of embers.', r3: 'Two more embers.', r5: 'Embers set foes burning.' },
+  galeblade: { rune: 'wind', type: 'p', name: 'Gale Blade', icon: 'wind-slap', cd: .6, mana: 16, dmg: 10, desc: 'A blade of wind that cuts through two foes and pushes them back.', r3: 'Cuts through one more.', r5: 'Twice as wide.' },
+  shard: { rune: 'stone', type: 'p', name: 'Shard Toss', icon: 'stone-spear', cd: 1.0, mana: 23, dmg: 28, desc: 'A heavy shard that stuns what it hits.', r3: 'Stuns longer.', r5: 'Splits into three on impact.' },
   firering: { rune: 'flame', type: 'd', name: 'Fire Ring', icon: 'fire-ring', cd: 8, dmg: 22, desc: 'A ring of fire bursts out around you and throws foes back.', r3: 'Wider ring.', r5: 'Leaves the ground burning.' },
   guststep: { rune: 'wind', type: 'd', name: 'Gust Step', icon: 'ab-ember-step', cd: 5, desc: 'Dash where you are moving. Nothing touches you mid-dash.', r3: 'One second faster.', r5: 'Knocks foes back where you land.' },
   windward: { rune: 'wind', type: 'd', name: 'Wind Ward', icon: 'ab-breeze', cd: 14, desc: 'Winds turn aside the next 3 hits for 6 seconds.', r3: 'One more hit.', r5: 'Turned bolts fly back.' },
@@ -25,8 +26,8 @@ export const SPELLS = {
 };
 // Two spells become one. The combination takes one slot and keeps improving as its parts rank up.
 export const COMBOS = {
-  crescent: { name: 'Wildfire Crescent', parts: ['firebolt', 'galeblade'], type: 'p', icon: 'fire-silhouette', rune: 'flame', runes: ['flame', 'wind'], cd: .7, mana: 6, desc: 'A burning crescent that cuts through every foe in its path.' },
-  firestorm: { name: 'Firestorm', parts: ['ember', 'galeblade'], type: 'p', icon: 'ab-firestorm', rune: 'flame', runes: ['flame', 'wind'], cd: 1.1, mana: 8, desc: 'Embers caught in a whirlwind, spiralling out around you.' },
+  crescent: { name: 'Wildfire Crescent', parts: ['firebolt', 'galeblade'], type: 'p', icon: 'fire-silhouette', rune: 'flame', runes: ['flame', 'wind'], cd: .6, mana: 25, desc: 'A burning crescent that cuts through every foe in its path.' },
+  firestorm: { name: 'Firestorm', parts: ['ember', 'galeblade'], type: 'p', icon: 'ab-firestorm', rune: 'flame', runes: ['flame', 'wind'], cd: 1.0, mana: 34, desc: 'Embers caught in a whirlwind, spiralling out around you.' },
   blazingdash: { name: 'Blazing Dash', parts: ['firering', 'guststep'], type: 'd', icon: 'flamethrower', rune: 'flame', runes: ['flame', 'wind'], cd: 6, desc: 'Dash through fire. Leaves a burning trail and bursts where you land.' },
 };
 
@@ -44,6 +45,7 @@ export const UPGRADES = {
   spring: { name: 'Spring', icon: 'pouring', max: 3, desc: '+25% mana regeneration.' },
   vigor: { name: 'Vigor', icon: 'heart-plus', max: 3, desc: '+25 max health.' },
   swift: { name: 'Light Feet', icon: 'footsteps', max: 3, desc: '+10% move speed.' },
+  thrift: { name: 'Thrift', icon: 'coins', max: 3, desc: 'Attacks cost 12% less mana.' },
   ward: { name: 'Steady Hand', icon: 'magic-shield', max: 3, desc: 'Defensive spells recover 12% faster.' },
   magnet: { name: 'Long Reach', icon: 'extraction-orb', max: 2, desc: '+40% pickup range.' },
   searing: { name: 'Searing Gale', icon: 'ab-flame-wave', max: 1, need: 'wind', locked: 1, desc: 'Wind spells set foes burning.' },
@@ -109,15 +111,17 @@ export const FAMILIARS = {
   sprite: { name: 'Ember Sprite', desc: 'Throws small flames that burn.', col: '#ffb347' },
 };
 
-// ---- foes. model: the MMO creature or enemy it is drawn as. anim: how it moves.
+// ---- foes. gold: [min, max] coins on average (fractions are a chance of one more). Tuned so a shallow full clear gives about 75 gold.
+// model: the MMO creature or enemy it is drawn as. anim: how it moves.
 export const FOES = {
-  rat: { name: 'Bog Rat', model: 'Plague Rat', anim: 'boar', hp: 9, spd: 4.3, dmg: 5, r: .42, xp: 1, gold: [0, 1] },
-  bones: { name: 'Restless Bones', model: 'Restless Bones', anim: 'person', hp: 22, spd: 2.6, dmg: 9, r: .45, xp: 2, gold: [0, 2] },
-  drowned: { name: 'Night-Tide Drowned', model: 'Night-Tide Drowned', anim: 'person', hp: 42, spd: 2.15, dmg: 14, r: .5, xp: 3, gold: [1, 3] },
-  wight: { name: 'Tide Wight', model: 'Tide Wight', anim: 'wraithlike', hp: 26, spd: 2.0, dmg: 10, r: .45, xp: 3, gold: [1, 3], ranged: 1 },
-  mother: { name: 'Old Bog-Mother', model: 'Old Bog-Mother', anim: 'person', hp: 260, spd: 1.8, dmg: 12, r: .6, xp: 25, gold: [15, 30], named: 1, caster: 1, scale: 1.15 },
-  beast: { name: 'The Bog-Beast', model: 'The Bog-Beast', anim: 'person', hp: 380, spd: 2.3, dmg: 22, r: .9, xp: 30, gold: [20, 35], named: 1, charger: 1 },
-  boss: { name: 'The Barrow-Reeve', model: 'The Barrow-King', anim: 'person', hp: 1500, spd: 2.2, dmg: 18, r: 1.0, xp: 120, gold: [80, 140], boss: 1, scale: 1.55 },
+  rat: { name: 'Bog Rat', model: 'Plague Rat', anim: 'boar', hp: 10, spd: 4.6, dmg: 7, r: .42, xp: 1, gold: [0, .08] },
+  bones: { name: 'Restless Bones', model: 'Restless Bones', anim: 'person', hp: 24, spd: 2.9, dmg: 12, r: .45, xp: 2, gold: [0, .12] },
+  drowned: { name: 'Night-Tide Drowned', model: 'Night-Tide Drowned', anim: 'person', hp: 46, spd: 2.4, dmg: 19, r: .5, xp: 3, gold: [0, .2] },
+  wight: { name: 'Tide Wight', model: 'Tide Wight', anim: 'wraithlike', hp: 28, spd: 2.2, dmg: 14, r: .45, xp: 3, gold: [0, .2], ranged: 1 },
+  mother: { name: 'Old Bog-Mother', model: 'Old Bog-Mother', anim: 'person', hp: 320, spd: 1.9, dmg: 16, r: .6, xp: 25, gold: [4, 8], named: 1, caster: 1, scale: 1.15 },
+  beast: { name: 'The Bog-Beast', model: 'The Bog-Beast', anim: 'person', hp: 460, spd: 2.5, dmg: 30, r: .9, xp: 30, gold: [5, 9], named: 1, charger: 1 },
+  grave: { name: 'Restless Grave', model: null, anim: 'prop', hp: 110, spd: 0, dmg: 0, r: .9, xp: 6, gold: [.5, 1.5], spawner: 1 },
+  boss: { name: 'The Barrow-Reeve', model: 'The Barrow-King', anim: 'person', hp: 2200, spd: 2.5, dmg: 26, r: 1.0, xp: 120, gold: [15, 25], boss: 1, scale: 1.55 },
 };
 export const ELITE_AFFIX = {
   swift: { name: 'Swift', col: '#8fe8d8' },
@@ -161,13 +165,13 @@ export const DISCOVERIES = {
 // ---- contracts. Three at a time; paid on any return if done. The guild keeps a handling cut.
 export const CONTRACTS = [
   { id: 'boss', text: 'Slay the Barrow-Reeve.', gold: 140, kn: 40 },
-  { id: 'nohit', text: 'Clear a room without being touched.', gold: 60, kn: 15 },
+  { id: 'nohit', text: 'Survive a trap room without being touched.', gold: 60, kn: 15 },
   { id: 'flame', text: 'Kill 60 foes with Flame spells in one expedition.', gold: 70, kn: 20, n: 60 },
   { id: 'wind', text: 'Kill 60 foes with Wind spells in one expedition.', gold: 70, kn: 20, n: 60 },
   { id: 'deep', text: 'Reach the second floor of Duhrmarrow.', gold: 50, kn: 15 },
   { id: 'elite', text: 'Kill 2 named foes in one expedition.', gold: 80, kn: 25, n: 2 },
   { id: 'tablet', text: 'Bring home a rune tablet.', gold: 50, kn: 15 },
-  { id: 'survive', text: 'Clear 6 rooms in one expedition.', gold: 90, kn: 25, n: 6 },
+  { id: 'survive', text: 'Break 4 restless graves in one expedition.', gold: 90, kn: 25, n: 4 },
 ];
 export const CONTRACT_CUT = .1;
 

@@ -1,7 +1,7 @@
 // Boot, input (twin sticks on a phone; keys and mouse on a PC) and the frame loop.
 import * as RD from './render.js';
 import { S, load, save, toast } from './state.js';
-import { G, update, draw, defend, descend, build } from './game.js';
+import { G, update, draw, defend, descend, build, selectAttack } from './game.js';
 import * as UI from './ui.js';
 
 RD.init(document.getElementById('c'));
@@ -18,6 +18,8 @@ addEventListener('keydown', e => {
   if (G.pause) return;
   const di = { Space: 0, ShiftLeft: 1, ShiftRight: 1, KeyF: 2, KeyG: 3 }[e.code]; if (di != null) { e.preventDefault(); defend(di); }
   if (e.code === 'KeyE' && G.onStair) descend();
+  if (e.code === 'KeyQ' && G.P) selectAttack(G.P.sel + 1);
+  const n = { Digit1: 0, Digit2: 1, Digit3: 2, Digit4: 3, Digit5: 4 }[e.code]; if (n != null) selectAttack(n);
   if (e.code === 'Tab' || e.code === 'KeyI') { e.preventDefault(); UI.pauseModal('bag'); }
 });
 addEventListener('keyup', e => keys.delete(e.code));
@@ -30,6 +32,7 @@ canvas.addEventListener('mousedown', e => { if (e.button === 0) mouse.down = tru
 addEventListener('mouseup', () => mouse.down = false);
 addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
 canvas.addEventListener('contextmenu', e => e.preventDefault());
+canvas.addEventListener('wheel', e => { if (UI.view.screen === 'run' && G.P && !G.pause) selectAttack(G.P.sel + (e.deltaY > 0 ? 1 : -1)); }, { passive: true });
 // touch: fixed sticks, bottom left moves, bottom right aims
 const sticks = { l: { id: null, el: document.querySelector('#lstick'), x: 0, y: 0 }, r: { id: null, el: document.querySelector('#rstick'), x: 0, y: 0 } };
 const centre = el => { const b = el.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2, b.width / 2]; };
@@ -37,7 +40,7 @@ function stickMove(s, t) { const [cx, cy, R] = centre(s.el); let dx = t.clientX 
 function stickEnd(s) { s.id = null; s.x = s.y = 0; s.el.firstElementChild.style.transform = ''; }
 addEventListener('touchstart', e => {
   if (UI.view.screen !== 'run' || G.pause) return;
-  for (const t of e.changedTouches) { if (t.target.closest && t.target.closest('button')) continue; const s = t.clientX < innerWidth / 2 ? sticks.l : sticks.r; if (s.id == null) { s.id = t.identifier; stickMove(s, t); } }
+  for (const t of e.changedTouches) { if (t.target.closest && t.target.closest('button,[data-atk]')) continue; const s = t.clientX < innerWidth / 2 ? sticks.l : sticks.r; if (s.id == null) { s.id = t.identifier; stickMove(s, t); } }
 }, { passive: true });
 addEventListener('touchmove', e => { for (const t of e.changedTouches) for (const s of [sticks.l, sticks.r]) if (s.id === t.identifier) stickMove(s, t); }, { passive: true });
 const tend = e => { for (const t of e.changedTouches) for (const s of [sticks.l, sticks.r]) if (s.id === t.identifier) stickEnd(s); };

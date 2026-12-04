@@ -215,6 +215,7 @@ function scenGeo(name, S) {
   else if (name === 'chestOpen') g = chest(S, 1);
   else if (name === 'tablet') g = tablet();
   else if (name === 'egg') g = egg();
+  else if (name === 'spawner') g = spawner(S);
   else g = (PIECE[name] ? PIECE[name](S, 0) : new THREE.Group());
   const w = new THREE.Group(); w.add(g); SCEN[name] = bake(w, 1); setStyle(plain); return SCEN[name];
 }
@@ -240,8 +241,13 @@ function chest(S, open) {
   const lid = J(g, 0, .55, -.32, open ? -1.9 : 0, 0, 0); A(lid, cyl(.33, .33, 1.0, 10, ), wd2, 0, 0, .32, 0, 0, Math.PI / 2, 1, 1, 1); A(lid, box(.14, .16, .06), mt, 0, -.02, .66);
   if (open) A(g, box(.85, .1, .5), gl, 0, .55, 0); return g;
 }
+// A restless grave: a cracked headstone over a mound of turned earth, with a cold light leaking from it.
+function spawner(S) { const g = new THREE.Group(), w = new THREE.Group(); g.add(w); const hs = headstone(S, 2); hs.scale.setScalar(1.3); w.add(hs);
+  A(g, sph(.9), mat('#3a3024'), 0, -.25, 0, 0, 0, 0, 1, .45, 1.2); for (let i = 0; i < 4; i++) tag(7, A(g, sph(.09), mat('#c8a8ff', 1), Math.cos(i * 1.7) * .5, .15, Math.sin(i * 1.7) * .6));
+  tag(60, A(g, new THREE.OctahedronGeometry(.16), mat('#b48cff', 1), 0, 1.9, 0)); return g; }
 function tablet() { const g = new THREE.Group(); A(g, box(.5, .7, .14), mat('#8a8496'), 0, .45, 0, 0, 0, .1); A(g, box(.32, .08, .16), mat('#ffd27a', 1), 0, .55, 0, 0, 0, .1); A(g, box(.08, .32, .16), mat('#ffd27a', 1), 0, .45, 0, 0, 0, .1); return g; }
 function egg() { const g = new THREE.Group(); A(g, sph(.35), mat('#d8ccb0'), 0, .4, 0, 0, 0, 0, 1, 1.3, 1); for (let i = 0; i < 5; i++) A(g, sph(.07), mat('#6a8a5a'), Math.cos(i * 1.3) * .3, .3 + i * .08, Math.sin(i * 1.3) * .3); return g; }
+export function spawnerKind(style) { const k = scenKind('spawner', STYLES[style] || STYLES.marsh, 24); R.kinds[k].static = 0; return k; }
 export function scenKind(name, S, max) {
   const key = 's:' + name; if (R.kinds[key]) return key;
   const geo = scenGeo(name, S).clone(); makeKind(key, geo, ...AMP.prop, max); if (level) level.kinds.push(key); return key;

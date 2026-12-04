@@ -45,7 +45,9 @@ export const bankSize = () => (S.meta.glvl >= 3 ? 48 : S.meta.glvl >= 2 ? 36 : 2
 // ---- gear
 const pickW = (r, list) => { let t = 0; for (const [, w] of list) t += w; let x = r() * t; for (const [v, w] of list) if ((x -= w) <= 0) return v; return list[0][0]; };
 export function genItem(r, tier = 1, boost = 0, slot = null, forceRar = null) {
-  const rar = forceRar ?? pickW(r, [[0, 60 - boost * 20], [1, 28 + boost * 8], [2, 9 + boost * 7], [3, 2 + boost * 3], [4, 1.5 + boost * 2]].map(([a, b]) => [a, Math.max(.5, b)]));
+  // Rarity. Shallow tier, about 14 drops a clear: roughly 2 blues a clear, a purple about one clear in four, legendaries and set pieces rarer still.
+  // boost (named foes, the boss, rich chests, deeper tiers) raises the better rarities, the rarest most.
+  const rar = forceRar ?? pickW(r, [[0, 84], [1, 14 * (1 + .6 * boost)], [2, 1.1 * (1 + 1.2 * boost)], [3, .25 * (1 + 1.5 * boost)], [4, .35 * (1 + 1.5 * boost)]]);
   if (!slot) slot = SLOTS[Math.floor(r() * 7)];
   const it = { id: S.meta.uid++, slot: slot === 'ring2' ? 'ring1' : slot, rar, tier, aff: {} };
   if (rar === 3) { const u = UNIQUES.filter(u => u.slot === it.slot); const U = u.length ? u[Math.floor(r() * u.length)] : UNIQUES[Math.floor(r() * UNIQUES.length)]; it.slot = U.slot; it.uniq = U.id; it.name = U.name; }
@@ -66,7 +68,7 @@ export function affText(k, v) { const a = AFFIX[k]; return (a[0].startsWith('%')
 // ---- the numbers a wizard fights with
 export function stats() {
   const c = S.char, run = S.run, b = c.build || { ups: {} }, U = b.ups || {};
-  const s = { hp: 100, mana: 100, regen: 14, move: 5.2, cast: 0, dmg: 0, fire: 0, wind: 0, stone: 0, area: 0, proj: 0, pierce: 0, cdr: 0, armor: 0, pickup: 2.6, gold: 0, xp: 0, reroll: 0, ban: 0, aslot: 0, dslot: 0, uniq: {}, killHeal: 0, searing: 0 };
+  const s = { hp: 100, mana: 100, regen: 5, move: 4.4, cast: 0, dmg: 0, fire: 0, wind: 0, stone: 0, area: 0, proj: 0, pierce: 0, cdr: 0, armor: 0, pickup: 2.6, gold: 0, xp: 0, reroll: 0, ban: 0, aslot: 0, dslot: 0, uniq: {}, killHeal: 0, searing: 0 };
   const add = (aff, k = 1) => { for (const key in aff) { const v = aff[key] * k;
     switch (key) { case 'dmg': s.dmg += v; break; case 'fire': s.fire += v; break; case 'wind': s.wind += v; break; case 'stone': s.stone += v; break; case 'cast': s.cast += v; break;
       case 'mana': s.mana += v; break; case 'regen': s.regen *= 1 + v / 100; break; case 'hp': s.hp += v; break; case 'armor': s.armor += v; break; case 'move': s.move *= 1 + v / 100; break;
@@ -79,7 +81,7 @@ export function stats() {
   if (run && run.buffs) add(run.buffs, 1);
   s.dmg += 15 * (U.focus || 0); s.fire += 25 * (U.kindling || 0); s.wind += 25 * (U.tailwind || 0); s.stone += 25 * (U.bedrock || 0); s.proj += U.split || 0; s.pierce += U.pierce || 0;
   s.area += 20 * (U.wide || 0); s.cast += 12 * (U.quick || 0); s.mana += 25 * (U.well || 0); s.regen *= 1 + .25 * (U.spring || 0); s.hp += 25 * (U.vigor || 0); s.move *= 1 + .1 * (U.swift || 0);
-  s.cdr += 12 * (U.ward || 0); s.pickup *= 1 + .4 * (U.magnet || 0); s.searing = U.searing ? 1 : 0;
+  s.cdr += 12 * (U.ward || 0); s.thrift = Math.min(.5, .12 * (U.thrift || 0)); s.pickup *= 1 + .4 * (U.magnet || 0); s.searing = U.searing ? 1 : 0;
   if (s.uniq.bogiron) s.pierce += 2; if (s.uniq.ledger) s.gold += 50;
   s.cdr = Math.min(50, s.cdr); s.armor = Math.min(60, s.armor); s.hp = Math.round(s.hp);
   s.aslots = 3 + s.aslot; s.dslots = 2 + s.dslot;
@@ -87,13 +89,14 @@ export function stats() {
 }
 export const runeMult = (st, rune) => (1 + st.dmg / 100) * (1 + (rune === 'flame' ? st.fire : rune === 'wind' ? st.wind : rune === 'stone' ? st.stone : 0) / 100);
 export const rankMult = n => 1 + .25 * ((n || 1) - 1);
-export const xpNeed = L => Math.round(45 + 12 * L * (1 + .05 * L));
+export const xpNeed = L => Math.round(80 + 22 * L * (1 + .05 * L));
 
 // ---- wealth carried home, and the guild's cut
 export function carried() {
   const run = S.run, items = [];
   for (const sl of SLOTS) if (S.char.equip[sl]) items.push({ it: S.char.equip[sl], where: 'equip', sl });
   for (const it of run.bag) items.push({ it, where: 'bag' });
+  for (const it of run.eggs || []) items.push({ it, where: 'egg' });
   return { purse: run.purse, items, total: run.purse + items.reduce((a, x) => a + itemValue(x.it), 0) };
 }
 
@@ -103,7 +106,7 @@ export function fillContracts(r = Math.random) {
 }
 export function contractDone(c, run) {
   switch (c.id) { case 'boss': return !!run.bossKilled; case 'nohit': return !!run.nohit; case 'flame': return (run.killsBy.flame || 0) >= 60; case 'wind': return (run.killsBy.wind || 0) >= 60;
-    case 'deep': return run.maxFloor >= 2; case 'elite': return (run.named || 0) >= 2; case 'tablet': return run.tablets > 0; case 'survive': return (run.roomsCleared || 0) >= 6; }
+    case 'deep': return run.maxFloor >= 2; case 'elite': return (run.named || 0) >= 2; case 'tablet': return run.tablets > 0; case 'survive': return (run.graves || 0) >= 4; }
   return false;
 }
 
@@ -140,7 +143,7 @@ export function comeHome(kind, cause) {
 export function payFee(sum, sold, fromBank) {
   const run = S.run, m = S.meta; let owed = sum.fee, purse = run.purse;
   const p = Math.min(purse, owed); purse -= p; owed -= p;
-  let saleGold = 0; for (const x of sold) { saleGold += itemValue(x.it); if (x.where === 'equip') S.char.equip[x.sl] = null; else run.bag.splice(run.bag.indexOf(x.it), 1); }
+  let saleGold = 0; for (const x of sold) { saleGold += itemValue(x.it); if (x.where === 'equip') S.char.equip[x.sl] = null; else if (x.where === 'egg') run.eggs.splice(run.eggs.indexOf(x.it), 1); else run.bag.splice(run.bag.indexOf(x.it), 1); }
   const s2 = Math.min(saleGold, owed); owed -= s2; purse += saleGold - s2;
   if (owed > 0 && fromBank) { const b = Math.min(m.gold, owed); m.gold -= b; owed -= b; }
   if (owed > 0) { m.debt += owed; owed = 0; }
