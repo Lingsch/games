@@ -18,7 +18,10 @@ export function startRun(region, tier) {
   enterFloor(true); save();
   if (!S.char.build) ev('startPick');
 }
-export function resumeRun() { enterFloor(false); if (!S.char.build) ev('startPick'); else if (S.run.picks && S.run.picks.length) ev('levelUp'); }
+export function resumeRun() {
+  // died, then left before the guild pulled you home: finish the death now
+  if (S.run.dead || (S.run.hp != null && S.run.hp <= 0)) { enterFloor(false); G.P.hp = 0; home('death', S.run.dead || 'something in the dark'); return; }
+  enterFloor(false); if (!S.char.build) ev('startPick'); else if (S.run.picks && S.run.picks.length) ev('levelUp'); }
 function enterFloor(fresh) {
   const run = S.run, reg = REGIONS[run.region];
   G.map = makeFloor(run.seed, run.floor, run.floor >= reg.floors); R0 = rng(run.seed + run.floor * 7 + (Date.now() & 1023));
@@ -240,6 +243,7 @@ export function update(dt, inp) {
   let aim = null; if (inp.aim) aim = inp.aimA;
   if (S.settings.autoAim || inp.auto) { let best = null, bd = 13; for (const e of G.foes) { if (e.dead || e.rise > 0) continue; const d = dist(e, P); if (d < bd) { bd = d; best = e; } } if (best && (!inp.aim || inp.auto)) aim = Math.atan2(best.x - P.x, best.z - P.z); }
   if (aim != null) P.face = aim; else if (ml > .05) P.face = P.moveA;
+  G.aimA = aim;
   const b = build();
   // only the selected attack fires; it costs mana every cast, and the bar refills slowly
   if (b) { for (const id of b.attack) P.atk[id] = Math.max(0, (P.atk[id] || 0) - dt); if (P.sel >= b.attack.length) P.sel = 0;
@@ -276,7 +280,7 @@ function hurtPlayer(d, src, melee) {
   d *= (1 - st.armor / 100) * (P.skin > 0 ? .5 : 1); P.hp -= d; P.inv = .45; P.fl = 1; P.hitRoom = 1; G.shake = Math.max(G.shake, .35); ev('hurt');
   if (P.recall) { P.recall = 0; ev('recallCancel'); }
   if (melee && P.thorns && P.skin > 0 && melee.hp) hit(melee, 20, 'stone');
-  if (P.hp <= 0) { P.hp = 0; burst(P.x, P.z, '#ffd34d', 30, 1); setTimeout(() => home('death', src), 1100); }
+  if (P.hp <= 0) { P.hp = 0; S.run.dead = src || 'something in the dark'; S.run.hp = 0; save(); burst(P.x, P.z, '#ffd34d', 30, 1); setTimeout(() => home('death', src), 1100); }
   return true;
 }
 function updateFoes(dt) {
@@ -392,6 +396,8 @@ function updateFamiliar(dt) {
 export function draw() {
   if (!G.on && !G.dying) return; const P = G.P, fx = RD.fx, t = G.t;
   if (P) RD.draw('hero', P.x, 0, P.z, P.face, 1, P.ph, P.dash ? 1 : P.mv, P.at * 4, P.fl * .8 + (P.inv > 0 && P.inv % .2 < .1 ? .3 : 0));
+  // where your spells will fly: a short trail of motes on the ground
+  if (P && G.aimA != null && !P.dash) for (let i = 1; i <= 4; i++) fx.orb(P.x + Math.sin(G.aimA) * (1 + i * .9), .12, P.z + Math.cos(G.aimA) * (1 + i * .9), .09 - i * .012, '#ffe2a8');
   if (P && P.ward) for (let i = 0; i < P.ward.n; i++) { const a = t * 3 + i / P.ward.n * 6.28; fx.orb(P.x + Math.sin(a) * 1, 1.1, P.z + Math.cos(a) * 1, .14, '#c8fff0'); }
   if (P && P.skin > 0) fx.ring(P.x, P.z, 1.0, '#c8a06a', .3);
   if (P && P.recall) fx.ring(P.x, P.z, .4 + (2.5 - P.recall) * .5, '#ffd34d');

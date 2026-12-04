@@ -33,14 +33,17 @@ addEventListener('mouseup', () => mouse.down = false);
 addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
 canvas.addEventListener('contextmenu', e => e.preventDefault());
 canvas.addEventListener('wheel', e => { if (UI.view.screen === 'run' && G.P && !G.pause) selectAttack(G.P.sel + (e.deltaY > 0 ? 1 : -1)); }, { passive: true });
-// touch: fixed sticks, bottom left moves, bottom right aims
-const sticks = { l: { id: null, el: document.querySelector('#lstick'), x: 0, y: 0 }, r: { id: null, el: document.querySelector('#rstick'), x: 0, y: 0 } };
-const centre = el => { const b = el.getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2, b.width / 2]; };
-function stickMove(s, t) { const [cx, cy, R] = centre(s.el); let dx = t.clientX - cx, dy = t.clientY - cy; const l = Math.hypot(dx, dy), m = R * .8; if (l > m) { dx *= m / l; dy *= m / l; } s.x = dx / m; s.y = dy / m; s.el.firstElementChild.style.transform = `translate(${dx}px,${dy}px)`; }
-function stickEnd(s) { s.id = null; s.x = s.y = 0; s.el.firstElementChild.style.transform = ''; }
+// touch: floating sticks. Where the thumb lands is the stick's centre, so the first push goes exactly where you mean.
+// Left half moves, right half aims; the two never affect each other.
+const sticks = { l: { id: null, el: document.querySelector('#lstick'), x: 0, y: 0, ox: 0, oy: 0 }, r: { id: null, el: document.querySelector('#rstick'), x: 0, y: 0, ox: 0, oy: 0 } };
+const RAD = 52;
+function stickStart(s, t) { s.id = t.identifier; s.ox = t.clientX; s.oy = t.clientY; s.x = s.y = 0; const b = s.el.getBoundingClientRect(), base = s.home || (s.home = { l: b.left, t: b.top });
+  s.el.style.position = 'fixed'; s.el.style.left = (t.clientX - b.width / 2) + 'px'; s.el.style.top = (t.clientY - b.height / 2) + 'px'; s.el.style.right = 'auto'; s.el.style.bottom = 'auto'; s.el.classList.add('live'); }
+function stickMove(s, t) { let dx = t.clientX - s.ox, dy = t.clientY - s.oy; const l = Math.hypot(dx, dy); if (l > RAD) { dx *= RAD / l; dy *= RAD / l; } s.x = dx / RAD; s.y = dy / RAD; s.el.firstElementChild.style.transform = `translate(${dx}px,${dy}px)`; }
+function stickEnd(s) { s.id = null; s.x = s.y = 0; s.el.firstElementChild.style.transform = ''; s.el.removeAttribute('style'); s.el.classList.remove('live'); }
 addEventListener('touchstart', e => {
   if (UI.view.screen !== 'run' || G.pause) return;
-  for (const t of e.changedTouches) { if (t.target.closest && t.target.closest('button,[data-atk]')) continue; const s = t.clientX < innerWidth / 2 ? sticks.l : sticks.r; if (s.id == null) { s.id = t.identifier; stickMove(s, t); } }
+  for (const t of e.changedTouches) { if (t.target.closest && t.target.closest('button,[data-atk]')) continue; const s = t.clientX < innerWidth / 2 ? sticks.l : sticks.r; if (s.id == null) stickStart(s, t); }
 }, { passive: true });
 addEventListener('touchmove', e => { for (const t of e.changedTouches) for (const s of [sticks.l, sticks.r]) if (s.id === t.identifier) stickMove(s, t); }, { passive: true });
 const tend = e => { for (const t of e.changedTouches) for (const s of [sticks.l, sticks.r]) if (s.id === t.identifier) stickEnd(s); };
@@ -54,7 +57,7 @@ function readInput() {
   if (keys.has('KeyW') || keys.has('ArrowUp')) mz--; if (keys.has('KeyS') || keys.has('ArrowDown')) mz++;
   if (sticks.l.id != null) { mx = sticks.l.x; mz = sticks.l.y; }
   inp.mx = mx; inp.mz = mz; inp.aim = false;
-  if (sticks.r.id != null && Math.hypot(sticks.r.x, sticks.r.y) > .25) { inp.aim = true; inp.aimA = Math.atan2(sticks.r.x, sticks.r.y); }
+  if (sticks.r.id != null && Math.hypot(sticks.r.x, sticks.r.y) > .2) { inp.aim = true; inp.aimA = Math.atan2(sticks.r.x, sticks.r.y); }
   else if (mouse.down && G.P) { ndc.set(mouse.x / innerWidth * 2 - 1, -mouse.y / innerHeight * 2 + 1); ray.setFromCamera(ndc, RD.R.cam); if (ray.ray.intersectPlane(plane, hitP)) { inp.aim = true; inp.aimA = Math.atan2(hitP.x - G.P.x, hitP.z - G.P.z); } }
   return inp;
 }
