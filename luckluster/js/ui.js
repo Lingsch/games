@@ -20,7 +20,7 @@ export function showTitle() {
   const has = S.meta && S.char;
   setUI(`<div id="title" class="screen"><h1>Luckluster</h1><p>The Luckluster Clan will bring you back from the dead. They will also send you the bill.</p>
     <div class="row">${has ? `<button class="pri" id="tCont">${S.run ? 'Continue expedition' : 'Continue'}</button>` : ''}<button id="tNew" class="${has ? '' : 'pri'}">${has ? 'New wizard' : 'Join the guild'}</button></div>
-    <p class="dim" style="font-size:12px;margin-top:6px">Build 1.1 · <a href="../" style="color:var(--dim)">Rod's Games</a></p></div>`);
+    <p class="dim" style="font-size:12px;margin-top:6px">Build 1.2 · <a href="../" style="color:var(--dim)">Rod's Games</a></p></div>`);
   $('tNew').onclick = () => { if (has && !confirm('Start over with a new wizard? The guild forgets everything: knowledge, bank and records.')) return; wipe(); S.meta = newMeta(); fillContracts(); showCreator(); };
   if (has) $('tCont').onclick = () => { if (S.run) beginRunView(true); else showGuild(); };
 }

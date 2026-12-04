@@ -14,10 +14,10 @@ export const START_RUNES = ['flame', 'wind'];
 // r3 and r5 are what ranks 3 and 5 add. Damage grows 25% per rank, and so does nothing else: mana cost grows 15% per rank.
 // A full bar (100) holds about 8 Firebolts; it refills in about 20 seconds.
 export const SPELLS = {
-  firebolt: { rune: 'flame', type: 'p', name: 'Firebolt', icon: 'fireball', cd: .42, mana: 14, dmg: 12, desc: 'A bolt of fire that sets foes burning.', r3: 'Burns hotter.', r5: 'Bursts on impact.' },
-  ember: { rune: 'flame', type: 'p', name: 'Ember Spray', icon: 'three-burning-balls', cd: .8, mana: 18, dmg: 7, desc: 'A short fan of embers.', r3: 'Two more embers.', r5: 'Embers set foes burning.' },
-  galeblade: { rune: 'wind', type: 'p', name: 'Gale Blade', icon: 'wind-slap', cd: .6, mana: 16, dmg: 10, desc: 'A blade of wind that cuts through two foes and pushes them back.', r3: 'Cuts through one more.', r5: 'Twice as wide.' },
-  shard: { rune: 'stone', type: 'p', name: 'Shard Toss', icon: 'stone-spear', cd: 1.0, mana: 23, dmg: 28, desc: 'A heavy shard that stuns what it hits.', r3: 'Stuns longer.', r5: 'Splits into three on impact.' },
+  firebolt: { rune: 'flame', type: 'p', name: 'Firebolt', icon: 'fireball', cd: .42, mana: 11.9, dmg: 12, desc: 'A bolt of fire that sets foes burning.', r3: 'Burns hotter.', r5: 'Bursts on impact.' },
+  ember: { rune: 'flame', type: 'p', name: 'Ember Spray', icon: 'three-burning-balls', cd: .8, mana: 15.3, dmg: 7, desc: 'A short fan of embers.', r3: 'Two more embers.', r5: 'Embers set foes burning.' },
+  galeblade: { rune: 'wind', type: 'p', name: 'Gale Blade', icon: 'wind-slap', cd: .6, mana: 13.6, dmg: 10, desc: 'A blade of wind that cuts through two foes and pushes them back.', r3: 'Cuts through one more.', r5: 'Twice as wide.' },
+  shard: { rune: 'stone', type: 'p', name: 'Shard Toss', icon: 'stone-spear', cd: 1.0, mana: 19.6, dmg: 28, desc: 'A heavy shard that stuns what it hits.', r3: 'Stuns longer.', r5: 'Splits into three on impact.' },
   firering: { rune: 'flame', type: 'd', name: 'Fire Ring', icon: 'fire-ring', cd: 8, dmg: 22, desc: 'A ring of fire bursts out around you and throws foes back.', r3: 'Wider ring.', r5: 'Leaves the ground burning.' },
   guststep: { rune: 'wind', type: 'd', name: 'Gust Step', icon: 'ab-ember-step', cd: 5, desc: 'Dash where you are moving. Nothing touches you mid-dash.', r3: 'One second faster.', r5: 'Knocks foes back where you land.' },
   windward: { rune: 'wind', type: 'd', name: 'Wind Ward', icon: 'ab-breeze', cd: 14, desc: 'Winds turn aside the next 3 hits for 6 seconds.', r3: 'One more hit.', r5: 'Turned bolts fly back.' },
@@ -26,8 +26,8 @@ export const SPELLS = {
 };
 // Two spells become one. The combination takes one slot and keeps improving as its parts rank up.
 export const COMBOS = {
-  crescent: { name: 'Wildfire Crescent', parts: ['firebolt', 'galeblade'], type: 'p', icon: 'fire-silhouette', rune: 'flame', runes: ['flame', 'wind'], cd: .6, mana: 25, desc: 'A burning crescent that cuts through every foe in its path.' },
-  firestorm: { name: 'Firestorm', parts: ['ember', 'galeblade'], type: 'p', icon: 'ab-firestorm', rune: 'flame', runes: ['flame', 'wind'], cd: 1.0, mana: 34, desc: 'Embers caught in a whirlwind, spiralling out around you.' },
+  crescent: { name: 'Wildfire Crescent', parts: ['firebolt', 'galeblade'], type: 'p', icon: 'fire-silhouette', rune: 'flame', runes: ['flame', 'wind'], cd: .6, mana: 21.3, desc: 'A burning crescent that cuts through every foe in its path.' },
+  firestorm: { name: 'Firestorm', parts: ['ember', 'galeblade'], type: 'p', icon: 'ab-firestorm', rune: 'flame', runes: ['flame', 'wind'], cd: 1.0, mana: 28.9, desc: 'Embers caught in a whirlwind, spiralling out around you.' },
   blazingdash: { name: 'Blazing Dash', parts: ['firering', 'guststep'], type: 'd', icon: 'flamethrower', rune: 'flame', runes: ['flame', 'wind'], cd: 6, desc: 'Dash through fire. Leaves a burning trail and bursts where you land.' },
 };
 
@@ -139,7 +139,9 @@ export const REGIONS = {
 };
 // travel cost: tier 1 of the starter region is free (so a broke wizard can always go)
 export const travelCost = (region, tier) => tier <= 1 ? 0 : Math.round(30 * Math.pow(tier - 1, 1.6));
-export const TIER = t => ({ hp: 1 + .65 * (t - 1), dmg: 1 + .35 * (t - 1), loot: (t - 1) * .5, gold: 1 + .4 * (t - 1) });
+// FOE_HP and FOE_DMG scale every foe (Rod, 2026-12-03: 5% weaker, 10% more damage)
+export const FOE_HP = .95, FOE_DMG = 1.1;
+export const TIER = t => ({ hp: FOE_HP * (1 + .65 * (t - 1)), dmg: FOE_DMG * (1 + .35 * (t - 1)), loot: (t - 1) * .5, gold: 1 + .4 * (t - 1) });
 
 export const FEES = { death: .25, recall: .75, finish: .10 };
 

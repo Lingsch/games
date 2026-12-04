@@ -9,7 +9,7 @@ window.GAMES = [
   {
     title: "Luckluster",
     folder: "luckluster",
-    version: "Build 1.1",
+    version: "Build 1.2",
     updated: "December 2026",
     kind: "Roguelite wizard",
     blurb: "Hulrouhn, long before the Fourfold Law. The Luckluster Clan of merchant-mages will rewind you when you die, and bill you for it. Pick your runes, dive the drowned barrows of Duhrmarrow, and decide what to keep: die and lose your build, or recall and lose three quarters of your loot.",
