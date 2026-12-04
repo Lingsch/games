@@ -9,6 +9,8 @@ export const RUNES = {
   star: { name: 'Star', col: '#b9a6ff', glow: '#ffffff', icon: 'triorb' },
 };
 export const START_RUNES = ['flame', 'wind'];
+// Blood and Star are found by a discovery, then the guild researches them with knowledge.
+export const RESEARCH = { blood: 150, star: 200 };
 
 // p = attack (the selected one fires while you aim; swap between them), d = defensive (a button with a cooldown)
 // r3 and r5 are what ranks 3 and 5 add. Damage grows 25% per rank, and so does nothing else: mana cost grows 15% per rank.
@@ -23,12 +25,35 @@ export const SPELLS = {
   windward: { rune: 'wind', type: 'd', name: 'Wind Ward', icon: 'ab-breeze', cd: 14, desc: 'Winds turn aside the next 3 hits for 6 seconds.', r3: 'One more hit.', r5: 'Turned bolts fly back.' },
   flamewall: { rune: 'flame', type: 'd', name: 'Flame Wall', icon: 'fire-wave', cd: 10, dmg: 8, desc: 'A wall of fire where you aim. Burns whatever crosses it.', r3: 'Lasts longer.', r5: 'Wider wall.' },
   stoneskin: { rune: 'stone', type: 'd', name: 'Stoneskin', icon: 'ab-bond-of-stone', cd: 16, desc: 'Take half damage for 5 seconds and mend a little.', r3: 'Lasts longer.', r5: 'Melee attackers are hurt.' },
+  // ---- added overnight 2026-12-04
+  meteor: { rune: 'flame', type: 'p', name: 'Meteor', icon: 'burning-meteor', cd: 1.4, mana: 22, dmg: 40, desc: 'Calls a burning rock down where you aim. It lands a moment later.', r3: 'Wider impact.', r5: 'Leaves the ground burning.' },
+  squall: { rune: 'wind', type: 'p', name: 'Squall', icon: 'windy-stripes', cd: .18, mana: 3.2, dmg: 5, desc: 'A rapid stream of small gusts that nudge foes back.', r3: 'Gusts pass through one more foe.', r5: 'Two gusts at a time.' },
+  boulder: { rune: 'stone', type: 'p', name: 'Boulder', icon: 'rock', cd: 1.3, mana: 20, dmg: 22, desc: 'A slow rolling boulder that crushes everything in its path.', r3: 'A bigger boulder.', r5: 'Breaks into four shards at the end.' },
+  leech: { rune: 'blood', type: 'p', name: 'Leech Bolt', icon: 'bleeding-heart', cd: .5, mana: 10.5, dmg: 14, desc: 'A bolt of stolen blood. Heals you for part of the damage it deals.', r3: 'Heals more.', r5: 'Passes through a foe.' },
+  hemorrhage: { rune: 'blood', type: 'p', name: 'Hemorrhage', icon: 'bleeding-wound', cd: .9, mana: 14, dmg: 6, desc: 'A spray of blood darts that leave foes bleeding.', r3: 'Two more darts.', r5: 'Deeper bleeding.' },
+  starshard: { rune: 'star', type: 'p', name: 'Star Shards', icon: 'star-swirl', cd: .7, mana: 13, dmg: 7, desc: 'Three shards of starlight that find their own targets.', r3: 'One more shard.', r5: 'Two more shards.' },
+  lance: { rune: 'star', type: 'p', name: 'Lance of Stars', icon: 'sun-spear', cd: 1.1, mana: 19, dmg: 22, desc: 'A fast spear of light that passes through every foe in a line.', r3: 'A wider lance.', r5: 'Two lances.' },
+  cyclone: { rune: 'wind', type: 'd', name: 'Cyclone', icon: 'ab-cyclone', cd: 12, dmg: 9, desc: 'Three blades of wind circle you for 6 seconds, cutting and pushing foes away.', r3: 'Four blades.', r5: 'Lasts 9 seconds.' },
+  quake: { rune: 'stone', type: 'd', name: 'Quake', icon: 'earth-crack', cd: 11, dmg: 18, desc: 'The ground heaves around you, stunning everything nearby.', r3: 'Wider quake.', r5: 'Stuns longer.' },
+  bloodpact: { rune: 'blood', type: 'd', name: 'Blood Pact', icon: 'blood', cd: 10, desc: 'Pay 15% of your health to refill 60 mana.', r3: 'Refills 80 mana.', r5: 'Also +30% damage for 4 seconds.' },
+  crimson: { rune: 'blood', type: 'd', name: 'Crimson Veil', icon: 'heart-wings', cd: 18, desc: 'Heal 25% of your health over 5 seconds.', r3: 'Heals 35%.', r5: 'Foes that touch you bleed.' },
+  gravity: { rune: 'star', type: 'd', name: 'Gravity Well', icon: 'vortex', dmg: 6, cd: 12, desc: 'Opens a well where you aim that drags foes in for 3 seconds.', r3: 'A stronger pull.', r5: 'Collapses in a burst at the end.' },
+  timeslip: { rune: 'star', type: 'd', name: 'Time Slip', icon: 'sands-of-time', cd: 16, desc: 'Everything near you moves at less than half speed for 4 seconds, bolts included.', r3: 'Lasts 6 seconds.', r5: 'A much wider reach.' },
 };
 // Two spells become one. The combination takes one slot and keeps improving as its parts rank up.
 export const COMBOS = {
   crescent: { name: 'Wildfire Crescent', parts: ['firebolt', 'galeblade'], type: 'p', icon: 'fire-silhouette', rune: 'flame', runes: ['flame', 'wind'], cd: .6, mana: 21.3, desc: 'A burning crescent that cuts through every foe in its path.' },
   firestorm: { name: 'Firestorm', parts: ['ember', 'galeblade'], type: 'p', icon: 'ab-firestorm', rune: 'flame', runes: ['flame', 'wind'], cd: 1.0, mana: 28.9, desc: 'Embers caught in a whirlwind, spiralling out around you.' },
   blazingdash: { name: 'Blazing Dash', parts: ['firering', 'guststep'], type: 'd', icon: 'flamethrower', rune: 'flame', runes: ['flame', 'wind'], cd: 6, desc: 'Dash through fire. Leaves a burning trail and bursts where you land.' },
+  magmashard: { name: 'Magma Shard', parts: ['shard', 'firebolt'], type: 'p', icon: 'ab-magma-pool', rune: 'stone', runes: ['stone', 'flame'], cd: .8, mana: 20, desc: 'A molten shard that stuns, burns and bursts.' },
+  sandstorm: { name: 'Sandstorm', parts: ['boulder', 'squall'], type: 'p', icon: 'tornado', rune: 'wind', runes: ['stone', 'wind'], cd: 1.4, mana: 26, desc: 'A slow storm of stone and wind that grinds everything it passes over.' },
+  boilingblood: { name: 'Boiling Blood', parts: ['leech', 'firebolt'], type: 'p', icon: 'ab-blood-boil', rune: 'blood', runes: ['blood', 'flame'], cd: .5, mana: 16, desc: 'A burning bolt of blood that heals you and bursts.' },
+  starfall: { name: 'Starfall', parts: ['starshard', 'meteor'], type: 'p', icon: 'ab-rain-of-stars', rune: 'star', runes: ['star', 'flame'], cd: 1.6, mana: 32, desc: 'Five falling stars rain down around where you aim.' },
+  starwind: { name: 'Starwind', parts: ['lance', 'galeblade'], type: 'p', icon: 'ab-starfall-volley', rune: 'star', runes: ['star', 'wind'], cd: 1.0, mana: 24, desc: 'A wide wave of starlight that passes through everything and throws foes back.' },
+  bloodlance: { name: 'Heartseeker', parts: ['lance', 'leech'], type: 'p', icon: 'ab-bound-to-the-stars', rune: 'blood', runes: ['blood', 'star'], cd: 1.0, mana: 22, desc: 'A lance of blood and light that pierces every foe and heals you for each one.' },
+  earthsplitter: { name: 'Earthsplitter', parts: ['quake', 'guststep'], type: 'd', icon: 'hammer-drop', rune: 'stone', runes: ['stone', 'wind'], cd: 8, desc: 'Dash, then bring the ground down where you land.' },
+  collapse: { name: 'Collapsing Star', parts: ['gravity', 'firering'], type: 'd', icon: 'ab-holy-nova', rune: 'star', runes: ['star', 'flame'], cd: 12, desc: 'Drag foes into a well, then burst it in fire.' },
+  bloodstorm: { name: 'Red Tempest', parts: ['crimson', 'cyclone'], type: 'd', icon: 'ab-cyclone-strike', rune: 'blood', runes: ['blood', 'wind'], cd: 14, desc: 'Blades of blood circle you, healing you a little with every cut.' },
 };
 
 // Level-up upgrades. max = how many times it can be taken. need = a rune the build must hold.
@@ -37,6 +62,9 @@ export const UPGRADES = {
   kindling: { name: 'Kindling', icon: 'campfire', max: 3, need: 'flame', desc: '+25% Flame damage.' },
   tailwind: { name: 'Tailwind', icon: 'windy-stripes', max: 3, need: 'wind', desc: '+25% Wind damage.' },
   bedrock: { name: 'Bedrock', icon: 'stone-sphere', max: 3, need: 'stone', desc: '+25% Stone damage.' },
+  sanguine: { name: 'Sanguine', icon: 'heart-drop', max: 3, need: 'blood', desc: '+25% Blood damage.' },
+  astral: { name: 'Astral', icon: 'round-star', max: 3, need: 'star', desc: '+25% Star damage.' },
+  thirst: { name: 'Thirst', icon: 'vampire-dracula', max: 2, need: 'blood', desc: 'Every kill heals 1 health.' },
   split: { name: 'Split Casting', icon: 'triorb', max: 2, desc: 'Bolts fire one more projectile.' },
   pierce: { name: 'Driving Force', icon: 'ringed-beam', max: 3, desc: 'Projectiles pass through one more foe.' },
   wide: { name: 'Wide Reach', icon: 'magic-portal', max: 3, desc: '+20% area.' },
@@ -68,6 +96,8 @@ export const AFFIX = {
   fire: ['% Flame damage', 10, 22, null],
   wind: ['% Wind damage', 10, 22, null],
   stone: ['% Stone damage', 10, 22, null],
+  blood: ['% Blood damage', 10, 22, null],
+  star: ['% Star damage', 10, 22, null],
   cast: ['% cast speed', 4, 10, ['weapon', 'offhand', 'ring1', 'ring2', 'amulet']],
   mana: [' max mana', 10, 30, null],
   regen: ['% mana regeneration', 8, 20, null],
@@ -88,12 +118,12 @@ export const AFFIX = {
 };
 export const RARE_AFFIX = { proj: 1, pierceA: 1, reroll: 1, ban: 1, aslot: 1, dslot: 1 };   // only on Epic or better
 export const BASES = {
-  weapon: ['Ashwood Wand', 'Bog-Oak Staff', 'Barrow Rod', 'Reedwhistle Wand', 'Iron-Shod Staff'],
-  offhand: ['Cracked Orb', 'Tide Tome', 'Grave Lantern', 'Rune Ledger', 'Mudglass Orb'],
-  robe: ['Fen Robe', 'Moss-Hemmed Robe', 'Ledger Robe', 'Tarred Coat', 'Gravecloth Robe'],
-  ring1: ['Copper Band', 'Bone Ring', 'Reed Ring', 'Signet', 'Drowned Band'],
-  amulet: ['Shell Charm', 'Rune Pendant', 'Tooth Necklace', 'Coin Amulet', 'Barrow Torc'],
-  shoes: ['Bog Boots', 'Wading Shoes', 'Soft Slippers', 'Hobnail Boots', 'Reed Sandals'],
+  weapon: ['Ashwood Wand', 'Bog-Oak Staff', 'Barrow Rod', 'Reedwhistle Wand', 'Iron-Shod Staff', 'Charred Staff', 'Cinder Rod', 'Thornwood Wand'],
+  offhand: ['Cracked Orb', 'Tide Tome', 'Grave Lantern', 'Rune Ledger', 'Mudglass Orb', 'Smoke Censer', 'Ember Orb', 'Ash Primer'],
+  robe: ['Fen Robe', 'Moss-Hemmed Robe', 'Ledger Robe', 'Tarred Coat', 'Gravecloth Robe', 'Singed Robe', 'Sootcloth Mantle', 'Bark Robe'],
+  ring1: ['Copper Band', 'Bone Ring', 'Reed Ring', 'Signet', 'Drowned Band', 'Coal Ring', 'Ember Band', 'Thorn Loop'],
+  amulet: ['Shell Charm', 'Rune Pendant', 'Tooth Necklace', 'Coin Amulet', 'Barrow Torc', 'Ash Locket', 'Cinder Charm', 'Antler Pendant'],
+  shoes: ['Bog Boots', 'Wading Shoes', 'Soft Slippers', 'Hobnail Boots', 'Reed Sandals', 'Ashwalkers', 'Charred Boots', 'Fireproof Clogs'],
 };
 BASES.ring2 = BASES.ring1;
 // Legendaries: random stats like everything else, plus their own effect.
@@ -102,14 +132,36 @@ export const UNIQUES = [
   { id: 'whistle', slot: 'weapon', name: 'Wickwhistle', fx: 'Gale Blades fly in pairs.' },
   { id: 'bogiron', slot: 'ring1', name: 'Bog-Iron Band', fx: 'Projectiles pass through two more foes, but fly slower.' },
   { id: 'ledger', slot: 'amulet', name: 'Collector\'s Ledger', fx: 'Foes drop 50% more gold. The guild loves you.' },
+  { id: 'emberheart', slot: 'amulet', name: 'Emberheart', fx: 'Foes killed by Flame burst for 15 damage around them.' },
+  { id: 'hourglass', slot: 'offhand', name: 'Hourglass of the Reeve', fx: 'Defensive spells recover 25% faster, but 15 less max mana.' },
+  { id: 'bloodglass', slot: 'ring1', name: 'Bloodglass Ring', fx: 'Heal for 2% of the damage you deal.' },
+  { id: 'galeweave', slot: 'shoes', name: 'Galeweave Slippers', fx: '+15% move speed, and dashes go half again as far.' },
+  { id: 'stonecutter', slot: 'weapon', name: "Stonecutter's Rod", fx: 'Stuns last 50% longer.' },
+  { id: 'starborn', slot: 'robe', name: 'Starborn Robe', fx: 'Every 8th attack costs no mana.' },
+  { id: 'pauper', slot: 'ring1', name: "Pauper's Charm", fx: '+30% damage while you carry under 20 gold.' },
+  { id: 'wellspring', slot: 'offhand', name: 'Wellspring Orb', fx: '+50% mana regeneration, but 20 less max mana.' },
+  { id: 'twintongue', slot: 'weapon', name: 'Twin-Tongued Wand', fx: 'Attacks also fire a copy behind you at half damage.' },
+  { id: 'cinderstep', slot: 'shoes', name: 'Cinderstep Boots', fx: 'You leave burning footprints while you move.' },
+  { id: 'thornmail', slot: 'robe', name: 'Thornmail Robe', fx: 'Melee attackers take 15 damage.' },
+  { id: 'fool', slot: 'amulet', name: "Fool's Amulet", fx: '+40% damage, but you take 25% more damage.' },
 ];
 export const SETS = {
-  barrowmoor: { name: 'Barrowmoor Regalia', slots: ['robe', 'shoes', 'amulet'], two: '+15% max health', three: 'Kills mend 1 health' },
+  barrowmoor: { name: 'Barrowmoor Regalia', slots: ['robe', 'shoes', 'amulet'], two: '+15% max health', three: 'Kills mend 1 health', pre: 'Barrowmoor' },
+  cinderborn: { name: 'Cinderborn Vestments', slots: ['robe', 'weapon', 'ring1'], two: '+20% Flame damage', three: 'Flame kills restore 2 mana', pre: 'Cinderborn' },
+  stormcaller: { name: "Stormcaller's Kit", slots: ['offhand', 'shoes', 'ring1'], two: '+15% cast speed', three: 'Projectiles pass through one more foe; defensive spells 10% faster', pre: 'Stormcaller' },
+  starreader: { name: "Star-Reader's Regalia", slots: ['amulet', 'offhand', 'robe'], two: '+25 max mana', three: '+20% mana regeneration and attacks cost 10% less', pre: 'Star-Reader' },
 };
 export const FAMILIARS = {
   wisp: { name: 'Marsh Wisp', desc: 'Zaps the nearest foe.', col: '#c8ffb0' },
   sprite: { name: 'Ember Sprite', desc: 'Throws small flames that burn.', col: '#ffb347' },
+  tide: { name: 'Tide Spirit', desc: 'Throws water that slows foes.', col: '#7ad8ff' },
+  storm: { name: 'Stormlet', desc: 'Lightning that jumps between three foes.', col: '#e8f0ff' },
+  sapling: { name: 'Grave Sapling', desc: 'Mends you a little every few seconds.', col: '#9be36b' },
+  pebble: { name: 'Pebble Golem', desc: 'Throws stones that stun.', col: '#c8a06a' },
 };
+// Potions: bought at the guild, three slots, used in the field. They count toward the fee like anything else you carry.
+export const POTIONS = { hp: { name: 'Health Potion', icon: 'health-potion', price: 25, desc: 'Heals 40% of your health.' }, mp: { name: 'Mana Potion', icon: 'potion-ball', price: 20, desc: 'Restores 60 mana.' } };
+export const POTION_SLOTS = 3;
 
 // ---- foes. gold: [min, max] coins on average (fractions are a chance of one more). Tuned so a shallow full clear gives about 75 gold.
 // model: the MMO creature or enemy it is drawn as. anim: how it moves.
@@ -121,7 +173,24 @@ export const FOES = {
   mother: { name: 'Old Bog-Mother', model: 'Old Bog-Mother', anim: 'person', hp: 320, spd: 1.9, dmg: 16, r: .6, xp: 25, gold: [4, 8], named: 1, caster: 1, scale: 1.15 },
   beast: { name: 'The Bog-Beast', model: 'The Bog-Beast', anim: 'person', hp: 460, spd: 2.5, dmg: 30, r: .9, xp: 30, gold: [5, 9], named: 1, charger: 1 },
   grave: { name: 'Restless Grave', model: null, anim: 'prop', hp: 110, spd: 0, dmg: 0, r: .9, xp: 6, gold: [.5, 1.5], spawner: 1 },
-  boss: { name: 'The Barrow-Reeve', model: 'The Barrow-King', anim: 'person', hp: 2200, spd: 2.5, dmg: 26, r: 1.0, xp: 120, gold: [15, 25], boss: 1, scale: 1.55 },
+  boss: { name: 'The Barrow-Reeve', model: 'The Barrow-King', anim: 'person', hp: 2200, spd: 2.5, dmg: 26, r: 1.0, xp: 120, gold: [15, 25], boss: 1, scale: 1.55, kit: 'reeve' },
+  // Duhrmarrow, deeper floors
+  ghoul: { name: 'Fen Ghoul', model: 'Fen Ghoul', anim: 'person', hp: 30, spd: 3.6, dmg: 11, r: .45, xp: 2, gold: [0, .12] },
+  moth: { name: 'Gravemoth', model: 'Gravemoth', anim: 'wasp', hp: 14, spd: 4.2, dmg: 8, r: .4, xp: 1, gold: [0, .06], flyer: 1, scale: .8 },
+  bogwight: { name: 'Bogwight', model: 'Bogwight', anim: 'wraithlike', hp: 34, spd: 2.0, dmg: 12, r: .45, xp: 3, gold: [0, .2], ranged: 1, slows: 1 },
+  gaoler: { name: 'The Drowned Gaoler', model: 'The Drowned Gaoler', anim: 'person', hp: 520, spd: 2.2, dmg: 24, r: .8, xp: 35, gold: [5, 9], named: 1, slammer: 1, scale: 1.25 },
+  // Brannoch
+  wolf: { name: 'Ashwood Wolf', model: 'Ashwood Wolf', anim: 'wolf', hp: 16, spd: 5.0, dmg: 9, r: .5, xp: 1, gold: [0, .08], pair: 1 },
+  hound: { name: 'Emberhound', model: 'Emberhound', anim: 'wolf', hp: 30, spd: 4.2, dmg: 12, r: .55, xp: 2, gold: [0, .12], ignites: 1 },
+  ashwraith: { name: 'Ashwraith', model: 'Ashwraith', anim: 'wraithlike', hp: 32, spd: 2.2, dmg: 15, r: .45, xp: 3, gold: [0, .2], ranged: 1, firebolt: 1 },
+  troll: { name: 'Ashen Troll', model: 'Ashen Troll', anim: 'person', hp: 95, spd: 2.0, dmg: 26, r: .7, xp: 5, gold: [0, .4], scale: 1.1 },
+  cinderwing: { name: 'Cinderwing', model: 'Cinderwing', anim: 'harpy', hp: 22, spd: 3.6, dmg: 12, r: .5, xp: 2, gold: [0, .12], flyer: 1, diver: 1 },
+  thornling: { name: 'Thornling', model: 'Thornling', anim: 'spider', hp: 8, spd: 4.8, dmg: 6, r: .4, xp: 1, gold: [0, .04], swarm: 1, scale: .7 },
+  cmother: { name: 'Mother Cinder', model: 'Mother Cinder', anim: 'person', hp: 420, spd: 1.9, dmg: 20, r: .6, xp: 35, gold: [6, 10], named: 1, caster: 1, summons: 'wolf', scale: 1.15 },
+  giant: { name: 'Fire-Mad Giant', model: 'Fire-Mad Giant', anim: 'giant16', hp: 620, spd: 2.3, dmg: 34, r: 1.1, xp: 40, gold: [6, 11], named: 1, charger: 1, scale: .34 },
+  ashmother: { name: 'The Ash-Mother', model: 'The Ash-Mother', anim: 'salamander16', hp: 540, spd: 2.4, dmg: 22, r: 1.0, xp: 40, gold: [6, 11], named: 1, breather: 1, scale: 1.1 },
+  nest: { name: 'Smouldering Nest', model: null, anim: 'prop', hp: 130, spd: 0, dmg: 0, r: .9, xp: 7, gold: [.5, 1.5], spawner: 1 },
+  stag: { name: 'The Cinder Stag', model: 'The Hollow Stag', anim: 'wolf', hp: 3200, spd: 3.0, dmg: 30, r: 1.2, xp: 180, gold: [22, 34], boss: 1, scale: 1.8, kit: 'stag' },
 };
 export const ELITE_AFFIX = {
   swift: { name: 'Swift', col: '#8fe8d8' },
@@ -130,15 +199,29 @@ export const ELITE_AFFIX = {
   vengeful: { name: 'Vengeful', col: '#b9a6ff' },
 };
 
-// ---- the region. Floors: rooms in a row, the last is the stair or the boss.
+// ---- the regions. mix: the foes of each floor, with weights. Each region is one floor longer than the last.
 export const REGIONS = {
   duhrmarrow: {
-    name: 'Duhrmarrow', blurb: 'Drowned burial mounds. The dead do not stay down here.', floors: 2, style: 'marsh',
-    mix: [['rat', 3], ['bones', 4], ['drowned', 2], ['wight', 2]], named: ['mother', 'beast'],
+    name: 'Duhrmarrow', blurb: 'Drowned burial mounds. The dead do not stay down here.', floors: 3, style: 'marsh', next: 'brannoch',
+    mix: [[['rat', 3], ['bones', 4], ['drowned', 1], ['wight', 1]],
+      [['rat', 2], ['bones', 3], ['drowned', 2], ['wight', 2], ['ghoul', 2], ['moth', 1]],
+      [['bones', 2], ['drowned', 3], ['wight', 2], ['ghoul', 3], ['moth', 2], ['bogwight', 2]]],
+    named: ['mother', 'beast', 'gaoler'], boss: 'boss', spawner: 'grave',
+    ground: { walk: ['#44503a', '#4a5640'], bog: '#14201c', specks: ['#2e3a28', '#5a6a44', '#3a3428', '#6a7a4a'], water: '#1e3a3a', fog: '#1c2420' },
+  },
+  brannoch: {
+    name: 'Brannoch', blurb: 'A forest that has been burning for a hundred years and has not run out of forest.', floors: 4, style: 'ember', prev: 'duhrmarrow',
+    mix: [[['wolf', 4], ['hound', 2], ['thornling', 3], ['ashwraith', 1]],
+      [['wolf', 3], ['hound', 3], ['thornling', 2], ['ashwraith', 2], ['cinderwing', 1]],
+      [['wolf', 2], ['hound', 3], ['ashwraith', 2], ['cinderwing', 2], ['troll', 1], ['thornling', 2]],
+      [['hound', 3], ['ashwraith', 3], ['cinderwing', 2], ['troll', 2], ['thornling', 2]]],
+    named: ['cmother', 'giant', 'ashmother'], boss: 'stag', spawner: 'nest',
+    ground: { walk: ['#4a3e36', '#52443a'], bog: '#1a0e0a', specks: ['#2a1e18', '#6a4a30', '#3a2a22', '#ff7a2a'], water: '#5a1a08', fog: '#2a1812', fires: 1 },
   },
 };
+export const REGION_ORDER = ['duhrmarrow', 'brannoch'];
 // travel cost: tier 1 of the starter region is free (so a broke wizard can always go)
-export const travelCost = (region, tier) => tier <= 1 ? 0 : Math.round(30 * Math.pow(tier - 1, 1.6));
+export const travelCost = (region, tier) => region === 'brannoch' ? Math.round(50 + 40 * Math.pow(tier - 1, 1.6)) : tier <= 1 ? 0 : Math.round(30 * Math.pow(tier - 1, 1.6));
 // FOE_HP and FOE_DMG scale every foe (Rod, 2026-12-03: 5% weaker, 10% more damage)
 export const FOE_HP = .95, FOE_DMG = 1.1;
 export const TIER = t => ({ hp: FOE_HP * (1 + .65 * (t - 1)), dmg: FOE_DMG * (1 + .35 * (t - 1)), loot: (t - 1) * .5, gold: 1 + .4 * (t - 1) });
@@ -149,12 +232,16 @@ export const FEES = { death: .25, recall: .75, finish: .10 };
 export const GUILD_LEVELS = [0, 100, 300, 700, 1300];       // guild XP needed for level 1..5
 export const GUILD_UNLOCK = {
   2: { shelving: 1, rerolls: 1, bank: 36, say: 'The guild has learned enough to sell you new services: shelving runes, and one reroll an expedition.' },
-  3: { merchant: 1, bans: 1, bank: 48, route: 'brannoch', say: 'The guild\'s merchant has opened, you may ban one offer an expedition, and a road to Brannoch has been charted.' },
+  3: { merchant: 1, bans: 1, bank: 48, say: 'The guild\'s merchant has opened, and you may ban one offer an expedition.' },
+  4: { bank: 60, say: 'The guild has room for more of your things. For a fee, naturally.' },
 };
 export const MASTERY = [0, 120, 320, 650, 1100];             // rune XP needed for mastery level 1..5
 export const MASTERY_UNLOCK = {
-  flame: { 2: { combo: 'firestorm' } },
-  wind: { 2: { combo: 'blazingdash' } },
+  flame: { 2: { combo: 'firestorm' }, 3: { spell: 'meteor' } },
+  wind: { 2: { combo: 'blazingdash' }, 3: { combo: 'sandstorm' }, 4: { combo: 'starwind' } },
+  stone: { 2: { combo: 'magmashard' }, 3: { combo: 'earthsplitter' } },
+  blood: { 2: { combo: 'boilingblood' }, 3: { combo: 'bloodlance' }, 4: { combo: 'bloodstorm' } },
+  star: { 2: { combo: 'starfall' }, 3: { combo: 'collapse' } },
 };
 // Specific discoveries: a certain thing unlocks a certain thing. Each happens once.
 export const DISCOVERIES = {
@@ -162,6 +249,8 @@ export const DISCOVERIES = {
   stone: { say: 'The Barrow-Reeve\'s crown held a rune the guild had never seen. Stone is now known.', rune: 'stone' },
   crescent: { say: 'The guild studied a death where fire rode the wind. Wildfire Crescent can now be formed.', combo: 'crescent' },
   searing: { say: 'Three tablets, read together, tell how wind can carry heat. Searing Gale can now be offered.', up: 'searing' },
+  blood: { say: 'The Cinder Stag\'s heart was still beating in the ashes. The guild has found the Blood rune, and can research it.', find: 'blood' },
+  star: { say: 'The cold light leaking from the graves is starlight. The guild has found the Star rune, and can research it.', find: 'star' },
 };
 
 // ---- contracts. Three at a time; paid on any return if done. The guild keeps a handling cut.
@@ -174,6 +263,10 @@ export const CONTRACTS = [
   { id: 'elite', text: 'Kill 2 named foes in one expedition.', gold: 80, kn: 25, n: 2 },
   { id: 'tablet', text: 'Bring home a rune tablet.', gold: 50, kn: 15 },
   { id: 'survive', text: 'Break 4 restless graves in one expedition.', gold: 90, kn: 25, n: 4 },
+  { id: 'third', text: 'Reach the third floor of Duhrmarrow.', gold: 80, kn: 20 },
+  { id: 'stag', text: 'Slay the Cinder Stag.', gold: 220, kn: 60, need: 'brannoch' },
+  { id: 'ash', text: 'Reach the third floor of Brannoch.', gold: 140, kn: 35, need: 'brannoch' },
+  { id: 'potionless', text: 'Clear a floor without drinking a potion.', gold: 60, kn: 15 },
 ];
 export const CONTRACT_CUT = .1;
 

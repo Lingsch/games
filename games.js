@@ -9,11 +9,11 @@ window.GAMES = [
   {
     title: "Luckluster",
     folder: "luckluster",
-    version: "Build 1.2",
+    version: "Build 2",
     updated: "December 2026",
     kind: "Roguelite wizard",
-    blurb: "Hulrouhn, long before the Fourfold Law. The Luckluster Clan of merchant-mages will rewind you when you die, and bill you for it. Pick your runes, dive the drowned barrows of Duhrmarrow, and decide what to keep: die and lose your build, or recall and lose three quarters of your loot.",
-    facts: ["Rune magic", "Hordes, graves, trap rooms", "Recall costs 75%"],
+    blurb: "Hulrouhn, long before the Fourfold Law. The Luckluster Clan of merchant-mages will rewind you when you die, and bill you for it. Pick your runes, dive the drowned barrows of Duhrmarrow and the burning forest of Brannoch, and decide what to keep: die and lose your build, or recall and lose three quarters of your loot.",
+    facts: ["5 runes, 22 spells", "Duhrmarrow and Brannoch", "Recall costs 75%"],
     accent: "#e0b040"
   },
   {

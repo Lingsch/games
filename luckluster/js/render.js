@@ -11,7 +11,8 @@ import { STYLES } from '../../artkit/models/propkit.js';
 import { treeOf } from '../../artkit/models/scenery.js';
 import { rock as bigRock, PIECE } from '../../artkit/models/landmarks.js';
 import { headstone } from '../../artkit/models/props.js';
-import { flame as elFlame, wisp as elWisp } from '../../artkit/models/elements.js';
+import { flame as elFlame, wisp as elWisp, wave as elWave, cloud as elCloud } from '../../artkit/models/elements.js';
+import { sapling as petSapling, guardian as petGuardian } from '../../artkit/models/pets.js';
 
 export { THREE };
 export const R = { scene: null, cam: null, gl: null, kinds: {}, time: { value: 0 } };
@@ -95,7 +96,10 @@ export function draw(key, x, y, z, ry, s, ph = 0, mv = 0, at = 0, fl = 0) {
 function beginKinds() { for (const k in R.kinds) R.kinds[k].n = 0; }
 function endKinds() { for (const key in R.kinds) { const k = R.kinds[key]; if (k.static) continue; k.mesh.count = k.ol.count = k.n; if (k.n) { k.mesh.instanceMatrix.needsUpdate = true; k.anim.needsUpdate = true; } } }
 
-const AMP = { person: [[.6, .4, 1.6, .15], .05, .03], boar: [[.8, 0, 0, .4], .06, .035], wraithlike: [[0, .5, 1.6, 0], 0, .03], wolf: [[.75, 0, 0, .55], .07, .035], prop: [[0, 0, 0, 0], 0, .03], pet: [[0, .4, 1, .1], .02, .025] };
+// how each kind of body moves (the art kit's beast settings)
+const AMP = { person: [[.6, .4, 1.6, .15], .05, .03], boar: [[.8, 0, 0, .4], .06, .035], boarbig: [[.8, 0, 0, .4], .06, .04], wraithlike: [[0, .5, 1.6, 0], 0, .03], wolf: [[.75, 0, 0, .55], .07, .035],
+  wasp: [[0, 0, 0, .3], 0, .025], spider: [[.9, 0, 0, 0], .03, .03], harpy: [[.5, 1.2, 1.2, .3], 0, .03], treant: [[.45, .35, 1.4, .2], .05, .04], golempet: [[.45, .4, 1.6, .15], .05, .04],
+  giant16: [[.3, .25, 1, .06], .02, .012], salamander16: [[.8, 0, 0, .3], .03, .03], prop: [[0, 0, 0, 0], 0, .03], pet: [[0, .4, 1, .1], .02, .025] };
 const plain = { learn: null, race: null, skinTo: null, skinFrom: null, hue: 0, pal: null, ghost: 0, ink: false };
 
 // ---- the hero, from the character creator
@@ -135,8 +139,10 @@ export function foeKind(model, anim, v = 0) {
 export function familiarKind(id) {
   const key = 'fam:' + id; if (R.kinds[key]) return key;
   setStyle({ ...plain, det: .4 }); let g;
-  try { g = id === 'sprite' ? elFlame() : elWisp(); } catch (e) { g = new THREE.Group(); A(g, sph(.3), mat('#c8ffb0', 1), 0, .6, 0); }
-  const w = new THREE.Group(); w.add(g); g.scale.setScalar(.38); const geo = bake(w, 1); setStyle(plain);
+  let k = .38;
+  try { if (id === 'sprite') g = elFlame(); else if (id === 'tide') g = elWave(); else if (id === 'storm') g = elCloud(); else if (id === 'sapling') { g = petSapling(); k = .32; } else if (id === 'pebble') { g = petGuardian(); k = .3; } else g = elWisp(); }
+  catch (e) { g = new THREE.Group(); A(g, sph(.3), mat('#c8ffb0', 1), 0, .6, 0); }
+  const w = new THREE.Group(); w.add(g); g.scale.setScalar(k); const geo = bake(w, 1); setStyle(plain);
   makeKind(key, geo, ...AMP.pet, 2); return key;
 }
 
@@ -253,19 +259,20 @@ export function scenKind(name, S, max) {
   const geo = scenGeo(name, S).clone(); makeKind(key, geo, ...AMP.prop, max); if (level) level.kinds.push(key); return key;
 }
 // static placements are drawn every frame through draw(); dynamic things (chests, tablets) also use draw()
-export function buildLevel(map, styleName) {
-  clearLevel(); const S = STYLES[styleName] || STYLES.marsh; level = { objs: [], kinds: [], S };
+const MARSH = { walk: ['#44503a', '#4a5640'], bog: '#14201c', specks: ['#2e3a28', '#5a6a44', '#3a3428', '#6a7a4a'], water: '#1e3a3a', fog: '#1c2420' };
+export function buildLevel(map, styleName, groundCol = MARSH) {
+  clearLevel(); const S = STYLES[styleName] || STYLES.marsh, Gc = groundCol; level = { objs: [], kinds: [], S };
   const { W, H, cells } = map, cv = document.createElement('canvas'), px = 8; cv.width = W * px; cv.height = H * px; const g = cv.getContext('2d');
-  g.fillStyle = '#14201c'; g.fillRect(0, 0, cv.width, cv.height);
+  g.fillStyle = Gc.bog; g.fillRect(0, 0, cv.width, cv.height);
   // bog water around everything, darker; walkable ground in mud and moss
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (cells[y * W + x] === 1) { g.fillStyle = (x * 7 + y * 13) % 5 ? '#44503a' : '#4a5640'; g.fillRect(x * px - 2, y * px - 2, px + 4, px + 4); }
-  g.globalAlpha = .35; for (let i = 0; i < 4000; i++) { const x = Math.random() * cv.width, y = Math.random() * cv.height; g.fillStyle = ['#2e3a28', '#5a6a44', '#3a3428', '#6a7a4a'][i % 4]; g.beginPath(); g.arc(x, y, 1 + Math.random() * 3, 0, 7); g.fill(); }
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (cells[y * W + x] === 1) { g.fillStyle = (x * 7 + y * 13) % 5 ? Gc.walk[0] : Gc.walk[1]; g.fillRect(x * px - 2, y * px - 2, px + 4, px + 4); }
+  g.globalAlpha = .35; for (let i = 0; i < 4000; i++) { const x = Math.random() * cv.width, y = Math.random() * cv.height; g.fillStyle = Gc.specks[i % 4]; g.beginPath(); g.arc(x, y, 1 + Math.random() * 3, 0, 7); g.fill(); }
   g.globalAlpha = .5; g.filter = 'blur(3px)'; g.drawImage(cv, 0, 0); g.filter = 'none'; g.globalAlpha = 1;
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshToonMaterial({ map: tex, gradientMap: ramp }));
   ground.rotation.x = -Math.PI / 2; ground.position.set(W / 2, 0, H / 2); R.scene.add(ground); level.objs.push(ground);
   // water pools in the bog, a little above the ground so they catch the light
-  const water = new THREE.Mesh(new THREE.PlaneGeometry(W + 60, H + 60), new THREE.MeshToonMaterial({ color: '#1e3a3a', gradientMap: ramp, transparent: true, opacity: .55 }));
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(W + 60, H + 60), new THREE.MeshToonMaterial({ color: Gc.water, gradientMap: ramp, transparent: true, opacity: .55, emissive: Gc.fires ? '#3a0a00' : '#000000' }));
   water.rotation.x = -Math.PI / 2; water.position.set(W / 2, -.05, H / 2); R.scene.add(water); level.objs.push(water);
   // scenery kinds, sized to the counts the map wants
   const count = {}; for (const p of map.scenery) count[p.k] = (count[p.k] || 0) + 1;
@@ -274,7 +281,9 @@ export function buildLevel(map, styleName) {
   for (const k in count) { const K = R.kinds['s:' + k]; K.mesh.count = K.ol.count = K.n; K.mesh.instanceMatrix.needsUpdate = true; K.anim.needsUpdate = true; }
   for (const k of ['chest', 'chestOpen', 'tablet', 'egg', 'stair']) scenKind(k, S, 12);
   for (const k of ['chest', 'chestOpen', 'tablet', 'egg', 'stair']) R.kinds['s:' + k].static = 0;
-  scene().fog.color.set('#1c2420'); scene().background.set('#1c2420');
+  scene().fog.color.set(Gc.fog); scene().background.set(Gc.fog);
+  // a burning forest: some of the edge trees carry flames (drawn each frame near the player)
+  map.fires = Gc.fires ? map.scenery.filter((p, i) => p.k.startsWith('tree') && i % 3 === 0).map(p => ({ x: p.x, z: p.z, s: 1 + p.s * 1.2 })) : null;
 }
 const scene = () => R.scene;
 

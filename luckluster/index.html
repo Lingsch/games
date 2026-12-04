@@ -106,6 +106,10 @@ input{font:600 16px "Alegreya Sans";color:var(--ink);background:rgba(0,0,0,.35);
 .db small{position:absolute;bottom:2px;font-size:9px;color:var(--dim)}
 @media (hover:hover) and (pointer:fine){.stick{display:none}#defs{right:calc(var(--sr) + 14px)}}
 #stairB{position:absolute;left:50%;bottom:calc(var(--sb) + 150px);transform:translateX(-50%);pointer-events:auto;font:700 16px Cinzel;min-height:48px;padding:0 22px}
+#pressB{position:absolute;left:50%;bottom:calc(var(--sb) + 204px);transform:translateX(-50%);pointer-events:auto;font:700 15px Cinzel;min-height:44px;padding:0 18px;border-color:var(--acc)}
+#pots{position:absolute;top:calc(var(--st) + 120px);left:var(--sl);display:flex;gap:6px;pointer-events:auto}
+.pot{position:relative;width:42px;height:42px;padding:0;border-radius:10px;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
+.pot .ic{width:24px;height:24px}.pot b{position:absolute;right:3px;bottom:1px;font-size:11px}
 #recallBar{position:absolute;left:50%;top:40%;transform:translateX(-50%);width:200px;text-align:center;font:700 13px Cinzel}
 /* ---- modals */
 #modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(4,6,4,.55);padding:var(--st) var(--sr) var(--sb) var(--sl)}
@@ -152,6 +156,8 @@ body.menu #toasts{left:calc(var(--sl) + 10px);transform:none;top:auto;bottom:cal
   <canvas id="mini" width="220" height="168"></canvas>
   <button id="swapB" class="hide"></button>
   <button id="stairB" class="pri hide"></button>
+  <button id="pressB" class="hide"></button>
+  <div id="pots"><button class="pot" title="Health potion (Z)"><i class="ic" style="--i:url(../artkit/icons/health-potion.svg);color:#ff6a6a"></i><b id="potHp">0</b></button><button class="pot" title="Mana potion (X)"><i class="ic" style="--i:url(../artkit/icons/potion-ball.svg);color:#7ad8ff"></i><b id="potMp">0</b></button></div>
   <div id="recallBar" class="plate hide">Recalling…<div class="bar"><i id="recB" style="background:var(--acc)"></i></div></div>
 </div>
 <div id="modal" class="hide"></div>

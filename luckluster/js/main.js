@@ -1,7 +1,7 @@
 // Boot, input (twin sticks on a phone; keys and mouse on a PC) and the frame loop.
 import * as RD from './render.js';
 import { S, load, save, toast } from './state.js';
-import { G, update, draw, defend, descend, build, selectAttack } from './game.js';
+import { G, update, draw, defend, descend, build, selectAttack, usePotion } from './game.js';
 import * as UI from './ui.js';
 
 RD.init(document.getElementById('c'));
@@ -19,6 +19,7 @@ addEventListener('keydown', e => {
   const di = { Space: 0, ShiftLeft: 1, ShiftRight: 1, KeyF: 2, KeyG: 3 }[e.code]; if (di != null) { e.preventDefault(); defend(di); }
   if (e.code === 'KeyE' && G.onStair) descend();
   if (e.code === 'KeyQ' && G.P) selectAttack(G.P.sel + 1);
+  if (e.code === 'KeyZ') usePotion('hp'); if (e.code === 'KeyX') usePotion('mp');
   const n = { Digit1: 0, Digit2: 1, Digit3: 2, Digit4: 3, Digit5: 4 }[e.code]; if (n != null) selectAttack(n);
   if (e.code === 'Tab' || e.code === 'KeyI') { e.preventDefault(); UI.pauseModal('bag'); }
 });
@@ -68,12 +69,13 @@ function handle() {
     if (e.type === 'startPick') UI.startPickModal('p');
     else if (e.type === 'levelUp') { if (!G.pause) setTimeout(() => { if (UI.view.screen === 'run' && !G.pause && S.run && S.run.picks.length) UI.levelUpModal(); }, 250); }
     else if (e.type === 'home') { G.pause = 0; UI.view.screen = 'return'; setTimeout(() => UI.returnModal(e.sum), e.sum.kind === 'death' ? 0 : 0); }
-    else if (e.type === 'boss') toast(e.name + ' rises from the barrow.');
-    else if (e.type === 'bossPhase') toast('The Barrow-Reeve calls on the drowned dead.');
+    else if (e.type === 'boss') toast(e.name + (e.name === 'The Cinder Stag' ? ' steps out of the smoke.' : ' rises from the barrow.'));
+    else if (e.type === 'bossPhase') toast(e.name ? e.name + ' burns brighter.' : 'The Barrow-Reeve calls on the drowned dead.');
+    else if (e.type === 'pressed') { toast('You press on into ' + e.name + '. The guild took its ' + e.fee + ' gold anyway.'); UI.buildDefs(); }
     else if (e.type === 'tablet') toast('A rune tablet. The guild will want to read this.');
     else if (e.type === 'egg') toast('An egg, still warm. It will hatch at the guild.');
     else if (e.type === 'loot') toast('Found: ' + e.it.name);
-    else if (e.type === 'floor' && S.run && S.run.floor > 1) toast('Floor ' + S.run.floor + '. The water is deeper here.');
+    else if (e.type === 'floor' && S.run && S.run.floor > 1) toast('Floor ' + S.run.floor + (S.run.region === 'brannoch' ? '. The smoke is thicker here.' : '. The water is deeper here.'));
   }
 }
 
