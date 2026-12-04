@@ -4,7 +4,7 @@
 export function rng(seed) { let a = seed >>> 0 || 1; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 
 const CELL = 28, GW = 4, GH = 3, PAD = 8;
-export function makeFloor(seed, floor, last) {
+export function makeFloor(seed, floor, last, opts = {}) {
   const r = rng(seed * 31 + floor * 977), shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   // 1. a random tree over the grid, then trim to 8-10 rooms, then add a loop or two
   const id = (x, y) => y * GW + x, start = id(Math.floor(r() * GW), r() < .5 ? 0 : GH - 1);
@@ -21,7 +21,7 @@ export function makeFloor(seed, floor, last) {
   const dist = new Map([[start, 0]]), q = [start]; while (q.length) { const c = q.shift(); for (const e of edges) if (e.includes(c)) { const o = e[0] === c ? e[1] : e[0]; if (!dist.has(o)) { dist.set(o, dist.get(c) + 1); q.push(o); } } }
   const far = [...cells].sort((a, b) => dist.get(b) - dist.get(a))[0];
   const rest = shuffle([...cells].filter(c => c !== start && c !== far)), types = {};
-  types[start] = 'start'; types[far] = last ? 'boss' : 'stair';
+  types[start] = 'start'; types[far] = last || opts.mid ? 'boss' : 'stair';
   const deg = c => edges.filter(e => e.includes(c)).length, leaf = rest.find(c => deg(c) === 1);
   if (leaf != null) { types[leaf] = 'treasure'; rest.splice(rest.indexOf(leaf), 1); }
   const traps = 1 + (r() < .6 ? 1 : 0); for (let i = 0; i < traps && rest.length; i++) types[rest.shift()] = i === 0 ? 'elite' : 'trap';
@@ -65,6 +65,8 @@ export function makeFloor(seed, floor, last) {
     if (n1 && r() < .5) { const t = r(); S(t < .45 ? 'tree' + Math.floor(r() * 3) + Math.floor(r() * 3) : t < .75 ? 'rock' + Math.floor(r() * 3) : 'grave' + Math.floor(r() * 3), x + r() - .5, z + r() - .5, t < .45 ? .55 + r() * .3 : t < .75 ? .35 + r() * .3 : 1); }
     else if (n3 && r() < .1) S('tree' + Math.floor(r() * 3) + Math.floor(r() * 3), x + r(), z + r(), .6 + r() * .4);
   }
+  // a glass desert: crystals and stones instead of trees, graves and barrows
+  if (opts.desert) for (const p of scenery) { if (p.k.startsWith('tree')) { if (r() < .8) { p.k = 'crystal'; p.s = .7 + r() * .7; } } else if (p.k.startsWith('grave')) { p.k = 'crystal'; p.s = .6 + r() * .5; } else if (p.k === 'mound') { p.k = 'rock1'; p.s = .9; } else if (p.k === 'bones' && r() < .5) p.k = 'shroom'; }
   return { W, H, cells: map, rooms, links: links.map(([a, b]) => [a.i, b.i]), scenery, seed, start: { x: rooms.find(x => x.type === 'start').cx, z: rooms.find(x => x.type === 'start').cz } };
 }
 

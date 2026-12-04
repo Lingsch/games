@@ -170,6 +170,8 @@ export const fx = {
   beam: (x, z, h, col, w = .35) => put(FX.beam, x, h / 2, z, w, h, w, col),
   wall: (x, z, w, h, ry, col) => put(FX.wall, x, h / 2, z, w, h, 1, col, 0, ry),
   flame: (x, z, s, col) => put(FX.flame, x, s * .5, z, s * .5, s, s * .5, col),
+  chunk: (x, y, z, s, col, rx, ry) => put(FX.chunk, x, y, z, s, s * .7, s, col, rx, ry),
+  stain: (x, z, r, col, k) => put(FX.stain, x, .03, z, r * (.6 + .4 * k), r * (.6 + .4 * k), r * (.6 + .4 * k), col, -Math.PI / 2),
 };
 
 // ---- scene
@@ -186,8 +188,10 @@ export function init(canvas) {
     ring: fxPool(new THREE.RingGeometry(.86, 1, 40), 120, true, .85), disc: fxPool(new THREE.CircleGeometry(1, 32), 80, false, .32),
     cres: fxPool(crescentGeo(), 80), gem: fxPool(new THREE.OctahedronGeometry(.5), 300), coin: fxPool(new THREE.CylinderGeometry(.5, .5, .5, 10), 200, false),
     beam: fxPool(new THREE.CylinderGeometry(1, 1, 1, 8, 1, true), 80, true, .4), wall: fxPool(new THREE.PlaneGeometry(1, 1), 40, true, .5),
-    flame: fxPool(new THREE.ConeGeometry(1, 1, 6), 200, true, .8),
+    flame: fxPool(new THREE.ConeGeometry(1, 1, 6), 260, true, .8),
+    chunk: fxPool(new THREE.DodecahedronGeometry(.6, 0), 300, false), stain: fxPool(new THREE.CircleGeometry(1, 12), 60, false, .45),
   };
+  FX.chunk.mesh.material = new THREE.MeshToonMaterial({ gradientMap: ramp }); FX.chunk.mesh.material.transparent = false;
   FX.wall.mesh.material.side = THREE.DoubleSide; FX.beam.mesh.material.side = THREE.DoubleSide; FX.cres.mesh.material.side = THREE.DoubleSide;
   resize(); addEventListener('resize', resize);
 }
@@ -222,6 +226,9 @@ function scenGeo(name, S) {
   else if (name === 'tablet') g = tablet();
   else if (name === 'egg') g = egg();
   else if (name === 'spawner') g = spawner(S);
+  else if (name === 'crystal') g = crystal(S);
+  else if (name === 'wyrmhead') g = wyrmPart(1);
+  else if (name === 'wyrmseg') g = wyrmPart(0);
   else g = (PIECE[name] ? PIECE[name](S, 0) : new THREE.Group());
   const w = new THREE.Group(); w.add(g); SCEN[name] = bake(w, 1); setStyle(plain); return SCEN[name];
 }
@@ -251,6 +258,19 @@ function chest(S, open) {
 function spawner(S) { const g = new THREE.Group(), w = new THREE.Group(); g.add(w); const hs = headstone(S, 2); hs.scale.setScalar(1.3); w.add(hs);
   A(g, sph(.9), mat('#3a3024'), 0, -.25, 0, 0, 0, 0, 1, .45, 1.2); for (let i = 0; i < 4; i++) tag(7, A(g, sph(.09), mat('#c8a8ff', 1), Math.cos(i * 1.7) * .5, .15, Math.sin(i * 1.7) * .6));
   tag(60, A(g, new THREE.OctahedronGeometry(.16), mat('#b48cff', 1), 0, 1.9, 0)); return g; }
+// Glass that grew out of the sand: a cluster of long crystals, glowing at the tips.
+function crystal(S) { const g = new THREE.Group(), cols = ['#8ad8e8', '#b8f0ff', '#6ab8d0', '#e0f8ff'];
+  for (let i = 0; i < 6; i++) { const a = i * 1.9, rr = i ? .35 + (i % 3) * .2 : 0, h = 1.6 - i * .18;
+    const c = A(g, cone(.22 - i * .015, h, 5), mat(cols[i % 4]), Math.cos(a) * rr, h / 2, Math.sin(a) * rr, (i ? .35 : 0) * Math.sin(a), 0, (i ? .35 : 0) * Math.cos(a));
+    if (i < 3) tag(7, A(g, new THREE.OctahedronGeometry(.08), mat('#ffffff', 1), Math.cos(a) * rr + Math.sin(a) * .2 * (i ? 1 : 0), h + .02, Math.sin(a) * rr)); }
+  A(g, cyl(.6, .8, .15, 7), mat('#c2a472'), 0, .05, 0); return g; }
+// The Prism Wyrm, in pieces: a faceted glass head with mandibles, and ringed glass segments for the body.
+function wyrmPart(head) { const g = new THREE.Group(), glass = mat('#8ad8e8'), dark = mat('#2a6a7a'), glow = mat('#e8fcff', 1);
+  if (head) { A(g, new THREE.OctahedronGeometry(.9), glass, 0, 0, 0, 0, 0, 0, 1, .8, 1.3); A(g, cone(.18, .9, 5), dark, .45, -.1, .9, Math.PI / 2 - .3, 0, -.4); A(g, cone(.18, .9, 5), dark, -.45, -.1, .9, Math.PI / 2 - .3, 0, .4);
+    tag(7, A(g, sph(.12), glow, .32, .3, .7)); tag(7, A(g, sph(.12), glow, -.32, .3, .7)); for (let i = 0; i < 4; i++) A(g, cone(.1, .6, 4), mat('#c8f4ff'), Math.cos(i * 1.57) * .5, .5, -.3 + Math.sin(i * 1.57) * .2, -.6, 0, 0); }
+  else { A(g, new THREE.OctahedronGeometry(.75), glass, 0, 0, 0, 0, Math.PI / 4, 0, 1, .75, 1); A(g, tor(.62, .08), dark, 0, 0, 0, Math.PI / 2); tag(7, A(g, sph(.1), glow, 0, .55, 0)); for (const s of [-1, 1]) A(g, cone(.08, .5, 4), mat('#c8f4ff'), s * .6, .1, 0, 0, 0, s * 1.2); }
+  return g; }
+export function wyrmKinds() { const S = STYLES.steppe; for (const k of ['wyrmhead', 'wyrmseg']) { const key = scenKind(k, S, k === 'wyrmseg' ? 12 : 2); R.kinds[key].static = 0; } }
 function tablet() { const g = new THREE.Group(); A(g, box(.5, .7, .14), mat('#8a8496'), 0, .45, 0, 0, 0, .1); A(g, box(.32, .08, .16), mat('#ffd27a', 1), 0, .55, 0, 0, 0, .1); A(g, box(.08, .32, .16), mat('#ffd27a', 1), 0, .45, 0, 0, 0, .1); return g; }
 function egg() { const g = new THREE.Group(); A(g, sph(.35), mat('#d8ccb0'), 0, .4, 0, 0, 0, 0, 1, 1.3, 1); for (let i = 0; i < 5; i++) A(g, sph(.07), mat('#6a8a5a'), Math.cos(i * 1.3) * .3, .3 + i * .08, Math.sin(i * 1.3) * .3); return g; }
 export function spawnerKind(style) { const k = scenKind('spawner', STYLES[style] || STYLES.marsh, 24); R.kinds[k].static = 0; return k; }

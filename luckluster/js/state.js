@@ -129,21 +129,21 @@ export function fillContracts(r = Math.random) {
 export function contractDone(c, run) {
   switch (c.id) { case 'boss': return !!run.bossKilled; case 'nohit': return !!run.nohit; case 'flame': return (run.killsBy.flame || 0) >= 60; case 'wind': return (run.killsBy.wind || 0) >= 60;
     case 'deep': return run.maxFloor >= 2; case 'elite': return (run.named || 0) >= 2; case 'tablet': return run.tablets > 0; case 'survive': return (run.graves || 0) >= 4;
-    case 'third': return run.region === 'duhrmarrow' ? run.maxFloor >= 3 : !!run.pressed; case 'stag': return !!run.stagKilled; case 'ash': return run.region === 'brannoch' && run.maxFloor >= 3; case 'potionless': return !!run.potionless; }
+    case 'third': return run.region === 'duhrmarrow' ? run.maxFloor >= 3 : !!run.pressed; case 'stag': return !!run.stagKilled; case 'ash': return run.region === 'brannoch' && run.maxFloor >= 3; case 'potionless': return !!run.potionless; case 'wyrm': return !!run.wyrmKilled; case 'colossus': return !!run.colossusKilled; }
   return false;
 }
 
 // ---- coming home. kind: death, recall, finish. Returns a summary for the return screen; the fee is settled there.
 export function comeHome(kind, cause) {
   const run = S.run, c = S.char, m = S.meta, rate = FEES[kind], w = carried(), fee = Math.ceil(w.total * rate);
-  const sum = { kind, cause, rate, fee, wealth: w.total, purse: run.purse, done: [], know: [], lost: kind === 'death', region: run.regionName, bossName: run.region === 'brannoch' ? 'The Cinder Stag' : 'The Barrow-Reeve' };
+  const sum = { kind, cause, rate, fee, wealth: w.total, purse: run.purse, done: [], know: [], lost: kind === 'death', region: run.regionName, bossName: { brannoch: 'The Cinder Stag', glasmuir: 'The Glass Colossus' }[run.region] || 'The Barrow-Reeve' };
   // contracts
   for (const ct of m.contracts.slice()) if (contractDone(ct, run)) { const C = CONTRACTS.find(x => x.id === ct.id); const pay = Math.round(C.gold * (1 + .4 * (run.tier - 1))); sum.done.push({ text: C.text, gold: pay, cut: Math.round(pay * CONTRACT_CUT) }); addGuildXP(C.kn); m.contracts.splice(m.contracts.indexOf(ct), 1); }
   // knowledge from the return. Death teaches most.
   const before = S.toasts.length, b = c.build || { attack: [], def: [], ranks: {} };
   addGuildXP(kind === 'death' ? 40 + 10 * c.level + 15 * run.maxFloor : kind === 'finish' ? 30 : 12);
   addGuildXP(15 * run.tablets);
-  for (const id of run.firstKills || []) addGuildXP(id === 'boss' || id === 'stag' ? 30 : 6);
+  for (const id of run.firstKills || []) addGuildXP(['boss', 'stag', 'wyrm', 'colossus'].includes(id) ? 30 : 6);
   if ((run.graves || 0) >= 6) discover('star');
   const used = {}; for (const id of [...b.attack, ...b.def]) { const sp = SPELLS[id] || COMBOS[id]; for (const rn of (sp.runes || [sp.rune])) used[rn] = (used[rn] || 0) + 1; }
   for (const rn in m.mastery) { let x = (run.dmgBy[rn] || 0) * .02; if (kind === 'death' && used[rn]) x += 50 * used[rn] + 6 * c.level; else if (used[rn]) x *= 1.2; if (x) addMastery(rn, x); }

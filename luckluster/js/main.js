@@ -3,9 +3,14 @@ import * as RD from './render.js';
 import { S, load, save, toast } from './state.js';
 import { G, update, draw, defend, descend, build, selectAttack, usePotion } from './game.js';
 import * as UI from './ui.js';
+import { unlock, music, setVolume } from './audio.js';
+import { REGIONS } from './data.js';
 
 RD.init(document.getElementById('c'));
 const loaded = load();
+setVolume('sfx', S.settings.sfx ?? .7); setVolume('music', S.settings.music ?? .35);
+// sound may only start after a tap or key
+for (const ev of ['pointerdown', 'keydown', 'touchend']) addEventListener(ev, () => unlock(), { passive: true });
 window.__LL = { S, G, UI, RD };          // for testing from the console
 
 // ---- input
@@ -69,13 +74,13 @@ function handle() {
     if (e.type === 'startPick') UI.startPickModal('p');
     else if (e.type === 'levelUp') { if (!G.pause) setTimeout(() => { if (UI.view.screen === 'run' && !G.pause && S.run && S.run.picks.length) UI.levelUpModal(); }, 250); }
     else if (e.type === 'home') { G.pause = 0; UI.view.screen = 'return'; setTimeout(() => UI.returnModal(e.sum), e.sum.kind === 'death' ? 0 : 0); }
-    else if (e.type === 'boss') toast(e.name + (e.name === 'The Cinder Stag' ? ' steps out of the smoke.' : ' rises from the barrow.'));
+    else if (e.type === 'boss') toast(e.name + ({ 'The Cinder Stag': ' steps out of the smoke.', 'The Prism Wyrm': ' is moving under the sand.', 'The Glass Colossus': ' pulls itself up out of the glass.' }[e.name] || ' rises from the barrow.'));
     else if (e.type === 'bossPhase') toast(e.name ? e.name + ' burns brighter.' : 'The Barrow-Reeve calls on the drowned dead.');
     else if (e.type === 'pressed') { toast('You press on into ' + e.name + '. The guild took its ' + e.fee + ' gold anyway.'); UI.buildDefs(); }
     else if (e.type === 'tablet') toast('A rune tablet. The guild will want to read this.');
     else if (e.type === 'egg') toast('An egg, still warm. It will hatch at the guild.');
     else if (e.type === 'loot') toast('Found: ' + e.it.name);
-    else if (e.type === 'floor' && S.run && S.run.floor > 1) toast('Floor ' + S.run.floor + (S.run.region === 'brannoch' ? '. The smoke is thicker here.' : '. The water is deeper here.'));
+    else if (e.type === 'floor' && S.run && S.run.floor > 1) toast('Floor ' + S.run.floor + ({ brannoch: '. The smoke is thicker here.', glasmuir: '. The glass is hotter here.' }[S.run.region] || '. The water is deeper here.'));
   }
 }
 
@@ -91,6 +96,8 @@ function loop(now) {
     } else if (UI.view.screen === 'run' || UI.view.screen === 'return') { handle(); draw(); RD.frame(t0, G.P || { x: 0, z: 0 }, 0); }
     else RD.frameMenu(t0);
     UI.tickToasts();
+    // music follows where you are: the guild, or the region you are in
+    music(UI.view.screen === 'run' && S.run ? S.run.region : UI.view.screen === 'return' ? null : 'guild');
   } catch (err) { console.error(err); }
 }
 UI.bindHud();

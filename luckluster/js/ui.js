@@ -3,6 +3,7 @@ import { SPELLS, COMBOS, UPGRADES, RUNES, SLOTS, SLOT_NAME, SLOT_ICON, RARITY, U
 import { S, save, wipe, newMeta, newChar, toast, stats, itemValue, affText, carried, payFee, fillContracts, takeLoan, bankSize, SHELVE_COST, spellKnown, upKnown, xpNeed, refreshMerchant, buyPotion, potionCount, research, runeFound } from './state.js';
 import { G, startRun, resumeRun, startOffers, takeStart, levelOffers, takeOffer, offerText, roman, defend, descend, startRecall, build, newBuild, selectAttack, manaCost, pressOn, usePotion } from './game.js';
 import * as RD from './render.js';
+import { setVolume, sfx } from './audio.js';
 
 const $ = id => document.getElementById(id);
 export const ic = (n, cls = '') => `<i class="ic ${cls}" style="--i:url(../artkit/icons/${n}.svg)"></i>`;
@@ -20,7 +21,7 @@ export function showTitle() {
   const has = S.meta && S.char;
   setUI(`<div id="title" class="screen"><h1>Luckluster</h1><p>The Luckluster Clan will bring you back from the dead. They will also send you the bill.</p>
     <div class="row">${has ? `<button class="pri" id="tCont">${S.run ? 'Continue expedition' : 'Continue'}</button>` : ''}<button id="tNew" class="${has ? '' : 'pri'}">${has ? 'New wizard' : 'Join the guild'}</button></div>
-    <p class="dim" style="font-size:12px;margin-top:6px">Build 2 · <a href="../" style="color:var(--dim)">Rod's Games</a></p></div>`);
+    <p class="dim" style="font-size:12px;margin-top:6px">Build 3 · <a href="../" style="color:var(--dim)">Rod's Games</a></p></div>`);
   $('tNew').onclick = () => { if (has && !confirm('Start over with a new wizard? The guild forgets everything: knowledge, bank and records.')) return; wipe(); S.meta = newMeta(); fillContracts(); showCreator(); };
   if (has) $('tCont').onclick = () => { if (S.run) beginRunView(true); else showGuild(); };
 }
@@ -66,7 +67,7 @@ function tabGo() {
     if (!open(k)) { h += `<div class="card dim"><div class="region">${ic('scroll-unfurled')}<div><h3>${R.name}</h3>Beyond ${REGIONS[R.prev].name}. Beat its boss to open the road.</div></div></div>`; continue; }
     const best = m.cleared[k] || 0, tier = Math.min(view.tiers[k] || 1, best + 1), tiers = []; for (let t = 1; t <= best + 1; t++) tiers.push(t); view.tiers[k] = tier;
     const cost = travelCost(k, tier), sel = view.reg === k;
-    h += `<div class="card" style="${sel ? 'border-color:var(--acc)' : ''}" data-reg="${k}"><div class="region">${ic(k === 'brannoch' ? 'fire-wave' : 'tombstone')}<div><h3>${R.name}</h3><div class="dim">${R.blurb} ${R.floors} floors.</div></div></div>
+    h += `<div class="card" style="${sel ? 'border-color:var(--acc)' : ''}" data-reg="${k}"><div class="region">${ic({ brannoch: 'fire-wave', glasmuir: 'crystal-ball' }[k] || 'tombstone')}<div><h3>${R.name}</h3><div class="dim">${R.blurb} ${R.floors} floors.</div></div></div>
       <div class="lab">Depth</div><div class="opts">${tiers.map(t => `<button class="${sel && tier === t ? 'on' : ''}" data-tier="${k}:${t}">${t === 1 ? 'Shallow' : 'Tier ' + roman(t)}</button>`).join('')}</div>
       <div style="margin-top:8px">Travel: <b class="gold">${cost ? cost + ' gold' : 'free'}</b></div></div>`; }
   const reg = open(view.reg) ? view.reg : 'duhrmarrow', tier = view.tiers[reg] || 1, cost = travelCost(reg, tier), can = m.gold >= cost;
@@ -141,7 +142,8 @@ function tabSvc() {
   if (found.length) h += `<div class="card"><h3>${ic('open-book')} Research</h3><div class="dim">The guild can study a rune it has found, paid for in knowledge. Knowledge: <b>${m.kp || 0}</b></div>
     <div class="row" style="margin-top:6px">${found.map(r => m.research[r] ? `<span class="good">${RUNES[r].name}: known</span>` : `<button data-res="${r}" ${m.kp >= RESEARCH[r] ? '' : 'disabled'}>Research ${RUNES[r].name} · ${RESEARCH[r]} knowledge</button>`).join('')}</div></div>`;
   if (m.glvl >= 3) { if (!m.merchant.length) refreshMerchant(); h += `<div class="card"><h3>${ic('coins')} The guild's merchant</h3><div class="dim">New stock after every return. Prices are what they are.</div><div class="items" style="margin-top:6px">${m.merchant.map(it => itemTile(it)).join('')}</div></div>`; }
-  $('gBody').innerHTML = h; $('gFoot').innerHTML = '';
+  h += `<div class="card"><h3>${ic('musical-notes')} Sound and numbers</h3>${volumeHTML()}</div>`;
+  $('gBody').innerHTML = h; $('gFoot').innerHTML = ''; bindVolume($('gBody'));
   on('[data-pot]', 'click', e => { if (buyPotion(e.currentTarget.dataset.pot)) showGuild('svc'); }, ui);
   on('[data-res]', 'click', e => { if (research(e.currentTarget.dataset.res)) showGuild('svc'); }, ui);
   $('sLoan').onclick = () => { const a = takeLoan(); toast('The guild lends you ' + a + ' gold. It has written down a larger number.'); showGuild('svc'); };
@@ -195,7 +197,7 @@ export function pauseModal(tab = 'main') {
   if (tab === 'main') body = `<div class="row" style="flex-direction:column;align-items:stretch">
       <button id="pRes" class="pri">Resume</button><button id="pBag">Bag (${run.bag.length}/20)</button><button id="pBuild">Build</button>
       <button id="pRec">${ic('return-arrow')} Recall home (the guild keeps 75%)</button>
-      <button id="pAim" class="${S.settings.autoAim ? 'on' : ''}">Auto-aim: ${S.settings.autoAim ? 'on' : 'off'}</button><button id="pQuit">Save and leave to title</button></div>`;
+      <button id="pAim" class="${S.settings.autoAim ? 'on' : ''}">Auto-aim: ${S.settings.autoAim ? 'on' : 'off'}</button>${volumeHTML()}<button id="pQuit">Save and leave to title</button></div>`;
   else if (tab === 'bag') body = `<div class="dim" style="margin-bottom:6px">Found on this expedition. Wear something now, or unforge it: the item is destroyed and half again of its best stat lasts until you return.</div><div class="items">${run.bag.map(it => itemTile(it, view.sel === it.id)).join('') || '<span class="dim">Nothing yet.</span>'}</div>
       ${view.sel && run.bag.find(x => x.id === view.sel) ? '<div style="margin-top:10px">' + itemHTML(run.bag.find(x => x.id === view.sel)) + '</div>' : ''}${Object.keys(run.buffs).length ? `<div class="lab">Unforged</div>${Object.entries(run.buffs).map(([k, v]) => affText(k, Math.round(v))).join(' · ')}` : ''}`;
   else if (tab === 'build') body = `<div class="lab">Attacks</div>${b ? b.attack.map(id => spellLine(id)).join('') : ''}<div class="lab">Defences</div>${b ? b.def.map(id => spellLine(id)).join('') : ''}
@@ -205,7 +207,7 @@ export function pauseModal(tab = 'main') {
     ${tab !== 'main' ? `<div class="ft"><button id="pBack">Back</button>${sel ? `<button id="pUnf">Unforge</button><button class="pri" id="pWear">Wear</button>` : ''}</div>` : ''}</div>`);
   const close = () => { closeModal(); G.pause = 0; view.sel = null; };
   if (tab === 'main') { $('pRes').onclick = close; $('pBag').onclick = () => pauseModal('bag'); $('pBuild').onclick = () => pauseModal('build');
-    $('pRec').onclick = () => { close(); startRecall(); }; $('pAim').onclick = () => { S.settings.autoAim = !S.settings.autoAim; save(); pauseModal(); };
+    bindVolume(modal); $('pRec').onclick = () => { close(); startRecall(); }; $('pAim').onclick = () => { S.settings.autoAim = !S.settings.autoAim; save(); pauseModal(); };
     $('pQuit').onclick = () => { save(); close(); G.on = false; showTitle(); }; }
   else { $('pBack').onclick = () => { view.sel = null; pauseModal(); };
     on('[data-item]', 'click', e => { view.sel = +e.currentTarget.dataset.item; pauseModal('bag'); }, modal);
@@ -239,7 +241,28 @@ export function returnModal(sum) {
 
 // ---- the HUD, every frame
 const hud = {};
+// volume sliders (pause menu and the guild's Services tab)
+export const volumeHTML = () => `<div class="card" style="margin:0"><div class="row"><span style="width:60px">Effects</span><input type="range" min="0" max="100" value="${Math.round((S.settings.sfx ?? .7) * 100)}" data-vol="sfx" style="flex:1"></div>
+  <div class="row" style="margin-top:6px"><span style="width:60px">Music</span><input type="range" min="0" max="100" value="${Math.round((S.settings.music ?? .35) * 100)}" data-vol="music" style="flex:1"></div>
+  <div class="row" style="margin-top:6px"><span style="width:60px">Numbers</span><button data-nums class="${S.settings.nums === false ? '' : 'on'}" style="min-height:32px">${S.settings.nums === false ? 'Off' : 'On'}</button></div></div>`;
+export function bindVolume(root) {
+  root.querySelectorAll('[data-vol]').forEach(el => el.oninput = e => { const k = el.dataset.vol, v = +el.value / 100; S.settings[k] = v; setVolume(k, v); if (k === 'sfx') sfx('ui'); });
+  root.querySelectorAll('[data-vol]').forEach(el => el.onchange = () => save());
+  root.querySelectorAll('[data-nums]').forEach(el => el.onclick = () => { S.settings.nums = S.settings.nums === false; save(); el.classList.toggle('on', S.settings.nums); el.textContent = S.settings.nums ? 'On' : 'Off'; });
+}
+// floating damage numbers: a pool of labels placed over the 3D view each frame
+const numPool = []; const NV = new RD.THREE.Vector3();
+function tickNums() {
+  const box = $('nums'); if (!box) return; const on = S.settings.nums !== false, list = on ? G.nums || [] : [];
+  while (numPool.length < Math.min(60, list.length)) { const d = document.createElement('div'); box.appendChild(d); numPool.push(d); }
+  const W = innerWidth, H = innerHeight; let i = 0;
+  for (const n of list) { if (i >= numPool.length) break; NV.set(n.x + n.dx * n.t, n.y + n.t * 1.4, n.z).project(RD.R.cam); if (NV.z > 1) continue;
+    const el = numPool[i++], v = Math.round(n.v); el.style.display = 'block'; el.textContent = v; el.style.color = n.col;
+    el.style.transform = `translate(${(NV.x * .5 + .5) * W}px,${(-NV.y * .5 + .5) * H}px) translate(-50%,-50%) scale(${Math.min(1.6, .8 + v / 60)})`; el.style.opacity = Math.min(1, (0.9 - n.t) * 3); }
+  for (; i < numPool.length; i++) numPool[i].style.display = 'none';
+}
 export function tickHud() {
+  tickNums();
   if (view.screen !== 'run' || !G.P || !S.run) return; const P = G.P, st = G.st, c = S.char, run = S.run;
   const set = (id, k, v) => { if (hud[id + k] !== v) { hud[id + k] = v; const el = $(id); if (k === 'w') el.style.width = v; else if (k === 't') el.textContent = v; else if (k === 'h') el.classList.toggle('hide', v); } };
   set('hName', 't', c.name); set('hLvl', 't', 'Level ' + c.level);

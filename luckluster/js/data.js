@@ -166,30 +166,43 @@ export const POTION_SLOTS = 3;
 // ---- foes. gold: [min, max] coins on average (fractions are a chance of one more). Tuned so a shallow full clear gives about 75 gold.
 // model: the MMO creature or enemy it is drawn as. anim: how it moves.
 export const FOES = {
-  rat: { name: 'Bog Rat', model: 'Plague Rat', anim: 'boar', hp: 10, spd: 4.6, dmg: 7, r: .42, xp: 1, gold: [0, .08] },
-  bones: { name: 'Restless Bones', model: 'Restless Bones', anim: 'person', hp: 24, spd: 2.9, dmg: 12, r: .45, xp: 2, gold: [0, .12] },
-  drowned: { name: 'Night-Tide Drowned', model: 'Night-Tide Drowned', anim: 'person', hp: 46, spd: 2.4, dmg: 19, r: .5, xp: 3, gold: [0, .2] },
-  wight: { name: 'Tide Wight', model: 'Tide Wight', anim: 'wraithlike', hp: 28, spd: 2.2, dmg: 14, r: .45, xp: 3, gold: [0, .2], ranged: 1 },
+  rat: { name: 'Bog Rat', model: 'Plague Rat', anim: 'boar', hp: 10, spd: 4.6, dmg: 7, r: .42, xp: 1, gold: [0, .08] , gib: '#6a5a4a' },
+  bones: { name: 'Restless Bones', model: 'Restless Bones', anim: 'person', hp: 24, spd: 2.9, dmg: 12, r: .45, xp: 2, gold: [0, .12] , gib: '#e6dcc2' },
+  drowned: { name: 'Night-Tide Drowned', model: 'Night-Tide Drowned', anim: 'person', hp: 46, spd: 2.4, dmg: 19, r: .5, xp: 3, gold: [0, .2] , gib: '#5a7a6a' },
+  wight: { name: 'Tide Wight', model: 'Tide Wight', anim: 'wraithlike', hp: 28, spd: 2.2, dmg: 14, r: .45, xp: 3, gold: [0, .2], ranged: 1 , gib: '#9affe0' },
   mother: { name: 'Old Bog-Mother', model: 'Old Bog-Mother', anim: 'person', hp: 320, spd: 1.9, dmg: 16, r: .6, xp: 25, gold: [4, 8], named: 1, caster: 1, scale: 1.15 },
   beast: { name: 'The Bog-Beast', model: 'The Bog-Beast', anim: 'person', hp: 460, spd: 2.5, dmg: 30, r: .9, xp: 30, gold: [5, 9], named: 1, charger: 1 },
   grave: { name: 'Restless Grave', model: null, anim: 'prop', hp: 110, spd: 0, dmg: 0, r: .9, xp: 6, gold: [.5, 1.5], spawner: 1 },
   boss: { name: 'The Barrow-Reeve', model: 'The Barrow-King', anim: 'person', hp: 2200, spd: 2.5, dmg: 26, r: 1.0, xp: 120, gold: [15, 25], boss: 1, scale: 1.55, kit: 'reeve' },
   // Duhrmarrow, deeper floors
-  ghoul: { name: 'Fen Ghoul', model: 'Fen Ghoul', anim: 'person', hp: 30, spd: 3.6, dmg: 11, r: .45, xp: 2, gold: [0, .12] },
-  moth: { name: 'Gravemoth', model: 'Gravemoth', anim: 'wasp', hp: 14, spd: 4.2, dmg: 8, r: .4, xp: 1, gold: [0, .06], flyer: 1, scale: .8 },
+  ghoul: { name: 'Fen Ghoul', model: 'Fen Ghoul', anim: 'person', hp: 30, spd: 3.6, dmg: 11, r: .45, xp: 2, gold: [0, .12] , gib: '#6a7a5a' },
+  moth: { name: 'Gravemoth', model: 'Gravemoth', anim: 'wasp', hp: 14, spd: 4.2, dmg: 8, r: .4, xp: 1, gold: [0, .06], flyer: 1, scale: .8 , gib: '#c8c0a8' },
   bogwight: { name: 'Bogwight', model: 'Bogwight', anim: 'wraithlike', hp: 34, spd: 2.0, dmg: 12, r: .45, xp: 3, gold: [0, .2], ranged: 1, slows: 1 },
   gaoler: { name: 'The Drowned Gaoler', model: 'The Drowned Gaoler', anim: 'person', hp: 520, spd: 2.2, dmg: 24, r: .8, xp: 35, gold: [5, 9], named: 1, slammer: 1, scale: 1.25 },
   // Brannoch
-  wolf: { name: 'Ashwood Wolf', model: 'Ashwood Wolf', anim: 'wolf', hp: 16, spd: 5.0, dmg: 9, r: .5, xp: 1, gold: [0, .08], pair: 1 },
-  hound: { name: 'Emberhound', model: 'Emberhound', anim: 'wolf', hp: 30, spd: 4.2, dmg: 12, r: .55, xp: 2, gold: [0, .12], ignites: 1 },
-  ashwraith: { name: 'Ashwraith', model: 'Ashwraith', anim: 'wraithlike', hp: 32, spd: 2.2, dmg: 15, r: .45, xp: 3, gold: [0, .2], ranged: 1, firebolt: 1 },
-  troll: { name: 'Ashen Troll', model: 'Ashen Troll', anim: 'person', hp: 95, spd: 2.0, dmg: 26, r: .7, xp: 5, gold: [0, .4], scale: 1.1 },
+  wolf: { name: 'Ashwood Wolf', model: 'Ashwood Wolf', anim: 'wolf', hp: 16, spd: 5.0, dmg: 9, r: .5, xp: 1, gold: [0, .08], pair: 1 , gib: '#3a3430' },
+  hound: { name: 'Emberhound', model: 'Emberhound', anim: 'wolf', hp: 30, spd: 4.2, dmg: 12, r: .55, xp: 2, gold: [0, .12], ignites: 1 , gib: '#ff7a2a' },
+  ashwraith: { name: 'Ashwraith', model: 'Ashwraith', anim: 'wraithlike', hp: 32, spd: 2.2, dmg: 15, r: .45, xp: 3, gold: [0, .2], ranged: 1, firebolt: 1 , gib: '#5a5654' },
+  troll: { name: 'Ashen Troll', model: 'Ashen Troll', anim: 'person', hp: 95, spd: 2.0, dmg: 26, r: .7, xp: 5, gold: [0, .4], scale: 1.1 , gib: '#5a5654' },
   cinderwing: { name: 'Cinderwing', model: 'Cinderwing', anim: 'harpy', hp: 22, spd: 3.6, dmg: 12, r: .5, xp: 2, gold: [0, .12], flyer: 1, diver: 1 },
-  thornling: { name: 'Thornling', model: 'Thornling', anim: 'spider', hp: 8, spd: 4.8, dmg: 6, r: .4, xp: 1, gold: [0, .04], swarm: 1, scale: .7 },
+  thornling: { name: 'Thornling', model: 'Thornling', anim: 'spider', hp: 8, spd: 4.8, dmg: 6, r: .4, xp: 1, gold: [0, .04], swarm: 1, scale: .7 , gib: '#5a6a3a' },
   cmother: { name: 'Mother Cinder', model: 'Mother Cinder', anim: 'person', hp: 420, spd: 1.9, dmg: 20, r: .6, xp: 35, gold: [6, 10], named: 1, caster: 1, summons: 'wolf', scale: 1.15 },
   giant: { name: 'Fire-Mad Giant', model: 'Fire-Mad Giant', anim: 'giant16', hp: 620, spd: 2.3, dmg: 34, r: 1.1, xp: 40, gold: [6, 11], named: 1, charger: 1, scale: .34 },
   ashmother: { name: 'The Ash-Mother', model: 'The Ash-Mother', anim: 'salamander16', hp: 540, spd: 2.4, dmg: 22, r: 1.0, xp: 40, gold: [6, 11], named: 1, breather: 1, scale: 1.1 },
   nest: { name: 'Smouldering Nest', model: null, anim: 'prop', hp: 130, spd: 0, dmg: 0, r: .9, xp: 7, gold: [.5, 1.5], spawner: 1 },
+  // Glasmuir
+  glassmite: { name: 'Glassmite', model: 'Glassmite', anim: 'spider', hp: 9, spd: 5.0, dmg: 6, r: .35, xp: 1, gold: [0, .04], scale: 1.0, gib: '#9ae8f0' },
+  gspider: { name: 'Glass Spider', model: 'Glass Spider', anim: 'spider', hp: 34, spd: 3.8, dmg: 14, r: .55, xp: 2, gold: [0, .12], scale: .8, gib: '#9ae8f0' },
+  shardwing: { name: 'Shardwing', model: 'Shardwing', anim: 'wasp', hp: 20, spd: 4.4, dmg: 10, r: .45, xp: 2, gold: [0, .1], flyer: 1, diver: 1, gib: '#c8f4ff' },
+  lenswraith: { name: 'Lens-Wraith', model: 'Lens-Wraith', anim: 'wraithlike', hp: 36, spd: 2.2, dmg: 16, r: .45, xp: 3, gold: [0, .2], ranged: 1, fastbolt: 1, gib: '#fff4c8' },
+  mirrorwright: { name: 'Mirrorwright', model: 'Covenant Mirrorwright', anim: 'person', hp: 44, spd: 2.4, dmg: 14, r: .45, xp: 3, gold: [0, .2], ranged: 1, blinker: 1 },
+  cgolem: { name: 'Crystal Golem', model: 'Crystal Golem', anim: 'golempet', hp: 140, spd: 1.9, dmg: 32, r: .8, xp: 6, gold: [0, .5], scale: .9, gib: '#9ae8f0' },
+  maiden: { name: 'The Glass Maiden', model: 'The Glass Maiden', anim: 'person', hp: 560, spd: 2.0, dmg: 22, r: .6, xp: 45, gold: [7, 12], named: 1, caster: 1, summons: 'glassmite', scale: 1.15 },
+  pgolem: { name: 'Prism Golem', model: 'Prism Golem', anim: 'golempet', hp: 760, spd: 2.0, dmg: 38, r: 1.0, xp: 50, gold: [8, 13], named: 1, slammer: 1, scale: 1.2, gib: '#e8dcff' },
+  shardbeast: { name: 'The Shard-Beast', model: 'The Shard-Beast', anim: 'boarbig', hp: 680, spd: 2.6, dmg: 36, r: 1.0, xp: 50, gold: [8, 13], named: 1, charger: 1, scale: 1.0, gib: '#9ae8f0' },
+  spire: { name: 'Shard Spire', model: null, anim: 'prop', hp: 150, spd: 0, dmg: 0, r: .9, xp: 8, gold: [.5, 1.5], spawner: 1 },
+  wyrm: { name: 'The Prism Wyrm', model: null, anim: 'prop', hp: 1600, spd: 6, dmg: 24, r: 1.0, xp: 120, gold: [14, 22], boss: 1, mini: 1, kit: 'wyrm', gib: '#9ae8f0' },
+  colossus: { name: 'The Glass Colossus', model: 'Crystal Golem', anim: 'golempet', hp: 4600, spd: 2.2, dmg: 36, r: 1.6, xp: 240, gold: [30, 45], boss: 1, scale: 2.4, kit: 'colossus', gib: '#9ae8f0' },
   stag: { name: 'The Cinder Stag', model: 'The Hollow Stag', anim: 'wolf', hp: 3200, spd: 3.0, dmg: 30, r: 1.2, xp: 180, gold: [22, 34], boss: 1, scale: 1.8, kit: 'stag' },
 };
 export const ELITE_AFFIX = {
@@ -215,13 +228,23 @@ export const REGIONS = {
       [['wolf', 3], ['hound', 3], ['thornling', 2], ['ashwraith', 2], ['cinderwing', 1]],
       [['wolf', 2], ['hound', 3], ['ashwraith', 2], ['cinderwing', 2], ['troll', 1], ['thornling', 2]],
       [['hound', 3], ['ashwraith', 3], ['cinderwing', 2], ['troll', 2], ['thornling', 2]]],
-    named: ['cmother', 'giant', 'ashmother'], boss: 'stag', spawner: 'nest',
+    named: ['cmother', 'giant', 'ashmother'], boss: 'stag', spawner: 'nest', next: 'glasmuir',
     ground: { walk: ['#4a3e36', '#52443a'], bog: '#1a0e0a', specks: ['#2a1e18', '#6a4a30', '#3a2a22', '#ff7a2a'], water: '#5a1a08', fog: '#2a1812', fires: 1 },
   },
+  glasmuir: {
+    name: 'Glasmuir', blurb: 'A desert the first runewrights fused into glass. Something long and bright moves under the sand.', floors: 5, style: 'steppe', prev: 'brannoch',
+    mix: [[['glassmite', 4], ['gspider', 3], ['shardwing', 2], ['lenswraith', 1]],
+      [['glassmite', 3], ['gspider', 3], ['shardwing', 2], ['lenswraith', 2], ['mirrorwright', 1]],
+      [['glassmite', 3], ['gspider', 2], ['shardwing', 2], ['lenswraith', 2], ['mirrorwright', 2], ['cgolem', 1]],
+      [['glassmite', 2], ['gspider', 3], ['shardwing', 2], ['lenswraith', 2], ['mirrorwright', 2], ['cgolem', 1]],
+      [['gspider', 3], ['shardwing', 3], ['lenswraith', 3], ['mirrorwright', 2], ['cgolem', 2], ['glassmite', 2]]],
+    named: ['maiden', 'pgolem', 'shardbeast'], boss: 'colossus', mid: { floor: 3, boss: 'wyrm' }, spawner: 'spire', desert: 1,
+    ground: { walk: ['#b89a6a', '#c2a472'], bog: '#2a5a66', specks: ['#d8c08a', '#8ad8e8', '#a08060', '#f0f8ff'], water: '#5ad0e0', fog: '#5a5040', glass: 1 },
+  },
 };
-export const REGION_ORDER = ['duhrmarrow', 'brannoch'];
+export const REGION_ORDER = ['duhrmarrow', 'brannoch', 'glasmuir'];
 // travel cost: tier 1 of the starter region is free (so a broke wizard can always go)
-export const travelCost = (region, tier) => region === 'brannoch' ? Math.round(50 + 40 * Math.pow(tier - 1, 1.6)) : tier <= 1 ? 0 : Math.round(30 * Math.pow(tier - 1, 1.6));
+export const travelCost = (region, tier) => region === 'glasmuir' ? Math.round(90 + 60 * Math.pow(tier - 1, 1.6)) : region === 'brannoch' ? Math.round(50 + 40 * Math.pow(tier - 1, 1.6)) : tier <= 1 ? 0 : Math.round(30 * Math.pow(tier - 1, 1.6));
 // FOE_HP and FOE_DMG scale every foe (Rod, 2026-12-03: 5% weaker, 10% more damage)
 export const FOE_HP = .95, FOE_DMG = 1.1;
 export const TIER = t => ({ hp: FOE_HP * (1 + .65 * (t - 1)), dmg: FOE_DMG * (1 + .35 * (t - 1)), loot: (t - 1) * .5, gold: 1 + .4 * (t - 1) });
@@ -267,6 +290,8 @@ export const CONTRACTS = [
   { id: 'stag', text: 'Slay the Cinder Stag.', gold: 220, kn: 60, need: 'brannoch' },
   { id: 'ash', text: 'Reach the third floor of Brannoch.', gold: 140, kn: 35, need: 'brannoch' },
   { id: 'potionless', text: 'Clear a floor without drinking a potion.', gold: 60, kn: 15 },
+  { id: 'wyrm', text: 'Slay the Prism Wyrm.', gold: 260, kn: 60, need: 'glasmuir' },
+  { id: 'colossus', text: 'Topple the Glass Colossus.', gold: 360, kn: 90, need: 'glasmuir' },
 ];
 export const CONTRACT_CUT = .1;
 
