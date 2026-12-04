@@ -1,0 +1,10 @@
+// two lands at night-dark: do the big lights blow out?
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--use-gl=swiftshader', '--enable-unsafe-swiftshader'], protocolTimeout: 600000 });
+const pg = await b.newPage(); await pg.setViewport({ width: 1100, height: 560 }); const errs = []; pg.on('pageerror', e => errs.push(e.message.slice(0, 200))); pg.on('console', m => { if (m.type() === 'error' || /scenery hook/.test(m.text())) errs.push(m.text().slice(0, 200)); });
+await pg.goto('http://localhost:8770/mmo/index.html'); await pg.waitForFunction('window.__ART && window.__G', { timeout: 60000 });
+await pg.evaluate(() => { const G = __G; G.Game.newGame('bulwark', 'Rod', 1234); document.getElementById('title').classList.add('hide'); document.getElementById('hud').classList.remove('hide'); });
+await new Promise(r => setTimeout(r, 2500)); for (let i = 0; i < 3; i++) { await pg.mouse.click(1060, 25); await new Promise(r => setTimeout(r, 700)); }
+for (const z of (process.argv[2] || 'nm16,lr14').split(',')) { await pg.evaluate(z => { const G = __G; G.Game.endScene && G.Game.endScene(); G.Game.travel(z, null, true); G.Game.endScene && G.Game.endScene(); }, z); await new Promise(r => setTimeout(r, 3500));
+  for (const [nm, dz, dist] of [['a', -22, 16], ['b', -8, 12]]) { await pg.evaluate((dz, dist) => { const G = __G, S = G.S, h = S.hero, t = G.world.towns[0]; for (const e of S.ents) if (e.mob) { e.remove = true; e.dead = true; e.hp = 0; } h.x = t.x; h.z = t.z + dz; h.yaw = 0; S.party.forEach(p => { p.hp = p.maxHp = 9e7; if (p !== h) { p.x = h.x + 300; p.z = h.z + 300; } }); S.camYaw = 0; S.camPitch = .3; S.camDist = dist; document.getElementById('hud').style.opacity = 0; for (const bt of document.querySelectorAll('button')) if (bt.textContent.trim() === 'Close' && bt.getClientRects().length) bt.click(); }, dz, dist); await new Promise(r => setTimeout(r, 2500)); await pg.screenshot({ path: `/home/claude/shots/nt_${z}_${nm}.png` }); } }
+console.log('errors', JSON.stringify(errs.slice(0, 8))); await b.close();

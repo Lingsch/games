@@ -1,0 +1,6 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox', '--use-gl=swiftshader', '--enable-unsafe-swiftshader'] }); const pg = await b.newPage(); const errs = []; pg.on('pageerror', e => errs.push(String(e).slice(0, 300)));
+await pg.goto('http://localhost:8770/artkit/samples/beasts/?re=zzzz');
+console.log(await pg.evaluate(async () => { const P = await import('/artkit/models/people.js'), Gr = await import('/artkit/models/gear.js'); let n = 0, fail = [], max = 0, sets = 0; P.setStyle({ hue: 0, pal: null, ghost: 0, ink: false, det: .34 }); for (const a in Gr.SETS) for (const w in Gr.SETS[a]) for (const c in Gr.SETS[a][w]) sets += Gr.SETS[a][w][c].length;
+  for (const k in Gr.GEAR_SAMPLES) { try { const g = P.bake(Gr.GEAR_SAMPLES[k](), 1.1); n++; max = Math.max(max, g.attributes.position.count); for (const x of g.attributes.position.array) if (!isFinite(x)) { fail.push('NaN ' + k); break; } } catch (e) { fail.push('FAIL ' + k + ' ' + e.message); } } return 'sets ' + sets + ', figures built ' + n + ', most points ' + max + ', problems: ' + JSON.stringify(fail.slice(0, 8)); }));
+console.log('errors', JSON.stringify(errs)); await b.close();
