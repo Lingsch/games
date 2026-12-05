@@ -81,7 +81,7 @@ if(uHQ>.5 && vGlow<.5){
   vec3 col=diffuseColor.rgb; float mx=max(col.r,max(col.g,col.b)), mn=min(col.r,min(col.g,col.b)), sat=(mx-mn)/(mx+.001), lum=dot(col,vec3(.3,.59,.11));
   float fw=length(fwidth(vOP)); float near=1.-smoothstep(.02,.07,fw);
   float stone=(1.-smoothstep(.1,.28,sat));
-  float wood=step(col.b,col.g)*step(col.g,col.r)*smoothstep(.2,.4,sat)*(1.-smoothstep(.12,.3,lum));
+  float wood=step(col.b,col.g)*step(col.g,col.r)*smoothstep(.2,.4,sat)*(1.-smoothstep(.6,.75,sat))*(1.-smoothstep(.12,.3,lum))*step(col.r*.35,col.g);
   float skin=step(col.b,col.g)*step(col.g,col.r)*smoothstep(.15,.3,sat)*(1.-smoothstep(.6,.75,sat))*smoothstep(.3,.45,lum);
   float cloth=smoothstep(.3,.55,sat)*(1.-wood)*(1.-skin);
   vec3 p=vOP;
@@ -93,7 +93,7 @@ if(uHQ>.5 && vGlow<.5){
   float fold=n3(vec3(p.x*9.,p.y*2.2,p.z*9.)); col*=1.+cloth*(fold-.5)*.3;
   col*=1.+((mid-.5)*.1+(fine-.5)*.04*near)*(1.-skin*.85);
   diffuseColor.rgb=col;
-  gH=stone*(big*.6+mid*.3)+wood*grain*.3*near+cloth*fold*.3; gBump=stone*.5+wood*.3+cloth*.2;
+  gH=stone*(big*.6+mid*.3)+wood*grain*.3*near+cloth*fold*.3; gBump=0.;   // no bump: with cel shading it breaks bands into blocks
 }`;
 const RAMP_LOW = [80, 160, 220, 255], RAMP_HIGH = [150, 205, 250, 255];
 function setRamp(hq) { const d = ramp.image.data, v = hq ? RAMP_HIGH : RAMP_LOW; for (let i = 0; i < 4; i++) d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = v[i]; ramp.needsUpdate = true; }
