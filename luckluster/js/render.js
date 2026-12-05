@@ -22,7 +22,7 @@ const uTime = R.time;
 const HEAD = `
 attribute float part; attribute vec3 pivot; attribute vec3 pivot2; attribute float glow; attribute vec4 aAnim;
 uniform float uTime; uniform vec4 uAmp; uniform float uBob; uniform float uOutline;
-varying float vGlow; varying float vFlash; varying float vMy;
+varying float vGlow; varying float vFlash; varying float vMy; varying vec3 vOP; varying float vSeed;
 mat3 animR; mat3 animP; vec3 animT;
 mat3 rX(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}
 mat3 rY(float a){float c=cos(a),s=sin(a);return mat3(c,0.,-s,0.,1.,0.,s,0.,c);}
@@ -61,9 +61,40 @@ vec3 transformed = animR*(position-pivot2)+animP*(pivot2-pivot)+pivot+animT;
 if(int(part+.5)==7){ transformed.y = pivot.y + (transformed.y-pivot.y)*(1.+.4*sin(uTime*15.+aAnim.x*3.+position.x*25.)); }
 transformed.y += abs(sin(aAnim.x))*uBob*min(aAnim.y,1.);
 transformed += normalize(animR*normal)*uOutline;
-vGlow=glow; vFlash=aAnim.w; vMy=transformed.y;`;
+vGlow=glow; vFlash=aAnim.w; vMy=transformed.y; vOP=transformed; vSeed=aAnim.x;`;
 const ramp = new THREE.DataTexture(new Uint8Array([80, 80, 80, 255, 160, 160, 160, 255, 220, 220, 220, 255, 255, 255, 255, 255]), 4, 1);
 const uHQ = { value: 1 };
+// ---- surface detail (high only), painted in the shader so every model gets it without textures:
+// stone gets mottling, cracks and per-rock tint; wood gets grain; cloth gets soft folds; everything gets a fine grain.
+// The same pattern also bumps the surface a little, so light catches it. Fine detail fades out at a distance so it never shimmers.
+const DETAIL_FN = `
+float gH; float gBump;
+float h31(vec3 p){ p=fract(p*.3183099+.1); p*=17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
+float n3(vec3 x){ vec3 i=floor(x), f=fract(x); f=f*f*(3.-2.*f);
+  return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),
+             mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z); }
+vec3 bumpN(vec3 sp, vec3 n, float h, float k){ vec3 sx=dFdx(sp), sy=dFdy(sp), r1=cross(sy,n), r2=cross(n,sx); float det=dot(sx,r1);
+  vec2 dh=vec2(dFdx(h),dFdy(h))*k; vec3 g=sign(det)*(dh.x*r1+dh.y*r2); return normalize(abs(det)*n-g); }`;
+const DETAIL = `
+gH=0.; gBump=0.;
+if(uHQ>.5 && vGlow<.5){
+  vec3 col=diffuseColor.rgb; float mx=max(col.r,max(col.g,col.b)), mn=min(col.r,min(col.g,col.b)), sat=(mx-mn)/(mx+.001), lum=dot(col,vec3(.3,.59,.11));
+  float fw=length(fwidth(vOP)); float near=1.-smoothstep(.02,.07,fw);
+  float stone=(1.-smoothstep(.1,.28,sat));
+  float wood=step(col.b,col.g)*step(col.g,col.r)*smoothstep(.2,.4,sat)*(1.-smoothstep(.12,.3,lum));
+  float skin=step(col.b,col.g)*step(col.g,col.r)*smoothstep(.15,.3,sat)*(1.-smoothstep(.6,.75,sat))*smoothstep(.3,.45,lum);
+  float cloth=smoothstep(.3,.55,sat)*(1.-wood)*(1.-skin);
+  vec3 p=vOP;
+  float big=n3(p*2.2), mid=n3(p*6.+3.1), fine=n3(p*13.+7.7);
+  float tint=fract(sin(vSeed*12.9898)*43758.5)-.5;
+  col*=1.+stone*((big-.5)*.36+tint*.16);
+  float crack=1.-smoothstep(.0,.045,abs(n3(p*3.1+1.7)-.5)); col*=1.-stone*crack*.4*near;
+  float grain=n3(vec3(p.x*30.,p.y*2.5,p.z*30.)); col*=1.-wood*(grain-.5)*.5*near;
+  float fold=n3(vec3(p.x*9.,p.y*2.2,p.z*9.)); col*=1.+cloth*(fold-.5)*.3;
+  col*=1.+((mid-.5)*.1+(fine-.5)*.04*near)*(1.-skin*.85);
+  diffuseColor.rgb=col;
+  gH=stone*(big*.6+mid*.3)+wood*grain*.3*near+cloth*fold*.3; gBump=stone*.5+wood*.3+cloth*.2;
+}`;
 const RAMP_LOW = [80, 160, 220, 255], RAMP_HIGH = [150, 205, 250, 255];
 function setRamp(hq) { const d = ramp.image.data, v = hq ? RAMP_HIGH : RAMP_LOW; for (let i = 0; i < 4; i++) d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = v[i]; ramp.needsUpdate = true; }
 // high quality: a cool rim of light around every body, a bright cel highlight where the sun glances, and feet that sit darker
@@ -86,9 +117,10 @@ function animMat(base, amp, bob, outline) {
       .replace('#include <beginnormal_vertex>', 'calcAnim();\nvec3 objectNormal = animR*vec3(normal);')
       .replace('#include <begin_vertex>', BODY);
     s.uniforms.uHQ = uHQ;
-    if (!outline && !base.isMeshDepthMaterial) s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n#define USE_INST_LOOK\nuniform float uHQ; varying float vGlow; varying float vFlash; varying float vMy;')
+    if (!outline && !base.isMeshDepthMaterial) s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n#define USE_INST_LOOK\nuniform float uHQ; varying float vGlow; varying float vFlash; varying float vMy; varying vec3 vOP; varying float vSeed;\n' + DETAIL_FN)
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nif(gBump>0.) normal=bumpN(-vViewPosition,normal,gH,gBump);')
       .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n' + LOOKS)
-      .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.,.95,.85),vFlash*.85);')
+      .replace('#include <color_fragment>', '#include <color_fragment>\n' + DETAIL + '\ndiffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.,.95,.85),vFlash*.85);')
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*vGlow*.9;');
   };
   base.customProgramCacheKey = () => outline ? 'llO' : base.isMeshDepthMaterial ? 'llD' : 'llA';
@@ -123,7 +155,7 @@ const plain = { learn: null, race: null, skinTo: null, skinFrom: null, hue: 0, p
 const TOON = { head: .255, torso: .46, leg: .64, sw: .215, limb: .064, hand: 1.08, foot: 1.2, pauld: .9, eye: 1.7, weap: 1.0 };
 const BASE = { head: .19, torso: .52, leg: .62, sw: .29, limb: .1, hand: 1.6, foot: 1.7, pauld: 1.25, eye: 1.15, weap: 1.15 };
 // people in high quality are smooth, not faceted, with the art kit's opt-in cartoon face (toon)
-const sty = (det, o = {}, person = 0) => ({ ...plain, ...BASE, ...(R.hq && person ? TOON : {}), toon: R.hq && person ? 1 : 0, det: R.hq ? Math.min(1, det * 1.9) : det, facet: R.hq && person ? 0 : 1, sat: R.hq ? 1.5 : 1.05, ...o });
+const sty = (det, o = {}, person = 0) => ({ ...plain, ...BASE, ...(R.hq && person ? TOON : {}), toon: R.hq && person ? 1 : 0, det: R.hq ? Math.min(1, det * 1.9) : det, facet: R.hq && person ? 0 : 1, sat: R.hq ? (person ? 1.5 : person === 0 ? 1.15 : 1.35) : 1.05, ...o });
 // cartoon colour: lift dark and muddy colours toward clean, bright ones (high only)
 const HSL = {};
 function cartoon(geo) { if (!R.hq) return geo; const c = geo.attributes.color; if (!c) return geo; const q = new THREE.Color();
@@ -182,7 +214,7 @@ export function setHero(look) {
 export function foeKind(model, anim, v = 0) {
   const b = BEASTS[model]; const nv = b && b[2] ? b[2] : 0, vv = nv ? v % nv : -1, key = 'f:' + model + (vv < 0 ? '' : '#' + vv);
   if (R.kinds[key]) return key;
-  setStyle(sty(anim === 'person' ? .34 : .4, {}, anim === 'person' || anim === 'wraithlike'));
+  setStyle(sty(anim === 'person' ? .34 : .4, {}, anim === 'person' || anim === 'wraithlike' ? 1 : false));
   let geo; try { geo = cartoon(bake(b[0](vv), 1)); } catch (e) { console.warn('model', model, e); setStyle(sty(.34, {}, 1)); geo = bake(folk({ bones: 1, c1: '#e6dcc2', skin: '#e6dcc2', right: 'sword' }), 1.1); }
   setStyle(plain); const a = AMP[anim] || AMP.person; makeKind(key, geo, a[0], a[1], a[2], 96); return key;
 }
@@ -378,7 +410,8 @@ export function clearLevel() {
 }
 const SCEN = {};
 function scenGeo(name, S) {
-  if (SCEN[name]) return SCEN[name]; setStyle(sty(.4)); let g;
+  const ck = name + '|' + (Object.keys(STYLES).find(k => STYLES[k] === S) || 'x');   // per region style: a Brannoch tree is not a Duhrmarrow tree
+  if (SCEN[ck]) return SCEN[ck]; setStyle(sty(.4)); let g;
   if (name.startsWith('tree')) g = treeOf(S, +name[4] || 0, +name[5] || 0);
   else if (name.startsWith('rock')) g = bigRock(S, S.stone, S.stone2, +name[4] || 0);
   else if (name.startsWith('grave')) g = headstone(S, +name[5] || 0);
@@ -393,7 +426,7 @@ function scenGeo(name, S) {
   else if (name === 'wyrmhead') g = wyrmPart(1);
   else if (name === 'wyrmseg') g = wyrmPart(0);
   else g = (PIECE[name] ? PIECE[name](S, 0) : new THREE.Group());
-  const w = new THREE.Group(); w.add(g); SCEN[name] = bake(w, 1); setStyle(plain); return SCEN[name];
+  const w = new THREE.Group(); w.add(g); SCEN[ck] = bake(w, 1); setStyle(plain); return SCEN[ck];
 }
 // A burial mound: earth over stone, a dark doorway, a ring of standing stones. In the art kit's way of building.
 function barrowMound(S) {
