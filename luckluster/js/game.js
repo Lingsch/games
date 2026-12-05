@@ -247,7 +247,7 @@ function castAttack(id, a) {
   else if (id === 'crescent') spread(1 + Math.floor(st.proj / 2), .25, b => shot({ x, z, vx: Math.sin(b) * 15, vz: Math.cos(b) * 15, r: 1.1 * area, dmg: D, rune: 'flame', pierce: 99, kb: 2, burn: D * .4, life: .9, col: SHOT.crescent, cres: 1, size: 1.7 * area, ry: b }));
   else if (id === 'firestorm') { const n = 8 + st.proj * 2; for (let i = 0; i < n; i++) shot({ x: P.x, z: P.z, spiral: { cx: P.x, cz: P.z, a: a + i / n * 6.28, t: 0, sp: 5.5 * area }, vx: 0, vz: 0, r: .4, dmg: D, rune: 'flame', pierce: 3 + pierce, burn: D * .4, life: 1.4, col: SHOT.firestorm, size: .3 }); }
   else if (id === 'meteor') { const L = 6.5; meteor(P.x + Math.sin(a) * L, P.z + Math.cos(a) * L, D, 2.4 * area * (r >= 3 ? 1.3 : 1), { ground: r >= 5 }); }
-  else if (id === 'squall') { const n = r >= 5 ? 2 : 1; spread(n + st.proj, .12, b => shot({ x, z, vx: Math.sin(b + (R0() - .5) * .12) * 20, vz: Math.cos(b + (R0() - .5) * .12) * 20, r: .25, dmg: D, rune: 'wind', pierce: 1 + (r >= 3 ? 1 : 0) + pierce, kb: 1.5, burn: st.searing ? D * .35 : 0, life: .55, col: SHOT.squall, size: .16 })); }
+  else if (id === 'squall') { const n = r >= 5 ? 7 : 5; spread(n + st.proj, .12, b => shot({ x, z, vx: Math.sin(b + (R0() - .5) * .12) * 20, vz: Math.cos(b + (R0() - .5) * .12) * 20, r: .25, dmg: D, rune: 'wind', pierce: 1 + (r >= 3 ? 1 : 0) + pierce, kb: 1.5, burn: st.searing ? D * .35 : 0, life: .55, col: SHOT.squall, size: .16 })); }
   else if (id === 'boulder') spread(1 + st.proj, .3, b => shot({ x, z, vx: Math.sin(b) * 7, vz: Math.cos(b) * 7, r: (r >= 3 ? .85 : .65) * area, dmg: D, rune: 'stone', pierce: 99, kb: 5, stun: .3, life: 2.2, col: SHOT.boulder, size: (r >= 3 ? .8 : .6) * area, crumble: r >= 5, rehit: .5 }));
   else if (id === 'leech') spread(1 + st.proj, .16, b => shot({ x, z, vx: Math.sin(b) * 16, vz: Math.cos(b) * 16, r: .3, dmg: D, rune: 'blood', pierce: (r >= 5 ? 1 : 0) + pierce, drain: r >= 3 ? .12 : .08, life: 1.1, col: SHOT.leech, size: .28 }));
   else if (id === 'hemorrhage') { const n = 3 + (r >= 3 ? 2 : 0) + st.proj; spread(n, .5 / n * 2 * area, b => shot({ x, z, vx: Math.sin(b) * 15, vz: Math.cos(b) * 15, r: .22, dmg: D, rune: 'blood', pierce, bleed: D * (r >= 5 ? .9 : .5), life: .6, col: SHOT.hemorrhage, size: .17 })); }
@@ -309,7 +309,9 @@ export function update(dt, inp) {
   else P.mv = 0;
   P.slow -= dt; P.inv -= dt; P.fl = Math.max(0, P.fl - dt * 4); P.at = Math.max(0, P.at - dt); if (P.skin > 0) P.skin -= dt; if (P.ward && (P.ward.t -= dt) <= 0) P.ward = null;
   for (const k in P.cds) P.cds[k] = Math.max(0, P.cds[k] - dt * (1 + 0));
-  P.mana = Math.min(st.mana, P.mana + st.regen * dt);
+  // mana: the usual trickle while you move or fight; stand still without casting for 5 seconds and it floods back
+  P.rest = (P.mv > 0 || P.dash) ? 0 : (P.rest || 0) + dt; P.focus = P.rest >= 5 && P.mana < st.mana;
+  P.mana = Math.min(st.mana, P.mana + st.regen * (P.focus ? 9 : 1) * dt);
   // what is happening to the wizard: burning, mending, rage, the cyclone, burning footprints
   if (P.burn) { P.burn.t -= dt; P.hp -= P.burn.dps * dt * st.taken; if (R0() < dt * 8) G.parts.push({ x: P.x, y: 1, z: P.z, vx: 0, vy: 2, vz: 0, t: .4, T: .4, col: '#ff8a3a', s: .1 }); if (P.burn.t <= 0) P.burn = null; if (P.hp <= 0) { P.hp = .01; hurtPlayer(1, 'fire'); } }
   if (P.mend) { P.hp = Math.min(st.hp, P.hp + P.mend.per * dt); if ((P.mend.t -= dt) <= 0) P.mend = null; }
@@ -336,7 +338,7 @@ export function update(dt, inp) {
     const id = b.attack[P.sel]; P.dry = Math.max(0, P.dry - dt);
     if (id && aim != null && !P.recall && !P.dash && P.atk[id] <= 0) { const sp = SPELLS[id] || COMBOS[id], cost = manaCost(id);
       const free8 = st.uniq.starborn && (G.casts + 1) % 8 === 0;
-      if (free8 || P.mana >= cost) { if (!free8) P.mana -= cost; G.casts++; P.atk[id] = sp.cd / (1 + st.cast / 100); castAttack(id, aim); } else P.dry = .4; } }
+      if (free8 || P.mana >= cost) { if (!free8) P.mana -= cost; P.rest = 0; G.casts++; P.atk[id] = sp.cd / (1 + st.cast / 100); castAttack(id, aim); } else P.dry = .4; } }
   // recall
   if (P.recall) { P.recall -= dt; if (R0() < .5) G.parts.push({ x: P.x + (R0() - .5) * 1.4, y: 0, z: P.z + (R0() - .5) * 1.4, vx: 0, vy: 3, vz: 0, t: .7, T: .7, col: '#ffd34d', s: .08 }); if (P.recall <= 0) { P.recall = 0; return home('recall'); } }
   // rooms
@@ -575,6 +577,7 @@ function updateFamiliar(dt) {
 // ---- drawing the world
 export function draw() {
   if (!G.on && !G.dying) return; const P = G.P, fx = RD.fx, t = G.t;
+  if (P && P.focus) { fx.ringA(P.x, P.z, .9 + .12 * Math.sin(t * 6), '#5ab8ff', .7); fx.glow(P.x + Math.sin(t * 3) * .5, .6 + (t * .8) % 1.6, P.z + Math.cos(t * 3) * .5, .18, '#8ad0ff', .9); fx.light(P.x, 1.2, P.z, '#5ab8ff', 3); }
   if (P) RD.draw('hero', P.x, 0, P.z, P.face, 1, P.ph, P.dash ? 1 : P.mv, P.at * 4, P.fl * .8 + (P.inv > 0 && P.inv % .2 < .1 ? .3 : 0));
   // where your spells will fly: a short trail of motes on the ground
   if (P && G.aimA != null && !P.dash) for (let i = 1; i <= 4; i++) fx.orb(P.x + Math.sin(G.aimA) * (1 + i * .9), .12, P.z + Math.cos(G.aimA) * (1 + i * .9), .09 - i * .012, '#ffe2a8');

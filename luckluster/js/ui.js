@@ -21,7 +21,7 @@ export function showTitle() {
   const has = S.meta && S.char;
   setUI(`<div id="title" class="screen"><h1>Luckluster</h1><p>The Luckluster Clan will bring you back from the dead. They will also send you the bill.</p>
     <div class="row">${has ? `<button class="pri" id="tCont">${S.run ? 'Continue expedition' : 'Continue'}</button>` : ''}<button id="tNew" class="${has ? '' : 'pri'}">${has ? 'New wizard' : 'Join the guild'}</button></div>
-    <p class="dim" style="font-size:12px;margin-top:6px">Build 3.1 · <a href="../" style="color:var(--dim)">Rod's Games</a></p></div>`);
+    <p class="dim" style="font-size:12px;margin-top:6px">Build 3.3 · <a href="../" style="color:var(--dim)">Rod's Games</a></p></div>`);
   $('tNew').onclick = () => { if (has && !confirm('Start over with a new wizard? The guild forgets everything: knowledge, bank and records.')) return; wipe(); S.meta = newMeta(); fillContracts(); showCreator(); };
   if (has) $('tCont').onclick = () => { if (S.run) beginRunView(true); else showGuild(); };
 }
@@ -282,7 +282,7 @@ export function tickHud() {
   const b = build(); if (b) { const db = document.querySelectorAll('#defs .db b'); b.def.forEach((id, i) => { const cd = P.cds[id] || 0, mx = (P.cdMax || {})[id] || 1; if (db[i]) db[i].style.setProperty('--p', (cd / mx * 100).toFixed(0) + '%'); });
     const ab = document.querySelectorAll('#atk b'); b.attack.forEach((id, i) => { const sp = SPELLS[id] || COMBOS[id], cd = Math.max(0, P.atk[id] || 0), mx = sp.cd / (1 + st.cast / 100); if (ab[i]) ab[i].style.height = (P.mana < manaCost(id) ? 100 : cd / mx * 100).toFixed(0) + '%'; });
     if (hud.sel !== P.sel) { hud.sel = P.sel; document.querySelectorAll('#atk [data-atk]').forEach((el, i) => el.classList.toggle('sel', i === P.sel)); const id = b.attack[P.sel]; if (id) $('swapB').innerHTML = ic((SPELLS[id] || COMBOS[id]).icon) + '<small>swap</small>'; } }
-  $('mpB').parentElement.classList.toggle('dry', P.dry > 0);
+  $('mpB').parentElement.classList.toggle('dry', P.dry > 0); $('mpB').parentElement.classList.toggle('focus', !!P.focus);
   if ((hud.mapT = (hud.mapT || 0) + 1) % 8 === 0) drawMini();
   $('hurt').style.opacity = P.fl > .3 ? .8 : P.hp < st.hp * .25 ? .35 : 0;
 }

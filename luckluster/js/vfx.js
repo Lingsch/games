@@ -2,10 +2,10 @@
 // Every rune has its own look, so you can read a fight by its colours and shapes.
 import * as RD from './render.js';
 
-const P = []; const MAX = 1400;
+const P = []; const MAX = 900;
 const R0 = Math.random, rr = (a, b) => a + R0() * (b - a);
 // kinds: 0 glow, 1 spark, 2 smoke/dust, 3 flame
-function add(o) { if (P.length >= MAX) P.splice(0, 80); P.push({ k: 0, vx: 0, vy: 0, vz: 0, g: 0, drag: 0, s0: .2, s1: .2, a: 1, t: 0, T: .5, seed: R0(), streak: 0, ...o }); }
+function add(o) { if (P.length >= MAX) return; P.push({ k: 0, vx: 0, vy: 0, vz: 0, g: 0, drag: 0, s0: .2, s1: .2, a: 1, t: 0, T: .5, seed: R0(), streak: 0, ...o }); }
 
 export const RUNE_FX = {
   flame: { col: '#ff8a2a', hot: '#ffd080', smoke: '#2e2620' },
@@ -19,7 +19,7 @@ export const RUNE_FX = {
 export function trail(s, dt) {
   const ru = s.rune, x = s.x, z = s.z, y = s.y ?? .9, sz = s.size || .3;
   if (s.enemy) { if (R0() < dt * 30) add({ k: 0, x, y, z, s0: sz * 1.4, s1: 0, col: s.col, a: .7, T: .25 }); return; }
-  const n = dt * 60;
+  const n = dt * 60 * (P.length > 550 ? .4 : 1);   // busy fights get thinner trails
   if (ru === 'flame') {
     if (R0() < n * .8) add({ k: 0, x: x + rr(-.1, .1), y, z: z + rr(-.1, .1), vx: rr(-.6, .6), vy: rr(.6, 1.8), vz: rr(-.6, .6), s0: rr(.06, .12), s1: 0, col: R0() < .5 ? '#ffd080' : '#ff7a2a', T: rr(.3, .6) });
     if (R0() < n * .35) add({ k: 2, x, y, z, vy: rr(.6, 1.2), s0: sz * .8, s1: sz * 3, col: '#2e2620', a: .4, T: rr(.6, 1.1) });
@@ -84,7 +84,7 @@ export function clear() { P.length = 0; }
 export function update(dt) {
   for (const p of P) { p.t += dt; const dr = Math.max(0, 1 - p.drag * dt); p.vx *= dr; p.vz *= dr; p.vy = p.vy * dr - p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt;
     if (p.g && p.y < .05) { p.y = .05; p.vy *= -.3; p.vx *= .5; p.vz *= .5; } }
-  for (let i = P.length - 1; i >= 0; i--) if (P[i].t >= P[i].T) P.splice(i, 1);
+  let j = 0; for (let i = 0; i < P.length; i++) if (P[i].t < P[i].T) P[j++] = P[i]; P.length = j;   // drop the finished ones in one pass
 }
 export function draw(t) {
   const fx = RD.fx;

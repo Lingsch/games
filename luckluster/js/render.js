@@ -144,7 +144,7 @@ export function draw(key, x, y, z, ry, s, ph = 0, mv = 0, at = 0, fl = 0) {
   k.anim.setXYZW(k.n, ph, mv, at, fl); k.n++;
 }
 function beginKinds() { for (const k in R.kinds) R.kinds[k].n = 0; }
-function endKinds() { for (const key in R.kinds) { const k = R.kinds[key]; if (k.static) continue; k.mesh.count = k.ol.count = k.n; if (k.n) { k.mesh.instanceMatrix.needsUpdate = true; k.anim.needsUpdate = true; } } }
+function endKinds() { for (const key in R.kinds) { const k = R.kinds[key]; if (k.static) continue; k.mesh.count = k.ol.count = k.n; if (k.n) { upd(k.mesh.instanceMatrix, k.n, 16); upd(k.anim, k.n, 4); } } }
 
 // how each kind of body moves (the art kit's beast settings)
 const AMP = { person: [[.6, .4, 1.6, .15], .05, .03], boar: [[.8, 0, 0, .4], .06, .035], boarbig: [[.8, 0, 0, .4], .06, .04], wraithlike: [[0, .5, 1.6, 0], 0, .03], wolf: [[.75, 0, 0, .55], .07, .035],
@@ -237,15 +237,21 @@ function fxPool(geo, max, add = true, opacity = 1) {
   return { mesh, n: 0, max };
 }
 const COL = new THREE.Color();
+// colours are parsed once and kept: effects ask for the same few colours thousands of times a second
+const CC = new Map();
+export function cc(col) { if (typeof col !== 'string') return col; let c = CC.get(col); if (!c) { c = new THREE.Color(col); CC.set(col, c); } return c; }
+const EU = new THREE.Euler();
 function put(P, x, y, z, sx, sy, sz, col, rx = 0, ry = 0) {
-  if (P.n >= P.max) return; Q.setFromEuler(new THREE.Euler(rx, ry, 0)); M4.compose(V.set(x, y, z), Q, SC.set(sx, sy, sz));
-  P.mesh.setMatrixAt(P.n, M4); P.mesh.setColorAt(P.n, COL.set(col)); P.n++;
+  if (P.n >= P.max) return; Q.setFromEuler(EU.set(rx, ry, 0)); M4.compose(V.set(x, y, z), Q, SC.set(sx, sy, sz));
+  P.mesh.setMatrixAt(P.n, M4); P.mesh.setColorAt(P.n, COL.copy(cc(col))); P.n++;
 }
+// only send the part of a buffer that was used this frame
+function upd(attr, n, size) { attr.clearUpdateRanges(); attr.addUpdateRange(0, Math.max(1, n) * size); attr.needsUpdate = true; }
 let FX;
 export const fx = {
   orb: (x, y, z, r, col) => put(FX.orb, x, y, z, r, r, r, col),
   halo: (x, y, z, r, col) => put(FX.halo, x, y, z, r, r, r, col, -Math.PI / 2),
-  ringA: (x, z, r, col, a, y = .1) => { COL.set(col).multiplyScalar(a); put(FX.ring, x, y, z, r, r, r, COL, -Math.PI / 2); },
+  ringA: (x, z, r, col, a, y = .1) => { COL.copy(cc(col)).multiplyScalar(a); put(FX.ring, x, y, z, r, r, r, COL, -Math.PI / 2); },
   ring: (x, z, r, col, y = .1) => put(FX.ring, x, y, z, r, r, r, col, -Math.PI / 2),
   disc: (x, z, r, col, y = .09) => put(FX.disc, x, y, z, r, r, r, col, -Math.PI / 2),
   crescent: (x, y, z, r, col, ry) => put(FX.cres, x, y, z, r, r, r, col, 0, ry),
@@ -271,7 +277,7 @@ void main(){ vec4 mv=viewMatrix*vec4(iPos.xyz,1.); vec2 c=position.xy; c.y*=1.+i
 const SPR_FS = `uniform float uTime; varying vec2 vUv; varying vec4 vCol; varying vec3 vExt;
 float h21(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
 float vn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y); }
-float fbm(vec2 p){ return vn(p)*.55+vn(p*2.1+3.7)*.3+vn(p*4.3+7.1)*.15; }
+float fbm(vec2 p){ return vn(p)*.62+vn(p*2.3+3.7)*.38; }
 void main(){ int k=int(vExt.x+.5); float d=length(vUv), sd=vExt.z; vec3 c=vCol.rgb; float a=0.;
   if(k==0){ a=exp(-d*d*3.2); c=mix(c,vec3(1.),exp(-d*d*28.)*.8); }                       // glow: soft, white-hot middle
   else if(k==1){ a=pow(max(0.,1.-d),3.); c=mix(c,vec3(1.),pow(max(0.,1.-d*2.),2.)); }  // spark: small and sharp
@@ -291,8 +297,8 @@ function spritePool(max, add) {
 }
 let SPR;
 function sprite(kind, x, y, z, size, col, alpha = 1, rot = 0, stretch = 0, seed = 0) {
-  const P = kind === 2 ? SPR.smoke : SPR.glow; if (P.n >= P.max) return; const i = P.n++; COL.set(col);
-  P.pos.setXYZW(i, x, y, z, size); P.col.setXYZW(i, COL.r, COL.g, COL.b, alpha); P.ext.setXYZW(i, kind, rot, seed, stretch);
+  const P = kind === 2 ? SPR.smoke : SPR.glow; if (P.n >= P.max) return; const i = P.n++; const C = cc(col);
+  P.pos.setXYZW(i, x, y, z, size); P.col.setXYZW(i, C.r, C.g, C.b, alpha); P.ext.setXYZW(i, kind, rot, seed, stretch);
 }
 // a motion's direction on screen, for streaks: the angle to turn a sprite so it points along (vx, vy, vz)
 export function screenAngle(vx, vy, vz) { const d = R.portrait ? 17 : 13.5, h = R.portrait ? 20 : 14.5, L = Math.hypot(d, h); return Math.atan2(-vx, (vy * d - vz * h) / L); }
@@ -326,8 +332,8 @@ export function init(canvas) {
   };
   FX.chunk.mesh.material = new THREE.MeshToonMaterial({ gradientMap: ramp }); FX.chunk.mesh.material.transparent = false;
   FX.chunk.mesh.castShadow = true;
-  SPR = { glow: spritePool(2400, true), smoke: spritePool(900, false) };
-  for (let i = 0; i < 6; i++) { const L = new THREE.PointLight('#ffffff', 0, 9, 1.6); LIGHTS.push(L); scene.add(L); }
+  SPR = { glow: spritePool(1600, true), smoke: spritePool(500, false) };
+  for (let i = 0; i < 3; i++) { const L = new THREE.PointLight('#ffffff', 0, 9, 1.6); LIGHTS.push(L); scene.add(L); }
   FX.wall.mesh.material.side = THREE.DoubleSide; FX.beam.mesh.material.side = THREE.DoubleSide; FX.cres.mesh.material.side = THREE.DoubleSide;
   setQuality(R.quality || 'high'); addEventListener('resize', resize);
 }
@@ -384,21 +390,27 @@ function crescentGeo() { const s = new THREE.Shape(); s.absarc(0, 0, 1, -1.2, 1.
 export function resize() {
   const w = innerWidth, h = innerHeight;
   // high: as sharp as the screen allows, up to about 3.2 million pixels; low: as before
-  R.gl.setPixelRatio(R.hq ? Math.min(devicePixelRatio || 1, 3, Math.sqrt(3.2e6 / (w * h))) : Math.min(devicePixelRatio || 1, 2)); R.gl.setSize(w, h, false);
+  R.gl.setPixelRatio((R.hq ? Math.min(devicePixelRatio || 1, 3, Math.sqrt(2.6e6 / (w * h))) : Math.min(devicePixelRatio || 1, 2)) * (R.dyn || 1)); R.gl.setSize(w, h, false);
   if (PP) { const v = R.gl.getDrawingBufferSize(new THREE.Vector2()), X = v.x, Y = v.y; PP.main.setSize(X, Y); PP.half.setSize(X >> 1, Y >> 1); for (const t of [PP.q1, PP.q2, PP.e1, PP.e2]) t.setSize(Math.max(1, X >> 2), Math.max(1, Y >> 2)); } R.cam.aspect = w / h; R.cam.updateProjectionMatrix(); R.portrait = h > w;
 }
+// keeps the game smooth: if frames run slow, draw at a slightly lower resolution; when there is room again, go back up
+const PERF = { t: 0, n: 0, sum: 0, last: 0 };
+function watchPerf() { const now = performance.now(), dt = now - (PERF.last || now); PERF.last = now; if (dt > 200) return; PERF.sum += dt; PERF.n++;
+  if (PERF.n >= 90) { const avg = PERF.sum / PERF.n; PERF.n = PERF.sum = 0; const d = R.dyn || 1;
+    if (avg > 23 && d > .6) { R.dyn = Math.max(.6, d - .1); resize(); } else if (avg < 15 && d < 1) { R.dyn = Math.min(1, d + .05); resize(); } } }
 export function frame(t, focus, shake = 0) {
+  watchPerf();
   uTime.value = t; const c = R.cam, dist = R.portrait ? 17 : 13.5, hgt = R.portrait ? 20 : 14.5, cd = Math.hypot(dist, hgt);
   R.scene.fog.near = cd + 2; R.scene.fog.far = cd + 26;
   c.position.set(focus.x + (Math.random() - .5) * shake, hgt, focus.z + dist + (Math.random() - .5) * shake); c.lookAt(focus.x, 0, focus.z + (R.portrait ? .5 : 0));
   sunAt(focus.x, focus.z - (R.portrait ? 4 : 2));
-  endKinds(); for (const k in FX) { const P = FX[k]; P.mesh.count = P.n; if (P.n) { P.mesh.instanceMatrix.needsUpdate = true; P.mesh.instanceColor.needsUpdate = true; } }
+  endKinds(); for (const k in FX) { const P = FX[k]; P.mesh.count = P.n; if (P.n) { upd(P.mesh.instanceMatrix, P.n, 16); upd(P.mesh.instanceColor, P.n, 3); } }
   endSprites(); placeLights(focus.x, focus.z);
   out(c); beginKinds(); for (const k in FX) FX[k].n = 0; for (const k in SPR) SPR[k].n = 0;
 }
 
 // the sun's shadow box follows the player, snapped to whole shadow texels so edges don't shimmer
-function endSprites() { for (const k in SPR) { const P = SPR[k]; P.g.instanceCount = P.n; if (P.n) { P.pos.needsUpdate = P.col.needsUpdate = P.ext.needsUpdate = true; } } }
+function endSprites() { for (const k in SPR) { const P = SPR[k]; P.g.instanceCount = P.n; if (P.n) { upd(P.pos, P.n, 4); upd(P.col, P.n, 4); upd(P.ext, P.n, 4); } } }
 function sunAt(x, z) { const st = 48 / 2048, sx = Math.round(x / st) * st, sz = Math.round(z / st) * st; R.sun.position.set(sx - 16, 28, sz + 12); R.sun.target.position.set(sx, 0, sz); R.sun.target.updateMatrixWorld(); }
 // ---- the floor: ground, scenery and water for one generated map
 let level = null;
