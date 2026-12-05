@@ -65,8 +65,9 @@ function face(p, R, o) {
     A(p, box(R * .5, R * .13, R * .17), hair, s * ex * 1.02, ey + er * 1.05 + R * .07, ez + R * .05, 0, s * .2, -s * o.brow + (s > 0 ? (o.brow2 || 0) : 0));
     A(p, smooth(R * .2), skin, s * R * .88, R * .04, -R * .05, 0, 0, 0, .45, 1.1, .75);                // ears
   }
-  A(p, smooth(R * .1), skin, 0, R * .0, R * .9, -.2, 0, 0, .9, 2.6, 1.3, false);                     // bridge of the nose
-  A(p, smooth(R * .16), mat(o.nose || shade(o.skin, .96)), 0, -R * .24, R * 1.0, 0, 0, 0, 1.15, .85, 1.05);
+  if (S.toon) A(p, smooth(R * .1), mat(o.nose || shade(o.skin, .97)), 0, -R * .16, R * .97, 0, 0, 0, 1.2, .9, .8, false);   // opt-in cartoon look (Luckluster): a small button nose
+  else { A(p, smooth(R * .1), skin, 0, R * .0, R * .9, -.2, 0, 0, .9, 2.6, 1.3, false);                     // bridge of the nose
+  A(p, smooth(R * .16), mat(o.nose || shade(o.skin, .96)), 0, -R * .24, R * 1.0, 0, 0, 0, 1.15, .85, 1.05); }
   A(p, box(R * .44, R * .05, R * .06), dk, R * .02, -R * .56, R * .82, 0, 0, o.mouth === 'smirk' ? .1 : o.mouth === 'grin' ? 0 : -.04, 1, 1, 1, false);
   if (o.mouth === 'grin') for (const s of [-1, 1]) A(p, box(R * .1, R * .05, R * .06), dk, s * R * .25 + R * .02, -R * .52, R * .8, 0, 0, s * .6, 1, 1, 1, false);
   if (o.scar) A(p, box(R * .05, R * .62, R * .04), mat(shade(o.skin, 1.18)), -R * .5, R * .12, R * .78, 0, -.5, .28, 1, 1, 1, false);

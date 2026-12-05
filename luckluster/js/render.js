@@ -122,7 +122,8 @@ const plain = { learn: null, race: null, skinTo: null, skinFrom: null, hue: 0, p
 // high quality builds every model smooth and at full detail, with richer colour; low keeps the art kit's faceted low-poly cut
 const TOON = { head: .255, torso: .46, leg: .64, sw: .215, limb: .064, hand: 1.08, foot: 1.2, pauld: .9, eye: 1.7, weap: 1.0 };
 const BASE = { head: .19, torso: .52, leg: .62, sw: .29, limb: .1, hand: 1.6, foot: 1.7, pauld: 1.25, eye: 1.15, weap: 1.15 };
-const sty = (det, o = {}, person = 0) => ({ ...plain, ...BASE, ...(R.hq && person ? TOON : {}), det: R.hq ? Math.min(1, det * 1.9) : det, facet: 1, sat: R.hq ? 1.5 : 1.05, ...o });
+// people in high quality are smooth, not faceted, with the art kit's opt-in cartoon face (toon)
+const sty = (det, o = {}, person = 0) => ({ ...plain, ...BASE, ...(R.hq && person ? TOON : {}), toon: R.hq && person ? 1 : 0, det: R.hq ? Math.min(1, det * 1.9) : det, facet: R.hq && person ? 0 : 1, sat: R.hq ? 1.5 : 1.05, ...o });
 // cartoon colour: lift dark and muddy colours toward clean, bright ones (high only)
 const HSL = {};
 function cartoon(geo) { if (!R.hq) return geo; const c = geo.attributes.color; if (!c) return geo; const q = new THREE.Color();
