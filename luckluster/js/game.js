@@ -4,6 +4,7 @@ import { S, save, toast, stats, runeMult, rankMult, xpNeed, spellKnown, comboKno
 import { makeFloor, move, free, roomAt, spotIn, rng, flowField, flowDir } from './world.js';
 import * as RD from './render.js';
 import { sfx } from './audio.js';
+import * as VFX from './vfx.js';
 
 export const G = { on: false, map: null, P: null, foes: [], shots: [], hz: [], drops: [], chests: [], parts: [], tele: [], active: null, t: 0, shake: 0, events: [], st: null, fam: null, pause: 0 };
 let R0 = Math.random;
@@ -35,7 +36,7 @@ function enterFloor(fresh) {
   G.map = makeFloor(run.seed, run.floor, run.floor >= reg.floors, { mid: !!(reg.mid && reg.mid.floor === run.floor), desert: reg.desert }); R0 = rng(run.seed + run.floor * 7 + (Date.now() & 1023));
   for (const i of run.cleared) if (G.map.rooms[i]) G.map.rooms[i].cleared = true;
   RD.buildLevel(G.map, reg.style, reg.ground);
-  G.foes = []; G.shots = []; G.hz = []; G.drops = []; G.chests = []; G.parts = []; G.tele = []; G.met = []; G.wells = []; G.beams = []; G.nums = []; G.active = null; G.shut = null; G.boss = null; G.bossDead = 0; G.stair = null; G.flowT = 0; G.casts = 0;
+  VFX.clear(); G.foes = []; G.shots = []; G.hz = []; G.drops = []; G.chests = []; G.parts = []; G.tele = []; G.met = []; G.wells = []; G.beams = []; G.nums = []; G.active = null; G.shut = null; G.boss = null; G.bossDead = 0; G.stair = null; G.flowT = 0; G.casts = 0;
   G.st = stats(); const st = G.st; run.chests = run.chests || []; run.seen = run.seen || []; run.graves = run.graves || 0;
   for (const i of run.seen) if (G.map.rooms[i]) G.map.rooms[i].seen = true;
   // where to stand: the saved spot, unless it is inside a trap room that has not been beaten (then the start)
@@ -185,7 +186,7 @@ function hit(e, d, rune, o = {}) {
   e.hp -= d; e.fl = .12; S.run.dmgBy[rune] = (S.run.dmgBy[rune] || 0) + d;
   // a floating number, merged with this foe's last one if it is still fresh
   if (d >= .5) { const n = e.num; if (n && n.t < .18) n.v += d; else { e.num = { x: e.x, z: e.z, y: (FOES[e.type].scale || 1) * 1.9 + (e.y > 0 ? e.y : 0), v: d, t: 0, col: RUNES[rune] ? RUNES[rune].glow : '#fff', dx: (R0() - .5) * .6 }; G.nums.push(e.num); } }
-  if (!o.quiet) sfx('hit', rune);
+  if (!o.quiet) { sfx('hit', rune); VFX.impact(e.x, (e.y > 0 ? e.y : 0) + .9 * (FOES[e.type].scale || 1), e.z, rune, d > 30 ? 1 : 0); }
   if (!o.foe) { const st = G.st, P = G.P; if (st.uniq.bloodglass && P.hp > 0) P.hp = Math.min(st.hp, P.hp + d * .02); if (o.drain && P.hp > 0) P.hp = Math.min(st.hp, P.hp + d * o.drain); }
   if (o.bleed) e.bleed = { dps: Math.max(o.bleed, e.bleed ? e.bleed.dps : 0), t: 4 };
   if (o.kb && !e.boss) { const a = Math.atan2(e.x - (o.fx ?? G.P.x), e.z - (o.fz ?? G.P.z)), k = o.kb / (e.named ? 3 : 1); e.kbx = Math.sin(a) * k; e.kbz = Math.cos(a) * k; }
@@ -195,7 +196,7 @@ function hit(e, d, rune, o = {}) {
 }
 // does something at (x, z) with radius r touch foe e? Long foes (the wyrm) are a chain of parts.
 function touches(e, x, z, r) { if (e.parts) { for (const p of e.parts) if (p.y > -.2 && p.y < 3 && Math.hypot(p.x - x, p.z - z) < p.r + r) return true; return false; } return Math.hypot(e.x - x, e.z - z) < e.r + r; }
-function nova(x, z, rad, d, rune, o = {}) { for (const e of G.foes) if (touches(e, x, z, rad)) hit(e, d, rune, { ...o, fx: x, fz: z }); G.parts.push({ ring: 1, x, z, r: .3, R: rad, t: .35, T: .35, col: RUNES[rune].col }); G.shake = Math.max(G.shake, .25); }
+function nova(x, z, rad, d, rune, o = {}) { VFX.blast(x, z, rad, rune); for (const e of G.foes) if (touches(e, x, z, rad)) hit(e, d, rune, { ...o, fx: x, fz: z }); G.parts.push({ ring: 1, x, z, r: .3, R: rad, t: .35, T: .35, col: RUNES[rune].col }); G.shake = Math.max(G.shake, .25); }
 function burst(x, z, col, n = 8, y = .8) { for (let i = 0; i < n; i++) { const a = R0() * 6.28, s = 2 + R0() * 4; G.parts.push({ x, y, z, vx: Math.sin(a) * s, vy: 2 + R0() * 3, vz: Math.cos(a) * s, t: .5, T: .5, col, s: .1 + R0() * .08 }); } }
 function kill(e, rune) {
   e.dead = 1; const run = S.run, T = TIER(run.tier), st = G.st, F = FOES[e.type];
@@ -205,6 +206,7 @@ function kill(e, rune) {
   if (rune === 'flame') { if (st.killMana) G.P.mana = Math.min(st.mana, G.P.mana + st.killMana); if (st.uniq.emberheart && !e.boss) setTimeout(() => nova(e.x, e.z, 2, 15, 'flame'), 0); }
   burst(e.x, e.z, e.elite ? '#ffd27a' : '#d8ccb0', e.boss ? 30 : e.named ? 14 : 4);
   // the body breaks apart
+  VFX.death(e.x, e.z, e.boss ? 2.5 : e.named ? 1.5 : Math.min(1.2, (F.scale || 1)), rune, F.gib || '#c8c0a8');
   const gib = F.gib || '#c8c0a8', nC = e.boss ? 26 : e.named ? 16 : 7; for (let i = 0; i < nC; i++) { const a = R0() * 6.28, sp = 1.5 + R0() * 4; G.parts.push({ chunk: 1, x: e.x, y: .6 + R0() * (e.boss ? 2 : .8), z: e.z, vx: Math.sin(a) * sp, vy: 2 + R0() * 4, vz: Math.cos(a) * sp, t: 1.4, T: 1.4, col: i % 3 ? gib : '#3a3028', s: (e.boss ? .3 : .16) * (.6 + R0() * .8), rx: R0() * 6, ry: R0() * 6 }); }
   G.parts.push({ stain: 1, x: e.x, z: e.z, r: e.r * (e.boss ? 2.5 : 1.6), t: 4, T: 4, col: '#1a1410' });
   sfx(e.boss ? 'bossdie' : 'kill', F.gib);
@@ -357,6 +359,7 @@ export function update(dt, inp) {
   for (const p of G.parts) { p.t -= dt; if (p.ring || p.stain) continue; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; p.vy -= (p.chunk ? 16 : 9) * dt;
     if (p.chunk) { p.rx += dt * 8; p.ry += dt * 6; if (p.y < p.s * .5) { p.y = p.s * .5; p.vy *= -.35; p.vx *= .6; p.vz *= .6; } } }
   for (const n of G.nums) n.t += dt; G.nums = G.nums.filter(n => n.t < .9);
+  VFX.update(dt); G.dtFx = dt;
   G.parts = G.parts.filter(p => p.t > 0); if (G.parts.length > 420) G.parts.splice(0, G.parts.length - 420);
   G.shake = Math.max(0, G.shake - dt * 2.5);
   run.pos = { x: P.x, z: P.z }; run.hp = P.hp; run.mana = P.mana;
@@ -364,7 +367,7 @@ export function update(dt, inp) {
 function hurtPlayer(d, src, melee) {
   const P = G.P, st = G.st; if (P.inv > 0 || P.dash || P.hp <= 0) return false;
   if (P.ward) { P.ward.n--; burst(P.x, P.z, '#c8fff0', 8); if (P.ward.n <= 0) P.ward = null; return 'ward'; }
-  d *= (1 - st.armor / 100) * (P.skin > 0 ? .5 : 1) * st.taken; P.hp -= d; sfx('hurt'); P.inv = .45; P.fl = 1; P.hitRoom = 1; G.shake = Math.max(G.shake, .35); ev('hurt');
+  d *= (1 - st.armor / 100) * (P.skin > 0 ? .5 : 1) * st.taken; P.hp -= d; sfx('hurt'); VFX.impact(P.x, 1, P.z, 'blood'); P.inv = .45; P.fl = 1; P.hitRoom = 1; G.shake = Math.max(G.shake, .35); ev('hurt');
   if (P.recall) { P.recall = 0; ev('recallCancel'); }
   if (melee && P.thorns && P.skin > 0 && melee.hp) hit(melee, 20, 'stone');
   if (melee && st.thorns && melee.hp) hit(melee, st.thorns, 'stone');
@@ -504,7 +507,7 @@ const angDiff = (a, b) => { let d = a - b; while (d > Math.PI) d -= 6.283; while
 function updateShots(dt) {
   const P = G.P, map = G.map;
   for (const s of G.shots) {
-    s.life -= dt; if (s.life <= 0) continue;
+    s.life -= dt; if (s.life <= 0) continue; VFX.trail(s, dt);
     if (s.spiral) { const q = s.spiral; q.t += dt; const rr = 1 + q.sp * q.t, a = q.a + q.t * 2.6; s.x = q.cx + Math.sin(a) * rr; s.z = q.cz + Math.cos(a) * rr; }
     else {
       if (s.home) { let best = null, bd = 10; for (const e of G.foes) { if (e.dead || e.rise > 0 || s.hits.has(e)) continue; const dd = Math.hypot(e.x - s.x, e.z - s.z); if (dd < bd) { bd = dd; best = e; } }
@@ -582,21 +585,23 @@ export function draw() {
   if (P && P.mend) fx.ring(P.x, P.z, .9 + Math.sin(t * 6) * .08, '#ff6a8a', .2);
   if (P && P.rage > 0) fx.halo(P.x, .05, P.z, 1.3, '#d0303a');
   if (P && P.cyc) for (let i = 0; i < P.cyc.n; i++) { const a = t * 4 + i / P.cyc.n * 6.28; fx.crescent(P.x + Math.sin(a) * 1.9, .8, P.z + Math.cos(a) * 1.9, .7, P.cyc.col, a + 1.57); }
-  for (const m of G.met) { const k = 1 - m.t / m.T; fx.ring(m.x, m.z, m.r, m.col); fx.disc(m.x, m.z, m.r * k, m.col); fx.orb(m.x + (1 - k) * 3, .5 + (1 - k) * 12, m.z - (1 - k) * 2, .45, m.col); fx.halo(m.x + (1 - k) * 3, .5 + (1 - k) * 12, m.z - (1 - k) * 2, .9, m.col); }
+  for (const m of G.met) { const k = 1 - m.t / m.T; fx.ring(m.x, m.z, m.r, m.col); fx.disc(m.x, m.z, m.r * k, m.col); VFX.head({ x: m.x + (1 - k) * 3, y: .5 + (1 - k) * 12, z: m.z - (1 - k) * 2, size: .55, col: m.col, rune: m.rune }, t); VFX.trail({ x: m.x + (1 - k) * 3, y: .5 + (1 - k) * 12, z: m.z - (1 - k) * 2, size: .7, vx: 0, vz: 0, rune: 'flame' }, G.dtFx || .016); }
   for (const w of G.wells) { for (let i = 0; i < 3; i++) fx.ring(w.x, w.z, w.r * (((t * .8 + i / 3) % 1)), '#b9a6ff'); fx.orb(w.x, 1, w.z, .35, '#e8dcff'); fx.halo(w.x, .05, w.z, 1.6, '#7a5aff'); }
   // a burning forest: flames on the trees nearest you
-  if (G.map && G.map.fires && P) { let n = 0; for (const f of G.map.fires) { if (Math.abs(f.x - P.x) > 16 || Math.abs(f.z - P.z) > 14 || n > 60) continue; n++; fx.flame(f.x + Math.sin(t * 5 + f.x) * .15, f.z, f.s * (.8 + .25 * Math.sin(t * 9 + f.z)), '#ff7a2a'); } }
+  if (G.map && G.map.fires && P) { let n = 0; for (const f of G.map.fires) { if (Math.abs(f.x - P.x) > 16 || Math.abs(f.z - P.z) > 14 || n > 60) continue; n++; VFX.burning(f.x + Math.sin(t * 5 + f.x) * .15, (f.y || 0) + f.s * .6, f.z, f.s * (.8 + .25 * Math.sin(t * 9 + f.z)), '#ff7a2a', G.dtFx || .016); } }
   for (const b of G.beams) { const dx = Math.sin(b.a), dz = Math.cos(b.a); if (b.warm > 0) { for (let i = 1; i <= 10; i++) fx.disc(b.x + dx * i * 1.5, b.z + dz * i * 1.5, .3, '#ff4a3a'); } else { for (let i = 1; i <= 15; i++) fx.orb(b.x + dx * i, 1.2, b.z + dz * i, .3, i % 2 ? '#e8dcff' : '#9ae8f0'); fx.wall(b.x + dx * b.len / 2, b.z + dz * b.len / 2, b.len, 1.6, b.a + Math.PI / 2, '#c8f4ff'); } }
   for (const e of G.foes) { if (e.dead) continue; const y = e.rise > 0 ? -e.rise * 1.6 : 0;
     if (FOES[e.type].kit === 'wyrm') { if (e.parts) { for (let i = e.parts.length - 1; i >= 1; i--) { const p = e.parts[i]; if (p.y > -.6) RD.draw('s:wyrmseg', p.x, p.y, p.z, G.t, 1 - i * .05, 0, 0, 0, e.fl * 6); } if (e.y > -.6) RD.draw('s:wyrmhead', e.x, e.y, e.z, e.face || 0, 1, 0, 0, 0, e.fl * 6); } continue; } RD.draw(e.kind, e.x, y, e.z, e.face, e.scale, e.ph, e.mv, e.at, e.fl * 6 + (e.stun > 0 ? .25 : 0));
-    if (e.elite) fx.ring(e.x, e.z, e.r * 1.6, ELITE_AFFIX[e.aff].col); if (e.burn) fx.flame(e.x, e.z, .5, '#ff7a2a'); if (e.slowT > 0) fx.ring(e.x, e.z, e.r * 1.3, '#b9a6ff', .1); }
+    if (e.elite) fx.ring(e.x, e.z, e.r * 1.6, ELITE_AFFIX[e.aff].col); if (e.burn) VFX.burning(e.x, .2, e.z, .55, '#ff7a2a', (G.dtFx || .016) * .5); if (e.slowT > 0) fx.ring(e.x, e.z, e.r * 1.3, '#b9a6ff', .1); }
   if (G.fam) RD.draw('fam:' + G.fam.kind, G.fam.x, .6 + Math.sin(t * 3) * .15, G.fam.z, P.face, 1, t * 4, 0, 0, 0);
   for (const s of G.shots) { if (s.cres) fx.crescent(s.x, .9, s.z, s.size, s.col, s.ry);
     else if (s.storm) { for (let i = 0; i < 4; i++) { const a = t * 7 + i * 1.57; fx.orb(s.x + Math.sin(a) * s.size * .7, .6 + i * .3, s.z + Math.cos(a) * s.size * .7, .22, s.col); } fx.ring(s.x, s.z, s.size, s.col); }
     else if (s.streak) { const sp = Math.hypot(s.vx, s.vz) || 1; for (let i = 0; i < 4; i++) fx.orb(s.x - s.vx / sp * i * .35, .9, s.z - s.vz / sp * i * .35, s.size * (1 - i * .18), s.col); }
-    else { fx.orb(s.x, .9, s.z, s.size, s.col); fx.halo(s.x, .05, s.z, s.size * 2.5, s.col); } }
-  for (const h of G.hz) { if (h.wall || h.dps || h.edps) { for (let k = 0; k < 2; k++) fx.flame(h.x + Math.sin(t * 7 + k * 3 + h.x) * h.r * .4, h.z + Math.cos(t * 5 + k * 2 + h.z) * h.r * .4, (h.wall ? 1.4 : .7) * (.7 + .3 * Math.sin(t * 12 + k)), h.col); fx.disc(h.x, h.z, h.r, h.col); } }
+    else VFX.head(s, t);
+    if (s.cres || s.storm || s.streak) fx.light(s.x, 1, s.z, s.col, 5); }
+  for (const h of G.hz) { if (h.wall || h.dps || h.edps) { for (let k = 0; k < 2; k++) VFX.burning(h.x + Math.sin(t * 7 + k * 3 + h.x) * h.r * .4, 0, h.z + Math.cos(t * 5 + k * 2 + h.z) * h.r * .4, (h.wall ? 1.4 : .7) * (.7 + .3 * Math.sin(t * 12 + k)), h.col, (G.dtFx || .016) * .5); fx.disc(h.x, h.z, h.r, h.col); } }
   for (const tl of G.tele) { const k = 1 - tl.t / tl.T; if (tl.circle) { fx.disc(tl.x, tl.z, tl.r * k, tl.col || '#ff4a3a'); fx.ring(tl.x, tl.z, tl.r, tl.col || '#ff4a3a'); } else if (tl.line) { for (let i = 1; i <= 6; i++) fx.disc(tl.x + Math.sin(tl.a) * i * tl.len / 6, tl.z + Math.cos(tl.a) * i * tl.len / 6, tl.w * .55, '#ff4a3a'); } else if (tl.cone) { for (let i = -2; i <= 2; i++) fx.disc(tl.x + Math.sin(tl.a + i * .35) * tl.r * .6, tl.z + Math.cos(tl.a + i * .35) * tl.r * .6, tl.r * .35 * (.5 + k * .5), '#ff4a3a'); } }
+  VFX.draw(t);
   for (const p of G.parts) { const k = p.t / p.T; if (p.chunk) { fx.chunk(p.x, p.y, p.z, p.s * Math.min(1, k * 3), p.col, p.rx, p.ry); continue; } if (p.stain) { fx.stain(p.x, p.z, p.r, p.col, Math.min(1, k * 2)); continue; } if (p.ring) fx.ring(p.x, p.z, p.r + (p.R - p.r) * (1 - k), p.col); else if (p.zap) { for (let i = 0; i <= 5; i++) fx.orb(p.x + (p.x2 - p.x) * i / 5 + (R0() - .5) * .3, 1 + (R0() - .5) * .3, p.z + (p.z2 - p.z) * i / 5, .08, p.col); } else fx.orb(p.x, p.y, p.z, p.s * k + .02, p.col); }
   for (const d of G.drops) { const bob = Math.sin(t * 4 + d.x) * .1;
     if (d.kind === 'xp') fx.gem(d.x, .35 + bob, d.z, .22, '#7ad8ff', t * 2); else if (d.kind === 'heal') { fx.orb(d.x, .45 + bob, d.z, .22, '#ff4a4a'); fx.halo(d.x, .05, d.z, .6, '#ff4a4a'); } else if (d.kind === 'gold') fx.coin(d.x, .2, d.z, .3, t * 3 + d.x);

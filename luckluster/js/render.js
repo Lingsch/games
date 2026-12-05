@@ -22,7 +22,7 @@ const uTime = R.time;
 const HEAD = `
 attribute float part; attribute vec3 pivot; attribute vec3 pivot2; attribute float glow; attribute vec4 aAnim;
 uniform float uTime; uniform vec4 uAmp; uniform float uBob; uniform float uOutline;
-varying float vGlow; varying float vFlash;
+varying float vGlow; varying float vFlash; varying float vMy;
 mat3 animR; mat3 animP; vec3 animT;
 mat3 rX(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,s,0.,-s,c);}
 mat3 rY(float a){float c=cos(a),s=sin(a);return mat3(c,0.,-s,0.,1.,0.,s,0.,c);}
@@ -61,8 +61,21 @@ vec3 transformed = animR*(position-pivot2)+animP*(pivot2-pivot)+pivot+animT;
 if(int(part+.5)==7){ transformed.y = pivot.y + (transformed.y-pivot.y)*(1.+.4*sin(uTime*15.+aAnim.x*3.+position.x*25.)); }
 transformed.y += abs(sin(aAnim.x))*uBob*min(aAnim.y,1.);
 transformed += normalize(animR*normal)*uOutline;
-vGlow=glow; vFlash=aAnim.w;`;
+vGlow=glow; vFlash=aAnim.w; vMy=transformed.y;`;
 const ramp = new THREE.DataTexture(new Uint8Array([80, 80, 80, 255, 160, 160, 160, 255, 220, 220, 220, 255, 255, 255, 255, 255]), 4, 1);
+const uHQ = { value: 1 };
+// high quality: a cool rim of light around every body, a bright cel highlight where the sun glances, and feet that sit darker
+const LOOKS = `
+#ifdef USE_INST_LOOK
+{ float rim=pow(1.-clamp(dot(geometryNormal,geometryViewDir),0.,1.),2.6);
+  float hi=0.; 
+  #if NUM_DIR_LIGHTS > 0
+  hi=smoothstep(.9,.93,dot(geometryNormal,normalize(directionalLights[0].direction+geometryViewDir)));
+  #endif
+  float ao=mix(.62,1.,smoothstep(.0,.55,vMy));
+  reflectedLight.directDiffuse*=mix(1.,ao,uHQ); reflectedLight.indirectDiffuse*=mix(1.,ao,uHQ);
+  reflectedLight.directDiffuse+=uHQ*(diffuseColor.rgb*.6+vec3(.12,.16,.24))*rim*.28 + uHQ*diffuseColor.rgb*hi*.22; }
+#endif`;
 ramp.minFilter = ramp.magFilter = THREE.NearestFilter; ramp.needsUpdate = true;
 function animMat(base, amp, bob, outline) {
   base.onBeforeCompile = s => {
@@ -70,11 +83,13 @@ function animMat(base, amp, bob, outline) {
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + HEAD)
       .replace('#include <beginnormal_vertex>', 'calcAnim();\nvec3 objectNormal = animR*vec3(normal);')
       .replace('#include <begin_vertex>', BODY);
-    if (!outline) s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vGlow; varying float vFlash;')
+    s.uniforms.uHQ = uHQ;
+    if (!outline && !base.isMeshDepthMaterial) s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n#define USE_INST_LOOK\nuniform float uHQ; varying float vGlow; varying float vFlash; varying float vMy;')
+      .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n' + LOOKS)
       .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.,.95,.85),vFlash*.85);')
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*vGlow*.9;');
   };
-  base.customProgramCacheKey = () => outline ? 'llO' : 'llA';
+  base.customProgramCacheKey = () => outline ? 'llO' : base.isMeshDepthMaterial ? 'llD' : 'llA';
   return base;
 }
 const OUT = '#120d0a';
@@ -85,6 +100,7 @@ function makeKind(key, geo, amp, bob, thick, max = 64) {
   const ol = new THREE.InstancedMesh(geo, animMat(new THREE.MeshBasicMaterial({ color: OUT, side: THREE.BackSide }), amp, bob, thick), max);
   ol.instanceMatrix = mesh.instanceMatrix; mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   for (const m of [mesh, ol]) { m.frustumCulled = false; m.count = 0; R.scene.add(m); }
+  mesh.castShadow = mesh.receiveShadow = true; mesh.customDepthMaterial = animMat(new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }), amp, bob, 0);
   return R.kinds[key] = { mesh, ol, anim: geo.attributes.aAnim, n: 0, max, geo };
 }
 const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), SC = new THREE.Vector3(), UPV = new THREE.Vector3(0, 1, 0);
@@ -101,6 +117,8 @@ const AMP = { person: [[.6, .4, 1.6, .15], .05, .03], boar: [[.8, 0, 0, .4], .06
   wasp: [[0, 0, 0, .3], 0, .025], spider: [[.9, 0, 0, 0], .03, .03], harpy: [[.5, 1.2, 1.2, .3], 0, .03], treant: [[.45, .35, 1.4, .2], .05, .04], golempet: [[.45, .4, 1.6, .15], .05, .04],
   giant16: [[.3, .25, 1, .06], .02, .012], salamander16: [[.8, 0, 0, .3], .03, .03], prop: [[0, 0, 0, 0], 0, .03], pet: [[0, .4, 1, .1], .02, .025] };
 const plain = { learn: null, race: null, skinTo: null, skinFrom: null, hue: 0, pal: null, ghost: 0, ink: false };
+// high quality builds every model smooth and at full detail, with richer colour; low keeps the art kit's faceted low-poly cut
+const sty = (det, o = {}) => ({ ...plain, det: R.hq ? Math.min(1, det * 1.9) : det, facet: 1, sat: R.hq ? 1.18 : 1.05, ...o });
 
 // ---- the hero, from the character creator
 export const LOOK = {
@@ -113,17 +131,39 @@ export const LOOK = {
 };
 export function heroGeo(look) {
   const L = look, race = L.race || 'human', face = LOOK.faces[L.face || 0], rb = LOOK.robes[L.robe || 0], skin = (LOOK.skins[race] || LOOK.skins.human)[L.skin || 0];
-  setStyle({ ...plain, det: .4, race: race === 'human' ? null : race });
+  setStyle(sty(.4, { race: race === 'human' ? null : race, ...(R.hq ? { hand: 1.25, foot: 1.45 } : {}) }));
   const hs = LOOK.hairStyles[L.hairStyle || 0];
   const fig = folk({ robe: 1, c1: rb[0], c2: rb[1], c3: rb[2], skin, hair: LOOK.hair[L.hair || 0], hairStyle: hs === 'short' ? undefined : hs, beard: face.beard, beardC: LOOK.hair[L.hair || 0], jaw: face.jaw, brow: face.brow, mouth: face.mouth, scar: face.scar, iris: '#3a5a8a', right: 'staff', mantle: rb[1], hat: L.hood ? 'hood' : undefined, hatC: rb[1] });
   if (race !== 'human') raceDress(fig, race);
+  if (R.hq) wizardKit(fig, rb);
   const geo = bake(fig, 1.1); setStyle(plain);
   if (race !== 'human') { const r = RACE[race]; for (const n of ['position', 'pivot', 'pivot2']) { const at = geo.attributes[n]; for (let i = 0; i < at.count; i++) at.setXYZ(i, at.getX(i) * r.sx, at.getY(i) * r.sy, at.getZ(i) * r.sx); } geo.computeBoundingSphere(); }
   return geo;
 }
-let heroLook = '';
+// the Luckluster wizard's own kit, added to the art kit's figure: a glowing rune crystal held in a forked staff head,
+// a belt with pouches, a ledger book and a guild coin, and rune sigils stitched on the robe's hem
+function wizardKit(fig, rb) {
+  fig.updateMatrixWorld(true); let staff = null;
+  fig.traverse(o => { if (!staff && o.isGroup && Math.abs(o.rotation.x - .95) < .001 && Math.abs(o.rotation.z + .55) < .001) staff = o; });
+  const glowC = rb[2], wood = mat('#4a3020'), brass = mat('#c9a04a'), lea = mat('#5c3b22'), lea2 = mat('#3e2716');
+  if (staff) { const top = 1.5 * .62; const last = staff.children[staff.children.length - 1]; if (last && last.isMesh) staff.remove(last);
+    for (let i = 0; i < 3; i++) { const a = i / 3 * Math.PI * 2; A(staff, cone(.018, .2, 5), wood, Math.cos(a) * .05, top + .08, Math.sin(a) * .05, Math.sin(a) * .5, 0, -Math.cos(a) * .5); }
+    A(staff, tor(.04, .012), brass, 0, top + .01, 0, Math.PI / 2);
+    tag(7, A(staff, new THREE.OctahedronGeometry(.075), mat(glowC, 1), 0, top + .14, 0, 0, 0, 0, 1, 1.5, 1));
+    A(staff, tor(.03, .008), brass, 0, top - .25, 0, Math.PI / 2); }
+  // belt, pouches, a book and the guild's coin, at the waist
+  const box3 = new THREE.Box3().setFromObject(fig), hgt = box3.max.y - box3.min.y, wy = box3.min.y + hgt * .47, wr = .3;
+  A(fig, tor(wr, .03), lea2, 0, wy, 0, Math.PI / 2, 0, 0, 1, 1.15, 1);
+  A(fig, box(.07, .06, .03), brass, 0, wy, wr * 1.12);
+  A(fig, box(.1, .12, .07), lea, wr * .82, wy - .07, wr * .55, 0, -.6, 0); A(fig, box(.1, .03, .075), lea2, wr * .82, wy - .01, wr * .55, 0, -.6, 0);
+  A(fig, box(.08, .1, .06), lea, -wr * .9, wy - .06, wr * .35, 0, .8, 0);
+  A(fig, box(.13, .16, .05), mat('#6a1c24'), -wr * .95, wy - .1, -wr * .2, 0, 1.5, .1); A(fig, box(.12, .15, .055), mat('#efe6cf'), -wr * .97, wy - .1, -wr * .2, 0, 1.5, .1);
+  tag(0, A(fig, cyl(.04, .04, .012, 10), mat('#ffcf3a', 1), wr * .2, wy - .09, wr * 1.05, Math.PI / 2, 0, 0));
+  for (let i = 0; i < 6; i++) { const a = -1.1 + i * .44; A(fig, box(.05, .05, .01), mat(glowC, 1), Math.sin(a) * .45, box3.min.y + .1, Math.cos(a) * .45, 0, a, Math.PI / 4); }
+}
+let heroLook = '', lastLook = null;
 export function setHero(look) {
-  const j = JSON.stringify(look); if (j === heroLook && R.kinds.hero) return; heroLook = j;
+  const j = JSON.stringify(look); if (j === heroLook && R.kinds.hero) return; heroLook = j; lastLook = look;
   const old = R.kinds.hero; if (old) { R.scene.remove(old.mesh, old.ol); old.geo.dispose(); delete R.kinds.hero; }
   const a = AMP.person; makeKind('hero', heroGeo(look), a[0], a[1], a[2], 2);
 }
@@ -131,14 +171,14 @@ export function setHero(look) {
 export function foeKind(model, anim, v = 0) {
   const b = BEASTS[model]; const nv = b && b[2] ? b[2] : 0, vv = nv ? v % nv : -1, key = 'f:' + model + (vv < 0 ? '' : '#' + vv);
   if (R.kinds[key]) return key;
-  setStyle({ ...plain, det: anim === 'person' ? .34 : .4 });
-  let geo; try { geo = bake(b[0](vv), 1); } catch (e) { console.warn('model', model, e); setStyle({ ...plain, det: .34 }); geo = bake(folk({ bones: 1, c1: '#e6dcc2', skin: '#e6dcc2', right: 'sword' }), 1.1); }
+  setStyle(sty(anim === 'person' ? .34 : .4));
+  let geo; try { geo = bake(b[0](vv), 1); } catch (e) { console.warn('model', model, e); setStyle(sty(.34)); geo = bake(folk({ bones: 1, c1: '#e6dcc2', skin: '#e6dcc2', right: 'sword' }), 1.1); }
   setStyle(plain); const a = AMP[anim] || AMP.person; makeKind(key, geo, a[0], a[1], a[2], 96); return key;
 }
 // familiars: the MMO's wisp and flame elementals, small
 export function familiarKind(id) {
   const key = 'fam:' + id; if (R.kinds[key]) return key;
-  setStyle({ ...plain, det: .4 }); let g;
+  setStyle(sty(.4)); let g;
   let k = .38;
   try { if (id === 'sprite') g = elFlame(); else if (id === 'tide') g = elWave(); else if (id === 'storm') g = elCloud(); else if (id === 'sapling') { g = petSapling(); k = .32; } else if (id === 'pebble') { g = petGuardian(); k = .3; } else g = elWisp(); }
   catch (e) { g = new THREE.Group(); A(g, sph(.3), mat('#c8ffb0', 1), 0, .6, 0); }
@@ -162,17 +202,65 @@ let FX;
 export const fx = {
   orb: (x, y, z, r, col) => put(FX.orb, x, y, z, r, r, r, col),
   halo: (x, y, z, r, col) => put(FX.halo, x, y, z, r, r, r, col, -Math.PI / 2),
-  ring: (x, z, r, col, y = .06) => put(FX.ring, x, y, z, r, r, r, col, -Math.PI / 2),
-  disc: (x, z, r, col, y = .05) => put(FX.disc, x, y, z, r, r, r, col, -Math.PI / 2),
+  ringA: (x, z, r, col, a, y = .1) => { COL.set(col).multiplyScalar(a); put(FX.ring, x, y, z, r, r, r, COL, -Math.PI / 2); },
+  ring: (x, z, r, col, y = .1) => put(FX.ring, x, y, z, r, r, r, col, -Math.PI / 2),
+  disc: (x, z, r, col, y = .09) => put(FX.disc, x, y, z, r, r, r, col, -Math.PI / 2),
   crescent: (x, y, z, r, col, ry) => put(FX.cres, x, y, z, r, r, r, col, 0, ry),
   gem: (x, y, z, s, col, ry) => put(FX.gem, x, y, z, s, s * 1.4, s, col, 0, ry),
   coin: (x, y, z, s, ry) => put(FX.coin, x, y, z, s, s * .35, s, '#ffcf3a', Math.PI / 2, ry),
   beam: (x, z, h, col, w = .35) => put(FX.beam, x, h / 2, z, w, h, w, col),
   wall: (x, z, w, h, ry, col) => put(FX.wall, x, h / 2, z, w, h, 1, col, 0, ry),
-  flame: (x, z, s, col) => put(FX.flame, x, s * .5, z, s * .5, s, s * .5, col),
+  flame: (x, z, s, col, y0 = 0) => { if (SPR) { const sd = (x * 1.37 + z * 2.11) % 1; sprite(3, x, y0 + s * .55, z, s * .62, col, 1, 0, .35, sd); sprite(3, x + .1, y0 + s * .4, z, s * .42, col, .9, 0, .25, sd + .5); sprite(0, x, y0 + s * .35, z, s * 1.1, col, .25); light(x, y0 + s * .7, z, col, 3 * s); } else put(FX.flame, x, y0 + s * .5, z, s * .5, s, s * .5, col); },
+  glow: (x, y, z, s, col, a = 1) => sprite(0, x, y, z, s, col, a),
+  spark: (x, y, z, s, col, a = 1, rot = 0, st = 0) => sprite(1, x, y, z, s, col, a, rot, st),
+  smoke: (x, y, z, s, col, a = .5, seed = 0) => sprite(2, x, y, z, s, col, a, 0, 0, seed),
+  fire: (x, y, z, s, col, a = 1, seed = 0) => sprite(3, x, y, z, s, col, a, 0, .35, seed),
+  shock: (x, y, z, s, col, a = 1) => sprite(4, x, y, z, s, col, a),
+  light,
   chunk: (x, y, z, s, col, rx, ry) => put(FX.chunk, x, y, z, s, s * .7, s, col, rx, ry),
-  stain: (x, z, r, col, k) => put(FX.stain, x, .03, z, r * (.6 + .4 * k), r * (.6 + .4 * k), r * (.6 + .4 * k), col, -Math.PI / 2),
+  stain: (x, z, r, col, k) => put(FX.stain, x, .07, z, r * (.6 + .4 * k), r * (.6 + .4 * k), r * (.6 + .4 * k), col, -Math.PI / 2),
 };
+
+// ---- soft sprites: camera-facing quads for glow, sparks, smoke, dust and flame, each shaped in the shader
+const SPR_VS = `attribute vec4 iPos; attribute vec4 iCol; attribute vec4 iExt; uniform float uTime; varying vec2 vUv; varying vec4 vCol; varying vec3 vExt;
+void main(){ vec4 mv=viewMatrix*vec4(iPos.xyz,1.); vec2 c=position.xy; c.y*=1.+iExt.w; float cs=cos(iExt.y),sn=sin(iExt.y); c=vec2(c.x*cs-c.y*sn,c.x*sn+c.y*cs);
+  mv.xy+=c*iPos.w; gl_Position=projectionMatrix*mv; vUv=position.xy; vCol=iCol; vExt=iExt.xyz; }`;
+const SPR_FS = `uniform float uTime; varying vec2 vUv; varying vec4 vCol; varying vec3 vExt;
+float h21(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+float vn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y); }
+float fbm(vec2 p){ return vn(p)*.55+vn(p*2.1+3.7)*.3+vn(p*4.3+7.1)*.15; }
+void main(){ int k=int(vExt.x+.5); float d=length(vUv), sd=vExt.z; vec3 c=vCol.rgb; float a=0.;
+  if(k==0){ a=exp(-d*d*3.2); c=mix(c,vec3(1.),exp(-d*d*28.)*.8); }                       // glow: soft, white-hot middle
+  else if(k==1){ a=pow(max(0.,1.-d),3.); c=mix(c,vec3(1.),pow(max(0.,1.-d*2.),2.)); }  // spark: small and sharp
+  else if(k==2){ float n=fbm(vUv*1.6+sd*7.+vec2(0.,-uTime*.25)); a=smoothstep(1.,.15,d+(n-.5)*.7)*(.55+.45*n); }  // smoke and dust
+  else if(k==3){ vec2 u=vUv; float y=u.y*.5+.5; float n=fbm(vec2(u.x*1.7+sd*9.,u.y*1.3-uTime*2.6+sd*5.));          // a flame tongue
+    float w=(1.-y)*.95*(.75+.5*n)+.04; float e=abs(u.x+(n-.5)*.5*y)/w; float body=smoothstep(1.,.25,e)*smoothstep(1.,.55+.35*n,y)*smoothstep(-.02,.15,y);
+    vec3 hot=mix(vec3(1.,.97,.8),c,smoothstep(.0,.55,e+y*.6)); c=mix(hot,c*.45,smoothstep(.5,1.,y)); a=body; }
+  else if(k==4){ a=smoothstep(1.,.86,d)*smoothstep(.62,.84,d); }                          // a thin bright ring
+  gl_FragColor=vec4(c*vCol.a*a, vCol.a*a); }`;
+function spritePool(max, add) {
+  const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
+  const at = (n) => { const a = new THREE.InstancedBufferAttribute(new Float32Array(max * 4), 4); a.setUsage(THREE.DynamicDrawUsage); g.setAttribute(n, a); return a; };
+  const P = { pos: at('iPos'), col: at('iCol'), ext: at('iExt'), n: 0, max, g };
+  const m = new THREE.ShaderMaterial({ uniforms: { uTime }, vertexShader: SPR_VS, fragmentShader: SPR_FS, transparent: true, depthWrite: false,
+    blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: add ? THREE.OneFactor : THREE.OneMinusSrcAlphaFactor });
+  P.mesh = new THREE.Mesh(g, m); P.mesh.frustumCulled = false; P.mesh.renderOrder = add ? 4 : 3; g.instanceCount = 0; R.scene.add(P.mesh); return P;
+}
+let SPR;
+function sprite(kind, x, y, z, size, col, alpha = 1, rot = 0, stretch = 0, seed = 0) {
+  const P = kind === 2 ? SPR.smoke : SPR.glow; if (P.n >= P.max) return; const i = P.n++; COL.set(col);
+  P.pos.setXYZW(i, x, y, z, size); P.col.setXYZW(i, COL.r, COL.g, COL.b, alpha); P.ext.setXYZW(i, kind, rot, seed, stretch);
+}
+// a motion's direction on screen, for streaks: the angle to turn a sprite so it points along (vx, vy, vz)
+export function screenAngle(vx, vy, vz) { const d = R.portrait ? 17 : 13.5, h = R.portrait ? 20 : 14.5, L = Math.hypot(d, h); return Math.atan2(-vx, (vy * d - vz * h) / L); }
+// lights that spells carry: the strongest few near the player each frame (high only)
+const LIGHTS = []; let lightWant = [];
+function light(x, y, z, col, power) { if (R.hq) lightWant.push({ x, y, z, col, power }); }
+function placeLights(fx, fz) {
+  lightWant.sort((a, b) => b.power / (1 + Math.hypot(b.x - fx, b.z - fz) ** 2 * .02) - a.power / (1 + Math.hypot(a.x - fx, a.z - fz) ** 2 * .02));
+  for (let i = 0; i < LIGHTS.length; i++) { const L = LIGHTS[i], w = lightWant[i]; if (w) { L.position.set(w.x, w.y, w.z); L.color.set(w.col); L.intensity = w.power; } else L.intensity = 0; }
+  lightWant = [];
+}
 
 // ---- scene
 export function init(canvas) {
@@ -180,9 +268,11 @@ export function init(canvas) {
   gl.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); gl.outputColorSpace = THREE.SRGBColorSpace;
   const scene = new THREE.Scene(); scene.background = new THREE.Color('#1c2420'); scene.fog = new THREE.Fog('#1c2420', 22, 48);
   const cam = new THREE.PerspectiveCamera(48, 1, .5, 120);
-  scene.add(new THREE.HemisphereLight('#c8d8c0', '#2a2418', 1.5));
-  const sun = new THREE.DirectionalLight('#fff0d8', 1.6); sun.position.set(-8, 14, 6); scene.add(sun);
-  Object.assign(R, { gl, scene, cam });
+  const hemi = new THREE.HemisphereLight('#c8d8c0', '#2a2418', 1.5); scene.add(hemi);
+  const sun = new THREE.DirectionalLight('#fff0d8', 1.6); sun.position.set(-8, 14, 6); scene.add(sun, sun.target);
+  gl.shadowMap.type = THREE.PCFSoftShadowMap; sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -24, right: 24, top: 24, bottom: -24, near: 1, far: 70 }); sun.shadow.camera.updateProjectionMatrix(); sun.shadow.bias = -.0006; sun.shadow.normalBias = .04;
+  Object.assign(R, { gl, scene, cam, hemi, sun });
   FX = {
     orb: fxPool(new THREE.IcosahedronGeometry(1, 1), 400), halo: fxPool(new THREE.CircleGeometry(1, 16), 300, true, .35),
     ring: fxPool(new THREE.RingGeometry(.86, 1, 40), 120, true, .85), disc: fxPool(new THREE.CircleGeometry(1, 32), 80, false, .32),
@@ -192,30 +282,91 @@ export function init(canvas) {
     chunk: fxPool(new THREE.DodecahedronGeometry(.6, 0), 300, false), stain: fxPool(new THREE.CircleGeometry(1, 12), 60, false, .45),
   };
   FX.chunk.mesh.material = new THREE.MeshToonMaterial({ gradientMap: ramp }); FX.chunk.mesh.material.transparent = false;
+  FX.chunk.mesh.castShadow = true;
+  SPR = { glow: spritePool(2400, true), smoke: spritePool(900, false) };
+  for (let i = 0; i < 6; i++) { const L = new THREE.PointLight('#ffffff', 0, 9, 1.6); LIGHTS.push(L); scene.add(L); }
   FX.wall.mesh.material.side = THREE.DoubleSide; FX.beam.mesh.material.side = THREE.DoubleSide; FX.cres.mesh.material.side = THREE.DoubleSide;
-  resize(); addEventListener('resize', resize);
+  setQuality(R.quality || 'high'); addEventListener('resize', resize);
+}
+// ---- graphics setting. High: real shadows, stronger sun, sharper picture, glow, and a soft blur at the far edge of view.
+// Low: the original look (no shadows, no after-effects).
+export function setQuality(q) {
+  const was = R.hq; R.quality = q; R.hq = q !== 'low'; const gl = R.gl; uHQ.value = R.hq ? 1 : 0;
+  if (was !== undefined && was !== R.hq) { R.stale = 1;   // models are rebuilt in the new cut: the hero and guild stage now, everything else on the next floor
+    if (R.kinds.hero && lastLook) { heroLook = ''; setHero(lastLook); }
+    if (R.kinds.stage) { R.scene.remove(R.kinds.stage.mesh, R.kinds.stage.ol); delete R.kinds.stage; stageG = null; if (R.menu) menu(true); } }
+  gl.shadowMap.enabled = R.hq; R.sun.castShadow = R.hq; for (const L of LIGHTS) L.visible = R.hq;
+  R.hemi.intensity = R.hq ? 1.05 : 1.5; R.sun.intensity = R.hq ? 2.5 : 1.6; R.sun.color.set(R.hq ? '#ffe6c4' : '#fff0d8');
+  R.scene.traverse(o => { if (o.material) for (const m of [].concat(o.material)) m.needsUpdate = true; if (o.customDepthMaterial) o.customDepthMaterial.needsUpdate = true; });
+  if (R.hq && !PP) makePP(); resize();
+}
+// after-effects: draw the scene into a texture, then blur and brighten copies of it, then put it all on screen
+let PP = null;
+const VS = 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }';
+function makePP() {
+  const half = R.gl.extensions.has('EXT_color_buffer_float') || R.gl.extensions.has('EXT_color_buffer_half_float');
+  const mk = (samples = 0) => new THREE.WebGLRenderTarget(4, 4, { type: half ? THREE.HalfFloatType : THREE.UnsignedByteType, samples, depthBuffer: !!samples });
+  const sm = (fs, u) => new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: fs, uniforms: u, depthTest: false, depthWrite: false });
+  PP = { main: mk(4), half: mk(), q1: mk(), q2: mk(), e1: mk(), e2: mk(), cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), scene: new THREE.Scene(), hdr: half };
+  PP.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); PP.quad.frustumCulled = false; PP.scene.add(PP.quad);
+  PP.down = sm(`uniform sampler2D tSrc; uniform vec2 uTex; uniform float uThr; varying vec2 vUv;
+    void main(){ vec3 c=(texture2D(tSrc,vUv+uTex*vec2(-.5,-.5)).rgb+texture2D(tSrc,vUv+uTex*vec2(.5,-.5)).rgb+texture2D(tSrc,vUv+uTex*vec2(-.5,.5)).rgb+texture2D(tSrc,vUv+uTex*vec2(.5,.5)).rgb)*.25;
+      if(uThr>0.){ float l=max(c.r,max(c.g,c.b)); c*=smoothstep(uThr,uThr+.35,l); } gl_FragColor=vec4(c,1.); }`, { tSrc: { value: null }, uTex: { value: new THREE.Vector2() }, uThr: { value: 0 } });
+  PP.blur = sm(`uniform sampler2D tSrc; uniform vec2 uDir; varying vec2 vUv;
+    void main(){ vec3 c=texture2D(tSrc,vUv).rgb*.227; c+=(texture2D(tSrc,vUv+uDir*1.385).rgb+texture2D(tSrc,vUv-uDir*1.385).rgb)*.316; c+=(texture2D(tSrc,vUv+uDir*3.231).rgb+texture2D(tSrc,vUv-uDir*3.231).rgb)*.07; gl_FragColor=vec4(c,1.); }`, { tSrc: { value: null }, uDir: { value: new THREE.Vector2() } });
+  PP.comp = sm(`uniform sampler2D tMain, tBlur, tGlow; uniform float uGlow, uTilt; varying vec2 vUv;
+    vec3 srgb(vec3 c){ return mix(c*12.92, 1.055*pow(c,vec3(1./2.4))-.055, step(.0031308,c)); }
+    void main(){ vec3 c=texture2D(tMain,vUv).rgb, b=texture2D(tBlur,vUv).rgb;
+      float t=smoothstep(.6,1.,vUv.y)+smoothstep(.16,0.,vUv.y)*.55; c=mix(c,b,clamp(t*uTilt,0.,1.));
+      c+=texture2D(tGlow,vUv).rgb*uGlow;
+      vec2 d=vUv-.5; c*=1.-dot(d,d)*.75;
+      c=srgb(max(c,0.)); c=mix(vec3(dot(c,vec3(.299,.587,.114))),c,1.08); c=(c-.5)*1.05+.5;
+      gl_FragColor=vec4(c,1.); }`, { tMain: { value: null }, tBlur: { value: null }, tGlow: { value: null }, uGlow: { value: .9 }, uTilt: { value: 1 } });
+}
+function pass(mat, src, dst) { PP.quad.material = mat; if (src) mat.uniforms.tSrc.value = src.texture; R.gl.setRenderTarget(dst); R.gl.render(PP.scene, PP.cam); }
+function out(cam, tilt = 1) {
+  const gl = R.gl; if (!R.hq || !PP) { gl.setRenderTarget(null); gl.render(R.scene, cam); return; }
+  gl.setRenderTarget(PP.main); gl.render(R.scene, cam);
+  const D = PP.down.uniforms, B = PP.blur.uniforms;
+  D.uThr.value = 0; D.uTex.value.set(1 / PP.main.width, 1 / PP.main.height); pass(PP.down, PP.main, PP.half);
+  D.uTex.value.set(1 / PP.half.width, 1 / PP.half.height); pass(PP.down, PP.half, PP.q1);
+  B.uDir.value.set(1 / PP.q1.width, 0); pass(PP.blur, PP.q1, PP.q2); B.uDir.value.set(0, 1 / PP.q1.height); pass(PP.blur, PP.q2, PP.q1);
+  D.uThr.value = PP.hdr ? .85 : .72; pass(PP.down, PP.half, PP.e1); D.uThr.value = 0;
+  for (const k of [1, 2.2]) { B.uDir.value.set(k / PP.e1.width, 0); pass(PP.blur, PP.e1, PP.e2); B.uDir.value.set(0, k / PP.e1.height); pass(PP.blur, PP.e2, PP.e1); }
+  const C = PP.comp.uniforms; C.tMain.value = PP.main.texture; C.tBlur.value = PP.q1.texture; C.tGlow.value = PP.e1.texture; C.uTilt.value = tilt;
+  PP.quad.material = PP.comp; gl.setRenderTarget(null); gl.render(PP.scene, PP.cam);
 }
 function crescentGeo() { const s = new THREE.Shape(); s.absarc(0, 0, 1, -1.2, 1.2, false); s.absarc(-.35, 0, .82, 1.05, -1.05, true); const g = new THREE.ShapeGeometry(s, 16); g.rotateX(-Math.PI / 2); return g; }
 export function resize() {
-  const w = innerWidth, h = innerHeight; R.gl.setSize(w, h, false); R.cam.aspect = w / h; R.cam.updateProjectionMatrix(); R.portrait = h > w;
+  const w = innerWidth, h = innerHeight;
+  // high: as sharp as the screen allows, up to about 3.2 million pixels; low: as before
+  R.gl.setPixelRatio(R.hq ? Math.min(devicePixelRatio || 1, 3, Math.sqrt(3.2e6 / (w * h))) : Math.min(devicePixelRatio || 1, 2)); R.gl.setSize(w, h, false);
+  if (PP) { const v = R.gl.getDrawingBufferSize(new THREE.Vector2()), X = v.x, Y = v.y; PP.main.setSize(X, Y); PP.half.setSize(X >> 1, Y >> 1); for (const t of [PP.q1, PP.q2, PP.e1, PP.e2]) t.setSize(Math.max(1, X >> 2), Math.max(1, Y >> 2)); } R.cam.aspect = w / h; R.cam.updateProjectionMatrix(); R.portrait = h > w;
 }
 export function frame(t, focus, shake = 0) {
   uTime.value = t; const c = R.cam, dist = R.portrait ? 17 : 13.5, hgt = R.portrait ? 20 : 14.5, cd = Math.hypot(dist, hgt);
   R.scene.fog.near = cd + 2; R.scene.fog.far = cd + 26;
   c.position.set(focus.x + (Math.random() - .5) * shake, hgt, focus.z + dist + (Math.random() - .5) * shake); c.lookAt(focus.x, 0, focus.z + (R.portrait ? .5 : 0));
+  sunAt(focus.x, focus.z - (R.portrait ? 4 : 2));
   endKinds(); for (const k in FX) { const P = FX[k]; P.mesh.count = P.n; if (P.n) { P.mesh.instanceMatrix.needsUpdate = true; P.mesh.instanceColor.needsUpdate = true; } }
-  R.gl.render(R.scene, c); beginKinds(); for (const k in FX) FX[k].n = 0;
+  endSprites(); placeLights(focus.x, focus.z);
+  out(c); beginKinds(); for (const k in FX) FX[k].n = 0; for (const k in SPR) SPR[k].n = 0;
 }
 
+// the sun's shadow box follows the player, snapped to whole shadow texels so edges don't shimmer
+function endSprites() { for (const k in SPR) { const P = SPR[k]; P.g.instanceCount = P.n; if (P.n) { P.pos.needsUpdate = P.col.needsUpdate = P.ext.needsUpdate = true; } } }
+function sunAt(x, z) { const st = 48 / 2048, sx = Math.round(x / st) * st, sz = Math.round(z / st) * st; R.sun.position.set(sx - 16, 28, sz + 12); R.sun.target.position.set(sx, 0, sz); R.sun.target.updateMatrixWorld(); }
 // ---- the floor: ground, scenery and water for one generated map
 let level = null;
 export function clearLevel() {
+  if (R.stale) { R.stale = 0; for (const k of Object.keys(SCEN)) delete SCEN[k];
+    for (const k of Object.keys(R.kinds)) if (k.startsWith('f:') || k.startsWith('fam:')) { R.scene.remove(R.kinds[k].mesh, R.kinds[k].ol); R.kinds[k].geo.dispose(); delete R.kinds[k]; } }
   if (!level) return; for (const o of level.objs) { R.scene.remove(o); o.geometry && o.geometry.dispose(); }
   for (const k of level.kinds) { const K = R.kinds[k]; if (K) { R.scene.remove(K.mesh, K.ol); delete R.kinds[k]; } } level = null;
 }
 const SCEN = {};
 function scenGeo(name, S) {
-  if (SCEN[name]) return SCEN[name]; setStyle({ ...plain, det: .4 }); let g;
+  if (SCEN[name]) return SCEN[name]; setStyle(sty(.4)); let g;
   if (name.startsWith('tree')) g = treeOf(S, +name[4] || 0, +name[5] || 0);
   else if (name.startsWith('rock')) g = bigRock(S, S.stone, S.stone2, +name[4] || 0);
   else if (name.startsWith('grave')) g = headstone(S, +name[5] || 0);
@@ -282,36 +433,74 @@ export function scenKind(name, S, max) {
 const MARSH = { walk: ['#44503a', '#4a5640'], bog: '#14201c', specks: ['#2e3a28', '#5a6a44', '#3a3428', '#6a7a4a'], water: '#1e3a3a', fog: '#1c2420' };
 export function buildLevel(map, styleName, groundCol = MARSH) {
   clearLevel(); const S = STYLES[styleName] || STYLES.marsh, Gc = groundCol; level = { objs: [], kinds: [], S };
-  const { W, H, cells } = map, cv = document.createElement('canvas'), px = 8; cv.width = W * px; cv.height = H * px; const g = cv.getContext('2d');
+  const { W, H, cells } = map, hq = R.hq, cv = document.createElement('canvas'), px = hq ? 16 : 8; cv.width = W * px; cv.height = H * px; const g = cv.getContext('2d');
   g.fillStyle = Gc.bog; g.fillRect(0, 0, cv.width, cv.height);
   // bog water around everything, darker; walkable ground in mud and moss
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (cells[y * W + x] === 1) { g.fillStyle = (x * 7 + y * 13) % 5 ? Gc.walk[0] : Gc.walk[1]; g.fillRect(x * px - 2, y * px - 2, px + 4, px + 4); }
-  g.globalAlpha = .35; for (let i = 0; i < 4000; i++) { const x = Math.random() * cv.width, y = Math.random() * cv.height; g.fillStyle = Gc.specks[i % 4]; g.beginPath(); g.arc(x, y, 1 + Math.random() * 3, 0, 7); g.fill(); }
-  g.globalAlpha = .5; g.filter = 'blur(3px)'; g.drawImage(cv, 0, 0); g.filter = 'none'; g.globalAlpha = 1;
-  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshToonMaterial({ map: tex, gradientMap: ramp }));
-  ground.rotation.x = -Math.PI / 2; ground.position.set(W / 2, 0, H / 2); R.scene.add(ground); level.objs.push(ground);
+  const k = px / 8;
+  g.globalAlpha = .35; for (let i = 0; i < 4000 * k * k; i++) { const x = Math.random() * cv.width, y = Math.random() * cv.height; g.fillStyle = Gc.specks[i % 4]; g.beginPath(); g.arc(x, y, (1 + Math.random() * 3) * (hq ? 1.3 : 1), 0, 7); g.fill(); }
+  g.globalAlpha = .5; g.filter = `blur(${3 * k}px)`; g.drawImage(cv, 0, 0); g.filter = 'none'; g.globalAlpha = 1;
+  if (hq) groundDetail(g, cv, Gc);
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = R.gl.capabilities.getMaxAnisotropy();
+  // high: the ground has shape. Paths stay nearly flat with small bumps; off the path it sinks into pools (bog, glass)
+  // or rises into banks (Brannoch's ash), so the walkable ground reads as a path through something.
+  const hAt = hq ? heightField(map, Gc) : () => 0; level.hAt = hAt;
+  const pg = new THREE.PlaneGeometry(W, H, hq ? W * 2 : 1, hq ? H * 2 : 1);
+  if (hq) { const P = pg.attributes.position; for (let i = 0; i < P.count; i++) P.setZ(i, hAt(P.getX(i) + W / 2, H / 2 - P.getY(i))); pg.computeVertexNormals(); }
+  const ground = new THREE.Mesh(pg, new THREE.MeshToonMaterial({ map: tex, gradientMap: ramp }));
+  ground.rotation.x = -Math.PI / 2; ground.position.set(W / 2, 0, H / 2); ground.receiveShadow = true; R.scene.add(ground); level.objs.push(ground);
   // water pools in the bog, a little above the ground so they catch the light
-  const water = new THREE.Mesh(new THREE.PlaneGeometry(W + 60, H + 60), new THREE.MeshToonMaterial({ color: Gc.water, gradientMap: ramp, transparent: true, opacity: .55, emissive: Gc.fires ? '#3a0a00' : '#000000' }));
-  water.rotation.x = -Math.PI / 2; water.position.set(W / 2, -.05, H / 2); R.scene.add(water); level.objs.push(water);
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(W + 60, H + 60), new THREE.MeshToonMaterial({ color: Gc.water, gradientMap: ramp, transparent: true, opacity: hq ? .7 : .55, emissive: Gc.fires ? '#3a0a00' : Gc.glass && hq ? '#0a3a44' : '#000000' }));
+  water.rotation.x = -Math.PI / 2; water.position.set(W / 2, hq && !Gc.fires ? -.2 : -.05, H / 2); water.receiveShadow = true; R.scene.add(water); level.objs.push(water);
   // scenery kinds, sized to the counts the map wants
   const count = {}; for (const p of map.scenery) count[p.k] = (count[p.k] || 0) + 1;
   for (const k in count) { const key = scenKind(k, S, count[k]); const K = R.kinds[key]; K.static = 1; K.n = 0; }
-  for (const p of map.scenery) { const K = R.kinds['s:' + p.k]; Q.setFromAxisAngle(UPV, p.ry); M4.compose(V.set(p.x, 0, p.z), Q, SC.set(p.s, p.s, p.s)); K.mesh.setMatrixAt(K.n, M4); K.anim.setXYZW(K.n, p.x, 0, 0, 0); K.n++; }
+  for (const p of map.scenery) { const K = R.kinds['s:' + p.k]; Q.setFromAxisAngle(UPV, p.ry); M4.compose(V.set(p.x, hAt(p.x, p.z) - .04, p.z), Q, SC.set(p.s, p.s, p.s)); K.mesh.setMatrixAt(K.n, M4); K.anim.setXYZW(K.n, p.x, 0, 0, 0); K.n++; }
   for (const k in count) { const K = R.kinds['s:' + k]; K.mesh.count = K.ol.count = K.n; K.mesh.instanceMatrix.needsUpdate = true; K.anim.needsUpdate = true; }
   for (const k of ['chest', 'chestOpen', 'tablet', 'egg', 'stair']) scenKind(k, S, 12);
   for (const k of ['chest', 'chestOpen', 'tablet', 'egg', 'stair']) R.kinds['s:' + k].static = 0;
   scene().fog.color.set(Gc.fog); scene().background.set(Gc.fog);
   // a burning forest: some of the edge trees carry flames (drawn each frame near the player)
-  map.fires = Gc.fires ? map.scenery.filter((p, i) => p.k.startsWith('tree') && i % 3 === 0).map(p => ({ x: p.x, z: p.z, s: 1 + p.s * 1.2 })) : null;
+  map.fires = Gc.fires ? map.scenery.filter((p, i) => p.k.startsWith('tree') && i % 3 === 0).map(p => ({ x: p.x, z: p.z, y: hAt(p.x, p.z), s: 1 + p.s * 1.2 })) : null;
 }
+// smooth value noise, for the ground's shape
+function vnoise(x, z) { const xi = Math.floor(x), zi = Math.floor(z), fx = x - xi, fz = z - zi, h = (a, b) => { const n = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return n - Math.floor(n); };
+  const sx = fx * fx * (3 - 2 * fx), sz = fz * fz * (3 - 2 * fz), a = h(xi, zi), b = h(xi + 1, zi), c = h(xi, zi + 1), d = h(xi + 1, zi + 1);
+  return a + (b - a) * sx + (c - a) * sz + (a - b - c + d) * sx * sz; }
+function heightField(map, Gc) {
+  const { W, H, cells } = map, D = new Float32Array(W * H).fill(99), q = [];
+  for (let i = 0; i < W * H; i++) if (cells[i]) { D[i] = 0; q.push(i); }
+  for (let h = 0; h < q.length; h++) { const i = q[h], x = i % W, z = (i / W) | 0; for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const X = x + dx, Z = z + dz; if (X < 0 || Z < 0 || X >= W || Z >= H) continue; const j = Z * W + X; if (D[j] > D[i] + 1) { D[j] = D[i] + 1; q.push(j); } } }
+  const dAt = (x, z) => { x -= .5; z -= .5; const xi = Math.max(0, Math.min(W - 2, Math.floor(x))), zi = Math.max(0, Math.min(H - 2, Math.floor(z))), fx = Math.max(0, Math.min(1, x - xi)), fz = Math.max(0, Math.min(1, z - zi));
+    const a = D[zi * W + xi], b = D[zi * W + xi + 1], c = D[(zi + 1) * W + xi], d = D[(zi + 1) * W + xi + 1]; return (a * (1 - fx) + b * fx) * (1 - fz) + (c * (1 - fx) + d * fx) * fz; };
+  const rise = !!Gc.fires;
+  return (x, z) => { const d = dAt(x, z), n = vnoise(x * .45, z * .45), n2 = vnoise(x * 1.7 + 40, z * 1.7);
+    const bump = (n - .5) * .07 + (n2 - .5) * .03; if (d <= .5) return bump;
+    const s = Math.min(1, (d - .5) / 2.6), e = s * s * (3 - 2 * s), edge = Math.min(1, Math.min(x, z, W - x, H - z) / 3);
+    return rise ? bump + e * (.55 + .7 * n) * edge - (1 - edge) * .3 : bump - e * (.45 + .25 * n); };
+}
+// fine detail painted on the ground: grain, pebbles with a lit edge, and cracks (glass glints in Glasmuir)
+function groundDetail(g, cv, Gc) {
+  const W = cv.width, H = cv.height, img = g.getImageData(0, 0, W, H), d = img.data;
+  for (let i = 0; i < d.length; i += 4) { const n = (Math.random() - .5) * 18; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+  g.putImageData(img, 0, 0);
+  for (let i = 0; i < W * H / 900; i++) { const x = Math.random() * W, y = Math.random() * H, r = 1.5 + Math.random() * 3.5;
+    g.globalAlpha = .55; g.fillStyle = '#000'; g.beginPath(); g.ellipse(x + 1, y + 1.5, r, r * .7, 0, 0, 7); g.fill();
+    g.globalAlpha = .7; g.fillStyle = Gc.specks[i % 3]; g.beginPath(); g.ellipse(x, y, r, r * .7, 0, 0, 7); g.fill();
+    g.globalAlpha = .35; g.fillStyle = '#fff'; g.beginPath(); g.ellipse(x - r * .3, y - r * .3, r * .4, r * .25, 0, 0, 7); g.fill(); }
+  g.globalAlpha = .22; g.strokeStyle = '#000'; g.lineWidth = 1.2;
+  for (let i = 0; i < W * H / 9000; i++) { let x = Math.random() * W, y = Math.random() * H; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 5; k++) { x += (Math.random() - .5) * 26; y += (Math.random() - .5) * 26; g.lineTo(x, y); } g.stroke(); }
+  if (Gc.glass) { g.globalAlpha = .8; for (let i = 0; i < W * H / 1400; i++) { g.fillStyle = i % 3 ? '#e8fcff' : '#8ad8e8'; g.fillRect(Math.random() * W, Math.random() * H, 2, 2); } }
+  g.globalAlpha = 1;
+}
+export const groundAt = (x, z) => level && level.hAt ? level.hAt(x, z) : 0;
 const scene = () => R.scene;
 
 // ---- a stage for the character creator and the guild: the hero alone on a guild floor, turning slowly
 let stageG = null;
 export function menu(on) {
   R.menu = on;
-  if (on) { clearLevel(); if (!stageG) { stageG = new THREE.Group(); setStyle({ ...plain, det: .45 });
+  if (on) { clearLevel(); if (!stageG) { stageG = new THREE.Group(); setStyle(sty(.45));
       const g = new THREE.Group(), S = STYLES.crown; A(g, cyl(2.2, 2.4, .25, 24), mat('#3a3028'), 0, -.12, 0); A(g, cyl(1.7, 1.7, .27, 24), mat('#6a2a2a'), 0, -.1, 0); A(g, tor(1.7, .05), mat('#e8bd4c'), 0, .03, 0, Math.PI / 2);
       for (let i = 0; i < 5; i++) { const a = -1.1 + i * .55; A(g, cyl(.06, .07, .5, 6), mat('#f4ecd8'), Math.sin(a) * 2.6 - .4, .25, -Math.cos(a) * 2.6 - .6); tag(7, A(g, cone(.06, .18, 5), mat('#ffb347', 1), Math.sin(a) * 2.6 - .4, .58, -Math.cos(a) * 2.6 - .6)); }
       const w = new THREE.Group(); w.add(g); const geo = bake(w, 1); setStyle(plain); makeKind('stage', geo, ...AMP.prop, 1); }
@@ -322,5 +511,5 @@ export function frameMenu(t) {
   if (por) c.setViewOffset(w, h, 0, h * .26, w, h); else c.setViewOffset(w, h, w * (w > 900 ? .2 : .24), 0, w, h);
   c.position.set(0, 1.9, por ? 6.6 : 5.8); c.lookAt(0, .9, 0);
   draw('stage', 0, 0, 0, 0, 1); if (R.kinds.hero) draw('hero', 0, 0, 0, Math.sin(t * .4) * .6, 1, t * .8, 0, 0, 0);
-  endKinds(); for (const k in FX) FX[k].mesh.count = 0; R.gl.render(R.scene, c); beginKinds(); c.clearViewOffset();
+  sunAt(0, 0); endKinds(); for (const k in FX) FX[k].mesh.count = 0; for (const k in SPR) SPR[k].g.instanceCount = 0; placeLights(0, 0); out(c, 0); beginKinds(); c.clearViewOffset();
 }

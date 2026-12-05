@@ -66,7 +66,7 @@ export function makeFloor(seed, floor, last, opts = {}) {
     else if (n3 && r() < .1) S('tree' + Math.floor(r() * 3) + Math.floor(r() * 3), x + r(), z + r(), .6 + r() * .4);
   }
   // a glass desert: crystals and stones instead of trees, graves and barrows
-  if (opts.desert) for (const p of scenery) { if (p.k.startsWith('tree')) { if (r() < .8) { p.k = 'crystal'; p.s = .7 + r() * .7; } } else if (p.k.startsWith('grave')) { p.k = 'crystal'; p.s = .6 + r() * .5; } else if (p.k === 'mound') { p.k = 'rock1'; p.s = .9; } else if (p.k === 'bones' && r() < .5) p.k = 'shroom'; }
+  if (opts.desert) for (const p of scenery) { if (p.k.startsWith('tree')) { if (r() < .85) { p.k = 'crystal'; p.s = .7 + r() * .7; } else { p.k = 'rock' + Math.floor(r() * 3); p.s = .4 + r() * .3; } } else if (p.k.startsWith('grave')) { p.k = 'crystal'; p.s = .6 + r() * .5; } else if (p.k === 'mound') { p.k = 'rock1'; p.s = .9; } else if (p.k === 'bones' && r() < .5) p.k = 'shroom'; }
   return { W, H, cells: map, rooms, links: links.map(([a, b]) => [a.i, b.i]), scenery, seed, start: { x: rooms.find(x => x.type === 'start').cx, z: rooms.find(x => x.type === 'start').cz } };
 }
 
