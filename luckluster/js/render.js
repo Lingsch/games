@@ -64,6 +64,8 @@ transformed += normalize(animR*normal)*uOutline;
 vGlow=glow; vFlash=aAnim.w; vMy=transformed.y;`;
 const ramp = new THREE.DataTexture(new Uint8Array([80, 80, 80, 255, 160, 160, 160, 255, 220, 220, 220, 255, 255, 255, 255, 255]), 4, 1);
 const uHQ = { value: 1 };
+const RAMP_LOW = [80, 160, 220, 255], RAMP_HIGH = [150, 205, 250, 255];
+function setRamp(hq) { const d = ramp.image.data, v = hq ? RAMP_HIGH : RAMP_LOW; for (let i = 0; i < 4; i++) d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = v[i]; ramp.needsUpdate = true; }
 // high quality: a cool rim of light around every body, a bright cel highlight where the sun glances, and feet that sit darker
 const LOOKS = `
 #ifdef USE_INST_LOOK
@@ -72,7 +74,7 @@ const LOOKS = `
   #if NUM_DIR_LIGHTS > 0
   hi=smoothstep(.9,.93,dot(geometryNormal,normalize(directionalLights[0].direction+geometryViewDir)));
   #endif
-  float ao=mix(.62,1.,smoothstep(.0,.55,vMy));
+  float ao=mix(.78,1.,smoothstep(.0,.5,vMy));
   reflectedLight.directDiffuse*=mix(1.,ao,uHQ); reflectedLight.indirectDiffuse*=mix(1.,ao,uHQ);
   reflectedLight.directDiffuse+=uHQ*(diffuseColor.rgb*.6+vec3(.12,.16,.24))*rim*.28 + uHQ*diffuseColor.rgb*hi*.22; }
 #endif`;
@@ -118,7 +120,9 @@ const AMP = { person: [[.6, .4, 1.6, .15], .05, .03], boar: [[.8, 0, 0, .4], .06
   giant16: [[.3, .25, 1, .06], .02, .012], salamander16: [[.8, 0, 0, .3], .03, .03], prop: [[0, 0, 0, 0], 0, .03], pet: [[0, .4, 1, .1], .02, .025] };
 const plain = { learn: null, race: null, skinTo: null, skinFrom: null, hue: 0, pal: null, ghost: 0, ink: false };
 // high quality builds every model smooth and at full detail, with richer colour; low keeps the art kit's faceted low-poly cut
-const sty = (det, o = {}) => ({ ...plain, det: R.hq ? Math.min(1, det * 1.9) : det, facet: 1, sat: R.hq ? 1.18 : 1.05, ...o });
+const TOON = { head: .215, torso: .5, leg: .68, sw: .235, limb: .074, hand: 1.15, foot: 1.3, pauld: 1.0, eye: 1.35, weap: 1.05 };
+const BASE = { head: .19, torso: .52, leg: .62, sw: .29, limb: .1, hand: 1.6, foot: 1.7, pauld: 1.25, eye: 1.15, weap: 1.15 };
+const sty = (det, o = {}, person = 0) => ({ ...plain, ...BASE, ...(R.hq && person ? TOON : {}), det: R.hq ? Math.min(1, det * 1.9) : det, facet: 1, sat: R.hq ? 1.38 : 1.05, ...o });
 
 // ---- the hero, from the character creator
 export const LOOK = {
@@ -131,7 +135,7 @@ export const LOOK = {
 };
 export function heroGeo(look) {
   const L = look, race = L.race || 'human', face = LOOK.faces[L.face || 0], rb = LOOK.robes[L.robe || 0], skin = (LOOK.skins[race] || LOOK.skins.human)[L.skin || 0];
-  setStyle(sty(.4, { race: race === 'human' ? null : race, ...(R.hq ? { hand: 1.25, foot: 1.45 } : {}) }));
+  setStyle(sty(.4, { race: race === 'human' ? null : race }, 1));
   const hs = LOOK.hairStyles[L.hairStyle || 0];
   const fig = folk({ robe: 1, c1: rb[0], c2: rb[1], c3: rb[2], skin, hair: LOOK.hair[L.hair || 0], hairStyle: hs === 'short' ? undefined : hs, beard: face.beard, beardC: LOOK.hair[L.hair || 0], jaw: face.jaw, brow: face.brow, mouth: face.mouth, scar: face.scar, iris: '#3a5a8a', right: 'staff', mantle: rb[1], hat: L.hood ? 'hood' : undefined, hatC: rb[1] });
   if (race !== 'human') raceDress(fig, race);
@@ -152,14 +156,14 @@ function wizardKit(fig, rb) {
     tag(7, A(staff, new THREE.OctahedronGeometry(.075), mat(glowC, 1), 0, top + .14, 0, 0, 0, 0, 1, 1.5, 1));
     A(staff, tor(.03, .008), brass, 0, top - .25, 0, Math.PI / 2); }
   // belt, pouches, a book and the guild's coin, at the waist
-  const box3 = new THREE.Box3().setFromObject(fig), hgt = box3.max.y - box3.min.y, wy = box3.min.y + hgt * .47, wr = .3;
+  const box3 = new THREE.Box3().setFromObject(fig), hgt = box3.max.y - box3.min.y, wy = box3.min.y + hgt * .47, wr = .245;
   A(fig, tor(wr, .03), lea2, 0, wy, 0, Math.PI / 2, 0, 0, 1, 1.15, 1);
   A(fig, box(.07, .06, .03), brass, 0, wy, wr * 1.12);
   A(fig, box(.1, .12, .07), lea, wr * .82, wy - .07, wr * .55, 0, -.6, 0); A(fig, box(.1, .03, .075), lea2, wr * .82, wy - .01, wr * .55, 0, -.6, 0);
   A(fig, box(.08, .1, .06), lea, -wr * .9, wy - .06, wr * .35, 0, .8, 0);
   A(fig, box(.13, .16, .05), mat('#6a1c24'), -wr * .95, wy - .1, -wr * .2, 0, 1.5, .1); A(fig, box(.12, .15, .055), mat('#efe6cf'), -wr * .97, wy - .1, -wr * .2, 0, 1.5, .1);
   tag(0, A(fig, cyl(.04, .04, .012, 10), mat('#ffcf3a', 1), wr * .2, wy - .09, wr * 1.05, Math.PI / 2, 0, 0));
-  for (let i = 0; i < 6; i++) { const a = -1.1 + i * .44; A(fig, box(.05, .05, .01), mat(glowC, 1), Math.sin(a) * .45, box3.min.y + .1, Math.cos(a) * .45, 0, a, Math.PI / 4); }
+  for (let i = 0; i < 6; i++) { const a = -1.1 + i * .44; A(fig, box(.05, .05, .01), mat(glowC, 1), Math.sin(a) * .355, box3.min.y + .1, Math.cos(a) * .355, 0, a, Math.PI / 4); }
 }
 let heroLook = '', lastLook = null;
 export function setHero(look) {
@@ -171,8 +175,8 @@ export function setHero(look) {
 export function foeKind(model, anim, v = 0) {
   const b = BEASTS[model]; const nv = b && b[2] ? b[2] : 0, vv = nv ? v % nv : -1, key = 'f:' + model + (vv < 0 ? '' : '#' + vv);
   if (R.kinds[key]) return key;
-  setStyle(sty(anim === 'person' ? .34 : .4));
-  let geo; try { geo = bake(b[0](vv), 1); } catch (e) { console.warn('model', model, e); setStyle(sty(.34)); geo = bake(folk({ bones: 1, c1: '#e6dcc2', skin: '#e6dcc2', right: 'sword' }), 1.1); }
+  setStyle(sty(anim === 'person' ? .34 : .4, {}, anim === 'person' || anim === 'wraithlike'));
+  let geo; try { geo = bake(b[0](vv), 1); } catch (e) { console.warn('model', model, e); setStyle(sty(.34, {}, 1)); geo = bake(folk({ bones: 1, c1: '#e6dcc2', skin: '#e6dcc2', right: 'sword' }), 1.1); }
   setStyle(plain); const a = AMP[anim] || AMP.person; makeKind(key, geo, a[0], a[1], a[2], 96); return key;
 }
 // familiars: the MMO's wisp and flame elementals, small
@@ -296,7 +300,8 @@ export function setQuality(q) {
     if (R.kinds.hero && lastLook) { heroLook = ''; setHero(lastLook); }
     if (R.kinds.stage) { R.scene.remove(R.kinds.stage.mesh, R.kinds.stage.ol); delete R.kinds.stage; stageG = null; if (R.menu) menu(true); } }
   gl.shadowMap.enabled = R.hq; R.sun.castShadow = R.hq; for (const L of LIGHTS) L.visible = R.hq;
-  R.hemi.intensity = R.hq ? 1.05 : 1.5; R.sun.intensity = R.hq ? 2.5 : 1.6; R.sun.color.set(R.hq ? '#ffe6c4' : '#fff0d8');
+  R.hemi.intensity = R.hq ? 1.25 : 1.5; R.sun.intensity = R.hq ? 2.3 : 1.6; R.sun.color.set(R.hq ? '#fff0dc' : '#fff0d8');
+  R.hemi.color.set(R.hq ? '#d8e4ff' : '#c8d8c0'); R.hemi.groundColor.set(R.hq ? '#4a4070' : '#2a2418'); setRamp(R.hq);
   R.scene.traverse(o => { if (o.material) for (const m of [].concat(o.material)) m.needsUpdate = true; if (o.customDepthMaterial) o.customDepthMaterial.needsUpdate = true; });
   if (R.hq && !PP) makePP(); resize();
 }
@@ -320,7 +325,7 @@ function makePP() {
       float t=smoothstep(.6,1.,vUv.y)+smoothstep(.16,0.,vUv.y)*.55; c=mix(c,b,clamp(t*uTilt,0.,1.));
       c+=texture2D(tGlow,vUv).rgb*uGlow;
       vec2 d=vUv-.5; c*=1.-dot(d,d)*.75;
-      c=srgb(max(c,0.)); c=mix(vec3(dot(c,vec3(.299,.587,.114))),c,1.08); c=(c-.5)*1.05+.5;
+      c=srgb(max(c,0.)); c=mix(vec3(dot(c,vec3(.299,.587,.114))),c,1.16); c=(c-.5)*1.05+.5;
       gl_FragColor=vec4(c,1.); }`, { tMain: { value: null }, tBlur: { value: null }, tGlow: { value: null }, uGlow: { value: .9 }, uTilt: { value: 1 } });
 }
 function pass(mat, src, dst) { PP.quad.material = mat; if (src) mat.uniforms.tSrc.value = src.texture; R.gl.setRenderTarget(dst); R.gl.render(PP.scene, PP.cam); }
