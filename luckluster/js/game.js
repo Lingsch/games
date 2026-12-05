@@ -465,7 +465,7 @@ function wyrmAI(e, dt) {
   const P = G.P, rm = G.active, ph2 = e.hp < e.max * .5, k = ph2 ? .75 : 1, T = TIER(S.run.tier);
   if (ph2 && !e.ph2) { e.ph2 = 1; ev('bossPhase', { name: FOES.wyrm.name }); }
   e.hist = e.hist || []; if (!e.st) { e.st = 'under'; e.t = 1.2; e.y = -1; }
-  const clampRoom = () => { e.x = Math.max(rm.x0 + 1.5, Math.min(rm.x1 - 1.5, e.x)); e.z = Math.max(rm.z0 + 1.5, Math.min(rm.z1 - 1.5, e.z)); };
+  const clampRoom = () => { if (!rm) return; e.x = Math.max(rm.x0 + 1.5, Math.min(rm.x1 - 1.5, e.x)); e.z = Math.max(rm.z0 + 1.5, Math.min(rm.z1 - 1.5, e.z)); };
   const shards = n => { for (let i = 0; i < n; i++) eshot(e.x, e.z, i / n * 6.28 + R0(), 6.5, e.dmg * .6, '#9ae8f0', .3); burst(e.x, e.z, '#d8c08a', 18, .3); G.shake = Math.max(G.shake, .4); };
   if (e.st === 'under') { e.hidden = 1; e.y = -1; const a = Math.atan2(P.x - e.x, P.z - e.z); e.x += Math.sin(a) * 7 * dt; e.z += Math.cos(a) * 7 * dt; clampRoom();
     if (R0() < dt * 14) G.parts.push({ x: e.x + (R0() - .5), y: .1, z: e.z + (R0() - .5), vx: 0, vy: 1.5, vz: 0, t: .5, T: .5, col: '#d8c08a', s: .14 });
