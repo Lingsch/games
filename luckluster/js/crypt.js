@@ -222,3 +222,124 @@ export function scenery(kind, region) { const g = new T.Group(); seed = kind.len
     for (const s of [-1, 1]) { add(g, bx(.8, 1.0, .5), '#2a1c12', s * 1.9, .5, -2.2, 0, -s * .3); add(g, bx(.9, .06, .6), '#3a2616', s * 1.9, 1.02, -2.2, 0, -s * .3); for (let i = 0; i < 5; i++) add(g, cy(.07, .07, .03, 10), G('#ffc84a'), s * 1.9 + rr(-.25, .25), 1.07 + i * .012, -2.2 + rr(-.15, .15)); add(g, bx(.3, .06, .22), '#4a1418', s * 1.7, 1.08, -2.0, 0, .4); }
     for (let i = 0; i < 7; i++) { const a = -1.3 + i * .43, x = Math.sin(a) * 2.9, z = -Math.cos(a) * 2.6 - .2, h = .3 + (i % 3) * .14; add(g, cy(.05, .06, h, 6), '#d8cfb4', x, h / 2, z); add(J(g, 7, x, h, z), co(.04, .14, 5), G('#ffb347'), 0, .07, 0); } }
   return g; }
+
+// ======================================================================================================
+// THE GUILD STREET (Rod, 2026-12-05: "like Soda Dungeon"): the guild as a row of buildings at night, seen from the street.
+// Each building faces +z with its front at z=0 and its back at z=-5, centred on x=0, and is about 8 wide.
+const WALL = '#4a4540', WALL2 = '#38342f', TIMBER = '#2a1c12', ROOF = '#2a2626', ROOF2 = '#1e1b1c', TRIM = '#6b6259', DOOR = '#2a1a10';
+const WIN = '#ffb35a', DARKWIN = '#0a0a0c';
+function walls(g, w, h, d = 5, c = WALL) { add(g, bx(w, h, d), c, 0, h / 2, -d / 2); add(g, bx(w + .3, .5, d + .3), WALL2, 0, .25, -d / 2); add(g, bx(w + .2, .18, d + .2), TRIM, 0, h, -d / 2);
+  for (let y = .9; y < h - .3; y += .55) for (let x = -w / 2 + .3 + ((y * 2) % 1 ? .4 : 0); x < w / 2 - .3; x += .8) add(g, bx(.62, .04, .02), WALL2, x, y, .01); }   // courses of stone
+function roofPitch(g, w, h, y, d = 5.4, c = ROOF) { const s = new T.Shape(); s.moveTo(-w / 2 - .4, 0); s.lineTo(0, h); s.lineTo(w / 2 + .4, 0); s.lineTo(-w / 2 - .4, 0);
+  const r = add(g, new T.ExtrudeGeometry(s, { depth: d, bevelEnabled: false }), c, 0, y, -d + .2); add(g, bx(.14, .14, d + .2), ROOF2, 0, y + h, -d / 2 + .2); add(g, bx(w + .9, .12, .16), ROOF2, 0, y, .28); return r; }
+function windowAt(g, x, y, w, h, lit, arch = 1) { add(g, bx(w + .2, h + .2, .12), TRIM, x, y, .06); add(g, bx(w, h, .14), lit ? G(WIN) : DARKWIN, x, y, .07);
+  if (arch) add(g, cy(w / 2 + .1, w / 2 + .1, .14, 12, 1, false, 0, Math.PI), TRIM, x, y + h / 2, .06, Math.PI / 2, 0, Math.PI / 2);
+  if (arch) add(g, cy(w / 2, w / 2, .15, 12, 1, false, 0, Math.PI), lit ? G(WIN) : DARKWIN, x, y + h / 2, .07, Math.PI / 2, 0, Math.PI / 2);
+  add(g, bx(.04, h, .16), TIMBER, x, y, .08); add(g, bx(w, .04, .16), TIMBER, x, y, .08); if (!lit) { add(g, bx(w + .3, .1, .2), '#3a2a1a', x, y + .1, .14, 0, 0, .35); add(g, bx(w + .3, .1, .2), '#3a2a1a', x, y - .15, .14, 0, 0, -.3); } }
+function doorAt(g, x, w, h, open = 1, lit = 1) { add(g, bx(w + .4, h + .3, .2), TRIM, x, h / 2, .08); add(g, cy(w / 2 + .2, w / 2 + .2, .2, 14, 1, false, 0, Math.PI), TRIM, x, h, .08, Math.PI / 2, 0, Math.PI / 2);
+  add(g, bx(w, h, .22), open && lit ? G('#7a4a1e') : DOOR, x, h / 2, .09); add(g, cy(w / 2, w / 2, .22, 14, 1, false, 0, Math.PI), open && lit ? G('#7a4a1e') : DOOR, x, h, .09, Math.PI / 2, 0, Math.PI / 2);
+  if (!open) for (let i = 0; i < 3; i++) add(g, bx(w + .5, .16, .12), '#3a2a1a', x, .5 + i * .8, .25, 0, 0, (i % 2 ? .25 : -.2)); }
+function sign(g, x, y, emblem, col = '#c9983a') { add(g, cy(.03, .03, 1.1, 5), IRON, x + .45, y + .35, .55, 0, 0, Math.PI / 2); add(g, bx(.02, .3, .02), IRON, x + .2, y + .15, .55); add(g, bx(.02, .3, .02), IRON, x + .7, y + .15, .55);
+  const b = J(g, 0, x + .45, y - .25, .55); add(b, bx(.9, .6, .07), '#3a2416'); add(b, bx(.96, .66, .05), GOLD, 0, 0, -.01); emblem(b, col); }
+function lantern(g, x, y, z = .5) { add(g, bx(.04, .04, .5), IRON, x, y + .3, z - .2); add(g, bx(.18, .26, .18), IRON, x, y, z); add(g, bx(.13, .2, .19), G('#ffc070'), x, y, z); add(g, co(.13, .14, 4), IRON, x, y + .2, z, 0, .785); }
+// emblems for the hanging signs
+const EMB = {
+  hourglass: (b, c) => { add(b, co(.14, .2, 4), G('#7affd8'), 0, .1, .06, Math.PI); add(b, co(.14, .2, 4), G('#7affd8'), 0, -.1, .06); add(b, bx(.34, .03, .02), c, 0, .21, .05); add(b, bx(.34, .03, .02), c, 0, -.21, .05); },
+  key: (b, c) => { add(b, to(.09, .025), mat(c), -.18, 0, .05); add(b, bx(.34, .04, .02), mat(c), .07, 0, .05); add(b, bx(.04, .1, .02), mat(c), .18, -.06, .05); add(b, bx(.04, .07, .02), mat(c), .1, -.05, .05); },
+  scroll: (b, c) => { add(b, bx(.34, .42, .02), mat('#e6d6b2'), 0, 0, .05); for (let i = 0; i < 4; i++) add(b, bx(.24, .02, .02), mat('#3a2a18'), 0, .12 - i * .08, .06); add(b, sp(.05, 8, 6), mat('#8a1c16'), .1, -.15, .07); },
+  skull: (b, c) => { add(b, sp(.15, 12, 10), mat(BONE), 0, .03, .06); for (const s of [-1, 1]) add(b, sp(.04, 6, 6), '#050404', s * .06, .04, .18); add(b, bx(.14, .08, .08), mat(BONE), 0, -.1, .08); },
+  bottle: (b, c) => { add(b, sp(.13, 12, 10), G('#7aff7a'), 0, -.06, .06); add(b, cy(.04, .05, .14, 8), mat('#3a6a3a'), 0, .12, .06); add(b, cy(.05, .05, .04, 8), mat('#6a4a2a'), 0, .2, .06); },
+  scales: (b, c) => { add(b, bx(.03, .3, .02), mat(c), 0, 0, .05); add(b, bx(.4, .03, .02), mat(c), 0, .13, .05); for (const s of [-1, 1]) add(b, cy(.08, .02, .04, 10), mat(c), s * .18, -.02, .06); },
+  book: (b, c) => { add(b, bx(.36, .26, .06), mat('#6a1c24'), 0, 0, .05, 0, 0, .1); add(b, bx(.33, .23, .07), mat('#efe6cf'), .02, 0, .05, 0, 0, .1); add(b, bx(.03, .26, .08), mat(GOLD), -.16, .01, .06, 0, 0, .1); },
+  sack: (b, c) => { add(b, sp(.15, 10, 8), mat('#8a6a3a'), 0, -.04, .06, 0, 0, 0, 1, 1.1, .5); add(b, cy(.05, .08, .08, 8), mat('#6a4a2a'), 0, .13, .06); add(b, cy(.06, .06, .015, 10), G('#ffd060'), .08, -.06, .12, Math.PI / 2); },
+  compass: (b, c) => { add(b, to(.17, .02), mat(c), 0, 0, .05); add(b, co(.05, .3, 4), mat('#8a1c16'), 0, .08, .06); add(b, co(.05, .3, 4), mat('#d8d0b8'), 0, -.08, .06, Math.PI); },
+};
+export const GUILD_PLACES = [
+  { k: 'rewind', name: 'The Rewind Chamber', say: 'Where the guild brings you back.' },
+  { k: 'board', name: 'The Contract Hall', say: 'Work, posted by the guild.' },
+  { k: 'records', name: 'The Hall of Records', say: 'Every death, written down.' },
+  { k: 'vault', name: 'The Vault', say: 'Your gear and the guild bank.' },
+  { k: 'apoth', name: 'The Apothecary', say: 'Potions for your belt.' },
+  { k: 'count', name: 'The Counting House', say: 'Loans at fifty percent.' },
+  { k: 'archive', name: 'The Archive', say: 'Shelving and research.', lv: 2 },
+  { k: 'merchant', name: 'The Merchant', say: 'New stock after every return.', lv: 3 },
+  { k: 'gate', name: 'The Gate & Map Room', say: 'Travel to the regions.' },
+];
+GUILD_PLACES.forEach((p, i) => { p.x = i * 9.5; p.door = { rewind: 3.3, gate: 3.8, records: 2.6, merchant: 2.0 }[p.k] || 2.2; });
+export function building(k, locked) { const g = new T.Group(); seed = k.length * 31 + 7; const lit = !locked;
+  if (k === 'rewind') { walls(g, 7.4, 6.2, 5.5); add(g, cy(1.4, 1.4, .3, 24), WALL2, 0, 5.0, .05, Math.PI / 2); add(g, cy(1.2, 1.2, .32, 24), G('#2a9a88'), 0, 5.0, .06, Math.PI / 2);   // the rose window, lit by the rewind
+      for (let i = 0; i < 8; i++) add(g, bx(.06, 2.3, .34), TRIM, 0, 5.0, .07, 0, 0, i * .393); add(g, to(.5, .06), TRIM, 0, 5.0, .08);
+      doorAt(g, 0, 1.6, 2.6); for (const s of [-1, 1]) { add(g, cy(.32, .36, 6.0, 10), TRIM, s * 3.4, 3.0, .1); windowAt(g, s * 2.2, 2.2, .7, 1.6, lit); add(g, co(.5, 1.6, 8), ROOF, s * 3.4, 6.8, .1); }
+      roofPitch(g, 7.4, 2.6, 6.2, 5.6); add(g, bx(1.4, 3.2, 1.4), WALL, 0, 8.4, -2.4); add(g, co(1.1, 3.0, 4), ROOF, 0, 11.5, -2.4, 0, .785); add(g, bx(.9, 1.1, .1), G('#2a9a88'), 0, 8.8, -1.68);
+      for (let i = 0; i < 4; i++) add(g, bx(1.8 - i * .2, .2, .5), WALL2, 0, .1 + i * .2 - .55 * 0, .8 - i * .25); sign(g, 1.2, 3.6, EMB.hourglass); lantern(g, -1.3, 2.6); lantern(g, 1.3, 2.6); }
+  else if (k === 'board') { walls(g, 7.4, 3.8, 5, '#3e3a34'); for (let i = -3; i <= 3; i++) add(g, bx(.16, 3.8, .2), TIMBER, i * 1.2, 1.9, .05); add(g, bx(7.6, .18, .22), TIMBER, 0, 2.1, .06);
+      roofPitch(g, 7.4, 2.4, 3.8, 5.4); windowAt(g, -2.6, 2.9, .8, .8, lit, 0); windowAt(g, 2.6, 2.9, .8, .8, lit, 0); doorAt(g, -1.2, 1.2, 2.2);
+      const B = J(g, 0, 1.6, 0, .9); for (const s of [-1, 1]) add(B, cy(.06, .06, 2.4, 6), TIMBER, s * 1.0, 1.2, 0); add(B, bx(2.3, 1.4, .08), '#4a3420', 0, 1.6, 0); add(B, bx(2.6, .12, .4), ROOF, 0, 2.4, .1, .4);
+      for (let i = 0; i < 9; i++) add(B, bx(rr(.3, .5), rr(.3, .45), .02), mat(i % 4 ? '#e6d6b2' : '#d8c08a'), -.8 + (i % 4) * .52 + rr(-.05, .05), 1.95 - Math.floor(i / 4) * .45, .05, 0, 0, rr(-.15, .15));
+      sign(g, -2.9, 2.4, EMB.scroll); lantern(g, .3, 2.6); for (let i = 0; i < 3; i++) add(g, cy(.3, .3, .55, 10), '#3a2a1a', -3.3 + i * .5, .28, 1.1); }
+  else if (k === 'records') { add(g, bx(7, .5, 5.5), WALL2, 0, .25, -2.6); add(g, bx(6.4, .35, 4.8), WALL, 0, .65, -2.4); walls(g, 5.6, 4.4, 4.2, '#5a5650');
+      for (let i = 0; i < 4; i++) { const x = -2.25 + i * 1.5; if (i === 1 || i === 2) continue; add(g, cy(.24, .28, 3.6, 12), '#6a665e', x, 2.6, .6); add(g, bx(.6, .2, .6), TRIM, x, .9, .6); add(g, bx(.6, .2, .6), TRIM, x, 4.4, .6); }
+      for (const x of [-.75, .75]) add(g, cy(.24, .28, 3.6, 12), '#6a665e', x, 2.6, .6); add(g, bx(6.2, .45, 1.5), TRIM, 0, 4.7, .2);
+      const s = new T.Shape(); s.moveTo(-3.1, 0); s.lineTo(0, 1.3); s.lineTo(3.1, 0); s.lineTo(-3.1, 0); add(g, new T.ExtrudeGeometry(s, { depth: 1.6, bevelEnabled: false }), '#5a5650', 0, 4.9, -.6);
+      add(g, bx(1.6, 2.6, .1), '#020202', 0, 2.1, .05); add(g, bx(.5, .5, .04), G('#7affc0'), 0, 1.6, .08); EMB.skull(J(g, 0, 0, 5.4, .95), ''); roofPitch(g, 5.6, 1.5, 4.4, 4.2, ROOF2);
+      for (let i = 0; i < 6; i++) { const x = -3.6 + (i % 3) * .7 + (i > 2 ? 6.6 : 0) - (i > 2 ? 1.4 : 0), z = 1.4 + (i % 2) * .7; add(g, bx(.42, .7, .1), '#5e5a54', x, .35, z, -.06, 0, rr(-.1, .1)); }
+      for (let i = 0; i < 8; i++) { const x = rr(-2.8, 2.8), h = rr(.15, .35); add(g, cy(.04, .05, h, 6), mat('#d8cfb4'), x, .82 + h / 2, .9); add(J(g, 7, x, .82 + h, .9), co(.03, .1, 5), G('#ffb347'), 0, .05, 0); } }
+  else if (k === 'vault') { walls(g, 7.2, 4.2, 5, '#3a3836'); add(g, bx(7.6, .5, 5.4), '#2e2c2a', 0, 4.2, -2.5); for (let i = 0; i < 9; i++) add(g, bx(.5, .5, .6), '#3a3836', -3.4 + i * .85, 4.7, -.2);
+      add(g, cy(1.35, 1.35, .3, 28), '#2a2826', 0, 1.6, .1, Math.PI / 2); add(g, cy(1.15, 1.15, .36, 28), '#4a4440', 0, 1.6, .14, Math.PI / 2); for (let i = 0; i < 12; i++) add(g, sp(.07, 6, 5), mat(GOLD), Math.cos(i * .524) * .95, 1.6 + Math.sin(i * .524) * .95, .34);
+      for (let i = 0; i < 4; i++) add(g, bx(.1, 1.6, .1), mat(GOLD), 0, 1.6, .36, 0, 0, i * .785); add(g, cy(.22, .22, .2, 12), mat(GOLD), 0, 1.6, .38, Math.PI / 2);
+      for (const s of [-1, 1]) { add(g, bx(.22, .7, .12), G('#ffc84a'), s * 2.6, 2.8, .07); add(g, bx(.5, 1.0, .14), TRIM, s * 2.6, 2.8, .05); } sign(g, 2.0, 3.4, EMB.key); lantern(g, -2.0, 2.6); }
+  else if (k === 'apoth') { walls(g, 6.4, 4.6, 4.6, '#4e4a3e'); for (let i = -2; i <= 2; i++) add(g, bx(.14, 4.6, .2), TIMBER, i * 1.5, 2.3, .05); add(g, bx(6.6, .16, .2), TIMBER, 0, 2.4, .06);
+      roofPitch(g, 6.4, 2.6, 4.6, 5.0, '#2a2e26'); add(g, cy(.3, .36, 1.6, 8), WALL2, 2.0, 6.6, -2.4);   // crooked chimney
+      const bw = J(g, 0, 1.5, 1.4, .4); add(bw, bx(2.0, 1.2, .8), TIMBER); add(bw, bx(1.8, 1.0, .82), lit ? G('#2a4a2a') : DARKWIN);
+      if (lit) for (let i = 0; i < 9; i++) add(bw, sp(rr(.07, .12), 8, 6), G(['#7aff7a', '#ff6a8a', '#7ad8ff', '#ffd060'][i % 4]), -.7 + (i % 5) * .35, -.3 + Math.floor(i / 5) * .45, .35);
+      doorAt(g, -1.3, 1.1, 2.2); windowAt(g, -1.5, 3.6, .7, .7, lit, 0); windowAt(g, 1.6, 3.6, .7, .7, lit, 0); sign(g, -2.9, 2.8, EMB.bottle);
+      add(g, sp(.45, 12, 8, 0, 6.28, Math.PI / 2, Math.PI / 2), IRON, 2.4, .5, 1.4); add(g, cy(.4, .4, .05, 12), G('#7aff7a'), 2.4, .5, 1.4); for (let i = 0; i < 3; i++) add(g, cy(.02, .03, .5, 4), IRON, 2.4 + Math.sin(i * 2.1) * .35, .22, 1.4 + Math.cos(i * 2.1) * .35); }
+  else if (k === 'count') { walls(g, 5.6, 6.0, 4.6, '#4a463e'); roofPitch(g, 5.6, 2.2, 6.0, 5.0); for (let r = 0; r < 2; r++) for (const s of [-1, 1]) windowAt(g, s * 1.4, 2.6 + r * 2.0, .7, 1.1, lit);
+      doorAt(g, 0, 1.1, 2.2); add(g, bx(1.8, .14, .9), TRIM, 0, 2.7, .45); for (const s of [-1, 1]) add(g, cy(.06, .06, 1.2, 6), TRIM, s * .8, 2.1, .85);
+      sign(g, 1.5, 3.1, EMB.scales, '#ffd060'); lantern(g, -1.4, 2.4); for (let i = 0; i < 5; i++) add(g, cy(.12, .12, .05, 10), G('#ffd060'), -2.2 + rr(-.2, .2), .55 + i * .05, .9 + rr(-.1, .1)); add(g, bx(.6, .5, .5), '#3a2616', -2.2, .25, .9); }
+  else if (k === 'archive') { walls(g, 5.0, 7.4, 4.6, '#46424a'); add(g, cy(2.6, 2.6, .5, 8), TRIM, 0, 7.6, -2.3); add(g, co(2.8, 2.8, 8), ROOF, 0, 9.2, -2.3);
+      for (let r = 0; r < 3; r++) for (const s of [-1, 1]) { add(g, cy(.38, .38, .14, 14), TRIM, s * 1.3, 2.4 + r * 2.0, .06, Math.PI / 2); add(g, cy(.3, .3, .16, 14), lit ? G('#ffcf8a') : DARKWIN, s * 1.3, 2.4 + r * 2.0, .07, Math.PI / 2); if (!lit) add(g, bx(.9, .1, .2), '#3a2a1a', s * 1.3, 2.4 + r * 2.0, .15, 0, 0, .5); }
+      doorAt(g, 0, 1.1, 2.3, lit); sign(g, 1.0, 3.0, EMB.book); if (lit) lantern(g, -1.0, 2.6); else { for (let i = 0; i < 2; i++) add(g, to(.18, .03, 6.2832, 8), IRON, -.1 + i * .2, 1.2, .3, 0, 1.57); add(g, bx(.3, .36, .14), IRON, .1, 1.0, .32); }
+      for (let i = 0; i < 6; i++) add(g, bx(.5, .14, .36), mat(['#6a1c24', '#2a3a6a', '#3a5a2a'][i % 3]), 2.0 + rr(-.1, .1), .3 + i * .14, .7, 0, rr(-.3, .3)); }
+  else if (k === 'merchant') { walls(g, 6.8, 3.2, 4.4, '#423c34'); roofPitch(g, 6.8, 1.6, 3.2, 4.8); doorAt(g, 2.4, 1.0, 2.0, lit);
+      const aw = J(g, 0, -.6, 2.9, .2); for (let i = 0; i < 8; i++) add(aw, bx(.6, .06, 2.0), mat(i % 2 ? '#7a1c16' : '#d8c8a0'), -2.1 + i * .6, 0, .9, -.35); for (const s of [-1, 1]) add(g, cy(.06, .06, 2.4, 6), TIMBER, -.6 + s * 2.4, 1.2, 1.9);
+      add(g, bx(4.2, .9, 1.1), TIMBER, -.6, .45, 1.2); if (lit) for (let i = 0; i < 7; i++) add(g, i % 2 ? sp(.14, 8, 6) : bx(.26, .2, .22), mat(['#8a6a3a', '#5a6a7a', '#7a3a2a', GOLD][i % 4]), -2.3 + i * .55, 1.0, 1.2);
+      for (let i = 0; i < 3; i++) add(g, cy(.32, .28, .8, 10), '#4a3420', 2.8 - i * .1 + (i === 2 ? .7 : 0), .4, 1.3 + (i === 2 ? .5 : 0)); add(g, bx(.8, .7, .7), '#5a4028', -3.4, .35, 1.6, 0, .3); sign(g, 1.4, 2.6, EMB.sack); if (lit) lantern(g, .9, 2.5, 1.9);
+      if (!lit) { add(g, bx(4.4, 2.2, .1), '#2e2418', -.6, 1.3, 2.0); for (let i = 0; i < 3; i++) add(g, bx(4.6, .16, .14), '#3a2a1a', -.6, .6 + i * .7, 2.08, 0, 0, i % 2 ? .06 : -.05); } }
+  else if (k === 'gate') { for (const s of [-1, 1]) { add(g, bx(2.4, 7.4, 4.6), '#46423c', s * 3.0, 3.7, -2.3); add(g, bx(2.6, .5, 4.8), TRIM, s * 3.0, 7.4, -2.3); for (let i = 0; i < 3; i++) add(g, bx(.6, .6, .6), '#46423c', s * 3.0 - .8 + i * .8, 7.9, -.2); windowAt(g, s * 3.0, 5.4, .45, .9, lit); }
+      add(g, bx(3.6, 2.2, 4.6), '#46423c', 0, 6.3, -2.3); add(g, cy(1.8, 1.8, 4.6, 16, 1, false, 0, Math.PI), '#46423c', 0, 5.2, -2.3, Math.PI / 2, 0, Math.PI / 2);
+      add(g, bx(3.6, 5.2, .1), '#060608', 0, 2.6, -3.0); for (let i = 0; i < 7; i++) add(g, bx(.08, 1.4, .08), IRON, -1.5 + i * .5, 4.6, .1); add(g, bx(3.4, .08, .08), IRON, 0, 4.0, .1);   // the portcullis, raised
+      const T2 = J(g, 0, 0, 0, -1.6); add(T2, cy(1.0, 1.1, .9, 16), TIMBER, 0, .45, 0); add(T2, cy(.95, .95, .05, 20), mat('#c8b48a'), 0, .92, 0); for (let i = 0; i < 6; i++) add(T2, bx(rr(.2, .4), .02, rr(.15, .3)), G(['#7affd8', '#ff8a3c', '#8ae8ff'][i % 3]), rr(-.6, .6), .95, rr(-.6, .6));
+      add(g, sp(.6, 12, 10), G('#3a8a9a'), 0, 2.4, -2.9, 0, 0, 0, 2.2, 3.2, .1); sign(g, 2.0, 3.6, EMB.compass); lantern(g, -2.0, 2.8); lantern(g, 2.0, 2.8, .5); }
+  return g; }
+// the guild's people: a clerk in a robe and hat, carrying what their trade needs. Moves with the person rig (head, arms).
+export function guildfolk(k) { const g = new T.Group(); seed = k.length * 13;
+  const O = { rewind: ['#2a3a3a', 'hood', 'staff', '#7affd8'], board: ['#3a2a1e', 'cap', 'ledger'], records: ['#1e1e24', 'hood', 'candle'], vault: null, apoth: ['#2e3a2a', 'hat', 'bottle'], count: ['#3a1e1e', 'tall', 'coins'],
+    archive: ['#2a2a3a', 'hood', 'book'], merchant: ['#4a3a1e', 'cap', 'pack'], gate: ['#2a2e3a', 'helm', 'spear'] }[k];
+  if (!O) { const s = skeleton({ v: 0, weapon: 'great', shield: 0, armor: '#3a3632', helm: RUST, eye: '#ffc84a' }); g.add(s); return g; }   // the vault is kept by the dead
+  const [robe, hat, tool, gl] = O, r2 = shade(robe, .7), skin = ['#c8946a', '#e6b48c', '#8a5a3a', '#a8b8bc'][k.length % 4];
+  for (const s of [-1, 1]) { const f = limb(g, s > 0 ? 2 : 1, s > 0 ? 12 : 11, s * .1, .84, 0, .4, .4, .065, robe, LEATHER); add(f, sp(.065, 8, 6), LEATHER, 0, -.4, .05, 0, 0, 0, 1, .7, 1.6); }
+  add(g, lt([[.42, .04], [.36, .3], [.28, .7], [.24, 1.0], [.27, 1.24], [.18, 1.42]], 18), robe); add(g, to(.25, .03), LEATHER, 0, .96, 0, Math.PI / 2);
+  const h = J(g, 5, 0, 1.6, 0); add(h, sp(.15, 14, 12), skin, 0, 0, 0, 0, 0, 0, .92, 1.05, 1); for (const s of [-1, 1]) add(h, sp(.022, 6, 6), '#1a1210', s * .055, .02, .135); add(h, bx(.08, .02, .02), shade(skin, .6), 0, -.07, .14);
+  if (hat === 'hood') { add(h, new T.SphereGeometry(.19, 16, 12, .8, 6.283 - 1.6), r2, 0, .01, -.01, 0, Math.PI / 2, 0, 1.05, 1.15, 1.15); }
+  else if (hat === 'cap') add(h, cy(.15, .17, .1, 12), r2, 0, .14, 0, -.15);
+  else if (hat === 'hat') { add(h, cy(.3, .3, .03, 16), r2, 0, .1, 0); add(h, co(.15, .4, 10), r2, 0, .3, -.03, -.25); }
+  else if (hat === 'tall') { add(h, cy(.14, .15, .3, 12), '#141210', 0, .25, 0); add(h, cy(.24, .24, .02, 14), '#141210', 0, .1, 0); }
+  else if (hat === 'helm') { add(h, new T.SphereGeometry(.17, 12, 8, 0, 6.283, 0, 1.6), mat('#5a5e66'), 0, .02, 0); add(h, bx(.03, .14, .03), mat('#5a5e66'), 0, -.03, .16); }
+  for (const s of [-1, 1]) { const el = limb(g, s > 0 ? 4 : 3, s > 0 ? 14 : 13, s * .26, 1.32, 0, .3, .3, .06, robe, r2, s > 0 ? -1.0 : -.6, s * .12); add(el, sp(.045, 6, 6), skin, 0, -.32, 0);
+    if (s > 0) { const w = J(el, 0, 0, -.32, 0, 1.2);
+      if (tool === 'staff') { add(w, cy(.02, .025, 1.8, 6), TIMBER, 0, .3, 0); add(w, sp(.06, 8, 6), G(gl), 0, 1.22, 0); }
+      else if (tool === 'spear') { add(w, cy(.02, .02, 2.0, 6), TIMBER, 0, .4, 0); add(w, co(.05, .25, 4), mat('#8a8e96'), 0, 1.5, 0); }
+      else if (tool === 'ledger') add(w, bx(.22, .28, .06), '#4a1418', 0, .05, .08);
+      else if (tool === 'candle') { add(w, cy(.03, .03, .16, 6), mat('#d8cfb4'), 0, .08, .05); add(J(w, 7, 0, .17, .05), co(.025, .08, 5), G('#ffb347'), 0, .04, 0); }
+      else if (tool === 'bottle') add(w, sp(.07, 8, 6), G('#7aff7a'), 0, .05, .06);
+      else if (tool === 'coins') for (let i = 0; i < 4; i++) add(w, cy(.06, .06, .02, 10), G('#ffd060'), 0, i * .025, .06);
+      else if (tool === 'book') add(w, bx(.2, .26, .07), '#2a3a6a', 0, .05, .08);
+      else if (tool === 'pack') add(g, sp(.22, 10, 8), '#5a4028', 0, 1.15, -.28, 0, 0, 0, 1, 1.2, .8); } }
+  return g; }
+// a far skyline behind the street: the guild's great tower and the roofs of the town, black against the sky, with a few lit windows
+export function skyline() { const g = new T.Group(); seed = 99;
+  for (let i = 0; i < 26; i++) { const x = -30 + i * 6.2 + rr(-1, 1), h = rr(5, 12), w = rr(3, 6); add(g, bx(w, h, 3), '#0c0d12', x, h / 2, 0); const s = new T.Shape(); s.moveTo(-w / 2, 0); s.lineTo(0, rr(1.5, 3.5)); s.lineTo(w / 2, 0); add(g, new T.ExtrudeGeometry(s, { depth: 3, bevelEnabled: false }), '#0a0b10', x, h, -1.5);
+    for (let k = 0; k < 3; k++) if (rr() < .5) add(g, bx(.4, .6, .05), G(rr() < .7 ? '#d88a3a' : '#5ab8a8'), x + rr(-w / 3, w / 3), rr(1.5, h - 1), 1.52); }
+  const t = J(g, 0, 38, 0, -6); add(t, cy(3.2, 4.2, 26, 10), '#0e0f15', 0, 13, 0); add(t, co(4.2, 9, 10), '#0a0b10', 0, 30.5, 0); for (let k = 0; k < 9; k++) add(t, bx(.6, 1.0, .05), G('#d88a3a'), rr(-1.8, 1.8), rr(4, 24), 3.4);
+  add(t, sp(.5, 10, 8), G('#7affd8'), 0, 35.5, 0); return g; }

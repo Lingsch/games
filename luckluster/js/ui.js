@@ -21,7 +21,7 @@ export function showTitle() {
   const has = S.meta && S.char;
   setUI(`<div id="title" class="screen"><h1>Luckluster</h1><p>The Luckluster Clan will bring you back from the dead. They will also send you the bill.</p>
     <div class="row">${has ? `<button class="pri" id="tCont">${S.run ? 'Continue expedition' : 'Continue'}</button>` : ''}<button id="tNew" class="${has ? '' : 'pri'}">${has ? 'New wizard' : 'Join the guild'}</button></div>
-    <p class="dim" style="font-size:12px;margin-top:6px">Build 4.2 · <a href="../" style="color:var(--dim)">Rod's Games</a></p></div>`);
+    <p class="dim" style="font-size:12px;margin-top:6px">Build 4.3 · <a href="../" style="color:var(--dim)">Rod's Games</a></p></div>`);
   $('tNew').onclick = () => { if (has && !confirm('Start over with a new wizard? The guild forgets everything: knowledge, bank and records.')) return; wipe(); S.meta = newMeta(); fillContracts(); showCreator(); };
   if (has) $('tCont').onclick = () => { if (S.run) beginRunView(true); else showGuild(); };
 }
@@ -48,21 +48,59 @@ export function showCreator() {
 }
 
 // ---- the guild
-const TABS = [['go', 'Travel'], ['gear', 'Gear'], ['jobs', 'Contracts'], ['rec', 'Records'], ['svc', 'Services']];
+// ---- the guild: a street of buildings (render.js draws it). Tap a building, or a name in the bar, to go in.
+const PLACE_OF = { go: 'gate', gear: 'vault', jobs: 'board', rec: 'records', svc: null, town: null };
+const placeLocked = P => P.lv && S.meta.glvl < P.lv;
 export function showGuild(tab, keep = true) {
-  const old = $('gBody'), keepTop = keep && old && (!tab || tab === view.tab) && view.screen === 'guild' ? old.scrollTop : 0;
-  if (tab && tab !== view.tab) view.room = null;
-  if (tab) view.tab = tab; view.screen = 'guild'; $('hud').classList.add('hide'); RD.menu(true); RD.setHero(S.char.look);
-  const m = S.meta, c = S.char, say = FACTOR[(m.returns + m.deaths) % FACTOR.length];
-  setUI(`<div class="panel plate"><div class="hd"><button id="gSet" class="gearB" title="Settings">${ic('cog')}</button><h2>The Luckluster Clan</h2><div class="factor">"${say}"</div>
-    <div class="money"><span>${esc(c.name)} · level ${c.level}</span><span class="gold">${ic('coins')} ${m.gold}</span>${m.debt ? `<span class="bad">Owes ${m.debt}</span>` : ''}</div></div>
-    <div class="tabs">${TABS.map(([k, t]) => `<button class="${view.tab === k ? 'on' : ''}" data-tab="${k}">${t}</button>`).join('')}</div>
-    <div class="bd" id="gBody"></div><div class="ft" id="gFoot"></div></div>`);
-  on('[data-tab]', 'click', e => { view.room = null; showGuild(e.currentTarget.dataset.tab, false); }, ui);
-  $('gSet').onclick = settingsModal;
-  ({ go: tabGo, gear: tabGear, jobs: tabJobs, rec: tabRec, svc: tabSvc })[view.tab]();
-  $('gBody').scrollTop = keepTop;
+  const c = S.char, first = view.screen !== 'guild' || !$('town');
+  if (tab !== undefined && tab !== null) { const p = tab in PLACE_OF ? PLACE_OF[tab] : tab; if (p !== view.place) { view.place = p; keep = false; } }
+  if (view.place) { const P = RD.PLACES.find(q => q.k === view.place); if (!P || placeLocked(P)) view.place = null; }
+  view.screen = 'guild'; $('hud').classList.add('hide');
+  if (first) { RD.town(true, lockedMap()); RD.setHero(c.look); RD.townGo(view.place || 'rewind', true); setUI(townHTML()); bindTown(); }
+  else RD.town(true, lockedMap());
+  RD.townGo(view.place); renderTop(); renderPlace(keep);
 }
+const lockedMap = () => Object.fromEntries(RD.PLACES.filter(placeLocked).map(P => [P.k, 1]));
+function townHTML() {
+  return `<div id="town"><div id="tTop" class="plate"></div><div id="tLabels">${RD.PLACES.map(P => `<button class="tLab" data-place="${P.k}">${P.name.replace('The ', '')}</button>`).join('')}</div>
+    <div id="tBar">${RD.PLACES.map(P => `<button data-place="${P.k}">${P.name.replace('The ', '').replace(' & Map Room', '')}</button>`).join('')}</div>
+    <div class="panel plate hide" id="tPanel"><div class="hd"><button id="tClose" class="tClose">‹ Street</button><h2 id="tName"></h2><div class="factor" id="tSay"></div></div><div class="bd" id="gBody"></div><div class="ft" id="gFoot"></div></div></div>`; }
+function renderTop() { const m = S.meta, c = S.char, say = FACTOR[(m.returns + m.deaths) % FACTOR.length];
+  $('tTop').innerHTML = `<div class="row" style="flex-wrap:nowrap"><div style="flex:1;min-width:0"><b>${esc(c.name)}</b> <span class="dim">level ${c.level} · guild ${m.glvl}</span><div class="factor tq">"${say}"</div></div>
+    <span class="gold">${ic('coins')} ${m.gold}</span>${m.debt ? `<span class="bad" style="margin-left:8px">owes ${m.debt}</span>` : ''}<button id="gSet" class="gearB" title="Settings">${ic('cog')}</button></div>`;
+  $('gSet').onclick = settingsModal;
+  ui.querySelectorAll('#tBar [data-place]').forEach(b => { const P = RD.PLACES.find(q => q.k === b.dataset.place); b.classList.toggle('on', P.k === view.place); b.classList.toggle('locked', !!placeLocked(P)); });
+}
+function goPlace(k) { const P = RD.PLACES.find(q => q.k === k); if (placeLocked(P)) { RD.townGo(k); toast(`${P.name} opens at guild level ${P.lv}. The doors are boarded until then.`); return; } sfx('ui'); showGuild(k, false); }
+function renderPlace(keep) {
+  const pan = $('tPanel'), bodyEl = $('gBody'), top = keep && bodyEl ? bodyEl.scrollTop : 0; document.body.classList.toggle('inroom', !!view.place);
+  if (!view.place) { pan.classList.add('hide'); return; }
+  const P = RD.PLACES.find(q => q.k === view.place); pan.classList.remove('hide'); $('tName').textContent = P.name; $('tSay').textContent = P.say;
+  ({ rewind: tabRewind, board: tabJobs, records: tabRec, vault: tabGear, gate: tabGo, apoth: () => room('apoth'), count: () => room('count'), archive: () => room('archive'), merchant: () => room('merchant') })[P.k]();
+  $('gBody').scrollTop = top;
+}
+let townBound = false;
+function bindTown() {
+  on('[data-place]', 'click', e => goPlace(e.currentTarget.dataset.place), ui);
+  $('tClose').onclick = () => { view.place = null; RD.townGo(null); renderTop(); renderPlace(false); };
+  if (townBound) return; townBound = true;
+  const cv = $('c'); let down = null;
+  cv.addEventListener('pointerdown', e => { if (view.screen !== 'guild') return; down = { x: e.clientX, y: e.clientY, cx: e.clientX, moved: 0 }; });
+  addEventListener('pointermove', e => { if (!down || view.screen !== 'guild') return; const dx = e.clientX - down.cx; down.cx = e.clientX; if (Math.abs(e.clientX - down.x) > 8) down.moved = 1;
+    if (down.moved && !view.place) RD.townScroll(-dx * (innerHeight > innerWidth ? .05 : .035)); });
+  addEventListener('pointerup', e => { if (!down || view.screen !== 'guild') { down = null; return; } const d = down; down = null; if (d.moved) return; const P = RD.townPick(e.clientX, e.clientY); if (P) goPlace(P.k); });
+  cv.addEventListener('wheel', e => { if (view.screen === 'guild' && !view.place) RD.townScroll((e.deltaX || e.deltaY) * .02); }, { passive: true });
+}
+export function tickTown() { if (view.screen !== 'guild' || !$('tLabels')) return; const hideAll = !!view.place;
+  ui.querySelectorAll('.tLab').forEach(el => { const P = RD.PLACES.find(q => q.k === el.dataset.place), p = hideAll ? null : RD.townLabel(P);
+    if (!p || p[0] < -80 || p[0] > innerWidth + 80) { el.style.display = 'none'; return; } el.style.display = ''; el.classList.toggle('locked', !!placeLocked(P)); el.style.transform = `translate(${p[0]}px,${p[1]}px) translate(-50%,-50%)`; }); }
+function tabRewind() { const c = S.char, m = S.meta, b = c.build, st = stats();
+  $('gBody').innerHTML = `<div class="card"><div class="lab" style="margin-top:0">${esc(c.name)}, level ${c.level}</div><div class="dim">${b ? 'Carries a developed build: ' + buildLine(b) : 'Freshly rewound. The guild will set its mark and you will choose your runes when you depart.'}</div>
+    <div style="margin-top:6px">Health ${st.hp} · Mana ${st.mana} · ${st.aslots} attack and ${st.dslots} defensive slots</div></div>
+    <div class="card"><div class="dim">The guild has pulled you back ${m.deaths} time${m.deaths === 1 ? '' : 's'}. ${m.deaths ? 'Every one of them is on the bill.' : 'It is looking forward to the first.'}</div>
+    <div class="dim" style="margin-top:4px">Fees on everything you carry home: ${FEES.death * 100}% if you die, ${FEES.recall * 100}% if you recall, ${FEES.finish * 100}% if you finish a region.</div></div>
+    <div class="card"><div class="dim">Your standing: <b>${streakTier(m.streak || 0).name}</b>${m.streak ? `, ${m.streak} clean contracts` : ''}. Best: ${m.bestStreak || 0}.</div></div>`;
+  $('gFoot').innerHTML = `<button id="gMenu">Title</button><button class="pri" id="gToGate">To the gate</button>`; $('gMenu').onclick = showTitle; $('gToGate').onclick = () => goPlace('gate'); }
 function tabGo() {
   const m = S.meta, c = S.char, b = c.build; view.tiers = view.tiers || {}; view.reg = view.reg || 'duhrmarrow';
   const open = k => k === 'duhrmarrow' || (m.cleared[REGIONS[k].prev] || 0) >= 1;
@@ -159,7 +197,7 @@ function potionRow() { const p = S.char.potions, m = S.meta;
   return `<div class="potrow"><div class="lab" style="margin:0 0 4px">Potion belt · ${potionCount()} of ${POTION_SLOTS} filled (${p.hp || 0} health, ${p.mp || 0} mana)</div><div class="row">${Object.entries(POTIONS).map(([k, P]) => `<button data-pot="${k}" ${potionCount() < POTION_SLOTS && m.gold >= P.price ? '' : 'disabled'}>${ic(P.icon)}<span>Buy ${P.name.toLowerCase()}<br><span class="gold">${P.price} gold</span></span></button>`).join('')}</div></div>`; }
 function bindPotions() { on('[data-pot]', 'click', e => { if (buyPotion(e.currentTarget.dataset.pot)) { sfx('ui'); showGuild(); } }, ui); }
 function room(k) {
-  const m = S.meta, R = ROOMS.find(r => r.k === k); let h = `<div class="roomHd">${ic(R.icon)}<h3>${R.name}</h3><span class="gold" style="margin-left:auto">${ic('coins')} ${m.gold}</span></div>`;
+  const m = S.meta; let h = '';
   if (k === 'apoth') h += potionRow() + `<div class="dim" style="margin-top:8px">${POTIONS.hp.desc} ${POTIONS.mp.desc} Carried potions count toward the guild's fee like anything else.</div>`;
   if (k === 'count') h += `<div class="dim">The guild lends at fifty percent. It collects half of what you bring home until you are clear.</div>
     <div class="row" style="margin-top:10px">${m.debt ? `<span class="bad">You owe ${m.debt}.</span>` : '<span class="good">You owe nothing.</span>'}</div>
@@ -173,8 +211,7 @@ function room(k) {
     if (found.length) h += `<div class="lab">Research · knowledge ${m.kp || 0}</div><div class="row">${found.map(r => m.research[r] ? `<span class="good">${RUNES[r].name}: known</span>` : `<button data-res="${r}" ${m.kp >= RESEARCH[r] ? '' : 'disabled'}>${ic(RUNES[r].icon)} Research ${RUNES[r].name} · ${RESEARCH[r]}</button>`).join('')}</div>`;
   }
   if (k === 'merchant') { if (!m.merchant.length) refreshMerchant(); h += `<div class="dim">Tap to look closer. Prices are what they are.</div><div class="wares">${m.merchant.map(it => `<div class="ware">${itemTile(it)}<span class="gold">${itemValue(it) * 3}</span></div>`).join('')}</div>`; }
-  $('gBody').innerHTML = h; $('gFoot').innerHTML = `<button id="rBack">‹ All rooms</button>`;
-  $('rBack').onclick = () => { view.room = null; showGuild(null, false); };
+  $('gBody').innerHTML = h; $('gFoot').innerHTML = '';
   bindPotions();
   on('[data-res]', 'click', e => { if (research(e.currentTarget.dataset.res)) showGuild(); }, ui);
   if ($('sLoan')) $('sLoan').onclick = () => { const a = takeLoan(); toast('The guild lends you ' + a + ' gold. It has written down a larger number.'); showGuild(); };
@@ -267,7 +304,7 @@ export function returnModal(sum) {
       ${sum.know.length ? `<div class="lab">The guild has learned</div>${sum.know.map(t => `<div class="card" style="border-color:rgba(224,176,64,.5);color:#ffe8b0">${esc(t)}</div>`).join('')}` : ''}
       </div><div class="ft">${left ? `<button id="rBank" ${m.gold >= left ? '' : 'disabled'}>Pay ${left} from the bank</button><button id="rDebt">Put it on your debt</button>` : `<button class="pri" id="rOk">Settle and go in</button>`}</div></div>`);
     on('[data-sell]', 'click', e => { const id = +e.currentTarget.dataset.sell; sel.has(id) ? sel.delete(id) : sel.add(id); draw(); }, modal);
-    const fin = fromBank => { const sold2 = sum.items.filter(x => sel.has(x.it.id)); payFee(sum, sold2, fromBank); closeModal(); S.toasts.length = 0; if (sum.collected) toast('The guild collected ' + sum.collected + ' toward your debt.'); showGuild('go'); };
+    const fin = fromBank => { const sold2 = sum.items.filter(x => sel.has(x.it.id)); payFee(sum, sold2, fromBank); closeModal(); S.toasts.length = 0; if (sum.collected) toast('The guild collected ' + sum.collected + ' toward your debt.'); showGuild('rewind'); };
     if ($('rOk')) $('rOk').onclick = () => fin(false); if ($('rBank')) $('rBank').onclick = () => fin(true); if ($('rDebt')) $('rDebt').onclick = () => fin(false);
   };
   S.toasts.length = 0; draw();

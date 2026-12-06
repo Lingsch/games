@@ -429,7 +429,7 @@ export function init(canvas) {
 // Low: the original look (no shadows, no after-effects).
 // brightness: 0 is the darkest look, 1 the brightest. Lifts the shadows, adds fill light, thins the fog at the edges.
 export function setBright(v) { R.lift = v; if (PP) PP.comp.uniforms.uLift.value = v; applyLight(); }
-function applyLight() { if (!ART || !R.hemi) return; const v = R.lift || 0; R.hemi.intensity = ART.hemi[2] * (1 + v * 1.6); R.sun.intensity = ART.sun[1] * (1 + v * .5); if (ART.torch) R.torch.intensity = ART.torch[1] * (1 + v * .6); }
+function applyLight() { if (!ART || !R.hemi) return; const v = R.lift || 0, tw = TW.on ? 1.8 : 1; R.hemi.intensity = ART.hemi[2] * (1 + v * 1.6) * tw; R.sun.intensity = ART.sun[1] * (1 + v * .5) * (TW.on ? 1.5 : 1); if (ART.torch) R.torch.intensity = ART.torch[1] * (1 + v * .6); }
 export function setQuality(q) {
   if (ART) q = 'high';   // the trial looks are built on the high setting
   const was = R.hq; R.quality = q; R.hq = q !== 'low'; const gl = R.gl; uHQ.value = R.hq ? 1 : 0;
@@ -681,7 +681,7 @@ const scene = () => R.scene;
 // ---- a stage for the character creator and the guild: the hero alone on a guild floor, turning slowly
 let stageG = null;
 export function menu(on) {
-  R.menu = on;
+  R.menu = on; if (TW.on) townOff();
   if (on && CRYPT) { clearLevel(); if (!stageG) { stageG = new THREE.Group(); const w = new THREE.Group(); w.add(CR.scenery('stage', 'marsh')); makeKind('stage', CR.bake(w, 1), ...AMP.prop, 1); }
     R.scene.background.set(ART.menuBg); R.scene.fog.color.copy(R.scene.background); R.scene.fog.near = 8; R.scene.fog.far = 30; return; }
   if (on) { clearLevel(); if (!stageG) { stageG = new THREE.Group(); setStyle(sty(.45));
@@ -691,9 +691,63 @@ export function menu(on) {
     R.scene.background.set(ART ? ART.menuBg : '#16120e'); R.scene.fog.color.copy(R.scene.background); R.scene.fog.near = 8; R.scene.fog.far = 30; }
 }
 export function frameMenu(t) {
+  if (TW.on) return frameTown(t);
   uTime.value = t; const c = R.cam, w = innerWidth, h = innerHeight, por = h > w;
   if (por) c.setViewOffset(w, h, 0, h * .26, w, h); else c.setViewOffset(w, h, w * (w > 900 ? .2 : .24), 0, w, h);
   c.position.set(0, 1.9, por ? 6.6 : 5.8); c.lookAt(0, .9, 0);
   R.torch.position.set(.8, 2.6, 2.2); draw('stage', 0, 0, 0, 0, 1); if (R.kinds.hero) draw('hero', 0, 0, 0, Math.sin(t * .4) * .6, 1, t * .8, 0, 0, 0);
   sunAt(0, 0); endKinds(); for (const k in FX) FX[k].mesh.count = 0; for (const k in SPR) SPR[k].g.instanceCount = 0; placeLights(0, 0); out(c, 0); beginKinds(); c.clearViewOffset();
+}
+
+// ======================================================================================================
+// THE GUILD STREET: the guild as a row of buildings at night. Swipe along it; tap a building and the camera glides to its door.
+const TW = { on: false, built: false, objs: [], camX: 0, tgtX: 0, place: null, zoom: 0, lights: [], flames: [], locked: {} };
+export const PLACES = CR.GUILD_PLACES;
+const NPC_AT = { rewind: [-2.5, 1.3], board: [-.1, 1.4], records: [-1.6, 1.9], vault: [-1.7, 1.3], apoth: [-.2, 1.4], count: [1.0, 1.4], archive: [-1.0, 1.3], merchant: [-.6, .6], gate: [-2.1, 1.3] };
+function townBuild() {
+  const find = (g, ox) => { g.updateMatrixWorld(true); const v = new THREE.Vector3(); g.traverse(o => { if (!o.isMesh || !o.material.isMeshBasicMaterial) return; const c = '#' + o.material.color.getHexString();
+    if (c === '#ffc070') { o.getWorldPosition(v); TW.lights.push({ x: v.x + ox, y: v.y, z: v.z, col: '#ffa850', p: 7, lantern: 1 }); }
+    else if (c === '#2a9a88' && o.geometry.type === 'CylinderGeometry') { o.getWorldPosition(v); TW.lights.push({ x: v.x + ox, y: v.y, z: v.z + 1.5, col: '#5affd8', p: 14 }); } }); };
+  const mk = (key, g, anim = AMP.prop, max = 2) => { const w = new THREE.Group(); w.add(g); makeKind(key, CR.bake(w, 1), anim[0], anim[1], anim[2], max); R.kinds[key].static = 0; };
+  for (const P of PLACES) { const g = CR.building(P.k, 0); find(g, P.x); mk('b:' + P.k, g); if (P.lv) mk('b:' + P.k + '#L', CR.building(P.k, 1)); mk('npc:' + P.k, CR.guildfolk(P.k), AMP.person); }
+  mk('t:sky', CR.skyline(), AMP.prop, 1); const bz = new THREE.Group(); bz.add(CR.scenery('brazier', 'marsh')); mk('t:braz', bz, AMP.prop, 16);
+  for (let i = 0; i < PLACES.length - 1; i++) TW.flames.push({ x: PLACES[i].x + 4.75, y: 1.42, z: 3.2 });
+  // the street: cobbles in the light, a gutter, the kerb under the buildings
+  const cv = document.createElement('canvas'); cv.width = 2048; cv.height = 512; const g = cv.getContext('2d'); g.fillStyle = '#1a1816'; g.fillRect(0, 0, 2048, 512);
+  for (let y = 0; y < 512; y += 22) for (let x = (y / 22 % 2) * 14; x < 2048; x += 28) { const l = 18 + Math.random() * 12; g.fillStyle = `hsl(30,6%,${l}%)`; g.beginPath(); g.ellipse(x + Math.random() * 3, y + 11, 12, 9, Math.random(), 0, 7); g.fill(); g.fillStyle = 'rgba(255,240,220,.06)'; g.beginPath(); g.ellipse(x - 3, y + 8, 6, 4, 0, 0, 7); g.fill(); }
+  g.fillStyle = 'rgba(0,0,0,.55)'; g.fillRect(0, 300, 2048, 16); for (let i = 0; i < 60; i++) { g.fillStyle = 'rgba(20,30,20,.35)'; g.beginPath(); g.ellipse(Math.random() * 2048, Math.random() * 512, 40, 14, 0, 0, 7); g.fill(); }
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(6, 1); tex.anisotropy = 8;
+  const street = new THREE.Mesh(new THREE.PlaneGeometry(PLACES.length * 9.5 + 80, 26), new THREE.MeshStandardMaterial({ map: tex, bumpMap: tex, bumpScale: 2, roughness: .85 }));
+  street.rotation.x = -Math.PI / 2; street.position.set(PLACES[PLACES.length - 1].x / 2, 0, 3); street.receiveShadow = true; TW.objs.push(street);
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(PLACES.length * 9.5 + 120, 60), new THREE.MeshBasicMaterial({ color: '#05060a' })); back.position.set(PLACES[PLACES.length - 1].x / 2, 20, -34); TW.objs.push(back);
+  for (const o of TW.objs) { o.visible = false; R.scene.add(o); }
+  TW.built = true; }
+export function town(on, locked = {}) {
+  if (!on) return townOff(); clearLevel(); R.menu = true; TW.locked = locked; if (!TW.built) townBuild(); TW.on = true; for (const o of TW.objs) o.visible = true;
+  if (R.kinds.stage) R.kinds.stage.mesh.count = R.kinds.stage.ol.count = 0;
+  R.scene.background.set('#070812'); R.scene.fog.color.set('#0b0d18'); applyLight(); }
+function townOff() { TW.on = false; applyLight(); for (const o of TW.objs) o.visible = false; for (const k in R.kinds) if (/^(b:|npc:|t:)/.test(k)) R.kinds[k].mesh.count = R.kinds[k].ol.count = 0; }
+export function townGo(place, snap) { TW.place = place; const P = PLACES.find(p => p.k === place); if (P) TW.tgtX = P.x; if (snap) TW.camX = TW.tgtX; }
+export function townScroll(dx) { const max = PLACES[PLACES.length - 1].x; TW.tgtX = Math.max(-2, Math.min(max + 2, TW.tgtX + dx)); }
+export const townCam = () => TW.camX;
+export function townPick(sx, sy) { const ndc = new THREE.Vector2(sx / innerWidth * 2 - 1, -sy / innerHeight * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, R.cam); const hit = new THREE.Vector3();
+  if (!rc.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), hit)) return null; if (hit.y < -1 || hit.y > 12) return null; return PLACES.find(p => Math.abs(hit.x - p.x) < 4.2) || null; }
+export function townLabel(P) { const v = new THREE.Vector3(P.x, -.2, 3.4).project(R.cam); return v.z > 1 ? null : [(v.x * .5 + .5) * innerWidth, (-v.y * .5 + .5) * innerHeight]; }
+function frameTown(t) {
+  uTime.value = t; const c = R.cam, w = innerWidth, h = innerHeight, por = h > w, inRoom = !!TW.place;
+  const dt = Math.min(.05, t - (TW.lt || t)); TW.lt = t; TW.camX += (TW.tgtX - TW.camX) * Math.min(1, dt * 4); TW.zoom += ((inRoom ? 1 : 0) - TW.zoom) * Math.min(1, dt * 3.5); const z = TW.zoom, x = TW.camX;
+  if (inRoom) { if (por) c.setViewOffset(w, h, 0, h * .3, w, h); else c.setViewOffset(w, h, w * (w > 900 ? .19 : .23), 0, w, h); } else c.clearViewOffset();
+  const far = por ? 23 : 16.5, near = por ? 14 : 13.5, dist = far + (near - far) * z;
+  const cy = por ? 2.6 : 5.5, ly = por ? 2.3 : 3.6;
+  c.position.set(x, 4.8 + (cy - 4.8) * z, dist); c.lookAt(x, 3.4 + (ly - 3.4) * z, 0); R.torch.position.set(x, 3, 4); R.torch.intensity = 6;
+  sunAt(x, 0);
+  draw('t:sky', x * .55 - 10, 0, -26, 0, 1.15);
+  for (const P of PLACES) { if (Math.abs(P.x - x) > 30) continue; const L = P.lv && TW.locked[P.k]; draw('b:' + P.k + (L ? '#L' : ''), P.x, 0, 0, 0, 1);
+    const n = NPC_AT[P.k]; if (n && !L) draw('npc:' + P.k, P.x + n[0], 0, n[1], Math.sin(t * .3 + P.x) * .3, 1, t * .7 + P.x, 0, 0, 0); }
+  for (const f of TW.flames) if (Math.abs(f.x - x) < 26) { draw('t:braz', f.x, 0, f.z, 0, 1); fx.flame(f.x, f.z, .85 + .1 * Math.sin(t * 9 + f.x), '#ff8a3c', 1.42); light(f.x, 2.1, f.z, '#ff8a3c', 9 * (.8 + .2 * Math.sin(t * 11 + f.x))); }
+  for (const L of TW.lights) if (Math.abs(L.x - x) < 20) light(L.x, L.y, L.z + .4, L.col, L.p * (L.lantern ? .85 + .15 * Math.sin(t * 13 + L.x) : 1));
+  const P = PLACES.find(p => p.k === TW.place); if (P && R.kinds.hero) draw('hero', P.x + (P.k === 'merchant' ? 1.6 : .9), 0, 2.4, -.35, 1, t * .8, 0, 0, 0);
+  else if (R.kinds.hero) { const R0 = PLACES[0]; draw('hero', R0.x + 1.2, 0, 2.6, -.2, 1, t * .8, 0, 0, 0); }
+  endKinds(); for (const k in FX) { const Q = FX[k]; Q.mesh.count = Q.n; if (Q.n) { upd(Q.mesh.instanceMatrix, Q.n, 16); upd(Q.mesh.instanceColor, Q.n, 3); } }
+  endSprites(); placeLights(x, 2); out(c, 0); beginKinds(); for (const k in FX) FX[k].n = 0; for (const k in SPR) SPR[k].n = 0; c.clearViewOffset();
 }

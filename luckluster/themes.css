@@ -196,3 +196,22 @@ body.ui-c .tabs{gap:0;padding:4px 6px;overflow:hidden}
 body.ui-c .tabs button{flex:1 1 0;min-width:0;padding:0 2px;font-size:11.5px;letter-spacing:.05em}
 @media (min-width:420px){body.ui-c .tabs button{font-size:12.5px;letter-spacing:.09em}}
 .potrow .row button span{text-align:left;line-height:1.25}
+/* ---- the guild street */
+#town{position:fixed;inset:0;pointer-events:none}
+#town>*{pointer-events:auto}
+#tTop{position:absolute;top:var(--st);left:var(--sl);right:var(--sr);max-width:560px;margin:0 auto;padding:8px 10px 8px 14px}
+#tTop .tq{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:2px 0 0}
+#tTop .gold{white-space:nowrap;font-weight:700}
+#tLabels{position:absolute;inset:0;pointer-events:none}
+.tLab{position:absolute;left:0;top:0;pointer-events:auto;min-height:30px!important;padding:2px 12px!important;font:400 13px "Marcellus SC",Cinzel,serif!important;letter-spacing:.12em!important;text-transform:none!important;color:#f3e6cf!important;
+  background:rgba(4,4,6,.72)!important;border:0!important;border-bottom:1px solid var(--acc)!important;white-space:nowrap;text-shadow:0 1px 3px #000}
+.tLab.locked{color:var(--dim)!important;border-bottom-color:var(--dim)!important}
+#tBar{position:absolute;left:0;right:0;bottom:var(--sb);display:flex;gap:6px;overflow-x:auto;padding:6px var(--sr) 4px var(--sl);touch-action:pan-x;scrollbar-width:none}
+#tBar::-webkit-scrollbar{display:none}
+#tBar button{flex:none;min-height:38px;padding:0 12px;background:rgba(6,6,8,.82)!important;font-size:11.5px!important}
+#tBar button.on{color:var(--acc)}#tBar button.locked{opacity:.45}
+body.inroom #tBar,body.inroom #tLabels{display:none}
+#tPanel .hd{position:relative}#tPanel .hd h2{padding-right:8px}
+.tClose{float:right;min-height:34px!important;margin:-2px -4px 4px 8px}
+#tPanel{top:calc(var(--st) + 70px)}
+@media (max-aspect-ratio:1/1){#tPanel{top:auto!important;height:66%!important}}
