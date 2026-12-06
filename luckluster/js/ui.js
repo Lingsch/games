@@ -1,5 +1,5 @@
 // Screens and the HUD: title, character creator, the guild (menus), level-up offers, the return and the fee.
-import { SPELLS, COMBOS, UPGRADES, RUNES, SLOTS, SLOT_NAME, SLOT_ICON, RARITY, UNIQUES, SETS, FAMILIARS, REGIONS, REGION_ORDER, travelCost, FEES, FACTOR, CONTRACTS, CONTRACT_CUT, POTIONS, POTION_SLOTS, RESEARCH, FOES, STREAK, streakTier, contractSlots, CONTRACT_PAY, PRIZES } from './data.js';
+import { PARTNERS, partnerFee, SPELLS, COMBOS, UPGRADES, RUNES, SLOTS, SLOT_NAME, SLOT_ICON, RARITY, UNIQUES, SETS, FAMILIARS, REGIONS, REGION_ORDER, travelCost, FEES, FACTOR, CONTRACTS, CONTRACT_CUT, POTIONS, POTION_SLOTS, RESEARCH, FOES, STREAK, streakTier, contractSlots, CONTRACT_PAY, PRIZES } from './data.js';
 import { S, save, wipe, newMeta, newChar, toast, stats, itemValue, affText, carried, payFee, fillContracts, takeLoan, bankSize, SHELVE_COST, spellKnown, upKnown, xpNeed, refreshMerchant, buyPotion, potionCount, research, runeFound, acceptContract, dropContract, prizeText, placeOpen, PLACE_NEED, newDoors } from './state.js';
 import { G, startRun, resumeRun, startOffers, takeStart, levelOffers, takeOffer, offerText, roman, defend, descend, startRecall, build, newBuild, selectAttack, manaCost, pressOn, usePotion } from './game.js';
 import * as RD from './render.js';
@@ -21,7 +21,7 @@ export function showTitle() {
   const has = S.meta && S.char;
   setUI(`<div id="title" class="screen"><h1>Luckluster</h1><p>The Luckluster Clan will bring you back from the dead. They will also send you the bill.</p>
     <div class="row">${has ? `<button class="pri" id="tCont">${S.run ? 'Continue expedition' : 'Continue'}</button>` : ''}<button id="tNew" class="${has ? '' : 'pri'}">${has ? 'New wizard' : 'Join the guild'}</button></div>
-    <p class="dim" style="font-size:12px;margin-top:6px">Build 4.8 · <a href="../" style="color:var(--dim)">Rod's Games</a></p></div>`);
+    <p class="dim" style="font-size:12px;margin-top:6px">Build 4.9 · <a href="../" style="color:var(--dim)">Rod's Games</a></p></div>`);
   $('tNew').onclick = () => { if (has && !confirm('Start over with a new wizard? The guild forgets everything: knowledge, bank and records.')) return; wipe(); S.meta = newMeta(); fillContracts(); showCreator(false); };
   if (has) $('tCont').onclick = () => { if (S.run) beginRunView(true); else showGuild(); };
 }
@@ -127,7 +127,7 @@ function tabRewind() { const c = S.char, m = S.meta, b = c.build, st = stats();
     <div class="card"><div class="dim">Your standing: <b>${streakTier(m.streak || 0).name}</b>${m.streak ? `, ${m.streak} clean contracts` : ''}. Best: ${m.bestStreak || 0}.</div></div>`;
   $('gFoot').innerHTML = `<button id="gMenu">Title</button><button id="gLook">Change your look</button><button class="pri" id="gToGate">To the gate</button>`; $('gMenu').onclick = showTitle; $('gLook').onclick = () => showCreator(true); $('gToGate').onclick = () => goPlace('gate'); }
 function tabGo() {
-  const m = S.meta, c = S.char, b = c.build; view.tiers = view.tiers || {}; view.horde = view.horde || {}; view.reg = view.reg || 'duhrmarrow';
+  const m = S.meta, c = S.char, b = c.build; view.tiers = view.tiers || {}; view.horde = view.horde || {}; const hire = (m.cleared.duhrmarrow || 0) >= 1; if (!hire || !PARTNERS[view.partner]) view.partner = null; view.reg = view.reg || 'duhrmarrow';
   const open = k => k === 'duhrmarrow' || (m.cleared[REGIONS[k].prev] || 0) >= 1;
   let h = '';
   for (const k of REGION_ORDER) { const R = REGIONS[k];
@@ -138,18 +138,20 @@ function tabGo() {
       <div class="lab">Depth</div><div class="opts">${tiers.map(t => `<button class="${sel && tier === t ? 'on' : ''}" data-tier="${k}:${t}">${t === 1 ? 'Shallow' : 'Tier ' + roman(t)}</button>`).join('')}</div>
       ${best >= 1 ? `<div class="lab">Mode</div><div class="opts"><button class="${view.horde[k] ? '' : 'on'}" data-horde="${k}:0">Expedition</button><button class="${view.horde[k] ? 'on' : ''}" data-horde="${k}:1">Horde</button></div>${view.horde[k] ? `<div class="dim" style="margin-top:6px">No floors and no way out. They keep coming until you die or recall. ${m.horde && m.horde[k] ? `Your best: wave ${m.horde[k].wave}, ${m.horde[k].kills} kills, ${Math.floor(m.horde[k].time / 60)}:${String(m.horde[k].time % 60).padStart(2, '0')}.` : 'No one has timed you yet.'}</div>` : ''}` : ''}
       <div style="margin-top:8px">Travel: <b class="gold">${cost ? cost + ' gold' : 'free'}</b></div></div>`; }
-  const reg = open(view.reg) ? view.reg : 'duhrmarrow', tier = view.tiers[reg] || 1, cost = travelCost(reg, tier), can = m.gold >= cost;
+  const reg = open(view.reg) ? view.reg : 'duhrmarrow', tier = view.tiers[reg] || 1, pfee = view.partner ? partnerFee(view.partner, reg, tier) : 0, cost = travelCost(reg, tier) + pfee, can = m.gold >= cost;
+  if (hire) h += `<div class="card"><h3>Company</h3><div class="dim">The guild rents out wizards who owe it enough. They fight beside you, and they get better as you do.</div><div class="opts" style="margin-top:6px"><button class="${view.partner ? '' : 'on'}" data-partner="">Alone</button>${Object.entries(PARTNERS).map(([k, p]) => `<button class="${view.partner === k ? 'on' : ''}" data-partner="${k}">${p.name}</button>`).join('')}</div>${view.partner ? `<div class="dim" style="margin-top:6px">${PARTNERS[view.partner].blurb}</div><div style="margin-top:6px">Hire: <b class="gold">${pfee} gold</b></div>` : ''}</div>`;
   h += `<div class="card"><h3>Your wizard</h3>${b ? `<div class="dim">Carries a developed build into the field: ${buildLine(b)}</div>` : `<div class="dim">Freshly rewound. The guild will apply its mark and you will choose your runes at the start.</div>`}
     ${placeOpen('apoth') ? potionRow() : ''}
     <div class="dim" style="margin-top:6px">Everything you carry home is charged: ${FEES.death * 100}% if you die, ${FEES.recall * 100}% if you recall, ${FEES.finish * 100}% if you finish a region.</div></div>`;
   $('gBody').innerHTML = h;
   $('gFoot').innerHTML = `<button id="gMenu">Title</button><button class="pri" id="gGo" ${can ? '' : 'disabled'}>${view.horde[reg] && (m.cleared[reg] || 0) >= 1 ? 'Face the horde in ' : 'Depart for '}${REGIONS[reg].name}</button>`;
+  on('[data-partner]', 'click', e => { view.partner = e.currentTarget.dataset.partner || null; tabGo(); }, ui);
   on('[data-horde]', 'click', e => { e.stopPropagation(); const [k, v] = e.currentTarget.dataset.horde.split(':'); view.reg = k; view.horde[k] = +v; tabGo(); }, ui);
   on('[data-tier]', 'click', e => { e.stopPropagation(); const [k, t] = e.currentTarget.dataset.tier.split(':'); view.reg = k; view.tiers[k] = +t; tabGo(); }, ui);
   on('[data-reg]', 'click', e => { view.reg = e.currentTarget.dataset.reg; tabGo(); }, ui);
   bindPotions();
   $('gMenu').onclick = showTitle;
-  $('gGo').onclick = () => { if (!can) return; m.gold -= cost; startRun(reg, tier, !!(view.horde[reg] && (m.cleared[reg] || 0) >= 1)); beginRunView(false); };
+  $('gGo').onclick = () => { if (!can) return; m.gold -= cost; startRun(reg, tier, !!(view.horde[reg] && (m.cleared[reg] || 0) >= 1), view.partner); beginRunView(false); };
 }
 const buildLine = b => [...b.attack, ...b.def].map(id => (SPELLS[id] || COMBOS[id]).name + (SPELLS[id] ? ' ' + roman(b.ranks[id] || 1) : '')).join(', ') || 'nothing yet';
 function tabGear() {

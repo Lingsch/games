@@ -325,6 +325,16 @@ export const travelCost = (region, tier) => region === 'aurmouth' ? Math.round(2
 export const FOE_HP = .95, FOE_DMG = 1.1;
 export const TIER = t => ({ hp: FOE_HP * (1 + .65 * (t - 1)), dmg: FOE_DMG * (1 + .35 * (t - 1)), loot: (t - 1) * .5, gold: 1 + .4 * (t - 1) });
 
+// Hired company (Build 4.9): wizards deep enough in debt that the guild rents them out. Each has a rune and a way of fighting.
+export const PARTNERS = {
+  hesk: { name: 'Hesk the Ashen', rune: 'flame', col: '#ff8a3c', fee: 40, blurb: 'Flame. Slow fireballs that burst among them. Owes the guild for eleven deaths.', look: { v2: 1, race: 'human', hood: 0, face: 3, hair: 0, hairStyle: 3, skin: 2, robe: 0, staff: 2 },
+    say: { go: '"Stay behind the fire. That is the whole plan."', boss: '"I have died to this one before. Twice."', kill: '"Ash. Good."' } },
+  mirelle: { name: 'Mirelle Gant', rune: 'wind', col: '#c8ffb0', fee: 40, blurb: 'Wind. Quick arcs that jump from one to the next. Signed for her brother\'s debt as well as her own.', look: { v2: 1, race: 'varr', hood: 0, face: 5, hair: 4, hairStyle: 1, skin: 0, robe: 2, staff: 1 },
+    say: { go: '"Keep moving. I will keep them off your back."', boss: '"That one is yours. I will take the small ones."', kill: '"Next."' } },
+  borrow: { name: 'Old Borrow', rune: 'stone', col: '#c9a25a', fee: 55, blurb: 'Stone. Short, heavy bursts of shard, and he will patch you up when it is quiet. Nobody remembers what he first owed.', look: { v2: 1, race: 'grael', hood: 1, face: 4, hair: 5, hairStyle: 0, skin: 0, robe: 3, staff: 3 },
+    say: { go: '"Slow and paid. That is how you get old down here."', boss: '"Mind its feet. They always go for the feet."', kill: '"Hm."' } },
+};
+export const partnerFee = (id, region, tier) => Math.round(PARTNERS[id].fee * (1 + REGION_ORDER.indexOf(region) * .6) * (1 + (tier - 1) * .5));
 export const FEES = { death: .25, recall: .75, finish: .10 };
 
 // ---- guild knowledge. Hidden: no numbers are shown, unlocks just appear.

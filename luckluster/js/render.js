@@ -290,6 +290,7 @@ function wizardKit(fig, rb) {
   for (let i = 0; i < 6; i++) { const a = -1.1 + i * .44; A(fig, box(.05, .05, .01), mat(glowC, 1), Math.sin(a) * .33 * wk, box3.min.y + .1, Math.cos(a) * .33 * wk, 0, a, Math.PI / 4); }
 }
 let heroLook = '', lastLook = null;
+export function allyKind(look) { const j = JSON.stringify(look); if (R.kinds.ally && R.kinds.ally.look === j) return; const old = R.kinds.ally; if (old) { R.scene.remove(old.mesh, old.ol); old.geo.dispose(); delete R.kinds.ally; } const a = AMP.person; makeKind('ally', heroGeo(look), a[0], a[1], a[2], 2); R.kinds.ally.look = j; }
 export function setHero(look) {
   const j = JSON.stringify(look); if (j === heroLook && R.kinds.hero) return; heroLook = j; lastLook = look;
   const old = R.kinds.hero; if (old) { R.scene.remove(old.mesh, old.ol); old.geo.dispose(); delete R.kinds.hero; }

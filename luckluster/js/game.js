@@ -1,5 +1,5 @@
 // An expedition: the floor, the wizard, the foes, the spells, the loot.
-import { SPELLS, COMBOS, UPGRADES, FOES, ELITE_AFFIX, REGIONS, TIER, RUNES, FEES } from './data.js';
+import { PARTNERS, SPELLS, COMBOS, UPGRADES, FOES, ELITE_AFFIX, REGIONS, TIER, RUNES, FEES } from './data.js';
 import { S, save, toast, stats, runeMult, rankMult, xpNeed, spellKnown, comboKnown, upKnown, mastery, startRank, genItem, genFamiliar, itemValue, comeHome, discover, carried, addGuildXP } from './state.js';
 import { makeFloor, makeArena, move, free, roomAt, spotIn, rng, flowField, flowDir } from './world.js';
 import * as RD from './render.js';
@@ -19,10 +19,10 @@ const lastFloor = () => S.run.floor >= regionOf().floors;
 const floorBoss = () => { const reg = regionOf(); return reg.mid && reg.mid.floor === S.run.floor ? reg.mid.boss : reg.boss; };
 
 // ---- starting and resuming
-export function startRun(region, tier, horde) {
+export function startRun(region, tier, horde, partner) {
   const seed = (Math.random() * 1e9) | 0, reg = REGIONS[region];
   S.run = { region, regionName: reg.name, tier, seed, floor: 1, maxFloor: 1, cleared: [], purse: 0, bag: [], eggs: [], buffs: {}, tablets: 0, kills: 0, killsBy: {}, named: 0, roomsCleared: 0,
-    nohit: 0, bossKilled: 0, graves: 0, chests: [], seen: [], firstKills: [], dmgBy: {}, banned: [], rerolls: 0, bans: 0, picks: [], pos: null, hp: null, mana: null, started: Date.now() }; if (horde) { S.run.horde = 1; S.run.wave = 0; S.run.hordeT = 0; }
+    nohit: 0, bossKilled: 0, graves: 0, chests: [], seen: [], firstKills: [], dmgBy: {}, banned: [], rerolls: 0, bans: 0, picks: [], pos: null, hp: null, mana: null, started: Date.now() }; if (horde) { S.run.horde = 1; S.run.wave = 0; S.run.hordeT = 0; } if (partner && PARTNERS[partner]) S.run.partner = partner;
   const st = stats(); S.run.rerolls = (S.meta.glvl >= 2 ? 1 : 0) + st.reroll; S.run.bans = (S.meta.glvl >= 3 ? 1 : 0) + st.ban;
   enterFloor(true); save();
   if (!S.char.build) ev('startPick');
@@ -57,6 +57,7 @@ function enterFloor(fresh) {
   RD.spawnerKind(reg.style); populate(); run.drankFloor = 0;
   G.fam = S.char.equip.familiar ? { x: pos.x + 1, z: pos.z, t: 0, kind: S.char.equip.familiar.fam.kind } : null;
   if (G.fam) RD.familiarKind(G.fam.kind);
+  G.ally = run.partner && PARTNERS[run.partner] ? { id: run.partner, x: pos.x - 1.2, z: pos.z + .6, t: 1.5, face: 0, mv: 0, ph: 0, at: 0, mend: 8, orbs: [], said: {} } : null; if (G.ally) { RD.allyKind({ ...PARTNERS[run.partner].look }); if (fresh && run.floor === 1) ev('ally', { text: PARTNERS[run.partner].name + ': ' + PARTNERS[run.partner].say.go }); }
   G.on = true; G.t = 0; ev('floor');
 }
 
@@ -355,7 +356,7 @@ export function update(dt, inp) {
     else { rm.waveT -= dt; const alive = G.foes.filter(e => !e.dead).length; if (rm.budget > 0 && (rm.waveT <= 0 || alive <= 2)) { spawnWave(rm); rm.waveT = 9; } }
     if (rm.type === 'boss' ? (rm.bossT <= 0 && !G.foes.some(e => !e.dead && e.boss) && G.bossDead) : (rm.budget <= 0 && !G.foes.some(e => !e.dead))) { G.foes = G.foes.filter(e => !e.dead); clearRoom(rm); }
   }
-  updateFoes(dt); updateBeams(dt); updateShots(dt); updateHazards(dt); updateDrops(dt); updateFamiliar(dt);
+  updateFoes(dt); updateBeams(dt); updateShots(dt); updateHazards(dt); updateDrops(dt); updateFamiliar(dt); updateAlly(dt);
   // chests and the stair
   for (const c of G.chests) if (!c.open && Math.hypot(c.x - P.x, c.z - P.z) < 1.6) { c.open = 1; if (c.room != null) run.chests.push(run.floor + ':' + c.room); const T = TIER(run.tier); { const g = Math.round((c.rich ? 5 + R0() * 2 : 3 + R0() * 2) * T.gold * (1 + st.gold / 100)), n = Math.min(g, 6); for (let i = 0; i < n; i++) drop('gold', c, g / n); } if (c.rich || R0() < .35) drop('item', c, 0, genItem(R0, run.tier, T.loot + (c.rich ? 1 : 0))); if (c.rich && R0() < .3) drop('tablet', c); burst(c.x, c.z, '#ffd27a', 16); ev('chest'); sfx('chest'); }
   G.onStair = G.stair && Math.hypot(G.stair.x - P.x, G.stair.z - P.z) < 2;
@@ -640,6 +641,22 @@ function gainXP(v) {
   while (c.xp >= xpNeed(c.level)) { c.xp -= xpNeed(c.level); c.level++; S.run.picks.push(1); G.P.hp = Math.min(st.hp, G.P.hp + st.hp * .25); ev('levelUp'); sfx('level'); burst(G.P.x, G.P.z, '#ffd34d', 24, 1.2); }
   const f = c.equip.familiar; if (f && f.fam) { f.fam.xp += v * .5; if (f.fam.xp >= 40 * f.fam.lvl) { f.fam.xp = 0; f.fam.lvl++; toast(f.name + ' grows stronger.'); } }
 }
+// The hired partner: keeps near you, steps back from anything close, and fights with one rune. It gets a rank each time you level.
+function updateAlly(dt) { const A = G.ally, P = G.P; if (!A) return; const D = PARTNERS[A.id], rank = 1 + (S.run.picks ? S.run.picks.length : 0), pow = (1 + .22 * (rank - 1)) * TIER(S.run.tier).hp ** .5;
+  // where to stand: off your shoulder, and away from the nearest thing with teeth
+  let near = null, nd = 99, tgt = null, td = 10; for (const e of G.foes) { if (e.dead || e.rise > 0 || e.spawner && e.hp <= 0) continue; const d = Math.hypot(e.x - A.x, e.z - A.z); if (d < nd) { nd = d; near = e; } if (d < td) { td = d; tgt = e; } }
+  let tx = P.x + Math.sin(P.face + 2.4) * 2.2, tz = P.z + Math.cos(P.face + 2.4) * 2.2; if (near && nd < 3) { tx = A.x + (A.x - near.x) / nd * 2; tz = A.z + (A.z - near.z) / nd * 2; }
+  const dx = tx - A.x, dz = tz - A.z, dl = Math.hypot(dx, dz), far = Math.hypot(P.x - A.x, P.z - A.z);
+  if (far > 16) { A.x = P.x - 1; A.z = P.z + .5; burst(A.x, A.z, D.col, 12); } else if (dl > .4) { const sp = Math.min(dl * 3, far > 6 ? 7.5 : 5) * dt; move(G.map, A, dx / dl * sp, dz / dl * sp, .35, G.shut); A.mv = 1; A.ph += dt * 9; if (!tgt) A.face = Math.atan2(dx, dz); } else A.mv = 0;
+  A.at = Math.max(0, A.at - dt * 3); if (tgt) A.face = Math.atan2(tgt.x - A.x, tgt.z - A.z);
+  for (const o of A.orbs) { o.t -= dt; if (o.t <= 0) { VFX.blast(o.x, o.z, o.r, 'flame'); for (const e of G.foes) if (!e.dead && Math.hypot(e.x - o.x, e.z - o.z) < o.r + e.r) hit(e, o.dmg, 'flame'); } } A.orbs = A.orbs.filter(o => o.t > 0);
+  if (G.boss && !A.said.boss) { A.said.boss = 1; ev('ally', { text: D.name + ': ' + D.say.boss }); }
+  if (D.rune === 'stone') { A.mend -= dt; if (A.mend <= 0 && !tgt && P.hp < G.st.hp * .85) { A.mend = 9; P.hp = Math.min(G.st.hp, P.hp + G.st.hp * (.06 + .01 * rank)); burst(P.x, P.z, '#9be36b', 10); A.at = 1; } }
+  A.t -= dt; if (A.t > 0 || !tgt) return; A.at = 1;
+  if (D.rune === 'flame') { A.t = 1.5; const T = Math.max(.2, Math.min(.6, td / 14)); A.orbs.push({ x: tgt.x, z: tgt.z, x0: A.x, z0: A.z, t: T, T, r: 1.7 + (rank >= 3 ? .5 : 0), dmg: 16 * pow }); sfx('cast', 'flame'); }
+  else if (D.rune === 'wind') { A.t = .8; let from = A, cur = tgt; const seen = new Set(), jumps = 2 + (rank >= 3 ? 1 : 0) + (rank >= 5 ? 1 : 0); for (let j = 0; j < jumps && cur; j++) { seen.add(cur); hit(cur, 9 * pow * (1 - j * .15), 'wind'); G.parts.push({ zap: 1, x: from.x, z: from.z, x2: cur.x, z2: cur.z, t: .14, T: .14, col: D.col }); from = cur; let nb = null, bd = 4.5; for (const e of G.foes) { if (e.dead || seen.has(e) || e.rise > 0) continue; const d = Math.hypot(e.x - cur.x, e.z - cur.z); if (d < bd) { bd = d; nb = e; } } cur = nb; } }
+  else { if (td > 5.5) { A.t = .2; return; } A.t = 1.3; let n = 0; for (const e of G.foes) { if (e.dead || e.rise > 0) continue; const d = Math.hypot(e.x - A.x, e.z - A.z); if (d > 5.5) continue; let da = Math.atan2(e.x - A.x, e.z - A.z) - A.face; da = Math.atan2(Math.sin(da), Math.cos(da)); if (Math.abs(da) < .6) { hit(e, 24 * pow, 'stone'); burst(e.x, e.z, D.col, 5); if (++n >= 3 + (rank >= 3 ? 2 : 0)) break; } } for (let i = 0; i < 5; i++) { const a = A.face + (i - 2) * .22; G.parts.push({ zap: 1, x: A.x, z: A.z, x2: A.x + Math.sin(a) * 5, z2: A.z + Math.cos(a) * 5, t: .1, T: .1, col: D.col }); } }
+}
 function updateFamiliar(dt) {
   const f = G.fam, P = G.P; if (!f) return; const it = S.char.equip.familiar; if (!it) return;
   const tx = P.x + Math.sin(P.face + 2.2) * 1.4, tz = P.z + Math.cos(P.face + 2.2) * 1.4; f.x += (tx - f.x) * Math.min(1, dt * 4); f.z += (tz - f.z) * Math.min(1, dt * 4);
@@ -677,6 +694,7 @@ export function draw() {
   for (const e of G.foes) { if (e.dead) continue; const y = e.rise > 0 ? -e.rise * 1.6 : 0;
     if (FOES[e.type].kit === 'wyrm') { if (e.parts) { for (let i = e.parts.length - 1; i >= 1; i--) { const p = e.parts[i]; if (p.y > -.6) RD.draw('s:wyrmseg', p.x, p.y, p.z, G.t, 1 - i * .05, 0, 0, 0, e.fl * 6); } if (e.y > -.6) RD.draw('s:wyrmhead', e.x, e.y, e.z, e.face || 0, 1, 0, 0, 0, e.fl * 6); } continue; } RD.draw(e.kind, e.x, y, e.z, e.face, e.scale, e.ph, e.mv, e.at, e.fl * 6 + (e.stun > 0 ? .25 : 0));
     if (e.elite) fx.ring(e.x, e.z, e.r * 1.6, ELITE_AFFIX[e.aff].col); if (e.burn) VFX.burning(e.x, .2, e.z, .55, '#ff7a2a', (G.dtFx || .016) * .5); if (e.slowT > 0) fx.ring(e.x, e.z, e.r * 1.3, '#b9a6ff', .1); }
+  if (G.ally) { const A = G.ally; RD.draw('ally', A.x, 0, A.z, A.face, 1, A.mv ? A.ph : t * .8, A.mv, A.at, 0); for (const o of A.orbs) { const k = 1 - o.t / o.T; fx.orb(o.x0 + (o.x - o.x0) * k, 1.2 + Math.sin(k * 3.14) * 1.5, o.z0 + (o.z - o.z0) * k, .28, '#ff8a3c'); } }
   if (G.fam) RD.draw('fam:' + G.fam.kind, G.fam.x, .6 + Math.sin(t * 3) * .15, G.fam.z, P.face, 1, t * 4, 0, 0, 0);
   for (const s of G.shots) { if (s.cres) fx.crescent(s.x, .9, s.z, s.size, s.col, s.ry);
     else if (s.storm) { for (let i = 0; i < 4; i++) { const a = t * 7 + i * 1.57; fx.orb(s.x + Math.sin(a) * s.size * .7, .6 + i * .3, s.z + Math.cos(a) * s.size * .7, .22, s.col); } fx.ring(s.x, s.z, s.size, s.col); }
