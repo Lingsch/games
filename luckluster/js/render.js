@@ -427,6 +427,9 @@ export function init(canvas) {
 }
 // ---- graphics setting. High: real shadows, stronger sun, sharper picture, glow, and a soft blur at the far edge of view.
 // Low: the original look (no shadows, no after-effects).
+// brightness: 0 is the darkest look, 1 the brightest. Lifts the shadows, adds fill light, thins the fog at the edges.
+export function setBright(v) { R.lift = v; if (PP) PP.comp.uniforms.uLift.value = v; applyLight(); }
+function applyLight() { if (!ART || !R.hemi) return; const v = R.lift || 0; R.hemi.intensity = ART.hemi[2] * (1 + v * 1.6); R.sun.intensity = ART.sun[1] * (1 + v * .5); if (ART.torch) R.torch.intensity = ART.torch[1] * (1 + v * .6); }
 export function setQuality(q) {
   if (ART) q = 'high';   // the trial looks are built on the high setting
   const was = R.hq; R.quality = q; R.hq = q !== 'low'; const gl = R.gl; uHQ.value = R.hq ? 1 : 0;
@@ -437,7 +440,7 @@ export function setQuality(q) {
   R.hemi.intensity = R.hq ? 1.25 : 1.5; R.sun.intensity = R.hq ? 2.3 : 1.6; R.sun.color.set(R.hq ? '#fff0dc' : '#fff0d8');
   R.hemi.color.set(R.hq ? '#d8e4ff' : '#c8d8c0'); R.hemi.groundColor.set(R.hq ? '#4a4070' : '#2a2418'); setRamp(R.hq);
   if (ART) { R.hemi.color.set(ART.hemi[0]); R.hemi.groundColor.set(ART.hemi[1]); R.hemi.intensity = ART.hemi[2]; R.sun.color.set(ART.sun[0]); R.sun.intensity = ART.sun[1]; uRim.value = ART.rim; uDet.value = ART.det;
-    if (ART.torch) { R.torch.color.set(ART.torch[0]); R.torch.intensity = ART.torch[1]; R.torch.distance = ART.torch[2]; } }
+    if (ART.torch) { R.torch.color.set(ART.torch[0]); R.torch.intensity = ART.torch[1]; R.torch.distance = ART.torch[2]; } applyLight(); }
   R.scene.traverse(o => { if (o.material) for (const m of [].concat(o.material)) m.needsUpdate = true; if (o.customDepthMaterial) o.customDepthMaterial.needsUpdate = true; });
   if (R.hq && !PP) makePP(); resize();
 }
@@ -456,7 +459,7 @@ function makePP() {
   PP.blur = sm(`uniform sampler2D tSrc; uniform vec2 uDir; varying vec2 vUv;
     void main(){ vec3 c=texture2D(tSrc,vUv).rgb*.227; c+=(texture2D(tSrc,vUv+uDir*1.385).rgb+texture2D(tSrc,vUv-uDir*1.385).rgb)*.316; c+=(texture2D(tSrc,vUv+uDir*3.231).rgb+texture2D(tSrc,vUv-uDir*3.231).rgb)*.07; gl_FragColor=vec4(c,1.); }`, { tSrc: { value: null }, uDir: { value: new THREE.Vector2() } });
   const A_ = ART ? ART.post : { sat: 1.16, con: 1.05, vig: .75, tint: [1, 1, 1], glow: .9, tilt: 1, levels: 0, ink: 0, noise: 0 };
-  PP.comp = sm(`uniform sampler2D tMain, tBlur, tGlow; uniform float uGlow, uTilt, uSat, uCon, uVig, uLev, uInk, uNoise, uAces, uExp; uniform vec3 uTint; uniform vec2 uPx; varying vec2 vUv;
+  PP.comp = sm(`uniform sampler2D tMain, tBlur, tGlow; uniform float uGlow, uTilt, uSat, uCon, uVig, uLev, uInk, uNoise, uAces, uExp, uLift; uniform vec3 uTint; uniform vec2 uPx; varying vec2 vUv;
     vec3 srgb(vec3 c){ return mix(c*12.92, 1.055*pow(c,vec3(1./2.4))-.055, step(.0031308,c)); }
     float lum(vec2 o){ return dot(texture2D(tMain,vUv+o*uPx).rgb,vec3(.3,.59,.11)); }
     float h2(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
@@ -464,16 +467,17 @@ function makePP() {
     void main(){ vec3 c=texture2D(tMain,vUv).rgb, b=texture2D(tBlur,vUv).rgb;
       float t=smoothstep(.6,1.,vUv.y)+(1.-smoothstep(0.,.16,vUv.y))*.55; c=mix(c,b,clamp(t*uTilt,0.,1.));
       c+=texture2D(tGlow,vUv).rgb*uGlow;
-      vec2 d=vUv-.5; c*=max(0.,1.-dot(d,d)*uVig);
+      vec2 d=vUv-.5; c*=max(0.,1.-dot(d,d)*uVig*(1.-uLift*.6));
       c*=uExp; if(uAces>.5) c=clamp((c*(2.51*c+.03))/(c*(2.43*c+.59)+.14),0.,1.);   // film-like response: bright fire rolls off, darks stay rich
-      c=srgb(max(c,0.)); c=mix(vec3(dot(c,vec3(.299,.587,.114))),c,uSat); c=(c-.5)*uCon+.5; c*=uTint;
+      c=srgb(max(c,0.)); c=pow(c,vec3(1./(1.+uLift*1.1)));   // brightness setting: opens up the shadows far more than the highlights
+      c=mix(vec3(dot(c,vec3(.299,.587,.114))),c,uSat); c=(c-.5)*uCon+.5; c*=uTint;
       if(uLev>0.){ c=floor(c*uLev+.5)/uLev; }                                  // flat steps of colour, like printed ink
       if(uInk>0.){ float gx=lum(vec2(1.5,0.))-lum(vec2(-1.5,0.)), gy=lum(vec2(0.,1.5))-lum(vec2(0.,-1.5)); float e=smoothstep(.14,.34,length(vec2(gx,gy)));
         c=mix(c,vec3(.1,.07,.05),e*.75);                                       // drawn lines where shapes meet
         float pap=vn(gl_FragCoord.xy*.02)*.6+vn(gl_FragCoord.xy*.11)*.4; c*=.86+pap*.2; }   // paper
       c+=(h2(gl_FragCoord.xy)-.5)*uNoise;
       gl_FragColor=vec4(c,1.); }`, { tMain: { value: null }, tBlur: { value: null }, tGlow: { value: null }, uGlow: { value: A_.glow }, uTilt: { value: 1 }, uSat: { value: A_.sat }, uCon: { value: A_.con }, uVig: { value: A_.vig },
-        uAces: { value: A_.aces || 0 }, uExp: { value: A_.exp || 1 }, uLev: { value: A_.levels }, uInk: { value: A_.ink }, uNoise: { value: A_.noise }, uTint: { value: new THREE.Vector3(...A_.tint) }, uPx: { value: new THREE.Vector2() } });
+        uAces: { value: A_.aces || 0 }, uLift: { value: R.lift || 0 }, uExp: { value: A_.exp || 1 }, uLev: { value: A_.levels }, uInk: { value: A_.ink }, uNoise: { value: A_.noise }, uTint: { value: new THREE.Vector3(...A_.tint) }, uPx: { value: new THREE.Vector2() } });
   PP.tiltK = A_.tilt;
 }
 function pass(mat, src, dst) { PP.quad.material = mat; if (src) mat.uniforms.tSrc.value = src.texture; R.gl.setRenderTarget(dst); R.gl.render(PP.scene, PP.cam); }

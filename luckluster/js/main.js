@@ -8,7 +8,7 @@ import { REGIONS } from './data.js';
 
 RD.init(document.getElementById('c'));
 const loaded = load();
-RD.setQuality(S.settings.quality || 'high'); setVolume('sfx', S.settings.sfx ?? .7); setVolume('music', S.settings.music ?? .35);
+RD.setQuality(S.settings.quality || 'high'); RD.setBright(S.settings.bright ?? .45); setVolume('sfx', S.settings.sfx ?? .7); setVolume('music', S.settings.music ?? .35);
 // sound may only start after a tap or key
 for (const ev of ['pointerdown', 'keydown', 'touchend']) addEventListener(ev, () => unlock(), { passive: true });
 window.__LL = { S, G, UI, RD };          // for testing from the console
@@ -47,12 +47,21 @@ function stickStart(s, t) { s.id = t.identifier; s.ox = t.clientX; s.oy = t.clie
   s.el.style.position = 'fixed'; s.el.style.left = (t.clientX - b.width / 2) + 'px'; s.el.style.top = (t.clientY - b.height / 2) + 'px'; s.el.style.right = 'auto'; s.el.style.bottom = 'auto'; s.el.classList.add('live'); }
 function stickMove(s, t) { let dx = t.clientX - s.ox, dy = t.clientY - s.oy; const l = Math.hypot(dx, dy); if (l > RAD) { dx *= RAD / l; dy *= RAD / l; } s.x = dx / RAD; s.y = dy / RAD; s.el.firstElementChild.style.transform = `translate(${dx}px,${dy}px)`; }
 function stickEnd(s) { s.id = null; s.x = s.y = 0; s.el.firstElementChild.style.transform = ''; s.el.removeAttribute('style'); s.el.classList.remove('live'); }
+// Touch to cast: put a finger down on a foe and hold, and spells fire at the spot under your finger (slide to sweep the aim),
+// the way the mouse works on a PC. A finger that lands on a foe casts; anywhere else the sticks work as before.
+const lock = { id: null, x: 0, y: 0 }; const PV = new RD.THREE.Vector3();
+function foeAt(x, y, reach = 46) { let best = null, bd = reach; const cam = RD.R.cam;
+  for (const e of G.foes || []) { if (e.dead || e.hidden || e.rise > 0) continue; const k = e.scale || 1; PV.set(e.x, (e.y > 0 ? e.y : 0) + .8 * k, e.z).project(cam); if (PV.z > 1) continue;
+    const sx = (PV.x * .5 + .5) * innerWidth, sy = (-PV.y * .5 + .5) * innerHeight, d = Math.hypot(sx - x, sy - y) - 14 * k; if (d < bd) { bd = d; best = e; } }
+  return best; }
 addEventListener('touchstart', e => {
   if (UI.view.screen !== 'run' || G.pause) return;
-  for (const t of e.changedTouches) { if (t.target.closest && t.target.closest('button,[data-atk]')) continue; const s = t.clientX < innerWidth / 2 ? sticks.l : sticks.r; if (s.id == null) stickStart(s, t); }
+  for (const t of e.changedTouches) { if (t.target.closest && t.target.closest('button,[data-atk]')) continue;
+    if (lock.id == null && foeAt(t.clientX, t.clientY)) { lock.id = t.identifier; lock.x = t.clientX; lock.y = t.clientY; continue; }
+    const s = t.clientX < innerWidth / 2 ? sticks.l : sticks.r; if (s.id == null) stickStart(s, t); }
 }, { passive: true });
-addEventListener('touchmove', e => { for (const t of e.changedTouches) for (const s of [sticks.l, sticks.r]) if (s.id === t.identifier) stickMove(s, t); }, { passive: true });
-const tend = e => { for (const t of e.changedTouches) for (const s of [sticks.l, sticks.r]) if (s.id === t.identifier) stickEnd(s); };
+addEventListener('touchmove', e => { for (const t of e.changedTouches) { if (t.identifier === lock.id) { lock.x = t.clientX; lock.y = t.clientY; continue; } for (const s of [sticks.l, sticks.r]) if (s.id === t.identifier) stickMove(s, t); } }, { passive: true });
+const tend = e => { for (const t of e.changedTouches) { if (t.identifier === lock.id) { lock.id = null; G.tap = null; } for (const s of [sticks.l, sticks.r]) if (s.id === t.identifier) stickEnd(s); } };
 addEventListener('touchend', tend); addEventListener('touchcancel', tend);
 document.addEventListener('gesturestart', e => e.preventDefault());
 
@@ -63,7 +72,10 @@ function readInput() {
   if (keys.has('KeyW') || keys.has('ArrowUp')) mz--; if (keys.has('KeyS') || keys.has('ArrowDown')) mz++;
   if (sticks.l.id != null) { mx = sticks.l.x; mz = sticks.l.y; }
   inp.mx = mx; inp.mz = mz; inp.aim = false;
-  if (sticks.r.id != null && Math.hypot(sticks.r.x, sticks.r.y) > .2) { inp.aim = true; inp.aimA = Math.atan2(sticks.r.x, sticks.r.y); }
+  if (lock.id != null && G.P) { ndc.set(lock.x / innerWidth * 2 - 1, -lock.y / innerHeight * 2 + 1); ray.setFromCamera(ndc, RD.R.cam);
+    if (ray.ray.intersectPlane(plane, hitP)) { inp.aim = true; inp.aimA = Math.atan2(hitP.x - G.P.x, hitP.z - G.P.z); G.tap = { x: hitP.x, z: hitP.z }; } }
+  if (inp.aim) {}
+  else if (sticks.r.id != null && Math.hypot(sticks.r.x, sticks.r.y) > .2) { inp.aim = true; inp.aimA = Math.atan2(sticks.r.x, sticks.r.y); }
   else if (mouse.down && G.P) { ndc.set(mouse.x / innerWidth * 2 - 1, -mouse.y / innerHeight * 2 + 1); ray.setFromCamera(ndc, RD.R.cam); if (ray.ray.intersectPlane(plane, hitP)) { inp.aim = true; inp.aimA = Math.atan2(hitP.x - G.P.x, hitP.z - G.P.z); } }
   return inp;
 }

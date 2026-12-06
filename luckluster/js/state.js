@@ -1,6 +1,6 @@
 // What is kept: the guild (knowledge, bank, records, contracts), the wizard (level, build, gear), and an expedition in progress.
 import { SPELLS, COMBOS, UPGRADES, SLOTS, RARITY, AFFIX, RARE_AFFIX, BASES, UNIQUES, SETS, FAMILIARS, GUILD_LEVELS, GUILD_UNLOCK, MASTERY, MASTERY_UNLOCK,
-  DISCOVERIES, CONTRACTS, CONTRACT_CUT, FEES, START_RUNES, RUNES, LOAN, RESEARCH, POTIONS, POTION_SLOTS } from './data.js';
+  DISCOVERIES, CONTRACTS, CONTRACT_CUT, FEES, START_RUNES, RUNES, LOAN, RESEARCH, POTIONS, POTION_SLOTS, REGIONS, CONTRACT_PAY, STREAK, streakTier, contractSlots, PRIZES } from './data.js';
 
 export const KEY = 'luckluster-1';
 export const S = { meta: null, char: null, run: null, settings: { autoAim: false, quality: 'high' }, toasts: [] };
@@ -123,9 +123,28 @@ export const potionValue = () => { const p = S.char.potions || {}; return (p.hp 
 export function buyPotion(k) { const m = S.meta, p = S.char.potions; if (potionCount() >= POTION_SLOTS || m.gold < POTIONS[k].price) return false; m.gold -= POTIONS[k].price; p[k] = (p[k] || 0) + 1; save(); return true; }
 
 // ---- contracts
-export function fillContracts(r = Math.random) {
-  const m = S.meta; while (m.contracts.length < 3) { const pool = CONTRACTS.filter(c => !m.contracts.some(x => x.id === c.id) && (!c.need || m.cleared.duhrmarrow)); m.contracts.push({ id: pool[Math.floor(r() * pool.length)].id }); }
+// the board: posted contracts you may accept. Accepted ones stay until done or dropped.
+const prizeFor = (r, C) => { const roll = r(), runes = Object.keys(S.meta.mastery).filter(k => runeKnown(k));
+  if (roll < .34) return { k: 'gear', rar: C.gold >= 200 ? 2 : 1 };
+  if (roll < .52) return { k: 'mastery', rune: runes[Math.floor(r() * runes.length)] || 'flame' };
+  if (roll < .68) return { k: 'kn', n: Math.round(C.kn * 2.5) };
+  if (roll < .8) return { k: 'egg' }; if (roll < .92) return { k: 'potions' }; return { k: 'waiver' }; };
+const regionOpen = k => !k || k === 'duhrmarrow' || (S.meta.cleared[REGIONS[k].prev] || 0) >= 1;
+export function fillContracts(r = Math.random, fresh = false) {
+  const m = S.meta; m.board = m.board || []; if (fresh) m.board = [];
+  for (const ct of m.contracts) if (!ct.prize) ct.prize = prizeFor(r, CONTRACTS.find(x => x.id === ct.id));   // contracts from older saves
+  while (m.board.length < 5) { const pool = CONTRACTS.filter(c => !m.contracts.some(x => x.id === c.id) && !m.board.some(x => x.id === c.id) && regionOpen(c.need)); if (!pool.length) break;
+    const C = pool[Math.floor(r() * pool.length)]; m.board.push({ id: C.id, prize: prizeFor(r, C) }); }
 }
+export function acceptContract(id) { const m = S.meta, i = m.board.findIndex(x => x.id === id); if (i < 0 || m.contracts.length >= contractSlots(m.glvl)) return false; m.contracts.push(m.board.splice(i, 1)[0]); fillContracts(); save(); return true; }
+export function dropContract(id) { const m = S.meta, i = m.contracts.findIndex(x => x.id === id); if (i < 0) return; m.contracts.splice(i, 1); save(); }
+export function prizeText(p, tierRar = 1) { if (!p) return ''; const P = PRIZES[p.k];
+  if (p.k === 'gear') return `${RARITY[Math.max(p.rar, tierRar)].name} gear or better`; if (p.k === 'mastery') return `${RUNES[p.rune] ? RUNES[p.rune].name : 'Rune'} mastery`; if (p.k === 'kn') return `${p.n} guild knowledge`; return P.name; }
+function givePrize(p, tierRar, tier) { const m = S.meta, r = Math.random, toBank = it => { if (m.bank.length < bankSize()) m.bank.push(it); else m.gold += itemValue(it); };
+  if (!p) return; if (p.k === 'gear') { const rar = Math.max(p.rar, tierRar), up = r() < .2 ? 1 : 0; toBank(genItem(r, tier, 1, null, Math.min(rar + up, 2))); }
+  else if (p.k === 'mastery') addMastery(p.rune, 160); else if (p.k === 'kn') addGuildXP(p.n); else if (p.k === 'egg') toBank(genFamiliar(r, tier));
+  else if (p.k === 'potions') { const P = S.char.potions; while (potionCount() < POTION_SLOTS) { if ((P.hp || 0) <= (P.mp || 0)) P.hp = (P.hp || 0) + 1; else P.mp = (P.mp || 0) + 1; } }
+  else if (p.k === 'waiver') m.waiver = 1; }
 export function contractDone(c, run) {
   switch (c.id) { case 'boss': return !!run.bossKilled; case 'nohit': return !!run.nohit; case 'flame': return (run.killsBy.flame || 0) >= 60; case 'wind': return (run.killsBy.wind || 0) >= 60;
     case 'deep': return run.maxFloor >= 2; case 'elite': return (run.named || 0) >= 2; case 'tablet': return run.tablets > 0; case 'survive': return (run.graves || 0) >= 4;
@@ -135,10 +154,16 @@ export function contractDone(c, run) {
 
 // ---- coming home. kind: death, recall, finish. Returns a summary for the return screen; the fee is settled there.
 export function comeHome(kind, cause) {
-  const run = S.run, c = S.char, m = S.meta, rate = FEES[kind], w = carried(), fee = Math.ceil(w.total * rate);
-  const sum = { kind, cause, rate, fee, wealth: w.total, purse: run.purse, done: [], know: [], lost: kind === 'death', region: run.regionName, bossName: { brannoch: 'The Cinder Stag', glasmuir: 'The Glass Colossus' }[run.region] || 'The Barrow-Reeve' };
+  const run = S.run, c = S.char, m = S.meta, waived = !!m.waiver, rate = FEES[kind] * (waived ? .5 : 1), w = carried(), fee = Math.ceil(w.total * rate); m.waiver = 0;
+  const sum = { kind, cause, rate, waived, fee, wealth: w.total, purse: run.purse, done: [], know: [], lost: kind === 'death', region: run.regionName, bossName: { brannoch: 'The Cinder Stag', glasmuir: 'The Glass Colossus' }[run.region] || 'The Barrow-Reeve' };
   // contracts
-  for (const ct of m.contracts.slice()) if (contractDone(ct, run)) { const C = CONTRACTS.find(x => x.id === ct.id); const pay = Math.round(C.gold * (1 + .4 * (run.tier - 1))); sum.done.push({ text: C.text, gold: pay, cut: Math.round(pay * CONTRACT_CUT) }); addGuildXP(C.kn); m.contracts.splice(m.contracts.indexOf(ct), 1); }
+  // a death still pays, at the trust you had; then the streak is gone. Any other return builds it, one step per contract.
+  m.streak = m.streak || 0; const st0 = m.streak;
+  for (const ct of m.contracts.slice()) if (contractDone(ct, run)) { const C = CONTRACTS.find(x => x.id === ct.id); if (kind !== 'death') m.streak++;
+    const T = streakTier(kind === 'death' ? st0 : m.streak), pay = Math.round(C.gold * CONTRACT_PAY * (1 + .4 * (run.tier - 1)) * T.k);
+    givePrize(ct.prize, T.rar, run.tier); if (T.extra) givePrize({ k: 'egg' }, 1, run.tier);
+    sum.done.push({ text: C.text, gold: pay, cut: Math.round(pay * CONTRACT_CUT), prize: prizeText(ct.prize, T.rar) + (T.extra ? ' + a familiar egg' : ''), streak: kind === 'death' ? st0 : m.streak, tier: T.name }); addGuildXP(C.kn); m.contracts.splice(m.contracts.indexOf(ct), 1); }
+  m.bestStreak = Math.max(m.bestStreak || 0, m.streak); sum.streak = m.streak; sum.streakLost = kind === 'death' && st0 > 0 ? st0 : 0; if (kind === 'death') m.streak = 0;
   // knowledge from the return. Death teaches most.
   const before = S.toasts.length, b = c.build || { attack: [], def: [], ranks: {} };
   addGuildXP(kind === 'death' ? 40 + 10 * c.level + 15 * run.maxFloor : kind === 'finish' ? 30 : 12);
@@ -179,7 +204,7 @@ export function payFee(sum, sold, fromBank) {
   // the guild collects on any debt
   let collected = 0; if (m.debt > 0) { collected = Math.min(m.debt, Math.floor(m.gold * .5)); m.debt -= collected; m.gold -= collected; }
   sum.collected = collected;
-  S.run = null; fillContracts(); refreshMerchant(); save();
+  S.run = null; fillContracts(Math.random, true); refreshMerchant(); save();
 }
 export function refreshMerchant(r = Math.random) { if (S.meta.glvl < 3) return; S.meta.merchant = []; for (let i = 0; i < 4; i++) S.meta.merchant.push(genItem(r, Math.max(1, S.meta.cleared.duhrmarrow || 1), 1)); }
 export function takeLoan() { const lv = Math.min(LOAN.amount.length, S.meta.glvl) - 1, a = LOAN.amount[lv]; S.meta.gold += a; S.meta.debt += Math.round(a * (1 + LOAN.rate)); save(); return a; }

@@ -577,6 +577,7 @@ function updateFamiliar(dt) {
 // ---- drawing the world
 export function draw() {
   if (!G.on && !G.dying) return; const P = G.P, fx = RD.fx, t = G.t;
+  if (G.tap) { fx.ringA(G.tap.x, G.tap.z, .45 + .06 * Math.sin(t * 10), '#ff8a3c', .9, .3); fx.ringA(G.tap.x, G.tap.z, .16, '#ffd0a0', .8, .3); }
   if (P && P.focus) { fx.ringA(P.x, P.z, .9 + .12 * Math.sin(t * 6), '#5ab8ff', .7); fx.glow(P.x + Math.sin(t * 3) * .5, .6 + (t * .8) % 1.6, P.z + Math.cos(t * 3) * .5, .18, '#8ad0ff', .9); fx.light(P.x, 1.2, P.z, '#5ab8ff', 3); }
   if (P) RD.draw('hero', P.x, 0, P.z, P.face, 1, P.ph, P.dash ? 1 : P.mv, P.at * 4, P.fl * .8 + (P.inv > 0 && P.inv % .2 < .1 ? .3 : 0));
   // where your spells will fly: a short trail of motes on the ground

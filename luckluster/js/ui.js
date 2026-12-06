@@ -1,6 +1,6 @@
 // Screens and the HUD: title, character creator, the guild (menus), level-up offers, the return and the fee.
-import { SPELLS, COMBOS, UPGRADES, RUNES, SLOTS, SLOT_NAME, SLOT_ICON, RARITY, UNIQUES, SETS, FAMILIARS, REGIONS, REGION_ORDER, travelCost, FEES, FACTOR, CONTRACTS, CONTRACT_CUT, POTIONS, POTION_SLOTS, RESEARCH, FOES } from './data.js';
-import { S, save, wipe, newMeta, newChar, toast, stats, itemValue, affText, carried, payFee, fillContracts, takeLoan, bankSize, SHELVE_COST, spellKnown, upKnown, xpNeed, refreshMerchant, buyPotion, potionCount, research, runeFound } from './state.js';
+import { SPELLS, COMBOS, UPGRADES, RUNES, SLOTS, SLOT_NAME, SLOT_ICON, RARITY, UNIQUES, SETS, FAMILIARS, REGIONS, REGION_ORDER, travelCost, FEES, FACTOR, CONTRACTS, CONTRACT_CUT, POTIONS, POTION_SLOTS, RESEARCH, FOES, STREAK, streakTier, contractSlots, CONTRACT_PAY, PRIZES } from './data.js';
+import { S, save, wipe, newMeta, newChar, toast, stats, itemValue, affText, carried, payFee, fillContracts, takeLoan, bankSize, SHELVE_COST, spellKnown, upKnown, xpNeed, refreshMerchant, buyPotion, potionCount, research, runeFound, acceptContract, dropContract, prizeText } from './state.js';
 import { G, startRun, resumeRun, startOffers, takeStart, levelOffers, takeOffer, offerText, roman, defend, descend, startRecall, build, newBuild, selectAttack, manaCost, pressOn, usePotion } from './game.js';
 import * as RD from './render.js';
 import { setVolume, sfx } from './audio.js';
@@ -21,7 +21,7 @@ export function showTitle() {
   const has = S.meta && S.char;
   setUI(`<div id="title" class="screen"><h1>Luckluster</h1><p>The Luckluster Clan will bring you back from the dead. They will also send you the bill.</p>
     <div class="row">${has ? `<button class="pri" id="tCont">${S.run ? 'Continue expedition' : 'Continue'}</button>` : ''}<button id="tNew" class="${has ? '' : 'pri'}">${has ? 'New wizard' : 'Join the guild'}</button></div>
-    <p class="dim" style="font-size:12px;margin-top:6px">Build 4.1 · <a href="../" style="color:var(--dim)">Rod's Games</a></p></div>`);
+    <p class="dim" style="font-size:12px;margin-top:6px">Build 4.2 · <a href="../" style="color:var(--dim)">Rod's Games</a></p></div>`);
   $('tNew').onclick = () => { if (has && !confirm('Start over with a new wizard? The guild forgets everything: knowledge, bank and records.')) return; wipe(); S.meta = newMeta(); fillContracts(); showCreator(); };
   if (has) $('tCont').onclick = () => { if (S.run) beginRunView(true); else showGuild(); };
 }
@@ -49,15 +49,19 @@ export function showCreator() {
 
 // ---- the guild
 const TABS = [['go', 'Travel'], ['gear', 'Gear'], ['jobs', 'Contracts'], ['rec', 'Records'], ['svc', 'Services']];
-export function showGuild(tab) {
+export function showGuild(tab, keep = true) {
+  const old = $('gBody'), keepTop = keep && old && (!tab || tab === view.tab) && view.screen === 'guild' ? old.scrollTop : 0;
+  if (tab && tab !== view.tab) view.room = null;
   if (tab) view.tab = tab; view.screen = 'guild'; $('hud').classList.add('hide'); RD.menu(true); RD.setHero(S.char.look);
   const m = S.meta, c = S.char, say = FACTOR[(m.returns + m.deaths) % FACTOR.length];
-  setUI(`<div class="panel plate"><div class="hd"><h2>The Luckluster Clan</h2><div class="factor">"${say}"</div>
+  setUI(`<div class="panel plate"><div class="hd"><button id="gSet" class="gearB" title="Settings">${ic('cog')}</button><h2>The Luckluster Clan</h2><div class="factor">"${say}"</div>
     <div class="money"><span>${esc(c.name)} · level ${c.level}</span><span class="gold">${ic('coins')} ${m.gold}</span>${m.debt ? `<span class="bad">Owes ${m.debt}</span>` : ''}</div></div>
     <div class="tabs">${TABS.map(([k, t]) => `<button class="${view.tab === k ? 'on' : ''}" data-tab="${k}">${t}</button>`).join('')}</div>
     <div class="bd" id="gBody"></div><div class="ft" id="gFoot"></div></div>`);
-  on('[data-tab]', 'click', e => showGuild(e.currentTarget.dataset.tab), ui);
+  on('[data-tab]', 'click', e => { view.room = null; showGuild(e.currentTarget.dataset.tab, false); }, ui);
+  $('gSet').onclick = settingsModal;
   ({ go: tabGo, gear: tabGear, jobs: tabJobs, rec: tabRec, svc: tabSvc })[view.tab]();
+  $('gBody').scrollTop = keepTop;
 }
 function tabGo() {
   const m = S.meta, c = S.char, b = c.build; view.tiers = view.tiers || {}; view.reg = view.reg || 'duhrmarrow';
@@ -72,12 +76,13 @@ function tabGo() {
       <div style="margin-top:8px">Travel: <b class="gold">${cost ? cost + ' gold' : 'free'}</b></div></div>`; }
   const reg = open(view.reg) ? view.reg : 'duhrmarrow', tier = view.tiers[reg] || 1, cost = travelCost(reg, tier), can = m.gold >= cost;
   h += `<div class="card"><h3>Your wizard</h3>${b ? `<div class="dim">Carries a developed build into the field: ${buildLine(b)}</div>` : `<div class="dim">Freshly rewound. The guild will apply its mark and you will choose your runes at the start.</div>`}
-    <div class="dim" style="margin-top:4px">Potions: ${c.potions.hp || 0} health, ${c.potions.mp || 0} mana (buy them under Services).</div>
+    ${potionRow()}
     <div class="dim" style="margin-top:6px">Everything you carry home is charged: ${FEES.death * 100}% if you die, ${FEES.recall * 100}% if you recall, ${FEES.finish * 100}% if you finish a region.</div></div>`;
   $('gBody').innerHTML = h;
   $('gFoot').innerHTML = `<button id="gMenu">Title</button><button class="pri" id="gGo" ${can ? '' : 'disabled'}>Depart for ${REGIONS[reg].name}</button>`;
   on('[data-tier]', 'click', e => { e.stopPropagation(); const [k, t] = e.currentTarget.dataset.tier.split(':'); view.reg = k; view.tiers[k] = +t; tabGo(); }, ui);
   on('[data-reg]', 'click', e => { view.reg = e.currentTarget.dataset.reg; tabGo(); }, ui);
+  bindPotions();
   $('gMenu').onclick = showTitle;
   $('gGo').onclick = () => { if (!can) return; m.gold -= cost; startRun(reg, tier); beginRunView(false); };
 }
@@ -112,11 +117,21 @@ function itemModal(it, ctx) {
   if ($('iSell')) $('iSell').onclick = () => { m.bank.splice(m.bank.indexOf(it), 1); m.gold += itemValue(it); save(); closeModal(); showGuild('gear'); };
   if ($('iOff')) $('iOff').onclick = () => { c.equip[ctx.sl] = null; m.bank.push(it); save(); closeModal(); showGuild('gear'); };
 }
+// ---- contracts: a board of posted work. Accept up to your limit; each pays gold and a prize; a clean streak raises both.
+function contractCard(ct, active, T) {
+  const C = CONTRACTS.find(x => x.id === ct.id), pay = Math.round(C.gold * CONTRACT_PAY * T.k), P = PRIZES[ct.prize ? ct.prize.k : 'kn'];
+  return `<div class="card contract ${active ? 'acc' : ''}"><div class="row" style="align-items:flex-start">${ic('scroll-unfurled')}<div style="flex:1"><b>${C.text}</b>
+    <div class="row" style="margin-top:4px;gap:12px"><span class="gold">${ic('coins')} ${pay}</span><span>${ic(P.icon)} ${prizeText(ct.prize, T.rar)}${T.extra ? ' + egg' : ''}</span></div></div>
+    ${active ? `<button data-drop="${ct.id}">Drop</button>` : `<button class="pri" data-acc="${ct.id}">Accept</button>`}</div></div>`; }
 function tabJobs() {
-  const m = S.meta; fillContracts();
-  $('gBody').innerHTML = `<div class="dim" style="margin-bottom:8px">Paid on any return, death included, less the guild's ${CONTRACT_CUT * 100}% handling cut. Deeper tiers pay more.</div>` +
-    m.contracts.map(ct => { const C = CONTRACTS.find(x => x.id === ct.id); return `<div class="card"><div class="row">${ic('scroll-unfurled')}<div style="flex:1"><b>${C.text}</b><div class="gold">${C.gold} gold</div></div></div></div>`; }).join('');
-  $('gFoot').innerHTML = '';
+  const m = S.meta; fillContracts(); const n = m.streak || 0, T = streakTier(n), next = STREAK.find(t => t.n > n), max = contractSlots(m.glvl);
+  let h = `<div class="card streak"><div class="row" style="justify-content:space-between"><div><div class="lab" style="margin:0">Standing with the guild</div><h3>${T.name}${n ? ` · ${n} clean` : ''}</h3></div>${ic('crown')}</div>
+    <div class="dim">${T.say}${next ? ` ${next.n - n} more without dying: <b>${next.name}</b>.` : ''} One death and it all starts over. Paid on any return, death included, less the guild's ${CONTRACT_CUT * 100}% cut; deeper tiers pay more.</div></div>`;
+  h += `<div class="lab">Accepted (${m.contracts.length}/${max})</div>` + (m.contracts.length ? m.contracts.map(ct => contractCard(ct, 1, T)).join('') : '<div class="dim" style="margin-bottom:8px">Nothing accepted. Take work from the board below.</div>');
+  h += `<div class="lab">The board</div>` + (m.board || []).map(ct => contractCard(ct, 0, T)).join('');
+  $('gBody').innerHTML = h; $('gFoot').innerHTML = '';
+  on('[data-acc]', 'click', e => { if (!acceptContract(e.currentTarget.dataset.acc)) return toast(`You can hold ${max} at a time. Drop one first.`); sfx('ui'); showGuild(); }, ui);
+  on('[data-drop]', 'click', e => { dropContract(e.currentTarget.dataset.drop); showGuild(); }, ui);
 }
 function tabRec() {
   const m = S.meta;
@@ -125,34 +140,51 @@ function tabRec() {
       <div style="font-size:13px;margin-top:3px">${r.spells.map(([id, n]) => (SPELLS[id] || COMBOS[id]).name + (SPELLS[id] ? ' ' + roman(n || 1) : '')).join(', ') || 'no spells'} · ${r.kills} kills</div></div></div></div>`).join('');
   $('gFoot').innerHTML = '';
 }
+// ---- services: the guild's rooms. A short list; each room opens on its own.
+const ROOMS = [
+  { k: 'apoth', name: 'The Apothecary', icon: 'health-potion', say: 'Potions for your belt.', open: () => 1 },
+  { k: 'count', name: 'The Counting House', icon: 'scales', say: 'Loans at fifty percent. Repayment.', open: () => 1 },
+  { k: 'archive', name: 'The Archive', icon: 'open-book', say: 'Shelve offers out of the draw. Research found runes.', open: () => S.meta.glvl >= 2, lv: 2 },
+  { k: 'merchant', name: 'The Merchant', icon: 'coins', say: 'New stock after every return.', open: () => S.meta.glvl >= 3, lv: 3 },
+];
 function tabSvc() {
-  const m = S.meta; let h = `<div class="card"><h3>${ic('scales')} Loans</h3><div class="dim">The guild lends at fifty percent. It collects half of what you bring home until you are clear.</div>
-    <div class="row" style="margin-top:6px">${m.debt ? `<span class="bad">You owe ${m.debt}.</span>` : ''}<button id="sLoan">Borrow</button>${m.debt && m.gold ? `<button id="sPay">Repay ${Math.min(m.gold, m.debt)}</button>` : ''}</div></div>`;
-  if (m.glvl >= 2) {
-    const list = [...Object.keys(SPELLS).filter(id => spellKnown(id)).map(id => [id, SPELLS[id].name]), ...Object.keys(UPGRADES).filter(id => upKnown(id)).map(id => ['u:' + id, UPGRADES[id].name])];
-    h += `<div class="card"><h3>${ic('open-book')} Shelving</h3><div class="dim">Pay to keep an offer out of the draw, so it cannot come up on an expedition. ${SHELVE_COST} gold each. Taking one back off the shelf is free.</div>
-      <div class="opts" style="margin-top:6px">${list.map(([k, n]) => `<button data-shelf="${k}" class="${m.shelved[k] ? 'on' : ''}">${m.shelved[k] ? 'Shelved: ' : ''}${n}</button>`).join('')}</div></div>`;
+  const m = S.meta;
+  if (view.room) return room(view.room);
+  $('gBody').innerHTML = ROOMS.map(R => R.open() ? `<button class="roomB" data-room="${R.k}">${ic(R.icon)}<span><b>${R.name}</b><small>${R.say}${R.k === 'count' && m.debt ? ` You owe ${m.debt}.` : ''}</small></span><b class="go">›</b></button>`
+    : `<div class="roomB locked">${ic(R.icon)}<span><b>${R.name}</b><small>Opens at guild level ${R.lv}.</small></span></div>`).join('');
+  $('gFoot').innerHTML = '';
+  on('[data-room]', 'click', e => { view.room = e.currentTarget.dataset.room; showGuild(null, false); }, ui);
+}
+function potionRow() { const p = S.char.potions, m = S.meta;
+  return `<div class="potrow"><div class="lab" style="margin:0 0 4px">Potion belt · ${potionCount()} of ${POTION_SLOTS} filled (${p.hp || 0} health, ${p.mp || 0} mana)</div><div class="row">${Object.entries(POTIONS).map(([k, P]) => `<button data-pot="${k}" ${potionCount() < POTION_SLOTS && m.gold >= P.price ? '' : 'disabled'}>${ic(P.icon)}<span>Buy ${P.name.toLowerCase()}<br><span class="gold">${P.price} gold</span></span></button>`).join('')}</div></div>`; }
+function bindPotions() { on('[data-pot]', 'click', e => { if (buyPotion(e.currentTarget.dataset.pot)) { sfx('ui'); showGuild(); } }, ui); }
+function room(k) {
+  const m = S.meta, R = ROOMS.find(r => r.k === k); let h = `<div class="roomHd">${ic(R.icon)}<h3>${R.name}</h3><span class="gold" style="margin-left:auto">${ic('coins')} ${m.gold}</span></div>`;
+  if (k === 'apoth') h += potionRow() + `<div class="dim" style="margin-top:8px">${POTIONS.hp.desc} ${POTIONS.mp.desc} Carried potions count toward the guild's fee like anything else.</div>`;
+  if (k === 'count') h += `<div class="dim">The guild lends at fifty percent. It collects half of what you bring home until you are clear.</div>
+    <div class="row" style="margin-top:10px">${m.debt ? `<span class="bad">You owe ${m.debt}.</span>` : '<span class="good">You owe nothing.</span>'}</div>
+    <div class="row" style="margin-top:10px"><button id="sLoan">Borrow</button>${m.debt && m.gold ? `<button class="pri" id="sPay">Repay ${Math.min(m.gold, m.debt)}</button>` : ''}</div>`;
+  if (k === 'archive') {
+    h += `<div class="dim">Shelve an offer and it cannot come up on an expedition. ${SHELVE_COST} gold each; taking one back is free. Tap to shelve or unshelve.</div>`;
+    const groups = Object.keys(RUNES).map(r => [RUNES[r].name, RUNES[r].icon, Object.keys(SPELLS).filter(id => SPELLS[id].rune === r && spellKnown(id)).map(id => [id, SPELLS[id].name, SPELLS[id].icon])]).filter(g => g[2].length);
+    groups.push(['Upgrades', 'arrow-turn-up', Object.keys(UPGRADES).filter(id => upKnown(id)).map(id => ['u:' + id, UPGRADES[id].name, UPGRADES[id].icon])]);
+    for (const [name, icon, list] of groups) if (list.length) h += `<div class="lab">${ic(icon)} ${name}</div><div class="shelf">${list.map(([id, n, i]) => `<button class="shelfB ${m.shelved[id] ? 'off' : ''}" data-shelf="${id}">${ic(i)}<span>${n}</span></button>`).join('')}</div>`;
+    const found = Object.keys(RESEARCH).filter(r => runeFound(r));
+    if (found.length) h += `<div class="lab">Research · knowledge ${m.kp || 0}</div><div class="row">${found.map(r => m.research[r] ? `<span class="good">${RUNES[r].name}: known</span>` : `<button data-res="${r}" ${m.kp >= RESEARCH[r] ? '' : 'disabled'}>${ic(RUNES[r].icon)} Research ${RUNES[r].name} · ${RESEARCH[r]}</button>`).join('')}</div>`;
   }
-  // potions
-  const p = S.char.potions; h += `<div class="card"><h3>${ic('health-potion')} Potions</h3><div class="dim">${POTION_SLOTS} slots. Carried potions count toward the guild's fee like anything else.</div>
-    <div class="row" style="margin-top:6px">${Object.entries(POTIONS).map(([k, P]) => `<button data-pot="${k}" ${potionCount() < POTION_SLOTS && m.gold >= P.price ? '' : 'disabled'}>${ic(P.icon)} ${P.name} · ${P.price}</button>`).join('')}</div>
-    <div class="dim" style="margin-top:4px">Carrying ${p.hp || 0} health and ${p.mp || 0} mana. ${POTIONS.hp.desc} ${POTIONS.mp.desc}</div></div>`;
-  // research: runes the guild has found
-  const found = Object.keys(RESEARCH).filter(r => runeFound(r));
-  if (found.length) h += `<div class="card"><h3>${ic('open-book')} Research</h3><div class="dim">The guild can study a rune it has found, paid for in knowledge. Knowledge: <b>${m.kp || 0}</b></div>
-    <div class="row" style="margin-top:6px">${found.map(r => m.research[r] ? `<span class="good">${RUNES[r].name}: known</span>` : `<button data-res="${r}" ${m.kp >= RESEARCH[r] ? '' : 'disabled'}>Research ${RUNES[r].name} · ${RESEARCH[r]} knowledge</button>`).join('')}</div></div>`;
-  if (m.glvl >= 3) { if (!m.merchant.length) refreshMerchant(); h += `<div class="card"><h3>${ic('coins')} The guild's merchant</h3><div class="dim">New stock after every return. Prices are what they are.</div><div class="items" style="margin-top:6px">${m.merchant.map(it => itemTile(it)).join('')}</div></div>`; }
-  h += `<div class="card"><h3>${ic('musical-notes')} Sound and numbers</h3>${volumeHTML()}</div>`;
-  $('gBody').innerHTML = h; $('gFoot').innerHTML = ''; bindVolume($('gBody'));
-  on('[data-pot]', 'click', e => { if (buyPotion(e.currentTarget.dataset.pot)) showGuild('svc'); }, ui);
-  on('[data-res]', 'click', e => { if (research(e.currentTarget.dataset.res)) showGuild('svc'); }, ui);
-  $('sLoan').onclick = () => { const a = takeLoan(); toast('The guild lends you ' + a + ' gold. It has written down a larger number.'); showGuild('svc'); };
-  if ($('sPay')) $('sPay').onclick = () => { const p = Math.min(m.gold, m.debt); m.gold -= p; m.debt -= p; save(); showGuild('svc'); };
-  on('[data-shelf]', 'click', e => { const k = e.currentTarget.dataset.shelf; if (m.shelved[k]) delete m.shelved[k]; else { if (m.gold < SHELVE_COST) return toast('Not enough gold.'); m.gold -= SHELVE_COST; m.shelved[k] = 1; } save(); showGuild('svc'); }, ui);
+  if (k === 'merchant') { if (!m.merchant.length) refreshMerchant(); h += `<div class="dim">Tap to look closer. Prices are what they are.</div><div class="wares">${m.merchant.map(it => `<div class="ware">${itemTile(it)}<span class="gold">${itemValue(it) * 3}</span></div>`).join('')}</div>`; }
+  $('gBody').innerHTML = h; $('gFoot').innerHTML = `<button id="rBack">‹ All rooms</button>`;
+  $('rBack').onclick = () => { view.room = null; showGuild(null, false); };
+  bindPotions();
+  on('[data-res]', 'click', e => { if (research(e.currentTarget.dataset.res)) showGuild(); }, ui);
+  if ($('sLoan')) $('sLoan').onclick = () => { const a = takeLoan(); toast('The guild lends you ' + a + ' gold. It has written down a larger number.'); showGuild(); };
+  if ($('sPay')) $('sPay').onclick = () => { const p = Math.min(m.gold, m.debt); m.gold -= p; m.debt -= p; save(); showGuild(); };
+  on('[data-shelf]', 'click', e => { const id = e.currentTarget.dataset.shelf; if (m.shelved[id]) delete m.shelved[id]; else { if (m.gold < SHELVE_COST) return toast('Not enough gold.'); m.gold -= SHELVE_COST; m.shelved[id] = 1; } save(); showGuild(); }, ui);
   on('[data-item]', 'click', e => { const it = m.merchant.find(x => x.id === +e.currentTarget.dataset.item); if (!it) return; const price = itemValue(it) * 3;
     openModal(`<div class="box plate"><div class="bd">${itemHTML(it)}</div><div class="ft"><button id="iX">Close</button><button class="pri" id="iBuy" ${m.gold >= price && m.bank.length < bankSize() ? '' : 'disabled'}>Buy for ${price}</button></div></div>`);
-    $('iX').onclick = closeModal; $('iBuy').onclick = () => { m.gold -= price; m.merchant.splice(m.merchant.indexOf(it), 1); m.bank.push(it); save(); closeModal(); showGuild('svc'); }; }, ui);
+    $('iX').onclick = closeModal; $('iBuy').onclick = () => { m.gold -= price; m.merchant.splice(m.merchant.indexOf(it), 1); m.bank.push(it); save(); closeModal(); showGuild(); }; }, ui);
 }
+function settingsModal() { openModal(`<div class="box plate"><div class="hd"><h2>Settings</h2></div><div class="bd">${volumeHTML()}</div><div class="ft"><button class="pri" id="sDone">Done</button></div></div>`); bindVolume(modal); $('sDone').onclick = closeModal; }
 
 // ---- into the field
 export function beginRunView(resume) {
@@ -229,7 +261,9 @@ export function returnModal(sum) {
         The guild's fee, ${Math.round(sum.rate * 100)}% of everything carried: <b class="bad">${sum.fee}</b><br>Your purse covers <b>${Math.min(sum.purse, sum.fee)}</b>${left ? `, leaving <b class="bad">${left}</b>` : '. Paid in full.'}
         ${sum.done.length ? `<br>Contracts pay <b class="gold">${sum.done.reduce((a, d) => a + d.gold - d.cut, 0)}</b> on top, straight to your bank (only the guild's ${CONTRACT_CUT * 100}% cut is taken).` : ''}</div>
       ${sum.fee > sum.purse ? `<div class="lab">Sell to the guild to cover the rest</div>${sum.items.map(x => `<div class="sell ${sel.has(x.it.id) ? 'on' : ''}" data-sell="${x.it.id}">${ic(x.it.fam ? 'plain-egg' : SLOT_ICON[x.it.slot])}<span class="nm" style="color:${RARITY[x.it.rar].col}">${esc(x.it.name)}</span><span class="dim">${x.where === 'equip' ? 'worn' : x.where === 'egg' ? 'egg' : 'bag'}</span><span class="gold">${itemValue(x.it)}</span></div>`).join('') || '<div class="dim">You carry nothing to sell.</div>'}` : ''}
-      ${sum.done.length ? `<div class="lab">Contracts</div>${sum.done.map(d => `<div>${ic('scroll-unfurled')} ${esc(d.text)} <span class="gold">+${d.gold - d.cut}</span> <span class="dim">(guild cut ${d.cut})</span></div>`).join('')}` : ''}
+      ${sum.done.length ? `<div class="lab">Contracts</div>${sum.done.map(d => `<div>${ic('scroll-unfurled')} ${esc(d.text)} <span class="gold">+${d.gold - d.cut}</span> <span class="dim">(guild cut ${d.cut})</span>${d.prize ? `<div class="good" style="margin-left:26px">Prize: ${esc(d.prize)}</div>` : ''}</div>`).join('')}` : ''}
+      ${sum.streakLost ? `<div class="bad" style="margin-top:6px">Your standing with the guild is gone: ${sum.streakLost} clean contracts, wiped by this death.</div>` : sum.done.length ? `<div class="good" style="margin-top:6px">Standing: ${streakTier(sum.streak).name}, ${sum.streak} clean.</div>` : ''}
+      ${sum.waived ? `<div class="good" style="margin-top:6px">A contract prize halved the guild's fee this time.</div>` : ''}
       ${sum.know.length ? `<div class="lab">The guild has learned</div>${sum.know.map(t => `<div class="card" style="border-color:rgba(224,176,64,.5);color:#ffe8b0">${esc(t)}</div>`).join('')}` : ''}
       </div><div class="ft">${left ? `<button id="rBank" ${m.gold >= left ? '' : 'disabled'}>Pay ${left} from the bank</button><button id="rDebt">Put it on your debt</button>` : `<button class="pri" id="rOk">Settle and go in</button>`}</div></div>`);
     on('[data-sell]', 'click', e => { const id = +e.currentTarget.dataset.sell; sel.has(id) ? sel.delete(id) : sel.add(id); draw(); }, modal);
@@ -242,15 +276,17 @@ export function returnModal(sum) {
 // ---- the HUD, every frame
 const hud = {};
 // volume sliders (pause menu and the guild's Services tab)
-export const volumeHTML = () => `<div class="card" style="margin:0"><div class="row"><span style="width:60px">Effects</span><input type="range" min="0" max="100" value="${Math.round((S.settings.sfx ?? .7) * 100)}" data-vol="sfx" style="flex:1"></div>
-  <div class="row" style="margin-top:6px"><span style="width:60px">Music</span><input type="range" min="0" max="100" value="${Math.round((S.settings.music ?? .35) * 100)}" data-vol="music" style="flex:1"></div>
-  <div class="row" style="margin-top:6px"><span style="width:60px">Numbers</span><button data-nums class="${S.settings.nums === false ? '' : 'on'}" style="min-height:32px">${S.settings.nums === false ? 'Off' : 'On'}</button></div></div></div>`;
+export const volumeHTML = () => `<div class="card" style="margin:0"><div class="row"><span style="width:78px">Effects</span><input type="range" min="0" max="100" value="${Math.round((S.settings.sfx ?? .7) * 100)}" data-vol="sfx" style="flex:1"></div>
+  <div class="row" style="margin-top:6px"><span style="width:78px">Music</span><input type="range" min="0" max="100" value="${Math.round((S.settings.music ?? .35) * 100)}" data-vol="music" style="flex:1"></div>
+  <div class="row" style="margin-top:6px"><span style="width:78px">Brightness</span><input type="range" min="0" max="100" value="${Math.round((S.settings.bright ?? .45) * 100)}" data-bright style="flex:1"></div>
+  <div class="row" style="margin-top:6px"><span style="width:78px">Numbers</span><button data-nums class="${S.settings.nums === false ? '' : 'on'}" style="min-height:32px">${S.settings.nums === false ? 'Off' : 'On'}</button></div></div></div>`;
 export function bindVolume(root) {
   root.querySelectorAll('[data-vol]').forEach(el => el.oninput = e => { const k = el.dataset.vol, v = +el.value / 100; S.settings[k] = v; setVolume(k, v); if (k === 'sfx') sfx('ui'); });
   root.querySelectorAll('[data-vol]').forEach(el => el.onchange = () => save());
   root.querySelectorAll('[data-gfx]').forEach(el => el.onclick = () => { S.settings.quality = S.settings.quality === 'low' ? 'high' : 'low'; save(); RD.setQuality(S.settings.quality);
     el.classList.toggle('on', S.settings.quality !== 'low'); el.textContent = S.settings.quality === 'low' ? 'Low' : 'High'; el.nextElementSibling.textContent = S.settings.quality === 'low' ? 'saves battery' : 'shadows, glow, shaped ground (next floor)'; });
   root.querySelectorAll('[data-art]').forEach(el => el.onclick = () => { save(); try { el.dataset.art === 'current' ? localStorage.removeItem('ll-art') : localStorage.setItem('ll-art', el.dataset.art); } catch (e) {} location.href = location.pathname; });
+  root.querySelectorAll('[data-bright]').forEach(el => { el.oninput = () => { S.settings.bright = +el.value / 100; RD.setBright(S.settings.bright); }; el.onchange = () => save(); });
   root.querySelectorAll('[data-nums]').forEach(el => el.onclick = () => { S.settings.nums = S.settings.nums === false; save(); el.classList.toggle('on', S.settings.nums); el.textContent = S.settings.nums ? 'On' : 'Off'; });
 }
 // floating damage numbers: a pool of labels placed over the 3D view each frame

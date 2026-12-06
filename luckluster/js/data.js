@@ -294,6 +294,25 @@ export const CONTRACTS = [
   { id: 'colossus', text: 'Topple the Glass Colossus.', gold: 360, kn: 90, need: 'glasmuir' },
 ];
 export const CONTRACT_CUT = .1;
+// Contracts pay 2.5x what they used to, plus a prize. Clearing them without dying builds the guild's trust (a streak); one death wipes it.
+export const CONTRACT_PAY = 2.5;
+export const STREAK = [
+  { n: 0, name: 'Unproven', k: 1, rar: 1, say: 'The guild does not know you yet.' },
+  { n: 3, name: 'Trusted', k: 1.5, rar: 1, say: 'Pay x1.5. Gear prizes rare or better.' },
+  { n: 6, name: 'Favoured', k: 2, rar: 2, say: 'Pay x2. Gear prizes epic or better.' },
+  { n: 10, name: 'Indispensable', k: 3, rar: 2, extra: 1, say: 'Pay x3. Gear prizes epic or better, and a familiar egg with every contract.' },
+];
+export const streakTier = n => STREAK.filter(t => n >= t.n).pop();
+export const contractSlots = glvl => glvl >= 2 ? 3 : 2;
+// the prize a posted contract carries, on top of its gold
+export const PRIZES = {
+  gear: { name: 'A piece of gear', icon: 'backpack' },
+  mastery: { name: 'Rune mastery', icon: 'rune-stone' },
+  kn: { name: 'Guild knowledge', icon: 'open-book' },
+  egg: { name: 'A familiar egg', icon: 'plain-egg' },
+  potions: { name: 'Potions to fill your belt', icon: 'health-potion' },
+  waiver: { name: 'Half the guild fee on your next return', icon: 'scales' },
+};
 
 // What the guild's factor says. The guild is openly a business that profits from you.
 export const FACTOR = [
