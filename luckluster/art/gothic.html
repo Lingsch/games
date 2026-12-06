@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Luckluster: the Crypt style</title>
+<link rel="stylesheet" href="page.css">
+<style>#vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 38%,#000c 100%)}</style>
+<div id="vig"></div><div id="tag"></div><div id="nav"><a href="index.html">All</a><a id="next" href="#">Next</a></div>
+<script type="module">
+import { run } from './gothic.js';
+import { LAYOUTS } from './layouts.js';
+const keys = Object.keys(LAYOUTS), k = new URLSearchParams(location.search).get('l'), key = LAYOUTS[k] ? k : 'crypt', L = LAYOUTS[key];
+document.getElementById('tag').innerHTML = `${keys.indexOf(key) + 1}. ${L.name}<small>${L.note}</small>`;
+document.getElementById('next').href = '?l=' + keys[(keys.indexOf(key) + 1) % keys.length];
+run(L);
+</script>
