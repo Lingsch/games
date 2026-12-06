@@ -53,6 +53,7 @@ function raceFace(p, R, o) {
 function face(p, R, o) {
   if (S.learn) { S.learn.skin = o.skin; S.learn.face = o; }
   if (S.race) raceFace(p, R, o);
+  if (S.faceFn) { S.faceFn(p, R, o); return; }   // opt-in: a game may draw its own face (Luckluster's art trials)
   const skin = mat(o.skin), sk2 = mat(shade(o.skin, .93)), dk = mat('#2a1c14'), wh = mat('#fbf7ee'), F = S.face, hair = mat(o.hair);
   A(p, headGeo(o.jaw || 1), skin, 0, 0, 0, 0, 0, 0, R, R, R);
   const er = R * (F === 2 ? .11 : F === 1 ? .125 : .165), ex = R * .36, ey = R * .22, ez = R * .8;

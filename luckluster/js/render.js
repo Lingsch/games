@@ -104,16 +104,65 @@ export const ARTS = {
     cam: [14.5, 15.5], fog: ['#04050a', .88], fogD: [2, 20], menuBg: '#07060a', ground: ['#000000', .22], grain: 1,
     post: { sat: .74, con: 1.18, vig: 1.35, tint: [1.02, .98, .93], glow: 1.0, tilt: .6, levels: 0, ink: 0, noise: .05 }, fx: .85, hard: 0 },
   // bright and chunky, after Torchlight: big hands, big weapons, bold outlines, candy colour, big soft glowing magic
-  storybook: { name: 'Storybook', body: { head: .275, torso: .5, leg: .5, sw: .35, limb: .115, hand: 1.95, foot: 2.05, pauld: 1.6, eye: 1.55, weap: 1.55 }, sat: 1.4, col: [1.2, .82, .13],
-    ramp: [165, 165, 232, 255], smooth: 0, outline: 1.9, ink: '#2a1638', rim: 1.6, det: .35, hemi: ['#ffe8c8', '#7a5ac0', 1.5], sun: ['#ffe2a8', 2.5], torch: null,
+  storybook: { name: 'Storybook', body: { head: .275, torso: .5, leg: .5, sw: .35, limb: .115, hand: 1.6, foot: 1.8, pauld: 1.5, eye: 1.55, weap: 1.55 }, sat: 1.4, col: [1.2, .8, .08],
+    ramp: [165, 165, 232, 255], smooth: 0, outline: 1.4, ink: '#2a1638', rim: 1.6, det: .35, hemi: ['#ffe8c8', '#7a5ac0', 1.5], sun: ['#ffe2a8', 2.5], torch: null,
     cam: [11.5, 12.5], fog: ['#3a3a78', .5], fogD: [4, 30], menuBg: '#2a1e48', ground: ['#fff2c8', .14], grain: 0,
-    post: { sat: 1.3, con: 1.02, vig: .35, tint: [1.04, 1, .96], glow: .7, tilt: 1, levels: 0, ink: 0, noise: 0 }, fx: 1.15, hard: 0 },
+    post: { sat: 1.3, con: 1.02, vig: .35, tint: [1.04, 1, .96], glow: .5, tilt: 1, levels: 0, ink: 0, noise: 0 }, fx: 1.15, hard: 0 },
   // a drawn page, after Solomon's Keep: tiny big-headed figures seen from above, flat colour, heavy ink lines, parchment, hard-edged magic
   inkwork: { name: 'Inkwork', body: { head: .35, torso: .4, leg: .4, sw: .2, limb: .075, hand: 1.35, foot: 1.55, pauld: .9, eye: 2.3, weap: 1.25 }, sat: .95, col: [.9, .9, .08],
     ramp: [118, 118, 255, 255], smooth: 0, outline: 2.7, ink: '#1a120c', rim: 0, det: 0, hemi: ['#fff4dc', '#b8a888', 1.7], sun: ['#fff6e0', 1.7], torch: null,
     cam: [8.5, 19], fog: ['#4a3a26', .92], fogD: [3, 22], menuBg: '#3a2e20', ground: ['#d8c49a', .42], grain: 0, hatch: 1,
     post: { sat: .85, con: 1.08, vig: .9, tint: [1.06, 1, .88], glow: 0, tilt: 0, levels: 0, ink: 1, noise: .05 }, fx: .9, hard: 1 },
 };
+// ---- each trial has its own face, drawn here from scratch, and its own headgear for the wizard
+const ball = (r) => new THREE.SphereGeometry(r, 14, 10);
+const shadeC = (c, k) => '#' + new THREE.Color(c).multiplyScalar(k).getHexString();
+let lastHead = null;
+const F = (p, geo, m, x, y, z, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1) => A(p, geo, m, x, y, z, rx, ry, rz, sx, sy, sz, false);   // a feature with no ink line of its own
+const FACES = {
+  // Gothic: a long gaunt skull, sunken sockets, small hard eyes, a narrow nose, a thin mouth, hollow cheeks
+  gothic(p, R, o) { lastHead = p; const skin = mat(shadeC(o.skin, .92)), dark = mat(shadeC(o.skin, .5)), dk = mat('#120c0a');
+    A(p, ball(1), skin, 0, R * .05, 0, 0, 0, 0, R * .84, R * 1.1, R * .92); A(p, ball(1), skin, 0, -R * .55, R * .12, 0, 0, 0, R * .6, R * .55, R * .68);   // skull and long jaw
+    F(p, ball(1), skin, 0, R * .42, R * .7, 0, 0, 0, R * .7, R * .16, R * .28);                                   // brow ridge
+    for (const s of [-1, 1]) { F(p, ball(1), dark, s * R * .3, R * .22, R * .74, 0, 0, 0, R * .2, R * .14, R * .14);  // socket
+      F(p, ball(1), dk, s * R * .3, R * .2, R * .84, 0, 0, 0, R * .09, R * .055, R * .05); F(p, ball(R * .022), mat('#fff0d0', 1), s * R * .28, R * .22, R * .89);
+      F(p, ball(1), dark, s * R * .5, -R * .22, R * .6, 0, 0, 0, R * .16, R * .3, R * .14);                         // hollow cheek
+      F(p, box(R * .3, R * .05, R * .08), mat(shadeC(o.hair, .8)), s * R * .3, R * .44, R * .86, 0, 0, s * .22); }
+    F(p, cone(R * .11, R * .5, 4), skin, 0, R * .02, R * .92, -.28, .785, 0); F(p, box(R * .34, R * .035, R * .05), dk, 0, -R * .5, R * .78);
+    A(p, ball(1), mat(shadeC(o.hair, .7)), 0, -R * .7, R * .28, 0, 0, 0, R * .5, R * .4, R * .5); },                 // short dark beard
+  // Storybook: a big round head, huge shining eyes, arched brows, rosy cheeks, a round nose and a wide grin
+  storybook(p, R, o) { lastHead = p; const skin = mat(o.skin), wh = mat('#ffffff'), dk = mat('#1a1020'), hair = mat(o.hair);
+    A(p, ball(1), skin, 0, 0, 0, 0, 0, 0, R * 1.1, R * 1.02, R * 1.02);
+    for (const s of [-1, 1]) { F(p, ball(1), wh, s * R * .4, R * .2, R * .82, 0, s * .2, 0, R * .3, R * .36, R * .16);
+      F(p, ball(1), mat(o.iris), s * R * .38, R * .17, R * .95, 0, 0, 0, R * .19, R * .23, R * .08); F(p, ball(1), dk, s * R * .37, R * .16, R * 1.0, 0, 0, 0, R * .11, R * .14, R * .05);
+      F(p, ball(R * .06), mat('#ffffff', 1), s * R * .37 - R * .07, R * .27, R * 1.04); F(p, ball(R * .03), mat('#ffffff', 1), s * R * .37 + R * .06, R * .1, R * 1.04);
+      F(p, box(R * .46, R * .11, R * .12), hair, s * R * .42, R * .68, R * .84, 0, s * .2, s * .3);                  // arched brow
+      F(p, ball(1), mat('#ff9a9a'), s * R * .66, -R * .22, R * .72, 0, 0, 0, R * .2, R * .13, R * .08);              // rosy cheek
+      F(p, ball(1), skin, s * R * 1.08, R * .02, -R * .05, 0, 0, 0, R * .16, R * .3, R * .22); }
+    F(p, ball(R * .17), mat(shadeC(o.skin, .9)), 0, -R * .1, R * 1.08);
+    F(p, new THREE.TorusGeometry(R * .36, R * .05, 6, 14, Math.PI), dk, 0, -R * .34, R * .88, .25, 0, Math.PI); F(p, box(R * .4, R * .1, R * .04), wh, 0, -R * .42, R * .93, .25); },
+  // Inkwork: almost nothing: a round head, two tall ink-dot eyes and a small line of a mouth
+  inkwork(p, R, o) { lastHead = p; const skin = mat(o.skin), dk = mat('#14100c');
+    A(p, ball(1), skin, 0, 0, 0, 0, 0, 0, R * 1.05, R * .98, R * 1.0);
+    for (const s of [-1, 1]) F(p, ball(1), dk, s * R * .3, R * .08, R * .92, 0, 0, 0, R * .1, R * .19, R * .06);
+    F(p, box(R * .22, R * .04, R * .04), dk, 0, -R * .38, R * .92); },
+};
+// headgear for the wizard, set on the head the face was drawn on
+function wizardHead(p, R, robe, trim) {
+  if (!p) return; const rb = mat(robe), tr = mat(trim, 0), art = artName;
+  if (art === 'gothic') {   // a deep cowl: the face sits back in its shadow
+    const hood = new THREE.SphereGeometry(1, 18, 12, Math.PI * .5 + .62, Math.PI * 2 - 1.24); const hm = mat(shadeC(robe, .55));
+    A(p, hood, hm, 0, R * .12, -R * .12, 0, 0, 0, R * 1.32, R * 1.42, R * 1.4); A(p, cone(R * .5, R * 1.1, 8), hm, 0, R * 1.1, -R * 1.0, -1.9, 0, 0);
+    A(p, tor(R * 1.1, R * .16), hm, 0, -R * .95, 0, Math.PI / 2); }
+  else if (art === 'storybook') {   // a tall bent hat with a wide brim, a buckle and a star
+    A(p, cyl(R * 1.75, R * 1.75, R * .1, 20), rb, 0, R * .72, 0, -.1); A(p, cone(R * .98, R * 1.5, 14), rb, 0, R * 1.42, -R * .08, -.16);
+    A(p, cone(R * .5, R * 1.1, 10), rb, 0, R * 2.3, -R * .55, -.95); A(p, tor(R * .93, R * .1), tr, 0, R * .86, -R * .02, Math.PI / 2 - .1);
+    tag(7, A(p, new THREE.OctahedronGeometry(R * .2), mat('#ffe27a', 1), 0, R * 2.62, -R * 1.08)); A(p, box(R * .3, R * .26, R * .08), mat('#ffe27a', 1), 0, R * .9, R * .92, -.1); }
+  else if (art === 'inkwork') {   // an enormous floppy hat down to the eyes, and a beard like a cloud
+    A(p, cyl(R * 1.5, R * 2.1, R * .3, 18), rb, 0, R * .5, 0, -.08); A(p, cone(R * 1.12, R * 2.0, 12), rb, 0, R * 1.35, -R * .1, -.2); A(p, cone(R * .45, R * 1.2, 8), rb, R * .5, R * 2.35, -R * .5, -.7, 0, -.9);
+    A(p, tor(R * 1.08, R * .11), tr, 0, R * .55, -R * .02, Math.PI / 2 - .08);
+    const wh = mat('#f6f0e2'); for (const [x, y, z, k] of [[0, -.75, .7, .62], [-.5, -.6, .55, .5], [.5, -.6, .55, .5], [0, -1.25, .6, .48], [-.3, -1.0, .66, .44], [.3, -1.0, .66, .44]]) A(p, ball(R * k), wh, R * x, R * y, R * z); }
+}
 let artKey = null; try { artKey = new URLSearchParams(location.search).get('art') || localStorage.getItem('ll-art'); } catch (e) {}
 export const ART = ARTS[artKey] || null; export const artName = ART ? artKey : 'current';
 const uRim = { value: 1 }, uDet = { value: 1 }, uHard = { value: ART ? ART.hard : 0 };
@@ -178,7 +227,7 @@ const plain = { learn: null, race: null, skinTo: null, skinFrom: null, hue: 0, p
 const TOON = { head: .255, torso: .46, leg: .64, sw: .215, limb: .064, hand: 1.08, foot: 1.2, pauld: .9, eye: 1.7, weap: 1.0 };
 const BASE = { head: .19, torso: .52, leg: .62, sw: .29, limb: .1, hand: 1.6, foot: 1.7, pauld: 1.25, eye: 1.15, weap: 1.15 };
 // people in high quality are smooth, not faceted, with the art kit's opt-in cartoon face (toon)
-const sty = (det, o = {}, person = 0) => ({ ...plain, ...BASE, ...(R.hq && person ? (ART ? ART.body : TOON) : {}), toon: R.hq && person ? 1 : 0, det: R.hq ? Math.min(1, det * 1.9) : det, facet: R.hq && (person || (ART && ART.smooth)) ? 0 : 1,
+const sty = (det, o = {}, person = 0) => ({ ...plain, ...BASE, ...(R.hq && person ? (ART ? ART.body : TOON) : {}), toon: R.hq && person ? 1 : 0, faceFn: R.hq && person && ART ? FACES[artName] : null, det: R.hq ? Math.min(1, det * 1.9) : det, facet: R.hq && (person || (ART && ART.smooth)) ? 0 : 1,
   sat: R.hq ? (ART ? ART.sat * (person ? 1 : .85) : person ? 1.5 : person === 0 ? 1.15 : 1.35) : 1.05, ...o });
 // cartoon colour: lift dark and muddy colours toward clean, bright ones (high only)
 const HSL = {};
@@ -204,6 +253,7 @@ export function heroGeo(look) {
   const fig = folk({ robe: 1, c1: rb[0], c2: rb[1], c3: rb[2], skin, hair: LOOK.hair[L.hair || 0], hairStyle: hs === 'short' ? undefined : hs, beard: face.beard, beardC: LOOK.hair[L.hair || 0], jaw: face.jaw, brow: face.brow, mouth: face.mouth, scar: face.scar, iris: '#3a5a8a', right: 'staff', mantle: rb[1], hat: L.hood ? 'hood' : undefined, hatC: rb[1] });
   if (race !== 'human') raceDress(fig, race);
   if (R.hq) wizardKit(fig, rb);
+  if (R.hq && ART) wizardHead(lastHead, ART.body.head, rb[0], rb[1]);
   const geo = cartoon(bake(fig, 1.1)); setStyle(plain);
   if (race !== 'human') { const r = RACE[race]; for (const n of ['position', 'pivot', 'pivot2']) { const at = geo.attributes[n]; for (let i = 0; i < at.count; i++) at.setXYZ(i, at.getX(i) * r.sx, at.getY(i) * r.sy, at.getZ(i) * r.sx); } geo.computeBoundingSphere(); }
   return geo;
