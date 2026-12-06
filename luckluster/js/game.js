@@ -214,7 +214,7 @@ function kill(e, rune) {
   const g = e.kid ? 0 : Math.floor((F.gold[0] + R0() * (F.gold[1] - F.gold[0])) * T.gold * (1 + st.gold / 100) * (e.elite ? 2 : 1) + R0()); if (g > 0) for (let i = 0; i < Math.min(8, g); i++) drop('gold', e, g / Math.min(8, g));
   const boost = T.loot + (e.elite ? .6 : 0) + (e.named ? 1 : 0) + (e.boss ? 1.6 : 0);
   if (e.boss) { for (let i = 0; i < 2 + (e.type === 'stag' ? 1 : 0); i++) drop('item', e, 0, genItem(R0, run.tier, boost)); drop('tablet', e); if (!S.meta.disc.eggOnce || R0() < .3) { S.meta.disc.eggOnce = 1; drop('egg', e); }
-    if (e.type === 'stag') run.stagKilled = 1; else if (e.type === 'wyrm') run.wyrmKilled = 1; else if (e.type === 'colossus') run.colossusKilled = 1; else if (e.type === 'choir') run.choirKilled = 1; else run.bossKilled = 1; G.bossDead = 1; G.boss = null; bossDown(e); }
+    if (e.type === 'stag') run.stagKilled = 1; else if (e.type === 'wyrm') run.wyrmKilled = 1; else if (e.type === 'colossus') run.colossusKilled = 1; else if (e.type === 'choir') run.choirKilled = 1; else if (e.type === 'archivist') run.archivistKilled = 1; else run.bossKilled = 1; G.bossDead = 1; G.boss = null; bossDown(e); }
   else if (e.named) { run.named++; drop('item', e, 0, genItem(R0, run.tier, boost)); if (R0() < .5) drop('item', e, 0, genItem(R0, run.tier, boost)); if (R0() < .35) drop('tablet', e); }
   else if (e.elite) { if (R0() < .25) drop('item', e, 0, genItem(R0, run.tier, boost)); if (R0() < .1) drop('tablet', e); }
   else if (!e.kid && R0() < .012 * (1 + T.loot)) drop('item', e, 0, genItem(R0, run.tier, boost));
@@ -273,7 +273,7 @@ function spawn(type, x, z, o = {}) {
   G.foes.push(e); return e;
 }
 const BUDGET = { rat: 1, bones: 2, drowned: 3, wight: 3, ghoul: 2, moth: 1, bogwight: 3, wolf: 1, hound: 2, ashwraith: 3, troll: 5, cinderwing: 2, thornling: 1,
-  glassmite: 1, gspider: 2, shardwing: 2, lenswraith: 3, mirrorwright: 3, cgolem: 5, sram: 2, crow: 1, gharpy: 3, thunderling: 3, chanter: 3, rimebound: 3, cairn: 6 };
+  glassmite: 1, gspider: 2, shardwing: 2, lenswraith: 3, mirrorwright: 3, cgolem: 5, sram: 2, crow: 1, gharpy: 3, thunderling: 3, chanter: 3, rimebound: 3, cairn: 6, leaf: 1, inkling: 1, ghound: 3, scribe: 4, tome: 3, oeye: 4, sentinel: 7 };
 function startRoom(rm) {
   const run = S.run, i = G.map.rooms.indexOf(rm), tierK = 1 + .25 * (run.tier - 1);
   G.active = rm; G.shut = new Set(rm.ring); rm.waves = []; G.P.hitRoom = 0; sfx('seal');
@@ -424,7 +424,7 @@ function updateFoes(dt) {
 }
 // The Barrow-Reeve: sweeps when close, throws rings of bone, raises the dead, and brings graves down on you.
 function bossAI(e, dt, d) {
-  const kit = FOES[e.type].kit; if (kit === 'stag') return stagAI(e, dt, d); if (kit === 'wyrm') return wyrmAI(e, dt); if (kit === 'colossus') return colossusAI(e, dt, d); if (kit === 'choir') return choirAI(e, dt, d);
+  const kit = FOES[e.type].kit; if (kit === 'stag') return stagAI(e, dt, d); if (kit === 'wyrm') return wyrmAI(e, dt); if (kit === 'colossus') return colossusAI(e, dt, d); if (kit === 'choir') return choirAI(e, dt, d); if (kit === 'archivist') return archivistAI(e, dt, d);
   const P = G.P, map = G.map, ph2 = e.hp < e.max * .5, k = ph2 ? .72 : 1;
   if (ph2 && !e.ph2) { e.ph2 = 1; ev('bossPhase'); G.shake = .8; }
   e.face = Math.atan2(P.x - e.x, P.z - e.z);
@@ -502,7 +502,7 @@ function colossusAI(e, dt, d) {
 // The Wind-Choir: three singers under a ring of pipes. A verse is turning arms of wind; the chorus calls lightning down where you stand;
 // when it draws breath it drags you in for a thunderclap, and between songs it lets the storm carry it somewhere else.
 function choirAI(e, dt, d) {
-  const P = G.P, map = G.map, ph2 = e.hp < e.max * .5, k = ph2 ? .75 : 1, name = FOES.choir.name, C = '#bfe0ff';
+  const P = G.P, map = G.map, ph2 = e.hp < e.max * .5, k = ph2 ? .75 : 1, name = FOES.choir.name, C = '#5a9cf0';
   if (ph2 && !e.ph2) { e.ph2 = 1; ev('bossPhase', { name }); G.shake = .8; }
   e.face += dt * (ph2 ? 1.4 : .9); e.mv = 0;
   if (e.act) { const a = e.act; a.t -= dt;
@@ -520,6 +520,26 @@ function choirAI(e, dt, d) {
   else if (roll < .6) { e.act = { k: 'chorus', t: ph2 ? 3.4 : 2.6, f: .3, n: ph2 ? 9 : 6 }; }
   else if (roll < .84) { e.act = { k: 'breath', t: 1.9 * k }; G.tele.push({ circle: 1, x: e.x, z: e.z, r: 4.6, t: 1.9 * k, T: 1.9 * k, col: '#ff4a3a', dmg: e.dmg * 1.5, src: name }); }
   else { e.act = { k: 'call', t: .9 }; burst(e.x, e.z, C, 20); }
+}
+// The Last Archivist: he shelves (walls of pages cross the room with one gap), redacts (the floor is struck out in a pattern, then the other half),
+// silences (a mark that follows you and eats your mana), and sends his library after you. Past half, the shelves come from two sides.
+function archivistAI(e, dt, d) {
+  const P = G.P, map = G.map, ph2 = e.hp < e.max * .5, k = ph2 ? .75 : 1, name = FOES.archivist.name, C = '#c8862a', V = '#b48cff';
+  if (ph2 && !e.ph2) { e.ph2 = 1; ev('bossPhase', { name }); G.shake = .8; }
+  e.face = Math.atan2(P.x - e.x, P.z - e.z); e.mv = 0;
+  const wall = (ang) => { const gap = (R0() - .5) * 9, px = Math.cos(ang), pz = -Math.sin(ang), ox = P.x - Math.sin(ang) * 11, oz = P.z - Math.cos(ang) * 11; for (let i = -9; i <= 9; i++) { const u = i * .95; if (Math.abs(u - gap) < 1.7) continue; const s = eshot(ox + px * u, oz + pz * u, ang, 5.2, e.dmg * .6, C, .34); s.life = 5; } };
+  if (e.act) { const a = e.act; a.t -= dt;
+    if (a.k === 'shelve') { a.f -= dt; if (a.f <= 0 && a.n > 0) { a.n--; a.f = 1.25 * k; wall(a.a); if (ph2) wall(a.a + 1.5708); a.a += Math.PI; } if (a.t <= 0) { e.act = null; e.cd = 1.5 * k; } }
+    else if (a.k === 'redact') { if (!a.two && a.t <= 1.1) { a.two = 1; for (const [x, z] of a.b) G.tele.push({ circle: 1, x, z, r: 1.9, t: 1.0, T: 1.0, col: '#ff4a3a', dmg: e.dmg * 1.2, src: name }); } if (a.t <= 0) { e.act = null; e.cd = 1.3 * k; } }
+    else if (a.k === 'silence') { a.f -= dt; if (a.f <= 0 && a.n > 0) { a.n--; a.f = .7; G.tele.push({ circle: 1, x: P.x, z: P.z, r: 1.8, t: .9, T: .9, col: '#5ab8ff', dmg: e.dmg * .5, src: name, drain: 30 }); } if (a.t <= 0) { e.act = null; e.cd = 1.2 * k; } }
+    else if (a.k === 'call' && a.t <= 0) { const n = G.foes.filter(f => !f.dead && (f.type === 'leaf' || f.type === 'tome')).length; for (let i = 0; i < Math.min(ph2 ? 6 : 4, 12 - n); i++) { const s = spotIn(map, G.active, R0, P.x, P.z, 4); spawn(i % 3 === 2 ? 'tome' : 'leaf', s.x, s.z); } e.act = null; e.cd = 1 * k; }
+    return; }
+  if (e.cd > 0) { if (d > 8) move(map, e, Math.sin(e.face) * e.spd * dt, Math.cos(e.face) * e.spd * dt, e.r * .8, G.shut); else if (d < 4) move(map, e, -Math.sin(e.face) * e.spd * dt, -Math.cos(e.face) * e.spd * dt, e.r * .8, G.shut); return; }
+  const roll = R0(); e.at = 1;
+  if (roll < .34) { e.act = { k: 'shelve', t: ph2 ? 4.2 : 3.6, f: .3, n: 3, a: R0() * 6.283 }; burst(e.x, e.z, C, 16, 2); }
+  else if (roll < .62) { const A = [], B = []; for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) ((i + j) & 1 ? B : A).push([P.x + i * 3.1, P.z + j * 3.1]); e.act = { k: 'redact', t: 2.3, b: B }; for (const [x, z] of A) G.tele.push({ circle: 1, x, z, r: 1.9, t: 1.1, T: 1.1, col: '#ff4a3a', dmg: e.dmg * 1.2, src: name }); }
+  else if (roll < .82) { e.act = { k: 'silence', t: ph2 ? 3.4 : 2.4, f: .2, n: ph2 ? 4 : 3 }; burst(e.x, e.z, '#5ab8ff', 16, 2); }
+  else { e.act = { k: 'call', t: .9 }; burst(e.x, e.z, V, 20); }
 }
 // prism beams: a short warning, then they sweep
 function updateBeams(dt) {
@@ -551,11 +571,13 @@ function updateShots(dt) {
   }
   G.shots = G.shots.filter(s => s.life > 0); if (G.shots.length > 400) G.shots.splice(0, G.shots.length - 400);
   // telegraphs land
-  for (const t of G.tele) { t.t -= dt; if (t.t <= 0 && t.dmg && !t.done) { t.done = 1; if (Math.hypot(P.x - t.x, P.z - t.z) < t.r) hurtPlayer(t.dmg, t.src || FOES.boss.name); if (t.bolt) { G.bolts.push({ x: t.x, z: t.z, t: .28, s: R0() * 99 }); VFX.blast(t.x, t.z, t.r, 'wind'); G.shake = Math.max(G.shake || 0, .3); sfx('thunder'); for (const f of G.foes) if (!f.dead && !f.boss && Math.hypot(f.x - t.x, f.z - t.z) < t.r + f.r) hit(f, t.dmg * .8, 'wind'); } if (t.fire) G.hz.push({ x: t.x, z: t.z, r: t.r * .6, t: 3, edps: 6 * TIER(S.run.tier).dmg, col: '#ff5a1a' }); burst(t.x, t.z, t.fire ? '#ff7a2a' : '#a89a78', 14, .3); G.shake = Math.max(G.shake, .4); } }
+  for (const t of G.tele) { t.t -= dt; if (t.t <= 0 && t.dmg && !t.done) { t.done = 1; if (Math.hypot(P.x - t.x, P.z - t.z) < t.r) hurtPlayer(t.dmg, t.src || FOES.boss.name); if (t.drain && Math.hypot(P.x - t.x, P.z - t.z) < t.r) { P.mana = Math.max(0, P.mana - t.drain); burst(P.x, P.z, '#5ab8ff', 14); } if (t.ward) G.hz.push({ x: t.x, z: t.z, r: t.r * .85, t: 4.5, edps: t.ward, col: '#b48cff' });
+    if (t.bolt) { G.bolts.push({ x: t.x, z: t.z, t: .28, s: R0() * 99 }); VFX.blast(t.x, t.z, t.r, 'wind'); G.shake = Math.max(G.shake || 0, .3); sfx('thunder'); for (const f of G.foes) if (!f.dead && !f.boss && Math.hypot(f.x - t.x, f.z - t.z) < t.r + f.r) hit(f, t.dmg * .8, 'wind'); } if (t.fire) G.hz.push({ x: t.x, z: t.z, r: t.r * .6, t: 3, edps: 6 * TIER(S.run.tier).dmg, col: '#ff5a1a' }); burst(t.x, t.z, t.fire ? '#ff7a2a' : '#a89a78', 14, .3); G.shake = Math.max(G.shake, .4); } }
   G.tele = G.tele.filter(t => t.t > 0); if (G.bolts.length) { for (const b of G.bolts) b.t -= dt; G.bolts = G.bolts.filter(b => b.t > 0); }
 }
 function updateHazards(dt) {
   const P = G.P;
+  if (regionOf().wards && !G.boss) { G.storm = (G.storm ?? 6) - dt; if (G.storm <= 0) { G.storm = 7 + R0() * 4 - Math.min(2.5, S.run.floor * .3); G.tele.push({ circle: 1, x: P.x + Math.sin(P.moveA || 0) * (P.mv || 0) * 2.5, z: P.z + Math.cos(P.moveA || 0) * (P.mv || 0) * 2.5, r: 2.3, t: 1.4, T: 1.4, col: '#b48cff', dmg: 12 * TIER(S.run.tier).dmg, src: 'an old ward', ward: 7 * TIER(S.run.tier).dmg }); } }
   if (regionOf().storm && !G.boss) { G.storm = (G.storm ?? 5) - dt; if (G.storm <= 0) { G.storm = 5.5 + R0() * 4 - Math.min(2, S.run.floor * .3); const n = 1 + (R0() < .3 + S.run.floor * .06 ? 1 : 0); for (let i = 0; i < n; i++) G.tele.push({ circle: 1, x: P.x + (R0() - .5) * 7, z: P.z + (R0() - .5) * 7, r: 1.9, t: 1.2, T: 1.2, col: '#bfe0ff', dmg: 16 * TIER(S.run.tier).dmg, src: 'the storm', bolt: 1 }); } }
   for (const h of G.hz) { h.t -= dt; h.tick = (h.tick || 0) - dt; if (h.tick > 0) continue; h.tick = .25;
     if (h.edps) { if (Math.hypot(P.x - h.x, P.z - h.z) < h.r + .3) hurtPlayer(h.edps * .5, 'burning ground'); continue; }

@@ -216,6 +216,19 @@ export const FOES = {
   rimegiant: { name: 'The Rime Giant', model: 'The Rime Giant', anim: 'golempet', hp: 1050, spd: 2.0, dmg: 44, r: 1.1, xp: 65, gold: [10, 16], named: 1, slammer: 1, scale: 1.0, gib: '#bfe6f4' },
   eyrie: { name: 'Storm Eyrie', model: null, anim: 'prop', hp: 180, spd: 0, dmg: 0, r: .9, xp: 9, gold: [.5, 1.5], spawner: 1 },
   choir: { name: 'The Wind-Choir', model: 'The Wind-Choir', anim: 'wraithlike', hp: 6400, spd: 2.6, dmg: 40, r: 1.5, xp: 320, gold: [40, 60], boss: 1, scale: 1.25, kit: 'choir', gib: '#bfe0ff' },
+  // Teskaroth
+  leaf: { name: 'Whisperleaf', model: 'Whisperleaf', anim: 'wasp', hp: 18, spd: 5.4, dmg: 11, r: .38, xp: 2, gold: [0, .06], flyer: 1, swarm: 1, gib: '#d8cca8' },
+  inkling: { name: 'Inkling', model: 'Inkling', anim: 'spider', hp: 24, spd: 4.6, dmg: 12, r: .4, xp: 2, gold: [0, .08], swarm: 1, gib: '#0c0a14' },
+  ghound: { name: 'Glyph-Hound', model: 'Glyph-Hound', anim: 'wolf', hp: 64, spd: 4.6, dmg: 21, r: .55, xp: 4, gold: [0, .2], pair: 1, gib: '#a89878' },
+  scribe: { name: 'Rune-Scribe', model: 'Rune-Scribe', anim: 'wraithlike', hp: 62, spd: 2.4, dmg: 22, r: .45, xp: 5, gold: [0, .3], ranged: 1, blinker: 1, gib: '#5a4a6a' },
+  tome: { name: 'Bound Tome', model: 'Bound Tome', anim: 'harpy', hp: 58, spd: 3.8, dmg: 22, r: .5, xp: 4, gold: [0, .24], flyer: 1, diver: 1, gib: '#d8cca8' },
+  oeye: { name: 'Obelisk Eye', model: 'Obelisk Eye', anim: 'wraithlike', hp: 50, spd: 1.6, dmg: 24, r: .45, xp: 5, gold: [0, .3], ranged: 1, fastbolt: 1, gib: '#b48cff' },
+  sentinel: { name: 'Bronze Sentinel', model: 'Bronze Sentinel', anim: 'person', hp: 260, spd: 2.2, dmg: 44, r: .7, xp: 10, gold: [0, .8], scale: 1.0, gib: '#8a6a3a' },
+  proofreader: { name: 'The Proofreader', model: 'The Proofreader', anim: 'person', hp: 1500, spd: 2.2, dmg: 54, r: 1.1, xp: 80, gold: [12, 19], named: 1, slammer: 1, scale: 1.6, gib: '#6a6a72' },
+  inkmother: { name: 'The Ink-Mother', model: 'The Ink-Mother', anim: 'spider', hp: 1150, spd: 2.0, dmg: 32, r: 1.0, xp: 80, gold: [12, 19], named: 1, caster: 1, summons: 'inkling', scale: 1.3, gib: '#0c0a14' },
+  theindex: { name: 'The Index', model: 'The Index', anim: 'wolf', hp: 1300, spd: 3.2, dmg: 50, r: 1.0, xp: 80, gold: [12, 19], named: 1, charger: 1, scale: 1.8, gib: '#5a5460' },
+  lectern: { name: 'Open Lectern', model: null, anim: 'prop', hp: 240, spd: 0, dmg: 0, r: .9, xp: 11, gold: [.5, 1.5], spawner: 1 },
+  archivist: { name: 'The Last Archivist', model: 'The Last Archivist', anim: 'wraithlike', hp: 9000, spd: 2.2, dmg: 50, r: 1.5, xp: 420, gold: [55, 80], boss: 1, scale: 1.3, kit: 'archivist', gib: '#d8cca8' },
   stag: { name: 'The Cinder Stag', model: 'The Hollow Stag', anim: 'wolf', hp: 3200, spd: 3.0, dmg: 30, r: 1.2, xp: 180, gold: [22, 34], boss: 1, scale: 1.8, kit: 'stag' },
 };
 export const ELITE_AFFIX = {
@@ -262,13 +275,25 @@ export const REGIONS = {
       [['sram', 2], ['crow', 3], ['rimebound', 2], ['gharpy', 2], ['thunderling', 2], ['chanter', 2], ['cairn', 1]],
       [['crow', 3], ['rimebound', 3], ['gharpy', 3], ['thunderling', 2], ['chanter', 2], ['cairn', 1]],
       [['crow', 2], ['rimebound', 3], ['gharpy', 3], ['thunderling', 3], ['chanter', 3], ['cairn', 2]]],
-    named: ['thunderram', 'bellringer', 'rimegiant'], boss: 'choir', spawner: 'eyrie',
+    named: ['thunderram', 'bellringer', 'rimegiant'], boss: 'choir', spawner: 'eyrie', next: 'teskaroth',
     ground: { walk: ['#565a62', '#5e626a'], bog: '#8e98a8', specks: ['#3a3e46', '#c8d0da', '#4a4e56', '#7a8088'], water: '#10141e', fog: '#1a1e28', snow: 1 },
   },
+  teskaroth: {
+    name: 'Teskaroth', blurb: 'The ruins of the first runewrights. Everything they wrote is still being carried out.', floors: 7, style: 'ruin', prev: 'vhalkenn', wards: 1,
+    mix: [[['leaf', 4], ['inkling', 4], ['ghound', 2], ['scribe', 1]],
+      [['leaf', 3], ['inkling', 4], ['ghound', 3], ['scribe', 2], ['tome', 1]],
+      [['leaf', 3], ['inkling', 3], ['ghound', 3], ['scribe', 2], ['tome', 2], ['oeye', 1]],
+      [['leaf', 3], ['inkling', 3], ['ghound', 2], ['scribe', 2], ['tome', 2], ['oeye', 2], ['sentinel', 1]],
+      [['leaf', 2], ['inkling', 3], ['ghound', 3], ['scribe', 3], ['tome', 2], ['oeye', 2], ['sentinel', 1]],
+      [['inkling', 3], ['ghound', 3], ['scribe', 3], ['tome', 3], ['oeye', 2], ['sentinel', 2]],
+      [['leaf', 2], ['ghound', 3], ['scribe', 3], ['tome', 3], ['oeye', 3], ['sentinel', 2]]],
+    named: ['proofreader', 'inkmother', 'theindex'], boss: 'archivist', spawner: 'lectern',
+    ground: { walk: ['#7a6e58', '#857860'], bog: '#2a2436', specks: ['#5a5040', '#a89878', '#4a4034', '#6a5a8a'], water: '#0a0814', fog: '#1c1826', runes: 1 },
+  },
 };
-export const REGION_ORDER = ['duhrmarrow', 'brannoch', 'glasmuir', 'vhalkenn'];
+export const REGION_ORDER = ['duhrmarrow', 'brannoch', 'glasmuir', 'vhalkenn', 'teskaroth'];
 // travel cost: tier 1 of the starter region is free (so a broke wizard can always go)
-export const travelCost = (region, tier) => region === 'vhalkenn' ? Math.round(140 + 85 * Math.pow(tier - 1, 1.6)) : region === 'glasmuir' ? Math.round(90 + 60 * Math.pow(tier - 1, 1.6)) : region === 'brannoch' ? Math.round(50 + 40 * Math.pow(tier - 1, 1.6)) : tier <= 1 ? 0 : Math.round(30 * Math.pow(tier - 1, 1.6));
+export const travelCost = (region, tier) => region === 'teskaroth' ? Math.round(200 + 115 * Math.pow(tier - 1, 1.6)) : region === 'vhalkenn' ? Math.round(140 + 85 * Math.pow(tier - 1, 1.6)) : region === 'glasmuir' ? Math.round(90 + 60 * Math.pow(tier - 1, 1.6)) : region === 'brannoch' ? Math.round(50 + 40 * Math.pow(tier - 1, 1.6)) : tier <= 1 ? 0 : Math.round(30 * Math.pow(tier - 1, 1.6));
 // FOE_HP and FOE_DMG scale every foe (Rod, 2026-12-03: 5% weaker, 10% more damage)
 export const FOE_HP = .95, FOE_DMG = 1.1;
 export const TIER = t => ({ hp: FOE_HP * (1 + .65 * (t - 1)), dmg: FOE_DMG * (1 + .35 * (t - 1)), loot: (t - 1) * .5, gold: 1 + .4 * (t - 1) });
@@ -319,6 +344,9 @@ export const CONTRACTS = [
   { id: 'eyries', text: 'Break 5 storm eyries in one expedition.', gold: 240, kn: 50, n: 5, need: 'vhalkenn' },
   { id: 'peak', text: 'Reach the fourth floor of Vhalkenn.', gold: 280, kn: 60, need: 'vhalkenn' },
   { id: 'choir', text: 'Silence the Wind-Choir.', gold: 480, kn: 120, need: 'vhalkenn' },
+  { id: 'lecterns', text: 'Close 6 open lecterns in one expedition.', gold: 320, kn: 65, n: 6, need: 'teskaroth' },
+  { id: 'stacks', text: 'Reach the fifth floor of Teskaroth.', gold: 380, kn: 80, need: 'teskaroth' },
+  { id: 'archivist', text: 'Retire the Last Archivist.', gold: 640, kn: 160, need: 'teskaroth' },
 ];
 export const CONTRACT_CUT = .1;
 // Contracts pay 2.5x what they used to, plus a prize. Clearing them without dying builds the guild's trust (a streak); one death wipes it.

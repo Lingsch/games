@@ -210,6 +210,7 @@ const STONE = '#6b665e', STONE2 = '#45423d', MOSS = '#4d5544', BARK = '#1c1713',
 function branch(p, len, r, d, c) { add(p, cy(r * .62, r, len, 7), c, 0, len / 2, 0); if (d > 0) for (const s of [-1, 1]) { const q = J(p, 0, 0, len * rr(.7, 1), 0, rr(-.5, .5), rr(0, 3), s * rr(.5, .9)); branch(q, len * .66, r * .6, d - 1, c); } }
 export function scenery(kind, region) { const g = new T.Group(); seed = kind.length * 131 + kind.charCodeAt(kind.length - 1) * 17 + region.length; const n = +kind.replace(/\D/g, '') || 0;
   if (region === 'storm' && stormScenery(g, kind, n)) return g;
+  if (region === 'ruin' && ruinScenery(g, kind, n)) return g;
   if (kind.startsWith('tree')) { if (region === 'ember') { const h = 3.5 + (n % 3); add(g, cy(.2, .42, h, 9), n % 2 ? CHAR : '#241a14', 0, h / 2, 0); add(g, co(.2, .7, 5), CHAR, .05, h + .3, 0, 0, 0, .25); for (let k = 0; k < 5; k++) add(g, co(.2, .5, 4), CHAR, Math.sin(k * 1.26) * .4, .2, Math.cos(k * 1.26) * .4, Math.cos(k * 1.26) * .9, 0, -Math.sin(k * 1.26) * .9);
         for (let k = 0; k < 3; k++) { const c = J(g, 0, 0, h * rr(.45, .9), 0, 0, rr(0, 6), rr(.7, 1.2)); add(c, cy(.04, .09, rr(.7, 1.5), 5), CHAR, 0, .5, 0); } for (let k = 0; k < 7; k++) { const a = rr(0, 6.28); add(g, bx(.03, rr(.2, .5), .03), G('#ff5a14'), Math.sin(a) * .3, rr(.3, h * .8), Math.cos(a) * .3); } }
     else { const t = J(g, 0, 0, 0, 0, rr(-.1, .1), 0, rr(-.1, .1)); branch(t, 1.9, .24, 4, BARK); for (let k = 0; k < 5; k++) add(g, co(.16, .5, 4), BARK, Math.sin(k * 1.26) * .32, .12, Math.cos(k * 1.26) * .32, Math.cos(k * 1.26) * 1.0, 0, -Math.sin(k * 1.26) * 1.0); if (n % 2) for (let k = 0; k < 6; k++) add(g, bx(.02, rr(.4, .9), .01), '#3a4a30', rr(-.8, .8), rr(1.6, 2.6), rr(-.8, .8)); } }
@@ -478,3 +479,86 @@ export function townsfolk(i) { seed = 40 + i;
     () => commoner({ c: '#4a3a2a', crate: 1, carry: 1, hat: 'cap' }), () => commoner({ c: '#2a2e3a', pole: 1, hat: 'wide', hatC: '#1e1e24', skin: '#e6b48c', beard: '#8a8478' }),
     () => { const g = new T.Group(); g.add(skeleton({ v: 1, weapon: 'sword', shield: 0, armor: '#3a3632', helm: RUST, eye: '#ffc84a' })); return g; },
     () => commoner({ c: '#5a2a2a', sack: 1, hat: 'hood', hatC: '#3a1a1a', skin: '#a8b8bc' }), () => commoner({ c: '#3a3a2a', broom: 1, apron: '#8a8068', hat: 'cap', hatC: '#5a4a30', skin: '#8a5a3a' })][i % 8](); }
+
+// ======================================================================================================
+// TESKAROTH, the ruins of the first runewrights (Build 4.6). What they made is still at work.
+const SAND = '#a89878', SAND2 = '#7a6e58', RUNE = '#b48cff', RGOLD = '#ffd27a', INK = '#0c0a14', PARCH = '#d8cca8', BRZ = '#8a6a3a';
+// loose pages that fly as a flock: a spine of nothing, and paper for wings
+function pages(o = {}) { const g = new T.Group(), y = .95;
+  for (let k = 0; k < 3; k++) { const z = (k - 1) * .22, yy = y + (k % 2) * .12; for (const s of [-1, 1]) { const w = J(g, s > 0 ? 8 : 9, 0, yy, z); add(w, bx(.3, .008, .2), k === 1 ? PARCH : shade(PARCH, .85), s * .16, 0, 0, 0, 0, s * .15); for (let i = 0; i < 3; i++) add(w, bx(.2, .01, .012), '#3a3026', s * .16, .006, -.06 + i * .05, 0, 0, s * .15); } }
+  add(g, oc(.045), G(o.glow || RUNE), 0, y + .04, 0); return g; }
+// a rune-scribe: a robe that kept writing after the scribe was gone. A quill, a slate, and nobody in the hood
+function scribe(o = {}) { const g = new T.Group(), c = o.robe || '#5a4a6a', c2 = shade(c, .6), gl = o.glow || RUNE;
+  add(g, lt([[.08, .3], [.3, .42], [.24, .9], [.2, 1.3], [.26, 1.45], [.12, 1.56]], 16), c); add(g, lt([[.1, .32], [.27, .43]], 16), c2);
+  for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283; add(J(g, 15, Math.sin(a) * .24, .45, Math.cos(a) * .24), co(.07, .45, 4), i % 2 ? c : c2, 0, -.22, 0, Math.PI, a, 0, 1, 1, .35); }
+  add(g, bx(.1, 1.0, .02), RGOLD, 0, .95, .245, -.07); for (let i = 0; i < 5; i++) add(g, bx(.06, .02, .01), G(gl), 0, .6 + i * .16, .27 - i * .012);
+  const h = J(g, 5, 0, 1.66, 0); add(h, new T.SphereGeometry(.2, 18, 14, .7, 6.283 - 1.4), c2, 0, 0, -.02, 0, Math.PI / 2, 0, 1.05, 1.2, 1.2); add(h, sp(.15, 12, 10), '#020203', 0, 0, 0); add(h, oc(.05), G(gl), 0, 0, .1, 0, 0, 0, 1, 1.5, 1);
+  const q = J(g, 4, .34, 1.35, .1); add(q, cy(.008, .012, .5, 4), PARCH, 0, 0, 0, .5, 0, -.3); add(q, bx(.08, .3, .005), '#e8e0c8', .04, .16, -.08, .5, 0, -.3); add(q, sp(.02, 6, 6), G(gl), -.07, -.22, .12);
+  const sl = J(g, 61, -.36, 1.2, .2, -.4, .3); add(sl, bx(.3, .4, .03), o.slate || '#3a3640'); for (let i = 0; i < 4; i++) add(sl, bx(.2 - (i % 2) * .06, .025, .01), G(gl), 0, .12 - i * .08, .02);
+  if (o.crown) { add(h, to(.19, .02, 6.283, 14), RGOLD, 0, .2, 0, Math.PI / 2); for (let i = 0; i < 5; i++) add(h, co(.03, .14, 4), RGOLD, Math.sin(i * 1.26) * .19, .27, Math.cos(i * 1.26) * .19); }
+  return g; }
+// a bronze sentinel: an empty suit of plate round a rune that has not been told to stop
+function sentinel(o = {}) { const g = new T.Group(), c = o.c || BRZ, c2 = shade(c, .6), gl = o.glow || RGOLD;
+  for (const s of [-1, 1]) { const f = limb(g, s > 0 ? 2 : 1, s > 0 ? 12 : 11, s * .17, .95, 0, .45, .45, .1, c2, c); add(f, bx(.2, .1, .3), c2, 0, -.46, .05); }
+  add(g, cy(.3, .22, .5, 8), c2, 0, 1.15, 0); add(g, cy(.4, .32, .5, 8), c, 0, 1.6, 0); add(g, oc(.12), G(gl), 0, 1.6, .3, 0, 0, 0, 1, 1.4, .5); add(g, to(.16, .03, 6.283, 8), c2, 0, 1.6, .31);
+  for (const s of [-1, 1]) { add(g, sp(.2, 10, 8), c, s * .5, 1.8, 0, 0, 0, 0, 1, .8, 1); const e = limb(g, s > 0 ? 4 : 3, s > 0 ? 14 : 13, s * .5, 1.72, 0, .42, .4, .09, c2, c, s > 0 ? -.9 : -.3, s * .1);
+    if (s > 0) { add(e, cy(.03, .03, 1.9, 6), '#2a2826', 0, -.1, .0, 1.57 - .2); add(e, bx(.05, .5, .22), c, 0, -.1, .95, -.2); } else add(e, cy(.42, .42, .05, 8), c, -.08, -.3, .1, 0, 0, Math.PI / 2); }
+  const h = J(g, 5, 0, 2.05, 0); add(h, cy(.15, .17, .3, 8), c); add(h, bx(.2, .03, .04), '#020203', 0, .02, .14); add(h, bx(.18, .012, .05), G(gl), 0, .02, .14); add(h, co(.06, .3, 4), o.plume || '#5a2a6a', 0, .28, -.05, -.3);
+  return g; }
+// a glyph-hound: slabs of the floor that got up on four legs to chase whoever stepped on them
+function ghound(o = {}) { const g = new T.Group(), c = o.c || SAND, c2 = shade(c, .65), gl = o.glow || RUNE;
+  add(g, bx(.36, .3, .9), c, 0, .68, -.05, 0, 0, 0); add(g, bx(.3, .22, .4), c2, 0, .86, -.15, .1); for (let i = 0; i < 3; i++) add(g, bx(.2, .02, .04), G(gl), 0, .84, -.3 + i * .26);
+  [[21, -.2, .3], [22, .2, .3], [23, -.2, -.4], [24, .2, -.4]].forEach(([p, x, z]) => { const l = J(g, p, x, .6, z); add(l, bx(.12, .34, .14), c2, 0, -.15, 0); add(l, bx(.1, .3, .1), c, 0, -.45, .03); });
+  const n = J(g, 27, 0, .78, .42); add(n, bx(.3, .28, .34), c, 0, .08, .16, .2); add(n, bx(.26, .08, .2), c2, 0, -.07, .26, .35); for (const s of [-1, 1]) { add(n, bx(.05, .05, .02), G(gl), s * .08, .13, .34); add(n, bx(.06, .2, .1), c2, s * .13, .28, .06, -.3, 0, s * .2); }
+  for (let i = 0; i < 3; i++) add(J(g, 25, 0, .75, -.5 - i * .14), bx(.1 - i * .02, .1 - i * .02, .14), i % 2 ? c : c2);
+  return g; }
+// an inkling: a blot that learned to walk. Low, glossy, too many small legs
+function inkling(o = {}) { const g = new T.Group(), r = o.r || .2;
+  add(g, sp(r, 12, 10), INK, 0, r * .8, 0, 0, 0, 0, 1.2, .7, 1.3); add(g, sp(r * .6, 10, 8), '#1a1630', 0, r * 1.15, .05, 0, 0, 0, 1, .6, 1);
+  for (let i = 0; i < 8; i++) { const s = i % 2 ? 1 : -1, z = -.15 + ((i / 2) | 0) * .1, l = J(g, 41 + i, s * r * .9, r * .7, z); add(l, cy(.012, .006, r * 1.6, 4), INK, s * r * .5, -r * .2, 0, 0, 0, s * 1.0); }
+  for (const s of [-1, 1]) add(g, sp(.025, 6, 6), G(o.eye || RGOLD), s * .06, r * 1.0, r * 1.15); for (let i = 0; i < 4; i++) add(g, sp(rr(.03, .06), 6, 5), INK, rr(-.3, .3), .02, rr(-.4, -.1), 0, 0, 0, 1, .3, 1);
+  return g; }
+// a bound tome: a book the size of a door that opens like a mouth
+function tome(o = {}) { const g = new T.Group(), y = 1.1, c = o.c || '#4a1a22';
+  for (const s of [-1, 1]) { const w = J(g, s > 0 ? 28 : 29, 0, y, 0); add(w, bx(.5, .05, .68), c, s * .26, 0, 0); add(w, bx(.46, .04, .62), PARCH, s * .25, .04, 0); for (let i = 0; i < 5; i++) add(w, bx(.32, .012, .012), '#3a3026', s * .26, .065, -.22 + i * .11);
+    for (let i = 0; i < 4; i++) add(w, co(.03, .1, 4), '#e8e0c8', s * .46, .08, -.24 + i * .16); add(w, bx(.08, .06, .08), BRZ, s * .46, 0, .3); add(w, bx(.08, .06, .08), BRZ, s * .46, 0, -.3); }
+  add(g, cy(.05, .05, .7, 8), shade(c, .6), 0, y - .02, 0, Math.PI / 2); add(g, sp(.07, 8, 6), G(o.glow || RUNE), 0, y + .1, .2); add(g, bx(.03, .5, .01), '#8a1c2a', .05, y - .3, .3, .2);
+  return g; }
+// an obelisk eye: the top of a ward-stone, broken off and still looking
+function obeliskEye(o = {}) { const g = new T.Group(), y = 1.2, gl = o.glow || RUNE;
+  const b = J(g, 60, 0, y, 0); add(b, cy(.06, .24, .9, 4), SAND, 0, .1, 0, 0, .785); add(b, co(.085, .2, 4), RGOLD, 0, .65, 0, 0, .785); add(b, sp(.1, 10, 8), G(gl), 0, .1, .15, 0, 0, 0, 1, 1.4, .5); add(b, sp(.04, 8, 6), '#0a0a0c', 0, .1, .2);
+  for (let i = 0; i < 5; i++) { const a = i * 1.26, q = J(g, 61, Math.sin(a) * .4, y - .5 + (i % 2) * .15, Math.cos(a) * .4); add(q, oc(rr(.06, .11)), i % 2 ? SAND : SAND2, 0, 0, 0, rr(0, 3), rr(0, 3)); }
+  for (let i = 0; i < 3; i++) add(g, bx(.02, .16, .02), G(gl), Math.sin(i * 2.1) * .17, y - .25 + i * .2, Math.cos(i * 2.1) * .17);
+  return g; }
+// The Last Archivist: what is left of a runewright, grown into his desk, with his library going round him
+function archivist() { const g = new T.Group();
+  add(g, bx(1.7, .12, .9), '#3a2616', 0, 1.25, .5); add(g, bx(1.5, .9, .08), '#2a1c12', 0, .8, .9); for (const s of [-1, 1]) add(g, bx(.1, 1.25, .8), '#2a1c12', s * .78, .62, .5);                       // the desk, floating
+  add(g, bx(.6, .04, .44), PARCH, -.2, 1.33, .5, 0, .2); add(g, cy(.07, .09, .14, 8), INK, .55, 1.38, .45); for (let i = 0; i < 3; i++) add(J(g, 7, -.6 + i * .08, 1.32, .3 + i * .1), co(.03, .12, 5), G(RGOLD), 0, .16, 0); add(g, cy(.03, .04, .14, 6), PARCH, -.56, 1.38, .34);
+  for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283; add(J(g, 15, Math.sin(a) * .7, .3, Math.cos(a) * .5 + .1), co(.12, .7, 4), i % 2 ? '#2a2036' : '#3a2c4a', 0, -.3, 0, Math.PI, a, 0, 1, 1, .4); }
+  add(g, lt([[.5, .2], [.45, .9], [.3, 1.6], [.34, 2.0], [.2, 2.2]], 16), '#2a2036', 0, 0, -.15); add(g, co(.6, .3, 14), RGOLD, 0, 2.02, -.15, Math.PI);
+  const h = J(g, 5, 0, 2.42, -.1); add(h, sp(.17, 14, 12), BONE, 0, 0, 0, 0, 0, 0, 1, 1.15, 1.1); add(h, bx(.2, .1, .14), BONE2, 0, -.15, .05); for (const s of [-1, 1]) { add(h, sp(.045, 8, 6), '#020203', s * .065, .02, .13); add(h, sp(.02, 6, 6), G(RUNE), s * .065, .02, .15); }
+  add(h, lt([[.2, 0], [.22, .15], [.1, .7], [.02, .95]], 12), '#2a2036', 0, .06, -.02); add(h, to(.2, .02, 6.283, 14), RGOLD, 0, .1, 0, Math.PI / 2); for (let i = 0; i < 6; i++) add(h, cy(.01, .006, .5, 4), '#d8d4cc', rr(-.1, .1), -.4, .1, .15, 0, rr(-.25, .25));
+  for (const s of [-1, 1]) { const e = limb(g, s > 0 ? 4 : 3, s > 0 ? 14 : 13, s * .36, 1.95, -.1, .5, .5, .06, '#2a2036', BONE, -1.1, s * .3); for (let i = -1; i <= 1; i++) add(e, cy(.01, .006, .22, 4), BONE, i * .03, -.6, 0, .2, 0, i * .3); if (s > 0) add(e, cy(.008, .012, .6, 4), PARCH, 0, -.55, .1, .6); }
+  for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283, q = J(g, i % 2 ? 60 : 61, Math.sin(a) * 1.7, 1.9 + (i % 3) * .35, Math.cos(a) * 1.7, 0, a + 1.57, rr(-.3, .3)); add(q, bx(.3, .4, .09), ['#4a1a22', '#1e3a4a', '#3a3a1e', '#3a1e4a'][i % 4]); add(q, bx(.27, .37, .1), PARCH, .02, 0, 0); add(q, bx(.04, .1, .1), G(i % 3 ? RUNE : RGOLD), -.1, 0, 0); }
+  add(g, to(1.7, .015, 6.283, 40), G('#5a3a9a'), 0, 2.1, 0, Math.PI / 2);
+  return g; }
+Object.assign(FOE_MODELS, {
+  'Whisperleaf': v => pages({ glow: v % 2 ? RUNE : RGOLD }), 'Rune-Scribe': v => scribe({ robe: v % 2 ? '#5a4a6a' : '#4a5a6a' }), 'Bronze Sentinel': v => sentinel({ plume: v % 2 ? '#5a2a6a' : '#6a2a2a' }),
+  'Glyph-Hound': v => ghound({}), 'Inkling': v => inkling({}), 'Bound Tome': v => tome({ c: ['#4a1a22', '#1e3a4a', '#3a1e4a'][v % 3] }), 'Obelisk Eye': v => obeliskEye({}),
+  'The Proofreader': v => sentinel({ c: '#6a6a72', glow: '#ff5a4a', plume: '#8a1c2a' }), 'The Ink-Mother': v => { const g = inkling({ r: .5, eye: RUNE }); for (let i = 0; i < 6; i++) add(g, sp(.12, 8, 6), INK, Math.sin(i) * .5, .5 + (i % 3) * .2, Math.cos(i) * .5 - .1); return g; },
+  'The Index': v => ghound({ c: '#5a5460', glow: RGOLD }), 'The Last Archivist': v => archivist(),
+});
+function ruinScenery(g, kind, n) { const glyph = (p, x, y, z, s = 1, c = RUNE) => { for (let i = 0; i < 3; i++) add(p, bx((.2 - (i % 2) * .08) * s, .03 * s, .02), G(c), x, y - i * .09 * s, z); };
+  if (kind.startsWith('tree')) { const h = n % 3 === 0 ? 1.6 : 3.4 + (n % 2); add(g, bx(1.0, .3, 1.0), SAND2, 0, .15, 0); add(g, cy(.3, .34, h, 12), n % 2 ? SAND : shade(SAND, .9), 0, h / 2 + .3, 0); for (let i = 0; i < 4; i++) add(g, to(.33, .03, 6.283, 12), SAND2, 0, .5 + i * h / 4, 0, Math.PI / 2);
+    if (n % 3 === 0) { add(g, cy(.3, .3, 1.2, 12), SAND, .9, .32, .3, Math.PI / 2, 0, .5); add(g, ico(.3, 0), SAND2, -.5, .15, .5); } else { add(g, bx(.9, .25, .9), SAND2, 0, h + .42, 0); if (n % 2) add(g, bx(1.8, .35, .7), SAND, .5, h + .7, 0, 0, 0, -.08); glyph(g, 0, h * .6, .33, 1, n % 2 ? RUNE : RGOLD); } return true; }
+  if (kind.startsWith('rock')) { for (let i = 0; i < 3 + n; i++) add(g, bx(rr(.4, .9), rr(.3, .6), rr(.4, .8)), i % 2 ? SAND : SAND2, i ? rr(-.8, .8) : 0, .2 + (i === 0 ? .25 : 0), i ? rr(-.8, .8) : 0, rr(-.2, .2), rr(0, 3), rr(-.2, .2)); glyph(g, 0, .6, .42, .8); return true; }
+  if (kind.startsWith('grave')) { if (n === 1) { add(g, cy(.2, .26, .5, 8), SAND, 0, .25, 0); add(g, cy(.16, .2, .7, 8), SAND, .3, .14, .5, 1.3, 0, .4); add(g, sp(.17, 10, 8), SAND, .7, .14, .2, 0, 0, 0, 1, 1.15, 1); add(g, bx(.06, .04, .1), SAND2, .7, .14, .36); }   // a toppled statue
+    else { add(g, bx(.5, 1.3, .16), SAND, 0, .65, 0, 0, 0, .06); add(g, bx(.6, .12, .3), SAND2, 0, .06, 0); glyph(g, .0, 1.05, .09); glyph(g, 0, .65, .09, 1, RGOLD); } return true; }
+  if (kind === 'mound') { add(g, new T.SphereGeometry(2.5, 20, 10, 0, 5.2, 0, Math.PI / 2), SAND, 0, .9, 0, 0, 1.2, 0, 1, .8, 1); add(g, cy(2.6, 2.7, 1.0, 20), SAND2, 0, .5, 0); for (let i = 0; i < 6; i++) add(g, cy(.16, .18, 1.0, 8), SAND, Math.sin(i / 6 * 6.283) * 2.75, .5, Math.cos(i / 6 * 6.283) * 2.75);
+    add(g, bx(.9, 1.2, .2), '#020203', 0, .6, 2.6); add(g, bx(1.3, .2, .4), SAND, 0, 1.3, 2.65); for (let i = 0; i < 5; i++) add(g, bx(rr(.3, .6), rr(.2, .4), rr(.3, .5)), SAND2, rr(-2, 2), .15, rr(2.4, 3.3), 0, rr(0, 3), 0); glyph(g, 0, 1.75, 2.5, 1.4, RGOLD); return true; }
+  if (kind === 'stonecircle') { for (let i = 0; i < 9; i++) { if (i === 4) continue; const a = i / 9 * 6.283, h = rr(2.2, 3.4), x = Math.sin(a) * 4.6, z = Math.cos(a) * 4.6; add(g, cy(.12, .3, h, 4), i % 2 ? SAND : SAND2, x, h / 2, z, 0, a + .785, 0); add(g, co(.17, .35, 4), RGOLD, x, h + .17, z, 0, a + .785); glyph(g, x * .93, h * .7, z * .93, 1, i % 2 ? RUNE : RGOLD); }
+    add(g, to(1.6, .04, 6.283, 30), G('#5a3a9a'), 0, .04, 0, Math.PI / 2); add(g, oc(.4), SAND2, 0, 1.6, 0, 0, .4, 0, 1, 1.5, 1); add(g, oc(.14), G(RUNE), 0, 1.6, 0, 0, .4, 0, 1, 2, 1); return true; }
+  if (kind === 'spawner') { add(g, bx(.9, .14, .9), SAND2, 0, .07, 0); add(g, cy(.12, .2, 1.0, 6), SAND, 0, .6, 0); add(g, bx(.9, .06, .6), '#3a2616', 0, 1.15, 0, -.5); add(g, bx(.8, .04, .5), PARCH, 0, 1.19, .02, -.5); for (let i = 0; i < 4; i++) add(g, bx(.5, .012, .02), G(RUNE), 0, 1.3 - i * .05, -.1 + i * .09, -.5);
+    for (let i = 0; i < 5; i++) add(g, bx(.22, .01, .16), PARCH, rr(-.7, .7), 1.5 + i * .25, rr(-.4, .4), rr(-.6, .6), rr(0, 3), rr(-.6, .6)); add(g, sp(.5, 8, 5), INK, .2, .02, .5, 0, 0, 0, 1, .06, .7); return true; }
+  if (kind === 'shroom') { for (let i = 0; i < 4; i++) add(g, bx(.24, .05, .3), ['#4a1a22', '#1e3a4a', '#3a3a1e', PARCH][i], rr(-.4, .4), .03 + i * .01, rr(-.4, .4), 0, rr(0, 3), 0); add(g, cy(.03, .03, .3, 6), PARCH, .3, .03, 0, Math.PI / 2, 0, rr(0, 3)); return true; }
+  return false; }

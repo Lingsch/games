@@ -73,6 +73,7 @@ const SCORES = {
   duhrmarrow: { root: 110, scale: [0, 2, 3, 5, 7, 8, 10], chords: [[0, 3, 7], [5, 8, 12], [3, 7, 10], [-2, 2, 5]], wave: 'sawtooth', cut: 500, pluck: 'sine' },
   brannoch: { root: 82.4, scale: [0, 1, 3, 5, 7, 8, 10], chords: [[0, 3, 7], [1, 5, 8], [-2, 1, 5], [0, 3, 8]], wave: 'sawtooth', cut: 420, pluck: 'triangle', crackle: 1 },
   vhalkenn: { root: 98, scale: [0, 2, 3, 7, 8, 10], chords: [[0, 7, 12], [-4, 3, 8], [-2, 5, 10], [0, 3, 7]], wave: 'sawtooth', cut: 700, pluck: 'sine', high: 1, crackle: 1 },
+  teskaroth: { root: 130.8, scale: [0, 1, 4, 5, 7, 8, 11], chords: [[0, 4, 7], [1, 5, 8], [-1, 4, 8], [0, 5, 7]], wave: 'triangle', cut: 1100, pluck: 'triangle', high: 1 },
   glasmuir: { root: 185, scale: [0, 2, 4, 6, 7, 9, 11], chords: [[0, 4, 7], [2, 6, 9], [-1, 2, 7], [4, 7, 11]], wave: 'triangle', cut: 1600, pluck: 'sine', high: 1 },
 };
 let cur = null, want = null;

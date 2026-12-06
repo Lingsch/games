@@ -86,13 +86,13 @@ function handle() {
     if (e.type === 'startPick') UI.startPickModal('p');
     else if (e.type === 'levelUp') { if (!G.pause) setTimeout(() => { if (UI.view.screen === 'run' && !G.pause && S.run && S.run.picks.length) UI.levelUpModal(); }, 250); }
     else if (e.type === 'home') { G.pause = 0; UI.view.screen = 'return'; setTimeout(() => UI.returnModal(e.sum), e.sum.kind === 'death' ? 0 : 0); }
-    else if (e.type === 'boss') toast(e.name + ({ 'The Cinder Stag': ' steps out of the smoke.', 'The Prism Wyrm': ' is moving under the sand.', 'The Glass Colossus': ' pulls itself up out of the glass.', 'The Wind-Choir': ' begins to sing.' }[e.name] || ' rises from the barrow.'));
-    else if (e.type === 'bossPhase') toast(e.name === 'The Wind-Choir' ? 'The Wind-Choir finds a second voice.' : e.name ? e.name + ' burns brighter.' : 'The Barrow-Reeve calls on the drowned dead.');
+    else if (e.type === 'boss') toast(e.name + ({ 'The Cinder Stag': ' steps out of the smoke.', 'The Prism Wyrm': ' is moving under the sand.', 'The Glass Colossus': ' pulls itself up out of the glass.', 'The Wind-Choir': ' begins to sing.', 'The Last Archivist': ' looks up from his desk.' }[e.name] || ' rises from the barrow.'));
+    else if (e.type === 'bossPhase') toast(e.name === 'The Wind-Choir' ? 'The Wind-Choir finds a second voice.' : e.name === 'The Last Archivist' ? 'The Last Archivist turns the page.' : e.name ? e.name + ' burns brighter.' : 'The Barrow-Reeve calls on the drowned dead.');
     else if (e.type === 'pressed') { toast('You press on into ' + e.name + '. The guild took its ' + e.fee + ' gold anyway.'); UI.buildDefs(); }
     else if (e.type === 'tablet') toast('A rune tablet. The guild will want to read this.');
     else if (e.type === 'egg') toast('An egg, still warm. It will hatch at the guild.');
     else if (e.type === 'loot') toast('Found: ' + e.it.name);
-    else if (e.type === 'floor' && S.run && S.run.floor > 1) toast('Floor ' + S.run.floor + ({ brannoch: '. The smoke is thicker here.', glasmuir: '. The glass is hotter here.', vhalkenn: '. The air is thinner here, and louder.' }[S.run.region] || '. The water is deeper here.'));
+    else if (e.type === 'floor' && S.run && S.run.floor > 1) toast('Floor ' + S.run.floor + ({ brannoch: '. The smoke is thicker here.', glasmuir: '. The glass is hotter here.', vhalkenn: '. The air is thinner here, and louder.', teskaroth: '. The writing on the walls is fresher here.' }[S.run.region] || '. The water is deeper here.'));
   }
 }
 

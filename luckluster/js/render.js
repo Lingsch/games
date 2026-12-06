@@ -8,7 +8,7 @@ import '../../artkit/models/far.js';
 import '../../artkit/models/foes.js';
 import { RACE, raceDress } from '../../artkit/classes.js';
 import { STYLES } from '../../artkit/models/propkit.js';
-if (!STYLES.storm) STYLES.storm = { ...STYLES.marsh };   // Vhalkenn: its own land (crypt.js)
+if (!STYLES.storm) STYLES.storm = { ...STYLES.marsh }; if (!STYLES.ruin) STYLES.ruin = { ...STYLES.marsh };   // Vhalkenn: its own land (crypt.js)
 import * as CR from './crypt.js';
 import { treeOf } from '../../artkit/models/scenery.js';
 import { rock as bigRock, PIECE } from '../../artkit/models/landmarks.js';
@@ -533,7 +533,7 @@ const SCEN = {};
 function scenGeo(name, S) {
   const ck = name + '|' + (Object.keys(STYLES).find(k => STYLES[k] === S) || 'x');   // per region style: a Brannoch tree is not a Duhrmarrow tree
   if (SCEN[ck]) return SCEN[ck];
-  if (CRYPT) { const reg = S === STYLES.storm ? 'storm' : S === STYLES.ember ? 'ember' : S === STYLES.steppe ? 'steppe' : 'marsh', w = new THREE.Group(); w.add(CR.scenery(name, reg)); return SCEN[ck] = CR.bake(w, 1); }
+  if (CRYPT) { const reg = S === STYLES.ruin ? 'ruin' : S === STYLES.storm ? 'storm' : S === STYLES.ember ? 'ember' : S === STYLES.steppe ? 'steppe' : 'marsh', w = new THREE.Group(); w.add(CR.scenery(name, reg)); return SCEN[ck] = CR.bake(w, 1); }
   setStyle(sty(.4)); let g;
   if (name.startsWith('tree')) g = treeOf(S, +name[4] || 0, +name[5] || 0);
   else if (name.startsWith('rock')) g = bigRock(S, S.stone, S.stone2, +name[4] || 0);
@@ -623,13 +623,14 @@ export function buildLevel(map, styleName, groundCol = MARSH) {
   if (CRYPT) { // the same picture, in grey, tells the light where the ground is rough; fire in the ash and glints in the glass glow by themselves
     const ev = document.createElement('canvas'); ev.width = cv.width; ev.height = cv.height; const e = ev.getContext('2d'); e.fillStyle = '#000'; e.fillRect(0, 0, ev.width, ev.height);
     if (Gc.fires) for (let i = 0; i < W * H / 70; i++) { let x = Math.random() * ev.width, y = Math.random() * ev.height; const pts = [[x, y]]; for (let k = 0; k < 5; k++) { x += (Math.random() - .5) * 34; y += (Math.random() - .5) * 34; pts.push([x, y]); } for (const [w, c] of [[3.5, 'rgba(255,70,10,.25)'], [1.1, '#e04a0c']]) { e.strokeStyle = c; e.lineWidth = w; e.lineJoin = 'round'; e.beginPath(); pts.forEach((p, i) => i ? e.lineTo(p[0], p[1]) : e.moveTo(p[0], p[1])); e.stroke(); } }
+    if (Gc.runes) for (let i = 0; i < W * H / 26; i++) { const x = Math.random() * ev.width, y = Math.random() * ev.height, s = 5 + Math.random() * 6; e.strokeStyle = i % 4 ? '#6a48c8' : '#c89a3a'; e.lineWidth = 1.3; e.beginPath(); if (i % 3 === 0) e.arc(x, y, s, 0, 6.283); else { e.moveTo(x - s, y); e.lineTo(x + s, y); e.moveTo(x, y - s); e.lineTo(x, y + s * (i % 2)); e.moveTo(x - s * .6, y + s * .6); e.lineTo(x + s * .6, y - s * .6); } e.stroke(); }
     if (Gc.glass) for (let i = 0; i < W * H * .35; i++) { e.fillStyle = i % 3 ? '#3a98b0' : '#9adcec'; e.fillRect(Math.random() * ev.width, Math.random() * ev.height, 1.2, 1.2); }
     const et = new THREE.CanvasTexture(ev); et.colorSpace = THREE.SRGBColorSpace; const bt = new THREE.CanvasTexture(cv);
-    gmat = new THREE.MeshStandardMaterial({ map: tex, bumpMap: bt, bumpScale: 3, roughness: .9, emissive: '#ffffff', emissiveMap: et, emissiveIntensity: Gc.fires ? .6 : Gc.glass ? .9 : 0 }); }
+    gmat = new THREE.MeshStandardMaterial({ map: tex, bumpMap: bt, bumpScale: 3, roughness: .9, emissive: '#ffffff', emissiveMap: et, emissiveIntensity: Gc.fires ? .6 : Gc.glass ? .9 : Gc.runes ? .55 : 0 }); }
   const ground = new THREE.Mesh(pg, gmat);
   ground.rotation.x = -Math.PI / 2; ground.position.set(W / 2, 0, H / 2); ground.receiveShadow = true; R.scene.add(ground); level.objs.push(ground);
   // water pools in the bog, a little above the ground so they catch the light
-  const water = new THREE.Mesh(new THREE.PlaneGeometry(W + 60, H + 60), CRYPT ? new THREE.MeshStandardMaterial({ color: Gc.snow ? '#10141e' : Gc.fires ? '#3a0c04' : Gc.glass ? '#0e4450' : '#0c1c22', roughness: Gc.snow ? 1 : .06, metalness: Gc.snow ? 0 : .6, emissive: Gc.fires ? '#5a1404' : Gc.glass ? '#06262e' : '#000000' }) : new THREE.MeshToonMaterial({ color: ART && ART.hatch ? '#5a4a34' : Gc.water, gradientMap: ramp, transparent: true, opacity: hq ? .7 : .55, emissive: Gc.fires ? '#3a0a00' : Gc.glass && hq ? '#0a3a44' : '#000000' }));
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(W + 60, H + 60), CRYPT ? new THREE.MeshStandardMaterial({ color: Gc.runes ? '#0a0814' : Gc.snow ? '#10141e' : Gc.fires ? '#3a0c04' : Gc.glass ? '#0e4450' : '#0c1c22', roughness: Gc.snow ? 1 : Gc.runes ? .25 : .06, metalness: Gc.snow ? 0 : .6, emissive: Gc.fires ? '#5a1404' : Gc.glass ? '#06262e' : '#000000' }) : new THREE.MeshToonMaterial({ color: ART && ART.hatch ? '#5a4a34' : Gc.water, gradientMap: ramp, transparent: true, opacity: hq ? .7 : .55, emissive: Gc.fires ? '#3a0a00' : Gc.glass && hq ? '#0a3a44' : '#000000' }));
   water.rotation.x = -Math.PI / 2; water.position.set(W / 2, hq && !Gc.fires ? -.2 : -.05, H / 2); water.receiveShadow = true; R.scene.add(water); level.objs.push(water);
   // scenery kinds, sized to the counts the map wants
   // the Crypt look lights its rooms with braziers
