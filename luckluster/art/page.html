@@ -1,0 +1,130 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Luckluster art take 3: The Page</title>
+<link rel="stylesheet" href="page.css">
+<style>#tag{color:#3a2a18;text-shadow:none}#nav a{color:#3a2a18;background:#f4e9cfcc;border-color:#3a2a18}</style>
+<canvas id="c"></canvas><div id="tag">3. The Page<small>ink and watercolour on parchment, drawn in 2D</small></div>
+<div id="nav"><a href="index.html">All takes</a><a href="crypt.html">Next</a></div>
+<script type="module">
+// Take 3: a page from the guild's own ledger. Flat 2D, seen from above. Everything is a pen line that wobbles as if redrawn each moment,
+// with loose watercolour that never quite stays inside its lines. A dead thing leaves an ink blot on the page for good.
+import { makeSim } from './sim.js';
+const c = document.getElementById('c'), g = c.getContext('2d'); let W, H, U, DPR, paper, scene;
+const INK = '#2a1c10';
+function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+let boil = 0;   // lines are redrawn with new wobble 8 times a second
+// a pen line through points, each nudged a little
+function pen(x, pts, seed, w = 2.2, close = false, col = INK) { const r = rng(seed * 7919 + boil * 104729), j = U * .035; x.strokeStyle = col; x.lineWidth = w * U / 40; x.lineCap = x.lineJoin = 'round'; x.beginPath();
+  const P = pts.map(p => [p[0] + (r() - .5) * j, p[1] + (r() - .5) * j]); x.moveTo(P[0][0], P[0][1]);
+  for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i]; x.quadraticCurveTo(a[0] + (r() - .5) * j, a[1] + (r() - .5) * j, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); } x.lineTo(P[P.length - 1][0], P[P.length - 1][1]); if (close) x.closePath(); x.stroke(); }
+// watercolour: a soft fill that sits a little off its outline, darker at one edge
+function wash(x, pts, col, a = .55, dx = .06, dy = .05) { x.save(); x.globalAlpha = a; x.fillStyle = col; x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(p[0] + dx * U, p[1] + dy * U) : x.moveTo(p[0] + dx * U, p[1] + dy * U)); x.closePath(); x.fill(); x.globalAlpha = a * .45; x.translate(-dx * U * .6, dy * U * .5); x.fill(); x.restore(); }
+const circ = (cx, cy, rx, ry = rx, n = 14, a0 = 0, a1 = 6.283) => { const o = []; for (let i = 0; i <= n; i++) { const a = a0 + (a1 - a0) * i / n; o.push([cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]); } return o; };
+// world (x across, z down the page) to the page
+const X = x => W / 2 + x * U, Y = z => H / 2 + z * U * .86;
+
+function makePaper() { paper = document.createElement('canvas'); paper.width = c.width; paper.height = c.height; const x = paper.getContext('2d'), r = rng(11); x.fillStyle = '#ecdfc2'; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < 26; i++) { const px = r() * W, py = r() * H, rr = (.15 + r() * .35) * Math.max(W, H), gr = x.createRadialGradient(px, py, 0, px, py, rr); gr.addColorStop(0, `rgba(${i % 2 ? '190,150,90' : '255,246,220'},.14)`); gr.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gr; x.fillRect(0, 0, W, H); }
+  for (let i = 0; i < W * H / 500; i++) { x.strokeStyle = `rgba(${r() < .5 ? '110,80,40' : '255,250,235'},${.05 + r() * .09})`; x.lineWidth = 1; const px = r() * W, py = r() * H, a = r() * 6.28, l = 4 + r() * 16; x.beginPath(); x.moveTo(px, py); x.lineTo(px + Math.cos(a) * l, py + Math.sin(a) * l); x.stroke(); }
+  const ed = x.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .35, W / 2, H / 2, Math.max(W, H) * .75); ed.addColorStop(0, 'rgba(120,80,30,0)'); ed.addColorStop(1, 'rgba(110,70,25,.5)'); x.fillStyle = ed; x.fillRect(0, 0, W, H);
+  x.strokeStyle = 'rgba(120,80,40,.3)'; x.lineWidth = U * .08; x.beginPath(); x.ellipse(W * .82, H * .2, U * 1.3, U * 1.2, 0, .3, 5.6); x.stroke(); }   // a cup ring
+
+// ---- the setting, drawn once: Duhrmarrow as a map of itself
+const stones = [[-6.2, -3.4], [-4.6, -3.9], [-5.4, -1.6], [5.2, -3.6], [6.6, -2.2], [4.4, 3.4], [6.2, 4.2], [-6.4, 3.2], [-4.2, 4.3], [-2.2, -4.6], [2.6, -4.9], [0.4, 5.0]];
+const trees = [[-8, -4.6, 1.5], [8.3, -4.4, 1.3], [-8.4, 4.6, 1.2], [8.4, 2.2, 1.6], [-.6, -5.6, 1.1]];
+function drawScene() { scene = document.createElement('canvas'); scene.width = c.width; scene.height = c.height; const x = scene.getContext('2d'); const sb = boil; boil = 0; const r = rng(5);
+  // border, like a plate in a book
+  for (const [m, w, sd] of [[.5, 3, 1], [.7, 1.2, 5]]) { const q = [[U * m, U * m], [W - U * m, U * m], [W - U * m, H - U * m], [U * m, H - U * m]]; for (let i = 0; i < 4; i++) { const a = q[i], b = q[(i + 1) % 4]; pen(x, [a, [(a[0] * 2 + b[0]) / 3, (a[1] * 2 + b[1]) / 3], [(a[0] + b[0] * 2) / 3, (a[1] + b[1] * 2) / 3], b], sd + i, w); } }
+  // bog water: washes of grey-green with little wave marks
+  for (const [bx, bz, rx, rz] of [[-7.5, 0.6, 2.2, 1.4], [7.6, -0.4, 1.8, 1.2], [1.5, 5.6, 2.6, .9], [-2.5, -5.6, 2.0, .8]]) { const p = circ(X(bx), Y(bz), rx * U, rz * U, 18).map((q, i) => [q[0] + Math.sin(i * 2.3) * U * .25, q[1] + Math.cos(i * 1.7) * U * .15]); wash(x, p, '#6f8f86', .5); pen(x, p, bx * 9 + 30, 1.6, true);
+    for (let i = 0; i < 7; i++) { const wx = X(bx + (r() - .5) * rx * 1.3), wy = Y(bz + (r() - .5) * rz * 1.2); pen(x, [[wx - U * .25, wy], [wx - U * .1, wy - U * .07], [wx + U * .05, wy], [wx + U * .2, wy - U * .07]], 40 + i + bx, 1.1); } }
+  // the path: two wandering lines with cobbles and hatching
+  const pth = []; for (let i = 0; i <= 30; i++) { const t = i / 30; pth.push([-10 + t * 20, Math.sin(t * 5) * 1.4 + Math.sin(t * 11) * .3]); }
+  wash(x, [...pth.map(p => [X(p[0]), Y(p[1] - .9)]), ...pth.slice().reverse().map(p => [X(p[0]), Y(p[1] + .9)])], '#c9a66a', .35, 0, 0);
+  pen(x, pth.map(p => [X(p[0]), Y(p[1] - .9)]), 60, 1.8); pen(x, pth.map(p => [X(p[0]), Y(p[1] + .9)]), 61, 1.8);
+  for (let i = 0; i < 46; i++) { const p = pth[Math.floor(r() * 31)], cx = X(p[0] + (r() - .5) * .5), cy = Y(p[1] + (r() - .5) * 1.4); pen(x, circ(cx, cy, U * (.1 + r() * .12), U * (.07 + r() * .07), 7), 70 + i, 1.1, true); }
+  for (let i = 0; i < 70; i++) { const hx = X((r() - .5) * 19), hy = Y((r() - .5) * 11), l = U * (.2 + r() * .25); x.globalAlpha = .5; for (let k = 0; k < 3; k++) pen(x, [[hx + k * U * .09, hy], [hx + k * U * .09 + l * .5, hy - l]], 200 + i * 3 + k, .9); x.globalAlpha = 1; }
+  // grass tufts and little flowers of ink
+  for (let i = 0; i < 60; i++) { const gx = X((r() - .5) * 19), gy = Y((r() - .5) * 11); for (let k = -1; k <= 1; k++) pen(x, [[gx, gy], [gx + k * U * .1, gy - U * (.2 + r() * .1)]], 400 + i * 3 + k, 1.1, false, '#3a4a22'); }
+  // fence along the top
+  for (let i = 0; i < 17; i++) { const fx = X(-9 + i * 1.12), fy = Y(-6.2 + Math.sin(i) * .1); pen(x, [[fx, fy + U * .5], [fx + U * .03, fy - U * .35], [fx + U * .08, fy - U * .5], [fx + U * .13, fy - U * .35], [fx + U * .12, fy + U * .5]], 600 + i, 1.6); if (i < 16) { pen(x, [[fx, fy - U * .1], [fx + U * 1.12, fy - U * .12 + Math.sin(i + 1) * U * .08]], 640 + i, 1.3); pen(x, [[fx, fy + U * .2], [fx + U * 1.12, fy + U * .18 + Math.sin(i + 1) * U * .08]], 680 + i, 1.3); } }
+  // headstones, each with its shadow hatched beside it
+  stones.forEach(([sx, sz], i) => { const cx = X(sx), cy = Y(sz), w = U * (.34 + (i % 3) * .05), h = U * (.75 + (i % 2) * .15), lean = (i % 5 - 2) * .06; x.save(); x.translate(cx, cy); x.rotate(lean);
+    const p = [[-w, 0], [-w, -h], ...circ(0, -h, w, w * .9, 8, Math.PI, 6.283), [w, 0]]; wash(x, p, '#9a9a94', .6); pen(x, p, 800 + i, 2, true);
+    if (i % 3 === 0) { pen(x, [[0, -h - w * .3], [0, -h * .45]], 830 + i, 1.5); pen(x, [[-w * .5, -h * .85], [w * .5, -h * .85]], 860 + i, 1.5); } else { pen(x, [[-w * .5, -h * .8], [w * .5, -h * .82]], 830 + i, 1); pen(x, [[-w * .5, -h * .6], [w * .3, -h * .6]], 860 + i, 1); }
+    pen(x, [[-w * .3, -h * .3], [0, -h * .15], [-w * .1, 0]], 890 + i, .9); x.restore();
+    for (let k = 0; k < 5; k++) pen(x, [[cx + w * (1 + k * .3), cy], [cx + w * (1.5 + k * .3), cy - U * .16]], 920 + i * 5 + k, .9);
+    pen(x, circ(cx, cy + U * .05, w * 1.5, U * .1, 8, 0, Math.PI), 990 + i, 1.2); });
+  // dead trees: a trunk that forks and forks
+  const branch = (bx, by, a, len, w, seed, d) => { const ex = bx + Math.cos(a) * len, ey = by + Math.sin(a) * len; pen(x, [[bx, by], [(bx + ex) / 2 + Math.sin(seed) * len * .12, (by + ey) / 2], [ex, ey]], seed, w); if (d > 0) { branch(ex, ey, a - .45 - (seed % 3) * .1, len * .68, w * .65, seed * 3 + 1, d - 1); branch(ex, ey, a + .5 + (seed % 2) * .15, len * .62, w * .65, seed * 3 + 2, d - 1); } };
+  trees.forEach(([tx, tz, s], i) => { const bx = X(tx), by = Y(tz); wash(x, circ(bx + U * .3, by + U * .1, U * .9 * s, U * .2 * s), '#5a4630', .22, 0, 0); branch(bx, by, -1.5 + (i % 2 ? .12 : -.1), U * 1.25 * s, 5.5, 1100 + i * 50, 4); pen(x, [[bx - U * .28, by + U * .05], [bx - U * .08, by - U * .3], [bx, by]], 1090 + i, 3); pen(x, [[bx + U * .3, by + U * .05], [bx + U * .08, by - U * .3]], 1095 + i, 3); });
+  // a crypt, top right
+  { const cx = X(6.6), cy = Y(-5.0), w = U * 1.1, h = U * 1.0; const wall = [[cx - w, cy], [cx - w, cy - h], [cx + w, cy - h], [cx + w, cy]], roof = [[cx - w * 1.2, cy - h], [cx, cy - h * 1.9], [cx + w * 1.2, cy - h]];
+    wash(x, wall, '#a8a49a', .6); wash(x, roof, '#6e665c', .6); pen(x, wall, 1500, 2.2, true); pen(x, roof, 1501, 2.2, true); const door = [[cx - w * .3, cy], [cx - w * .3, cy - h * .55], ...circ(cx, cy - h * .55, w * .3, w * .3, 8, Math.PI, 6.283), [cx + w * .3, cy]]; x.fillStyle = INK; x.globalAlpha = .85; x.beginPath(); door.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.fill(); x.globalAlpha = 1;
+    for (let i = 0; i < 6; i++) pen(x, [[cx - w + i * w * .4, cy - h * (.2 + (i % 2) * .4)], [cx - w + i * w * .4 + w * .25, cy - h * (.2 + (i % 2) * .4)]], 1510 + i, 1); pen(x, [[cx, cy - h * 2.25], [cx, cy - h * 1.9]], 1520, 1.6); pen(x, [[cx - w * .14, cy - h * 2.1], [cx + w * .14, cy - h * 2.1]], 1521, 1.6); }
+  // lettering and a compass
+  x.fillStyle = INK; x.font = `italic ${U * .95}px Georgia,serif`; x.textAlign = 'left'; x.globalAlpha = .85; x.fillText('Duhrmarrow', U * 1.1, H - U * 1.15); x.font = `italic ${U * .4}px Georgia,serif`; x.fillText('the barrow-moor, as surveyed for the Clan', U * 1.15, H - U * .68); x.globalAlpha = 1;
+  pen(x, [[U * 1.1, H - U * 1.0], [U * 6.5, H - U * 1.02]], 1600, 1.2);
+  { const cx = W - U * 1.9, cy = H - U * 1.9, R = U * .8; pen(x, circ(cx, cy, R, R, 20), 1700, 1.4, true); pen(x, circ(cx, cy, R * .7, R * .7, 16), 1701, .9, true); for (let i = 0; i < 4; i++) { const a = i * 1.571 - 1.571; const tipp = [cx + Math.cos(a) * R * 1.25, cy + Math.sin(a) * R * 1.25], l = [cx + Math.cos(a + 1.571) * R * .16, cy + Math.sin(a + 1.571) * R * .16], rr = [cx + Math.cos(a - 1.571) * R * .16, cy + Math.sin(a - 1.571) * R * .16]; if (i === 0) wash(x, [tipp, l, rr], '#8a2a22', .7, 0, 0); pen(x, [l, tipp, rr], 1710 + i, 1.4); }
+    x.font = `${U * .42}px Georgia,serif`; x.textAlign = 'center'; x.fillText('N', cx, cy - R * 1.4); }
+  boil = sb; }
+
+// ---- the people of the page
+function wizard(x, w, t) { const cx = X(w.x), cy = Y(w.z), s = U, dir = Math.sin(w.face) >= 0 ? 1 : -1, step = Math.sin(w.walk * 3), bob = Math.abs(step) * s * .06; x.save(); x.translate(cx, cy - bob);
+  wash(x, circ(0, bob + s * .06, s * .5, s * .14), '#3a2a18', .25, 0, 0);
+  pen(x, [[-s * .14, -s * .05], [-s * .14 + step * s * .1, s * .08]], 11, 2.4); pen(x, [[s * .14, -s * .05], [s * .14 - step * s * .1, s * .08]], 12, 2.4);
+  const robe = [[-s * .36, 0], [-s * .2, -s * .72], [s * .2, -s * .72], [s * .36, 0], [s * .12, s * .03], [-s * .1, -s * .02]]; wash(x, robe, '#3f62b8', .75); pen(x, robe, 13, 2.4, true); pen(x, [[-s * .25, -s * .34], [s * .26, -s * .33]], 14, 1.6);
+  // staff arm
+  const hx = dir * s * .45, hy = -s * .5 - w.cast * s * .35; pen(x, [[dir * s * .18, -s * .58], [hx, hy]], 15, 2.2); pen(x, [[hx, hy + s * .65], [hx + dir * s * .02, hy - s * .7]], 16, 2.6, false, '#4a3018');
+  const sp = []; for (let i = 0; i <= 12; i++) { const a = i * .55, r = s * (.04 + i * .012); sp.push([hx + dir * s * .02 + Math.cos(a) * r, hy - s * .82 + Math.sin(a) * r]); } pen(x, sp, 17, 1.8, false, '#4a3018');
+  if (w.cast > .1) { wash(x, circ(hx, hy - s * .82, s * .3 * w.cast), '#f08a2a', .7, 0, 0); for (let i = 0; i < 6; i++) { const a = i * 1.047 + t * 3; pen(x, [[hx + Math.cos(a) * s * .25, hy - s * .82 + Math.sin(a) * s * .25], [hx + Math.cos(a) * s * .45, hy - s * .82 + Math.sin(a) * s * .45]], 18 + i, 1.4, false, '#b0401a'); } }
+  pen(x, [[-dir * s * .18, -s * .58], [-dir * s * .36, -s * .3 + step * s * .06]], 25, 2.2);
+  // head, beard, and the hat that is most of him
+  const hd = circ(0, -s * .92, s * .22, s * .2, 12); wash(x, hd, '#f0c8a0', .8); pen(x, hd, 26, 2, true);
+  const beard = [[-s * .2, -s * .9], [-s * .24, -s * .66], [-s * .1, -s * .5], [0, -s * .36], [s * .1, -s * .5], [s * .24, -s * .66], [s * .2, -s * .9], [s * .08, -s * .8], [-s * .08, -s * .8]]; wash(x, beard, '#ffffff', .9, .02, .02); pen(x, beard, 27, 1.8, true); pen(x, [[-s * .06, -s * .62], [0, -s * .5]], 28, 1); pen(x, [[s * .08, -s * .64], [s * .04, -s * .52]], 29, 1);
+  x.fillStyle = INK; for (const e of [-1, 1]) { x.beginPath(); x.ellipse(e * s * .08 + dir * s * .03, -s * .95, s * .028, s * .045, 0, 0, 7); x.fill(); }
+  const sway = Math.sin(t * 2.2) * s * .1, hat = [[-s * .62, -s * 1.06], [-s * .2, -s * 1.16], [-s * .1, -s * 1.7], [s * .12 + sway, -s * 2.1], [s * .42 + sway * 1.6, -s * 1.95], [s * .16 + sway * .6, -s * 1.78], [s * .22, -s * 1.16], [s * .62, -s * 1.04], [0, -s * .98]];
+  wash(x, hat, '#3f62b8', .8); pen(x, hat, 30, 2.6, true); pen(x, [[-s * .2, -s * 1.2], [s * .22, -s * 1.2]], 31, 2.2, false, '#8a2a22'); const patch = [[-s * .02, -s * 1.5], [s * .12, -s * 1.52], [s * .13, -s * 1.38], [-s * .01, -s * 1.37]]; wash(x, patch, '#c9a04a', .8, 0, 0); pen(x, patch, 32, 1, true);
+  x.restore(); }
+function skeleton(x, m, t) { const cx = X(m.x), cy = Y(m.z), s = U * .92, st = Math.sin(m.ph), dir = Math.sin(m.face) >= 0 ? 1 : -1, k = m.id * 13; x.save(); x.translate(cx + m.hurt * dir * -s * .15, cy);
+  wash(x, circ(0, s * .05, s * .4, s * .1), '#3a2a18', .2, 0, 0);
+  pen(x, [[-s * .1, -s * .45], [-s * .12 + st * s * .14, -s * .2], [-s * .1 + st * s * .2, 0]], k + 1, 1.8); pen(x, [[s * .1, -s * .45], [s * .12 - st * s * .14, -s * .2], [s * .1 - st * s * .2, 0]], k + 2, 1.8);
+  pen(x, [[0, -s * .95], [0, -s * .45]], k + 3, 2); for (let i = 0; i < 3; i++) pen(x, circ(0, -s * (.85 - i * .12), s * (.17 - i * .02), s * .05, 8, 0, Math.PI), k + 4 + i, 1.4); pen(x, [[-s * .12, -s * .45], [s * .12, -s * .45]], k + 8, 1.8);
+  pen(x, [[-dir * s * .17, -s * .92], [-dir * s * .3, -s * .68 + st * s * .08], [-dir * s * .26, -s * .45]], k + 9, 1.6);
+  const ax = dir * s * .42, ay = -s * .8 - st * s * .08; pen(x, [[dir * s * .17, -s * .92], [ax, ay]], k + 10, 1.6); pen(x, [[ax, ay + s * .1], [ax + dir * s * .14, ay - s * .62]], k + 11, 2.2, false, '#5a4a3a'); pen(x, [[ax - s * .08, ay - s * .02], [ax + s * .12, ay - s * .06]], k + 12, 1.6);
+  const sk = circ(0, -s * 1.16, s * .21, s * .2, 12); wash(x, sk, '#fbf6e8', .95, .015, .015); pen(x, sk, k + 13, 2, true); pen(x, [[-s * .12, -s * 1.0], [-s * .1, -s * .92], [s * .1, -s * .92], [s * .12, -s * 1.0]], k + 14, 1.5); for (let i = -1; i <= 1; i++) pen(x, [[i * s * .06, -s * 1.0], [i * s * .06, -s * .93]], k + 15 + i, 1);
+  x.fillStyle = INK; for (const e of [-1, 1]) { x.beginPath(); x.ellipse(e * s * .08, -s * 1.17, s * .05, s * .065, 0, 0, 7); x.fill(); } x.restore(); }
+function brute(x, m, t) { const cx = X(m.x), cy = Y(m.z), s = U * 1.25, st = Math.sin(m.ph), dir = Math.sin(m.face) >= 0 ? 1 : -1, k = m.id * 13; x.save(); x.translate(cx + m.hurt * dir * -s * .12, cy - Math.abs(st) * s * .04);
+  wash(x, circ(0, s * .06, s * .6, s * .14), '#3a2a18', .25, 0, 0);
+  pen(x, [[-s * .2, -s * .2], [-s * .22 + st * s * .08, s * .02], [-s * .34 + st * s * .08, s * .04]], k + 1, 2.6); pen(x, [[s * .2, -s * .2], [s * .22 - st * s * .08, s * .02], [s * .34 - st * s * .08, s * .04]], k + 2, 2.6);
+  const body = [[-s * .42, -s * .2], [-s * .52, -s * .6], [-s * .4, -s * 1.0], [-s * .1, -s * 1.16], [s * .25, -s * 1.1], [s * .5, -s * .8], [s * .48, -s * .35], [s * .3, -s * .14], [0, -s * .1]]; wash(x, body, '#7f9a5c', .75); pen(x, body, k + 3, 2.8, true);
+  for (const [px, py] of [[-.2, -.5], [.15, -.42], [-.05, -.75]]) pen(x, circ(px * s, py * s, s * .05, s * .04, 6), k + 4 + px * 10, 1, true);                        // warts
+  pen(x, [[-s * .25, -s * .3], [s * .2, -s * .34], [s * .12, -s * .2]], k + 7, 1.3);                                                                                // a stitched belly
+  for (const e of [-1, 1]) { const ax = e * s * .5, sw = e * dir > 0 ? st : -st; pen(x, [[e * s * .42, -s * .85], [ax + dir * s * .2, -s * .6 + sw * s * .08], [ax + dir * s * .45, -s * .55 + sw * s * .1]], k + 8 + e, 3); for (let i = -1; i <= 1; i++) pen(x, [[ax + dir * s * .45, -s * .55 + sw * s * .1], [ax + dir * s * .58, -s * .55 + sw * s * .1 + i * s * .07]], k + 11 + e * 3 + i, 1.4); }
+  const hd = circ(dir * s * .1, -s * 1.22, s * .2, s * .18, 10); wash(x, hd, '#8faa6a', .8); pen(x, hd, k + 20, 2.2, true);
+  const ex = dir * s * .16, ey = -s * 1.25; pen(x, [[ex - s * .04, ey - s * .04], [ex + s * .04, ey + s * .04]], k + 21, 1.6); pen(x, [[ex + s * .04, ey - s * .04], [ex - s * .04, ey + s * .04]], k + 22, 1.6); x.fillStyle = INK; x.beginPath(); x.arc(dir * s * .02, ey, s * .03, 0, 7); x.fill();
+  pen(x, [[dir * s * .02, -s * 1.12], [dir * s * .1, -s * 1.1], [dir * s * .2, -s * 1.13]], k + 23, 1.4); pen(x, [[dir * s * .08, -s * 1.11], [dir * s * .08, -s * 1.06]], k + 24, 1.2); x.restore(); }
+
+// ---- marks the fight leaves: scribbled fire, bursts, numbers in a clerk's hand, ghosts, and blots that stay
+const fx = [], blots = [];
+function drawShot(x, b, t) { const cx = X(b.x), cy = Y(b.z) - U * .75, a = Math.atan2(b.vz, b.vx); wash(x, circ(cx, cy, U * .26), '#f29a2e', .75, 0, 0); wash(x, circ(cx, cy, U * .13), '#ffe27a', .9, 0, 0);
+  const sp = []; for (let i = 0; i <= 16; i++) { const q = i * .7 + t * 14, r = U * (.03 + i * .014); sp.push([cx + Math.cos(q) * r, cy + Math.sin(q) * r]); } pen(x, sp, b.id * 31, 1.6, false, '#a8381a');
+  for (let i = 1; i <= 4; i++) { const tx = cx - Math.cos(a) * U * i * .32, ty = cy - Math.sin(a) * U * i * .32 * .86 + Math.sin(t * 20 + i) * U * .05; pen(x, [[tx, ty], [tx - Math.cos(a) * U * .16, ty - Math.sin(a) * U * .14]], b.id * 31 + i, 2 - i * .3, false, '#c8581e'); }
+  wash(x, circ(cx, Y(b.z), U * .18, U * .06), '#3a2a18', .2, 0, 0); }
+function blot(wx, wz, big) { const r = rng(Math.floor(wx * 100 + wz * 1000)), n = big ? 9 : 6, pts = []; for (let i = 0; i < 14; i++) { const a = i / 14 * 6.283, rr = (big ? .5 : .34) * (.6 + r() * .7); pts.push([wx + Math.cos(a) * rr, wz + Math.sin(a) * rr * .8]); } const drops = []; for (let i = 0; i < n; i++) { const a = r() * 6.283, d = (big ? .7 : .5) + r() * .7; drops.push([wx + Math.cos(a) * d, wz + Math.sin(a) * d * .8, .04 + r() * .09]); } blots.push({ pts, drops, t: 0 }); if (blots.length > 40) blots.shift(); }
+
+const sim = makeSim(); let last = performance.now();
+function resize() { DPR = Math.min(devicePixelRatio || 1, 2); W = c.width = innerWidth * DPR; H = c.height = innerHeight * DPR; U = Math.min(W / 21, H / 14.5); if (H > W) U = Math.min(W / 13.5, H / 16); makePaper(); drawScene(); } addEventListener('resize', resize); resize();
+function frame(now) { const dt = Math.min(.05, (now - last) / 1000); last = now; const t = now / 1000; sim.step(dt); boil = Math.floor(t * 8);
+  for (const e of sim.take()) { if (e.k === 'hit') { fx.push({ k: 'burst', x: e.x, z: e.z, t: 0, T: .28 }); fx.push({ k: 'num', x: e.x, z: e.z, n: e.n, t: 0, T: .9 }); } if (e.k === 'die') { blot(e.x, e.z, e.type === 'brute'); fx.push({ k: 'ghost', x: e.x, z: e.z, t: 0, T: 1.6 }); } }
+  g.drawImage(paper, 0, 0); g.drawImage(scene, 0, 0);
+  for (const b of blots) { b.t = Math.min(1, b.t + dt * 5); g.fillStyle = INK; g.globalAlpha = .82; g.beginPath(); b.pts.forEach((p, i) => { const px = X(b.pts[0][0] + (p[0] - b.pts[0][0]) * b.t), py = Y(b.pts[0][1] + (p[1] - b.pts[0][1]) * b.t); i ? g.lineTo(px, py) : g.moveTo(px, py); }); g.closePath(); g.fill(); for (const d of b.drops) { g.beginPath(); g.arc(X(d[0]), Y(d[1]), d[2] * U * b.t, 0, 7); g.fill(); } g.globalAlpha = 1; }
+  // things lower on the page are drawn last, so they stand in front
+  const list = [{ z: sim.wiz.z, f: () => wizard(g, sim.wiz, t) }, ...sim.mons.map(m => ({ z: m.z, f: () => (m.type === 'brute' ? brute : skeleton)(g, m, t) }))].sort((a, b) => a.z - b.z); for (const o of list) o.f();
+  for (const b of sim.shots) drawShot(g, b, t);
+  for (const f of fx) { f.t += dt; const k = f.t / f.T, cx = X(f.x), cy = Y(f.z) - U * .7;
+    if (f.k === 'burst') { const pts = []; for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283, r = U * (i % 2 ? .28 : .75) * (.5 + k); pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); } wash(g, pts, '#ffd84a', .85 * (1 - k), 0, 0); pen(g, pts, 5000 + Math.floor(f.x * 10), 2.2, true); }
+    else if (f.k === 'num') { g.save(); g.globalAlpha = 1 - k * k; g.fillStyle = '#8a2a22'; g.font = `italic bold ${U * .62}px Georgia,serif`; g.textAlign = 'center'; g.translate(cx + U * .3, cy - U * .5 - k * U * .9); g.rotate(-.12); g.fillText(f.n, 0, 0); g.restore(); }
+    else if (f.k === 'ghost') { g.save(); g.globalAlpha = (1 - k) * .9; const gy = cy - k * U * 2, wob = Math.sin(t * 6) * U * .08, p = [[cx - U * .22 + wob, gy + U * .3], [cx - U * .24, gy - U * .1], ...circ(cx, gy - U * .1, U * .24, U * .26, 8, Math.PI, 6.283), [cx + U * .22 + wob, gy + U * .3], [cx + U * .1, gy + U * .2], [cx, gy + U * .32], [cx - U * .1, gy + U * .2]]; wash(g, p, '#ffffff', .7, 0, 0); pen(g, p, 6000 + Math.floor(f.z * 10), 1.6, true); g.fillStyle = INK; for (const e of [-1, 1]) { g.beginPath(); g.arc(cx + e * U * .08, gy - U * .12, U * .03, 0, 7); g.fill(); } g.restore(); } }
+  for (let i = fx.length - 1; i >= 0; i--) if (fx[i].t >= fx[i].T) fx.splice(i, 1);
+  requestAnimationFrame(frame); }
+requestAnimationFrame(frame); window.__ok = 1;
+</script>
