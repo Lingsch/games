@@ -21,7 +21,7 @@ export function showTitle() {
   const has = S.meta && S.char;
   setUI(`<div id="title" class="screen"><h1>Luckluster</h1><p>The Luckluster Clan will bring you back from the dead. They will also send you the bill.</p>
     <div class="row">${has ? `<button class="pri" id="tCont">${S.run ? 'Continue expedition' : 'Continue'}</button>` : ''}<button id="tNew" class="${has ? '' : 'pri'}">${has ? 'New wizard' : 'Join the guild'}</button></div>
-    <p class="dim" style="font-size:12px;margin-top:6px">Build 3.3 · <a href="../" style="color:var(--dim)">Rod's Games</a></p></div>`);
+    <p class="dim" style="font-size:12px;margin-top:6px">Build 3.4 · <a href="../" style="color:var(--dim)">Rod's Games</a></p></div>`);
   $('tNew').onclick = () => { if (has && !confirm('Start over with a new wizard? The guild forgets everything: knowledge, bank and records.')) return; wipe(); S.meta = newMeta(); fillContracts(); showCreator(); };
   if (has) $('tCont').onclick = () => { if (S.run) beginRunView(true); else showGuild(); };
 }
@@ -244,9 +244,7 @@ const hud = {};
 // volume sliders (pause menu and the guild's Services tab)
 export const volumeHTML = () => `<div class="card" style="margin:0"><div class="row"><span style="width:60px">Effects</span><input type="range" min="0" max="100" value="${Math.round((S.settings.sfx ?? .7) * 100)}" data-vol="sfx" style="flex:1"></div>
   <div class="row" style="margin-top:6px"><span style="width:60px">Music</span><input type="range" min="0" max="100" value="${Math.round((S.settings.music ?? .35) * 100)}" data-vol="music" style="flex:1"></div>
-  <div class="row" style="margin-top:6px"><span style="width:60px">Numbers</span><button data-nums class="${S.settings.nums === false ? '' : 'on'}" style="min-height:32px">${S.settings.nums === false ? 'Off' : 'On'}</button></div>
-  <div class="row" style="margin-top:6px"><span style="width:60px">Graphics</span><button data-gfx class="${S.settings.quality === 'low' ? '' : 'on'}" style="min-height:32px">${S.settings.quality === 'low' ? 'Low' : 'High'}</button><span class="dim" style="font-size:11px">${S.settings.quality === 'low' ? 'saves battery' : 'shadows, glow, shaped ground'}</span></div>
-  <div class="row" style="margin-top:6px"><span style="width:60px">Art trial</span>${['current', 'gothic', 'storybook', 'inkwork'].map(k => `<button data-art="${k}" class="${RD.artName === k ? 'on' : ''}" style="min-height:32px;padding:0 8px">${k[0].toUpperCase() + k.slice(1)}</button>`).join('')}</div></div>`;
+  <div class="row" style="margin-top:6px"><span style="width:60px">Numbers</span><button data-nums class="${S.settings.nums === false ? '' : 'on'}" style="min-height:32px">${S.settings.nums === false ? 'Off' : 'On'}</button></div></div>`;
 export function bindVolume(root) {
   root.querySelectorAll('[data-vol]').forEach(el => el.oninput = e => { const k = el.dataset.vol, v = +el.value / 100; S.settings[k] = v; setVolume(k, v); if (k === 'sfx') sfx('ui'); });
   root.querySelectorAll('[data-vol]').forEach(el => el.onchange = () => save());

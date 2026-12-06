@@ -163,8 +163,10 @@ function wizardHead(p, R, robe, trim) {
     A(p, tor(R * 1.08, R * .11), tr, 0, R * .55, -R * .02, Math.PI / 2 - .08);
     const wh = mat('#f6f0e2'); for (const [x, y, z, k] of [[0, -.75, .7, .62], [-.5, -.6, .55, .5], [.5, -.6, .55, .5], [0, -1.25, .6, .48], [-.3, -1.0, .66, .44], [.3, -1.0, .66, .44]]) A(p, ball(R * k), wh, R * x, R * y, R * z); }
 }
-let artKey = null; try { artKey = new URLSearchParams(location.search).get('art') || localStorage.getItem('ll-art'); } catch (e) {}
-export const ART = ARTS[artKey] || null; export const artName = ART ? artKey : 'current';
+// Inkwork is the game's look (Rod's pick, 2026-12-05). ?art=gothic|storybook|classic still shows the others for comparison.
+let artKey = null; try { artKey = new URLSearchParams(location.search).get('art'); } catch (e) {}
+if (artKey !== 'classic' && !ARTS[artKey]) artKey = 'inkwork';
+export const ART = ARTS[artKey] || null; export const artName = ART ? artKey : 'classic';
 const uRim = { value: 1 }, uDet = { value: 1 }, uHard = { value: ART ? ART.hard : 0 };
 const camDH = () => { const c = ART ? ART.cam : [13.5, 14.5]; return R.portrait ? [c[0] * 1.26, c[1] * 1.38] : c; };
 const RAMP_LOW = [80, 160, 220, 255], RAMP_HIGH = [150, 205, 250, 255];
@@ -361,7 +363,7 @@ void main(){ int k=int(vExt.x+.5); float d=length(vUv), sd=vExt.z; vec3 c=vCol.r
     float w=(1.-y)*.95*(.75+.5*n)+.04; float e=abs(u.x+(n-.5)*.5*y)/w; float body=smoothstep(1.,.25,e)*smoothstep(1.,.55+.35*n,y)*smoothstep(-.02,.15,y);
     vec3 hot=mix(vec3(1.,.97,.8),c,smoothstep(.0,.55,e+y*.6)); c=mix(hot,c*.45,smoothstep(.5,1.,y)); a=body; }
   else if(k==4){ a=smoothstep(1.,.86,d)*smoothstep(.62,.84,d); }                          // a thin bright ring
-  if(uHard>.5){ a=step(.28,a)*.7; c=mix(vCol.rgb,vec3(1.),step(.75,a)*0.); }   // inked effects: flat shapes with hard edges
+  if(uHard>.5){ a=step(k==0?.55:.28,a)*.6; c=mix(vCol.rgb,vec3(1.),step(.75,a)*0.); }   // inked effects: flat shapes with hard edges
   gl_FragColor=vec4(c*vCol.a*a, vCol.a*a); }`;
 function spritePool(max, add) {
   const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
