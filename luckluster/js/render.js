@@ -8,6 +8,7 @@ import '../../artkit/models/far.js';
 import '../../artkit/models/foes.js';
 import { RACE, raceDress } from '../../artkit/classes.js';
 import { STYLES } from '../../artkit/models/propkit.js';
+import * as CR from './crypt.js';
 import { treeOf } from '../../artkit/models/scenery.js';
 import { rock as bigRock, PIECE } from '../../artkit/models/landmarks.js';
 import { headstone } from '../../artkit/models/props.js';
@@ -98,7 +99,11 @@ if(uHQ>.5 && vGlow<.5){
 // ---- art directions on trial: three complete looks (bodies, colour, light, outline, camera, ground, effects, finish).
 // Picked with ?art=gothic|storybook|inkwork in the address, or the Art button in settings (kept in localStorage 'll-art').
 export const ARTS = {
-  // dark and grounded, after Diablo and Path of Exile: real proportions, no outlines, a torch's reach of warm light in the black
+  // THE GAME'S LOOK (Rod's pick, 2026-12-05): the Crypt. Its own models (crypt.js), lit like real stone and cloth, no outlines, firelight in the dark.
+  crypt: { name: 'Crypt', std: 1, body: {}, sat: 1, col: [1, 1, 0], ramp: [18, 80, 170, 255], smooth: 1, outline: 0, ink: '#000000', rim: .5, det: .8, hemi: ['#44557c', '#100d0a', .85], sun: ['#8aa2e0', 1.7], torch: ['#ffa858', 11, 13],
+    cam: [11, 12.6], fog: ['#05070c', .78], fogD: [5, 32], menuBg: '#040406', ground: ['#000000', .3], grain: 1,
+    post: { sat: 1.08, con: 1.06, vig: 1.5, tint: [1, 1, 1], glow: .5, tilt: .45, levels: 0, ink: 0, noise: .025, aces: 1, exp: 1.2 }, fx: 1, hard: 0 },
+  // the earlier trial presets (old models, kept for comparison with ?art=)
   gothic: { name: 'Gothic', body: { head: .165, torso: .5, leg: .74, sw: .245, limb: .07, hand: .95, foot: 1.0, pauld: 1.1, eye: .75, weap: 1.1 }, sat: .9, col: [.82, .8, .02],
     ramp: [18, 80, 170, 255], smooth: 1, outline: 0, ink: '#000000', rim: .15, det: 1.5, hemi: ['#6a7aa0', '#14100c', .8], sun: ['#9ab0e0', 1.15], torch: ['#ffa858', 20, 14],
     cam: [14.5, 15.5], fog: ['#04050a', .88], fogD: [2, 20], menuBg: '#07060a', ground: ['#000000', .22], grain: 1,
@@ -165,9 +170,10 @@ function wizardHead(p, R, robe, trim) {
 }
 // Inkwork is the game's look (Rod's pick, 2026-12-05). ?art=gothic|storybook|classic still shows the others for comparison.
 let artKey = null; try { artKey = new URLSearchParams(location.search).get('art'); } catch (e) {}
-if (artKey !== 'classic' && !ARTS[artKey]) artKey = 'inkwork';
+if (artKey !== 'classic' && !ARTS[artKey]) artKey = 'crypt';
 export const ART = ARTS[artKey] || null; export const artName = ART ? artKey : 'classic';
 const uRim = { value: 1 }, uDet = { value: 1 }, uHard = { value: ART ? ART.hard : 0 };
+export const CRYPT = !!(ART && ART.std);
 const camDH = () => { const c = ART ? ART.cam : [13.5, 14.5]; return R.portrait ? [c[0] * 1.26, c[1] * 1.38] : c; };
 const RAMP_LOW = [80, 160, 220, 255], RAMP_HIGH = [150, 205, 250, 255];
 function setRamp(hq) { const d = ramp.image.data, v = hq ? (ART ? ART.ramp : RAMP_HIGH) : RAMP_LOW; ramp.minFilter = ramp.magFilter = hq && ART && ART.smooth ? THREE.LinearFilter : THREE.NearestFilter; for (let i = 0; i < 4; i++) d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = v[i]; ramp.needsUpdate = true; }
@@ -197,14 +203,14 @@ function animMat(base, amp, bob, outline) {
       .replace('#include <color_fragment>', '#include <color_fragment>\n' + DETAIL + '\ndiffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.,.95,.85),vFlash*.85);')
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*vGlow*.9;');
   };
-  base.customProgramCacheKey = () => outline ? 'llO' : base.isMeshDepthMaterial ? 'llD' : 'llA';
+  base.customProgramCacheKey = () => outline ? 'llO' : base.isMeshDepthMaterial ? 'llD' : base.isMeshStandardMaterial ? 'llS' : 'llA';
   return base;
 }
 const OUT = ART ? ART.ink : '#120d0a';
 // a kind: one instanced mesh (and its outline) for every copy of one model
 function makeKind(key, geo, amp, bob, thick, max = 64) {
   geo.setAttribute('aAnim', new THREE.InstancedBufferAttribute(new Float32Array(max * 4), 4).setUsage(THREE.DynamicDrawUsage));
-  const mesh = new THREE.InstancedMesh(geo, animMat(new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: ramp }), amp, bob, 0), max);
+  const mesh = new THREE.InstancedMesh(geo, animMat(CRYPT ? new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .8, metalness: .06, side: THREE.DoubleSide }) : new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: ramp }), amp, bob, 0), max);
   const ol = new THREE.InstancedMesh(geo, animMat(new THREE.MeshBasicMaterial({ color: OUT, side: THREE.BackSide }), amp, bob, thick * (ART ? ART.outline : 1)), max); if (ART && !ART.outline) ol.visible = false;
   ol.instanceMatrix = mesh.instanceMatrix; mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   for (const m of [mesh, ol]) { m.frustumCulled = false; m.count = 0; R.scene.add(m); }
@@ -250,6 +256,7 @@ export const LOOK = {
 };
 export function heroGeo(look) {
   const L = look, race = L.race || 'human', face = LOOK.faces[L.face || 0], rb = LOOK.robes[L.robe || 0], skin = (LOOK.skins[race] || LOOK.skins.human)[L.skin || 0];
+  if (CRYPT) return CR.bake(CR.wizard(rb[0], rb[1], rb[2], skin), 1);
   setStyle(sty(.4, { race: race === 'human' ? null : race }, 1));
   const hs = LOOK.hairStyles[L.hairStyle || 0];
   const fig = folk({ robe: 1, c1: rb[0], c2: rb[1], c3: rb[2], skin, hair: LOOK.hair[L.hair || 0], hairStyle: hs === 'short' ? undefined : hs, beard: face.beard, beardC: LOOK.hair[L.hair || 0], jaw: face.jaw, brow: face.brow, mouth: face.mouth, scar: face.scar, iris: '#3a5a8a', right: 'staff', mantle: rb[1], hat: L.hood ? 'hood' : undefined, hatC: rb[1] });
@@ -289,6 +296,7 @@ export function setHero(look) {
 }
 // a foe's model, by its MMO name. Variant v for kinds that come in several looks.
 export function foeKind(model, anim, v = 0) {
+  if (CRYPT) { const k = 'f:' + model + '#' + (v % 3); if (R.kinds[k]) return k; const m = CR.foeModel(model, v % 3); if (m) { const w = new THREE.Group(); w.add(m); const a = AMP[anim] || AMP.person; makeKind(k, CR.bake(w, 1), a[0], a[1], a[2], 96); return k; } }
   const b = BEASTS[model]; const nv = b && b[2] ? b[2] : 0, vv = nv ? v % nv : -1, key = 'f:' + model + (vv < 0 ? '' : '#' + vv);
   if (R.kinds[key]) return key;
   setStyle(sty(anim === 'person' ? .34 : .4, {}, anim === 'person' || anim === 'wraithlike' ? 1 : false));
@@ -298,6 +306,7 @@ export function foeKind(model, anim, v = 0) {
 // familiars: the MMO's wisp and flame elementals, small
 export function familiarKind(id) {
   const key = 'fam:' + id; if (R.kinds[key]) return key;
+  if (CRYPT) { makeKind(key, CR.bake(CR.familiarModel(id), 1), ...AMP.pet, 2); return key; }
   setStyle(sty(.4)); let g;
   let k = .38;
   try { if (id === 'sprite') g = elFlame(); else if (id === 'tide') g = elWave(); else if (id === 'storm') g = elCloud(); else if (id === 'sapling') { g = petSapling(); k = .32; } else if (id === 'pebble') { g = petGuardian(); k = .3; } else g = elWisp(); }
@@ -358,11 +367,11 @@ float fbm(vec2 p){ return vn(p)*.62+vn(p*2.3+3.7)*.38; }
 void main(){ int k=int(vExt.x+.5); float d=length(vUv), sd=vExt.z; vec3 c=vCol.rgb; float a=0.;
   if(k==0){ a=exp(-d*d*3.2); c=mix(c,vec3(1.),exp(-d*d*28.)*.8); }                       // glow: soft, white-hot middle
   else if(k==1){ a=pow(max(0.,1.-d),3.); c=mix(c,vec3(1.),pow(max(0.,1.-d*2.),2.)); }  // spark: small and sharp
-  else if(k==2){ float n=fbm(vUv*1.6+sd*7.+vec2(0.,-uTime*.25)); a=smoothstep(1.,.15,d+(n-.5)*.7)*(.55+.45*n); }  // smoke and dust
+  else if(k==2){ float n=fbm(vUv*1.6+sd*7.+vec2(0.,-uTime*.25)); a=(1.-smoothstep(.15,1.,d+(n-.5)*.7))*(.55+.45*n); }  // smoke and dust
   else if(k==3){ vec2 u=vUv; float y=u.y*.5+.5; float n=fbm(vec2(u.x*1.7+sd*9.,u.y*1.3-uTime*2.6+sd*5.));          // a flame tongue
-    float w=(1.-y)*.95*(.75+.5*n)+.04; float e=abs(u.x+(n-.5)*.5*y)/w; float body=smoothstep(1.,.25,e)*smoothstep(1.,.55+.35*n,y)*smoothstep(-.02,.15,y);
+    float w=(1.-y)*.95*(.75+.5*n)+.04; float e=abs(u.x+(n-.5)*.5*y)/w; float body=(1.-smoothstep(.25,1.,e))*(1.-smoothstep(.55+.35*n,1.,y))*smoothstep(-.02,.15,y);
     vec3 hot=mix(vec3(1.,.97,.8),c,smoothstep(.0,.55,e+y*.6)); c=mix(hot,c*.45,smoothstep(.5,1.,y)); a=body; }
-  else if(k==4){ a=smoothstep(1.,.86,d)*smoothstep(.62,.84,d); }                          // a thin bright ring
+  else if(k==4){ a=(1.-smoothstep(.86,1.,d))*smoothstep(.62,.84,d); }                          // a thin bright ring
   if(uHard>.5){ a=step(k==0?.55:.28,a)*.6; c=mix(vCol.rgb,vec3(1.),step(.75,a)*0.); }   // inked effects: flat shapes with hard edges
   gl_FragColor=vec4(c*vCol.a*a, vCol.a*a); }`;
 function spritePool(max, add) {
@@ -412,7 +421,7 @@ export function init(canvas) {
   FX.chunk.mesh.material = new THREE.MeshToonMaterial({ gradientMap: ramp }); FX.chunk.mesh.material.transparent = false;
   FX.chunk.mesh.castShadow = true;
   SPR = { glow: spritePool(1600, true), smoke: spritePool(500, false) };
-  for (let i = 0; i < 3; i++) { const L = new THREE.PointLight('#ffffff', 0, 9, 1.6); LIGHTS.push(L); scene.add(L); }
+  for (let i = 0; i < (CRYPT ? 5 : 3); i++) { const L = new THREE.PointLight('#ffffff', 0, CRYPT ? 12 : 9, 1.6); LIGHTS.push(L); scene.add(L); }
   FX.wall.mesh.material.side = THREE.DoubleSide; FX.beam.mesh.material.side = THREE.DoubleSide; FX.cres.mesh.material.side = THREE.DoubleSide;
   setQuality(R.quality || 'high'); addEventListener('resize', resize);
 }
@@ -447,15 +456,16 @@ function makePP() {
   PP.blur = sm(`uniform sampler2D tSrc; uniform vec2 uDir; varying vec2 vUv;
     void main(){ vec3 c=texture2D(tSrc,vUv).rgb*.227; c+=(texture2D(tSrc,vUv+uDir*1.385).rgb+texture2D(tSrc,vUv-uDir*1.385).rgb)*.316; c+=(texture2D(tSrc,vUv+uDir*3.231).rgb+texture2D(tSrc,vUv-uDir*3.231).rgb)*.07; gl_FragColor=vec4(c,1.); }`, { tSrc: { value: null }, uDir: { value: new THREE.Vector2() } });
   const A_ = ART ? ART.post : { sat: 1.16, con: 1.05, vig: .75, tint: [1, 1, 1], glow: .9, tilt: 1, levels: 0, ink: 0, noise: 0 };
-  PP.comp = sm(`uniform sampler2D tMain, tBlur, tGlow; uniform float uGlow, uTilt, uSat, uCon, uVig, uLev, uInk, uNoise; uniform vec3 uTint; uniform vec2 uPx; varying vec2 vUv;
+  PP.comp = sm(`uniform sampler2D tMain, tBlur, tGlow; uniform float uGlow, uTilt, uSat, uCon, uVig, uLev, uInk, uNoise, uAces, uExp; uniform vec3 uTint; uniform vec2 uPx; varying vec2 vUv;
     vec3 srgb(vec3 c){ return mix(c*12.92, 1.055*pow(c,vec3(1./2.4))-.055, step(.0031308,c)); }
     float lum(vec2 o){ return dot(texture2D(tMain,vUv+o*uPx).rgb,vec3(.3,.59,.11)); }
     float h2(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
     float vn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y); }
     void main(){ vec3 c=texture2D(tMain,vUv).rgb, b=texture2D(tBlur,vUv).rgb;
-      float t=smoothstep(.6,1.,vUv.y)+smoothstep(.16,0.,vUv.y)*.55; c=mix(c,b,clamp(t*uTilt,0.,1.));
+      float t=smoothstep(.6,1.,vUv.y)+(1.-smoothstep(0.,.16,vUv.y))*.55; c=mix(c,b,clamp(t*uTilt,0.,1.));
       c+=texture2D(tGlow,vUv).rgb*uGlow;
       vec2 d=vUv-.5; c*=max(0.,1.-dot(d,d)*uVig);
+      c*=uExp; if(uAces>.5) c=clamp((c*(2.51*c+.03))/(c*(2.43*c+.59)+.14),0.,1.);   // film-like response: bright fire rolls off, darks stay rich
       c=srgb(max(c,0.)); c=mix(vec3(dot(c,vec3(.299,.587,.114))),c,uSat); c=(c-.5)*uCon+.5; c*=uTint;
       if(uLev>0.){ c=floor(c*uLev+.5)/uLev; }                                  // flat steps of colour, like printed ink
       if(uInk>0.){ float gx=lum(vec2(1.5,0.))-lum(vec2(-1.5,0.)), gy=lum(vec2(0.,1.5))-lum(vec2(0.,-1.5)); float e=smoothstep(.14,.34,length(vec2(gx,gy)));
@@ -463,7 +473,7 @@ function makePP() {
         float pap=vn(gl_FragCoord.xy*.02)*.6+vn(gl_FragCoord.xy*.11)*.4; c*=.86+pap*.2; }   // paper
       c+=(h2(gl_FragCoord.xy)-.5)*uNoise;
       gl_FragColor=vec4(c,1.); }`, { tMain: { value: null }, tBlur: { value: null }, tGlow: { value: null }, uGlow: { value: A_.glow }, uTilt: { value: 1 }, uSat: { value: A_.sat }, uCon: { value: A_.con }, uVig: { value: A_.vig },
-        uLev: { value: A_.levels }, uInk: { value: A_.ink }, uNoise: { value: A_.noise }, uTint: { value: new THREE.Vector3(...A_.tint) }, uPx: { value: new THREE.Vector2() } });
+        uAces: { value: A_.aces || 0 }, uExp: { value: A_.exp || 1 }, uLev: { value: A_.levels }, uInk: { value: A_.ink }, uNoise: { value: A_.noise }, uTint: { value: new THREE.Vector3(...A_.tint) }, uPx: { value: new THREE.Vector2() } });
   PP.tiltK = A_.tilt;
 }
 function pass(mat, src, dst) { PP.quad.material = mat; if (src) mat.uniforms.tSrc.value = src.texture; R.gl.setRenderTarget(dst); R.gl.render(PP.scene, PP.cam); }
@@ -497,6 +507,7 @@ export function frame(t, focus, shake = 0) {
   R.scene.fog.near = cd + fd[0]; R.scene.fog.far = cd + fd[1]; R.torch.position.set(focus.x, 2.4, focus.z + .3);
   c.position.set(focus.x + (Math.random() - .5) * shake, hgt, focus.z + dist + (Math.random() - .5) * shake); c.lookAt(focus.x, 0, focus.z + (R.portrait ? .5 : 0));
   sunAt(focus.x, focus.z - (R.portrait ? 4 : 2));
+  if (level && level.braz) for (const b of level.braz) if (Math.abs(b.x - focus.x) < 17 && Math.abs(b.z - focus.z) < 14) { fx.flame(b.x, b.z, .85 + .1 * Math.sin(t * 9 + b.x), '#ff8a3c', 1.42); light(b.x, 2.1, b.z, '#ff8a3c', 9 * (.8 + .2 * Math.sin(t * 11 + b.x) * Math.sin(t * 6.1 + b.z))); }
   endKinds(); for (const k in FX) { const P = FX[k]; P.mesh.count = P.n; if (P.n) { upd(P.mesh.instanceMatrix, P.n, 16); upd(P.mesh.instanceColor, P.n, 3); } }
   endSprites(); placeLights(focus.x, focus.z);
   out(c); beginKinds(); for (const k in FX) FX[k].n = 0; for (const k in SPR) SPR[k].n = 0;
@@ -516,7 +527,9 @@ export function clearLevel() {
 const SCEN = {};
 function scenGeo(name, S) {
   const ck = name + '|' + (Object.keys(STYLES).find(k => STYLES[k] === S) || 'x');   // per region style: a Brannoch tree is not a Duhrmarrow tree
-  if (SCEN[ck]) return SCEN[ck]; setStyle(sty(.4)); let g;
+  if (SCEN[ck]) return SCEN[ck];
+  if (CRYPT) { const reg = S === STYLES.ember ? 'ember' : S === STYLES.steppe ? 'steppe' : 'marsh', w = new THREE.Group(); w.add(CR.scenery(name, reg)); return SCEN[ck] = CR.bake(w, 1); }
+  setStyle(sty(.4)); let g;
   if (name.startsWith('tree')) g = treeOf(S, +name[4] || 0, +name[5] || 0);
   else if (name.startsWith('rock')) g = bigRock(S, S.stone, S.stone2, +name[4] || 0);
   else if (name.startsWith('grave')) g = headstone(S, +name[5] || 0);
@@ -601,15 +614,26 @@ export function buildLevel(map, styleName, groundCol = MARSH) {
   const hAt = hq ? heightField(map, Gc) : () => 0; level.hAt = hAt;
   const pg = new THREE.PlaneGeometry(W, H, hq ? W * 2 : 1, hq ? H * 2 : 1);
   if (hq) { const P = pg.attributes.position; for (let i = 0; i < P.count; i++) P.setZ(i, hAt(P.getX(i) + W / 2, H / 2 - P.getY(i))); pg.computeVertexNormals(); }
-  const ground = new THREE.Mesh(pg, new THREE.MeshToonMaterial({ map: tex, gradientMap: ramp }));
+  let gmat = new THREE.MeshToonMaterial({ map: tex, gradientMap: ramp });
+  if (CRYPT) { // the same picture, in grey, tells the light where the ground is rough; fire in the ash and glints in the glass glow by themselves
+    const ev = document.createElement('canvas'); ev.width = cv.width; ev.height = cv.height; const e = ev.getContext('2d'); e.fillStyle = '#000'; e.fillRect(0, 0, ev.width, ev.height);
+    if (Gc.fires) for (let i = 0; i < W * H / 70; i++) { let x = Math.random() * ev.width, y = Math.random() * ev.height; const pts = [[x, y]]; for (let k = 0; k < 5; k++) { x += (Math.random() - .5) * 34; y += (Math.random() - .5) * 34; pts.push([x, y]); } for (const [w, c] of [[3.5, 'rgba(255,70,10,.25)'], [1.1, '#e04a0c']]) { e.strokeStyle = c; e.lineWidth = w; e.lineJoin = 'round'; e.beginPath(); pts.forEach((p, i) => i ? e.lineTo(p[0], p[1]) : e.moveTo(p[0], p[1])); e.stroke(); } }
+    if (Gc.glass) for (let i = 0; i < W * H * .35; i++) { e.fillStyle = i % 3 ? '#3a98b0' : '#9adcec'; e.fillRect(Math.random() * ev.width, Math.random() * ev.height, 1.2, 1.2); }
+    const et = new THREE.CanvasTexture(ev); et.colorSpace = THREE.SRGBColorSpace; const bt = new THREE.CanvasTexture(cv);
+    gmat = new THREE.MeshStandardMaterial({ map: tex, bumpMap: bt, bumpScale: 3, roughness: .9, emissive: '#ffffff', emissiveMap: et, emissiveIntensity: Gc.fires ? .6 : Gc.glass ? .9 : 0 }); }
+  const ground = new THREE.Mesh(pg, gmat);
   ground.rotation.x = -Math.PI / 2; ground.position.set(W / 2, 0, H / 2); ground.receiveShadow = true; R.scene.add(ground); level.objs.push(ground);
   // water pools in the bog, a little above the ground so they catch the light
-  const water = new THREE.Mesh(new THREE.PlaneGeometry(W + 60, H + 60), new THREE.MeshToonMaterial({ color: ART && ART.hatch ? '#5a4a34' : Gc.water, gradientMap: ramp, transparent: true, opacity: hq ? .7 : .55, emissive: Gc.fires ? '#3a0a00' : Gc.glass && hq ? '#0a3a44' : '#000000' }));
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(W + 60, H + 60), CRYPT ? new THREE.MeshStandardMaterial({ color: Gc.fires ? '#3a0c04' : Gc.glass ? '#0e4450' : '#0c1c22', roughness: .06, metalness: .6, emissive: Gc.fires ? '#5a1404' : Gc.glass ? '#06262e' : '#000000' }) : new THREE.MeshToonMaterial({ color: ART && ART.hatch ? '#5a4a34' : Gc.water, gradientMap: ramp, transparent: true, opacity: hq ? .7 : .55, emissive: Gc.fires ? '#3a0a00' : Gc.glass && hq ? '#0a3a44' : '#000000' }));
   water.rotation.x = -Math.PI / 2; water.position.set(W / 2, hq && !Gc.fires ? -.2 : -.05, H / 2); water.receiveShadow = true; R.scene.add(water); level.objs.push(water);
   // scenery kinds, sized to the counts the map wants
-  const count = {}; for (const p of map.scenery) count[p.k] = (count[p.k] || 0) + 1;
+  // the Crypt look lights its rooms with braziers
+  level.braz = []; let scen = map.scenery;
+  if (CRYPT) { const ok = (x, z) => cells[Math.floor(z) * W + Math.floor(x)] === 1; for (const rm of map.rooms) for (const [dx, dz] of [[-3.2, -2.6], [3.2, 2.4]]) { const x = rm.cx + dx, z = rm.cz + dz; if (ok(x, z) && ok(x + .6, z) && ok(x - .6, z) && !map.scenery.some(p => Math.hypot(p.x - x, p.z - z) < 1.2)) level.braz.push({ k: 'brazier', x, z, s: 1, ry: 0 }); }
+    scen = map.scenery.concat(level.braz); }
+  const count = {}; for (const p of scen) count[p.k] = (count[p.k] || 0) + 1;
   for (const k in count) { const key = scenKind(k, S, count[k]); const K = R.kinds[key]; K.static = 1; K.n = 0; }
-  for (const p of map.scenery) { const K = R.kinds['s:' + p.k]; Q.setFromAxisAngle(UPV, p.ry); M4.compose(V.set(p.x, hAt(p.x, p.z) - .04, p.z), Q, SC.set(p.s, p.s, p.s)); K.mesh.setMatrixAt(K.n, M4); K.anim.setXYZW(K.n, p.x, 0, 0, 0); K.n++; }
+  for (const p of scen) { const K = R.kinds['s:' + p.k]; Q.setFromAxisAngle(UPV, p.ry); M4.compose(V.set(p.x, hAt(p.x, p.z) - .04, p.z), Q, SC.set(p.s, p.s, p.s)); K.mesh.setMatrixAt(K.n, M4); K.anim.setXYZW(K.n, p.x, 0, 0, 0); K.n++; }
   for (const k in count) { const K = R.kinds['s:' + k]; K.mesh.count = K.ol.count = K.n; K.mesh.instanceMatrix.needsUpdate = true; K.anim.needsUpdate = true; }
   for (const k of ['chest', 'chestOpen', 'tablet', 'egg', 'stair']) scenKind(k, S, 12);
   for (const k of ['chest', 'chestOpen', 'tablet', 'egg', 'stair']) R.kinds['s:' + k].static = 0;
@@ -654,6 +678,8 @@ const scene = () => R.scene;
 let stageG = null;
 export function menu(on) {
   R.menu = on;
+  if (on && CRYPT) { clearLevel(); if (!stageG) { stageG = new THREE.Group(); const w = new THREE.Group(); w.add(CR.scenery('stage', 'marsh')); makeKind('stage', CR.bake(w, 1), ...AMP.prop, 1); }
+    R.scene.background.set(ART.menuBg); R.scene.fog.color.copy(R.scene.background); R.scene.fog.near = 8; R.scene.fog.far = 30; return; }
   if (on) { clearLevel(); if (!stageG) { stageG = new THREE.Group(); setStyle(sty(.45));
       const g = new THREE.Group(), S = STYLES.crown; A(g, cyl(2.2, 2.4, .25, 24), mat('#3a3028'), 0, -.12, 0); A(g, cyl(1.7, 1.7, .27, 24), mat('#6a2a2a'), 0, -.1, 0); A(g, tor(1.7, .05), mat('#e8bd4c'), 0, .03, 0, Math.PI / 2);
       for (let i = 0; i < 5; i++) { const a = -1.1 + i * .55; A(g, cyl(.06, .07, .5, 6), mat('#f4ecd8'), Math.sin(a) * 2.6 - .4, .25, -Math.cos(a) * 2.6 - .6); tag(7, A(g, cone(.06, .18, 5), mat('#ffb347', 1), Math.sin(a) * 2.6 - .4, .58, -Math.cos(a) * 2.6 - .6)); }

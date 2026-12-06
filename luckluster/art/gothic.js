@@ -59,7 +59,7 @@ add(wb, new T.TorusGeometry(.275, .035, 6, 18), leather, 0, .98, 0, Math.PI / 2)
 add(wb, new T.BoxGeometry(.16, .2, .07), M('#4a1418'), -.27, .86, .1, 0, -.4, .1); add(wb, new T.BoxGeometry(.15, .19, .075), M('#c8bc98'), -.275, .86, .1, 0, -.4, .1);   // a chained book
 add(wb, new T.SphereGeometry(.07, 8, 6), leather, .26, .88, .12);
 const head = grp(wb, 0, 1.63, 0);
-add(head, new T.SphereGeometry(.2, 18, 14, .75, 6.283 - 1.5), cloth2, 0, 0, -.02, 0, -Math.PI / 2, 0).scale.set(1.08, 1.18, 1.2);   // the cowl, open to the front
+add(head, new T.SphereGeometry(.2, 18, 14, .75, 6.283 - 1.5), cloth2, 0, 0, -.02, 0, Math.PI / 2, 0).scale.set(1.08, 1.18, 1.2);   // the cowl, open to the front
 add(head, new T.ConeGeometry(.12, .34, 8), cloth2, 0, .12, -.24, -2.0, 0, 0);
 add(head, new T.SphereGeometry(.15, 12, 10), new T.MeshBasicMaterial({ color: '#020203' }), 0, -.01, .02);                         // nothing to see under it
 for (const s of [-1, 1]) add(head, new T.SphereGeometry(.014, 6, 6), new T.MeshBasicMaterial({ color: '#bfe0ff' }), s * .055, .0, .16);
