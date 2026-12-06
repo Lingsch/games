@@ -136,3 +136,27 @@ body.ui-c #bossBar{background:none;clip-path:none;-webkit-backdrop-filter:none;b
 body.ui-c #bossBar .bar{height:4px;border-radius:0}
 body.ui-c #stairB{bottom:calc(var(--sb) + 150px)}
 body.ui-c .stick{border:1px solid rgba(255,138,60,.3);background:none}body.ui-c .stick i{background:rgba(255,138,60,.2);border:1px solid rgba(255,138,60,.6)}
+
+/* ---- Ember with glass orbs (Rod's pick, 2026-12-05): health and mana are glass spheres of liquid, ringed in a thin ember line */
+body.ui-c #me .bar:nth-child(2),body.ui-c #me .bar:nth-child(3){display:none}
+body.ui-c #orbHp,body.ui-c #orbMp{display:flex;align-items:center;justify-content:center;position:absolute;bottom:calc(var(--sb) + 14px);width:86px;height:86px;border-radius:50%;
+  font:400 15px "Marcellus SC",serif;letter-spacing:.06em;color:#fff;text-shadow:0 1px 3px #000,0 0 6px #000;overflow:hidden;
+  border:1px solid rgba(255,138,60,.75);box-shadow:0 0 0 4px rgba(0,0,0,.55),0 0 0 5px rgba(255,138,60,.25),0 0 22px rgba(0,0,0,.9),inset 0 0 22px rgba(0,0,0,.9),inset 0 -8px 16px rgba(0,0,0,.5)}
+body.ui-c #orbHp::after,body.ui-c #orbMp::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse 46% 30% at 36% 24%,rgba(255,255,255,.55),rgba(255,255,255,.08) 70%,transparent 72%),radial-gradient(circle at 70% 82%,rgba(255,255,255,.14),transparent 30%)}
+body.ui-c #orbHp span,body.ui-c #orbMp span{position:relative;z-index:1}
+body.ui-c #orbHp{left:calc(50% - 260px);background:linear-gradient(to top,#8a0c08,#e0281c calc(var(--hpP,100%) - 2%),#ffb0a0 var(--hpP,100%),#0c0303 calc(var(--hpP,100%) + 1.5%))}
+body.ui-c #orbMp{right:calc(50% - 260px);background:linear-gradient(to top,#0a2a7a,#2a7ae8 calc(var(--mpP,100%) - 2%),#b0dcff var(--mpP,100%),#03060e calc(var(--mpP,100%) + 1.5%))}
+body.ui-c #orbHp{transition:box-shadow .2s}
+body.ui-c #orbMp.focus{border-color:#9ad0ff;box-shadow:0 0 0 4px rgba(0,0,0,.55),0 0 0 5px rgba(90,184,255,.6),0 0 26px #5ab8ff,inset 0 0 18px rgba(0,0,0,.7)}
+body.ui-c #orbMp.dry{border-color:#ff5a48;box-shadow:0 0 0 4px rgba(0,0,0,.55),0 0 0 5px rgba(255,90,72,.7),0 0 20px #ff5a48,inset 0 0 22px rgba(0,0,0,.9)}
+body.ui-c #me .bar.thin{bottom:calc(var(--sb) + 4px);left:50%;transform:translateX(-50%);width:min(58vw,440px);height:2px}
+body.ui-c #atk{bottom:calc(var(--sb) + 34px)}
+@media (max-width:640px){
+  body.ui-c #orbHp,body.ui-c #orbMp{width:70px;height:70px;font-size:13px;bottom:calc(var(--sb) + 160px)}
+  body.ui-c #orbHp{left:calc(var(--sl) + 20px)}body.ui-c #orbMp{right:calc(var(--sr) + 20px)}
+  body.ui-c #atk{bottom:calc(var(--sb) + 150px)}body.ui-c #defs{bottom:calc(var(--sb) + 22px);right:50%;transform:translateX(50%)}
+  body.ui-c #swapB{right:calc(var(--sr) + 104px);bottom:calc(var(--sb) + 166px)}
+  body.ui-c #me .bar.thin{width:calc(100% - 300px)}
+}
+body.ui-c .db small{display:none}

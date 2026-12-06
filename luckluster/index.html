@@ -140,7 +140,7 @@ body.menu #toasts{left:calc(var(--sl) + 10px);transform:none;top:auto;bottom:cal
 .bar.focus{box-shadow:0 0 10px #5ab8ff,0 0 3px #bfe6ff inset}
 </style>
 <link rel="stylesheet" href="themes.css">
-<script>try{var u=new URLSearchParams(location.search).get("ui")||localStorage.getItem("ll-ui");if(/^[abc]$/.test(u))document.documentElement.dataset.ui=u}catch(e){}</script>
+<script>try{var u=new URLSearchParams(location.search).get("ui")||"c";if(/^[abc]$/.test(u))document.documentElement.dataset.ui=u}catch(e){}</script>
 </head>
 <body>
 <script>if(document.documentElement.dataset.ui)document.body.classList.add("ui-"+document.documentElement.dataset.ui)</script>
