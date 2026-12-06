@@ -52,6 +52,7 @@ export function sfx(name, a, b) {
     case 'seal': tone(55, .9, { type: 'sawtooth', gain: .08, attack: .05 }); noise(.6, { type: 'lowpass', f: 300, gain: .1 }); tone(110, .6, { type: 'sine', gain: .06, at: .1 }); break;
     case 'boss': tone(70, 1.1, { type: 'sawtooth', to: 45, gain: .14, attack: .1 }); noise(1, { type: 'lowpass', f: 400, to: 120, gain: .15, attack: .1 }); break;
     case 'potion': tone(420, .1, { to: 220, gain: .08 }); tone(380, .1, { to: 200, gain: .08, at: .12 }); break;
+    case 'thunder': noise(.06, { type: 'highpass', f: 3000, gain: .2 }); noise(1.1, { type: 'lowpass', f: 900, to: 90, gain: .28, attack: .02, at: .03 }); tone(60, .8, { type: 'sawtooth', to: 35, gain: .1, at: .03 }); break;
     case 'ui': tone(660, .05, { type: 'triangle', gain: .04 }); break;
   }
 }
@@ -71,6 +72,7 @@ const SCORES = {
   guild: { root: 146.8, scale: [0, 2, 3, 5, 7, 9, 10], chords: [[0, 4, 7], [3, 7, 10], [5, 9, 12], [4, 7, 11]], wave: 'triangle', cut: 900, pluck: 'triangle' },
   duhrmarrow: { root: 110, scale: [0, 2, 3, 5, 7, 8, 10], chords: [[0, 3, 7], [5, 8, 12], [3, 7, 10], [-2, 2, 5]], wave: 'sawtooth', cut: 500, pluck: 'sine' },
   brannoch: { root: 82.4, scale: [0, 1, 3, 5, 7, 8, 10], chords: [[0, 3, 7], [1, 5, 8], [-2, 1, 5], [0, 3, 8]], wave: 'sawtooth', cut: 420, pluck: 'triangle', crackle: 1 },
+  vhalkenn: { root: 98, scale: [0, 2, 3, 7, 8, 10], chords: [[0, 7, 12], [-4, 3, 8], [-2, 5, 10], [0, 3, 7]], wave: 'sawtooth', cut: 700, pluck: 'sine', high: 1, crackle: 1 },
   glasmuir: { root: 185, scale: [0, 2, 4, 6, 7, 9, 11], chords: [[0, 4, 7], [2, 6, 9], [-1, 2, 7], [4, 7, 11]], wave: 'triangle', cut: 1600, pluck: 'sine', high: 1 },
 };
 let cur = null, want = null;

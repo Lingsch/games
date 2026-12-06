@@ -192,6 +192,7 @@ export function familiarModel(id) { return familiar(id); }
 const STONE = '#6b665e', STONE2 = '#45423d', MOSS = '#4d5544', BARK = '#1c1713', CHAR = '#0e0b0a';
 function branch(p, len, r, d, c) { add(p, cy(r * .62, r, len, 7), c, 0, len / 2, 0); if (d > 0) for (const s of [-1, 1]) { const q = J(p, 0, 0, len * rr(.7, 1), 0, rr(-.5, .5), rr(0, 3), s * rr(.5, .9)); branch(q, len * .66, r * .6, d - 1, c); } }
 export function scenery(kind, region) { const g = new T.Group(); seed = kind.length * 131 + kind.charCodeAt(kind.length - 1) * 17 + region.length; const n = +kind.replace(/\D/g, '') || 0;
+  if (region === 'storm' && stormScenery(g, kind, n)) return g;
   if (kind.startsWith('tree')) { if (region === 'ember') { const h = 3.5 + (n % 3); add(g, cy(.2, .42, h, 9), n % 2 ? CHAR : '#241a14', 0, h / 2, 0); add(g, co(.2, .7, 5), CHAR, .05, h + .3, 0, 0, 0, .25); for (let k = 0; k < 5; k++) add(g, co(.2, .5, 4), CHAR, Math.sin(k * 1.26) * .4, .2, Math.cos(k * 1.26) * .4, Math.cos(k * 1.26) * .9, 0, -Math.sin(k * 1.26) * .9);
         for (let k = 0; k < 3; k++) { const c = J(g, 0, 0, h * rr(.45, .9), 0, 0, rr(0, 6), rr(.7, 1.2)); add(c, cy(.04, .09, rr(.7, 1.5), 5), CHAR, 0, .5, 0); } for (let k = 0; k < 7; k++) { const a = rr(0, 6.28); add(g, bx(.03, rr(.2, .5), .03), G('#ff5a14'), Math.sin(a) * .3, rr(.3, h * .8), Math.cos(a) * .3); } }
     else { const t = J(g, 0, 0, 0, 0, rr(-.1, .1), 0, rr(-.1, .1)); branch(t, 1.9, .24, 4, BARK); for (let k = 0; k < 5; k++) add(g, co(.16, .5, 4), BARK, Math.sin(k * 1.26) * .32, .12, Math.cos(k * 1.26) * .32, Math.cos(k * 1.26) * 1.0, 0, -Math.sin(k * 1.26) * 1.0); if (n % 2) for (let k = 0; k < 6; k++) add(g, bx(.02, rr(.4, .9), .01), '#3a4a30', rr(-.8, .8), rr(1.6, 2.6), rr(-.8, .8)); } }
@@ -343,3 +344,94 @@ export function skyline() { const g = new T.Group(); seed = 99;
     for (let k = 0; k < 3; k++) if (rr() < .5) add(g, bx(.4, .6, .05), G(rr() < .7 ? '#d88a3a' : '#5ab8a8'), x + rr(-w / 3, w / 3), rr(1.5, h - 1), 1.52); }
   const t = J(g, 0, 38, 0, -6); add(t, cy(3.2, 4.2, 26, 10), '#0e0f15', 0, 13, 0); add(t, co(4.2, 9, 10), '#0a0b10', 0, 30.5, 0); for (let k = 0; k < 9; k++) add(t, bx(.6, 1.0, .05), G('#d88a3a'), rr(-1.8, 1.8), rr(4, 24), 3.4);
   add(t, sp(.5, 10, 8), G('#7affd8'), 0, 35.5, 0); return g; }
+
+// ======================================================================================================
+// VHALKENN, the storm mountains (Build 4.4). Its own creatures and its own land, built from scratch.
+const GRAN = '#5a5e66', GRAN2 = '#3a3e46', SNOW = '#dfe6ee', BOLT = '#bfe0ff', BRONZE = '#8a6a3a', WOOL = '#b8b4a8', FLAGS = ['#8a2a2a', '#c8a03a', '#2a4a7a', '#d8d8d0'];
+// a mountain ram: a barrel of wool on thin legs, with horns that curl right round
+function ram(o = {}) { const g = new T.Group(), c = o.wool || WOOL, c2 = shade(c, .6), hide = o.hide || '#2e2a28';
+  add(g, sp(.34, 14, 10), c, 0, .72, -.05, 0, 0, 0, 1, .95, 1.5);
+  for (let i = 0; i < 11; i++) add(g, sp(rr(.12, .19), 8, 6), i % 2 ? c : c2, rr(-.24, .24), rr(.62, .98), rr(-.5, .4));
+  [[21, -.18, .3], [22, .18, .3], [23, -.18, -.4], [24, .18, -.4]].forEach(([p, x, z]) => { const l = J(g, p, x, .55, z); add(l, cy(.05, .035, .5, 6), hide, 0, -.25, 0); add(l, bx(.07, .06, .09), '#15120f', 0, -.52, .01); });
+  const n = J(g, 27, 0, .88, .42, .5); add(n, cy(.12, .16, .3, 8), c, 0, .12, 0); const h = J(n, 0, 0, .3, .05, .6);
+  add(h, bx(.17, .2, .34), hide, 0, 0, .1); add(h, bx(.13, .12, .14), shade(hide, 1.4), 0, -.04, .3);
+  for (const s of [-1, 1]) { add(h, sp(.025, 6, 6), G(o.eye || '#ffe08a'), s * .09, .04, .2); add(h, to(.17, .05, 4.6, 14), o.horn || '#6a5a44', s * .15, 0, -.02, 0, s * 1.35, .5); add(h, bx(.1, .02, .05), hide, s * .13, .02, .0, 0, 0, s * .3);
+    if (o.spark) add(h, oc(.06), G(BOLT), s * .3, .12, -.05); }
+  add(J(g, 25, 0, .8, -.55), sp(.07, 6, 5), c2);
+  if (o.spark) for (let i = 0; i < 6; i++) add(g, bx(.02, rr(.15, .3), .02), G(BOLT), rr(-.25, .25), 1.05, rr(-.4, .3), rr(-.5, .5), 0, rr(-.5, .5));
+  return g; }
+// a harpy of the high wind: a lean body hung under two great ragged wings
+function harpy(o = {}) { const g = new T.Group(), f = o.feather || '#4a5560', f2 = shade(f, .6), skin = o.skin || '#9aa0a8', y = 1.25;
+  add(g, sp(.17, 12, 10), skin, 0, y, 0, .25, 0, 0, 1, 1.5, .8); add(g, co(.2, .5, 8), f, 0, y - .4, -.05, Math.PI);
+  for (let i = 0; i < 5; i++) add(J(g, 25, 0, y - .3, -.15), bx(.06, .02, rr(.4, .6)), i % 2 ? f : f2, (i - 2) * .07, 0, -.25, .4, (i - 2) * .15);
+  const h = J(g, 5, 0, y + .36, .06); add(h, sp(.12, 12, 10), skin); add(h, co(.035, .14, 4), '#d8b04a', 0, -.02, .15, Math.PI / 2);
+  for (const s of [-1, 1]) add(h, sp(.022, 6, 6), G(o.eye || '#ffe08a'), s * .05, .03, .1);
+  for (let i = 0; i < 8; i++) add(h, co(.03, rr(.2, .38), 4), i % 2 ? f : f2, rr(-.1, .1), .08, -.08, -1.9 + rr(-.4, .4), 0, rr(-.6, .6));
+  for (const s of [-1, 1]) { const w = J(g, s > 0 ? 28 : 29, s * .14, y + .18, -.02), shp = new T.Shape(); shp.moveTo(0, 0); shp.quadraticCurveTo(.5 * s, .45, 1.3 * s, .2);
+    for (let i = 0; i < 5; i++) shp.lineTo((1.1 - i * .21) * s, -.12 - (i % 2 ? .02 : .22)); shp.lineTo(0, -.18); const wg = new T.ShapeGeometry(shp, 6);
+    add(w, wg, f, 0, 0, 0, -Math.PI / 2); add(w, wg, f2, 0, -.012, .1, -Math.PI / 2, 0, 0, .7, .75, 1); add(w, cy(.022, .012, 1.2, 5), skin, s * .6, .012, -.3, 0, -s * .2, Math.PI / 2);
+    const l = J(g, s > 0 ? 2 : 1, s * .08, y - .5, 0); add(l, cy(.03, .02, .4, 5), '#d8b04a', 0, -.2, 0); for (let i = -1; i <= 1; i++) add(l, co(.014, .12, 4), '#1a1612', i * .03, -.43, .04, 2.2, 0, i * .4); }
+  if (o.storm) for (let i = 0; i < 6; i++) add(g, bx(.02, rr(.15, .3), .02), G(BOLT), rr(-.9, .9), y + .2, rr(-.3, 0), rr(-.6, .6), 0, rr(-1.2, 1.2));
+  return g; }
+// a thunderling: a knot of lightning that has pulled a cage of stones around itself
+function thunderling(o = {}) { const g = new T.Group(), y = 1.0, rock = o.rock || GRAN2, gl = o.glow || BOLT;
+  add(g, ico(.2, 1), G(gl), 0, y, 0); add(g, ico(.11, 0), G('#ffffff'), 0, y, 0);
+  for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283, r = .36 + (i % 3) * .06, q = J(g, i % 2 ? 60 : 61, Math.sin(a) * r, y + Math.sin(i * 2.1) * .3, Math.cos(a) * r); add(q, oc(rr(.09, .16)), i % 3 ? rock : GRAN, 0, 0, 0, rr(0, 3), rr(0, 3), 0, 1, rr(1.2, 2), 1); }
+  for (let i = 0; i < 4; i++) { const a = i * 1.57 + .6; let x = 0, yy = y - .15, z = 0; for (let k = 0; k < 4; k++) { const nx = x + Math.sin(a) * .12 + rr(-.08, .08), nz = z + Math.cos(a) * .12 + rr(-.08, .08); add(g, bx(.025, .27, .025), G(gl), (x + nx) / 2, yy - .11, (z + nz) / 2, rr(-.5, .5), 0, rr(-.5, .5)); x = nx; z = nz; yy -= .22; } }
+  for (const s of [-1, 1]) add(g, sp(.035, 6, 6), '#0a0c12', s * .07, y + .03, .19);
+  return g; }
+// a cairn that got up: stacked boulders with a light between them, strung with the prayer flags of whoever built it
+function cairn(o = {}) { const g = new T.Group(), c = o.c || GRAN, c2 = shade(c, .7), gl = o.glow || BOLT;
+  const st = (p, r, x, y, z, sy = .7, col) => add(p, ico(r, 1), col || (rr() < .5 ? c : c2), x, y, z, rr(0, 3), rr(0, 3), rr(0, 3), 1, sy, 1);
+  for (const s of [-1, 1]) { const l = J(g, s > 0 ? 2 : 1, s * .32, .75, 0); st(l, .26, 0, -.2, 0); st(l, .3, 0, -.55, .03, .6); }
+  st(g, .5, 0, 1.0, 0, .6); add(g, sp(.2, 10, 8), G(gl), 0, 1.3, .1, 0, 0, 0, 1.7, .3, 1.3); st(g, .62, 0, 1.6, 0, .75); st(g, .45, 0, 2.1, -.05, .6);
+  const h = J(g, 5, 0, 2.5, .1); st(h, .26, 0, 0, 0, .8, c2); for (const s of [-1, 1]) add(h, sp(.04, 6, 6), G(gl), s * .09, .02, .2);
+  for (const s of [-1, 1]) { const a = J(g, s > 0 ? 4 : 3, s * .78, 1.9, 0, 0, 0, s * .15); st(a, .26, 0, -.1, 0); st(a, .22, 0, -.5, 0, .9); const e = J(a, s > 0 ? 14 : 13, 0, -.75, 0); st(e, .24, 0, -.2, 0, .9); st(e, .3, 0, -.6, 0, .8, c2); }
+  if (o.ice) for (let i = 0; i < 12; i++) add(g, oc(rr(.1, .22)), i % 2 ? '#bfe6f4' : '#8fc8e0', rr(-.6, .6), rr(1.3, 2.6), rr(-.4, .3), rr(-.4, .4), rr(0, 3), rr(-.4, .4), 1, rr(1.5, 3), 1);
+  else for (let i = 0; i < 7; i++) add(J(g, 15, -.6 + i * .2, 2.28 - Math.sin(i / 6 * 3.14) * .2, .5), bx(.12, .16, .01), FLAGS[i % 4], 0, -.08, 0);
+  add(g, sp(.4, 10, 6), SNOW, 0, 2.32, -.08, 0, 0, 0, 1, .3, 1); add(h, sp(.2, 8, 6), SNOW, 0, .16, -.02, 0, 0, 0, 1, .4, 1);
+  return g; }
+// a wind-chanter: a masked singer in a storm-blown robe, a horn in one hand and a bell in the other
+function chanter(o = {}) { const g = new T.Group(), c = o.robe || '#2a3040', c2 = shade(c, .65), gl = o.glow || BOLT;
+  add(g, lt([[.34, 0], [.26, .5], [.17, 1.1], [.2, 1.45], [.1, 1.55]], 16), c);
+  for (let i = 0; i < 10; i++) { const a = i / 10 * 6.283; add(J(g, 15, Math.sin(a) * .3, .3, Math.cos(a) * .3), bx(.14, .5, .02), i % 2 ? c : c2, 0, -.12, 0, 0, a, 0); }
+  add(g, co(.42, .22, 14), o.collar || BRONZE, 0, 1.42, 0, Math.PI);
+  const h = J(g, 5, 0, 1.68, 0); add(h, sp(.15, 12, 10), c2, 0, 0, -.02, 0, 0, 0, 1, 1.2, 1); add(h, cy(.13, .15, .24, 12, 1, false, -1.2, 2.4), '#c8c0b0', 0, -.01, .02);
+  add(h, sp(.045, 8, 6), G(gl), 0, -.06, .15, 0, 0, 0, 1, 1.4, .5); for (const s of [-1, 1]) add(h, bx(.05, .014, .01), '#0a0a0c', s * .055, .045, .16);
+  add(h, co(.13, .55, 6), c2, 0, .32, -.06, -.25);
+  const a1 = limb(g, 4, 14, .24, 1.4, 0, .3, .3, .045, c, c2, -1.7, .25); add(a1, cy(.02, .13, .55, 10, 1, true), BRONZE, 0, -.42, .22, 1.2);
+  const a2 = limb(g, 3, 13, -.24, 1.4, 0, .3, .3, .045, c, c2, -.9, -.25); add(a2, cy(.03, .1, .16, 10), BRONZE, 0, -.42, .05); add(a2, sp(.03, 6, 6), G(gl), 0, -.52, .05);
+  if (o.bell) { const b = J(g, 15, 0, 2.5, -.25); add(g, cy(.03, .03, 2.6, 6), IRON, 0, 1.3, -.28); add(g, bx(.5, .05, .05), IRON, 0, 2.55, -.1); add(b, cy(.1, .26, .4, 12), BRONZE, 0, -.25, .3); add(b, sp(.05, 6, 6), G(gl), 0, -.48, .3); }
+  return g; }
+// The Wind-Choir: three singers back to back under a floating ring of bronze pipes, with the eye of the storm between them
+function choir() { const g = new T.Group();
+  add(g, sp(.34, 14, 12), G('#eaf6ff'), 0, 2.15, 0); add(g, to(.6, .03), G(BOLT), 0, 2.15, 0, Math.PI / 2); add(g, to(.8, .02), G('#7ab8f0'), 0, 2.15, 0, Math.PI / 2 + .3, .4);
+  for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283, r = 1.3, hg = .5 + (i % 4) * .25, q = J(g, i % 2 ? 60 : 61, Math.sin(a) * r, 2.75, Math.cos(a) * r); add(q, cy(.07, .1, hg, 8, 1, true), BRONZE, 0, -hg / 2, 0); add(q, to(.1, .015, 6.283, 10), '#c8a05a', 0, -hg, 0, Math.PI / 2); }
+  add(g, to(1.3, .045, 6.283, 36), IRON, 0, 2.78, 0, Math.PI / 2);
+  for (let k = 0; k < 3; k++) { const a = k / 3 * 6.283, s = J(g, 0, Math.sin(a) * .5, .35, Math.cos(a) * .5, 0, a, 0); s.add(chanter({ robe: ['#2a3040', '#3a2a40', '#22383a'][k], collar: k ? BRONZE : '#c8a05a' })); }
+  for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283; add(J(g, 15, Math.sin(a) * .85, .6, Math.cos(a) * .85), co(.15, .9, 4), i % 2 ? '#1e222c' : '#2c323e', 0, -.35, 0, Math.PI, a, 0, 1, 1, .4); }
+  return g; }
+Object.assign(FOE_MODELS, {
+  'Stormhorn Ram': v => ram({ wool: v % 2 ? '#a8a498' : WOOL }), 'Old Thunder-Ram': v => ram({ wool: '#6a6e78', hide: '#1e1c20', horn: '#c8a05a', spark: 1, eye: BOLT }),
+  'Gale Harpy': v => harpy({ feather: v % 2 ? '#4a5560' : '#5a5048' }), 'Stormcrow': v => flyer({ c: '#14141a', wing: '#1e1e26', wing2: '#2a2a36', eye: BOLT, span: 1.15 }),
+  'Thunderling': v => thunderling({}), 'Cairn Giant': v => cairn({}), 'The Rime Giant': v => cairn({ c: '#6a7a88', ice: 1, glow: '#8fe8ff' }),
+  'Wind-Chanter': v => chanter({ robe: v % 2 ? '#2a3040' : '#30283a' }), 'The Bellringer': v => chanter({ robe: '#3a1e22', collar: '#c8a05a', bell: 1 }),
+  'Rime-Bound': v => { const g = corpse({ flesh: '#7a8e9a', cloth: '#2a2e36', eye: BOLT, hair: '#d8e0e8' }); seed = 77 + v; for (let i = 0; i < 7; i++) add(g, oc(rr(.05, .11)), i % 2 ? '#bfe6f4' : '#8fc8e0', rr(-.3, .3), rr(.9, 1.7), rr(-.15, .15), rr(-.4, .4), 0, rr(-.4, .4), 1, rr(1.5, 2.6), 1); return g; },
+  'The Wind-Choir': v => choir(),
+});
+function stormScenery(g, kind, n) {
+  if (kind.startsWith('tree')) { if (n % 4 === 3) { const h = 2.6; add(g, cy(.12, .3, h, 7), '#16120f', 0, h / 2, 0, 0, 0, .08); for (const s of [-1, 1]) add(g, co(.1, .9, 4), '#16120f', s * .12, h + .3, 0, 0, 0, -s * .35); add(g, bx(.03, 1.4, .03), G(BOLT), .02, h - .5, .13, 0, 0, .1); add(g, sp(.5, 8, 5), SNOW, 0, .05, 0, 0, 0, 0, 1, .25, 1); return true; }
+      const h = 3.2 + (n % 3) * .8, t = J(g, 0, 0, 0, 0, 0, 0, -.14); add(t, cy(.07, .2, h, 7), '#1c1713', 0, h / 2, 0);
+      for (let i = 0; i < 6; i++) { const y = h * .3 + i * h * .13, r = .95 - i * .13; add(t, co(r, .8, 7), i % 2 ? '#1e2e2a' : '#263a34', .28 - i * .03, y, 0, 0, 0, -.22, 1, 1, .8); add(t, co(r * .75, .25, 7), SNOW, .3 - i * .03, y + .22, 0, 0, 0, -.22, 1, 1, .8); }
+      return true; }
+  if (kind.startsWith('rock')) { for (let i = 0; i < 3 + n; i++) { const r = rr(.3, .7) * (i ? .65 : 1), hh = rr(1.6, 3.2) * (i ? .6 : 1), x = i ? rr(-.9, .9) : 0, z = i ? rr(-.9, .9) : 0, ry = rr(0, 3); add(g, cy(r * .35, r, hh, 5), i % 2 ? GRAN : GRAN2, x, hh / 2 - .1, z, rr(-.12, .12), ry, rr(-.12, .12)); add(g, co(r * .42, r * .7, 5), SNOW, x, hh + r * .2 - .1, z, 0, ry, 0); } return true; }
+  if (kind.startsWith('grave')) { for (let i = 0; i < 5; i++) add(g, ico(.34 - i * .055, 0), i % 2 ? GRAN : GRAN2, rr(-.04, .04), .14 + i * .24, rr(-.04, .04), rr(0, 3), rr(0, 3), 0, 1, .6, 1);
+    if (n !== 1) { add(g, cy(.02, .025, 2.0, 5), '#2a1c12', .3, 1.0, 0, 0, 0, -.1); for (let i = 0; i < 4; i++) add(g, bx(.2, .14, .01), FLAGS[(i + n) % 4], .52 - i * .0, 1.85 - i * .2, 0, 0, 0, .1); } add(g, sp(.5, 8, 5), SNOW, 0, 0, .1, 0, 0, 0, 1, .2, 1); return true; }
+  if (kind === 'mound') { for (let i = 0; i < 7; i++) { const a = i * .9, r = i ? rr(.8, 1.9) : 0; add(g, ico(i ? rr(.9, 1.5) : 2.1, 1), i % 2 ? GRAN : GRAN2, Math.sin(a) * r, i ? .4 : .9, Math.cos(a) * r, rr(0, 3), rr(0, 3), 0, 1, i ? .7 : .85, 1); } add(g, sp(1.5, 12, 6), SNOW, 0, 2.3, -.1, 0, 0, 0, 1, .3, 1);
+    add(g, bx(.9, 1.3, .2), '#020203', 0, .65, 2.0); for (const s of [-1, 1]) add(g, bx(.25, 1.5, .4), GRAN2, s * .6, .75, 2.05, 0, 0, s * .06); add(g, bx(1.6, .28, .45), GRAN, 0, 1.6, 2.05); return true; }
+  if (kind === 'stonecircle') { for (let i = 0; i < 9; i++) { if (i === 4) continue; const a = i / 9 * 6.283, h = rr(3.2, 4.6), x = Math.sin(a) * 4.6, z = Math.cos(a) * 4.6; add(g, cy(.04, .07, h, 6), IRON, x, h / 2, z, rr(-.06, .06), 0, rr(-.06, .06)); add(g, co(.1, .4, 6), BRONZE, x, h + .1, z); add(g, ico(.3, 0), GRAN2, x, .12, z, 0, rr(0, 3), 0, 1, .6, 1); if (i % 3 === 0) add(g, sp(.09, 8, 6), G(BOLT), x, h + .34, z); }
+    add(g, cy(1.6, 1.6, .03, 20), '#0e0e12', 0, .03, 0); for (let i = 0; i < 6; i++) add(g, bx(.04, .02, rr(.8, 1.5)), G('#5a8ac8'), 0, .05, 0, 0, i * 1.05, 0); return true; }
+  if (kind === 'spawner') { add(g, cy(.45, .7, 1.1, 6), GRAN2, 0, .55, 0); for (let i = 0; i < 22; i++) { const a = i / 22 * 6.283 * 2, r = .5 + (i % 3) * .08; add(g, cy(.025, .03, rr(.5, .9), 4), i % 2 ? '#2a1c12' : '#3a2a1c', Math.sin(a) * r, 1.15 + (i % 4) * .05, Math.cos(a) * r, Math.PI / 2 + rr(-.3, .3), a + 1.2, 0); }
+    for (let i = 0; i < 3; i++) add(g, sp(.16, 10, 8), i ? '#c8ccd4' : G(BOLT), Math.sin(i * 2.1) * .2, 1.3, Math.cos(i * 2.1) * .2, 0, 0, 0, 1, 1.3, 1); for (let i = 0; i < 5; i++) add(g, bx(.03, .25, .1), '#14141a', rr(-.5, .5), 1.4, rr(-.5, .5), rr(-.8, .8), rr(0, 3), 1.2); return true; }
+  if (kind === 'shroom') { for (let i = 0; i < 5; i++) add(g, oc(rr(.06, .13)), i % 2 ? '#bfe6f4' : '#8fc8e0', rr(-.4, .4), .12, rr(-.4, .4), rr(-.3, .3), rr(0, 3), rr(-.3, .3), 1, rr(1.5, 3), 1); return true; }
+  return false; }

@@ -8,6 +8,7 @@ import '../../artkit/models/far.js';
 import '../../artkit/models/foes.js';
 import { RACE, raceDress } from '../../artkit/classes.js';
 import { STYLES } from '../../artkit/models/propkit.js';
+if (!STYLES.storm) STYLES.storm = { ...STYLES.marsh };   // Vhalkenn: its own land (crypt.js)
 import * as CR from './crypt.js';
 import { treeOf } from '../../artkit/models/scenery.js';
 import { rock as bigRock, PIECE } from '../../artkit/models/landmarks.js';
@@ -532,7 +533,7 @@ const SCEN = {};
 function scenGeo(name, S) {
   const ck = name + '|' + (Object.keys(STYLES).find(k => STYLES[k] === S) || 'x');   // per region style: a Brannoch tree is not a Duhrmarrow tree
   if (SCEN[ck]) return SCEN[ck];
-  if (CRYPT) { const reg = S === STYLES.ember ? 'ember' : S === STYLES.steppe ? 'steppe' : 'marsh', w = new THREE.Group(); w.add(CR.scenery(name, reg)); return SCEN[ck] = CR.bake(w, 1); }
+  if (CRYPT) { const reg = S === STYLES.storm ? 'storm' : S === STYLES.ember ? 'ember' : S === STYLES.steppe ? 'steppe' : 'marsh', w = new THREE.Group(); w.add(CR.scenery(name, reg)); return SCEN[ck] = CR.bake(w, 1); }
   setStyle(sty(.4)); let g;
   if (name.startsWith('tree')) g = treeOf(S, +name[4] || 0, +name[5] || 0);
   else if (name.startsWith('rock')) g = bigRock(S, S.stone, S.stone2, +name[4] || 0);
@@ -628,7 +629,7 @@ export function buildLevel(map, styleName, groundCol = MARSH) {
   const ground = new THREE.Mesh(pg, gmat);
   ground.rotation.x = -Math.PI / 2; ground.position.set(W / 2, 0, H / 2); ground.receiveShadow = true; R.scene.add(ground); level.objs.push(ground);
   // water pools in the bog, a little above the ground so they catch the light
-  const water = new THREE.Mesh(new THREE.PlaneGeometry(W + 60, H + 60), CRYPT ? new THREE.MeshStandardMaterial({ color: Gc.fires ? '#3a0c04' : Gc.glass ? '#0e4450' : '#0c1c22', roughness: .06, metalness: .6, emissive: Gc.fires ? '#5a1404' : Gc.glass ? '#06262e' : '#000000' }) : new THREE.MeshToonMaterial({ color: ART && ART.hatch ? '#5a4a34' : Gc.water, gradientMap: ramp, transparent: true, opacity: hq ? .7 : .55, emissive: Gc.fires ? '#3a0a00' : Gc.glass && hq ? '#0a3a44' : '#000000' }));
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(W + 60, H + 60), CRYPT ? new THREE.MeshStandardMaterial({ color: Gc.snow ? '#10141e' : Gc.fires ? '#3a0c04' : Gc.glass ? '#0e4450' : '#0c1c22', roughness: Gc.snow ? 1 : .06, metalness: Gc.snow ? 0 : .6, emissive: Gc.fires ? '#5a1404' : Gc.glass ? '#06262e' : '#000000' }) : new THREE.MeshToonMaterial({ color: ART && ART.hatch ? '#5a4a34' : Gc.water, gradientMap: ramp, transparent: true, opacity: hq ? .7 : .55, emissive: Gc.fires ? '#3a0a00' : Gc.glass && hq ? '#0a3a44' : '#000000' }));
   water.rotation.x = -Math.PI / 2; water.position.set(W / 2, hq && !Gc.fires ? -.2 : -.05, H / 2); water.receiveShadow = true; R.scene.add(water); level.objs.push(water);
   // scenery kinds, sized to the counts the map wants
   // the Crypt look lights its rooms with braziers
@@ -655,7 +656,7 @@ function heightField(map, Gc) {
   for (let h = 0; h < q.length; h++) { const i = q[h], x = i % W, z = (i / W) | 0; for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const X = x + dx, Z = z + dz; if (X < 0 || Z < 0 || X >= W || Z >= H) continue; const j = Z * W + X; if (D[j] > D[i] + 1) { D[j] = D[i] + 1; q.push(j); } } }
   const dAt = (x, z) => { x -= .5; z -= .5; const xi = Math.max(0, Math.min(W - 2, Math.floor(x))), zi = Math.max(0, Math.min(H - 2, Math.floor(z))), fx = Math.max(0, Math.min(1, x - xi)), fz = Math.max(0, Math.min(1, z - zi));
     const a = D[zi * W + xi], b = D[zi * W + xi + 1], c = D[(zi + 1) * W + xi], d = D[(zi + 1) * W + xi + 1]; return (a * (1 - fx) + b * fx) * (1 - fz) + (c * (1 - fx) + d * fx) * fz; };
-  const rise = !!Gc.fires;
+  const rise = !!Gc.fires || !!Gc.snow;
   return (x, z) => { const d = dAt(x, z), n = vnoise(x * .45, z * .45), n2 = vnoise(x * 1.7 + 40, z * 1.7);
     const bump = (n - .5) * .07 + (n2 - .5) * .03; if (d <= .5) return bump;
     const s = Math.min(1, (d - .5) / 2.6), e = s * s * (3 - 2 * s), edge = Math.min(1, Math.min(x, z, W - x, H - z) / 3);

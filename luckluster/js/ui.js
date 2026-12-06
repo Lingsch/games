@@ -21,7 +21,7 @@ export function showTitle() {
   const has = S.meta && S.char;
   setUI(`<div id="title" class="screen"><h1>Luckluster</h1><p>The Luckluster Clan will bring you back from the dead. They will also send you the bill.</p>
     <div class="row">${has ? `<button class="pri" id="tCont">${S.run ? 'Continue expedition' : 'Continue'}</button>` : ''}<button id="tNew" class="${has ? '' : 'pri'}">${has ? 'New wizard' : 'Join the guild'}</button></div>
-    <p class="dim" style="font-size:12px;margin-top:6px">Build 4.3 · <a href="../" style="color:var(--dim)">Rod's Games</a></p></div>`);
+    <p class="dim" style="font-size:12px;margin-top:6px">Build 4.4 · <a href="../" style="color:var(--dim)">Rod's Games</a></p></div>`);
   $('tNew').onclick = () => { if (has && !confirm('Start over with a new wizard? The guild forgets everything: knowledge, bank and records.')) return; wipe(); S.meta = newMeta(); fillContracts(); showCreator(); };
   if (has) $('tCont').onclick = () => { if (S.run) beginRunView(true); else showGuild(); };
 }
@@ -109,7 +109,7 @@ function tabGo() {
     if (!open(k)) { h += `<div class="card dim"><div class="region">${ic('scroll-unfurled')}<div><h3>${R.name}</h3>Beyond ${REGIONS[R.prev].name}. Beat its boss to open the road.</div></div></div>`; continue; }
     const best = m.cleared[k] || 0, tier = Math.min(view.tiers[k] || 1, best + 1), tiers = []; for (let t = 1; t <= best + 1; t++) tiers.push(t); view.tiers[k] = tier;
     const cost = travelCost(k, tier), sel = view.reg === k;
-    h += `<div class="card" style="${sel ? 'border-color:var(--acc)' : ''}" data-reg="${k}"><div class="region">${ic({ brannoch: 'fire-wave', glasmuir: 'crystal-ball' }[k] || 'tombstone')}<div><h3>${R.name}</h3><div class="dim">${R.blurb} ${R.floors} floors.</div></div></div>
+    h += `<div class="card" style="${sel ? 'border-color:var(--acc)' : ''}" data-reg="${k}"><div class="region">${ic({ brannoch: 'fire-wave', glasmuir: 'crystal-ball', vhalkenn: 'mountaintop' }[k] || 'tombstone')}<div><h3>${R.name}</h3><div class="dim">${R.blurb} ${R.floors} floors.</div></div></div>
       <div class="lab">Depth</div><div class="opts">${tiers.map(t => `<button class="${sel && tier === t ? 'on' : ''}" data-tier="${k}:${t}">${t === 1 ? 'Shallow' : 'Tier ' + roman(t)}</button>`).join('')}</div>
       <div style="margin-top:8px">Travel: <b class="gold">${cost ? cost + ' gold' : 'free'}</b></div></div>`; }
   const reg = open(view.reg) ? view.reg : 'duhrmarrow', tier = view.tiers[reg] || 1, cost = travelCost(reg, tier), can = m.gold >= cost;

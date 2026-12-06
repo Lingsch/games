@@ -36,7 +36,7 @@ function enterFloor(fresh) {
   G.map = makeFloor(run.seed, run.floor, run.floor >= reg.floors, { mid: !!(reg.mid && reg.mid.floor === run.floor), desert: reg.desert }); R0 = rng(run.seed + run.floor * 7 + (Date.now() & 1023));
   for (const i of run.cleared) if (G.map.rooms[i]) G.map.rooms[i].cleared = true;
   RD.buildLevel(G.map, reg.style, reg.ground);
-  VFX.clear(); G.foes = []; G.shots = []; G.hz = []; G.drops = []; G.chests = []; G.parts = []; G.tele = []; G.met = []; G.wells = []; G.beams = []; G.nums = []; G.active = null; G.shut = null; G.boss = null; G.bossDead = 0; G.stair = null; G.flowT = 0; G.casts = 0;
+  VFX.clear(); G.foes = []; G.shots = []; G.hz = []; G.drops = []; G.chests = []; G.parts = []; G.tele = []; G.bolts = []; G.storm = null; G.met = []; G.wells = []; G.beams = []; G.nums = []; G.active = null; G.shut = null; G.boss = null; G.bossDead = 0; G.stair = null; G.flowT = 0; G.casts = 0;
   G.st = stats(); const st = G.st; run.chests = run.chests || []; run.seen = run.seen || []; run.graves = run.graves || 0;
   for (const i of run.seen) if (G.map.rooms[i]) G.map.rooms[i].seen = true;
   // where to stand: the saved spot, unless it is inside a trap room that has not been beaten (then the start)
@@ -214,7 +214,7 @@ function kill(e, rune) {
   const g = e.kid ? 0 : Math.floor((F.gold[0] + R0() * (F.gold[1] - F.gold[0])) * T.gold * (1 + st.gold / 100) * (e.elite ? 2 : 1) + R0()); if (g > 0) for (let i = 0; i < Math.min(8, g); i++) drop('gold', e, g / Math.min(8, g));
   const boost = T.loot + (e.elite ? .6 : 0) + (e.named ? 1 : 0) + (e.boss ? 1.6 : 0);
   if (e.boss) { for (let i = 0; i < 2 + (e.type === 'stag' ? 1 : 0); i++) drop('item', e, 0, genItem(R0, run.tier, boost)); drop('tablet', e); if (!S.meta.disc.eggOnce || R0() < .3) { S.meta.disc.eggOnce = 1; drop('egg', e); }
-    if (e.type === 'stag') run.stagKilled = 1; else if (e.type === 'wyrm') run.wyrmKilled = 1; else if (e.type === 'colossus') run.colossusKilled = 1; else run.bossKilled = 1; G.bossDead = 1; G.boss = null; bossDown(e); }
+    if (e.type === 'stag') run.stagKilled = 1; else if (e.type === 'wyrm') run.wyrmKilled = 1; else if (e.type === 'colossus') run.colossusKilled = 1; else if (e.type === 'choir') run.choirKilled = 1; else run.bossKilled = 1; G.bossDead = 1; G.boss = null; bossDown(e); }
   else if (e.named) { run.named++; drop('item', e, 0, genItem(R0, run.tier, boost)); if (R0() < .5) drop('item', e, 0, genItem(R0, run.tier, boost)); if (R0() < .35) drop('tablet', e); }
   else if (e.elite) { if (R0() < .25) drop('item', e, 0, genItem(R0, run.tier, boost)); if (R0() < .1) drop('tablet', e); }
   else if (!e.kid && R0() < .012 * (1 + T.loot)) drop('item', e, 0, genItem(R0, run.tier, boost));
@@ -272,7 +272,8 @@ function spawn(type, x, z, o = {}) {
   e.kind = F.spawner ? 's:spawner' : F.kit === 'wyrm' ? 's:wyrmhead' : RD.foeKind(F.model, F.anim, e.v); e.scale = (F.scale || 1) * (e.elite ? 1.22 : 1); if (e.aggro == null) e.aggro = e.room == null ? 1 : 0;
   G.foes.push(e); return e;
 }
-const BUDGET = { rat: 1, bones: 2, drowned: 3, wight: 3, ghoul: 2, moth: 1, bogwight: 3, wolf: 1, hound: 2, ashwraith: 3, troll: 5, cinderwing: 2, thornling: 1 };
+const BUDGET = { rat: 1, bones: 2, drowned: 3, wight: 3, ghoul: 2, moth: 1, bogwight: 3, wolf: 1, hound: 2, ashwraith: 3, troll: 5, cinderwing: 2, thornling: 1,
+  glassmite: 1, gspider: 2, shardwing: 2, lenswraith: 3, mirrorwright: 3, cgolem: 5, sram: 2, crow: 1, gharpy: 3, thunderling: 3, chanter: 3, rimebound: 3, cairn: 6 };
 function startRoom(rm) {
   const run = S.run, i = G.map.rooms.indexOf(rm), tierK = 1 + .25 * (run.tier - 1);
   G.active = rm; G.shut = new Set(rm.ring); rm.waves = []; G.P.hitRoom = 0; sfx('seal');
@@ -284,7 +285,7 @@ function spawnWave(rm) {
   const run = S.run, mix = mixOf(), P = G.P; let pts = Math.min(rm.budget, 12 + run.floor * 3 + run.tier * 2);
   if (rm.named) { const s = spotIn(G.map, rm, R0, P.x, P.z, 7); spawn(rm.named, s.x, s.z); rm.named = null; }
   while (pts > 0 && rm.budget > 0) { let tot = 0; for (const [, w] of mix) tot += w; let x = R0() * tot, t = mix[0][0]; for (const [k, w] of mix) if ((x -= w) <= 0) { t = k; break; }
-    const c = BUDGET[t]; pts -= c; rm.budget -= c; const s = spotIn(G.map, rm, R0, P.x, P.z, 5);
+    const c = BUDGET[t] || 2; pts -= c; rm.budget -= c; const s = spotIn(G.map, rm, R0, P.x, P.z, 5);
     const n = GROUP[t] || 1; for (let k = 0; k < n; k++) spawn(t, s.x + k * .8, s.z, { elite: !GROUP[t] && R0() < .035 + .02 * run.tier }); }
 }
 function clearRoom(rm) {
@@ -423,7 +424,7 @@ function updateFoes(dt) {
 }
 // The Barrow-Reeve: sweeps when close, throws rings of bone, raises the dead, and brings graves down on you.
 function bossAI(e, dt, d) {
-  const kit = FOES[e.type].kit; if (kit === 'stag') return stagAI(e, dt, d); if (kit === 'wyrm') return wyrmAI(e, dt); if (kit === 'colossus') return colossusAI(e, dt, d);
+  const kit = FOES[e.type].kit; if (kit === 'stag') return stagAI(e, dt, d); if (kit === 'wyrm') return wyrmAI(e, dt); if (kit === 'colossus') return colossusAI(e, dt, d); if (kit === 'choir') return choirAI(e, dt, d);
   const P = G.P, map = G.map, ph2 = e.hp < e.max * .5, k = ph2 ? .72 : 1;
   if (ph2 && !e.ph2) { e.ph2 = 1; ev('bossPhase'); G.shake = .8; }
   e.face = Math.atan2(P.x - e.x, P.z - e.z);
@@ -498,6 +499,28 @@ function colossusAI(e, dt, d) {
   else if (roll < .7) { e.act = { k: 'call', t: .9 }; e.at = 1; burst(e.x, e.z, '#9ae8f0', 20); }
   else { e.act = { k: 'rain', t: 1.1 }; const n = ph2 ? 10 : 7; for (let i = 0; i < n; i++) { const x = P.x + (i ? (R0() - .5) * 8 : 0), z = P.z + (i ? (R0() - .5) * 8 : 0); G.tele.push({ circle: 1, x, z, r: 1.8, t: 1.1, T: 1.1, col: '#9ae8f0', dmg: e.dmg * 1.1, src: name }); } }
 }
+// The Wind-Choir: three singers under a ring of pipes. A verse is turning arms of wind; the chorus calls lightning down where you stand;
+// when it draws breath it drags you in for a thunderclap, and between songs it lets the storm carry it somewhere else.
+function choirAI(e, dt, d) {
+  const P = G.P, map = G.map, ph2 = e.hp < e.max * .5, k = ph2 ? .75 : 1, name = FOES.choir.name, C = '#bfe0ff';
+  if (ph2 && !e.ph2) { e.ph2 = 1; ev('bossPhase', { name }); G.shake = .8; }
+  e.face += dt * (ph2 ? 1.4 : .9); e.mv = 0;
+  if (e.act) { const a = e.act; a.t -= dt;
+    if (a.k === 'verse') { a.f -= dt; if (a.f <= 0) { a.f = .16; a.rot += .19 * a.dir; const arms = ph2 ? 5 : 3; for (let i = 0; i < arms; i++) eshot(e.x, e.z, a.rot + i / arms * 6.283, 6.2, e.dmg * .5, C, .3); } if (a.t <= 0) { e.act = null; e.cd = 1.4 * k; } }
+    else if (a.k === 'chorus') { a.f -= dt; if (a.f <= 0 && a.n > 0) { a.f = .32 * k; a.n--; const lead = a.n % 2 ? 1.2 : 0, x = P.x + Math.sin(P.moveA || 0) * lead * (P.mv || 0) * 3 + (R0() - .5) * 1.6, z = P.z + Math.cos(P.moveA || 0) * lead * (P.mv || 0) * 3 + (R0() - .5) * 1.6; G.tele.push({ circle: 1, x, z, r: 1.7, t: .85, T: .85, col: C, dmg: e.dmg * 1.1, src: name, bolt: 1 }); } if (a.t <= 0) { e.act = null; e.cd = 1.2 * k; } }
+    else if (a.k === 'breath') { const dx = e.x - P.x, dz = e.z - P.z, l = Math.hypot(dx, dz) || 1; if (a.t > .25 && l > 1.5) move(map, P, dx / l * 4.6 * dt, dz / l * 4.6 * dt, .35, G.shut); if (R0() < dt * 30) { const an = R0() * 6.28, r = 5 + R0() * 4; burst(e.x + Math.sin(an) * r, e.z + Math.cos(an) * r, C, 1, 1.2); }
+      if (a.t <= 0) { G.shake = .6; const n = ph2 ? 24 : 16; for (let i = 0; i < n; i++) eshot(e.x, e.z, i / n * 6.283, 8, e.dmg * .5, C, .32); e.act = null; e.cd = 1.5 * k; } }
+    else if (a.k === 'call' && a.t <= 0) { const n = G.foes.filter(f => !f.dead && f.type === 'crow').length; for (let i = 0; i < Math.min(ph2 ? 7 : 5, 14 - n); i++) { const s = spotIn(map, G.active, R0, P.x, P.z, 4); spawn('crow', s.x, s.z); } e.act = null; e.cd = 1 * k; }
+    else if (a.k === 'drift') { if (a.t <= 0) { burst(e.x, e.z, C, 24, 1.5); e.x = a.x; e.z = a.z; burst(e.x, e.z, C, 24, 1.5); e.act = null; e.cd = .5; } }
+    return; }
+  if (e.cd > 0) { if (d > 7) { const fa = Math.atan2(P.x - e.x, P.z - e.z); move(map, e, Math.sin(fa) * e.spd * dt, Math.cos(fa) * e.spd * dt, e.r * .8, G.shut); } return; }
+  const roll = R0(); e.at = 1; e.songs = (e.songs || 0) + 1;
+  if (ph2 && e.songs % 3 === 0) { const s = spotIn(map, G.active, R0, P.x, P.z, 6); e.act = { k: 'drift', t: .6, x: s.x, z: s.z }; G.tele.push({ circle: 1, x: s.x, z: s.z, r: 2, t: .6, T: .6, col: C }); }
+  else if (roll < .32) { e.act = { k: 'verse', t: ph2 ? 3.4 : 2.8, f: .5, rot: R0() * 6.28, dir: R0() < .5 ? 1 : -1 }; G.tele.push({ circle: 1, x: e.x, z: e.z, r: 2.2, t: .5, T: .5, col: C }); }
+  else if (roll < .6) { e.act = { k: 'chorus', t: ph2 ? 3.4 : 2.6, f: .3, n: ph2 ? 9 : 6 }; }
+  else if (roll < .84) { e.act = { k: 'breath', t: 1.9 * k }; G.tele.push({ circle: 1, x: e.x, z: e.z, r: 4.6, t: 1.9 * k, T: 1.9 * k, col: '#ff4a3a', dmg: e.dmg * 1.5, src: name }); }
+  else { e.act = { k: 'call', t: .9 }; burst(e.x, e.z, C, 20); }
+}
 // prism beams: a short warning, then they sweep
 function updateBeams(dt) {
   const P = G.P; for (const b of G.beams) { if (b.warm > 0) { b.warm -= dt; continue; } b.t -= dt; b.a += b.spin * dt;
@@ -528,11 +551,12 @@ function updateShots(dt) {
   }
   G.shots = G.shots.filter(s => s.life > 0); if (G.shots.length > 400) G.shots.splice(0, G.shots.length - 400);
   // telegraphs land
-  for (const t of G.tele) { t.t -= dt; if (t.t <= 0 && t.dmg && !t.done) { t.done = 1; if (Math.hypot(P.x - t.x, P.z - t.z) < t.r) hurtPlayer(t.dmg, t.src || FOES.boss.name); if (t.fire) G.hz.push({ x: t.x, z: t.z, r: t.r * .6, t: 3, edps: 6 * TIER(S.run.tier).dmg, col: '#ff5a1a' }); burst(t.x, t.z, t.fire ? '#ff7a2a' : '#a89a78', 14, .3); G.shake = Math.max(G.shake, .4); } }
-  G.tele = G.tele.filter(t => t.t > 0);
+  for (const t of G.tele) { t.t -= dt; if (t.t <= 0 && t.dmg && !t.done) { t.done = 1; if (Math.hypot(P.x - t.x, P.z - t.z) < t.r) hurtPlayer(t.dmg, t.src || FOES.boss.name); if (t.bolt) { G.bolts.push({ x: t.x, z: t.z, t: .28, s: R0() * 99 }); VFX.blast(t.x, t.z, t.r, 'wind'); G.shake = Math.max(G.shake || 0, .3); sfx('thunder'); for (const f of G.foes) if (!f.dead && !f.boss && Math.hypot(f.x - t.x, f.z - t.z) < t.r + f.r) hit(f, t.dmg * .8, 'wind'); } if (t.fire) G.hz.push({ x: t.x, z: t.z, r: t.r * .6, t: 3, edps: 6 * TIER(S.run.tier).dmg, col: '#ff5a1a' }); burst(t.x, t.z, t.fire ? '#ff7a2a' : '#a89a78', 14, .3); G.shake = Math.max(G.shake, .4); } }
+  G.tele = G.tele.filter(t => t.t > 0); if (G.bolts.length) { for (const b of G.bolts) b.t -= dt; G.bolts = G.bolts.filter(b => b.t > 0); }
 }
 function updateHazards(dt) {
   const P = G.P;
+  if (regionOf().storm && !G.boss) { G.storm = (G.storm ?? 5) - dt; if (G.storm <= 0) { G.storm = 5.5 + R0() * 4 - Math.min(2, S.run.floor * .3); const n = 1 + (R0() < .3 + S.run.floor * .06 ? 1 : 0); for (let i = 0; i < n; i++) G.tele.push({ circle: 1, x: P.x + (R0() - .5) * 7, z: P.z + (R0() - .5) * 7, r: 1.9, t: 1.2, T: 1.2, col: '#bfe0ff', dmg: 16 * TIER(S.run.tier).dmg, src: 'the storm', bolt: 1 }); } }
   for (const h of G.hz) { h.t -= dt; h.tick = (h.tick || 0) - dt; if (h.tick > 0) continue; h.tick = .25;
     if (h.edps) { if (Math.hypot(P.x - h.x, P.z - h.z) < h.r + .3) hurtPlayer(h.edps * .5, 'burning ground'); continue; }
     for (const e of G.foes) if (!e.dead && Math.hypot(e.x - h.x, e.z - h.z) < h.r + e.r) hit(e, h.dps * .25, h.rune, { burn: h.dps * .3 }); }
@@ -604,6 +628,7 @@ export function draw() {
     else VFX.head(s, t);
     if (s.cres || s.storm || s.streak) fx.light(s.x, 1, s.z, s.col, 5); }
   for (const h of G.hz) { if (h.wall || h.dps || h.edps) { for (let k = 0; k < 2; k++) VFX.burning(h.x + Math.sin(t * 7 + k * 3 + h.x) * h.r * .4, 0, h.z + Math.cos(t * 5 + k * 2 + h.z) * h.r * .4, (h.wall ? 1.4 : .7) * (.7 + .3 * Math.sin(t * 12 + k)), h.col, (G.dtFx || .016) * .5); fx.disc(h.x, h.z, h.r, h.col); } }
+  for (const b of G.bolts || []) { let x = b.x, z = b.z; const k = b.t / .28; for (let i = 0; i < 16; i++) { const y = i * .6; fx.orb(x, y, z, (.16 + (i % 3) * .04) * k, i % 2 ? '#ffffff' : '#bfe0ff'); x += Math.sin(b.s + i * 2.4) * .22; z += Math.cos(b.s * 1.7 + i * 1.9) * .22; } fx.glow(b.x, .5, b.z, 1.8 * k, '#bfe0ff', .55); fx.light(b.x, 2, b.z, '#bfe0ff', 9 * k); }
   for (const tl of G.tele) { const k = 1 - tl.t / tl.T; if (tl.circle) { fx.disc(tl.x, tl.z, tl.r * k, tl.col || '#ff4a3a'); fx.ring(tl.x, tl.z, tl.r, tl.col || '#ff4a3a'); } else if (tl.line) { for (let i = 1; i <= 6; i++) fx.disc(tl.x + Math.sin(tl.a) * i * tl.len / 6, tl.z + Math.cos(tl.a) * i * tl.len / 6, tl.w * .55, '#ff4a3a'); } else if (tl.cone) { for (let i = -2; i <= 2; i++) fx.disc(tl.x + Math.sin(tl.a + i * .35) * tl.r * .6, tl.z + Math.cos(tl.a + i * .35) * tl.r * .6, tl.r * .35 * (.5 + k * .5), '#ff4a3a'); } }
   VFX.draw(t);
   for (const p of G.parts) { const k = p.t / p.T; if (p.chunk) { fx.chunk(p.x, p.y, p.z, p.s * Math.min(1, k * 3), p.col, p.rx, p.ry); continue; } if (p.stain) { fx.stain(p.x, p.z, p.r, p.col, Math.min(1, k * 2)); continue; } if (p.ring) fx.ring(p.x, p.z, p.r + (p.R - p.r) * (1 - k), p.col); else if (p.zap) { for (let i = 0; i <= 5; i++) fx.orb(p.x + (p.x2 - p.x) * i / 5 + (R0() - .5) * .3, 1 + (R0() - .5) * .3, p.z + (p.z2 - p.z) * i / 5, .08, p.col); } else fx.orb(p.x, p.y, p.z, p.s * k + .02, p.col); }

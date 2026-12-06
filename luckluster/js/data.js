@@ -203,6 +203,19 @@ export const FOES = {
   spire: { name: 'Shard Spire', model: null, anim: 'prop', hp: 150, spd: 0, dmg: 0, r: .9, xp: 8, gold: [.5, 1.5], spawner: 1 },
   wyrm: { name: 'The Prism Wyrm', model: null, anim: 'prop', hp: 1600, spd: 6, dmg: 24, r: 1.0, xp: 120, gold: [14, 22], boss: 1, mini: 1, kit: 'wyrm', gib: '#9ae8f0' },
   colossus: { name: 'The Glass Colossus', model: 'Crystal Golem', anim: 'golempet', hp: 4600, spd: 2.2, dmg: 36, r: 1.6, xp: 240, gold: [30, 45], boss: 1, scale: 2.4, kit: 'colossus', gib: '#9ae8f0' },
+  // Vhalkenn
+  sram: { name: 'Stormhorn Ram', model: 'Stormhorn Ram', anim: 'wolf', hp: 42, spd: 4.4, dmg: 16, r: .55, xp: 3, gold: [0, .14], pair: 1, gib: '#b8b4a8' },
+  crow: { name: 'Stormcrow', model: 'Stormcrow', anim: 'wasp', hp: 14, spd: 5.2, dmg: 9, r: .38, xp: 1, gold: [0, .05], flyer: 1, swarm: 1, scale: .8, gib: '#14141a' },
+  gharpy: { name: 'Gale Harpy', model: 'Gale Harpy', anim: 'harpy', hp: 40, spd: 3.9, dmg: 16, r: .5, xp: 3, gold: [0, .16], flyer: 1, diver: 1, gib: '#4a5560' },
+  thunderling: { name: 'Thunderling', model: 'Thunderling', anim: 'wraithlike', hp: 36, spd: 2.6, dmg: 19, r: .45, xp: 4, gold: [0, .22], ranged: 1, fastbolt: 1, gib: '#bfe0ff' },
+  chanter: { name: 'Wind-Chanter', model: 'Wind-Chanter', anim: 'wraithlike', hp: 52, spd: 2.2, dmg: 17, r: .45, xp: 4, gold: [0, .24], ranged: 1, slows: 1, gib: '#2a3040' },
+  rimebound: { name: 'Rime-Bound', model: 'Rime-Bound', anim: 'person', hp: 78, spd: 2.7, dmg: 24, r: .5, xp: 4, gold: [0, .24], gib: '#bfe6f4' },
+  cairn: { name: 'Cairn Giant', model: 'Cairn Giant', anim: 'golempet', hp: 210, spd: 1.9, dmg: 38, r: .85, xp: 8, gold: [0, .6], scale: .72, gib: '#5a5e66' },
+  thunderram: { name: 'Old Thunder-Ram', model: 'Old Thunder-Ram', anim: 'wolf', hp: 900, spd: 3.0, dmg: 42, r: 1.0, xp: 60, gold: [9, 15], named: 1, charger: 1, scale: 1.9, gib: '#6a6e78' },
+  bellringer: { name: 'The Bellringer', model: 'The Bellringer', anim: 'wraithlike', hp: 760, spd: 2.0, dmg: 26, r: .65, xp: 60, gold: [9, 15], named: 1, caster: 1, summons: 'crow', scale: 1.3 },
+  rimegiant: { name: 'The Rime Giant', model: 'The Rime Giant', anim: 'golempet', hp: 1050, spd: 2.0, dmg: 44, r: 1.1, xp: 65, gold: [10, 16], named: 1, slammer: 1, scale: 1.0, gib: '#bfe6f4' },
+  eyrie: { name: 'Storm Eyrie', model: null, anim: 'prop', hp: 180, spd: 0, dmg: 0, r: .9, xp: 9, gold: [.5, 1.5], spawner: 1 },
+  choir: { name: 'The Wind-Choir', model: 'The Wind-Choir', anim: 'wraithlike', hp: 6400, spd: 2.6, dmg: 40, r: 1.5, xp: 320, gold: [40, 60], boss: 1, scale: 1.25, kit: 'choir', gib: '#bfe0ff' },
   stag: { name: 'The Cinder Stag', model: 'The Hollow Stag', anim: 'wolf', hp: 3200, spd: 3.0, dmg: 30, r: 1.2, xp: 180, gold: [22, 34], boss: 1, scale: 1.8, kit: 'stag' },
 };
 export const ELITE_AFFIX = {
@@ -238,13 +251,24 @@ export const REGIONS = {
       [['glassmite', 3], ['gspider', 2], ['shardwing', 2], ['lenswraith', 2], ['mirrorwright', 2], ['cgolem', 1]],
       [['glassmite', 2], ['gspider', 3], ['shardwing', 2], ['lenswraith', 2], ['mirrorwright', 2], ['cgolem', 1]],
       [['gspider', 3], ['shardwing', 3], ['lenswraith', 3], ['mirrorwright', 2], ['cgolem', 2], ['glassmite', 2]]],
-    named: ['maiden', 'pgolem', 'shardbeast'], boss: 'colossus', mid: { floor: 3, boss: 'wyrm' }, spawner: 'spire', desert: 1,
+    named: ['maiden', 'pgolem', 'shardbeast'], boss: 'colossus', mid: { floor: 3, boss: 'wyrm' }, spawner: 'spire', desert: 1, next: 'vhalkenn',
     ground: { walk: ['#b89a6a', '#c2a472'], bog: '#2a5a66', specks: ['#d8c08a', '#8ad8e8', '#a08060', '#f0f8ff'], water: '#5ad0e0', fog: '#5a5040', glass: 1 },
   },
+  vhalkenn: {
+    name: 'Vhalkenn', blurb: 'Storm mountains. The wind up here has been taught to sing, and it has not been taught to stop.', floors: 6, style: 'storm', prev: 'glasmuir', storm: 1,
+    mix: [[['sram', 3], ['crow', 4], ['rimebound', 2], ['gharpy', 1]],
+      [['sram', 3], ['crow', 3], ['rimebound', 2], ['gharpy', 2], ['thunderling', 1]],
+      [['sram', 2], ['crow', 3], ['rimebound', 3], ['gharpy', 2], ['thunderling', 2], ['chanter', 1]],
+      [['sram', 2], ['crow', 3], ['rimebound', 2], ['gharpy', 2], ['thunderling', 2], ['chanter', 2], ['cairn', 1]],
+      [['crow', 3], ['rimebound', 3], ['gharpy', 3], ['thunderling', 2], ['chanter', 2], ['cairn', 1]],
+      [['crow', 2], ['rimebound', 3], ['gharpy', 3], ['thunderling', 3], ['chanter', 3], ['cairn', 2]]],
+    named: ['thunderram', 'bellringer', 'rimegiant'], boss: 'choir', spawner: 'eyrie',
+    ground: { walk: ['#565a62', '#5e626a'], bog: '#8e98a8', specks: ['#3a3e46', '#c8d0da', '#4a4e56', '#7a8088'], water: '#10141e', fog: '#1a1e28', snow: 1 },
+  },
 };
-export const REGION_ORDER = ['duhrmarrow', 'brannoch', 'glasmuir'];
+export const REGION_ORDER = ['duhrmarrow', 'brannoch', 'glasmuir', 'vhalkenn'];
 // travel cost: tier 1 of the starter region is free (so a broke wizard can always go)
-export const travelCost = (region, tier) => region === 'glasmuir' ? Math.round(90 + 60 * Math.pow(tier - 1, 1.6)) : region === 'brannoch' ? Math.round(50 + 40 * Math.pow(tier - 1, 1.6)) : tier <= 1 ? 0 : Math.round(30 * Math.pow(tier - 1, 1.6));
+export const travelCost = (region, tier) => region === 'vhalkenn' ? Math.round(140 + 85 * Math.pow(tier - 1, 1.6)) : region === 'glasmuir' ? Math.round(90 + 60 * Math.pow(tier - 1, 1.6)) : region === 'brannoch' ? Math.round(50 + 40 * Math.pow(tier - 1, 1.6)) : tier <= 1 ? 0 : Math.round(30 * Math.pow(tier - 1, 1.6));
 // FOE_HP and FOE_DMG scale every foe (Rod, 2026-12-03: 5% weaker, 10% more damage)
 export const FOE_HP = .95, FOE_DMG = 1.1;
 export const TIER = t => ({ hp: FOE_HP * (1 + .65 * (t - 1)), dmg: FOE_DMG * (1 + .35 * (t - 1)), loot: (t - 1) * .5, gold: 1 + .4 * (t - 1) });
@@ -292,6 +316,9 @@ export const CONTRACTS = [
   { id: 'potionless', text: 'Clear a floor without drinking a potion.', gold: 60, kn: 15 },
   { id: 'wyrm', text: 'Slay the Prism Wyrm.', gold: 260, kn: 60, need: 'glasmuir' },
   { id: 'colossus', text: 'Topple the Glass Colossus.', gold: 360, kn: 90, need: 'glasmuir' },
+  { id: 'eyries', text: 'Break 5 storm eyries in one expedition.', gold: 240, kn: 50, n: 5, need: 'vhalkenn' },
+  { id: 'peak', text: 'Reach the fourth floor of Vhalkenn.', gold: 280, kn: 60, need: 'vhalkenn' },
+  { id: 'choir', text: 'Silence the Wind-Choir.', gold: 480, kn: 120, need: 'vhalkenn' },
 ];
 export const CONTRACT_CUT = .1;
 // Contracts pay 2.5x what they used to, plus a prize. Clearing them without dying builds the guild's trust (a streak); one death wipes it.
