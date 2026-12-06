@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=UnifrakturCook:wght@700&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Marcellus+SC&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a guild of merchant-mages that is openly in it for the money; dry, ledger-like
    PICTURE: the bog owns the screen; plates are small and dark at the edges
@@ -139,8 +139,11 @@ body.menu #toasts{left:calc(var(--sl) + 10px);transform:none;top:auto;bottom:cal
 .sell .nm{flex:1;font-weight:700}
 .bar.focus{box-shadow:0 0 10px #5ab8ff,0 0 3px #bfe6ff inset}
 </style>
+<link rel="stylesheet" href="themes.css">
+<script>try{var u=new URLSearchParams(location.search).get("ui")||localStorage.getItem("ll-ui");if(/^[abc]$/.test(u))document.documentElement.dataset.ui=u}catch(e){}</script>
 </head>
 <body>
+<script>if(document.documentElement.dataset.ui)document.body.classList.add("ui-"+document.documentElement.dataset.ui)</script>
 <canvas id="c"></canvas>
 <div id="vig"></div><div id="hurt"></div>
 <div id="ui"></div>
@@ -150,6 +153,7 @@ body.menu #toasts{left:calc(var(--sl) + 10px);transform:none;top:auto;bottom:cal
     <div class="bar"><i id="mpB" style="background:var(--mana)"></i><span id="mpT"></span></div>
     <div class="bar thin"><i id="xpB" style="background:var(--acc)"></i></div>
     <div id="atk"></div></div>
+  <div id="orbHp"><span id="orbHpT"></span></div><div id="orbMp"><span id="orbMpT"></span></div>
   <div id="where"></div>
   <div id="purse" class="plate gold"></div>
   <button id="pauseB" class="plate">II</button>

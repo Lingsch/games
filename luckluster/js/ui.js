@@ -244,13 +244,15 @@ const hud = {};
 // volume sliders (pause menu and the guild's Services tab)
 export const volumeHTML = () => `<div class="card" style="margin:0"><div class="row"><span style="width:60px">Effects</span><input type="range" min="0" max="100" value="${Math.round((S.settings.sfx ?? .7) * 100)}" data-vol="sfx" style="flex:1"></div>
   <div class="row" style="margin-top:6px"><span style="width:60px">Music</span><input type="range" min="0" max="100" value="${Math.round((S.settings.music ?? .35) * 100)}" data-vol="music" style="flex:1"></div>
-  <div class="row" style="margin-top:6px"><span style="width:60px">Numbers</span><button data-nums class="${S.settings.nums === false ? '' : 'on'}" style="min-height:32px">${S.settings.nums === false ? 'Off' : 'On'}</button></div></div>`;
+  <div class="row" style="margin-top:6px"><span style="width:60px">Numbers</span><button data-nums class="${S.settings.nums === false ? '' : 'on'}" style="min-height:32px">${S.settings.nums === false ? 'Off' : 'On'}</button></div></div>
+  <div class="row" style="margin-top:6px"><span style="width:60px">Interface</span>${[['', 'Current'], ['a', 'Reliquary'], ['b', 'Ledger'], ['c', 'Ember']].map(([k, n]) => `<button data-ui="${k}" class="${(document.body.className.match(/ui-(\w)/) || [])[1] === k || (!k && !/ui-/.test(document.body.className)) ? 'on' : ''}" style="min-height:32px;padding:0 8px">${n}</button>`).join('')}</div>`;
 export function bindVolume(root) {
   root.querySelectorAll('[data-vol]').forEach(el => el.oninput = e => { const k = el.dataset.vol, v = +el.value / 100; S.settings[k] = v; setVolume(k, v); if (k === 'sfx') sfx('ui'); });
   root.querySelectorAll('[data-vol]').forEach(el => el.onchange = () => save());
   root.querySelectorAll('[data-gfx]').forEach(el => el.onclick = () => { S.settings.quality = S.settings.quality === 'low' ? 'high' : 'low'; save(); RD.setQuality(S.settings.quality);
     el.classList.toggle('on', S.settings.quality !== 'low'); el.textContent = S.settings.quality === 'low' ? 'Low' : 'High'; el.nextElementSibling.textContent = S.settings.quality === 'low' ? 'saves battery' : 'shadows, glow, shaped ground (next floor)'; });
   root.querySelectorAll('[data-art]').forEach(el => el.onclick = () => { save(); try { el.dataset.art === 'current' ? localStorage.removeItem('ll-art') : localStorage.setItem('ll-art', el.dataset.art); } catch (e) {} location.href = location.pathname; });
+  root.querySelectorAll('[data-ui]').forEach(el => el.onclick = () => { const k = el.dataset.ui; document.body.classList.remove('ui-a', 'ui-b', 'ui-c'); if (k) document.body.classList.add('ui-' + k); try { k ? localStorage.setItem('ll-ui', k) : localStorage.removeItem('ll-ui'); } catch (e) {} root.querySelectorAll('[data-ui]').forEach(b => b.classList.toggle('on', b === el)); });
   root.querySelectorAll('[data-nums]').forEach(el => el.onclick = () => { S.settings.nums = S.settings.nums === false; save(); el.classList.toggle('on', S.settings.nums); el.textContent = S.settings.nums ? 'On' : 'Off'; });
 }
 // floating damage numbers: a pool of labels placed over the 3D view each frame
@@ -271,6 +273,8 @@ export function tickHud() {
   set('hName', 't', c.name); set('hLvl', 't', 'Level ' + c.level);
   set('hpB', 'w', (P.hp / st.hp * 100).toFixed(1) + '%'); set('hpT', 't', Math.ceil(P.hp) + ' / ' + st.hp);
   set('mpB', 'w', (P.mana / st.mana * 100).toFixed(1) + '%'); set('mpT', 't', Math.floor(P.mana) + ' / ' + st.mana);
+  const hp$ = Math.round(P.hp / st.hp * 100) + '%', mp$ = Math.round(P.mana / st.mana * 100) + '%'; if (hud.hp$ !== hp$) { hud.hp$ = hp$; $('hud').style.setProperty('--hpP', hp$); } if (hud.mp$ !== mp$) { hud.mp$ = mp$; $('hud').style.setProperty('--mpP', mp$); }
+  set('orbHpT', 't', Math.ceil(P.hp)); set('orbMpT', 't', Math.floor(P.mana)); $('orbMp').classList.toggle('focus', !!P.focus); $('orbMp').classList.toggle('dry', P.dry > 0);
   set('xpB', 'w', (c.xp / xpNeed(c.level) * 100).toFixed(1) + '%');
   set('purse', 't', run.purse + ' gold'); set('where', 't', run.regionName + (run.tier > 1 ? ' ' + roman(run.tier) : '') + ' · floor ' + run.floor);
   const boss = G.boss && !G.boss.dead ? G.boss : G.foes.find(e => e.named && !e.dead && e.rise <= 0);

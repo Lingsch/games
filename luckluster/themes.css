@@ -1,0 +1,138 @@
+/* Three interface options for the Crypt look. Each has its own layout as well as its own dress.
+   ui-a Reliquary: orbs and a belt, iron and gold.   ui-b Ledger: the guild's own paper and ink.   ui-c Ember: almost no frame at all. */
+#orbHp,#orbMp{display:none}
+
+/* ================= A. RELIQUARY ================= */
+body.ui-a{--ink:#d8cdb4;--dim:#8f8672;--acc:#c9983a;--line:rgba(201,152,58,.28);--hp:#b3201a;--mana:#2c6fd6}
+body.ui-a{font-family:"Alegreya Sans",sans-serif}
+body.ui-a .plate{background:linear-gradient(#1b1715,#0b0908);border:1px solid #6a4f26;border-radius:3px;box-shadow:inset 0 0 0 1px #000,inset 0 0 0 2px #2c2114,inset 0 14px 18px -14px rgba(201,152,58,.25),0 3px 14px #000;-webkit-backdrop-filter:none;backdrop-filter:none}
+body.ui-a h1,body.ui-a h2,body.ui-a h3{background:linear-gradient(#f3d892,#a87424);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.06em}
+body.ui-a #title h1{font:700 58px UnifrakturCook,Cinzel,serif;letter-spacing:.02em;text-shadow:none;filter:drop-shadow(0 2px 0 #000) drop-shadow(0 0 18px rgba(201,90,20,.55))}
+body.ui-a button{font:700 13px Cinzel,serif;letter-spacing:.08em;text-transform:uppercase;background:linear-gradient(#2a2420,#151210);border:1px solid #6a4f26;border-radius:2px;box-shadow:inset 0 1px 0 rgba(255,220,150,.12),0 1px 0 #000}
+body.ui-a button.pri{background:linear-gradient(#7a1612,#3e0906);color:#f3d892;border-color:#c9983a;box-shadow:inset 0 1px 0 rgba(255,180,150,.25),0 0 12px rgba(160,30,20,.45)}
+body.ui-a button.on{box-shadow:inset 0 0 0 1px #c9983a,inset 0 -3px 0 #c9583a}
+body.ui-a .card{background:linear-gradient(90deg,rgba(201,152,58,.09),rgba(0,0,0,.25));border:1px solid #3a2c18;border-left:3px solid #c9983a;border-radius:2px}
+body.ui-a .tabs{border-bottom:1px solid #6a4f26;background:#0b0908}
+body.ui-a .lab{color:#c9983a}
+body.ui-a .slot,body.ui-a .item{border-radius:2px;background:radial-gradient(#1c1816,#090807);box-shadow:inset 0 0 8px #000}
+body.ui-a .offer{border-radius:2px;background:linear-gradient(#1f1a17,#0d0b0a);box-shadow:inset 0 0 0 1px #000,0 0 14px rgba(0,0,0,.8);text-transform:none;letter-spacing:0}
+body.ui-a .offer p,body.ui-a .offer small{font-family:"Alegreya Sans",sans-serif;text-transform:none;letter-spacing:0}
+body.ui-a #modal{background:radial-gradient(rgba(20,6,4,.55),rgba(0,0,0,.9))}
+/* layout: name top left, orbs and a belt along the bottom */
+body.ui-a #me{position:static;background:none;border:0;box-shadow:none;padding:0;width:auto}
+body.ui-a #me .nm{position:absolute;top:var(--st);left:var(--sl);gap:10px;font-size:13px;color:#f3d892;text-shadow:0 1px 3px #000}
+body.ui-a #me .bar:nth-child(2),body.ui-a #me .bar:nth-child(3){display:none}
+body.ui-a #me .bar.thin{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--sb) + 60px);width:min(300px,52vw);height:5px;border-radius:0;border:1px solid #6a4f26;background:#000;margin:0}
+body.ui-a #atk{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--sb) + 8px);margin:0;padding:5px 8px;gap:5px;background:linear-gradient(#2a2420,#0e0c0b);border:1px solid #6a4f26;box-shadow:inset 0 0 0 1px #000,0 3px 12px #000}
+body.ui-a #atk div{width:38px;height:38px;border-radius:2px;border-color:#4a3a20;background:radial-gradient(#201a16,#070605)}
+body.ui-a #atk .ic{width:24px;height:24px}
+body.ui-a #atk div.sel{box-shadow:0 0 0 1px #f3d892,0 0 12px rgba(255,150,40,.7)}
+body.ui-a #orbHp,body.ui-a #orbMp{display:flex;align-items:center;justify-content:center;position:absolute;bottom:calc(var(--sb) + 6px);width:84px;height:84px;border-radius:50%;font:700 15px Cinzel,serif;color:#fff;text-shadow:0 1px 3px #000,0 0 4px #000;
+  border:3px solid #5a4424;box-shadow:0 0 0 2px #171310,0 0 0 4px #8a6a30,0 4px 16px #000,inset 0 0 18px rgba(0,0,0,.85);overflow:hidden}
+body.ui-a #orbHp{left:calc(50% - 250px);background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.5),transparent 26%),linear-gradient(to top,#d0241c var(--hpP,100%),#120505 var(--hpP,100%))}
+body.ui-a #orbMp{right:calc(50% - 250px);background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.5),transparent 26%),linear-gradient(to top,#2a72e0 var(--mpP,100%),#050912 var(--mpP,100%))}
+body.ui-a #orbMp.focus{box-shadow:0 0 0 2px #171310,0 0 0 4px #9ad0ff,0 0 22px #5ab8ff,inset 0 0 18px rgba(0,0,0,.6)}
+body.ui-a #orbMp.dry{box-shadow:0 0 0 2px #171310,0 0 0 4px #ff5a48,0 0 16px #ff5a48,inset 0 0 18px rgba(0,0,0,.85)}
+@media (max-width:640px){body.ui-a #orbHp,body.ui-a #orbMp{width:66px;height:66px;font-size:13px;bottom:calc(var(--sb) + 156px)}body.ui-a #orbHp{left:calc(var(--sl) + 18px)}body.ui-a #orbMp{right:calc(var(--sr) + 18px)}body.ui-a #swapB{right:calc(var(--sr) + 96px);bottom:calc(var(--sb) + 160px)}body.ui-a #defs{bottom:calc(var(--sb) + 80px)}body.ui-c #defs{bottom:calc(var(--sb) + 100px)}}
+body.ui-a #pots{top:auto;left:50%;transform:translateX(-50%);bottom:calc(var(--sb) + 74px)}
+body.ui-a .pot{border-radius:2px;border:1px solid #6a4f26;background:radial-gradient(#201a16,#070605)}
+body.ui-a #stairB{bottom:calc(var(--sb) + 170px)}body.ui-a #pressB{bottom:calc(var(--sb) + 226px)}
+body.ui-a #defs{bottom:calc(var(--sb) + 150px)}body.ui-a #swapB{bottom:calc(var(--sb) + 290px)}
+body.ui-a .db{border:2px solid #8a6a30;background:radial-gradient(#2a2420,#0a0908);box-shadow:0 0 0 2px #171310,0 3px 10px #000}
+body.ui-a #mini{border-radius:2px;border:1px solid #6a4f26;box-shadow:inset 0 0 0 1px #000,0 0 0 2px #171310;background:rgba(8,6,5,.75)}
+body.ui-a #purse{border-radius:2px}
+body.ui-a #toasts div{text-align:center;font-family:Cinzel,serif;font-size:13px;letter-spacing:.04em}
+body.ui-a .stick{border-color:rgba(201,152,58,.35)}body.ui-a .stick i{background:rgba(201,152,58,.25);border-color:rgba(243,216,146,.5)}
+
+/* ================= B. LEDGER ================= */
+body.ui-b{--ink:#2a1c10;--dim:#6e5a3c;--acc:#8a1c16;--line:rgba(42,28,16,.4);--hp:#8a1c16;--mana:#1f4a7a;--good:#2e6a1c;--bad:#a01810}
+body.ui-b{font:16px/1.35 "IM Fell English",Georgia,serif}
+body.ui-b .plate{color:var(--ink);background:radial-gradient(ellipse at 20% 10%,rgba(255,250,230,.55),transparent 55%),radial-gradient(ellipse at 90% 100%,rgba(150,110,50,.35),transparent 60%),#e6d6b2;border:1px solid #4a3620;border-radius:1px;box-shadow:1px 1px 0 #cdb98a,2px 2px 0 #b9a372,3px 6px 16px rgba(0,0,0,.75);-webkit-backdrop-filter:none;backdrop-filter:none}
+body.ui-b h1,body.ui-b h2,body.ui-b h3,body.ui-b .lab,body.ui-b .offer b,body.ui-b .tip .nm{font-family:"IM Fell English SC","IM Fell English",serif;font-weight:400;letter-spacing:.03em}
+body.ui-b #title h1{font-size:54px;color:#ecdcb4;text-shadow:0 2px 0 #000,0 0 18px rgba(0,0,0,.9)}
+body.ui-b #title p{color:#d8c8a0}
+body.ui-b h2{border-bottom:3px double #4a3620;padding-bottom:3px}
+body.ui-b button{font:400 16px "IM Fell English",serif;color:var(--ink);background:rgba(74,54,32,.08);border:1px solid #4a3620;border-radius:1px;box-shadow:1px 1px 0 rgba(74,54,32,.35)}
+body.ui-b button.pri{color:#f3e6c4;background:radial-gradient(circle at 35% 30%,#b02a20,#7a1410);border:0;border-radius:999px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.18),inset 0 -3px 6px rgba(0,0,0,.35),1px 2px 4px rgba(0,0,0,.5);font-family:"IM Fell English SC",serif;letter-spacing:.05em}
+body.ui-b button.on{box-shadow:inset 0 -3px 0 #8a1c16;background:rgba(138,28,22,.12)}
+body.ui-b .lab{color:#8a1c16;text-transform:none;font-size:14px;border-bottom:1px solid rgba(42,28,16,.3)}
+body.ui-b .card{background:none;border:0;border-bottom:1px dashed rgba(42,28,16,.45);border-radius:0;padding:8px 2px}
+body.ui-b .tabs{border-bottom:3px double #4a3620}
+body.ui-b .tabs button{border:0;box-shadow:none;background:none}
+body.ui-b .tabs button.on{box-shadow:inset 0 -3px 0 #8a1c16;background:none;font-style:italic}
+body.ui-b .gold{color:#7a5608;font-weight:700}body.ui-b .factor{font-style:italic}
+body.ui-b input{color:var(--ink);background:rgba(255,250,230,.5);border:0;border-bottom:1px solid #4a3620;border-radius:0;font-family:"IM Fell English",serif}
+body.ui-b .slot,body.ui-b .item{border-radius:1px;background:#231a12;box-shadow:1px 1px 0 #b9a372}
+body.ui-b .slot{color:#b9a88a}body.ui-b .slot.full{color:#eee4cc}
+body.ui-b .offer{color:var(--ink);border:1px solid #4a3620;border-top:5px solid var(--rc,#4a3620);border-radius:1px;background:rgba(255,250,230,.35);box-shadow:1px 1px 0 #b9a372}
+body.ui-b .offer p{color:var(--ink)}body.ui-b .offer .ic{color:#4a3620}
+body.ui-b .sell.on{background:rgba(138,28,22,.12)}
+body.ui-b #modal{background:rgba(6,4,2,.72)}
+body.ui-b #modal .box{transform:rotate(-.35deg)}
+/* in the field: a slip of paper top left, written in a clerk's hand */
+body.ui-b #me{transform:rotate(-1deg);padding:8px 10px;width:min(230px,50vw)}
+body.ui-b #me .nm{font:400 15px "IM Fell English SC",serif;border-bottom:1px solid rgba(42,28,16,.4);padding-bottom:2px}
+body.ui-b .bar{height:13px;border-radius:0;background:rgba(42,28,16,.08);border:1px solid #4a3620;margin-top:5px}
+body.ui-b .bar i{background-image:repeating-linear-gradient(-55deg,rgba(255,255,255,.22) 0 2px,transparent 2px 5px)}
+body.ui-b .bar span{font:400 11px/11px "IM Fell English",serif;color:#fff8e0;text-shadow:0 0 2px #000,0 0 3px #000}
+body.ui-b .bar.thin{height:4px}
+body.ui-b #atk div{border-radius:1px;border:1px solid #4a3620;background:rgba(42,28,16,.1);color:var(--ink)}
+body.ui-b #atk b{background:rgba(42,28,16,.45)}
+body.ui-b #atk div.sel{box-shadow:0 0 0 2px #8a1c16;border-color:#8a1c16}
+body.ui-b #purse{transform:rotate(1.2deg);color:#7a5608}
+body.ui-b #pauseB{color:var(--ink)}
+body.ui-b #mini{background:#e6d6b2;border:1px solid #4a3620;border-radius:1px;filter:invert(1) sepia(.9) hue-rotate(350deg) saturate(.7) brightness(.92);box-shadow:3px 5px 12px rgba(0,0,0,.6);transform:rotate(1deg)}
+body.ui-b #where{font:italic 400 15px "IM Fell English",serif;color:#e6d6b2}
+body.ui-b .pot{border-radius:1px;background:#e6d6b2;border:1px solid #4a3620;color:var(--ink);box-shadow:2px 3px 8px rgba(0,0,0,.6)}
+body.ui-b .db{background:radial-gradient(circle at 35% 30%,#b02a20,#7a1410);border:0;color:#f3e6c4;box-shadow:inset 0 -3px 6px rgba(0,0,0,.4),2px 3px 8px rgba(0,0,0,.6)}
+body.ui-b .db small{color:#f3e6c4}
+body.ui-b #swapB{background:#e6d6b2;border:1px solid #4a3620}body.ui-b #swapB .ic{color:#8a1c16}
+body.ui-b #toasts div{font-style:italic;transform:rotate(-.6deg)}
+body.ui-b #toasts div.know{color:#8a1c16;border-color:#8a1c16}
+body.ui-b #bossBar{font:400 15px "IM Fell English SC",serif}
+body.ui-b .stick{border-color:rgba(230,214,178,.35)}body.ui-b .stick i{background:rgba(230,214,178,.25);border-color:rgba(230,214,178,.5)}
+
+/* ================= C. EMBER ================= */
+body.ui-c{--ink:#ece6da;--dim:#8f897c;--acc:#ff8a3c;--line:rgba(255,138,60,.3);--hp:#ff4a3a;--mana:#58b8ff}
+body.ui-c .plate{background:rgba(6,6,8,.9);border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);background-image:linear-gradient(90deg,var(--acc),transparent 60%);background-size:100% 1px;background-repeat:no-repeat}
+body.ui-c h1,body.ui-c h2,body.ui-c h3,body.ui-c .lab{font-family:"Marcellus SC",Cinzel,serif;font-weight:400;letter-spacing:.14em}
+body.ui-c #title h1{font-size:46px;letter-spacing:.32em;color:#fff;text-shadow:0 0 28px rgba(255,138,60,.8);margin-right:-.32em}
+body.ui-c button{font:500 13px "Alegreya Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;background:none;border:0;border-bottom:1px solid rgba(255,138,60,.45);border-radius:0;padding:0 12px}
+body.ui-c button.pri{background:var(--acc);color:#120803;border:0;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);font-weight:700;padding:0 20px}
+body.ui-c button.on{box-shadow:none;border-bottom:2px solid var(--acc);color:var(--acc)}
+body.ui-c .card{background:none;border:0;border-left:1px solid rgba(255,138,60,.4);border-radius:0;padding:4px 0 4px 12px;margin-bottom:14px}
+body.ui-c .tabs{border-bottom:0;gap:10px}
+body.ui-c .lab{color:var(--acc);font-size:10px}
+body.ui-c .slot,body.ui-c .item{border-radius:0;border-width:1px;background:rgba(255,255,255,.03);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+body.ui-c .offer{border:0;border-top:2px solid var(--rc,var(--acc));border-radius:0;background:linear-gradient(rgba(255,255,255,.07),rgba(255,255,255,.01));text-transform:none;letter-spacing:0;padding:14px}
+body.ui-c .offer p,body.ui-c .offer small{text-transform:none;letter-spacing:0}
+body.ui-c .offer b{font-family:"Marcellus SC",serif;font-weight:400;letter-spacing:.08em}
+body.ui-c input{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0}
+body.ui-c #modal{background:rgba(0,0,0,.8)}
+/* in the field: nothing but two lines of light under the wizard and a row of diamonds */
+body.ui-c #me{position:static;background:none;padding:0;width:auto;clip-path:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+body.ui-c #me .nm{display:none}
+body.ui-c #me .bar{position:absolute;left:50%;transform:translateX(-50%);width:min(58vw,440px);margin:0;border-radius:0;background:rgba(255,255,255,.12);overflow:visible}
+body.ui-c #me .bar i{box-shadow:0 0 10px currentColor}
+body.ui-c #me .bar:nth-child(2){bottom:calc(var(--sb) + 30px);height:7px;color:#ff4a3a}
+body.ui-c #me .bar:nth-child(3){bottom:calc(var(--sb) + 20px);height:4px;color:#58b8ff}
+body.ui-c #me .bar span{inset:auto;right:calc(100% + 8px);top:-4px;font:500 11px "Alegreya Sans";white-space:nowrap;letter-spacing:.06em}
+body.ui-c #me .bar:nth-child(3) span{display:none}
+body.ui-c #me .bar.thin{left:0;right:0;bottom:0;width:100%;height:2px;transform:none;background:rgba(255,255,255,.06)}
+body.ui-c #atk{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--sb) + 54px);gap:16px;margin:0}
+body.ui-c #atk div{width:32px;height:32px;border-radius:0;transform:rotate(45deg);border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.55)}
+body.ui-c #atk div>*{transform:rotate(-45deg)}body.ui-c #atk b{transform:none}
+body.ui-c #atk div.sel{border-color:var(--acc);box-shadow:0 0 14px rgba(255,138,60,.8)}
+body.ui-c #pots{top:42%;flex-direction:column}
+body.ui-c .pot{border:0;border-left:2px solid var(--acc);border-radius:0;background:linear-gradient(90deg,rgba(0,0,0,.6),transparent)}
+body.ui-c #purse{background:none;clip-path:none;-webkit-backdrop-filter:none;backdrop-filter:none;font:400 15px "Marcellus SC",serif;letter-spacing:.1em;text-shadow:0 1px 4px #000}
+body.ui-c #pauseB{background:none;clip-path:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0}
+body.ui-c #mini{border-radius:50%;width:96px;height:96px;border:1px solid rgba(255,138,60,.6);background:rgba(0,0,0,.5);box-shadow:0 0 14px rgba(255,138,60,.25)}
+body.ui-c #where{font:400 11px "Marcellus SC",serif;letter-spacing:.3em;text-transform:uppercase}
+body.ui-c .db{border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.45);border-radius:0;transform:rotate(45deg);width:50px;height:50px;margin:8px}
+body.ui-c .db>*{transform:rotate(-45deg)}body.ui-c .db b{transform:none}
+body.ui-c #toasts div{background:none;clip-path:none;-webkit-backdrop-filter:none;backdrop-filter:none;text-align:center;font:400 14px "Marcellus SC",serif;letter-spacing:.12em;text-shadow:0 1px 6px #000,0 0 12px #000;border-bottom:1px solid rgba(255,138,60,.5);padding-bottom:6px}
+body.ui-c #bossBar{background:none;clip-path:none;-webkit-backdrop-filter:none;backdrop-filter:none;font:400 13px "Marcellus SC",serif;letter-spacing:.24em;text-transform:uppercase;text-shadow:0 1px 6px #000}
+body.ui-c #bossBar .bar{height:4px;border-radius:0}
+body.ui-c #stairB{bottom:calc(var(--sb) + 150px)}
+body.ui-c .stick{border:1px solid rgba(255,138,60,.3);background:none}body.ui-c .stick i{background:rgba(255,138,60,.2);border:1px solid rgba(255,138,60,.6)}
