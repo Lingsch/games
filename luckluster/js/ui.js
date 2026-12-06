@@ -1,6 +1,6 @@
 // Screens and the HUD: title, character creator, the guild (menus), level-up offers, the return and the fee.
 import { SPELLS, COMBOS, UPGRADES, RUNES, SLOTS, SLOT_NAME, SLOT_ICON, RARITY, UNIQUES, SETS, FAMILIARS, REGIONS, REGION_ORDER, travelCost, FEES, FACTOR, CONTRACTS, CONTRACT_CUT, POTIONS, POTION_SLOTS, RESEARCH, FOES, STREAK, streakTier, contractSlots, CONTRACT_PAY, PRIZES } from './data.js';
-import { S, save, wipe, newMeta, newChar, toast, stats, itemValue, affText, carried, payFee, fillContracts, takeLoan, bankSize, SHELVE_COST, spellKnown, upKnown, xpNeed, refreshMerchant, buyPotion, potionCount, research, runeFound, acceptContract, dropContract, prizeText } from './state.js';
+import { S, save, wipe, newMeta, newChar, toast, stats, itemValue, affText, carried, payFee, fillContracts, takeLoan, bankSize, SHELVE_COST, spellKnown, upKnown, xpNeed, refreshMerchant, buyPotion, potionCount, research, runeFound, acceptContract, dropContract, prizeText, placeOpen, PLACE_NEED, newDoors } from './state.js';
 import { G, startRun, resumeRun, startOffers, takeStart, levelOffers, takeOffer, offerText, roman, defend, descend, startRecall, build, newBuild, selectAttack, manaCost, pressOn, usePotion } from './game.js';
 import * as RD from './render.js';
 import { setVolume, sfx } from './audio.js';
@@ -17,11 +17,11 @@ const on = (sel, ev, f, root = document) => root.querySelectorAll(sel).forEach(e
 
 // ---- title
 export function showTitle() {
-  view.screen = 'title'; $('hud').classList.add('hide'); RD.menu(true);
+  view.screen = 'title'; $('hud').classList.add('hide'); document.body.classList.remove('inroom'); RD.menu(true);
   const has = S.meta && S.char;
   setUI(`<div id="title" class="screen"><h1>Luckluster</h1><p>The Luckluster Clan will bring you back from the dead. They will also send you the bill.</p>
     <div class="row">${has ? `<button class="pri" id="tCont">${S.run ? 'Continue expedition' : 'Continue'}</button>` : ''}<button id="tNew" class="${has ? '' : 'pri'}">${has ? 'New wizard' : 'Join the guild'}</button></div>
-    <p class="dim" style="font-size:12px;margin-top:6px">Build 4.4 · <a href="../" style="color:var(--dim)">Rod's Games</a></p></div>`);
+    <p class="dim" style="font-size:12px;margin-top:6px">Build 4.5 · <a href="../" style="color:var(--dim)">Rod's Games</a></p></div>`);
   $('tNew').onclick = () => { if (has && !confirm('Start over with a new wizard? The guild forgets everything: knowledge, bank and records.')) return; wipe(); S.meta = newMeta(); fillContracts(); showCreator(); };
   if (has) $('tCont').onclick = () => { if (S.run) beginRunView(true); else showGuild(); };
 }
@@ -29,28 +29,34 @@ export function showTitle() {
 // ---- character creator
 const L = () => view.look;
 export function showCreator() {
-  view.screen = 'create'; view.look = view.look || { race: 'human', face: 0, hair: 1, hairStyle: 0, skin: 1, robe: 0, hood: 0 }; RD.menu(true); RD.setHero(L());
+  view.screen = 'create'; view.look = view.look || { v2: 1, race: 'human', face: 0, hair: 1, hairStyle: 0, skin: 1, robe: 0, hood: 1, staff: 0 };
+  if (!$('cName')) { RD.town(true, Object.fromEntries(RD.PLACES.map(P => [P.k, P.k !== 'rewind'])) ); RD.townCreate(true); } RD.setHero(L());
+  const keepTop = $('gBody') ? $('gBody').scrollTop : 0;
   const sw = (k, list, cls = 'sw') => list.map((c, i) => `<button class="${cls} ${L()[k] === i ? 'on' : ''}" data-k="${k}" data-v="${i}" style="background:${Array.isArray(c) ? `linear-gradient(90deg,${c[0]} 60%,${c[2]} 60%)` : c}"></button>`).join('');
-  const b = (k, labels) => labels.map((t, i) => `<button class="${L()[k] === i ? 'on' : ''}" data-k="${k}" data-v="${i}">${t}</button>`).join('');
-  setUI(`<div class="panel plate"><div class="hd"><h2>A new wizard</h2><div class="factor">"Name and face, for the records. We bill the dead by name."</div></div><div class="bd">
-    <div class="lab">Name</div><input id="cName" maxlength="18" placeholder="Name" value="${esc(view.name || '')}">
+  const b = (k, labels) => labels.map(([t, i]) => `<button class="${(L()[k] || 0) === i ? 'on' : ''}" data-k="${k}" data-v="${i}">${t}</button>`).join('');
+  document.body.classList.add('inroom');
+  setUI(`<div id="town"><div class="panel plate" id="tPanel"><div class="hd"><h2>A new wizard</h2><div class="factor">"Name and face, for the records. We bill the dead by name."</div></div><div class="bd" id="gBody">
+    <div class="lab" style="margin-top:0">Name</div><input id="cName" maxlength="18" placeholder="Name" value="${esc(view.name || '')}">
     <div class="lab">People</div><div class="opts">${RD.LOOK.races.map(r => `<button class="${L().race === r ? 'on' : ''}" data-race="${r}">${RD.LOOK.raceName[r]}</button>`).join('')}</div>
-    <div class="lab">Face</div><div class="opts">${b('face', ['Plain', 'Bright', 'Bearded', 'Scarred', 'Old beard', 'Sly'])}</div>
-    <div class="lab">Hair</div><div class="opts">${b('hairStyle', ['Short', 'Long', 'Bun', 'None'])}</div><div class="opts" style="margin-top:6px">${sw('hair', RD.LOOK.hair)}</div>
+    <div class="lab">Hood</div><div class="opts">${b('hood', [['Up', 1], ['Thrown back', 0]])}</div>
+    <div class="lab">Face</div><div class="opts">${b('face', [['Plain', 0], ['Bearded', 2], ['Scarred', 3], ['Old beard', 4], ['Sly', 5]])}</div>
+    <div class="lab">Hair</div><div class="opts">${b('hairStyle', [['Short', 0], ['Long', 1], ['Bun', 2], ['None', 3]])}</div><div class="opts" style="margin-top:6px">${sw('hair', RD.LOOK.hair)}</div>
     <div class="lab">Skin</div><div class="opts">${sw('skin', RD.LOOK.skins[L().race])}</div>
-    <div class="lab">Robe</div><div class="opts">${sw('robe', RD.LOOK.robes, 'sw2')}</div><div class="opts" style="margin-top:6px">${b('hood', ['Bare head', 'Hood'])}</div>
-    </div><div class="ft"><button id="cBack">Back</button><button class="pri" id="cGo">Sign the ledger</button></div></div>`);
+    <div class="lab">Robe</div><div class="opts">${sw('robe', RD.LOOK.robes, 'sw2')}</div>
+    <div class="lab">Staff</div><div class="opts">${b('staff', [['Caged light', 0], ['Crescent', 1], ['Lantern', 2], ['Skull', 3]])}</div>
+    </div><div class="ft"><button id="cBack">Back</button><button class="pri" id="cGo">Sign the ledger</button></div></div></div>`);
+  $('gBody').scrollTop = keepTop;
   $('cName').oninput = e => view.name = e.target.value;
-  on('[data-k]', 'click', e => { const t = e.currentTarget; L()[t.dataset.k] = +t.dataset.v; showCreator(); }, ui);
+  on('[data-k]', 'click', e => { const t = e.currentTarget; L()[t.dataset.k] = +t.dataset.v; if (/face|hair/.test(t.dataset.k) && L().hood) L().hood = 0; showCreator(); }, ui);
   on('[data-race]', 'click', e => { L().race = e.currentTarget.dataset.race; L().skin = 0; showCreator(); }, ui);
   $('cBack').onclick = showTitle;
-  $('cGo').onclick = () => { const n = (view.name || '').trim() || 'Nameless'; S.meta = S.meta || newMeta(); S.char = newChar(n, { ...L() }); fillContracts(); save(); toast('Welcome to the Luckluster Clan. Your first expedition is on the house. The second one is not.'); showGuild(); };
+  $('cGo').onclick = () => { const n = (view.name || '').trim() || 'Nameless'; S.meta = S.meta || newMeta(); S.char = newChar(n, { ...L() }); fillContracts(); newDoors(); save(); RD.townCreate(false); toast('Welcome to the Luckluster Clan. Your first expedition is on the house. The second one is not.'); showGuild('rewind'); };
 }
 
 // ---- the guild
 // ---- the guild: a street of buildings (render.js draws it). Tap a building, or a name in the bar, to go in.
 const PLACE_OF = { go: 'gate', gear: 'vault', jobs: 'board', rec: 'records', svc: null, town: null };
-const placeLocked = P => P.lv && S.meta.glvl < P.lv;
+const placeLocked = P => !placeOpen(P.k);
 export function showGuild(tab, keep = true) {
   const c = S.char, first = view.screen !== 'guild' || !$('town');
   if (tab !== undefined && tab !== null) { const p = tab in PLACE_OF ? PLACE_OF[tab] : tab; if (p !== view.place) { view.place = p; keep = false; } }
@@ -59,11 +65,12 @@ export function showGuild(tab, keep = true) {
   if (first) { RD.town(true, lockedMap()); RD.setHero(c.look); RD.townGo(view.place || 'rewind', true); setUI(townHTML()); bindTown(); }
   else RD.town(true, lockedMap());
   RD.townGo(view.place); renderTop(); renderPlace(keep);
+  const nd = newDoors(); if (nd.length) { nd.forEach(t => toast(t, 'know')); save(); RD.town(true, lockedMap()); renderTop(); }
 }
 const lockedMap = () => Object.fromEntries(RD.PLACES.filter(placeLocked).map(P => [P.k, 1]));
 function townHTML() {
   return `<div id="town"><div id="tTop" class="plate"></div><div id="tLabels">${RD.PLACES.map(P => `<button class="tLab" data-place="${P.k}">${P.name.replace('The ', '')}</button>`).join('')}</div>
-    <div id="tBar">${RD.PLACES.map(P => `<button data-place="${P.k}">${P.name.replace('The ', '').replace(' & Map Room', '')}</button>`).join('')}</div>
+    <div id="tBark" class="hide"></div><div id="tBar">${RD.PLACES.map(P => `<button data-place="${P.k}">${P.name.replace('The ', '').replace(' & Map Room', '')}</button>`).join('')}</div>
     <div class="panel plate hide" id="tPanel"><div class="hd"><button id="tClose" class="tClose">‹ Street</button><h2 id="tName"></h2><div class="factor" id="tSay"></div></div><div class="bd" id="gBody"></div><div class="ft" id="gFoot"></div></div></div>`; }
 function renderTop() { const m = S.meta, c = S.char, say = FACTOR[(m.returns + m.deaths) % FACTOR.length];
   $('tTop').innerHTML = `<div class="row" style="flex-wrap:nowrap"><div style="flex:1;min-width:0"><b>${esc(c.name)}</b> <span class="dim">level ${c.level} · guild ${m.glvl}</span><div class="factor tq">"${say}"</div></div>
@@ -71,7 +78,7 @@ function renderTop() { const m = S.meta, c = S.char, say = FACTOR[(m.returns + m
   $('gSet').onclick = settingsModal;
   ui.querySelectorAll('#tBar [data-place]').forEach(b => { const P = RD.PLACES.find(q => q.k === b.dataset.place); b.classList.toggle('on', P.k === view.place); b.classList.toggle('locked', !!placeLocked(P)); });
 }
-function goPlace(k) { const P = RD.PLACES.find(q => q.k === k); if (placeLocked(P)) { RD.townGo(k); toast(`${P.name} opens at guild level ${P.lv}. The doors are boarded until then.`); return; } sfx('ui'); showGuild(k, false); }
+function goPlace(k) { const P = RD.PLACES.find(q => q.k === k); if (placeLocked(P)) { RD.townGo(k); toast(PLACE_NEED[P.k].no); return; } sfx('ui'); showGuild(k, false); }
 function renderPlace(keep) {
   const pan = $('tPanel'), bodyEl = $('gBody'), top = keep && bodyEl ? bodyEl.scrollTop : 0; document.body.classList.toggle('inroom', !!view.place);
   if (!view.place) { pan.classList.add('hide'); return; }
@@ -91,7 +98,24 @@ function bindTown() {
   addEventListener('pointerup', e => { if (!down || view.screen !== 'guild') { down = null; return; } const d = down; down = null; if (d.moved) return; const P = RD.townPick(e.clientX, e.clientY); if (P) goPlace(P.k); });
   cv.addEventListener('wheel', e => { if (view.screen === 'guild' && !view.place) RD.townScroll((e.deltaX || e.deltaY) * .02); }, { passive: true });
 }
+// what the street says when it thinks you are not listening
+const BARKS = {
+  rewind: ['"Mind the circle. It is still warm from the last one."', '"You were only dead a moment. We charge by the moment."', '"Hold still next time. It rewinds cleaner."'],
+  gate: ['"Out is free. Back is where we make our money."', '"Road\'s open. It usually is, in that direction."', '"Try to die somewhere we can reach."'],
+  vault: ['...', '*the keeper counts something you cannot see*'], records: ['"Every death has a page. Some of you have chapters."', '"Quiet, please. The dead are being filed."'],
+  board: ['"Fresh work on the board. The pay is fair. Fair to us."', '"Sign anywhere. It all binds the same."', '"The last wizard on that contract left his boots. Good boots."'],
+  apoth: ['"Red for the body, blue for the mind. Gold for me."', '"No refunds for the dead. You come back, the potion does not."'],
+  count: ['"Interest is just patience, with teeth."', '"We never lose a debtor. That is rather the point of the rewind."', '"Your account is open. It is always open."'],
+  archive: ['"A rune you do not want is a rune someone will pay to forget."', '"Shh. Some of these are still listening."'], merchant: ['"Barely used. The last owner barely lasted."', '"Everything here came back from somewhere. Unlike its owner."'],
+  tf0: ['"Third death this week. I am beginning to think it is me."', '"Seventy-five in a hundred to walk home alive. Daylight robbery."'], tf1: ['"Brannoch again. I can still smell the smoke."', '"If the stag comes for you, do not run in a straight line."'],
+  tf2: ['"I owe them more than I am worth. They find that funny."', '"Glass in the boots. Glass in everything."'], tf3: ['"Mind your backs. Dead man\'s gear coming through."', '"Vault\'s full again. It is always full again."'],
+  tf4: ['"Lamps lit. Guild likes to see who is leaving."'], tf5: ['*bones click as it passes*'], tf6: ['"They rewound my brother nine times. He stopped thanking them at four."', '"Fee day. Hide your rings."'], tf7: ['"Ash on the step again. That will be the new one."', '"They track it in from everywhere they die."'],
+};
 export function tickTown() { if (view.screen !== 'guild' || !$('tLabels')) return; const hideAll = !!view.place;
+  const bk = $('tBark'), now = performance.now(); if (bk) { if (hideAll) { bk.classList.add('hide'); view.bark = null; }
+    else { if (!view.bark && now > (view.barkAt || now + 1500 * !view.barkAt)) { const sp = RD.townSpeakers().filter(q => BARKS[q.id] && q.id !== view.lastBark); if (sp.length) { const q = sp[(Math.random() * sp.length) | 0], L = BARKS[q.id]; view.bark = { id: q.id, until: now + 4200 }; view.lastBark = q.id; bk.textContent = L[(Math.random() * L.length) | 0]; } view.barkAt = now + 6500 + Math.random() * 3500; }
+      if (!view.barkAt) view.barkAt = now + 1500;
+      if (view.bark) { const q = RD.townSpeakers().find(q => q.id === view.bark.id), p = q && now < view.bark.until ? RD.townPoint(q.x, q.y, q.z) : null; if (!p) { view.bark = null; bk.classList.add('hide'); } else { bk.classList.remove('hide'); bk.style.transform = `translate(${Math.max(110, Math.min(innerWidth - 110, p[0]))}px,${p[1]}px) translate(-50%,-100%)`; } } } }
   ui.querySelectorAll('.tLab').forEach(el => { const P = RD.PLACES.find(q => q.k === el.dataset.place), p = hideAll ? null : RD.townLabel(P);
     if (!p || p[0] < -80 || p[0] > innerWidth + 80) { el.style.display = 'none'; return; } el.style.display = ''; el.classList.toggle('locked', !!placeLocked(P)); el.style.transform = `translate(${p[0]}px,${p[1]}px) translate(-50%,-50%)`; }); }
 function tabRewind() { const c = S.char, m = S.meta, b = c.build, st = stats();
@@ -114,7 +138,7 @@ function tabGo() {
       <div style="margin-top:8px">Travel: <b class="gold">${cost ? cost + ' gold' : 'free'}</b></div></div>`; }
   const reg = open(view.reg) ? view.reg : 'duhrmarrow', tier = view.tiers[reg] || 1, cost = travelCost(reg, tier), can = m.gold >= cost;
   h += `<div class="card"><h3>Your wizard</h3>${b ? `<div class="dim">Carries a developed build into the field: ${buildLine(b)}</div>` : `<div class="dim">Freshly rewound. The guild will apply its mark and you will choose your runes at the start.</div>`}
-    ${potionRow()}
+    ${placeOpen('apoth') ? potionRow() : ''}
     <div class="dim" style="margin-top:6px">Everything you carry home is charged: ${FEES.death * 100}% if you die, ${FEES.recall * 100}% if you recall, ${FEES.finish * 100}% if you finish a region.</div></div>`;
   $('gBody').innerHTML = h;
   $('gFoot').innerHTML = `<button id="gMenu">Title</button><button class="pri" id="gGo" ${can ? '' : 'disabled'}>Depart for ${REGIONS[reg].name}</button>`;

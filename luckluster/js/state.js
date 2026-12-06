@@ -209,3 +209,17 @@ export function payFee(sum, sold, fromBank) {
 export function refreshMerchant(r = Math.random) { if (S.meta.glvl < 3) return; S.meta.merchant = []; for (let i = 0; i < 4; i++) S.meta.merchant.push(genItem(r, Math.max(1, S.meta.cleared.duhrmarrow || 1), 1)); }
 export function takeLoan() { const lv = Math.min(LOAN.amount.length, S.meta.glvl) - 1, a = LOAN.amount[lv]; S.meta.gold += a; S.meta.debt += Math.round(a * (1 + LOAN.rate)); save(); return a; }
 export const SHELVE_COST = 40;
+
+// ---- the guild's doors (Rod, 2026-12-05): a new wizard has the Rewind Chamber and the Gate. Everything else is earned.
+export const PLACE_NEED = {
+  vault: { ok: m => m.returns >= 1, no: 'The Vault keeps nothing for a wizard who has brought nothing back.', yes: 'You came back. The Vault has opened an account in your name.' },
+  records: { ok: m => m.deaths >= 1, no: 'The Hall of Records has no page for you. You have not died yet.', yes: 'Your first death is on file. The Hall of Records is open to you.' },
+  apoth: { ok: m => m.returns >= 2, no: 'The Apothecary does not sell to strangers. Come back a little more often.', yes: 'The Apothecary has decided you will live long enough to be a customer.' },
+  board: { ok: m => m.returns >= 3, no: 'The Contract Hall gives work to wizards the guild knows. It does not know you yet.', yes: 'The guild knows your name now. The Contract Hall will give you work.' },
+  count: { ok: m => m.returns >= 4 || m.debt > 0, no: 'The Counting House does not open a ledger for so little.', yes: 'The Counting House has opened a ledger in your name. This is not a kindness.' },
+  archive: { ok: m => m.glvl >= 2, no: 'The Archive is shut. The guild has not learned enough from you to fill it.', yes: 'The Archive has unbarred its doors.' },
+  merchant: { ok: m => m.glvl >= 3, no: 'The Merchant has not come to this street yet. He follows the money.', yes: 'The Merchant has set up his stall.' },
+};
+export const placeOpen = k => !PLACE_NEED[k] || !!PLACE_NEED[k].ok(S.meta);
+// doors that opened since the last look (announced once)
+export function newDoors() { const m = S.meta, first = !m.opened, out = []; m.opened = m.opened || {}; for (const k in PLACE_NEED) if (placeOpen(k) && !m.opened[k]) { m.opened[k] = 1; if (!first || (m.returns + m.deaths) <= 1) out.push(PLACE_NEED[k].yes); } return out; }

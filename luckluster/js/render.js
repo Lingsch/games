@@ -257,7 +257,7 @@ export const LOOK = {
 };
 export function heroGeo(look) {
   const L = look, race = L.race || 'human', face = LOOK.faces[L.face || 0], rb = LOOK.robes[L.robe || 0], skin = (LOOK.skins[race] || LOOK.skins.human)[L.skin || 0];
-  if (CRYPT) return CR.bake(CR.wizard(rb[0], rb[1], rb[2], skin), 1);
+  if (CRYPT) return CR.bake(CR.wizard(rb[0], rb[1], rb[2], skin, L), 1);
   setStyle(sty(.4, { race: race === 'human' ? null : race }, 1));
   const hs = LOOK.hairStyles[L.hairStyle || 0];
   const fig = folk({ robe: 1, c1: rb[0], c2: rb[1], c3: rb[2], skin, hair: LOOK.hair[L.hair || 0], hairStyle: hs === 'short' ? undefined : hs, beard: face.beard, beardC: LOOK.hair[L.hair || 0], jaw: face.jaw, brow: face.brow, mouth: face.mouth, scar: face.scar, iris: '#3a5a8a', right: 'staff', mantle: rb[1], hat: L.hood ? 'hood' : undefined, hatC: rb[1] });
@@ -702,15 +702,18 @@ export function frameMenu(t) {
 
 // ======================================================================================================
 // THE GUILD STREET: the guild as a row of buildings at night. Swipe along it; tap a building and the camera glides to its door.
-const TW = { on: false, built: false, objs: [], camX: 0, tgtX: 0, place: null, zoom: 0, lights: [], flames: [], locked: {} };
+const TF = [];   // the people walking the street
+const TW = { hx: 1.2, hrest: 1.2, hsp: 7, hph: 0, create: false, on: false, built: false, objs: [], camX: 0, tgtX: 0, place: null, zoom: 0, lights: [], flames: [], locked: {} };
 export const PLACES = CR.GUILD_PLACES;
 const NPC_AT = { rewind: [-2.5, 1.3], board: [-.1, 1.4], records: [-1.6, 1.9], vault: [-1.7, 1.3], apoth: [-.2, 1.4], count: [1.0, 1.4], archive: [-1.0, 1.3], merchant: [-.6, .6], gate: [-2.1, 1.3] };
 function townBuild() {
-  const find = (g, ox) => { g.updateMatrixWorld(true); const v = new THREE.Vector3(); g.traverse(o => { if (!o.isMesh || !o.material.isMeshBasicMaterial) return; const c = '#' + o.material.color.getHexString();
-    if (c === '#ffc070') { o.getWorldPosition(v); TW.lights.push({ x: v.x + ox, y: v.y, z: v.z, col: '#ffa850', p: 7, lantern: 1 }); }
-    else if (c === '#2a9a88' && o.geometry.type === 'CylinderGeometry') { o.getWorldPosition(v); TW.lights.push({ x: v.x + ox, y: v.y, z: v.z + 1.5, col: '#5affd8', p: 14 }); } }); };
+  const find = (g, ox, pk) => { g.updateMatrixWorld(true); const v = new THREE.Vector3(); g.traverse(o => { if (!o.isMesh || !o.material.isMeshBasicMaterial) return; const c = '#' + o.material.color.getHexString();
+    if (c === '#ffc070') { o.getWorldPosition(v); TW.lights.push({ x: v.x + ox, y: v.y, z: v.z, col: '#ffa850', p: 7, lantern: 1, k: pk }); }
+    else if (c === '#2a9a88' && o.geometry.type === 'CylinderGeometry') { o.getWorldPosition(v); TW.lights.push({ x: v.x + ox, y: v.y, z: v.z + 1.5, col: '#5affd8', p: 14, k: pk }); } }); };
   const mk = (key, g, anim = AMP.prop, max = 2) => { const w = new THREE.Group(); w.add(g); makeKind(key, CR.bake(w, 1), anim[0], anim[1], anim[2], max); R.kinds[key].static = 0; };
-  for (const P of PLACES) { const g = CR.building(P.k, 0); find(g, P.x); mk('b:' + P.k, g); if (P.lv) mk('b:' + P.k + '#L', CR.building(P.k, 1)); mk('npc:' + P.k, CR.guildfolk(P.k), AMP.person); }
+  for (const P of PLACES) { const g = CR.building(P.k, 0); find(g, P.x, P.k); mk('b:' + P.k, g); if (P.k !== 'rewind' && P.k !== 'gate') mk('b:' + P.k + '#L', CR.building(P.k, 1)); mk('npc:' + P.k, CR.guildfolk(P.k), AMP.person); }
+  TW.x1 = PLACES[PLACES.length - 1].x + 6; for (let i = 0; i < CR.TOWNSFOLK; i++) { mk('tf:' + i, CR.townsfolk(i), AMP.person); TF.push({ id: 'tf' + i, k: 'tf:' + i, x: -5 + Math.random() * (TW.x1 + 5), z: 3.6 + (i % 4) * .42, dir: i % 2 ? 1 : -1, spd: i === 4 ? .7 : 1 + (i % 3) * .25, wait: 0, ph: i * 1.7, look: 0 }); }
+  TW.crow = foeKind('Stormcrow', 'wasp', 0);
   mk('t:sky', CR.skyline(), AMP.prop, 1); const bz = new THREE.Group(); bz.add(CR.scenery('brazier', 'marsh')); mk('t:braz', bz, AMP.prop, 16);
   for (let i = 0; i < PLACES.length - 1; i++) TW.flames.push({ x: PLACES[i].x + 4.75, y: 1.42, z: 3.2 });
   // the street: cobbles in the light, a gutter, the kerb under the buildings
@@ -727,8 +730,14 @@ export function town(on, locked = {}) {
   if (!on) return townOff(); clearLevel(); R.menu = true; TW.locked = locked; if (!TW.built) townBuild(); TW.on = true; for (const o of TW.objs) o.visible = true;
   if (R.kinds.stage) R.kinds.stage.mesh.count = R.kinds.stage.ol.count = 0;
   R.scene.background.set('#070812'); R.scene.fog.color.set('#0b0d18'); applyLight(); }
-function townOff() { TW.on = false; applyLight(); for (const o of TW.objs) o.visible = false; for (const k in R.kinds) if (/^(b:|npc:|t:)/.test(k)) R.kinds[k].mesh.count = R.kinds[k].ol.count = 0; }
-export function townGo(place, snap) { TW.place = place; const P = PLACES.find(p => p.k === place); if (P) TW.tgtX = P.x; if (snap) TW.camX = TW.tgtX; }
+function townOff() { TW.on = false; TW.create = false; applyLight(); for (const o of TW.objs) o.visible = false; for (const k in R.kinds) if (/^(b:|npc:|t:|tf:|f:Stormcrow)/.test(k)) R.kinds[k].mesh.count = R.kinds[k].ol.count = 0; }
+const heroSpot = P => P.x + (P.k === 'merchant' ? 1.6 : .9);
+export function townGo(place, snap) { TW.place = place; const P = PLACES.find(p => p.k === place); if (P) { TW.tgtX = P.x; TW.hsp = Math.max(7, Math.abs(heroSpot(P) - TW.hx) / .9); if (snap) TW.hx = TW.hrest = heroSpot(P); } if (snap) TW.camX = TW.tgtX; }
+export function townCreate(on) { TW.create = on; if (on) { TW.place = null; TW.hx = TW.hrest = PLACES[0].x + 1.2; TW.tgtX = TW.camX = TW.hx; } }
+export function townPoint(x, y, z) { const v = new THREE.Vector3(x, y, z).project(R.cam); return v.z > 1 ? null : [(v.x * .5 + .5) * innerWidth, (-v.y * .5 + .5) * innerHeight]; }
+// who is near enough to the middle of the picture to be heard
+export function townSpeakers() { const out = [], x = TW.camX; for (const P of PLACES) { const n = NPC_AT[P.k]; if (n && !TW.locked[P.k] && Math.abs(P.x + n[0] - x) < 9) out.push({ id: P.k, x: P.x + n[0], y: 2.25, z: n[1] }); }
+  for (const f of TF) if (Math.abs(f.x - x) < 9) out.push({ id: f.id, x: f.x, y: 2.2, z: f.z }); return out; }
 export function townScroll(dx) { const max = PLACES[PLACES.length - 1].x; TW.tgtX = Math.max(-2, Math.min(max + 2, TW.tgtX + dx)); }
 export const townCam = () => TW.camX;
 export function townPick(sx, sy) { const ndc = new THREE.Vector2(sx / innerWidth * 2 - 1, -sy / innerHeight * 2 + 1), rc = new THREE.Raycaster(); rc.setFromCamera(ndc, R.cam); const hit = new THREE.Vector3();
@@ -737,18 +746,30 @@ export function townLabel(P) { const v = new THREE.Vector3(P.x, -.2, 3.4).projec
 function frameTown(t) {
   uTime.value = t; const c = R.cam, w = innerWidth, h = innerHeight, por = h > w, inRoom = !!TW.place;
   const dt = Math.min(.05, t - (TW.lt || t)); TW.lt = t; TW.camX += (TW.tgtX - TW.camX) * Math.min(1, dt * 4); TW.zoom += ((inRoom ? 1 : 0) - TW.zoom) * Math.min(1, dt * 3.5); const z = TW.zoom, x = TW.camX;
-  if (inRoom) { if (por) c.setViewOffset(w, h, 0, h * .3, w, h); else c.setViewOffset(w, h, w * (w > 900 ? .19 : .23), 0, w, h); } else c.clearViewOffset();
+  c.clearViewOffset();
+  if (inRoom || TW.create) { if (por) c.setViewOffset(w, h, 0, h * .3, w, h); else c.setViewOffset(w, h, w * (w > 900 ? .19 : .23), 0, w, h); }
   const far = por ? 23 : 16.5, near = por ? 14 : 13.5, dist = far + (near - far) * z;
   const cy = por ? 2.6 : 5.5, ly = por ? 2.3 : 3.6;
-  c.position.set(x, 4.8 + (cy - 4.8) * z, dist); c.lookAt(x, 3.4 + (ly - 3.4) * z, 0); R.torch.position.set(x, 3, 4); R.torch.intensity = 6;
+  if (TW.create) { c.position.set(TW.hx + .4, 2.6, por ? 9.8 : 9.2); c.lookAt(TW.hx, 1.5, 2.5); } else { c.position.set(x, 4.8 + (cy - 4.8) * z, dist); c.lookAt(x, 3.4 + (ly - 3.4) * z, 0); }
+  R.torch.position.set(TW.create ? TW.hx : x, 3, 4); R.torch.intensity = TW.create ? 9 : 6;
   sunAt(x, 0);
   draw('t:sky', x * .55 - 10, 0, -26, 0, 1.15);
-  for (const P of PLACES) { if (Math.abs(P.x - x) > 30) continue; const L = P.lv && TW.locked[P.k]; draw('b:' + P.k + (L ? '#L' : ''), P.x, 0, 0, 0, 1);
-    const n = NPC_AT[P.k]; if (n && !L) draw('npc:' + P.k, P.x + n[0], 0, n[1], Math.sin(t * .3 + P.x) * .3, 1, t * .7 + P.x, 0, 0, 0); }
-  for (const f of TW.flames) if (Math.abs(f.x - x) < 26) { draw('t:braz', f.x, 0, f.z, 0, 1); fx.flame(f.x, f.z, .85 + .1 * Math.sin(t * 9 + f.x), '#ff8a3c', 1.42); light(f.x, 2.1, f.z, '#ff8a3c', 9 * (.8 + .2 * Math.sin(t * 11 + f.x))); }
-  for (const L of TW.lights) if (Math.abs(L.x - x) < 20) light(L.x, L.y, L.z + .4, L.col, L.p * (L.lantern ? .85 + .15 * Math.sin(t * 13 + L.x) : 1));
-  const P = PLACES.find(p => p.k === TW.place); if (P && R.kinds.hero) draw('hero', P.x + (P.k === 'merchant' ? 1.6 : .9), 0, 2.4, -.35, 1, t * .8, 0, 0, 0);
-  else if (R.kinds.hero) { const R0 = PLACES[0]; draw('hero', R0.x + 1.2, 0, 2.6, -.2, 1, t * .8, 0, 0, 0); }
+  // the wizard walks to wherever you tapped
+  const P = PLACES.find(p => p.k === TW.place), tgt = P ? heroSpot(P) : TW.hrest, dh = tgt - TW.hx, walking = Math.abs(dh) > .05;
+  if (walking) { TW.hx += Math.sign(dh) * Math.min(Math.abs(dh), TW.hsp * dt); TW.hph += dt * 13; } else TW.hrest = TW.hx;
+  for (const P of PLACES) { if (Math.abs(P.x - x) > 30) continue; const L = TW.locked[P.k] && R.kinds['b:' + P.k + '#L']; draw('b:' + P.k + (L ? '#L' : ''), P.x, 0, 0, 0, 1);
+    const n = NPC_AT[P.k]; if (n && !L) { const nx = P.x + n[0], near = Math.abs(TW.hx - nx) < 4.5, here = TW.place === P.k;   // clerks watch you pass, and talk with their hands
+      const ry = near ? Math.atan2(TW.hx - nx, 2.5 - n[1]) : Math.sin(t * .3 + P.x) * .5, at = here ? .35 + .35 * Math.sin(t * 2.2) : Math.pow(Math.max(0, Math.sin(t * .45 + P.x * 1.3)), 8) * .8;
+      draw('npc:' + P.k, nx, 0, n[1], ry, 1, t * .7 + P.x, 0, at, 0); }
+    if (!L) for (let j = 0; j < 3; j++) { const ph = (t * .12 + j / 3 + P.x * .37) % 1; fx.smoke(P.x + 2.6 + ph * 1.2, 6.6 + ph * 3.2, -2.4, 1 + ph * 1.6, '#4a4a56', .32 * (1 - ph) * Math.min(1, ph * 6), j + P.x); } }
+  if (!TW.create) for (const f of TF) { if (f.wait > 0) f.wait -= dt; else { f.x += f.dir * f.spd * dt; f.ph += dt * f.spd * 5.5; if (f.x < -6) f.dir = 1; if (f.x > TW.x1) f.dir = -1; if (Math.random() < dt * .07) { f.wait = 2 + Math.random() * 4; f.look = Math.random() < .6 ? Math.PI : 0; } }
+    if (Math.abs(f.x - x) < 24) draw(f.k, f.x, 0, f.z, f.wait > 0 ? f.look : f.dir * 1.5708, 1, f.ph, f.wait > 0 ? 0 : 1, 0, 0); }
+  if (TW.crow) for (let i = 0; i < 3; i++) { const cx = x - 26 + ((t * (2.4 + i * .5) + i * 23) % 52); draw(TW.crow, cx, 8.5 + i * 1.1 + Math.sin(t * 1.3 + i) * .5, -4 - i * 2, 1.5708, 1, t * 9 + i, 1, 0, 0); }
+  for (const f of TW.flames) if (Math.abs(f.x - x) < 26) { draw('t:braz', f.x, 0, f.z, 0, 1); fx.flame(f.x, f.z, .85 + .1 * Math.sin(t * 9 + f.x), '#ff8a3c', 1.42); light(f.x, 2.1, f.z, '#ff8a3c', 9 * (.8 + .2 * Math.sin(t * 11 + f.x)));
+    for (let j = 0; j < 3; j++) { const ph = (t * .5 + j / 3 + f.x) % 1; fx.glow(f.x + Math.sin(ph * 9 + j) * .25, 1.6 + ph * 2.2, f.z, .05, '#ffb060', 1 - ph); } }
+  for (const L of TW.lights) if (Math.abs(L.x - x) < 20 && !TW.locked[L.k]) { light(L.x, L.y, L.z + .4, L.col, L.p * (L.lantern ? .85 + .15 * Math.sin(t * 13 + L.x) : 1));
+    if (L.lantern) fx.glow(L.x + Math.sin(t * 2.3 + L.x) * .3, L.y + Math.cos(t * 3.1 + L.x) * .2, L.z + .3, .035, '#ffe6b0', .9); }   // a moth at every lamp
+  if (R.kinds.hero) draw('hero', TW.hx, 0, walking ? 2.7 : 2.5, walking ? Math.sign(dh) * 1.5708 : TW.create ? Math.sin(t * .5) * .8 : P ? -.35 : -.2, 1, walking ? TW.hph : t * .8, walking ? 1 : 0, 0, 0);
   endKinds(); for (const k in FX) { const Q = FX[k]; Q.mesh.count = Q.n; if (Q.n) { upd(Q.mesh.instanceMatrix, Q.n, 16); upd(Q.mesh.instanceColor, Q.n, 3); } }
   endSprites(); placeLights(x, 2); out(c, 0); beginKinds(); for (const k in FX) FX[k].n = 0; for (const k in SPR) SPR[k].n = 0; c.clearViewOffset();
 }

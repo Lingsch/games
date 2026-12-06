@@ -37,7 +37,7 @@ function skull(p, r, c = BONE, eye = '#ff3a1a') { add(p, sp(r), c, 0, 0, 0, 0, 0
   for (const s of [-1, 1]) { add(p, sp(r * .27, 8, 6), '#050404', s * r * .36, r * .05, r * .8); add(p, sp(r * .09, 6, 6), G(eye), s * r * .36, r * .05, r * .9); } add(p, co(r * .1, r * .22, 3), '#050404', 0, -r * .3, r * .92, Math.PI); }
 
 // ---- the wizard: hooded, layered, carrying an iron staff with a coal in a cage. The robe takes the colours chosen in the creator.
-export function wizard(robe, trim, glow, skin) { const g = new T.Group(), c1 = mute(robe, .7, .36), c2 = mute(robe, .6, .5), tr = mute(trim, .8, .55);
+export function wizard(robe, trim, glow, skin, L = {}) { const g = new T.Group(), race = L.race || 'human', bare = L.v2 && !L.hood, eyeG = race === 'sallow' ? '#b8ffd8' : '#cfe6ff', c1 = mute(robe, .7, .36), c2 = mute(robe, .6, .5), tr = mute(trim, .8, .55);
   for (const s of [-1, 1]) { const f = limb(g, s > 0 ? 2 : 1, s > 0 ? 12 : 11, s * .11, .86, 0, .42, .4, .07, c1, LEATHER); add(f, sp(.07, 10, 8), LEATHER, 0, -.42, .05, 0, 0, 0, 1, .7, 1.7); }
   add(g, lt([[.5, .04], [.47, .1], [.4, .34], [.31, .72], [.25, 1.0], [.27, 1.24], [.2, 1.46]], 28), c1);                    // the robe
   add(g, lt([[.53, .02], [.5, .06], [.46, .2]], 28), tr);
@@ -45,11 +45,28 @@ export function wizard(robe, trim, glow, skin) { const g = new T.Group(), c1 = m
   add(g, to(.275, .03), LEATHER, 0, .98, 0, Math.PI / 2); add(g, bx(.09, .08, .03), GOLD, 0, .98, .28); add(g, sp(.07, 8, 6), LEATHER, .26, .88, .12);
   add(g, bx(.16, .2, .07), '#4a1418', -.27, .86, .1, 0, -.4, .1); add(g, bx(.15, .19, .075), '#c8bc98', -.275, .86, .1, 0, -.4, .1); add(g, bx(.03, .03, .08), GOLD, -.27, .86, .14, 0, -.4, .1);   // the ledger at his hip
   const cl = J(g, 15, 0, 1.4, -.2); add(cl, bx(.56, 1.15, .03), shade(c2, .8), 0, -.58, -.02, .08); for (let i = 0; i < 4; i++) add(cl, co(.07, .2, 4), shade(c2, .8), -.21 + i * .14, -1.2, -.07, Math.PI, 0, 0, 1, 1, .3);   // a cloak that lifts as he moves
-  const h = J(g, 5, 0, 1.63, 0); add(h, new T.SphereGeometry(.2, 22, 16, .7, 6.283 - 1.4), c2, 0, 0, -.02, 0, Math.PI / 2, 0, 1.08, 1.18, 1.2); add(h, co(.12, .34, 8), c2, 0, .12, -.24, -2.0);
-  add(h, sp(.15, 14, 10), '#030304', 0, -.01, .0); add(h, sp(.1, 12, 8), shade(skin, .55), 0, -.1, .07, 0, 0, 0, .9, .8, .8);                                  // a chin in the shadow of the hood
-  for (const s of [-1, 1]) add(h, sp(.015, 6, 6), G('#cfe6ff'), s * .055, .0, .145);
+  const h = J(g, 5, 0, 1.63, 0), F = [{}, {}, { beard: .6 }, { scar: 1 }, { beard: 1.2, old: 1 }, { sly: 1 }][L.face || 0], hairC = ['#1a1210', '#3a2a1c', '#6a4424', '#a8482a', '#c9a25a', '#d8d4cc', '#2a3a5a', '#5a2a4a'][L.hair ?? 1], hc = F.old ? '#c8c4bc' : hairC, wide = race === 'grael' ? 1.14 : race === 'sallow' ? .9 : 1;
+  if (!bare) { add(h, new T.SphereGeometry(.2, 22, 16, .7, 6.283 - 1.4), c2, 0, 0, -.02, 0, Math.PI / 2, 0, 1.08, 1.18, 1.2); add(h, co(.12, .34, 8), c2, 0, .12, -.24, -2.0);
+    add(h, sp(.15, 14, 10), '#030304', 0, -.01, .0); add(h, sp(.1, 12, 8), shade(skin, .55), 0, -.1, .07, 0, 0, 0, .9 * wide, .8, .8);                                  // a chin in the shadow of the hood
+    for (const s of [-1, 1]) add(h, sp(.015, 6, 6), G(eyeG), s * .055, .0, .145);
+    if (F.beard) add(h, co(.075, .16 + F.beard * .16, 7), shade(hc, .8), 0, -.2 - F.beard * .05, .1, Math.PI + .25); }
+  else { add(h, sp(.155, 18, 14), skin, 0, 0, 0, 0, 0, 0, wide, 1.12, 1); add(h, sp(.035, 8, 6), shade(skin, .86), 0, -.03, .15, 0, 0, 0, 1, 1.2, 1); add(h, bx(.07, .012, .02), shade(skin, .5), F.sly ? .012 : 0, -.085, .135, 0, 0, F.sly ? .25 : 0);
+    for (const s of [-1, 1]) { add(h, sp(.02, 8, 6), race === 'sallow' ? G(eyeG) : '#0a0a0c', s * .055 * wide, .025, .135); add(h, bx(.06, .014, .03), shade(race === 'grael' ? skin : hc, race === 'grael' ? .6 : .8), s * .055 * wide, .06 + (race === 'grael' ? -.008 : 0), .14, 0, 0, -s * (F.sly ? .35 : .12));
+      add(h, sp(.03, 6, 6), shade(skin, .8), s * .15 * wide, 0, 0, 0, 0, 0, .5, 1, .8); if (race === 'varr') add(h, co(.03, .16, 5), shade(skin, .9), s * .17, .08, -.02, 0, 0, -s * .9); if (race === 'sallow') add(h, sp(.03, 6, 6), shade(skin, .55), s * .08, -.05, .11, 0, 0, 0, 1, 1.4, .5); }
+    if (race === 'grael') add(h, bx(.2, .035, .06), shade(skin, .8), 0, .075, .12);
+    if (F.scar) add(h, bx(.012, .14, .02), '#7a2a22', .06, .02, .142, 0, 0, .3);
+    if (F.beard) { add(h, co(.1, .16 + F.beard * .2, 8), hc, 0, -.17 - F.beard * .06, .07, Math.PI + .2, 0, 0, 1, 1, .7); add(h, bx(.12, .03, .03), hc, 0, -.065, .135); }
+    const hs = L.hairStyle || 0; if (hs !== 3) { add(h, new T.SphereGeometry(.165, 16, 10, 0, 6.283, 0, 1.45), hc, 0, .03, -.02, -.25, 0, 0, wide, 1.1, 1.05);
+      if (hs === 1) add(h, lt([[.15, 0], [.17, -.2], [.12, -.42]], 12), hc, 0, .02, -.06, 0, 0, 0, 1, 1, .8); if (hs === 2) add(h, sp(.075, 10, 8), hc, 0, .16, -.1); }
+    add(g, to(.2, .075, 6.283, 16), c2, 0, 1.5, -.06, Math.PI / 2 - .25, 0, 0, 1, 1.25, 1); }                                             // the hood, thrown back
   for (const s of [-1, 1]) { const sh = J(g, s > 0 ? 4 : 3, s * .27, 1.36, 0, s > 0 ? -.75 : -.12, 0, s * .14); add(sh, cy(.075, .1, .34, 10), c2, 0, -.16, 0); const el = J(sh, s > 0 ? 14 : 13, 0, -.32, 0, s > 0 ? -.5 : -.2); add(el, cy(.085, .13, .32, 10), c2, 0, -.15, 0); add(el, sp(.05, 8, 6), shade(skin, .7), 0, -.34, 0);
-    if (s > 0) { const st = J(el, 0, 0, -.34, 0, 1.25); add(st, cy(.02, .026, 2.1, 6), IRON, 0, .35, 0); add(st, to(.035, .012), GOLD, 0, 1.3, 0, Math.PI / 2); for (let i = 0; i < 4; i++) add(st, to(.1, .011, Math.PI, 10), IRON, 0, 1.5, 0, 0, i * .785, Math.PI / 2, 1, 1.5, 1); add(st, sp(.06, 10, 8), G(glow), 0, 1.5, 0); add(st, co(.02, .12, 5), IRON, 0, -.72, 0, Math.PI); } }
+    if (s > 0) { const st = J(el, 0, 0, -.34, 0, 1.25); add(st, cy(.02, .026, 2.1, 6), IRON, 0, .35, 0); add(st, to(.035, .012), GOLD, 0, 1.3, 0, Math.PI / 2); const sf = L.staff || 0;
+      if (sf === 1) { add(st, to(.13, .02, 4.4, 14), GOLD, 0, 1.5, 0, 0, 0, 2.5); add(st, oc(.05), G(glow), 0, 1.5, 0, 0, 0, 0, 1, 1.6, 1); }
+      else if (sf === 2) { add(st, bx(.02, .02, .2), IRON, 0, 1.38, .1); add(st, bx(.13, .18, .13), IRON, 0, 1.24, .2); add(st, bx(.1, .13, .14), G(glow), 0, 1.24, .2); add(st, co(.1, .1, 4), IRON, 0, 1.38, .2, 0, .785); }
+      else if (sf === 3) { add(st, sp(.085, 10, 8), BONE, 0, 1.46, 0, 0, 0, 0, 1, 1.1, 1.1); add(st, bx(.09, .05, .08), BONE2, 0, 1.39, .03); for (const q of [-1, 1]) add(st, sp(.022, 6, 6), G(glow), q * .035, 1.47, .08); }
+      else { for (let i = 0; i < 4; i++) add(st, to(.1, .011, Math.PI, 10), IRON, 0, 1.5, 0, 0, i * .785, Math.PI / 2, 1, 1.5, 1); add(st, sp(.06, 10, 8), G(glow), 0, 1.5, 0); } add(st, co(.02, .12, 5), IRON, 0, -.72, 0, Math.PI); } }
+  if (race === 'grael') g.scale.set(1.1, .93, 1.1); else if (race === 'varr') g.scale.set(.96, 1.06, .96); else if (race === 'sallow') g.scale.set(.9, 1.03, .9);
+  if (race !== 'human') { const w = new T.Group(); w.add(g); return w; }
   return g; }
 
 // ---- the dead on two legs. One builder, many bodies.
@@ -237,12 +254,13 @@ function windowAt(g, x, y, w, h, lit, arch = 1) { add(g, bx(w + .2, h + .2, .12)
   if (arch) add(g, cy(w / 2 + .1, w / 2 + .1, .14, 12, 1, false, 0, Math.PI), TRIM, x, y + h / 2, .06, Math.PI / 2, 0, Math.PI / 2);
   if (arch) add(g, cy(w / 2, w / 2, .15, 12, 1, false, 0, Math.PI), lit ? G(WIN) : DARKWIN, x, y + h / 2, .07, Math.PI / 2, 0, Math.PI / 2);
   add(g, bx(.04, h, .16), TIMBER, x, y, .08); add(g, bx(w, .04, .16), TIMBER, x, y, .08); if (!lit) { add(g, bx(w + .3, .1, .2), '#3a2a1a', x, y + .1, .14, 0, 0, .35); add(g, bx(w + .3, .1, .2), '#3a2a1a', x, y - .15, .14, 0, 0, -.3); } }
-function doorAt(g, x, w, h, open = 1, lit = 1) { add(g, bx(w + .4, h + .3, .2), TRIM, x, h / 2, .08); add(g, cy(w / 2 + .2, w / 2 + .2, .2, 14, 1, false, 0, Math.PI), TRIM, x, h, .08, Math.PI / 2, 0, Math.PI / 2);
+function doorAt(g, x, w, h, open = 1, lit = 1) { DOORAT = [x, w, h]; add(g, bx(w + .4, h + .3, .2), TRIM, x, h / 2, .08); add(g, cy(w / 2 + .2, w / 2 + .2, .2, 14, 1, false, 0, Math.PI), TRIM, x, h, .08, Math.PI / 2, 0, Math.PI / 2);
   add(g, bx(w, h, .22), open && lit ? G('#7a4a1e') : DOOR, x, h / 2, .09); add(g, cy(w / 2, w / 2, .22, 14, 1, false, 0, Math.PI), open && lit ? G('#7a4a1e') : DOOR, x, h, .09, Math.PI / 2, 0, Math.PI / 2);
   if (!open) for (let i = 0; i < 3; i++) add(g, bx(w + .5, .16, .12), '#3a2a1a', x, .5 + i * .8, .25, 0, 0, (i % 2 ? .25 : -.2)); }
 function sign(g, x, y, emblem, col = '#c9983a') { add(g, cy(.03, .03, 1.1, 5), IRON, x + .45, y + .35, .55, 0, 0, Math.PI / 2); add(g, bx(.02, .3, .02), IRON, x + .2, y + .15, .55); add(g, bx(.02, .3, .02), IRON, x + .7, y + .15, .55);
   const b = J(g, 0, x + .45, y - .25, .55); add(b, bx(.9, .6, .07), '#3a2416'); add(b, bx(.96, .66, .05), GOLD, 0, 0, -.01); emblem(b, col); }
-function lantern(g, x, y, z = .5) { add(g, bx(.04, .04, .5), IRON, x, y + .3, z - .2); add(g, bx(.18, .26, .18), IRON, x, y, z); add(g, bx(.13, .2, .19), G('#ffc070'), x, y, z); add(g, co(.13, .14, 4), IRON, x, y + .2, z, 0, .785); }
+let LIT = 1, DOORAT = null;
+function lantern(g, x, y, z = .5) { add(g, bx(.04, .04, .5), IRON, x, y + .3, z - .2); add(g, bx(.18, .26, .18), IRON, x, y, z); add(g, bx(.13, .2, .19), LIT ? G('#ffc070') : DARKWIN, x, y, z); add(g, co(.13, .14, 4), IRON, x, y + .2, z, 0, .785); }
 // emblems for the hanging signs
 const EMB = {
   hourglass: (b, c) => { add(b, co(.14, .2, 4), G('#7affd8'), 0, .1, .06, Math.PI); add(b, co(.14, .2, 4), G('#7affd8'), 0, -.1, .06); add(b, bx(.34, .03, .02), c, 0, .21, .05); add(b, bx(.34, .03, .02), c, 0, -.21, .05); },
@@ -267,7 +285,11 @@ export const GUILD_PLACES = [
   { k: 'gate', name: 'The Gate & Map Room', say: 'Travel to the regions.' },
 ];
 GUILD_PLACES.forEach((p, i) => { p.x = i * 9.5; p.door = { rewind: 3.3, gate: 3.8, records: 2.6, merchant: 2.0 }[p.k] || 2.2; });
-export function building(k, locked) { const g = new T.Group(); seed = k.length * 31 + 7; const lit = !locked;
+export function building(k, locked) { LIT = locked ? 0 : 1; DOORAT = null; const g = building0(k, locked); LIT = 1;
+  if (locked && DOORAT) { const [x, w, h] = DOORAT; for (let i = 0; i < 4; i++) add(g, bx(w + .7, .16, .06), i % 2 ? '#3a2a1c' : '#4a3624', x + (i % 2 ? .05 : -.04), .35 + i * h * .23, .26, 0, 0, (i % 2 ? 1 : -1) * (.08 + i * .03));
+    add(g, bx(.34, .44, .03), '#c8bc98', x + .1, h * .55, .31, 0, 0, -.06); for (let i = 0; i < 4; i++) add(g, bx(.22 - (i % 2) * .06, .02, .01), '#3a3026', x + .1, h * .55 + .12 - i * .07, .33, 0, 0, -.06); add(g, to(.09, .02, 6.283, 10), IRON, x - w * .3, h * .45, .32); }
+  return g; }
+function building0(k, locked) { const g = new T.Group(); seed = k.length * 31 + 7; const lit = !locked;
   if (k === 'rewind') { walls(g, 7.4, 6.2, 5.5); add(g, cy(1.4, 1.4, .3, 24), WALL2, 0, 5.0, .05, Math.PI / 2); add(g, cy(1.2, 1.2, .32, 24), G('#2a9a88'), 0, 5.0, .06, Math.PI / 2);   // the rose window, lit by the rewind
       for (let i = 0; i < 8; i++) add(g, bx(.06, 2.3, .34), TRIM, 0, 5.0, .07, 0, 0, i * .393); add(g, to(.5, .06), TRIM, 0, 5.0, .08);
       doorAt(g, 0, 1.6, 2.6); for (const s of [-1, 1]) { add(g, cy(.32, .36, 6.0, 10), TRIM, s * 3.4, 3.0, .1); windowAt(g, s * 2.2, 2.2, .7, 1.6, lit); add(g, co(.5, 1.6, 8), ROOF, s * 3.4, 6.8, .1); }
@@ -435,3 +457,24 @@ function stormScenery(g, kind, n) {
     for (let i = 0; i < 3; i++) add(g, sp(.16, 10, 8), i ? '#c8ccd4' : G(BOLT), Math.sin(i * 2.1) * .2, 1.3, Math.cos(i * 2.1) * .2, 0, 0, 0, 1, 1.3, 1); for (let i = 0; i < 5; i++) add(g, bx(.03, .25, .1), '#14141a', rr(-.5, .5), 1.4, rr(-.5, .5), rr(-.8, .8), rr(0, 3), 1.2); return true; }
   if (kind === 'shroom') { for (let i = 0; i < 5; i++) add(g, oc(rr(.06, .13)), i % 2 ? '#bfe6f4' : '#8fc8e0', rr(-.4, .4), .12, rr(-.4, .4), rr(-.3, .3), rr(0, 3), rr(-.3, .3), 1, rr(1.5, 3), 1); return true; }
   return false; }
+
+// ---- the people in the street (Build 4.5): other wizards the guild owns, and the people who work for it
+function commoner(o) { const g = new T.Group(), c = o.c, skin = o.skin || '#c8946a', hc = o.hatC || '#3a2a1e';
+  for (const s of [-1, 1]) { const f = limb(g, s > 0 ? 2 : 1, s > 0 ? 12 : 11, s * .1, .84, 0, .4, .4, .07, o.legs || '#2a2622', LEATHER); add(f, sp(.07, 8, 6), LEATHER, 0, -.4, .05, 0, 0, 0, 1, .7, 1.6); }
+  add(g, cy(.2, .25, .64, 12), c, 0, 1.14, 0); add(g, cy(.255, .255, .06, 12), LEATHER, 0, .9, 0); add(g, sp(.21, 12, 8), c, 0, 1.44, 0, 0, 0, 0, 1, .5, .9); if (o.apron) add(g, bx(.3, .5, .02), o.apron, 0, 1.0, .24);
+  for (const s of [-1, 1]) { const e = limb(g, s > 0 ? 4 : 3, s > 0 ? 14 : 13, s * .27, 1.42, 0, .3, .28, .055, c, skin, o.carry ? -1.3 : -.15, s * .12); add(e, sp(.055, 8, 6), skin, 0, -.3, 0); }
+  const h = J(g, 5, 0, 1.68, 0); add(h, sp(.13, 14, 12), skin, 0, 0, 0, 0, 0, 0, 1, 1.1, 1); add(h, sp(.03, 6, 6), shade(skin, .85), 0, -.02, .13); for (const s of [-1, 1]) add(h, sp(.016, 6, 6), '#0a0a0c', s * .045, .02, .115);
+  if (o.beard) add(h, co(.08, .2, 7), o.beard, 0, -.14, .06, Math.PI + .2, 0, 0, 1, 1, .7);
+  if (o.hat === 'wide') { add(h, cy(.27, .27, .02, 14), hc, 0, .09, 0); add(h, co(.13, .2, 10), hc, 0, .2, 0); } else if (o.hat === 'hood') { add(h, new T.SphereGeometry(.17, 14, 10, .7, 6.283 - 1.4), hc, 0, 0, -.02, 0, Math.PI / 2, 0, 1.05, 1.15, 1.15); }
+  else { add(h, new T.SphereGeometry(.14, 12, 8, 0, 6.283, 0, 1.5), hc, 0, .03, 0); add(h, cy(.15, .15, .02, 12), hc, 0, .05, .07); }
+  if (o.crate) { add(g, bx(.44, .38, .3), '#4a3420', 0, 1.32, -.32); for (const x of [-.16, .16]) add(g, bx(.04, .4, .32), '#2a1c12', x, 1.32, -.32); add(g, bx(.3, .2, .24), '#5a4028', .04, 1.6, -.3, 0, .2); }
+  if (o.pole) { add(g, cy(.015, .015, 2.5, 5), IRON, .36, 1.6, .16, .12); add(g, sp(.05, 8, 6), G('#ffc070'), .36, 2.85, .31); }
+  if (o.sack) add(g, sp(.2, 10, 8), '#6a5a40', -.3, 1.5, -.12, 0, 0, 0, 1, 1.3, 1);
+  if (o.broom) { add(g, cy(.014, .014, 1.5, 5), '#4a3420', .3, 1.0, .25, .5); add(g, co(.1, .3, 6), '#8a7a4a', .3, .22, .62, Math.PI + .5); }
+  return g; }
+export const TOWNSFOLK = 8;
+export function townsfolk(i) { seed = 40 + i;
+  return [() => wizard('#8a1c2a', '#4a0e16', '#ffb347', '#c8946a'), () => wizard('#2f6a3a', '#1c4024', '#b8ff9a', '#8a5a3a', { v2: 1, hood: 0, face: 2, hair: 2, staff: 1 }), () => wizard('#b8b0a0', '#7a7266', '#8ad0ff', '#e6b48c', { v2: 1, hood: 0, face: 4, hairStyle: 3, staff: 2, race: 'grael' }),
+    () => commoner({ c: '#4a3a2a', crate: 1, carry: 1, hat: 'cap' }), () => commoner({ c: '#2a2e3a', pole: 1, hat: 'wide', hatC: '#1e1e24', skin: '#e6b48c', beard: '#8a8478' }),
+    () => { const g = new T.Group(); g.add(skeleton({ v: 1, weapon: 'sword', shield: 0, armor: '#3a3632', helm: RUST, eye: '#ffc84a' })); return g; },
+    () => commoner({ c: '#5a2a2a', sack: 1, hat: 'hood', hatC: '#3a1a1a', skin: '#a8b8bc' }), () => commoner({ c: '#3a3a2a', broom: 1, apron: '#8a8068', hat: 'cap', hatC: '#5a4a30', skin: '#8a5a3a' })][i % 8](); }
