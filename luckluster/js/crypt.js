@@ -211,6 +211,7 @@ function branch(p, len, r, d, c) { add(p, cy(r * .62, r, len, 7), c, 0, len / 2,
 export function scenery(kind, region) { const g = new T.Group(); seed = kind.length * 131 + kind.charCodeAt(kind.length - 1) * 17 + region.length; const n = +kind.replace(/\D/g, '') || 0;
   if (region === 'storm' && stormScenery(g, kind, n)) return g;
   if (region === 'ruin' && ruinScenery(g, kind, n)) return g;
+  if (region === 'vault' && vaultScenery(g, kind, n)) return g;
   if (kind.startsWith('tree')) { if (region === 'ember') { const h = 3.5 + (n % 3); add(g, cy(.2, .42, h, 9), n % 2 ? CHAR : '#241a14', 0, h / 2, 0); add(g, co(.2, .7, 5), CHAR, .05, h + .3, 0, 0, 0, .25); for (let k = 0; k < 5; k++) add(g, co(.2, .5, 4), CHAR, Math.sin(k * 1.26) * .4, .2, Math.cos(k * 1.26) * .4, Math.cos(k * 1.26) * .9, 0, -Math.sin(k * 1.26) * .9);
         for (let k = 0; k < 3; k++) { const c = J(g, 0, 0, h * rr(.45, .9), 0, 0, rr(0, 6), rr(.7, 1.2)); add(c, cy(.04, .09, rr(.7, 1.5), 5), CHAR, 0, .5, 0); } for (let k = 0; k < 7; k++) { const a = rr(0, 6.28); add(g, bx(.03, rr(.2, .5), .03), G('#ff5a14'), Math.sin(a) * .3, rr(.3, h * .8), Math.cos(a) * .3); } }
     else { const t = J(g, 0, 0, 0, 0, rr(-.1, .1), 0, rr(-.1, .1)); branch(t, 1.9, .24, 4, BARK); for (let k = 0; k < 5; k++) add(g, co(.16, .5, 4), BARK, Math.sin(k * 1.26) * .32, .12, Math.cos(k * 1.26) * .32, Math.cos(k * 1.26) * 1.0, 0, -Math.sin(k * 1.26) * 1.0); if (n % 2) for (let k = 0; k < 6; k++) add(g, bx(.02, rr(.4, .9), .01), '#3a4a30', rr(-.8, .8), rr(1.6, 2.6), rr(-.8, .8)); } }
@@ -561,4 +562,80 @@ function ruinScenery(g, kind, n) { const glyph = (p, x, y, z, s = 1, c = RUNE) =
   if (kind === 'spawner') { add(g, bx(.9, .14, .9), SAND2, 0, .07, 0); add(g, cy(.12, .2, 1.0, 6), SAND, 0, .6, 0); add(g, bx(.9, .06, .6), '#3a2616', 0, 1.15, 0, -.5); add(g, bx(.8, .04, .5), PARCH, 0, 1.19, .02, -.5); for (let i = 0; i < 4; i++) add(g, bx(.5, .012, .02), G(RUNE), 0, 1.3 - i * .05, -.1 + i * .09, -.5);
     for (let i = 0; i < 5; i++) add(g, bx(.22, .01, .16), PARCH, rr(-.7, .7), 1.5 + i * .25, rr(-.4, .4), rr(-.6, .6), rr(0, 3), rr(-.6, .6)); add(g, sp(.5, 8, 5), INK, .2, .02, .5, 0, 0, 0, 1, .06, .7); return true; }
   if (kind === 'shroom') { for (let i = 0; i < 4; i++) add(g, bx(.24, .05, .3), ['#4a1a22', '#1e3a4a', '#3a3a1e', PARCH][i], rr(-.4, .4), .03 + i * .01, rr(-.4, .4), 0, rr(0, 3), 0); add(g, cy(.03, .03, .3, 6), PARCH, .3, .03, 0, Math.PI / 2, 0, rr(0, 3)); return true; }
+  return false; }
+
+// ======================================================================================================
+// AURMOUTH, beneath the guild (Build 4.7). Where the guild keeps what it is owed.
+const TEAL = '#5affd8', COIN = '#c8a03a', BAS = '#2e2e36', BAS2 = '#1e1e24', WAX = '#8a1c2a';
+const chain = (p, x, y, z, n, rx = 0, rz = 0) => { const c = J(p, 0, x, y, z, rx, 0, rz); for (let i = 0; i < n; i++) add(c, to(.045, .012, 6.283, 8), IRON, 0, -i * .075, 0, 0, i % 2 ? 1.57 : 0); return c; };
+// a collector: the guild's long coat and wide hat, a hooked staff for the necks of debtors and a satchel of writs
+function collector(o = {}) { const g = new T.Group(), c = o.c || '#1e1a1c', c2 = shade(c, .6);
+  for (const s of [-1, 1]) { const f = limb(g, s > 0 ? 2 : 1, s > 0 ? 12 : 11, s * .11, .95, 0, .46, .46, .065, '#141214', LEATHER); add(f, sp(.07, 8, 6), '#0a0a0a', 0, -.46, .06, 0, 0, 0, 1, .7, 1.8); }
+  add(g, lt([[.34, .45], [.25, .8], [.2, 1.3], [.26, 1.62], [.14, 1.74]], 14), c); for (let i = 0; i < 6; i++) add(J(g, 15, Math.sin(i / 6 * 6.283) * .3, .6, Math.cos(i / 6 * 6.283) * .3), bx(.2, .4, .02), i % 2 ? c : c2, 0, -.15, 0, 0, i / 6 * 6.283);
+  for (let i = 0; i < 4; i++) add(g, sp(.022, 6, 6), COIN, .04, 1.0 + i * .16, .22 - i * .012); add(g, bx(.24, .22, .1), LEATHER, -.26, .95, .12, 0, .3); add(g, bx(.16, .2, .02), PARCH, -.27, 1.08, .15, 0, .3, .1); add(g, sp(.03, 6, 6), WAX, -.27, 1.06, .17);
+  const h = J(g, 5, 0, 1.88, 0); add(h, sp(.12, 12, 10), '#b8b0a4', 0, 0, 0, 0, 0, 0, .9, 1.2, 1); add(h, bx(.15, .1, .1), c, 0, -.09, .05); for (const s of [-1, 1]) add(h, sp(.016, 6, 6), G(o.eye || TEAL), s * .04, .03, .11);
+  add(h, cy(.34, .34, .02, 16), '#0e0c0e', 0, .1, 0); add(h, cy(.13, .15, .2, 12), '#0e0c0e', 0, .2, 0); add(h, cy(.155, .155, .04, 12), o.band || WAX, 0, .13, 0);
+  const a1 = limb(g, 4, 14, .3, 1.6, 0, .36, .36, .05, c, c2, -1.2, .2); add(a1, cy(.018, .018, 2.3, 5), IRON, 0, -.1, .1, .4); add(a1, to(.14, .02, 3.6, 10), IRON, 0, .92, .62, 0, 1.57, 2.6);
+  limb(g, 3, 13, -.3, 1.6, 0, .36, .36, .05, c, c2, -.3, -.2);
+  return g; }
+// a mis-rewound: a wizard the guild put back together in the wrong order, and charged for it anyway
+function misrewound(o = {}) { const g = new T.Group(), c = o.c || '#4a4650', c2 = shade(c, .6), sk = '#8a9a98';
+  for (const s of [-1, 1]) { const f = limb(g, s > 0 ? 2 : 1, s > 0 ? 12 : 11, s * .14, .8, s * .08, .4, .36, .07, c2, sk); add(f, sp(.07, 8, 6), sk, 0, -.36, .05, 0, 0, 0, 1, .7, 1.6); }
+  const q = J(g, 0, 0, 0, 0, .35, 0, .12); add(q, lt([[.3, .5], [.3, .8], [.22, 1.2], [.3, 1.5], [.16, 1.62]], 12), c); for (let i = 0; i < 5; i++) add(q, bx(.5, .014, .02), G(TEAL), 0, .7 + i * .2, .2 + (i % 2) * .05, 0, 0, rr(-.5, .5));
+  const h = J(q, 5, .16, 1.72, .05, 0, 0, -.5); add(h, sp(.14, 12, 10), sk, 0, 0, 0, 0, 0, 0, 1, 1.15, 1); add(h, bx(.1, .05, .05), '#0a0a0c', 0, -.07, .11); for (const s of [-1, 1]) add(h, sp(.022, 6, 6), G(TEAL), s * .05, .03, .12);
+  const h2 = J(q, 61, -.2, 1.55, .1, .3, 0, .8); add(h2, sp(.1, 10, 8), sk, 0, 0, 0, 0, 0, 0, 1, 1.15, 1); add(h2, sp(.018, 6, 6), G(TEAL), .02, .02, .09);
+  const a = limb(q, 4, 14, .34, 1.45, 0, .4, .5, .06, c, sk, -1.0, .3); for (let i = -1; i <= 1; i++) add(a, cy(.012, .006, .25, 4), sk, i * .03, -.6, 0, .2, 0, i * .3);
+  limb(q, 3, 13, -.3, 1.2, .1, .3, .3, .05, c, sk, -1.5, -.4); limb(q, 13, 0, -.1, 1.5, -.2, .34, .34, .05, c2, sk, .8, -.9);
+  chain(q, -.25, 1.0, .2, 6, .3); return g; }
+// a coinling: a fee that got up and came looking for you
+function coinling(o = {}) { const g = new T.Group();
+  for (let i = 0; i < 6; i++) add(g, cy(.13, .13, .03, 12), i % 2 ? COIN : '#a8842a', rr(-.03, .03), .2 + i * .034, rr(-.03, .03), rr(-.08, .08), 0, rr(-.08, .08)); add(g, cy(.13, .13, .03, 12), G('#ffd27a'), 0, .42, 0, .5);
+  for (let i = 0; i < 6; i++) { const s = i % 2 ? 1 : -1, l = J(g, 41 + i, s * .1, .22, -.08 + ((i / 2) | 0) * .08); add(l, cy(.012, .006, .3, 4), '#6a5420', s * .1, -.08, 0, 0, 0, s * 1.0); }
+  for (const s of [-1, 1]) add(g, sp(.02, 6, 6), '#0a0a0c', s * .05, .44, .1); return g; }
+// a ledger-golem: strongboxes and account books, strapped into the shape of something that can hit you
+function ledgerGolem(o = {}) { const g = new T.Group(), w = o.c || '#3a2616', w2 = shade(w, .65);
+  const box = (p, sx, sy, sz, x, y, z, ry = 0) => { add(p, bx(sx, sy, sz), w, x, y, z, 0, ry); add(p, bx(sx + .03, .06, sz + .03), IRON, x, y + sy * .3, z, 0, ry); add(p, bx(sx + .03, .06, sz + .03), IRON, x, y - sy * .3, z, 0, ry); add(p, bx(.1, .12, .04), COIN, x, y, z + sz / 2 + .01, 0, ry); };
+  for (const s of [-1, 1]) { const l = J(g, s > 0 ? 2 : 1, s * .32, .8, 0); box(l, .34, .4, .34, 0, -.25, 0); box(l, .4, .3, .44, 0, -.62, .04); }
+  box(g, 1.0, .6, .6, 0, 1.15, 0); box(g, 1.2, .7, .7, 0, 1.8, 0, .08); for (let i = 0; i < 4; i++) add(g, bx(.5, .1, .36), ['#4a1a22', '#1e3a4a', '#3a3a1e', PARCH][i], -.2 + i * .1, 2.2 + i * .1, 0, 0, i * .3); add(g, bx(.5, .5, .04), G(TEAL), 0, 1.8, .36); add(g, bx(.56, .56, .03), IRON, 0, 1.8, .355);
+  const h = J(g, 5, 0, 2.75, .05); box(h, .4, .34, .36, 0, 0, 0); for (const s of [-1, 1]) add(h, bx(.07, .05, .02), G(TEAL), s * .1, .03, .19);
+  for (const s of [-1, 1]) { const a = J(g, s > 0 ? 4 : 3, s * .82, 2.0, 0, 0, 0, s * .1); box(a, .3, .5, .3, 0, -.25, 0); const e = J(a, s > 0 ? 14 : 13, 0, -.55, 0); box(e, .28, .46, .28, 0, -.22, 0); box(e, .46, .4, .46, 0, -.66, 0); chain(e, s * .2, -.5, .2, 5); }
+  return g; }
+// The Founder: the first Luckluster, rewound so many times there is more mark than man. He does not get up from his chair
+function founder() { const g = new T.Group(), robe = '#5a4410', robe2 = '#3a2c0a';
+  add(g, bx(1.5, .3, 1.3), BAS2, 0, .35, -.1); add(g, bx(1.3, 3.2, .25), BAS, 0, 1.9, -.65); add(g, co(.5, .9, 4), COIN, 0, 3.9, -.65, 0, .785); for (const s of [-1, 1]) { add(g, bx(.22, 1.1, 1.1), BAS, s * .7, 1.0, -.1); add(g, sp(.14, 10, 8), COIN, s * .7, 1.6, .4); add(g, co(.16, .7, 4), COIN, s * .55, 3.6, -.65, 0, .785); }
+  for (let i = 0; i < 14; i++) add(J(g, 15, Math.sin(i / 14 * 6.283) * .9, .4, Math.cos(i / 14 * 6.283) * .8 - .1), co(.14, .7, 4), i % 2 ? '#14141a' : '#22222c', 0, -.3, 0, Math.PI, i, 0, 1, 1, .4);
+  add(g, lt([[.55, .5], [.5, .9], [.34, 1.5], [.38, 1.95], [.2, 2.12]], 16), robe, 0, 0, 0); add(g, lt([[.57, .5], [.54, .62]], 16), COIN); add(g, co(.56, .3, 16), robe2, 0, 1.98, 0, Math.PI); for (let i = 0; i < 6; i++) add(g, sp(.035, 6, 6), G(TEAL), 0, .8 + i * .2, .5 - i * .045);
+  const h = J(g, 5, 0, 2.36, .04); add(h, sp(.16, 14, 12), '#9aa8a4', 0, 0, 0, 0, 0, 0, .9, 1.25, 1); add(h, bx(.16, .1, .1), '#7a8884', 0, -.14, .06); for (const s of [-1, 1]) { add(h, sp(.035, 8, 6), '#020203', s * .06, .03, .12); add(h, sp(.02, 6, 6), G(TEAL), s * .06, .03, .14); }
+  for (let i = 0; i < 7; i++) add(h, cy(.012, .005, .7 + (i % 3) * .2, 4), '#e8e4dc', -.09 + i * .03, -.5, .1, .12, 0, (i - 3) * .06); add(h, to(.17, .03, 6.283, 14), COIN, 0, .14, 0, Math.PI / 2); for (let i = 0; i < 7; i++) add(h, co(.03, .2, 4), COIN, Math.sin(i / 7 * 6.283) * .17, .26, Math.cos(i / 7 * 6.283) * .17);
+  for (const s of [-1, 1]) { const e = limb(g, s > 0 ? 4 : 3, s > 0 ? 14 : 13, s * .42, 1.9, .05, .5, .5, .07, robe, '#9aa8a4', -1.2, s * .25); for (let i = -1; i <= 1; i++) add(e, cy(.01, .006, .24, 4), '#9aa8a4', i * .03, -.62, 0, .2, 0, i * .3); if (s < 0) { add(e, bx(.34, .44, .08), '#4a1418', 0, -.6, .14, .5); add(e, bx(.3, .4, .09), PARCH, .01, -.6, .14, .5); } }
+  // the mark: the hourglass that keeps putting him back
+  const m = J(g, 60, 0, 3.3, .3); add(m, co(.2, .3, 10), G(TEAL), 0, .15, 0, Math.PI); add(m, co(.2, .3, 10), G(TEAL), 0, -.15, 0); for (const y of [-.32, .32]) add(m, cy(.24, .24, .04, 12), COIN, 0, y, 0);
+  for (let i = 0; i < 3; i++) add(g, to(1.2 + i * .25, .014, 6.283, 40), G(i % 2 ? '#2a9a88' : TEAL), 0, .12 + i * .02, 0, Math.PI / 2);
+  for (const s of [-1, 1]) chain(g, s * .6, 3.3, -.5, 14, 0, s * .5);
+  return g; }
+Object.assign(FOE_MODELS, {
+  'Hollow Debtor': v => { const g = new T.Group(), w = wizard(['#5a5a5a', '#4a4440', '#3a4448'][v % 3], '#2a2a2a', TEAL, '#8a9a98'); g.add(w); chain(g, .2, 1.1, .25, 7, .2); chain(g, -.2, 1.1, .25, 5, .2); add(g, to(.14, .025, 6.283, 10), IRON, 0, 1.45, .02, Math.PI / 2); return g; },
+  'Mis-Rewound': v => misrewound({ c: v % 2 ? '#4a4650' : '#50464a' }), 'First Debtor': v => misrewound({ c: '#6a5420' }),
+  'Collector': v => collector({}), 'The Bailiff': v => collector({ c: '#3a0e14', band: COIN, eye: '#ffd27a' }),
+  'Coinling': v => coinling({}), 'Gilt Moth': v => flyer({ c: '#6a5420', wing: '#c8a03a', wing2: '#8a6a20', eye: TEAL, span: 1.1 }),
+  'Ledger-Golem': v => ledgerGolem({}), 'The Auditor': v => ledgerGolem({ c: '#14141a' }),
+  'Vault Keeper': v => skeleton({ v, armor: '#2a2a30', helm: COIN, weapon: v % 2 ? 'great' : 'axe', shield: v % 2 ? 0 : 1, cape: '#1a3a34', eye: TEAL, bone: '#b8c4c0' }),
+  'Seal-Wraith': v => { const g = wraith({ shroud: '#3a0a10', glow: TEAL }); add(g, cy(.2, .2, .04, 14), WAX, 0, 1.15, .26, Math.PI / 2); add(g, to(.12, .02, 6.283, 10), '#5a0e16', 0, 1.15, .285); for (const s of [-1, 1]) add(J(g, 15, s * .1, 1.0, .27), bx(.08, .4, .01), WAX, 0, -.2, 0, 0, 0, s * .2); return g; },
+  'The Founder': v => founder(),
+});
+function vaultScenery(g, kind, n) {
+  if (kind.startsWith('tree')) { const h = 4 + (n % 2); add(g, bx(.9, .3, .9), BAS2, 0, .15, 0); add(g, cy(.3, .36, h, 8), BAS, 0, h / 2 + .3, 0); add(g, bx(1.0, .3, 1.0), BAS2, 0, h + .45, 0); add(g, to(.34, .03, 6.283, 10), COIN, 0, 1.2, 0, Math.PI / 2); add(g, to(.32, .03, 6.283, 10), COIN, 0, h - .3, 0, Math.PI / 2);
+    if (n % 3 === 0) { chain(g, .7, h + .2, 0, 14); add(g, cy(.3, .3, .7, 8, 1, true), IRON, .7, h - 1.2, 0); add(g, cy(.32, .32, .05, 8), IRON, .7, h - 1.55, 0); add(g, co(.3, .25, 8), IRON, .7, h - .75, 0); add(g, sp(.1, 8, 6), BONE, .7, h - 1.45, 0); }
+    else { add(g, bx(.04, .04, .5), IRON, 0, h * .55, .45); add(g, bx(.16, .24, .16), IRON, 0, h * .55 - .15, .68); add(g, bx(.11, .18, .17), G(n % 2 ? TEAL : '#ffc070'), 0, h * .55 - .15, .68); } return true; }
+  if (kind.startsWith('rock')) { for (let i = 0; i < 2 + (n % 3); i++) { const x = i ? rr(-.7, .7) : 0, z = i ? rr(-.7, .7) : 0, s = rr(.5, .8); add(g, bx(s, s * .7, s * .75), '#3a2616', x, s * .35 + (i === 2 ? .5 : 0), z, 0, rr(0, 3)); add(g, bx(s + .03, .07, s * .78), IRON, x, s * .5 + (i === 2 ? .5 : 0), z, 0, 0); }
+    for (let i = 0; i < 12; i++) add(g, cy(.07, .07, .02, 8), i % 3 ? COIN : G('#ffd27a'), rr(-.9, .9), .02 + rr(0, .05), rr(-.9, .9), rr(-.3, .3), 0, rr(-.3, .3)); return true; }
+  if (kind.startsWith('grave')) { add(g, bx(1.1, 1.9, .4), '#2a1c12', 0, .95, 0); for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) { add(g, bx(.3, .38, .04), r % 2 ? '#3a2616' : '#33200f', -.34 + c * .34, .3 + r * .44, .21); add(g, bx(.1, .03, .03), COIN, -.34 + c * .34, .3 + r * .44, .24); }
+    if (n === 1) { add(g, bx(.3, .38, .5), '#3a2616', .34, .74, .45); add(g, bx(.2, .01, .28), PARCH, .5, .05, .8, 0, .4); } add(g, bx(.5, .1, .02), G(TEAL), 0, 1.95, .2); return true; }
+  if (kind === 'mound') { add(g, bx(5.4, 4.4, 1.2), BAS, 0, 2.2, -.4); add(g, cy(1.7, 1.7, .3, 24), IRON, 0, 2.0, .3, Math.PI / 2); add(g, cy(1.45, 1.45, .34, 24), '#3a3632', 0, 2.0, .32, Math.PI / 2); for (let i = 0; i < 8; i++) add(g, bx(.1, 2.6, .1), COIN, 0, 2.0, .52, 0, 0, i * .3927); add(g, cy(.3, .3, .2, 12), COIN, 0, 2.0, .55, Math.PI / 2);
+    for (let i = 0; i < 12; i++) add(g, sp(.07, 6, 6), COIN, Math.sin(i / 12 * 6.283) * 1.55, 2.0 + Math.cos(i / 12 * 6.283) * 1.55, .5); add(g, to(1.75, .04, 6.283, 30), G(TEAL), 0, 2.0, .46); return true; }
+  if (kind === 'stonecircle') { for (let i = 0; i < 3; i++) add(g, to(4.4 - i * 1.2, .05, 6.283, 48), G(i % 2 ? '#2a9a88' : TEAL), 0, .05, 0, Math.PI / 2); for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283; add(g, bx(.5, .04, .08), G('#2a9a88'), Math.sin(a) * 3.8, .05, Math.cos(a) * 3.8, 0, a); if (i % 2 || i === 4) continue; const x = Math.sin(a) * 4.7, z = Math.cos(a) * 4.7; add(g, cy(.05, .08, 1.6, 6), IRON, x, .8, z); add(g, co(.12, .2, 8), G(TEAL), x, 1.75, z, Math.PI); add(g, co(.12, .2, 8), G(TEAL), x, 1.5, z); }
+    return true; }
+  if (kind === 'spawner') { add(g, cy(.9, 1.0, .16, 16), BAS2, 0, .08, 0); add(g, to(.8, .04, 6.283, 24), G(TEAL), 0, .18, 0, Math.PI / 2); for (const s of [-1, 1]) add(g, cy(.04, .04, 2.0, 6), IRON, s * .5, 1.1, 0); for (const y of [.3, 1.9]) add(g, cy(.6, .6, .07, 12), COIN, 0, y + .15, 0);
+    add(g, co(.42, .75, 12), G('#2a9a88'), 0, 1.6, 0, Math.PI); add(g, co(.42, .75, 12), G(TEAL), 0, .85, 0); return true; }
+  if (kind === 'shroom') { for (let i = 0; i < 9; i++) add(g, cy(.07, .07, .02, 8), i % 3 ? COIN : G('#ffd27a'), rr(-.4, .4), .02 + (i % 3) * .02, rr(-.4, .4), rr(-.2, .2), 0, rr(-.2, .2)); return true; }
   return false; }

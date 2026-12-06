@@ -199,6 +199,7 @@ function touches(e, x, z, r) { if (e.parts) { for (const p of e.parts) if (p.y >
 function nova(x, z, rad, d, rune, o = {}) { VFX.blast(x, z, rad, rune); for (const e of G.foes) if (touches(e, x, z, rad)) hit(e, d, rune, { ...o, fx: x, fz: z }); G.parts.push({ ring: 1, x, z, r: .3, R: rad, t: .35, T: .35, col: RUNES[rune].col }); G.shake = Math.max(G.shake, .25); }
 function burst(x, z, col, n = 8, y = .8) { for (let i = 0; i < n; i++) { const a = R0() * 6.28, s = 2 + R0() * 4; G.parts.push({ x, y, z, vx: Math.sin(a) * s, vy: 2 + R0() * 3, vz: Math.cos(a) * s, t: .5, T: .5, col, s: .1 + R0() * .08 }); } }
 function kill(e, rune) {
+  if (e.type === 'founder' && (e.lives ?? 2) > 0) { e.lives = (e.lives ?? 2) - 1; e.hp = e.max * (e.lives ? .75 : .6); e.act = { k: 'rewound', t: 1.6 }; e.cd = 0; ev('bossPhase', { name: FOES.founder.name }); G.shake = 1; burst(e.x, e.z, '#5affd8', 40, 2); for (const s of G.shots) if (s.enemy) s.life = 0; return; }
   e.dead = 1; const run = S.run, T = TIER(run.tier), st = G.st, F = FOES[e.type];
   run.kills++; run.killsBy[rune] = (run.killsBy[rune] || 0) + 1;
   if (!S.meta.seen[e.type]) { S.meta.seen[e.type] = 1; run.firstKills.push(e.type); }
@@ -214,7 +215,7 @@ function kill(e, rune) {
   const g = e.kid ? 0 : Math.floor((F.gold[0] + R0() * (F.gold[1] - F.gold[0])) * T.gold * (1 + st.gold / 100) * (e.elite ? 2 : 1) + R0()); if (g > 0) for (let i = 0; i < Math.min(8, g); i++) drop('gold', e, g / Math.min(8, g));
   const boost = T.loot + (e.elite ? .6 : 0) + (e.named ? 1 : 0) + (e.boss ? 1.6 : 0);
   if (e.boss) { for (let i = 0; i < 2 + (e.type === 'stag' ? 1 : 0); i++) drop('item', e, 0, genItem(R0, run.tier, boost)); drop('tablet', e); if (!S.meta.disc.eggOnce || R0() < .3) { S.meta.disc.eggOnce = 1; drop('egg', e); }
-    if (e.type === 'stag') run.stagKilled = 1; else if (e.type === 'wyrm') run.wyrmKilled = 1; else if (e.type === 'colossus') run.colossusKilled = 1; else if (e.type === 'choir') run.choirKilled = 1; else if (e.type === 'archivist') run.archivistKilled = 1; else run.bossKilled = 1; G.bossDead = 1; G.boss = null; bossDown(e); }
+    if (e.type === 'stag') run.stagKilled = 1; else if (e.type === 'wyrm') run.wyrmKilled = 1; else if (e.type === 'colossus') run.colossusKilled = 1; else if (e.type === 'choir') run.choirKilled = 1; else if (e.type === 'archivist') run.archivistKilled = 1; else if (e.type === 'founder') run.founderKilled = 1; else run.bossKilled = 1; G.bossDead = 1; G.boss = null; bossDown(e); }
   else if (e.named) { run.named++; drop('item', e, 0, genItem(R0, run.tier, boost)); if (R0() < .5) drop('item', e, 0, genItem(R0, run.tier, boost)); if (R0() < .35) drop('tablet', e); }
   else if (e.elite) { if (R0() < .25) drop('item', e, 0, genItem(R0, run.tier, boost)); if (R0() < .1) drop('tablet', e); }
   else if (!e.kid && R0() < .012 * (1 + T.loot)) drop('item', e, 0, genItem(R0, run.tier, boost));
@@ -273,7 +274,7 @@ function spawn(type, x, z, o = {}) {
   G.foes.push(e); return e;
 }
 const BUDGET = { rat: 1, bones: 2, drowned: 3, wight: 3, ghoul: 2, moth: 1, bogwight: 3, wolf: 1, hound: 2, ashwraith: 3, troll: 5, cinderwing: 2, thornling: 1,
-  glassmite: 1, gspider: 2, shardwing: 2, lenswraith: 3, mirrorwright: 3, cgolem: 5, sram: 2, crow: 1, gharpy: 3, thunderling: 3, chanter: 3, rimebound: 3, cairn: 6, leaf: 1, inkling: 1, ghound: 3, scribe: 4, tome: 3, oeye: 4, sentinel: 7 };
+  glassmite: 1, gspider: 2, shardwing: 2, lenswraith: 3, mirrorwright: 3, cgolem: 5, sram: 2, crow: 1, gharpy: 3, thunderling: 3, chanter: 3, rimebound: 3, cairn: 6, leaf: 1, inkling: 1, ghound: 3, scribe: 4, tome: 3, oeye: 4, sentinel: 7, debtor: 2, coinling: 1, giltmoth: 2, misrew: 4, collector: 4, sealwraith: 4, keeper: 7, lgolem: 10 };
 function startRoom(rm) {
   const run = S.run, i = G.map.rooms.indexOf(rm), tierK = 1 + .25 * (run.tier - 1);
   G.active = rm; G.shut = new Set(rm.ring); rm.waves = []; G.P.hitRoom = 0; sfx('seal');
@@ -424,7 +425,7 @@ function updateFoes(dt) {
 }
 // The Barrow-Reeve: sweeps when close, throws rings of bone, raises the dead, and brings graves down on you.
 function bossAI(e, dt, d) {
-  const kit = FOES[e.type].kit; if (kit === 'stag') return stagAI(e, dt, d); if (kit === 'wyrm') return wyrmAI(e, dt); if (kit === 'colossus') return colossusAI(e, dt, d); if (kit === 'choir') return choirAI(e, dt, d); if (kit === 'archivist') return archivistAI(e, dt, d);
+  const kit = FOES[e.type].kit; if (kit === 'stag') return stagAI(e, dt, d); if (kit === 'wyrm') return wyrmAI(e, dt); if (kit === 'colossus') return colossusAI(e, dt, d); if (kit === 'choir') return choirAI(e, dt, d); if (kit === 'archivist') return archivistAI(e, dt, d); if (kit === 'founder') return founderAI(e, dt, d);
   const P = G.P, map = G.map, ph2 = e.hp < e.max * .5, k = ph2 ? .72 : 1;
   if (ph2 && !e.ph2) { e.ph2 = 1; ev('bossPhase'); G.shake = .8; }
   e.face = Math.atan2(P.x - e.x, P.z - e.z);
@@ -541,6 +542,26 @@ function archivistAI(e, dt, d) {
   else if (roll < .82) { e.act = { k: 'silence', t: ph2 ? 3.4 : 2.4, f: .2, n: ph2 ? 4 : 3 }; burst(e.x, e.z, '#5ab8ff', 16, 2); }
   else { e.act = { k: 'call', t: .9 }; burst(e.x, e.z, V, 20); }
 }
+// The Founder: he does not leave his chair. He charges fees (fans of coin), calls in the debt (the ground you just walked is rewound and bursts),
+// sends collectors, and forecloses (a ring that closes on him). Kill him and the mark puts him back, twice, faster each time.
+function founderAI(e, dt, d) {
+  const P = G.P, map = G.map, lives = e.lives ?? 2, k = [.6, .8, 1][lives], name = FOES.founder.name, C = '#c8862a', Tl = '#5affd8';
+  e.face = Math.atan2(P.x - e.x, P.z - e.z); e.mv = 0;
+  const tr = e.trail = e.trail || []; e.trT = (e.trT || 0) - dt; if (e.trT <= 0) { e.trT = .2; tr.push({ x: P.x, z: P.z }); if (tr.length > 22) tr.shift(); }
+  if (e.act) { const a = e.act; a.t -= dt;
+    if (a.k === 'rewound') { if (a.t <= 0) { const n = 20 + (2 - lives) * 6; for (let i = 0; i < n; i++) eshot(e.x, e.z, i / n * 6.283, 6.5, e.dmg * .5, Tl, .32); e.act = null; e.cd = .8; } }
+    else if (a.k === 'fee') { a.f -= dt; if (a.f <= 0 && a.n > 0) { a.n--; a.f = .45 * k; const w = 5 + (2 - lives); for (let i = 0; i < w; i++) eshot(e.x, e.z, e.face + (i - (w - 1) / 2) * .16, 8.5, e.dmg * .55, C, .3); } if (a.t <= 0) { e.act = null; e.cd = 1.3 * k; } }
+    else if (a.k === 'debt') { if (a.t <= 0) { e.act = null; e.cd = 1.2 * k; } }
+    else if (a.k === 'collect' && a.t <= 0) { const n = G.foes.filter(f => !f.dead && !f.boss).length; for (let i = 0; i < Math.min(3 + (2 - lives), 10 - n); i++) { const s = spotIn(map, G.active, R0, P.x, P.z, 5); spawn(i === 0 ? 'collector' : 'coinling', s.x, s.z); } e.act = null; e.cd = 1 * k; }
+    else if (a.k === 'foreclose') { const dx = e.x - P.x, dz = e.z - P.z, l = Math.hypot(dx, dz) || 1; if (a.t > .3 && l > 4.6) move(map, P, dx / l * 3.4 * dt, dz / l * 3.4 * dt, .35, G.shut); if (a.t <= 0) { G.shake = .6; e.act = null; e.cd = 1.4 * k; } }
+    return; }
+  if (e.cd > 0) return;
+  const roll = R0(); e.at = 1;
+  if (roll < .34) e.act = { k: 'fee', t: 2.2 * k + .6, f: .4, n: 3 + (2 - lives) };
+  else if (roll < .62 && tr.length > 12) { e.act = { k: 'debt', t: 2.4 }; const st = Math.max(1, Math.floor(tr.length / (6 + (2 - lives) * 2))); for (let i = 0, j = 0; i < tr.length; i += st, j++) { const q = tr[i]; G.tele.push({ circle: 1, x: q.x, z: q.z, r: 1.6, t: .9 + j * .2, T: .9 + j * .2, col: Tl, dmg: e.dmg * 1.1, src: name }); } }
+  else if (roll < .8) { e.act = { k: 'foreclose', t: 2.0 * k + .4 }; const T = 2.0 * k + .4; for (let i = 0; i < 10; i++) { const an = i / 10 * 6.283; G.tele.push({ circle: 1, x: e.x + Math.sin(an) * 7.5, z: e.z + Math.cos(an) * 7.5, r: 2.6, t: T, T, col: '#ff4a3a', dmg: e.dmg * 1.3, src: name }); } G.tele.push({ circle: 1, x: e.x, z: e.z, r: 3.2, t: T, T, col: '#ff4a3a', dmg: e.dmg * 1.3, src: name }); }
+  else { e.act = { k: 'collect', t: .9 }; burst(e.x, e.z, C, 20, 2); }
+}
 // prism beams: a short warning, then they sweep
 function updateBeams(dt) {
   const P = G.P; for (const b of G.beams) { if (b.warm > 0) { b.warm -= dt; continue; } b.t -= dt; b.a += b.spin * dt;
@@ -577,6 +598,8 @@ function updateShots(dt) {
 }
 function updateHazards(dt) {
   const P = G.P;
+  if (regionOf().echoes && !G.boss) { const tr = G.trail = G.trail || []; G.trT = (G.trT || 0) - dt; if (G.trT <= 0) { G.trT = .25; tr.push({ x: P.x, z: P.z }); if (tr.length > 14) tr.shift(); }
+    G.storm = (G.storm ?? 7) - dt; if (G.storm <= 0 && tr.length > 10) { G.storm = 9 + R0() * 4 - Math.min(3, S.run.floor * .3); for (let i = 0; i < 4; i++) { const q = tr[i * 3]; G.tele.push({ circle: 1, x: q.x, z: q.z, r: 1.5, t: 1.0 + i * .3, T: 1.0 + i * .3, col: '#5affd8', dmg: 20 * TIER(S.run.tier).dmg, src: 'your own footsteps' }); } } }
   if (regionOf().wards && !G.boss) { G.storm = (G.storm ?? 6) - dt; if (G.storm <= 0) { G.storm = 7 + R0() * 4 - Math.min(2.5, S.run.floor * .3); G.tele.push({ circle: 1, x: P.x + Math.sin(P.moveA || 0) * (P.mv || 0) * 2.5, z: P.z + Math.cos(P.moveA || 0) * (P.mv || 0) * 2.5, r: 2.3, t: 1.4, T: 1.4, col: '#b48cff', dmg: 12 * TIER(S.run.tier).dmg, src: 'an old ward', ward: 7 * TIER(S.run.tier).dmg }); } }
   if (regionOf().storm && !G.boss) { G.storm = (G.storm ?? 5) - dt; if (G.storm <= 0) { G.storm = 5.5 + R0() * 4 - Math.min(2, S.run.floor * .3); const n = 1 + (R0() < .3 + S.run.floor * .06 ? 1 : 0); for (let i = 0; i < n; i++) G.tele.push({ circle: 1, x: P.x + (R0() - .5) * 7, z: P.z + (R0() - .5) * 7, r: 1.9, t: 1.2, T: 1.2, col: '#bfe0ff', dmg: 16 * TIER(S.run.tier).dmg, src: 'the storm', bolt: 1 }); } }
   for (const h of G.hz) { h.t -= dt; h.tick = (h.tick || 0) - dt; if (h.tick > 0) continue; h.tick = .25;

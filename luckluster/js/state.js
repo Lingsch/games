@@ -148,7 +148,7 @@ function givePrize(p, tierRar, tier) { const m = S.meta, r = Math.random, toBank
 export function contractDone(c, run) {
   switch (c.id) { case 'boss': return !!run.bossKilled; case 'nohit': return !!run.nohit; case 'flame': return (run.killsBy.flame || 0) >= 60; case 'wind': return (run.killsBy.wind || 0) >= 60;
     case 'deep': return run.maxFloor >= 2; case 'elite': return (run.named || 0) >= 2; case 'tablet': return run.tablets > 0; case 'survive': return (run.graves || 0) >= 4;
-    case 'third': return run.region === 'duhrmarrow' ? run.maxFloor >= 3 : !!run.pressed; case 'stag': return !!run.stagKilled; case 'ash': return run.region === 'brannoch' && run.maxFloor >= 3; case 'potionless': return !!run.potionless; case 'wyrm': return !!run.wyrmKilled; case 'colossus': return !!run.colossusKilled; case 'eyries': return run.region === 'vhalkenn' && (run.graves || 0) >= 5; case 'peak': return run.region === 'vhalkenn' && run.maxFloor >= 4; case 'choir': return !!run.choirKilled; case 'lecterns': return run.region === 'teskaroth' && (run.graves || 0) >= 6; case 'stacks': return run.region === 'teskaroth' && run.maxFloor >= 5; case 'archivist': return !!run.archivistKilled; }
+    case 'third': return run.region === 'duhrmarrow' ? run.maxFloor >= 3 : !!run.pressed; case 'stag': return !!run.stagKilled; case 'ash': return run.region === 'brannoch' && run.maxFloor >= 3; case 'potionless': return !!run.potionless; case 'wyrm': return !!run.wyrmKilled; case 'colossus': return !!run.colossusKilled; case 'eyries': return run.region === 'vhalkenn' && (run.graves || 0) >= 5; case 'peak': return run.region === 'vhalkenn' && run.maxFloor >= 4; case 'choir': return !!run.choirKilled; case 'lecterns': return run.region === 'teskaroth' && (run.graves || 0) >= 6; case 'stacks': return run.region === 'teskaroth' && run.maxFloor >= 5; case 'archivist': return !!run.archivistKilled; case 'marks': return run.region === 'aurmouth' && (run.graves || 0) >= 6; case 'cellar': return run.region === 'aurmouth' && run.maxFloor >= 6; }
   return false;
 }
 
@@ -184,7 +184,8 @@ export function comeHome(kind, cause) {
   m.returns++;
   // the character: a death rewinds spells and levels; recall and finish keep them
   if (kind === 'death') { c.level = 1; c.xp = 0; c.build = null; }
-  if (kind === 'finish') { const k = run.region; m.cleared[k] = Math.max(m.cleared[k] || 0, run.tier); }
+  if (kind === 'finish') { const k = run.region; m.cleared[k] = Math.max(m.cleared[k] || 0, run.tier);
+    if (k === 'aurmouth' && !m.ended) { m.ended = 1; for (const t of ['The Founder is dead. You watched the mark go dark.', 'By morning he is at his desk again. The rewind never needed him alive. It only needed him owed.', 'Your fee for this expedition has been waived. Once. The guild thanks you for your custom.']) toast(t, 'know'); } }
   sum.items = w.items; sum.owed = fee;
   return sum;
 }

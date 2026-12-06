@@ -229,6 +229,20 @@ export const FOES = {
   theindex: { name: 'The Index', model: 'The Index', anim: 'wolf', hp: 1300, spd: 3.2, dmg: 50, r: 1.0, xp: 80, gold: [12, 19], named: 1, charger: 1, scale: 1.8, gib: '#5a5460' },
   lectern: { name: 'Open Lectern', model: null, anim: 'prop', hp: 240, spd: 0, dmg: 0, r: .9, xp: 11, gold: [.5, 1.5], spawner: 1 },
   archivist: { name: 'The Last Archivist', model: 'The Last Archivist', anim: 'wraithlike', hp: 9000, spd: 2.2, dmg: 50, r: 1.5, xp: 420, gold: [55, 80], boss: 1, scale: 1.3, kit: 'archivist', gib: '#d8cca8' },
+  // Aurmouth
+  debtor: { name: 'Hollow Debtor', model: 'Hollow Debtor', anim: 'person', hp: 70, spd: 3.2, dmg: 22, r: .45, xp: 4, gold: [0, .2], gib: '#5a5a5a' },
+  coinling: { name: 'Coinling', model: 'Coinling', anim: 'spider', hp: 30, spd: 5.0, dmg: 14, r: .38, xp: 2, gold: [.2, .8], swarm: 1, gib: '#c8a03a' },
+  giltmoth: { name: 'Gilt Moth', model: 'Gilt Moth', anim: 'wasp', hp: 34, spd: 5.0, dmg: 16, r: .4, xp: 3, gold: [0, .2], flyer: 1, diver: 1, gib: '#c8a03a' },
+  misrew: { name: 'Mis-Rewound', model: 'Mis-Rewound', anim: 'person', hp: 110, spd: 3.8, dmg: 28, r: .5, xp: 5, gold: [0, .3], gib: '#8a9a98' },
+  collector: { name: 'Collector', model: 'Collector', anim: 'person', hp: 90, spd: 2.5, dmg: 26, r: .45, xp: 6, gold: [0, .5], ranged: 1, slows: 1, gib: '#1e1a1c' },
+  sealwraith: { name: 'Seal-Wraith', model: 'Seal-Wraith', anim: 'wraithlike', hp: 80, spd: 2.4, dmg: 28, r: .45, xp: 6, gold: [0, .4], ranged: 1, fastbolt: 1, gib: '#8a1c2a' },
+  keeper: { name: 'Vault Keeper', model: 'Vault Keeper', anim: 'person', hp: 240, spd: 2.5, dmg: 46, r: .55, xp: 9, gold: [0, .8], scale: 1.15, gib: '#b8c4c0' },
+  lgolem: { name: 'Ledger-Golem', model: 'Ledger-Golem', anim: 'golempet', hp: 420, spd: 1.9, dmg: 56, r: .9, xp: 14, gold: [.5, 1.5], scale: .75, gib: '#3a2616' },
+  bailiff: { name: 'The Bailiff', model: 'The Bailiff', anim: 'person', hp: 1700, spd: 2.2, dmg: 40, r: .7, xp: 100, gold: [16, 24], named: 1, caster: 1, summons: 'coinling', scale: 1.35 },
+  auditor: { name: 'The Auditor', model: 'The Auditor', anim: 'golempet', hp: 2300, spd: 2.0, dmg: 66, r: 1.2, xp: 110, gold: [18, 26], named: 1, slammer: 1, scale: 1.1 },
+  firstdebtor: { name: 'First Debtor', model: 'First Debtor', anim: 'person', hp: 1900, spd: 3.2, dmg: 60, r: .9, xp: 100, gold: [16, 24], named: 1, charger: 1, scale: 1.6 },
+  mark: { name: 'Rewind Mark', model: null, anim: 'prop', hp: 320, spd: 0, dmg: 0, r: .9, xp: 13, gold: [.5, 1.5], spawner: 1 },
+  founder: { name: 'The Founder', model: 'The Founder', anim: 'wraithlike', hp: 7000, spd: 0, dmg: 58, r: 1.6, xp: 600, gold: [120, 160], boss: 1, scale: 1.15, kit: 'founder', gib: '#c8a03a' },
   stag: { name: 'The Cinder Stag', model: 'The Hollow Stag', anim: 'wolf', hp: 3200, spd: 3.0, dmg: 30, r: 1.2, xp: 180, gold: [22, 34], boss: 1, scale: 1.8, kit: 'stag' },
 };
 export const ELITE_AFFIX = {
@@ -287,13 +301,26 @@ export const REGIONS = {
       [['leaf', 2], ['inkling', 3], ['ghound', 3], ['scribe', 3], ['tome', 2], ['oeye', 2], ['sentinel', 1]],
       [['inkling', 3], ['ghound', 3], ['scribe', 3], ['tome', 3], ['oeye', 2], ['sentinel', 2]],
       [['leaf', 2], ['ghound', 3], ['scribe', 3], ['tome', 3], ['oeye', 3], ['sentinel', 2]]],
-    named: ['proofreader', 'inkmother', 'theindex'], boss: 'archivist', spawner: 'lectern',
+    named: ['proofreader', 'inkmother', 'theindex'], boss: 'archivist', spawner: 'lectern', next: 'aurmouth',
     ground: { walk: ['#7a6e58', '#857860'], bog: '#2a2436', specks: ['#5a5040', '#a89878', '#4a4034', '#6a5a8a'], water: '#0a0814', fog: '#1c1826', runes: 1 },
   },
+  aurmouth: {
+    name: 'Aurmouth', blurb: 'Beneath the guild. Every stair you have ever paid for goes down to here.', floors: 8, style: 'vault', prev: 'teskaroth', echoes: 1,
+    mix: [[['debtor', 4], ['coinling', 4], ['giltmoth', 2], ['collector', 1]],
+      [['debtor', 4], ['coinling', 3], ['giltmoth', 2], ['collector', 2], ['misrew', 1]],
+      [['debtor', 3], ['coinling', 3], ['giltmoth', 2], ['collector', 2], ['misrew', 2], ['sealwraith', 1]],
+      [['debtor', 3], ['coinling', 3], ['giltmoth', 2], ['collector', 2], ['misrew', 2], ['sealwraith', 2], ['keeper', 1]],
+      [['debtor', 3], ['coinling', 2], ['giltmoth', 2], ['collector', 2], ['misrew', 3], ['sealwraith', 2], ['keeper', 1], ['lgolem', 1]],
+      [['debtor', 2], ['coinling', 3], ['collector', 3], ['misrew', 3], ['sealwraith', 2], ['keeper', 2], ['lgolem', 1]],
+      [['coinling', 3], ['giltmoth', 2], ['collector', 3], ['misrew', 3], ['sealwraith', 3], ['keeper', 2], ['lgolem', 1]],
+      [['debtor', 2], ['collector', 3], ['misrew', 3], ['sealwraith', 3], ['keeper', 3], ['lgolem', 2]]],
+    named: ['bailiff', 'auditor', 'firstdebtor'], boss: 'founder', spawner: 'mark',
+    ground: { walk: ['#3a3a44', '#40404a'], bog: '#16161c', specks: ['#2a2a32', '#6a5420', '#22222a', '#1e5a50'], water: '#04100e', fog: '#0e1414', veins: 1 },
+  },
 };
-export const REGION_ORDER = ['duhrmarrow', 'brannoch', 'glasmuir', 'vhalkenn', 'teskaroth'];
+export const REGION_ORDER = ['duhrmarrow', 'brannoch', 'glasmuir', 'vhalkenn', 'teskaroth', 'aurmouth'];
 // travel cost: tier 1 of the starter region is free (so a broke wizard can always go)
-export const travelCost = (region, tier) => region === 'teskaroth' ? Math.round(200 + 115 * Math.pow(tier - 1, 1.6)) : region === 'vhalkenn' ? Math.round(140 + 85 * Math.pow(tier - 1, 1.6)) : region === 'glasmuir' ? Math.round(90 + 60 * Math.pow(tier - 1, 1.6)) : region === 'brannoch' ? Math.round(50 + 40 * Math.pow(tier - 1, 1.6)) : tier <= 1 ? 0 : Math.round(30 * Math.pow(tier - 1, 1.6));
+export const travelCost = (region, tier) => region === 'aurmouth' ? Math.round(280 + 150 * Math.pow(tier - 1, 1.6)) : region === 'teskaroth' ? Math.round(200 + 115 * Math.pow(tier - 1, 1.6)) : region === 'vhalkenn' ? Math.round(140 + 85 * Math.pow(tier - 1, 1.6)) : region === 'glasmuir' ? Math.round(90 + 60 * Math.pow(tier - 1, 1.6)) : region === 'brannoch' ? Math.round(50 + 40 * Math.pow(tier - 1, 1.6)) : tier <= 1 ? 0 : Math.round(30 * Math.pow(tier - 1, 1.6));
 // FOE_HP and FOE_DMG scale every foe (Rod, 2026-12-03: 5% weaker, 10% more damage)
 export const FOE_HP = .95, FOE_DMG = 1.1;
 export const TIER = t => ({ hp: FOE_HP * (1 + .65 * (t - 1)), dmg: FOE_DMG * (1 + .35 * (t - 1)), loot: (t - 1) * .5, gold: 1 + .4 * (t - 1) });
@@ -347,6 +374,8 @@ export const CONTRACTS = [
   { id: 'lecterns', text: 'Close 6 open lecterns in one expedition.', gold: 320, kn: 65, n: 6, need: 'teskaroth' },
   { id: 'stacks', text: 'Reach the fifth floor of Teskaroth.', gold: 380, kn: 80, need: 'teskaroth' },
   { id: 'archivist', text: 'Retire the Last Archivist.', gold: 640, kn: 160, need: 'teskaroth' },
+  { id: 'marks', text: 'Break 6 rewind marks beneath the guild. (This contract was not posted by the guild.)', gold: 420, kn: 90, n: 6, need: 'aurmouth' },
+  { id: 'cellar', text: 'Reach the sixth floor of Aurmouth. (Someone has pinned this over the guild\'s seal.)', gold: 500, kn: 100, need: 'aurmouth' },
 ];
 export const CONTRACT_CUT = .1;
 // Contracts pay 2.5x what they used to, plus a prize. Clearing them without dying builds the guild's trust (a streak); one death wipes it.

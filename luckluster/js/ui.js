@@ -21,21 +21,22 @@ export function showTitle() {
   const has = S.meta && S.char;
   setUI(`<div id="title" class="screen"><h1>Luckluster</h1><p>The Luckluster Clan will bring you back from the dead. They will also send you the bill.</p>
     <div class="row">${has ? `<button class="pri" id="tCont">${S.run ? 'Continue expedition' : 'Continue'}</button>` : ''}<button id="tNew" class="${has ? '' : 'pri'}">${has ? 'New wizard' : 'Join the guild'}</button></div>
-    <p class="dim" style="font-size:12px;margin-top:6px">Build 4.6 · <a href="../" style="color:var(--dim)">Rod's Games</a></p></div>`);
-  $('tNew').onclick = () => { if (has && !confirm('Start over with a new wizard? The guild forgets everything: knowledge, bank and records.')) return; wipe(); S.meta = newMeta(); fillContracts(); showCreator(); };
+    <p class="dim" style="font-size:12px;margin-top:6px">Build 4.7 · <a href="../" style="color:var(--dim)">Rod's Games</a></p></div>`);
+  $('tNew').onclick = () => { if (has && !confirm('Start over with a new wizard? The guild forgets everything: knowledge, bank and records.')) return; wipe(); S.meta = newMeta(); fillContracts(); showCreator(false); };
   if (has) $('tCont').onclick = () => { if (S.run) beginRunView(true); else showGuild(); };
 }
 
 // ---- character creator
 const L = () => view.look;
-export function showCreator() {
+export function showCreator(edit) {
+  if (edit === true) { view.edit = 1; view.look = { staff: 0, hood: 1, ...S.char.look, v2: 1 }; view.name = S.char.name; } else if (edit === false) { view.edit = 0; view.look = null; view.name = ''; }
   view.screen = 'create'; view.look = view.look || { v2: 1, race: 'human', face: 0, hair: 1, hairStyle: 0, skin: 1, robe: 0, hood: 1, staff: 0 };
   if (!$('cName')) { RD.town(true, Object.fromEntries(RD.PLACES.map(P => [P.k, P.k !== 'rewind'])) ); RD.townCreate(true); } RD.setHero(L());
   const keepTop = $('gBody') ? $('gBody').scrollTop : 0;
   const sw = (k, list, cls = 'sw') => list.map((c, i) => `<button class="${cls} ${L()[k] === i ? 'on' : ''}" data-k="${k}" data-v="${i}" style="background:${Array.isArray(c) ? `linear-gradient(90deg,${c[0]} 60%,${c[2]} 60%)` : c}"></button>`).join('');
   const b = (k, labels) => labels.map(([t, i]) => `<button class="${(L()[k] || 0) === i ? 'on' : ''}" data-k="${k}" data-v="${i}">${t}</button>`).join('');
   document.body.classList.add('inroom');
-  setUI(`<div id="town"><div class="panel plate" id="tPanel"><div class="hd"><h2>A new wizard</h2><div class="factor">"Name and face, for the records. We bill the dead by name."</div></div><div class="bd" id="gBody">
+  setUI(`<div id="town"><div class="panel plate" id="tPanel"><div class="hd"><h2>${view.edit ? 'A new face' : 'A new wizard'}</h2><div class="factor">${view.edit ? '"The rewind can bring you back a little different. The records will be amended. There is a fee for amending."' : '"Name and face, for the records. We bill the dead by name."'}</div></div><div class="bd" id="gBody">
     <div class="lab" style="margin-top:0">Name</div><input id="cName" maxlength="18" placeholder="Name" value="${esc(view.name || '')}">
     <div class="lab">People</div><div class="opts">${RD.LOOK.races.map(r => `<button class="${L().race === r ? 'on' : ''}" data-race="${r}">${RD.LOOK.raceName[r]}</button>`).join('')}</div>
     <div class="lab">Hood</div><div class="opts">${b('hood', [['Up', 1], ['Thrown back', 0]])}</div>
@@ -44,13 +45,13 @@ export function showCreator() {
     <div class="lab">Skin</div><div class="opts">${sw('skin', RD.LOOK.skins[L().race])}</div>
     <div class="lab">Robe</div><div class="opts">${sw('robe', RD.LOOK.robes, 'sw2')}</div>
     <div class="lab">Staff</div><div class="opts">${b('staff', [['Caged light', 0], ['Crescent', 1], ['Lantern', 2], ['Skull', 3]])}</div>
-    </div><div class="ft"><button id="cBack">Back</button><button class="pri" id="cGo">Sign the ledger</button></div></div></div>`);
+    </div><div class="ft"><button id="cBack">Back</button><button class="pri" id="cGo">${view.edit ? 'Amend the records' : 'Sign the ledger'}</button></div></div></div>`);
   $('gBody').scrollTop = keepTop;
   $('cName').oninput = e => view.name = e.target.value;
   on('[data-k]', 'click', e => { const t = e.currentTarget; L()[t.dataset.k] = +t.dataset.v; if (/face|hair/.test(t.dataset.k) && L().hood) L().hood = 0; showCreator(); }, ui);
   on('[data-race]', 'click', e => { L().race = e.currentTarget.dataset.race; L().skin = 0; showCreator(); }, ui);
-  $('cBack').onclick = showTitle;
-  $('cGo').onclick = () => { const n = (view.name || '').trim() || 'Nameless'; S.meta = S.meta || newMeta(); S.char = newChar(n, { ...L() }); fillContracts(); newDoors(); save(); RD.townCreate(false); toast('Welcome to the Luckluster Clan. Your first expedition is on the house. The second one is not.'); showGuild('rewind'); };
+  $('cBack').onclick = () => { if (view.edit) { view.edit = 0; view.look = null; RD.townCreate(false); RD.setHero(S.char.look); showGuild('rewind'); } else showTitle(); };
+  $('cGo').onclick = () => { if (view.edit) { view.edit = 0; S.char.look = { ...L() }; S.char.name = (view.name || '').trim() || S.char.name; view.look = null; save(); RD.townCreate(false); showGuild('rewind'); return; } const n = (view.name || '').trim() || 'Nameless'; S.meta = S.meta || newMeta(); S.char = newChar(n, { ...L() }); fillContracts(); newDoors(); save(); RD.townCreate(false); toast('Welcome to the Luckluster Clan. Your first expedition is on the house. The second one is not.'); showGuild('rewind'); };
 }
 
 // ---- the guild
@@ -124,7 +125,7 @@ function tabRewind() { const c = S.char, m = S.meta, b = c.build, st = stats();
     <div class="card"><div class="dim">The guild has pulled you back ${m.deaths} time${m.deaths === 1 ? '' : 's'}. ${m.deaths ? 'Every one of them is on the bill.' : 'It is looking forward to the first.'}</div>
     <div class="dim" style="margin-top:4px">Fees on everything you carry home: ${FEES.death * 100}% if you die, ${FEES.recall * 100}% if you recall, ${FEES.finish * 100}% if you finish a region.</div></div>
     <div class="card"><div class="dim">Your standing: <b>${streakTier(m.streak || 0).name}</b>${m.streak ? `, ${m.streak} clean contracts` : ''}. Best: ${m.bestStreak || 0}.</div></div>`;
-  $('gFoot').innerHTML = `<button id="gMenu">Title</button><button class="pri" id="gToGate">To the gate</button>`; $('gMenu').onclick = showTitle; $('gToGate').onclick = () => goPlace('gate'); }
+  $('gFoot').innerHTML = `<button id="gMenu">Title</button><button id="gLook">Change your look</button><button class="pri" id="gToGate">To the gate</button>`; $('gMenu').onclick = showTitle; $('gLook').onclick = () => showCreator(true); $('gToGate').onclick = () => goPlace('gate'); }
 function tabGo() {
   const m = S.meta, c = S.char, b = c.build; view.tiers = view.tiers || {}; view.reg = view.reg || 'duhrmarrow';
   const open = k => k === 'duhrmarrow' || (m.cleared[REGIONS[k].prev] || 0) >= 1;
@@ -133,7 +134,7 @@ function tabGo() {
     if (!open(k)) { h += `<div class="card dim"><div class="region">${ic('scroll-unfurled')}<div><h3>${R.name}</h3>Beyond ${REGIONS[R.prev].name}. Beat its boss to open the road.</div></div></div>`; continue; }
     const best = m.cleared[k] || 0, tier = Math.min(view.tiers[k] || 1, best + 1), tiers = []; for (let t = 1; t <= best + 1; t++) tiers.push(t); view.tiers[k] = tier;
     const cost = travelCost(k, tier), sel = view.reg === k;
-    h += `<div class="card" style="${sel ? 'border-color:var(--acc)' : ''}" data-reg="${k}"><div class="region">${ic({ brannoch: 'fire-wave', glasmuir: 'crystal-ball', vhalkenn: 'mountaintop', teskaroth: 'scroll-unfurled' }[k] || 'tombstone')}<div><h3>${R.name}</h3><div class="dim">${R.blurb} ${R.floors} floors.</div></div></div>
+    h += `<div class="card" style="${sel ? 'border-color:var(--acc)' : ''}" data-reg="${k}"><div class="region">${ic({ brannoch: 'fire-wave', glasmuir: 'crystal-ball', vhalkenn: 'mountaintop', teskaroth: 'scroll-unfurled', aurmouth: 'coins' }[k] || 'tombstone')}<div><h3>${R.name}</h3><div class="dim">${R.blurb} ${R.floors} floors.</div></div></div>
       <div class="lab">Depth</div><div class="opts">${tiers.map(t => `<button class="${sel && tier === t ? 'on' : ''}" data-tier="${k}:${t}">${t === 1 ? 'Shallow' : 'Tier ' + roman(t)}</button>`).join('')}</div>
       <div style="margin-top:8px">Travel: <b class="gold">${cost ? cost + ' gold' : 'free'}</b></div></div>`; }
   const reg = open(view.reg) ? view.reg : 'duhrmarrow', tier = view.tiers[reg] || 1, cost = travelCost(reg, tier), can = m.gold >= cost;
