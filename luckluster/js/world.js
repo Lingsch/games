@@ -70,6 +70,19 @@ export function makeFloor(seed, floor, last, opts = {}) {
   return { W, H, cells: map, rooms, links: links.map(([a, b]) => [a.i, b.i]), scenery, seed, start: { x: rooms.find(x => x.type === 'start').cx, z: rooms.find(x => x.type === 'start').cz } };
 }
 
+// A horde arena (Build 4.8): one open field with no way out, in the region's own land. Things to dodge round, and a wall of the region behind them.
+export function makeArena(seed, opts = {}) { const r = rng(seed * 53 + 11), W = 64, H = 64, map = new Uint8Array(W * H), cx = 32, cz = 32, R = 22;
+  for (let z = 0; z < H; z++) for (let x = 0; x < W; x++) { const d = Math.hypot(x + .5 - cx, z + .5 - cz) + Math.sin(Math.atan2(z - cz, x - cx) * 5) * 1.4; if (d < R) map[z * W + x] = 1; }
+  const scenery = [], S = (k, x, z, s = 1, ry = r() * 6.28) => scenery.push({ k, x, z, s, ry });
+  const block = (x, z, rad) => { for (let zz = Math.floor(z - rad); zz <= z + rad; zz++) for (let xx = Math.floor(x - rad); xx <= x + rad; xx++) if ((xx + .5 - x) ** 2 + (zz + .5 - z) ** 2 <= rad * rad && map[zz * W + xx] === 1) map[zz * W + xx] = 2; };
+  for (let i = 0; i < 34; i++) { const a = r() * 6.283, d = 5 + r() * 15, x = cx + Math.sin(a) * d, z = cz + Math.cos(a) * d, t = r();
+    if (t < .45) { S('grave' + ((r() * 3) | 0), x, z, 1); block(x, z, .55); } else if (t < .75) { S('rock' + ((r() * 3) | 0), x, z, .8 + r() * .5); block(x, z, .9); } else { S('tree' + ((r() * 4) | 0), x, z, .9 + r() * .4); block(x, z, .6); } }
+  for (let i = 0; i < 12; i++) { const a = r() * 6.283, d = 3 + r() * 17; S('shroom', cx + Math.sin(a) * d, cz + Math.cos(a) * d, 1); }
+  for (let i = 0; i < 46; i++) { const a = i / 46 * 6.283, d = R + 1.6 + r() * 3; S(i % 9 === 4 ? 'rock' + (i % 3) : 'tree' + (i % 4), cx + Math.sin(a) * d, cz + Math.cos(a) * d, 1 + r() * .5); }
+  if (opts.desert) for (const p of scenery) if (p.k.startsWith('tree') || p.k.startsWith('grave')) { p.k = 'crystal'; p.s = .7 + r() * .7; }
+  const rm = { i: 0, x0: cx - R, x1: cx + R, z0: cz - R, z1: cz + R, w: R * 2, h: R * 2, cx, cz, type: 'start', ring: [], cleared: true, seen: true };
+  return { W, H, cells: map, rooms: [rm], links: [], scenery, seed, start: { x: cx, z: cz }, arena: 1 }; }
+
 // ---- moving through it
 export function cellAt(map, x, z) { const xi = Math.floor(x), zi = Math.floor(z); if (xi < 0 || zi < 0 || xi >= map.W || zi >= map.H) return 0; return map.cells[zi * map.W + xi]; }
 export function free(map, x, z, shut) {

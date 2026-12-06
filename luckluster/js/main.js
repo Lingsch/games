@@ -92,6 +92,7 @@ function handle() {
     else if (e.type === 'tablet') toast('A rune tablet. The guild will want to read this.');
     else if (e.type === 'egg') toast('An egg, still warm. It will hatch at the guild.');
     else if (e.type === 'loot') toast('Found: ' + e.it.name);
+    else if (e.type === 'wave') { if (e.n === 1) toast('There is no way out of here. The guild is taking bets.'); else if (e.n % 5 === 0) toast('Wave ' + e.n + '. Something bigger is with them.'); }
     else if (e.type === 'floor' && S.run && S.run.floor > 1) toast('Floor ' + S.run.floor + ({ brannoch: '. The smoke is thicker here.', glasmuir: '. The glass is hotter here.', vhalkenn: '. The air is thinner here, and louder.', teskaroth: '. The writing on the walls is fresher here.', aurmouth: '. You have paid for every one of these stairs.' }[S.run.region] || '. The water is deeper here.'));
   }
 }

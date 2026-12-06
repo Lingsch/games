@@ -21,7 +21,7 @@ export function showTitle() {
   const has = S.meta && S.char;
   setUI(`<div id="title" class="screen"><h1>Luckluster</h1><p>The Luckluster Clan will bring you back from the dead. They will also send you the bill.</p>
     <div class="row">${has ? `<button class="pri" id="tCont">${S.run ? 'Continue expedition' : 'Continue'}</button>` : ''}<button id="tNew" class="${has ? '' : 'pri'}">${has ? 'New wizard' : 'Join the guild'}</button></div>
-    <p class="dim" style="font-size:12px;margin-top:6px">Build 4.7 · <a href="../" style="color:var(--dim)">Rod's Games</a></p></div>`);
+    <p class="dim" style="font-size:12px;margin-top:6px">Build 4.8 · <a href="../" style="color:var(--dim)">Rod's Games</a></p></div>`);
   $('tNew').onclick = () => { if (has && !confirm('Start over with a new wizard? The guild forgets everything: knowledge, bank and records.')) return; wipe(); S.meta = newMeta(); fillContracts(); showCreator(false); };
   if (has) $('tCont').onclick = () => { if (S.run) beginRunView(true); else showGuild(); };
 }
@@ -127,7 +127,7 @@ function tabRewind() { const c = S.char, m = S.meta, b = c.build, st = stats();
     <div class="card"><div class="dim">Your standing: <b>${streakTier(m.streak || 0).name}</b>${m.streak ? `, ${m.streak} clean contracts` : ''}. Best: ${m.bestStreak || 0}.</div></div>`;
   $('gFoot').innerHTML = `<button id="gMenu">Title</button><button id="gLook">Change your look</button><button class="pri" id="gToGate">To the gate</button>`; $('gMenu').onclick = showTitle; $('gLook').onclick = () => showCreator(true); $('gToGate').onclick = () => goPlace('gate'); }
 function tabGo() {
-  const m = S.meta, c = S.char, b = c.build; view.tiers = view.tiers || {}; view.reg = view.reg || 'duhrmarrow';
+  const m = S.meta, c = S.char, b = c.build; view.tiers = view.tiers || {}; view.horde = view.horde || {}; view.reg = view.reg || 'duhrmarrow';
   const open = k => k === 'duhrmarrow' || (m.cleared[REGIONS[k].prev] || 0) >= 1;
   let h = '';
   for (const k of REGION_ORDER) { const R = REGIONS[k];
@@ -136,18 +136,20 @@ function tabGo() {
     const cost = travelCost(k, tier), sel = view.reg === k;
     h += `<div class="card" style="${sel ? 'border-color:var(--acc)' : ''}" data-reg="${k}"><div class="region">${ic({ brannoch: 'fire-wave', glasmuir: 'crystal-ball', vhalkenn: 'mountaintop', teskaroth: 'scroll-unfurled', aurmouth: 'coins' }[k] || 'tombstone')}<div><h3>${R.name}</h3><div class="dim">${R.blurb} ${R.floors} floors.</div></div></div>
       <div class="lab">Depth</div><div class="opts">${tiers.map(t => `<button class="${sel && tier === t ? 'on' : ''}" data-tier="${k}:${t}">${t === 1 ? 'Shallow' : 'Tier ' + roman(t)}</button>`).join('')}</div>
+      ${best >= 1 ? `<div class="lab">Mode</div><div class="opts"><button class="${view.horde[k] ? '' : 'on'}" data-horde="${k}:0">Expedition</button><button class="${view.horde[k] ? 'on' : ''}" data-horde="${k}:1">Horde</button></div>${view.horde[k] ? `<div class="dim" style="margin-top:6px">No floors and no way out. They keep coming until you die or recall. ${m.horde && m.horde[k] ? `Your best: wave ${m.horde[k].wave}, ${m.horde[k].kills} kills, ${Math.floor(m.horde[k].time / 60)}:${String(m.horde[k].time % 60).padStart(2, '0')}.` : 'No one has timed you yet.'}</div>` : ''}` : ''}
       <div style="margin-top:8px">Travel: <b class="gold">${cost ? cost + ' gold' : 'free'}</b></div></div>`; }
   const reg = open(view.reg) ? view.reg : 'duhrmarrow', tier = view.tiers[reg] || 1, cost = travelCost(reg, tier), can = m.gold >= cost;
   h += `<div class="card"><h3>Your wizard</h3>${b ? `<div class="dim">Carries a developed build into the field: ${buildLine(b)}</div>` : `<div class="dim">Freshly rewound. The guild will apply its mark and you will choose your runes at the start.</div>`}
     ${placeOpen('apoth') ? potionRow() : ''}
     <div class="dim" style="margin-top:6px">Everything you carry home is charged: ${FEES.death * 100}% if you die, ${FEES.recall * 100}% if you recall, ${FEES.finish * 100}% if you finish a region.</div></div>`;
   $('gBody').innerHTML = h;
-  $('gFoot').innerHTML = `<button id="gMenu">Title</button><button class="pri" id="gGo" ${can ? '' : 'disabled'}>Depart for ${REGIONS[reg].name}</button>`;
+  $('gFoot').innerHTML = `<button id="gMenu">Title</button><button class="pri" id="gGo" ${can ? '' : 'disabled'}>${view.horde[reg] && (m.cleared[reg] || 0) >= 1 ? 'Face the horde in ' : 'Depart for '}${REGIONS[reg].name}</button>`;
+  on('[data-horde]', 'click', e => { e.stopPropagation(); const [k, v] = e.currentTarget.dataset.horde.split(':'); view.reg = k; view.horde[k] = +v; tabGo(); }, ui);
   on('[data-tier]', 'click', e => { e.stopPropagation(); const [k, t] = e.currentTarget.dataset.tier.split(':'); view.reg = k; view.tiers[k] = +t; tabGo(); }, ui);
   on('[data-reg]', 'click', e => { view.reg = e.currentTarget.dataset.reg; tabGo(); }, ui);
   bindPotions();
   $('gMenu').onclick = showTitle;
-  $('gGo').onclick = () => { if (!can) return; m.gold -= cost; startRun(reg, tier); beginRunView(false); };
+  $('gGo').onclick = () => { if (!can) return; m.gold -= cost; startRun(reg, tier, !!(view.horde[reg] && (m.cleared[reg] || 0) >= 1)); beginRunView(false); };
 }
 const buildLine = b => [...b.attack, ...b.def].map(id => (SPELLS[id] || COMBOS[id]).name + (SPELLS[id] ? ' ' + roman(b.ranks[id] || 1) : '')).join(', ') || 'nothing yet';
 function tabGear() {
@@ -372,7 +374,7 @@ export function tickHud() {
   const hp$ = Math.round(P.hp / st.hp * 100) + '%', mp$ = Math.round(P.mana / st.mana * 100) + '%'; if (hud.hp$ !== hp$) { hud.hp$ = hp$; $('hud').style.setProperty('--hpP', hp$); } if (hud.mp$ !== mp$) { hud.mp$ = mp$; $('hud').style.setProperty('--mpP', mp$); }
   set('orbHpT', 't', Math.ceil(P.hp)); set('orbMpT', 't', Math.floor(P.mana)); $('orbMp').classList.toggle('focus', !!P.focus); $('orbMp').classList.toggle('dry', P.dry > 0);
   set('xpB', 'w', (c.xp / xpNeed(c.level) * 100).toFixed(1) + '%');
-  set('purse', 't', run.purse + ' gold'); set('where', 't', run.regionName + (run.tier > 1 ? ' ' + roman(run.tier) : '') + ' · floor ' + run.floor);
+  set('purse', 't', run.purse + ' gold'); set('where', 't', run.regionName + (run.tier > 1 ? ' ' + roman(run.tier) : '') + (run.horde ? ' · horde · wave ' + (run.wave || 0) : ' · floor ' + run.floor));
   const boss = G.boss && !G.boss.dead ? G.boss : G.foes.find(e => e.named && !e.dead && e.rise <= 0);
   set('bossBar', 'h', !boss); if (boss) { set('bossN', 't', FOES[boss.type].name); set('bossB', 'w', (boss.hp / boss.max * 100).toFixed(1) + '%'); }
   set('stairB', 'h', !G.onStair); if (G.onStair) set('stairB', 't', G.stair.home ? 'Go home' : 'Descend');

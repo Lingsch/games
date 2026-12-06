@@ -176,12 +176,13 @@ export function comeHome(kind, cause) {
   if (kind === 'death') {
     if ((b.ranks.firebolt || 0) >= 5 || (b.ranks.ember || 0) >= 5) discover('flamewall');
     if ((b.ranks.firebolt || 0) >= 3 && (b.ranks.galeblade || 0) >= 3) discover('crescent');
-    m.deaths++; m.records.unshift({ at: Date.now(), name: c.name, level: c.level, where: run.regionName + ', floor ' + run.floor, tier: run.tier, cause: cause || 'unknown', spells: [...b.attack, ...b.def].map(id => [id, b.ranks[id] || 0]), ranks: { ...b.ranks }, kills: run.kills });
+    m.deaths++; m.records.unshift({ at: Date.now(), name: c.name, level: c.level, where: run.regionName + (run.horde ? ', horde wave ' + run.wave : ', floor ' + run.floor), tier: run.tier, cause: cause || 'unknown', spells: [...b.attack, ...b.def].map(id => [id, b.ranks[id] || 0]), ranks: { ...b.ranks }, kills: run.kills });
     if (m.records.length > 60) m.records.length = 60;
   }
   m.tablets += run.tablets; if (m.tablets >= 3) discover('searing');
   sum.know = S.toasts.slice(before).map(t => t.t);
   m.returns++;
+  if (run.horde) { m.horde = m.horde || {}; const h = m.horde[run.region] || { wave: 0, kills: 0, time: 0 }; m.horde[run.region] = { wave: Math.max(h.wave, run.wave || 0), kills: Math.max(h.kills, run.kills || 0), time: Math.max(h.time, Math.round(run.hordeT || 0)) }; }
   // the character: a death rewinds spells and levels; recall and finish keep them
   if (kind === 'death') { c.level = 1; c.xp = 0; c.build = null; }
   if (kind === 'finish') { const k = run.region; m.cleared[k] = Math.max(m.cleared[k] || 0, run.tier);

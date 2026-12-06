@@ -1,7 +1,7 @@
 // An expedition: the floor, the wizard, the foes, the spells, the loot.
 import { SPELLS, COMBOS, UPGRADES, FOES, ELITE_AFFIX, REGIONS, TIER, RUNES, FEES } from './data.js';
 import { S, save, toast, stats, runeMult, rankMult, xpNeed, spellKnown, comboKnown, upKnown, mastery, startRank, genItem, genFamiliar, itemValue, comeHome, discover, carried, addGuildXP } from './state.js';
-import { makeFloor, move, free, roomAt, spotIn, rng, flowField, flowDir } from './world.js';
+import { makeFloor, makeArena, move, free, roomAt, spotIn, rng, flowField, flowDir } from './world.js';
 import * as RD from './render.js';
 import { sfx } from './audio.js';
 import * as VFX from './vfx.js';
@@ -14,15 +14,15 @@ const dist = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 const regionOf = () => REGIONS[S.run.region];
 const mixOf = () => { const m = regionOf().mix; return m[Math.min(m.length - 1, S.run.floor - 1)]; };
 const pickMix = (r, mix = mixOf()) => { let tot = 0; for (const [, w] of mix) tot += w; let x = r() * tot; for (const [k, w] of mix) if ((x -= w) <= 0) return k; return mix[0][0]; };
-const GROUP = { rat: 2, moth: 2, wolf: 2, thornling: 3, glassmite: 3 };
+const GROUP = { rat: 2, moth: 2, wolf: 2, thornling: 3, glassmite: 3, crow: 3, sram: 2, leaf: 3, inkling: 3, ghound: 2, coinling: 3 };
 const lastFloor = () => S.run.floor >= regionOf().floors;
 const floorBoss = () => { const reg = regionOf(); return reg.mid && reg.mid.floor === S.run.floor ? reg.mid.boss : reg.boss; };
 
 // ---- starting and resuming
-export function startRun(region, tier) {
+export function startRun(region, tier, horde) {
   const seed = (Math.random() * 1e9) | 0, reg = REGIONS[region];
   S.run = { region, regionName: reg.name, tier, seed, floor: 1, maxFloor: 1, cleared: [], purse: 0, bag: [], eggs: [], buffs: {}, tablets: 0, kills: 0, killsBy: {}, named: 0, roomsCleared: 0,
-    nohit: 0, bossKilled: 0, graves: 0, chests: [], seen: [], firstKills: [], dmgBy: {}, banned: [], rerolls: 0, bans: 0, picks: [], pos: null, hp: null, mana: null, started: Date.now() };
+    nohit: 0, bossKilled: 0, graves: 0, chests: [], seen: [], firstKills: [], dmgBy: {}, banned: [], rerolls: 0, bans: 0, picks: [], pos: null, hp: null, mana: null, started: Date.now() }; if (horde) { S.run.horde = 1; S.run.wave = 0; S.run.hordeT = 0; }
   const st = stats(); S.run.rerolls = (S.meta.glvl >= 2 ? 1 : 0) + st.reroll; S.run.bans = (S.meta.glvl >= 3 ? 1 : 0) + st.ban;
   enterFloor(true); save();
   if (!S.char.build) ev('startPick');
@@ -33,7 +33,7 @@ export function resumeRun() {
   enterFloor(false); if (!S.char.build) ev('startPick'); else if (S.run.picks && S.run.picks.length) ev('levelUp'); }
 function enterFloor(fresh) {
   const run = S.run, reg = REGIONS[run.region];
-  G.map = makeFloor(run.seed, run.floor, run.floor >= reg.floors, { mid: !!(reg.mid && reg.mid.floor === run.floor), desert: reg.desert }); R0 = rng(run.seed + run.floor * 7 + (Date.now() & 1023));
+  G.map = run.horde ? makeArena(run.seed, { desert: reg.desert }) : makeFloor(run.seed, run.floor, run.floor >= reg.floors, { mid: !!(reg.mid && reg.mid.floor === run.floor), desert: reg.desert }); G.horde = null; R0 = rng(run.seed + run.floor * 7 + (Date.now() & 1023));
   for (const i of run.cleared) if (G.map.rooms[i]) G.map.rooms[i].cleared = true;
   RD.buildLevel(G.map, reg.style, reg.ground);
   VFX.clear(); G.foes = []; G.shots = []; G.hz = []; G.drops = []; G.chests = []; G.parts = []; G.tele = []; G.bolts = []; G.storm = null; G.met = []; G.wells = []; G.beams = []; G.nums = []; G.active = null; G.shut = null; G.boss = null; G.bossDead = 0; G.stair = null; G.flowT = 0; G.casts = 0;
@@ -432,7 +432,7 @@ function bossAI(e, dt, d) {
   if (e.act) { const a = e.act; a.t -= dt; e.mv = 0;
     if (a.k === 'sweep' && a.t <= 0) { if (d < 3.6 && Math.abs(angDiff(Math.atan2(P.x - e.x, P.z - e.z), a.a)) < 1.1) hurtPlayer(e.dmg * 1.4, FOES.boss.name, e); e.act = null; e.cd = .8 * k; }
     else if (a.k === 'volley' && a.t <= 0) { const n = ph2 ? 18 : 12; for (let i = 0; i < n; i++) eshot(e.x, e.z, i / n * 6.28 + G.t, 6, e.dmg * .8, '#d8ccb0', .35); if (ph2 && !a.twice) { a.twice = 1; a.t = .5; } else { e.act = null; e.cd = 1.2 * k; } }
-    else if (a.k === 'summon' && a.t <= 0) { const n = G.foes.filter(f => !f.dead && f.type === 'bones').length; for (let i = 0; i < Math.min(4, 10 - n); i++) { const s = spotIn(map, G.active, R0, P.x, P.z, 3); spawn('bones', s.x, s.z); } e.act = null; e.cd = 1 * k; }
+    else if (a.k === 'summon' && a.t <= 0) { const n = G.foes.filter(f => !f.dead && f.type === 'bones').length; for (let i = 0; i < Math.min(4, 10 - n); i++) { const s = spotIn(map, G.active || map.rooms[0], R0, P.x, P.z, 3); spawn('bones', s.x, s.z); } e.act = null; e.cd = 1 * k; }
     else if (a.k === 'slam' && a.t <= 0) { e.act = null; e.cd = 1.4 * k; }
     return; }
   if (e.cd > 0) { const spd = e.spd * (ph2 ? 1.25 : 1); if (d > 2.6) { move(map, e, Math.sin(e.face) * spd * dt, Math.cos(e.face) * spd * dt, e.r * .8, G.shut); e.mv = 1; e.ph += dt * 6; } else e.mv = 0; return; }
@@ -452,7 +452,7 @@ function stagAI(e, dt, d) {
         if (d < e.r + .8 && !a.hit) { a.hit = 1; hurtPlayer(e.dmg * 1.5, name, e); } if (a.t <= 0) { e.act = null; e.cd = 1.2 * k; } } return; }
     e.mv = 0;
     if (a.k === 'ring' && a.t <= 0) { const n = ph2 ? 20 : 14; for (let i = 0; i < n; i++) { const sh = eshot(e.x, e.z, i / n * 6.28 + G.t * .5, 5.5, e.dmg * .7, '#ff7a2a', .38); sh.puddle = i % 4 === 0 ? 1 : 0; } e.act = null; e.cd = 1.3 * k; }
-    else if (a.k === 'call' && a.t <= 0) { const n = G.foes.filter(f => !f.dead && f.type === 'wolf').length; for (let i = 0; i < Math.min(ph2 ? 6 : 4, 12 - n); i++) { const s = spotIn(map, G.active, R0, P.x, P.z, 4); spawn('wolf', s.x, s.z); } e.act = null; e.cd = 1 * k; }
+    else if (a.k === 'call' && a.t <= 0) { const n = G.foes.filter(f => !f.dead && f.type === 'wolf').length; for (let i = 0; i < Math.min(ph2 ? 6 : 4, 12 - n); i++) { const s = spotIn(map, G.active || map.rooms[0], R0, P.x, P.z, 4); spawn('wolf', s.x, s.z); } e.act = null; e.cd = 1 * k; }
     else if (a.k === 'stamp' && a.t <= 0) { e.act = null; e.cd = 1.2 * k; }
     return; }
   e.face = Math.atan2(P.x - e.x, P.z - e.z);
@@ -490,7 +490,7 @@ function colossusAI(e, dt, d) {
   if (e.act) { const a = e.act; a.t -= dt; e.mv = 0;
     if (a.k === 'slam' && a.t <= 0) { const n = ph2 ? 20 : 14; for (let i = 0; i < n; i++) eshot(e.x, e.z, i / n * 6.28, 7, e.dmg * .55, '#9ae8f0', .32); e.act = null; e.cd = 1.2 * k; }
     else if (a.k === 'beams' && a.t <= 0) { const n = ph2 ? 5 : 3, a0 = R0() * 6.28; for (let i = 0; i < n; i++) G.beams.push({ x: e.x, z: e.z, a: a0 + i / n * 6.28, len: 15, w: .8, t: 2.2, spin: (ph2 ? .7 : .5) * (R0() < .5 ? 1 : -1), dmg: e.dmg * .5, warm: .8, src: name }); e.act = null; e.cd = 2.6 * k; }
-    else if (a.k === 'call' && a.t <= 0) { for (let i = 0; i < (ph2 ? 6 : 4); i++) { const s = spotIn(map, G.active, R0, P.x, P.z, 4); spawn('glassmite', s.x, s.z); } e.act = null; e.cd = 1 * k; }
+    else if (a.k === 'call' && a.t <= 0) { for (let i = 0; i < (ph2 ? 6 : 4); i++) { const s = spotIn(map, G.active || map.rooms[0], R0, P.x, P.z, 4); spawn('glassmite', s.x, s.z); } e.act = null; e.cd = 1 * k; }
     else if (a.k === 'rain' && a.t <= 0) { e.act = null; e.cd = 1.2 * k; }
     return; }
   if (e.cd > 0) { if (d > 3.5) { move(map, e, Math.sin(e.face) * e.spd * dt, Math.cos(e.face) * e.spd * dt, e.r * .8, G.shut); e.mv = 1; e.ph += dt * 5; } else e.mv = 0; return; }
@@ -511,12 +511,12 @@ function choirAI(e, dt, d) {
     else if (a.k === 'chorus') { a.f -= dt; if (a.f <= 0 && a.n > 0) { a.f = .32 * k; a.n--; const lead = a.n % 2 ? 1.2 : 0, x = P.x + Math.sin(P.moveA || 0) * lead * (P.mv || 0) * 3 + (R0() - .5) * 1.6, z = P.z + Math.cos(P.moveA || 0) * lead * (P.mv || 0) * 3 + (R0() - .5) * 1.6; G.tele.push({ circle: 1, x, z, r: 1.7, t: .85, T: .85, col: C, dmg: e.dmg * 1.1, src: name, bolt: 1 }); } if (a.t <= 0) { e.act = null; e.cd = 1.2 * k; } }
     else if (a.k === 'breath') { const dx = e.x - P.x, dz = e.z - P.z, l = Math.hypot(dx, dz) || 1; if (a.t > .25 && l > 1.5) move(map, P, dx / l * 4.6 * dt, dz / l * 4.6 * dt, .35, G.shut); if (R0() < dt * 30) { const an = R0() * 6.28, r = 5 + R0() * 4; burst(e.x + Math.sin(an) * r, e.z + Math.cos(an) * r, C, 1, 1.2); }
       if (a.t <= 0) { G.shake = .6; const n = ph2 ? 24 : 16; for (let i = 0; i < n; i++) eshot(e.x, e.z, i / n * 6.283, 8, e.dmg * .5, C, .32); e.act = null; e.cd = 1.5 * k; } }
-    else if (a.k === 'call' && a.t <= 0) { const n = G.foes.filter(f => !f.dead && f.type === 'crow').length; for (let i = 0; i < Math.min(ph2 ? 7 : 5, 14 - n); i++) { const s = spotIn(map, G.active, R0, P.x, P.z, 4); spawn('crow', s.x, s.z); } e.act = null; e.cd = 1 * k; }
+    else if (a.k === 'call' && a.t <= 0) { const n = G.foes.filter(f => !f.dead && f.type === 'crow').length; for (let i = 0; i < Math.min(ph2 ? 7 : 5, 14 - n); i++) { const s = spotIn(map, G.active || map.rooms[0], R0, P.x, P.z, 4); spawn('crow', s.x, s.z); } e.act = null; e.cd = 1 * k; }
     else if (a.k === 'drift') { if (a.t <= 0) { burst(e.x, e.z, C, 24, 1.5); e.x = a.x; e.z = a.z; burst(e.x, e.z, C, 24, 1.5); e.act = null; e.cd = .5; } }
     return; }
   if (e.cd > 0) { if (d > 7) { const fa = Math.atan2(P.x - e.x, P.z - e.z); move(map, e, Math.sin(fa) * e.spd * dt, Math.cos(fa) * e.spd * dt, e.r * .8, G.shut); } return; }
   const roll = R0(); e.at = 1; e.songs = (e.songs || 0) + 1;
-  if (ph2 && e.songs % 3 === 0) { const s = spotIn(map, G.active, R0, P.x, P.z, 6); e.act = { k: 'drift', t: .6, x: s.x, z: s.z }; G.tele.push({ circle: 1, x: s.x, z: s.z, r: 2, t: .6, T: .6, col: C }); }
+  if (ph2 && e.songs % 3 === 0) { const s = spotIn(map, G.active || map.rooms[0], R0, P.x, P.z, 6); e.act = { k: 'drift', t: .6, x: s.x, z: s.z }; G.tele.push({ circle: 1, x: s.x, z: s.z, r: 2, t: .6, T: .6, col: C }); }
   else if (roll < .32) { e.act = { k: 'verse', t: ph2 ? 3.4 : 2.8, f: .5, rot: R0() * 6.28, dir: R0() < .5 ? 1 : -1 }; G.tele.push({ circle: 1, x: e.x, z: e.z, r: 2.2, t: .5, T: .5, col: C }); }
   else if (roll < .6) { e.act = { k: 'chorus', t: ph2 ? 3.4 : 2.6, f: .3, n: ph2 ? 9 : 6 }; }
   else if (roll < .84) { e.act = { k: 'breath', t: 1.9 * k }; G.tele.push({ circle: 1, x: e.x, z: e.z, r: 4.6, t: 1.9 * k, T: 1.9 * k, col: '#ff4a3a', dmg: e.dmg * 1.5, src: name }); }
@@ -533,7 +533,7 @@ function archivistAI(e, dt, d) {
     if (a.k === 'shelve') { a.f -= dt; if (a.f <= 0 && a.n > 0) { a.n--; a.f = 1.25 * k; wall(a.a); if (ph2) wall(a.a + 1.5708); a.a += Math.PI; } if (a.t <= 0) { e.act = null; e.cd = 1.5 * k; } }
     else if (a.k === 'redact') { if (!a.two && a.t <= 1.1) { a.two = 1; for (const [x, z] of a.b) G.tele.push({ circle: 1, x, z, r: 1.9, t: 1.0, T: 1.0, col: '#ff4a3a', dmg: e.dmg * 1.2, src: name }); } if (a.t <= 0) { e.act = null; e.cd = 1.3 * k; } }
     else if (a.k === 'silence') { a.f -= dt; if (a.f <= 0 && a.n > 0) { a.n--; a.f = .7; G.tele.push({ circle: 1, x: P.x, z: P.z, r: 1.8, t: .9, T: .9, col: '#5ab8ff', dmg: e.dmg * .5, src: name, drain: 30 }); } if (a.t <= 0) { e.act = null; e.cd = 1.2 * k; } }
-    else if (a.k === 'call' && a.t <= 0) { const n = G.foes.filter(f => !f.dead && (f.type === 'leaf' || f.type === 'tome')).length; for (let i = 0; i < Math.min(ph2 ? 6 : 4, 12 - n); i++) { const s = spotIn(map, G.active, R0, P.x, P.z, 4); spawn(i % 3 === 2 ? 'tome' : 'leaf', s.x, s.z); } e.act = null; e.cd = 1 * k; }
+    else if (a.k === 'call' && a.t <= 0) { const n = G.foes.filter(f => !f.dead && (f.type === 'leaf' || f.type === 'tome')).length; for (let i = 0; i < Math.min(ph2 ? 6 : 4, 12 - n); i++) { const s = spotIn(map, G.active || map.rooms[0], R0, P.x, P.z, 4); spawn(i % 3 === 2 ? 'tome' : 'leaf', s.x, s.z); } e.act = null; e.cd = 1 * k; }
     return; }
   if (e.cd > 0) { if (d > 8) move(map, e, Math.sin(e.face) * e.spd * dt, Math.cos(e.face) * e.spd * dt, e.r * .8, G.shut); else if (d < 4) move(map, e, -Math.sin(e.face) * e.spd * dt, -Math.cos(e.face) * e.spd * dt, e.r * .8, G.shut); return; }
   const roll = R0(); e.at = 1;
@@ -552,7 +552,7 @@ function founderAI(e, dt, d) {
     if (a.k === 'rewound') { if (a.t <= 0) { const n = 20 + (2 - lives) * 6; for (let i = 0; i < n; i++) eshot(e.x, e.z, i / n * 6.283, 6.5, e.dmg * .5, Tl, .32); e.act = null; e.cd = .8; } }
     else if (a.k === 'fee') { a.f -= dt; if (a.f <= 0 && a.n > 0) { a.n--; a.f = .45 * k; const w = 5 + (2 - lives); for (let i = 0; i < w; i++) eshot(e.x, e.z, e.face + (i - (w - 1) / 2) * .16, 8.5, e.dmg * .55, C, .3); } if (a.t <= 0) { e.act = null; e.cd = 1.3 * k; } }
     else if (a.k === 'debt') { if (a.t <= 0) { e.act = null; e.cd = 1.2 * k; } }
-    else if (a.k === 'collect' && a.t <= 0) { const n = G.foes.filter(f => !f.dead && !f.boss).length; for (let i = 0; i < Math.min(3 + (2 - lives), 10 - n); i++) { const s = spotIn(map, G.active, R0, P.x, P.z, 5); spawn(i === 0 ? 'collector' : 'coinling', s.x, s.z); } e.act = null; e.cd = 1 * k; }
+    else if (a.k === 'collect' && a.t <= 0) { const n = G.foes.filter(f => !f.dead && !f.boss).length; for (let i = 0; i < Math.min(3 + (2 - lives), 10 - n); i++) { const s = spotIn(map, G.active || map.rooms[0], R0, P.x, P.z, 5); spawn(i === 0 ? 'collector' : 'coinling', s.x, s.z); } e.act = null; e.cd = 1 * k; }
     else if (a.k === 'foreclose') { const dx = e.x - P.x, dz = e.z - P.z, l = Math.hypot(dx, dz) || 1; if (a.t > .3 && l > 4.6) move(map, P, dx / l * 3.4 * dt, dz / l * 3.4 * dt, .35, G.shut); if (a.t <= 0) { G.shake = .6; e.act = null; e.cd = 1.4 * k; } }
     return; }
   if (e.cd > 0) return;
@@ -596,8 +596,19 @@ function updateShots(dt) {
     if (t.bolt) { G.bolts.push({ x: t.x, z: t.z, t: .28, s: R0() * 99 }); VFX.blast(t.x, t.z, t.r, 'wind'); G.shake = Math.max(G.shake || 0, .3); sfx('thunder'); for (const f of G.foes) if (!f.dead && !f.boss && Math.hypot(f.x - t.x, f.z - t.z) < t.r + f.r) hit(f, t.dmg * .8, 'wind'); } if (t.fire) G.hz.push({ x: t.x, z: t.z, r: t.r * .6, t: 3, edps: 6 * TIER(S.run.tier).dmg, col: '#ff5a1a' }); burst(t.x, t.z, t.fire ? '#ff7a2a' : '#a89a78', 14, .3); G.shake = Math.max(G.shake, .4); } }
   G.tele = G.tele.filter(t => t.t > 0); if (G.bolts.length) { for (const b of G.bolts) b.t -= dt; G.bolts = G.bolts.filter(b => b.t > 0); }
 }
+// Horde (Build 4.8, after Solomon's Boneyard): no way out. Waves come from the edge of the dark, bigger and nastier the longer you last.
+// Every fifth wave brings one of the region's named; every seventh, something that keeps making more; every four minutes, the boss.
+function edgeSpot(a) { const P = G.P; for (const d of [15, 13, 11, 9, 7]) for (const da of [0, .5, -.5, 1, -1]) { const x = P.x + Math.sin(a + da) * d, z = P.z + Math.cos(a + da) * d; if (free(G.map, x, z) && free(G.map, x + .6, z) && free(G.map, x - .6, z)) return { x, z }; } return spotIn(G.map, G.map.rooms[0], R0, P.x, P.z, 7); }
+function hordeTick(dt) { const run = S.run, H = G.horde = G.horde || { next: 2.5, bossAt: (run.bossN || 0) * 240 + 240 }, reg = regionOf(); run.hordeT += dt; H.next -= dt;
+  const mins = run.hordeT / 60, alive = G.foes.reduce((n, f) => n + (f.dead ? 0 : 1), 0), hard = f => { if (f) { f.hp *= 1 + mins * .14; f.max = f.hp; f.dmg *= 1 + mins * .05; } return f; };
+  if (H.next <= 0 && alive < 75) { run.wave++; const mix = reg.mix[Math.min(reg.mix.length - 1, Math.floor(mins / 1.5))], a0 = R0() * 6.283; let pts = 8 + run.wave * 1.5 + run.tier * 3;
+    while (pts > 0) { const t = pickMix(R0, mix); pts -= BUDGET[t] || 2; const s = edgeSpot(a0 + (R0() - .5) * 1.8), n = GROUP[t] || 1; for (let k = 0; k < n; k++) hard(spawn(t, s.x + k * .7, s.z, { elite: !GROUP[t] && R0() < .03 + mins * .006 })); }
+    if (run.wave % 5 === 0) { const s = edgeSpot(a0 + 3.14); hard(spawn(reg.named[((run.wave / 5 - 1) | 0) % reg.named.length], s.x, s.z)); }
+    if (run.wave % 7 === 0) { const s = edgeSpot(a0 + 1.57); hard(spawn(reg.spawner, s.x, s.z, { rise: 0 })); }
+    H.next = Math.max(3.5, 9 - mins * .5) * (alive < 6 ? .5 : 1); ev('wave', { n: run.wave }); }
+  if (run.hordeT >= H.bossAt && !G.boss) { const bt = reg.boss, s = edgeSpot(R0() * 6.283), e = spawn(bt, s.x, s.z); e.hp *= 1 + (run.bossN || 0) * .6; e.max = e.hp; e.rise = 1.4; G.boss = e; run.bossN = (run.bossN || 0) + 1; H.bossAt += 240; ev('boss', { name: FOES[bt].name }); sfx('boss'); } }
 function updateHazards(dt) {
-  const P = G.P;
+  const P = G.P; if (S.run.horde) hordeTick(dt);
   if (regionOf().echoes && !G.boss) { const tr = G.trail = G.trail || []; G.trT = (G.trT || 0) - dt; if (G.trT <= 0) { G.trT = .25; tr.push({ x: P.x, z: P.z }); if (tr.length > 14) tr.shift(); }
     G.storm = (G.storm ?? 7) - dt; if (G.storm <= 0 && tr.length > 10) { G.storm = 9 + R0() * 4 - Math.min(3, S.run.floor * .3); for (let i = 0; i < 4; i++) { const q = tr[i * 3]; G.tele.push({ circle: 1, x: q.x, z: q.z, r: 1.5, t: 1.0 + i * .3, T: 1.0 + i * .3, col: '#5affd8', dmg: 20 * TIER(S.run.tier).dmg, src: 'your own footsteps' }); } } }
   if (regionOf().wards && !G.boss) { G.storm = (G.storm ?? 6) - dt; if (G.storm <= 0) { G.storm = 7 + R0() * 4 - Math.min(2.5, S.run.floor * .3); G.tele.push({ circle: 1, x: P.x + Math.sin(P.moveA || 0) * (P.mv || 0) * 2.5, z: P.z + Math.cos(P.moveA || 0) * (P.mv || 0) * 2.5, r: 2.3, t: 1.4, T: 1.4, col: '#b48cff', dmg: 12 * TIER(S.run.tier).dmg, src: 'an old ward', ward: 7 * TIER(S.run.tier).dmg }); } }
