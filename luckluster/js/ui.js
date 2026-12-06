@@ -245,12 +245,14 @@ const hud = {};
 export const volumeHTML = () => `<div class="card" style="margin:0"><div class="row"><span style="width:60px">Effects</span><input type="range" min="0" max="100" value="${Math.round((S.settings.sfx ?? .7) * 100)}" data-vol="sfx" style="flex:1"></div>
   <div class="row" style="margin-top:6px"><span style="width:60px">Music</span><input type="range" min="0" max="100" value="${Math.round((S.settings.music ?? .35) * 100)}" data-vol="music" style="flex:1"></div>
   <div class="row" style="margin-top:6px"><span style="width:60px">Numbers</span><button data-nums class="${S.settings.nums === false ? '' : 'on'}" style="min-height:32px">${S.settings.nums === false ? 'Off' : 'On'}</button></div>
-  <div class="row" style="margin-top:6px"><span style="width:60px">Graphics</span><button data-gfx class="${S.settings.quality === 'low' ? '' : 'on'}" style="min-height:32px">${S.settings.quality === 'low' ? 'Low' : 'High'}</button><span class="dim" style="font-size:11px">${S.settings.quality === 'low' ? 'saves battery' : 'shadows, glow, shaped ground'}</span></div></div>`;
+  <div class="row" style="margin-top:6px"><span style="width:60px">Graphics</span><button data-gfx class="${S.settings.quality === 'low' ? '' : 'on'}" style="min-height:32px">${S.settings.quality === 'low' ? 'Low' : 'High'}</button><span class="dim" style="font-size:11px">${S.settings.quality === 'low' ? 'saves battery' : 'shadows, glow, shaped ground'}</span></div>
+  <div class="row" style="margin-top:6px"><span style="width:60px">Art trial</span>${['current', 'gothic', 'storybook', 'inkwork'].map(k => `<button data-art="${k}" class="${RD.artName === k ? 'on' : ''}" style="min-height:32px;padding:0 8px">${k[0].toUpperCase() + k.slice(1)}</button>`).join('')}</div></div>`;
 export function bindVolume(root) {
   root.querySelectorAll('[data-vol]').forEach(el => el.oninput = e => { const k = el.dataset.vol, v = +el.value / 100; S.settings[k] = v; setVolume(k, v); if (k === 'sfx') sfx('ui'); });
   root.querySelectorAll('[data-vol]').forEach(el => el.onchange = () => save());
   root.querySelectorAll('[data-gfx]').forEach(el => el.onclick = () => { S.settings.quality = S.settings.quality === 'low' ? 'high' : 'low'; save(); RD.setQuality(S.settings.quality);
     el.classList.toggle('on', S.settings.quality !== 'low'); el.textContent = S.settings.quality === 'low' ? 'Low' : 'High'; el.nextElementSibling.textContent = S.settings.quality === 'low' ? 'saves battery' : 'shadows, glow, shaped ground (next floor)'; });
+  root.querySelectorAll('[data-art]').forEach(el => el.onclick = () => { save(); try { el.dataset.art === 'current' ? localStorage.removeItem('ll-art') : localStorage.setItem('ll-art', el.dataset.art); } catch (e) {} location.href = location.pathname; });
   root.querySelectorAll('[data-nums]').forEach(el => el.onclick = () => { S.settings.nums = S.settings.nums === false; save(); el.classList.toggle('on', S.settings.nums); el.textContent = S.settings.nums ? 'On' : 'Off'; });
 }
 // floating damage numbers: a pool of labels placed over the 3D view each frame
