@@ -313,8 +313,8 @@ export function update(dt, inp) {
   P.slow -= dt; P.inv -= dt; P.fl = Math.max(0, P.fl - dt * 4); P.at = Math.max(0, P.at - dt); if (P.skin > 0) P.skin -= dt; if (P.ward && (P.ward.t -= dt) <= 0) P.ward = null;
   for (const k in P.cds) P.cds[k] = Math.max(0, P.cds[k] - dt * (1 + 0));
   // mana: the usual trickle while you move or fight; stand still without casting for 5 seconds and it floods back
-  P.rest = (P.mv > 0 || P.dash) ? 0 : (P.rest || 0) + dt; P.focus = P.rest >= 5 && P.mana < st.mana;
-  P.mana = Math.min(st.mana, P.mana + st.regen * (P.focus ? 9 : 1) * dt);
+  P.rest = (P.mv > 0 || P.dash) ? 0 : (P.rest || 0) + dt; P.focus = P.rest >= 1 && P.mana < st.mana;
+  if (P.focus) P.mana = Math.min(st.mana, P.mana + st.mana * .25 * (st.regen / 6.67) * dt);   // Rod, 2026-12-06: nothing while moving; a quarter of the pool a second once you have stood still for one
   // what is happening to the wizard: burning, mending, rage, the cyclone, burning footprints
   if (P.burn) { P.burn.t -= dt; P.hp -= P.burn.dps * dt * st.taken; if (R0() < dt * 8) G.parts.push({ x: P.x, y: 1, z: P.z, vx: 0, vy: 2, vz: 0, t: .4, T: .4, col: '#ff8a3a', s: .1 }); if (P.burn.t <= 0) P.burn = null; if (P.hp <= 0) { P.hp = .01; hurtPlayer(1, 'fire'); } }
   if (P.mend) { P.hp = Math.min(st.hp, P.hp + P.mend.per * dt); if ((P.mend.t -= dt) <= 0) P.mend = null; }
