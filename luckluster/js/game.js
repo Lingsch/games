@@ -1,5 +1,5 @@
 // An expedition: the floor, the wizard, the foes, the spells, the loot.
-import { PARTNERS, SPELLS, COMBOS, UPGRADES, FOES, ELITE_AFFIX, REGIONS, TIER, RUNES, FEES } from './data.js';
+import { PARTNERS, partnerShare, REGION_ORDER, TAUNTS, SPELLS, COMBOS, UPGRADES, FOES, ELITE_AFFIX, REGIONS, TIER, RUNES, FEES } from './data.js';
 import { S, save, toast, stats, runeMult, rankMult, xpNeed, spellKnown, comboKnown, upKnown, mastery, startRank, genItem, genFamiliar, itemValue, comeHome, discover, carried, addGuildXP } from './state.js';
 import { makeFloor, makeArena, move, free, roomAt, spotIn, rng, flowField, flowDir } from './world.js';
 import * as RD from './render.js';
@@ -33,7 +33,7 @@ export function resumeRun() {
   enterFloor(false); if (!S.char.build) ev('startPick'); else if (S.run.picks && S.run.picks.length) ev('levelUp'); }
 function enterFloor(fresh) {
   const run = S.run, reg = REGIONS[run.region];
-  G.map = run.horde ? makeArena(run.seed, { desert: reg.desert }) : makeFloor(run.seed, run.floor, run.floor >= reg.floors, { mid: !!(reg.mid && reg.mid.floor === run.floor), desert: reg.desert }); G.horde = null; R0 = rng(run.seed + run.floor * 7 + (Date.now() & 1023));
+  G.taunt = null; G.map = run.horde ? makeArena(run.seed, { desert: reg.desert }) : makeFloor(run.seed, run.floor, run.floor >= reg.floors, { mid: !!(reg.mid && reg.mid.floor === run.floor), desert: reg.desert }); G.horde = null; R0 = rng(run.seed + run.floor * 7 + (Date.now() & 1023));
   for (const i of run.cleared) if (G.map.rooms[i]) G.map.rooms[i].cleared = true;
   RD.buildLevel(G.map, reg.style, reg.ground);
   VFX.clear(); G.foes = []; G.shots = []; G.hz = []; G.drops = []; G.chests = []; G.parts = []; G.tele = []; G.bolts = []; G.storm = null; G.met = []; G.wells = []; G.beams = []; G.nums = []; G.active = null; G.shut = null; G.boss = null; G.bossDead = 0; G.stair = null; G.flowT = 0; G.casts = 0;
@@ -57,7 +57,7 @@ function enterFloor(fresh) {
   RD.spawnerKind(reg.style); populate(); run.drankFloor = 0;
   G.fam = S.char.equip.familiar ? { x: pos.x + 1, z: pos.z, t: 0, kind: S.char.equip.familiar.fam.kind } : null;
   if (G.fam) RD.familiarKind(G.fam.kind);
-  G.ally = run.partner && PARTNERS[run.partner] ? { id: run.partner, x: pos.x - 1.2, z: pos.z + .6, t: 1.5, face: 0, mv: 0, ph: 0, at: 0, mend: 8, orbs: [], said: {} } : null; if (G.ally) { RD.allyKind({ ...PARTNERS[run.partner].look }); if (fresh && run.floor === 1) ev('ally', { text: PARTNERS[run.partner].name + ': ' + PARTNERS[run.partner].say.go }); }
+  G.ally = run.partner && PARTNERS[run.partner] ? { id: run.partner, hp: 1, down: 0, x: pos.x - 1.2, z: pos.z + .6, t: 1.5, face: 0, mv: 0, ph: 0, at: 0, mend: 8, orbs: [], said: {} } : null; if (G.ally) { RD.allyKind({ ...PARTNERS[run.partner].look }); if (fresh && run.floor === 1) ev('ally', { text: PARTNERS[run.partner].name + ': ' + PARTNERS[run.partner].say.go }); }
   G.on = true; G.t = 0; ev('floor');
 }
 
@@ -600,7 +600,15 @@ function updateShots(dt) {
 // Horde (Build 4.8, after Solomon's Boneyard): no way out. Waves come from the edge of the dark, bigger and nastier the longer you last.
 // Every fifth wave brings one of the region's named; every seventh, something that keeps making more; every four minutes, the boss.
 function edgeSpot(a) { const P = G.P; for (const d of [15, 13, 11, 9, 7]) for (const da of [0, .5, -.5, 1, -1]) { const x = P.x + Math.sin(a + da) * d, z = P.z + Math.cos(a + da) * d; if (free(G.map, x, z) && free(G.map, x + .6, z) && free(G.map, x - .6, z)) return { x, z }; } return spotIn(G.map, G.map.rooms[0], R0, P.x, P.z, 7); }
-function hordeTick(dt) { const run = S.run, H = G.horde = G.horde || { next: 2.5, bossAt: (run.bossN || 0) * 240 + 240 }, reg = regionOf(); run.hordeT += dt; H.next -= dt;
+// The Bookmaker: the guild's man on the field. He cannot be touched. He walks the arena, takes bets out loud, and whistles up more wherever he stops.
+function tauntTick(dt) { const Q = G.taunt = G.taunt || { x: G.P.x + 8, z: G.P.z + 4, tx: G.P.x + 8, tz: G.P.z + 4, face: 0, ph: 0, mv: 0, at: 0, wait: 3, say: 14, kind: RD.foeKind(FOES.bailiff.model, FOES.bailiff.anim, 0) }, P = G.P;
+  Q.at = Math.max(0, Q.at - dt * 1.5); Q.say -= dt; if (Q.say <= 0) { Q.say = 24 + R0() * 14; ev('ally', { text: 'The Bookmaker: ' + TAUNTS[(R0() * TAUNTS.length) | 0] }); }
+  const dx = Q.tx - Q.x, dz = Q.tz - Q.z, d = Math.hypot(dx, dz);
+  if (d > .5) { Q.mv = 1; Q.ph += dt * 6; Q.face = Math.atan2(dx, dz); move(G.map, Q, dx / d * 2.4 * dt, dz / d * 2.4 * dt, .4); Q.stuck = (Q.stuck || 0) + dt; if (Q.stuck > 9) { Q.tx = Q.x; Q.tz = Q.z; } return; }
+  Q.mv = 0; Q.stuck = 0; Q.wait -= dt; Q.face = Math.atan2(P.x - Q.x, P.z - Q.z);
+  if (Q.wait <= 0) { Q.wait = 7 + R0() * 4; Q.at = 1; const reg = regionOf(), mix = reg.mix[Math.min(reg.mix.length - 1, Math.floor(S.run.hordeT / 90))], t = pickMix(R0, mix), n = (GROUP[t] || 1) + 1; for (let k = 0; k < n; k++) spawn(t, Q.x + Math.sin(k * 2.1) * 1.4, Q.z + Math.cos(k * 2.1) * 1.4); burst(Q.x, Q.z, '#c8a03a', 14, 1);
+    const a = R0() * 6.283, r = 6 + R0() * 8; Q.tx = Math.max(14, Math.min(50, P.x + Math.sin(a) * r)); Q.tz = Math.max(14, Math.min(50, P.z + Math.cos(a) * r)); } }
+function hordeTick(dt) { tauntTick(dt); const run = S.run, H = G.horde = G.horde || { next: 2.5, bossAt: (run.bossN || 0) * 240 + 240 }, reg = regionOf(); run.hordeT += dt; H.next -= dt;
   const mins = run.hordeT / 60, alive = G.foes.reduce((n, f) => n + (f.dead ? 0 : 1), 0), hard = f => { if (f) { f.hp *= 1 + mins * .14; f.max = f.hp; f.dmg *= 1 + mins * .05; } return f; };
   if (H.next <= 0 && alive < 75) { run.wave++; const mix = reg.mix[Math.min(reg.mix.length - 1, Math.floor(mins / 1.5))], a0 = R0() * 6.283; let pts = 8 + run.wave * 1.5 + run.tier * 3;
     while (pts > 0) { const t = pickMix(R0, mix); pts -= BUDGET[t] || 2; const s = edgeSpot(a0 + (R0() - .5) * 1.8), n = GROUP[t] || 1; for (let k = 0; k < n; k++) hard(spawn(t, s.x + k * .7, s.z, { elite: !GROUP[t] && R0() < .03 + mins * .006 })); }
@@ -643,6 +651,12 @@ function gainXP(v) {
 }
 // The hired partner: keeps near you, steps back from anything close, and fights with one rune. It gets a rank each time you level.
 function updateAlly(dt) { const A = G.ally, P = G.P; if (!A) return; const D = PARTNERS[A.id], rank = 1 + (S.run.picks ? S.run.picks.length : 0), pow = (1 + .22 * (rank - 1)) * TIER(S.run.tier).hp ** .5;
+  // they can go down. The guild rewinds them, and adds it to their share
+  if (A.down > 0) { A.down -= dt; if (A.down <= 0) { A.hp = 1; A.x = P.x - 1; A.z = P.z + .5; A.orbs = []; burst(A.x, A.z, '#5affd8', 18, 1.2); ev('ally', { text: D.name + ' is rewound. Their share is now ' + Math.round(partnerShare(A.id, S.run.partnerDowns) * 100) + ' in the hundred.' }); } return; }
+  { const mx = 170 * (1 + .25 * (rank - 1)) * (1 + REGION_ORDER.indexOf(S.run.region) * .5) * TIER(S.run.tier).dmg; let dmg = 0; for (const e of G.foes) { if (e.dead || e.rise > 0 || !e.dmg) continue; if (Math.hypot(e.x - A.x, e.z - A.z) < e.r + .6) dmg += e.dmg * (e.boss ? .7 : .45) * dt; }
+    for (const s of G.shots) if (s.enemy && s.life > 0 && Math.hypot(s.x - A.x, s.z - A.z) < s.r + .4) { dmg += s.dmg * .6; s.life = 0; }
+    if (dmg) A.hp -= dmg / mx; else A.hp = Math.min(1, A.hp + dt * .02);
+    if (A.hp <= 0) { A.down = 14; S.run.partnerDowns = (S.run.partnerDowns || 0) + 1; burst(A.x, A.z, D.col, 24, 1.2); sfx('hurt'); ev('ally', { text: D.name + ' is down. The guild is rewinding. It goes on the bill.' }); return; } }
   // where to stand: off your shoulder, and away from the nearest thing with teeth
   let near = null, nd = 99, tgt = null, td = 10; for (const e of G.foes) { if (e.dead || e.rise > 0 || e.spawner && e.hp <= 0) continue; const d = Math.hypot(e.x - A.x, e.z - A.z); if (d < nd) { nd = d; near = e; } if (d < td) { td = d; tgt = e; } }
   let tx = P.x + Math.sin(P.face + 2.4) * 2.2, tz = P.z + Math.cos(P.face + 2.4) * 2.2; if (near && nd < 3) { tx = A.x + (A.x - near.x) / nd * 2; tz = A.z + (A.z - near.z) / nd * 2; }
@@ -694,7 +708,9 @@ export function draw() {
   for (const e of G.foes) { if (e.dead) continue; const y = e.rise > 0 ? -e.rise * 1.6 : 0;
     if (FOES[e.type].kit === 'wyrm') { if (e.parts) { for (let i = e.parts.length - 1; i >= 1; i--) { const p = e.parts[i]; if (p.y > -.6) RD.draw('s:wyrmseg', p.x, p.y, p.z, G.t, 1 - i * .05, 0, 0, 0, e.fl * 6); } if (e.y > -.6) RD.draw('s:wyrmhead', e.x, e.y, e.z, e.face || 0, 1, 0, 0, 0, e.fl * 6); } continue; } RD.draw(e.kind, e.x, y, e.z, e.face, e.scale, e.ph, e.mv, e.at, e.fl * 6 + (e.stun > 0 ? .25 : 0));
     if (e.elite) fx.ring(e.x, e.z, e.r * 1.6, ELITE_AFFIX[e.aff].col); if (e.burn) VFX.burning(e.x, .2, e.z, .55, '#ff7a2a', (G.dtFx || .016) * .5); if (e.slowT > 0) fx.ring(e.x, e.z, e.r * 1.3, '#b9a6ff', .1); }
-  if (G.ally) { const A = G.ally; RD.draw('ally', A.x, 0, A.z, A.face, 1, A.mv ? A.ph : t * .8, A.mv, A.at, 0); for (const o of A.orbs) { const k = 1 - o.t / o.T; fx.orb(o.x0 + (o.x - o.x0) * k, 1.2 + Math.sin(k * 3.14) * 1.5, o.z0 + (o.z - o.z0) * k, .28, '#ff8a3c'); } }
+  if (G.taunt) { const Q = G.taunt; RD.draw(Q.kind, Q.x, 0, Q.z, Q.face, 1.15, Q.ph, Q.mv, Q.at, 0); fx.ringA(Q.x, Q.z, .7, '#c8a03a', .5); }
+  if (G.ally && !(G.ally.down > 0)) { const A = G.ally; fx.ringA(A.x, A.z, .5, A.hp > .5 ? '#9be36b' : A.hp > .25 ? '#ffd27a' : '#ff4a3a', .7);
+    RD.draw('ally', A.x, 0, A.z, A.face, 1, A.mv ? A.ph : t * .8, A.mv, A.at, 0); for (const o of A.orbs) { const k = 1 - o.t / o.T; fx.orb(o.x0 + (o.x - o.x0) * k, 1.2 + Math.sin(k * 3.14) * 1.5, o.z0 + (o.z - o.z0) * k, .28, '#ff8a3c'); } }
   if (G.fam) RD.draw('fam:' + G.fam.kind, G.fam.x, .6 + Math.sin(t * 3) * .15, G.fam.z, P.face, 1, t * 4, 0, 0, 0);
   for (const s of G.shots) { if (s.cres) fx.crescent(s.x, .9, s.z, s.size, s.col, s.ry);
     else if (s.storm) { for (let i = 0; i < 4; i++) { const a = t * 7 + i * 1.57; fx.orb(s.x + Math.sin(a) * s.size * .7, .6 + i * .3, s.z + Math.cos(a) * s.size * .7, .22, s.col); } fx.ring(s.x, s.z, s.size, s.col); }

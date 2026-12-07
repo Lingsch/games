@@ -1,5 +1,5 @@
 // What is kept: the guild (knowledge, bank, records, contracts), the wizard (level, build, gear), and an expedition in progress.
-import { SPELLS, COMBOS, UPGRADES, SLOTS, RARITY, AFFIX, RARE_AFFIX, BASES, UNIQUES, SETS, FAMILIARS, GUILD_LEVELS, GUILD_UNLOCK, MASTERY, MASTERY_UNLOCK,
+import { PARTNERS, partnerShare, PERKS, SPELLS, COMBOS, UPGRADES, SLOTS, RARITY, AFFIX, RARE_AFFIX, BASES, UNIQUES, SETS, FAMILIARS, GUILD_LEVELS, GUILD_UNLOCK, MASTERY, MASTERY_UNLOCK,
   DISCOVERIES, CONTRACTS, CONTRACT_CUT, FEES, START_RUNES, RUNES, LOAN, RESEARCH, POTIONS, POTION_SLOTS, REGIONS, CONTRACT_PAY, STREAK, streakTier, contractSlots, PRIZES } from './data.js';
 
 export const KEY = 'luckluster-1';
@@ -102,6 +102,7 @@ export function stats() {
   if (s.uniq.fool) { s.dmg += 40; s.taken *= 1.25; } if (s.uniq.thornmail) s.thorns += 15;
   s.cdr = Math.min(50, s.cdr); s.armor = Math.min(60, s.armor); s.hp = Math.round(s.hp);
   s.aslots = 3 + s.aslot; s.dslots = 2 + s.dslot;
+  if (run && run.horde && S.meta.perks) for (const id of S.meta.perks.on || []) if (PERKS[id]) PERKS[id].st(s);
   return s;
 }
 export const runeMult = (st, rune) => (1 + st.dmg / 100) * (1 + (rune === 'flame' ? st.fire : rune === 'wind' ? st.wind : rune === 'stone' ? st.stone : rune === 'blood' ? st.blood : rune === 'star' ? st.star : 0) / 100);
@@ -154,7 +155,7 @@ export function contractDone(c, run) {
 
 // ---- coming home. kind: death, recall, finish. Returns a summary for the return screen; the fee is settled there.
 export function comeHome(kind, cause) {
-  const run = S.run, c = S.char, m = S.meta, waived = !!m.waiver, rate = FEES[kind] * (waived ? .5 : 1), w = carried(), fee = Math.ceil(w.total * rate); m.waiver = 0;
+  const run = S.run, c = S.char, m = S.meta, waived = !!m.waiver, pcut = run.partner && PARTNERS[run.partner] ? partnerShare(run.partner, run.partnerDowns) : 0, rate = Math.min(.95, FEES[kind] * (waived ? .5 : 1) + pcut), w = carried(), fee = Math.ceil(w.total * rate); m.waiver = 0;
   const sum = { kind, cause, rate, waived, fee, wealth: w.total, purse: run.purse, done: [], know: [], lost: kind === 'death', region: run.regionName, bossName: { brannoch: 'The Cinder Stag', glasmuir: 'The Glass Colossus' }[run.region] || 'The Barrow-Reeve' };
   // contracts
   // a death still pays, at the trust you had; then the streak is gone. Any other return builds it, one step per contract.
@@ -181,7 +182,7 @@ export function comeHome(kind, cause) {
   }
   m.tablets += run.tablets; if (m.tablets >= 3) discover('searing');
   sum.know = S.toasts.slice(before).map(t => t.t);
-  m.returns++;
+  m.returns++; if (pcut) toast(PARTNERS[run.partner].name + ' took ' + Math.round(pcut * 100) + ' in the hundred, as agreed.');
   if (run.horde) { m.horde = m.horde || {}; const h = m.horde[run.region] || { wave: 0, kills: 0, time: 0 }; m.horde[run.region] = { wave: Math.max(h.wave, run.wave || 0), kills: Math.max(h.kills, run.kills || 0), time: Math.max(h.time, Math.round(run.hordeT || 0)) }; }
   // the character: a death rewinds spells and levels; recall and finish keep them
   if (kind === 'death') { c.level = 1; c.xp = 0; c.build = null; }
@@ -216,10 +217,11 @@ export const SHELVE_COST = 40;
 export const PLACE_NEED = {
   vault: { ok: m => m.returns >= 1, no: 'The Vault keeps nothing for a wizard who has brought nothing back.', yes: 'You came back. The Vault has opened an account in your name.' },
   records: { ok: m => m.deaths >= 1, no: 'The Hall of Records has no page for you. You have not died yet.', yes: 'Your first death is on file. The Hall of Records is open to you.' },
-  apoth: { ok: m => m.returns >= 2, no: 'The Apothecary does not sell to strangers. Come back a little more often.', yes: 'The Apothecary has decided you will live long enough to be a customer.' },
-  board: { ok: m => m.returns >= 3, no: 'The Contract Hall gives work to wizards the guild knows. It does not know you yet.', yes: 'The guild knows your name now. The Contract Hall will give you work.' },
+  apoth: { ok: m => m.returns >= 3, no: 'The Apothecary does not sell to strangers. Come back a little more often.', yes: 'The Apothecary has decided you will live long enough to be a customer.' },
+  board: { ok: m => m.returns >= 2, no: 'The Contract Hall gives work to wizards the guild knows. It does not know you yet.', yes: 'The guild knows your name now. The Contract Hall will give you work.' },
   count: { ok: m => m.returns >= 4 || m.debt > 0, no: 'The Counting House does not open a ledger for so little.', yes: 'The Counting House has opened a ledger in your name. This is not a kindness.' },
   archive: { ok: m => m.glvl >= 2, no: 'The Archive is shut. The guild has not learned enough from you to fill it.', yes: 'The Archive has unbarred its doors.' },
+  hire: { ok: m => (m.cleared.duhrmarrow || 0) >= 1, no: "The Debtors' Yard does not rent to wizards who have finished nothing.", yes: "The Debtors' Yard will rent you company now. They take a share." },
   merchant: { ok: m => m.glvl >= 3, no: 'The Merchant has not come to this street yet. He follows the money.', yes: 'The Merchant has set up his stall.' },
 };
 export const placeOpen = k => !PLACE_NEED[k] || !!PLACE_NEED[k].ok(S.meta);

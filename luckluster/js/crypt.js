@@ -284,6 +284,7 @@ export const GUILD_PLACES = [
   { k: 'count', name: 'The Counting House', say: 'Loans at fifty percent.' },
   { k: 'archive', name: 'The Archive', say: 'Shelving and research.', lv: 2 },
   { k: 'merchant', name: 'The Merchant', say: 'New stock after every return.', lv: 3 },
+  { k: 'hire', name: "The Debtors' Yard", say: 'Wizards for rent.' },
   { k: 'gate', name: 'The Gate & Map Room', say: 'Travel to the regions.' },
 ];
 GUILD_PLACES.forEach((p, i) => { p.x = i * 9.5; p.door = { rewind: 3.3, gate: 3.8, records: 2.6, merchant: 2.0 }[p.k] || 2.2; });
@@ -292,6 +293,11 @@ export function building(k, locked) { LIT = locked ? 0 : 1; DOORAT = null; const
     add(g, bx(.34, .44, .03), '#c8bc98', x + .1, h * .55, .31, 0, 0, -.06); for (let i = 0; i < 4; i++) add(g, bx(.22 - (i % 2) * .06, .02, .01), '#3a3026', x + .1, h * .55 + .12 - i * .07, .33, 0, 0, -.06); add(g, to(.09, .02, 6.283, 10), IRON, x - w * .3, h * .45, .32); }
   return g; }
 function building0(k, locked) { const g = new T.Group(); seed = k.length * 31 + 7; const lit = !locked;
+  if (k === 'hire') { const o = new T.Group(); o.position.x = -1.4; g.add(o); walls(o, 4.2, 4.4, 4.2, '#3e3a36'); roofPitch(o, 4.2, 1.6, 4.4, 4.6); doorAt(o, -.6, 1.3, 2.3, 1, lit); windowAt(o, 1.1, 2.7, .7, 1.0, lit); lantern(o, -1.7, 3.0); if (DOORAT) DOORAT[0] -= 1.4;
+    for (let i = 0; i < 11; i++) add(g, cy(.035, .035, 2.5, 5), IRON, 1.0 + i * .3, 1.25, .9); for (const y of [.45, 2.45]) add(g, bx(3.2, .08, .08), IRON, 2.5, y, .9); for (let i = 0; i < 11; i++) add(g, co(.05, .16, 4), IRON, 1.0 + i * .3, 2.6, .9);   // the pen where the hired wait
+    add(g, bx(3.2, 2.6, .2), '#33302c', 2.5, 1.3, -1.4); add(g, bx(1.3, .12, .4), '#3a2616', 3.2, .5, -.2); for (const x of [2.7, 3.7]) add(g, bx(.1, .5, .34), '#2a1c12', x, .25, -.2); add(g, bx(.45, .3, .45), '#3a2616', 1.6, .15, .1);
+    for (let i = 0; i < 3; i++) { const c = J(g, 0, 1.6 + i * .8, 2.3, -1.25); for (let j = 0; j < 6; j++) add(c, to(.045, .012, 6.283, 8), IRON, 0, -j * .075, 0, 0, j % 2 ? 1.57 : 0); add(c, to(.08, .02, 6.283, 8), IRON, 0, -.5, 0); }
+    return g; }
   if (k === 'rewind') { walls(g, 7.4, 6.2, 5.5); add(g, cy(1.4, 1.4, .3, 24), WALL2, 0, 5.0, .05, Math.PI / 2); add(g, cy(1.2, 1.2, .32, 24), G('#2a9a88'), 0, 5.0, .06, Math.PI / 2);   // the rose window, lit by the rewind
       for (let i = 0; i < 8; i++) add(g, bx(.06, 2.3, .34), TRIM, 0, 5.0, .07, 0, 0, i * .393); add(g, to(.5, .06), TRIM, 0, 5.0, .08);
       doorAt(g, 0, 1.6, 2.6); for (const s of [-1, 1]) { add(g, cy(.32, .36, 6.0, 10), TRIM, s * 3.4, 3.0, .1); windowAt(g, s * 2.2, 2.2, .7, 1.6, lit); add(g, co(.5, 1.6, 8), ROOF, s * 3.4, 6.8, .1); }
@@ -340,7 +346,7 @@ function building0(k, locked) { const g = new T.Group(); seed = k.length * 31 + 
 // the guild's people: a clerk in a robe and hat, carrying what their trade needs. Moves with the person rig (head, arms).
 export function guildfolk(k) { const g = new T.Group(); seed = k.length * 13;
   const O = { rewind: ['#2a3a3a', 'hood', 'staff', '#7affd8'], board: ['#3a2a1e', 'cap', 'ledger'], records: ['#1e1e24', 'hood', 'candle'], vault: null, apoth: ['#2e3a2a', 'hat', 'bottle'], count: ['#3a1e1e', 'tall', 'coins'],
-    archive: ['#2a2a3a', 'hood', 'book'], merchant: ['#4a3a1e', 'cap', 'pack'], gate: ['#2a2e3a', 'helm', 'spear'] }[k];
+    archive: ['#2a2a3a', 'hood', 'book'], merchant: ['#4a3a1e', 'cap', 'pack'], hire: ['#2e2224', 'tall', 'ledger'], gate: ['#2a2e3a', 'helm', 'spear'] }[k];
   if (!O) { const s = skeleton({ v: 0, weapon: 'great', shield: 0, armor: '#3a3632', helm: RUST, eye: '#ffc84a' }); g.add(s); return g; }   // the vault is kept by the dead
   const [robe, hat, tool, gl] = O, r2 = shade(robe, .7), skin = ['#c8946a', '#e6b48c', '#8a5a3a', '#a8b8bc'][k.length % 4];
   for (const s of [-1, 1]) { const f = limb(g, s > 0 ? 2 : 1, s > 0 ? 12 : 11, s * .1, .84, 0, .4, .4, .065, robe, LEATHER); add(f, sp(.065, 8, 6), LEATHER, 0, -.4, .05, 0, 0, 0, 1, .7, 1.6); }

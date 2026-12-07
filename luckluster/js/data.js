@@ -327,14 +327,25 @@ export const TIER = t => ({ hp: FOE_HP * (1 + .65 * (t - 1)), dmg: FOE_DMG * (1 
 
 // Hired company (Build 4.9): wizards deep enough in debt that the guild rents them out. Each has a rune and a way of fighting.
 export const PARTNERS = {
-  hesk: { name: 'Hesk the Ashen', rune: 'flame', col: '#ff8a3c', fee: 40, blurb: 'Flame. Slow fireballs that burst among them. Owes the guild for eleven deaths.', look: { v2: 1, race: 'human', hood: 0, face: 3, hair: 0, hairStyle: 3, skin: 2, robe: 0, staff: 2 },
+  hesk: { name: 'Hesk the Ashen', rune: 'flame', col: '#ff8a3c', share: .15, blurb: 'Flame. Slow fireballs that burst among them. Owes the guild for eleven deaths.', look: { v2: 1, race: 'human', hood: 0, face: 3, hair: 0, hairStyle: 3, skin: 2, robe: 0, staff: 2 },
     say: { go: '"Stay behind the fire. That is the whole plan."', boss: '"I have died to this one before. Twice."', kill: '"Ash. Good."' } },
-  mirelle: { name: 'Mirelle Gant', rune: 'wind', col: '#c8ffb0', fee: 40, blurb: 'Wind. Quick arcs that jump from one to the next. Signed for her brother\'s debt as well as her own.', look: { v2: 1, race: 'varr', hood: 0, face: 5, hair: 4, hairStyle: 1, skin: 0, robe: 2, staff: 1 },
+  mirelle: { name: 'Mirelle Gant', rune: 'wind', col: '#c8ffb0', share: .15, blurb: 'Wind. Quick arcs that jump from one to the next. Signed for her brother\'s debt as well as her own.', look: { v2: 1, race: 'varr', hood: 0, face: 5, hair: 4, hairStyle: 1, skin: 0, robe: 2, staff: 1 },
     say: { go: '"Keep moving. I will keep them off your back."', boss: '"That one is yours. I will take the small ones."', kill: '"Next."' } },
-  borrow: { name: 'Old Borrow', rune: 'stone', col: '#c9a25a', fee: 55, blurb: 'Stone. Short, heavy bursts of shard, and he will patch you up when it is quiet. Nobody remembers what he first owed.', look: { v2: 1, race: 'grael', hood: 1, face: 4, hair: 5, hairStyle: 0, skin: 0, robe: 3, staff: 3 },
+  borrow: { name: 'Old Borrow', rune: 'stone', col: '#c9a25a', share: .20, blurb: 'Stone. Short, heavy bursts of shard, and he will patch you up when it is quiet. Nobody remembers what he first owed.', look: { v2: 1, race: 'grael', hood: 1, face: 4, hair: 5, hairStyle: 0, skin: 0, robe: 3, staff: 3 },
     say: { go: '"Slow and paid. That is how you get old down here."', boss: '"Mind its feet. They always go for the feet."', kill: '"Hm."' } },
 };
-export const partnerFee = (id, region, tier) => Math.round(PARTNERS[id].fee * (1 + REGION_ORDER.indexOf(region) * .6) * (1 + (tier - 1) * .5));
+export const partnerShare = (id, downs = 0) => Math.min(.5, PARTNERS[id].share + .05 * downs);   // their cut of what you carry home; each rewinding adds five in the hundred
+// Horde perks (after Boneyard): bought once with gold, then slotted before a horde run. Two slots to start, two more for sale.
+export const PERKS = {
+  vigor: { name: 'Thick Blood', text: '+25% health.', cost: 150, st: s => { s.hp *= 1.25; } },
+  well: { name: 'Deep Well', text: '+25% mana.', cost: 150, st: s => { s.mana *= 1.25; } },
+  edge: { name: 'Whetted Runes', text: '+12% spell damage.', cost: 250, st: s => { s.dmg += 12; } },
+  purse: { name: 'Bookmaker\'s Friend', text: '+30% gold found.', cost: 200, st: s => { s.gold += 30; } },
+  fleet: { name: 'Light Boots', text: '+10% movement.', cost: 200, st: s => { s.move *= 1.1; } },
+  hide: { name: 'Thick Hide', text: 'Take 10% less damage.', cost: 300, st: s => { s.taken *= .9; } },
+};
+export const PERK_SLOT_COST = [0, 0, 400, 900];
+export const TAUNTS = ['"Two to one he does not see wave ten."', '"Do try to die somewhere the crowd can see."', '"The house thanks you for your custom."', '"I have money on the skeletons. Nothing personal."', '"Wave after wave. It is almost as if somebody is paying for them."', '"Lovely form. Dreadful odds."', '"Recall is always open. Seventy-five in the hundred. A bargain."'];
 export const FEES = { death: .25, recall: .75, finish: .10 };
 
 // ---- guild knowledge. Hidden: no numbers are shown, unlocks just appear.

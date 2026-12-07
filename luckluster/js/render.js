@@ -708,7 +708,7 @@ export function frameMenu(t) {
 const TF = [];   // the people walking the street
 const TW = { hx: 1.2, hrest: 1.2, hsp: 7, hph: 0, create: false, on: false, built: false, objs: [], camX: 0, tgtX: 0, place: null, zoom: 0, lights: [], flames: [], locked: {} };
 export const PLACES = CR.GUILD_PLACES;
-const NPC_AT = { rewind: [-2.5, 1.3], board: [-.1, 1.4], records: [-1.6, 1.9], vault: [-1.7, 1.3], apoth: [-.2, 1.4], count: [1.0, 1.4], archive: [-1.0, 1.3], merchant: [-.6, .6], gate: [-2.1, 1.3] };
+const NPC_AT = { rewind: [-2.5, 1.3], board: [-.1, 1.4], records: [-1.6, 1.9], vault: [-1.7, 1.3], apoth: [-.2, 1.4], count: [1.0, 1.4], archive: [-1.0, 1.3], merchant: [-.6, .6], gate: [-2.1, 1.3], hire: [-.2, 1.5] };
 function townBuild() {
   const find = (g, ox, pk) => { g.updateMatrixWorld(true); const v = new THREE.Vector3(); g.traverse(o => { if (!o.isMesh || !o.material.isMeshBasicMaterial) return; const c = '#' + o.material.color.getHexString();
     if (c === '#ffc070') { o.getWorldPosition(v); TW.lights.push({ x: v.x + ox, y: v.y, z: v.z, col: '#ffa850', p: 7, lantern: 1, k: pk }); }
