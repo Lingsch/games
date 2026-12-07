@@ -134,6 +134,7 @@ export function defend(i) {
   const st = G.st, sp = SPELLS[id] || COMBOS[id], r = rankOf(id), base = sp.cd * (id === 'guststep' && r >= 3 ? .8 : 1) * (id === 'firering' && st.uniq.lantern ? .6 : 1);
   P.cds[id] = base * (1 - st.cdr / 100); P.cdMax = P.cdMax || {}; P.cdMax[id] = P.cds[id]; P.recall = 0; sfx('defend', sp.rune, id);
   const area = 1 + st.area / 100;
+  if (sp.gen) { genDefend(id, sp, r, area); return; }
   if (id === 'firering') { const rad = 3.5 * area * (r >= 3 ? 1.3 : 1); nova(P.x, P.z, rad, dmgOf('firering'), 'flame', { kb: 6, burn: dmgOf('firering') * .3 * (st.uniq.lantern ? 1.6 : 1) }); if (r >= 5) G.hz.push({ x: P.x, z: P.z, r: rad * .7, t: 3, dps: dmgOf('firering') * .5, rune: 'flame', col: '#ff7a2a' }); }
   else if (id === 'guststep' || id === 'blazingdash') dash(id, r);
   else if (id === 'windward') P.ward = { n: 3 + (r >= 3 ? 1 : 0), t: 6, reflect: r >= 5 };
@@ -201,7 +202,7 @@ function nova(x, z, rad, d, rune, o = {}) { VFX.blast(x, z, rad, rune); for (con
 function burst(x, z, col, n = 8, y = .8) { for (let i = 0; i < n; i++) { const a = R0() * 6.28, s = 2 + R0() * 4; G.parts.push({ x, y, z, vx: Math.sin(a) * s, vy: 2 + R0() * 3, vz: Math.cos(a) * s, t: .5, T: .5, col, s: .1 + R0() * .08 }); } }
 function kill(e, rune) {
   if (e.type === 'founder' && (e.lives ?? 2) > 0) { e.lives = (e.lives ?? 2) - 1; e.hp = e.max * (e.lives ? .75 : .6); e.act = { k: 'rewound', t: 1.6 }; e.cd = 0; ev('bossPhase', { name: FOES.founder.name }); G.shake = 1; burst(e.x, e.z, '#5affd8', 40, 2); for (const s of G.shots) if (s.enemy) s.life = 0; return; }
-  e.dead = 1; const run = S.run, T = TIER(run.tier), st = G.st, F = FOES[e.type];
+  e.dead = 1; if (e.boss) runeFind(1, e); else if (e.named) runeFind(.25, e); const run = S.run, T = TIER(run.tier), st = G.st, F = FOES[e.type];
   run.kills++; run.killsBy[rune] = (run.killsBy[rune] || 0) + 1;
   if (!S.meta.seen[e.type]) { S.meta.seen[e.type] = 1; run.firstKills.push(e.type); }
   if (st.killHeal) G.P.hp = Math.min(st.hp, G.P.hp + st.killHeal);
@@ -216,7 +217,7 @@ function kill(e, rune) {
   const g = e.kid ? 0 : Math.floor((F.gold[0] + R0() * (F.gold[1] - F.gold[0])) * T.gold * (1 + st.gold / 100) * (e.elite ? 2 : 1) + R0()); if (g > 0) for (let i = 0; i < Math.min(8, g); i++) drop('gold', e, g / Math.min(8, g));
   const boost = T.loot + (e.elite ? .6 : 0) + (e.named ? 1 : 0) + (e.boss ? 1.6 : 0);
   if (e.boss) { for (let i = 0; i < 2 + (e.type === 'stag' ? 1 : 0); i++) drop('item', e, 0, genItem(R0, run.tier, boost)); drop('tablet', e); if (!S.meta.disc.eggOnce || R0() < .3) { S.meta.disc.eggOnce = 1; drop('egg', e); }
-    if (e.type === 'stag') run.stagKilled = 1; else if (e.type === 'wyrm') run.wyrmKilled = 1; else if (e.type === 'colossus') run.colossusKilled = 1; else if (e.type === 'choir') run.choirKilled = 1; else if (e.type === 'archivist') run.archivistKilled = 1; else if (e.type === 'founder') run.founderKilled = 1; else run.bossKilled = 1; G.bossDead = 1; G.boss = null; bossDown(e); }
+    if (e.type === 'stag') run.stagKilled = 1; else if (e.type === 'wyrm') run.wyrmKilled = 1; else if (e.type === 'colossus') run.colossusKilled = 1; else if (e.type === 'choir') run.choirKilled = 1; else if (e.type === 'archivist') run.archivistKilled = 1; else if (e.type === 'founder') { run.founderKilled = 1; ev('ally', { text: 'The mark cracks from top to bottom. This time nothing puts him back.' }); } else run.bossKilled = 1; G.bossDead = 1; G.boss = null; bossDown(e); }
   else if (e.named) { run.named++; drop('item', e, 0, genItem(R0, run.tier, boost)); if (R0() < .5) drop('item', e, 0, genItem(R0, run.tier, boost)); if (R0() < .35) drop('tablet', e); }
   else if (e.elite) { if (R0() < .25) drop('item', e, 0, genItem(R0, run.tier, boost)); if (R0() < .1) drop('tablet', e); }
   else if (!e.kid && R0() < .012 * (1 + T.loot)) drop('item', e, 0, genItem(R0, run.tier, boost));
@@ -238,8 +239,33 @@ const SHOT = { firebolt: '#ff8a3a', ember: '#ffb347', galeblade: '#c8fff0', shar
   hemorrhage: '#ff4a5a', starshard: '#d8ccff', lance: '#fff4c8', magmashard: '#ff6a2a', sandstorm: '#d8c08a', boilingblood: '#ff5a3a', starwind: '#d8ccff', bloodlance: '#ff6a8a' };
 // a meteor: lands where you aimed after a moment
 function meteor(x, z, d, rad, o = {}) { G.met.push({ x, z, t: o.delay || .6, T: o.delay || .6, d, r: rad, rune: o.rune || 'flame', burn: o.burn ?? d * .3, ground: o.ground, col: o.col || '#ff7a2a' }); }
+// the far runes: one routine reads each spell's shape and casts it
+const dimCol = (c, k = .4) => '#' + [1, 3, 5].map(i => Math.round(parseInt(c.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
+const genOf = (sp, r) => ({ ...sp.gen, ...(r >= 3 ? sp.gen.r3 : null), ...(r >= 5 ? sp.gen.r5 : null) });
+function genAttack(id, a) { const P = G.P, st = G.st, sp = SPELLS[id] || COMBOS[id], r = rankOf(id), area = 1 + st.area / 100, D = dmgOf(id), x = P.x + Math.sin(a) * .6, z = P.z + Math.cos(a) * .6, g = genOf(sp, r), col = RUNES[sp.rune].col;
+  if (g.kind === 'zone') { const d = g.dist || 6, zx = P.x + Math.sin(a) * d, zz = P.z + Math.cos(a) * d; G.hz.push({ x: zx, z: zz, r: g.rad * area, t: g.t, dps: D * (g.mul || 1), rune: sp.rune, col: dimCol(col) }); VFX.blast(zx, zz, g.rad * area, sp.rune); return; }
+  if (g.kind === 'nova') { nova(P.x + Math.sin(a) * (g.dist || 0), P.z + Math.cos(a) * (g.dist || 0), g.rad * area, D, sp.rune, { kb: g.kb, stun: g.stun }); return; }
+  const n = (g.n || 1) + (g.noProj ? 0 : st.proj);
+  for (let i = 0; i < n; i++) { const b = a + (i - (n - 1) / 2) * (g.gap || .14); shot({ x, z, vx: Math.sin(b) * g.sp, vz: Math.cos(b) * g.sp, r: (g.r || .3) * (g.wide ? area : 1), dmg: D, rune: sp.rune, pierce: (g.pierce || 0) + st.pierce, life: g.life || 1, col, size: g.size || .3, kb: g.kb, stun: g.stun, slowT: g.slowT, home: g.home, drain: g.drain, bleed: g.bleed ? D * g.bleed : 0, boom: g.boom ? g.boom * area : 0, streak: g.streak }); } }
+function genDefend(id, sp, r, area) { const P = G.P, st = G.st, g = genOf(sp, r), col = RUNES[sp.rune].col, D = sp.dmg ? dmgOf(id) : 0;
+  if (g.rad) nova(P.x, P.z, g.rad * area, D, sp.rune, { kb: g.kb, stun: g.stun });
+  if (g.ward) P.ward = { n: g.ward, t: g.t || 6, reflect: !!g.reflect };
+  if (g.skin) { P.skin = g.skin; P.thorns = !!g.thorns; }
+  if (g.rewind && P.hH && P.hH.length) P.hp = Math.max(P.hp, Math.min(st.hp, P.hH[0]));
+  if (g.heal) P.hp = Math.min(st.hp, P.hp + st.hp * g.heal);
+  if (g.hpCost) P.hp = Math.max(1, P.hp - st.hp * g.hpCost);
+  if (g.mana) P.mana = Math.min(st.mana, P.mana + g.mana);
+  if (g.cyc) P.cyc = { t: g.t || 6, n: g.cyc, d: D, rune: sp.rune, col, drain: g.drain, hits: new Map() };
+  if (g.zone) G.hz.push({ x: P.x, z: P.z, r: g.zone * area, t: g.t || 4, dps: D || dmgOf('firebolt') * .5, rune: sp.rune, col: dimCol(col) });
+  if (g.cool) for (const k in P.atk) P.atk[k] = 0;
+  if (g.dash) dash('guststep', r);
+  burst(P.x, P.z, col, 16); }
+// a rune tablet: the far runes are found, not taught. One from every boss out there, and now and then one from a chest or a named foe
+function runeFind(ch, at) { const rs = (regionOf().runes || []).filter(r => !S.meta.research[r]); if (!rs.length || R0() > ch) return; const r = rs[(R0() * rs.length) | 0], m = S.meta; m.disc[r] = 1; m.research[r] = 1; m.mastery[r] = m.mastery[r] || { xp: 0, lvl: 1 };
+  burst(at.x, at.z, RUNES[r].col, 30, 1.5); sfx('level'); ev('ally', { text: 'A rune tablet. ' + RUNES[r].name + ' is yours now. The guild will want to hear about it.' }); save(); }
 function shot(o) { G.shots.push({ life: 1, hits: new Set(), pierce: 0, ...o }); }
 function castAttack(id, a) {
+  if ((SPELLS[id] || COMBOS[id]).gen) return genAttack(id, a);
   const P = G.P, st = G.st, r = rankOf(id), pierce = st.pierce, area = 1 + st.area / 100, D = dmgOf(id), x = P.x + Math.sin(a) * .6, z = P.z + Math.cos(a) * .6, slow = st.uniq.bogiron ? .8 : 1;
   const spread = (n, gap, f) => { for (let i = 0; i < n; i++) f(a + (i - (n - 1) / 2) * gap); };
   if (id === 'firebolt') spread(1 + st.proj, .16, b => shot({ x, z, vx: Math.sin(b) * 15 * slow, vz: Math.cos(b) * 15 * slow, r: .3, dmg: D, rune: 'flame', pierce, burn: D * (r >= 3 ? .5 : .3), boom: r >= 5 ? 1.7 * area : 0, life: 1.1, col: SHOT.firebolt, size: .3 }));
@@ -358,7 +384,7 @@ export function update(dt, inp) {
   }
   updateFoes(dt); updateBeams(dt); updateShots(dt); updateHazards(dt); updateDrops(dt); updateFamiliar(dt); updateAlly(dt);
   // chests and the stair
-  for (const c of G.chests) if (!c.open && Math.hypot(c.x - P.x, c.z - P.z) < 1.6) { c.open = 1; if (c.room != null) run.chests.push(run.floor + ':' + c.room); const T = TIER(run.tier); { const g = Math.round((c.rich ? 5 + R0() * 2 : 3 + R0() * 2) * T.gold * (1 + st.gold / 100)), n = Math.min(g, 6); for (let i = 0; i < n; i++) drop('gold', c, g / n); } if (c.rich || R0() < .35) drop('item', c, 0, genItem(R0, run.tier, T.loot + (c.rich ? 1 : 0))); if (c.rich && R0() < .3) drop('tablet', c); burst(c.x, c.z, '#ffd27a', 16); ev('chest'); sfx('chest'); }
+  for (const c of G.chests) if (!c.open && Math.hypot(c.x - P.x, c.z - P.z) < 1.6) { c.open = 1; if (c.room != null) run.chests.push(run.floor + ':' + c.room); const T = TIER(run.tier); { const g = Math.round((c.rich ? 5 + R0() * 2 : 3 + R0() * 2) * T.gold * (1 + st.gold / 100)), n = Math.min(g, 6); for (let i = 0; i < n; i++) drop('gold', c, g / n); } runeFind(c.rich ? .2 : .07, c); if (c.rich || R0() < .35) drop('item', c, 0, genItem(R0, run.tier, T.loot + (c.rich ? 1 : 0))); if (c.rich && R0() < .3) drop('tablet', c); burst(c.x, c.z, '#ffd27a', 16); ev('chest'); sfx('chest'); }
   G.onStair = G.stair && Math.hypot(G.stair.x - P.x, G.stair.z - P.z) < 2;
   // particles
   for (const p of G.parts) { p.t -= dt; if (p.ring || p.stain) continue; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; p.vy -= (p.chunk ? 16 : 9) * dt;
@@ -617,7 +643,7 @@ function hordeTick(dt) { tauntTick(dt); const run = S.run, H = G.horde = G.horde
     H.next = Math.max(3.5, 9 - mins * .5) * (alive < 6 ? .5 : 1); ev('wave', { n: run.wave }); }
   if (run.hordeT >= H.bossAt && !G.boss) { const bt = reg.boss, s = edgeSpot(R0() * 6.283), e = spawn(bt, s.x, s.z); e.hp *= 1 + (run.bossN || 0) * .6; e.max = e.hp; e.rise = 1.4; G.boss = e; run.bossN = (run.bossN || 0) + 1; H.bossAt += 240; ev('boss', { name: FOES[bt].name }); sfx('boss'); } }
 function updateHazards(dt) {
-  const P = G.P; if (S.run.horde) hordeTick(dt);
+  const P = G.P; P.hT = (P.hT || 0) - dt; if (P.hT <= 0) { P.hT = .5; (P.hH = P.hH || []).push(P.hp); if (P.hH.length > 8) P.hH.shift(); } if (S.run.horde) hordeTick(dt);
   if (regionOf().echoes && !G.boss) { const tr = G.trail = G.trail || []; G.trT = (G.trT || 0) - dt; if (G.trT <= 0) { G.trT = .25; tr.push({ x: P.x, z: P.z }); if (tr.length > 14) tr.shift(); }
     G.storm = (G.storm ?? 7) - dt; if (G.storm <= 0 && tr.length > 10) { G.storm = 9 + R0() * 4 - Math.min(3, S.run.floor * .3); for (let i = 0; i < 4; i++) { const q = tr[i * 3]; G.tele.push({ circle: 1, x: q.x, z: q.z, r: 1.5, t: 1.0 + i * .3, T: 1.0 + i * .3, col: '#5affd8', dmg: 20 * TIER(S.run.tier).dmg, src: 'your own footsteps' }); } } }
   if (regionOf().wards && !G.boss) { G.storm = (G.storm ?? 6) - dt; if (G.storm <= 0) { G.storm = 7 + R0() * 4 - Math.min(2.5, S.run.floor * .3); G.tele.push({ circle: 1, x: P.x + Math.sin(P.moveA || 0) * (P.mv || 0) * 2.5, z: P.z + Math.cos(P.moveA || 0) * (P.mv || 0) * 2.5, r: 2.3, t: 1.4, T: 1.4, col: '#b48cff', dmg: 12 * TIER(S.run.tier).dmg, src: 'an old ward', ward: 7 * TIER(S.run.tier).dmg }); } }

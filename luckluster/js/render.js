@@ -736,6 +736,7 @@ export function town(on, locked = {}) {
 function townOff() { TW.on = false; TW.create = false; applyLight(); for (const o of TW.objs) o.visible = false; for (const k in R.kinds) if (/^(b:|npc:|t:|tf:|f:Stormcrow)/.test(k)) R.kinds[k].mesh.count = R.kinds[k].ol.count = 0; }
 const heroSpot = P => P.x + (P.k === 'merchant' ? 1.6 : .9);
 export function townGo(place, snap) { TW.place = place; const P = PLACES.find(p => p.k === place); if (P) { TW.tgtX = P.x; TW.hsp = Math.max(7, Math.abs(heroSpot(P) - TW.hx) / .9); if (snap) TW.hx = TW.hrest = heroSpot(P); } if (snap) TW.camX = TW.tgtX; }
+export function townMood(k) { TW.mood = k === 'chair' ? '#ffe08a' : k === 'broken' ? '#bfe0ff' : null; TW.dark = k === 'broken'; }
 export function townCreate(on) { TW.create = on; if (on) { TW.place = null; TW.hx = TW.hrest = PLACES[0].x + 1.2; TW.tgtX = TW.camX = TW.hx; } }
 export function townPoint(x, y, z) { const v = new THREE.Vector3(x, y, z).project(R.cam); return v.z > 1 ? null : [(v.x * .5 + .5) * innerWidth, (-v.y * .5 + .5) * innerHeight]; }
 // who is near enough to the middle of the picture to be heard
@@ -770,7 +771,7 @@ function frameTown(t) {
   if (TW.crow) for (let i = 0; i < 3; i++) { const cx = x - 26 + ((t * (2.4 + i * .5) + i * 23) % 52); draw(TW.crow, cx, 8.5 + i * 1.1 + Math.sin(t * 1.3 + i) * .5, -4 - i * 2, 1.5708, 1, t * 9 + i, 1, 0, 0); }
   for (const f of TW.flames) if (Math.abs(f.x - x) < 26) { draw('t:braz', f.x, 0, f.z, 0, 1); fx.flame(f.x, f.z, .85 + .1 * Math.sin(t * 9 + f.x), '#ff8a3c', 1.42); light(f.x, 2.1, f.z, '#ff8a3c', 9 * (.8 + .2 * Math.sin(t * 11 + f.x)));
     for (let j = 0; j < 3; j++) { const ph = (t * .5 + j / 3 + f.x) % 1; fx.glow(f.x + Math.sin(ph * 9 + j) * .25, 1.6 + ph * 2.2, f.z, .05, '#ffb060', 1 - ph); } }
-  for (const L of TW.lights) if (Math.abs(L.x - x) < 20 && !TW.locked[L.k]) { light(L.x, L.y, L.z + .4, L.col, L.p * (L.lantern ? .85 + .15 * Math.sin(t * 13 + L.x) : 1));
+  for (const L of TW.lights) if (Math.abs(L.x - x) < 20 && !TW.locked[L.k] && !(TW.dark && !L.lantern)) { light(L.x, L.y, L.z + .4, TW.mood && L.lantern ? TW.mood : L.col, L.p * (L.lantern ? .85 + .15 * Math.sin(t * 13 + L.x) : 1));
     if (L.lantern) fx.glow(L.x + Math.sin(t * 2.3 + L.x) * .3, L.y + Math.cos(t * 3.1 + L.x) * .2, L.z + .3, .035, '#ffe6b0', .9); }   // a moth at every lamp
   if (R.kinds.hero) draw('hero', TW.hx, 0, walking ? 2.7 : 2.5, walking ? Math.sign(dh) * 1.5708 : TW.create ? Math.sin(t * .5) * .8 : P ? -.35 : -.2, 1, walking ? TW.hph : t * .8, walking ? 1 : 0, 0, 0);
   endKinds(); for (const k in FX) { const Q = FX[k]; Q.mesh.count = Q.n; if (Q.n) { upd(Q.mesh.instanceMatrix, Q.n, 16); upd(Q.mesh.instanceColor, Q.n, 3); } }

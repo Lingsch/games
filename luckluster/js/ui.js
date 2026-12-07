@@ -21,7 +21,7 @@ export function showTitle() {
   const has = S.meta && S.char;
   setUI(`<div id="title" class="screen"><h1>Luckluster</h1><p>The Luckluster Clan will bring you back from the dead. They will also send you the bill.</p>
     <div class="row">${has ? `<button class="pri" id="tCont">${S.run ? 'Continue expedition' : 'Continue'}</button>` : ''}<button id="tNew" class="${has ? '' : 'pri'}">${has ? 'New wizard' : 'Join the guild'}</button></div>
-    <p class="dim" style="font-size:12px;margin-top:6px">Build 5.1 · <a href="../" style="color:var(--dim)">Rod's Games</a></p></div>`);
+    <p class="dim" style="font-size:12px;margin-top:6px">Build 5.2 · <a href="../" style="color:var(--dim)">Rod's Games</a></p></div>`);
   $('tNew').onclick = () => { if (has && !confirm('Start over with a new wizard? The guild forgets everything: knowledge, bank and records.')) return; wipe(); S.meta = newMeta(); fillContracts(); showCreator(false); };
   if (has) $('tCont').onclick = () => { if (S.run) beginRunView(true); else showGuild(); };
 }
@@ -66,6 +66,7 @@ export function showGuild(tab, keep = true) {
   if (first) { RD.town(true, lockedMap()); RD.setHero(c.look); RD.townGo(view.place || 'rewind', true); setUI(townHTML()); bindTown(); }
   else RD.town(true, lockedMap());
   RD.townGo(view.place); renderTop(); renderPlace(keep);
+  RD.townMood(S.meta.ending); if (S.meta.endPending && !S.meta.ending) endingScene();
   const nd = newDoors(); if (nd.length) { nd.forEach(t => toast(t, 'know')); save(); RD.town(true, lockedMap()); renderTop(); }
 }
 const lockedMap = () => Object.fromEntries(RD.PLACES.filter(placeLocked).map(P => [P.k, 1]));
@@ -99,6 +100,21 @@ function bindTown() {
   addEventListener('pointerup', e => { if (!down || view.screen !== 'guild') { down = null; return; } const d = down; down = null; if (d.moved) return; const P = RD.townPick(e.clientX, e.clientY); if (P) goPlace(P.k); });
   cv.addEventListener('wheel', e => { if (view.screen === 'guild' && !view.place) RD.townScroll((e.deltaX || e.deltaY) * .02); }, { passive: true });
 }
+// The ending (Rod, 2026-12-07): the Founder can die once his mark is broken; the player chooses what becomes of the guild; play goes on; the street changes.
+const ENDINGS = {
+  guild: { pick: 'Walk away. Let them find another Founder.', after: 'By the end of the month there is a new name on the door, and the fees have gone up to pay for the vacancy. Nobody thanks you. Your account remains open.' },
+  chair: { pick: 'Take the chair.', after: 'The ledgers are heavier than they look. The clerks call you Founder before you have sat down. You tell yourself the fees will be fairer now. The first thing they bring you is a list of who owes.' },
+  broken: { pick: 'Break the great mark. End the debts.', after: 'The great mark under the guild goes dark, and every debt it held goes with it. The rewind itself is older than the guild and does not care who collects. The clerks keep the chamber running. They do not know how to do anything else.' },
+};
+const END_BARKS = {
+  guild: ['"New Founder, same fees. Higher, if anything."', '"They say somebody killed the old one. They do not say it loudly."', '"Nothing changed. That is the Luckluster way."'],
+  chair: ['"Morning, Founder."', '"Is it true the Founder still goes out on expeditions? Mad."', '"The new one reads the ledgers personally. Hide yours."', '"Founder. Your share is waiting upstairs."'],
+  broken: ['"No debts. I keep reaching for my ledger and there is nothing in it."', '"The mark is dark. The chamber still works. Nobody will say why."', '"I owed them forty years. Now I just owe rent."', '"They still charge. Habit, mostly."'],
+};
+function endingScene() { const m = S.meta;
+  openModal(`<div class="box plate"><div class="hd"><h2>Beneath the guild</h2></div><div class="bd"><p>The Founder is dead, and this time the mark did not bring him back. You broke it yourself.</p><p>The chair at the bottom of the guild is empty. Upstairs they are already asking who will sign for it.</p><p class="dim">What do you do with the Luckluster Clan?</p></div><div class="ft" style="flex-direction:column;gap:8px">${Object.entries(ENDINGS).map(([k, e]) => `<button class="pri" data-end="${k}" style="width:100%">${e.pick}</button>`).join('')}</div></div>`);
+  on('[data-end]', 'click', e => { const k = e.currentTarget.dataset.end; m.ending = k; m.endPending = 0; save(); RD.townMood(k);
+    openModal(`<div class="box plate"><div class="hd"><h2>${k === 'chair' ? 'Founder' : k === 'broken' ? 'The mark goes dark' : 'Account open'}</h2></div><div class="bd"><p>${ENDINGS[k].after}</p><p class="dim">The regions are still out there, and so is the horde.</p></div><div class="ft"><button class="pri" id="eDone">Back to the street</button></div></div>`); $('eDone').onclick = closeModal; }, modal); }
 // what the street says when it thinks you are not listening
 const BARKS = {
   rewind: ['"Mind the circle. It is still warm from the last one."', '"You were only dead a moment. We charge by the moment."', '"Hold still next time. It rewinds cleaner."'],
@@ -115,7 +131,7 @@ const BARKS = {
 };
 export function tickTown() { if (view.screen !== 'guild' || !$('tLabels')) return; const hideAll = !!view.place;
   const bk = $('tBark'), now = performance.now(); if (bk) { if (hideAll) { bk.classList.add('hide'); view.bark = null; }
-    else { if (!view.bark && now > (view.barkAt || now + 1500 * !view.barkAt)) { const sp = RD.townSpeakers().filter(q => BARKS[q.id] && q.id !== view.lastBark); if (sp.length) { const q = sp[(Math.random() * sp.length) | 0], L = BARKS[q.id]; view.bark = { id: q.id, until: now + 4200 }; view.lastBark = q.id; bk.textContent = L[(Math.random() * L.length) | 0]; } view.barkAt = now + 6500 + Math.random() * 3500; }
+    else { if (!view.bark && now > (view.barkAt || now + 1500 * !view.barkAt)) { const sp = RD.townSpeakers().filter(q => BARKS[q.id] && q.id !== view.lastBark); if (sp.length) { const q = sp[(Math.random() * sp.length) | 0], EB = END_BARKS[S.meta.ending], L = EB && Math.random() < .5 ? EB : BARKS[q.id]; view.bark = { id: q.id, until: now + 4200 }; view.lastBark = q.id; bk.textContent = L[(Math.random() * L.length) | 0]; } view.barkAt = now + 6500 + Math.random() * 3500; }
       if (!view.barkAt) view.barkAt = now + 1500;
       if (view.bark) { const q = RD.townSpeakers().find(q => q.id === view.bark.id), p = q && now < view.bark.until ? RD.townPoint(q.x, q.y, q.z) : null; if (!p) { view.bark = null; bk.classList.add('hide'); } else { bk.classList.remove('hide'); bk.style.transform = `translate(${Math.max(110, Math.min(innerWidth - 110, p[0]))}px,${p[1]}px) translate(-50%,-100%)`; } } } }
   ui.querySelectorAll('.tLab').forEach(el => { const P = RD.PLACES.find(q => q.k === el.dataset.place), p = hideAll ? null : RD.townLabel(P);

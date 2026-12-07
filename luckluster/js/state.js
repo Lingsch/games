@@ -18,7 +18,7 @@ export function load() {
 // saves from earlier builds: add what they are missing
 function migrate() {
   const m = S.meta; m.kp = m.kp ?? Math.round(m.gxp || 0); m.research = m.research || {};
-  for (const r of ['flame', 'wind', 'stone', 'blood', 'star']) m.mastery[r] = m.mastery[r] || { xp: 0, lvl: 1 };
+  for (const r in RUNES) m.mastery[r] = m.mastery[r] || { xp: 0, lvl: 1 };
   if (S.char) S.char.potions = S.char.potions || { hp: 0, mp: 0 };
   if (S.run) { S.run.region = S.run.region || 'duhrmarrow'; }
 }
@@ -187,7 +187,7 @@ export function comeHome(kind, cause) {
   // the character: a death rewinds spells and levels; recall and finish keep them
   if (kind === 'death') { c.level = 1; c.xp = 0; c.build = null; }
   if (kind === 'finish') { const k = run.region; m.cleared[k] = Math.max(m.cleared[k] || 0, run.tier);
-    if (k === 'aurmouth' && !m.ended) { m.ended = 1; for (const t of ['The Founder is dead. You watched the mark go dark.', 'By morning he is at his desk again. The rewind never needed him alive. It only needed him owed.', 'Your fee for this expedition has been waived. Once. The guild thanks you for your custom.']) toast(t, 'know'); } }
+    if (k === 'aurmouth' && !m.ending) m.endPending = 1; }
   sum.items = w.items; sum.owed = fee;
   return sum;
 }
