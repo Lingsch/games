@@ -473,7 +473,9 @@ export function buildInterior(key) {
     if (kind === 'workshop') { fur(c, P.anvil, 2.6, T + 1.4, 0, .45); c.objs.push({ kind: 'station', st: 'smith', x: 2.6, y: 0, z: T + 2.2, r: 1.8, name: 'Hobb\'s Anvil' }); fur(c, P.alch, L + 3.8, T + .6, 0, { hw: .8, hd: .45 }); c.objs.push({ kind: 'station', st: 'alch', x: L + 3.8, y: 0, z: T + 1.4, r: 1.8, name: 'Hobb\'s Alchemy Bench' });
       fur(c, P.runebench, -L - 1, .2, -Math.PI / 2, { hw: .8, hd: .45 }); c.objs.push({ kind: 'station', st: 'rune', x: -L - 1.8, y: 0, z: .2, r: 1.8, name: 'Rune Bench' }); } else { fur(c, P.tanrack, 2.4, T + .9, 0, { hw: .9, hd: .4 }); c.objs.push({ kind: 'station', st: 'tan', x: 2.4, y: 0, z: T + 1.7, r: 1.8, name: 'Tanning Rack' }); } }
   else if (kind === 'mill') { fur(c, g => { g.cyl(1.3, 1.3, .5, 14, { p: [0, .6, 0], col: STONE, tile: TILE.rock, uvS: .5 }); g.cyl(1.1, 1.1, .4, 14, { p: [0, 1.1, 0], col: 0xc2c7d2 }); g.cyl(.12, .12, 3, 6, { p: [0, 1.8, 0], col: DARKW }); g.cyl(1.5, 1.6, .35, 14, { p: [0, .18, 0], col: DARKW }); }, 0, -.6, 0, 1.5);
-    for (let i = 0; i < 5; i++) cont('sack', 'sack', L + .8 + (i % 2) * .8, T + .8 + Math.floor(i / 2) * .9, i); bedOb(c, -L - .9, T + 1.5, 0, ow, 0xd8e8f0); placeItem(c, 'f_ghostloaf', -L - 2.4, .1, 1, { owner: ow }); placeItem(c, 'f_ghostloaf', -L - 2.0, .1, 1.3, { owner: ow }); c.spots.bar = { x: 2, z: 1.2 }; }
+    for (let i = 0; i < 5; i++) cont('sack', 'sack', L + .8 + (i % 2) * .8, T + .8 + Math.floor(i / 2) * .9, i); bedOb(c, -L - .9, T + 1.5, 0, ow, 0xd8e8f0); placeItem(c, 'f_ghostloaf', -L - 2.4, .1, 1, { owner: ow }); placeItem(c, 'f_ghostloaf', -L - 2.0, .1, 1.3, { owner: ow }); c.spots.bar = { x: 2, z: 1.2 };
+    fur(c, g => { g.box(1.4, .06, 1.2, { p: [0, .03, 0], col: DARKW, tile: TILE.planks, uvS: .6 }); g.box(.5, .07, .07, { p: [.3, .08, .4], col: 0x3a3a40 }); }, L + 1.4, d / 2 - 1.6, 0, 0);      // a trapdoor down to the race
+    c.objs.push({ kind: 'door', x: L + 1.4, y: 0, z: d / 2 - 1.6, r: 1.3, to: 'millrace', name: 'A Trapdoor' }); }
   else if (kind === 'tower') { for (let i = 0; i < 4; i++) fur(c, g => P.shelf(g), L + 1 + i * 1.7, T + .22, 0, { hw: .7, hd: .2 }); fur(c, P.alch, -L - 1.2, T + 2.2, -Math.PI / 2, { hw: .8, hd: .45 }); c.objs.push({ kind: 'station', st: 'alch', x: -L - 2, y: 0, z: T + 2.2, r: 1.8, name: 'Alchemy Table', owner: ow });
     fur(c, P.runebench, -L - 1.2, .6, -Math.PI / 2, { hw: .8, hd: .45 }); c.objs.push({ kind: 'station', st: 'rune', x: -L - 2, y: 0, z: .6, r: 1.8, name: 'Rune Bench', owner: ow }); bedOb(c, L + .9, 2.6, 0, ow, 0x5a3a8a); fur(c, P.hearth, L + .5, -.6, Math.PI / 2, { hw: 1.1, hd: .45 }); c.fires.push({ x: L + 1, y: .8, z: -.6 });
     fur(c, P.table, 1, 1.6, 0, { hw: .8, hd: .45 }); fur(c, P.chair, 1, 2.4, Math.PI, .3); onTable(c, 1, 1.6, ['b_socks', 'x_sock', 'x_sock', 'sb_elem'], ow); cont('drawers', 'drawers', -L - .5, 2.6, -Math.PI / 2, { name: 'Sock Drawer', items: [['x_sock', 38]] }); cont('chest', 'chestGood', -L - .8, d / 2 - 1, -Math.PI / 2, { lock: 4, name: "Ashlar's Chest", items: [['r_flame', 1], ['r_wind', 1]] }); c.spots.bar = { x: 1, z: 2.4 }; }
@@ -568,6 +570,33 @@ export function buildOssuary() {
   }
   for (const [i, j] of [[2, 2], [9, 2], [16, 2], [6, 5], [14, 5], [3, 9], [9, 9], [12, 8], [16, 9], [12, 12], [2, 15], [14, 15], [16, 16], [4, 12]]) if (floor(i, j)) { const x = px(i), z = pz(j); gb.box(.12, .5, .12, { p: [x + 1.7, 2.2, z - 1.7], col: DARKW }); gb.ico(.14, 0, { p: [x + 1.7, 2.55, z - 1.7], col: 0xb8f0d8, glow: 1 }); c.fires.push({ x: x + 1.6, y: 2.5, z: z - 1.6, c: [.42, .56, .46] }); }
   c.mobs.push({ mob: 'skeleton', x: px(4), z: pz(5) }, { mob: 'skeleton', x: px(9), z: pz(2) }, { mob: 'risen', x: px(12), z: pz(7) }, { mob: 'skeleton', x: px(12), z: pz(12) }, { mob: 'skelarcher', x: px(15), z: pz(12) }, { mob: 'risen', x: px(4), z: pz(12) });
+  c.group.add(gb.mesh(M.worldIn)); c.gb = null; for (const o of c.loose || []) { o.mesh = itemMesh(o.item); o.mesh.position.set(o.x, o.y, o.z); c.group.add(o.mesh); }
+  return c;
+}
+// ---------- the Mill Race: under Haskett's Mill, where the Hollin runs to the wheel. Rats, spiders, the drowned dead, and Little Wat ----------
+const RACE = ['###############', '#E...##########', '#....##.....s.#', '##.####.#####.#', '##.wwwwww...#.#', '##.#####w##.#.#', '#r..#.d.w.d...#', '#...#...w######', '##.##.c.wwwwL.#', '##..d...####W.#', '###############'];
+export function buildRace() {
+  const c = newCell('millrace', 'The Mill Race', { fog: '#071014', near: 15, far: 48, sun: [.72, .84, .92], shade: [.24, .3, .36] }), gb = c.gb = new GB(), S4 = 4, rows = RACE.length, cols = RACE[0].length; c.dungeon = true; c.mobs = [];
+  const at = (i, j) => (RACE[j] || '')[i] || '#', floor = (i, j) => at(i, j) !== '#', px = i => (i - cols / 2) * S4 + 2, pz = j => (j - rows / 2) * S4 + 2, W = [0x3e4a4c, 0x7a8c8a];
+  const lamp = (x, z) => { gb.box(.1, .4, .1, { p: [x, 2.1, z], col: DARKW }); gb.ico(.13, 0, { p: [x, 2.4, z], col: 0x9ad8ff, glow: 1 }); c.fires.push({ x, y: 2.4, z, c: [.6, .85, 1] }); };
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const x = px(i), z = pz(j), ch = at(i, j);
+    if (!floor(i, j)) { let near = false; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if (floor(i + a, j + b)) near = true; if (near) c.col.add({ x, z, hw: 2, hd: 2, yaw: 0 }); continue; }
+    gb.plane(S4, S4, { p: [x, 0, z], r: [-Math.PI / 2, 0, 0], col: 0x8a9690, tile: TILE.flag, uvS: .5 });
+    if (!floor(i, j - 1) && !floor(i - 1, j) && ch === '.' && hash2(i, j, 81) < .5) pot(c, x - 1.45, z - 1.45);
+    if (!floor(i, j - 1)) gb.plane(S4, 4.2, { p: [x, 2.1, z - 2], col: W, tile: TILE.stone, uvS: .4 }); if (!floor(i, j + 1)) gb.plane(S4, 4.2, { p: [x, 2.1, z + 2], r: [0, Math.PI, 0], col: W, tile: TILE.stone, uvS: .4 });
+    if (!floor(i - 1, j)) gb.plane(S4, 4.2, { p: [x - 2, 2.1, z], r: [0, Math.PI / 2, 0], col: W, tile: TILE.stone, uvS: .4 }); if (!floor(i + 1, j)) gb.plane(S4, 4.2, { p: [x + 2, 2.1, z], r: [0, -Math.PI / 2, 0], col: W, tile: TILE.stone, uvS: .4 });
+    if (ch === 'w') { gb.plane(S4, S4, { p: [x, .06, z], r: [-Math.PI / 2, 0, 0], col: [0x2a6a8a, 0x3f8aa8] }); for (let k = 0; k < 2; k++) gb.box(.5 + hash2(i, j + k, 9) * .6, .02, .08, { p: [x - 1 + hash2(i, j, k) * 2, .09, z - 1.2 + k * 1.6], col: 0xd8f0f8 }); }      // the race, and a little foam on it
+    if (ch === 'E') { c.spots.in = { x, z: z + 1 }; gb.push(x, 0, z - 1.9); for (const s of [-1, 1]) gb.box(.12, 3.6, .12, { p: [s * .4, 1.8, .2], col: DARKW }); for (let k = 0; k < 7; k++) gb.box(.8, .07, .07, { p: [0, .3 + k * .45, .2], col: DARKW }); gb.pop();      // a ladder up into the mill
+      const R = ROOMS.mill; c.objs.push({ kind: 'door', x, y: 0, z: z - 1.2, r: 1.8, to: 'in_mill', at: { x: -R.w / 2 + 2.6, z: R.d / 2 - 1.6, yaw: Math.PI }, back: BUILDINGS.mill?.door, name: 'Up into the mill' }); }
+    if (ch === 'r') { for (let k = 0; k < 3; k++) c.mobs.push({ mob: 'rat', x: x + k * .9, z: z + k * .6 }); container('sack', 'sack', x - 1, z - 1.3, .4, { cell: c, y: 0 }); }
+    if (ch === 's') c.mobs.push({ mob: 'spider', x, z }, { mob: 'spider', x: x - 1.6, z: z + .9 });
+    if (ch === 'd') c.mobs.push({ mob: 'drowned', x, z });
+    if (ch === 'c') container('chest', 'chest', x, z - 1.2, 0, { cell: c, y: 0, lock: 2, name: "The Apprentice's Box", id: 'watbox', items: [['gold', 45], ['x_marble', 1], ['f_ghostloaf', 1]] });
+    if (ch === 'L') { gb.push(x + 1.6, 0, z); for (const s of [-1, 1]) gb.box(.3, 2.8, .3, { p: [0, 1.4, s * 1.3], col: DARKW }); gb.box(.3, .3, 3, { p: [0, 2.8, 0], col: DARKW }); gb.box(.16, 1.6, 2.4, { p: [0, .8, 0], col: [0x4e3a28, 0x7a5a3a] }); gb.box(.08, .9, .08, { p: [-.4, 2.2, .5], r: [0, 0, .5], col: 0x3a3a40 }); gb.pop();      // the sluice: oak and iron, swollen shut
+      c.objs.push({ kind: 'touch', id: 'sluice', verb: 'Heave', x: x + .6, y: 0, z, r: 1.9, name: 'The Sluice', say: 'Oak and iron, swollen shut, and the water behind it.' }); c.col.add({ x: x + 1.6, z, hw: .3, hd: 1.5, yaw: 0 }); c.spots.sluice = { x, z }; }
+  }
+  gb.plane(cols * S4 + 60, rows * S4 + 60, { p: [0, -.06, 0], r: [-Math.PI / 2, 0, 0], col: 0x1c2426, tile: TILE.cave, uvS: .25 });
+  for (const [i, j] of [[2, 2], [2, 5], [2, 7], [6, 7], [10, 6], [13, 4], [9, 2], [3, 9], [13, 8]]) if (floor(i, j)) lamp(px(i) + 1.7, pz(j) - 1.7);
   c.group.add(gb.mesh(M.worldIn)); c.gb = null; for (const o of c.loose || []) { o.mesh = itemMesh(o.item); o.mesh.position.set(o.x, o.y, o.z); c.group.add(o.mesh); }
   return c;
 }
