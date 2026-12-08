@@ -49,8 +49,9 @@ export function spawnNPC(id, at) {
 }
 // someone hired to travel with you: fights at your side, follows you through doors, answers to nobody's clock
 function asFollower(e) { e.team = 'summon'; e.follower = true; e.law = false; e.hostilePC = false; e.goal = null; e.pose = null; e.asleep = false; e.leaving = false; return e; }
-export function hire(e) { S.follower = e.key; asFollower(e); R.journal(`${e.name} travels with me now.`); }
-export function dismiss(e) { S.follower = null; e.follower = false; e.team = LAWFUL[e.npc.faction] ? 'law' : 'free'; e.law = !!LAWFUL[e.npc.faction]; e.plKey = null; e.ai.tgt = null; }
+const FL = () => S.followers || (S.followers = S.follower ? [S.follower] : []);
+export function hire(e) { S.followers = [...FL().filter(k => k !== e.key), e.key].slice(-2); delete S.follower; asFollower(e); R.journal(`${e.name} travels with me now.`); }
+export function dismiss(e) { S.followers = FL().filter(k => k !== e.key); delete S.follower; e.follower = false; e.team = LAWFUL[e.npc.faction] ? 'law' : 'free'; e.law = !!LAWFUL[e.npc.faction]; e.plKey = null; e.ai.tgt = null; }
 const playerLook = () => makeLook('pc_' + (S.look?.seed ?? S.name), { ...S.look, people: S.people });
 const eqNow = () => { const e = { ...S.eq }; if (G.player?.bound) { e.weapon = G.player.bound.id; delete e.light; } return e; };
 X.regear = () => { const p = G.player; if (!p) return; const old = p.model, m = buildHuman(playerLook(), R.gearOf(eqNow())), par = old.root.parent; m.root.position.copy(old.root.position); m.root.rotation.y = old.root.rotation.y; if (par) { par.add(m.root); par.remove(old.root); } disposeModel(old); p.model = m; p.h = m.height; };
@@ -77,14 +78,14 @@ const plKey = pl => pl.gone ? 'gone' : `${pl.cell}|${pl.spot || ''}|${pl.x ?? ''
 function settle(e, rp) { e.x = rp.x; e.z = rp.z; e.y = G.cell.hgt(e.x, e.z); if (rp.yaw !== undefined) e.yaw = rp.yaw; e.pose = rp; e.goal = null; e.asleep = !!rp.sleep; e.home = { x: rp.x, z: rp.z, r: e.npc.wander || 0 }; }
 function populate(c) {
   const h = hourOf();
-  for (const id in NPCS) { const n = NPCS[id]; if (!npcAlive(id) || id === S.follower) continue; const pl = whereIs(n, h); if (pl.gone || pl.cell !== c.id) continue; const rp = resolvePlace(c, n, pl), e = spawnNPC(id, rp); e.plKey = plKey(pl); settle(e, rp); }
-  if (S.follower && npcAlive(S.follower) && NPCS[S.follower]) { const p = G.player, q = { x: p.x - Math.sin(p.yaw) * 1.4 + .6, z: p.z - Math.cos(p.yaw) * 1.4 }; c.col.resolve(q, .5); asFollower(spawnNPC(S.follower, q)); }
+  for (const id in NPCS) { const n = NPCS[id]; if (!npcAlive(id) || FL().includes(id)) continue; const pl = whereIs(n, h); if (pl.gone || pl.cell !== c.id) continue; const rp = resolvePlace(c, n, pl), e = spawnNPC(id, rp); e.plKey = plKey(pl); settle(e, rp); }
+  FL().forEach((k, i) => { if (!npcAlive(k) || !NPCS[k]) return; const p = G.player, q = { x: p.x - Math.sin(p.yaw) * 1.4 + (i ? -.6 : .6), z: p.z - Math.cos(p.yaw) * 1.4 }; c.col.resolve(q, .5); asFollower(spawnNPC(k, q)); });
   (c.mobs || []).forEach((m, i) => { const k = `${c.id}_m${i}`, d = S.world.dead[k]; if (d && dayOf() - d < 5) return; const e = spawnMob(m.mob, m.x, m.z, { r: 3, dkey: k, seed: i }); if (m.sing) e.work = 'sing'; });
 }
 function doorOf(c, n, pl) { if (!c.outdoor) return c.spots.in; const k = pl && !pl.gone && pl.cell?.startsWith('in_') ? pl.cell.slice(3) : n.home; return BUILDINGS[k]?.door || null; }
 function updateSchedules() {
   const c = G.cell, h = hourOf(), p = G.player;
-  for (const id in NPCS) { const n = NPCS[id]; if (!npcAlive(id) || id === S.follower) continue; const pl = whereIs(n, h), here = !pl.gone && pl.cell === c.id, e = G.ents.find(q => q.key === id);
+  for (const id in NPCS) { const n = NPCS[id]; if (!npcAlive(id) || FL().includes(id)) continue; const pl = whereIs(n, h), here = !pl.gone && pl.cell === c.id, e = G.ents.find(q => q.key === id);
     if (e && (e.dead || e.hostilePC || e.talking || e.ai.tgt || e.alarm > 0)) continue; const k = plKey(pl);
     if (here && !e) { const rp = resolvePlace(c, n, pl), d = doorOf(c, n, null), far = !d || Math.hypot(d.x - p.x, d.z - p.z) > 70; const ne = spawnNPC(id, far ? rp : { x: d.x, z: d.z }); ne.plKey = k; if (far) settle(ne, rp); else { ne.goal = rp; ne.path = null; } }
     else if (e && e.plKey !== k) { e.plKey = k; e.asleep = false; e.pose = null; e.path = null; e.leaveT = 0;
@@ -217,7 +218,7 @@ export function commit(type, val = 0, victim, except) {
   const p = G.player, W = []; for (const e of G.ents) if (e.t === 'npc' && !e.dead && e.law && !e.asleep && e !== except && (e === victim || C.perceives(e, p))) W.push(e);
   if (!W.length) { X.unseen?.(type, val); return false; } const amt = type === 'theft' ? Math.max(1, Math.round(val)) : AMT[type] + (type === 'pickpocket' ? Math.round(val * .5) : type === 'livestock' ? val : 0);
   S.bounty += amt; X.toast?.(`Seen. ${amt} added to your bounty (${S.bounty}).`, 'warn'); X.sfx?.('alarm');
-  for (const w of W) { w.alarm = 8; const st = S.npc[w.key] = S.npc[w.key] || {}; st.disp = (st.disp || 0) - (type === 'murder' ? 40 : 8); } bark(W[0], pick(SHOUT[type] || ['Guards!'])); emit('crime', type, amt); return true;
+  for (const w of W) { w.alarm = 8; const st = S.npc[w.key] = S.npc[w.key] || {}; st.disp = (st.disp || 0) - (type === 'murder' ? 40 : 8); } bark(W[0], pick(SHOUT[type] || ['Guards!'])); emit('crime', type, amt, victim?.key); return true;
 }
 export function clearCrime() { S.bounty = 0; delete S.world.flags.resist; for (const k in S.npc) if (NPCS[k] && LAWFUL[NPCS[k].faction]) delete S.npc[k].hostile; for (const e of G.ents) if (e.law) { e.hostilePC = false; e.ai.tgt = null; e.alarm = 0; } }
 function confiscate() { const ev = S.world.cont.evidence = S.world.cont.evidence || []; let n = 0; for (const e of S.inv.slice()) if (e.s > 0) { const k = Math.min(e.s, e.n); ev.push([e.id, k]); n += k; e.s = 0; R.removeItem(e.id, k); } return n; }

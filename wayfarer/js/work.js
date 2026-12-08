@@ -10,7 +10,7 @@ import { Q } from './quests.js';
 const { topic, st, give, pay, has, disp } = Q;
 const nm = k => NPCS[k].name;
 const W = h => { const w = S.world.work = S.world.work || {}; return w[h] = w[h] || { done: 0 }; };
-const rankOf = h => Math.min(3, S.fac[h] | 0);
+const rankOf = h => Math.min(HOUSES[h]?.ranks.length || 3, S.fac[h] | 0);
 const alive = ks => ks.filter(k => NPCS[k] && npcAlive(k));
 
 export const HOUSES = {
@@ -39,7 +39,7 @@ const collect = ks => () => { const from = pick(alive(ks)); if (!from) return nu
 const lamps = () => { const ids = (G.cells.vale?.lamps || []).filter(l => l.id.startsWith('road') && !S.world.lampsOut[l.id]).map(l => l.id); if (ids.length < 3) return null; const out = []; while (out.length < 3) out.push(ids.splice(Math.floor(Math.random() * ids.length), 1)[0]);
   return { k: 'lamps', t: 'lamps', ids: out, pay: 70, say: 'Three lamps went dark on the Shrine Road last night. Something blows them out. Walk it and light them.', log: 'Light the three dark lamps on the Shrine Road.' }; };
 const dig = () => { const left = (G.cells.vale?.objs || []).filter(o => o.kind === 'grave' && !S.world.flags['dug_' + o.id]).length; return left >= 2 ? { k: 'dig', t: 'dig', n: 2, got: 0, pay: 9, say: 'Two graves, opened. Bring nothing. They will get up by themselves when they are sung to.', log: 'Open two graves for the Choir.' } : null; };
-const JOBS = {
+export const JOBS = {
   watch: [slay('wolves', ['wolf', 'greymane'], 4, 70, 'Wolves on the south road again. Four of them, dead, and I pay.', 'Kill four wolves.'), slay('dead', ['skeleton', 'skelarcher', 'risen'], 5, 100, 'The war dead are walking the Waste. Put five back down.', 'Put down five of the walking dead.'),
     slay('gilt', ['bandit', 'banditbow'], 3, 120, 'Gilt raiders on the east road. Three fewer would be three fewer.', 'Kill three Gilt raiders.'), carry('writ', 'x_writ', ['pell', 'barrow', 'hartley', 'bram', 'granny', 'aldous'], 40, n => `A writ for ${n}. Hand it over. Do not read it. It is very dull.`)],
   temple: [bring('bloom', 'i_gravebloom', 4, 55, 'Gravebloom, four heads. It grows where the dead are restless, which is a recommendation.'), slay('risen', ['risen'], 4, 80, 'The risen were somebody. Four of them need to stop walking. Be kind about it.', 'Lay four risen to rest.'),
@@ -49,7 +49,7 @@ const JOBS = {
   choir: [bring('meal', 'i_bonemeal', 5, 7, 'Bone meal, five measures. Ground fine. The Mother does not chew.'), dig, bring('air', 'i_ectoplasm', 1, 6, 'Cold air, jarred. One. The mill in Hollin is full of it, if you ask the miller nicely. He is dead. Ask anyway.')],
 };
 const jobOf = h => W(h).job, wage = (h, j) => Math.round(j.pay * (1 + rankOf(h) * .15));
-const count = j => j.t === 'kill' || j.t === 'dig' ? Math.min(j.got || 0, j.n) : j.t === 'fetch' ? Math.min(R.itemCount(j.item), j.n) : j.t === 'lamps' ? j.ids.filter(id => !S.world.lampsOut[id]).length : j.ok ? 1 : 0;
+const count = j => j.cnt ? (X.jobCount?.(j) || 0) : j.t === 'kill' || j.t === 'dig' ? Math.min(j.got || 0, j.n) : j.t === 'fetch' ? Math.min(R.itemCount(j.item), j.n) : j.t === 'lamps' ? j.ids.filter(id => !S.world.lampsOut[id]).length : j.ok ? 1 : 0;
 const need = j => j.t === 'lamps' ? j.ids.length : j.n || 1, isDone = j => count(j) >= need(j);
 const active = () => Object.keys(HOUSES).map(h => [h, jobOf(h)]).filter(([, j]) => j);
 
@@ -61,9 +61,9 @@ function offer(h) {
 function finish(h) {
   const H = HOUSES[h], w = W(h), j = w.job; if (!j || !isDone(j)) return ['Not yet.'];
   if (j.t === 'collect') { if (S.gold < j.amt) return [`${j.amt} coin, I said. You are holding ${S.gold}. The Hand counts.`]; S.gold -= j.amt; }
-  if (j.t === 'fetch') R.removeItem(j.item, j.n); w.job = null; w.done++; const out = [pick(H.done)], amt = wage(h, j); if (H.coin) give(H.coin, amt); else pay(amt);
-  const want = w.done >= 6 ? 3 : w.done >= 3 ? 2 : 1, was = S.fac[h] | 0;
-  if (want > was) { S.fac[h] = want; for (let r = was + 1; r <= want; r++) for (const id of H.gifts[r] || []) give(id); out.push(H.up[want - 1]); X.toast?.(`${H.ranks[want - 1]} of ${H.n}`, 'skill'); R.journal(`I am now ${H.ranks[want - 1]} of ${H.n}.`); }
+  if (j.t === 'fetch') R.removeItem(j.item, j.n); if (j.cnt) X.jobFinish?.(j); w.job = null; w.done++; const out = [pick(H.done)], amt = wage(h, j); if (H.coin) give(H.coin, amt); else pay(amt);
+  const want = w.done >= 10 && H.ranks.length > 3 ? 4 : w.done >= 6 ? 3 : w.done >= 3 ? 2 : 1, was = S.fac[h] | 0;
+  if (want > was) { S.fac[h] = want; w.rankDay = dayOf(); for (let r = was + 1; r <= want; r++) for (const id of H.gifts[r] || []) give(id); out.push(H.up[want - 1]); X.toast?.(`${H.ranks[want - 1]} of ${H.n}`, 'skill'); R.journal(`I am now ${H.ranks[want - 1]} of ${H.n}.`); }
   return out;
 }
 function abandon(h) {
@@ -72,11 +72,12 @@ function abandon(h) {
   disp(H.boss, bad ? -25 : -6); return [bad ? (j.t === 'collect' ? 'You collected it. I know you collected it. We will not speak of this again, because I will not be speaking to you.' : 'And the parcel? I see. I will remember this.') : pick(['Then somebody else will. Close the door on your way.', 'Hm. I had you down as someone who finishes.'])];
 }
 
-for (const h in HOUSES) { const H = HOUSES[h], b = H.boss;
+export function houseTopics(h) { const H = HOUSES[h], b = H.boss;
   topic(b, H.ask, () => !jobOf(h) && (H.ok() || !!H.no), () => offer(h));
   topic(b, 'The work is done', () => !!jobOf(h) && isDone(jobOf(h)), () => finish(h));
   topic(b, 'About that work', () => !!jobOf(h) && !isDone(jobOf(h)), () => { const j = jobOf(h); return [`${j.log} ${count(j)} of ${need(j)} so far.`]; }, null, () => [{ t: 'I cannot do it.', then: () => ({ lines: abandon(h) }) }, { t: 'I am on it.', then: () => null }]);
 }
+for (const h in HOUSES) houseTopics(h);
 // parcels: whoever it is for takes it, and says something
 const PARCEL = { x_writ: ['A writ from the Warden', ['From Ilse? What have I done now. Oh. A census. Fine.', 'She writes like she talks. Short. Tell her it is received.', 'Every year. Tell her yes, I still live here.'], 2],
   x_alms: ['Alms from the Temple', ['Maren sent you? Bless her. And you, I suppose.', 'I will not say no. I would like to. I will not.', 'Tell the Sister the bread was good last time. This is for more.'], 12],

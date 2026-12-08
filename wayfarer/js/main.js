@@ -39,6 +39,10 @@ import './magic.js';
 import './travel.js';
 import './horses.js';
 import './homes.js';
+import './reactions.js';
+import './guilds.js';
+import './companions.js';
+import './marriage.js';
 import './audio.js';
 
 const fade = $('fade');

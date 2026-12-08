@@ -161,7 +161,7 @@ export function cutRune(runeItem, slot) { const r = ITEMS[runeItem]?.rune, targe
 export const weaponRune = () => { const r = S.runed[S.eq.weapon]; return r ? [RUNE_FX[r].w[0], RUNE_FX[r].w[1] * (1 + sk('rune') / 100)] : (X.weaponHit?.() || null); };
 
 // ---------- trade ----------
-export const dispOf = n => { const st = S.npc[n.id] || {}; let d = (n.disp ?? 50) + (st.disp || 0) + (at('per') - 40) * .25 + fxP('charm') * .5 + (S.fac[n.faction] > 0 ? 15 : 0) - Math.min(40, S.bounty / 25); if (PEOPLES[S.people].outcast && n.people !== 'sallow' && !n.kind) d -= 15; if (n.people && n.people === S.people && S.people !== 'human') d += 10; return clamp(Math.round(d), 0, 100); };
+export const dispOf = n => { const st = S.npc[n.id] || {}; let d = (n.disp ?? 50) + (st.disp || 0) + (at('per') - 40) * .25 + fxP('charm') * .5 + (S.fac[n.faction] > 0 ? 15 : 0) - Math.min(40, S.bounty / 25) + (X.repDisp?.(n) || 0); if (PEOPLES[S.people].outcast && n.people !== 'sallow' && !n.kind) d -= 15; if (n.people && n.people === S.people && S.people !== 'human') d += 10; return clamp(Math.round(d), 0, 100); };
 export const buyPrice = (d, n) => Math.max(1, Math.ceil(d.val * clamp(2.0 - sk('speech') * .008 - (at('per') - 40) * .004 - dispOf(n) * .005 - (hasPerk('speech', 1) ? .1 : 0), 1.05, 2.2)));
 export const sellPrice = (d, n) => Math.max(d.val ? 1 : 0, Math.floor(d.val * clamp(.22 + sk('speech') * .004 + (at('per') - 40) * .002 + dispOf(n) * .002 + (hasPerk('speech', 1) ? .06 : 0), .1, .85)));
 export const journal = text => { S.journal.unshift({ d: dayOf(), t: text }); if (S.journal.length > 140) S.journal.length = 140; X.toast?.('Journal updated', 'quest'); };
