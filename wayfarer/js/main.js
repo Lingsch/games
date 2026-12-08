@@ -55,6 +55,7 @@ import './saltside.js';
 import './tales.js';
 import './west.js';
 import './westwar.js';
+import './westlife.js';
 import './audio.js';
 
 const fade = $('fade');

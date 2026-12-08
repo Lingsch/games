@@ -432,3 +432,10 @@ I('w_stariron', { name: 'Star-Iron', type: 'weapon', wtype: 'sword', dmg: 26, sp
 M('x_marshalstar', "The Marshal's Star", 400, .1, { wear: 'amulet', fx: { charm: 10, fortHp: 15 }, unique: 1, d: 'A tin star that means something now. The Reach has law, and it is you.' });
 A('x_redbandana', 'The Red Bandana', 'head', 'cloth', 2, .1, 300, { type: 'scarf', col: 0xb83a2a }, { unique: 1, fx: { swift: 6, charm: 5 }, d: 'Red Mesa colours. Wear it and the riders nod to you.' });
 M('x_hollowfeather', 'The Hollow Feather', 300, .05, { wear: 'amulet', fx: { fortMp: 30, resFrost: 20 }, unique: 1, d: 'A grey feather on a cord. Mother Ash has given one to nobody from the Vale before.' });
+
+// ---------- the Red Reach's wild things and smaller stories (Build 6.1) ----------
+MOBS.coyote = { n: 'Coyote', model: ['beast', 'wolf', { col: 0xc8a066, belly: 0xf0e0c0, s: .85 }], lvl: 7, hp: 52, dmg: 10, spd: 6.6, ai: 'pack', beast: 1, loot: [['m_wolfpelt', .5], ['f_meat', .6]], xp: 'beast' };
+MOBS.scorpion = { n: 'Dust Scorpion', model: ['beast', 'spider', { s: 1.4, col: 0xb8623e }], lvl: 8, hp: 72, dmg: 12, spd: 4.6, ai: 'beast', beast: 1, poison: 3, loot: [['i_silk', .3]] };
+MOBS.dustbear = { n: 'Dust Bear', model: ['beast', 'bear', { col: 0xa0603a, belly: 0xc08a5a }], lvl: 11, hp: 200, dmg: 20, spd: 5.4, ai: 'beast', beast: 1, loot: [['m_bearpelt', 1], ['f_meat', 1, 3]], xp: 'beast' };
+I('w_humhammer', { name: 'The Humming Hammer', type: 'weapon', wtype: 'hammer', dmg: 21, spd: .9, reach: 1.75, wt: 8, val: 900, sk: 'hafted', silver: 1, look: { type: 'mace', col: 0x9ae8f0, trim: 0x4a4a52 }, fx: { fortMp: 15 }, unique: 1, d: 'Brann made it from singing ore and will not touch it again. It hums when it hits things.' });
+M('b_ellbook', "Ell's Book of Names", 5, .8, { d: 'Four hundred names in a quartermaster\'s neat hand. The last line is yours.' });
