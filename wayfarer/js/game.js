@@ -234,7 +234,7 @@ export function focusInfo(f) {
     case 'plant': { const pl = PLANTS[o.plant.kind]; return { name: pl.n, verb: owned(o) ? 'Steal' : pl.tool ? 'Mine' : 'Pick', red: owned(o) }; }
     case 'bed': return { name: o.name, verb: 'Sleep', red: owned(o) && !o.rent }; case 'station': return { name: o.name, verb: 'Use' }; case 'waystone': return { name: o.name, verb: S.world.ways[o.id] ? 'Travel' : 'Touch' };
     case 'well': return { name: o.name, verb: 'Drink' }; case 'shrine': return { name: o.name, verb: 'Pray' }; case 'board': return { name: o.name, verb: 'Read' }; case 'lamp': return { name: o.name, verb: S.world.lampsOut[o.id] ? 'Light' : 'Snuff' };
-    case 'grave': return { name: o.name, verb: S.world.flags['dug_' + o.id] ? 'Disturbed' : 'Dig up', red: !S.world.flags['dug_' + o.id] }; case 'fishing': return { name: o.name, verb: 'Fish' }; case 'sealed': return { name: o.name, verb: 'Look' };
+    case 'grave': return { name: o.name, verb: S.world.flags['dug_' + o.id] ? 'Disturbed' : 'Dig up', red: !S.world.flags['dug_' + o.id] }; case 'fishing': return { name: o.name, verb: 'Fish' }; case 'sealed': return { name: o.name, verb: o.id === 'folly' && G.ents.some(e => e.key === 'plumb' && !e.dead) ? 'Shout up' : 'Look' }; case 'climb': return { name: o.name, verb: o.up ? 'Climb' : 'Climb down' };
   }
   return { name: o.name || '?', verb: 'Use' };
 }
@@ -272,6 +272,9 @@ export function interact() {
     S.world.flags['dug_' + o.id] = 1; p.act = { name: 'chop', t: 0, dur: .8, hitU: 2 }; V.dust(o.x, o.y, o.z, 8); commit('grave', 0); emit('dig', o.id); if (isNight() && Math.random() < .4) { const e = spawnMob('risen', o.x + 1, o.z + 1, {}); V.poof(e.x, e.y + 1, e.z, [.5, .6, .4]); bark(e, '...home...'); }
     return X.container?.({ kind: 'container', cid: 'grave_' + o.id, loot: 'grave', name: o.name, x: o.x, z: o.z }); }
   if (o.kind === 'fishing') { if (G.fishing) return; G.fishing = { t: 3 + Math.random() * 5 }; p.yaw = 0; p.act = { name: 'cast', t: 0, dur: .6, hitU: 2 }; X.toast?.('You cast a line and wait.'); return; }
+  if (o.kind === 'climb') { if (o.up && R.sk('acrobatics') < o.need && R.sk('athletics') < o.need + 15) { X.toast?.(`A third of the way up, you think better of it. (Acrobatics ${o.need})`, 'warn'); X.sfx?.('deny'); return; }
+    p.x = o.to.x; p.z = o.to.z; p.yaw = o.to.yaw; p.y = c.hgt(p.x, p.z); p.vx = p.vz = p.vy = 0; p.grounded = true; if (o.up) { R.gain('acrobatics', 12); X.toast?.('Hand over hand. Do not look down.'); } X.sfx?.('land'); return; }
+  if (o.kind === 'sealed' && o.id === 'folly') { const b = G.ents.find(e => e.key === 'plumb' && !e.dead); if (b) return X.talk?.(b); }
   if (o.kind === 'sealed') { X.toast?.(o.id === 'ossuary' ? 'Sealed by the third article of the Law, and by a lock nobody here could pick. Not yet.' : o.id.startsWith('pass') ? 'Shut and barred. Nobody is going this way for now.' : 'No way in. Not yet.'); emit('look', o.id); return; }
 }
 
