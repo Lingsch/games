@@ -457,10 +457,10 @@ const glance = e => { const ph = e.x * 1.3 + e.z * .7; return Math.sin(G.time * 
 let tA = 0, tB = 0, tSave = 60, tSmoke = 0, tFire = 0, tWind = 2;
 function animEnt(e, dt) {
   const m = e.model, st = e.ast || (e.ast = {}), p = G.player; st.speed = e.an.speed; st.dead = e.dead ? Math.min(1, e.deadT / .55) : 0; st.act = e.act ? { name: e.act.name, u: Math.min(1, e.act.t / e.act.dur) } : null; st.hurt = e.hurt;
-  if (e === p) { st.sneak = p.sneak; st.block = p.blocking; st.air = !p.grounded && !p.swim; st.swim = p.swim; st.aim = p.aim || 0; st.mood = null; st.ride = p.ride ? .36 : 0; if (p.ride) st.air = false; st.glide = !!p.glide; if (p.glide) st.air = false; const t = G.lockOn || G.focus?.ent || G.focus?.ob; st.look = t && t !== p && !G.menu ? lookAt(p, t, 9) : 0; if (!st.look && p.an.speed < .1 && !p.act && !p.swim) st.look = glance(p); }
+  if (e === p) { st.work = G.busk ? 'fiddle' : null; st.sneak = p.sneak; st.block = p.blocking; st.air = !p.grounded && !p.swim; st.swim = p.swim; st.aim = p.aim || 0; st.mood = null; st.ride = p.ride ? .36 : 0; if (p.ride) st.air = false; st.glide = !!p.glide; if (p.glide) st.air = false; const t = G.lockOn || G.focus?.ent || G.focus?.ob; st.look = t && t !== p && !G.menu ? lookAt(p, t, 9) : 0; if (!st.look && p.an.speed < .1 && !p.act && !p.swim) st.look = glance(p); }
   else { const busy = e.ai.tgt || e.goal || e.ai.alertT > 0 || e.dead; st.talk = e.talking; st.work = busy ? null : e.pose?.act && e.pose.act !== 'sit' ? e.pose.act : e.work || null; st.sit = !busy && e.pose?.act === 'sit'; st.sleep = e.asleep && !e.dead; st.bedY = .52; st.graze = e.ai.graze && !e.ai.tgt; st.air = !!e.fly; st.aim = e.act?.name === 'shoot' ? 1 : 0; st.mood = e.yielded ? 'hurt' : e.ai.tgt ? 'angry' : null;
     st.look = m.kind !== 'human' || busy || e.asleep ? 0 : e.sees || e.talking ? lookAt(e, p, 7) : !st.work && !st.sit && e.an.speed < .1 ? glance(e) : 0;
-    if (st.work === 'sing' && Math.random() < dt * 1.5 && dist(e, p) < 40) { V.note(e.x, e.y + 2, e.z); if (Math.random() < .3) X.sfx?.('sing'); } }
+    if ((st.work === 'sing' || st.work === 'fiddle') && Math.random() < dt * 1.5 && dist(e, p) < 40) { V.note(e.x, e.y + 2, e.z); if (Math.random() < .3) X.sfx?.(st.work === 'fiddle' ? 'fiddle' : 'sing'); } }
   if (m.kind === 'human') animate(m, dt, st); else animateBeast(m, dt, st);
   m.root.position.set(e.x, e.y + (e.fly ? 2.4 : 0), e.z); m.root.rotation.y = e.yaw;
   if (e.flashT > 0) { e.flashT -= dt; flash(m, e.flashT > 0 ? .75 : 0); } e.hurt = Math.max(0, e.hurt - dt * 3.5);

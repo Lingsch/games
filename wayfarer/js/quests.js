@@ -17,7 +17,7 @@ const pay = n => { S.gold += n; X.toast?.(`${n} coin`, 'loot'); X.sfx?.('coin');
 const learn = id => { if (!S.spells.includes(id)) { S.spells.push(id); if (!S.spell) S.spell = id; X.toast?.(`Learned ${SPELLS[id].n}.`, 'skill'); } };
 const has = (id, n = 1) => R.itemCount(id) >= n, disp = (k, n) => { const s = S.npc[k] = S.npc[k] || {}; s.disp = (s.disp || 0) + n; };
 const topic = (npc, q, when, a, then, opts) => T.push({ npc, q, when, a, then, opts });
-export const Q = { topic, st, flag, setFlag, set, give, pay, has, disp, learn };      // for work.js
+export const Q = { topic, st, flag, setFlag, set, give, pay, has, disp, learn, QD };      // for work.js
 // when a story stops what was raising them, some things stop coming back
 const quiet = (f, ...ids) => { setFlag(f); for (const k of ids) S.world.dead[k] = dayOf() + 9999; };
 const spot = k => G.cells.vale?.spots[k] || (BUILDINGS[k] ? { x: BUILDINGS[k].x, z: BUILDINGS[k].z } : null);

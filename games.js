@@ -9,11 +9,11 @@ window.GAMES = [
   {
     title: "Wayfarer",
     folder: "wayfarer",
-    version: "Build 4.4",
+    version: "Build 4.5",
     updated: "December 2026",
     kind: "Open-world RPG, solo",
     blurb: "The Vale of Hulrouhn in cartoon 3D, a hundred years after the summoner wars. No class and no main road: twenty-five skills that rise as you use them, a town that keeps its own hours, and a Watch that keeps count. Talk, trade, forge, brew, pick locks, pick pockets, dig up graves, take work from five houses, pay the fine or run. Anyone can die. The story carries on without them.",
-    facts: ["25 skills, 36 spells", "64 people, 6 dungeons", "A boat, a glider, a Wind-Reed"],
+    facts: ["25 skills, 36 spells", "64 people, 6 dungeons", "A boat, a glider, a fiddle"],
     accent: "#3fa0e8"
   },
   {

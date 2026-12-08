@@ -22,6 +22,8 @@ import './post.js';
 import './auction.js';
 import './mist.js';
 import './fireworks.js';
+import './busk.js';
+import './beasts.js';
 import './audio.js';
 
 const fade = $('fade');

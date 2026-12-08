@@ -6,6 +6,7 @@ function tone(f, d, type = 'sine', v = .2, f2 = null, t0 = 0) { const a = ctx();
 function noise(d, f = 1000, q = 1, v = .25, f2 = null, type = 'bandpass', t0 = 0) { const a = ctx(); if (!a) return; const s = a.createBufferSource(), fl = a.createBiquadFilter(), g = a.createGain(), t = a.currentTime + t0; s.buffer = noiseBuf; s.loop = true; fl.type = type; fl.frequency.setValueAtTime(f, t); if (f2) fl.frequency.exponentialRampToValueAtTime(f2, t + d); fl.Q.value = q; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); s.connect(fl); fl.connect(g); g.connect(master); s.start(t, Math.random()); s.stop(t + d + .02); }
 const SFX = {
   caw: () => { tone(560, .2, 'sawtooth', .05, 360); noise(.16, 900, 1.4, .05, 500); }, chirp: () => { tone(3400, .05, 'sine', .035, 4600); tone(3800, .05, 'sine', .03, 5000, .08); }, quack: () => { tone(330, .13, 'square', .04, 250); noise(.11, 700, 2, .04, 400); },
+  fiddle: () => { const sc = [294, 330, 370, 392, 440, 494, 554, 587]; for (let i = 0, t = 0; i < 3; i++, t += .15) { const f = sc[Math.floor(Math.random() * sc.length)]; tone(f, .16, 'sawtooth', .015, null, t); tone(f, .16, 'triangle', .03, null, t); } },
   reed: () => { tone(587, .26, 'triangle', .07); tone(784, .26, 'triangle', .07, null, .22); tone(988, .7, 'triangle', .07, 1175, .44); noise(1.1, 3200, 2.5, .025, 1800, 'bandpass'); },
   whiz: () => { noise(1.1, 900, 3, .05, 4200, 'bandpass'); }, bang: () => { noise(.7, 420, .6, .3, 70, 'lowpass'); for (let i = 0; i < 6; i++) noise(.05, 2600 + i * 300, 3, .06, null, 'bandpass', .25 + i * .09); },
   thunder: () => { noise(2.6, 170, .5, .6, 34, 'lowpass'); noise(.4, 900, .7, .32, 120, 'lowpass'); tone(46, 2, 'sine', .24, 26, .05); }, flap: () => { for (let i = 0; i < 5; i++) noise(.06, 520 + i * 70, .9, .11, 260, 'bandpass', i * .07); }, swing: () => noise(.16, 600, 1.2, .2, 2400), hit: () => { noise(.1, 900, .8, .32, 200, 'lowpass'); tone(160, .12, 'triangle', .25, 60); }, block: () => { tone(880, .12, 'square', .09, 620); noise(.08, 3000, 3, .2); }, hurt: () => { tone(220, .18, 'sawtooth', .16, 110); noise(.1, 500, 1, .2); },
@@ -18,6 +19,10 @@ const SFX = {
   anvil: () => { tone(1500, .18, 'triangle', .14, 1300); noise(.05, 3500, 2, .2); }, craft: () => { tone(500, .1, 'triangle', .1); tone(750, .14, 'triangle', .1, null, .09); }, die: () => { tone(300, .5, 'sawtooth', .12, 60); }, poof: () => noise(.3, 700, .5, .22, 150, 'lowpass'),
   alarm: () => { tone(700, .12, 'square', .08); tone(930, .16, 'square', .08, null, .12); }, growl: () => tone(90, .3, 'sawtooth', .14, 60), bell: () => { tone(660, 1.4, 'sine', .12); tone(1320, 1.0, 'sine', .05); }, sing: () => tone([196, 220, 247, 262][(Math.random() * 4) | 0], .9, 'sine', .04),
 };
+// the player's fiddle: a sawtooth for the bow and a triangle for the body; a scrape for a missed note, a squeak for a wrong one
+X.fidNote = (f, d = .3) => { if (S.opts?.mute) return; try { tone(f, d, 'sawtooth', .03); tone(f, d, 'triangle', .06); tone(f * 2, d * .6, 'sine', .015); } catch (e) { /* no sound is fine */ } };
+X.fidScrape = () => { if (S.opts?.mute) return; try { noise(.16, 700, 1.4, .035, 420, 'bandpass'); } catch (e) { /* no sound is fine */ } };
+X.fidSqueak = () => { if (S.opts?.mute) return; try { tone(1400, .12, 'sawtooth', .025, 1900); } catch (e) { /* no sound is fine */ } };
 X.sfx = (n) => { if (S.opts?.mute) return; try { SFX[n]?.(); } catch (e) { /* no sound is fine */ } };
 // birds by day, crickets by night: a few quiet chirps on a timer
 let at = 3; X.ambient = (dt, night, outdoor) => { if (S.opts?.mute || !ac) return; at -= dt; if (at > 0) return; at = 1.5 + Math.random() * 4; if (!outdoor) return;

@@ -210,6 +210,29 @@ export const ATTACKS = {
 };
 const Z3 = [0, 0, 0];
 // st: { speed, sneak, block, air, swim, dead, sit, sleep, talk, work, act:{name,u}, hurt (0..1), aim (bow drawn 0..1), float }
+// the fiddle and bow, made the first time someone plays and kept on the model. The fiddle sits on the chest with its
+// neck in the left hand; the bow is held in the right and laid across the strings by the bridge. Both are placed from
+// the arm angles below, so a different build of person still has the neck in the hand.
+const FID = { armL: [-1.25, 0, .4], foreL: [-1.2, 0, 0], armR: [-1.1, 0, -.5], foreR: [-1.5, 0, 0] }, _fe = new THREE.Euler();
+function handAt(B, s, arm, fore) {
+  const sh = B['arm' + s].position, fo = B['fore' + s].position, ha = B['hand' + s].position;
+  const qa = new THREE.Quaternion().setFromEuler(_fe.set(arm[0], arm[1], arm[2])), qf = new THREE.Quaternion().setFromEuler(_fe.set(fore[0], fore[1], fore[2]));
+  const q = qa.clone().multiply(qf), e = fo.clone().applyQuaternion(qa).add(sh); return { h: ha.clone().applyQuaternion(q).add(e), q };
+}
+function fiddleKit(m) {
+  const B = m.B, hd = B.head.position, H = handAt(B, 'L', FID.armL, FID.foreL).h, P0 = new THREE.Vector3(hd.x + .06, hd.y - .04, .05), d = H.clone().sub(P0).normalize();
+  const up = new THREE.Vector3(-.35, 1, 0), y = up.clone().sub(d.clone().multiplyScalar(up.dot(d))).normalize(), x = new THREE.Vector3().crossVectors(y, d);
+  const g = new GB(), VARN = 0x9c4a1e, DK = 0x22160f;
+  g.sph(.1, 10, 6, { p: [0, 0, .09], s: [1, .32, 1.05], col: VARN }); g.sph(.08, 10, 6, { p: [0, 0, .21], s: [1, .32, 1], col: VARN });      // the two bouts
+  g.box(.05, .03, .05, { p: [0, .025, 0], col: DK }); g.box(.032, .03, .15, { p: [0, 0, .33], col: VARN }); g.box(.036, .016, .25, { p: [0, .03, .31], col: DK });      // chin-rest, neck, fingerboard
+  g.box(.026, .04, .06, { p: [0, .005, .44], col: VARN }); g.sph(.02, 6, 4, { p: [0, .02, .48], col: VARN });      // pegbox and scroll
+  g.box(.05, .03, .006, { p: [0, .045, .14], col: 0xd8b080 }); g.box(.022, .004, .36, { p: [0, .05, .27], col: 0xeee2c4 });      // bridge and strings
+  const f = g.mesh(m.mat); f.scale.setScalar(1.15); f.position.copy(P0); f.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, d)); B.spine.add(f);
+  const R = handAt(B, 'R', FID.armR, FID.foreR), b = P0.clone().addScaledVector(d, .14).addScaledVector(y, .05).sub(R.h).normalize();
+  const gb = new GB(); gb.box(.54, .012, .012, { p: [.27, 0, 0], col: 0x3a2416 }); gb.box(.49, .004, .018, { p: [.28, -.022, 0], col: 0xf0ead8 }); gb.box(.05, .03, .022, { p: [.03, -.012, 0], col: 0x1a1a1a });
+  const bw = gb.mesh(m.mat); bw.quaternion.copy(R.q.clone().invert().multiply(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(1, 0, 0), b))); bw.position.set(0, -.05, 0); B.handR.add(bw);
+  return { f, b: bw, v: true, on(v) { if (this.v === v) return; this.v = v; f.visible = bw.visible = v; for (const k of ['weapon', 'off', 'shield']) if (m.mounts?.[k]) m.mounts[k].visible = !v; } };
+}
 export function animate(m, dt, st) {
   const B = m.B, p = m.pose, T = {}; p.t += dt;
   const sp = st.speed || 0, run = clamp(sp / 5.2, 0, 1.25), A = sp > .15 ? .32 + run * .62 : 0, robe = m.robed ? .6 : 1;
@@ -234,8 +257,10 @@ export function animate(m, dt, st) {
   else if (st.work === 'dig') { const k = Math.sin(p.t * 3.2); T.spine[0] = .5 + k * .25; T.armR = [-1.0 - k * .5, 0, .25]; T.armL = [-1.2 - k * .5, 0, -.25]; T.foreR = [-.5, 0, 0]; T.foreL = [-.4, 0, 0]; T.head[0] = -.2; }
   else if (st.work === 'sweep' || st.work === 'hoe') { const k = Math.sin(p.t * 3); T.spine = [.25, k * .25, 0]; T.armR = [-.9, 0, .3 + k * .2]; T.armL = [-.7, 0, -.2 + k * .2]; T.foreR = [-.6, 0, 0]; T.foreL = [-.9, 0, 0]; }
   else if (st.work === 'sing') { T.head[0] = -.35 + Math.sin(p.t * 2) * .08; T.armL = [-.4, 0, .5]; T.armR = [-.4, 0, -.5]; T.foreL = [-1.2, 0, 0]; T.foreR = [-1.2, 0, 0]; }
+  else if (st.work === 'fiddle') { const k = Math.sin(p.t * 8.8); T.armL = FID.armL.slice(); T.foreL = FID.foreL.slice(); T.armR = [FID.armR[0], 0, FID.armR[2] + k * .2]; T.foreR = [FID.foreR[0] - k * .22, 0, 0]; T.head = [.15, .2, -.25]; T.spine[1] += Math.sin(p.t * 2.2) * .05; }
   else if (st.work === 'pray') { T.spine[0] = .3; T.head[0] = .3; T.armL = [-.9, 0, -.35]; T.armR = [-.9, 0, .35]; T.foreL = [-1.5, 0, 0]; T.foreR = [-1.5, 0, 0]; }
   else if (st.work === 'stir' || st.work === 'write') { const k = p.t * 4; T.armR = [-1.1 + Math.sin(k) * .12, 0, -.1 + Math.cos(k) * .12]; T.foreR = [-.8, 0, 0]; T.spine[0] = .12; T.head[0] = .25; }
+  if (st.work === 'fiddle') (m.fid || (m.fid = fiddleKit(m))).on(true); else if (m.fid) m.fid.on(false);
   if (st.talk) { const k = Math.sin(p.t * 2.6); T.armR = [-.45 + k * .15, 0, -.25]; T.foreR = [-1.25 + Math.sin(p.t * 3.7) * .25, 0, 0]; T.head[0] += Math.sin(p.t * 3.1) * .04; T.head[2] = Math.sin(p.t * 1.3) * .05; }
   if (st.block) { if (m.gear.shield) { T.armL = [-1.2, 0, -.25]; T.foreL = [-1.05, 0, 0]; } else { T.armR = [-1.25, 0, .55]; T.foreR = [-1.2, 0, 0]; T.armL = [-1.0, 0, -.3]; T.foreL = [-1.3, 0, 0]; } T.spine[0] += .1; by -= .04; }
   if (st.aim > 0 && m.bow) { T.spine[1] = .45; T.head[1] = -.4; T.armL = [-1.5, 0, .25]; T.foreL = [-.05, 0, 0]; T.armR = [-1.4, 0, -.2]; T.foreR = [-.5 - st.aim * 1.5, 0, 0]; }
