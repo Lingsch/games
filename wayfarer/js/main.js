@@ -50,6 +50,8 @@ import './saltwar.js';
 import './saltfleet.js';
 import './saltend.js';
 import './saltcomp.js';
+import './saltguilds.js';
+import './saltside.js';
 import './audio.js';
 
 const fade = $('fade');
