@@ -234,6 +234,10 @@ function throwDice(bet) {
   return { lines, opts: stakes() };
 }
 topic('bryn', 'A game of dice', () => true, ['Two dice, high roll takes it. I roll second. House rule.', 'I am the house.'], null, stakes);
+// ---------- furnishing the cottage ----------
+const FURN = [['cotAlch', 'An alchemy bench', 180, 'Glass, mostly. Do not ask where the glass came from. It will be in by the time you are home.'], ['cotRune', 'A rune bench', 220, 'Stone top, four legs, one of them level. It will be there before you are.']];
+topic('hobb', 'Something for my cottage', () => flag('ownCottage') && FURN.some(f => !flag(f[0])), ["The widow's place? I can do benches. I can do most things. Not well, but today."], null, () => FURN.filter(f => !flag(f[0])).map(([f, n, cost, line]) => ({ t: `${n} (${cost} coin)`, then: () => { if (!R.removeItem('gold', cost)) return { lines: ['That is the price. I counted the nails.'] }; setFlag(f); X.sfx?.('coin'); R.journal(`Old Hobb is building ${n.toLowerCase()} into my cottage in Little Hollin.`); return { lines: [line] }; } })).concat([{ t: 'Not today.', then: () => null }]));
+topic('pell', 'The cottage is a little bare', () => flag('ownCottage') && FURN.some(f => !flag(f[0])), ['Old Hobb Allhands, in Halwick. He will build anything into anything. He did my sign. Twice.']);
 X.questTick = dt => {
   if (st('post') === 20) for (const k in POST) if (!flag('post_' + k) && !npcAlive(POST[k])) postDone(k);      // a letter for somebody dead is delivered, in its way
   tick -= dt; if (tick > 0 || !G.player || G.player.dead) return; tick = .8; const p = G.player, c = G.cell;

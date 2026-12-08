@@ -250,7 +250,7 @@ export function updateAI(e, dt) {
   A.scan = (A.scan || 0) - dt; if (A.scan <= 0) { A.scan = .28 + Math.random() * .2; const t = pickTarget(e); if (t) { if (!A.tgt && t === p && e.team !== 'summon') { V.mark(e.x, e.y + (e.h || 1.6) + .4, e.z); if (d.say && !A.said) { A.said = 1; Gm.bark(e, d.say[0]); } else if (d.beast && Math.random() < .5) X.sfx?.('growl'); } A.tgt = t; A.lost = 4; } else if (A.tgt) { A.lost -= .4; if (A.lost <= 0 || A.tgt.dead) A.tgt = null; } }
   const tgt = A.tgt && !A.tgt.dead ? A.tgt : null, home = e.home || { x: e.x, z: e.z, r: 6 };
   const fear = fxHas(e, 'fear'), spd = (d.spd || (n ? 4.6 : 4)) * (e.team === 'summon' ? 1.15 : 1), ai = n ? (e.hostilePC || (tgt && tgt !== p) ? (n.fight ? 'melee' : 'coward') : 'npc') : d.ai;
-  if (e.team === 'summon' && !tgt) { const dp = dist(e, p); if (dp > 3.5) moveToward(e, p.x, p.z, dp > 9 ? spd * 1.5 : spd * .8, dt, 2.5); else e.an.speed = 0; if (dp > 45) { e.x = p.x + 1; e.z = p.z + 1; } return; }
+  if (e.team === 'summon' && !tgt) { if (e.follower && e.waitHere) { e.an.speed = 0; return; } const dp = dist(e, p); if (dp > 3.5) moveToward(e, p.x, p.z, dp > 9 ? spd * 1.5 : spd * .8, dt, 2.5); else e.an.speed = 0; if (dp > 45) { e.x = p.x + 1; e.z = p.z + 1; } return; }
   // runners: deer, rabbits, frightened people, anything under a fear spell
   if (ai === 'timid' || ai === 'coward' || fear || (ai === 'farm' && A.alertT > 0) || (e.yielded)) {
     const threat = fear || ai === 'coward' || A.alertT > 0 ? (tgt || p) : (dist(e, p) < 11 && perceives(e, p) ? p : null);
