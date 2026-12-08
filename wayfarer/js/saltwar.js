@@ -96,7 +96,8 @@ function siegeTick(dt) {
   const p = G.player; if (st('salt11') !== 10 || !night() || dayOf() < (S.world.siegeDay || 1e9) || G.cell?.id !== 'vale' || Math.hypot(p.x - SALT.x, p.z - SALT.z) > 90) return;
   if (!siege) { siege = { w: 0, ents: [], t: 0, ships: null }; X.toast?.('Bells. Every bell in Saltmarrow. The dead are coming up out of the harbour.', 'warn'); X.sfx?.('alarm'); shipsIn(); }
   siege.t -= dt; const live = siege.ents.filter(e => !e.dead && !e.gone);
-  if (!live.length && siege.t <= 0) { if (siege.w >= WAVES.length) return endSiege(); const [mk, n, boss] = WAVES[siege.w++]; siege.ents = [];
+  if (!live.length && siege.t <= 0) { if (siege.w >= WAVES.length) return endSiege(); const [mk, n0, boss] = WAVES[siege.w++], n = Math.max(3, n0 - Math.floor(allies() / 2)); siege.ents = [];
+    for (const [f, mkA, nm, k] of [['allyCompany', 'bandit', 'Iron Company Blade', 2], ['allyPirates', 'pirate', 'Free Captain', 1]]) if (flag(f)) for (let i = 0; i < k; i++) { const q = Gm.safeSpot(p.x + (i ? 2 : -2), p.z + 3), a = Gm.spawnMob(mkA, q.x, q.z, { team: 'summon' }); a.name = nm; a.timer = 70; a.hostilePC = false; }
     for (let i = 0; i < n; i++) { const px = [-34, 0, 34][i % 3], q = Gm.safeSpot(SALT.x + px + (i % 2 ? 1.5 : -1.5), SALT.z - 60), m = Gm.spawnMob(mk, q.x, q.z, {}); m.hostilePC = true; m.ai.tgt = p; siege.ents.push(m); }
     if (boss) { const q = Gm.safeSpot(SALT.x, SALT.z - 58), T = Gm.spawnMob('terrothy', q.x, q.z, {}); T.hostilePC = true; T.ai.tgt = p; siege.ents.push(T); siege.T = T; Gm.bark(T, 'Still here? He told me you would be. He is never wrong. It is very tiresome.'); }
     for (const k of ['allyCompany', 'allyPirates', 'allyMerfolk']) if (flag(k) && siege.w === 1) X.toast?.({ allyCompany: 'The Iron Company holds the gate behind you.', allyPirates: 'Free Captains\' boats come in under the harbour wall, firing.', allyMerfolk: 'Something in the harbour pulls the drowned under before they reach the steps.' }[k]);

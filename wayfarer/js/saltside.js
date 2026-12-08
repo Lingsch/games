@@ -142,7 +142,7 @@ on('kill', (e, byMe) => {
   if (st('ss_oona') === 10 && (e.mk === 'drowned' || e.mk === 'ghostcrew') && near({ x: 0, z: -1000 }, 160)) { W.ssOona = (W.ssOona || 0) + 1; if (W.ssOona >= 6) { set('ss_oona', 20); X.toast?.('Six of the drowned, back down. Mother Oona should hear it.', 'quest'); } }
   if (st('ss_pruitt') === 10 && (e.mk === 'crab' || e.mk === 'bigcrab') && near(spot('gullsend'), 70)) { W.ssCrab = (W.ssCrab || 0) + 1; if (W.ssCrab >= 5) { set('ss_pruitt', 20); X.toast?.('Five crabs. Back to Widow Pruitt.', 'quest'); } }
   if (st('ss_ottery') === 10 && e.mk === 'wolf' && near(spot('bramble'), 110)) { W.ssWolf = (W.ssWolf || 0) + 1; if (W.ssWolf >= 4) { set('ss_ottery', 20); X.toast?.('Four wolves. Back to Farmer Ottery.', 'quest'); } }
-  if (e === clatter) { clatter = null; set('ss_clatter', 20); X.toast?.('Old Clatter is dead.', 'quest'); }
+  if (e === clatter) { clatter = null; set('ss_clatter', 20); give('sh_clatter'); X.toast?.('Old Clatter is dead.', 'quest'); }
   if (st('ss_harl') === 15 && harlWave.includes(e) && harlWave.every(m => m.dead)) { harlWave = []; set('ss_harl', 20); X.toast?.('Cragwick held. Back to Harl.', 'quest'); }
 });
 let tS = 0;
@@ -157,7 +157,7 @@ function tick(dt) {
   if (st('ss_clatter') === 10 && nt && !clatter && near(spot('sealrock'), 40)) { const s = spot('sealrock'), q = Gm.safeSpot(s.x - 2, s.z + 2); clatter = Gm.spawnMob('bigcrab', q.x, q.z, {}); clatter.name = 'Old Clatter'; clatter.hp = clatter.hpMax = 420; clatter.lvl = 12; clatter.dmgMul = 1.6; clatter.hostilePC = true; clatter.ai.tgt = G.player; X.toast?.('Something the size of a cart climbs out of the sea.', 'warn'); X.sfx?.('alarm'); }
   if (clatter && (clatter.dead || clatter.gone) && st('ss_clatter') === 10 && !near(spot('sealrock'), 60)) clatter = null;
   // Harl's night: the drowned climb the cliff
-  if (st('ss_harl') === 10 && nt && near(spot('cragwick'), 30)) { set('ss_harl', 15); const g = spot('cragwick'); harlWave = []; for (let i = 0; i < 6; i++) { const q = Gm.safeSpot(g.x - 12 + i * 5, g.z - 30), m = Gm.spawnMob('drowned', q.x, q.z, {}); m.hostilePC = true; m.ai.tgt = G.player; harlWave.push(m); } X.toast?.('Harl shouts. The drowned are on the cliff path.', 'warn'); X.sfx?.('alarm'); }
+  if (st('ss_harl') === 10 && nt && near(spot('cragwick'), 30)) { set('ss_harl', 15); const g = spot('cragwick'); harlWave = []; for (let i = 0; i < 5; i++) { const q = Gm.safeSpot(g.x - 12 + i * 5, g.z - 30), m = Gm.spawnMob('drowned', q.x, q.z, {}); m.hostilePC = true; m.ai.tgt = G.player; harlWave.push(m); } X.toast?.('Harl shouts. The drowned are on the cliff path.', 'warn'); X.sfx?.('alarm'); }
   if (st('ss_harl') === 15 && !near(spot('cragwick'), 90)) { for (const m of harlWave) if (!m.dead) Gm.removeEnt(m); harlWave = []; set('ss_harl', 10); }   // walked off, or reloaded: try another night
 }
 { const t0 = X.questTick; X.questTick = dt => { t0?.(dt); tick(dt); }; }

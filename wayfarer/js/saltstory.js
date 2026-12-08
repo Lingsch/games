@@ -55,7 +55,7 @@ function beachTick(dt) {
   if (s.step === 0 && Math.hypot(p.x - T.x, p.z - T.z) < 24) { s.step = 1; s.t = 0; Gm.bark(T, 'You? The Warden sent you? She always did send the wrong ones.'); }
   if (s.step === 1 && s.t > 3.5) { s.step = 2; s.t = 0; Gm.bark(T, 'Come with me, if you like. He pays in more than bone. No? Then mind the tide.'); }
   if (s.step === 2 && s.t > 3.5) { s.step = 3; s.t = 0; if (T.ai) { T.ai.wx = T.x; T.ai.wz = T.z - 30; T.ai.t = 20; } T.home = { x: T.x, z: T.z - 30, r: 1 };
-    const g = spot('gullsend'); raiders = []; for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2, q = Gm.safeSpot(g.x + Math.sin(a) * 14, g.z - 16 + Math.cos(a) * 6), m = Gm.spawnMob(i === 5 ? 'drownedcap' : 'drowned', q.x, q.z, {}); m.hostilePC = true; m.ai.tgt = p; raiders.push(m); }
+    const g = spot('gullsend'); raiders = []; for (let i = 0; i < 4; i++) { const a = i / 4 * Math.PI * 2, q = Gm.safeSpot(g.x + Math.sin(a) * 14, g.z - 16 + Math.cos(a) * 6), m = Gm.spawnMob('drowned', q.x, q.z, {}); m.hostilePC = true; m.ai.tgt = p; raiders.push(m); }
     set('salt3', 30); X.sfx?.('alarm'); }
   if (s.step === 3 && s.t > 6) { if (!T.dead) Gm.removeEnt(T); s.step = 4; X.toast?.('Terrothy walks into the black water and does not come up.'); }
   if (s.step >= 3 && st('salt3') === 30 && raiders.length && raiders.every(m => m.dead)) { set('salt3', 40); raiders = []; S.stats.gullsend = 1; R.journal('Gullsend held through the night. Terrothy went into the sea with the dead, alive.'); }
