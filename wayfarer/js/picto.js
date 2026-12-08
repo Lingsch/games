@@ -8,6 +8,7 @@ import { MOBS } from './data.js';
 import { placeName, close } from './ui.js';
 
 export const MAXPICS = 6;
+const BIRDN = { bird_crow: 'Crows', bird_sparrow: 'Sparrows', bird_duck: 'Ducks' };
 const _v = new THREE.Vector3();
 let flashEl = null;
 
@@ -16,6 +17,7 @@ function subjects() {
   const cam = G.cam, c = G.cell, near = new Map(), add = (t, d) => { if (!near.has(t) || near.get(t) > d) near.set(t, d); };
   const seen = (x, y, z, maxD) => { _v.set(x, y, z); const d = cam.position.distanceTo(_v); if (d > maxD) return -1; _v.project(cam); return _v.z < 1 && Math.abs(_v.x) < .92 && Math.abs(_v.y) < .92 ? d : -1; };
   for (const e of G.ents) { if (e === G.player || e.gone) continue; const d = seen(e.x, e.y + (e.h || 1.5) * .6, e.z, 45); if (d >= 0) add(e.key || e.mk, d); }
+  for (const [k, d] of X.birdsInView?.(seen) || []) add('bird_' + k, d);
   const T = Gm.thingNow?.(); if (T && T.t > .7 && T.t < 5.2) { const d = seen(T.x, (c.water ?? 0) + 2.6, T.z, 95); if (d >= 0) add('thing', d - 30); }      // the thing goes first in any caption it is in
   if (c.outdoor) { for (const k in S.world.found) { const s = k === 'halwick' ? { x: 0, z: 0 } : c.spots[k]; if (!s) continue; const d = seen(s.x, c.hgt(s.x, s.z) + 2, s.z, 110); if (d >= 0) add('@' + k, d); } }
   else add('@' + c.id, 0);
@@ -23,7 +25,7 @@ function subjects() {
 }
 function caption(tags) {
   const who = [], at = [];
-  for (const t of tags) { if (t === 'thing') who.push('Something in Dunmere'); else if (t[0] === '@') at.push(t === '@' + G.cell.id && !G.cell.outdoor ? G.cell.name : placeName(t.slice(1))); else if (NPCS[t]) who.push(NPCS[t].name); else if (MOBS[t]) { const n = MOBS[t].n; if (!who.includes(n)) who.push(n); } }
+  for (const t of tags) { if (t === 'thing') who.push('Something in Dunmere'); else if (t[0] === '@') at.push(t === '@' + G.cell.id && !G.cell.outdoor ? G.cell.name : placeName(t.slice(1))); else if (NPCS[t]) who.push(NPCS[t].name); else if (MOBS[t]) { const n = MOBS[t].n; if (!who.includes(n)) who.push(n); } else if (BIRDN[t]) who.push(BIRDN[t]); }
   const w = who.slice(0, 3).join(', '), p = at[0] || (G.cell.outdoor ? 'The Vale' : G.cell.name);
   return w ? `${w} · ${p}` : p;
 }

@@ -141,6 +141,8 @@ export function itemMesh(id) {
   if (it.type === 'weapon') { const m = weaponMesh(it.look, M.char); m.rotation.z = Math.PI / 2; m.position.y = .04; const g = new THREE.Group(); g.add(m); return g; }
   if (it.type === 'shield') { const m = shieldMesh(it.look, M.char); m.rotation.x = -Math.PI / 2 + .2; m.position.y = .1; const g = new THREE.Group(); g.add(m); return g; }
   if (id === 'x_star') { gb.ico(.17, 1, { p: [0, .2, 0], col: 0xfff2a8 }); for (let i = 0; i < 5; i++) { const a = i * 1.2566; gb.cone(.06, .26, 4, { p: [Math.cos(a) * .2, .2, Math.sin(a) * .2], r: [0, -a, -Math.PI / 2], col: 0xffe070 }); } return gb.mesh(M.flat); }      // still warm: drawn always lit
+  else if (id === 'x_crowfeather') { gb.box(.05, .012, .32, { p: [0, .02, 0], r: [0, .4, 0], col: [0x1c1c24, 0x3a3a46] }); gb.box(.008, .016, .38, { p: [0, .025, -.02], r: [0, .4, 0], col: 0x8a8a90 }); }
+  else if (id === 'f_duck') { gb.sph(.15, 9, 6, { p: [0, .1, 0], s: [1.05, .6, 1.4], col: [0x6c5e48, 0xa09070] }); gb.sph(.075, 8, 5, { p: [0, .1, .26], col: 0x2e7a46 }); gb.box(.06, .02, .09, { p: [0, .09, .36], col: 0xe0a830 }); }
   else if (id === 'x_goldcarp') gb.sph(.2, 9, 6, { p: [0, .1, 0], s: [.6, .7, 1.6], col: [0xd89a20, 0xffd860] });
   else if (id === 'x_snare') { gb.torus(.2, .025, 4, 10, { p: [0, .03, 0], r: [Math.PI / 2, 0, 0], col: 0x4a4a52 }); gb.cyl(.07, .07, .025, 6, { p: [0, .02, 0], col: 0x6a6a72 }); for (let i = 0; i < 8; i++) { const a = i * .785; gb.cone(.02, .07, 3, { p: [Math.cos(a) * .2, .07, Math.sin(a) * .2], col: 0x3a3a42 }); } }      // jaws up
   else if (id === 'x_flour') { P.sack(gb); gb.box(.2, .02, .16, { p: [0, .5, .2], r: [.5, 0, 0], col: 0x7a5a36 }); }      // a sack looks like a sack

@@ -38,6 +38,7 @@ function react() {
     if (p.sneak && e.sees && d < 6 && say('sneak', ['I can see you, you know.', 'Why are you walking like that?', 'Lost something down there?'], 30)) return;
     const pet = G.ents.find(q => q.team === 'summon' && !q.follower && !q.dead && near(q, e) < 6);
     if (pet && say('pet', pet.def?.undead ? ['Is that thing dead? It is dead. Why is it walking?', 'Keep it away from me.', 'Not in Halwick. Not ever.'] : ['Does it bite?', 'Keep that on a lead.', 'Not near the stall, please.'], 60)) return;
+    if (p.glide && d < 9 && say('glide', ['Is that a bed sheet?', 'Hobb sold you that, did he.', 'Not on the stall. Not on the stall!', 'I have seen that sheet on his line.'], 50)) return;
     if (d < 5 && R.itemCount('x_piglet') && say('pig', ['Is that a pig?', "That is somebody's pig.", 'He is looking at me.'], 90)) return;
     if (d < 5 && p.hp < R.maxHp() * .3 && say('hurt', ['You are bleeding on the cobbles.', 'Sit down before you fall down.', 'The temple is that way. Go.'], 120)) return;
     if (d < 5 && S.stats.murders > 2 && !e.npc.guard && Math.random() < .2 && say('fear', ['I have children.', 'I never saw anything. I never do.', 'Please.'], 300)) return;
