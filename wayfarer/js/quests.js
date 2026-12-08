@@ -219,7 +219,7 @@ function throwDice(bet) {
   if (a > b) { S.gold += bet; w.diceWon += bet; X.sfx?.('coin'); lines.push(pick(['Take it. Take it. I am due a win.', 'Again. I can feel it turning.', 'Six years. Any night now.'])); }
   else if (a < b) { S.gold -= bet; w.diceWon -= bet; lines.push(pick(['House wins. I am the house.', 'There it is. Do not look so surprised. I am.', 'The dice know their mother.'])); }
   else lines.push('Same. Nobody pays. I hate that.');
-  if (mine && Math.random() * 100 < Math.max(2, 11 - R.sk('pick') * .1)) { R.removeItem('x_dice', 1); disp('bryn', -30); w.diceOut = 1; return { lines: lines.concat(['Hold on. Let me see those.', 'These are mine. I know because I filed them myself. Out.']) }; }
+  if (mine && Math.random() * 100 < Math.max(2, 11 - R.sk('pick') * .1)) { R.removeItem('x_dice', 1); disp('bryn', -30); w.diceOut = 1; return { lines: lines.concat(['Hold on. Let me see those.', S.world.taken.bryndice ? 'These are mine. I know because I filed them myself. Out.' : 'I sold you those to use on somebody else. Out.']) }; }
   return { lines, opts: stakes() };
 }
 topic('bryn', 'A game of dice', () => true, ['Two dice, high roll takes it. I roll second. House rule.', 'I am the house.'], null, stakes);
