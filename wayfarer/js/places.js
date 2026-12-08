@@ -416,6 +416,7 @@ function newCell(id, name, amb) { return { id, name, outdoor: false, group: new 
 function room(c, w, d, R) {
   const gb = c.gb, h = R.h || 3.4, wt = R.stone ? TILE.stone : R.log ? TILE.planks : TILE.plaster, wc = [shade(R.wall, .72), R.wall];
   gb.plane(w, d, { r: [-Math.PI / 2, 0, 0], col: R.floor === TILE.flag ? 0xb8bcc8 : 0xc89a62, tile: R.floor, uvS: .5 });
+  gb.box(w + .7, .7, d + .7, { p: [0, -.36, 0], col: [0x15100c, R.stone ? 0x4a4c54 : 0x4a3626] }); gb.plane(w + 26, d + 26, { p: [0, -.72, 0], r: [-Math.PI / 2, 0, 0], col: 0x100d0b });      // the room stands on a slab, on a dark stage
   gb.plane(w, h, { p: [0, h / 2, -d / 2], col: wc, tile: wt, uvS: .4 }); gb.plane(w, h, { p: [0, h / 2, d / 2], r: [0, Math.PI, 0], col: wc, tile: wt, uvS: .4 });
   gb.plane(d, h, { p: [-w / 2, h / 2, 0], r: [0, Math.PI / 2, 0], col: wc, tile: wt, uvS: .4 }); gb.plane(d, h, { p: [w / 2, h / 2, 0], r: [0, -Math.PI / 2, 0], col: wc, tile: wt, uvS: .4 });
   for (const [x, z, hw, hd] of [[0, -d / 2 - .5, w / 2 + 1, .5], [0, d / 2 + .5, w / 2 + 1, .5], [-w / 2 - .5, 0, .5, d / 2 + 1], [w / 2 + .5, 0, .5, d / 2 + 1]]) c.col.add({ x, z, hw, hd, yaw: 0 });

@@ -87,7 +87,7 @@ export function buildHuman(Lk, gear = {}) {
   B.armR = bone(B.spine, -shx, .36, 0); B.foreR = bone(B.armR, 0, -.25, 0); B.handR = bone(B.foreR, 0, -.23, 0);
   B.legL = bone(B.pelvis, hx, 0, 0); B.shinL = bone(B.legL, 0, -.3, 0); B.footL = bone(B.shinL, 0, -.27, 0);
   B.legR = bone(B.pelvis, -hx, 0, 0); B.shinR = bone(B.legR, 0, -.3, 0); B.footR = bone(B.shinR, 0, -.27, 0);
-  const put = (b, gb) => { if (!gb.count) return; const m = gb.mesh(mat, true); b.add(m); return m; };
+  const parts = [], put = (b, gb) => { if (gb.count) parts.push([b, gb]); };      // gathered, and made into one skinned mesh at the end
   const ch = gear.chest, heavy = ch?.cls === 'heavy', light = ch?.cls === 'light';
   let outfit = L.outfit; if (ch?.cls === 'robe') outfit = 'robe'; if (heavy || light) outfit = outfit === 'robe' || outfit === 'dress' ? 'tunic' : outfit;
   const skin = L.skin, top = ch && !light ? ch.col : L.top, topD = shade(top, .78), legC = gear.legs?.col ?? L.legs, bootC = gear.feet?.col ?? L.boots, metal = heavy ? ch.col : 0xb9c2ca;
@@ -185,13 +185,18 @@ export function buildHuman(Lk, gear = {}) {
   if (gear.weapon) { const bow = gear.weapon.type === 'bow'; mounts.weapon = weaponMesh(gear.weapon, mat); (bow ? B.wL : B.wR).add(mounts.weapon); if (bow) mounts.weapon.rotation.x = -Math.PI * .46; }
   if (gear.shield) { mounts.shield = shieldMesh(gear.shield, mat); B.sh.add(mounts.shield); }
   if (gear.offhand) { mounts.off = weaponMesh(gear.offhand, mat); B.wL.add(mounts.off); if (gear.offhand.type === 'lantern' || gear.offhand.type === 'torch') mounts.off.rotation.x = -Math.PI * .46; }
+  { root.updateMatrixWorld(true); const order = [...new Set(parts.map(q => q[0]))], P = [], N = [], C = [], SI = [], v = new THREE.Vector3();      // one mesh for the whole body: a draw call, not fifteen
+    for (const [b, gb] of parts) { const mw = b.matrixWorld, bi = order.indexOf(b), n = gb.P.length / 3; for (let i = 0; i < n; i++) { v.set(gb.P[i * 3], gb.P[i * 3 + 1], gb.P[i * 3 + 2]).applyMatrix4(mw); P.push(v.x, v.y, v.z); v.set(gb.N[i * 3], gb.N[i * 3 + 1], gb.N[i * 3 + 2]).transformDirection(mw); N.push(v.x, v.y, v.z); C.push(gb.C[i * 3], gb.C[i * 3 + 1], gb.C[i * 3 + 2]); SI.push(bi, 0, 0, 0); } }
+    if (P.length) { const sg = new THREE.BufferGeometry(), nv = P.length / 3, SW = new Float32Array(nv * 4); for (let i = 0; i < nv; i++) SW[i * 4] = 1;
+      sg.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); sg.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); sg.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); sg.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(SI, 4)); sg.setAttribute('skinWeight', new THREE.BufferAttribute(SW, 4));
+      const sk = new THREE.SkinnedMesh(sg, mat); root.add(sk); sk.bind(new THREE.Skeleton(order), new THREE.Matrix4()); sk.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, .9, 0), 2.6); sk.boundingBox = new THREE.Box3(new THREE.Vector3(-2, -1, -2), new THREE.Vector3(2, 2.8, 2)); root.userData.skin = sk; } }
   root.scale.setScalar(L.h);
   const rest = {}; for (const kx in B) rest[kx] = B[kx].rotation.clone();
   return { kind: 'human', root, body, B, mat, face, L, gear, rest, height: 1.72 * L.h, pose: { cyc: Math.random() * 6, t: Math.random() * 10, blink: 1 + Math.random() * 3, frame: 'open', talkT: 0 }, cur: {}, mounts,
     bow: gear.weapon?.type === 'bow', robed: outfit === 'robe' || outfit === 'dress', floaty: k === 'wraith' };
 }
 export function setFace(m, name) { if (!m.face || m.pose.frame === name) return; m.pose.frame = name; const i = FACE_FRAME[name] ?? 0; m.face.material.uniforms.uUvT.value.set((i % 4) * .25, i < 4 ? .5 : 0, .25, .5); }
-export function disposeModel(m) { m.root.traverse(o => { if (o.isMesh) { o.geometry.dispose(); } }); m.mat.dispose(); if (m.face) m.face.material.dispose(); }
+export function disposeModel(m) { m.root.traverse(o => { if (o.isMesh) { o.geometry.dispose(); if (o.isSkinnedMesh) o.skeleton.dispose(); } }); m.mat.dispose(); if (m.face) m.face.material.dispose(); }
 
 // ---------- animation ----------
 const key = (u, ks) => { if (u <= ks[0][0]) return ks[0][1]; for (let i = 1; i < ks.length; i++) if (u <= ks[i][0]) { const a = ks[i - 1], b = ks[i], t = (u - a[0]) / (b[0] - a[0]); return a[1] + (b[1] - a[1]) * (t * t * (3 - 2 * t)); } return ks[ks.length - 1][1]; };

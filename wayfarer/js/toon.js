@@ -15,6 +15,7 @@ export const U = {
 const VERT = /* glsl */`
 uniform float uTime; uniform vec3 uWind;
 varying vec3 vCol; varying vec3 vN; varying vec3 vW; varying vec2 vUv; varying float vD;
+#include <skinning_pars_vertex>
 #ifdef USE_FX
 attribute vec3 aFx; varying vec3 vFx;
 #endif
@@ -23,6 +24,9 @@ attribute vec4 aBlend; varying vec4 vBlend;
 #endif
 void main(){
   vec4 wp = vec4(position, 1.); vec3 n = normal;
+  #ifdef USE_SKINNING
+    mat4 bm = bindMatrixInverse * getBoneMatrix(skinIndex.x) * bindMatrix; wp = bm * wp; n = mat3(bm) * n;      // every vertex belongs to one bone
+  #endif
   #ifdef USE_INSTANCING
     wp = instanceMatrix * wp; n = mat3(instanceMatrix) * n;
   #endif
