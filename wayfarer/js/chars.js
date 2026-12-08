@@ -87,7 +87,7 @@ export function buildHuman(Lk, gear = {}) {
   B.armR = bone(B.spine, -shx, .36, 0); B.foreR = bone(B.armR, 0, -.25, 0); B.handR = bone(B.foreR, 0, -.23, 0);
   B.legL = bone(B.pelvis, hx, 0, 0); B.shinL = bone(B.legL, 0, -.3, 0); B.footL = bone(B.shinL, 0, -.27, 0);
   B.legR = bone(B.pelvis, -hx, 0, 0); B.shinR = bone(B.legR, 0, -.3, 0); B.footR = bone(B.shinR, 0, -.27, 0);
-  const parts = [], put = (b, gb) => { if (gb.count) parts.push([b, gb]); };      // gathered, and made into one skinned mesh at the end
+  const parts = [], put = (b, gb, cw) => { if (gb.count) parts.push([b, gb, cw]); };      // gathered, and made into one skinned mesh at the end
   const ch = gear.chest, heavy = ch?.cls === 'heavy', light = ch?.cls === 'light';
   let outfit = L.outfit; if (ch?.cls === 'robe') outfit = 'robe'; if (heavy || light) outfit = outfit === 'robe' || outfit === 'dress' ? 'tunic' : outfit;
   const skin = L.skin, top = ch && !light ? ch.col : L.top, topD = shade(top, .78), legC = gear.legs?.col ?? L.legs, bootC = gear.feet?.col ?? L.boots, metal = heavy ? ch.col : 0xb9c2ca;
@@ -102,7 +102,7 @@ export function buildHuman(Lk, gear = {}) {
       if (heavy) { gb.cyl(.17 * g, .24 * g, .2, 8, { p: [0, -.03, 0], s: [1.1, 1, .88], col: [shade(metal, .7), metal], open: true }); }
       if (L.apron) gb.box(.24 * g, .34, .02, { p: [0, -.06, .15 * g], col: [shade(L.apron, .85), L.apron] });
       gb.cyl(.172 * g, .172 * g, .055, 10, { p: [0, .09, 0], s: [1.09, 1, .86], col: L.belt }); gb.box(.05, .05, .02, { p: [0, .09, .15 * g], col: 0xd9a441 }); }
-    put(B.pelvis, gb); }
+    put(B.pelvis, gb, bones ? null : (x, y, z) => y < -.03 ? Math.min(1, (-y - .03) / .45) : 0); }      // a skirt, a tunic's hem, an apron: looser the lower it hangs
   // torso
   { const gb = new GB(), cw = fem ? .94 : 1;
     if (bones) { gb.cyl(.02, .02, .42, 5, { p: [0, .2, -.02], col: 0xe9e2cc }); for (let i = 0; i < 3; i++) gb.torus(.11 - i * .012, .016, 4, 10, { p: [0, .32 - i * .09, 0], r: [Math.PI / 2, 0, 0], s: [1.15, .8, 1], col: 0xe9e2cc }); gb.box(.34, .04, .05, { p: [0, .38, 0], col: 0xe9e2cc }); }
@@ -114,7 +114,7 @@ export function buildHuman(Lk, gear = {}) {
       if (L.cloak) gb.add(new THREE.CylinderGeometry(.16, .3, .85, 8, 1, true, Math.PI * .5, Math.PI), { p: [0, -.02, -.03], s: [1.2, 1, .8], col: [shade(L.cloak, .7), L.cloak] });
       if (L.people === 'grael') gb.ico(.05, 0, { p: [0, .26, .15 * g], s: [1, 1.3, .5], col: 0xffa030 });
       if (k === 'sack') for (let i = 0; i < 6; i++) gb.cone(.02, .14, 4, { p: [Math.cos(i * 1.05) * .09, .46, Math.sin(i * 1.05) * .07], r: [(i % 2 - .5) * .9, 0, (i % 3 - 1) * .8], col: 0xe0c060 }); }
-    put(B.spine, gb); }
+    put(B.spine, gb, L.cloak ? (x, y, z) => z < -.07 && y < .32 ? Math.min(1, (.36 - y) / .7) : 0 : null); }
   // arms
   for (const s of [1, -1]) { const sd = s > 0 ? 'L' : 'R', sleeve = heavy ? metal : top, bare = outfit === 'rags' || L.sleeveless;
     { const gb = new GB(); if (!bones) gb.sph(.062 * limbR, 7, 5, { col: sleeve }); gb.cyl(.056 * limbR, .047 * limbR, .25, 7, { p: [0, -.125, 0], col: bones ? 0xe9e2cc : bare ? skin : [shade(sleeve, .85), sleeve] }); put(B['arm' + sd], gb); }
@@ -171,7 +171,7 @@ export function buildHuman(Lk, gear = {}) {
     else if (ht === 'wizard') { gb.cyl(rx * 1.7, rx * 1.8, .02, 12, { p: [0, cy + ry * .5, 0], col: shade(hcol, .8) }); gb.cone(rx * 1.02, .46 * hs, 10, { p: [0, cy + ry * .5 + .23 * hs, -.02], r: [-.18, 0, 0], col: [shade(hcol, .75), hcol] }); gb.torus(rx * 1.0, .02, 4, 12, { p: [0, cy + ry * .56, 0], r: [Math.PI / 2, 0, 0], col: 0xd9a441 }); }
     else if (ht === 'scarf') { gb.add(new THREE.SphereGeometry(1, 12, 7, 0, TAU, 0, Math.PI * .6), { p: [0, cy + .008, -.014], r: [-.46, 0, 0], s: [rx * 1.1, ry * 1.09, rz * 1.13], col: [shade(hcol, .8), hcol] }); gb.cone(.05, .14, 5, { p: [0, cy - ry * .2, -rz * 1.12], r: [Math.PI - .3, 0, 0], col: hcol }); }
     else if (ht === 'crown') gb.cyl(rx * .85, rx * .8, .07, 10, { p: [0, cy + ry * .78, 0], col: 0xe8b830, open: true });
-    put(B.head, gb); }
+    put(B.head, gb, bones || k === 'sack' ? null : (x, y, z) => { const r = Math.hypot(x / rx, (y - cy) / ry, z / rz); if (r < 1.02 || y > cy - .03) return 0; if (z > rz * .5) return y < cy - ry * .65 ? Math.min(.45, (cy - ry * .65 - y) / .25) : 0; return Math.min(1, (cy - .03 - y) / .32); }); }      // hair that hangs, a hood's tail, a long beard
   // the face: a patch on the front of the head with the painted expressions
   let face = null;
   if (L.people !== 'faceless') { const fg = new THREE.BufferGeometry(), nx = 10, nyy = 8, pos = [], uv = [], idx = [], v = new THREE.Vector3();
@@ -185,9 +185,9 @@ export function buildHuman(Lk, gear = {}) {
   if (gear.weapon) { const bow = gear.weapon.type === 'bow'; mounts.weapon = weaponMesh(gear.weapon, mat); (bow ? B.wL : B.wR).add(mounts.weapon); if (bow) mounts.weapon.rotation.x = -Math.PI * .46; }
   if (gear.shield) { mounts.shield = shieldMesh(gear.shield, mat); B.sh.add(mounts.shield); }
   if (gear.offhand) { mounts.off = weaponMesh(gear.offhand, mat); B.wL.add(mounts.off); if (gear.offhand.type === 'lantern' || gear.offhand.type === 'torch') mounts.off.rotation.x = -Math.PI * .46; }
-  { root.updateMatrixWorld(true); const order = [...new Set(parts.map(q => q[0]))], P = [], N = [], C = [], SI = [], v = new THREE.Vector3();      // one mesh for the whole body: a draw call, not fifteen
-    for (const [b, gb] of parts) { const mw = b.matrixWorld, bi = order.indexOf(b), n = gb.P.length / 3; for (let i = 0; i < n; i++) { v.set(gb.P[i * 3], gb.P[i * 3 + 1], gb.P[i * 3 + 2]).applyMatrix4(mw); P.push(v.x, v.y, v.z); v.set(gb.N[i * 3], gb.N[i * 3 + 1], gb.N[i * 3 + 2]).transformDirection(mw); N.push(v.x, v.y, v.z); C.push(gb.C[i * 3], gb.C[i * 3 + 1], gb.C[i * 3 + 2]); SI.push(bi, 0, 0, 0); } }
-    if (P.length) { const sg = new THREE.BufferGeometry(), nv = P.length / 3, SW = new Float32Array(nv * 4); for (let i = 0; i < nv; i++) SW[i * 4] = 1;
+  { root.updateMatrixWorld(true); const order = [...new Set(parts.map(q => q[0]))], P = [], N = [], C = [], SI = [], CW = [], v = new THREE.Vector3();      // one mesh for the whole body: a draw call, not fifteen
+    for (const [b, gb, cw] of parts) { const mw = b.matrixWorld, bi = order.indexOf(b), n = gb.P.length / 3; for (let i = 0; i < n; i++) { CW.push(cw ? cw(gb.P[i * 3], gb.P[i * 3 + 1], gb.P[i * 3 + 2]) : 0); v.set(gb.P[i * 3], gb.P[i * 3 + 1], gb.P[i * 3 + 2]).applyMatrix4(mw); P.push(v.x, v.y, v.z); v.set(gb.N[i * 3], gb.N[i * 3 + 1], gb.N[i * 3 + 2]).transformDirection(mw); N.push(v.x, v.y, v.z); C.push(gb.C[i * 3], gb.C[i * 3 + 1], gb.C[i * 3 + 2]); SI.push(bi, 0, 0, 0); } }
+    if (P.length) { const sg = new THREE.BufferGeometry(), nv = P.length / 3, SW = new Float32Array(nv * 4); for (let i = 0; i < nv; i++) { SW[i * 4] = 1; SW[i * 4 + 1] = CW[i]; }
       sg.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); sg.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); sg.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); sg.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(SI, 4)); sg.setAttribute('skinWeight', new THREE.BufferAttribute(SW, 4));
       const sk = new THREE.SkinnedMesh(sg, mat); root.add(sk); sk.bind(new THREE.Skeleton(order), new THREE.Matrix4()); sk.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, .9, 0), 2.6); sk.boundingBox = new THREE.Box3(new THREE.Vector3(-2, -1, -2), new THREE.Vector3(2, 2.8, 2)); root.userData.skin = sk; } }
   root.scale.setScalar(L.h);
@@ -297,6 +297,9 @@ export function animate(m, dt, st) {
   bd.position.y += (by - bd.position.y) * kb; bd.rotation.x += (brx - bd.rotation.x) * kb; bd.rotation.z += (brz - bd.rotation.z) * kb;
   bd.position.z += (bz - bd.position.z) * kb;
   { const sy = st.dead || st.sleep || st.act?.name === 'roll' ? 1 : 1 - (p.land || 0) * .1 + (st.air ? .045 : 0), ks = 1 - Math.exp(-18 * dt); bd.scale.y += (sy - bd.scale.y) * ks; const sx = 1 / Math.sqrt(bd.scale.y); bd.scale.x = bd.scale.z = sx; }      // a squash on landing, a stretch in the air
+  { const uc = m.mat.uniforms.uCloth, rp = m.root.position; if (uc) { const C0 = p.cl || (p.cl = { x: rp.x, y: rp.y, z: rp.z, vx: 0, vy: 0, vz: 0 }), id = 1 / Math.max(dt, .001), kc = Math.min(1, dt * 6);      // cloth and hair lag behind the body
+      let vx = (rp.x - C0.x) * id, vy = (rp.y - C0.y) * id, vz = (rp.z - C0.z) * id; C0.x = rp.x; C0.y = rp.y; C0.z = rp.z; if (Math.abs(vx) + Math.abs(vy) + Math.abs(vz) > 40) vx = vy = vz = 0; C0.vx += (vx - C0.vx) * kc; C0.vy += (vy - C0.vy) * kc; C0.vz += (vz - C0.vz) * kc;
+      const sx = clamp(C0.vx * .022, -.13, .13), sy = clamp(C0.vy * .03, -.12, .08), sz = clamp(C0.vz * .022, -.13, .13); uc.value.set(sx, st.dead || st.sleep ? 0 : sy, sz, st.dead || st.sleep ? 0 : .007 + Math.min(.028, sp * .005)); } }
   // the face
   let f = 'open'; p.blink -= dt; if (p.blink < 0) { if (p.blink < -.11) p.blink = Math.random() < .2 ? .16 : 1.5 + Math.random() * 3.5; f = 'shut'; }
   { const ue = m.face?.material.uniforms.uEye; if (ue) { const E = p.eye || (p.eye = { x: 0, y: 0, tx: 0, ty: 0, t: 1, go: m.face.material.uniforms.uMap.value.eyes?.go ?? .03 }); E.t -= dt;      // the eyes go first; the head follows

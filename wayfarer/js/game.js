@@ -107,7 +107,7 @@ export function enterCell(id, at = {}, first) {
   G.cell = c; if (c.oakWeb) c.oakWeb.visible = !S.world.flags.oakOpen; c.sync?.(); G.scene.add(c.group); c.group.add(p.model.root); c.group.add(p.shadow); if (!G.ents.includes(p)) G.ents.push(p);
   const sp = at.x !== undefined ? at : (c.spots.in || { x: 0, z: 0 }); p.x = sp.x; p.z = sp.z; p.y = c.hgt(p.x, p.z); p.yaw = sp.yaw !== undefined ? sp.yaw : c.outdoor ? p.yaw : Math.PI; p.vx = p.vz = p.vy = 0; p.swim = false; p.act = null; p.boat = !!(first && id === 'vale' && S.world.boat?.on); if (S.world.boat) S.world.boat.on = p.boat; G.boatV = 0;
   if (!c.outdoor) c.backTo = at.back || c.backTo || c.b?.door || { x: 2, z: 60, yaw: Math.PI };
-  G.camYaw = p.yaw + Math.PI; G.camPitch = c.outdoor ? .28 : c.dungeon ? .98 : .66; G.camDist = c.outdoor ? 5.6 : c.dungeon ? 9.5 : 8.5; camD = G.camDist; camT.set(p.x, p.y + 1.5, p.z); G.lockOn = null; G.focus = null; G.fishing = null;
+  G.camYaw = p.yaw + Math.PI; G.camPitch = c.outdoor ? .28 : c.dungeon ? .56 : .66; G.camDist = c.outdoor ? 5.6 : c.dungeon ? 7 : 8.5; camD = G.camDist; camT.set(p.x, p.y + 1.5, p.z); G.lockOn = null; G.focus = null; G.fishing = null;
   for (const o of c.loose || []) { o.gone = !!S.world.taken[o.id]; if (o.mesh) o.mesh.visible = !o.gone; } syncPots(c);
   if (!c.outdoor) for (const o of c.objs) if (o.kind === 'plant' && o.plant.mesh) o.plant.mesh.visible = !X.picked(o.id);
   c.dropObs = []; for (const d of S.world.drops) if (d.cell === id) addDropOb(c, d);
@@ -120,7 +120,7 @@ export function dropItem(id, n, x, z, quiet) { const c = G.cell, p = G.player, a
 function updatePlayer(dt) {
   const p = G.player, I = G.input, c = G.cell; if (p.dead) { p.deadT = (p.deadT || 0) + dt; return; }
   p.stun = Math.max(0, (p.stun || 0) - dt); const held = p.fx.some(f => f.id === 'hold') || p.stun > 0;
-  let mx = I.mx, my = I.my; if (G.crow) { G.crow.mx = mx; G.crow.flap = G.crow.flap || !!I.jumpTap; mx = my = 0; I.jumpTap = false; } const mag = Math.min(1, Math.hypot(mx, my)); if (mag > 1e-3) { mx /= Math.max(1, Math.hypot(I.mx, I.my)); my /= Math.max(1, Math.hypot(I.mx, I.my)); }
+  let mx = I.mx, my = I.my; if (G.cut) { mx = my = 0; I.jumpTap = false; } if (G.crow) { G.crow.mx = mx; G.crow.flap = G.crow.flap || !!I.jumpTap; mx = my = 0; I.jumpTap = false; } const mag = Math.min(1, Math.hypot(mx, my)); if (mag > 1e-3) { mx /= Math.max(1, Math.hypot(I.mx, I.my)); my /= Math.max(1, Math.hypot(I.mx, I.my)); }
   const a = G.camYaw, dx = -Math.sin(a) * my + Math.cos(a) * mx, dz = -Math.cos(a) * my - Math.sin(a) * mx, enc = R.carried() > R.carryMax(), ath = R.sk('athletics');
   if (I.sneakTap && !p.swim && !p.ride) { p.sneak = !p.sneak; X.sfx?.('ui'); } if (p.swim || p.ride) p.sneak = false;
   const sprint = !p.ride && I.sprint && mag > .5 && p.st > 1 && !enc && !p.sneak && !p.blocking && !p.act && !p.aim && p.grounded;
@@ -467,7 +467,7 @@ function animEnt(e, dt) {
   const gy = e === p && (p.swim || p.boat) ? -50 : G.cell.hgt(e.x, e.z); e.shadow.position.set(e.x, gy + .06, e.z); const s = (e.r || .4) * 3.1 * (e.dead ? 1.4 : 1); e.shadow.scale.set(s, 1, s);
 }
 function updateCamera(dt) {
-  const p = G.player, I = G.input, c = G.cell, cam = G.cam; const ls = [.6, 1, 1.5][S.opts?.look ?? 1]; G.camYaw -= I.camDX * .0055 * ls; G.camPitch = clamp(G.camPitch + I.camDY * .0042 * ls * (S.opts?.invY ? -1 : 1), c.dungeon ? .62 : -.3, 1.3); I.camDX = I.camDY = 0; G.camDist = clamp(G.camDist * (1 + I.zoom * .12), 2.2, c.outdoor ? 12 : 15); I.zoom = 0;
+  const p = G.player, I = G.input, c = G.cell, cam = G.cam; const ls = [.6, 1, 1.5][S.opts?.look ?? 1]; G.camYaw -= I.camDX * .0055 * ls; G.camPitch = clamp(G.camPitch + I.camDY * .0042 * ls * (S.opts?.invY ? -1 : 1), c.dungeon ? .3 : -.3, 1.3); I.camDX = I.camDY = 0; G.camDist = clamp(G.camDist * (1 + I.zoom * .12), 2.2, c.outdoor ? 12 : 15); I.zoom = 0;
   const t = G.lockOn; if (t) { if (t.dead || t.gone || dist(t, p) > 34) G.lockOn = null; else G.camYaw += angDiff(G.camYaw, Math.atan2(p.x - t.x, p.z - t.z)) * (1 - Math.exp(-4.5 * dt)); }
   const ca = X.camAt?.(); if (ca) { camT.x = damp(camT.x, ca.x, 9, dt); camT.z = damp(camT.z, ca.z, 9, dt); camT.y = damp(camT.y, ca.y, 9, dt); } else { camT.x = damp(camT.x, p.x, 16, dt); camT.z = damp(camT.z, p.z, 16, dt); camT.y = damp(camT.y, p.y + (p.sneak ? 1.2 : 1.55) * p.model.L.h + (p.swim ? .5 : p.ride ? .45 : p.glide ? .45 : 0), 10, dt); }
   const cp = Math.cos(G.camPitch), dx = Math.sin(G.camYaw) * cp, dy = Math.sin(G.camPitch), dz = Math.cos(G.camYaw) * cp; let d = G.camDist;
@@ -476,7 +476,7 @@ function updateCamera(dt) {
   let cx = camT.x + dx * d, cy = camT.y + dy * d + lift, cz = camT.z + dz * d; if (c.outdoor) { const gy = c.hgt(cx, cz) + .45; if (cy < gy) cy = gy; if (c.water != null && cy < c.water + .3) cy = c.water + .3; }
   cam.position.set(cx, cy, cz); if (G.shake > 0) { G.shake = Math.max(0, G.shake - dt * 2.6); const k = G.shake * G.shake * .2; cam.position.x += (Math.random() - .5) * k; cam.position.y += (Math.random() - .5) * k; cam.position.z += (Math.random() - .5) * k; }      // a jolt when you are hit hard
   { const f = (G.fov0 || 52) + (p.ride ? clamp((p.an.speed - 6.5) / 3.5, 0, 1) * 7 : 0); if (Math.abs(cam.fov - f) > .05) { cam.fov = damp(cam.fov, f, 3, dt); cam.updateProjectionMatrix(); } }      // the view opens out at a gallop
-  cam.lookAt(camT.x, camT.y, camT.z); U.uCamPos.value.copy(cam.position);
+  cam.lookAt(camT.x, camT.y, camT.z); U.uCamPos.value.copy(cam.position); U.uSee.value.set(camT.x, camT.y - .3, camT.z, c.dungeon ? 1.7 : 0); X.cutCam?.(cam);
 }
 function updateLights(dt) {
   clearLights(); const p = G.player, c = G.cell, L = [], fl = .92 + Math.sin(G.time * 11) * .05 + Math.sin(G.time * 23.7) * .04;
@@ -495,7 +495,7 @@ function updateLights(dt) {
 export function update(dt) {
   const p = G.player, c = G.cell; if (!p || !c) return; let sdt = dt; if (G.hitStop > 0) { G.hitStop -= dt; sdt = dt * .06; }
   G.time += dt; U.uTime.value += dt; S.clock += sdt * .5; G.combatT = Math.max(0, (G.combatT || 0) - dt);
-  updatePlayer(sdt); gliderFrame(p); if (c.boat) boatFrame(sdt); thingFrame(sdt); if (!p.dead && !G.crow) C.playerCombat(sdt);
+  updatePlayer(sdt); gliderFrame(p); if (c.boat) boatFrame(sdt); thingFrame(sdt); if (!p.dead && !G.crow && !G.cut) C.playerCombat(sdt);
   for (const e of G.ents) { e.far = e !== p && Math.hypot(e.x - p.x, e.z - p.z) > (G.quality ? 190 : 120); if (e !== p && !e.dead && !e.far) C.updateAI(e, sdt); if (e.dead) e.deadT = (e.deadT || 0) + sdt; else { if (e.follower && !e.ai.tgt && e.hp < e.hpMax) e.hp = Math.min(e.hpMax, e.hp + sdt * 2.5); const harm = R.tickFx(e, sdt); if (harm > 0) C.damage(e === p ? null : (e.lastBy && !e.lastBy.gone ? e.lastBy : null), e, harm, { el: 'dot', dot: true }); } if (e !== p && !e.dead) e.y = c.hgt(e.x, e.z); }
   for (const e of G.ents.slice()) if (e.remove) removeEnt(e);
   // keep bodies out of each other

@@ -5,6 +5,7 @@ import * as THREE from './three.js';
 
 const v4 = () => new THREE.Vector4(0, -999, 0, 0);
 export const U = {
+  uSee: { value: new THREE.Vector4() },
   uTime: { value: 0 }, uSunDir: { value: new THREE.Vector3(.45, .8, .35).normalize() }, uSunCol: { value: new THREE.Color(1.06, 1.02, .94) },
   uShade: { value: new THREE.Color(.6, .63, .82) }, uFogCol: { value: new THREE.Color(.72, .86, 1) }, uFogNear: { value: 110 }, uFogFar: { value: 340 }, uFogMax: { value: .88 },
   uCharDir: { value: new THREE.Vector3(.5, .64, .58).normalize() }, uCharShade: { value: new THREE.Color(.76, .65, .71) },
@@ -16,6 +17,9 @@ const VERT = /* glsl */`
 uniform float uTime; uniform vec3 uWind;
 varying vec3 vCol; varying vec3 vN; varying vec3 vW; varying vec2 vUv; varying float vD;
 #include <skinning_pars_vertex>
+#ifdef USE_SKINNING
+uniform vec4 uCloth;
+#endif
 #ifdef USE_FX
 attribute vec3 aFx; varying vec3 vFx;
 #endif
@@ -31,6 +35,9 @@ void main(){
     wp = instanceMatrix * wp; n = mat3(instanceMatrix) * n;
   #endif
   wp = modelMatrix * wp; vN = normalize(mat3(modelMatrix) * n);
+  #ifdef USE_SKINNING
+    { float cw = skinWeight.y; if (cw > 0.) { float ph = uTime * 5.2 + wp.y * 7. + wp.x * 2.3 + wp.z * 1.7; wp.xyz -= uCloth.xyz * cw; wp.x += sin(ph) * cw * uCloth.w; wp.z += cos(ph * 1.3) * cw * uCloth.w; } }      // skirts, cloaks and hair trail behind and stir
+  #endif
   #ifdef USE_FX
     vFx = aFx;
     if (aFx.y > 0.) { float ph = uTime * 1.6 + wp.x * .31 + wp.z * .23; wp.x += sin(ph) * aFx.y * uWind.x; wp.z += cos(ph * .83) * aFx.y * uWind.z; wp.y += sin(ph * 1.3) * aFx.y * .02; }
@@ -62,6 +69,7 @@ uniform vec4 uPL[4]; uniform vec3 uPLc[4];
 #if defined(USE_ARR) || defined(TERRAIN)
 uniform sampler2DArray uArr;
 #endif
+uniform vec4 uSee;
 #ifdef USE_MAP2
 uniform sampler2D uMap; uniform vec4 uUvT;
 #ifdef EYES
@@ -83,6 +91,8 @@ void main(){
       if (vFx.y > 0.) { far = 3.6; near = 1.4; leaf = true; }
     #endif
       if (cd < far && (leaf || abs(vN.y) < .75) && (cd - near) / (far - near) < fract(dot(floor(gl_FragCoord.xy), vec2(.5, .25)))) discard; }
+    if (uSee.w > 0. && abs(vN.y) < .75) { vec3 sd = uSee.xyz - uCamPos; float sl = length(sd); sd /= sl; vec3 sr = vW - uCamPos; float st = dot(sr, sd);      // underground, a wall between the lens and you opens in a ragged hole
+      if (st > 0. && st < sl - .9) { float so = length(sr - sd * st) / (uSee.w * (.3 + .7 * st / sl)); if (so < .78 + .4 * fract(dot(floor(gl_FragCoord.xy), vec2(.5, .25)))) discard; } }
   #endif
   vec3 base = vCol * uTint;
   #ifdef TERRAIN
@@ -136,6 +146,7 @@ export function toonMat(o = {}) {
   if (o.arr) defines.USE_ARR = 1; if (o.fx) defines.USE_FX = 1; if (o.terrain) defines.TERRAIN = 1; if (o.sway) defines.SWAY = 1; if (o.rim) defines.RIM = 1; if (o.map) defines.USE_MAP2 = 1; if (o.char) defines.CHAR = 1; if (o.eyes) defines.EYES = 1;
   const uniforms = { ...U, uBand: { value: o.band ?? .1 }, uSoft: { value: o.soft ?? .025 }, uRim: { value: o.rim ?? 0 }, uTint: { value: new THREE.Color(o.tint ?? 0xffffff) },
     uFlash: { value: 0 }, uAlpha: { value: o.alpha ?? 1 }, uLit: { value: o.lit ?? 0 }, uMap: { value: o.map || null }, uUvT: { value: new THREE.Vector4(0, 0, 1, 1) } };
+  if (o.char) uniforms.uCloth = { value: new THREE.Vector4(0, 0, 0, .008) };
   if (o.eyes) { uniforms.uEyeP = { value: new THREE.Vector4(...o.eyes.p) }; uniforms.uEye = { value: new THREE.Vector2() }; uniforms.uPup = { value: new THREE.Vector2(...o.eyes.pup) }; uniforms.uIris = { value: new THREE.Color(o.eyes.iris) }; }
   const m = new THREE.ShaderMaterial({ uniforms, vertexShader: VERT, fragmentShader: FRAG, defines, vertexColors: o.vc !== false, side: o.side ?? THREE.FrontSide, transparent: !!o.transparent });
   if (o.transparent) m.depthWrite = o.depthWrite ?? true;

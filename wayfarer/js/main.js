@@ -29,6 +29,7 @@ import './brawl.js';
 import './frame.js';
 import './crow.js';
 import './ballad.js';
+import './cut.js';
 import './audio.js';
 
 const fade = $('fade');
