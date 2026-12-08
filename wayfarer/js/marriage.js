@@ -159,8 +159,8 @@ const meets = k => { const n = NPCS[k]; return R.dispOf(n) >= 58 || (S.world.app
 const step = (k, aff = 1) => { const r = st(k); r.s++; r.day = dayOf(); r.aff += aff; };
 const endIt = k => { const r = st(k); r.end = dayOf(); const s = S.npc[k] = S.npc[k] || {}; s.disp = (s.disp || 0) - 10; R.journal(`Things between ${NPCS[k].name} and me are over.`); };
 const choose = (k, list, then) => () => list.map(([t, kind, reply, cost]) => ({ t: cost ? `${t} (${cost} coin)` : t, then: () => { if (cost && S.gold < cost) return { lines: ['You have not got it.'] }; if (cost) S.gold -= cost; if (kind === 'bad') { endIt(k); return { lines: [reply] }; } step(k, kind === 'good' ? 2 : 1); if (kind === 'soft') st(k).soft = 1; then?.(); return { lines: [reply] }; } }));
-for (const [k, C] of Object.entries(ROM)) {
-  const nm = NPCS[k]?.name || k;
+export function addCourt(k) {
+  const C = ROM[k], nm = NPCS[k]?.name || k;
   // 1: something true
   topic(k, C.talk[0], () => st(k).s === 0 && ready(k) && meets(k), C.talk[1], null, choose(k, C.talk[2], () => R.journal(`${nm} told me something true. I think it matters what I said back.`)));
   // 2: something they want
@@ -182,15 +182,21 @@ for (const [k, C] of Object.entries(ROM)) {
     { t: 'Will you marry me?', then: () => { R.removeItem(amulet(), 1); S.world.wed = { k, day: dayOf() + 1 }; R.journal(`${nm} said yes. The Temple, at noon tomorrow. Sister Maren will marry us.`); return { lines: [C.accept] }; } }, { t: 'Not yet.', then: () => null }]);
   topic(k, 'About the wedding', () => S.world.wed?.k === k && S.world.wed.day < dayOf() && !spouse(), ['You were not there. I was. In the good clothes. ...Ask me the day, and I will be there again. Once more.'], null, () => [{ t: 'Tomorrow. I swear it.', then: () => { S.world.wed.day = dayOf() + 1; return { lines: ['Noon. Do not make me wear these clothes a third time.'] }; } }]);
 }
+for (const k in ROM) addCourt(k);
 function closeOthers(k) { for (const [o, r] of Object.entries(RM())) if (o !== k && r.s >= 1 && !r.end) { r.end = dayOf(); r.closed = 1; } }
-for (const k in ROM) topic(k, 'We should talk', () => st(k).closed && !st(k).told && npcAlive(k), ['I heard. About you and someone else. No, it is all right. It is. I would rather know.', 'We were good company. We still are. That is not nothing.'], () => { st(k).told = 1; });
+export function addLater(k) {
+  topic(k, 'We should talk', () => st(k).closed && !st(k).told && npcAlive(k), ['I heard. About you and someone else. No, it is all right. It is. I would rather know.', 'We were good company. We still are. That is not nothing.'], () => { st(k).told = 1; });
+  topic(k, 'Come and live with me', () => spouse()?.k === k && HOMES.some(([, , ok]) => ok()), ['Where?'], null, () => [...HOMES.filter(([, , ok]) => ok()).map(([h, n]) => ({ t: n[0].toUpperCase() + n.slice(1), then: () => { spouse().home = h; return { lines: ROM[k].home }; } })), { t: 'Not yet.', then: () => null }]);
+  topic(k, 'Anything to eat?', () => spouse()?.k === k && spouse().fed !== dayOf(), () => [pick(['Sit. Eat. Do not talk with your mouth full; you always do.', 'I made too much. I always make too much. It is a sign of love or bad sums.', 'Here. Still hot. Mind it.'])], () => { spouse().fed = dayOf(); R.addItem(ROM[k].meal, 1); });
+  if (ROM[k].shop) topic(k, 'How is business?', () => spouse()?.k === k && (dayOf() - (spouse().paid ?? spouse().day)) > 0, () => [`Good enough. Here is your half: ${Math.min(30, dayOf() - (spouse().paid ?? spouse().day)) * ROM[k].shop} coin. Do not spend it on swords.`], () => { const n = Math.min(30, dayOf() - (spouse().paid ?? spouse().day)) * ROM[k].shop; spouse().paid = dayOf(); S.gold += n; X.sfx?.('coin'); });
+}
 
 // ---------- the wedding ----------
 topic('maren', 'We are here to be married', () => { const w = S.world.wed; return !!w && w.day === dayOf() && !spouse() && inWin([10, 16]) && G.ents.some(e => e.key === w.k && !e.dead); }, () => { const k = S.world.wed.k, C = ROM[k];
   return ['Then stand together. Here, before the Four.', `${NPCS[k].name}: ${C.vow}`, 'And you have said yours, and I heard it, and so did the Four. You are married. Go on, then. Kiss. The pews have seen worse.']; },
   () => { const k = S.world.wed.k; S.world.spouse = { k, day: dayOf() }; delete S.world.wed; S.stats.married = dayOf(); R.journal(`I married ${NPCS[k].name} at the Temple of the Four.`); X.toast?.(`Married: ${NPCS[k].name}`, 'quest'); X.sfx?.('quest'); const s = S.npc[k] = S.npc[k] || {}; s.disp = Math.max(s.disp || 0, 40); });
 // where they are: at the date spot on the day, at the Temple on the wedding day, at home at night
-const HOMES = [['wallside', 'Wallside House', () => flag('ownWallside')], ['plothall', 'the house above the mill road', () => flag('plotHall')], ['cotD', "the Widow's Cottage", () => flag('ownCottage')]];
+const HOMES = [['wallside', 'Wallside House', () => flag('ownWallside')], ['plothall', 'the house above the mill road', () => flag('plotHall')], ['cotD', "the Widow's Cottage", () => flag('ownCottage')], ['shome', 'the Harbour House in Saltmarrow', () => flag('ownSaltHouse')]];
 X.whereOver = (n, h) => {
   const k = n.id, r = RM()[k], w = S.world.wed;
   if (r && r.s === 2 && r.date === dayOf() && ROM[k] && h >= ROM[k].date.hours[0] - 1 && h < ROM[k].date.hours[1]) { const d = ROM[k].date; return { cell: d.cell, x: d.x, z: d.z, yaw: d.yaw }; }
@@ -199,11 +205,7 @@ X.whereOver = (n, h) => {
   return null;
 };
 // a spouse: lives with you, cooks, shares the takings
-for (const k in ROM) {
-  topic(k, 'Come and live with me', () => spouse()?.k === k && HOMES.some(([, , ok]) => ok()), ['Where?'], null, () => [...HOMES.filter(([, , ok]) => ok()).map(([h, n]) => ({ t: n[0].toUpperCase() + n.slice(1), then: () => { spouse().home = h; return { lines: ROM[k].home }; } })), { t: 'Not yet.', then: () => null }]);
-  topic(k, 'Anything to eat?', () => spouse()?.k === k && spouse().fed !== dayOf(), () => [pick(['Sit. Eat. Do not talk with your mouth full; you always do.', 'I made too much. I always make too much. It is a sign of love or bad sums.', 'Here. Still hot. Mind it.'])], () => { spouse().fed = dayOf(); R.addItem(ROM[k].meal, 1); });
-  if (ROM[k].shop) topic(k, 'How is business?', () => spouse()?.k === k && (dayOf() - (spouse().paid ?? spouse().day)) > 0, () => [`Good enough. Here is your half: ${Math.min(30, dayOf() - (spouse().paid ?? spouse().day)) * ROM[k].shop} coin. Do not spend it on swords.`], () => { const n = Math.min(30, dayOf() - (spouse().paid ?? spouse().day)) * ROM[k].shop; spouse().paid = dayOf(); S.gold += n; X.sfx?.('coin'); });
-}
+for (const k in ROM) addLater(k);
 on('npcdead', k => { if (spouse()?.k !== k) return; R.journal(`${NPCS[k].name} is dead. I married them before the Four. I do not know what to write.`); S.world.widowed = { k, day: dayOf() }; delete S.world.spouse; });
 { const c0 = X.compOk; X.compOk = n => spouse()?.k === n.id || !!c0?.(n); }
 X.marryTest = { ROM, RM, st, spouse, closeOthers };

@@ -43,7 +43,7 @@ topic('marta', 'A room of my own (350 coin)', () => !flag('innRoom'), ['Room thr
   () => [{ t: 'Pay 350', then: () => buy(350, 'Three fifty. I am fond of you. Not that fond.', () => { setFlag('innRoom'); sync(); return { lines: ['Sleep when you like. Put what you like in the chest. Do not put Bryn in the chest; he has asked.'] }; }) }, { t: 'Not yet.', then: () => null }]);
 
 // ---------- letting ----------
-export const HOMES = { cotD: ["the Widow's Cottage", 6, () => flag('ownCottage')], wallside: ['Wallside House', 15, () => flag('ownWallside')], plothall: ['your house above the mill road', 12, () => flag('plotHall')] };
+export const HOMES = { cotD: ["the Widow's Cottage", 6, () => flag('ownCottage')], wallside: ['Wallside House', 15, () => flag('ownWallside')], plothall: ['your house above the mill road', 12, () => flag('plotHall')], shome: ['the Harbour House in Saltmarrow', 14, () => flag('ownSaltHouse')] };
 const lets = () => W().lets || (W().lets = {});
 const owedOn = k => { const l = lets()[k]; return l ? Math.max(0, dayOf() - Math.max(l.paid, dayOf() - 60)) * HOMES[k][1] : 0; };
 export const rentOwed = () => Object.keys(lets()).reduce((t, k) => t + owedOn(k), 0);

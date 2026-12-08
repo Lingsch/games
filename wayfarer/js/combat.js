@@ -145,7 +145,8 @@ function playerHit(p) {
 export function playerCombat(dt) {
   const p = P(), I = G.input, w = curWeapon(), bow = w?.wtype === 'bow'; p.comboT = Math.max(0, (p.comboT || 0) - dt); p.iframe = Math.max(0, (p.iframe || 0) - dt);
   if (p.ride) { p.blocking = false; p.aim = 0; if (I.atkDown || I.cast || I.roll) X.getDown?.(); return; }      // nobody fights from Thursday: reach for a weapon and you are on your feet
-  if (p.barrel) { p.blocking = false; p.aim = 0; if (I.atkDown || I.cast || I.roll || I.alt) X.barrelOut?.(); return; }      // out of the barrel first, then the fighting
+  if (p.barrel) { p.blocking = false; p.aim = 0; if (I.atkDown || I.cast || I.roll || I.alt) X.barrelOut?.(); return; }
+  if (p.boat && X.boatFire?.(I)) { p.blocking = false; p.aim = 0; return; }      // aboard the warship, the attack key fires the guns      // out of the barrel first, then the fighting
   const free = !p.act && !p.swim && !(p.stun > 0) && !fxHas(p, 'hold');
   const wasB = p.blocking; p.blocking = !!(I.alt && free && !bow); p.blockT = p.blocking ? (wasB ? p.blockT + dt : 0) : 9;
   if (bow) { const ammo = S.eq.ammo && R.itemCount(S.eq.ammo) ? S.eq.ammo : R.itemCount('arrow_iron') ? 'arrow_iron' : R.itemCount('arrow_crow') ? 'arrow_crow' : R.itemCount('arrow_silver') ? 'arrow_silver' : null;

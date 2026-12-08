@@ -43,6 +43,13 @@ import './reactions.js';
 import './guilds.js';
 import './companions.js';
 import './marriage.js';
+import './saltplaces.js';
+import './seadungeons.js';
+import './saltstory.js';
+import './saltwar.js';
+import './saltfleet.js';
+import './saltend.js';
+import './saltcomp.js';
 import './audio.js';
 
 const fade = $('fade');

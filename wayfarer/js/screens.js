@@ -9,6 +9,7 @@ import { NPCS, RUMORS, FACTIONS } from './people.js';
 import { $, el, icon, itemIcon, SKILL_IC, open, close, card, bind, confirmBox, markHot, placeName, showHud, isOpen } from './ui.js';
 import { SKIN, HAIR } from './chars.js';
 import { hgt, groundCol, WH } from './world.js';
+const mapImgs = {}; const mapFrame = () => (G.cell?.outdoor ? G.player : (G.cell?.backTo || G.player))?.z < -410 ? { k: 'n', x0: -600, z0: -1600, s: 1200 } : { k: 'v', x0: -WH, z0: -WH, s: 800 };
 import { BUILDINGS } from './places.js';
 
 const VERSION = 'Build 5.4';
@@ -72,11 +73,11 @@ function spellDetail(id) { const sp = SPELLS[id], need = TIER_NEED[sp.tier], ok 
   return `<div class="pick sel" style="margin-bottom:8px;cursor:default"><h3>${esc(sp.n)}</h3><p>${esc(sp.d)}</p><p>${SCH[sp.sch]} · ${C.spellCost(sp)} mana${sp.dmg ? ` · harm ${sp.dmg}` : ''}${sp.fx ? ' · ' + fxText(sp.fx.filter(f => EFFECTS[f[0]])) : ''}${sp.illegal ? ' · <span class="red">outlawed</span>' : ''}</p>${ok ? '' : `<p class="red">Needs ${SCH[sp.sch]} ${need}. Yours is ${R.sk(sp.sch)}.</p>`}
     <div class="chips" style="margin:8px 0 0"><button class="pri" data-a="ready" data-id="${id}">${S.spell === id ? 'Readied' : 'Ready it'}</button><button data-a="hotsp" data-id="${id}">${hi >= 0 ? 'Off quick slot ' + (hi + 1) : 'Quick slot'}</button></div></div>`; }
 function drawMap(cv) {
-  if (!mapImg) { const n = 400, c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d'), im = g.createImageData(n, n), col = [0, 0, 0];
-    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const x = i * 2 - WH + 1, z = j * 2 - WH + 1, h = hgt(x, z); groundCol(x, z, col); let r = col[0], gg = col[1], b = col[2]; if (h < 0) { r = .25; gg = .58; b = .88; } else { const sh = clamp(1 + (hgt(x - 2, z - 2) - hgt(x + 2, z + 2)) * .035, .7, 1.25); r *= sh; gg *= sh; b *= sh; }
+  const F = mapFrame(); let mapImg = mapImgs[F.k]; if (!mapImg) { const n = 400, q = F.s / n, c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d'), im = g.createImageData(n, n), col = [0, 0, 0];
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const x = F.x0 + i * q + q / 2, z = F.z0 + j * q + q / 2, h = hgt(x, z); groundCol(x, z, col); let r = col[0], gg = col[1], b = col[2]; if (h < 0) { r = .25; gg = .58; b = .88; } else { const sh = clamp(1 + (hgt(x - 2, z - 2) - hgt(x + 2, z + 2)) * .035, .7, 1.25); r *= sh; gg *= sh; b *= sh; }
       const k = (j * n + i) * 4; im.data[k] = clamp(r, 0, 1) * 255; im.data[k + 1] = clamp(gg, 0, 1) * 255; im.data[k + 2] = clamp(b, 0, 1) * 255; im.data[k + 3] = 255; }
-    g.putImageData(im, 0, 0); g.fillStyle = '#6a4630'; for (const k in BUILDINGS) { const b = BUILDINGS[k]; g.fillRect((b.x + WH) / 2 - 1.5, (b.z + WH) / 2 - 1.5, 3, 3); } mapImg = c; }
-  const W = cv.width, g = cv.getContext('2d'), k = W / 800, P = (x, z) => [(x + WH) * k, (z + WH) * k]; g.imageSmoothingEnabled = true; g.drawImage(mapImg, 0, 0, W, W);
+    g.putImageData(im, 0, 0); g.fillStyle = '#6a4630'; for (const k in BUILDINGS) { const b = BUILDINGS[k]; g.fillRect((b.x - F.x0) / q - 1.5, (b.z - F.z0) / q - 1.5, 3, 3); } mapImg = mapImgs[F.k] = c; }
+  const W = cv.width, g = cv.getContext('2d'), k = W / F.s, P = (x, z) => [(x - F.x0) * k, (z - F.z0) * k]; g.imageSmoothingEnabled = true; g.drawImage(mapImg, 0, 0, W, W);
   g.textAlign = 'center'; g.font = `800 ${Math.max(11, W / 46)}px ui-rounded,system-ui,sans-serif`; g.lineWidth = 3; g.strokeStyle = 'rgba(255,250,235,.9)'; g.fillStyle = '#22343c'; const sp = G.cells.vale.spots;
   for (const key in S.world.found) { const s = key === 'halwick' ? { x: 0, z: 0 } : sp[key]; if (!s) continue; const [x, y] = P(s.x, s.z); g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill(); const nm = placeName(key), tx = clamp(x, g.measureText(nm).width / 2 + 4, W - g.measureText(nm).width / 2 - 4); g.strokeText(nm, tx, y - 8); g.fillText(nm, tx, y - 8); }
   for (const key in S.world.told || {}) { if (S.world.found[key]) continue; const s = sp[key]; if (!s) continue; const [x, y] = P(s.x, s.z); g.save(); g.globalAlpha = .7; g.beginPath(); g.arc(x, y, 4, 0, 7); g.stroke(); const nm = placeName(key) + '?', tx = clamp(x, g.measureText(nm).width / 2 + 4, W - g.measureText(nm).width / 2 - 4); g.strokeText(nm, tx, y - 8); g.fillText(nm, tx, y - 8); g.restore(); }      // heard of, not yet seen

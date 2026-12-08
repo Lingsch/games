@@ -8,8 +8,10 @@ import { M, U, SKY, skyMesh, waterMat, toonMat } from './toon.js';
 import { TILE, cloudTex } from './atlas.js';
 import { PLANTS } from './data.js';
 
-export const WH = 400, HS = 2, HN = WH * 2 / HS + 1, CH = 80, NC = WH * 2 / CH;
-const H = new Float32Array(HN * HN), REG = new Uint8Array(HN * HN), RD = new Float32Array(HN * HN), COL = new Float32Array(HN * HN * 3), BLD = new Float32Array(HN * HN * 4);
+// The Vale is the square -400..400; the north (Saltmarrow's land and sea) runs from -400 up to -1600, and is wider
+export const WH = 400, HS = 2, CH = 80, X0 = -640, X1 = 640, Z0 = -1600, Z1 = 400, NX = (X1 - X0) / HS + 1, NZ = (Z1 - Z0) / HS + 1, NCX = (X1 - X0) / CH, NCZ = (Z1 - Z0) / CH, HN = NX, CXV = (-WH - X0) / CH, CZV = (-WH - Z0) / CH;
+const H = new Float32Array(NX * NZ), REG = new Uint8Array(NX * NZ), RD = new Float32Array(NX * NZ), COL = new Float32Array(NX * NZ * 3), BLD = new Float32Array(NX * NZ * 4);
+export const inPlay = (x, z, m = 4) => z > -WH - m ? Math.abs(x) < WH - m && z < WH - m : Math.abs(x) < X1 - m && z > Z0 + m;      // inside the walls of the world
 const N = makeNoise(7717);
 export const LAKE = { x: -30, z: 304, r: 80 };
 export const RIVER = [[-300, -340], [-282, -240], [-262, -150], [-232, -70], [-194, -10], [-184, 34], [-170, 90], [-146, 134], [-110, 190], [-70, 250], [-34, 296]];
@@ -19,6 +21,9 @@ export const ROADS = [
   { n: '', w: 1.6, p: [[-160, 30], [-150, 84], [-136, 120]] }, { n: '', w: 1.6, p: [[-214, 34], [-240, 66], [-252, 88]] }, { n: '', w: 1.6, p: [[200, 10], [226, -60], [238, -120]] },
   { n: '', w: 1.6, p: [[10, 120], [-8, 180], [-18, 226]] }, { n: '', w: 1.8, p: [[-4, -230], [18, -272], [36, -296]] }, { n: '', w: 1.6, p: [[0, -128], [16, -128]] }, { n: '', w: 1.6, p: [[300, 30], [282, 60], [268, 82]] },
   { n: '', w: 1.6, p: [[30, 200], [120, 236], [196, 236]] }, { n: '', w: 1.4, p: [[-290, 44], [-330, 56], [-350, 62]] }, { n: '', w: 1.4, p: [[58, 300], [120, 330], [164, 336]] },
+  // the north
+  { n: 'The North Road', w: 3.2, p: [[0, -400], [8, -470], [-14, -550], [12, -640], [-6, -740], [6, -850], [0, -942]] }, { n: 'The Salt Road', w: 2.8, p: [[-56, -1004], [-150, -985], [-260, -995], [-360, -988], [-440, -1030], [-512, -1090]] },
+  { n: 'The Cliff Road', w: 2.8, p: [[56, -1004], [160, -975], [280, -958], [390, -930], [505, -896]] }, { n: '', w: 1.6, p: [[12, -640], [70, -650], [110, -662]] }, { n: '', w: 1.6, p: [[-6, -740], [-90, -780], [-160, -800]] },
 ];
 export const BRIDGE = { x: -184, z: 33, yaw: -.1, len: 24, w: 7, y: 2.3 };
 // flat ground for places; y fixed or taken from the land; clear = no trees
@@ -29,14 +34,18 @@ export const FLATS = [
   { k: 'varr', x: -352, z: 64, r: 16, b: 14 }, { k: 'grael', x: 168, z: 338, r: 16, b: 14 }, { k: 'sallow', x: -150, z: 334, r: 10, b: 10, y: 1.1 }, { k: 'wolfden', x: 122, z: 258, r: 10, b: 10 }, { k: 'mines', x: 252, z: -272, r: 12, b: 12 },
   { k: 'hollowoak', x: -310, z: -72, r: 13, b: 10 }, { k: 'dock', x: -18, z: 230, r: 7, b: 8, y: 1.0 }, { k: 'shrine', x: -96, z: 22, r: 7, b: 8 }, { k: 'stones', x: -118, z: -206, r: 12, b: 10 }, { k: 'bristle', x: -302, z: 204, r: 12, b: 10 }, { k: 'plot', x: -120, z: 90, r: 16, b: 12 },
   { k: 'farmS', x: 46, z: 96, r: 18, b: 12 }, { k: 'islet', x: -58, z: 318, r: 8, b: 9, y: 1.5 }, { k: 'beastgraves', x: -318, z: 34, r: 8, b: 8 },
+  // the north (y left out: taken from the north's own land)
+  { k: 'salt', x: 0, z: -1000, r: 54, b: 8, y: 3.2 }, { k: 'gullsend', x: -380, z: -985, r: 24, b: 14, y: 2.2 }, { k: 'bramble', x: -160, z: -800, r: 18, b: 12 }, { k: 'cragwick', x: 400, z: -925, r: 22, b: 14 },
+  { k: 'lighthouse', x: -520, z: -1100, r: 10, b: 10 }, { k: 'fortkell', x: 115, z: -665, r: 18, b: 14 }, { k: 'fortgrim', x: 510, z: -895, r: 18, b: 12 },
+  { k: 'blackwater', x: -446, z: -1362, r: 18, b: 10, y: 4 }, { k: 'shellhome', x: 300, z: -1300, r: 12, b: 8, y: 3 }, { k: 'mourne', x: 30, z: -1490, r: 30, b: 16, y: 28 }, { k: 'northgate', x: 0, z: -404, r: 9, b: 8 }, { k: 'saltW', x: -92, z: -1026, r: 20, b: 10, y: 2.6 }, { k: 'saltE', x: 92, z: -1026, r: 20, b: 10, y: 2.6 },
 ];
 export const flat = k => FLATS.find(f => f.k === k);
 
 // ---------- the land's shape ----------
-const gi = (x, z) => clamp(Math.round((z + WH) / HS), 0, HN - 1) * HN + clamp(Math.round((x + WH) / HS), 0, HN - 1);
-export function hgt(x, z) { const fx = clamp((x + WH) / HS, 0, HN - 1.001), fz = clamp((z + WH) / HS, 0, HN - 1.001), ix = fx | 0, iz = fz | 0, tx = fx - ix, tz = fz - iz, i = iz * HN + ix;
+const gi = (x, z) => clamp(Math.round((z - Z0) / HS), 0, NZ - 1) * NX + clamp(Math.round((x - X0) / HS), 0, NX - 1);
+export function hgt(x, z) { const fx = clamp((x - X0) / HS, 0, NX - 1.001), fz = clamp((z - Z0) / HS, 0, NZ - 1.001), ix = fx | 0, iz = fz | 0, tx = fx - ix, tz = fz - iz, i = iz * HN + ix;
   return (H[i] * (1 - tx) + H[i + 1] * tx) * (1 - tz) + (H[i + HN] * (1 - tx) + H[i + HN + 1] * tx) * tz; }
-export const regionAt = (x, z) => REG[gi(x, z)];     // 0 fields 1 wood 2 waste 3 marsh 4 hills
+export const regionAt = (x, z) => REG[gi(x, z)];     // 0 fields 1 wood 2 waste 3 marsh 4 hills 5 moor 6 coast 7 pinewood
 export const roadDist = (x, z) => RD[gi(x, z)];
 export const slopeAt = (x, z) => Math.hypot(hgt(x + 1, z) - hgt(x - 1, z), hgt(x, z + 1) - hgt(x, z - 1)) / 2;
 export const groundCol = (x, z, out) => { const i = gi(x, z) * 3; out[0] = COL[i]; out[1] = COL[i + 1]; out[2] = COL[i + 2]; return out; };
@@ -46,11 +55,52 @@ const marshM = (x, z) => Math.max(smooth((132 - Math.hypot(x - LAKE.x, z - LAKE.
 const woodM = (x, z) => { const n = (N.fbm(x * .012 + 11, z * .012 + 4, 2) - .5) * 90; return Math.max(smooth((-232 + n - x) / 40), Math.min(smooth((-112 + n - x) / 40), smooth((z - 150 - n * .3) / 40)), Math.min(smooth((x - 76 - n) / 40), smooth((z - 176 + n * .4) / 40))); };
 const hillM = (x, z) => Math.max(smooth((Math.max(Math.abs(x), Math.abs(z)) - 318) / 40), Math.min(smooth((x - 170) / 40), smooth((-40 - z) / 40)) * (1 - wasteM(x, z)));
 
+// ---------- the north: Saltmarrow's land and sea ----------
+// the coast runs east-west a little over a kilometre north of Halwick; north of it, the sea and its islands
+export const COASTZ = x => { let c = -1000 + (N.fbm(x * .0045 + 31, 7.3, 3) - .5) * 110;
+  c = lerp(c, -1066, Math.exp(-((x / 130) ** 2)));          // Saltmarrow's harbour
+  c = lerp(c, -1022, Math.exp(-(((x + 380) / 70) ** 2)));    // the beach at Gullsend
+  c = lerp(c, -1122, Math.exp(-(((x + 520) / 32) ** 2)));    // the lighthouse headland
+  c = lerp(c, -988, Math.exp(-(((x - 400) / 90) ** 2)));     // under Cragwick's cliffs
+  return c; };
+const cliffM = x => clamp(smooth((x - 170) / 90) + Math.exp(-(((x + 520) / 46) ** 2)), 0, 1);
+export const ISLES = [
+  { k: 'blackwater', x: -420, z: -1340, r: 74, h: 16, cove: { x: -396, z: -1314, r: 27 } },
+  { k: 'shellhome', x: 300, z: -1300, r: 46, h: 9 }, { k: 'sealrock', x: 120, z: -1195, r: 18, h: 6 }, { k: 'gullisle', x: -150, z: -1235, r: 30, h: 11 },
+  { k: 'shoals', x: 470, z: -1160, r: 14, h: 4 }, { k: 'mourne', x: 30, z: -1490, r: 88, h: 34, dead: 1 },
+];
+export const COBBLE = [[0, 0, 44], [0, -1000, 50], [-90, -1028, 15], [90, -1028, 15]];      // paved town ground: Halwick's square, Saltmarrow and its harbour rows
+export const NOGRASS = [[0, 0, 49]];
+export const noGrass = (x, z) => NOGRASS.some(([cx, cz, r]) => Math.hypot(x - cx, z - cz) < r);
+function isleAt(x, z) { for (const I of ISLES) { const d = Math.hypot(x - I.x, z - I.z) / I.r; if (d < 1.25) return { I, d }; } return null; }
+function northH(x, z, rd) {
+  const cz = COASTZ(x), d = z - cz, cl = cliffM(x);
+  let land = 7 + (N.fbm(x * .006 + 50, z * .006 + 9, 4) - .5) * 30 + (N.fbm(x * .022 + 3, z * .022, 3) - .5) * 5;
+  const mt = smooth((z + 640) / 120), pass = 1 - smooth((rd - 5) / 30);
+  land += mt * (26 + N.fbm(x * .02 + 70, z * .02, 3) * 50) * (1 - pass) + mt * pass * 5;
+  land += smooth((Math.abs(x) - 520) / 70) * (48 + N.fbm(x * .02, z * .02 + 5, 2) * 30) * smooth(d / 50);
+  land = Math.max(land, 2.6);
+  land = lerp(land, Math.max(land, 15 + N.fbm(x * .03, z * .03, 2) * 6), cl * (1 - smooth((d - 70) / 60)));      // the cliff tops
+  let h = d >= 0 ? lerp(1.0, land, smooth(d / lerp(46, 5, cl))) : lerp(1.0, -2 - Math.min(18, -d * .09) - N.fbm(x * .02, z * .02 + 40, 2) * 3, smooth(-d / lerp(12, 2.5, cl)));
+  for (const I of ISLES) { const dd = Math.hypot(x - I.x, z - I.z) / (I.r * (.85 + N.fbm(x * .03 + I.r, z * .03, 2) * .3)); if (dd > 1.6) continue;
+    let ih = dd < 1 ? lerp(I.h + (N.fbm(x * .04, z * .04 + I.r, 2) - .5) * I.h * .5, .9, smooth((dd - .2) / .8)) : lerp(.9, h, smooth((dd - 1) / .6));
+    if (I.cove) { const cd = Math.hypot(x - I.cove.x, z - I.cove.z) / I.cove.r; if (cd < 1.5) ih = lerp(-4.5, ih, smooth((cd - .75) / .75)); }
+    h = Math.max(h, ih); }
+  return h;
+}
+function northReg(x, z, h) {
+  const is = isleAt(x, z), d = z - COASTZ(x), fm = smooth((N.fbm(x * .009 + 12, z * .009 + 3, 3) - .53) / .08), mt = smooth((z + 640) / 120), ed = smooth((Math.abs(x) - 520) / 70);
+  if (is && is.I.dead) return { reg: 2, wm: 1, wd: 0 };
+  if (h < .4 || is || d < 34) return { reg: 6, wm: 0, wd: 0 };
+  if (mt > .55 || ed > .5) return { reg: 4, wm: 0, wd: fm * .4 };
+  return fm > .5 ? { reg: 7, wm: 0, wd: fm } : { reg: 5, wm: 0, wd: 0 };
+}
+
 function genTerrain() {
   // distance to the nearest road and to the river, per grid point
   const boxes = ROADS.map(r => { let a = 1e9, b = 1e9, c = -1e9, d = -1e9; for (const [x, z] of r.p) { a = Math.min(a, x); b = Math.min(b, z); c = Math.max(c, x); d = Math.max(d, z); } return [a - 24, b - 24, c + 24, d + 24]; });
-  const RV = new Float32Array(HN * HN);
-  for (let zi = 0; zi < HN; zi++) for (let xi = 0; xi < HN; xi++) { const x = xi * HS - WH, z = zi * HS - WH, i = zi * HN + xi; let d = 24;
+  const RV = new Float32Array(NX * NZ);
+  for (let zi = 0; zi < NZ; zi++) for (let xi = 0; xi < NX; xi++) { const x = X0 + xi * HS, z = Z0 + zi * HS, i = zi * HN + xi; let d = 24;
     for (let k = 0; k < ROADS.length; k++) { const bx = boxes[k]; if (x < bx[0] || z < bx[1] || x > bx[2] || z > bx[3]) continue; const dd = segD(ROADS[k].p, x, z) - (ROADS[k].w - 1.6); if (dd < d) d = dd; }
     RD[i] = d; RV[i] = (x > -340 && x < 10 && z > -360 && z < 320) ? segD(RIVER, x, z) : 99; }
   for (const f of FLATS) if (f.y === undefined) f.y = 0;
@@ -63,17 +113,18 @@ function genTerrain() {
     h = lerp(h, -6, smooth((LAKE.r + 6 - Math.hypot(x - LAKE.x, z - LAKE.z)) / 44));
     return Math.max(h, -6);
   };
-  for (let zi = 0; zi < HN; zi++) for (let xi = 0; xi < HN; xi++) { const x = xi * HS - WH, z = zi * HS - WH, i = zi * HN + xi; let h = raw(x, z);
+  for (let zi = 0; zi < NZ; zi++) for (let xi = 0; xi < NX; xi++) { const x = X0 + xi * HS, z = Z0 + zi * HS, i = zi * HN + xi; let h = raw(x, z);
     const e = Math.max(Math.abs(x), Math.abs(z)), rim = smooth((e - 336) / 64), pass = 1 - smooth((RD[i] - 5) / 34); h += (rim * rim * 78 + rim * 12) * (1 - pass) + rim * pass * 3;
+    if (z < -400) { const nh = northH(x, z, RD[i]); h = z < -440 ? nh : lerp(nh, h, (z + 440) / 40); }
     H[i] = h; }
-  for (const f of FLATS) { if (!f.y) f.y = Math.max(1.5, raw(f.x, f.z)); const R = f.r + f.b, x0 = Math.max(0, Math.floor((f.x - R + WH) / HS)), x1 = Math.min(HN - 1, Math.ceil((f.x + R + WH) / HS)), z0 = Math.max(0, Math.floor((f.z - R + WH) / HS)), z1 = Math.min(HN - 1, Math.ceil((f.z + R + WH) / HS));
-    for (let zi = z0; zi <= z1; zi++) for (let xi = x0; xi <= x1; xi++) { const d = Math.hypot(xi * HS - WH - f.x, zi * HS - WH - f.z), i = zi * HN + xi; H[i] = lerp(f.y, H[i], smooth((d - f.r) / f.b)); } }
+  for (const f of FLATS) { if (!f.y) f.y = Math.max(1.5, f.z < -420 ? northH(f.x, f.z, 99) : raw(f.x, f.z)); const R = f.r + f.b, x0 = Math.max(0, Math.floor((f.x - R - X0) / HS)), x1 = Math.min(NX - 1, Math.ceil((f.x + R - X0) / HS)), z0 = Math.max(0, Math.floor((f.z - R - Z0) / HS)), z1 = Math.min(NZ - 1, Math.ceil((f.z + R - Z0) / HS));
+    for (let zi = z0; zi <= z1; zi++) for (let xi = x0; xi <= x1; xi++) { const d = Math.hypot(X0 + xi * HS - f.x, Z0 + zi * HS - f.z), i = zi * HN + xi; H[i] = lerp(f.y, H[i], smooth((d - f.r) / f.b)); } }
   // roads: soften the ground they run on (three passes of a small blur, weighted by closeness)
-  const T = new Float32Array(HN * HN);
-  for (let pass = 0; pass < 3; pass++) { T.set(H); for (let zi = 3; zi < HN - 3; zi++) for (let xi = 3; xi < HN - 3; xi++) { const i = zi * HN + xi, k = 1 - smooth((RD[i] - 1.5) / 8); if (k <= 0) continue; let s = 0; for (let a = -3; a <= 3; a++) for (let b = -3; b <= 3; b++) s += T[i + a * HN + b]; H[i] = lerp(T[i], s / 49, k * .9); } }
+  const T = new Float32Array(NX * NZ);
+  for (let pass = 0; pass < 3; pass++) { T.set(H); for (let zi = 3; zi < NZ - 3; zi++) for (let xi = 3; xi < NX - 3; xi++) { const i = zi * HN + xi, k = 1 - smooth((RD[i] - 1.5) / 8); if (k <= 0) continue; let s = 0; for (let a = -3; a <= 3; a++) for (let b = -3; b <= 3; b++) s += T[i + a * HN + b]; H[i] = lerp(T[i], s / 49, k * .9); } }
   // the river (and the bridge that crosses it)
   const bc = Math.cos(BRIDGE.yaw), bs = Math.sin(BRIDGE.yaw);
-  for (let zi = 0; zi < HN; zi++) for (let xi = 0; xi < HN; xi++) { const i = zi * HN + xi, d = RV[i]; if (d > 30) continue; const x = xi * HS - WH, z = zi * HS - WH;
+  for (let zi = 0; zi < NZ; zi++) for (let xi = 0; xi < NX; xi++) { const i = zi * HN + xi, d = RV[i]; if (d > 30) continue; const x = X0 + xi * HS, z = Z0 + zi * HS;
     const k = 1 - smooth((d - 4.5) / 22); let h = lerp(H[i], Math.min(H[i], -1.9), k * k);
     const lx = (x - BRIDGE.x) * bc - (z - BRIDGE.z) * bs, lz = (x - BRIDGE.x) * bs + (z - BRIDGE.z) * bc;
     if (Math.abs(lz) < BRIDGE.w / 2 + .5 && Math.abs(lx) < BRIDGE.len / 2 + 6) h = lerp(BRIDGE.y, Math.max(h, H[i]), smooth((Math.abs(lx) - BRIDGE.len / 2) / 6));
@@ -81,17 +132,18 @@ function genTerrain() {
   // regions, colours and which painted ground goes where
   const c = h => { const k = new THREE.Color(h); return [k.r, k.g, k.b]; }, mixc = (a, b, t, o) => { o[0] = a[0] + (b[0] - a[0]) * t; o[1] = a[1] + (b[1] - a[1]) * t; o[2] = a[2] + (b[2] - a[2]) * t; };
   const P = { f1: c('#86d24a'), f2: c('#a2e05a'), f3: c('#74c044'), w1: c('#5cae40'), w2: c('#489636'), a1: c('#a9a3b6'), a2: c('#8f899e'), m1: c('#86b064'), m2: c('#93805a'), rock: c('#aeb3c0'), rock2: c('#9196a6'),
-    sand: c('#f0e2ac'), dirt: c('#dbb880'), cob: c('#d2cbbd'), under: c('#6aa0b8'), soil: c('#b08a5e') };
+    sand: c('#f0e2ac'), n1: c('#6db45a'), dirt: c('#dbb880'), cob: c('#d2cbbd'), under: c('#6aa0b8'), soil: c('#b08a5e') };
   const o = [0, 0, 0], t = [0, 0, 0];
-  for (let zi = 0; zi < HN; zi++) for (let xi = 0; xi < HN; xi++) { const x = xi * HS - WH, z = zi * HS - WH, i = zi * HN + xi, h = H[i];
-    const wm = wasteM(x, z), mm = marshM(x, z), wd = woodM(x, z) * (1 - wm) * (1 - mm), hm = hillM(x, z);
-    REG[i] = mm > .5 ? 3 : wm > .5 ? 2 : wd > .5 ? 1 : hm > .45 ? 4 : 0;
+  for (let zi = 0; zi < NZ; zi++) for (let xi = 0; xi < NX; xi++) { const x = X0 + xi * HS, z = Z0 + zi * HS, i = zi * HN + xi, h = H[i];
+    const NO = z < -420, nr = NO ? northReg(x, z, h) : null;
+    const wm = NO ? nr.wm : wasteM(x, z), mm = NO ? 0 : marshM(x, z), wd = NO ? nr.wd : woodM(x, z) * (1 - wm) * (1 - mm), hm = NO ? 0 : hillM(x, z);
+    REG[i] = NO ? nr.reg : mm > .5 ? 3 : wm > .5 ? 2 : wd > .5 ? 1 : hm > .45 ? 4 : 0;
     const n1 = N.fbm(x * .03 + 7, z * .03 + 2, 2), n2 = N.n2(x * .11, z * .11);
     mixc(P.f1, n1 > .5 ? P.f2 : P.f3, Math.abs(n1 - .5) * 1.7, o);
-    mixc(o, n2 > .5 ? P.w1 : P.w2, wd, o); mixc(o, n2 > .5 ? P.a1 : P.a2, wm, o); mixc(P.m1, P.m2, clamp((n1 - .35) * 2.5, 0, 1), t); mixc(o, t, mm, o);
-    const xi0 = Math.min(HN - 2, Math.max(1, xi)), zi0 = Math.min(HN - 2, Math.max(1, zi)), sl = Math.hypot(H[zi0 * HN + xi0 + 1] - H[zi0 * HN + xi0 - 1], H[(zi0 + 1) * HN + xi0] - H[(zi0 - 1) * HN + xi0]) / (2 * HS);
+    mixc(o, n2 > .5 ? P.w1 : P.w2, wd, o); mixc(o, n2 > .5 ? P.a1 : P.a2, wm, o); if (NO && REG[i] !== 2) mixc(o, P.n1, .35 + n1 * .2, o); mixc(P.m1, P.m2, clamp((n1 - .35) * 2.5, 0, 1), t); mixc(o, t, mm, o);
+    const xi0 = Math.min(NX - 2, Math.max(1, xi)), zi0 = Math.min(NZ - 2, Math.max(1, zi)), sl = Math.hypot(H[zi0 * HN + xi0 + 1] - H[zi0 * HN + xi0 - 1], H[(zi0 + 1) * HN + xi0] - H[(zi0 - 1) * HN + xi0]) / (2 * HS);
     const rk = smooth((sl - .62) / .3), sand = smooth((1.0 - h) / .8) * (1 - mm * .6), rd = (1 - smooth((RD[i] - .9) / 1.5)) * (h > .2 ? 1 : 0);
-    const dT = Math.hypot(x, z), cob = (1 - smooth((dT - 44) / 6));
+    const cob = COBBLE.reduce((m, [cx, cz, r]) => Math.max(m, 1 - smooth((Math.hypot(x - cx, z - cz) - r) / 6)), 0);
     mixc(o, P.sand, sand, o); mixc(o, h < 0 ? P.under : o, smooth(-h / 1.5), o); mixc(o, n2 > .5 ? P.rock : P.rock2, rk, o); mixc(o, P.dirt, rd * (1 - cob), o); mixc(o, P.cob, cob, o);
     const sh = .94 + n2 * .1; COL[i * 3] = o[0] * sh; COL[i * 3 + 1] = o[1] * sh; COL[i * 3 + 2] = o[2] * sh;
     let bg = 1, bd = Math.max(rd * (1 - cob), sand * .7), br = rk, bc2 = cob; bg = Math.max(0, 1 - bd - br - bc2); const s = bg + bd + br + bc2;
@@ -200,14 +252,16 @@ export const chunks = [];
 const SCN = { 0: [['oak0', .012], ['oak1', .01], ['apple', .006], ['birch', .008], ['bush0', .03], ['rock0', .012], ['rock1', .008]],
   1: [['oak0', .16], ['oak1', .16], ['oak2', .14], ['pine0', .07], ['pine1', .06], ['birch', .05], ['bush0', .07], ['bush1', .07], ['rock2', .03], ['stump', .025], ['log', .02]],
   2: [['dead0', .05], ['dead1', .05], ['rock0', .04], ['rock1', .04], ['rock2', .03], ['bones', .03], ['menhir', .004]],
-  3: [['willow', .05], ['reeds', .22], ['bush1', .04], ['rock1', .02], ['log', .02]], 4: [['pine0', .08], ['pine1', .07], ['pine2', .08], ['rock0', .07], ['rock1', .06], ['rock2', .06], ['bush1', .03]] };
-const PLN = { 0: ['sunwort', 'sunwort', 'hollin'], 1: ['tuskroot', 'duskcap', 'hollin', 'tuskroot'], 2: ['gravebloom', 'ashthistle', 'iron'], 3: ['bogbean', 'moonmoss', 'reed', 'duskcap'], 4: ['iron', 'copper', 'ashthistle', 'iron'] };
+  3: [['willow', .05], ['reeds', .22], ['bush1', .04], ['rock1', .02], ['log', .02]], 4: [['pine0', .08], ['pine1', .07], ['pine2', .08], ['rock0', .07], ['rock1', .06], ['rock2', .06], ['bush1', .03]],
+  5: [['pine0', .018], ['pine1', .014], ['birch', .012], ['bush1', .03], ['bush0', .02], ['rock0', .016], ['rock1', .012], ['stump', .006]], 6: [['rock0', .03], ['rock1', .03], ['rock2', .02], ['bush0', .018], ['log', .014]],
+  7: [['pine0', .14], ['pine1', .13], ['pine2', .12], ['birch', .03], ['bush1', .05], ['rock2', .025], ['stump', .02], ['log', .02]] };
+const PLN = { 5: ['sunwort', 'hollin', 'tuskroot'], 6: ['reed', 'sunwort'], 7: ['duskcap', 'tuskroot', 'hollin'], 0: ['sunwort', 'sunwort', 'hollin'], 1: ['tuskroot', 'duskcap', 'hollin', 'tuskroot'], 2: ['gravebloom', 'ashthistle', 'iron'], 3: ['bogbean', 'moonmoss', 'reed', 'duskcap'], 4: ['iron', 'copper', 'ashthistle', 'iron'] };
 export const clears = [];     // extra no-tree circles registered by places.js before scatter
 function scatter(cell) {
-  for (let cz = 0; cz < NC; cz++) for (let cx = 0; cx < NC; cx++) { const ch = { cx, cz, x0: cx * CH - WH, z0: cz * CH - WH, props: [], plants: [], built: false, mesh: null, detail: null, terrain: null }; chunks.push(ch);
+  for (let cz = 0; cz < NCZ; cz++) for (let cx = 0; cx < NCX; cx++) { const ch = { cx, cz, x0: X0 + cx * CH, z0: Z0 + cz * CH, props: [], plants: [], built: false, mesh: null, detail: null, terrain: null }; chunks.push(ch);
     const STEP = 5.4, n = Math.floor(CH / STEP);
-    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const sx = cx * 64 + i, sz = cz * 64 + j, x = ch.x0 + (i + hash2(sx, sz, 1)) * STEP, z = ch.z0 + (j + hash2(sx, sz, 2)) * STEP, h = hgt(x, z), reg = regionAt(x, z), rd = roadDist(x, z);
-      if (Math.max(Math.abs(x), Math.abs(z)) > WH - 6) continue;
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const sx = (cx - CXV) * 64 + i, sz = (cz - CZV) * 64 + j, x = ch.x0 + (i + hash2(sx, sz, 1)) * STEP, z = ch.z0 + (j + hash2(sx, sz, 2)) * STEP, h = hgt(x, z), reg = regionAt(x, z), rd = roadDist(x, z);
+      if (!inPlay(x, z, 6)) continue;
       let ok = true; for (const f of FLATS) if (Math.hypot(x - f.x, z - f.z) < f.r + 1.5) { ok = false; break; } if (ok) for (const c of clears) if (Math.hypot(x - c.x, z - c.z) < c.r) { ok = false; break; } if (!ok) continue;
       const roll = hash2(sx, sz, 3), list = SCN[reg]; let acc = 0, type = null; for (const [t, p] of list) { acc += p; if (roll < acc) { type = t; break; } }
       if (type) { const pr = PR[type], small = !pr.r, wet = type === 'reeds'; if (rd < (small ? 2.2 : 4.6)) continue; if (wet ? (h < -.5 || h > .9) : h < .55) continue; if (slopeAt(x, z) > (type.startsWith('rock') ? 1.4 : .75)) continue;
@@ -215,18 +269,18 @@ function scatter(cell) {
         if (pr.r) cell.col.add({ x, z, r: pr.r * s, low: pr.r * s < .5 }); if (pr.sh) darken(x + .8, z + .6, pr.sh * s * 1.25, .27); continue; }
       // something worth picking, now and then
       if (hash2(sx, sz, 6) < (reg === 0 ? .018 : .034) && rd > 2.4 && h > (reg === 3 ? -.3 : .6) && slopeAt(x, z) < .8) { const kinds = PLN[reg], kind = kinds[(hash2(sx, sz, 7) * kinds.length) | 0];
-        ch.plants.push({ id: `p${cx}_${cz}_${ch.plants.length}`, kind, x, y: h, z, ry: hash2(sx, sz, 8) * TAU }); if (PLANTS[kind].shape === 'ore') cell.col.add({ x, z, r: .7, low: true }); }
+        ch.plants.push({ id: `p${cx - CXV}_${cz - CZV}_${ch.plants.length}`, kind, x, y: h, z, ry: hash2(sx, sz, 8) * TAU }); if (PLANTS[kind].shape === 'ore') cell.col.add({ x, z, r: .7, low: true }); }
     } }
 }
 const plantQ = [];
 export function addPlant(kind, x, z, id, owner) { const ch = chunkAt(x, z); if (!ch) { if (!chunks.length) plantQ.push([kind, x, z, id, owner]); return; } const p = { id, kind, x, y: hgt(x, z), z, ry: hash2(x * 7, z * 7, 9) * TAU, owner }; ch.plants.push(p); return p; }
-export const chunkAt = (x, z) => chunks[clamp(Math.floor((z + WH) / CH), 0, NC - 1) * NC + clamp(Math.floor((x + WH) / CH), 0, NC - 1)];
+export const chunkAt = (x, z) => chunks[clamp(Math.floor((z - Z0) / CH), 0, NCZ - 1) * NCX + clamp(Math.floor((x - X0) / CH), 0, NCX - 1)];
 function buildTerrain(group) {
   const n = CH / HS, idx = []; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const a = j * (n + 1) + i, b = a + 1, c = a + n + 1, d = c + 1; if ((i + j) % 2) idx.push(a, c, b, b, c, d); else idx.push(a, c, d, a, d, b); }
   for (const ch of chunks) { const cnt = (n + 1) * (n + 1), pos = new Float32Array(cnt * 3), nor = new Float32Array(cnt * 3), col = new Float32Array(cnt * 3), bl = new Float32Array(cnt * 4);
-    for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) { const k = j * (n + 1) + i, xi = (ch.x0 + WH) / HS + i, zi = (ch.z0 + WH) / HS + j, g = zi * HN + xi;
-      pos[k * 3] = xi * HS - WH; pos[k * 3 + 1] = H[g]; pos[k * 3 + 2] = zi * HS - WH;
-      const hl = H[zi * HN + Math.max(0, xi - 1)], hr = H[zi * HN + Math.min(HN - 1, xi + 1)], hd = H[Math.max(0, zi - 1) * HN + xi], hu = H[Math.min(HN - 1, zi + 1) * HN + xi], nx = hl - hr, nz = hd - hu, ny = 2 * HS, L = Math.hypot(nx, ny, nz);
+    for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) { const k = j * (n + 1) + i, xi = (ch.x0 - X0) / HS + i, zi = (ch.z0 - Z0) / HS + j, g = zi * HN + xi;
+      pos[k * 3] = X0 + xi * HS; pos[k * 3 + 1] = H[g]; pos[k * 3 + 2] = Z0 + zi * HS;
+      const hl = H[zi * HN + Math.max(0, xi - 1)], hr = H[zi * HN + Math.min(NX - 1, xi + 1)], hd = H[Math.max(0, zi - 1) * HN + xi], hu = H[Math.min(NZ - 1, zi + 1) * HN + xi], nx = hl - hr, nz = hd - hu, ny = 2 * HS, L = Math.hypot(nx, ny, nz);
       nor[k * 3] = nx / L; nor[k * 3 + 1] = ny / L; nor[k * 3 + 2] = nz / L; col[k * 3] = COL[g * 3]; col[k * 3 + 1] = COL[g * 3 + 1]; col[k * 3 + 2] = COL[g * 3 + 2];
       bl[k * 4] = BLD[g * 4]; bl[k * 4 + 1] = BLD[g * 4 + 1]; bl[k * 4 + 2] = BLD[g * 4 + 2]; bl[k * 4 + 3] = BLD[g * 4 + 3]; }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setAttribute('aBlend', new THREE.BufferAttribute(bl, 4));
@@ -244,14 +298,14 @@ export function updateChunks(cell, px, pz, all = false) {
   let budget = all ? 999 : 1;
   for (const ch of chunks) { const d = Math.hypot(ch.x0 + CH / 2 - px, ch.z0 + CH / 2 - pz);
     if (!ch.built && d < 300 && budget > 0) { buildChunk(ch, cell); budget--; } else if (ch.built && d > 380) dropChunk(ch, cell);
-    if (ch.detail) ch.detail.visible = d < (G.quality === 0 ? 95 : 130); if (ch.mesh) ch.mesh.visible = d < (G.quality === 0 ? 235 : 350); }
+    if (ch.detail) ch.detail.visible = d < (G.quality === 0 ? 95 : 130); if (ch.mesh) ch.mesh.visible = d < (G.quality === 0 ? 235 : 350); if (ch.terrain) ch.terrain.visible = d < (G.quality === 0 ? 420 : 620); }
 }
 
 // ---------- water ----------
 function buildWater(group) {
-  const st = 4, n = WH * 2 / st, pos = [], dep = [], idx = [], map = new Map();
-  const vid = (i, j) => { const k = j * (n + 1) + i; let v = map.get(k); if (v === undefined) { v = pos.length / 3; const x = i * st - WH, z = j * st - WH; pos.push(x, 0, z); dep.push(Math.max(0, -hgt(x, z))); map.set(k, v); } return v; };
-  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const x = i * st - WH, z = j * st - WH; if (Math.min(hgt(x, z), hgt(x + st, z), hgt(x, z + st), hgt(x + st, z + st)) > .25) continue; const a = vid(i, j), b = vid(i + 1, j), c = vid(i, j + 1), d = vid(i + 1, j + 1); idx.push(a, c, b, b, c, d); }
+  const st = 4, n = (X1 - X0) / st, nz = (Z1 - Z0) / st, pos = [], dep = [], idx = [], map = new Map();
+  const vid = (i, j) => { const k = j * (n + 1) + i; let v = map.get(k); if (v === undefined) { v = pos.length / 3; const x = X0 + i * st, z = Z0 + j * st; pos.push(x, 0, z); dep.push(Math.max(0, -hgt(x, z))); map.set(k, v); } return v; };
+  for (let j = 0; j < nz; j++) for (let i = 0; i < n; i++) { const x = X0 + i * st, z = Z0 + j * st; if (!inPlay(x + 2, z + 2, -40) || Math.min(hgt(x, z), hgt(x + st, z), hgt(x, z + st), hgt(x + st, z + st)) > .25) continue; const a = vid(i, j), b = vid(i + 1, j), c = vid(i, j + 1), d = vid(i + 1, j + 1); idx.push(a, c, b, b, c, d); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aDepth', new THREE.Float32BufferAttribute(dep, 1)); g.setIndex(idx);
   const m = new THREE.Mesh(g, waterMat()); m.renderOrder = 2; group.add(m); return m;
 }
@@ -271,7 +325,7 @@ const cutSet = new Set(); let cutDay = 0;
 export function cutGrass(x, z, r) {
   if (!grass) return []; const st = 2.3, out = [], i0 = Math.floor((x - r) / st) - 1, i1 = Math.floor((x + r) / st) + 1, j0 = Math.floor((z - r) / st) - 1, j1 = Math.floor((z + r) / st) + 1;
   for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const k = i * 100003 + j; if (cutSet.has(k)) continue; const gx = (i + hash2(i, j, 11)) * st, gz = (j + hash2(i, j, 12)) * st; if (Math.hypot(gx - x, gz - z) > r) continue;
-    const reg = regionAt(gx, gz), dens = reg === 0 ? .8 : reg === 1 ? .5 : reg === 2 ? .14 : reg === 3 ? .5 : .45; if (hash2(i, j, 13) > dens || roadDist(gx, gz) < 2.6) continue; const h = hgt(gx, gz); if (h < .35 || slopeAt(gx, gz) > .8 || Math.hypot(gx, gz) < 49) continue;
+    const reg = regionAt(gx, gz), dens = reg === 0 ? .8 : reg === 1 ? .5 : reg === 2 ? .14 : reg === 3 ? .5 : .45; if (hash2(i, j, 13) > dens || roadDist(gx, gz) < 2.6) continue; const h = hgt(gx, gz); if (h < .35 || slopeAt(gx, gz) > .8 || noGrass(gx, gz)) continue;
     cutSet.add(k); out.push([gx, h, gz]); }
   if (out.length) gCx = 1e9; return out;      // the next updateGrass lays the field again without them
 }
@@ -281,7 +335,7 @@ export function updateGrass(px, pz) {
   const st = 2.3, R = 44, i0 = Math.floor((px - R) / st), i1 = Math.floor((px + R) / st), j0 = Math.floor((pz - R) / st), j1 = Math.floor((pz + R) / st); let n = 0, nf = 0;
   for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const x = (i + hash2(i, j, 11)) * st, z = (j + hash2(i, j, 12)) * st, d = Math.hypot(x - px, z - pz); if (d > R || cutSet.has(i * 100003 + j)) continue;
     const reg = regionAt(x, z), dens = reg === 0 ? .8 : reg === 1 ? .5 : reg === 2 ? .14 : reg === 3 ? .5 : .45, roll = hash2(i, j, 13); if (roll > dens * (1 - smooth((d - R * .7) / (R * .3)))) continue;
-    if (roadDist(x, z) < 2.6) continue; const h = hgt(x, z); if (h < .35 || slopeAt(x, z) > .8 || Math.hypot(x, z) < 49) continue;
+    if (roadDist(x, z) < 2.6) continue; const h = hgt(x, z); if (h < .35 || slopeAt(x, z) > .8 || noGrass(x, z)) continue;
     const s = .75 + hash2(i, j, 14) * .7; _q.setFromAxisAngle(_up, hash2(i, j, 15) * TAU); groundCol(x, z, gcol);
     if (reg !== 2 && hash2(i, j, 16) < .07 && nf < 260) { _m4.compose(_p3.set(x, h - .02, z), _q, _s3.set(s * 1.3, s * 1.3, s * 1.3)); flowers.setMatrixAt(nf, _m4); _cc.set(FLOWC[(hash2(i, j, 17) * FLOWC.length) | 0]); flowers.setColorAt(nf++, _cc); }
     if (n < 1500) { _m4.compose(_p3.set(x, h - .03, z), _q, _s3.set(s, s * (reg === 3 ? 1.5 : 1), s)); grass.setMatrixAt(n, _m4); _cc.setRGB(Math.min(1, gcol[0] * 1.12), Math.min(1, gcol[1] * 1.14), Math.min(1, gcol[2] * 1.05)); grass.setColorAt(n++, _cc); } }
@@ -395,5 +449,5 @@ export function finishVale(cell, scene) {
   scatter(cell); for (const a of plantQ.splice(0)) addPlant(...a); buildTerrain(cell.group); cell.waterMesh = buildWater(cell.group); initGrass(cell.group); initSky(scene);
   for (const ch of chunks) for (const p of ch.plants) cell.objs.push({ kind: 'plant', plant: p, x: p.x, y: p.y, z: p.z, r: PLANTS[p.kind].shape === 'ore' ? 2.2 : 1.7, id: p.id, owner: p.owner });
   // the edge of the world: an unseen wall a little inside the border
-  for (const [x, z, hw, hd] of [[0, -WH + 4, WH, 2], [0, WH - 4, WH, 2], [-WH + 4, 0, 2, WH], [WH - 4, 0, 2, WH]]) cell.col.add({ x, z, hw, hd, yaw: 0, low: true });
+  for (const [x, z, hw, hd] of [[0, WH - 4, WH, 2], [-WH + 4, 0, 2, WH + 4], [WH - 4, 0, 2, WH + 4], [-209, -WH + 2, 191, 2], [209, -WH + 2, 191, 2], [-X1 + 4, (Z0 - WH) / 2, 2, (-WH - Z0) / 2], [X1 - 4, (Z0 - WH) / 2, 2, (-WH - Z0) / 2], [0, Z0 + 4, X1, 2], [-(X1 + WH) / 2, -WH - 6, (X1 - WH) / 2, 2], [(X1 + WH) / 2, -WH - 6, (X1 - WH) / 2, 2]]) cell.col.add({ x, z, hw, hd, yaw: 0, low: true });
 }

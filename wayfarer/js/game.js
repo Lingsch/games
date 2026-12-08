@@ -5,7 +5,7 @@ import { G, S, X, WIND, TAU, clamp, damp, rnd, pick, angDiff, dist, emit, hourOf
 import { U, M, Particles, clearLights, addLight, initMaterials, charLight } from './toon.js';
 import { GB } from './geo.js';
 import { buildSurfaceSet, fxSheet, blobTex } from './atlas.js';
-import { buildVale, finishVale, updateChunks, updateGrass, updateEnv, env, chunks, LAKE } from './world.js';
+import { buildVale, finishVale, updateChunks, updateGrass, updateEnv, env, chunks, LAKE, inPlay } from './world.js';
 import { buildPlaces, buildInterior, buildCatacombs, buildMines, buildOssuary, buildOak, buildCellars, buildRace, BUILDINGS, itemMesh, lakeThing, potMesh } from './places.js';
 import { makeLook, buildHuman, animate, flash, disposeModel } from './chars.js';
 import { buildBeast, animateBeast } from './creatures.js';
@@ -41,7 +41,7 @@ export function spawnMob(mk, x, z, o = {}) {
   return addEnt({ t: 'mob', mk, def: d, name: d.n, x: p.x, y: c.hgt(p.x, p.z), z: p.z, yaw: Math.random() * TAU, model, hp: d.hp, hpMax: d.hp, mp: 60, st: 100, lvl: d.lvl, r: model.radius || .4, h: model.height || 1.7,
     team: o.team || (d.ai === 'farm' ? 'tame' : d.ai === 'timid' ? 'wild' : d.undead ? 'undead' : d.faction || 'beast'), home: { x: p.x, z: p.z, r: o.r ?? 8 }, spawn: o.spawn, work: o.act, dkey: o.dkey });
 }
-const LAWFUL = { town: 1, watch: 1, temple: 1, hollin: 1, lantern: 1 };
+const LAWFUL = { town: 1, watch: 1, temple: 1, hollin: 1, lantern: 1, salt: 1, navy: 1 };
 export function spawnNPC(id, at) {
   const n = NPCS[id], st = S.npc[id] || {}, model = buildHuman(makeLook('npc_' + id, { people: n.people, ...n.look }), gearLooks(n.gear)), hp = 40 + n.lvl * 14, c = G.cell;
   return addEnt({ t: 'npc', key: id, npc: n, name: n.name, x: at.x, y: c.hgt(at.x, at.z), z: at.z, yaw: at.yaw ?? Math.random() * TAU, model, hp, hpMax: hp, mp: 80, st: 100, lvl: n.lvl, r: .38, h: model.height,
@@ -104,7 +104,7 @@ export function enterCell(id, at = {}, first) {
   const p = G.player, old = G.cell; if (p?.ride) getDown(true); if (p) p.glide = false;
   if (old) { for (const e of G.ents.slice()) if (e !== p) removeEnt(e); old.group.remove(p.model.root); old.group.remove(p.shadow); G.scene.remove(old.group); for (const s of C.shots) if (s.mesh) old.group.remove(s.mesh); C.shots.length = 0; for (const s of SPAWNS) s.ents = null;
     for (const o of old.dropObs || []) { old.group.remove(o.mesh); const i = old.objs.indexOf(o); if (i >= 0) old.objs.splice(i, 1); } old.dropObs = []; }
-  let c = G.cells[id]; if (!c) c = G.cells[id] = id === 'catacombs' ? buildCatacombs() : id === 'mines' ? buildMines() : id === 'ossuary' ? buildOssuary() : id === 'oak' ? buildOak() : id === 'cellars' ? buildCellars() : id === 'millrace' ? buildRace() : buildInterior(id.slice(3));
+  let c = G.cells[id]; if (!c) c = G.cells[id] = X.buildCell?.(id) || (id === 'catacombs' ? buildCatacombs() : id === 'mines' ? buildMines() : id === 'ossuary' ? buildOssuary() : id === 'oak' ? buildOak() : id === 'cellars' ? buildCellars() : id === 'millrace' ? buildRace() : buildInterior(id.slice(3)));
   G.cell = c; if (c.oakWeb) c.oakWeb.visible = !S.world.flags.oakOpen; c.sync?.(); G.scene.add(c.group); c.group.add(p.model.root); c.group.add(p.shadow); if (!G.ents.includes(p)) G.ents.push(p);
   const sp = at.x !== undefined ? at : (c.spots.in || { x: 0, z: 0 }); p.x = sp.x; p.z = sp.z; p.y = c.hgt(p.x, p.z); p.yaw = sp.yaw !== undefined ? sp.yaw : c.outdoor ? p.yaw : Math.PI; p.vx = p.vz = p.vy = 0; p.swim = false; p.act = null; p.boat = !!(first && id === 'vale' && S.world.boat?.on); if (S.world.boat) S.world.boat.on = p.boat; G.boatV = 0;
   if (!c.outdoor) c.backTo = at.back || c.backTo || c.b?.door || { x: 2, z: 60, yaw: Math.PI };
@@ -137,7 +137,7 @@ function updatePlayer(dt) {
   if (mag > .1 && G.fishing) { G.fishing = null; X.toast?.('You reel in.'); }
   // step, with the ground, walls and water all having a say
   const ox = p.x, oz = p.z, oh = c.hgt(ox, oz); p.x += p.vx * dt; p.z += p.vz * dt; if (!(p.glide && p.y - oh > 11)) c.col.resolve(p, p.ride ? .6 : p.r, p.y);      // high on the glider you are over the roofs
-  let gh = p.boat ? (c.water ?? 0) + .25 + (c.boat?.bob || 0) : c.hgt(p.x, p.z); const step = Math.hypot(p.x - ox, p.z - oz);
+  let gh = p.boat ? (c.water ?? 0) + .25 + (c.boat?.bob || 0) + (c.boat?.deck || 0) : c.hgt(p.x, p.z); const step = Math.hypot(p.x - ox, p.z - oz);
   if (c.outdoor && p.grounded && step > 1e-4 && (gh - oh) / step > 1.35 && gh - p.y > .3) { p.x = ox; p.z = oz; gh = oh; p.vx *= .2; p.vz *= .2; }
   if (p.ride && c.water != null && gh < c.water - .5 && gh < oh) { p.x = ox; p.z = oz; gh = oh; p.vx = p.vz = 0; X.toast?.('Thursday does not swim.', 'warn', 'noswim'); }
   const wl = c.water, deep = wl != null && gh < wl - 1.25;
@@ -257,7 +257,7 @@ export function focusInfo(f) {
     case 'well': return { name: o.name, verb: 'Drink' }; case 'shrine': return { name: o.name, verb: 'Pray' }; case 'board': return { name: o.name, verb: 'Read' }; case 'lamp': return { name: o.name, verb: S.world.lampsOut[o.id] ? 'Light' : 'Snuff' };
     case 'dig': return { name: o.name, verb: 'Dig' };
     case 'touch': return { name: o.name, verb: o.verb || 'Touch' };
-    case 'boat': return p.boat ? (G.cell.boat?.haul ? { name: 'Something on the bottom', verb: 'Haul it up' } : { name: o.name, verb: G.cell.boat?.land ? 'Step ashore' : 'Dive in' }) : { name: o.name, verb: 'Board', sub: boatPaid() || !owned(o) ? 'a small sailing boat' : 'not yours', red: !boatPaid() && owned(o) };
+    case 'boat': return p.boat ? (G.cell.boat?.haul ? { name: 'Something on the bottom', verb: 'Haul it up' } : { name: o.name, verb: G.cell.boat?.land ? 'Step ashore' : 'Dive in' }) : { name: o.name, verb: 'Board', sub: o.sub || (boatPaid() || !owned(o) ? 'a small sailing boat' : 'not yours'), red: !boatPaid() && owned(o) };
     case 'grave': return { name: o.name, verb: S.world.flags['dug_' + o.id] ? 'Disturbed' : 'Dig up', red: !S.world.flags['dug_' + o.id] }; case 'fishing': return { name: o.name, verb: 'Fish' }; case 'sealed': return { name: o.name, verb: o.id === 'folly' && G.ents.some(e => e.key === 'plumb' && !e.dead) ? 'Shout up' : 'Look' }; case 'climb': return { name: o.name, verb: o.up ? 'Climb' : 'Climb down' };
   }
   return { name: o.name || '?', verb: 'Use' };
@@ -398,13 +398,13 @@ function thingFrame(dt) {
 }
 // ---------- the boat on Dunmere ----------
 const boatAt = c => S.world.boat || c.boat.home;
-const boatFits = (c, x, z) => c.hgt(x, z) < (c.water ?? 0) - .55 && Math.max(Math.abs(x), Math.abs(z)) < 392 && !(c.noBoat || []).some(q => Math.abs(x - q.x) < q.hw && Math.abs(z - q.z) < q.hd);
+const boatFits = (c, x, z) => c.hgt(x, z) < (c.water ?? 0) - .55 && inPlay(x, z, 8) && !(c.noBoat || []).some(q => Math.abs(x - q.x) < q.hw && Math.abs(z - q.z) < q.hd);
 // somewhere dry, or at least wadeable, within a long step of the boat
 function boatLanding(c, b) { const wl = c.water ?? 0; let best = null, bs = -1e9; for (let r = 1.7; r <= 4.6; r += .7) for (let k = 0; k < 16; k++) { const a = b.yaw + k / 16 * TAU, q = { x: b.x + Math.sin(a) * r, z: b.z + Math.cos(a) * r }; let h = c.hgt(q.x, q.z); if (h < wl - .45) continue; c.col.resolve(q, .4, h); h = c.hgt(q.x, q.z); if (h < wl - .45) continue;
     const s = Math.min(h, wl + .15) * 4 - r * .1; if (s > bs) { bs = s; best = q; } } return best; }      // dry ground beats wading; nearer beats farther
 export const boatPaid = () => !!(S.world.flags.boatMine || S.world.flags.boatRent === dayOf());
 function boardBoat(o) {
-  const p = G.player, c = G.cell; if (!boatPaid() && owned(o)) commit('theft', 30);
+  X.boatSwap?.(o); const p = G.player, c = G.cell; if (!o.boatKey && !boatPaid() && owned(o)) commit('theft', 30);
   const b = S.world.boat = S.world.boat || { ...c.boat.home }; b.on = true; p.boat = true; p.swim = false; p.vx = p.vz = 0; G.boatV = 0; G.camBack = G.camDist; G.camDist = Math.max(G.camDist, 7.4); G.fishing = null;
   X.sfx?.('land'); if (!S.world.flags.boatHint) { S.world.flags.boatHint = 1; X.toast?.('You push off. She goes best with the wind behind her.'); }
 }
@@ -416,7 +416,7 @@ function leaveBoat() {
 function boatStep(dt, dx, dz, mag) {
   const p = G.player, c = G.cell, b = S.world.boat; if (!b || !c.boat) { p.boat = false; return; }
   const off = mag > .1 ? angDiff(b.yaw, Math.atan2(dx, dz)) : 0; b.yaw += off * Math.min(1, dt * 1.7);
-  const fx = Math.sin(b.yaw), fz = Math.cos(b.yaw), top = mag > .1 ? mag * 5.6 * (S.world.flags.newSail ? 1.15 : 1) * (1 + .3 * Math.cos(angDiff(b.yaw, WIND.yaw))) * Math.max(.2, Math.cos(off)) : 0; let v = G.boatV || 0; v = damp(v, top, top > v ? 1.3 : .8, dt);
+  const fx = Math.sin(b.yaw), fz = Math.cos(b.yaw), top = mag > .1 ? mag * 5.6 * (c.boat.speed || (S.world.flags.newSail ? 1.15 : 1)) * (1 + .3 * Math.cos(angDiff(b.yaw, WIND.yaw))) * Math.max(.2, Math.cos(off)) : 0; let v = G.boatV || 0; v = damp(v, top, top > v ? 1.3 : .8, dt);
   const nx = b.x + fx * v * dt, nz = b.z + fz * v * dt;
   if (boatFits(c, nx, nz) && boatFits(c, nx + fx * 1.6, nz + fz * 1.6)) { b.x = nx; b.z = nz; } else { if (v > 2) { X.sfx?.('land'); G.shake = Math.max(G.shake || 0, .35); } v = 0; }      // aground: a bump and a stop
   G.boatV = v; if (v > 1.6 && Math.random() < dt * v * 1.2) V.splash(b.x - fx * 2 + (Math.random() - .5) * .5, c.water ?? 0, b.z - fz * 2 + (Math.random() - .5) * .5, 1);
@@ -510,7 +510,7 @@ export function update(dt) {
   const E = G.ents; for (let i = 0; i < E.length; i++) { const a = E[i]; if (a.dead || a.asleep || a.ridden) continue; for (let j = i + 1; j < E.length; j++) { const b = E[j]; if (b.dead || b.asleep || b.ridden) continue; const dx = b.x - a.x, dz = b.z - a.z, m = a.r + b.r; if (dx > m || dx < -m || dz > m || dz < -m) continue; const d = Math.hypot(dx, dz); if (d < m && d > 1e-4) { const k = (m - d) / d * .5, wa = a === p ? .35 : .65, wb = b === p ? .35 : .65; a.x -= dx * k * wa; a.z -= dz * k * wa; b.x += dx * k * wb; b.z += dz * k * wb; } } }
   rideFrame(sdt);
   C.updateShots(sdt); for (const e of G.ents) { const v = !e.far; if (e.model.root.visible !== v) e.model.root.visible = e.shadow.visible = v; if (v) animEnt(e, sdt); }
-  tA -= dt; if (tA <= 0) { tA = .2; let det = false, near = false, aw = 0; for (const e of G.ents) { if (e === p || e.dead || e.team === 'summon') continue; const d = dist(e, p); if (d > 42) { e.sees = false; continue; } if (e.t === 'npc' || (e.def.ai !== 'farm' && e.def.ai !== 'timid')) near = near || d < 22; e.sees = !e.asleep && C.perceives(e, p); if (e.sees && (e.t === 'npc' || C.hostile(e, p) || e.hostilePC)) det = true; if (e.sees) aw = Math.max(aw, e.hostilePC || e.ai?.tgt === p || e.alarm > 0 || C.hostile(e, p) ? 2 : 1); } G.detected = det; G.aware = aw; G.threat = G.ents.some(e => e !== p && !e.dead && e.ai?.tgt === p && e.team !== 'summon' && (e.hostilePC || C.hostile(e, p)) && dist(e, p) < 26); if (p.sneak && near && !det && p.an.speed > .3) R.gain('sneak', .28); if (G.cell.outdoor) for (const k of ['halwick', 'hollin', 'graveyard', 'mill', 'tower', 'raid', 'ossuary', 'folly', 'dock', 'stones', 'varr', 'grael', 'sallow', 'shrine', 'wolfden', 'hollowoak', 'mines', 'islet', 'beastgraves']) { const s = c.spots[k] || (k === 'halwick' ? { x: 0, z: 0 } : null); if (s && !S.world.found[k] && Math.hypot(s.x - p.x, s.z - p.z) < (k === 'halwick' ? 60 : 34)) { S.world.found[k] = 1; emit('found', k); X.found?.(k); } } }
+  tA -= dt; if (tA <= 0) { tA = .2; let det = false, near = false, aw = 0; for (const e of G.ents) { if (e === p || e.dead || e.team === 'summon') continue; const d = dist(e, p); if (d > 42) { e.sees = false; continue; } if (e.t === 'npc' || (e.def.ai !== 'farm' && e.def.ai !== 'timid')) near = near || d < 22; e.sees = !e.asleep && C.perceives(e, p); if (e.sees && (e.t === 'npc' || C.hostile(e, p) || e.hostilePC)) det = true; if (e.sees) aw = Math.max(aw, e.hostilePC || e.ai?.tgt === p || e.alarm > 0 || C.hostile(e, p) ? 2 : 1); } G.detected = det; G.aware = aw; G.threat = G.ents.some(e => e !== p && !e.dead && e.ai?.tgt === p && e.team !== 'summon' && (e.hostilePC || C.hostile(e, p)) && dist(e, p) < 26); if (p.sneak && near && !det && p.an.speed > .3) R.gain('sneak', .28); if (G.cell.outdoor) for (const k of ['halwick', 'hollin', 'graveyard', 'mill', 'tower', 'raid', 'ossuary', 'folly', 'dock', 'stones', 'varr', 'grael', 'sallow', 'shrine', 'wolfden', 'hollowoak', 'mines', 'islet', 'beastgraves', 'northgate', 'salt', 'gullsend', 'bramble', 'cragwick', 'lighthouse', 'fortkell', 'fortgrim', 'blackwater', 'shellhome', 'sealrock', 'gullisle', 'shoals', 'mourne']) { const s = c.spots[k] || (k === 'halwick' ? { x: 0, z: 0 } : null); if (s && !S.world.found[k] && Math.hypot(s.x - p.x, s.z - p.z) < (k === 'halwick' ? 60 : 34)) { S.world.found[k] = 1; emit('found', k); X.found?.(k); } } }
   updateFocus();
   tB -= dt; if (tB <= 0) { tB = 1.2; updateSpawns(); updateSchedules(); }
   updateCamera(dt); if (c.outdoor) { const ca = X.camAt?.() || p; updateChunks(c, ca.x, ca.z); updateGrass(ca.x, ca.z); } updateEnv(dt, G.cam, c); if (R.hasFxP('nightEye')) { U.uSunCol.value.lerp(_ne1, .6 * env.night); U.uShade.value.lerp(_ne2, .6 * env.night); } charLight(G.cam); updateLights(dt); G.fx.update(dt); X.ambient?.(dt, env.night > .6, c.outdoor); X.music?.(G.threat || G.combatT > 2 ? 'fight' : c.dungeon ? 'deep' : !c.outdoor ? 'inside' : env.night > .6 ? 'night' : p.x * p.x + p.z * p.z < 2500 ? 'town' : 'day');

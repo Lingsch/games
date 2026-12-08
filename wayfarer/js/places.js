@@ -685,7 +685,7 @@ function homeRoom(c, key, w, d, L, T, cont) {
   cont('chest', null, -L - .8, d / 2 - 1, -Math.PI / 2, { id: 'home_' + key, name: 'Your Chest', owner: undefined }); cont('drawers', null, L + 2.4, T + .4, 0, { id: 'home_' + key + '_d', name: 'Your Drawers', owner: undefined });
   const ups = key === 'wallside' ? [['wallsideAlch', P.alch, -L - .5, .6, -Math.PI / 2, { kind: 'station', st: 'alch', x: -L - 1.3, y: 0, z: .6, r: 1.8, name: 'Alchemy Table' }], ['wallsideRune', P.runebench, L + .5, .7, Math.PI / 2, { kind: 'station', st: 'rune', x: L + 1.3, y: 0, z: .7, r: 1.8, name: 'Rune Bench' }],
       ['wallsideBox', P.chest, L + .8, d / 2 - 1, Math.PI / 2, { kind: 'container', x: L + .8, y: 0, z: d / 2 - 1, r: 1.7, cid: 'home_wallside_box', name: 'Strongbox', lock: 0 }]]
-    : [['plotKitchen', P.hearth, -L - .45, -.9, -Math.PI / 2, { kind: 'station', st: 'cook', x: -L - 1.5, y: 0, z: -.9, r: 1.8, name: 'Kitchen Range' }], ['plotKitchen', P.cupboard, L + .5, .7, Math.PI / 2, { kind: 'container', x: L + .5, y: 0, z: .7, r: 1.7, cid: 'home_larder', name: 'Larder', lock: 0 }]];
+    : key !== 'plothall' ? [] : [['plotKitchen', P.hearth, -L - .45, -.9, -Math.PI / 2, { kind: 'station', st: 'cook', x: -L - 1.5, y: 0, z: -.9, r: 1.8, name: 'Kitchen Range' }], ['plotKitchen', P.cupboard, L + .5, .7, Math.PI / 2, { kind: 'container', x: L + .5, y: 0, z: .7, r: 1.7, cid: 'home_larder', name: 'Larder', lock: 0 }]];
   for (const [f, fn, x, z, ry, ob] of ups) laterGB(c, f, M.worldIn, g => { g.push(x, 0, z, ry); fn(g); g.pop(); }, [ob], [fn === P.hearth ? { x, z, hw: 1.1, hd: .45, yaw: ry, low: true } : fn === P.chest ? { x, z, r: .55, low: true } : { x, z, hw: .8, hd: .45, yaw: ry, low: true }]);
 }
 // things that exist from the start and show once a flag is set: meshes hidden, objects gone, colliders off
@@ -728,9 +728,12 @@ function buildPlot() {
   for (let i = 0; i < 9; i++) addPlant(GK[i % GK.length], px - 3 + (i % 3) * 3, pz + 5.9 + Math.floor(i / 3) * 1.1, 'plotg' + i);
   c.sync = () => syncUps(c);
 }
+// other modules (the north) build into the same map: they push a builder here and get the helpers below
+export const EXTRA = [];
+export const PH = { building: (...a) => building(...a), stat: (...a) => stat(...a), container: (...a) => container(...a), placeItem: (...a) => placeItem(...a), lamp: (...a) => lamp(...a), pot: (...a) => pot(...a), later: (...a) => later(...a), laterGB: (...a) => laterGB(...a), get P() { return P; }, get TILE() { return TILE; }, DARKW, WOOD, STONE, flat: k => flat(k), yOf: (x, z) => yOf(x, z), GB, get M() { return M; }, shade: (...a) => shade(...a) };
 export function buildPlaces(vale) {
   cell = vale; cell.gb = new GB(); cell.spots = {}; cell.lamps = []; cell.fires = []; cell.emit = []; cell.plat = []; cell.graves = [];
-  buildHalwick(); buildHollin(); buildCountry(); buildPlot();
+  buildHalwick(); buildHollin(); buildCountry(); buildPlot(); for (const f of EXTRA) f(cell);
   cell.group.add(cell.gb.mesh(M.world)); cell.gb = null;
   // lamp flames: small always-lit meshes that game.js shows or hides
   const fg = new THREE.IcosahedronGeometry(.15, 0), fm = toonMat({ vc: false, tint: 0xffdc7a, band: -1, soft: .01, lit: 1 }); for (const l of cell.lamps) { l.flame = new THREE.Mesh(fg, fm); l.flame.position.set(l.x, l.y, l.z); l.flame.visible = false; cell.group.add(l.flame); }

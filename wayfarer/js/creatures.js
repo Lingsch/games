@@ -33,6 +33,7 @@ export function buildBeast(type, o = {}) {
   if (type === 'wasp') return buildWasp(o);
   if (type === 'sapling') return buildSapling(o);
   if (type === 'spider') return buildSpider(o);
+  if (type === 'crab') return buildCrab(o);
   if (type === 'spirit') { const mat = charMat({ lit: 1, rim: 1 }), root = new THREE.Group(), body = new THREE.Group(), gb = new GB(), c = o.col ?? 0xff8020; root.add(body); body.position.y = 1.1;
     gb.sph(.3, 9, 7, { s: [1, 1.15, 1], col: [c, 0xfff0a0] }); for (let i = 0; i < 5; i++) gb.cone(.14, .5, 5, { p: [Math.cos(i * 1.26) * .2, .32, Math.sin(i * 1.26) * .2], r: [Math.sin(i * 1.26) * .5, 0, -Math.cos(i * 1.26) * .5], col: [c, 0xffe060] });
     for (const sx of [-1, 1]) gb.sph(.06, 6, 5, { p: [sx * .11, .06, .25], s: [1, 1.5, .6], col: 0x2a1408 }); gb.cone(.2, .5, 6, { p: [0, -.4, 0], r: [Math.PI, 0, 0], col: [0xffe060, c] }); body.add(gb.mesh(mat, true));
@@ -126,6 +127,20 @@ function buildBird(type, o) {
   for (const [nm, sx] of [['FL', 1], ['FR', -1]]) { B[nm] = bone(body, sx * .05, -.08, 0); const gb = new GB(); gb.cyl(.01, .01, .12, 4, { p: [0, -.06, 0], col: 0xe8a020 }); gb.box(.05, .012, .07, { p: [0, -.12, .02], col: 0xe8a020 }); put(B[nm], gb); }
   root.scale.setScalar(s);
   return { kind: 'bird', root, body, B, mat, d: { fly: crow }, baseY: .2, height: .45, pose: { cyc: 0, t: Math.random() * 9 }, radius: .16 };
+}
+// a shore crab: the spider's frame, wide and low, six legs, two claws held up, eyes on stalks
+function buildCrab(o) {
+  const mat = charMat(), root = new THREE.Group(), body = new THREE.Group(); root.add(body); const B = { legs: [] }, s = o.s ?? 1, col = o.col ?? 0xd8582a;
+  const put = (b, gb) => { const m = gb.mesh(mat, true); b.add(m); return m; };
+  body.position.y = .22;
+  { const gb = new GB(); gb.sph(1, 12, 8, { p: [0, .04, 0], s: [.34, .14, .26], col: [shade(col, .7), col] }); gb.sph(1, 8, 6, { p: [0, -.04, .02], s: [.28, .08, .2], col: 0xf0d0a0 });
+    for (const sx of [-1, 1]) { gb.cyl(.018, .018, .12, 4, { p: [sx * .07, .16, .2], col: shade(col, .8) }); gb.sph(.035, 6, 5, { p: [sx * .07, .23, .2], col: 0x141018 });
+      gb.cyl(.04, .05, .22, 5, { p: [sx * .3, .06, .22], r: [0, 0, sx * -.9], col }); gb.sph(1, 8, 6, { p: [sx * .42, .14, .34], s: [.1, .07, .13], col: [shade(col, .8), shade(col, 1.15)] }); gb.cone(.05, .12, 4, { p: [sx * .44, .14, .47], r: [Math.PI / 2, 0, 0], col: shade(col, .6) }); }
+    put(body, gb); }
+  for (let i = 0; i < 6; i++) { const sx = i < 3 ? 1 : -1, j = i % 3, b = new THREE.Group(); b.position.set(sx * .22, 0, .08 - j * .12); b.rotation.y = sx * (-.3 + j * .35); body.add(b);
+    const gb = new GB(); gb.cyl(.025, .02, .26, 5, { p: [sx * .14, .06, 0], r: [0, 0, sx * -1.15], col }); gb.cyl(.02, .01, .28, 5, { p: [sx * .3, -.08, 0], r: [0, 0, sx * .45], col: shade(col, .75) }); put(b, gb); B.legs.push(b); b.userData.ry = b.rotation.y; }
+  root.scale.setScalar(s);
+  return { kind: 'spider', root, body, B, mat, d: {}, baseY: .22, height: .4 * s, pose: { cyc: 0, t: 0 }, radius: .45 * s };
 }
 function buildSpider(o) {
   const mat = charMat(), root = new THREE.Group(), body = new THREE.Group(); root.add(body); const B = { legs: [] }, s = o.s ?? 1, col = o.col ?? 0x3a2a3a;
