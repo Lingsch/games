@@ -288,6 +288,10 @@ function buildCountry() {
     stat(P.campfire, f.x, f.z, 0, .6); cell.fires.push({ x: f.x, y: f.y + .5, z: f.z }); cell.objs.push({ kind: 'station', st: 'cook', x: f.x, y: f.y, z: f.z, r: 2, name: 'Campfire' });
     for (const [dx, dz, id] of [[2.2, -2.6, 'flour1'], [-2.8, 1.8, 'flour2'], [3, 3.4, 'flour3']]) placeItem(cell, 'x_flour', f.x + dx, hgt(f.x + dx, f.z + dz) + .05, f.z + dz, { id });
     for (const [x, z] of [[58, 4.5], [-112, 17.5], [13, 118]]) clears.push({ x, z, r: 3.5 });      // where the other tinker stands
+    // Ambrose Pellow's sure thing: three stones by the river, south of the bridge, and something under them
+    { let x = -160, z = 104; while (hgt(x, z) < 1.2 && x < -110) x += 2; x += 3; clears.push({ x, z, r: 4 });
+      stat(g => { g.ico(.42, 0, { p: [0, .25, 0], s: [1.2, .7, 1], col: 0x8a8a92, flat: 1 }); g.ico(.3, 0, { p: [.1, .68, 0], s: [1.1, .7, 1], col: 0x9a9aa2, flat: 1 }); g.ico(.2, 0, { p: [0, 1.0, .05], col: 0xa8a8b0, flat: 1 }); }, x, z, .7, .5);
+      cell.objs.push({ kind: 'dig', id: 'amb', x: x + 1.2, y: hgt(x + 1.2, z + .4), z: z + .4, r: 1.9, name: 'Soft Earth' }); cell.spots.ambrose = { x, z }; }
     // the Meadow Stingers' nests, built (Mabel says) out of her honey
     for (const [x, z, id] of [[138, 52, 'nestA'], [160, 112, 'nestB'], [-338, 106, 'nestC']]) { clears.push({ x, z, r: 5 }); stat(g => { for (let i = 0; i < 4; i++) g.sph(.44 - i * .085, 9, 6, { p: [0, .24 + i * .27, 0], s: [1, .62, 1], col: i % 2 ? 0xcdbd8c : 0xa8956a }); g.sph(.1, 6, 5, { p: [0, .42, .38], s: [1, 1.25, .5], col: 0x2a2018 }); }, x, z, id === 'nestA' ? .6 : 2.2, .45);
       cell.objs.push({ kind: 'container', x, y: hgt(x, z), z, r: 1.9, cid: id, loot: 'none', name: "A Stingers' Nest", lock: 0, items: [['i_honey', 2]] }); }

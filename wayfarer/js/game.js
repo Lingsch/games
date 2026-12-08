@@ -21,7 +21,7 @@ export function initWorld(canvas) {
   shadowGeo = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2); shadowMat = new THREE.MeshBasicMaterial({ map: blobTex(), transparent: true, depthWrite: false, fog: false });
   const vale = buildVale(G.scene); buildPlaces(vale); finishVale(vale, G.scene); G.cells.vale = vale; resize();
 }
-export function resize() { const r = G.renderer; if (!r) return; const w = innerWidth, h = innerHeight; r.setPixelRatio(Math.min(devicePixelRatio || 1, G.quality > 1 ? 2 : G.quality < 1 ? 1 : 1.5)); r.setSize(w, h, false); G.cam.aspect = w / h; G.cam.fov = w < h ? 62 : 52; G.cam.updateProjectionMatrix(); }
+export function resize() { const r = G.renderer; if (!r) return; const w = innerWidth, h = innerHeight; r.setPixelRatio(Math.min(devicePixelRatio || 1, G.quality > 1 ? 2 : G.quality < 1 ? 1 : 1.5)); r.setSize(w, h, false); G.cam.aspect = w / h; G.cam.fov = G.fov0 = w < h ? 62 : 52; G.cam.updateProjectionMatrix(); }
 X.picked = id => { const d = S.world?.picked?.[id]; return !!d && dayOf() - d < 3; };
 
 // ---------- living things ----------
@@ -144,7 +144,7 @@ function updatePlayer(dt) {
     else { if (gh < p.y - .6) { p.grounded = false; p.vy = 0; } else p.y = gh; } }
   if (wl != null && !deep && gh < wl - .15 && step > .02 && Math.random() < dt * 5) V.splash(p.x, wl, p.z, 1);
   const moved = Math.hypot(p.x - ox, p.z - oz), sp = moved / Math.max(dt, 1e-4); p.an.speed = damp(p.an.speed, sp, 14, dt);
-  if (moved > 0) { if (!p.ride) R.gain('athletics', moved * (p.swim ? .07 : sprint ? .035 : .018)); p.stepD = (p.stepD || 0) + moved; if (p.stepD > (sprint ? 2.6 : 2.1) && p.grounded) { p.stepD = 0; if (!p.sneak) X.sfx?.('step'); if (sp > 5 && c.outdoor) V.dust(p.x, p.y, p.z, 1); } }
+  if (moved > 0) { if (!p.ride) R.gain('athletics', moved * (p.swim ? .07 : sprint ? .035 : .018)); else S.stats.ridden = (S.stats.ridden || 0) + moved; p.stepD = (p.stepD || 0) + moved; if (p.stepD > (sprint ? 2.6 : 2.1) && p.grounded) { p.stepD = 0; if (!p.sneak) X.sfx?.('step'); if (sp > 5 && c.outdoor) V.dust(p.x, p.y, p.z, 1); } }
   if (p.boat) boatStep(dt, dx, dz, held ? 0 : mag);
   // breath, mana and mending
   const mst = R.maxSt(), mmp = R.maxMp(), mhp = R.maxHp();
@@ -221,7 +221,7 @@ function closedNow(o) { if (!o.hours) return false; const h = hourOf(), [a, b] =
 export function lockState(o) { const closed = closedNow(o), id = o.lockId || o.cid; if (!o.lock && !closed) return null; if (closed ? S.world.unlocked[id + '@' + dayOf()] : S.world.unlocked[id]) return null; return { lvl: closed ? Math.max(o.lock || 0, 2) : o.lock, key: !!o.key && R.itemCount(o.key) > 0, id: closed ? id + '@' + dayOf() : id, closed }; }
 function updateFocus() {
   const p = G.player, c = G.cell; let best = null, bs = 1e9; const far = R.hasFxP('farhand') ? 4 : 1, fy = p.yaw;
-  for (const o of c.objs) { if (o.gone) continue; const dx = o.x - p.x, dz = o.z - p.z; if (dx > 8 * far || dx < -8 * far || dz > 8 * far || dz < -8 * far) continue; if (o.kind === 'plant' && X.picked(o.id)) continue;
+  for (const o of c.objs) { if (o.gone) continue; const dx = o.x - p.x, dz = o.z - p.z; if (dx > 8 * far || dx < -8 * far || dz > 8 * far || dz < -8 * far) continue; if (o.kind === 'plant' && X.picked(o.id)) continue; if (o.kind === 'dig' && S.world.flags['dug_' + o.id]) continue;
     const d = Math.hypot(dx, dz); if (d > o.r * (o.kind === 'item' || o.kind === 'container' ? far : 1) || Math.abs((o.y || 0) - p.y) > 3.6) continue; const a = d < .7 ? 0 : Math.abs(angDiff(fy, Math.atan2(dx, dz))); if (a > 1.9) continue; const s = d + a * 1.1 - (o.kind === 'door' ? .3 : o.kind === 'item' ? .9 : 0); if (s < bs) { bs = s; best = { ob: o }; } }
   for (const e of G.ents) { if (e === p || e.gone) continue; const d = dist(e, p); if (d > 2.6 + e.r) continue; if (e.dead) { if (!(e.loot && e.loot.length)) continue; } else if (e === p.ride || ((e.def?.mount || e.def?.pet) && !e.ai.tgt && !e.hostilePC && !(e.ai.alertT > 0))) { /* a pony will be ridden, a dog patted */ } else if (!e.yielded && (e.t !== 'npc' || e.hostilePC || C.hostile(e, p))) continue;
     const mine = e === p.ride; if (mine && p.an.speed > 2.2) continue; const a = mine ? 0 : Math.abs(angDiff(fy, Math.atan2(e.x - p.x, e.z - p.z))); if (a > 1.8) continue; const s = mine ? 6 : d + a * 1.1 - .5; if (s < bs) { bs = s; best = { ent: e }; } }
@@ -238,6 +238,7 @@ export function focusInfo(f) {
     case 'plant': { const pl = PLANTS[o.plant.kind]; return { name: pl.n, verb: owned(o) ? 'Steal' : pl.tool ? 'Mine' : 'Pick', red: owned(o) }; }
     case 'bed': return { name: o.name, verb: 'Sleep', red: owned(o) && !o.rent }; case 'station': return { name: o.name, verb: 'Use' }; case 'waystone': return { name: o.name, verb: S.world.ways[o.id] ? 'Travel' : 'Touch' };
     case 'well': return { name: o.name, verb: 'Drink' }; case 'shrine': return { name: o.name, verb: 'Pray' }; case 'board': return { name: o.name, verb: 'Read' }; case 'lamp': return { name: o.name, verb: S.world.lampsOut[o.id] ? 'Light' : 'Snuff' };
+    case 'dig': return { name: o.name, verb: 'Dig' };
     case 'touch': return { name: o.name, verb: 'Touch' };
     case 'boat': return p.boat ? (G.cell.boat?.haul ? { name: 'Something on the bottom', verb: 'Haul it up' } : { name: o.name, verb: G.cell.boat?.land ? 'Step ashore' : 'Dive in' }) : { name: o.name, verb: 'Board', sub: boatPaid() || !owned(o) ? 'a small sailing boat' : 'not yours', red: !boatPaid() && owned(o) };
     case 'grave': return { name: o.name, verb: S.world.flags['dug_' + o.id] ? 'Disturbed' : 'Dig up', red: !S.world.flags['dug_' + o.id] }; case 'fishing': return { name: o.name, verb: 'Fish' }; case 'sealed': return { name: o.name, verb: o.id === 'folly' && G.ents.some(e => e.key === 'plumb' && !e.dead) ? 'Shout up' : 'Look' }; case 'climb': return { name: o.name, verb: o.up ? 'Climb' : 'Climb down' };
@@ -254,6 +255,7 @@ export function interact() {
   if (f.ent) { const e = f.ent; if (e.dead) return X.loot?.(e); if (e.yielded) return X.loot?.(e, true); if (e.def?.pet) { e.yaw = Math.atan2(p.x - e.x, p.z - e.z); e.an.speed = 0; if (e.ai) { e.ai.wx = null; e.ai.t = 3; } p.act = { name: 'pickup', t: 0, dur: .45, hitU: 2 }; bark(e, pick(e.def.pet)); X.sfx?.('ui'); return; } if (e.def?.mount) return p.ride === e ? getDown() : rideUp(e); if (e.t !== 'npc') return; if (p.sneak && !e.sees) return X.pickpocket?.(e); if (e.asleep) { e.asleep = false; e.pose = { ...e.pose, sleep: false }; bark(e, 'Mm? What?'); return; }
     e.talking = true; e.an.speed = 0; p.an.speed = 0; e.yaw = Math.atan2(p.x - e.x, p.z - e.z); p.yaw = Math.atan2(e.x - p.x, e.z - p.z); e.model.root.rotation.y = e.yaw; p.model.root.rotation.y = p.yaw; emit('talk', e.key); return X.talk?.(e); }
   const o = f.ob, lk = (o.kind === 'door' || o.kind === 'container' || o.kind === 'celldoor') ? lockState(o) : null;
+  if (p.ride && (o.kind === 'boat' || o.kind === 'climb' || o.kind === 'bed')) getDown(true);      // Thursday does not sail, climb or sleep indoors
   if (o.kind === 'door' && o.web && !S.world.flags[o.web]) { const lit = R.isEquipped('torch') || R.isEquipped('lantern') || S.spells.some(k => ['spark', 'firebolt', 'fireball', 'firespirit'].includes(k)); if (!lit) { X.toast?.('Webbed shut, thick as rope. It would burn, if you had a flame.', 'warn'); X.sfx?.('deny'); return; }
     S.world.flags[o.web] = 1; for (let k = 0; k < 10; k++) V.fire(o.x + (Math.random() - .5) * 2, o.y + .4 + Math.random() * 2.2, o.z - .3, .8); if (G.cell.oakWeb) G.cell.oakWeb.visible = false; X.sfx?.('fire'); X.toast?.('The webs go up like paper.', 'quest'); return; }
   if (o.kind === 'door' && o.rubble && !S.world.flags[o.rubble]) { if (!S.inv.some(e => ITEMS[e.id].tool === 'pick')) { X.toast?.('Caved in. A pickaxe and an hour would shift it.', 'warn'); X.sfx?.('deny'); return; }
@@ -277,6 +279,7 @@ export function interact() {
   if (o.kind === 'grave') { if (S.world.flags['dug_' + o.id]) { X.toast?.('Already disturbed.'); return; } if (!S.inv.some(e => ITEMS[e.id].tool === 'shovel')) { X.toast?.('You would need a shovel. And a reason.', 'warn'); return; }
     S.world.flags['dug_' + o.id] = 1; p.act = { name: 'chop', t: 0, dur: .8, hitU: 2 }; V.dust(o.x, o.y, o.z, 8); commit('grave', 0); emit('dig', o.id); if (isNight() && Math.random() < .4) { const e = spawnMob('risen', o.x + 1, o.z + 1, {}); V.poof(e.x, e.y + 1, e.z, [.5, .6, .4]); bark(e, '...home...'); }
     return X.container?.({ kind: 'container', cid: 'grave_' + o.id, loot: 'grave', name: o.name, x: o.x, z: o.z }); }
+  if (o.kind === 'dig') { if (!S.inv.some(e => ITEMS[e.id].tool === 'shovel')) { X.toast?.('Soft, and turned not long ago. A shovel would settle it.', 'warn'); X.sfx?.('deny'); return; } S.world.flags['dug_' + o.id] = 1; p.act = { name: 'chop', t: 0, dur: .7, hitU: 2 }; V.dust(o.x, o.y, o.z, 7); X.sfx?.('land'); R.gain('athletics', 8); emit('unearth', o.id); return; }
   if (o.kind === 'touch') { X.toast?.(o.say || 'Nothing happens.'); X.sfx?.('ui'); emit('look', o.id); return; }
   if (o.kind === 'boat') return p.boat ? (c.boat.haul ? haulUp() : leaveBoat()) : boardBoat(o);
   if (o.kind === 'fishing') { if (G.fishing) return; G.fishing = { t: 3 + Math.random() * 5, luck: o.luck || 0, big: o.big }; p.yaw = 0; p.act = { name: 'cast', t: 0, dur: .6, hitU: 2 }; X.toast?.('You cast a line and wait.'); return; }
@@ -290,7 +293,7 @@ export function interact() {
 const potGone = id => { const d = S.world.pots?.[id]; return !!d && dayOf() - d < 2; };
 function syncPots(c) { for (const o of c.pots || []) { if (!o.mesh) { o.mesh = potMesh(o.big); o.mesh.position.set(o.x, o.y, o.z); o.mesh.rotation.y = o.ry; c.group.add(o.mesh); } o.gone = potGone(o.id); o.mesh.visible = !o.gone; } }
 export function smashPot(o) {
-  if (o.gone) return; o.gone = true; if (o.mesh) o.mesh.visible = false; (S.world.pots = S.world.pots || {})[o.id] = dayOf(); V.burst(o.x, o.y + .3, o.z, [.8, .52, .32], 9, 3.5); V.dust(o.x, o.y, o.z, 4); X.sfx?.('equip');
+  if (o.gone) return; o.gone = true; if (o.mesh) o.mesh.visible = false; (S.world.pots = S.world.pots || {})[o.id] = dayOf(); S.stats.pots = (S.stats.pots || 0) + 1; V.burst(o.x, o.y + .3, o.z, [.8, .52, .32], 9, 3.5); V.dust(o.x, o.y, o.z, 4); X.sfx?.('equip');
   const r = Math.random(); if (r < .38) dropItem('gold', 1 + ((Math.random() * 4) | 0), o.x, o.z, true); else if (r < .47) dropItem('arrow_iron', 3, o.x, o.z, true); else if (r < .5) dropItem('lockpick', 1, o.x, o.z, true);
   if (o.owner && ownerAlive(o.owner)) commit('theft', 4);
 }
@@ -429,6 +432,7 @@ function updateCamera(dt) {
   if (c.outdoor) { for (let s = 1.7; s < d; s += .5) if (c.col.blocked(camT.x, camT.z, camT.x + dx * s, camT.z + dz * s)) { d = Math.max(1.5, s - .9); break; } camD = d < camD ? d : damp(camD, d, 5, dt); d = camD; if (d < 2.8) lift = (2.8 - d) * 1.15; }
   let cx = camT.x + dx * d, cy = camT.y + dy * d + lift, cz = camT.z + dz * d; if (c.outdoor) { const gy = c.hgt(cx, cz) + .45; if (cy < gy) cy = gy; if (c.water != null && cy < c.water + .3) cy = c.water + .3; }
   cam.position.set(cx, cy, cz); if (G.shake > 0) { G.shake = Math.max(0, G.shake - dt * 2.6); const k = G.shake * G.shake * .2; cam.position.x += (Math.random() - .5) * k; cam.position.y += (Math.random() - .5) * k; cam.position.z += (Math.random() - .5) * k; }      // a jolt when you are hit hard
+  { const f = (G.fov0 || 52) + (p.ride ? clamp((p.an.speed - 6.5) / 3.5, 0, 1) * 7 : 0); if (Math.abs(cam.fov - f) > .05) { cam.fov = damp(cam.fov, f, 3, dt); cam.updateProjectionMatrix(); } }      // the view opens out at a gallop
   cam.lookAt(camT.x, camT.y, camT.z); U.uCamPos.value.copy(cam.position);
 }
 function updateLights(dt) {
