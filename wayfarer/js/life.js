@@ -58,9 +58,24 @@ function roadEvent() {
   if (roll < .55 && !evChest) { const a = p.yaw + (Math.random() - .5) * 1.3, q = Gm.safeSpot(p.x + Math.sin(a) * 27, p.z + Math.cos(a) * 27), y = c.hgt(q.x, q.z); if (y < .7 || Math.hypot(q.x, q.z) < 110) return;
     const mesh = buriedChest(); mesh.position.set(q.x, y, q.z); mesh.rotation.y = Math.random() * 6; c.group.add(mesh); w.evC = (w.evC || 0) + 1;
     const ob = { kind: 'container', x: q.x, y, z: q.z, r: 1.9, cid: 'ev_chest_' + w.evC, loot: 'chest', name: 'A Half-Buried Chest', lock: 0, items: [['gold', 15 + Math.floor(Math.random() * 40)]], bait: Math.random() < .3 }; c.objs.push(ob); evChest = { ob, mesh }; w.evN++; return; }
-  if (S.lvl < 2) return; w.evN++; const night = hourOf() >= 21 || hourOf() < 5, mob = night ? 'wolf' : 'bandit'; let first = null;
+  if (S.lvl < 2) return; const night = hourOf() >= 21 || hourOf() < 5;
+  if (roll > .78 && !evTrav && !night) { if (travEvent(p, c)) w.evN++; return; }
+  w.evN++; const mob = night ? 'wolf' : 'bandit'; let first = null;
   for (let i = 0; i < 2; i++) { const a = p.yaw + Math.PI + (i - .5) * .7, q = Gm.safeSpot(p.x + Math.sin(a) * 23, p.z + Math.cos(a) * 23), m = Gm.spawnMob(mob, q.x, q.z, {}); m.hostilePC = true; m.ai.tgt = p; first = first || m; }
   if (!night) Gm.bark(first, pick(['Your coin or your boots. Both, for preference.', 'Nice pack. Heavy, is it? We can help with that.', 'Nobody about. Funny how that happens on this road.']));
+}
+// a traveller with two raiders on him. See them off while he is still standing and he pays what he was hiding
+let evTrav = null;
+function travEvent(p, c) {
+  const a = p.yaw + (Math.random() - .5) * 1.2, q = Gm.safeSpot(p.x + Math.sin(a) * 30, p.z + Math.cos(a) * 30); if (c.hgt(q.x, q.z) < .7 || Math.hypot(q.x, q.z) < 110) return false;
+  const t = Gm.spawnMob('traveller', q.x, q.z, { team: 'free' }), foes = []; for (let i = 0; i < 2; i++) { const b = i * 3 + 1, m = Gm.spawnMob('bandit', q.x + Math.sin(b) * 3.2, q.z + Math.cos(b) * 3.2, {}); m.ai.tgt = t; m.ai.lost = 30; m.home = { x: q.x, z: q.z, r: 8 }; foes.push(m); }
+  t.ai.tgt = foes[0]; t.ai.lost = 999; t.ai.alertT = 30; Gm.bark(t, pick(['Help! Somebody!', 'Take the pack! Not the boots!', 'I have nothing! I have less than nothing!'])); evTrav = { t, foes, life: 180 }; return true;
+}
+function travTick(dt) {
+  const E = evTrav; if (!E) return; const p = G.player, t = E.t; E.life -= dt; if (t.gone || t.dead) { evTrav = null; return; }
+  if (E.life <= 0) { if (Math.hypot(t.x - p.x, t.z - p.z) > 60) Gm.removeEnt(t); evTrav = null; return; }
+  if (!E.done && E.foes.every(f => f.dead || f.gone)) { t.ai.tgt = null; t.ai.alertT = 0; if (Math.hypot(t.x - p.x, t.z - p.z) < 16) { E.done = 1; E.life = 45; const n = 15 + Math.floor(Math.random() * 26); S.gold += n; t.yaw = Math.atan2(p.x - t.x, p.z - t.z);
+      Gm.bark(t, pick(['They wanted my boots. My boots! Here. It is all I was hiding.', 'I had that under control. I did not. Take this.', 'Bless you. Tell nobody I screamed.'])); X.toast?.(`${n} coin`, 'loot'); X.sfx?.('coin'); t.home = { x: 0, z: 0, r: 30 }; } }
 }
 // a chest that was planted, not buried, says so the first time it is touched
 const cont0 = X.container; X.container = ob => { if (ob?.bait && !ob.sprung) { ob.sprung = 1; const p = G.player; for (let i = 0; i < 2; i++) { const a = i * 3 + 1, m = Gm.spawnMob('risen', ob.x + Math.sin(a) * 2.4, ob.z + Math.cos(a) * 2.4, {}); m.ai.tgt = p; } X.sfx?.('alarm'); X.toast?.('It was not buried. It was planted.', 'warn'); return; } return cont0?.(ob); };
@@ -70,7 +85,7 @@ function tick(dt) {
   tC -= dt; if (tC <= 0) { tC = 8 + Math.random() * 10; chatter(); }
   tR -= dt; if (tR <= 0) { tR = 1.1; if (cool <= 0) react(); }
   tH -= dt; if (tH <= 0) { tH = 20; hunters(); }
-  tE -= dt; if (tE <= 0) { tE = 100 + Math.random() * 60; roadEvent(); }
+  tE -= dt; if (tE <= 0) { tE = 100 + Math.random() * 60; roadEvent(); } travTick(dt);
 }
 const tick0 = X.questTick; X.questTick = dt => { tick0?.(dt); tick(dt); };
-X.lifeTest = { chatter, react, later, hunters, road: roadEvent, chest: () => evChest, drop: dropChest };      // a handle for tests
+X.lifeTest = { chatter, react, later, hunters, road: roadEvent, chest: () => evChest, drop: dropChest, trav: () => travEvent(G.player, G.cell), travState: () => evTrav };      // a handle for tests
