@@ -27,6 +27,7 @@ export const BEASTS = {
 export function buildBeast(type, o = {}) {
   if (type === 'chicken' || type === 'crow') return buildBird(type, o);
   if (type === 'wasp') return buildWasp(o);
+  if (type === 'sapling') return buildSapling(o);
   if (type === 'spider') return buildSpider(o);
   if (type === 'spirit') { const mat = charMat({ lit: 1, rim: 1 }), root = new THREE.Group(), body = new THREE.Group(), gb = new GB(), c = o.col ?? 0xff8020; root.add(body); body.position.y = 1.1;
     gb.sph(.3, 9, 7, { s: [1, 1.15, 1], col: [c, 0xfff0a0] }); for (let i = 0; i < 5; i++) gb.cone(.14, .5, 5, { p: [Math.cos(i * 1.26) * .2, .32, Math.sin(i * 1.26) * .2], r: [Math.sin(i * 1.26) * .5, 0, -Math.cos(i * 1.26) * .5], col: [c, 0xffe060] });
@@ -79,6 +80,19 @@ export function buildBeast(type, o = {}) {
     put(B.tail, gb); }
   root.scale.setScalar(d.s);
   return { kind: 'quad', root, body, B, mat, d, baseY: leg + g * .55, height: (leg + g * 2 + (nk + hd) * .7) * d.s, pose: { cyc: Math.random() * 6, t: Math.random() * 9 }, radius: Math.max(g * 1.2, len * .42) * d.s };
+}
+// a walking sapling: a young tree that has decided against staying put. Bird frame: roots for feet, two boughs where wings would be
+function buildSapling(o) {
+  const mat = charMat(), root = new THREE.Group(), body = new THREE.Group(); root.add(body); const B = {}, s = o.s ?? 1, bark = 0x7a5a3a, dk = 0x5a4028, leaf = 0x58a83a, lf2 = 0x86c84a;
+  const put = (b, gb) => { const m = gb.mesh(mat, true); b.add(m); return m; }, bone = (p, x, y, z) => { const b = new THREE.Group(); b.position.set(x, y, z); p.add(b); return b; };
+  body.position.y = .5;
+  { const gb = new GB(); gb.cyl(.085, .15, 1.05, 7, { p: [0, .5, 0], col: [dk, bark] }); for (const sx of [-1, 1]) gb.sph(.04, 6, 5, { p: [sx * .055, .72, .1], s: [1, 1.4, .6], col: 0x140e0a }); gb.sph(.045, 6, 5, { p: [0, .56, .12], s: [1.3, .7, .6], col: 0x140e0a }); gb.cone(.04, .14, 4, { p: [.11, .4, .02], r: [0, 0, -1.2], col: dk }); put(body, gb); }
+  B.head = bone(body, 0, 1.02, 0);
+  { const gb = new GB(); for (const [x, y, z, r] of [[0, .22, 0, .3], [.2, .12, .05, .2], [-.2, .14, -.04, .21], [0, .1, .2, .18], [.05, .42, -.05, .2]]) gb.sph(r, 7, 6, { p: [x, y, z], col: [leaf, lf2] }); put(B.head, gb); }
+  for (const [nm, sx] of [['wL', 1], ['wR', -1]]) { B[nm] = bone(body, sx * .08, .8, 0); const gb = new GB(); gb.cyl(.03, .045, .5, 5, { p: [sx * .24, .1, 0], r: [0, 0, -sx * 1.15], col: bark }); gb.sph(.13, 6, 5, { p: [sx * .5, .22, 0], col: [leaf, lf2] }); gb.cone(.03, .16, 4, { p: [sx * .52, .08, .05], r: [.4, 0, -sx * 1.9], col: dk }); put(B[nm], gb); }
+  for (const [nm, sx] of [['FL', 1], ['FR', -1]]) { B[nm] = bone(body, sx * .08, .02, 0); const gb = new GB(); gb.cyl(.05, .03, .5, 5, { p: [sx * .03, -.25, .02], col: dk }); gb.cone(.04, .2, 4, { p: [sx * .06, -.47, .1], r: [1.5, 0, 0], col: dk }); put(B[nm], gb); }
+  root.scale.setScalar(s);
+  return { kind: 'bird', root, body, B, mat, d: {}, baseY: .5, height: 1.75 * s, pose: { cyc: 0, t: Math.random() * 9 }, radius: .32 * s };
 }
 // a stinger: a wasp the size of a goose. It hovers, so it borrows the bird frame with the wings always going
 function buildWasp(o) {

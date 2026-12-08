@@ -49,7 +49,7 @@ function hunters() {
   Gm.bark(first, pick(['The Warden sends her regards.', `${S.bounty} coin, walking about loose. Not for long.`, 'Nothing personal. It is a very good price.']));
 }
 // ---------- things that happen on the road (the older telling had these too): a chest half out of the ground, which is now and then bait; and company from behind ----------
-let tE = 100, evChest = null;
+let tE = 100, tM = 0, evChest = null;
 function dropChest() { const c = G.cells.vale; if (!evChest || !c) return; c.group.remove(evChest.mesh); const i = c.objs.indexOf(evChest.ob); if (i >= 0) c.objs.splice(i, 1); evChest = null; }
 function roadEvent() {
   const p = G.player, c = G.cell, w = S.world.flags; if (!c.outdoor) return; if (evChest && Math.hypot(evChest.ob.x - p.x, evChest.ob.z - p.z) > 170) dropChest();
@@ -86,6 +86,8 @@ function tick(dt) {
   tR -= dt; if (tR <= 0) { tR = 1.1; if (cool <= 0) react(); }
   tH -= dt; if (tH <= 0) { tH = 20; hunters(); }
   tE -= dt; if (tE <= 0) { tE = 100 + Math.random() * 60; roadEvent(); } travTick(dt);
+  tM -= dt; if (tM <= 0) { tM = .4; const p = G.player; if (p.ride && p.an.speed > 8 && G.cell.outdoor && S.world.flags.bunThrown !== dayOf()) { const m = G.ents.find(e => e.key === 'mabel' && !e.dead && !e.asleep && !e.hostilePC);      // Dapple did say
+      if (m && Math.hypot(m.x - p.x, m.z - p.z) < 13) { S.world.flags.bunThrown = dayOf(); Gm.bark(m, pick(['Not through the market!', 'Walk him! WALK him!', 'That is a bun you owe me for!'])); Gm.dropItem('f_bun', 1, p.x + Math.sin(p.yaw) * 1.5, p.z + Math.cos(p.yaw) * 1.5, true); p.hurt = .7; X.toast?.('A bun bounces off your head. It is still good.', 'warn'); X.sfx?.('deny'); } } }
 }
 const tick0 = X.questTick; X.questTick = dt => { tick0?.(dt); tick(dt); };
 X.lifeTest = { chatter, react, later, hunters, road: roadEvent, chest: () => evChest, drop: dropChest, trav: () => travEvent(G.player, G.cell), travState: () => evTrav };      // a handle for tests

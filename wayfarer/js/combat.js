@@ -13,7 +13,7 @@ import * as Gm from './game.js';
 const P = () => G.player;
 const fxHas = (e, id) => e.fx.some(f => f.id === id);
 const fxMag = (e, id) => R.fxSum(e.fx, id);
-const AGGRO = { beast: 1, undead: 1, gilt: 1, choir: 1 };
+const AGGRO = { beast: 1, undead: 1, gilt: 1, choir: 1, poach: 1 };
 // would a attack b on sight?
 export function hostile(a, b) {
   if (a === b || a.dead || b.dead || a.yielded || b.yielded || fxHas(a, 'calm')) return false; const ta = a.team, tb = b.team, p = P();

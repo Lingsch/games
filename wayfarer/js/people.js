@@ -162,6 +162,7 @@ export const SPAWNS = [
   { id: 'choirG', mob: 'cultist', x: 16, z: -131, n: 2, r: 5, resp: 1, when: 'night', act: 'dig' }, { id: 'choirG2', mob: 'chanter', x: 20, z: -126, n: 1, r: 2, resp: 1, when: 'night', act: 'sing' },
   { id: 'hensN', mob: 'chicken', x: 72, z: -40, n: 4, r: 6, resp: 2 }, { id: 'hensW', mob: 'chicken', x: -108, z: 52, n: 4, r: 6, resp: 2 }, { id: 'hensH', mob: 'chicken', x: -204, z: 40, n: 3, r: 8, resp: 2 }, { id: 'pigs', mob: 'pig', x: -70, z: 66, n: 3, r: 3, resp: 4 },
   { id: 'sheep', mob: 'sheep', x: 50, z: 110, n: 5, r: 12, resp: 4 }, { id: 'cows', mob: 'cow', x: 60, z: 96, n: 2, r: 8, resp: 6 }, { id: 'dogW', mob: 'dog', x: -104, z: 40, n: 1, r: 8, resp: 3 }, { id: 'cat', mob: 'cat', x: 4, z: 3, n: 1, r: 12, resp: 3 }, { id: 'stingA', mob: 'stinger', x: 138, z: 52, n: 3, r: 5, resp: 3 }, { id: 'stingB', mob: 'stinger', x: 160, z: 112, n: 3, r: 5, resp: 3 }, { id: 'stingC', mob: 'stinger', x: -338, z: 106, n: 3, r: 5, resp: 3 },
+  { id: 'poachA', mob: 'poacher', x: -292, z: 5, n: 3, r: 6, resp: 4 }, { id: 'poachB', mob: 'poacherbow', x: -290, z: 3, n: 2, r: 6, resp: 4 }, { id: 'poachC', mob: 'poacher', x: -306, z: -30, n: 2, r: 5, resp: 4 }, { id: 'sapA', mob: 'sapling', x: -330, z: -128, n: 3, r: 9, resp: 3 }, { id: 'sapB', mob: 'sapling', x: -284, z: -40, n: 3, r: 9, resp: 3 },
   { id: 'gilthound', mob: 'gilthound', x: 212, z: 248.6, n: 1, r: 2, resp: 30 }, { id: 'thursday', mob: 'pony', x: 39.5, z: 9.4, hx: 39.5, hz: 9.4, n: 1, r: 1.5, resp: 9 },
 ];
 export const npcAlive = id => !S.npc[id]?.dead;
