@@ -11,7 +11,7 @@ import { SKIN, HAIR } from './chars.js';
 import { hgt, groundCol, WH } from './world.js';
 import { BUILDINGS } from './places.js';
 
-const VERSION = 'Build 1.1';
+const VERSION = 'Build 1.2';
 const SCH = { elem: 'Elementalism', druid: 'Druidry', necro: 'Necromancy', lamp: 'Lamplight', illusion: 'Illusion', binding: 'Binding' }, SCH_IC = { elem: 'flame', druid: 'paw', necro: 'skull', lamp: 'sun', illusion: 'eye', binding: 'knot' };
 const keepScroll = (c, fn) => { const b = c.querySelector('.body'), t = b ? b.scrollTop : 0; fn(); const nb = $('modal').querySelector('.body'); if (nb) nb.scrollTop = t; };
 const row = (ic, name, right, o = {}) => `<div class="row ${o.sel ? 'sel' : ''} ${o.off ? 'off' : ''}" data-a="${o.a || 'sel'}" data-id="${o.id ?? ''}" data-k="${o.k ?? ''}">${icon(ic, o.col ? `color:${o.col}` : '')}<span class="n">${esc(name)}${o.tags || ''}${o.sub ? `<small>${o.sub}</small>` : ''}</span><span class="v">${right || ''}</span></div>`;
@@ -121,6 +121,9 @@ function talk(e, page) {
       if (n.sells) bt += add(`${icon('coin')} Trade`, () => barter(e)); if (n.trains) bt += add(`${icon('star')} Training`, () => train(e)); if (n.spells) bt += add(`${icon('spark')} Spells`, () => spellShop(e));
       if (n.inn) bt += add(`${icon('bed')} A bed for the night (${n.inn})`, () => { if (S.world.flags.rent > S.clock) return talk(e, { lines: ['You have paid. Upstairs, any bed with a red blanket.'] }); if (!R.removeItem('gold', n.inn)) return talk(e, { lines: ['Ten coin. You have fewer than ten coin.'] }); S.world.flags.rent = S.clock + 26 * 60; X.sfx?.('coin'); talk(e, { lines: ['Any bed with a red blanket. Do not touch the cat.'] }); });
       if (n.travel) bt += add(`${icon('map')} Ride along`, () => talk(e, { lines: ['Where to? Thursday knows the roads better than I do.'], opts: n.travel.map(([spot, label, cost]) => ({ t: `${label} (${cost})`, then: () => { if (!R.removeItem('gold', cost)) { X.toast('Not enough coin.', 'warn'); return; } const s = G.cells.vale.spots[spot], q = Gm.safeSpot(s.x + (spot === 'dock' ? 3 : 6), s.z + (spot === 'graveyard' ? 24 : spot === 'dock' ? -12 : 8)); close(); Gm.passTime(1, false, true); Gm.enterCell('vale', q); X.sfx?.('door'); X.toast(`Dapple drops you at ${label}.`); } })).concat([{ t: 'Never mind', then: () => null }]) }));
+      if (e.follower) bt += add('We part ways here', () => { Gm.dismiss(e); talk(e, { lines: [pick(['Then I will see you when I see you.', 'Your coin was good. So was the company. Mostly.'])] }); }, 'pri');
+      else if (n.hire && !S.follower) bt += add(`${icon('sword')} Travel with me (${n.hire} coin)`, () => { if (!R.removeItem('gold', n.hire)) return talk(e, { lines: ['Come back when you can pay.'] }); X.sfx?.('coin'); Gm.hire(e); talk(e, { lines: [pick(['Lead on. I will keep the pointed end toward the other side.', 'Paid is paid. Where to?'])] }); }, 'pri');
+      const stn = G.cell.objs.find(o => o.kind === 'station' && Math.hypot(o.x - e.x, o.z - e.z) < 3.2); if (stn) bt += add(`${icon('hammer')} Use the ${esc(stn.name.toLowerCase())}`, () => { close(); X.craft(stn.st, stn); });
       if (n.rumors || n.sells || n.guard) bt += add('Heard anything?', () => talk(e, { lines: [pick(RUMORS)] }));
       if (n.guard && S.bounty > 0) bt += add('About my bounty', () => X.arrest(e));
       if (disp < 90 && !st.flat) bt += add(`Flatter`, () => { const ok = Math.random() * 100 < 35 + R.sk('speech') * .6 - (st.tries || 0) * 12; st.tries = (st.tries || 0) + 1; if (st.tries >= 3) st.flat = dayOf(); st.disp = (st.disp || 0) + (ok ? 8 : -5); R.gain('speech', ok ? 4 : 1.5); talk(e, { lines: [ok ? pick(['Hm. Go on, then.', 'Well. That is kind of you.', 'You are not wrong.']) : pick(['Save it.', 'I have a mirror, thank you.', 'What do you want?'])] }); });
@@ -173,7 +176,7 @@ X.pickpocket = e => {
   const n = e.npc, st = npcSt(e); if (!st.pocket) { st.pocket = (n.pocket || []).map(a => a.slice()); st.pocket.push(['gold', Math.round((n.gold || 20) * .12 + 4)]); for (const [id] of (n.sells || []).slice(0, 2)) if (ITEMS[id].wt < 2) st.pocket.push([id, 1]); }
   const chance = id => { const d = ITEMS[id]; if ((id === 'gold' || d.key) && R.hasPerk('pick', 1)) return 99; return Math.round(clamp(34 + R.sk('pick') * .85 + R.sk('sneak') * .15 - d.val * .22 - d.wt * 5 + (e.asleep ? 22 : 0), 4, 95)); };
   const live = st.pocket.filter(a => a[1] > 0), c = card({ title: `${esc(n.name)}'s pockets`, sub: e.asleep ? 'asleep' : 'not looking', cls: 'sm', body: `<div class="rows">${live.map(([id, k]) => row(itemIcon(id), ITEMS[id].name, `${chance(id)}%`, { a: 'take', id, sub: k > 1 ? `×${k}` : '', col: 'var(--red)' })).join('') || '<p class="dim">Lint.</p>'}</div>`, foot: '<button data-a="close">Leave it</button>' });
-  bind(c, { take: d => { const a = st.pocket.find(q => q[0] === d.id && q[1] > 0); if (!a) return; if (Math.random() * 100 < chance(d.id)) { const k = a[1]; a[1] = 0; R.addItem(d.id, k, d.id !== 'gold'); R.gain('pick', 5 + ITEMS[d.id].val * k * .08); X.sfx?.('pick'); X.toast(`${ITEMS[d.id].name}${k > 1 ? ' ×' + k : ''}`, 'loot'); emit('take', d.id); X.pickpocket(e); }
+  bind(c, { take: d => { const a = st.pocket.find(q => q[0] === d.id && q[1] > 0); if (!a) return; if (Math.random() * 100 < chance(d.id)) { const k = a[1]; a[1] = 0; R.addItem(d.id, k, d.id !== 'gold'); R.gain('pick', 5 + ITEMS[d.id].val * k * .08); Gm.commit('pickpocket', ITEMS[d.id].val * k, null, e); X.sfx?.('pick'); X.toast(`${ITEMS[d.id].name}${k > 1 ? ' ×' + k : ''}`, 'loot'); emit('take', d.id); X.pickpocket(e); }
     else { close(); e.asleep = false; e.pose = e.pose ? { ...e.pose, sleep: false } : null; R.gain('pick', 1.5); st.disp = (st.disp || 0) - 20; if (!Gm.commit('pickpocket', ITEMS[d.id].val, e)) { Gm.bark(e, 'Try that again and lose the hand.'); if (!e.law && e.npc.fight) { e.hostilePC = true; } } } } });
   open(c, { name: 'pocket' });
 };
@@ -193,7 +196,7 @@ X.lockpick = (ob, lk, cb) => {
     shake = Math.max(0, shake - dt * 6); g.clearRect(0, 0, 300, 230); g.save(); g.translate(150 + (Math.random() - .5) * shake * 5, 120);
     g.fillStyle = '#8a8f9c'; g.beginPath(); g.arc(0, 0, 92, 0, 7); g.fill(); g.fillStyle = '#c9a23a'; g.beginPath(); g.arc(0, 0, 74, 0, 7); g.fill(); g.save(); g.rotate(turn * Math.PI / 2); g.fillStyle = '#e9cf7a'; g.beginPath(); g.arc(0, 0, 56, 0, 7); g.fill(); g.fillStyle = '#22343c'; g.fillRect(-7, -34, 14, 68); g.beginPath(); g.arc(0, -34, 12, 0, 7); g.fill(); g.restore();
     g.rotate(ang * Math.PI / 180); g.strokeStyle = '#22343c'; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(0, -30); g.lineTo(0, -112); g.stroke(); g.fillStyle = '#6c4b2b'; g.fillRect(-7, -128, 14, 22); g.restore();
-    $('lockT').textContent = `${R.itemCount('lockpick')} picks · ${G.touch ? 'slide to set the pick, hold the button to turn' : 'A and D set the pick, hold Space to turn'}. If it sticks, ease off and move the pick.`; requestAnimationFrame(step); };
+    const lt = $('lockT'); if (!lt) { alive = false; return; } lt.textContent = `${R.itemCount('lockpick')} picks · ${G.touch ? 'slide to set the pick, hold the button to turn' : 'A and D set the pick, hold Space to turn'}. If it sticks, ease off and move the pick.`; requestAnimationFrame(step); };
   requestAnimationFrame(step);
 };
 

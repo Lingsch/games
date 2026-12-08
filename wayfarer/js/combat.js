@@ -84,8 +84,8 @@ function provoke(t) {
   const p = P(); if (t.team === 'summon' || t.dead) return; t.ai.tgt = p; t.ai.alertT = 10; t.yielded = false;
   if (t.hostilePC || hostile(t, p)) { t.hostilePC = true; return; }
   t.hostilePC = true; if (t.t === 'npc') { (S.npc[t.key] = S.npc[t.key] || {}).hostile = 1; Gm.commit('assault', 0, t); Gm.bark(t, t.npc.fight ? pick(['Right. You asked.', 'Wrong choice.', 'Guards!']) : pick(['Help! Help!', 'Murder!', 'Get away from me!']));
-    for (const e of G.ents) if (e !== t && e.t === 'npc' && !e.dead && dist(e, t) < 30 && (e.npc.faction === t.npc.faction || (e.npc.guard && t.law)) && e.npc.fight) { e.hostilePC = true; (S.npc[e.key] = S.npc[e.key] || {}).hostile = 1; } }
-  else if (t.def?.owned) Gm.commit('livestock', 20, null);
+    for (const e of G.ents) if (e !== t && e.t === 'npc' && !e.dead && dist(e, t) < 30 && e.npc.faction === t.npc.faction && e.npc.fight && !e.follower && (t.npc.guard || !e.npc.guard)) { e.hostilePC = true; (S.npc[e.key] = S.npc[e.key] || {}).hostile = 1; } }
+  else if (t.def?.owned) Gm.commit('livestock', 5, null);
   else if (t.def?.faction) for (const e of G.ents) if (e.def?.faction === t.def.faction && dist(e, t) < 30) { e.hostilePC = true; e.revealed = true; }
 }
 export function kill(e, src) {
@@ -95,7 +95,7 @@ export function kill(e, src) {
   // what it leaves behind: its table, plus what it was carrying and wearing
   e.loot = e.loot || []; if (d.loot && !e.robbed) for (const [id, ch, mx] of d.loot) if (Math.random() < ch * (id.startsWith('m_') && R.hasPerk('forage', 2) ? 1.3 : 1)) e.loot.push([id, mx ? 1 + Math.floor(Math.random() * mx) : 1]);
   const gear = e.t === 'npc' ? e.npc.gear : d.model?.[0] === 'human' ? d.model[2] : null; if (gear) for (const k in gear) if (gear[k] && ITEMS[gear[k]] && (e.t === 'npc' || Math.random() < .45)) e.loot.push([gear[k], 1]);
-  if (e.t === 'npc') { const n = e.npc, st = S.npc[e.key] = S.npc[e.key] || {}; st.dead = dayOf(); e.loot.push(['gold', Math.round((n.gold || 12) * (.3 + Math.random() * .4))]); for (const q of n.pocket || []) e.loot.push(q.slice()); if (n.sells) for (const [id, c] of n.sells.slice(0, 4)) e.loot.push([id, Math.min(c, 2)]);
+  if (e.t === 'npc') { const n = e.npc, st = S.npc[e.key] = S.npc[e.key] || {}; st.dead = dayOf(); if (S.follower === e.key) { S.follower = null; R.journal(`${e.name} is dead. They were travelling with me.`); } e.loot.push(['gold', Math.round((n.gold || 12) * (.3 + Math.random() * .4))]); for (const q of n.pocket || []) e.loot.push(q.slice()); if (n.sells) for (const [id, c] of n.sells.slice(0, 4)) e.loot.push([id, Math.min(c, 2)]);
     if (byMe) { S.stats.murders++; if (!e.wasHostile && !(n.faction === 'gilded' && false)) Gm.commit('murder', 0, e); } emit('npcdead', e.key, byMe); }
   else { if (e.spawn) { e.spawn.left = (e.spawn.left || 1) - 1; if (e.spawn.left <= 0) S.world.dead[e.spawn.id] = dayOf(); } if (e.dkey) S.world.dead[e.dkey] = dayOf();
     if (d.undead || d.ghostly || d.model?.[0] === 'spirit' || e.team === 'summon') { V.poof(e.x, e.y + 1, e.z, d.ghostly ? [.6, .85, 1] : [.52, .42, .68]); if (d.model?.[1]?.kind === 'skeleton') V.bones(e.x, e.y, e.z); X.sfx?.('poof'); }
@@ -125,7 +125,7 @@ function playerHit(p) {
   for (const [e, d] of list) { if (d > reach + e.r || Math.abs(angDiff(p.yaw, Math.atan2(e.x - p.x, e.z - p.z))) > arc + (d < 1 ? .6 : 0)) continue; if (Math.abs((e.y || 0) - p.y) > 2.2) continue;
     let dmg = (w ? w.dmg : 3 + R.sk('athletics') * .05) * (.55 + sv * .009) * (power ? 2.0 : 1) * (a.weak ? .6 : 1) * (1 + R.fxP('fortDmg') / 100 + (fxHas(p, 'howl') ? .2 : 0)) * rnd(.9, 1.1);
     if (p.combo % 3 === 2 && R.hasPerk('blade', 1) && skill === 'blade') dmg *= 1.35; p.hits = (p.hits || 0) + 1; if (R.hasPerk('blade', 4) && skill === 'blade' && p.hits % 5 === 0) dmg *= 2;
-    const unaware = e.ai && !e.ai.tgt && !(e.ai.alertT > 0) && !perceives(e, p), o = { el: 'phys', melee: true, silver: w?.silver, power, kb: power ? 1 : .35 };
+    const unaware = e.ai && !e.ai.tgt && !(e.ai.alertT > 0) && !perceives(e, p), o = { el: 'phys', melee: true, silver: w?.silver, magic: !!rune || !!p.bound, power, kb: power ? 1 : .35 };
     if (unaware) { const m = t === 'dagger' && R.hasPerk('blade', 3) ? 6 : R.hasPerk('sneak', 1) ? 3 : 2; dmg *= m; o.sneak = true; X.toast?.(`Sneak attack, ${m} times the harm`, 'skill', 'sneakhit'); R.gain('sneak', 7); }
     if (skill === 'hafted') { if (R.hasPerk('hafted', 2)) o.pierce = .25; if (power && R.hasPerk('hafted', 1)) o.stagger = R.hasPerk('hafted', 4) ? 1.8 : .8; if (e.stun > 0 && R.hasPerk('hafted', 3)) dmg *= 1.5; }
     if (skill === 'spear' && e.ai?.charge && R.hasPerk('spear', 3)) dmg *= 2;

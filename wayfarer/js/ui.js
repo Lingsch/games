@@ -33,7 +33,7 @@ export function itemIcon(id) { const d = ITEMS[id]; if (!d) return 'bag'; if (d.
 
 // ---------- panels ----------
 let onCloseFn = null;
-export function open(node, o = {}) { const m = $('modal'); m.innerHTML = ''; m.appendChild(node); m.classList.remove('hide'); m.classList.toggle('low', !!o.low); G.menu = o.name || 'panel'; G.paused = o.pause !== false; onCloseFn = o.onClose || null; if (document.pointerLockElement) document.exitPointerLock(); for (const k in keys) delete keys[k]; mouseAtk = mouseAlt = false; return node; }
+export function open(node, o = {}) { const m = $('modal'), prev = onCloseFn; onCloseFn = null; if (prev) prev(); m.innerHTML = ''; m.appendChild(node); m.classList.remove('hide'); m.classList.toggle('low', !!o.low); G.menu = o.name || 'panel'; G.paused = o.pause !== false; onCloseFn = o.onClose || null; if (document.pointerLockElement) document.exitPointerLock(); for (const k in keys) delete keys[k]; mouseAtk = mouseAlt = false; return node; }
 export function close() { const m = $('modal'); if (m.classList.contains('hide')) return; m.classList.add('hide'); m.innerHTML = ''; G.menu = null; G.paused = false; const f = onCloseFn; onCloseFn = null; if (f) f(); for (const e of G.ents) e.talking = false; }
 export const isOpen = () => !$('modal').classList.contains('hide');
 // a card: { title, sub, body (html), foot (html), cls, tabs }

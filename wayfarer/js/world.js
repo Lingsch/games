@@ -217,7 +217,8 @@ function scatter(cell) {
         ch.plants.push({ id: `p${cx}_${cz}_${ch.plants.length}`, kind, x, y: h, z, ry: hash2(sx, sz, 8) * TAU }); if (PLANTS[kind].shape === 'ore') cell.col.add({ x, z, r: .7, low: true }); }
     } }
 }
-export function addPlant(kind, x, z, id, owner) { const ch = chunkAt(x, z); if (!ch) return; const p = { id, kind, x, y: hgt(x, z), z, ry: hash2(x * 7, z * 7, 9) * TAU, owner }; ch.plants.push(p); return p; }
+const plantQ = [];
+export function addPlant(kind, x, z, id, owner) { const ch = chunkAt(x, z); if (!ch) { if (!chunks.length) plantQ.push([kind, x, z, id, owner]); return; } const p = { id, kind, x, y: hgt(x, z), z, ry: hash2(x * 7, z * 7, 9) * TAU, owner }; ch.plants.push(p); return p; }
 export const chunkAt = (x, z) => chunks[clamp(Math.floor((z + WH) / CH), 0, NC - 1) * NC + clamp(Math.floor((x + WH) / CH), 0, NC - 1)];
 function buildTerrain(group) {
   const n = CH / HS, idx = []; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const a = j * (n + 1) + i, b = a + 1, c = a + n + 1, d = c + 1; if ((i + j) % 2) idx.push(a, c, b, b, c, d); else idx.push(a, c, d, a, d, b); }
@@ -313,7 +314,7 @@ export function buildVale(scene) {
 }
 // called after places.js has painted yards and registered clearings
 export function finishVale(cell, scene) {
-  scatter(cell); buildTerrain(cell.group); cell.waterMesh = buildWater(cell.group); initGrass(cell.group); initSky(scene);
+  scatter(cell); for (const a of plantQ.splice(0)) addPlant(...a); buildTerrain(cell.group); cell.waterMesh = buildWater(cell.group); initGrass(cell.group); initSky(scene);
   for (const ch of chunks) for (const p of ch.plants) cell.objs.push({ kind: 'plant', plant: p, x: p.x, y: p.y, z: p.z, r: PLANTS[p.kind].shape === 'ore' ? 2.2 : 1.7, id: p.id, owner: p.owner });
   // the edge of the world: an unseen wall a little inside the border
   for (const [x, z, hw, hd] of [[0, -WH + 4, WH, 2], [0, WH - 4, WH, 2], [-WH + 4, 0, 2, WH], [WH - 4, 0, 2, WH]]) cell.col.add({ x, z, hw, hd, yaw: 0, low: true });
