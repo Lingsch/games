@@ -146,7 +146,8 @@ export function animateBeast(m, dt, st) {
     if (st.graze) { nx = .45; hx = .2; }
     if (st.act) { const u = st.act.u, l = Math.sin(Math.min(1, u * 1.6) * Math.PI); nx = -.75 + l * .6; hx = .75 - l * .5; bz = l * .25; }
     if (st.hurt > 0) nx -= st.hurt * .3;
-    to(B.neck, 'x', nx); to(B.head, 'x', hx); to(B.tail, 'y', dead ? 0 : Math.sin(p.t * (sp > .1 ? 9 : 3)) * .35);
+    if (!dead && !st.act) { nx += Math.sin(c * 2) * A * .07; if (!A && !st.graze) to(B.head, 'y', Math.sin(p.t * .7 + (p.w0 ?? (p.w0 = Math.random() * 6))) > .55 ? Math.sin(p.t * .31) * .7 : 0); else to(B.head, 'y', 0); }
+    to(B.neck, 'x', nx); to(B.head, 'x', hx); if (!dead) to(m.body, 'x', gal ? Math.sin(c) * .07 : 0); to(B.tail, 'y', dead ? 0 : Math.sin(p.t * (sp > .1 ? 9 : 3)) * .35);
     m.body.position.y += ((dead ? m.d.g * 1.0 : by) - m.body.position.y) * k; m.body.position.z += (bz - m.body.position.z) * k; to(m.body, 'z', e * 1.45);
   } else if (m.spirit) { m.body.position.y = (dead ? .2 : m.baseY + Math.sin(p.t * 3) * .12); m.body.rotation.y += dt * 1.5; m.body.scale.setScalar(dead ? Math.max(.01, 1 - e) : 1);
   } else if (m.kind === 'bird') {

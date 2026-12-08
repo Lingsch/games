@@ -60,6 +60,9 @@ uniform sampler2DArray uArr;
 #endif
 #ifdef USE_MAP2
 uniform sampler2D uMap; uniform vec4 uUvT;
+#ifdef EYES
+uniform vec4 uEyeP; uniform vec2 uEye, uPup; uniform vec3 uIris;
+#endif
 #endif
 varying vec3 vCol; varying vec3 vN; varying vec3 vW; varying vec2 vUv; varying float vD;
 #ifdef USE_FX
@@ -89,7 +92,15 @@ void main(){
     #endif
   #endif
   #ifdef USE_MAP2
-    vec4 t = texture2D(uMap, vUv * uUvT.zw + uUvT.xy); if (t.a < .5) discard; base *= t.rgb;
+    vec4 t = texture2D(uMap, vUv * uUvT.zw + uUvT.xy); if (t.a < .5) discard;
+    #ifdef EYES
+    { float em = clamp((1. - t.a) * 4., 0., 1.); if (em > .01) { float sx = vUv.x < .5 ? -1. : 1.; vec2 q = vUv - vec2(.5 + sx * uEyeP.x, uEyeP.y) - uEye;
+        vec3 ec = mix(uIris, vec3(1.), smoothstep(.9, 1.02, length(q / uEyeP.zw)));
+        ec = mix(vec3(.086, .063, .055), ec, smoothstep(.88, 1.06, length((q + vec2(0., .008)) / (uEyeP.zw * uPup))));
+        ec = mix(vec3(1.), ec, smoothstep(.8, 1.05, length((q - vec2(-.41, .49) * uEyeP.zw) / (uEyeP.z * .32))));
+        t.rgb = mix(t.rgb, ec, em); } }
+    #endif
+    base *= t.rgb;
   #endif
   vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n;
   #ifdef CHAR
@@ -118,9 +129,10 @@ void main(){
 // o: { arr, fx, terrain, sway, rim, map, band, soft, tint, side, transparent, vc, lit }
 export function toonMat(o = {}) {
   const defines = {};
-  if (o.arr) defines.USE_ARR = 1; if (o.fx) defines.USE_FX = 1; if (o.terrain) defines.TERRAIN = 1; if (o.sway) defines.SWAY = 1; if (o.rim) defines.RIM = 1; if (o.map) defines.USE_MAP2 = 1; if (o.char) defines.CHAR = 1;
+  if (o.arr) defines.USE_ARR = 1; if (o.fx) defines.USE_FX = 1; if (o.terrain) defines.TERRAIN = 1; if (o.sway) defines.SWAY = 1; if (o.rim) defines.RIM = 1; if (o.map) defines.USE_MAP2 = 1; if (o.char) defines.CHAR = 1; if (o.eyes) defines.EYES = 1;
   const uniforms = { ...U, uBand: { value: o.band ?? .1 }, uSoft: { value: o.soft ?? .025 }, uRim: { value: o.rim ?? 0 }, uTint: { value: new THREE.Color(o.tint ?? 0xffffff) },
     uFlash: { value: 0 }, uAlpha: { value: o.alpha ?? 1 }, uLit: { value: o.lit ?? 0 }, uMap: { value: o.map || null }, uUvT: { value: new THREE.Vector4(0, 0, 1, 1) } };
+  if (o.eyes) { uniforms.uEyeP = { value: new THREE.Vector4(...o.eyes.p) }; uniforms.uEye = { value: new THREE.Vector2() }; uniforms.uPup = { value: new THREE.Vector2(...o.eyes.pup) }; uniforms.uIris = { value: new THREE.Color(o.eyes.iris) }; }
   const m = new THREE.ShaderMaterial({ uniforms, vertexShader: VERT, fragmentShader: FRAG, defines, vertexColors: o.vc !== false, side: o.side ?? THREE.FrontSide, transparent: !!o.transparent });
   if (o.transparent) m.depthWrite = o.depthWrite ?? true;
   return m;
@@ -143,7 +155,7 @@ export function initMaterials(arr) {
 }
 // a material of its own for one character (so it can flash white, fade, or be tinted like a ghost)
 export const charMat = (o = {}) => toonMat({ char: 1, rim: o.rim ?? .55, band: .08, soft: .02, tint: o.tint, transparent: o.transparent, alpha: o.alpha, lit: o.lit });
-export const faceMat = (tex, o = {}) => toonMat({ char: 1, map: tex, rim: o.rim ?? .55, band: .08, soft: .02, vc: false, tint: o.tint, transparent: o.transparent, alpha: o.alpha, lit: o.lit });
+export const faceMat = (tex, o = {}) => toonMat({ char: 1, map: tex, eyes: tex.eyes, rim: o.rim ?? .55, band: .08, soft: .02, vc: false, tint: o.tint, transparent: o.transparent, alpha: o.alpha, lit: o.lit });
 
 // ---------- water ----------
 export function waterMat() {

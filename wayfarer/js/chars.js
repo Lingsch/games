@@ -241,8 +241,12 @@ export function animate(m, dt, st) {
   T.spine = [br * .015 + run * .13, s * A * .12, 0]; T.head = [-br * .01 - run * .04, -s * A * .08, 0];
   T.legL = [-s * A * .82 * robe, 0, 0]; T.legR = [s * A * .82 * robe, 0, 0]; T.shinL = [Math.max(0, co) * A * 1.25 * robe, 0, 0]; T.shinR = [Math.max(0, -co) * A * 1.25 * robe, 0, 0];
   T.footL = [0, 0, 0]; T.footR = [0, 0, 0];
-  T.armL = [s * A * .7, 0, .09 + br * .01]; T.armR = [-s * A * .7, 0, -.09 - br * .01]; T.foreL = [-.14 - A * .55, 0, 0]; T.foreR = [-.14 - A * .55, 0, 0]; T.handL = Z3; T.handR = Z3;
-  by = Math.abs(s) * A * .05;
+  T.armL = [s * A * .7, 0, .09 + br * .01]; T.armR = [-s * A * .7, 0, -.09 - br * .01]; T.foreL = [-.14 - A * .55 - Math.max(0, -s) * A * .35, 0, 0]; T.foreR = [-.14 - A * .55 - Math.max(0, s) * A * .35, 0, 0]; T.handL = Z3; T.handR = Z3;
+  T.footL = [(Math.max(0, -s) * .45 - Math.max(0, s) * .3) * A, 0, 0]; T.footR = [(Math.max(0, s) * .45 - Math.max(0, -s) * .3) * A, 0, 0];      // heel down in front, toe down behind
+  by = Math.abs(s) * A * .05; brz = s * A * .03;      // the hips roll a little
+  { const ry = m.root.rotation.y; let dy = ry - (p.ly ?? ry); p.ly = ry; dy -= Math.round(dy / TAU) * TAU; p.yr = (p.yr || 0) + (clamp(dy / Math.max(dt, .001), -5, 5) - (p.yr || 0)) * Math.min(1, dt * 7); brz -= p.yr * .035 * Math.min(1, sp / 4); }      // lean into a turn
+  if (!A && !st.sit) { const w = Math.sin(p.t * .55 + (p.w0 ?? (p.w0 = Math.random() * 6))); brz += w * .02; T.spine[2] = -w * .028; T.head[2] = w * .018; T.spine[0] += br * .014; T.armL[0] += w * .03; T.armR[0] -= w * .03; }      // weight from foot to foot at rest
+  if (st.air) p.airT = (p.airT || 0) + dt; else { if (p.airT > .18) p.land = Math.min(1, p.airT * 1.6); p.airT = 0; } p.land = Math.max(0, (p.land || 0) - dt * 4.5);
   if (m.gear.weapon && !m.bow) { T.armR[0] -= .18; T.foreR[0] -= .35; }
   if (m.gear.shield) { T.armL[0] -= .2; T.foreL[0] -= .75; T.armL[2] += .12; }
   if (m.gear.offhand) { T.armL[0] = -.55; T.foreL[0] = -.75; }
@@ -269,6 +273,7 @@ export function animate(m, dt, st) {
     for (const b in a) { const ks = a[b], cur = T[b] ? T[b].slice() : [0, 0, 0]; for (let i = 0; i < 3; i++) if (ks[i]) cur[i] = key(u, ks[i]); T[b] = cur; }
     if (st.act.name === 'roll') { const th = u * TAU; brx = th; by = .6 * (1 - Math.cos(th)) - .3 * Math.sin(u * Math.PI); bz = -.6 * Math.sin(th); for (const k of ['legL', 'legR']) T[k] = [-1.6, 0, 0]; for (const k of ['shinL', 'shinR']) T[k] = [1.9, 0, 0]; T.spine = [.9, 0, 0]; T.head = [.5, 0, 0]; }
   }
+  if (p.land > 0 && !st.swim && !st.ride && !st.glide) { const l = p.land * p.land; by -= l * .2; T.legL = [T.legL[0] - l * .55, 0, 0]; T.legR = [T.legR[0] - l * .55, 0, 0]; T.shinL = [T.shinL[0] + l * 1.1, 0, 0]; T.shinR = [T.shinR[0] + l * 1.1, 0, 0]; T.spine = [T.spine[0] + l * .3, T.spine[1], T.spine[2]]; }      // knees take a landing
   if (st.hurt > 0) { T.spine[0] -= st.hurt * .45; T.head[0] -= st.hurt * .3; }
   if (st.dead) { const d = clamp(st.dead, 0, 1), e = d * d * (3 - 2 * d); brx = -e * (Math.PI / 2); by = e * .12; bz = e * .5; T.armL = [-.2, 0, 1.3 * e]; T.armR = [-.2, 0, -1.3 * e]; T.legL = [-.15, 0, .2 * e]; T.legR = [.1, 0, -.2 * e]; T.shinL = [.2, 0, 0]; T.shinR = [.4 * e, 0, 0]; T.head = [0, .4 * e, 0]; T.spine = [0, 0, 0]; rate = 20; }
   if (st.sleep) { brx = -Math.PI / 2; by = (st.bedY || .45) + .1; bz = .8; T.armL = [0, 0, .25]; T.armR = [0, 0, -.25]; T.legL = [0, 0, .06]; T.legR = [0, 0, -.06]; T.shinL = Z3; T.shinR = Z3; T.spine = Z3; T.head = [0, .3, 0]; }
@@ -280,8 +285,12 @@ export function animate(m, dt, st) {
   const bd = m.body, kb = st.act?.name === 'roll' ? 1 : 1 - Math.exp(-12 * dt);
   bd.position.y += (by - bd.position.y) * kb; bd.rotation.x += (brx - bd.rotation.x) * kb; bd.rotation.z += (brz - bd.rotation.z) * kb;
   bd.position.z += (bz - bd.position.z) * kb;
+  { const sy = st.dead || st.sleep || st.act?.name === 'roll' ? 1 : 1 - (p.land || 0) * .1 + (st.air ? .045 : 0), ks = 1 - Math.exp(-18 * dt); bd.scale.y += (sy - bd.scale.y) * ks; const sx = 1 / Math.sqrt(bd.scale.y); bd.scale.x = bd.scale.z = sx; }      // a squash on landing, a stretch in the air
   // the face
-  let f = 'open'; p.blink -= dt; if (p.blink < 0) { if (p.blink < -.11) p.blink = 1.5 + Math.random() * 3.5; f = 'shut'; }
+  let f = 'open'; p.blink -= dt; if (p.blink < 0) { if (p.blink < -.11) p.blink = Math.random() < .2 ? .16 : 1.5 + Math.random() * 3.5; f = 'shut'; }
+  { const ue = m.face?.material.uniforms.uEye; if (ue) { const E = p.eye || (p.eye = { x: 0, y: 0, tx: 0, ty: 0, t: 1, go: m.face.material.uniforms.uMap.value.eyes?.go ?? .03 }); E.t -= dt;      // the eyes go first; the head follows
+      if (st.look && !st.act) { E.tx = clamp(st.look * 1.4, -1, 1) * E.go; E.ty = 0; } else if (st.talk || st.act || st.sneak) { E.tx = E.ty = 0; } else if (E.t < 0) { E.t = .7 + Math.random() * 2.8; const r = Math.random() < .5; E.tx = r ? 0 : (Math.random() - .5) * 1.7 * E.go; E.ty = r ? 0 : (Math.random() - .5) * .5 * E.go; }
+      const ke = 1 - Math.exp(-24 * dt); E.x += (E.tx - E.x) * ke; E.y += (E.ty - E.y) * ke; ue.value.set(E.x, E.y); } }
   if (st.talk) { p.talkT += dt; f = ['talk1', 'open', 'talk2', 'talk1'][Math.floor(p.talkT * 7) % 4]; }
   if (st.work === 'sing') f = Math.floor(p.t * 2.5) % 2 ? 'talk2' : 'talk1';
   if (st.act && st.act.name !== 'pickup' && st.act.name !== 'roll') f = 'angry'; if (st.mood) f = st.mood; if (st.hurt > .15) f = 'hurt'; if (st.dead || st.sleep) f = 'sleep';

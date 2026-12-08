@@ -99,10 +99,8 @@ function eye(g, x, y, f, st, side) {
   const sq = st === 'angry' ? .78 : 1;
   g.fillStyle = '#fff'; g.beginPath(); g.ellipse(x, y, rx, ry * sq, 0, 0, TAU); g.fill();
   g.save(); g.beginPath(); g.ellipse(x, y, rx, ry * sq, 0, 0, TAU); g.clip();
-  const ix = x + (st === 'angry' ? 0 : 0), iy = y + 1.5;
-  g.fillStyle = f.iris || '#3d7a3a'; g.beginPath(); g.ellipse(ix, iy, rx * .68, ry * .74, 0, 0, TAU); g.fill();
-  g.fillStyle = '#16100e'; g.beginPath(); if (f.kind === 'varr') g.ellipse(ix, iy, rx * .2, ry * .6, 0, 0, TAU); else g.ellipse(ix, iy + 1, rx * .38, ry * .46, 0, 0, TAU); g.fill();
-  g.fillStyle = '#fff'; g.beginPath(); g.arc(ix - rx * .28, iy - ry * .36, rx * .22, 0, TAU); g.fill();
+  // the iris is not painted: the white is marked (alpha three-quarters) and the face shader draws the iris inside the mark, wherever the eyes are looking
+  g.globalCompositeOperation = 'destination-out'; g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.ellipse(x, y, rx, ry * sq, 0, 0, TAU); g.fill(); g.globalCompositeOperation = 'source-over';
   // heavy lid
   const lid = (f.lid || 0) * ry * .7 + (st === 'angry' ? ry * .25 : 0); if (lid > 0) { g.fillStyle = f.skinDark || '#c98f6a'; g.fillRect(x - rx - 2, y - ry * sq - 2, rx * 2 + 4, lid + 2); }
   g.restore();
@@ -154,6 +152,7 @@ export function faceTex(f) {
     g.restore();
   });
   const tex = new THREE.CanvasTexture(c); tex.minFilter = THREE.LinearFilter; tex.magFilter = THREE.LinearFilter; tex.generateMipmaps = false;
+  { const k = f.kind || 'human'; if (!['skull', 'wraith', 'sack', 'grael'].includes(k)) { const s = f.eye || 1, rx = 14.5 * s, ry = 18 * s * (1 - (f.lid || 0) * .25); tex.eyes = { p: [27.5 * (f.gap || 1) / FW, 1 - 58.5 / FW, rx * .68 / FW, ry * .74 / FW], iris: f.iris || '#3d7a3a', pup: k === 'varr' ? [.29, .81] : [.56, .62], go: (rx - rx * .68) / FW }; } }
   faceCache.set(key, tex); return tex;
 }
 export const FACE_FRAME = { open: 0, shut: 1, talk1: 2, talk2: 3, angry: 4, hurt: 5, happy: 6, sleep: 7 };
