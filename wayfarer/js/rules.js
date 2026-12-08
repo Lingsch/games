@@ -13,7 +13,7 @@ export function newGame(o) {
   setState({ v: 1, name: o.name || 'Wayfarer', people: o.people, calling: o.calling, maj, look: o.look || {}, clock: 8 * 60, cell: 'vale', pos: { x: 2, z: 62, yaw: Math.PI },
     base: { hp: pe.hp, mp: pe.mp, st: pe.st }, hp: pe.hp, mp: pe.mp, st: pe.st, lvl: 1, lvlPts: 0, lvlReady: false, skills, inv: [], eq: {}, gold: 30, spells: ca.spells.slice(), spell: ca.spells[0] || null, hot: [],
     fx: [], bounty: 0, quests: {}, journal: [], fac: {}, npc: {}, world: { picked: {}, cont: {}, taken: {}, unlocked: {}, dead: {}, lampsOut: {}, found: {}, ways: {}, flags: {}, drops: [] },
-    ingr: {}, books: {}, runed: {}, powerDay: 0, mark: null, stats: { kills: 0, stolen: 0, murders: 0, jailed: 0 }, opts: {} });
+    ingr: {}, books: {}, runed: {}, powerDay: 0, mark: null, stats: { kills: 0, stolen: 0, murders: 0, jailed: 0 }, opts: deviceOpts() });
   for (const k of ca.kit) Array.isArray(k) ? addItem(k[0], k[1]) : addItem(k, 1);
   addItem('f_bread', 2); addItem('torch', 1);
   for (const e of S.inv.slice()) { const d = ITEMS[e.id]; if (d.type === 'weapon' && !S.eq.weapon && !d.tool) equip(e.id, true); else if (d.type === 'shield' && !ITEMS[S.eq.weapon]?.twoH) equip(e.id, true); else if (d.type === 'armor' && !S.eq[d.slot]) equip(e.id, true); else if (d.type === 'ammo') S.eq.ammo = e.id; }
@@ -21,7 +21,10 @@ export function newGame(o) {
 }
 export function save() { const p = G.player; if (p) { S.hp = p.hp; S.mp = p.mp; S.st = p.st; S.fx = p.fx.map(f => ({ id: f.id, mag: f.mag, t: f.t, a: f.a || 0 })); S.pos = { x: +p.x.toFixed(2), z: +p.z.toFixed(2), yaw: +p.yaw.toFixed(2) }; S.cell = G.cell?.id || 'vale'; if (G.cell && !G.cell.outdoor) S.pos.out = G.cell.backTo; }
   try { localStorage.setItem(KEY, JSON.stringify(S)); return true; } catch (e) { console.warn('save failed', e); return false; } }
-export function load() { try { const t = localStorage.getItem(KEY); if (!t) return false; const o = JSON.parse(t); if (!o || !o.skills) return false; o.world.drops = o.world.drops || []; o.runed = o.runed || {}; setState(o); return true; } catch (e) { console.warn('load failed', e); return false; } }
+export function load() { try { const t = localStorage.getItem(KEY); if (!t) return false; const o = JSON.parse(t); if (!o || !o.skills) return false; o.world.drops = o.world.drops || []; o.runed = o.runed || {}; o.opts = { ...(o.opts || {}), ...deviceOpts() }; setState(o); return true; } catch (e) { console.warn('load failed', e); return false; } }
+const OPTS = 'wayfarer-opts';
+export const deviceOpts = () => { try { return JSON.parse(localStorage.getItem(OPTS) || '{}') || {}; } catch (e) { return {}; } };
+export const keepOpts = () => { try { localStorage.setItem(OPTS, JSON.stringify(S.opts || {})); } catch (e) { /* no storage: the setting lasts for this visit */ } };
 export const hasSave = () => { try { return !!localStorage.getItem(KEY); } catch (e) { return false; } };
 
 // ---------- skills ----------
