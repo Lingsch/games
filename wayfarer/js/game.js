@@ -310,7 +310,8 @@ function updateCamera(dt) {
   let lift = 0;       // outdoors a wall behind you pulls the view in, and lifts it so your own head is not all you see; underground the view stays high, over the walls
   if (c.outdoor) { for (let s = 1.7; s < d; s += .5) if (c.col.blocked(camT.x, camT.z, camT.x + dx * s, camT.z + dz * s)) { d = Math.max(1.5, s - .9); break; } camD = d < camD ? d : damp(camD, d, 5, dt); d = camD; if (d < 2.8) lift = (2.8 - d) * 1.15; }
   let cx = camT.x + dx * d, cy = camT.y + dy * d + lift, cz = camT.z + dz * d; if (c.outdoor) { const gy = c.hgt(cx, cz) + .45; if (cy < gy) cy = gy; if (c.water != null && cy < c.water + .3) cy = c.water + .3; }
-  cam.position.set(cx, cy, cz); cam.lookAt(camT.x, camT.y, camT.z); U.uCamPos.value.copy(cam.position);
+  cam.position.set(cx, cy, cz); if (G.shake > 0) { G.shake = Math.max(0, G.shake - dt * 2.6); const k = G.shake * G.shake * .2; cam.position.x += (Math.random() - .5) * k; cam.position.y += (Math.random() - .5) * k; cam.position.z += (Math.random() - .5) * k; }      // a jolt when you are hit hard
+  cam.lookAt(camT.x, camT.y, camT.z); U.uCamPos.value.copy(cam.position);
 }
 function updateLights(dt) {
   clearLights(); const p = G.player, c = G.cell, L = [], fl = .92 + Math.sin(G.time * 11) * .05 + Math.sin(G.time * 23.7) * .04;

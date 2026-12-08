@@ -1,6 +1,6 @@
 // Wayfarer: the Vale talking to itself. People standing near each other pass the time of day, and people near you
 // notice what you are doing: creeping about, keeping odd company, carrying a pig, standing next to somebody dead.
-import { S, G, X, pick, hourOf } from './core.js';
+import { S, G, X, pick, hourOf, dayOf } from './core.js';
 import * as R from './rules.js';
 import * as Gm from './game.js';
 import { env } from './world.js';
@@ -39,11 +39,19 @@ function react() {
     if (d < 6 && st('bones') === 100 && Math.random() < .12 && say('fame', ['That is the one who went down the Ossuary.', 'Mind yourself. That one opened the Ossuary and walked out.'], 900)) return;
   }
 }
+// with a big enough price on your head, somebody comes to collect it: once a day at most, out in the country
+let tH = 30;
+function hunters() {
+  const p = G.player, w = S.world.flags; if (!G.cell.outdoor || S.bounty < 400 || w.hunterDay === dayOf() || Math.hypot(p.x, p.z) < 110 || G.threat || Math.random() > .3) return;
+  w.hunterDay = dayOf(); let first = null; for (let i = 0; i < 2; i++) { const a = p.yaw + Math.PI + (i - .5) * .7, q = Gm.safeSpot(p.x + Math.sin(a) * 22, p.z + Math.cos(a) * 22), m = Gm.spawnMob('hunter', q.x, q.z, {}); m.hostilePC = true; m.ai.tgt = p; first = first || m; }
+  Gm.bark(first, pick(['The Warden sends her regards.', `${S.bounty} coin, walking about loose. Not for long.`, 'Nothing personal. It is a very good price.']));
+}
 function tick(dt) {
   if (!G.player || G.menu || !G.cell) return; cool -= dt;
   for (let i = later.length - 1; i >= 0; i--) { const l = later[i]; l.t -= dt; if (l.t <= 0) { later.splice(i, 1); if (ok(l.e) && G.ents.includes(l.e)) Gm.bark(l.e, l.text); } }
   tC -= dt; if (tC <= 0) { tC = 8 + Math.random() * 10; chatter(); }
   tR -= dt; if (tR <= 0) { tR = 1.1; if (cool <= 0) react(); }
+  tH -= dt; if (tH <= 0) { tH = 20; hunters(); }
 }
 const tick0 = X.questTick; X.questTick = dt => { tick0?.(dt); tick(dt); };
-X.lifeTest = { chatter, react, later };      // a handle for tests
+X.lifeTest = { chatter, react, later, hunters };      // a handle for tests
