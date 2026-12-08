@@ -22,18 +22,18 @@ const near = (q, r = 7) => Math.hypot(G.player.x - q.x, G.player.z - q.z) < r;
 const inWin = ([a, b]) => { const h = hourOf(); return h >= a && h < b; };
 // each: who, when they will start, the six steps. Choices: good (advances), soft (advances, remembered), bad (ends)
 export const ROM = {
-  moth: { want: 'j_ring_silver', date: { cell: 'vale', x: -14, z: 229, yaw: Math.PI, hours: [21, 24], where: 'the end of Dunmere pier, after dark' },
+  moth: { want: 'j_ring_silver', date: { cell: 'vale', x: -14, z: 229, yaw: Math.PI, hours: [21, 24], where: 'Dunmere dock, after dark' },
     talk: ['Tell me about your mother', ['She could walk across a gravel yard without a sound. She taught me the Sallow way: you do not take what you need, you take what nobody will miss.', 'The Watch did not see it that way. She died in the cells two winters back. A cough. Nobody came.'],
       [['I am sorry. She sounds like someone worth knowing.', 'good', 'She was. You would have liked her. She would have robbed you blind and you would have thanked her.'], ['She taught you well. You are hard to look away from.', 'good', 'That is a very bad line. ...Say it again some time.'], ['Thieves end up in cells.', 'bad', 'Get out of my Cellars.']]],
     ask: ['There is a silver ring at Odda\'s. Not to steal. I want to have something bought, once, with money, and see what it feels like. I have not got the money.', 'Do not steal it. I will know.'],
     got: ['Bought. You actually bought it. ...It feels strange. Good strange.', 'I am going to wear it and look at it and not tell anyone why.'],
     gotStolen: ['This is stolen. I can tell; I can always tell. ...It is still the nicest thing anyone has done. Idiot.'],
-    dateAsk: ['Meet me tomorrow night. The end of Dunmere pier, after dark. Nobody goes there. Nobody looks.'],
+    dateAsk: ['Meet me tomorrow night, at Dunmere dock, by the water. Nobody goes there after dark. Nobody looks.'],
     dateLines: ['You came. I was going to pretend I was not waiting.', 'Look. The lake holds the stars still. Out here nobody is watching me. Except you. I do not mind that.'],
     dateChoice: [['Sit with her and say nothing.', 'good', 'She leans on your shoulder. Neither of you says anything for a long time. It is the best conversation you have had in weeks.'], ['Kiss her.', 'good', 'She kisses you back, then laughs at herself, then does it again.']],
     trouble: ['Mags wants me to do a house in Hollin. The family will be home. She says it is easy money.', 'I do not do houses with people in. My mother never did. But Mags is the only one who ever fed me.'],
     troubleChoice: [['Do not do it. I will square it with Mags.', 'good', 'You would do that? ...All right. I will tell her no. You tell her the rest.'], ['You have to stand on your own some time. Tell her no yourself.', 'soft', 'You are right. I hate that you are right. I am going to go and be brave now. Do not watch.'], ['A job is a job.', 'bad', 'Then you do not know me at all.']],
-    confess: ['I keep thinking about the pier. I am bad at this. I steal things; I do not say things.', 'I love you. There. Somebody take it back before it gets stolen.'],
+    confess: ['I keep thinking about the dock. I am bad at this. I steal things; I do not say things.', 'I love you. There. Somebody take it back before it gets stolen.'],
     yes: 'Good. Good. Nobody tell Mags; she will want a cut.', no: 'Right. Fine. I am still going to watch your back. I just will not enjoy it as much.',
     propose: ['An amulet. For me. Ask me properly, then.'], accept: 'Yes. Yes, you idiot. The Temple, tomorrow, noon, before I come to my senses.',
     vow: 'I promise to steal nothing of yours except the covers. And to come back. Every time. That one is the real one.',
