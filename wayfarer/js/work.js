@@ -101,7 +101,9 @@ topic('maren', 'A blessing', () => S.fac.temple >= 1 && W('temple').bless !== da
 X.fineCut = () => 1 - .15 * rankOf('watch');                                      // the Watch looks after its own
 X.hireCost = n => Math.round(n.hire * (n.faction === 'gilded' && rankOf('gilded') >= 2 ? .5 : 1));
 const SALUTE = { watch: ['{r}.', 'Quiet watch so far, {r}.', 'The Warden speaks well of you, {r}. She does not do that.'], gilded: ['One of ours. Good.', 'The Hand pays. You would know.'] };
-const greet0 = X.greet; X.greet = k => { const n = NPCS[k], f = n?.faction, r = f && HOUSES[f] ? rankOf(f) : 0; if (r > 0 && SALUTE[f] && HOUSES[f].boss !== k && Math.random() < .6) return pick(SALUTE[f]).replace('{r}', HOUSES[f].ranks[r - 1]); return greet0?.(k) || null; };
+const HAIL = { ilse: ['{r}. Report.', 'Make it quick, {r}. Same as always.'], maren: ['{r}. The side door still sticks.', 'Sit, {r}. Nobody ever does.'], wenlock: ['Lamps lit, {r}?', 'Counted them on your way in, {r}? Good.'], thorne: ['My {r}. What have you brought me?', 'The Hand is glad to see its {r}. Gladness is free.'], ansel: ['{r}. Quietly, please.', 'Not so loud, {r}. They are sleeping. For now.'] };
+const greet0 = X.greet; X.greet = k => { const told = greet0?.(k); if (told) return told; const n = NPCS[k], f = n?.faction, r = f && HOUSES[f] ? rankOf(f) : 0; if (r <= 0) return null; const nm = HOUSES[f].ranks[r - 1];
+  if (HOUSES[f].boss === k) return HAIL[k] && Math.random() < .5 ? pick(HAIL[k]).replace('{r}', nm) : null; return SALUTE[f] && Math.random() < .6 ? pick(SALUTE[f]).replace('{r}', nm) : null; };
 // for the journal
 X.workList = () => active().map(([h, j]) => ({ name: `Work for ${HOUSES[h].n}`, text: isDone(j) ? `${j.log} Done: ${nm(HOUSES[h].boss)} is waiting to pay.` : `${j.log} ${need(j) > 1 ? `${count(j)} of ${need(j)}.` : ''}` }));
 X.standing = () => Object.keys(HOUSES).filter(h => rankOf(h) > 0 || W(h).done > 0).map(h => ({ n: HOUSES[h].n, rank: rankOf(h) ? HOUSES[h].ranks[rankOf(h) - 1] : 'no rank', done: W(h).done }));
