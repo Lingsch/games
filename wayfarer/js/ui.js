@@ -95,7 +95,7 @@ export function initInput() {
 // ---------- HUD ----------
 let hotDirty = true, lastFocus = undefined, lastClock = '', fxT = 0, lastW = {}, cmpCtx = null;
 export const markHot = () => { hotDirty = true; };
-const MAPN = { halwick: 'Halwick', hollin: 'Little Hollin', graveyard: 'The Old Graveyard', mill: "Haskett's Mill", tower: "Ashlar's Tower", raid: 'The Gilt Camp', ossuary: 'The Ossuary', folly: "Thorne's Folly", dock: 'Dunmere Dock', stones: 'The Standing Stones', varr: 'The Varr Camp', grael: 'The Grael Traders', sallow: 'The Marsh Lamps', shrine: 'Shrine of the Four', wolfden: 'A Wolf Den', hollowoak: 'The Hollow Oak', mines: 'The Mines under the Waste', islet: "Pearler's Rock", beastgraves: 'The Beast-Graves' };
+export const MAPN = { halwick: 'Halwick', hollin: 'Little Hollin', graveyard: 'The Old Graveyard', mill: "Haskett's Mill", tower: "Ashlar's Tower", raid: 'The Gilt Camp', ossuary: 'The Ossuary', folly: "Thorne's Folly", dock: 'Dunmere Dock', stones: 'The Standing Stones', varr: 'The Varr Camp', grael: 'The Grael Traders', sallow: 'The Marsh Lamps', shrine: 'Shrine of the Four', wolfden: 'A Wolf Den', hollowoak: 'The Hollow Oak', mines: 'The Mines under the Waste', islet: "Pearler's Rock", beastgraves: 'The Beast-Graves' };
 export const placeName = k => MAPN[k] || k;
 X.found = k => { X.toast(`Found: ${placeName(k)}`, 'quest'); X.sfx?.('quest'); };
 const setW = (id, v) => { v = Math.round(clamp(v, 0, 1) * 200) / 2; if (lastW[id] !== v) { lastW[id] = v; $(id).style.width = v + '%'; } };

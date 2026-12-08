@@ -18,6 +18,8 @@ import './throwstick.js';
 import './kites.js';
 import './wind.js';
 import './bell.js';
+import './post.js';
+import './auction.js';
 import './audio.js';
 
 const fade = $('fade');

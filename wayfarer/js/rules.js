@@ -95,6 +95,7 @@ export function useItem(id) {
   if (d.use === 'camp') return !!X.makeCamp?.();
   if (d.use === 'throw') return !!X.throwVarr?.();
   if (d.use === 'reed') return !!X.windReed?.();
+  if (d.use === 'spyglass') return !!X.spyglass?.();
   if (d.type === 'weapon' || d.type === 'shield' || d.type === 'armor' || d.type === 'ammo' || d.use === 'torch') { equip(id); return true; }
   return false;
 }

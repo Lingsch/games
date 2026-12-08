@@ -415,7 +415,7 @@ function leaveBoat() {
 function boatStep(dt, dx, dz, mag) {
   const p = G.player, c = G.cell, b = S.world.boat; if (!b || !c.boat) { p.boat = false; return; }
   const off = mag > .1 ? angDiff(b.yaw, Math.atan2(dx, dz)) : 0; b.yaw += off * Math.min(1, dt * 1.7);
-  const fx = Math.sin(b.yaw), fz = Math.cos(b.yaw), top = mag > .1 ? mag * 5.6 * (1 + .3 * Math.cos(angDiff(b.yaw, WIND.yaw))) * Math.max(.2, Math.cos(off)) : 0; let v = G.boatV || 0; v = damp(v, top, top > v ? 1.3 : .8, dt);
+  const fx = Math.sin(b.yaw), fz = Math.cos(b.yaw), top = mag > .1 ? mag * 5.6 * (S.world.flags.newSail ? 1.15 : 1) * (1 + .3 * Math.cos(angDiff(b.yaw, WIND.yaw))) * Math.max(.2, Math.cos(off)) : 0; let v = G.boatV || 0; v = damp(v, top, top > v ? 1.3 : .8, dt);
   const nx = b.x + fx * v * dt, nz = b.z + fz * v * dt;
   if (boatFits(c, nx, nz) && boatFits(c, nx + fx * 1.6, nz + fz * 1.6)) { b.x = nx; b.z = nz; } else { if (v > 2) { X.sfx?.('land'); G.shake = Math.max(G.shake || 0, .35); } v = 0; }      // aground: a bump and a stop
   G.boatV = v; if (v > 1.6 && Math.random() < dt * v * 1.2) V.splash(b.x - fx * 2 + (Math.random() - .5) * .5, c.water ?? 0, b.z - fz * 2 + (Math.random() - .5) * .5, 1);

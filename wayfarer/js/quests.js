@@ -428,6 +428,12 @@ topic('maren', 'The Dunmere bell', () => has('x_bell') && !flag('bellHung') && !
 topic('bryn', 'A bell', () => has('x_bell') && !flag('bellHung') && !flag('bellSold'), ['A bell. A whole bell. Where would anybody even...', 'I know a man in Saltmarrow who collects church furniture. Ninety coin, and do not tell Maren.'], null, () => [
   { t: 'Ninety, then.', then: () => { R.removeItem('x_bell', 1); pay(90); setFlag('bellSold'); set('bell', 100); return { lines: ['It goes out on the coast cart. Ring once for me.'] }; } },
   { t: 'No.', then: () => null }]);
+// the post (post.js)
+topic('dapple', 'Any post for me?', () => (X.postWaiting?.() || 0) > 0, () => { const n = X.postWaiting?.() || 0; return [n === 1 ? 'One for you. Light. Probably words.' : `${n} for you. One of them is heavy.`, 'Read them somewhere dry. I carried them through a bog.']; }, () => { X.takePost?.(); });
+{ const g0 = GREET.dapple; GREET.dapple = () => (X.postWaiting?.() ? 'Post for you. Do not tell me what is in it. Tell me what is in it.' : null) || (g0 ? g0() : null); }
+// the Fair auction (auction.js)
+topic('marta', 'The fair auction', () => !!X.aucOpen?.(), () => X.aucIntro(), null, () => X.aucOpts?.() || []);
+topic('aldous', 'A new sail', () => has('x_newsail') && !flag('newSail'), ['Saltmarrow cloth. Now she will go.', 'I will rig it tonight. You can watch, if you like watching an old man swear at rope.'], () => { R.removeItem('x_newsail', 1); setFlag('newSail'); disp('aldous', 15); });
 // ---------- the other tinker ----------
 topic('gant', 'The other tinker?', () => true, ['My brother Ambrose was the tinker. He had the good cart, the good pitch and the good coat. A bear has all three now.', 'He sold a man a kettle with no bottom and called it a strainer. The bear did the Vale a favour, and I will not hear it said outside the family.']);
 topic('gant', 'Old Redeye is dead', () => st('redeye') >= 20 && !flag('gantTold'), ['Is he? Then I am the tinker now, and not the other one. That is a promotion.', 'Here. Ambrose made these. They work, which is how you can tell it was an accident.'], () => { setFlag('gantTold'); give('k_whet', 2); give('lockpick', 4); disp('gant', 15); });
