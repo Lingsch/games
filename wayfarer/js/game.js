@@ -309,6 +309,8 @@ function updateLights(dt) {
   for (const f of c.fires) { const d = Math.hypot(f.x - p.x, f.z - p.z); if (d < 36) L.push([d, f.x, f.y + .4, f.z, 10, f.c || [1, .62, .28]]); }
   if (c.outdoor) { const n = env.night; for (const q of c.lamps) { const lit = !S.world.lampsOut[q.id]; q.flame.visible = lit && n > .15; if (!lit || n < .25) continue; const d = Math.hypot(q.x - p.x, q.z - p.z); if (d < 32) L.push([d + 3, q.x, q.y, q.z, 9.5, [.95 * n, .78 * n, .45 * n]]); } }
   L.sort((a, b) => a[0] - b[0]); for (const l of L.slice(0, 3)) addLight(l[1], l[2], l[3], l[4], l[5][0] * fl, l[5][1] * fl, l[5][2] * fl);
+  if (c.outdoor && env.rain > .05) for (let i = 0; i < 2; i++) if (Math.random() < env.rain) { const x = p.x + (Math.random() - .5) * 18, z = p.z + (Math.random() - .5) * 18, y = c.hgt(x, z); if (y > (c.water || -99)) V.drip(x, y, z); }
+  X.rain?.((env.rain || 0) * (c.outdoor ? 1 : .3));
   if (c.outdoor) { tWind -= dt; if (tWind <= 0) { tWind = 1.4 + Math.random() * 3.2; const a = Math.random() * TAU, r = 7 + Math.random() * 20; V.wind(p.x + Math.sin(a) * r - 4, p.y + 1.5 + Math.random() * 5, p.z + Math.cos(a) * r - 3); if (Math.random() < .5) V.leaf(p.x + Math.sin(a) * r * .6, p.y + 4, p.z + Math.cos(a) * r * .6); } }
   tSmoke -= dt; if (tSmoke <= 0) { tSmoke = .55; for (const e of c.emit) if (Math.hypot(e.x - p.x, e.z - p.z) < 110) V.smoke(e.x, e.y, e.z); }
   tFire -= dt; if (tFire <= 0) { tFire = .09; for (const f of c.fires) if (Math.hypot(f.x - p.x, f.z - p.z) < 30) V.fire(f.x, f.y, f.z, .5, f.c); if (S.eq.light === 'torch' && p.model.mounts.off) V.fire(p.x + Math.sin(p.yaw + 1.2) * .35, p.y + 1.55 * p.model.L.h, p.z + Math.cos(p.yaw + 1.2) * .35, .3); }

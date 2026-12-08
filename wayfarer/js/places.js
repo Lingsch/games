@@ -8,6 +8,7 @@ import { TILE } from './atlas.js';
 import { hgt, flat, paintGround, clears, CGrid, ROADS, BRIDGE, addPlant, PR, WH, plantMesh, roadDist } from './world.js';
 import { ITEMS } from './data.js';
 import { weaponMesh, shieldMesh } from './chars.js';
+import { buildBeast } from './creatures.js';
 
 const STONE = [0x8f94a2, 0xc2c7d2], WOOD = [0x6c4629, 0x9a6a3c], DARKW = [0x4e3220, 0x74502e];
 // ---------- small things, drawn at the builder's current spot ----------
@@ -115,6 +116,7 @@ function container(kind, loot, x, z, yaw, o = {}) { const fn = kind === 'chest' 
 // a loose thing lying in the world that can be picked up (or stolen)
 export function itemMesh(id) {
   const it = ITEMS[id], gb = new GB(); if (!it) return new THREE.Mesh(new THREE.BoxGeometry(.2, .2, .2), M.char);
+  if (id === 'x_piglet') return buildBeast('pig', { s: .5, col: 0x9a6a48, belly: 0xd8b890 }).root;
   if (it.type === 'weapon') { const m = weaponMesh(it.look, M.char); m.rotation.z = Math.PI / 2; m.position.y = .04; const g = new THREE.Group(); g.add(m); return g; }
   if (it.type === 'shield') { const m = shieldMesh(it.look, M.char); m.rotation.x = -Math.PI / 2 + .2; m.position.y = .1; const g = new THREE.Group(); g.add(m); return g; }
   if (it.type === 'potion') { const c = it.fx[0][0] === 'heal' ? 0xe8504a : it.fx[0][0] === 'mana' ? 0x4a9ae8 : it.fx[0][0] === 'stam' ? 0x5ac85a : 0xb48cff; gb.sph(.08, 7, 6, { p: [0, .08, 0], col: c }); gb.cyl(.03, .03, .08, 5, { p: [0, .18, 0], col: 0xe8e0d0 }); gb.cyl(.035, .035, .03, 5, { p: [0, .23, 0], col: 0x8a5a2a }); }
@@ -222,7 +224,7 @@ function farm(key, name, fk, crop, owner, o = {}) {
 function buildCountry() {
   farm('farmN', 'Hartley Farm', 'farmN', 'turnip', 'hartley'); farm('farmW', 'Shrine Road Farm', 'farmW', 'wheat', 'barrow', { roof: 0xc8a040 }); farm('farmW2', 'Upper Farm', 'farmW2', 'wheat', 'ysolde'); farm('farmS', 'South Pasture', 'farmS', null, 'colm', { roof: 0xb8904a });
   { const f = flat('sty'); stat(g => { for (let k = 0; k < 4; k++) { g.push(0, 0, 0, k * Math.PI / 2); g.push(-2.25, 0, 4.5); P.fence(g, 4.5); g.pop(); g.push(2.25, 0, 4.5); P.fence(g, 4.5); g.pop(); g.pop(); } }, f.x, f.z, 0, 0); paintGround(f.x, f.z, 4.5, 4.5, 0, 0x8a6a48, 1);
-    for (const [x, z, y] of [[0, 4.5, 0], [0, -4.5, 0], [4.5, 0, Math.PI / 2], [-4.5, 0, Math.PI / 2]]) cell.col.add({ x: f.x + x, z: f.z + z, hw: 4.6, hd: .12, yaw: y, low: true }); cell.spots.sty = { x: f.x, z: f.z }; }
+    for (const [x, z, y] of [[0, 4.5, 0], [0, -4.5, 0], [4.5, 0, Math.PI / 2], [-4.5, 0, Math.PI / 2]]) cell.col.add({ x: f.x + x, z: f.z + z, hw: 4.6, hd: .12, yaw: y, low: true }); cell.spots.sty = { x: f.x, z: f.z }; placeItem(cell, 'x_piglet', f.x + 1.4, hgt(f.x + 1.4, f.z - 1), f.z - 1, { owner: 'barrow', id: 'piglet' }); }
   // the mill on the Hollin, with its wheel
   { const f = flat('mill'), b = building('mill', "Haskett's Mill", f.x, f.z, -1.1, { w: 8, d: 7, floors: 2, style: 'stone', roof: 0xa8482f, owner: 'haskett', kind: 'mill' });
     const gb = cell.gb; gb.push(f.x - 5.6, f.y + 1.6, f.z + 2.9, -1.1); for (let i = 0; i < 8; i++) { gb.box(.14, 5.2, .14, { r: [i * Math.PI / 8, 0, 0], col: DARKW }); gb.box(1.3, .08, .6, { p: [0, Math.cos(i * Math.PI / 4) * 2.5, Math.sin(i * Math.PI / 4) * 2.5], r: [i * Math.PI / 4, 0, 0], col: WOOD }); }
@@ -259,7 +261,7 @@ function buildCountry() {
     for (let i = 0; i < 10; i++) { const a = i / 10 * TAU; stat(g => P.pillar(g, 3 + (i * 7 % 4), i % 3 === 0), f.x + Math.sin(a) * 15, f.z + Math.cos(a) * 15, a, .7); }
     gb.push(f.x, f.y - .1, f.z, .3); gb.cyl(7, 7.6, 1.2, 14, { p: [0, .6, 0], col: STONE, tile: TILE.crypt, uvS: .4 }); gb.box(4.5, 3.6, 5, { p: [0, 3, -1], col: [0x7d8291, 0xb4b9c6], tile: TILE.crypt, uvS: .4 }); gb.box(5.2, .6, 5.6, { p: [0, 5.0, -1], col: 0x9aa0ae });
     gb.plane(1.8, 2.6, { p: [0, 2.5, 1.53], col: 0x5a5a68, tile: TILE.door, uvFit: 1 }); gb.box(2.6, .3, .3, { p: [0, 2.6, 1.7], r: [0, 0, .5], col: 0xb8483a }); gb.box(2.6, .3, .3, { p: [0, 2.6, 1.7], r: [0, 0, -.5], col: 0xb8483a }); gb.pop();
-    cell.col.add({ x: f.x, z: f.z, r: 7.3 }); cell.objs.push({ kind: 'sealed', x: f.x + .8, y: f.y + 1.2, z: f.z + 2.6, r: 5, name: 'The Ossuary (sealed by the Watch)', id: 'ossuary' }); /*OSSDOOR*/ cell.spots.ossuary = { x: f.x, z: f.z }; }
+    cell.col.add({ x: f.x, z: f.z, r: 7.3 }); cell.objs.push({ kind: 'door', x: f.x + .8, y: f.y + 1.2, z: f.z + 2.6, r: 6.6, to: 'ossuary', name: 'The Ossuary', lock: 5, lockId: 'd_ossuary', key: 'k_ossuary', sealed: 'ossOpened' }); cell.spots.ossuary = { x: f.x, z: f.z }; }
   // Thorne's Folly: half a tower and a lot of scaffolding
   { const f = flat('folly'), gb = cell.gb; gb.push(f.x, f.y - .2, f.z); gb.cyl(4.2, 4.8, 7, 12, { p: [0, 3.5, 0], col: [0xc8b88a, 0xf4e8c0], tile: TILE.stone, uvS: .4 }); gb.cyl(3.9, 4.2, 2.2, 12, { p: [0, 8.1, 0], col: 0xf4e8c0, tile: TILE.stone, uvS: .4, def: v => { if (v.y > 0) v.y -= Math.abs(Math.sin(Math.atan2(v.z, v.x) * 2.5)) * 1.6; } });
     for (let i = 0; i < 6; i++) { const a = i * 1.05; gb.cyl(.08, .08, 9, 5, { p: [Math.cos(a) * 5.4, 4.5, Math.sin(a) * 5.4], col: WOOD }); if (i < 5) gb.box(5.6, .1, 1, { p: [Math.cos(a + .52) * 5.2, 3 + (i % 2) * 3, Math.sin(a + .52) * 5.2], r: [0, -a - .52 + Math.PI / 2, 0], col: WOOD, tile: TILE.planks, uvS: 1 }); }
@@ -407,14 +409,14 @@ export function buildMines() {
 // ---------- the Ossuary: the war ruin the third article sealed, and what has gone on inside it since ----------
 const OSS = ['########################', '#E...#########.....#####', '#....#.......#..c..#####', '#....#.#####.#.....#####', '##.###.#...#.###.#######', '##.....#.a.#.....#######', '######.#...#.###########', '######.##.##.#....######', '#......##.##.#.MM.######', '#.cc...##.##...MM.######', '#......##.#####...######', '####.####.#####.########', '####.####.......########', '####.##########.########', '#....#######......######', '#.w..#######..B...######', '#....#######......######', '############......######', '########################'];
 export function buildOssuary() {
-  const c = newCell('ossuary', 'The Ossuary', { fog: '#06070c', near: 17, far: 52, sun: [.62, .7, .92], shade: [.23, .25, .4] }), gb = c.gb = new GB(), S4 = 4, rows = OSS.length, cols = OSS[0].length; c.dungeon = true; c.mobs = [];
-  const at = (i, j) => (OSS[j] || '')[i] || '#', floor = (i, j) => at(i, j) !== '#', px = i => (i - cols / 2) * S4 + 2, pz = j => (j - rows / 2) * S4 + 2, W = [0x545a6e, 0xaab0c4], BONE = [0xcfc6a8, 0xf2ecd6]; let press = false;
+  const c = newCell('ossuary', 'The Ossuary', { fog: '#08090c', near: 18, far: 54, sun: [.7, .68, .66], shade: [.29, .28, .33] }), gb = c.gb = new GB(), S4 = 4, rows = OSS.length, cols = OSS[0].length; c.dungeon = true; c.mobs = [];
+  const at = (i, j) => (OSS[j] || '')[i] || '#', floor = (i, j) => at(i, j) !== '#', px = i => (i - cols / 2) * S4 + 2, pz = j => (j - rows / 2) * S4 + 2, W = [0x4c4846, 0x9a948c], BONE = [0xcfc6a8, 0xf2ecd6]; let press = false;
   gb.plane(cols * S4 + 60, rows * S4 + 60, { p: [0, -.06, 0], r: [-Math.PI / 2, 0, 0], col: 0x2c2e3a, tile: TILE.crypt, uvS: .25 });
   // a wall with its shelf of the dead: bones stacked like cordwood, a skull here and there
-  const wall = (x, z, ry, k) => { gb.push(x, 0, z, ry); gb.plane(S4, 4.4, { p: [0, 2.2, 0], col: W, tile: TILE.crypt, uvS: .4 }); gb.box(S4, .8, .16, { p: [0, 1.25, .08], col: BONE }); for (let q = 0; q < 3; q++) if ((k + q) % 2) gb.sph(.17, 7, 5, { p: [-1.3 + q * 1.3, 1.82, .16], s: [1, 1.1, .9], col: 0xf2ecd6 }); gb.pop(); };
+  const wall = (x, z, ry, k) => { gb.push(x, 0, z, ry); gb.plane(S4, 4.4, { p: [0, 2.2, 0], col: W, tile: TILE.crypt, uvS: .4 }); gb.box(S4, 1.5, .3, { p: [0, 1.25, .15], col: BONE }); for (let q = 0; q < 6; q++) gb.cyl(.07, .07, .34, 5, { p: [-1.7 + q * .68, .8 + (q % 2) * .5, .22], r: [Math.PI / 2, 0, 0], col: 0xe2d9bc }); for (let q = 0; q < 3; q++) if ((k + q) % 2) { const sx = -1.3 + q * 1.3; gb.sph(.27, 8, 6, { p: [sx, 2.2, .26], s: [1, 1.1, .95], col: 0xfaf5e4 }); for (const e of [-1, 1]) gb.box(.09, .1, .06, { p: [sx + e * .1, 2.22, .5], col: 0x1c1a22 }); } gb.pop(); };
   for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const x = px(i), z = pz(j), ch = at(i, j);
     if (!floor(i, j)) { let near = false; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if (floor(i + a, j + b)) near = true; if (near) c.col.add({ x, z, hw: 2, hd: 2, yaw: 0 }); continue; }
-    gb.plane(S4, S4, { p: [x, 0, z], r: [-Math.PI / 2, 0, 0], col: 0xb4b8c6, tile: TILE.flag, uvS: .5 });
+    gb.plane(S4, S4, { p: [x, 0, z], r: [-Math.PI / 2, 0, 0], col: 0x8c877e, tile: TILE.flag, uvS: .5 });
     if (!floor(i, j - 1)) wall(x, z - 2, 0, i + j); if (!floor(i, j + 1)) wall(x, z + 2, Math.PI, i + j + 1); if (!floor(i - 1, j)) wall(x - 2, z, Math.PI / 2, i + j); if (!floor(i + 1, j)) wall(x + 2, z, -Math.PI / 2, i + j + 1);
     if (ch === 'E') { c.spots.in = { x: x + 1, z: z + 1.5 }; gb.push(x, 0, z - 1.9); gb.box(2, 2.8, .2, { p: [0, 1.4, 0], col: DARKW }); gb.plane(1.5, 2.4, { p: [0, 1.2, .12], col: 0x8a8a96, tile: TILE.door, uvFit: 1 }); gb.pop(); c.objs.push({ kind: 'door', x, y: 0, z: z - 1.2, r: 1.8, to: 'vale', name: 'Out to the Waste' }); }
     if (ch === 'c') { fur(c, g => { g.box(1.0, .7, 2.2, { p: [0, .35, 0], col: STONE, tile: TILE.crypt, uvS: .7 }); g.box(1.1, .12, 2.3, { p: [0, .76, 0], col: 0xb4b9c6 }); }, x, z - .6, 0, { hw: .55, hd: 1.15 }); c.objs.push({ kind: 'container', x, y: 0, z: z + .9, r: 1.9, cid: `oss_coffin_${i}_${j}`, loot: 'coffin', name: 'Stone Coffin', lock: 0 }); c.mobs.push({ mob: (i + j) % 2 ? 'skeleton' : 'risen', x: x + 1.3, z: z + 1.2 }); }
@@ -426,7 +428,7 @@ export function buildOssuary() {
     if (ch === 'B') { c.mobs.push({ mob: 'bonewright', x, z }, { mob: 'skeleton', x: x - 5, z: z + 3 }, { mob: 'skeleton', x: x + 6, z: z + 3 }, { mob: 'skelarcher', x: x + 7, z: z - 2 }); for (const [sx, sz] of [[-5, -3], [9, -3], [-5, 9], [9, 9]]) fur(c, g => P.pillar(g, 3.6), x + sx, z + sz, 0, .6);
       fur(c, P.altar, x + 2, z - 3.4, 0, { hw: 1, hd: .5 }); placeItem(c, 'x_die', x + 1.6, 1.14, z - 3.4, {}); placeItem(c, 'b_tithe', x + 2.5, 1.14, z - 3.4, {}); c.fires.push({ x: x + 2, y: 1.7, z: z - 3.4, c: [.5, .9, .8] }); }
   }
-  for (const [i, j] of [[2, 2], [9, 2], [16, 2], [6, 5], [14, 5], [3, 9], [9, 9], [12, 8], [16, 9], [12, 12], [2, 15], [14, 15], [16, 16], [4, 12]]) if (floor(i, j)) { const x = px(i), z = pz(j); gb.box(.12, .5, .12, { p: [x + 1.7, 2.2, z - 1.7], col: DARKW }); gb.ico(.14, 0, { p: [x + 1.7, 2.55, z - 1.7], col: 0x8af0d0, glow: 1 }); c.fires.push({ x: x + 1.6, y: 2.5, z: z - 1.6, c: [.45, .85, .75] }); }
+  for (const [i, j] of [[2, 2], [9, 2], [16, 2], [6, 5], [14, 5], [3, 9], [9, 9], [12, 8], [16, 9], [12, 12], [2, 15], [14, 15], [16, 16], [4, 12]]) if (floor(i, j)) { const x = px(i), z = pz(j); gb.box(.12, .5, .12, { p: [x + 1.7, 2.2, z - 1.7], col: DARKW }); gb.ico(.14, 0, { p: [x + 1.7, 2.55, z - 1.7], col: 0xb8f0d8, glow: 1 }); c.fires.push({ x: x + 1.6, y: 2.5, z: z - 1.6, c: [.42, .56, .46] }); }
   c.mobs.push({ mob: 'skeleton', x: px(4), z: pz(5) }, { mob: 'skeleton', x: px(9), z: pz(2) }, { mob: 'risen', x: px(12), z: pz(7) }, { mob: 'skeleton', x: px(12), z: pz(12) }, { mob: 'skelarcher', x: px(15), z: pz(12) }, { mob: 'risen', x: px(4), z: pz(12) });
   c.group.add(gb.mesh(M.worldIn)); c.gb = null; for (const o of c.loose || []) { o.mesh = itemMesh(o.item); o.mesh.position.set(o.x, o.y, o.z); c.group.add(o.mesh); }
   return c;
@@ -465,5 +467,6 @@ export function buildPlaces(vale) {
   cell.group.add(cell.gb.mesh(M.world)); cell.gb = null;
   // lamp flames: small always-lit meshes that game.js shows or hides
   const fg = new THREE.IcosahedronGeometry(.15, 0), fm = toonMat({ vc: false, tint: 0xffdc7a, band: -1, soft: .01, lit: 1 }); for (const l of cell.lamps) { l.flame = new THREE.Mesh(fg, fm); l.flame.position.set(l.x, l.y, l.z); l.flame.visible = false; cell.group.add(l.flame); }
+  for (const o of cell.loose || []) { o.mesh = itemMesh(o.item); o.mesh.position.set(o.x, o.y, o.z); o.mesh.rotation.y = o.ry; cell.group.add(o.mesh); }      // things lying about outdoors
   const base = cell.hgt; cell.hgt = (x, z) => { let h = base(x, z); for (const p of cell.plat) if (Math.abs(x - p.x) < p.hw && Math.abs(z - p.z) < p.hd) h = Math.max(h, p.y); return h; };
 }

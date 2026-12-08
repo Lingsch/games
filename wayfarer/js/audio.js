@@ -20,6 +20,9 @@ X.sfx = (n) => { if (S.opts?.mute) return; try { SFX[n]?.(); } catch (e) { /* no
 let at = 3; X.ambient = (dt, night, outdoor) => { if (S.opts?.mute || !ac) return; at -= dt; if (at > 0) return; at = 1.5 + Math.random() * 4; if (!outdoor) return;
   if (night) { const f = 3800 + Math.random() * 600; for (let i = 0; i < 4; i++) tone(f, .04, 'sine', .018, null, i * .07); } else { const f = 1800 + Math.random() * 1600; tone(f, .09, 'sine', .028, f * 1.3); if (Math.random() < .6) tone(f * 1.2, .1, 'sine', .026, f * .9, .13); } };
 export const wake = () => ctx();
+// rain on the roof, or on you: one long hiss whose loudness follows the weather
+let rainG = null, rainA = -1;
+X.rain = a => { if (!ac || ac.state !== 'running') return; if (S.opts?.mute) a = 0; if (Math.abs(a - rainA) < .01) return; rainA = a; if (!rainG) { if (a <= 0) return; const s = ac.createBufferSource(), f = ac.createBiquadFilter(); s.buffer = noiseBuf; s.loop = true; f.type = 'bandpass'; f.frequency.value = 2600; f.Q.value = .4; rainG = ac.createGain(); rainG.gain.value = 0; s.connect(f); f.connect(rainG); rainG.connect(master); s.start(); } rainG.gain.setTargetAtTime(a * .1, ac.currentTime, .6); };
 
 // ---------- music: a handful of small tunes, written here as rules and played on three oscillators ----------
 // Each place has its own key, pace and seed, so its tune is always the same tune. Nothing is recorded or downloaded.

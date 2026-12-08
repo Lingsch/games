@@ -2,7 +2,7 @@
 // Little Hollin on the river to the west, the Tuskwood, Dunmere and its marsh to the south, the Grey Waste to the north.
 // This file makes the ground, water, sky, weather of light, plants and trees. Buildings and people come from places.js.
 import * as THREE from './three.js';
-import { G, S, X, clamp, lerp, smooth, makeNoise, hash2, mulberry32, TAU, hourOf } from './core.js';
+import { G, S, X, clamp, lerp, smooth, makeNoise, hash2, mulberry32, TAU, hourOf, dayOf } from './core.js';
 import { GB } from './geo.js';
 import { M, U, SKY, skyMesh, waterMat, toonMat } from './toon.js';
 import { TILE, cloudTex } from './atlas.js';
@@ -287,10 +287,25 @@ const KEYS = [ // hour, top, mid, bottom, sunlight, shade, haze, glow, stars
 const _a = new THREE.Color(), _b = new THREE.Color();
 function initSky(scene) {
   env.sky = skyMesh(); env.sky.scale.setScalar(1); scene.add(env.sky);
-  env.clouds = new THREE.Group(); scene.add(env.clouds); env.cmat = [];
+  env.clouds = new THREE.Group(); scene.add(env.clouds); env.cmat = []; env.rainFx = rainMesh(); scene.add(env.rainFx);
   for (let i = 0; i < 16; i++) { const mat = new THREE.MeshBasicMaterial({ map: cloudTex(40 + i % 5), transparent: true, depthWrite: false, fog: false }); env.cmat.push(mat);
     const w = 150 + (i * 37 % 140), m = new THREE.Mesh(new THREE.PlaneGeometry(w, w * .5), mat), a = i / 16 * TAU + (i % 3) * .2, r = 560 + (i * 53 % 230); m.position.set(Math.cos(a) * r, 40 + (i * 29 % 150) + (i % 4 === 0 ? 120 : 0), Math.sin(a) * r); m.userData = { a, r, sp: .0016 + (i % 5) * .0005 }; m.renderOrder = -5; env.clouds.add(m); }
 }
+// rain is one mesh of thin slanted streaks in a box that follows the camera; the shader does the falling
+function rainMesh() {
+  const N = 900, g = new THREE.BufferGeometry(), base = new Float32Array(N * 12), cor = new Float32Array(N * 8), idx = [], rnd = mulberry32(99);
+  for (let i = 0; i < N; i++) { const x = rnd(), y = rnd(), z = rnd(); for (let k = 0; k < 4; k++) { base.set([x, y, z], (i * 4 + k) * 3); cor.set([k % 2 ? 1 : -1, k < 2 ? 0 : 1], (i * 4 + k) * 2); } idx.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4 + 2, i * 4 + 1, i * 4 + 3); }
+  g.setAttribute('position', new THREE.BufferAttribute(base, 3)); g.setAttribute('aCor', new THREE.BufferAttribute(cor, 2)); g.setIndex(idx);
+  const mat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { uTime: U.uTime, uAmt: { value: 0 }, uPx: { value: .002 } },
+    vertexShader: `attribute vec2 aCor; uniform float uTime, uPx; varying float vA;
+      void main() { vec3 box = vec3(34., 16., 34.); vec3 w = position * box; w.y -= uTime * (19. + position.x * 7.); w.x += uTime * 2.6; w.z += uTime * 1.4;
+        w = mod(w - cameraPosition + box * .5, box) + cameraPosition - box * .5; w += vec3(.13, -1., .07) * aCor.y * (.7 + position.z * .6);
+        vec4 c = projectionMatrix * viewMatrix * vec4(w, 1.); c.x += aCor.x * uPx * c.w; gl_Position = c; float d = distance(w, cameraPosition); vA = (.2 + aCor.y * .8) * smoothstep(17., 9., d) * smoothstep(.6, 2.5, d); }`,
+    fragmentShader: `uniform float uAmt; varying float vA; void main() { gl_FragColor = vec4(.9, .95, 1., vA * uAmt * .6); }` });
+  const m = new THREE.Mesh(g, mat); m.frustumCulled = false; m.renderOrder = 6; m.visible = false; m.userData.n = N; return m;
+}
+// rain: about one day in three, for a few hours. The calendar decides, so nothing needs saving.
+export function rainNow() { const d = dayOf(), h = hourOf(); if (d < 2 || hash2(d, 77, 5) > .32) return 0; const a = 5 + hash2(d, 3, 9) * 12, b = a + 3 + hash2(d, 9, 2) * 5; return clamp(Math.min(h - a, b - h) * 2, 0, 1); }
 export function updateEnv(dt, cam, cell) {
   const h = hourOf(); let k = 0; while (k < KEYS.length - 2 && h >= KEYS[k + 1][0]) k++; const A = KEYS[k], B = KEYS[k + 1], t = smooth((h - A[0]) / (B[0] - A[0])), mx = (i, tgt) => { _a.set(A[i]); _b.set(B[i]); tgt.copy(_a).lerp(_b, t); };
   mx(1, SKY.uTop.value); mx(2, SKY.uMid.value); mx(3, SKY.uBot.value);
@@ -299,11 +314,14 @@ export function updateEnv(dt, cam, cell) {
   const sa = (h - 6) / 12 * Math.PI, day = h > 5.6 && h < 19.4; env.sun.set(Math.cos(sa) * .82, Math.sin(sa), .42).normalize(); SKY.uMoonDir.value.set(-Math.cos(sa) * .7, Math.max(.25, -Math.sin(sa) * .9 + .1), -.5).normalize();
   if (out) { if (day) U.uSunDir.value.copy(env.sun); else U.uSunDir.value.copy(SKY.uMoonDir.value); if (U.uSunDir.value.y < .22) { U.uSunDir.value.y = .22; U.uSunDir.value.normalize(); } }
   else { U.uSunDir.value.set(.3, .85, .4).normalize(); const a = cell.amb || {}; U.uSunCol.value.setRGB(...(a.sun || [.95, .88, .78])); U.uShade.value.setRGB(...(a.shade || [.42, .4, .52])); U.uFogCol.value.set(a.fog || '#0c0e16'); U.uGlow.value = 1; }
-  U.uFogNear.value = out ? 120 : (cell.amb?.near ?? 26); U.uFogFar.value = out ? 360 : (cell.amb?.far ?? 70); U.uFogMax.value = out ? .9 : 1;
+  const wet = env.rain = rainNow(), w = out ? wet : 0; if (w > 0) { const k = 1 - glow * .72; SKY.uTop.value.lerp(_b.setRGB(.5 * k, .56 * k, .64 * k), w * .78); SKY.uMid.value.lerp(_b.setRGB(.62 * k, .67 * k, .73 * k), w * .78); SKY.uBot.value.lerp(_b.setRGB(.7 * k, .74 * k, .78 * k), w * .78); U.uFogCol.value.lerp(_b.setRGB(.66 * k, .71 * k, .76 * k), w * .82); U.uSunCol.value.multiplyScalar(1 - w * .26); SKY.uStars.value *= 1 - w; }
+  env.rainFx.visible = w > .02; if (w > .02) { env.rainFx.material.uniforms.uAmt.value = .45 + w * .55; env.rainFx.material.uniforms.uPx.value = 1.7 / Math.max(320, innerWidth); env.rainFx.geometry.setDrawRange(0, Math.floor(env.rainFx.userData.n * w) * 6); }
+  U.uFogNear.value = out ? 120 - w * 55 : (cell.amb?.near ?? 26); U.uFogFar.value = out ? 360 - w * 140 : (cell.amb?.far ?? 70); U.uFogMax.value = out ? .9 : 1;
   SKY.uSunC.value.setRGB(1, lerp(.96, .8, glow * (day ? 1 : 0)), lerp(.78, .5, glow * (day ? 1 : 0)));
   env.sky.visible = env.clouds.visible = out; env.sky.scale.setScalar(900); env.clouds.position.set(cam.position.x, 0, cam.position.z);
   _a.copy(SKY.uBot.value).lerp(_b.setRGB(1, 1, 1), .55 - glow * .4); if (h > 5 && h < 7.4 || h > 17.6 && h < 20) _a.lerp(_b.set('#ffc8a0'), .35);
   for (const m of env.clouds.children) { m.userData.a += m.userData.sp * dt; m.position.x = Math.cos(m.userData.a) * m.userData.r; m.position.z = Math.sin(m.userData.a) * m.userData.r; m.lookAt(cam.position.x, m.position.y * .6, cam.position.z); }
+  if (w > 0) _a.lerp(_b.setRGB(.6, .64, .7).multiplyScalar(1 - glow * .6), w * .7);
   for (const m of env.cmat) m.color.copy(_a);
 }
 
