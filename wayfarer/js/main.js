@@ -24,6 +24,10 @@ import './mist.js';
 import './fireworks.js';
 import './busk.js';
 import './beasts.js';
+import './bake.js';
+import './brawl.js';
+import './frame.js';
+import './crow.js';
 import './audio.js';
 
 const fade = $('fade');

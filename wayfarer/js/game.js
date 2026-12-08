@@ -120,7 +120,7 @@ export function dropItem(id, n, x, z, quiet) { const c = G.cell, p = G.player, a
 function updatePlayer(dt) {
   const p = G.player, I = G.input, c = G.cell; if (p.dead) { p.deadT = (p.deadT || 0) + dt; return; }
   p.stun = Math.max(0, (p.stun || 0) - dt); const held = p.fx.some(f => f.id === 'hold') || p.stun > 0;
-  let mx = I.mx, my = I.my; const mag = Math.min(1, Math.hypot(mx, my)); if (mag > 1e-3) { mx /= Math.max(1, Math.hypot(I.mx, I.my)); my /= Math.max(1, Math.hypot(I.mx, I.my)); }
+  let mx = I.mx, my = I.my; if (G.crow) { G.crow.mx = mx; G.crow.flap = G.crow.flap || !!I.jumpTap; mx = my = 0; I.jumpTap = false; } const mag = Math.min(1, Math.hypot(mx, my)); if (mag > 1e-3) { mx /= Math.max(1, Math.hypot(I.mx, I.my)); my /= Math.max(1, Math.hypot(I.mx, I.my)); }
   const a = G.camYaw, dx = -Math.sin(a) * my + Math.cos(a) * mx, dz = -Math.cos(a) * my - Math.sin(a) * mx, enc = R.carried() > R.carryMax(), ath = R.sk('athletics');
   if (I.sneakTap && !p.swim && !p.ride) { p.sneak = !p.sneak; X.sfx?.('ui'); } if (p.swim || p.ride) p.sneak = false;
   const sprint = !p.ride && I.sprint && mag > .5 && p.st > 1 && !enc && !p.sneak && !p.blocking && !p.act && !p.aim && p.grounded;
@@ -469,7 +469,7 @@ function animEnt(e, dt) {
 function updateCamera(dt) {
   const p = G.player, I = G.input, c = G.cell, cam = G.cam; const ls = [.6, 1, 1.5][S.opts?.look ?? 1]; G.camYaw -= I.camDX * .0055 * ls; G.camPitch = clamp(G.camPitch + I.camDY * .0042 * ls * (S.opts?.invY ? -1 : 1), c.dungeon ? .62 : -.3, 1.3); I.camDX = I.camDY = 0; G.camDist = clamp(G.camDist * (1 + I.zoom * .12), 2.2, c.outdoor ? 12 : 15); I.zoom = 0;
   const t = G.lockOn; if (t) { if (t.dead || t.gone || dist(t, p) > 34) G.lockOn = null; else G.camYaw += angDiff(G.camYaw, Math.atan2(p.x - t.x, p.z - t.z)) * (1 - Math.exp(-4.5 * dt)); }
-  camT.x = damp(camT.x, p.x, 16, dt); camT.z = damp(camT.z, p.z, 16, dt); camT.y = damp(camT.y, p.y + (p.sneak ? 1.2 : 1.55) * p.model.L.h + (p.swim ? .5 : p.ride ? .45 : p.glide ? .45 : 0), 10, dt);
+  const ca = X.camAt?.(); if (ca) { camT.x = damp(camT.x, ca.x, 9, dt); camT.z = damp(camT.z, ca.z, 9, dt); camT.y = damp(camT.y, ca.y, 9, dt); } else { camT.x = damp(camT.x, p.x, 16, dt); camT.z = damp(camT.z, p.z, 16, dt); camT.y = damp(camT.y, p.y + (p.sneak ? 1.2 : 1.55) * p.model.L.h + (p.swim ? .5 : p.ride ? .45 : p.glide ? .45 : 0), 10, dt); }
   const cp = Math.cos(G.camPitch), dx = Math.sin(G.camYaw) * cp, dy = Math.sin(G.camPitch), dz = Math.cos(G.camYaw) * cp; let d = G.camDist;
   let lift = 0;       // outdoors a wall behind you pulls the view in, and lifts it so your own head is not all you see; underground the view stays high, over the walls
   if (c.outdoor) { for (let s = 1.7; s < d; s += .5) if (c.col.blocked(camT.x, camT.z, camT.x + dx * s, camT.z + dz * s)) { d = Math.max(1.5, s - .9); break; } camD = d < camD ? d : damp(camD, d, 5, dt); d = camD; if (d < 2.8) lift = (2.8 - d) * 1.15; }
@@ -495,7 +495,7 @@ function updateLights(dt) {
 export function update(dt) {
   const p = G.player, c = G.cell; if (!p || !c) return; let sdt = dt; if (G.hitStop > 0) { G.hitStop -= dt; sdt = dt * .06; }
   G.time += dt; U.uTime.value += dt; S.clock += sdt * .5; G.combatT = Math.max(0, (G.combatT || 0) - dt);
-  updatePlayer(sdt); gliderFrame(p); if (c.boat) boatFrame(sdt); thingFrame(sdt); if (!p.dead) C.playerCombat(sdt);
+  updatePlayer(sdt); gliderFrame(p); if (c.boat) boatFrame(sdt); thingFrame(sdt); if (!p.dead && !G.crow) C.playerCombat(sdt);
   for (const e of G.ents) { e.far = e !== p && Math.hypot(e.x - p.x, e.z - p.z) > (G.quality ? 190 : 120); if (e !== p && !e.dead && !e.far) C.updateAI(e, sdt); if (e.dead) e.deadT = (e.deadT || 0) + sdt; else { if (e.follower && !e.ai.tgt && e.hp < e.hpMax) e.hp = Math.min(e.hpMax, e.hp + sdt * 2.5); const harm = R.tickFx(e, sdt); if (harm > 0) C.damage(e === p ? null : (e.lastBy && !e.lastBy.gone ? e.lastBy : null), e, harm, { el: 'dot', dot: true }); } if (e !== p && !e.dead) e.y = c.hgt(e.x, e.z); }
   for (const e of G.ents.slice()) if (e.remove) removeEnt(e);
   // keep bodies out of each other
@@ -505,7 +505,7 @@ export function update(dt) {
   tA -= dt; if (tA <= 0) { tA = .2; let det = false, near = false; for (const e of G.ents) { if (e === p || e.dead || e.team === 'summon') continue; const d = dist(e, p); if (d > 42) { e.sees = false; continue; } if (e.t === 'npc' || (e.def.ai !== 'farm' && e.def.ai !== 'timid')) near = near || d < 22; e.sees = !e.asleep && C.perceives(e, p); if (e.sees && (e.t === 'npc' || C.hostile(e, p) || e.hostilePC)) det = true; } G.detected = det; G.threat = G.ents.some(e => e !== p && !e.dead && e.ai?.tgt === p && e.team !== 'summon' && (e.hostilePC || C.hostile(e, p)) && dist(e, p) < 26); if (p.sneak && near && !det && p.an.speed > .3) R.gain('sneak', .28); if (G.cell.outdoor) for (const k of ['halwick', 'hollin', 'graveyard', 'mill', 'tower', 'raid', 'ossuary', 'folly', 'dock', 'stones', 'varr', 'grael', 'sallow', 'shrine', 'wolfden', 'hollowoak', 'mines', 'islet', 'beastgraves']) { const s = c.spots[k] || (k === 'halwick' ? { x: 0, z: 0 } : null); if (s && !S.world.found[k] && Math.hypot(s.x - p.x, s.z - p.z) < (k === 'halwick' ? 60 : 34)) { S.world.found[k] = 1; emit('found', k); X.found?.(k); } } }
   updateFocus();
   tB -= dt; if (tB <= 0) { tB = 1.2; updateSpawns(); updateSchedules(); }
-  updateCamera(dt); if (c.outdoor) { updateChunks(c, p.x, p.z); updateGrass(p.x, p.z); } updateEnv(dt, G.cam, c); if (R.hasFxP('nightEye')) { U.uSunCol.value.lerp(_ne1, .6 * env.night); U.uShade.value.lerp(_ne2, .6 * env.night); } charLight(G.cam); updateLights(dt); G.fx.update(dt); X.ambient?.(dt, env.night > .6, c.outdoor); X.music?.(G.threat || G.combatT > 2 ? 'fight' : c.dungeon ? 'deep' : !c.outdoor ? 'inside' : env.night > .6 ? 'night' : p.x * p.x + p.z * p.z < 2500 ? 'town' : 'day');
+  updateCamera(dt); if (c.outdoor) { const ca = X.camAt?.() || p; updateChunks(c, ca.x, ca.z); updateGrass(ca.x, ca.z); } updateEnv(dt, G.cam, c); if (R.hasFxP('nightEye')) { U.uSunCol.value.lerp(_ne1, .6 * env.night); U.uShade.value.lerp(_ne2, .6 * env.night); } charLight(G.cam); updateLights(dt); G.fx.update(dt); X.ambient?.(dt, env.night > .6, c.outdoor); X.music?.(G.threat || G.combatT > 2 ? 'fight' : c.dungeon ? 'deep' : !c.outdoor ? 'inside' : env.night > .6 ? 'night' : p.x * p.x + p.z * p.z < 2500 ? 'town' : 'day');
   tSave -= dt; if (tSave <= 0) { tSave = 45; if (!(G.combatT > 0) && !p.dead) R.save(); }
   X.hud?.(dt);
 }

@@ -23,7 +23,7 @@ const HX = .075, HY = .21;     // where a wing meets the body
 const WINGS = [['wl', 1], ['wr', -1]], PARTS = ['body', 'wl', 'wr'];
 
 function eyes(gb, x, y, z) { for (const s of [1, -1]) { gb.plane(.052, .052, { p: [s * x, y, z], r: [0, s * Math.PI / 2, 0], col: 0xffffff }); gb.plane(.026, .034, { p: [s * (x + .008), y + .002, z + .008], r: [0, s * Math.PI / 2, 0], col: 0x101014 }); } }
-function bodyGeo(k) {
+export function bodyGeo(k) {
   const gb = new GB();
   if (k === 'crow') {
     gb.sph(.13, 10, 7, { p: [0, .2, 0], s: [1, .92, 1.6], col: [0x24242c, 0x3a3a46] });
@@ -49,7 +49,7 @@ function bodyGeo(k) {
   }
   return gb.build();
 }
-function wingGeo(k, sg) {      // the hinge is at the origin; sg 1 is the left wing (out along +x), -1 the right
+export function wingGeo(k, sg) {      // the hinge is at the origin; sg 1 is the left wing (out along +x), -1 the right
   const gb = new GB(), c = k === 'crow' ? [0x1c1c24, 0x30303a] : k === 'sparrow' ? [0x5a3c24, 0x8a6444] : [0x6c5a40, 0x8e7a5a];
   gb.box(.44, .022, .2, { p: [sg * .22, 0, .02], col: c });
   gb.box(.18, .02, .13, { p: [sg * .37, 0, -.1], r: [0, sg * .5, 0], col: c[0] });         // the long feathers at the tip

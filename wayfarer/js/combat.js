@@ -17,8 +17,8 @@ const AGGRO = { beast: 1, undead: 1, gilt: 1, choir: 1, poach: 1 };
 // would a attack b on sight?
 export function hostile(a, b) {
   if (a === b || a.dead || b.dead || a.yielded || b.yielded || fxHas(a, 'calm')) return false; const ta = a.team, tb = b.team, p = P();
-  if (ta === 'summon') return tb !== 'pc' && tb !== 'summon' && (b.hostilePC || (AGGRO[tb] && !disguised(b)) || b === p.lastHit);
-  if (tb === 'summon') return hostile(a, p) || !!AGGRO[ta];
+  if (ta === 'summon') return tb !== 'pc' && tb !== 'summon' && !b.brawl && (b.hostilePC || (AGGRO[tb] && !disguised(b)) || b === p.lastHit);
+  if (tb === 'summon') return !a.brawl && (hostile(a, p) || !!AGGRO[ta]);
   if (tb === 'pc') return !!a.hostilePC || (AGGRO[ta] && !disguised(a));
   if (ta === 'pc') return !!b.hostilePC || !!AGGRO[tb];
   if (ta === 'law' || ta === 'free') return !!AGGRO[tb] && (a.npc?.fight || false) && !(tb === 'choir' && !b.hostilePC && !b.revealed);
@@ -53,11 +53,11 @@ export function damage(src, tgt, amt, o = {}) {
     const ar = (tgt.t === 'npc' ? (ITEMS[tgt.npc.gear?.chest]?.ar || 2) * 1.3 : d.person ? (ITEMS[d.model?.[2]?.chest]?.ar || 2) * 1.2 : (d.lvl || 1) * .8) + fxMag(tgt, 'armor');
     if (el === 'phys') amt *= 1 - Math.min(.75, ar * .012 * (1 - (o.pierce || 0)));
     if (el === 'phys' && tgt.model.gear?.shield && !o.sneak && !tgt.act && src && Math.abs(angDiff(tgt.yaw, Math.atan2(src.x - tgt.x, src.z - tgt.z))) < 1.1 && Math.random() < .28) { amt *= .3; V.block(tgt.x, tgt.y + 1.2, tgt.z); X.sfx?.('block'); }
-    if (src === p) { p.lastHit = tgt; if (!o.dot) provoke(tgt); }
+    if (src === p) { p.lastHit = tgt; if (tgt.brawl && X.brawlHit) { const r = X.brawlHit(tgt, amt, o); amt = r.amt; if (r.foul && !o.dot) provoke(tgt); } else if (!o.dot) provoke(tgt); }
     else if (src && !tgt.ai.tgt) tgt.ai.tgt = src;
     if (src) tgt.lastBy = src;
   } else {
-    if (p.iframe > 0) return 0; amt *= [.6, 1, 1.45][S.opts?.diff ?? 1];      // System: fights gentle, fair or cruel
+    if (p.iframe > 0) return 0; if (src?.brawl && X.brawlDmg) amt = X.brawlDmg(src); amt *= [.6, 1, 1.45][S.opts?.diff ?? 1];      // System: fights gentle, fair or cruel
     if (el === 'phys') { let ar = R.armorRating(); amt *= 1 - Math.min(.8, ar * .012); const ak = R.armorKinds(); if (ak.heavy) R.gain('heavy', .5 + ak.heavy * .25); if (ak.light) R.gain('light', .5 + ak.light * .25);
       if (R.hasPerk('light', 3) && ak.light >= 3 && Math.random() < .1) { X.toast?.('You slip the blow.', '', 'slip'); return 0; } }
     else if (el === 'fire') amt *= 1 - Math.min(.8, R.fxP('resFire') / 100); else if (el === 'frost') amt *= 1 - Math.min(.8, R.fxP('resFrost') / 100);
@@ -71,12 +71,13 @@ export function damage(src, tgt, amt, o = {}) {
     if (R.hasPerk('heavy', 4) && o.melee && src && src !== p) damage(null, src, amt * .1, { el: 'phys' });
     G.combatT = 8;
   }
-  amt = Math.max(0, amt); if (tgt.dog && tgt.hp - amt < 1) { X.dogBolt?.(tgt); return 0; }      // Muddle does not die; he goes home
+  amt = Math.max(0, amt); if (src?.brawl && tgt === p) amt = Math.min(amt, Math.max(0, p.hp - 1)); if (tgt.brawl && src === p) amt = Math.min(amt, Math.max(0, tgt.hp - 1)); if (tgt.dog && tgt.hp - amt < 1) { X.dogBolt?.(tgt); return 0; }      // Muddle does not die; he goes home
   tgt.hp -= amt; if (tgt === p && amt > 0) G.shake = Math.max(G.shake || 0, Math.min(1, .3 + amt / R.maxHp() * 3)); tgt.hurt = Math.min(1, .5 + amt / tgt.hpMax * 2); tgt.flashT = .12; if (tgt.ai) tgt.ai.alertT = 8;
   if (amt > 0 && !o.dot) { V.hit(tgt.x, tgt.y + (tgt.h || 1.6) * .6, tgt.z, el === 'fire' ? [1, .6, .2] : el === 'frost' ? [.7, .9, 1] : el === 'shadow' ? [.75, .5, 1] : el === 'holy' ? [1, 1, .7] : [1, .95, .6]); X.sfx?.(tgt === p ? 'hurt' : 'hit'); }
   if (o.fx) for (const f of o.fx) { if (f[0] === 'calm' || f[0] === 'fear' || f[0] === 'hold' || f[0] === 'charm' || f[0] === 'bindspirit') { if (tgt !== p) tgt.fx.push({ id: f[0], mag: f[1], t: f[2] * (d.named ? .4 : 1), a: 0 }); } else R.applyFx(tgt, f, src); }
   if (o.kb && src && !d.named) { const a = Math.atan2(tgt.x - src.x, tgt.z - src.z); tgt.vx = (tgt.vx || 0) + Math.sin(a) * o.kb * 4; tgt.vz = (tgt.vz || 0) + Math.cos(a) * o.kb * 4; tgt.kbT = .18; }
   if (o.stagger && tgt.ai && !d.named) { tgt.stun = Math.max(tgt.stun || 0, o.stagger); tgt.act = null; }
+  if (tgt === p && src?.brawl) X.brawlCheck?.();
   if (tgt.hp <= 0) kill(tgt, src);
   return amt;
 }
@@ -258,7 +259,7 @@ export function updateAI(e, dt) {
     if (a.t >= a.dur) e.act = null; return; }
   A.scan = (A.scan || 0) - dt; if (A.scan <= 0) { A.scan = .28 + Math.random() * .2; const t = pickTarget(e); if (t) { if (!A.tgt && t === p && e.team !== 'summon') { V.mark(e.x, e.y + (e.h || 1.6) + .4, e.z); if (d.say && !A.said) { A.said = 1; Gm.bark(e, d.say[0]); } else if (d.beast && Math.random() < .5) X.sfx?.('growl'); } A.tgt = t; A.lost = 4; } else if (A.tgt) { A.lost -= .4; if (A.lost <= 0 || A.tgt.dead) A.tgt = null; } }
   const tgt = A.tgt && !A.tgt.dead ? A.tgt : null, home = e.home || { x: e.x, z: e.z, r: 6 };
-  const fear = fxHas(e, 'fear'), spd = (d.spd || (n ? 4.6 : 4)) * (e.team === 'summon' ? 1.15 : 1), ai = n ? (e.hostilePC || (tgt && tgt !== p) ? (n.fight ? 'melee' : 'coward') : 'npc') : d.ai;
+  const fear = fxHas(e, 'fear'), spd = (d.spd || (n ? 4.6 : 4)) * (e.team === 'summon' ? 1.15 : 1), ai = n ? (e.hostilePC || (tgt && tgt !== p) ? (n.fight || e.brawl ? 'melee' : 'coward') : 'npc') : d.ai;
   if (e.team === 'summon' && !tgt) { if (e.fetch && !e.waitHere && !p.boat && X.fetchAI?.(e, dt, spd)) return; if ((e.follower && e.waitHere) || p.boat) { e.an.speed = 0; return; } const dp = dist(e, p); if (dp > 3.5) moveToward(e, p.x, p.z, dp > 9 ? spd * 1.5 : spd * .8, dt, 2.5); else e.an.speed = 0; if (dp > 45 && G.cell.hgt(p.x + 1, p.z + 1) > (G.cell.water ?? -99) - .3) { e.x = p.x + 1; e.z = p.z + 1; } return; }
   // runners: deer, rabbits, frightened people, anything under a fear spell
   if (ai === 'timid' || ai === 'coward' || fear || (ai === 'farm' && A.alertT > 0) || (e.yielded)) {

@@ -1,6 +1,6 @@
 // Wayfarer: who lives in the Vale, where they are at each hour, what they sell, teach and say, and what roams.
 // Names and characters come from The Lamplighters of Hulrouhn (the MMO's Vale); lines are written short, plain and dry.
-import { S, X } from './core.js';
+import { S, X, dayOf } from './core.js';
 const fairDay = () => (Math.floor(S.clock / 1440) + 1) % 7 === 0;      // every seventh day, Halwick has a fair
 
 const WATCH = { weapon: 'w_spear_iron', shield: 'sh_watch', chest: 'a_tabard_watch', head: 'a_kettle_watch' };
@@ -72,7 +72,7 @@ export const NPCS = {
     bio: 'Taught school in Little Hollin for fifty years. Death has not made her less particular.', greet: ['Sit up straight. I do not care that you are grown.', 'That desk goes by the window. It has always gone by the window.'], trains: { illusion: 50, speech: 30 }, spells: ['hush', 'calm', 'glamour', 'fright'], sells: [['b_peoples', 1], ['b_wars', 1], ['b_law', 1]], gold: 0, topics: [] },
   granny: { name: 'Granny Wenlow', title: 'Herbalist', look: { female: true, old: true, hairStyle: 5, hair: 0xdcd8d0, h: .86, girth: 1.1, outfit: 'dress', top: 0x7a4fa0, hat: 'scarf', hatCol: 0x3f8f52, lid: .45, brow: -.3, nose: 1.6 }, faction: 'hollin', lvl: 9, home: 'granny', sched: 'out', hours: [6, 20], work: { cell: 'vale', x: -247.6, z: 91.2, yaw: 2.2, act: 'stir' },
     bio: 'Herbalist, midwife and resident terror. Her charm bags actually work.', greet: ['If it is blue and grows on a grave, do not put it in soup. Usually.', 'You look peaky. Everyone looks peaky. Sit.'],
-    sells: [['p_heal', 5], ['p_charm', 2], ['p_night', 2], ['p_fire', 1], ['i_sunwort', 6], ['i_tuskroot', 4], ['i_duskcap', 4], ['i_hollin', 6], ['i_honey', 3], ['sb_alchemy', 1], ['sb_druid', 1], ['b_alch', 1]], gold: 150, buys: ['ingr', 'potion'], trains: { alchemy: 75, forage: 55, druid: 40 }, spells: ['thorns', 'barkskin', 'growth', 'callwolf', 'soothe'], topics: [] },
+    sells: [['x_crowseed', 6], ['p_heal', 5], ['p_charm', 2], ['p_night', 2], ['p_fire', 1], ['i_sunwort', 6], ['i_tuskroot', 4], ['i_duskcap', 4], ['i_hollin', 6], ['i_honey', 3], ['sb_alchemy', 1], ['sb_druid', 1], ['b_alch', 1]], gold: 150, buys: ['ingr', 'potion'], trains: { alchemy: 75, forage: 55, druid: 40 }, spells: ['thorns', 'barkskin', 'growth', 'callwolf', 'soothe'], topics: [] },
   tam: { name: 'Tam Reed', title: 'Little Hollin', look: { hat: 'straw', top: 0x8a9a3a }, gear: { weapon: 'w_hoe' }, faction: 'hollin', lvl: 2, home: 'cotA', sched: 'out', hours: [6, 19], work: { cell: 'vale', x: -236, z: 12, yaw: 1, act: 'hoe' }, greet: ['She walks the lanes at night. With a lantern. Looking for him.', 'We bolt the doors at dusk. All of us.'], topics: [], rumors: 1 },
   ada: { name: 'Ada Fenner', title: 'Little Hollin', look: { female: true, hairStyle: 6, top: 0xd9a441, outfit: 'dress' }, faction: 'hollin', lvl: 1, home: 'cotB', sched: 'out', hours: [7, 19], work: { cell: 'vale', x: -208, z: 38, yaw: -2 }, wander: 8, greet: ['The widow\'s cottage has been empty since the war. Mostly empty.', 'Granny says not to follow a light you did not light.'], topics: [], rumors: 1 },
   jory: { name: 'Jory Lowe', title: 'Little Hollin', look: { beard: 5, top: 0x4a5a8a }, faction: 'hollin', lvl: 2, home: 'cotC', sched: 'out', hours: [7, 19], work: { cell: 'vale', x: -220, z: 44, yaw: 0 }, wander: 8, greet: ['The dead walk home from the old graves. Ours used to live here.', 'Raiders by day, risen by night. I miss being bored.'], topics: [], rumors: 1 },
@@ -145,7 +145,7 @@ export const RUMORS = ["Wick says there is singing in the graveyard after dark. 
   'The Varr are camped at the west pass. Say nothing about leashes.', 'The old mines under the Waste caved in years back. Anyone with a pickaxe and no sense could dig them out.', 'Something is still digging in the old mines. You can hear it from the head-frame on a still night.', 'Bone coins are turning up in honest tills. Odda bites every one.', 'The seal on the Ossuary door is fresh wax over old. Somebody has been through it.'];
 const NIGHT = h => h >= 21 || h < 4.5;
 // where someone is at a given hour: { cell, x, z | spot, act, yaw, sleep, gone }
-export function whereIs(n, h) { const r = whereIs0(n, h); return shelter(n, h, r) || r; }
+export function whereIs(n, h) { const j = S.npc?.[n.id]?.jail; if (j && j > dayOf()) return { cell: 'in_watch', spot: 'cell' }; const r = whereIs0(n, h); return shelter(n, h, r) || r; }
 // out of the rain: outdoor folk with a roof go under it while it is coming down hard (only for the hour it is now)
 function shelter(n, h, r) {
   if (!r || r.gone || r.cell !== 'vale' || n.sched === 'guard' || n.guard || n.look?.kind === 'ghost' || !(n.home || n.eve) || n.rainproof) return null;
