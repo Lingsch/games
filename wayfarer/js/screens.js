@@ -11,7 +11,7 @@ import { SKIN, HAIR } from './chars.js';
 import { hgt, groundCol, WH } from './world.js';
 import { BUILDINGS } from './places.js';
 
-const VERSION = 'Build 2.6';
+const VERSION = 'Build 2.7';
 const SCH = { elem: 'Elementalism', druid: 'Druidry', necro: 'Necromancy', lamp: 'Lamplight', illusion: 'Illusion', binding: 'Binding' }, SCH_IC = { elem: 'flame', druid: 'paw', necro: 'skull', lamp: 'sun', illusion: 'eye', binding: 'knot' };
 const keepScroll = (c, fn) => { const b = c.querySelector('.body'), t = b ? b.scrollTop : 0; fn(); const nb = $('modal').querySelector('.body'); if (nb) nb.scrollTop = t; };
 const row = (ic, name, right, o = {}) => `<div class="row ${o.sel ? 'sel' : ''} ${o.off ? 'off' : ''}" data-a="${o.a || 'sel'}" data-id="${o.id ?? ''}" data-k="${o.k ?? ''}">${icon(ic, o.col ? `color:${o.col}` : '')}<span class="n">${esc(name)}${o.tags || ''}${o.sub ? `<small>${o.sub}</small>` : ''}</span><span class="v">${right || ''}</span></div>`;
@@ -79,6 +79,8 @@ function drawMap(cv) {
   const W = cv.width, g = cv.getContext('2d'), k = W / 800, P = (x, z) => [(x + WH) * k, (z + WH) * k]; g.imageSmoothingEnabled = true; g.drawImage(mapImg, 0, 0, W, W);
   g.textAlign = 'center'; g.font = `800 ${Math.max(11, W / 46)}px ui-rounded,system-ui,sans-serif`; g.lineWidth = 3; g.strokeStyle = 'rgba(255,250,235,.9)'; g.fillStyle = '#22343c'; const sp = G.cells.vale.spots;
   for (const key in S.world.found) { const s = key === 'halwick' ? { x: 0, z: 0 } : sp[key]; if (!s) continue; const [x, y] = P(s.x, s.z); g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill(); g.strokeText(placeName(key), x, y - 8); g.fillText(placeName(key), x, y - 8); }
+  for (const key in S.world.told || {}) { if (S.world.found[key]) continue; const s = sp[key]; if (!s) continue; const [x, y] = P(s.x, s.z); g.save(); g.globalAlpha = .7; g.beginPath(); g.arc(x, y, 4, 0, 7); g.stroke(); g.strokeText(placeName(key) + '?', x, y - 8); g.fillText(placeName(key) + '?', x, y - 8); g.restore(); }      // heard of, not yet seen
+  if (S.world.pony && S.world.pony.day === dayOf() && !G.player?.ride) { const [x, y] = P(S.world.pony.x, S.world.pony.z); g.save(); g.strokeStyle = '#6a4428'; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.arc(x, y, 5, Math.PI * .15, Math.PI * .85, true); g.stroke(); g.restore(); }      // where Thursday was left: a horseshoe
   if (S.world.flags.chart && !S.world.flags.hauled) { const [x, y] = P(Gm.SUNK.x, Gm.SUNK.z); g.save(); g.strokeStyle = '#b8483a'; g.lineWidth = 3.5; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - 6, y - 6); g.lineTo(x + 6, y + 6); g.moveTo(x + 6, y - 6); g.lineTo(x - 6, y + 6); g.stroke(); g.restore(); }
   for (const m of X.questMarks?.() || []) { const [x, y] = P(m.x, m.z); g.fillStyle = '#e8a61c'; g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill(); g.strokeStyle = '#22343c'; g.lineWidth = 2; g.stroke(); g.strokeStyle = 'rgba(255,250,235,.9)'; g.lineWidth = 3; g.fillStyle = '#22343c'; }
   const p = G.player, pos = G.cell.outdoor ? p : (G.cell.backTo || p), [px, py] = P(pos.x, pos.z); g.save(); g.translate(px, py); g.rotate(-(G.cell.outdoor ? p.yaw : 0) + Math.PI); g.fillStyle = '#c9443a'; g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, -9); g.lineTo(6, 7); g.lineTo(0, 3); g.lineTo(-6, 7); g.closePath(); g.fill(); g.stroke(); g.restore();

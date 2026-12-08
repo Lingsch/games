@@ -118,6 +118,13 @@ function container(kind, loot, x, z, yaw, o = {}) { const fn = kind === 'chest' 
   const c = o.cell || cell, gb = c.gb; gb.push(x, (o.y ?? c.hgt(x, z)) - .02, z, yaw); fn(gb); gb.pop(); c.col.add({ x, z, r: kind === 'chest' || kind === 'drawers' || kind === 'cupboard' ? .55 : .4, low: true });
   const ob = { kind: 'container', x, y: o.y ?? c.hgt(x, z), z, r: 1.7, cid: o.id || `${c.id}_c${c.nc = (c.nc || 0) + 1}`, loot, name: o.name || { chest: 'Chest', barrel: 'Barrel', crate: 'Crate', sack: 'Sack', drawers: 'Drawers', cupboard: 'Cupboard' }[kind], owner: o.owner, lock: o.lock || 0, key: o.key, items: o.items }; c.objs.push(ob); return ob; }
 // a loose thing lying in the world that can be picked up (or stolen)
+// what lives in Dunmere (riseThing in game.js brings it up): a neck, a head, and a lot of eye
+export function lakeThing() { const gb = new GB(), dk = 0x1f3a3c, md = 0x3a6e66, lt = 0xa8d0b0;
+  for (let i = 0; i < 6; i++) gb.sph(1, 10, 7, { p: [0, .3 + i * .62, Math.sin(i * .55) * .4 - .2], s: [.66 - i * .045, .52, .66 - i * .045], col: [dk, md] });
+  for (let i = 0; i < 5; i++) gb.cone(.2, .55, 4, { p: [0, .9 + i * .62, Math.sin(i * .55) * .4 - .78], r: [-.7, 0, 0], col: dk });
+  gb.sph(1, 12, 9, { p: [0, 4.05, .55], s: [.74, .6, 1.1], col: [md, dk] }); gb.sph(1, 9, 6, { p: [0, 3.8, 1.05], s: [.6, .28, .72], col: lt });
+  for (const sx of [-1, 1]) { gb.sph(.3, 10, 8, { p: [sx * .56, 4.28, .8], s: [.45, 1, 1], col: 0xf4d648, glow: 1 }); gb.sph(.12, 8, 6, { p: [sx * .68, 4.28, .88], s: [.4, 1.6, .7], col: 0x0c0c08 }); gb.sph(.07, 6, 5, { p: [sx * .3, 3.95, 1.6], col: 0x0c0c08 }); }
+  return gb.mesh(M.char); }
 // a chest somebody half buried and did not come back for (see life.js)
 export function buriedChest() { const gb = new GB();
   gb.sph(1, 12, 5, { p: [0, -.06, 0], s: [1.15, .3, 1.0], col: [0x5a4530, 0x8a6e4a] });      // the heap it was dug out of, and never put back
@@ -276,6 +283,9 @@ function buildCountry() {
     for (const [dx, dz, ry, c] of [[-7, -5, .8, 0xb8922e], [6, -7, -.6, 0xa87a48], [8, 5, -2, 0xb8922e], [-6, 7, 2.4, 0xc8b088]]) stat(g => P.tent(g, c), f.x + dx, f.z + dz, ry, 1.9);
     stat(P.campfire, f.x, f.z, 0, .6); cell.fires.push({ x: f.x, y: f.y + .5, z: f.z }); cell.objs.push({ kind: 'station', st: 'cook', x: f.x, y: f.y, z: f.z, r: 2, name: 'Campfire' });
     for (const [dx, dz, id] of [[2.2, -2.6, 'flour1'], [-2.8, 1.8, 'flour2'], [3, 3.4, 'flour3']]) placeItem(cell, 'x_flour', f.x + dx, hgt(f.x + dx, f.z + dz) + .05, f.z + dz, { id });
+    // the Meadow Stingers' nests, built (Mabel says) out of her honey
+    for (const [x, z, id] of [[138, 52, 'nestA'], [160, 112, 'nestB']]) { clears.push({ x, z, r: 5 }); stat(g => { for (let i = 0; i < 4; i++) g.sph(.44 - i * .085, 9, 6, { p: [0, .24 + i * .27, 0], s: [1, .62, 1], col: i % 2 ? 0xcdbd8c : 0xa8956a }); g.sph(.1, 6, 5, { p: [0, .42, .38], s: [1, 1.25, .5], col: 0x2a2018 }); }, x, z, id === 'nestA' ? .6 : 2.2, .45);
+      cell.objs.push({ kind: 'container', x, y: hgt(x, z), z, r: 1.9, cid: id, loot: 'none', name: "A Stingers' Nest", lock: 0, items: [['i_honey', 2]] }); }
     container('chest', 'camp', f.x + 9.5, f.z + 6.5, -2, { lock: 2, name: "Sorrel's Strongbox", owner: 'gilt' }); container('crate', 'camp', f.x - 9, f.z - 3, 0, { owner: 'gilt' }); container('barrel', 'barrel', f.x - 8, f.z - 2, 0, { owner: 'gilt' }); cell.spots.raid = { x: f.x, z: f.z }; }
   // the Ossuary: a war ruin, sealed by the third article of the Law
   { const f = flat('ossuary'), gb = cell.gb; paintGround(f.x, f.z, 16, 16, 0, 0x9a96a8, 0, 6);

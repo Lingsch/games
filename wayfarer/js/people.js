@@ -149,6 +149,7 @@ export const SPAWNS = [
   { id: 'gilt1', mob: 'bandit', x: 268, z: 88, n: 5, r: 11, resp: 4 }, { id: 'gilt2', mob: 'banditbow', x: 268, z: 88, n: 2, r: 13, resp: 4 }, { id: 'sorrel', mob: 'sorrel', x: 272, z: 92, n: 1, r: 3, resp: 14 }, { id: 'giltroad', mob: 'bandit', x: 330, z: 34, n: 2, r: 10, resp: 3, when: 'day' },
   { id: 'choirG', mob: 'cultist', x: 16, z: -131, n: 2, r: 5, resp: 1, when: 'night', act: 'dig' }, { id: 'choirG2', mob: 'chanter', x: 20, z: -126, n: 1, r: 2, resp: 1, when: 'night', act: 'sing' },
   { id: 'hensN', mob: 'chicken', x: 72, z: -40, n: 4, r: 6, resp: 2 }, { id: 'hensW', mob: 'chicken', x: -108, z: 52, n: 4, r: 6, resp: 2 }, { id: 'hensH', mob: 'chicken', x: -204, z: 40, n: 3, r: 8, resp: 2 }, { id: 'pigs', mob: 'pig', x: -70, z: 66, n: 3, r: 3, resp: 4 },
-  { id: 'sheep', mob: 'sheep', x: 50, z: 110, n: 5, r: 12, resp: 4 }, { id: 'cows', mob: 'cow', x: 60, z: 96, n: 2, r: 8, resp: 6 }, { id: 'dogW', mob: 'dog', x: -104, z: 40, n: 1, r: 8, resp: 3 }, { id: 'cat', mob: 'cat', x: 4, z: 3, n: 1, r: 12, resp: 3 }, { id: 'thursday', mob: 'pony', x: 39.5, z: 9.4, n: 1, r: 1.5, resp: 9 },
+  { id: 'sheep', mob: 'sheep', x: 50, z: 110, n: 5, r: 12, resp: 4 }, { id: 'cows', mob: 'cow', x: 60, z: 96, n: 2, r: 8, resp: 6 }, { id: 'dogW', mob: 'dog', x: -104, z: 40, n: 1, r: 8, resp: 3 }, { id: 'cat', mob: 'cat', x: 4, z: 3, n: 1, r: 12, resp: 3 }, { id: 'stingA', mob: 'stinger', x: 138, z: 52, n: 3, r: 5, resp: 3 }, { id: 'stingB', mob: 'stinger', x: 160, z: 112, n: 3, r: 5, resp: 3 },
+  { id: 'gilthound', mob: 'gilthound', x: 212, z: 248.6, n: 1, r: 2, resp: 30 }, { id: 'thursday', mob: 'pony', x: 39.5, z: 9.4, hx: 39.5, hz: 9.4, n: 1, r: 1.5, resp: 9 },
 ];
 export const npcAlive = id => !S.npc[id]?.dead;

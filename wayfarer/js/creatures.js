@@ -26,6 +26,7 @@ export const BEASTS = {
 };
 export function buildBeast(type, o = {}) {
   if (type === 'chicken' || type === 'crow') return buildBird(type, o);
+  if (type === 'wasp') return buildWasp(o);
   if (type === 'spider') return buildSpider(o);
   if (type === 'spirit') { const mat = charMat({ lit: 1, rim: 1 }), root = new THREE.Group(), body = new THREE.Group(), gb = new GB(), c = o.col ?? 0xff8020; root.add(body); body.position.y = 1.1;
     gb.sph(.3, 9, 7, { s: [1, 1.15, 1], col: [c, 0xfff0a0] }); for (let i = 0; i < 5; i++) gb.cone(.14, .5, 5, { p: [Math.cos(i * 1.26) * .2, .32, Math.sin(i * 1.26) * .2], r: [Math.sin(i * 1.26) * .5, 0, -Math.cos(i * 1.26) * .5], col: [c, 0xffe060] });
@@ -46,6 +47,7 @@ export function buildBeast(type, o = {}) {
   { const gb = new GB(); gb.cyl(g * .5, g * .68, nk + g * .5, 8, { p: [0, (nk + g * .5) / 2 - g * .25, 0], col: [bel, col] });
     if (d.tail === 'horse') for (let i = 0; i < 5; i++) gb.sph(g * .28, 6, 5, { p: [0, nk * (.15 + i * .2), -g * .5], s: [.6, 1.2, 1], col: d.mane });
     if (d.mane && type === 'greymane') gb.sph(g * .9, 8, 6, { p: [0, nk * .3, 0], s: [1.05, .8, 1], col: d.mane });
+    if (d.collar) gb.cyl(g * .66, g * .7, g * .3, 10, { p: [0, nk * .3, 0], col: d.collar });
     put(B.neck, gb); }
   B.head = bone(B.neck, 0, nk + g * .15, 0); B.head.rotation.x = .75;
   { const gb = new GB(), fc = d.face ?? col;
@@ -77,6 +79,21 @@ export function buildBeast(type, o = {}) {
     put(B.tail, gb); }
   root.scale.setScalar(d.s);
   return { kind: 'quad', root, body, B, mat, d, baseY: leg + g * .55, height: (leg + g * 2 + (nk + hd) * .7) * d.s, pose: { cyc: Math.random() * 6, t: Math.random() * 9 }, radius: Math.max(g * 1.2, len * .42) * d.s };
+}
+// a stinger: a wasp the size of a goose. It hovers, so it borrows the bird frame with the wings always going
+function buildWasp(o) {
+  const mat = charMat(), root = new THREE.Group(), body = new THREE.Group(); root.add(body); const B = {}, s = o.s ?? 1, ye = 0xf2c230, bk = 0x2a2018;
+  const put = (b, gb) => { const m = gb.mesh(mat, true); b.add(m); return m; }, bone = (p, x, y, z) => { const b = new THREE.Group(); b.position.set(x, y, z); p.add(b); return b; };
+  body.position.y = 1.0;
+  { const gb = new GB(); gb.sph(1, 9, 7, { s: [.1, .1, .13], col: [bk, ye] });
+    gb.sph(1, 12, 9, { p: [0, -.04, -.27], s: [.115, .115, .2], col: (v, c) => { c.set(Math.sin(v.z * 9 + .6) > 0 ? ye : bk); } });
+    gb.cone(.035, .16, 5, { p: [0, -.07, -.5], r: [-Math.PI / 2 - .3, 0, 0], col: bk }); put(body, gb); }
+  B.head = bone(body, 0, .02, .14);
+  { const gb = new GB(); gb.sph(.08, 8, 7, { p: [0, 0, .04], col: ye }); for (const sx of [-1, 1]) { gb.sph(.045, 6, 5, { p: [sx * .05, .02, .08], s: [.8, 1.2, 1], col: 0x120c0a }); gb.cyl(.008, .008, .14, 4, { p: [sx * .03, .1, .08], r: [.5, 0, -sx * .3], col: bk }); } put(B.head, gb); }
+  for (const [nm, sx] of [['wL', 1], ['wR', -1]]) { B[nm] = bone(body, sx * .06, .09, -.02); const gb = new GB(); gb.sph(1, 7, 5, { p: [sx * .2, 0, -.06], s: [.22, .012, .09], col: 0xdff2ff }); put(B[nm], gb); }
+  for (const [nm, sx] of [['FL', 1], ['FR', -1]]) { B[nm] = bone(body, sx * .05, -.08, .04); const gb = new GB(); gb.cyl(.008, .008, .16, 4, { p: [0, -.08, 0], col: bk }); put(B[nm], gb); }
+  root.scale.setScalar(s);
+  return { kind: 'bird', root, body, B, mat, d: {}, baseY: 1.0, height: 1.3 * s, pose: { cyc: 0, t: Math.random() * 9 }, radius: .28 * s, buzz: true };
 }
 function buildBird(type, o) {
   const mat = charMat(), root = new THREE.Group(), body = new THREE.Group(); root.add(body); const B = {}, crow = type === 'crow', col = crow ? 0x24242c : (o.col ?? 0xf6f2e6), s = crow ? .9 : 1;
@@ -119,9 +136,9 @@ export function animateBeast(m, dt, st) {
     m.body.position.y += ((dead ? m.d.g * 1.0 : by) - m.body.position.y) * k; m.body.position.z += (bz - m.body.position.z) * k; to(m.body, 'z', e * 1.45);
   } else if (m.spirit) { m.body.position.y = (dead ? .2 : m.baseY + Math.sin(p.t * 3) * .12); m.body.rotation.y += dt * 1.5; m.body.scale.setScalar(dead ? Math.max(.01, 1 - e) : 1);
   } else if (m.kind === 'bird') {
-    const fly = st.air, A = sp > .1 ? .7 : 0; to(B.FL, 'x', fly ? .9 : Math.sin(c) * A); to(B.FR, 'x', fly ? .9 : -Math.sin(c) * A);
-    const fl = fly ? Math.sin(p.t * 16) * 1.0 : st.hurt > 0 ? Math.sin(p.t * 30) * .8 : 0; B.wL.rotation.z = fl + (fly ? 0 : 0); B.wR.rotation.z = -fl;
-    to(B.head, 'x', st.graze ? .9 + Math.sin(p.t * 9) * .25 : Math.sin(c * 2) * .12 * (A ? 1 : 0)); m.body.position.y += ((dead ? .08 : m.baseY) - m.body.position.y) * k; to(m.body, 'z', e * 1.5);
+    const fly = st.air || (m.buzz && !dead), A = sp > .1 ? .7 : 0; to(B.FL, 'x', fly ? .9 : Math.sin(c) * A); to(B.FR, 'x', fly ? .9 : -Math.sin(c) * A);
+    const fl = fly ? Math.sin(p.t * (m.buzz ? 58 : 16)) * (m.buzz ? .65 : 1.0) : st.hurt > 0 ? Math.sin(p.t * 30) * .8 : 0; B.wL.rotation.z = fl + (fly ? 0 : 0); B.wR.rotation.z = -fl;
+    to(B.head, 'x', st.graze ? .9 + Math.sin(p.t * 9) * .25 : Math.sin(c * 2) * .12 * (A ? 1 : 0)); m.body.position.y += ((dead ? .08 : m.baseY + (m.buzz ? Math.sin(p.t * 4.3) * .09 : 0)) - m.body.position.y) * k; to(m.body, 'z', e * 1.5);
   } else {
     const A = sp > .1 ? .32 : .02; B.legs.forEach((b, i) => { const ph = c * 1.4 + (i % 2 ? 0 : Math.PI) + (i < 4 ? 0 : Math.PI); b.rotation.y += (b.userData.ry + Math.sin(ph) * A - b.rotation.y) * k; b.rotation.z += ((dead ? (i < 4 ? -.9 : .9) : Math.max(0, Math.cos(ph)) * A * (i < 4 ? .6 : -.6)) - b.rotation.z) * k; });
     let bz = 0; if (st.act) bz = Math.sin(Math.min(1, st.act.u * 1.6) * Math.PI) * .35;

@@ -86,6 +86,8 @@ function provoke(t) {
   t.hostilePC = true; if (t.t === 'npc') { (S.npc[t.key] = S.npc[t.key] || {}).hostile = 1; Gm.commit('assault', 0, t); Gm.bark(t, t.npc.fight ? pick(['Right. You asked.', 'Wrong choice.', 'Guards!']) : pick(['Help! Help!', 'Murder!', 'Get away from me!']));
     for (const e of G.ents) if (e !== t && e.t === 'npc' && !e.dead && dist(e, t) < 30 && e.npc.faction === t.npc.faction && e.npc.fight && !e.follower && (t.npc.guard || !e.npc.guard)) { e.hostilePC = true; (S.npc[e.key] = S.npc[e.key] || {}).hostile = 1; } }
   else if (t.def?.owned) Gm.commit('livestock', 5, null);
+  if (t.t === 'npc') for (const e of G.ents) if (e.def?.guards === t.key && !e.dead && dist(e, t) < 40) { e.hostilePC = true; e.ai.tgt = p; }      // a hound minds its master
+  if (t.def?.guards) { const m = G.ents.find(e => e.key === t.def.guards && !e.dead && dist(e, t) < 40); if (m && !m.hostilePC) { m.hostilePC = true; (S.npc[m.key] = S.npc[m.key] || {}).hostile = 1; Gm.bark(m, 'That is my dog.'); } }
   else if (t.def?.faction) for (const e of G.ents) if (e.def?.faction === t.def.faction && dist(e, t) < 30) { e.hostilePC = true; e.revealed = true; }
 }
 export function kill(e, src) {
@@ -137,6 +139,7 @@ function playerHit(p) {
 }
 export function playerCombat(dt) {
   const p = P(), I = G.input, w = curWeapon(), bow = w?.wtype === 'bow'; p.comboT = Math.max(0, (p.comboT || 0) - dt); p.iframe = Math.max(0, (p.iframe || 0) - dt);
+  if (p.ride) { p.blocking = false; p.aim = 0; if (I.atkDown || I.cast || I.roll) X.getDown?.(); return; }      // nobody fights from Thursday: reach for a weapon and you are on your feet
   const free = !p.act && !p.swim && !(p.stun > 0) && !fxHas(p, 'hold');
   const wasB = p.blocking; p.blocking = !!(I.alt && free && !bow); p.blockT = p.blocking ? (wasB ? p.blockT + dt : 0) : 9;
   if (bow) { const ammo = S.eq.ammo && R.itemCount(S.eq.ammo) ? S.eq.ammo : R.itemCount('arrow_iron') ? 'arrow_iron' : R.itemCount('arrow_silver') ? 'arrow_silver' : null;
@@ -240,6 +243,7 @@ function mobSwing(e, tgt, d) {
 }
 export function updateAI(e, dt) {
   const A = e.ai, d = e.def || {}, p = P(), n = e.npc, hum = e.model.kind === 'human'; A.alertT = Math.max(0, (A.alertT || 0) - dt); e.cd = Math.max(0, e.cd - dt);
+  if (e.ridden) return;      // somebody else is doing the thinking
   if (e.timer !== undefined) { e.timer -= dt; if (e.timer <= 0 && !e.dead) { V.poof(e.x, e.y + 1, e.z); e.remove = true; return; } }
   if (e.stun > 0 || fxHas(e, 'hold')) { e.stun = Math.max(0, (e.stun || 0) - dt); e.an.speed = 0; return; }
   if (e.kbT > 0) { e.kbT -= dt; e.x += e.vx * dt; e.z += e.vz * dt; G.cell.col.resolve(e, e.r); e.vx *= .85; e.vz *= .85; }
