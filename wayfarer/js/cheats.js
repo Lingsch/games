@@ -16,8 +16,10 @@ const LANDS = {
   'The Vale': ['halwick', 'hollin', 'graveyard', 'mill', 'tower', 'raid', 'ossuary', 'folly', 'dock', 'stones', 'shrine', 'varr', 'grael', 'sallow', 'wolfden', 'mines', 'hollowoak', 'bristle', 'islet', 'beastgraves'],
   'The Salt Coast': ['northgate', 'salt', 'gullsend', 'bramble', 'cragwick', 'lighthouse', 'fortkell', 'fortgrim', 'blackwater', 'shellhome', 'sealrock', 'gullisle', 'shoals', 'mourne'],
   'The Red Reach': ['lifthead', 'dustwell', 'ironwater', 'deepcut', 'redmesa', 'hollow', 'crater'],
+  'The Thornwild': ['landing', 'stockade', 'itzala', 'moontemple', 'apes', 'sunshrine', 'throne'],
+  'The Cinderlands': ['ashcircle', 'cragholm', 'lastember', 'deepforge', 'hydrashore', 'titanseat'],
 };
-const DUNGEONS = [['catacombs', 'Choir Catacombs'], ['mines', 'Mines under the Waste'], ['ossuary', 'The Ossuary'], ['oak', 'The Hollow Oak'], ['cellars', "Smugglers' Cellars"], ['millrace', 'The Mill Race'], ['lighthouse', 'Gullwatch Light'], ['kell', 'Fort Kell undercroft'], ['grim', 'Fort Grimhold cellars'], ['warshaft', 'The War Shaft'], ['undercity', 'The Undercity'], ['deepcut', 'Deepcut, below']];
+const DUNGEONS = [['catacombs', 'Choir Catacombs'], ['mines', 'Mines under the Waste'], ['ossuary', 'The Ossuary'], ['oak', 'The Hollow Oak'], ['cellars', "Smugglers' Cellars"], ['millrace', 'The Mill Race'], ['lighthouse', 'Gullwatch Light'], ['kell', 'Fort Kell undercroft'], ['grim', 'Fort Grimhold cellars'], ['warshaft', 'The War Shaft'], ['undercity', 'The Undercity'], ['deepcut', 'Deepcut, below'], ['steps', 'The Drowned Steps'], ['thronedeep', 'Inside the Sunken Throne'], ['emberdeep', "The Ember Lord's Deep"], ['titanheart', 'The Heart of the Mountain']];
 // story jumps: set everything before a point as done, so the next step is ready to play
 const JUMPS = {
   'Salt Coast: at the North Gate (Act 1)': () => { S.lvl = Math.max(S.lvl, 5); q('salt1', 10); goSpot('halwick'); },
@@ -28,6 +30,11 @@ const JUMPS = {
   'Red Reach: top of the lift': () => { S.lvl = Math.max(S.lvl, 7); for (const k of ['west1', 'west2', 'west3']) q(k, 100); q('west4', 10); F('ellMet', 'ellRest', 'liftWorks'); goSpot('lifthead'); },
   'Red Reach: Act 2 (the three sides)': () => { S.lvl = Math.max(S.lvl, 9); for (const k of ['west1', 'west2', 'west3', 'west4']) q(k, 100); F('ellMet', 'ellRest', 'liftWorks', 'rubyMet', 'westSeen'); goSpot('ironwater'); },
   'Red Reach: the night Deepcut opens': () => { S.lvl = Math.max(S.lvl, 12); for (let i = 1; i <= 7; i++) q('west' + i, 100); q('west8', 20); F('ellMet', 'ellRest', 'liftWorks', 'rubyMet', 'westSeen'); S.world.westSide = S.world.westSide || 'combine'; S.world.flags.blastNight = Math.floor(S.clock / 1440); Gm.passTime?.(Math.max(0, 21 - Math.floor((S.clock % 1440) / 60)), true); goSpot('ironwater'); },
+  'Thornwild: arrive (sworn)': () => { S.lvl = Math.max(S.lvl, 7); q('south1', 100); q('south2', 100); q('south3', 10); F('southSworn'); goSpot('landing'); },
+  'Thornwild: Act 2 (the god\'s name)': () => { S.lvl = Math.max(S.lvl, 10); for (const k of ['south1', 'south2', 'south3', 'south4', 'south5']) q(k, 100); q('south6', 10); F('southSworn', 'metIxmel', 'metTahla'); (S.world.south = S.world.south || {}).seed = 'moon'; goSpot('sunshrine'); },
+  'Thornwild: the Sunken Throne': () => { S.lvl = Math.max(S.lvl, 13); for (let i = 1; i <= 8; i++) q('south' + i, 100); q('south9', 10); F('southSworn', 'metIxmel', 'metTahla', 'godName'); (S.world.south = S.world.south || {}).seed = 'moon'; goSpot('throne'); },
+  'Cinderlands: arrive (stranded)': () => { S.lvl = Math.max(S.lvl, 7); q('east1', 100); q('east2', 10); F('harronFight'); goSpot('ashcircle'); },
+  'Cinderlands: pick a side': () => { S.lvl = Math.max(S.lvl, 12); for (let i = 1; i <= 8; i++) q('east' + i, 100); q('east9', 10); F('harronFight', 'circleLit', 'vossTrust', 'harronBack'); goSpot('cragholm'); },
   'Red Reach: Act 3 (Deepcut)': () => { S.lvl = Math.max(S.lvl, 14); for (let i = 1; i <= 9; i++) q('west' + i, 100); q('west10', 10); F('ellMet', 'ellRest', 'liftWorks', 'rubyMet', 'westSeen'); S.world.westSide = S.world.westSide || 'combine'; goSpot('deepcut'); },
 };
 function hp() { const p = G.player; p.hp = R.maxHp(); p.mp = R.maxMp(); p.st = R.maxSt(); }

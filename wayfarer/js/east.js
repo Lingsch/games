@@ -70,7 +70,7 @@ topic('corwin', 'Your floor hums', () => (S.lvl || 1) >= 6 && !st('east1'), () =
   () => [{ t: 'Fight him', then: () => { close(); set('east1', 10); startHarron(); return null; } }, { t: 'Not today.', then: () => null }]);
 let harron = null;
 function startHarron() { const p = G.player; harron = Gm.spawnMob('harronboss', p.x + 1.5, p.z - 3, {}); harron.hostilePC = true; harron.ai.tgt = p; setFlag('harronFight'); Gm.bark(harron, EW().why === 'hum' ? 'Sorry. Sorry. Hold still.' : EW().why === 'test' ? 'Guard up.' : 'Out!'); }
-{ const w0 = X.whereOver; X.whereOver = (n, h) => n.id === 'corwin' && flag('harronFight') && !flag('harronBack') ? { gone: true } : w0?.(n, h) ?? null; }
+{ const w0 = X.whereOver; X.whereOver = (n, h) => n.id === 'corwin' && flag('harronFight') && !flag('circleLit') ? { gone: true } : w0?.(n, h) ?? null; }
 function trap() { if (harron && !harron.dead) Gm.removeEnt(harron); harron = null; set('east1', 100); set('east2', 10); const f = flat('ashcircle'); Gm.enterCell('vale', { x: f.x, z: f.z + 2, yaw: 0 }); X.toast?.('Your foot finds a glyph in the floor. It finds you back. Light, a falling feeling, and then heat.', 'warn'); X.sfx?.('cast');
   R.journal(EW().why === 'hum' ? 'The hum had Harron. He fought me, and his floor swallowed me.' : EW().why === 'test' ? 'Harron\'s test ended with me standing on his trap. I am not sure that was the test.' : 'Harron fought me to keep his secret. His secret is a door, and I fell through it.'); }
 // ---------- stranded: the Ash Circle, and the people of the Cinderlands ----------

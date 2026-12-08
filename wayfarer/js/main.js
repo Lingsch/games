@@ -59,6 +59,9 @@ import './westlife.js';
 import './thread.js';
 import './lands.js';
 import './south.js';
+import './east.js';
+import './story.js';
+import './fallen.js';
 import './cheats.js';
 import './audio.js';
 

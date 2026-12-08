@@ -88,7 +88,7 @@ export function buildBeast(type, o = {}) {
 }
 // a walking sapling: a young tree that has decided against staying put. Bird frame: roots for feet, two boughs where wings would be
 function buildSapling(o) {
-  const mat = charMat(), root = new THREE.Group(), body = new THREE.Group(); root.add(body); const B = {}, s = o.s ?? 1, bark = 0x7a5a3a, dk = 0x5a4028, leaf = 0x58a83a, lf2 = 0x86c84a;
+  const mat = charMat(), root = new THREE.Group(), body = new THREE.Group(); root.add(body); const B = {}, s = o.s ?? 1, bark = o.bark ?? 0x7a5a3a, dk = o.dk ?? 0x5a4028, leaf = o.leaf ?? 0x58a83a, lf2 = o.lf2 ?? 0x86c84a;
   const put = (b, gb) => { const m = gb.mesh(mat, true); b.add(m); return m; }, bone = (p, x, y, z) => { const b = new THREE.Group(); b.position.set(x, y, z); p.add(b); return b; };
   body.position.y = .5;
   { const gb = new GB(); gb.cyl(.085, .15, 1.05, 7, { p: [0, .5, 0], col: [dk, bark] }); for (const sx of [-1, 1]) gb.sph(.04, 6, 5, { p: [sx * .055, .72, .1], s: [1, 1.4, .6], col: 0x140e0a }); gb.sph(.045, 6, 5, { p: [0, .56, .12], s: [1.3, .7, .6], col: 0x140e0a }); gb.cone(.04, .14, 4, { p: [.11, .4, .02], r: [0, 0, -1.2], col: dk }); put(body, gb); }
