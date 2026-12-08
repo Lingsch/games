@@ -415,7 +415,7 @@ for (const [mk, id, ch] of [['greymane', 'w_greyfang', 1], ['widow', 'j_widowwic
 
 // ---------- the Undercity's dead machines (Build 5.9) ----------
 MOBS.rustwalker = { n: 'Rust-Walker', model: ['human', { kind: 'skeleton', skin: 0x8a7a6a, iris: '#7affc8', girth: 1.25 }, { weapon: 'w_mace_iron' }], lvl: 6, hp: 80, dmg: 12, spd: 4.2, ai: 'melee', loot: [['g_iron', .6, 2], ['gold', .4, 10]] };
-MOBS.enginewarden = { n: 'The Engine-Warden', model: ['human', { kind: 'skeleton', skin: 0x6a4a3a, iris: '#ffb040', h: 1.5, girth: 1.7 }, { weapon: 'w_hammer_steel' }], lvl: 8, hp: 300, dmg: 17, spd: 3.8, ai: 'melee', named: 1, loot: [['g_steel', 1, 3], ['gold', 1, 120]] };
+MOBS.enginewarden = { n: 'The Engine-Warden', model: ['human', { kind: 'skeleton', skin: 0x6a4a3a, iris: '#ffb040', h: 1.5, girth: 1.7 }, { weapon: 'w_hammer_steel' }], lvl: 8, hp: 240, dmg: 15, spd: 3.8, ai: 'melee', named: 1, loot: [['g_steel', 1, 3], ['gold', 1, 120]] };
 
 // ---------- the Red Reach, parts two and three (Build 6.0) ----------
 SPELLS.humbolt = { n: 'The Hum', sch: 'elem', tier: 9, cost: 0, kind: 'bolt', dmg: 15, el: 'frost', spd: 20, col: [.4, 1, .9], d: 'A note you feel in your teeth.' };
@@ -425,7 +425,7 @@ MOBS.hollowscout = { n: 'Hollow Scout', model: ['human', { people: 'sallow', top
 MOBS.listener = { n: 'Listener', model: ['human', { skin: 0xb8c8c8, iris: '#7affc8', top: 0x4a5a6a, outfit: 'rags', lid: .6 }, {}], lvl: 10, hp: 84, dmg: 13, spd: 4.4, ai: 'caster', spell: 'humbolt', loot: [['gold', .6, 14], ['x_humore', .25]] };
 MOBS.hollowshell = { n: 'Hollow Shell', model: ['human', { kind: 'skeleton', skin: 0x3a4a5a, iris: '#9affe8', h: 1.35, girth: 1.6 }, { weapon: 'w_hammer_steel' }], lvl: 12, hp: 220, dmg: 19, spd: 4, ai: 'melee', loot: [['x_humore', .7, 2], ['g_steel', .5, 2]] };
 MOBS.cranelistener = { n: 'Baron Silas Crane', model: ['human', { hair: 0xe8e8e8, hairStyle: 2, beard: 1, top: 0x2a2a3a, outfit: 'robe', iris: '#7affc8', girth: 1.2 }, { weapon: 'w_staff' }], lvl: 14, hp: 360, dmg: 18, spd: 4.4, ai: 'caster', spell: 'humbolt', summons: 'listener', named: 1, loot: [['gold', 1, 200]] };
-MOBS.countingengine = { n: 'The Counting Engine', model: ['human', { kind: 'skeleton', skin: 0x2a3a4a, iris: '#9affe8', h: 2.1, girth: 2.4 }, { weapon: 'w_hammer_steel' }], lvl: 16, hp: 760, dmg: 24, spd: 3.6, ai: 'melee', summons: 'hollowshell', named: 1, loot: [['x_humore', 1, 4], ['gem_star', 1, 2]] };
+MOBS.countingengine = { n: 'The Counting Engine', model: ['human', { kind: 'skeleton', skin: 0x2a3a4a, iris: '#9affe8', h: 2.1, girth: 2.4 }, { weapon: 'w_hammer_steel' }], lvl: 16, hp: 640, dmg: 21, spd: 3.6, ai: 'melee', summons: 'rustwalker', named: 1, loot: [['x_humore', 1, 4], ['gem_star', 1, 2]] };
 M('x_humore', 'Singing Ore', 60, 1, { d: 'Ore from Deepcut with a faint blue light inside. Hold it to your ear and it hums.' });
 M('x_cranering', "Crane's Signet", 200, .1, { wear: 'ring', fx: { fortMp: 20 }, unique: 1, d: 'The Combine\'s mark, on Baron Crane\'s own ring. It is cold, and it hums a little.' });
 I('w_stariron', { name: 'Star-Iron', type: 'weapon', wtype: 'sword', dmg: 26, spd: 1.1, reach: 1.9, wt: 5, val: 1600, sk: 'blade', silver: 1, look: { type: 'sword', col: 0x9ae8f0, trim: 0x2a3a4a }, fx: { fortSt: 20, swift: 5 }, unique: 1, d: 'A blade from the ribs of the thing that fell. It is lighter than steel and it does not quite reflect the sky.' });
@@ -439,3 +439,4 @@ MOBS.scorpion = { n: 'Dust Scorpion', model: ['beast', 'spider', { s: 1.4, col: 
 MOBS.dustbear = { n: 'Dust Bear', model: ['beast', 'bear', { col: 0xa0603a, belly: 0xc08a5a }], lvl: 11, hp: 200, dmg: 20, spd: 5.4, ai: 'beast', beast: 1, loot: [['m_bearpelt', 1], ['f_meat', 1, 3]], xp: 'beast' };
 I('w_humhammer', { name: 'The Humming Hammer', type: 'weapon', wtype: 'hammer', dmg: 21, spd: .9, reach: 1.75, wt: 8, val: 900, sk: 'hafted', silver: 1, look: { type: 'mace', col: 0x9ae8f0, trim: 0x4a4a52 }, fx: { fortMp: 15 }, unique: 1, d: 'Brann made it from singing ore and will not touch it again. It hums when it hits things.' });
 M('b_ellbook', "Ell's Book of Names", 5, .8, { d: 'Four hundred names in a quartermaster\'s neat hand. The last line is yours.' });
+M('b_humchart', "Harron's Chart of the Hum", 50, .3, { d: 'A map of every land Harron knows, with circles where the hum is loudest. The Vale, the coast, the Reach, and five more past the passes, each marked with the same ring of tally lines.' });

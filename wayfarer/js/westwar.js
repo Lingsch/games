@@ -79,7 +79,7 @@ QD.west9 = { name: 'The Waking', mark: s => s === 10 ? spot('ironwater') : null,
   10: 'Deepcut opened anyway. Something came up out of it, and the Listeners are walking on Ironwater. Every side has to hold the town tonight, together or not at all.',
   20: 'Ironwater held. Baron Crane walked into Deepcut with the last of the Listeners. He went down, not out.', 100: 'The Reach knows about Crane now.' } };
 let wake = null;
-const WAVES = [['listener', 5], ['hollowshell', 3], ['listener', 4, 'crane']];
+const WAVES = [['listener', 4], ['hollowshell', 2], ['listener', 3, 'crane']];
 function wakeTick(dt) {
   if (st('west8') === 20 && dayOf() >= (flag('blastNight') || 1e9) && night()) { set('west8', 100); set('west9', 10); X.toast?.('A sound like the sky tearing. From the east, from Deepcut, a long hum rises and does not stop.', 'warn'); X.sfx?.('alarm'); R.journal(WS() === 'combine' ? 'The Combine blew Deepcut open. Something answered.' : WS() === 'redmesa' ? 'We took the powder. Someone lit it anyway, deep in the mine. Something answered.' : 'The powder was wet. The Listeners dug the rest of the way with their hands. Something answered.'); }
   const p = G.player; if (st('west9') !== 10 || !night() || !near(spot('ironwater'), 70)) return;

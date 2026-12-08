@@ -56,6 +56,7 @@ import './tales.js';
 import './west.js';
 import './westwar.js';
 import './westlife.js';
+import './thread.js';
 import './cheats.js';
 import './audio.js';
 

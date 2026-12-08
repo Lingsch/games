@@ -50,6 +50,13 @@ function build(cell) {
       ['iwhouseA', 'A Boarding House', cx - 34, cz + 6, Math.PI / 2, { ...W, w: 8, d: 6, owner: 'nobody', lock: 1 }], ['iwhouseB', 'A Miner\'s House', cx + 34, cz + 4, -Math.PI / 2, { ...W, w: 6, d: 5, owner: 'nobody', lock: 1 }],
     ];
     for (const [k, n, x, z, yaw, o] of T) building(k, n, x, z, yaw, o);
+    for (const [k, , x, z, yaw, o] of T) { if (!/sheriff|saloon|store|smith/.test(k)) continue; const h = (o.h || 3) * (o.floors || 1), w = o.w, d = o.d, wc = o.wall || 0xd8b888;
+      at(x, z, yaw, g2 => { const H = h + d * .5 + .9, fz = d / 2 + .14;
+        g2.box(w + .3, H - h + .4, .22, { p: [0, h + (H - h) / 2 - .1, fz], col: [PH.shade(wc, .82), wc], tile: TILE.planks, uvS: .5 }); for (const s of [-1, 1]) g2.box(.55, .5, .26, { p: [s * (w / 2 - .12), H + .15, fz], col: PH.shade(wc, .7) }); g2.box(w * .46, .55, .26, { p: [0, H + .3, fz], col: PH.shade(wc, .7) });
+        g2.box(w * .66, .75, .06, { p: [0, h + .95, fz + .14], col: o.sign || 0x6a4a2a });
+        g2.box(w + 1, .16, 2.4, { p: [0, .1, d / 2 + 1.2], col: [0x6a4a2a, 0x9a7a4a], tile: TILE.planks, uvS: .5 });
+        for (const s of [-1, 1]) g2.cyl(.08, .09, 2.7, 6, { p: [s * (w / 2 + .3), 1.45, d / 2 + 2.3], col: DARKW }); g2.box(w + 1.2, .1, 2.7, { p: [0, 2.9, d / 2 + 1.25], r: [-.12, 0, 0], col: [0x5a3a22, 0x8a6a48], tile: TILE.planks, uvS: .5 });
+        if (/saloon/.test(k)) for (const s of [-1, 1]) g2.box(.6, .75, .05, { p: [s * .32, 1.25, d / 2 + .22], r: [0, s * .35, 0], col: [0x8a6a48, 0xb08a5a] }); }); }
     // the water tower: four legs, a barrel of a tank, and a pipe
     at(cx + 30, cz - 26, .3, g2 => { for (const [a, b] of [[-1.6, -1.6], [1.6, -1.6], [-1.6, 1.6], [1.6, 1.6]]) g2.cyl(.14, .18, 7, 6, { p: [a, 3.5, b], col: [0x5a3c26, 0x8a6a48] }); g2.cyl(2.4, 2.4, 3.2, 14, { p: [0, 8.6, 0], col: [0x7a5a3a, 0xb08a5a], tile: TILE.planks, uvS: .5 }); g2.cone(2.6, 1.4, 14, { p: [0, 10.9, 0], col: [0x4a3a2a, 0x6a5a48] }); for (const y of [7.4, 9.8]) g2.torus(2.42, .06, 4, 16, { p: [0, y, 0], r: [Math.PI / 2, 0, 0], col: 0x3a3a44 }); });
     cell.col.add({ x: cx + 30, z: cz - 26, hw: 1.9, hd: 1.9, yaw: .3 });
