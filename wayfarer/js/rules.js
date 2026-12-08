@@ -3,7 +3,10 @@
 import { S, G, X, setState, clamp, mulberry32, strSeed, emit, dayOf } from './core.js';
 import { SKILLS, SKILL_KEYS, RANKS, PEOPLES, CALLINGS, ITEMS, EFFECTS, LOOT, MATS } from './data.js';
 
-export const KEY = 'wayfarer-1';
+// three journeys can be kept side by side; KEY is whichever one is being played
+export const SLOTS = ['wayfarer-1', 'wayfarer-2', 'wayfarer-3']; export let KEY = SLOTS[0];
+export const useSlot = i => { KEY = SLOTS[i] || SLOTS[0]; };
+export const slotInfo = i => { try { const t = localStorage.getItem(SLOTS[i]); if (!t) return null; const o = JSON.parse(t); return o && o.skills ? { name: o.name || 'Wayfarer', lvl: o.lvl || 1, day: Math.floor((o.clock || 0) / 1440) + 1 } : null; } catch (e) { return null; } };
 export function newGame(o) {
   const pe = PEOPLES[o.people], ca = CALLINGS[o.calling] || { kit: ['w_dagger_iron', 'c_tunic', 'p_heal'], spells: [] }, maj = (o.maj || ca.maj).slice(0, 5), skills = {};
   for (const k of SKILL_KEYS) skills[k] = { v: Math.max(1, 5 + (pe.sk[k] || 0)), xp: 0 }; for (const k of maj) skills[k].v += 20;

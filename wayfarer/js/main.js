@@ -16,7 +16,8 @@ function oops(e) { console.error(e); (window.wfErrors = window.wfErrors || []).p
 const playing = () => !!G.player && !G.creator && !G.titleCam && !G.player.dead;
 
 function frame(now) {
-  requestAnimationFrame(frame); const real = Math.min(1, Math.max(0, (now - last) / 1000)), dt = Math.min(.05, real); last = now; if (!dt) return;
+  requestAnimationFrame(frame); if (S.opts?.fps30 && now - last < 30) return;      // the 30-a-second setting skips every other screen refresh
+  const real = Math.min(1, Math.max(0, (now - last) / 1000)), dt = Math.min(.05, real); last = now; if (!dt) return;
   try {
     if (G.titleCam) Gm.titleFrame(dt);
     else if (G.creator) Gm.creatorFrame(dt);
