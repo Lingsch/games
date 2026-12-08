@@ -7,7 +7,7 @@ import * as R from './rules.js';
 import { V } from './vfx.js';
 import { flash } from './chars.js';
 import { M } from './toon.js';
-import { env } from './world.js';
+import { env, cutGrass } from './world.js';
 import * as Gm from './game.js';
 
 const P = () => G.player;
@@ -123,6 +123,9 @@ function playerHit(p) {
   const a = p.act, w = curWeapon(), t = w ? w.wtype : 'fist', skill = w ? w.sk : 'athletics', sv = R.sk(skill), power = a.kind === 'power', rune = R.weaponRune();
   const reach = (w ? w.reach : 1.25) + (t === 'spear' && R.hasPerk('spear', 1) ? .35 : 0), arc = a.name === 'thrust' || a.name === 'punchL' ? .55 : 1.05; let any = false, n = 0;
   V.slash(p.x, p.y, p.z, p.yaw, rune ? { runeFire: [1, .6, .3], runeHoly: [1, 1, .7], runeLeech: [1, .4, .4], runeSwift: [.7, 1, .9], runeStagger: [.9, .8, .6] }[rune[0]] : [1, 1, 1]);
+  if (G.cell.outdoor && (t === 'sword' || t === 'dagger' || t === 'axe' || t === 'spear')) { const cut = cutGrass(p.x + Math.sin(p.yaw) * reach * .6, p.z + Math.cos(p.yaw) * reach * .6, reach * .8);      // a blade cuts grass, and now and then there is a coin in it
+    for (const [gx, gy, gz] of cut) { for (let k = 0; k < 4; k++) V.leaf(gx, gy + .45, gz, [.42, .78, .28]); if (Math.random() < .08) Gm.dropItem('gold', 1 + ((Math.random() * 3) | 0), gx, gz, true); } if (cut.length) X.sfx?.('pick'); }
+  for (const o of G.cell.pots || []) { if (o.gone) continue; const d = Math.hypot(o.x - p.x, o.z - p.z); if (d > reach + .35 || Math.abs(o.y - p.y) > 2 || Math.abs(angDiff(p.yaw, Math.atan2(o.x - p.x, o.z - p.z))) > arc + (d < 1 ? .6 : 0)) continue; Gm.smashPot(o); }      // pots do not survive being hit
   const list = G.ents.filter(e => e !== p && !e.dead && e.team !== 'summon').map(e => [e, dist(e, p)]).sort((x, y) => x[1] - y[1]);
   for (const [e, d] of list) { if (d > reach + e.r || Math.abs(angDiff(p.yaw, Math.atan2(e.x - p.x, e.z - p.z))) > arc + (d < 1 ? .6 : 0)) continue; if (Math.abs((e.y || 0) - p.y) > 2.2) continue;
     let dmg = (w ? w.dmg : 3 + R.sk('athletics') * .05) * (.55 + sv * .009) * (power ? 2.0 : 1) * (a.weak ? .6 : 1) * (1 + R.fxP('fortDmg') / 100 + (fxHas(p, 'howl') ? .2 : 0)) * rnd(.9, 1.1);

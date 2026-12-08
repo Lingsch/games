@@ -125,6 +125,9 @@ export function lakeThing() { const gb = new GB(), dk = 0x1f3a3c, md = 0x3a6e66,
   gb.sph(1, 12, 9, { p: [0, 4.05, .55], s: [.74, .6, 1.1], col: [md, dk] }); gb.sph(1, 9, 6, { p: [0, 3.8, 1.05], s: [.6, .28, .72], col: lt });
   for (const sx of [-1, 1]) { gb.sph(.3, 10, 8, { p: [sx * .56, 4.28, .8], s: [.45, 1, 1], col: 0xf4d648, glow: 1 }); gb.sph(.12, 8, 6, { p: [sx * .68, 4.28, .88], s: [.4, 1.6, .7], col: 0x0c0c08 }); gb.sph(.07, 6, 5, { p: [sx * .3, 3.95, 1.6], col: 0x0c0c08 }); }
   return gb.mesh(M.char); }
+// a clay pot: it breaks (smashPot in game.js), and there is sometimes something in it
+export function potMesh(big) { const gb = new GB(), s = big ? 1.35 : 1; gb.push(0, 0, 0, 0, s); gb.lathe([[0, 0], [.15, 0], [.25, .14], [.27, .3], [.18, .45], [.21, .52], [0, .5]], 9, { col: [0x9a5a34, 0xd08a52] }); gb.cyl(.274, .274, .045, 9, { p: [0, .27, 0], col: 0xf0dcb4, open: true }); gb.pop(); return gb.mesh(M.char); }
+function pot(c, x, z, o = {}) { const list = c.pots = c.pots || [], ob = { kind: 'pot', x, y: o.y ?? c.hgt(x, z), z, big: o.big, owner: o.owner, id: o.id || `${c.id}_pot${list.length}`, ry: hash2(x * 13, z * 29, 5) * TAU }; list.push(ob); return ob; }
 // a chest somebody half buried and did not come back for (see life.js)
 export function buriedChest() { const gb = new GB();
   gb.sph(1, 12, 5, { p: [0, -.06, 0], s: [1.15, .3, 1.0], col: [0x5a4530, 0x8a6e4a] });      // the heap it was dug out of, and never put back
@@ -199,6 +202,7 @@ function buildHalwick() {
   stat(P.anvil, -21, -4.4, 0, .45); stat(P.forge, -33, -4.2, 0, { hw: 1, hd: .9 }); cell.objs.push({ kind: 'station', st: 'smith', x: -21, y: y0, z: -3.6, r: 2, name: 'Anvil' }, { kind: 'station', st: 'smith', x: -33, y: y0, z: -2.8, r: 2.2, name: 'Forge' });
   stat(g => { g.box(5, .2, 5, { p: [0, 3.2, 0], col: [0x8a5a34, 0xb8824a], tile: TILE.thatch, uvS: .5, r: [.12, 0, 0] }); for (const [x, z] of [[-2.3, -2.3], [2.3, -2.3], [-2.3, 2.3], [2.3, 2.3]]) g.cyl(.1, .12, 3.2, 6, { p: [x, 1.6, z], col: DARKW }); P.fence(g, 4); }, 39, 9, -Math.PI / 2, 0);
   stat(P.cart, 36.5, 13, .4, { hw: .8, hd: 1.3 }); stat(g => P.crate(g), 39.5, 12, .3, .5); stat(P.barrel, 38.3, 12.8, 0, .4);
+  for (const [x, z, big] of [[-9.7, 9.9], [-9.1, 10.6, 1], [10.1, -9.3], [-17.2, -18.6], [-16.5, -18.9, 1], [-30.8, 16.6], [37.2, 11.4], [7.6, 16.9], [22.6, -22.8, 1], [-19.6, 14.2], [5.2, 8.2], [4.6, 7.4, 1]]) pot(cell, x, z, { big, owner: 'town' });
   for (const [k, x, z, ry] of [['barrel', -8.5, -26.5, 0], ['barrel', -8, -25.5, 0], ['crate', -18.5, 15, .3], ['crate', -18.4, 16.2, 0], ['barrel', 18, 18, 0], ['sack', -22, -3.6, 0], ['crate', 9, 26.8, .2], ['barrel', 21.5, -24, 0]]) container(k, k, x, z, ry, { owner: 'town' });
   // the lane behind the bank (see the Marsh case)
   cell.spots.bankback = { x: 19.5, z: 22 }; cell.spots.jail = { x: 13, z: -20 }; cell.spots.square = { x: 0, z: 0 }; cell.spots.stable = { x: 38, z: 6 };
@@ -285,7 +289,7 @@ function buildCountry() {
     for (const [dx, dz, id] of [[2.2, -2.6, 'flour1'], [-2.8, 1.8, 'flour2'], [3, 3.4, 'flour3']]) placeItem(cell, 'x_flour', f.x + dx, hgt(f.x + dx, f.z + dz) + .05, f.z + dz, { id });
     for (const [x, z] of [[58, 4.5], [-112, 17.5], [13, 118]]) clears.push({ x, z, r: 3.5 });      // where the other tinker stands
     // the Meadow Stingers' nests, built (Mabel says) out of her honey
-    for (const [x, z, id] of [[138, 52, 'nestA'], [160, 112, 'nestB']]) { clears.push({ x, z, r: 5 }); stat(g => { for (let i = 0; i < 4; i++) g.sph(.44 - i * .085, 9, 6, { p: [0, .24 + i * .27, 0], s: [1, .62, 1], col: i % 2 ? 0xcdbd8c : 0xa8956a }); g.sph(.1, 6, 5, { p: [0, .42, .38], s: [1, 1.25, .5], col: 0x2a2018 }); }, x, z, id === 'nestA' ? .6 : 2.2, .45);
+    for (const [x, z, id] of [[138, 52, 'nestA'], [160, 112, 'nestB'], [-338, 106, 'nestC']]) { clears.push({ x, z, r: 5 }); stat(g => { for (let i = 0; i < 4; i++) g.sph(.44 - i * .085, 9, 6, { p: [0, .24 + i * .27, 0], s: [1, .62, 1], col: i % 2 ? 0xcdbd8c : 0xa8956a }); g.sph(.1, 6, 5, { p: [0, .42, .38], s: [1, 1.25, .5], col: 0x2a2018 }); }, x, z, id === 'nestA' ? .6 : 2.2, .45);
       cell.objs.push({ kind: 'container', x, y: hgt(x, z), z, r: 1.9, cid: id, loot: 'none', name: "A Stingers' Nest", lock: 0, items: [['i_honey', 2]] }); }
     container('chest', 'camp', f.x + 9.5, f.z + 6.5, -2, { lock: 2, name: "Sorrel's Strongbox", owner: 'gilt' }); container('crate', 'camp', f.x - 9, f.z - 3, 0, { owner: 'gilt' }); container('barrel', 'barrel', f.x - 8, f.z - 2, 0, { owner: 'gilt' }); cell.spots.raid = { x: f.x, z: f.z }; }
   // the Ossuary: a war ruin, sealed by the third article of the Law
@@ -424,6 +428,7 @@ export function buildInterior(key) {
   else if (kind === 'tower') { for (let i = 0; i < 4; i++) fur(c, g => P.shelf(g), L + 1 + i * 1.7, T + .22, 0, { hw: .7, hd: .2 }); fur(c, P.alch, -L - 1.2, T + 2.2, -Math.PI / 2, { hw: .8, hd: .45 }); c.objs.push({ kind: 'station', st: 'alch', x: -L - 2, y: 0, z: T + 2.2, r: 1.8, name: 'Alchemy Table', owner: ow });
     fur(c, P.runebench, -L - 1.2, .6, -Math.PI / 2, { hw: .8, hd: .45 }); c.objs.push({ kind: 'station', st: 'rune', x: -L - 2, y: 0, z: .6, r: 1.8, name: 'Rune Bench', owner: ow }); bedOb(c, L + .9, 2.6, 0, ow, 0x5a3a8a); fur(c, P.hearth, L + .5, -.6, Math.PI / 2, { hw: 1.1, hd: .45 }); c.fires.push({ x: L + 1, y: .8, z: -.6 });
     fur(c, P.table, 1, 1.6, 0, { hw: .8, hd: .45 }); fur(c, P.chair, 1, 2.4, Math.PI, .3); onTable(c, 1, 1.6, ['b_socks', 'x_sock', 'x_sock', 'sb_elem'], ow); cont('drawers', 'drawers', -L - .5, 2.6, -Math.PI / 2, { name: 'Sock Drawer', items: [['x_sock', 38]] }); cont('chest', 'chestGood', -L - .8, d / 2 - 1, -Math.PI / 2, { lock: 4, name: "Ashlar's Chest", items: [['r_flame', 1], ['r_wind', 1]] }); c.spots.bar = { x: 1, z: 2.4 }; }
+  if (kind === 'house' || kind === 'school' || kind === 'granny') { pot(c, L + 1.55, d / 2 - .6, { owner: ow }); pot(c, -L - 2.1, d / 2 - .55, { owner: ow, big: 1 }); }
   c.group.add(c.gb.mesh(M.worldIn)); c.gb = null; c.spots.in = { x: 0, z: d / 2 - 1.6 }; c.objs.push({ kind: 'door', x: 0, y: 0, z: d / 2 - .4, r: 1.7, to: 'vale', out: b.door, name: 'Leave' });
   for (const o of c.loose || []) { o.mesh = itemMesh(o.item); o.mesh.position.set(o.x, o.y, o.z); o.mesh.rotation.y = o.ry; c.group.add(o.mesh); }
   return c;
@@ -525,6 +530,7 @@ export function buildCellars() {
   for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const x = px(i), z = pz(j), ch = at(i, j);
     if (!floor(i, j)) { let near = false; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if (floor(i + a, j + b)) near = true; if (near) c.col.add({ x, z, hw: 2, hd: 2, yaw: 0 }); continue; }
     gb.plane(S4, S4, { p: [x, 0, z], r: [-Math.PI / 2, 0, 0], col: 0xa89684, tile: TILE.flag, uvS: .5 });
+    if (!floor(i, j - 1) && !floor(i - 1, j) && hash2(i, j, 71) < .6) { pot(c, x - 1.45, z - 1.45); if (hash2(i, j, 72) < .4) pot(c, x - .8, z - 1.5, { big: 1 }); }      // pots keep to the corners
     if (!floor(i, j - 1)) gb.plane(S4, 4.2, { p: [x, 2.1, z - 2], col: W, tile: TILE.stone, uvS: .4 }); if (!floor(i, j + 1)) gb.plane(S4, 4.2, { p: [x, 2.1, z + 2], r: [0, Math.PI, 0], col: W, tile: TILE.stone, uvS: .4 });
     if (!floor(i - 1, j)) gb.plane(S4, 4.2, { p: [x - 2, 2.1, z], r: [0, Math.PI / 2, 0], col: W, tile: TILE.stone, uvS: .4 }); if (!floor(i + 1, j)) gb.plane(S4, 4.2, { p: [x + 2, 2.1, z], r: [0, -Math.PI / 2, 0], col: W, tile: TILE.stone, uvS: .4 });
     if ((i + j) % 2 === 0 && ch === '.') {      // props and a beam, in the passages only (a frame standing in the middle of a room looks like a gallows)
@@ -565,6 +571,7 @@ export function buildCatacombs() {
   for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const x = px(i), z = pz(j), ch = CAT[j][i];
     if (!floor(i, j)) { if (floor(i + 1, j) || floor(i - 1, j) || floor(i, j + 1) || floor(i, j - 1) || floor(i + 1, j + 1) || floor(i - 1, j - 1) || floor(i + 1, j - 1) || floor(i - 1, j + 1)) c.col.add({ x, z, hw: 2, hd: 2, yaw: 0 }); continue; }
     gb.plane(S4, S4, { p: [x, 0, z], r: [-Math.PI / 2, 0, 0], col: 0xb0b4c0, tile: TILE.flag, uvS: .5 });
+    if (!floor(i, j - 1) && !floor(i - 1, j) && hash2(i, j, 71) < .6) { pot(c, x - 1.45, z - 1.45); if (hash2(i, j, 72) < .4) pot(c, x - .8, z - 1.5, { big: 1 }); }      // pots keep to the corners
     const W = [0x5a5e6e, 0xa2a7b8];
     if (!floor(i, j - 1)) gb.plane(S4, 4.4, { p: [x, 2.2, z - 2], col: W, tile: TILE.crypt, uvS: .4 }); if (!floor(i, j + 1)) gb.plane(S4, 4.4, { p: [x, 2.2, z + 2], r: [0, Math.PI, 0], col: W, tile: TILE.crypt, uvS: .4 });
     if (!floor(i - 1, j)) gb.plane(S4, 4.4, { p: [x - 2, 2.2, z], r: [0, Math.PI / 2, 0], col: W, tile: TILE.crypt, uvS: .4 }); if (!floor(i + 1, j)) gb.plane(S4, 4.4, { p: [x + 2, 2.2, z], r: [0, -Math.PI / 2, 0], col: W, tile: TILE.crypt, uvS: .4 });

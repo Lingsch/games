@@ -266,10 +266,20 @@ function initGrass(group) {
   const dummy = new THREE.Color(1, 1, 1); grass.setColorAt(0, dummy); flowers.setColorAt(0, dummy);
 }
 const FLOWC = [0xffffff, 0xffe04a, 0xff7ab0, 0xb48cff, 0xff9040, 0x8ad8ff];
+// grass can be cut: a swing takes the tufts in front of you, and they are back in the morning
+const cutSet = new Set(); let cutDay = 0;
+export function cutGrass(x, z, r) {
+  if (!grass) return []; const st = 2.3, out = [], i0 = Math.floor((x - r) / st) - 1, i1 = Math.floor((x + r) / st) + 1, j0 = Math.floor((z - r) / st) - 1, j1 = Math.floor((z + r) / st) + 1;
+  for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const k = i * 100003 + j; if (cutSet.has(k)) continue; const gx = (i + hash2(i, j, 11)) * st, gz = (j + hash2(i, j, 12)) * st; if (Math.hypot(gx - x, gz - z) > r) continue;
+    const reg = regionAt(gx, gz), dens = reg === 0 ? .8 : reg === 1 ? .5 : reg === 2 ? .14 : reg === 3 ? .5 : .45; if (hash2(i, j, 13) > dens || roadDist(gx, gz) < 2.6) continue; const h = hgt(gx, gz); if (h < .35 || slopeAt(gx, gz) > .8 || Math.hypot(gx, gz) < 49) continue;
+    cutSet.add(k); out.push([gx, h, gz]); }
+  if (out.length) gCx = 1e9; return out;      // the next updateGrass lays the field again without them
+}
 export function updateGrass(px, pz) {
+  if (cutDay !== dayOf()) { cutDay = dayOf(); cutSet.clear(); }
   if (!grass || Math.hypot(px - gCx, pz - gCz) < 7) return; gCx = px; gCz = pz;
   const st = 2.3, R = 44, i0 = Math.floor((px - R) / st), i1 = Math.floor((px + R) / st), j0 = Math.floor((pz - R) / st), j1 = Math.floor((pz + R) / st); let n = 0, nf = 0;
-  for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const x = (i + hash2(i, j, 11)) * st, z = (j + hash2(i, j, 12)) * st, d = Math.hypot(x - px, z - pz); if (d > R) continue;
+  for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const x = (i + hash2(i, j, 11)) * st, z = (j + hash2(i, j, 12)) * st, d = Math.hypot(x - px, z - pz); if (d > R || cutSet.has(i * 100003 + j)) continue;
     const reg = regionAt(x, z), dens = reg === 0 ? .8 : reg === 1 ? .5 : reg === 2 ? .14 : reg === 3 ? .5 : .45, roll = hash2(i, j, 13); if (roll > dens * (1 - smooth((d - R * .7) / (R * .3)))) continue;
     if (roadDist(x, z) < 2.6) continue; const h = hgt(x, z); if (h < .35 || slopeAt(x, z) > .8 || Math.hypot(x, z) < 49) continue;
     const s = .75 + hash2(i, j, 14) * .7; _q.setFromAxisAngle(_up, hash2(i, j, 15) * TAU); groundCol(x, z, gcol);

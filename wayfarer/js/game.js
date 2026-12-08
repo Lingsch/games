@@ -5,7 +5,7 @@ import { G, S, X, TAU, clamp, damp, rnd, pick, angDiff, dist, emit, hourOf, dayO
 import { U, Particles, clearLights, addLight, initMaterials, charLight } from './toon.js';
 import { buildSurfaceSet, fxSheet, blobTex } from './atlas.js';
 import { buildVale, finishVale, updateChunks, updateGrass, updateEnv, env, chunks, LAKE } from './world.js';
-import { buildPlaces, buildInterior, buildCatacombs, buildMines, buildOssuary, buildOak, buildCellars, BUILDINGS, itemMesh, lakeThing } from './places.js';
+import { buildPlaces, buildInterior, buildCatacombs, buildMines, buildOssuary, buildOak, buildCellars, BUILDINGS, itemMesh, lakeThing, potMesh } from './places.js';
 import { makeLook, buildHuman, animate, flash, disposeModel } from './chars.js';
 import { buildBeast, animateBeast } from './creatures.js';
 import { ITEMS, MOBS, PLANTS, PEOPLES, LOCK_NAMES } from './data.js';
@@ -107,7 +107,7 @@ export function enterCell(id, at = {}, first) {
   const sp = at.x !== undefined ? at : (c.spots.in || { x: 0, z: 0 }); p.x = sp.x; p.z = sp.z; p.y = c.hgt(p.x, p.z); p.yaw = sp.yaw !== undefined ? sp.yaw : c.outdoor ? p.yaw : Math.PI; p.vx = p.vz = p.vy = 0; p.swim = false; p.act = null; p.boat = !!(first && id === 'vale' && S.world.boat?.on); if (S.world.boat) S.world.boat.on = p.boat; G.boatV = 0;
   if (!c.outdoor) c.backTo = at.back || c.backTo || c.b?.door || { x: 2, z: 60, yaw: Math.PI };
   G.camYaw = p.yaw + Math.PI; G.camPitch = c.outdoor ? .28 : c.dungeon ? .98 : .66; G.camDist = c.outdoor ? 5.6 : c.dungeon ? 9.5 : 8.5; camD = G.camDist; camT.set(p.x, p.y + 1.5, p.z); G.lockOn = null; G.focus = null; G.fishing = null;
-  for (const o of c.loose || []) { o.gone = !!S.world.taken[o.id]; if (o.mesh) o.mesh.visible = !o.gone; }
+  for (const o of c.loose || []) { o.gone = !!S.world.taken[o.id]; if (o.mesh) o.mesh.visible = !o.gone; } syncPots(c);
   if (!c.outdoor) for (const o of c.objs) if (o.kind === 'plant' && o.plant.mesh) o.plant.mesh.visible = !X.picked(o.id);
   c.dropObs = []; for (const d of S.world.drops) if (d.cell === id) addDropOb(c, d);
   populate(c); if (c.outdoor) updateChunks(c, p.x, p.z, true); c.trespass = !!at.trespass; c.tresT = 0; S.cell = id; emit('enter', id); if (!first) { X.toast?.(c.name, 'place', 'cell'); R.save(); }
@@ -286,6 +286,14 @@ export function interact() {
   if (o.kind === 'sealed') { X.toast?.(o.id === 'ossuary' ? 'Sealed by the third article of the Law, and by a lock nobody here could pick. Not yet.' : o.id.startsWith('pass') ? 'Shut and barred. Nobody is going this way for now.' : 'No way in. Not yet.'); emit('look', o.id); return; }
 }
 
+// ---------- pots: they break, there is sometimes something in them, and they are back in two days ----------
+const potGone = id => { const d = S.world.pots?.[id]; return !!d && dayOf() - d < 2; };
+function syncPots(c) { for (const o of c.pots || []) { if (!o.mesh) { o.mesh = potMesh(o.big); o.mesh.position.set(o.x, o.y, o.z); o.mesh.rotation.y = o.ry; c.group.add(o.mesh); } o.gone = potGone(o.id); o.mesh.visible = !o.gone; } }
+export function smashPot(o) {
+  if (o.gone) return; o.gone = true; if (o.mesh) o.mesh.visible = false; (S.world.pots = S.world.pots || {})[o.id] = dayOf(); V.burst(o.x, o.y + .3, o.z, [.8, .52, .32], 9, 3.5); V.dust(o.x, o.y, o.z, 4); X.sfx?.('equip');
+  const r = Math.random(); if (r < .38) dropItem('gold', 1 + ((Math.random() * 4) | 0), o.x, o.z, true); else if (r < .47) dropItem('arrow_iron', 3, o.x, o.z, true); else if (r < .5) dropItem('lockpick', 1, o.x, o.z, true);
+  if (o.owner && ownerAlive(o.owner)) commit('theft', 4);
+}
 // ---------- Thursday: the post-rider's pony, who will carry you if asked (or if not asked) ----------
 const PONY = () => SPAWNS.find(s => s.id === 'thursday');
 export const ridePaid = () => !!S.world.flags.freeRides || S.world.flags.ponyRent === dayOf();
@@ -305,6 +313,17 @@ export function getDown(quiet) {
   p.vx = p.vz = 0; X.sfx?.('land');
 }
 X.getDown = getDown;
+// two notes, and he comes if he is yours for the day (and alive, and it is outdoors)
+X.whistle = () => {
+  const p = G.player, c = G.cell, s = PONY(); X.sfx?.('sing'); if (!s || p.ride) return true; if (!c.outdoor) { X.toast?.('Two notes. He does not do stairs.', 'warn'); return true; }
+  if (S.world.dead.thursday && dayOf() - S.world.dead.thursday < s.resp) { X.toast?.('Two notes. Nothing answers, and nothing will for a while.', 'warn'); return true; }
+  if (!ridePaid() && ownerAlive('dapple')) { X.toast?.('Two notes. Nothing. He knows who is paying.', 'warn'); return true; }
+  let e = s.ents?.find(q => !q.gone && !q.dead);
+  if (!e || dist(e, p) > 30) { const a = p.yaw + Math.PI + (Math.random() - .5), q = safeSpot(p.x + Math.sin(a) * 15, p.z + Math.cos(a) * 15); if (c.hgt(q.x, q.z) < (c.water ?? -99) + .3) { X.toast?.('Two notes. He has nowhere to stand.', 'warn'); return true; }
+    if (e) removeEnt(e); s.x = q.x; s.z = q.z; e = spawnMob('pony', q.x, q.z, { r: 1.5, spawn: s }); s.ents = [e]; s.left = 1; }
+  e.home = { x: p.x, z: p.z, r: 2.5 }; e.ai.wx = p.x + Math.sin(p.yaw + 1.6) * 1.6; e.ai.wz = p.z + Math.cos(p.yaw + 1.6) * 1.6; e.ai.t = 14; e.ai.graze = false; S.world.pony = { x: +p.x.toFixed(1), z: +p.z.toFixed(1), day: dayOf() }; ponySync();
+  X.toast?.('Two notes. Somewhere behind you, a pony thinks it over, and comes.'); return true;
+};
 let tPony = 0;
 function rideFrame(dt) {
   const p = G.player, e = p.ride;
@@ -381,7 +400,7 @@ function haulUp() {
 export function passTime(hours, sleeping, quiet) {
   const p = G.player; if (p.ride) getDown(true); S.clock += hours * 60; const f = sleeping ? Math.min(1, hours / 6) : Math.min(1, hours / 24);
   p.hp = Math.min(R.maxHp(), p.hp + R.maxHp() * f); p.mp = Math.min(R.maxMp(), p.mp + R.maxMp() * Math.min(1, hours / 4)); p.st = R.maxSt(); p.fx = p.fx.filter(q => q.t > hours * 120);
-  if (!quiet) { for (const e of G.ents.slice()) if (e !== p) removeEnt(e); for (const s of SPAWNS) s.ents = null; populate(G.cell); refreshPlants(); R.save(); } emit('time', hours);
+  if (!quiet) { for (const e of G.ents.slice()) if (e !== p) removeEnt(e); for (const s of SPAWNS) s.ents = null; populate(G.cell); refreshPlants(); syncPots(G.cell); R.save(); } emit('time', hours);
 }
 export function refreshPlants() { for (const ch of chunks) if (ch.built) for (const pl of ch.plants) if (pl.mesh) pl.mesh.visible = !X.picked(pl.id); }
 
@@ -421,6 +440,8 @@ function updateLights(dt) {
   if (c.outdoor && env.rain > .05) for (let i = 0; i < 2; i++) if (Math.random() < env.rain) { const x = p.x + (Math.random() - .5) * 18, z = p.z + (Math.random() - .5) * 18, y = c.hgt(x, z); if (y > (c.water || -99)) V.drip(x, y, z); }
   X.rain?.((env.rain || 0) * (c.outdoor ? 1 : .3));
   if (c.outdoor) { tWind -= dt; if (tWind <= 0) { tWind = 1.4 + Math.random() * 3.2; const a = Math.random() * TAU, r = 7 + Math.random() * 20; V.wind(p.x + Math.sin(a) * r - 4, p.y + 1.5 + Math.random() * 5, p.z + Math.cos(a) * r - 3); if (Math.random() < .5) V.leaf(p.x + Math.sin(a) * r * .6, p.y + 4, p.z + Math.cos(a) * r * .6); } }
+  if (c.outdoor && env.night > .7 && !(env.rain > .1) && Math.random() < dt * 8) { const a = Math.random() * TAU, r = 2 + Math.random() * 12, x = p.x + Math.sin(a) * r, z = p.z + Math.cos(a) * r, y = c.hgt(x, z); if (y > (c.water ?? -99) + .2 && Math.hypot(x, z) > 58) V.firefly(x, y + .4 + Math.random() * 1.3, z); }      // fireflies over the fields at night
+  if (c.outdoor && c.water != null && Math.random() < dt * .6) { const a = Math.random() * TAU, r = 8 + Math.random() * 24, x = p.x + Math.sin(a) * r, z = p.z + Math.cos(a) * r; if (c.hgt(x, z) < c.water - 1.2) V.splash(x, c.water, z, 2); }      // fish rising
   tSmoke -= dt; if (tSmoke <= 0) { tSmoke = .55; for (const e of c.emit) if (Math.hypot(e.x - p.x, e.z - p.z) < 110) V.smoke(e.x, e.y, e.z); }
   tFire -= dt; if (tFire <= 0) { tFire = .09; for (const f of c.fires) if (Math.hypot(f.x - p.x, f.z - p.z) < 30) V.fire(f.x, f.y, f.z, .5, f.c); if (S.eq.light === 'torch' && p.model.mounts.off) V.fire(p.x + Math.sin(p.yaw + 1.2) * .35, p.y + 1.55 * p.model.L.h, p.z + Math.cos(p.yaw + 1.2) * .35, .3); }
 }
