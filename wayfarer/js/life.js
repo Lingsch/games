@@ -1,6 +1,6 @@
 // Wayfarer: the Vale talking to itself. People standing near each other pass the time of day, and people near you
 // notice what you are doing: creeping about, keeping odd company, carrying a pig, standing next to somebody dead.
-import { S, G, X, pick, hourOf, dayOf } from './core.js';
+import { S, G, X, pick, hourOf, dayOf, on } from './core.js';
 import * as R from './rules.js';
 import * as Gm from './game.js';
 import { env } from './world.js';
@@ -87,7 +87,7 @@ function tick(dt) {
   tC -= dt; if (tC <= 0) { tC = 8 + Math.random() * 10; chatter(); }
   tR -= dt; if (tR <= 0) { tR = 1.1; if (cool <= 0) react(); }
   tH -= dt; if (tH <= 0) { tH = 20; hunters(); }
-  tE -= dt; if (tE <= 0) { tE = 100 + Math.random() * 60; roadEvent(); } travTick(dt); raceTick(dt);
+  tE -= dt; if (tE <= 0) { tE = 100 + Math.random() * 60; roadEvent(); } travTick(dt); raceTick(dt); dogTick(dt);
   tM -= dt; if (tM <= 0) { tM = .4; const p = G.player; if (p.ride && p.an.speed > 8 && G.cell.outdoor && S.world.flags.bunThrown !== dayOf()) { const m = G.ents.find(e => e.key === 'mabel' && !e.dead && !e.asleep && !e.hostilePC);      // Dapple did say
       if (m && Math.hypot(m.x - p.x, m.z - p.z) < 13) { S.world.flags.bunThrown = dayOf(); Gm.bark(m, pick(['Not through the market!', 'Walk him! WALK him!', 'That is a bun you owe me for!'])); Gm.dropItem('f_bun', 1, p.x + Math.sin(p.yaw) * 1.5, p.z + Math.cos(p.yaw) * 1.5, true); p.hurt = .7; X.toast?.('A bun bounces off your head. It is still good.', 'warn'); X.sfx?.('deny'); } } }
 }
@@ -127,4 +127,34 @@ function raceTick(dt) {
   tR2 -= dt; if (tR2 <= 0) { tR2 = .25; const n = run.pts.length - 1; X.toast?.(`${C.name} · ${fmt(left)} · ${run.i >= n ? 'now home' : `${run.i} of ${n}`}`, '', 'race'); }
 }
 { const m0 = X.questMarks; X.questMarks = () => { const out = m0 ? m0() : []; if (run && run.armed <= 0 && run.pts[run.i]) out.push(run.pts[run.i]); return out; }; }
-X.lifeTest = { chatter, react, later, hunters, road: roadEvent, chest: () => evChest, drop: dropChest, trav: () => travEvent(G.player, G.cell), travState: () => evTrav };      // a handle for tests
+// ---------- Muddle, Haskett's dog: fed on three days he comes with you, digs, barks, and bolts home when it goes badly ----------
+let dog = null, tDig = 100, tBark = 0;
+function spawnDog(x, z, wait) { const e = Gm.spawnMob('muddlef', x, z, {}); e.team = 'summon'; e.follower = true; e.dog = true; e.waitHere = !!wait; e.home = { x, z, r: 2 }; dog = e; return e; }
+function bringDog() { const d = S.world.dog, p = G.player; dog = null; if (!d?.adopted || d.home || !p) return; if (d.wait) { if (d.wait.cell === G.cell.id) spawnDog(d.wait.x, d.wait.z, true); return; } const a = p.yaw + Math.PI; spawnDog(p.x + Math.sin(a) * 1.6, p.z + Math.cos(a) * 1.6, false); }
+on('enter', bringDog);
+on('time', () => { if (!dog || dog.gone) bringDog(); });
+on('pat', e => {
+  const d = S.world.dog = S.world.dog || { fed: 0 };
+  if (e.dog) { e.waitHere = !e.waitHere; d.wait = e.waitHere ? { cell: G.cell.id, x: +e.x.toFixed(1), z: +e.z.toFixed(1) } : null; Gm.bark(e, e.waitHere ? '*Sits. Stays. Mostly.*' : '*Up, and at your heel.*'); return; }
+  if (e.mk !== 'muddle') return;
+  const take = (line) => { const x = e.x, z = e.z; S.world.dead.muddle = dayOf() + 1e6; d.home = false; d.wait = null; Gm.removeEnt(e); spawnDog(x, z, false); Gm.bark(dog, line); };
+  if (d.adopted) return take('*Pleased to see you. Very pleased. Sits on your foot.*');
+  const meat = ['f_roast', 'f_ham', 'f_meat'].find(id => R.itemCount(id)); if (!meat) return;
+  if (d.lastFed === dayOf()) { Gm.bark(e, '*Has had his dinner. Would have another. Will not be getting one.*'); return; }
+  R.removeItem(meat, 1); d.fed = (d.fed || 0) + 1; d.lastFed = dayOf();
+  if (d.fed < 3) { Gm.bark(e, d.fed === 1 ? '*Eats it, carefully. Looks at you. Looks at the mill.*' : '*Eats it. Walks you as far as the road, and goes back to the wheel.*'); return; }
+  d.adopted = true; take('*Gets up, shakes off the flour, and comes with you.*'); X.toast?.('Muddle has decided. He is coming with you.', 'quest'); R.journal("Haskett's dog Muddle has decided to come with me. Haskett, by the wheel, lifted a hand.");
+});
+X.dogBolt = e => { const d = S.world.dog; if (d) { d.home = true; d.wait = null; } S.world.dead.muddle = dayOf(); V.dust(e.x, e.y, e.z, 6); Gm.removeEnt(e); if (dog === e) dog = null; X.toast?.('Muddle yelps and bolts for home. He will be back at the mill tomorrow.', 'warn'); };
+function dogDig() {
+  const p = G.player; if (!dog || dog.gone) return null; V.dust(dog.x, dog.y, dog.z, 7); const r = Math.random(); let got = null;
+  if (r < .4) got = ['gold', 2 + Math.floor(Math.random() * 7)]; else if (r < .62) got = ['i_bonemeal', 1]; else if (r < .72) got = ['x_boot', 1]; else if (r < .8) got = ['gem_garnet', 1]; else if (r < .84) got = ['x_ring', 1];
+  if (got) { Gm.dropItem(got[0], got[1], dog.x + .6, dog.z + .6, true); Gm.bark(dog, got[0] === 'x_boot' ? '*Brings you a boot. It is not yours. It is not his.*' : '*Digs. Digs harder. Has something.*'); }
+  else Gm.bark(dog, '*Was sure there was something. There was not.*'); return got;
+}
+function dogTick(dt) {
+  if (!dog || dog.gone || dog.dead) return; const p = G.player;
+  if (G.cell.outdoor && !dog.waitHere && !G.threat && !dog.ai.tgt) { tDig -= dt; if (tDig <= 0) { tDig = 120 + Math.random() * 120; if (Math.hypot(dog.x - p.x, dog.z - p.z) < 14) dogDig(); } }
+  tBark -= dt; if (tBark <= 0) { tBark = 1; const foe = G.ents.find(e => !e.dead && e !== dog && e.ai?.tgt === p && e.team !== 'summon' && Math.hypot(e.x - dog.x, e.z - dog.z) < 30); if (foe) { tBark = 25; Gm.bark(dog, 'Woof!'); X.sfx?.('growl'); } }
+}
+X.lifeTest = { dog: () => dog, dig: dogDig, chatter, react, later, hunters, road: roadEvent, chest: () => evChest, drop: dropChest, trav: () => travEvent(G.player, G.cell), travState: () => evTrav };      // a handle for tests

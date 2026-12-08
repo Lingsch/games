@@ -71,7 +71,8 @@ export function damage(src, tgt, amt, o = {}) {
     if (R.hasPerk('heavy', 4) && o.melee && src && src !== p) damage(null, src, amt * .1, { el: 'phys' });
     G.combatT = 8;
   }
-  amt = Math.max(0, amt); tgt.hp -= amt; if (tgt === p && amt > 0) G.shake = Math.max(G.shake || 0, Math.min(1, .3 + amt / R.maxHp() * 3)); tgt.hurt = Math.min(1, .5 + amt / tgt.hpMax * 2); tgt.flashT = .12; if (tgt.ai) tgt.ai.alertT = 8;
+  amt = Math.max(0, amt); if (tgt.dog && tgt.hp - amt < 1) { X.dogBolt?.(tgt); return 0; }      // Muddle does not die; he goes home
+  tgt.hp -= amt; if (tgt === p && amt > 0) G.shake = Math.max(G.shake || 0, Math.min(1, .3 + amt / R.maxHp() * 3)); tgt.hurt = Math.min(1, .5 + amt / tgt.hpMax * 2); tgt.flashT = .12; if (tgt.ai) tgt.ai.alertT = 8;
   if (amt > 0 && !o.dot) { V.hit(tgt.x, tgt.y + (tgt.h || 1.6) * .6, tgt.z, el === 'fire' ? [1, .6, .2] : el === 'frost' ? [.7, .9, 1] : el === 'shadow' ? [.75, .5, 1] : el === 'holy' ? [1, 1, .7] : [1, .95, .6]); X.sfx?.(tgt === p ? 'hurt' : 'hit'); }
   if (o.fx) for (const f of o.fx) { if (f[0] === 'calm' || f[0] === 'fear' || f[0] === 'hold' || f[0] === 'charm' || f[0] === 'bindspirit') { if (tgt !== p) tgt.fx.push({ id: f[0], mag: f[1], t: f[2] * (d.named ? .4 : 1), a: 0 }); } else R.applyFx(tgt, f, src); }
   if (o.kb && src && !d.named) { const a = Math.atan2(tgt.x - src.x, tgt.z - src.z); tgt.vx = (tgt.vx || 0) + Math.sin(a) * o.kb * 4; tgt.vz = (tgt.vz || 0) + Math.cos(a) * o.kb * 4; tgt.kbT = .18; }
