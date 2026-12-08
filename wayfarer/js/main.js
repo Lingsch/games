@@ -38,6 +38,7 @@ import './economy.js';
 import './magic.js';
 import './travel.js';
 import './horses.js';
+import './homes.js';
 import './audio.js';
 
 const fade = $('fade');

@@ -27,7 +27,7 @@ export const FLATS = [
   { k: 'granny', x: -254, z: 92, r: 10, b: 10 }, { k: 'tower', x: 238, z: -128, r: 12, b: 26, y: 24 }, { k: 'raid', x: 268, z: 88, r: 20, b: 16 }, { k: 'ossuary', x: 36, z: -306, r: 28, b: 20 },
   { k: 'folly', x: 204, z: 238, r: 14, b: 28, y: 21 }, { k: 'farmN', x: 80, z: -46, r: 24, b: 14 }, { k: 'farmW', x: -102, z: 46, r: 26, b: 14 }, { k: 'farmW2', x: -128, z: -18, r: 20, b: 12 }, { k: 'sty', x: -70, z: 66, r: 12, b: 10 },
   { k: 'varr', x: -352, z: 64, r: 16, b: 14 }, { k: 'grael', x: 168, z: 338, r: 16, b: 14 }, { k: 'sallow', x: -150, z: 334, r: 10, b: 10, y: 1.1 }, { k: 'wolfden', x: 122, z: 258, r: 10, b: 10 }, { k: 'mines', x: 252, z: -272, r: 12, b: 12 },
-  { k: 'hollowoak', x: -310, z: -72, r: 13, b: 10 }, { k: 'dock', x: -18, z: 230, r: 7, b: 8, y: 1.0 }, { k: 'shrine', x: -96, z: 22, r: 7, b: 8 }, { k: 'stones', x: -118, z: -206, r: 12, b: 10 }, { k: 'bristle', x: -302, z: 204, r: 12, b: 10 },
+  { k: 'hollowoak', x: -310, z: -72, r: 13, b: 10 }, { k: 'dock', x: -18, z: 230, r: 7, b: 8, y: 1.0 }, { k: 'shrine', x: -96, z: 22, r: 7, b: 8 }, { k: 'stones', x: -118, z: -206, r: 12, b: 10 }, { k: 'bristle', x: -302, z: 204, r: 12, b: 10 }, { k: 'plot', x: -120, z: 90, r: 16, b: 12 },
   { k: 'farmS', x: 46, z: 96, r: 18, b: 12 }, { k: 'islet', x: -58, z: 318, r: 8, b: 9, y: 1.5 }, { k: 'beastgraves', x: -318, z: 34, r: 8, b: 8 },
 ];
 export const flat = k => FLATS.find(f => f.k === k);

@@ -192,6 +192,7 @@ const TOWN = [ // key, name, x, z, yaw, opts
   ['tanner', "Bram's Tannery", -29, 10, Math.PI, { w: 9, d: 7, style: 'log', roof: 0x8a5a34, sign: 0x8a5a34, kind: 'tanner', owner: 'bram', hours: [7, 19] }],
   ['hobb', "Hobb's Workshop", -13, 36, Math.PI / 2, { w: 7, d: 6, wall: 0xe8f0e0, roof: 0xd08a2f, kind: 'workshop', owner: 'hobb', hours: [8, 19], gable: true }],
   ['houseF', 'Weaver House', -28, 26, Math.PI / 2, { w: 7, d: 6, wall: 0xfbe9c6, roof: 0x8a3a5a, owner: 'tobin', lock: 1 }],
+  ['wallside', 'Wallside House', -37, -12, 0, { w: 7, d: 6, wall: 0xf2ead8, roof: 0x4a6a9a, owner: 'nobody', lock: 3, kind: 'home', gable: true, smoke: false }],
 ];
 function buildHalwick() {
   const R = 47, wallGB = new GB(), y0 = flat('halwick').y;
@@ -411,6 +412,7 @@ const ROOMS = {
   watch: { w: 12, d: 9, floor: TILE.flag, wall: 0xb4b9c6, stone: 1 }, temple: { w: 11, d: 15, floor: TILE.flag, wall: 0xe8e4f0, stone: 1, h: 5 }, bank: { w: 11, d: 10, floor: TILE.flag, wall: 0xd8dccf, stone: 1 }, registrar: { w: 10, d: 8, floor: TILE.floorwood, wall: 0xe8dcc8 },
   tanner: { w: 9, d: 7, floor: TILE.floorwood, wall: 0xc89a62, log: 1 }, workshop: { w: 9, d: 8, floor: TILE.floorwood, wall: 0xe4e8d8 }, school: { w: 9, d: 7, floor: TILE.floorwood, wall: 0xf0ead8 }, granny: { w: 7, d: 6.5, floor: TILE.floorwood, wall: 0xe8e0c8 },
   mill: { w: 9, d: 8, floor: TILE.floorwood, wall: 0xc2c7d2, stone: 1 }, tower: { w: 9, d: 9, floor: TILE.flag, wall: 0xc8c4d8, stone: 1, h: 5 },
+  home: { w: 8, d: 7, floor: TILE.floorwood, wall: 0xf2e6d0 },
 };
 function newCell(id, name, amb) { return { id, name, outdoor: false, group: new THREE.Group(), gb: new GB(), hgt: () => 0, col: new CGrid(8), objs: [], lights: [], ents: [], spots: {}, lamps: [], fires: [], emit: [], plat: [], graves: [], amb: amb || { fog: '#151019', near: 30, far: 90 } }; }
 function room(c, w, d, R) {
@@ -444,6 +446,7 @@ export function buildInterior(key) {
       // benches Old Hobb will build in once the place is yours: there from the start, shown when paid for
       const ups = [['cotAlch', P.alch, -L - .5, .6, -Math.PI / 2, { kind: 'station', st: 'alch', x: -L - 1.3, y: 0, z: .6, r: 1.8, name: 'Alchemy Table' }], ['cotRune', P.runebench, L + .5, .7, Math.PI / 2, { kind: 'station', st: 'rune', x: L + 1.3, y: 0, z: .7, r: 1.8, name: 'Rune Bench' }]].map(([f, fn, x, z, ry, ob]) => { const g2 = new GB(); g2.push(x, 0, z, ry); fn(g2); g2.pop(); const mesh = g2.mesh(M.worldIn); mesh.visible = false; c.group.add(mesh); ob.gone = true; c.objs.push(ob); return { f, mesh, ob, col: { x, z, hw: .8, hd: .45, yaw: ry, low: true }, on: false }; });
       c.sync = () => { for (const u of ups) if (S.world.flags[u.f] && !u.on) { u.on = true; u.mesh.visible = true; u.ob.gone = false; c.col.add(u.col); } }; } }
+  else if (kind === 'home') homeRoom(c, key, w, d, L, T, cont);
   else if (kind === 'inn') { fur(c, g => P.counter(g, 5), L + 3.4, T + 2.4, 0, { hw: 2.6, hd: .4 }); for (let i = 0; i < 3; i++) fur(c, P.barrel, L + 1.2 + i * 1.0, T + .6, 0, .4); cont('cupboard', 'cupboard', L + 5, T + .4, 0); onTable(c, L + 3.4, T + 2.4, ['f_ale', 'f_ale', 'x_cup', 'f_bread', 'f_pie'], ow, 1.1);
     fur(c, P.hearth, w / 2 - .5, -1, -Math.PI / 2, { hw: 1.1, hd: .45 }); c.fires.push({ x: w / 2 - 1, y: .8, z: -1 }); c.objs.push({ kind: 'station', st: 'cook', x: w / 2 - 1.7, y: 0, z: -1, r: 1.8, name: 'Inn Hearth' });
     for (const [x, z] of [[-.5, 0], [2.6, 2.6], [-3.4, 2.6], [3, -3]]) { fur(c, g => P.table(g, 1.4, 1.0), x, z, 0, { hw: .7, hd: .5 }); fur(c, P.stool, x - 1, z, 0, .25); fur(c, P.stool, x + 1, z, 0, .25); fur(c, P.stool, x, z - .9, 0, .25); onTable(c, x, z, ['x_cup', rng() < .5 ? 'f_ale' : 'x_plate'], ow); (c.seats = c.seats || []).push({ x: x - 1, z }, { x: x + 1, z }); c.objs.push({ kind: 'seat', x: x - 1, y: 0, z, yaw: Math.PI / 2, r: 1.1, name: 'Stool' }, { kind: 'seat', x: x + 1, y: 0, z, yaw: -Math.PI / 2, r: 1.1, name: 'Stool' }, { kind: 'seat', x, y: 0, z: z - .9, yaw: 0, r: 1.1, name: 'Stool' }); }
@@ -481,6 +484,8 @@ export function buildInterior(key) {
   else if (kind === 'tower') { for (let i = 0; i < 4; i++) fur(c, g => P.shelf(g), L + 1 + i * 1.7, T + .22, 0, { hw: .7, hd: .2 }); fur(c, P.alch, -L - 1.2, T + 2.2, -Math.PI / 2, { hw: .8, hd: .45 }); c.objs.push({ kind: 'station', st: 'alch', x: -L - 2, y: 0, z: T + 2.2, r: 1.8, name: 'Alchemy Table', owner: ow });
     fur(c, P.runebench, -L - 1.2, .6, -Math.PI / 2, { hw: .8, hd: .45 }); c.objs.push({ kind: 'station', st: 'rune', x: -L - 2, y: 0, z: .6, r: 1.8, name: 'Rune Bench', owner: ow }); bedOb(c, L + .9, 2.6, 0, ow, 0x5a3a8a); fur(c, P.hearth, L + .5, -.6, Math.PI / 2, { hw: 1.1, hd: .45 }); c.fires.push({ x: L + 1, y: .8, z: -.6 });
     fur(c, P.table, 1, 1.6, 0, { hw: .8, hd: .45 }); fur(c, P.chair, 1, 2.4, Math.PI, .3); onTable(c, 1, 1.6, ['b_socks', 'x_sock', 'x_sock', 'sb_elem'], ow); cont('drawers', 'drawers', -L - .5, 2.6, -Math.PI / 2, { name: 'Sock Drawer', items: [['x_sock', 38]] }); cont('chest', 'chestGood', -L - .8, d / 2 - 1, -Math.PI / 2, { lock: 4, name: "Harron's Chest", items: [['r_flame', 1], ['r_wind', 1]] }); c.spots.bar = { x: 1, z: 2.4 }; }
+  if (kind === 'inn') laterGB(c, 'innRoom', M.worldIn, g => { g.push(1, 0, T + .6, 0); P.chest(g, 0x3a62a8); g.pop(); }, [{ kind: 'container', x: 1, y: 0, z: T + .6, r: 1.7, cid: 'home_inn', name: 'Your Chest', lock: 0 }], [{ x: 1, z: T + .6, r: .55, low: true }]);
+  if (c.ups) { const s0 = c.sync; c.sync = () => { s0?.(); syncUps(c); }; }
   if (kind === 'house' || kind === 'school' || kind === 'granny') { pot(c, L + 1.55, d / 2 - .6, { owner: ow }); pot(c, -L - 2.1, d / 2 - .55, { owner: ow, big: 1 }); }
   c.group.add(c.gb.mesh(M.worldIn)); c.gb = null; c.spots.in = { x: 0, z: d / 2 - 1.6 }; c.objs.push({ kind: 'door', x: 0, y: 0, z: d / 2 - .4, r: 1.7, to: 'vale', out: b.door, name: 'Leave' });
   for (const o of c.loose || []) { o.mesh = itemMesh(o.item); o.mesh.position.set(o.x, o.y, o.z); o.mesh.rotation.y = o.ry; c.group.add(o.mesh); }
@@ -672,9 +677,60 @@ export function buildCatacombs() {
 }
 
 // ---------- build the outdoors ----------
+// a house of your own (Wallside, or the one Old Hobb builds on your field): hearth, bed, table, your chest; the fittings Hobb sells are there from the start, shown once paid for
+function homeRoom(c, key, w, d, L, T, cont) {
+  fur(c, P.hearth, 0, T + .45, 0, { hw: 1.1, hd: .45 }); c.fires.push({ x: 0, y: .8, z: T + .9 }); c.objs.push({ kind: 'station', st: 'cook', x: 0, y: 0, z: T + 1.5, r: 1.8, name: 'Hearth' });
+  bedOb(c, L + .9, T + 1.6, 0, undefined, key === 'plothall' ? 0x3f8f52 : 0x3a62a8); fur(c, P.table, w * .18, .4, 0, { hw: .8, hd: .45 }); fur(c, P.chair, w * .18 - 1.1, .4, Math.PI / 2, .3); fur(c, P.chair, w * .18 + 1.1, .4, -Math.PI / 2, .3);
+  onTable(c, w * .18, .4, ['x_candle', 'x_cup'], undefined);
+  cont('chest', null, -L - .8, d / 2 - 1, -Math.PI / 2, { id: 'home_' + key, name: 'Your Chest', owner: undefined }); cont('drawers', null, L + 2.4, T + .4, 0, { id: 'home_' + key + '_d', name: 'Your Drawers', owner: undefined });
+  const ups = key === 'wallside' ? [['wallsideAlch', P.alch, -L - .5, .6, -Math.PI / 2, { kind: 'station', st: 'alch', x: -L - 1.3, y: 0, z: .6, r: 1.8, name: 'Alchemy Table' }], ['wallsideRune', P.runebench, L + .5, .7, Math.PI / 2, { kind: 'station', st: 'rune', x: L + 1.3, y: 0, z: .7, r: 1.8, name: 'Rune Bench' }],
+      ['wallsideBox', P.chest, L + .8, d / 2 - 1, Math.PI / 2, { kind: 'container', x: L + .8, y: 0, z: d / 2 - 1, r: 1.7, cid: 'home_wallside_box', name: 'Strongbox', lock: 0 }]]
+    : [['plotKitchen', P.hearth, -L - .45, -.9, -Math.PI / 2, { kind: 'station', st: 'cook', x: -L - 1.5, y: 0, z: -.9, r: 1.8, name: 'Kitchen Range' }], ['plotKitchen', P.cupboard, L + .5, .7, Math.PI / 2, { kind: 'container', x: L + .5, y: 0, z: .7, r: 1.7, cid: 'home_larder', name: 'Larder', lock: 0 }]];
+  for (const [f, fn, x, z, ry, ob] of ups) laterGB(c, f, M.worldIn, g => { g.push(x, 0, z, ry); fn(g); g.pop(); }, [ob], [fn === P.hearth ? { x, z, hw: 1.1, hd: .45, yaw: ry, low: true } : fn === P.chest ? { x, z, r: .55, low: true } : { x, z, hw: .8, hd: .45, yaw: ry, low: true }]);
+}
+// things that exist from the start and show once a flag is set: meshes hidden, objects gone, colliders off
+function later(c, f, meshes, obs = [], cols = []) { for (const m of meshes) m.visible = false; for (const o of obs) o.gone = true; for (const k of cols) k.off = true; (c.ups = c.ups || []).push({ f, meshes, obs, cols, on: false }); }
+function laterGB(c, f, mat, draw, obs = [], cols = []) { const g = new GB(); draw(g); const m = g.mesh(mat); c.group.add(m); for (const o of obs) c.objs.push(o); for (const k of cols) c.col.add(k); later(c, f, [m], obs, cols); }
+export function syncUps(c) { for (const u of c.ups || []) { const on = !!S.world?.flags?.[u.f]; if (on === u.on) continue; u.on = on; for (const m of u.meshes) m.visible = on; for (const o of u.obs) o.gone = !on; for (const k of u.cols) k.off = !on; } }
+// ---------- the field above the mill road: Mott sells it, Old Hobb builds on it (homes.js) ----------
+export const PLOT = { x: -120, z: 90 };
+function buildPlot() {
+  const px = PLOT.x, pz = PLOT.z, c = cell, Y = (x, z) => yOf(px + x, pz + z), at = (g, x, z, yaw, fn) => { g.push(px + x, Y(x, z) - .04, pz + z, yaw); fn(g); g.pop(); };
+  stat(P.signpost, px + 5, pz + 3, -.5, .15); c.objs.push({ kind: 'touch', id: 'plotsign', x: px + 5, y: Y(5, 3), z: pz + 3, r: 2, name: 'A Board on a Stake', verb: 'Read', act: o => X.plotSign?.(o) });
+  // bought: stakes and string round the edge, and a ring of stones for a fire
+  laterGB(c, 'plotOwned', M.world, g => { const pts = [[-12, -10], [12, -10], [12, 11], [-12, 11]];
+    for (let i = 0; i < 4; i++) { const [x0, z0] = pts[i], [x1, z1] = pts[(i + 1) % 4], L = Math.hypot(x1 - x0, z1 - z0), n = Math.round(L / 4);
+      for (let k = 0; k < n; k++) at(g, x0 + (x1 - x0) * k / n, z0 + (z1 - z0) * k / n, 0, g2 => g2.cyl(.04, .05, .8, 4, { p: [0, .4, 0], col: 0xb8824a }));
+      at(g, (x0 + x1) / 2, (z0 + z1) / 2, Math.atan2(x1 - x0, z1 - z0), g2 => g2.box(.025, .025, L, { p: [0, .7, 0], col: 0xf0e8d0 })); }
+    at(g, -4, 3, 0, P.campfire); });
+  // the house
+  { const n0 = c.group.children.length, k0 = c.col.all.length, o0 = c.objs.length;
+    building('plothall', 'Your House', px, pz - 4, 0, { w: 8, d: 6.5, style: 'cottage', wall: 0xfff0d8, roof: 0x9a5a34, beam: 0x5a3a22, h: 2.8, owner: 'nobody', kind: 'home', smoke: false, gable: true, shut: 0x3f8f52 });
+    later(c, 'plotHall', c.group.children.slice(n0), c.objs.slice(o0), c.col.all.slice(k0)); }
+  // the workshop: a roof on posts over an anvil, an alchemy table and a rune bench
+  const posts = (ox, oz) => [[-2.4, -2], [2.4, -2], [-2.4, 2], [2.4, 2]].map(([x, z]) => ({ x: px + ox + x, z: pz + oz + z, r: .15 }));
+  laterGB(c, 'plotWork', M.world, g => { at(g, 10, -4, 0, g2 => { for (const [x, z] of [[-2.4, -2], [2.4, -2], [-2.4, 2], [2.4, 2]]) g2.cyl(.1, .12, 2.7, 6, { p: [x, 1.35, z], col: DARKW });
+      g2.box(5.4, .16, 4.6, { p: [0, 2.75, 0], r: [.1, 0, 0], col: [0x8a5a34, 0xb8824a], tile: TILE.thatch, uvS: .5 }); g2.box(5, .06, 4.2, { p: [0, .03, 0], col: WOOD, tile: TILE.planks, uvS: .6 }); });
+    at(g, 8.6, -5, 0, P.anvil); at(g, 11, -5.5, 0, P.alch); at(g, 12, -3, -Math.PI / 2, P.runebench); },
+    [{ kind: 'station', st: 'smith', x: px + 8.6, y: Y(8.6, -4), z: pz - 4.1, r: 1.8, name: 'Your Anvil' }, { kind: 'station', st: 'alch', x: px + 11, y: Y(11, -4.6), z: pz - 4.6, r: 1.8, name: 'Your Alchemy Table' }, { kind: 'station', st: 'rune', x: px + 11.1, y: Y(11.1, -3), z: pz - 3, r: 1.6, name: 'Your Rune Bench' }],
+    [{ x: px + 8.6, z: pz - 5, r: .45, low: true }, { x: px + 11, z: pz - 5.5, hw: .8, hd: .45, yaw: 0, low: true }, { x: px + 12, z: pz - 3, hw: .8, hd: .45, yaw: -Math.PI / 2, low: true }, ...posts(10, -4)]);
+  // the stall: three sides and a roof, a trough and a bale
+  laterGB(c, 'plotStable', M.world, g => { at(g, -10, -4, 0, g2 => { for (const [x, z] of [[-2.2, -2], [2.2, -2], [-2.2, 2], [2.2, 2]]) g2.cyl(.1, .12, 2.6, 6, { p: [x, 1.3, z], col: DARKW });
+      g2.box(5, .16, 4.6, { p: [0, 2.7, 0], r: [-.12, 0, 0], col: [0x6a4628, 0x8a5a34], tile: TILE.planks, uvS: .5 }); g2.box(4.4, 1.1, .12, { p: [0, .55, -2], col: WOOD, tile: TILE.planks, uvS: .8 }); for (const s of [-1, 1]) g2.box(.12, 1.1, 4, { p: [s * 2.2, .55, 0], col: WOOD, tile: TILE.planks, uvS: .8 });
+      g2.box(1.6, .4, .5, { p: [-1, .2, -1.5], col: [0x4a3020, 0x6a4628] }); g2.box(1.5, .06, .4, { p: [-1, .38, -1.5], col: 0x5a8ab8 }); g2.box(.9, .5, .6, { p: [1.3, .25, -1.4], col: [0xb8983a, 0xe4c45a] }); }); },
+    [{ kind: 'touch', id: 'plotstall', x: px - 10, y: Y(-10, -2.6), z: pz - 2.6, r: 2.2, name: 'The Stall', verb: 'Look', act: o => X.plotStall?.(o) }],
+    [{ x: px - 10, z: pz - 6, hw: 2.3, hd: .12, yaw: 0 }, { x: px - 12.2, z: pz - 4, hw: .12, hd: 2.1, yaw: 0 }, { x: px - 7.8, z: pz - 4, hw: .12, hd: 2.1, yaw: 0 }]);
+  // the herb garden: three raised beds and a fence, herbs that grow back
+  laterGB(c, 'plotGarden', M.world, g => { for (let i = 0; i < 3; i++) at(g, -3 + i * 3, 7, 0, g2 => { g2.box(1.6, .18, 3.4, { p: [0, .09, 0], col: [0x3a2618, 0x5a3a22] }); for (const s of [-1, 1]) g2.box(.08, .26, 3.5, { p: [s * .82, .13, 0], col: WOOD }); });
+    at(g, 0, 10.4, 0, g2 => P.fence(g2, 9.2)); for (const s of [-1, 1]) at(g, s * 4.6, 7, Math.PI / 2, g2 => P.fence(g2, 6.8)); },
+    [], [{ x: px, z: pz + 10.4, hw: 4.6, hd: .1, yaw: 0, low: true }, { x: px - 4.6, z: pz + 7, hw: .1, hd: 3.4, yaw: 0, low: true }, { x: px + 4.6, z: pz + 7, hw: .1, hd: 3.4, yaw: 0, low: true }]);
+  const GK = ['sunwort', 'duskcap', 'hollin', 'tuskroot', 'sunwort', 'hollin'];
+  for (let i = 0; i < 9; i++) addPlant(GK[i % GK.length], px - 3 + (i % 3) * 3, pz + 5.9 + Math.floor(i / 3) * 1.1, 'plotg' + i);
+  c.sync = () => syncUps(c);
+}
 export function buildPlaces(vale) {
   cell = vale; cell.gb = new GB(); cell.spots = {}; cell.lamps = []; cell.fires = []; cell.emit = []; cell.plat = []; cell.graves = [];
-  buildHalwick(); buildHollin(); buildCountry();
+  buildHalwick(); buildHollin(); buildCountry(); buildPlot();
   cell.group.add(cell.gb.mesh(M.world)); cell.gb = null;
   // lamp flames: small always-lit meshes that game.js shows or hides
   const fg = new THREE.IcosahedronGeometry(.15, 0), fm = toonMat({ vc: false, tint: 0xffdc7a, band: -1, soft: .01, lit: 1 }); for (const l of cell.lamps) { l.flame = new THREE.Mesh(fg, fm); l.flame.position.set(l.x, l.y, l.z); l.flame.visible = false; cell.group.add(l.flame); }
