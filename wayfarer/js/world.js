@@ -152,7 +152,7 @@ function genTerrain() {
 // paint a patch of ground (crop plots, yards, graves): colour and "dirt" texture
 export function paintGround(x, z, hw, hd, yaw, hex, dirt = 1, soft = 1.5) {
   const cc = new THREE.Color(hex), co = Math.cos(yaw), si = Math.sin(yaw), R = Math.hypot(hw, hd) + 2;
-  for (let zz = z - R; zz <= z + R; zz += HS) for (let xx = x - R; xx <= x + R; xx += HS) { const i = gi(xx, zz), gx = (i % HN) * HS - WH, gz = Math.floor(i / HN) * HS - WH, lx = (gx - x) * co - (gz - z) * si, lz = (gx - x) * si + (gz - z) * co;
+  for (let zz = z - R; zz <= z + R; zz += HS) for (let xx = x - R; xx <= x + R; xx += HS) { const i = gi(xx, zz), gx = X0 + (i % HN) * HS, gz = Z0 + Math.floor(i / HN) * HS, lx = (gx - x) * co - (gz - z) * si, lz = (gx - x) * si + (gz - z) * co;
     const k = (1 - smooth((Math.abs(lx) - hw) / soft)) * (1 - smooth((Math.abs(lz) - hd) / soft)); if (k <= 0) continue;
     COL[i * 3] = lerp(COL[i * 3], cc.r, k); COL[i * 3 + 1] = lerp(COL[i * 3 + 1], cc.g, k); COL[i * 3 + 2] = lerp(COL[i * 3 + 2], cc.b, k);
     if (dirt) { const g = BLD[i * 4] * (1 - k * dirt); BLD[i * 4 + 1] += BLD[i * 4] - g; BLD[i * 4] = g; } RD[i] = Math.min(RD[i], 3 - k * 2.9); }
