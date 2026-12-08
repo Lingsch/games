@@ -118,12 +118,19 @@ function container(kind, loot, x, z, yaw, o = {}) { const fn = kind === 'chest' 
   const c = o.cell || cell, gb = c.gb; gb.push(x, (o.y ?? c.hgt(x, z)) - .02, z, yaw); fn(gb); gb.pop(); c.col.add({ x, z, r: kind === 'chest' || kind === 'drawers' || kind === 'cupboard' ? .55 : .4, low: true });
   const ob = { kind: 'container', x, y: o.y ?? c.hgt(x, z), z, r: 1.7, cid: o.id || `${c.id}_c${c.nc = (c.nc || 0) + 1}`, loot, name: o.name || { chest: 'Chest', barrel: 'Barrel', crate: 'Crate', sack: 'Sack', drawers: 'Drawers', cupboard: 'Cupboard' }[kind], owner: o.owner, lock: o.lock || 0, key: o.key, items: o.items }; c.objs.push(ob); return ob; }
 // a loose thing lying in the world that can be picked up (or stolen)
+// a chest somebody half buried and did not come back for (see life.js)
+export function buriedChest() { const gb = new GB();
+  gb.sph(1, 12, 5, { p: [0, -.06, 0], s: [1.15, .3, 1.0], col: [0x5a4530, 0x8a6e4a] });      // the heap it was dug out of, and never put back
+  for (let i = 0; i < 5; i++) { const a = i * 1.3 + .4, r = .75 + (i % 3) * .2; gb.sph(.11 + (i % 2) * .05, 6, 4, { p: [Math.sin(a) * r, .1, Math.cos(a) * r], s: [1, .7, 1], col: 0x6a5238 }); }
+  gb.push(.1, -.08, 0, .3, 1.05, .32, .14); P.chest(gb); gb.pop(); return gb.mesh(M.world); }
 export function itemMesh(id) {
   const it = ITEMS[id], gb = new GB(); if (!it) return new THREE.Mesh(new THREE.BoxGeometry(.2, .2, .2), M.char);
   if (id === 'x_piglet') return buildBeast('pig', { s: .5, col: 0x9a6a48, belly: 0xd8b890 }).root;
   if (it.type === 'weapon') { const m = weaponMesh(it.look, M.char); m.rotation.z = Math.PI / 2; m.position.y = .04; const g = new THREE.Group(); g.add(m); return g; }
   if (it.type === 'shield') { const m = shieldMesh(it.look, M.char); m.rotation.x = -Math.PI / 2 + .2; m.position.y = .1; const g = new THREE.Group(); g.add(m); return g; }
-  if (it.type === 'potion') { const c = it.fx[0][0] === 'heal' ? 0xe8504a : it.fx[0][0] === 'mana' ? 0x4a9ae8 : it.fx[0][0] === 'stam' ? 0x5ac85a : 0xb48cff; gb.sph(.08, 7, 6, { p: [0, .08, 0], col: c }); gb.cyl(.03, .03, .08, 5, { p: [0, .18, 0], col: 0xe8e0d0 }); gb.cyl(.035, .035, .03, 5, { p: [0, .23, 0], col: 0x8a5a2a }); }
+  if (id === 'x_flour') { P.sack(gb); gb.box(.2, .02, .16, { p: [0, .5, .2], r: [.5, 0, 0], col: 0x7a5a36 }); }      // a sack looks like a sack
+  else if (id === 'f_bun') gb.sph(.1, 7, 5, { p: [0, .075, 0], s: [1, .78, 1], col: [0xc8843c, 0xf2c878] });
+  else if (it.type === 'potion') { const c = it.fx[0][0] === 'heal' ? 0xe8504a : it.fx[0][0] === 'mana' ? 0x4a9ae8 : it.fx[0][0] === 'stam' ? 0x5ac85a : 0xb48cff; gb.sph(.08, 7, 6, { p: [0, .08, 0], col: c }); gb.cyl(.03, .03, .08, 5, { p: [0, .18, 0], col: 0xe8e0d0 }); gb.cyl(.035, .035, .03, 5, { p: [0, .23, 0], col: 0x8a5a2a }); }
   else if (it.type === 'book') { const c = [0xb8483a, 0x3a62a8, 0x3f8f52, 0x7a4fa0, 0xd9a441][strSeed(id) % 5]; gb.box(.26, .06, .34, { p: [0, .03, 0], col: c }); gb.box(.24, .045, .32, { p: [.012, .03, 0], col: 0xf2e8cc }); gb.box(.26, .012, .34, { p: [0, .064, 0], col: c }); }
   else if (it.type === 'food') { if (id === 'f_bread') gb.sph(.12, 7, 5, { p: [0, .07, 0], s: [1.6, .7, 1], col: [0xc88a4a, 0xe8b46c] }); else if (id === 'f_cheese') gb.cyl(.13, .13, .09, 8, { p: [0, .045, 0], col: 0xf0c040 }); else if (id === 'f_apple') gb.sph(.07, 7, 6, { p: [0, .07, 0], col: 0xd83a30 });
     else if (id === 'f_ale') { gb.cyl(.07, .07, .16, 7, { p: [0, .08, 0], col: 0x9a6a3c }); gb.torus(.05, .012, 4, 6, { p: [.09, .09, 0], col: 0x6a4428 }); } else if (id === 'f_jam') { gb.cyl(.07, .07, .13, 7, { p: [0, .065, 0], col: 0xb82a4a }); gb.cyl(.075, .075, .03, 7, { p: [0, .14, 0], col: 0xf0e8d8 }); }

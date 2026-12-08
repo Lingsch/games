@@ -4,6 +4,7 @@ import { S, G, X, pick, hourOf, dayOf } from './core.js';
 import * as R from './rules.js';
 import * as Gm from './game.js';
 import { env } from './world.js';
+import { buriedChest } from './places.js';
 
 const st = id => S.quests[id]?.st || 0;
 const PAIRS = [['They say the passes open in spring.', 'They said that last spring.'], ['Seen the price of turnips?', 'Seen the turnips?'], ['Wick says the graveyard sings.', 'Wick says a lot of things. Mostly to graves.'],
@@ -47,12 +48,29 @@ function hunters() {
   w.hunterDay = dayOf(); let first = null; for (let i = 0; i < 2; i++) { const a = p.yaw + Math.PI + (i - .5) * .7, q = Gm.safeSpot(p.x + Math.sin(a) * 22, p.z + Math.cos(a) * 22), m = Gm.spawnMob('hunter', q.x, q.z, {}); m.hostilePC = true; m.ai.tgt = p; first = first || m; }
   Gm.bark(first, pick(['The Warden sends her regards.', `${S.bounty} coin, walking about loose. Not for long.`, 'Nothing personal. It is a very good price.']));
 }
+// ---------- things that happen on the road (the older telling had these too): a chest half out of the ground, which is now and then bait; and company from behind ----------
+let tE = 100, evChest = null;
+function dropChest() { const c = G.cells.vale; if (!evChest || !c) return; c.group.remove(evChest.mesh); const i = c.objs.indexOf(evChest.ob); if (i >= 0) c.objs.splice(i, 1); evChest = null; }
+function roadEvent() {
+  const p = G.player, c = G.cell, w = S.world.flags; if (!c.outdoor) return; if (evChest && Math.hypot(evChest.ob.x - p.x, evChest.ob.z - p.z) > 170) dropChest();
+  if (G.threat || G.combatT > 0 || p.boat || p.swim || p.dead || Math.hypot(p.x, p.z) < 130 || dayOf() < 2 || (w.evDay === dayOf() && (w.evN || 0) >= 3) || Math.random() > .45) return;
+  if (w.evDay !== dayOf()) { w.evDay = dayOf(); w.evN = 0; } const roll = Math.random();
+  if (roll < .55 && !evChest) { const a = p.yaw + (Math.random() - .5) * 1.3, q = Gm.safeSpot(p.x + Math.sin(a) * 27, p.z + Math.cos(a) * 27), y = c.hgt(q.x, q.z); if (y < .7 || Math.hypot(q.x, q.z) < 110) return;
+    const mesh = buriedChest(); mesh.position.set(q.x, y, q.z); mesh.rotation.y = Math.random() * 6; c.group.add(mesh); w.evC = (w.evC || 0) + 1;
+    const ob = { kind: 'container', x: q.x, y, z: q.z, r: 1.9, cid: 'ev_chest_' + w.evC, loot: 'chest', name: 'A Half-Buried Chest', lock: 0, items: [['gold', 15 + Math.floor(Math.random() * 40)]], bait: Math.random() < .3 }; c.objs.push(ob); evChest = { ob, mesh }; w.evN++; return; }
+  if (S.lvl < 2) return; w.evN++; const night = hourOf() >= 21 || hourOf() < 5, mob = night ? 'wolf' : 'bandit'; let first = null;
+  for (let i = 0; i < 2; i++) { const a = p.yaw + Math.PI + (i - .5) * .7, q = Gm.safeSpot(p.x + Math.sin(a) * 23, p.z + Math.cos(a) * 23), m = Gm.spawnMob(mob, q.x, q.z, {}); m.hostilePC = true; m.ai.tgt = p; first = first || m; }
+  if (!night) Gm.bark(first, pick(['Your coin or your boots. Both, for preference.', 'Nice pack. Heavy, is it? We can help with that.', 'Nobody about. Funny how that happens on this road.']));
+}
+// a chest that was planted, not buried, says so the first time it is touched
+const cont0 = X.container; X.container = ob => { if (ob?.bait && !ob.sprung) { ob.sprung = 1; const p = G.player; for (let i = 0; i < 2; i++) { const a = i * 3 + 1, m = Gm.spawnMob('risen', ob.x + Math.sin(a) * 2.4, ob.z + Math.cos(a) * 2.4, {}); m.ai.tgt = p; } X.sfx?.('alarm'); X.toast?.('It was not buried. It was planted.', 'warn'); return; } return cont0?.(ob); };
 function tick(dt) {
   if (!G.player || G.menu || !G.cell) return; cool -= dt;
   for (let i = later.length - 1; i >= 0; i--) { const l = later[i]; l.t -= dt; if (l.t <= 0) { later.splice(i, 1); if (ok(l.e) && G.ents.includes(l.e)) Gm.bark(l.e, l.text); } }
   tC -= dt; if (tC <= 0) { tC = 8 + Math.random() * 10; chatter(); }
   tR -= dt; if (tR <= 0) { tR = 1.1; if (cool <= 0) react(); }
   tH -= dt; if (tH <= 0) { tH = 20; hunters(); }
+  tE -= dt; if (tE <= 0) { tE = 100 + Math.random() * 60; roadEvent(); }
 }
 const tick0 = X.questTick; X.questTick = dt => { tick0?.(dt); tick(dt); };
-X.lifeTest = { chatter, react, later, hunters };      // a handle for tests
+X.lifeTest = { chatter, react, later, hunters, road: roadEvent, chest: () => evChest, drop: dropChest };      // a handle for tests

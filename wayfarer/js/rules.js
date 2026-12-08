@@ -108,7 +108,8 @@ export const RECIPES = [
   R('tan', 'a_cap', [['m_leather', 2]], 0, 6), R('tan', 'a_gloves', [['m_leather', 1]], 0, 5), R('tan', 'a_boots', [['m_leather', 2]], 0, 6), R('tan', 'a_breeches', [['m_leather', 3]], 5, 8), R('tan', 'a_jerkin', [['m_leather', 4]], 10, 10), R('tan', 'sh_round', [['m_leather', 2], ['m_wood', 2]], 10, 8),
   R('tan', 'a_bark_cap', [['m_leather', 2], ['i_antler', 1]], 50, 16), R('tan', 'a_bark_vest', [['m_leather', 5], ['i_antler', 2], ['i_tusk', 2]], 60, 26),
   R('cook', 'f_roast', [['f_meat', 1]], 0, 3), R('cook', 'f_grilled', [['f_fish', 1]], 0, 3), R('cook', 'f_bread', [['i_wheat', 3]], 0, 3), R('cook', 'f_pie', [['f_turnip', 2], ['i_wheat', 2]], 10, 6), R('cook', 'f_stew', [['f_meat', 1], ['f_turnip', 1], ['i_tuskroot', 1]], 25, 9),
-  R('cook', 'f_jam', [['i_hollin', 3], ['i_honey', 1]], 15, 7), R('cook', 'f_ham', [['f_meat', 3], ['m_wood', 1]], 40, 10),
+  R('cook', 'f_jam', [['i_hollin', 3], ['i_honey', 1]], 15, 7), R('cook', 'f_ham', [['f_meat', 3], ['m_wood', 1]], 40, 10), R('cook', ['f_ration', 2], [['f_meat', 1], ['i_wheat', 2]], 5, 5),
+  R('smith', ['k_whet', 2], [['o_iron', 1]], 0, 4), R('tan', 'k_armorkit', [['m_hide', 1], ['m_leather', 1]], 10, 7), R('tan', ['k_bandage', 2], [['m_cloth', 1]], 0, 3),
 ];
 for (const [mk, m] of Object.entries(MATS)) { if (mk === 'rusty' || mk === 'bark' || mk === 'lamp') continue; const ing = mk === 'kiln' ? 'g_kiln' : 'g_' + mk, lv = m.need || 0;
   for (const [w, n, extra] of [['dagger', 1, ['m_leather', 1]], ['sword', 2, ['m_leather', 1]], ['axe', 2, ['m_wood', 1]], ['mace', 3, ['m_wood', 1]], ['hammer', 4, ['m_wood', 2]], ['spear', 1, ['m_wood', 2]]]) RECIPES.push(R('smith', `w_${w}_${mk}`, [[ing, n], extra], lv + (n > 2 ? 10 : 0), 8 + n * 3 + lv * .2)); }
