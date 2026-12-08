@@ -104,6 +104,9 @@ const COURSES = {
   buoys: { name: "Aldous's Buoys", limit: 100, r: 6, by: 'boat', who: 'aldous', pts: () => [...BUOYS.map(([x, z]) => ({ x, z })), { x: -14, z: 256 }],
     first: () => { R.addItem('p_mere', 2); X.toast?.('Mere-Breath ×2', 'loot'); R.journal("I sailed Aldous's buoys round Pearler's Rock inside the bell. He says the pearlers raced that course for the good spot. He says he never lost."); },
     done: ['She went round like she meant it.', 'Round the rock and back before the bell. The perch are still talking about it.', 'You sail like a pearler. That is a compliment, from me. From anyone else it is not.'] },
+  walls: { name: 'Round the Walls', limit: 130, r: 6, by: 'foot', who: 'gilly', pts: () => [{ x: 0, z: -52 }, { x: 52, z: 0 }, { x: 0, z: 52 }, { x: -52, z: 0 }, { x: 0, z: 8 }],
+    first: () => { R.addItem('a_runners', 1); X.toast?.("Gilly's Old Runners", 'loot'); R.journal("I ran round the walls of Halwick inside Gilly Barrow's time. She gave me her old running shoes. They are mostly holes, but they are fast holes."); },
+    done: ['Round the walls and back! Oake cheered. Oake never cheers.', 'Not bad. For somebody with legs that long.', 'You ran it! Now do it again, faster.'] },
 };
 let run = null, beam = null, tR2 = 0;
 const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
@@ -115,19 +118,22 @@ function endRun(msg) { if (msg) X.toast?.(msg, 'warn'); run = null; beamAt(null)
 function finishRun() {
   const C = run.C, k = run.k, w = S.world.flags, t = Math.round(run.t * 10) / 10, best = w['best_' + k], first = !w['did_' + k]; endRun();
   if (first) { w['did_' + k] = 1; S.gold += 60; X.toast?.('60 coin', 'loot'); C.first(); } else { const n = best && t < best ? 25 : 10; S.gold += n; X.toast?.(`${n} coin`, 'loot'); }
+  if (k === 'walls' && t < 110 && !w.beatGilly) { w.beatGilly = 1; S.gold += 20; X.toast?.("20 coin. You beat Gilly's one fifty.", 'loot'); }
   w['best_' + k] = Math.min(best || 1e9, t); X.sfx?.('coin'); X.toast?.(`${C.name}: home in ${fmt(t)}${best ? (t < best ? '. A new best.' : `. Your best is ${fmt(best)}.`) : '.'}`, 'quest');
   const e = G.ents.find(q => q.key === C.who && !q.dead && Math.hypot(q.x - G.player.x, q.z - G.player.z) < 30); if (e) Gm.bark(e, pick(C.done));
 }
-X.raceStart = k => { const C = COURSES[k]; if (!C || run) return false; run = { k, C, pts: C.pts(), i: 0, t: 0, armed: 120 }; X.toast?.(`${C.name}: ${C.by === 'ride' ? 'get on Thursday' : 'push off'}, and the clock starts.`, 'quest'); return true; };
+X.raceStart = k => { const C = COURSES[k]; if (!C || run) return false; run = { k, C, pts: C.pts(), i: 0, t: 0, armed: 120 }; X.toast?.(`${C.name}: ${C.by === 'ride' ? 'get on Thursday, and the clock starts.' : C.by === 'boat' ? 'push off, and the clock starts.' : 'run!'}`, 'quest'); return true; };
 X.raceState = () => run;
+X.wallsStart = () => { if (G.menu) close(); return X.raceStart('walls'); };
 function raceTick(dt) {
   if (!run) return; const p = G.player, C = run.C;
   if (G.cell?.id !== 'vale' || p.dead) return endRun('Off the course. That run is over.');
-  const on = C.by === 'ride' ? !!p.ride : !!p.boat;
+  if (C.by === 'foot' && (p.ride || p.boat || p.glide)) return endRun('On foot, Gilly said. On foot.');
+  const on = C.by === 'ride' ? !!p.ride : C.by === 'boat' ? !!p.boat : true;
   if (run.armed > 0) { run.armed -= dt; if (on) { run.armed = 0; run.t = 0; X.sfx?.('bell'); X.toast?.('Go!', 'quest'); } else { if (run.armed <= 0) endRun('You never set off. Ask again when you mean it.'); return; } }
   run.t += dt; const q = run.pts[run.i]; beamAt(q);
   if (on && Math.hypot(p.x - q.x, p.z - q.z) < C.r) { run.i++; X.sfx?.('pick'); V.burst(q.x, Math.max(G.cell.hgt(q.x, q.z), G.cell.water ?? -99) + 1.5, q.z, [1, .88, .5], 12, 4); if (run.i >= run.pts.length) return finishRun(); }
-  const left = C.limit - run.t; if (left <= 0) return endRun(`Too slow. ${C.who === 'dapple' ? 'Dapple' : 'Aldous'} will have something to say about it.`);
+  const left = C.limit - run.t; if (left <= 0) return endRun(`Too slow. ${{ dapple: 'Dapple', aldous: 'Aldous', gilly: 'Gilly' }[C.who] || 'Somebody'} will have something to say about it.`);
   tR2 -= dt; if (tR2 <= 0) { tR2 = .25; const n = run.pts.length - 1; X.toast?.(`${C.name} · ${fmt(left)} · ${run.i >= n ? 'now home' : `${run.i} of ${n}`}`, '', 'race'); }
 }
 { const m0 = X.questMarks; X.questMarks = () => { const out = m0 ? m0() : []; if (run && run.armed <= 0 && run.pts[run.i]) out.push(run.pts[run.i]); return out; }; }

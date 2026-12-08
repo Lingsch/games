@@ -21,6 +21,7 @@ import './bell.js';
 import './post.js';
 import './auction.js';
 import './mist.js';
+import './fireworks.js';
 import './audio.js';
 
 const fade = $('fade');

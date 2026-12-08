@@ -7,6 +7,8 @@ import { MAPN, placeName } from './ui.js';
 export const LOTS = [
   { id: 'x_spyglass', name: 'a spyglass off a Saltmarrow ship', start: 20, step: 5, rivals: [['Netmender Aldous', 70], ['Aurelian Thorne', 115]] },
   { id: 'x_newsail', name: 'a new sail, good Saltmarrow cloth', start: 30, step: 10, rivals: [['Bryn Holloway', 60], ['Netmender Aldous', 140]] },
+  { id: 'x_goodrod', name: 'a fishing rod of Saltmarrow make, whalebone and silk', start: 15, step: 5, rivals: [['Old Pike', 55], ['Netmender Aldous', 85]] },
+  { id: 'b_kilnmap', name: 'a map of the Kilnlands, drawn by somebody who went', start: 10, step: 5, rivals: [['Corwin Ashlar', 60], ['Slag-Sister Onna', 95]] },
 ];
 const fairNo = () => Math.floor(dayOf() / 7);
 const open = () => dayOf() % 7 === 0 && hourOf() >= 18 && hourOf() < 23 && S.world.flags.aucDone !== fairNo();

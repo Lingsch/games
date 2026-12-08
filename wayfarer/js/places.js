@@ -279,8 +279,9 @@ function buildCountry() {
     for (const [x, z, y] of [[0, 4.5, 0], [0, -4.5, 0], [4.5, 0, Math.PI / 2], [-4.5, 0, Math.PI / 2]]) cell.col.add({ x: f.x + x, z: f.z + z, hw: 4.6, hd: .12, yaw: y, low: true }); cell.spots.sty = { x: f.x, z: f.z }; placeItem(cell, 'x_piglet', f.x + 1.4, hgt(f.x + 1.4, f.z - 1), f.z - 1, { owner: 'barrow', id: 'piglet' }); }
   // the mill on the Hollin, with its wheel
   { const f = flat('mill'), b = building('mill', "Haskett's Mill", f.x, f.z, -1.1, { w: 8, d: 7, floors: 2, style: 'stone', roof: 0xa8482f, owner: 'haskett', kind: 'mill' });
-    const gb = cell.gb; gb.push(f.x - 5.6, f.y + 1.6, f.z + 2.9, -1.1); for (let i = 0; i < 8; i++) { gb.box(.14, 5.2, .14, { r: [i * Math.PI / 8, 0, 0], col: DARKW }); gb.box(1.3, .08, .6, { p: [0, Math.cos(i * Math.PI / 4) * 2.5, Math.sin(i * Math.PI / 4) * 2.5], r: [i * Math.PI / 4, 0, 0], col: WOOD }); }
-    gb.torus(2.6, .09, 4, 16, { r: [0, Math.PI / 2, 0], p: [-.6, 0, 0], col: DARKW }); gb.torus(2.6, .09, 4, 16, { r: [0, Math.PI / 2, 0], p: [.6, 0, 0], col: DARKW }); gb.pop();
+    const wg = new GB(); for (let i = 0; i < 8; i++) { wg.box(.14, 5.2, .14, { r: [i * Math.PI / 8, 0, 0], col: DARKW }); wg.box(1.3, .08, .6, { p: [0, Math.cos(i * Math.PI / 4) * 2.5, Math.sin(i * Math.PI / 4) * 2.5], r: [i * Math.PI / 4, 0, 0], col: WOOD }); }
+    wg.torus(2.6, .09, 4, 16, { r: [0, Math.PI / 2, 0], p: [-.6, 0, 0], col: DARKW }); wg.torus(2.6, .09, 4, 16, { r: [0, Math.PI / 2, 0], p: [.6, 0, 0], col: DARKW });
+    { const wheel = wg.mesh(M.world); wheel.rotation.order = 'YXZ'; wheel.position.set(f.x - 5.6, f.y + 1.6, f.z + 2.9); wheel.rotation.y = -1.1; cell.group.add(wheel); cell.millWheel = wheel; }      // its own mesh, so that it can turn
     for (let i = 0; i < 4; i++) container('sack', 'sack', f.x + 5 + (i % 2) * .8, f.z - 4 - Math.floor(i / 2) * .8, i, { owner: 'haskett' }); cell.spots.mill = { x: f.x, z: f.z }; }
   // the Shrine of the Four on the shrine road
   { const f = flat('shrine'); stat(P.altar, f.x, f.z, 0, { hw: 1, hd: .5 }); for (let i = 0; i < 4; i++) stat(g => P.statue(g, [0xd8c8a0, 0xa8d0b0, 0xc8b8e0, 0xe0b0a0][i]), f.x + Math.cos(i * TAU / 4 + .78) * 4, f.z + Math.sin(i * TAU / 4 + .78) * 4, -i * TAU / 4 + 2.3, .5);
@@ -576,12 +577,12 @@ export function buildOssuary() {
 // ---------- the Mill Race: under Haskett's Mill, where the Hollin runs to the wheel. Rats, spiders, the drowned dead, and Little Wat ----------
 const RACE = ['###############', '#E...##########', '#....##.....s.#', '##.####.#####.#', '##.wwwwww...#.#', '##.#####w##.#.#', '#r..#.d.w.d...#', '#...#...w######', '##.##.c.wwwwL.#', '##..d...####W.#', '###############'];
 export function buildRace() {
-  const c = newCell('millrace', 'The Mill Race', { fog: '#071014', near: 15, far: 48, sun: [.72, .84, .92], shade: [.24, .3, .36] }), gb = c.gb = new GB(), S4 = 4, rows = RACE.length, cols = RACE[0].length; c.dungeon = true; c.mobs = [];
-  const at = (i, j) => (RACE[j] || '')[i] || '#', floor = (i, j) => at(i, j) !== '#', px = i => (i - cols / 2) * S4 + 2, pz = j => (j - rows / 2) * S4 + 2, W = [0x3e4a4c, 0x7a8c8a];
+  const c = newCell('millrace', 'The Mill Race', { fog: '#050b0e', near: 13, far: 44, sun: [.6, .7, .76], shade: [.2, .25, .3] }), gb = c.gb = new GB(), S4 = 4, rows = RACE.length, cols = RACE[0].length; c.dungeon = true; c.mobs = [];
+  const at = (i, j) => (RACE[j] || '')[i] || '#', floor = (i, j) => at(i, j) !== '#', px = i => (i - cols / 2) * S4 + 2, pz = j => (j - rows / 2) * S4 + 2, W = [0x2e3836, 0x5e6c66];      // wet stone, green at the foot
   const lamp = (x, z) => { gb.box(.1, .4, .1, { p: [x, 2.1, z], col: DARKW }); gb.ico(.13, 0, { p: [x, 2.4, z], col: 0x9ad8ff, glow: 1 }); c.fires.push({ x, y: 2.4, z, c: [.6, .85, 1] }); };
   for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const x = px(i), z = pz(j), ch = at(i, j);
     if (!floor(i, j)) { let near = false; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if (floor(i + a, j + b)) near = true; if (near) c.col.add({ x, z, hw: 2, hd: 2, yaw: 0 }); continue; }
-    gb.plane(S4, S4, { p: [x, 0, z], r: [-Math.PI / 2, 0, 0], col: 0x8a9690, tile: TILE.flag, uvS: .5 });
+    gb.plane(S4, S4, { p: [x, 0, z], r: [-Math.PI / 2, 0, 0], col: 0x66706a, tile: TILE.flag, uvS: .5 });
     if (!floor(i, j - 1) && !floor(i - 1, j) && ch === '.' && hash2(i, j, 81) < .5) pot(c, x - 1.45, z - 1.45);
     if (!floor(i, j - 1)) gb.plane(S4, 4.2, { p: [x, 2.1, z - 2], col: W, tile: TILE.stone, uvS: .4 }); if (!floor(i, j + 1)) gb.plane(S4, 4.2, { p: [x, 2.1, z + 2], r: [0, Math.PI, 0], col: W, tile: TILE.stone, uvS: .4 });
     if (!floor(i - 1, j)) gb.plane(S4, 4.2, { p: [x - 2, 2.1, z], r: [0, Math.PI / 2, 0], col: W, tile: TILE.stone, uvS: .4 }); if (!floor(i + 1, j)) gb.plane(S4, 4.2, { p: [x + 2, 2.1, z], r: [0, -Math.PI / 2, 0], col: W, tile: TILE.stone, uvS: .4 });

@@ -452,6 +452,8 @@ on('npcdead', k => { if (k !== 'wat') return; setFlag('watRest'); setFlag('watKi
 on('look', id => { if (id !== 'sluice') return; if (flag('raceOpen')) { X.toast?.('It is up. The race runs.'); return; }
   if (!flag('watRest')) { setFlag('metWat'); X.toast?.('A small, cold hand is holding it down.', 'warn'); return; }
   setFlag('raceOpen'); if (st('race') < 30) set('race', 30); X.sfx?.('splash'); X.toast?.('The sluice comes up with a shriek, and the race runs. Above you, slowly, the wheel begins to turn.', 'quest'); R.gain('athletics', 10); });
+// Round the Walls (life.js runs it)
+topic('gilly', 'Race you round the walls', () => !X.raceState?.(), ['Out the north gate, round the outside of the walls, in at the west gate and back here. On foot. No ponies, no boats, no bed sheets.', 'Two minutes and ten, or you have lost. I did it in one fifty.'], null, () => [{ t: 'Go!', then: () => { X.wallsStart?.(); return null; } }, { t: 'Not now.', then: () => null }]);
 // ---------- the other tinker ----------
 topic('gant', 'The other tinker?', () => true, ['My brother Ambrose was the tinker. He had the good cart, the good pitch and the good coat. A bear has all three now.', 'He sold a man a kettle with no bottom and called it a strainer. The bear did the Vale a favour, and I will not hear it said outside the family.']);
 topic('gant', 'Old Redeye is dead', () => st('redeye') >= 20 && !flag('gantTold'), ['Is he? Then I am the tinker now, and not the other one. That is a promotion.', 'Here. Ambrose made these. They work, which is how you can tell it was an accident.'], () => { setFlag('gantTold'); give('k_whet', 2); give('lockpick', 4); disp('gant', 15); });
@@ -497,5 +499,7 @@ for (const [id] of BOUNTY) WHO[id] = s => s === 20 ? ['ilse'] : null; WHO.post =
 function endDead() { for (const id in S.quests) { const q = S.quests[id]; if (!q.st || q.st >= 99 || !QD[id]) continue; const w = WHO[id]?.(q.st); if (w && w.every(k => !npcAlive(k))) { q.lost = NPCS[w[0]].name; q.st = 99; X.toast?.(`Ended: ${QD[id].name}`, 'quest'); R.journal(`${QD[id].name}: with ${q.lost} dead, that is the end of it.`); } } }
 
 // standing still at the Hollow Oak, for Brin
+// Haskett's wheel turns, once the race runs
+{ const t0 = X.questTick; X.questTick = dt => { t0?.(dt); const w = G.cells.vale?.millWheel; if (w && flag('raceOpen') && G.cell?.id === 'vale') w.rotation.x -= dt * .9; }; }
 { let still = 0; const t0 = X.questTick; X.questTick = dt => { t0?.(dt); if (st('whisper') !== 10 || G.cell?.id !== 'vale') return; const p = G.player, s = G.cells.vale.spots.hollowoak;
   if (!s || Math.hypot(p.x - s.x, p.z - s.z) > 18 || p.an.speed > .2 || G.threat) { still = 0; return; } still += dt; if (still > 5) { still = 0; X.toast?.('The leaves move, and there is no wind. It might be a word. It might be "go away".', 'quest'); set('whisper', 20); } }; }

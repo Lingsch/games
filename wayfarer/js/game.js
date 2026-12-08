@@ -298,7 +298,7 @@ export function interact() {
   if (o.kind === 'dig') { if (!S.inv.some(e => ITEMS[e.id].tool === 'shovel')) { X.toast?.('Soft, and turned not long ago. A shovel would settle it.', 'warn'); X.sfx?.('deny'); return; } S.world.flags['dug_' + o.id] = 1; p.act = { name: 'chop', t: 0, dur: .7, hitU: 2 }; V.dust(o.x, o.y, o.z, 7); X.sfx?.('land'); R.gain('athletics', 8); emit('unearth', o.id); return; }
   if (o.kind === 'touch') { X.toast?.(o.say || 'Nothing happens.'); X.sfx?.('ui'); emit('look', o.id); return; }
   if (o.kind === 'boat') return p.boat ? (c.boat.haul ? haulUp() : leaveBoat()) : boardBoat(o);
-  if (o.kind === 'fishing') { if (G.fishing) return; G.fishing = { t: 3 + Math.random() * 5, luck: o.luck || 0, big: o.big }; p.yaw = 0; p.act = { name: 'cast', t: 0, dur: .6, hitU: 2 }; X.toast?.('You cast a line and wait.'); return; }
+  if (o.kind === 'fishing') { if (G.fishing) return; const rod = R.itemCount('x_goodrod') > 0; G.fishing = { t: (3 + Math.random() * 5) * (rod ? .6 : 1), luck: (o.luck || 0) + (rod ? .04 : 0), big: o.big }; p.yaw = 0; p.act = { name: 'cast', t: 0, dur: .6, hitU: 2 }; X.toast?.('You cast a line and wait.'); return; }
   if (o.kind === 'climb') { if (o.up && R.sk('acrobatics') < o.need && R.sk('athletics') < o.need + 15) { X.toast?.(`A third of the way up, you think better of it. (Acrobatics ${o.need})`, 'warn'); X.sfx?.('deny'); return; }
     p.x = o.to.x; p.z = o.to.z; p.yaw = o.to.yaw; p.y = c.hgt(p.x, p.z); p.vx = p.vz = p.vy = 0; p.grounded = true; if (o.up) { R.gain('acrobatics', 12); X.toast?.('Hand over hand. Do not look down.'); } X.sfx?.('land'); return; }
   if (o.kind === 'sealed' && o.id === 'folly') { const b = G.ents.find(e => e.key === 'plumb' && !e.dead); if (b) return X.talk?.(b); }
