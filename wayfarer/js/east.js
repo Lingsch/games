@@ -34,8 +34,8 @@ function build(cell) {
   const wsObj = (id, name, x, z) => { stat(P.waystone, x, z, 0, 1.3); cell.objs.push({ kind: 'waystone', x, y: S4(x, z), z, r: 2.6, name, id }); };
   const touch = (id, x, z, name, verb, act, o = {}) => { const ob = { kind: 'touch', id, x, y: S4(x, z), z, r: o.r || 2.4, name, verb, act }; cell.objs.push(ob); return ob; };
   const BAS = [0x2a2a30, 0x5a5a64], ROCK = [0x6a4a3a, 0xa07a5a];
-  // the lava: a glowing skin over the low ground of every lava field
-  { const gm = new GB(); for (const L of LAVA) for (let z = L.z - L.r; z <= L.z + L.r; z += 4) for (let x = L.x - L.r; x <= L.x + L.r; x += 4) { if (lavaMask(x + 2, z + 2) < .6) continue; gm.plane(4.2, 4.2, { p: [x + 2, .85 + Math.sin(x * .3 + z * .2) * .05, z + 2], r: [-Math.PI / 2, 0, 0], col: hash2(x, z, 2) < .5 ? 0xff7a1a : 0xffa030, glow: 1 }); }
+  // the lava: a glowing skin over the low ground of every lava field (always lit: molten rock glows by day too)
+  { const gm = new GB(); for (const L of LAVA) for (let z = L.z - L.r; z <= L.z + L.r; z += 4) for (let x = L.x - L.r; x <= L.x + L.r; x += 4) { if (lavaMask(x + 2, z + 2) < .6) continue; gm.plane(4.2, 4.2, { p: [x + 2, .85 + Math.sin(x * .3 + z * .2) * .05, z + 2], r: [-Math.PI / 2, 0, 0], col: (Math.sin(x * .07 + Math.cos(z * .05) * 2) + Math.sin(z * .09 + x * .02)) > .4 ? 0xffc040 : hash2(x, z, 2) < .5 ? 0xff7a1a : 0xff9428, glow: 2 }); }
     cell.group.add(gm.mesh(M.world)); for (const L of LAVA) for (let i = 0; i < 4; i++) cell.fires.push({ x: L.x + Math.cos(i * 1.6) * L.r * .5, y: 2, z: L.z + Math.sin(i * 1.6) * L.r * .5, c: [1, .5, .2] }); }
   // the Ash Circle: where Harron's trap drops you, and (once lit) the way home
   { const f = flat('ashcircle'), x0 = f.x, z0 = f.z; at(x0, z0, 0, g2 => { g2.cyl(5, 5, .2, 24, { p: [0, .1, 0], col: BAS }); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; g2.box(.6, 2.6, .6, { p: [Math.cos(a) * 5, 1.3, Math.sin(a) * 5], col: BAS, tile: TILE.stone, uvS: .4 }); } g2.torus(3.4, .08, 4, 32, { p: [0, .25, 0], r: [Math.PI / 2, 0, 0], col: 0x7affc8, glow: .6 }); });

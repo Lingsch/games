@@ -5,7 +5,7 @@ import { G, S, X, WIND, TAU, clamp, damp, rnd, pick, angDiff, dist, emit, hourOf
 import { U, M, Particles, clearLights, addLight, initMaterials, charLight } from './toon.js';
 import { GB } from './geo.js';
 import { buildSurfaceSet, fxSheet, blobTex } from './atlas.js';
-import { buildVale, finishVale, updateChunks, updateGrass, updateEnv, env, chunks, LAKE, inPlay } from './world.js';
+import { buildVale, finishVale, updateChunks, updateGrass, updateEnv, env, chunks, LAKE, inPlay, landOf } from './world.js';
 import { buildPlaces, buildInterior, buildCatacombs, buildMines, buildOssuary, buildOak, buildCellars, buildRace, BUILDINGS, itemMesh, lakeThing, potMesh } from './places.js';
 import { makeLook, buildHuman, animate, flash, disposeModel } from './chars.js';
 import { buildBeast, animateBeast } from './creatures.js';
@@ -484,7 +484,7 @@ function updateCamera(dt) {
   let cx = camT.x + dx * d, cy = camT.y + dy * d + lift, cz = camT.z + dz * d; if (c.outdoor) { const gy = c.hgt(cx, cz) + .45; if (cy < gy) cy = gy; if (c.water != null && cy < c.water + .3) cy = c.water + .3; }
   cam.position.set(cx, cy, cz); if (G.shake > 0) { G.shake = Math.max(0, G.shake - dt * 2.6); const k = G.shake * G.shake * .2; cam.position.x += (Math.random() - .5) * k; cam.position.y += (Math.random() - .5) * k; cam.position.z += (Math.random() - .5) * k; }      // a jolt when you are hit hard
   { const f = (G.fov0 || 52) + (p.ride ? clamp((p.an.speed - 6.5) / 3.5, 0, 1) * 7 : 0); if (Math.abs(cam.fov - f) > .05) { cam.fov = damp(cam.fov, f, 3, dt); cam.updateProjectionMatrix(); } }      // the view opens out at a gallop
-  cam.lookAt(camT.x, camT.y, camT.z); U.uCamPos.value.copy(cam.position); U.uSee.value.set(camT.x, camT.y - .3, camT.z, c.dungeon ? 1.7 : 0); X.cutCam?.(cam);
+  cam.lookAt(camT.x, camT.y, camT.z); U.uCamPos.value.copy(cam.position); U.uSee.value.set(camT.x, camT.y - .3, camT.z, c.dungeon ? 1.7 : X.seeThru?.(p) || 0); X.cutCam?.(cam);
 }
 function updateLights(dt) {
   clearLights(); const p = G.player, c = G.cell, L = [], fl = .92 + Math.sin(G.time * 11) * .05 + Math.sin(G.time * 23.7) * .04;
@@ -495,7 +495,7 @@ function updateLights(dt) {
   if (c.outdoor && env.rain > .05) for (let i = 0; i < 2; i++) if (Math.random() < env.rain) { const x = p.x + (Math.random() - .5) * 18, z = p.z + (Math.random() - .5) * 18, y = c.hgt(x, z); if (y > (c.water || -99)) V.drip(x, y, z); }
   X.rain?.((env.rain || 0) * (c.outdoor ? 1 : .3));
   if (c.outdoor) { tWind -= dt; if (tWind <= 0) { tWind = 1.4 + Math.random() * 3.2; const a = Math.random() * TAU, r = 7 + Math.random() * 20; V.wind(p.x + Math.sin(a) * r - 4, p.y + 1.5 + Math.random() * 5, p.z + Math.cos(a) * r - 3); if (Math.random() < .5) V.leaf(p.x + Math.sin(a) * r * .6, p.y + 4, p.z + Math.cos(a) * r * .6); } }
-  if (c.outdoor && env.night > .7 && !(env.rain > .1) && Math.random() < dt * 8) { const a = Math.random() * TAU, r = 2 + Math.random() * 12, x = p.x + Math.sin(a) * r, z = p.z + Math.cos(a) * r, y = c.hgt(x, z); if (y > (c.water ?? -99) + .2 && Math.hypot(x, z) > 58) V.firefly(x, y + .4 + Math.random() * 1.3, z); }      // fireflies over the fields at night
+  if (c.outdoor && env.night > .7 && !(env.rain > .1) && Math.random() < dt * 8) { const a = Math.random() * TAU, r = 2 + Math.random() * 12, x = p.x + Math.sin(a) * r, z = p.z + Math.cos(a) * r, y = c.hgt(x, z); if (y > (c.water ?? -99) + .2 && Math.hypot(x, z) > 58 && landOf(x, z) !== 'east') V.firefly(x, y + .4 + Math.random() * 1.3, z); }      // fireflies over the fields at night
   if (c.outdoor && c.water != null && Math.random() < dt * .6) { const a = Math.random() * TAU, r = 8 + Math.random() * 24, x = p.x + Math.sin(a) * r, z = p.z + Math.cos(a) * r; if (c.hgt(x, z) < c.water - 1.2) V.splash(x, c.water, z, 2); }      // fish rising
   tSmoke -= dt; if (tSmoke <= 0) { tSmoke = .55; for (const e of c.emit) if (Math.hypot(e.x - p.x, e.z - p.z) < 110) V.smoke(e.x, e.y, e.z); }
   tFire -= dt; if (tFire <= 0) { tFire = .09; for (const f of c.fires) if (Math.hypot(f.x - p.x, f.z - p.z) < 30) V.fire(f.x, f.y, f.z, .5, f.c); if (S.eq.light === 'torch' && p.model.mounts.off) V.fire(p.x + Math.sin(p.yaw + 1.2) * .35, p.y + 1.55 * p.model.L.h, p.z + Math.cos(p.yaw + 1.2) * .35, .3); }

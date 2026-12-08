@@ -133,7 +133,7 @@ void main(){
     c += uRim * rim * lit * uSunCol * (base * .5 + .12);
   #endif
   #ifdef USE_FX
-    if (vFx.z > .5) c = mix(c * .5 + vec3(.05, .09, .15), base * vec3(1.55, 1.25, .7), uGlow);
+    if (vFx.z > .5) c = mix(c * .5 + vec3(.05, .09, .15), base * vec3(1.55, 1.25, .7), vFx.z > 1.5 ? 1. : uGlow);
   #endif
   c = mix(c, vec3(1.), uFlash);
   c = mix(c, uFogCol, smoothstep(uFogNear, uFogFar, vD) * uFogMax);

@@ -30,7 +30,7 @@ export class GB {
     let y0 = 1e9, y1 = -1e9; for (let i = 0; i < n; i++) { const y = pa.getY(i); if (y < y0) y0 = y; if (y > y1) y1 = y; } const yr = (y1 - y0) || 1;
     const col = o.col ?? 0xffffff, grad = Array.isArray(col), fn = typeof col === 'function';
     let c0, c1; if (grad) { c0 = hexRGB(col[0]); c1 = hexRGB(col[1]); } else if (!fn) c0 = hexRGB(col);
-    const tile = o.tile ?? -1, uvS = o.uvS ?? .5, sway = o.sway || 0, glow = o.glow ? 1 : 0, P = this.P, N = this.N, C = this.C, UV = this.UV, FX = this.FX, pf = o.puff, pk = pf ? pf[3] ?? .75 : 0;
+    const tile = o.tile ?? -1, uvS = o.uvS ?? .5, sway = o.sway || 0, glow = o.glow ? (o.glow >= 2 ? 2 : 1) : 0, P = this.P, N = this.N, C = this.C, UV = this.UV, FX = this.FX, pf = o.puff, pk = pf ? pf[3] ?? .75 : 0;
     for (let i = 0; i < n; i++) {
       const lx = pa.getX(i), ly = pa.getY(i), lz = pa.getZ(i), nx = na.getX(i), ny = na.getY(i), nz = na.getZ(i), t = (ly - y0) / yr;
       _v.set(lx, ly, lz).applyMatrix4(_f); P.push(_v.x, _v.y, _v.z);
