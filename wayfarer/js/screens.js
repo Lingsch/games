@@ -11,7 +11,7 @@ import { SKIN, HAIR } from './chars.js';
 import { hgt, groundCol, WH } from './world.js';
 import { BUILDINGS } from './places.js';
 
-const VERSION = 'Build 2.4';
+const VERSION = 'Build 2.5';
 const SCH = { elem: 'Elementalism', druid: 'Druidry', necro: 'Necromancy', lamp: 'Lamplight', illusion: 'Illusion', binding: 'Binding' }, SCH_IC = { elem: 'flame', druid: 'paw', necro: 'skull', lamp: 'sun', illusion: 'eye', binding: 'knot' };
 const keepScroll = (c, fn) => { const b = c.querySelector('.body'), t = b ? b.scrollTop : 0; fn(); const nb = $('modal').querySelector('.body'); if (nb) nb.scrollTop = t; };
 const row = (ic, name, right, o = {}) => `<div class="row ${o.sel ? 'sel' : ''} ${o.off ? 'off' : ''}" data-a="${o.a || 'sel'}" data-id="${o.id ?? ''}" data-k="${o.k ?? ''}">${icon(ic, o.col ? `color:${o.col}` : '')}<span class="n">${esc(name)}${o.tags || ''}${o.sub ? `<small>${o.sub}</small>` : ''}</span><span class="v">${right || ''}</span></div>`;
