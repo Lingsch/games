@@ -28,7 +28,7 @@ export const FLATS = [
   { k: 'folly', x: 204, z: 238, r: 14, b: 28, y: 21 }, { k: 'farmN', x: 80, z: -46, r: 24, b: 14 }, { k: 'farmW', x: -102, z: 46, r: 26, b: 14 }, { k: 'farmW2', x: -128, z: -18, r: 20, b: 12 }, { k: 'sty', x: -70, z: 66, r: 12, b: 10 },
   { k: 'varr', x: -352, z: 64, r: 16, b: 14 }, { k: 'grael', x: 168, z: 338, r: 16, b: 14 }, { k: 'sallow', x: -150, z: 334, r: 10, b: 10, y: 1.1 }, { k: 'wolfden', x: 122, z: 258, r: 10, b: 10 }, { k: 'mines', x: 252, z: -272, r: 12, b: 12 },
   { k: 'hollowoak', x: -310, z: -72, r: 13, b: 10 }, { k: 'dock', x: -18, z: 230, r: 7, b: 8, y: 1.0 }, { k: 'shrine', x: -96, z: 22, r: 7, b: 8 }, { k: 'stones', x: -118, z: -206, r: 12, b: 10 }, { k: 'bristle', x: -302, z: 204, r: 12, b: 10 },
-  { k: 'farmS', x: 46, z: 96, r: 18, b: 12 },
+  { k: 'farmS', x: 46, z: 96, r: 18, b: 12 }, { k: 'islet', x: -58, z: 318, r: 8, b: 9, y: 1.5 },
 ];
 export const flat = k => FLATS.find(f => f.k === k);
 
@@ -243,7 +243,7 @@ export function updateChunks(cell, px, pz, all = false) {
   let budget = all ? 999 : 1;
   for (const ch of chunks) { const d = Math.hypot(ch.x0 + CH / 2 - px, ch.z0 + CH / 2 - pz);
     if (!ch.built && d < 300 && budget > 0) { buildChunk(ch, cell); budget--; } else if (ch.built && d > 380) dropChunk(ch, cell);
-    if (ch.detail) ch.detail.visible = d < 130; if (ch.mesh) ch.mesh.visible = d < 350; }
+    if (ch.detail) ch.detail.visible = d < (G.quality === 0 ? 95 : 130); if (ch.mesh) ch.mesh.visible = d < (G.quality === 0 ? 235 : 350); }
 }
 
 // ---------- water ----------
@@ -287,7 +287,7 @@ const KEYS = [ // hour, top, mid, bottom, sunlight, shade, haze, glow, stars
 const _a = new THREE.Color(), _b = new THREE.Color();
 function initSky(scene) {
   env.sky = skyMesh(); env.sky.scale.setScalar(1); scene.add(env.sky);
-  env.clouds = new THREE.Group(); scene.add(env.clouds); env.cmat = []; env.rainFx = rainMesh(); scene.add(env.rainFx);
+  env.clouds = new THREE.Group(); scene.add(env.clouds); env.cmat = []; env.rainFx = rainMesh(); scene.add(env.rainFx); env.gusts = gustMesh(); scene.add(env.gusts);
   for (let i = 0; i < 16; i++) { const mat = new THREE.MeshBasicMaterial({ map: cloudTex(40 + i % 5), transparent: true, depthWrite: false, fog: false }); env.cmat.push(mat);
     const w = 150 + (i * 37 % 140), m = new THREE.Mesh(new THREE.PlaneGeometry(w, w * .5), mat), a = i / 16 * TAU + (i % 3) * .2, r = 560 + (i * 53 % 230); m.position.set(Math.cos(a) * r, 40 + (i * 29 % 150) + (i % 4 === 0 ? 120 : 0), Math.sin(a) * r); m.userData = { a, r, sp: .0016 + (i % 5) * .0005 }; m.renderOrder = -5; env.clouds.add(m); }
 }
@@ -304,6 +304,43 @@ function rainMesh() {
     fragmentShader: `uniform float uAmt; varying float vA; void main() { gl_FragColor = vec4(.9, .95, 1., vA * uAmt * .6); }` });
   const m = new THREE.Mesh(g, mat); m.frustumCulled = false; m.renderOrder = 6; m.visible = false; m.userData.n = N; return m;
 }
+// gusts: a few white ribbons that ride the wind, curl once and thin out. Built on the CPU each frame (230 points).
+const GN = 5, GS = 44, WX = .809, WZ = .588, _g1 = [0, 0, 0], _g2 = [0, 0, 0], _gv = new THREE.Vector3();
+function gustMesh() {
+  const nv = GN * (GS + 1) * 2, g = new THREE.BufferGeometry(), idx = [];
+  for (let i = 0; i < GN; i++) for (let s = 0; s < GS; s++) { const a = (i * (GS + 1) + s) * 2; idx.push(a, a + 1, a + 2, a + 2, a + 1, a + 3); }
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(nv * 3), 3)); g.setAttribute('aA', new THREE.BufferAttribute(new Float32Array(nv), 1)); g.setIndex(idx);
+  const mat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { uAmt: { value: 1 } },
+    vertexShader: `attribute float aA; varying float vA; void main() { vA = aA; gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.); }`,
+    fragmentShader: `uniform float uAmt; varying float vA; void main() { gl_FragColor = vec4(1., 1., 1., vA * uAmt); }` });
+  const m = new THREE.Mesh(g, mat); m.frustumCulled = false; m.renderOrder = 5; m.visible = false;
+  m.userData.g = Array.from({ length: GN }, (_, i) => ({ t: 0, dur: 0, wait: .6 + i * 1.4 })); return m;
+}
+// where a gust is after s metres of travel: straight down the wind, once round a loop, then on
+function gustAt(q, s, o) {
+  s = Math.max(0, s); const loop = TAU * q.R; let f = s, up = 0; if (s > q.sl) { if (s < q.sl + loop) { const th = (s - q.sl) / q.R; f = q.sl + q.R * Math.sin(th); up = q.R * (1 - Math.cos(th)); } else f = s - loop; }
+  o[0] = q.x + WX * f + q.nx * up; o[1] = q.y + q.ny * up + Math.sin(s * .45 + q.ph) * .22; o[2] = q.z + WZ * f + q.nz * up;
+}
+function updateGusts(dt, cam, cell, out, glow, wet) {
+  const m = env.gusts; m.visible = out; if (!out) return;
+  const pos = m.geometry.attributes.position.array, al = m.geometry.attributes.aA.array, cp = cam.position; m.material.uniforms.uAmt.value = (.58 - glow * .32) * (1 - wet * .5);
+  cam.getWorldDirection(_gv); const fy = Math.atan2(_gv.x, _gv.z);
+  for (let i = 0; i < GN; i++) { const q = m.userData.g[i], o0 = i * (GS + 1) * 2;
+    if (q.t >= q.dur) { q.wait -= dt; if (q.wait > 0) { for (let k = 0; k < (GS + 1) * 2; k++) al[o0 + k] = 0; continue; }
+      // a new one: somewhere ahead of the camera, started upwind so that it blows through the view
+      const a = fy + (Math.random() - .5) * 1.4, r = 7 + Math.random() * 17, tilt = (Math.random() - .5) * 1.2; q.x = cp.x + Math.sin(a) * r - WX * 9; q.z = cp.z + Math.cos(a) * r - WZ * 9;
+      q.y = Math.max(cell.hgt(q.x, q.z), cell.hgt(q.x + WX * 12, q.z + WZ * 12), cell.hgt(q.x + WX * 24, q.z + WZ * 24), 0) + 1 + Math.random() * 1.9;
+      q.t = 0; q.dur = 3.4 + Math.random() * 1.6; q.len = 10 + Math.random() * 5; q.sl = 6 + Math.random() * 8; q.R = .35 + Math.random() * .3; q.ph = Math.random() * 6; q.wait = 1.2 + Math.random() * 4.5;
+      q.nx = -WZ * Math.sin(tilt); q.ny = Math.cos(tilt); q.nz = WX * Math.sin(tilt); }
+    q.t += dt; const head = q.t * 7.5, fade = Math.max(0, Math.min(1, q.t / .5) * Math.min(1, (q.dur - q.t) / .9));
+    const s0 = head - q.len, la = Math.max(s0, q.sl), lb = Math.min(head, q.sl + TAU * q.R), lo = Math.max(0, lb - la), W = q.len + 4 * lo, pre = la - s0;      // the curl gets five times its share of the points, so it stays round
+    for (let s = 0; s <= GS; s++) { const w = s / GS * W, sv = lo <= 0 || w < pre ? s0 + w : w < pre + 5 * lo ? la + (w - pre) / 5 : lb + (w - pre - 5 * lo), u = clamp((sv - s0) / q.len, 0, 1); gustAt(q, sv, _g1); gustAt(q, sv + .06, _g2);
+      const tx = _g2[0] - _g1[0], ty = _g2[1] - _g1[1], tz = _g2[2] - _g1[2], vx = cp.x - _g1[0], vy = cp.y - _g1[1], vz = cp.z - _g1[2];
+      let sx = ty * vz - tz * vy, sy = tz * vx - tx * vz, sz = tx * vy - ty * vx; const sl = Math.hypot(sx, sy, sz) || 1, wd = sv < 0 ? 0 : clamp(Math.hypot(vx, vy, vz) * .0034, .02, .09) * Math.pow(Math.max(0, Math.sin(Math.PI * u)), .7) / sl; sx *= wd; sy *= wd; sz *= wd;
+      const o = (o0 + s * 2) * 3; pos[o] = _g1[0] + sx; pos[o + 1] = _g1[1] + sy; pos[o + 2] = _g1[2] + sz; pos[o + 3] = _g1[0] - sx; pos[o + 4] = _g1[1] - sy; pos[o + 5] = _g1[2] - sz;
+      al[o0 + s * 2] = al[o0 + s * 2 + 1] = fade * Math.max(0, Math.sin(Math.PI * u)); } }
+  m.geometry.attributes.position.needsUpdate = true; m.geometry.attributes.aA.needsUpdate = true;
+}
 // rain: about one day in three, for a few hours. The calendar decides, so nothing needs saving.
 export function rainNow() { const d = dayOf(), h = hourOf(); if (d < 2 || hash2(d, 77, 5) > .32) return 0; const a = 5 + hash2(d, 3, 9) * 12, b = a + 3 + hash2(d, 9, 2) * 5; return clamp(Math.min(h - a, b - h) * 2, 0, 1); }
 export function updateEnv(dt, cam, cell) {
@@ -316,13 +353,14 @@ export function updateEnv(dt, cam, cell) {
   else { U.uSunDir.value.set(.3, .85, .4).normalize(); const a = cell.amb || {}; U.uSunCol.value.setRGB(...(a.sun || [.95, .88, .78])); U.uShade.value.setRGB(...(a.shade || [.42, .4, .52])); U.uFogCol.value.set(a.fog || '#0c0e16'); U.uGlow.value = 1; }
   const wet = env.rain = rainNow(), w = out ? wet : 0; if (w > 0) { const k = 1 - glow * .72; SKY.uTop.value.lerp(_b.setRGB(.5 * k, .56 * k, .64 * k), w * .78); SKY.uMid.value.lerp(_b.setRGB(.62 * k, .67 * k, .73 * k), w * .78); SKY.uBot.value.lerp(_b.setRGB(.7 * k, .74 * k, .78 * k), w * .78); U.uFogCol.value.lerp(_b.setRGB(.66 * k, .71 * k, .76 * k), w * .82); U.uSunCol.value.multiplyScalar(1 - w * .26); SKY.uStars.value *= 1 - w; }
   env.rainFx.visible = w > .02; if (w > .02) { env.rainFx.material.uniforms.uAmt.value = .45 + w * .55; env.rainFx.material.uniforms.uPx.value = 1.7 / Math.max(320, innerWidth); env.rainFx.geometry.setDrawRange(0, Math.floor(env.rainFx.userData.n * w) * 6); }
-  U.uFogNear.value = out ? 120 - w * 55 : (cell.amb?.near ?? 26); U.uFogFar.value = out ? 360 - w * 140 : (cell.amb?.far ?? 70); U.uFogMax.value = out ? .9 : 1;
+  const lo = G.quality === 0 ? .7 : 1; U.uFogNear.value = out ? (120 - w * 55) * lo : (cell.amb?.near ?? 26); U.uFogFar.value = out ? (360 - w * 140) * lo : (cell.amb?.far ?? 70); U.uFogMax.value = out ? .9 : 1;
   SKY.uSunC.value.setRGB(1, lerp(.96, .8, glow * (day ? 1 : 0)), lerp(.78, .5, glow * (day ? 1 : 0)));
   env.sky.visible = env.clouds.visible = out; env.sky.scale.setScalar(900); env.clouds.position.set(cam.position.x, 0, cam.position.z);
   _a.copy(SKY.uBot.value).lerp(_b.setRGB(1, 1, 1), .55 - glow * .4); if (h > 5 && h < 7.4 || h > 17.6 && h < 20) _a.lerp(_b.set('#ffc8a0'), .35);
   for (const m of env.clouds.children) { m.userData.a += m.userData.sp * dt; m.position.x = Math.cos(m.userData.a) * m.userData.r; m.position.z = Math.sin(m.userData.a) * m.userData.r; m.lookAt(cam.position.x, m.position.y * .6, cam.position.z); }
   if (w > 0) _a.lerp(_b.setRGB(.6, .64, .7).multiplyScalar(1 - glow * .6), w * .7);
   for (const m of env.cmat) m.color.copy(_a);
+  updateGusts(dt, cam, cell, out, glow, w);
 }
 
 // ---------- put it together ----------

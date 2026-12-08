@@ -60,11 +60,14 @@ export class GB {
   proto() { return { P: new Float32Array(this.P), N: new Float32Array(this.N), C: new Float32Array(this.C), UV: new Float32Array(this.UV), FX: new Float32Array(this.FX) }; }
   stamp(pr, x, y, z, ry = 0, s = 1, tint = null, sy = s) {
     const c = Math.cos(ry), sn = Math.sin(ry), P = this.P, N = this.N, C = this.C, UV = this.UV, FX = this.FX, n = pr.P.length / 3;
+    const m = this.st.length ? this.M.elements : null, ms = m ? Math.hypot(m[0], m[1], m[2]) : 1;       // inside a push() the stamp follows the builder; otherwise x, y, z are the world's
     for (let i = 0; i < n; i++) {
       const px = pr.P[i * 3] * s, py = pr.P[i * 3 + 1] * sy, pz = pr.P[i * 3 + 2] * s, nx = pr.N[i * 3], nz = pr.N[i * 3 + 2];
-      P.push(px * c + pz * sn + x, py + y, -px * sn + pz * c + z); N.push(nx * c + nz * sn, pr.N[i * 3 + 1], -nx * sn + nz * c);
+      const X = px * c + pz * sn + x, Y = py + y, Z = -px * sn + pz * c + z, A = nx * c + nz * sn, B = pr.N[i * 3 + 1], D = -nx * sn + nz * c;
+      if (m) { P.push(m[0] * X + m[4] * Y + m[8] * Z + m[12], m[1] * X + m[5] * Y + m[9] * Z + m[13], m[2] * X + m[6] * Y + m[10] * Z + m[14]); N.push((m[0] * A + m[4] * B + m[8] * D) / ms, (m[1] * A + m[5] * B + m[9] * D) / ms, (m[2] * A + m[6] * B + m[10] * D) / ms); }
+      else { P.push(X, Y, Z); N.push(A, B, D); }
       if (tint) C.push(pr.C[i * 3] * tint[0], pr.C[i * 3 + 1] * tint[1], pr.C[i * 3 + 2] * tint[2]); else C.push(pr.C[i * 3], pr.C[i * 3 + 1], pr.C[i * 3 + 2]);
-      UV.push(pr.UV[i * 2], pr.UV[i * 2 + 1]); FX.push(pr.FX[i * 3], pr.FX[i * 3 + 1] * s, pr.FX[i * 3 + 2]);
+      UV.push(pr.UV[i * 2], pr.UV[i * 2 + 1]); FX.push(pr.FX[i * 3], pr.FX[i * 3 + 1] * s * ms, pr.FX[i * 3 + 2]);
     }
     return this;
   }

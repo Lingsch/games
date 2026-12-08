@@ -52,6 +52,10 @@ export const P = {
   board: gb => { for (const x of [-.9, .9]) gb.box(.12, 2.4, .12, { p: [x, 1.2, 0], col: DARKW }); gb.box(2, 1.3, .08, { p: [0, 1.6, 0], col: WOOD, tile: TILE.planks, uvS: 1 }); for (const [x, y] of [[-.5, 1.8], [.3, 1.7], [-.1, 1.3], [.6, 1.25]]) gb.box(.4, .5, .02, { p: [x, y, .05], r: [0, 0, (x + y) % .3 - .15], col: 0xf2e8cc }); gb.cone(1.3, .4, 4, { p: [0, 2.6, 0], r: [0, Math.PI / 4, 0], s: [1, 1, .3], col: 0xb84434 }); },
   waystone: gb => { gb.cyl(1.5, 1.7, .3, 10, { p: [0, .15, 0], col: STONE, tile: TILE.flag, uvS: .5 }); gb.box(.9, 3.4, .6, { p: [0, 2.0, 0], col: [0x7d8291, 0xc2c7d2], tile: TILE.rock, uvS: .4, def: v => { const t = v.y / 3.4 + .5; v.x *= 1.15 - t * .4; v.z *= 1.1 - t * .3; } }); gb.torus(.24, .05, 5, 10, { p: [0, 2.5, .28], col: 0x7fe0ff, glow: 1 }); gb.box(.05, .5, .05, { p: [0, 1.9, .3], col: 0x7fe0ff, glow: 1 }); },
   boat: gb => { gb.sph(1, 10, 6, { p: [0, .25, 0], s: [.75, .45, 2.0], col: [0x7a5232, 0xa87a48], tile: TILE.planks, uvS: .7, def: v => { if (v.y > .1) v.y = .1; } }); gb.box(1.2, .06, .3, { p: [0, .28, 0], col: DARKW }); },
+  // a small sailing boat: the hull and mast are one piece; the sail is its own, so the boom can swing
+  sailboat: gb => { P.boat(gb); gb.sph(1, 10, 6, { p: [0, .3, 0], s: [.6, .02, 1.78], col: 0x4a3020 }); gb.box(1.0, .06, .26, { p: [0, .36, -.3], col: DARKW }); gb.box(.95, .06, .26, { p: [0, .36, 1.05], col: DARKW }); gb.cyl(.045, .06, 2.95, 6, { p: [0, 1.72, .7], col: DARKW });
+    gb.box(.06, .5, .28, { p: [0, .2, -2.0], col: DARKW }); gb.box(.05, .05, .5, { p: [0, .56, -1.74], col: DARKW }); gb.poly([[0, 3.18, .7], [0, 2.92, .7], [0, 3.05, .28]], { col: 0xc8452f, ds: 1 }); },
+  sail: gb => { gb.box(.05, .05, 1.66, { p: [0, .78, -.83], col: DARKW }); gb.poly([[0, .86, -.06], [0, 3.02, -.03], [0, .86, -1.6]], { col: 0xf2ead6, ds: 1 }); for (const s of [-1, 1]) gb.poly([[0, 1.5, -.06], [0, 1.82, -.06], [0, 1.82, -.89], [0, 1.5, -1.12]], { p: [.03 * s, 0, 0], col: 0xc8452f, ds: 1 }); },
 };
 // ---------- houses ----------
 // local frame: front faces +z. o: { w, d, h, floors, style: 'town'|'stone'|'cottage'|'log', wall, roof, gable, chimney, win, doorX, tower }
@@ -274,8 +278,19 @@ function buildCountry() {
     stat(g => P.tent(g, 0xffe070, 1.1), f.x + 9, f.z + 6, -2.2, 2); stat(P.campfire, f.x + 5, f.z + 9, 0, .6); cell.fires.push({ x: f.x + 5, y: f.y + .5, z: f.z + 9 }); }
   // the dock on Dunmere
   { const f = flat('dock'), gb = cell.gb; gb.push(f.x, 0, f.z + 12, 0); gb.box(3, .25, 20, { p: [0, 1.0, 0], col: WOOD, tile: TILE.planks, uvS: .6 }); for (let i = 0; i < 6; i++) for (const s of [-1, 1]) gb.cyl(.16, .18, 3.4, 6, { p: [s * 1.4, -.2, -9 + i * 3.6], col: DARKW }); gb.pop();
-    cell.plat.push({ x: f.x, z: f.z + 12, hw: 1.6, hd: 10, y: 1.12 }); cell.gb.push(f.x + 3.4, -.08, f.z + 15, .3); P.boat(cell.gb); cell.gb.pop();
+    cell.plat.push({ x: f.x, z: f.z + 12, hw: 1.6, hd: 10, y: 1.12 });
+    // the netmender's boat is its own mesh, because it goes where it is taken
+    { const hg = new GB(); P.sailboat(hg); const sg = new GB(); P.sail(sg); const grp = new THREE.Group(), sail = sg.mesh(M.world); grp.add(hg.mesh(M.world)); sail.position.set(0, 0, .7); grp.add(sail); cell.group.add(grp);
+      const home = { x: f.x + 3.6, z: f.z + 22.5, yaw: .5 }; grp.position.set(home.x, -.08, home.z); grp.rotation.y = home.yaw; cell.boat = { grp, sail, home, bob: 0, ob: { kind: 'boat', x: home.x, y: 0, z: home.z, r: 3.6, name: 'The Patience', owner: 'aldous' } }; cell.objs.push(cell.boat.ob);
+      cell.noBoat = [{ x: f.x, z: f.z + 12, hw: 2.35, hd: 11 }, { x: BRIDGE.x, z: BRIDGE.z, hw: BRIDGE.len / 2 + 1, hd: BRIDGE.w / 2 + 1.6 }]; }
     building('fisher', "The Netmender's Hut", f.x - 9, f.z - 3, .6, { w: 5.5, d: 4.5, style: 'log', roof: 0x5a8a9a, h: 2.5, owner: 'aldous', lock: 1 }); container('barrel', 'barrel', f.x - 4, f.z + 1, 0, { owner: 'aldous', items: [['f_fish', 4]] }); cell.objs.push({ kind: 'fishing', x: f.x, y: 1.1, z: f.z + 21, r: 2.6, name: 'End of the Pier' }); cell.spots.dock = { x: f.x, z: f.z + 4 }; }
+  // Pearler's Rock, out in Dunmere: a willow, a cold camp, a chest somebody left in a hurry, and the best fishing on the lake
+  { const f = flat('islet'); stat(PR_stamp('willow'), f.x - 2.6, f.z - 2.2, 1.1, .46, 1.15); stat(PR_stamp('rock0'), f.x + 4.8, f.z + 2.6, .4, 1.1, 1.5); stat(PR_stamp('rock1'), f.x - 5.4, f.z + 3.4, 2.2, .9, 1.2); stat(PR_stamp('rock2'), f.x + 1.4, f.z - 5.8, 4.1, .8, 1.1);
+    stat(g => { for (let i = 0; i < 7; i++) g.ico(.16, 0, { p: [Math.cos(i * .9) * .55, .1, Math.sin(i * .9) * .55], col: 0x8f94a2, flat: 1 }); for (let i = 0; i < 3; i++) g.cyl(.06, .07, .7, 5, { p: [0, .12, 0], r: [0, i * 1.1, 1.45], col: 0x2a2420 }); }, f.x + 1.2, f.z + .8, 0, .5);
+    stat(g => P.tent(g, 0xb8a888, .8), f.x + 4.1, f.z - 2.3, -2.2, 1.3);
+    container('chest', 'chest', f.x - 1.2, f.z + 3.9, 2.6, { lock: 2, id: 'isletchest', name: "The Pearler's Chest", items: [['gem_pearl', 3], ['gold', 45], ['x_boot', 1]] });
+    placeItem(cell, 'b_pearler', f.x + 2.7, hgt(f.x + 2.7, f.z - .9) + .04, f.z - .9, { id: 'isletnote' });
+    cell.objs.push({ kind: 'fishing', x: f.x, y: f.y, z: f.z + 8.4, r: 2.6, name: "Pearler's Rock", luck: .14, big: 1 }); cell.spots.islet = { x: f.x, z: f.z }; }
   // the bridge over the Hollin
   { const gb = cell.gb, b = BRIDGE; gb.push(b.x, b.y, b.z, Math.PI / 2 + b.yaw); gb.box(b.w, 1.0, b.len + 6, { p: [0, -.52, 0], col: STONE, tile: TILE.stone, uvS: .4 }); for (const s of [-1, 1]) { gb.box(.6, 1.1, b.len + 6, { p: [s * (b.w / 2 - .1), .5, 0], col: [0x989daa, 0xcfd3dd], tile: TILE.stone, uvS: .4 }); for (const z of [-b.len / 2 - 2.6, b.len / 2 + 2.6]) gb.box(.9, 1.7, .9, { p: [s * (b.w / 2 - .1), .8, z], col: 0xc2c7d2 }); }
     for (const z of [-5, 5]) gb.box(b.w + .2, 3.4, 2.4, { p: [0, -2.6, z], col: [0x6d7282, 0x989daa], tile: TILE.stone, uvS: .4 }); gb.pop();

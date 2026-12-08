@@ -34,6 +34,9 @@ void main(){
   #ifdef SWAY
     float ph2 = uTime * 2.1 + wp.x * .6 + wp.z * .5; float k = position.y * position.y;
     wp.x += sin(ph2) * k * uWind.x * 2.4; wp.z += cos(ph2 * .9) * k * uWind.z * 2.4;
+    #ifdef USE_INSTANCING
+      vec3 root = (modelMatrix * instanceMatrix * vec4(0., 0., 0., 1.)).xyz; wp.y = mix(root.y, wp.y, smoothstep(1.2, 2.8, distance(root, cameraPosition)));      // a tuft against the lens ducks, so one blade never fills the screen
+    #endif
   #endif
   vW = wp.xyz; vUv = uv; vCol = vec3(1.);
   #ifdef USE_COLOR
@@ -66,6 +69,10 @@ varying vec3 vFx;
 varying vec4 vBlend;
 #endif
 void main(){
+  #ifdef USE_FX
+    // leaves right against the lens thin out instead of filling the screen (a dither, so nothing needs sorting)
+    if (vFx.y > 0.) { float cd = distance(vW, uCamPos); if (cd < 3.6 && (cd - 1.4) / 2.2 < fract(dot(floor(gl_FragCoord.xy), vec2(.5, .25)))) discard; }
+  #endif
   vec3 base = vCol * uTint;
   #ifdef TERRAIN
     vec2 tu = vW.xz * .17;
