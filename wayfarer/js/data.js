@@ -440,3 +440,26 @@ MOBS.dustbear = { n: 'Dust Bear', model: ['beast', 'bear', { col: 0xa0603a, bell
 I('w_humhammer', { name: 'The Humming Hammer', type: 'weapon', wtype: 'hammer', dmg: 21, spd: .9, reach: 1.75, wt: 8, val: 900, sk: 'hafted', silver: 1, look: { type: 'mace', col: 0x9ae8f0, trim: 0x4a4a52 }, fx: { fortMp: 15 }, unique: 1, d: 'Brann made it from singing ore and will not touch it again. It hums when it hits things.' });
 M('b_ellbook', "Ell's Book of Names", 5, .8, { d: 'Four hundred names in a quartermaster\'s neat hand. The last line is yours.' });
 M('b_humchart', "Harron's Chart of the Hum", 50, .3, { d: 'A map of every land Harron knows, with circles where the hum is loudest. The Vale, the coast, the Reach, and five more past the passes, each marked with the same ring of tally lines.' });
+
+// ---------- the Red Reach, fallen (Build 6.4) ----------
+MOBS.goldthug = { n: 'Gold-Rush Gun', model: ['human', { stubble: true, brow: -.4, top: 0x5a4a3a, hat: 'cap', hatCol: 0x2a1a10 }, { weapon: 'w_sword_steel', chest: 'a_jerkin' }], lvl: 11, hp: 96, dmg: 15, spd: 5.2, ai: 'melee', person: 1, loot: [['gold', 1, 30], ['x_humore', .2]] };
+MOBS.starveling = { n: 'Starving Miner', model: ['human', { skin: 0xd8c8b0, top: 0x6a5a48, outfit: 'rags', lid: .5 }, { weapon: 't_pick' }], lvl: 6, hp: 40, dmg: 7, spd: 4, ai: 'melee', person: 1, loot: [['x_humore', .3]] };
+
+// ---------- the Thornwild (Build 6.5) ----------
+A('c_veil', 'A Jungle Veil', 'head', 'cloth', 1, .3, 40, { type: 'hood', col: 0x3a7a32 }, { d: 'Green gauze and a hood. Down the river, it lets a man walk where men may not. Mostly.' });
+M('x_heartseed', 'The Heart-Seed', 0, 1, { quest: 1, d: 'Warm, the size of a fist, and it beats. Slowly.' });
+M('x_amaletter', "Ama's Letter", 0, .1, { quest: 1, d: 'Twenty years late, addressed to Aldous Netmender, Dunmere.' });
+M('m_jagpelt', 'Jaguar Pelt', 30, 2, { d: 'Gold, with black rosettes. No claw goes through it, the smiths say.' });
+A('a_jaguarcoat', 'Jaguar Coat', 'chest', 'light', 18, 6, 500, { col: 0xd8a040 }, { fx: { swift: 4 }, d: 'Oro\'s work. No claw goes through it. She checked.' });
+A('a_jaguarhide', 'The Moon-Hide', 'chest', 'light', 22, 6, 1200, { col: 0xb8b8c8 }, { unique: 1, fx: { fortHp: 25, resFrost: 15 }, d: 'Jaguar hide worked pale by the Moon Temple. The Thornwild\'s thanks, or its fear.' });
+I('w_moonspear', { name: 'The Moon-Spear', type: 'weapon', wtype: 'spear', dmg: 24, spd: 1.05, reach: 2.5, wt: 6, val: 1500, sk: 'spear', silver: 1, look: { type: 'spear', col: 0xe8f0ff, trim: 0x5a6a9a }, fx: { fortSt: 20, swift: 4 }, unique: 1, d: 'Pale wood, a head of moon-silver. It was cut from a root of the Green Father.' });
+MOBS.jaguar = { n: 'Jaguar', model: ['beast', 'cat', { s: 2.6, col: 0xd8a040, belly: 0xf0e0b0 }], lvl: 9, hp: 80, dmg: 14, spd: 7, ai: 'beast', beast: 1, loot: [['m_jagpelt', .8], ['f_meat', .6]], xp: 'beast' };
+MOBS.jungleape = { n: 'Great Ape', model: ['beast', 'bear', { col: 0x3a3430, belly: 0x5a5048, s: .9 }], lvl: 9, hp: 110, dmg: 15, spd: 5.6, ai: 'beast', beast: 1, loot: [['f_meat', .6]], xp: 'beast' };
+MOBS.apeking = { n: 'Old Grey', model: ['beast', 'bear', { col: 0x7a7a7a, belly: 0x9a9a9a, s: 1.2 }], lvl: 12, hp: 260, dmg: 20, spd: 5.4, ai: 'beast', beast: 1, named: 1, loot: [['gold', 1, 60]], xp: 'beast' };
+MOBS.thornsister = { n: 'Thorn Sister', model: ['human', { female: true, hairStyle: 3, skin: 0x8a5a3a, top: 0x7a2a1a, outfit: 'shirt' }, { weapon: 'w_spear_iron', shield: 'sh_round' }], lvl: 11, hp: 92, dmg: 14, spd: 5.4, ai: 'melee', person: 1, loot: [['gold', .9, 22], ['p_heal', .3]] };
+MOBS.moonguard = { n: 'Moon Guard', model: ['human', { female: true, hairStyle: 5, skin: 0x8a5a3a, top: 0xc8c8d8, outfit: 'robe' }, { weapon: 'w_spear_iron' }], lvl: 11, hp: 88, dmg: 13, spd: 5.2, ai: 'melee', person: 1, loot: [['gold', .8, 20]] };
+MOBS.stonejaguar = { n: 'Stone Jaguar', model: ['beast', 'cat', { s: 2.8, col: 0x8a9a7a, belly: 0xa8b098 }], lvl: 11, hp: 150, dmg: 16, spd: 6, ai: 'beast', loot: [['gold', .6, 20]] };
+MOBS.walkingtree = { n: 'Walking Tree', model: ['beast', 'sapling', { s: 2.2 }], lvl: 12, hp: 190, dmg: 18, spd: 3.6, ai: 'beast', beast: 1, loot: [['m_wood', 1, 4], ['i_sap', .8, 2]] };
+MOBS.godling = { n: 'Godling', model: ['human', { female: true, skin: 0x5a9a4a, iris: '#c8ff4a', hairStyle: 5, hair: 0x2a6a2a, top: 0x3a6a2a, outfit: 'rags' }, { weapon: 'w_spear_iron' }], lvl: 13, hp: 130, dmg: 17, spd: 5.4, ai: 'melee', loot: [['i_sap', .6], ['gold', .5, 20]] };
+MOBS.ixmelboss = { n: 'High Priestess Ixmel', model: ['human', { female: true, hair: 0x1a1a1a, hairStyle: 5, skin: 0x9a6a3a, top: 0xd9a441, outfit: 'robe', iris: '#c8ff4a' }, { weapon: 'w_staff' }], lvl: 14, hp: 340, dmg: 16, spd: 4.6, ai: 'caster', spell: 'firebolt', summons: 'thornsister', named: 1, loot: [['gold', 1, 250], ['gem_star', 1]] };
+MOBS.greenfather = { n: 'The Green Father', model: ['beast', 'sapling', { s: 4.2 }], lvl: 16, hp: 680, dmg: 22, spd: 3.4, ai: 'beast', summons: 'walkingtree', named: 1, loot: [['i_sap', 1, 6], ['gem_star', 1, 2]] };

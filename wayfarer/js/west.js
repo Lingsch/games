@@ -176,5 +176,5 @@ X.starWreck = () => { if (!flag('starTouched')) { setFlag('starTouched'); R.jour
 let tW = 0;
 { const t0 = X.questTick; X.questTick = dt => { t0?.(dt); if ((tW -= dt) > 0 || !S.world || !G.player || G.cell?.id !== 'vale') return; tW = 2; const p = G.player;
   if (p.x < -420 && p.z > -400) { X.leftForWest?.(); if (!flag('westSeen')) { setFlag('westSeen'); S.stats.westDay = dayOf(); } }
-  else if (p.z < -440 && S.world.westDay && !flag('necropolis')) { delete S.world.westDay; X.toast?.('You are back on the Salt Coast in time. Whatever the Gravelord planned for an empty coast, it will have to wait.', 'quest'); } }; }
+  else if (X.playerLand?.() === 'north' && S.world.westDay && !flag('necropolis')) { delete S.world.westDay; X.toast?.('You are back on the Salt Coast in time. Whatever the Gravelord planned for an empty coast, it will have to wait.', 'quest'); } }; }
 X.westTest = { BUILD, ucAt, LIFT, W };

@@ -11,7 +11,8 @@ import { PLANTS } from './data.js';
 // The Vale is the square -400..400; the north (Saltmarrow's land and sea) runs from -400 up to -1600, and is wider
 export const WH = 400, HS = 2, CH = 80, X0 = -1840, X1 = 640, Z0 = -1600, Z1 = 400, NX = (X1 - X0) / HS + 1, NZ = (Z1 - Z0) / HS + 1, NCX = (X1 - X0) / CH, NCZ = (Z1 - Z0) / CH, HN = NX, CXV = (-WH - X0) / CH, CZV = (-WH - Z0) / CH;
 const H = new Float32Array(NX * NZ), REG = new Uint8Array(NX * NZ), RD = new Float32Array(NX * NZ), COL = new Float32Array(NX * NZ * 3), BLD = new Float32Array(NX * NZ * 4);
-export const inPlay = (x, z, m = 4) => z > -WH - m ? (x > -WH + m ? Math.abs(x) < WH - m && z < WH - m : x < -WH - m && x > X0 + m && Math.abs(z) < WH - m) : Math.abs(x) < X1 - m && z > Z0 + m;      // inside the walls of the world: the Vale, the north, and the west beyond the Vale's wall
+export const inPlay = (x, z, m = 4) => z > -WH - m ? (x > -WH + m ? Math.abs(x) < WH - m && z < WH - m : x < -WH - m && x > X0 + m && Math.abs(z) < WH - m) : (Math.abs(x) < X1 - m || (x < -664 - m && x > X0 + m && z < -420 - m && Math.abs(x + 1250) > 6 + m)) && z > Z0 + m;      // inside the walls of the world: the Vale, the north, the west beyond the Vale's wall, and (by river and by magic) the south and the east
+export const landOf = (x, z) => z > -WH ? (x < -WH ? 'west' : 'vale') : x > -650 ? 'north' : x > -1250 ? 'south' : 'east';
 export const inWest = (x, z) => x < -WH - 2 && z > -WH;
 const N = makeNoise(7717);
 export const LAKE = { x: -30, z: 304, r: 80 };
@@ -27,6 +28,9 @@ export const ROADS = [
   // the west: the Red Reach
   { n: 'The Lift Road', w: 2.8, p: [[-540, 10], [-600, 60], [-680, 120], [-780, 40], [-880, -60]] }, { n: 'The Ore Road', w: 2.8, p: [[-880, -60], [-950, -180], [-1020, -300]] },
   { n: 'The Mesa Trail', w: 2.2, p: [[-880, -60], [-1000, 60], [-1120, 170], [-1190, 236]] }, { n: 'The Hollow Path', w: 2.2, p: [[-880, -60], [-1060, -90], [-1250, -130], [-1440, -220]] }, { n: 'The Star Road', w: 2.2, p: [[-1250, -130], [-1400, -20], [-1560, 70]] },
+  // the far lands
+  { n: 'The River Path', w: 2.4, p: [[-752, -468], [-830, -540], [-880, -610], [-990, -720], [-1080, -860]] }, { n: 'The Temple Way', w: 2.4, p: [[-1080, -860], [-1020, -1000], [-930, -1100], [-830, -1160]] }, { n: 'The Throne Road', w: 2, p: [[-830, -1160], [-900, -1330], [-990, -1470]] }, { n: '', w: 1.6, p: [[-1080, -860], [-1130, -740], [-1160, -620]] },
+  { n: 'The Ash Road', w: 2.6, p: [[-1320, -1520], [-1360, -1280], [-1400, -1000], [-1560, -1110]] }, { n: 'The Ember Trail', w: 2.2, p: [[-1400, -1000], [-1560, -960], [-1720, -980]] }, { n: 'The Forge Road', w: 2.4, p: [[-1400, -1000], [-1360, -780], [-1330, -560]] }, { n: 'The Titan Stair', w: 2.2, p: [[-1360, -780], [-1450, -720], [-1520, -706], [-1560, -700]] },
   { n: 'The Cliff Road', w: 2.8, p: [[56, -1004], [160, -975], [280, -958], [390, -930], [505, -896]] }, { n: '', w: 1.6, p: [[12, -640], [70, -650], [110, -662]] }, { n: '', w: 1.6, p: [[-6, -740], [-90, -780], [-160, -800]] },
 ];
 export const BRIDGE = { x: -184, z: 33, yaw: -.1, len: 24, w: 7, y: 2.3 };
@@ -44,7 +48,10 @@ export const FLATS = [
   { k: 'blackwater', x: -446, z: -1362, r: 18, b: 10, y: 4 }, { k: 'shellhome', x: 300, z: -1300, r: 12, b: 8, y: 3 }, { k: 'mourne', x: 30, z: -1490, r: 30, b: 16, y: 28 }, { k: 'northgate', x: 0, z: -404, r: 9, b: 8 }, { k: 'saltW', x: -92, z: -1026, r: 20, b: 10, y: 2.6 }, { k: 'saltE', x: 92, z: -1026, r: 20, b: 10, y: 2.6 },
   // the west (y from the west's own land)
   { k: 'lifthead', x: -540, z: 10, r: 14, b: 12 }, { k: 'dustwell', x: -680, z: 120, r: 18, b: 12 }, { k: 'ironwater', x: -880, z: -60, r: 46, b: 14 }, { k: 'deepcut', x: -1020, z: -300, r: 22, b: 14 },
-  { k: 'redmesa', x: -1200, z: 244, r: 24, b: 12 }, { k: 'hollow', x: -1440, z: -220, r: 20, b: 12 }, { k: 'crater', x: -1600, z: 80, r: 30, b: 10, y: 2.4 },
+  { k: 'redmesa', x: -1200, z: 244, r: 24, b: 12 },
+  // the south (the Thornwild) and the east (the Cinderlands)
+  { k: 'landing', x: -752, z: -468, r: 12, b: 8 }, { k: 'stockade', x: -880, z: -610, r: 20, b: 10 }, { k: 'itzala', x: -1080, z: -860, r: 48, b: 14 }, { k: 'moontemple', x: -830, z: -1160, r: 24, b: 12 }, { k: 'throne', x: -990, z: -1470, r: 26, b: 14 }, { k: 'apes', x: -1160, z: -620, r: 16, b: 10 }, { k: 'sunshrine', x: -900, z: -1330, r: 12, b: 10 },
+  { k: 'ashcircle', x: -1320, z: -1520, r: 12, b: 10 }, { k: 'cragholm', x: -1400, z: -1000, r: 36, b: 14 }, { k: 'lastember', x: -1720, z: -980, r: 20, b: 12 }, { k: 'deepforge', x: -1330, z: -560, r: 22, b: 12 }, { k: 'hydrashore', x: -1560, z: -1110, r: 16, b: 10 }, { k: 'titanseat', x: -1560, z: -700, r: 16, b: 10 }, { k: 'hollow', x: -1440, z: -220, r: 20, b: 12 }, { k: 'crater', x: -1600, z: 80, r: 30, b: 10, y: 2.4 },
 ];
 export const flat = k => FLATS.find(f => f.k === k);
 
@@ -80,6 +87,30 @@ export const COBBLE = [[0, 0, 44], [0, -1000, 50], [-90, -1028, 15], [90, -1028,
 // ---------- the west: the Red Reach, beyond the Vale's west wall: canyon floor, terraced mesas, the Red Gash, the crater ----------
 export const GASH = [[-470, -330], [-560, -260], [-700, -230], [-820, -270], [-960, -210], [-1100, -80], [-1240, -10], [-1360, 130], [-1500, 200], [-1660, 250], [-1800, 230]];
 export const CRATER = { x: -1600, z: 80, r: 64 };
+// ---------- the far lands, placed in the world's empty north-west corner and reached only by river or by magic ----------
+export const SRIVER = [[-700, -440], [-760, -560], [-820, -700], [-860, -820], [-930, -960], [-1000, -1080], [-1080, -1200], [-1120, -1330], [-1150, -1460], [-1170, -1600]];
+export const LAVA = [{ x: -1600, z: -1300, r: 150 }, { x: -1420, z: -820, r: 50 }, { x: -1720, z: -560, r: 60 }, { x: -1320, z: -1460, r: 40 }];
+export const TITAN = { x: -1560, z: -700, r: 110 };
+const lavaAt = (x, z) => { let m = 0; for (const L of LAVA) { const d = Math.hypot(x - L.x, z - L.z) / (L.r * (.85 + N.fbm(x * .02 + L.r, z * .02, 2) * .3)); m = Math.max(m, 1 - smooth((d - .7) / .3)); } return m; };
+export const lavaMask = lavaAt;
+function southH(x, z, rd) {
+  let h = 5 + (N.fbm(x * .005 + 200, z * .005 + 30, 4) - .5) * 16 + (N.fbm(x * .03, z * .03 + 30, 2) - .5) * 2;
+  h += Math.max(0, N.fbm(x * .008 + 9, z * .008 + 300, 3) - .55) * 70;                       // jungle hills, with ruins on some
+  const edge = Math.max(smooth((x + 720) / 40), smooth((-1200 - x) / 40), smooth((-1540 - z) / 40), smooth((z + 470) / 30) * smooth((-760 - x) / 60));
+  h += edge * (30 + N.fbm(x * .02, z * .02 + 7, 2) * 30);
+  const rv = segD(SRIVER, x, z) + (N.fbm(x * .03, z * .03 + 70, 2) - .5) * 8; if (rv < 40) h = lerp(-2.2, h, smooth((rv - 9) / 26));
+  return h;
+}
+function eastH(x, z, rd) {
+  let h = 8 + (N.fbm(x * .004 + 400, z * .004 + 90, 4) - .5) * 22 + Math.abs(N.fbm(x * .02 + 3, z * .02 + 400, 3) - .5) * 14;
+  const t = Math.hypot(x - TITAN.x, z - TITAN.z) / TITAN.r; if (t < 2.2) h = Math.max(h, (1 - smooth((t - .25) / 1.6)) * 70 + (t < .3 ? -6 : 0));   // the Titan's mountain, with a seat cut into its top
+  const edge = Math.max(smooth((-1780 - x) / 50), smooth((x + 1300) / 40), smooth((-1540 - z) / 40), smooth((z + 470) / 40));
+  h += edge * (40 + N.fbm(x * .02 + 5, z * .02, 2) * 30);
+  const lv = lavaAt(x, z); if (lv > 0) h = lerp(h, .7, lv);
+  return Math.max(h, .7);
+}
+const farH = (x, z, rd) => x > -1250 ? southH(x, z, rd) : eastH(x, z, rd);
+function farReg(x, z, h, sl) { if (x > -1250) { const rv = segD(SRIVER, x, z); return rv < 14 ? 13 : h > 22 ? 12 : 11; } return lavaAt(x, z) > .5 ? 15 : sl > .9 || h > 30 ? 16 : 14; }
 let gashBox = null;
 function westH(x, z, rd) {
   let h = 8 + (N.fbm(x * .004 + 70, z * .004 + 20, 4) - .5) * 12 + (N.fbm(x * .03, z * .03 + 3, 2) - .5) * 1.6;
@@ -135,12 +166,12 @@ function genTerrain() {
     h = lerp(h, -6, smooth((LAKE.r + 6 - Math.hypot(x - LAKE.x, z - LAKE.z)) / 44));
     return Math.max(h, -6);
   };
-  for (let zi = 0; zi < NZ; zi++) for (let xi = 0; xi < NX; xi++) { const x = X0 + xi * HS, z = Z0 + zi * HS, i = zi * HN + xi; if (x < -680 && z < -400) { H[i] = -12; continue; } if (x < -480 && z > -380) { H[i] = westH(x, z, RD[i]); continue; } let h = raw(x, z);
+  for (let zi = 0; zi < NZ; zi++) for (let xi = 0; xi < NX; xi++) { const x = X0 + xi * HS, z = Z0 + zi * HS, i = zi * HN + xi; if (x < -664 && z < -400) { H[i] = z > -420 ? 40 : farH(x, z, RD[i]); continue; } if (x < -480 && z > -380) { H[i] = westH(x, z, RD[i]); continue; } let h = raw(x, z);
     const e = Math.max(Math.abs(x), Math.abs(z)), rim = smooth((e - 336) / 64), pass = 1 - smooth((RD[i] - 5) / 34); h += (rim * rim * 78 + rim * 12) * (1 - pass) + rim * pass * 3;
     if (z < -400) { const nh = northH(x, z, RD[i]); h = z < -440 ? nh : lerp(nh, h, (z + 440) / 40); }
     if (x < -400 && z > -420) { const wh = westH(x, z, RD[i]); h = x < -440 ? wh : lerp(wh, h, (x + 440) / 40); }
     H[i] = h; }
-  for (const f of FLATS) { if (!f.y) f.y = Math.max(1.5, f.z < -420 ? northH(f.x, f.z, 99) : f.x < -420 ? westH(f.x, f.z, 0) : raw(f.x, f.z)); const R = f.r + f.b, x0 = Math.max(0, Math.floor((f.x - R - X0) / HS)), x1 = Math.min(NX - 1, Math.ceil((f.x + R - X0) / HS)), z0 = Math.max(0, Math.floor((f.z - R - Z0) / HS)), z1 = Math.min(NZ - 1, Math.ceil((f.z + R - Z0) / HS));
+  for (const f of FLATS) { if (!f.y) f.y = Math.max(1.5, f.x < -664 && f.z < -420 ? farH(f.x, f.z, 0) : f.z < -420 ? northH(f.x, f.z, 99) : f.x < -420 ? westH(f.x, f.z, 0) : raw(f.x, f.z)); const R = f.r + f.b, x0 = Math.max(0, Math.floor((f.x - R - X0) / HS)), x1 = Math.min(NX - 1, Math.ceil((f.x + R - X0) / HS)), z0 = Math.max(0, Math.floor((f.z - R - Z0) / HS)), z1 = Math.min(NZ - 1, Math.ceil((f.z + R - Z0) / HS));
     for (let zi = z0; zi <= z1; zi++) for (let xi = x0; xi <= x1; xi++) { const d = Math.hypot(X0 + xi * HS - f.x, Z0 + zi * HS - f.z), i = zi * HN + xi; H[i] = lerp(f.y, H[i], smooth((d - f.r) / f.b)); } }
   // roads: soften the ground they run on (three passes of a small blur, weighted by closeness)
   const T = new Float32Array(NX * NZ);
@@ -156,10 +187,11 @@ function genTerrain() {
   const c = h => { const k = new THREE.Color(h); return [k.r, k.g, k.b]; }, mixc = (a, b, t, o) => { o[0] = a[0] + (b[0] - a[0]) * t; o[1] = a[1] + (b[1] - a[1]) * t; o[2] = a[2] + (b[2] - a[2]) * t; };
   const P = { f1: c('#86d24a'), f2: c('#a2e05a'), f3: c('#74c044'), w1: c('#5cae40'), w2: c('#489636'), a1: c('#a9a3b6'), a2: c('#8f899e'), m1: c('#86b064'), m2: c('#93805a'), rock: c('#aeb3c0'), rock2: c('#9196a6'),
     sand: c('#f0e2ac'), n1: c('#6db45a'), dirt: c('#dbb880'), cob: c('#d2cbbd'), under: c('#6aa0b8'), soil: c('#b08a5e'),
+    j1: c('#4f9a3c'), j2: c('#3a7a32'), j3: c('#6aa84a'), mud: c('#7a6a42'), ruin: c('#8a9a7a'), ash1: c('#6a6668'), ash2: c('#4e4a4e'), obs: c('#2a2430'), lava1: c('#ff7a1a'), lava2: c('#ffc040'),
     r1: c('#e2a468'), r2: c('#d08a56'), r3: c('#c9a46a'), top: c('#d8bc78'), top2: c('#c2a85c'), red: c('#b8623e'), red2: c('#9a4e34'), gash: c('#eccb92'), crat: c('#8a7a70') };
   const o = [0, 0, 0], t = [0, 0, 0];
   for (let zi = 0; zi < NZ; zi++) for (let xi = 0; xi < NX; xi++) { const x = X0 + xi * HS, z = Z0 + zi * HS, i = zi * HN + xi, h = H[i];
-    if (x < -680 && z < -400) { REG[i] = 4; COL[i * 3] = COL[i * 3 + 1] = COL[i * 3 + 2] = .5; BLD[i * 4 + 2] = 1; continue; }
+    if (x < -664 && z < -400) { farCol(x, z, xi, zi, i, h); continue; }
     if (x < -420 && z > -400) { westCol(x, z, xi, zi, i, h); continue; }
     const NO = z < -420, nr = NO ? northReg(x, z, h) : null;
     const wm = NO ? nr.wm : wasteM(x, z), mm = NO ? 0 : marshM(x, z), wd = NO ? nr.wd : woodM(x, z) * (1 - wm) * (1 - mm), hm = NO ? 0 : hillM(x, z);
@@ -174,6 +206,14 @@ function genTerrain() {
     const sh = .94 + n2 * .1; COL[i * 3] = o[0] * sh; COL[i * 3 + 1] = o[1] * sh; COL[i * 3 + 2] = o[2] * sh;
     let bg = 1, bd = Math.max(rd * (1 - cob), sand * .7), br = rk, bc2 = cob; bg = Math.max(0, 1 - bd - br - bc2); const s = bg + bd + br + bc2;
     BLD[i * 4] = bg / s; BLD[i * 4 + 1] = bd / s; BLD[i * 4 + 2] = br / s; BLD[i * 4 + 3] = bc2 / s; }
+  function farCol(x, z, xi, zi, i, h) {
+    const xi0 = Math.min(NX - 2, Math.max(1, xi)), zi0 = Math.min(NZ - 2, Math.max(1, zi)), sl = Math.hypot(H[zi0 * HN + xi0 + 1] - H[zi0 * HN + xi0 - 1], H[(zi0 + 1) * HN + xi0] - H[(zi0 - 1) * HN + xi0]) / (2 * HS);
+    const reg = REG[i] = farReg(x, z, h, sl), n1 = N.fbm(x * .03 + 7, z * .03 + 2, 2), n2 = N.n2(x * .11, z * .11), rk = smooth((sl - .6) / .3), rd = 1 - smooth((RD[i] - .9) / 1.5);
+    if (reg <= 13) { mixc(P.j1, n1 > .5 ? P.j2 : P.j3, Math.abs(n1 - .5) * 1.8, o); if (reg === 13) mixc(o, P.mud, .55, o); if (reg === 12) mixc(o, P.ruin, .25, o); mixc(o, P.sand, smooth((1.0 - h) / .8) * .6, o); mixc(o, h < 0 ? P.under : o, smooth(-h / 1.5), o); mixc(o, n2 > .5 ? P.rock : P.rock2, rk, o); }
+    else { if (reg === 15) mixc(P.lava1, P.lava2, n1, o); else mixc(P.ash1, P.ash2, n1, o); if (reg !== 15) mixc(o, P.obs, Math.max(rk, reg === 16 ? .6 : 0), o); }
+    mixc(o, P.dirt, rd * (reg === 15 ? 0 : 1), o);
+    const sh = reg === 15 ? 1 : .94 + n2 * .1; COL[i * 3] = Math.min(1, o[0] * sh); COL[i * 3 + 1] = Math.min(1, o[1] * sh); COL[i * 3 + 2] = Math.min(1, o[2] * sh);
+    const bg = reg === 11 ? .8 : reg === 12 ? .5 : reg === 13 ? .3 : reg === 14 ? .05 : 0, bd = (reg >= 14 ? .6 : .2) + rd, s = bg + bd + rk; BLD[i * 4] = bg / s; BLD[i * 4 + 1] = bd / s; BLD[i * 4 + 2] = rk / s; BLD[i * 4 + 3] = 0; }
   function westCol(x, z, xi, zi, i, h) {
     const xi0 = Math.min(NX - 2, Math.max(1, xi)), zi0 = Math.min(NZ - 2, Math.max(1, zi)), sl = Math.hypot(H[zi0 * HN + xi0 + 1] - H[zi0 * HN + xi0 - 1], H[(zi0 + 1) * HN + xi0] - H[(zi0 - 1) * HN + xi0]) / (2 * HS);
     const reg = REG[i] = westReg(x, z, h, sl), n1 = N.fbm(x * .03 + 7, z * .03 + 2, 2), n2 = N.n2(x * .11, z * .11), rk = smooth((sl - .55) / .3), rd = 1 - smooth((RD[i] - .9) / 1.5);
@@ -265,6 +305,15 @@ function initProtos() {
     for (let i = 0; i < 3; i++) gb.sph(.09, 5, 4, { p: [Math.sin(i * 2.1) * .2, 4.45, Math.cos(i * 2.1) * .2], col: 0xff8a50 }); PR.spine = { pr: gb.proto(), r: .4, sh: .9 }; }
   { const gb = new GB(); for (const [x, y, z, s] of [[0, .35, 0, .6], [.45, .28, .2, .42], [-.4, .3, -.15, .45]]) gb.sph(1, 6, 4, { p: [x, y, z], s: [s, s * .7, s], col: [0x8a9060, 0xc0c08a], tile: TILE.leaf, uvS: .6, sway: .08 }); PR.scrub = { pr: gb.proto(), r: 0, sh: .6 }; }
   for (let v = 0; v < 2; v++) { const gb = new GB(), r = mulberry32(700 + v), ks = [r(), r(), r()]; gb.ico(1, 1, { p: [0, .5, 0], s: [1.3 + ks[0] * .6, .8 + ks[1] * .7, 1.1 + ks[2] * .5], flat: 1, col: [0xa0543a, 0xe0926a], tile: TILE.rock, uvS: .5 }); PR['redrock' + v] = { pr: gb.proto(), r: 1.1, sh: 0 }; }
+  for (let v = 0; v < 2; v++) { const gb = new GB(), H = 7 + v * 2.5; gb.lathe([[.9, 0], [.5, .8], [.38, 2], [.32, H]], 7, { col: [0x5a4a32, 0x8a7a52], tile: TILE.bark, uvS: .6 }); for (let i = 0; i < 4; i++) { const a = i * 1.57 + v; gb.box(.12, 1.4, 1, { p: [Math.cos(a) * .55, .6, Math.sin(a) * .55], r: [0, -a, 0], col: [0x5a4a32, 0x8a7a52] }); }
+    for (const [y, s] of [[H, 3.4], [H - 1.6, 2.6]]) gb.sph(1, 10, 6, { p: [0, y, 0], s: [s, s * .32, s], col: [0x1f5a2a, 0x4a9a3a], tile: TILE.leaf, uvS: .4, sway: .08, def: blobDef(v * 3 + y) });
+    for (let i = 0; i < 6; i++) { const a = i * 1.05 + v, r = 1.6 + (i % 2) * .8; gb.cyl(.03, .03, 2.4, 3, { p: [Math.cos(a) * r, H - 1.6, Math.sin(a) * r], col: 0x3a6a2a, sway: .3, swayY: 1 }); } PR['jtree' + v] = { pr: gb.proto(), r: .6, sh: 3.2 }; }
+  { const gb = new GB(); for (let i = 0; i < 9; i++) { const a = i * .7; gb.box(.18, .03, 1.3, { p: [Math.cos(a) * .5, .45 + (i % 3) * .08, Math.sin(a) * .5], r: [-.6, -a + Math.PI / 2, 0], col: [0x2f7a3a, 0x7ac85a], sway: .25 }); } PR.fern = { pr: gb.proto(), r: 0, sh: .8 }; }
+  { const gb = new GB(); for (let i = 0; i < 6; i++) gb.cyl(.17 - i * .015, .19 - i * .015, 1.1, 6, { p: [i * .12, .55 + i * 1.02, 0], r: [0, 0, -.11], col: [0x7a6a48, 0xa8946a], tile: TILE.bark, uvS: .6 });
+    for (let i = 0; i < 7; i++) { const a = i * .9; gb.box(.5, .04, 2.6, { p: [.7 + Math.cos(a) * 1.1, 6.3, Math.sin(a) * 1.1], r: [-.35, -a + Math.PI / 2, 0], col: [0x3a8a3a, 0x8ad05a], sway: .2 }); } PR.palm = { pr: gb.proto(), r: .3, sh: 1.6 }; }
+  { const gb = new GB(); gb.box(1.4, 1.6, .8, { p: [0, .8, 0], r: [.08, .3, .05], col: [0x7a8a6a, 0xb0b89a], tile: TILE.stone, uvS: .4 }); gb.box(1, .3, 1.2, { p: [.9, .15, .4], col: [0x6a7a5a, 0x9aa88a], tile: TILE.stone, uvS: .4 }); gb.sph(.5, 6, 4, { p: [-.3, 1.6, 0], s: [1.2, .3, 1], col: 0x3a7a32 }); PR.ruinbit = { pr: gb.proto(), r: .9, sh: 0 }; }
+  { const gb = new GB(); for (let i = 0; i < 4; i++) gb.cone(.5 + (i % 2) * .3, 3 + i * 1.3, 5, { p: [Math.cos(i * 1.6) * .5, (3 + i * 1.3) / 2, Math.sin(i * 1.6) * .5], r: [Math.sin(i) * .15, 0, Math.cos(i) * .15], col: [0x1a161e, 0x4a3a5a], tile: TILE.rock, uvS: .4 }); PR.spire = { pr: gb.proto(), r: 1, sh: 1 }; }
+  { const gb = new GB(); for (let i = 0; i < 6; i++) gb.cyl(.45, .45, 1.2 + (i * 7 % 5) * .5, 6, { p: [Math.cos(i * 1.1) * .7, (1.2 + (i * 7 % 5) * .5) / 2, Math.sin(i * 1.1) * .7], col: [0x2a2a30, 0x5a5a64], tile: TILE.rock, uvS: .5 }); PR.basalt = { pr: gb.proto(), r: 1.2, sh: .5 }; }
   { const gb = new GB(); let y = 0; for (const [w, h] of [[2.2, 2.4], [1.7, 2.6], [1.9, 2], [1.3, 2.2], [1.8, 1.1]]) { gb.ico(1, 1, { p: [0, y + h / 2, 0], s: [w, h * .62, w * .9], flat: 1, col: [0xa0543a, 0xe8a070], tile: TILE.rock, uvS: .4 }); y += h * .86; } PR.hoodoo = { pr: gb.proto(), r: 1.6, sh: 1.6 }; }
   { const gb = new GB(), b = 0xeee8d6; gb.cyl(.035, .035, .9, 5, { p: [0, .1, 0], r: [0, 0, 1.4], col: b }); for (let i = 0; i < 4; i++) gb.torus(.18, .025, 4, 7, { p: [-.3 + i * .16, .2, 0], r: [0, Math.PI / 2, 0], s: [1, 1.2, 1], col: b }); gb.sph(.13, 6, 5, { p: [.55, .14, .1], col: b }); PR.bones = { pr: gb.proto(), r: 0, sh: 0 }; }
 }
@@ -295,8 +344,10 @@ const SCN = { 0: [['oak0', .012], ['oak1', .01], ['apple', .006], ['birch', .008
   5: [['pine0', .018], ['pine1', .014], ['birch', .012], ['bush1', .03], ['bush0', .02], ['rock0', .016], ['rock1', .012], ['stump', .006]], 6: [['rock0', .03], ['rock1', .03], ['rock2', .02], ['bush0', .018], ['log', .014]],
   7: [['pine0', .14], ['pine1', .13], ['pine2', .12], ['birch', .03], ['bush1', .05], ['rock2', .025], ['stump', .02], ['log', .02]],
   8: [['scrub', .035], ['spine', .016], ['hoodoo', .006], ['redrock0', .02], ['redrock1', .014], ['dead1', .006], ['bones', .006]], 9: [['scrub', .06], ['spine', .01], ['redrock1', .02], ['dead0', .008]],
-  10: [['redrock0', .02], ['redrock1', .02], ['bones', .01]] };
-const PLN = { 8: ['ashthistle', 'iron', 'copper'], 9: ['ashthistle', 'sunwort'], 10: ['iron', 'iron', 'copper'], 5: ['sunwort', 'hollin', 'tuskroot'], 6: ['reed', 'sunwort'], 7: ['duskcap', 'tuskroot', 'hollin'], 0: ['sunwort', 'sunwort', 'hollin'], 1: ['tuskroot', 'duskcap', 'hollin', 'tuskroot'], 2: ['gravebloom', 'ashthistle', 'iron'], 3: ['bogbean', 'moonmoss', 'reed', 'duskcap'], 4: ['iron', 'copper', 'ashthistle', 'iron'] };
+  10: [['redrock0', .02], ['redrock1', .02], ['bones', .01]],
+  11: [['jtree0', .09], ['jtree1', .08], ['palm', .04], ['fern', .14], ['bush1', .06], ['oak2', .03], ['log', .015], ['rock2', .01]], 12: [['fern', .08], ['palm', .03], ['ruinbit', .03], ['jtree1', .03], ['rock1', .02]],
+  13: [['reeds', .2], ['fern', .05], ['willow', .02], ['palm', .03]], 14: [['spire', .02], ['basalt', .015], ['dead1', .01], ['rock0', .015], ['bones', .006]], 15: [], 16: [['spire', .04], ['basalt', .03]] };
+const PLN = { 11: ['duskcap', 'tuskroot', 'moonmoss', 'sunwort'], 12: ['moonmoss', 'duskcap'], 13: ['reed', 'bogbean'], 14: ['ashthistle', 'iron', 'copper', 'iron'], 15: ['iron'], 16: ['iron', 'copper'], 8: ['ashthistle', 'iron', 'copper'], 9: ['ashthistle', 'sunwort'], 10: ['iron', 'iron', 'copper'], 5: ['sunwort', 'hollin', 'tuskroot'], 6: ['reed', 'sunwort'], 7: ['duskcap', 'tuskroot', 'hollin'], 0: ['sunwort', 'sunwort', 'hollin'], 1: ['tuskroot', 'duskcap', 'hollin', 'tuskroot'], 2: ['gravebloom', 'ashthistle', 'iron'], 3: ['bogbean', 'moonmoss', 'reed', 'duskcap'], 4: ['iron', 'copper', 'ashthistle', 'iron'] };
 export const clears = [];     // extra no-tree circles registered by places.js before scatter
 function scatter(cell) {
   for (let cz = 0; cz < NCZ; cz++) for (let cx = 0; cx < NCX; cx++) { const ch = { cx, cz, x0: X0 + cx * CH, z0: Z0 + cz * CH, props: [], plants: [], built: false, mesh: null, detail: null, terrain: null }; chunks.push(ch);
@@ -371,7 +422,7 @@ const cutSet = new Set(); let cutDay = 0;
 export function cutGrass(x, z, r) {
   if (!grass) return []; const st = 2.3, out = [], i0 = Math.floor((x - r) / st) - 1, i1 = Math.floor((x + r) / st) + 1, j0 = Math.floor((z - r) / st) - 1, j1 = Math.floor((z + r) / st) + 1;
   for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const k = i * 100003 + j; if (cutSet.has(k)) continue; const gx = (i + hash2(i, j, 11)) * st, gz = (j + hash2(i, j, 12)) * st; if (Math.hypot(gx - x, gz - z) > r) continue;
-    const reg = regionAt(gx, gz), dens = reg === 0 ? .8 : reg === 1 ? .5 : reg === 2 ? .14 : reg === 3 ? .5 : reg === 8 ? .12 : reg === 9 ? .32 : reg === 10 ? .04 : .45; if (hash2(i, j, 13) > dens || roadDist(gx, gz) < 2.6) continue; const h = hgt(gx, gz); if (h < .35 || slopeAt(gx, gz) > .8 || noGrass(gx, gz)) continue;
+    const reg = regionAt(gx, gz), dens = reg === 0 ? .8 : reg === 1 ? .5 : reg === 2 ? .14 : reg === 3 ? .5 : reg === 8 ? .12 : reg === 9 ? .32 : reg === 10 ? .04 : reg === 11 ? .75 : reg === 12 ? .45 : reg === 13 ? .4 : reg >= 14 ? .02 : .45; if (hash2(i, j, 13) > dens || roadDist(gx, gz) < 2.6) continue; const h = hgt(gx, gz); if (h < .35 || slopeAt(gx, gz) > .8 || noGrass(gx, gz)) continue;
     cutSet.add(k); out.push([gx, h, gz]); }
   if (out.length) gCx = 1e9; return out;      // the next updateGrass lays the field again without them
 }
@@ -380,10 +431,10 @@ export function updateGrass(px, pz) {
   if (!grass || Math.hypot(px - gCx, pz - gCz) < 7) return; gCx = px; gCz = pz;
   const st = 2.3, R = 44, i0 = Math.floor((px - R) / st), i1 = Math.floor((px + R) / st), j0 = Math.floor((pz - R) / st), j1 = Math.floor((pz + R) / st); let n = 0, nf = 0;
   for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const x = (i + hash2(i, j, 11)) * st, z = (j + hash2(i, j, 12)) * st, d = Math.hypot(x - px, z - pz); if (d > R || cutSet.has(i * 100003 + j)) continue;
-    const reg = regionAt(x, z), dens = reg === 0 ? .8 : reg === 1 ? .5 : reg === 2 ? .14 : reg === 3 ? .5 : reg === 8 ? .12 : reg === 9 ? .32 : reg === 10 ? .04 : .45, roll = hash2(i, j, 13); if (roll > dens * (1 - smooth((d - R * .7) / (R * .3)))) continue;
+    const reg = regionAt(x, z), dens = reg === 0 ? .8 : reg === 1 ? .5 : reg === 2 ? .14 : reg === 3 ? .5 : reg === 8 ? .12 : reg === 9 ? .32 : reg === 10 ? .04 : reg === 11 ? .75 : reg === 12 ? .45 : reg === 13 ? .4 : reg >= 14 ? .02 : .45, roll = hash2(i, j, 13); if (roll > dens * (1 - smooth((d - R * .7) / (R * .3)))) continue;
     if (roadDist(x, z) < 2.6) continue; const h = hgt(x, z); if (h < .35 || slopeAt(x, z) > .8 || noGrass(x, z)) continue;
     const s = .75 + hash2(i, j, 14) * .7; _q.setFromAxisAngle(_up, hash2(i, j, 15) * TAU); groundCol(x, z, gcol);
-    if (reg !== 2 && reg < 8 && hash2(i, j, 16) < .07 && nf < 260) { _m4.compose(_p3.set(x, h - .02, z), _q, _s3.set(s * 1.3, s * 1.3, s * 1.3)); flowers.setMatrixAt(nf, _m4); _cc.set(FLOWC[(hash2(i, j, 17) * FLOWC.length) | 0]); flowers.setColorAt(nf++, _cc); }
+    if (reg !== 2 && (reg < 8 || reg === 11 || reg === 12) && hash2(i, j, 16) < .07 && nf < 260) { _m4.compose(_p3.set(x, h - .02, z), _q, _s3.set(s * 1.3, s * 1.3, s * 1.3)); flowers.setMatrixAt(nf, _m4); _cc.set(FLOWC[(hash2(i, j, 17) * FLOWC.length) | 0]); flowers.setColorAt(nf++, _cc); }
     if (n < 1500) { _m4.compose(_p3.set(x, h - .03, z), _q, _s3.set(s, s * (reg === 3 ? 1.5 : 1), s)); grass.setMatrixAt(n, _m4); _cc.setRGB(Math.min(1, gcol[0] * 1.12), Math.min(1, gcol[1] * 1.14), Math.min(1, gcol[2] * 1.05)); grass.setColorAt(n++, _cc); } }
   grass.count = n; flowers.count = nf; grass.instanceMatrix.needsUpdate = flowers.instanceMatrix.needsUpdate = true; grass.instanceColor.needsUpdate = flowers.instanceColor.needsUpdate = true;
 }
@@ -495,5 +546,5 @@ export function finishVale(cell, scene) {
   scatter(cell); for (const a of plantQ.splice(0)) addPlant(...a); buildTerrain(cell.group); cell.waterMesh = buildWater(cell.group); initGrass(cell.group); initSky(scene);
   for (const ch of chunks) for (const p of ch.plants) cell.objs.push({ kind: 'plant', plant: p, x: p.x, y: p.y, z: p.z, r: PLANTS[p.kind].shape === 'ore' ? 2.2 : 1.7, id: p.id, owner: p.owner });
   // the edge of the world: an unseen wall a little inside the border
-  for (const [x, z, hw, hd] of [[0, WH - 4, WH, 2], [-WH + 4, 0, 2, WH + 4], [WH - 4, 0, 2, WH + 4], [-209, -WH + 2, 191, 2], [209, -WH + 2, 191, 2], [-X1 + 4, (Z0 - WH) / 2, 2, (-WH - Z0) / 2], [X1 - 4, (Z0 - WH) / 2, 2, (-WH - Z0) / 2], [0, Z0 + 4, X1, 2], [-(X1 + WH) / 2, -WH - 6, (X1 - WH) / 2, 2], [(X1 + WH) / 2, -WH - 6, (X1 - WH) / 2, 2], [(X0 - WH) / 2, WH - 4, (-WH - X0) / 2, 2], [(X0 - WH) / 2, -WH + 4, (-WH - X0) / 2, 2], [X0 + 4, 0, 2, WH]]) cell.col.add({ x, z, hw, hd, yaw: 0, low: true });
+  for (const [x, z, hw, hd] of [[0, WH - 4, WH, 2], [-WH + 4, 0, 2, WH + 4], [WH - 4, 0, 2, WH + 4], [-209, -WH + 2, 191, 2], [209, -WH + 2, 191, 2], [-X1 + 4, (Z0 - WH) / 2, 2, (-WH - Z0) / 2], [X1 - 4, (Z0 - WH) / 2, 2, (-WH - Z0) / 2], [0, Z0 + 4, X1, 2], [-(X1 + WH) / 2, -WH - 6, (X1 - WH) / 2, 2], [(X1 + WH) / 2, -WH - 6, (X1 - WH) / 2, 2], [(X0 - WH) / 2, WH - 4, (-WH - X0) / 2, 2], [(X0 - WH) / 2, -WH + 4, (-WH - X0) / 2, 2], [X0 + 4, 0, 2, WH], [-666, -1010, 2, 592], [-1250, -1010, 3, 592], [X0 + 4, -1010, 2, 592], [-1252, -418, 588, 2], [-1252, Z0 + 4, 588, 2]]) cell.col.add({ x, z, hw, hd, yaw: 0, low: true });
 }

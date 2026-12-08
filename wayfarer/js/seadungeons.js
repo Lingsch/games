@@ -18,6 +18,8 @@ const THEMES = {
   white: { wall: [0x9aa0ac, 0xe8e8e4], floor: 0xb8b0a0, tile: TILE.flag, fog: '#101418', amb: [.9, .92, 1] },
   sea: { wall: [0x3a5a62, 0x7aa0a8], floor: 0x6a8a88, tile: TILE.cave, fog: '#071418', amb: [.6, .85, .9] },
   dead: { wall: [0x2a2a36, 0x5a5a6a], floor: 0x4a4a56, tile: TILE.flag, fog: '#06060c', amb: [.6, .7, .9] },
+  jungle: { wall: [0x3a5a3a, 0x7a9a6a], floor: 0x5a6a4a, tile: TILE.flag, fog: '#06100a', amb: [.6, .9, .6] },
+  lava: { wall: [0x2a1a1a, 0x6a3a2a], floor: 0x3a2a26, tile: TILE.cave, fog: '#120604', amb: [1, .7, .5] },
   hum: { wall: [0x2a3040, 0x5a7a8a], floor: 0x3a4450, tile: TILE.cave, fog: '#040a10', amb: [.55, .9, 1] },
 };
 function newCell(id, name, th) { return { id, name, outdoor: false, dungeon: true, group: new THREE.Group(), gb: new GB(), hgt: () => 0, col: new CGrid(8), objs: [], lights: [], ents: [], spots: {}, lamps: [], fires: [], emit: [], plat: [], graves: [], mobs: [], amb: { fog: th.fog, near: 16, far: 50, sun: th.amb, shade: [.32, .3, .34] } }; }
