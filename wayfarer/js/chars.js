@@ -251,6 +251,12 @@ export function animate(m, dt, st) {
   by = Math.abs(s) * A * .05; brz = s * A * .03;      // the hips roll a little
   { const ry = m.root.rotation.y; let dy = ry - (p.ly ?? ry); p.ly = ry; dy -= Math.round(dy / TAU) * TAU; p.yr = (p.yr || 0) + (clamp(dy / Math.max(dt, .001), -5, 5) - (p.yr || 0)) * Math.min(1, dt * 7); brz -= p.yr * .035 * Math.min(1, sp / 4); }      // lean into a turn
   if (!A && !st.sit) { const w = Math.sin(p.t * .55 + (p.w0 ?? (p.w0 = Math.random() * 6))); brz += w * .02; T.spine[2] = -w * .028; T.head[2] = w * .018; T.spine[0] += br * .014; T.armL[0] += w * .03; T.armR[0] -= w * .03; }      // weight from foot to foot at rest
+  { const still = !A && !st.sit && !st.work && !st.talk && !st.act && !st.sneak && !st.air && !st.swim && !st.ride && !st.glide && !st.block && !st.dead && !st.sleep && !st.aim, free = !m.gear.weapon && !m.gear.shield && !m.gear.offhand;      // something to do with the hands
+    if (!still) { p.idP = 0; p.idT = 2 + Math.random() * 4; } else if ((p.idT = (p.idT ?? 3 + Math.random() * 6) - dt) < 0) { const r = Math.random(); p.idP = p.idP ? 0 : r < .3 ? 1 : r < .55 ? 2 : r < .8 ? 3 : 4; if (!free && p.idP !== 4) p.idP = 0; if (m.gear.weapon && p.idP === 4) p.idP = 0; p.idT = p.idP === 4 ? 1.6 : p.idP ? 5 + Math.random() * 7 : 3 + Math.random() * 7; }
+    if (still && p.idP === 1) { T.armL = [.3, 0, .62]; T.foreL = [-1.25, 0, -1.0]; T.armR = [.3, 0, -.62]; T.foreR = [-1.25, 0, 1.0]; }      // hands on hips
+    else if (still && p.idP === 2) { T.armL = [-.5, 0, -.18]; T.foreL = [-1.5, 0, -1.05]; T.armR = [-.42, 0, .18]; T.foreR = [-1.5, 0, 1.05]; T.spine[0] -= .04; }      // arms folded
+    else if (still && p.idP === 3) { T.armL = [.5, 0, -.12]; T.foreL = [-.2, 0, -.65]; T.armR = [.5, 0, .12]; T.foreR = [-.2, 0, .65]; T.spine[0] -= .05; }      // hands behind the back
+    else if (still && p.idP === 4) { T.armR = [-2.5, 0, -.35]; T.foreR = [-2.0 + Math.sin(p.t * 16) * .12, 0, 0]; T.head[0] += .12; T.head[2] -= .1; } }      // a scratch of the head
   if (st.air) p.airT = (p.airT || 0) + dt; else { if (p.airT > .18) p.land = Math.min(1, p.airT * 1.6); p.airT = 0; } p.land = Math.max(0, (p.land || 0) - dt * 4.5);
   if (m.gear.weapon && !m.bow) { T.armR[0] -= .18; T.foreR[0] -= .35; }
   if (m.gear.shield) { T.armL[0] -= .2; T.foreL[0] -= .75; T.armL[2] += .12; }
