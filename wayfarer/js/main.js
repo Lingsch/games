@@ -14,6 +14,7 @@ import './archery.js';
 import './storm.js';
 import './barrel.js';
 import './camp.js';
+import './throwstick.js';
 import './audio.js';
 
 const fade = $('fade');

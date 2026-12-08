@@ -93,6 +93,7 @@ export function useItem(id) {
   if (d.use === 'stick') return !!X.throwStick?.();
   if (d.use === 'barrel') return !!X.barrel?.();
   if (d.use === 'camp') return !!X.makeCamp?.();
+  if (d.use === 'throw') return !!X.throwVarr?.();
   if (d.type === 'weapon' || d.type === 'shield' || d.type === 'armor' || d.type === 'ammo' || d.use === 'torch') { equip(id); return true; }
   return false;
 }

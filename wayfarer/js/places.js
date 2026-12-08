@@ -141,6 +141,7 @@ export function itemMesh(id) {
   if (it.type === 'weapon') { const m = weaponMesh(it.look, M.char); m.rotation.z = Math.PI / 2; m.position.y = .04; const g = new THREE.Group(); g.add(m); return g; }
   if (it.type === 'shield') { const m = shieldMesh(it.look, M.char); m.rotation.x = -Math.PI / 2 + .2; m.position.y = .1; const g = new THREE.Group(); g.add(m); return g; }
   if (id === 'x_star') { gb.ico(.17, 1, { p: [0, .2, 0], col: 0xfff2a8 }); for (let i = 0; i < 5; i++) { const a = i * 1.2566; gb.cone(.06, .26, 4, { p: [Math.cos(a) * .2, .2, Math.sin(a) * .2], r: [0, -a, -Math.PI / 2], col: 0xffe070 }); } return gb.mesh(M.flat); }      // still warm: drawn always lit
+  else if (id === 'x_throwstick') { gb.push(0, .04, 0); gb.box(.5, .05, .1, { p: [.2, 0, 0], col: [0x7a5230, 0x9a7048] }); gb.box(.46, .05, .1, { p: [-.04, 0, .19], r: [0, -1.25, 0], col: [0x7a5230, 0x9a7048] }); gb.pop(); }
   else if (id === 'x_barrel') { gb.push(0, 0, 0, 0, .5); gb.lathe([[.02, 0], [.36, 0], [.45, .32], [.48, .6], [.45, .88], [.36, 1.18], [.02, 1.18]], 12, { col: [0x8a5e34, 0xa8784a] }); gb.pop(); }
   else if (id === 'x_stick') { gb.cyl(.025, .03, .62, 5, { p: [0, .03, 0], r: [Math.PI / 2, 0, 0], col: [0x6a4a2a, 0x8a6a42] }); gb.cyl(.015, .02, .2, 4, { p: [.06, .03, .12], r: [Math.PI / 2, -.6, 0], col: 0x7a5a36 }); }
   else if (id === 'x_marble' || id === 'x_lostmarble') { gb.sph(.08, 9, 7, { p: [0, .08, 0], col: [0x3a7ad0, 0xb8e8ff] }); gb.sph(.03, 6, 4, { p: [.03, .12, .04], col: 0xffffff }); }

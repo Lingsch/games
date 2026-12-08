@@ -63,7 +63,7 @@ function meshes() {
 }
 
 const flocks = [];
-let tSpawn = 3, cellId = null;
+let tSpawn = 3, cellId = null, tCall = 3;
 const _m = new THREE.Matrix4(), _w = new THREE.Matrix4(), _o = new THREE.Matrix4(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _e = new THREE.Euler(0, 0, 0, 'YXZ'), _e2 = new THREE.Euler(), _p = new THREE.Vector3(), _p2 = new THREE.Vector3(), _s = new THREE.Vector3(), _s2 = new THREE.Vector3();
 const town = (x, z) => Math.abs(x) < 41 && Math.abs(z) < 41;      // inside the walls
 const water = () => G.cell.water ?? -99;
@@ -191,6 +191,7 @@ function tick(dt) {
   if (!MESH.crow) meshes(); for (const k in MESH) for (const part of PARTS) { const m = MESH[k][part]; if (m.parent !== c.group) c.group.add(m); }
   tSpawn -= dt; if (tSpawn <= 0) { tSpawn = rnd(4, 9); const want = night() ? 0 : rainNow() > .3 ? 1 : 3; if (flocks.filter(f => !f.away).length < want) spawnFlock(); }
   arrows(dt); swings();
+  tCall -= dt; if (tCall <= 0) { tCall = rnd(2.5, 6); const near = flocks.filter(f => !f.away && Math.hypot(f.x - p.x, f.z - p.z) < 35); if (near.length) { const f = near[Math.floor(Math.random() * near.length)]; X.sfx?.(f.k === 'crow' ? 'caw' : f.k === 'duck' ? 'quack' : 'chirp'); } }
   for (let i = flocks.length - 1; i >= 0; i--) { const f = flocks[i]; f.tc -= dt; if (f.tc <= 0) { f.tc = .15; scare(f); }
     let flying = 0, far = true, gone = 0;
     for (const b of f.birds) { if (b.dead) { gone++; continue; } if (b.st === 'fly') { fly(b, dt); flying++; } else if (b.st === 'ground') ground(b, dt); else if (b.st === 'swim') swim(b, dt); else if (b.st === 'fall') fall(b, dt);
@@ -203,5 +204,6 @@ function tick(dt) {
 on('enter', () => { flocks.length = 0; tSpawn = 2; });
 const t0 = X.questTick; X.questTick = dt => { t0?.(dt); tick(dt); };
 X.birdsInView = seen => { const out = []; for (const f of flocks) for (const b of f.birds) { if (b.dead) continue; const d = seen(b.x, b.y + .2, b.z, 45); if (d >= 0) { out.push([f.k, d]); break; } } return out; };
+X.birdStrike = (x, y, z, r) => { for (const f of flocks) for (const b of f.birds) { if (b.dead || b.st === 'fall') continue; if (Math.hypot(b.x - x, b.z - z) < r && Math.abs(b.y + .2 - y) < .9) { hit(b, b.x - x, 1, b.z - z, 'arrow'); return true; } } return false; };
 X.birdScare = (x, z, r) => { for (const f of flocks.slice()) if (Math.hypot(f.x - x, f.z - z) < r) startle(f, x, z); };
 X.birdTest = { flocks, spawn: spawnFlock, startle, threat, spotOK, findSpot, draw, mesh: () => MESH };

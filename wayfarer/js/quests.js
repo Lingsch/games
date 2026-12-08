@@ -398,6 +398,20 @@ topic('pip', 'Your marbles', () => st('marbles') === 10 && has('x_lostmarble'), 
 topic('pruett', "Pip's marble", () => st('marbles') === 10 && !flag('appleMarble'), ['I never had his marble. I never.', 'Buy an apple.']);
 on('item', id => { if (id === 'f_candyapple' && !flag('appleMarble')) { setFlag('appleMarble'); R.addItem('x_lostmarble', 1); X.toast?.('There is a marble in this apple. Ma Pruett is very surprised.', 'loot'); } });
 on('unearth', id => { if (id === 'yewdig') { R.addItem('x_lostmarble', 1); X.toast?.('A glass marble, in a twist of rag. Somebody buried it carefully.', 'loot'); } });
+// the Varr throwing-stick (throwstick.js)
+topic('tusk', 'That stick on your belt', () => !flag('tuskStick'), ['A throwing-stick. Varr hunters take birds with it. It goes out and it comes back, if you throw it properly.', 'I am too old to throw it and too proud to give it away. Thirty coin.'], null, () => [
+  { t: 'Thirty, then.', then: () => { if (S.gold < 30) return { lines: ['Then no.'] }; S.gold -= 30; X.sfx?.('coin'); setFlag('tuskStick'); give('x_throwstick'); return { lines: ['Throw it level. It comes back to where you are, not where you were. Do not stand still and do not stand behind a tree.'] }; } },
+  { t: 'Not today.', then: () => null }]);
+// pictures people want (picto.js): ask once, bring the picture any time after
+for (const [k, tag, q, ask, done, coin] of [
+  ['granny', 'bird_crow', 'A picture of a crow', ['A crow. Close, mind, so I can see its eye.', 'I pin them over the door. The real ones see it and go next door.'], ['That is a crow and a half. Over the door it goes.'], 15],
+  ['tusk', 'bristle', 'A picture of Bristle', ['Old Mother Bristle, living. My eyes are not what they were and she does not come to the camp.', 'Bring me her picture and I will see her once more.'], ['There she is. Ugly as a stump, and twice as old. Thank you.'], 30],
+  ['dapple', 'pony', 'A picture of Thursday', ['Thursday. My sister in the south has never seen him, and he will not stand still for a painter.'], ['He looks noble. He is not. I will post it to her.'], 10],
+  ['brin', '@beastgraves', 'A picture of the Beast-Graves', ['The Beast-Graves. I tell that story and nobody believes the antlers.'], ['There. Antlers. Now they will believe me, or pretend to, which is the same.'], 12],
+  ['ned', 'oldtom', 'A picture of Old Tom', ['Old Tom Halloway walks at night with my good spade. A picture would settle an argument with the Watch.'], ['That is my spade, that is. Ha. Wait until Corley sees this.'], 20]]) {
+  topic(k, q, () => !flag('pic_' + tag) && !flag('picAsk_' + tag) && !X.hasPic?.(tag), ask, () => setFlag('picAsk_' + tag));
+  topic(k, q.replace('A picture', 'Your picture'), () => !flag('pic_' + tag) && !!X.hasPic?.(tag), done, () => { setFlag('pic_' + tag); pay(coin); disp(k, 8); });
+}
 // ---------- the other tinker ----------
 topic('gant', 'The other tinker?', () => true, ['My brother Ambrose was the tinker. He had the good cart, the good pitch and the good coat. A bear has all three now.', 'He sold a man a kettle with no bottom and called it a strainer. The bear did the Vale a favour, and I will not hear it said outside the family.']);
 topic('gant', 'Old Redeye is dead', () => st('redeye') >= 20 && !flag('gantTold'), ['Is he? Then I am the tinker now, and not the other one. That is a promotion.', 'Here. Ambrose made these. They work, which is how you can tell it was an accident.'], () => { setFlag('gantTold'); give('k_whet', 2); give('lockpick', 4); disp('gant', 15); });

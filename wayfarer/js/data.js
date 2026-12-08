@@ -148,6 +148,7 @@ M('x_strainer', 'Kettle With No Bottom', 3, 1, { d: 'Ambrose Pellow sold these a
 M('x_glider', "Hobb's Glider", 130, 3, { use: 'glider', d: 'A bed sheet, four sticks and nerve. Jump off something high, then jump again in the air to open it (or use it from the hotbar); again to let go. It costs breath, and goes better with the wind behind you.' });
 M('x_crowfeather', 'Crow Feather', 3, .01, { d: 'Black, and a little oily. Granny Wenlow pays for these, and will not say what for.' }); F('f_duck', 'Wild Duck', [['stam', 10, 0]], 7, 1.2, { raw: 1 }); F('f_roastduck', 'Roast Duck', [['heal', 3, 30], ['fortSt', 25, 300]], 18, 1);
 M('x_lostmarble', "One of Pip's Marbles", 1, .02, { d: 'Glass, with a twist of colour in it. Somebody small loved it very much, and named it.' });
+M('x_throwstick', 'Varr Throwing-Stick', 30, .6, { use: 'throw', d: 'Varr hunters take birds with it. Throw it level and it comes back to where you are, not where you were.' });
 M('x_flint', 'Flint and Steel', 8, .3, { use: 'camp', d: 'Strike it over firewood and you have a fire. Out of doors, and not in the rain.' });
 M('x_barrel', 'An Empty Barrel', 4, 8, { use: 'barrel', d: "Somebody's apple barrel, empty, and big enough to get into. Nobody looks twice at a barrel." });
 M('x_stick', 'A Good Stick', 0, .3, { use: 'stick', d: 'Muddle chose it. It is the best stick. Use it to throw it.' });
