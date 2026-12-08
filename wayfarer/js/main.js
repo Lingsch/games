@@ -1,0 +1,34 @@
+// Wayfarer: start-up and the frame loop.
+import { G, S, X } from './core.js';
+import * as Gm from './game.js';
+import * as R from './rules.js';
+import * as C from './combat.js';
+import { $, initInput, poll } from './ui.js';
+import { title } from './screens.js';
+import './quests.js';
+import './audio.js';
+
+const fade = $('fade');
+let shown = 0, frames = 0, last = performance.now();
+function oops(e) { console.error(e); (window.wfErrors = window.wfErrors || []).push(String(e?.stack || e)); if (shown++ < 3) X.toast?.('Something went wrong: ' + (e?.message || e), 'warn'); }
+const playing = () => !!G.player && !G.creator && !G.titleCam && !G.player.dead;
+
+function frame(now) {
+  requestAnimationFrame(frame); const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now; if (!dt) return;
+  try {
+    if (G.titleCam) Gm.titleFrame(dt);
+    else if (G.creator) Gm.creatorFrame(dt);
+    else if (G.player && !G.paused) { poll(); Gm.update(dt); X.questTick?.(dt); }
+    else if (G.player) X.hud?.(dt);
+    Gm.render(); if (++frames === 3) fade.classList.add('out');
+  } catch (e) { oops(e); }
+}
+
+try {
+  Gm.initWorld($('c')); initInput();
+  addEventListener('resize', Gm.resize); addEventListener('orientationchange', () => setTimeout(Gm.resize, 250));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (playing()) R.save(); } else last = performance.now(); });
+  addEventListener('pagehide', () => { if (playing()) R.save(); });
+  window.wf = { G, S, X, Gm, R, C, step: (n = 1, dt = 1 / 30) => { for (let i = 0; i < n; i++) { poll(); Gm.update(dt); X.questTick?.(dt); } } };      // a handle for testing from the console
+  title(); requestAnimationFrame(frame);
+} catch (e) { console.error(e); fade.classList.remove('out'); fade.textContent = 'Wayfarer could not start: ' + (e?.message || e); (window.wfErrors = window.wfErrors || []).push(String(e?.stack || e)); }

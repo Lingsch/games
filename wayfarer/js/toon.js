@@ -1,0 +1,225 @@
+// Wayfarer: the cel shader and everything drawn with it. Two flat tones per surface (lit / shade), a hard edge
+// between them, tinted shadows, a light rim, distance haze. No engine lights: the sun, the shade colour and up to
+// four small lights (fires, torches, spells) are plain uniforms shared by every material.
+import * as THREE from './three.js';
+
+const v4 = () => new THREE.Vector4(0, -999, 0, 0);
+export const U = {
+  uTime: { value: 0 }, uSunDir: { value: new THREE.Vector3(.45, .8, .35).normalize() }, uSunCol: { value: new THREE.Color(1.06, 1.02, .94) },
+  uShade: { value: new THREE.Color(.6, .63, .82) }, uFogCol: { value: new THREE.Color(.72, .86, 1) }, uFogNear: { value: 110 }, uFogFar: { value: 340 }, uFogMax: { value: .88 },
+  uCharDir: { value: new THREE.Vector3(.5, .64, .58).normalize() }, uCharShade: { value: new THREE.Color(.76, .65, .71) },
+  uCamPos: { value: new THREE.Vector3() }, uWind: { value: new THREE.Vector3(.11, 0, .08) }, uGlow: { value: 0 }, uArr: { value: null },
+  uPL: { value: [v4(), v4(), v4(), v4()] }, uPLc: { value: [new THREE.Color(0, 0, 0), new THREE.Color(0, 0, 0), new THREE.Color(0, 0, 0), new THREE.Color(0, 0, 0)] },
+};
+
+const VERT = /* glsl */`
+uniform float uTime; uniform vec3 uWind;
+varying vec3 vCol; varying vec3 vN; varying vec3 vW; varying vec2 vUv; varying float vD;
+#ifdef USE_FX
+attribute vec3 aFx; varying vec3 vFx;
+#endif
+#ifdef TERRAIN
+attribute vec4 aBlend; varying vec4 vBlend;
+#endif
+void main(){
+  vec4 wp = vec4(position, 1.); vec3 n = normal;
+  #ifdef USE_INSTANCING
+    wp = instanceMatrix * wp; n = mat3(instanceMatrix) * n;
+  #endif
+  wp = modelMatrix * wp; vN = normalize(mat3(modelMatrix) * n);
+  #ifdef USE_FX
+    vFx = aFx;
+    if (aFx.y > 0.) { float ph = uTime * 1.6 + wp.x * .31 + wp.z * .23; wp.x += sin(ph) * aFx.y * uWind.x; wp.z += cos(ph * .83) * aFx.y * uWind.z; wp.y += sin(ph * 1.3) * aFx.y * .02; }
+  #endif
+  #ifdef SWAY
+    float ph2 = uTime * 2.1 + wp.x * .6 + wp.z * .5; float k = position.y * position.y;
+    wp.x += sin(ph2) * k * uWind.x * 2.4; wp.z += cos(ph2 * .9) * k * uWind.z * 2.4;
+  #endif
+  vW = wp.xyz; vUv = uv; vCol = vec3(1.);
+  #ifdef USE_COLOR
+    vCol = color;
+  #endif
+  #ifdef USE_INSTANCING_COLOR
+    vCol *= instanceColor;
+  #endif
+  #ifdef TERRAIN
+    vBlend = aBlend;
+  #endif
+  vec4 mv = viewMatrix * wp; vD = -mv.z; gl_Position = projectionMatrix * mv;
+}`;
+
+const FRAG = /* glsl */`
+precision highp float; precision mediump sampler2DArray;
+uniform vec3 uSunDir, uSunCol, uShade, uFogCol, uCamPos, uTint, uCharDir, uCharShade; uniform float uFogNear, uFogFar, uFogMax, uBand, uSoft, uRim, uFlash, uAlpha, uGlow, uLit;
+uniform vec4 uPL[4]; uniform vec3 uPLc[4];
+#if defined(USE_ARR) || defined(TERRAIN)
+uniform sampler2DArray uArr;
+#endif
+#ifdef USE_MAP2
+uniform sampler2D uMap; uniform vec4 uUvT;
+#endif
+varying vec3 vCol; varying vec3 vN; varying vec3 vW; varying vec2 vUv; varying float vD;
+#ifdef USE_FX
+varying vec3 vFx;
+#endif
+#ifdef TERRAIN
+varying vec4 vBlend;
+#endif
+void main(){
+  vec3 base = vCol * uTint;
+  #ifdef TERRAIN
+    vec2 tu = vW.xz * .17;
+    vec3 tx = texture(uArr, vec3(tu, 0.)).rgb * vBlend.x + texture(uArr, vec3(tu * 1.3, 1.)).rgb * vBlend.y
+            + texture(uArr, vec3(tu * .55, 2.)).rgb * vBlend.z + texture(uArr, vec3(tu * 1.6, 3.)).rgb * vBlend.w;
+    base *= tx;
+  #else
+    #if defined(USE_ARR) && defined(USE_FX)
+      if (vFx.x > -.5) base *= texture(uArr, vec3(vUv, floor(vFx.x + .5))).rgb;
+    #endif
+  #endif
+  #ifdef USE_MAP2
+    vec4 t = texture2D(uMap, vUv * uUvT.zw + uUvT.xy); if (t.a < .5) discard; base *= t.rgb;
+  #endif
+  vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n;
+  #ifdef CHAR
+    float lit = max(smoothstep(uBand - uSoft, uBand + uSoft, dot(n, uCharDir)), uLit);
+    vec3 c = base * mix(uCharShade, uSunCol, lit);
+  #else
+    float lit = max(smoothstep(uBand - uSoft, uBand + uSoft, dot(n, uSunDir)), uLit);
+    vec3 c = base * mix(uShade, uSunCol, lit);
+  #endif
+  for (int i = 0; i < 4; i++) {
+    vec3 d = uPL[i].xyz - vW; float l = length(d); float a = 1. - l / max(uPL[i].w, .001);
+    if (a > 0.) { float nl = max(dot(n, d / max(l, .001)), 0.) * .6 + .4; float s = smoothstep(.10, .14, a * nl) * .5 + smoothstep(.42, .47, a * nl) * .5; c += base * uPLc[i] * s; }
+  }
+  #ifdef RIM
+    vec3 v = normalize(uCamPos - vW); float rim = smoothstep(.6, .68, 1. - max(dot(n, v), 0.));
+    c += uRim * rim * lit * uSunCol * (base * .5 + .12);
+  #endif
+  #ifdef USE_FX
+    if (vFx.z > .5) c = mix(c * .5 + vec3(.05, .09, .15), base * vec3(1.55, 1.25, .7), uGlow);
+  #endif
+  c = mix(c, vec3(1.), uFlash);
+  c = mix(c, uFogCol, smoothstep(uFogNear, uFogFar, vD) * uFogMax);
+  gl_FragColor = vec4(c, uAlpha);
+}`;
+
+// o: { arr, fx, terrain, sway, rim, map, band, soft, tint, side, transparent, vc, lit }
+export function toonMat(o = {}) {
+  const defines = {};
+  if (o.arr) defines.USE_ARR = 1; if (o.fx) defines.USE_FX = 1; if (o.terrain) defines.TERRAIN = 1; if (o.sway) defines.SWAY = 1; if (o.rim) defines.RIM = 1; if (o.map) defines.USE_MAP2 = 1; if (o.char) defines.CHAR = 1;
+  const uniforms = { ...U, uBand: { value: o.band ?? .1 }, uSoft: { value: o.soft ?? .025 }, uRim: { value: o.rim ?? 0 }, uTint: { value: new THREE.Color(o.tint ?? 0xffffff) },
+    uFlash: { value: 0 }, uAlpha: { value: o.alpha ?? 1 }, uLit: { value: o.lit ?? 0 }, uMap: { value: o.map || null }, uUvT: { value: new THREE.Vector4(0, 0, 1, 1) } };
+  const m = new THREE.ShaderMaterial({ uniforms, vertexShader: VERT, fragmentShader: FRAG, defines, vertexColors: o.vc !== false, side: o.side ?? THREE.FrontSide, transparent: !!o.transparent });
+  if (o.transparent) m.depthWrite = o.depthWrite ?? true;
+  return m;
+}
+// people and creatures are lit from over the camera's right shoulder, whatever the hour: the edge between light and shade
+// then runs down one side of a face, as it does in a cartoon, and never straight across it. Their shade is warmer than the world's.
+const _f = new THREE.Vector3(), _warm = new THREE.Color(.86, .68, .7);
+export function charLight(cam) { _f.set(0, 0, -1).applyQuaternion(cam.quaternion); _f.y = 0; if (_f.lengthSq() < 1e-6) _f.set(0, 0, -1); _f.normalize();
+  U.uCharDir.value.set(-_f.x * .5 - _f.z * .52, .62, -_f.z * .5 + _f.x * .52).normalize(); U.uCharShade.value.copy(U.uSunCol.value).multiply(_warm).lerp(U.uShade.value, .42); }
+// the shared materials
+export const M = {};
+export function initMaterials(arr) {
+  U.uArr.value = arr;
+  M.world = toonMat({ arr: 1, fx: 1, band: .12, soft: .03 });                  // buildings, trees, rocks, props (texture layer per vertex)
+  M.worldIn = toonMat({ arr: 1, fx: 1, band: .12, soft: .03, lit: .55 });      // interiors: walls face inward, softly lit
+  M.terrain = toonMat({ terrain: 1, band: .05, soft: .5 });
+  M.char = toonMat({ char: 1, rim: .55, band: .08, soft: .02 });                        // people and creatures (vertex colour only)
+  M.grass = toonMat({ sway: 1, band: -.3, soft: .5, side: THREE.DoubleSide });
+  M.flat = toonMat({ band: -1, soft: .01 });                                   // always lit (signs, small glowing things)
+}
+// a material of its own for one character (so it can flash white, fade, or be tinted like a ghost)
+export const charMat = (o = {}) => toonMat({ char: 1, rim: o.rim ?? .55, band: .08, soft: .02, tint: o.tint, transparent: o.transparent, alpha: o.alpha, lit: o.lit });
+export const faceMat = (tex, o = {}) => toonMat({ char: 1, map: tex, rim: o.rim ?? .55, band: .08, soft: .02, vc: false, tint: o.tint, transparent: o.transparent, alpha: o.alpha, lit: o.lit });
+
+// ---------- water ----------
+export function waterMat() {
+  return new THREE.ShaderMaterial({
+    uniforms: { ...U, uDeep: { value: new THREE.Color('#1560c8') }, uShallow: { value: new THREE.Color('#38b4ea') }, uFoam: { value: new THREE.Color('#f4fbff') } },
+    vertexShader: /* glsl */`attribute float aDepth; varying float vDepth; varying vec3 vW; varying float vD;
+      void main(){ vec4 wp = modelMatrix * vec4(position, 1.); vW = wp.xyz; vDepth = aDepth; vec4 mv = viewMatrix * wp; vD = -mv.z; gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: /* glsl */`precision highp float;
+      uniform float uTime, uFogNear, uFogFar, uFogMax; uniform vec3 uDeep, uShallow, uFoam, uFogCol, uSunCol, uShade, uSunDir;
+      varying float vDepth; varying vec3 vW; varying float vD;
+      vec2 hash(vec2 p){ p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3))); return fract(sin(p) * 43758.5453); }
+      float voro(vec2 x){ vec2 n = floor(x), f = fract(x); float m1 = 8., m2 = 8.;
+        for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) { vec2 g = vec2(float(i), float(j)); vec2 o = hash(n + g); o = .5 + .5 * sin(uTime * .7 + 6.2831 * o); float d = length(g + o - f); if (d < m1) { m2 = m1; m1 = d; } else if (d < m2) m2 = d; }
+        return m2 - m1; }
+      void main(){
+        float e = voro(vW.xz * .62 + vec2(uTime * .05, uTime * .02));
+        float pch = sin(vW.x * .11 + uTime * .13) * sin(vW.z * .09 - uTime * .08) + sin(vW.x * .037 - vW.z * .051 + uTime * .05) * .6;
+        float line = (1. - smoothstep(.012, .04, e)) * smoothstep(.25, .7, pch);
+        vec3 c = mix(uShallow, uDeep, smoothstep(.1, 3.2, vDepth));
+        c *= 1. + .035 * sin(vW.x * .35 + vW.z * .22 + uTime * .8);
+        c = mix(c, uFoam, line * .75 * smoothstep(.25, 1.4, vDepth));
+        float fo = 1. - smoothstep(0., .3, vDepth - .1 - .09 * sin(uTime * 1.5 + vW.x * .8 + vW.z * .6));
+        c = mix(c, uFoam, clamp(fo, 0., 1.) * .92);
+        float day = clamp(uSunDir.y * 3. + .35, 0., 1.);
+        c *= mix(uShade * 1.05, uSunCol, day * .85 + .15);
+        c = mix(c, uFogCol, smoothstep(uFogNear, uFogFar, vD) * uFogMax);
+        gl_FragColor = vec4(c, .93);
+      }`,
+    transparent: true, depthWrite: false,
+  });
+}
+
+// ---------- sky ----------
+export const SKY = { uTop: { value: new THREE.Color('#2f7fe8') }, uMid: { value: new THREE.Color('#7cc4f6') }, uBot: { value: new THREE.Color('#d4efff') }, uSunC: { value: new THREE.Color('#fff6c8') },
+  uMoonDir: { value: new THREE.Vector3(-.4, .6, -.5).normalize() }, uStars: { value: 0 }, uMoonC: { value: new THREE.Color('#e8f0ff') } };
+export function skyMesh() {
+  const m = new THREE.ShaderMaterial({ uniforms: { ...SKY, uSunDir: U.uSunDir, uTime: U.uTime }, side: THREE.BackSide, depthWrite: false, depthTest: false,
+    vertexShader: `varying vec3 vDir; void main(){ vDir = position; vec4 p = projectionMatrix * viewMatrix * vec4(position + cameraPosition, 1.); gl_Position = p.xyww; }`,
+    fragmentShader: /* glsl */`precision highp float; uniform vec3 uTop, uMid, uBot, uSunC, uSunDir, uMoonDir, uMoonC; uniform float uStars, uTime; varying vec3 vDir;
+      float h21(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      void main(){ vec3 d = normalize(vDir); float h = d.y;
+        vec3 c = mix(uMid, uTop, smoothstep(.02, .62, h)); c = mix(uBot, c, smoothstep(-.1, .16, h));
+        float sd = dot(d, uSunDir);
+        c += uSunC * pow(max(sd, 0.), 24.) * .22;
+        c = mix(c, uSunC, smoothstep(.9989, .9993, sd));
+        float ring = smoothstep(.9965, .9972, sd) * (1. - smoothstep(.9976, .9982, sd)); c = mix(c, uSunC, ring * .35);
+        float md = dot(d, uMoonDir); float moon = smoothstep(.9984, .9988, md);
+        vec3 mc = uMoonC; float scar = smoothstep(.99955, .99975, dot(d, normalize(uMoonDir + vec3(.012, .006, 0.)))); mc = mix(mc, mc * vec3(.62, .66, .86), scar);
+        c = mix(c, mc, moon * (uStars * .75 + .25));
+        if (uStars > .01 && h > 0.) { vec2 g = d.xz / (d.y + .35) * 46.; vec2 id = floor(g); float s = h21(id); vec2 f = fract(g) - .5 - (vec2(h21(id + 3.1), h21(id + 7.7)) - .5) * .6;
+          float st = step(.93, s) * smoothstep(.09, .02, length(f)) * (.6 + .4 * sin(uTime * 2. + s * 60.)); c += vec3(st) * uStars * (1. - moon); }
+        gl_FragColor = vec4(c, 1.); }` });
+  const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 14), m); mesh.frustumCulled = false; mesh.renderOrder = -10; return mesh;
+}
+
+// ---------- particles: one instanced batch of camera-facing sprites ----------
+export class Particles {
+  constructor(tex, max = 420) {
+    this.max = max; this.n = 0; this.p = [];
+    const g = new THREE.InstancedBufferGeometry(); const q = new THREE.PlaneGeometry(1, 1);
+    g.index = q.index; g.setAttribute('position', q.attributes.position); g.setAttribute('uv', q.attributes.uv);
+    this.aPos = new THREE.InstancedBufferAttribute(new Float32Array(max * 3), 3); this.aPar = new THREE.InstancedBufferAttribute(new Float32Array(max * 4), 4); this.aCol = new THREE.InstancedBufferAttribute(new Float32Array(max * 3), 3);
+    for (const a of [this.aPos, this.aPar, this.aCol]) a.setUsage(THREE.DynamicDrawUsage);
+    g.setAttribute('iPos', this.aPos); g.setAttribute('iPar', this.aPar); g.setAttribute('iCol', this.aCol);
+    const m = new THREE.ShaderMaterial({ uniforms: { uMap: { value: tex }, uFogCol: U.uFogCol, uFogNear: U.uFogNear, uFogFar: U.uFogFar }, transparent: true, depthWrite: false,
+      vertexShader: /* glsl */`attribute vec3 iPos; attribute vec4 iPar; attribute vec3 iCol; varying vec2 vUv; varying vec4 vC; varying float vD;
+        void main(){ float fr = floor(iPar.z + .5); vec2 cell = vec2(mod(fr, 4.), 3. - floor(fr / 4.)); vUv = (uv + cell) * .25;
+          float s = sin(iPar.y), c = cos(iPar.y); vec2 q = vec2(position.x * c - position.y * s, position.x * s + position.y * c) * iPar.x;
+          vec4 mv = viewMatrix * vec4(iPos, 1.); mv.xy += q; vD = -mv.z; vC = vec4(iCol, iPar.w); gl_Position = projectionMatrix * mv; }`,
+      fragmentShader: /* glsl */`precision highp float; uniform sampler2D uMap; uniform vec3 uFogCol; uniform float uFogNear, uFogFar; varying vec2 vUv; varying vec4 vC; varying float vD;
+        void main(){ vec4 t = texture2D(uMap, vUv); float a = t.a * vC.a; if (a < .02) discard; vec3 c = t.rgb * vC.rgb; c = mix(c, uFogCol, smoothstep(uFogNear, uFogFar, vD) * .7); gl_FragColor = vec4(c, a); }` });
+    this.mesh = new THREE.Mesh(g, m); this.mesh.frustumCulled = false; this.mesh.renderOrder = 5; g.instanceCount = 0;
+  }
+  // o: {x,y,z, vx,vy,vz, life, size, grow, frame, col:[r,g,b], rot, spin, grav, fade (0..1 start of fade), drag}
+  add(o) { if (this.p.length >= this.max) this.p.shift(); this.p.push({ vx: 0, vy: 0, vz: 0, life: .6, size: .5, grow: 0, frame: 0, col: [1, 1, 1], rot: 0, spin: 0, grav: 0, fade: .5, drag: 0, a: 1, ...o, t: 0 }); }
+  update(dt) {
+    const P = this.p, pos = this.aPos.array, par = this.aPar.array, col = this.aCol.array; let n = 0;
+    for (let i = 0; i < P.length; i++) { const p = P[i]; p.t += dt; if (p.t >= p.life) continue;
+      p.vy -= p.grav * dt; if (p.drag) { const k = Math.exp(-p.drag * dt); p.vx *= k; p.vy *= k; p.vz *= k; }
+      p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; p.rot += p.spin * dt;
+      const u = p.t / p.life, a = (u > p.fade ? 1 - (u - p.fade) / (1 - p.fade) : 1) * p.a;
+      pos[n * 3] = p.x; pos[n * 3 + 1] = p.y; pos[n * 3 + 2] = p.z; par[n * 4] = p.size + p.grow * u; par[n * 4 + 1] = p.rot; par[n * 4 + 2] = p.frame; par[n * 4 + 3] = a;
+      col[n * 3] = p.col[0]; col[n * 3 + 1] = p.col[1]; col[n * 3 + 2] = p.col[2]; P[n++] = p; }
+    P.length = n; this.mesh.geometry.instanceCount = n; this.aPos.needsUpdate = this.aPar.needsUpdate = this.aCol.needsUpdate = true;
+  }
+}
+// small lights: call clearLights() each frame, then addLight for the nearest few
+let nPL = 0;
+export function clearLights() { nPL = 0; for (let i = 0; i < 4; i++) { U.uPL.value[i].set(0, -999, 0, 0); U.uPLc.value[i].setRGB(0, 0, 0); } }
+export function addLight(x, y, z, r, cr, cg, cb) { if (nPL >= 4) return; U.uPL.value[nPL].set(x, y, z, r); U.uPLc.value[nPL].setRGB(cr, cg, cb); nPL++; }
