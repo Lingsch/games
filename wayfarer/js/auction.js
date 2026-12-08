@@ -5,10 +5,10 @@ import * as R from './rules.js';
 import { MAPN, placeName } from './ui.js';
 
 export const LOTS = [
-  { id: 'x_spyglass', name: 'a spyglass off a Saltmarrow ship', start: 20, step: 5, rivals: [['Netmender Aldous', 70], ['Aurelian Thorne', 115]] },
+  { id: 'x_spyglass', name: 'a spyglass off a Saltmarrow ship', start: 20, step: 5, rivals: [['Netmender Aldous', 70], ['Aurelian Gharro', 115]] },
   { id: 'x_newsail', name: 'a new sail, good Saltmarrow cloth', start: 30, step: 10, rivals: [['Bryn Holloway', 60], ['Netmender Aldous', 140]] },
   { id: 'x_goodrod', name: 'a fishing rod of Saltmarrow make, whalebone and silk', start: 15, step: 5, rivals: [['Old Pike', 55], ['Netmender Aldous', 85]] },
-  { id: 'b_kilnmap', name: 'a map of the Kilnlands, drawn by somebody who went', start: 10, step: 5, rivals: [['Corwin Ashlar', 60], ['Slag-Sister Onna', 95]] },
+  { id: 'b_kilnmap', name: 'a map of the Kilnlands, drawn by somebody who went', start: 10, step: 5, rivals: [['Harron Ashlar', 60], ['Slag-Sister Onna', 95]] },
 ];
 const fairNo = () => Math.floor(dayOf() / 7);
 const open = () => dayOf() % 7 === 0 && hourOf() >= 18 && hourOf() < 23 && S.world.flags.aucDone !== fairNo();
@@ -28,7 +28,7 @@ function end() {
   const a = A, L = a.lot; A = null; S.world.flags.aucDone = fairNo();
   if (a.mine) { S.gold -= a.cur; R.addItem(L.id, 1); X.sfx?.('coin'); S.stats.lots = (S.stats.lots || 0) + 1; return { lines: [`Going once. Going twice. Sold, to you, for ${a.cur}. Pay at the bar. You are at the bar.`] }; }
   if (L.id === 'x_newsail' && a.lead === 'Netmender Aldous') S.world.flags.newSail = 1;      // he rigs it on the Patience himself
-  return { lines: [`Going once. Going twice. Sold, to ${a.lead}, for ${a.cur}.`, a.lead === 'Aurelian Thorne' ? 'He will not use it. He will have it.' : 'Better luck next fair.'] };
+  return { lines: [`Going once. Going twice. Sold, to ${a.lead}, for ${a.cur}.`, a.lead === 'Aurelian Gharro' ? 'He will not use it. He will have it.' : 'Better luck next fair.'] };
 }
 X.aucOpen = () => !!S.world && (open() || !!(A && A.fair === fairNo()));
 X.aucIntro = () => { ensure(); const L = A.lot; return A.lead || A.mine ? [`Where were we. ${L.name}, and the bid stands at ${A.cur}, with ${A.lead || 'you'}.`] : [`Tonight's lot is ${L.name}. Bidding starts at ${L.start}.`, 'Do I hear ' + L.start + '? Somebody will.']; };

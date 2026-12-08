@@ -11,7 +11,7 @@ export function newGame(o) {
   const pe = PEOPLES[o.people], ca = CALLINGS[o.calling] || { kit: ['w_dagger_iron', 'c_tunic', 'p_heal'], spells: [] }, maj = (o.maj || ca.maj).slice(0, 5), skills = {};
   for (const k of SKILL_KEYS) skills[k] = { v: Math.max(1, 5 + (pe.sk[k] || 0)), xp: 0 }; for (const k of maj) skills[k].v += 20;
   setState({ v: 1, name: o.name || 'Wayfarer', people: o.people, calling: o.calling, maj, look: o.look || {}, clock: 8 * 60, cell: 'vale', pos: { x: 2, z: 62, yaw: Math.PI },
-    base: { hp: pe.hp, mp: pe.mp, st: pe.st }, hp: pe.hp, mp: pe.mp, st: pe.st, lvl: 1, lvlPts: 0, lvlReady: false, skills, inv: [], eq: {}, gold: 30, spells: ca.spells.slice(), spell: ca.spells[0] || null, hot: [],
+    base: { hp: pe.hp, mp: pe.mp, st: pe.st }, hp: pe.hp, mp: pe.mp, st: pe.st, lvl: 1, lvlPts: 0, lvlReady: false, attr: attrStart(o.people), need: { food: 0, rest: 0, cold: 0 }, skills, inv: [], eq: {}, gold: 30, spells: ca.spells.slice(), spell: ca.spells[0] || null, hot: [],
     fx: [], bounty: 0, quests: {}, journal: [], fac: {}, npc: {}, world: { picked: {}, cont: {}, taken: {}, unlocked: {}, dead: {}, lampsOut: {}, found: {}, ways: {}, flags: {}, drops: [] },
     ingr: {}, books: {}, runed: {}, powerDay: 0, mark: null, stats: { kills: 0, stolen: 0, murders: 0, jailed: 0 }, opts: deviceOpts() });
   for (const k of ca.kit) Array.isArray(k) ? addItem(k[0], k[1]) : addItem(k, 1);
@@ -21,7 +21,7 @@ export function newGame(o) {
 }
 export function save() { const p = G.player; if (p) { S.hp = p.hp; S.mp = p.mp; S.st = p.st; S.fx = p.fx.map(f => ({ id: f.id, mag: f.mag, t: f.t, a: f.a || 0 })); S.pos = { x: +p.x.toFixed(2), z: +p.z.toFixed(2), yaw: +p.yaw.toFixed(2) }; S.cell = G.cell?.id || 'vale'; if (G.cell && !G.cell.outdoor) S.pos.out = G.cell.backTo; }
   try { localStorage.setItem(KEY, JSON.stringify(S)); return true; } catch (e) { console.warn('save failed', e); return false; } }
-export function load() { try { const t = localStorage.getItem(KEY); if (!t) return false; const o = JSON.parse(t); if (!o || !o.skills) return false; o.world.drops = o.world.drops || []; o.runed = o.runed || {}; o.opts = { ...(o.opts || {}), ...deviceOpts() }; setState(o); return true; } catch (e) { console.warn('load failed', e); return false; } }
+export function load() { try { const t = localStorage.getItem(KEY); if (!t) return false; const o = JSON.parse(t); if (!o || !o.skills) return false; o.world.drops = o.world.drops || []; o.runed = o.runed || {}; o.attr = o.attr || attrStart(o.people); o.opts = { ...(o.opts || {}), ...deviceOpts() }; setState(o); return true; } catch (e) { console.warn('load failed', e); return false; } }
 const OPTS = 'wayfarer-opts';
 export const deviceOpts = () => { try { return JSON.parse(localStorage.getItem(OPTS) || '{}') || {}; } catch (e) { return {}; } };
 export const keepOpts = () => { try { localStorage.setItem(OPTS, JSON.stringify(S.opts || {})); } catch (e) { /* no storage: the setting lasts for this visit */ } };
@@ -31,13 +31,27 @@ export const hasSave = () => { try { return !!localStorage.getItem(KEY); } catch
 export const sk = k => S.skills[k].v;
 export const hasPerk = (k, rank) => S.skills[k].v >= rank * 25;
 export const xpNeed = v => 6 + Math.pow(v, 1.5) * .55;
+// ---------- the seven stats ----------
+// Every skill-up counts toward the next level (a major skill a whole point, a minor half); ten and you can rest to rise.
+// Rising gives four points to spread across these seven, and health, magicka and stamina grow a little by themselves.
+export const ATTRS = [['str', 'Strength', 'sword', 'Hit harder up close; carry more.'], ['agi', 'Agility', 'bow', 'Shoot harder; more stamina.'], ['end', 'Endurance', 'heart', 'More health, and more each level; more stamina.'],
+  ['int', 'Intelligence', 'book', 'More magicka.'], ['wil', 'Willpower', 'spark', 'Magicka comes back faster; spells bite harder.'], ['per', 'Personality', 'speech', 'Better prices; people warm to you sooner.'], ['luk', 'Luck', 'star', 'A little better at everything left to chance.']];
+const ATTR_PEOPLE = { human: { per: 10, luk: 5 }, varr: { agi: 10, end: 5 }, grael: { str: 10, end: 5 }, sallow: { int: 10, wil: 5 } };
+export const attrStart = people => { const o = {}; for (const [k] of ATTRS) o[k] = 40 + ((ATTR_PEOPLE[people] || {})[k] || 0); return o; };
+export const at = k => S.attr?.[k] ?? 40;
+export const luck = () => (at('luk') - 40) * .15;      // added to any percentage chance
+export const LVL_PTS = 4;
+
 export function gain(k, amt) {
   const s = S.skills[k]; if (!s || s.v >= 100 || !(amt > 0)) return; const maj = S.maj.includes(k); s.xp += amt * (maj ? 1.6 : 1) * (hasFxP('wellfed') ? 1.1 : 1);
   while (s.v < 100 && s.xp >= xpNeed(s.v)) { s.xp -= xpNeed(s.v); s.v++; S.lvlPts += maj ? 1 : .5; X.toast?.(`${SKILLS[k].n} is now ${s.v}`, 'skill'); X.sfx?.('skill');
     if (s.v % 25 === 0) X.toast?.(`${RANKS[s.v / 25]} of ${SKILLS[k].n}: ${SKILLS[k].perks[s.v / 25 - 1]}.`, 'perk');
     if (S.lvlPts >= 10 && !S.lvlReady) { S.lvlReady = true; X.toast?.('You should rest, and think on what you have learned.', 'perk'); } }
 }
-export function levelUp(choice) { S.lvl++; S.lvlPts -= 10; S.lvlReady = S.lvlPts >= 10; for (const k of ['hp', 'mp', 'st']) S.base[k] += k === choice ? 10 : 2; const p = G.player; if (p) { p.hp = maxHp(); p.mp = maxMp(); p.st = maxSt(); } }
+export function levelUp(spend = {}) { S.lvl++; S.lvlPts -= 10; S.lvlReady = S.lvlPts >= 10; const A = S.attr || (S.attr = attrStart(S.people));
+  if (typeof spend === 'string') { const k0 = { hp: 'end', mp: 'int', st: 'agi' }[spend] || 'end'; spend = { [k0]: LVL_PTS }; }
+  let left = LVL_PTS; for (const [k] of ATTRS) { const n = Math.max(0, Math.min(spend[k] | 0, left, 100 - A[k])); A[k] += n; left -= n; }
+  S.base.hp += 4 + Math.floor(at('end') / 10); S.base.mp += 3; S.base.st += 4; const p = G.player; if (p) { p.hp = maxHp(); p.mp = maxMp(); p.st = maxSt(); } }
 
 // ---------- the pack ----------
 export const itemCount = id => id === 'gold' ? S.gold : (S.inv.find(i => i.id === id)?.n || 0);
@@ -53,7 +67,7 @@ export function equip(id, quiet) {
 }
 export function gearOf(eq) { const g = {}, L = id => ITEMS[id]?.look; for (const k of ['weapon', 'shield', 'head', 'chest', 'legs', 'feet', 'hands']) if (eq[k] && L(eq[k])) g[k] = L(eq[k]); if (eq.light) g.offhand = { type: eq.light === 'lantern' ? 'lantern' : 'torch' }; return g; }
 export function carried() { let w = 0; for (const e of S.inv) { const d = ITEMS[e.id]; let wt = d.wt * e.n; if (d.type === 'armor' && isEquipped(e.id)) { if (d.cls === 'heavy') wt *= hasPerk('heavy', 3) ? 0 : hasPerk('heavy', 1) ? .5 : 1; else if (d.cls === 'light' && hasPerk('light', 2)) wt = 0; } w += wt; } return w; }
-export const carryMax = () => Math.round((110 + maxSt() * .5 + fxP('feather')) * (hasPerk('athletics', 3) ? 1.25 : 1));
+export const carryMax = () => Math.round((110 + maxSt() * .5 + (at('str') - 40) * 1.5 + fxP('feather')) * (hasPerk('athletics', 3) ? 1.25 : 1));
 export const wearing = fac => { const c = ITEMS[S.eq.chest]; return !!c && c.faction === fac; };
 
 // ---------- effects and what they add up to ----------
@@ -62,7 +76,9 @@ export const fxSum = (list, id) => { let s = 0; for (const f of list) if (f.id =
 export const fxP = id => (P() ? fxSum(P().fx, id) : 0) + eqFx(id);
 export const hasFxP = id => !!P() && P().fx.some(f => f.id === id);
 function eqFx(id) { let s = 0; for (const k in S.eq) { const d = ITEMS[S.eq[k]]; if (d?.fx && !Array.isArray(d.fx) && d.fx[id]) s += d.fx[id]; const r = S.runed[S.eq[k]]; if (r && RUNE_FX[r]?.[k === 'weapon' ? 'w' : 'a']?.[0] === id) s += RUNE_FX[r][k === 'weapon' ? 'w' : 'a'][1] * (1 + sk('rune') / 100); } return s; }
-export const maxHp = () => S.base.hp + fxP('fortHp'); export const maxMp = () => S.base.mp + fxP('fortMp'); export const maxSt = () => S.base.st + fxP('fortSt');
+export const maxHp = () => Math.round(S.base.hp + (at('end') - 40) + fxP('fortHp'));
+export const maxMp = () => Math.round((S.base.mp + (at('int') - 40) * 1.2 + fxP('fortMp')) * (X.needK?.('mp') ?? 1));
+export const maxSt = () => Math.round((S.base.st + (at('end') - 40) * .5 + (at('agi') - 40) * .5 + fxP('fortSt')) * (X.needK?.('st') ?? 1));
 export function armorRating() { let ar = 0, n = 0, light = 0; for (const slot of ['head', 'chest', 'legs', 'feet', 'hands', 'shield']) { const d = ITEMS[S.eq[slot]]; if (!d || !d.ar) continue; const s = d.cls === 'heavy' ? sk('heavy') : d.cls === 'light' ? sk('light') : 30; ar += d.ar * (.45 + s / 100 * .9); if (slot !== 'shield') { n++; if (d.cls === 'light') light++; } }
   if (light >= 4 && hasPerk('light', 4)) ar *= 1.5; if (hasPerk('leather', 4) && light) ar *= 1.1; return ar + fxP('armor') + fxP('stoneform'); }
 export const armorKinds = () => { const o = { heavy: 0, light: 0 }; for (const slot of ['head', 'chest', 'legs', 'feet', 'hands']) { const d = ITEMS[S.eq[slot]]; if (d && o[d.cls] !== undefined) o[d.cls]++; } return o; };
@@ -83,7 +99,7 @@ export function tickFx(e, dt) {
 }
 export function useItem(id) {
   const d = ITEMS[id], p = P(); if (!d || !itemCount(id)) return false;
-  if (d.type === 'potion' || d.type === 'food') { if (d.poison) { S.poisoned = id; removeItem(id); X.toast?.('Your next blow will carry it.'); return true; } for (const f of d.fx) applyFx(p, cookFx(f, d)); removeItem(id); X.sfx?.(d.type === 'food' ? 'eat' : 'drink'); if (d.raw && Math.random() < .25) { applyFx(p, ['drainSt', 3, 20]); X.toast?.('That was raw. You regret it.'); } return true; }
+  if (d.type === 'potion' || d.type === 'food') { if (d.poison) { S.poisoned = id; removeItem(id); X.toast?.('Your next blow will carry it.'); return true; } for (const f of d.fx) applyFx(p, cookFx(f, d)); removeItem(id); X.sfx?.(d.type === 'food' ? 'eat' : 'drink'); if (d.type === 'food') X.ate?.(d); if (d.raw && Math.random() < .25) { applyFx(p, ['drainSt', 3, 20]); X.toast?.('That was raw. You regret it.'); } return true; }
   if (d.type === 'ingr') { const k = S.ingr[id] || 0; S.ingr[id] = k | 1; applyFx(p, [d.fx[0], EFFECTS[d.fx[0]].buff ? 5 : 3, EFFECTS[d.fx[0]].buff ? 20 : 4]); removeItem(id); X.toast?.(`${d.name}: ${EFFECTS[d.fx[0]].n}.`); gain('alchemy', 1); return true; }
   if (d.type === 'book') { if (d.skill && !S.books[id]) { S.books[id] = 1; gain(d.skill, xpNeed(sk(d.skill)) + 1); } else S.books[id] = 1; emit('read', id); X.book?.(d); return true; }
   if (d.use === 'bedroll') { if (!G.cell?.outdoor) { X.toast?.('Not indoors. There are beds for that.', 'warn'); return false; } if (G.threat || G.combatT > 0) { X.toast?.('Not with something hunting you.', 'warn'); return false; } X.sleep?.({ name: 'Bedroll' }); return true; }
@@ -143,7 +159,7 @@ export function cutRune(runeItem, slot) { const r = ITEMS[runeItem]?.rune, targe
 export const weaponRune = () => { const r = S.runed[S.eq.weapon]; return r ? [RUNE_FX[r].w[0], RUNE_FX[r].w[1] * (1 + sk('rune') / 100)] : null; };
 
 // ---------- trade ----------
-export const dispOf = n => { const st = S.npc[n.id] || {}; let d = (n.disp ?? 50) + (st.disp || 0) + fxP('charm') * .5 + (S.fac[n.faction] > 0 ? 15 : 0) - Math.min(40, S.bounty / 25); if (PEOPLES[S.people].outcast && n.people !== 'sallow' && !n.kind) d -= 15; if (n.people && n.people === S.people && S.people !== 'human') d += 10; return clamp(Math.round(d), 0, 100); };
-export const buyPrice = (d, n) => Math.max(1, Math.ceil(d.val * clamp(2.0 - sk('speech') * .008 - dispOf(n) * .005 - (hasPerk('speech', 1) ? .1 : 0), 1.05, 2.2)));
-export const sellPrice = (d, n) => Math.max(d.val ? 1 : 0, Math.floor(d.val * clamp(.22 + sk('speech') * .004 + dispOf(n) * .002 + (hasPerk('speech', 1) ? .06 : 0), .1, .85)));
+export const dispOf = n => { const st = S.npc[n.id] || {}; let d = (n.disp ?? 50) + (st.disp || 0) + (at('per') - 40) * .25 + fxP('charm') * .5 + (S.fac[n.faction] > 0 ? 15 : 0) - Math.min(40, S.bounty / 25); if (PEOPLES[S.people].outcast && n.people !== 'sallow' && !n.kind) d -= 15; if (n.people && n.people === S.people && S.people !== 'human') d += 10; return clamp(Math.round(d), 0, 100); };
+export const buyPrice = (d, n) => Math.max(1, Math.ceil(d.val * clamp(2.0 - sk('speech') * .008 - (at('per') - 40) * .004 - dispOf(n) * .005 - (hasPerk('speech', 1) ? .1 : 0), 1.05, 2.2)));
+export const sellPrice = (d, n) => Math.max(d.val ? 1 : 0, Math.floor(d.val * clamp(.22 + sk('speech') * .004 + (at('per') - 40) * .002 + dispOf(n) * .002 + (hasPerk('speech', 1) ? .06 : 0), .1, .85)));
 export const journal = text => { S.journal.unshift({ d: dayOf(), t: text }); if (S.journal.length > 140) S.journal.length = 140; X.toast?.('Journal updated', 'quest'); };

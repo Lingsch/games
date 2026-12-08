@@ -273,6 +273,13 @@ export function animate(m, dt, st) {
   else if (st.work === 'sweep' || st.work === 'hoe') { const k = Math.sin(p.t * 3); T.spine = [.25, k * .25, 0]; T.armR = [-.9, 0, .3 + k * .2]; T.armL = [-.7, 0, -.2 + k * .2]; T.foreR = [-.6, 0, 0]; T.foreL = [-.9, 0, 0]; }
   else if (st.work === 'sing') { T.head[0] = -.35 + Math.sin(p.t * 2) * .08; T.armL = [-.4, 0, .5]; T.armR = [-.4, 0, -.5]; T.foreL = [-1.2, 0, 0]; T.foreR = [-1.2, 0, 0]; }
   else if (st.work === 'fiddle') { const k = Math.sin(p.t * 8.8); T.armL = FID.armL.slice(); T.foreL = FID.foreL.slice(); T.armR = [FID.armR[0], 0, FID.armR[2] + k * .2]; T.foreR = [FID.foreR[0] - k * .22, 0, 0]; T.head = [.15, .2, -.25]; T.spine[1] += Math.sin(p.t * 2.2) * .05; }
+  else if (st.work === 'wave') { const k = Math.sin(p.t * 9); T.armR = [-2.75, 0, -.25 + k * .3]; T.foreR = [-.35, 0, 0]; T.head[2] = -.08; }
+  else if (st.work === 'bow') { T.spine[0] = .8; T.head[0] = .35; T.armL = [-.15, 0, .05]; T.armR = [-.6, 0, -.1]; T.foreR = [-1.4, 0, 0]; }
+  else if (st.work === 'point') { T.armR = [-1.5, .1, -.12]; T.foreR = [-.05, 0, 0]; T.spine[1] -= .15; T.head[1] = .1; }
+  else if (st.work === 'shrug') { const k = Math.min(1, Math.sin(Math.min(1, p.t % 1.5 / .5) * Math.PI / 2)); T.armL = [-.15, 0, .55 * k]; T.foreL = [-1.6 * k, 0, 0]; T.armR = [-.15, 0, -.55 * k]; T.foreR = [-1.6 * k, 0, 0]; T.head[2] = .18 * k; by += .03 * k; }
+  else if (st.work === 'cheer') { const k = Math.abs(Math.sin(p.t * 7)); T.armL = [-2.85, 0, .45]; T.armR = [-2.85, 0, -.45]; T.foreL = [-.2, 0, 0]; T.foreR = [-.2, 0, 0]; by += k * .1; T.head[0] = -.2; }
+  else if (st.work === 'lean') { T.spine[0] = -.12; brz += .05; T.armL = [-.5, 0, -.18]; T.foreL = [-1.5, 0, -1.05]; T.armR = [-.42, 0, .18]; T.foreR = [-1.5, 0, 1.05]; T.legL = [0, 0, .06]; T.legR = [.22, 0, -.14]; T.shinR = [.2, 0, 0]; T.head[2] = .07; }
+  else if (st.work === 'ground') { by -= .62; T.legL = [-1.45, 0, .18]; T.legR = [-1.3, 0, -.12]; T.shinL = [.25, 0, 0]; T.shinR = [.6, 0, 0]; T.armL = [.55, 0, .25]; T.armR = [.55, 0, -.25]; T.foreL = [-.15, 0, 0]; T.foreR = [-.15, 0, 0]; T.spine[0] = -.12; }
   else if (st.work === 'pray') { T.spine[0] = .3; T.head[0] = .3; T.armL = [-.9, 0, -.35]; T.armR = [-.9, 0, .35]; T.foreL = [-1.5, 0, 0]; T.foreR = [-1.5, 0, 0]; }
   else if (st.work === 'stir' || st.work === 'write') { const k = p.t * 4; T.armR = [-1.1 + Math.sin(k) * .12, 0, -.1 + Math.cos(k) * .12]; T.foreR = [-.8, 0, 0]; T.spine[0] = .12; T.head[0] = .25; }
   if (st.work === 'fiddle') (m.fid || (m.fid = fiddleKit(m))).on(true); else if (m.fid) m.fid.on(false);

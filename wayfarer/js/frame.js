@@ -1,6 +1,6 @@
 // Wayfarer: slipping things into pockets, and the Watch. When you go through someone's pockets you can also slip
 // something of yours in (easier than taking). Slip in something stolen, tell Warden Ilse, and she has them searched:
-// three days in the Watch-house cells (Thorne is out by the next supper), and ten coin for a good eye. Nobody asks
+// three days in the Watch-house cells (Gharro is out by the next supper), and ten coin for a good eye. Nobody asks
 // who put it there. A failed slip is caught like a failed lift.
 import { G, S, X, dayOf, pick, clamp } from './core.js';
 import { ITEMS } from './data.js';
@@ -30,7 +30,7 @@ const framed = () => Object.keys(S.npc).filter(k => NPCS[k] && k !== 'ilse' && (
 function report(k) {
   const st = S.npc[k], n = NPCS[k], days = k === 'thorne' ? 1 : 3; st.jail = dayOf() + days; st.hot = 0; st.pocket = (st.pocket || []).filter(a => a[0] === 'gold');      // the search takes everything
   S.stats.framed = (S.stats.framed || 0) + 1; Q.pay(10); window.__framed = k;
-  return { lines: k === 'thorne' ? ['Aurelian Thorne. With stolen goods on him. Well, well.', 'He will be out by supper tomorrow; he has a man for that. Still. Ten coin, for a good eye.']
+  return { lines: k === 'thorne' ? ['Aurelian Gharro. With stolen goods on him. Well, well.', 'He will be out by supper tomorrow; he has a man for that. Still. Ten coin, for a good eye.']
     : n.guard ? ['One of mine. Hm.', 'I will see to it. Three days in the cells and a word about pockets. Ten coin for the eye. Do not make a habit of it.']
     : [`${n.name}. With stolen goods on them. We will see what they have to say about it.`, 'Three days in the cells while we find out whose it is. Ten coin, for a good eye.'] };
 }

@@ -130,7 +130,7 @@ function playerHit(p) {
   for (const o of G.cell.pots || []) { if (o.gone) continue; const d = Math.hypot(o.x - p.x, o.z - p.z); if (d > reach + .35 || Math.abs(o.y - p.y) > 2 || Math.abs(angDiff(p.yaw, Math.atan2(o.x - p.x, o.z - p.z))) > arc + (d < 1 ? .6 : 0)) continue; Gm.smashPot(o); }      // pots do not survive being hit
   const list = G.ents.filter(e => e !== p && !e.dead && e.team !== 'summon').map(e => [e, dist(e, p)]).sort((x, y) => x[1] - y[1]);
   for (const [e, d] of list) { if (d > reach + e.r || Math.abs(angDiff(p.yaw, Math.atan2(e.x - p.x, e.z - p.z))) > arc + (d < 1 ? .6 : 0)) continue; if (Math.abs((e.y || 0) - p.y) > 2.2) continue;
-    let dmg = (w ? w.dmg : 3 + R.sk('athletics') * .05) * (.55 + sv * .009) * (power ? 2.0 : 1) * (a.weak ? .6 : 1) * (1 + R.fxP('fortDmg') / 100 + (fxHas(p, 'howl') ? .2 : 0)) * rnd(.9, 1.1);
+    let dmg = (w ? w.dmg : 3 + R.sk('athletics') * .05) * (.55 + sv * .009) * (1 + (R.at('str') - 40) * .006) * (power ? 2.0 : 1) * (a.weak ? .6 : 1) * (1 + R.fxP('fortDmg') / 100 + (fxHas(p, 'howl') ? .2 : 0)) * rnd(.9, 1.1);
     if (p.combo % 3 === 2 && R.hasPerk('blade', 1) && skill === 'blade') dmg *= 1.35; p.hits = (p.hits || 0) + 1; if (R.hasPerk('blade', 4) && skill === 'blade' && p.hits % 5 === 0) dmg *= 2;
     const unaware = e.ai && !e.ai.tgt && !(e.ai.alertT > 0) && !perceives(e, p), o = { el: 'phys', melee: true, silver: w?.silver, magic: !!rune || !!p.bound, power, kb: power ? 1 : .35 };
     if (unaware) { const m = t === 'dagger' && R.hasPerk('blade', 3) ? 6 : R.hasPerk('sneak', 1) ? 3 : 2; dmg *= m; o.sneak = true; X.toast?.(`Sneak attack, ${m} times the harm`, 'skill', 'sneakhit'); R.gain('sneak', 7); }
@@ -169,7 +169,7 @@ function autoTarget(p, maxD = 38, cone = .32) { if (G.lockOn && !G.lockOn.dead) 
 export function shoot(e, power, ammoId, tgt) {
   const me = e === P(), w = me ? curWeapon() : null, am = ITEMS[ammoId] || { dmg: 5 }, from = new THREE.Vector3(e.x + Math.sin(e.yaw) * .5, e.y + (e.h || 1.7) * .72, e.z + Math.cos(e.yaw) * .5), spd = 30 + power * 22;
   if (me) tgt = autoTarget(e); const dir = aimDir(e, tgt, spd, from); if (!me && tgt) dir.x += rnd(-.04, .04), dir.z += rnd(-.04, .04);
-  const dmg = me ? (w.dmg + am.dmg) * (.5 + R.sk('archery') * .01) * (.35 + power * .65) : (e.def?.dmg || 8) * rnd(.85, 1.1);
+  const dmg = me ? (w.dmg + am.dmg) * (.5 + R.sk('archery') * .01) * (.35 + power * .65) * (1 + (R.at('agi') - 40) * .006) : (e.def?.dmg || 8) * rnd(.85, 1.1);
   if (!arrowGeo) { arrowGeo = new THREE.CylinderGeometry(.014, .014, .8, 4).rotateX(Math.PI / 2); const n = arrowGeo.attributes.position.count, c = new Float32Array(n * 3); for (let i = 0; i < n; i++) { c[i * 3] = .82; c[i * 3 + 1] = .7; c[i * 3 + 2] = .5; } arrowGeo.setAttribute('color', new THREE.BufferAttribute(c, 3)); }
   const mesh = new THREE.Mesh(arrowGeo, M.char); mesh.position.copy(from); G.cell.group.add(mesh);
   shots.push({ x: from.x, y: from.y, z: from.z, vx: dir.x * spd, vy: dir.y * spd, vz: dir.z * spd, grav: am.flat ? 5.2 : 7, owner: e, dmg, el: 'phys', ranged: true, silver: am.silver, mesh, life: 3, ammo: ammoId, power, sneak: me && !G.detected, arrow: true }); X.sfx?.('bow');
@@ -206,7 +206,7 @@ export function castSpell(id) {
   const self = sp.kind === 'self' || sp.kind === 'summon' || sp.kind === 'area' || sp.kind === 'mark' || sp.kind === 'return'; if (!self) faceFoe(p, 20);
   p.act = { name: self ? 'castSelf' : 'cast', t: 0, dur: .55, hitU: 2, slow: .4, cast: () => {
     p.mp -= cost; R.gain(sp.sch, 1.5 + cost * .22); V.magic(p.x, p.y + 1.4, p.z, sp.col, 8, .4); let ok = true;
-    const sv = R.sk(sp.sch), mul = .7 + sv * .008;
+    const sv = R.sk(sp.sch), mul = (.7 + sv * .008) * (1 + (R.at('wil') - 40) * .004);
     if (sp.kind === 'bolt') bolt(p, sp, null, mul);
     else if (sp.kind === 'touch') { let t = null, bd = 2.8; for (const e of G.ents) if (e !== p && !e.dead && dist(e, p) < bd && Math.abs(angDiff(p.yaw, Math.atan2(e.x - p.x, e.z - p.z))) < 1) { bd = dist(e, p); t = e; } if (t) { const d = damage(p, t, sp.dmg * mul, { el: sp.el, magic: true, fx: sp.fx }); if (sp.leech) { p.hp = Math.min(R.maxHp(), p.hp + d); V.heal(p.x, p.y, p.z, [.8, .4, 1]); } } X.sfx?.('cast'); }
     else if (sp.kind === 'self') { if (sp.bound) { p.bound = { id: sp.bound, t: sp.dur }; X.regear?.(); } for (const f of sp.fx || []) R.applyFx(p, f[0] === 'heal' || f[0] === 'armor' || f[0] === 'ward' ? [f[0], Math.round(f[1] * mul), f[2]] : f); V.heal(p.x, p.y, p.z, sp.col); X.sfx?.(sp.fx?.[0]?.[0] === 'heal' ? 'heal' : 'cast'); }

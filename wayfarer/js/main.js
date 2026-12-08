@@ -30,6 +30,8 @@ import './frame.js';
 import './crow.js';
 import './ballad.js';
 import './cut.js';
+import './hardy.js';
+import './everyday.js';
 import './audio.js';
 
 const fade = $('fade');

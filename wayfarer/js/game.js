@@ -120,7 +120,7 @@ export function dropItem(id, n, x, z, quiet) { const c = G.cell, p = G.player, a
 function updatePlayer(dt) {
   const p = G.player, I = G.input, c = G.cell; if (p.dead) { p.deadT = (p.deadT || 0) + dt; return; }
   p.stun = Math.max(0, (p.stun || 0) - dt); const held = p.fx.some(f => f.id === 'hold') || p.stun > 0;
-  let mx = I.mx, my = I.my; if (G.cut) { mx = my = 0; I.jumpTap = false; } if (G.crow) { G.crow.mx = mx; G.crow.flap = G.crow.flap || !!I.jumpTap; mx = my = 0; I.jumpTap = false; } const mag = Math.min(1, Math.hypot(mx, my)); if (mag > 1e-3) { mx /= Math.max(1, Math.hypot(I.mx, I.my)); my /= Math.max(1, Math.hypot(I.mx, I.my)); }
+  let mx = I.mx, my = I.my; if (G.cut) { mx = my = 0; I.jumpTap = false; } if (p.seat) { if (Math.hypot(mx, my) > .3 || I.jumpTap) { X.stand?.(); I.jumpTap = false; } else { mx = my = 0; p.x = p.seat.x; p.z = p.seat.z; p.yaw = p.seat.yaw; p.vx = p.vz = 0; } } if (G.crow) { G.crow.mx = mx; G.crow.flap = G.crow.flap || !!I.jumpTap; mx = my = 0; I.jumpTap = false; } const mag = Math.min(1, Math.hypot(mx, my)); if (mag > 1e-3) { mx /= Math.max(1, Math.hypot(I.mx, I.my)); my /= Math.max(1, Math.hypot(I.mx, I.my)); }
   const a = G.camYaw, dx = -Math.sin(a) * my + Math.cos(a) * mx, dz = -Math.cos(a) * my - Math.sin(a) * mx, enc = R.carried() > R.carryMax(), ath = R.sk('athletics');
   if (I.sneakTap && !p.swim && !p.ride) { p.sneak = !p.sneak; X.sfx?.('ui'); } if (p.swim || p.ride) p.sneak = false;
   const sprint = !p.ride && I.sprint && mag > .5 && p.st > 1 && !enc && !p.sneak && !p.blocking && !p.act && !p.aim && p.grounded;
@@ -158,7 +158,7 @@ function updatePlayer(dt) {
   if (sprint && moved > 0) p.st = Math.max(0, p.st - dt * 8.5 * (R.hasPerk('athletics', 1) ? .7 : 1)); if (p.swim && !(R.fxP('waterBr') > 0)) p.st = Math.max(0, p.st - dt * 1.5);
   if (p.swim && p.st <= 0) { p.drownT = (p.drownT || 0) + dt; if (p.drownT > 1) { p.drownT = 0; X.toast?.('You are going under.', 'warn', 'drown'); C.damage(null, p, 6, { el: 'water' }); } }
   if ((!sprint || R.hasPerk('athletics', 4)) && !p.blocking && !p.act && !p.aim && !p.swim && !p.glide) p.st = Math.min(mst, p.st + dt * (8 + mst * .04) * (R.hasPerk('light', 1) && R.armorKinds().light ? 1.3 : 1) * (p.st <= 0 ? .5 : 1));
-  p.mp = Math.min(mmp, p.mp + dt * (.5 + mmp * .012)); if (!(G.combatT > 0)) p.hp = Math.min(mhp, p.hp + dt * (.25 + mhp * .002)); p.hp = Math.min(p.hp, mhp); p.st = Math.min(p.st, mst);
+  p.mp = Math.min(mmp, p.mp + dt * (.5 + mmp * .012) * (1 + (R.at('wil') - 40) * .015) * (X.needK?.('mpr') ?? 1)); if (!(G.combatT > 0) && (X.needK?.('hpr') ?? 1) > 0) p.hp = Math.min(mhp, p.hp + dt * (.25 + mhp * .002)); p.hp = Math.min(p.hp, mhp); p.st = Math.min(p.st, mst);
   if (p.bound) { p.bound.t -= dt * (G.combatT > 0 && R.hasPerk('binding', 4) ? 0 : 1); if (p.bound.t <= 0) { p.bound = null; X.regear(); X.toast?.('The bound blade fades.'); } }
   if (p.fx.some(f => f.id === 'invis') && (p.act?.swing)) p.fx = p.fx.filter(f => f.id !== 'invis');
   if (G.fishing) { G.fishing.t -= dt; if (G.fishing.t <= 0) { const fl = G.fishing; G.fishing = null; if (fl.big && Math.random() < .12) { X.toast?.('Something takes the line, and then the rest of it, and has a look at you. It has a lot of eye.', 'warn'); V.splash(p.x, 0, p.z + 2.5, 16); X.sfx?.('splash'); G.shake = Math.max(G.shake || 0, .5); riseThing(p.x + Math.sin(p.yaw) * 8.5, p.z + Math.cos(p.yaw) * 8.5); }
@@ -252,7 +252,7 @@ export function focusInfo(f) {
     case 'container': return { name: o.name, verb: lv || 'Open', red: owned(o) }; case 'celldoor': return { name: o.name, verb: lv || 'Pass', red: !!lk && !lk.key };
     case 'item': { const it = ITEMS[o.item]; return { name: it.name + (o.n > 1 ? ` (${o.n})` : ''), verb: owned(o) ? 'Steal' : 'Take', red: owned(o), val: it.val }; }
     case 'plant': { const pl = PLANTS[o.plant.kind]; return { name: pl.n, verb: owned(o) ? 'Steal' : pl.tool ? 'Mine' : 'Pick', red: owned(o) }; }
-    case 'bed': return { name: o.name, verb: 'Sleep', red: owned(o) && !o.rent }; case 'station': return { name: o.name, verb: 'Use' }; case 'waystone': return { name: o.name, verb: S.world.ways[o.id] ? 'Travel' : 'Touch' };
+    case 'bed': return { name: o.name, verb: 'Sleep', red: owned(o) && !o.rent }; case 'seat': return { name: o.name, verb: 'Sit' }; case 'station': return { name: o.name, verb: 'Use' }; case 'waystone': return { name: o.name, verb: S.world.ways[o.id] ? 'Travel' : 'Touch' };
     case 'well': return { name: o.name, verb: 'Drink' }; case 'shrine': return { name: o.name, verb: 'Pray' }; case 'board': return { name: o.name, verb: 'Read' }; case 'lamp': return { name: o.name, verb: S.world.lampsOut[o.id] ? 'Light' : 'Snuff' };
     case 'dig': return { name: o.name, verb: 'Dig' };
     case 'touch': return { name: o.name, verb: o.verb || 'Touch' };
@@ -271,7 +271,7 @@ export function interact() {
   if (f.ent) { const e = f.ent; if (e.dead) return X.loot?.(e); if (e.yielded) return X.loot?.(e, true); if (e.def?.catchme) { p.act = { name: 'pickup', t: 0, dur: .35, hitU: 2 }; emit('grab', e); return; } if (e.def?.pet) { e.yaw = Math.atan2(p.x - e.x, p.z - e.z); e.an.speed = 0; if (e.ai) { e.ai.wx = null; e.ai.t = 3; } p.act = { name: 'pickup', t: 0, dur: .45, hitU: 2 }; bark(e, pick(e.def.pet)); X.sfx?.('ui'); emit('pat', e); return; } if (e.def?.mount) return p.ride === e ? getDown() : rideUp(e); if (e.t !== 'npc') return; if (p.sneak && !e.sees) return X.pickpocket?.(e); if (e.asleep) { e.asleep = false; e.pose = { ...e.pose, sleep: false }; bark(e, 'Mm? What?'); return; }
     e.talking = true; e.an.speed = 0; p.an.speed = 0; e.yaw = Math.atan2(p.x - e.x, p.z - e.z); p.yaw = Math.atan2(e.x - p.x, e.z - p.z); e.model.root.rotation.y = e.yaw; p.model.root.rotation.y = p.yaw; emit('talk', e.key); return X.talk?.(e); }
   const o = f.ob, lk = (o.kind === 'door' || o.kind === 'container' || o.kind === 'celldoor') ? lockState(o) : null;
-  if (p.ride && (o.kind === 'boat' || o.kind === 'climb' || o.kind === 'bed')) getDown(true);      // Thursday does not sail, climb or sleep indoors
+  if (p.ride && (o.kind === 'boat' || o.kind === 'climb' || o.kind === 'bed' || o.kind === 'seat')) getDown(true); if (o.kind === 'seat') return X.sit?.(o);      // Thursday does not sail, climb or sleep indoors
   if (o.kind === 'door' && o.web && !S.world.flags[o.web]) { const lit = R.isEquipped('torch') || R.isEquipped('lantern') || S.spells.some(k => ['spark', 'firebolt', 'fireball', 'firespirit'].includes(k)); if (!lit) { X.toast?.('Webbed shut, thick as rope. It would burn, if you had a flame.', 'warn'); X.sfx?.('deny'); return; }
     S.world.flags[o.web] = 1; for (let k = 0; k < 10; k++) V.fire(o.x + (Math.random() - .5) * 2, o.y + .4 + Math.random() * 2.2, o.z - .3, .8); if (G.cell.oakWeb) G.cell.oakWeb.visible = false; X.sfx?.('fire'); X.toast?.('The webs go up like paper.', 'quest'); return; }
   if (o.kind === 'door' && o.rubble && !S.world.flags[o.rubble]) { if (!S.inv.some(e => ITEMS[e.id].tool === 'pick')) { X.toast?.('Caved in. A pickaxe and an hour would shift it.', 'warn'); X.sfx?.('deny'); return; }
@@ -446,7 +446,14 @@ function haulUp() {
 export function passTime(hours, sleeping, quiet) {
   const p = G.player; if (p.ride) getDown(true); S.clock += hours * 60; const f = sleeping ? Math.min(1, hours / 6) : Math.min(1, hours / 24);
   p.hp = Math.min(R.maxHp(), p.hp + R.maxHp() * f); p.mp = Math.min(R.maxMp(), p.mp + R.maxMp() * Math.min(1, hours / 4)); p.st = R.maxSt(); p.fx = p.fx.filter(q => q.t > hours * 120);
-  if (!quiet) { for (const e of G.ents.slice()) if (e !== p) removeEnt(e); for (const s of SPAWNS) s.ents = null; populate(G.cell); refreshPlants(); syncPots(G.cell); R.save(); } emit('time', hours);
+  if (!quiet) { for (const e of G.ents.slice()) if (e !== p) removeEnt(e); for (const s of SPAWNS) s.ents = null; populate(G.cell); refreshPlants(); syncPots(G.cell); R.save(); } emit('time', hours, sleeping);
+}
+// back from the dead: a cot in the Temple, half a day later, a donation lighter
+export function reviveAtTemple(lost) {
+  const p = G.player; S.gold = Math.max(0, S.gold - lost); p.dead = false; p.deadT = 0; p.act = null; p.glide = false; p.barrel = false; p.boat = false; if (S.world.boat) S.world.boat.on = false; if (p.ride) getDown(true); p.fx = []; G.combatT = 0; G.threat = false; G.lockOn = null;
+  for (const e of G.ents) if (e.ai?.tgt === p) { e.ai.tgt = null; e.ai.alertT = 0; if (e.t !== 'npc') e.hostilePC = false; }
+  S.clock += 12 * 60; S.stats.deaths = (S.stats.deaths || 0) + 1; enterCell(BUILDINGS.temple ? 'in_temple' : 'vale'); p.hp = R.maxHp() * .5; p.mp = R.maxMp() * .5; p.st = R.maxSt();
+  X.toast?.(`You wake in the Temple. ${lost} coin to the Four.`); emit('revived'); R.save();
 }
 export function refreshPlants() { for (const ch of chunks) if (ch.built) for (const pl of ch.plants) if (pl.mesh) pl.mesh.visible = !X.picked(pl.id); }
 
@@ -457,7 +464,7 @@ const glance = e => { const ph = e.x * 1.3 + e.z * .7; return Math.sin(G.time * 
 let tA = 0, tB = 0, tSave = 60, tSmoke = 0, tFire = 0, tWind = 2;
 function animEnt(e, dt) {
   const m = e.model, st = e.ast || (e.ast = {}), p = G.player; st.speed = e.an.speed; st.dead = e.dead ? Math.min(1, e.deadT / .55) : 0; st.act = e.act ? { name: e.act.name, u: Math.min(1, e.act.t / e.act.dur) } : null; st.hurt = e.hurt;
-  if (e === p) { st.work = G.busk ? 'fiddle' : null; st.sneak = p.sneak; st.block = p.blocking; st.air = !p.grounded && !p.swim; st.swim = p.swim; st.aim = p.aim || 0; st.mood = null; st.ride = p.ride ? .36 : 0; if (p.ride) st.air = false; st.glide = !!p.glide; if (p.glide) st.air = false; const t = G.lockOn || G.focus?.ent || G.focus?.ob; st.look = t && t !== p && !G.menu ? lookAt(p, t, 9) : 0; if (!st.look && p.an.speed < .1 && !p.act && !p.swim) st.look = glance(p); }
+  if (e === p) { st.work = G.busk ? 'fiddle' : p.gesture ? p.gesture.name : null; st.sit = !!p.seat; st.sneak = p.sneak; st.block = p.blocking; st.air = !p.grounded && !p.swim; st.swim = p.swim; st.aim = p.aim || 0; st.mood = null; st.ride = p.ride ? .36 : 0; if (p.ride) st.air = false; st.glide = !!p.glide; if (p.glide) st.air = false; const t = G.lockOn || G.focus?.ent || G.focus?.ob; st.look = t && t !== p && !G.menu ? lookAt(p, t, 9) : 0; if (!st.look && p.an.speed < .1 && !p.act && !p.swim) st.look = glance(p); }
   else { const busy = e.ai.tgt || e.goal || e.ai.alertT > 0 || e.dead; st.talk = e.talking; st.work = busy ? null : e.pose?.act && e.pose.act !== 'sit' ? e.pose.act : e.work || null; st.sit = !busy && e.pose?.act === 'sit'; st.sleep = e.asleep && !e.dead; st.bedY = .52; st.graze = e.ai.graze && !e.ai.tgt; st.air = !!e.fly; st.aim = e.act?.name === 'shoot' ? 1 : 0; st.mood = e.yielded ? 'hurt' : e.ai.tgt ? 'angry' : null;
     st.look = m.kind !== 'human' || busy || e.asleep ? 0 : e.sees || e.talking ? lookAt(e, p, 7) : !st.work && !st.sit && e.an.speed < .1 ? glance(e) : 0;
     if ((st.work === 'sing' || st.work === 'fiddle') && Math.random() < dt * 1.5 && dist(e, p) < 40) { V.note(e.x, e.y + 2, e.z); if (Math.random() < .3) X.sfx?.(st.work === 'fiddle' ? 'fiddle' : 'sing'); } }

@@ -95,7 +95,7 @@ export function initInput() {
 // ---------- HUD ----------
 let hotDirty = true, lastFocus = undefined, lastClock = '', fxT = 0, lastW = {}, cmpCtx = null;
 export const markHot = () => { hotDirty = true; };
-export const MAPN = { halwick: 'Halwick', hollin: 'Little Hollin', graveyard: 'The Old Graveyard', mill: "Haskett's Mill", tower: "Ashlar's Tower", raid: 'The Gilt Camp', ossuary: 'The Ossuary', folly: "Thorne's Folly", dock: 'Dunmere Dock', stones: 'The Standing Stones', varr: 'The Varr Camp', grael: 'The Grael Traders', sallow: 'The Marsh Lamps', shrine: 'Shrine of the Four', wolfden: 'A Wolf Den', hollowoak: 'The Hollow Oak', mines: 'The Mines under the Waste', islet: "Pearler's Rock", beastgraves: 'The Beast-Graves' };
+export const MAPN = { halwick: 'Halwick', hollin: 'Little Hollin', graveyard: 'The Old Graveyard', mill: "Haskett's Mill", tower: "Harron's Tower", raid: 'The Gilt Camp', ossuary: 'The Ossuary', folly: "Gharro's Folly", dock: 'Dunmere Dock', stones: 'The Standing Stones', varr: 'The Varr Camp', grael: 'The Grael Traders', sallow: 'The Marsh Lamps', shrine: 'Shrine of the Four', wolfden: 'A Wolf Den', hollowoak: 'The Hollow Oak', mines: 'The Mines under the Waste', islet: "Pearler's Rock", beastgraves: 'The Beast-Graves' };
 export const placeName = k => MAPN[k] || k;
 X.found = k => { X.toast(`Found: ${placeName(k)}`, 'quest'); X.sfx?.('quest'); };
 const setW = (id, v) => { v = Math.round(clamp(v, 0, 1) * 200) / 2; if (lastW[id] !== v) { lastW[id] = v; $(id).style.width = v + '%'; } };
@@ -121,7 +121,7 @@ X.hud = dt => {
   const f = G.focus, fk = f ? (f.ent ? f.ent.id + (f.ent.dead ? 'd' : '') + (p.sneak ? 's' : '') : (f.ob.id || f.ob.cid || f.ob.name) + (f.ob.gone ? 'g' : '')) + '|' + (G.menu ? 1 : 0) : 'none' + (G.menu ? 1 : 0);
   const pr = $('prompt'); if (fk !== lastFocus || (f && (G.time * 2 | 0) !== (lastW.pt | 0))) { lastFocus = fk; lastW.pt = G.time * 2; const info = !G.menu && Gm.focusInfo(f); if (!info) pr.classList.add('hide'); else { pr.classList.remove('hide'); pr.classList.toggle('red', !!info.red); pr.innerHTML = `<b>${esc(info.name)}</b><span>${G.touch ? '' : '<kbd>E</kbd>'}<em>${esc(info.verb)}</em>${info.sub ? ' · ' + esc(info.sub) : ''}${info.val ? ` · worth ${info.val}` : ''}</span>`; } }
   if (hotDirty) buildHot();
-  fxT -= dt; if (fxT <= 0) { fxT = .5; const seen = {}; let h = ''; for (const q of p.fx) { if (seen[q.id]) continue; seen[q.id] = 1; const e = EFFECTS[q.id]; if (!e) continue; h += `<span class="${e.bad ? 'bad' : ''}">${e.n} ${q.t > 60 ? Math.round(q.t / 60) + 'm' : Math.ceil(q.t) + 's'}</span>`; } if (S.lvlReady) h += '<span>Rest to level up</span>'; if (R.carried() > R.carryMax()) h += '<span class="bad">Overloaded</span>'; if (S.poisoned) h += '<span>Blade poisoned</span>'; $('fxrow').innerHTML = h; hotDirty = true; }
+  fxT -= dt; if (fxT <= 0) { fxT = .5; const seen = {}; let h = ''; for (const q of p.fx) { if (seen[q.id]) continue; seen[q.id] = 1; const e = EFFECTS[q.id]; if (!e) continue; h += `<span class="${e.bad ? 'bad' : ''}">${e.n} ${q.t > 60 ? Math.round(q.t / 60) + 'm' : Math.ceil(q.t) + 's'}</span>`; } if (S.lvlReady) h += '<span>Rest to level up</span>'; h += X.needChips?.() || ''; if (R.carried() > R.carryMax()) h += '<span class="bad">Overloaded</span>'; if (S.poisoned) h += '<span>Blade poisoned</span>'; $('fxrow').innerHTML = h; hotDirty = true; }
   drawCompass(); updateBubbles(dt);
 };
 export function showHud(on) { $('hud').classList.toggle('hide', !on); }

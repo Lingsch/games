@@ -13,7 +13,7 @@ export const BEASTS = {
   ratking: 'The Rat King. Is that a crown? That is a tin.', deer: 'A deer. Pretty. Runs off. Like most pretty things, Tusk says.', rabbit: 'A rabbit. I have drawn a rabbit before. Now it is official.',
   chicken: 'A chicken. Not angry. Yet.', sheep: 'A sheep. Colm counts them. I counted them once and that was enough.', dog: 'A dog. Good dog. Probably.',
   muddle: 'Muddle! He goes in twice, because he is good.', pony: 'Thursday. He looks as if he knows something.', greasepig: 'The greased piglet. Did you catch him? Do not tell me. I want it to be a mystery.',
-  gilthound: 'Gilt, Thorne\'s hound. He has nicer teeth than Thorne.', drowned: 'A drowned dead. Wet. Wrong. I am writing it fast.', risen: 'A risen villager. Somebody\'s uncle, probably.',
+  gilthound: 'Gilt, Gharro\'s hound. He has nicer teeth than Gharro.', drowned: 'A drowned dead. Wet. Wrong. I am writing it fast.', risen: 'A risen villager. Somebody\'s uncle, probably.',
   skeleton: 'War-dead. Tusk says they were people once. I say they were people a long time ago.', skelarcher: 'War-dead with a bow. Worse.', wraith: 'A wraith. You cannot see through the picture, but nearly.',
   widow: 'The Lantern Widow. She looks sad. I am giving her a nice page.', inkwraith: 'The Inkwraith. It looks like a spill.', tatters: 'Mister Tatters. A scarecrow that WALKS. Hartley should have used more nails.',
   sapling: 'A walking sapling. Nettle says they are angry about the oak. Fair.', oldtom: 'Old Tom with the spade. Ned says hello. Not to Tom. To you.', firespirit: 'A fire spirit. Hot. That is all I have.',
@@ -46,7 +46,7 @@ topic('brin', 'How is the book?', () => st('beasts') === 10 && !fresh().length, 
 });
 const HINT = { wolf: 'a wolf', greymane: 'Old Greymane', grimtooth: 'Grimtooth', boar: 'a tusker', bristle: 'Old Mother Bristle', bear: 'a cave bear', redeye: 'Old Redeye', spider: 'a cellar spider', bigspider: 'the Web-Mother', stinger: 'a stinger',
   angryhen: 'an angry hen. Do not ask me how you get one of those', rat: 'a rat', ratking: 'the Rat King', deer: 'a deer', rabbit: 'a rabbit', chicken: 'a chicken', sheep: 'a sheep', dog: 'a dog', muddle: 'Muddle', pony: 'Thursday', greasepig: 'the greased piglet',
-  gilthound: 'Thorne\'s hound', drowned: 'a drowned dead', risen: 'a risen villager', skeleton: 'any war-dead', skelarcher: 'a war-dead archer', wraith: 'a wraith', widow: 'the Lantern Widow', inkwraith: 'the Inkwraith', tatters: 'Mister Tatters', sapling: 'a walking sapling',
+  gilthound: 'Gharro\'s hound', drowned: 'a drowned dead', risen: 'a risen villager', skeleton: 'any war-dead', skelarcher: 'a war-dead archer', wraith: 'a wraith', widow: 'the Lantern Widow', inkwraith: 'the Inkwraith', tatters: 'Mister Tatters', sapling: 'a walking sapling',
   oldtom: 'Old Tom', firespirit: 'a fire spirit', bird_crow: 'crows', bird_sparrow: 'sparrows', bird_duck: 'ducks' };
 const hint = k => HINT[k] || 'that one';
 const R_hasBox = () => (S.inv || []).some(e => e.id === 'x_picto') || (S.pics || []).length > 0;
