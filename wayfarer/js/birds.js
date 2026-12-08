@@ -65,10 +65,11 @@ function meshes() {
 const flocks = [];
 let tSpawn = 3, cellId = null;
 const _m = new THREE.Matrix4(), _w = new THREE.Matrix4(), _o = new THREE.Matrix4(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _e = new THREE.Euler(0, 0, 0, 'YXZ'), _e2 = new THREE.Euler(), _p = new THREE.Vector3(), _p2 = new THREE.Vector3(), _s = new THREE.Vector3(), _s2 = new THREE.Vector3();
-const town = (x, z) => Math.abs(x) < 50 && Math.abs(z) < 50;
+const town = (x, z) => Math.abs(x) < 41 && Math.abs(z) < 41;      // inside the walls
 const water = () => G.cell.water ?? -99;
 const wet = (x, z) => G.cell.hgt(x, z) < water() - .6;
 const surf = (x, z) => Math.max(G.cell.hgt(x, z), water());
+const dry = (x, z) => G.cell.hgt(x, z) > water() + .05;
 const night = () => { const h = hourOf(); return h >= 20.5 || h < 5.2; };
 function spotOK(k, x, z) {
   const c = G.cell; if (Math.abs(x) > 385 || Math.abs(z) > 385) return false;
@@ -132,12 +133,12 @@ function fall(b, dt) {
   const gr = surf(b.x, b.z); if (b.y <= gr) { b.y = gr; b.dead = true; downed(b); }
 }
 function downed(b) {      // what is left of it, where it came down (a duck in the water drifts to the nearest bank, or into the boat)
-  const k = b.f.k, p = G.player; V.burst?.(b.x, b.y + .2, b.z, k === 'crow' ? 0x30303a : k === 'sparrow' ? 0x8a6444 : 0xa09070, 8, 1.6);
+  const k = b.f.k, p = G.player; V.burst?.(b.x, b.y + .2, b.z, k === 'crow' ? [.2, .2, .24] : k === 'sparrow' ? [.55, .4, .27] : [.63, .56, .44], 8, 1.6);
   if (k === 'sparrow') return;
   const id = k === 'crow' ? 'x_crowfeather' : 'f_duck', n = k === 'crow' ? 1 + (Math.random() < .5 ? 1 : 0) : 1;
-  if (!wet(b.x, b.z)) { dropItem(id, n, b.x, b.z, true); return; }
+  if (dry(b.x, b.z)) { dropItem(id, n, b.x, b.z, true); return; }
   if (p.boat && Math.hypot(b.x - p.x, b.z - p.z) < 30) { R.addItem(id, n); X.toast?.('You fish it out of the water.', 'loot'); return; }
-  const a = Math.atan2(p.x - b.x, p.z - b.z); for (let d = 1; d < 70; d++) { const x = b.x + Math.sin(a) * d, z = b.z + Math.cos(a) * d; if (!wet(x, z)) { dropItem(id, n, x, z, true); return; } }
+  const a = Math.atan2(p.x - b.x, p.z - b.z); for (let d = 1; d < 70; d++) { const x = b.x + Math.sin(a) * d, z = b.z + Math.cos(a) * d; if (dry(x, z)) { dropItem(id, n, x, z, true); return; } }
 }
 function hit(b, vx, vy, vz, how) {
   const f = b.f, flying = b.st === 'fly'; b.st = 'fall'; b.vx = vx * .06; b.vz = vz * .06; b.vy = Math.max(0, vy * .06) + 1;
@@ -201,4 +202,5 @@ function tick(dt) {
 on('enter', () => { flocks.length = 0; tSpawn = 2; });
 const t0 = X.questTick; X.questTick = dt => { t0?.(dt); tick(dt); };
 X.birdsInView = seen => { const out = []; for (const f of flocks) for (const b of f.birds) { if (b.dead) continue; const d = seen(b.x, b.y + .2, b.z, 45); if (d >= 0) { out.push([f.k, d]); break; } } return out; };
+X.birdScare = (x, z, r) => { for (const f of flocks.slice()) if (Math.hypot(f.x - x, f.z - z) < r) startle(f, x, z); };
 X.birdTest = { flocks, spawn: spawnFlock, startle, threat, spotOK, findSpot, draw, mesh: () => MESH };

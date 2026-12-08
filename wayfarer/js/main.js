@@ -10,6 +10,8 @@ import './work.js';
 import './life.js';
 import './picto.js';
 import './birds.js';
+import './archery.js';
+import './storm.js';
 import './audio.js';
 
 const fade = $('fade');
