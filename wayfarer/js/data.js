@@ -95,7 +95,7 @@ I('w_shovel', { name: 'Shovel', type: 'weapon', wtype: 'hammer', dmg: 6, spd: .8
 I('w_hoe', { name: 'Hoe', type: 'weapon', wtype: 'hammer', dmg: 5, spd: .85, reach: 1.8, wt: 5, val: 4, sk: 'hafted', twoH: 1, look: { type: 'hoe' } });
 I('t_pick', { name: 'Pickaxe', type: 'weapon', wtype: 'axe', dmg: 7, spd: .8, reach: 1.5, wt: 9, val: 12, sk: 'hafted', look: { type: 'pick' }, tool: 'pick' });
 I('w_sword_thorne', { name: 'Gilded Hand', type: 'weapon', wtype: 'sword', dmg: 19, spd: 1.08, reach: 1.8, wt: 7, val: 900, sk: 'blade', look: { type: 'sword', col: 0xffe9a0, trim: 0xffc830 }, unique: 1 });
-I('arrow_iron', { name: 'Iron Arrow', type: 'ammo', dmg: 6, wt: .1, val: 1 }); I('arrow_silver', { name: 'Silver Arrow', type: 'ammo', dmg: 9, wt: .1, val: 5, silver: 1 });
+I('arrow_iron', { name: 'Iron Arrow', type: 'ammo', dmg: 6, wt: .1, val: 1 }); I('arrow_silver', { name: 'Silver Arrow', type: 'ammo', dmg: 9, wt: .1, val: 5, silver: 1 }); I('arrow_crow', { name: 'Crow-Fletched Arrow', type: 'ammo', dmg: 8, wt: .1, val: 3, flat: 1, d: 'Black-fletched. They fly truer than they have any right to.' });
 // armor: slot, cls, ar
 const A = (id, name, slot, cls, ar, wt, val, look, x = {}) => I(id, { name, type: 'armor', slot, cls, ar, wt, val, look, ...x });
 A('a_cap', 'Leather Cap', 'head', 'light', 3, 1.5, 12, { type: 'cap', col: 0x7a5232 }); A('a_jerkin', 'Leather Jerkin', 'chest', 'light', 8, 6, 30, { cls: 'light', col: 0x8a5a34 }); A('a_breeches', 'Leather Breeches', 'legs', 'light', 4, 3, 18, { col: 0x6a4a2e });
@@ -148,6 +148,8 @@ M('x_strainer', 'Kettle With No Bottom', 3, 1, { d: 'Ambrose Pellow sold these a
 M('x_glider', "Hobb's Glider", 130, 3, { use: 'glider', d: 'A bed sheet, four sticks and nerve. Jump off something high, then jump again in the air to open it (or use it from the hotbar); again to let go. It costs breath, and goes better with the wind behind you.' });
 M('x_crowfeather', 'Crow Feather', 3, .01, { d: 'Black, and a little oily. Granny Wenlow pays for these, and will not say what for.' }); F('f_duck', 'Wild Duck', [['stam', 10, 0]], 7, 1.2, { raw: 1 }); F('f_roastduck', 'Roast Duck', [['heal', 3, 30], ['fortSt', 25, 300]], 18, 1);
 M('x_lostmarble', "One of Pip's Marbles", 1, .02, { d: 'Glass, with a twist of colour in it. Somebody small loved it very much, and named it.' });
+M('x_bell', 'The Dunmere Bell', 60, 25, { d: "Bronze gone green, with the chapel's name round the rim. A fish lived in it for sixty years and was not consulted." });
+M('x_windreed', 'Wind-Reed', 40, .1, { use: 'reed', d: 'A Sallow reed pipe, cut on the slant. Look the way you want the wind to go, and blow. It stays turned until somebody blows again.' });
 M('x_throwstick', 'Varr Throwing-Stick', 30, .6, { use: 'throw', d: 'Varr hunters take birds with it. Throw it level and it comes back to where you are, not where you were.' });
 M('x_flint', 'Flint and Steel', 8, .3, { use: 'camp', d: 'Strike it over firewood and you have a fire. Out of doors, and not in the rain.' });
 M('x_barrel', 'An Empty Barrel', 4, 8, { use: 'barrel', d: "Somebody's apple barrel, empty, and big enough to get into. Nobody looks twice at a barrel." });

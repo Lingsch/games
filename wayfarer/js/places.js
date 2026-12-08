@@ -5,7 +5,7 @@ import { G, S, X, TAU, clamp, mulberry32, strSeed, hash2 } from './core.js';
 import { GB, shade, mix } from './geo.js';
 import { M, toonMat } from './toon.js';
 import { TILE } from './atlas.js';
-import { hgt, flat, paintGround, clears, CGrid, ROADS, BRIDGE, addPlant, PR, WH, plantMesh, roadDist, LAKE } from './world.js';
+import { hgt, flat, paintGround, clears, CGrid, ROADS, BRIDGE, addPlant, PR, WH, plantMesh, roadDist, LAKE, slopeAt } from './world.js';
 import { ITEMS } from './data.js';
 import { weaponMesh, shieldMesh } from './chars.js';
 import { buildBeast } from './creatures.js';
@@ -141,6 +141,8 @@ export function itemMesh(id) {
   if (it.type === 'weapon') { const m = weaponMesh(it.look, M.char); m.rotation.z = Math.PI / 2; m.position.y = .04; const g = new THREE.Group(); g.add(m); return g; }
   if (it.type === 'shield') { const m = shieldMesh(it.look, M.char); m.rotation.x = -Math.PI / 2 + .2; m.position.y = .1; const g = new THREE.Group(); g.add(m); return g; }
   if (id === 'x_star') { gb.ico(.17, 1, { p: [0, .2, 0], col: 0xfff2a8 }); for (let i = 0; i < 5; i++) { const a = i * 1.2566; gb.cone(.06, .26, 4, { p: [Math.cos(a) * .2, .2, Math.sin(a) * .2], r: [0, -a, -Math.PI / 2], col: 0xffe070 }); } return gb.mesh(M.flat); }      // still warm: drawn always lit
+  else if (id === 'x_bell') { gb.lathe([[.02, .66], [.15, .64], [.21, .55], [.24, .38], [.28, .2], [.37, .06], [.4, 0], [.3, .01]], 14, { col: [0x3f7a62, 0x7ab894] }); gb.torus(.07, .02, 4, 10, { p: [0, .69, 0], col: 0x3f6a52 }); }
+  else if (id === 'x_windreed') { gb.cyl(.022, .026, .42, 6, { p: [0, .03, 0], r: [Math.PI / 2, 0, 0], col: [0x8a9a4a, 0xc8d488] }); for (let i = 0; i < 3; i++) gb.box(.012, .03, .03, { p: [0, .055, -.08 + i * .07], col: 0x3a3a2a }); }
   else if (id === 'x_throwstick') { gb.push(0, .04, 0); gb.box(.5, .05, .1, { p: [.2, 0, 0], col: [0x7a5230, 0x9a7048] }); gb.box(.46, .05, .1, { p: [-.04, 0, .19], r: [0, -1.25, 0], col: [0x7a5230, 0x9a7048] }); gb.pop(); }
   else if (id === 'x_barrel') { gb.push(0, 0, 0, 0, .5); gb.lathe([[.02, 0], [.36, 0], [.45, .32], [.48, .6], [.45, .88], [.36, 1.18], [.02, 1.18]], 12, { col: [0x8a5e34, 0xa8784a] }); gb.pop(); }
   else if (id === 'x_stick') { gb.cyl(.025, .03, .62, 5, { p: [0, .03, 0], r: [Math.PI / 2, 0, 0], col: [0x6a4a2a, 0x8a6a42] }); gb.cyl(.015, .02, .2, 4, { p: [.06, .03, .12], r: [Math.PI / 2, -.6, 0], col: 0x7a5a36 }); }
@@ -385,6 +387,16 @@ function buildCountry() {
   // the roads: lamps (the Lantern Compact's work), signposts, and the closed passes
   let li = 0; for (const rd of ROADS.slice(0, 4)) { let acc = 20; for (let i = 0; i < rd.p.length - 1; i++) { const [ax, az] = rd.p[i], [bx, bz] = rd.p[i + 1], L = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / L, uz = (bz - az) / L;
       while (acc < L) { const x = ax + ux * acc - uz * 3.4, z = az + uz * acc + ux * 3.4; if (Math.max(Math.abs(x), Math.abs(z)) < WH - 30 && Math.hypot(x, z) > 60 && hgt(x, z) > .8) lamp(x, z, Math.atan2(uz, -ux) + Math.PI / 2 + Math.PI, 'road' + li++); acc += 44; } acc -= L; } }
+  // washing out on the line in Little Hollin and at the farms, flapping in the wind
+  { const gw = cell.gb, COLS = [0xf4f0e4, 0xd0402e, 0x3a6ac8, 0xf0c030, 0xe8e0c8, 0x6aa84a];
+    for (const k of ['hollin', 'farmN', 'farmW', 'farmS']) { const s = cell.spots[k]; if (!s) continue;
+      for (let tr = 0; tr < 40; tr++) { const a = tr * 2.1 + 1, r = 8 + (tr % 5) * 3, x = s.x + Math.sin(a) * r, z = s.z + Math.cos(a) * r, ry = a + Math.PI / 2, dx = Math.cos(ry) * 2.2, dz = -Math.sin(ry) * 2.2;
+        if (s.px !== undefined && Math.abs(x - s.px) < 12 && Math.abs(z - s.pz) < 12) continue;      // not over the crops
+        if ([[x - dx, z - dz], [x, z], [x + dx, z + dz]].some(([qx, qz]) => cell.col.resolve({ x: qx, z: qz }, .7) || hgt(qx, qz) < .6 || roadDist(qx, qz) < 2.2 || slopeAt(qx, qz) > .5)) continue;
+        gw.push(x, hgt(x, z), z, ry); for (const sx of [-2.2, 2.2]) gw.cyl(.05, .06, 2, 5, { p: [sx, 1, 0], col: WOOD });
+        gw.box(4.4, .02, .02, { p: [0, 1.92, 0], col: 0xd8d0c0 });
+        for (let i = 0; i < 5; i++) { const w = .45 + hash2(tr, i, 3) * .3, hh = .5 + hash2(i, tr, 4) * .35; gw.box(w, hh, .02, { p: [-1.7 + i * .85, 1.9 - hh / 2, 0], col: COLS[(i + tr + k.length) % COLS.length], sway: .6 }); }
+        gw.pop(); for (const sx of [-2.2, 2.2]) cell.col.add({ x: x + Math.cos(ry) * sx, z: z - Math.sin(ry) * sx, r: .12, low: true }); clears.push({ x, z, r: 3.5 }); cell.spots['wash_' + k] = { x, z }; break; } } }
   for (const [x, z, ry, say] of [[-5, -150, 0, 'SOUTH, Halwick. EAST, the Old Graveyard. NORTH, the pass, which is shut.'], [-156, 26, 1, "EAST, Halwick. WEST, Little Hollin. SOUTH, Haskett's Mill."], [196, 6, 2, "WEST, Halwick. NORTH, Ashlar's Tower. EAST, the pass, which is shut. Somebody has added, with a knife: AND RAIDERS."], [6, 122, 0, 'NORTH, Halwick. SOUTH-WEST, Dunmere Dock. SOUTH, the pass, which is shut.'], [-218, 40, 2, 'LITTLE HOLLIN. EAST, Halwick. SOUTH-WEST, Granny Wenlow. WEST, the Varr, who do not hold with signs.'], [296, 36, 1, 'EAST, the pass, which is shut. The board that pointed south-west has been taken off with an axe.'], [-8, -232, 1, 'SOUTH, Halwick. NORTH, the pass, which is shut. NORTH-EAST: nothing. There is nothing up there. Go home.']]) { stat(P.signpost, x, z, ry, .15); cell.objs.push({ kind: 'touch', id: 'sign', verb: 'Read', x, y: hgt(x, z), z, r: 2.1, name: 'A Signpost', say }); }
   for (const [x, z, ry, nm] of [[0, -384, 0, 'north, to the Blighted Wastes'], [384, 20, Math.PI / 2, 'east, to Saltmarrow and the coast'], [60, 384, Math.PI, 'south, to the Kilnlands'], [-384, 40, -Math.PI / 2, 'west, to the Ironbark Weald']]) { const gb = cell.gb, y = yOf(x, z); gb.push(x, y - .2, z, ry);
     for (let k = -4; k <= 4; k++) { if (k === 0) continue; gb.cyl(.3, .36, 5 + (k & 1) * .5, 6, { p: [k * 1.0 + (k > 0 ? 1.2 : -1.2), 2.5, 0], col: WOOD, tile: TILE.bark, uvS: .6 }); gb.cone(.3, .8, 6, { p: [k * 1.0 + (k > 0 ? 1.2 : -1.2), 5.4 + (k & 1) * .5, 0], col: 0xb8824a }); }

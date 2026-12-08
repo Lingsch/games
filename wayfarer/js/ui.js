@@ -1,7 +1,7 @@
 // Wayfarer: the screen. Pictographs drawn here (no emoji, no icon packs), controls for keys, mouse and thumbs,
 // the small HUD, speech bubbles, and the frame every panel opens in.
 import * as THREE from './three.js';
-import { G, S, X, clamp, angDiff, fmtTime, dayOf, esc, hourOf } from './core.js';
+import { G, S, X, WIND, clamp, angDiff, fmtTime, dayOf, esc, hourOf } from './core.js';
 import { ITEMS, SKILLS, EFFECTS, SPELLS } from './data.js';
 import * as R from './rules.js';
 import * as Gm from './game.js';
@@ -103,7 +103,7 @@ function drawCompass() {
   const g = cmpCtx || (cmpCtx = $('cmp').getContext('2d')), W = 680, H = 56, p = G.player, head = -G.camYaw, span = 2.2; g.clearRect(0, 0, W, H); g.textAlign = 'center'; g.textBaseline = 'middle';
   const xOf = b => W / 2 + angDiff(head, b) / span * W; g.fillStyle = 'rgba(255,255,255,.5)';
   for (let i = 0; i < 16; i++) { const x = xOf(i * Math.PI / 8); if (x < 0 || x > W) continue; if (i % 4 === 0) { g.font = '800 26px ui-rounded,system-ui,sans-serif'; g.fillStyle = i === 0 ? '#ffd45a' : '#fff'; g.fillText('NESW'[i / 4], x, H / 2 + 1); g.fillStyle = 'rgba(255,255,255,.5)'; } else g.fillRect(x - 1.5, i % 2 ? 22 : 16, 3, i % 2 ? 12 : 24); }
-  if (!G.cell.outdoor) return; const mark = (x, z, col, r, ring) => { const d = Math.hypot(x - p.x, z - p.z); if (d < 4) return; const xx = xOf(Math.atan2(x - p.x, -(z - p.z))); if (xx < 8 || xx > W - 8) return; g.beginPath(); g.arc(xx, 44, r, 0, 7); if (ring) { g.strokeStyle = col; g.lineWidth = 3; g.stroke(); } else { g.fillStyle = col; g.fill(); } };
+  if (!G.cell.outdoor) return; { const wx = xOf(Math.atan2(WIND.x, -WIND.z)); if (wx > 12 && wx < W - 12) { g.strokeStyle = 'rgba(200,236,255,.9)'; g.lineWidth = 2.5; g.lineCap = 'round'; for (let k = 0; k < 3; k++) { const y = 9 + k * 6, o = (k - 1) * 3; g.beginPath(); g.moveTo(wx - 10 + o, y); g.quadraticCurveTo(wx + o, y - 4, wx + 10 + o, y); g.stroke(); } } } const mark = (x, z, col, r, ring) => { const d = Math.hypot(x - p.x, z - p.z); if (d < 4) return; const xx = xOf(Math.atan2(x - p.x, -(z - p.z))); if (xx < 8 || xx > W - 8) return; g.beginPath(); g.arc(xx, 44, r, 0, 7); if (ring) { g.strokeStyle = col; g.lineWidth = 3; g.stroke(); } else { g.fillStyle = col; g.fill(); } };
   for (const k in MAPN) { const s = k === 'halwick' ? { x: 0, z: 0 } : G.cell.spots[k]; if (!s) continue; const d = Math.hypot(s.x - p.x, s.z - p.z); if (S.world.found[k]) { if (d < 260) mark(s.x, s.z, '#fff', 6); } else if (d < 130) mark(s.x, s.z, '#fff', 6, true); }
   for (const m of X.questMarks?.() || []) mark(m.x, m.z, '#ffd45a', 8);
 }

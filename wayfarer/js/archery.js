@@ -42,7 +42,7 @@ function build(c) {
   c.objs.push({ kind: 'touch', id: 'peg', verb: 'Look', x: px, y, z: pz, r: 1.6, name: 'The Peg', say: 'Shoot from here. Twenty-five paces to the straw. Oake counted them.' });
   const m = gb.mesh(M.world); c.group.add(m);
 }
-const arrowsHeld = () => (S.eq.ammo ? R.itemCount(S.eq.ammo) : 0) + (S.eq.ammo !== 'arrow_iron' ? R.itemCount('arrow_iron') : 0) + (S.eq.ammo !== 'arrow_silver' ? R.itemCount('arrow_silver') : 0);
+const arrowsHeld = () => (S.eq.ammo ? R.itemCount(S.eq.ammo) : 0) + (S.eq.ammo !== 'arrow_iron' ? R.itemCount('arrow_iron') : 0) + (S.eq.ammo !== 'arrow_silver' ? R.itemCount('arrow_silver') : 0) + (S.eq.ammo !== 'arrow_crow' ? R.itemCount('arrow_crow') : 0);
 function strike(b, s, x, y, z, r) {
   const ring = RINGS.find(q => r < q[0]), pts = ring[1], p = G.player, ammo = s.ammo; s.life = 0; s.ammo = null;      // it stays in the straw, not on the ground
   const v = Math.hypot(s.vx, s.vy, s.vz) || 1, m = new THREE.Mesh(arrowGeo(), M.char); m.position.set(x - s.vx / v * .25, y - s.vy / v * .25, z - s.vz / v * .25); m.lookAt(m.position.x + s.vx, m.position.y + s.vy, m.position.z + s.vz); G.cell.group.add(m);

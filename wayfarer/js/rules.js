@@ -94,6 +94,7 @@ export function useItem(id) {
   if (d.use === 'barrel') return !!X.barrel?.();
   if (d.use === 'camp') return !!X.makeCamp?.();
   if (d.use === 'throw') return !!X.throwVarr?.();
+  if (d.use === 'reed') return !!X.windReed?.();
   if (d.type === 'weapon' || d.type === 'shield' || d.type === 'armor' || d.type === 'ammo' || d.use === 'torch') { equip(id); return true; }
   return false;
 }
@@ -108,7 +109,7 @@ export function contOf(ob) { let c = S.world.cont[ob.cid]; if (!c) { c = (ob.ite
 const R = (st, out, need, lv = 0, xp = 6) => ({ st, out: Array.isArray(out) ? out : [out, 1], need, lv, xp });
 export const RECIPES = [
   R('smith', 'g_iron', [['o_iron', 2]], 0, 4), R('smith', 'g_steel', [['g_iron', 2], ['m_wood', 1]], 25, 8), R('smith', 'g_silver', [['o_silver', 2]], 50, 10), R('smith', 'g_kiln', [['g_steel', 1], ['o_ember', 1]], 50, 14),
-  R('smith', ['lockpick', 4], [['g_iron', 1]], 0, 4), R('smith', ['arrow_iron', 20], [['g_iron', 1], ['m_wood', 1]], 0, 5), R('smith', ['arrow_silver', 20], [['g_silver', 1], ['m_wood', 1]], 50, 9),
+  R('smith', ['lockpick', 4], [['g_iron', 1]], 0, 4), R('smith', ['arrow_iron', 20], [['g_iron', 1], ['m_wood', 1]], 0, 5), R('smith', ['arrow_silver', 20], [['g_silver', 1], ['m_wood', 1]], 50, 9), R('smith', ['arrow_crow', 15], [['g_iron', 1], ['m_wood', 1], ['x_crowfeather', 2]], 15, 6),
   R('smith', 'a_helm_iron', [['g_iron', 2], ['m_leather', 1]], 0, 8), R('smith', 'a_cuirass_iron', [['g_iron', 5], ['m_leather', 2]], 10, 14), R('smith', 'a_greaves_iron', [['g_iron', 3], ['m_leather', 1]], 5, 10), R('smith', 'a_sabatons_iron', [['g_iron', 2], ['m_leather', 1]], 0, 8), R('smith', 'a_gaunt_iron', [['g_iron', 2], ['m_leather', 1]], 0, 8),
   R('smith', 'sh_kite', [['g_iron', 3], ['m_wood', 1]], 15, 10), R('smith', 'a_helm_steel', [['g_steel', 2], ['m_leather', 1]], 25, 14), R('smith', 'a_cuirass_steel', [['g_steel', 5], ['m_leather', 2]], 35, 22), R('smith', 'a_cuirass_kiln', [['g_kiln', 5], ['m_leather', 2]], 60, 34), R('smith', 't_pick', [['g_iron', 2], ['m_wood', 1]], 0, 6),
   R('tan', 'm_leather', [['m_hide', 1]], 0, 3), R('tan', 'm_leather', [['m_wolfpelt', 1]], 0, 3), R('tan', 'm_leather', [['m_boarhide', 1]], 0, 3), R('tan', ['m_leather', 2], [['m_deerhide', 1]], 0, 4), R('tan', ['m_leather', 4], [['m_bearpelt', 1]], 20, 8),

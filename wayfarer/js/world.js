@@ -2,7 +2,7 @@
 // Little Hollin on the river to the west, the Tuskwood, Dunmere and its marsh to the south, the Grey Waste to the north.
 // This file makes the ground, water, sky, weather of light, plants and trees. Buildings and people come from places.js.
 import * as THREE from './three.js';
-import { G, S, X, clamp, lerp, smooth, makeNoise, hash2, mulberry32, TAU, hourOf, dayOf } from './core.js';
+import { G, S, X, WIND, clamp, lerp, smooth, makeNoise, hash2, mulberry32, TAU, hourOf, dayOf } from './core.js';
 import { GB } from './geo.js';
 import { M, U, SKY, skyMesh, waterMat, toonMat } from './toon.js';
 import { TILE, cloudTex } from './atlas.js';
@@ -316,7 +316,7 @@ function rainMesh() {
   const m = new THREE.Mesh(g, mat); m.frustumCulled = false; m.renderOrder = 6; m.visible = false; m.userData.n = N; return m;
 }
 // gusts: a few white ribbons that ride the wind, curl once and thin out. Built on the CPU each frame (230 points).
-const GN = 5, GS = 44, WX = .809, WZ = .588, _g1 = [0, 0, 0], _g2 = [0, 0, 0], _gv = new THREE.Vector3();
+const GN = 5, GS = 44, _g1 = [0, 0, 0], _g2 = [0, 0, 0], _gv = new THREE.Vector3();
 function gustMesh() {
   const nv = GN * (GS + 1) * 2, g = new THREE.BufferGeometry(), idx = [];
   for (let i = 0; i < GN; i++) for (let s = 0; s < GS; s++) { const a = (i * (GS + 1) + s) * 2; idx.push(a, a + 1, a + 2, a + 2, a + 1, a + 3); }
@@ -330,7 +330,7 @@ function gustMesh() {
 // where a gust is after s metres of travel: straight down the wind, once round a loop, then on
 function gustAt(q, s, o) {
   s = Math.max(0, s); const loop = TAU * q.R; let f = s, up = 0; if (s > q.sl) { if (s < q.sl + loop) { const th = (s - q.sl) / q.R; f = q.sl + q.R * Math.sin(th); up = q.R * (1 - Math.cos(th)); } else f = s - loop; }
-  o[0] = q.x + WX * f + q.nx * up; o[1] = q.y + q.ny * up + Math.sin(s * .45 + q.ph) * .22; o[2] = q.z + WZ * f + q.nz * up;
+  o[0] = q.x + WIND.x * f + q.nx * up; o[1] = q.y + q.ny * up + Math.sin(s * .45 + q.ph) * .22; o[2] = q.z + WIND.z * f + q.nz * up;
 }
 function updateGusts(dt, cam, cell, out, glow, wet) {
   const m = env.gusts; m.visible = out; if (!out) return;
@@ -339,10 +339,10 @@ function updateGusts(dt, cam, cell, out, glow, wet) {
   for (let i = 0; i < GN; i++) { const q = m.userData.g[i], o0 = i * (GS + 1) * 2;
     if (q.t >= q.dur) { q.wait -= dt; if (q.wait > 0) { for (let k = 0; k < (GS + 1) * 2; k++) al[o0 + k] = 0; continue; }
       // a new one: somewhere ahead of the camera, started upwind so that it blows through the view
-      const a = fy + (Math.random() - .5) * 1.4, r = 7 + Math.random() * 17, tilt = (Math.random() - .5) * 1.2; q.x = cp.x + Math.sin(a) * r - WX * 9; q.z = cp.z + Math.cos(a) * r - WZ * 9;
-      q.y = Math.max(cell.hgt(q.x, q.z), cell.hgt(q.x + WX * 12, q.z + WZ * 12), cell.hgt(q.x + WX * 24, q.z + WZ * 24), 0) + 1 + Math.random() * 1.9;
+      const a = fy + (Math.random() - .5) * 1.4, r = 7 + Math.random() * 17, tilt = (Math.random() - .5) * 1.2; q.x = cp.x + Math.sin(a) * r - WIND.x * 9; q.z = cp.z + Math.cos(a) * r - WIND.z * 9;
+      q.y = Math.max(cell.hgt(q.x, q.z), cell.hgt(q.x + WIND.x * 12, q.z + WIND.z * 12), cell.hgt(q.x + WIND.x * 24, q.z + WIND.z * 24), 0) + 1 + Math.random() * 1.9;
       q.t = 0; q.dur = 3.4 + Math.random() * 1.6; q.len = 10 + Math.random() * 5; q.sl = 6 + Math.random() * 8; q.R = .35 + Math.random() * .3; q.ph = Math.random() * 6; q.wait = 1.2 + Math.random() * 4.5;
-      q.nx = -WZ * Math.sin(tilt); q.ny = Math.cos(tilt); q.nz = WX * Math.sin(tilt); }
+      q.nx = -WIND.z * Math.sin(tilt); q.ny = Math.cos(tilt); q.nz = WIND.x * Math.sin(tilt); }
     q.t += dt; const head = q.t * 7.5, fade = Math.max(0, Math.min(1, q.t / .5) * Math.min(1, (q.dur - q.t) / .9));
     const s0 = head - q.len, la = Math.max(s0, q.sl), lb = Math.min(head, q.sl + TAU * q.R), lo = Math.max(0, lb - la), W = q.len + 4 * lo, pre = la - s0;      // the curl gets five times its share of the points, so it stays round
     for (let s = 0; s <= GS; s++) { const w = s / GS * W, sv = lo <= 0 || w < pre ? s0 + w : w < pre + 5 * lo ? la + (w - pre) / 5 : lb + (w - pre - 5 * lo), u = clamp((sv - s0) / q.len, 0, 1); gustAt(q, sv, _g1); gustAt(q, sv + .06, _g2);
@@ -363,6 +363,7 @@ function rainbow(dt, cam, cell, ok, wet) {
   const want = ok && wet < .05 && env.bowT > 0 && env.bowT < 68 ? .55 : 0; env.bowA += (want - env.bowA) * Math.min(1, dt * .7); const B = env.bow; B.visible = env.bowA > .01; if (!B.visible) return;
   if (B.parent !== cell.group) cell.group.add(B); const dx = -env.sun.x, dz = -env.sun.z, dl = Math.hypot(dx, dz) || 1; B.position.set(cam.position.x + dx / dl * 330, -4, cam.position.z + dz / dl * 330); B.lookAt(cam.position.x, -4, cam.position.z); B.material.opacity = env.bowA;
 }
+export function setWind(yaw) { WIND.yaw = yaw; WIND.x = Math.sin(yaw); WIND.z = Math.cos(yaw); U.uWind.value.set(WIND.x * .136, 0, WIND.z * .136); }      // the grass and the trees lean with it
 export function updateEnv(dt, cam, cell) {
   const h = hourOf(); let k = 0; while (k < KEYS.length - 2 && h >= KEYS[k + 1][0]) k++; const A = KEYS[k], B = KEYS[k + 1], t = smooth((h - A[0]) / (B[0] - A[0])), mx = (i, tgt) => { _a.set(A[i]); _b.set(B[i]); tgt.copy(_a).lerp(_b, t); };
   mx(1, SKY.uTop.value); mx(2, SKY.uMid.value); mx(3, SKY.uBot.value);

@@ -32,6 +32,7 @@ export function polyDist(pts, x, z) {
   return { d: best, x: bx, z: bz, t: bt };
 }
 export const X = {};            // cross-module hooks (filled in by each module as it loads)
+export const WIND = { yaw: Math.atan2(.809, .588), x: .809, z: .588 };      // where the wind blows to (wind.js turns it; world.js keeps the grass and the ribbons in step)
 export const G = {              // runtime only, never saved
   scene: null, cam: null, renderer: null, cell: null, cells: {}, player: null, ents: [], time: 0, dt: 0, paused: false, menu: null,
   input: { mx: 0, mz: 0, sprint: false, atk: false, atkDown: false, atkUp: false, alt: false, jump: false, use: false, lock: false, sneak: false, camDX: 0, camDY: 0, zoom: 0 },

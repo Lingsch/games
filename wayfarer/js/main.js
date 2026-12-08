@@ -15,6 +15,9 @@ import './storm.js';
 import './barrel.js';
 import './camp.js';
 import './throwstick.js';
+import './kites.js';
+import './wind.js';
+import './bell.js';
 import './audio.js';
 
 const fade = $('fade');

@@ -1,7 +1,7 @@
 // Wayfarer: the running world. You, the camera, everyone's day, doors and rooms, what you can touch, what the Watch
 // thinks of it, and the passing of time.
 import * as THREE from './three.js';
-import { G, S, X, TAU, clamp, damp, rnd, pick, angDiff, dist, emit, hourOf, dayOf, isNight, strSeed } from './core.js';
+import { G, S, X, WIND, TAU, clamp, damp, rnd, pick, angDiff, dist, emit, hourOf, dayOf, isNight, strSeed } from './core.js';
 import { U, M, Particles, clearLights, addLight, initMaterials, charLight } from './toon.js';
 import { GB } from './geo.js';
 import { buildSurfaceSet, fxSheet, blobTex } from './atlas.js';
@@ -132,7 +132,7 @@ function updatePlayer(dt) {
   const tx = p.act?.roll ? Math.sin(p.yaw) * spd : dx * spd, tz = p.act?.roll ? Math.cos(p.yaw) * spd : dz * spd, k = p.grounded || p.swim ? 14 : 3; if (!p.glide) { p.vx = damp(p.vx, tx, k, dt); p.vz = damp(p.vz, tz, k, dt); }
   if (mag > .05 && !held && !p.act?.swing && !p.act?.roll && !p.aim && !(G.lockOn && (p.blocking || G.combatT > 0))) p.yaw += angDiff(p.yaw, Math.atan2(dx, dz)) * Math.min(1, dt * (p.ride ? 5 : p.glide ? 2.2 : 13));
   else if (G.lockOn && !G.lockOn.dead && !p.act?.roll && (p.blocking || G.combatT > 0)) p.yaw += angDiff(p.yaw, Math.atan2(G.lockOn.x - p.x, G.lockOn.z - p.z)) * Math.min(1, dt * 10);
-  if (p.glide) { const s = 7.6 * (1 + .25 * Math.cos(angDiff(p.yaw, WINDYAW))); p.vx = damp(p.vx, Math.sin(p.yaw) * s, 2.5, dt); p.vz = damp(p.vz, Math.cos(p.yaw) * s, 2.5, dt); }      // a glider goes where you face, better with the wind
+  if (p.glide) { const s = 7.6 * (1 + .25 * Math.cos(angDiff(p.yaw, WIND.yaw))); p.vx = damp(p.vx, Math.sin(p.yaw) * s, 2.5, dt); p.vz = damp(p.vz, Math.cos(p.yaw) * s, 2.5, dt); }      // a glider goes where you face, better with the wind
   if (mag > .1 && G.fishing) { G.fishing = null; X.toast?.('You reel in.'); }
   // step, with the ground, walls and water all having a say
   const ox = p.x, oz = p.z, oh = c.hgt(ox, oz); p.x += p.vx * dt; p.z += p.vz * dt; if (!(p.glide && p.y - oh > 11)) c.col.resolve(p, p.ride ? .6 : p.r, p.y);      // high on the glider you are over the roofs
@@ -396,7 +396,6 @@ function thingFrame(dt) {
   if (T.t > 5.7) { if (G.cell === c) { V.splash(T.x, wl, T.z, 12); X.sfx?.('splash'); } c.group.remove(T.mesh); T.mesh.geometry.dispose(); thing = null; }
 }
 // ---------- the boat on Dunmere ----------
-const WINDYAW = Math.atan2(.809, .588);       // the way the wind blows (the grass leans to it and the gusts ride it)
 const boatAt = c => S.world.boat || c.boat.home;
 const boatFits = (c, x, z) => c.hgt(x, z) < (c.water ?? 0) - .55 && Math.max(Math.abs(x), Math.abs(z)) < 392 && !(c.noBoat || []).some(q => Math.abs(x - q.x) < q.hw && Math.abs(z - q.z) < q.hd);
 // somewhere dry, or at least wadeable, within a long step of the boat
@@ -416,7 +415,7 @@ function leaveBoat() {
 function boatStep(dt, dx, dz, mag) {
   const p = G.player, c = G.cell, b = S.world.boat; if (!b || !c.boat) { p.boat = false; return; }
   const off = mag > .1 ? angDiff(b.yaw, Math.atan2(dx, dz)) : 0; b.yaw += off * Math.min(1, dt * 1.7);
-  const fx = Math.sin(b.yaw), fz = Math.cos(b.yaw), top = mag > .1 ? mag * 5.6 * (1 + .3 * Math.cos(angDiff(b.yaw, WINDYAW))) * Math.max(.2, Math.cos(off)) : 0; let v = G.boatV || 0; v = damp(v, top, top > v ? 1.3 : .8, dt);
+  const fx = Math.sin(b.yaw), fz = Math.cos(b.yaw), top = mag > .1 ? mag * 5.6 * (1 + .3 * Math.cos(angDiff(b.yaw, WIND.yaw))) * Math.max(.2, Math.cos(off)) : 0; let v = G.boatV || 0; v = damp(v, top, top > v ? 1.3 : .8, dt);
   const nx = b.x + fx * v * dt, nz = b.z + fz * v * dt;
   if (boatFits(c, nx, nz) && boatFits(c, nx + fx * 1.6, nz + fz * 1.6)) { b.x = nx; b.z = nz; } else { if (v > 2) { X.sfx?.('land'); G.shake = Math.max(G.shake || 0, .35); } v = 0; }      // aground: a bump and a stop
   G.boatV = v; if (v > 1.6 && Math.random() < dt * v * 1.2) V.splash(b.x - fx * 2 + (Math.random() - .5) * .5, c.water ?? 0, b.z - fz * 2 + (Math.random() - .5) * .5, 1);
@@ -428,16 +427,17 @@ function boatFrame(dt) {
   const c = G.cell, B = c.boat, p = G.player, b = boatAt(c), wl = c.water ?? 0, v = p.boat ? G.boatV || 0 : 0; B.bob = Math.sin(G.time * 1.7) * .035 + Math.sin(G.time * 2.9 + 1) * .015;
   B.grp.position.set(b.x, wl - .08 + B.bob, b.z); B.grp.rotation.set(Math.sin(G.time * 1.3) * .02 - v * .006, b.yaw, Math.sin(G.time * 1.1 + .7) * .03 - (B.turn || 0) * .2, 'YXZ');
   if (!p.boat) { B.ob.x = b.x; B.ob.z = b.z; B.turn = 0; }
-  const out = clamp(angDiff(b.yaw + Math.PI, WINDYAW), -1.35, 1.35); B.sail.rotation.y = damp(B.sail.rotation.y, out + (Math.abs(out) < .3 ? Math.sin(G.time * 14) * .06 : 0), 4, dt);
+  const out = clamp(angDiff(b.yaw + Math.PI, WIND.yaw), -1.35, 1.35); B.sail.rotation.y = damp(B.sail.rotation.y, out + (Math.abs(out) < .3 ? Math.sin(G.time * 14) * .06 : 0), 4, dt);
   B.landT = (B.landT || 0) - dt; if (B.landT <= 0) { B.landT = .3; B.land = p.boat ? !!boatLanding(c, b) : false;
     if (p.boat && !thing && !thingDue && env.night > .6 && S.world.flags.thingDay !== dayOf() && Math.hypot(b.x - LAKE.x, b.z - LAKE.z) < 55 && Math.random() < .012) { S.world.flags.thingDay = dayOf(); const a = b.yaw + (Math.random() < .5 ? 1.1 : -1.1); thingDue = { t: .1, x: b.x + Math.sin(a) * 11, z: b.z + Math.cos(a) * 11, say: 'Something big turns over in the water, has a look at you, and goes back down.' }; }      // out on the lake at night, once a night
-    B.haul = !!(p.boat && S.world.flags.chart && Math.hypot(b.x - SUNK.x, b.z - SUNK.z) < 6 && !(S.world.flags.hauled && !(S.world.cont.sunkchest || [1]).length)); }
+    B.haul = !!(p.boat && S.world.flags.chart && Math.hypot(b.x - SUNK.x, b.z - SUNK.z) < 6 && !(S.world.flags.hauled && !(S.world.cont.sunkchest || [1]).length)) || !!(p.boat && X.sunkNear?.(b.x, b.z)); }
 }
 
 // what the pearler's chart marks: with the boat sat still right over it, it can be hauled up
 export const SUNK = { x: -26, z: 320 };
 function haulUp() {
   const p = G.player; if ((G.boatV || 0) > 1) { X.toast?.('Too fast. She has to sit still over it.', 'warn'); return; }
+  { const b = S.world.boat; if (b && X.sunkNear?.(b.x, b.z)) { X.haulSunk?.(); return; } }      // the drowned bell, and whatever else is down there
   if (!S.world.flags.hauled) { S.world.flags.hauled = 1; V.splash(p.x + 1, G.cell.water ?? 0, p.z, 14); X.sfx?.('splash'); R.gain('athletics', 20); R.journal('I hauled the pearler\'s strongbox up from the bed of Dunmere. He was right: it is the heavy one.'); X.toast?.('Hand over hand. It comes up green, and very heavy.', 'quest'); thingDue = { t: 1.4, x: p.x + Math.sin(p.yaw + 1.9) * 9, z: p.z + Math.cos(p.yaw + 1.9) * 9, say: 'Whatever was keeping it comes up to see who took it.' }; }
   X.container?.({ kind: 'container', cid: 'sunkchest', loot: 'chestGood', name: 'The Heavy One', x: SUNK.x, z: SUNK.z, items: [['a_mereboots', 1], ['gem_pearl', 4], ['gold', 180]] });
 }

@@ -412,6 +412,22 @@ for (const [k, tag, q, ask, done, coin] of [
   topic(k, q, () => !flag('pic_' + tag) && !flag('picAsk_' + tag) && !X.hasPic?.(tag), ask, () => setFlag('picAsk_' + tag));
   topic(k, q.replace('A picture', 'Your picture'), () => !flag('pic_' + tag) && !!X.hasPic?.(tag), done, () => { setFlag('pic_' + tag); pay(coin); disp(k, 8); });
 }
+// the Wind-Reed (wind.js)
+topic('qtam', 'The reed you play', () => !flag('windReed'), ['A wind-reed. We bring the mist in with it, when the lamps want hiding. And send it out again, when they want finding.', 'Cut me three Mere Reeds from round the lamps and I will cut you one. Green ones, not brown.']);
+topic('qtam', 'Three Mere Reeds', () => !flag('windReed') && has('i_reed', 3), ['These will do. Wait.', 'There. Look the way you want the wind to go, and blow. It goes. Do not do it in Halwick; they have enough to talk about.'], () => { R.removeItem('i_reed', 3); setFlag('windReed'); give('x_windreed'); disp('qtam', 10); });
+// The Drowned Bell (bell.js does the hauling and the ringing)
+QD.bell = { name: 'The Drowned Bell', mark: s => s === 10 ? spot('dock') : s === 20 ? X.bellSpot?.() : s === 30 ? spot('temple') : null, stages: {
+  10: "Dunmere chapel went into the lake in the flood of '61, bell and all. Widow Harrow says Netmender Aldous knows where it lies, if anybody does.",
+  20: 'Aldous says the bell lies off the north-west shore of Dunmere, where the water goes black and his nets catch. A boat sat still over it, and a strong back.',
+  30: 'I have the Dunmere bell. It is very heavy. Sister Maren would know what to do with it. Bryn Holloway would know who would buy it.',
+  100: () => flag('bellSold') ? 'I sold the Dunmere bell to Bryn Holloway. It goes to Saltmarrow on the coast cart, to ring for somebody else.' : 'The Dunmere bell hangs in the Temple of the Four again. It rings at dawn and at dusk, a little flat.' } };
+X.bellUp = () => { if (st('bell') === 20) set('bell', 30); };
+topic('harrow', 'The drowned chapel', () => st('bell') === 0, ["There was a chapel at Dunmere, on the shore. The flood of '61 took it, bell and all. My mother was married in it. The bell was flat even then.", 'On still nights people say they hear it. They do not. Aldous might know where it lies; he has fished over everything.'], () => set('bell', 10));
+topic('aldous', 'The drowned bell', () => st('bell') === 10, ['The chapel bell? Off the north-west shore, where the water goes black. My nets catch on it twice a year and I lose a net each time.', 'Sit a boat still over it and haul, if you have the back for it. Bring my nets up while you are there. You will not.'], () => set('bell', 20));
+topic('maren', 'The Dunmere bell', () => has('x_bell') && !flag('bellHung') && !flag('bellSold'), ['That is the Dunmere bell. My grandmother rang it. Badly.', 'We will hang it in the tower. It will ring at dawn and at dusk, and everyone in Halwick will complain, and then they will miss it when it stops. Here. The Temple pays its debts.'], () => { R.removeItem('x_bell', 1); setFlag('bellHung'); pay(60); disp('maren', 20); set('bell', 100); });
+topic('bryn', 'A bell', () => has('x_bell') && !flag('bellHung') && !flag('bellSold'), ['A bell. A whole bell. Where would anybody even...', 'I know a man in Saltmarrow who collects church furniture. Ninety coin, and do not tell Maren.'], null, () => [
+  { t: 'Ninety, then.', then: () => { R.removeItem('x_bell', 1); pay(90); setFlag('bellSold'); set('bell', 100); return { lines: ['It goes out on the coast cart. Ring once for me.'] }; } },
+  { t: 'No.', then: () => null }]);
 // ---------- the other tinker ----------
 topic('gant', 'The other tinker?', () => true, ['My brother Ambrose was the tinker. He had the good cart, the good pitch and the good coat. A bear has all three now.', 'He sold a man a kettle with no bottom and called it a strainer. The bear did the Vale a favour, and I will not hear it said outside the family.']);
 topic('gant', 'Old Redeye is dead', () => st('redeye') >= 20 && !flag('gantTold'), ['Is he? Then I am the tinker now, and not the other one. That is a promotion.', 'Here. Ambrose made these. They work, which is how you can tell it was an accident.'], () => { setFlag('gantTold'); give('k_whet', 2); give('lockpick', 4); disp('gant', 15); });

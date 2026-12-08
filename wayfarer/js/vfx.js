@@ -1,5 +1,5 @@
 // Wayfarer: effects. Puffs, sparks, slashes and notes drawn as flat cartoon sprites (see atlas.fxSheet).
-import { G, TAU } from './core.js';
+import { G, TAU, WIND } from './core.js';
 import { FX } from './atlas.js';
 const R = (a = 1) => (Math.random() - .5) * 2 * a;
 const add = o => G.fx && G.fx.add(o);
@@ -18,7 +18,7 @@ export const V = {
   meteor(x, y, z) { add({ x, y, z, life: 1.1, size: 4.2, grow: -3.6, frame: FX.glow, col: [1, .96, .74], fade: .25 }); add({ x: x + R(.6), y: y + R(.6), z: z + R(.6), life: 1.3, size: 1.1, frame: FX.star, col: [1, .85, .5], spin: R(3), fade: .5 }); },
   firefly(x, y, z) { add({ x, y, z, vx: R(.35), vy: R(.12), vz: R(.35), life: 3 + Math.random() * 1.5, size: .2, frame: FX.glow, col: [.9, 1, .4], fade: .5 }); },
   note(x, y, z, col = [.8, 1, .9]) { add({ x: x + R(.3), y, z: z + R(.3), vx: R(.3), vy: .7, vz: R(.3), life: 1.4, size: .32, frame: FX.note, col, rot: R(.3), fade: .5 }); },
-  leaf(x, y, z, col = [.5, .85, .35]) { add({ x: x + R(1.5), y: y + R(1), z: z + R(1.5), vx: .6 + R(.5), vy: -.5, vz: .3 + R(.5), life: 3, size: .16, frame: FX.leaf, col, spin: R(4), fade: .7 }); },
+  leaf(x, y, z, col = [.5, .85, .35]) { add({ x: x + R(1.5), y: y + R(1), z: z + R(1.5), vx: WIND.x * .75 + R(.5), vy: -.5, vz: WIND.z * .75 + R(.5), life: 3, size: .16, frame: FX.leaf, col, spin: R(4), fade: .7 }); },
   heal(x, y, z, col = [1, .95, .55]) { for (let i = 0; i < 10; i++) { const a = Math.random() * TAU; add({ x: x + Math.cos(a) * .5, y: y + Math.random() * .4, z: z + Math.sin(a) * .5, vy: 1.2 + Math.random(), life: .8, size: .22, frame: FX.star, col, spin: R(4), fade: .4 }); } add({ x, y: y + .1, z, life: .5, size: 1, grow: 2, frame: FX.ring, col, fade: .1 }); },
   mark(x, y, z, frame = FX.bang, col = [1, .85, .2]) { add({ x, y, z, vy: .5, life: .8, size: .5, frame, col, fade: .6 }); },
   bones(x, y, z) { for (let i = 0; i < 7; i++) add({ x, y: y + .6, z, vx: R(3), vy: 2 + Math.random() * 3, vz: R(3), life: .9, size: .3, frame: FX.bone, col: [.95, .92, .82], spin: R(10), grav: 10, fade: .7 }); },
