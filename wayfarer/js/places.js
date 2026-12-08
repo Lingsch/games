@@ -5,7 +5,7 @@ import { G, S, X, TAU, clamp, mulberry32, strSeed, hash2 } from './core.js';
 import { GB, shade, mix } from './geo.js';
 import { M, toonMat } from './toon.js';
 import { TILE } from './atlas.js';
-import { hgt, flat, paintGround, clears, CGrid, ROADS, BRIDGE, addPlant, PR, WH, plantMesh, roadDist } from './world.js';
+import { hgt, flat, paintGround, clears, CGrid, ROADS, BRIDGE, addPlant, PR, WH, plantMesh, roadDist, LAKE } from './world.js';
 import { ITEMS } from './data.js';
 import { weaponMesh, shieldMesh } from './chars.js';
 import { buildBeast } from './creatures.js';
@@ -128,6 +128,8 @@ export function lakeThing() { const gb = new GB(), dk = 0x1f3a3c, md = 0x3a6e66,
 // a clay pot: it breaks (smashPot in game.js), and there is sometimes something in it
 export function potMesh(big) { const gb = new GB(), s = big ? 1.35 : 1; gb.push(0, 0, 0, 0, s); gb.lathe([[0, 0], [.15, 0], [.25, .14], [.27, .3], [.18, .45], [.21, .52], [0, .5]], 9, { col: [0x9a5a34, 0xd08a52] }); gb.cyl(.274, .274, .045, 9, { p: [0, .27, 0], col: 0xf0dcb4, open: true }); gb.pop(); return gb.mesh(M.char); }
 function pot(c, x, z, o = {}) { const list = c.pots = c.pots || [], ob = { kind: 'pot', x, y: o.y ?? c.hgt(x, z), z, big: o.big, owner: o.owner, id: o.id || `${c.id}_pot${list.length}`, ry: hash2(x * 13, z * 29, 5) * TAU }; list.push(ob); return ob; }
+// the timed runs (life.js): Dapple's post stops by the roads, Aldous's buoys round Pearler's Rock (moved into deep water when the Vale is built)
+export const POSTSTOPS = [[100, -10.2, 0], [-3.5, -131, 1.57], [-104, 9.5, 0]], BUOYS = [[-20, 282], [-58, 284], [-90, 314], [-58, 352], [-22, 332]];
 // a chest somebody half buried and did not come back for (see life.js)
 export function buriedChest() { const gb = new GB();
   gb.sph(1, 12, 5, { p: [0, -.06, 0], s: [1.15, .3, 1.0], col: [0x5a4530, 0x8a6e4a] });      // the heap it was dug out of, and never put back
@@ -289,6 +291,10 @@ function buildCountry() {
     stat(P.campfire, f.x, f.z, 0, .6); cell.fires.push({ x: f.x, y: f.y + .5, z: f.z }); cell.objs.push({ kind: 'station', st: 'cook', x: f.x, y: f.y, z: f.z, r: 2, name: 'Campfire' });
     for (const [dx, dz, id] of [[2.2, -2.6, 'flour1'], [-2.8, 1.8, 'flour2'], [3, 3.4, 'flour3']]) placeItem(cell, 'x_flour', f.x + dx, hgt(f.x + dx, f.z + dz) + .05, f.z + dz, { id });
     for (const [x, z] of [[58, 4.5], [-112, 17.5], [13, 118]]) clears.push({ x, z, r: 3.5 });      // where the other tinker stands
+    // the post stops (red boxes on posts) and Aldous's buoys round Pearler's Rock: the timed runs in life.js go past them
+    for (const [x, z, ry] of POSTSTOPS) stat(g => { g.cyl(.07, .08, 1.1, 6, { p: [0, .55, 0], col: DARKW }); g.box(.5, .55, .4, { p: [0, 1.35, 0], col: [0xa8302a, 0xd8483a] }); g.cyl(.25, .25, .4, 10, { p: [0, 1.62, 0], r: [Math.PI / 2, 0, 0], col: 0xd8483a }); g.box(.3, .04, .02, { p: [0, 1.45, .21], col: 0x2a1a14 }); g.ico(.07, 0, { p: [0, 1.22, .21], s: [1, 1, .3], col: 0xffcf40 }); }, x, z, ry, .3);
+    for (const q of BUOYS) { for (let k = 0; k < 24 && hgt(q[0], q[1]) > -1.6; k++) { const d = Math.hypot(q[0] - LAKE.x, q[1] - LAKE.z) || 1; q[0] -= (q[0] - LAKE.x) / d * 3; q[1] -= (q[1] - LAKE.z) / d * 3; }
+      const gb = cell.gb; gb.push(q[0], -.08, q[1], 0); gb.sph(.5, 10, 7, { p: [0, .12, 0], s: [1, .8, 1], col: [0xf4f0e8, 0xd8483a] }); gb.cyl(.035, .035, 1.3, 5, { p: [0, .9, 0], col: 0x3a3a42 }); gb.box(.42, .26, .02, { p: [.22, 1.38, 0], col: 0xffcf40, sway: .2 }); gb.pop(); }
     // the poachers' camp in the Tuskwood, east of the Varr, and their snares through the trees
     clears.push({ x: -292, z: 4, r: 9 }); stat(g => P.tent(g, 0x5a5a3a), -295.5, 1, .6, 1.9); stat(P.campfire, -291, 5.5, 0, .6); cell.fires.push({ x: -291, y: hgt(-291, 5.5) + .5, z: 5.5 }); stat(P.tanrack, -287.5, 1.5, -.5, { hw: .9, hd: .4 });
     for (const [x, z, id] of [[-300, 15, 'snare1'], [-283, -7, 'snare2'], [-307, -9, 'snare3'], [-277, 13, 'snare4'], [-297, 24, 'snare5'], [-309, -34, 'snare6']]) placeItem(cell, 'x_snare', x, hgt(x, z) + .03, z, { id });

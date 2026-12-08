@@ -339,6 +339,7 @@ function rideFrame(dt) {
 }
 // ---------- what lives in Dunmere: it comes up to look, and goes down again ----------
 let thing = null, thingDue = null;
+export const thingNow = () => thing;
 export function riseThing(x, z) {
   const c = G.cells.vale; if (!c || G.cell !== c || thing) return false; const wl = c.water ?? 0, p = G.player, mesh = lakeThing(); mesh.position.set(x, wl - 5.3, z); mesh.rotation.y = Math.atan2(p.x - x, p.z - z); c.group.add(mesh);
   thing = { mesh, t: 0, x, z }; V.splash(x, wl, z, 18); X.sfx?.('splash'); G.shake = Math.max(G.shake || 0, .4);
@@ -466,7 +467,7 @@ export function update(dt) {
   tSave -= dt; if (tSave <= 0) { tSave = 45; if (!(G.combatT > 0) && !p.dead) R.save(); }
   X.hud?.(dt);
 }
-export const render = () => G.renderer.render(G.scene, G.cam);
+export const render = () => { G.renderer.render(G.scene, G.cam); if (G.snap) { const f = G.snap; G.snap = null; f(); } };      // the picture box takes its picture straight after a frame is drawn
 const _ne1 = new THREE.Color(.82, .95, 1), _ne2 = new THREE.Color(.5, .62, .78);
 // a view over your shoulder for talking, so both of you are in frame (the world is paused while you talk)
 export function talkCam(e) {

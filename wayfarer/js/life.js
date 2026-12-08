@@ -4,7 +4,9 @@ import { S, G, X, pick, hourOf, dayOf } from './core.js';
 import * as R from './rules.js';
 import * as Gm from './game.js';
 import { env } from './world.js';
-import { buriedChest } from './places.js';
+import { buriedChest, POSTSTOPS, BUOYS } from './places.js';
+import * as THREE from './three.js';
+import { V } from './vfx.js';
 
 const st = id => S.quests[id]?.st || 0;
 const PAIRS = [['They say the passes open in spring.', 'They said that last spring.'], ['Seen the price of turnips?', 'Seen the turnips?'], ['Wick says the graveyard sings.', 'Wick says a lot of things. Mostly to graves.'],
@@ -85,9 +87,44 @@ function tick(dt) {
   tC -= dt; if (tC <= 0) { tC = 8 + Math.random() * 10; chatter(); }
   tR -= dt; if (tR <= 0) { tR = 1.1; if (cool <= 0) react(); }
   tH -= dt; if (tH <= 0) { tH = 20; hunters(); }
-  tE -= dt; if (tE <= 0) { tE = 100 + Math.random() * 60; roadEvent(); } travTick(dt);
+  tE -= dt; if (tE <= 0) { tE = 100 + Math.random() * 60; roadEvent(); } travTick(dt); raceTick(dt);
   tM -= dt; if (tM <= 0) { tM = .4; const p = G.player; if (p.ride && p.an.speed > 8 && G.cell.outdoor && S.world.flags.bunThrown !== dayOf()) { const m = G.ents.find(e => e.key === 'mabel' && !e.dead && !e.asleep && !e.hostilePC);      // Dapple did say
       if (m && Math.hypot(m.x - p.x, m.z - p.z) < 13) { S.world.flags.bunThrown = dayOf(); Gm.bark(m, pick(['Not through the market!', 'Walk him! WALK him!', 'That is a bun you owe me for!'])); Gm.dropItem('f_bun', 1, p.x + Math.sin(p.yaw) * 1.5, p.z + Math.cos(p.yaw) * 1.5, true); p.hurt = .7; X.toast?.('A bun bounces off your head. It is still good.', 'warn'); X.sfx?.('deny'); } } }
 }
 const tick0 = X.questTick; X.questTick = dt => { tick0?.(dt); tick(dt); };
+// ---------- timed runs: Dapple's fast post on Thursday, Aldous's buoys in the Patience ----------
+const COURSES = {
+  post: { name: "Dapple's Fast Post", limit: 120, r: 5, by: 'ride', who: 'dapple', pts: () => [...POSTSTOPS.map(([x, z]) => ({ x, z })), { x: 41, z: 4 }],
+    first: () => { R.addItem('a_postcap', 1); X.toast?.("Post-Rider's Cap", 'loot'); R.journal("I rode Dapple's fast post inside the hour: the coast road, the graveyard gate, the Four and home. She gave me her spare cap. It still smells of pony."); },
+    done: ['Inside the hour! I knew he had it in him. You, I mean. Him, mostly.', 'Not bad. Thursday says he could have done it without you.', 'Faster than the post has ever been. Do not tell the Crown, they will want it every time.'] },
+  buoys: { name: "Aldous's Buoys", limit: 100, r: 6, by: 'boat', who: 'aldous', pts: () => [...BUOYS.map(([x, z]) => ({ x, z })), { x: -14, z: 256 }],
+    first: () => { R.addItem('p_mere', 2); X.toast?.('Mere-Breath ×2', 'loot'); R.journal("I sailed Aldous's buoys round Pearler's Rock inside the bell. He says the pearlers raced that course for the good spot. He says he never lost."); },
+    done: ['She went round like she meant it.', 'Round the rock and back before the bell. The perch are still talking about it.', 'You sail like a pearler. That is a compliment, from me. From anyone else it is not.'] },
+};
+let run = null, beam = null, tR2 = 0;
+const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+function beamAt(q) {
+  const c = G.cells.vale; if (!beam) { beam = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.1, 60, 14, 1, true), new THREE.MeshBasicMaterial({ color: 0xffe08a, transparent: true, opacity: .3, depthWrite: false, side: THREE.DoubleSide })); beam.frustumCulled = false; beam.renderOrder = 2; }
+  if (!q || !c) { if (beam.parent) beam.parent.remove(beam); return; } if (beam.parent !== c.group) c.group.add(beam); beam.position.set(q.x, Math.max(c.hgt(q.x, q.z), c.water ?? -99) + 28, q.z);
+}
+function endRun(msg) { if (msg) X.toast?.(msg, 'warn'); run = null; beamAt(null); }
+function finishRun() {
+  const C = run.C, k = run.k, w = S.world.flags, t = Math.round(run.t * 10) / 10, best = w['best_' + k], first = !w['did_' + k]; endRun();
+  if (first) { w['did_' + k] = 1; S.gold += 60; X.toast?.('60 coin', 'loot'); C.first(); } else { const n = best && t < best ? 25 : 10; S.gold += n; X.toast?.(`${n} coin`, 'loot'); }
+  w['best_' + k] = Math.min(best || 1e9, t); X.sfx?.('coin'); X.toast?.(`${C.name}: home in ${fmt(t)}${best ? (t < best ? '. A new best.' : `. Your best is ${fmt(best)}.`) : '.'}`, 'quest');
+  const e = G.ents.find(q => q.key === C.who && !q.dead && Math.hypot(q.x - G.player.x, q.z - G.player.z) < 30); if (e) Gm.bark(e, pick(C.done));
+}
+X.raceStart = k => { const C = COURSES[k]; if (!C || run) return false; run = { k, C, pts: C.pts(), i: 0, t: 0, armed: 120 }; X.toast?.(`${C.name}: ${C.by === 'ride' ? 'get on Thursday' : 'push off'}, and the clock starts.`, 'quest'); return true; };
+X.raceState = () => run;
+function raceTick(dt) {
+  if (!run) return; const p = G.player, C = run.C;
+  if (G.cell?.id !== 'vale' || p.dead) return endRun('Off the course. That run is over.');
+  const on = C.by === 'ride' ? !!p.ride : !!p.boat;
+  if (run.armed > 0) { run.armed -= dt; if (on) { run.armed = 0; run.t = 0; X.sfx?.('bell'); X.toast?.('Go!', 'quest'); } else { if (run.armed <= 0) endRun('You never set off. Ask again when you mean it.'); return; } }
+  run.t += dt; const q = run.pts[run.i]; beamAt(q);
+  if (on && Math.hypot(p.x - q.x, p.z - q.z) < C.r) { run.i++; X.sfx?.('pick'); V.burst(q.x, Math.max(G.cell.hgt(q.x, q.z), G.cell.water ?? -99) + 1.5, q.z, [1, .88, .5], 12, 4); if (run.i >= run.pts.length) return finishRun(); }
+  const left = C.limit - run.t; if (left <= 0) return endRun(`Too slow. ${C.who === 'dapple' ? 'Dapple' : 'Aldous'} will have something to say about it.`);
+  tR2 -= dt; if (tR2 <= 0) { tR2 = .25; const n = run.pts.length - 1; X.toast?.(`${C.name} · ${fmt(left)} · ${run.i >= n ? 'now home' : `${run.i} of ${n}`}`, '', 'race'); }
+}
+{ const m0 = X.questMarks; X.questMarks = () => { const out = m0 ? m0() : []; if (run && run.armed <= 0 && run.pts[run.i]) out.push(run.pts[run.i]); return out; }; }
 X.lifeTest = { chatter, react, later, hunters, road: roadEvent, chest: () => evChest, drop: dropChest, trav: () => travEvent(G.player, G.cell), travState: () => evTrav };      // a handle for tests

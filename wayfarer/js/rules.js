@@ -88,6 +88,7 @@ export function useItem(id) {
   if (d.type === 'book') { if (d.skill && !S.books[id]) { S.books[id] = 1; gain(d.skill, xpNeed(sk(d.skill)) + 1); } else S.books[id] = 1; emit('read', id); X.book?.(d); return true; }
   if (d.use === 'bedroll') { if (!G.cell?.outdoor) { X.toast?.('Not indoors. There are beds for that.', 'warn'); return false; } if (G.threat || G.combatT > 0) { X.toast?.('Not with something hunting you.', 'warn'); return false; } X.sleep?.({ name: 'Bedroll' }); return true; }
   if (d.use === 'whistle') return !!X.whistle?.();
+  if (d.use === 'picto') return !!X.picto?.();
   if (d.type === 'weapon' || d.type === 'shield' || d.type === 'armor' || d.type === 'ammo' || d.use === 'torch') { equip(id); return true; }
   return false;
 }

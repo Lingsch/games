@@ -8,6 +8,7 @@ import { title } from './screens.js';
 import './quests.js';
 import './work.js';
 import './life.js';
+import './picto.js';
 import './audio.js';
 
 const fade = $('fade');
