@@ -28,7 +28,7 @@ export const FLATS = [
   { k: 'folly', x: 204, z: 238, r: 14, b: 28, y: 21 }, { k: 'farmN', x: 80, z: -46, r: 24, b: 14 }, { k: 'farmW', x: -102, z: 46, r: 26, b: 14 }, { k: 'farmW2', x: -128, z: -18, r: 20, b: 12 }, { k: 'sty', x: -70, z: 66, r: 12, b: 10 },
   { k: 'varr', x: -352, z: 64, r: 16, b: 14 }, { k: 'grael', x: 168, z: 338, r: 16, b: 14 }, { k: 'sallow', x: -150, z: 334, r: 10, b: 10, y: 1.1 }, { k: 'wolfden', x: 122, z: 258, r: 10, b: 10 }, { k: 'mines', x: 252, z: -272, r: 12, b: 12 },
   { k: 'hollowoak', x: -310, z: -72, r: 13, b: 10 }, { k: 'dock', x: -18, z: 230, r: 7, b: 8, y: 1.0 }, { k: 'shrine', x: -96, z: 22, r: 7, b: 8 }, { k: 'stones', x: -118, z: -206, r: 12, b: 10 }, { k: 'bristle', x: -302, z: 204, r: 12, b: 10 },
-  { k: 'farmS', x: 46, z: 96, r: 18, b: 12 }, { k: 'islet', x: -58, z: 318, r: 8, b: 9, y: 1.5 },
+  { k: 'farmS', x: 46, z: 96, r: 18, b: 12 }, { k: 'islet', x: -58, z: 318, r: 8, b: 9, y: 1.5 }, { k: 'beastgraves', x: -318, z: 34, r: 8, b: 8 },
 ];
 export const flat = k => FLATS.find(f => f.k === k);
 
@@ -354,6 +354,15 @@ function updateGusts(dt, cam, cell, out, glow, wet) {
 }
 // rain: about one day in three, for a few hours. The calendar decides, so nothing needs saving.
 export function rainNow() { const d = dayOf(), h = hourOf(); if (d < 2 || hash2(d, 77, 5) > .32) return 0; const a = 5 + hash2(d, 3, 9) * 12, b = a + 3 + hash2(d, 9, 2) * 5; return clamp(Math.min(h - a, b - h) * 2, 0, 1); }
+// a rainbow for a minute after daytime rain: small, far off, opposite the sun
+function rainbow(dt, cam, cell, ok, wet) {
+  if (!env.bow) { const g = new THREE.RingGeometry(74, 90, 64, 6, 0, Math.PI), col = [], pos = g.attributes.position, BAND = [[.6, .3, .95], [.3, .4, 1], [.25, .8, .95], [.35, .9, .35], [1, .95, .35], [1, .62, .22], [1, .3, .25]];
+    for (let i = 0; i < pos.count; i++) { const r = Math.hypot(pos.getX(i), pos.getY(i)), t = clamp((r - 74) / 16, 0, .999) * 6, k = Math.floor(t), f = t - k, a = BAND[k], b = BAND[k + 1]; col.push(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f); }
+    g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); env.bow = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, fog: false })); env.bow.frustumCulled = false; env.bow.visible = false; env.bowT = 0; env.bowA = 0; }
+  if (wet > .3) env.bowT = 75; else if (wet < .05) env.bowT = Math.max(0, env.bowT - dt);
+  const want = ok && wet < .05 && env.bowT > 0 && env.bowT < 68 ? .55 : 0; env.bowA += (want - env.bowA) * Math.min(1, dt * .7); const B = env.bow; B.visible = env.bowA > .01; if (!B.visible) return;
+  if (B.parent !== cell.group) cell.group.add(B); const dx = -env.sun.x, dz = -env.sun.z, dl = Math.hypot(dx, dz) || 1; B.position.set(cam.position.x + dx / dl * 330, -4, cam.position.z + dz / dl * 330); B.lookAt(cam.position.x, -4, cam.position.z); B.material.opacity = env.bowA;
+}
 export function updateEnv(dt, cam, cell) {
   const h = hourOf(); let k = 0; while (k < KEYS.length - 2 && h >= KEYS[k + 1][0]) k++; const A = KEYS[k], B = KEYS[k + 1], t = smooth((h - A[0]) / (B[0] - A[0])), mx = (i, tgt) => { _a.set(A[i]); _b.set(B[i]); tgt.copy(_a).lerp(_b, t); };
   mx(1, SKY.uTop.value); mx(2, SKY.uMid.value); mx(3, SKY.uBot.value);
@@ -362,7 +371,8 @@ export function updateEnv(dt, cam, cell) {
   const sa = (h - 6) / 12 * Math.PI, day = h > 5.6 && h < 19.4; env.sun.set(Math.cos(sa) * .82, Math.sin(sa), .42).normalize(); SKY.uMoonDir.value.set(-Math.cos(sa) * .7, Math.max(.25, -Math.sin(sa) * .9 + .1), -.5).normalize();
   if (out) { if (day) U.uSunDir.value.copy(env.sun); else U.uSunDir.value.copy(SKY.uMoonDir.value); if (U.uSunDir.value.y < .22) { U.uSunDir.value.y = .22; U.uSunDir.value.normalize(); } }
   else { U.uSunDir.value.set(.3, .85, .4).normalize(); const a = cell.amb || {}; U.uSunCol.value.setRGB(...(a.sun || [.95, .88, .78])); U.uShade.value.setRGB(...(a.shade || [.42, .4, .52])); U.uFogCol.value.set(a.fog || '#0c0e16'); U.uGlow.value = 1; }
-  const wet = env.rain = rainNow(), w = out ? wet : 0; if (w > 0) { const k = 1 - glow * .72; SKY.uTop.value.lerp(_b.setRGB(.5 * k, .56 * k, .64 * k), w * .78); SKY.uMid.value.lerp(_b.setRGB(.62 * k, .67 * k, .73 * k), w * .78); SKY.uBot.value.lerp(_b.setRGB(.7 * k, .74 * k, .78 * k), w * .78); U.uFogCol.value.lerp(_b.setRGB(.66 * k, .71 * k, .76 * k), w * .82); U.uSunCol.value.multiplyScalar(1 - w * .26); SKY.uStars.value *= 1 - w; }
+  const wet = env.rain = rainNow(), w = out ? wet : 0; rainbow(dt, cam, cell, out && day, wet);
+  if (w > 0) { const k = 1 - glow * .72; SKY.uTop.value.lerp(_b.setRGB(.5 * k, .56 * k, .64 * k), w * .78); SKY.uMid.value.lerp(_b.setRGB(.62 * k, .67 * k, .73 * k), w * .78); SKY.uBot.value.lerp(_b.setRGB(.7 * k, .74 * k, .78 * k), w * .78); U.uFogCol.value.lerp(_b.setRGB(.66 * k, .71 * k, .76 * k), w * .82); U.uSunCol.value.multiplyScalar(1 - w * .26); SKY.uStars.value *= 1 - w; }
   env.rainFx.visible = w > .02; if (w > .02) { env.rainFx.material.uniforms.uAmt.value = .45 + w * .55; env.rainFx.material.uniforms.uPx.value = 1.7 / Math.max(320, innerWidth); env.rainFx.geometry.setDrawRange(0, Math.floor(env.rainFx.userData.n * w) * 6); }
   const lo = G.quality === 0 ? .7 : 1; U.uFogNear.value = out ? (120 - w * 55) * lo : (cell.amb?.near ?? 26); U.uFogFar.value = out ? (360 - w * 140) * lo : (cell.amb?.far ?? 70); U.uFogMax.value = out ? .9 : 1;
   SKY.uSunC.value.setRGB(1, lerp(.96, .8, glow * (day ? 1 : 0)), lerp(.78, .5, glow * (day ? 1 : 0)));
