@@ -6,6 +6,8 @@ import * as C from './combat.js';
 import { $, initInput, poll } from './ui.js';
 import { title } from './screens.js';
 import './quests.js';
+import './work.js';
+import './life.js';
 import './audio.js';
 
 const fade = $('fade');

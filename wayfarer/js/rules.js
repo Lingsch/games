@@ -16,7 +16,7 @@ export function newGame(o) {
   for (const e of S.inv.slice()) { const d = ITEMS[e.id]; if (d.type === 'weapon' && !S.eq.weapon && !d.tool) equip(e.id, true); else if (d.type === 'shield' && !ITEMS[S.eq.weapon]?.twoH) equip(e.id, true); else if (d.type === 'armor' && !S.eq[d.slot]) equip(e.id, true); else if (d.type === 'ammo') S.eq.ammo = e.id; }
   S.hot = [S.spells[0] ? { t: 'spell', id: S.spells[0] } : null, S.spells[1] ? { t: 'spell', id: S.spells[1] } : null, { t: 'item', id: 'p_heal' }, itemCount('p_mana') ? { t: 'item', id: 'p_mana' } : { t: 'item', id: 'f_bread' }].filter(Boolean);
 }
-export function save() { const p = G.player; if (p) { S.hp = p.hp; S.mp = p.mp; S.st = p.st; S.fx = p.fx; S.pos = { x: +p.x.toFixed(2), z: +p.z.toFixed(2), yaw: +p.yaw.toFixed(2) }; S.cell = G.cell?.id || 'vale'; if (G.cell && !G.cell.outdoor) S.pos.out = G.cell.backTo; }
+export function save() { const p = G.player; if (p) { S.hp = p.hp; S.mp = p.mp; S.st = p.st; S.fx = p.fx.map(f => ({ id: f.id, mag: f.mag, t: f.t, a: f.a || 0 })); S.pos = { x: +p.x.toFixed(2), z: +p.z.toFixed(2), yaw: +p.yaw.toFixed(2) }; S.cell = G.cell?.id || 'vale'; if (G.cell && !G.cell.outdoor) S.pos.out = G.cell.backTo; }
   try { localStorage.setItem(KEY, JSON.stringify(S)); return true; } catch (e) { console.warn('save failed', e); return false; } }
 export function load() { try { const t = localStorage.getItem(KEY); if (!t) return false; const o = JSON.parse(t); if (!o || !o.skills) return false; o.world.drops = o.world.drops || []; o.runed = o.runed || {}; setState(o); return true; } catch (e) { console.warn('load failed', e); return false; } }
 export const hasSave = () => { try { return !!localStorage.getItem(KEY); } catch (e) { return false; } };
@@ -64,7 +64,7 @@ export const armorKinds = () => { const o = { heavy: 0, light: 0 }; for (const s
 export function applyFx(e, [id, mag, dur], src) {
   const mx = e === P() ? { hp: maxHp(), mp: maxMp(), st: maxSt() } : { hp: e.hpMax, mp: e.mpMax || 50, st: 100 };
   if (!dur) { if (id === 'heal') e.hp = Math.min(mx.hp, e.hp + mag); else if (id === 'mana') e.mp = Math.min(mx.mp, e.mp + mag); else if (id === 'stam') e.st = Math.min(mx.st, e.st + mag); return; }
-  const cur = e.fx.find(f => f.id === id); if (cur) { cur.mag = Math.max(cur.mag, mag); cur.t = Math.max(cur.t, dur); cur.src = src; } else e.fx.push({ id, mag, t: dur, a: 0, src });
+  const cur = e.fx.find(f => f.id === id); if (cur) { cur.mag = Math.max(cur.mag, mag); cur.t = Math.max(cur.t, dur); } else e.fx.push({ id, mag, t: dur, a: 0 });      // plain numbers only: effects are saved with the player
 }
 // once a frame for everything alive: returns harm done over time (so the caller can credit kills)
 export function tickFx(e, dt) {

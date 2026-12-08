@@ -5,7 +5,7 @@ import { G, S, X, TAU, clamp, damp, rnd, pick, angDiff, dist, emit, hourOf, dayO
 import { U, Particles, clearLights, addLight, initMaterials, charLight } from './toon.js';
 import { buildSurfaceSet, fxSheet, blobTex } from './atlas.js';
 import { buildVale, finishVale, updateChunks, updateGrass, updateEnv, env, chunks } from './world.js';
-import { buildPlaces, buildInterior, buildCatacombs, buildMines, buildOssuary, BUILDINGS, itemMesh } from './places.js';
+import { buildPlaces, buildInterior, buildCatacombs, buildMines, buildOssuary, buildOak, BUILDINGS, itemMesh } from './places.js';
 import { makeLook, buildHuman, animate, flash, disposeModel } from './chars.js';
 import { buildBeast, animateBeast } from './creatures.js';
 import { ITEMS, MOBS, PLANTS, PEOPLES, LOCK_NAMES } from './data.js';
@@ -102,8 +102,8 @@ export function enterCell(id, at = {}, first) {
   const p = G.player, old = G.cell;
   if (old) { for (const e of G.ents.slice()) if (e !== p) removeEnt(e); old.group.remove(p.model.root); old.group.remove(p.shadow); G.scene.remove(old.group); for (const s of C.shots) if (s.mesh) old.group.remove(s.mesh); C.shots.length = 0; for (const s of SPAWNS) s.ents = null;
     for (const o of old.dropObs || []) { old.group.remove(o.mesh); const i = old.objs.indexOf(o); if (i >= 0) old.objs.splice(i, 1); } old.dropObs = []; }
-  let c = G.cells[id]; if (!c) c = G.cells[id] = id === 'catacombs' ? buildCatacombs() : id === 'mines' ? buildMines() : id === 'ossuary' ? buildOssuary() : buildInterior(id.slice(3));
-  G.cell = c; G.scene.add(c.group); c.group.add(p.model.root); c.group.add(p.shadow); if (!G.ents.includes(p)) G.ents.push(p);
+  let c = G.cells[id]; if (!c) c = G.cells[id] = id === 'catacombs' ? buildCatacombs() : id === 'mines' ? buildMines() : id === 'ossuary' ? buildOssuary() : id === 'oak' ? buildOak() : buildInterior(id.slice(3));
+  G.cell = c; if (c.oakWeb) c.oakWeb.visible = !S.world.flags.oakOpen; G.scene.add(c.group); c.group.add(p.model.root); c.group.add(p.shadow); if (!G.ents.includes(p)) G.ents.push(p);
   const sp = at.x !== undefined ? at : (c.spots.in || { x: 0, z: 0 }); p.x = sp.x; p.z = sp.z; p.y = c.hgt(p.x, p.z); p.yaw = sp.yaw !== undefined ? sp.yaw : c.outdoor ? p.yaw : Math.PI; p.vx = p.vz = p.vy = 0; p.swim = false; p.act = null;
   if (!c.outdoor) c.backTo = at.back || c.backTo || c.b?.door || { x: 2, z: 60, yaw: Math.PI };
   G.camYaw = p.yaw + Math.PI; G.camPitch = c.outdoor ? .28 : c.dungeon ? .98 : .66; G.camDist = c.outdoor ? 5.6 : c.dungeon ? 9.5 : 8.5; camD = G.camDist; camT.set(p.x, p.y + 1.5, p.z); G.lockOn = null; G.focus = null; G.fishing = null;
@@ -228,7 +228,7 @@ export function focusInfo(f) {
   if (f.ent) { const e = f.ent; if (e.dead) return { name: e.name, verb: 'Search' }; if (e.yielded) return { name: e.name, verb: 'Rob', sub: 'yielded', red: true }; if (p.sneak && !e.sees && e.t === 'npc') return { name: e.name, verb: 'Pickpocket', red: true }; return { name: e.name, sub: e.npc?.title, verb: e.asleep ? 'Wake' : 'Talk' }; }
   const o = f.ob, lk = (o.kind === 'door' || o.kind === 'container' || o.kind === 'celldoor') ? lockState(o) : null, lv = lk ? (lk.key ? 'Unlock' : `Pick lock: ${LOCK_NAMES[lk.lvl]}`) : null;
   switch (o.kind) {
-    case 'door': if (o.rubble && !S.world.flags[o.rubble]) return { name: o.name, verb: 'Clear the fall', sub: 'caved in' }; return { name: o.name, verb: lv || (o.to === 'vale' ? 'Leave' : 'Enter'), red: !!lk && !lk.key && owned(o) };
+    case 'door': if (o.rubble && !S.world.flags[o.rubble]) return { name: o.name, verb: 'Clear the fall', sub: 'caved in' }; if (o.web && !S.world.flags[o.web]) return { name: o.name, verb: 'Burn the webs', sub: 'webbed shut' }; return { name: o.name, verb: lv || (o.to === 'vale' ? 'Leave' : 'Enter'), red: !!lk && !lk.key && owned(o) };
     case 'container': return { name: o.name, verb: lv || 'Open', red: owned(o) }; case 'celldoor': return { name: o.name, verb: lv || 'Pass', red: !!lk && !lk.key };
     case 'item': { const it = ITEMS[o.item]; return { name: it.name + (o.n > 1 ? ` (${o.n})` : ''), verb: owned(o) ? 'Steal' : 'Take', red: owned(o), val: it.val }; }
     case 'plant': { const pl = PLANTS[o.plant.kind]; return { name: pl.n, verb: owned(o) ? 'Steal' : pl.tool ? 'Mine' : 'Pick', red: owned(o) }; }
@@ -248,6 +248,8 @@ export function interact() {
   if (f.ent) { const e = f.ent; if (e.dead) return X.loot?.(e); if (e.yielded) return X.loot?.(e, true); if (e.t !== 'npc') return; if (p.sneak && !e.sees) return X.pickpocket?.(e); if (e.asleep) { e.asleep = false; e.pose = { ...e.pose, sleep: false }; bark(e, 'Mm? What?'); return; }
     e.talking = true; e.an.speed = 0; p.an.speed = 0; e.yaw = Math.atan2(p.x - e.x, p.z - e.z); p.yaw = Math.atan2(e.x - p.x, e.z - p.z); e.model.root.rotation.y = e.yaw; p.model.root.rotation.y = p.yaw; emit('talk', e.key); return X.talk?.(e); }
   const o = f.ob, lk = (o.kind === 'door' || o.kind === 'container' || o.kind === 'celldoor') ? lockState(o) : null;
+  if (o.kind === 'door' && o.web && !S.world.flags[o.web]) { const lit = R.isEquipped('torch') || R.isEquipped('lantern') || S.spells.some(k => ['spark', 'firebolt', 'fireball', 'firespirit'].includes(k)); if (!lit) { X.toast?.('Webbed shut, thick as rope. It would burn, if you had a flame.', 'warn'); X.sfx?.('deny'); return; }
+    S.world.flags[o.web] = 1; for (let k = 0; k < 10; k++) V.fire(o.x + (Math.random() - .5) * 2, o.y + .4 + Math.random() * 2.2, o.z - .3, .8); if (G.cell.oakWeb) G.cell.oakWeb.visible = false; X.sfx?.('fire'); X.toast?.('The webs go up like paper.', 'quest'); return; }
   if (o.kind === 'door' && o.rubble && !S.world.flags[o.rubble]) { if (!S.inv.some(e => ITEMS[e.id].tool === 'pick')) { X.toast?.('Caved in. A pickaxe and an hour would shift it.', 'warn'); X.sfx?.('deny'); return; }
     S.world.flags[o.rubble] = 1; passTime(1, false, true); p.act = { name: 'chop', t: 0, dur: .8, hitU: 2 }; V.dust(o.x, o.y + .5, o.z, 10); X.sfx?.('anvil'); R.gain('athletics', 12); X.toast?.('An hour of digging, and there is a way through.', 'quest'); return; }
   if (o.kind === 'door') { const go = picked => { X.sfx?.('door'); if (o.sealed && !S.world.flags[o.sealed]) { S.world.flags[o.sealed] = 1; commit('ruin', 0); X.toast?.('The seal of the third article breaks.', 'warn'); } if (o.to === 'vale') enterCell('vale', o.out || c.backTo); else enterCell(o.to, { back: { x: p.x, z: p.z, yaw: p.yaw + Math.PI }, trespass: (picked || lk?.closed || (o.lock > 0 && owned(o))) && owned(o) }); };
@@ -282,11 +284,14 @@ export function passTime(hours, sleeping, quiet) {
 export function refreshPlants() { for (const ch of chunks) if (ch.built) for (const pl of ch.plants) if (pl.mesh) pl.mesh.visible = !X.picked(pl.id); }
 
 // ---------- one frame ----------
+// how far a head would have to turn to face something close by (0 if it is behind, or too far to care about)
+const lookAt = (e, t, far) => { const dx = t.x - e.x, dz = t.z - e.z, d = Math.hypot(dx, dz); if (d > far || d < .4) return 0; let a = Math.atan2(dx, dz) - e.yaw; while (a > Math.PI) a -= TAU; while (a < -Math.PI) a += TAU; return Math.abs(a) > 1.9 ? 0 : a; };
 let tA = 0, tB = 0, tSave = 60, tSmoke = 0, tFire = 0, tWind = 2;
 function animEnt(e, dt) {
   const m = e.model, st = e.ast || (e.ast = {}), p = G.player; st.speed = e.an.speed; st.dead = e.dead ? Math.min(1, e.deadT / .55) : 0; st.act = e.act ? { name: e.act.name, u: Math.min(1, e.act.t / e.act.dur) } : null; st.hurt = e.hurt;
-  if (e === p) { st.sneak = p.sneak; st.block = p.blocking; st.air = !p.grounded && !p.swim; st.swim = p.swim; st.aim = p.aim || 0; st.mood = null; }
+  if (e === p) { st.sneak = p.sneak; st.block = p.blocking; st.air = !p.grounded && !p.swim; st.swim = p.swim; st.aim = p.aim || 0; st.mood = null; const t = G.lockOn || G.focus?.ent || G.focus?.ob; st.look = t && t !== p && !G.menu ? lookAt(p, t, 9) : 0; }
   else { const busy = e.ai.tgt || e.goal || e.ai.alertT > 0 || e.dead; st.talk = e.talking; st.work = busy ? null : e.pose?.act && e.pose.act !== 'sit' ? e.pose.act : e.work || null; st.sit = !busy && e.pose?.act === 'sit'; st.sleep = e.asleep && !e.dead; st.bedY = .52; st.graze = e.ai.graze && !e.ai.tgt; st.air = !!e.fly; st.aim = e.act?.name === 'shoot' ? 1 : 0; st.mood = e.yielded ? 'hurt' : e.ai.tgt ? 'angry' : null;
+    st.look = m.kind === 'human' && !busy && !e.asleep && (e.sees || e.talking) ? lookAt(e, p, 7) : 0;
     if (st.work === 'sing' && Math.random() < dt * 1.5 && dist(e, p) < 40) { V.note(e.x, e.y + 2, e.z); if (Math.random() < .3) X.sfx?.('sing'); } }
   if (m.kind === 'human') animate(m, dt, st); else animateBeast(m, dt, st);
   m.root.position.set(e.x, e.y + (e.fly ? 2.4 : 0), e.z); m.root.rotation.y = e.yaw;

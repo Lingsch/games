@@ -1,0 +1,49 @@
+// Wayfarer: the Vale talking to itself. People standing near each other pass the time of day, and people near you
+// notice what you are doing: creeping about, keeping odd company, carrying a pig, standing next to somebody dead.
+import { S, G, X, pick, hourOf } from './core.js';
+import * as R from './rules.js';
+import * as Gm from './game.js';
+import { env } from './world.js';
+
+const st = id => S.quests[id]?.st || 0;
+const PAIRS = [['They say the passes open in spring.', 'They said that last spring.'], ['Seen the price of turnips?', 'Seen the turnips?'], ['Wick says the graveyard sings.', 'Wick says a lot of things. Mostly to graves.'],
+  ['The lamps were out again on the Shrine Road.', 'I stay in at night. I recommend it.'], ['The Warden has the wrong cat.', 'Everybody has the wrong cat.'], ['Thorne is building a tower.', 'Thorne is building half a tower.'],
+  ['Heard wolves last night.', 'That was Bram. He sings.'], ['Bone coins. Would you take one?', 'I would take two and say nothing.'], ['How is the ghost miller?', 'Dead. Busy. Same as ever.'], ['Dapple brought the post.', 'Whose?'],
+  ['My cousin says the Grael are at the pass.', 'Your cousin says the moon is a cheese.'], ['Tally wants the guild dues early.', 'Tally wants a great many things.'], ['Is that a new hat?', 'It is the old hat. I turned it round.'],
+  ['The hermit was in town.', 'Did he buy anything?', ], ['Somebody is digging at night.', 'Somebody is always digging at night. It is that sort of valley.'], ['Sister Maren asked after you.', 'I have been meaning to be good.'],
+  ['A hundred years since the war.', 'And still nobody has swept up.'], ['How are the bees?', 'Opinionated.'], ['You look tired.', 'I am awake. It is the same thing.']];
+const MORN = [['Morning.', 'Is it.'], ['Sleep well?', 'I slept. Let us not grade it.'], ['Bread is out.', 'Then so am I.']];
+const EVE = [['Another?', 'I have work in the morning. Yes.'], ['Long day.', 'They are all the same length. I have checked.'], ['Lamps are lit.', 'Good. Count them anyway.']];
+const WET = [['Lovely weather.', 'For turnips.'], ['My knees said rain.', 'Your knees said rain all summer.'], ['It will pass.', 'Everything passes. That is not the comfort people think.'], ['Good for the wells.', 'I am not a well.']];
+const REPLY = ['I heard.', 'No.', 'Who told you that?', 'Well. It is that sort of year.', 'Keep your voice down.', 'Hm.'];
+const ok = e => e.t === 'npc' && !e.dead && !e.asleep && !e.talking && !e.hostilePC && !e.follower && !e.yielded && !e.ai?.tgt;
+const near = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
+const later = []; let tC = 5, tR = 1, cool = 0, lastPair = null;
+
+function chatter() {
+  const p = G.player, about = G.ents.filter(e => ok(e) && near(e, p) < 18); if (about.length < 2) return; const a = pick(about), b = about.find(e => e !== a && near(e, a) < 5); if (!b) return;
+  const h = hourOf(), wet = G.cell.outdoor && env.rain > .3, gossip = Math.random() < .25 ? X.rumor?.() : null; let pair = gossip && gossip.length < 96 ? [gossip, pick(REPLY)] : pick(wet && Math.random() < .5 ? WET : h < 11 ? PAIRS.concat(MORN) : h >= 18 ? PAIRS.concat(EVE) : PAIRS);
+  if (pair === lastPair) return; lastPair = pair; Gm.bark(a, pair[0]); later.push({ t: 2.7, e: b, text: pair[1] });
+}
+function react() {
+  const p = G.player; for (const e of G.ents) { if (!ok(e)) continue; const d = near(e, p); if (d > 9) continue; const m = e.mem = e.mem || {};
+    const say = (k, lines, gap = 40) => { if ((m[k] || 0) > G.time) return false; m[k] = G.time + gap; Gm.bark(e, pick(lines)); cool = 5; return true; };
+    const body = G.ents.find(q => q.t === 'npc' && q.dead && q !== e && near(q, e) < 8 && !m['b_' + q.key]);
+    if (body) { m['b_' + body.key] = 1; Gm.bark(e, e.npc.guard ? pick(['Who did this?', 'Nobody touch anything.', `${body.name}. Gods. Stand back, all of you.`]) : pick([`Gods. Is that ${body.name}?`, 'Somebody fetch the Watch!', 'Do not look. Do not look.'])); if (!e.npc.fight) e.fx.push({ id: 'fear', mag: 1, t: 4, a: 0 }); cool = 4; return; }
+    if (p.sneak && e.sees && d < 6 && say('sneak', ['I can see you, you know.', 'Why are you walking like that?', 'Lost something down there?'], 30)) return;
+    const pet = G.ents.find(q => q.team === 'summon' && !q.follower && !q.dead && near(q, e) < 6);
+    if (pet && say('pet', pet.def?.undead ? ['Is that thing dead? It is dead. Why is it walking?', 'Keep it away from me.', 'Not in Halwick. Not ever.'] : ['Does it bite?', 'Keep that on a lead.', 'Not near the stall, please.'], 60)) return;
+    if (d < 5 && R.itemCount('x_piglet') && say('pig', ['Is that a pig?', "That is somebody's pig.", 'He is looking at me.'], 90)) return;
+    if (d < 5 && p.hp < R.maxHp() * .3 && say('hurt', ['You are bleeding on the cobbles.', 'Sit down before you fall down.', 'The temple is that way. Go.'], 120)) return;
+    if (d < 5 && S.stats.murders > 2 && !e.npc.guard && Math.random() < .2 && say('fear', ['I have children.', 'I never saw anything. I never do.', 'Please.'], 300)) return;
+    if (d < 6 && st('bones') === 100 && Math.random() < .12 && say('fame', ['That is the one who went down the Ossuary.', 'Mind yourself. That one opened the Ossuary and walked out.'], 900)) return;
+  }
+}
+function tick(dt) {
+  if (!G.player || G.menu || !G.cell) return; cool -= dt;
+  for (let i = later.length - 1; i >= 0; i--) { const l = later[i]; l.t -= dt; if (l.t <= 0) { later.splice(i, 1); if (ok(l.e) && G.ents.includes(l.e)) Gm.bark(l.e, l.text); } }
+  tC -= dt; if (tC <= 0) { tC = 8 + Math.random() * 10; chatter(); }
+  tR -= dt; if (tR <= 0) { tR = 1.1; if (cool <= 0) react(); }
+}
+const tick0 = X.questTick; X.questTick = dt => { tick0?.(dt); tick(dt); };
+X.lifeTest = { chatter, react, later };      // a handle for tests
