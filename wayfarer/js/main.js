@@ -53,6 +53,7 @@ import './saltcomp.js';
 import './saltguilds.js';
 import './saltside.js';
 import './tales.js';
+import './west.js';
 import './audio.js';
 
 const fade = $('fade');

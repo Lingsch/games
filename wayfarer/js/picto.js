@@ -26,7 +26,7 @@ function subjects() {
 function caption(tags) {
   const who = [], at = [];
   for (const t of tags) { if (t === 'thing') who.push('Something in Dunmere'); else if (t[0] === '@') at.push(t === '@' + G.cell.id && !G.cell.outdoor ? G.cell.name : placeName(t.slice(1))); else if (NPCS[t]) who.push(NPCS[t].name); else if (MOBS[t]) { const n = MOBS[t].n; if (!who.includes(n)) who.push(n); } else if (BIRDN[t]) who.push(BIRDN[t]); }
-  const w = who.slice(0, 3).join(', '), p = at[0] || (G.cell.outdoor ? (G.player.z < -405 ? 'The Salt Coast' : 'The Vale') : G.cell.name);
+  const w = who.slice(0, 3).join(', '), p = at[0] || (G.cell.outdoor ? (G.player.z < -405 ? 'The Salt Coast' : G.player.x < -405 ? 'The Red Reach' : 'The Vale') : G.cell.name);
   return w ? `${w} · ${p}` : p;
 }
 function flash() {

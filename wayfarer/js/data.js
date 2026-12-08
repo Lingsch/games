@@ -412,3 +412,7 @@ I('w_merrowspear', { name: "The Merrow Mother's Trident", type: 'weapon', wtype:
 M('j_coldtide', 'The Cold Tide Ring', 480, .1, { wear: 'ring', fx: { fortSt: 25, swift: 4 }, unique: 1, d: 'The Drowned Captain wore it on his sword hand. It is always wet.' });
 A('a_wreckboots', 'Wreck-Iron Boots', 'feet', 'heavy', 10, 6, 360, { col: 0x4a3a2a }, { fx: { fortHp: 15 }, d: 'Boots hammered out of a ship\'s iron. Heavy, and they do not care what you walk on.' });
 for (const [mk, id, ch] of [['greymane', 'w_greyfang', 1], ['widow', 'j_widowwick', 1], ['bonewright', 'w_bonemaul', 1], ['ratking', 'a_tincrown', 1], ['deacon', 'j_deaconring', 1], ['foreman', 'w_reckoning', 1], ['redeye', 'a_redeyehide', 1], ['sorrel', 'a_gilthelm', 1], ['drownedkeeper', 'j_keeperlens', 1], ['merrowqueen', 'w_merrowspear', 1], ['drownedcap', 'j_coldtide', 1], ['wreckwalker', 'a_wreckboots', .15]]) if (MOBS[mk]) (MOBS[mk].loot = MOBS[mk].loot || []).push([id, ch]);
+
+// ---------- the Undercity's dead machines (Build 5.9) ----------
+MOBS.rustwalker = { n: 'Rust-Walker', model: ['human', { kind: 'skeleton', skin: 0x8a7a6a, iris: '#7affc8', girth: 1.25 }, { weapon: 'w_mace_iron' }], lvl: 6, hp: 80, dmg: 12, spd: 4.2, ai: 'melee', loot: [['g_iron', .6, 2], ['gold', .4, 10]] };
+MOBS.enginewarden = { n: 'The Engine-Warden', model: ['human', { kind: 'skeleton', skin: 0x6a4a3a, iris: '#ffb040', h: 1.5, girth: 1.7 }, { weapon: 'w_hammer_steel' }], lvl: 8, hp: 300, dmg: 17, spd: 3.8, ai: 'melee', named: 1, loot: [['g_steel', 1, 3], ['gold', 1, 120]] };

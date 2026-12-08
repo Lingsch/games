@@ -41,7 +41,7 @@ export function spawnMob(mk, x, z, o = {}) {
   return addEnt({ t: 'mob', mk, def: d, name: d.n, x: p.x, y: c.hgt(p.x, p.z), z: p.z, yaw: Math.random() * TAU, model, hp: d.hp, hpMax: d.hp, mp: 60, st: 100, lvl: d.lvl, r: model.radius || .4, h: model.height || 1.7,
     team: o.team || (d.ai === 'farm' ? 'tame' : d.ai === 'timid' ? 'wild' : d.undead ? 'undead' : d.faction || 'beast'), home: { x: p.x, z: p.z, r: o.r ?? 8 }, spawn: o.spawn, work: o.act, dkey: o.dkey });
 }
-const LAWFUL = { town: 1, watch: 1, temple: 1, hollin: 1, lantern: 1, salt: 1, navy: 1 };
+const LAWFUL = { town: 1, watch: 1, temple: 1, hollin: 1, lantern: 1, salt: 1, navy: 1, combine: 1 };
 export function spawnNPC(id, at) {
   const n = NPCS[id], st = S.npc[id] || {}, model = buildHuman(makeLook('npc_' + id, { people: n.people, ...n.look }), gearLooks(n.gear)), hp = 40 + n.lvl * 14, c = G.cell;
   return addEnt({ t: 'npc', key: id, npc: n, name: n.name, x: at.x, y: c.hgt(at.x, at.z), z: at.z, yaw: at.yaw ?? Math.random() * TAU, model, hp, hpMax: hp, mp: 80, st: 100, lvl: n.lvl, r: .38, h: model.height,
@@ -112,7 +112,7 @@ export function enterCell(id, at = {}, first) {
   for (const o of c.loose || []) { o.gone = !!S.world.taken[o.id]; if (o.mesh) o.mesh.visible = !o.gone; } syncPots(c);
   if (!c.outdoor) for (const o of c.objs) if (o.kind === 'plant' && o.plant.mesh) o.plant.mesh.visible = !X.picked(o.id);
   c.dropObs = []; for (const d of S.world.drops) if (d.cell === id) addDropOb(c, d);
-  populate(c); if (c.outdoor) updateChunks(c, p.x, p.z, true); c.trespass = !!at.trespass; c.tresT = 0; S.cell = id; emit('enter', id); if (!first) { X.toast?.(c.outdoor && p.z < -405 ? 'The Salt Coast' : c.name, 'place', 'cell'); R.save(); }
+  populate(c); if (c.outdoor) updateChunks(c, p.x, p.z, true); c.trespass = !!at.trespass; c.tresT = 0; S.cell = id; emit('enter', id); if (!first) { X.toast?.(c.outdoor && p.z < -405 ? 'The Salt Coast' : c.outdoor && p.x < -405 ? 'The Red Reach' : c.name, 'place', 'cell'); R.save(); }
 }
 function addDropOb(c, d) { const o = { kind: 'item', item: d.item, n: d.n, x: d.x, y: d.y, z: d.z, r: 1.6, id: d.id, drop: d }; o.mesh = itemMesh(d.item); o.mesh.position.set(d.x, d.y, d.z); o.mesh.rotation.y = (strSeed(d.id) % 628) / 100; c.group.add(o.mesh); c.objs.push(o); c.dropObs.push(o); return o; }
 export function dropItem(id, n, x, z, quiet) { const c = G.cell, p = G.player, a = Math.random() * TAU; x = x ?? p.x + Math.sin(p.yaw + rnd(-.5, .5)) * .9; z = z ?? p.z + Math.cos(p.yaw + rnd(-.5, .5)) * .9; const d = { cell: c.id, item: id, n, x, y: c.hgt(x, z) + .02, z, id: 'd' + (S.world.dropN = (S.world.dropN || 0) + 1) }; S.world.drops.push(d); if (S.world.drops.length > 120) S.world.drops.shift(); addDropOb(c, d); if (!quiet) X.sfx?.('equip'); }
