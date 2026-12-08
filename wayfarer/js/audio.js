@@ -1,5 +1,5 @@
 // Wayfarer: every sound is made here from oscillators and noise. Nothing is downloaded.
-import { X, S } from './core.js';
+import { X, S, mulberry32, clamp } from './core.js';
 let ac = null, master = null, noiseBuf = null, amb = null;
 function ctx() { if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.gain.value = .5; master.connect(ac.destination); const n = ac.sampleRate; noiseBuf = ac.createBuffer(1, n, n); const d = noiseBuf.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; } catch (e) { ac = null; } } if (ac && ac.state === 'suspended') ac.resume(); return ac; }
 function tone(f, d, type = 'sine', v = .2, f2 = null, t0 = 0) { const a = ctx(); if (!a) return; const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + t0; o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g); g.connect(master); o.start(t); o.stop(t + d + .02); }
@@ -20,3 +20,41 @@ X.sfx = (n) => { if (S.opts?.mute) return; try { SFX[n]?.(); } catch (e) { /* no
 let at = 3; X.ambient = (dt, night, outdoor) => { if (S.opts?.mute || !ac) return; at -= dt; if (at > 0) return; at = 1.5 + Math.random() * 4; if (!outdoor) return;
   if (night) { const f = 3800 + Math.random() * 600; for (let i = 0; i < 4; i++) tone(f, .04, 'sine', .018, null, i * .07); } else { const f = 1800 + Math.random() * 1600; tone(f, .09, 'sine', .028, f * 1.3); if (Math.random() < .6) tone(f * 1.2, .1, 'sine', .026, f * .9, .13); } };
 export const wake = () => ctx();
+
+// ---------- music: a handful of small tunes, written here as rules and played on three oscillators ----------
+// Each place has its own key, pace and seed, so its tune is always the same tune. Nothing is recorded or downloaded.
+const TUNES = {
+  day: { bpm: 92, root: 62, scale: [0, 2, 4, 7, 9], chords: [[0, 4, 7], [7, 11, 14], [9, 12, 16], [5, 9, 12]], seed: 11, lead: 'triangle', lilt: .22 },
+  town: { bpm: 108, root: 60, scale: [0, 2, 4, 7, 9], chords: [[0, 4, 7], [5, 9, 12], [0, 4, 7], [7, 11, 14]], seed: 23, lead: 'triangle', lilt: .12 },
+  night: { bpm: 64, root: 57, scale: [0, 3, 5, 7, 10], chords: [[0, 3, 7], [8, 12, 15], [3, 7, 10], [7, 10, 14]], seed: 37, lead: 'sine', rest: .6 },
+  inside: { bpm: 80, root: 60, scale: [0, 2, 4, 7, 9], chords: [[0, 4, 7], [9, 12, 16], [5, 9, 12], [7, 11, 14]], seed: 41, lead: 'sine', rest: .5 },
+  deep: { bpm: 52, root: 50, scale: [0, 1, 5, 7, 8], chords: [[0, 7, 12], [1, 8, 13], [0, 7, 12], [-2, 5, 10]], seed: 53, lead: 'sine', rest: .72, noHarp: 1 },
+  fight: { bpm: 150, root: 57, scale: [0, 2, 3, 7, 8], chords: [[0, 3, 7], [0, 3, 7], [8, 12, 15], [7, 11, 14]], seed: 67, lead: 'sawtooth', rest: .3, drum: 1 },
+};
+const hz = n => 440 * Math.pow(2, (n - 69) / 12);
+function compose(m) {
+  const r = mulberry32(m.seed), n = m.scale.length; let deg = n;
+  const motif = () => { const a = []; for (let i = 0; i < 8; i++) { if (i % 4 && r() < (m.rest ?? .42)) { a.push(null); continue; } deg = clamp(deg + [-2, -1, -1, 0, 1, 1, 2][(r() * 7) | 0], n - 2, n * 2 - 1); a.push(deg); } return a; };
+  const A = motif().concat(motif()), B = motif().concat(motif()), A2 = A.slice(); A2[13] = A2[12]; A2[14] = n; A2[15] = null;
+  return [...A, ...A2, ...B, ...A.slice(0, 12), n, null, null, null];
+}
+let mus = null, tune = null, seq = null, want = '', step = 0, nextT = 0, swapAt = 0;
+function voice(f, t, d, type, v, pluck) { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(0, t);
+  if (pluck) { g.gain.linearRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0008, t + d); } else { g.gain.linearRampToValueAtTime(v, t + .035); g.gain.setValueAtTime(v * .8, t + d * .7); g.gain.linearRampToValueAtTime(0, t + d); }
+  o.connect(g); g.connect(mus); o.start(t); o.stop(t + d + .03); }
+// called every frame with the name of the tune that fits where you are; changes tune at a soft fade
+X.music = name => {
+  if (!ac || ac.state !== 'running') return; const off = S.opts?.mute || S.opts?.music === false;
+  if (!mus) { mus = ac.createGain(); mus.gain.value = 0; mus.connect(master); }
+  const now = ac.currentTime; if (off) { if (tune) { mus.gain.cancelScheduledValues(now); mus.gain.setTargetAtTime(0, now, .2); tune = null; want = ''; } return; }
+  if (name !== want) { want = name; swapAt = now + (tune ? .7 : 0); mus.gain.cancelScheduledValues(now); mus.gain.setTargetAtTime(0, now, .2); }
+  if (swapAt && now >= swapAt) { swapAt = 0; tune = TUNES[want]; seq = compose(tune); step = 0; nextT = now + .15; mus.gain.cancelScheduledValues(now); mus.gain.setTargetAtTime(want === 'fight' ? .5 : .62, now, .5); }
+  if (!tune || swapAt) return; if (nextT < now - .5) nextT = now + .05;       // the tab was asleep: pick the beat up again
+  const beat = 30 / tune.bpm;
+  while (nextT < now + .22) { const i = step % 64, bar = (step >> 3) % 4, s8 = step % 8, ch = tune.chords[bar], n = tune.scale.length, d = seq[i], t = nextT;
+    if (d != null) { let len = 1; while (len < 4 && seq[(i + len) % 64] == null) len++; voice(hz(tune.root + 12 * Math.floor(d / n) + tune.scale[d % n]), t, beat * len * .95, tune.lead, tune.lead === 'sine' ? .075 : tune.lead === 'sawtooth' ? .03 : .05); }
+    if (!tune.noHarp && (tune.rest > .45 ? s8 % 2 === 0 : true)) voice(hz(tune.root - 12 + ch[[0, 1, 2, 1, 0, 2, 1, 2][s8]]), t, beat * 2.6, 'sine', .034, true);
+    if (s8 === 0 || (s8 === 4 && !tune.noHarp)) voice(hz(tune.root - 24 + ch[0]), t, beat * (tune.noHarp ? 7.5 : 3.6), 'sine', tune.noHarp ? .07 : .06);
+    if (tune.drum) { if (s8 % 4 === 0) noise(.09, 140, .8, .1, 60, 'lowpass', t - now); else if (s8 % 2 === 0) noise(.04, 5000, 2, .035, null, 'bandpass', t - now); }
+    nextT += beat * (tune.lilt ? (step % 2 ? 1 - tune.lilt : 1 + tune.lilt) : 1); step++; }
+};

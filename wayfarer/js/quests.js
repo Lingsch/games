@@ -23,7 +23,7 @@ X.gate = k => k === 'corwin' && st('jam') < 20;
 X.greet = k => k === 'corwin' && st('jam') >= 20 ? 'You again. Fine.' : null;
 X.questList = () => { const on = [], done = []; for (const id in S.quests) { const d = QD[id], q = S.quests[id]; if (!d || !q.st) continue; const tx = typeof d.stages[q.st] === 'function' ? d.stages[q.st]() : d.stages[q.st]; (q.st >= 100 ? done : on).push({ name: d.name, text: tx || '' }); } return { on, done }; };
 X.questMarks = () => { const out = []; for (const id in S.quests) { const d = QD[id], q = S.quests[id]; if (!d || q.st >= 100 || !d.mark) continue; const m = d.mark(q.st); if (m) out.push(m); } return out; };
-X.intro = () => { R.journal('I came up the Kingsroad to Halwick with thirty coin and no particular plans.'); X.toast?.('Halwick is through the gate ahead.', 'quest'); };
+X.intro = () => { R.journal('I came up the Kingsroad to Halwick with thirty coin and no particular plans.'); X.toast?.('Halwick is through the gate ahead.', 'quest'); X.toast?.(G.touch ? 'Left thumb walks. Drag to look. Tap a name to use it.' : 'WASD to walk. Click the view to look. E to use. Tab for your pack.', 'perk'); };
 
 // ---------- the singing in the graveyard ----------
 QD.graves = { name: 'The Singing in the Graveyard', mark: s => s <= 20 ? spot('graveyard') : s === 40 || s === 50 ? spot('graveyard') : s === 60 ? { x: 13, z: -20 } : null, stages: {

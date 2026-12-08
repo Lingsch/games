@@ -87,7 +87,7 @@ const cookFx = (f, d) => d.type === 'food' && f[2] && hasPerk('cooking', 2) ? [f
 
 // ---------- loot and containers ----------
 export function rollLoot(table, seed) { const r = seed != null ? mulberry32(seed) : Math.random, out = []; for (const [id, ch, mx] of table) if (r() < ch) out.push([id, mx ? 1 + Math.floor(r() * mx * .999) : 1]); return out; }
-export function contOf(ob) { let c = S.world.cont[ob.cid]; if (!c) { c = (ob.items || []).map(a => a.slice()); if (ob.loot && LOOT[ob.loot]) c.push(...rollLoot(LOOT[ob.loot], strSeed(ob.cid))); S.world.cont[ob.cid] = c; } return c; }
+export function contOf(ob) { let c = S.world.cont[ob.cid]; if (!c) { c = (ob.items || []).map(a => a.slice()); if (ob.loot && LOOT[ob.loot]) for (const [id, n] of rollLoot(LOOT[ob.loot], strSeed(ob.cid))) { const e = c.find(q => q[0] === id); if (e) e[1] += n; else c.push([id, n]); } S.world.cont[ob.cid] = c; } return c; }
 
 // ---------- crafting ----------
 // each recipe: { out:[id,n], need:[[id,n]..], sk: skill, lv: skill needed, xp }

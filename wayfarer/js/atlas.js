@@ -178,11 +178,12 @@ export function fxSheet() {
   const tex = new THREE.CanvasTexture(c); tex.generateMipmaps = false; tex.minFilter = THREE.LinearFilter; return tex;
 }
 export function cloudTex(seed) {
-  const c = cv(256, 128), g = c.getContext('2d'), r = mulberry32(seed); const bumps = []; let x = 34; while (x < 222) { const rad = 20 + r() * 26; bumps.push([x, 84 - rad * .5 - r() * 10, rad]); x += rad * (.9 + r() * .5); }
-  g.fillStyle = 'rgba(205,216,244,1)'; for (const [bx, by, br] of bumps) { g.beginPath(); g.arc(bx, by + 8, br, 0, TAU); g.fill(); } g.fillRect(34, 84, 188, 18);
-  g.fillStyle = '#fff'; for (const [bx, by, br] of bumps) { g.beginPath(); g.arc(bx - 2, by, br * .93, 0, TAU); g.fill(); } rrect(g, 20, 78, 216, 22, 11); g.fill();
-  g.globalCompositeOperation = 'destination-out'; g.fillRect(0, 100, 256, 28); g.globalCompositeOperation = 'source-over';
-  g.fillStyle = 'rgba(205,216,244,1)'; rrect(g, 24, 92, 208, 9, 4); g.fill();
+  const c = cv(256, 128), g = c.getContext('2d'), r = mulberry32(seed); const bumps = []; let x = 34; while (x < 222) { const rad = 20 + r() * 26; bumps.push([x, 80 - rad * .5 - r() * 10, rad]); x += rad * (.9 + r() * .5); }
+  g.fillStyle = '#fff'; for (const [bx, by, br] of bumps) { g.beginPath(); g.arc(bx, by, br, 0, TAU); g.fill(); } rrect(g, 22, 70, 212, 28, 14); g.fill();
+  for (let bx = 36; bx < 224; bx += 15 + r() * 13) { g.beginPath(); g.arc(bx, 96 + r() * 5, 8 + r() * 8, 0, TAU); g.fill(); }                 // a scalloped underside, not a ruled line
+  g.globalCompositeOperation = 'source-atop'; const gr = g.createLinearGradient(0, 64, 0, 114); gr.addColorStop(0, 'rgba(196,210,242,0)'); gr.addColorStop(1, 'rgba(172,192,236,1)'); g.fillStyle = gr; g.fillRect(0, 64, 256, 64);
+  g.strokeStyle = 'rgba(186,204,240,.95)'; g.lineWidth = 3.2; g.lineCap = 'round'; for (const [bx, by, br] of bumps) if (br > 27) { g.beginPath(); g.arc(bx + 3, by + 5, br * .56, Math.PI * 1.05, Math.PI * 1.8); g.stroke(); }
+  g.globalCompositeOperation = 'source-over';
   const tex = new THREE.CanvasTexture(c); tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false; return tex;
 }
 export function blobTex() {

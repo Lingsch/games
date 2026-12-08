@@ -21,5 +21,6 @@ export const V = {
   mark(x, y, z, frame = FX.bang, col = [1, .85, .2]) { add({ x, y, z, vy: .5, life: .8, size: .5, frame, col, fade: .6 }); },
   bones(x, y, z) { for (let i = 0; i < 7; i++) add({ x, y: y + .6, z, vx: R(3), vy: 2 + Math.random() * 3, vz: R(3), life: .9, size: .3, frame: FX.bone, col: [.95, .92, .82], spin: R(10), grav: 10, fade: .7 }); },
   zed(x, y, z) { add({ x: x + R(.1), y, z, vx: .15, vy: .4, life: 1.6, size: .22, grow: .2, frame: FX.zed, col: [1, 1, 1], fade: .5 }); },
+  wind(x, y, z) { add({ x, y, z, vx: 6.5, vy: R(.25), vz: 4.7, life: 1.5, size: 1.8, grow: 1.4, frame: FX.slash, col: [1, 1, 1], a: .34, rot: -.5 + R(.25), spin: R(.25), fade: .55 }); },
   rune(x, y, z, col) { add({ x, y, z, vy: .3, life: 1.2, size: .5, grow: .4, frame: FX.rune, col, fade: .5 }); },
 };

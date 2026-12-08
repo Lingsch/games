@@ -104,7 +104,7 @@ export const RUMORS = ["Wick says there is singing in the graveyard after dark. 
   'The lamps between here and Hollin keep going out. Wenlock is beside himself.', 'Old Mother Bristle is loose in the Tuskwood, looking for her boy.', 'A hermit lives on the crag east of here. Owns forty socks. All right ones.', 'Thorne is building a tower in the south-east. Named it after himself.',
   'The Sallow keep a lamp-shrine in the marsh. Witchfinders would burn it if they could find it.', "Mott's clerk has not slept in a week. Something in the deposit book.", 'The ghost at the mill bakes. The bread is cold. It is not bad.', 'Greymane took another sheep. The bounty is sixty.',
   'The Ossuary is sealed for a reason. Third article. Do not.', 'Bryn Holloway will buy anything and ask nothing. You did not hear it from me.', 'There is a strongbox under the standing stones, north-west. Nobody has the nerve, or the lockpicks.', 'A Grael trader is stuck at the south pass with a cart of kilnsteel.',
-  'The Varr are camped at the west pass. Say nothing about leashes.'];
+  'The Varr are camped at the west pass. Say nothing about leashes.', 'The old mines under the Waste caved in years back. Anyone with a pickaxe and no sense could dig them out.', 'Something is still digging in the old mines. You can hear it from the head-frame on a still night.'];
 const NIGHT = h => h >= 21 || h < 4.5;
 // where someone is at a given hour: { cell, x, z | spot, act, yaw, sleep, gone }
 export function whereIs(n, h) {

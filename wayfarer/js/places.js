@@ -5,7 +5,7 @@ import { G, S, X, TAU, clamp, mulberry32, strSeed, hash2 } from './core.js';
 import { GB, shade, mix } from './geo.js';
 import { M, toonMat } from './toon.js';
 import { TILE } from './atlas.js';
-import { hgt, flat, paintGround, clears, CGrid, ROADS, BRIDGE, addPlant, PR, WH } from './world.js';
+import { hgt, flat, paintGround, clears, CGrid, ROADS, BRIDGE, addPlant, PR, WH, plantMesh } from './world.js';
 import { ITEMS } from './data.js';
 import { weaponMesh, shieldMesh } from './chars.js';
 
@@ -286,7 +286,7 @@ function buildCountry() {
   { const f = flat('hollowoak'), gb = cell.gb; gb.push(f.x, f.y - .3, f.z); gb.lathe([[5.2, 0], [3.6, 2], [3.0, 7], [3.4, 11]], 10, { col: [0x5a3c26, 0x8a6038], tile: TILE.bark, uvS: .35 }); for (const [x, y, z, s] of [[0, 15, 0, 8], [6, 12, 2, 5.5], [-5.5, 12.5, -3, 5.8], [1, 12, 6.5, 5], [-1, 19, -1, 5]]) gb.sph(1, 10, 8, { p: [x, y, z], s: [s, s * .78, s], col: [0x2a7a3a, 0x7acb4a], tile: TILE.leaf, uvS: .3, sway: .2 });
     gb.box(2.2, 3, .6, { p: [0, 1.5, 3.9], col: 0x1c1418 }); gb.pop(); cell.col.add({ x: f.x, z: f.z, r: 4.2 }); cell.objs.push({ kind: 'sealed', x: f.x, y: f.y, z: f.z + 4.6, r: 2.4, name: 'The Hollow Oak (webbed shut)', id: 'hollowoak' }); cell.spots.hollowoak = { x: f.x, z: f.z }; }
   { const f = flat('mines'), gb = cell.gb; gb.push(f.x, f.y - .2, f.z, -.6); for (const s of [-1, 1]) gb.box(.4, 3.4, .4, { p: [s * 1.6, 1.7, 0], col: DARKW }); gb.box(4, .4, .5, { p: [0, 3.5, 0], col: DARKW }); gb.box(3, 3.2, .3, { p: [0, 1.6, -.3], col: 0x1c1418 }); for (let i = 0; i < 5; i++) gb.ico(.8, 0, { p: [-1.2 + i * .6, .5 + (i % 2) * .5, .2], col: 0x8f94a2, flat: 1 }); gb.pop(); cell.col.add({ x: f.x, z: f.z, r: 2.4 });
-    cell.objs.push({ kind: 'sealed', x: f.x, y: f.y, z: f.z, r: 3.2, name: 'The Mines under the Waste (caved in)', id: 'mines' }); for (let i = 0; i < 5; i++) addPlant(i < 3 ? 'iron' : 'silver', f.x + Math.cos(i * 1.3 + 1) * 9, f.z + Math.sin(i * 1.3 + 1) * 9, 'mine' + i); cell.spots.mines = { x: f.x, z: f.z }; }
+    cell.objs.push({ kind: 'door', x: f.x - .9, y: f.y, z: f.z + 1.3, r: 3.4, to: 'mines', name: 'The Mines under the Waste', rubble: 'minesOpen' }); for (let i = 0; i < 5; i++) addPlant(i < 3 ? 'iron' : 'silver', f.x + Math.cos(i * 1.3 + 1) * 9, f.z + Math.sin(i * 1.3 + 1) * 9, 'mine' + i); cell.spots.mines = { x: f.x, z: f.z }; }
   // the roads: lamps (the Lantern Compact's work), signposts, and the closed passes
   let li = 0; for (const rd of ROADS.slice(0, 4)) { let acc = 20; for (let i = 0; i < rd.p.length - 1; i++) { const [ax, az] = rd.p[i], [bx, bz] = rd.p[i + 1], L = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / L, uz = (bz - az) / L;
       while (acc < L) { const x = ax + ux * acc - uz * 3.4, z = az + uz * acc + ux * 3.4; if (Math.max(Math.abs(x), Math.abs(z)) < WH - 30 && Math.hypot(x, z) > 60 && hgt(x, z) > .8) lamp(x, z, Math.atan2(uz, -ux) + Math.PI / 2 + Math.PI, 'road' + li++); acc += 44; } acc -= L; } }
@@ -372,12 +372,39 @@ export function buildInterior(key) {
   return c;
 }
 
+// ---------- the Mines under the Waste: tunnels on a 4 m grid ('#' is rock; letters mark what is there) ----------
+const MINE = ['####################', '#E..#######i########', '#...#####...########', '##.######.#.####s.##', '##.#####..#.####..##', '##......o.#......###', '####.####.####.#####', '####.####....#.#####', '#r...####.##.#.....#', '#..m.#....##.###.#.#', '#....#.##.##...#.#c#', '######.##.####.#.###', '######....####...###', '#########.##########', '######......G..e.e##', '######............##', '####################'];
+export function buildMines() {
+  const c = newCell('mines', 'The Mines under the Waste', { fog: '#090706', near: 12, far: 42, sun: [.62, .52, .42], shade: [.2, .17, .17] }), gb = c.gb = new GB(), S4 = 4, rows = MINE.length, cols = MINE[0].length; c.dungeon = true; c.mobs = [];
+  const at = (i, j) => (MINE[j] || '')[i] || '#', floor = (i, j) => at(i, j) !== '#', px = i => (i - cols / 2) * S4 + 2, pz = j => (j - rows / 2) * S4 + 2, f = flat('mines'), W = [0x4a4038, 0x9a8a78];
+  const ore = (kind, x, z, id) => { const m = plantMesh(kind); m.position.set(x, 0, z); m.rotation.y = x * 7.3; m.scale.setScalar(1.3); c.group.add(m); c.objs.push({ kind: 'plant', plant: { kind, mesh: m }, x, y: 0, z, r: 2.2, id }); c.col.add({ x, z, r: .6, low: true }); };
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const x = px(i), z = pz(j), ch = at(i, j);
+    if (!floor(i, j)) { let near = false; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if (floor(i + a, j + b)) near = true; if (near) c.col.add({ x, z, hw: 2, hd: 2, yaw: 0 }); continue; }
+    gb.plane(S4, S4, { p: [x, 0, z], r: [-Math.PI / 2, 0, 0], col: 0xa89880, tile: TILE.cave, uvS: .5 });
+    if (!floor(i, j - 1)) gb.plane(S4, 4.2, { p: [x, 2.1, z - 2], col: W, tile: TILE.cave, uvS: .4 }); if (!floor(i, j + 1)) gb.plane(S4, 4.2, { p: [x, 2.1, z + 2], r: [0, Math.PI, 0], col: W, tile: TILE.cave, uvS: .4 });
+    if (!floor(i - 1, j)) gb.plane(S4, 4.2, { p: [x - 2, 2.1, z], r: [0, Math.PI / 2, 0], col: W, tile: TILE.cave, uvS: .4 }); if (!floor(i + 1, j)) gb.plane(S4, 4.2, { p: [x + 2, 2.1, z], r: [0, -Math.PI / 2, 0], col: W, tile: TILE.cave, uvS: .4 });
+    if ((i * 3 + j * 5) % 4 === 0) { for (const s of [-1, 1]) gb.box(.22, 3.3, .22, { p: [x + s * 1.78, 1.65, z], col: DARKW }); gb.box(3.9, .24, .26, { p: [x, 3.3, z], col: DARKW }); }
+    if (ch === 'E') { c.spots.in = { x, z: z + 1 }; gb.push(x, 0, z - 1.9); gb.box(2, 2.7, .2, { p: [0, 1.35, 0], col: DARKW }); gb.plane(1.5, 2.3, { p: [0, 1.15, .12], col: 0xcfe4f4, glow: 1 }); gb.pop(); c.objs.push({ kind: 'door', x, y: 0, z: z - 1.2, r: 1.8, to: 'vale', out: { x: f.x - 2.4, z: f.z + 3.4, yaw: -.6 }, name: 'Up to the Waste' }); c.fires.push({ x, y: 2.2, z: z - 1, c: [.7, .85, 1] }); }
+    if (ch === 'i') { ore('iron', x - 1, z - 1.2, 'mi_i1'); ore('iron', x + 1.1, z - 1, 'mi_i2'); ore('copper', x, z + 1.2, 'mi_c1'); }
+    if (ch === 's') { ore('silver', x + 1, z - 1.2, 'mi_s1'); ore('silver', x - .8, z + 1.1, 'mi_s2'); ore('iron', x + 4.6, z + 3, 'mi_i3'); }
+    if (ch === 'e') { ore('ember', x, z - 1.2, 'mi_e' + i); c.fires.push({ x, y: .6, z: z - 1.2, c: [1, .45, .15] }); }
+    if (ch === 'o') c.mobs.push({ mob: 'spider', x, z }, { mob: 'spider', x: x + 1.5, z: z + 1 }, { mob: 'spider', x: x - 1.5, z: z - 1 });
+    if (ch === 'r') { for (let k = 0; k < 3; k++) c.mobs.push({ mob: 'rat', x: x + k, z: z + k * .8 }); container('crate', 'crate', x - .9, z - 1.2, .3, { cell: c, y: 0 }); }
+    if (ch === 'm') { c.mobs.push({ mob: 'risen', x, z }, { mob: 'risen', x: x - 3, z: z + 3 }); placeItem(c, 't_pick', x + 1, .05, z + 1, {}); placeItem(c, 'b_tally', x - 1, .05, z - .5, {}); fur(c, P.cart, x + 2.5, z - 2, .4, .9); }
+    if (ch === 'c') container('chest', 'chestGood', x, z + .9, Math.PI, { cell: c, y: 0, lock: 3, name: "The Paymaster's Chest", id: 'minechest', items: [['gold', 140], ['g_kiln', 2], ['gem_garnet', 2], ['sb_smith', 1]] });
+    if (ch === 'G') { c.mobs.push({ mob: 'foreman', x, z: z + 2 }); for (const s of [-1, 1]) fur(c, g => P.pillar(g, 3.6), x + s * 7, z + 2, 0, .6); }
+  }
+  for (const [i, j] of [[2, 2], [9, 5], [4, 8], [12, 8], [15, 5], [9, 12], [10, 14], [16, 12], [17, 8], [6, 9]]) if (floor(i, j)) { const x = px(i), z = pz(j); gb.box(.1, .4, .1, { p: [x + 1.7, 2.1, z - 1.7], col: DARKW }); gb.ico(.13, 0, { p: [x + 1.7, 2.4, z - 1.7], col: 0xffb040, glow: 1 }); c.fires.push({ x: x + 1.6, y: 2.4, z: z - 1.6 }); }
+  c.mobs.push({ mob: 'skeleton', x: px(9), z: pz(9) }, { mob: 'rat', x: px(13), z: pz(10) }, { mob: 'rat', x: px(15), z: pz(8) }, { mob: 'spider', x: px(16), z: pz(4) }, { mob: 'risen', x: px(7), z: pz(12) });
+  c.group.add(gb.mesh(M.worldIn)); c.gb = null; for (const o of c.loose || []) { o.mesh = itemMesh(o.item); o.mesh.position.set(o.x, o.y, o.z); c.group.add(o.mesh); }
+  return c;
+}
 // ---------- the Choir Catacombs: floor cells on a 4 m grid, walls wherever floor meets rock ----------
 const CAT = ['....##########..........', '....#E.......#..........', '....#........#..........', '....####.#####..........', '.......#.#..............', '.#######.########.......', '.#.c..c..c..c...#.......', '.#..............#####...', '.#.c..c..c..c.......#...', '.#######.########.#.#...', '.......#.#......#.#.#...', '.....###.###....#.#.#...', '.....#.....#..###.#.###.', '.....#..A..#..#.......#.',
   '.....#.....#..#...D...#.', '.....###.###..#.......#.', '.......#.#....####.####.', '.......#.#.......#.#....', '.......#.########..#....', '.......#...........#....', '.......#############....', '........................'];
 export function buildCatacombs() {
   const c = newCell('catacombs', 'The Choir Catacombs', { fog: '#07080e', near: 14, far: 46, sun: [.5, .55, .7], shade: [.16, .17, .26] }), gb = c.gb = new GB(), S4 = 4, rows = CAT.length, cols = CAT[0].length, open = new Set(), floor = (i, j) => open.has(j * 64 + i);
-  const px = i => (i - cols / 2) * S4 + 2, pz = j => (j - rows / 2) * S4 + 2; c.mobs = [];
+  const px = i => (i - cols / 2) * S4 + 2, pz = j => (j - rows / 2) * S4 + 2; c.mobs = []; c.dungeon = true;
   { const q = []; for (let j = 0; j < rows; j++) { const i = CAT[j].indexOf('E'); if (i >= 0) q.push([i, j]); } while (q.length) { const [i, j] = q.pop(); if (i < 0 || j < 0 || i >= cols || j >= rows || open.has(j * 64 + i) || CAT[j][i] === '#') continue; open.add(j * 64 + i); q.push([i + 1, j], [i - 1, j], [i, j + 1], [i, j - 1]); } }
   for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const x = px(i), z = pz(j), ch = CAT[j][i];
     if (!floor(i, j)) { if (floor(i + 1, j) || floor(i - 1, j) || floor(i, j + 1) || floor(i, j - 1) || floor(i + 1, j + 1) || floor(i - 1, j - 1) || floor(i + 1, j - 1) || floor(i - 1, j + 1)) c.col.add({ x, z, hw: 2, hd: 2, yaw: 0 }); continue; }

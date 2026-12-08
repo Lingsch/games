@@ -156,6 +156,7 @@ BK('b_lamp', 'The Lantern Compact', 'Some dark does not end at dawn. The Lantern
 BK('b_hymn', 'Hymnal of the Pale Choir', 'They sing while they dig. The verses are about sleep, and waking, and somebody called the Mother who is owed every voice that ever stopped.\n\nThe last page is a list of graves.');
 BK('b_socks', 'Inventory of a Tower', 'Item: forty socks, all right.\nItem: one jar of jam, annual.\nItem: one war, declined to discuss.\n\n(In another hand:) Stop reading my lists. C.A.');
 BK('b_bestiary', 'Beasts of the Vale', 'Boars in the Tuskwood, and their mother, who is worse. Wolves in the south wood behind an old grey one nobody has caught. A scarecrow that walks, which the Watch would like to stop hearing about.\n\nAfter dark, near old graves: the risen. They walk home. Do not be in the way.');
+BK('b_tally', "The Foreman's Tally", 'Day 212. Seam four broke through into worked stone. Not ours. Older. Bone in the walls, stacked like cordwood.\n\nDay 213. The Watch came and nailed a notice to the head-frame. Third article. We are to fill the seam in and say nothing.\n\nDay 214. The paymaster locked his chest and left. Nobody told the digger. It does not read notices.\n\nDay 215. It is still digging.');
 BK('b_gilt', 'Notice: The Gilt Band', 'Varro Gilt is dead and his raiders still wear his crown on their sleeves. They hit the farms on the shrine road by day and camp in the east hills. Raid-Captain Sorrel Gilt leads them.\n\nBounty paid at the Watch-house. Ilse, Warden.');
 BK('sb_blade', 'The Third Cut', 'A fencing master\'s notes. Mostly about feet.', { skill: 'blade' }); BK('sb_archery', 'Long Watch Drill Book', 'Breathe out. Loose. Do it nine thousand more times.', { skill: 'archery' });
 BK('sb_smith', 'Kilnlands Tempering', 'The Grael do not quench. They wait.', { skill: 'smith' }); BK('sb_alchemy', "Granny's Receipts", 'If it is blue and grows on a grave, do not put it in soup. Usually.', { skill: 'alchemy' });
@@ -173,7 +174,7 @@ export const PLANTS = {
   bogbean: { n: 'Bogbean', give: 'i_bogbean', reg: [3], col: 0xf0f0e0, shape: 'flower' }, moonmoss: { n: 'Moonmoss', give: 'i_moonmoss', reg: [3], col: 0x80ffd0, shape: 'moss' },
   reed: { n: 'Mere Reed', give: 'i_reed', reg: [3], col: 0x8a6a3a, shape: 'reed' }, wheat: { n: 'Wheat', give: 'i_wheat', reg: [], col: 0xe8c860, shape: 'wheat' }, turnip: { n: 'Turnip', give: 'f_turnip', reg: [], col: 0xe0d0e8, shape: 'root' },
   iron: { n: 'Iron Vein', give: 'o_iron', reg: [4, 2], col: 0x8a5a4a, shape: 'ore', tool: 'pick', n2: [1, 3] }, copper: { n: 'Copper Vein', give: 'o_copper', reg: [4], col: 0x3fa890, shape: 'ore', tool: 'pick', n2: [1, 3] },
-  silver: { n: 'Silver Vein', give: 'o_silver', reg: [], col: 0xe8f0f8, shape: 'ore', tool: 'pick', n2: [1, 2] },
+  silver: { n: 'Silver Vein', give: 'o_silver', reg: [], col: 0xe8f0f8, shape: 'ore', tool: 'pick', n2: [1, 2] }, ember: { n: 'Emberite Seam', give: 'o_ember', reg: [], col: 0xff7a30, shape: 'ore', tool: 'pick', n2: [1, 2] },
 };
 
 // ---------- spells ----------
@@ -251,6 +252,7 @@ export const MOBS = {
   chanter: { n: 'Choir Chanter', model: ['human', { outfit: 'robe', top: 0xb8b8c0, hat: 'hood', hatCol: 0xb8b8c0, old: true }, { weapon: 'w_staff', chest: 'c_robe_grey' }], lvl: 6, hp: 52, dmg: 12, spd: 4.8, ai: 'caster', spell: 'bonespear', person: 1, faction: 'choir', loot: [['bonecoin', 1, 6], ['p_mana', .5], ['b_hymn', .3], ['x_receipt', .5]] },
   deacon: { n: 'The Deacon', model: ['human', { outfit: 'robe', top: 0xe8e8ee, hat: 'hood', hatCol: 0xe8e8ee, old: true, beard: 3, h: 1.1, brow: -.4 }, { weapon: 'w_staff', chest: 'c_robe_grey' }], lvl: 10, hp: 230, dmg: 17, spd: 4.8, ai: 'caster', spell: 'bonespear', summons: 'skeleton', person: 1, faction: 'choir', named: 1,
     say: ['The Mother is owed every voice that ever stopped.', 'Up. All of you. Up.'], loot: [['bonecoin', 1, 40], ['k_deacon', 1], ['sb_necro', 1], ['r_blood', 1], ['p_mana', 1, 2]] },
+  foreman: { n: 'The Foreman', model: ['human', { people: 'grael', h: 1.36, girth: 1.45, top: 0x6a4a3a }, { weapon: 'w_hammer_kiln' }], lvl: 10, hp: 270, dmg: 21, spd: 4.1, ai: 'melee', named: 1, say: ['Shift. Is not. Over.', 'Back. To. Work.'], loot: [['o_ember', 1, 3], ['r_stone', 1], ['gem_garnet', .6, 2], ['g_kiln', 1, 2]] },
   firespirit: { n: 'Fire Spirit', model: ['spirit', 0xff8020], lvl: 4, hp: 40, dmg: 10, spd: 6, ai: 'caster', spell: 'firebolt', loot: [] }, golem: { n: 'Woken Stone', model: ['human', { people: 'grael', h: 1.3, girth: 1.4 }, {}], lvl: 8, hp: 220, dmg: 18, spd: 4, ai: 'melee', loot: [] },
 };
 // what containers hold: [item, chance, max count]

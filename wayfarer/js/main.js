@@ -9,17 +9,17 @@ import './quests.js';
 import './audio.js';
 
 const fade = $('fade');
-let shown = 0, frames = 0, last = performance.now();
+let shown = 0, frames = 0, last = performance.now(), fpsN = 0, fpsT = 0;
 function oops(e) { console.error(e); (window.wfErrors = window.wfErrors || []).push(String(e?.stack || e)); if (shown++ < 3) X.toast?.('Something went wrong: ' + (e?.message || e), 'warn'); }
 const playing = () => !!G.player && !G.creator && !G.titleCam && !G.player.dead;
 
 function frame(now) {
-  requestAnimationFrame(frame); const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now; if (!dt) return;
+  requestAnimationFrame(frame); const real = Math.min(1, Math.max(0, (now - last) / 1000)), dt = Math.min(.05, real); last = now; if (!dt) return;
   try {
     if (G.titleCam) Gm.titleFrame(dt);
     else if (G.creator) Gm.creatorFrame(dt);
-    else if (G.player && !G.paused) { poll(); Gm.update(dt); X.questTick?.(dt); }
-    else if (G.player) X.hud?.(dt);
+    else if (G.player && !G.paused) { poll(); Gm.update(dt); X.questTick?.(dt); fpsN++; fpsT += real; if (fpsT >= 4) { if (fpsN / fpsT < 25 && G.quality > 0 && S.opts && S.opts.q == null) { G.quality--; Gm.resize(); X.toast?.('Drawing a little softer to keep things smooth.'); } fpsN = 0; fpsT = 0; } }
+    else if (G.player) { X.hud?.(dt); Gm.pausedFrame(dt); }
     Gm.render(); if (++frames === 3) fade.classList.add('out');
   } catch (e) { oops(e); }
 }
