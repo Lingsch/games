@@ -141,7 +141,7 @@ function initProtos() {
   const LEAF = [0x2f8f3e, 0x86d84e];
   for (let v = 0; v < 3; v++) { const gb = new GB(), r = mulberry32(100 + v), th = 2.2 + r() * 1.3, tr = .3 + r() * .12, cr = 2.1 + r() * .8, cy = th + cr * .55;
     gb.lathe([[tr * 1.8, 0], [tr * 1.15, .4], [tr * .9, th * .6], [tr * .8, th + .4]], 7, { col: [0x6c4629, 0x91633a], tile: TILE.bark, uvS: .6 });
-    const blob = (x, y, z, s) => gb.sph(1, 7, 5, { p: [x, y, z], s: [s * 1.08, s * .84, s * 1.08], col: LEAF, tile: TILE.leaf, uvS: .42, sway: .15, def: blobDef(v + x) });
+    const blob = (x, y, z, s) => gb.sph(1, 7, 5, { p: [x, y, z], s: [s * 1.08, s * .84, s * 1.08], col: LEAF, tile: TILE.leaf, uvS: .42, sway: .15, def: blobDef(v + x), puff: [0, cy - cr * .3, 0, .8] });
     blob(0, cy, 0, cr); blob(cr * .64, cy - cr * .28, cr * .2, cr * .62); blob(-cr * .56, cy - cr * .2, -cr * .32, cr * .66); blob(.1, cy + cr * .44, -cr * .1, cr * .58); if (v) blob(-cr * .1, cy - cr * .3, cr * .6, cr * .5);
     PR['oak' + v] = { pr: gb.proto(), r: tr * 1.1, sh: cr * 1.25 }; }
   for (let v = 0; v < 3; v++) { const gb = new GB(), n = 3 + (v > 0), tall = 1 + v * .16;
@@ -149,21 +149,22 @@ function initProtos() {
     for (let i = 0; i < n; i++) { const rr = (1.95 - i * (1.5 / n)) * (v === 2 ? .82 : 1); gb.cone(rr, 2.3 * tall, 8, { p: [0, 1.5 + i * 1.3 * tall + 1.1, 0], col: [0x1d6a3c, 0x55b458], tile: TILE.leaf, uvS: .5, sway: .05 + i * .05 }); }
     PR['pine' + v] = { pr: gb.proto(), r: .32, sh: 2.1 }; }
   { const gb = new GB(); gb.cyl(.12, .17, 4.4, 6, { p: [0, 2.2, 0], col: [0xd8d2c4, 0xf2eee4], tile: TILE.bark, uvS: .7 });
-    for (const [x, y, z, s] of [[0, 4.9, 0, 1.25], [.7, 4.3, .2, .85], [-.6, 4.1, -.3, .9], [.1, 5.7, -.1, .8]]) gb.sph(1, 7, 5, { p: [x, y, z], s: [s, s * .95, s], col: [0x6fae3e, 0xd0e866], tile: TILE.leaf, uvS: .5, sway: .2, def: blobDef(x * 3) });
+    for (const [x, y, z, s] of [[0, 4.9, 0, 1.25], [.7, 4.3, .2, .85], [-.6, 4.1, -.3, .9], [.1, 5.7, -.1, .8]]) gb.sph(1, 7, 5, { p: [x, y, z], s: [s, s * .95, s], col: [0x6fae3e, 0xd0e866], tile: TILE.leaf, uvS: .5, sway: .2, def: blobDef(x * 3), puff: [0, 4.5, 0, .8] });
     PR.birch = { pr: gb.proto(), r: .22, sh: 1.6 }; }
   for (let v = 0; v < 2; v++) { const gb = new GB(), r = mulberry32(300 + v), C = [0x5c525c, 0x8e8490];
     gb.lathe([[.5, 0], [.3, .5], [.24, 2.4], [.15, 3.6 + v]], 6, { col: C, tile: TILE.bark, uvS: .6 });
     for (let i = 0; i < 5; i++) { const a = r() * TAU, y = 1.6 + r() * 2, L = 1 + r() * 1.3; gb.cyl(.04, .1, L, 5, { p: [Math.cos(a) * L * .38, y + L * .32, Math.sin(a) * L * .38], r: [0, -a, -.9], col: C }); }
     PR['dead' + v] = { pr: gb.proto(), r: .34, sh: 1.2 }; }
   { const gb = new GB(); gb.lathe([[.62, 0], [.4, .5], [.34, 2.2], [.3, 3]], 7, { col: [0x5c4a30, 0x7c6a44], tile: TILE.bark, uvS: .6 });
-    gb.sph(1, 10, 7, { p: [0, 4.1, 0], s: [2.8, 1.5, 2.8], col: [0x4f9450, 0xa4d878], tile: TILE.leaf, uvS: .4, sway: .16, def: blobDef(5) });
-    gb.add(new THREE.CylinderGeometry(2.7, 2.9, 2.6, 12, 1, true), { p: [0, 2.9, 0], col: [0x86c46a, 0x5a9e54], tile: TILE.leaf, uvS: .4, sway: .34, def: v => { const a = Math.atan2(v.z, v.x); if (v.y < 0) v.y -= Math.abs(Math.sin(a * 5)) * .7; } });
+    gb.sph(1, 12, 8, { p: [0, 4.0, 0], s: [2.9, 1.9, 2.9], col: [0x4f9450, 0xa4d878], tile: TILE.leaf, uvS: .4, sway: .16, def: blobDef(5), puff: [0, 3.0, 0, .85] });
+    // the hanging part: a skirt that swells in the middle and ends in strands, so it reads as a willow and not as a drum
+    gb.add(new THREE.CylinderGeometry(2.7, 2.15, 2.9, 16, 2, true), { p: [0, 2.85, 0], col: [0x5a9e54, 0x86c46a], tile: TILE.leaf, uvS: .4, sway: .34, def: v => { const a = Math.atan2(v.z, v.x), t = (v.y + 1.45) / 2.9, k = 1 + Math.sin(Math.PI * t) * .1 + Math.sin(a * 3 + 1) * .04; v.x *= k; v.z *= k; if (t < .1) v.y -= Math.abs(Math.sin(a * 4)) * 1.0 - .2; }, puff: [0, 3.0, 0, .85] });
     PR.willow = { pr: gb.proto(), r: .46, sh: 3 }; }
   { const gb = new GB(); gb.lathe([[.34, 0], [.2, .3], [.18, 1.3]], 6, { col: [0x6c4629, 0x91633a], tile: TILE.bark, uvS: .6 });
-    for (const [x, y, z, s] of [[0, 2.1, 0, 1.3], [.7, 1.8, .2, .8], [-.6, 1.9, -.2, .85]]) gb.sph(1, 8, 6, { p: [x, y, z], s: [s, s * .85, s], col: [0x3f9a3e, 0x9ae052], tile: TILE.leaf, uvS: .45, sway: .12, def: blobDef(x) });
+    for (const [x, y, z, s] of [[0, 2.1, 0, 1.3], [.7, 1.8, .2, .8], [-.6, 1.9, -.2, .85]]) gb.sph(1, 8, 6, { p: [x, y, z], s: [s, s * .85, s], col: [0x3f9a3e, 0x9ae052], tile: TILE.leaf, uvS: .45, sway: .12, def: blobDef(x), puff: [0, 1.75, 0, .8] });
     for (let i = 0; i < 9; i++) { const a = i * 2.4, rr = 1.05 + (i % 3) * .12; gb.sph(.1, 5, 4, { p: [Math.cos(a) * rr, 1.8 + Math.sin(i * 1.7) * .5, Math.sin(a) * rr], col: 0xe83a30 }); }
     PR.apple = { pr: gb.proto(), r: .26, sh: 1.6 }; }
-  for (let v = 0; v < 2; v++) { const gb = new GB(); for (const [x, y, z, s] of [[0, .45, 0, .75], [.5, .35, .2, .5], [-.45, .38, -.15, .55]]) gb.sph(1, 7, 5, { p: [x, y, z], s: [s, s * .78, s], col: v ? [0x2f7f3e, 0x66bc4a] : [0x3f9a3e, 0x9ae052], tile: TILE.leaf, uvS: .6, sway: .06, def: blobDef(x + v) });
+  for (let v = 0; v < 2; v++) { const gb = new GB(); for (const [x, y, z, s] of [[0, .45, 0, .75], [.5, .35, .2, .5], [-.45, .38, -.15, .55]]) gb.sph(1, 7, 5, { p: [x, y, z], s: [s, s * .78, s], col: v ? [0x2f7f3e, 0x66bc4a] : [0x3f9a3e, 0x9ae052], tile: TILE.leaf, uvS: .6, sway: .06, def: blobDef(x + v), puff: [0, .1, 0, .8] });
     PR['bush' + v] = { pr: gb.proto(), r: 0, sh: 1 }; }
   for (let v = 0; v < 3; v++) { const gb = new GB(), r = mulberry32(500 + v), ks = [r(), r(), r(), r(), r(), r()];
     gb.ico(1, 1, { p: [0, .42, 0], s: [1.1 + ks[0] * .5, .7 + ks[1] * .5, .9 + ks[2] * .5], flat: 1, col: [0x83889a, 0xc0c5d2], tile: TILE.rock, uvS: .5, def: p => { p.multiplyScalar(.8 + (Math.sin(p.x * 3.3 + ks[3] * 9) * Math.cos(p.y * 2.9 + ks[4] * 9) + Math.sin(p.z * 3.7 + ks[5] * 9)) * .16); } });

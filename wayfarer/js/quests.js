@@ -244,6 +244,7 @@ topic('aldous', 'Your boat', () => !flag('boatMine'), ['She is called the Patien
   { t: 'To keep (140 coin)', then: () => { if (!R.removeItem('gold', 140)) return { lines: ['A hundred and forty. She is worth ninety. I am fond of her.'] }; setFlag('boatMine'); X.sfx?.('coin'); R.journal('I own a boat on Dunmere: the Patience, bought from Netmender Aldous. She stays wherever I leave her.'); return { lines: ['Then she is yours. Bail before you board.', 'There is a rock out in the middle. The perch like it. So does something else.'] }; } },
   { t: 'Not today.', then: () => null }]);
 topic('aldous', 'The rock in the lake', () => !!S.world.found.islet, ['Pearlers camp on it. The last one rowed back with one boot on and went into turnips.', 'I do not fish there. I like my rod.']);
+on('read', id => { if (id === 'b_chart' && !flag('chart')) { setFlag('chart'); R.journal('A pearler\'s chart marks something heavy on the bed of Dunmere, a little east of his rock. It wants a boat sat still right over it.'); } });
 X.questTick = dt => {
   if (st('post') === 20) for (const k in POST) if (!flag('post_' + k) && !npcAlive(POST[k])) postDone(k);      // a letter for somebody dead is delivered, in its way
   tick -= dt; if (tick > 0 || !G.player || G.player.dead) return; tick = .8; const p = G.player, c = G.cell;

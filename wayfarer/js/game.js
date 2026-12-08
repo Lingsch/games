@@ -146,7 +146,7 @@ function updatePlayer(dt) {
   if (p.boat) boatStep(dt, dx, dz, held ? 0 : mag);
   // breath, mana and mending
   const mst = R.maxSt(), mmp = R.maxMp(), mhp = R.maxHp();
-  if (sprint && moved > 0) p.st = Math.max(0, p.st - dt * 8.5 * (R.hasPerk('athletics', 1) ? .7 : 1)); if (p.swim && !R.hasFxP('waterBr')) p.st = Math.max(0, p.st - dt * 1.5);
+  if (sprint && moved > 0) p.st = Math.max(0, p.st - dt * 8.5 * (R.hasPerk('athletics', 1) ? .7 : 1)); if (p.swim && !(R.fxP('waterBr') > 0)) p.st = Math.max(0, p.st - dt * 1.5);
   if (p.swim && p.st <= 0) { p.drownT = (p.drownT || 0) + dt; if (p.drownT > 1) { p.drownT = 0; X.toast?.('You are going under.', 'warn', 'drown'); C.damage(null, p, 6, { el: 'water' }); } }
   if ((!sprint || R.hasPerk('athletics', 4)) && !p.blocking && !p.act && !p.aim && !p.swim) p.st = Math.min(mst, p.st + dt * (8 + mst * .04) * (R.hasPerk('light', 1) && R.armorKinds().light ? 1.3 : 1) * (p.st <= 0 ? .5 : 1));
   p.mp = Math.min(mmp, p.mp + dt * (.5 + mmp * .012)); if (!(G.combatT > 0)) p.hp = Math.min(mhp, p.hp + dt * (.25 + mhp * .002)); p.hp = Math.min(p.hp, mhp); p.st = Math.min(p.st, mst);
@@ -236,7 +236,7 @@ export function focusInfo(f) {
     case 'plant': { const pl = PLANTS[o.plant.kind]; return { name: pl.n, verb: owned(o) ? 'Steal' : pl.tool ? 'Mine' : 'Pick', red: owned(o) }; }
     case 'bed': return { name: o.name, verb: 'Sleep', red: owned(o) && !o.rent }; case 'station': return { name: o.name, verb: 'Use' }; case 'waystone': return { name: o.name, verb: S.world.ways[o.id] ? 'Travel' : 'Touch' };
     case 'well': return { name: o.name, verb: 'Drink' }; case 'shrine': return { name: o.name, verb: 'Pray' }; case 'board': return { name: o.name, verb: 'Read' }; case 'lamp': return { name: o.name, verb: S.world.lampsOut[o.id] ? 'Light' : 'Snuff' };
-    case 'boat': return p.boat ? { name: o.name, verb: G.cell.boat?.land ? 'Step ashore' : 'Dive in' } : { name: o.name, verb: 'Board', sub: boatPaid() || !owned(o) ? 'a small sailing boat' : 'not yours', red: !boatPaid() && owned(o) };
+    case 'boat': return p.boat ? (G.cell.boat?.haul ? { name: 'Something on the bottom', verb: 'Haul it up' } : { name: o.name, verb: G.cell.boat?.land ? 'Step ashore' : 'Dive in' }) : { name: o.name, verb: 'Board', sub: boatPaid() || !owned(o) ? 'a small sailing boat' : 'not yours', red: !boatPaid() && owned(o) };
     case 'grave': return { name: o.name, verb: S.world.flags['dug_' + o.id] ? 'Disturbed' : 'Dig up', red: !S.world.flags['dug_' + o.id] }; case 'fishing': return { name: o.name, verb: 'Fish' }; case 'sealed': return { name: o.name, verb: o.id === 'folly' && G.ents.some(e => e.key === 'plumb' && !e.dead) ? 'Shout up' : 'Look' }; case 'climb': return { name: o.name, verb: o.up ? 'Climb' : 'Climb down' };
   }
   return { name: o.name || '?', verb: 'Use' };
@@ -274,7 +274,7 @@ export function interact() {
   if (o.kind === 'grave') { if (S.world.flags['dug_' + o.id]) { X.toast?.('Already disturbed.'); return; } if (!S.inv.some(e => ITEMS[e.id].tool === 'shovel')) { X.toast?.('You would need a shovel. And a reason.', 'warn'); return; }
     S.world.flags['dug_' + o.id] = 1; p.act = { name: 'chop', t: 0, dur: .8, hitU: 2 }; V.dust(o.x, o.y, o.z, 8); commit('grave', 0); emit('dig', o.id); if (isNight() && Math.random() < .4) { const e = spawnMob('risen', o.x + 1, o.z + 1, {}); V.poof(e.x, e.y + 1, e.z, [.5, .6, .4]); bark(e, '...home...'); }
     return X.container?.({ kind: 'container', cid: 'grave_' + o.id, loot: 'grave', name: o.name, x: o.x, z: o.z }); }
-  if (o.kind === 'boat') return p.boat ? leaveBoat() : boardBoat(o);
+  if (o.kind === 'boat') return p.boat ? (c.boat.haul ? haulUp() : leaveBoat()) : boardBoat(o);
   if (o.kind === 'fishing') { if (G.fishing) return; G.fishing = { t: 3 + Math.random() * 5, luck: o.luck || 0, big: o.big }; p.yaw = 0; p.act = { name: 'cast', t: 0, dur: .6, hitU: 2 }; X.toast?.('You cast a line and wait.'); return; }
   if (o.kind === 'climb') { if (o.up && R.sk('acrobatics') < o.need && R.sk('athletics') < o.need + 15) { X.toast?.(`A third of the way up, you think better of it. (Acrobatics ${o.need})`, 'warn'); X.sfx?.('deny'); return; }
     p.x = o.to.x; p.z = o.to.z; p.yaw = o.to.yaw; p.y = c.hgt(p.x, p.z); p.vx = p.vz = p.vy = 0; p.grounded = true; if (o.up) { R.gain('acrobatics', 12); X.toast?.('Hand over hand. Do not look down.'); } X.sfx?.('land'); return; }
@@ -316,7 +316,16 @@ function boatFrame(dt) {
   B.grp.position.set(b.x, wl - .08 + B.bob, b.z); B.grp.rotation.set(Math.sin(G.time * 1.3) * .02 - v * .006, b.yaw, Math.sin(G.time * 1.1 + .7) * .03 - (B.turn || 0) * .2, 'YXZ');
   if (!p.boat) { B.ob.x = b.x; B.ob.z = b.z; B.turn = 0; }
   const out = clamp(angDiff(b.yaw + Math.PI, WINDYAW), -1.35, 1.35); B.sail.rotation.y = damp(B.sail.rotation.y, out + (Math.abs(out) < .3 ? Math.sin(G.time * 14) * .06 : 0), 4, dt);
-  B.landT = (B.landT || 0) - dt; if (B.landT <= 0) { B.landT = .3; B.land = p.boat ? !!boatLanding(c, b) : false; }
+  B.landT = (B.landT || 0) - dt; if (B.landT <= 0) { B.landT = .3; B.land = p.boat ? !!boatLanding(c, b) : false;
+    B.haul = !!(p.boat && S.world.flags.chart && Math.hypot(b.x - SUNK.x, b.z - SUNK.z) < 6 && !(S.world.flags.hauled && !(S.world.cont.sunkchest || [1]).length)); }
+}
+
+// what the pearler's chart marks: with the boat sat still right over it, it can be hauled up
+export const SUNK = { x: -26, z: 320 };
+function haulUp() {
+  const p = G.player; if ((G.boatV || 0) > 1) { X.toast?.('Too fast. She has to sit still over it.', 'warn'); return; }
+  if (!S.world.flags.hauled) { S.world.flags.hauled = 1; V.splash(p.x + 1, G.cell.water ?? 0, p.z, 14); X.sfx?.('splash'); R.gain('athletics', 20); R.journal('I hauled the pearler\'s strongbox up from the bed of Dunmere. He was right: it is the heavy one.'); X.toast?.('Hand over hand. It comes up green, and very heavy.', 'quest'); }
+  X.container?.({ kind: 'container', cid: 'sunkchest', loot: 'chestGood', name: 'The Heavy One', x: SUNK.x, z: SUNK.z, items: [['a_mereboots', 1], ['gem_pearl', 4], ['gold', 180]] });
 }
 
 // ---------- time ----------

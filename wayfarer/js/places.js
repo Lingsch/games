@@ -288,7 +288,8 @@ function buildCountry() {
   { const f = flat('islet'); stat(PR_stamp('willow'), f.x - 2.6, f.z - 2.2, 1.1, .46, 1.15); stat(PR_stamp('rock0'), f.x + 4.8, f.z + 2.6, .4, 1.1, 1.5); stat(PR_stamp('rock1'), f.x - 5.4, f.z + 3.4, 2.2, .9, 1.2); stat(PR_stamp('rock2'), f.x + 1.4, f.z - 5.8, 4.1, .8, 1.1);
     stat(g => { for (let i = 0; i < 7; i++) g.ico(.16, 0, { p: [Math.cos(i * .9) * .55, .1, Math.sin(i * .9) * .55], col: 0x8f94a2, flat: 1 }); for (let i = 0; i < 3; i++) g.cyl(.06, .07, .7, 5, { p: [0, .12, 0], r: [0, i * 1.1, 1.45], col: 0x2a2420 }); }, f.x + 1.2, f.z + .8, 0, .5);
     stat(g => P.tent(g, 0xb8a888, .8), f.x + 4.1, f.z - 2.3, -2.2, 1.3);
-    container('chest', 'chest', f.x - 1.2, f.z + 3.9, 2.6, { lock: 2, id: 'isletchest', name: "The Pearler's Chest", items: [['gem_pearl', 3], ['gold', 45], ['x_boot', 1]] });
+    container('chest', 'chest', f.x - 1.2, f.z + 3.9, 2.6, { lock: 2, key: 'k_pearler', id: 'isletchest', name: "The Pearler's Chest", items: [['gem_pearl', 3], ['gold', 45], ['x_boot', 1], ['b_chart', 1]] });
+    placeItem(cell, 'k_pearler', f.x + .4, hgt(f.x + .4, f.z + 1.7) + .04, f.z + 1.7, { id: 'isletkey' });
     placeItem(cell, 'b_pearler', f.x + 2.7, hgt(f.x + 2.7, f.z - .9) + .04, f.z - .9, { id: 'isletnote' });
     cell.objs.push({ kind: 'fishing', x: f.x, y: f.y, z: f.z + 8.4, r: 2.6, name: "Pearler's Rock", luck: .14, big: 1 }); cell.spots.islet = { x: f.x, z: f.z }; }
   // the bridge over the Hollin

@@ -69,9 +69,13 @@ varying vec3 vFx;
 varying vec4 vBlend;
 #endif
 void main(){
-  #ifdef USE_FX
-    // leaves right against the lens thin out instead of filling the screen (a dither, so nothing needs sorting)
-    if (vFx.y > 0.) { float cd = distance(vW, uCamPos); if (cd < 3.6 && (cd - 1.4) / 2.2 < fract(dot(floor(gl_FragCoord.xy), vec2(.5, .25)))) discard; }
+  #if !defined(TERRAIN) && !defined(CHAR)
+    // whatever is right against the lens thins out instead of filling the screen (a dither, so nothing needs sorting): leaves from further off than trunks and stone
+    { float cd = distance(vW, uCamPos), far = 2.2, near = .9; bool leaf = false;      // floors and decks (anything facing up) are left whole
+    #ifdef USE_FX
+      if (vFx.y > 0.) { far = 3.6; near = 1.4; leaf = true; }
+    #endif
+      if (cd < far && (leaf || abs(vN.y) < .75) && (cd - near) / (far - near) < fract(dot(floor(gl_FragCoord.xy), vec2(.5, .25)))) discard; }
   #endif
   vec3 base = vCol * uTint;
   #ifdef TERRAIN
