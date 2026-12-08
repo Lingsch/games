@@ -34,12 +34,12 @@ export function lightAt(p) {
 }
 // can e notice t?
 export function perceives(e, t) {
-  if (e.dead || e.asleep || fxHas(e, 'hold')) return false; const dx = t.x - e.x, dz = t.z - e.z, d = Math.hypot(dx, dz); let range = e.def?.aggro || (e.t === 'npc' ? 24 : e.def?.ai === 'timid' ? 13 : 17);
+  if (e.dead || e.asleep || fxHas(e, 'hold')) return false; const dx = t.x - e.x, dz = t.z - e.z, d = Math.hypot(dx, dz); let range = e.def?.aggro || (e.t === 'npc' ? 24 : e.def?.ai === 'timid' ? 13 : 17); if (e.distractT > G.time) range *= .4;
   if (t === P()) { let k = .4 + .6 * Math.min(1, lightAt(t)); const sp = t.an.speed;
     if (t.sneak) { k *= 1 - R.sk('sneak') * .0056; if (sp < .3) k *= .68; else if (sp > 3 && !R.hasPerk('sneak', 3)) k *= 1.5; }
     if (fxHas(t, 'invis')) k *= .1; if (t.barrel) k *= sp < .25 ? 0 : .45; const ak = R.armorKinds(); if (!R.hasPerk('sneak', 2)) k *= 1 + ak.heavy * .07; range *= k;      // nobody looks twice at a barrel standing still
     const noise = fxHas(t, 'muffle') || (t.sneak && R.hasPerk('sneak', 2)) ? 0 : sp > 5.6 ? 9 : sp > 1 ? (t.sneak ? 2 : 5) : t.act && !t.sneak ? 6 : 0; if (d < noise) return true; }
-  if (d > range) return false; if (d > 1.8 && Math.abs(angDiff(e.yaw, Math.atan2(dx, dz))) > 1.8) return false;
+  if (d > range) return false; if ((d > 1.8 || (t === P() && t.sneak)) && Math.abs(angDiff(e.yaw, Math.atan2(dx, dz))) > 1.8) return false;      // a creeper behind you is not seen, however close
   return !G.cell.col.blocked(e.x, e.z, t.x, t.z);
 }
 
@@ -104,7 +104,7 @@ export function kill(e, src) {
   else { if (e.spawn) { e.spawn.left = (e.spawn.left || 1) - 1; if (e.spawn.left <= 0) S.world.dead[e.spawn.id] = dayOf(); } if (e.dkey) S.world.dead[e.dkey] = dayOf();
     if (d.undead || d.ghostly || d.model?.[0] === 'spirit' || e.team === 'summon') { V.poof(e.x, e.y + 1, e.z, d.ghostly ? [.6, .85, 1] : [.52, .42, .68]); if (d.model?.[1]?.kind === 'skeleton') V.bones(e.x, e.y, e.z); X.sfx?.('poof'); }
     if (d.owned && byMe) Gm.commit('livestock', 30, null); }
-  if (byMe) { S.stats.kills++; if (fxHas(e, 'bindspirit') && R.itemCount('wicklamp')) { R.removeItem('wicklamp'); R.addItem('wicklamp_lit'); X.toast?.('A wick-lamp lights. Something is burning in it.'); R.gain('binding', 8); } }
+  if (byMe) { S.stats.kills++; if (fxHas(e, 'bindspirit') && R.itemCount('wicklamp')) { R.removeItem('wicklamp'); R.addItem(X.spiritFor ? X.spiritFor(e) : 'wicklamp_lit'); X.toast?.('A wick-lamp lights. Something is burning in it.'); R.gain('binding', 8); } }
   if (G.lockOn === e) G.lockOn = null; emit('kill', e, byMe);
 }
 
@@ -133,7 +133,7 @@ function playerHit(p) {
     let dmg = (w ? w.dmg : 3 + R.sk('athletics') * .05) * (.55 + sv * .009) * (1 + (R.at('str') - 40) * .006) * (power ? 2.0 : 1) * (a.weak ? .6 : 1) * (1 + R.fxP('fortDmg') / 100 + (fxHas(p, 'howl') ? .2 : 0)) * rnd(.9, 1.1);
     if (p.combo % 3 === 2 && R.hasPerk('blade', 1) && skill === 'blade') dmg *= 1.35; p.hits = (p.hits || 0) + 1; if (R.hasPerk('blade', 4) && skill === 'blade' && p.hits % 5 === 0) dmg *= 2;
     const unaware = e.ai && !e.ai.tgt && !(e.ai.alertT > 0) && !perceives(e, p), o = { el: 'phys', melee: true, silver: w?.silver, magic: !!rune || !!p.bound, power, kb: power ? 1 : .35 };
-    if (unaware) { const m = t === 'dagger' && R.hasPerk('blade', 3) ? 6 : R.hasPerk('sneak', 1) ? 3 : 2; dmg *= m; o.sneak = true; X.toast?.(`Sneak attack, ${m} times the harm`, 'skill', 'sneakhit'); R.gain('sneak', 7); }
+    if (unaware) { const m = t === 'dagger' ? (R.hasPerk('blade', 3) ? 8 : 4) : (w?.twoH ? 2 : 2.5) + (R.hasPerk('sneak', 1) ? 1 : 0); dmg *= m; o.sneak = true; X.toast?.(`Sneak attack, ${m} times the harm`, 'skill', 'sneakhit'); R.gain('sneak', 7); }
     if (skill === 'hafted') { if (R.hasPerk('hafted', 2)) o.pierce = .25; if (power && R.hasPerk('hafted', 1)) o.stagger = R.hasPerk('hafted', 4) ? 1.8 : .8; if (e.stun > 0 && R.hasPerk('hafted', 3)) dmg *= 1.5; }
     if (skill === 'spear' && e.ai?.charge && R.hasPerk('spear', 3)) dmg *= 2;
     if (rune) { if (rune[0] === 'runeFire') o.fx = [['burn', Math.round(rune[1] * .4), 4]]; if (rune[0] === 'runeHoly' && e.def?.undead) dmg += rune[1] * 2; if (rune[0] === 'runeStagger' && Math.random() < rune[1] / 100) o.stagger = .8; }
@@ -189,7 +189,7 @@ export function updateShots(dt) {
     if (!hit && (s.y < c.hgt(s.x, s.z) + .05 || c.col.blocked(px, pz, s.x, s.z) && s.y < 5)) end = true;
     if (hit || end) {
       if (hit) { let dmg = s.dmg; const o = { el: s.el, ranged: s.ranged, magic: s.magic, silver: s.silver, fx: s.fx, kb: .3, only: s.only };
-        if (s.owner === p && s.arrow) { if (s.sneak && hit.ai && !hit.ai.tgt) { const m = R.hasPerk('archery', 4) && s.power > .95 ? 3 : 2; dmg *= m; o.sneak = true; X.toast?.(`Sneak attack, ${m} times the harm`, 'skill', 'sneakhit'); R.gain('sneak', 7); } if (s.power > .95 && R.hasPerk('archery', 3)) o.stagger = .7; }
+        if (s.owner === p && s.arrow) { if (s.sneak && hit.ai && !hit.ai.tgt) { const m = R.hasPerk('archery', 4) && s.power > .95 ? 3.5 : 2.5; dmg *= m; o.sneak = true; X.toast?.(`Sneak attack, ${m} times the harm`, 'skill', 'sneakhit'); R.gain('sneak', 7); } if (s.power > .95 && R.hasPerk('archery', 3)) o.stagger = .7; }
         const done = damage(s.owner, hit, dmg, o); if (s.owner === p && s.arrow && done > 0) R.gain('archery', 2 + Math.min(12, done * .12)); }
       if (s.area) { V.burst(s.x, s.y, s.z, s.col, 18, 6); X.sfx?.('fire'); for (const e of G.ents) if (e !== hit && e !== s.owner && !e.dead && Math.hypot(e.x - s.x, e.z - s.z) < s.area && !(s.owner === p && e.team === 'summon')) damage(s.owner, e, s.dmg * .6, { el: s.el, magic: true, fx: s.fx }); }
       else if (!s.mesh) V.burst(s.x, s.y, s.z, s.col, 6, 2.5);

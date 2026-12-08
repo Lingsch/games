@@ -127,7 +127,7 @@ function updatePlayer(dt) {
   let spd = p.swim ? (2.3 + ath * .02) * (R.hasPerk('athletics', 2) ? 1.7 : 1) : p.sneak ? 1.9 + R.sk('sneak') * .014 : sprint ? 6.9 + ath * .022 : 4.5 + ath * .012;
   spd *= Math.max(.3, mag); if (p.blocking) spd *= .5; if (p.act?.slow) spd *= p.act.slow; if (p.aim > 0) spd *= .45; if (enc) spd = Math.min(spd, 1.3); spd *= (1 - Math.min(.8, R.fxSum(p.fx, 'slow') / 100)) * (1 + R.fxP('swift') / 100);
   if (p.barrel) spd = Math.min(spd, 1.7);      // a barrel shuffles
-  if (p.ride) spd = (I.sprint && mag > .5 ? 10.4 : 6) * Math.max(.3, mag);      // his legs, not yours: your load and your wind do not come into it
+  if (p.ride) spd = (I.sprint && mag > .5 ? (p.ride.def?.gallop || 10.4) : (p.ride.def?.trot || 6)) * Math.max(.3, mag);      // his legs, not yours: your load and your wind do not come into it
   if (held || G.fishing || p.boat) spd = 0; if (p.act?.roll) { spd = 7.2; }
   const tx = p.act?.roll ? Math.sin(p.yaw) * spd : dx * spd, tz = p.act?.roll ? Math.cos(p.yaw) * spd : dz * spd, k = p.grounded || p.swim ? 14 : 3; if (!p.glide) { p.vx = damp(p.vx, tx, k, dt); p.vz = damp(p.vz, tz, k, dt); }
   if (mag > .05 && !held && !p.act?.swing && !p.act?.roll && !p.aim && !(G.lockOn && (p.blocking || G.combatT > 0))) p.yaw += angDiff(p.yaw, Math.atan2(dx, dz)) * Math.min(1, dt * (p.ride ? 5 : p.glide ? 2.2 : 13));
@@ -192,7 +192,7 @@ export function bark(e, text) { X.bark?.(e, text); }
 function makePath(e, g) { const pts = [], town = q => Math.hypot(q.x, q.z) < 45.5; if (G.cell.outdoor && town(e) && town(g) && Math.hypot(g.x - e.x, g.z - e.z) > 12) { const acc = q => Math.abs(q.x) < Math.abs(q.z) ? { x: 0, z: q.z } : { x: q.x, z: 0 }, a = acc(e), b = acc(g); pts.push(a); if ((a.x === 0) !== (b.x === 0)) pts.push({ x: 0, z: 0 }); pts.push(b); } pts.push(g); return pts; }
 export function npcIdle(e, dt, spd) {
   const n = e.npc, p = G.player, A = e.ai, dp = dist(e, p), c = G.cell;
-  if (n.guard && S.bounty > 0 && !e.hostilePC && !G.menu && !p.dead) { const see = C.perceives(e, p); A.chase = see ? 5 : (A.chase || 0) - dt;
+  if (n.guard && S.bounty > 0 && !e.hostilePC && !G.menu && !p.dead && !(R.wearing('watch') && dp > 2.6 && S.bounty < 500)) { const see = C.perceives(e, p); A.chase = see ? 5 : (A.chase || 0) - dt;
     if (A.chase > 0) { if (S.bounty > 2000 || S.world.flags.resist === dayOf()) { e.hostilePC = true; bark(e, 'There! Take them down!'); return; } e.asleep = false;
       if (dp > 2.7) { C.moveToward(e, p.x, p.z, spd * 1.4, dt, 2.2); if (!A.halt) { A.halt = 1; bark(e, pick(['Halt! In the name of the Warden!', 'You. Stop there.'])); X.sfx?.('alarm'); } } else { e.an.speed = 0; A.halt = 0; A.chase = 0; X.arrest?.(e); } return; } }
   if (e.alarm > 0) { e.alarm -= dt; if (!n.fight && dp < 10) { const a = Math.atan2(e.x - p.x, e.z - p.z); C.moveToward(e, e.x + Math.sin(a) * 5, e.z + Math.cos(a) * 5, spd, dt); return; } }
@@ -215,7 +215,7 @@ const AMT = { theft: 0, pickpocket: 25, trespass: 5, assault: 40, murder: 1000, 
 const SHOUT = { theft: ['Thief!', 'Put that back!', 'I saw that!'], pickpocket: ['Hands off!', 'Thief! Thief!'], trespass: ['Guards!'], assault: ['Guards! Guards!'], murder: ['Murder!', 'Murderer!'], necromancy: ['The dead shall stay dead!', 'Necromancer!'], horde: ['No summoner binds more than four!'], lockpick: ['What are you doing to that lock?'], grave: ['Grave-robber!', 'Leave them be!'], livestock: ['That was mine!'] };
 export function commit(type, val = 0, victim, except) {
   const p = G.player, W = []; for (const e of G.ents) if (e.t === 'npc' && !e.dead && e.law && !e.asleep && e !== except && (e === victim || C.perceives(e, p))) W.push(e);
-  if (!W.length) return false; const amt = type === 'theft' ? Math.max(1, Math.round(val)) : AMT[type] + (type === 'pickpocket' ? Math.round(val * .5) : type === 'livestock' ? val : 0);
+  if (!W.length) { X.unseen?.(type, val); return false; } const amt = type === 'theft' ? Math.max(1, Math.round(val)) : AMT[type] + (type === 'pickpocket' ? Math.round(val * .5) : type === 'livestock' ? val : 0);
   S.bounty += amt; X.toast?.(`Seen. ${amt} added to your bounty (${S.bounty}).`, 'warn'); X.sfx?.('alarm');
   for (const w of W) { w.alarm = 8; const st = S.npc[w.key] = S.npc[w.key] || {}; st.disp = (st.disp || 0) - (type === 'murder' ? 40 : 8); } bark(W[0], pick(SHOUT[type] || ['Guards!'])); emit('crime', type, amt); return true;
 }
@@ -245,14 +245,14 @@ function updateFocus() {
 }
 export function focusInfo(f) {
   if (!f) return null; const p = G.player;
-  if (f.ent) { const e = f.ent; if (e.dead) return { name: e.name, verb: 'Search' }; if (e.def?.catchme) return { name: e.name, verb: 'Grab' }; if (e.dog) return { name: e.name, verb: e.waitHere ? 'Call him on' : 'Tell him to stay', sub: e.waitHere ? 'staying' : 'with you' }; if (e.def?.pet) return { name: e.name, verb: 'Pat' }; if (e.def?.mount) return p.ride === e ? { name: e.name, verb: 'Get down' } : { name: e.name, verb: 'Ride', sub: ridePaid() || !ownerAlive('dapple') ? "the post-rider's pony" : 'not yours', red: !ridePaid() && ownerAlive('dapple') }; if (e.yielded) return { name: e.name, verb: 'Rob', sub: 'yielded', red: true }; if (p.sneak && !e.sees && e.t === 'npc') return { name: e.name, verb: 'Pickpocket', red: true }; return { name: e.name, sub: e.npc?.title, verb: e.asleep ? 'Wake' : 'Talk' }; }
+  if (f.ent) { const e = f.ent; if (e.dead) return { name: e.name, verb: 'Search' }; if (e.def?.catchme) return { name: e.name, verb: 'Grab' }; if (e.dog) return { name: e.name, verb: e.waitHere ? 'Call him on' : 'Tell him to stay', sub: e.waitHere ? 'staying' : 'with you' }; if (e.def?.pet) return { name: e.name, verb: 'Pat' }; if (e.def?.mount) return e.mk === 'horse_wild' ? { name: e.name, verb: 'Offer food' } : e.mine ? (p.ride === e ? { name: e.name, verb: 'Get down' } : { name: e.name, verb: 'Ride', sub: 'yours' }) : p.ride === e ? { name: e.name, verb: 'Get down' } : { name: e.name, verb: 'Ride', sub: ridePaid() || !ownerAlive('dapple') ? "the post-rider's pony" : 'not yours', red: !ridePaid() && ownerAlive('dapple') }; if (e.yielded) return { name: e.name, verb: 'Rob', sub: 'yielded', red: true }; if (p.sneak && !e.sees && e.t === 'npc') return { name: e.name, verb: 'Pickpocket', red: true }; return { name: e.name, sub: e.npc?.title, verb: e.asleep ? 'Wake' : 'Talk' }; }
   const o = f.ob, lk = (o.kind === 'door' || o.kind === 'container' || o.kind === 'celldoor') ? lockState(o) : null, lv = lk ? (lk.key ? 'Unlock' : `Pick lock: ${LOCK_NAMES[lk.lvl]}`) : null;
   switch (o.kind) {
     case 'door': if (o.rubble && !S.world.flags[o.rubble]) return { name: o.name, verb: 'Clear the fall', sub: 'caved in' }; if (o.web && !S.world.flags[o.web]) return { name: o.name, verb: 'Burn the webs', sub: 'webbed shut' }; return { name: o.name, verb: lv || (o.to === 'vale' ? 'Leave' : 'Enter'), red: !!lk && !lk.key && owned(o) };
     case 'container': return { name: o.name, verb: lv || 'Open', red: owned(o) }; case 'celldoor': return { name: o.name, verb: lv || 'Pass', red: !!lk && !lk.key };
     case 'item': { const it = ITEMS[o.item]; return { name: it.name + (o.n > 1 ? ` (${o.n})` : ''), verb: owned(o) ? 'Steal' : 'Take', red: owned(o), val: it.val }; }
     case 'plant': { const pl = PLANTS[o.plant.kind]; return { name: pl.n, verb: owned(o) ? 'Steal' : pl.tool ? 'Mine' : 'Pick', red: owned(o) }; }
-    case 'bed': return { name: o.name, verb: 'Sleep', red: owned(o) && !o.rent }; case 'seat': return { name: o.name, verb: 'Sit' }; case 'station': return { name: o.name, verb: 'Use' }; case 'waystone': return { name: o.name, verb: S.world.ways[o.id] ? 'Travel' : 'Touch' };
+    case 'bed': return { name: o.name, verb: 'Sleep', red: owned(o) && !o.rent }; case 'seat': return { name: o.name, verb: 'Sit' }; case 'ferry': return { name: o.name, verb: 'Ring' }; case 'station': return { name: o.name, verb: 'Use' }; case 'waystone': return { name: o.name, verb: S.world.ways[o.id] ? 'Travel' : 'Touch' };
     case 'well': return { name: o.name, verb: 'Drink' }; case 'shrine': return { name: o.name, verb: 'Pray' }; case 'board': return { name: o.name, verb: 'Read' }; case 'lamp': return { name: o.name, verb: S.world.lampsOut[o.id] ? 'Light' : 'Snuff' };
     case 'dig': return { name: o.name, verb: 'Dig' };
     case 'touch': return { name: o.name, verb: o.verb || 'Touch' };
@@ -271,7 +271,7 @@ export function interact() {
   if (f.ent) { const e = f.ent; if (e.dead) return X.loot?.(e); if (e.yielded) return X.loot?.(e, true); if (e.def?.catchme) { p.act = { name: 'pickup', t: 0, dur: .35, hitU: 2 }; emit('grab', e); return; } if (e.def?.pet) { e.yaw = Math.atan2(p.x - e.x, p.z - e.z); e.an.speed = 0; if (e.ai) { e.ai.wx = null; e.ai.t = 3; } p.act = { name: 'pickup', t: 0, dur: .45, hitU: 2 }; bark(e, pick(e.def.pet)); X.sfx?.('ui'); emit('pat', e); return; } if (e.def?.mount) return p.ride === e ? getDown() : rideUp(e); if (e.t !== 'npc') return; if (p.sneak && !e.sees) return X.pickpocket?.(e); if (e.asleep) { e.asleep = false; e.pose = { ...e.pose, sleep: false }; bark(e, 'Mm? What?'); return; }
     e.talking = true; e.an.speed = 0; p.an.speed = 0; e.yaw = Math.atan2(p.x - e.x, p.z - e.z); p.yaw = Math.atan2(e.x - p.x, e.z - p.z); e.model.root.rotation.y = e.yaw; p.model.root.rotation.y = p.yaw; emit('talk', e.key); return X.talk?.(e); }
   const o = f.ob, lk = (o.kind === 'door' || o.kind === 'container' || o.kind === 'celldoor') ? lockState(o) : null;
-  if (p.ride && (o.kind === 'boat' || o.kind === 'climb' || o.kind === 'bed' || o.kind === 'seat')) getDown(true); if (o.kind === 'seat') return X.sit?.(o);      // Thursday does not sail, climb or sleep indoors
+  if (p.ride && (o.kind === 'boat' || o.kind === 'climb' || o.kind === 'bed' || o.kind === 'seat')) getDown(true); if (o.kind === 'seat') return X.sit?.(o); if (o.kind === 'ferry') return X.ferry?.(o);      // Thursday does not sail, climb or sleep indoors
   if (o.kind === 'door' && o.web && !S.world.flags[o.web]) { const lit = R.isEquipped('torch') || R.isEquipped('lantern') || S.spells.some(k => ['spark', 'firebolt', 'fireball', 'firespirit'].includes(k)); if (!lit) { X.toast?.('Webbed shut, thick as rope. It would burn, if you had a flame.', 'warn'); X.sfx?.('deny'); return; }
     S.world.flags[o.web] = 1; for (let k = 0; k < 10; k++) V.fire(o.x + (Math.random() - .5) * 2, o.y + .4 + Math.random() * 2.2, o.z - .3, .8); if (G.cell.oakWeb) G.cell.oakWeb.visible = false; X.sfx?.('fire'); X.toast?.('The webs go up like paper.', 'quest'); return; }
   if (o.kind === 'door' && o.rubble && !S.world.flags[o.rubble]) { if (!S.inv.some(e => ITEMS[e.id].tool === 'pick')) { X.toast?.('Caved in. A pickaxe and an hour would shift it.', 'warn'); X.sfx?.('deny'); return; }
@@ -341,18 +341,18 @@ function gliderFrame(p) {
 }
 // ---------- Thursday: the post-rider's pony, who will carry you if asked (or if not asked) ----------
 const PONY = () => SPAWNS.find(s => s.id === 'thursday');
-export const ridePaid = () => !!S.world.flags.freeRides || S.world.flags.ponyRent === dayOf();
+export const ridePaid = () => !!S.world.flags.freeRides || !!S.world.flags.ownThursday || S.world.flags.ponyRent === dayOf();
 // where he is: wherever he was left today, otherwise at the stable
-export function ponySync() { const s = PONY(), w = S.world.pony; if (!s) return; if (w && w.day === dayOf()) { s.x = w.x; s.z = w.z; } else { s.x = s.hx; s.z = s.hz; } }
+export function ponySync() { const s = PONY(), w = S.world.pony; if (!s) return; if (w && (w.day === dayOf() || S.world.flags.ownThursday)) { s.x = w.x; s.z = w.z; } else { s.x = s.hx; s.z = s.hz; } }
 function rideUp(e) {
-  const p = G.player; if (e.ai?.tgt || e.ai?.alertT > 0 || e.kbT > 0) { X.toast?.('He is not having it. Something has spooked him.', 'warn'); X.sfx?.('deny'); return; }
-  if (p.swim || !G.cell.outdoor) return; if (!ridePaid() && ownerAlive('dapple')) commit('theft', 40);
+  if (e.mk === 'horse_wild') return X.tame?.(e); const p = G.player; if (e.ai?.tgt || e.ai?.alertT > 0 || e.kbT > 0) { X.toast?.('He is not having it. Something has spooked him.', 'warn'); X.sfx?.('deny'); return; }
+  if (p.swim || !G.cell.outdoor) return; if (e.mk === 'pony' && !ridePaid() && ownerAlive('dapple')) commit('theft', 40);
   p.ride = e; e.ridden = true; p.sneak = false; p.x = e.x; p.z = e.z; p.yaw = e.yaw; p.vx = p.vz = 0; G.camBack = G.camDist; G.camDist = Math.max(G.camDist, 7); G.fishing = null; G.lockOn = null; X.sfx?.('land');
-  if (!S.world.flags.rideHint) { S.world.flags.rideHint = 1; X.toast?.('Thursday allows it. He stops at deep water, and for very little else.'); }
+  if (!S.world.flags.rideHint) { S.world.flags.rideHint = 1; X.toast?.(`${e.name} allows it. Horses stop at deep water, and for very little else.`); }
 }
 export function getDown(quiet) {
   const p = G.player, e = p.ride; if (!e) return; p.ride = null; e.ridden = false; G.camDist = G.camBack || 5.6;
-  if (!e.gone && !e.dead) { e.an.speed = 0; e.home = { x: e.x, z: e.z, r: 1.5 }; S.world.pony = { x: +e.x.toFixed(1), z: +e.z.toFixed(1), day: dayOf() }; ponySync(); if (e.ai) { e.ai.wx = null; e.ai.t = 3; } }
+  if (!e.gone && !e.dead) { e.an.speed = 0; e.home = { x: e.x, z: e.z, r: 1.5 }; if (e.mk === 'pony') { S.world.pony = { x: +e.x.toFixed(1), z: +e.z.toFixed(1), day: dayOf() }; ponySync(); } if (e.ai) { e.ai.wx = null; e.ai.t = 3; } }
   if (quiet) return; const c = G.cell; let put = false;
   for (const side of [1, -1]) { const a = p.yaw + side * Math.PI / 2, q = { x: p.x + Math.sin(a) * 1.15, z: p.z + Math.cos(a) * 1.15 }; c.col.resolve(q, p.r, p.y); if (Math.hypot(q.x - p.x, q.z - p.z) > .7 && c.hgt(q.x, q.z) > (c.water ?? -99) - 1) { p.x = q.x; p.z = q.z; put = true; break; } }
   p.vx = p.vz = 0; X.sfx?.('land');
@@ -372,10 +372,10 @@ X.whistle = () => {
 let tPony = 0;
 function rideFrame(dt) {
   const p = G.player, e = p.ride;
-  if (e) { if (e.gone || e.dead || p.dead || p.swim || !G.cell.outdoor) { getDown(true); return; } e.x = p.x; e.z = p.z; e.y = p.y; e.yaw = p.yaw; e.an.speed = p.an.speed; const s = PONY(); if (s) { s.x = p.x; s.z = p.z; } }
+  if (e) { if (e.gone || e.dead || p.dead || p.swim || !G.cell.outdoor) { getDown(true); return; } e.x = p.x; e.z = p.z; e.y = p.y; e.yaw = p.yaw; e.an.speed = p.an.speed; if (e.mk === 'pony') { const s = PONY(); if (s) { s.x = p.x; s.z = p.z; } } }
   tPony -= dt; if (tPony > 0) return; tPony = 2;
-  if (e) { S.world.pony = { x: +p.x.toFixed(1), z: +p.z.toFixed(1), day: dayOf() }; return; }
-  const w = S.world.pony; if (!w || w.day === dayOf() || !G.cell.outdoor) return;
+  if (e) { if (e.mk === 'pony') S.world.pony = { x: +p.x.toFixed(1), z: +p.z.toFixed(1), day: dayOf() }; return; }
+  const w = S.world.pony; if (!w || w.day === dayOf() || !G.cell.outdoor || S.world.flags.ownThursday) return;
   const s = PONY(), t = s?.ents?.find(q => !q.gone && !q.dead); if (t && dist(t, p) < 45) { w.day = dayOf(); return; }      // left out overnight, and nobody about: he walks home
   delete S.world.pony; ponySync(); if (t) { removeEnt(t); s.ents = null; }
 }
@@ -509,7 +509,7 @@ export function update(dt) {
   const E = G.ents; for (let i = 0; i < E.length; i++) { const a = E[i]; if (a.dead || a.asleep || a.ridden) continue; for (let j = i + 1; j < E.length; j++) { const b = E[j]; if (b.dead || b.asleep || b.ridden) continue; const dx = b.x - a.x, dz = b.z - a.z, m = a.r + b.r; if (dx > m || dx < -m || dz > m || dz < -m) continue; const d = Math.hypot(dx, dz); if (d < m && d > 1e-4) { const k = (m - d) / d * .5, wa = a === p ? .35 : .65, wb = b === p ? .35 : .65; a.x -= dx * k * wa; a.z -= dz * k * wa; b.x += dx * k * wb; b.z += dz * k * wb; } } }
   rideFrame(sdt);
   C.updateShots(sdt); for (const e of G.ents) { const v = !e.far; if (e.model.root.visible !== v) e.model.root.visible = e.shadow.visible = v; if (v) animEnt(e, sdt); }
-  tA -= dt; if (tA <= 0) { tA = .2; let det = false, near = false; for (const e of G.ents) { if (e === p || e.dead || e.team === 'summon') continue; const d = dist(e, p); if (d > 42) { e.sees = false; continue; } if (e.t === 'npc' || (e.def.ai !== 'farm' && e.def.ai !== 'timid')) near = near || d < 22; e.sees = !e.asleep && C.perceives(e, p); if (e.sees && (e.t === 'npc' || C.hostile(e, p) || e.hostilePC)) det = true; } G.detected = det; G.threat = G.ents.some(e => e !== p && !e.dead && e.ai?.tgt === p && e.team !== 'summon' && (e.hostilePC || C.hostile(e, p)) && dist(e, p) < 26); if (p.sneak && near && !det && p.an.speed > .3) R.gain('sneak', .28); if (G.cell.outdoor) for (const k of ['halwick', 'hollin', 'graveyard', 'mill', 'tower', 'raid', 'ossuary', 'folly', 'dock', 'stones', 'varr', 'grael', 'sallow', 'shrine', 'wolfden', 'hollowoak', 'mines', 'islet', 'beastgraves']) { const s = c.spots[k] || (k === 'halwick' ? { x: 0, z: 0 } : null); if (s && !S.world.found[k] && Math.hypot(s.x - p.x, s.z - p.z) < (k === 'halwick' ? 60 : 34)) { S.world.found[k] = 1; emit('found', k); X.found?.(k); } } }
+  tA -= dt; if (tA <= 0) { tA = .2; let det = false, near = false, aw = 0; for (const e of G.ents) { if (e === p || e.dead || e.team === 'summon') continue; const d = dist(e, p); if (d > 42) { e.sees = false; continue; } if (e.t === 'npc' || (e.def.ai !== 'farm' && e.def.ai !== 'timid')) near = near || d < 22; e.sees = !e.asleep && C.perceives(e, p); if (e.sees && (e.t === 'npc' || C.hostile(e, p) || e.hostilePC)) det = true; if (e.sees) aw = Math.max(aw, e.hostilePC || e.ai?.tgt === p || e.alarm > 0 || C.hostile(e, p) ? 2 : 1); } G.detected = det; G.aware = aw; G.threat = G.ents.some(e => e !== p && !e.dead && e.ai?.tgt === p && e.team !== 'summon' && (e.hostilePC || C.hostile(e, p)) && dist(e, p) < 26); if (p.sneak && near && !det && p.an.speed > .3) R.gain('sneak', .28); if (G.cell.outdoor) for (const k of ['halwick', 'hollin', 'graveyard', 'mill', 'tower', 'raid', 'ossuary', 'folly', 'dock', 'stones', 'varr', 'grael', 'sallow', 'shrine', 'wolfden', 'hollowoak', 'mines', 'islet', 'beastgraves']) { const s = c.spots[k] || (k === 'halwick' ? { x: 0, z: 0 } : null); if (s && !S.world.found[k] && Math.hypot(s.x - p.x, s.z - p.z) < (k === 'halwick' ? 60 : 34)) { S.world.found[k] = 1; emit('found', k); X.found?.(k); } } }
   updateFocus();
   tB -= dt; if (tB <= 0) { tB = 1.2; updateSpawns(); updateSchedules(); }
   updateCamera(dt); if (c.outdoor) { const ca = X.camAt?.() || p; updateChunks(c, ca.x, ca.z); updateGrass(ca.x, ca.z); } updateEnv(dt, G.cam, c); if (R.hasFxP('nightEye')) { U.uSunCol.value.lerp(_ne1, .6 * env.night); U.uShade.value.lerp(_ne2, .6 * env.night); } charLight(G.cam); updateLights(dt); G.fx.update(dt); X.ambient?.(dt, env.night > .6, c.outdoor); X.music?.(G.threat || G.combatT > 2 ? 'fight' : c.dungeon ? 'deep' : !c.outdoor ? 'inside' : env.night > .6 ? 'night' : p.x * p.x + p.z * p.z < 2500 ? 'town' : 'day');

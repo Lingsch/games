@@ -32,6 +32,12 @@ import './ballad.js';
 import './cut.js';
 import './hardy.js';
 import './everyday.js';
+import './stealth.js';
+import './grades.js';
+import './economy.js';
+import './magic.js';
+import './travel.js';
+import './horses.js';
 import './audio.js';
 
 const fade = $('fade');

@@ -15,13 +15,13 @@ export function newGame(o) {
     fx: [], bounty: 0, quests: {}, journal: [], fac: {}, npc: {}, world: { picked: {}, cont: {}, taken: {}, unlocked: {}, dead: {}, lampsOut: {}, found: {}, ways: {}, flags: {}, drops: [] },
     ingr: {}, books: {}, runed: {}, powerDay: 0, mark: null, stats: { kills: 0, stolen: 0, murders: 0, jailed: 0 }, opts: deviceOpts() });
   for (const k of ca.kit) Array.isArray(k) ? addItem(k[0], k[1]) : addItem(k, 1);
-  addItem('f_bread', 2); addItem('torch', 1);
+  addItem('f_bread', 2); addItem('torch', 1); addItem('x_stones', 6);
   for (const e of S.inv.slice()) { const d = ITEMS[e.id]; if (d.type === 'weapon' && !S.eq.weapon && !d.tool) equip(e.id, true); else if (d.type === 'shield' && !ITEMS[S.eq.weapon]?.twoH) equip(e.id, true); else if (d.type === 'armor' && !S.eq[d.slot]) equip(e.id, true); else if (d.type === 'ammo') S.eq.ammo = e.id; }
   S.hot = [S.spells[0] ? { t: 'spell', id: S.spells[0] } : null, S.spells[1] ? { t: 'spell', id: S.spells[1] } : null, { t: 'item', id: 'p_heal' }, itemCount('p_mana') ? { t: 'item', id: 'p_mana' } : { t: 'item', id: 'f_bread' }].filter(Boolean);
 }
 export function save() { const p = G.player; if (p) { S.hp = p.hp; S.mp = p.mp; S.st = p.st; S.fx = p.fx.map(f => ({ id: f.id, mag: f.mag, t: f.t, a: f.a || 0 })); S.pos = { x: +p.x.toFixed(2), z: +p.z.toFixed(2), yaw: +p.yaw.toFixed(2) }; S.cell = G.cell?.id || 'vale'; if (G.cell && !G.cell.outdoor) S.pos.out = G.cell.backTo; }
   try { localStorage.setItem(KEY, JSON.stringify(S)); return true; } catch (e) { console.warn('save failed', e); return false; } }
-export function load() { try { const t = localStorage.getItem(KEY); if (!t) return false; const o = JSON.parse(t); if (!o || !o.skills) return false; o.world.drops = o.world.drops || []; o.runed = o.runed || {}; o.attr = o.attr || attrStart(o.people); o.opts = { ...(o.opts || {}), ...deviceOpts() }; setState(o); return true; } catch (e) { console.warn('load failed', e); return false; } }
+export function load() { try { const t = localStorage.getItem(KEY); if (!t) return false; const o = JSON.parse(t); if (!o || !o.skills) return false; o.world.drops = o.world.drops || []; o.runed = o.runed || {}; o.attr = o.attr || attrStart(o.people); o.opts = { ...(o.opts || {}), ...deviceOpts() }; setState(o); X.gradeScan?.(); X.enchScan?.(); X.spellScan?.(); return true; } catch (e) { console.warn('load failed', e); return false; } }
 const OPTS = 'wayfarer-opts';
 export const deviceOpts = () => { try { return JSON.parse(localStorage.getItem(OPTS) || '{}') || {}; } catch (e) { return {}; } };
 export const keepOpts = () => { try { localStorage.setItem(OPTS, JSON.stringify(S.opts || {})); } catch (e) { /* no storage: the setting lasts for this visit */ } };
@@ -62,7 +62,7 @@ export const isEquipped = id => { for (const k in S.eq) if (S.eq[k] === id) retu
 export function equip(id, quiet) {
   const d = ITEMS[id]; if (!d) return; let slot = null;
   if (d.type === 'weapon') { slot = 'weapon'; if (d.twoH) { delete S.eq.shield; delete S.eq.light; } } else if (d.type === 'shield') { slot = 'shield'; if (ITEMS[S.eq.weapon]?.twoH) delete S.eq.weapon; delete S.eq.light; }
-  else if (d.type === 'armor') slot = d.slot; else if (d.type === 'ammo') slot = 'ammo'; else if (d.use === 'torch') { slot = 'light'; delete S.eq.shield; if (ITEMS[S.eq.weapon]?.twoH) delete S.eq.weapon; }
+  else if (d.type === 'armor') slot = d.slot; else if (d.type === 'ammo') slot = 'ammo'; else if (d.wear) slot = d.wear === 'amulet' ? 'amulet' : S.eq.ring1 === id ? 'ring1' : S.eq.ring2 === id ? 'ring2' : !S.eq.ring1 ? 'ring1' : 'ring2'; else if (d.use === 'torch') { slot = 'light'; delete S.eq.shield; if (ITEMS[S.eq.weapon]?.twoH) delete S.eq.weapon; }
   if (!slot) return; if (S.eq[slot] === id && slot !== 'weapon' && slot !== 'ammo') delete S.eq[slot]; else if (S.eq[slot] === id && slot === 'weapon') delete S.eq[slot]; else S.eq[slot] = id; if (!quiet) { X.regear?.(); X.sfx?.('equip'); }
 }
 export function gearOf(eq) { const g = {}, L = id => ITEMS[id]?.look; for (const k of ['weapon', 'shield', 'head', 'chest', 'legs', 'feet', 'hands']) if (eq[k] && L(eq[k])) g[k] = L(eq[k]); if (eq.light) g.offhand = { type: eq.light === 'lantern' ? 'lantern' : 'torch' }; return g; }
@@ -112,8 +112,8 @@ export function useItem(id) {
   if (d.use === 'throw') return !!X.throwVarr?.();
   if (d.use === 'reed') return !!X.windReed?.();
   if (d.use === 'spyglass') return !!X.spyglass?.();
-  if (d.use === 'squib') return !!X.squib?.(); if (d.use === 'busk') return !!X.busk?.(); if (d.use === 'crowseed') return !!X.crowSeed?.();
-  if (d.type === 'weapon' || d.type === 'shield' || d.type === 'armor' || d.type === 'ammo' || d.use === 'torch') { equip(id); return true; }
+  if (d.use === 'squib') return !!X.squib?.(); if (d.use === 'busk') return !!X.busk?.(); if (d.use === 'crowseed') return !!X.crowSeed?.(); if (d.use === 'stone') return !!X.throwStone?.(); if (d.use === 'pocketstone') return !!X.pocketStone?.();
+  if (d.type === 'weapon' || d.type === 'shield' || d.type === 'armor' || d.type === 'ammo' || d.use === 'torch' || d.wear) { equip(id); return true; }
   return false;
 }
 const cookFx = (f, d) => d.type === 'food' && f[2] && hasPerk('cooking', 2) ? [f[0], f[1], f[2] * 2] : f;
@@ -134,14 +134,16 @@ export const RECIPES = [
   R('tan', 'a_cap', [['m_leather', 2]], 0, 6), R('tan', 'a_gloves', [['m_leather', 1]], 0, 5), R('tan', 'a_boots', [['m_leather', 2]], 0, 6), R('tan', 'a_breeches', [['m_leather', 3]], 5, 8), R('tan', 'a_jerkin', [['m_leather', 4]], 10, 10), R('tan', 'sh_round', [['m_leather', 2], ['m_wood', 2]], 10, 8),
   R('tan', 'a_bark_cap', [['m_leather', 2], ['i_antler', 1]], 50, 16), R('tan', 'a_bark_vest', [['m_leather', 5], ['i_antler', 2], ['i_tusk', 2]], 60, 26),
   R('cook', 'f_roast', [['f_meat', 1]], 0, 3), R('cook', 'f_grilled', [['f_fish', 1]], 0, 3), R('cook', ['f_grilled', 2], [['f_pike', 1]], 5, 5), R('cook', 'f_smokedeel', [['f_eel', 1], ['m_wood', 1]], 15, 6), R('cook', 'f_roastduck', [['f_duck', 1]], 10, 5), R('cook', 'f_bread', [['i_wheat', 3]], 0, 3), R('cook', 'f_pie', [['f_turnip', 2], ['i_wheat', 2]], 10, 6), R('cook', 'f_stew', [['f_meat', 1], ['f_turnip', 1], ['i_tuskroot', 1]], 25, 9),
-  R('cook', 'f_jam', [['i_hollin', 3], ['i_honey', 1]], 15, 7), R('cook', 'f_ham', [['f_meat', 3], ['m_wood', 1]], 40, 10), R('cook', ['f_ration', 2], [['f_meat', 1], ['i_wheat', 2]], 5, 5),
+  R('cook', 'f_jam', [['i_hollin', 3], ['i_honey', 1]], 15, 7), R('cook', 'f_eggs', [['f_egg', 2]], 0, 3), R('cook', 'f_honeycake', [['i_wheat', 2], ['i_honey', 1], ['f_egg', 1]], 25, 8), R('cook', 'f_sunbread', [['i_wheat', 3], ['i_sunwort', 1]], 20, 7),
+  R('cook', 'f_pikepie', [['f_pike', 1], ['i_wheat', 2]], 30, 9), R('cook', 'f_huntpot', [['f_meat', 2], ['f_turnip', 1], ['i_tuskroot', 1]], 35, 10), R('cook', 'f_emberstew', [['f_meat', 1], ['f_turnip', 1], ['i_ashthistle', 2]], 45, 11),
+  R('cook', 'f_duskcap', [['i_duskcap', 2], ['f_fish', 1]], 30, 9), R('cook', 'f_feast', [['f_roastduck', 1], ['f_pie', 1], ['f_cheese', 1], ['f_ale', 1]], 60, 16), R('cook', 'f_ham', [['f_meat', 3], ['m_wood', 1]], 40, 10), R('cook', ['f_ration', 2], [['f_meat', 1], ['i_wheat', 2]], 5, 5),
   R('smith', ['k_whet', 2], [['o_iron', 1]], 0, 4), R('tan', 'k_armorkit', [['m_hide', 1], ['m_leather', 1]], 10, 7), R('tan', ['k_bandage', 2], [['m_cloth', 1]], 0, 3),
 ];
 for (const [mk, m] of Object.entries(MATS)) { if (mk === 'rusty' || mk === 'bark' || mk === 'lamp') continue; const ing = mk === 'kiln' ? 'g_kiln' : 'g_' + mk, lv = m.need || 0;
   for (const [w, n, extra] of [['dagger', 1, ['m_leather', 1]], ['sword', 2, ['m_leather', 1]], ['axe', 2, ['m_wood', 1]], ['mace', 3, ['m_wood', 1]], ['hammer', 4, ['m_wood', 2]], ['spear', 1, ['m_wood', 2]]]) RECIPES.push(R('smith', `w_${w}_${mk}`, [[ing, n], extra], lv + (n > 2 ? 10 : 0), 8 + n * 3 + lv * .2)); }
 export const STATION_SKILL = { smith: 'smith', tan: 'leather', cook: 'cooking', alch: 'alchemy', rune: 'rune' };
 export const canCraft = r => sk(STATION_SKILL[r.st]) >= r.lv && r.need.every(([id, n]) => itemCount(id) >= n);
-export function craft(r) { if (!canCraft(r)) return false; for (const [id, n] of r.need) removeItem(id, n); let n = r.out[1]; if (r.st === 'tan' && r.out[0] === 'm_leather' && hasPerk('leather', 2)) n *= 2; addItem(r.out[0], n); gain(STATION_SKILL[r.st], r.xp); X.sfx?.(r.st === 'smith' ? 'anvil' : 'craft'); emit('craft', r.out[0]); return true; }
+export function craft(r) { if (!canCraft(r)) return false; for (const [id, n] of r.need) removeItem(id, n); let n = r.out[1]; if (r.st === 'tan' && r.out[0] === 'm_leather' && hasPerk('leather', 2)) n *= 2; addItem(X.craftGrade ? X.craftGrade(r) : r.out[0], n); gain(STATION_SKILL[r.st], r.xp); X.sfx?.(r.st === 'smith' ? 'anvil' : 'craft'); emit('craft', r.out[0]); return true; }
 // alchemy: two or three ingredients; the effect they share decides the bottle
 export const ALCH = { heal: 'p_heal', mana: 'p_mana', stam: 'p_stam', nightEye: 'p_night', invis: 'p_unseen', feather: 'p_feather', resFire: 'p_fire', poison: 'p_poison', ward: 'p_charm', fortHp: 'p_vigor', fortMp: 'p_mind', fortSt: 'p_wind', fortDmg: 'p_tusk', armor: 'p_hide', swift: 'p_swift', waterBr: 'p_mere', resFrost: 'p_frost', regen: 'p_regen' };
 export const knownFx = id => { const d = ITEMS[id], m = S.ingr[id] || 0, n = hasPerk('alchemy', 4) ? 4 : hasPerk('alchemy', 3) ? 3 : hasPerk('alchemy', 1) ? 2 : 1; return d.fx.map((f, i) => (m & (1 << i)) || (m && i < n) ? f : null); };
@@ -155,8 +157,8 @@ export function brew(ids) {
 }
 // runes: cut into whatever is in a slot. w = on a weapon, a = on armor: [effect, strength]
 export const RUNE_FX = { flame: { w: ['runeFire', 6], a: ['resFrost', 30], n: 'Flame' }, wind: { w: ['runeSwift', 12], a: ['swift', 6], n: 'Wind' }, stone: { w: ['runeStagger', 18], a: ['armor', 7], n: 'Stone' }, blood: { w: ['runeLeech', 8], a: ['fortHp', 18], n: 'Blood' }, star: { w: ['runeHoly', 9], a: ['fortMp', 22], n: 'Star' } };
-export function cutRune(runeItem, slot) { const r = ITEMS[runeItem]?.rune, target = S.eq[slot]; if (!r || !target || !itemCount(runeItem)) return false; removeItem(runeItem, 1); S.runed[target] = r; gain('rune', 14); X.sfx?.('anvil'); X.regear?.(); return true; }
-export const weaponRune = () => { const r = S.runed[S.eq.weapon]; return r ? [RUNE_FX[r].w[0], RUNE_FX[r].w[1] * (1 + sk('rune') / 100)] : null; };
+export function cutRune(runeItem, slot) { const r = ITEMS[runeItem]?.rune, target = S.eq[slot]; if (!r || !target || !itemCount(runeItem)) return false; removeItem(runeItem, 1); S.runed[target] = r; X.runeCut?.(r); gain('rune', 14); X.sfx?.('anvil'); X.regear?.(); return true; }
+export const weaponRune = () => { const r = S.runed[S.eq.weapon]; return r ? [RUNE_FX[r].w[0], RUNE_FX[r].w[1] * (1 + sk('rune') / 100)] : (X.weaponHit?.() || null); };
 
 // ---------- trade ----------
 export const dispOf = n => { const st = S.npc[n.id] || {}; let d = (n.disp ?? 50) + (st.disp || 0) + (at('per') - 40) * .25 + fxP('charm') * .5 + (S.fac[n.faction] > 0 ? 15 : 0) - Math.min(40, S.bounty / 25); if (PEOPLES[S.people].outcast && n.people !== 'sallow' && !n.kind) d -= 15; if (n.people && n.people === S.people && S.people !== 'human') d += 10; return clamp(Math.round(d), 0, 100); };
