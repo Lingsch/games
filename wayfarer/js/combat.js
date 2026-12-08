@@ -33,7 +33,7 @@ export function lightAt(p) {
   return l;
 }
 // can e notice t?
-export function perceives(e, t) {
+export function perceives(e, t) { if (S.cheat?.ghost && t === P() && !(e.ai?.tgt === t)) return false;
   if (e.dead || e.asleep || fxHas(e, 'hold')) return false; const dx = t.x - e.x, dz = t.z - e.z, d = Math.hypot(dx, dz); let range = e.def?.aggro || (e.t === 'npc' ? 24 : e.def?.ai === 'timid' ? 13 : 17); if (e.distractT > G.time) range *= .4;
   if (t === P()) { let k = .4 + .6 * Math.min(1, lightAt(t)); const sp = t.an.speed;
     if (t.sneak) { k *= 1 - R.sk('sneak') * .0056; if (sp < .3) k *= .68; else if (sp > 3 && !R.hasPerk('sneak', 3)) k *= 1.5; }
@@ -46,7 +46,8 @@ export function perceives(e, t) {
 // ---------- harm ----------
 // o: { el, melee, ranged, magic, silver, pierce, power, fx, kb, sneak, dot }
 export function damage(src, tgt, amt, o = {}) {
-  if (tgt.dead || amt <= 0 && !o.fx) return 0; const p = P(), el = o.el || 'phys', d = tgt.def || {};
+  if (tgt.dead || amt <= 0 && !o.fx) return 0; const ch = S.cheat; if (ch) { if (tgt === P() && ch.god) return 0; if (src === P() && ch.oneHit && tgt !== P()) { amt = Math.max(amt, (tgt.hp + 50) * 5); o = { ...o, magic: true }; } }      // the testing menu
+  const p = P(), el = o.el || 'phys', d = tgt.def || {};
   if (tgt !== p) {
     if (d.ghostly && el === 'phys' && !o.silver && !o.magic) { if (src === p) X.toast?.('It passes straight through. Silver, or magic.', 'warn', 'ghost'); V.puff(tgt.x, tgt.y + 1.2, tgt.z, 3, [.7, .9, 1], .4); return 0; }
     if (d.undead && (o.silver || el === 'holy')) amt *= 1.5; if (d.weakFire && el === 'fire') amt *= 1.6; if (d.undead && el === 'shadow') amt *= .5; if (o.only === 'undead' && !d.undead) amt *= .15;
