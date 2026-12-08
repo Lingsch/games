@@ -11,7 +11,7 @@ const PAIRS = [['They say the passes open in spring.', 'They said that last spri
   ['Heard wolves last night.', 'That was Bram. He sings.'], ['Bone coins. Would you take one?', 'I would take two and say nothing.'], ['How is the ghost miller?', 'Dead. Busy. Same as ever.'], ['Dapple brought the post.', 'Whose?'],
   ['My cousin says the Grael are at the pass.', 'Your cousin says the moon is a cheese.'], ['Tally wants the guild dues early.', 'Tally wants a great many things.'], ['Is that a new hat?', 'It is the old hat. I turned it round.'],
   ['The hermit was in town.', 'Did he buy anything?', ], ['Somebody is digging at night.', 'Somebody is always digging at night. It is that sort of valley.'], ['Sister Maren asked after you.', 'I have been meaning to be good.'],
-  ['A hundred years since the war.', 'And still nobody has swept up.'], ['How are the bees?', 'Opinionated.'], ['You look tired.', 'I am awake. It is the same thing.']];
+  ['A hundred years since the war.', 'And still nobody has swept up.'], ['How are the bees?', 'Opinionated.'], ['You look tired.', 'I am awake. It is the same thing.'], ['Never dice with Bryn.', 'Never with her dice. With anybody else\'s she is hopeless.']];
 const MORN = [['Morning.', 'Is it.'], ['Sleep well?', 'I slept. Let us not grade it.'], ['Bread is out.', 'Then so am I.']];
 const EVE = [['Another?', 'I have work in the morning. Yes.'], ['Long day.', 'They are all the same length. I have checked.'], ['Lamps are lit.', 'Good. Count them anyway.']];
 const WET = [['Lovely weather.', 'For turnips.'], ['My knees said rain.', 'Your knees said rain all summer.'], ['It will pass.', 'Everything passes. That is not the comfort people think.'], ['Good for the wells.', 'I am not a well.']];

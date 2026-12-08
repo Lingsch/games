@@ -72,11 +72,14 @@ const PAINT = [
 export const TILE = {};
 PAINT.forEach((p, i) => { TILE[p[0]] = i; });
 
+// how far each painted surface is pulled toward its own average colour (detail pieces like doors and windows are left alone)
+const SOFT = { grass: .36, dirt: .42, rock: .36, cobble: .5, plaster: .3, stone: .4, planks: .36, shingle: .22, thatch: .22, bark: .28, leaf: .2, flag: .4, crypt: .38, floorwood: .34, cave: .4, ash: .3 };
 export function buildSurfaceSet() {
   const n = PAINT.length, data = new Uint8Array(SZ * SZ * 4 * n), c = cv(SZ, SZ), g = c.getContext('2d', { willReadFrequently: true });
   PAINT.forEach(([name, fn], i) => {
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, SZ, SZ); fn(g, mulberry32(1000 + i * 77));
-    const px = g.getImageData(0, 0, SZ, SZ).data, off = i * SZ * SZ * 4;
+    const px = g.getImageData(0, 0, SZ, SZ).data, off = i * SZ * SZ * 4, k = SOFT[name] || 0;
+    if (k) { let r = 0, gr = 0, b = 0; const N = SZ * SZ * 4; for (let q = 0; q < N; q += 4) { r += px[q]; gr += px[q + 1]; b += px[q + 2]; } r /= SZ * SZ; gr /= SZ * SZ; b /= SZ * SZ; for (let q = 0; q < N; q += 4) { px[q] += (r - px[q]) * k; px[q + 1] += (gr - px[q + 1]) * k; px[q + 2] += (b - px[q + 2]) * k; } }      // pull the paint toward its own average: flatter, calmer surfaces
     for (let y = 0; y < SZ; y++) data.set(px.subarray((SZ - 1 - y) * SZ * 4, (SZ - y) * SZ * 4), off + y * SZ * 4);   // flipped so v runs upward
   });
   const tex = new THREE.DataArrayTexture(data, SZ, SZ, n);

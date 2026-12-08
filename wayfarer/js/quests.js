@@ -206,6 +206,23 @@ topic('thorne', 'Your plans', () => has('x_plans') && st('folly') < 100, ['Every
 topic('thorne', 'Your plans', () => has('x_plans') && st('folly') === 100, ['The Watch is standing on my hill, and you bring me drawings of it. You have a sense of humour. Sixty.'], () => { R.removeItem('x_plans', 1); pay(60); });
 topic('ilse', "A hole under Thorne's tower", () => st('folly') === 20, ['Under the Folly. Squared stone. Of course it is.', 'That hill was a war works. Third article: what the war dug stays shut.', 'I will put a watch on it. Thorne may build as high as he likes. Nobody goes under. Here. And thank the builder, if he ever comes down.'], () => { pay(120); S.fac.watch = Math.max(S.fac.watch || 0, 1); disp('thorne', -20); disp('ilse', 8); setFlag('follyEnd', 'watch'); set('folly', 100); });
 GREET.plumb = () => st('folly') === 100 && (flag('follyEnd') === 'watch' ? 'The Watch is on the hill. I may come down. Thursday, perhaps.' : 'He has his plans. He has not got a builder.');
+// ---------- dice at the inn ----------
+// Two dice, high roll wins. Whoever holds the loaded pair throws three and keeps the best two.
+const d6 = () => 1 + Math.floor(Math.random() * 6), roll = adv => { const r = [d6(), d6(), d6()]; return adv ? r[0] + r[1] + r[2] - Math.min(r[0], r[1], r[2]) : r[0] + r[1]; };
+const stakes = () => [5, 20, 50].map(b => ({ t: `Stake ${b}`, then: () => throwDice(b) })).concat([{ t: 'Enough.', then: () => null }]);
+function throwDice(bet) {
+  const w = S.world.flags; if (w.diceDay !== dayOf()) { w.diceDay = dayOf(); w.diceWon = 0; w.diceOut = 0; }
+  if (w.diceOut) return { lines: ['Not tonight. I have said so. I meant it this time.'] };
+  if (S.gold < bet) return { lines: ['You are staking coin you have not got. That is my trade, not yours.'], opts: stakes() };
+  if (w.diceWon >= 120) { w.diceOut = 1; return { lines: ['I am out. I owe the tanner, the smith and a man called Thorne. Tomorrow.'] }; }
+  const mine = has('x_dice'), hers = !mine && !S.world.taken.bryndice, a = roll(mine), b = roll(hers), lines = [`You roll ${a}. She rolls ${b}.`];
+  if (a > b) { S.gold += bet; w.diceWon += bet; X.sfx?.('coin'); lines.push(pick(['Take it. Take it. I am due a win.', 'Again. I can feel it turning.', 'Six years. Any night now.'])); }
+  else if (a < b) { S.gold -= bet; w.diceWon -= bet; lines.push(pick(['House wins. I am the house.', 'There it is. Do not look so surprised. I am.', 'The dice know their mother.'])); }
+  else lines.push('Same. Nobody pays. I hate that.');
+  if (mine && Math.random() * 100 < Math.max(2, 11 - R.sk('pick') * .1)) { R.removeItem('x_dice', 1); disp('bryn', -30); w.diceOut = 1; return { lines: lines.concat(['Hold on. Let me see those.', 'These are mine. I know because I filed them myself. Out.']) }; }
+  return { lines, opts: stakes() };
+}
+topic('bryn', 'A game of dice', () => true, ['Two dice, high roll takes it. I roll second. House rule.', 'I am the house.'], null, stakes);
 X.questTick = dt => {
   if (st('post') === 20) for (const k in POST) if (!flag('post_' + k) && !npcAlive(POST[k])) postDone(k);      // a letter for somebody dead is delivered, in its way
   tick -= dt; if (tick > 0 || !G.player || G.player.dead) return; tick = .8; const p = G.player, c = G.cell;
