@@ -37,7 +37,7 @@ export function perceives(e, t) {
   if (e.dead || e.asleep || fxHas(e, 'hold')) return false; const dx = t.x - e.x, dz = t.z - e.z, d = Math.hypot(dx, dz); let range = e.def?.aggro || (e.t === 'npc' ? 24 : e.def?.ai === 'timid' ? 13 : 17);
   if (t === P()) { let k = .4 + .6 * Math.min(1, lightAt(t)); const sp = t.an.speed;
     if (t.sneak) { k *= 1 - R.sk('sneak') * .0056; if (sp < .3) k *= .68; else if (sp > 3 && !R.hasPerk('sneak', 3)) k *= 1.5; }
-    if (fxHas(t, 'invis')) k *= .1; const ak = R.armorKinds(); if (!R.hasPerk('sneak', 2)) k *= 1 + ak.heavy * .07; range *= k;
+    if (fxHas(t, 'invis')) k *= .1; if (t.barrel) k *= sp < .25 ? 0 : .45; const ak = R.armorKinds(); if (!R.hasPerk('sneak', 2)) k *= 1 + ak.heavy * .07; range *= k;      // nobody looks twice at a barrel standing still
     const noise = fxHas(t, 'muffle') || (t.sneak && R.hasPerk('sneak', 2)) ? 0 : sp > 5.6 ? 9 : sp > 1 ? (t.sneak ? 2 : 5) : t.act && !t.sneak ? 6 : 0; if (d < noise) return true; }
   if (d > range) return false; if (d > 1.8 && Math.abs(angDiff(e.yaw, Math.atan2(dx, dz))) > 1.8) return false;
   return !G.cell.col.blocked(e.x, e.z, t.x, t.z);
@@ -143,7 +143,8 @@ function playerHit(p) {
 }
 export function playerCombat(dt) {
   const p = P(), I = G.input, w = curWeapon(), bow = w?.wtype === 'bow'; p.comboT = Math.max(0, (p.comboT || 0) - dt); p.iframe = Math.max(0, (p.iframe || 0) - dt);
-  if (p.ride) { p.blocking = false; p.aim = 0; if (I.atkDown || I.cast || I.roll) X.getDown?.(); return; }      // nobody fights from Thursday: reach for a weapon and you are on your feet
+  if (p.ride) { p.blocking = false; p.aim = 0; if (I.atkDown || I.cast || I.roll) X.getDown?.(); return; }
+  if (p.barrel) { p.blocking = false; p.aim = 0; if (I.atkDown || I.cast || I.roll || I.alt) X.barrelOut?.(); return; }      // out of the barrel first, then the fighting      // nobody fights from Thursday: reach for a weapon and you are on your feet
   const free = !p.act && !p.swim && !(p.stun > 0) && !fxHas(p, 'hold');
   const wasB = p.blocking; p.blocking = !!(I.alt && free && !bow); p.blockT = p.blocking ? (wasB ? p.blockT + dt : 0) : 9;
   if (bow) { const ammo = S.eq.ammo && R.itemCount(S.eq.ammo) ? S.eq.ammo : R.itemCount('arrow_iron') ? 'arrow_iron' : R.itemCount('arrow_silver') ? 'arrow_silver' : null;
@@ -258,7 +259,7 @@ export function updateAI(e, dt) {
   A.scan = (A.scan || 0) - dt; if (A.scan <= 0) { A.scan = .28 + Math.random() * .2; const t = pickTarget(e); if (t) { if (!A.tgt && t === p && e.team !== 'summon') { V.mark(e.x, e.y + (e.h || 1.6) + .4, e.z); if (d.say && !A.said) { A.said = 1; Gm.bark(e, d.say[0]); } else if (d.beast && Math.random() < .5) X.sfx?.('growl'); } A.tgt = t; A.lost = 4; } else if (A.tgt) { A.lost -= .4; if (A.lost <= 0 || A.tgt.dead) A.tgt = null; } }
   const tgt = A.tgt && !A.tgt.dead ? A.tgt : null, home = e.home || { x: e.x, z: e.z, r: 6 };
   const fear = fxHas(e, 'fear'), spd = (d.spd || (n ? 4.6 : 4)) * (e.team === 'summon' ? 1.15 : 1), ai = n ? (e.hostilePC || (tgt && tgt !== p) ? (n.fight ? 'melee' : 'coward') : 'npc') : d.ai;
-  if (e.team === 'summon' && !tgt) { if ((e.follower && e.waitHere) || p.boat) { e.an.speed = 0; return; } const dp = dist(e, p); if (dp > 3.5) moveToward(e, p.x, p.z, dp > 9 ? spd * 1.5 : spd * .8, dt, 2.5); else e.an.speed = 0; if (dp > 45 && G.cell.hgt(p.x + 1, p.z + 1) > (G.cell.water ?? -99) - .3) { e.x = p.x + 1; e.z = p.z + 1; } return; }
+  if (e.team === 'summon' && !tgt) { if (e.fetch && !e.waitHere && !p.boat && X.fetchAI?.(e, dt, spd)) return; if ((e.follower && e.waitHere) || p.boat) { e.an.speed = 0; return; } const dp = dist(e, p); if (dp > 3.5) moveToward(e, p.x, p.z, dp > 9 ? spd * 1.5 : spd * .8, dt, 2.5); else e.an.speed = 0; if (dp > 45 && G.cell.hgt(p.x + 1, p.z + 1) > (G.cell.water ?? -99) - .3) { e.x = p.x + 1; e.z = p.z + 1; } return; }
   // runners: deer, rabbits, frightened people, anything under a fear spell
   if (ai === 'timid' || ai === 'coward' || fear || (ai === 'farm' && A.alertT > 0) || (e.yielded)) {
     const threat = fear || ai === 'coward' || A.alertT > 0 ? (tgt || p) : (dist(e, p) < 11 && perceives(e, p) ? p : null);

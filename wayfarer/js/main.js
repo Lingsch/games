@@ -12,6 +12,8 @@ import './picto.js';
 import './birds.js';
 import './archery.js';
 import './storm.js';
+import './barrel.js';
+import './camp.js';
 import './audio.js';
 
 const fade = $('fade');

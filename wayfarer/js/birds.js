@@ -134,6 +134,7 @@ function fall(b, dt) {
 }
 function downed(b) {      // what is left of it, where it came down (a duck in the water drifts to the nearest bank, or into the boat)
   const k = b.f.k, p = G.player; V.burst?.(b.x, b.y + .2, b.z, k === 'crow' ? [.2, .2, .24] : k === 'sparrow' ? [.55, .4, .27] : [.63, .56, .44], 8, 1.6);
+  if (k === 'crow' && !S.world.flags.crowMarble) { S.world.flags.crowMarble = 1; dropItem('x_lostmarble', 1, b.x + .4, b.z + .3, true); X.toast?.('Something small and shiny comes down with it.'); }      // crows take shiny things
   if (k === 'sparrow') return;
   const id = k === 'crow' ? 'x_crowfeather' : 'f_duck', n = k === 'crow' ? 1 + (Math.random() < .5 ? 1 : 0) : 1;
   if (dry(b.x, b.z)) { dropItem(id, n, b.x, b.z, true); return; }

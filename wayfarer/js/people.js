@@ -1,6 +1,6 @@
 // Wayfarer: who lives in the Vale, where they are at each hour, what they sell, teach and say, and what roams.
 // Names and characters come from The Lamplighters of Hulrouhn (the MMO's Vale); lines are written short, plain and dry.
-import { S } from './core.js';
+import { S, X } from './core.js';
 const fairDay = () => (Math.floor(S.clock / 1440) + 1) % 7 === 0;      // every seventh day, Halwick has a fair
 
 const WATCH = { weapon: 'w_spear_iron', shield: 'sh_watch', chest: 'a_tabard_watch', head: 'a_kettle_watch' };
@@ -45,7 +45,7 @@ export const NPCS = {
     sells: [['a_cap', 2], ['a_jerkin', 2], ['a_breeches', 2], ['a_boots', 2], ['a_gloves', 2], ['sh_round', 2], ['m_leather', 10], ['c_straw', 1]], gold: 180, buys: ['armor', 'misc'], trains: { leather: 60, light: 45 }, topics: [] },
   hobb: { name: 'Old Hobb Allhands', title: 'Every trade, a little', look: { old: true, beard: 1, hairStyle: 8, top: 0x3a9a9a, outfit: 'shirt', apron: 0xd9a441, mouth: .8, h: .92 }, faction: 'town', lvl: 3, home: 'hobb', sched: 'stay', work: { cell: 'in_hobb', spot: 'bar' },
     bio: 'Smith, tanner, tailor, cook, brewer, scribe and, for one very bad summer, an enchanter.', greet: ['Master of nothing. Makes me the right teacher. I remember being terrible.', 'Use the benches. Break something, you sweep it.'],
-    sells: [['x_glider', 1], ['x_picto', 1], ['r_flame', 1], ['r_wind', 1], ['r_stone', 1], ['wicklamp', 2], ['lockpick', 4], ['m_wood', 12], ['g_iron', 4], ['m_leather', 4], ['i_wheat', 8], ['sb_rune', 1]], gold: 140, buys: 'all', trains: { smith: 30, leather: 30, alchemy: 30, cooking: 30, rune: 30 }, topics: [] },
+    sells: [['x_glider', 1], ['x_barrel', 1], ['x_picto', 1], ['r_flame', 1], ['r_wind', 1], ['r_stone', 1], ['wicklamp', 2], ['lockpick', 4], ['m_wood', 12], ['g_iron', 4], ['m_leather', 4], ['i_wheat', 8], ['sb_rune', 1]], gold: 140, buys: 'all', trains: { smith: 30, leather: 30, alchemy: 30, cooking: 30, rune: 30 }, topics: [] },
   wenlock: { name: 'Old Wenlock', title: 'Lantern-bearer, retired', look: { old: true, beard: 2, hair: 0xdcd8d0, hairStyle: 1, top: 0x4a5a8a, cloak: 0x2f4f9a, brow: .25 }, gear: { weapon: 'w_mace_iron', offhand: 'lantern' }, faction: 'lantern', lvl: 12, fight: 1, home: 'wenlock', sched: 'out', hours: [8, 22], work: { cell: 'vale', x: 4.6, z: -7.2, yaw: -1.2 },
     bio: 'Carried a lamp in the Fourfold Guard. Still checks every lamp on the Kingsroad.', greet: ['A light is a promise that someone is still here.', 'Count the lamps on your way in? I do. Every night.'], trains: { lamp: 45, block: 50, hafted: 40 }, spells: ['mend', 'lantern', 'turn'], topics: [{ q: 'The Lantern Compact', a: ['Some dark does not end at dawn. There are things that will not cross a lit road.', 'We keep the lamps. That is the whole of it. It is enough.'] }] },
   corvin: { name: 'Master Corvin', title: 'Armory Master', look: { hair: 0x2b2b32, hairStyle: 2, beard: 4, scar: true, brow: -.35, h: 1.06 }, gear: { weapon: 'w_sword_steel', chest: 'a_jerkin' }, faction: 'watch', lvl: 14, fight: 1, home: 'watch', sched: 'out', hours: [7, 19], work: { cell: 'vale', x: 20.5, z: -9.5, yaw: -Math.PI / 2 },
@@ -110,7 +110,7 @@ export const NPCS = {
   gant: { name: 'Gant Pellow', title: 'The other tinker', look: { beard: 1, hair: 0x7a5a3a, hairStyle: 2, top: 0x6a7a4a, outfit: 'tunic', apron: 0x5a4630, hat: 'cap', hatCol: 0x8a5a2a, girth: 1.1, brow: .1 }, faction: 'town', lvl: 3, home: null, sched: 'stay', hours: [0, 24], work: { cell: 'vale', x: 58, z: 4.5, yaw: -1.9 },
     where: h => { if (h < 6 || h >= 20) return { gone: true }; const d = Math.floor(S.clock / 1440) % 3; return d === 0 ? null : d === 1 ? { cell: 'vale', x: -112, z: 17.5, yaw: 2.6 } : { cell: 'vale', x: 13, z: 118, yaw: -1.5 }; },
     bio: "Mends pots, grinds knives and sells whatever fell off his brother's cart. Outside the east gate one day, on the Shrine Road the next, down the Kingsroad the day after.", greet: ['Pots mended, knives ground, brothers mourned. In that order.', 'Everything works. If it does not, I was never here.'],
-    sells: [['k_whet', 4], ['k_armorkit', 2], ['k_bandage', 5], ['f_ration', 4], ['lockpick', 4], ['torch', 3], ['t_pick', 1], ['w_shovel', 1], ['arrow_iron', 40], ['g_iron', 3], ['b_ambrose', 1]], gold: 120, buys: 'all', topics: [] },
+    sells: [['k_whet', 4], ['k_armorkit', 2], ['k_bandage', 5], ['f_ration', 4], ['x_flint', 2], ['m_wood', 6], ['lockpick', 4], ['torch', 3], ['t_pick', 1], ['w_shovel', 1], ['arrow_iron', 40], ['g_iron', 3], ['b_ambrose', 1]], gold: 120, buys: 'all', topics: [] },
   mags: { name: 'Mags', title: 'Buys and sells. Mostly buys.', look: { female: true, old: true, hairStyle: 5, hair: 0x8a8a8a, top: 0x5a3a5a, outfit: 'dress', apron: 0x3a3a46, lid: .5, brow: -.2 }, faction: 'cellar', lvl: 5, home: null, sched: 'stay', hours: [0, 24], work: { cell: 'cellars', x: 8, z: -26.7, yaw: 0 },
     bio: 'Has kept the market under the Wrong Cat for nineteen years. The Watch has looked for it for nine.', greet: ['Buying or selling? Do not say looking.', 'Everything here fell off something. Mind your head. Some of it is still falling.', 'I do not ask where it came from. I do ask whether anybody is following it.'], sells: [['lockpick', 14], ['p_unseen', 2], ['p_poison', 3], ['p_night', 2], ['torch', 4], ['x_goblet', 1], ['x_candle', 2], ['gem_garnet', 1]], gold: 420, fence: 1, buys: 'all', trains: { pick: 60, sneak: 55 },
     topics: [{ q: 'This place', a: ["The inn's cellar, then the old gaol's, then nobody's, then mine.", 'What comes into Halwick by the gate pays the gate. This does not come by the gate.'] }, { q: 'The Watch', a: ['Nine years the Warden has wanted my sticks. She is a patient woman. So am I, and I am underneath her.'] }] },
@@ -144,7 +144,14 @@ export const RUMORS = ["Wick says there is singing in the graveyard after dark. 
   'The Varr are camped at the west pass. Say nothing about leashes.', 'The old mines under the Waste caved in years back. Anyone with a pickaxe and no sense could dig them out.', 'Something is still digging in the old mines. You can hear it from the head-frame on a still night.', 'Bone coins are turning up in honest tills. Odda bites every one.', 'The seal on the Ossuary door is fresh wax over old. Somebody has been through it.'];
 const NIGHT = h => h >= 21 || h < 4.5;
 // where someone is at a given hour: { cell, x, z | spot, act, yaw, sleep, gone }
-export function whereIs(n, h) {
+export function whereIs(n, h) { const r = whereIs0(n, h); return shelter(n, h, r) || r; }
+// out of the rain: outdoor folk with a roof go under it while it is coming down hard (only for the hour it is now)
+function shelter(n, h, r) {
+  if (!r || r.gone || r.cell !== 'vale' || n.sched === 'guard' || n.guard || n.look?.kind === 'ghost' || !(n.home || n.eve) || n.rainproof) return null;
+  const now = (S.clock / 60) % 24, dh = Math.abs(h - now); if (dh > 1 && dh < 23) return null; if (!((X.wetNow?.() || 0) > .55)) return null;
+  return n.eve ? { cell: 'in_' + n.eve, spot: 'seat', act: 'sit' } : { cell: 'in_' + n.home, spot: 'seat' };      // the inn fills when it rains
+}
+function whereIs0(n, h) {
   if (n.when && !n.when()) return { gone: true }; if (n.where) { const w = n.where(h); if (w) return w; }
   const home = n.home ? { cell: 'in_' + n.home, spot: 'bed', sleep: true } : null, w = n.work, hrs = n.hours || [8, 19], o = hrs[0], c = hrs[1], hh = h < o && c > 24 ? h + 24 : h, open = hh >= o && hh < c;
   switch (n.sched) {

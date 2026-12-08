@@ -141,6 +141,9 @@ export function itemMesh(id) {
   if (it.type === 'weapon') { const m = weaponMesh(it.look, M.char); m.rotation.z = Math.PI / 2; m.position.y = .04; const g = new THREE.Group(); g.add(m); return g; }
   if (it.type === 'shield') { const m = shieldMesh(it.look, M.char); m.rotation.x = -Math.PI / 2 + .2; m.position.y = .1; const g = new THREE.Group(); g.add(m); return g; }
   if (id === 'x_star') { gb.ico(.17, 1, { p: [0, .2, 0], col: 0xfff2a8 }); for (let i = 0; i < 5; i++) { const a = i * 1.2566; gb.cone(.06, .26, 4, { p: [Math.cos(a) * .2, .2, Math.sin(a) * .2], r: [0, -a, -Math.PI / 2], col: 0xffe070 }); } return gb.mesh(M.flat); }      // still warm: drawn always lit
+  else if (id === 'x_barrel') { gb.push(0, 0, 0, 0, .5); gb.lathe([[.02, 0], [.36, 0], [.45, .32], [.48, .6], [.45, .88], [.36, 1.18], [.02, 1.18]], 12, { col: [0x8a5e34, 0xa8784a] }); gb.pop(); }
+  else if (id === 'x_stick') { gb.cyl(.025, .03, .62, 5, { p: [0, .03, 0], r: [Math.PI / 2, 0, 0], col: [0x6a4a2a, 0x8a6a42] }); gb.cyl(.015, .02, .2, 4, { p: [.06, .03, .12], r: [Math.PI / 2, -.6, 0], col: 0x7a5a36 }); }
+  else if (id === 'x_marble' || id === 'x_lostmarble') { gb.sph(.08, 9, 7, { p: [0, .08, 0], col: [0x3a7ad0, 0xb8e8ff] }); gb.sph(.03, 6, 4, { p: [.03, .12, .04], col: 0xffffff }); }
   else if (id === 'x_crowfeather') { gb.box(.05, .012, .32, { p: [0, .02, 0], r: [0, .4, 0], col: [0x1c1c24, 0x3a3a46] }); gb.box(.008, .016, .38, { p: [0, .025, -.02], r: [0, .4, 0], col: 0x8a8a90 }); }
   else if (id === 'f_duck') { gb.sph(.15, 9, 6, { p: [0, .1, 0], s: [1.05, .6, 1.4], col: [0x6c5e48, 0xa09070] }); gb.sph(.075, 8, 5, { p: [0, .1, .26], col: 0x2e7a46 }); gb.box(.06, .02, .09, { p: [0, .09, .36], col: 0xe0a830 }); }
   else if (id === 'x_goldcarp') gb.sph(.2, 9, 6, { p: [0, .1, 0], s: [.6, .7, 1.6], col: [0xd89a20, 0xffd860] });
@@ -290,6 +293,7 @@ function buildCountry() {
     lamp(f.x - 22, f.z + 2, 1.57, 'wicklamp1'); lamp(f.x + 14, f.z + 17, 2.8, 'wicklamp2'); lamp(f.x + 2, f.z - 19, 0, 'wicklamp3'); cell.spots.graveyard = { x: f.x, z: f.z };
     // the old yew (Ned keeps a spot by it), and three sacks of somebody's flour at the raiders' fire
     stat(PR_stamp('oak2'), f.x - 19, f.z - 8, 1.3, .55, 1.22); cell.objs.push({ kind: 'touch', id: 'yew', x: f.x - 19, y, z: f.z - 8, r: 2.7, name: 'The Old Yew', say: 'Cold bark, and older than the graves. Nothing happens. Probably.' });
+    { const x = f.x - 16.8, z = f.z - 6.6, h = hgt(x, z); cell.gb.sph(.62, 8, 5, { p: [x, h - .3, z], s: [1, .4, 1], col: 0x6a5238 }); cell.objs.push({ kind: 'dig', id: 'yewdig', x, y: h, z, r: 1.8, name: 'Soft Earth' }); }      // where Pip buried one for safekeeping
     for (let i = 0; i < 9; i++) { const a = i * 2.4 + .7, r = 7 + (i * 5 % 11); addPlant('gravebloom', f.x + Math.cos(a) * r, f.z + Math.sin(a) * r * .8 - 2, 'gyb' + i); } }
   // Ashlar's tower on its crag
   { const f = flat('tower'), gb = new GB(); gb.push(f.x, f.y - .2, f.z, 0);
@@ -318,7 +322,7 @@ function buildCountry() {
       cell.objs.push({ kind: 'dig', id: 'amb', x: x + 1.2, y: hgt(x + 1.2, z + .4), z: z + .4, r: 1.9, name: 'Soft Earth' }); cell.spots.ambrose = { x, z }; }
     // the Meadow Stingers' nests, built (Mabel says) out of her honey
     for (const [x, z, id] of [[138, 52, 'nestA'], [160, 112, 'nestB'], [-338, 106, 'nestC']]) { clears.push({ x, z, r: 5 }); stat(g => { for (let i = 0; i < 4; i++) g.sph(.44 - i * .085, 9, 6, { p: [0, .24 + i * .27, 0], s: [1, .62, 1], col: i % 2 ? 0xcdbd8c : 0xa8956a }); g.sph(.1, 6, 5, { p: [0, .42, .38], s: [1, 1.25, .5], col: 0x2a2018 }); }, x, z, id === 'nestA' ? .6 : 2.2, .45);
-      cell.objs.push({ kind: 'container', x, y: hgt(x, z), z, r: 1.9, cid: id, loot: 'none', name: "A Stingers' Nest", lock: 0, items: [['i_honey', 2]] }); }
+      cell.objs.push({ kind: 'container', x, y: hgt(x, z), z, r: 1.9, cid: id, loot: 'none', name: "A Stingers' Nest", lock: 0, items: id === 'nestA' ? [['i_honey', 2], ['x_lostmarble', 1]] : [['i_honey', 2]] }); }
     container('chest', 'camp', f.x + 9.5, f.z + 6.5, -2, { lock: 2, name: "Sorrel's Strongbox", owner: 'gilt' }); container('crate', 'camp', f.x - 9, f.z - 3, 0, { owner: 'gilt' }); container('barrel', 'barrel', f.x - 8, f.z - 2, 0, { owner: 'gilt' }); cell.spots.raid = { x: f.x, z: f.z }; }
   // the Ossuary: a war ruin, sealed by the third article of the Law
   { const f = flat('ossuary'), gb = cell.gb; paintGround(f.x, f.z, 16, 16, 0, 0x9a96a8, 0, 6);
@@ -333,7 +337,7 @@ function buildCountry() {
     cell.col.add({ x: f.x, z: f.z, r: 4.9, top: f.y + 9.1 }); cell.objs.push({ kind: 'sealed', x: f.x, y: f.y, z: f.z + 5.2, r: 2.2, name: "Thorne's Folly (the door is barred from inside)", id: 'folly' }); cell.spots.folly = { x: f.x, z: f.z };
     // the builder's deck on top, and the scaffold that reaches it
     gb.push(f.x, f.y - .2, f.z); gb.cyl(3.75, 3.75, .2, 12, { p: [0, 9.2, 0], col: WOOD, tile: TILE.planks, uvS: .6 }); gb.box(.9, .5, .6, { p: [-1.6, 9.55, -1.2], col: DARKW }); gb.box(.5, .06, .7, { p: [-1.6, 9.83, -1.2], r: [0, .3, 0], col: 0xf2ead2 }); for (const y of [1.2, 2.5, 3.8, 5.1, 6.4, 7.7, 9]) gb.box(.9, .08, .08, { p: [5.35, y, .5], r: [0, Math.PI / 2, 0], col: DARKW }); for (const z of [.08, .92]) gb.box(.09, 9.8, .09, { p: [5.35, 4.9, z], col: DARKW }); gb.box(1.7, .1, .9, { p: [4.5, 9.25, .5], col: WOOD, tile: TILE.planks, uvS: 1 }); gb.pop();
-    cell.plat.push({ x: f.x, z: f.z, hw: 3, hd: 3, y: f.y + 9.1 }); cell.spots.follytop = { x: f.x - .4, z: f.z + 1.6 };
+    cell.plat.push({ x: f.x, z: f.z, hw: 3, hd: 3, y: f.y + 9.1 }); cell.spots.follytop = { x: f.x - .4, z: f.z + 1.6 }; placeItem(cell, 'x_lostmarble', f.x - 1.4, f.y + 9.14, f.z + 2.3, { id: 'marble_folly' });
     cell.objs.push({ kind: 'climb', up: 1, need: 30, x: f.x + 5.9, y: f.y, z: f.z + .5, r: 2, name: 'The scaffolding', to: { x: f.x + 2.2, z: f.z + .5, yaw: -Math.PI / 2 } }, { kind: 'climb', x: f.x + 2.7, y: f.y + 9.1, z: f.z + .5, r: 1.3, name: 'The scaffolding', to: { x: f.x + 6.9, z: f.z + .5, yaw: Math.PI / 2 } });
     stat(g => P.tent(g, 0xffe070, 1.1), f.x + 9, f.z + 6, -2.2, 2); stat(P.campfire, f.x + 5, f.z + 9, 0, .6); cell.fires.push({ x: f.x + 5, y: f.y + .5, z: f.z + 9 }); }
   // the dock on Dunmere
@@ -350,7 +354,7 @@ function buildCountry() {
     stat(g => P.tent(g, 0xb8a888, .8), f.x + 4.1, f.z - 2.3, -2.2, 1.3);
     container('chest', 'chest', f.x - 1.2, f.z + 3.9, 2.6, { lock: 2, key: 'k_pearler', id: 'isletchest', name: "The Pearler's Chest", items: [['gem_pearl', 3], ['gold', 45], ['x_boot', 1], ['b_chart', 1]] });
     placeItem(cell, 'k_pearler', f.x + .4, hgt(f.x + .4, f.z + 1.7) + .04, f.z + 1.7, { id: 'isletkey' });
-    placeItem(cell, 'b_pearler', f.x + 2.7, hgt(f.x + 2.7, f.z - .9) + .04, f.z - .9, { id: 'isletnote' });
+    placeItem(cell, 'b_pearler', f.x + 2.7, hgt(f.x + 2.7, f.z - .9) + .04, f.z - .9, { id: 'isletnote' }); placeItem(cell, 'x_lostmarble', f.x - 1.6, hgt(f.x - 1.6, f.z - 1) + .04, f.z - 1, { id: 'marble_islet' });
     cell.objs.push({ kind: 'fishing', x: f.x, y: f.y, z: f.z + 8.4, r: 2.6, name: "Pearler's Rock", luck: .14, big: 1 }); cell.spots.islet = { x: f.x, z: f.z }; }
   // the bridge over the Hollin
   { const gb = cell.gb, b = BRIDGE; gb.push(b.x, b.y, b.z, Math.PI / 2 + b.yaw); gb.box(b.w, 1.0, b.len + 6, { p: [0, -.52, 0], col: STONE, tile: TILE.stone, uvS: .4 }); for (const s of [-1, 1]) { gb.box(.6, 1.1, b.len + 6, { p: [s * (b.w / 2 - .1), .5, 0], col: [0x989daa, 0xcfd3dd], tile: TILE.stone, uvS: .4 }); for (const z of [-b.len / 2 - 2.6, b.len / 2 + 2.6]) gb.box(.9, 1.7, .9, { p: [s * (b.w / 2 - .1), .8, z], col: 0xc2c7d2 }); }
@@ -587,7 +591,7 @@ export function buildCellars() {
     if (ch === 'c') { container('chest', 'chest', x + .9, z + .8, -Math.PI / 2, { cell: c, y: 0, lock: 2 }); container('sack', 'sack', x - .8, z + 1.2, 0, { cell: c, y: 0 }); casks(x - 4.6, z - 5.3, 2); }
     if (ch === 'K') { c.mobs.push({ mob: 'ratking', x, z: z + 1 }); for (const [a, b] of [[-5, -2], [5, -2], [-6, 3], [6, 3], [0, -3]]) c.mobs.push({ mob: 'rat', x: x + a, z: z + b });
       fur(c, g => { g.sph(1, 9, 5, { p: [0, .12, 0], s: [1.9, .34, 1.6], col: [0x8a7448, 0xc8ae6c], tile: TILE.thatch, uvS: .6 }); for (let k = 0; k < 5; k++) g.cyl(.3, .3, .16, 8, { p: [Math.cos(k * 1.3) * 1.1, .42 + (k % 2) * .1, Math.sin(k * 1.3) * .9], r: [.3, k, 0], col: 0xf0d060 }); }, x + 3, z + 3.8, 0, 0);
-      container('chest', 'chest', x + 5.4, z + 4.9, Math.PI, { cell: c, y: 0, name: "The Rat King's Hoard", id: 'rathoard', items: [['x_sticks', 1], ['f_cheese', 6], ['gold', 60], ['x_goblet', 1]] }); }
+      container('chest', 'chest', x + 5.4, z + 4.9, Math.PI, { cell: c, y: 0, name: "The Rat King's Hoard", id: 'rathoard', items: [['x_sticks', 1], ['f_cheese', 6], ['gold', 60], ['x_goblet', 1], ['x_lostmarble', 1]] }); }
   }
   gb.plane(cols * S4 + 60, rows * S4 + 60, { p: [0, -.06, 0], r: [-Math.PI / 2, 0, 0], col: 0x2c241e, tile: TILE.cave, uvS: .25 });
   for (const [i, j] of [[2, 2], [2, 4], [5, 5], [8, 5], [6, 7], [10, 7], [14, 7], [15, 5], [3, 9], [12, 9], [12, 11], [10, 12], [13, 14]]) if (floor(i, j)) lamp(px(i) + 1.7, pz(j) - 1.7);

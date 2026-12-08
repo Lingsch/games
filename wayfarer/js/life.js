@@ -4,7 +4,8 @@ import { S, G, X, pick, hourOf, dayOf, on } from './core.js';
 import * as R from './rules.js';
 import * as Gm from './game.js';
 import { env } from './world.js';
-import { buriedChest, POSTSTOPS, BUOYS } from './places.js';
+import { buriedChest, POSTSTOPS, BUOYS, itemMesh } from './places.js';
+import { moveToward } from './combat.js';
 import * as THREE from './three.js';
 import { V } from './vfx.js';
 import { close } from './ui.js';
@@ -38,6 +39,7 @@ function react() {
     if (p.sneak && e.sees && d < 6 && say('sneak', ['I can see you, you know.', 'Why are you walking like that?', 'Lost something down there?'], 30)) return;
     const pet = G.ents.find(q => q.team === 'summon' && !q.follower && !q.dead && near(q, e) < 6);
     if (pet && say('pet', pet.def?.undead ? ['Is that thing dead? It is dead. Why is it walking?', 'Keep it away from me.', 'Not in Halwick. Not ever.'] : ['Does it bite?', 'Keep that on a lead.', 'Not near the stall, please.'], 60)) return;
+    if (p.barrel && d < 7 && p.an.speed > .3 && say('barrel', ['That barrel moved.', 'Did that barrel just walk?', 'Barrels do not do that.', 'I am not drinking at the Cat again.'], 40)) return;
     if (p.glide && d < 9 && say('glide', ['Is that a bed sheet?', 'Hobb sold you that, did he.', 'Not on the stall. Not on the stall!', 'I have seen that sheet on his line.'], 50)) return;
     if (d < 5 && R.itemCount('x_piglet') && say('pig', ['Is that a pig?', "That is somebody's pig.", 'He is looking at me.'], 90)) return;
     if (d < 5 && p.hp < R.maxHp() * .3 && say('hurt', ['You are bleeding on the cobbles.', 'Sit down before you fall down.', 'The temple is that way. Go.'], 120)) return;
@@ -89,7 +91,7 @@ function tick(dt) {
   tC -= dt; if (tC <= 0) { tC = 8 + Math.random() * 10; chatter(); }
   tR -= dt; if (tR <= 0) { tR = 1.1; if (cool <= 0) react(); }
   tH -= dt; if (tH <= 0) { tH = 20; hunters(); }
-  tE -= dt; if (tE <= 0) { tE = 100 + Math.random() * 60; roadEvent(); } travTick(dt); raceTick(dt); dogTick(dt); starTick(dt); fairTick(dt);
+  tE -= dt; if (tE <= 0) { tE = 100 + Math.random() * 60; roadEvent(); } travTick(dt); raceTick(dt); dogTick(dt); stickTick(dt); starTick(dt); fairTick(dt);
   tM -= dt; if (tM <= 0) { tM = .4; const p = G.player; if (p.ride && p.an.speed > 8 && G.cell.outdoor && S.world.flags.bunThrown !== dayOf()) { const m = G.ents.find(e => e.key === 'mabel' && !e.dead && !e.asleep && !e.hostilePC);      // Dapple did say
       if (m && Math.hypot(m.x - p.x, m.z - p.z) < 13) { S.world.flags.bunThrown = dayOf(); Gm.bark(m, pick(['Not through the market!', 'Walk him! WALK him!', 'That is a bun you owe me for!'])); Gm.dropItem('f_bun', 1, p.x + Math.sin(p.yaw) * 1.5, p.z + Math.cos(p.yaw) * 1.5, true); p.hurt = .7; X.toast?.('A bun bounces off your head. It is still good.', 'warn'); X.sfx?.('deny'); } } }
 }
@@ -150,6 +152,7 @@ on('pat', e => {
 X.dogBolt = e => { const d = S.world.dog; if (d) { d.home = true; d.wait = null; } S.world.dead.muddle = dayOf(); V.dust(e.x, e.y, e.z, 6); Gm.removeEnt(e); if (dog === e) dog = null; X.toast?.('Muddle yelps and bolts for home. He will be back at the mill tomorrow.', 'warn'); };
 function dogDig() {
   const p = G.player; if (!dog || dog.gone) return null; V.dust(dog.x, dog.y, dog.z, 7); const r = Math.random(); let got = null;
+  if (!S.world.flags.dogMarble && Math.random() < .35) { S.world.flags.dogMarble = 1; Gm.dropItem('x_lostmarble', 1, dog.x + .6, dog.z + .6, true); Gm.bark(dog, '*Digs up something round and shiny. Will not give it back. Gives it back.*'); return ['x_lostmarble', 1]; }
   if (r < .4) got = ['gold', 2 + Math.floor(Math.random() * 7)]; else if (r < .62) got = ['i_bonemeal', 1]; else if (r < .72) got = ['x_boot', 1]; else if (r < .8) got = ['gem_garnet', 1]; else if (r < .84) got = ['x_ring', 1];
   if (got) { Gm.dropItem(got[0], got[1], dog.x + .6, dog.z + .6, true); Gm.bark(dog, got[0] === 'x_boot' ? '*Brings you a boot. It is not yours. It is not his.*' : '*Digs. Digs harder. Has something.*'); }
   else Gm.bark(dog, '*Was sure there was something. There was not.*'); return got;
@@ -159,6 +162,34 @@ function dogTick(dt) {
   if (G.cell.outdoor && !dog.waitHere && !G.threat && !dog.ai.tgt) { tDig -= dt; if (tDig <= 0) { tDig = 120 + Math.random() * 120; if (Math.hypot(dog.x - p.x, dog.z - p.z) < 14) dogDig(); } }
   tBark -= dt; if (tBark <= 0) { tBark = 1; const foe = G.ents.find(e => !e.dead && e !== dog && e.t === 'mob' && e.team !== 'summon' && (e.ai?.tgt === p || e.ai?.tgt === dog) && Math.hypot(e.x - dog.x, e.z - dog.z) < 30); if (foe) { tBark = 25; Gm.bark(dog, 'Woof!'); X.sfx?.('growl'); } }
 }
+// ---------- fetch: Muddle brings you a good stick now and then; throw it and he brings it back ----------
+let stick = null, tStick = 150;
+X.throwStick = () => {
+  const p = G.player, c = G.cell; if (stick || !R.itemCount('x_stick')) return false; R.removeItem('x_stick', 1);
+  const mesh = itemMesh('x_stick'), f = [Math.sin(p.yaw), Math.cos(p.yaw)]; c.group.add(mesh);
+  stick = { x: p.x + f[0] * .6, y: p.y + 1.4, z: p.z + f[1] * .6, vx: f[0] * 11, vy: 6, vz: f[1] * 11, mesh, st: 'fly', spin: 0 };
+  X.sfx?.('swing'); if (dog && !dog.gone && !dog.dead && !dog.waitHere && c.outdoor) dog.fetch = true; return true;
+};
+function stickTick(dt) {
+  const p = G.player, c = G.cell;
+  if (dog && !dog.gone && !dog.dead && c.outdoor && !dog.waitHere && !stick && !G.threat) { tStick -= dt; if (tStick <= 0) { tStick = 200 + Math.random() * 200;
+    if (!R.itemCount('x_stick') && Math.hypot(dog.x - p.x, dog.z - p.z) < 10 && !S.world.drops.some(d => d.item === 'x_stick' && d.cell === c.id)) { Gm.dropItem('x_stick', 1, p.x + Math.sin(p.yaw) * 1.2, p.z + Math.cos(p.yaw) * 1.2, true); Gm.bark(dog, '*Drops a stick at your feet. Looks at the stick. Looks at you.*'); } } }
+  if (!stick) return; const s = stick;
+  if (s.st === 'fly') { s.vy -= 16 * dt; s.x += s.vx * dt; s.y += s.vy * dt; s.z += s.vz * dt; s.spin += dt * 14; s.mesh.position.set(s.x, s.y, s.z); s.mesh.rotation.set(s.spin, 0, s.spin * .4);
+    const gy = c.hgt(s.x, s.z); if (s.y <= gy + .05) { s.y = gy + .02; s.mesh.position.y = s.y; s.mesh.rotation.set(0, s.spin, 0);
+      if (c.water != null && gy < c.water - .3) { s.mesh.parent?.remove(s.mesh); stick = null; if (dog) dog.fetch = false; X.toast?.('The stick floats off. Muddle watches it go, with feeling.'); return; }
+      s.st = 'ground'; if (!dog || dog.gone || dog.dead || !dog.fetch) { s.mesh.parent?.remove(s.mesh); stick = null; Gm.dropItem('x_stick', 1, s.x, s.z, true); X.toast?.('Nobody fetches it.'); } } }
+}
+X.fetchAI = (e, dt, spd) => {
+  if (e !== dog || !stick) { e.fetch = false; return false; } const s = stick, p = G.player;
+  if (s.st !== 'carried') { const d = Math.hypot(e.x - s.x, e.z - s.z); if (s.st === 'ground' && d < .9) { s.st = 'carried'; s.mesh.parent?.remove(s.mesh); Gm.bark(e, '*Has it.*'); } else moveToward(e, s.x, s.z, spd * 1.8, dt, .4); return true; }
+  const d = Math.hypot(e.x - p.x, e.z - p.z); if (d > 1.7) { moveToward(e, p.x, p.z, spd * 1.5, dt, 1.2); return true; }
+  stick = null; e.fetch = false; Gm.dropItem('x_stick', 1, e.x + (p.x - e.x) * .4, e.z + (p.z - e.z) * .4, true); const w = S.world.dog; if (w) w.fetches = (w.fetches || 0) + 1;
+  Gm.bark(e, w?.fetches === 1 ? '*Drops it. Sits. Has never been so pleased with anything.*' : pick(['*Drops it. Sits. Again?*', '*Drops it on your foot. On purpose.*', '*Brings it back. Not all of it.*', '*Again. Again. Again.*']));
+  if (w?.fetches === 10) R.journal('Muddle has brought the same stick back ten times now. He would do a hundred. I would not.'); return true;
+};
+on('enter', () => { if (stick) { stick.mesh.parent?.remove(stick.mesh); stick = null; R.addItem('x_stick', 1); } if (dog) dog.fetch = false; });
+X.fetchTest = { stick: () => stick, offer: () => { tStick = 0; } };
 // ---------- falling stars: now and then at night one comes down somewhere near, and lies glowing until dawn ----------
 let meteor = null, tStar = 30;
 const DIRS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];

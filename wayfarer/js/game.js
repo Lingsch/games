@@ -126,6 +126,7 @@ function updatePlayer(dt) {
   const sprint = !p.ride && I.sprint && mag > .5 && p.st > 1 && !enc && !p.sneak && !p.blocking && !p.act && !p.aim && p.grounded;
   let spd = p.swim ? (2.3 + ath * .02) * (R.hasPerk('athletics', 2) ? 1.7 : 1) : p.sneak ? 1.9 + R.sk('sneak') * .014 : sprint ? 6.9 + ath * .022 : 4.5 + ath * .012;
   spd *= Math.max(.3, mag); if (p.blocking) spd *= .5; if (p.act?.slow) spd *= p.act.slow; if (p.aim > 0) spd *= .45; if (enc) spd = Math.min(spd, 1.3); spd *= (1 - Math.min(.8, R.fxSum(p.fx, 'slow') / 100)) * (1 + R.fxP('swift') / 100);
+  if (p.barrel) spd = Math.min(spd, 1.7);      // a barrel shuffles
   if (p.ride) spd = (I.sprint && mag > .5 ? 10.4 : 6) * Math.max(.3, mag);      // his legs, not yours: your load and your wind do not come into it
   if (held || G.fishing || p.boat) spd = 0; if (p.act?.roll) { spd = 7.2; }
   const tx = p.act?.roll ? Math.sin(p.yaw) * spd : dx * spd, tz = p.act?.roll ? Math.cos(p.yaw) * spd : dz * spd, k = p.grounded || p.swim ? 14 : 3; if (!p.glide) { p.vx = damp(p.vx, tx, k, dt); p.vz = damp(p.vz, tz, k, dt); }
@@ -142,6 +143,7 @@ function updatePlayer(dt) {
   if (deep) { p.glide = false; if (!p.swim) { p.swim = true; V.splash(p.x, wl, p.z, 10); X.sfx?.('splash'); } p.y = damp(p.y, wl - 1.28, 8, dt); p.vy = 0; p.grounded = false; if (step > .01 && Math.random() < dt * 4) V.splash(p.x, wl, p.z, 2); }
   else { if (p.swim) { p.swim = false; p.grounded = true; p.y = Math.max(p.y, gh); }
     if (p.grounded) p.glide = false;
+    if (I.jumpTap && p.barrel) X.barrelOut?.();      // and out you leap
     if (I.jumpTap && !p.grounded && !p.swim && !p.ride && !p.boat && !held && R.itemCount('x_glider')) toggleGlide(p, true);      // Hobb's glider opens in the air
     if (p.glide) { p.vy = Math.max(p.vy - 22 * dt, -2.3); p.st -= dt * 3.5; if (p.act || p.aim > 0) p.glide = false; else if (p.st <= 0) { p.st = 0; p.glide = false; X.toast?.('Your arms give out.', 'warn'); } }
     if (I.jumpTap && p.grounded && !held && !p.act && p.st > 5 && !p.ride) { p.vy = 6.6 + R.sk('acrobatics') * .03; p.grounded = false; p.st -= 5; R.gain('acrobatics', 1.2); X.sfx?.('jump'); }
