@@ -7,6 +7,7 @@ import { env } from './world.js';
 import { buriedChest, POSTSTOPS, BUOYS } from './places.js';
 import * as THREE from './three.js';
 import { V } from './vfx.js';
+import { close } from './ui.js';
 
 const st = id => S.quests[id]?.st || 0;
 const PAIRS = [['They say the passes open in spring.', 'They said that last spring.'], ['Seen the price of turnips?', 'Seen the turnips?'], ['Wick says the graveyard sings.', 'Wick says a lot of things. Mostly to graves.'],
@@ -87,7 +88,7 @@ function tick(dt) {
   tC -= dt; if (tC <= 0) { tC = 8 + Math.random() * 10; chatter(); }
   tR -= dt; if (tR <= 0) { tR = 1.1; if (cool <= 0) react(); }
   tH -= dt; if (tH <= 0) { tH = 20; hunters(); }
-  tE -= dt; if (tE <= 0) { tE = 100 + Math.random() * 60; roadEvent(); } travTick(dt); raceTick(dt); dogTick(dt);
+  tE -= dt; if (tE <= 0) { tE = 100 + Math.random() * 60; roadEvent(); } travTick(dt); raceTick(dt); dogTick(dt); starTick(dt); fairTick(dt);
   tM -= dt; if (tM <= 0) { tM = .4; const p = G.player; if (p.ride && p.an.speed > 8 && G.cell.outdoor && S.world.flags.bunThrown !== dayOf()) { const m = G.ents.find(e => e.key === 'mabel' && !e.dead && !e.asleep && !e.hostilePC);      // Dapple did say
       if (m && Math.hypot(m.x - p.x, m.z - p.z) < 13) { S.world.flags.bunThrown = dayOf(); Gm.bark(m, pick(['Not through the market!', 'Walk him! WALK him!', 'That is a bun you owe me for!'])); Gm.dropItem('f_bun', 1, p.x + Math.sin(p.yaw) * 1.5, p.z + Math.cos(p.yaw) * 1.5, true); p.hurt = .7; X.toast?.('A bun bounces off your head. It is still good.', 'warn'); X.sfx?.('deny'); } } }
 }
@@ -155,6 +156,49 @@ function dogDig() {
 function dogTick(dt) {
   if (!dog || dog.gone || dog.dead) return; const p = G.player;
   if (G.cell.outdoor && !dog.waitHere && !G.threat && !dog.ai.tgt) { tDig -= dt; if (tDig <= 0) { tDig = 120 + Math.random() * 120; if (Math.hypot(dog.x - p.x, dog.z - p.z) < 14) dogDig(); } }
-  tBark -= dt; if (tBark <= 0) { tBark = 1; const foe = G.ents.find(e => !e.dead && e !== dog && e.ai?.tgt === p && e.team !== 'summon' && Math.hypot(e.x - dog.x, e.z - dog.z) < 30); if (foe) { tBark = 25; Gm.bark(dog, 'Woof!'); X.sfx?.('growl'); } }
+  tBark -= dt; if (tBark <= 0) { tBark = 1; const foe = G.ents.find(e => !e.dead && e !== dog && e.t === 'mob' && e.team !== 'summon' && (e.ai?.tgt === p || e.ai?.tgt === dog) && Math.hypot(e.x - dog.x, e.z - dog.z) < 30); if (foe) { tBark = 25; Gm.bark(dog, 'Woof!'); X.sfx?.('growl'); } }
 }
-X.lifeTest = { dog: () => dog, dig: dogDig, chatter, react, later, hunters, road: roadEvent, chest: () => evChest, drop: dropChest, trav: () => travEvent(G.player, G.cell), travState: () => evTrav };      // a handle for tests
+// ---------- falling stars: now and then at night one comes down somewhere near, and lies glowing until dawn ----------
+let meteor = null, tStar = 30;
+const DIRS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
+function starOut() { const s = S.world.star; if (!s) return; S.world.star = null; const i = S.world.drops.findIndex(d => d.id === s.id); if (i < 0) return; const d = S.world.drops[i]; S.world.drops.splice(i, 1);
+  const c = G.cells.vale, o = c && c.objs.find(q => q.drop === d); if (o) { c.group.remove(o.mesh); c.objs.splice(c.objs.indexOf(o), 1); const k = (c.dropObs || []).indexOf(o); if (k >= 0) c.dropObs.splice(k, 1); } }
+function starFall(x, z) {
+  const p = G.player, c = G.cells.vale, a = Math.random() * 6.283; meteor = { x0: x + Math.sin(a) * 260, y0: 170, z0: z + Math.cos(a) * 260, x1: x, y1: c.hgt(x, z) + .3, z1: z, t: 0, dur: 2.4 };
+  const dir = DIRS[Math.round(((Math.atan2(x - p.x, -(z - p.z)) + 6.283) % 6.283) / .7854) % 8]; X.toast?.(`A star comes down, somewhere ${dir} of you.`, 'quest');
+}
+function starTick(dt) {
+  const p = G.player, c = G.cell, w = S.world, h = hourOf();
+  if (w.star && h >= 6 && h < 20) starOut();      // at dawn it goes dark, and nobody can find it again
+  if (w.star && c.outdoor && Math.random() < dt * 3 && Math.hypot(w.star.x - p.x, w.star.z - p.z) < 70) V.magic(w.star.x, c.hgt(w.star.x, w.star.z) + .5, w.star.z, [1, .92, .55], 1, .25);      // it glints
+  if (meteor) { meteor.t += dt; const u = Math.min(1, meteor.t / meteor.dur), k = 1 - (1 - u) * (1 - u), m = meteor;
+    if (c.outdoor) for (let i = 0; i < 2; i++) V.meteor(m.x0 + (m.x1 - m.x0) * k, m.y0 + (m.y1 - m.y0) * k, m.z0 + (m.z1 - m.z0) * k);
+    if (u >= 1) { meteor = null; const d0 = S.world.drops.length; if (G.cell === G.cells.vale) { Gm.dropItem('x_star', 1, m.x1, m.z1, true); V.burst(m.x1, m.y1 + .5, m.z1, [1, .9, .5], 18, 5); X.sfx?.('land'); if (Math.hypot(m.x1 - p.x, m.z1 - p.z) < 60) G.shake = Math.max(G.shake || 0, .3); const d = S.world.drops[S.world.drops.length - 1]; if (S.world.drops.length > d0 && d.item === 'x_star') w.star = { id: d.id, x: m.x1, z: m.z1, day: dayOf() }; } }
+    return; }
+  if (!c.outdoor || env.night < .7 || w.star || G.threat) return; tStar -= dt; if (tStar > 0) return; tStar = 20; if (Math.random() > .03) return;
+  for (let k = 0; k < 8; k++) { const a = Math.random() * 6.283, r = 50 + Math.random() * 60, x = p.x + Math.sin(a) * r, z = p.z + Math.cos(a) * r; if (Math.abs(x) > 385 || Math.abs(z) > 385 || Math.hypot(x, z) < 60 || c.hgt(x, z) < (c.water ?? -99) + .4) continue; starFall(x, z); return; }
+}
+{ const m0 = X.questMarks; X.questMarks = () => { const out = m0 ? m0() : []; const s = S.world.star; if (s && S.world.drops.some(d => d.id === s.id)) out.push({ x: s.x, z: s.z }); return out; }; }
+// ---------- Fair Day: bunting in the square, and Gilly Barrow's greased piglet ----------
+let pigRun = null, tFair = 0;
+export const fairDay = () => dayOf() % 7 === 0;
+X.pigStart = () => { if (pigRun) return false; if (G.menu) close(); const p = G.player, pig = Gm.spawnMob('greasepig', p.x + Math.sin(p.yaw) * 5, p.z + Math.cos(p.yaw) * 5, {}); pig.home = { x: 0, z: 2, r: 14 }; pig.ai.alertT = 2; pigRun = { pig, t: 60 }; X.sfx?.('bell'); X.toast?.('Go! Catch the piglet!', 'quest'); return true; };
+X.pigState = () => pigRun;
+function pigEnd(msg, cls) { const r = pigRun; pigRun = null; if (r && r.pig && !r.pig.gone) Gm.removeEnt(r.pig); if (msg) X.toast?.(msg, cls || ''); }
+on('grab', e => {
+  if (!pigRun || e !== pigRun.pig) return; const p = G.player; if (Math.hypot(e.x - p.x, e.z - p.z) > 1.9) { X.toast?.('Not close enough. He knows.', 'warn'); return; }
+  const k = .3 + R.sk('athletics') * .006 + (p.sneak ? .2 : 0); R.gain('athletics', 3);
+  if (Math.random() > k) { e.ai.alertT = 4; V.dust(e.x, e.y, e.z, 4); X.sfx?.('deny'); X.toast?.('He slips straight through your hands. Greased.', 'warn'); return; }
+  const w = S.world.flags, first = !w.pigWon; w.pigWon = (w.pigWon || 0) + 1; pigEnd(); X.sfx?.('coin');
+  if (first) { R.addItem('x_ribbon', 1); S.gold += 25; X.toast?.('Blue Ribbon, and 25 coin', 'loot'); R.journal('I caught the greased piglet at the Halwick fair. Gilly Barrow gave me a blue ribbon. Nobody has given me a ribbon before.'); } else { S.gold += 10; X.toast?.('10 coin', 'loot'); }
+  const g = G.ents.find(q => q.key === 'gilly' && !q.dead); if (g) Gm.bark(g, pick(first ? ['Somebody caught him! Somebody actually caught him!', 'He will sulk for a week. Well done.'] : ['Again? He is starting to like you.', 'You are making him look bad.']));
+});
+function fairTick(dt) {
+  tFair -= dt; if (tFair <= 0) { tFair = 2; const c = G.cells.vale, h = hourOf(); if (c?.fair) c.fair.visible = fairDay() && h >= 8 && h < 20; }
+  if (!pigRun) return; const p = G.player; pigRun.t -= dt;
+  if (G.cell?.id !== 'vale' || p.dead || !pigRun.pig || pigRun.pig.gone) return pigEnd();
+  if (Math.hypot(pigRun.pig.x, pigRun.pig.z) > 40) { const pg = pigRun.pig; pg.x *= .9; pg.z *= .9; }      // he does not get past the town walls
+  if (pigRun.t <= 0) return pigEnd('Time. Gilly catches him on the first try. Show-off.', 'warn');
+  X.toast?.(`The greased piglet · ${Math.ceil(pigRun.t)}s`, '', 'pig');
+}
+X.lifeTest = { fair: fairDay, star: starFall, starOut, meteor: () => meteor, dog: () => dog, dig: dogDig, chatter, react, later, hunters, road: roadEvent, chest: () => evChest, drop: dropChest, trav: () => travEvent(G.player, G.cell), travState: () => evTrav };      // a handle for tests

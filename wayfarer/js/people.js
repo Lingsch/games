@@ -1,6 +1,7 @@
 // Wayfarer: who lives in the Vale, where they are at each hour, what they sell, teach and say, and what roams.
 // Names and characters come from The Lamplighters of Hulrouhn (the MMO's Vale); lines are written short, plain and dry.
 import { S } from './core.js';
+const fairDay = () => (Math.floor(S.clock / 1440) + 1) % 7 === 0;      // every seventh day, Halwick has a fair
 
 const WATCH = { weapon: 'w_spear_iron', shield: 'sh_watch', chest: 'a_tabard_watch', head: 'a_kettle_watch' };
 export const FACTIONS = { watch: 'The Halwick Watch', temple: 'Keepers of the Fourfold Law', lantern: 'The Lantern Compact', gilded: 'The Gilded Hand', choir: 'The Pale Choir' };
@@ -99,6 +100,13 @@ export const NPCS = {
   nettle: { name: 'Nettle', title: 'Herb-wife', look: { people: 'varr', horns: 'stag', female: true, hair: 0x4a5a2a, hairStyle: 5, top: 0x4a7a4a, apron: 0x8a7a4a, lid: .3 }, people: 'varr', faction: 'varr', lvl: 6, sched: 'out', hours: [0, 24], work: { cell: 'vale', x: -347.5, z: 72.5, yaw: -2.6 },
     bio: 'Grows, picks, brews and sells everything green in the Tuskwood, and has strong opinions about all of it.', greet: ['Do not touch that. Do not touch that either. Actually, just do not touch anything.', 'Everything in the Tuskwood is medicine or poison. The trick is knowing which, and how much.'],
     sells: [['p_heal', 4], ['p_regen', 2], ['p_poison', 3], ['i_tuskroot', 6], ['i_duskcap', 5], ['i_sunwort', 5], ['i_moonmoss', 3]], gold: 110, buys: ['ingr', 'potion'], trains: { alchemy: 50 }, topics: [] },
+  gilly: { name: 'Gilly Barrow', title: 'Runs the greased piglet', look: { female: true, hair: 0xd8a04a, hairStyle: 4, top: 0x8a9a3a, outfit: 'dress', apron: 0xc8b088, freckles: true, blush: true, hat: 'straw' }, faction: 'town', lvl: 2, home: null, sched: 'stay', hours: [0, 24], work: { cell: 'vale', x: -3.5, z: 12, yaw: 2.86 }, when: fairDay, where: h => h >= 9 && h < 19 ? null : { gone: true },
+    bio: "Ned Barrow's daughter. Brings the piglet to every fair, and has never once been beaten by it.", greet: ['Roll up! Lose a pig!', 'He is greased. So is my brother, by accident.'], topics: [] },
+  pruett: { name: 'Ma Pruett', title: 'Sweets', look: { female: true, old: true, hair: 0xe8e0d8, hairStyle: 5, top: 0xd86a8a, outfit: 'dress', apron: 0xf8f4ec, girth: 1.25, blush: 1 }, faction: 'town', lvl: 1, home: null, sched: 'stay', hours: [0, 24], work: { cell: 'vale', x: -12.4, z: 1, yaw: Math.PI / 2 }, when: fairDay, where: h => h >= 9 && h < 19 ? null : { gone: true },
+    bio: 'Comes in from Little Hollin on fair days with a cart of apples and a pot of sugar, and goes home with neither.', greet: ['Apples on sticks! Sugar on apples! Teeth sold separately.', 'One each. Two if nobody is looking.'],
+    sells: [['f_candyapple', 8], ['f_bun', 4], ['f_ale', 4]], gold: 60, buys: [], topics: [] },
+  fiddler: { name: 'Jory the Fiddler', title: 'Plays the fair', look: { hair: 0x2a2a2a, hairStyle: 3, top: 0x7a4fa0, outfit: 'shirt', hat: 'cap', hatCol: 0xd8483a, stubble: true, mouth: .9 }, faction: 'town', lvl: 2, home: null, sched: 'stay', hours: [0, 24], work: { cell: 'vale', x: 3.5, z: -11.5, yaw: -.3, act: 'sing' }, when: fairDay, where: h => h >= 9 && h < 19 ? null : { gone: true },
+    bio: 'Knows four songs, and they are all the same song.', greet: ['Request? I know four songs.', 'This next one is about a pig.'], topics: [] },
   gant: { name: 'Gant Pellow', title: 'The other tinker', look: { beard: 1, hair: 0x7a5a3a, hairStyle: 2, top: 0x6a7a4a, outfit: 'tunic', apron: 0x5a4630, hat: 'cap', hatCol: 0x8a5a2a, girth: 1.1, brow: .1 }, faction: 'town', lvl: 3, home: null, sched: 'stay', hours: [0, 24], work: { cell: 'vale', x: 58, z: 4.5, yaw: -1.9 },
     where: h => { if (h < 6 || h >= 20) return { gone: true }; const d = Math.floor(S.clock / 1440) % 3; return d === 0 ? null : d === 1 ? { cell: 'vale', x: -112, z: 17.5, yaw: 2.6 } : { cell: 'vale', x: 13, z: 118, yaw: -1.5 }; },
     bio: "Mends pots, grinds knives and sells whatever fell off his brother's cart. Outside the east gate one day, on the Shrine Road the next, down the Kingsroad the day after.", greet: ['Pots mended, knives ground, brothers mourned. In that order.', 'Everything works. If it does not, I was never here.'],

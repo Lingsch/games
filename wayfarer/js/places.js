@@ -140,7 +140,9 @@ export function itemMesh(id) {
   if (id === 'x_piglet') return buildBeast('pig', { s: .5, col: 0x9a6a48, belly: 0xd8b890 }).root;
   if (it.type === 'weapon') { const m = weaponMesh(it.look, M.char); m.rotation.z = Math.PI / 2; m.position.y = .04; const g = new THREE.Group(); g.add(m); return g; }
   if (it.type === 'shield') { const m = shieldMesh(it.look, M.char); m.rotation.x = -Math.PI / 2 + .2; m.position.y = .1; const g = new THREE.Group(); g.add(m); return g; }
-  if (id === 'x_snare') { gb.torus(.2, .025, 4, 10, { p: [0, .03, 0], r: [Math.PI / 2, 0, 0], col: 0x4a4a52 }); gb.cyl(.07, .07, .025, 6, { p: [0, .02, 0], col: 0x6a6a72 }); for (let i = 0; i < 8; i++) { const a = i * .785; gb.cone(.02, .07, 3, { p: [Math.cos(a) * .2, .07, Math.sin(a) * .2], col: 0x3a3a42 }); } }      // jaws up
+  if (id === 'x_star') { gb.ico(.17, 1, { p: [0, .2, 0], col: 0xfff2a8 }); for (let i = 0; i < 5; i++) { const a = i * 1.2566; gb.cone(.06, .26, 4, { p: [Math.cos(a) * .2, .2, Math.sin(a) * .2], r: [0, -a, -Math.PI / 2], col: 0xffe070 }); } return gb.mesh(M.flat); }      // still warm: drawn always lit
+  else if (id === 'x_goldcarp') gb.sph(.2, 9, 6, { p: [0, .1, 0], s: [.6, .7, 1.6], col: [0xd89a20, 0xffd860] });
+  else if (id === 'x_snare') { gb.torus(.2, .025, 4, 10, { p: [0, .03, 0], r: [Math.PI / 2, 0, 0], col: 0x4a4a52 }); gb.cyl(.07, .07, .025, 6, { p: [0, .02, 0], col: 0x6a6a72 }); for (let i = 0; i < 8; i++) { const a = i * .785; gb.cone(.02, .07, 3, { p: [Math.cos(a) * .2, .07, Math.sin(a) * .2], col: 0x3a3a42 }); } }      // jaws up
   else if (id === 'x_flour') { P.sack(gb); gb.box(.2, .02, .16, { p: [0, .5, .2], r: [.5, 0, 0], col: 0x7a5a36 }); }      // a sack looks like a sack
   else if (id === 'f_bun') gb.sph(.1, 7, 5, { p: [0, .075, 0], s: [1, .78, 1], col: [0xc8843c, 0xf2c878] });
   else if (it.type === 'potion') { const c = it.fx[0][0] === 'heal' ? 0xe8504a : it.fx[0][0] === 'mana' ? 0x4a9ae8 : it.fx[0][0] === 'stam' ? 0x5ac85a : 0xb48cff; gb.sph(.08, 7, 6, { p: [0, .08, 0], col: c }); gb.cyl(.03, .03, .08, 5, { p: [0, .18, 0], col: 0xe8e0d0 }); gb.cyl(.035, .035, .03, 5, { p: [0, .23, 0], col: 0x8a5a2a }); }
@@ -210,6 +212,16 @@ function buildHalwick() {
   // the lane behind the bank (see the Marsh case)
   cell.spots.bankback = { x: 19.5, z: 22 }; cell.spots.jail = { x: 13, z: -20 }; cell.spots.square = { x: 0, z: 0 }; cell.spots.stable = { x: 38, z: 6 };
   // Mabel Thatch's bread stall on the south street, and the bench by the well where Widow Harrow keeps the town informed
+  // Fair Day (every seventh day; life.js shows or hides it): bunting over the square and Ma Pruett's sweet stall
+  { const fg = new GB(), FL = [0xd8483a, 0xffcf40, 0x3a62a8, 0x3f8f52, 0xf4f0e8];
+    const string = (x0, z0, x1, z1, h0, h1) => { const n = Math.max(4, Math.round(Math.hypot(x1 - x0, z1 - z0) / .9)), yaw = Math.atan2(x1 - x0, z1 - z0);
+      for (let i = 0; i <= n; i++) { const u = i / n, x = x0 + (x1 - x0) * u, z = z0 + (z1 - z0) * u, y = y0 + h0 + (h1 - h0) * u - Math.sin(u * Math.PI) * .7;
+        if (i < n) { const u2 = (i + 1) / n, x2 = x0 + (x1 - x0) * u2, z2 = z0 + (z1 - z0) * u2, yb = y0 + h0 + (h1 - h0) * u2 - Math.sin(u2 * Math.PI) * .7, L = Math.hypot(x2 - x, yb - y, z2 - z); fg.cyl(.012, .012, L, 3, { p: [(x + x2) / 2, (y + yb) / 2, (z + z2) / 2], r: [Math.atan2(Math.hypot(x2 - x, z2 - z), yb - y), yaw, 0], col: 0xf4f0e8 }); }
+        if (i > 0 && i < n) fg.cone(.17, .36, 3, { p: [x, y - .2, z], r: [Math.PI, yaw, 0], s: [1, 1, .25], col: FL[i % FL.length], sway: .25 }); } };
+    for (const [a, b] of [[[4, 4], [4, -4]], [[4, -4], [-4, -4]], [[-4, -4], [-4, 4]], [[-4, 4], [4, 4]], [[4, 4], [11, 11]], [[-4, -4], [-11, -11]], [[-4, 4], [-11, 11]], [[4, -4], [11, -11]]]) string(a[0], a[1], b[0], b[1], 3.3, Math.abs(b[0]) > 5 ? 2.7 : 3.3);
+    for (const [x, z] of [[11, 11], [-11, -11], [-11, 11], [11, -11]]) { fg.cyl(.06, .08, 2.8, 5, { p: [x, y0 + 1.4, z], col: DARKW }); fg.ico(.1, 0, { p: [x, y0 + 2.85, z], col: 0xffcf40 }); }
+    fg.push(-11.2, y0, 1, Math.PI / 2); P.stall(fg, 0xd8483a); for (let i = 0; i < 5; i++) { fg.sph(.08, 6, 5, { p: [-.9 + i * .45, .95, -.1], col: 0xd83a30 }); fg.cyl(.01, .01, .25, 3, { p: [-.9 + i * .45, 1.1, -.1], col: 0xe8d8b0 }); } fg.pop();
+    const fair = fg.mesh(M.world); fair.visible = false; cell.group.add(fair); cell.fair = fair; }
   stat(g => P.stall(g, 0xe8c070), 7.2, 15.4, -Math.PI / 2, { hw: 1.4, hd: .7 }); for (const [dz, id] of [[-.75, 'f_bread'], [0, 'f_bun'], [.75, 'f_bread']]) placeItem(cell, id, 7.2, y0 + .86, 15.4 + dz, { owner: 'mabel' });
   stat(g => { g.box(1.9, .08, .5, { p: [0, .46, 0], col: WOOD, tile: TILE.planks, uvS: 1 }); for (const s of [-1, 1]) g.box(.1, .46, .46, { p: [s * .8, .23, 0], col: DARKW }); g.box(1.9, .46, .07, { p: [0, .84, -.24], col: WOOD, tile: TILE.planks, uvS: 1 }); for (const s of [-1, 1]) g.box(.08, .6, .08, { p: [s * .8, .76, -.24], col: DARKW }); }, 10.5, 7.2, -Math.PI / 2, { hw: .95, hd: .32, low: true });
   // two ways down to the cellars under the Wrong Cat: a hatch against the back of the inn, and the smugglers' own hatch in the grass outside the wall
