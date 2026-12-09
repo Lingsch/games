@@ -1,0 +1,58 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 300,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "window.JUMP = () => { T.key('Space', 1); wf.step(1); T.key('Space', 0); wf.step(1); };\nwindow.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); };\nwindow.UP = (x, z, hgt) => { H.setH(12); wf.Gm.enterCell('vale', { x, z, yaw: 0 }); wf.step(20); CALM(); const p = wf.G.player; p.y = wf.G.cell.hgt(p.x, p.z) + hgt; p.grounded = false; p.vy = 0; p.vx = p.vz = 0; p.st = wf.R.maxSt(); return p; };\nwindow.GS = () => { const p = wf.G.player; return { glide: !!p.glide, y: +(p.y - wf.G.cell.hgt(p.x, p.z)).toFixed(1), vy: +p.vy.toFixed(1), d: +(p.glideD || 0).toFixed(1), st: +p.st.toFixed(0), at: [+p.x.toFixed(0), +p.z.toFixed(0)] }; };\n1"
+  },
+  {
+   "js": "window.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.team !== 'summon' && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); }; window.BTNS = () => [...document.querySelectorAll('#modal button')].map(x => x.textContent.trim()); window.TT = []; { const t0 = wf.X.toast; wf.X.toast = (m, k) => { TT.push(String(m)); return t0?.(m, k); }; } window.DOOR = to => wf.G.cells.vale.objs.find(o => o.kind === 'door' && o.to === to); window.USE = ob => { wf.G.focus = { ob }; wf.Gm.interact(); wf.step(3); }; 1"
+  },
+  {
+   "js": "window.QS = k => (wf.S.quests[k] || {}).st || 0; 1"
+  },
+  {
+   "js": "(() => { H.setH(12); wf.Gm.enterCell('vale', { x: -60, z: 190, yaw: 0 }); wf.step(20); CALM(); const p = wf.G.player, TT2 = wf.X.touchTest; window.FIND = (k, r = 120) => { let best = null, bd = 1e9; for (const q of TT2.propsNear(p.x, p.z, r)) { if (TT2.kindOf(q.t) !== k || q.felled) continue; const d = Math.hypot(q.x - p.x, q.z - p.z); if (d < bd) { bd = d; best = q; } } return best; }; window.AT = q => { p.x = q.x; p.z = q.z - 1.6; p.y = wf.G.cell.hgt(p.x, p.z); p.yaw = 0; p.vx = p.vz = 0; wf.step(3); p.x = q.x; p.z = q.z - 1.6; p.yaw = 0; p.act = null; p.comboT = 0; p.st = 999; }; window.EQ = id => { if (!wf.R.itemCount(id)) wf.R.addItem(id, 1); if (wf.S.eq.weapon !== id) wf.R.equip(id, true); wf.X.regear(); }; const t = FIND('tree'); window.B1 = { tree: t && t.t, d: t && Math.round(Math.hypot(t.x - p.x, t.z - p.z)) }; EQ('w_axe_iron'); AT(t); wf.G.camYaw = 3.6; wf.G.camDist = 9; wf.G.camPitch = .3; let n = 0; const w0 = wf.R.itemCount('m_wood'); while (!t.felled && n < 12) { p.x = t.x; p.z = t.z - 1.6; p.yaw = 0; T.swing(1, 16); n++; } B1.swings = n; B1.felled = !!t.felled; B1.colOff = t.col ? !!t.col.off : null; B1.falls = TT2.falls.length; B1.stump = wf.X.propType(t); wf.step(6); wf.Gm.render(); window.TREE = t; return { ...B1, e: T.errs() }; })()",
+   "wait": 250,
+   "shot": "t134_fall.png"
+  },
+  {
+   "expect": "B1.felled && B1.swings <= 5 && B1.colOff !== false && B1.falls === 1 && B1.stump === 'stump' && !(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "(() => { const p = wf.G.player, TT2 = wf.X.touchTest; wf.step(80); const logs = wf.G.cell.objs.filter(o => o.kind === 'drop' || o.item).length; const day0 = Math.floor(wf.S.clock / 1440); wf.S.clock += 6 * 1440; const back = wf.X.propType(TREE); const regrown = back === TREE.t && !TREE.felled; const r = FIND('rock'); EQ('w_sword_iron'); AT(r); T.swing(1, 16); const swordNo = !r.felled; EQ('w_hammer_iron'); let n = 0; while (!r.felled && n < 8) { p.x = r.x; p.z = r.z - 1.6 - (r.s || 1) * .4; p.yaw = 0; T.swing(1, 30); n++; } const b = FIND('bush', 200); let bush = null; if (b) { EQ('w_sword_iron'); AT(b); p.z = b.z - 1.2; T.swing(1, 16); bush = !!b.felled; } window.B2 = { regrown, rock: r && r.t, swordNo, rockHits: n, rockGone: !!r.felled, rockType: wf.X.propType(r), bush, falls: TT2.falls.length }; return { ...B2, e: T.errs() }; })()"
+  },
+  {
+   "expect": "B2.regrown && B2.swordNo && B2.rockGone && B2.rockHits <= 4 && B2.rockType === null && B2.bush !== false && !(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "(() => { const p = wf.G.player; wf.Gm.enterCell('vale', { x: 0, z: 30, yaw: 0 }); wf.step(10); CALM(); const pots = (wf.G.cell.pots || []).filter(o => !o.gone); const o = pots.sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z))[0]; window.B3 = { npots: pots.length }; if (!o) return B3; p.x = o.x; p.z = o.z - 1.1; p.y = o.y; p.yaw = 0; wf.step(2); p.x = o.x; p.z = o.z - 1.1; wf.G.focus = null; wf.Gm.interact(); B3.lift = p.carry === o; wf.step(15); B3.above = o.mesh.position.y > p.y + 1.2; p.x += 4; wf.step(3); T.key('KeyK', 1); wf.step(3); T.key('KeyK', 0); wf.step(3); B3.down = !p.carry && Math.hypot(o.x - p.x, o.z - p.z) < 1.5 && !!wf.S.world.moved[o.id]; wf.G.focus = null; p.act = null; wf.Gm.interact(); wf.step(14); B3.lift2 = p.carry === o; const w = wf.Gm.spawnMob('wolf', p.x, p.z + 6, {}); w.hostilePC = true; w.stun = 9; p.yaw = 0; const h0 = w.hp; const n0 = wf.S.stats.pots || 0; T.key('KeyJ', 1); wf.step(2); T.key('KeyJ', 0); wf.step(40); B3.thrown = !p.carry; B3.hurt = w.dead || w.hp < h0; B3.smashed = (wf.S.stats.pots || 0) === n0 + 1 && o.gone; return { ...B3, e: T.errs() }; })()"
+  },
+  {
+   "expect": "B3.npots > 0 && B3.lift && B3.above && B3.down && B3.lift2 && B3.thrown && B3.hurt && B3.smashed && !(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "(() => { const p = wf.G.player; CALM(); wf.Gm.enterCell('vale', { x: -60, z: 190, yaw: 0 }); wf.step(10); CALM(); wf.R.addItem('torch', 1); EQ('w_sword_iron'); if (wf.S.eq.light !== 'torch') wf.R.equip('torch', true); const lit = wf.S.eq.light; p.act = null; p.comboT = 0; T.swing(1, 16); const nb = wf.X.elemTest.burns().length; wf.step(90); wf.Gm.render(); window.B4 = { lit, nb, later: wf.X.elemTest.burns().length }; return { ...B4, e: T.errs() }; })()",
+   "wait": 250,
+   "shot": "t134_fire.png"
+  },
+  {
+   "expect": "B4.lit === 'torch' && B4.nb >= 1 && !(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

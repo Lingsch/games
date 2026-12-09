@@ -1,0 +1,99 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 150,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "wf.S.quests.graves = { st: 100, day: 1 }; wf.S.books.b_tally = 1; wf.step(40); ({ bones: wf.S.quests.bones, list: wf.X.questList().on.map(q => q.name + ': ' + q.text.slice(0, 90)) })"
+  },
+  {
+   "expect": "wf.S.quests.bones && wf.S.quests.bones.st === 10"
+  },
+  {
+   "js": "const setH = h => { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }; setH(12); wf.Gm.enterCell('in_watch'); wf.step(5); const e = wf.G.ents.find(e => e.key === 'ilse'); wf.X.talk(e); const txt = T.txt(); const r = T.btn('The Ossuary'); const after = T.txt(); T.btn('Back'); T.btn('Goodbye'); ({ topics: txt.slice(0, 220), r, after: after.slice(0, 260), key: wf.R.itemCount('k_ossuary'), st: wf.S.quests.bones.st })",
+   "wait": 300
+  },
+  {
+   "expect": "wf.R.itemCount('k_ossuary') === 1 && wf.S.quests.bones.st === 20"
+  },
+  {
+   "js": "const d = wf.G.cells.vale.objs.find(o => o.kind === 'door' && o.to === 'ossuary'); wf.Gm.enterCell('vale', { x: d.x + .6, z: d.z + 5.4, yaw: Math.PI }); wf.step(20); const p = wf.G.player; p.yaw = Math.atan2(d.x - p.x, d.z - p.z); wf.step(4); ({ door: [d.x, d.z, d.y], ppos: [p.x, p.z, p.y], dist: Math.hypot(d.x - p.x, d.z - p.z), focus: wf.G.focus && wf.G.focus.ob && wf.G.focus.ob.name, prompt: document.getElementById('prompt').innerText })",
+   "wait": 1500,
+   "shot": "t8_oss_outside.png"
+  },
+  {
+   "js": "T.key('KeyE', 1); T.key('KeyE', 0); wf.step(20); ({ cell: wf.G.cell.id, opened: wf.S.world.flags.ossOpened, bounty: wf.S.bounty, ppos: [wf.G.player.x, wf.G.player.z], ents: wf.G.ents.map(e => (e.mk || e.t) + '@' + Math.round(e.x) + ',' + Math.round(e.z)), objs: wf.G.cell.objs.map(o => o.kind + ':' + (o.name || o.item)), toasts: document.getElementById('toasts').innerText, errs: T.errs() })",
+   "wait": 1500,
+   "shot": "t8_oss_in.png"
+  },
+  {
+   "expect": "wf.G.cell.id === 'ossuary'"
+  },
+  {
+   "js": "wf.S.base.hp = 6000; wf.G.player.hp = 6000; const m = wf.G.ents.find(e => e.mk === 'cultist' || e.mk === 'chanter'); wf.G.player.x = m.x - 4; wf.G.player.z = m.z + 5; wf.step(30); 1",
+   "wait": 1500,
+   "shot": "t8_oss_mint.png"
+  },
+  {
+   "js": "const b = wf.G.ents.find(e => e.mk === 'bonewright'); wf.G.player.x = b.x - 3; wf.G.player.z = b.z + 5; wf.step(90); ({ bhp: b.hp, tgt: !!b.ai.tgt, skeletons: wf.G.ents.filter(e => e.mk === 'skeleton' && !e.dead).length, hp: wf.G.player.hp, errs: T.errs() })",
+   "wait": 1500,
+   "shot": "t8_oss_boss.png"
+  },
+  {
+   "js": "const b = wf.G.ents.find(e => e.mk === 'bonewright'); wf.step(300); const sk = wf.G.ents.filter(e => e.mk === 'skeleton' && !e.dead).length; for (let i = 0; i < 80 && !b.dead; i++) { T.near(b, 1.3); T.swing(1, 12); } for (const e of wf.G.ents) if (e !== wf.G.player && !e.dead && e.def) wf.C.kill(e, wf.G.player); ({ dead: b.dead, skeletonsDuringFight: sk, loot: b.loot, hp: wf.G.player.hp, errs: T.errs() })",
+   "wait": 800
+  },
+  {
+   "js": "const o = wf.G.cell.objs.find(o => o.item === 'x_die'); const p = wf.G.player; p.x = o.x; p.z = o.z + 1.3; p.yaw = Math.PI; wf.step(4); const pr = document.getElementById('prompt').innerText; T.key('KeyE', 1); T.key('KeyE', 0); wf.step(20); const bk = wf.G.cell.objs.find(o => o.item === 'b_tithe' && !o.gone); p.x = bk.x; p.z = bk.z + 1.3; wf.step(4); T.key('KeyE', 1); T.key('KeyE', 0); wf.step(20); wf.R.useItem('b_tithe'); ({ prompt: pr, die: wf.R.itemCount('x_die'), book: wf.R.itemCount('b_tithe'), st: wf.S.quests.bones.st, menu: wf.G.menu, txt: T.txt().slice(0, 120) })",
+   "wait": 800,
+   "shot": "t8_oss_book.png"
+  },
+  {
+   "expect": "wf.R.itemCount('x_die') === 1 && wf.S.quests.bones.st === 30"
+  },
+  {
+   "key": "Escape",
+   "wait": 200
+  },
+  {
+   "js": "const d = wf.G.cell.objs.find(o => o.kind === 'door'); const p = wf.G.player; p.x = d.x; p.z = d.z + 1.2; p.yaw = Math.PI; wf.step(4); T.key('KeyE', 1); T.key('KeyE', 0); wf.step(15); ({ cell: wf.G.cell.id, ppos: [wf.G.player.x.toFixed(1), wf.G.player.z.toFixed(1)], errs: T.errs() })",
+   "wait": 1200,
+   "shot": "t8_oss_exit.png"
+  },
+  {
+   "expect": "wf.G.cell.id === 'vale'"
+  },
+  {
+   "js": "wf.R.save(); window.__save = localStorage.getItem('wayfarer-1'); const setH = h => { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }; setH(12); wf.S.bounty = 0; wf.Gm.clearCrime(); wf.Gm.enterCell('in_watch'); wf.step(5); const e = wf.G.ents.find(e => e.key === 'ilse'); wf.X.talk(e); const r = T.btn('The coin die'); const t = T.txt(); T.btn('Back'); T.btn('Goodbye'); ({ r, t: t.slice(0, 200), st: wf.S.quests.bones.st, end: wf.S.world.flags.bonesEnd, sword: wf.R.itemCount('w_sword_lamp'), gold: wf.S.gold, journal: wf.X.questList().done.map(q => q.name) })"
+  },
+  {
+   "expect": "(wf.S.quests.bones.st === 100 && wf.S.world.flags.bonesEnd === 'watch') && wf.S.world.flags.wasteQuiet === 1 && wf.S.world.dead.oss1 > 9000"
+  },
+  {
+   "js": "localStorage.setItem('wayfarer-1', window.__save); wf.R.load(); wf.Gm.startGame(); const setH = h => { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }; setH(12); wf.Gm.enterCell('in_temple'); wf.step(5); const e = wf.G.ents.find(e => e.key === 'maren'); wf.X.talk(e); const r = T.btn('The coin die'); T.btn('Back'); T.btn('Goodbye'); ({ r, st: wf.S.quests.bones.st, end: wf.S.world.flags.bonesEnd, spells: wf.S.spells })"
+  },
+  {
+   "expect": "wf.S.quests.bones.st === 100 && wf.S.world.flags.bonesEnd === 'temple'"
+  },
+  {
+   "js": "localStorage.setItem('wayfarer-1', window.__save); wf.R.load(); wf.Gm.startGame(); wf.Gm.enterCell('vale', { x: 208, z: 249, yaw: 0 }); wf.step(20); const e = wf.G.ents.find(e => e.key === 'thorne'); wf.X.talk(e); const g = wf.S.gold; const r = T.btn('The coin die'); T.btn('Back'); T.btn('Goodbye'); ({ r, st: wf.S.quests.bones.st, end: wf.S.world.flags.bonesEnd, paid: wf.S.gold - g, errs: T.errs() })"
+  },
+  {
+   "expect": "(wf.S.quests.bones.st === 100 && wf.S.world.flags.bonesEnd === 'gilded' && !(window.wfErrors && window.wfErrors.length)) && !wf.S.world.flags.wasteQuiet"
+  },
+  {
+   "js": "wf.R.newGame({ name: 'T2', people: 'human', calling: 'knifeshade', look: {} }); wf.Gm.startGame(); wf.R.addItem('bonecoin', 3); wf.Gm.enterCell('vale', { x: 208, z: 249, yaw: 0 }); wf.step(20); const e = wf.G.ents.find(e => e.key === 'thorne'); wf.X.talk(e); const r1 = T.btn('Bone coins'); T.btn('Back'); T.btn('Goodbye'); wf.S.quests.ledger = { st: 100, day: 1 }; wf.step(40); wf.X.talk(e); const r2 = T.btn('The Ossuary'); T.btn('Back'); T.btn('Goodbye'); ({ r1, clue: wf.S.world.flags.clueThorne, bones: wf.S.quests.bones, r2, key: wf.R.itemCount('k_ossuary'), errs: T.errs() })"
+  },
+  {
+   "expect": "wf.R.itemCount('k_ossuary') === 1 && wf.S.quests.bones.st === 20"
+  }
+ ]
+}

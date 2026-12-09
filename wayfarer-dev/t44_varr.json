@@ -1,0 +1,82 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 300,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "window.MOBS = mk => wf.G.ents.filter(e => e.mk === mk && !e.dead && !e.gone); window.EK = k => wf.G.ents.find(e => e.key === k && !e.dead);\nwindow.ASK = (e, q) => { wf.X.talk(e); const topics = [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()); const c = q ? T.btn(q) : null; const say = T.txt().split('\\n').filter(Boolean).slice(2).join(' | ').slice(0, 700); return { topics: topics.slice(0, 9), c, say }; };\nwindow.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); };\n1"
+  },
+  {
+   "js": "H.setH(12); wf.Gm.enterCell('vale', { x: -351, z: 66, yaw: 0 }); wf.step(40); CALM(); const at = k => { const e = EK(k); return e ? [+e.x.toFixed(1), +e.z.toFixed(1), +e.model.L.h.toFixed(2)] : null; }; const day = { tusk: at('tusk'), brin: at('brin'), nettle: at('nettle'), uln: at('uln'), brakka: at('brakka') }; wf.G.camYaw = 2.4; wf.G.camPitch = .45; wf.G.camDist = 11; wf.step(10); ({ day, errs: T.errs() })",
+   "wait": 400,
+   "shot": "t44_camp.png"
+  },
+  {
+   "expect": "!!EK('tusk') && !!EK('brin') && !!EK('nettle')"
+  },
+  {
+   "js": "H.setH(23); wf.Gm.enterCell('vale', { x: -351, z: 66, yaw: 0 }); wf.step(40); CALM(); const night = { tusk: !!EK('tusk'), brin: !!EK('brin'), nettle: !!EK('nettle') }; H.setH(12); wf.Gm.enterCell('vale', { x: -351, z: 66, yaw: 0 }); wf.step(40); CALM(); ({ night, errs: T.errs() })"
+  },
+  {
+   "expect": "!!EK('brin')"
+  },
+  {
+   "js": "const e = EK('tusk'); const g = ASK(e, null); const greet = g.say; H.bye(); const a = ASK(e, 'Boar season'); H.bye(); const none = ASK(e, null).topics; H.bye(); wf.R.addItem('i_tusk', 6); const g0 = wf.S.gold; const b = ASK(e, 'Six tusks'); H.bye(); const c = ASK(e, 'Your arm'); H.bye(); ({ greet, a, none, b, gold: [g0, wf.S.gold], tusks: wf.R.itemCount('i_tusk'), antler: wf.R.itemCount('i_antler'), c: c.say, st: wf.S.quests.boars.st, menu: wf.G.menu, errs: T.errs() })"
+  },
+  {
+   "expect": "wf.S.quests.boars.st === 100 && wf.R.itemCount('i_tusk') === 0 && !wf.G.menu"
+  },
+  {
+   "js": "const e = EK('brin'); const k = ASK(e, 'The Bone-King?'); H.bye(); const a = ASK(e, 'Stories in the bones'); H.bye(); wf.R.addItem('x_bonecharm', 5); const b = ASK(e, 'Five bone-charms'); H.bye(); const c = ASK(e, 'Any more stories?'); H.bye(); ({ king: k.say, a, b, c, charms: wf.S.quests.charms.st, whisper: wf.S.quests.whisper && wf.S.quests.whisper.st, menu: wf.G.menu, errs: T.errs() })"
+  },
+  {
+   "expect": "wf.S.quests.charms.st === 100 && wf.S.quests.whisper.st === 10 && !wf.G.menu"
+  },
+  {
+   "js": "const s = wf.G.cells.vale.spots.hollowoak; const q = wf.Gm.safeSpot(s.x + 7, s.z + 7); wf.Gm.enterCell('vale', { x: q.x, z: q.z, yaw: 0 }); wf.step(20); CALM(); T.key('KeyW', 1); wf.step(40); T.key('KeyW', 0); const moving = wf.S.quests.whisper.st; CALM(); wf.step(200); ({ oak: [s.x, s.z], at: [+wf.G.player.x.toFixed(0), +wf.G.player.z.toFixed(0)], whileMoving: moving, afterStanding: wf.S.quests.whisper.st, toast: H.toasts().slice(-110), errs: T.errs() })"
+  },
+  {
+   "expect": "wf.S.quests.whisper.st === 20"
+  },
+  {
+   "js": "H.setH(12); wf.Gm.enterCell('vale', { x: -351, z: 66, yaw: 0 }); wf.step(40); CALM(); const e = EK('brin'); const a = ASK(e, 'I stood at the oak'); const opts = [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).slice(0, 4); const b = T.btn('Leaves. No wind'); const say = T.txt().split('\\n').filter(Boolean).slice(2).join(' | ').slice(0, 300); H.bye(); ({ a: a.say, opts, b, say, charm: wf.R.itemCount('x_brincharm'), st: wf.S.quests.whisper.st, menu: wf.G.menu, errs: T.errs() })"
+  },
+  {
+   "expect": "wf.S.quests.whisper.st === 100 && wf.R.itemCount('x_brincharm') === 1 && !wf.G.menu"
+  },
+  {
+   "js": "const e = EK('nettle'); const a = ASK(e, 'Stinger venom'); H.bye(); wf.X.talk(e); const tr = T.btn('Trade'); const shop = T.txt().slice(0, 240); const x = document.querySelector('#modal [data-a=close]'); if (x) x.click(); wf.step(2); if (wf.G.menu) H.bye(); wf.Gm.enterCell('vale', { x: -338, z: 114, yaw: Math.PI }); wf.step(40); const n = MOBS('stinger').length, nest = wf.G.cell.objs.find(o => o.cid === 'nestC'); const p = wf.G.player; for (const s of MOBS('stinger')) wf.C.damage(p, s, 9999, {}); wf.step(10); const loot = wf.G.ents.filter(q => q.mk === 'stinger' && q.dead).map(q => (q.loot || []).map(l => l[0]).join('+')); p.hp = wf.R.maxHp(); p.fx = p.fx.filter(f => f.id !== 'poison'); wf.G.camYaw = 0; wf.G.camPitch = .4; wf.G.camDist = 8; wf.step(6); ({ a, tr, shop, stingers: n, nest: !!nest, loot, errs: T.errs() })",
+   "wait": 400,
+   "shot": "t44_nest.png"
+  },
+  {
+   "expect": "!!wf.G.cell.objs.find(o => o.cid === 'nestC') && !(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "wf.R.addItem('i_venom', 6 - wf.R.itemCount('i_venom')); H.setH(12); wf.Gm.enterCell('vale', { x: -351, z: 66, yaw: 0 }); wf.step(40); CALM(); const e = EK('nettle'); const b = ASK(e, 'Six sacs of venom'); H.bye(); ({ b, venom: wf.R.itemCount('i_venom'), heal2: wf.R.itemCount('p_heal2'), regen: wf.R.itemCount('p_regen'), st: wf.S.quests.venom.st, menu: wf.G.menu, errs: T.errs() })"
+  },
+  {
+   "expect": "wf.S.quests.venom.st === 100 && wf.R.itemCount('i_venom') === 0 && wf.R.itemCount('p_heal2') >= 2 && !wf.G.menu"
+  },
+  {
+   "js": "wf.Gm.enterCell('vale', { x: 150, z: 150, yaw: 0 }); wf.step(10); const p = wf.G.player; let got = 0; const mr = Math.random; Math.random = () => .2; try { for (let i = 0; i < 4; i++) { const e = wf.Gm.spawnMob(i % 2 ? 'skeleton' : 'skelarcher', p.x + 4 + i, p.z + 4, {}); wf.step(2); wf.C.damage(p, e, 9999, {}); wf.step(2); if ((e.loot || []).some(l => l[0] === 'x_bonecharm')) got++; } } finally { Math.random = mr; } T.key('KeyL', 1); wf.step(2); T.key('KeyL', 0); wf.step(8); const t = document.getElementById('modal').innerText; T.key('Escape', 1); wf.step(2); T.key('Escape', 0); wf.step(3); ({ charmsOnFour: got, journal: ['Boar Season', 'Stories in the Bones', 'The Heartwood Whisper', 'Stinger Venom'].map(n => t.includes(n)), menu: wf.G.menu, errs: T.errs() })"
+  },
+  {
+   "expect": "!wf.G.menu && !(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

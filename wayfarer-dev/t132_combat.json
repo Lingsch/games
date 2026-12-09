@@ -1,0 +1,59 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 300,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "window.JUMP = () => { T.key('Space', 1); wf.step(1); T.key('Space', 0); wf.step(1); };\nwindow.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); };\nwindow.UP = (x, z, hgt) => { H.setH(12); wf.Gm.enterCell('vale', { x, z, yaw: 0 }); wf.step(20); CALM(); const p = wf.G.player; p.y = wf.G.cell.hgt(p.x, p.z) + hgt; p.grounded = false; p.vy = 0; p.vx = p.vz = 0; p.st = wf.R.maxSt(); return p; };\nwindow.GS = () => { const p = wf.G.player; return { glide: !!p.glide, y: +(p.y - wf.G.cell.hgt(p.x, p.z)).toFixed(1), vy: +p.vy.toFixed(1), d: +(p.glideD || 0).toFixed(1), st: +p.st.toFixed(0), at: [+p.x.toFixed(0), +p.z.toFixed(0)] }; };\n1"
+  },
+  {
+   "js": "window.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.team !== 'summon' && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); }; window.BTNS = () => [...document.querySelectorAll('#modal button')].map(x => x.textContent.trim()); window.TT = []; { const t0 = wf.X.toast; wf.X.toast = (m, k) => { TT.push(String(m)); return t0?.(m, k); }; } window.DOOR = to => wf.G.cells.vale.objs.find(o => o.kind === 'door' && o.to === to); window.USE = ob => { wf.G.focus = { ob }; wf.Gm.interact(); wf.step(3); }; 1"
+  },
+  {
+   "js": "window.QS = k => (wf.S.quests[k] || {}).st || 0; 1"
+  },
+  {
+   "js": "(() => { H.setH(12); wf.Gm.enterCell('vale', { x: 60, z: 140, yaw: 0 }); wf.step(10); CALM(); wf.S.lvl = 8; window.EQ = id => { if (!wf.R.itemCount(id)) wf.R.addItem(id, 1); if (wf.S.eq.weapon !== id) wf.R.equip(id, true); wf.X.regear(); }; window.SEQ = (id, n) => { if (id) EQ(id); else { delete wf.S.eq.weapon; wf.X.regear(); } const p = wf.G.player; p.x = 60; p.z = 140; p.y = wf.G.cell.hgt(60, 140); p.vx = p.vz = 0; p.yaw = 0; wf.step(2); p.act = null; p.comboT = 0; p.combo = 0; p.st = 999; const out = []; for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(2); out.push(p.act ? p.act.name + (p.act.mv && p.act.mv.fin ? '!' : '') + (p.act.mv && p.act.mv.spin ? '@' : '') : 'none'); T.key('KeyJ', 0); let g = 0; while (p.act && g++ < 60) wf.step(1); wf.step(2); p.st = 999; } (window.DG = window.DG || []).push({ id, swim: !!p.swim, dead: !!p.dead, stun: p.stun || 0, gr: !!p.grounded, y: +p.y.toFixed(1), gy: +wf.G.cell.hgt(p.x, p.z).toFixed(1), at: [Math.round(p.x), Math.round(p.z)], menu: wf.G.menu || null, hp: Math.round(p.hp), ride: !!p.ride, glide: !!p.glide, cell: wf.G.cell.id, cut: !!wf.G.cut, crow: !!wf.G.crow, fx: (p.fx || []).map(f => f.id) }); return out.join(' '); }; const ids = Object.keys(wf.S ? {} : {}); window.A1 = { sword: SEQ('w_sword_iron', 5), dagger: SEQ('w_dagger_iron', 6), axe: SEQ('w_axe_iron', 4), mace: SEQ('w_mace_iron', 4), hammer: SEQ('w_hammer_iron', 3), spear: SEQ('w_spear_iron', 5), fist: SEQ(null, 5) }; return { ...A1, DG, e: T.errs() }; })()"
+  },
+  {
+   "expect": "A1.sword === 'slash1 slash2 thrust slash1!@ slash1' && A1.dagger.split(' ').length === 6 && A1.axe.includes('slam!') && A1.mace.includes('upper!') && A1.hammer.startsWith('sweep slam!') && A1.spear.includes('sweep') && A1.fist.includes('upper!') && new Set(Object.values(A1)).size === 7 && !(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "(() => { const p = wf.G.player; p.x = 60; p.z = 140; p.y = wf.G.cell.hgt(60, 140); p.vx = p.vz = 0; p.yaw = 0; p.dead = false; p.hp = wf.R.maxHp(); EQ('w_sword_iron'); p.act = null; p.comboT = 0; p.st = 999; const y0 = p.yaw; T.key('KeyJ', 1); wf.step(9); const ch = p.act && p.act.kind + ':' + p.act.name + (p.act.mv.spin ? '@' : ''); T.key('KeyJ', 0); let g = 0, turned = 0; while (p.act && g++ < 80) { wf.step(1); turned = Math.max(turned, Math.abs(p.yaw - y0)); } p.comboT = 0; p.st = 999; p.grounded = false; p.y += 3; p.vy = 0; T.key('KeyJ', 1); wf.step(2); const pl = p.act && p.act.name + (p.act.mv.plunge ? '+' : ''); T.key('KeyJ', 0); g = 0; while (p.act && g++ < 80) wf.step(1); window.A2 = { ch, turned: +turned.toFixed(1), back: Math.abs(p.yaw - y0) < .3 || Math.abs(Math.abs(p.yaw - y0) - 6.283) < .3, pl }; return { ...A2, e: T.errs() }; })()"
+  },
+  {
+   "expect": "A2.ch === 'power:slash1@' && A2.turned > 3 && A2.pl === 'slam+' && !(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "(() => { const p = wf.G.player; p.x = 60; p.z = 140; p.y = wf.G.cell.hgt(60, 140); p.vx = p.vz = 0; p.yaw = 0; p.dead = false; p.hp = wf.R.maxHp(); CALM(); p.act = null; p.st = 999; p.hp = wf.R.maxHp(); const e = wf.Gm.spawnMob('bandit', p.x, p.z + 1.6, {}); e.hostilePC = true; e.ai.tgt = p; wf.step(2); let g = 0; while (!e.act && g++ < 200) wf.step(1); const a = e.act; const got = !!a; if (a) { while (e.act && !e.act.done && e.act.dur * e.act.hitU - e.act.t > .2 && g++ < 400) wf.step(1); } T.key('KeyR', 1); wf.step(1); T.key('KeyR', 0); const slow = wf.G.slowT, fl = p.flurry, roll = p.act && p.act.name; const hp0 = p.hp; wf.step(20); window.A3 = { got, slow: +(slow || 0).toFixed(1), fl: +(fl || 0).toFixed(1), roll, unhurt: p.hp >= hp0, n: wf.S.stats.flurries || 0 }; return { ...A3, e: T.errs() }; })()"
+  },
+  {
+   "js": "(() => { const p = wf.G.player; p.x = 60; p.z = 140; p.y = wf.G.cell.hgt(60, 140); p.vx = p.vz = 0; p.yaw = 0; p.dead = false; p.hp = wf.R.maxHp(); let e = wf.G.ents.find(x => x.mk === 'bandit' && !x.dead); p.act = null; wf.G.slowT = 0; p.flurry = 0; p.iframe = 0; p.st = 999; p.hp = wf.R.maxHp(); e.stun = 0; e.cd = 0; e.act = null; e.x = p.x; e.z = p.z + 1.6; p.yaw = 0; let g = 0; while (!(e.act && !e.act.shot) && g++ < 300) { wf.step(1); p.yaw = Math.atan2(e.x - p.x, e.z - p.z); } while (e.act && !e.act.done && e.act.dur * e.act.hitU - e.act.t > .1 && g++ < 600) { wf.step(1); p.yaw = Math.atan2(e.x - p.x, e.z - p.z); } const heavy = e.act && e.act.heavy; const hp0 = p.hp; T.key('KeyK', 1); g = 0; while (e.act && !e.act.done && g++ < 20) { wf.step(1); p.yaw = Math.atan2(e.x - p.x, e.z - p.z); } wf.step(1); T.key('KeyK', 0); window.A4 = { parries: wf.S.stats.parries || 0, stun: +(e.stun || 0).toFixed(1), lost: +(hp0 - p.hp).toFixed(1), heavy: !!heavy }; const mr = Math.random; Math.random = () => 0.01; e.stun = 0; e.act = null; e.cd = 0; g = 0; while (!e.act && g++ < 300) { wf.step(1); } Math.random = mr; A4.tell = e.act ? (e.act.heavy ? 'heavy:' + e.act.name : 'norm') : 'none'; return { ...A4, e: T.errs() }; })()"
+  },
+  {
+   "expect": "A3.got && A3.slow > 1.5 && A3.fl > 2 && A3.roll === 'roll' && A3.unhurt && A3.n === 1 && A4.parries === 1 && A4.stun > .5 && A4.lost === 0 && A4.tell.startsWith('heavy') && !(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "(async () => { const p = wf.G.player; p.x = 60; p.z = 140; p.y = wf.G.cell.hgt(60, 140); p.vx = p.vz = 0; p.yaw = 0; p.dead = false; p.hp = wf.R.maxHp(); CALM(); wf.G.slowT = 0; p.act = null; const e = wf.Gm.spawnMob('wolf', p.x + 2, p.z + 2, {}); e.hpMax = e.hp = 500; e.hostilePC = true; for (let i = 0; i < 3; i++) wf.C.damage(p, e, 1, { el: 'frost' }); const frozen = +(e.frozenT || 0).toFixed(1); p.x = e.x; p.z = e.z - 1.2; p.yaw = 0; const h0 = e.hp; EQ('w_sword_iron'); p.comboT = 0; T.swing(1); const shat = +(h0 - e.hp).toFixed(0), thaw = !(e.frozenT > 0); wf.C.damage(p, e, 1, { el: 'fire' }); const nb = wf.X.elemTest.burns().length; const h1 = e.hp; e.stun = 5; wf.step(60); const burned = h1 - e.hp > 3; const P2 = await import('/wayfarer/js/people.js'); const smith = Object.keys(P2.NPCS).find(k => (P2.NPCS[k].buys || []).includes('weapon')); const W = wf.X.elemTest.W(); const used = W['w_sword_iron'] || 0; W['w_sword_iron'] = wf.X.elemTest.wearMax('w_sword_iron'); const k = wf.X.wearK('w_sword_iron'); CALM(); wf.S.gold = 500; await H.go(smith, 12); const tb = BTNS(); T.btn('Mend my gear'); T.btn('Mend it all'); H.bye(); const mended = wf.X.elemTest.cond('w_sword_iron'); wf.Gm.enterCell('vale', { x: 60, z: 140, yaw: 0 }); wf.step(5); CALM(); const w2 = wf.Gm.spawnMob('wolf', p.x, p.z + 5, {}); w2.hostilePC = true; p.yaw = 0; const wh = w2.hp; p.act = null; const th = wf.X.throwWeapon(); wf.step(5); window.A5 = { frozen, shat, thaw, nb, burned, smith, used, k, mend: tb.some(b => b.includes('Mend')), mended, th, noWep: !wf.S.eq.weapon, hurt: wh - w2.hp > 5 || w2.dead }; return { ...A5, e: T.errs() }; })()",
+   "wait": 200,
+   "shot": "t132_fight.png"
+  },
+  {
+   "expect": "A5.frozen > 1 && A5.shat > 10 && A5.thaw && A5.nb >= 1 && A5.burned && A5.used >= 1 && A5.k === .5 && A5.mend && A5.mended === 1 && A5.th && A5.noWep && A5.hurt && !(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

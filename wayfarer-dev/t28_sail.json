@@ -1,0 +1,69 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 240,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "window.BT = () => { const p = wf.G.player, b = wf.S.world.boat || wf.G.cells.vale.boat.home; return { boat: [+b.x.toFixed(1), +b.z.toFixed(1), +(b.yaw || 0).toFixed(2)], v: +(wf.G.boatV || 0).toFixed(2), pl: [+p.x.toFixed(1), +p.y.toFixed(2), +p.z.toFixed(1)], swim: !!p.swim, aboard: !!p.boat, land: !!wf.G.cells.vale.boat.land }; }; window.SAIL = (tx, tz, n) => { const p = wf.G.player; let vmax = 0; T.key('KeyW', 1); for (let i = 0; i < n; i++) { wf.G.camYaw = Math.atan2(p.x - tx, p.z - tz); wf.step(1); vmax = Math.max(vmax, wf.G.boatV || 0); if (Math.hypot(p.x - tx, p.z - tz) < 3) break; } T.key('KeyW', 0); wf.step(2); return { ...BT(), vmax: +vmax.toFixed(2), dist: +Math.hypot(p.x - tx, p.z - tz).toFixed(1) }; }; window.PUT = (x, z, yaw) => { H.setH(2); wf.Gm.enterCell('vale', { x: x + 1.5, z, yaw: -Math.PI / 2 }); wf.S.world.boat = { x, z, yaw, on: false }; wf.S.world.flags.boatMine = 1; wf.step(4); H.E(); wf.step(6); return BT(); }; 1"
+  },
+  {
+   "js": "const a = PUT(-30, 304, .94); const down = SAIL(-30 + .809 * 45, 304 + .588 * 45, 170); const b = PUT(-30, 304, .94 + Math.PI); const up = SAIL(-30 - .809 * 45, 304 - .588 * 45, 170); ({ start: a, down: { v: down.vmax, at: down.boat }, up: { v: up.vmax, at: up.boat }, errs: T.errs() })"
+  },
+  {
+   "expect": "wf.G.player.boat === true"
+  },
+  {
+   "js": "const a = PUT(-30, 304, .94); const down = SAIL(-30 + .809 * 45, 304 + .588 * 45, 170); window.VD = down.vmax; PUT(-30, 304, .94 + Math.PI); const up = SAIL(-30 - .809 * 45, 304 - .588 * 45, 170); window.VU = up.vmax; ({ VD, VU })"
+  },
+  {
+   "expect": "VD > VU * 1.4 && VD > 5 && VD < 8.5 && VU > 2.5"
+  },
+  {
+   "js": "PUT(-30, 304, 0); wf.step(14); const pr = H.prompt(); H.E(); wf.step(20); const sw = BT(); const pr2 = H.prompt(); H.E(); wf.step(10); ({ prompt: pr, afterDive: sw, prompt2: pr2, back: BT(), errs: T.errs() })"
+  },
+  {
+   "expect": "wf.G.player.boat === true && !wf.G.player.swim"
+  },
+  {
+   "js": "PUT(-30, 304, 0); const p = wf.G.player; const t0 = BT(); T.key('KeyS', 1); for (let i = 0; i < 150; i++) { wf.G.camYaw = Math.PI; wf.step(1); } T.key('KeyS', 0); wf.step(2); ({ t0, after: BT() })"
+  },
+  {
+   "expect": "Math.abs(Math.abs(wf.S.world.boat.yaw % (2 * Math.PI)) - Math.PI) < .5"
+  },
+  {
+   "js": "PUT(-30, 304, 0); const p = wf.G.player; T.key('Space', 1); wf.step(2); T.key('Space', 0); wf.step(40); const j = BT(); wf.Gm.passTime(1, false, false); wf.step(10); ({ afterJump: j, afterHour: BT(), errs: T.errs() })"
+  },
+  {
+   "expect": "wf.G.player.boat === true && Math.abs(wf.G.player.y - .25) < .15"
+  },
+  {
+   "js": "PUT(-30, 304, 0); wf.S.world.unlocked.d_cotD = 1; wf.Gm.enterCell('in_cotD'); wf.step(10); const inside = { aboard: !!wf.G.player.boat, on: wf.S.world.boat.on, cell: wf.G.cell.id }; const q = wf.Gm.safeSpot(40, 120); wf.Gm.enterCell('vale', { x: q.x, z: q.z }); wf.step(10); ({ inside, back: BT(), mesh: (() => { const g = wf.G.cells.vale.boat.grp.position; return [+g.x.toFixed(1), +g.z.toFixed(1)]; })(), errs: T.errs() })"
+  },
+  {
+   "expect": "!wf.G.player.boat && wf.S.world.boat.on === false && Math.abs(wf.G.cells.vale.boat.grp.position.x + 30) < .5"
+  },
+  {
+   "js": "(async () => { H.setH(12); const e = await H.go('uln', 12); H.bye(); if (!e) return { found: false }; wf.Gm.hire(e); const h = wf.G.cells.vale.boat.home; wf.S.world.boat = null; wf.Gm.enterCell('vale', { x: h.x - 2.3, z: h.z - .7, yaw: Math.PI / 2 }); wf.step(20); const f = wf.G.ents.find(e => e.follower); const f0 = f && [+f.x.toFixed(1), +f.z.toFixed(1)]; H.E(); wf.step(6); const r = SAIL(-30, 304, 400); const f1 = f && [+f.x.toFixed(1), +f.z.toFixed(1)]; return { found: true, aboard: r.aboard, boat: r.boat, f0, f1, fh: f && +wf.G.cell.hgt(f.x, f.z).toFixed(2), errs: T.errs() }; })()"
+  },
+  {
+   "expect": "(() => { const f = wf.G.ents.find(e => e.follower); return wf.G.player.boat && f && wf.G.cell.hgt(f.x, f.z) > -.4; })()"
+  },
+  {
+   "expect": "!(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

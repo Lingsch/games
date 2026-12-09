@@ -1,0 +1,36 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 150,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "const R = wf.R, S = wf.S; for (const k of ['smith', 'leather', 'cooking']) if (S.skills[k]) S.skills[k].v = 30; const give = { o_iron: 1, m_hide: 1, m_leather: 1, m_cloth: 1, f_meat: 1, i_wheat: 2 }; for (const k in give) R.addItem(k, give[k]); const out = {}; for (const id of ['k_whet', 'k_armorkit', 'k_bandage', 'f_ration']) { const r = R.RECIPES.find(q => q.out[0] === id); out[id] = { recipe: !!r, st: r && r.st, can: r && !!R.canCraft(r), made: r && !!R.craft(r), n: R.itemCount(id) }; } ({ out, skills: Object.keys(S.skills).filter(k => /smith|leath|cook|tan/.test(k)), errs: T.errs() })"
+  },
+  {
+   "expect": "wf.R.itemCount('k_whet') === 2 && wf.R.itemCount('k_armorkit') === 1 && wf.R.itemCount('k_bandage') === 2 && wf.R.itemCount('f_ration') === 2"
+  },
+  {
+   "js": "const R = wf.R, p = wf.G.player; const d0 = R.fxP('fortDmg'), a0 = R.armorRating(); R.useItem('k_whet'); R.useItem('k_armorkit'); const d1 = R.fxP('fortDmg'), a1 = R.armorRating(); p.hp = 20; R.useItem('k_bandage'); wf.step(200); const hp = +p.hp.toFixed(0); p.st = 5; R.useItem('f_ration'); wf.step(3); ({ harm: [d0, d1], armour: [+a0.toFixed(1), +a1.toFixed(1)], hpAfterBandage: hp, st: +p.st.toFixed(0), left: { whet: R.itemCount('k_whet'), kit: R.itemCount('k_armorkit'), bandage: R.itemCount('k_bandage'), ration: R.itemCount('f_ration') }, fx: p.fx.map(f => f.id), errs: T.errs() })"
+  },
+  {
+   "expect": "wf.R.fxP('fortDmg') === 12 && wf.R.itemCount('k_whet') === 1 && wf.G.player.hp > 40"
+  },
+  {
+   "js": "wf.X.craft('smith', { name: 'Anvil' }); const a = /Whetstone/.test(T.txt()); let x = document.querySelector('#modal [data-a=close]'); if (x) x.click(); wf.X.craft('tan', { name: 'Tanning Rack' }); const b = /Rawhide Armour Kit/.test(T.txt()) && /Linen Bandage/.test(T.txt()); x = document.querySelector('#modal [data-a=close]'); if (x) x.click(); wf.X.craft('cook', { name: 'Hearth' }); const c = /Trail Ration/.test(T.txt()); x = document.querySelector('#modal [data-a=close]'); if (x) x.click(); ({ smith: a, tan: b, cook: c, errs: T.errs() })"
+  },
+  {
+   "expect": "!(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 300,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "window.JUMP = () => { T.key('Space', 1); wf.step(1); T.key('Space', 0); wf.step(1); };\nwindow.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); };\nwindow.UP = (x, z, hgt) => { H.setH(12); wf.Gm.enterCell('vale', { x, z, yaw: 0 }); wf.step(20); CALM(); const p = wf.G.player; p.y = wf.G.cell.hgt(p.x, p.z) + hgt; p.grounded = false; p.vy = 0; p.vx = p.vz = 0; p.st = wf.R.maxSt(); return p; };\nwindow.GS = () => { const p = wf.G.player; return { glide: !!p.glide, y: +(p.y - wf.G.cell.hgt(p.x, p.z)).toFixed(1), vy: +p.vy.toFixed(1), d: +(p.glideD || 0).toFixed(1), st: +p.st.toFixed(0), at: [+p.x.toFixed(0), +p.z.toFixed(0)] }; };\n1"
+  },
+  {
+   "js": "window.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.team !== 'summon' && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); }; window.BTNS = () => [...document.querySelectorAll('#modal button')].map(x => x.textContent.trim()); window.TT = []; { const t0 = wf.X.toast; wf.X.toast = (m, k) => { TT.push(String(m)); return t0?.(m, k); }; } window.DOOR = to => wf.G.cells.vale.objs.find(o => o.kind === 'door' && o.to === to); window.USE = ob => { wf.G.focus = { ob }; wf.Gm.interact(); wf.step(3); }; 1"
+  },
+  {
+   "js": "window.QS = k => (wf.S.quests[k] || {}).st || 0; 1"
+  },
+  {
+   "js": "(() => { wf.Gm.enterCell('vale', { x: 0, z: 30, yaw: 0 }); wf.step(10); CALM(); wf.S.lvl = 18; wf.S.gold = 0; wf.S.world.flags.manyTitan = 1; wf.S.world.flags.necropolis = 1; wf.X.questTick(5); wf.X.questTick(5); window.ST = wf.X.sagaTest; window.FT = wf.X.fallenTest; const T = wf.S.world.saga.titan; window.Y1 = { on: !!wf.S.world.flags.sagaOn, t: !!T, at: T && [Math.round(T.x), Math.round(T.z)], to: T && T.to, q: T && QS(T.q) }; return { ...Y1, errs: T ? T.errs : null, e: window.T.errs() }; })()"
+  },
+  {
+   "expect": "Y1.on && Y1.t && !!Y1.to && Y1.q === 10 && !(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "(() => { const s = wf.S.world.saga, T = s.titan; const first = T.to; let day = 0; for (; day < 40; day++) { wf.S.clock += 1440; FT.titanTick(); if (s.towns[first] && s.towns[first].fallen) break; } FT.heldSpawns(); const P = wf.X.sagaTest; window.Y2 = { first, day, by: s.towns[first] && s.towns[first].by, rt: s.gen.some(g => g.kind === 'retake' && g.town === first && g.state !== 100), held: !!(window.wf && 1), next: T.to, mark: (() => { const q = wf.X.QD ? null : null; return null; })() }; return { ...Y2, e: window.T.errs() }; })()"
+  },
+  {
+   "expect": "Y2.day < 40 && Y2.by === 'east' && Y2.rt && !(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "(() => { const T = wf.S.world.saga.titan; wf.Gm.enterCell('vale', { x: T.x + 40, z: T.z, yaw: -1.57 }); wf.step(8); CALM(); FT.titanTick(); const m = FT.titan(); wf.G.camYaw = 1.57; wf.G.camPitch = 0.2; wf.G.camDist = 26; wf.step(2); wf.Gm.render(); window.Y3 = { m: !!m, name: m && m.name, hp: m && m.hpMax, land: wf.X.playerLand() }; return { ...Y3, e: window.T.errs() }; })()",
+   "wait": 250,
+   "shot": "t129_titan.png"
+  },
+  {
+   "js": "(() => { const T = wf.S.world.saga.titan, m = FT.titan(); const g0 = wf.S.gold; if (m) wf.C.kill(m, wf.G.player); wf.step(3); FT.titanTick(); const q = T.q; window.Y4 = { dead: T.dead, pw: wf.S.world.saga.power.east, st: QS(q), paid: wf.S.gold - g0 }; CALM(); wf.S.clock += 13 * 1440; wf.Gm.enterCell('vale', { x: 0, z: 30, yaw: 0 }); wf.step(5); FT.titanTick(); Y4.gen = T.gen; Y4.back = !T.dead; Y4.q2 = QS(T.q); Y4.newq = T.q !== q; return { ...Y4, e: window.T.errs() }; })()"
+  },
+  {
+   "expect": "Y3.m && Y3.hp >= 1400 && Y4.dead > 0 && Y4.pw === 0 && Y4.st === 100 && Y4.paid > 0 && Y4.gen === 1 && Y4.back && Y4.newq && Y4.q2 === 10 && !(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "(() => { const sp = wf.G.cells.vale.spots.salt; const r = ST.addGen(ST.makeRaid('north')); r.town = 'salt'; r.at = 'salt'; r.land = 'north'; wf.S.quests[r.id] = { st: 10 }; wf.S.world.saga.power.north = 20; wf.Gm.enterCell('vale', { x: sp.x, z: sp.z + 5, yaw: 0 }); wf.step(5); CALM(); ST.genTick(); FT.fleetTick(); const f = FT.FLEET.get(r.id) || []; const sea = FT.seaNear(sp); if (f[0]) { wf.G.camYaw = Math.atan2(sp.x - f[0].x, sp.z - f[0].z); wf.G.camPitch = 0.25; wf.G.camDist = 30; } wf.step(2); wf.Gm.render(); window.Y5 = { sea, ships: f.length, names: f.map(x => x.name), mobs: (ST.ACT.get(r.id) || []).length, id: r.id }; return { ...Y5, e: window.T.errs() }; })()",
+   "wait": 250,
+   "shot": "t129_fleet.png"
+  },
+  {
+   "js": "(() => { const f = FT.FLEET.get(Y5.id) || []; const ng0 = (wf.X.fleetTest ? wf.X.fleetTest.ghosts.length : -1); if (f[0]) { f[0].hp = 0; f[0].sunk = true; f[0].sinkT = 0; } const g0 = wf.S.gold; for (const m of ST.ACT.get(Y5.id) || []) wf.C.kill(m, wf.G.player); wf.step(3); ST.genTick(); FT.fleetTick(); window.Y6 = { st: QS(Y5.id), paid: wf.S.gold - g0, gone: !FT.FLEET.has(Y5.id), ng0, ng: wf.X.fleetTest ? wf.X.fleetTest.ghosts.filter(g => !g.sunk).length : -1, sunk: wf.S.stats.fleetSunk }; return { ...Y6, e: window.T.errs() }; })()"
+  },
+  {
+   "expect": "(Y5.sea ? Y5.ships === 3 && Y6.sunk === 1 && Y6.ng === 0 : Y5.ships === 0) && Y5.mobs === 6 && Y6.st === 100 && Y6.paid > 0 && Y6.gone && !(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "(() => { const s = wf.S.world.saga; for (let i = 0; i < 25; i++) { wf.S.clock += 1440; wf.X.questTick(5); } FT.heldSpawns(); window.Y7 = { towns: Object.entries(s.towns).filter(([t, v]) => v.fallen).map(([t, v]) => t + ':' + v.by), titanGen: s.titan.gen, pw: s.power, n: s.gen.length }; return { ...Y7, e: window.T.errs() }; })()"
+  },
+  {
+   "expect": "Y7.n < 90 && !(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1280,
+  800
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 150,
+ "steps": [
+  {
+   "wait": 2500,
+   "shot": "t1_title.png"
+  },
+  {
+   "js": "({ title: document.getElementById('title').innerText, errs: window.wfErrors || [] })"
+  },
+  {
+   "js": "document.querySelector('#title [data-a=neu]').click(); 1",
+   "wait": 2000,
+   "shot": "t1_create_people.png"
+  },
+  {
+   "expect": "wf.G.creator === true && !!wf.G.player"
+  },
+  {
+   "js": "document.querySelector('#modal [data-k=people][data-id=varr]').click(); 1",
+   "wait": 1200,
+   "shot": "t1_create_varr.png"
+  },
+  {
+   "js": "document.querySelector('#modal [data-k=people][data-id=grael]').click(); 1",
+   "wait": 1200,
+   "shot": "t1_create_grael.png"
+  },
+  {
+   "js": "document.querySelector('#modal [data-k=people][data-id=sallow]').click(); 1",
+   "wait": 1200,
+   "shot": "t1_create_sallow.png"
+  },
+  {
+   "js": "document.querySelector('#modal [data-k=people][data-id=human]').click(); document.querySelector('#modal [data-a=next]').click(); 1",
+   "wait": 1200,
+   "shot": "t1_create_look.png"
+  },
+  {
+   "js": "for (const [k, i] of [['style', 5], ['face', 3], ['hair', 5], ['beard', 2], ['top', 2], ['iris', 1]]) document.querySelector(`#modal [data-k=${k}][data-id=\"${i}\"]`).click(); 1",
+   "wait": 1500,
+   "shot": "t1_create_look2.png"
+  },
+  {
+   "js": "document.querySelector('#modal [data-a=next]').click(); 1",
+   "wait": 800,
+   "shot": "t1_create_calling.png"
+  },
+  {
+   "js": "document.querySelector('#modal [data-k=calling][data-id=custom]').click(); 1",
+   "wait": 600,
+   "shot": "t1_create_custom.png"
+  },
+  {
+   "js": "document.querySelector('#modal [data-k=calling][data-id=sellsword]').click(); document.querySelector('#modal [data-a=next]').click(); 1",
+   "wait": 600
+  },
+  {
+   "js": "document.getElementById('crName').value = 'Rodrick'; 1",
+   "wait": 300,
+   "shot": "t1_create_name.png"
+  },
+  {
+   "js": "document.querySelector('#modal [data-a=next]').click(); 1",
+   "wait": 2500,
+   "shot": "t1_game_start.png"
+  },
+  {
+   "js": "(() => { const b = [...document.querySelectorAll('#modal button')].find(b => /Skip/.test(b.textContent)); const had = !!b; if (b) b.click(); return { introCard: had }; })()",
+   "wait": 800
+  },
+  {
+   "expect": "wf.G.creator === false && wf.S.name === 'Rodrick' && !document.getElementById('hud').classList.contains('hide') && document.getElementById('modal').classList.contains('hide')"
+  },
+  {
+   "js": "({ pos: [wf.G.player.x, wf.G.player.y, wf.G.player.z], hp: wf.G.player.hp, inv: wf.S.inv.map(i => i.id + 'x' + i.n), eq: wf.S.eq, hot: wf.S.hot, ents: wf.G.ents.length, toasts: document.getElementById('toasts').innerText, errs: window.wfErrors || [] })"
+  },
+  {
+   "js": "window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); } }; const z0 = wf.G.player.z; T.key('KeyW', 1); wf.step(120); T.key('KeyW', 0); ({ z0, z1: wf.G.player.z, x1: wf.G.player.x, speed: wf.G.player.an.speed })",
+   "wait": 1200,
+   "shot": "t1_walked.png"
+  },
+  {
+   "expect": "Math.hypot(wf.G.player.x - 2, wf.G.player.z - 62) > 8"
+  },
+  {
+   "js": "T.key('KeyW', 1); T.key('ShiftLeft', 1); wf.step(150); T.key('KeyW', 0); T.key('ShiftLeft', 0); T.key('Space', 1); T.key('Space', 0); wf.step(10); ({ pos: [wf.G.player.x, wf.G.player.y, wf.G.player.z], st: wf.G.player.st, grounded: wf.G.player.grounded, found: wf.S.world.found, cell: wf.G.cell.id })",
+   "wait": 1200,
+   "shot": "t1_town_gate.png"
+  },
+  {
+   "js": "T.key('KeyW', 1); T.key('ShiftLeft', 1); wf.step(260); T.key('KeyW', 0); T.key('ShiftLeft', 0); wf.step(5); ({ pos: [wf.G.player.x, wf.G.player.z], ents: wf.G.ents.map(e => e.key || e.mk || e.t) })",
+   "wait": 1500,
+   "shot": "t1_town_square.png"
+  },
+  {
+   "key": "Tab",
+   "wait": 700,
+   "shot": "t1_menu_pack.png"
+  },
+  {
+   "expect": "wf.G.menu === 'menu'"
+  },
+  {
+   "js": "(document.querySelector('#modal .pk-tile') || document.querySelector('#modal .rows .row')).click(); 1",
+   "wait": 500,
+   "shot": "t1_menu_pack_item.png"
+  },
+  {
+   "js": "document.querySelector('#modal [data-a=tab][data-id=magic]').click(); 1",
+   "wait": 500,
+   "shot": "t1_menu_magic.png"
+  },
+  {
+   "js": "document.querySelector('#modal [data-a=tab][data-id=skills]').click(); 1",
+   "wait": 500,
+   "shot": "t1_menu_skills.png"
+  },
+  {
+   "js": "(document.querySelector('#modal .pk-tile') || document.querySelector('#modal .rows .row')).click(); 1",
+   "wait": 500,
+   "shot": "t1_menu_skill_open.png"
+  },
+  {
+   "js": "document.querySelector('#modal [data-a=tab][data-id=journal]').click(); 1",
+   "wait": 500,
+   "shot": "t1_menu_journal.png"
+  },
+  {
+   "js": "document.querySelector('#modal [data-a=tab][data-id=map]').click(); 1",
+   "wait": 900,
+   "shot": "t1_menu_map.png"
+  },
+  {
+   "js": "document.querySelector('#modal [data-a=tab][data-id=system]').click(); 1",
+   "wait": 500,
+   "shot": "t1_menu_system.png"
+  },
+  {
+   "key": "Escape",
+   "wait": 500
+  },
+  {
+   "expect": "wf.G.menu === null && wf.G.paused === false"
+  },
+  {
+   "js": "wf.S.clock = 21.5 * 60; wf.step(30); 1",
+   "wait": 1500,
+   "shot": "t1_town_night.png"
+  },
+  {
+   "js": "wf.S.clock = 6.2 * 60; wf.step(30); 1",
+   "wait": 1500,
+   "shot": "t1_town_dawn.png"
+  },
+  {
+   "js": "({ errs: window.wfErrors || [], hudClock: document.getElementById('clock').innerText, prompt: document.getElementById('prompt').innerText })"
+  },
+  {
+   "expect": "!(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

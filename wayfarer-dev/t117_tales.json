@@ -1,0 +1,47 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 300,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "window.JUMP = () => { T.key('Space', 1); wf.step(1); T.key('Space', 0); wf.step(1); };\nwindow.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); };\nwindow.UP = (x, z, hgt) => { H.setH(12); wf.Gm.enterCell('vale', { x, z, yaw: 0 }); wf.step(20); CALM(); const p = wf.G.player; p.y = wf.G.cell.hgt(p.x, p.z) + hgt; p.grounded = false; p.vy = 0; p.vx = p.vz = 0; p.st = wf.R.maxSt(); return p; };\nwindow.GS = () => { const p = wf.G.player; return { glide: !!p.glide, y: +(p.y - wf.G.cell.hgt(p.x, p.z)).toFixed(1), vy: +p.vy.toFixed(1), d: +(p.glideD || 0).toFixed(1), st: +p.st.toFixed(0), at: [+p.x.toFixed(0), +p.z.toFixed(0)] }; };\n1"
+  },
+  {
+   "js": "window.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.team !== 'summon' && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); }; window.BTNS = () => [...document.querySelectorAll('#modal button')].map(x => x.textContent.trim()); window.TT = []; { const t0 = wf.X.toast; wf.X.toast = (m, k) => { TT.push(String(m)); return t0?.(m, k); }; } window.DOOR = to => wf.G.cells.vale.objs.find(o => o.kind === 'door' && o.to === to); window.USE = ob => { wf.G.focus = { ob }; wf.Gm.interact(); wf.step(3); }; 1"
+  },
+  {
+   "js": "window.QS = k => (wf.S.quests[k] || {}).st || 0; 1"
+  },
+  {
+   "js": "(() => { wf.S.lvl = 14; wf.S.gold = 3000; wf.S.world.flags.northOpen = 1; window.QS2 = q => wf.S.quests[q]?.st || 0; window.AMB = async (q, at, h) => { H.setH(h); const s = typeof at === 'string' ? wf.G.cells.vale.spots[at] : at; wf.Gm.enterCell('vale', { x: s.x, z: s.z, yaw: 0 }); wf.step(10); CALM(); wf.X.taleTest.ambTick(); const a = wf.X.taleTest.AMB.find(a => a.q === q); const n = a ? a.ents.length : -1; for (const m of (a ? a.ents.slice() : [])) wf.C.kill(m, wf.G.player); wf.step(2); wf.X.taleTest.ambTick(); return n; }; return 1; })()"
+  },
+  {
+   "js": "(async () => { const G = [[\"mags\", \"cellar\", \"guild_cellar\", \"Something on your mind?\", {\"x\": -90, \"z\": 100}, 22, \"The collectors\", \"Send them back\"], [\"sable\", \"quiet\", \"guild_quiet\", \"You look like you are waiting\", \"stones\", 22, \"Your knives\", \"It is Gharro\"], [\"corwin\", \"circle\", \"guild_circle\", \"Is anything troubling the Circle?\", \"stones\", 22, \"The First Spark\", null], [\"rook\", \"company\", \"guild_company\", \"Where is the banner?\", \"raid\", 12, \"Your banner\", null], [\"redd\", \"captains\", \"guild_captains\", \"Trouble at the Cove?\", \"blackwater\", 22, \"Hollow is gone\", \"Split it\"], [\"wright\", \"wrights\", \"guild_wrights\", \"A new keel?\", \"bramble\", 12, \"The black oak\", null]]; const out = {}; for (const [k, h, q, t1, at, hr, t2, ch] of G) { wf.S.fac[h] = 2; await H.go(k, 12); T.btn(t1); H.bye(); const s1 = QS2(q); const n = await AMB(q, at, hr); const s2 = QS2(q); await H.go(k, 12); T.btn(t2); if (ch) T.btn(ch); H.bye(); out[q] = [s1, n, s2, QS2(q)]; } window.T1 = out; return { out, errs: T.errs() }; })()",
+   "wait": 400
+  },
+  {
+   "expect": "Object.values(T1).length === 6 && Object.values(T1).every(([a, n, b, c]) => a === 10 && n >= 3 && b === 20 && c === 100)"
+  },
+  {
+   "js": "(async () => { const C = [[\"uln\", \"comp_uln\", \"wolfden\", 12], [\"gh1\", \"comp_gh1\", \"folly\", 12], [\"brakka\", \"comp_brakka\", \"bristle\", 12], [\"bryn\", \"comp_bryn\", \"dock\", 22], [\"wick\", \"comp_wick\", \"graveyard\", 22], [\"qtam\", \"comp_qtam\", \"sallow\", 22], [\"moth\", \"comp_moth\", \"hollin\", 22], [\"hesk\", \"comp_hesk\", \"shrine\", 12], [\"ysa\", \"comp_ysa\", \"hollowoak\", 12], [\"rose\", \"comp_rose\", \"shoals\", 12], [\"tolland\", \"comp_tolland\", \"gullisle\", 12], [\"prentice\", \"comp_prentice\", \"fortkell\", 12], [\"siv\", \"comp_siv\", \"sealrock\", 22], [\"jonas\", \"comp_jonas\", \"gullisle\", 12]]; const out = {}; for (const [k, q, at, hr] of C) { wf.S.followers = [k]; (wf.S.world.approve = wf.S.world.approve || {})[k] = 20; await H.go(k, 12); const tops = BTNS(); T.btn('Something on your mind?'); H.bye(); const s1 = QS2(q); const n = await AMB(q, at, hr); const s2 = QS2(q); await H.go(k, 12); T.btn('It is done'); H.bye(); out[q] = [s1, n, s2, QS2(q), wf.S.world.approve[k]]; } wf.S.followers = ['finch']; wf.S.world.approve.finch = 20; await H.go('finch', 12); T.btn('Tell me about your father'); H.bye(); await H.go('finch', 12); T.btn('The Wren'); T.btn('Buy her'); H.bye(); await H.go('finch', 12); T.btn('About the Wren'); H.bye(); out.comp_finch = [QS2('comp_finch')]; wf.S.followers = []; window.T2 = out; return { out, errs: T.errs() }; })()",
+   "wait": 500
+  },
+  {
+   "expect": "Object.entries(T2).filter(([q]) => q !== 'comp_finch').every(([q, [a, n, b, c, ap]]) => a === 10 && n >= 1 && b === 20 && c === 100 && ap >= 45) && T2.comp_finch[0] === 100 && !(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 240,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "window.VIEW = (x, z, yaw = Math.PI, pitch = .46, dist = 11) => { H.setH(12); wf.Gm.enterCell('vale', { x, z, yaw }); wf.G.camPitch = pitch; wf.G.camDist = dist; wf.step(40); wf.Gm.render(); const r = wf.G.renderer.info.render; return { at: [x, z], h: +wf.G.cell.hgt(x, z).toFixed(1), tris: r.triangles, calls: r.calls }; }; const S = wf.G.cells.vale.spots; ({ stones: S.stones, wolfden: S.wolfden, bristle: S.bristle, hollin: S.hollin, farmN: S.farmN, islet: S.islet })"
+  },
+  {
+   "js": "const s = wf.G.cells.vale.spots.stones; VIEW(s.x, s.z + 15)",
+   "wait": 350,
+   "shot": "t29_stones.png"
+  },
+  {
+   "js": "const s = wf.G.cells.vale.spots.stones; VIEW(s.x + 14, s.z + 2, -Math.PI / 2, .7, 13)",
+   "wait": 350,
+   "shot": "t29_stones_high.png"
+  },
+  {
+   "js": "const s = wf.G.cells.vale.spots.hollin; VIEW(s.x - 25, s.z - 6)",
+   "wait": 350,
+   "shot": "t29_orchard.png"
+  },
+  {
+   "js": "const s = wf.G.cells.vale.spots.farmN; VIEW(s.x - 3, s.z + 23)",
+   "wait": 350,
+   "shot": "t29_hay_farmN.png"
+  },
+  {
+   "js": "const s = wf.G.cells.vale.spots.farmW; VIEW(s.x - 3, s.z + 23)",
+   "wait": 350,
+   "shot": "t29_hay_farmW.png"
+  },
+  {
+   "js": "const s = wf.G.cells.vale.spots.farmS; VIEW(s.x - 3, s.z + 23)",
+   "wait": 350,
+   "shot": "t29_hay_farmS.png"
+  },
+  {
+   "js": "const s = wf.G.cells.vale.spots.wolfden; H.setH(12); const r = VIEW(s.x, s.z + 14, Math.PI, .6, 13); for (const e of wf.G.ents) if (e.t === 'mob') e.hp = 0; r",
+   "wait": 350,
+   "shot": "t29_wolfden.png"
+  },
+  {
+   "js": "const s = wf.G.cells.vale.spots.bristle; VIEW(s.x, s.z + 12)",
+   "wait": 350,
+   "shot": "t29_bristle.png"
+  },
+  {
+   "js": "const s = wf.G.cells.vale.spots.islet; VIEW(s.x + .5, s.z + 7.5, Math.PI, .5, 10)",
+   "wait": 350,
+   "shot": "t29_islet_south.png"
+  },
+  {
+   "js": "const s = wf.G.cells.vale.spots.islet; VIEW(s.x + 7.5, s.z, -Math.PI / 2, .5, 10)",
+   "wait": 350,
+   "shot": "t29_islet_east.png"
+  },
+  {
+   "js": "const s = wf.G.cells.vale.spots.islet; VIEW(s.x, s.z - 7, 0, .5, 10)",
+   "wait": 350,
+   "shot": "t29_islet_north.png"
+  },
+  {
+   "js": "VIEW(0, 9, Math.PI, .5, 10)",
+   "wait": 350,
+   "shot": "t29_square.png"
+  },
+  {
+   "js": "const s = wf.G.cells.vale.spots.stones; const q = { x: s.x + Math.sin(0) * 8, z: s.z + Math.cos(0) * 8 }; const hit = wf.G.cell.col.resolve(q, .4, wf.G.cell.hgt(q.x, q.z)); ({ hit, errs: T.errs() })"
+  },
+  {
+   "expect": "!(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

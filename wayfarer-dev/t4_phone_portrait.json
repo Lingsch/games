@@ -1,0 +1,133 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  390,
+  844
+ ],
+ "touch": true,
+ "dpr": 2,
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 180,
+ "steps": [
+  {
+   "wait": 2500,
+   "shot": "t4p_title.png"
+  },
+  {
+   "js": "document.querySelector('#title [data-a=neu]').click(); 1",
+   "wait": 2500,
+   "shot": "t4p_create_people.png"
+  },
+  {
+   "js": "(() => { const c = document.querySelector('#modal .card'); if (!c) return 'no card'; const r = c.getBoundingClientRect(); return { card: [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)], vw: innerWidth, vh: innerHeight, fits: r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight, scrollW: c.querySelector('.body').scrollWidth, clientW: c.querySelector('.body').clientWidth }; })()"
+  },
+  {
+   "js": "document.querySelector('#modal [data-a=next]').click(); 1",
+   "wait": 1500,
+   "shot": "t4p_create_look.png"
+  },
+  {
+   "js": "(() => { const c = document.querySelector('#modal .card'); if (!c) return 'no card'; const r = c.getBoundingClientRect(); return { card: [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)], vw: innerWidth, vh: innerHeight, fits: r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight, scrollW: c.querySelector('.body').scrollWidth, clientW: c.querySelector('.body').clientWidth }; })()"
+  },
+  {
+   "js": "document.querySelector('#modal [data-a=next]').click(); 1",
+   "wait": 800,
+   "shot": "t4p_create_calling.png"
+  },
+  {
+   "js": "document.querySelector('#modal [data-a=next]').click(); 1",
+   "wait": 800,
+   "shot": "t4p_create_name.png"
+  },
+  {
+   "js": "document.getElementById('crName').value = 'Thumbs'; document.querySelector('#modal [data-a=next]').click(); 1",
+   "wait": 3000,
+   "shot": "t4p_game.png"
+  },
+  {
+   "expect": "wf.S.name === 'Thumbs' && document.body.classList.contains('touch')"
+  },
+  {
+   "js": "(() => { const out = {}; for (const id of ['bars', 'compass', 'clock', 'menuB', 'stick', 'bAtk', 'bBlk', 'bCast', 'bJmp', 'bSnk', 'bLock', 'hot', 'toasts', 'prompt']) { const el = document.getElementById(id), r = el.getBoundingClientRect(); out[id] = getComputedStyle(el).display === 'none' ? 'hidden' : [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)]; } const ids = Object.keys(out).filter(k => Array.isArray(out[k]) && k !== 'toasts'); const overlaps = []; for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) { const a = out[ids[i]], b = out[ids[j]]; if (a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3]) overlaps.push(ids[i] + ' x ' + ids[j]); } const off = ids.filter(k => out[k][0] < 0 || out[k][1] < 0 || out[k][2] > innerWidth || out[k][3] > innerHeight); return { vw: innerWidth, vh: innerHeight, touch: document.body.classList.contains('touch'), rects: out, overlaps, offscreen: off }; })()"
+  },
+  {
+   "js": "window.T = { errs() { return (window.wfErrors || []).slice(0, 6); } }; const st = document.getElementById('stick'), r = st.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2; const mk = (type, x, y) => { const t = new Touch({ identifier: 7, target: st, clientX: x, clientY: y }); st.dispatchEvent(new TouchEvent(type, { changedTouches: [t], touches: type === 'touchend' ? [] : [t], bubbles: true, cancelable: true })); }; mk('touchstart', cx, cy); mk('touchmove', cx, cy - 50); const z0 = wf.G.player.z; wf.step(120); const moved = Math.hypot(wf.G.player.z - z0); mk('touchend', cx, cy - 50); ({ moved, input: [wf.G.input.mx, wf.G.input.my], errs: T.errs() })",
+   "wait": 1200,
+   "shot": "t4p_walked.png"
+  },
+  {
+   "expect": "Math.hypot(wf.G.player.x - 2, wf.G.player.z - 62) > 6"
+  },
+  {
+   "js": "wf.Gm.enterCell('vale', { x: 0, z: 30, yaw: Math.PI }); wf.step(40); const e = wf.G.ents.filter(e => e.t === 'npc').sort((a, b) => Math.hypot(a.x - wf.G.player.x, a.z - wf.G.player.z) - Math.hypot(b.x - wf.G.player.x, b.z - wf.G.player.z))[0]; if (e) { wf.G.player.x = e.x; wf.G.player.z = e.z + 1.5; wf.G.player.yaw = Math.PI; wf.G.camYaw = 0; wf.step(3); } ({ npc: e && e.key, prompt: document.getElementById('prompt').innerText })",
+   "wait": 1500,
+   "shot": "t4p_prompt.png"
+  },
+  {
+   "js": "(() => { const out = {}; for (const id of ['bars', 'compass', 'clock', 'menuB', 'stick', 'bAtk', 'bBlk', 'bCast', 'bJmp', 'bSnk', 'bLock', 'hot', 'toasts', 'prompt']) { const el = document.getElementById(id), r = el.getBoundingClientRect(); out[id] = getComputedStyle(el).display === 'none' ? 'hidden' : [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)]; } const ids = Object.keys(out).filter(k => Array.isArray(out[k]) && k !== 'toasts'); const overlaps = []; for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) { const a = out[ids[i]], b = out[ids[j]]; if (a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3]) overlaps.push(ids[i] + ' x ' + ids[j]); } const off = ids.filter(k => out[k][0] < 0 || out[k][1] < 0 || out[k][2] > innerWidth || out[k][3] > innerHeight); return { vw: innerWidth, vh: innerHeight, touch: document.body.classList.contains('touch'), rects: out, overlaps, offscreen: off }; })()"
+  },
+  {
+   "js": "document.getElementById('prompt').click(); wf.G.menu",
+   "wait": 800,
+   "shot": "t4p_talk.png"
+  },
+  {
+   "js": "(() => { const c = document.querySelector('#modal .card'); if (!c) return 'no card'; const r = c.getBoundingClientRect(); return { card: [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)], vw: innerWidth, vh: innerHeight, fits: r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight, scrollW: c.querySelector('.body').scrollWidth, clientW: c.querySelector('.body').clientWidth }; })()"
+  },
+  {
+   "js": "const b = [...document.querySelectorAll('#modal button')].find(b => b.textContent.includes('Goodbye')); if (b) b.click(); document.getElementById('menuB').click(); wf.G.menu",
+   "wait": 800,
+   "shot": "t4p_menu_pack.png"
+  },
+  {
+   "js": "(() => { const c = document.querySelector('#modal .card'); if (!c) return 'no card'; const r = c.getBoundingClientRect(); return { card: [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)], vw: innerWidth, vh: innerHeight, fits: r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight, scrollW: c.querySelector('.body').scrollWidth, clientW: c.querySelector('.body').clientWidth }; })()"
+  },
+  {
+   "js": "document.querySelector('#modal .rows .row').click(); 1",
+   "wait": 500,
+   "shot": "t4p_menu_item.png"
+  },
+  {
+   "js": "document.querySelector('#modal [data-a=tab][data-id=skills]').click(); 1",
+   "wait": 500,
+   "shot": "t4p_menu_skills.png"
+  },
+  {
+   "js": "document.querySelector('#modal [data-a=tab][data-id=map]').click(); 1",
+   "wait": 800,
+   "shot": "t4p_menu_map.png"
+  },
+  {
+   "js": "document.querySelector('#modal [data-a=tab][data-id=system]').click(); 1",
+   "wait": 500,
+   "shot": "t4p_menu_system.png"
+  },
+  {
+   "js": "document.querySelector('#modal [data-a=close]').click(); wf.Gm.enterCell('in_inn'); wf.step(20); 1",
+   "wait": 1500,
+   "shot": "t4p_inn.png"
+  },
+  {
+   "js": "const e = wf.G.ents.find(e => e.key === 'marta'); if (e) wf.X.talk(e); const b = [...document.querySelectorAll('#modal button')].find(b => b.textContent.includes('Trade')); if (b) b.click(); !!b",
+   "wait": 800,
+   "shot": "t4p_barter.png"
+  },
+  {
+   "js": "(() => { const c = document.querySelector('#modal .card'); if (!c) return 'no card'; const r = c.getBoundingClientRect(); return { card: [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)], vw: innerWidth, vh: innerHeight, fits: r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight, scrollW: c.querySelector('.body').scrollWidth, clientW: c.querySelector('.body').clientWidth }; })()"
+  },
+  {
+   "js": "document.querySelector('#modal [data-a=close]').click(); wf.R.addItem('lockpick', 3); wf.X.lockpick({ name: 'Test Chest' }, { lvl: 1 }, () => {}); 1",
+   "wait": 800,
+   "shot": "t4p_lockpick.png"
+  },
+  {
+   "js": "(() => { const c = document.querySelector('#modal .card'); if (!c) return 'no card'; const r = c.getBoundingClientRect(); return { card: [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)], vw: innerWidth, vh: innerHeight, fits: r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight, scrollW: c.querySelector('.body').scrollWidth, clientW: c.querySelector('.body').clientWidth }; })()"
+  },
+  {
+   "js": "({ errs: T.errs() })"
+  },
+  {
+   "expect": "!(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

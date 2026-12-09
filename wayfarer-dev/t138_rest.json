@@ -1,0 +1,79 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 300,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "window.JUMP = () => { T.key('Space', 1); wf.step(1); T.key('Space', 0); wf.step(1); };\nwindow.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); };\nwindow.UP = (x, z, hgt) => { H.setH(12); wf.Gm.enterCell('vale', { x, z, yaw: 0 }); wf.step(20); CALM(); const p = wf.G.player; p.y = wf.G.cell.hgt(p.x, p.z) + hgt; p.grounded = false; p.vy = 0; p.vx = p.vz = 0; p.st = wf.R.maxSt(); return p; };\nwindow.GS = () => { const p = wf.G.player; return { glide: !!p.glide, y: +(p.y - wf.G.cell.hgt(p.x, p.z)).toFixed(1), vy: +p.vy.toFixed(1), d: +(p.glideD || 0).toFixed(1), st: +p.st.toFixed(0), at: [+p.x.toFixed(0), +p.z.toFixed(0)] }; };\n1"
+  },
+  {
+   "js": "window.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.team !== 'summon' && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); }; window.BTNS = () => [...document.querySelectorAll('#modal button')].map(x => x.textContent.trim()); window.TT = []; { const t0 = wf.X.toast; wf.X.toast = (m, k) => { TT.push(String(m)); return t0?.(m, k); }; } window.DOOR = to => wf.G.cells.vale.objs.find(o => o.kind === 'door' && o.to === to); window.USE = ob => { wf.G.focus = { ob }; wf.Gm.interact(); wf.step(3); }; 1"
+  },
+  {
+   "js": "window.QS = k => (wf.S.quests[k] || {}).st || 0; 1"
+  },
+  {
+   "js": "(() => { H.setH(12); const s = wf.G.cells.vale.spots['ironwater']; wf.Gm.enterCell('vale', { x: s.x + (20), z: s.z + (-4), yaw: 0 }); wf.step(25); CALM(); wf.G.camYaw = -1.57; wf.G.camPitch = 0.18; wf.G.camDist = 13; wf.step(4); wf.Gm.render(); return { land: wf.X.playerLand(), e: T.errs() }; })()",
+   "wait": 300,
+   "shot": "t138_ironwater.png"
+  },
+  {
+   "js": "(() => { H.setH(12); const s = wf.G.cells.vale.spots['ironwater']; wf.Gm.enterCell('vale', { x: s.x + (-22), z: s.z + (14), yaw: 0 }); wf.step(25); CALM(); wf.G.camYaw = 1.2; wf.G.camPitch = 0.05; wf.G.camDist = 12; wf.step(4); wf.Gm.render(); return { land: wf.X.playerLand(), e: T.errs() }; })()",
+   "wait": 300,
+   "shot": "t138_tower.png"
+  },
+  {
+   "js": "(() => { H.setH(12); const s = wf.G.cells.vale.spots['itzala']; wf.Gm.enterCell('vale', { x: s.x + (0), z: s.z + (30), yaw: 0 }); wf.step(25); CALM(); wf.G.camYaw = 0; wf.G.camPitch = 0.3; wf.G.camDist = 14; wf.step(4); wf.Gm.render(); return { land: wf.X.playerLand(), e: T.errs() }; })()",
+   "wait": 300,
+   "shot": "t138_itzala.png"
+  },
+  {
+   "js": "(() => { H.setH(20); const s = wf.G.cells.vale.spots['cragholm']; wf.Gm.enterCell('vale', { x: s.x + (6), z: s.z + (12), yaw: 0 }); wf.step(25); CALM(); wf.G.camYaw = 0.5; wf.G.camPitch = 0.12; wf.G.camDist = 14; wf.step(4); wf.Gm.render(); return { land: wf.X.playerLand(), e: T.errs() }; })()",
+   "wait": 300,
+   "shot": "t138_cragholm.png"
+  },
+  {
+   "js": "(() => { H.setH(12); const s = wf.G.cells.vale.spots['gullsend']; wf.Gm.enterCell('vale', { x: s.x + (40), z: s.z + (30), yaw: 0 }); wf.step(25); CALM(); wf.G.camYaw = 2.2; wf.G.camPitch = 0.2; wf.G.camDist = 12; wf.step(4); wf.Gm.render(); return { land: wf.X.playerLand(), e: T.errs() }; })()",
+   "wait": 300,
+   "shot": "t138_coast.png"
+  },
+  {
+   "js": "(() => { H.setH(12); const c = wf.G.cells.vale, p = wf.G.player; const res = []; for (const h of c.heavy.slice(0, 6)) { const sx = Math.sin(h.yaw), cz2 = Math.cos(h.yaw); wf.Gm.enterCell('vale', { x: h.x0 - sx * 1.25, z: h.z0 - cz2 * 1.25, yaw: h.yaw }); wf.step(8); CALM(); const x0 = h.x, z0 = h.z; let n = 0; while (n++ < 70) { p.x = h.x - sx * 1.25; p.z = h.z - cz2 * 1.25; p.yaw = h.yaw; wf.G.camYaw = h.yaw + Math.PI; T.key('KeyW', 1); wf.step(1); } T.key('KeyW', 0); res.push(+Math.hypot(h.x - x0, h.z - z0).toFixed(2)); } const h = c.heavy[0]; window.G1 = { heavy: c.heavy.length, moved: Math.max(...res), res, mesh: !!h.mesh, pushed: wf.S.stats.pushed || 0, saved: Object.keys(wf.S.world.moved || {}).some(k => k.startsWith('hv_')), plat: !!h.plat }; return { ...G1, e: T.errs() }; })()"
+  },
+  {
+   "expect": "G1.heavy >= 5 && G1.mesh && G1.moved > .5 && G1.pushed >= 1 && G1.saved && !(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "(async () => { const PL = await import('/wayfarer/js/places.js'); const p = wf.G.player; const key = Object.keys(PL.BUILDINGS).find(k => PL.BUILDINGS[k].kind === 'inn'); wf.Gm.enterCell('in_' + key, { back: { x: 0, z: 30, yaw: 0 } }); wf.step(8); CALM(); const c = wf.G.cell; const L = (c.pots || []).filter(o => o.id.includes('_lift')); window.G2 = { cell: c.id, lift: L.length }; const o = L[0]; if (o) { p.x = o.x; p.z = o.z + 1; p.act = null; wf.G.focus = null; wf.Gm.interact(); wf.step(12); G2.held = p.carry === o; T.key('KeyK', 1); wf.step(3); T.key('KeyK', 0); wf.step(3); G2.down = !p.carry; } return { ...G2, e: T.errs() }; })()"
+  },
+  {
+   "expect": "G2.lift >= 1 && G2.held && G2.down && !(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "(async () => { const Cm = await import('/wayfarer/js/combat.js'); const p = wf.G.player; H.setH(12); wf.Gm.enterCell('vale', { x: 60, z: 140, yaw: 0 }); wf.step(8); CALM(); p.hp = 99999; const a = wf.Gm.spawnMob('banditbow', p.x, p.z + 3, {}); a.hostilePC = true; a.ai.tgt = p; a.hpMax = a.hp = 900; let mx = 0; for (let i = 0; i < 120; i++) { p.x = 60; p.z = 140; wf.step(1); mx = Math.max(mx, Math.hypot(a.x - p.x, a.z - p.z)); } CALM(); const ws = [0, 1, 2].map(i => { const w = wf.Gm.spawnMob('wolf', p.x + 4 + i, p.z + 4 - i, {}); w.hostilePC = true; w.ai.tgt = p; w.hpMax = w.hp = 900; return w; }); const start = ws.map(w => Math.atan2(w.x - p.x, w.z - p.z)); let circ = 0; for (let i = 0; i < 200; i++) { p.x = 60; p.z = 140; wf.step(1); if (ws.some(w => w.circ)) circ = 1; } CALM(); const b = wf.Gm.spawnMob('bear', p.x + 3, p.z, {}); b.hostilePC = true; const thick = (b.def.hp || 0) >= 160; const h0 = b.hp; Cm.damage(p, b, 40, { el: 'phys', melee: true }); const d1 = h0 - b.hp; b.stun = 2; const h1 = b.hp; Cm.damage(p, b, 40, { el: 'phys', melee: true }); const d2 = h1 - b.hp; window.G3 = { mx: +mx.toFixed(1), circ, thick, bearHp: b.def.hp, d1: +d1.toFixed(1), d2: +d2.toFixed(1) }; p.hp = wf.R.maxHp(); return { ...G3, e: T.errs() }; })()"
+  },
+  {
+   "expect": "G3.mx > 4.5 && G3.circ === 1 && (!G3.thick || G3.d2 > G3.d1 * 1.5) && !(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "(() => { const p = wf.G.player; wf.S.opts.noDelve = false; wf.S.lvl = 12; p.dead = false; p.hp = wf.R.maxHp(); CALM(); wf.Gm.enterCell('vale', { x: 0, z: 30, yaw: 0 }); wf.step(3); wf.Gm.enterCell('emberdeep', { back: { x: 0, z: 30, yaw: 0 } }); wf.step(8); const path = [wf.G.cell.id]; const go = () => { const c = wf.G.cell, o = c.objs.find(o => o.kind === 'door' && o.name.startsWith('Down')); if (!o) return false; for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead) wf.C.kill(e, p); wf.step(2); p.x = o.x; p.z = o.z; p.act = null; wf.G.focus = { ob: o }; (window.DG2 = window.DG2 || []).push({ menu: wf.G.menu || null, dead: !!p.dead, carry: !!p.carry, to: o.to, deep: !!o.deep, mini: wf.G.ents.filter(e => e.mini && !e.dead).length, tt: TT.slice(-2) }); wf.Gm.interact(); wf.step(8); DG2[DG2.length - 1].tt2 = TT.slice(-2); path.push(wf.G.cell.id); return true; }; let n = 0; while (wf.G.cell.id !== 'emberdeep' && n++ < 5) go(); const lord = wf.G.ents.find(e => e.mk === 'emberlord' && !e.dead); const had = !!lord; if (lord) wf.C.kill(lord, p); wf.step(5); window.G4 = { path, had, ember: wf.R.itemCount('x_livingember'), delved: !!(wf.S.world.delved || {}).emberdeep }; wf.S.opts.noDelve = true; return { ...G4, DG2: (window.DG2 || []).slice(0, 2), e: T.errs() }; })()"
+  },
+  {
+   "expect": "G4.path.join(',') === 'emberdeep_d1,emberdeep_d2,emberdeep' && G4.had && G4.delved && !(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

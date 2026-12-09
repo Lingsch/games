@@ -1,0 +1,73 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 300,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "window.JUMP = () => { T.key('Space', 1); wf.step(1); T.key('Space', 0); wf.step(1); };\nwindow.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); };\nwindow.UP = (x, z, hgt) => { H.setH(12); wf.Gm.enterCell('vale', { x, z, yaw: 0 }); wf.step(20); CALM(); const p = wf.G.player; p.y = wf.G.cell.hgt(p.x, p.z) + hgt; p.grounded = false; p.vy = 0; p.vx = p.vz = 0; p.st = wf.R.maxSt(); return p; };\nwindow.GS = () => { const p = wf.G.player; return { glide: !!p.glide, y: +(p.y - wf.G.cell.hgt(p.x, p.z)).toFixed(1), vy: +p.vy.toFixed(1), d: +(p.glideD || 0).toFixed(1), st: +p.st.toFixed(0), at: [+p.x.toFixed(0), +p.z.toFixed(0)] }; };\n1"
+  },
+  {
+   "js": "window.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.team !== 'summon' && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); }; window.BTNS = () => [...document.querySelectorAll('#modal button')].map(x => x.textContent.trim()); window.TT = []; { const t0 = wf.X.toast; wf.X.toast = (m, k) => { TT.push(String(m)); return t0?.(m, k); }; } window.DOOR = to => wf.G.cells.vale.objs.find(o => o.kind === 'door' && o.to === to); window.USE = ob => { wf.G.focus = { ob }; wf.Gm.interact(); wf.step(3); }; 1"
+  },
+  {
+   "js": "window.QS = k => (wf.S.quests[k] || {}).st || 0; 1"
+  },
+  {
+   "js": "(() => { wf.Gm.enterCell('vale', { x: 0, z: 30, yaw: 0 }); wf.step(10); CALM(); wf.S.lvl = 10; wf.S.gold = 100; wf.S.world.flags.westRuin = 1; wf.X.questTick(5); wf.X.questTick(5); const s = wf.S.world.saga; window.ST = wf.X.sagaTest; window.Z = { on: !!wf.S.world.flags.sagaOn, gen: s && s.gen.length, kinds: s && s.gen.map(g => g.kind), pw: s && s.power.west, board: wf.X.boardItems().length }; return { ...Z, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "Z.on && Z.gen >= 1 && Z.pw >= 1 && Z.board >= 2 && !(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "(() => { const r = ST.addGen(ST.makeRaid('west')); r.town = 'halwick'; r.at = 'halwick'; r.land = 'vale'; wf.S.quests[r.id] = { st: 10 }; const sp = wf.G.cells.vale.spots.halwick || { x: 0, z: 2 }; wf.Gm.enterCell('vale', { x: sp.x, z: sp.z + 5, yaw: 0 }); wf.step(5); CALM(); ST.genTick(); const a = ST.ACT.get(r.id) || []; const n = a.length, names = a.map(m => m.name); const g0 = wf.S.gold; for (const m of a) wf.C.kill(m, wf.G.player); wf.step(3); ST.genTick(); window.Z2 = { n, names, st: QS(r.id), paid: wf.S.gold - g0, held: !(wf.S.world.saga.towns.halwick || {}).fallen }; return { ...Z2, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "Z2.n === 6 && Z2.st === 100 && Z2.paid > 0 && Z2.held && !(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "(async () => { const P = await import('/wayfarer/js/people.js'); const s = wf.S.world.saga; for (let i = 0; i < 2; i++) { const r = ST.addGen(ST.makeRaid('west')); r.town = 'halwick'; r.at = 'halwick'; r.until = -1; wf.S.quests[r.id] = { st: 10 }; ST.newDay(); } const t = s.towns.halwick; const rt = s.gen.find(g => g.kind === 'retake' && g.town === 'halwick'); const gone = !!(P.whereIs(P.NPCS.nan, 12) || {}).gone; wf.S.quests[rt.id] = { st: 10 }; const sp = wf.G.cells.vale.spots.halwick || { x: 0, z: 2 }; wf.Gm.enterCell('vale', { x: sp.x, z: sp.z + 5, yaw: 0 }); wf.step(5); CALM(); ST.genTick(); const a = ST.ACT.get(rt.id) || []; for (const m of a) wf.C.kill(m, wf.G.player); wf.step(3); ST.genTick(); window.Z3 = { fell: t.fallen === 0 && t.hits === 0, rt: !!rt, gone, n: a.length, st: QS(rt.id), back: !(P.whereIs(P.NPCS.nan, 12) || {}).gone }; return { ...Z3, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "Z3.rt && Z3.gone && Z3.n === 7 && Z3.st === 100 && Z3.fell && Z3.back && !(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "(async () => { const f = ST.addGen({ kind: 'fetch', land: 'vale', town: 'halwick', giver: 'nan', item: 'f_fish', n: 2, name: 'Nan Needs Fish', text: 'Nan needs 2 fish.', done: 'I brought Nan fish.', reward: 90 }); ST.take(f); wf.R.addItem ? wf.R.addItem('f_fish', 2) : null; const L = ST.addGen({ kind: 'letter', land: 'vale', town: 'halwick', giver: 'nan', to: 'ada', name: 'A Letter for Ada', text: 'Carry it.', back: 'Back to Nan.', done: 'Carried.', reward: 60 }); ST.take(L); const hasL = (wf.S.inv || []).some ? JSON.stringify(wf.S.inv).includes('x_sagaletter') : null; await H.go('nan', 12); const b1 = BTNS(); T.btn('About what you asked'); H.bye(); const fs = QS(f.id); await H.go('ada', 12); const b2 = BTNS(); T.btn('A letter for you'); H.bye(); const ls = QS(L.id); await H.go('nan', 12); T.btn('About what you asked'); H.bye(); window.Z4 = { b1, b2, fs, ls, ls2: QS(L.id), hasL }; return { ...Z4, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "Z4.fs === 100 && Z4.ls === 20 && Z4.ls2 === 100 && Z4.b2.some(b => b.includes('A letter for you')) && !(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "(() => { const k = ST.addGen(ST.makeSkirmish('north')); k.at = 'bramble'; wf.S.quests[k.id] = { st: 10 }; const sp = wf.G.cells.vale.spots.bramble; wf.Gm.enterCell('vale', { x: sp.x, z: sp.z + 5, yaw: 0 }); wf.step(5); CALM(); ST.genTick(); const b = BTNS(); T.btn('Fight for'); wf.step(2); const allies = wf.G.ents.filter(e => e.team === 'summon' && !e.dead).length; ST.genTick(); const a = ST.ACT.get(k.id) || []; for (const m of a) wf.C.kill(m, wf.G.player); wf.step(3); ST.genTick(); window.Z5 = { b, allies, n: a.length, st: QS(k.id), held: wf.S.world.saga.control.bramble }; return { ...Z5, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "Z5.b.length >= 3 && Z5.allies >= 2 && Z5.n === 5 && Z5.st === 100 && !!Z5.held && !(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "(async () => { const t = ST.addGen(ST.makeTreasure('vale')); t.at = 'wolfden'; ST.take(t); const sp = wf.G.cells.vale.spots.wolfden; const g0 = wf.S.gold; wf.Gm.enterCell('vale', { x: sp.x, z: sp.z, yaw: 0 }); wf.step(5); CALM(); ST.genTick(); const tr = QS(t.id), tg = wf.S.gold - g0; wf.S.world.saga.heat = 60; H.fix(0, () => ST.genTick()); const hunt = (ST.ACT.get('hunt') || []).length; for (const m of ST.ACT.get('hunt') || []) wf.C.kill(m, wf.G.player); wf.step(2); ST.genTick(); const beat = wf.S.stats.huntersBeaten; CALM(); wf.S.world.saga.merchant = { town: 'halwick', day: Math.floor(wf.S.clock / 1440) + 1 }; await H.go('nan', 12); const nb = BTNS(); T.btn('The travelling merchant'); const wares = BTNS(); H.bye(); window.Z6 = { tr, tg, hunt, beat, nb, wares }; return { ...Z6, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "Z6.tr === 100 && Z6.tg > 0 && Z6.hunt >= 2 && Z6.beat === 1 && !(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "(() => { const s = wf.S.world.saga; let mx = 0; for (let i = 0; i < 30; i++) { wf.S.clock += 1440; wf.X.questTick(5); mx = Math.max(mx, s.gen.length); } wf.X.board(); const bt = document.getElementById('modal').innerText.slice(0, 300); H.bye(); const jl = wf.X.workList().length; window.Z7 = { mx, n: s.n, kinds: [...new Set(s.gen.map(g => g.kind))], towns: Object.keys(s.towns).filter(t => s.towns[t].fallen), bt, jl, pw: s.power.west }; return { ...Z7, errs: T.errs() }; })()",
+   "shot": "t128_board.png"
+  },
+  {
+   "expect": "Z7.mx < 80 && Z7.n > 20 && Z7.pw > 25 && Z7.bt.length > 20 && !(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 300,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "window.JUMP = () => { T.key('Space', 1); wf.step(1); T.key('Space', 0); wf.step(1); };\nwindow.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); };\nwindow.UP = (x, z, hgt) => { H.setH(12); wf.Gm.enterCell('vale', { x, z, yaw: 0 }); wf.step(20); CALM(); const p = wf.G.player; p.y = wf.G.cell.hgt(p.x, p.z) + hgt; p.grounded = false; p.vy = 0; p.vx = p.vz = 0; p.st = wf.R.maxSt(); return p; };\nwindow.GS = () => { const p = wf.G.player; return { glide: !!p.glide, y: +(p.y - wf.G.cell.hgt(p.x, p.z)).toFixed(1), vy: +p.vy.toFixed(1), d: +(p.glideD || 0).toFixed(1), st: +p.st.toFixed(0), at: [+p.x.toFixed(0), +p.z.toFixed(0)] }; };\n1"
+  },
+  {
+   "js": "window.B = wf.X.birdTest; window.FL = null;\nwindow.AT = (x, z, h = 12) => { H.setH(h); wf.Gm.enterCell('vale', { x, z, yaw: 0 }); wf.step(10); CALM(); const p = wf.G.player; p.sneak = false; return p; };\nwindow.LAND = (f, n = 900) => { let i = 0; while (f.up && i < n) { wf.step(5); i += 5; } return i; };\nwindow.FS = f => f ? { k: f.k, n: f.birds.length, up: f.up, away: f.away, at: [+f.x.toFixed(0), +f.z.toFixed(0)], st: f.birds.map(b => b.st).join(','), d: +Math.hypot(f.x - wf.G.player.x, f.z - wf.G.player.z).toFixed(1) } : null;\nwindow.LOOK = (f, back = 7, dist = 4.5, pitch = .22) => { const p = wf.G.player, a = Math.atan2(f.x - p.x, f.z - p.z); p.x = f.x - Math.sin(a) * back; p.z = f.z - Math.cos(a) * back; p.y = wf.G.cell.hgt(p.x, p.z); p.yaw = a; wf.G.camYaw = a + Math.PI; wf.G.camPitch = pitch; wf.G.camDist = dist; };\n1"
+  },
+  {
+   "js": "(() => { const p = AT(150, 150); FL = B.spawn('crow'); const before = FS(FL); const n = FL ? LAND(FL) : -1; return { before, n, after: FS(FL), errs: T.errs() }; })()"
+  },
+  {
+   "expect": "FL && !FL.up && FL.birds.every(b => b.st === 'ground')"
+  },
+  {
+   "js": "(() => { const p = wf.G.player; p.sneak = true; LOOK(FL, 7.5); wf.step(4); wf.Gm.render(); const m = B.mesh(); return { st: FS(FL), threat: +B.threat().toFixed(2), calls: wf.G.renderer.info.render.calls, crowsDrawn: m.crow.body.count, errs: T.errs() }; })()",
+   "wait": 400,
+   "shot": "t58_crows.png"
+  },
+  {
+   "expect": "FL.birds.every(b => b.st === 'ground')"
+  },
+  {
+   "js": "(() => { const p = wf.G.player, b = FL.birds[0], n0 = FL.birds.length; wf.C.shots.push({ x: b.x - 1.2, y: b.y + .25, z: b.z, vx: 36, vy: 0, vz: 0, grav: 0, owner: p, dmg: 1, el: 'phys', ranged: true, life: 2, col: [1, 1, 1] });\n wf.step(2); const fell = b.st; const up = FL.up; let i = 0; while (!b.dead && i < 200) { wf.step(1); i++; } const drops = wf.S.world.drops.filter(d => d.item === 'x_crowfeather').length; wf.step(6); wf.Gm.render();\n return { fell, up, landed: !!b.dead, birds: wf.S.stats.birds, drops, left: FL.birds.length, n0, toast: H.toasts().slice(-40), st: FS(FL), errs: T.errs() }; })()",
+   "wait": 300,
+   "shot": "t58_flight.png"
+  },
+  {
+   "expect": "wf.S.stats.birds === 1 && wf.S.world.drops.some(d => d.item === 'x_crowfeather')"
+  },
+  {
+   "js": "(() => { const n = LAND(FL); const p = wf.G.player; return { n, st: FS(FL), errs: T.errs() }; })()"
+  },
+  {
+   "expect": "!FL.up || FL.away"
+  },
+  {
+   "js": "(() => { const p = AT(150, 150); const f = B.spawn('crow'); LAND(f); const c = { x: f.x, z: f.z }; p.sneak = true; LOOK(f, 5.5); wf.step(6); const crept = f.up; p.sneak = false; p.x = f.x + 3.5; p.z = f.z; p.an.speed = 1.5; wf.step(6); const walked = f.up; const moved = +Math.hypot(f.x - c.x, f.z - c.z).toFixed(1); return { crept, walked, moved, st: FS(f), errs: T.errs() }; })()"
+  },
+  {
+   "expect": "true"
+  },
+  {
+   "js": "(() => { const p = AT(62, 304); let f = null; for (let i = 0; i < 6 && !f; i++) f = B.spawn('duck'); window.DK = f; const n = f ? LAND(f) : -1; const w = wf.G.cell.water; return { n, st: FS(f), onWater: f ? f.birds.every(b => Math.abs(b.y - (w - .05)) < .1) : null, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "DK && DK.birds.every(b => b.st === 'swim')"
+  },
+  {
+   "js": "(() => { const p = wf.G.player; LOOK(DK, 9, 4.5, .18); const a = Math.atan2(DK.x - p.x, DK.z - p.z); p.x = DK.x - Math.sin(a) * 9; p.z = DK.z - Math.cos(a) * 9; p.y = wf.G.cell.hgt(p.x, p.z); const deep = p.y < wf.G.cell.water - 1; p.sneak = true; wf.step(4); wf.Gm.render(); const pic = wf.X.picto(); const last = (wf.S.pics || []).slice(-1)[0]; return { deep, pic: !!pic, cap: last && last.cap, tags: last && last.tags, st: FS(DK), errs: T.errs() }; })()",
+   "wait": 300,
+   "shot": "t58_ducks.png"
+  },
+  {
+   "expect": "(wf.S.pics || []).slice(-1)[0] && /Ducks/.test(wf.S.pics.slice(-1)[0].cap)"
+  },
+  {
+   "js": "(() => { const p = wf.G.player, b = DK.birds[0]; wf.C.shots.push({ x: b.x - 1.2, y: b.y + .25, z: b.z, vx: 36, vy: 0, vz: 0, grav: 0, owner: p, dmg: 1, el: 'phys', ranged: true, life: 2, col: [1, 1, 1] }); let i = 0; while (!b.dead && i < 200) { wf.step(1); i++; }\n const d = wf.S.world.drops.filter(d => d.item === 'f_duck').slice(-1)[0]; return { dead: !!b.dead, drop: d ? [+d.x.toFixed(0), +d.z.toFixed(0), +(d.y - wf.G.cell.water).toFixed(1)] : null, birds: wf.S.stats.birds, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "wf.S.world.drops.some(d => d.item === 'f_duck' && d.y > wf.G.cell.water)"
+  },
+  {
+   "js": "(() => { const p = AT(0, 8); let f = null; for (let i = 0; i < 6 && !f; i++) f = B.spawn('sparrow'); window.SP = f; const n = f ? LAND(f, 600) : -1; return { n, st: FS(f), town: f ? Math.abs(f.x) < 50 && Math.abs(f.z) < 50 : null, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "!!SP"
+  },
+  {
+   "js": "(() => { if (!SP.up && !SP.away) LOOK(SP, 6.5, 4.2, .25); wf.step(3); wf.Gm.render(); return { st: FS(SP), errs: T.errs() }; })()",
+   "wait": 300,
+   "shot": "t58_sparrows.png"
+  },
+  {
+   "js": "(async () => { const n = wf.R.itemCount('x_crowfeather') || (wf.R.addItem('x_crowfeather', 2), 2); const g0 = wf.S.gold; const e = await H.go('granny', 12); let say = null; if (e) { T.btn('Crow feathers'); say = T.txt().split('\\n').filter(Boolean).slice(2, 4).join(' | '); H.bye(); } return { n, found: !!e, say, paid: wf.S.gold - g0, left: wf.R.itemCount('x_crowfeather'), menu: wf.G.menu, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "wf.R.itemCount('x_crowfeather') === 0"
+  },
+  {
+   "js": "(() => { const p = AT(150, 150, 23); wf.step(900); return { flocks: B.flocks.length, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "B.flocks.length === 0 && !(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

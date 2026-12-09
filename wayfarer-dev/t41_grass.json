@@ -1,0 +1,56 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 240,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "(async () => { window.W = await import('/wayfarer/js/world.js'); window.GC = () => wf.G.cell.group.children.filter(o => o.isInstancedMesh).map(o => o.count); return typeof W.cutGrass; })()"
+  },
+  {
+   "js": "H.setH(12); wf.Gm.enterCell('vale', { x: 120, z: 140, yaw: 0 }); wf.step(30); for (const e of wf.G.ents.slice()) if (e.t === 'mob') wf.Gm.removeEnt(e); const p = wf.G.player; ({ weapon: wf.S.eq.weapon, counts: GC(), has: typeof W.cutGrass, errs: T.errs() })"
+  },
+  {
+   "expect": "typeof W.cutGrass === 'function'"
+  },
+  {
+   "js": "const p = wf.G.player; const before = GC(); const cut = W.cutGrass(p.x, p.z, 6); wf.step(3); const after = GC(); const again = W.cutGrass(p.x, p.z, 6).length; ({ cut: cut.length, first: cut[0] && cut[0].map(v => +v.toFixed(1)), before, after, again, errs: T.errs() })"
+  },
+  {
+   "expect": "W.cutGrass(wf.G.player.x, wf.G.player.z, 6).length === 0"
+  },
+  {
+   "js": "const p = wf.G.player; wf.Gm.enterCell('vale', { x: 150, z: 150, yaw: 0 }); wf.step(20); for (const e of wf.G.ents.slice()) if (e.t === 'mob') wf.Gm.removeEnt(e); const c0 = GC(), d0 = wf.S.world.drops.length; let swings = 0; const mr = Math.random; Math.random = () => .01; try { for (let k = 0; k < 10; k++) { T.key('KeyW', 1); wf.step(20); T.key('KeyW', 0); T.swing(1, 24); swings++; } } finally { Math.random = mr; } wf.step(5); wf.G.camPitch = .5; wf.G.camDist = 7; wf.step(5); ({ swings, counts: [c0, GC()], drops: [d0, wf.S.world.drops.length], coins: wf.S.world.drops.slice(d0).map(d => d.item + 'x' + d.n), errs: T.errs() })",
+   "wait": 400,
+   "shot": "t41_grass.png"
+  },
+  {
+   "expect": "wf.S.world.drops.length > 0 && !(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "const p = wf.G.player; wf.S.clock += 1440; wf.step(5); p.x += 9; wf.step(5); const n = W.cutGrass(p.x - 9, p.z, 8).length; ({ regrownTuftsCutAgain: n, errs: T.errs() })"
+  },
+  {
+   "expect": "!(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "wf.Gm.enterCell('in_inn'); wf.step(10); T.swing(2, 24); wf.Gm.enterCell('vale', { x: 150, z: 150, yaw: 0 }); wf.step(10); ({ cell: wf.G.cell.id, errs: T.errs() })"
+  },
+  {
+   "expect": "!(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

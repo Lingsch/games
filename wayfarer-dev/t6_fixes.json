@@ -1,0 +1,127 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  900,
+  560
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 150,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "const c = wf.G.cells.vale, k = {}; for (const o of c.objs) if (o.kind === 'plant') { const key = o.plant.kind + (o.owner ? ':' + o.owner : ''); k[key] = (k[key] || 0) + 1; } ({ k, graveyardBloom: c.objs.filter(o => o.kind === 'plant' && String(o.id).startsWith('gyb')).length })"
+  },
+  {
+   "expect": "wf.G.cells.vale.objs.some(o => o.kind === 'plant' && o.plant.kind === 'turnip' && o.owner === 'hartley') && wf.G.cells.vale.objs.filter(o => o.kind === 'plant' && String(o.id).startsWith('gyb')).length >= 5"
+  },
+  {
+   "js": "const setH = h => { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }; setH(12); const o = wf.G.cells.vale.objs.find(o => o.kind === 'plant' && o.plant.kind === 'turnip'); wf.Gm.enterCell('vale', { x: o.x, z: o.z + 1.2, yaw: Math.PI }); wf.step(8); const pr = document.getElementById('prompt').innerText; const b0 = wf.S.bounty; T.key('KeyE', 1); T.key('KeyE', 0); wf.step(20); ({ prompt: pr, turnips: wf.R.itemCount('f_turnip'), bounty: wf.S.bounty - b0, stolen: (wf.S.inv.find(i => i.id === 'f_turnip') || {}).s, hartleyDist: (() => { const h = wf.G.ents.find(e => e.key === 'hartley'); return h && Math.round(Math.hypot(h.x - o.x, h.z - o.z)); })() })",
+   "wait": 1200,
+   "shot": "t6_turnip_field.png"
+  },
+  {
+   "expect": "wf.R.itemCount('f_turnip') >= 1"
+  },
+  {
+   "js": "wf.S.bounty = 0; wf.Gm.clearCrime(); wf.Gm.enterCell('vale', { x: 2, z: -100, yaw: Math.PI }); wf.G.camYaw = 0; wf.step(5); T.key('KeyW', 1); let stuck = 0, last = wf.G.player.z; for (let i = 0; i < 260; i++) { wf.step(1); if (Math.abs(wf.G.player.z - last) < .01) stuck++; last = wf.G.player.z; } T.key('KeyW', 0); ({ z: wf.G.player.z, x: wf.G.player.x, stuck })"
+  },
+  {
+   "expect": "wf.G.player.z < -135"
+  },
+  {
+   "js": "wf.S.world.unlocked.d_cotD = 1; wf.Gm.enterCell('in_cotD'); wf.step(5); const o = wf.G.cell.objs.find(o => o.kind === 'item' && o.item === 'x_necklace'); const p = wf.G.player; p.x = o.x; p.z = o.z + 1.1; p.yaw = Math.PI; wf.step(4); const f = wf.G.focus && (wf.G.focus.ob ? wf.G.focus.ob.kind + ':' + (wf.G.focus.ob.item || wf.G.focus.ob.name) : 'ent'); T.key('KeyE', 1); T.key('KeyE', 0); wf.step(15); const tag = wf.G.cell.objs.find(o => o.item === 'x_tag'); ({ focus: f, necklace: wf.R.itemCount('x_necklace'), tagThere: !!tag && !tag.gone })",
+   "wait": 1000,
+   "shot": "t6_cottage.png"
+  },
+  {
+   "expect": "wf.R.itemCount('x_necklace') === 1"
+  },
+  {
+   "js": "wf.Gm.enterCell('vale', { x: -18, z: 300, yaw: 0 }); wf.step(30); const p = wf.G.player; const s0 = p.st; wf.step(300); const s1 = p.st; p.st = 0; const h0 = p.hp; wf.step(120); ({ swim: p.swim, st0: s0, stAfter10s: s1, hpLostIn4sAtZeroStamina: h0 - p.hp })"
+  },
+  {
+   "expect": "wf.G.player.swim === true"
+  },
+  {
+   "js": "const setH = h => { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }; setH(12); wf.G.player.hp = wf.R.maxHp(); wf.S.bounty = 0; wf.Gm.clearCrime(); wf.Gm.enterCell('vale', { x: -6, z: 14, yaw: 0 }); wf.step(30); const e = wf.G.ents.find(e => e.key === 'nan'); T.near(e, 1.2); for (let i = 0; i < 3 && !wf.S.bounty; i++) T.swing(1, 14); wf.step(30); ({ bounty: wf.S.bounty, nanHostile: e.hostilePC, hostileGuards: wf.G.ents.filter(q => q.npc && q.npc.guard && q.hostilePC).map(q => q.key), menu: wf.G.menu })"
+  },
+  {
+   "expect": "wf.S.bounty >= 40 && wf.G.ents.filter(q => q.npc && q.npc.guard && q.hostilePC).length === 0"
+  },
+  {
+   "js": "for (let i = 0; i < 600 && wf.G.menu !== 'arrest'; i++) wf.step(1); ({ menu: wf.G.menu, txt: T.txt().slice(0, 120) })",
+   "wait": 800,
+   "shot": "t6_arrest_after_assault.png"
+  },
+  {
+   "expect": "wf.G.menu === 'arrest'"
+  },
+  {
+   "js": "wf.S.gold = 500; T.btn('Pay'); ({ bounty: wf.S.bounty, menu: wf.G.menu })"
+  },
+  {
+   "js": "const setH = h => { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }; setH(20); wf.Gm.enterCell('in_inn'); wf.step(20); const inn = wf.G.ents.filter(e => e.t === 'npc').map(e => e.key + (e.asleep ? '(z)' : '') + '@' + e.x.toFixed(1) + ',' + e.z.toFixed(1)); wf.Gm.enterCell('in_houseF'); wf.step(5); const hf = wf.G.ents.filter(e => e.t === 'npc').map(e => e.key + (e.asleep ? '(z)' : '')); setH(23); wf.Gm.enterCell('in_houseF'); wf.step(5); const hf23 = wf.G.ents.filter(e => e.t === 'npc').map(e => e.key + (e.asleep ? '(z)' : '')); ({ innAt20: inn, houseFAt20: hf, houseFAt23: hf23 })",
+   "wait": 300
+  },
+  {
+   "js": "const setH = h => { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }; setH(20); wf.Gm.enterCell('in_inn'); wf.step(20); wf.G.camPitch = .8; wf.step(3); 1",
+   "wait": 1500,
+   "shot": "t6_inn_evening.png"
+  },
+  {
+   "js": "const setH = h => { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }; setH(11); wf.Gm.enterCell('vale', { x: -21, z: 0, yaw: 0 }); wf.step(20); const e = wf.G.ents.find(e => e.key === 'hetta'); T.near(e, 1.5); T.key('KeyE', 1); T.key('KeyE', 0); const txt = T.txt(); const r = T.btn('Use the'); ({ txt: txt.slice(0, 300), r, menu: wf.G.menu })",
+   "wait": 900,
+   "shot": "t6_smith.png"
+  },
+  {
+   "expect": "wf.G.menu === 'craft'"
+  },
+  {
+   "key": "Escape",
+   "wait": 200
+  },
+  {
+   "js": "const l = wf.G.cells.vale.lamps[0]; wf.Gm.enterCell('vale', { x: l.x, z: l.z + 1, yaw: Math.PI }); wf.step(6); T.key('KeyE', 1); T.key('KeyE', 0); wf.step(3); const t1 = document.getElementById('toasts').innerText; T.key('KeyE', 1); T.key('KeyE', 0); wf.step(3); ({ t1, t2: document.getElementById('toasts').innerText, focus: wf.G.focus && wf.G.focus.ob && wf.G.focus.ob.kind })"
+  },
+  {
+   "js": "const setH = h => { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }; setH(12); wf.S.quests.graves = { st: 20, day: 1 }; wf.Gm.enterCell('in_temple'); wf.step(5); let e = wf.G.ents.find(e => e.key === 'maren'); wf.X.talk(e); const r1 = T.btn('The dead are being dug up'); T.btn('Back'); T.btn('Goodbye'); wf.Gm.enterCell('in_watch'); wf.step(5); e = wf.G.ents.find(e => e.key === 'ilse'); wf.X.talk(e); const txt = T.txt(); const r2 = T.btn('I need the crypt key'); ({ r1, st: wf.S.quests.graves.st, ilseTopics: txt.slice(0, 260), r2, key: wf.R.itemCount('k_crypt'), journal: wf.X.questList().on.map(q => q.text.slice(0, 160)) })"
+  },
+  {
+   "expect": "wf.R.itemCount('k_crypt') === 1 && wf.S.quests.graves.st === 40"
+  },
+  {
+   "key": "Escape",
+   "wait": 200
+  },
+  {
+   "js": "wf.S.quests.wolves = { st: 20, day: 1 }; wf.S.quests.jam = { st: 10, day: 1 }; wf.Gm.enterCell('vale', { x: -96, z: 46, yaw: 0 }); wf.step(20); const b = wf.G.ents.find(e => e.key === 'barrow'); if (b) wf.C.kill(b, wf.G.player); wf.step(40); wf.Gm.clearCrime(); ({ barrow: !!b, wolves: wf.S.quests.wolves, list: wf.X.questList(), jam: wf.S.quests.jam.st })"
+  },
+  {
+   "expect": "wf.S.quests.wolves.st === 99 && wf.S.quests.jam.st === 10"
+  },
+  {
+   "js": "wf.S.world.flags.tallyJailed = 1; wf.Gm.enterCell('in_watch'); wf.step(10); const t = wf.G.ents.find(e => e.key === 'tally'); if (t) wf.X.talk(t); ({ tally: t && [t.x.toFixed(1), t.z.toFixed(1)], txt: T.txt().slice(0, 160) })",
+   "wait": 1000,
+   "shot": "t6_tally_cell.png"
+  },
+  {
+   "expect": "!!wf.G.ents.find(e => e.key === 'tally')"
+  },
+  {
+   "key": "Escape",
+   "wait": 200
+  },
+  {
+   "js": "const setH = h => { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }; let ok = 0; const tries = 8; for (let i = 0; i < tries; i++) { setH(23); wf.Gm.enterCell('vale', { x: -150, z: 60, yaw: 0 }); wf.step(100); if (wf.G.ents.some(e => e.mk === 'widow')) ok++; } ({ widowSpawned: ok, of: tries })"
+  },
+  {
+   "expect": "!(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "T.errs()"
+  }
+ ]
+}

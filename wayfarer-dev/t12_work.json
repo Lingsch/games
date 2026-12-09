@@ -1,0 +1,142 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 150,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, talk(key) { const e = wf.G.ents.find(e => e.key === key); if (!e) return null; wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, fix(v, fn) { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }, wolves(n) { const p = wf.G.player; for (let i = 0; i < n; i++) { const m = wf.Gm.spawnMob('wolf', p.x + 3, p.z + 3, {}); wf.C.kill(m, p); } }, W: h => wf.S.world.work[h] }; 1"
+  },
+  {
+   "js": "H.setH(12); wf.S.bounty = 0; wf.Gm.enterCell('in_watch'); wf.step(5); const e = H.talk('ilse'); const topics = T.txt(); const r = H.fix(0, () => T.btn('Has the Watch any work?')); const said = T.txt(); H.bye(); ({ ilse: !!e, topics: topics.slice(0, 260), r, said: said.slice(0, 260), job: H.W('watch').job, list: wf.X.questList().on, errs: T.errs() })"
+  },
+  {
+   "expect": "H.W('watch').job && H.W('watch').job.k === 'wolves'"
+  },
+  {
+   "js": "wf.Gm.enterCell('vale', { x: 60, z: 60, yaw: 0 }); wf.step(10); H.wolves(4); ({ got: H.W('watch').job.got, list: wf.X.questList().on, errs: T.errs() })"
+  },
+  {
+   "expect": "H.W('watch').job.got === 4"
+  },
+  {
+   "js": "H.setH(12); wf.S.bounty = 0; wf.Gm.enterCell('in_watch'); wf.step(5); const e = H.talk('ilse'); const g = wf.S.gold; const topics = T.txt(); const r = T.btn('The work is done'); const said = T.txt(); H.bye(); ({ topics: topics.slice(60, 300), r, said: said.slice(0, 300), paid: wf.S.gold - g, done: H.W('watch').done, job: H.W('watch').job, rank: wf.S.fac.watch, standing: wf.X.standing(), errs: T.errs() })"
+  },
+  {
+   "expect": "H.W('watch').done === 1 && wf.S.fac.watch === 1 && !H.W('watch').job"
+  },
+  {
+   "js": "H.setH(12); wf.S.bounty = 0; wf.Gm.enterCell('in_watch'); wf.step(5); const e = H.talk('ilse'); const r = H.fix(.99, () => T.btn('Has the Watch any work?')); const said = T.txt(); H.bye(); const j = H.W('watch').job; const was = j.to; j.to = 'pell'; ({ r, said: said.slice(0, 260), k: j.k, t: j.t, was, writ: wf.R.itemCount('x_writ'), errs: T.errs() })"
+  },
+  {
+   "expect": "H.W('watch').job.t === 'carry' && wf.R.itemCount('x_writ') === 1"
+  },
+  {
+   "js": "H.setH(12); wf.Gm.enterCell('vale', { x: -212, z: 32, yaw: 0 }); wf.step(20); const e = H.talk('pell'); const topics = T.txt(); const r = T.btn('A writ from the Warden'); const said = T.txt(); H.bye(); ({ pell: !!e, topics: topics.slice(0, 300), r, said: said.slice(0, 200), ok: H.W('watch').job.ok, writ: wf.R.itemCount('x_writ'), errs: T.errs() })"
+  },
+  {
+   "expect": "H.W('watch').job.ok === 1 && wf.R.itemCount('x_writ') === 0"
+  },
+  {
+   "js": "H.setH(12); wf.S.bounty = 0; wf.Gm.enterCell('in_watch'); wf.step(5); const e = H.talk('ilse'); const g = wf.S.gold; const r = T.btn('The work is done'); H.bye(); ({ r, paid: wf.S.gold - g, done: H.W('watch').done })"
+  },
+  {
+   "expect": "H.W('watch').done === 2"
+  },
+  {
+   "js": "H.setH(12); wf.S.bounty = 0; wf.Gm.enterCell('in_watch'); wf.step(5); const e = H.talk('ilse'); const r = H.fix(0, () => T.btn('Has the Watch any work?')); H.bye(); const j = H.W('watch').job; wf.Gm.enterCell('vale', { x: 60, z: 60, yaw: 0 }); wf.step(10); if (j.t === 'kill') { const p = wf.G.player; for (let i = 0; i < j.n; i++) { const m = wf.Gm.spawnMob(j.mobs[0], p.x + 3, p.z + 3, {}); wf.C.kill(m, p); } } ({ r, k: j.k, got: j.got, n: j.n })"
+  },
+  {
+   "js": "H.setH(12); wf.S.bounty = 0; wf.Gm.enterCell('in_watch'); wf.step(5); const e = H.talk('ilse'); const g = wf.S.gold; const r = T.btn('The work is done'); const said = T.txt(); H.bye(); ({ r, said: said.slice(0, 320), paid: wf.S.gold - g, done: H.W('watch').done, rank: wf.S.fac.watch, tabard: wf.R.itemCount('a_tabard_watch'), kettle: wf.R.itemCount('a_kettle_watch'), cut: wf.X.fineCut(), standing: wf.X.standing(), note: wf.S.journal[0], errs: T.errs() })"
+  },
+  {
+   "expect": "wf.S.fac.watch === 2 && wf.R.itemCount('a_tabard_watch') >= 1 && Math.abs(wf.X.fineCut() - .7) < .001"
+  },
+  {
+   "js": "H.setH(12); wf.S.bounty = 0; wf.Gm.enterCell('in_watch'); wf.step(5); const e = H.talk('ilse'); H.bye(); wf.S.bounty = 50; wf.X.talk(e); const r = T.btn('Has the Watch any work?'); const said = T.txt(); H.bye(); const none = !H.W('watch').job; wf.S.bounty = 0; wf.Gm.clearCrime(); wf.X.talk(e); const r2 = H.fix(0, () => T.btn('Has the Watch any work?')); T.btn('Back'); const had = !!H.W('watch').job; const r3 = T.btn('About that work'); const t3 = T.txt(); const r4 = T.btn('I cannot do it'); const t4 = T.txt(); H.bye(); ({ r, said: said.slice(0, 200), none, r2, had, r3, t3: t3.slice(0, 260), r4, t4: t4.slice(0, 200), job: H.W('watch').job, disp: wf.S.npc.ilse, errs: T.errs() })"
+  },
+  {
+   "expect": "!H.W('watch').job"
+  },
+  {
+   "js": "H.setH(12); wf.Gm.enterCell('in_temple'); wf.step(5); const e = H.talk('maren'); const r = H.fix(0, () => T.btn('Does the Temple need hands?')); const said = T.txt(); T.btn('Back'); const j = H.W('temple').job; const early = [...document.querySelectorAll('#modal button')].some(b => b.textContent.includes('The work is done')); wf.R.addItem(j.item, j.n); H.bye(); wf.X.talk(e); const g = wf.S.gold; const r2 = T.btn('The work is done'); T.btn('Back'); const left = wf.R.itemCount(j.item); const p = wf.G.player; p.hp = 10; const r3 = T.btn('A blessing'); const t3 = T.txt(); T.btn('Back'); const again = [...document.querySelectorAll('#modal button')].some(b => b.textContent.includes('A blessing')); H.bye(); ({ maren: !!e, r, said: said.slice(0, 240), k: j.k, early, r2, paid: wf.S.gold - g, left, rank: wf.S.fac.temple, r3, t3: t3.slice(0, 160), hp: p.hp, max: wf.R.maxHp(), again, errs: T.errs() })"
+  },
+  {
+   "expect": "wf.S.fac.temple === 1 && wf.G.player.hp > 50 && H.W('temple').done === 1"
+  },
+  {
+   "js": "H.setH(12); wf.Gm.enterCell('vale', { x: 208, z: 249, yaw: 0 }); wf.step(20); const e = H.talk('thorne'); wf.S.gold = 300; const r = H.fix(0, () => T.btn('Has the Hand any work?')); const said = T.txt(); H.bye(); const j = H.W('gilded').job; const was = j.from; j.from = 'pell'; ({ thorne: !!e, r, said: said.slice(0, 260), k: j.k, amt: j.amt, pay: j.pay, was, errs: T.errs() })"
+  },
+  {
+   "expect": "H.W('gilded').job.t === 'collect'"
+  },
+  {
+   "js": "H.setH(12); wf.Gm.enterCell('vale', { x: -212, z: 32, yaw: 0 }); wf.step(20); const e = H.talk('pell'); const r = T.btn('The Hand wants its coin'); const opts = T.txt(); const r2 = T.btn('Keep your coin'); const t2 = T.txt(); H.bye(); ({ r, opts: opts.slice(0, 420), r2, t2: t2.slice(0, 200), ok: H.W('gilded').job.ok, self: H.W('gilded').job.self, gold: wf.S.gold, disp: wf.S.npc.pell, errs: T.errs() })"
+  },
+  {
+   "js": "H.setH(12); wf.Gm.enterCell('vale', { x: 208, z: 249, yaw: 0 }); wf.step(20); const e = H.talk('thorne'); const g = wf.S.gold; const r = T.btn('The work is done'); const said = T.txt(); H.bye(); ({ r, said: said.slice(0, 200), change: wf.S.gold - g, done: H.W('gilded').done, rank: wf.S.fac.gilded, errs: T.errs() })"
+  },
+  {
+   "expect": "H.W('gilded').done === 1 && wf.S.gold === 300 - 40 + 18"
+  },
+  {
+   "js": "H.setH(12); wf.Gm.enterCell('vale', { x: 208, z: 249, yaw: 0 }); wf.step(20); const e = H.talk('thorne'); const r = H.fix(0, () => T.btn('Has the Hand any work?')); H.bye(); const j = H.W('gilded').job; j.to = 'pell'; ({ r, k: j.k, purse: wf.R.itemCount('x_purse') })"
+  },
+  {
+   "js": "H.setH(12); wf.Gm.enterCell('vale', { x: -212, z: 32, yaw: 0 }); wf.step(20); const e = H.talk('pell'); const r = T.btn('A purse from the Hand'); H.bye(); ({ r, ok: H.W('gilded').job.ok })"
+  },
+  {
+   "js": "H.setH(12); wf.Gm.enterCell('vale', { x: 208, z: 249, yaw: 0 }); wf.step(20); const e = H.talk('thorne'); const r = T.btn('The work is done'); H.bye(); const r2 = (wf.X.talk(e), H.fix(0, () => T.btn('Has the Hand any work?'))); H.bye(); const j = H.W('gilded').job; j.from = 'pell'; ({ r, done: H.W('gilded').done, r2, k: j.k, amt: j.amt })"
+  },
+  {
+   "expect": "H.W('gilded').done === 2 && H.W('gilded').job.t === 'collect'"
+  },
+  {
+   "js": "H.setH(12); wf.Gm.enterCell('vale', { x: -212, z: 32, yaw: 0 }); wf.step(20); const e = H.talk('pell'); const g = wf.S.gold; const r = T.btn('The Hand wants its coin'); const r2 = H.fix(0, () => T.btn('Pay what you owe')); const t2 = T.txt(); H.bye(); ({ r, r2, t2: t2.slice(0, 200), ok: H.W('gilded').job.ok, got: wf.S.gold - g, errs: T.errs() })"
+  },
+  {
+   "expect": "H.W('gilded').job.ok === 1"
+  },
+  {
+   "js": "H.setH(12); wf.Gm.enterCell('vale', { x: 208, z: 249, yaw: 0 }); wf.step(20); const e = H.talk('thorne'); const g = wf.S.gold; const r = T.btn('The work is done'); const said = T.txt(); H.bye(); const n = wf.G.ents.find(e => e.key === 'gh1'); ({ r, said: said.slice(0, 320), change: wf.S.gold - g, done: H.W('gilded').done, rank: wf.S.fac.gilded, fine: wf.R.itemCount('c_fine'), hire: n ? wf.X.hireCost(n.npc) : null, errs: T.errs() })"
+  },
+  {
+   "expect": "wf.S.fac.gilded === 2 && H.W('gilded').done === 3"
+  },
+  {
+   "js": "H.setH(12); wf.S.quests.lamps = { st: 100, day: 1, v: [] }; for (const k in wf.S.world.lampsOut) delete wf.S.world.lampsOut[k]; wf.Gm.enterCell('vale', { x: 4.6, z: -5.5, yaw: Math.PI }); wf.step(20); const e = H.talk('wenlock'); const topics = T.txt(); const r = H.fix(0, () => T.btn('Any lamps want tending?')); const said = T.txt(); H.bye(); const j = H.W('lantern').job; ({ wenlock: !!e, topics: topics.slice(0, 300), r, said: said.slice(0, 240), k: j && j.k, ids: j && j.ids, out: Object.keys(wf.S.world.lampsOut), errs: T.errs() })"
+  },
+  {
+   "expect": "H.W('lantern').job && H.W('lantern').job.t === 'lamps' && Object.keys(wf.S.world.lampsOut).length === 3"
+  },
+  {
+   "js": "const j = H.W('lantern').job, p = wf.G.player, res = []; for (const id of j.ids) { const o = wf.G.cells.vale.lamps.find(l => l.id === id); wf.Gm.enterCell('vale', { x: o.bx + .8, z: o.bz + .8, yaw: Math.atan2(o.x - (o.bx + .8), o.z - (o.bz + .8)) }); wf.step(6); const f = document.getElementById('prompt') ? document.getElementById('prompt').innerText : ''; T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); res.push({ id, at: [Math.round(o.bx), Math.round(o.bz)], prompt: f.slice(0, 40), lit: !wf.S.world.lampsOut[id] }); } ({ res, list: wf.X.questList().on, errs: T.errs() })",
+   "wait": 600,
+   "shot": "t12_lamp.png"
+  },
+  {
+   "expect": "H.W('lantern').job.ids.every(id => !wf.S.world.lampsOut[id])"
+  },
+  {
+   "js": "H.setH(12); wf.Gm.enterCell('vale', { x: 4.6, z: -5.5, yaw: Math.PI }); wf.step(20); const e = H.talk('wenlock'); const g = wf.S.gold; const r = T.btn('The work is done'); const said = T.txt(); H.bye(); ({ r, said: said.slice(0, 260), paid: wf.S.gold - g, rank: wf.S.fac.lantern, errs: T.errs() })"
+  },
+  {
+   "expect": "H.W('lantern').done === 1 && wf.S.fac.lantern === 1"
+  },
+  {
+   "js": "wf.X.menu('journal'); const txt = document.getElementById('modal').innerText; document.querySelector('#modal [data-a=close]').click(); wf.R.save(); const ok = wf.R.load(); wf.Gm.startGame(); ({ standing: (txt.match(/Standing[\\s\\S]{0,200}/) || [''])[0], ok, work: wf.S.world.work, fac: wf.S.fac, errs: T.errs() })",
+   "wait": 500,
+   "shot": "t12_after.png"
+  },
+  {
+   "expect": "wf.S.world.work.watch.done === 3 && wf.S.fac.watch === 2 && !(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

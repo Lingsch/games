@@ -1,0 +1,42 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 150,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "(async () => { const out = {}; for (const k of ['dapple', 'pell', 'barrow', 'uln', 'ilse', 'maren', 'thorne', 'wenlock']) out[k] = await H.greet(k); return { out, errs: T.errs() }; })()"
+  },
+  {
+   "js": "(async () => { const S = wf.S; S.quests.post = { st: 100, day: 1 }; S.world.flags.ownCottage = 1; S.world.flags.bristleHome = 1; S.quests.boy = { st: 100, day: 1 }; const out = {}; for (const k of ['dapple', 'pell', 'barrow', 'uln']) out[k] = await H.greet(k); S.quests.wolves = { st: 100, day: 1 }; out.barrow2 = await H.greet('barrow'); S.world.flags.postSold = 1; out.dapple2 = await H.greet('dapple'); return { out, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "!(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "(async () => { const S = wf.S; S.fac.watch = 2; S.fac.temple = 1; S.fac.gilded = 3; S.fac.lantern = 1; const out = {}; const orig = Math.random; Math.random = () => .1; try { for (const k of ['ilse', 'maren', 'thorne', 'wenlock', 'g1', 'gh1']) out[k] = await H.greet(k); } finally { Math.random = orig; } return { out, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "!(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "wf.S.base.hp = 6000; wf.G.player.hp = 6000; wf.Gm.enterCell('catacombs'); wf.step(10); const b = wf.G.ents.find(e => e.mk === 'deacon'); wf.C.kill(b, wf.G.player); wf.step(5); const r = []; for (let i = 0; i < 60; i++) { const x = wf.X.rumor(); if (x && !r.includes(x)) r.push(x); } ({ deacon: !!b, yardQuiet: wf.S.world.flags.yardQuiet, choirG: wf.S.world.dead.choirG, choirG2: wf.S.world.dead.choirG2, graves: wf.S.quests.graves, rumors: r, errs: T.errs() })"
+  },
+  {
+   "expect": "wf.S.world.flags.yardQuiet === 1 && wf.S.world.dead.choirG > 9000"
+  }
+ ]
+}

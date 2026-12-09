@@ -1,0 +1,85 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 150,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "window.JUMP = () => { T.key('Space', 1); wf.step(1); T.key('Space', 0); wf.step(1); };\nwindow.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); };\nwindow.UP = (x, z, hgt) => { H.setH(12); wf.Gm.enterCell('vale', { x, z, yaw: 0 }); wf.step(20); CALM(); const p = wf.G.player; p.y = wf.G.cell.hgt(p.x, p.z) + hgt; p.grounded = false; p.vy = 0; p.vx = p.vz = 0; p.st = wf.R.maxSt(); return p; };\nwindow.GS = () => { const p = wf.G.player; return { glide: !!p.glide, y: +(p.y - wf.G.cell.hgt(p.x, p.z)).toFixed(1), vy: +p.vy.toFixed(1), d: +(p.glideD || 0).toFixed(1), st: +p.st.toFixed(0), at: [+p.x.toFixed(0), +p.z.toFixed(0)] }; };\n1"
+  },
+  {
+   "js": "window.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.team !== 'summon' && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); }; window.BTNS = () => [...document.querySelectorAll('#modal button')].map(x => x.textContent.trim()); 1"
+  },
+  {
+   "js": "(() => { wf.R.addItem('j_ring_copper', 2); wf.R.addItem('j_amulet_bone', 1); wf.R.useItem('j_ring_copper'); wf.R.useItem('j_amulet_bone'); window.JW = { eq: { ...wf.S.eq } }; return { ...JW, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "JW.eq.ring1 === 'j_ring_copper' && JW.eq.amulet === 'j_amulet_bone'"
+  },
+  {
+   "js": "(() => { wf.R.addItem('r_flame', 1); wf.R.cutRune('r_flame', 'weapon'); window.KN = JSON.parse(JSON.stringify(wf.S.know)); return { ...KN, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "KN.w.includes('runeFire') && KN.a.includes('resFrost')"
+  },
+  {
+   "js": "(() => { wf.R.addItem('w_staff', 1); const got = wf.X.magicTest.breakDown('w_staff'); window.BD = { got, a: wf.S.know.a.slice(), left: wf.R.itemCount('w_staff') }; return { ...BD, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "BD.a.includes('fortMp') && BD.left === 0"
+  },
+  {
+   "js": "(() => { H.setH(12); wf.Gm.enterCell('vale', { x: 150, z: 150, yaw: 0 }); wf.step(6); CALM(); wf.R.addItem('wicklamp', 1); const p = wf.G.player; const w = wf.Gm.spawnMob('wolf', p.x, p.z + 3, {}); w.fx.push({ id: 'bindspirit', mag: 1, t: 30, a: 0 }); wf.C.kill(w, p); window.SP = { l1: wf.R.itemCount('wicklamp_lit'), l2: wf.R.itemCount('wicklamp_lit2'), l3: wf.R.itemCount('wicklamp_lit3'), lvl: w.lvl }; return { ...SP, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "SP.l1 + SP.l2 + SP.l3 === 1"
+  },
+  {
+   "js": "(() => { wf.R.addItem('wicklamp_lit2', 1); wf.S.skills.rune.v = 50; const r0 = wf.R.fxP('resFrost'); wf.X.craft('rune', { name: 'Rune Bench' }); const sec = document.getElementById('modal').innerText.includes('Enchant'); document.querySelector('#modal [data-a=epick][data-id=j_ring_copper]').click(); const opts = [...document.querySelectorAll('#modal [data-a=ench]')].map(x => x.dataset.id + '|' + x.dataset.k); document.querySelector('#modal [data-a=ench][data-id=resFrost][data-k=wicklamp_lit2]').click(); wf.Gm.render(); const eq = wf.S.eq.ring1; window.EN = { sec, opts, eq, r0, r1: wf.R.fxP('resFrost'), lamp: wf.R.itemCount('wicklamp') }; return { ...EN, errs: T.errs() }; })()",
+   "wait": 300,
+   "shot": "t99_bench.png"
+  },
+  {
+   "expect": "EN.sec && /~/.test(EN.eq) && EN.r1 > EN.r0 && EN.lamp >= 1"
+  },
+  {
+   "js": "(() => { wf.R.addItem('w_sword_iron', 1); wf.R.addItem('wicklamp_lit', 1); const nid = wf.X.magicTest.enchant('w_sword_iron', 'runeFire', 'wicklamp_lit'); delete wf.S.runed[nid]; window.WE = { nid, rune: wf.R.weaponRune() }; return { ...WE, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "WE.rune && WE.rune[0] === 'runeFire'"
+  },
+  {
+   "js": "(async () => { wf.S.gold = 2000; if (!wf.S.spells.includes('mend')) wf.S.spells.push('mend'); const e = await H.go('corwin', 12); const tops = BTNS(); T.btn('Help me make a spell'); T.btn('Begin'); await new Promise(r => setTimeout(r, 80)); const menu = wf.G.menu; document.querySelector('#modal [data-a=base][data-id=mend]').click(); document.querySelector('#modal [data-a=pw][data-id=\"2\"]').click(); wf.Gm.render(); const fee = document.getElementById('modal').innerText.match(/(\\d+) coin \u00b7 you have/); document.querySelector('#modal [data-a=go]').click(); const id = window.__made; const SP = (await import('/wayfarer/js/data.js')).SPELLS; window.MS = { tops, menu, id, sp: id && SP[id] && { n: SP[id].n, cost: SP[id].cost, heal: SP[id].fx[0][1] }, base: SP.mend.fx[0][1], known: wf.S.spells.includes(id), gold: wf.S.gold, fee: fee && +fee[1] }; return { ...MS, errs: T.errs() }; })()",
+   "wait": 300,
+   "shot": "t99_spell.png"
+  },
+  {
+   "expect": "MS.menu === 'spellmaking' && MS.known && MS.sp.heal > MS.base && MS.gold === 2000 - MS.fee"
+  },
+  {
+   "js": "(() => { const p = wf.G.player; wf.S.skills.lamp.v = 40; p.mp = wf.R.maxMp(); p.hp = 20; wf.C.castSpell(MS.id); wf.step(40); window.CS = { hp: Math.round(p.hp) }; return { ...CS, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "CS.hp > 40"
+  },
+  {
+   "js": "(async () => { wf.R.save(); const D = await import('/wayfarer/js/data.js'); delete D.ITEMS[wf.S.eq.ring1]; delete D.SPELLS[MS.id]; const ok = wf.R.load(); window.SL = { ok, ring: !!D.ITEMS[wf.S.eq.ring1], spell: !!D.SPELLS[MS.id], fx: wf.R.fxP('resFrost') }; return { ...SL, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "SL.ok && SL.ring && SL.spell && SL.fx > 0 && !(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

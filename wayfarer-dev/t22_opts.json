@@ -1,0 +1,59 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 150,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "const tap = re => { const r = [...document.querySelectorAll('#modal .row')].find(r => re.test(r.textContent)); if (r) r.click(); const r2 = [...document.querySelectorAll('#modal .row')].find(r => re.test(r.textContent)); return r2 ? r2.textContent.trim().slice(0, 30) : null; }; const before = localStorage.getItem('wayfarer-opts'); wf.X.menu('system'); const rows = [...document.querySelectorAll('#modal .row')].map(r => r.textContent.trim().slice(0, 28)); const look = tap(/Look speed/); const fights = tap(/Fights:/); const fps = tap(/Frames a second/); const sound = tap(/Sound:/); document.querySelector('#modal [data-a=close]').click(); ({ before, rows, look, fights, fps, sound, opts: wf.S.opts, stored: JSON.parse(localStorage.getItem('wayfarer-opts') || 'null'), errs: T.errs() })",
+   "wait": 300
+  },
+  {
+   "expect": "(() => { const o = JSON.parse(localStorage.getItem('wayfarer-opts') || '{}'); return o.look === 2 && o.diff === 2 && o.fps30 === true && o.mute === true; })()"
+  },
+  {
+   "js": "wf.X.menu('system'); 1",
+   "wait": 500,
+   "shot": "t22_system.png"
+  },
+  {
+   "js": "document.querySelector('#modal [data-a=close]').click(); const turn = l => { wf.S.opts.look = l; const y0 = wf.G.camYaw; wf.G.input.camDX = 100; wf.step(1); return +Math.abs(wf.G.camYaw - y0).toFixed(3); }; const slow = turn(0), normal = turn(1), fast = turn(2); wf.S.opts.look = 2; ({ slow, normal, fast })"
+  },
+  {
+   "expect": "(() => { const turn = l => { wf.S.opts.look = l; const y0 = wf.G.camYaw; wf.G.input.camDX = 100; wf.step(1); return Math.abs(wf.G.camYaw - y0); }; const s = turn(0), n = turn(1), f = turn(2); wf.S.opts.look = 2; return s < n && n < f && Math.abs(n - .55) < .02; })()"
+  },
+  {
+   "js": "wf.R.save(); wf.R.newGame({ name: 'Second', people: 'varr', calling: 'knifeshade', look: { seed: 'x2' } }); const fresh = { ...wf.S.opts }; const raw = JSON.parse(localStorage.getItem('wayfarer-1')); raw.opts = { invY: true }; localStorage.setItem('wayfarer-1', JSON.stringify(raw)); const ok = wf.R.load(); wf.Gm.startGame(); ({ fresh, ok, loaded: { ...wf.S.opts }, name: wf.S.name, errs: T.errs() })"
+  },
+  {
+   "expect": "wf.S.opts.look === 2 && wf.S.opts.diff === 2 && wf.S.opts.fps30 === true && wf.S.opts.invY === true"
+  },
+  {
+   "js": "wf.R.save(); 1"
+  },
+  {
+   "reload": true,
+   "wait": 1500
+  },
+  {
+   "js": "document.querySelector('#title button[data-a=cont]').click(); 1",
+   "wait": 1200
+  },
+  {
+   "js": "({ name: wf.S.name, opts: wf.S.opts, quality: wf.G.quality, errs: (window.wfErrors || []).slice(0, 3) })"
+  },
+  {
+   "expect": "wf.S.opts.look === 2 && wf.S.opts.fps30 === true && !(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

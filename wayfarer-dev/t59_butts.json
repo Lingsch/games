@@ -1,0 +1,74 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 300,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "window.JUMP = () => { T.key('Space', 1); wf.step(1); T.key('Space', 0); wf.step(1); };\nwindow.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); };\nwindow.UP = (x, z, hgt) => { H.setH(12); wf.Gm.enterCell('vale', { x, z, yaw: 0 }); wf.step(20); CALM(); const p = wf.G.player; p.y = wf.G.cell.hgt(p.x, p.z) + hgt; p.grounded = false; p.vy = 0; p.vx = p.vz = 0; p.st = wf.R.maxSt(); return p; };\nwindow.GS = () => { const p = wf.G.player; return { glide: !!p.glide, y: +(p.y - wf.G.cell.hgt(p.x, p.z)).toFixed(1), vy: +p.vy.toFixed(1), d: +(p.glideD || 0).toFixed(1), st: +p.st.toFixed(0), at: [+p.x.toFixed(0), +p.z.toFixed(0)] }; };\n1"
+  },
+  {
+   "js": "window.A = wf.X.buttTest; window.BT = A.butts;\nwindow.PEG = (h = 12) => { H.setH(h); const [x, z] = A.RANGE.peg; wf.Gm.enterCell('vale', { x: x - 1, z, yaw: Math.PI / 2 }); wf.step(10); CALM(); const p = wf.G.player; const b = BT[0]; p.yaw = Math.atan2(b.x - p.x, b.z - p.z); return p; };\nwindow.SHOT = (b, dx = 0, dy = 0, from) => { const p = wf.G.player, fx = from ? from[0] : p.x, fz = from ? from[1] : p.z, fy = wf.G.cell.hgt(fx, fz) + 1.3; const tx = b.fx + b.nz * dx, ty = b.fy + dy, tz = b.fz - b.nx * dx; const L = Math.hypot(tx - fx, ty - fy, tz - fz), v = 40;\n  const s = { x: fx, y: fy, z: fz, vx: (tx - fx) / L * v, vy: (ty - fy) / L * v, vz: (tz - fz) / L * v, grav: 0, owner: p, dmg: 5, el: 'phys', ranged: true, life: 3, ammo: 'arrow_iron', power: 1, arrow: true, col: [1, 1, 1] }; wf.C.shots.push(s); let i = 0; while (wf.C.shots.includes(s) && i < 90) { wf.step(1); i++; } return i; };\nwf.R.addItem('w_bow_iron', 1); wf.R.addItem('arrow_iron', 40); wf.R.equip('w_bow_iron', true); 1"
+  },
+  {
+   "js": "(() => { const p = PEG(); const b = BT[0]; wf.G.camYaw = p.yaw + Math.PI; wf.G.camPitch = .12; wf.G.camDist = 4.5; wf.step(4); wf.Gm.render(); return { butts: BT.map(b => [+b.x.toFixed(1), +b.z.toFixed(1), +b.fy.toFixed(2), +b.nx.toFixed(2), +b.nz.toFixed(2)]), dist: +Math.hypot(p.x - b.x, p.z - b.z).toFixed(1), bow: wf.S.eq.weapon, arrows: A.arrowsHeld(), calls: wf.G.renderer.info.render.calls, errs: T.errs() }; })()",
+   "wait": 300,
+   "shot": "t59_range.png"
+  },
+  {
+   "expect": "BT.length === 2 && wf.S.eq.weapon === 'w_bow_iron'"
+  },
+  {
+   "js": "(() => { PEG(); const out = []; for (const dx of [0, .25, .42, .6, .78, 1.0]) { const n0 = BT[1].stuck.length; SHOT(BT[1], dx, 0); out.push([dx, BT[1].stuck.length - n0, H.toasts().split('\\n').slice(-1)[0]]); } return { out, verb: BT[1].o.verb, golds: wf.S.stats.golds, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "BT[1].stuck.length === 5 && /Pull arrows \\(5\\)/.test(BT[1].o.verb)"
+  },
+  {
+   "js": "(() => { const p = PEG(); const b = BT[0]; wf.G.lockOn = { x: b.fx, y: b.fy - .96, z: b.fz, h: 1.6, dead: false, r: .7, name: 'The Butts' }; const n0 = b.stuck.length; T.key('KeyJ', 1); wf.step(36); const aim = +(p.aim || 0).toFixed(2); T.key('KeyJ', 0); wf.step(2); const flying = wf.C.shots.filter(s => s.owner === p && s.arrow).length; let i = 0; while (wf.C.shots.some(s => s.owner === p) && i < 120) { wf.step(1); i++; } wf.G.lockOn = null; return { aim, flying, stuck: b.stuck.length - n0, toast: H.toasts().split('\\n').slice(-2).join(' | '), errs: T.errs() }; })()"
+  },
+  {
+   "expect": "true"
+  },
+  {
+   "js": "(() => { const p = wf.G.player, b = BT[1], a0 = wf.R.itemCount('arrow_iron'), n = b.stuck.length; p.x = b.o.x + b.nx * .6; p.z = b.o.z + b.nz * .6; p.yaw = Math.atan2(b.x - p.x, b.z - p.z); wf.step(6); const prompt = H.prompt(); H.E(); return { n, prompt, got: wf.R.itemCount('arrow_iron') - a0, left: b.stuck.length, verb: b.o.verb, toast: H.toasts().split('\\n').slice(-1)[0], errs: T.errs() }; })()"
+  },
+  {
+   "expect": "BT[1].stuck.length === 0 && BT[1].o.verb === 'Look'"
+  },
+  {
+   "js": "(async () => { const e = await H.go('g3', 12); const topics = [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).slice(0, 8); T.btn('Count me a round'); const said = T.txt().split('\\n').filter(Boolean).slice(2, 3)[0]; H.bye(); const st = wf.X.buttState(); PEG(); const g0 = wf.S.gold; for (let i = 0; i < 6; i++) SHOT(BT[i % 2], 0, 0); wf.step(4); const toasts = H.toasts(); return { topics, said, st, after: wf.X.buttState(), paid: wf.S.gold - g0, bow: wf.R.itemCount('w_bow_bark'), flag: wf.S.world.flags.oakeBow, best: wf.S.world.flags.best_butts, toasts: toasts.slice(-160), errs: T.errs() }; })()"
+  },
+  {
+   "expect": "wf.S.world.flags.oakeBow === 1 && wf.R.itemCount('w_bow_bark') === 1 && wf.S.world.flags.best_butts === 60 && !wf.X.buttState()"
+  },
+  {
+   "js": "(async () => { const e = await H.go('g3', 12); T.btn('Count me a round'); H.bye(); PEG(); const b = BT[0]; const near = [b.x + b.nx * 9, b.z + b.nz * 9]; wf.G.player.x = near[0]; wf.G.player.z = near[1]; SHOT(b, 0, 0); const st = wf.X.buttState(); const t = H.toasts().slice(-90); return { st, t, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "wf.X.buttState() && wf.X.buttState().n === 0"
+  },
+  {
+   "js": "(() => { wf.X.buttTest.finish(); return { st: wf.X.buttState(), errs: T.errs() }; })()"
+  },
+  {
+   "js": "(async () => { wf.S.clock = 6 * 1440 + 12 * 60; const e = await H.go('g3', 12); const g0 = wf.S.gold; T.btn('Count me a round'); const said = T.txt().split('\\n').filter(Boolean).slice(2, 3)[0]; H.bye(); const fee = g0 - wf.S.gold; PEG(); const r0 = wf.R.itemCount('x_ribbon'); for (const dx of [0, 0, 0, 0, .25, 1.0]) SHOT(BT[0], dx, 0); wf.step(4); return { said, fee, ribbon: wf.R.itemCount('x_ribbon') - r0, flag: wf.S.world.flags.fairShoot, journal: (wf.S.journal[0] || {}).t, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "wf.S.world.flags.fairShoot === 1 && !(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

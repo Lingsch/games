@@ -1,0 +1,65 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 300,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "window.JUMP = () => { T.key('Space', 1); wf.step(1); T.key('Space', 0); wf.step(1); };\nwindow.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); };\nwindow.UP = (x, z, hgt) => { H.setH(12); wf.Gm.enterCell('vale', { x, z, yaw: 0 }); wf.step(20); CALM(); const p = wf.G.player; p.y = wf.G.cell.hgt(p.x, p.z) + hgt; p.grounded = false; p.vy = 0; p.vx = p.vz = 0; p.st = wf.R.maxSt(); return p; };\nwindow.GS = () => { const p = wf.G.player; return { glide: !!p.glide, y: +(p.y - wf.G.cell.hgt(p.x, p.z)).toFixed(1), vy: +p.vy.toFixed(1), d: +(p.glideD || 0).toFixed(1), st: +p.st.toFixed(0), at: [+p.x.toFixed(0), +p.z.toFixed(0)] }; };\n1"
+  },
+  {
+   "js": "window.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.team !== 'summon' && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); }; window.BTNS = () => [...document.querySelectorAll('#modal button')].map(x => x.textContent.trim()); window.TT = []; { const t0 = wf.X.toast; wf.X.toast = (m, k) => { TT.push(String(m)); return t0?.(m, k); }; } window.DOOR = to => wf.G.cells.vale.objs.find(o => o.kind === 'door' && o.to === to); window.USE = ob => { wf.G.focus = { ob }; wf.Gm.interact(); wf.step(3); }; 1"
+  },
+  {
+   "js": "(async () => { const C = await import('/wayfarer/js/core.js'); window.EMIT = C.emit; window.DONE = h => { const j = wf.S.world.work[h].job; if (!j) return 'nojob'; if (j.t === 'kill') j.got = j.n; if (j.t === 'fetch') wf.R.addItem(j.item, j.n); if (j.t === 'ench') { wf.S.world.work[h].job = { k: 'ash', t: 'fetch', item: 'i_wispash', n: 2, pay: 90, say: '', log: 'x' }; wf.R.addItem('i_wispash', 2); } return j.t; }; wf.S.gold = 3000; wf.S.lvl = 3; const g0 = wf.S.gold; const seen = []; let tops = null; for (let i = 0; i < 10; i++) { await H.go('rook', 14); if (!i) tops = BTNS(); T.btn('Does the Company need a sword?'); H.bye(); seen.push(DONE('company')); await H.go('rook', 14); T.btn('The work is done'); H.bye(); } const rank = wf.S.fac.company; const cuir = wf.R.itemCount('a_cuirass_steel'); wf.Gm.passTime(48, true); wf.step(5); await H.go('rook', 14); const t2 = BTNS(); T.btn(\"The leader's cut\"); H.bye(); window.CO = { tops, seen, rank, cuir, cut: t2.includes(\"The leader's cut\"), earned: wf.S.gold - g0, stand: wf.X.standing().map(s => s.rank + ' of ' + s.n) }; return { ...CO, errs: T.errs() }; })()",
+   "wait": 300
+  },
+  {
+   "expect": "CO.rank === 4 && CO.cuir >= 1 && CO.cut && CO.earned > 800 && CO.stand.includes('Captain of the Iron Company') && CO.seen.every(s => s === 'kill' || s === 'fetch')"
+  },
+  {
+   "js": "(async () => { wf.S.skills.sneak.v = 20; await H.go('mags', 12); T.btn('Any work for clever hands?'); H.bye(); const first = wf.S.world.work.cellar.job?.t; wf.S.world.work.cellar.job = wf.X.guildTest.fence(); wf.R.addItem('x_goblet', 12); const e = wf.S.inv.find(q => q.id === 'x_goblet'); e.s = e.n; const sv = wf.X.guildTest.stolenVal(); const g0 = wf.S.gold; await H.go('mags', 12); T.btn('The work is done'); H.bye(); const fenced = { left: wf.R.itemCount('x_goblet'), paid: wf.S.gold - g0 }; wf.S.world.work.cellar.job = wf.X.guildTest.lift(); const j = wf.S.world.work.cellar.job; wf.Gm.enterCell(j.cell); wf.step(5); wf.X.unseen('theft', 40); const got = j.got; await H.go('mags', 12); T.btn('The work is done'); H.bye(); window.CE = { first, sv, fenced, lift: j.cell, got, done: wf.S.world.work.cellar.done, rank: wf.S.fac.cellar }; return { ...CE, errs: T.errs() }; })()",
+   "wait": 300
+  },
+  {
+   "expect": "['fence', 'lift'].includes(CE.first) && CE.sv > 0 && CE.fenced.left === 0 && CE.fenced.paid > 0 && CE.got >= 30 && CE.done === 2 && CE.rank === 1"
+  },
+  {
+   "js": "(async () => { wf.S.stats.murders = 1; await H.go('mags', 12); T.btn('Somebody asked after me?'); H.bye(); const met = wf.S.world.flags.quietMet; await H.go('sable', 12); const stops = BTNS(); T.btn('Who are you?'); H.bye(); const sb = wf.G.ents.find(e => e.key === 'sable'); const p = wf.G.player; p.x = sb.x + 2.2; p.z = sb.z + .4; p.yaw = -Math.PI / 2; wf.G.camYaw = Math.PI / 2 + .5; wf.G.camPitch = .2; wf.G.camDist = 4; wf.step(4); wf.Gm.render(); await H.go('sable', 12); T.btn('Is there a name in the book?'); H.bye(); const j = wf.S.world.work.quiet.job; window.QB = { met, stops, job: j && j.t, x: j && j.x, z: j && j.z }; return { ...QB, errs: T.errs() }; })()",
+   "wait": 300,
+   "shot": "t105_sable.png"
+  },
+  {
+   "expect": "QB.met === 1 && QB.stops.includes('Who are you?') && QB.job === 'mark'"
+  },
+  {
+   "js": "(async () => { const j = wf.S.world.work.quiet.job; wf.Gm.enterCell('vale', { x: j.x, z: j.z + 14, yaw: Math.PI }); wf.step(10); CALM(); wf.step(90); const m = wf.G.ents.find(e => e.markOf === j.k && !e.dead); const name = m && m.name; const p = wf.G.player; if (m) { p.x = m.x; p.z = m.z + 3; p.yaw = Math.PI; m.ai.tgt = null; m.hostilePC = false; wf.G.camYaw = 0; wf.G.camPitch = .25; wf.G.camDist = 5; wf.step(3); wf.Gm.render(); m.dead = true; EMIT('kill', m, true); } const g0 = wf.S.gold; await H.go('sable', 12); T.btn('The work is done'); H.bye(); window.MK = { name, got: j.got, quiet: j.quiet, paid: wf.S.gold - g0, rank: wf.S.fac.quiet }; return { ...MK, errs: T.errs() }; })()",
+   "wait": 300,
+   "shot": "t105_mark.png"
+  },
+  {
+   "expect": "!!MK.name && MK.got === 1 && MK.paid >= 150 && MK.rank === 1"
+  },
+  {
+   "js": "(async () => { wf.S.skills.blast.v = 25; await H.go('corwin', 12); T.btn('Has the Circle any work?'); H.bye(); const t1 = DONE('circle'); await H.go('corwin', 12); T.btn('The work is done'); H.bye(); const rook = await H.go('rook', 14); const p = wf.G.player; H.bye(); if (rook) { p.x = rook.x - 2.4; p.z = rook.z + .3; p.yaw = Math.PI / 2; wf.G.camYaw = -Math.PI / 2 - .5; wf.G.camPitch = .2; wf.G.camDist = 4; wf.step(4); wf.Gm.render(); } window.CI = { t1, rank: wf.S.fac.circle, journal: wf.S.journal.slice(0, 3).map(q => q.t), rook: !!rook }; return { ...CI, errs: T.errs() }; })()",
+   "wait": 300,
+   "shot": "t105_rook.png"
+  },
+  {
+   "expect": "CI.rank === 1 && CI.rook && !(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

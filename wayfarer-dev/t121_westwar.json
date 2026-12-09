@@ -1,0 +1,56 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 300,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "window.JUMP = () => { T.key('Space', 1); wf.step(1); T.key('Space', 0); wf.step(1); };\nwindow.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); };\nwindow.UP = (x, z, hgt) => { H.setH(12); wf.Gm.enterCell('vale', { x, z, yaw: 0 }); wf.step(20); CALM(); const p = wf.G.player; p.y = wf.G.cell.hgt(p.x, p.z) + hgt; p.grounded = false; p.vy = 0; p.vx = p.vz = 0; p.st = wf.R.maxSt(); return p; };\nwindow.GS = () => { const p = wf.G.player; return { glide: !!p.glide, y: +(p.y - wf.G.cell.hgt(p.x, p.z)).toFixed(1), vy: +p.vy.toFixed(1), d: +(p.glideD || 0).toFixed(1), st: +p.st.toFixed(0), at: [+p.x.toFixed(0), +p.z.toFixed(0)] }; };\n1"
+  },
+  {
+   "js": "window.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.team !== 'summon' && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); }; window.BTNS = () => [...document.querySelectorAll('#modal button')].map(x => x.textContent.trim()); window.TT = []; { const t0 = wf.X.toast; wf.X.toast = (m, k) => { TT.push(String(m)); return t0?.(m, k); }; } window.DOOR = to => wf.G.cells.vale.objs.find(o => o.kind === 'door' && o.to === to); window.USE = ob => { wf.G.focus = { ob }; wf.Gm.interact(); wf.step(3); }; 1"
+  },
+  {
+   "js": "window.QS = k => (wf.S.quests[k] || {}).st || 0; 1"
+  },
+  {
+   "js": "(() => { wf.S.lvl = 13; wf.S.gold = 1000; wf.S.quests.west4 = { st: 100 }; wf.S.world.flags.rubyMet = 1; wf.S.world.flags.westSeen = 1; window.QS2 = q => wf.S.quests[q]?.st || 0; window.AMB = (at, h) => { H.setH(h); const s = typeof at === 'string' ? wf.G.cells.vale.spots[at] : at; wf.Gm.enterCell('vale', { x: s.x, z: s.z, yaw: 0 }); wf.step(10); CALM(); wf.X.westWarTest.ambTick(); const a = wf.X.westWarTest.AMB.find(a => a.ents.length); const n = a ? a.ents.length : -1; for (const m of (a ? a.ents.slice() : [])) wf.C.kill(m, wf.G.player); wf.step(2); wf.X.westWarTest.ambTick(); return n; }; return 1; })()"
+  },
+  {
+   "js": "(async () => { const o = {}; await H.go('vantry', 12); T.btn('Any work'); H.bye(); o.a = [QS2('west5'), AMB('dustwell', 22), QS2('west5')]; await H.go('vantry', 12); T.btn('The Dust Well'); T.btn('Here are their barrels'); H.bye(); o.a.push(QS2('west5'));\n await H.go('ruby', 12); T.btn('Got any work?'); H.bye(); o.b = [QS2('west6'), AMB({ x: -950, z: -180 }, 12), QS2('west6'), wf.R.itemCount('x_humore')]; await H.go('ruby', 12); T.btn('The ore'); H.bye(); o.b.push(QS2('west6'));\n await H.go('ash', 12); T.btn('What troubles'); H.bye(); o.c = [QS2('west7'), AMB('crater', 22), QS2('west7'), wf.R.itemCount('x_cranering')]; await H.go('ash', 12); T.btn('The Listeners'); H.bye(); o.c.push(QS2('west7'));\n await H.go('vantry', 12); T.btn('The blast at Deepcut'); H.bye(); await H.go('vantry', 12); T.btn('I have chosen'); T.btn('I will guard'); H.bye(); o.d = [QS2('west8'), wf.S.world.westSide, wf.S.world.flags.blastNight]; window.V1 = o; return { o, errs: T.errs() }; })()",
+   "wait": 400
+  },
+  {
+   "expect": "V1.a.join() === '10,4,20,100' && V1.b.join() === '10,4,20,3,100' && V1.c.join() === '10,5,20,1,100' && V1.d[0] === 20 && V1.d[1] === 'combine'"
+  },
+  {
+   "js": "(() => { const d = Math.floor(wf.S.clock / 1440) + 1; wf.S.clock = d * 1440 + 22 * 60; const s = wf.G.cells.vale.spots.ironwater; wf.Gm.enterCell('vale', { x: s.x, z: s.z, yaw: 0 }); wf.step(10); CALM(); let waves = 0, shot = false, helpers = 0; for (let k = 0; k < 60 && QS2('west9') !== 20; k++) { wf.step(20); const w = wf.X.westWarTest.wake(); if (!w) continue; waves = w.w; helpers = Math.max(helpers, wf.G.ents.filter(e => e.team === 'summon' && !e.dead).length); if (w.w === 3 && !shot) { shot = true; wf.G.camYaw = Math.PI * .8; wf.G.camPitch = .3; wf.G.camDist = 16; wf.step(2); wf.Gm.render(); } for (const e of w.ents.slice()) if (!e.dead) wf.C.kill(e, wf.G.player); } window.V2 = { w8: QS2('west8'), w9: QS2('west9'), waves, helpers }; return { ...V2, errs: T.errs() }; })()",
+   "wait": 400,
+   "shot": "t121_wake.png"
+  },
+  {
+   "expect": "V2.w8 === 100 && V2.w9 === 20 && V2.waves === 3 && V2.helpers >= 2"
+  },
+  {
+   "js": "(async () => { await H.go('vantry', 12); T.btn('Ironwater held'); H.bye(); const w9 = QS2('west9'), w10 = QS2('west10'); wf.X.deepcutGate(); wf.step(10); CALM(); const c = wf.G.cell.id, w11 = QS2('west11'); wf.X.craneTalk(); T.btn('Stand in the way'); wf.step(5); const cr = wf.G.ents.find(e => e.mk === 'cranelistener'); if (cr) wf.C.kill(cr, wf.G.player); wf.step(3); const w11b = QS2('west11'), w12 = QS2('west12'); wf.X.engineHeart(); wf.step(5); const en = wf.G.ents.find(e => e.mk === 'countingengine'); wf.G.camYaw = Math.PI; wf.G.camPitch = .45; wf.G.camDist = 10; wf.step(3); wf.Gm.render(); if (en) wf.C.kill(en, wf.G.player); wf.step(3); const w12b = QS2('west12'); wf.X.engineHeart(); const hb = BTNS(); T.btn('Shut it down'); const w12c = QS2('west12'), w13 = QS2('west13'), si = wf.R.itemCount('w_stariron'); await H.go('vantry', 12); T.btn('It is finished'); H.bye(); window.V3 = { w9, w10, c, w11, cr: !!cr, w11b, w12, en: !!en, w12b, hb, w12c, w13, si, w13b: QS2('west13'), title: wf.S.world.westTitle, star: wf.R.itemCount('x_marshalstar') }; return { ...V3, errs: T.errs() }; })()",
+   "wait": 400,
+   "shot": "t121_deep.png"
+  },
+  {
+   "expect": "V3.w9 === 100 && V3.w10 === 10 && V3.c === 'deepcut' && V3.w11 === 10 && V3.cr && V3.w11b === 100 && V3.w12 === 10 && V3.en && V3.w12b === 20 && V3.hb.some(b => b.includes('Shut')) && !V3.hb.some(b => b.includes('finish')) && V3.w12c === 100 && V3.si === 1 && V3.w13b === 100 && V3.title === 'Marshal of the Reach' && V3.star === 1 && !(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

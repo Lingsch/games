@@ -1,0 +1,76 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 300,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "window.JUMP = () => { T.key('Space', 1); wf.step(1); T.key('Space', 0); wf.step(1); };\nwindow.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); };\nwindow.UP = (x, z, hgt) => { H.setH(12); wf.Gm.enterCell('vale', { x, z, yaw: 0 }); wf.step(20); CALM(); const p = wf.G.player; p.y = wf.G.cell.hgt(p.x, p.z) + hgt; p.grounded = false; p.vy = 0; p.vx = p.vz = 0; p.st = wf.R.maxSt(); return p; };\nwindow.GS = () => { const p = wf.G.player; return { glide: !!p.glide, y: +(p.y - wf.G.cell.hgt(p.x, p.z)).toFixed(1), vy: +p.vy.toFixed(1), d: +(p.glideD || 0).toFixed(1), st: +p.st.toFixed(0), at: [+p.x.toFixed(0), +p.z.toFixed(0)] }; };\n1"
+  },
+  {
+   "js": "window.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.team !== 'summon' && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); }; window.BTNS = () => [...document.querySelectorAll('#modal button')].map(x => x.textContent.trim()); window.TT = []; { const t0 = wf.X.toast; wf.X.toast = (m, k) => { TT.push(String(m)); return t0?.(m, k); }; } window.DOOR = to => wf.G.cells.vale.objs.find(o => o.kind === 'door' && o.to === to); window.USE = ob => { wf.G.focus = { ob }; wf.Gm.interact(); wf.step(3); }; 1"
+  },
+  {
+   "js": "window.QS = k => (wf.S.quests[k] || {}).st || 0; 1"
+  },
+  {
+   "js": "(async () => { wf.S.lvl = 5; wf.S.gold = 500; const P = await import('/wayfarer/js/people.js'); const before = P.whereIs(P.NPCS.corvin, 12); const gc = wf.G.cells.vale.col.all.find(k => Math.abs(k.x) < 1 && Math.abs(k.z + 401) < 1 && k.hw > 5); const shut0 = gc && !gc.off; await H.go('dapple', 12); T.btn('A letter from Saltmarrow'); H.bye(); const s1 = QS('salt1'), letter = wf.R.itemCount('x_roseletter'); await H.go('ilse', 12); T.btn('A letter from Saltmarrow'); const said = T.txt().slice(0, 200); H.bye(); const after = P.whereIs(P.NPCS.corvin, 12); window.A1 = { before: !before.gone, shut0, s1, letter, said, open: wf.S.world.flags.northOpen, gateOff: !!gc.off, gone: !!after.gone, s2: QS('salt2') }; return { ...A1, errs: T.errs() }; })()",
+   "wait": 300
+  },
+  {
+   "expect": "A1.before && A1.shut0 && A1.s1 === 10 && A1.letter === 1 && A1.open === 1 && A1.gateOff && A1.gone && A1.s2 === 10"
+  },
+  {
+   "js": "(async () => { await H.go('rose', 12); T.btn('Your brother sent me'); H.bye(); const s3a = QS('salt3'); await H.go('brina', 12); T.btn('A man from the Vale'); H.bye(); const s3b = QS('salt3'); H.setH(22); wf.Gm.enterCell('vale', { x: -386, z: -992, yaw: Math.PI }); wf.step(20); CALM(); for (let i = 0; i < 30; i++) wf.step(15); const sc = wf.X.saltTest.scene(); const rs = wf.X.saltTest.raiders(); const n = rs.length; const p = wf.G.player; wf.G.camYaw = 0; wf.G.camPitch = .25; wf.G.camDist = 10; wf.step(3); wf.Gm.render(); const s3c = QS('salt3'); for (const m of rs) { m.dead = true; m.hp = 0; } wf.step(10); window.A2 = { s3a, s3b, step: sc && sc.step, n, s3c, s3d: QS('salt3'), barks: H.barks().join(' | ').slice(0, 200) }; return { ...A2, errs: T.errs() }; })()",
+   "wait": 300,
+   "shot": "t109_gullsend.png"
+  },
+  {
+   "expect": "A2.s3a === 10 && A2.s3b === 20 && A2.step >= 3 && A2.n === 4 && A2.s3c === 30 && A2.s3d === 40"
+  },
+  {
+   "js": "(async () => { CALM(); const g0 = wf.S.gold; await H.go('tolly', 12); T.btn('The beach is clear'); H.bye(); const tp = wf.S.gold - g0; await H.go('admiral', 12); const at = BTNS(); T.btn('A man from the Vale walked into the sea'); T.btn('I will serve the Admiralty.'); H.bye(); window.A3 = { tp, at, s4: QS('salt4'), s5: QS('salt5'), tok: wf.R.itemCount('x_admtoken'), path: wf.S.world.adm.path }; return { ...A3, errs: T.errs() }; })()",
+   "wait": 300
+  },
+  {
+   "expect": "A3.tp === 60 && A3.s4 === 100 && A3.s5 === 10 && A3.tok === 1 && A3.path === 'serve'"
+  },
+  {
+   "js": "(() => { H.setH(12); CALM(); wf.X.lightDoor(); wf.step(15); const c = wf.G.cell; const boss = wf.G.ents.find(e => e.mk === 'drownedkeeper'); const n = wf.G.ents.filter(e => e.t === 'mob' && !e.dead).length; const p = wf.G.player; wf.G.camPitch = .45; wf.G.camDist = 7; wf.step(3); wf.Gm.render(); const blocked = (wf.X.greatLamp(), !wf.S.world.flags.lightLit); if (boss) { boss.dead = true; boss.hp = 0; } wf.step(3); wf.X.greatLamp(); window.A4 = { cell: c.id, boss: !!boss, n, blocked, lit: wf.S.world.flags.lightLit, s5: QS('salt5') }; return { ...A4, errs: T.errs() }; })()",
+   "wait": 300,
+   "shot": "t109_lighthouse.png"
+  },
+  {
+   "expect": "A4.cell === 'lighthouse' && A4.boss && A4.blocked && A4.lit === 1 && A4.s5 === 50"
+  },
+  {
+   "js": "(async () => { const g0 = wf.S.gold; await H.go('admiral', 12); T.btn('The Gullwatch Light burns'); H.bye(); const s5 = QS('salt5'), paid = wf.S.gold - g0; H.setH(22); const s = wf.G.cells.vale.spots.lighthouse; wf.Gm.enterCell('vale', { x: s.x + 14, z: s.z + 14, yaw: Math.PI * .75 }); wf.step(20); CALM(); wf.G.camYaw = -2.3; wf.G.camPitch = .2; wf.G.camDist = 14; wf.step(3); wf.Gm.render(); window.A5 = { s5, paid, lamp: wf.G.cells.vale.lighthouse.visible }; return { ...A5, errs: T.errs() }; })()",
+   "wait": 300,
+   "shot": "t109_light_night.png"
+  },
+  {
+   "expect": "A5.s5 === 100 && A5.paid === 200 && A5.lamp"
+  },
+  {
+   "js": "(() => { H.setH(12); wf.Gm.enterCell('vale', { x: 115, z: -655, yaw: Math.PI }); wf.step(10); wf.X.fortDoor('fortkell'); wf.step(10); const k = { cell: wf.G.cell.id, mobs: wf.G.ents.filter(e => e.t === 'mob').map(e => e.mk) }; wf.G.camPitch = .45; wf.G.camDist = 7; wf.step(3); wf.Gm.render(); wf.Gm.enterCell('vale', { x: 510, z: -885, yaw: Math.PI }); wf.step(10); wf.X.fortDoor('fortgrim'); wf.step(10); const g = { cell: wf.G.cell.id, mobs: wf.G.ents.filter(e => e.t === 'mob').map(e => e.mk) }; window.A6 = { k, g }; return { ...A6, errs: T.errs() }; })()",
+   "wait": 300,
+   "shot": "t109_kell.png"
+  },
+  {
+   "expect": "A6.k.cell === 'kell' && A6.k.mobs.includes('kellcaptain') && A6.g.cell === 'grim' && A6.g.mobs.includes('drownedcap') && !(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

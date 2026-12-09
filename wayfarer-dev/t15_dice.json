@@ -1,0 +1,90 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 150,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.seq = (vals, fn) => { const mr = Math.random; let i = 0; Math.random = () => vals[Math.min(i++, vals.length - 1)]; try { return fn(); } finally { Math.random = mr; } }; 1"
+  },
+  {
+   "js": "(async () => { wf.S.gold = 200; const e = await H.go('bryn', 14); const topics = T.txt(); const r = T.btn('A game of dice'); const page = T.txt(); return { bryn: !!e, cell: wf.G.cell.id, topics: topics.slice(0, 260), r, page: page.slice(0, 300), errs: T.errs() }; })()",
+   "wait": 600,
+   "shot": "t15_dice.png"
+  },
+  {
+   "expect": "/Stake 5/.test(document.getElementById('modal').innerText) && /Stake 50/.test(document.getElementById('modal').innerText)"
+  },
+  {
+   "js": "const g = wf.S.gold; const r = H.seq([.5, .5, .5, 0, .99, .99, 0, .99], () => T.btn('Stake 20')); const page = T.txt(); ({ onTable: !wf.S.world.taken.bryndice, r, page: page.slice(0, 260), change: wf.S.gold - g, won: wf.S.world.flags.diceWon })"
+  },
+  {
+   "expect": "wf.S.gold === 180"
+  },
+  {
+   "js": "const g = wf.S.gold; const r = H.seq([.99, .99, 0, 0, 0, 0, 0, .99], () => T.btn('Stake 20')); const p1 = T.txt(); const g1 = wf.S.gold - g; const r2 = H.seq([.5], () => T.btn('Stake 5')); const p2 = T.txt(); ({ r, p1: p1.slice(0, 220), g1, r2, p2: p2.slice(0, 200), g2: wf.S.gold - g, won: wf.S.world.flags.diceWon })"
+  },
+  {
+   "expect": "wf.S.gold === 200"
+  },
+  {
+   "js": "T.btn('Enough'); H.bye(); wf.S.world.taken.bryndice = 1; wf.R.addItem('x_dice', 1, true); const e = wf.G.ents.find(e => e.key === 'bryn'); wf.X.talk(e); T.btn('A game of dice'); const g = wf.S.gold; const r = H.seq([0, .99, .99, .5, .5, .5, 0, .99], () => T.btn('Stake 50')); const p1 = T.txt(); const g1 = wf.S.gold - g; const r2 = H.seq([0, .99, .99, .5, .5, .5, 0, 0], () => T.btn('Stake 50')); const p2 = T.txt(); const r3 = T.btn('Stake 5'); const none = [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()); ({ r, p1: p1.slice(0, 220), g1, r2, p2: p2.slice(0, 420), g2: wf.S.gold - g, dice: wf.R.itemCount('x_dice'), out: wf.S.world.flags.diceOut, disp: wf.S.npc.bryn, r3, buttons: none, errs: T.errs() })"
+  },
+  {
+   "expect": "wf.R.itemCount('x_dice') === 0 && wf.S.world.flags.diceOut === 1 && wf.S.gold === 300"
+  },
+  {
+   "js": "H.bye(); const e = wf.G.ents.find(e => e.key === 'bryn'); wf.X.talk(e); T.btn('A game of dice'); const r = T.btn('Stake 5'); const p1 = T.txt(); H.bye(); wf.S.world.flags.diceOut = 0; wf.S.world.flags.diceWon = 130; wf.X.talk(e); T.btn('A game of dice'); const r2 = T.btn('Stake 5'); const p2 = T.txt(); H.bye(); wf.S.gold = 3; wf.S.world.flags.diceOut = 0; wf.S.world.flags.diceWon = 0; wf.X.talk(e); T.btn('A game of dice'); const r3 = T.btn('Stake 20'); const p3 = T.txt(); H.bye(); ({ r, p1: p1.slice(0, 160), r2, p2: p2.slice(0, 200), r3, p3: p3.slice(0, 200), errs: T.errs() })"
+  },
+  {
+   "expect": "!(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "T.btn('Enough'); H.bye(); H.setH(10); wf.Gm.enterCell('vale', { x: 0, z: 30, yaw: Math.PI }); wf.step(40); 1",
+   "wait": 1500,
+   "shot": "t15_town.png"
+  },
+  {
+   "js": "wf.Gm.enterCell('vale', { x: -60, z: 30, yaw: 1.2 }); wf.step(40); 1",
+   "wait": 1500,
+   "shot": "t15_road.png"
+  },
+  {
+   "js": "wf.Gm.enterCell('vale', { x: -212, z: 40, yaw: 0 }); wf.step(40); 1",
+   "wait": 1500,
+   "shot": "t15_hollin.png"
+  },
+  {
+   "js": "wf.Gm.enterCell('in_inn'); wf.step(20); 1",
+   "wait": 1200,
+   "shot": "t15_inn.png"
+  },
+  {
+   "expect": "!(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "wf.S.stats.kills = 3; wf.S.stats.stolen = 1; wf.S.stats.jailed = 2; wf.X.menu('journal'); const txt = document.getElementById('modal').innerText; document.querySelector('#modal [data-a=close]').click(); ({ deeds: (txt.match(/Deeds[\\s\\S]{0,90}/) || [''])[0], errs: T.errs() })"
+  },
+  {
+   "expect": "/3 kills, 1 theft, 2 stays in the cells/.test((() => { wf.X.menu('journal'); const t = document.getElementById('modal').innerText; document.querySelector('#modal [data-a=close]').click(); return t; })())"
+  },
+  {
+   "js": "wf.S.world.unlocked.d_ossuary = 1; wf.S.base.hp = 6000; wf.G.player.hp = 6000; wf.Gm.enterCell('ossuary'); wf.step(10); const p = wf.G.player; for (const e of wf.G.ents) if (e.mk && !e.dead) wf.C.kill(e, p); const o = wf.G.cell.objs.find(o => o.cid === 'osschest'); const items = wf.R.contOf(o).map(a => a[0]); wf.R.addItem('b_rewind', 1); wf.R.useItem('b_rewind'); const menu = wf.G.menu, txt = T.txt(); const x = document.querySelector('#modal [data-a=close]'); if (x) x.click(); ({ chest: !!o, items, menu, txt: txt.slice(0, 420), errs: T.errs() })",
+   "wait": 500,
+   "shot": "t15_receipt.png"
+  },
+  {
+   "expect": "wf.R.contOf(wf.G.cell.objs.find(o => o.cid === 'osschest')).some(a => a[0] === 'b_rewind') && !(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

@@ -1,0 +1,191 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  960,
+  600
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 150,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 800
+  },
+  {
+   "js": "wf.S.skills.blade.v = 55; wf.S.base.hp = 6000; wf.G.player.hp = 6000; wf.Gm.enterCell('vale', { x: 122, z: 222, yaw: 0 }); wf.step(120); ({ wolves: wf.G.ents.filter(e => e.mk === 'wolf' || e.mk === 'greymane').map(e => e.mk + '@' + Math.round(e.x) + ',' + Math.round(e.z) + ' hp' + e.hp), errs: T.errs() })",
+   "wait": 1200,
+   "shot": "t3_wolves_far.png"
+  },
+  {
+   "js": "const w = wf.G.ents.find(e => e.mk === 'wolf'); if (w) T.near(w, 1.3); wf.step(20); ({ wolf: !!w, hp: wf.G.player.hp, tgt: wf.G.ents.filter(e => e.ai && e.ai.tgt).length })",
+   "wait": 900,
+   "shot": "t3_wolf_close.png"
+  },
+  {
+   "js": "const before = wf.G.ents.filter(e => e.mk === 'wolf' && !e.dead).map(e => e.hp); for (let i = 0; i < 14; i++) { const w = wf.G.ents.filter(e => (e.mk === 'wolf' || e.mk === 'greymane') && !e.dead).sort((a, b) => Math.hypot(a.x - wf.G.player.x, a.z - wf.G.player.z) - Math.hypot(b.x - wf.G.player.x, b.z - wf.G.player.z))[0]; if (!w) break; wf.G.player.yaw = Math.atan2(w.x - wf.G.player.x, w.z - wf.G.player.z); T.swing(1); } ({ before, after: wf.G.ents.filter(e => e.mk === 'wolf').map(e => e.dead ? 'dead' : e.hp), kills: wf.S.stats.kills, hp: wf.G.player.hp, blade: wf.S.skills.blade, st: wf.G.player.st, errs: T.errs() })",
+   "wait": 900,
+   "shot": "t3_wolf_fight.png"
+  },
+  {
+   "expect": "wf.S.stats.kills >= 1 || wf.G.ents.some(e => e.mk === 'wolf' && e.hp < e.hpMax)"
+  },
+  {
+   "js": "T.key('KeyJ', 1); wf.step(40); T.key('KeyJ', 0); wf.step(30); T.key('KeyK', 1); wf.step(90); T.key('KeyK', 0); ({ hp: wf.G.player.hp, block: wf.S.skills.block, kills: wf.S.stats.kills, errs: T.errs() })",
+   "wait": 600
+  },
+  {
+   "js": "wf.Gm.toggleLock(); const l = wf.G.lockOn && (wf.G.lockOn.mk || wf.G.lockOn.key); wf.step(20); wf.Gm.toggleLock(); l"
+  },
+  {
+   "js": "for (let i = 0; i < 40 && wf.G.ents.some(e => (e.mk === 'wolf' || e.mk === 'greymane') && !e.dead && Math.hypot(e.x - wf.G.player.x, e.z - wf.G.player.z) < 30); i++) { const w = wf.G.ents.filter(e => (e.mk === 'wolf' || e.mk === 'greymane') && !e.dead).sort((a, b) => Math.hypot(a.x - wf.G.player.x, a.z - wf.G.player.z) - Math.hypot(b.x - wf.G.player.x, b.z - wf.G.player.z))[0]; if (Math.hypot(w.x - wf.G.player.x, w.z - wf.G.player.z) > 2.2) T.near(w, 1.2); wf.G.player.yaw = Math.atan2(w.x - wf.G.player.x, w.z - wf.G.player.z); T.swing(1); } ({ kills: wf.S.stats.kills, hp: wf.G.player.hp, dead: wf.S.world.dead, lvlPts: wf.S.lvlPts, errs: T.errs() })",
+   "wait": 900,
+   "shot": "t3_after_fight.png"
+  },
+  {
+   "expect": "wf.S.stats.kills >= 2"
+  },
+  {
+   "js": "const d = wf.G.ents.find(e => e.dead && e.loot && e.loot.length); if (d) { T.near(d, .9); wf.step(3); } ({ corpse: !!d, loot: d && d.loot, focus: wf.G.focus && (wf.G.focus.ent ? 'ent:' + wf.G.focus.ent.name : 'ob:' + wf.G.focus.ob.kind), prompt: document.getElementById('prompt').innerText })",
+   "wait": 600,
+   "shot": "t3_corpse_prompt.png"
+  },
+  {
+   "js": "T.key('KeyE', 1); T.key('KeyE', 0); ({ menu: wf.G.menu, txt: T.txt() })",
+   "wait": 500,
+   "shot": "t3_loot.png"
+  },
+  {
+   "js": "T.btn('Take all'); ({ inv: wf.S.inv.map(i => i.id + 'x' + i.n), menu: wf.G.menu })",
+   "wait": 300
+  },
+  {
+   "js": "wf.R.addItem('w_bow_iron'); wf.R.addItem('arrow_iron', 30); wf.R.equip('w_bow_iron'); wf.S.eq.ammo = 'arrow_iron'; wf.step(5); T.key('KeyJ', 1); wf.step(35); const aim = wf.G.player.aim; T.key('KeyJ', 0); wf.step(4); ({ aim, shots: wf.C.shots.length, arrows: wf.R.itemCount('arrow_iron'), eq: wf.S.eq, errs: T.errs() })",
+   "wait": 600,
+   "shot": "t3_bow.png"
+  },
+  {
+   "expect": "wf.R.itemCount('arrow_iron') === 29"
+  },
+  {
+   "js": "wf.Gm.enterCell('vale', { x: 60, z: 170, yaw: 0 }); wf.step(10); wf.S.spells.push('firebolt', 'callwolf', 'mend', 'lantern', 'raiseskel'); wf.S.skills.blast.v = 40; wf.S.skills.druid.v = 40; wf.S.skills.necro.v = 40; wf.S.skills.lamp.v = 40; wf.S.base.mp = 300; wf.G.player.mp = 300; const out = {}; for (const s of ['firebolt', 'callwolf', 'mend', 'lantern', 'raiseskel']) { wf.S.spell = s; const mp = wf.G.player.mp; T.key('KeyQ', 1); T.key('KeyQ', 0); wf.step(40); out[s] = { cost: mp - wf.G.player.mp, shots: wf.C.shots.length }; } out.summons = wf.G.ents.filter(e => e.team === 'summon').map(e => e.mk); out.fx = wf.G.player.fx.map(f => f.id); out.errs = T.errs(); out",
+   "wait": 900,
+   "shot": "t3_spells.png"
+  },
+  {
+   "expect": "wf.G.ents.some(e => e.team === 'summon')"
+  },
+  {
+   "js": "wf.step(200); ({ summons: wf.G.ents.filter(e => e.team === 'summon').map(e => e.mk + ' hp' + Math.round(e.hp)), errs: T.errs() })"
+  },
+  {
+   "js": "wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + 13 * 60; wf.Gm.enterCell('in_store'); wf.step(20); const o = wf.G.cell.objs.find(o => o.kind === 'item' && wf.Gm.owned(o) && !o.gone); const p = wf.G.player; if (o) { p.x = o.x; p.z = o.z + .8; p.yaw = Math.PI; wf.step(3); } ({ item: o && o.item, focus: wf.G.focus && (wf.G.focus.ob ? wf.G.focus.ob.kind + ':' + (wf.G.focus.ob.item || wf.G.focus.ob.name) : 'ent'), prompt: document.getElementById('prompt').innerText, ents: wf.G.ents.map(e => e.key || e.t) })",
+   "wait": 900,
+   "shot": "t3_steal_prompt.png"
+  },
+  {
+   "js": "const b0 = wf.S.bounty; T.key('KeyE', 1); T.key('KeyE', 0); wf.step(10); ({ b0, bounty: wf.S.bounty, stolen: wf.S.inv.filter(i => i.s).map(i => i.id), toasts: document.getElementById('toasts').innerText })",
+   "wait": 600,
+   "shot": "t3_stolen.png"
+  },
+  {
+   "js": "wf.S.bounty = Math.max(wf.S.bounty, 60); wf.S.gold = 500; for (const q of wf.G.ents.filter(q => q.team === 'summon')) q.remove = true; wf.Gm.enterCell('vale', { x: 3.5, z: 35, yaw: 0 }); for (let i = 0; i < 400 && wf.G.menu !== 'arrest'; i++) wf.step(1); ({ menu: wf.G.menu, txt: T.txt(), ents: wf.G.ents.filter(e => e.npc && e.npc.guard).map(e => e.key + '@' + Math.round(e.x) + ',' + Math.round(e.z)), errs: T.errs() })",
+   "wait": 900,
+   "shot": "t3_arrest.png"
+  },
+  {
+   "expect": "wf.G.menu === 'arrest'"
+  },
+  {
+   "js": "T.btn('Pay'); ({ bounty: wf.S.bounty, gold: wf.S.gold, menu: wf.G.menu, stolen: wf.S.inv.filter(i => i.s).map(i => i.id), evidence: wf.S.world.cont.evidence })",
+   "wait": 500
+  },
+  {
+   "expect": "wf.S.bounty === 0"
+  },
+  {
+   "js": "wf.S.bounty = 300; for (let i = 0; i < 400 && wf.G.menu !== 'arrest'; i++) wf.step(1); T.btn('Go to the cells')",
+   "wait": 3000,
+   "shot": "t3_jail_out.png"
+  },
+  {
+   "js": "({ bounty: wf.S.bounty, pos: [wf.G.player.x, wf.G.player.z], cell: wf.G.cell.id, jailed: wf.S.stats.jailed, day: Math.floor(wf.S.clock / 1440) + 1, errs: T.errs() })"
+  },
+  {
+   "expect": "wf.S.bounty === 0 && wf.S.stats.jailed === 1"
+  },
+  {
+   "js": "wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + 12 * 60; wf.Gm.enterCell('vale', { x: -6, z: 13, yaw: 0 }); wf.step(30); const e = wf.G.ents.find(e => e.key === 'nan'); wf.R.equip('w_sword_iron'); wf.step(3); if (e) { T.near(e, 1.2); T.swing(1, 12); wf.step(20); const fled = Math.hypot(e.x - wf.G.player.x, e.z - wf.G.player.z); if (!e.dead) wf.C.kill(e, wf.G.player); window.__fled = fled; } ({ nan: !!e, dead: e && e.dead, bounty: wf.S.bounty, murders: wf.S.stats.murders, npcState: wf.S.npc.nan, weapon: wf.S.eq.weapon, errs: T.errs() })",
+   "wait": 900,
+   "shot": "t3_murder.png"
+  },
+  {
+   "expect": "wf.S.bounty >= 1000"
+  },
+  {
+   "js": "wf.step(240); ({ hostileGuards: wf.G.ents.filter(e => e.npc && e.npc.guard && e.hostilePC).length, hp: wf.G.player.hp, errs: T.errs() })",
+   "wait": 900,
+   "shot": "t3_guards_attack.png"
+  },
+  {
+   "js": "wf.R.save(); wf.C.kill(wf.G.player); wf.step(30); 1",
+   "wait": 2600,
+   "shot": "t3_dead.png"
+  },
+  {
+   "expect": "wf.G.menu === 'dead'"
+  },
+  {
+   "js": "T.btn('Load last save'); wf.step(5); ({ dead: !!wf.G.player.dead, hp: wf.G.player.hp, menu: wf.G.menu, name: wf.S.name, errs: T.errs() })",
+   "wait": 1500,
+   "shot": "t3_reloaded.png"
+  },
+  {
+   "expect": "!wf.G.player.dead && wf.G.menu === null"
+  },
+  {
+   "js": "wf.Gm.clearCrime(); wf.S.lvlPts = 10; wf.S.lvlReady = true; wf.X.sleep({ name: 'Bedroll' }); 1",
+   "wait": 500
+  },
+  {
+   "js": "T.btn('Sleep')",
+   "wait": 2500,
+   "shot": "t3_levelup.png"
+  },
+  {
+   "expect": "wf.G.menu === 'level'"
+  },
+  {
+   "js": "for (let i = 0; i < 4; i++) document.querySelector('#modal [data-a=up][data-id=end]').click(); T.btn('Rise'); ({ lvl: wf.S.lvl, base: wf.S.base, attr: wf.S.attr, menu: wf.G.menu })",
+   "wait": 400
+  },
+  {
+   "expect": "wf.S.lvl === 2"
+  },
+  {
+   "js": "let ok = true, st = null; try { for (let i = 0; i < 40; i++) { wf.X.music(i < 20 ? 'day' : 'fight'); } st = 'called'; wf.Gm.pausedFrame(.03); } catch (e) { ok = String(e.stack || e); } ({ music: ok, st, errs: T.errs() })",
+   "wait": 1200
+  },
+  {
+   "js": "wf.R.save(); location.reload(); 1",
+   "wait": 12000,
+   "shot": "t3_title_continue.png"
+  },
+  {
+   "expect": "!!document.querySelector('#title [data-a=cont]')"
+  },
+  {
+   "js": "document.querySelector('#title [data-a=cont]').click(); 1",
+   "wait": 2500,
+   "shot": "t3_continued.png"
+  },
+  {
+   "expect": "wf.S.name === 'Tester' && wf.S.lvl === 2 && !!wf.G.player && !document.getElementById('hud').classList.contains('hide')"
+  },
+  {
+   "js": "({ errs: (window.wfErrors || []).slice(0, 6), pos: [wf.G.player.x, wf.G.player.z], cell: wf.G.cell.id })"
+  },
+  {
+   "expect": "!(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

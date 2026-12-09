@@ -1,0 +1,115 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 240,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "window.BTNS = () => [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()); window.SAY = () => T.txt().split('\\n').filter(Boolean).slice(2, 5).join(' | '); window.EK = k => wf.G.ents.find(e => e.key === k); window.AT = (x, z, yaw) => { const p = wf.G.player; p.x = x; p.z = z; p.yaw = yaw; wf.G.camYaw = yaw + Math.PI; wf.step(8); return H.prompt(); }; 1"
+  },
+  {
+   "js": "wf.Gm.enterCell('cellars'); wf.step(10); const c = wf.G.cell; const r = { cell: c.id, name: c.name, dungeon: c.dungeon, in: c.spots.in, people: wf.G.ents.filter(e => e.t === 'npc').map(e => [e.key, +e.x.toFixed(1), +e.z.toFixed(1)]), mobs: wf.G.ents.filter(e => e.t === 'mob').reduce((m, e) => (m[e.mk] = (m[e.mk] || 0) + 1, m), {}), doors: c.objs.filter(o => o.kind === 'door' || o.kind === 'celldoor').map(o => [o.name, +o.x.toFixed(1), +o.z.toFixed(1)]), chests: c.objs.filter(o => o.kind === 'container').length, quest: wf.S.quests.cellars && wf.S.quests.cellars.st, errs: T.errs() }; r",
+   "wait": 400,
+   "shot": "t32_entry.png"
+  },
+  {
+   "expect": "wf.G.cell.id === 'cellars' && !!EK('mags') && !!EK('odd') && wf.G.ents.some(e => e.mk === 'ratking') && wf.S.quests.cellars.st === 10"
+  },
+  {
+   "js": "delete wf.S.quests.cellars; H.setH(14); wf.Gm.enterCell('vale', { x: -20.8, z: -17, yaw: Math.PI / 2 }); wf.step(12); ({ prompt: H.prompt(), h: +wf.G.cell.hgt(-18.4, -17).toFixed(2) })",
+   "wait": 400,
+   "shot": "t32_hatch.png"
+  },
+  {
+   "expect": "/Cellar Hatch/.test(H.prompt()) && /Pick lock/.test(H.prompt())"
+  },
+  {
+   "js": "(async () => { const e = await H.go('bryn', 14); const b = BTNS(); const c = T.btn('Where does it all go?'); const say = SAY(); H.bye(); return { found: !!e, topic: b.includes('Where does it all go?'), c, say, knock: wf.S.world.flags.cellarKnock, latch: wf.S.world.unlocked.d_cellarhatch, st: wf.S.quests.cellars && wf.S.quests.cellars.st, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "wf.S.world.flags.cellarKnock === 1 && wf.S.world.unlocked.d_cellarhatch === 1 && wf.S.quests.cellars.st === 10"
+  },
+  {
+   "js": "wf.Gm.enterCell('vale', { x: -20.8, z: -17, yaw: Math.PI / 2 }); wf.step(12); const pr = H.prompt(); H.E(); wf.step(10); ({ prompt: pr, cell: wf.G.cell.id, pl: [+wf.G.player.x.toFixed(1), +wf.G.player.z.toFixed(1)] })"
+  },
+  {
+   "expect": "wf.G.cell.id === 'cellars' && Math.abs(wf.G.player.x + 32) < 1.5"
+  },
+  {
+   "js": "const pr0 = AT(0, -11.2, Math.PI); wf.X.talk(EK('odd')); const b = BTNS(); T.btn('I am here to see Mags'); const opts = BTNS(); T.btn('I do not need one.'); const no1 = SAY(); T.btn('Back'); wf.S.gold = 5; T.btn('I am here to see Mags'); T.btn('Twenty coin.'); const no2 = SAY(); T.btn('Back'); T.btn('I am here to see Mags'); T.btn('Twice, then once'); const yes = SAY(); H.bye(); ({ gatePrompt: pr0, topics: b, opts, no1, no2, yes, inFlag: wf.S.world.flags.cellarIn, unlocked: wf.S.world.unlocked.d_cellar, gold: wf.S.gold, errs: T.errs() })"
+  },
+  {
+   "expect": "wf.S.world.flags.cellarIn === 1 && wf.S.world.unlocked.d_cellar === 1 && wf.S.gold === 5"
+  },
+  {
+   "js": "const pr = AT(0, -11.2, Math.PI); H.E(); wf.step(6); const z1 = +wf.G.player.z.toFixed(1); ({ prompt: pr, z: z1, oddHostile: !!EK('odd').hostilePC })"
+  },
+  {
+   "expect": "wf.G.player.z < -13 && !EK('odd').hostilePC"
+  },
+  {
+   "js": "AT(8, -19.5, Math.PI); 1",
+   "wait": 400,
+   "shot": "t32_market.png"
+  },
+  {
+   "js": "wf.X.talk(EK('mags')); const greet = SAY(); const b = BTNS(); T.btn('Work'); const work = SAY(); T.btn('Back'); const tr = T.btn('Trade'); const shop = T.txt().slice(0, 220); const x = document.querySelector('#modal [data-a=close]'); if (x) x.click(); H.bye(); ({ greet, topics: b, work, tr, shop, st: wf.S.quests.cellars.st, errs: T.errs() })"
+  },
+  {
+   "expect": "wf.S.quests.cellars.st === 20"
+  },
+  {
+   "js": "const p = wf.G.player; AT(8, 18, 0); const k = wf.G.ents.find(e => e.mk === 'ratking'); const rats0 = wf.G.ents.filter(e => e.mk === 'rat' && !e.dead).length; for (const e of wf.G.ents) if (e.t === 'mob' && Math.hypot(e.x - 8, e.z - 22) < 12) { e.ai.tgt = p; e.ai.alertT = 30; } for (let q = 0; q < 620; q++) { p.hp = wf.R.maxHp(); wf.step(1); } const rats1 = wf.G.ents.filter(e => e.mk === 'rat' && !e.dead).length; ({ king: k && { hp: k.hp, x: +k.x.toFixed(1), z: +k.z.toFixed(1), dead: !!k.dead, tgt: !!k.ai.tgt }, rats0, rats1, owned: wf.G.ents.filter(e => e.owner === k).length, dead: !!p.dead, errs: T.errs() })",
+   "wait": 400,
+   "shot": "t32_den.png"
+  },
+  {
+   "expect": "!wf.G.player.dead && wf.G.ents.filter(e => e.mk === 'rat' && !e.dead).length > 11 && !(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "const p = wf.G.player; for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead) wf.C.damage(p, e, 99999, {}); wf.step(30); const k = wf.G.ents.find(e => e.mk === 'ratking'); const pr = AT(13.4, 25.5, 0); H.E(); wf.step(6); const inside = T.txt().slice(0, 240); T.btn('Take all'); const x = document.querySelector('#modal [data-a=close]'); if (x) x.click(); ({ kingDead: k && !!k.dead, kingLoot: k && k.loot, hoard: pr, inside, sticks: wf.R.itemCount('x_sticks'), st: wf.S.quests.cellars.st, errs: T.errs() })"
+  },
+  {
+   "expect": "wf.R.itemCount('x_sticks') === 1 && wf.S.quests.cellars.st === 30"
+  },
+  {
+   "js": "AT(8, -23.6, Math.PI); const g0 = wf.S.gold; wf.X.talk(EK('mags')); const b = BTNS(); T.btn('Your tally sticks'); const say = SAY(); H.bye(); wf.X.talk(EK('mags')); const greet = SAY(); const b2 = BTNS(); T.btn('The back shelf'); T.btn('Look along the back shelf'); const shelf = T.txt().slice(0, 240); T.btn('Take all'); const x = document.querySelector('#modal [data-a=close]'); if (x) x.click(); H.bye(); ({ topics: b, say, paid: wf.S.gold - g0, end: wf.S.world.flags.cellarEnd, st: wf.S.quests.cellars.st, greet, topics2: b2, shelf, knife: wf.R.itemCount('w_dagger_mags'), errs: T.errs() })"
+  },
+  {
+   "expect": "wf.S.world.flags.cellarEnd === 'mags' && wf.S.quests.cellars.st === 100 && wf.R.itemCount('w_dagger_mags') === 1"
+  },
+  {
+   "js": "const pr = AT(-32.1, 6, -Math.PI / 2); H.E(); wf.step(12); ({ prompt: pr, cell: wf.G.cell.id, pl: [+wf.G.player.x.toFixed(1), +wf.G.player.z.toFixed(1)], back: wf.S.world.unlocked.d_cellarback, r: +Math.hypot(wf.G.player.x, wf.G.player.z).toFixed(1) })",
+   "wait": 400,
+   "shot": "t32_outside.png"
+  },
+  {
+   "expect": "wf.G.cell.id === 'vale' && wf.S.world.unlocked.d_cellarback === 1 && Math.hypot(wf.G.player.x, wf.G.player.z) > 49"
+  },
+  {
+   "js": "const pr = AT(-38.4, 38.4, Math.PI * .75); H.E(); wf.step(12); ({ prompt: pr, cell: wf.G.cell.id, pl: [+wf.G.player.x.toFixed(1), +wf.G.player.z.toFixed(1)], errs: T.errs() })"
+  },
+  {
+   "expect": "wf.G.cell.id === 'cellars' && Math.abs(wf.G.player.x + 30.4) < 1.5 && Math.abs(wf.G.player.z - 6) < 1.5"
+  },
+  {
+   "js": "wf.R.save(); wf.X.menu('journal'); const j = T.txt().slice(0, 500); const x = document.querySelector('#modal [data-a=close]'); if (x) x.click(); ({ journal: j, errs: T.errs() })"
+  },
+  {
+   "expect": "!(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

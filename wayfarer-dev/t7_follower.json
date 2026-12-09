@@ -1,0 +1,59 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  900,
+  560
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 150,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "wf.S.gold = 600; wf.Gm.enterCell('vale', { x: 206, z: 252, yaw: 0 }); wf.step(30); const e = wf.G.ents.find(e => e.key === 'gh1'); T.near(e, 1.5); T.key('KeyE', 1); T.key('KeyE', 0); ({ gh1: !!e, menu: wf.G.menu, txt: T.txt().slice(0, 300) })",
+   "wait": 900,
+   "shot": "t7_hire_talk.png"
+  },
+  {
+   "js": "const r = T.btn('Travel with me'); const t = T.txt().slice(0, 160); T.btn('Back'); T.btn('Goodbye'); ({ r, t, follower: wf.S.follower, gold: wf.S.gold, menu: wf.G.menu })"
+  },
+  {
+   "expect": "wf.S.follower === 'gh1' && wf.S.gold === 400"
+  },
+  {
+   "js": "wf.G.camYaw = 0; T.key('KeyW', 1); wf.step(240); T.key('KeyW', 0); wf.step(60); const f = wf.G.ents.find(e => e.key === 'gh1'); ({ pos: [wf.G.player.x.toFixed(1), wf.G.player.z.toFixed(1)], fpos: f && [f.x.toFixed(1), f.z.toFixed(1)], dist: f && Math.hypot(f.x - wf.G.player.x, f.z - wf.G.player.z).toFixed(1), team: f && f.team, errs: T.errs() })",
+   "wait": 1200,
+   "shot": "t7_following.png"
+  },
+  {
+   "expect": "(() => { const f = wf.G.ents.find(e => e.key === 'gh1'); return f && Math.hypot(f.x - wf.G.player.x, f.z - wf.G.player.z) < 8; })()"
+  },
+  {
+   "js": "wf.Gm.enterCell('in_inn'); wf.step(20); const f = wf.G.ents.filter(e => e.key === 'gh1'); ({ inInn: f.length, dist: f[0] && Math.hypot(f[0].x - wf.G.player.x, f[0].z - wf.G.player.z).toFixed(1), ents: wf.G.ents.map(e => e.key || e.t) })",
+   "wait": 1000,
+   "shot": "t7_inn.png"
+  },
+  {
+   "expect": "wf.G.ents.filter(e => e.key === 'gh1').length === 1"
+  },
+  {
+   "js": "wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + 12 * 60; wf.S.base.hp = 3000; wf.G.player.hp = 3000; wf.Gm.enterCell('vale', { x: 122, z: 236, yaw: 0 }); wf.step(120); const w0 = wf.G.ents.filter(e => e.mk === 'wolf' || e.mk === 'greymane').map(e => Math.round(e.hp)); const w = wf.G.ents.find(e => e.mk === 'wolf'); if (w) { wf.G.player.x = w.x + 6; wf.G.player.z = w.z + 6; } wf.step(600); const f = wf.G.ents.find(e => e.key === 'gh1'); ({ before: w0, after: wf.G.ents.filter(e => e.mk === 'wolf' || e.mk === 'greymane').map(e => e.dead ? 'dead' : Math.round(e.hp)), kills: wf.S.stats.kills, fhp: f && Math.round(f.hp) + '/' + f.hpMax, fdead: f && !!f.dead, follower: wf.S.follower, errs: T.errs() })",
+   "wait": 1200,
+   "shot": "t7_fight.png"
+  },
+  {
+   "js": "wf.Gm.passTime(2, false); wf.step(10); const f = wf.G.ents.filter(e => e.key === 'gh1'); ({ afterWait: f.length, follower: wf.S.follower })"
+  },
+  {
+   "js": "wf.R.save(); const ok = wf.R.load(); wf.Gm.startGame(); wf.step(10); const f = wf.G.ents.find(e => e.key === 'gh1'); ({ ok, follower: wf.S.follower, present: !!f, team: f && f.team, errs: T.errs() })"
+  },
+  {
+   "js": "const f = wf.G.ents.find(e => e.key === 'gh1'); if (f && !f.dead) { T.near(f, 1.5); wf.X.talk(f); } const r = f && !f.dead ? T.btn('We part ways') : 'follower dead'; T.btn('Back'); T.btn('Goodbye'); wf.step(60); ({ r, follower: wf.S.follower, team: f && f.team, isFollower: f && f.follower, errs: T.errs() })"
+  },
+  {
+   "expect": "!(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

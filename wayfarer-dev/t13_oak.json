@@ -1,0 +1,111 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 150,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "(async () => { const e = await H.go('dapple'); const topics = T.txt(); const r = T.btn('Is the post late?'); const said = T.txt(); H.bye(); return { dapple: !!e, topics: topics.slice(0, 260), r, said: said.slice(0, 420), post: wf.S.quests.post, journal: wf.X.questList().on, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "wf.S.quests.post && wf.S.quests.post.st === 10"
+  },
+  {
+   "js": "H.setH(12); wf.S.base.hp = 6000; wf.G.player.hp = 6000; const o = wf.G.cells.vale.objs.find(o => o.kind === 'door' && o.to === 'oak'); wf.Gm.enterCell('vale', { x: o.x, z: o.z + 2.4, yaw: Math.PI }); wf.step(10); for (const e of wf.G.ents) if (e.mk && !e.dead) wf.C.kill(e, null); wf.step(4); const pr = H.prompt(); const fire0 = { torch: wf.R.itemCount('torch'), spells: wf.S.spells, off: wf.S.eq.offhand }; H.E(); const t1 = H.toasts(); const open1 = wf.S.world.flags.oakOpen; ({ door: [o.x, o.z], web: !!wf.G.cells.vale.oakWeb, webVisible: wf.G.cells.vale.oakWeb && wf.G.cells.vale.oakWeb.visible, prompt: pr, fire0, t1: t1.slice(-120), open1, cell: wf.G.cell.id, errs: T.errs() })",
+   "wait": 1200,
+   "shot": "t13_oak_door.png"
+  },
+  {
+   "expect": "!wf.S.world.flags.oakOpen && wf.G.cell.id === 'vale'"
+  },
+  {
+   "js": "wf.R.addItem('torch', 1); wf.R.equip('torch'); wf.step(3); const eq = wf.R.isEquipped('torch'); H.E(); const open2 = wf.S.world.flags.oakOpen, vis = wf.G.cells.vale.oakWeb.visible, pr2 = H.prompt(); wf.step(10); ({ eq, open2, vis, pr2, t: H.toasts().slice(-100), errs: T.errs() })",
+   "wait": 1200,
+   "shot": "t13_oak_burnt.png"
+  },
+  {
+   "expect": "wf.S.world.flags.oakOpen === 1 && wf.G.cells.vale.oakWeb.visible === false"
+  },
+  {
+   "js": "H.E(); wf.step(10); const c = wf.G.cell; ({ cell: c.id, ppos: [Math.round(wf.G.player.x), Math.round(wf.G.player.z)], mobs: wf.G.ents.filter(e => e.mk && !e.dead).map(e => e.mk).reduce((a, k) => (a[k] = (a[k] || 0) + 1, a), {}), objs: c.objs.map(o => o.kind + ':' + (o.name || o.item || (o.plant && o.plant.kind))), post: wf.S.quests.post.st, errs: T.errs() })",
+   "wait": 1500,
+   "shot": "t13_oak_in.png"
+  },
+  {
+   "expect": "wf.G.cell.id === 'oak'"
+  },
+  {
+   "js": "const b = wf.G.ents.find(e => e.mk === 'bigspider'); const p = wf.G.player; p.x = b.x - 3; p.z = b.z + 5; wf.step(6); ({ boss: !!b, hp: b && b.hp })",
+   "wait": 1500,
+   "shot": "t13_oak_boss.png"
+  },
+  {
+   "js": "const p = wf.G.player; for (const e of wf.G.ents) if (e.mk && !e.dead) wf.C.kill(e, p); wf.step(5); const s = wf.G.cell.objs.find(o => o.item === 'w_staff_oak'); p.x = s.x; p.z = s.z + 1.35; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(5); const pr = H.prompt(); H.E(); wf.step(3); const staff = wf.R.itemCount('w_staff_oak'); const o = wf.G.cell.objs.find(o => o.id === 'oakpony'); p.x = o.x; p.z = o.z + 2; p.yaw = Math.PI; wf.step(5); const pr2 = H.prompt(); H.E(); wf.step(3); const panel = T.txt(); const r = T.btn('Take all'); wf.step(3); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); ({ staffAt: !!s, pr, staff, pony: !!o, pr2, panel: panel.slice(0, 300), r, letters: ['l_hetta', 'l_pell', 'l_granny', 'l_corwin', 'l_ilse'].map(k => wf.R.itemCount(k)), post: wf.S.quests.post, journal: wf.X.questList().on, errs: T.errs() })",
+   "wait": 1200,
+   "shot": "t13_oak_cocoon.png"
+  },
+  {
+   "expect": "['l_hetta', 'l_pell', 'l_granny', 'l_corwin', 'l_ilse'].every(k => wf.R.itemCount(k) === 1) && wf.S.quests.post.st === 20 && wf.R.itemCount('w_staff_oak') === 1"
+  },
+  {
+   "js": "wf.R.useItem('l_ilse'); const menu = wf.G.menu, txt = T.txt(); const x = document.querySelector('#modal [data-a=close]'); if (x) x.click(); const d = wf.G.cell.objs.find(o => o.kind === 'door'); const p = wf.G.player; p.x = d.x; p.z = d.z + 1.4; p.yaw = Math.PI; wf.step(5); const pr = H.prompt(); H.E(); wf.step(10); const at = [wf.G.player.x, wf.G.player.z]; T.key('KeyS', 1); wf.step(40); T.key('KeyS', 0); T.key('KeyW', 1); wf.step(20); T.key('KeyW', 0); ({ menu, txt: txt.slice(0, 200), pr, cell: wf.G.cell.id, at: at.map(Math.round), moved: Math.hypot(wf.G.player.x - at[0], wf.G.player.z - at[1]).toFixed(1), errs: T.errs() })",
+   "wait": 1000,
+   "shot": "t13_oak_out.png"
+  },
+  {
+   "expect": "wf.G.cell.id === 'vale'"
+  },
+  {
+   "js": "const ok = wf.R.save(); window.__save = localStorage.getItem('wayfarer-1'); ({ ok, fx: wf.G.player.fx.map(f => f.id), st: JSON.parse(window.__save).quests.post.st })"
+  },
+  {
+   "js": "(async () => { const out = {}; for (const k of ['hetta', 'pell', 'granny', 'corwin', 'ilse']) { const g = wf.S.gold; const e = await H.go(k); const r = e ? T.btn('A letter for you') : 'NOT FOUND'; const said = e ? T.txt().slice(0, 240) : ''; H.bye(); out[k] = { found: !!e, cell: wf.G.cell.id, r, said, gold: wf.S.gold - g }; } return { out, post: wf.S.quests.post, left: ['l_hetta', 'l_pell', 'l_granny', 'l_corwin', 'l_ilse'].map(k => wf.R.itemCount(k)), steel: wf.R.itemCount('g_steel'), journal: wf.X.questList().on, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "wf.S.quests.post.st === 30"
+  },
+  {
+   "js": "(async () => { const g = wf.S.gold; const e = await H.go('dapple'); const r = T.btn('The autumn post'); const said = T.txt(); T.btn('Back'); const r2 = T.btn('About Wednesday'); const said2 = T.txt(); T.btn('Back'); const r3 = T.btn('Ride along'); const rides = T.txt(); T.btn('Never mind'); H.bye(); return { r, said: said.slice(0, 300), paid: wf.S.gold - g, free: wf.S.world.flags.freeRides, st: wf.S.quests.post.st, r2, said2: said2.slice(0, 200), r3, rides: rides.slice(0, 300), done: wf.X.questList().done, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "wf.S.quests.post.st === 100 && wf.S.world.flags.freeRides === 1"
+  },
+  {
+   "js": "(async () => { localStorage.setItem('wayfarer-1', window.__save); wf.R.load(); wf.Gm.startGame(); const g = wf.S.gold; const e = await H.go('thorne'); const r = T.btn(\"The Warden's post\"); const offer = T.txt(); const r2 = T.btn('Sold.'); const said = T.txt(); H.bye(); (wf.S.npc.hetta = wf.S.npc.hetta || {}).dead = 1; wf.step(5); return { thorne: !!e, r, offer: offer.slice(0, 260), r2, said: said.slice(0, 160), paid: wf.S.gold - g, sold: wf.S.world.flags.postSold, ilseLetter: wf.R.itemCount('l_ilse'), hettaDone: wf.S.world.flags.post_l_hetta, post: wf.S.quests.post, journal: wf.X.questList().on, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "wf.S.world.flags.postSold === 1 && wf.S.world.flags.post_l_hetta === 1"
+  },
+  {
+   "js": "(async () => { localStorage.setItem('wayfarer-1', window.__save); wf.R.load(); wf.Gm.startGame(); H.setH(12); wf.Gm.enterCell('vale', { x: 2, z: 8, yaw: 0 }); wf.step(40); const npcs = wf.G.ents.filter(e => e.t === 'npc' && Math.hypot(e.x - wf.G.player.x, e.z - wf.G.player.z) < 18).map(e => e.key); let tries = 0; while (!wf.X.lifeTest.later.length && tries < 60) { wf.X.lifeTest.chatter(); tries++; } const first = H.barks(); wf.step(100); const then = H.barks(); return { npcs, tries, first, then, errs: T.errs() }; })()",
+   "wait": 800,
+   "shot": "t13_chatter.png"
+  },
+  {
+   "js": "const p = wf.G.player; const e = wf.G.ents.filter(e => e.t === 'npc' && !e.dead && !e.asleep).sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z))[0]; p.x = e.x + Math.sin(e.yaw) * 2.5; p.z = e.z + Math.cos(e.yaw) * 2.5; p.sneak = true; const seen = []; for (let i = 0; i < 12; i++) { p.sneak = true; wf.step(15); for (const b of H.barks()) if (!seen.includes(b)) seen.push(b); } p.sneak = false; ({ who: e.key, sees: e.sees, seen, errs: T.errs() })"
+  },
+  {
+   "js": "const p = wf.G.player; p.sneak = false; const e = wf.G.ents.filter(e => e.t === 'npc' && !e.dead && !e.asleep && e.model.kind === 'human' && !e.goal && !e.ai.tgt).sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z))[0]; p.x = e.x + Math.sin(e.yaw + .9) * 2.4; p.z = e.z + Math.cos(e.yaw + .9) * 2.4; p.yaw = Math.atan2(e.x - p.x, e.z - p.z); wf.G.camYaw = p.yaw + Math.PI + .5; wf.G.camDist = 3.6; wf.G.camPitch = .15; wf.step(45); ({ who: e.key, sees: e.sees, look: e.ast.look, headY: e.model.B.head.rotation.y, spineY: e.model.B.spine.rotation.y, playerLook: p.ast.look, playerHeadY: p.model.B.head.rotation.y, focus: wf.G.focus && (wf.G.focus.name || wf.G.focus.key || wf.G.focus.kind), errs: T.errs() })",
+   "wait": 700,
+   "shot": "t13_look.png"
+  },
+  {
+   "js": "const p = wf.G.player; const all = wf.G.ents.filter(e => e.t === 'npc' && !e.dead && !e.npc.guard && Math.hypot(e.x - p.x, e.z - p.z) < 30); const v = all[0], w = all[1]; let seen = []; if (v && w) { v.x = w.x + 2; v.z = w.z + 2; wf.C.kill(v, null); p.x = w.x - 3; p.z = w.z; for (let i = 0; i < 8; i++) { wf.step(15); for (const b of H.barks()) if (!seen.includes(b)) seen.push(b); } } ({ victim: v && v.key, witness: w && w.key, seen, bounty: wf.S.bounty, errs: T.errs() })",
+   "wait": 600,
+   "shot": "t13_body.png"
+  },
+  {
+   "expect": "!(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 300,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "window.JUMP = () => { T.key('Space', 1); wf.step(1); T.key('Space', 0); wf.step(1); };\nwindow.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); };\nwindow.UP = (x, z, hgt) => { H.setH(12); wf.Gm.enterCell('vale', { x, z, yaw: 0 }); wf.step(20); CALM(); const p = wf.G.player; p.y = wf.G.cell.hgt(p.x, p.z) + hgt; p.grounded = false; p.vy = 0; p.vx = p.vz = 0; p.st = wf.R.maxSt(); return p; };\nwindow.GS = () => { const p = wf.G.player; return { glide: !!p.glide, y: +(p.y - wf.G.cell.hgt(p.x, p.z)).toFixed(1), vy: +p.vy.toFixed(1), d: +(p.glideD || 0).toFixed(1), st: +p.st.toFixed(0), at: [+p.x.toFixed(0), +p.z.toFixed(0)] }; };\n1"
+  },
+  {
+   "js": "window.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.team !== 'summon' && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); }; window.BTNS = () => [...document.querySelectorAll('#modal button')].map(x => x.textContent.trim()); window.TT = []; { const t0 = wf.X.toast; wf.X.toast = (m, k) => { TT.push(String(m)); return t0?.(m, k); }; } window.DOOR = to => wf.G.cells.vale.objs.find(o => o.kind === 'door' && o.to === to); window.USE = ob => { wf.G.focus = { ob }; wf.Gm.interact(); wf.step(3); }; 1"
+  },
+  {
+   "js": "window.QS = k => (wf.S.quests[k] || {}).st || 0; 1"
+  },
+  {
+   "js": "(async () => { wf.S.lvl = 13; wf.S.gold = 2000; window.QS2 = q => wf.S.quests[q]?.st || 0; window.KILLALL = (mks, r = 40) => { const p = wf.G.player; let n = 0; for (const e of wf.G.ents.slice()) if (!e.dead && e.t === 'mob' && mks.includes(e.mk) && Math.hypot(e.x - p.x, e.z - p.z) < r) { wf.C.kill(e, p); n++; } wf.step(2); return n; }; await H.go('corwin', 12); const ht = BTNS(); T.btn('Your floor hums'); T.btn('Fight him'); wf.step(5); const h = wf.X.eastTest.harron(); const why = wf.X.eastTest.EW().why; if (h) wf.C.damage(wf.G.player, h, h.hpMax * .5, { el: 'phys', magic: true }); for (let i = 0; i < 6; i++) wf.step(5); CALM(); const at = wf.X.playerLand(), e1 = QS2('east1'), e2 = QS2('east2'); wf.X.ashCircle(); const still = wf.G.cell.id; wf.G.camPitch = .3; wf.G.camDist = 16; wf.G.camYaw = Math.PI; wf.step(3); wf.Gm.render(); window.E1 = { ht, h: !!h, why, at, e1, e2, still }; return { ...E1, errs: T.errs() }; })()",
+   "wait": 300,
+   "shot": "t127_ash.png"
+  },
+  {
+   "expect": "E1.ht.includes('Your floor hums') && E1.h && E1.at === 'east' && E1.e1 === 100 && E1.e2 === 10 && E1.still === 'vale'"
+  },
+  {
+   "js": "(async () => { await H.go('gorrum', 12); T.btn('Where am I?'); H.bye(); const e3 = QS2('east3'); wf.Gm.enterCell('in_cmine'); wf.step(5); CALM(); wf.X.mineCrawlers(); wf.step(3); const nc = KILLALL(['magmaling'], 40); await H.go('gorrum', 12); T.btn('The Rock-Mouth is clear'); H.bye(); const e3b = QS2('east3'); await H.go('voss', 12); T.btn('Who are you people?'); H.bye(); wf.R.addItem('f_bread', 10); await H.go('voss', 12); T.btn('Food for Last Ember'); H.bye(); const e4 = QS2('east4'); await H.go('thrain', 12); T.btn('Your chain'); H.bye(); const e6 = QS2('east6'); await H.go('gorrum', 12); T.btn('Show me the way'); T.btn('Go down'); wf.step(10); const c = wf.G.cell.id; const nl = KILLALL(['emberlord'], 80); const em = wf.R.itemCount('x_livingember'); await H.go('gorrum', 12); T.btn('I have a living ember'); H.bye(); window.E2 = { e3, nc, e3b, e4, e6, c, nl, em, lit: wf.S.world.flags.circleLit, e2: QS2('east2') }; return { ...E2, errs: T.errs() }; })()",
+   "wait": 400
+  },
+  {
+   "expect": "E2.e3 === 10 && E2.nc === 5 && E2.e3b === 100 && E2.e4 === 100 && E2.e6 === 10 && E2.c === 'emberdeep' && E2.nl === 1 && E2.em === 1 && E2.lit === 1 && E2.e2 === 100"
+  },
+  {
+   "js": "(async () => { H.setH(14); const s = wf.G.cells.vale.spots.hydrashore; wf.Gm.enterCell('vale', { x: s.x, z: s.z, yaw: Math.PI }); wf.step(10); CALM(); wf.X.eastTest.mereTick(); wf.step(3); wf.G.camPitch = .3; wf.G.camDist = 22; wf.G.camYaw = 0; wf.step(3); wf.Gm.render(); H.bye(); const e7 = QS2('east7'); wf.X.titanSeat(); H.bye(); const e9 = QS2('east9'); await H.go('gorrum', 12); T.btn('I have chosen'); const ch = BTNS(); T.btn('The Titan'); H.bye(); const side = wf.X.eastTest.EW().side, chain = wf.R.itemCount('x_hydrachain'); wf.Gm.enterCell('vale', { x: s.x, z: s.z, yaw: Math.PI }); wf.step(10); CALM(); wf.X.eastTest.warTick(); wf.step(3); const b = !!wf.X.eastTest.boss(); const bb = wf.X.eastTest.boss(); const pp = wf.G.player; window.DG = { bd: bb && [bb.mk, bb.dead, Math.round(Math.hypot(bb.x - pp.x, bb.z - pp.z)), bb.hp], saga: !!wf.S.world.flags.sagaOn, fl: Object.keys(wf.S.world.flags).filter(k => ['necropolis','westRuin','godWoke','manyTitan','eastDone'].includes(k)), cell: wf.G.cell.id }; const nk = KILLALL(['lavahydra'], 60); DG.nk = nk; DG.bd2 = bb && [bb.dead, bb.hp]; const e10 = QS2('east10'); await H.go('gorrum', 12); T.btn('It is over'); H.bye(); wf.X.ashCircle(); wf.step(5); const back = wf.G.cell.id; await H.go('corwin', 12); T.btn('You dropped me'); H.bye(); window.E3 = { e7, e9, ch, side, chain, b, e10, e11: QS2('east11'), done: wf.S.world.flags.eastDone, title: wf.S.world.eastTitle, blade: wf.R.itemCount('w_cinderblade'), back, hb: wf.S.world.flags.harronBack }; return { ...E3, DG, errs: T.errs() }; })()",
+   "wait": 400,
+   "shot": "t127_mere.png"
+  },
+  {
+   "expect": "E3.e7 === 100 && E3.e9 === 10 && E3.ch.length >= 4 && E3.side === 'titan' && E3.chain === 1 && E3.b && E3.e10 === 100 && E3.e11 === 100 && E3.done === 1 && E3.title === 'Titan-Friend' && E3.blade === 1 && E3.back === 'in_tower' && E3.hb === 1 && !(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "(() => { H.setH(15); const s = wf.G.cells.vale.spots['cragholm']; wf.Gm.enterCell('vale', { x: s.x, z: s.z + 4, yaw: Math.PI }); wf.step(10); CALM(); wf.G.camPitch = .25; wf.G.camDist = 30; wf.G.camYaw = 0.000000; wf.step(3); wf.Gm.render(); return { errs: T.errs() }; })()",
+   "wait": 250,
+   "shot": "t127_crag.png"
+  },
+  {
+   "js": "(() => { H.setH(15); const s = wf.G.cells.vale.spots['titanseat']; wf.Gm.enterCell('vale', { x: s.x, z: s.z + 4, yaw: Math.PI }); wf.step(10); CALM(); wf.G.camPitch = .25; wf.G.camDist = 30; wf.G.camYaw = 0.000000; wf.step(3); wf.Gm.render(); return { errs: T.errs() }; })()",
+   "wait": 250,
+   "shot": "t127_titan.png"
+  },
+  {
+   "js": "(() => { H.setH(15); const s = wf.G.cells.vale.spots['deepforge']; wf.Gm.enterCell('vale', { x: s.x, z: s.z + 4, yaw: Math.PI }); wf.step(10); CALM(); wf.G.camPitch = .25; wf.G.camDist = 24; wf.G.camYaw = 0.000000; wf.step(3); wf.Gm.render(); return { errs: T.errs() }; })()",
+   "wait": 250,
+   "shot": "t127_forge.png"
+  }
+ ]
+}

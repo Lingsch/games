@@ -1,0 +1,133 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 240,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "window.BT = () => { const p = wf.G.player, b = wf.S.world.boat || wf.G.cells.vale.boat.home; return { boat: [+b.x.toFixed(1), +b.z.toFixed(1), +(b.yaw || 0).toFixed(2)], v: +(wf.G.boatV || 0).toFixed(2), pl: [+p.x.toFixed(1), +p.y.toFixed(2), +p.z.toFixed(1)], swim: !!p.swim, aboard: !!p.boat, land: !!wf.G.cells.vale.boat.land }; }; window.SAIL = (tx, tz, n) => { const p = wf.G.player; let vmax = 0; T.key('KeyW', 1); for (let i = 0; i < n; i++) { wf.G.camYaw = Math.atan2(p.x - tx, p.z - tz); wf.step(1); vmax = Math.max(vmax, wf.G.boatV || 0); if (Math.hypot(p.x - tx, p.z - tz) < 3) break; } T.key('KeyW', 0); wf.step(2); return { ...BT(), vmax: +vmax.toFixed(2), dist: +Math.hypot(p.x - tx, p.z - tz).toFixed(1) }; }; const c = wf.G.cells.vale; ({ boat: !!c.boat, home: c.boat.home, spot: c.spots.islet, isletH: +c.hgt(-58, 318).toFixed(2), shoreH: +c.hgt(-58 + 10.6, 318).toFixed(2), deepH: +c.hgt(-58 + 17, 318).toFixed(2), homeH: +c.hgt(c.boat.home.x, c.boat.home.z).toFixed(2), boats: c.objs.filter(o => o.kind === 'boat').length, fishing: c.objs.filter(o => o.kind === 'fishing').map(o => o.name), chest: c.objs.some(o => o.cid === 'isletchest'), note: c.objs.some(o => o.id === 'isletnote'), errs: T.errs() })"
+  },
+  {
+   "expect": "(() => { const c = wf.G.cells.vale; return c.boat && Math.abs(c.hgt(-58, 318) - 1.5) < .12 && c.hgt(-58 + 17, 318) < -1.5 && c.hgt(c.boat.home.x, c.boat.home.z) < -.8 && c.objs.some(o => o.cid === 'isletchest'); })()"
+  },
+  {
+   "js": "H.setH(12); const h = wf.G.cells.vale.boat.home; wf.Gm.enterCell('vale', { x: h.x - 2.3, z: h.z - .7, yaw: Math.PI / 2 }); wf.step(14); ({ prompt: H.prompt(), aldous: (() => { const e = wf.G.ents.find(e => e.key === 'aldous'); return e ? [+e.x.toFixed(1), +e.z.toFixed(1)] : null; })(), pl: BT().pl })",
+   "wait": 300,
+   "shot": "t27_dock.png"
+  },
+  {
+   "expect": "/Patience/.test(H.prompt()) && /Board/.test(H.prompt()) && /not yours/.test(H.prompt())"
+  },
+  {
+   "js": "const b0 = wf.S.bounty; H.E(); wf.step(6); const r = { ...BT(), bounty: [b0, wf.S.bounty], on: wf.S.world.boat && wf.S.world.boat.on, toast: H.toasts(), prompt: H.prompt() }; r"
+  },
+  {
+   "expect": "wf.G.player.boat === true && wf.S.bounty === 30 && !wf.G.player.swim"
+  },
+  {
+   "js": "H.E(); wf.step(6); const a = BT(); wf.Gm.clearCrime(); ({ ...a, bounty: wf.S.bounty })"
+  },
+  {
+   "expect": "wf.G.player.boat === false && wf.G.player.y > .9 && wf.S.bounty === 0"
+  },
+  {
+   "js": "wf.S.gold = 5; (async () => { const e = await H.go('aldous', 12); const t = T.txt(); const c = T.btn('Your boat'); const opts = [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()); const c2 = T.btn('For the day'); const poor = T.txt().split('\\n').filter(Boolean).slice(2, 4).join(' | '); H.bye(); wf.S.gold = 200; await H.go('aldous', 12); T.btn('Your boat'); T.btn('For the day'); const paid = T.txt().split('\\n').filter(Boolean).slice(2, 4).join(' | '); H.bye(); await H.go('aldous', 12); T.btn('Your boat'); T.btn('For the day'); const again = T.txt().split('\\n').filter(Boolean).slice(2, 4).join(' | '); H.bye(); return { found: !!e, topic: t.includes('Your boat'), c, opts, poor, paid, again, gold: wf.S.gold, rent: wf.S.world.flags.boatRent, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "wf.S.gold === 190 && wf.S.world.flags.boatRent > 0"
+  },
+  {
+   "js": "const h = wf.G.cells.vale.boat.home; wf.Gm.enterCell('vale', { x: h.x - 2.3, z: h.z - .7, yaw: Math.PI / 2 }); wf.step(14); const pr = H.prompt(); const b0 = wf.S.bounty; H.E(); wf.step(6); ({ prompt: pr, ...BT(), bounty: [b0, wf.S.bounty] })"
+  },
+  {
+   "expect": "wf.G.player.boat === true && wf.S.bounty === 0"
+  },
+  {
+   "js": "const h = wf.G.cells.vale.boat.home, b = wf.S.world.boat; b.x = h.x + 1.4; b.z = h.z - 10.5; b.yaw = -Math.PI / 2; wf.step(3); const r = SAIL(h.x - 11.6, h.z - 10.5, 150); const out = { ...r, pierEdge: +(h.x - 3.6 + 2.35).toFixed(2) }; window.PIERX = b.x; b.x = h.x; b.z = h.z; b.yaw = .5; wf.G.boatV = 0; wf.step(3); out"
+  },
+  {
+   "expect": "PIERX > wf.G.cells.vale.boat.home.x - 1.3 && wf.G.player.boat === true"
+  },
+  {
+   "js": "SAIL(-58, 318, 210)",
+   "wait": 300,
+   "shot": "t27_sailing.png"
+  },
+  {
+   "expect": "wf.G.player.boat === true && !wf.G.player.swim && Math.abs(wf.G.player.y - .25) < .12"
+  },
+  {
+   "js": "wf.G.camYaw += 1.3; wf.step(2); 1",
+   "wait": 300,
+   "shot": "t27_sailing_side.png"
+  },
+  {
+   "js": "SAIL(-58, 318, 900)"
+  },
+  {
+   "expect": "(() => { const p = wf.G.player; return p.boat && !p.swim && Math.hypot(p.x - (-58), p.z - (318)) < 16 && wf.G.cells.vale.boat.land === true; })()"
+  },
+  {
+   "js": "wf.step(12); ({ prompt: H.prompt(), found: !!wf.S.world.found.islet, toasts: H.toasts() })"
+  },
+  {
+   "expect": "/Step ashore/.test(H.prompt()) && !!wf.S.world.found.islet"
+  },
+  {
+   "js": "H.E(); wf.step(8); window.ASHORE = { x: wf.G.player.x, z: wf.G.player.z }; ({ ...BT(), h: +wf.G.cell.hgt(wf.G.player.x, wf.G.player.z).toFixed(2), on: wf.S.world.boat.on })"
+  },
+  {
+   "expect": "!wf.G.player.boat && !wf.G.player.swim && wf.G.cell.hgt(wf.G.player.x, wf.G.player.z) > -.05"
+  },
+  {
+   "js": "const p = wf.G.player; p.x = -58 + .5; p.z = 318 + 4.6; p.yaw = Math.PI; wf.G.camYaw = 0; wf.G.camPitch = .42; wf.step(30); 1",
+   "wait": 300,
+   "shot": "t27_islet.png"
+  },
+  {
+   "js": "const p = wf.G.player; p.x = -58 + 2.7; p.z = 318 - .2; p.yaw = Math.PI; wf.step(6); const pr = H.prompt(); H.E(); wf.step(20); const got = wf.S.inv.some(i => i.id === 'b_pearler'); p.x = -58 - 1.2; p.z = 318 + 2.6; p.yaw = 0; wf.step(6); const pc = H.prompt(); wf.S.world.unlocked.isletchest = 1; wf.step(3); const pc2 = H.prompt(); H.E(); wf.step(4); const inside = T.txt().slice(0, 260); const x = document.querySelector('#modal [data-a=close]'); if (x) x.click(); ({ note: pr, got, chest: pc, chestOpen: pc2, inside, errs: T.errs() })"
+  },
+  {
+   "expect": "wf.S.inv.some(i => i.id === 'b_pearler')"
+  },
+  {
+   "js": "const p = wf.G.player; p.x = -58; p.z = 318 + 7.4; p.yaw = 0; wf.step(6); const pr = H.prompt(); H.E(); wf.step(25); const f = wf.G.fishing && { luck: wf.G.fishing.luck, big: wf.G.fishing.big }; const pearls0 = wf.R.itemCount('gem_pearl'); if (wf.G.fishing) wf.G.fishing.t = .01; H.fix(.13, () => wf.step(2)); const t1 = H.toasts(); const pearls1 = wf.R.itemCount('gem_pearl'); H.E(); wf.step(25); if (wf.G.fishing) wf.G.fishing.t = .01; H.fix(.05, () => wf.step(2)); const t2 = H.toasts(); ({ prompt: pr, f, pearls: [pearls0, pearls1], t1: t1.slice(-120), t2: t2.slice(-160), errs: T.errs() })"
+  },
+  {
+   "expect": "wf.R.itemCount('gem_pearl') >= 1 && /a lot of eye/.test(H.toasts())"
+  },
+  {
+   "js": "const p = wf.G.player, b = wf.S.world.boat; { const d0 = Math.hypot(b.x - ASHORE.x, b.z - ASHORE.z), k = Math.min(1, 2.2 / d0); p.x = b.x + (ASHORE.x - b.x) * k; p.z = b.z + (ASHORE.z - b.z) * k; } p.yaw = Math.atan2(b.x - p.x, b.z - p.z); wf.step(8); const pr = H.prompt(); H.E(); wf.step(8); const r = BT(); wf.R.save(); ({ prompt: pr, ...r, d: +Math.hypot(b.x - ASHORE.x, b.z - ASHORE.z).toFixed(2) })"
+  },
+  {
+   "expect": "wf.G.player.boat === true"
+  },
+  {
+   "reload": true,
+   "wait": 1500
+  },
+  {
+   "js": "document.querySelector('#title button[data-a=cont]').click(); 1",
+   "wait": 1200
+  },
+  {
+   "js": "wf.step(20); ({ aboard: !!wf.G.player.boat, swim: !!wf.G.player.swim, y: +wf.G.player.y.toFixed(2), on: wf.S.world.boat && wf.S.world.boat.on, boat: [wf.S.world.boat.x, wf.S.world.boat.z], errs: (window.wfErrors || []).slice(0, 4) })"
+  },
+  {
+   "expect": "wf.G.player.boat === true && !wf.G.player.swim && Math.abs(wf.G.player.y - .25) < .12 && !(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

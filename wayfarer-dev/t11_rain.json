@@ -1,0 +1,70 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 150,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "(async () => { const w = await import('/wayfarer/js/world.js'); let found = null; for (let d = 1; d < 40 && !found; d++) for (let h = 9; h < 16; h++) { wf.S.clock = d * 1440 + h * 60; if (w.rainNow() > .95) { found = [d + 1, h]; break; } } wf.Gm.enterCell('vale', { x: 0, z: 30, yaw: Math.PI }); wf.step(60); wf.G.camPitch = .12; wf.step(4); return { rainyDayHour: found, rain: w.env.rain, mesh: !!w.env.rainFx, visible: w.env.rainFx.visible, drawn: w.env.rainFx.geometry.drawRange.count, amt: w.env.rainFx.material.uniforms.uAmt.value, errs: T.errs() }; })()",
+   "wait": 1500,
+   "shot": "t11_rain_town.png"
+  },
+  {
+   "expect": "!(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "wf.Gm.enterCell('vale', { x: -60, z: 30, yaw: 1.2 }); wf.step(60); wf.G.camPitch = .1; wf.step(4); 1",
+   "wait": 1500,
+   "shot": "t11_rain_road.png"
+  },
+  {
+   "js": "wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + 22 * 60; wf.Gm.enterCell('vale', { x: 0, z: 30, yaw: Math.PI }); wf.step(60); 1",
+   "wait": 1500,
+   "shot": "t11_rain_night.png"
+  },
+  {
+   "js": "(async () => { const w = await import('/wayfarer/js/world.js'); for (let d = 1; d < 40; d++) { wf.S.clock = d * 1440 + 12 * 60; if (w.rainNow() === 0) break; } wf.R.addItem('bedroll', 1); wf.Gm.enterCell('in_inn'); wf.step(10); const r1 = wf.R.useItem('bedroll'); const m1 = wf.G.menu; wf.Gm.enterCell('vale', { x: 0, z: 44, yaw: 0 }); wf.step(30); const pre = { threat: wf.G.threat, combatT: wf.G.combatT, outdoor: wf.G.cell.outdoor }; wf.X.menu('items'); const row = [...document.querySelectorAll('#modal [data-a=sel]')].find(e => /Bedroll/.test(e.textContent)); if (row) row.click(); const b = [...document.querySelectorAll('#modal button')].find(b => /Lay out and sleep/.test(b.textContent)); if (b) b.click(); const panel = document.getElementById('modal').innerText.slice(0, 200); const menu = wf.G.menu; const go = [...document.querySelectorAll('#modal button')].find(b => b.textContent.trim() === 'Sleep'); const c0 = wf.S.clock; if (go) go.click(); return { r1, m1, pre, rowFound: !!row, verb: !!b, menu, panel, sleepBtn: !!go, errs: T.errs() }; })()",
+   "wait": 2500
+  },
+  {
+   "expect": "wf.G.menu !== 'menu'"
+  },
+  {
+   "js": "const x0 = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x0) x0.click(); const clk = wf.S.clock; wf.S.world.flags.bristleHome = 1; wf.S.world.flags.ownCottage = 1; const seen = new Set(); for (let i = 0; i < 40; i++) { const r = wf.X.rumor(); if (r) seen.add(r); } ({ rumors: [...seen], menuNow: wf.G.menu, hourNow: Math.floor(clk / 60) % 24 })"
+  },
+  {
+   "expect": "wf.X.rumor() !== null"
+  },
+  {
+   "js": "wf.S.clock = 1440 + 12 * 60; wf.S.world.unlocked.d_ossuary = 1; wf.S.base.hp = 6000; wf.G.player.hp = 6000; wf.Gm.enterCell('ossuary'); wf.step(20); wf.G.camDist = 11; wf.step(3); 1",
+   "wait": 1500,
+   "shot": "t11_ossuary_walls.png"
+  },
+  {
+   "js": "const m = wf.G.ents.find(e => e.mk === 'cultist'); wf.G.player.x = m.x - 3; wf.G.player.z = m.z + 6; wf.step(10); 1",
+   "wait": 1500,
+   "shot": "t11_ossuary_mint.png"
+  },
+  {
+   "js": "wf.Gm.enterCell('vale', { x: 0, z: 40, yaw: 0 }); wf.step(5); wf.R.save(); const o = JSON.parse(localStorage.getItem('wayfarer-1')); ({ name: o.name, lvl: o.lvl, clock: o.clock, errs: T.errs() })"
+  },
+  {
+   "reload": true,
+   "wait": 2500
+  },
+  {
+   "js": "({ title: (document.querySelector('#title') || {}).innerText || '', errs: (window.wfErrors || []).slice(0, 3) })",
+   "shot": "t11_title_continue.png"
+  },
+  {
+   "expect": "/Continue/.test(document.querySelector('#title').innerText) && /level \\d+, day \\d+/.test(document.querySelector('#title').innerText)"
+  }
+ ]
+}

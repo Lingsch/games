@@ -1,0 +1,60 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 300,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "window.JUMP = () => { T.key('Space', 1); wf.step(1); T.key('Space', 0); wf.step(1); };\nwindow.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); };\nwindow.UP = (x, z, hgt) => { H.setH(12); wf.Gm.enterCell('vale', { x, z, yaw: 0 }); wf.step(20); CALM(); const p = wf.G.player; p.y = wf.G.cell.hgt(p.x, p.z) + hgt; p.grounded = false; p.vy = 0; p.vx = p.vz = 0; p.st = wf.R.maxSt(); return p; };\nwindow.GS = () => { const p = wf.G.player; return { glide: !!p.glide, y: +(p.y - wf.G.cell.hgt(p.x, p.z)).toFixed(1), vy: +p.vy.toFixed(1), d: +(p.glideD || 0).toFixed(1), st: +p.st.toFixed(0), at: [+p.x.toFixed(0), +p.z.toFixed(0)] }; };\n1"
+  },
+  {
+   "js": "window.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.team !== 'summon' && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); }; window.BTNS = () => [...document.querySelectorAll('#modal button')].map(x => x.textContent.trim()); window.TT = []; { const t0 = wf.X.toast; wf.X.toast = (m, k) => { TT.push(String(m)); return t0?.(m, k); }; } window.DOOR = to => wf.G.cells.vale.objs.find(o => o.kind === 'door' && o.to === to); window.USE = ob => { wf.G.focus = { ob }; wf.Gm.interact(); wf.step(3); }; 1"
+  },
+  {
+   "js": "(async () => { const C = await import('/wayfarer/js/core.js'); window.EMIT = C.emit; window.FOL = () => wf.G.ents.filter(e => e.follower && e.t === 'npc' && !e.dead).map(e => e.key); return 1; })()"
+  },
+  {
+   "js": "(async () => { wf.S.gold = 2000; delete wf.S.followers; wf.S.follower = 'uln'; const mig = wf.X.compTest.F().slice(); wf.S.followers = []; await H.go('uln', 12); const u = BTNS(); T.btn('Travel with me (120 coin)'); H.bye(); await H.go('gh1', 12); T.btn('Travel with me (200 coin)'); H.bye(); wf.S.npc.brakka = { disp: 40 }; await H.go('brakka', 12); const b1 = BTNS().some(x => x.startsWith('Travel with me')); H.bye(); const two = wf.S.followers.slice(); const gh = wf.G.ents.find(e => e.key === 'gh1'); wf.G.focus = { ent: gh }; wf.Gm.interact(); wf.step(2); T.btn('We part ways here'); H.bye(); await H.go('brakka', 12); const b2 = BTNS().find(x => x.startsWith('Travel with me')); T.btn('Travel with me'); const said = T.txt().slice(0, 300); H.bye(); wf.Gm.enterCell('vale', { x: 20, z: 60, yaw: 0 }); wf.step(30); CALM(); const fol = FOL(); const p = wf.G.player; p.yaw = 0; wf.G.camYaw = Math.PI; wf.G.camPitch = .25; wf.G.camDist = 6; wf.step(40); wf.Gm.render(); window.HI = { mig, u: u.filter(x => x.startsWith('Travel')), two, b1, b2, said, now: wf.S.followers.slice(), fol }; return { ...HI, errs: T.errs() }; })()",
+   "wait": 300,
+   "shot": "t106_party.png"
+  },
+  {
+   "expect": "HI.mig[0] === 'uln' && HI.two.length === 2 && !HI.b1 && HI.b2 === 'Travel with me' && HI.said.includes('townling') && HI.now.join() === 'uln,brakka' && HI.fol.includes('uln') && HI.fol.includes('brakka')"
+  },
+  {
+   "js": "(() => { wf.X.compTest.tT(0); wf.step(3); const bk = H.barks().join(' | '); const A = wf.X.compTest.A(); wf.X.compTest.judge('murder'); const a1 = { uln: A.uln, brakka: A.brakka }; wf.X.compTest.judge('murder'); wf.step(5); window.AP = { bk: bk.slice(0, 200), a1, left: wf.S.followers.slice(), j: wf.S.journal.slice(0, 2).map(q => q.t) }; return { ...AP, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "AP.bk.length > 0 && AP.a1.uln === -30 && AP.left.join() === 'brakka' && AP.j.some(t => t.includes('left'))"
+  },
+  {
+   "js": "(async () => { await H.go('moth', 12); T.btn('You look like you lost something'); H.bye(); const ev = (wf.S.world.cont.evidence || []).some(q => q[0] === 'x_mothring'); wf.R.addItem('x_mothring', 1); await H.go('moth', 12); T.btn(\"Your mother's ring\"); H.bye(); await H.go('moth', 12); const mb = BTNS(); T.btn('Travel with me'); H.bye(); wf.S.followers = wf.S.followers.filter(k => k !== 'brakka'); await H.go('ysa', 12); T.btn('Are you all right?'); H.bye(); const P = wf.X.compTest; wf.Gm.enterCell('vale', { x: -92, z: 29, yaw: Math.PI }); wf.step(10); CALM(); const cr = P.crow(); const p = wf.G.player; wf.G.camYaw = 0; wf.G.camPitch = .2; wf.G.camDist = 5; wf.step(3); wf.Gm.render(); if (cr) cr.ob.act(); const tup = wf.R.itemCount('x_tuppence'); await H.go('ysa', 12); T.btn('Tuppence'); H.bye(); await H.go('ysa', 12); const yb = BTNS(); H.bye(); window.ST = { ev, mb: mb.filter(x => x.startsWith('Travel')), moth: wf.S.followers.includes('moth'), crow: !!cr, tup, yb: yb.filter(x => x.startsWith('Travel')) }; return { ...ST, errs: T.errs() }; })()",
+   "wait": 300,
+   "shot": "t106_crow.png"
+  },
+  {
+   "expect": "ST.ev && ST.mb.length === 1 && ST.moth && ST.crow && ST.tup === 1 && ST.yb.length === 1"
+  },
+  {
+   "js": "(async () => { await H.go('hesk', 12); T.btn('Waiting for someone?'); T.btn('I will stand with you.'); H.bye(); await new Promise(r => setTimeout(r, 4600)); wf.step(5); const cs = wf.X.compTest.collectors(); const n = cs.length, named = cs[0] && cs[0].name; for (const m of cs) { m.dead = true; EMIT('kill', m, true); } const free = wf.S.world.flags.heskFree; await H.go('hesk', 12); const hb = BTNS(); T.btn('Travel with me'); H.bye(); const h = wf.G.ents.find(e => e.key === 'hesk'); const p = wf.G.player; if (h) { p.x = h.x; p.z = h.z + 3; p.yaw = Math.PI; wf.G.camYaw = 0; wf.G.camPitch = .25; wf.G.camDist = 5; wf.step(3); wf.Gm.render(); } window.HK = { n, named, free, hb: hb.filter(x => x.startsWith('Travel')), now: wf.S.followers.slice() }; return { ...HK, errs: T.errs() }; })()",
+   "wait": 300,
+   "shot": "t106_hesk.png"
+  },
+  {
+   "expect": "HK.n === 2 && HK.named === 'Gilded Collector' && HK.free === 1 && HK.hb.length === 1 && HK.now.join() === 'moth,hesk' && !(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

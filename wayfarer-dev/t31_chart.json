@@ -1,0 +1,67 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 240,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "window.BT = () => { const p = wf.G.player, b = wf.S.world.boat || wf.G.cells.vale.boat.home; return { boat: [+b.x.toFixed(1), +b.z.toFixed(1)], v: +(wf.G.boatV || 0).toFixed(2), pl: [+p.x.toFixed(1), +p.y.toFixed(2), +p.z.toFixed(1)], swim: !!p.swim, aboard: !!p.boat, haul: !!wf.G.cells.vale.boat.haul }; }; window.PUT = (x, z, yaw) => { H.setH(2); wf.Gm.enterCell('vale', { x: x + 1.5, z, yaw: -Math.PI / 2 }); wf.S.world.boat = { x, z, yaw, on: false }; wf.S.world.flags.boatMine = 1; wf.step(4); H.E(); wf.step(16); return BT(); }; ({ sunk: wf.Gm.SUNK, depth: +wf.G.cells.vale.hgt(wf.Gm.SUNK.x, wf.Gm.SUNK.z).toFixed(2), key: wf.G.cells.vale.objs.some(o => o.id === 'isletkey') })"
+  },
+  {
+   "expect": "wf.G.cells.vale.hgt(wf.Gm.SUNK.x, wf.Gm.SUNK.z) < -3 && wf.G.cells.vale.objs.some(o => o.id === 'isletkey')"
+  },
+  {
+   "js": "const r = PUT(wf.Gm.SUNK.x + 2, wf.Gm.SUNK.z, 0); ({ ...r, prompt: H.prompt() })"
+  },
+  {
+   "expect": "wf.G.player.boat === true && !wf.G.cells.vale.boat.haul && /Dive in/.test(H.prompt())"
+  },
+  {
+   "js": "H.setH(12); wf.Gm.enterCell('vale', { x: -58 + .4, z: 318 + 2.6, yaw: Math.PI }); wf.step(8); const pk = H.prompt(); H.E(); wf.step(20); const key = wf.R.itemCount('k_pearler'); const p = wf.G.player; p.x = -58 - 1.2; p.z = 318 + 2.6; p.yaw = 0; wf.step(8); const pc = H.prompt(); H.E(); wf.step(6); const inside = T.txt().slice(0, 300); T.btn('Take all'); const x = document.querySelector('#modal [data-a=close]'); if (x) x.click(); ({ keyPrompt: pk, key, chestPrompt: pc, inside, chart: wf.R.itemCount('b_chart'), boot: wf.R.itemCount('x_boot'), toasts: H.toasts().slice(-120), errs: T.errs() })"
+  },
+  {
+   "expect": "wf.R.itemCount('b_chart') === 1 && wf.R.itemCount('k_pearler') === 1"
+  },
+  {
+   "js": "wf.R.useItem('b_chart'); const t = T.txt().slice(0, 400); const x = document.querySelector('#modal [data-a=close]'); if (x) x.click(); ({ book: t, flag: wf.S.world.flags.chart, journal: wf.S.journal[0] && wf.S.journal[0].t })"
+  },
+  {
+   "expect": "wf.S.world.flags.chart === 1 && /chart/.test(wf.S.journal[0].t)"
+  },
+  {
+   "js": "wf.X.menu('map'); 1",
+   "wait": 500,
+   "shot": "t31_map.png"
+  },
+  {
+   "js": "const x = document.querySelector('#modal [data-a=close]'); if (x) x.click(); const r = PUT(wf.Gm.SUNK.x + 2, wf.Gm.SUNK.z, 0); const pr = H.prompt(); wf.G.boatV = 3; H.E(); wf.step(2); const fast = H.toasts().slice(-80); wf.G.boatV = 0; H.E(); wf.step(6); const inside = T.txt().slice(0, 300); const c = T.btn('Take all'); const x2 = document.querySelector('#modal [data-a=close]'); if (x2) x2.click(); wf.step(16); ({ ...r, prompt: pr, fast, inside, c, hauled: wf.S.world.flags.hauled, boots: wf.R.itemCount('a_mereboots'), pearls: wf.R.itemCount('gem_pearl'), after: H.prompt(), haulNow: !!wf.G.cells.vale.boat.haul, journal: wf.S.journal[0].t, errs: T.errs() })",
+   "wait": 300,
+   "shot": "t31_haul.png"
+  },
+  {
+   "expect": "wf.S.world.flags.hauled === 1 && wf.R.itemCount('a_mereboots') === 1 && !wf.G.cells.vale.boat.haul && /Dive in/.test(H.prompt())"
+  },
+  {
+   "js": "const p = wf.G.player; H.E(); wf.step(20); const sw = !!p.swim; p.st = wf.R.maxSt(); wf.step(150); const tired = +(wf.R.maxSt() - p.st).toFixed(1); wf.R.equip('a_mereboots'); p.st = wf.R.maxSt(); wf.step(150); const fresh = +(wf.R.maxSt() - p.st).toFixed(1); ({ swimming: sw, lostWithout: tired, lostWith: fresh, fx: wf.R.fxP('waterBr'), feet: wf.S.eq.feet, errs: T.errs() })"
+  },
+  {
+   "expect": "wf.G.player.swim === true && wf.S.eq.feet === 'a_mereboots' && wf.R.fxP('waterBr') > 0 && wf.R.maxSt() - wf.G.player.st < .5"
+  },
+  {
+   "expect": "!(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

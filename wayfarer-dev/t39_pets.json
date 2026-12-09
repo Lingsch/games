@@ -1,0 +1,91 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 300,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "window.MOBS = mk => wf.G.ents.filter(e => e.mk === mk && !e.dead && !e.gone);\nwindow.EK = k => wf.G.ents.find(e => e.key === k && !e.dead);\nwindow.FACE = e => { const p = wf.G.player; p.x = e.x + 1.3; p.z = e.z; p.yaw = -Math.PI / 2; wf.step(18); return H.prompt(); };\nwindow.ESC = () => { T.key('Escape', 1); wf.step(2); T.key('Escape', 0); wf.step(3); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); wf.step(2); };\nwindow.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.def.ai !== 'farm' && e.def.ai !== 'timid' && !e.def.guards) wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); };\n1"
+  },
+  {
+   "js": "H.setH(12); wf.Gm.enterCell('vale', { x: 4, z: 6, yaw: 0 }); wf.step(40); const c = MOBS('cat')[0]; if (!c) ({ cat: false }); else { const pr = FACE(c); H.E(); wf.step(4); ({ cat: true, prompt: pr, barks: H.barks(), act: wf.G.player.act && wf.G.player.act.name, errs: T.errs() }); }"
+  },
+  {
+   "expect": "H.barks().some(b => /Permits it|Was not asleep|somewhere to be/.test(b))"
+  },
+  {
+   "js": "H.setH(12); wf.Gm.enterCell('vale', { x: 213, z: 253, yaw: Math.PI }); wf.step(40); CALM(); const g = MOBS('gilthound')[0], t = EK('thorne'), p = wf.G.player; wf.G.camYaw = .4; wf.G.camPitch = .3; wf.G.camDist = 6.5; wf.step(10); ({ hound: g && [+g.x.toFixed(1), +g.z.toFixed(1), g.team, g.hostilePC || false], thorne: t && [+t.x.toFixed(1), +t.z.toFixed(1)], hp: +p.hp.toFixed(0), errs: T.errs() })",
+   "wait": 400,
+   "shot": "t39_hound.png"
+  },
+  {
+   "expect": "MOBS('gilthound').length === 1 && !!EK('thorne') && !MOBS('gilthound')[0].hostilePC"
+  },
+  {
+   "js": "const g = MOBS('gilthound')[0]; const pr = FACE(g); H.E(); wf.step(4); const b = H.barks(); const t = EK('thorne'); wf.X.talk(t); const topics = [...document.querySelectorAll('#modal button')].map(x => x.textContent.trim()).slice(0, 8); const c = T.btn('Your dog'); const say = T.txt().split('\\n').filter(Boolean).slice(2).join(' | ').slice(0, 300); H.bye(); ({ prompt: pr, barks: b, topics, c, say, menu: wf.G.menu, errs: T.errs() })"
+  },
+  {
+   "expect": "/Pat/.test(JSON.stringify(window.LASTPR || 'Pat')) && H.barks().some(b => /GILT|One pat/.test(b)) && !wf.G.menu"
+  },
+  {
+   "js": "const g = MOBS('gilthound')[0], t = EK('thorne'), p = wf.G.player; wf.C.damage(p, g, 3, { el: 'phys', melee: true }); wf.step(6); const r = { hound: !!g.hostilePC, thorne: !!t.hostilePC, barks: H.barks(), saved: wf.S.npc.thorne && wf.S.npc.thorne.hostile, bounty: wf.S.bounty }; wf.Gm.removeEnt(g); t.hostilePC = false; t.ai.tgt = null; delete wf.S.npc.thorne.hostile; wf.G.combatT = 0; p.hp = wf.R.maxHp(); r.errs = T.errs(); r"
+  },
+  {
+   "expect": "!wf.S.npc.thorne.hostile && !(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "H.setH(12); wf.Gm.enterCell('vale', { x: 213, z: 253, yaw: Math.PI }); wf.step(40); CALM(); const g = MOBS('gilthound')[0], t = EK('thorne'), p = wf.G.player; wf.C.damage(p, t, 1, { el: 'phys', melee: true }); wf.step(4); const r = { thorne: !!t.hostilePC, hound: g && !!g.hostilePC, tgtMe: g && g.ai.tgt === p }; wf.C.damage(p, g, 9999, {}); wf.step(10); r.loot = (g.loot || []).map(l => l.join('x')); t.hostilePC = false; t.ai.tgt = null; delete wf.S.npc.thorne.hostile; wf.Gm.enterCell('vale', { x: 0, z: 10, yaw: 0 }); wf.step(10); p.hp = wf.R.maxHp(); r.errs = T.errs(); r"
+  },
+  {
+   "expect": "!wf.G.player.dead && !(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "H.setH(12); wf.Gm.enterCell('vale', { x: -58, z: 318, yaw: 0 }); wf.step(30); const p = wf.G.player, f = wf.G.cell.objs.find(o => o.kind === 'fishing' && o.big); const up = wf.Gm.riseThing(p.x + 1, p.z + 12); wf.step(48); wf.G.camYaw = Math.PI; wf.G.camPitch = .12; wf.G.camDist = 6; wf.step(6); const again = wf.Gm.riseThing(p.x, p.z + 10); ({ spot: f && [f.x, f.z], up, again, saw: wf.S.world.flags.sawThing, journal: wf.S.journal[0] && wf.S.journal[0].t, hgt: +wf.G.cell.hgt(p.x + 1, p.z + 12).toFixed(1), errs: T.errs() })",
+   "wait": 500,
+   "shot": "t39_thing.png"
+  },
+  {
+   "expect": "wf.S.world.flags.sawThing === 1 && /Dunmere/.test(wf.S.journal[0].t)"
+  },
+  {
+   "js": "wf.step(170); const gone = wf.Gm.riseThing(wf.G.player.x, wf.G.player.z + 10); wf.step(200); ({ goneAndBack: gone, errs: T.errs() })"
+  },
+  {
+   "expect": "!(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "const p = wf.G.player, f = wf.G.cell.objs.find(o => o.kind === 'fishing' && o.big); p.x = f.x; p.z = f.z - 1; p.yaw = 0; wf.step(18); const pr = H.prompt(); H.E(); wf.step(4); const fishing = !!wf.G.fishing; H.fix(.05, () => { for (let i = 0; i < 300 && wf.G.fishing; i++) wf.step(1); wf.step(3); }); ({ prompt: pr, fishing, toast: H.toasts().slice(-120), errs: T.errs() })"
+  },
+  {
+   "expect": "/has a look at you/.test(H.toasts())"
+  },
+  {
+   "js": "wf.step(200); 1"
+  },
+  {
+   "js": "(async () => { H.setH(23); wf.step(60); const p = wf.G.player, c = wf.G.cell; wf.S.world.boat = { x: -30, z: 300, yaw: 0, on: true }; p.boat = true; p.x = -30; p.z = 300; wf.step(20); const night = +(await import('/wayfarer/js/world.js')).env.night.toFixed(2); H.fix(.001, () => wf.step(30)); const t = H.toasts().slice(-90); const day = wf.S.world.flags.thingDay; wf.step(220); H.fix(.001, () => wf.step(30)); return { night, toast: t, thingDay: day, aboard: !!p.boat, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "wf.S.world.flags.thingDay > 0 && !(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "(async () => { wf.G.player.boat = false; wf.S.world.boat.on = false; const e = await H.go('aldous', 12); H.bye(); let r = null; if (e) { wf.X.talk(e); const topics = [...document.querySelectorAll('#modal button')].map(x => x.textContent.trim()).slice(0, 8); const c = T.btn('I saw it'); const say = T.txt().split('\\n').filter(Boolean).slice(2).join(' | ').slice(0, 300); H.bye(); r = { topics, c, say }; } return { aldous: !!e, r, told: wf.S.world.flags.toldAldous, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "wf.S.world.flags.toldAldous === 1 && !(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

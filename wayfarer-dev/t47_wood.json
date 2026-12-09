@@ -1,0 +1,82 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 300,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "window.MOBS = mk => wf.G.ents.filter(e => e.mk === mk && !e.dead && !e.gone); window.EK = k => wf.G.ents.find(e => e.key === k && !e.dead); window.DAY = () => Math.floor(wf.S.clock / 1440) + 1;\nwindow.ASK = (e, q) => { wf.X.talk(e); const topics = [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()); const c = q ? T.btn(q) : null; const say = T.txt().split('\\n').filter(Boolean).slice(2).join(' | ').slice(0, 600); H.bye(); return { topics: topics.slice(0, 9), c, say }; };\nwindow.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); };\nwindow.CAMP = () => { H.setH(12); wf.Gm.enterCell('vale', { x: -351, z: 66, yaw: 0 }); wf.step(40); CALM(); };\nwf.S.quests.boars = { st: 100 }; wf.S.quests.venom = { st: 100 }; wf.S.gold = 100; 1"
+  },
+  {
+   "js": "CAMP(); const e = EK('tusk'); const a = ASK(e, 'Poachers'); const b = ASK(e, 'The one who marked you'); ({ a, b: b.say, st: wf.S.quests.snares && wf.S.quests.snares.st, menu: wf.G.menu, errs: T.errs() })"
+  },
+  {
+   "expect": "wf.S.quests.snares.st === 10 && !wf.G.menu"
+  },
+  {
+   "js": "H.setH(12); wf.Gm.enterCell('vale', { x: -291, z: 17, yaw: Math.PI }); wf.step(30); const p = wf.G.player; const all = [...MOBS('poacher'), ...MOBS('poacherbow')]; const snares = wf.G.cell.objs.filter(o => o.kind === 'item' && o.item === 'x_snare' && !o.gone); wf.G.camYaw = 0; wf.G.camPitch = .4; wf.G.camDist = 10; wf.step(6); ({ poachers: MOBS('poacher').length, bows: MOBS('poacherbow').length, hostile: all.filter(e => wf.C.hostile(e, p)).length, onMe: all.filter(e => e.ai.tgt === p).length, snares: snares.length, snareY: snares[0] && +(snares[0].y - wf.G.cell.hgt(snares[0].x, snares[0].z)).toFixed(2), errs: T.errs() })",
+   "wait": 400,
+   "shot": "t47_camp.png"
+  },
+  {
+   "expect": "MOBS('poacher').length + MOBS('poacherbow').length >= 5 && wf.G.cell.objs.filter(o => o.kind === 'item' && o.item === 'x_snare' && !o.gone).length === 6"
+  },
+  {
+   "js": "const p = wf.G.player; let n = 0; for (const e of [...MOBS('poacher'), ...MOBS('poacherbow')].slice(0, 6)) { wf.C.damage(p, e, 9999, {}); n++; wf.step(2); } p.hp = wf.R.maxHp(); wf.G.combatT = 0; wf.G.threat = false; const s = wf.G.cell.objs.find(o => o.id === 'snare1'); p.x = s.x + .9; p.z = s.z; p.yaw = -Math.PI / 2; wf.step(20); const pr = H.prompt(); H.E(); wf.step(12); ({ killed: n, q: wf.S.quests.snares, prompt: pr, snare: wf.R.itemCount('x_snare'), errs: T.errs() })"
+  },
+  {
+   "expect": "wf.S.quests.snares.st === 20 && wf.R.itemCount('x_snare') >= 1"
+  },
+  {
+   "js": "CAMP(); const e = EK('tusk'); const g0 = wf.S.gold, n = wf.R.itemCount('x_snare'); const a = ASK(e, 'Six poachers fewer'); const paid = wf.S.gold - g0; wf.S.world.dead.bristle = DAY(); const g1 = wf.S.gold; const b = ASK(e, 'Old Mother Bristle is dead'); ({ a: a.say, snaresHanded: n, paid, left: wf.R.itemCount('x_snare'), b, bristlePaid: wf.S.gold - g1, st: wf.S.quests.snares.st, told: wf.S.world.flags.tuskTold, menu: wf.G.menu, errs: T.errs() })"
+  },
+  {
+   "expect": "wf.S.quests.snares.st === 100 && wf.R.itemCount('x_snare') === 0 && wf.S.world.flags.tuskTold === 1 && !wf.G.menu"
+  },
+  {
+   "js": "const e = EK('nettle'); const a = ASK(e, 'Bitter sap'); H.setH(12); wf.Gm.enterCell('vale', { x: -284, z: -31, yaw: Math.PI }); wf.step(30); const p = wf.G.player, saps = MOBS('sapling'); const s0 = saps[0]; let d0 = null; if (s0) { p.x = s0.x + 2.6; p.z = s0.z + 2.2; p.yaw = Math.atan2(s0.x - p.x, s0.z - p.z); wf.G.camYaw = p.yaw + Math.PI + .7; wf.G.camPitch = .22; wf.G.camDist = 4.6; wf.step(8); d0 = +Math.hypot(s0.x - p.x, s0.z - p.z).toFixed(1); } ({ a: a.say, st: wf.S.quests.sap && wf.S.quests.sap.st, saplings: saps.length, d0, h: s0 && s0.h, errs: T.errs() })",
+   "wait": 400,
+   "shot": "t47_sapling.png"
+  },
+  {
+   "expect": "wf.S.quests.sap.st === 10 && MOBS('sapling').length >= 3"
+  },
+  {
+   "js": "const p = wf.G.player; const hp0 = wf.R.maxHp(); p.hp = hp0; let hurt = 0; for (let k = 0; k < 6; k++) { wf.step(30); hurt += hp0 - p.hp; p.hp = hp0; } const on = MOBS('sapling').filter(e => e.ai.tgt === p).length; const mr = Math.random; Math.random = () => .3; let loot = []; try { for (const e of MOBS('sapling')) { wf.C.damage(p, e, 9999, {}); wf.step(2); loot.push((e.loot || []).map(l => l[0]).join('+')); } } finally { Math.random = mr; } p.hp = hp0; ({ hurtIn6s: +hurt.toFixed(0), onMe: on, loot, dead: !!p.dead, errs: T.errs() })"
+  },
+  {
+   "expect": "MOBS('sapling').length === 0 && !wf.G.player.dead"
+  },
+  {
+   "js": "CAMP(); wf.R.addItem('i_sap', 5 - wf.R.itemCount('i_sap')); const e = EK('nettle'); const a = ASK(e, 'Five measures of sap'); const b = ASK(e, 'The Thorn-Queen'); ({ a: a.say, fire: wf.R.itemCount('p_fire'), sap: wf.S.quests.sap.st, b: b.say, queen: wf.S.quests.queen && wf.S.quests.queen.st, menu: wf.G.menu, errs: T.errs() })"
+  },
+  {
+   "expect": "wf.S.quests.sap.st === 100 && wf.S.quests.queen.st === 10 && wf.R.itemCount('p_fire') >= 2 && !wf.G.menu"
+  },
+  {
+   "js": "wf.Gm.enterCell('oak'); wf.step(20); const p = wf.G.player, q = MOBS('bigspider')[0]; let loot = null; if (q) { wf.C.damage(p, q, 99999, {}); wf.step(4); loot = (q.loot || []).map(l => l[0]); } p.hp = wf.R.maxHp(); if (loot && loot.includes('x_queensac')) wf.R.addItem('x_queensac', 1); wf.step(3); ({ found: !!q, loot, st: wf.S.quests.queen.st, errs: T.errs() })"
+  },
+  {
+   "expect": "wf.S.quests.queen.st === 20"
+  },
+  {
+   "js": "CAMP(); const e = EK('nettle'); const g0 = wf.S.gold; const a = ASK(e, 'The venom sac'); T.key('KeyL', 1); wf.step(2); T.key('KeyL', 0); wf.step(8); const t = document.getElementById('modal').innerText; T.key('Escape', 1); wf.step(2); T.key('Escape', 0); wf.step(3); ({ a: a.say, paid: wf.S.gold - g0, sac: wf.R.itemCount('x_queensac'), st: wf.S.quests.queen.st, journal: [\"The Poachers' Snares\", 'Bitter Sap', 'The Thorn-Queen'].map(n => t.includes(n)), menu: wf.G.menu, errs: T.errs() })"
+  },
+  {
+   "expect": "wf.S.quests.queen.st === 100 && wf.R.itemCount('x_queensac') === 0 && !wf.G.menu && !(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

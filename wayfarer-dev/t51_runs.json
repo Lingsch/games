@@ -1,0 +1,85 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 360,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "window.PONY = () => wf.G.ents.find(e => e.mk === 'pony' && !e.gone && !e.dead);\nwindow.DAY = () => Math.floor(wf.S.clock / 1440) + 1;\nwindow.RS = () => { const p = wf.G.player, e = PONY(), w = wf.S.world.pony; return { ride: !!p.ride, pl: [+p.x.toFixed(1), +p.z.toFixed(1)], pony: e ? [+e.x.toFixed(1), +e.z.toFixed(1)] : null, saved: w ? [w.x, w.z, w.day] : null, swim: !!p.swim, day: DAY(), modal: !document.getElementById('modal').classList.contains('hide') && document.getElementById('modal').innerText.slice(0, 40) }; };\nwindow.GO = (tx, tz, n, run) => { const p = wf.G.player; T.key('KeyW', 1); if (run) T.key('ShiftLeft', 1); let vmax = 0; for (let i = 0; i < n; i++) { wf.G.camYaw = Math.atan2(p.x - tx, p.z - tz); wf.step(1); vmax = Math.max(vmax, p.an.speed); if (Math.hypot(p.x - tx, p.z - tz) < 2) break; } T.key('KeyW', 0); T.key('ShiftLeft', 0); wf.step(2); return +vmax.toFixed(1); };\nwindow.FACE = e => { const p = wf.G.player; p.x = e.x + 1.6; p.z = e.z; p.yaw = -Math.PI / 2; wf.step(31); return H.prompt(); };\nwindow.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); };\nwindow.MOUNT = () => { const e = PONY(); if (!e) return 'NO PONY'; const pr = FACE(e); H.E(); wf.step(3); return pr; };\nwindow.OUT = () => { GO(43, 1.5, 240, false); GO(60, 0, 300, false); };\nwindow.PAY = () => { wf.S.world.flags.ponyRent = DAY(); };\nH.setH(12); wf.Gm.enterCell('vale', { x: 42, z: 12, yaw: 0 }); wf.step(40); ({ pony: !!PONY(), s: RS(), dapple: !!wf.G.ents.find(e => e.key === 'dapple') })"
+  },
+  {
+   "js": "window.RS2 = () => { const r = wf.X.raceState(); return r && { k: r.k, i: r.i, t: +r.t.toFixed(1), armed: +r.armed.toFixed(1), next: r.pts[r.i] && [+r.pts[r.i].x.toFixed(1), +r.pts[r.i].z.toFixed(1)] }; }; window.HOP = (x, z, k, n0 = 200) => { const p = wf.G.player; let n = 0; while (n < n0 && Math.hypot(x - p.x, z - p.z) > 1.5 && (k == null || (wf.X.raceState() && wf.X.raceState().i === k))) { const d = Math.hypot(x - p.x, z - p.z), s = Math.min(8, d); p.x += (x - p.x) / d * s; p.z += (z - p.z) / d * s; wf.G.camYaw = Math.atan2(-(x - p.x), -(z - p.z)); wf.step(24); n++; } return n; }; 1"
+  },
+  {
+   "js": "(async () => { wf.S.gold = 100; const d = wf.G.ents.find(e => e.key === 'dapple'); wf.X.talk(d); const before = [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).filter(t => /fast round/i.test(t)); H.bye(); PAY(); wf.X.talk(d); const a = T.btn('A fast round'); const say = T.txt().split('\\n').filter(Boolean).slice(2).join(' | ').slice(0, 400); const b = T.btn('Ready.'); H.bye(); return { before, a, say, b, state: RS2(), errs: T.errs() }; })()"
+  },
+  {
+   "expect": "!!wf.X.raceState() && wf.X.raceState().armed > 0"
+  },
+  {
+   "js": "MOUNT(); wf.step(4); const r = RS2(); const b = wf.G.cells.vale.group.children.find(m => m.geometry && m.geometry.type === 'CylinderGeometry' && m.material && m.material.type === 'MeshBasicMaterial'); ({ r, beam: b && b.position.toArray().map(v => Math.round(v)), toast: H.toasts().slice(-80), marks: (wf.X.questMarks() || []).length, errs: T.errs() })"
+  },
+  {
+   "expect": "wf.X.raceState().armed <= 0 && wf.X.raceState().i === 0"
+  },
+  {
+   "js": "(async () => { const p = wf.G.player, out = [], VIA = { 0: [[44, 1], [54, 0]], 3: [[-62, 0], [-30, 0], [20, 0], [38, 2]] }; for (let k = 0; k < 4; k++) { const r = wf.X.raceState(); if (!r) break; const q = r.pts[r.i]; let n = 0; for (const [x, z] of VIA[k] || []) n += HOP(x, z, k); n += HOP(q.x, q.z, k, 400); out.push([k, n, RS2(), [+p.x.toFixed(0), +p.z.toFixed(0)]]); } return { out, gold: wf.S.gold, best: wf.S.world.flags.best_post, did: wf.S.world.flags.did_post, cap: wf.R.itemCount('a_postcap'), toast: H.toasts().slice(-160), state: RS2(), ride: !!p.ride, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "wf.S.world.flags.did_post === 1 && wf.R.itemCount('a_postcap') === 1 && !wf.X.raceState()"
+  },
+  {
+   "js": "const p = wf.G.player; wf.Gm.getDown(); wf.step(5); p.x = 40; p.z = 10; wf.step(5); wf.X.raceStart('post'); MOUNT(); wf.step(4); const started = RS2(); for (let k = 0; k < 130 && wf.X.raceState(); k++) wf.step(30); ({ started, after: RS2(), toast: H.toasts().slice(-90), errs: T.errs() })"
+  },
+  {
+   "expect": "!wf.X.raceState() && /Too slow/.test(H.toasts())"
+  },
+  {
+   "js": "wf.Gm.getDown(); wf.step(5); wf.X.raceStart('post'); for (let k = 0; k < 130 && wf.X.raceState(); k++) wf.step(30); ({ after: RS2(), toast: H.toasts().slice(-70), errs: T.errs() })"
+  },
+  {
+   "expect": "!wf.X.raceState() && /never set off/.test(H.toasts())"
+  },
+  {
+   "js": "(async () => { H.setH(12); wf.Gm.enterCell('vale', { x: -18, z: 240, yaw: 0 }); wf.step(30); CALM(); wf.S.world.flags.boatRent = DAY(); const e = wf.G.ents.find(q => q.key === 'aldous'); let a = null; if (e) { wf.X.talk(e); a = T.btn('Your buoys'); T.btn('Ready.'); H.bye(); } const P = await import('/wayfarer/js/places.js'); const c = wf.G.cell; return { a, state: RS2(), buoys: P.BUOYS.map(q => [Math.round(q[0]), Math.round(q[1]), +c.hgt(q[0], q[1]).toFixed(1)]), errs: T.errs() }; })()"
+  },
+  {
+   "expect": "!!wf.X.raceState() && wf.X.raceState().k === 'buoys'"
+  },
+  {
+   "js": "const p = wf.G.player, b = wf.G.cell.boat.ob; p.x = -18; p.z = 240; wf.step(10); wf.G.focus = { ob: b }; wf.Gm.interact(); wf.step(10); const r0 = RS2(); wf.G.camYaw = Math.PI * .8; wf.G.camPitch = .35; wf.G.camDist = 9; wf.step(10); ({ aboard: !!p.boat, r0, errs: T.errs() })",
+   "wait": 400,
+   "shot": "t51_buoys.png"
+  },
+  {
+   "expect": "!!wf.G.player.boat && wf.X.raceState().armed <= 0"
+  },
+  {
+   "js": "(async () => { const p = wf.G.player, out = []; for (let k = 0; k < 6; k++) { const r = wf.X.raceState(); if (!r) break; const q = r.pts[r.i]; let n = 0; while (wf.X.raceState() && wf.X.raceState().i === k && n < 400) { const B = wf.S.world.boat, d = Math.hypot(q.x - B.x, q.z - B.z), s = Math.min(6, d); B.x += (q.x - B.x) / (d || 1) * s * .99; B.z += (q.z - B.z) / (d || 1) * s * .99; p.x = B.x; p.z = B.z; wf.step(28); n++; } out.push([k, n, RS2()]); } return { out, did: wf.S.world.flags.did_buoys, best: wf.S.world.flags.best_buoys, mere: wf.R.itemCount('p_mere'), toast: H.toasts().slice(-150), barks: H.barks(), errs: T.errs() }; })()"
+  },
+  {
+   "expect": "wf.S.world.flags.did_buoys === 1 && wf.R.itemCount('p_mere') >= 2 && !wf.X.raceState() && !(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "wf.G.focus = { ob: wf.G.cell.boat.ob }; wf.Gm.interact(); wf.step(10); wf.R.useItem('a_postcap'); wf.step(3); const sw = wf.R.fxP('swift'); H.setH(12); wf.Gm.enterCell('vale', { x: 102.6, z: -6.4, yaw: Math.PI }); wf.step(30); CALM(); wf.G.camYaw = Math.atan2(102.6 - 100, -6.4 + 10.2) + .35; wf.G.camPitch = .22; wf.G.camDist = 4.2; wf.step(10); ({ swift: sw, eq: wf.S.eq.head, errs: T.errs() })",
+   "wait": 400,
+   "shot": "t51_postbox.png"
+  },
+  {
+   "expect": "wf.R.fxP('swift') >= 5 && !(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

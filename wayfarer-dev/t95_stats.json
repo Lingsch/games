@@ -1,0 +1,84 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 150,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "window.JUMP = () => { T.key('Space', 1); wf.step(1); T.key('Space', 0); wf.step(1); };\nwindow.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); };\nwindow.UP = (x, z, hgt) => { H.setH(12); wf.Gm.enterCell('vale', { x, z, yaw: 0 }); wf.step(20); CALM(); const p = wf.G.player; p.y = wf.G.cell.hgt(p.x, p.z) + hgt; p.grounded = false; p.vy = 0; p.vx = p.vz = 0; p.st = wf.R.maxSt(); return p; };\nwindow.GS = () => { const p = wf.G.player; return { glide: !!p.glide, y: +(p.y - wf.G.cell.hgt(p.x, p.z)).toFixed(1), vy: +p.vy.toFixed(1), d: +(p.glideD || 0).toFixed(1), st: +p.st.toFixed(0), at: [+p.x.toFixed(0), +p.z.toFixed(0)] }; };\n1"
+  },
+  {
+   "js": "window.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.team !== 'summon' && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); }; 1"
+  },
+  {
+   "js": "(() => { const a = { ...wf.S.attr }, hp0 = wf.R.maxHp(), mp0 = wf.R.maxMp(), st0 = wf.R.maxSt(), carry0 = wf.R.carryMax(); wf.S.attr.end += 10; wf.S.attr.int += 10; wf.S.attr.str += 10; const d = { hp: wf.R.maxHp() - hp0, mp: +(wf.R.maxMp() - mp0).toFixed(1), st: wf.R.maxSt() - st0, carry: wf.R.carryMax() - carry0 }; wf.S.attr = a; window.ST = { a, d }; wf.X.menu('skills'); wf.step(2); const txt = document.getElementById('modal').innerText; window.ST.shown = ['Strength', 'Agility', 'Endurance', 'Intelligence', 'Willpower', 'Personality', 'Luck'].filter(n => txt.includes(n)).length; return { ...ST, people: wf.S.people, menu: wf.G.menu, errs: T.errs() }; })()",
+   "wait": 300,
+   "shot": "t95_skills.png"
+  },
+  {
+   "expect": "Object.keys(ST.a).length === 7 && ST.d.hp === 10 && ST.d.mp === 12 && ST.d.st === 5 && ST.d.carry > 10"
+  },
+  {
+   "js": "(() => { const x = document.querySelector('#modal [data-a=close]'); if (x) x.click(); wf.S.lvlPts = 10; wf.S.lvlReady = true; const a0 = { ...wf.S.attr }, b0 = { ...wf.S.base }, l0 = wf.S.lvl; wf.X.levelUI(); const dis0 = document.querySelector('#modal [data-a=ok]').disabled; for (const k of ['str', 'str', 'luk', 'wil', 'wil']) document.querySelector(`#modal [data-a=up][data-id=${k}]`).click(); const plus = document.querySelectorAll('#modal [data-a=up]:not([disabled])').length; document.querySelector('#modal [data-a=dn][data-id=str]').click(); document.querySelector('#modal [data-a=up][data-id=agi]').click(); wf.Gm.render(); const dis1 = document.querySelector('#modal [data-a=ok]').disabled; window.LV0 = { a0, b0, l0, dis0, dis1, plus }; return { ...LV0, errs: T.errs() }; })()",
+   "wait": 300,
+   "shot": "t95_level.png"
+  },
+  {
+   "js": "(() => { T.btn('Rise'); const a = wf.S.attr, A = LV0.a0; window.LV = { lvl: wf.S.lvl - LV0.l0, str: a.str - A.str, agi: a.agi - A.agi, luk: a.luk - A.luk, wil: a.wil - A.wil, hp: wf.S.base.hp - LV0.b0.hp, menu: wf.G.menu, pts: wf.S.lvlPts }; return { ...LV, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "LV0.dis0 && !LV0.dis1 && LV0.plus === 0 && LV.lvl === 1 && LV.str === 1 && LV.agi === 1 && LV.luk === 1 && LV.wil === 1 && LV.hp >= 8"
+  },
+  {
+   "js": "(() => { H.setH(12); wf.Gm.enterCell('vale', { x: 120, z: 60, yaw: 0 }); wf.step(6); CALM(); wf.S.gold = 200; window.D0 = { clock: wf.S.clock }; wf.C.kill(wf.G.player); wf.step(30); return 1; })()",
+   "wait": 2200
+  },
+  {
+   "js": "(() => { const menu = wf.G.menu, txt = document.getElementById('modal').innerText.slice(0, 260); T.btn('Wake up'); wf.step(30); const p = wf.G.player; wf.G.camPitch = .5; wf.step(2); wf.Gm.render(); window.D1 = { menu, cell: wf.G.cell.id, dead: !!p.dead, hp: Math.round(p.hp), max: wf.R.maxHp(), gold: wf.S.gold, hours: (wf.S.clock - D0.clock) / 60, deaths: wf.S.stats.deaths }; return { txt, ...D1, errs: T.errs() }; })()",
+   "wait": 300,
+   "shot": "t95_temple.png"
+  },
+  {
+   "expect": "D1.menu === 'dead' && D1.cell === 'in_temple' && !D1.dead && D1.gold === 170 && Math.abs(D1.hours - 12) < .1 && D1.hp > 10"
+  },
+  {
+   "js": "(() => { const p = wf.G.player, z0 = p.z; T.key('KeyW', 1); wf.step(30); T.key('KeyW', 0); const moved = Math.hypot(p.x, p.z - z0) > .5; T.swing(1); wf.step(20); window.D2 = { moved }; return { moved, act: !!p.act, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "D2.moved"
+  },
+  {
+   "js": "(() => { const off = !wf.S.hardy; wf.Gm.enterCell('vale', { x: 120, z: 60, yaw: 0 }); wf.step(4); CALM(); wf.S.hardy = true; wf.S.need = { food: 0, rest: 0, cold: 0 }; H.setH(22); wf.step(2); for (let i = 0; i < 200; i++) { wf.S.clock += 2; wf.step(1); } const n = { ...wf.S.need }; const chips = document.getElementById('fxrow').innerText; const st = wf.R.maxSt(); wf.S.need.food = 90; const st2 = wf.R.maxSt(); wf.S.need.food = n.food; window.HD = { off, n, chips, stDrop: st - st2 }; return { ...HD, errs: T.errs() }; })()",
+   "wait": 300,
+   "shot": "t95_cold.png"
+  },
+  {
+   "expect": "HD.off && HD.n.food > 8 && HD.n.rest > 8 && HD.n.cold > 40 && HD.stDrop > 0"
+  },
+  {
+   "js": "(() => { wf.R.addItem('f_stew', 1); const f0 = wf.S.need.food; wf.R.useItem('f_stew'); const f1 = wf.S.need.food; const p = wf.G.player; wf.G.cell.fires.push({ x: p.x + 1, y: p.y, z: p.z }); for (let i = 0; i < 300; i++) { wf.S.clock += 1; wf.step(1); } const c1 = wf.S.need.cold; wf.G.cell.fires.pop(); wf.Gm.passTime(8, true); window.HD2 = { f0, f1, c1, rest: wf.S.need.rest }; return { ...HD2, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "HD2.f1 < HD2.f0 && HD2.c1 < 15 && HD2.rest < 5 && !(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "(() => { wf.S.hardy = false; delete wf.S.attr; wf.R.save(); const ok = wf.R.load(); return { ok, attr: wf.S.attr, max: wf.R.maxHp(), errs: T.errs() }; })()"
+  },
+  {
+   "expect": "wf.S.attr && wf.S.attr.str >= 40 && !(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

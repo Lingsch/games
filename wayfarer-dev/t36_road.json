@@ -1,0 +1,79 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 240,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "window.L = wf.X.lifeTest; window.FAR = (x, z) => { const q = wf.Gm.safeSpot(x, z); H.setH(12); wf.Gm.enterCell('vale', { x: q.x, z: q.z, yaw: 0 }); wf.step(30); for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.def.ai !== 'farm' && e.def.ai !== 'timid') { e.dead = true; e.hp = 0; } wf.G.threat = false; wf.G.combatT = 0; return [+q.x.toFixed(0), +q.z.toFixed(0)]; }; window.MOBS = mk => wf.G.ents.filter(e => e.mk === mk && !e.dead).length; window.SIDE = ob => { const p = wf.G.player; p.x = ob.x + 1.7; p.z = ob.z + .2; p.yaw = -Math.PI / 2; wf.G.camYaw = .25; wf.G.camPitch = .42; wf.G.camDist = 5; wf.step(25); }; ({ road: typeof L.road, day: Math.floor(wf.S.clock / 1440) })"
+  },
+  {
+   "js": "const at = FAR(150, 150); const a = H.fix(.2, () => { L.road(); return !!L.chest(); }); wf.S.clock += 3 * 1440; wf.S.lvl = 3; H.setH(12); wf.Gm.enterCell('vale', { x: 2, z: 62, yaw: 0 }); wf.step(10); const b = H.fix(.2, () => { L.road(); return !!L.chest(); }); ({ at, dayOne: a, nearTown: b, day: Math.floor(wf.S.clock / 1440) })"
+  },
+  {
+   "expect": "!L.chest()"
+  },
+  {
+   "js": "const at = FAR(150, 150); const b0 = MOBS('bandit'); H.fix(.4, () => L.road()); const c = L.chest(); const p = wf.G.player; ({ at, chest: c && { name: c.ob.name, d: +Math.hypot(c.ob.x - p.x, c.ob.z - p.z).toFixed(1), bait: c.ob.bait, y: +c.ob.y.toFixed(2), items: c.ob.items }, n: wf.S.world.flags.evN, bandits: [b0, MOBS('bandit')], errs: T.errs() })"
+  },
+  {
+   "expect": "!!L.chest() && L.chest().ob.bait === false && wf.S.world.flags.evN === 1"
+  },
+  {
+   "js": "SIDE(L.chest().ob); ({ prompt: H.prompt() })",
+   "wait": 400,
+   "shot": "t36_chest.png"
+  },
+  {
+   "js": "H.E(); wf.step(6); const inside = T.txt().slice(0, 200); T.btn('Take all'); const x = document.querySelector('#modal [data-a=close]'); if (x) x.click(); ({ inside, gold: wf.S.gold, risen: MOBS('risen'), errs: T.errs() })"
+  },
+  {
+   "expect": "wf.S.gold > 30 && MOBS('risen') === 0"
+  },
+  {
+   "js": "wf.G.threat = false; wf.G.combatT = 0; const b0 = MOBS('bandit'); H.fix(.4, () => L.road()); const bs = wf.G.ents.filter(e => e.mk === 'bandit' && !e.dead), p = wf.G.player; ({ before: b0, after: bs.length, behind: bs.map(e => +Math.hypot(e.x - p.x, e.z - p.z).toFixed(0)), hostile: bs.every(e => e.hostilePC), barks: H.barks(), n: wf.S.world.flags.evN, errs: T.errs() })"
+  },
+  {
+   "expect": "MOBS('bandit') >= 2 && wf.S.world.flags.evN === 2"
+  },
+  {
+   "js": "(() => { const at = FAR(-150, -200); wf.G.threat = false; wf.G.combatT = 0; H.fix(.2, () => L.road()); const c = L.chest(); if (!c) return { at, none: true, n: wf.S.world.flags.evN }; const p = wf.G.player; SIDE(c.ob); const pr = H.prompt(); H.E(); wf.step(8); const sprung = { menu: wf.G.menu, risen: MOBS('risen'), toast: H.toasts().slice(-60) }; for (const e of wf.G.ents.slice()) if (e.mk === 'risen') wf.C.damage(p, e, 99999, {}); wf.step(20); wf.G.combatT = 0; wf.G.threat = false; SIDE(c.ob); H.E(); wf.step(6); const opened = T.txt().slice(0, 80); const x = document.querySelector('#modal [data-a=close]'); if (x) x.click(); return { at, bait: c.ob.bait, prompt: pr, sprung, opened, n: wf.S.world.flags.evN, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "wf.S.world.flags.evN === 3 && MOBS('risen') === 0 && !(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "const at = FAR(150, 150); wf.G.threat = false; wf.G.combatT = 0; const had = !!L.chest(); H.fix(.4, () => L.road()); ({ at, chestBefore: had, chestAfter: !!L.chest(), n: wf.S.world.flags.evN, bandits: MOBS('bandit'), errs: T.errs() })"
+  },
+  {
+   "expect": "wf.S.world.flags.evN === 3"
+  },
+  {
+   "js": "wf.S.clock += 1440; const at = FAR(200, 100); const p = wf.G.player; for (let k = 0; k < 60; k++) { p.hp = wf.R.maxHp(); wf.step(200); } ({ at, events: wf.S.world.flags.evN, evDay: wf.S.world.flags.evDay, day: Math.floor(wf.S.clock / 1440), chest: !!L.chest(), dead: !!p.dead, errs: T.errs() })"
+  },
+  {
+   "expect": "!(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "H.setH(12); wf.Gm.enterCell('vale', { x: 268, z: 96, yaw: Math.PI }); wf.step(20); for (const e of wf.G.ents.slice()) if (e.t === 'mob') wf.Gm.removeEnt(e); const p = wf.G.player; p.hp = wf.R.maxHp(); p.x = 268; p.z = 95.5; p.yaw = Math.PI; wf.G.camYaw = 0; wf.G.camPitch = .5; wf.G.camDist = 6.5; wf.step(30); ({ sacks: wf.G.cell.objs.filter(o => o.kind === 'item' && o.item === 'x_flour' && !o.gone).length, errs: T.errs() })",
+   "wait": 400,
+   "shot": "t36_flour.png"
+  },
+  {
+   "expect": "!(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

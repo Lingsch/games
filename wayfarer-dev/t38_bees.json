@@ -1,0 +1,97 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 300,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "window.MOBS = mk => wf.G.ents.filter(e => e.mk === mk && !e.dead && !e.gone);\nwindow.ESC = () => { T.key('Escape', 1); wf.step(2); T.key('Escape', 0); wf.step(3); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); wf.step(2); };\nwindow.ASK = (e, q) => { wf.X.talk(e); const topics = [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()); const c = q ? T.btn(q) : null; const say = T.txt().split('\\n').filter(Boolean).slice(2).join(' | ').slice(0, 900); H.bye(); return { topics: topics.slice(0, 8), c, say }; };\nwf.S.quests.buns = { st: 100 }; wf.S.quests.redeye = { st: 100 }; wf.S.gold = 50; 1"
+  },
+  {
+   "js": "(async () => { const e = await H.go('mabel', 10); H.bye(); const a = ASK(e, 'Your honey'); return { a, st: wf.S.quests.honey?.st, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "wf.S.quests.honey && wf.S.quests.honey.st === 10"
+  },
+  {
+   "js": "H.setH(12); wf.Gm.enterCell('vale', { x: 138, z: 61, yaw: Math.PI }); wf.step(40); const p = wf.G.player, n = MOBS('stinger'); const nest = wf.G.cell.objs.find(o => o.cid === 'nestA'); wf.G.camYaw = .3; wf.G.camPitch = .35; wf.G.camDist = 7; wf.step(20); ({ stingers: n.length, at: n.map(e => [+e.x.toFixed(0), +e.z.toFixed(0), +e.model.body.position.y.toFixed(2)]), nest: nest && [nest.x, +nest.y.toFixed(1), nest.z, nest.name], hp: +p.hp.toFixed(0), errs: T.errs() })",
+   "wait": 400,
+   "shot": "t38_nest.png"
+  },
+  {
+   "expect": "MOBS('stinger').length >= 3 && !!wf.G.cell.objs.find(o => o.cid === 'nestA')"
+  },
+  {
+   "js": "const p = wf.G.player; const hp0 = wf.R.maxHp(); p.hp = hp0; let hurt = 0; for (let k = 0; k < 14; k++) { wf.step(30); hurt += hp0 - p.hp; p.hp = hp0; } const fx = p.fx.map(f => f.id); const near = MOBS('stinger').filter(e => Math.hypot(e.x - p.x, e.z - p.z) < 6).length; for (const e of MOBS('stinger')) wf.C.damage(p, e, 9999, {}); wf.step(30); p.fx = p.fx.filter(f => f.id !== 'poison'); p.hp = hp0; const dead = wf.G.ents.filter(e => e.mk === 'stinger' && e.dead); ({ hurtIn14s: +hurt.toFixed(0), near, fx, killed: dead.length, loot: dead.map(e => (e.loot || []).map(l => l.join('x')).join(',')), dead: !!p.dead, errs: T.errs() })"
+  },
+  {
+   "expect": "MOBS('stinger').length === 0 && !wf.G.player.dead"
+  },
+  {
+   "js": "wf.G.combatT = 0; wf.G.threat = false; const p = wf.G.player, nest = wf.G.cell.objs.find(o => o.cid === 'nestA'); p.x = nest.x + 1.3; p.z = nest.z + .3; p.yaw = -Math.PI / 2; wf.step(31); const pr = H.prompt(); const h0 = wf.R.itemCount('i_honey'); H.E(); wf.step(6); const inside = T.txt().slice(0, 120); T.btn('Take all'); ESC(); ({ prompt: pr, inside, honey: [h0, wf.R.itemCount('i_honey')], menu: wf.G.menu, errs: T.errs() })"
+  },
+  {
+   "expect": "wf.R.itemCount('i_honey') >= 2 && !wf.G.menu"
+  },
+  {
+   "js": "(async () => { wf.R.addItem('i_honey', 6 - wf.R.itemCount('i_honey')); const b0 = wf.R.itemCount('f_bun'); const e = await H.go('mabel', 10); H.bye(); const a = ASK(e, 'Six honeycombs'); const same = ASK(e, null).topics; wf.S.clock += 1440; const e2 = await H.go('mabel', 10); H.bye(); const b = ASK(e2, 'A bun, as promised'); return { a, sameDay: same, b, buns: [b0, wf.R.itemCount('f_bun')], honey: wf.R.itemCount('i_honey'), left: wf.S.world.flags.bunsLeft, st: wf.S.quests.honey.st, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "wf.S.quests.honey.st === 100 && wf.S.world.flags.bunsLeft === 5 && wf.R.itemCount('i_honey') === 0"
+  },
+  {
+   "js": "(async () => { const e = await H.go('harrow', 12); H.bye(); const a = ASK(e, 'Nobody comes to town'); return { a, st: wf.S.quests.rumours?.st, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "wf.S.quests.rumours && wf.S.quests.rumours.st === 10"
+  },
+  {
+   "js": "H.setH(12); wf.Gm.enterCell('vale', { x: 120, z: 150, yaw: 0 }); wf.step(20); const p = wf.G.player; let n = 0; for (let i = 0; i < 10; i++) { const e = wf.Gm.spawnMob(i % 3 ? 'bandit' : 'banditbow', p.x + 4 + i, p.z + 5, {}); wf.step(2); wf.C.damage(p, e, 9999, {}); wf.step(2); n = wf.S.quests.rumours.n; if (i === 4) window.MID = n; } ({ mid: window.MID, n, st: wf.S.quests.rumours.st, journal: wf.S.quests.rumours, errs: T.errs() })"
+  },
+  {
+   "expect": "wf.S.quests.rumours.st === 20"
+  },
+  {
+   "js": "(async () => { const g0 = wf.S.gold, f0 = Object.keys(wf.S.world.found); const e = await H.go('harrow', 12); H.bye(); const a = ASK(e, 'Ten raiders fewer'); return { found: f0, a, told: Object.keys(wf.S.world.told || {}), gold: [g0, wf.S.gold], st: wf.S.quests.rumours.st, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "wf.S.quests.rumours.st === 100 && Object.keys(wf.S.world.told || {}).length === 3"
+  },
+  {
+   "js": "T.key('KeyM', 1); wf.step(2); T.key('KeyM', 0); wf.step(8); ({ menu: wf.G.menu })",
+   "wait": 400,
+   "shot": "t38_map.png"
+  },
+  {
+   "js": "ESC(); ({ menu: wf.G.menu })"
+  },
+  {
+   "expect": "!wf.G.menu"
+  },
+  {
+   "js": "const k = Object.keys(wf.S.world.told)[0], s = wf.G.cells.vale.spots[k]; const q = wf.Gm.safeSpot(s.x + 6, s.z + 6); H.setH(12); wf.Gm.enterCell('vale', { x: q.x, z: q.z, yaw: 0 }); wf.step(60); ({ k, found: !!wf.S.world.found[k], toast: H.toasts().slice(-80), errs: T.errs() })"
+  },
+  {
+   "expect": "!!wf.S.world.found[Object.keys(wf.S.world.told)[0]] && !(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "T.key('KeyL', 1); wf.step(2); T.key('KeyL', 0); wf.step(8); const t = document.getElementById('modal').innerText; ESC(); ({ honey: /Honey for the Buns/.test(t), rumours: /Rumours on the Road/.test(t), line: (t.match(/The carts are coming back[^\\n]*/) || [''])[0], menu: wf.G.menu, errs: T.errs() })"
+  },
+  {
+   "expect": "!wf.G.menu && !(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

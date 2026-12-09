@@ -1,0 +1,50 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 240,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "window.JUMP = () => { T.key('Space', 1); wf.step(1); T.key('Space', 0); wf.step(1); };\nwindow.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); };\nwindow.UP = (x, z, hgt) => { H.setH(12); wf.Gm.enterCell('vale', { x, z, yaw: 0 }); wf.step(20); CALM(); const p = wf.G.player; p.y = wf.G.cell.hgt(p.x, p.z) + hgt; p.grounded = false; p.vy = 0; p.vx = p.vz = 0; p.st = wf.R.maxSt(); return p; };\nwindow.GS = () => { const p = wf.G.player; return { glide: !!p.glide, y: +(p.y - wf.G.cell.hgt(p.x, p.z)).toFixed(1), vy: +p.vy.toFixed(1), d: +(p.glideD || 0).toFixed(1), st: +p.st.toFixed(0), at: [+p.x.toFixed(0), +p.z.toFixed(0)] }; };\n1"
+  },
+  {
+   "js": "(async () => { const P = await import('/wayfarer/js/people.js'); window.PP = P; let found = null; for (let d = 2; d < 60 && !found; d++) for (let h = 7; h < 19 && !found; h += .25) { wf.S.clock = (d - 1) * 1440 + h * 60; if (wf.X.wetNow() > .75) found = [d, h]; } window.RAIN = found;\n const h = found[1], wet = wf.X.wetNow; wf.X.wetNow = () => 0; const dry = {}; for (const k in P.NPCS) dry[k] = P.whereIs(P.NPCS[k], h); wf.X.wetNow = wet; const rain = {}; for (const k in P.NPCS) rain[k] = P.whereIs(P.NPCS[k], h);\n const moved = Object.keys(P.NPCS).filter(k => dry[k] && dry[k].cell === 'vale' && rain[k] && rain[k].cell !== 'vale').map(k => k + '>' + rain[k].cell); const stayed = Object.keys(P.NPCS).filter(k => dry[k] && dry[k].cell === 'vale' && rain[k] && rain[k].cell === 'vale');\n window.MOVED = moved; return { found, moved, stayed, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "RAIN && MOVED.length > 3"
+  },
+  {
+   "js": "(() => { wf.S.clock = (RAIN[0] - 1) * 1440 + RAIN[1] * 60; wf.Gm.enterCell('vale', { x: 0, z: 8, yaw: 0 }); wf.step(30); const out = wf.G.ents.filter(e => e.t === 'npc' && !e.dead).map(e => e.key); return { n: out.length, out, wet: +wf.X.wetNow().toFixed(2), errs: T.errs() }; })()"
+  },
+  {
+   "expect": "true"
+  },
+  {
+   "js": "(() => { wf.S.clock = (RAIN[0] - 1) * 1440 + RAIN[1] * 60; wf.Gm.enterCell('in_inn'); wf.step(30); const inn = wf.G.ents.filter(e => e.t === 'npc' && !e.dead).map(e => e.key); const p = wf.G.player; wf.G.camPitch = .5; wf.step(2); wf.Gm.render(); return { n: inn.length, inn, errs: T.errs() }; })()",
+   "wait": 300,
+   "shot": "t65_inn.png"
+  },
+  {
+   "expect": "!(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "(async () => { const P = PP; let dry = null; for (let d = 2; d < 60 && !dry; d++) { wf.S.clock = (d - 1) * 1440 + RAIN[1] * 60; if (wf.X.wetNow() === 0) dry = d; } const back = MOVED.map(s => s.split('>')[0]).filter(k => (P.whereIs(P.NPCS[k], RAIN[1]) || {}).cell === 'vale').length; return { dry, back, of: MOVED.length, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "true"
+  }
+ ]
+}

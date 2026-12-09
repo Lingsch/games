@@ -1,0 +1,101 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1100,
+  700
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 150,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 600
+  },
+  {
+   "js": "const s = wf.G.cells.vale.spots.mines; const d = wf.G.cells.vale.objs.find(o => o.kind === 'door' && o.to === 'mines'); wf.Gm.enterCell('vale', { x: d.x - 1.5, z: d.z + 2.6, yaw: 0 }); wf.step(20); const p = wf.G.player; p.yaw = Math.atan2(d.x - p.x, d.z - p.z); wf.step(3); ({ spot: s, door: [d.x, d.z], ppos: [p.x, p.z], focus: wf.G.focus && wf.G.focus.ob && wf.G.focus.ob.name, prompt: document.getElementById('prompt').innerText })",
+   "wait": 1500,
+   "shot": "t5_mines_outside.png"
+  },
+  {
+   "js": "T.key('KeyE', 1); T.key('KeyE', 0); wf.step(3); ({ cell: wf.G.cell.id, flag: wf.S.world.flags.minesOpen, toasts: document.getElementById('toasts').innerText })"
+  },
+  {
+   "expect": "wf.G.cell.id === 'vale' && !wf.S.world.flags.minesOpen"
+  },
+  {
+   "js": "wf.R.addItem('t_pick'); const c0 = wf.S.clock; T.key('KeyE', 1); T.key('KeyE', 0); wf.step(40); ({ flag: wf.S.world.flags.minesOpen, mins: wf.S.clock - c0, prompt: document.getElementById('prompt').innerText })"
+  },
+  {
+   "expect": "wf.S.world.flags.minesOpen === 1"
+  },
+  {
+   "js": "T.key('KeyE', 1); T.key('KeyE', 0); wf.step(20); ({ cell: wf.G.cell.id, name: wf.G.cell.name, ppos: [wf.G.player.x, wf.G.player.z], ents: wf.G.ents.map(e => (e.mk || e.t) + '@' + Math.round(e.x) + ',' + Math.round(e.z)), objs: wf.G.cell.objs.map(o => o.kind + ':' + (o.name || o.item || (o.plant && o.plant.kind))), errs: T.errs() })",
+   "wait": 1500,
+   "shot": "t5_mines_in.png"
+  },
+  {
+   "expect": "wf.G.cell.id === 'mines'"
+  },
+  {
+   "js": "wf.G.camPitch = 1.0; wf.G.camDist = 14; wf.step(5); 1",
+   "wait": 1200,
+   "shot": "t5_mines_high.png"
+  },
+  {
+   "js": "wf.S.base.hp = 5000; wf.G.player.hp = 5000; const o = wf.G.cell.objs.find(o => o.kind === 'plant'); const p = wf.G.player; p.x = o.x; p.z = o.z + 1.2; p.yaw = Math.PI; wf.step(3); const pr = document.getElementById('prompt').innerText; T.key('KeyE', 1); T.key('KeyE', 0); wf.step(30); ({ ore: o.plant.kind, prompt: pr, inv: wf.S.inv.filter(i => i.id.startsWith('o_')).map(i => i.id + 'x' + i.n), visible: o.plant.mesh.visible, errs: T.errs() })",
+   "wait": 900,
+   "shot": "t5_mines_ore.png"
+  },
+  {
+   "expect": "wf.S.inv.some(i => i.id.startsWith('o_'))"
+  },
+  {
+   "js": "const f = wf.G.ents.find(e => e.mk === 'foreman'); T.near(f, 5); wf.step(60); ({ foreman: !!f, fhp: f && f.hp, tgt: f && !!f.ai.tgt, hp: wf.G.player.hp, dist: f && Math.hypot(f.x - wf.G.player.x, f.z - wf.G.player.z) })",
+   "wait": 1200,
+   "shot": "t5_foreman.png"
+  },
+  {
+   "js": "const f = wf.G.ents.find(e => e.mk === 'foreman'); for (let i = 0; i < 80 && !f.dead; i++) { T.near(f, 1.3); T.swing(1, 12); } ({ dead: f.dead, loot: f.loot, hp: wf.G.player.hp, kills: wf.S.stats.kills, errs: T.errs() })",
+   "wait": 900,
+   "shot": "t5_foreman_dead.png"
+  },
+  {
+   "expect": "wf.G.ents.find(e => e.mk === 'foreman').dead === true"
+  },
+  {
+   "js": "const ch = wf.G.cell.objs.find(o => o.cid === 'minechest'); const p = wf.G.player; p.x = ch.x; p.z = ch.z - 1.3; p.yaw = 0; wf.step(3); const pr = document.getElementById('prompt').innerText; wf.S.world.unlocked.minechest = 1; wf.step(2); T.key('KeyE', 1); T.key('KeyE', 0); ({ prompt: pr, menu: wf.G.menu, txt: T.txt() })",
+   "wait": 700,
+   "shot": "t5_chest.png"
+  },
+  {
+   "js": "T.btn('Take all'); const b = wf.G.cell.objs.find(o => o.item === 'b_tally'); const p = wf.G.player; p.x = b.x; p.z = b.z + .8; p.yaw = Math.PI; wf.step(3); T.key('KeyE', 1); T.key('KeyE', 0); wf.step(20); wf.R.useItem('b_tally'); ({ gold: wf.S.gold, book: wf.R.itemCount('b_tally'), menu: wf.G.menu, txt: T.txt().slice(0, 160) })",
+   "wait": 700,
+   "shot": "t5_book.png"
+  },
+  {
+   "key": "Escape",
+   "wait": 300
+  },
+  {
+   "js": "const d = wf.G.cell.objs.find(o => o.kind === 'door'); const p = wf.G.player; p.x = d.x; p.z = d.z + 1.2; p.yaw = Math.PI; wf.step(3); T.key('KeyE', 1); T.key('KeyE', 0); wf.step(10); const a = [p.x, p.z]; T.key('KeyS', 1); wf.step(60); T.key('KeyS', 0); ({ cell: wf.G.cell.id, arrived: a, after: [p.x, p.z], y: p.y, errs: T.errs() })",
+   "wait": 1500,
+   "shot": "t5_mines_exit.png"
+  },
+  {
+   "expect": "wf.G.cell.id === 'vale' && !(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "js": "wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + 12 * 60; wf.Gm.enterCell('vale', { x: -88, z: 58, yaw: 2.2 }); wf.step(20); wf.G.camPitch = .45; wf.G.camDist = 11; wf.step(4); 1",
+   "wait": 1800,
+   "shot": "t5_wheat_field.png"
+  },
+  {
+   "js": "wf.Gm.enterCell('vale', { x: 94, z: -30, yaw: 2.6 }); wf.step(20); wf.G.camPitch = .45; wf.G.camDist = 11; wf.step(4); 1",
+   "wait": 1800,
+   "shot": "t5_turnip_field.png"
+  },
+  {
+   "js": "wf.R.save(); const ok = wf.R.load(); wf.Gm.startGame(); wf.step(10); ({ ok, cell: wf.G.cell.id, errs: T.errs() })"
+  }
+ ]
+}

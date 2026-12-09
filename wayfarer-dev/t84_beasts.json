@@ -1,0 +1,51 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 150,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "window.JUMP = () => { T.key('Space', 1); wf.step(1); T.key('Space', 0); wf.step(1); };\nwindow.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); };\nwindow.UP = (x, z, hgt) => { H.setH(12); wf.Gm.enterCell('vale', { x, z, yaw: 0 }); wf.step(20); CALM(); const p = wf.G.player; p.y = wf.G.cell.hgt(p.x, p.z) + hgt; p.grounded = false; p.vy = 0; p.vx = p.vz = 0; p.st = wf.R.maxSt(); return p; };\nwindow.GS = () => { const p = wf.G.player; return { glide: !!p.glide, y: +(p.y - wf.G.cell.hgt(p.x, p.z)).toFixed(1), vy: +p.vy.toFixed(1), d: +(p.glideD || 0).toFixed(1), st: +p.st.toFixed(0), at: [+p.x.toFixed(0), +p.z.toFixed(0)] }; };\n1"
+  },
+  {
+   "js": "window.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.team !== 'summon' && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); };\nwindow.BTNS = () => [...document.querySelectorAll('#modal button')].map(x => x.textContent.trim());\nwindow.PX = 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';\nwindow.PICS = (...tagss) => { wf.S.pics = tagss.map((tags, i) => ({ src: PX, tags, cap: 'test ' + i, d: 1, h: 12 })); }; 1"
+  },
+  {
+   "js": "(async () => { wf.R.addItem('x_picto', 1); PICS(['wolf', 'deer', '@halwick'], ['rabbit', 'bird_duck', 'muddlef', 'pip']); const g0 = wf.S.gold; const e = await H.go('brin', 12); const tops = BTNS(); T.btn('Pictures of beasts?'); const a = T.txt().slice(0, 220); T.btn('Back'); const tops2 = BTNS(); T.btn('Pictures for the book'); const b = T.txt().slice(0, 420); H.bye(); return { found: !!e, tops, a, tops2, b, have: wf.X.beastTest.have(), gold: wf.S.gold - g0, book: wf.R.itemCount('b_brinbeasts'), st: wf.S.quests.beasts && wf.S.quests.beasts.st, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "wf.X.beastTest.have() === 5 && wf.R.itemCount('b_brinbeasts') === 1 && wf.S.quests.beasts.st === 10"
+  },
+  {
+   "js": "(async () => { PICS(['boar', 'bear', 'spider', 'stinger', 'wolf'], ['rat', 'chicken', 'sheep']); const g0 = wf.S.gold; const e = await H.go('brin', 12); T.btn('Pictures for the book'); const b = T.txt().slice(0, 420); T.btn('Back'); const tops = BTNS(); T.btn('How is the book?'); const c = T.txt().slice(0, 240); H.bye(); return { b, tops, c, have: wf.X.beastTest.have(), gold: wf.S.gold - g0, vest: wf.R.itemCount('a_bark_vest'), errs: T.errs() }; })()"
+  },
+  {
+   "expect": "wf.X.beastTest.have() === 12 && wf.R.itemCount('a_bark_vest') === 1"
+  },
+  {
+   "js": "(async () => { PICS(['greymane', 'grimtooth', 'bristle', 'redeye', 'bigspider', 'angryhen'], ['ratking', 'dog', 'pony', 'greasepig', 'gilthound', 'drowned'], ['risen', 'skeleton', 'skelarcher', 'wraith', 'widow', 'inkwraith']); const g0 = wf.S.gold; const e = await H.go('brin', 12); T.btn('Pictures for the book'); const b = T.txt().slice(0, 600); H.bye(); const ql = wf.X.questList(); return { b, have: wf.X.beastTest.have(), gold: wf.S.gold - g0, wood: wf.R.itemCount('x_woodmuddle'), st: wf.S.quests.beasts.st, done: JSON.stringify(ql).includes(\"Brin's Beast-Book\"), errs: T.errs() }; })()"
+  },
+  {
+   "expect": "wf.X.beastTest.have() === 30 && wf.S.quests.beasts.st === 100 && wf.R.itemCount('x_woodmuddle') === 1"
+  },
+  {
+   "js": "(() => { H.setH(12); wf.Gm.enterCell('vale', { x: 120, z: 60, yaw: 0 }); wf.step(6); CALM(); wf.S.pics = []; const p = wf.G.player; const d = wf.Gm.spawnMob('deer', p.x + Math.sin(p.yaw) * 5, p.z + Math.cos(p.yaw) * 5, {}); wf.G.camYaw = p.yaw + Math.PI; wf.G.camPitch = .2; wf.step(1); wf.Gm.render(); const ok = wf.R.useItem('x_picto'); const tags = (wf.S.pics[0] || {}).tags || []; return { ok, tags, kinds: wf.X.beastTest.kindsIn(), errs: T.errs() }; })()"
+  },
+  {
+   "expect": "wf.X.beastTest.kindsIn().includes('deer') && !(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 300,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "window.JUMP = () => { T.key('Space', 1); wf.step(1); T.key('Space', 0); wf.step(1); };\nwindow.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); };\nwindow.UP = (x, z, hgt) => { H.setH(12); wf.Gm.enterCell('vale', { x, z, yaw: 0 }); wf.step(20); CALM(); const p = wf.G.player; p.y = wf.G.cell.hgt(p.x, p.z) + hgt; p.grounded = false; p.vy = 0; p.vx = p.vz = 0; p.st = wf.R.maxSt(); return p; };\nwindow.GS = () => { const p = wf.G.player; return { glide: !!p.glide, y: +(p.y - wf.G.cell.hgt(p.x, p.z)).toFixed(1), vy: +p.vy.toFixed(1), d: +(p.glideD || 0).toFixed(1), st: +p.st.toFixed(0), at: [+p.x.toFixed(0), +p.z.toFixed(0)] }; };\n1"
+  },
+  {
+   "js": "window.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.team !== 'summon' && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); }; window.BTNS = () => [...document.querySelectorAll('#modal button')].map(x => x.textContent.trim()); window.TT = []; { const t0 = wf.X.toast; wf.X.toast = (m, k) => { TT.push(String(m)); return t0?.(m, k); }; } window.DOOR = to => wf.G.cells.vale.objs.find(o => o.kind === 'door' && o.to === to); window.USE = ob => { wf.G.focus = { ob }; wf.Gm.interact(); wf.step(3); }; 1"
+  },
+  {
+   "js": "window.QS = k => (wf.S.quests[k] || {}).st || 0; 1"
+  },
+  {
+   "js": "(() => { wf.S.lvl = 12; wf.S.gold = 2000; wf.S.world.flags.northOpen = 1; window.QS2 = q => wf.S.quests[q]?.st || 0; window.GO = (k, h) => { H.setH(h); const s = wf.G.cells.vale.spots[k]; wf.Gm.enterCell('vale', { x: s.x, z: s.z, yaw: 0 }); wf.step(10); CALM(); }; window.KILL = (mk, k, n, dx = 0, dz = 8) => { const s = wf.G.cells.vale.spots[k]; for (let i = 0; i < n; i++) { const m = wf.Gm.spawnMob(mk, wf.G.player.x + dx + i, wf.G.player.z + dz, {}); wf.C.kill(m, wf.G.player); } wf.step(2); }; return 1; })()"
+  },
+  {
+   "js": "(async () => { await H.go('cobb', 12); T.btn('Caught anything?'); H.bye(); wf.R.addItem('f_pike', 1); await H.go('cobb', 12); T.btn('Something with ambition'); H.bye(); const c1 = QS2('ss_cobb'); await H.go('cobb', 12); T.btn('Tell me about the nets'); H.bye(); GO('sealrock', 22); wf.X.sideTest.tick(); const cl = wf.X.sideTest.clatter(); const hp = cl && cl.hpMax; wf.G.camPitch = .4; wf.G.camDist = 10; wf.step(3); wf.Gm.render(); window.A1 = { c1, cl: !!cl, hp, nm: cl && cl.name }; if (cl) wf.C.kill(cl, wf.G.player); wf.step(3); A1.c2 = QS2('ss_clatter'); await H.go('cobb', 12); T.btn('Old Clatter is dead'); H.bye(); A1.c3 = QS2('ss_clatter'); await H.go('tamsin', 12); T.btn('You look like you lost'); H.bye(); GO('shoals', 12); wf.X.sideTest.tick(); A1.cr = wf.X.sideTest.PL.crates.map(c => !c.o.gone); for (let i = 0; i < 3; i++) wf.X.ssCrate(i); A1.t2 = QS2('ss_tamsin'); await H.go('tamsin', 12); T.btn('Your crates'); H.bye(); A1.t3 = QS2('ss_tamsin'); return { ...A1, errs: T.errs() }; })()",
+   "wait": 300,
+   "shot": "t114_clatter.png"
+  },
+  {
+   "expect": "A1.c1 === 100 && A1.cl && A1.hp === 420 && A1.nm === 'Old Clatter' && A1.c2 === 20 && A1.c3 === 100 && A1.cr.join() === 'true,true,true' && A1.t2 === 20 && A1.t3 === 100"
+  },
+  {
+   "js": "(async () => { await H.go('oona', 12); T.btn('Is something wrong?'); H.bye(); GO('saltsquare', 22); KILL('drowned', 'saltsquare', 6); const o2 = QS2('ss_oona'); await H.go('oona', 12); T.btn('Six of them'); H.bye(); const o3 = QS2('ss_oona'); await H.go('peg', 12); T.btn('You look tired'); H.bye(); H.setH(23); wf.Gm.enterCell('vale', { x: 106, z: -1036, yaw: 0 }); wf.step(10); CALM(); wf.X.sideTest.tick(); const wv = !wf.X.sideTest.PL.walker.gone; wf.X.ssWalker(); const wb = BTNS(); T.btn('Leave him'); const p2 = QS2('ss_peg'); await H.go('peg', 12); T.btn('It was Aldric'); H.bye(); const p3 = QS2('ss_peg'); await H.go('gorm', 12); T.btn('Tell me about the Admiral'); H.bye(); wf.R.addItem('g_iron', 4); await H.go('gorm', 12); T.btn('Four ingots'); H.bye(); const g3 = QS2('ss_gorm'), sw = wf.R.itemCount('w_sword_silver'); await H.go('ness', 12); T.btn('What is on the list?'); H.bye(); wf.R.addItem('m_wood', 6); wf.R.addItem('m_cloth', 2); wf.R.addItem('f_fish', 5); await H.go('ness', 12); T.btn('Everything on the list'); H.bye(); window.A2 = { o2, o3, wv, wb, p2, p3, g3, sw, n3: QS2('ss_ness') }; return { ...A2, errs: T.errs() }; })()",
+   "wait": 300
+  },
+  {
+   "expect": "A2.o2 === 20 && A2.o3 === 100 && A2.wv && A2.wb.some(b => b.includes('Leave him')) && A2.p2 === 20 && A2.p3 === 100 && A2.g3 === 100 && A2.sw >= 1 && A2.n3 === 100"
+  },
+  {
+   "js": "(async () => { await H.go('pruitt', 12); T.btn('Trouble?'); H.bye(); GO('gullsend', 22); wf.X.sideTest.tick(); const crabs = wf.G.ents.filter(e => e.mk === 'crab' && !e.dead); for (const c of crabs) wf.C.kill(c, wf.G.player); wf.step(2); const pr2 = QS2('ss_pruitt'); await H.go('pruitt', 12); T.btn('Five crabs'); H.bye(); const pr3 = QS2('ss_pruitt'); await H.go('merrin', 12); T.btn('Is everything all right?'); H.bye(); GO('sealrock', 12); wf.X.sideTest.tick(); const sk = !wf.X.sideTest.PL.skin.gone; wf.X.ssSkin(); T.btn('Take the skin'); const m2 = QS2('ss_merrin'); const rg = wf.R.itemCount('j_ring_copper'); await H.go('merrin', 12); T.btn('I found Lira'); H.bye(); const m3 = QS2('ss_merrin'), rg2 = wf.R.itemCount('j_ring_copper'); await H.go('ottery', 12); T.btn('How is the farm?'); H.bye(); GO('bramble', 12); KILL('wolf', 'bramble', 4); const ot2 = QS2('ss_ottery'); await H.go('ottery', 12); T.btn('Four wolves'); H.bye(); window.A3 = { nc: crabs.length, pr2, pr3, sk, m2, m3, ring: rg2 - rg, ot2, ot3: QS2('ss_ottery') }; return { ...A3, errs: T.errs() }; })()",
+   "wait": 300
+  },
+  {
+   "expect": "A3.nc === 5 && A3.pr2 === 20 && A3.pr3 === 100 && A3.sk && A3.m2 === 20 && A3.m3 === 100 && A3.ring === 1 && A3.ot2 === 20 && A3.ot3 === 100"
+  },
+  {
+   "js": "(async () => { await H.go('harl', 12); T.btn('Seen anything?'); H.bye(); GO('cragwick', 22); wf.X.sideTest.tick(); const h15 = QS2('ss_harl'), wave = wf.X.sideTest.harl().slice(); wf.G.camPitch = .35; wf.G.camDist = 14; wf.G.camYaw = Math.PI; wf.step(3); wf.Gm.render(); for (const m of wave) wf.C.kill(m, wf.G.player); wf.step(2); const h20 = QS2('ss_harl'); await H.go('harl', 12); T.btn('It is over'); H.bye(); const h3 = QS2('ss_harl'); await H.go('agna', 12); T.btn('You keep looking'); H.bye(); GO('fortkell', 12); wf.X.sideTest.tick(); const bv = !wf.X.sideTest.PL.body.gone; wf.X.ssBody(); const sk = wf.G.ents.filter(e => e.mk === 'skeleton' && !e.dead).length; const a2 = QS2('ss_agna'); await H.go('agna', 12); T.btn('I found Wil'); T.btn('He died fighting'); H.bye(); const a3 = QS2('ss_agna'); await H.go('dunstan', 12); T.btn('Something on your mind?'); H.bye(); GO('gullisle', 12); wf.X.sideTest.tick(); const cv = !wf.X.sideTest.PL.cairn.gone; const g0 = wf.S.gold; wf.X.ssCairn(); const d2 = QS2('ss_dunstan'), dg = wf.S.gold - g0; await H.go('dunstan', 12); T.btn('About your grandad'); T.btn('Two hundred and forty'); H.bye(); window.A4 = { h15, nw: wave.length, h20, h3, bv, sk, a2, a3, cv, d2, dg, d3: QS2('ss_dunstan') }; return { ...A4, errs: T.errs() }; })()",
+   "wait": 300,
+   "shot": "t114_harl.png"
+  },
+  {
+   "expect": "A4.h15 === 15 && A4.nw === 5 && A4.h20 === 20 && A4.h3 === 100 && A4.bv && A4.sk >= 3 && A4.a2 === 20 && A4.a3 === 100 && A4.cv && A4.d2 === 20 && A4.dg === 240 && A4.d3 === 100 && !(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

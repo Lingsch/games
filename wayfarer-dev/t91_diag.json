@@ -1,0 +1,29 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 120,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "window.PF = (label) => { const r = wf.G.renderer, out = { where: label, ents: wf.G.ents.length, calls: 0, tris: 0, per: [] }; const y0 = wf.G.camYaw; for (let i = 0; i < 4; i++) { wf.G.camYaw = y0 + i * Math.PI / 2; wf.step(3); wf.Gm.render(); const c = r.info.render.calls, t = r.info.render.triangles; out.per.push([c, t]); out.calls = Math.max(out.calls, c); out.tris = Math.max(out.tris, t); } wf.G.camYaw = y0; out.geos = r.info.memory.geometries; out.texs = r.info.memory.textures; out.progs = r.info.programs?.length; return out; }; window.PV = (spot, h = 12, dx = 0, dz = 4) => { const s = wf.G.cells.vale.spots[spot]; H.setH(h); const q = wf.Gm.safeSpot(s.x + dx, s.z + dz); wf.Gm.enterCell('vale', { x: q.x, z: q.z, yaw: Math.PI }); wf.step(40); return PF(spot + '@' + h); }; ({ quality: wf.G.quality, dpr: wf.G.renderer.getPixelRatio(), size: [innerWidth, innerHeight] })"
+  },
+  {
+   "js": "window.SHOTV = (spot, h, yawOff = 0, pitch = .22, dist = 7, dx = 0, dz = 6) => { const s = wf.G.cells.vale.spots[spot]; if (!s) return 'no spot ' + spot; H.setH(h); const q = wf.Gm.safeSpot(s.x + dx, s.z + dz); wf.Gm.enterCell('vale', { x: q.x, z: q.z, yaw: Math.PI }); wf.step(40); const p = wf.G.player; wf.G.camYaw = Math.atan2(p.x - s.x, p.z - s.z) + yawOff; wf.G.camPitch = pitch; wf.G.camDist = dist; wf.step(4); wf.Gm.render(); return { spot, h, at: [+p.x.toFixed(0), +p.z.toFixed(0)], ents: wf.G.ents.length, calls: wf.G.renderer.info.render.calls }; };\nwindow.SHOTC = (cell, h, pitch) => { H.setH(h); wf.Gm.enterCell(cell); wf.step(30); if (pitch !== undefined) wf.G.camPitch = pitch; wf.step(3); wf.Gm.render(); return { cell, h, ents: wf.G.ents.length }; };\nObject.keys(wf.G.cells.vale.spots)"
+  },
+  {
+   "js": "(async () => { const r = SHOTV('graveyard', 23); const THREE = await import('/wayfarer/js/three.js'); const rc = new THREE.Raycaster(); const out = []; for (const [px, py] of [[900, 560], [850, 600], [950, 450], [930, 160]]) { rc.setFromCamera(new THREE.Vector2(px / innerWidth * 2 - 1, -(py / innerHeight) * 2 + 1), wf.G.cam); const hs = rc.intersectObjects(wf.G.scene.children, true).slice(0, 3).map(h => { const o = h.object, m = o.material || {}; let chain = []; for (let q = o; q && chain.length < 4; q = q.parent) chain.push(q.type + (q.name ? ':' + q.name : '')); return { d: +h.distance.toFixed(2), y: +h.point.y.toFixed(2), verts: o.geometry?.attributes?.position?.count, mat: m.type, defs: Object.keys(m.defines || {}).join(','), side: m.side, transparent: m.transparent, inst: !!o.isInstancedMesh, chain: chain.join('<'), back: h.face ? +(h.face.normal.dot(rc.ray.direction)).toFixed(2) : null }; }); out.push({ px, py, hs }); } const c = wf.G.cam.position, p = wf.G.player; return { r, cam: [+c.x.toFixed(1), +c.y.toFixed(1), +c.z.toFixed(1)], pl: [+p.x.toFixed(1), +p.y.toFixed(1), +p.z.toFixed(1)], ground: +wf.G.cell.hgt(p.x, p.z).toFixed(2), camPitch: wf.G.camPitch, out }; })()",
+   "wait": 200,
+   "shot": "t91_grave.png"
+  }
+ ]
+}

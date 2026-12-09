@@ -1,0 +1,79 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 300,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "window.JUMP = () => { T.key('Space', 1); wf.step(1); T.key('Space', 0); wf.step(1); };\nwindow.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); };\nwindow.UP = (x, z, hgt) => { H.setH(12); wf.Gm.enterCell('vale', { x, z, yaw: 0 }); wf.step(20); CALM(); const p = wf.G.player; p.y = wf.G.cell.hgt(p.x, p.z) + hgt; p.grounded = false; p.vy = 0; p.vx = p.vz = 0; p.st = wf.R.maxSt(); return p; };\nwindow.GS = () => { const p = wf.G.player; return { glide: !!p.glide, y: +(p.y - wf.G.cell.hgt(p.x, p.z)).toFixed(1), vy: +p.vy.toFixed(1), d: +(p.glideD || 0).toFixed(1), st: +p.st.toFixed(0), at: [+p.x.toFixed(0), +p.z.toFixed(0)] }; };\n1"
+  },
+  {
+   "js": "const p = UP(150, 150, 10); const hp0 = p.hp; JUMP(); const open = !!p.glide; for (let i = 0; i < 120 && !p.grounded; i++) wf.step(1); ({ open, landed: p.grounded, hurt: +(hp0 - p.hp).toFixed(0), errs: T.errs() })"
+  },
+  {
+   "expect": "!wf.G.player.glide && wf.G.player.grounded"
+  },
+  {
+   "js": "wf.R.addItem('x_glider', 1); const p = UP(150, 150, 30); p.yaw = 0; JUMP(); const a = GS(); wf.step(60); const b = GS(); wf.G.camYaw = p.yaw + Math.PI / 2 + .4; wf.G.camPitch = .15; wf.step(6); wf.Gm.render(); ({ a, b, toast: H.toasts().slice(-60), errs: T.errs() })",
+   "wait": 500,
+   "shot": "t56_glide.png"
+  },
+  {
+   "expect": "wf.G.player.glide === true && wf.G.player.vy >= -2.4 && wf.G.player.vy <= 0"
+  },
+  {
+   "js": "const p = wf.G.player; wf.G.camYaw = p.yaw + Math.PI / 2; wf.G.camPitch = .08; wf.G.camDist = 3.4; wf.step(8); wf.Gm.render(); ({ g: GS(), errs: T.errs() })",
+   "wait": 500,
+   "shot": "t56_glide_side.png"
+  },
+  {
+   "js": "const p = wf.G.player; const hp0 = p.hp; let n = 0; while (!p.grounded && n < 1500) { wf.step(5); n += 5; } ({ n, landed: p.grounded, glide: !!p.glide, d: +(p.glideD || 0).toFixed(0), hurt: +(hp0 - p.hp).toFixed(0), flag: wf.S.world.flags.glided40, journal: (wf.S.journal[0] && (wf.S.journal[0].t || wf.S.journal[0]) + '').slice(0, 70), at: [+p.x.toFixed(0), +p.z.toFixed(0)], errs: T.errs() })"
+  },
+  {
+   "expect": "wf.G.player.grounded && !wf.G.player.glide && wf.S.world.flags.glided40 === 1"
+  },
+  {
+   "js": "const p = UP(150, 150, 12); JUMP(); wf.step(20); const open = !!p.glide; JUMP(); const shut = !p.glide; for (let i = 0; i < 200 && !p.grounded; i++) wf.step(1); ({ open, shut, landed: p.grounded, errs: T.errs() })"
+  },
+  {
+   "expect": "!wf.G.player.glide && wf.G.player.grounded"
+  },
+  {
+   "js": "const p = UP(150, 150, 60); p.st = 3; JUMP(); const open = !!p.glide; wf.step(60); ({ open, glide: !!p.glide, st: +p.st.toFixed(1), toast: H.toasts().slice(-50), errs: T.errs() })"
+  },
+  {
+   "expect": "!wf.G.player.glide && /arms give out/.test(H.toasts())"
+  },
+  {
+   "js": "(() => { const p = UP(150, 150, 0); for (let i = 0; i < 30 && !p.grounded; i++) wf.step(1); const ground = wf.R.useItem('x_glider'); const t1 = H.toasts().slice(-60);\n const c = wf.G.cell; let spot = null; for (let r = 0; r < 60 && !spot; r += 6) for (let a = 0; a < 6.3 && !spot; a += .7) { const x = -30 + Math.cos(a) * r, z = 304 + Math.sin(a) * r; if (c.hgt(x, z) < c.water - 3) spot = [x, z]; }\n wf.Gm.enterCell('vale', { x: spot[0], z: spot[1], yaw: 0 }); wf.step(10); CALM(); p.y = c.water + 5; p.grounded = false; p.swim = false; p.vy = 0; p.st = wf.R.maxSt(); const air = wf.R.useItem('x_glider'); const openAir = !!p.glide;\n for (let i = 0; i < 400 && !p.swim; i++) wf.step(1); const res = { ground, t1, spot: spot.map(v => +v.toFixed(0)), air, openAir, swim: !!p.swim, glide: !!p.glide, errs: T.errs() }; wf.Gm.enterCell('vale', { x: 150, z: 150, yaw: 0 }); wf.step(10); return res; })()"
+  },
+  {
+   "expect": "wf.G.player.glide !== true"
+  },
+  {
+   "js": "(() => { H.setH(12); wf.Gm.enterCell('vale', { x: 0, z: 8, yaw: 0 }); wf.step(30); CALM(); const p = wf.G.player; const e = wf.G.ents.filter(e => e.t === 'npc' && !e.dead && !e.npc.guard).sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z))[0];\n p.x = e.x + 2; p.z = e.z + 2; p.y = wf.G.cell.hgt(p.x, p.z) + 9; p.grounded = false; p.vy = 0; p.st = wf.R.maxSt(); const open = wf.R.useItem('x_glider'); wf.step(3); wf.X.lifeTest.react(); const barks = H.barks(); window.GBARKS = barks.slice(); let n = 0; while (!p.grounded && n < 900) { wf.step(5); n += 5; } return { who: e.key, open, barks, landed: p.grounded, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "(window.GBARKS || []).some(b => /sheet|Hobb sold|stall/.test(b))"
+  },
+  {
+   "js": "(async () => { wf.G.player.hp = wf.R.maxHp(); const e = await H.go('hobb', 12); const topics = [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).slice(0, 10); const g0 = wf.S.gold; T.btn('I flew'); const say = T.txt().split('\\n').filter(Boolean).slice(2).join(' | ').slice(0, 220); H.bye(); const paid = wf.S.gold - g0; wf.X.talk(e); T.btn('Trade'); const stock = document.getElementById('modal').innerText.includes(\"Hobb's Glider\"); H.bye(); wf.R.addItem('f_pike', 1); const k = await H.go('pike', 12); let pk = null; if (k) { T.btn('A pike'); const offer = T.txt().split('\\n').filter(Boolean).slice(2, 4).join(' | '); T.btn('Fourteen, then.'); pk = offer + ' || ' + T.txt().split('\\n').filter(Boolean).slice(2, 3)[0]; H.bye(); } return { topics, say, paid, stock, pike: pk, pikeLeft: wf.R.itemCount('f_pike'), menu: wf.G.menu, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "wf.S.world.flags.hobbRefund === 1 && wf.R.itemCount('f_pike') === 0 && !wf.G.menu && !(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

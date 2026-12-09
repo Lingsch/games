@@ -1,0 +1,55 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 150,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "window.JUMP = () => { T.key('Space', 1); wf.step(1); T.key('Space', 0); wf.step(1); };\nwindow.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); };\nwindow.UP = (x, z, hgt) => { H.setH(12); wf.Gm.enterCell('vale', { x, z, yaw: 0 }); wf.step(20); CALM(); const p = wf.G.player; p.y = wf.G.cell.hgt(p.x, p.z) + hgt; p.grounded = false; p.vy = 0; p.vx = p.vz = 0; p.st = wf.R.maxSt(); return p; };\nwindow.GS = () => { const p = wf.G.player; return { glide: !!p.glide, y: +(p.y - wf.G.cell.hgt(p.x, p.z)).toFixed(1), vy: +p.vy.toFixed(1), d: +(p.glideD || 0).toFixed(1), st: +p.st.toFixed(0), at: [+p.x.toFixed(0), +p.z.toFixed(0)] }; };\n1"
+  },
+  {
+   "js": "window.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.team !== 'summon' && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); }; window.BTNS = () => [...document.querySelectorAll('#modal button')].map(x => x.textContent.trim()); 1"
+  },
+  {
+   "js": "(async () => { wf.S.gold = 2000; const e = await H.go('dapple', 12); const tops = BTNS(); T.btn('A horse of my own'); const opts = BTNS(); T.btn('Hazel (650)'); H.bye(); wf.step(10); const h = wf.X.horseTest.ent(); const p = wf.G.player; const b0 = wf.S.bounty; p.x = h.x + 1.2; p.z = h.z; wf.G.focus = { ent: h }; wf.Gm.interact(); const riding = p.ride === h; T.key('KeyW', 1); T.key('ShiftLeft', 1); wf.step(60); const sp = +p.an.speed.toFixed(1); T.key('KeyW', 0); T.key('ShiftLeft', 0); wf.step(10); wf.G.camYaw = p.yaw + 1.3; wf.G.camPitch = .15; wf.G.camDist = 6; wf.step(2); wf.Gm.render(); window.HZ = { tops, opts, gold: wf.S.gold, mine: wf.X.horseTest.mine(), riding, sp, theft: wf.S.bounty - b0, name: h.name }; return { ...HZ, errs: T.errs() }; })()",
+   "wait": 300,
+   "shot": "t101_hazel.png"
+  },
+  {
+   "expect": "HZ.gold === 1350 && HZ.riding && HZ.sp > 11 && HZ.theft === 0 && HZ.mine.name === 'Hazel'"
+  },
+  {
+   "js": "(() => { const p = wf.G.player; wf.X.getDown(); wf.step(5); const h = wf.X.horseTest.ent(); p.x += 60; wf.step(3); wf.R.addItem('x_whistle', 1); wf.R.useItem('x_whistle'); wf.step(200); window.WH = { d: +Math.hypot(h.x - p.x, h.z - p.z).toFixed(1), stillThursdayHome: (() => { const s = wf.Gm.ponySync && 1; return s; })() }; return { ...WH, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "WH.d < 8"
+  },
+  {
+   "js": "(async () => { const e = await H.go('dapple', 12); T.btn('Sell me Thursday'); T.btn('Pay 400'); H.bye(); wf.Gm.enterCell('vale', { x: 41, z: 13, yaw: 0 }); wf.step(15); CALM(); wf.X.whistle(); wf.step(240); const th = wf.G.ents.find(q => q.mk === 'pony' && !q.dead); window.LR = wf.S.world.flags.lastRide; const p = wf.G.player; const b0 = wf.S.bounty; p.x = th.x + 1.2; p.z = th.z; wf.G.focus = { ent: th }; wf.Gm.interact(); const riding = p.ride === th; T.key('KeyW', 1); wf.step(90); T.key('KeyW', 0); wf.X.getDown(); wf.step(5); const at = { x: th.x, z: th.z }; wf.Gm.passTime(14, true); wf.step(10); const th2 = wf.S.world.pony; window.TH = { own: wf.S.world.flags.ownThursday, riding, theft: wf.S.bounty - b0, moved: th2 ? +Math.hypot(th2.x - at.x, th2.z - at.z).toFixed(1) : -1 }; return { ...TH, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "TH.own === 1 && TH.riding && TH.theft === 0 && TH.moved >= 0 && TH.moved < 6"
+  },
+  {
+   "js": "(() => { CALM(); const H0 = wf.X.horseTest.HERD; wf.Gm.enterCell('vale', { x: H0.x - 20, z: H0.z, yaw: Math.PI / 2 }); wf.step(15); const herd = wf.X.horseTest.herd().filter(e => !e.gone && !e.dead); const w = herd[0]; const p = wf.G.player; p.sneak = true; p.x = w.x - 1.4; p.z = w.z; w.ai.alertT = 0; w.fx.push({ id: 'calm', mag: 1, t: 30, a: 0 }); wf.R.addItem('f_apple', 3); wf.S.skills.druid.v = 60; wf.G.focus = { ent: w }; const lab = H.prompt(); let n = 0; window.__tame = null; while (window.__tame !== true && n++ < 4) { wf.G.focus = { ent: w }; wf.Gm.interact(); wf.step(2); } wf.G.camYaw = 1.3; wf.G.camPitch = .2; wf.G.camDist = 7; wf.step(2); wf.Gm.render(); window.TM = { herd: herd.length, lab, tamed: window.__tame, mine: wf.X.horseTest.mine(), n }; return { ...TM, errs: T.errs() }; })()",
+   "wait": 300,
+   "shot": "t101_herd.png"
+  },
+  {
+   "expect": "TM.herd >= 3 && TM.tamed === true && TM.mine.mk === 'horse_moor' && !(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 150,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "window.JUMP = () => { T.key('Space', 1); wf.step(1); T.key('Space', 0); wf.step(1); };\nwindow.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); };\nwindow.UP = (x, z, hgt) => { H.setH(12); wf.Gm.enterCell('vale', { x, z, yaw: 0 }); wf.step(20); CALM(); const p = wf.G.player; p.y = wf.G.cell.hgt(p.x, p.z) + hgt; p.grounded = false; p.vy = 0; p.vx = p.vz = 0; p.st = wf.R.maxSt(); return p; };\nwindow.GS = () => { const p = wf.G.player; return { glide: !!p.glide, y: +(p.y - wf.G.cell.hgt(p.x, p.z)).toFixed(1), vy: +p.vy.toFixed(1), d: +(p.glideD || 0).toFixed(1), st: +p.st.toFixed(0), at: [+p.x.toFixed(0), +p.z.toFixed(0)] }; };\n1"
+  },
+  {
+   "js": "window.BTNS = () => [...document.querySelectorAll('#modal button')].map(x => x.textContent.trim()); 1"
+  },
+  {
+   "js": "(() => { wf.S.skills.smith.v = 100; wf.R.addItem('g_iron', 40); wf.R.addItem('m_leather', 20); const r = wf.R.RECIPES.find(q => q.out[0] === 'w_sword_iron'); for (let i = 0; i < 12; i++) wf.R.craft(r); const got = wf.S.inv.filter(i => i.id.startsWith('w_sword_iron')).map(i => [i.id, i.n]); const names = got.map(([id]) => wf.ITEMS ? '' : ''); window.GR = { got, kinds: got.length, best: Math.max(...got.map(([id]) => +(id.split('+')[1] || 0))) }; return { ...GR, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "GR.kinds >= 2 && GR.best >= 1"
+  },
+  {
+   "js": "(async () => { const D = await import('/wayfarer/js/data.js'); wf.R.addItem('w_sword_steel', 1); wf.R.equip('w_sword_steel', true); wf.X.regear(); wf.R.addItem('g_steel', 10); const dmg0 = D.ITEMS['w_sword_steel'].dmg; wf.X.craft('smith', { name: 'Anvil' }); const rows = [...document.querySelectorAll('#modal [data-a=imp]')].map(x => x.textContent.replace(/\\s+/g, ' ').trim()); document.querySelector('#modal [data-a=imp][data-id=w_sword_steel]').click(); document.querySelector('#modal [data-a=imp][data-id=\"w_sword_steel+1\"]').click(); const eq = wf.S.eq.weapon; window.IM = { rows: rows.length, eq, name: D.ITEMS[eq].name, dmg0, dmg: D.ITEMS[eq].dmg, steel: wf.R.itemCount('g_steel') }; wf.Gm.render(); return { ...IM, first: rows.slice(0, 3), errs: T.errs() }; })()",
+   "wait": 300,
+   "shot": "t98_anvil.png"
+  },
+  {
+   "expect": "IM.eq === 'w_sword_steel+2' && /Superb/.test(IM.name) && IM.dmg > IM.dmg0 && IM.steel === 7"
+  },
+  {
+   "js": "(async () => { const D = await import('/wayfarer/js/data.js'); wf.R.save(); delete D.ITEMS['w_sword_steel+2']; const ok = wf.R.load(); const x = wf.document; window.LD = { ok, known: !!D.ITEMS['w_sword_steel+2'], eq: wf.S.eq.weapon }; const x2 = document.querySelector('#modal [data-a=close]'); if (x2) x2.click(); return { ...LD, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "LD.ok && LD.known && LD.eq === 'w_sword_steel+2'"
+  },
+  {
+   "js": "(() => { wf.S.skills.cooking.v = 70; for (const [id, n] of [['f_egg', 3], ['i_wheat', 9], ['i_honey', 2], ['i_sunwort', 2], ['f_pike', 1], ['f_meat', 4], ['f_turnip', 3], ['i_tuskroot', 2], ['i_ashthistle', 3], ['i_duskcap', 3], ['f_fish', 2], ['f_roastduck', 1], ['f_pie', 1], ['f_cheese', 1], ['f_ale', 1]]) wf.R.addItem(id, n); const made = []; for (const id of ['f_eggs', 'f_honeycake', 'f_sunbread', 'f_pikepie', 'f_huntpot', 'f_emberstew', 'f_duskcap', 'f_feast']) { const r = wf.R.RECIPES.find(q => q.out[0] === id); if (r && wf.R.craft(r)) made.push(id); } const p = wf.G.player; const ok = wf.R.useItem('f_feast'); window.CK = { made, fx: p.fx.map(f => f.id) }; return { ...CK, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "CK.made.length === 8 && CK.fx.includes('fortHp') && CK.fx.includes('wellfed')"
+  },
+  {
+   "js": "(async () => { wf.S.gold = 1000; wf.S.skills.speech.v = 30; const e = await H.go('odda', 12); const n0 = (await import('/wayfarer/js/people.js')).NPCS.odda.gold; const tops = BTNS(); T.btn('Invest in the business (400 coin)'); T.btn('Pay 400'); T.btn('Back'); T.btn('Trade'); const sub = document.querySelector('#modal').innerText.match(/has (\\d+) coin/); H.bye(); window.IV = { tops, gold: wf.S.gold, purse: sub && +sub[1], base: n0, inv: wf.S.npc.odda.invest }; return { ...IV, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "IV.inv === 1 && IV.gold === 600 && IV.purse === IV.base + 400"
+  },
+  {
+   "js": "(async () => { wf.S.gold = 2000; wf.S.clock = 2 * 1440 + 19 * 60; const e = await H.go('marta', 19); T.btn('Buy a share of the Wrong Cat (1200 coin)'); T.btn('Pay 1200'); H.bye(); wf.S.clock += 5 * 1440; const g0 = wf.S.gold; const e2 = await H.go('marta', 19); const tops = BTNS(); T.btn('My share'); const said = document.getElementById('modal').innerText.slice(0, 160); H.bye(); window.SH = { tops, got: wf.S.gold - g0, said }; return { ...SH, errs: T.errs() }; })()"
+  },
+  {
+   "expect": "SH.got === 4 * 12 + 30 && !(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 150,
+ "steps": [
+  {
+   "js": "({ title: (document.querySelector('#title') || {}).innerText || '', buttons: [...document.querySelectorAll('#title button')].map(b => b.textContent.trim()) })",
+   "shot": "t17_title_empty.png"
+  },
+  {
+   "expect": "document.querySelectorAll('#title button').length === 1"
+  },
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 300
+  },
+  {
+   "js": "wf.S.name = 'Ada'; const ok = wf.R.save(); ({ ok, key: wf.R.KEY, slots: [0, 1, 2].map(i => wf.R.slotInfo(i)) })"
+  },
+  {
+   "reload": true,
+   "wait": 1500
+  },
+  {
+   "js": "({ title: (document.querySelector('#title') || {}).innerText || '', buttons: [...document.querySelectorAll('#title button')].map(b => b.textContent.trim().replace(/\\s+/g, ' ')) })",
+   "shot": "t17_title_one.png"
+  },
+  {
+   "expect": "document.querySelectorAll('#title button[data-a=cont]').length === 1 && /Ada, level 1, day 1/.test((document.querySelector('#title') || {}).innerText || '')"
+  },
+  {
+   "js": "document.querySelector('#title button[data-a=neu]').click(); ({ key: wf.R.KEY, creator: !!wf.G.creator, modal: document.getElementById('modal').innerText.slice(0, 80) })"
+  },
+  {
+   "expect": "wf.R.KEY === 'wayfarer-2'"
+  },
+  {
+   "js": "wf.R.newGame({ name: 'Bram', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 300
+  },
+  {
+   "js": "const ok = wf.R.save(); ({ ok, key: wf.R.KEY, name: wf.S.name, slots: [0, 1, 2].map(i => wf.R.slotInfo(i)) })"
+  },
+  {
+   "expect": "wf.R.slotInfo(0).name === 'Ada' && wf.R.slotInfo(1) && wf.R.slotInfo(1).name !== 'Ada'"
+  },
+  {
+   "js": "const mk = (slot, name, lvl, day) => { const o = JSON.parse(localStorage.getItem('wayfarer-1')); o.name = name; o.lvl = lvl; o.clock = (day - 1) * 1440 + 600; localStorage.setItem(slot, JSON.stringify(o)); }; mk('wayfarer-3', 'Cole', 7, 12); 1"
+  },
+  {
+   "reload": true,
+   "wait": 1500
+  },
+  {
+   "js": "({ title: (document.querySelector('#title') || {}).innerText || '', buttons: [...document.querySelectorAll('#title button')].map(b => b.textContent.trim().replace(/\\s+/g, ' ')), many: document.querySelector('#title .btnrow').className })",
+   "shot": "t17_title_three.png"
+  },
+  {
+   "expect": "document.querySelectorAll('#title button[data-a=cont]').length === 3 && /Cole, level 7, day 12/.test((document.querySelector('#title') || {}).innerText || '')"
+  },
+  {
+   "js": "document.querySelectorAll('#title button[data-a=cont]')[2].click(); ({ key: wf.R.KEY, name: wf.S.name, lvl: wf.S.lvl, player: !!wf.G.player, errs: (window.wfErrors || []).slice(0, 3) })",
+   "wait": 800
+  },
+  {
+   "expect": "wf.R.KEY === 'wayfarer-3' && wf.S.name === 'Cole' && !!wf.G.player"
+  },
+  {
+   "js": "wf.S.gold = 777; const ok = wf.R.save(); ({ ok, cole: JSON.parse(localStorage.getItem('wayfarer-3')).gold, ada: JSON.parse(localStorage.getItem('wayfarer-1')).gold })"
+  },
+  {
+   "expect": "JSON.parse(localStorage.getItem('wayfarer-3')).gold === 777 && JSON.parse(localStorage.getItem('wayfarer-1')).gold !== 777"
+  },
+  {
+   "reload": true,
+   "wait": 1500
+  },
+  {
+   "js": "document.querySelector('#title button[data-a=neu]').click(); const m = document.getElementById('modal').innerText; ({ modal: m.slice(0, 300), menu: wf.G.menu })",
+   "wait": 400,
+   "shot": "t17_replace.png"
+  },
+  {
+   "expect": "/Replace Ada/.test(document.getElementById('modal').innerText) && /Replace Cole/.test(document.getElementById('modal').innerText)"
+  },
+  {
+   "js": "[...document.querySelectorAll('#modal button')].find(b => /Never mind/.test(b.textContent)).click(); ({ menu: wf.G.menu, titleShown: !document.getElementById('title').classList.contains('hide'), slots: [0, 1, 2].map(i => wf.R.slotInfo(i) && wf.R.slotInfo(i).name) })"
+  },
+  {
+   "expect": "!wf.G.menu && !document.getElementById('title').classList.contains('hide')"
+  },
+  {
+   "js": "document.querySelector('#title button[data-a=neu]').click(); [...document.querySelectorAll('#modal .row')][1].click(); ({ key: wf.R.KEY, creator: !!wf.G.creator, stillThere: wf.R.slotInfo(1) && wf.R.slotInfo(1).name, errs: (window.wfErrors || []).slice(0, 3) })",
+   "wait": 600,
+   "shot": "t17_creation.png"
+  },
+  {
+   "expect": "wf.R.KEY === 'wayfarer-2' && !!wf.R.slotInfo(1) && !(window.wfErrors && window.wfErrors.length)"
+  },
+  {
+   "reload": true,
+   "wait": 1500
+  },
+  {
+   "js": "document.querySelectorAll('#title button[data-a=cont]')[2].click(); 1",
+   "wait": 1200
+  },
+  {
+   "js": "(async () => { const T0 = wf.G.time; await new Promise(r => setTimeout(r, 1500)); const at60 = wf.G.time - T0; wf.X.menu('system'); const row = [...document.querySelectorAll('#modal .row')].find(r => /Frames a second/.test(r.textContent)); const before = row ? row.textContent.trim().slice(0, 60) : null; if (row) row.click(); const row2 = [...document.querySelectorAll('#modal .row')].find(r => /Frames a second/.test(r.textContent)); const after = row2 ? row2.textContent.trim().slice(0, 60) : null; document.querySelector('#modal [data-a=close]').click(); const T1 = wf.G.time; await new Promise(r => setTimeout(r, 1500)); const at30 = wf.G.time - T1; return { name: wf.S.name, before, after, fps30: wf.S.opts.fps30, secondsAt60: +at60.toFixed(2), secondsAt30: +at30.toFixed(2), errs: (window.wfErrors || []).slice(0, 3) }; })()",
+   "wait": 300,
+   "shot": "t17_after.png"
+  },
+  {
+   "expect": "wf.S.opts.fps30 === true && !(window.wfErrors && window.wfErrors.length)"
+  }
+ ]
+}
