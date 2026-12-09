@@ -10,7 +10,7 @@ import { PLANTS } from './data.js';
 
 // The Vale is the square -400..400; the north (Saltmarrow's land and sea) runs from -400 up to -1600, and is wider
 export const WH = 400, HS = 2, CH = 80, X0 = -1840, X1 = 640, Z0 = -1600, Z1 = 400, NX = (X1 - X0) / HS + 1, NZ = (Z1 - Z0) / HS + 1, NCX = (X1 - X0) / CH, NCZ = (Z1 - Z0) / CH, HN = NX, CXV = (-WH - X0) / CH, CZV = (-WH - Z0) / CH;
-const H = new Float32Array(NX * NZ), REG = new Uint8Array(NX * NZ), RD = new Float32Array(NX * NZ), COL = new Float32Array(NX * NZ * 3), BLD = new Float32Array(NX * NZ * 4);
+const H = new Float32Array(NX * NZ), REG = new Uint8Array(NX * NZ), RD = new Float32Array(NX * NZ), COL = new Float32Array(NX * NZ * 3), BLD = new Float32Array(NX * NZ * 4), PV = new Float32Array(NX * NZ);
 export const inPlay = (x, z, m = 4) => z > -WH - m ? (x > -WH + m ? Math.abs(x) < WH - m && z < WH - m : x < -WH - m && x > X0 + m && Math.abs(z) < WH - m) : (Math.abs(x) < X1 - m || (x < -664 - m && x > X0 + m && z < -420 - m && Math.abs(x + 1250) > 6 + m)) && z > Z0 + m;      // inside the walls of the world: the Vale, the north, the west beyond the Vale's wall, and (by river and by magic) the south and the east
 export const landOf = (x, z) => z > -WH ? (x < -WH ? 'west' : 'vale') : x > -650 ? 'north' : x > -1250 ? 'south' : 'east';
 export const inWest = (x, z) => x < -WH - 2 && z > -WH;
@@ -83,6 +83,10 @@ export const ISLES = [
   { k: 'shellhome', x: 300, z: -1300, r: 46, h: 9 }, { k: 'sealrock', x: 120, z: -1195, r: 18, h: 6 }, { k: 'gullisle', x: -150, z: -1235, r: 30, h: 11 },
   { k: 'shoals', x: 470, z: -1160, r: 14, h: 4 }, { k: 'mourne', x: 30, z: -1490, r: 88, h: 34, dead: 1 },
 ];
+// how each town paves: 1 pale flagstones (the coast), 2 packed and rutted earth (the Reach), 3 great carved slabs with moss in the joints (the Thornwild), 4 six-sided basalt with fire in the cracks (the Cinderlands). The Vale keeps its cobbles.
+export const PAVE = [[0, -1000, 56, 1], [-90, -1028, 16, 1], [90, -1028, 16, 1], [-380, -985, 20, 1], [400, -925, 18, 1], [-880, -60, 40, 2], [-680, 120, 15, 2], [-1200, 244, 18, 2], [-1440, -220, 14, 2], [-1080, -860, 44, 3], [-830, -1160, 20, 3], [-752, -468, 10, 3], [-1400, -1000, 32, 4], [-1720, -980, 16, 4], [-1330, -560, 18, 4]];
+let paved = false;
+function applyPave() { for (const [px, pz, r, sty] of PAVE) { const R = r + 8; for (let zi = Math.max(0, Math.floor((pz - R - Z0) / HS)); zi <= Math.min(NZ - 1, Math.ceil((pz + R - Z0) / HS)); zi++) for (let xi = Math.max(0, Math.floor((px - R - X0) / HS)); xi <= Math.min(NX - 1, Math.ceil((px + R - X0) / HS)); xi++) { const i = zi * HN + xi, d = Math.hypot(X0 + xi * HS - px, Z0 + zi * HS - pz); if (d > R) continue; PV[i] = sty; const k = 1 - smooth((d - r) / 6), w = Math.max(BLD[i * 4 + 3], k * (sty === 2 ? .85 : 1)), o = 1 - BLD[i * 4 + 3], sc = o > .001 ? (1 - w) / o : 0; BLD[i * 4] *= sc; BLD[i * 4 + 1] *= sc; BLD[i * 4 + 2] *= sc; BLD[i * 4 + 3] = w; } } }
 export const COBBLE = [[0, 0, 44], [0, -1000, 50], [-90, -1028, 15], [90, -1028, 15]];
 // ---------- the west: the Red Reach, beyond the Vale's west wall: canyon floor, terraced mesas, the Red Gash, the crater ----------
 export const GASH = [[-470, -330], [-560, -260], [-700, -230], [-820, -270], [-960, -210], [-1100, -80], [-1240, -10], [-1360, 130], [-1500, 200], [-1660, 250], [-1800, 230]];
@@ -375,14 +379,14 @@ function buildTerrain(group) {
   TER = { n, idx, group };
 }
 let TER = null;
-function makeTerrain(ch) { const { n, idx, group } = TER;
-  { const cnt = (n + 1) * (n + 1), pos = new Float32Array(cnt * 3), nor = new Float32Array(cnt * 3), col = new Float32Array(cnt * 3), bl = new Float32Array(cnt * 4);
+function makeTerrain(ch) { if (!paved) { paved = true; applyPave(); } const { n, idx, group } = TER;
+  { const cnt = (n + 1) * (n + 1), pos = new Float32Array(cnt * 3), nor = new Float32Array(cnt * 3), col = new Float32Array(cnt * 3), bl = new Float32Array(cnt * 4), pv = new Float32Array(cnt);
     for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) { const k = j * (n + 1) + i, xi = (ch.x0 - X0) / HS + i, zi = (ch.z0 - Z0) / HS + j, g = zi * HN + xi;
       pos[k * 3] = X0 + xi * HS; pos[k * 3 + 1] = H[g]; pos[k * 3 + 2] = Z0 + zi * HS;
       const hl = H[zi * HN + Math.max(0, xi - 1)], hr = H[zi * HN + Math.min(NX - 1, xi + 1)], hd = H[Math.max(0, zi - 1) * HN + xi], hu = H[Math.min(NZ - 1, zi + 1) * HN + xi], nx = hl - hr, nz = hd - hu, ny = 2 * HS, L = Math.hypot(nx, ny, nz);
       nor[k * 3] = nx / L; nor[k * 3 + 1] = ny / L; nor[k * 3 + 2] = nz / L; col[k * 3] = COL[g * 3]; col[k * 3 + 1] = COL[g * 3 + 1]; col[k * 3 + 2] = COL[g * 3 + 2];
-      bl[k * 4] = BLD[g * 4]; bl[k * 4 + 1] = BLD[g * 4 + 1]; bl[k * 4 + 2] = BLD[g * 4 + 2]; bl[k * 4 + 3] = BLD[g * 4 + 3]; }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setAttribute('aBlend', new THREE.BufferAttribute(bl, 4));
+      bl[k * 4] = BLD[g * 4]; bl[k * 4 + 1] = BLD[g * 4 + 1]; bl[k * 4 + 2] = BLD[g * 4 + 2]; bl[k * 4 + 3] = BLD[g * 4 + 3]; pv[k] = PV[g]; }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setAttribute('aBlend', new THREE.BufferAttribute(bl, 4)); g.setAttribute('aPave', new THREE.BufferAttribute(pv, 1));
     g.setIndex(idx); g.computeBoundingSphere(); ch.terrain = new THREE.Mesh(g, M.terrain); group.add(ch.terrain); }
 }
 function buildChunk(ch, cell) {

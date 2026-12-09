@@ -24,7 +24,7 @@ uniform vec4 uCloth;
 attribute vec3 aFx; varying vec3 vFx;
 #endif
 #ifdef TERRAIN
-attribute vec4 aBlend; varying vec4 vBlend;
+attribute vec4 aBlend; varying vec4 vBlend; attribute float aPave; varying float vPave;
 #endif
 void main(){
   vec4 wp = vec4(position, 1.); vec3 n = normal;
@@ -57,7 +57,7 @@ void main(){
     vCol *= instanceColor;
   #endif
   #ifdef TERRAIN
-    vBlend = aBlend;
+    vBlend = aBlend; vPave = aPave;
   #endif
   vec4 mv = viewMatrix * wp; vD = -mv.z; gl_Position = projectionMatrix * mv;
 }`;
@@ -81,7 +81,7 @@ varying vec3 vCol; varying vec3 vN; varying vec3 vW; varying vec2 vUv; varying f
 varying vec3 vFx;
 #endif
 #ifdef TERRAIN
-varying vec4 vBlend;
+varying vec4 vBlend; varying float vPave;
 #endif
 void main(){
   #if !defined(TERRAIN) && !defined(CHAR)
@@ -100,6 +100,13 @@ void main(){
     vec3 tx = texture(uArr, vec3(tu, 0.)).rgb * vBlend.x + texture(uArr, vec3(tu * 1.3, 1.)).rgb * vBlend.y
             + texture(uArr, vec3(tu * .55, 2.)).rgb * vBlend.z + texture(uArr, vec3(tu * 1.6, 3.)).rgb * vBlend.w;
     base *= tx;
+    float pvGlow = 0.;
+    { float sty = floor(vPave + .5), pw = vBlend.w; if (sty > .5 && pw > .01) { vec2 q = vW.xz; vec3 pc;      // every town paves its own way
+      if (sty < 1.5) { vec2 g = vec2(q.x / 2.1 + floor(q.y / 1.3) * .5, q.y / 1.3), f = fract(g), id = floor(g); float j = smoothstep(0., .05, f.x) * smoothstep(1., .95, f.x) * smoothstep(0., .08, f.y) * smoothstep(1., .92, f.y), h = fract(sin(dot(id, vec2(12.9898, 78.233))) * 43758.5453); pc = mix(vec3(.36, .4, .47), vec3(.74, .78, .85) + (h - .5) * .14, j); }
+      else if (sty < 2.5) { float s = sin(q.y * 2.4 + sin(q.x * .13) * 1.6), r2 = smoothstep(.75, 1., s); pc = vec3(.84, .6, .38) * (.82 + .3 * texture(uArr, vec3(tu * 1.3, 1.)).r) * (1. - .22 * r2); }
+      else if (sty < 3.5) { vec2 g = q / 2.6, f = fract(g), id = floor(g); float j = smoothstep(0., .07, f.x) * smoothstep(1., .93, f.x) * smoothstep(0., .07, f.y) * smoothstep(1., .93, f.y), h = fract(sin(dot(id, vec2(41.3, 17.7))) * 9741.37); pc = mix(vec3(.2, .42, .16), vec3(.58, .62, .5) + (h - .5) * .16, j); if (h > .55) { float dd = abs(f.x - .5) + abs(f.y - .5); pc *= 1. - .22 * smoothstep(.035, 0., abs(dd - .3)); } }
+      else { vec2 h2 = q / 1.7, r = vec2(1., 1.7320508), a = mod(h2, r) - r * .5, b = mod(h2 - r * .5, r) - r * .5, gv = dot(a, a) < dot(b, b) ? a : b; float ed = .5 - max(abs(gv.x), dot(abs(gv), normalize(r))), j = smoothstep(0., .06, ed); pc = mix(vec3(.5, .2, .05), vec3(.15, .15, .18) + .04 * sin(q.x * .7 + q.y * .5), j); pvGlow = (1. - j) * pw; }
+      base = mix(base, pc, pw); } }
   #else
     #if defined(USE_ARR) && defined(USE_FX)
       if (vFx.x > -.5) base *= texture(uArr, vec3(vUv, floor(vFx.x + .5))).rgb;
@@ -134,6 +141,9 @@ void main(){
   #endif
   #ifdef USE_FX
     if (vFx.z > .5) c = mix(c * .5 + vec3(.05, .09, .15), base * vec3(1.55, 1.25, .7), vFx.z > 1.5 ? 1. : uGlow);
+  #endif
+  #ifdef TERRAIN
+    c += vec3(1., .42, .08) * pvGlow * .9;
   #endif
   c = mix(c, vec3(1.), uFlash);
   c = mix(c, uFogCol, smoothstep(uFogNear, uFogFar, vD) * uFogMax);
