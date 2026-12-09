@@ -53,7 +53,7 @@ export function damage(src, tgt, amt, o = {}) {
     if (d.undead && (o.silver || el === 'holy')) amt *= 1.5; if (d.weakFire && el === 'fire') amt *= 1.6; if (d.undead && el === 'shadow') amt *= .5; if (o.only === 'undead' && !d.undead) amt *= .15;
     const ar = (tgt.t === 'npc' ? (ITEMS[tgt.npc.gear?.chest]?.ar || 2) * 1.3 : d.person ? (ITEMS[d.model?.[2]?.chest]?.ar || 2) * 1.2 : (d.lvl || 1) * .8) + fxMag(tgt, 'armor');
     if (el === 'phys') amt *= 1 - Math.min(.75, ar * .012 * (1 - (o.pierce || 0)));
-    if (el === 'phys' && tgt.model.gear?.shield && !o.sneak && !tgt.act && src && Math.abs(angDiff(tgt.yaw, Math.atan2(src.x - tgt.x, src.z - tgt.z))) < 1.1 && !(tgt.stun > 0)) { if (o.brk || o.power) { tgt.stun = Math.max(tgt.stun || 0, 1); tgt.act = null; if (src === p) X.toast?.('Guard broken.', 'skill', 'gbreak'); V.burst(tgt.x, tgt.y + 1.2, tgt.z, [1, .8, .4], 10, 5); } else if (Math.random() < (src === p ? .7 : .28)) { amt *= .15; V.block(tgt.x, tgt.y + 1.2, tgt.z); X.sfx?.('block'); if (src === p) X.toast?.('Blocked. Break the guard with a held blow, or get behind.', '', 'shieldtip'); } }
+    if (el === 'phys' && tgt.model.gear?.shield && !o.sneak && !tgt.act && src && Math.abs(angDiff(tgt.yaw, Math.atan2(src.x - tgt.x, src.z - tgt.z))) < 1.1 && !(tgt.stun > 0)) { if (o.brk || o.power || (tgt.def?.wall && o.stagger)) { tgt.stun = Math.max(tgt.stun || 0, tgt.def?.wall ? 1.8 : 1); tgt.act = null; if (src === p) X.toast?.('Guard broken.', 'skill', 'gbreak'); V.burst(tgt.x, tgt.y + 1.2, tgt.z, [1, .8, .4], 10, 5); } else if (tgt.def?.wall || Math.random() < (src === p ? .7 : .28)) { amt *= tgt.def?.wall ? .04 : .15; V.block(tgt.x, tgt.y + 1.2, tgt.z); X.sfx?.('block'); if (src === p) { X.toast?.(tgt.def?.wall ? 'A shield-bearer. Nothing gets past the front: break the guard with a held blow, stagger them, or get round the side.' : 'Blocked. Break the guard with a held blow, or get behind.', '', 'shieldtip'); if (tgt.def?.wall) X.hint?.('shieldwall', 'Shield-bearers', 'A shield-bearer blocks every blow from the front. Hold the attack for a heavy blow to break the guard, stagger them (hammers, maces, a thrown pot), or dodge round to the side or back.'); } } }
     if (src === p) { p.lastHit = tgt; if (tgt.brawl && X.brawlHit) { const r = X.brawlHit(tgt, amt, o); amt = r.amt; if (r.foul && !o.dot) provoke(tgt); } else if (!o.dot) provoke(tgt); }
     else if (src && !tgt.ai.tgt) tgt.ai.tgt = src;
     if (src) tgt.lastBy = src;
@@ -161,7 +161,7 @@ function playerHit(p) {
     let dmg = (w ? w.dmg : 3 + R.sk('athletics') * .05) * (.55 + sv * .009) * (1 + (R.at('str') - 40) * .006) * (power ? 2.0 : 1) * (mv.dm || 1) * wk * (e.stun > 0 ? 1.4 : 1) * (a.weak ? .6 : 1) * (1 + R.fxP('fortDmg') / 100 + (fxHas(p, 'howl') ? .2 : 0)) * rnd(.9, 1.1);
     if (mv.fin && R.hasPerk('blade', 1) && skill === 'blade') dmg *= 1.35; if (e.frozenT > 0) { dmg *= 2; e.frozenT = 0; e.stun = 0; X.toast?.('Shattered.', 'skill', 'shatter'); V.burst(e.x, e.y + 1, e.z, [.7, .9, 1], 14, 6); } p.hits = (p.hits || 0) + 1; if (R.hasPerk('blade', 4) && skill === 'blade' && p.hits % 5 === 0) dmg *= 2;
     const unaware = e.ai && !e.ai.tgt && !(e.ai.alertT > 0) && !perceives(e, p), o = { el: 'phys', melee: true, silver: w?.silver, magic: !!rune || !!p.bound, power, brk: mv.brk, kb: mv.kb || (power ? 1 : .35) }; if (mv.stag) o.stagger = mv.stag;
-    if (unaware) { const m = t === 'dagger' ? (R.hasPerk('blade', 3) ? 8 : 4) : (w?.twoH ? 2 : 2.5) + (R.hasPerk('sneak', 1) ? 1 : 0); dmg *= m; o.sneak = true; X.toast?.(`Sneak attack, ${m} times the harm`, 'skill', 'sneakhit'); R.gain('sneak', 7); }
+    if (unaware) { const m = t === 'dagger' ? (R.hasPerk('blade', 3) ? 8 : 4) : (w?.twoH ? 2 : 2.5) + (R.hasPerk('sneak', 1) ? 1 : 0); dmg *= m; o.sneak = true; X.toast?.(`Sneak attack, ${m} times the harm`, 'skill', 'sneakhit'); R.gain('sneak', 7); X.sneakFlash?.(e, m); }
     if (skill === 'mace') { if (R.hasPerk('mace', 2)) o.pierce = .25; if (power && R.hasPerk('mace', 1)) o.stagger = Math.max(o.stagger || 0, R.hasPerk('mace', 4) ? 1.8 : .8); if (e.stun > 0 && R.hasPerk('mace', 3)) dmg *= 1.5; }
     if (skill === 'axe') { if ((mv.all || mv.aoe) && R.hasPerk('axe', 1)) dmg *= 1.3; if (R.hasPerk('axe', 2)) o.fx = (o.fx || []).concat([['poison', 3, 5]]); if (R.hasPerk('axe', 3)) o.brk = 1; if (e.stun > 0 && R.hasPerk('axe', 4)) dmg *= 1.5; }
     if (skill === 'spear' && e.ai?.charge && R.hasPerk('spear', 3)) dmg *= 2;
@@ -185,7 +185,11 @@ export function playerCombat(dt) {
   else { p.aim = 0; if (I.atkDown && (free || (p.act?.swing && p.act.t / p.act.dur > .55)) && !p.swim && !(p.stun > 0)) { p.act = null; startSwing(p, false); }
     else if (p.act?.kind === 'light' && I.atk && !p.act.done && p.act.t > .15 && p.act.t < p.act.dur * p.act.hitU && p.st > 12 && !I.atkDown) { const c = p.combo; p.act = null; p.comboT = 1; p.combo = c - 1; startSwing(p, true); } }
   if (I.cast && free) castSpell(S.spell);
-  if (I.roll && free && p.grounded && p.st > 12) { p.st -= R.hasPerk('acrobatics', 1) ? 9 : 14; perfectDodge(p); if (I.mx || I.my) p.yaw = Math.atan2(-Math.sin(G.camYaw) * I.my + Math.cos(G.camYaw) * I.mx, -Math.cos(G.camYaw) * I.my - Math.sin(G.camYaw) * I.mx); p.act = { name: 'roll', t: 0, dur: .55, hitU: 2, roll: true }; p.iframe = Math.max(p.iframe || 0, R.hasPerk('acrobatics', 4) ? .5 : .3); R.gain('acrobatics', 1.5); }
+  if (I.roll && free && p.grounded && p.st > 12) { p.st -= R.hasPerk('acrobatics', 1) ? 9 : 14;
+    // which way: with a foe locked (or one close and after you), back on the stick is a backflip and sideways is a side-hop; anything else is the old roll
+    let dir = 'fwd', off = 0; const wy = I.mx || I.my ? Math.atan2(-Math.sin(G.camYaw) * I.my + Math.cos(G.camYaw) * I.mx, -Math.cos(G.camYaw) * I.my - Math.sin(G.camYaw) * I.mx) : null; let foe = G.lockOn && !G.lockOn.dead ? G.lockOn : null; if (!foe) { let bd = 6; for (const e of G.ents) { if (e === p || e.dead || !e.ai || e.ai.tgt !== p) continue; const d = dist(e, p); if (d < bd) { bd = d; foe = e; } } }
+    if (foe && wy != null) { const ref = Math.atan2(foe.x - p.x, foe.z - p.z), rel = angDiff(ref, wy); if (Math.abs(rel) > 2.2) { dir = 'back'; off = Math.PI; p.yaw = ref; } else if (Math.abs(rel) > .8) { dir = rel > 0 ? 'left' : 'right'; off = rel > 0 ? Math.PI / 2 : -Math.PI / 2; p.yaw = ref; } else p.yaw = wy; } else if (wy != null) p.yaw = wy;
+    perfectDodge(p, dir); p.act = { name: 'roll', t: 0, dur: dir === 'fwd' ? .55 : dir === 'back' ? .5 : .4, hitU: 2, roll: true, dir, off }; p.iframe = Math.max(p.iframe || 0, R.hasPerk('acrobatics', 4) ? .5 : .3); R.gain('acrobatics', 1.5); }
   if (p.act) { const a = p.act, mv = a.mv; a.t += dt; const u = a.t / a.dur;
     if (mv?.lunge && u > .15 && u < a.hitU + .08 && p.grounded) { p.vx = Math.sin(p.yaw) * mv.lunge; p.vz = Math.cos(p.yaw) * mv.lunge; }
     if (mv?.spin) { const k = clamp((u - .2) / .6, 0, 1); p.yaw = a.yaw0 + TAU * k * k * (3 - 2 * k); }
@@ -194,8 +198,18 @@ export function playerCombat(dt) {
 }
 
 // a dodge at the last moment: the world slows, and for a few breaths every blow of yours is twice as quick and free
-function perfectDodge(p) {
-  for (const e of G.ents) { const a = e.act; if (e === p || e.dead || !a || a.done || a.tgt !== p || a.shot) continue; const left = a.dur * a.hitU - a.t; if (left < -.02 || left > .32 || dist(e, p) > 6) continue;
+// the right dodge for the blow: the foe is left open, and for a few breaths your blows are quick and free
+function counter(p, e, line) { e.stun = Math.max(e.stun || 0, 1.1); e.act = null; G.slowT = 1.4; p.flurry = 2.4; p.iframe = .8; p.st = Math.min(R.maxSt(), p.st + 24); X.toast?.(line, 'skill', 'flurry'); X.sfx?.('quest'); V.burst(p.x, p.y + 1, p.z, [1, .85, .4], 18, 7); V.mark(e.x, e.y + (e.h || 1.6) + .4, e.z); R.gain('acrobatics', 7); S.stats.counters = (S.stats.counters || 0) + 1; return true; }
+function perfectDodge(p, dir = 'fwd') {
+  const side = dir === 'left' || dir === 'right';
+  if (dir !== 'fwd') X.hint?.('dodges', 'Backflips and side-hops', 'With a foe in front of you, roll with the stick pulled back to backflip, or sideways to side-hop. A backflip beats thrusts and charges; a side-hop beats swings and slams. Get the right one and you have a moment to hit back for free.');
+  for (const e of G.ents) { if (e === p || e.dead || dist(e, p) > 7) continue;
+    // a charge coming at you: a backflip lets it go past, and it stumbles
+    if (dir === 'back' && e.ai?.charge && e.ai.charge.t > -.3 && e.ai.tgt === p) { e.ai.charge = null; e.cd = 1.6; e.stun = Math.max(e.stun || 0, 1.3); return counter(p, e, 'Backflip. It goes straight past. Counter!'); }
+    const a = e.act; if (!a || a.done || a.tgt !== p || a.shot) continue; const left = a.dur * a.hitU - a.t; if (left < -.02 || dist(e, p) > 6) continue;
+    const beats = dir === 'back' ? a.name === 'thrust' : side ? (a.name === 'slam' || a.name === 'sweep' || a.name === 'slash1' || a.name === 'slash2' || a.name === 'chop') : false;
+    if (beats && left <= .6) return counter(p, e, dir === 'back' ? 'Backflip. The thrust falls short. Counter!' : 'Side-hop. The blow goes wide. Counter!');
+    if (left > .32) continue;
     G.slowT = 2.4; p.flurry = 2.8; p.iframe = .7; p.st = Math.min(R.maxSt(), p.st + 20); G.lockOn = G.lockOn || null; X.toast?.('Flurry!', 'skill', 'flurry'); X.sfx?.('quest'); V.burst(p.x, p.y + 1, p.z, [.7, .9, 1], 18, 7); R.gain('acrobatics', 6); S.stats.flurries = (S.stats.flurries || 0) + 1; return true; }
   return false;
 }
@@ -239,7 +253,7 @@ export function updateShots(dt) {
     if (hit || end) {
       if (hit === p && s.owner !== p && p.blocking && p.blockT < .3 && !s.area) { const old = s.owner; s.owner = p; s.vx *= -1.15; s.vz *= -1.15; s.vy = Math.abs(s.vy) * .3 + 1; s.life = 3; s.dmg *= 1.5; if (old && !old.dead) { const dd = Math.hypot(old.x - s.x, old.z - s.z) || 1, sp2 = Math.hypot(s.vx, s.vz); s.vx = (old.x - s.x) / dd * sp2; s.vz = (old.z - s.z) / dd * sp2; } X.toast?.('Sent back.', 'skill', 'parry'); X.sfx?.('anvil'); V.burst(p.x, p.y + 1.2, p.z, [1, 1, .7], 10, 5); continue; }
       if (hit) { let dmg = s.dmg; const o = { el: s.el, ranged: s.ranged, magic: s.magic, silver: s.silver, fx: s.fx, kb: .3, only: s.only };
-        if (s.owner === p && s.arrow) { if (s.sneak && hit.ai && !hit.ai.tgt) { const m = R.hasPerk('archery', 4) && s.power > .95 ? 3.5 : 2.5; dmg *= m; o.sneak = true; X.toast?.(`Sneak attack, ${m} times the harm`, 'skill', 'sneakhit'); R.gain('sneak', 7); } if (s.power > .95 && R.hasPerk('archery', 3)) o.stagger = .7; if (s.y > hit.y + (hit.h || 1.6) * .8 && hit.ai) { dmg *= 2; o.stagger = Math.max(o.stagger || 0, 1); X.toast?.('Headshot.', 'skill', 'headshot'); S.stats.headshots = (S.stats.headshots || 0) + 1; } }
+        if (s.owner === p && s.arrow) { if (s.sneak && hit.ai && !hit.ai.tgt) { const m = R.hasPerk('archery', 4) && s.power > .95 ? 3.5 : 2.5; dmg *= m; o.sneak = true; X.toast?.(`Sneak attack, ${m} times the harm`, 'skill', 'sneakhit'); R.gain('sneak', 7); X.sneakFlash?.(hit, m); } if (s.power > .95 && R.hasPerk('archery', 3)) o.stagger = .7; if (s.y > hit.y + (hit.h || 1.6) * .8 && hit.ai) { dmg *= 2; o.stagger = Math.max(o.stagger || 0, 1); X.toast?.('Headshot.', 'skill', 'headshot'); S.stats.headshots = (S.stats.headshots || 0) + 1; } }
         const done = damage(s.owner, hit, dmg, o); if (s.owner === p && s.arrow && done > 0) R.gain('archery', 2 + Math.min(12, done * .12)); }
       if (s.area) { V.burst(s.x, s.y, s.z, s.col, 18, 6); X.sfx?.('fire'); for (const e of G.ents) if (e !== hit && e !== s.owner && !e.dead && Math.hypot(e.x - s.x, e.z - s.z) < s.area && !(s.owner === p && e.team === 'summon')) damage(s.owner, e, s.dmg * .6, { el: s.el, magic: true, fx: s.fx }); }
       else if (!s.mesh) V.burst(s.x, s.y, s.z, s.col, 6, 2.5);
