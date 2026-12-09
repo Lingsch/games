@@ -61,6 +61,7 @@ import './lands.js';
 import './south.js';
 import './east.js';
 import './dress.js';
+import './towns.js';
 import './elements.js';
 import './pack.js';
 import './touch.js';

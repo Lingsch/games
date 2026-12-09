@@ -18,8 +18,9 @@ import { M } from './toon.js';
 import { GB } from './geo.js';
 import { ITEMS } from './data.js';
 import { PR, propsNear, rebuildChunkAt } from './world.js';
+import { heavyMesh, stoolMesh, jugMesh, crateMesh } from './dress.js';
 
-const TREE = /^(oak|pine|birch|apple|willow|dead|jtree|palm)/, BUSH = /^(bush|fern|scrub|spine|reeds)/, ROCK = /^(rock|redrock|basalt)/;
+const TREE = /^(oak|pine|birch|apple|willow|dead|jtree|palm|seapine)/, BUSH = /^(bush|fern|scrub|spine|reeds|heather)/, ROCK = /^(rock|redrock|basalt|searock)/;
 const kindOf = t => TREE.test(t) ? 'tree' : BUSH.test(t) ? 'bush' : ROCK.test(t) ? 'rock' : null;
 const F = () => S.world.felled || (S.world.felled = {});
 const GROW = { tree: 5, bush: 3, rock: 8 };
@@ -70,8 +71,22 @@ function flyTick(dt) { const c = G.cell, p = G.player;
 }
 // fire eats what grows low
 let tB = 0;
-function burnProps(dt) { if ((tB -= dt) > 0) return; tB = .8; const B = G.cell?.burns; if (!B?.length || !G.cell.outdoor) return; for (const b of B) for (const q of propsNear(b.x, b.z, b.r + 1.5)) if (kindOf(q.t) === 'bush' && !q.felled && F()[q.id] == null && Math.random() < .5) { fell(q, 'bush', 'fire'); X.ignite?.(q.x, q.z, 2); } }
+function burnProps(dt) { if ((tB -= dt) > 0) return; tB = .8; const B = G.cell?.burns; if (!B?.length || !G.cell.outdoor) return; for (const b of B) for (const o of G.cell.pots || []) if (!o.gone && !o.held && o.make && Math.hypot(o.x - b.x, o.z - b.z) < b.r + .5 && Math.random() < .4) { V.burst(o.x, o.y + .4, o.z, [1, .6, .2], 10, 4); Gm.smashPot(o); } for (const b of B) for (const q of propsNear(b.x, b.z, b.r + 1.5)) if (kindOf(q.t) === 'bush' && !q.felled && F()[q.id] == null && Math.random() < .5) { fell(q, 'bush', 'fire'); X.ignite?.(q.x, q.z, 2); } }
 // moved pots stay moved
 on('enter', () => { const c = G.cell; if (!c) return; { const mv = S.world.moved; if (mv) for (const o of c.pots || []) { const m = mv[o.id]; if (m) { o.x = m[0]; o.y = m[1]; o.z = m[2]; if (o.mesh) o.mesh.position.set(o.x, o.y, o.z); } } falls.length = 0; flying.length = 0; if (G.player) G.player.carry = null; for (const o of c.pots || []) o.held = false; } });
-{ const t0 = X.fightTick; X.fightTick = dt => { t0?.(dt); flyTick(dt); burnProps(dt); }; }
+// ---------- heavy crates: lean on one and it slides ----------
+function heavyTick(dt) { const c = G.cell, p = G.player, L = c?.heavy; if (!L || !L.length || !c.outdoor) return; const I = G.input, mv = S.world.moved || (S.world.moved = {});
+  for (const h of L) { if (Math.abs(h.x - p.x) > 60 || Math.abs(h.z - p.z) > 60) continue;
+    if (!h.mesh) { const m = mv[h.id]; if (m) { h.x = m[0]; h.z = m[2]; } h.mesh = heavyMesh(); c.group.add(h.mesh); h.col = c.col.add({ x: h.x, z: h.z, r: .78, low: true, top: c.hgt(h.x, h.z) + 1.25 }); h.cx = h.x; h.cz = h.z; h.plat = { x: h.x, z: h.z, hw: .64, hd: .64, y: c.hgt(h.x, h.z) + 1.25 }; (c.plat = c.plat || []).push(h.plat); }
+    h.mesh.position.set(h.x, c.hgt(h.x, h.z), h.z);
+    const dx = h.x - p.x, dz = h.z - p.z, d = Math.hypot(dx, dz); if (d > 1.55 || !(I.mx || I.my) || p.act || p.carry || !p.grounded) { h.t = 0; continue; }
+    const fx = Math.sin(p.yaw), fz = Math.cos(p.yaw); if ((dx * fx + dz * fz) / (d || 1) < .75) { h.t = 0; continue; }
+    h.t = (h.t || 0) + dt; if (h.t < .25) continue; const nx = h.x + fx * 1.5 * dt, nz = h.z + fz * 1.5 * dt, y0 = c.hgt(h.x, h.z), y1 = c.hgt(nx, nz); if (Math.abs(y1 - y0) > .12 || (c.water != null && y1 < c.water + .15)) continue;
+    h.col.off = true; const q = { x: nx, z: nz }; const hit = c.col.resolve(q, .7, y1); if (hit && Math.hypot(q.x - nx, q.z - nz) > .02) { h.col.off = false; continue; }
+    h.x = nx; h.z = nz; if (Math.hypot(h.x - h.cx, h.z - h.cz) > .35) { h.col = c.col.add({ x: h.x, z: h.z, r: .78, low: true, top: y1 + 1.25 }); h.cx = h.x; h.cz = h.z; h.plat.x = h.x; h.plat.z = h.z; h.plat.y = y1 + 1.25; mv[h.id] = [+h.x.toFixed(1), 0, +h.z.toFixed(1)]; } else h.col.off = false;
+    if (Math.random() < dt * 6) V.dust(h.x - fx * .6, y1 + .05, h.z - fz * .6, 1); if (!h.told) { h.told = 1; X.toast?.('Heavy. It slides if you keep leaning.', '', 'heavytip'); S.stats.pushed = (S.stats.pushed || 0) + 1; } } }
+// ---------- indoors: a few things in every room can be picked up ----------
+on('enter', () => { const c = G.cell; if (!c || c.outdoor || c.dungeon || !/^in_/.test(c.id) || c.liftDone) return; c.liftDone = 1; const sp = c.spots?.in; if (!sp) return; const list = c.pots = c.pots || [], owner = c.b?.owner;
+  [[1.7, -1.2, stoolMesh], [-1.7, -1.4, jugMesh], [2.3, -2.6, crateMesh]].forEach(([ox, oz, make], i) => { const q = { x: sp.x + ox, z: sp.z + oz }; if (c.col.resolve(q, .3, 0) && Math.hypot(q.x - sp.x - ox, q.z - sp.z - oz) > .05) return; const o = { kind: 'pot', x: q.x, y: c.hgt(q.x, q.z), z: q.z, id: `${c.id}_lift${i}`, owner, make, ry: i }; const d = S.world.pots?.[o.id]; o.gone = d != null && dayOf() - d < 3; o.mesh = make(); o.mesh.position.set(o.x, o.y, o.z); o.mesh.visible = !o.gone; c.group.add(o.mesh); const m = S.world.moved?.[o.id]; if (m) { o.x = m[0]; o.y = m[1]; o.z = m[2]; o.mesh.position.set(o.x, o.y, o.z); } list.push(o); }); });
+{ const t0 = X.fightTick; X.fightTick = dt => { t0?.(dt); flyTick(dt); burnProps(dt); heavyTick(dt); }; }
 X.touchTest = { fell, kindOf, F, nearPot, flying, falls, propsNear };

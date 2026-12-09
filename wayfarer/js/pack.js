@@ -79,4 +79,5 @@ let tH = 0, calmT = 0;
 { const t0 = X.questTick; X.questTick = dt => { t0?.(dt); if ((tH -= dt) > 0) return; tH = .3; const p = G.player, b = document.getElementById('bars'); if (!p || !b) return;
   const full = p.hp >= R.maxHp() - .5 && p.st >= R.maxSt() - 1 && (p.mp ?? 0) >= R.maxMp() - 1 && !(p.fx || []).length && !G.threat && !(G.combatT > 0) && !p.swim; calmT = full ? calmT + .3 : 0; b.classList.toggle('calm', calmT > 2.5);
   document.body.classList.toggle('hudmin', !!S.opts?.hudMin && !(G.combatT > 0)); }; }
+X.cmpShort = id => { const d = ITEMS[id]; if (!d || R.isEquipped(id)) return ''; let v = null; if (d.type === 'weapon') { const c = ITEMS[S.eq.weapon]; v = c ? d.dmg * (d.spd || 1) - c.dmg * (c.spd || 1) : 1; } else if (d.type === 'armor' || d.type === 'shield') { const c = ITEMS[S.eq[d.type === 'shield' ? 'shield' : d.slot]]; v = (d.ar || 0) - (c?.ar || 0); } if (v == null || Math.abs(v) < .05) return ''; return v > 0 ? ' · <b style="color:#2a8a3a">▲ better than yours</b>' : ' · <b style="color:#b8483a">▼ worse than yours</b>'; };
 X.packTest = { st8, kindOf, compare, slot: k => { slotSel = k; } };

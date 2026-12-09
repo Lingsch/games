@@ -73,6 +73,7 @@ export function damage(src, tgt, amt, o = {}) {
     if (R.hasPerk('heavy', 4) && o.melee && src && src !== p) damage(null, src, amt * .1, { el: 'phys' });
     G.combatT = 8;
   }
+  if (src === p && tgt !== p && o.melee && !o.power && !o.sneak && !o.stagger && el === 'phys' && (tgt.def?.hp || 0) >= 140 && !tgt.def?.named && !(tgt.stun > 0)) { amt *= .55; X.toast?.('Thick hide. Stagger it with a finisher or a held blow, then hit it.', '', 'hidetip'); }
   amt = X.elemHit?.(src, tgt, amt, el, o) ?? amt;
   amt = Math.max(0, amt); if (src?.brawl && tgt === p) amt = Math.min(amt, Math.max(0, p.hp - 1)); if (tgt.brawl && src === p) amt = Math.min(amt, Math.max(0, tgt.hp - 1)); if (tgt.dog && tgt.hp - amt < 1) { X.dogBolt?.(tgt); return 0; }      // Muddle does not die; he goes home
   tgt.hp -= amt; if (tgt === p && amt > 0) G.shake = Math.max(G.shake || 0, Math.min(1, .3 + amt / R.maxHp() * 3)); tgt.hurt = Math.min(1, .5 + amt / tgt.hpMax * 2); tgt.flashT = .12; if (tgt.ai) tgt.ai.alertT = 8;
@@ -291,6 +292,7 @@ function pickTarget(e) {
   for (const o of G.ents) { if (o === e || o === p || o.dead || !hostile(e, o)) continue; const d = dist(e, o); if (d < bd && d < 20 && !G.cell.col.blocked(e.x, e.z, o.x, o.z)) { bd = d; best = o; } }
   return best;
 }
+const packN = e => { let n = 0; for (const o of G.ents) if (o !== e && !o.dead && o.mk === e.mk && o.ai?.tgt === e.ai.tgt && Math.abs(o.x - e.x) < 10 && Math.abs(o.z - e.z) < 10) n++; return n; };
 function mobSwing(e, tgt, d) {
   const hum = e.model.kind === 'human', w = hum && e.model.gear?.weapon ? e.model.gear.weapon.type : null, lv = e.lvl || d?.lvl || 1, r = Math.random(), sum = e.team === 'summon';
   const base = (e.t === 'npc' ? 6 + e.lvl * 1.5 : d.dmg) * rnd(.85, 1.15) * (sum ? .8 + (e.lvl || 1) * .03 : 1), hy = e.y + (e.h || 1.6) + .35;
@@ -329,6 +331,7 @@ export function updateAI(e, dt) {
     if (d.summons) A.sumT = (A.sumT ?? 5) - dt;
     if (d.summons && A.sumT <= 0 && G.ents.filter(q => q.owner === e && !q.dead).length < 4) { A.sumT = 13; if (d.say) Gm.bark(e, d.say[1]); for (let i = 0; i < 2; i++) { const a = Math.random() * TAU, m = Gm.spawnMob(d.summons, e.x + Math.sin(a) * 3, e.z + Math.cos(a) * 3, {}); m.owner = e; m.hostilePC = e.hostilePC; m.ai.tgt = tgt; V.poof(m.x, m.y + 1, m.z, [.6, 1, .8]); } X.sfx?.('poof'); e.act = { name: 'castSelf', t: 0, dur: .8, hitU: 2 }; return; }
     if (ai === 'archer' || ai === 'caster') { const los = !G.cell.col.blocked(e.x, e.z, tgt.x, tgt.z);
+      if (dt2 < 5.5 && !e.act && e.cd > .35 && !d.named) { moveToward(e, e.x + (e.x - tgt.x) * 2, e.z + (e.z - tgt.z) * 2, spd * .9, dt, 0); e.yaw = Math.atan2(tgt.x - e.x, tgt.z - e.z); }      // nobody with a bow stands still to be hit
       if (dt2 < 5.5) { const a = Math.atan2(e.x - tgt.x, e.z - tgt.z); moveToward(e, e.x + Math.sin(a) * 4, e.z + Math.cos(a) * 4, spd * .9, dt); } else if (dt2 > 17 || !los) moveToward(e, tgt.x, tgt.z, spd, dt, 6); else { e.an.speed = 0; e.yaw += angDiff(e.yaw, Math.atan2(tgt.x - e.x, tgt.z - e.z)) * Math.min(1, dt * 8); }
       if (e.cd <= 0 && los && dt2 < 24) { e.cd = rnd(1.8, 2.8); const sp = SPELLS[d.spell]; e.act = { name: ai === 'archer' ? 'shoot' : 'cast', t: 0, dur: ai === 'archer' ? .9 : .7, hitU: .6, tgt, shot: () => { if (tgt.dead) return; if (ai === 'archer') shoot(e, .8, 'arrow_iron', tgt); else bolt(e, { ...sp, dmg: d.dmg }, tgt); } }; if (ai === 'archer') e.aimT = .5; }
       return; }
@@ -338,7 +341,8 @@ export function updateAI(e, dt) {
       const sp2 = spd * 2.3; e.x += Math.sin(c.a) * sp2 * dt; e.z += Math.cos(c.a) * sp2 * dt; const hitWall = G.cell.col.resolve(e, e.r); e.an.speed = sp2; e.yaw = c.a; if (Math.random() < dt * 20) V.dust(e.x, e.y, e.z, 1);
       if (!c.hit && dist(e, tgt) < e.r + tgt.r + .5) { c.hit = true; damage(e, tgt, d.dmg * 1.6, { el: 'phys', melee: true, kb: 1.4 }); if (tgt === p && !p.blocking) p.stun = .5; }
       if (c.t > .95 || hitWall) { A.charge = null; e.cd = 1.4; if (hitWall) e.stun = .8; } return; }
-    if (dt2 > reach) moveToward(e, tgt.x, tgt.z, spd * (d.ai === 'undead' ? 1 : 1.05), dt, reach * .8); else { e.an.speed = 0; e.yaw += angDiff(e.yaw, Math.atan2(tgt.x - e.x, tgt.z - e.z)) * Math.min(1, dt * 8); if (e.cd <= 0) mobSwing(e, tgt, d); }
+    if (!hum && e.cd > .5 && dt2 < reach * 3.2 && tgt === p && packN(e) >= 2) { e.circ = e.circ || (Math.random() < .5 ? 1 : -1); const ca = Math.atan2(e.x - tgt.x, e.z - tgt.z) + e.circ * .8; moveToward(e, tgt.x + Math.sin(ca) * reach * 2.3, tgt.z + Math.cos(ca) * reach * 2.3, spd * .8, dt, .3); e.yaw = Math.atan2(tgt.x - e.x, tgt.z - e.z); }      // a pack goes round you while it waits its turn
+    else if (dt2 > reach) moveToward(e, tgt.x, tgt.z, spd * (d.ai === 'undead' ? 1 : 1.05), dt, reach * .8); else { e.an.speed = 0; e.yaw += angDiff(e.yaw, Math.atan2(tgt.x - e.x, tgt.z - e.z)) * Math.min(1, dt * 8); if (e.cd <= 0) mobSwing(e, tgt, d); }
     return;
   }
   if (n) return Gm.npcIdle(e, dt, spd);

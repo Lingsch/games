@@ -12,7 +12,7 @@ import { hgt, groundCol, WH } from './world.js';
 const mapImgs = {}; const mapFrame = () => { const q = (G.cell?.outdoor ? G.player : (G.cell?.backTo || G.player)); return q && q.x < -660 && q.z < -410 ? { k: 'f', x0: -1840, z0: -1600, s: 1200 } : mapFrame0(q); }; const mapFrame0 = q => q?.z < -410 ? { k: 'n', x0: -600, z0: -1600, s: 1200 } : q?.x < -410 ? { k: 'w', x0: -1840, z0: -720, s: 1440 } : { k: 'v', x0: -WH, z0: -WH, s: 800 };
 import { BUILDINGS } from './places.js';
 
-const VERSION = 'Build 7.2';
+const VERSION = 'Build 7.3';
 const SCH = { elem: 'Elementalism', druid: 'Druidry', necro: 'Necromancy', lamp: 'Lamplight', illusion: 'Illusion', binding: 'Binding' }, SCH_IC = { elem: 'flame', druid: 'paw', necro: 'skull', lamp: 'sun', illusion: 'eye', binding: 'knot' };
 const keepScroll = (c, fn) => { const b = c.querySelector('.body'), t = b ? b.scrollTop : 0; fn(); const nb = $('modal').querySelector('.body'); if (nb) nb.scrollTop = t; };
 const row = (ic, name, right, o = {}) => `<div class="row ${o.sel ? 'sel' : ''} ${o.off ? 'off' : ''}" data-a="${o.a || 'sel'}" data-id="${o.id ?? ''}" data-k="${o.k ?? ''}">${icon(ic, o.col ? `color:${o.col}` : '')}<span class="n">${esc(name)}${o.tags || ''}${o.sub ? `<small>${o.sub}</small>` : ''}</span><span class="v">${right || ''}</span></div>`;
@@ -154,7 +154,7 @@ const willBuy = (n, d) => !d.quest && d.val > 0 && (n.fence || n.buys === 'all' 
 let qty = 1;
 function barter(e) {
   const n = e.npc, st = stock(e), take = c => Math.min(qty, c);
-  const theirs = st.stock.filter(a => a[1] > 0).map(([id, c]) => { const d = ITEMS[id], pr = R.buyPrice(d, n); return row(itemIcon(id), d.name, `${pr}c`, { a: 'buy', id, off: S.gold < pr, sub: `×${c}${d.type === 'weapon' ? ` · harm ${d.dmg}` : d.ar ? ` · armor ${d.ar}` : d.fx && Array.isArray(d.fx) && d.type !== 'ingr' ? ' · ' + fxText(d.fx) : ''}` }); }).join('');
+  const theirs = st.stock.filter(a => a[1] > 0).map(([id, c]) => { const d = ITEMS[id], pr = R.buyPrice(d, n); return row(itemIcon(id), d.name, `${pr}c`, { a: 'buy', id, off: S.gold < pr, sub: `×${c}${d.type === 'weapon' ? ` · harm ${d.dmg}` : d.ar ? ` · armor ${d.ar}` : d.fx && Array.isArray(d.fx) && d.type !== 'ingr' ? ' · ' + fxText(d.fx) : ''}${X.cmpShort?.(id) || ''}` }); }).join('');
   const mine = S.inv.filter(i => !R.isEquipped(i.id)).map(i => { const d = ITEMS[i.id], ok = willBuy(n, d) && (n.fence || i.n - (i.s || 0) > 0 || (R.hasPerk('speech', 2) && R.dispOf(n) >= 70)), pr = R.sellPrice(d, n); return row(itemIcon(i.id), d.name, ok ? `${pr}c` : '', { a: 'sell', id: i.id, off: !ok || st.gold < pr, sub: `×${i.n}`, tags: i.s ? '<span class="tag red">stolen</span>' : '' }); }).join('');
   const c = card({ title: esc(n.name), sub: `has ${st.gold} coin${n.fence ? ' · asks no questions' : ''}`, cls: 'wide', body: `<div class="chips"><span class="dim" style="align-self:center">You have ${S.gold} coin · at a time:</span>${[1, 5, 50].map(q => `<button class="${qty === q ? 'on' : ''}" data-a="qty" data-id="${q}">${q}</button>`).join('')}</div><div class="split"><div><p class="dim">Theirs</p><div class="rows">${theirs || '<p class="dim">Sold out.</p>'}</div></div><div><p class="dim">Yours</p><div class="rows">${mine || '<p class="dim">Nothing they want.</p>'}</div></div></div>`, foot: '<button data-a="back">Back</button>' });
   const re = () => keepScroll(c, () => barter(e));

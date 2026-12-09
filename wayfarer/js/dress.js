@@ -56,5 +56,26 @@ EXTRA.push(cell => {
     // things you can pick up: more of them by shops and inns
     const shop = ['store', 'inn', 'smithy', 'workshop'].includes(b.kind), m = shop ? 3 : sd > .5 ? 1 : 0, mk = CARRY[land];
     for (let i = 0; i < m; i++) { const lx = b.w / 2 - .6 - i * .75, q = at(lx, .5 + (i % 2) * .5); if (Math.abs(lx - dxo) < 1.4 || !okY(q)) continue; const f = mk[(i + ((sd * 5) | 0)) % mk.length]; pot(cell, q.x, q.z, { id: `dr_${b.key}_${i}`, owner: b.owner, make: f, big: f === jar || f === barrel }); n++; } }
+  // a run of fence down one side of the house, each land's own kind
+  const FENCE = {
+    north: g => { for (let i = 0; i < 9; i++) g.box(.62 + (i % 3) * .1, .5 + (i % 2) * .16, .55, { p: [-2.6 + i * .65, .28 + (i % 2) * .06, (i % 3 - 1) * .05], r: [0, (i % 4) * .1, 0], col: [0x6a7078, 0xb4bac4] }); for (let i = 0; i < 5; i++) g.box(.5, .12, .6, { p: [-2.4 + i * 1.2, .68, 0], r: [0, 0, .5], col: 0x8a909a }); },
+    west: g => { for (const x of [-2.6, 0, 2.6]) g.cyl(.09, .11, 1.25, 6, { p: [x, .62, 0], col: [0x6a4a2a, 0xa87a48] }); for (const y of [.5, .95]) g.cyl(.055, .055, 5.4, 5, { p: [0, y, 0], r: [0, 0, Math.PI / 2], col: 0x8a6a3a }); },
+    south: g => { for (const x of [-2.6, 0, 2.6]) { g.box(.34, 1.1, .34, { p: [x, .55, 0], col: [0x7a8474, 0xb4bca4] }); g.box(.44, .14, .44, { p: [x, 1.15, 0], col: 0xb8402a }); } for (const x of [-1.3, 1.3]) { g.box(2.4, .05, .05, { p: [x, .85, 0], r: [0, 0, 0], col: 0xc8b078 }); for (let i = 0; i < 3; i++) g.box(.05, .26, .05, { p: [x - .7 + i * .7, .7, 0], col: [0xe8b830, 0xc8443a, 0x2aa878][i] }); } },
+    east: g => { for (const x of [-2.6, 0, 2.6]) { g.cyl(.14, .18, 1.1, 6, { p: [x, .55, 0], col: [0x24242a, 0x4a4a56] }); g.ico(.12, 0, { p: [x, 1.2, 0], col: 0xff7a1a, glow: 2 }); } for (const x of [-1.3, 1.3]) for (let i = 0; i < 6; i++) g.torus(.09, .025, 4, 6, { p: [x - 1 + i * .4, .8 - Math.sin(i / 5 * Math.PI) * .18, 0], r: [i % 2 ? Math.PI / 2 : 0, 0, 0], col: 0x5a5a62 }); },
+  };
+  const others = Object.values(BUILDINGS);
+  for (const b of others) { const land = landOf(b.x, b.z), fn = FENCE[land]; if (!fn || !b.w || hash2(b.x * .7, b.z * .3, 4) < .35) continue; const s = Math.sin(b.yaw), c = Math.cos(b.yaw), side = hash2(b.x, b.z, 6) < .5 ? 1 : -1, lx = side * (b.w / 2 + 2.4), x = b.x + lx * c, z = b.z - lx * s;
+    if (Math.abs(yOf(x, z) - b.y) > .6 || others.some(o => o !== b && Math.hypot(o.x - x, o.z - z) < Math.max(o.w, o.d) / 2 + 1.5)) continue; stat(fn, x, z, b.yaw + Math.PI / 2, { hw: 2.8, hd: .25 }); n++; }
+  // the Cinderlands have few houses, so their places are dressed by hand
+  { const E = [[-1400, -1000, 9, 20, 6, 3.9], [-1720, -980, 6, 7, 0, 0], [-1330, -560, 6, 9, 0, 0]];
+    for (const [cx, cz, m, r0, dr, off] of E) for (let i = 0; i < m; i++) { const a = i / m * TAU, r = r0 + (i % 3) * dr, hx = cx + Math.cos(a) * r, hz = cz + Math.sin(a) * r, fx = Math.sin(a), fz = Math.cos(a), px = hx + fx * (off + .4) + fz * 1.9, pz = hz + fz * (off + .4) - fx * 1.9;
+      if (Math.abs(yOf(px, pz) - yOf(cx, cz)) > 1.2) continue; if (i % 2) { pot(cell, px, pz, { id: `dr_east_${cx}_${i}`, make: i % 4 === 1 ? orebox : crate, big: false }); n++; } else { stat(KIT.east[i % KIT.east.length], hx + fx * (off + .6) - fz * 2.1, hz + fz * (off + .6) + fx * 2.1, a, .35); n++; } } }
+  // one heavy crate by every smithy, workshop and store: too heavy to lift, but it slides if you lean on it
+  cell.heavy = cell.heavy || [];
+  for (const b of others) { if (!['smithy', 'workshop', 'store'].includes(b.kind)) continue; const s = Math.sin(b.yaw), c = Math.cos(b.yaw), lx = -b.w / 2 - 3.4, x = b.x + lx * c + (b.d / 2 + 3.6) * s, z = b.z - lx * s + (b.d / 2 + 3.6) * c; if (Math.abs(yOf(x, z) - b.y) > .6 || others.some(o => o !== b && Math.hypot(o.x - x, o.z - z) < Math.max(o.w, o.d) / 2 + 2)) continue; cell.heavy.push({ id: 'hv_' + b.key, x, z, x0: x, z0: z, yaw: b.yaw }); n++; }
   cell.dressed = n;
 });
+export const heavyMesh = () => { const g = new GB(); g.box(1.25, 1.25, 1.25, { p: [0, .625, 0], col: [0x6a4a2a, 0xa07a46], tile: TILE.planks, uvS: .8 }); for (const y of [.12, 1.13]) g.box(1.31, .12, 1.31, { p: [0, y, 0], col: [0x3a3a44, 0x6a6a76] }); for (const sx of [-1, 1]) for (const sz of [-1, 1]) g.box(.14, 1.25, .14, { p: [sx * .6, .625, sz * .6], col: 0x4a4a54 }); g.box(.5, .3, .04, { p: [0, .7, .64], col: 0xe8dcc0 }); return g.mesh(M.char); };
+export const stoolMesh = () => { const g = new GB(); g.cyl(.24, .24, .06, 9, { p: [0, .44, 0], col: [0x7a5a36, 0xb08a52] }); for (let i = 0; i < 3; i++) g.cyl(.03, .04, .44, 5, { p: [Math.cos(i * 2.1) * .16, .22, Math.sin(i * 2.1) * .16], col: 0x5a4028 }); return g.mesh(M.char); };
+export const jugMesh = () => { const g = new GB(); g.lathe([[0, 0], [.1, 0], [.17, .12], [.16, .26], [.08, .36], [.1, .42], [0, .41]], 8, { col: [0x6a7a8a, 0xb4c4d4] }); g.torus(.08, .02, 4, 8, { p: [.17, .26, 0], col: 0x8a9aaa }); return g.mesh(M.char); };
+export const crateMesh = crate;

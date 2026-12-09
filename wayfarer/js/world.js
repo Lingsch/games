@@ -271,6 +271,18 @@ export const PR = {};
 const blobDef = seed => v => { const n = 1 + Math.sin(v.x * 5.1 + seed) * Math.cos(v.z * 4.3 + seed * 2) * .09 + Math.sin(v.y * 6 + seed) * .05; v.multiplyScalar(n); };
 function initProtos() {
   const LEAF = [0x2f8f3e, 0x86d84e];
+  // the Salt Coast: pines the wind has leaned on for a century, pale rock with a tide-line, heather, and driftwood
+  for (let v = 0; v < 2; v++) { const gb = new GB(), lean = .32 + v * .14, th = 3.4 + v * .8, SP = [0x1f4a44, 0x3f8a6a];
+    gb.cyl(.14, .3, th, 6, { p: [th * lean * .45, th / 2, 0], r: [0, 0, -lean], col: [0x4a3a30, 0x6a5444], tile: TILE.bark, uvS: .6 });
+    for (let i = 0; i < 4; i++) gb.sph(1, 7, 5, { p: [th * lean * .9 + .5 + i * .55, th * .96 - i * .22 + (i % 2) * .3, (i % 2 - .5) * .7], s: [1.5 - i * .2, .5, 1.1 - i * .12], col: SP, tile: TILE.leaf, uvS: .42, sway: .2 });
+    gb.sph(1, 6, 4, { p: [th * lean * .5, th * .62, .2], s: [.8, .3, .7], col: SP, tile: TILE.leaf, uvS: .42, sway: .2 });
+    PR['seapine' + v] = { pr: gb.proto(), r: .3, sh: 1.6 }; }
+  for (let v = 0; v < 2; v++) { const gb = new GB(), s = 1 + v * .5;
+    gb.ico(1, 1, { p: [0, .55 * s, 0], s: [1.2 * s, .75 * s, 1 * s], col: [0x4a5058, 0xc8ccd0], flat: 1 }); gb.ico(.6, 0, { p: [.9 * s, .3 * s, .3], s: [1, .7, 1], col: [0x4a5058, 0xb4b8bc], flat: 1 });
+    gb.ico(.5, 0, { p: [-.1, 1.02 * s, 0], s: [1.3 * s, .22, 1.1 * s], col: 0xf0f0ea, flat: 1 }); gb.cyl(1.22 * s, 1.26 * s, .14, 8, { p: [0, .16, 0], col: 0x2a3a34, open: true });
+    PR['searock' + v] = { pr: gb.proto(), r: .95 * s, sh: 1.4 * s }; }
+  { const gb = new GB(); for (let i = 0; i < 6; i++) gb.sph(.34, 6, 4, { p: [Math.cos(i * 1.1) * .45, .2 + (i % 2) * .08, Math.sin(i * 1.1) * .45], s: [1, .7, 1], col: i % 3 ? [0x6a3a6a, 0xc878b8] : [0x4a5a3a, 0x8a9a5a], sway: .1 }); PR.heather = { pr: gb.proto(), r: 0, sh: 0 }; }
+  { const gb = new GB(); gb.cyl(.13, .2, 2.6, 6, { p: [0, .16, 0], r: [0, 0, Math.PI / 2 - .06], col: [0xb4aa98, 0xe4dccc] }); gb.cyl(.06, .09, .9, 5, { p: [.5, .4, .1], r: [.6, 0, .9], col: 0xd4ccbc }); gb.cyl(.05, .08, .7, 5, { p: [-.6, .35, -.1], r: [-.7, 0, -.8], col: 0xc4bcac }); PR.drift = { pr: gb.proto(), r: 0, sh: 0 }; }
   for (let v = 0; v < 3; v++) { const gb = new GB(), r = mulberry32(100 + v), th = 2.2 + r() * 1.3, tr = .3 + r() * .12, cr = 2.1 + r() * .8, cy = th + cr * .55;
     gb.lathe([[tr * 1.8, 0], [tr * 1.15, .4], [tr * .9, th * .6], [tr * .8, th + .4]], 7, { col: [0x6c4629, 0x91633a], tile: TILE.bark, uvS: .6 });
     const blob = (x, y, z, s) => gb.sph(1, 7, 5, { p: [x, y, z], s: [s * 1.08, s * .84, s * 1.08], col: LEAF, tile: TILE.leaf, uvS: .42, sway: .15, def: blobDef(v + x), puff: [0, cy - cr * .3, 0, .8] });
@@ -348,8 +360,8 @@ const SCN = { 0: [['oak0', .012], ['oak1', .01], ['apple', .006], ['birch', .008
   1: [['oak0', .16], ['oak1', .16], ['oak2', .14], ['pine0', .07], ['pine1', .06], ['birch', .05], ['bush0', .07], ['bush1', .07], ['rock2', .03], ['stump', .025], ['log', .02]],
   2: [['dead0', .05], ['dead1', .05], ['rock0', .04], ['rock1', .04], ['rock2', .03], ['bones', .03], ['menhir', .004]],
   3: [['willow', .05], ['reeds', .22], ['bush1', .04], ['rock1', .02], ['log', .02]], 4: [['pine0', .08], ['pine1', .07], ['pine2', .08], ['rock0', .07], ['rock1', .06], ['rock2', .06], ['bush1', .03]],
-  5: [['pine0', .018], ['pine1', .014], ['birch', .012], ['bush1', .03], ['bush0', .02], ['rock0', .016], ['rock1', .012], ['stump', .006]], 6: [['rock0', .03], ['rock1', .03], ['rock2', .02], ['bush0', .018], ['log', .014]],
-  7: [['pine0', .14], ['pine1', .13], ['pine2', .12], ['birch', .03], ['bush1', .05], ['rock2', .025], ['stump', .02], ['log', .02]],
+  5: [['seapine0', .02], ['seapine1', .014], ['heather', .06], ['searock0', .018], ['searock1', .012], ['birch', .006], ['drift', .008]], 6: [['searock0', .04], ['searock1', .03], ['heather', .035], ['drift', .03], ['rock2', .01]],
+  7: [['seapine0', .15], ['seapine1', .13], ['pine2', .09], ['heather', .06], ['searock1', .025], ['stump', .02], ['log', .02]],
   8: [['scrub', .035], ['spine', .016], ['hoodoo', .006], ['redrock0', .02], ['redrock1', .014], ['dead1', .006], ['bones', .006]], 9: [['scrub', .06], ['spine', .01], ['redrock1', .02], ['dead0', .008]],
   10: [['redrock0', .02], ['redrock1', .02], ['bones', .01]],
   11: [['jtree0', .09], ['jtree1', .08], ['palm', .04], ['fern', .14], ['bush1', .06], ['oak2', .03], ['log', .015], ['rock2', .01]], 12: [['fern', .08], ['palm', .03], ['ruinbit', .03], ['jtree1', .03], ['rock1', .02]],
