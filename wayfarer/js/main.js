@@ -73,6 +73,8 @@ import './marks.js';
 import './arrive.js';
 import './treasure.js';
 import './mayhem.js';
+import './far.js';
+import './hook.js';
 import './story.js';
 import './talk2.js';
 import './fallen.js';
