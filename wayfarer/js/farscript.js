@@ -45,7 +45,10 @@ export function landAt(seed, gx, gy, size = 'medium') {
   const sz = r(); L.size = sz < .3 ? 'small' : sz < .7 ? 'middling' : sz < .92 ? 'big' : 'vast'; const base = 14 + dist * (60 / n) * 2.2; L.spike = r() < .14; L.level = Math.round(base * (L.spike ? 1.6 : .85 + r() * .3)); L.clock = [12, 20, 30, 45, 60, 90][(r() * 6) | 0];
   L.wilds = []; for (let i = 0; i < 6; i++) { let w; do w = `${pk(r, WILD_A)} ${pk(r, WILD_B)}`; while (L.wilds.includes(w)); L.wilds.push(w); }
   L.folkNames = []; for (let i = 0; i < 10; i++) { let nm; do nm = nameOf(r, P); while (L.folkNames.some(f => f.name === nm) || nm === rn); L.folkNames.push({ name: nm, trade: TRADES[(r() * TRADES.length) | 0] }); }
-  L.threat.name = fill(L.threat.name, L, r); return L;
+  L.threat.name = fill(L.threat.name, L, r);
+  // the far side of the planet is hand-built (farmakers.js): the same in every world, and the hardest place in it
+  if (dir === 'far') { L.makers = true; L.name = 'the Tally Ground'; L.zoneName = 'the Makers\' Ground'; L.town = 'the Counting House'; L.folk = 'nobody, and the machines they left'; L.size = 'big'; L.need = null; L.spike = true; L.level = Math.round((14 + dist * (60 / n) * 2.2) * 1.7); L.look = 'a ground ruled like a ledger, with a machine the size of a keep in the middle'; }
+  return L;
 }
 // fill the tokens in a line for a land. r picks the things that vary line to line (which person, which place)
 export function fill(t, L, r, fix = {}) { if (!t) return ''; const F = L.folkNames, o = fix.o || 0, one = k => fix[k] ?? (fix[k] = F[(o + (k === 'N' ? 0 : k === 'N2' ? 3 : 6) + ((r() * 3) | 0)) % F.length].name);

@@ -32,7 +32,7 @@ const size = () => S.worldSize || 'medium', nOf = () => F.SIZES[size()] || 16, s
 // the map puts the Vale in the middle: column i shows land gx = i - (n/2 - 1)
 const off = n => n / 2 - 1;
 const landOn = (i, j, n) => F.landAt(seed(), i - off(n), j - off(n), size());
-const here = () => G.cell?.far || null;
+const here = () => G.cell?.far || G.cell?.makers || null;
 // which ravage has a land: the one whose front it lies behind, or the one that took the world
 const ravOf = L => FS().worldRav || RKEY[L.dir] || 'lich';
 export function draw(cv, sel) { const g = cv.getContext('2d'), W = cv.width, n = nOf(), cs = W / n, H = here(), far = FS();

@@ -322,7 +322,7 @@ X.smashPot = smashPot;
 let gliderMesh = null;
 function toggleGlide(p, quiet) {
   if (p.glide) { p.glide = false; X.sfx?.('ui'); return true; }
-  if (!G.cell.outdoor && !G.cell.far) { if (!quiet) X.toast?.('Not in here. It wants sky.', 'warn'); return false; }
+  if (!G.cell.outdoor && !G.cell.far && !G.cell.makers) { if (!quiet) X.toast?.('Not in here. It wants sky.', 'warn'); return false; }
   if (p.grounded || p.swim || p.ride || p.boat || p.dead) { if (!quiet) X.toast?.('Jump off something high, then jump again in the air.'); return false; }
   if (p.st < 2) { if (!quiet) X.toast?.('Not enough breath left to hold it.', 'warn'); return false; }
   p.glide = true; p.glideD = 0; X.sfx?.('equip');
@@ -351,7 +351,7 @@ export const ridePaid = () => !!S.world.flags.freeRides || !!S.world.flags.ownTh
 export function ponySync() { const s = PONY(), w = S.world.pony; if (!s) return; if (w && (w.day === dayOf() || S.world.flags.ownThursday)) { s.x = w.x; s.z = w.z; } else { s.x = s.hx; s.z = s.hz; } }
 function rideUp(e) {
   if (e.mk === 'horse_wild') return X.tame?.(e); const p = G.player; if (e.ai?.tgt || e.ai?.alertT > 0 || e.kbT > 0) { X.toast?.('He is not having it. Something has spooked him.', 'warn'); X.sfx?.('deny'); return; }
-  if (p.swim || (!G.cell.outdoor && !G.cell.far)) return; if (e.mk === 'pony' && !ridePaid() && ownerAlive('dapple')) commit('theft', 40);
+  if (p.swim || (!G.cell.outdoor && !G.cell.far && !G.cell.makers)) return; if (e.mk === 'pony' && !ridePaid() && ownerAlive('dapple')) commit('theft', 40);
   p.ride = e; e.ridden = true; p.sneak = false; p.x = e.x; p.z = e.z; p.yaw = e.yaw; p.vx = p.vz = 0; G.camBack = G.camDist; G.camDist = Math.max(G.camDist, 7); G.fishing = null; G.lockOn = null; X.sfx?.('land');
   if (!S.world.flags.rideHint) { S.world.flags.rideHint = 1; X.toast?.(`${e.name} allows it. Horses stop at deep water, and for very little else.`); }
 }
@@ -377,7 +377,7 @@ X.whistle = () => {
 let tPony = 0;
 function rideFrame(dt) {
   const p = G.player, e = p.ride;
-  if (e) { if (e.gone || e.dead || p.dead || p.swim || (!G.cell.outdoor && !G.cell.far)) { getDown(true); return; } e.x = p.x; e.z = p.z; e.y = p.y; e.yaw = p.yaw; e.an.speed = p.an.speed; if (e.mk === 'pony') { const s = PONY(); if (s) { s.x = p.x; s.z = p.z; } } }
+  if (e) { if (e.gone || e.dead || p.dead || p.swim || (!G.cell.outdoor && !G.cell.far && !G.cell.makers)) { getDown(true); return; } e.x = p.x; e.z = p.z; e.y = p.y; e.yaw = p.yaw; e.an.speed = p.an.speed; if (e.mk === 'pony') { const s = PONY(); if (s) { s.x = p.x; s.z = p.z; } } }
   tPony -= dt; if (tPony > 0) return; tPony = 2;
   if (e) { if (e.mk === 'pony') S.world.pony = { x: +p.x.toFixed(1), z: +p.z.toFixed(1), day: dayOf() }; return; }
   const w = S.world.pony; if (!w || w.day === dayOf() || !G.cell.outdoor || S.world.flags.ownThursday) return;
@@ -484,7 +484,7 @@ function updateCamera(dt) {
   const ca = X.camAt?.(); if (ca) { camT.x = damp(camT.x, ca.x, 9, dt); camT.z = damp(camT.z, ca.z, 9, dt); camT.y = damp(camT.y, ca.y, 9, dt); } else { camT.x = damp(camT.x, p.x, 16, dt); camT.z = damp(camT.z, p.z, 16, dt); camT.y = damp(camT.y, p.y + (p.sneak ? 1.2 : 1.55) * p.model.L.h + (p.swim ? .5 : p.ride ? .45 : p.glide ? .45 : 0), 10, dt); }
   const cp = Math.cos(G.camPitch), dx = Math.sin(G.camYaw) * cp, dy = Math.sin(G.camPitch), dz = Math.cos(G.camYaw) * cp; let d = G.camDist;
   let lift = 0;       // outdoors a wall behind you pulls the view in, and lifts it so your own head is not all you see; underground the view stays high, over the walls
-  if (c.outdoor || c.far) { for (let s = 1.7; s < d; s += .5) if (c.col.blocked(camT.x, camT.z, camT.x + dx * s, camT.z + dz * s)) { d = Math.max(1.5, s - .9); break; } camD = d < camD ? d : damp(camD, d, 5, dt); d = camD; if (d < 2.8) lift = (2.8 - d) * .65; }
+  if (c.outdoor || c.far || c.makers) { for (let s = 1.7; s < d; s += .5) if (c.col.blocked(camT.x, camT.z, camT.x + dx * s, camT.z + dz * s)) { d = Math.max(1.5, s - .9); break; } camD = d < camD ? d : damp(camD, d, 5, dt); d = camD; if (d < 2.8) lift = (2.8 - d) * .65; }
   let cx = camT.x + dx * d, cy = camT.y + dy * d + lift, cz = camT.z + dz * d; if (c.outdoor) { const gy = c.hgt(cx, cz) + .45; if (cy < gy) cy = gy; if (c.water != null && cy < c.water + .3) cy = c.water + .3; }
   cam.position.set(cx, cy, cz); if (G.shake > 0) { G.shake = Math.max(0, G.shake - dt * 2.6); const k = G.shake * G.shake * .2; cam.position.x += (Math.random() - .5) * k; cam.position.y += (Math.random() - .5) * k; cam.position.z += (Math.random() - .5) * k; }      // a jolt when you are hit hard
   { const f = (G.fov0 || 52) + (p.ride ? clamp((p.an.speed - 6.5) / 3.5, 0, 1) * 7 : 0); if (Math.abs(cam.fov - f) > .05) { cam.fov = damp(cam.fov, f, 3, dt); cam.updateProjectionMatrix(); } }      // the view opens out at a gallop
