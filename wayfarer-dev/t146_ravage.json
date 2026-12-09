@@ -29,7 +29,7 @@
    "wait": 900
   },
   {
-   "js": "(()=>{wf.step(40);const c=wf.G.cell;const r={id:c.id,rav:c.rav,envoy:!!c.envoy,folk:(c.folk||[]).length,army:wf.G.ents.filter(e=>e.t==='mob'&&wf.X.farRavTest.ARMY.lich.includes(e.mk)).length,lost:wf.X.farLandTest.LS(c.id).lost,errs:T.errs()};window.A1=r;return r})()",
+   "js": "(()=>{wf.step(40);const c=wf.G.cell;const r={id:c.id,rav:c.rav,envoy:!!c.envoy,folk:(c.folk||[]).filter(o=>o.ent&&(o.ent.farWho==null||o.ent.farWho<100)).length,army:wf.G.ents.filter(e=>e.t==='mob'&&wf.X.farRavTest.ARMY.lich.includes(e.mk)).length,lost:wf.X.farLandTest.LS(c.id).lost,errs:T.errs()};window.A1=r;return r})()",
    "expect": "A1.rav && A1.rav.state==='ruined' && A1.envoy && A1.army>=5 && A1.errs.length===0",
    "shot": "t146_ruined.png",
    "wait": 300
@@ -59,7 +59,7 @@
    "wait": 900
   },
   {
-   "js": "(()=>{wf.step(30);GOD();const c=wf.G.cell,p=wf.G.player;const r={id:c.id,state:c.rav&&c.rav.state,siege:!!c.siege,folk:(c.folk||[]).length};let waves=0;for(let i=0;i<40&&c.siege;i++){wf.step(60);GOD();if(c.siege&&c.siege.ents.length){waves++;for(const e of c.siege.ents)wf.C.kill(e,p);wf.step(5);}}r.waves=waves;r.held=wf.X.farLandTest.LS(c.id).held;r.frontHeld=wf.X.farRavTest.FR().north.held;r.now=wf.X.farRavTest.stateOf(c.far);r.errs=T.errs();window.A5=r;return r})()",
+   "js": "(()=>{wf.step(30);GOD();const c=wf.G.cell,p=wf.G.player;const r={id:c.id,state:c.rav&&c.rav.state,siege:!!c.siege,folk:(c.folk||[]).filter(o=>o.ent&&(o.ent.farWho==null||o.ent.farWho<100)).length};let waves=0;for(let i=0;i<40&&c.siege;i++){wf.step(60);GOD();if(c.siege&&c.siege.ents.length){waves++;for(const e of c.siege.ents)wf.C.kill(e,p);wf.step(5);}}r.waves=waves;r.held=wf.X.farLandTest.LS(c.id).held;r.frontHeld=wf.X.farRavTest.FR().north.held;r.now=wf.X.farRavTest.stateOf(c.far);r.errs=T.errs();window.A5=r;return r})()",
    "expect": "A5.state==='battle' && A5.waves===3 && A5.held && A5.frontHeld===1 && A5.now==='afraid' && A5.errs.length===0",
    "shot": "t146_battle.png"
   },

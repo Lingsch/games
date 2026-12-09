@@ -29,7 +29,7 @@
    "wait": 900
   },
   {
-   "js": "(()=>{wf.step(20);const c=wf.G.cell,p=wf.G.player,L=c.far;const r={id:c.id,name:c.name,zone:L&&L.zone,size:L&&L.size,half:c.half,folk:(c.folk||[]).length,touch:c.objs.filter(o=>o.kind==='touch').length,y:+p.y.toFixed(2),gy:+c.hgt(p.x,p.z).toFixed(2),at:[+p.x.toFixed(0),+p.z.toFixed(0)],track:wf.S.track,goal:wf.X.guideTest.goal(),ents:wf.G.ents.length,errs:T.errs()};window.R1=r;return r})()",
+   "js": "(()=>{wf.step(20);const c=wf.G.cell,p=wf.G.player,L=c.far;const r={id:c.id,name:c.name,zone:L&&L.zone,size:L&&L.size,half:c.half,folk:(c.folk||[]).filter(o=>o.ent&&(o.ent.farWho==null||o.ent.farWho<100)).length,touch:c.objs.filter(o=>o.kind==='touch').length,y:+p.y.toFixed(2),gy:+c.hgt(p.x,p.z).toFixed(2),at:[+p.x.toFixed(0),+p.z.toFixed(0)],track:wf.S.track,goal:wf.X.guideTest.goal(),ents:wf.G.ents.length,errs:T.errs()};window.R1=r;return r})()",
    "expect": "R1.id==='far_0_15' && R1.folk===6 && Math.abs(R1.y-R1.gy)<1.5 && R1.goal && R1.goal.x!=null && R1.errs.length===0",
    "shot": "t145_arrive.png",
    "wait": 300
@@ -64,7 +64,7 @@
    "wait": 900
   },
   {
-   "js": "(()=>{wf.step(10);const c=wf.G.cell;window.R3={id:c.id,name:c.name,zone:c.far&&c.far.zone,folk:(c.folk||[]).length,lands:Object.keys(wf.X.farLandTest.FS().lands),errs:T.errs()};wf.R.save();R3.saved=wf.S.cell;return R3})()",
+   "js": "(()=>{wf.step(10);const c=wf.G.cell;window.R3={id:c.id,name:c.name,zone:c.far&&c.far.zone,folk:(c.folk||[]).filter(o=>o.ent&&(o.ent.farWho==null||o.ent.farWho<100)).length,lands:Object.keys(wf.X.farLandTest.FS().lands),errs:T.errs()};wf.R.save();R3.saved=wf.S.cell;return R3})()",
    "expect": "R3.id==='far_1_15' && R3.folk===6 && R3.saved==='far_1_15'",
    "shot": "t145_second.png",
    "wait": 300
@@ -73,7 +73,7 @@
    "reload": true
   },
   {
-   "js": "(()=>{wf.R.load();document.getElementById('title').classList.add('hide');wf.G.titleCam=false;wf.Gm.startGame();document.getElementById('hud').classList.remove('hide');wf.step(20);const c=wf.G.cell;window.R4={id:c.id,folk:(c.folk||[]).length,seed:wf.S.seed,errs:(window.wfErrors||[]).slice(0,4)};return R4})()",
+   "js": "(()=>{wf.R.load();document.getElementById('title').classList.add('hide');wf.G.titleCam=false;wf.Gm.startGame();document.getElementById('hud').classList.remove('hide');wf.step(20);const c=wf.G.cell;window.R4={id:c.id,folk:(c.folk||[]).filter(o=>o.ent&&(o.ent.farWho==null||o.ent.farWho<100)).length,seed:wf.S.seed,errs:(window.wfErrors||[]).slice(0,4)};return R4})()",
    "expect": "R4.id==='far_1_15' && R4.seed===424242 && R4.errs.length===0",
    "wait": 300
   },

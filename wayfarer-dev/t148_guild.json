@@ -28,6 +28,10 @@
    "wait": 900
   },
   {
+   "js": "(()=>{const c=wf.G.cell,X=wf.X.farLandTest,L=c.far,p=wf.G.player;GOD();const r={homes:(L.homes||[]).length,vill:c.folk.filter(o=>o.ent&&o.ent.farWho>=100).length,graves:c.objs.filter(o=>/_grave/.test(o.id||'')).length,book:!!c.objs.find(o=>/_book$/.test(o.id||'')),roads:c.objs.filter(o=>/_road\\d/.test(o.id||'')).length};const v=c.folk.find(o=>o.ent&&o.ent.farWho>=100);if(v){v.act();wf.step(1);r.chat=document.getElementById('modal').innerText.length>80;document.querySelector('#modal [data-a=x]').click();}const bk=c.objs.find(o=>/_book$/.test(o.id||''));bk.act();wf.step(1);r.bookTxt=document.getElementById('modal').innerText.slice(0,60);document.querySelector('#modal [data-a=x]').click();const g0=wf.S.gold,n0=wf.G.ents.length;for(const o of c.objs.filter(o=>/_road\\d/.test(o.id||''))){p.x=o.x;p.z=o.z+1;o.act();wf.step(2);}r.road=wf.S.stats.farRoad;r.moreEnts=wf.G.ents.length-n0;for(const e of wf.G.ents.slice())if(e.t==='mob'&&e.hostilePC)wf.C.kill(e,p);wf.G.threat=false;wf.G.combatT=0;wf.Gm.enterCell(c.id,{x:0,z:10,yaw:Math.PI});wf.step(10);r.errs=T.errs();window.C1=r;return r})()",
+   "expect": "C1.graves===3 && C1.book && C1.vill===C1.homes && C1.roads+C1.homes>=5 && (C1.roads===0 || C1.road===C1.roads) && C1.errs.length===0"
+  },
+  {
    "js": "(()=>{wf.step(30);const c=wf.G.cell,G=wf.X.farGuildTest,LS=wf.X.farLandTest.LS(c.id);const r={};const st=c.objs.find(o=>o.id===c.id+'_fstone');r.stone=!!st;G.foundCard(c);wf.step(1);r.locked=document.getElementById('modal').innerText.includes('Nobody builds for a stranger');document.querySelector('#modal [data-a=x]').click();LS.done=1;wf.S.gold=5000;G.foundCard(c);wf.step(1);r.opts=document.querySelectorAll('#modal [data-a=found]').length;document.querySelector('#modal [data-a=found]').click();wf.step(3);r.guild=LS.guild&&LS.guild.kind;r.spent=5000-wf.S.gold;r.hall=!!c.objs.find(o=>o.id===c.id+'_hall');r.ok=G.guildOk(LS);r.errs=T.errs();window.G1=r;return r})()",
    "expect": "G1.stone && G1.locked && G1.opts===3 && G1.guild && G1.spent>200 && G1.hall && G1.ok && G1.errs.length===0"
   },
