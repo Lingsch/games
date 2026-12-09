@@ -65,7 +65,7 @@ function build(id) { const m = /^far_(\d+)_(\d+)$/.exec(id); if (!m) return null
   const nProp = Math.round(half * half / 55); for (let i = 0; i < nProp; i++) { const x = (r() * 2 - 1) * (half - 4), z = (r() * 2 - 1) * (half - 4); if (Math.hypot(x, z) < 36) continue; const b = bio[bAt(x, z)], kind = r() < .72 ? b.grows : 'none', cr = plant(g, kind, x, hgt(x, z), z, r); if (cr) c.col.add({ x, z, r: cr, low: true }); }
   // the chief town: houses in rings round a square, in the people's colours
   const pal = [[0xe8dcc0, 0x8a3a2a], [0xd0c8b0, 0x3a5a7a], [0xc8b090, 0x5a3a20], [0xe0e0d8, 0x2a2a30], [0xb89868, 0x7a2a1a], [0xd8d0c0, 0x3a6a3a]][(h2(L.gx, L.gy, 9) * 6) | 0], P = L.places, nH = Math.min(14, 4 + P.cities * 7 + P.towns * 3);
-  for (let i = 0; i < nH; i++) { const ring = i < 7 ? 17 : 26, a = i / Math.min(7, nH) * TAU + (i < 7 ? 0 : .4), x = Math.sin(a) * ring, z = Math.cos(a) * ring; c.col.add(hut(g, x, hgt(x, z), z, a + Math.PI, pal[0], pal[1], i === 0 && P.cities > 0)); }
+  for (let i = 0; i < nH; i++) { const ring = i < 7 ? 19 : 29, a = (i + .5) / Math.min(7, nH) * TAU + (i < 7 ? 0 : .2), x = Math.sin(a) * ring, z = Math.cos(a) * ring; c.col.add(hut(g, x, hgt(x, z), z, a + Math.PI, pal[0], pal[1], i === 0 && P.cities > 0)); }
   // villages and camps out in the country
   const spots = []; for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + r() * .5, d = half * (.5 + r() * .28), x = Math.sin(a) * d, z = Math.cos(a) * d; spots.push({ x, z, name: L.wilds[i] }); }
   let vi = 0; for (let k = 0; k < Math.min(3, P.villages); k++, vi++) { const s = spots[vi % 5]; for (let i = 0; i < 3; i++) { const a = i * 2.1, x = s.x + Math.sin(a) * 7, z = s.z + Math.cos(a) * 7; c.col.add(hut(g, x, hgt(x, z), z, a + Math.PI, pal[0], pal[1])); } }
