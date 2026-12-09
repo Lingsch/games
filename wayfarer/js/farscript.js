@@ -7,6 +7,8 @@ import { SIDE, ROAD, EVENTS, FRONTS, GUILDS, NOTICES2, RUMOURS2, SIGNS, GRAVES, 
 import { STEPS3, RULERS3, THREATS3, TWISTS3 } from './farwords3.js';
 import { ZONES, RAVAGES, RAVAGE_WAYS } from './farzones.js';
 import { ZONE_EVENTS, ZONE_JOBS } from './farwords4.js';
+import { ZONE_EVENTS2, ZONE_JOBS2 } from './farwords5.js';
+Object.assign(ZONE_EVENTS, ZONE_EVENTS2); Object.assign(ZONE_JOBS, ZONE_JOBS2);
 import { ZONES2 } from './farzones2.js';
 ZONES.push(...ZONES2);
 export { ZONES, RAVAGES, RAVAGE_WAYS };

@@ -1,0 +1,65 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  390,
+  844
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 300,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "window.JUMP = () => { T.key('Space', 1); wf.step(1); T.key('Space', 0); wf.step(1); };\nwindow.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); };\nwindow.UP = (x, z, hgt) => { H.setH(12); wf.Gm.enterCell('vale', { x, z, yaw: 0 }); wf.step(20); CALM(); const p = wf.G.player; p.y = wf.G.cell.hgt(p.x, p.z) + hgt; p.grounded = false; p.vy = 0; p.vx = p.vz = 0; p.st = wf.R.maxSt(); return p; };\nwindow.GS = () => { const p = wf.G.player; return { glide: !!p.glide, y: +(p.y - wf.G.cell.hgt(p.x, p.z)).toFixed(1), vy: +p.vy.toFixed(1), d: +(p.glideD || 0).toFixed(1), st: +p.st.toFixed(0), at: [+p.x.toFixed(0), +p.z.toFixed(0)] }; };\n1"
+  },
+  {
+   "js": "window.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.team !== 'summon' && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); }; window.BTNS = () => [...document.querySelectorAll('#modal button')].map(x => x.textContent.trim()); window.TT = []; { const t0 = wf.X.toast; wf.X.toast = (m, k) => { TT.push(String(m)); return t0?.(m, k); }; } window.DOOR = to => wf.G.cells.vale.objs.find(o => o.kind === 'door' && o.to === to); window.USE = ob => { wf.G.focus = { ob }; wf.Gm.interact(); wf.step(3); }; 1"
+  },
+  {
+   "js": "window.GOD=()=>{const p=wf.G.player;p.hp=wf.R.maxHp();p.dead=false;p.iframe=99;}; wf.S.world.flags.tutDone=1; wf.S.quests.first={st:100}; wf.S.opts.hints=false; wf.S.seed=424242; wf.X.farLandTest.FS().open=1; wf.X.farGo(0,-1); 1",
+   "wait": 900
+  },
+  {
+   "js": "(()=>{wf.step(20);GOD();CALM();const M=wf.X.farMapTest,c=wf.G.cell,r={};r.cell=c.id;r.counts=wf.X.farMap();wf.step(1);const cv=document.getElementById('farmapc');r.cv=!!cv;r.sub=document.getElementById('modal').innerText.includes('424242');const n=16,o=M.off(n),px=(i,j)=>[...cv.getContext('2d').getImageData((i+.5)*50,(j+.5)*50,1,1).data].slice(0,3);r.home=px(o,o);const rc=cv.getBoundingClientRect();const tap=(i,j)=>cv.dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:rc.left+(i+.5)*rc.width/n,clientY:rc.top+(j+.5)*rc.height/n}));tap(o,o-1);r.info=document.getElementById('fmInfo').innerText;r.here=r.info.includes('you are here now')&&r.info.toLowerCase().includes(c.far.name.toLowerCase());tap(o,o);r.homeInfo=document.getElementById('fmInfo').innerText.includes('Halwick');tap(o+3,o+2);r.other=document.getElementById('fmInfo').innerText.includes('you have not been here');r.w=rc.width;r.errs=T.errs();window.M1=r;return r})()",
+   "expect": "M1.cv && M1.sub && M1.counts.seen>=1 && M1.counts.ruined===0 && M1.counts.whole===255 && M1.home[0]>150 && M1.home[2]<60 && M1.here && M1.homeInfo && M1.other && M1.errs.length===0",
+   "shot": "t152_map_calm.png",
+   "wait": 300
+  },
+  {
+   "js": "(()=>{const r={};r.btn=T.btn('Read its story');wf.step(1);r.story=document.getElementById('modal').innerText.includes('Go there now');r.back=T.btn('Back to the list');wf.step(1);r.mapRow=T.btn('Map of the world');wf.step(1);r.map2=!!document.getElementById('farmapc');document.querySelector('#modal [data-a=close]').click();wf.step(1);wf.X.menu('map');wf.step(1);r.menuRow=T.btn('The whole world');wf.step(1);r.map3=!!document.getElementById('farmapc');r.errs=T.errs();window.M2=r;return r})()",
+   "expect": "M2.story && M2.map2 && M2.map3 && /clicked/.test(M2.menuRow) && M2.errs.length===0"
+  },
+  {
+   "js": "(()=>{const r={},far=wf.X.farLandTest.FS(),day=Math.floor(wf.S.clock/1440)+1;far.fronts=far.fronts||{};far.fronts.north={day:day-14,pace:6,held:0};far.fronts.east={day:day-2,pace:6,held:0};far.lands['far_3_2']={q:0,ph:0,done:1,guild:{kind:'x',day:day,paid:day}};far.lands['far_12_1']={q:0,ph:0};far.lands['far_14_5']={q:0,ph:0,done:1};r.counts=wf.X.farMap();wf.step(1);r.fronts=document.getElementById('fmFronts').innerText;const cv=document.getElementById('farmapc'),o=7,rc=cv.getBoundingClientRect();cv.dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:rc.left+(o+.5)*rc.width/16,clientY:rc.top+(o-2+.5)*rc.height/16}));r.info=document.getElementById('fmInfo').innerText;r.errs=T.errs();window.M3=r;return r})()",
+   "expect": "M3.counts.ruined===8 && M3.counts.battle===8 && M3.counts.afraid>=11 && M3.counts.done>=2 && M3.counts.guild>=1 && M3.fronts.includes('The Dead Fleet') && M3.fronts.includes('fighting 3 lands out') && M3.fronts.includes('The Brood') && M3.info.includes('Taken') && M3.errs.length===0",
+   "shot": "t152_map_fronts.png",
+   "wait": 300
+  },
+  {
+   "js": "(()=>{const r={},far=wf.X.farLandTest.FS();far.worldRav='gold';r.world=wf.X.farMap();wf.step(1);r.say=document.getElementById('fmFronts').innerText.includes('The Combine has the whole world');delete far.worldRav;for(const s of ['small','large','massive']){wf.S.worldSize=s;const c=wf.X.farMap();wf.step(1);r[s]=c.whole+c.afraid+c.battle+c.ruined;}r.errs=T.errs();window.M4=r;return r})()",
+   "expect": "M4.world.ruined+M4.world.afraid===255 && M4.world.ruined>=250 && M4.say && M4.small===63 && M4.large===1023 && M4.massive===4095 && M4.errs.length===0",
+   "shot": "t152_map_massive.png",
+   "wait": 300
+  },
+  {
+   "js": "(()=>{const r={},M=wf.X.farMapTest;wf.S.worldSize='medium';document.querySelector('#modal [data-a=close]')?.click();wf.step(1);r.num=M.seedFrom('424242');r.w1=M.seedFrom('Teapot');r.w2=M.seedFrom(' teapot ');r.w3=M.seedFrom('kettle');r.rnd=M.seedFrom('');wf.R.save();document.querySelector('#title [data-a=neu]').click();wf.step(2);r.t0=document.getElementById('modal').innerText.slice(0,30);for(let i=0;i<3;i++){document.querySelector('#modal [data-a=next]').click();wf.step(1);}r.box=!!document.getElementById('crSeed');document.getElementById('crName').value='Mapper';document.getElementById('crSeed').value='teapot';document.querySelector('#modal [data-a=wsize][data-id=large]').click();wf.step(1);r.kept=document.getElementById('crSeed').value+'/'+document.getElementById('crName').value;r.on=document.querySelector('#modal [data-a=wsize].on').textContent;r.say=document.getElementById('modal').innerText.includes('1,024');document.querySelector('#modal [data-a=wroll]').click();wf.step(1);r.rolled=/^\\d{6}$/.test(document.getElementById('crSeed').value);document.getElementById('crSeed').value='teapot';r.errs=T.errs();window.N1=r;return r})()",
+   "expect": "N1.num===424242 && N1.w1===N1.w2 && N1.w1!==N1.w3 && N1.w1>=100000 && N1.w1<1000000 && N1.rnd>=100000 && N1.box && N1.kept==='teapot/Mapper' && N1.on==='Large' && N1.say && N1.rolled && N1.errs.length===0",
+   "shot": "t152_newgame.png",
+   "wait": 300
+  },
+  {
+   "js": "(()=>{const r={};document.querySelector('#modal [data-a=next]').click();wf.step(5);r.seed=wf.S.seed;r.size=wf.S.worldSize;r.name=wf.S.name;r.want=wf.X.farMapTest.seedFrom('teapot');r.land=wf.X.farLand(0,-1).n;r.errs=T.errs();window.N2=r;return r})()",
+   "expect": "N2.seed===N2.want && N2.size==='large' && N2.land===32 && N2.errs.length===0"
+  }
+ ],
+ "touch": true,
+ "dpr": 2
+}
