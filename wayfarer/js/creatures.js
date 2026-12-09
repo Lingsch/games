@@ -28,7 +28,10 @@ export const BEASTS = {
   rabbit: { len: .3, g: .1, leg: .1, nk: .04, hd: .09, sn: .03, ear: 'long', tail: 'short', col: 0xc8b08a, belly: 0xf4ead8, tailTip: 0xffffff, hop: 1, s: 1 },
   rat: { len: .26, g: .07, leg: .05, nk: .02, hd: .07, sn: .06, ear: 'round', tail: 'long', col: 0x6a6258, belly: 0x8a8278, s: 1 },
 };
+// other files can add whole frames of their own here (farbeasts.js does): a maker returns a model with its own `anim`
+export const BEAST_MAKERS = {};
 export function buildBeast(type, o = {}) {
+  if (BEAST_MAKERS[type]) return BEAST_MAKERS[type](o);
   if (type === 'chicken' || type === 'crow') return buildBird(type, o);
   if (type === 'wasp') return buildWasp(o);
   if (type === 'sapling') return buildSapling(o);
@@ -156,6 +159,7 @@ function buildSpider(o) {
 }
 // st: { speed, dead (0..1), act:{name,u}, graze, hurt, air }
 export function animateBeast(m, dt, st) {
+  if (m.anim) return m.anim(m, dt, st);
   const B = m.B, p = m.pose, sp = st.speed || 0; p.t += dt; p.cyc += dt * (sp > .1 ? 5 + sp * 1.6 : 0); const c = p.cyc, k = 1 - Math.exp(-14 * dt), dead = clamp(st.dead || 0, 0, 1), e = dead * dead * (3 - 2 * dead);
   const to = (o, ax, v) => { o.rotation[ax] += (v - o.rotation[ax]) * k; };
   if (m.kind === 'quad') {
