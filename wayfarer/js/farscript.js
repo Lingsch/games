@@ -4,7 +4,9 @@
 // outside the game. The words are in farwords.js; the planet, travel and terrain come in later builds.
 import { PEOPLES, KINDS, RULERS, THREATS, TWISTS, STEPS, SHAPES, ITEMS_WANTED, WILD_A, WILD_B, NICKS, TRADES, NOTICES, RUMOURS, BARKS, TRADE_LINES } from './farwords.js';
 import { SIDE, ROAD, EVENTS, FRONTS, GUILDS, NOTICES2, RUMOURS2, SIGNS, GRAVES, BOOKS } from './farwords2.js';
+import { STEPS3, RULERS3, THREATS3, TWISTS3 } from './farwords3.js';
 const ALLN = NOTICES.concat(NOTICES2), ALLR = RUMOURS.concat(RUMOURS2);
+for (const k in STEPS3) STEPS[k].push(...STEPS3[k]); RULERS.push(...RULERS3); THREATS.push(...THREATS3); TWISTS.push(...TWISTS3);
 
 export function rng(a) { a |= 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const mix = (s, x, y, k = 0) => { let h = (s | 0) ^ Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263) ^ Math.imul(k | 0, 2246822519); h = Math.imul(h ^ h >>> 13, 1274126177); return h ^ h >>> 16; };
