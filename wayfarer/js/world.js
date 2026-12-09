@@ -540,6 +540,7 @@ export function updateEnv(dt, cam, cell) {
   const h = hourOf(); let k = 0; while (k < KEYS.length - 2 && h >= KEYS[k + 1][0]) k++; const A = KEYS[k], B = KEYS[k + 1], t = smooth((h - A[0]) / (B[0] - A[0])), mx = (i, tgt) => { _a.set(A[i]); _b.set(B[i]); tgt.copy(_a).lerp(_b, t); };
   mx(1, SKY.uTop.value); mx(2, SKY.uMid.value); mx(3, SKY.uBot.value);
   const out = cell.outdoor; U.uSunCol.value.setRGB(lerp(A[4][0], B[4][0], t), lerp(A[4][1], B[4][1], t), lerp(A[4][2], B[4][2], t)); U.uShade.value.setRGB(lerp(A[5][0], B[5][0], t), lerp(A[5][1], B[5][1], t), lerp(A[5][2], B[5][2], t));
+  (env.dSun || (env.dSun = new THREE.Color())).copy(U.uSunCol.value); (env.dShade || (env.dShade = new THREE.Color())).copy(U.uShade.value); mx(6, env.dHaze || (env.dHaze = new THREE.Color()));      // the hour's own light, kept for places that are lit their own way (farsky.js)
   if (out) mx(6, U.uFogCol.value); const glow = lerp(A[7], B[7], t); env.night = glow; U.uGlow.value = glow; SKY.uStars.value = lerp(A[8], B[8], t);
   const sa = (h - 6) / 12 * Math.PI, day = h > 5.6 && h < 19.4; env.sun.set(Math.cos(sa) * .82, Math.sin(sa), .42).normalize(); SKY.uMoonDir.value.set(-Math.cos(sa) * .7, Math.max(.25, -Math.sin(sa) * .9 + .1), -.5).normalize();
   if (out) { if (day) U.uSunDir.value.copy(env.sun); else U.uSunDir.value.copy(SKY.uMoonDir.value); if (U.uSunDir.value.y < .22) { U.uSunDir.value.y = .22; U.uSunDir.value.normalize(); } }
