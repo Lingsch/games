@@ -101,6 +101,7 @@ function updateSpawns() {
   }
 }
 export function enterCell(id, at = {}, first) {
+  { const r = X.cellRedirect?.(id, at); if (r) id = r; }
   const p = G.player, old = G.cell; if (p?.ride) getDown(true); if (p) p.glide = false;
   if (old) { for (const e of G.ents.slice()) if (e !== p) removeEnt(e); old.group.remove(p.model.root); old.group.remove(p.shadow); G.scene.remove(old.group); for (const s of C.shots) if (s.mesh) old.group.remove(s.mesh); C.shots.length = 0; for (const s of SPAWNS) s.ents = null;
     for (const o of old.dropObs || []) { old.group.remove(o.mesh); const i = old.objs.indexOf(o); if (i >= 0) old.objs.splice(i, 1); } old.dropObs = []; }
@@ -268,6 +269,7 @@ function tryLock(o, lk, then) {
   X.lockpick?.(o, lk, ok => { if (ok) { S.world.unlocked[lk.id] = 1; R.gain('lock', 3 + lk.lvl * 4); then(true); } });
 }
 export function interact() {
+  if (X.carryKey?.()) return;
   const f = G.focus, p = G.player, c = G.cell; if (!f || p.act || G.menu || p.dead) return;
   if (f.ent) { const e = f.ent; if (e.dead) return X.loot?.(e); if (e.yielded) return X.loot?.(e, true); if (e.def?.catchme) { p.act = { name: 'pickup', t: 0, dur: .35, hitU: 2 }; emit('grab', e); return; } if (e.def?.pet) { e.yaw = Math.atan2(p.x - e.x, p.z - e.z); e.an.speed = 0; if (e.ai) { e.ai.wx = null; e.ai.t = 3; } p.act = { name: 'pickup', t: 0, dur: .45, hitU: 2 }; bark(e, pick(e.def.pet)); X.sfx?.('ui'); emit('pat', e); return; } if (e.def?.mount) return p.ride === e ? getDown() : rideUp(e); if (e.t !== 'npc') return; if (p.sneak && !e.sees) return X.pickpocket?.(e); if (e.asleep) { e.asleep = false; e.pose = { ...e.pose, sleep: false }; bark(e, 'Mm? What?'); return; }
     e.talking = true; e.an.speed = 0; p.an.speed = 0; e.yaw = Math.atan2(p.x - e.x, p.z - e.z); p.yaw = Math.atan2(e.x - p.x, e.z - p.z); e.model.root.rotation.y = e.yaw; p.model.root.rotation.y = p.yaw; emit('talk', e.key); return X.talk?.(e); }

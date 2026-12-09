@@ -357,8 +357,8 @@ function scatter(cell) {
       let ok = true; for (const f of FLATS) if (Math.hypot(x - f.x, z - f.z) < f.r + 1.5) { ok = false; break; } if (ok) for (const c of clears) if (Math.hypot(x - c.x, z - c.z) < c.r) { ok = false; break; } if (!ok) continue;
       const roll = hash2(sx, sz, 3), list = SCN[reg]; let acc = 0, type = null; for (const [t, p] of list) { acc += p; if (roll < acc) { type = t; break; } }
       if (type) { const pr = PR[type], small = !pr.r, wet = type === 'reeds'; if (rd < (small ? 2.2 : 4.6)) continue; if (wet ? (h < -.5 || h > .9) : h < .55) continue; if (slopeAt(x, z) > (type.startsWith('rock') ? 1.4 : .75)) continue;
-        const s = (.8 + hash2(sx, sz, 4) * .5) * (reg === 1 && pr.sh > 2 ? 1.18 : 1), ry = hash2(sx, sz, 5) * TAU; ch.props.push({ t: type, x, y: h - .05, z, ry, s });
-        if (pr.r) cell.col.add({ x, z, r: pr.r * s, low: pr.r * s < .5 }); if (pr.sh) darken(x + .8, z + .6, pr.sh * s * 1.25, .27); continue; }
+        const s = (.8 + hash2(sx, sz, 4) * .5) * (reg === 1 && pr.sh > 2 ? 1.18 : 1), ry = hash2(sx, sz, 5) * TAU; const pp = { t: type, x, y: h - .05, z, ry, s, id: sx * 100003 + sz }; ch.props.push(pp);
+        if (pr.r) pp.col = cell.col.add({ x, z, r: pr.r * s, low: pr.r * s < .5 }); if (pr.sh) darken(x + .8, z + .6, pr.sh * s * 1.25, .27); continue; }
       // something worth picking, now and then
       if (hash2(sx, sz, 6) < (reg === 0 ? .018 : .034) && rd > 2.4 && h > (reg === 3 ? -.3 : .6) && slopeAt(x, z) < .8) { const kinds = PLN[reg], kind = kinds[(hash2(sx, sz, 7) * kinds.length) | 0];
         ch.plants.push({ id: `p${cx - CXV}_${cz - CZV}_${ch.plants.length}`, kind, x, y: h, z, ry: hash2(sx, sz, 8) * TAU }); if (PLANTS[kind].shape === 'ore') cell.col.add({ x, z, r: .7, low: true }); }
@@ -383,12 +383,14 @@ function makeTerrain(ch) { const { n, idx, group } = TER;
     g.setIndex(idx); g.computeBoundingSphere(); ch.terrain = new THREE.Mesh(g, M.terrain); group.add(ch.terrain); }
 }
 function buildChunk(ch, cell) {
-  const gb = new GB(); for (const p of ch.props) gb.stamp(PR[p.t].pr, p.x, p.y, p.z, p.ry, p.s);
+  const gb = new GB(); for (const p of ch.props) { const t = X.propType ? X.propType(p) : p.t; if (t && PR[t]) gb.stamp(PR[t].pr, p.x, p.y, p.z, p.ry, t === p.t ? p.s : Math.min(1.1, p.s)); }
   if (gb.count) { ch.mesh = gb.mesh(M.world); cell.group.add(ch.mesh); }
   ch.detail = new THREE.Group(); cell.group.add(ch.detail);
   for (const p of ch.plants) { const m = plantMesh(p.kind); m.position.set(p.x, p.y, p.z); m.rotation.y = p.ry; if (PLANTS[p.kind].shape === 'ore') m.scale.setScalar(1.3); p.mesh = m; m.visible = !X.picked?.(p.id); ch.detail.add(m); }
   for (const f of ch.onBuild || []) f(ch); ch.built = true;
 }
+export function propsNear(x, z, r) { const out = [], i0 = Math.floor((x - r - X0) / CH), i1 = Math.floor((x + r - X0) / CH), j0 = Math.floor((z - r - Z0) / CH), j1 = Math.floor((z + r - Z0) / CH); for (let j = Math.max(0, j0); j <= Math.min(NCZ - 1, j1); j++) for (let i = Math.max(0, i0); i <= Math.min(NCX - 1, i1); i++) { const ch = chunks[j * NCX + i]; if (ch) for (const p of ch.props) if (Math.abs(p.x - x) < r && Math.abs(p.z - z) < r) out.push(p); } return out; }
+export function rebuildChunkAt(x, z) { const ch = chunkAt(x, z), cell = G.cells.vale; if (!ch || !ch.built || !cell) return; dropChunk(ch, cell); buildChunk(ch, cell); }
 function dropChunk(ch, cell) { if (ch.mesh) { cell.group.remove(ch.mesh); ch.mesh.geometry.dispose(); ch.mesh = null; } if (ch.detail) { cell.group.remove(ch.detail); for (const p of ch.plants) p.mesh = null; ch.detail = null; } ch.built = false; }
 export function updateChunks(cell, px, pz, all = false) {
   let budget = all ? 999 : 1;

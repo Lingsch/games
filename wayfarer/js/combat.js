@@ -152,8 +152,9 @@ function playerHit(p) {
   if (mv.aoe) { const ax = p.x + Math.sin(p.yaw) * 1.2, az = p.z + Math.cos(p.yaw) * 1.2; V.burst(ax, p.y + .1, az, [1, .9, .6], 16, 6); V.dust?.(ax, p.y + .2, az, 10); G.shake = Math.max(G.shake || 0, .35); X.sfx?.('land'); }
   V.slash(p.x, p.y, p.z, p.yaw, rune ? { runeFire: [1, .6, .3], runeHoly: [1, 1, .7], runeLeech: [1, .4, .4], runeSwift: [.7, 1, .9], runeStagger: [.9, .8, .6] }[rune[0]] : [1, 1, 1]);
   if (G.cell.outdoor && (t === 'sword' || t === 'dagger' || t === 'axe' || t === 'spear')) { const cut = cutGrass(p.x + Math.sin(p.yaw) * reach * .6, p.z + Math.cos(p.yaw) * reach * .6, reach * .8);      // a blade cuts grass, and now and then there is a coin in it
-    for (const [gx, gy, gz] of cut) { for (let k = 0; k < 4; k++) V.leaf(gx, gy + .45, gz, [.42, .78, .28]); if (Math.random() < .08) Gm.dropItem('gold', 1 + ((Math.random() * 3) | 0), gx, gz, true); } if (cut.length) { X.sfx?.('pick'); S.stats.grass = (S.stats.grass || 0) + cut.length; } }
-  for (const o of G.cell.pots || []) { if (o.gone) continue; const d = Math.hypot(o.x - p.x, o.z - p.z); if (d > reach + .35 || Math.abs(o.y - p.y) > 2 || Math.abs(angDiff(p.yaw, Math.atan2(o.x - p.x, o.z - p.z))) > arc + (d < 1 ? .6 : 0)) continue; Gm.smashPot(o); }      // pots do not survive being hit
+    for (const [gx, gy, gz] of cut) { for (let k = 0; k < 4; k++) V.leaf(gx, gy + .45, gz, [.42, .78, .28]); if (Math.random() < .08) Gm.dropItem('gold', 1 + ((Math.random() * 3) | 0), gx, gz, true); } if (cut.length) { X.sfx?.('pick'); S.stats.grass = (S.stats.grass || 0) + cut.length; for (const [gx, , gz] of cut) X.grassFind?.(gx, gz); } }
+  X.swingWorld?.(p, reach, arc, w, mv);
+  for (const o of G.cell.pots || []) { if (o.gone || o.held) continue; const d = Math.hypot(o.x - p.x, o.z - p.z); if (d > reach + .35 || Math.abs(o.y - p.y) > 2 || Math.abs(angDiff(p.yaw, Math.atan2(o.x - p.x, o.z - p.z))) > arc + (d < 1 ? .6 : 0)) continue; Gm.smashPot(o); }      // pots do not survive being hit
   const list = G.ents.filter(e => e !== p && !e.dead && e.team !== 'summon').map(e => [e, dist(e, p)]).sort((x, y) => x[1] - y[1]);
   for (const [e, d] of list) { if (mv.aoe ? d > mv.aoe + e.r : (d > reach + e.r || Math.abs(angDiff(a.yaw0 ?? p.yaw, Math.atan2(e.x - p.x, e.z - p.z))) > arc + (d < 1 ? .6 : 0))) continue; if (Math.abs((e.y || 0) - p.y) > 2.2) continue; if (e.follower || e.dog) continue; if (!(e.hostilePC || hostile(e, p)) && (n > 0 || ((mv.all || mv.aoe) && G.lockOn !== e && list.some(([q, qd]) => qd < reach + 3 && (q.hostilePC || hostile(q, p)))))) continue;
     let dmg = (w ? w.dmg : 3 + R.sk('athletics') * .05) * (.55 + sv * .009) * (1 + (R.at('str') - 40) * .006) * (power ? 2.0 : 1) * (mv.dm || 1) * wk * (e.stun > 0 ? 1.4 : 1) * (a.weak ? .6 : 1) * (1 + R.fxP('fortDmg') / 100 + (fxHas(p, 'howl') ? .2 : 0)) * rnd(.9, 1.1);
@@ -173,6 +174,7 @@ export function playerCombat(dt) {
   if (p.ride) { p.blocking = false; p.aim = 0; if (I.atkDown || I.cast || I.roll) X.getDown?.(); return; }      // nobody fights from Thursday: reach for a weapon and you are on your feet
   if (p.barrel) { p.blocking = false; p.aim = 0; if (I.atkDown || I.cast || I.roll || I.alt) X.barrelOut?.(); return; }
   if (p.boat && X.boatFire?.(I)) { p.blocking = false; p.aim = 0; return; }      // aboard the warship, the attack key fires the guns      // out of the barrel first, then the fighting
+  if (X.carryTick?.(I)) { p.aim = 0; if (p.act) { p.act.t += dt; if (p.act.t >= p.act.dur) p.act = null; } return; }
   const free = !p.act && !p.swim && !(p.stun > 0) && !fxHas(p, 'hold');
   const wasB = p.blocking; p.blocking = !!(I.alt && free && !bow); p.blockT = p.blocking ? (wasB ? p.blockT + dt : 0) : 9;
   if (bow) { const ammo = S.eq.ammo && R.itemCount(S.eq.ammo) ? S.eq.ammo : R.itemCount('arrow_iron') ? 'arrow_iron' : R.itemCount('arrow_crow') ? 'arrow_crow' : R.itemCount('arrow_silver') ? 'arrow_silver' : null;
