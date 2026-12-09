@@ -310,7 +310,7 @@ export function interact() {
 
 // ---------- pots: they break, there is sometimes something in them, and they are back in two days ----------
 const potGone = id => { const d = S.world.pots?.[id]; return !!d && dayOf() - d < 2; };
-function syncPots(c) { for (const o of c.pots || []) { if (!o.mesh) { o.mesh = potMesh(o.big); o.mesh.position.set(o.x, o.y, o.z); o.mesh.rotation.y = o.ry; c.group.add(o.mesh); } o.gone = potGone(o.id); o.mesh.visible = !o.gone; } }
+function syncPots(c) { for (const o of c.pots || []) { if (!o.mesh) { o.mesh = o.make ? o.make() : potMesh(o.big); o.mesh.position.set(o.x, o.y, o.z); o.mesh.rotation.y = o.ry; c.group.add(o.mesh); } o.gone = potGone(o.id); o.mesh.visible = !o.gone; } }
 export function smashPot(o) {
   if (o.gone) return; o.gone = true; if (o.mesh) o.mesh.visible = false; (S.world.pots = S.world.pots || {})[o.id] = dayOf(); S.stats.pots = (S.stats.pots || 0) + 1; V.burst(o.x, o.y + .3, o.z, [.8, .52, .32], 9, 3.5); V.dust(o.x, o.y, o.z, 4); X.sfx?.('equip');
   const r = Math.random(); if (r < .38) dropItem('gold', 1 + ((Math.random() * 4) | 0), o.x, o.z, true); else if (r < .47) dropItem('arrow_iron', 3, o.x, o.z, true); else if (r < .5) dropItem('lockpick', 1, o.x, o.z, true);

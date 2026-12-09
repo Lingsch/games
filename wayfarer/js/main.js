@@ -60,6 +60,7 @@ import './thread.js';
 import './lands.js';
 import './south.js';
 import './east.js';
+import './dress.js';
 import './elements.js';
 import './pack.js';
 import './touch.js';

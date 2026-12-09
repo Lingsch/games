@@ -130,7 +130,7 @@ export function lakeThing() { const gb = new GB(), dk = 0x1f3a3c, md = 0x3a6e66,
   return gb.mesh(M.char); }
 // a clay pot: it breaks (smashPot in game.js), and there is sometimes something in it
 export function potMesh(big) { const gb = new GB(), s = big ? 1.35 : 1; gb.push(0, 0, 0, 0, s); gb.lathe([[0, 0], [.15, 0], [.25, .14], [.27, .3], [.18, .45], [.21, .52], [0, .5]], 9, { col: [0x9a5a34, 0xd08a52] }); gb.cyl(.274, .274, .045, 9, { p: [0, .27, 0], col: 0xf0dcb4, open: true }); gb.pop(); return gb.mesh(M.char); }
-function pot(c, x, z, o = {}) { const list = c.pots = c.pots || [], ob = { kind: 'pot', x, y: o.y ?? c.hgt(x, z), z, big: o.big, owner: o.owner, id: o.id || `${c.id}_pot${list.length}`, ry: hash2(x * 13, z * 29, 5) * TAU }; list.push(ob); return ob; }
+function pot(c, x, z, o = {}) { const list = c.pots = c.pots || [], ob = { kind: 'pot', x, y: o.y ?? c.hgt(x, z), z, big: o.big, make: o.make, owner: o.owner, id: o.id || `${c.id}_pot${list.length}`, ry: hash2(x * 13, z * 29, 5) * TAU }; list.push(ob); return ob; }
 // the timed runs (life.js): Dapple's post stops by the roads, Aldous's buoys round Pearler's Rock (moved into deep water when the Vale is built)
 export const POSTSTOPS = [[100, -10.2, 0], [-3.5, -131, 1.57], [-104, 9.5, 0]], BUOYS = [[-20, 282], [-58, 284], [-90, 314], [-58, 352], [-22, 332]];
 // a chest somebody half buried and did not come back for (see life.js)
