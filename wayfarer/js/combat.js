@@ -312,7 +312,7 @@ function pickTarget(e) {
 const packN = e => { let n = 0; for (const o of G.ents) if (o !== e && !o.dead && o.mk === e.mk && o.ai?.tgt === e.ai.tgt && Math.abs(o.x - e.x) < 10 && Math.abs(o.z - e.z) < 10) n++; return n; };
 function mobSwing(e, tgt, d) {
   const hum = e.model.kind === 'human', w = hum && e.model.gear?.weapon ? e.model.gear.weapon.type : null, lv = e.lvl || d?.lvl || 1, r = Math.random(), sum = e.team === 'summon';
-  const base = (e.t === 'npc' ? 6 + e.lvl * 1.5 : d.dmg) * rnd(.85, 1.15) * (sum ? .8 + (e.lvl || 1) * .03 : 1), hy = e.y + (e.h || 1.6) + .35;
+  const base = (e.t === 'npc' ? 6 + e.lvl * 1.5 : d.dmg * (e.dmgK || 1)) * rnd(.85, 1.15) * (sum ? .8 + (e.lvl || 1) * .03 : 1), hy = e.y + (e.h || 1.6) + .35;
   let kind = 'norm'; if (!sum && tgt === P()) { const hv = Math.min(.3, .06 + lv * .014); if (r < hv) kind = 'heavy'; else if (r < hv + (hum ? .2 : .26) && lv >= 2) kind = hum ? 'double' : 'lunge'; }
   const name = hum ? (kind === 'heavy' ? (w === 'spear' || w === 'staff' ? 'thrust' : 'slam') : w === 'spear' || w === 'staff' || w === 'shovel' || w === 'hoe' ? 'thrust' : pick(['slash1', 'chop', 'slash2'])) : 'bite';
   e.act = { name, t: 0, dur: (hum ? .78 : .62) * (kind === 'heavy' ? 1.7 : kind === 'lunge' ? 1.25 : 1), hitU: kind === 'heavy' ? .62 : .55, tgt, dmg: base * (kind === 'heavy' ? 1.7 : kind === 'lunge' ? 1.2 : kind === 'double' ? .8 : 1), heavy: kind === 'heavy', lunge: kind === 'lunge', again: kind === 'double' };

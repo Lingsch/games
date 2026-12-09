@@ -44,6 +44,10 @@
    "expect": "R2.done && R2.gold>100 && R2.q && R2.q.st===100 && R2.saved===1 && R2.errs.length===0"
   },
   {
+   "js": "(()=>{const X=wf.X.farLandTest,c=wf.G.cell,p=wf.G.player,id=c.id;const J=X.jobsOf(c);const r={n:J.length,names:J.map(j=>j.name+'/'+j.kind+'/'+j.giver),log:[]};const g0=wf.S.gold;for(const j of J){X.talk(c,j.giver);wf.step(1);const y=document.querySelector('#modal [data-a=yes]');r.log.push(document.querySelector('#modal') ? document.getElementById('modal').innerText.split('\\n')[1] : '');if(y)y.click();wf.step(2);const a=X.jobState(c,j.k);const at=c.far.spots[j.place];p.x=at.x+1;p.z=at.z+1;p.y=c.hgt(p.x,p.z);p.iframe=99;p.hp=wf.R.maxHp();wf.step(40);if(c.jw)for(const e of c.jw.ents)wf.C.kill(e,p);wf.step(40);const b=X.jobState(c,j.k);X.talk(c,j.giver);wf.step(1);const y2=document.querySelector('#modal [data-a=yes]');if(y2)y2.click();wf.step(2);r.log.push(a+'>'+b+'>'+X.jobState(c,j.k));wf.G.threat=false;wf.G.combatT=0;}r.gold=wf.S.gold-g0;r.jobs=wf.S.stats.farJobs;r.errs=T.errs();window.RJ=r;return r})()",
+   "expect": "RJ.n===4 && RJ.jobs===4 && RJ.gold>40 && RJ.errs.length===0"
+  },
+  {
    "js": "(()=>{const c=wf.G.cell,p=wf.G.player;CALM();for(const e of wf.G.ents.slice())if(e.t==='mob'&&e.hostilePC)wf.Gm.removeEnt(e);wf.G.threat=false;wf.G.combatT=0;p.x=c.half+2;p.z=0;wf.step(30);return {id:c.id}})()",
    "wait": 900
   },
