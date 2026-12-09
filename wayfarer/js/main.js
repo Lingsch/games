@@ -68,6 +68,7 @@ import './touch.js';
 import './delve.js';
 import './wreck.js';
 import './tut.js';
+import './guide.js';
 import './story.js';
 import './talk2.js';
 import './fallen.js';

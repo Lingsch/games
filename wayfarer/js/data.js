@@ -498,3 +498,7 @@ Object.assign(SPELLS, {
   icebridge: { n: 'Still Water', sch: 'shaping', tier: 1, cost: 30, kind: 'area', area: 9, dmg: 6, el: 'frost', col: [.7, .9, 1], grip: 3, d: 'Cold poured outward. Whatever is wet near you is frozen where it stands.' },
 });
 export const ELEMENTAL = ['blast', 'touch', 'shaping'];
+
+// the people who run the cells under the toll-house (the tutorial): Gilt raiders, but not their best
+MOBS.tollguard = { ...MOBS.bandit, n: 'Raider Turnkey', lvl: 1, hp: 24, dmg: 5, spd: 4.6, loot: [['gold', 1, 6], ['lockpick', .5, 1]] };
+MOBS.tollboss = { ...MOBS.bandit, n: 'The Gaoler', lvl: 3, hp: 80, dmg: 9, spd: 4.8, loot: [['gold', 1, 30], ['p_heal', 1, 1], ['lockpick', 1, 2]] };

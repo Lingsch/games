@@ -265,7 +265,7 @@ export function focusInfo(f) {
 }
 function tryLock(o, lk, then) {
   if (lk.key) { S.world.unlocked[lk.id] = 1; X.sfx?.('lock'); X.toast?.('Unlocked with the key.'); return then(false); }
-  if (!R.itemCount('lockpick')) { X.toast?.(`Locked (${LOCK_NAMES[lk.lvl]}). You have no lockpicks.`, 'warn'); X.sfx?.('deny'); return; }
+  if (!R.itemCount('lockpick')) { X.toast?.(`Locked (${LOCK_NAMES[lk.lvl]}). You have no lockpicks. You could still hit it until it gives.`, 'warn'); X.sfx?.('deny'); return; }
   X.lockpick?.(o, lk, ok => { if (ok) { S.world.unlocked[lk.id] = 1; R.gain('lock', 3 + lk.lvl * 4); then(true); } });
 }
 export function interact() {
