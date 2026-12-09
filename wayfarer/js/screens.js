@@ -12,7 +12,7 @@ import { hgt, groundCol, WH } from './world.js';
 const mapImgs = {}; const mapFrame = () => { const q = (G.cell?.outdoor ? G.player : (G.cell?.backTo || G.player)); return q && q.x < -660 && q.z < -410 ? { k: 'f', x0: -1840, z0: -1600, s: 1200 } : mapFrame0(q); }; const mapFrame0 = q => q?.z < -410 ? { k: 'n', x0: -600, z0: -1600, s: 1200 } : q?.x < -410 ? { k: 'w', x0: -1840, z0: -720, s: 1440 } : { k: 'v', x0: -WH, z0: -WH, s: 800 };
 import { BUILDINGS } from './places.js';
 
-const VERSION = 'Build 9.4';
+const VERSION = 'Build 9.5';
 const SCH = { blast: 'Blasting', touch: 'Touch', shaping: 'Shaping', druid: 'Druidry', necro: 'Necromancy', lamp: 'Lamplight', illusion: 'Illusion', binding: 'Binding' }, SCH_IC = { blast: 'flame', touch: 'hand', shaping: 'rune', druid: 'paw', necro: 'skull', lamp: 'sun', illusion: 'eye', binding: 'knot' };
 const keepScroll = (c, fn) => { const b = c.querySelector('.body'), t = b ? b.scrollTop : 0; fn(); const nb = $('modal').querySelector('.body'); if (nb) nb.scrollTop = t; };
 const row = (ic, name, right, o = {}) => `<div class="row ${o.sel ? 'sel' : ''} ${o.off ? 'off' : ''}" data-a="${o.a || 'sel'}" data-id="${o.id ?? ''}" data-k="${o.k ?? ''}">${icon(ic, o.col ? `color:${o.col}` : '')}<span class="n">${esc(name)}${o.tags || ''}${o.sub ? `<small>${o.sub}</small>` : ''}</span><span class="v">${right || ''}</span></div>`;
@@ -131,9 +131,11 @@ const npcSt = e => S.npc[e.key] = S.npc[e.key] || {};
 function talk(e, page) {
   const n = e.npc, st = npcSt(e), disp = R.dispOf(n), qt = X.topics?.(e.key) || [], gated = X.gate?.(e.key); if (!page) { Gm.talkCam(e); e.greetLine = S.bounty > 0 && e.law && !n.guard ? 'I know what you did. Make it quick.' : X.greet?.(e.key) || pick(n.greet); st.met = 1; }
   let b = '', acts = {}, i = 0; const add = (label, fn, cls = '') => { const k = 'a' + (i++); acts[k] = fn; return `<button class="${cls}" data-a="${k}">${label}</button>`; };
-  const lines = page ? page.lines : [e.greetLine]; b += lines.map(l => `<p class="say">${esc(l).replace('{name}', esc(S.name))}</p>`).join(''); let bt = '';
+  const lines = page ? page.lines : [e.greetLine]; if (page?.you) b += `<p class="say" style="opacity:.6;font-size:14px;margin-bottom:4px">You: ${esc(page.you)}</p>`; b += lines.map(l => `<p class="say">${esc(l).replace('{name}', esc(S.name))}</p>`).join(''); let bt = '';
+  const lifeOn = !!X.lifeSay && !page?.opts, btns = () => [...document.querySelectorAll('#modal .chips button')], labels = () => btns().filter(x => !x.classList.contains('life')).map(x => x.textContent.trim());
+  const runSay = (r, you) => { if (!r) return; if (r.close) return close(); if (r.click) { const x = btns().find(x => r.click.test(x.textContent.trim())); if (x) x.click(); return; } talk(e, { lines: r.lines, said: 1, you }); };
   if (page?.opts) for (const o of page.opts) bt += add(esc(o.t), () => { const r = o.then?.(e); if (G.menu !== 'talk') return; talk(e, o.a ? { lines: typeof o.a === 'function' ? o.a() : o.a, opts: o.opts } : (r && r.lines ? r : null)); }, 'pri');
-  else if (page) bt += add('Back', () => talk(e));
+  else if (page && !(page.said && X.lifeSay)) bt += add('Back', () => talk(e));
   else { for (const t of qt) bt += add(esc(t.q), () => { const lines2 = typeof t.a === 'function' ? t.a() : t.a; t.then?.(e); talk(e, { lines: lines2, opts: t.opts }); }, 'pri');
     if (!gated) { for (const t of n.topics || []) bt += add(esc(t.q), () => { if (t.pay) return absolve(e); talk(e, { lines: t.a }); });
       if (n.sells) bt += add(`${icon('coin')} Trade`, () => barter(e)); if (n.trains) bt += add(`${icon('star')} Training`, () => train(e)); if (n.spells) bt += add(`${icon('spark')} Spells`, () => spellShop(e));
@@ -147,9 +149,14 @@ function talk(e, page) {
       if (n.guard && S.bounty > 0) bt += add('About my bounty', () => X.arrest(e));
       if (disp < 90 && !st.flat) bt += add(`Flatter`, () => { const ok = Math.random() * 100 < 35 + R.sk('speech') * .6 - (st.tries || 0) * 12; st.tries = (st.tries || 0) + 1; if (st.tries >= 3) st.flat = dayOf(); st.disp = (st.disp || 0) + (ok ? 8 : -5); R.gain('speech', ok ? 4 : 1.5); talk(e, { lines: [ok ? pick(['Hm. Go on, then.', 'Well. That is kind of you.', 'You are not wrong.']) : pick(['Save it.', 'I have a mirror, thank you.', 'What do you want?'])] }); });
       if (disp < 90 && S.gold >= 20) bt += add('Slip them 20 coin', () => { R.removeItem('gold', 20); st.disp = (st.disp || 0) + 10 + Math.round(R.sk('speech') * .08); R.gain('speech', 2); talk(e, { lines: [pick(['I did not see that. I did, however, feel it.', 'Friends already.'])] }); }); }
+    if (lifeOn) for (const ch of X.lifeChips?.(e) || []) bt += add(esc(ch.t), () => runSay(X.lifeChipSay(e, ch.say, labels()), ch.t), 'life');
     bt += add('Goodbye', () => close()); }
   if (st.flat && st.flat !== dayOf()) { st.flat = 0; st.tries = 0; }
-  const c = card({ title: esc(n.name), sub: `${esc(n.title || '')} · ${disp >= 70 ? 'likes you' : disp >= 45 ? 'civil' : disp >= 25 ? 'cool' : 'cannot stand you'}`, body: b + `<div class="chips" style="margin-top:6px">${bt}</div>`, cls: 'sm', noX: true }); bind(c, acts);
+  const c = card({ title: esc(n.name), sub: `${esc(n.title || '')} · ${disp >= 70 ? 'likes you' : disp >= 45 ? 'civil' : disp >= 25 ? 'cool' : 'cannot stand you'}`, body: b + (lifeOn ? `<input id="saybox" type="text" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" maxlength="160" placeholder="Say something" style="width:100%;box-sizing:border-box;min-height:38px;padding:6px 10px;font:inherit;font-size:16px;border-radius:8px;border:1px solid rgba(128,128,128,.5);background:rgba(255,255,255,.9);color:#222;margin:2px 0 4px">` : '') + `<div class="chips" style="margin-top:6px">${bt}</div>`, cls: 'sm', noX: true }); bind(c, acts);
+  { const box = c.querySelector('#saybox'); if (box) { const send = () => { const v = box.value.trim(); if (!v) return; runSay(X.lifeSay(e, v, labels()), v); };
+    box.addEventListener('keydown', ev => { ev.stopPropagation(); if (ev.key === 'Enter') { ev.preventDefault(); send(); } else if (ev.key === 'Escape') close(); }); box.addEventListener('keyup', ev => ev.stopPropagation());
+    box.addEventListener('input', () => { const ws = box.value.toLowerCase().split(/\s+/).filter(w => w.length > 1), all = [...c.querySelectorAll('.chips button')], hit = all.filter(x => ws.some(w => x.textContent.toLowerCase().includes(w))); for (const x of all) x.style.display = !ws.length || !hit.length || hit.includes(x) ? '' : 'none'; });
+    if (page?.said || matchMedia('(pointer: fine)').matches) setTimeout(() => { if (document.body.contains(box)) box.focus(); }, 30); } }
   open(c, { name: 'talk', low: true, onClose: () => { e.talking = false; } }); e.talking = true;
 }
 X.talk = talk;

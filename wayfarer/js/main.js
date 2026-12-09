@@ -85,6 +85,7 @@ import './farmap.js';
 import './farmakers.js';
 import './farbeasts.js';
 import './farkits.js';
+import './lives.js';
 import './farsky.js';
 import './story.js';
 import './talk2.js';
