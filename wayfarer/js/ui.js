@@ -68,7 +68,7 @@ export function initInput() {
   const cv = $('c');
   addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; wake(); const c = e.code; if (c === 'Tab' || c === 'Space' || c.startsWith('Arrow')) e.preventDefault(); if (e.repeat) return;
     if (G.creator) return; if (isOpen()) { if (c === 'Escape' || c === 'Tab') close(); else X.menuKey?.(c); return; } if (!G.player || $('title') && !$('title').classList.contains('hide')) return; keys[c] = true;
-    if (c === 'Space') tap.jump = 1; else if (c === 'KeyC' || c === 'ControlLeft') tap.sneak = 1; else if (c === 'KeyQ') tap.cast = 1; else if (c === 'KeyR') tap.roll = 1; else if (c === 'KeyE') Gm.interact(); else if (c === 'KeyF') Gm.toggleLock(); else if (c === 'KeyG') Gm.usePower(); else if (c === 'KeyT') X.wait?.();
+    if (c === 'Space') tap.jump = 1; else if (c === 'KeyC' || c === 'ControlLeft') tap.sneak = 1; else if (c === 'KeyQ') tap.cast = 1; else if (c === 'KeyR') tap.roll = 1; else if (c === 'KeyV') X.throwWeapon?.(); else if (c === 'KeyE') Gm.interact(); else if (c === 'KeyF') Gm.toggleLock(); else if (c === 'KeyG') Gm.usePower(); else if (c === 'KeyT') X.wait?.();
     else if (c === 'Tab' || c === 'KeyI' || c === 'Escape') X.menu?.('items'); else if (c === 'KeyM') X.menu?.('map'); else if (c === 'KeyL') X.menu?.('journal'); else if (c === 'KeyP') X.menu?.('magic'); else if (c === 'KeyU') X.menu?.('skills'); else if (c === 'F5') { e.preventDefault(); R.save(); X.toast('Saved.'); }
     else if (/^Digit[1-8]$/.test(c)) hotUse(+c.slice(5) - 1); });
   addEventListener('keyup', e => { delete keys[e.code]; });
@@ -112,7 +112,7 @@ function buildHot() {
   hotDirty = false; const n = G.touch ? 4 : 6; let h = '';
   for (let i = 0; i < n; i++) { const s = S.hot[i]; if (!s) { h += `<button data-i="${i}" style="opacity:.45">${G.touch ? '' : `<u>${i + 1}</u>`}</button>`; continue; } const sp = s.t === 'spell', cnt = sp ? '' : R.itemCount(s.id), ic = sp ? ({ elem: 'flame', druid: 'paw', necro: 'skull', lamp: 'sun', illusion: 'eye', binding: 'knot' }[SPELLS[s.id].sch]) : itemIcon(s.id);
     h += `<button data-i="${i}" class="${sp && S.spell === s.id ? 'on' : ''}" title="${esc(sp ? SPELLS[s.id].n : ITEMS[s.id].name)}">${G.touch ? '' : `<u>${i + 1}</u>`}${icon(ic, sp ? 'color:#2d7fd3' : '')}${cnt !== '' ? `<b>${cnt}</b>` : ''}</button>`; }
-  $('hot').innerHTML = h; $('bRoll').classList.toggle('hide', !R.hasPerk('acrobatics', 1));
+  $('hot').innerHTML = h; $('bRoll').classList.remove('hide');
 }
 X.hud = dt => {
   const p = G.player; if (!p) return; setW('bHp', p.hp / R.maxHp()); setW('bMp', p.mp / R.maxMp()); setW('bSt', p.st / R.maxSt());

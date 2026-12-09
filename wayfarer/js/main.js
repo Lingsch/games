@@ -60,6 +60,7 @@ import './thread.js';
 import './lands.js';
 import './south.js';
 import './east.js';
+import './elements.js';
 import './story.js';
 import './fallen.js';
 import './cheats.js';

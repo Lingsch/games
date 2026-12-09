@@ -79,7 +79,7 @@ function eqFx(id) { let s = 0; for (const k in S.eq) { const d = ITEMS[S.eq[k]];
 export const maxHp = () => Math.round(S.base.hp + (at('end') - 40) + fxP('fortHp'));
 export const maxMp = () => Math.round((S.base.mp + (at('int') - 40) * 1.2 + fxP('fortMp')) * (X.needK?.('mp') ?? 1));
 export const maxSt = () => Math.round((S.base.st + (at('end') - 40) * .5 + (at('agi') - 40) * .5 + fxP('fortSt')) * (X.needK?.('st') ?? 1));
-export function armorRating() { let ar = 0, n = 0, light = 0; for (const slot of ['head', 'chest', 'legs', 'feet', 'hands', 'shield']) { const d = ITEMS[S.eq[slot]]; if (!d || !d.ar) continue; const s = d.cls === 'heavy' ? sk('heavy') : d.cls === 'light' ? sk('light') : 30; ar += d.ar * (.45 + s / 100 * .9); if (slot !== 'shield') { n++; if (d.cls === 'light') light++; } }
+export function armorRating() { let ar = 0, n = 0, light = 0; for (const slot of ['head', 'chest', 'legs', 'feet', 'hands', 'shield']) { const d = ITEMS[S.eq[slot]]; if (!d || !d.ar) continue; const s = d.cls === 'heavy' ? sk('heavy') : d.cls === 'light' ? sk('light') : 30; ar += d.ar * (.45 + s / 100 * .9) * (X.wearK?.(S.eq[slot]) ?? 1); if (slot !== 'shield') { n++; if (d.cls === 'light') light++; } }
   if (light >= 4 && hasPerk('light', 4)) ar *= 1.5; if (hasPerk('leather', 4) && light) ar *= 1.1; return ar + fxP('armor') + fxP('stoneform'); }
 export const armorKinds = () => { const o = { heavy: 0, light: 0 }; for (const slot of ['head', 'chest', 'legs', 'feet', 'hands']) { const d = ITEMS[S.eq[slot]]; if (d && o[d.cls] !== undefined) o[d.cls]++; } return o; };
 // add an effect to something alive: [id, magnitude, seconds]. Zero seconds = at once.
@@ -98,7 +98,7 @@ export function tickFx(e, dt) {
   return harm;
 }
 export function useItem(id) {
-  const d = ITEMS[id], p = P(); if (!d || !itemCount(id)) return false;
+  const d = ITEMS[id], p = P(); if (!d || !itemCount(id)) return false; X.onUse?.(id);
   if (d.type === 'potion' || d.type === 'food') { if (d.poison) { S.poisoned = id; removeItem(id); X.toast?.('Your next blow will carry it.'); return true; } for (const f of d.fx) applyFx(p, cookFx(f, d)); removeItem(id); X.sfx?.(d.type === 'food' ? 'eat' : 'drink'); if (d.type === 'food') X.ate?.(d); if (d.raw && Math.random() < .25) { applyFx(p, ['drainSt', 3, 20]); X.toast?.('That was raw. You regret it.'); } return true; }
   if (d.type === 'ingr') { const k = S.ingr[id] || 0; S.ingr[id] = k | 1; applyFx(p, [d.fx[0], EFFECTS[d.fx[0]].buff ? 5 : 3, EFFECTS[d.fx[0]].buff ? 20 : 4]); removeItem(id); X.toast?.(`${d.name}: ${EFFECTS[d.fx[0]].n}.`); gain('alchemy', 1); return true; }
   if (d.type === 'book') { if (d.skill && !S.books[id]) { S.books[id] = 1; gain(d.skill, xpNeed(sk(d.skill)) + 1); } else S.books[id] = 1; emit('read', id); X.book?.(d); return true; }
