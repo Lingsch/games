@@ -44,13 +44,13 @@ const KIT = {
 };
 const CARRY = { vale: [crate, barrel], north: [barrel, crate], west: [jar, barrel], south: [bowl, jar], east: [orebox, crate] };
 EXTRA.push(cell => {
-  const { stat, pot, yOf } = PH; let n = 0;
+  const { stat, pot, yOf, brk } = PH; let n = 0;
   for (const b of Object.values(BUILDINGS)) { const land = landOf(b.x, b.z), kit = KIT[land], sd = hash2(b.x * .31, b.z * .17, 9); if (!kit || !b.w) continue; const s = Math.sin(b.yaw), c = Math.cos(b.yaw), dxo = b.o?.doorX ?? 0;
     const at = (lx, lz) => ({ x: b.x + lx * c + (b.d / 2 + lz) * s, z: b.z - lx * s + (b.d / 2 + lz) * c }), okY = q => Math.abs(yOf(q.x, q.z) - b.y) < .7;
     const far = land === 'west' ? 2.9 : land === 'south' ? 1.9 : 1.0;
     // one or two pieces of street furniture
-    { const q = at(-b.w / 2 - .7, far + .2); if (okY(q) && (land !== 'vale' || sd < .5)) { stat(kit[(sd * kit.length) | 0], q.x, q.z, b.yaw, .35); n++; } }
-    if (sd > .3 && kit.length > 1) { const q = at(b.w / 2 + 1.1, far + .6); if (okY(q)) { stat(kit[((sd * 7.3) % 1 * kit.length) | 0], q.x, q.z, b.yaw + (land === 'north' ? Math.PI / 2 : 0), .35); n++; } }
+    { const q = at(-b.w / 2 - .7, far + .2); if (okY(q) && (land !== 'vale' || sd < .5)) { brk(kit[(sd * kit.length) | 0], q.x, q.z, b.yaw, .35, 'furn', { owner: b.owner, land }); n++; } }
+    if (sd > .3 && kit.length > 1) { const q = at(b.w / 2 + 1.1, far + .6); if (okY(q)) { brk(kit[((sd * 7.3) % 1 * kit.length) | 0], q.x, q.z, b.yaw + (land === 'north' ? Math.PI / 2 : 0), .35, 'furn', { owner: b.owner, land }); n++; } }
     // a bench under the window, where there is room
     if (sd > .45 && b.w > 6.5 && Math.abs(-b.w * .5 + 1.6 - dxo) > 1.9) { const q = at(-b.w * .5 + 1.6, land === 'west' ? .9 : .55); if (okY(q)) { stat(bench, q.x, q.z, b.yaw, { hw: .8, hd: .24 }); const y = yOf(q.x, q.z); for (const k of [-.4, .4]) cell.objs.push({ kind: 'seat', x: q.x + c * k + s * .08, y, z: q.z - s * k + c * .08, yaw: b.yaw, r: 1.2, name: 'Bench' }); } }
     // things you can pick up: more of them by shops and inns
@@ -65,11 +65,11 @@ EXTRA.push(cell => {
   };
   const others = Object.values(BUILDINGS);
   for (const b of others) { const land = landOf(b.x, b.z), fn = FENCE[land]; if (!fn || !b.w || hash2(b.x * .7, b.z * .3, 4) < .35) continue; const s = Math.sin(b.yaw), c = Math.cos(b.yaw), side = hash2(b.x, b.z, 6) < .5 ? 1 : -1, lx = side * (b.w / 2 + 2.4), x = b.x + lx * c, z = b.z - lx * s;
-    if (Math.abs(yOf(x, z) - b.y) > .6 || others.some(o => o !== b && Math.hypot(o.x - x, o.z - z) < Math.max(o.w, o.d) / 2 + 1.5)) continue; stat(fn, x, z, b.yaw + Math.PI / 2, { hw: 2.8, hd: .25 }); n++; }
+    if (Math.abs(yOf(x, z) - b.y) > .6 || others.some(o => o !== b && Math.hypot(o.x - x, o.z - z) < Math.max(o.w, o.d) / 2 + 1.5)) continue; brk(fn, x, z, b.yaw + Math.PI / 2, { hw: 2.8, hd: .25 }, 'fence', { owner: b.owner, land }); n++; }
   // the Cinderlands have few houses, so their places are dressed by hand
   { const E = [[-1400, -1000, 9, 20, 6, 3.9], [-1720, -980, 6, 7, 0, 0], [-1330, -560, 6, 9, 0, 0]];
     for (const [cx, cz, m, r0, dr, off] of E) for (let i = 0; i < m; i++) { const a = i / m * TAU, r = r0 + (i % 3) * dr, hx = cx + Math.cos(a) * r, hz = cz + Math.sin(a) * r, fx = Math.sin(a), fz = Math.cos(a), px = hx + fx * (off + .4) + fz * 1.9, pz = hz + fz * (off + .4) - fx * 1.9;
-      if (Math.abs(yOf(px, pz) - yOf(cx, cz)) > 1.2) continue; if (i % 2) { pot(cell, px, pz, { id: `dr_east_${cx}_${i}`, make: i % 4 === 1 ? orebox : crate, big: false }); n++; } else { stat(KIT.east[i % KIT.east.length], hx + fx * (off + .6) - fz * 2.1, hz + fz * (off + .6) + fx * 2.1, a, .35); n++; } } }
+      if (Math.abs(yOf(px, pz) - yOf(cx, cz)) > 1.2) continue; if (i % 2) { pot(cell, px, pz, { id: `dr_east_${cx}_${i}`, make: i % 4 === 1 ? orebox : crate, big: false }); n++; } else { brk(KIT.east[i % KIT.east.length], hx + fx * (off + .6) - fz * 2.1, hz + fz * (off + .6) + fx * 2.1, a, .35, 'furn', { land: 'east' }); n++; } } }
   // one heavy crate by every smithy, workshop and store: too heavy to lift, but it slides if you lean on it
   cell.heavy = cell.heavy || [];
   for (const b of others) { if (!['smithy', 'workshop', 'store'].includes(b.kind)) continue; const s = Math.sin(b.yaw), c = Math.cos(b.yaw), lx = -b.w / 2 - 3.4, x = b.x + lx * c + (b.d / 2 + 3.6) * s, z = b.z - lx * s + (b.d / 2 + 3.6) * c; if (Math.abs(yOf(x, z) - b.y) > .6 || others.some(o => o !== b && Math.hypot(o.x - x, o.z - z) < Math.max(o.w, o.d) / 2 + 2)) continue; cell.heavy.push({ id: 'hv_' + b.key, x, z, x0: x, z0: z, yaw: b.yaw }); n++; }

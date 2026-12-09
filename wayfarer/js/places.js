@@ -116,6 +116,7 @@ function building(key, name, x, z, yaw, o) {
   cell.objs.push({ kind: 'door', x: door.x - s * .55, y, z: door.z - c * .55, r: 1.9, to: 'in_' + key, name, b, lock: o.lock || 0, lockId: 'd_' + key, key: o.key, owner: o.owner, hours: o.hours });
   return b;
 }
+const brk = (fn, x, z, yaw = 0, col = 0, k = 'furn', o = {}) => { (cell.brk = cell.brk || []).push({ fn, x, z, yaw, col, k, ...o }); };
 const stat = (fn, x, z, yaw = 0, col = 0, s = 1) => { const gb = cell.gb; gb.push(x, yOf(x, z) - .04, z, yaw, s); fn(gb); gb.pop(); if (col) cell.col.add(typeof col === 'number' ? { x, z, r: col, low: col < .8 } : { x, z, ...col, yaw: (col.yaw || 0) + yaw }); };
 function container(kind, loot, x, z, yaw, o = {}) { const fn = kind === 'chest' ? P.chest : kind === 'barrel' ? P.barrel : kind === 'crate' ? P.crate : kind === 'sack' ? P.sack : kind === 'drawers' ? P.drawers : kind === 'cupboard' ? P.cupboard : P.crate;
   const c = o.cell || cell, gb = c.gb; gb.push(x, (o.y ?? c.hgt(x, z)) - .02, z, yaw); fn(gb); gb.pop(); c.col.add({ x, z, r: kind === 'chest' || kind === 'drawers' || kind === 'cupboard' ? .55 : .4, low: true });
@@ -254,7 +255,7 @@ function buildHollin() {
   C('cotD', 'The Widow\'s Cottage', -18, 16, Math.PI / 2, { w: 6, d: 5.5, wall: 0xe8e8e0, owner: 'nobody', lock: 2, shut: 0x5a5a68, smoke: false });
   stat(P.well, cx, cz, 0, 1.3); cell.objs.push({ kind: 'well', x: cx, y: f.y, z: cz, r: 2.4, name: 'Hollin Well' });
   stat(P.waystone, cx + 8, cz + 3, -1, 1.3); cell.objs.push({ kind: 'waystone', x: cx + 8, y: f.y, z: cz + 3, r: 2.6, name: 'Little Hollin Waystone', id: 'hollin' });
-  for (const [dx, dz, L, ry] of [[-9, -12, 5, 0], [9, -14, 5, .2], [-10, 10, 4, 1.2], [10, 20, 4, 1.4]]) stat(g => P.fence(g, L), cx + dx, cz + dz, ry, { hw: L / 2, hd: .12, low: true });
+  for (const [dx, dz, L, ry] of [[-9, -12, 5, 0], [9, -14, 5, .2], [-10, 10, 4, 1.2], [10, 20, 4, 1.4]]) brk(g => P.fence(g, L), cx + dx, cz + dz, ry, { hw: L / 2, hd: .12 }, 'fence');
   lamp(cx + 5, cz - 6, 2); lamp(cx - 6, cz + 5, -1); lamp(cx + 24, cz + 1, 1.6);
   for (let i = 0; i < 6; i++) stat(PR_stamp('apple'), cx - 30 + (i % 3) * 5, cz - 22 + Math.floor(i / 3) * 6, i, .3);
   cell.spots.hollin = { x: cx, z: cz };
@@ -270,11 +271,11 @@ function farm(key, name, fk, crop, owner, o = {}) {
   const gb = cell.gb; gb.push(f.x - 8, f.y - .1, f.z + 9, Math.PI / 2); house(gb, { w: 7, d: 6, style: 'log', roof: 0xb8482f, chimney: false, win: 0, h: 3.2, gable: true, door: 0x7a4a2a }); gb.pop(); cell.col.add({ x: f.x - 8, z: f.z + 9, hw: 3.3, hd: 3.8 });
   if (crop) { const px = f.x + 8, pz = f.z; paintGround(px, pz, 9, 9, 0, 0xa8825a, 1); let n = 0; for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) if ((i + j * 2 + 50) % (crop === 'wheat' ? 1 : 2) === 0) addPlant(crop, px + i * 2.4 + (j % 2) * .6, pz + j * 2.4, `${key}_${n++}`, owner);
     for (let i = -3; i <= 3; i++) { const x = px + i * 2.4; gb.box(.7, .2, 17.6, { p: [x, hgt(x, pz) + .03, pz], col: [0x7a5a3a, 0x9a7650] }); }
-    if (crop === 'wheat') for (let i = -7; i <= 7; i++) for (let j = -7; j <= 7; j++) { const x = px + i * 1.2 + hash2(i, j, 3) * .5, z = pz + j * 1.2 + hash2(i, j, 4) * .5; gb.cone(.34, 1 + hash2(i, j, 5) * .35, 5, { p: [x, hgt(x, z) + .5, z], col: [0xa8862e, 0xf2da72], sway: .1 }); }
-    else for (let i = -3; i <= 3; i++) for (let j = -7; j <= 7; j++) { const x = px + i * 2.4 + (hash2(i, j, 6) - .5) * .3, z = pz + j * 1.2 + .6; gb.cone(.2, .34, 5, { p: [x, hgt(x, z) + .3, z], col: [0x3f8a3a, 0x8ad050], sway: .05 }); }
-    for (const [dx, dz, L, ry] of [[0, -10.5, 20, 0], [0, 10.5, 20, 0], [10.5, 0, 20, Math.PI / 2]]) stat(g => { for (let k = 0; k < L / 4; k++) { g.push(-L / 2 + 2 + k * 4, 0, 0); P.fence(g, 4); g.pop(); } }, px + dx, pz + dz, ry, { hw: L / 2, hd: .12, low: true });
-    stat(P.scarecrow, px + 2, pz - 2, .4, .2); }
-  stat(PR_stamp('hay'), f.x - 2, f.z + 12, 0, 1.2); stat(PR_stamp('hay'), f.x - 4.6, f.z + 13.5, 1, 1.2); container('barrel', 'barrel', f.x - 12.5, f.z - 2, 0, { owner }); container('sack', 'sack', f.x - 4.2, f.z + 6.2, 0, { owner }); container('crate', 'crate', f.x - 4.4, f.z + 7.5, .3, { owner });
+    if (crop === 'wheat') for (let ci = -2; ci <= 2; ci++) for (let cj = -2; cj <= 2; cj++) brk(g => { for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) { const I = ci * 3 + i, J = cj * 3 + j; g.cone(.34, 1 + hash2(I, J, 5) * .35, 5, { p: [i * 1.2 + hash2(I, J, 3) * .5, .5, j * 1.2 + hash2(I, J, 4) * .5], col: [0xa8862e, 0xf2da72], sway: .1 }); } }, px + ci * 3.6, pz + cj * 3.6, 0, 0, 'crop', { owner, give: 'i_wheat', r: 1.9 });
+    else for (let i = -3; i <= 3; i++) for (let cj = -2; cj <= 2; cj++) brk(g => { for (let j = -1; j <= 1; j++) g.cone(.2, .34, 5, { p: [(hash2(i, cj * 3 + j, 6) - .5) * .3, .3, j * 1.2 + .6], col: [0x3f8a3a, 0x8ad050], sway: .05 }); }, px + i * 2.4, pz + cj * 3.6, 0, 0, 'crop', { owner, give: 'f_turnip', r: 1.5 });
+    for (const [dx, dz, L, ry] of [[0, -10.5, 20, 0], [0, 10.5, 20, 0], [10.5, 0, 20, Math.PI / 2]]) for (let k = 0; k < L / 4; k++) { const lx = -L / 2 + 2 + k * 4; brk(g => P.fence(g, 4), px + dx + Math.cos(ry) * lx, pz + dz - Math.sin(ry) * lx, ry, { hw: 2, hd: .12 }, 'fence', { owner }); }
+    brk(P.scarecrow, px + 2, pz - 2, .4, .2, 'crow', { owner }); }
+  brk(PR_stamp('hay'), f.x - 2, f.z + 12, 0, 1.2, 'hay', { owner }); brk(PR_stamp('hay'), f.x - 4.6, f.z + 13.5, 1, 1.2, 'hay', { owner }); container('barrel', 'barrel', f.x - 12.5, f.z - 2, 0, { owner }); container('sack', 'sack', f.x - 4.2, f.z + 6.2, 0, { owner }); container('crate', 'crate', f.x - 4.4, f.z + 7.5, .3, { owner });
   cell.spots[key] = { x: f.x, z: f.z, px: f.x + 8, pz: f.z };
 }
 function buildCountry() {
@@ -733,7 +734,7 @@ function buildPlot() {
 }
 // other modules (the north) build into the same map: they push a builder here and get the helpers below
 export const EXTRA = [];
-export const PH = { building: (...a) => building(...a), stat: (...a) => stat(...a), container: (...a) => container(...a), placeItem: (...a) => placeItem(...a), lamp: (...a) => lamp(...a), pot: (...a) => pot(...a), later: (...a) => later(...a), laterGB: (...a) => laterGB(...a), get P() { return P; }, get TILE() { return TILE; }, DARKW, WOOD, STONE, flat: k => flat(k), yOf: (x, z) => yOf(x, z), GB, get M() { return M; }, shade: (...a) => shade(...a) };
+export const PH = { building: (...a) => building(...a), brk: (...a) => brk(...a), stat: (...a) => stat(...a), container: (...a) => container(...a), placeItem: (...a) => placeItem(...a), lamp: (...a) => lamp(...a), pot: (...a) => pot(...a), later: (...a) => later(...a), laterGB: (...a) => laterGB(...a), get P() { return P; }, get TILE() { return TILE; }, DARKW, WOOD, STONE, flat: k => flat(k), yOf: (x, z) => yOf(x, z), GB, get M() { return M; }, shade: (...a) => shade(...a) };
 export function buildPlaces(vale) {
   cell = vale; cell.gb = new GB(); cell.spots = {}; cell.lamps = []; cell.fires = []; cell.emit = []; cell.plat = []; cell.graves = [];
   buildHalwick(); buildHollin(); buildCountry(); buildPlot(); for (const f of EXTRA) f(cell);
