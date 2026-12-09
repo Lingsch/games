@@ -6,14 +6,17 @@
 export const SKILLS = {
   // combat
   blade: { n: 'Blade', g: 'Combat', d: 'Swords and knives.', perks: ['Third strike in a chain hits harder', 'Power attacks can disarm', 'Sneak attacks with knives strike six-fold', 'Every fifth hit is a sure critical'] },
-  hafted: { n: 'Axe and Mace', g: 'Combat', d: 'Axes, maces and hammers.', perks: ['Power attacks stagger', 'Hits ignore a quarter of armor', 'Staggered foes take half again', 'Power attacks knock foes flat'] },
+  axe: { n: 'Axe', g: 'Combat', d: 'War axes and felling axes. Wide cuts, and wood.', perks: ['Wide cuts hit a third harder', 'Hits open a wound that bleeds', 'Trees fall twice as fast, and any hit splits a raised shield', 'Staggered foes take half again'] },
+  mace: { n: 'Mace', g: 'Combat', d: 'Maces, hammers and mauls. Armour is a suggestion.', perks: ['Power attacks stagger', 'Hits ignore a quarter of armor', 'Staggered foes take half again', 'Power attacks knock foes flat'] },
   spear: { n: 'Spear', g: 'Combat', d: 'Spears and staves. The Varr hunt with nothing else.', perks: ['Longer reach', 'Thrusts pierce to a second foe', 'Braced: charging beasts take double', 'Thrusts cannot be blocked'] },
   archery: { n: 'Archery', g: 'Combat', d: 'Bows, the way the Long Watch drills it.', perks: ['Steadier draw', 'Arrows can be recovered more often', 'Full draws stagger', 'A full draw from hiding strikes three-fold'] },
   block: { n: 'Block', g: 'Combat', d: 'Shields, and parrying without one.', perks: ['Blocking costs less stamina', 'A timed block staggers the attacker', 'Block arrows', 'Shield bash knocks foes flat'] },
   heavy: { n: 'Heavy Armor', g: 'Combat', d: 'Plate and mail.', perks: ['Heavy armor weighs half when worn', 'Less stagger when struck', 'Heavy armor weighs nothing when worn', 'A tenth of melee harm rebounds'] },
   light: { n: 'Light Armor', g: 'Combat', d: 'Hide, leather and Varr ironbark.', perks: ['Stamina returns faster', 'Light armor weighs nothing when worn', 'A tenth chance to slip a blow', 'Half again the armor in a full set'] },
   // magic
-  elem: { n: 'Elementalism', g: 'Magic', d: 'Fire, frost, storm and stone: the art that made the Grael.', perks: ['Apprentice spells', 'Journeyman spells', 'Expert spells', 'Elemental spells cost a third less'] },
+  blast: { n: 'Blasting', g: 'Magic', d: 'Elementalism thrown from the hand: bolts, shards and bursts, at a distance.', perks: ['Apprentice spells', 'Journeyman spells', 'Expert spells', 'Blasts cost a third less'] },
+  touch: { n: 'Touch', g: 'Magic', d: 'Elementalism laid on with the hand: more harm than a bolt, and you have to be there to do it.', perks: ['Apprentice spells', 'Journeyman spells', 'Expert spells', 'Touch spells cost a third less'] },
+  shaping: { n: 'Shaping', g: 'Magic', d: 'Elementalism that moves the world: walls of fire, wind, shaken ground, stone skin, and things woken out of rock and flame.', perks: ['Apprentice spells', 'Journeyman spells', 'Expert spells', 'Shapings cost a third less'] },
   druid: { n: 'Druidry', g: 'Magic', d: 'Beast, thorn and growth: the art that made the Varr, who remember the leash.', perks: ['Apprentice spells', 'Journeyman spells', 'Expert spells', 'Called beasts stay twice as long'] },
   necro: { n: 'Necromancy', g: 'Magic', d: 'The dead. The first article of the Fourfold Law forbids it, everywhere, to everyone.', perks: ['Apprentice spells', 'Journeyman spells', 'Expert spells', 'The raised do not crumble with time'] },
   lamp: { n: 'Lamplight', g: 'Magic', d: 'Mending, warding and light, as the Lantern-bearers teach it.', perks: ['Apprentice spells', 'Journeyman spells', 'Expert spells', 'Your light burns the dead that touch it'] },
@@ -46,19 +49,19 @@ export const PEOPLES = {
   varr: { n: 'Varr', d: 'Horned beast-folk, bred by the druids for war and left behind when it was over. They remember the leash and do not forgive it.', hp: 105, mp: 40, st: 120,
     sk: { athletics: 10, spear: 10, forage: 5, sneak: 5, druid: -5 }, power: { n: 'Bloodhowl', d: 'Once a day: a fifth more harm from your blows for twelve seconds.' } },
   grael: { n: 'Grael', d: 'Stone-born, children of the elementalists\' war golems, with a little fire still in their chests. Slow to anger. Slower to stop.', hp: 125, mp: 50, st: 90,
-    sk: { heavy: 10, smith: 10, block: 5, hafted: 5, acrobatics: -5 }, power: { n: 'Stoneform', d: 'Once a day: turn to stone for eight seconds and take two fifths less harm.' } },
+    sk: { heavy: 10, smith: 10, block: 5, mace: 5, acrobatics: -5 }, power: { n: 'Stoneform', d: 'Once a day: turn to stone for eight seconds and take two fifths less harm.' } },
   sallow: { n: 'Sallow', d: 'Once the necromancers\' thralls. When their masters died they woke up, and have been trying to remember who they were ever since. Outlawed, in most places.', hp: 90, mp: 90, st: 90,
     sk: { necro: 10, sneak: 10, illusion: 5, alchemy: 5, speech: -5 }, power: { n: 'Borrowed Breath', d: 'Once a day: draw the breath out of a foe, harming it and healing a quarter of your health.' }, outcast: true },
 };
 export const CALLINGS = {
   sellsword: { n: 'Sellsword', d: 'Paid to stand in front.', maj: ['blade', 'block', 'heavy', 'athletics', 'smith'], kit: ['w_sword_iron', 'sh_round', 'a_jerkin', 'p_heal', 'p_heal'], spells: [] },
   longwatch: { n: 'Longwatch', d: 'An archer who was taught to wait.', maj: ['archery', 'light', 'sneak', 'forage', 'athletics'], kit: ['w_bow_iron', ['arrow_iron', 40], 'w_dagger_iron', 'a_jerkin', 'p_heal'], spells: [] },
-  lantern: { n: 'Lantern-bearer', d: 'Carries a light and a mace, and uses both.', maj: ['lamp', 'hafted', 'block', 'heavy', 'speech'], kit: ['w_mace_iron', 'sh_round', 'a_jerkin', 'lantern', 'p_heal'], spells: ['mend', 'lantern'] },
-  elementalist: { n: 'Elementalist', d: 'One of the three old arts, kept legal by keeping it small.', maj: ['elem', 'binding', 'alchemy', 'rune', 'illusion'], kit: ['w_staff', 'c_robe_blue', 'p_mana', 'p_mana', 'p_heal'], spells: ['firebolt', 'spark', 'farhand'] },
+  lantern: { n: 'Lantern-bearer', d: 'Carries a light and a mace, and uses both.', maj: ['lamp', 'mace', 'block', 'heavy', 'speech'], kit: ['w_mace_iron', 'sh_round', 'a_jerkin', 'lantern', 'p_heal'], spells: ['mend', 'lantern'] },
+  elementalist: { n: 'Elementalist', d: 'One of the three old arts, kept legal by keeping it small.', maj: ['blast', 'shaping', 'touch', 'binding', 'rune'], kit: ['w_staff', 'c_robe_blue', 'p_mana', 'p_mana', 'p_heal'], spells: ['firebolt', 'spark', 'farhand', 'burninghand', 'gust'] },
   druid: { n: 'Hedge Druid', d: 'Knows what grows where, and what answers when called.', maj: ['druid', 'spear', 'forage', 'alchemy', 'light'], kit: ['w_spear_iron', 'a_jerkin', 'p_heal', 'p_mana'], spells: ['callwolf', 'thorns'] },
   knifeshade: { n: 'Knifeshade', d: 'In and out. Preferably unnoticed.', maj: ['blade', 'sneak', 'lock', 'pick', 'acrobatics'], kit: ['w_dagger_iron', ['lockpick', 8], 'a_jerkin', 'p_heal'], spells: [] },
   gravesinger: { n: 'Grave-singer', d: 'Raises what the Law says stays down. Do not get caught.', maj: ['necro', 'illusion', 'sneak', 'speech', 'blade'], kit: ['w_dagger_iron', 'c_robe_grey', 'p_mana', 'p_mana'], spells: ['bonespear', 'raiseskel', 'hush'] },
-  journeyman: { n: 'Journeyman', d: 'A little of every trade, and a hammer for arguments.', maj: ['smith', 'leather', 'cooking', 'speech', 'hafted'], kit: ['w_mace_iron', 'a_jerkin', 't_pick', 'f_bread', 'f_bread', 'p_heal'], spells: [] },
+  journeyman: { n: 'Journeyman', d: 'A little of every trade, and a hammer for arguments.', maj: ['smith', 'leather', 'cooking', 'speech', 'mace'], kit: ['w_mace_iron', 'a_jerkin', 't_pick', 'f_bread', 'f_bread', 'p_heal'], spells: [] },
 };
 
 // ---------- effects ----------
@@ -247,7 +250,7 @@ BK('b_gilt', 'Notice: The Gilt Band', 'Varro Gilt is dead and his raiders still 
 BK('sb_blade', 'The Third Cut', 'A fencing master\'s notes. Mostly about feet.', { skill: 'blade' }); BK('sb_archery', 'Long Watch Drill Book', 'Breathe out. Loose. Do it nine thousand more times.', { skill: 'archery' });
 BK('sb_smith', 'Kilnlands Tempering', 'The Grael do not quench. They wait.', { skill: 'smith' }); BK('sb_alchemy', "Granny's Receipts", 'If it is blue and grows on a grave, do not put it in soup. Usually.', { skill: 'alchemy' });
 BK('sb_sneak', 'Soft Shoes', 'The trick is not to be quiet. The trick is to sound like something that belongs.', { skill: 'sneak' }); BK('sb_lock', 'Pins and Patience', 'Every lock is a conversation. Most of them want to be talked into it.', { skill: 'lock' });
-BK('sb_elem', 'Fire, Mostly', 'Stone listens. Frost waits. Storm hurries. Fire just wants out.', { skill: 'elem' }); BK('sb_lamp', 'The Bearer\'s Primer', 'A light is a promise that someone is still here.', { skill: 'lamp' });
+BK('sb_elem', 'Fire, Mostly', 'Stone listens. Frost waits. Storm hurries. Fire just wants out.', { skill: 'blast' }); BK('sb_lamp', 'The Bearer\'s Primer', 'A light is a promise that someone is still here.', { skill: 'lamp' });
 BK('sb_necro', 'Marginalia (no title)', 'The dead are not gone. They are waiting to be asked. The Law forbids the asking.', { skill: 'necro', illegal: 1 }); BK('sb_speech', 'Odda\'s Rules of Haggling', 'Rule one: walk away. Rule two: come back.', { skill: 'speech' });
 BK('sb_rune', 'Five Cuts', 'Flame, Wind, Stone, Blood, Star. Older than any school. Luckluster made its fortune on them.', { skill: 'rune' }); BK('sb_druid', 'What the Hedge Knows', 'Call softly. Whatever answers has its own plans.', { skill: 'druid' });
 
@@ -480,3 +483,18 @@ MOBS.titanking = { n: 'The Titan King', model: ['human', { people: 'grael', skin
 MOBS.warengine = { n: 'The War-Engine', model: ['human', { kind: 'skeleton', skin: 0x5a3a2a, iris: '#ffb060', h: 2.1, girth: 2.3 }, { weapon: 'w_hammer_steel' }], lvl: 16, hp: 620, dmg: 21, spd: 3.6, ai: 'melee', summons: 'magmaling', named: 1, loot: [['gem_star', 1, 2], ['gold', 1, 200]] };
 MOBS.manytitan = { n: 'The Many-Headed Titan', model: ['human', { people: 'grael', skin: 0x4a2a20, iris: '#ff6a1a', h: 3, girth: 2.8, top: 0x2a1a10, outfit: 'rags' }, {}], lvl: 20, hp: 1400, dmg: 30, spd: 3.8, ai: 'melee', summons: 'hydrahead', named: 1, loot: [['gem_star', 1, 4], ['gold', 1, 500]] };
 M('x_sagaletter', 'A Sealed Letter', 0, .1, { quest: 1, d: 'Somebody else\'s words, folded small. Deliver it.' });
+
+// ---------- skills broken down (Build 7.4): axes and maces are their own skills; elementalism is three ----------
+for (const id in ITEMS) { const d = ITEMS[id]; if (d.sk === 'hafted') d.sk = d.wtype === 'axe' ? 'axe' : 'mace'; }
+{ const SCH = { spark: 'blast', firebolt: 'blast', frost: 'blast', fireball: 'blast', humbolt: 'blast', stoneskin: 'shaping', firespirit: 'shaping', golem: 'shaping' }; for (const k in SPELLS) if (SPELLS[k].sch === 'elem') SPELLS[k].sch = SCH[k] || 'blast'; }
+Object.assign(SPELLS, {
+  burninghand: { n: 'Burning Hand', sch: 'touch', tier: 0, cost: 12, kind: 'touch', dmg: 24, el: 'fire', col: [1, .5, .15], fx: [['burn', 4, 4]], d: 'Lay a burning hand on what is in front of you. Close work.' },
+  frostgrasp: { n: 'Frost Grasp', sch: 'touch', tier: 0, cost: 13, kind: 'touch', dmg: 18, el: 'frost', col: [.7, .9, 1], grip: 2, d: 'A cold grip. Two of these freeze almost anything solid.' },
+  shockgrip: { n: 'Storm Grip', sch: 'touch', tier: 1, cost: 26, kind: 'touch', dmg: 38, el: 'storm', col: [.8, .8, 1], stag: 1.2, d: 'Take hold and let the storm through. It staggers what it does not kill.' },
+  emberheart: { n: 'Ember Heart', sch: 'touch', tier: 2, cost: 48, kind: 'touch', dmg: 70, el: 'fire', col: [1, .4, .1], fx: [['burn', 8, 6]], stag: .8, d: 'Put your hand through the fire in your own chest and give it to somebody else.' },
+  firewall: { n: 'Wall of Flame', sch: 'shaping', tier: 0, cost: 18, kind: 'wall', col: [1, .5, .15], d: 'A line of fire across the ground in front of you. Outdoors only; rain puts it out.' },
+  gust: { n: 'Gust', sch: 'shaping', tier: 0, cost: 12, kind: 'gust', dmg: 4, el: 'storm', col: [.85, .95, 1], d: 'Wind from your hands: throws back what is in front of you, and blows out fires.' },
+  quake: { n: 'Shaken Ground', sch: 'shaping', tier: 1, cost: 32, kind: 'area', area: 7, dmg: 16, el: 'phys', col: [.7, .6, .45], quake: 1.4, d: 'Stamp, and everything near you loses its feet.' },
+  icebridge: { n: 'Still Water', sch: 'shaping', tier: 1, cost: 30, kind: 'area', area: 9, dmg: 6, el: 'frost', col: [.7, .9, 1], grip: 3, d: 'Cold poured outward. Whatever is wet near you is frozen where it stands.' },
+});
+export const ELEMENTAL = ['blast', 'touch', 'shaping'];

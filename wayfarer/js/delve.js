@@ -21,6 +21,7 @@ import { dungeon } from './seadungeons.js';
 
 const S4 = 4;
 export const DELVE = {
+  toll: { name: 'Under the Old Toll-House', theme: 'stone', floors: 1, R: 3, mobs: ['rat', 'rat', 'skeleton'], mini: ['skeleton', 'The Toll-Keeper'], tutorial: 1, fix: [['entry', 'open'], ['fight', 'lever'], ['trap', 'key'], ['puzzle', 'brazier'], ['puzzle', 'block'], ['rest', 'open'], ['vault', 'open'], ['darts', 'lever'], ['mini', 'none']] },
   catacombs: { name: 'The Catacombs', theme: 'stone', floors: 1, R: 3, mobs: ['skeleton', 'risen', 'rat', 'skelarcher'], mini: ['skeleton', 'The Sexton Who Stayed'] },
   mines: { name: 'The Old Workings', theme: 'stone', floors: 1, R: 3, mobs: ['spider', 'rat', 'bandit', 'bigspider'], mini: ['bigspider', 'The Shaft-Mother'] },
   ossuary: { name: 'The Ossuary', theme: 'dead', floors: 2, R: 3, mobs: ['skeleton', 'cultist', 'risen', 'skelarcher', 'chanter'], mini: ['wraith', 'The Third Article'] },
@@ -73,8 +74,8 @@ function layout(id, f) {
   const order = []; for (let ry = 0; ry < Rn; ry++) for (let a = 0; a < Rn; a++) order.push([ry % 2 ? Rn - 1 - a : a, ry]);
   const meta = { gates: [], rooms: [], N }, beats = BEATS.slice(), sh = (rnd() * beats.length) | 0;
   order.forEach(([rx, ry], k) => { const i0 = rx * 8, j0 = ry * 8, nx = order[k + 1]; let gt = 'none';
-    if (nx) { gt = k === 0 ? 'open' : GATES[(k + ((rnd() * 3) | 0) + f * 2) % GATES.length]; }
-    const beat = k === 0 ? 'entry' : k === n - 1 ? (last ? 'mini' : 'last') : gt === 'block' || gt === 'brazier' ? 'puzzle' : beats[(k + sh) % beats.length];
+    if (nx) { gt = k === 0 ? 'open' : GATES[(k + ((rnd() * 3) | 0) + f * 2) % GATES.length]; if (D.fix) gt = D.fix[k][1]; }
+    const beat = D.fix ? D.fix[k][0] : k === 0 ? 'entry' : k === n - 1 ? (last ? 'mini' : 'last') : gt === 'block' || gt === 'brazier' ? 'puzzle' : beats[(k + sh) % beats.length];
     const t = TPL[beat]; for (let b = 0; b < 7; b++) for (let a = 0; a < 7; a++) g[j0 + 1 + b][i0 + 1 + a] = t[b][a];
     const put = (a, b, ch) => { g[j0 + 1 + b][i0 + 1 + a] = ch; };
     if (nx) { const hz = nx[1] === ry, di = hz ? (nx[0] > rx ? i0 + 8 : i0) : i0 + 4, dj = hz ? j0 + 4 : j0 + 8; g[dj][di] = gt === 'open' ? '.' : 'G'; if (gt !== 'open') meta.gates.push({ k, i: di, j: dj, type: gt, hz });
@@ -116,6 +117,7 @@ function buildFloor(id, f) {
     if (ch === '>') { c.spots.down = { x, z: z + 1.6 }; stairMesh(gb, x, z - 1.2, false); c.objs.push({ kind: 'door', x, y: 0, z: z - 1.2, r: 1.8, to: f === D.floors ? id : `${id}_d${f + 1}`, back: f === D.floors ? ent.back : undefined, name: f === D.floors ? 'Down, to the heart of it' : 'Down', delve: id, deep: f === D.floors }); c.fires.push({ x, y: 2, z: z - 1, c: [.7, .85, 1] }); }
   });
   if (ent.cell !== 'vale') { const d = c.objs.find(o => o.kind === 'door' && o.name === 'Out'); if (d) { d.to = ent.cell; d.at = ent.back; } }
+  if (D.tutorial) { const i = c.objs.findIndex(o => o.kind === 'door' && o.name === 'Out'); if (i >= 0) { const o = c.objs[i]; c.objs[i] = { kind: 'touch', id: 'tollhole', x: o.x, y: 0, z: o.z, r: 1.8, name: 'Where You Fell In', verb: 'Look up', act: () => X.toast?.('A ragged hole, far overhead, and rain coming through it. Not that way.') }; } const dn = c.objs.find(o => o.delve); if (dn) { dn.to = 'vale'; dn.out = { x: 2, z: 74, yaw: Math.PI }; dn.name = 'Daylight'; dn.deep = true; dn.tut = 1; } c.meta = meta; c.px = px; c.pz = pz; }
   c.dv = things; c.dvId = cid; c.dvOf = id; c.dvFloor = f;
   for (const b of things.blades) { const m = bladeMesh(); m.position.set(b.x, 4.3, b.z); m.rotation.y = b.hz ? 0 : Math.PI / 2; c.group.add(m); b.m = m; }
   for (const q of things.crumble) { const m = mk(g => g.box(3.9, 1.2, 3.9, { p: [0, -.62, 0], col: [0x0a0a0c, 0x1a1a1e] })); m.position.set(q.x, .1, q.z); m.visible = false; c.group.add(m); q.m = m; }
@@ -140,7 +142,7 @@ X.cellRedirect = (id, at) => { const D = DELVE[id]; if (!D) return null; const f
 on('enter', () => { const c = G.cell, p = G.player; if (!c?.dv) return; if (c.cameUp && c.spots.down) { p.x = c.spots.down.x; p.z = c.spots.down.z; p.yaw = 0; } c.cameUp = false;
   for (const e of G.ents) { if (e === p || !e.dkey || !e.dkey.startsWith(c.id + '_m')) continue; const i = +e.dkey.slice((c.id + '_m').length), m = c.mobs[i]; if (!m || e.dvDone) continue; e.dvDone = 1; const k = Math.max(1, 1 + ((S.lvl || 1) - (e.lvl || e.def?.lvl || 1)) * .08) * (m.mini ? 2.6 : 1); e.hpMax = Math.round(e.hpMax * k); e.hp = e.hpMax; if (m.mini) { e.name = m.mini; e.mini = 1; } }
   for (const g of c.dv.gates) { g.m.position.y = g.open ? 4.2 : 0; g.rise = null; } });
-{ const d0 = X.doorBlock; X.doorBlock = o => { if (d0?.(o)) return true; if (o.to && /_d\d$/.test(o.to) && o.at?.up) { const t = G.cells[o.to]; if (t) t.cameUp = true; else X._dvUp = o.to; } if (o.delve && o.deep) { const c = G.cell, boss = G.ents.find(e => e.mini && !e.dead); if (boss) { X.toast?.(`${boss.name} stands between you and the stair.`, 'warn'); X.sfx?.('deny'); return true; } (S.world.delved = S.world.delved || {})[o.delve] = 1; X.toast?.('From now on, the door outside will bring you straight here.', 'quest'); } return false; }; }
+{ const d0 = X.doorBlock; X.doorBlock = o => { if (d0?.(o)) return true; if (o.to && /_d\d$/.test(o.to) && o.at?.up) { const t = G.cells[o.to]; if (t) t.cameUp = true; else X._dvUp = o.to; } if (o.delve && o.deep) { const c = G.cell, boss = G.ents.find(e => e.mini && !e.dead); if (boss) { X.toast?.(`${boss.name} stands between you and the stair.`, 'warn'); X.sfx?.('deny'); return true; } if (o.tut) { X.tutDone?.(); return false; } (S.world.delved = S.world.delved || {})[o.delve] = 1; X.toast?.('From now on, the door outside will bring you straight here.', 'quest'); } return false; }; }
 on('enter', () => { const c = G.cell; if (c?.dv && X._dvUp === c.id) { X._dvUp = null; const p = G.player; if (c.spots.down) { p.x = c.spots.down.x; p.z = c.spots.down.z; p.yaw = 0; } } });
 // ---------- the moving parts ----------
 function tick(dt) { const c = G.cell, T = c?.dv, p = G.player; if (!T || !p || p.dead) return; const st = dv(c.dvId), t = G.time, lv = S.lvl || 1;

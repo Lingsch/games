@@ -16,7 +16,7 @@ import { Q } from './quests.js';
 import { HOUSES, JOBS, houseTopics } from './work.js';
 
 const { topic, flag, setFlag, pay } = Q;
-const magic = () => Math.max(...['elem', 'druid', 'necro', 'lamp', 'illusion', 'binding'].map(k => R.sk(k)));
+const magic = () => Math.max(...['blast', 'touch', 'shaping', 'druid', 'necro', 'lamp', 'illusion', 'binding'].map(k => R.sk(k)));
 const LEAD = (n, x) => `${n}. ${x}`;
 Object.assign(HOUSES, {
   cellar: { n: 'the Cellar Ring', boss: 'mags', ask: 'Any work for clever hands?', ranks: ['Pocket', 'Cutpurse', 'Night-Key', 'Keeper'], ok: () => R.sk('sneak') >= 15 || R.sk('lock') >= 15 || R.sk('pick') >= 15,
