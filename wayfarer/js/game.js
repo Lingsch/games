@@ -322,7 +322,7 @@ X.smashPot = smashPot;
 let gliderMesh = null;
 function toggleGlide(p, quiet) {
   if (p.glide) { p.glide = false; X.sfx?.('ui'); return true; }
-  if (!G.cell.outdoor) { if (!quiet) X.toast?.('Not in here. It wants sky.', 'warn'); return false; }
+  if (!G.cell.outdoor && !G.cell.far) { if (!quiet) X.toast?.('Not in here. It wants sky.', 'warn'); return false; }
   if (p.grounded || p.swim || p.ride || p.boat || p.dead) { if (!quiet) X.toast?.('Jump off something high, then jump again in the air.'); return false; }
   if (p.st < 2) { if (!quiet) X.toast?.('Not enough breath left to hold it.', 'warn'); return false; }
   p.glide = true; p.glideD = 0; X.sfx?.('equip');
@@ -351,7 +351,7 @@ export const ridePaid = () => !!S.world.flags.freeRides || !!S.world.flags.ownTh
 export function ponySync() { const s = PONY(), w = S.world.pony; if (!s) return; if (w && (w.day === dayOf() || S.world.flags.ownThursday)) { s.x = w.x; s.z = w.z; } else { s.x = s.hx; s.z = s.hz; } }
 function rideUp(e) {
   if (e.mk === 'horse_wild') return X.tame?.(e); const p = G.player; if (e.ai?.tgt || e.ai?.alertT > 0 || e.kbT > 0) { X.toast?.('He is not having it. Something has spooked him.', 'warn'); X.sfx?.('deny'); return; }
-  if (p.swim || !G.cell.outdoor) return; if (e.mk === 'pony' && !ridePaid() && ownerAlive('dapple')) commit('theft', 40);
+  if (p.swim || (!G.cell.outdoor && !G.cell.far)) return; if (e.mk === 'pony' && !ridePaid() && ownerAlive('dapple')) commit('theft', 40);
   p.ride = e; e.ridden = true; p.sneak = false; p.x = e.x; p.z = e.z; p.yaw = e.yaw; p.vx = p.vz = 0; G.camBack = G.camDist; G.camDist = Math.max(G.camDist, 7); G.fishing = null; G.lockOn = null; X.sfx?.('land');
   if (!S.world.flags.rideHint) { S.world.flags.rideHint = 1; X.toast?.(`${e.name} allows it. Horses stop at deep water, and for very little else.`); }
 }
@@ -377,7 +377,7 @@ X.whistle = () => {
 let tPony = 0;
 function rideFrame(dt) {
   const p = G.player, e = p.ride;
-  if (e) { if (e.gone || e.dead || p.dead || p.swim || !G.cell.outdoor) { getDown(true); return; } e.x = p.x; e.z = p.z; e.y = p.y; e.yaw = p.yaw; e.an.speed = p.an.speed; if (e.mk === 'pony') { const s = PONY(); if (s) { s.x = p.x; s.z = p.z; } } }
+  if (e) { if (e.gone || e.dead || p.dead || p.swim || (!G.cell.outdoor && !G.cell.far)) { getDown(true); return; } e.x = p.x; e.z = p.z; e.y = p.y; e.yaw = p.yaw; e.an.speed = p.an.speed; if (e.mk === 'pony') { const s = PONY(); if (s) { s.x = p.x; s.z = p.z; } } }
   tPony -= dt; if (tPony > 0) return; tPony = 2;
   if (e) { if (e.mk === 'pony') S.world.pony = { x: +p.x.toFixed(1), z: +p.z.toFixed(1), day: dayOf() }; return; }
   const w = S.world.pony; if (!w || w.day === dayOf() || !G.cell.outdoor || S.world.flags.ownThursday) return;

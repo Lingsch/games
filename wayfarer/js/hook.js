@@ -25,15 +25,17 @@ let vine = null, cd = 0;
 function vineMesh(c) { if (vine && vine.parent !== c.group) { vine.parent?.remove(vine); vine = null; } if (!vine) { const g = new GB(); g.cyl(.035, .035, 1, 5, { p: [0, .5, 0], col: [0x3a7a2a, 0x6ab84a] }); vine = g.mesh(c.outdoor ? M.world : M.worldIn); vine.frustumCulled = false; c.group.add(vine); } return vine; }
 const UP = new THREE.Vector3(0, 1, 0), DIR = new THREE.Vector3();
 function drawVine(c, ax, ay, az, bx, by, bz) { const v = vineMesh(c); DIR.set(bx - ax, by - ay, bz - az); const L = DIR.length() || .01; v.visible = true; v.position.set(ax, ay, az); v.scale.set(1, L, 1); v.quaternion.setFromUnitVectors(UP, DIR.multiplyScalar(1 / L)); }
-function target(p, c) { const yaw = p.yaw, fx = Math.sin(yaw), fz = Math.cos(yaw); let best = null, bs = 1e9; const tryT = (t, d, a, w) => { const sc = d * (1 + a * 1.5) * w; if (sc < bs) { bs = sc; best = t; } };
+const reach = () => S.world?.far?.means?.shot ? 32 : 20;
+function target(p, c) { const RANGE = reach(), yaw = p.yaw, fx = Math.sin(yaw), fz = Math.cos(yaw); let best = null, bs = 1e9; const tryT = (t, d, a, w) => { const sc = d * (1 + a * 1.5) * w; if (sc < bs) { bs = sc; best = t; } };
   // a foe first: the locked one, or one in front
   for (const e of G.ents) { if (e === p || e.dead || !e.ai || e.team === 'summon' || e.follower) continue; if (!(e === G.lockOn || e.hostilePC || C.hostile(e, p))) continue; const dx = e.x - p.x, dz = e.z - p.z, d = Math.hypot(dx, dz); if (d < 2.2 || d > RANGE) continue; const a = Math.abs(angDiff(yaw, Math.atan2(dx, dz))); if (a > (e === G.lockOn ? 1.2 : CONE)) continue; tryT({ ent: e, x: e.x, z: e.z, y: e.y }, d, a, e === G.lockOn ? .3 : .7); }
   if (c.outdoor) { for (const t of POSTS) { const dx = t.x - p.x, dz = t.z - p.z, d = Math.hypot(dx, dz); if (d < 3 || d > RANGE) continue; const a = Math.abs(angDiff(yaw, Math.atan2(dx, dz))); if (a <= CONE) tryT(t, d, a, .8); }
     for (const b of X.mayhemTest?.BOULDERS || []) { if (b.gone || b.roll) continue; const dx = b.x - p.x, dz = b.z - p.z, d = Math.hypot(dx, dz); if (d < 3 || d > RANGE) continue; const a = Math.abs(angDiff(yaw, Math.atan2(dx, dz))); if (a <= CONE) tryT({ x: b.x, z: b.z, y: b.y, top: b.r * 1.7, rock: true }, d, a, 1); }
     for (const q of propsNear(p.x + fx * RANGE * .5, p.z + fz * RANGE * .5, RANGE * .6)) { if (X.propType?.(q) !== 'tree' && !/^(oak|pine|birch|apple|willow|dead|jtree|palm|seapine)/.test(q.t || '')) continue; if (q.felled || S.world?.felled?.[q.id] != null) continue; const dx = q.x - p.x, dz = q.z - p.z, d = Math.hypot(dx, dz); if (d < 3.5 || d > RANGE) continue; const a = Math.abs(angDiff(yaw, Math.atan2(dx, dz))); if (a <= CONE) tryT({ x: q.x, z: q.z, y: c.hgt(q.x, q.z), top: 4.4, tree: true }, d, a, 1.1); } }
+  if (c.far) for (const t of c.hooks || []) { const dx = t.x - p.x, dz = t.z - p.z, d = Math.hypot(dx, dz); if (d < 3.5 || d > RANGE) continue; const a = Math.abs(angDiff(yaw, Math.atan2(dx, dz))); if (a <= CONE) tryT(t, d, a, 1.1); }      // anything that grows tall in a far land
   return best; }
 X.hookUse = () => { const p = G.player, c = G.cell; if (!p || !c || p.dead || p.swim || p.ride || p.boat || p.hook || p.carry) return false; if (cd > 0) return false; if (p.st < 8) { X.toast?.('Too winded to throw it.', 'warn', 'hook'); return false; }
-  const t = target(p, c); if (!t) { X.toast?.(c.outdoor ? 'Nothing for the hook to bite. Face a tree, a boulder, a hooking-post or a foe, inside forty paces.' : 'Nothing to hook in here but a foe.', '', 'hook'); return false; }
+  const t = target(p, c); if (!t) { X.toast?.(c.outdoor || c.far ? 'Nothing for the hook to bite. Face a tree, a boulder, a hooking-post or a foe, inside forty paces.' : 'Nothing to hook in here but a foe.', '', 'hook'); return false; }
   p.st -= 8; cd = .7; p.yaw = Math.atan2(t.x - p.x, t.z - p.z); p.act = { name: 'chop', t: 0, dur: .3, hitU: 2 }; X.sfx?.('swing'); S.stats.hooks = (S.stats.hooks || 0) + 1; p.glide = false;
   if (t.ent) { const e = t.ent, big = (e.def?.hp || 0) >= 140 || e.def?.named || e.def?.wall; if (!big) { p.hook = { pull: e, t: 0 }; if (e.ai) { e.ai.tgt = p; e.hostilePC = e.hostilePC || C.hostile(e, p); } X.hint?.('hookfoe', 'Hooking a foe', 'Small foes are pulled to your feet and staggered. Big ones do not move: the vine pulls you to them instead.'); return true; }
     p.hook = { tx: e.x, tz: e.z, ty: e.y + .2, ent: e, t: 0, x0: p.x, y0: p.y, z0: p.z }; return true; }
@@ -51,4 +53,4 @@ X.hookUse = () => { const p = G.player, c = G.cell; if (!p || !c || p.dead || p.
 // where they come from
 topic('kaya', 'Is there a quicker way through the jungle?', () => st('arr_south') >= 20 && !flag('gotHook'), ['You walked from the Landing? On the ground? With the snakes?', 'Here. Every warden carries one. Throw it at a tree, or one of the posts on the road with the brass rings, and hold on.', 'It is a living vine. Water it. I am not joking.'], () => { give('x_vinehook'); setFlag('gotHook', 1); });
 if (NPCS.hobb?.sells) NPCS.hobb.sells.push(['x_vinehook', 1]);
-X.hookTest = { POSTS, target };
+X.hookTest = { POSTS, target, reach };

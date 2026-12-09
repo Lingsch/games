@@ -79,6 +79,7 @@ import './farland.js';
 import './fardeep.js';
 import './farrav.js';
 import './farguild.js';
+import './fartravel.js';
 import './story.js';
 import './talk2.js';
 import './fallen.js';
