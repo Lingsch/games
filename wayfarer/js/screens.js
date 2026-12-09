@@ -12,7 +12,7 @@ import { hgt, groundCol, WH } from './world.js';
 const mapImgs = {}; const mapFrame = () => { const q = (G.cell?.outdoor ? G.player : (G.cell?.backTo || G.player)); return q && q.x < -660 && q.z < -410 ? { k: 'f', x0: -1840, z0: -1600, s: 1200 } : mapFrame0(q); }; const mapFrame0 = q => q?.z < -410 ? { k: 'n', x0: -600, z0: -1600, s: 1200 } : q?.x < -410 ? { k: 'w', x0: -1840, z0: -720, s: 1440 } : { k: 'v', x0: -WH, z0: -WH, s: 800 };
 import { BUILDINGS } from './places.js';
 
-const VERSION = 'Build 9.6';
+const VERSION = 'Build 9.7';
 const SCH = { blast: 'Blasting', touch: 'Touch', shaping: 'Shaping', druid: 'Druidry', necro: 'Necromancy', lamp: 'Lamplight', illusion: 'Illusion', binding: 'Binding' }, SCH_IC = { blast: 'flame', touch: 'hand', shaping: 'rune', druid: 'paw', necro: 'skull', lamp: 'sun', illusion: 'eye', binding: 'knot' };
 const keepScroll = (c, fn) => { const b = c.querySelector('.body'), t = b ? b.scrollTop : 0; fn(); const nb = $('modal').querySelector('.body'); if (nb) nb.scrollTop = t; };
 const row = (ic, name, right, o = {}) => `<div class="row ${o.sel ? 'sel' : ''} ${o.off ? 'off' : ''}" data-a="${o.a || 'sel'}" data-id="${o.id ?? ''}" data-k="${o.k ?? ''}">${icon(ic, o.col ? `color:${o.col}` : '')}<span class="n">${esc(name)}${o.tags || ''}${o.sub ? `<small>${o.sub}</small>` : ''}</span><span class="v">${right || ''}</span></div>`;
@@ -133,7 +133,7 @@ function talk(e, page) {
   let b = '', acts = {}, i = 0; const add = (label, fn, cls = '') => { const k = 'a' + (i++); acts[k] = fn; return `<button class="${cls}" data-a="${k}">${label}</button>`; };
   const lines = page ? page.lines : [e.greetLine]; if (page?.you) b += `<p class="say" style="opacity:.6;font-size:14px;margin-bottom:4px">You: ${esc(page.you)}</p>`; b += lines.map(l => `<p class="say">${esc(l).replace('{name}', esc(S.name))}</p>`).join(''); let bt = '';
   const lifeOn = !!X.lifeSay && !page?.opts, btns = () => [...document.querySelectorAll('#modal .chips button')], labels = () => btns().filter(x => !x.classList.contains('life')).map(x => x.textContent.trim());
-  const runSay = (r, you) => { if (!r) return; if (r.close) return close(); if (r.click) { const x = btns().find(x => r.click.test(x.textContent.trim())); if (x) x.click(); return; } talk(e, { lines: r.lines, said: 1, you }); };
+  const runSay = (r, you) => { if (!r) return; if (r.close) { close(); if (r.toast) X.toast?.(r.toast, 'quest'); return; } if (r.click) { const x = btns().find(x => r.click.test(x.textContent.trim())); if (x) x.click(); return; } talk(e, { lines: r.lines, said: 1, you }); };
   if (page?.opts) for (const o of page.opts) bt += add(esc(o.t), () => { const r = o.then?.(e); if (G.menu !== 'talk') return; talk(e, o.a ? { lines: typeof o.a === 'function' ? o.a() : o.a, opts: o.opts } : (r && r.lines ? r : null)); }, 'pri');
   else if (page && !(page.said && X.lifeSay)) bt += add('Back', () => talk(e));
   else { for (const t of qt) bt += add(esc(t.q), () => { const lines2 = typeof t.a === 'function' ? t.a() : t.a; t.then?.(e); talk(e, { lines: lines2, opts: t.opts }); }, 'pri');
@@ -147,8 +147,8 @@ function talk(e, page) {
       const stn = G.cell.objs.find(o => o.kind === 'station' && Math.hypot(o.x - e.x, o.z - e.z) < 3.2); if (stn) bt += add(`${icon('hammer')} Use the ${esc(stn.name.toLowerCase())}`, () => { close(); X.craft(stn.st, stn); });
       if (n.rumors || n.sells || n.guard) bt += add('Heard anything?', () => talk(e, { lines: [(Math.random() < .5 && X.rumor?.()) || pick(RUMORS)] }));
       if (n.guard && S.bounty > 0) bt += add('About my bounty', () => X.arrest(e));
-      if (disp < 90 && !st.flat) bt += add(`Flatter`, () => { const ok = Math.random() * 100 < 35 + R.sk('speech') * .6 - (st.tries || 0) * 12; st.tries = (st.tries || 0) + 1; if (st.tries >= 3) st.flat = dayOf(); st.disp = (st.disp || 0) + (ok ? 8 : -5); R.gain('speech', ok ? 4 : 1.5); talk(e, { lines: [ok ? pick(['Hm. Go on, then.', 'Well. That is kind of you.', 'You are not wrong.']) : pick(['Save it.', 'I have a mirror, thank you.', 'What do you want?'])] }); });
-      if (disp < 90 && S.gold >= 20) bt += add('Slip them 20 coin', () => { R.removeItem('gold', 20); st.disp = (st.disp || 0) + 10 + Math.round(R.sk('speech') * .08); R.gain('speech', 2); talk(e, { lines: [pick(['I did not see that. I did, however, feel it.', 'Friends already.'])] }); }); }
+      if (disp < 90 && !st.flat && !n.hailed) bt += add(`Flatter`, () => { const ok = Math.random() * 100 < 35 + R.sk('speech') * .6 - (st.tries || 0) * 12; st.tries = (st.tries || 0) + 1; if (st.tries >= 3) st.flat = dayOf(); st.disp = (st.disp || 0) + (ok ? 8 : -5); R.gain('speech', ok ? 4 : 1.5); talk(e, { lines: [ok ? pick(['Hm. Go on, then.', 'Well. That is kind of you.', 'You are not wrong.']) : pick(['Save it.', 'I have a mirror, thank you.', 'What do you want?'])] }); });
+      if (disp < 90 && S.gold >= 20 && !n.hailed) bt += add('Slip them 20 coin', () => { R.removeItem('gold', 20); st.disp = (st.disp || 0) + 10 + Math.round(R.sk('speech') * .08); R.gain('speech', 2); talk(e, { lines: [pick(['I did not see that. I did, however, feel it.', 'Friends already.'])] }); }); }
     if (lifeOn) for (const ch of X.lifeChips?.(e) || []) bt += add(esc(ch.t), () => runSay(X.lifeChipSay(e, ch.say, labels()), ch.t), 'life');
     bt += add('Goodbye', () => close()); }
   if (st.flat && st.flat !== dayOf()) { st.flat = 0; st.tries = 0; }
