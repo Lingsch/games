@@ -7,6 +7,8 @@ import { SIDE, ROAD, EVENTS, FRONTS, GUILDS, NOTICES2, RUMOURS2, SIGNS, GRAVES, 
 import { STEPS3, RULERS3, THREATS3, TWISTS3 } from './farwords3.js';
 import { ZONES, RAVAGES, RAVAGE_WAYS } from './farzones.js';
 import { ZONE_EVENTS, ZONE_JOBS } from './farwords4.js';
+import { ZONES2 } from './farzones2.js';
+ZONES.push(...ZONES2);
 export { ZONES, RAVAGES, RAVAGE_WAYS };
 const ALLN = NOTICES.concat(NOTICES2), ALLR = RUMOURS.concat(RUMOURS2);
 for (const k in STEPS3) STEPS[k].push(...STEPS3[k]); RULERS.push(...RULERS3); THREATS.push(...THREATS3); TWISTS.push(...TWISTS3);
