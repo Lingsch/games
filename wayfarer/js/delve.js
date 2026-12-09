@@ -75,9 +75,9 @@ const dv = id => { const w = S.world.dv || (S.world.dv = {}); return w[id] || (w
 function layout(id, f) {
   const D = DELVE[id], Rn = D.R, n = Rn * Rn, N = Rn * 8 + 1, rnd = mulberry32(strSeed(id + ':' + f)), g = Array.from({ length: N }, () => Array(N).fill('#')), last = f === D.floors;
   const order = []; for (let ry = 0; ry < Rn; ry++) for (let a = 0; a < Rn; a++) order.push([ry % 2 ? Rn - 1 - a : a, ry]);
-  const meta = { gates: [], rooms: [], N }, beats = BEATS.slice(), sh = (rnd() * beats.length) | 0;
+  const meta = { gates: [], rooms: [], N }, beats = (D.beats || BEATS).slice(), GT = D.gates || GATES, sh = (rnd() * beats.length) | 0;
   order.forEach(([rx, ry], k) => { const i0 = rx * 8, j0 = ry * 8, nx = order[k + 1]; let gt = 'none';
-    if (nx) { gt = k === 0 ? 'open' : GATES[(k + ((rnd() * 3) | 0) + f * 2) % GATES.length]; if (D.fix) gt = D.fix[k][1]; }
+    if (nx) { gt = k === 0 ? 'open' : GT[(k + ((rnd() * 3) | 0) + f * 2) % GT.length]; if (D.fix) gt = D.fix[k][1]; }
     const beat = D.fix ? D.fix[k][0] : k === 0 ? 'entry' : k === n - 1 ? (last ? 'mini' : 'last') : gt === 'block' || gt === 'brazier' ? 'puzzle' : beats[(k + sh) % beats.length];
     const t = TPL[beat]; for (let b = 0; b < 7; b++) for (let a = 0; a < 7; a++) g[j0 + 1 + b][i0 + 1 + a] = t[b][a];
     const put = (a, b, ch) => { g[j0 + 1 + b][i0 + 1 + a] = ch; };
