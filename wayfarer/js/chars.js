@@ -6,8 +6,9 @@ import { charMat, faceMat } from './toon.js';
 import { faceTex, FACE_FRAME } from './atlas.js';
 import { mulberry32, strSeed, clamp, TAU, damp } from './core.js';
 
-export const SKIN = { human: [0xf4c8a0, 0xe9b388, 0xd89c70, 0xbd7d52, 0x93603e, 0xf8d9bc], varr: [0x9d7652, 0x7f5c3e, 0xb48f66, 0x62492f, 0xc6a880, 0x8a8078],
-  grael: [0x958f84, 0x7c7870, 0xa8a090, 0x6f7480], sallow: [0xbfd0d2, 0xaebecb, 0xcad6cc] };
+export const SKIN = { human: [0xf4c8a0, 0xe9b388, 0xd89c70, 0xbd7d52, 0x93603e, 0xf8d9bc], varr: [0x9d7652, 0x7f5c3e, 0xb48f66, 0x62492f, 0xc6a880, 0x8a8078, 0xe8e0d0, 0x2e2622, 0xa8552e, 0x5a5e66],
+  grael: [0x958f84, 0x7c7870, 0xa8a090, 0x6f7480, 0x34323a, 0xc9a877, 0xe4dfd4, 0x6f8a62, 0x9a4f38, 0x4a6a8a], sallow: [0xbfd0d2, 0xaebecb, 0xcad6cc, 0x8f9aa8, 0xd8d4c4, 0x9fb09a, 0xb4a4c4, 0x6f7f86] };
+export const HORNS = ['stag', 'ram', 'goat', 'bull', 'crown', 'broken'], EMBER = [0xffa030, 0xff5030, 0xffe060, 0x60e0ff, 0x7affc8, 0xc080ff, 0xff70c0, 0xf0f0ff];
 export const HAIR = [0x3b2a1d, 0x5d3b21, 0x8c5b2b, 0xcb8c3b, 0xecc86c, 0xbb4a2b, 0x2b2b32, 0x70452a];
 const TOPS = [0x3f9a4a, 0x2f7fc0, 0xc84a3a, 0xd9a441, 0x7a4fa0, 0xe07a30, 0x3a9a9a, 0xb4486e, 0x8a9a3a, 0xe8e0c8, 0x4a5a8a];
 const LEGC = [0xe8dcc0, 0x6a5a48, 0x4a4a5a, 0x8a6a48, 0x3a4a3a, 0xc8b89a];
@@ -112,7 +113,7 @@ export function buildHuman(Lk, gear = {}) {
       if (light) { gb.lathe([[.155 * g, .0], [.175 * g, .1], [.2 * g, .25], [.18 * g, .36]], 10, { s: [1.14, 1, .82], col: [shade(ch.col, .7), ch.col] }); gb.box(.05, .34, .02, { p: [0, .18, .15 * g], col: shade(ch.col, .6) }); }
       if (heavy) { for (const s of [-1, 1]) gb.sph(.1, 8, 6, { p: [s * shx, .37, 0], s: [1.05, .75, 1], col: [shade(metal, .8), metal] }); gb.box(.09, .2, .03, { p: [0, .22, .155 * g], col: shade(metal, 1.12) }); }
       if (L.cloak) gb.add(new THREE.CylinderGeometry(.16, .3, .85, 8, 1, true, Math.PI * .5, Math.PI), { p: [0, -.02, -.03], s: [1.2, 1, .8], col: [shade(L.cloak, .7), L.cloak] });
-      if (L.people === 'grael') gb.ico(.05, 0, { p: [0, .26, .15 * g], s: [1, 1.3, .5], col: 0xffa030 });
+      if (L.people === 'grael') gb.ico(.05 + (L.ember ? .012 : 0), 0, { p: [0, .26, .15 * g], s: [1, 1.3, .5], col: L.ember || 0xffa030, glow: 1 });
       if (k === 'sack') for (let i = 0; i < 6; i++) gb.cone(.02, .14, 4, { p: [Math.cos(i * 1.05) * .09, .46, Math.sin(i * 1.05) * .07], r: [(i % 2 - .5) * .9, 0, (i % 3 - 1) * .8], col: 0xe0c060 }); }
     put(B.spine, gb, L.cloak ? (x, y, z) => z < -.07 && y < .32 ? Math.min(1, (.36 - y) / .7) : 0 : null); }
   // arms
@@ -140,10 +141,23 @@ export function buildHuman(Lk, gear = {}) {
         for (const s of [-1, 1]) { gb.cone(.05 * hs, .15 * hs, 5, { p: [s * rx * .88, cy + ry * .5, -.01], r: [0, 0, -s * 1.0], s: [1, 1, .5], col: sc });
           if (L.horns === 'stag') { gb.cyl(.012, .022, .26, 5, { p: [s * rx * .5, cy + ry * 1.25, -.02], r: [0, 0, -s * .35], col: 0xe8dcc0 }); gb.cyl(.008, .014, .13, 4, { p: [s * rx * .86, cy + ry * 1.5, -.02], r: [0, 0, -s * 1.1], col: 0xe8dcc0 }); gb.cyl(.008, .014, .1, 4, { p: [s * rx * .5, cy + ry * 1.75, .01], r: [.5, 0, s * .3], col: 0xe8dcc0 }); }
           else if (L.horns === 'ram') gb.add(new THREE.TorusGeometry(.085 * hs, .028, 5, 9, Math.PI * 1.25), { p: [s * rx * .95, cy + ry * .28, -.03], r: [0, s * Math.PI / 2, 0], col: [0xb8a888, 0xe8dcc0] });
+          else if (L.horns === 'bull') { gb.cyl(.03, .04, .2 * hs, 6, { p: [s * rx * 1.15, cy + ry * .72, -.02], r: [0, 0, -s * 1.35], col: [0x8a7a60, 0xd8ccb0] }); gb.cone(.03, .2 * hs, 6, { p: [s * rx * 1.62, cy + ry * 1.18, -.02], r: [0, 0, -s * .25], col: [0xd8ccb0, 0xf4ecd8] }); }
+          else if (L.horns === 'crown') for (let i = 0; i < 3; i++) gb.cone(.022, (.12 + i * .05) * hs, 5, { p: [s * rx * (.25 + i * .28), cy + ry * (1.12 - i * .12), -.03 - i * .02], r: [-.35, 0, -s * (.1 + i * .3)], col: [0xb8a888, 0xe8dcc0] });
+          else if (L.horns === 'broken') { if (s < 0) gb.cone(.03, .2 * hs, 5, { p: [s * rx * .5, cy + ry * 1.15, -.04], r: [-.5, 0, -s * .3], col: [0xb8a888, 0xe8dcc0] }); else gb.cyl(.028, .032, .07 * hs, 5, { p: [s * rx * .5, cy + ry * 1.02, -.03], r: [-.5, 0, -s * .3], col: [0xb8a888, 0x6a5a40] }); }
           else gb.cone(.03, .2 * hs, 5, { p: [s * rx * .5, cy + ry * 1.15, -.04], r: [-.5, 0, -s * .3], col: [0xb8a888, 0xe8dcc0] }); } }
       else { if (L.people !== 'grael') { gb.sph(.03 * L.nose * hs, 7, 5, { p: [0, cy - .045 * hs, rz * .95], s: [.85, .9, 1.2 + L.nose * .25], col: shade(sc, .93) });
           for (const s of [-1, 1]) gb.sph(.045 * L.ears * hs, 7, 5, { p: [s * rx * .97, cy - .02, -.005], s: [.38, 1, .75], col: shade(sc, .92) }); }
-        else for (let i = 0; i < 3; i++) gb.ico(.06, 0, { p: [(i - 1) * .07, cy + ry * .95, -.02], s: [.7, 1.4 - Math.abs(i - 1) * .4, .7], col: shade(sc, .75), flat: 1 }); }
+        else { const cc = L.ember || shade(sc, .75), gl = L.ember ? 1 : 0, sh = (x, y, z, sx, sy, sz, rr) => gb.ico(.06, 0, { p: [x, y, z], s: [sx, sy, sz], r: rr || [0, 0, 0], col: cc, flat: 1, glow: gl }), cr = L.crest || 0;
+          if (cr === 1) for (let i = 0; i < 5; i++) sh(0, cy + ry * (1.0 - Math.abs(i - 1.5) * .12), rz * (.55 - i * .32), .5, 2.1 - Math.abs(i - 1.5) * .5, .7, [-.2 - i * .22, 0, 0]);
+          else if (cr === 2) for (const s of [-1, 1]) { sh(s * rx * .9, cy + ry * .75, -.02, .8, 2.4, .8, [0, 0, -s * .7]); sh(s * rx * .55, cy + ry * 1.0, -.02, .6, 1.3, .6, [0, 0, -s * .3]); }
+          else if (cr === 3) { gb.box(rx * 1.7, .07 * hs, rz * 1.7, { p: [0, cy + ry * .98, -.01], col: [shade(sc, .6), shade(sc, .85)] }); gb.box(rx * 1.5, .035 * hs, .05, { p: [0, cy + ry * .34, rz * .96], col: cc, glow: gl }); }
+          else if (cr === 4) for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; sh(Math.sin(a) * rx * .8, cy + ry * .86, Math.cos(a) * rz * .8 - .01, .5, 1.5 + (i % 2) * .7, .5, [Math.cos(a) * .35, 0, -Math.sin(a) * .35]); }
+          else if (cr === 5) for (let i = 0; i < 4; i++) sh((i - 1.5) * .075, cy + ry * (.75 - Math.abs(i - 1.5) * .1), -rz * .85, .9, 2.6 - Math.abs(i - 1.5) * .6, .5, [-.75, 0, (i - 1.5) * -.22]);
+          else for (let i = 0; i < 3; i++) sh((i - 1) * .07, cy + ry * .95, -.02, .7, 1.4 - Math.abs(i - 1) * .4, .7); }
+        if (L.people === 'sallow' && L.marks) { const mc = L.marks === 2 ? 0x7affc8 : 0x4a4038;
+          if (L.marks === 1) for (let i = 0; i < 4; i++) gb.box(.05 * hs, .012, .012, { p: [rx * (.38 + i * .13), cy - ry * (.05 + i * .13), rz * (.93 - i * .09)], r: [0, .5, .3], col: mc });
+          else if (L.marks === 2) { gb.ico(.03 * hs, 0, { p: [0, cy + ry * .52, rz * .93], s: [1, 1.5, .4], col: mc, glow: 1 }); for (const s of [-1, 1]) gb.ico(.014 * hs, 0, { p: [s * .05 * hs, cy + ry * .42, rz * .95], s: [1, 1, .4], col: mc, glow: 1 }); }
+          else if (L.marks === 3) gb.torus(rx * .78, .028, 5, 12, { p: [0, cy - ry * .98, 0], r: [Math.PI / 2, 0, 0], col: [0x3a3a40, 0x6a6a72] }); } }
       // hair
       const hc = L.hair, hD = shade(hc, .72), st = helm ? 0 : L.hairStyle, cap = (tilt = -.42, sx = 1.08, cut = .56) => gb.add(new THREE.SphereGeometry(1, 14, 8, 0, TAU, 0, Math.PI * cut), { p: [0, cy + .004, -.012], r: [tilt, 0, 0], s: [rx * sx, ry * 1.07, rz * 1.1], col: [hD, hc] });
       if (st && L.people !== 'grael') {
