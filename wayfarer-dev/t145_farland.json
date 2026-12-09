@@ -40,6 +40,18 @@
    "wait": 300
   },
   {
+   "js": "(()=>{const c=wf.G.cell,p=wf.G.player,L=c.far;const o=c.objs.find(o=>o.id===c.id+'_deep');const r={kind:o&&o.kind,to:o&&o.to,name:o&&o.name};window.FARID=c.id;window.DK=o.to;p.x=o.x;p.z=o.z+1.5;wf.step(3);wf.S.opts.noDelve=false;wf.G.focus={ob:o};wf.Gm.interact();wf.step(20);r.cell=wf.G.cell.id;r.dv=!!wf.G.cell.dv;r.mobs=(wf.G.cell.mobs||[]).length;r.name=wf.G.cell.name;r.errs=T.errs();window.D1=r;return r})()",
+   "expect": "D1.kind==='door' && D1.cell===DK+'_d1' && D1.dv && D1.mobs>0 && D1.errs.length===0",
+   "shot": "t145_deep1.png",
+   "wait": 300
+  },
+  {
+   "js": "(()=>{const r={};wf.S.world.delved=wf.S.world.delved||{};wf.S.world.delved[DK]=1;const back=wf.S.world.dvIn[DK].back;wf.Gm.enterCell(DK,{back});wf.step(20);const c=wf.G.cell,p=wf.G.player;p.iframe=99;r.cell=c.id;r.farDeep=c.farDeep;const boss=wf.G.ents.find(e=>e.farBossOf);r.boss=boss&&boss.name;r.hp=boss&&boss.hpMax;r.seen=wf.X.farLandTest.LS(FARID).deepSeen;if(boss)wf.C.kill(boss,p);wf.step(5);r.dead=wf.X.farLandTest.LS(FARID).bossDead;for(const e of wf.G.ents.slice())if(e.t==='mob'&&!e.dead)wf.C.kill(e,p);wf.G.threat=false;wf.G.combatT=0;const d=c.objs.find(o=>o.kind==='door');r.door=d&&d.to;wf.G.focus={ob:d};wf.Gm.interact();wf.step(20);r.out=wf.G.cell.id;r.at=[Math.round(wf.G.player.x),Math.round(wf.G.player.z)];p.hp=wf.R.maxHp();p.dead=false;wf.S.opts.noDelve=true;r.errs=T.errs();window.D2=r;return r})()",
+   "expect": "D2.cell===DK && D2.farDeep===FARID && D2.boss && D2.seen && D2.dead && D2.out===FARID && D2.errs.length===0",
+   "shot": "t145_deep2.png",
+   "wait": 300
+  },
+  {
    "js": "(()=>{const X=wf.X.farLandTest,c=wf.G.cell,L=c.far,id=c.id,Qn=X.quest(L),log=[];const g0=wf.S.gold;let guard=0;while(!X.LS(id).done&&guard++<40){const s=X.LS(id),st=Qn.steps[s.q];const gi=(()=>{if(st.who===L.ruler.title+' '+L.ruler.name)return -1;const i=L.folkNames.slice(0,5).findIndex(f=>f.name===st.who);return i<0?(st.stage/10)%5:i})();X.talk(c,gi);wf.step(1);const y=document.querySelector('#modal [data-a=yes]');if(y)y.click();else{const n=document.querySelector('#modal [data-a=no]');if(n)n.click();}wf.step(2);const s2=X.LS(id);log.push(st.kind+':'+s2.q+'/'+s2.ph);if(s2.ph===1){const m=wf.X.guideTest.goal();const p=wf.G.player;p.x=m.x+1;p.z=m.z+1;p.y=c.hgt(p.x,p.z);p.iframe=99;p.hp=wf.R.maxHp();wf.step(50);p.hp=wf.R.maxHp();const w=c.wave;if(w){for(const e of w.ents)if(!e.dead)wf.C.kill(e,p);}wf.step(50);log.push('field->'+X.LS(id).ph+(w?' foes '+w.ents.length:' none'));wf.G.threat=false;wf.G.combatT=0;}}const r={log,done:!!X.LS(id).done,gold:wf.S.gold-g0,q:wf.S.quests['fq_'+L.gx+'_'+L.gy],saved:wf.S.stats.farSaved,steps:Qn.steps.length,name:Qn.name,errs:T.errs()};window.R2=r;return r})()",
    "expect": "R2.done && R2.gold>100 && R2.q && R2.q.st===100 && R2.saved===1 && R2.errs.length===0"
   },

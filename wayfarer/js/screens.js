@@ -12,7 +12,7 @@ import { hgt, groundCol, WH } from './world.js';
 const mapImgs = {}; const mapFrame = () => { const q = (G.cell?.outdoor ? G.player : (G.cell?.backTo || G.player)); return q && q.x < -660 && q.z < -410 ? { k: 'f', x0: -1840, z0: -1600, s: 1200 } : mapFrame0(q); }; const mapFrame0 = q => q?.z < -410 ? { k: 'n', x0: -600, z0: -1600, s: 1200 } : q?.x < -410 ? { k: 'w', x0: -1840, z0: -720, s: 1440 } : { k: 'v', x0: -WH, z0: -WH, s: 800 };
 import { BUILDINGS } from './places.js';
 
-const VERSION = 'Build 8.4';
+const VERSION = 'Build 8.5';
 const SCH = { blast: 'Blasting', touch: 'Touch', shaping: 'Shaping', druid: 'Druidry', necro: 'Necromancy', lamp: 'Lamplight', illusion: 'Illusion', binding: 'Binding' }, SCH_IC = { blast: 'flame', touch: 'hand', shaping: 'rune', druid: 'paw', necro: 'skull', lamp: 'sun', illusion: 'eye', binding: 'knot' };
 const keepScroll = (c, fn) => { const b = c.querySelector('.body'), t = b ? b.scrollTop : 0; fn(); const nb = $('modal').querySelector('.body'); if (nb) nb.scrollTop = t; };
 const row = (ic, name, right, o = {}) => `<div class="row ${o.sel ? 'sel' : ''} ${o.off ? 'off' : ''}" data-a="${o.a || 'sel'}" data-id="${o.id ?? ''}" data-k="${o.k ?? ''}">${icon(ic, o.col ? `color:${o.col}` : '')}<span class="n">${esc(name)}${o.tags || ''}${o.sub ? `<small>${o.sub}</small>` : ''}</span><span class="v">${right || ''}</span></div>`;

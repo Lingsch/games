@@ -76,6 +76,7 @@ import './mayhem.js';
 import './far.js';
 import './hook.js';
 import './farland.js';
+import './fardeep.js';
 import './farrav.js';
 import './story.js';
 import './talk2.js';
