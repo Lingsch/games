@@ -193,48 +193,61 @@ const hashS = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h 
 const slotOf = id => +id[0];
 const bySlot = s => Object.keys(MOMENTS).filter(id => slotOf(id) === s && !MOMENTS[id].own);
 const tagsOf = ids => { const t = new Set(); for (const id of ids) for (const g of MOMENTS[id].tags) t.add(g); return t; };
-const BAN = { temple: ['3h', '5a', '5b', '5h', '4d', '2f', '6g', '3a'] };      // not bans any more: moments that cut across what the person is taken for
+// Nothing is reserved for a kind of person and nothing is ruled out (Rod). Everyone rolls from the one pool. A
+// person has standings that come from what they are: sworn to a faith (vow), sworn to the law (oath), lives by
+// selling (trade), tends the sick (heal), married (wed). A moment may say which standings it cuts across (`vs`).
+// When the dice happen to put such a moment on such a person, that is a contradiction: it is kept secret and
+// told as one. Nobody is handed one on purpose, and most people have none.
+const VS = { '3a': ['oath'], '2f': ['oath', 'vow'], '3h': ['vow'], '5a': ['vow'], '5b': ['vow'], '5h': ['vow'], '4d': ['oath', 'vow'], '6g': ['oath'], '3e': ['vow'], '6c': ['oath'], '5c': ['vow', 'oath'] };
+for (const id in VS) MOMENTS[id].vs = VS[id];
+MOMENTS['5h'].re = { vow: 'I do not believe any of it. I have not for years. I say the rites because people need them said. A dying woman asked me if there was anything after. I said yes, at once, and she went easy.', ...MOMENTS['5h'].re };
+MOMENTS['3a'].re = { oath: 'Bandits took me at fifteen, and after a year I was one of them. I took the oath to get clear of it. My captain thinks I came off a farm.', ...MOMENTS['3a'].re };
+MOMENTS['5a'].re = { vow: 'I am married. The vow I took does not allow for it. We were wed in another town, by a priest who did not ask, and we do not talk much, and we do not need to.' };
 const HAILED = {};      // the dead you have spoken to, by key
-const YOUNG = new Set(['ysa', 'prentice', 'moth', 'pim', 'lark', 'ketta']);      // the only real bans: too young to have done it
-const FRAME = { faith: 'None of that is permitted to me. You understand what I am telling you.', law: 'My captain does not know. I would not keep the post if it were known.', widow: 'It is not what people here think of me. I let them think it.', trade: 'It would not help my custom if that were known.', heal: 'People bring me their children. They do not need to know that.', other: 'It is not what people here take me for. I would like it kept so.' };
+const YOUNG = new Set(['ysa', 'prentice', 'moth', 'pim', 'lark', 'ketta']);      // too young to have done some things
+const WRIT = { merrin: 1, pruitt: 1, harrow: 1 };      // their husband's death is already written: no second marriage or second loss on top
+const FRAME = { vow: 'None of that is permitted to me. You understand what I am telling you.', oath: 'My captain does not know. I would not keep the post if it were known.', wed: 'It is not known at home. It will not be.', trade: 'It would not help my custom if that were known.', heal: 'People bring me their children. They do not need to know that.' };
 const isDead = n => !!n.look?.kind, child = n => (n.look?.h || 1) < .75 && !n.look?.old;
 const lifeless = n => !PINNED[n.id] && child(n);      // only children have no past to ask about
-export function rolesOf(n) { const r = [], t = `${n.name} ${n.title || ''}`; if (['temple', 'sun', 'moon', 'choir'].includes(n.faction) || /\b(Sister|Brother|Priestess|Mother-of)\b/.test(t)) r.push('faith'); if (n.guard || /\b(Watchman|Watchwoman|Warden|Deputy|Sheriff|Marine|Lieutenant)\b/.test(t)) r.push('law'); if ((/\bWidow\b/.test(t) && !PINNED[n.id]) || ['mtallow', 'pruett', 'odda'].includes(n.id)) r.push('widow'); if (n.sells) r.push('trade'); if (['granny', 'zeli', 'nettle'].includes(n.id)) r.push('heal'); return r; }
-// each town has one of its watch who opens the gate at night for coin; a redeemed bandit in the same watch may have found it out
-const bentMemo = {};
-function bentOf(town) { const mk = town + (S.seed || 1); if (mk in bentMemo) return bentMemo[mk]; const ks = Object.keys(NPCS).filter(k => townOf(NPCS[k]) === town && rolesOf(NPCS[k]).includes('law') && !PINNED[k] && !child(NPCS[k])).sort(); return bentMemo[mk] = ks.length > 1 ? ks[hashS('bent' + mk) % ks.length] : null; }
-function choose(rnd, slot, have, ban = [], ctx = {}) { const tags = tagsOf(have), opts = bySlot(slot).filter(id => { const m = MOMENTS[id]; if (have.includes(id) || ban.includes(id) || (m.needs && !tags.has(m.needs))) return false; if (slot === 9) return id !== '9i' && (ctx.roles || []).includes(m.role) && (id !== '9h' || ctx.bent); return !m.role; }); if (!opts.length) return null;
-  const w = opts.map(id => { const m = MOMENTS[id]; return 1 + (m.needs ? 5 : 0) + m.tags.filter(g => tags.has(g)).length * 1.5 + (m.re && Object.keys(m.re).some(g => tags.has(g)) ? 2 : 0); }); let r = rnd() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < opts.length; i++) { r -= w[i]; if (r <= 0) return opts[i]; } return opts[opts.length - 1]; }
+export function rolesOf(n) { const r = [], t = `${n.name} ${n.title || ''}`; if (['temple', 'sun', 'moon', 'choir'].includes(n.faction) || /\b(Sister|Brother|Priestess|Mother-of)\b/.test(t)) r.push('vow'); if (n.guard || /\b(Watchman|Watchwoman|Warden|Deputy|Sheriff|Marine|Lieutenant)\b/.test(t)) r.push('oath'); if (n.sells) r.push('trade'); if (['granny', 'zeli', 'nettle'].includes(n.id)) r.push('heal'); return r; }
+const standOf = (n, ids) => { const s = new Set(rolesOf(n)); if (ids.includes('5a') || ids.includes('5b')) s.add('wed'); return s; };
+const clashOf = (n, ids) => { const s = standOf(n, ids); return ids.filter(id => (MOMENTS[id].vs || []).some(t => s.has(t))); };
+function choose(rnd, slot, have, ban = [], ctx = {}) { const tags = tagsOf(have), opts = bySlot(slot).filter(id => { const m = MOMENTS[id]; if (have.includes(id) || ban.includes(id)) return false; return !m.needs || (m.needs === '@who' ? !!ctx.who : tags.has(m.needs)); }); if (!opts.length) return null;
+  const w = opts.map(id => { const m = MOMENTS[id]; return 1 + (m.needs && m.needs !== '@who' ? 5 : 0) + m.tags.filter(g => tags.has(g)).length * 1.5 + (m.re && Object.keys(m.re).some(g => tags.has(g)) ? 2 : 0); }); let r = rnd() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < opts.length; i++) { r -= w[i]; if (r <= 0) return opts[i]; } return opts[opts.length - 1]; }
+// somebody in the same town who happens to have something to hide, if there is anyone: what "I know something about someone" points at
+const whoMemo = {};
+function whoOf(key, town) { const mk = key + '|' + (S.seed || 1); if (mk in whoMemo) return whoMemo[mk]; const ks = Object.keys(NPCS).filter(k => k !== key && townOf(NPCS[k]) === town && !child(NPCS[k])).sort((a, b) => hashS(a + key) - hashS(b + key)); let out = null;
+  for (const k of ks) { const L = lifeOf(k, true), id = L.core.find(x => MOMENTS[x].secret || L.clash.includes(x)); if (id) { out = { key: k, id }; break; } } return whoMemo[mk] = out; }
 const stOf = key => { const s = S.npc[key] = S.npc[key] || {}; return s.life || (s.life = { dug: 0, rev: {}, asked: {}, said: [] }); };
 // the whole life as far as it has been made: three to begin with, one more for each time the player dug
-export function lifeOf(key) { const n = NPCS[key] || HAILED[key]; if (!n) return null; const st = S.npc[key]?.life, dug = st?.dug || 0, rnd = mulberry32(hashS(key + ':' + (S.seed || 1)));
-  const pin = PINNED[key], own = pin ? pin.m.map(a => a[0] + '_' + key) : [], taken = s => own.some(id => slotOf(id) === s), only = !!pin?.only, dead = isDead(n), roles = rolesOf(n), town = townOf(n), bent = n.hailed ? null : bentOf(town);
-  const cut = [...(BAN[n.faction] || []), ...(pin?.ban || [])], ban = YOUNG.has(key) ? cut : roles.includes('widow') || /\bWidow\b/.test(n.name) || key === 'merrin' ? ['5a', '5b'] : [], ctx = { roles, bent: bent && bent !== key ? bent : null };
+export function lifeOf(key, shallow) { const n = NPCS[key] || HAILED[key]; if (!n) return null; const st = S.npc[key]?.life, dug = shallow ? 0 : st?.dug || 0, rnd = mulberry32(hashS(key + ':' + (S.seed || 1)));
+  const pin = PINNED[key], own = pin ? pin.m.map(a => a[0] + '_' + key) : [], taken = s => own.some(id => slotOf(id) === s), only = !!pin?.only, dead = isDead(n), town = townOf(n);
+  const ban = YOUNG.has(key) ? pin?.ban || [] : WRIT[key] ? ['5a', '5b', '5j', '5k', '5l'] : [], ctx = { who: shallow || n.hailed ? null : whoOf(key, town) };
   const ids = own.slice(), add = s => { const id = choose(rnd, s, ids, ban, ctx); if (id) ids.push(id); return id; }, none = lifeless(n);
-  const mid = rnd() < .5 ? 3 : 5; if (!none && !only) for (const s of dead ? [1, 3, 8] : [1, mid, 6]) if (!taken(s)) add(s); if (bent === key) ids.push('9i'); const coreN = ids.length;
-  const order = none || only ? [] : dead ? [2, 7, 7, 2, 7] : [2, mid === 3 ? 5 : 3, 4, 7, 7, 2, 7, 7].filter(s => s === 7 || s === 2 || !taken(s)); if (order.length && !dead && roles.length && bent !== key && mulberry32(hashS('9' + key + (S.seed || 1)))() < .6) order.splice(1, 0, 9);
+  const mid = rnd() < .5 ? 3 : 5; if (!none && !only) for (const s of dead ? [1, 3, 8] : [1, mid, 6]) if (!taken(s)) add(s); const coreN = ids.length;
+  const order = none || only ? [] : dead ? [2, 7, 7, 2, 7] : [2, mid === 3 ? 5 : 3, 4, 7, 5, 6, 7, 2, 7, 7].filter((s, i) => s === 7 || s === 2 || i > 3 || !taken(s));
   let made = 0; for (const s of order) { if (made >= dug) break; if (add(s)) made++; }
   const score = { fatalist: 0, grateful: 0, bitter: 0, devout: 0, striver: 0 }, W = { loss: ['fatalist', 'devout'], hunger: ['bitter'], faith: ['devout', 'devout'], debt: ['striver', 'bitter'], law: ['striver'], love: ['grateful', 'grateful'], craft: ['grateful'], war: ['fatalist', 'bitter'], magic: ['devout'], road: ['grateful'], beasts: ['grateful'], fire: ['grateful'], water: ['devout'], sea: ['fatalist'], bandits: ['bitter'], ravage: ['fatalist'] };
   for (const id of ids.slice(0, coreN)) for (const g of MOMENTS[id].tags) for (const o of W[g] || []) score[o]++;
   const r2 = mulberry32(hashS('o' + key + (S.seed || 1))), outlook = pin?.o || OUTLOOKS.slice().sort((a, b) => score[b] - score[a] || r2() - .5)[0];
   const liar = r2() < .34, lieOn = liar ? ids.slice(0, coreN).find(id => MOMENTS[id].lie) || null : null, side = r2() < .75 ? Math.floor(r2() * TOWNS[town].sides.length) : -1;
-  return { key, ids, core: ids.slice(0, coreN), outlook, lieOn, town, side: none || n.hailed ? -1 : side, none, dead, roles, bent, clash: ids.filter(id => cut.includes(id) && !MOMENTS[id].own), more: made >= dug && order.length > dug }; }
+  return { key, ids, core: ids.slice(0, coreN), outlook, lieOn, town, side: none || n.hailed ? -1 : side, none, dead, stand: [...standOf(n, ids)], who: ctx.who, clash: clashOf(n, ids), more: made >= dug && order.length > dug }; }
 const pickBy = (arr, key, salt = '') => arr[hashS(key + salt) % arr.length];
 const known = () => S.world.lifeKnown || (S.world.lifeKnown = {});
 const trustOf = n => R.dispOf(n);
 const bump = (key, d) => { const s = S.npc[key] = S.npc[key] || {}; s.disp = Math.max(-60, Math.min(60, (s.disp || 0) + d)); };
 const townTalk = (n, d) => { const t = townOf(n); for (const k in NPCS) if (k !== n.id && NPCS[k] && townOf(NPCS[k]) === t && S.npc[k]?.met) bump(k, d); };
 // say one moment, at the depth this person will go to with you
-function tell(e, L, id, st, force) { const n = e.npc, m = MOMENTS[id], T = trustOf(n), tags = tagsOf(L.ids.filter(x => x !== id)); let depth = force || (T >= 72 ? 3 : T >= 55 ? 2 : 1);
+function tell(e, L, id, st, force) { const n = e.npc, m = MOMENTS[id], T = trustOf(n), tags = tagsOf(L.ids.filter(x => x !== id)); for (const g of L.stand) tags.add(g); let depth = force || (T >= 72 ? 3 : T >= 55 ? 2 : 1);
   const cl = L.clash.includes(id); if ((m.secret || cl) && depth === 2 && !st.caught && !force && T < 65) depth = 1;
   const lying = L.lieOn === id && !st.caught && depth < 3; let line;
   if (lying) { line = m.lie; st.lied = id; }
   else if (depth === 1) line = m.h; else { const re = m.re && Object.keys(m.re).find(g => tags.has(g)); line = depth === 2 ? (re ? m.re[re] : m.p) : m.d; }
   const out = [line]; if (depth === 3 && !lying) { if ((st.rev[id] || 0) < 2) out.unshift(m.re && Object.keys(m.re).find(g => tags.has(g)) ? m.re[Object.keys(m.re).find(g => tags.has(g))] : m.p); let linked = 0; for (const a of m.tags) for (const b of tags) { const l = LINKS[a + '|' + b] || LINKS[b + '|' + a]; if (!linked && l && a !== b && !st.rev['l' + a + b]) { out.push(l); st.rev['l' + a + b] = 1; st.rev['l' + b + a] = 1; linked = 1; } } }
   const c = st.asked[id] = (st.asked[id] || 0) + 1; if (c > 1 && (st.rev[id] || 0) >= depth) { out[0] = AGAIN[Math.min(c - 2, 2)] + out[0]; if (c > 3) bump(e.key, -1); }
-  if (cl && !lying && depth >= 2 && !st.rev['f' + id]) { st.rev['f' + id] = 1; out.push(FRAME[L.roles[0]] || FRAME.other); }
-  if (id === '9h' && !lying && depth >= 2 && L.bent) (known()[L.bent] = known()[L.bent] || {})['9i'] = 1;
-  st.rev[id] = Math.max(st.rev[id] || 0, lying ? 1 : depth); if (!lying && depth >= 2) warm(e, st, 1); return out.map(x => x.replace('{who}', NPCS[L.bent]?.name || 'one of the night watch')); }
+  if (cl && !lying && depth >= 2 && !st.rev['f' + id]) { st.rev['f' + id] = 1; out.push(FRAME[(m.vs || []).find(t => L.stand.includes(t))] || 'It is not what people here take me for. I would like it kept so.'); }
+  if (id === '5m' && !lying && depth >= 2 && L.who) (known()[L.who.key] = known()[L.who.key] || {})[L.who.id] = 1;
+  st.rev[id] = Math.max(st.rev[id] || 0, lying ? 1 : depth); if (!lying && depth >= 2) warm(e, st, 1); return out.map(x => x.replace('{who}', NPCS[L.who?.key]?.name || 'someone here').replace('{what}', L.who ? MOMENTS[L.who.id].g : '')); }
 const warm = (e, st, d) => { const day = dayOf(); if (st.wDay !== day) { st.wDay = day; st.wN = 0; } if (st.wN >= 4) return; st.wN++; bump(e.key, d); };
 const speech = (base, n) => Math.random() * 100 < base + R.sk('speech') * .6 + (trustOf(n) - 50) * .3;
 const firstName = n => n.name.replace(/^(Old|Sister|Brother|Warden|Watchman|Watchwoman|Teller|Clerk|Junior Clerk|Master|Mayor|Mrs\.|Goodwife|Granny|Captain|Ma|Big|Netmender) /, '').split(' ')[0];
@@ -305,4 +318,4 @@ X.hail = e => { const nec = R.sk('necro'), sp = R.sk('speech'); if (!e.npc) { if
 function deadRest(e) { const n = e.npc, ok = Math.random() * 100 < 30 + R.sk('necro') * .5 + R.sk('speech') * .4 + (trustOf(n) - 50) * .5; if (!ok) { bump(e.key, -6); return { lines: ['I cannot. I have tried. Something has hold of me, and it is not you.'] }; } R.gain?.('necro', 4); R.gain?.('speech', 2); C.kill(e, G.player); return { close: 1, toast: `${n.name} lies down. It does not get up.` }; }
 function deadServe(e) { const n = e.npc, ok = Math.random() * 100 < 10 + R.sk('necro') * .7 + R.sk('speech') * .2 + (trustOf(n) - 50) * .4; if (!ok) { bump(e.key, -8); return { lines: ['No. I served enough while I lived. I will not be made to again.'] }; } e.team = 'summon'; e.hostilePC = false; e.raised = true; e.timer = 180; e.ai = { st: 'idle', t: 0 }; R.gain?.('necro', 5); return { close: 1, toast: `${n.name} turns, and stands behind you.` }; }
 X.lifeSay = say; X.lifeChips = chips; X.lifeChipSay = chipSay; X.lifeOf = lifeOf;
-X.lifeTest = { PINNED, MOMENTS, HAILED, YOUNG, rolesOf, bentOf, deadRest, deadServe, TOWNS, BIG, LINKS, lifeOf, stOf, say, chips, townOf, known, tell };
+X.lifeTest = { PINNED, MOMENTS, HAILED, YOUNG, rolesOf, standOf, clashOf, whoOf, deadRest, deadServe, TOWNS, BIG, LINKS, lifeOf, stOf, say, chips, townOf, known, tell };
