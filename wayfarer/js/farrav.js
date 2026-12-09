@@ -21,7 +21,7 @@ const ARMY = { lich: ['drowned', 'ghostcrew', 'bonegiant'], gold: ['goldthug', '
 const KEY = { north: 'lich', west: 'gold', south: 'green', east: 'titan' };
 const army = k => { const a = (ARMY[k] || []).filter(m => MOBS[m]); return a.length ? a : ['risen']; };
 export const worldNow = () => ({ day: dayOf(), fronts: FR() });
-export const stateOf = L => { const s = FS().lands[L.id]; if (s?.held && dayOf() - s.held < 30) return 'afraid'; return F.frontState(L, worldNow()); };
+export const stateOf = L => { const s = FS().lands[L.id]; const st = F.frontState(L, worldNow()); if (st !== 'whole' && ((s?.held && dayOf() - s.held < 30) || X.farGuildOk?.(L.id))) return 'afraid'; return st; };
 // a front starts the day its land falls; pace is days per land
 function startFronts() { for (const dir in KEY) if (fallen(dir) && !FR()[dir]) { FR()[dir] = { day: dayOf(), pace: 6, held: 0 }; X.toast?.(`${cap(RAVAGES[KEY[dir]].name)} is moving out across the world, ${dir}ward.`, 'warn'); } }
 const mine = () => FS().rav || null;       // { id, rank, done }

@@ -1,0 +1,45 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 300,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "window.JUMP = () => { T.key('Space', 1); wf.step(1); T.key('Space', 0); wf.step(1); };\nwindow.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); };\nwindow.UP = (x, z, hgt) => { H.setH(12); wf.Gm.enterCell('vale', { x, z, yaw: 0 }); wf.step(20); CALM(); const p = wf.G.player; p.y = wf.G.cell.hgt(p.x, p.z) + hgt; p.grounded = false; p.vy = 0; p.vx = p.vz = 0; p.st = wf.R.maxSt(); return p; };\nwindow.GS = () => { const p = wf.G.player; return { glide: !!p.glide, y: +(p.y - wf.G.cell.hgt(p.x, p.z)).toFixed(1), vy: +p.vy.toFixed(1), d: +(p.glideD || 0).toFixed(1), st: +p.st.toFixed(0), at: [+p.x.toFixed(0), +p.z.toFixed(0)] }; };\n1"
+  },
+  {
+   "js": "window.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.team !== 'summon' && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); }; window.BTNS = () => [...document.querySelectorAll('#modal button')].map(x => x.textContent.trim()); window.TT = []; { const t0 = wf.X.toast; wf.X.toast = (m, k) => { TT.push(String(m)); return t0?.(m, k); }; } window.DOOR = to => wf.G.cells.vale.objs.find(o => o.kind === 'door' && o.to === to); window.USE = ob => { wf.G.focus = { ob }; wf.Gm.interact(); wf.step(3); }; 1"
+  },
+  {
+   "js": "window.GOD=()=>{const p=wf.G.player;p.hp=wf.R.maxHp();p.dead=false;p.iframe=99;}; wf.S.world.flags.tutDone=1; wf.S.quests.first={st:100}; wf.S.opts.hints=false; wf.S.seed=424242; wf.X.farLandTest.FS().open=1; wf.X.farGo(0,-1); 1",
+   "wait": 900
+  },
+  {
+   "js": "(()=>{wf.step(30);const c=wf.G.cell,G=wf.X.farGuildTest,LS=wf.X.farLandTest.LS(c.id);const r={};const st=c.objs.find(o=>o.id===c.id+'_fstone');r.stone=!!st;G.foundCard(c);wf.step(1);r.locked=document.getElementById('modal').innerText.includes('Nobody builds for a stranger');document.querySelector('#modal [data-a=x]').click();LS.done=1;wf.S.gold=5000;G.foundCard(c);wf.step(1);r.opts=document.querySelectorAll('#modal [data-a=found]').length;document.querySelector('#modal [data-a=found]').click();wf.step(3);r.guild=LS.guild&&LS.guild.kind;r.spent=5000-wf.S.gold;r.hall=!!c.objs.find(o=>o.id===c.id+'_hall');r.ok=G.guildOk(LS);r.errs=T.errs();window.G1=r;return r})()",
+   "expect": "G1.stone && G1.locked && G1.opts===3 && G1.guild && G1.spent>200 && G1.hall && G1.ok && G1.errs.length===0"
+  },
+  {
+   "js": "(()=>{const c=wf.G.cell,G=wf.X.farGuildTest,LS=wf.X.farLandTest.LS(c.id),p=wf.G.player;const r={};wf.S.clock+=1440*3;const g0=wf.S.gold;G.hallCard(c);wf.step(1);document.querySelector('#modal [data-a=pay]').click();wf.step(2);r.paid=wf.S.gold-g0;G.hallCard(c);wf.step(1);document.querySelector('#modal [data-a=call]').click();wf.step(3);r.allies=wf.G.ents.filter(e=>e.team==='summon'&&e.follower).length;p.hp=5;G.hallCard(c);wf.step(1);document.querySelector('#modal [data-a=rest]').click();wf.step(2);r.hp=p.hp>=wf.R.maxHp()-1;wf.S.clock+=1440*40;r.late=!G.guildOk(LS);const day=Math.floor(wf.S.clock/1440)+1;wf.X.farRavTest.FR().north={day:day-8,pace:6,held:0};r.stateLate=wf.X.farRavTest.stateOf(c.far);G.hallCard(c);wf.step(1);r.fixBtn=!!document.querySelector('#modal [data-a=fix]');document.querySelector('#modal [data-a=fix]').click();wf.step(5);GOD();r.foes=(c.gfix||[]).length;for(const e of (c.gfix||[]))wf.C.kill(e,p);wf.step(5);r.ok=G.guildOk(LS);r.stateOk=wf.X.farRavTest.stateOf(c.far);r.errs=T.errs();window.G2=r;return r})()",
+   "expect": "G2.paid>0 && G2.allies===3 && G2.hp && G2.late && G2.stateLate==='ruined' && G2.fixBtn && G2.foes===4 && G2.ok && G2.stateOk==='afraid' && G2.errs.length===0"
+  },
+  {
+   "js": "(()=>{const c=wf.G.cell,p=wf.G.player;CALM();wf.Gm.enterCell(c.id,{x:16,z:16,yaw:-1.2});wf.step(15);wf.G.camYaw=1.9;wf.step(2);wf.R.save();return {hall:!!c.hallMesh,errs:T.errs()}})()",
+   "expect": "T.errs().length===0",
+   "shot": "t148_hall.png",
+   "wait": 300
+  }
+ ]
+}
