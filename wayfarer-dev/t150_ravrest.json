@@ -1,0 +1,116 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 300,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "window.JUMP = () => { T.key('Space', 1); wf.step(1); T.key('Space', 0); wf.step(1); };\nwindow.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); };\nwindow.UP = (x, z, hgt) => { H.setH(12); wf.Gm.enterCell('vale', { x, z, yaw: 0 }); wf.step(20); CALM(); const p = wf.G.player; p.y = wf.G.cell.hgt(p.x, p.z) + hgt; p.grounded = false; p.vy = 0; p.vx = p.vz = 0; p.st = wf.R.maxSt(); return p; };\nwindow.GS = () => { const p = wf.G.player; return { glide: !!p.glide, y: +(p.y - wf.G.cell.hgt(p.x, p.z)).toFixed(1), vy: +p.vy.toFixed(1), d: +(p.glideD || 0).toFixed(1), st: +p.st.toFixed(0), at: [+p.x.toFixed(0), +p.z.toFixed(0)] }; };\n1"
+  },
+  {
+   "js": "window.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.team !== 'summon' && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); }; window.BTNS = () => [...document.querySelectorAll('#modal button')].map(x => x.textContent.trim()); window.TT = []; { const t0 = wf.X.toast; wf.X.toast = (m, k) => { TT.push(String(m)); return t0?.(m, k); }; } window.DOOR = to => wf.G.cells.vale.objs.find(o => o.kind === 'door' && o.to === to); window.USE = ob => { wf.G.focus = { ob }; wf.Gm.interact(); wf.step(3); }; 1"
+  },
+  {
+   "js": "window.GOD=()=>{const p=wf.G.player;p.hp=wf.R.maxHp();p.dead=false;};wf.S.world.flags.tutDone=1; wf.S.quests.first={st:100}; wf.S.opts.hints=false; wf.S.seed=424242; wf.Gm.enterCell('vale',{x:0,z:20,yaw:0}); wf.step(10); CALM(); const FS=wf.X.farLandTest.FS(); FS.open=1; const day=Math.floor(wf.S.clock/1440)+1; wf.X.farRavTest.FR().north={day:day-8,pace:6,held:0}; const F=wf.X.far; window.ST=[1,2,3,4].map(d=>wf.X.farRavTest.stateOf(wf.X.farLand(0,-d))); wf.X.farGo(0,-1,'north'); ST",
+   "expect": "ST[0]==='ruined' && ST[1]==='battle' && ST[2]==='afraid' && ST[3]==='whole'",
+   "wait": 900
+  },
+  {
+   "js": "(()=>{wf.step(40);GOD();const c=wf.G.cell,R=wf.X.farRavTest;const r={state:c.rav&&c.rav.state,look:c.lookK,mesh:!!c.lookMesh};R.envoy(c);wf.step(1);document.querySelector('#modal [data-a=join]').click();wf.step(5);R.mine().done=1;R.envoy(c);wf.step(1);document.querySelector('#modal [data-a=task]').click();wf.step(2);r.task=JSON.parse(JSON.stringify(R.mine().task));r.errs=T.errs();window.B1=r;const p=wf.G.player;p.x=0;p.z=30;p.yaw=Math.PI;wf.G.camYaw=0;wf.step(30);return r})()",
+   "expect": "B1.state==='ruined' && B1.look==='lich' && B1.mesh && B1.task.i===1 && /muster bell/.test(B1.task.how) && B1.errs.length===0",
+   "wait": 300,
+   "shot": "t150_lich.png"
+  },
+  {
+   "js": "(()=>{const me=wf.X.farRavTest.mine();const m=/far_(-?\\d+)_(-?\\d+)/.exec(me.task.land);wf.X.farGo(+m[1],+m[2]);return me.task.land})()",
+   "wait": 900
+  },
+  {
+   "js": "(()=>{wf.step(30);GOD();const c=wf.G.cell,p=wf.G.player,R=wf.X.farRavTest;const ob=c.objs.find(o=>o.id===c.id+'_err');const r={ob:ob&&ob.name,verb:ob&&ob.verb,mark:wf.X.questMarks().length,mesh:!!c.errMesh,wild:ob?Math.hypot(ob.x,ob.z)>20:false};if(ob){p.x=ob.x;p.z=ob.z+2;wf.step(5);ob.act();wf.step(5);}r.foes=(c.errand||[]).map(e=>e.name);for(const e of (c.errand||[]))wf.C.kill(e,p);wf.step(20);GOD();r.done=R.mine().task.done;r.saw=wf.X.farLandTest.LS(c.id).saw;r.known=wf.X.farRav2Test.known().n;r.obGone=!c.objs.find(o=>o.id===c.id+'_err');r.heat=wf.X.farRav2Test.heat(c);r.errs=T.errs();window.B2=r;return r})()",
+   "expect": "B2.ob==='An Old Battlefield' && B2.mark>=1 && B2.mesh && B2.foes.length===3 && B2.foes[0]==='Unwilling Dead' && B2.done===1 && B2.saw==='lich' && B2.known===1 && B2.obGone && B2.heat===3 && B2.errs.length===0",
+   "shot": "t150_errand.png"
+  },
+  {
+   "js": "(()=>{const c=wf.G.cell;wf.X.farLandTest.talk(c,-1);wf.step(1);const t1=T.txt();const pay=!!document.querySelector('#modal [data-a=pay]');document.querySelector('#modal [data-a=x]').click();wf.step(1);wf.X.farLandTest.talk(c,2);wf.step(1);const t2=T.txt();document.querySelector('#modal [data-a=x]').click();wf.step(1);const r={t1,t2,pay,errs:T.errs()};window.B3=r;return r})()",
+   "expect": "/will not deal/i.test(B3.t1) && /Leave them first/.test(B3.t1) && !B3.pay && /will not deal/i.test(B3.t2) && B3.errs.length===0"
+  },
+  {
+   "js": "(()=>{wf.X.farGo(0,-1);return 1})()",
+   "wait": 900
+  },
+  {
+   "js": "(()=>{wf.step(30);GOD();const c=wf.G.cell,R=wf.X.farRavTest;R.envoy(c);wf.step(1);const tx=T.txt();document.querySelector('#modal [data-a=pay]').click();wf.step(2);R.mine().done=2;R.envoy(c);wf.step(1);document.querySelector('#modal [data-a=task]').click();wf.step(2);const me=R.mine();const m=/far_(-?\\d+)_(-?\\d+)/.exec(me.task.land);window.B4={rank:me.rank,i:me.task.i,land:me.task.land};wf.S.gold=1000;wf.X.farGo(+m[1],+m[2]);return B4})()",
+   "expect": "B4.i===2",
+   "wait": 900
+  },
+  {
+   "js": "(()=>{wf.step(30);GOD();const c=wf.G.cell,p=wf.G.player,R=wf.X.farRavTest;const ob=c.objs.find(o=>o.id===c.id+'_err');const r={ob:ob&&ob.name,state:c.rav&&c.rav.state,taskDone0:R.mine().task.done};if(ob){p.x=ob.x;p.z=ob.z+2.5;p.yaw=Math.PI;wf.G.camYaw=0;wf.step(20);}window.B5=r;return r})()",
+   "wait": 300,
+   "shot": "t150_bell.png"
+  },
+  {
+   "js": "(()=>{const c=wf.G.cell,R=wf.X.farRavTest,r=window.B5;const ob=c.objs.find(o=>o.id===c.id+'_err');if(ob){ob.act();wf.step(1);r.card=T.txt();const a=document.querySelector('#modal [data-a=alt]');r.alt=!!a;if(a)a.click();wf.step(5);}r.gold=wf.S.gold;r.done=R.mine().task.done;r.quiet=R.mine().task.quiet;r.saw=wf.X.farLandTest.LS(c.id).saw||null;r.known=wf.X.farRav2Test.known().n;r.foes=(c.errand||[]).length;r.errs=T.errs();return r})()",
+   "expect": "(B5.taskDone0===1) || (B5.ob==='The Church Bell' && B5.alt && B5.gold===800 && B5.done===1 && B5.quiet===1 && B5.saw===null && B5.known===1 && B5.foes===0 && B5.errs.length===0)"
+  },
+  {
+   "js": "(()=>{wf.X.farRav2Test.known().n=3;wf.X.farGo(0,-6);return 1})()",
+   "wait": 900
+  },
+  {
+   "js": "(()=>{wf.step(30);GOD();const c=wf.G.cell,F2=wf.X.farRav2Test;const r={state:c.rav&&c.rav.state,heat:F2.heat(c),guard:(c.shunGuard||[]).length};wf.X.farLandTest.FS().rav=null;wf.S.gold=2000;const f=F2.fine();wf.X.farLandTest.talk(c,-1);wf.step(1);r.t=T.txt();const b=document.querySelector('#modal [data-a=pay]');r.payBtn=!!b;if(b)b.click();wf.step(2);r.paid=2000-wf.S.gold;r.fine=f;r.heat2=F2.heat(c);wf.X.farLandTest.talk(c,-1);wf.step(1);r.t2=T.txt();const x=document.querySelector('#modal [data-a=close]');if(x)x.click();wf.step(1);if(wf.G.menu)wf.UI&&wf.UI.close&&wf.UI.close();r.errs=T.errs();window.B6=r;return r})()",
+   "expect": "B6.heat===2 && B6.guard===0 && B6.payBtn && B6.paid===B6.fine && B6.heat2===0 && !/will not deal/i.test(B6.t2) && B6.errs.length===0"
+  },
+  {
+   "js": "(()=>{const m=document.getElementById('modal');const x=m.querySelector('[data-a=close]');if(x)x.click();const c=wf.G.cell;wf.X.farRav2Test.known().n=1;wf.X.farLandTest.LS(c.id).saw='lich';wf.X.farGo(0,-7);return 1})()",
+   "wait": 900
+  },
+  {
+   "js": "(()=>{wf.X.farGo(0,-6);return 1})()",
+   "wait": 900
+  },
+  {
+   "js": "(()=>{wf.step(30);GOD();const c=wf.G.cell,p=wf.G.player;const r={heat:wf.X.farRav2Test.heat(c),guard:(c.shunGuard||[]).length,names:(c.shunGuard||[]).map(e=>e.name)};for(const e of c.shunGuard||[])wf.C.kill(e,p);wf.step(10);GOD();r.errs=T.errs();window.B7=r;return r})()",
+   "expect": "B7.heat===3 && B7.guard===4 && B7.names[0]==='Town Guard' && B7.errs.length===0"
+  },
+  {
+   "js": "(()=>{const FSt=wf.X.farLandTest.FS();FSt.known={n:0};for(const id in FSt.lands)delete FSt.lands[id].saw;const day=Math.floor(wf.S.clock/1440)+1;wf.X.farRavTest.FR().west={day:day-8,pace:6,held:0};FSt.rav={id:'gold',rank:4,done:4,lord:1};wf.X.farGo(-1,0);return 1})()",
+   "wait": 900
+  },
+  {
+   "js": "(()=>{wf.step(30);GOD();const c=wf.G.cell,R=wf.X.farRavTest;const r={state:c.rav&&c.rav.state,look:c.lookK};R.envoy(c);wf.step(1);const w=document.querySelector('#modal [data-a=world]');r.btn=!!w;if(w)w.click();wf.step(1);r.confirm=T.txt().slice(0,120);const y=document.querySelector('#modal [data-a=yes]');if(y)y.click();wf.step(2);r.end=T.txt().slice(0,200);const x=document.querySelector('#modal [data-a=x]');if(x)x.click();wf.step(1);r.wr=wf.X.farLandTest.FS().worldRav;r.stat=wf.S.stats.ravWorld;r.far=R.stateOf(wf.X.farLand(3,9));r.errs=T.errs();window.B8=r;const p=wf.G.player;p.x=0;p.z=30;p.yaw=Math.PI;wf.G.camYaw=0;wf.step(30);return r})()",
+   "expect": "B8.state==='ruined' && B8.look==='gold' && B8.btn && /Taken/.test(B8.end) && B8.wr==='gold' && B8.stat==='gold' && B8.far==='ruined' && B8.errs.length===0",
+   "wait": 300,
+   "shot": "t150_gold.png"
+  },
+  {
+   "js": "(()=>{wf.X.farGo(0,3);return 1})()",
+   "wait": 900
+  },
+  {
+   "js": "(()=>{wf.step(30);GOD();const c=wf.G.cell,R=wf.X.farRavTest,F2=wf.X.farRav2Test;const r={state:c.rav&&c.rav.state,k:c.rav&&c.rav.k,look:c.lookK,envoy:!!c.envoy,hostile:wf.G.ents.filter(e=>e.t==='mob'&&!e.dead&&e.hostilePC).length};const ms=['green','titan'].map(k=>{const m=F2.look(c,k);const n=m.geometry.attributes.position.count;return n});r.ms=ms;r.errs=T.errs();window.B9=r;return r})()",
+   "expect": "B9.state==='ruined' && B9.k==='gold' && B9.look==='gold' && B9.envoy && B9.hostile===0 && B9.ms[0]>100 && B9.ms[1]>100 && B9.errs.length===0"
+  },
+  {
+   "js": "(()=>{const c=wf.G.cell,p=wf.G.player;p.x=0;p.z=30;p.yaw=Math.PI;wf.G.camYaw=0;wf.step(30);return 1})()",
+   "wait": 300,
+   "shot": "t150_all.png"
+  },
+  {
+   "js": "(()=>{const c=wf.G.cell,R=wf.X.farRavTest;R.envoy(c);wf.step(1);const hasWorld=!!document.querySelector('#modal [data-a=world]');document.querySelector('#modal [data-a=back]').click();wf.step(2);const r={hasWorld,wr:wf.X.farLandTest.FS().worldRav,far:R.stateOf(wf.X.farLand(3,9))};wf.R.save();r.errs=T.errs();window.B10=r;return r})()",
+   "expect": "!B10.hasWorld && !B10.wr && B10.far==='whole' && B10.errs.length===0"
+  }
+ ]
+}
