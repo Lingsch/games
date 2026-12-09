@@ -6,7 +6,7 @@
 import * as THREE from './three.js';
 import { S, X, TAU, hash2 } from './core.js';
 import { EXTRA, PH, BUILDINGS } from './places.js';
-import { ISLES, NOGRASS, clears, paintGround } from './world.js';
+import { ISLES, NOGRASS, clears, paintGround, TERR } from './world.js';
 
 export const SALT = { x: 0, z: -1000, R: 54 };
 export const GATE = { x: 0, z: -401 };
@@ -47,12 +47,15 @@ function build(cell) {
   const cx = SALT.x, cz = SALT.z, y0 = flat('salt').y; NOGRASS.push([cx, cz, 60], [-90, -1028, 22], [90, -1028, 22]);
   { const R = SALT.R, wg = new GB(), N = 36;
     for (let i = 0; i < N; i++) { if (i === 0 || i === 9 || i === 27 || (i >= 13 && i <= 23)) continue; const a = i / N * TAU, x = cx + Math.sin(a) * R, z = cz + Math.cos(a) * R, L = 2 * R * Math.tan(Math.PI / N) + .3;
-      wg.push(x, y0 - .4, z, a); wg.box(L, 6.5, 1.8, { p: [0, 3.25, 0], col: [0xa8b0bc, 0xe4e8ee], tile: TILE.stone, uvS: .4 }); wg.box(L + .1, .3, 2.2, { p: [0, 6.6, 0], col: 0xc8ced8 }); for (let k = 0; k < 4; k++) wg.box(L / 8, .7, .5, { p: [-L / 2 + L / 8 + k * L / 4, 7.1, .85], col: 0xd2d8e2 }); wg.pop();
+      wg.push(x, yOf(x, z) - 1.2, z, a); wg.box(L, 7.3, 1.8, { p: [0, 3.25, 0], col: [0xa8b0bc, 0xe4e8ee], tile: TILE.stone, uvS: .4 }); wg.box(L + .1, .3, 2.2, { p: [0, 6.6, 0], col: 0xc8ced8 }); for (let k = 0; k < 4; k++) wg.box(L / 8, .7, .5, { p: [-L / 2 + L / 8 + k * L / 4, 7.1, .85], col: 0xd2d8e2 }); wg.pop();
       cell.col.add({ x, z, hw: L / 2, hd: 1, yaw: a }); }
-    for (const [i, ry] of [[0, Math.PI], [9, -Math.PI / 2], [27, Math.PI / 2]]) { const a = i / N * TAU, gx = cx + Math.sin(a) * R, gz = cz + Math.cos(a) * R; wg.push(gx, y0 - .4, gz, ry);
+    for (const [i, ry] of [[0, Math.PI], [9, -Math.PI / 2], [27, Math.PI / 2]]) { const a = i / N * TAU, gx = cx + Math.sin(a) * R, gz = cz + Math.cos(a) * R; wg.push(gx, yOf(gx, gz) - .4, gz, ry);
       for (const s of [-1, 1]) { wg.cyl(2.4, 2.8, 9.5, 10, { p: [s * 5.4, 4.75, 0], col: [0xa8b0bc, 0xe4e8ee], tile: TILE.stone, uvS: .4 }); wg.cone(3.2, 3.4, 10, { p: [s * 5.4, 11.2, 0], col: [0x1f4f7a, 0x3a7ab0], tile: TILE.shingle, uvS: .5 }); }
       wg.box(7, 2.2, 1.8, { p: [0, 6.6, 0], col: [0xa8b0bc, 0xe4e8ee], tile: TILE.stone, uvS: .4 }); wg.box(1.6, 2.6, .08, { p: [0, 5.8, -1.0], col: [0x1f4f7a, 0x3a7ab0], tile: TILE.cloth, uvS: 1, sway: .05 }); wg.ico(.3, 0, { p: [0, 6.1, -1.06], col: 0xf4f0e8, glow: 1 }); wg.pop();
       for (const s of [-1, 1]) cell.col.add({ x: gx + Math.cos(ry) * s * 5.4, z: gz - Math.sin(ry) * s * 5.4, r: 2.7 }); }
+    // the terraces: two broad flights of pale steps right across the town, with lamps at the ends and planters between
+    for (const [z0, dy] of TERR) { const hw = Math.sqrt(Math.max(0, 50 * 50 - (z0 + 2.5 - cz) ** 2)) - 1, yb = yOf(cx, z0 - 1), n = 5; for (let i = 0; i < n; i++) wg.box(hw * 2, dy / n + .08, 5 / n + .06, { p: [cx, yb + (i + .5) * dy / n - .02, z0 + (i + .5) * 5 / n], col: i % 2 ? [0xb8bec8, 0xe4e8ee] : [0xa8aeba, 0xd8dce4], tile: TILE.stone, uvS: .35 });
+      for (const s of [-1, 1]) for (const k of [.33, .66, 1]) { const px = cx + s * hw * k - s * 1.2; wg.box(1.3, dy + 1.1, 5.4, { p: [px, yb + dy / 2 + .2, z0 + 2.5], col: [0x8a909a, 0xc8ced8], tile: TILE.stone, uvS: .4 }); wg.box(1.5, .2, 5.6, { p: [px, yb + dy + .85, z0 + 2.5], col: 0xd8dce4 }); wg.cyl(.5, .4, .5, 8, { p: [px, yb + dy + 1.2, z0 + 4.2], col: [0xa8553a, 0xd0764e] }); wg.sph(.55, 7, 5, { p: [px, yb + dy + 1.7, z0 + 4.2], col: [0x3a7a4a, 0x6ab86a] }); wg.cyl(.07, .09, 2.6, 6, { p: [px, yb + dy + 2.2, z0 + .8], col: 0x2a2a30 }); wg.ico(.22, 0, { p: [px, yb + dy + 3.6, z0 + .8], col: 0xfff0b0, glow: 2 }); cell.col.add({ x: px, z: z0 + 2.5, hw: .7, hd: 2.8, yaw: 0 }); } }
     // the quay: a stone face into the harbour, and three piers
     wg.push(cx, y0, cz - 57.5, 0); wg.box(118, 5, 2, { p: [0, -2, 0], col: [0x8a8f9c, 0xb8bcc8], tile: TILE.stone, uvS: .4 }); wg.box(118, .3, 2.4, { p: [0, .55, 0], col: 0xc8ced8 }); for (let k = 0; k < 12; k++) wg.cyl(.25, .3, .7, 8, { p: [-52 + k * 9.5, .9, -.6], col: 0x3a3a44 }); wg.pop();
     for (const px of [-34, 0, 34]) { wg.push(cx + px, 0, cz - 80, 0); wg.box(3.4, .3, 42, { p: [0, 2.6, 0], col: WOOD, tile: TILE.planks, uvS: .5 }); for (let i = 0; i < 8; i++) for (const s of [-1, 1]) wg.cyl(.18, .2, 5, 6, { p: [s * 1.6, .4, -19 + i * 5.4], col: DARKW }); wg.pop();

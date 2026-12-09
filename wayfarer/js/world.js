@@ -89,6 +89,7 @@ export const GASH = [[-470, -330], [-560, -260], [-700, -230], [-820, -270], [-9
 export const CRATER = { x: -1600, z: 80, r: 64 };
 // ---------- the far lands, placed in the world's empty north-west corner and reached only by river or by magic ----------
 export const SRIVER = [[-700, -440], [-760, -560], [-820, -700], [-860, -820], [-930, -960], [-1000, -1080], [-1080, -1200], [-1120, -1330], [-1150, -1460], [-1170, -1600]];
+export const TERR = [[-1018, 1.7], [-988, 1.7]], saltTerrace = z => TERR.reduce((a, [z0, dy]) => a + dy * clamp((z - z0) / 5, 0, 1), 0);
 export const LAVA = [{ x: -1600, z: -1300, r: 150 }, { x: -1420, z: -820, r: 50 }, { x: -1720, z: -560, r: 60 }, { x: -1320, z: -1460, r: 40 }];
 export const TITAN = { x: -1560, z: -700, r: 110 };
 const lavaAt = (x, z) => { let m = 0; for (const L of LAVA) { const d = Math.hypot(x - L.x, z - L.z) / (L.r * (.85 + N.fbm(x * .02 + L.r, z * .02, 2) * .3)); m = Math.max(m, 1 - smooth((d - .7) / .3)); } return m; };
@@ -173,6 +174,8 @@ function genTerrain() {
     H[i] = h; }
   for (const f of FLATS) { if (!f.y) f.y = Math.max(1.5, f.x < -664 && f.z < -420 ? farH(f.x, f.z, 0) : f.z < -420 ? northH(f.x, f.z, 99) : f.x < -420 ? westH(f.x, f.z, 0) : raw(f.x, f.z)); const R = f.r + f.b, x0 = Math.max(0, Math.floor((f.x - R - X0) / HS)), x1 = Math.min(NX - 1, Math.ceil((f.x + R - X0) / HS)), z0 = Math.max(0, Math.floor((f.z - R - Z0) / HS)), z1 = Math.min(NZ - 1, Math.ceil((f.z + R - Z0) / HS));
     for (let zi = z0; zi <= z1; zi++) for (let xi = x0; xi <= x1; xi++) { const d = Math.hypot(X0 + xi * HS - f.x, Z0 + zi * HS - f.z), i = zi * HN + xi; H[i] = lerp(f.y, H[i], smooth((d - f.r) / f.b)); } }
+  // Saltmarrow climbs away from the sea in three terraces (the steps are drawn in saltplaces.js)
+  { const sx = 0, sz = -1000, RR = 62; for (let zi = Math.max(0, Math.floor((sz - RR - Z0) / HS)); zi <= Math.min(NZ - 1, Math.ceil((sz + RR - Z0) / HS)); zi++) for (let xi = Math.max(0, Math.floor((sx - RR - X0) / HS)); xi <= Math.min(NX - 1, Math.ceil((sx + RR - X0) / HS)); xi++) { const x = X0 + xi * HS, z = Z0 + zi * HS, d = Math.hypot(x - sx, z - sz); if (d > RR) continue; H[zi * HN + xi] += saltTerrace(z) * (1 - smooth((d - 53) / 9)); } }
   // roads: soften the ground they run on (three passes of a small blur, weighted by closeness)
   const T = new Float32Array(NX * NZ);
   for (let pass = 0; pass < 3; pass++) { T.set(H); for (let zi = 3; zi < NZ - 3; zi++) for (let xi = 3; xi < NX - 3; xi++) { const i = zi * HN + xi, k = 1 - smooth((RD[i] - 1.5) / 8); if (k <= 0) continue; let s = 0; for (let a = -3; a <= 3; a++) for (let b = -3; b <= 3; b++) s += T[i + a * HN + b]; H[i] = lerp(T[i], s / 49, k * .9); } }

@@ -5,7 +5,8 @@ import { G, S, X, TAU, clamp, mulberry32, strSeed, hash2 } from './core.js';
 import { GB, shade, mix } from './geo.js';
 import { M, toonMat } from './toon.js';
 import { TILE } from './atlas.js';
-import { hgt, flat, paintGround, clears, CGrid, ROADS, BRIDGE, addPlant, PR, WH, plantMesh, roadDist, LAKE, slopeAt } from './world.js';
+import { hgt, flat, paintGround, clears, CGrid, ROADS, BRIDGE, addPlant, PR, WH, plantMesh, roadDist, LAKE, slopeAt, landOf } from './world.js';
+import { KITS, KITLAND } from './kits.js';
 import { ITEMS } from './data.js';
 import { weaponMesh, shieldMesh } from './chars.js';
 import { buildBeast } from './creatures.js';
@@ -60,6 +61,7 @@ export const P = {
 // ---------- houses ----------
 // local frame: front faces +z. o: { w, d, h, floors, style: 'town'|'stone'|'cottage'|'log', wall, roof, gable, chimney, win, doorX, tower }
 export function house(gb, o) {
+  if (o.kit && KITS[o.kit]) return KITS[o.kit](gb, o);
   const w = o.w, d = o.d, fl = o.floors || 1, h = (o.h || 3.0) * fl, base = .5, st = o.style || 'town', wall = o.wall ?? 0xf8eed6, roofC = o.roof ?? 0xd4543c, beam = o.beam ?? 0x6a4428, H1 = base + h;
   gb.box(w + .4, base, d + .4, { p: [0, base / 2, 0], col: STONE, tile: TILE.stone, uvS: .45 });
   const taper = v => { const t = v.y / h + .5; v.x *= 1.045 - t * .065; v.z *= 1.045 - t * .065; };
@@ -106,6 +108,7 @@ export const DOORS = [];
 let cell;
 const yOf = (x, z) => hgt(x, z);
 function building(key, name, x, z, yaw, o) {
+  if (o.kit === undefined) { const k = KITLAND[landOf(x, z)]; if (k) o = { ...o, kit: k, seed: x * .37 + z * .11 }; }
   const y = yOf(x, z), gb = new GB(); gb.push(x, y - .12, z, yaw); house(gb, o); gb.pop(); cell.group.add(gb.mesh(M.world));
   cell.col.add({ x, z, hw: o.w / 2 + .25, hd: o.d / 2 + .25, yaw }); const s = Math.sin(yaw), c = Math.cos(yaw), dx = o.doorX ?? 0, fz = o.d / 2 + 1.0;
   const door = { x: x + dx * c + fz * s, z: z - dx * s + fz * c, yaw }; const b = BUILDINGS[key] = { key, name, x, y, z, yaw, w: o.w, d: o.d, door, kind: o.kind || 'house', owner: o.owner, lock: o.lock || 0, o };
