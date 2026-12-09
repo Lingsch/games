@@ -58,4 +58,6 @@ function marker(c, g) { if (pilCell !== c) { pil = null; pilCell = c; } if (!g |
 // the first task ends when any of the three leads is taken up
 on('enter', () => { if (st('first') === 50 && LEADS.some(([id]) => st(id) > 0)) set('first', 100); });
 { let tL = 0; const t0 = X.questTick; X.questTick = dt => { t0?.(dt); if ((tL -= dt) > 0) return; tL = 2; if (S.world && st('first') === 50 && LEADS.some(([id]) => st(id) > 0)) set('first', 100); if (S.world && st('first') === 10 && flag('tutDone')) set('first', 20); }; }
+X.follow = id => { S.track = S.track === id ? 'none' : id; tU = 0; X.sfx?.('ui'); };
+X.tracked = () => { if (!S.world || S.track === 'none') return null; const T = tasks(), t = T.find(t => t.id === S.track) || T.find(t => t.mark) || T[0]; return t ? { id: t.id, name: t.name, x: t.mark?.x, z: t.mark?.z } : null; };
 X.guideTest = { goal, tasks, cycle, delveGoal, npcAt };

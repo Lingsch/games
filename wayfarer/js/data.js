@@ -451,6 +451,13 @@ MOBS.starveling = { n: 'Starving Miner', model: ['human', { skin: 0xd8c8b0, top:
 // ---------- the Thornwild (Build 6.5) ----------
 A('c_veil', 'A Jungle Veil', 'head', 'cloth', 1, .3, 40, { type: 'hood', col: 0x3a7a32 }, { d: 'Green gauze and a hood. Down the river, it lets a man walk where men may not. Mostly.' });
 M('x_heartseed', 'The Heart-Seed', 0, 1, { quest: 1, d: 'Warm, the size of a fist, and it beats. Slowly.' });
+// Build 7.7: Sorrel's paperwork, and five treasure maps (treasure.js picks the mound each one points at)
+M('x_giltbill', "Sorrel's Bill of Sale", 0, .1, { quest: 1, d: 'Eleven names, a price by each, and a place of delivery: "the old graves, after dark, to the Deacon\'s people." Mine is the twelfth name. It has no price yet.' });
+BK('b_tmap_vale', 'Treasure Map: the Vale', 'A square of calfskin, folded so often it has gone soft.\n\nThe river, the bridge, Halwick as a small box with a flag on it. Away from the box, an X, gone over three times in different inks.\n\nOn the back: "Soft earth. Bring a shovel. Tell nobody. I mean it this time."\n\n(The X is on your map now.)', { val: 90 });
+BK('b_tmap_north', 'Treasure Map: the Salt Coast', 'Sailcloth, stiff with salt. Somebody has inked the coast on it from memory and the memory was fair.\n\nSaltmarrow is a ring. The X is not at sea, which is unusual for a sailor.\n\nUnder it: "Buried above the tide line for once. Shovel."\n\n(The X is on your map now.)', { val: 120 });
+BK('b_tmap_west', 'Treasure Map: the Red Reach', 'A page torn from a Combine ledger. On the front, water tickets. On the back, canyons drawn with a burnt stick, and an X.\n\n"Not in the bank. Never in the bank. Dig where the ground is soft."\n\n(The X is on your map now.)', { val: 120 });
+BK('b_tmap_south', 'Treasure Map: the Thornwild', 'A strip of bark paper, painted. The river is a blue snake; the temples are suns and moons. Between them a small red X, with a jaguar drawn next to it as a warning or a boast.\n\n(The X is on your map now.)', { val: 140 });
+BK('b_tmap_east', 'Treasure Map: the Cinderlands', 'A thin sheet of beaten copper, scratched with a nail. Paper does not last out there.\n\nThe mountain, the fire, three small houses, and an X cut deep enough to feel with a thumb.\n\n"Under the ash the ground is soft. Shovel. Go quickly."\n\n(The X is on your map now.)', { val: 140 });
 M('x_amaletter', "Ama's Letter", 0, .1, { quest: 1, d: 'Twenty years late, addressed to Aldous Netmender, Dunmere.' });
 M('m_jagpelt', 'Jaguar Pelt', 30, 2, { d: 'Gold, with black rosettes. No claw goes through it, the smiths say.' });
 A('a_jaguarcoat', 'Jaguar Coat', 'chest', 'light', 18, 6, 500, { col: 0xd8a040 }, { fx: { swift: 4 }, d: 'Oro\'s work. No claw goes through it. She checked.' });

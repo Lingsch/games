@@ -87,7 +87,7 @@ function layout(id, f) {
     meta.rooms.push({ k, rx, ry, beat, gt, i0, j0 }); });
   return { map: g.map(r => r.join('')), meta };
 }
-const loot = (lv, big) => { const pool = big ? ['gem_garnet', 'gem_pearl', 'p_heal2', 'r_flame', 'r_stone', 'j_ring_silver', 'j_amulet_silver', 'gem_star'] : ['p_heal', 'p_stam', 'p_mana', 'arrow_iron', 'lockpick', 'k_whet', 'k_bandage', 'f_ration', 'gem_garnet'], out = [['gold', (big ? 60 : 12) + lv * (big ? 14 : 4) + ((Math.random() * 20) | 0)]]; const n = big ? 3 : 1 + (Math.random() < .5 ? 1 : 0); for (let i = 0; i < n; i++) { const id = pool[(Math.random() * pool.length) | 0]; if (ITEMS[id]) out.push([id, id === 'arrow_iron' ? 8 : 1]); } return out; };
+const loot = (lv, big) => { const pool = big ? ['gem_garnet', 'gem_pearl', 'p_heal2', 'r_flame', 'r_stone', 'j_ring_silver', 'j_amulet_silver', 'gem_star'] : ['p_heal', 'p_stam', 'p_mana', 'arrow_iron', 'lockpick', 'k_whet', 'k_bandage', 'f_ration', 'gem_garnet'], out = [['gold', (big ? 60 : 12) + lv * (big ? 14 : 4) + ((Math.random() * 20) | 0)]]; const n = big ? 3 : 1 + (Math.random() < .5 ? 1 : 0); for (let i = 0; i < n; i++) { const id = pool[(Math.random() * pool.length) | 0]; if (ITEMS[id]) out.push([id, id === 'arrow_iron' ? 8 : 1]); } const tm = X.chestMap?.(big); if (tm && ITEMS[tm]) out.push([tm, 1]); return out; };
 // ---------- build a floor ----------
 function buildFloor(id, f) {
   const D = DELVE[id], cid = `${id}_d${f}`, { map, meta } = layout(id, f), N = meta.N, ent = (S.world.dvIn || {})[id] || { cell: 'vale', back: { x: 2, z: 60, yaw: Math.PI } }, st = dv(cid);
