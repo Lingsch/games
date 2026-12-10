@@ -241,7 +241,7 @@ function whoOf(key, town) { const mk = key + '|' + (S.seed || 1); if (mk in whoM
   for (const k of ks) { const L = lifeOf(k, true), id = L.core.find(x => MOMENTS[x].secret || L.clash.includes(x)); if (id) { out = { key: k, id }; break; } } return whoMemo[mk] = out; }
 const stOf = key => { const s = S.npc[key] = S.npc[key] || {}; return s.life || (s.life = { dug: 0, rev: {}, asked: {}, said: [] }); };
 // the whole life as far as it has been made: three to begin with, one more for each time the player dug
-export function lifeOf(key, shallow) { const n = NPCS[key] || HAILED[key]; if (!n) return null; const st = S.npc[key]?.life, dug = shallow ? 0 : st?.dug || 0, rnd = mulberry32(hashS(key + ':' + (S.seed || 1)));
+export function lifeOf(key, shallow, deep) { const n = NPCS[key] || HAILED[key]; if (!n) return null; const st = S.npc[key]?.life, dug = deep ? 10 : shallow ? 0 : st?.dug || 0, rnd = mulberry32(hashS(key + ':' + (S.seed || 1)));
   const pin = PINNED[key], own = pin ? pin.m.map(a => a[0] + '_' + key) : [], taken = s => own.some(id => slotOf(id) === s), only = !!pin?.only, dead = isDead(n), town = townOf(n);
   const young = YOUNG.has(key), ban = [...(young ? [...(pin?.ban || []), ...YOUNGBAN] : []), ...(WRIT[key] ? ['5a', '5b', '5j', '5k', '5l', '5p'] : []), ...(pinNot[key] || [])], ctx = { who: shallow || n.hailed ? null : whoOf(key, town), stand: rolesOf(n) };
   const ids = own.slice(), add = s => { const id = choose(rnd, s, ids, ban, ctx); if (id) ids.push(id); return id; }, none = lifeless(n);
@@ -334,12 +334,13 @@ export function chips(e) { const n = e.npc; if (!n) return []; const L = lifeOf(
   out.push({ t: L.dead ? 'Who were you?' : 'Who are you?', say: 'who are you' }); if (L.dead && !L.none) out.push({ t: 'How you died', say: 'how did you die' }); if (n.hailed) { out.push({ t: 'You can rest now', say: 'you can rest now' }); out.push({ t: 'Rise and follow me', say: 'rise and follow me' }); } if (!L.none) out.push({ t: 'Where you grew up', say: 'where did you grow up' });
   if (T >= 58 && !L.none && Object.keys(st.rev).length) out.push({ t: 'Go on', say: 'tell me more' });
   { let np = 0; for (const a of L.ids) for (const b of L.ids) { if (np >= 2 || a >= b || !((st.rev[a] || 0) >= 2 && (st.rev[b] || 0) >= 2)) continue; const k = pairKey(a, b); if (k && !st.rev['p' + k]) { const [x, y] = k.split('|'); out.push({ t: `${MOMENTS[x].chip}, and ${MOMENTS[y].chip.charAt(0).toLowerCase() + MOMENTS[y].chip.slice(1)}`, say: 'p:' + k }); np++; } } }
+  for (const c of X.lifeExtraChips?.(e) || []) out.push(c);
   for (const id of L.ids) if (st.rev[id] || K[id]) out.push({ t: MOMENTS[id].chip, say: 'm:' + id });
   if (st.rev.town) out.push({ t: tw.chip, say: tw.chip.toLowerCase() }); else out.push({ t: 'This place', say: 'what happened here in this town' });
   if (st.lied && !st.caught && K[st.lied]) out.push({ t: 'That is not what I heard', say: 'that is not what i heard' });
   const seen = new Set(); return out.filter(c => !seen.has(c.t) && seen.add(c.t)).slice(0, 13); }
 // a chip for a moment goes straight to it; anything else is read like typing
-export function chipSay(e, s, labels) { if (s.startsWith('p:')) { const k = s.slice(2), st = stOf(e.key); if (!PAIRS[k]) return null; if (trustOf(e.npc) < 55) return { lines: [pickBy(REFUSE, e.key, k)] }; st.rev['p' + k] = 1; warm(e, st, 2); return { lines: [PAIRS[k]] }; } if (s.startsWith('m:')) { const id = s.slice(2), L = lifeOf(e.key), st = stOf(e.key), K = known()[e.key] || {}; if (!L.ids.includes(id)) return { lines: [pickBy(NOTHING, e.key, id)] }; if (trustOf(e.npc) < 30 && !(st.rev[id] || K[id])) return { lines: [pickBy(REFUSE, e.key, id)] }; return { lines: tell(e, L, id, st) }; } return say(e, s, labels); }
+export function chipSay(e, s, labels) { if (s.startsWith('x:')) return X.lifeExtraSay?.(e, s) || null; if (s.startsWith('p:')) { const k = s.slice(2), st = stOf(e.key); if (!PAIRS[k]) return null; if (trustOf(e.npc) < 55) return { lines: [pickBy(REFUSE, e.key, k)] }; st.rev['p' + k] = 1; warm(e, st, 2); return { lines: [PAIRS[k]] }; } if (s.startsWith('m:')) { const id = s.slice(2), L = lifeOf(e.key), st = stOf(e.key), K = known()[e.key] || {}; if (!L.ids.includes(id)) return { lines: [pickBy(NOTHING, e.key, id)] }; if (trustOf(e.npc) < 30 && !(st.rev[id] || K[id])) return { lines: [pickBy(REFUSE, e.key, id)] }; return { lines: tell(e, L, id, st) }; } return say(e, s, labels); }
 // ---------- speaking with the dead ----------
 // a necromancer close enough to one of the walking dead can try to be heard; what gets through depends on the art and the tongue
 X.canHail = e => e.t === 'mob' && !e.dead && !!e.def?.undead && e.team !== 'summon' && R.sk('necro') >= 15;

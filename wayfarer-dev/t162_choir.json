@@ -1,0 +1,53 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 300,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "window.JUMP = () => { T.key('Space', 1); wf.step(1); T.key('Space', 0); wf.step(1); };\nwindow.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); };\nwindow.UP = (x, z, hgt) => { H.setH(12); wf.Gm.enterCell('vale', { x, z, yaw: 0 }); wf.step(20); CALM(); const p = wf.G.player; p.y = wf.G.cell.hgt(p.x, p.z) + hgt; p.grounded = false; p.vy = 0; p.vx = p.vz = 0; p.st = wf.R.maxSt(); return p; };\nwindow.GS = () => { const p = wf.G.player; return { glide: !!p.glide, y: +(p.y - wf.G.cell.hgt(p.x, p.z)).toFixed(1), vy: +p.vy.toFixed(1), d: +(p.glideD || 0).toFixed(1), st: +p.st.toFixed(0), at: [+p.x.toFixed(0), +p.z.toFixed(0)] }; };\n1"
+  },
+  {
+   "js": "window.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.team !== 'summon' && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); }; window.BTNS = () => [...document.querySelectorAll('#modal button')].map(x => x.textContent.trim()); window.TT = []; { const t0 = wf.X.toast; wf.X.toast = (m, k) => { TT.push(String(m)); return t0?.(m, k); }; } window.DOOR = to => wf.G.cells.vale.objs.find(o => o.kind === 'door' && o.to === to); window.USE = ob => { wf.G.focus = { ob }; wf.Gm.interact(); wf.step(3); }; 1"
+  },
+  {
+   "js": "(()=>{wf.S.world.flags.tutDone=1;wf.S.quests.first={st:100};wf.S.opts.hints=false;wf.S.seed=424242;window.GOD=()=>{const p=wf.G.player;p.hp=wf.R.maxHp();p.dead=false;p.iframe=99;};window.CT=wf.X.choirTest;window.DAY=n=>{wf.S.clock+=1440*n;CT.CS().day=0;CT.run();};window.QS=(k,v)=>{wf.S.quests[k]=wf.S.quests[k]||{};wf.S.quests[k].st=v;};\nconst r={n:CT.HOLDS.length,parts:{},ids:new Set(CT.HOLDS.map(h=>h.id)).size,signs:CT.HOLDS.every(h=>h.sign&&h.name&&typeof h.check==='function')};for(const h of CT.HOLDS)r.parts[h.part]=(r.parts[h.part]||0)+1;\nCT.run();r.notStarted=!CT.CS().start;DAY(5);r.still=Object.keys(CT.CS().broke).length;\nimport('/wayfarer/js/people.js').then(P=>{window.NP=P.NPCS;r.done=1;});window.C1=r;return r})()",
+   "wait": 500
+  },
+  {
+   "js": "C1.errs=T.errs();C1",
+   "expect": "C1.done && C1.n===25 && C1.ids===25 && C1.signs && Object.keys(C1.parts).length===5 && C1.notStarted && C1.still===0 && C1.errs.length===0"
+  },
+  {
+   "js": "(()=>{const r={};QS('graves',10);CT.run();r.start=CT.CS().start>0;const seq=[];for(let d=0;d<20;d++){DAY(1);seq.push(Object.keys(CT.CS().broke).length);}r.seq=seq;r.broke=Object.keys(CT.CS().broke);r.n=r.broke.length;r.hows=r.broke.map(id=>CT.CS().broke[id].how).slice(0,40);r.named=r.broke.filter(id=>CT.CS().broke[id].who).length;r.grows=seq[19]>seq[5]&&seq[5]>=1;\nr.sign=H.fix(0.001,()=>wf.X.rumor());r.signOk=CT.HOLDS.some(h=>h.sign===r.sign);\nQS('bones',100);wf.S.world.flags.bonesEnd='watch';DAY(1);r.end=CT.CS().end;r.journal=wf.S.journal[0].t.slice(0,160);r.errs=T.errs();window.C2=r;return r})()",
+   "expect": "C2.start && C2.n>=8 && C2.grows && C2.signOk && C2.end && C2.end.kind==='fell' && C2.journal.length>40 && C2.errs.length===0"
+  },
+  {
+   "js": "(()=>{const r={};wf.S.clock=Math.floor(wf.S.clock/1440)*1440+23*60;wf.Gm.enterCell('vale',{x:2,z:60,yaw:0});CALM();wf.step(10);GOD();const c=wf.G.cell;r.lamps=(c.lamps||[]).length;for(let i=0;i<70;i++){wf.step(30);GOD();}r.out=Object.keys(wf.S.world.lampsOut).length;r.dead=wf.G.ents.filter(e=>e.choirDead).length;const g5=NP.g5;r.gone=(()=>{try{return !!wf.X.whereOver(g5,12)}catch(e){return 'err'}})();r.pay=!!CT.CS().broke.pay;CALM();r.errs=T.errs();window.C3=r;return r})()",
+   "expect": "C3.dead>=1 && (C3.lamps===0 || C3.out>=1) && (!C3.pay || C3.gone===true) && C3.errs.length===0",
+   "shot": "t162_night.png",
+   "wait": 300
+  },
+  {
+   "js": "(()=>{const r={};wf.S.world.choir=null;delete wf.S.world.choir;wf.S.world.lampsOut={};wf.S.world.flags.bonesEnd=null;for(const k of ['bones','graves','ned','lamps','post','salt1'])delete wf.S.quests[k];QS('graves',10);CT.run();DAY(1);QS('graves',100);wf.S.world.flags.gravesEnd='watch';QS('ned',100);QS('lamps',100);QS('post',30);QS('salt1',100);wf.S.world.delved=wf.S.world.delved||{};wf.S.world.delved.mines=1;for(let d=0;d<12;d++)DAY(1);QS('bones',100);wf.S.world.flags.bonesEnd='watch';for(let d=0;d<8;d++)DAY(1);r.end=CT.CS().end;r.broke=Object.keys(CT.CS().broke);r.n=r.broke.length;r.hows=r.broke.map(id=>CT.CS().broke[id].how);r.allPeople=r.broke.every(id=>CT.CS().broke[id].who);r.errs=T.errs();window.C4=r;return r})()",
+   "expect": "C4.n<C2.n && C4.n<=9 && C4.allPeople && C4.end && C4.end.kind!=='held' && C4.errs.length===0"
+  },
+  {
+   "js": "(async()=>{const r={},LT=wf.X.lifeTest;wf.S.world.choir=null;delete wf.S.world.choir;QS('graves',10);CT.run();\nwf.S.npc.ansel=wf.S.npc.ansel||{};wf.S.npc.ansel.dead=1;DAY(1);r.hymn=!!CT.CS().broke.hymn;\nwf.S.world.flags.gravesEnd='gilded';DAY(1);r.map=CT.CS().broke.map&&CT.CS().broke.map.who==='thorne';\n// find someone the Warden could be told about, and tell her before it bites\nconst TELL=['6i','6h','6g','5n'];let cand=null,k;for(const k in NP){if(k==='ilse'||LT.townOf(NP[k])!=='halwick')continue;const L=wf.X.lifeOf(k,false,true);const id=TELL.find(q=>L.ids.includes(q));if(id&&!L.none){cand={k,id};break;}}r.cand=cand;\nif(cand){LT.known()[cand.k]=LT.known()[cand.k]||{};LT.known()[cand.k][cand.id]=1;wf.S.npc.ilse=wf.S.npc.ilse||{};wf.S.npc.ilse.disp=20;const ie={key:'ilse',npc:NP.ilse};const ch=wf.X.lifeChips(ie);r.chip=ch.find(c=>/^About /.test(c.t));if(r.chip){const x=wf.X.lifeChipSay(ie,r.chip.say,[]);r.said=x.lines[0];r.jailed=(wf.S.npc[cand.k].jail||0)>CT.CS().day-1&&!!CT.CS().rep[cand.k];r.noChip=!wf.X.lifeChips(ie).some(c=>c.say===r.chip.say);}}\n// facing someone with what they told you\nconst fk=Object.keys(NP).find(k=>k!=='ilse'&&(!cand||k!==cand.k)&&LT.townOf(NP[k])==='halwick'&&['6i','6h','6g','6f'].some(q=>wf.X.lifeOf(k,false,true).ids.includes(q))&&!wf.X.lifeOf(k,false,true).none);r.fk=fk;if(fk){const id=['6i','6h','6g','6f'].find(q=>wf.X.lifeOf(k=fk,false,true).ids.includes(q));wf.S.npc[fk]=wf.S.npc[fk]||{};wf.S.npc[fk].life={dug:10,rev:{[id]:2},asked:{},said:[]};const fe={key:fk,npc:NP[fk]};const ch=wf.X.lifeChips(fe).find(c=>c.t==='This has to stop');r.stopChip=!!ch;const bad=H.fix(0.99,()=>wf.X.lifeChipSay(fe,ch.say,[]));r.refused=!CT.CS().rep[fk];r.wait=/said your piece/.test(wf.X.lifeChipSay(fe,ch.say,[]).lines[0]);CT.CS().tried={};const ok=H.fix(0.001,()=>wf.X.lifeChipSay(fe,ch.say,[]));r.stopped=!!CT.CS().rep[fk];}\nconst e=await H.go('ilse');wf.step(5);r.talk=!!document.getElementById('saybox');H.bye();r.errs=T.errs();window.C5=r;return r})()",
+   "expect": "C5.hymn && C5.map && (!C5.cand || (C5.chip && C5.jailed && C5.noChip)) && (!C5.fk || (C5.stopChip && C5.refused && C5.wait && C5.stopped)) && C5.talk && C5.errs.length===0"
+  }
+ ]
+}
