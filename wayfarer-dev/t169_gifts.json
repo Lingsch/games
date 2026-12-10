@@ -20,6 +20,10 @@
    "expect": "window.__fv.bad.length === 0 && Object.keys(window.__fv.spread).length >= 8"
   },
   {
+   "js": "(async () => { wf.X.lifeChips({ key: 'hetta', npc: NP.hetta }); const T3 = await import('/wayfarer/js/talk3.js'); const c = { food: T3.FAV.food.length, drink: T3.FAV.drink.length, hobby: T3.FAV.hobby.length, landFood: Object.values(T3.FAVL).reduce((a, f) => a + f.food.length, 0), landDrink: Object.values(T3.FAVL).reduce((a, f) => a + f.drink.length, 0) }; const loc = {}; const localIds = new Set(Object.values(T3.FAVL).flatMap(f => [...f.food, ...f.drink]).map(x => x[1])); let valeLocal = 0; for (const k in NP) { const f = T3.favOf(k, 'food')[1], d = T3.favOf(k, 'drink')[1]; if (localIds.has(f)) loc[f] = (loc[f] || 0) + 1; if (localIds.has(d)) loc[d] = (loc[d] || 0) + 1; } const hob = new Set(Object.keys(NP).map(k => T3.favOf(k, 'hobby')[1])).size; const sells = Object.keys(NP).filter(k => (NP[k].sells || []).some(a => localIds.has(a[0]) && a[0] !== 'f_emberstew')).map(k => k + ':' + (NP[k].sells.filter(a => localIds.has(a[0])).map(a => a[0]).join('/'))); window.__c = { c, loc, hob, sells, hetta: [T3.favOf('hetta', 'food')[1], T3.favOf('hetta', 'drink')[1]] }; return window.__c; })()",
+   "expect": "window.__c.c.hobby === 16 && window.__c.c.landFood === 8 && window.__c.c.landDrink === 4 && Object.keys(window.__c.loc).length >= 8 && window.__c.hob >= 14 && window.__c.sells.length >= 3 && window.__c.hetta[0] === 'f_apple' && window.__c.hetta[1] === 'd_cider'"
+  },
+  {
    "js": "(() => { const inn = Object.keys(NP).filter(k => (NP[k].sells || []).some(a => a[0] === 'd_cider')), gen = Object.keys(NP).filter(k => (NP[k].sells || []).some(a => a[0] === 'g_wood')); window.__sh = { inn, gen }; return window.__sh; })()",
    "expect": "window.__sh.inn.length >= 3 && window.__sh.gen.includes('odda')"
   },
@@ -37,7 +41,7 @@
   },
   {
    "js": "(() => { const e = window.__e; wf.S.clock += 1440; const fav = wf.X.giftTest.favOf(e.key, 'hobby')[1]; const id = ['g_wood', 'g_wool'].find(x => x !== fav); wf.R.addItem(id, 1); const d0 = wf.S.npc[e.key].disp; const r = wf.X.lifeSay(e, 'have this ' + IT[id].name.toLowerCase(), []); const none = wf.X.lifeSay(e, 'i have a gift for you', []); window.__g4 = { id, line: r.lines[0], up: wf.S.npc[e.key].disp - d0, none: none.lines[0] }; return window.__g4; })()",
-   "expect": "window.__g4.up === 3 && /Name the thing|tell me what it is|already/.test(window.__g4.none)"
+   "expect": "window.__g4.up === 3 && /Name the thing|tell me what it is|What is it|say its name|already/i.test(window.__g4.none)"
   },
   {
    "js": "(() => { const e = window.__e; wf.S.clock += 1440; wf.S.npc[e.key].disp = -40; wf.R.addItem(window.__id, 1); const n0 = wf.R.itemCount(window.__id); const r = wf.X.lifeChipSay(e, 'x:gift:' + window.__id, []); window.__g5 = { line: r.lines[0], kept: wf.R.itemCount(window.__id) === n0 }; const q = wf.X.lifeSay(e, 'do you have a family', []); window.__g5.fam = q.lines[0].slice(0, 50); const w = wf.X.lifeSay(e, 'can you give me directions to the temple', []); window.__g5.dir = w.lines[0].slice(0, 60); return window.__g5; })()",

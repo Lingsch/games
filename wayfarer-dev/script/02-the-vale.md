@@ -3482,7 +3482,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `game·3613bb` name: The Heavy One
 - `game·d91be5`: You wake in the Temple. ${lost} coin to the Four.
 
-### gifts.js (30 lines)
+### gifts.js (56 lines)
 - `gifts·daab04`: Give them ...
 - `gifts·47ce64`: I brought you some cider
 - `gifts·0d9b70` food: You remembered. I told you that in passing and did not think you were listening. I will have this tonight, and I will think well of you while I do.
@@ -3511,6 +3511,32 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `gifts·eff7b8`: Leave it on the stone, if you like. I cannot eat or drink or work with my hands. But I am glad that somebody thought to bring it.
 - `gifts·b3dc6e`: What is it that you have brought? Name the thing, and I will tell you whether I can take it.
 - `gifts·ec1dee`: A gift? You will have to tell me what it is. I cannot see anything in your hands.
+- `gifts·226dcb`: I have not had this since I do not know when. You could not have chosen better if you had asked my own mother. I am grateful, truly.
+- `gifts·a428d8`: Oh. You have gone and found the one thing I cannot say no to. Come in out of the road a moment. I want to thank you properly.
+- `gifts·25aed5`: Now how am I to go on being short with you after this? You have me. Thank you. I will eat it slowly and make it last.
+- `gifts·fa4486`: That is a gift that somebody thought about. Anyone can hand over coin. This took remembering. I will not forget it.
+- `gifts·bc978c`: You have brought my own drink to my own door. I do not know many who would trouble to. Thank you. I will open it tonight.
+- `gifts·601074`: I was not expecting that, and I am not often surprised these days. It is the right one, too. You have been paying attention.
+- `gifts·d0b8a2`: That will see me through a cold evening very well. I am obliged to you. If you are passing later, there is a second cup with your name on it.
+- `gifts·f59a3c`: Well. I know what I will be doing when the work is finished. Thank you. It is a small thing, and it has made the whole day better.
+- `gifts·b5e904`: You have no idea how long I have been making do without one of these. I had given up looking. Thank you. I will start on something tonight.
+- `gifts·4684d4`: This is for the thing I do in my own time, that nobody pays me for. Not many people care about that part of a person. Thank you for caring.
+- `gifts·476efb`: I am going to be useless for the rest of the day now, wanting to get home and use it. That is your doing. I am very glad of it.
+- `gifts·bb232c`: It is exactly right. The right kind, even. Where did you learn to choose so well? Thank you. I will show you what I make with it.
+- `gifts·1bfc7c`: Now who told you that? I have not said a word to you about what I like. Never mind who. They told you true. 
+- `gifts·77b1b4`: I have never spoken to you about this, and here you are with the very thing. You notice more than most people. 
+- `gifts·e38a02`: That is generous. I would not have thought to want it, and now that it is in my hand I am glad to have it. Thank you for thinking of me.
+- `gifts·7bc640`: A gift, and nothing asked for it. That does not happen often in this town. I will take it gladly, and I will remember that you brought it.
+- `gifts·4c37e9`: Thank you. I do not know that it is to my taste, and that does not matter. Somebody carried it here for me. That is the part that counts.
+- `gifts·8af3b6`: You are kind to bring me anything at all. I will see that it does not go to waste. If I do not use it myself, I know someone who will bless you for it.
+- `gifts·6c4288`: You are generous, and I have had my share of it today. Come tomorrow, if you still want to give me something. I will be here.
+- `gifts·a82126`: Not twice in one day. People will say I am taking advantage of you, and they will be right. Keep it until another time.
+- `gifts·4fceed`: Put it away. I would not take bread from you if I were starving. You know why, or you should.
+- `gifts·4903ea`: A gift, from you? No. I am not so easily turned. Give it to somebody who has not learned what you are.
+- `gifts·e0c94d`: You brought me something. Nobody has done that since they laid me down. I cannot take it. Stay and talk a moment. That I can take.
+- `gifts·5e94c7`: I remember wanting that. I remember it very clearly. I cannot want it now, or hold it. Thank you for remembering that I was a person once.
+- `gifts·cc3076`: You say that you have something for me. Tell me what it is. I do not like to guess at gifts.
+- `gifts·35745b`: For me? What is it? You will have to say its name. I would not want to thank you for the wrong thing.
 - `gifts·cf701d`: have this bread
 - `gifts·2ad461`: a gift for you
 
@@ -4272,7 +4298,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `storm·35d07b`: Your blade hums. The hair on your arms stands up.
 - `storm·ef0811`: The humming stops.
 
-### talk3.js (123 lines)
+### talk3.js (154 lines)
 - `talk3·ed608f`: the salt coast
 - `talk3·98e018`: the Salt Coast
 - `talk3·521194`: the red reach
@@ -4369,6 +4395,26 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `talk3·0d8570`: I read, when there is anything to read. A pedlar sold me a book of tales once and I have worn it soft. I would give a great deal for another.
 - `talk3·723760`: I knit by the fire. Stockings, caps, whatever is wanted. It keeps my hands busy and my mind quiet. Wool is never cheap, so I unpick as much as I make.
 - `talk3·d135ac`: A pipe, after supper, on the step. I do not do anything else with the time. I sit and I smoke and I watch the light go. Good leaf is the only thing I spend on myself.
+- `talk3·905b0d`: I keep bees. Two hives, behind the wall where the sun reaches. They know me by now, I think. I lost a swarm last spring for want of a skep to take it in.
+- `talk3·a74ef8`: I paint, a little. Nothing anyone would hang. The hills, mostly, and the lake when the light is right. Pigment costs more than bread, so I paint small.
+- `talk3·ec79db`: I play the fiddle at weddings and wakes, and for myself the rest of the year. I have been one string short since midsummer, and it shows.
+- `talk3·a3830e`: I bake, for the pleasure of it and not because anyone is hungry. Sweet things, when I can get the spice. I give most of it away to the neighbours.
+- `talk3·51801f`: I embroider. Borders on collars, a flower on a cuff. It is slow work and nobody notices it, and that suits me. Coloured thread is the thing I never have enough of.
+- `talk3·d9e53f`: I keep finches, in a cage by the window. They sing when the sun comes round to them. Feeding them through the winter takes more millet than you would think.
+- `talk3·5dc82a`: Dice, at the inn, for coppers. I know what the Temple says about it. I never stake more than I can lose, and I like the company. My own pair has gone missing.
+- `talk3·2880ac`: I write things down. What happened that day, who said what, what the weather did. Nobody will read it. I like to think that somebody could. Ink is my one expense.
+- `talk3·1431ed`: Salt cod, soaked overnight and boiled with an onion. It is what this coast was raised on. Inlanders pull a face at it, and they are welcome to go hungry.
+- `talk3·7083c0`: The chowder they make on the quay, thick enough to stand a spoon in. After a night on the water there is nothing else I want, and nothing else that warms me.
+- `talk3·2d7939`: Rum, the dark kind that comes in on the southern boats. A measure of it after a cold watch, and no more than a measure. It is the only warmth some nights.
+- `talk3·460c00`: Dried meat, cut thin and cured in the canyon wind. It keeps for a year and it tastes of smoke and salt. I have crossed the whole Reach on nothing else.
+- `talk3·ad54d8`: Beans, cooked slow in the coals with a bit of fat. Nobody out here will tell you it is their favourite, and every one of them eats it gladly. I will say it.
+- `talk3·ef3abe`: The whiskey they still out in the Reach. It is rough, and it is honest, and it does not pretend to be anything else. One cup when the day is done.
+- `talk3·54e6d2`: Plantain, roasted in its skin until it splits. My grandmother sold them by the river landing. The smell of one roasting will stop me in the road.
+- `talk3·583a53`: River fish, rubbed with red spice and wrapped in a leaf to cook. It burns the mouth the first time. After that you cannot eat fish any other way.
+- `talk3·418982`: Palm wine, drawn that morning. By evening it has turned, so you drink it in company and you drink it the same day. That is half of what is good about it.
+- `talk3·475921`: Ember stew, cooked in a pot buried in hot ash from one day to the next. It is the taste of home. I have never had it right anywhere outside the Cinderlands.
+- `talk3·41773f`: Flatbread, baked on a hot stone and eaten while it still blisters the fingers. We had little else in the bad years. I find I still want it in the good ones.
+- `talk3·919726`: Black tea, smoked over the fire before it is brewed. Outsiders say it tastes of a burned house. To me it tastes of every morning I can remember.
 - `talk3·91de0a`: I do not eat now. I remember bread, warm from the oven. I would give a great deal to taste it once more.
 - `talk3·ab4747`: Nothing passes my lips now. I miss the taste of cold water more than I ever thought I could.
 - `talk3·f6b012`: Old enough to have seen the last war, and young enough to worry about the next one. I stopped counting the years some time ago.
@@ -4386,6 +4432,17 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `talk3·30b428`: There are people I answer to, and people who answer to me. More than that I keep for those who have earned it. I mean no offence.
 - `talk3·0308ad`: I have had family, and I have lost some of it. Get to know me a little, and I will tell you about them properly.
 - `talk3·6a7366`: There were people who were mine. I hope they are well. I do not go and look, for their sake.
+- `talk3·505d14`: I have stopped keeping count. Somewhere past the middle of my life, I should think. The knees say older, and the heart says younger, and I believe the knees.
+- `talk3·1e0930`: I was born the year the river froze right across. The old people still talk about that winter. Count back from there, if you want a number.
+- `talk3·20850b`: Younger than my worries and older than my wits. That is what my father used to say when he was asked, and I never had a better answer than his.
+- `talk3·b36f53`: I have seen a good many harvests come in, and I mean to see a good many more. I would rather not put a number on it. It makes it sound nearly finished.
+- `talk3·77e074`: There is a ring round the moon these last nights. My grandmother held that it meant rain within three days, and she was right more often than she was wrong.
+- `talk3·b835d0`: Dry, and it has been dry too long. The ground is cracking by the lower fields. We need two days of steady rain, and we will get a storm or nothing.
+- `talk3·ebd22e`: It is a soft day. That is what we call it when it cannot decide between mist and rain. It will not hurt you, but you will be wet through without noticing.
+- `talk3·8e9c66`: Cold in the mornings now. I saw frost on the trough before the sun was up. The year is turning. Get your wood in, if you have not done it already.
+- `talk3·0ac7d3`: There is someone, and there has been for a long while. I do not talk about them to people I have only just met. It is nothing against you.
+- `talk3·85bdc0`: That is close to the bone for a first question. I will say that I do not go home to an empty house, and leave the rest for another day.
+- `talk3·cfbefc`: Family is a large word. Some of mine are in the ground and some are down the road, and one I have not spoken to in years. Ask me again when we know each other.
 - `talk3·388642`: Find it yourself.
 - `talk3·1afd62`: That is no business of yours.
 - `talk3·c719cb`: I am not going to tell you. You have not earned so much as small talk from me.

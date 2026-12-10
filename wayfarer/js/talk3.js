@@ -10,6 +10,7 @@ import { G, S, X, dayOf, hourOf } from './core.js';
 import * as R from './rules.js';
 import { NPCS, whereIs } from './people.js';
 import { BUILDINGS } from './places.js';
+import { landOf } from './world.js';
 import { MAPN, card, bind, open, close } from './ui.js';
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -106,8 +107,37 @@ export const FAV = {
     ['I read, when there is anything to read. A pedlar sold me a book of tales once and I have worn it soft. I would give a great deal for another.', 'g_tales'],
     ['I knit by the fire. Stockings, caps, whatever is wanted. It keeps my hands busy and my mind quiet. Wool is never cheap, so I unpick as much as I make.', 'g_wool'],
     ['A pipe, after supper, on the step. I do not do anything else with the time. I sit and I smoke and I watch the light go. Good leaf is the only thing I spend on myself.', 'g_leaf'],
+    ['I keep bees. Two hives, behind the wall where the sun reaches. They know me by now, I think. I lost a swarm last spring for want of a skep to take it in.', 'g_skep'],
+    ['I paint, a little. Nothing anyone would hang. The hills, mostly, and the lake when the light is right. Pigment costs more than bread, so I paint small.', 'g_paints'],
+    ['I play the fiddle at weddings and wakes, and for myself the rest of the year. I have been one string short since midsummer, and it shows.', 'g_strings'],
+    ['I bake, for the pleasure of it and not because anyone is hungry. Sweet things, when I can get the spice. I give most of it away to the neighbours.', 'g_spice'],
+    ['I embroider. Borders on collars, a flower on a cuff. It is slow work and nobody notices it, and that suits me. Coloured thread is the thing I never have enough of.', 'g_thread'],
+    ['I keep finches, in a cage by the window. They sing when the sun comes round to them. Feeding them through the winter takes more millet than you would think.', 'g_millet'],
+    ['Dice, at the inn, for coppers. I know what the Temple says about it. I never stake more than I can lose, and I like the company. My own pair has gone missing.', 'g_dice'],
+    ['I write things down. What happened that day, who said what, what the weather did. Nobody will read it. I like to think that somebody could. Ink is my one expense.', 'g_ink'],
   ],
 };
+// The four lands beyond the Vale have tables of their own. Someone who lives there names a local dish or drink more often than not.
+// Each new land and each far-land zone adds its own here: that is where the variety in food and drink comes from.
+export const FAVL = {
+  north: { food: [
+    ['Salt cod, soaked overnight and boiled with an onion. It is what this coast was raised on. Inlanders pull a face at it, and they are welcome to go hungry.', 'f_saltcod'],
+    ['The chowder they make on the quay, thick enough to stand a spoon in. After a night on the water there is nothing else I want, and nothing else that warms me.', 'f_chowder'] ],
+    drink: [['Rum, the dark kind that comes in on the southern boats. A measure of it after a cold watch, and no more than a measure. It is the only warmth some nights.', 'd_rum']] },
+  west: { food: [
+    ['Dried meat, cut thin and cured in the canyon wind. It keeps for a year and it tastes of smoke and salt. I have crossed the whole Reach on nothing else.', 'f_jerky'],
+    ['Beans, cooked slow in the coals with a bit of fat. Nobody out here will tell you it is their favourite, and every one of them eats it gladly. I will say it.', 'f_beans'] ],
+    drink: [['The whiskey they still out in the Reach. It is rough, and it is honest, and it does not pretend to be anything else. One cup when the day is done.', 'd_whiskey']] },
+  south: { food: [
+    ['Plantain, roasted in its skin until it splits. My grandmother sold them by the river landing. The smell of one roasting will stop me in the road.', 'f_plantain'],
+    ['River fish, rubbed with red spice and wrapped in a leaf to cook. It burns the mouth the first time. After that you cannot eat fish any other way.', 'f_spicefish'] ],
+    drink: [['Palm wine, drawn that morning. By evening it has turned, so you drink it in company and you drink it the same day. That is half of what is good about it.', 'd_palm']] },
+  east: { food: [
+    ['Ember stew, cooked in a pot buried in hot ash from one day to the next. It is the taste of home. I have never had it right anywhere outside the Cinderlands.', 'f_emberstew'],
+    ['Flatbread, baked on a hot stone and eaten while it still blisters the fingers. We had little else in the bad years. I find I still want it in the good ones.', 'f_ashbread'] ],
+    drink: [['Black tea, smoked over the fire before it is brewed. Outsiders say it tastes of a burned house. To me it tastes of every morning I can remember.', 'd_smoketea']] },
+};
+const homeLand = key => { const n = NPCS[key], w = n?.work; let p = null; if (w && w.cell === 'vale' && w.x != null) p = w; else { const b = BUILDINGS[(w?.cell || '').replace(/^in_/, '')] || BUILDINGS[n?.home]; if (b) p = b; } return p ? landOf(p.x, p.z) : 'vale'; };
 const SMALL = [
   [/\b(favou?rite (food|meal|dish|supper|dinner|thing to eat)|what do you (like to )?eat|what you eat|best meal|like to eat)\b/, FAV.food.map(f => f[0]), 'I do not eat now. I remember bread, warm from the oven. I would give a great deal to taste it once more.'],
   [/\b(favou?rite (drink|ale|beer|wine)|what do you (like to )?drink|like to drink)\b/, FAV.drink.map(f => f[0]), 'Nothing passes my lips now. I miss the taste of cold water more than I ever thought I could.'],
@@ -116,8 +146,20 @@ const SMALL = [
   [/\b(favou?rite (pastime|thing to do)|what do you (like|enjoy)( to do| doing)\b|what do you do for (fun|pleasure)|for fun|your pastime|hobby|hobbies|spare time|free time|when you are not working)\b/, FAV.hobby.map(f => f[0]), 'There is nothing I do now for the pleasure of it. I walk. I remember. That is all there is.'],
   [/\b(are you married|your (wife|husband|sweetheart)|have you (any )?children|your children|any family|do you have (a )?family)\b/, ['That is a longer story than it sounds, and not one I tell on a first asking. Ask me where I grew up, and we may come round to it.', 'There are people I answer to, and people who answer to me. More than that I keep for those who have earned it. I mean no offence.', 'I have had family, and I have lost some of it. Get to know me a little, and I will tell you about them properly.'], 'There were people who were mine. I hope they are well. I do not go and look, for their sake.'],
 ];
-export const favOf = (key, kind) => { const i = { food: 0, drink: 1, hobby: 4 }[kind]; return pickBy(FAV[kind], key, 's' + i); };      // [what they say, the item]: the same one they name when asked
-export function smallTalk(e, text, L, st) { for (let i = 0; i < SMALL.length; i++) { const [re, lines, dead] = SMALL[i]; if (!re.test(text)) continue; const c = (st.asked['s' + i] = (st.asked['s' + i] || 0) + 1); if (L.dead) return { lines: [dead] }; if (R.dispOf(e.npc) < 22) return { lines: [pickBy(HATE, e.key, 's' + i).replace('Find it yourself.', 'That is no business of yours.').replace('I know where it is, and I am not going to tell you. You have not earned so much as directions from me.', 'I am not going to tell you. You have not earned so much as small talk from me.')] }; if (i === 0 || i === 1 || i === 4) (st.fav = st.fav || {})[['food', 'drink', '', '', 'hobby'][i]] = 1; return { lines: [(c > 1 ? 'As I said. ' : '') + pickBy(lines, e.key, 's' + i)] }; } return null; }
+export const favOf = (key, kind) => { const i = { food: 0, drink: 1, hobby: 4 }[kind], loc = (FAVL[homeLand(key)] || {})[kind]; if (loc && hashS(key + 'local' + kind) % 10 < 6) return pickBy(loc, key, 's' + i); return pickBy(FAV[kind], key, 's' + i); };      // [what they say, the item]: the same one they name when asked
+// more answers (Build 11.3: Rod asked for double)
+SMALL[2][1].push('I have stopped keeping count. Somewhere past the middle of my life, I should think. The knees say older, and the heart says younger, and I believe the knees.',
+  'I was born the year the river froze right across. The old people still talk about that winter. Count back from there, if you want a number.',
+  'Younger than my worries and older than my wits. That is what my father used to say when he was asked, and I never had a better answer than his.',
+  'I have seen a good many harvests come in, and I mean to see a good many more. I would rather not put a number on it. It makes it sound nearly finished.');
+SMALL[3][1].push('There is a ring round the moon these last nights. My grandmother held that it meant rain within three days, and she was right more often than she was wrong.',
+  'Dry, and it has been dry too long. The ground is cracking by the lower fields. We need two days of steady rain, and we will get a storm or nothing.',
+  'It is a soft day. That is what we call it when it cannot decide between mist and rain. It will not hurt you, but you will be wet through without noticing.',
+  'Cold in the mornings now. I saw frost on the trough before the sun was up. The year is turning. Get your wood in, if you have not done it already.');
+SMALL[5][1].push('There is someone, and there has been for a long while. I do not talk about them to people I have only just met. It is nothing against you.',
+  'That is close to the bone for a first question. I will say that I do not go home to an empty house, and leave the rest for another day.',
+  'Family is a large word. Some of mine are in the ground and some are down the road, and one I have not spoken to in years. Ask me again when we know each other.');
+export function smallTalk(e, text, L, st) { for (let i = 0; i < SMALL.length; i++) { const [re, lines, dead] = SMALL[i]; if (!re.test(text)) continue; const c = (st.asked['s' + i] = (st.asked['s' + i] || 0) + 1); if (L.dead) return { lines: [dead] }; if (R.dispOf(e.npc) < 22) return { lines: [pickBy(HATE, e.key, 's' + i).replace('Find it yourself.', 'That is no business of yours.').replace('I know where it is, and I am not going to tell you. You have not earned so much as directions from me.', 'I am not going to tell you. You have not earned so much as small talk from me.')] }; if (i === 0 || i === 1 || i === 4) (st.fav = st.fav || {})[['food', 'drink', '', '', 'hobby'][i]] = 1; return { lines: [(c > 1 ? 'As I said. ' : '') + (i === 0 ? favOf(e.key, 'food')[0] : i === 1 ? favOf(e.key, 'drink')[0] : i === 4 ? favOf(e.key, 'hobby')[0] : pickBy(lines, e.key, 's' + i))] }; } return null; }
 // ---------- the talk log ----------
 const LOG = () => S.talkLog || (S.talkLog = []);
 export function logLine(e, said, reply, miss) { const l = LOG(); l.push({ d: dayOf(), who: e.npc?.name || e.name || '?', said: String(said).slice(0, 200), reply: (reply || []).join(' ').slice(0, 400), miss: miss ? 1 : 0 }); if (l.length > 300) l.splice(0, l.length - 300); return l.length - 1; }
