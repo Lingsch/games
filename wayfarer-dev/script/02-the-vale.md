@@ -20,6 +20,15 @@ Each person here has their own side of it, or was not there.
 - `town.hollin.side3` One side of it (3): I rowed people out. Two days and two nights. I left one house till last because I did not like the man. He lived. I think about it.
 - `town.hollin.side4` One side of it (4): The village pulled together, people say. Some did. I remember who took a boat and did not come back for the rest.
 
+## What the Cinderlands went through together: The forty days of ash
+Each person here has their own side of it, or was not there.
+- `town.east.what` What happened: The mountain opened eight years ago and the ash fell for forty days. The old road went under it, and so did the three villages along the road.
+- `town.east.side1` One side of it (1): We walked out with what we could carry on our backs. My mother could not walk that far. She told us to go on, and we went on. I have never decided whether that was right.
+- `town.east.side2` One side of it (2): I was a child. I remember that it was dark at noon and that the grown people had stopped giving orders. That frightened me more than the ash did.
+- `town.east.side3` One side of it (3): I stayed forty days under a roof I had to sweep every hour to keep it from coming down. When it stopped I was the only one left on my street. I am still on it.
+- `town.east.side4` One side of it (4): We built the wall at Last Ember out of what came down the mountain. Everyone who is alive here carried stone for it. The ones who would not carry are not here.
+- `town.east.side5` One side of it (5): People say nobody could have known. The rock-folk knew. They had been singing about it for a year, and nobody thought to ask them what the song was about.
+
 ## Their own pasts
 Each of these people has one moment taken from what was already written about them. It comes first in their life, and the dice fill the rest from 01-lives.md.
 
@@ -3876,6 +3885,39 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `mayhem·61efd3`: The boulder shifts. Once more.
 - `mayhem·b72fc5`: Attack throws it. It goes off where it lands, or when fire reaches it: a torch swing, a fire spell on the grass, a burning arrow. Do not be standing next to it.
 - `mayhem·93b7cd`: Hot air off the fire. The glider lifts.
+
+### mylife.js (31 lines)
+- `mylife·eb59ae`: A fire, when you were small
+- `mylife·96510e`: A childhood on the water
+- `mylife·4160e4`: Brought up by the temple
+- `mylife·a8c6e5`: A big family and not enough to eat
+- `mylife·56d7d9`: Brought up by your grandmother
+- `mylife·d30ea9`: A family that had money once
+- `mylife·905f12`: A childhood with the herd
+- `mylife·5dea08`: A childhood among soldiers
+- `mylife·1f06c0`: Taken by bandits
+- `mylife·eb2e04`: Held for ransom
+- `mylife·1cc4c4`: Years at sea
+- `mylife·9d42ff`: Someone you loved
+- `mylife·d0718d`: Vows you took
+- `mylife·5f4660`: A beast you killed
+- `mylife·fa462b`: A child you buried
+- `mylife·8afd84`: The year you lost everything
+- `mylife·c8665c`: Something you saw on the road
+- `mylife·ef7af0`: A stranger on the road
+- `mylife·c1588c`: Faith you lost
+- `mylife·8935cd` 1: Where you grew up
+- `mylife·fdb166` 3: When you were young
+- `mylife·9dd53c` 5: What came after
+- `mylife·f3099d`: That happened to me as well. I do not often meet someone who knows what it is like from the inside. You do not have to explain any of it to me.
+- `mylife·2735d1`: I have my own version of the same thing, and I have carried it for a long time. It is strange to hear it told back to me by somebody else. I am glad that you told me.
+- `mylife·8fa5d9`: I know something of that, though mine went differently from yours. It is not a thing people here talk about. Thank you for trusting me with it.
+- `mylife·bee050`: Something close to that happened in my own life. I will not say that I know how it was for you, but I know the shape of it.
+- `mylife·bebb57`: Thank you for telling me that. Most people who come through here say nothing about themselves at all, and then they are gone.
+- `mylife·63445e`: I did not know that about you. It makes you easier to talk to, knowing a little of where you have been.
+- `mylife·e3c75d`: That is a good deal to carry about with you. I will not repeat it. People here repeat things, but I will not repeat that.
+- `mylife·00d654`: I did not ask you about your life. Keep it for somebody who wants to hear it.
+- `mylife·628b59` lines: You have told me that already. I have not forgotten it.
 
 ### pack.js (1 lines)
 - `pack·7d83b4`: <button data-a="pkfav" data-id="${sel}">${P.fav[sel] ? 'Unstar' : 'Star'}</button></div></div>
