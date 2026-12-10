@@ -18,7 +18,7 @@ const stripe = (a, b, f = 12) => (v, c) => { c.set(Math.sin(v.z * f) > 0 ? a : b
 const done = (kind, f, B, o, baseY, height, radius, anim) => { const s = o.s ?? 1; f.root.scale.setScalar(s); return { kind: 'far', plan: kind, root: f.root, body: f.body, B, mat: f.mat, d: {}, baseY, height: height * s, radius: Math.min(1.15, radius * s), pose: { cyc: 0, t: Math.random() * 6 }, anim }; };
 // what every frame needs each tick
 const tick = (m, dt, st) => { const p = m.pose, sp = st.speed || 0; p.t += dt; p.cyc += dt * (sp > .1 ? 4 + sp * 1.3 : 0); const d = clamp(st.dead || 0, 0, 1);
-  return { p, sp, c: p.cyc, k: 1 - Math.exp(-14 * dt), e: d * d * (3 - 2 * d), A: sp > .1 ? clamp(.3 + sp * .08, 0, .9) : 0, hit: st.act ? strike(st.act.u, st.act.h) : 0, hurt: st.hurt > 0 ? st.hurt : 0 }; };
+  return { p, sp, c: p.cyc, k: 1 - Math.exp(-14 * dt), e: d * d * (3 - 2 * d), A: sp > .1 ? clamp(.3 + sp * .08, 0, .9) : 0, hit: st.act ? strike(st.act.u, st.act.h) * (st.act.k || 1) : 0, hurt: st.hurt > 0 ? st.hurt : 0 }; };
 const rot = (o, ax, v, k) => { o.rotation[ax] += (v - o.rotation[ax]) * k; };
 const pos = (o, ax, v, k) => { o.position[ax] += (v - o.position[ax]) * k; };
 

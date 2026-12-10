@@ -167,7 +167,7 @@ export function animateBeast(m, dt, st) {
     to(B.FL, 'x', dead ? -.3 : -s1 * A); to(B.BR, 'x', dead ? .3 : -(gal ? s2 : s1) * A); to(B.FR, 'x', dead ? -.3 : -(gal ? s1 : s2) * A); to(B.BL, 'x', dead ? .3 : -s2 * A);
     let by = m.baseY + (m.d.hop ? Math.abs(Math.sin(c * .5)) * .12 * (A > 0 ? 1 : 0) : Math.abs(Math.sin(c)) * A * .04), nx = -.75 + Math.sin(p.t * 1.3) * .03, hx = .75, bz = 0;
     if (st.graze) { nx = .45; hx = .2; }
-    if (st.act) { const u = st.act.u, l = strike(u, st.act.h); nx = -.75 + l * .6; hx = .75 - l * .5; bz = l * .25; }
+    if (st.act) { const u = st.act.u, l = strike(u, st.act.h) * (st.act.k || 1); nx = -.75 + l * .6; hx = .75 - l * .5; bz = l * .25; }
     if (st.hurt > 0) nx -= st.hurt * .3;
     if (!dead && !st.act) { nx += Math.sin(c * 2) * A * .07; if (!A && !st.graze) to(B.head, 'y', Math.sin(p.t * .7 + (p.w0 ?? (p.w0 = Math.random() * 6))) > .55 ? Math.sin(p.t * .31) * .7 : 0); else to(B.head, 'y', 0); }
     to(B.neck, 'x', nx); to(B.head, 'x', hx); if (!dead) to(m.body, 'x', gal ? Math.sin(c) * .07 : 0); to(B.tail, 'y', dead ? 0 : Math.sin(p.t * (sp > .1 ? 9 : 3)) * .35);
@@ -179,7 +179,7 @@ export function animateBeast(m, dt, st) {
     to(B.head, 'x', st.graze ? .9 + Math.sin(p.t * 9) * .25 : Math.sin(c * 2) * .12 * (A ? 1 : 0)); m.body.position.y += ((dead ? .08 : m.baseY + (m.buzz ? Math.sin(p.t * 4.3) * .09 : 0)) - m.body.position.y) * k; to(m.body, 'z', e * 1.5);
   } else {
     const A = sp > .1 ? .32 : .02; B.legs.forEach((b, i) => { const ph = c * 1.4 + (i % 2 ? 0 : Math.PI) + (i < 4 ? 0 : Math.PI); b.rotation.y += (b.userData.ry + Math.sin(ph) * A - b.rotation.y) * k; b.rotation.z += ((dead ? (i < 4 ? -.9 : .9) : Math.max(0, Math.cos(ph)) * A * (i < 4 ? .6 : -.6)) - b.rotation.z) * k; });
-    let bz = 0; if (st.act) bz = strike(st.act.u, st.act.h) * .35;
+    let bz = 0; if (st.act) bz = strike(st.act.u, st.act.h) * .35 * (st.act.k || 1);
     m.body.position.y += ((dead ? .16 : m.baseY + Math.sin(p.t * 3) * .015) - m.body.position.y) * k; m.body.position.z += (bz - m.body.position.z) * k; to(m.body, 'x', e * 3.0);
   }
 }

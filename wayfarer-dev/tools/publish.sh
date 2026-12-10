@@ -2,6 +2,16 @@
 # publish.sh "commit message": static checks, commit wayfarer + games.js, rebase on origin/main, push to main and gh-pages.
 set -e
 MSG="$1"; R=/home/claude/games; J=$R/wayfarer/js
+# Rod's rule: GitHub is the latest. If it has anything this copy does not, stop here: bring this work onto
+# GitHub's version first (git stash; git pull --rebase origin main; git stash pop), keep both where they meet,
+# re-run the tests, then publish again.
+cd $R && git fetch -q origin main
+if ! git merge-base --is-ancestor origin/main HEAD; then
+  echo "GITHUB HAS NEWER WORK: not publishing. Newer commits:"; git log --oneline HEAD..origin/main | cut -c1-110
+  echo "Files they changed:"; git diff --name-only HEAD...origin/main
+  echo "Files changed here too:"; git diff --name-only HEAD...origin/main | while read f; do git diff --quiet HEAD -- "$f" 2>/dev/null || echo "  BOTH: $f"; done
+  exit 1
+fi
 for f in $J/*.js; do node --input-type=module --check < "$f" || { echo "SYNTAX FAIL $f"; exit 1; }; done
 node /home/claude/wftest/imports.mjs $J | tail -1 | grep -q "imports OK" || { echo "IMPORT CHECK FAIL"; node /home/claude/wftest/imports.mjs $J; exit 1; }
 python3 - <<'PYEOF' || { echo "DUPLICATE ITEM IDS: not publishing"; exit 1; }
