@@ -1,0 +1,1026 @@
+# The north: the Salt Coast
+
+Saltmarrow, Gullsend, Cragwick and the sea.
+
+To rewrite: change the text after the colon and keep the tag in backticks. See 00-read-me.md.
+
+## What Saltmarrow went through together: The Grey Lady
+Each person here has their own side of it, or was not there.
+- `town.salt.what` What happened: The Grey Lady went down in sight of the quay, seven winters back. Thirty hands, most of them from this town.
+- `town.salt.side1` One side of it (1): My brother was aboard. We could see the lamps from the quay. We could see them go out.
+- `town.salt.side2` One side of it (2): I was in the boat that went out for them. We got four. I have their names by heart, and the names of the ones we could hear and could not reach.
+- `town.salt.side3` One side of it (3): I should have been aboard. I was drunk and missed the tide. Thirty better men drowned, and I am the one still here.
+- `town.salt.side4` One side of it (4): She was sent out overloaded, in that weather, by a man who is still trading here. Ask at the Admiralty why nobody hanged.
+
+## Their own pasts
+Each of these people has one moment taken from what was already written about them. It comes first in their life, and the dice fill the rest from 01-lives.md.
+
+### Admiral Varga Stroud (Admiral of Saltmarrow)
+*Thirty years at sea*
+- `4_admiral.h` To a stranger: I am the Admiral. Saltmarrow stands.
+- `4_admiral.p` To someone they know: Thirty years at sea. This town is still here because of decisions I made. I would like that remembered.
+- `4_admiral.d` To a friend: I burned a ship of my own once, with plague aboard, in sight of the quay. Sixty hands. The town lived. I would do it again. I say that every night, and so far it has been true every night.
+
+### Agna Gale (The Gull and Gale)
+*The Gull and Gale*
+- `4_agna.h` To a stranger: I keep the inn at Cragwick.
+- `4_agna.p` To someone they know: The wind comes in under every door and nobody minds. It is that sort of house.
+- `4_agna.d` To a friend: People come up here to be out of the town for a night. I do not ask why. Half of them only want somebody to bring them a hot plate and not need anything back.
+
+### Brina Salt (The Salt Cellar)
+*The Salt Cellar*
+- `4_brina.h` To a stranger: I keep the Salt Cellar.
+- `4_brina.p` To someone they know: I keep the Cellar, and the peace in it. Fishermen, navy and pirates drink side by side here because I tell them to.
+- `4_brina.d` To a friend: I keep a cudgel under the bar. I have used it four times. One of them did not get up for a month. They behave here because they remember that I did not look sorry.
+
+### Captain Bess Redd (Speaks for the Free Captains)
+*The Free Captains*
+- `4_redd.h` To a stranger: I speak for the Free Captains.
+- `4_redd.p` To someone they know: Twenty ships answer to me. I have never lost a vote or a duel.
+- `4_redd.d` To a friend: I cannot afford to lose either one, even once. That is what it is. Every morning, twenty captains look at me to see whether today is the day.
+
+### Captain Marra Tolland (Master of the Kestrel)
+*The Kestrel*
+- `6_tolland.h` To a stranger: I am master of the Kestrel.
+- `6_tolland.p` To someone they know: I own one ship and owe for half of her. I have outsailed the Admiralty twice.
+- `6_tolland.d` To a friend: She is the only thing I have ever loved that did what I asked. If they take her for the debt I will burn her at the mooring first. I have the oil aboard.
+
+### Cobb Netter (Fisherman)
+*The west pier*
+- `4_cobb.h` To a stranger: I fish off the west pier.
+- `4_cobb.p` To someone they know: Every day for forty years. I say I have caught the same fish nine thousand times.
+- `4_cobb.d` To a friend: I fish the pier because I will not go out in a boat. My father and both brothers did. I was called a coward at twenty. I am the only one of us who got old.
+
+### Darro Finch (Free Captain, of a sort)
+*The small boats*
+- `4_finch.h` To a stranger: A free captain. Of a sort.
+- `4_finch.p` To someone they know: I am the best small-boat sailor on this coast. Ask anyone. They will be annoyed to agree.
+- `4_finch.d` To a friend: I am charming because I found out early that nobody looks hard at a man who makes them laugh. There is not a person alive who knows where I sleep.
+
+### Dunstan Salter (Salt and fish)
+*The salting*
+- `4_dunstan.h` To a stranger: I salt fish.
+- `4_dunstan.p` To someone they know: What I salt in autumn is what this town eats in winter. I make jokes while I do it. People need those too.
+- `4_dunstan.d` To a friend: The catch is down by a third and I am the one who knows it, because I count the barrels. I have been telling jokes a great deal this year.
+
+### Farmer Ottery (Bramblemoor)
+*The turnips*
+- `4_ottery.h` To a stranger: I farm. Between the pass and the sea.
+- `4_ottery.p` To someone they know: I am the only farmer between the pass and the sea. I grow turnips, mostly out of spite.
+- `4_ottery.d` To a friend: My father said nothing would grow here and that I would come home within the year. He has been dead eleven years. I am still proving it to him.
+
+### Gorm Anvilsea (The Anchor Forge)
+*The admiral's sword*
+- `4_gorm.h` To a stranger: I make anchors and chain.
+- `4_gorm.p` To someone they know: I made a sword for an admiral once. I will tell you about it if you let me.
+- `4_gorm.d` To a friend: It was the only fine thing I ever made. The rest is anchors. An anchor matters more, I know that. Nobody asks to hear about an anchor.
+
+### Harl the Lookout (Cragwick)
+*The beacon*
+- `6_harl.h` To a stranger: I watch the sea. From the tower.
+- `6_harl.p` To someone they know: I light the beacon when the dead ships come. I have lit it four times this month.
+- `6_harl.d` To a friend: The third time, I knew one of the hulls. I served on her as a boy. I lit the beacon. Then I sat down on the floor of the tower for some time.
+
+### Lieutenant Aldo Prentice (Of the Admiralty)
+*Your orders*
+- `6_prentice.h` To a stranger: I am a lieutenant of the Admiralty.
+- `6_prentice.p` To someone they know: I am twenty. I follow orders well. That is what my reports say.
+- `6_prentice.d` To a friend: I was ordered to turn a boat back last month. Fishermen, from up the coast, with children aboard. I turned it back. I do not know what became of them. I have not asked, because then I would know.
+
+### Master Halloran Wright (The Shipwrights' Hall)
+*The ships you built*
+- `4_wright.h` To a stranger: I build ships.
+- `4_wright.p` To someone they know: Half the hulls in this harbour are mine. None of mine has sunk from a fault of the building.
+- `4_wright.d` To a friend: The Grey Lady was mine. She did not fail. She was overloaded and sent out in weather. I know that. I have been over her drawings every winter since, looking for what I missed.
+
+### Merrin Gale (Net-mender)
+*Your husband's boat*
+- `6_merrin.h` To a stranger: I mend nets. I know every boat by its knots.
+- `6_merrin.p` To someone they know: My husband's boat has not come back yet. I used to say yet.
+- `6_merrin.d` To a friend: I mend his nets with the rest. They are hanging dry in the loft, with nothing wrong with them. I take them down and I go over every knot. It is the only way left to touch something he will use.
+
+### Mother Oona (Chapel of the Tides)
+*The sailors you buried*
+- `4_oona.h` To a stranger: I keep the Chapel of the Tides.
+- `4_oona.p` To someone they know: I have buried more sailors than anyone living. Lately some of them have not stayed buried.
+- `4_oona.d` To a friend: I said the words over each of them. I promised them rest, in the Tide's name. I was not lying. Something has made a liar of me, and of the Tide, and I intend to find out what.
+
+### Ness Tarry (The Net Loft)
+*The list*
+- `4_ness.h` To a stranger: I run the Net Loft.
+- `4_ness.p` To someone they know: I have a list of what this village needs. You are on it now.
+- `4_ness.d` To a friend: Nobody asked me to run Gullsend. The men who did are on the Bright Mary. I picked up the list because it was lying there, and I have not been able to put it down.
+
+### Peg Ropewalk (Rope-maker)
+*The rope-walk*
+- `4_peg.h` To a stranger: I make rope.
+- `4_peg.p` To someone they know: I have walked the rope-walk so long that I cannot walk any other way.
+- `4_peg.d` To a friend: Every ship lost from this harbour went down with my rope aboard. It is not the rope that fails. I know that. I test each length twice all the same.
+
+### Rose Dapple (Keeps the harbour book)
+*The harbour book*
+- `4_rose.h` To a stranger: I keep the harbour book.
+- `4_rose.p` To someone they know: I write down every ship that comes in, and every one that does not. The second list is longer this year.
+- `4_rose.d` To a friend: I know before the families do. A ship is a week late, then two, and I move the name across. Then I walk home past their doors.
+
+### Siv (Of the deep, once)
+*Shellhome*
+- `5_siv.h` To a stranger: I was of the deep, once.
+- `5_siv.p` To someone they know: They cast me out of Shellhome for speaking to your kind.
+- `5_siv.d` To a friend: I look north because there is an island there that you all pretend not to see. My people pretend the same. I was cast out for saying so, not for speaking to you.
+
+### Tamsin Hook (Chandler)
+*What people owe*
+- `4_tamsin.h` To a stranger: I am the chandler.
+- `4_tamsin.p` To someone they know: I sell what a ship needs. I remember what you owe, to the copper.
+- `4_tamsin.d` To a friend: Half this town sails on my credit. When a boat does not come back, the debt goes down with it. I am owed more by the dead than the living. I still give credit. I do not know what else a chandler is for.
+
+### Tolly Brine (Gullsend)
+*Gullsend*
+- `6_tolly.h` To a stranger: I have lived in Gullsend all my life.
+- `6_tolly.p` To someone they know: I have seen every kind of weather here, and complained of all of it.
+- `6_tolly.d` To a friend: I complain because it is the only thing I am asked for now. My wife used to tell me to stop. The house is very quiet.
+
+### Widow Pruitt (Gullsend)
+*What you saw on the beach*
+- `6_pruitt.h` To a stranger: I have not been sleeping.
+- `6_pruitt.p` To someone they know: My husband went out on the Bright Mary. Last month I saw him on the beach at night, walking up out of the water.
+- `6_pruitt.d` To a friend: He looked at the house. He knew it. I had the door barred, and I did not open it. Thirty years married, and I did not open the door.
+
+## Everything written here
+In the order it sits in the code, file by file.
+
+### people.js (104 lines)
+- `people·cb6784` name: Admiral Varga Stroud
+- `people·2a8a5d` title: Admiral of Saltmarrow
+- `people·9be03a` bio: Thirty years at sea and not one of them wasted on mercy. Saltmarrow is still standing because of her. She would like that remembered.
+- `people·292757` greet: State your business. Quickly. The dead do not wait for manners.
+- `people·ed8fe4`: If you are here to help, help. If you are here to watch, the harbour wall has a fine view.
+- `people·0500b9` title: Keeps the harbour book
+- `people·d6ab05` bio: Dapple's sister. Writes down every ship that comes in and every one that does not come back, and lately the second list is longer.
+- `people·504fbf` greet: Every ship in, every ship out. I write them all down. Lately I write more of the second kind.
+- `people·00c9be`: You look like the Vale. My sister says the Vale is very green and nothing happens there. Is that true?
+- `people·82d151` name: Captain Marra Tolland
+- `people·8281d2` title: Master of the Kestrel
+- `people·c751bc` bio: Owns one ship, owes for half of it, and has outsailed the Admiralty twice. The Kestrel is small and quick and her favourite person.
+- `people·858a92` greet: Mind the ropes. Mind everything, actually.
+- `people·cbcc41`: The Kestrel is not for hire. Unless you are paying. Are you paying?
+- `people·64ba8d` name: Lieutenant Aldo Prentice
+- `people·1201c2` title: Of the Admiralty
+- `people·bb0c1b` bio: Twenty, earnest, and very good at following orders. Lately the orders have started to keep him up at night.
+- `people·ceb37b` greet: Lieutenant Prentice, at your service. Officially. Unofficially, also at your service.
+- `people·bd6381`: The Admiral is busy. The Admiral is always busy. That is how you know it is serious.
+- `people·1e41d4` title: Of the deep, once
+- `people·849c84` bio: One of the sea-folk, cast out of Shellhome for speaking to the dry-landers. She stands in the surf at Gullsend most days, looking north, at the island everyone else pretends is not there.
+- `people·dabfc1` greet: Dry-lander. You walk loudly. All of you walk loudly.
+- `people·23dd3e`: The sea is singing wrong. You cannot hear it. Lucky.
+- `people·c51be7` name: Old Jonas Wake
+- `people·a2b98c` bio: Went down with the Bright Mary in the spring and came back up a month later, walking. He is still himself, more or less. He would like to make it less. He hates the Gravelord with the whole of a heart that no longer beats.
+- `people·04e7c9` greet: Do not run. Everyone runs. I am the one that came back right. Nearly right.
+- `people·8f1f9f`: The sea kept the best of me. It can keep it. I want the one who sent it.
+- `people·8839b1` title: Free Captain, of a sort
+- `people·a455ca` bio: Charming, untrustworthy, and the best small-boat sailor on the coast, by his own account and, annoyingly, everyone else's.
+- `people·cd38b5` greet: Well, hello. Lost? Most people who come here are lost. Some of them stay lost.
+- `people·e878f2`: I would shake your hand, but you might count your fingers after.
+- `people·bd71a5` name: Captain Bess Redd
+- `people·c9edc2` title: Speaks for the Free Captains
+- `people·c0f0ca` bio: Twenty ships answer to her, which is twenty more than answer to the Admiral without arguing. She has never lost a vote or a duel.
+- `people·0305b0` greet: Talk. You have until my drink is finished.
+- `people·73f205`: The Admiral sends her regards, does she? Funny. I sent mine with a cannon.
+- `people·ca3c81` name: Master Halloran Wright
+- `people·ba4166` title: The Shipwrights' Hall
+- `people·8b28fa` bio: Has built half the ships in the harbour and sunk none of them, which he considers the important half.
+- `people·4edccf` greet: A ship is a promise you make to the sea. Most people break theirs.
+- `people·07e010`: Mind the sawdust. Mind the saw, too.
+- `people·f72f4a` title: The Salt Cellar
+- `people·4d04ca` bio: Keeps the Salt Cellar and the peace in it, in that order. Fishermen, navy and the odd pirate drink side by side here and are told to.
+- `people·94e101` greet: Sit. Drink. Do not start anything; I always finish it.
+- `people·d1492a`: Fish stew or fish pie. The fish is the same fish.
+- `people·93c9f5` bio: Sells everything a ship needs and most things a sailor wants, and remembers what you owe to the copper.
+- `people·003a56` greet: Rope, tar, lamps, hooks, biscuit. Also everything else.
+- `people·4d205a`: Buying for a ship or for yourself? Ships pay better.
+- `people·02aef7` name: Gorm Anvilsea
+- `people·a56040` title: The Anchor Forge
+- `people·362137` bio: Makes anchors, chains and cutlasses, and once made a sword for an admiral, which he will tell you about.
+- `people·2212e5` greet: Steel or chain? Both rust here. Mine rusts slower.
+- `people·1f48da`: I made the Admiral's sword, you know. Ask me about it. No, do not.
+- `people·ee493f` title: Chapel of the Tides
+- `people·40529e` bio: Has buried more sailors than anyone alive, and lately some of them have not stayed buried. She takes it personally.
+- `people·bce9a3` greet: The Four keep the drowned. Usually.
+- `people·52b28f`: Light a candle for someone at sea. Light two; the first one goes out.
+- `people·0b5549` bio: Has fished off the west pier every day for forty years and caught the same fish, he says, about nine thousand times.
+- `people·5fecba` greet: Nothing biting. Nothing has bitten since the fog.
+- `people·7d986c`: You want fish, go to Dunstan. You want company, sit down and be quiet.
+- `people·a4f509` bio: Mends the town's nets and knows every boat by its knots. Her husband's boat has not come back yet. She has stopped saying yet.
+- `people·ff02d0` greet: Mind the nets. They are older than you.
+- `people·f332a5`: Every knot tells you who tied it. That one says Cobb, and that he was drunk.
+- `people·522f98` name: Dunstan Salter
+- `people·ea5062` title: Salt and fish
+- `people·98fa38` bio: Salts the fish that keeps Saltmarrow alive through the winter, and the jokes that keep it alive the rest of the year.
+- `people·f62062` greet: Fresh fish! Well. Recent fish.
+- `people·39a23e`: Salt keeps everything. Except secrets. Ask my wife.
+- `people·9b3848` name: Peg Ropewalk
+- `people·8164e8` bio: Has walked the rope-walk so long she cannot walk in a straight line any other way.
+- `people·6bd76d` greet: Rope! Good rope. Hold a ship to a pier in a gale, this rope.
+- `people·14a038`: You walk crooked. Have you been drinking or just thinking?
+- `people·8266d0` greet: Saltmarrow. State your business and keep your hands where I can see them.
+- `people·fdba83`: Pass from the Vale? Huh. We heard it was shut.
+- `people·06d832` name: Marine Coyle
+- `people·305502` greet: Cliff road is open by day. By night, it is open to whatever comes up it.
+- `people·933152` name: Marine Brack
+- `people·3c10cd` greet: Gullsend is that way. Mind the fog.
+- `people·844ae5`: Keep moving.
+- `people·9ad5d7` greet: Ships are the Admiral's business. So is everything else.
+- `people·2da838`: Nothing to see out there. Keep it that way.
+- `people·0a9ce9` bio: Has lived in Gullsend all his life, which is to say he has seen every kind of weather and complained about all of them.
+- `people·830f0e` greet: Gullsend! Best fish on the coast. Worst everything else.
+- `people·c43d8b`: The fog came in last night again. Took the Mercer boy's dog. Brought it back, after. Wrong.
+- `people·d6c067` title: The Net Loft
+- `people·aee7c2` bio: Runs the Net Loft and most of Gullsend with it. Has a list of what the village needs; you are on it now.
+- `people·33440d` greet: You look strong. We need strong.
+- `people·fe50a6`: Nets, boats, nerve. Gullsend is short of all three.
+- `people·8d98c4` name: Widow Pruitt
+- `people·c56894` bio: Her husband went out on the Bright Mary. Last month she saw him on the beach at night, walking up out of the water. She has not slept since.
+- `people·abcbd9` greet: Did you see him? On the beach? No. Nobody ever does but me.
+- `people·0ac9e2`: Leave a candle in the window. That is what we do now.
+- `people·60c516` name: Farmer Ottery
+- `people·4d8a68` bio: The only farmer between the pass and the sea. Grows turnips, mostly out of spite.
+- `people·d4a700` greet: Turnips. Want some? Nobody wants turnips.
+- `people·84a8d1`: The road from the Vale has been shut my whole life. And now you. Huh.
+- `people·d5dadc` name: Harl the Lookout
+- `people·4ceeaf` bio: Watches the sea from the Cragwick tower and lights the beacon when the dead ships come. Has lit it four times this month.
+- `people·6c8323` greet: I watch the sea. The sea watches back now.
+- `people·5fbc60`: Black sails at the edge of the fog last night. Twelve of them.
+- `people·6e1ce2` title: The Gull and Gale
+- `people·b41ebe` bio: Keeps the inn at Cragwick, where the wind comes in under every door and nobody minds.
+- `people·7dba9d` greet: Shut the door. The wind lives here; it does not pay.
+- `people·dbdbe4`: Ale or something warmer? There is nothing warmer.
+
+### saltcomp.js (251 lines)
+- `saltcomp·893ce5` joinSay: Me? Out from behind the harbour book? Somebody else can write down who comes back. I would like to be someone who comes back.
+- `saltcomp·004202` say: I have written that ship's name down twice. Once going out.
+- `saltcomp·491caa`: My brother would hate this. Too much sea. Not enough pony.
+- `saltcomp·66f987`: Everyone in Saltmarrow knows my handwriting. Not my face. My handwriting.
+- `saltcomp·9fe158`: If we do not come back, somebody will write us down. Probably badly.
+- `saltcomp·2ac724` joinSay: You got Bess Redd to sail for somebody. I have seen her refuse a king. Fine. The Kestrel can do without me for a while. She will sulk.
+- `saltcomp·718e50` say: Wind backing west. Rain by dark.
+- `saltcomp·77256e`: I had a mate once who talked as much as you. He is a fish now. Not because of the talking.
+- `saltcomp·813559`: Land is fine. It just stays still in a very boring way.
+- `saltcomp·ed5c7a`: Never trust a sailor who says the sea is calm. The sea is never calm. It is waiting.
+- `saltcomp·c196d8` joinSay: I have spent my whole life following orders. I would like to try following a person. You will do.
+- `saltcomp·fc14d7` say: Regulation four: never volunteer. I keep volunteering.
+- `saltcomp·31a7e9`: The marines are calling you something behind your back. It is a compliment. Mostly.
+- `saltcomp·c80d6c`: My mother wanted me to be a clerk. On days like this I see her point.
+- `saltcomp·29ebd7`: Is it always like this, being you? It must be very tiring.
+- `saltcomp·314e2a` joinSay: Shellhome sang your name. Badly. I will come and see what all the singing was about.
+- `saltcomp·a5a861` say: Your feet are so loud.
+- `saltcomp·2c7c16`: The rain is just the sea visiting. You should be polite to it.
+- `saltcomp·9a190a`: Dry-landers name everything. We just know what things are.
+- `saltcomp·9952c9`: That gull is lying. Gulls always lie.
+- `saltcomp·e22d52` joinSay: He is dead. The one who sank the Bright Mary. I thought I would feel better. I feel wetter. Let me come along; I have nothing left to haunt.
+- `saltcomp·4f16dd` say: I do not need to sleep any more. I do it anyway. Habit.
+- `saltcomp·eee179`: My heart stopped in the spring. It still knows the way to the Salt Cellar.
+- `saltcomp·e3b100`: Do not tell my wife. She thinks I am at sea. I suppose I am.
+- `saltcomp·761f40`: The cold does not bother me. It used to. I miss being bothered.
+- `saltcomp·d1183a` joinSay: Paid in full. That makes me loyal until somebody pays more. Nobody has yet. Lucky you.
+- `saltcomp·fb0037` say: I could steal that. I am not going to. I am just saying I could.
+- `saltcomp·f9bc22`: Bess Redd once threw me off a ship for cheating at cards. I was not cheating. I was winning.
+- `saltcomp·45c844`: You have a very honest face. It is a terrible waste.
+- `saltcomp·f1eefd`: Every coast has a story about a pirate. This one has me.
+- `saltcomp·b465c2`: What would it cost to sail with you?
+- `saltcomp·96c405`: For you? Two hundred and fifty, and I bring my own knife. And I keep what I find. Most of it.
+- `saltcomp·1af57a` lines: You are short. I can tell. I count purses for a living.
+- `saltcomp·d2f852` lines: Pleasure doing business. Ask me to come along whenever you like.
+- `saltcomp·4b4da1`: The Drowned Captain is dead. Old Jonas Wake will want to know.
+- `saltcomp·870d6b`: What happened to the Bright Mary?
+- `saltcomp·29ea75`: A captain who drowned before us came up out of the fog in a ship with nobody aboard. He took the Mary, and us. I came back up. The others did not.
+- `saltcomp·638fc7`: He works out of the old fort at Grimhold, on the east cliffs. While he walks, I cannot rest. Neither can they.
+- `saltcomp·b35257`: The Drowned Captain is dead
+- `saltcomp·e6ffb0`: I know. I felt it, the way you feel the tide turn. The Mary's crew are lying down, out there. All of them.
+- `saltcomp·84722d`: Thank you. If there is anything a drowned man can do, I will do it.
+- `saltcomp·de7a80` where: the end of the middle pier, at sunset
+- `saltcomp·34ea88` talk: Why the harbour book?
+- `saltcomp·336f35`: Because somebody has to remember them. Every ship, every name. When a ship does not come back, the book is the only grave it gets.
+- `saltcomp·2459c5`: My brother carries letters. I keep names. We are a family of people who make sure things arrive somewhere.
+- `saltcomp·7db7c7`: That is the kindest job in Saltmarrow.
+- `saltcomp·871ef6`: Kind? Nobody has called it kind. They call it morbid. I like yours better.
+- `saltcomp·16f1a1`: Does anyone write your name down?
+- `saltcomp·d614ab`: ...No. Nobody writes the clerk down. You would? Hm.
+- `saltcomp·807805`: Sounds dull.
+- `saltcomp·1f27c1`: Then go and do something exciting somewhere else.
+- `saltcomp·4541e5` ask: I want a ribbon. A red one. My brother put one on his pony and wrote me a whole letter about it. I want to wear one and write him back.
+- `saltcomp·6db127` got: Red! He will be furious. This is wonderful.
+- `saltcomp·7d9466`: I am going to write him four pages about it.
+- `saltcomp·f53729` dateAsk: Come to the end of the middle pier tomorrow at sunset. I will show you where I sit when the book gets too heavy.
+- `saltcomp·a3d66b` dateLines: Here. Legs over the edge. Mind the gulls; they are thieves.
+- `saltcomp·19ca78`: From here you can see every ship come in. And you can pretend all of them will.
+- `saltcomp·b73b4c`: Pretend with her.
+- `saltcomp·bf082b`: For a while the two of you name the ships that will come in, and none of them are late.
+- `saltcomp·865132`: She laughs into it. "I am writing this down," she says. "Day, hour, weather."
+- `saltcomp·e55c8f` trouble: The Admiral wants the harbour book. All of it. She wants to know which families have lost people so she can conscript the rest.
+- `saltcomp·e871bc`: If I give it to her, it is not a grave any more. It is a list.
+- `saltcomp·cd2cbf`: Hide the book. I will stand between you and her.
+- `saltcomp·0a0381`: Hide it. Yes. Under the floor, with my brother's letters. Thank you.
+- `saltcomp·0a07b3`: Give her a copy with the names left out.
+- `saltcomp·66c23a`: A copy. With holes in it. She will be furious. ...I like that.
+- `saltcomp·481595`: Orders are orders.
+- `saltcomp·ed3e90`: Then you are one of hers. Go on, then.
+- `saltcomp·1b2c2f` confess: I have started writing your name in the margin of the book. Every day. Just to check you came back.
+- `saltcomp·94a47e`: I love you. There. It is in ink now.
+- `saltcomp·717732` yes: Then I will stop checking the margin. Mostly.
+- `saltcomp·ad55e3` no: All right. I will keep writing you down anyway. Somebody should.
+- `saltcomp·effd76` propose: An amulet. Is this what I think? Ask. Properly.
+- `saltcomp·3686cf` accept: Yes. The Temple, noon tomorrow. I will write it in the book first.
+- `saltcomp·a45051` vow: I promise to write down every time you come home, and never to need the other column.
+- `saltcomp·d172e9` home: A house. I will bring the book. I am joking. I am bringing the book.
+- `saltcomp·6695a1` where: the end of the east pier, before dawn
+- `saltcomp·67efaf` talk: Why the Kestrel?
+- `saltcomp·7965ac`: Because she is mine. Half mine. The bank owns the other half and it has never once been seasick.
+- `saltcomp·1b717f`: I grew up on other people's ships, taking other people's orders. Now I take the wind's orders. It is a better captain.
+- `saltcomp·e5ea4b`: She is a beautiful ship.
+- `saltcomp·2af99f`: She is. Say it near her; she likes it.
+- `saltcomp·f56beb`: And you are a better captain than any of them.
+- `saltcomp·3b2b4f`: I am. Nobody says it. You said it. Hm.
+- `saltcomp·d22237`: A ship is just wood.
+- `saltcomp·30e14e`: Get off my pier.
+- `saltcomp·9ceb9d` ask: There is a spyglass going round the fair in the Vale, so the post-riders say. Saltmarrow brass. Mine cracked in the last blow. Find me one?
+- `saltcomp·221c70` got: A Saltmarrow glass. This is better than mine was. Where did you even...? Never mind. Thank you.
+- `saltcomp·20efb7` dateAsk: Come down to the east pier tomorrow before dawn. I take her out when nobody is watching. You can watch.
+- `saltcomp·d829d5` dateLines: Hold this. Pull when I say. Not now. Now.
+- `saltcomp·9e9d5a`: There. Feel that? That is the wind deciding to like you.
+- `saltcomp·a9ba0d`: Take the wheel when she offers.
+- `saltcomp·0ac07f`: Her hands over yours on the wheel. The Kestrel leans and runs, and Tolland laughs out loud.
+- `saltcomp·305790`: Kiss her at the bow.
+- `saltcomp·7c135d`: She tastes of salt. "Mind the boom," she says afterwards, about a second too late.
+- `saltcomp·58d543` trouble: The bank wants the other half of the Kestrel. Paid by the new moon or she is theirs. I am three hundred short.
+- `saltcomp·51e8c3`: I could sell her to the Admiralty. They would make her a dispatch boat. She would hate it.
+- `saltcomp·355a6a`: I will pay the three hundred.
+- `saltcomp·fabcf8`: You would... She is yours too, then. A little bit. The bow, say.
+- `saltcomp·802681`: Sell the bank something else. We will find it.
+- `saltcomp·6b78d2`: Find it. With you looking. All right. All right.
+- `saltcomp·54d427`: Sell her. She is just a boat.
+- `saltcomp·04a82a`: Just a boat. Get off my pier, and do not come back to it.
+- `saltcomp·fbdd73` confess: I have been at sea twenty years and never once wanted to come back to land. Lately I do. You are always on it.
+- `saltcomp·538dd5`: I love you. Do not make it strange; we have a tide to catch.
+- `saltcomp·c1bf31` yes: Good. Then come aboard, and stop standing on the dock like a passenger.
+- `saltcomp·fbbdd7` no: Fair winds, then. I mean it.
+- `saltcomp·811172` propose: An amulet. On a ship that would be a ring and a promise in front of the crew. Ask anyway.
+- `saltcomp·ed6171` accept: Yes. The Temple at noon, and then we sail. Honeymoon at sea. You will be sick. I will hold your hair.
+- `saltcomp·b72753` vow: I promise to come back on every tide, and to steer for you when I cannot see the stars.
+- `saltcomp·809b51` home: A house. Fine. I will sleep in it when we are in port. Which will be sometimes.
+- `saltcomp·2fcb46` where: the south gate, after dark
+- `saltcomp·d740cd` talk: Why the navy?
+- `saltcomp·f5808c`: Because my father was in it, and his father, and nobody asked if I wanted to be. I am good at it. That is not the same thing.
+- `saltcomp·93b002`: I wanted to be a lawyer. I read every law in Saltmarrow by the time I was twelve. Then I was given a sword.
+- `saltcomp·dc0ff7`: You can still be one.
+- `saltcomp·65a81a`: Can I? You keep saying things like that.
+- `saltcomp·fcad5f`: You would have been a good one. You argue with me all the time.
+- `saltcomp·d904a8`: I do not argue. I disagree in an orderly fashion.
+- `saltcomp·e65f37`: Lawyers are worse than pirates.
+- `saltcomp·276003`: Then I will not bore you with either.
+- `saltcomp·91473b` ask: There is a book of the Fourfold Law, the Vale's law, that I have never read. They sell it at your Temple. I would like to know how other people do justice.
+- `saltcomp·f8784f` got: The Fourfold Law. Oh, this is... Look: "No summoner binds more than four." Four! Why four? I have so many questions.
+- `saltcomp·243b11` dateAsk: Meet me at the south gate tomorrow night. I have the watch. Nobody checks the watch.
+- `saltcomp·5eb745` dateLines: You can see the whole bay from here. And the fog, out there, waiting.
+- `saltcomp·221bea`: I used to think the navy kept the fog out. It does not. People do. Some people.
+- `saltcomp·6a7c11`: Stand his watch with him.
+- `saltcomp·0f644c`: You keep the watch together until the bell. Neither of you mentions that the watch could have ended an hour ago.
+- `saltcomp·fa5ae8`: He drops his lantern. It goes out. Neither of you picks it up for a while.
+- `saltcomp·3de35e` trouble: I have been ordered to arrest Ness Tarry for hiding food from the Admiralty stores. She was feeding Gullsend.
+- `saltcomp·6294f7`: An order is an order. That is the whole navy, in five words.
+- `saltcomp·e0454d`: Do not do it. Lose the order.
+- `saltcomp·c31d8b`: Lose it. Yes. Orders get wet. It is a damp city.
+- `saltcomp·9f7b64`: Arrest her, then speak for her at the hearing.
+- `saltcomp·fe14af`: Both. The law and the person. That is what I wanted to be.
+- `saltcomp·4feff9`: Do your job, Lieutenant.
+- `saltcomp·7d4009`: Yes. Ma'am. Sir. Whatever you are. I will.
+- `saltcomp·538f7e` confess: I have drafted this three times. All three were too long.
+- `saltcomp·58e48c`: I love you. Is that... permitted? I am asking you, not the regulations.
+- `saltcomp·764cd1` yes: Permitted. Good. I will note it in the log. I am joking. I am not joking.
+- `saltcomp·b0b400` no: Understood. Thank you for being clear. I mean that.
+- `saltcomp·68865d` propose: An amulet. Is this a formal request? I would like it to be a formal request.
+- `saltcomp·80e5fe` accept: Yes. Yes. The Temple, noon. I will wear the dress uniform. It itches. Worth it.
+- `saltcomp·c89895` vow: I promise to follow you. Not orders. You. And to argue with you, in an orderly fashion, forever.
+- `saltcomp·81417e` home: A house! With no barracks bell. I may sleep until seven. I may sleep until eight.
+- `saltcomp·e39c36` where: the shore below Gullsend, at night
+- `saltcomp·e49a9b` talk: Why did Shellhome throw you out?
+- `saltcomp·24e4ad`: I came up and talked to a fisherman. Just talked. About fish, mostly. Shellhome says dry-landers are noise and we should not answer noise.
+- `saltcomp·d60a89`: I think noise is just singing nobody has learned yet.
+- `saltcomp·f06f87`: I like your noise.
+- `saltcomp·79dd5b`: You do? Strange dry-lander. Say more noise.
+- `saltcomp·837888`: Shellhome was wrong.
+- `saltcomp·f7f684`: They were. They are not often. It was a very satisfying day.
+- `saltcomp·19bb4e`: Dry-landers are noise.
+- `saltcomp·8b7cfc`: Then stop making it at me.
+- `saltcomp·0d9782` ask: A pearl. A dry-land pearl, from a dry-land oyster. Ours are different. I want to see what yours sing like.
+- `saltcomp·325604` got: Oh. It hums lower than ours. Like it is thinking.
+- `saltcomp·d956bb`: I will keep it. Next to my ear.
+- `saltcomp·4596a0` dateAsk: Come to the shore below Gullsend tomorrow night. I will show you the sea from the right side.
+- `saltcomp·baa077` dateLines: Stand in it. Up to your knees. Cold? Good. Now listen.
+- `saltcomp·d705cb`: That is the sea singing. You hear it as waves. I hear words. Tonight it is singing about you.
+- `saltcomp·f74f59`: Listen until you hear it too.
+- `saltcomp·63f9aa`: After a long time, you think you hear it: a low note, under the waves. Siv smiles when your face changes.
+- `saltcomp·634166`: Kiss her in the surf.
+- `saltcomp·5afcfa`: Her lips are cold and taste of the deep. The next wave knocks you both over. She laughs underwater.
+- `saltcomp·7ded5e` trouble: Shellhome has offered to take me back. Now. Because of you. If I go, I go under the sea and I do not come up.
+- `saltcomp·df9add`: If I stay, I am an exile forever.
+- `saltcomp·849f50`: Stay with me.
+- `saltcomp·be44b0`: Then I stay. Exile is just a word they made up. I will make up a better one.
+- `saltcomp·7a4e4f`: Go home. I will visit, somehow.
+- `saltcomp·ffbfa3`: Visit? You cannot breathe it. ...You would try. I am staying. You fool.
+- `saltcomp·73b601`: Go. It is where you belong.
+- `saltcomp·dd6d39`: Then I belong somewhere you are not. Goodbye.
+- `saltcomp·19108f` confess: The sea has a word for this. It does not translate. It means "the shore that comes back for you".
+- `saltcomp·8a72b2`: I love you. That is the closest your language gets.
+- `saltcomp·e28f0d` yes: Then you are my shore. Do not erode.
+- `saltcomp·60359c` no: The sea does not mind. The sea never minds. I mind a little.
+- `saltcomp·a23171` propose: An amulet. Shellhome would give a shell. I will take the amulet. Ask.
+- `saltcomp·dc872c` accept: Yes. In your Temple, at noon, though it will be very dry.
+- `saltcomp·33064a` vow: I promise to keep a tide-pool by your door, and to come back with every tide, and to stop calling you noise. Mostly.
+- `saltcomp·43dc98` home: A dry house. I will put a bath in it. A big one. With salt.
+- `saltcomp·a2d20b` where: the Salt Cellar, late, at the corner table
+- `saltcomp·6edfe1` talk: What is it like, coming back?
+- `saltcomp·388248`: Cold. Quiet. The colours are wrong; everything looks like it is under water a little.
+- `saltcomp·d96889`: And people run. Everyone runs. You are the first one who sat down.
+- `saltcomp·624c6b`: I am not going anywhere.
+- `saltcomp·d5290c`: No. You are not. It is very strange how much that matters.
+- `saltcomp·c41d85`: You are still you. That is what counts.
+- `saltcomp·8000f4`: Am I? I hope so. I check every morning.
+- `saltcomp·f33f83`: You should not be here.
+- `saltcomp·f48ff3`: No. I should not. Thank you for reminding me.
+- `saltcomp·56b596` ask: An ale. I cannot taste it. I want to hold it and remember what it tasted like. Brina will not serve me; she says it frightens the regulars.
+- `saltcomp·469ba9` got: Thank you. It smells right. That is enough.
+- `saltcomp·50adbf` dateAsk: The Salt Cellar, tomorrow, late, the corner table. Brina will let me in if you are with me.
+- `saltcomp·7336c0` dateLines: This was my table. Thirty years. Brina's mother kept the bar then.
+- `saltcomp·0cfc95`: I am not going to pretend to drink. I am going to pretend I am alive, for an hour. With you.
+- `saltcomp·a2e888`: Tell him about your day, like it is any evening.
+- `saltcomp·026eee`: He listens like it is the most interesting thing he has ever heard. For an hour, nobody at the table is dead.
+- `saltcomp·1a6a2b`: Take his cold hand.
+- `saltcomp·90c700`: His hand is cold as a stone in a stream. He does not let go.
+- `saltcomp·477061` trouble: Mother Oona says she can lay me to rest. Properly. I would go down and stay down, and be at peace.
+- `saltcomp·7d7bd2`: I have been waiting for that since spring. And now I do not want it.
+- `saltcomp·34a3f4`: Stay. Peace can wait.
+- `saltcomp·ef0855`: Peace can wait. It has waited this long. All right.
+- `saltcomp·5e6f51`: It is your choice. I will be here either way.
+- `saltcomp·5ad620`: Either way. ...Then I choose here. For now.
+- `saltcomp·6e2b6b`: You should rest. You are dead.
+- `saltcomp·dac595`: Yes. I am. Thank you.
+- `saltcomp·def6e0` confess: My heart does not beat. But it does something, when you come in. I do not have a word for it.
+- `saltcomp·79a29d`: Yes I do. I love you. That is a ridiculous thing for a dead man to say.
+- `saltcomp·bb864a` yes: Then I am a dead man who is loved. That is more than most living men get.
+- `saltcomp·a0b4e1` no: Of course. I understand. I am still glad I said it.
+- `saltcomp·3086f6` propose: An amulet. For me. Ask, then, before I wake up.
+- `saltcomp·9116ef` accept: Yes. Mother Oona will have a fit. Let her. Noon tomorrow.
+- `saltcomp·45c497` vow: I promise to stay as long as I am let, and to be cold so you never have to be warm alone. That did not come out right. I mean it anyway.
+- `saltcomp·46b156` home: A house. I do not need a bed. I will sit by the fire and watch you sleep. Not in a frightening way.
+- `saltcomp·deeb42` where: the fire at Blackwater Cove, late
+- `saltcomp·00f285`: Because the Admiral hanged my father for a debt he did not owe, and took his boat for the navy. I took it back. Then I took another one. It got to be a habit.
+- `saltcomp·42570e`: I have never killed anyone who did not try first. I have robbed a great many people who did not try first. I feel fine about that.
+- `saltcomp·d617eb`: I would have done the same.
+- `saltcomp·8dc42c`: You would? Careful. That is how pirates start.
+- `saltcomp·63bfbc`: You are better than you pretend.
+- `saltcomp·d21e2a`: Do not spread that around. It is bad for business.
+- `saltcomp·b1f997`: You are a thief.
+- `saltcomp·bf4d7a`: And you are a very boring person. Goodbye.
+- `saltcomp·8490a8` ask: Dice. Loaded ones, from the Vale. Bryn Holloway's, the sailors say. I want to see the work of a master.
+- `saltcomp·164032` got: Oh, these are beautiful. Look at the weighting. This is art.
+- `saltcomp·859498`: I will never use them. I will just admire them, and win anyway.
+- `saltcomp·90bca0` dateAsk: Come out to the fire at Blackwater tomorrow night. Late. I will be the one not singing.
+- `saltcomp·7b37a5` dateLines: Everyone else is drunk. Good. Now nobody is watching me be honest.
+- `saltcomp·134f98`: I have never told anyone this: I hate the sea. I am terrified of it. I just like the people on it.
+- `saltcomp·84e692`: Tell him a secret back.
+- `saltcomp·481bba`: He listens, then laughs, then does not. "We are both terrible," he says, pleased.
+- `saltcomp·281312`: Kiss him by the fire.
+- `saltcomp·bbbc9e`: Somebody whistles. Finch throws a boot at them without looking.
+- `saltcomp·a1faed` trouble: Bess Redd has offered me a ship of my own. A real one. The price is I sail where she says, for a year, starting tomorrow.
+- `saltcomp·c41017`: It is everything I wanted. It is a year away.
+- `saltcomp·0d0b02`: Turn it down. Stay.
+- `saltcomp·6636b2`: Turn down a ship. For you. Bess will never let me forget it. Good.
+- `saltcomp·d7d7e0`: Take it, and come back.
+- `saltcomp·61490c`: And come back. You would wait? ...I am not taking it. Do not look so pleased.
+- `saltcomp·1813cb`: Take it. You are a pirate.
+- `saltcomp·3271b9`: I am. Thank you for reminding me. Fair winds.
+- `saltcomp·f8eecf` confess: I have lied to everyone I have ever met. So when I say this, you have to decide whether to believe it.
+- `saltcomp·d574e9`: I love you. That one is true. Check my pockets if you like.
+- `saltcomp·1788de` yes: You believed me. Nobody has ever believed me. Do not stop.
+- `saltcomp·e54583` no: Fair. I would not believe me either. No hard feelings. Mostly.
+- `saltcomp·b1a7a0` propose: An amulet. You are proposing to a pirate. In front of witnesses. Do it, then.
+- `saltcomp·fc865a` accept: Yes. The Temple, noon. I will steal something nice to wear.
+- `saltcomp·9b0d97` vow: I promise to steal only from people who deserve it, never from you, and to always come back with whatever I took.
+- `saltcomp·f5519d` home: A house with a lock I did not pick. Novel.
+
+### saltend.js (70 lines)
+- `saltend·69b230` name: The Admiral's Bargain
+- `saltend·c41f21` 10: The Admiral has had a message from Mourne. She wants to talk.
+- `saltend·b9b929` ally: The Admiral tore up the Gravelord's terms. She sails with me, and she does not like it.
+- `saltend·7a332a` you: I took the Admiral's command. Saltmarrow's fleet is mine now.
+- `saltend·3e00d8` villain: The Admiral took the Gravelord's terms. Her fleet sails with the dead.
+- `saltend·427b2e` name: The Sea Battle
+- `saltend·30c11c` 10: Take ${S.world.shipName || 'my ship'} out to the Isle of Mourne and break the ghost fleet. ${allies() >= 3 ? 'I will not be alone.' : 'I may be very nearly alone.'}
+- `saltend·48a090` 100: The ghost fleet is broken.
+- `saltend·83bfa2` 10: The landing on the south shore of Mourne, then up to the fortress. The keep door wants a key, or a very heavy door-knocker.
+- `saltend·699423` 100: The keep of Mourne is open.
+- `saltend·b80a74` name: The Keep of Mourne
+- `saltend·679447` 10: ${'Orvane, the Gravelord'} is inside.
+- `saltend·f41d19` 100: The Gravelord is ended.
+- `saltend·77e9be` name: After the Tide
+- `saltend·304073` 10: Saltmarrow will want to know.
+- `saltend·f88bbe` 100: It is over. ${title() ? 'They call me ' + title() + ' now.' : ''}
+- `saltend·771f90` name: The Gravelord's Offer
+- `saltend·44c22a` 10: The Voice in the Water offers me the bone crown. Mourne, then, and the keep, and him.
+- `saltend·ec3f28` 20: He wants the Admiral's sword. With the Admiral's hand still on it, preferably.
+- `saltend·b9ddfd` 30: I have the Admiral's sword. Back to Mourne.
+- `saltend·18002d`: I knelt. The crown is mine, and so is the Necropolis of Salt.
+- `saltend·b209bd`: I struck. His power is mine now. Saltmarrow lives, and is afraid of me.
+- `saltend·cb16e2`: You wanted to talk
+- `saltend·fa68cb`: A drowned man walked into my hall at dawn and spoke with Orvane's voice. His terms: Saltmarrow is spared. Every ship, every soul. In return we open the north road and let his march go south. Through your Vale.
+- `saltend·6221d5`: I am inclined to take it. I am responsible for this city. Your Vale is not my city.
+- `saltend·671e60`: We have ${allies()} allies. We can win. Tear it up.
+- `saltend·965ab7`: He breaks every bargain he makes. You know it. Tear it up.
+- `saltend·503c21`: Fine. Fine! Burn the terms. We sail together, and if we lose I will haunt you personally.
+- `saltend·6240f2` t: No. And you are relieved of command.
+- `saltend·01f629` t: I will not open the road. Do what you like.
+- `saltend·62cd0a`: The Admiral took the Gravelord's terms. When this is done, she answers for it.
+- `saltend·6dfd4e` lines: Then I will do what I like. Get out of my Admiralty. Next time we meet, it will be across water.
+- `saltend·c2e516`: Relieved? By you? Prentice, arrest — Prentice?
+- `saltend·202ba1`: No, ma'am. Not this time.
+- `saltend·4b9413`: Enough. Enough. Take it, then. Take the whole sinking city.
+- `saltend·b98c99`: Admiral of the Salt
+- `saltend·4ec527`: I took the Admiral's command, at sword's point. The marines did not lift a hand for her.
+- `saltend·a4d8e6` name: A Ghost Ship
+- `saltend·9e5fd6` name: The Admiral's Flagship
+- `saltend·5c8ce8`: Sails in the fog. Black ones. Lots of them.
+- `saltend·68ccee`: The last ghost ship goes down. The way to Mourne is open.
+- `saltend·6eeb4d`: We broke the ghost fleet off Mourne.
+- `saltend·f931f9`: The door is cold enough to burn. It does not open for the living. Not yet.
+- `saltend·da4878`: Locked, and the lock is a skull with its mouth shut. Terrothy carried a key. Or you could find something heavy.
+- `saltend·ec51cc`: The sea gate key turns. The skull opens its mouth.
+- `saltend·180c93`: The Iron Company bring up a ram, and the door changes its mind.
+- `saltend·57f1f2` name: Orvane, the Gravelord
+- `saltend·44d98e` name: A Drowned Hoard
+- `saltend·69fd5c`: The Gravelord comes apart like wet paper. Somewhere out at sea, every drowned thing lies down at once.
+- `saltend·7ed181`: I ended Orvane, the Gravelord, in his own keep.
+- `saltend·1ce4ee`: You did it. Admiral. I mean: you did it, Admiral. Saltmarrow is yours, and it is still here.
+- `saltend·86c61d`: The Admiral's ships came back without her. The marines say she went down with her flagship. The marines say it like they are glad.
+- `saltend·715f4f`: It is over. I did not think I would say that. You have a house by the harbour if you want it, a title if you will wear it, and my word, which is worth more than either.
+- `saltend·6e6938`: the Salt-Warden
+- `saltend·cfc75a`: Saltmarrow gave me a house by the harbour and a name: ${S.world.saltTitle}.
+- `saltend·eeecb3` name: A Voice in the Water
+- `saltend·5ebe85` foot: <button data-a="go">Go to him</button><button data-a="close">Walk away</button>
+- `saltend·ee98bf`: I answered the Voice in the Water.
+- `saltend·4f0d27`: The water lifts you, cold as a coin, and sets you down on a black beach.
+- `saltend·9c1444` foot: <button data-a="close">Leave</button>
+- `saltend·052bad` foot: <button data-a="kneel">Kneel</button><button data-a="strike">Strike him</button>
+- `saltend·01f3d4`: Heir of Mourne
+- `saltend·a0d2cc`: You kneel. The crown is cold. The city across the water goes dark, street by street.
+- `saltend·82ee2f`: I knelt to the Gravelord. Saltmarrow is the Necropolis of Salt now, and I am its heir.
+- `saltend·8d2cdc`: Ah. One of those.
+- `saltend·d113cd`: He waits. He is very good at waiting.
+- `saltend·a18f08`: Lord of the Drowned
+- `saltend·aa7321`: I struck the Gravelord down from his own throne. His power is mine. Saltmarrow lives, and is afraid of me.
+- `saltend·0527fd`: Saltmarrow is the Necropolis of Salt now.
+- `saltend·4fdcd7`: Word comes from the north: Saltmarrow has fallen. They call it the Necropolis of Salt now.
+
+### saltfleet.js (5 lines)
+- `saltfleet·95b0cb`: s, the Free Captains
+- `saltfleet·271b35`: s visuals and boat record (shaped like the Patience
+- `saltfleet·3c4223` sub: your warship
+- `saltfleet·a4d8e6`: A Ghost Ship
+- `saltfleet·985091`: ${g.name} goes down.
+
+### saltguilds.js (65 lines)
+- `saltguilds·a47282`: s two guilds, on the same footing as the Vale
+- `saltguilds·c87b49` n: the Free Captains
+- `saltguilds·e706db` ask: Anything for a spare pair of hands?
+- `saltguilds·3a4fb4`: Captain of the Cove
+- `saltguilds·1fca88` no: You? You would drown in a puddle. Come back when something with teeth has had a go at you and lost. Sixth level, if you count.
+- `saltguilds·322f2d` up: Deckhand. You scrub, you haul, you get paid. Do not touch my hat.
+- `saltguilds·345b6a`: Bosun. You may shout at deckhands now. It is the best part.
+- `saltguilds·6b3d51`: First Mate. If I go down, you run the Cove. Try not to want that too much.
+- `saltguilds·b75aeb`: Captain of the Cove. Fine. I am going to sit on the beach and be old. You get the fifteen a day and the worry.
+- `saltguilds·86b424` done: Good. Here. Do not spend it all on one tavern.
+- `saltguilds·73841a`: Nobody got hanged. I count that a win.
+- `saltguilds·5d0d44`: Neat work. The Admiral will hate it. Here.
+- `saltguilds·c86830` n: the Shipwrights' Hall
+- `saltguilds·3ac5f1` ask: Does the Hall need anything?
+- `saltguilds·cf5c8b`: Master Joiner
+- `saltguilds·05cd58`: Master of the Hall
+- `saltguilds·09c36f` up: A Hand. You carry things. Mind your fingers; we need them for the carrying.
+- `saltguilds·018f5c`: Joiner. You may now hold the good saw. Not use it. Hold it.
+- `saltguilds·8b43c4`: Master Joiner. I will refit a warship for you now, if you have one. Fast hull, fresh canvas.
+- `saltguilds·186625`: Master of the Hall. My knees are done and the yard likes you. It is yours. I will be on the bench outside, criticising.
+- `saltguilds·1a260c` done: Good timber in, good ships out. Here.
+- `saltguilds·641787`: That will do. Wright does not say "that will do" lightly.
+- `saltguilds·8f906b`: Tidy. Here is your pay. Go and wash; you smell of tar.
+- `saltguilds·5c01f4`: The tide is high tonight
+- `saltguilds·1a2a82`: Tell Tamsin at the chandlery: "the tide is high tonight". She will know.
+- `saltguilds·377d55`: High tide. Good. Tell Bess the back door is open.
+- `saltguilds·34054d`: Tonight? Fine. I will leave the lamp out.
+- `saltguilds·c50c25`: Redd says the casks are dry
+- `saltguilds·bc3e11`: Tell Brina at the Salt Cellar the casks are dry. Just that.
+- `saltguilds·36d97e`: Dry casks. Of course they are. Tell her Thursday.
+- `saltguilds·78b1d3`: Hm. Tell her the cellar door sticks. She will understand.
+- `saltguilds·13f72e`: A message from the Cove
+- `saltguilds·76968e`: Ness Tarry. Tell her the Cove has fish for Gullsend, no charge, and nobody needs to know where from.
+- `saltguilds·695496`: No charge? From Bess Redd? Tell her... tell her thank you. Do not tell her I cried.
+- `saltguilds·69f1b3`: Free fish. The Admiral would hang her for less. Tell her we will take it.
+- `saltguilds·613745`: Wright says the Kestrel is ready
+- `saltguilds·7e1699`: Captain Tolland. Tell her the Kestrel's new mast is in. She owes me for it, and she knows it.
+- `saltguilds·a87753`: Ready? Good. Tell him he will be paid when she floats.
+- `saltguilds·5dbd2c`: Tell him I will pay on the tide. Which tide is my business.
+- `saltguilds·b7ceb6`: The Hall wants nails
+- `saltguilds·c5f6d7`: Gorm at the Anchor Forge. Tell him the Hall wants two barrels of ship nails by the end of the week.
+- `saltguilds·58e255`: Nails. Always nails. Tell him yes.
+- `saltguilds·c15965`: Two barrels. He always says two and means three. Tell him three.
+- `saltguilds·73eba4` log: Carry a word to ${NPCS[to].name}.
+- `saltguilds·0b1370`: Ghost crews out on the Shoals, scaring off honest smugglers. Four of them back in the water, please.
+- `saltguilds·d8af6f`: Put four ghost crewmen back in the sea.
+- `saltguilds·337cb1`: Merrow by the lighthouse rocks, pulling nets. Three of them, and tell their queen we said so.
+- `saltguilds·67e8c2`: Kill three merrow.
+- `saltguilds·041631`: Pearls. Two. I have a buyer in the Vale who does not ask where.
+- `saltguilds·1fdb64`: Crabs on the beach at the Cove, eating the bait. Five. Yes, it is beneath you. Do it anyway.
+- `saltguilds·9813bc`: Kill five crabs.
+- `saltguilds·4b8530`: Six lengths of wood. Good wood. Not the stuff that bends when you look at it.
+- `saltguilds·5ce8fa`: Sailcloth, three bolts. Ours went mouldy. Do not ask how.
+- `saltguilds·c97b29`: Three iron ingots. For fittings. A ship is mostly wood, but the bits that matter are iron.
+- `saltguilds·c20cac`: Crabs on the slipway, chewing my keel blocks. Four. Big ones count double. They do not count double.
+- `saltguilds·0e5afc`: Kill four crabs.
+- `saltguilds·ff63f9`: Delivered. Go and be paid.
+- `saltguilds·a3a654`: The leader's cut
+- `saltguilds·e2a22e`: ${owed()} coin since you last asked. Yours. I counted it twice and only kept the counting.
+- `saltguilds·d4ac36`: Refit my warship
+- `saltguilds·a3f946`: A refit. New canvas, a cleaner hull, the guns moved aft a foot so she sits right. She will be a knot faster, and turn like she means it.
+- `saltguilds·f86466`: Four hundred coin, and she is done by morning. Hall rate.
+- `saltguilds·6be635` lines: Four hundred. Hall rate, not charity rate.
+- `saltguilds·42f442`: Master Wright refitted ${S.world.shipName || 'my warship'}. She is faster now.
+- `saltguilds·053fc7` lines: Done by morning. Do not scrape her on the Shoals; I will hear about it.
+
+### saltplaces.js (41 lines)
+- `saltplaces·527a18` name: The North Gate
+- `saltplaces·3e02d3`: Shut, by order of the Warden. The bar across it is as thick as you are.
+- `saltplaces·a8f645` name: End of the Pier
+- `saltplaces·6aece5`: The Admiralty
+- `saltplaces·f72f4a`: The Salt Cellar
+- `saltplaces·a56040`: The Anchor Forge
+- `saltplaces·ee493f`: Chapel of the Tides
+- `saltplaces·ba4166`: The Shipwrights' Hall
+- `saltplaces·193a1a`: The Iron Company Hall
+- `saltplaces·6c3ca9`: The Quiet House
+- `saltplaces·dcd1b7`: The Harbour House
+- `saltplaces·c716aa`: Netter House
+- `saltplaces·4be774`: Salter House
+- `saltplaces·8257db`: Saltmarrow Waystone
+- `saltplaces·5511cd` name: The Fountain
+- `saltplaces·20582c` name: Admiralty Notices
+- `saltplaces·d6c067`: The Net Loft
+- `saltplaces·86aa23`: Widow Pruitt's
+- `saltplaces·67b69c`: The Smokehouse
+- `saltplaces·b23514`: Gullsend Waystone
+- `saltplaces·6b30b1` name: End of the Jetty
+- `saltplaces·cdbbfa`: Bramble Farm
+- `saltplaces·69d240`: The Old Byre
+- `saltplaces·c37118`: The Lookout's House
+- `saltplaces·92f0df`: Cliff Cottage
+- `saltplaces·6e1ce2`: The Gull and Gale
+- `saltplaces·5041b1`: Cragwick Waystone
+- `saltplaces·6295a8`: The Keeper's Hut
+- `saltplaces·ff6fd1` name: The Lighthouse Door
+- `saltplaces·24fc1b`: Barred from the inside. Something inside agrees with the bar.
+- `saltplaces·97220d`: A stair goes down into the dark. Not today, it says.
+- `saltplaces·4bce22`: The Undercroft Stair
+- `saltplaces·d7baf1`: Fort Grimhold
+- `saltplaces·87441f`: The Cellar Stair
+- `saltplaces·91ce50`: Blackwater Cove
+- `saltplaces·fab5fb`: The Free Captains' Hall
+- `saltplaces·23a121`: The Powder Store
+- `saltplaces·c6d90e`: Water fills the arch to the brim. Whoever comes and goes here breathes it.
+- `saltplaces·78f992` name: A Drowned Man's Chest
+- `saltplaces·b80a74` name: The Keep of Mourne
+- `saltplaces·f931f9`: The door is cold enough to burn. It does not open for the living. Not yet.
+
+### saltside.js (156 lines)
+- `saltside·2c039b`: s fish and Old Clatter, Tamsin
+- `saltside·3c191d`: s list, the Widow
+- `saltside·c37667`: A Body by the Wall
+- `saltside·629d04`: A Cairn of Four Stones
+- `saltside·bebf89`: A Washed-up Crate
+- `saltside·21b9ba`: A Sealskin on the Rocks
+- `saltside·3547d5`: A Wet Figure on the Ropewalk
+- `saltside·3f9278` name: Nine Thousand Fish
+- `saltside·909b1b` 10: Cobb Netter has caught the same kind of fish nine thousand times. He wants to see something else before he dies: an eel or a pike.
+- `saltside·9982be` 100: I brought Cobb a fish he had never caught. He looked at it for a long time, then sold it to Brina.
+- `saltside·7702d6`: Caught anything?
+- `saltside·49bf95`: Same fish. Same fish as yesterday. Same fish as forty years of yesterdays. Nine thousand of them, about.
+- `saltside·be6be5`: Before I die I want to hold something else. An eel. A pike. Something with ambition.
+- `saltside·e586b5`: Something with ambition
+- `saltside·700819`: A pike! Look at the teeth on it. It hates me. Wonderful.
+- `saltside·ffad70`: An eel. It is looking at me like I owe it money. Wonderful.
+- `saltside·350fae`: Here. Fifty coin, and the smoked eel is on me.
+- `saltside·a9cbdb` 10: Cobb says a crab as big as a cart lives on Seal Rock. It took his nets twenty years ago and his best friend's boat. It comes up at night. He calls it Old Clatter.
+- `saltside·38684a` 20: Old Clatter is dead. Cobb will want to hear it.
+- `saltside·879dca` 100: Cobb cried a bit about Old Clatter. Not for the crab.
+- `saltside·bec140`: Tell me about the nets
+- `saltside·af51c5`: Old Clatter. Crab the size of a cart, shell like a church door. Lives on Seal Rock, comes up at night. Took my nets, and Joss Hallam's boat, and Joss.
+- `saltside·a640db`: Everyone says it is a story. Go and look at Seal Rock after dark, if it is a story.
+- `saltside·0882d5`: Old Clatter is dead
+- `saltside·da2938`: Dead? Really dead? ...Joss. Hear that? Somebody got it.
+- `saltside·d9806c`: Take this. It was for Joss's funeral. There never was one, so it is yours.
+- `saltside·34094f` 10: Tamsin's supply ship hit the Shoals in the fog. Three crates of her stock washed up on the sandbar, east along the coast. Ghost crews walk the Shoals.
+- `saltside·47d814` 20: I have all three of Tamsin's crates.
+- `saltside·2a9d69` 100: Tamsin has her stock back, and owes me, which she hates.
+- `saltside·00ea93`: You look like you lost something
+- `saltside·10ae91`: A whole ship. The Merry Gull, on the Shoals, in the fog. Nobody lived. The ghosts on the sandbar saw to that.
+- `saltside·14b931`: Three crates of my stock washed up out there. Bring them back and I will pay. Mostly in coin.
+- `saltside·3c95f2`: All three? Lamp oil, rope and... yes, the brandy. Somebody had the brandy. Fine. Fine.
+- `saltside·ddaae4`: Two hundred coin, and I will forget the brandy. I will not forget the brandy.
+- `saltside·a68a3c` name: Those Who Will Not Stay Down
+- `saltside·a7f0fc` 10: Mother Oona buries sailors, and lately they climb back out of the harbour at night. She wants six of the drowned put back down, near the city.
+- `saltside·cb1027` 20: Six of the drowned are back down. Mother Oona should hear it.
+- `saltside·6f6bbe` 100: Mother Oona blessed me with something that smelled strongly of seaweed.
+- `saltside·2fc67c`: Is something wrong?
+- `saltside·bf86b2`: I buried Tom Hask on Tuesday. On Thursday he walked past my window. Wet.
+- `saltside·89a40b`: The drowned climb out of the harbour after dark. Put six of them back down, near the city, and I will do the rest.
+- `saltside·a6111e`: Six of them, down
+- `saltside·63ebf1`: Six. I will say their names tonight, the ones I know. Thank you.
+- `saltside·a9e3fd`: Take these. Sea-blessed. They will not stop you drowning, but they help.
+- `saltside·0d6e04` name: The Walker on the Ropewalk
+- `saltside·4a5376` 10: Peg Ropewalk says somebody walks her ropewalk at night, outside the east wall, and leaves wet footprints. She will not go and look.
+- `saltside·64ec17` 20: The walker is Aldric, Peg's husband, drowned nine years ago. He is still walking his old ropewalk. Peg should know.
+- `saltside·bf2d76` 100: Peg goes out to the ropewalk at night now. I do not ask what they talk about.
+- `saltside·f578ee`: You look tired
+- `saltside·b033d0`: Somebody walks my ropewalk at night. Up and down, up and down, the whole length. In the morning there are wet footprints.
+- `saltside·cbb1c1`: I will not go and look. I am old and I know whose feet those are. You go. Tell me I am wrong.
+- `saltside·3a416f` title: A Wet Figure
+- `saltside·80e2f2` foot: <button data-a="close">Leave him to it</button>
+- `saltside·e6f0de`: It was Aldric
+- `saltside·679262`: ...I knew. I knew the footprints. He walked like a man with a bad left knee.
+- `saltside·2d8b95`: "The rope held." Nine years I have thought it was my rope that failed. Nine years.
+- `saltside·444f58`: I will go out tonight. Take this. It was his.
+- `saltside·16926f` name: A Sword for Nobody
+- `saltside·b102d9` 10: Gorm made the Admiral's sword, and has not made a good one since. Bring him four iron ingots and a hundred and fifty coin, and he will make one for me.
+- `saltside·cc1b88` 100: Gorm made me a silver-edged sword. He talked about the Admiral's the whole time.
+- `saltside·ae9f1d`: Tell me about the Admiral's sword
+- `saltside·bac79d`: Made it twenty years back. Folded steel, a sea-glass pommel, an edge you could shave a fish with. Best thing I ever made.
+- `saltside·d25b86`: She never thanked me. I have not made a good sword since. Bring me four iron ingots and a hundred and fifty, and I will try. For you. Not for her.
+- `saltside·c4d8a1`: Four ingots, and the coin
+- `saltside·f85045`: Good iron. Give me the night.
+- `saltside·35cc09`: ...Here. Silver on the edge, for the drowned. Better than hers. Do not tell her.
+- `saltside·1b99a2` 10: Ness Tarry keeps a list of what Gullsend needs. Now I am on it: six lengths of wood, two bolts of cloth, five fish.
+- `saltside·fe0655` 100: Gullsend has roofs, sails and supper. Ness crossed me off the list. I was oddly proud.
+- `saltside·619576`: What is on the list?
+- `saltside·960c61`: Roofs leak. Sails rip. People eat. Six lengths of wood, two bolts of cloth, five fish. You are on the list now. Everybody is on the list.
+- `saltside·209045`: Everything on the list
+- `saltside·bbf088`: Wood, cloth, fish. All of it.
+- `saltside·28bf77`: Here is a hundred and fifty. Not from me; the whole village put in. Do not argue, they will be offended.
+- `saltside·96a1dc` name: The Widow's Turnips
+- `saltside·e5f636` 10: Crabs come up from the beach at Gullsend at night and eat Widow Pruitt's turnips. She wants five dead crabs. At night, round Gullsend.
+- `saltside·a72917` 20: Five crabs fewer. Widow Pruitt's turnips are safe for a week or so.
+- `saltside·ee929c` 100: Widow Pruitt paid me in coin and an alarming amount of turnip.
+- `saltside·c7a7b3`: Crabs. Every night. Up the beach, into the patch, eating my turnips like they paid for them.
+- `saltside·4bbc92`: Five of them dead, at night, round the village, and I will pay. I would do it myself but they pinch.
+- `saltside·993369`: Five! I heard them screaming. Do crabs scream? I heard something.
+- `saltside·e7606c`: Here. Eighty coin, and stew. Turnip stew.
+- `saltside·7d4590` name: The Sealskin
+- `saltside·7dac32` 10: Merrin Gale's daughter Lira swims out to Seal Rock every evening and comes back later each time. Last night she did not come back. Merrin asked me to look.
+- `saltside·7ddec4` 20: On Seal Rock I found a sealskin, folded neatly, and seals in the water watching me. One of them had Lira's eyes.
+- `saltside·6d1752` 100: I told Merrin what I found on Seal Rock.
+- `saltside·15d1a2`: Is everything all right?
+- `saltside·ea8899`: Lira swims to Seal Rock every evening. Every evening she comes back later. Last night she did not come back at all.
+- `saltside·ea0759`: Her father was not from here. He came out of the sea one winter and went back into it one spring. I did not ask questions. Maybe I should have. Please. Go and look.
+- `saltside·e43dd8` foot: <button data-a="take">Take the skin</button><button data-a="leave">Leave it</button>
+- `saltside·890f29`: The seal with brown eyes dives and does not come up.
+- `saltside·56af14`: The seal with brown eyes barks once, and swims off with the others.
+- `saltside·e770f8`: I found Lira
+- `saltside·9c7b7a`: You took her skin. Then she will come home. She will have to; she cannot go back without it.
+- `saltside·a8bab1`: ...She will hate me. She will be here, and she will hate me. That is better than not here. Is it? Take this. Go, before I change my mind.
+- `saltside·049b5b`: You left it. Then she is with them. With her father's people.
+- `saltside·66359f`: She was always cold, as a baby. Always wanted the water. I knew. ...Thank you for not lying to me. Take this.
+- `saltside·ff4069`: Lira came home to Merrin. She sits on the west pier every evening and does not speak.
+- `saltside·17d63e`: Lira stayed with the seals. Merrin leaves fish on Seal Rock now.
+- `saltside·2a1d15` name: Wolves in the Barley
+- `saltside·be4e29` 10: Wolves come down off the moor into Farmer Ottery's barley at Bramblemoor. Four dead wolves, near the farm, and he will pay.
+- `saltside·d43457` 20: Four wolves dead near Bramblemoor.
+- `saltside·c9062d` 100: Farmer Ottery paid me and complained about it, which I gather is how he says thank you.
+- `saltside·6d0678`: How is the farm?
+- `saltside·201873`: Terrible. It is always terrible. This year it is wolves. In the barley, in the sheep, in my dreams.
+- `saltside·ba5bdc`: Four of them dead, near the farm. Ninety coin. It is too much. I will pay it anyway.
+- `saltside·aaead8`: Four. Good. Now it will be rain. It is always something.
+- `saltside·46e02e`: Ninety. And a roast. Do not say I never gave anybody anything.
+- `saltside·62a6e1` name: Beacon Night
+- `saltside·c4d09e` 10: Harl the Lookout says the drowned climb the cliff path to Cragwick on dark nights. He wants someone at the tower with him after dark.
+- `saltside·9f84fe` 15: The drowned are coming up the cliff at Cragwick.
+- `saltside·ece9b9` 20: Cragwick held. Harl should be told.
+- `saltside·b91f81` 100: Harl lit the beacon for me, which he says is an honour. It is mainly smoke.
+- `saltside·8fa2d7`: Seen anything?
+- `saltside·3ff927`: Ships with no lights. Four times this month. And after them, the drowned, up the cliff path, looking for the village.
+- `saltside·125041`: Come back after dark. Stand at the tower with me. Two pairs of eyes, one of them yours.
+- `saltside·b6bae0`: Over for tonight. They will be back. So will you, I hope.
+- `saltside·7c3416`: Here. Steel cap, from the garrison at Kell, before it fell. It is a bit dented. So am I.
+- `saltside·c00da9` name: The Brother at Fort Kell
+- `saltside·89daa7` 10: Agna Gale's brother Wil went to Fort Kell to dig for the old garrison's pay chest. That was a month ago.
+- `saltside·f047bb` 20: I found Wil Gale's body by the east wall of Fort Kell, and his ring. The dead in the fort found him first.
+- `saltside·fe2449` 100: I told Agna about her brother.
+- `saltside·c7a0ea`: You keep looking at the door
+- `saltside·d6d6a2`: My brother Wil. He went to Fort Kell a month ago, to dig for the garrison's pay chest. Everybody knows it is there. Nobody who goes to get it comes back.
+- `saltside·845ef3`: If he is dead, I want to know. If he is alive, I want to hit him.
+- `saltside·387319`: A copper ring, and a shovel with a broken handle. The bones around him are not all his.
+- `saltside·8425e9` t: He died fighting the dead. He did not run.
+- `saltside·53bd40`: I told Agna her brother died fighting. I do not know if it is true.
+- `saltside·1c2a6e` lines: Did he. Good. Good. That is something to tell Mother.
+- `saltside·652cea`: Keep the reward. Keep his ring, no, give it here. Thank you.
+- `saltside·c77a9d` t: He was digging for the money. They caught him alone.
+- `saltside·e724c2` lines: Of course he was. Of course. The idiot. The stupid, stupid...
+- `saltside·502b4b`: Thank you for not dressing it up. Here.
+- `saltside·bb4054` 10: Dunstan Salter's grandfather buried his savings on Gull Isle, under a cairn of four stones, and then forgot to tell anyone else before he died. Dunstan cannot swim.
+- `saltside·2be8b9` 20: I dug up Dunstan's grandad's savings on Gull Isle.
+- `saltside·076359` 100: I settled up with Dunstan about his grandad's money.
+- `saltside·00bcbd`: Something on your mind?
+- `saltside·1e5ef9`: My grandad buried his savings on Gull Isle. Under four stones, one on another. He told me on his deathbed, and then he told me about a dog he had, for an hour.
+- `saltside·5577d1`: I cannot swim and I get sick in boats. Dig it up. Half is yours.
+- `saltside·9076f7`: An oilskin bag: 240 coin, and a pearl.
+- `saltside·308bb5`: About your grandad's money
+- `saltside·ecfb3e`: You found it? How much?
+- `saltside·a7d096` t: Two hundred and forty. Here is your half.
+- `saltside·ba8395` lines: You have spent it already. Grandad would have liked you.
+- `saltside·7d7802` lines: A hundred and twenty! Grandad. He said he was rich. I thought he meant in spirit.
+- `saltside·9e0a45`: Keep the pearl. He would want it gone to someone who can swim.
+- `saltside·f20f42` t: There was nothing there. Somebody got to it first.
+- `saltside·2562f2` lines: Nothing. Of course. Of course there was nothing. He probably drank it.
+- `saltside·a4306e`: Well. Thank you for looking.
+- `saltside·2bd954`: Six of the drowned, back down. Mother Oona should hear it.
+- `saltside·aa9f4b`: Five crabs. Back to Widow Pruitt.
+- `saltside·4fa8ae`: Four wolves. Back to Farmer Ottery.
+- `saltside·312271`: Old Clatter is dead.
+- `saltside·775752`: Cragwick held. Back to Harl.
+- `saltside·51dde6`: Clicking, on the beach. Lots of clicking.
+- `saltside·f04334`: Something the size of a cart climbs out of the sea.
+- `saltside·06ead8`: Harl shouts. The drowned are on the cliff path.
+
+### saltstory.js (61 lines)
+- `saltstory·fcce1b`: s armory master, who took the Choir
+- `saltstory·57f1f2`: Orvane, the Gravelord
+- `saltstory·15a1cd` name: A Letter over the Pass
+- `saltstory·756fc1` 10: Dapple gave me a letter from his sister Rose, in Saltmarrow, beyond the north pass. The dead are walking out of the sea there, and a man from the Vale pays in bone coin. Warden Ilse should see it.
+- `saltstory·8fb201` 100: Warden Ilse opened the North Gate. The man paying in bone coin is Master Terrothy, the armory master, who took a bribe and left a gate unguarded the night the Choir dug.
+- `saltstory·2113ff` name: The Road North
+- `saltstory·41dae6` 10: Through the North Gate, over the pass and down to the sea. Rose keeps the harbour book on the quay at Saltmarrow.
+- `saltstory·e02e62` 100: I found Rose on the Saltmarrow quay.
+- `saltstory·a6c546` name: The Man with Bone Coins
+- `saltstory·01ae5d` 10: Rose says a man from the Vale has been paying in bone coin at the Salt Cellar. Brina, who keeps it, will know more.
+- `saltstory·62b648` 20: Brina says the man went west along the Salt Road to Gullsend, asking about the night tides. Gullsend, then, after dark.
+- `saltstory·481ff6` 30: Terrothy walked into the sea with the dead. The dead are coming up the beach at Gullsend. Hold the village.
+- `saltstory·0ede88` 40: Gullsend held. Terrothy is gone, into the sea, alive. The Admiral of Saltmarrow should hear about this.
+- `saltstory·48f0ec` 100: I told the Admiral about Terrothy.
+- `saltstory·e76eee` name: The Admiral of Saltmarrow
+- `saltstory·e0a4f0` 100: The Admiral named the enemy: ${GRAVELORD}, a lich on the Isle of Mourne, out past the fog. ${ADM().path === 'serve' ? 'I serve the Admiralty now, for what that is worth.' : 'I work for myself. The Admiral has noted it.'}
+- `saltstory·3b5bd4` name: The Gullwatch Light
+- `saltstory·d70e6b` 10: The Gullwatch Light, on the headland west of Gullsend, has been dark since its keeper drowned. Where it shines the cursed fog cannot come ashore. Relight it.
+- `saltstory·020485` 50: The Gullwatch Light burns again. The Admiral will want to know.
+- `saltstory·b791bd` 100: The Gullwatch Light burns, and the fog stays off the western shore.
+- `saltstory·c25f7e`: A letter from Saltmarrow
+- `saltstory·ef3e79`: Post. Over the pass. Nobody has had post over the pass in four years. The rider who brought it would not say how he got through.
+- `saltstory·a56554`: It is from my sister. Rose. She says it is for whoever in the Vale is good at trouble. I am fairly sure that is you.
+- `saltstory·7bcadc`: Bone coin. In Saltmarrow. Paid by a man from the Vale who knows his way around a lock.
+- `saltstory·db0582`: Terrothy. My armory master asked for leave a week ago to visit his sick mother. His mother has been dead eleven years. I went to the funeral.
+- `saltstory·69e2bb`: He sold the Choir a night. The seal was cheap because he set the price. And now he has run north, to whoever pays in bone.
+- `saltstory·495d2e`: I am opening the North Gate. For you. Go to Saltmarrow, find Rose, and find him. Bring him back if you can. If you cannot, I do not want to know how.
+- `saltstory·cdf5ad`: Warden Ilse has opened the North Gate.
+- `saltstory·53ffa5`: The North Gate stands open. Beyond it, the road goes down to the sea.
+- `saltstory·3e02d3`: Shut, by order of the Warden. The bar across it is as thick as you are.
+- `saltstory·4437dd`: Your brother sent me
+- `saltstory·b493e4`: You came. You actually came. He always says people from the Vale never go anywhere.
+- `saltstory·90b9d9`: Every night the fog comes in, and every morning there are footprints coming up out of the sea and none going back. Boats go out and come back with nobody on them.
+- `saltstory·edcb24`: And there is a man. From the Vale, by his voice. He drinks at the Salt Cellar and pays in bone coin. Brina keeps the Cellar; ask her.
+- `saltstory·857cd0`: A man from the Vale
+- `saltstory·6bc2a9`: Grey beard, sword like he knew how to use it, coins like teeth. Bone coin. I took it; coin is coin.
+- `saltstory·42366e`: He left yesterday, west on the Salt Road. Asked me when the tide turns at night at Gullsend. I told him. I wish I had not.
+- `saltstory·b48bb9`: Master Terrothy
+- `saltstory·c944ea`: You? The Warden sent you? She always did send the wrong ones.
+- `saltstory·255408`: Come with me, if you like. He pays in more than bone. No? Then mind the tide.
+- `saltstory·e2ef1a`: Terrothy walks into the black water and does not come up.
+- `saltstory·024765`: Gullsend held through the night. Terrothy went into the sea with the dead, alive.
+- `saltstory·8e534e`: The beach is clear
+- `saltstory·c92c6a`: Clear. For tonight. You stood on our beach and they went back in the water. Nobody has done that.
+- `saltstory·4ccf1e`: Here. It is not much. It is everything in the tin.
+- `saltstory·1d8877`: A man from the Vale walked into the sea
+- `saltstory·84d34e`: Walked in. Alive. Then he is one of Orvane's now, or soon will be.
+- `saltstory·caee33`: ${GRAVELORD}. A summoner who lost the old wars and never accepted it. He died, and it did not take. He keeps a fortress on the Isle of Mourne, out past the fog, and he means to march the drowned south. Through Saltmarrow first, then through your pass.
+- `saltstory·c3c420`: The fog raises whatever dies in it. The Gullwatch Light used to keep it off the western shore. Its keeper drowned in the spring and the light went out. I want it lit.
+- `saltstory·e6e68b`: I can use you. The question is whether you take orders.
+- `saltstory·fc15f9` t: I will serve the Admiralty.
+- `saltstory·b58e9b` lines: Good. That token gets you into the Admiralty and past my marines. Light the Gullwatch, and then we talk about the rest.
+- `saltstory·752739` t: I work for myself. But I will light it.
+- `saltstory·873291` lines: A free hand. I have hanged free hands before. Light it, and we will see what you are worth.
+- `saltstory·043882`: The lamp burns. It will burn till morning, and every morning after.
+- `saltstory·5ebdba`: Something is standing between you and the lamp. It is wet.
+- `saltstory·a2e55a`: The wick takes. The light swings out over the sea, and the fog on the western shore draws back from it.
+- `saltstory·d4ef75`: I relit the Gullwatch Light.
+- `saltstory·a256f6`: The Gullwatch Light burns
+- `saltstory·e938d8`: I saw it from my window. First time since spring. I did not expect to see it again.
+- `saltstory·0787f5`: Two hundred, from the Admiralty purse. Now: I have one fleet, half a city and no allies. The pirates at Blackwater, the sea-folk at Shellhome, the shipwrights and that sellsword company: I want them all, or as many as will come.
+
+### saltwar.js (104 lines)
+- `saltwar·47b8ec` name: The Free Captains
+- `saltwar·d817b9` 10: The pirates of Blackwater Cove, the Free Captains, answer to Bess Redd. The Admiral wants their ships. Captain Tolland's Kestrel can carry me out there.
+- `saltwar·887618` 20: Redd will sail against the dead if I find whoever has been taking her ships. A drowned captain, she thinks, working out of Fort Grimhold on the eastern cliffs. She wants his log.
+- `saltwar·d0cf84` 30: I have the Drowned Captain's log. Redd will want to see it.
+- `saltwar·48224a` 100: The Free Captains will sail against Mourne.
+- `saltwar·cf8207` name: The Sea-Folk
+- `saltwar·372483` 10: Siv, the sea-folk exile at Gullsend, might know whether Shellhome would fight.
+- `saltwar·1f8617` 20: Shellhome will not hear a dry-lander unless the dry-lander brings back the Pearl of the Tide. The merrow who serve the Gravelord took it to their cave under the Gullwatch headland.
+- `saltwar·7b4a10` 30: I have the Pearl of the Tide. Shellhome, out at sea, past Seal Rock. The grotto there.
+- `saltwar·e04c2d` 100: The sea-folk of Shellhome will fight.
+- `saltwar·7d8a8b` name: A Ship of Your Own
+- `saltwar·a9750b` 10: Master Wright at the Shipwrights' Hall will build a warship, for fifteen hundred coin or the wood, cloth and iron to make one.
+- `saltwar·33ca83` 20: Wright's people are building her. Ready on day ${S.world.shipDay}.
+- `saltwar·d80daa` 100: My ship, the ${S.world.shipName || 'unnamed'}, waits at the Saltmarrow quay.
+- `saltwar·d55ea0` name: The Iron Company
+- `saltwar·e2f2a6` 10: Captain Rook and the Iron Company could stand on the walls at Saltmarrow, for a price, or for one of their own.
+- `saltwar·45ce67` 100: The Iron Company stands with Saltmarrow.
+- `saltwar·6689fd` name: The Admiral's Order
+- `saltwar·f19566` 10: The Admiral has an order for me. About Gullsend.
+- `saltwar·398e48` loyal: I did what the Admiral asked. Gullsend burned, and its people sleep in Saltmarrow now.
+- `saltwar·317ef6` uneasy: I emptied Gullsend instead of burning it. Its people are in Saltmarrow. The Admiral did not thank me.
+- `saltwar·5a1308` defy: I refused the Admiral. Gullsend stands, and so do I, and Lieutenant Prentice was listening.
+- `saltwar·4c7b0f` name: The Siege of Saltmarrow
+- `saltwar·e1a886` 10: The dead are coming for Saltmarrow itself. The Admiral expects them by night, up out of the harbour. Be on the quay after dark.
+- `saltwar·0417a3`: Saltmarrow held. Terrothy yielded on the quay; the marines have him. He told me the way through the sea gate at Mourne.
+- `saltwar·e4a9c1`: Saltmarrow held. Terrothy is dead on the quay, with the key to the sea gate at Mourne on him.
+- `saltwar·557cc5` 100: Saltmarrow held.
+- `saltwar·0cef8c`: Saltmarrow quay
+- `saltwar·91ce50`: Blackwater Cove
+- `saltwar·f1a57a`: The Isle of Mourne
+- `saltwar·b24770`: The Kestrel puts you ashore at the quay.
+- `saltwar·5c045d`: An hour under sail. Tolland drops you in the shallows and stands off.
+- `saltwar·dfc9a2` foot: <button data-a="close">Not now</button>
+- `saltwar·5dc19f`: Fifteen coin. The Kestrel does not sail on promises.
+- `saltwar·d8953a`: Passage on the Kestrel
+- `saltwar·47e140`: The Kestrel goes where I say, and today I say where you pay. Fifteen coin to any island I can reach without dying.
+- `saltwar·6f5158` name: Signal the Kestrel
+- `saltwar·bb42b2` verb: Wave the flag
+- `saltwar·5b4db1`: The Admiral wants allies: the Free Captains, the sea-folk, a warship, the Iron Company.
+- `saltwar·45bb5c`: The Admiral wants your ships
+- `saltwar·4b9173`: The Admiral hanged my brother off her own yardarm. I would still sail with her against the dead. I would sail with the devil against the dead.
+- `saltwar·b3f2c6`: But somebody has been taking my ships. Five this year, crews and all, and the ships seen after, sailing with nobody aboard. A drowned captain, they say, working out of the old fort at Grimhold, on the east cliffs. Bring me his log. Then we talk.
+- `saltwar·b9cf25`: The Drowned Captain's log
+- `saltwar·5f27de`: Five ships. Every name I know. Hollis. Little Tam. The Marigold.
+- `saltwar·267e50`: Right. The Free Captains sail. Not for the Admiral. For them. Tell her that in those words.
+- `saltwar·c57727`: Will Shellhome fight?
+- `saltwar·5e4a03`: Shellhome does not talk to dry-landers. It threw me out for trying.
+- `saltwar·b6a02d`: But: the merrow, the ones who sing for the lich, stole the Pearl of the Tide from the grotto. They keep it in a cave under the lighthouse headland, where the sea comes in. Bring it back and Shellhome will have to listen. Even to you.
+- `saltwar·ebdecc`: Faces under the water, many of them. A hand takes the Pearl. The singing under the sea changes key. Shellhome will fight.
+- `saltwar·45266c`: I returned the Pearl of the Tide. The sea-folk of Shellhome will fight.
+- `saltwar·c6d90e`: Water fills the arch to the brim. Whoever comes and goes here breathes it.
+- `saltwar·d6cb2c`: The Pearl is home
+- `saltwar·fa3c13`: I heard. The whole sea heard. They sang your name, badly. Dry-land names do not sing.
+- `saltwar·d6565a`: I am still an exile. But I am an exile who was right. That is better.
+- `saltwar·12d568`: The Second Chance
+- `saltwar·a94110`: The Vale Wind
+- `saltwar·597995`: The Wrong Cat
+- `saltwar·c83f1f`: A warship. Guns both sides, a crew of twenty, sails that do not mind weather. Fifteen hundred coin.
+- `saltwar·5bf252`: Or bring me the makings and pay me for the work: thirty lengths of wood, ten of sailcloth, ten iron ingots, and three hundred coin. Two days either way.
+- `saltwar·c45342` lines: Fifteen hundred. Ships are not built on hope. Hope sinks.
+- `saltwar·e151ae` lines: Two days. Come and see her.
+- `saltwar·30dd78` t: The makings, and 300
+- `saltwar·484aee` lines: Thirty wood, ten cloth, ten iron, three hundred coin. Count them again.
+- `saltwar·3857af` lines: Good timber. Two days.
+- `saltwar·fbbbfb`: Is she ready?
+- `saltwar·bb0639`: She is. Finest thing I have built since the Admiral's flagship, and lighter on the turn. She needs a name. A ship without a name is just wood that floats.
+- `saltwar·8134bc` lines: ${n}. Good. The sea will remember it.
+- `saltwar·9068e0`: Saltmarrow needs swords
+- `saltwar·a0ee9e`: For one of our own? We march. No charge. I will charge the Admiral double later.
+- `saltwar·fc156a`: Swords cost. Six hundred coin and the Company stands on Saltmarrow's walls.
+- `saltwar·29c8a6` lines: Do not thank me. Feed them.
+- `saltwar·5a1a65` lines: Six hundred. Swords are cheap; the people holding them are not.
+- `saltwar·ac25c6` lines: Done. The Company marches north tomorrow.
+- `saltwar·61596d`: You had an order for me
+- `saltwar·0f9442`: Gullsend. The drowned come ashore there every night now. Every night they take something: a dog, a boat, a man. Every night it is one more for Orvane.
+- `saltwar·f8c13b`: I want it burned. Houses, boats, nets, all of it. Give them nothing to come ashore for. The people can sleep in Saltmarrow. Or not.
+- `saltwar·b16fc0` t: I will see it done.
+- `saltwar·de5af9` lines: Good. That is what this war costs. Somebody has to pay it.
+- `saltwar·a9c8e5` t: I will empty it. I will not burn it.
+- `saltwar·68cd72` lines: Half an order is no order. But empty is better than full. Go.
+- `saltwar·ab4eaa` t: No. Gullsend stays, and I will hold it.
+- `saltwar·2e1a37` lines: Then hold it. And remember that I asked.
+- `saltwar·514af2`: I heard what you told the Admiral
+- `saltwar·6ca085`: I was at the door. Nobody says no to her. You said no to her.
+- `saltwar·e00c95`: If it comes to it, and it might, I am with you. So are more of the marines than she thinks.
+- `saltwar·66f6e6`: Bells. Every bell in Saltmarrow. The dead are coming up out of the harbour.
+- `saltwar·56f3c4`: Iron Company Blade
+- `saltwar·b64d68`: Free Captain
+- `saltwar·31c342`: Still here? He told me you would be. He is never wrong. It is very tiresome.
+- `saltwar·58aa5b` allyCompany: The Iron Company holds the gate behind you.
+- `saltwar·4a3e6c` allyPirates: Free Captains' boats come in under the harbour wall, firing.
+- `saltwar·443cda` allyMerfolk: Something in the harbour pulls the drowned under before they reach the steps.
+- `saltwar·2aef2a`: Enough. Enough! The sea gate at Mourne. This opens it. Take it. Let the marines take me. Anything but him.
+- `saltwar·d26a33`: Master Terrothy died on the Saltmarrow quay.
+- `saltwar·bebe4f`: The tide turns. The ghost ships draw off into the fog. Saltmarrow held.
+- `saltwar·4b44a4`: Saltmarrow held through the siege.
+- `saltwar·002b23`: Saltmarrow held
+- `saltwar·d31113`: It held. Because of you; I will say it once. 
+- `saltwar·1b0e3b`: Do not mistake that for forgiveness.
+- `saltwar·f9d079`: And I have ships now, and spears, and sellswords. For the first time I think we can take the fight to him.
+- `saltwar·f8a028`: I have one fleet and not enough of anything else. It will have to do.
+- `saltwar·4f1573`: Mourne, then. When you are ready.
+- `saltwar·f6300c`: The Merrow Cave
+- `saltwar·24c818` name: A Shell Hoard

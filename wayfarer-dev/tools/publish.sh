@@ -20,10 +20,10 @@ mob = [k for k, v in collections.Counter(re.findall(r"(?:^\s+|,\s*)([a-z0-9_]+):
 print('duplicate npc keys:', npc) if npc else None; print('duplicate mob keys:', mob) if mob else None
 sys.exit(1 if npc or mob else 0)
 PYEOF
-# the live script: every written line in the game, rebuilt from the game so it is always current (wayfarer-dev/SCRIPT.md)
-python3 -I /home/claude/wftest/tools/dumpscript.py /home/claude/wftest/script.json > /dev/null 2>&1 && python3 /home/claude/wftest/tools/script.py /home/claude/wftest/script.json $R/wayfarer-dev/SCRIPT.md && python3 /home/claude/wftest/tools/script_rest.py $R/wayfarer-dev/SCRIPT.md || echo "live script not rebuilt"
+# the live script: every written line in the game, rebuilt from the game so it is always current (wayfarer-dev/script/)
+python3 -I /home/claude/wftest/tools/dumpscript.py /home/claude/wftest/script.json > /dev/null 2>&1 && python3 /home/claude/wftest/tools/script.py /home/claude/wftest/script.json $R/wayfarer-dev/script || echo "live script not rebuilt"
 cd $R
-git add wayfarer games.js wayfarer-dev/SCRIPT.md
+git add -A wayfarer games.js wayfarer-dev/script
 if git diff --cached --quiet; then echo "nothing to commit"; else
 git commit -q -m "$MSG
 

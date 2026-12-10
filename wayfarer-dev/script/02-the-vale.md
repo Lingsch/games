@@ -1,0 +1,4239 @@
+# The Vale
+
+Halwick, Little Hollin and the country round them: the quests, the people and everything they say, guilds, work, homes, trade, and the Choir line.
+
+To rewrite: change the text after the colon and keep the tag in backticks. See 00-read-me.md.
+
+## What Halwick went through together: The granary fire
+Each person here has their own side of it, or was not there.
+- `town.halwick.what` What happened: The old granary burned nine years ago, with the winter's grain in it. Four people died bringing sacks out.
+- `town.halwick.side1` One side of it (1): I was on the bucket line all night. We saved the street and lost the grain. I could not lift my arms for a week.
+- `town.halwick.side2` One side of it (2): My cousin went back in for one more sack. It is a foolish thing to die for. He knew the town would starve without it.
+- `town.halwick.side3` One side of it (3): I was out of town. I came home to smoke and a list of names. I have never felt I had the right to grieve it with the rest.
+- `town.halwick.side4` One side of it (4): People did well out of that fire. Grain went to four times its price by spring. I will not say who sold. They know.
+
+## What Little Hollin went through together: The flood year
+Each person here has their own side of it, or was not there.
+- `town.hollin.what` What happened: The river came over the bank eleven springs ago and stood in the village for a month.
+- `town.hollin.side1` One side of it (1): We lived in the loft for a month. The animals were up there with us. You do not forget that smell.
+- `town.hollin.side2` One side of it (2): We lost the lower field for good. It is reeds now. My father never got over the sight of it.
+- `town.hollin.side3` One side of it (3): I rowed people out. Two days and two nights. I left one house till last because I did not like the man. He lived. I think about it.
+- `town.hollin.side4` One side of it (4): The village pulled together, people say. Some did. I remember who took a boat and did not come back for the rest.
+
+## Their own pasts
+Each of these people has one moment taken from what was already written about them. It comes first in their life, and the dice fill the rest from 01-lives.md.
+
+### Aurelian Gharro (the Gilded Hand)
+*Who pays you*
+- `4_thorne.h` To a stranger: I am a hero. For hire.
+- `4_thorne.p` To someone they know: I do what heroes do, and I am paid first. People find that distasteful. They pay.
+- `4_thorne.d` To a friend: I did it for nothing once. A village, a winter, a thing in the woods. They buried four of my company and forgot our names by spring. I have taken coin in advance ever since.
+
+### Big Odd (The door)
+*Being the door*
+- `4_odd.h` To a stranger: Door.
+- `4_odd.p` To someone they know: I was the door of the old gaol. I am the door of this.
+- `4_odd.d` To a friend: A door does not decide who comes through. I like that.
+
+### Brakka Thornhide (Hunt-Second of the Weald)
+*The hunt*
+- `4_brakka.h` To a stranger: I am Hunt-Second of the Hornstead.
+- `4_brakka.p` To someone they know: We are camped here until the pass opens. I am second of the hunt. The first is on the far side of it.
+- `4_brakka.d` To a friend: If the pass does not open by the snows I am first, and thirty people look to me to say where we winter. I have been practising saying it as though I were sure.
+
+### Bram the Tanner (Hides and Leathers)
+*The tannery*
+- `4_bram.h` To a stranger: I work leather. I have for a long time.
+- `4_bram.p` To someone they know: I was tanning hides here before most of the Watch was born. The smell kept the neighbours off, and I found I liked that.
+- `4_bram.d` To a friend: There is nobody to take the yard on. When I stop, it stops. I think about that at the pits. Forty years of work, and it ends with a locked gate.
+
+### Brother Ansel (of the Pale Choir)
+*Your brother*
+- `5_ansel.h` To a stranger: I am of the Choir.
+- `5_ansel.p` To someone they know: I joined the Pale Choir because I wanted my brother back.
+- `5_ansel.d` To a friend: They gave him back. He stands when he is told and he walks when he is told. He does not know me. I sing with them still, because if I leave, there is nobody who remembers what he was.
+
+### Bryn Holloway (Cards, dice and bad decisions)
+*What you owe*
+- `6_bryn.h` To a stranger: I play cards. I do not play them well.
+- `6_bryn.p` To someone they know: I lose most nights. I owe half the town. They let me play because they like winning.
+- `6_bryn.d` To a friend: I had a trade once. A cooper. I have not touched a stave in four years. I sit down at that table each night meaning to win enough to stop, and I know exactly how that sounds.
+
+### Captain Wendel Rook (The Iron Company)
+*Forty years of it*
+- `4_rook.h` To a stranger: Forty years a sellsword. All my fingers.
+- `4_rook.p` To someone they know: I have fought for nine lords and outlived seven. I count my fingers each morning. It is a habit and it is also a prayer.
+- `4_rook.d` To a friend: I kept my fingers by knowing when to leave a field. There are men who did not leave, because I had told them the line would hold. I run the company from by the fire now. I am always cold.
+
+### Clerk Oswin Tally (Guild Registrar)
+*The guild rolls*
+- `4_tally.h` To a stranger: I keep the guild rolls. They are in order.
+- `4_tally.p` To someone they know: Thirty years of rolls, every name in my own hand. They are correct. I would know if they were not.
+- `4_tally.d` To a friend: My eyes are going. I have known for two years. The girl finds the errors and corrects them and says nothing, and I say nothing. I do not know how to thank her without admitting it.
+
+### Dapple the Post-Rider (Letters, late and otherwise)
+*The letters*
+- `4_dapple.h` To a stranger: I carry the post.
+- `4_dapple.p` To someone they know: I have never lost a letter. I delivered one ten years late.
+- `4_dapple.d` To a friend: It was a proposal. She had married someone else by then. I put it in her hand anyway, because it was hers. She read it on the step and thanked me. I have never been thanked like that before or since.
+
+### Edwin Marsh (Bank Clerk)
+*The deposit book*
+- `4_edwin.h` To a stranger: I am Mr Mott's clerk. I am careful.
+- `4_edwin.p` To someone they know: I check every sum three times. Mr Mott says I am the most careful man he has hired. He does not ask why.
+- `4_edwin.d` To a friend: I made one mistake, in my first post, in another town. A family lost a house by it. Nobody knew it was mine. So I check three times.
+
+### Gant Pellow (The other tinker)
+*Your brother*
+- `4_gant.h` To a stranger: I am a tinker. The other one.
+- `4_gant.p` To someone they know: I mend pots and grind knives, and I sell what falls off my brother's cart.
+- `4_gant.d` To a friend: He has the cart, the name and the good pitch. I have the roads he does not want. We have not spoken properly in eight years. I could not tell you what it was about. Neither could he.
+
+### Gilly Barrow (Runs the greased piglet)
+*The piglet*
+- `4_gilly.h` To a stranger: I run the piglet at the fair.
+- `4_gilly.p` To someone they know: Nobody has caught her yet. I am Ned Barrow's daughter. That is the other thing people know.
+- `4_gilly.d` To a friend: I would like to be known for something besides a pig and a father. I have not worked out what. I am good with animals and there is not a great deal else here to be good at.
+
+### Granny Wenlow (Herbalist)
+*The charm bags*
+- `4_granny.h` To a stranger: I know herbs. I delivered half this village.
+- `4_granny.p` To someone they know: Herbalist and midwife. They are frightened of me, and I let them be. It saves talk.
+- `4_granny.d` To a friend: My charm bags work. I do not know why. My mother's did not. I have never told anyone that I do not know why.
+
+### Harron Ashlar (Hermit of the Tower)
+*The war*
+- `3_corwin.h` To a stranger: I fought in a war. Before your grandfather was born.
+- `3_corwin.p` To someone they know: I fought in the last war against the necromancers. I have spent a hundred years avoiding anyone who might ask about it.
+- `3_corwin.d` To a friend: We won. I want you to understand what that means. We did what they did, and we did it better, and then we wrote that we had not. I am what is left of the proof.
+
+### Hesk Ironside (Lately of the Gilded Hand)
+*The Gilded Hand*
+- `5_hesk.h` To a stranger: I was with the Gilded Hand. I am not now.
+- `5_hesk.p` To someone they know: Three years with Gharro. I walked out with three months' pay I had not earned.
+- `5_hesk.d` To a friend: I took it because of what he had us do at a farm on the east road. I thought the coin would feel like a fine laid on him. It feels like what it is. And he will send someone.
+
+### Hetta Coalhand (Smith)
+*The forge*
+- `4_hetta.h` To a stranger: I am the smith. That is most of what there is to know.
+- `4_hetta.p` To someone they know: I have the forge from my father. He wanted a son. He got a better smith.
+- `4_hetta.d` To a friend: I work iron because it does what you make it do, if you are patient and hit it true. Very little else in my life has.
+
+### Jory the Fiddler (Plays the fair)
+*The four songs*
+- `4_fiddler.h` To a stranger: I play the fair.
+- `4_fiddler.p` To someone they know: I know four songs. People say they are the same song. They are nearly right.
+- `4_fiddler.d` To a friend: There was a fifth. I wrote it for someone. I have not played it since, and the other four are what is left when you take it out.
+
+### Junior Clerk Pim (Guild Registrar (junior))
+*Master Tally*
+- `4_pim.h` To a stranger: I am the junior clerk. Three years.
+- `4_pim.p` To someone they know: I have found eleven mistakes in Master Tally's rolls. I mend them after he has gone home.
+- `4_pim.d` To a friend: He taught me everything I know and he cannot see the page any more. If I tell the guild, they will retire him, and I will have his chair. I want the chair. That is why I cannot be the one to tell them.
+
+### Ma Pruett (Sweets)
+*The fair days*
+- `6_pruett.h` To a stranger: I bring sweets in on fair days.
+- `6_pruett.p` To someone they know: A cart of apples and a pot of sugar. I go home with neither.
+- `6_pruett.d` To a friend: I make very little by it. I come for the children's faces. Mine are grown and gone to the coast, and they do not write.
+
+### Mabel Thatch (The baker)
+*The bread*
+- `4_mabel.h` To a stranger: I bake the town's bread. Every morning.
+- `4_mabel.p` To someone they know: Thirty-one years, every morning. The morning the Choir came I took the loaves up to the Watch on the wall.
+- `4_mabel.d` To a friend: I was more frightened than I have ever been. I did not know what else to do with my hands. So I baked, and I carried it up, and people call that courage.
+
+### Mags (Buys and sells. Mostly buys.)
+*The market below*
+- `4_mags.h` To a stranger: I buy and sell. Mostly I buy.
+- `4_mags.p` To someone they know: I have kept the market under the inn nineteen years. The Watch has looked for it for nine.
+- `4_mags.d` To a friend: The Warden knows where it is. She has known for years. A town needs a place for what it cannot be seen to want. She and I have never spoken of it, and we understand each other completely.
+
+### Marta Vane (The Wrong Cat)
+*The inn*
+- `4_marta.h` To a stranger: I keep the inn. The only one.
+- `4_marta.p` To someone they know: The Wrong Cat is mine. I named it for a story the Warden would rather forget. She has not been in since, and I am sorry for that now.
+- `4_marta.d` To a friend: An inn hears everything. I know who is leaving town before their family does. I have learned to pour the drink and keep my face still.
+
+### Master Terrothy (Armory Master)
+*The yard*
+- `4_corvin.h` To a stranger: I run the training yard.
+- `4_corvin.p` To someone they know: Every weapon in that yard is earned. I do not hand a blade to someone who has not bled a little learning it.
+- `4_corvin.d` To a friend: I trained a boy too fast once, because he was eager and I was flattered. He is on the hill. I am slow with all of them now, and they hate me for it, and they are alive.
+
+### Mayor Dobbin Pell (Little Hollin)
+*Being mayor*
+- `4_pell.h` To a stranger: I am the mayor. Twenty-two years.
+- `4_pell.p` To someone they know: I have led Little Hollin twenty-two years, mostly by saying yes to everything.
+- `4_pell.d` To a friend: I say yes because I cannot bear to be disliked. That is the whole of my statecraft. The village has done well by it, and one day it will ask me for something I should refuse.
+
+### Moth (Sallow, and quick with it)
+*The door*
+- `6_moth.h` To a stranger: I keep my eyes on the door. Habit.
+- `6_moth.p` To someone they know: I am Sallow. In most towns that is enough to be chased. I learned to be fast before I learned to read.
+- `6_moth.d` To a friend: I count the ways out of every room. I did it when you came in. I will do it when I am sixty, if I am ever sixty, in a house of my own with the door barred.
+
+### Ned Gravel (The old gravedigger)
+*The burying*
+- `4_ned.h` To a stranger: I dug the graves here, before Wick.
+- `4_ned.p` To someone they know: I have buried half this town. I knew each of them. I dug every one to the proper depth.
+- `4_ned.d` To a friend: Now they are getting up. I put them down gently and I put them down right, and something has undone it. I cannot tell you how much I hate that. It is not fear. It is that the work was good.
+
+### Nettle (Herb-wife)
+*The Tuskwood*
+- `4_nettle.h` To a stranger: I grow things, and I sell them.
+- `4_nettle.p` To someone they know: Everything green in the Tuskwood passes through my hands. I have opinions about all of it.
+- `4_nettle.d` To a friend: The wood is going quiet at the north end. Plants I have picked for twenty years are not coming up. I have told nobody. I would have to say what I think is doing it.
+
+### Odda Coin-Purse (General Goods)
+*Your haggling*
+- `4_odda.h` To a stranger: I buy and I sell. I do not give things away.
+- `4_odda.p` To someone they know: I haggle as if my life depended on it. For a good many years it did.
+- `4_odda.d` To a friend: I was a widow at twenty with two children and a handcart. Every copper I did not win off someone was bread they did not eat. They are grown now and fed. I cannot stop. I have tried.
+
+### Old Hobb Allhands (Every trade, a little)
+*Your trades*
+- `4_hobb.h` To a stranger: I have done a little of everything.
+- `4_hobb.p` To someone they know: Smith, tanner, tailor, cook, brewer, scribe. I never stayed with one long enough to be good at it.
+- `4_hobb.d` To a friend: And one summer, an enchanter. I will not tell you what happened. A man lost the use of his hand. I have been useful to everyone since, in small ways, to make up a sum that does not get smaller.
+
+### Old Tusk (Retired beast-warden)
+*The beast-graves*
+- `4_tusk.h` To a stranger: I kept the beast-graves. Forty years.
+- `4_tusk.p` To someone they know: A boar did this to my arm. I was burying its mate. I did not blame it.
+- `4_tusk.d` To a friend: The Varr bury a beast as we would kin. I am not sure the city folk understand that we mean it. I talked to them as I dug. All of them. I miss the talking.
+
+### Old Wenlock (Lantern-bearer, retired)
+*The Lantern Guard*
+- `3_wenlock.h` To a stranger: I carried a lamp once. In the Guard.
+- `3_wenlock.p` To someone they know: I was a lantern-bearer in the Fourfold Guard. We kept the Kingsroad lit so that the dead would not walk it. I still check every lamp.
+- `3_wenlock.d` To a friend: There were sixty of us. I am the last who can still walk the road. When I go, nobody will know which lamps matter and which are only lamps. I have written it down. Nobody has asked to read it.
+
+### Osric Plumb (Master Builder, in dispute)
+*The eleventh tower*
+- `5_plumb.h` To a stranger: I have built eleven towers. Ten are standing.
+- `5_plumb.p` To someone they know: The eleventh came down. I will tell anyone that the stone was bad, and the stone was bad.
+- `5_plumb.d` To a friend: I knew the stone was bad. I was behind on the contract. Nobody was inside when it fell, and I have thanked the Four for that every morning for six years. It does not make me a builder again.
+
+### Quiet Tam (Keeper of the marsh lamps)
+*The marsh lamps*
+- `4_qtam.h` To a stranger: I keep lamps. In the marsh.
+- `4_qtam.p` To someone they know: I am Sallow. I keep the lamps where the witchfinders do not look.
+- `4_qtam.d` To a friend: Each lamp is for someone they took. I light forty-one. I knew thirty of them. The rest I light because somebody did, and I would want it done for me.
+
+### Sable (Keeps the Quiet Book)
+*The Quiet Book*
+- `6_sable.h` To a stranger: I keep the book. That is all I do.
+- `6_sable.p` To someone they know: Nobody here knows where I came from. I read every page before I write in it.
+- `6_sable.d` To a friend: I had a name before this. I wrote it on the first page, and then I wrote over it. If you find which page, you may ask me about it.
+
+### Sister Maren (Keeper of the Fourfold Law)
+*The Law*
+- `4_maren.h` To a stranger: I keep the temple, and the letter of the Law.
+- `4_maren.p` To someone they know: I keep the temple of the Four. People think the Law is a list of things forbidden. It is a list of what we owe each other.
+- `4_maren.d` To a friend: I hear what this town confesses. I know who is kind in secret and who is cruel in secret, and I must greet them all the same in the street. That is the hardest part of the vow. Nobody warned me.
+
+### Slag-Sister Onna (Kilnlands trader)
+*The cart*
+- `6_onna.h` To a stranger: I am a trader. Stuck, at present.
+- `6_onna.p` To someone they know: A full cart of kilnsteel and a shut pass. Every day here costs me.
+- `6_onna.d` To a friend: It is not my steel. I carry it for the kiln, on my name. If I come back without the price, I do not come back a Slag-Sister.
+
+### Teller Mott (Mott & Nephew, Bankers)
+*The bank*
+- `4_mott.h` To a stranger: I count coin. I have done it all my life.
+- `4_mott.p` To someone they know: Forty years at that counter. I remember every coin, and every man who tried to short me. It is not a gift. I cannot stop.
+- `4_mott.d` To a friend: I know to the copper what every family in Halwick is worth. I know which of them will not last the winter. I am not permitted to say, and I am not sure I am permitted to help. I do, a little, in the ledger, where no one looks.
+
+### Warden Ilse (Captain of the Watch)
+*The Watch*
+- `4_ilse.h` To a stranger: I keep the peace. Eleven years now.
+- `4_ilse.p` To someone they know: I have been Warden eleven years. I took it because the man before me was found drunk at his post, and somebody had to stand there.
+- `4_ilse.d` To a friend: I have forty people and four gates, and something is raising the war dead on the other side of all of them. I do not say that aloud in this building. I am saying it to you.
+
+### Wick Tallow (Gravedigger)
+*The graves*
+- `4_wick.h` To a stranger: I dig the graves. Someone must.
+- `4_wick.p` To someone they know: I took over from old Ned. Three lanterns, two shovels. I try to do it properly.
+- `4_wick.d` To a friend: I buried the wrong cat, once, and the town has not let it go. I do not mind. It is easier for them to laugh at me than to think about what I do the rest of the week.
+
+### Widow Harrow (Knows everyone's business)
+*The bench by the well*
+- `6_harrow.h` To a stranger: I sit by the well. I see who passes.
+- `6_harrow.p` To someone they know: I know everything that happens in the Vale. People think it is nosiness.
+- `6_harrow.d` To a friend: My husband died in the next room and I did not know until morning. I had not noticed he was ill. I notice everything now.
+
+### Ysa Marrow (Granny Wenlow's apprentice)
+*Granny Wenlow*
+- `4_ysa.h` To a stranger: I am learning herbs. From Granny Wenlow.
+- `4_ysa.p` To someone they know: She says I have the hands for it and the patience of a wasp. I have a crow, when he stays.
+- `4_ysa.d` To a friend: I am sixteen. She is the first person who has shouted at me because she thought I could do better. I would walk into a fire for that old woman, and she must never know.
+
+## The Choir line: what holds it together
+Twenty-five things hold it together. *What the town says* turns up in gossip after it breaks and never names the thing. *How it broke* goes in the journal at the end.
+
+### The hymn that closes the crypt (graves)
+- `choir.hymn.sign` What the town says: Somebody was humming up at the old graves last night. Only the first half of a tune, over and over.
+- `choir.hymn.how1` How it broke: Brother Ansel is dead. He was the only one who knew the hymn that closes the crypt.
+
+### The gravedigger (graves)
+- `choir.digger.sign` What the town says: There is fresh earth up at the graveyard and nobody has been paid to turn it.
+- `choir.digger.how1` How it broke: Wick Tallow is gone. Nobody reburies what the Choir dug up, and it does not stay down by itself.
+
+### The six that walk (graves)
+- `choir.six.sign` What the town says: Ned Gravel has started counting the graves in the morning. He counts them twice.
+- `choir.six.how1` How it broke (1): Ned Gravel is dead. Nobody else kept count of which graves were empty.
+- `choir.six.how2` How it broke (2): The six that Ned Gravel wanted put down were left walking. They have been joined by others.
+
+### The crypt under the graveyard (graves)
+- `choir.crypt.sign` What the town says: People on the north side say they sleep badly. They cannot say why. A sound, some of them think.
+- `choir.crypt.how1` How it broke: The Deacon was left to sing. Every night he sang, more came up.
+
+### The Choir's map (graves)
+- `choir.map.sign` What the town says: Somebody has been walking the fields with a paper in their hand, stopping at places where there is nothing to stop for.
+- `choir.map.how1` How it broke (1): You sold the Choir's map to Aurelian Gharro. It marks every old grave in the Vale, and he has buyers.
+- `choir.map.how2` How it broke (2): You gave the Choir's map to Sister Maren. She did not burn it. She has someone under one of the graves it marks, and she went to look.
+- `choir.map.how3` How it broke (3): Sister Maren had the Choir's map, and she is gone. Nobody knows where she kept it.
+- `choir.map.how4` How it broke (4): The Warden had the Choir's map, and she is gone. It was in her desk. The desk has been emptied.
+
+### The rites over the graves (graves)
+- `choir.ground.sign` What the town says: The candles in the temple were lit late on feast day. Only by an hour.
+- `choir.ground.how1` How it broke (1): Sister Maren is gone. Nobody has said the rites over the old graves since.
+- `choir.ground.how2` How it broke (2): The rites over the old graves are said by someone who no longer means them. Nobody asked her, so nobody knew.
+
+### The Ossuary seal (ossuary)
+- `choir.seal.sign` What the town says: The Watch is counting who was where on a certain night. They will not say which night.
+- `choir.seal.how1` How it broke: The seal on the Ossuary was broken and nothing was put in its place. Six nights is a long time for a door like that to stand open.
+
+### The die that strikes the coin (ossuary)
+- `choir.die.sign` What the town says: A child found a new coin in the road this morning. It is the wrong colour. Her mother took it off her and will not say where it went.
+- `choir.die.how1` How it broke (1): You sold the die to Aurelian Gharro. It strikes the dead into coin. He did not buy it to keep it idle.
+- `choir.die.how2` How it broke (2): You gave the die to Sister Maren to bury. She is missing someone. She struck one coin first, to see.
+- `choir.die.how3` How it broke (3): You gave the die to the Warden to break. She did not break it. She has a need you did not know about.
+
+### The tithe (ossuary)
+- `choir.tithe.sign` What the town says: A cart went north on the Kingsroad after dark, well laden, with its wheels wrapped in sacking.
+- `choir.tithe.how1` How it broke: The tithe was paid in full before anyone stopped it. The Gravelord has what he was owed from the Vale.
+
+### Bone coin in the tills (ossuary)
+- `choir.coin.sign` What the town says: Old Mott has been biting coins at the counter. He has not done that in thirty years.
+- `choir.coin.how1` How it broke: {name} has been passing bone coin across the counter, to cover a private need. It is in half the purses in Halwick now.
+
+### The breach in the old workings (ossuary)
+- `choir.mine.sign` What the town says: The well water tasted of chalk this week. It has cleared, mostly.
+- `choir.mine.how1` How it broke: The old workings broke through into worked bone, and nobody went down to see how far it ran. It ran under the town.
+
+### The Ossuary key (ossuary)
+- `choir.key.sign` What the town says: The chandler sold a quantity of wax to somebody who does not make candles.
+- `choir.key.how1` How it broke: {name} sold a wax print of the Ossuary key to people outside the walls.
+
+### The Shrine Road lamps (lamps)
+- `choir.lamps.sign` What the town says: The carter from Little Hollin came in at noon. He used to come in at dawn.
+- `choir.lamps.how1` How it broke: The Shrine Road stayed dark. Nobody relit the lamps, and the dead do not walk a lit road.
+
+### The lamp oil (lamps)
+- `choir.oil.sign` What the town says: The lamps on the square burn a little low. It is likely the wicks.
+- `choir.oil.how1` How it broke: {name} has been giving short measure on the lamp oil for months. The lamps that matter burn out before dawn.
+
+### The last lantern-bearer (lamps)
+- `choir.bearer.sign` What the town says: Somebody has moved a lamp post on the Kingsroad. Only by a few paces. It looks tidier.
+- `choir.bearer.how1` How it broke: Old Wenlock died without anyone learning which lamps matter and which are only lamps.
+
+### The woman with the lantern (lamps)
+- `choir.walker.sign` What the town says: In Little Hollin they have started leaving a place laid at table for someone. Nobody will say whose idea it was.
+- `choir.walker.how1` How it broke: A woman walks the Shrine Road at night with a lantern, looking for someone. Nobody asked her who. She is still looking, and she snuffs every lamp she passes.
+
+### The Warden's letter (lamps)
+- `choir.post.sign` What the town says: Dapple has been seen looking up into trees.
+- `choir.post.how1` How it broke: The autumn post sat in a hollow tree. One of the letters was for the Warden. It was a warning, and she never read it.
+
+### The North Gate (watch)
+- `choir.north.sign` What the town says: The armory inventory came out one short. It was put down to a miscount.
+- `choir.north.how1` How it broke: Master Terrothy was never found out. He left a second gate unguarded, on a night he was paid for.
+
+### The night gate (watch)
+- `choir.night.sign` What the town says: The dogs on the west side barked at the gate at two in the morning. Nothing was there when the lamp was brought.
+- `choir.night.how1` How it broke: {name} opens the gate at night, for coin. Not everything that came through it was alive.
+
+### The Watch's pay chest (watch)
+- `choir.pay.sign` What the town says: Two of the Watch were seen mending their own boots.
+- `choir.pay.how1` How it broke: {name} has been taking from the Watch's pay chest. Three guards went unpaid, and went home to their farms.
+
+### The Warden (watch)
+- `choir.warden.sign` What the town says: The Watch-house lamp was out by ten. It has never been out by ten.
+- `choir.warden.how1` How it broke (1): The Warden is gone. There is nobody left with the standing to shut all four gates at once.
+- `choir.warden.how2` How it broke (2): The Warden no longer acts on your word. When you came to her at the end, she had you shown out.
+
+### The Iron Company (watch)
+- `choir.company.sign` What the town says: The table by the fire at the Wrong Cat has been empty three nights running.
+- `choir.company.how1` How it broke: Captain Rook is gone, and the Iron Company with him. They were the only trained swords in the Vale that were not on a gate.
+
+### Who watches the graveyard (watch)
+- `choir.informer.sign` What the town says: A stranger bought a round at the Cat and asked nothing at all. Everyone remarked on how pleasant that was.
+- `choir.informer.how1` How it broke: {name} has been telling people outside the walls which nights the graveyard goes unwatched. It was only talk, they thought.
+
+### The Choir's offer (town)
+- `choir.grief.sign` What the town says: Someone has been leaving the house at night and coming home with mud on their shoes. Their family has decided not to notice.
+- `choir.grief.how1` How it broke: {name} went to the Choir. They were promised someone back. Nobody here had ever asked them who it was they had lost.
+
+### The one who knew (town)
+- `choir.witness.sign` What the town says: Somebody started to tell the baker something on Tuesday, and then bought a loaf.
+- `choir.witness.how1` How it broke: {name} knew about {name}, and said nothing, and nobody asked them.
+
+## Everything else written for the Vale
+In the order it sits in the code, file by file. Some lines are joined to others in play, so a line may start or end in the middle of a thought.
+
+### guide.js (36 lines)
+- `guide·bf5747` name: A Bad Night on the Kingsroad
+- `guide·15e838` 10: Break out of the cells under the old toll-house.
+- `guide·b26e83`: Halwick is through the gate. Find Warden Ilse, Captain of the Watch: she likes to know who is in her town.
+- `guide·002d55`: Tell Warden Ilse in Halwick that Gilt raiders are holding people under the old toll-house.
+- `guide·52dff0` 30: Read the Watch notice board in Halwick market. It is where paid work is posted.
+- `guide·1643b5` 40: Ask Marta Vane at the Wrong Cat what is going on in the Vale. Innkeepers hear everything.
+- `guide·60cb24` 50: Three people with trouble: the Hartleys at the farm north-east of town (turnips), Sister Maren at the temple (a delivery), and Wick, about the singing in the graveyard. Pick one.
+- `guide·ee1550` 100: I know my way round Halwick. The rest is up to me.
+- `guide·cd79f7`: Raiders are holding people under the toll-house
+- `guide·df680d`: Under the toll-house. A mile from my gate. I have ridden past it twice a week for eleven years.
+- `guide·4b1df2`: You broke out by yourself? Then you are either useful or lucky, and I can use either.
+- `guide·d3292e`: Take this. It is what the Watch pays for a raider camp found, and you found it the hard way.
+- `guide·e7d624`: If you want more of the same, the board in the market is where I post it. Read it.
+- `guide·dfdf7d`: I am new in Halwick
+- `guide·3d3a5b`: Then you will want to know three things. The passes are shut. The Law has four articles and I enforce all of them. And paid work goes on the board in the market.
+- `guide·8bbde8`: Read the board. Stay out of the Ossuary. We will get along.
+- `guide·9d023d`: What is going on round here?
+- `guide·882182`: Sit down, you look like you slept in a cellar. Three things, since you ask.
+- `guide·726778`: The Hartleys, north-east of town, lose a row of turnips every night and will pay to know what to.
+- `guide·c369ca`: Sister Maren at the temple wants a jar carried up to the hermit in the tower, and nobody else will go.
+- `guide·12b148`: And Wick the lamplighter swears there is singing in the graveyard after dark. Wick swears a lot of things. This one I believe.
+- `guide·1c1357`: Pick one. Or read the board again. Or sit here and drink, which also pays, though not you.
+- `guide·3e9183`: Notice boards
+- `guide·512757`: Tap a notice to take it. Bounties pay on proof; the Watch-house pays out. Every town has a board, and they change.
+- `guide·582ee3` text: Take your things back from the pegs
+- `guide·8c2b39`: The way out is past the Gaoler
+- `guide·1987a9`: The way down
+- `guide·d23bf4` text: Get the cell door open: pick it or force it
+- `guide·3150ab` text: Pull the lever to raise the gate
+- `guide·aa839d` text: Take the key from the plinth
+- `guide·528075` text: Unlock the door
+- `guide·f12e2b` text: Light every brazier
+- `guide·7401c3` text: Push the block onto the brass plate
+- `guide·3d8354` text: Find the way on
+- `guide·cddbb7` text: Nothing in hand. Notice boards have work
+- `guide·8300c2`: Following nothing. Tap the compass line again to pick a task.
+
+### tut.js (48 lines)
+- `tut·315a44`: <b>${t}</b>${x}<small>${G.touch ? 'Tap to put this away.' : 'Click to put this away.'} Hints can be turned off under System.</small>
+- `tut·d27d56`: Left thumb walks; drag anywhere else to look. They took your sword and your purse and missed the picks in your boot. Walk up to the cell door and use it: pick the lock, or put your shoulder to it.
+- `tut·e00ba5`: WASD walks, Shift runs, the mouse looks (click the view first). They took your sword and your purse and missed the picks in your boot. Walk up to the cell door and press E: pick the lock, or put your shoulder to it.
+- `tut·528c65`: Your kit is on the pegs. Take it back. The bag button opens your pack: tap a thing to wear it, use it or read about it. The chest is theirs. Help yourself.
+- `tut·ddaae1`: Your kit is on the pegs. Take it back (E). Tab opens your pack: click a thing to wear it, use it or read about it. The chest is theirs. Help yourself.
+- `tut·63c5c1`: Two of them, and they have seen you. Tap the red button to strike; keep tapping and each weapon plays its own string of blows, ending in a finisher. Hold it for a charged blow. Then pull the lever to raise the gate.
+- `tut·98cee0`: Two of them, and they have seen you. Left mouse or J strikes; keep striking and each weapon plays its own string of blows, ending in a finisher. Hold for a charged blow. Then pull the lever (E) to raise the gate.
+- `tut·421f24`: The spikes come in waves: watch one go round, then cross. The roll button gets you through a gap. The key on the plinth opens the door.
+- `tut·38abdb`: The spikes come in waves: watch one go round, then cross. R rolls. The key on the plinth opens the door.
+- `tut·e4a5e1`: Three cold braziers. There is flint and steel in your pack, and a fire spell works too. Walk up to each and light it; the gate opens when all three burn.
+- `tut·beaf2a`: A stone block and a brass plate. Walk into the block and keep walking: it slides one pace at a time. Put it on the plate.
+- `tut·c10b51`: The turnkeys' fire. Sitting by one mends you and passes an hour. The game saves by itself; System has "Save now". Read what is on the stand.
+- `tut·7db02c`: Plates in the floor fire darts along their row a moment after you step on them. Step off the line, roll, or hold the shield button.
+- `tut·6973f9`: Plates in the floor fire darts along their row a moment after you step on them. Step off the line, roll (R), or hold block (right mouse or K).
+- `tut·eb3e8f`: He has the way out behind him. A white flash over a head means a blow is coming; a red one means a heavy blow that breaks a held block. Roll at the last moment and the world slows for you. Raise the shield at the last moment and you turn the blow.
+- `tut·2b8ceb`: He has the way out behind him. A white flash over a head means a blow is coming; a red one means a heavy blow that breaks a held block. Roll (R) at the last moment and the world slows for you. Block at the last moment and you turn the blow.
+- `tut·90da42`: Empty pegs. You have everything.
+- `tut·6d7bb8`: Your own gear, and your ${st.gold} coin. They had not even split it yet.
+- `tut·d02a2c` title: The Cell Door
+- `tut·d73a21`: The frame shifts. That was loud. Again.
+- `tut·127536`: A hinge goes. Once more.
+- `tut·9d176f`: Gilt raiders took me on the Kingsroad, a mile short of Halwick. I am in a cell under the old toll-house. They have my sword and my purse. They missed the picks in my boot.
+- `tut·26997a`: I broke out of the cells under the toll-house. The Gaoler will not be keeping anybody else. Halwick is just up the road, and its Warden will want to hear about this.
+- `tut·9e61eb`: Daylight, and nobody behind you. Halwick is up the road.
+- `tut·31106f` title: The Kingsroad, after dark
+- `tut·ee28fb`: The line under the compass is what you are doing now, how far it is, and which way. A gold pillar of light stands on the spot. Tap the line to change which task you follow. Boards, innkeepers and anyone with a name have more.
+- `tut·c8bf2a`: Skills rise by being used, and enough of that raises your level. Sleep in a bed to take it: you choose what grows. The Skills page shows what each skill unlocks at 25, 50, 75 and 100.
+- `tut·83174d`: Shops shut, honest people go home, and other things come out. A torch or lantern in the off hand lights your way; an inn sells a bed.
+- `tut·88e620`: Drink a healing draught from the pack, or put one on a quick slot beforehand. Food mends slowly. Sleep mends everything.
+- `tut·bb36f5`: Drink a healing draught from the pack (Tab), or put one on a quick slot (1 to 6) beforehand. Food mends slowly. Sleep mends everything.
+- `tut·04c915`: A price on your head
+- `tut·4c24a5`: Somebody saw. Guards will stop you: pay, go to the cells, or run. The Warden at the Watch-house takes payment; a fence does not ask where things came from.
+- `tut·5ae08d`: Too much to carry
+- `tut·b072e4`: Over your limit you cannot run. Sell it, store it in a chest you own, or give it to a companion.
+- `tut·fc3ce4`: Places that go down are a string of rooms with one way through: fights, traps, a locked way on, a quiet room with a fire, and a guardian before the bottom. The chamber at the bottom has a door straight back outside, and after that the entrance takes you straight there.
+- `tut·507341`: Three ways in: the key, a lockpick (use the door or chest and the lock comes up), or hit it until it gives. Breaking is quick with an axe or hammer, loud, and a crime if the thing is somebody's. Houses have a front window that breaks, too.
+- `tut·b64596`: Buying and selling
+- `tut·cdbfe2`: Tap a thing to buy or sell one; the buttons at the top change that to five or fifty. Green arrows mark what is better than what you wear. Stolen goods only sell to a fence.
+- `tut·d413f0`: Attack throws it at whatever is in front of you; block or use sets it down. Thrown things hurt, and turn heads.
+- `tut·6d50d6`: Attack throws it at whatever is in front of you; block or E sets it down. Thrown things hurt, and turn heads.
+- `tut·cafce7`: You rolled at the last moment. While the world is slow, every blow is twice as fast and costs nothing: hit it as many times as you can.
+- `tut·4b7b8c`: Wearing thin
+- `tut·3e32ea`: Weapons and armour wear with use. Ruined gear does half its job. Any smith will mend the lot for coin; a whetstone or an armour kit mends some of it on the road.
+- `tut·96e706`: Trees grow back in five days. Firewood sells, burns, and builds. A hammer does the same to boulders; any blade clears bushes.
+- `tut·e1378b`: Mounds of turned earth are everywhere once you know to look. Most hold coin. Some hold better. A few hold whoever was buried with it.
+- `tut·e384bb`: A companion fights beside you, carries for you, and has opinions. Talk to them to trade gear, tell them to wait, or ask what is on their mind.
+- `tut·271b06`: The world moves
+- `tut·0f8f0b`: From here on the world does not wait. Boards and innkeepers have fresh work every day, towns are raided, and what you leave undone gets worse.
+
+### arrive.js (78 lines)
+- `arrive·9dd128` name: New on the Salt Coast
+- `arrive·042ccb` done: I know my way round Saltmarrow.
+- `arrive·55d669`: Saltmarrow is the walled town on the water. Lieutenant Aldo Prentice of the Admiralty stands at its gate and writes down everybody who comes over the pass.
+- `arrive·99e605`: Read the Admiralty Notices in Saltmarrow. Paid work on the coast is posted there.
+- `arrive·75d358`: Ask Brina Salt at the Salt Cellar what is going on. She hears every ship come in.
+- `arrive·3becdb`: Three people with trouble in Saltmarrow: Cobb Netter on the shore (fish), Mother Oona at the Chapel of the Tides (the drowned), and Tamsin Hook the chandler (something lost). Pick one.
+- `arrive·fc54e8` name: New in the Red Reach
+- `arrive·8d95e1` done: I know my way round Ironwater.
+- `arrive·eb027a`: Ironwater is the only town in the Reach with a law, and the law is Sheriff Cole Vantry. He will want a look at anybody new.
+- `arrive·adceb9`: Read the Combine Notices in Ironwater. The Combine pays for most things and posts them all.
+- `arrive·406aee`: Ask Dora Wicks at the Dry Well what is going on. A saloon hears it first.
+- `arrive·79aa79`: People with trouble in Ironwater: Dora at the Dry Well (her pump), Hix Morrow at the store (a wagon), Brann Coldiron the smith (ore), and the Sheriff has work for a stranger. Pick one.
+- `arrive·581df2` name: New in the Thornwild
+- `arrive·50d4ae` done: I know my way round Itzala.
+- `arrive·1fdaef`: Warden Kaya meets every boat at the Landing. Nobody goes up the road to Itzala without her say.
+- `arrive·b5ecd8`: Read the Temple Notices in Itzala. The temples post what they will pay for.
+- `arrive·572a6d`: Ask Zeli at the Green Cup in Itzala what is going on. She nurses half the town and hears from the other half.
+- `arrive·610532`: Three people with trouble in Itzala: Ama Netmender at the store (a letter home), Oro the smith (pelts), and Zeli herself (a fever). Pick one.
+- `arrive·d6bf2d` name: New in the Cinderlands
+- `arrive·82a42f` done: I know who is who in the Cinderlands.
+- `arrive·958db3`: The rock-folk of Cragholm are the nearest thing to neighbours here. Their chief is Gorrum.
+- `arrive·266d47`: Captain Maera Voss keeps the human survivors alive at Last Ember, west of Cragholm. She knows what needs doing.
+- `arrive·c1c863`: Forgemaster Thrain runs Deepforge, under the mountain to the north. The dwarves always have a plan, and work.
+- `arrive·ff07ef`: People with trouble in the Cinderlands: Forgemaster Thrain (star shards) and Captain Voss (ash hounds, once Last Ember is fed). Pick one.
+- `arrive·9eb21f` prentice: New over the pass
+- `arrive·f43332`: Name. Trade. Reason. ...I have written "traveller" three times. It will do.
+- `arrive·28108e`: The Admiral keeps this coast and I keep the Admiral's list. You are on it now. Stay on the right half.
+- `arrive·33ac5f`: If you want paying, the Admiralty Notices are in the square. If you want trouble, you will not need a notice.
+- `arrive·9d023d` brina: What is going on round here?
+- `arrive·6691e5`: On this coast? Fish, salt and the dead, in that order. Sit down.
+- `arrive·9cc971`: Cobb Netter on the shore has a problem with fish. I know. A fisherman. Ask him.
+- `arrive·08e587`: Mother Oona at the Chapel buries sailors, and lately she has had to do some of them twice.
+- `arrive·a0f6ee`: And Tamsin Hook the chandler has lost something and will not say what, which means it is worth something.
+- `arrive·fefadc` vantry: I am new in Ironwater
+- `arrive·425bd7`: Then here is all of it. The water belongs to the Combine. The badge belongs to the Combine. I belong to myself on Sundays.
+- `arrive·ed0804`: Do not draw in the street, do not ask about Deepcut, and pay for what you drink. The board by the well has work.
+- `arrive·42868b`: In Ironwater? Thirst. I sell the cure, when the pump works.
+- `arrive·82dbb4`: Hix at the store has a wagon stuck out in the scrub with things chewing on it.
+- `arrive·e2a8ba`: Brann the smith is in a mood about the ore from Deepcut. Brann is in a mood about most things, but this one has legs.
+- `arrive·ccab1c`: And the Sheriff will pay a stranger for work his deputies are too well known to do.
+- `arrive·a752c0` kaya: I am new here. Where do I start?
+- `arrive·5847fd`: You start by doing as you are told, which is the same place everybody starts.
+- `arrive·1fcc3d`: The road goes to Itzala. The temples post what they want on the board there. Read it before you touch anything.
+- `arrive·3d6419`: If you are still alive by evening, the Green Cup will sell you something that tastes like leaves.
+- `arrive·ad6abc`: Sit. You have the look. Everybody from upriver gets the look in the first week.
+- `arrive·c44b0c`: Ama at the store came from your Vale twenty years ago and has finally written home. She needs somebody going that way.
+- `arrive·ea591b`: Oro the smith wants pelts, and what has the pelts wants Oro.
+- `arrive·6c4c67`: And I have a fever ward full of people who drank the river. I need moonmoss. I always need moonmoss.
+- `arrive·358480` gorrum: Who should I know here?
+- `arrive·3ca579`: Soft-skin wants names. Good. Names are stone.
+- `arrive·b76559`: West: Last Ember. Soft-skins like you, under Captain Voss. She is hard, for a soft thing.
+- `arrive·51ece6`: North, under the mountain: the beards. Thrain. He will give you work before he gives you his name.
+- `arrive·bb55a5` voss: Gorrum sent me
+- `arrive·7bae86`: Did he. Then you can carry, or fight, or both. We are short of all three.
+- `arrive·79a38c`: Thrain at Deepforge wants things fetched that fall out of the sky. Start there if you like your errands strange.
+- `arrive·a40fc1`: My errands are plainer. Ask me again when there is food in the pot.
+- `arrive·0d2e5a` thrain: Voss says you have work
+- `arrive·cb7567`: Voss says a great deal. This time she is right.
+- `arrive·7c6014`: I am Thrain. I temper blades with what falls from the sky, and I am out of sky. Ask me what a stranger can do.
+- `arrive·1207d7`: Every town has a board
+- `arrive·621142`: Notice boards work the same everywhere: tap a notice to take it. Each land's board has its own work.
+- `arrive·721e32`: ${A.name}. The line under the compass shows where to start; tap it to follow something else.
+- `arrive·e27f00` name: The Camp behind the Cells
+- `arrive·a75209` 10: The cells under the toll-house belonged to the Gilt raiders. Their camp is in the east hills, south of the Coast Road, and Raid-Captain Sorrel Gilt runs it. Warden Ilse wants the camp broken and Sorrel dead or in irons. Dead is easier to carry.
+- `arrive·30579c` 20: Sorrel Gilt is dead. She had a bill of sale on her, for the people in the cells. Warden Ilse should see it.
+- `arrive·9ece30` 100: The Gilt camp is broken. The people in the cells were being sold to somebody who digs in the old graveyard after dark.
+- `arrive·bd0351`: What about the people who locked me up?
+- `arrive·97daa3`: The Gilt. Raiders, slavers when the price is right. The toll-house was their larder, and you have emptied it. They will fill another.
+- `arrive·d968d6`: Their camp is in the east hills, south of the Coast Road. A palisade, a dozen blades, and a captain called Sorrel Gilt who is better than all of them together.
+- `arrive·49c4ac`: I have six in the Watch and four of those are asleep. You have already walked out of her cells. Go and walk into her camp.
+- `arrive·dedbb6`: Bring me whatever she carries. Raiders do not keep people for company. Somebody was buying.
+- `arrive·5d90d9`: Sorrel Gilt carried a bill of sale. The Warden in Halwick would want to see it.
+- `arrive·40d839`: Sorrel Gilt is dead. She had this on her
+- `arrive·ae4a22`: ...A bill of sale. Eleven names. I know four of them. They went missing off the Kingsroad this spring and I wrote "wolves" in the book.
+- `arrive·fb9c06`: "The old graves, after dark, to the Deacon's people." There is no Deacon in Halwick. There is a graveyard, and Wick has been telling me for a month that it sings.
+- `arrive·d827f2`: I owe Wick an apology and you a purse. Take the purse. Wick can wait.
+- `arrive·3aac9d`: Go up to the old graves after dark and see who is taking delivery. Carefully. I would rather not write "wolves" again.
+- `arrive·6e7aa8`: Warden Ilse read Sorrel's bill of sale. The people in the cells were being sold to "the Deacon's people", at the old graveyard, after dark.
+
+### quests.js (853 lines)
+- `quests·41ff94`: ${QD[id].name}: journal updated
+- `quests·fcbf01`: You again. Fine.
+- `quests·7304c8`: I have nothing to say. The rolls were in perfect order.
+- `quests·fc6500`: Guild business? I do all of it. Officially, now.
+- `quests·f9f6ae`: I slept. Eight hours. I had forgotten what it is like.
+- `quests·edb444`: Edwin was right. Thirty years, and it took a clerk to see it.
+- `quests·e2d06b`: Not a row missing in days. I almost miss the coppers.
+- `quests·fa1390`: It has gone quiet under the crypt. I do not know where to dig now.
+- `quests·edea39`: No singing last night. I slept with only the one lantern lit.
+- `quests·d1d696`: Every lamp to Hollin, lit. Count them yourself. I have. Twice.
+- `quests·0948b3`: I know who has the die. I know who sold it. We are not friends.
+- `quests·e56a0d`: The pass stays shut. Thanks to you, I know why.
+- `quests·2f8ac9`: My favourite employee. Do not tell the others.
+- `quests·88d7b1`: It is under the floor. I check, some nights. It is still there.
+- `quests·ca37aa`: The Wrong Cat's cellar goes down further than the inn does. Bryn Holloway knows how far.
+- `quests·3552af`: The Warden broke something on her own anvil last week and has been almost cheerful since.
+- `quests·fb305d`: Sister Maren had the temple floor up. She will not say what went under it.
+- `quests·dae330`: Gharro is paying his people double. In bone.
+- `quests·8ac693`: The lamps on the Shrine Road stay lit now. Nobody in Hollin will say why. They smile, though.
+- `quests·2db7e8`: Old Mother Bristle walked back into the Weald with a piglet behind her. The Varr are saying a name. Yours.
+- `quests·df81ca`: Tally is in the cells. Pim has his desk and has found four hundred mistakes.
+- `quests·7c9b4f`: The Waste has gone quiet. Nobody trusts it, but nobody has been chased across it either.
+- `quests·6766cb`: Somebody broke the seal on the Ossuary. The Watch is counting who was where.
+- `quests·80ca5d`: No singing in the graveyard this week. Wick has put two of his lanterns away.
+- `quests·043ff3`: Somebody bought the widow's cottage in Hollin. Paid in coin. Real coin.
+- `quests·15b1d1`: There is a killer about. People are bolting doors that never had bolts.
+- `quests·4bf3af`: I hear the cells had a guest. I hear it was you.
+- `quests·2d99ec`: You keep paid company these days. Mind who pays them next.
+- `quests·9c28f9`: People step off the road for you now. Had you noticed?
+- `quests·9f7d09` text: With ${q.lost} dead, that is the end of it.
+- `quests·9556f6`: I came up the Kingsroad to Halwick with thirty coin and no particular plans.
+- `quests·64000a`: Halwick is through the gate ahead.
+- `quests·40ca96`: Left thumb walks. Drag to look. Tap a name to use it.
+- `quests·1fa61c`: WASD to walk. Click the view to look. E to use. Tab for your pack.
+- `quests·3152d0` name: The Singing in the Graveyard
+- `quests·c3809a` 10: Wick Tallow hears singing in the Old Graveyard after dark and will not look. Be there between nine at night and four in the morning.
+- `quests·f6bddc` 20: Grey robes, shovels and a hymn. The Pale Choir is digging up the war dead. Stop them, rob them or hear them out: one of them, Brother Ansel, looks more frightened than devout. Wick, the Warden and Sister Maren would each want to know.
+- `quests·696eda` 30: The diggers answer to a Deacon who sings the dead up from a crypt under the graveyard. The crypt is locked. Wick, the Warden or Sister Maren should hear of it.
+- `quests·e1d0b0` 40: Go down through the Old Crypt in the middle of the graveyard and deal with the Deacon.
+- `quests·f2a798`:  The door is locked: Wick and the Warden keep keys, Brother Ansel carries one, and it is not much of a lock.
+- `quests·786ef5` 50: The Deacon is dead. He carried a key, and his coffer stands in his hall. It may say who he dug for.
+- `quests·e24251` 60: The Choir's map marks every old grave in the Vale, and the Ossuary in red: "for the Gravelord". The Warden should see it. So should Sister Maren. Aurelian Gharro would pay for it never to be seen.
+- `quests·29043e`: I sold the Choir's map to the Gilded Hand. It will not stay lost forever.
+- `quests·ff4ebd`: Sister Maren has the Choir's map. The Ossuary is next on it, in red.
+- `quests·f167c1`: The Warden has the Choir's map. The passes stay shut, and the Ossuary is next on it, in red.
+- `quests·056b6b`: After dark. Up at the old graves. Three or four voices, and shovels.
+- `quests·d85d39`: I have three lanterns and I am still not going to look. Would you look?
+- `quests·74351b`: What are you doing here?
+- `quests·852040`: Digging. The map says where. The Deacon sings them up and they walk east.
+- `quests·1bbcbd`: They said the Mother gives them back. I only want the one.
+- `quests·61fe25`: Where is this Deacon?
+- `quests·98c189`: Under the old crypt, in the middle. I have a key. I am not supposed to give anyone the key.
+- `quests·c486ff` t: Give it to me. (Speech ${R.sk('speech')})
+- `quests·5a9a50` lines: ...Take it. If my brother is down there, tell him I looked.
+- `quests·3d6e45` lines: I cannot. He would know.
+- `quests·f87b3c` t: Twenty coin for it.
+- `quests·f55678` lines: You do not have twenty coin. Neither do I. That is why I dig.
+- `quests·ba0d3a` lines: It is not as if they pay us.
+- `quests·c2968f`: Is the Choir hiring?
+- `quests·2731d4`: The Choir takes anyone who digs. Wear the grey. Do not speak to the Deacon unless he sings at you first.
+- `quests·029440`: I told Brother Ansel I would dig for the Pale Choir. In grey wool they take me for one of their own.
+- `quests·91a9e0`: About the singing
+- `quests·863b72`: Digging them up? The ones I buried? I did those properly!
+- `quests·eab138`: There is an old crypt in the middle. I keep it locked. Here. I do not want to know.
+- `quests·1c0884`: Grave-robbers at the Old Graveyard
+- `quests·dea05a`: The Pale Choir. First article. Inside my Vale.
+- `quests·7f2179`: There is a crypt under those graves. If they have a singer down there I want him stopped. This is the evidence-room key. You are deputised. Do not make me regret it.
+- `quests·5aeb2c`: The dead are being dug up
+- `quests·53b9b4`: The dead shall stay dead. It is not a suggestion.
+- `quests·a61bd4`: Take this with you. The light turns them. The crypt is locked; Wick keeps the key, and so does the Warden.
+- `quests·d2f850`: I need the crypt key
+- `quests·efc895`: It hangs by the door of the hut. No. Here. I do not want to know.
+- `quests·fcfde7`: The evidence-room spare. Bring it back. You will not bring it back.
+- `quests·51b91c`: The Choir's map
+- `quests·e1ab9a`: Every grave in the Vale. And the Ossuary, in red.
+- `quests·126fe6`: "For the Gravelord." So that is who pays in bone.
+- `quests·b0d984`: The passes stay shut. You have done the Watch a service.
+- `quests·e57508`: The Warden has the Choir's map. Someone called the Gravelord is buying the war dead.
+- `quests·3c8e62`: Red ink. They always use red.
+- `quests·46eec8`: The Ossuary is a war ruin. The third article sealed it. If the Choir wants it open, then it must stay shut.
+- `quests·a8fdd2`: You carried this out of the dark. Carry this, too.
+- `quests·aa5256`: Sister Maren has the Choir's map. Someone called the Gravelord is buying the war dead.
+- `quests·d665c7`: A map you might want
+- `quests·daf4b2`: Ah. That. My employers would rather that stayed lost.
+- `quests·460ea5`: Three hundred coin, and you never saw it. The Hand remembers its friends.
+- `quests·1f7243`: I sold the Choir's map to Aurelian Gharro. He pays in ordinary coin. His employers do not.
+- `quests·fed2a5` name: When the Lanterns Go Out
+- `quests·53aaf4` 20: The Shrine Road is lit again. Tell Old Wenlock.
+- `quests·28b5bb` 30: Somebody snuffs the lamps night after night. In Little Hollin they talk about a woman with a lantern who walks after dark, looking for someone.
+- `quests·4aac4b`:  Her man Tobias never came back from the war. Her cottage is the shut one on the west side. Something of his may still be in it.
+- `quests·d78d3d`:  Ask the villagers.
+- `quests·7165cf`:  Plain steel passes through her; a spell, silver or a rune-cut blade does not.
+- `quests·a435f4`: The Lantern Widow has her husband's tag, and has stopped walking. Tell Old Wenlock.
+- `quests·0ca129`: The Lantern Widow will put out no more lamps. Tell Old Wenlock.
+- `quests·82764e` 100: The Shrine Road stays lit.
+- `quests·9bd66f`: The lamps on the Shrine Road
+- `quests·ecb9a5`: Out again. Every lamp from the west gate to the Hollin bridge.
+- `quests·8774c3`: I would go myself. My knees have opinions. Take a torch and put them right.
+- `quests·8827da`: The lamps are lit
+- `quests·20dd51`: Good. Good. A lit road is a promise.
+- `quests·9c3d34`: They do not go out by themselves. In Hollin they will tell you about a woman with a lantern of her own. Find out what she wants.
+- `quests·fe70cf`: Iron will pass straight through her. Light will not. Nor will silver, nor a rune.
+- `quests·a62d61`: The woman with the lantern
+- `quests·d5bf1f`: Her man Tobias went to the last war and did not come back. Her cottage is the shut one, west side. Nobody goes in.
+- `quests·274947`: She puts the lamps out so she can see her own. That is what my gran said.
+- `quests·4f5494`: The Lantern Widow
+- `quests·efad9e`: You gave her the tag. She stopped.
+- `quests·1e5596`: That is the work. Not the mace. That.
+- `quests·03554d`: Put down. Well. It needed doing.
+- `quests·e21610`: I would have liked to know her name.
+- `quests·1a3e5f` 10: Something takes a row of the Hartleys' turnips every night. Watch the field after dark. Mind the scarecrow.
+- `quests·ffabcd` 20: A Sallow woman called Nessa is living on stolen turnips. She leaves a coin when she has one. What becomes of her is up to me.
+- `quests·242758` 30: Nessa is ${flag('nessa') === 'dead' ? 'dead' : flag('nessa') === 'watch' ? 'the Watch's problem now' : flag('nessa') === 'granny' ? 'with Granny Wenlow, past Little Hollin' : 'on her way to the marsh lamps, far to the south-west'}. Goodwife Hartley is owed some kind of answer.
+- `quests·7a392c` 100: The Hartley turnips are left alone.
+- `quests·9ef5a7` bio: Woke up free a hundred years ago. Has been walking since.
+- `quests·17df07` greet: Sorry. Sorry. I will put it back.
+- `quests·06c2dd`: Please do not shout.
+- `quests·61dfd8`: A row a night. Whole plants. And a copper left in the dirt, twice.
+- `quests·972b0d`: Rabbits do not pay. Sit up and see what does.
+- `quests·84c131`: Those are not your turnips
+- `quests·e53e89`: Sorry. I leave a coin when I have one. I have not had one in a while.
+- `quests·a708be`: They burn us in the east. I walked until nobody was looking.
+- `quests·8b4c0e`: What am I to do with you?
+- `quests·0656a4`: Whatever you like. People usually do.
+- `quests·718c36` t: There are lamps in the marsh. A man called Tam keeps them.
+- `quests·32c4b9` lines: Lamps. Ours? ...Which way is south?
+- `quests·44f858` t: Granny Wenlow, past Little Hollin, could use hands.
+- `quests·18f322` lines: Would she have me? I can dig. I am very good at digging.
+- `quests·bd0ede` t: The Watch will hear of this.
+- `quests·5af98e` lines: Then I had better be gone before they do.
+- `quests·83482e`: About your turnips
+- `quests·92802e` t: A hungry woman. She is gone now. She was sorry.
+- `quests·2bad14` lines: Hm. She could have asked. I would have said no, mind. But she could have asked.
+- `quests·6a62c5`: Here. For your trouble.
+- `quests·c835aa` t: Rabbits. Big ones.
+- `quests·da0ed6` lines: Rabbits that pay in copper. I see. Here is your coin. I did not hear the rest.
+- `quests·ec5a5d`: A woman called Nessa
+- `quests·067964`: She came in out of the dark. She is asleep. First time in a year, she says.
+- `quests·0eaa3b`: Take this. We do not forget.
+- `quests·e1bfc5`: Your new help
+- `quests·7ada9d`: The pale girl? Digs like a badger and does not talk. Best help I have had in forty years.
+- `quests·a287ec`: You sent her. So. Sit. I will show you something.
+- `quests·129052`: A Sallow in the Hartley field
+- `quests·531814`: The Law has no clause for them. The witchfinders wrote their own. I do not send for witchfinders.
+- `quests·b790a9`: She is gone? Good. Here. Do not bring me another.
+- `quests·019562`: Old Greymane
+- `quests·5a4ae6`: The oldest wolf in the Vale. Dens in the south-east wood. Sixty coin.
+- `quests·3dbd12`: Old Mother Bristle
+- `quests·3c4e0c`: A great sow in the Tuskwood, south-west, looking for her boy. Fifty coin.
+- `quests·26a826`: Mister Tatters
+- `quests·346664`: A scarecrow that walks. Hartley field, north-east of town, after dark. Fire helps. Forty coin.
+- `quests·f41ae9`: Raid-Captain Sorrel Gilt
+- `quests·17bcec`: Leads the Gilt raiders from a camp in the east hills. A hundred and fifty coin.
+- `quests·45038a` 20: ${name} is dead. The Warden pays at the Watch-house.
+- `quests·0d052b`: She went home with her boy. Nobody pays for that.
+- `quests·878f91`: Dead? You are sure. Good.
+- `quests·ff1099`: The Watch pays its debts.
+- `quests·84d543`: Tap to take the notice.
+- `quests·d22465`: Dead. Collect from the Warden.
+- `quests·c5fd57` text: ${S.bounty} coin. The Warden has a list, and you are most of it. Pay at the Watch-house, or be fetched.
+- `quests·517c34` title: BY ORDER OF THE WARDEN
+- `quests·4797c5` text: The four passes are shut until further notice. The Ossuary is sealed under the third article of the Fourfold Law. Stay out of it. Ilse.
+- `quests·ea13f4` name: Jam for a Hermit
+- `quests·fcc616` 10: Carry Sister Maren's jar of jam to the hermit Harron Ashlar, in the tower on the crag east of Halwick.
+- `quests·727a15` 20: Harron took the jam and called it adequate. Tell Sister Maren.
+- `quests·fcd43c` 100: Delivered. He let me stay.
+- `quests·c6dcf8`: Anything need carrying?
+- `quests·d825b8`: There is a hermit on the east crag. A jar of jam, every solstice. He has never once said thank you.
+- `quests·ac43bf`: It is past the solstice. I have been busy. Take it up for me.
+- `quests·0aad5b`: Jam, from Sister Maren
+- `quests·f5922c`: Put it on the shelf. Not that shelf.
+- `quests·70f042`: Tell her it was adequate. Do not tell her I said adequate.
+- `quests·eb5109`: He said it was adequate
+- `quests·f226c4`: Adequate. From him that is a sonnet.
+- `quests·30b56a` name: Socks and Spellbooks
+- `quests·d5bb19` 10: Gilt raiders took a carter's load that held Harron Ashlar's notes on stone. Raid-Captain Sorrel Gilt keeps whatever looks valuable. Their camp is in the east hills, south of the Coast Road.
+- `quests·f8fe5a` 20: I have Harron's notes. He will want them back.
+- `quests·de2085` 100: Returned. He taught me what was in them.
+- `quests·567ee1`: Would you teach me?
+- `quests·b8456f`: I might. Raiders took a carter's load last month. My notes on stone were in it. They cannot read them. That is not the point.
+- `quests·a79916`: Bring them back. Then ask me again. I sell and I teach in the meantime, if you must.
+- `quests·080fe5`: Your notes on stone
+- `quests·2a573b`: Dog-eared. Somebody has been sitting on them.
+- `quests·2df6b0`: Sit down. Stone listens, if you speak slowly. Like this.
+- `quests·83490b` name: Wolves at the Sty
+- `quests·67fcc1` 10: Wolves come to Ned Barrow's sty after dark, east of his farm on the Shrine Road. Be there at night.
+- `quests·6e3c88` 20: The wolves are dead. Tell Ned Barrow.
+- `quests·6ce080` 100: The pigs sleep.
+- `quests·895636`: Wolves at the sty
+- `quests·dd4215`: Two of them, most nights. I have a hoe. They have teeth. You see the problem.
+- `quests·3e1d5d`: The wolves are dead
+- `quests·29322d`: Both? You are worth more than my fence. Take a ham. Take two.
+- `quests·3fbbc3` name: The Second Ledger
+- `quests·db2036` 10: Edwin Marsh thinks Clerk Tally skims the guild dues. Proof would be a second ledger. Tally keeps one drawer in the Registrar's office locked, and its key in his pocket. Edwin is frightened. This may not keep.
+- `quests·532717` 20: I have Tally's second ledger: every tenth crown of the guild dues, sent east to the Pale Choir. Edwin wants it. Tally would pay to have it back.
+- `quests·6542c2`: Edwin Marsh was found dead in the lane behind the bank. I still have the ledger. The Warden should see it.
+- `quests·86ffe2`: Edwin Marsh was found dead in the lane behind the bank. Nobody asked him what he knew in time.
+- `quests·24f8a0`: I sold Tally his ledger. The dues keep going east.
+- `quests·c4d15b`: Clerk Tally is in the cells, and Junior Clerk Pim has his desk.
+- `quests·8e8b57`: If there were a second ledger. Tally keeps one drawer locked. I am a bank clerk. I do not open other people's drawers.
+- `quests·674cad`: You look like someone who might.
+- `quests·36cb6f`: Tally's second ledger
+- `quests·141123`: Every tenth crown. For years. To the Choir.
+- `quests·1705be`: I will take this to Mott, and Mott will take it to the Warden. Thank you. I can sleep.
+- `quests·54b490`: Clerk Tally was marched to the cells. Every tenth crown of the guild dues went to the Pale Choir "for the Deacon's work".
+- `quests·78ed94`: I have your second ledger
+- `quests·8e406f`: ...How much.
+- `quests·f596af` t: A hundred and fifty.
+- `quests·a2f5d4` lines: Take it. You were never here. I was never here.
+- `quests·355f3c` t: It is not for sale.
+- `quests·399d0f` lines: Then we have nothing to discuss. Perfect order. Good day.
+- `quests·be6d15`: Edwin Marsh, and Tally's ledger
+- `quests·7ff98d`: A clerk dead inside my walls. And you had this.
+- `quests·3cdaf1`: Tally. Guards! ...You could have brought it sooner.
+- `quests·91f4c1` name: A Charm for the Doors
+- `quests·2fb584` 10: Granny Wenlow needs five gravebloom for charm bags. It grows on old graves and out in the Grey Waste, pale blue.
+- `quests·6c3d6c` 20: Take Granny's charm bags to Mayor Pell in Little Hollin.
+- `quests·486c00` 100: Every door in Little Hollin has a charm on it.
+- `quests·e820d6`: Need anything fetched?
+- `quests·79f69d`: Gravebloom. Five. Pale blue, grows where people are buried. Hollin wants a charm on every door and I am not walking to the graveyard at my age.
+- `quests·52c45a`: Five gravebloom
+- `quests·e0288b`: Fresh. Good. Sit. No, do not sit, take these to Dobbin before he writes me another letter.
+- `quests·b15b5f`: Granny's charm bags
+- `quests·5c1ae3`: Charm bags! Yes! One for every door! Yes! I shall write to thank her. Six pages, at least.
+- `quests·fa5ed1` name: A Loaf of Cold Air
+- `quests·0aa18c` 10: Carry a ghost loaf from Haskett the Miller to Mrs. Gubbins at the old schoolhouse in Little Hollin.
+- `quests·616225` 20: Mrs. Gubbins says the crusts are see-through. Tell Haskett.
+- `quests·c6acbd` 100: The dead of Little Hollin are still not speaking, but they are eating.
+- `quests·97db60`: An errand for a dead man?
+- `quests·e1fa2b`: Would you? Mrs. Gubbins at the schoolhouse. We have not spoken since I died. Before that, either. Take her a loaf.
+- `quests·17e95b`: A loaf, from Haskett
+- `quests·6a7e97`: From the miller. Hmph.
+- `quests·86c0e1`: Tell Haskett his crusts are see-through. They always were.
+- `quests·28f5a2`: You carried it without dropping it. Sit. I will teach you to be quiet. It is the only lesson that ever took.
+- `quests·89f71e`: She says the crusts are see-through
+- `quests·7240e9`: Ha! She ate it, then. She would not know otherwise.
+- `quests·0bf55e`: Take two. No, they do not go stale. Nothing here does.
+- `quests·d23e21`: The empty cottage
+- `quests·01f446`: The widow's? Nobody has wanted it in a hundred years. Yes! I mean: five hundred coin, and I shall write it in the book.
+- `quests·ea1e48`: It has a hearth, a bed and a chest. The roof is mostly a roof.
+- `quests·fd2efe` t: Five hundred coin.
+- `quests·9f6210` lines: Five hundred. I am sorry. I did count twice.
+- `quests·27cbc8`: I own a cottage in Little Hollin: the widow's, on the west side. Mayor Pell wrote it in the book. What I leave there stays there.
+- `quests·3c4c95` lines: Yes! Welcome to Little Hollin! I shall write to everyone. There are eleven of us.
+- `quests·9f9687`: I have the striped piglet. Old Mother Bristle keeps a wallow deep in the Tuskwood, to the south-west. Walk in slowly.
+- `quests·cda82f`: A striped piglet in Ned Barrow's sty, on the Shrine Road, is Old Mother Bristle's last farrow. Buy him, beg him or lift him out, and take him back to her wallow in the Tuskwood.
+- `quests·8e7acf` 20: Old Mother Bristle has her boy, and the two of them have gone back into the Weald. Uln, at the Varr camp by the west pass, will want to hear it.
+- `quests·68ee0c` 100: The Weald owes me a hunt.
+- `quests·d7b79a`: Her last farrow. Striped. Somebody on your Shrine Road has him in a sty with the pink ones.
+- `quests·8fa1bd`: Bring him back to her and she goes home. Kill her, and you answer to the Weald.
+- `quests·ca3cbc`: The striped piglet
+- `quests·223d8f`: Found him in the wood. Finders, keepers. He bites.
+- `quests·e872a3`: Twenty coin and he is your problem.
+- `quests·67f142` t: Twenty coin.
+- `quests·737d17` lines: Twenty. You have not got twenty.
+- `quests·af7dbc` lines: Mind your fingers.
+- `quests·d7d9aa`: She has her boy
+- `quests·285875`: Then she is gone home, and the Weald owes you a hunt.
+- `quests·23dd1d`: Take this. It was my mother's. It has never missed anything it was pointed at with patience.
+- `quests·a16b56` name: The Third Article
+- `quests·b4e0c7` 10: Bone coins. The Choir is paid in them, the guild dues went east for them, Gharro takes his wages in them, and the old mine broke into worked bone. It all runs to the Ossuary, north of the graveyard on the Kingsroad, which the Warden sealed under the third article. The Warden, Sister Maren and Aurelian Gharro will each have a view on opening it.
+- `quests·da17d0` 20: Somebody is striking bone coins inside the Ossuary.
+- `quests·400367`:  The door wants a key, or a master's hand with a pick. The Warden has a key. So, it turns out, does Gharro.
+- `quests·6427be` 30: I have the die that strikes the coins. The tithe book beside it says the dead of the Vale are struck into coin and sent north under the pass, to someone called the Gravelord. The Warden would break the die. Sister Maren would bury it. Gharro would buy it.
+- `quests·9b2dc0`: I sold the die to the Gilded Hand. The coins will keep coming, and I am rich, for now.
+- `quests·c0dfe3`: Sister Maren buried the die under the temple floor. The pass stays shut. Whoever is north of it is still owed.
+- `quests·e7db23`: The Warden broke the die on her own anvil. The pass stays shut. Whoever is north of it is still owed.
+- `quests·892fc9`: They spend. That is all I ask of a coin.
+- `quests·d53147`: They come out of the ground north of the graveyard. Everybody knows that. Nobody says it.
+- `quests·61381d`: The third article says it stays sealed. It does not say who checks the seal.
+- `quests·9b84eb`: Someone has been in since I locked it. The hinges are oiled. I cannot go: I am the Watch. You are not. Not on paper.
+- `quests·76e206`: Here. If anyone asks, you stole it.
+- `quests·e6731f`: I have had a key for a year, and not the nerve.
+- `quests·07e2cc`: My employers do not want the mess down there. They want the die. Bring it to me and you need never carry your own bags again.
+- `quests·b993da`: The third article is the one I like least. Sealed things rot.
+- `quests·2c3472`: If you go down, go lit. And take these.
+- `quests·40b3fc`: The coin die
+- `quests·b95679`: A crowned skull. Struck in my Vale, under my seal.
+- `quests·497837`: "The seal was cheap." Then somebody on my gate sold a night. I will find out which.
+- `quests·152307`: Hold it on the anvil. No. I will do it.
+- `quests·4df89d`: The Warden broke the coin die. Someone called the Gravelord, north of the pass, is still owed his tithe.
+- `quests·03056d`: One coin for one voice. I have read worse scripture, but not much.
+- `quests·5e5fd3`: It goes under the temple floor, where the Four can sit on it.
+- `quests·fdfee5`: You did what the Law could not. Kneel. No. You do not have to kneel.
+- `quests·0240ce`: Sister Maren buried the coin die under the temple. Someone called the Gravelord, north of the pass, is still owed his tithe.
+- `quests·605951`: There it is. Smaller than I imagined. Most things are.
+- `quests·43a753`: Nine hundred, as promised. Do not look at me like that. Somebody was always going to hold it.
+- `quests·8e1efa`: I sold the coin die to Aurelian Gharro. The Hand will keep the press turning.
+- `quests·fed1e6` name: Dead Letters
+- `quests·0ae81b` 10: Dapple's autumn post is in the Hollow Oak, west in the Tuskwood, along with a pony called Wednesday. The door is webbed shut. Webs burn.
+- `quests·ad9f9c` 20: I have the autumn post: five letters, for Hetta Coalhand, Mayor Pell, Granny Wenlow, Harron Ashlar and the Warden. ${postLeft()} still to hand over. Nobody has said I cannot read them first.
+- `quests·23b9ac` 30: Every letter is where it was going, or somewhere. Dapple, by the Halwick stable, should hear it.
+- `quests·363610`: The post got through. Most of it.
+- `quests·5d53cf`: The post got through. Dapple rides me anywhere for nothing now, and Thursday is mine to take out whenever I like.
+- `quests·0c564f`: Is the post late?
+- `quests·774d04`: I have never lost a letter. I know exactly where the autumn post is. It is in a tree.
+- `quests·e5a5cc`: I had two ponies. Thursday bolted. Wednesday did not. The spiders took her into the Hollow Oak, west in the Tuskwood, satchel and all.
+- `quests·497ddf`: Five letters. Bring them back or hand them round yourself, I am past minding which. It pays what the Crown pays me, which is nothing, and what I have, which is forty coin.
+- `quests·8f6516`: A letter for you
+- `quests·ffd733`: From the Kilnlands? Give it here.
+- `quests·beafff`: Ha! "Since the anvil." It was a perfectly good anvil until I hit it properly.
+- `quests·0d955e`: Here. Steel. For carrying bad news politely.
+- `quests·1f939b`: Oh! Post! We never get post. Is it good news?
+- `quests·e9d59a`: Eleven. They are taxing Haskett. He is dead! He mills, but he is dead!
+- `quests·65509e`: Take this for your trouble. I would have paid more for it to stay in the tree.
+- `quests·5d8c19`: My sister. Let me see. Hm. Hm.
+- `quests·891a29`: Pond. She says my tonic tastes of pond. Forty years I have boiled it once.
+- `quests·a49c71`: Take these. Boiled once. You tell me.
+- `quests·d1ae02`: The Collegium. At last. They have seen sense. Give it to me.
+- `quests·8bc28f`: Eleven. Well. Twelve is a rounder number. You read it, of course. Everybody reads it. Take this and tell no one what it said.
+- `quests·a87e62`: Crown seal. Finally.
+- `quests·1ceea9`: "There is no garrison." Eleven years I have been writing to an empty room.
+- `quests·a22381`: Nobody hears of this. If the Vale learns it is on its own, it will act like it. Here. The Watch pays its debts, since nobody else will.
+- `quests·1b29db`: The Warden's post
+- `quests·5979f8`: Crown wax, unbroken. Or broken very neatly. I do not judge.
+- `quests·3ecb48`: A hundred and fifty, and the Warden never learns what she was not sent.
+- `quests·64dd2a` lines: No garrison. How very interesting. How very cheap.
+- `quests·1edb36` t: It goes to the Warden.
+- `quests·247a20` lines: A citizen. How refreshing. How expensive for you.
+- `quests·fab651`: The autumn post
+- `quests·e90e0b`: All five? Four. I can count, and so can the Warden. Still. Four is four more than I had.
+- `quests·9e3b6a`: Forty coin, as said. You pay for your own rides.
+- `quests·0b395b`: All five. In autumn. Of the same year.
+- `quests·688ca7`: Forty coin, as said. And you ride with me for nothing, wherever Thursday is going. Do not tell him he is working.
+- `quests·dca683`: Or take him out yourself, any day you like. He knows his own way home.
+- `quests·24ee44`: Lend me Thursday
+- `quests·c7a1ff`: Ride him yourself? He will allow it. He allows most things that are not spiders.
+- `quests·952300`: Fifteen coin for the day. Leave him anywhere. He walks home on his own when nobody is looking.
+- `quests·29dbc2` t: For the day (15 coin)
+- `quests·894921` lines: Fifteen. He eats more than that before noon.
+- `quests·622344` lines: Take the whistle. Two notes and he comes, if he is yours for the day.
+- `quests·5a048f`: He stops at deep water. He stops at spiders. Otherwise he goes.
+- `quests·61caff`: He will carry what you cannot. Do not gallop him through the market. Mabel throws things.
+- `quests·10b280`: Gilt. I named him after what he cost.
+- `quests·a59eca`: He has bitten two tax men and a bishop. I have never been prouder of anything I own.
+- `quests·144f35`: About Wednesday
+- `quests·490a8d`: You found her. I thought you might have.
+- `quests·998cc9`: She was the clever one. Thursday knows it. It is why he bolted.
+- `quests·288667` name: A Tower Wants a Top
+- `quests·193110` 10: Gharro's builder, Osric Plumb, has gone up the half-built Folly with the plans and the only ladder, and will not come down. Gharro wants him down, or the plans. The door is barred. He can be shouted at from below, or reached by the scaffolding by anyone with the balance for it.
+- `quests·bd8f0d`: I have the plans for the Folly. Gharro will pay for them. The Warden has not been told what is under the hill.
+- `quests·a92886`: Osric says the tower is sinking: there is an old squared shaft under the hill, and Gharro chose the hill on purpose. He will not top a tower that stands on a hole. Gharro wants his plans. The Warden might want to hear about the hole. Osric wants sixty coin of back pay, and his supper.
+- `quests·d68f88`: The Watch has a guard on the hill. Gharro may build upward, and nowhere else.
+- `quests·33e844`: Gharro has his plans. Whatever is under the tower is his business now.
+- `quests·142d58`: Half a tower. My builder has gone up it and will not come down. He has my plans up there, and my ladder.
+- `quests·cd80f1`: He says the tower is wrong. Towers are not wrong. Towers are tall, or they are not finished.
+- `quests·9fbd8a`: Get him down or get my plans down. A hundred and fifty, either way.
+- `quests·4bfce4`: Forty courses I have laid, and it has sunk four hands. There is a hole under this hill. Old. Squared stone. I put a plumb line down the garderobe and ran out of line.
+- `quests·1f86ad`: He knows. He picked the hill. He is not building a tower. He is building a lid with a view.
+- `quests·8eb2e2`: Gharro wants his plans
+- `quests·8cf61d`: He can have them when he tells me what I am standing on.
+- `quests·4c99f0`: And when he pays me. Sixty coin he owes, and three days of supper. I have eaten a candle.
+- `quests·2640f3` t: Here is sixty coin.
+- `quests·a77691`: Somebody in this valley pays. Remarkable. Catch.
+- `quests·49c95e` lines: That is not sixty. I can count. It is most of what I do.
+- `quests·afe67e` t: I brought supper.
+- `quests·0d062f` lines: You brought the word supper. I cannot eat that either.
+- `quests·61611d`: Is that hot? Give it here. Take the plans. They are wrong anyway: I drew them before I knew about the hole.
+- `quests·e81203` t: Gharro will pay double when it is topped.
+- `quests·4fec79`: You say it better than he does. Fine. Catch. If he does not pay, I know which of you to drop a brick on.
+- `quests·86031a` lines: I have heard Gharro promise. I have also heard geese.
+- `quests·a71022` t: Stay up there, then.
+- `quests·4ffc71`: Every sheet. Good. A hundred and fifty, as said.
+- `quests·b3c665`: And the builder? Still up there. Well. He will come down when the candles run out. Builders do.
+- `quests·15509d`: The Watch is standing on my hill, and you bring me drawings of it. You have a sense of humour. Sixty.
+- `quests·7b4234`: A hole under Gharro's tower
+- `quests·e3ffe7`: Under the Folly. Squared stone. Of course it is.
+- `quests·e961db`: That hill was a war works. Third article: what the war dug stays shut.
+- `quests·a25297`: I will put a watch on it. Gharro may build as high as he likes. Nobody goes under. Here. And thank the builder, if he ever comes down.
+- `quests·ab3607`: Four out of five. I am still counting it as never lost.
+- `quests·76e83f`: Never lost a letter. I have a witness now.
+- `quests·e124e7`: Neighbour! We are twelve now. I have amended the sign.
+- `quests·656239`: The pigs sleep. So do I. You are welcome at my table.
+- `quests·f16b22`: The striped one went home, I hear. Good. He bit.
+- `quests·238623`: The Weald remembers. So do I. Sit, if you like.
+- `quests·8c156b`: Nobody goes under. Warden's orders. You may look at the tower. Everybody does.
+- `quests·66ecfb`: I am down. The tower is not. We are both surprised.
+- `quests·53da3a`: The Watch is on the hill. I may come down. Thursday, perhaps.
+- `quests·4f989d`: He has his plans. He has not got a builder.
+- `quests·5fd32d` lines: Not tonight. I have said so. I meant it this time.
+- `quests·a3e8d2` lines: You are staking coin you have not got. That is my trade, not yours.
+- `quests·fc767c` lines: I am out. I owe the tanner, the smith and a man called Gharro. Tomorrow.
+- `quests·fffcbc`: You roll ${a}. She rolls ${b}.
+- `quests·125eed`: Take it. Take it. I am due a win.
+- `quests·0e5c10`: Again. I can feel it turning.
+- `quests·b791a5`: Six years. Any night now.
+- `quests·aa112c`: House wins. I am the house.
+- `quests·b4a900`: There it is. Do not look so surprised. I am.
+- `quests·2be8ec`: The dice know their mother.
+- `quests·2cf956`: Same. Nobody pays. I hate that.
+- `quests·a34d69`: Hold on. Let me see those.
+- `quests·2c85d5`: These are mine. I know because I filed them myself. Out.
+- `quests·9c0e3a`: I sold you those to use on somebody else. Out.
+- `quests·641295`: A game of dice
+- `quests·70c095`: Two dice, high roll takes it. I roll second. House rule.
+- `quests·e1d03a`: I am the house.
+- `quests·2cc4d5`: An alchemy bench
+- `quests·5db9cb`: Glass, mostly. Do not ask where the glass came from. It will be in by the time you are home.
+- `quests·5a7c05`: A rune bench
+- `quests·15b1b5`: Stone top, four legs, one of them level. It will be there before you are.
+- `quests·f0ce83`: Something for my cottage
+- `quests·2e16ca`: The widow's place? I can do benches. I can do most things. Not well, but today.
+- `quests·3e81cd` lines: That is the price. I counted the nails.
+- `quests·6a5563`: Old Hobb is building ${n.toLowerCase()} into my cottage in Little Hollin.
+- `quests·ef7a9a`: The cottage is a little bare
+- `quests·10ec9b`: Old Hobb Allhands, in Halwick. He will build anything into anything. He did my sign. Twice.
+- `quests·4a3ed9`: She is called the Patience. She leaks only when watched.
+- `quests·9761ab`: Ten coin and she is yours until tomorrow. A hundred and forty and she is yours until she sinks.
+- `quests·345695` t: For the day (10 coin)
+- `quests·636549` lines: You have paid for today. I am old. I can still count to one.
+- `quests·e653d0` lines: Ten. It is not a large number.
+- `quests·61bc86` lines: Mind the pier. Put the wind behind you if you want to get somewhere, and in your face if you want to think.
+- `quests·b052e3` t: To keep (140 coin)
+- `quests·289820` lines: A hundred and forty. She is worth ninety. I am fond of her.
+- `quests·bfb2ee`: I own a boat on Dunmere: the Patience, bought from Netmender Aldous. She stays wherever I leave her.
+- `quests·b90240` lines: Then she is yours. Bail before you board.
+- `quests·da5b4e`: There is a rock out in the middle. The perch like it. So does something else.
+- `quests·0792f1`: Then you know why I fish from the dock.
+- `quests·12a0f9`: She had my father's rod, and his father's. We do not hold it against her. It is her lake. We only rent the top.
+- `quests·472662`: The rock in the lake
+- `quests·6a3344`: Pearlers camp on it. The last one rowed back with one boot on and went into turnips.
+- `quests·7925d1`: I do not fish there. I like my rod.
+- `quests·569f60`: A pearler's chart marks something heavy on the bed of Dunmere, a little east of his rock. It wants a boat sat still right over it.
+- `quests·3f2923` name: Further Downstairs
+- `quests·2acfbf`: Bryn Holloway sells what she buys to somebody under the Wrong Cat. The hatch behind the inn is on the latch for me. Knock twice, then once, and tell the man on the door she sent me.
+- `quests·b08507`: There are cellars under the Wrong Cat that go a good deal further than the inn does. Somebody down there keeps a gate, and a man to stand at it.
+- `quests·0cfeeb` 20: Mags keeps a market under Halwick. A rat who thinks he is a king has her tally sticks in his nest in the lower cellar, past the casks. She wants them back. She did not say she wants him dead. She did not say she minds.
+- `quests·6a718f` 30: I have Mags's tally sticks. Every notch is something sold, and every stick is somebody in Halwick. Mags will pay for them. The Warden has wanted them for nine years. Aurelian Gharro would know what to do with them, which is the trouble.
+- `quests·b7c21a` mags: Mags has her sticks back, and the back shelf is open to me.
+- `quests·13b1d3` watch: The Watch went down the hatch behind the Wrong Cat with lanterns. The cellars are quiet, and Halwick is a little more honest and a little poorer.
+- `quests·045a6e` thorne: Gharro has the sticks. He has not shut the market. He owns it.
+- `quests·6b211c`: That is settled.
+- `quests·60ac4c`: Where does it all go?
+- `quests·06e45f`: There is a hatch behind the Cat. As of now it is on the latch for you. Knock twice, then once.
+- `quests·8e7db1`: The man on the door is called Odd. He is. Say I sent you, and say nothing else.
+- `quests·b638ce`: The hatch behind the Cat
+- `quests·87673a`: You found it by yourself. Good. That saves me telling you.
+- `quests·b82eaf`: Twice, then once. The man on the door is called Odd. Say I sent you.
+- `quests·deca0b`: I am here to see Mags
+- `quests·2f5b81` t: Twice, then once. Bryn sent me.
+- `quests·7705b8`: That is the knock. It is not the password.
+- `quests·cf3615`: There is no password. I only like to ask. In you go.
+- `quests·a24d75`: That is also a password.
+- `quests·df5a2d` lines: That is not twenty. It is not even nearly a password.
+- `quests·60ed8c` t: I do not need one.
+- `quests·d0124f`: No. I do not suppose you do.
+- `quests·026fc1` lines: Everybody needs one. That is what makes it a password.
+- `quests·598581`: Oi. That was not a password.
+- `quests·36972a`: There is a rat downstairs who thinks he is a king. He has a crown. I know, because it was my crown. It is tin.
+- `quests·2144d5`: He has my tally sticks in his nest. Every sale I ever made is notched on them, and who to.
+- `quests·d1af6a`: Bring them up. Kill him or do not. He will only be king of less.
+- `quests·bdf6e7`: Your tally sticks
+- `quests·087ab9`: Every notch. Good.
+- `quests·9aa19a`: A hundred and twenty, and the back shelf is open to you. I do not open it to many. Mostly because of what is on it.
+- `quests·80ffc4`: The back shelf
+- `quests·3f2291`: Help yourself. I counted it first.
+- `quests·5a8439` t: Look along the back shelf
+- `quests·f9f73d` name: Mags's Back Shelf
+- `quests·ca69a7`: A fence's tally sticks
+- `quests·22604d`: Notched sticks. A fence keeps her book where a fire can eat it. I have wanted these for nine years.
+- `quests·0ea68c`: Half of Halwick is on here. I would have to arrest my own baker.
+- `quests·489638`: So I will take the cellar and burn the sticks. Two hundred. And the Watch did not see whatever you did to get them.
+- `quests·d013e2`: Mags's tally sticks
+- `quests·5c6b69`: Every hand that ever sold her a spoon. On sticks. How rustic.
+- `quests·3c79e9`: I do not want her cellar. I want her customers to know that I know. Two hundred and fifty.
+- `quests·73fa48`: Gharro has my sticks. So now I pay him not to read them. Thank you for that.
+- `quests·4cbef2`: My sticks are back in their hole. You are welcome down here. Wipe your feet.
+- `quests·a48d87`: Odd is not at his gate. I notice a thing like that.
+- `quests·371fb3`: Go on, then.
+- `quests·f3a497`: You sold Mags to the Watch. I will still buy from you. I will not enjoy it.
+- `quests·011000` name: Flour Thieves
+- `quests·a8f4be` 10: The Gilt raiders have been stopping Mabel Thatch's flour cart. She wants her sacks back: three of them, from the Gilt camp out east. (${Math.min(3, R.itemCount('x_flour'))}/3)
+- `quests·545342` 100: Mabel has her flour. I have buns.
+- `quests·561988`: The raiders on the road have been stopping my flour cart. They do not even like bread. They just like stopping carts.
+- `quests·7a65dc`: Three sacks they have, up at that camp of theirs. And if one of them has flour on his face, you will know he is the one who ate the cake.
+- `quests·2d9fe8`: Three sacks of flour
+- `quests·a3c71e`: Every sack! And only one of them opened. Bless you.
+- `quests·44b17f`: Here. Take a bun. Take six. You are too thin for a hero.
+- `quests·f6a94b` 10: A wolf took Pip Fennick's wooden sword. The farmers call the wolf Grimtooth: the big grey one, in the fields south-east of Halwick, beyond the south farm. Pip wants his sword back. He also wants justice.
+- `quests·38d64b` 20: I have Pip's wooden sword. It is chewed.
+- `quests·1e2f4a` 100: Pip has his sword back, and is telling everybody he helped.
+- `quests·e1bbb9`: A wolf took my sword! I was being very brave and it just took it, like it was a stick. It IS a stick. But it is MY stick.
+- `quests·03ebf0`: The farmers call him Grimtooth. He is the big grey one. Will you get him? For me? For justice?
+- `quests·833446`: Do not tell my mum I was in the fields.
+- `quests·3a4133`: I have your sword
+- `quests·3af8d2`: My sword! It is all chewed. That makes it better, actually. It has been in a battle now.
+- `quests·8b2145`: JUSTICE. I am going to tell everybody. Can I say I helped? I will say I helped.
+- `quests·e56d29`: Here. It is my best marble. I have two.
+- `quests·851021` 10: The big children dared Pip to go to the Old Graveyard and touch the old yew. He is not scared. He just does not want to. He would like me to do it, so that he can say he did.
+- `quests·d311b8` 20: I have touched the old yew. Nothing happened. Probably.
+- `quests·3db101` 100: Pip has been to the graveyard, by delegation.
+- `quests·4689b4`: Anything else?
+- `quests·1b3d89`: The big kids dared me to go to the graveyard and touch the old yew. I am not scared. I just do not want to.
+- `quests·d3ce00`: Will you do it for me, and then I will say I did it? That is not lying. That is delegating. My dad says that a lot.
+- `quests·9a82ad`: I touched the yew
+- `quests·0c5cec`: You did it? Was it scary? Did a ghost come out? Do not tell me. Tell me. No, do not.
+- `quests·e58d68` 10: Widow Harrow says the bear with the red eye is real: he has killed three sheep and a tinker. He prowls the hills west of Harron's tower, out east.
+- `quests·e6f47e` 20: Old Redeye is dead. Widow Harrow will want to be the first to know. She probably already is.
+- `quests·1fcc9e` 100: Widow Harrow has the story of Old Redeye, and it is getting bigger.
+- `quests·72d2ff`: The bear with the red eye
+- `quests·f51bbd`: He is real, dear. He has killed three sheep and a tinker. The tinker deserved it, mostly. The sheep did not.
+- `quests·8564b4`: He prowls the hills west of the old tower. One eye, red, the size of a plum.
+- `quests·ba1c01`: Old Redeye is dead
+- `quests·1695a7`: You killed him? Oh, I will be telling that one for years. It will get bigger each time. The bear, I mean.
+- `quests·1c7822`: Here. The tinker's people left this for whoever did it. I have not counted it. It is sixty.
+- `quests·292340`: What have you heard?
+- `quests·40d10b`: I do not gossip, dear. I keep people informed.
+- `quests·032beb`: The miller's ghost has been seen buying flour. Nobody will say who sold it.
+- `quests·f644bc`: The raiders on the east road have a woman for a captain now, and she can count.
+- `quests·bc7ebc`: Somebody has been digging in the Old Graveyard who is not Ned and is not the Tallow boy.
+- `quests·308b8f` name: Restless Neighbours
+- `quests·4b5c5b` 10: Ned Gravel wants the walking dead put back down: six of them. Gently, but not too gently. (${Math.min(6, S.quests.ned?.n || 0)}/6)
+- `quests·9ab799` 20: Six of the dead are lying still. Ned will want to know.
+- `quests·9c070a` 30: One of the dead ran off with Ned's good spade: Old Tom Halloway, who walks among the stones in the Old Graveyard after dark. Ned has had that spade forty years.
+- `quests·abe3c6` 40: I have Ned's good spade. There is a bit of Tom on the handle.
+- `quests·3901e2` 100: Ned has his spade, and has kept me a spot by the yew. He says there is no hurry.
+- `quests·5743aa`: The dead getting up
+- `quests·c144c5`: They keep getting up. Old Tom Halloway got up three times this week. Three! He never got up that much when he was alive.
+- `quests·4d7669`: Put six of them back down. Gently, if you can. Not too gently.
+- `quests·8680f4`: Six of them are down
+- `quests·a0b63c`: That is quieter. Thank you. I will have the spades out in the morning.
+- `quests·75fdf6`: Spade. One of them took my good spade. Forty years I have had that spade. Old Tom has it now, out among the stones after dark, and I bet he is digging all wrong.
+- `quests·d5a333`: Your good spade
+- `quests·91cca3`: There she is. Bit of Tom on the handle. I will scrub it.
+- `quests·f72325`: I have kept you a spot by the yew. Lovely spot. No hurry.
+- `quests·7814fc`: Ned Gravel has kept me a spot by the old yew. He says there is no hurry.
+- `quests·801738`: There you are. Have a bun. I know you have had one. Have another.
+- `quests·a9e5da`: I helped get Grimtooth. Ask anybody. Ask me.
+- `quests·bd416a`: Still upright? Good. The spot will keep.
+- `quests·73f396` name: Honey for the Buns
+- `quests·a85af0` 10: The Meadow Stingers, out east of Halwick, built their nests out of Mabel Thatch's honey. She wants six honeycombs back. (${Math.min(6, R.itemCount('i_honey'))}/6)
+- `quests·48c54b` 100: Mabel has her honey. There is a bun on her stall for me every morning for a week.
+- `quests·bc17d1`: The stingers in the meadows have built their nests out of my honey. My honey! I left it on the windowsill to cool for one afternoon.
+- `quests·a1fc8e`: Six honeycombs, and you will have buns for a week.
+- `quests·13891d`: Six honeycombs
+- `quests·739ceb`: Oh, that is lovely. Smell that.
+- `quests·8f6d67`: Buns for a week, I said, and I can count to seven. Come by of a morning. Here is the first. Here is the second. You look like a two-bun day.
+- `quests·46cb7d`: A bun, as promised
+- `quests·6de01e`: There you are. Still warm. Do not tell the others, they pay.
+- `quests·8007ee`: That is the week. From tomorrow you are a customer again. A favourite one.
+- `quests·32dada` name: Rumours on the Road
+- `quests·98b5dd` 10: Widow Harrow says the Gilt raiders have been bold, and bold raiders are bad for gossip: nobody comes to town. Ten of them should quiet the road. (${Math.min(10, S.quests.rumours?.n || 0)}/10)
+- `quests·c202f1` 20: Ten raiders fewer. Widow Harrow will have heard, but she will want to hear it from me.
+- `quests·572c99` 100: The carts are coming back to Halwick, and the talk with them. Widow Harrow passed some of it on.
+- `quests·fef389`: Nobody comes to town
+- `quests·f6f938`: The raiders on the east road have been bold since they found a captain who can count. Bold raiders are bad for gossip. Nobody comes to town any more.
+- `quests·d55562`: Ten of them, dear. That should shut them up for a while.
+- `quests·2a245e`: There is a rock out in the middle of Dunmere. Pearlers camp on it. The last one came home with one boot.
+- `quests·58acd6`: North and west, past the last farm, seven stones stand in a ring. Nobody alive put them there.
+- `quests·904fc2`: South-east, on the high ground, there is a tower with no way in. That has not stopped anybody trying.
+- `quests·6a327c`: West in the Tuskwood there is an oak you could stable a pony in. Something has.
+- `quests·db7af0`: North-east, under the Waste, the old mines. Nobody who went down for the silver came up richer.
+- `quests·123daf`: The wolves lie up in the rocks south-east, short of the Folly. The big pale one too.
+- `quests·bcff9e`: A long way north, the old dead are stacked inside a hill. They do not all stay stacked.
+- `quests·dceca9`: South-west along the lake shore, lights walk about in the reeds at night. Do not follow them. Or do, and tell me.
+- `quests·d2a6c3`: Ten raiders fewer
+- `quests·bff36b`: Already the carts are coming back. I have heard three new things since noon.
+- `quests·74cb88`: But you have been everywhere already, dear. I can tell by the boots.
+- `quests·ac864a`: And this. Eighty. The carters had a collection. I did the collecting.
+- `quests·9fb438`: Anything of your brother's?
+- `quests·54f993`: One map. "Sure thing," it says, twice. He drew it the week before the bear. It is with the rest of the stock, and priced like the rest of the stock.
+- `quests·bc613a`: I have not been to look. A Pellow who goes looking for a sure thing has not been paying attention.
+- `quests·b9589b`: Ambrose Pellow's map: three stones, one on another, on the Halwick bank where the river bends south of the bridge. "Sure thing," twice. Bring a shovel.
+- `quests·ab7a14`: Under Ambrose Pellow's three stones there was a kettle. It had no bottom. It did have a lid, and it had been buried upside down.
+- `quests·c609e2` name: The Poachers' Snares
+- `quests·3f18da` 10: Old Tusk wants the poachers driven out of the Tuskwood: six of them. They camp east of the Varr, toward Little Hollin, and their iron snares are all through the trees. (${Math.min(6, S.quests.snares?.n || 0)}/6)
+- `quests·3a9013` 20: Six poachers fewer. Old Tusk will want to hear it, and he will take any snares I have lifted.
+- `quests·49649b` 100: The woods are quieter. The right kind of quiet.
+- `quests·5fdd37`: Poachers. Outsiders, with iron snares, taking beasts the Varr do not take. They do not take what they kill to the beast-graves. They just take it.
+- `quests·d0dcea`: Six of them. They camp east of here, toward the farms. And lift every snare you see.
+- `quests·f43af2`: Six poachers fewer
+- `quests·c1dc71`: The woods will be quieter tonight. The right kind of quiet.
+- `quests·b493cb`: And ${n === 1 ? 'a snare' : n + ' snares'}. Give ${n === 1 ? 'it' : 'them'} here. Somebody can make something honest out of the iron.
+- `quests·cf3225`: No snares? Then they are still out there with their jaws open. Mind your ankles.
+- `quests·c3142f`: The one who marked you
+- `quests·287673`: There is a sow out there I have been hunting for twenty years. Old Mother Bristle. She gave me these.
+- `quests·d1d5d1`: I am too old to finish it. You are not. Uln will tell you there is another way. Uln is young.
+- `quests·49fc08`: Old Mother Bristle is dead
+- `quests·c2e420`: Gone? Truly? I will miss her, the old devil.
+- `quests·c5eb97`: Thank you. Bury her tusks at the beast-graves, if you have time. Here. For twenty years of not managing it myself.
+- `quests·76b477`: Old Mother Bristle went home
+- `quests·ac6162`: With her boy? Walked off into the trees, the pair of them?
+- `quests·59aa6e`: Twenty years I hunted her, and it took a stranger with a piglet. Do not tell Brakka I said it was well done.
+- `quests·16dac5` 10: Nettle wants five measures of bitter sap from the saplings that walk, in the deep Tuskwood around the Hollow Oak, north of the Varr camp. They do not like being tapped. (${Math.min(5, R.itemCount('i_sap'))}/5)
+- `quests·588e09` 100: Nettle has her sap. The salve will be ready by sundown.
+- `quests·b0db26`: The saplings that walk have a sap that heals a burn in a night. They do not like being tapped. They do not like anything.
+- `quests·6865a9`: Five measures. They keep to the deep wood, around the Hollow Oak.
+- `quests·360423`: Five measures of sap
+- `quests·2bea2c`: Sticky. Perfect. I will have the salve ready by sundown.
+- `quests·9e37e0`: Take these for the next thing that burns you. Something will.
+- `quests·c977f3` name: The Thorn-Queen
+- `quests·d8f1d2` 10: Nettle wants the venom sac of the Web-Mother, the great spider under the Hollow Oak. The Varr call her the Thorn-Queen. Every spider in the Tuskwood comes from her.
+- `quests·47de79` 20: I have the Web-Mother's venom sac. It is warm. Nettle wants it handled carefully.
+- `quests·6d9aef` 100: Nettle has the venom sac. Medicine. Definitely medicine.
+- `quests·525695`: There is a spider under the Hollow Oak with a body like a barrel and a bite that turns blood to sap. The Varr call her the Thorn-Queen. Every spider in the Tuskwood comes from her.
+- `quests·2b6147`: Kill her, and bring me her venom sac. Carefully.
+- `quests·7663a2`: The venom sac
+- `quests·203d1a`: Careful indeed. This will make medicine for a year. Or kill a village.
+- `quests·187fcd`: Medicine. Definitely medicine.
+- `quests·b110a6`: The beast-graves?
+- `quests·c0ce0e`: North and east of the camp, where the stones have antlers. Every one is a beast we hunted and said sorry to.
+- `quests·0b983d`: Old Tusk kept them forty years. He says the boars visit. I think he just likes saying it.
+- `quests·f11d68`: You dig with your hands, as the Varr do, and set her tusks in, points down. It seems to be the right way up.
+- `quests·849438`: I buried Old Mother Bristle's tusks at the Beast-Graves, as Old Tusk asked. The Varr will hear of it. They hear of everything.
+- `quests·90aabe`: I buried her tusks
+- `quests·f23b4b`: At the graves? With your hands?
+- `quests·192ab8`: Then she is where she should be, and so am I, for once. Sit down. I will show you the arm again.
+- `quests·d4b303`: A fast round
+- `quests·810510`: The fast post: three stops and home, inside the hour by the Watch-house bell.
+- `quests·0696e9`: The milestone on the coast road, the graveyard gate on the Kingsroad, the box by the Shrine of the Four, then back here. Thursday knows the way. Do not let him tell you otherwise.
+- `quests·db7aaa`: Your best is ${fmtT(flag('best_post'))}. He remembers.
+- `quests·cf923f` lines: Get on, then. The clock starts when you do.
+- `quests·1e0b03`: Five buoys round the rock, the way the pearlers raced for the good spot. Round them in order and back to the pier.
+- `quests·30122a`: Inside the bell. Fifty minutes. The wind helps one way and argues the other.
+- `quests·5fcca6`: Your best is ${fmtT(flag('best_buoys'))}. The perch remember.
+- `quests·3bd947` lines: Get aboard. The clock starts when you push off.
+- `quests·53a773`: The picture box
+- `quests·486666`: It remembers what it sees. Point it, press it, and there it is, small. I built it the bad summer. It is the only thing from that summer that works.
+- `quests·2f5c47`: Six pictures and it is full. Throw one away to make room. People always keep the wrong ones.
+- `quests·6b7c7e` 10: Widow Harrow will believe there is something in Dunmere when she sees a picture of it. Old Hobb sells a box that takes pictures. It comes up to look now and then: off Pearler's Rock, or out in the middle at night.
+- `quests·3a29bd` 100: Widow Harrow has seen my picture of the thing in Dunmere. By now, so has everyone.
+- `quests·6a0848`: Something in the lake
+- `quests·d30074`: Something in the lake? Dear, everybody has seen something in the lake. The Tallow boy saw a duck once and we heard about it for a year.
+- `quests·655fc8`: Bring me a picture and I will believe you. So will everyone I tell, which is everyone. Old Hobb has a box for it.
+- `quests·6168e9`: A picture of the thing in the lake
+- `quests·3f0013`: Let me see. Oh. Oh my. That is an eye.
+- `quests·0690a6`: Keep it. No, give it here. No, keep it, I will only look at it at night. Here. For the telling rights.
+- `quests·ab1935` 10: Pip Fennick wants a picture of himself, being a hero. He wants to look tall. Old Hobb sells a box that takes pictures.
+- `quests·81ca0a` 100: Pip has his picture. He says it is the best one of him ever made. It is the only one.
+- `quests·f3c2fa`: A picture of you?
+- `quests·593ece`: A picture? Of ME? Being a hero?
+- `quests·dcbfb1`: Make me look tall. Stand low down. Lower. Lie down if you have to.
+- `quests·b78718`: Your picture
+- `quests·a2c3ad`: That is me! I look ENORMOUS. Is that my sword? It looks like a real one.
+- `quests·b100b1`: Here. My other best marble. Now I have none, which means I am generous.
+- `quests·09e3e2`: The dog by the wheel
+- `quests·54322a`: Muddle. He was mine. He sits by the wheel and waits for me to come out of the mill, and I cannot, because I am in it.
+- `quests·c52cb4`: He likes a bit of roast. Three days running and he will decide you are worth following. He has always been a poor judge of character. He chose me.
+- `quests·ebaa50`: He looks well. He looks walked. Thank you.
+- `quests·b7399a`: If he brings you a boot, it is mine. I lost it in the flood of '61. Keep it.
+- `quests·4a613c` 10: Harron Ashlar wants three fallen stars. They come down at night, now and then, and lie glowing in the grass until dawn; after that nobody can find them. (${Math.min(3, R.itemCount('x_star'))}/3)
+- `quests·7e451a` 100: Harron made me a Rune of Star out of three fallen stars, and talked the whole time.
+- `quests·84ad6b`: A fallen star
+- `quests·da1bb0`: Star iron! Where did you... no, do not tell me, you will say "on the ground", and it will be true, and it will annoy me.
+- `quests·6408d5`: Bring me three and I will make you something the Collegium would confiscate.
+- `quests·215913`: Three fallen stars
+- `quests·0267b7`: Three. Hold still. No, you hold still, the stars are fine.
+- `quests·dfac6d`: There. A rune of star. Set it in a blade and the blade remembers being in the sky. Do not ask me what that does. It does it very well.
+- `quests·9a97c2`: Another fallen star
+- `quests·336221`: I will take it. Ninety. Do not tell me what you wanted for it.
+- `quests·d4ab73`: The golden carp
+- `quests·a06c51`: That is the golden carp. My father fished forty years for that and caught my mother instead.
+- `quests·6e62cb`: Give it here. It goes on the wall of the hut, where people can see it and not believe it. A hundred and fifty, and a seat at my fire for good.
+- `quests·343e54`: The biggest pike
+- `quests·b773db`: ${S.world.flags.bigPike} pounds? The hut record is eight, my father's, and he lied about it.
+- `quests·3e72dc`: That is going on the wall. Sixty, and I will tell people it was bigger.
+- `quests·19dfe0`: ${S.world.flags.bigPike} pounds. The hut record is eight, and that is my father's, and he lied about it.
+- `quests·49b306`: Bring me better and it goes on the wall.
+- `quests·7a0696`: My pike is on the wall of the Netmender's Hut. Aldous tells people it was bigger.
+- `quests·029501`: The greased piglet
+- `quests·75b08b`: Five coin to have a go. Catch him inside a minute and you win a ribbon.
+- `quests·db124c`: He is fast, he is greased, and he has done this before. Creep up on him if you can. Nobody can.
+- `quests·f035dc`: You have caught him ${flag('pigWon') === 1 ? 'once' : flag('pigWon') + ' times'}. He remembers.
+- `quests·81e366` lines: Five. Pigs do not grease themselves.
+- `quests·920db0`: Play something else
+- `quests·a3c749`: (He plays something else.)
+- `quests·5c1314`: That was the same one. You are right. They are all the same one. It is a very good one.
+- `quests·d11663`: Every seventh day. Halwick puts up the bunting, I bring the apples, Gilly brings the pig, and Jory brings the one song.
+- `quests·ae32ac`: Sometimes a stranger wins the ribbon. Sometimes a stranger is sick behind the Wrong Cat. Both are tradition.
+- `quests·a4d274`: It is fair day! The square is full of people pretending not to be chasing a pig.
+- `quests·5a52bc`: Fair day is ${n === 1 ? 'tomorrow' : 'in ' + n + ' days'}. Halwick square, all day. The piglet is greased. Do not ask how I know.
+- `quests·726eaf`: A bed sheet, four sticks and nerve. You bring the nerve.
+- `quests·669262`: Jump off something tall, and press jump again in the air. It holds you. Mostly. Come down alive from forty paces of flying and I will give you half your money back. The other half was the sheet.
+- `quests·d1cc10`: Forty paces? And you came down the right way up? I had money on the other thing.
+- `quests·bdcb83`: Sixty-five, as promised. Half. The sheet was mine.
+- `quests·2d90f9`: A pike. No relation.
+- `quests·88e5fe`: I will give you twelve for it. Fourteen if you do not make the joke.
+- `quests·ed2c14` lines: Thank you for not making the joke.
+- `quests·9327ab` t: Keep your money.
+- `quests·adfb56`: Crow feathers
+- `quests·62affc`: ${n === 1 ? 'A crow feather' : n + ' crow feathers'}. Good.
+- `quests·bbfa0f`: Five each. It is for a charm. No, you may not know which one.
+- `quests·947a5b`: Twenty-five paces from the peg to the straw, out past the gate. I taught half the Watch to shoot. The other half I taught to duck.
+- `quests·93e296`: Bring a bow and six arrows and I will count you a round. Forty or better is worth your while.
+- `quests·10c7b5`: Count me a round
+- `quests·8e53c1`: With what? Bring a bow.
+- `quests·ef3dae`: Six arrows. You have not got six arrows.
+- `quests·8e8f34`: Five coin to enter the Fair Shoot. You have not got five coin.
+- `quests·bca0bf`: The Fair Shoot. Six arrows from the peg. Brand shot forty-four last fair and has not stopped saying so.
+- `quests·b11171`: Six arrows, from the peg. Gold is ten. I will know if you walk up.
+- `quests·a4c738` 10: Pip Fennick had eight glass marbles in a bag with a hole in it, and then he went everywhere. They have names. He will know which is which.
+- `quests·5c445e` 100: All eight of Pip's marbles are home. He gave me his savings, but not the button.
+- `quests·402408`: The Good One
+- `quests·0707b5`: Lost something?
+- `quests·c9e19e`: My marbles. Eight. Glass ones. They were in a bag, and the bag had a hole in it, and I went everywhere.
+- `quests·aca266`: They have names. If you find them I will know which is which.
+- `quests·2c9425`: Where did you go?
+- `quests·8b7d76`: Everywhere. I climbed up the tower thing on the hill. Do not tell Mother. I went out to the rock in the lake on a log. I went down the hatch behind the inn. Not ALL the way down.
+- `quests·a74db4`: I poked the bees' house in the meadow. I buried one under the big yew for safekeeping. A crow took one, I saw it. Muddle had one in his mouth once. And Ma Pruett said she would mind one for me and now she says she never.
+- `quests·96028c`: Your marbles
+- `quests·2deea0`: That is all eight. ALL of them. Here. This is my savings. It is twenty-three coin and a button. You can have the coin.
+- `quests·838f87`: That is ${f.marblesBack} of eight. The rest are still out there, being lost.
+- `quests·66127a`: I never had his marble. I never.
+- `quests·2cc93b`: Buy an apple.
+- `quests·5a657d`: There is a marble in this apple. Ma Pruett is very surprised.
+- `quests·b63610`: A glass marble, in a twist of rag. Somebody buried it carefully.
+- `quests·fbacd6`: That stick on your belt
+- `quests·1cf135`: A throwing-stick. Varr hunters take birds with it. It goes out and it comes back, if you throw it properly.
+- `quests·867521`: I am too old to throw it and too proud to give it away. Thirty coin.
+- `quests·006710` lines: Throw it level. It comes back to where you are, not where you were. Do not stand still and do not stand behind a tree.
+- `quests·b224fe`: A picture of a crow
+- `quests·5b0a60`: A crow. Close, mind, so I can see its eye.
+- `quests·0742a9`: I pin them over the door. The real ones see it and go next door.
+- `quests·7c79c6`: That is a crow and a half. Over the door it goes.
+- `quests·ccc80b`: A picture of Bristle
+- `quests·80fb85`: Old Mother Bristle, living. My eyes are not what they were and she does not come to the camp.
+- `quests·610d4d`: Bring me her picture and I will see her once more.
+- `quests·4b6685`: There she is. Ugly as a stump, and twice as old. Thank you.
+- `quests·81e1f9`: A picture of Thursday
+- `quests·1c5dcc`: Thursday. My sister in the south has never seen him, and he will not stand still for a painter.
+- `quests·617bc7`: He looks noble. He is not. I will post it to her.
+- `quests·da86c2`: A picture of the Beast-Graves
+- `quests·262efd`: The Beast-Graves. I tell that story and nobody believes the antlers.
+- `quests·c1344a`: There. Antlers. Now they will believe me, or pretend to, which is the same.
+- `quests·548413`: A picture of Old Tom
+- `quests·b028a5`: Old Tom Halloway walks at night with my good spade. A picture would settle an argument with the Watch.
+- `quests·d6b728`: That is my spade, that is. Ha. Wait until Corley sees this.
+- `quests·92fc27`: The reed you play
+- `quests·834f8b`: A wind-reed. We bring the mist in with it, when the lamps want hiding. And send it out again, when they want finding.
+- `quests·923e34`: Cut me three Mere Reeds from round the lamps and I will cut you one. Green ones, not brown.
+- `quests·d55889`: Three Mere Reeds
+- `quests·7906f4`: These will do. Wait.
+- `quests·c1f3da`: There. Look the way you want the wind to go, and blow. It goes. Do not do it in Halwick; they have enough to talk about.
+- `quests·83006e` name: The Drowned Bell
+- `quests·572f9a` 10: Dunmere chapel went into the lake in the flood of '61, bell and all. Widow Harrow says Netmender Aldous knows where it lies, if anybody does.
+- `quests·157e8f` 20: Aldous says the bell lies off the north-west shore of Dunmere, where the water goes black and his nets catch. A boat sat still over it, and a strong back.
+- `quests·6a8c41` 30: I have the Dunmere bell. It is very heavy. Sister Maren would know what to do with it. Bryn Holloway would know who would buy it.
+- `quests·ac426e`: I sold the Dunmere bell to Bryn Holloway. It goes to Saltmarrow on the coast cart, to ring for somebody else.
+- `quests·2a3672`: The Dunmere bell hangs in the Temple of the Four again. It rings at dawn and at dusk, a little flat.
+- `quests·f89e05`: The drowned chapel
+- `quests·843f9f`: There was a chapel at Dunmere, on the shore. The flood of '61 took it, bell and all. My mother was married in it. The bell was flat even then.
+- `quests·5d1d53`: On still nights people say they hear it. They do not. Aldous might know where it lies; he has fished over everything.
+- `quests·82d488`: The drowned bell
+- `quests·5e2337`: The chapel bell? Off the north-west shore, where the water goes black. My nets catch on it twice a year and I lose a net each time.
+- `quests·3dd24e`: Sit a boat still over it and haul, if you have the back for it. Bring my nets up while you are there. You will not.
+- `quests·0bd5e0`: The Dunmere bell
+- `quests·3eb234`: That is the Dunmere bell. My grandmother rang it. Badly.
+- `quests·ce028c`: We will hang it in the tower. It will ring at dawn and at dusk, and everyone in Halwick will complain, and then they will miss it when it stops. Here. The Temple pays its debts.
+- `quests·743ce3`: A bell. A whole bell. Where would anybody even...
+- `quests·b41079`: I know a man in Saltmarrow who collects church furniture. Ninety coin, and do not tell Maren.
+- `quests·9da7cd` lines: It goes out on the coast cart. Ring once for me.
+- `quests·d6f6fa`: Any post for me?
+- `quests·b92cd9`: One for you. Light. Probably words.
+- `quests·6a194f`: ${n} for you. One of them is heavy.
+- `quests·5fb59a`: Read them somewhere dry. I carried them through a bog.
+- `quests·028a2f`: Post for you. Do not tell me what is in it. Tell me what is in it.
+- `quests·91d6a6`: The fair auction
+- `quests·5f5d09`: Saltmarrow cloth. Now she will go.
+- `quests·203fd2`: I will rig it tonight. You can watch, if you like watching an old man swear at rope.
+- `quests·b4bc57` name: Down the Race
+- `quests·c151a1` 10: Haskett's wheel has not turned since the flood of '61. Something sits on the sluice in the race under the mill, and he cannot go down to see. There is a trapdoor in the mill floor.
+- `quests·e7f9c7` 20: Little Wat, the apprentice the flood took, has let go of the sluice. It wants heaving up.
+- `quests·ed155e` 30: The sluice is up and the race runs. Above, the wheel is turning. Haskett will want to know.
+- `quests·3bdb0c`: Haskett's wheel turns again. I put Little Wat down to do it. Haskett paid me and asked me not to come back for bread.
+- `quests·994c20`: Haskett's wheel turns again, and Little Wat has gone wherever drowned boys go when they stop being frightened. Haskett baked.
+- `quests·086034`: It has not turned since the flood of '61. Under the mill is the race, where the river runs to the wheel, and something sits on the sluice.
+- `quests·08c464`: I cannot go down. I tried. I went through the floor and kept going, which was upsetting. There is a trapdoor by the door. Mind the rats; they were here before me.
+- `quests·2e3934`: Little Wat is down there
+- `quests·33769c`: Wat? My Wat? He went in after the sacks when the water came. I told him to leave them. I always told him things.
+- `quests·5430ad`: Tell him the flood is over. Tell him I said so. He listened to me, once.
+- `quests·fbfc34`: The wheel turns
+- `quests·0eace8`: I heard it start. I heard the other thing, too.
+- `quests·f74c62`: He was frightened, and you put him down. Take the money. It was always for whoever fixed the race. Do not come back for bread.
+- `quests·f8d1ce`: I heard it start. Sixty years, near enough, and I heard it start.
+- `quests·a594e5`: And Wat? Gone on? Good. He was a good boy who was afraid of the dark, and he went into the river anyway. Here: the money under the third step was always for whoever fixed the race. And bread. I can bake again.
+- `quests·1ae400`: Haskett's wheel turns again. Little Wat is gone; I put him down. Haskett paid me.
+- `quests·1db91b`: Haskett's wheel turns again. Little Wat let go and went on. Haskett paid me in coin and bread.
+- `quests·cc48b0`: Let go of the sluice
+- `quests·cc0bdd`: If it opens, the water comes. The water came before. It came in the night and it was very cold.
+- `quests·cd2efc`: Mister Haskett said wait here.
+- `quests·067c15` t: Haskett says the flood is over.
+- `quests·38171d`: Mister Haskett said? He never lies. He shouts, but he never lies.
+- `quests·da95a3` t: The water has gone, Wat. You can go home.
+- `quests·41696f`: Gone? Gone where? ...Home. I could go home.
+- `quests·719c6d` lines: No. It is coming. I can hear it. I can always hear it.
+- `quests·72819c` t: Leave him be.
+- `quests·b7b0fb`: Little Wat lets go, and is not there any more.
+- `quests·ff9f43`: It is up. The race runs.
+- `quests·d0c6e2`: A small, cold hand is holding it down.
+- `quests·748915`: The sluice comes up with a shriek, and the race runs. Above you, slowly, the wheel begins to turn.
+- `quests·71eb1e`: Race you round the walls
+- `quests·1a87ef`: Out the north gate, round the outside of the walls, in at the west gate and back here. On foot. No ponies, no boats, no bed sheets.
+- `quests·ca908c`: Two minutes and ten, or you have lost. I did it in one fifty.
+- `quests·99d02e`: The other tinker?
+- `quests·3910bd`: My brother Ambrose was the tinker. He had the good cart, the good pitch and the good coat. A bear has all three now.
+- `quests·0b3d58`: He sold a man a kettle with no bottom and called it a strainer. The bear did the Vale a favour, and I will not hear it said outside the family.
+- `quests·70a4b5`: Is he? Then I am the tinker now, and not the other one. That is a promotion.
+- `quests·c972d7`: Here. Ambrose made these. They work, which is how you can tell it was an accident.
+- `quests·d1e673`: Where will you be tomorrow?
+- `quests·c6bf6c`: Outside the east gate one day. On the Shrine Road by the Four the next. Down the Kingsroad by the south farm the day after. Then round again.
+- `quests·a7c164`: Never after dark. Ambrose worked after dark.
+- `quests·7eddd3`: The hens of the Vale have talked it over.
+- `quests·388b26` 10: Old Tusk, at the Varr camp, wants six boar tusks: the tuskers are breeding, and when they breed they get brave. (${Math.min(6, R.itemCount('i_tusk'))}/6)
+- `quests·116b80` 100: Six tusks to Old Tusk. He says I fight well, for someone so... well.
+- `quests·911b42`: The tuskers are breeding again, and when they breed, they get brave. Six tusks, and they will get the idea.
+- `quests·0cd798`: Mind them. They remember faces. Mine, especially.
+- `quests·bb9027`: Six. Good. You fight like a Varr, for someone so... well. You fight well.
+- `quests·53c88d`: Here. And look at this. Forty years ago, left forearm. You can count the teeth.
+- `quests·e6243e`: A set of boar teeth, wrist to elbow. I kept the beast-graves forty years, and that is what they gave me for it.
+- `quests·ca03da`: The Tuskwood has been wrong since the Choir came. The animals are scared, and scared animals bite.
+- `quests·f56f50` name: Stories in the Bones
+- `quests·cf0fda` 10: Brin Quickhand, at the Varr camp, wants five old bone-charms. The war-dead who will not stay buried each wear one, with a story carved on it. (${Math.min(5, R.itemCount('x_bonecharm'))}/5)
+- `quests·239c62` 100: Brin has her bone-charms. The Varr had very complicated feelings about bears.
+- `quests·92c827`: The Bone-King?
+- `quests·e97d92`: He had a crown of ribs and a horse of ribs, and he rode out of the north, and nobody could kill him because he already was.
+- `quests·9b3506`: That is all I know. The rest I make up. The made-up part is longer and better.
+- `quests·1601f3`: Stories in the bones
+- `quests·e6bdf0`: The war-dead are old warriors who will not stay buried. Every one of them wears a bone-charm with a story carved on it.
+- `quests·deee16`: Bring me five! I want to read them all!
+- `quests·904213`: Five bone-charms
+- `quests·e7f68e`: This one is about a hero who wrestled a bear. This one is about a hero who married a bear.
+- `quests·e1d660`: The Varr had very complicated feelings about bears.
+- `quests·74bd69` name: The Heartwood Whisper
+- `quests·9c4455` 10: Brin says the beast-gods whisper at the Hollow Oak, north of the Varr camp, if you stand very still. Nobody believes her. She wants me to go and listen.
+- `quests·3aad0f` 20: I stood still at the Hollow Oak. The leaves moved, and there was no wind. Brin will want to know what they said.
+- `quests·c568f1` 100: Brin is telling everyone the beast-gods whispered. I may have helped.
+- `quests·6261e9`: Any more stories?
+- `quests·892046`: The stories say the beast-gods whisper at the Hollow Oak if you stand very still. Nobody believes me.
+- `quests·c4c80b`: Will you go and listen? And then tell me they whispered, even if they did not?
+- `quests·6d67f0`: I stood at the oak
+- `quests·828052` t: They whispered.
+- `quests·8eda24` lines: They did? They DID? What did they say?
+- `quests·73c5c4`: You are just saying that. You are, are you not. I do not care. I am telling everyone.
+- `quests·4d1799` t: Leaves. No wind, but leaves.
+- `quests·ba3517` lines: Leaves moving with no wind IS whispering. That is what whispering is, for a tree.
+- `quests·07066c`: I am telling everyone. I am leaving out the part where you were not sure.
+- `quests·2b9e36` name: Stinger Venom
+- `quests·ecfb3c` 10: Nettle, the herb-wife at the Varr camp, wants six sacs of stinger venom. A little cures a fever. A lot gives you one. There is a nest in the meadow south of the camp. (${Math.min(6, R.itemCount('i_venom'))}/6)
+- `quests·f74aa6` 100: Nettle has her venom, unpopped.
+- `quests·cb46f2`: Stinger venom
+- `quests·c86a8e`: Stinger venom, a little of it, cures a fever. A lot of it gives you one. I am out of both.
+- `quests·d8abab`: Six sacs. There is a nest in the meadow south of here, and I am not going near it.
+- `quests·1d9c99`: Six sacs of venom
+- `quests·42a3bb`: Good. Unpopped, too. You have a gentle hand for a fighter.
+- `quests·082185`: Take these. Medicine. I think. Sip, do not gulp, and if your tongue goes numb, stop.
+- `quests·b78280`: The diggers are dead. They carried bone coins, and one of them hummed about a Deacon under the crypt.
+- `quests·998b2b`: (a long, low grunt)
+- `quests·cf69f3`: I set the piglet down. Old Mother Bristle looked at me for a long moment. Then the two of them walked into the trees.
+- `quests·7249e9`: The Lantern Widow took her husband's tag, said his name, and was gone.
+- `quests·6ca106`: Edwin Marsh was found dead in the lane behind the bank this morning. Ink on the wall. A broken wax seal.
+- `quests·ed819a`: The tinker. No "other". Say it again, I like it.
+- `quests·61ac91`: ${QD[id].name}: with ${q.lost} dead, that is the end of it.
+- `quests·c2bf26`: The leaves move, and there is no wind. It might be a word. It might be "go away".
+
+### thread.js (22 lines)
+- `thread·7aac4a`: s coin die carries a mark, a ring of tally lines, that is not a summoner
+- `thread·6ca57b`: the Choir Below
+- `thread·de1316`: The Long Thread
+- `thread·9a9435`: The Bonewright's coin die had a mark cut into its back: a ring of tally lines, like somebody counting. Not a summoner's mark. Not anybody's I know.
+- `thread·dc1eca`: In the Gravelord's keep: a letter in Orvane's hand, to "the Choir Below". He begs it for his war back. "You gave us the dead once. Give them again and I will count for you."
+- `thread·c00f08`: Under the Red Reach: the summoners dug toward something that answered when they called the dead. It counts. It is a machine, and it was here before any of us.
+- `thread·755af6` 20: I have all three pieces. Harron Ashlar, in his tower, knows more about the summoner wars than anyone alive. He should hear them together.
+- `thread·854b1c` 100: Harron put the pieces together: the summoner wars were fought with power borrowed from machines buried under the world long ago, by someone else, to count it. He drew me a chart of where the hum is loudest. Every land beyond the passes has one.
+- `thread·6df49e`: A piece of the long thread.
+- `thread·515922`: The mark on the Bonewright's die
+- `thread·353ff2`: A ring of tally lines? Show me. ...No. No summoner used this. It is older than the Fourfold Law, older than the wars.
+- `thread·d54047`: It looks like something keeping count. I do not like things that keep count of us. Bring me anything else like it.
+- `thread·55c64f`: A drowned lich, a buried city, and bone coins
+- `thread·26397a`: Sit down. No, I will sit down. Tell me again. The die. Orvane's letter. The thing under the Reach that counts.
+- `thread·6e213a`: ...We were taught the summoners were great. That they called the dead by their own strength. They did not. They borrowed it. From machines under the ground that someone else put there, long before people, to count the world. The summoners found them and asked for power, and the machines gave it, and counted the price.
+- `thread·029ab8`: The wars were not a war between summoners. They were a ledger.
+- `thread·ae0ce9`: Here. I am drawing where the hum is loudest. The Vale, the coast, the Reach. And here, and here, and here: every land past the passes. There is one under each. Somebody should go and look. Not me. My knees.
+- `thread·a52fd6`: Harron says the summoners borrowed their power from counting-machines buried under the world. There is one under every land. He gave me his chart.
+- `thread·317e6b`: Harron says there is one under every land
+- `thread·ab86ac`: Under every land. Yes. We have always known there was more than one. The hum has an echo, on still nights. From the north, and the south, and further.
+- `thread·9267bd`: Go and listen to the echoes, child. Somebody has to, who is not already listening.
+- `thread·79e963`: The Third Company had orders for a second dig, in the south. Signed for the shovels myself. The orders were burned when the war ended. I do not know why I remember that.
+
+### beasts.js (69 lines)
+- `beasts·efc166` wolf: A wolf. Four legs, as reported.
+- `beasts·1f7519` greymane: Old Greymane. Grey, with a mane. Whoever named him was not trying.
+- `beasts·d44c80` grimtooth: Grimtooth. He had Pip's sword. Pip says it was a fair fight. It was not.
+- `beasts·767045` boar: A tusker. Tusk says they are clever. Tusk says that about everything with tusks.
+- `beasts·a03529` bristle: Old Mother Bristle! She is bigger than the cart.
+- `beasts·829049` bear: A cave bear. I am writing BIG, in capitals.
+- `beasts·d1f098` redeye: Old Redeye. I am not putting in what he ate.
+- `beasts·e09c74` spider: A cellar spider. Eight legs. I counted twice.
+- `beasts·680b00` bigspider: The Web-Mother. I am not drawing that one. I am pasting your picture in.
+- `beasts·83cd35` stinger: A meadow stinger. Nettle wants their sacs. I do not want to know why.
+- `beasts·688904` angryhen: A hen with a grievance. What did you DO?
+- `beasts·c421a4` rat: A rat. Ordinary. Good. A book needs some ordinary.
+- `beasts·270fba` ratking: The Rat King. Is that a crown? That is a tin.
+- `beasts·dabbb4` deer: A deer. Pretty. Runs off. Like most pretty things, Tusk says.
+- `beasts·28ab82` rabbit: A rabbit. I have drawn a rabbit before. Now it is official.
+- `beasts·88382c` chicken: A chicken. Not angry. Yet.
+- `beasts·eb0a6a` sheep: A sheep. Colm counts them. I counted them once and that was enough.
+- `beasts·83ab61` dog: A dog. Good dog. Probably.
+- `beasts·85576d` muddle: Muddle! He goes in twice, because he is good.
+- `beasts·086948` pony: Thursday. He looks as if he knows something.
+- `beasts·ea4397` greasepig: The greased piglet. Did you catch him? Do not tell me. I want it to be a mystery.
+- `beasts·d8985b` gilthound: Gilt, Gharro's hound. He has nicer teeth than Gharro.
+- `beasts·2216d1` drowned: A drowned dead. Wet. Wrong. I am writing it fast.
+- `beasts·6f74c4` risen: A risen villager. Somebody's uncle, probably.
+- `beasts·bc2ee9` skeleton: War-dead. Tusk says they were people once. I say they were people a long time ago.
+- `beasts·4f6afe` skelarcher: War-dead with a bow. Worse.
+- `beasts·d55de1` wraith: A wraith. You cannot see through the picture, but nearly.
+- `beasts·3cc03f` widow: The Lantern Widow. She looks sad. I am giving her a nice page.
+- `beasts·7ab7ee` inkwraith: The Inkwraith. It looks like a spill.
+- `beasts·4dbfba` tatters: Mister Tatters. A scarecrow that WALKS. Hartley should have used more nails.
+- `beasts·7c7e81` sapling: A walking sapling. Nettle says they are angry about the oak. Fair.
+- `beasts·5e7181` oldtom: Old Tom with the spade. Ned says hello. Not to Tom. To you.
+- `beasts·518b93` firespirit: A fire spirit. Hot. That is all I have.
+- `beasts·f5c921` bird_crow: Crows. Granny Wenlow wants their feathers. The crows want to keep them.
+- `beasts·ef8338` bird_sparrow: Sparrows. They are in every picture anyway.
+- `beasts·a7be87` bird_duck: Ducks! Tusk says a duck is a fish that gave up.
+- `beasts·2ae266` thing: THAT IS AN EYE. I am going to need a bigger page.
+- `beasts·da6a1c`: Here. I wrote a book. It is not finished, but books never are, Tusk says.
+- `beasts·23da9a`: Tusk says to give you this. He says it was his. It was not. It was his brother's.
+- `beasts·d0b047`: I made you a Muddle. Out of wood. It is a dog. Do not say loaf.
+- `beasts·3ffba3` 10: Brin Quickhand, at the Varr camp, is writing down every kind of beast in the Vale. She wants a picture of each. ${have()} kinds so far.
+- `beasts·be3d9a` 100: ${have()} kinds in Brin's book. She says the rest are hiding, and that it counts as finished.
+- `beasts·730c7c`: Pictures of beasts?
+- `beasts·9e958d`: I am writing down every kind of beast in the Vale. All of them. So the stories have the right number of legs.
+- `beasts·27ecbe`: You have the picture box. Bring me pictures. Every kind I have not got, I write in, and Tusk pays four coin a kind. He says it is cheaper than a tutor.
+- `beasts·97c7f0`: Pictures for the book
+- `beasts·ded0a9`: And ${ks.length - 3} more. I am writing as fast as I can.
+- `beasts·04b1c2`: That is ${n1}. Thirty! The rest are hiding. That counts.
+- `beasts·05da8b`: That is ${n1}.
+- `beasts·6207d1`: How is the book?
+- `beasts·60ee8f`: ${have()} kinds. There are more than that. There are always more than that.
+- `beasts·9a54a3`: I have not got ${hint(pick(miss))} yet.
+- `beasts·4c8854`: I have nearly everything. Except the thing in the lake. Everybody has seen it except me.
+- `beasts·019562` greymane: Old Greymane
+- `beasts·3dbd12` bristle: Old Mother Bristle
+- `beasts·4bc9a6` spider: a cellar spider
+- `beasts·2a6468` bigspider: the Web-Mother
+- `beasts·cafc9f` angryhen: an angry hen. Do not ask me how you get one of those
+- `beasts·132086` ratking: the Rat King
+- `beasts·8f60ac` greasepig: the greased piglet
+- `beasts·6eb518` drowned: a drowned dead
+- `beasts·095821` risen: a risen villager
+- `beasts·9e69ed` skeleton: any war-dead
+- `beasts·d488ea` skelarcher: a war-dead archer
+- `beasts·a61f6f` widow: the Lantern Widow
+- `beasts·0c296f` inkwraith: the Inkwraith
+- `beasts·26a826` tatters: Mister Tatters
+- `beasts·d932eb` sapling: a walking sapling
+- `beasts·948ee8` firespirit: a fire spirit
+
+### bell.js (2 lines)
+- `bell·63fcdf`: Hand over hand. A bell, green as the lake, with a fish in it. The fish leaves.
+- `bell·bbcf93`: From the Temple of the Four, a bell. A little flat. Sixty years under a lake will do that.
+
+### post.js (1 lines)
+- `post·afc9aa`: Dapple has post for you at the stable.
+
+### tales.js (224 lines)
+- `tales·cbc244`: Trouble. Here it comes.
+- `tales·56bff4`: ${QD[a.q].name}: done here.
+- `tales·afdf5c`: The Hand Wants a Cut
+- `tales·f78aab`: Gharro's Gilded Hand wants a cut of everything that goes through the Cellars. Three of his collectors wait on the mill road after dark to make the point. Mags wants them to make a different point.
+- `tales·6a38e5`: The three collectors are dead. Mags will want to know what to do with their purses.
+- `tales·14206b`: The Hand and the Cellar Ring have an understanding now.
+- `tales·00bcbd`: Something on your mind?
+- `tales·77b34b`: Gharro. He wants a tenth of the Cellars. A tenth! I would rather give it to the rats; at least the rats are honest about it.
+- `tales·2da5db`: Three of his collectors drink at the mill on the road home, after dark. Go and be the road home.
+- `tales·6ea90b`: Gilded Collector
+- `tales·42fd3b`: Collector Harrod
+- `tales·571fd1` say: Three men in gilt step off the road. "Mags sent you? How sweet."
+- `tales·6dc09d`: The collectors
+- `tales·b8a115`: Dead? All three? Hm. Now. Their purses. Send them back to Gharro, with a note, and he knows exactly what we are. Or keep them, and he never knows who did it.
+- `tales·80ca36` t: Send them back. With a note.
+- `tales·104933` lines: "With compliments, the Cellar." He will frame it. And then he will think very hard about cellars. Here.
+- `tales·08d840` t: Keep them. Let him wonder.
+- `tales·b9f4a0` lines: Wondering is good for a man like Gharro. It keeps him up at night. Here is your share; it is a big share.
+- `tales·8bc899`: A Name in Her Own Hand
+- `tales·0e0980`: Somebody paid to have Sable's name written in somebody else's book. The knives are waiting at the Standing Stones at night, where she meets her clients.
+- `tales·828cd1`: Sable's knives are dead. One had a receipt on him, in a very good hand.
+- `tales·10d413`: I told Sable who paid.
+- `tales·2d8cd5`: You look like you are waiting for something
+- `tales·ff7b2a`: I am. Somebody has paid for my name. Three knives, waiting at the Standing Stones, where I meet the people who want names written.
+- `tales·7c2c84`: I could go. I would rather you went, and I stayed alive. That is what the second rank is for.
+- `tales·ec28c7`: The Knife Who Talks
+- `tales·f27885` say: Three cloaks at the stones. "Not her. Never mind. You will do."
+- `tales·11406a`: A receipt. "Thirty gold for the woman in the tunnel. Paid in full." That hand. I know that hand.
+- `tales·dd5a1e` t: It is Gharro's clerk's hand. Tally.
+- `tales·7e7cfc`: Clerk Tally wrote the receipt for Sable's death. Gharro's money, Tally's pen.
+- `tales·80c3fc` lines: Tally. Of course. The little man who counts. I will write him down. Not tonight. I like to let them wait.
+- `tales·d9b60a` t: Burn it. Whoever paid, they wasted their money.
+- `tales·b7724a` lines: Wasted. Yes. That is a better ending than most of mine. Here.
+- `tales·5ad46f`: The First Spark
+- `tales·384e2d`: Harron's very first fire spirit, made when he was nineteen and careless, never stopped. It walks the Standing Stones on clear nights, burning the pages he lost.
+- `tales·a0ccd2`: The First Spark is out. Harron will pretend he is not upset.
+- `tales·fc19d5`: Harron told me about being nineteen.
+- `tales·ea6fb5`: Is anything troubling the Circle?
+- `tales·16ffbd`: When I was nineteen I made a fire spirit and forgot to tell it to stop. It did not stop. Sixty years.
+- `tales·beac78`: It walks the Standing Stones at night. It burns pages. My pages. Put it out, please. Gently, if you can. You cannot.
+- `tales·6aab49` say: Between the stones, a fire with a face, and two smaller ones that learned from it.
+- `tales·e57bb2`: Out. Sixty years. I should feel relieved. I feel old.
+- `tales·003242`: Here. The pages it did not burn. And a rune I made the same year; I was better at runes than at stopping things.
+- `tales·4ff57a`: The Company Banner
+- `tales·c1b6f1`: Gilt raiders took the Iron Company's old banner from the Wrong Cat's wall. It hangs at their camp east of Halwick, under a sergeant who thinks it is funny.
+- `tales·6742c4`: The banner is back in my hands.
+- `tales·f0f43d`: The Iron Company's banner hangs at the Cat again.
+- `tales·0c2ba7`: Where is the banner?
+- `tales·6f6102`: Gone. Off the wall, in the night, while the lads were asleep and I was... also asleep. Gilt raiders. Their sergeant is flying it at the camp.
+- `tales·50edb2`: Bring it back. Bring the sergeant back too, in whatever shape you like.
+- `tales·c59588`: Raid-Sergeant Coll
+- `tales·0b5166` say: The Company banner, on a pole, with a sergeant underneath it laughing. Not for long.
+- `tales·e32f80`: That is it. The burn in the corner is from Kilnhold, the year before you were born.
+- `tales·c50f76`: The lads will drink to you. I will drink to you twice. And this was the old captain's; she would want it used.
+- `tales·bacd86`: Captain Hollow Comes to Call
+- `tales·6b92b9`: A ghost galleon anchors off Blackwater Cove every new moon and sends her crew ashore to take back what they lost. This time Bess Redd wants it to be the last time.
+- `tales·94f603`: Captain Hollow and his crew are back in the sea. Bess Redd will want to divide the haul.
+- `tales·da3761`: Blackwater Cove sleeps easier.
+- `tales·7ea85d`: Trouble at the Cove?
+- `tales·3a9a06`: Captain Hollow. Drowned a hundred years and still sore about it. Every new moon his crew come ashore here, looking for what we took off his wreck. We did take it. That is not the point.
+- `tales·a5cbe5`: Tonight. Stay at the Cove after dark and help me make it the last time.
+- `tales·8e3f54`: Captain Hollow
+- `tales·64b448` say: Fog, and lanterns in it, and the crunch of dead boots on the beach.
+- `tales·a0e0a9`: Hollow is gone
+- `tales·adc88e`: Gone. He left his hat. I am keeping his hat.
+- `tales·cb017e`: Now the haul from his wreck. It is ours now, properly. Split it with the crew, and they will follow you anywhere. Or take the captain's share and they will grumble and follow you anyway.
+- `tales·e268b8` t: Split it with the crew.
+- `tales·9cb0d3` lines: The crew will sing about you. Badly. Here is your part.
+- `tales·f0b3c3` lines: Fair. Captains eat first. Do not let it become a habit.
+- `tales·3e70d0`: Black Oak for the Hall
+- `tales·9a7d26`: Master Wright has bought the black oaks behind Bramblemoor for a new keel. The wolves of the moor think they are theirs. Guard the fellers while they work.
+- `tales·b016a8`: The black oak is down and on the cart. Wright will want to hear.
+- `tales·35b73c`: The Hall's new keel is black oak.
+- `tales·de26c7`: Black oak, behind Bramblemoor. Best keel wood on this coast, and the moor's wolves sleep under it. My fellers will not go without a sword.
+- `tales·8246cc`: Go and stand there while they cut. You will know when the wolves arrive.
+- `tales·587a41`: Old Moor-Bear
+- `tales·c29c7f` say: Axes in the trees, then howling, then something much bigger than a wolf.
+- `tales·caff5f`: The black oak
+- `tales·6bba3f`: On the cart. All of it. And the fellers have all their fingers, which is not usual.
+- `tales·8d1369`: Here. And iron for your own work; you will be building something one day. Everyone does.
+- `tales·0ec480`: A Varr hunt-name is earned. Mine was taken from me when I left the Weald. I want it back.
+- `tales·f6f7ef`: There is a wolf at the den south of the Folly the Varr call Silverback. Hunt him with me, properly, and I am Uln Silverback-Taker.
+- `tales·cbdbda`: Uln wants her hunt-name back. Silverback, the old wolf at the den south of the Folly.
+- `tales·fdc888`: Silverback is dead.
+- `tales·9a9f59` say: Wolves, and one with a grey back walking slower than the others because he does not need to hurry.
+- `tales·e85843`: Uln is Uln Silverback-Taker now. She says it is too long and she will use it anyway.
+- `tales·50c6d3`: Silverback-Taker. Say it. No. I will say it. ...Good.
+- `tales·5a565d`: Thank you. The Weald will hear it.
+- `tales·dc1fa9`: Gharro owes me six weeks. I asked. He sent two of the Hand to explain why I should not ask again.
+- `tales·b29f9f`: They wait by the Folly. I would like to explain back. With you standing beside me.
+- `tales·1cf5fd`: The sellsword is owed six weeks by Gharro. Gharro sent the Hand to say no.
+- `tales·50d8ba`: Gharro's two enforcers are dead.
+- `tales·c7d0b7`: Gilded Enforcer
+- `tales·07e598` say: "Six weeks? Here is six weeks." Two of the Hand, swords out.
+- `tales·003950`: The sellsword got paid, out of the enforcers' purses. It came to about six weeks.
+- `tales·9724f5`: About six weeks. A little over. I will call it interest.
+- `tales·d722c2`: If you ever need a sword that is owed nothing, that is me.
+- `tales·ebf1e5`: The Poacher Chief
+- `tales·6a93e3`: Poachers in the Weald again. Taking sows with young. The Hunt-Mother asked for me by name.
+- `tales·d55170`: Their chief camps by the old wallow. Come with me.
+- `tales·00d4fd`: Brakka has been asked to deal with the poachers by Old Mother Bristle's wallow.
+- `tales·c09e19`: The poacher chief is dead.
+- `tales·e5dde3`: Poacher Chief Hagg
+- `tales·d132f1` say: Snares, a camp, and men who look up from skinning a sow.
+- `tales·ac3480`: The Hunt-Mother sent Brakka a feather. Brakka says this is a very great honour and will not explain.
+- `tales·44b5a7`: Done. The Hunt-Mother will hear it from me and from the trees.
+- `tales·222997`: You hunted like a Varr. Do not let it go to your head.
+- `tales·36407c`: The Card Sharp
+- `tales·083d79`: A sharp from Saltmarrow cleaned me out at the Cat. Marked cards. I know marked cards; I invented half the marks.
+- `tales·86832e`: He leaves on the Dunmere boat at night with two friends. I want my money, and I want him to know it was me.
+- `tales·a15a62`: A card sharp cheated Bryn and leaves from Dunmere dock at night with two friends.
+- `tales·ab1980`: The sharp's friends are dead and his purse is mine.
+- `tales·4f0b40` say: On the dock: three men and a deck of cards that is far too new.
+- `tales·eb9a2c`: Bryn got her money back, and a deck of marked cards she says are "historically important".
+- `tales·22d6ea`: My money! And his cards. Look at this work. Clumsy. Lovely.
+- `tales·ae3115`: Drinks are on me. Not literally; I am still poor.
+- `tales·ca3182`: The Old Sexton
+- `tales·f51ede`: There is a man in the Old Graveyard who digs graves at night. He has been dead eighty years. He was the sexton before Mother.
+- `tales·6ae4fe`: He digs graves for people who are not dead yet. Mother's name was on one. I want him to stop.
+- `tales·c03262`: The Old Sexton digs graves at night in the Old Graveyard, for people who are not dead yet. One had Mother Tallow's name on it.
+- `tales·770630`: The Old Sexton has stopped digging.
+- `tales·a5c85c` say: A shovel, ringing on stone, and the dead getting up to help.
+- `tales·c2ff17`: Wick filled in the grave with Mother Tallow's name on it himself. It took an hour. He hummed.
+- `tales·f2baf6`: Done. I filled it in myself. It felt nice. Is that strange? Mother says it is strange.
+- `tales·3f7abc`: Here. Mother made you socks. I am supposed to say they are from both of us.
+- `tales·47399b`: The Lamp-Eater
+- `tales·bdf8f5`: Something eats the marsh lamps. Not puts them out. Eats them. The light goes into it.
+- `tales·bcd426`: Come out to the lamps at night. Bring something silver, or something bright.
+- `tales·938db4`: Something at the Sallow marsh lamps eats the light. Quiet Tam wants it gone. Silver or magic will be needed.
+- `tales·732564`: The Lamp-Eater is gone and the lamps burn.
+- `tales·963130` say: The lamps dim one by one, and something pale and fat with light comes out of the reeds.
+- `tales·072060`: Quiet Tam relit every lamp in the marsh, one by one, without speaking.
+- `tales·efde56`: Thank you. That is two words. They are both for you.
+- `tales·a4ea09`: One Last House
+- `tales·3f051f`: Mags wants one more job from me. A house in Little Hollin with the Hand guarding it. Gharro keeps his bribes there.
+- `tales·faca6a`: If I do it, I am square with Mags forever. If you come, nobody dies who does not have to.
+- `tales·78370d`: Moth's last job for Mags: a house in Little Hollin where Gharro keeps his bribes, guarded by the Hand at night.
+- `tales·484996`: The guards are down and Moth has the strongbox.
+- `tales·6a63ab`: Gilded Guard
+- `tales·40f62e` say: Moth slips off. Three of the Hand turn round at the wrong moment.
+- `tales·f8be50`: Moth is square with Mags. She kept one coin from the strongbox, to remember it by.
+- `tales·4565cb`: Square. Forever. ...It feels lighter than I thought.
+- `tales·dab45a`: Your half. And this one coin is mine. Do not ask.
+- `tales·a92f07`: The Last Collector
+- `tales·0c2aa0`: Gharro has sent Vane for me. Vane taught me. He is the best of the collectors.
+- `tales·91fde4`: He wants to meet at the Shrine of the Four. He always did have a sense of drama.
+- `tales·f9cf67`: Vane, the collector who taught Hesk, waits at the Shrine of the Four with two of the Hand.
+- `tales·0593fd`: Vane is dead.
+- `tales·66e1cf`: Collector Vane
+- `tales·506938` say: "Hesk. You look well. That will not last." Vane draws.
+- `tales·d4bb44`: Hesk buried Vane at the Shrine. He said the Four could sort him out.
+- `tales·7b5e0b`: He was right about most things. Not about this.
+- `tales·786f16`: I am done running now. Really done.
+- `tales·0a9bfb`: Tuppence's flock is being eaten. Spiders, at the Hollow Oak. Crows go in and do not come out.
+- `tales·d5c1d5`: Tuppence is very upset. He is a crow. You can tell.
+- `tales·31167f`: Spiders at the Hollow Oak are eating Tuppence's crows.
+- `tales·f1f75d`: The spiders at the Hollow Oak are dead.
+- `tales·ebedc5` say: Webs, full of black feathers.
+- `tales·623824`: Tuppence's flock came back to the Oak. Ysa says they are grateful. They brought me a button.
+- `tales·cba911`: They are coming back. Look. Look!
+- `tales·47b9d8`: They brought you a present. It is a button. It is a very good button.
+- `tales·024837`: A Name for the Book
+- `tales·ff8a81`: My father's ship is in the book with no ending. "Sailed, the Linnet, autumn." Nothing after.
+- `tales·9ee932`: Tamsin says a wreck on the Shoals has a linnet carved on the bow. I want to write the end. I need you there; the dead walk on the Shoals.
+- `tales·0d74c7`: Rose's father sailed on the Linnet and never came back. A wreck on the Shoals may be her.
+- `tales·aaead4`: The Linnet's dead crew are at rest.
+- `tales·6309af` say: A bow with a carved linnet, and men in rotten coats who still think they are crew.
+- `tales·144d70`: Rose wrote the end of her father's line in the harbour book. "The Linnet. Found. At rest."
+- `tales·e623d4`: "Found. At rest." There. It is written.
+- `tales·a2099f`: I am going to sit here a while. You can sit too, if you like.
+- `tales·0da311`: Captain Garrow
+- `tales·e5684c`: My old captain, Garrow, turned pirate after I left him. He uses Gull Isle. He takes fishing boats.
+- `tales·f1fbb7`: I owe him my first command and a broken nose. Time to pay one of those back.
+- `tales·011523`: Captain Garrow, Tolland's old captain, raids fishing boats from Gull Isle.
+- `tales·cf51d1`: Garrow is dead.
+- `tales·69dec9` say: "Marra! Still sailing that bathtub?" Garrow's crew draw.
+- `tales·1a2c4b`: Tolland took Garrow's spyglass. She says she will give it back to him one day, at the bottom of the sea.
+- `tales·aba034`: He taught me everything. Including this. Especially this.
+- `tales·2b3161`: His glass. I will keep it.
+- `tales·531a4f`: The Tags at Kell
+- `tales·d7a3c9`: My uncle's company held Fort Kell in the last war. None came home. Their tags are still up there, on the dead.
+- `tales·783fbc`: Regulation thirty-one: the navy brings its people home. Nobody has. I would like to.
+- `tales·d016c6`: Prentice wants the tags of his uncle's company, who died holding Fort Kell.
+- `tales·dbe748`: The dead at Kell are down, and Prentice has the tags.
+- `tales·534848` say: Skeletons in old navy coats get up out of the grass, still holding the wall.
+- `tales·92ed5b`: Prentice brought the Kell tags home to the Admiralty. There will be a service. He asked me to stand at the front.
+- `tales·84fc0c`: Thirty-one tags. Thirty-one names. Regulation satisfied.
+- `tales·267f1a`: Will you stand with me at the service? You do not have to wear the uniform.
+- `tales·8ad79a`: The Song Under Seal Rock
+- `tales·875f9e`: Sirens at Seal Rock are singing my name. Shellhome's song, sung wrong. They want me back under. Not as me.
+- `tales·3e7da8`: Come with me at night. Put your hands over your ears. Then take them off and fight.
+- `tales·9e2dc0`: Sirens at Seal Rock sing Siv's name at night, trying to draw her under.
+- `tales·85a30b`: The sirens are silent.
+- `tales·369115`: The Old Singer
+- `tales·89d583` say: Singing, low and lovely, with Siv's name in it. She does not look round.
+- `tales·3a4d34`: The sirens are quiet. Siv sang something back, after, that she would not translate.
+- `tales·f9c84c`: Silent. Good. My name is mine again.
+- `tales·749dad`: I sang them something. It was rude. Do not ask me to translate.
+- `tales·3c0028`: The Bright Mary's Mate
+- `tales·848408`: My mate on the Bright Mary, Ben Coyle. He did not lie down when the others did. He walks Gull Isle with what is left of the crew of somebody else.
+- `tales·c833cb`: He would want it finished. So would I.
+- `tales·f5778c`: Ben Coyle, mate of the Bright Mary, still walks Gull Isle with other drowned crews.
+- `tales·1e291e`: Ben Coyle lies down at last.
+- `tales·a26460`: Ben Coyle, Mate
+- `tales·8895b5` say: "Jonas? Jonas, is that you? Why are you with the living?"
+- `tales·80dc6a`: Jonas sat with Ben Coyle's body until the tide came in, then let the sea have him.
+- `tales·7e34a1`: He knew me. At the end. That was the worst part, and the best.
+- `tales·d1ea87`: Thank you. I do not know what I am now. Something with friends, apparently.
+- `tales·5e658c`: The Admiralty still has my father's boat. The Wren. She is rotting at the Admiralty pier as a lesson.
+- `tales·14845d`: I could steal her. I could buy her. I cannot do either with the Admiral watching me.
+- `tales·55512d`: Finch wants his father's boat, the Wren, back from the Admiralty pier. Buy her, or help him take her.
+- `tales·2be93c`: The Wren is Finch's again.
+- `tales·90e0fd` topic: Tell me about your father's boat
+- `tales·fae43c` back: About the Wren
+- `tales·fcfea0`: Finch has the Wren back. He has not sailed her. He sits in her.
+- `tales·c4d3cb`: She leaks. She is perfect.
+- `tales·c1f974`: I owe you. I do not say that. I am saying it.
+- `tales·9faac4`: Buy her from the harbour clerk: three hundred, all above board, and the Admiral sees me grateful. Or we walk on at night and sail her out, and the Admiral sees me gone.
+- `tales·bf08ee` t: Buy her. 300 coin.
+- `tales·037296` lines: You are short. So am I. We are a matched pair.
+- `tales·fa6f66` lines: Above board. I feel itchy. Come on, before the clerk changes his mind.
+- `tales·c1b84b` t: Take her at night.
+- `tales·860e80`: Finch and I took the Wren off the Admiralty pier. 40 on my head for it.
+- `tales·a48799` lines: Ha! Now that is how a Finch gets a boat. Forty on your head. You will wear it well.
+
+### people.js (312 lines)
+- `people·dc546f` watch: The Halwick Watch
+- `people·3c9f2f` temple: Keepers of the Fourfold Law
+- `people·9db160` lantern: The Lantern Compact
+- `people·95c7b9` gilded: The Gilded Hand
+- `people·8623a8` choir: The Pale Choir
+- `people·3fa2c5` title: Captain of the Watch
+- `people·68f30a` bio: Kept the peace in Halwick eleven years. Fair, tireless, short on patience.
+- `people·b957cc` greet: Keep it short. I have a town to run.
+- `people·97f101`: If this is about the cat, I have heard it.
+- `people·7df197`: Stay out of the Ossuary and we will get along.
+- `people·c66952` a: Shut. All four. Something is raising the war dead and I would rather it did not get a road.
+- `people·c7204c` q: Wick and the cat
+- `people·94f968` a: He buried the wrong cat. Mine was asleep on the wall the whole time.
+- `people·8b5a94`: The inn renamed itself. I have not been in since.
+- `people·fd4fc6` name: Watchman Dunn
+- `people·2bb82c` greet: North road is shut. Graveyard is as far as you go.
+- `people·cf1d1c` name: Watchwoman Ferris
+- `people·95d587` greet: Welcome to Halwick. Do not make me regret saying it.
+- `people·690e82`: Lamps are lit to the dock. After that, you are on your own.
+- `people·580bf7` name: Watchman Oake
+- `people·a561f1` greet: Gilt raiders are on the coast road. Travel in daylight.
+- `people·ff7720`: Thirty years on this gate. It has never once been interesting.
+- `people·48eb57` name: Watchwoman Brand
+- `people·e86a39` greet: Shrine road. Farms, then Little Hollin, then trees with opinions.
+- `people·a9aaf2`: If the lamps are out, turn around.
+- `people·fa0c2e` name: Watchman Corley
+- `people·bf7083` greet: Evening. Or whatever it is.
+- `people·1302e1`: Hands where I can see them. Habit. Sorry.
+- `people·9ea75d` name: Watchwoman Ashe
+- `people·541e7c` greet: Nothing to see. That is how I like it.
+- `people·a19598` name: Sister Maren
+- `people·508bf8` title: Keeper of the Fourfold Law
+- `people·63ca3e` bio: Keeps the temple of the Four and the letter of the Law. Kind, sharp-eyed, hard to fool.
+- `people·b3d8c4` greet: The Four keep you. Wipe your feet.
+- `people·8fab83`: The dead shall stay dead. It is the first article for a reason.
+- `people·48b446` q: The Fourfold Law
+- `people·146e44` a: The dead stay dead. No summoner binds more than four. The war ruins stay sealed. What was bound in war is freed in peace.
+- `people·42f7c8`: Eight kings signed it. Somebody is breaking it. I would like to know who.
+- `people·07d282` a: I can speak to the Warden for you. The Four forgive. The Watch charges.
+- `people·e9f167` bio: Remembers every coin he has counted, and everyone who tried to short him.
+- `people·d382d7` greet: Thirty years. Not one copper missing. Do not be the first.
+- `people·2c503c`: Deposits on the left. Complaints nowhere.
+- `people·89c692` a: Edwin. Careful man. He has been fretting over the deposit book all week and will not say why.
+- `people·838e8c` bio: The most careful man Mott ever hired.
+- `people·c988f4` greet: Sorry. Counting. One moment. No, lost it.
+- `people·21858b`: Do you know anything about guild dues? Never mind.
+- `people·09ee90` q: The deposit book
+- `people·2bb72b` a: Guild dues go in. A tenth comes out the same night. No receipt. Every month.
+- `people·67e6da`: I want to be sure before I say a name. I am nearly sure.
+- `people·034fee` name: Clerk Oswin Tally
+- `people·0990c3` title: Guild Registrar
+- `people·734469` bio: Keeps the guild rolls. Says they are perfect.
+- `people·a8cc6c` greet: The rolls are in perfect order. Perfect.
+- `people·2f275d`: Charters, dues, seals. What do you want?
+- `people·85cb88` a: Every guild in the realm pays through my books. Every one. Why do you ask?
+- `people·60ad58` name: Junior Clerk Pim
+- `people·5fc42e` title: Guild Registrar (junior)
+- `people·1507c3` bio: Three years as Tally's junior. Has found eleven mistakes in his handwriting.
+- `people·817544` greet: Guild business? I do all of it anyway.
+- `people·4a9e9b`: Mister Tally keeps one drawer locked. I am told not to wonder about it.
+- `people·597995` title: The Wrong Cat
+- `people·ed6a04` bio: Runs the only inn in Halwick and named it after the Warden's least favourite story.
+- `people·da8066` greet: Bed is ten. Ale is four. Opinions are free.
+- `people·0777ef`: If you are here about the name, ask Wick. Then ask the Warden. Then duck.
+- `people·2bf3ec` name: Bryn Holloway
+- `people·d7f960` title: Cards, dice and bad decisions
+- `people·3b09e1` bio: Loses at cards most nights. Owes half the town.
+- `people·b0e499` greet: Fancy a hand? I am due a win. Have been for six years.
+- `people·b089d6`: I buy things. I do not ask where things come from. It is a courtesy.
+- `people·46795f` name: Odda Coin-Purse
+- `people·7f25fd` title: General Goods
+- `people·1d9cde` bio: Sells potions, buys almost anything, haggles like her life depends on it.
+- `people·50ca7b` greet: Buying or wasting my time? Either costs.
+- `people·10672b`: Rule one: walk away. Rule two: come back.
+- `people·22e6f1` name: Hetta Coalhand
+- `people·dc466c` bio: Halwick's smith. Hits things until they improve.
+- `people·9058f3` greet: Iron I have. Steel if you can pay. Patience I am out of.
+- `people·2544c2`: The Grael do it better. Do not tell them I said so.
+- `people·7ba355` name: Bram the Tanner
+- `people·89c148` title: Hides and Leathers
+- `people·ebab99` bio: Has worked leather in Halwick since before most of the Watch was born.
+- `people·766e12` greet: Wolf, boar, deer. I buy all of it. Bear if you are still alive.
+- `people·a6b0fe`: I have opinions about hats. Buy something first.
+- `people·9ae9f9` name: Old Hobb Allhands
+- `people·1801a1` title: Every trade, a little
+- `people·d338eb` bio: Smith, tanner, tailor, cook, brewer, scribe and, for one very bad summer, an enchanter.
+- `people·53ea6f` greet: Master of nothing. Makes me the right teacher. I remember being terrible.
+- `people·23e887`: Use the benches. Break something, you sweep it.
+- `people·c733ff` bio: Carried a lamp in the Fourfold Guard. Still checks every lamp on the Kingsroad.
+- `people·6de11c` greet: A light is a promise that someone is still here.
+- `people·9355ca`: Count the lamps on your way in? I do. Every night.
+- `people·450112` a: Some dark does not end at dawn. There are things that will not cross a lit road.
+- `people·f5b545`: We keep the lamps. That is the whole of it. It is enough.
+- `people·b48bb9` name: Master Terrothy
+- `people·b44785` title: Armory Master
+- `people·6cba78` bio: Runs the training yard. Every weapon here is earned.
+- `people·e9d05f` greet: Pick one weapon. Get good. Then pick another.
+- `people·4cdbb1`: Feet first. Everyone forgets the feet.
+- `people·fecae9` bio: Three lanterns, two shovels, and the best intentions in the Vale.
+- `people·eb5747` greet: Oh! You are alive. Good. I mean. Hello.
+- `people·591ebc`: I do not go out after dark. I have three lanterns and I still do not.
+- `people·4caa47` q: The wrong cat
+- `people·418832` a: It was a grey cat. The Warden has a grey cat. I gave it a lovely service.
+- `people·3fbe4d`: Hers came back that evening. Nobody has claimed the other one.
+- `people·20f9e7` name: Dapple the Post-Rider
+- `people·c0170e` title: Letters, late and otherwise
+- `people·8c88f1` bio: Has never lost a letter. Has delivered one ten years late.
+- `people·ab9281` greet: Never lost a letter. Some take the long way.
+- `people·88e814`: This is Thursday. He is faster than me. Do not tell him.
+- `people·7114c5`: Little Hollin
+- `people·c824a7`: The Dunmere dock
+- `people·770787`: The Old Graveyard
+- `people·050044` greet: Blue is dear this year. Blame the coast road.
+- `people·ccab78`: The Warden had the gates repainted. Same colour. Do not ask.
+- `people·511a7a` name: Tobin Weaver
+- `people·5d0fb9` greet: Mind the well. It is deeper than it looks. Everything is.
+- `people·41055c`: Heard the lamps are going out west of here.
+- `people·39cd89` name: Mother Tallow
+- `people·94b6cd` greet: My Wick is a good boy. Jumpy. But good.
+- `people·527b38`: He hears singing up at the graves. I told him to stop listening.
+- `people·ce45c1` greet: Turnips are short. Ask the Hartleys why.
+- `people·52fae6` greet: Dunmere perch. Caught today. Today-ish.
+- `people·42e8e9`: Something in that lake is bigger than my boat. I fish the shallow end.
+- `people·720083` title: Master Builder, in dispute
+- `people·5cf6e0` bio: Has built eleven towers. Ten are still up. He will tell you about the eleventh.
+- `people·8103a7` greet: I am not coming down.
+- `people·24fe11`: Mind your head. I drop things when I am angry, and I am angry.
+- `people·57eaac`: Forty courses. Four hands of sink. Do the sum.
+- `people·a6885c` a: It is a good tower. It is on a bad hill.
+- `people·32aee2`: I told him. He said build higher. That is not how holes work.
+- `people·5a1c94` q: Eleven towers
+- `people·52b123` a: Ten are still up.
+- `people·be687e`: The eleventh was also on a hill somebody else chose.
+- `people·62063d` name: Aurelian Gharro
+- `people·4a2eb2` title: the Gilded Hand
+- `people·98e783` bio: A hero for hire. The hire is the important part.
+- `people·dd488c` greet: Aurelian Gharro. You have heard of me. It was all true, and I wrote most of it.
+- `people·2f434d`: I am building a tower. It is going to be magnificent. It is going to be finished.
+- `people·864aa7` q: Who pays you?
+- `people·d63359` a: Whoever pays best. This season the pay comes in bone coins. I do not ask what they are for.
+- `people·cfd532` name: Gilded Sellsword
+- `people·eff9dd` greet: Talk to Gharro. He likes it.
+- `people·32c187` greet: The pay is good. The poetry is not.
+- `people·84d60f` name: Mayor Dobbin Pell
+- `people·386942` bio: Led Little Hollin twenty-two years, mostly by saying yes to everything.
+- `people·45d7ec` greet: Welcome, welcome! Yes! Whatever it is, yes!
+- `people·61015d`: I have written to the Warden about the lamps. Four pages. She replied with one word.
+- `people·7159c9` a: Six cottages, one well, one schoolteacher who has not let dying slow her down. It is a good village.
+- `people·0598d5` title: Rearranging the furniture
+- `people·17a87b` bio: Taught school in Little Hollin for fifty years. Death has not made her less particular.
+- `people·3a8f02` greet: Sit up straight. I do not care that you are grown.
+- `people·943303`: That desk goes by the window. It has always gone by the window.
+- `people·6096b6` name: Granny Wenlow
+- `people·047d62` bio: Herbalist, midwife and resident terror. Her charm bags actually work.
+- `people·3bb5f0` greet: If it is blue and grows on a grave, do not put it in soup. Usually.
+- `people·31ffd2`: You look peaky. Everyone looks peaky. Sit.
+- `people·32fd71` greet: She walks the lanes at night. With a lantern. Looking for him.
+- `people·9ce61a`: We bolt the doors at dusk. All of us.
+- `people·91d230` greet: The widow's cottage has been empty since the war. Mostly empty.
+- `people·173755`: Granny says not to follow a light you did not light.
+- `people·f86062` greet: The dead walk home from the old graves. Ours used to live here.
+- `people·d164c3`: Raiders by day, risen by night. I miss being bored.
+- `people·a33589` name: Haskett the Miller
+- `people·50598b` bio: Died last spring and has carried on working ever since.
+- `people·e2b0f5` greet: Morning! Or evening. Hard to tell when you are see-through.
+- `people·5c7f69`: The flour is technically cold air. The loaf is still good.
+- `people·285b77` a: Tripped on the wheel-shaft. Did not notice for a week. The flour kept coming out, so I kept going.
+- `people·a499c6` name: Goodwife Hartley
+- `people·f782a2` title: Hartley Farm
+- `people·71901e` greet: Turnips. Again. Every night a row gone.
+- `people·fcc3d9`: It is not rabbits. Rabbits do not take the whole plant and say sorry.
+- `people·16eb50` title: Shrine Road Farm
+- `people·91b7f4` greet: Gilt raiders took the last cart. Wore little crowns on their sleeves.
+- `people·5acc6a`: Wolves at the sty, raiders at the barn. I should have been a miller. No. Not a miller.
+- `people·6543ae` name: Ysolde Barrow
+- `people·542e62` greet: My brother Ned worries for both of us. Saves me the trouble.
+- `people·d4e98d` name: Colm Pasture
+- `people·3ec041` title: South Pasture
+- `people·5c1c25` greet: Greymane took two ewes this month. Sixty coin on his head and nobody has collected.
+- `people·811d4f`: The sheep know before I do. Watch the sheep.
+- `people·6f13ba` name: Mabel Thatch
+- `people·9f7952` bio: Has baked bread for the town every morning for thirty-one years, including the morning the Choir came, when she handed out loaves to the Watch on the walls and called it breakfast.
+- `people·816a04` greet: Mind the flour. Everything is flour. You will go home looking like a ghost.
+- `people·708b71`: If you are going out there, take a bun. Nobody fights well on an empty stomach.
+- `people·ae92e1` q: What is the news?
+- `people·74914f` a: The news is that somebody is stopping my flour on the road, and somebody else's bees are making the best honey in the Vale and will not share it.
+- `people·f1c496` title: Wants to be a hero
+- `people·cf0d17` bio: Nine and three-quarters. Has decided to become a hero. So far he has a saucepan for a helmet and the absolute certainty of a boy who has never been bitten by anything.
+- `people·4b80a6` greet: Are you a real hero? A REAL one? Have you killed a dragon? A big rat? A medium rat?
+- `people·ecf196`: When I grow up I am going to be a hero just like you. Only taller.
+- `people·dda4a9` title: Sallow, and quick with it
+- `people·8bd12c` bio: Nineteen, Sallow, and faster than anyone in the Cellars except Mags, who cheats. Keeps her eyes on the door.
+- `people·ccc631` greet: You are new. New is interesting.
+- `people·3ae7fa`: If you are looking for Mags, she has seen you already.
+- `people·59f070` name: Hesk Ironside
+- `people·998902` title: Lately of the Gilded Hand
+- `people·9e4ffb` bio: Three years a Gilded sellsword. Walked out on Gharro with three months' pay he had not earned, and has been looking over his shoulder ever since.
+- `people·6cc765` greet: Keep walking, friend. Or do not. Up to you.
+- `people·318a13`: You are not Gilded. Good.
+- `people·dc83de` title: Granny Wenlow's apprentice
+- `people·bf68b7` bio: Sixteen, and learning herbs from Granny Wenlow, who says she has the hands for it and the patience of a wasp. Keeps a crow called Tuppence, when he stays kept.
+- `people·120de1` greet: Have you seen a crow? Rude one. Answers to Tuppence. Answers to nothing, really.
+- `people·1355e7`: Granny is inside. Knock loud; she pretends not to hear.
+- `people·39a0eb` title: Keeps the Quiet Book
+- `people·d08226` bio: Nobody knows where she came from. She reads every page before she writes in it, and she has very neat handwriting.
+- `people·1b783c` greet: You found the tunnel. Good. Most do not look down.
+- `people·50266d`: Quietly, if you please. Sound carries in here.
+- `people·945472` name: Captain Wendel Rook
+- `people·d55ea0` title: The Iron Company
+- `people·32dab0` bio: Forty years a sellsword and still has all his fingers, which he will show you. Runs the Iron Company from the table nearest the fire.
+- `people·feee99` greet: Sit down, you are making the place look untidy.
+- `people·0b30d8`: Looking for work or looking for trouble? Same desk.
+- `people·4bafc0` title: Knows everything
+- `people·7e0b2c` bio: Eight. Nan Dyer's girl. Knows where everybody in Halwick was last night, and will tell you for a bun.
+- `people·2809c7` greet: Mister Mott sneezed four times this morning. I counted.
+- `people·805c7f`: I know a secret. It costs a bun.
+- `people·17818a` title: Small and loud
+- `people·4c4cb9` bio: Seven. Pip Fennick's lieutenant, by his own appointment. Has a stick. Wants a better stick.
+- `people·9f9ed1` greet: I am a lieutenant. Pip said.
+- `people·1c97d1`: Have you got a stick? A good one?
+- `people·b6c61b` name: Widow Harrow
+- `people·34130b` title: Knows everyone's business
+- `people·4dc716` bio: Sits on the bench by the well and knows everything that happens in the Vale, usually before it has finished happening.
+- `people·4bcad5` greet: Sit, sit. You look like someone who has heard the news. No? Then sit, and I will tell you.
+- `people·482c53`: I do not gossip, dear. I keep people informed. It is a public service.
+- `people·950510` title: The old gravedigger
+- `people·b54eb4` bio: Has buried half the town and expects to bury the other half, eventually, in no particular hurry. Lately the dead have been unburying themselves, and he takes it personally.
+- `people·c87e58` greet: Morning. Nobody dead today? Shame. I have a lovely spot by the yew.
+- `people·291357`: They keep getting up. Fifty years I have been digging, and now they keep getting up.
+- `people·df161c` a: The Tallow boy does the digging now. I do the remembering. Somebody has to know who is under what.
+- `people·562b55` title: Retired beast-warden
+- `people·bd57cf` bio: Kept the beast-graves for forty years and has the scars to prove it: a set of boar teeth across his left forearm, which he will show you whether or not you ask.
+- `people·a82970` greet: Mind the boars. They remember faces. Mine, especially.
+- `people·ca03da`: The Tuskwood has been wrong since the Choir came. The animals are scared, and scared animals bite.
+- `people·61be66` name: Brin Quickhand
+- `people·3adfdf` title: Teller of stories
+- `people·109081` bio: Eleven, and knows every story the Varr have ever told, and several they have not. She tells them to anyone who stands still long enough.
+- `people·b8d5e4` greet: Do you want to hear about the Bone-King? Everyone wants to hear about the Bone-King.
+- `people·79e065`: The old Varr say the beast-gods sleep under the Tuskwood, and they dream us.
+- `people·9e3c0f` bio: Grows, picks, brews and sells everything green in the Tuskwood, and has strong opinions about all of it.
+- `people·a939b9` greet: Do not touch that. Do not touch that either. Actually, just do not touch anything.
+- `people·44e09b`: Everything in the Tuskwood is medicine or poison. The trick is knowing which, and how much.
+- `people·3ddeef` name: Gilly Barrow
+- `people·731aeb` title: Runs the greased piglet
+- `people·ed8866` bio: Ned Barrow's daughter. Brings the piglet to every fair, and has never once been beaten by it.
+- `people·331da9` greet: Roll up! Lose a pig!
+- `people·daf13b`: He is greased. So is my brother, by accident.
+- `people·8b6d1a` bio: Comes in from Little Hollin on fair days with a cart of apples and a pot of sugar, and goes home with neither.
+- `people·54f321` greet: Apples on sticks! Sugar on apples! Teeth sold separately.
+- `people·27c83a`: One each. Two if nobody is looking.
+- `people·e4fa5c` name: Jory the Fiddler
+- `people·73542b` title: Plays the fair
+- `people·6e4faa` bio: Knows four songs, and they are all the same song.
+- `people·25f778` greet: Request? I know four songs.
+- `people·b94743`: This next one is about a pig.
+- `people·71e429` title: The other tinker
+- `people·e2cc20` bio: Mends pots, grinds knives and sells whatever fell off his brother's cart. Outside the east gate one day, on the Shrine Road the next, down the Kingsroad the day after.
+- `people·9dda9c` greet: Pots mended, knives ground, brothers mourned. In that order.
+- `people·ba6999`: Everything works. If it does not, I was never here.
+- `people·43b3a6` title: The miller's apprentice
+- `people·c15d20` greet: Is it the water? Is the water coming?
+- `people·e04124`: Mister Haskett said wait here. So I waited.
+- `people·d15e05` title: Buys and sells. Mostly buys.
+- `people·eda9bd` bio: Has kept the market under the Wrong Cat for nineteen years. The Watch has looked for it for nine.
+- `people·b58d93` greet: Buying or selling? Do not say looking.
+- `people·1628af`: Everything here fell off something. Mind your head. Some of it is still falling.
+- `people·c158f0`: I do not ask where it came from. I do ask whether anybody is following it.
+- `people·2c0522` a: The inn's cellar, then the old gaol's, then nobody's, then mine.
+- `people·157d79`: What comes into Halwick by the gate pays the gate. This does not come by the gate.
+- `people·b7f379` a: Nine years the Warden has wanted my sticks. She is a patient woman. So am I, and I am underneath her.
+- `people·e00cd2` bio: Was the door of the old gaol. Is the door of this.
+- `people·debe29`: Mags is in. That is not the same as you being in.
+- `people·bb20e7` a: It is a name.
+- `people·16b646`: I have heard them all. I did not laugh then.
+- `people·25a733` name: Netmender Aldous
+- `people·6ae092` greet: Cast from the end of the pier. Patience is the bait.
+- `people·2e5cb1`: I mend nets. The lake unmends them.
+- `people·60593e` name: Harron Ashlar
+- `people·ae5233` title: Hermit of the Tower
+- `people·b17623` bio: Fought in the last war against the necromancers. Has spent a hundred years avoiding anyone who might ask.
+- `people·b81c48`: If you are here about the war, the stairs are behind you.
+- `people·f3c9c3`: Do not touch the socks.
+- `people·249287` q: Forty right socks
+- `people·dc55a6` a: I had a wife. She knitted. She only ever finished the right one. Now get out.
+- `people·29b821`: ...You can stay. Do not make a thing of it.
+- `people·a939de` a: Six hundred a side was a skirmish. I am not telling you the rest.
+- `people·66903a` name: Brother Ansel
+- `people·281a41` title: of the Pale Choir
+- `people·ba091d` bio: Joined the Choir because he wanted his brother back.
+- `people·a182e1` greet: Please do not hurt me. I only carry the shovel.
+- `people·876046`: They said the Mother gives them back. All of them. I only want the one.
+- `people·20aafd` a: We dig where the map says. The Deacon sings them up. Then they walk east.
+- `people·5179fe`: I have not seen my brother walk east. I have looked.
+- `people·3049df` name: Brakka Thornhide
+- `people·84b5d7` title: Hunt-Second of the Weald
+- `people·b65a08` bio: Second of the Hornstead hunt, camped at the edge of the Vale until the pass opens.
+- `people·5f8302` greet: Human roads. Human gates. We wait. We are good at waiting. We were bred for it.
+- `people·6e8253`: Do not say the word leash here.
+- `people·c80068` a: The druids bred us for their war and went home when it ended. We stayed. The woods are ours now. Ask nicely.
+- `people·4645e9` title: Hunter of the Weald
+- `people·b20e64` greet: Old Mother Bristle is in your wood. She is nobody's to hunt but she will not stop. Your people should have left the boy alone.
+- `people·aa5855` name: Slag-Sister Onna
+- `people·9c990d` title: Kilnlands trader
+- `people·dfc763` bio: Carts kilnsteel north from Cinderhall. Stuck at a shut pass with a full cart.
+- `people·b6cd40` greet: Pass is shut. Cart is full. I am patient. I am also bored.
+- `people·d2bff2`: We do not quench. We wait. You should try it.
+- `people·ad8067` a: The elementalists woke stone to fight. Nobody told us to stop being awake. So.
+- `people·fa5e10` title: Keeper of the marsh lamps
+- `people·1a8a72` bio: One of the Sallow. Keeps lamps where the witchfinders do not look.
+- `people·5e20dc` greet: You found the lamps. Most do not. Please do not tell the ones who would put them out.
+- `people·5ab4bb`: I woke up in a ditch a hundred years ago. I still do not know whose face this is.
+- `people·cd943b` a: We were thralls. Our masters died and we did not. The Law has no clause for that. So the witchfinders wrote one.
+
+### talk2.js (326 lines)
+- `talk2·e01b25` guard: Stand here. Look at people. Decide which ones are trouble. You are a maybe.
+- `talk2·491b10`: Twelve hours on a gate teaches you everybody's walk. Yours says you have somewhere to be and no idea where.
+- `talk2·c050e8`: I check carts. You would not believe what people think is a clever place to hide a goat.
+- `talk2·b83aa3`: Mostly I stop fights that would have stopped by themselves. Now and then one would not have.
+- `talk2·ed83fe`: The pay is bad and the boots are worse. The view of other people's business is the whole of it.
+- `talk2·26438d` inn: I pour, I listen, and I forget most of it by morning. Most.
+- `talk2·05ebbc`: An inn is a kitchen with opinions. I supply the kitchen.
+- `talk2·6a19c8`: People tell an innkeeper things they would not tell a priest, because I do not make that face.
+- `talk2·85279c`: Beds, stew, and somewhere to be wrong out loud. That is the trade.
+- `talk2·3b31b9`: I water nothing. I do charge for the privilege of knowing that.
+- `talk2·43d0fb` smith: Heat it, hit it, quench it, and listen. Iron tells you when you have got it wrong. Loudly.
+- `talk2·4ec805`: Anybody can make a sword. Making a hinge that still works in thirty years, that is smithing.
+- `talk2·7bca47`: I mend more than I make. People will break anything if you give them a year.
+- `talk2·e3eff2`: Bring me what is worn and I will tell you how you fight. The dents are honest even when you are not.
+- `talk2·07b956`: Nails, mostly. Nobody sings songs about nails. Everything is held together by them.
+- `talk2·bc6114` priest: I keep the lamp lit and the door open. Either one going out is a bad sign.
+- `talk2·eacbf7`: People come for weddings, burials, and when they have done something. I can usually tell which before they sit down.
+- `talk2·8a9e77`: I mend what can be mended and sit with what cannot. The second is most of it.
+- `talk2·3243ae`: The four arts made this world and nearly ended it. I teach the one that only ever fixed things.
+- `talk2·37779b`: Faith is turning up. I turn up. Some days that is all there is to say for me.
+- `talk2·29c44d` farmer: Up before the light, down after it, and in between I argue with weather.
+- `talk2·6b29cc`: The ground gives back what you put in, less a tenth for crows and a tenth for the Warden.
+- `talk2·0162db`: A farm is forty jobs and none of them finished. You get to choose which one you are behind on.
+- `talk2·e267cf`: I grow what sells and eat what does not. Turnips, mostly, in both cases.
+- `talk2·f73ada`: Animals are easy. They want food and no surprises. People could learn from that.
+- `talk2·e9ed5c` sea: The sea pays well and collects on it. Every family here has paid.
+- `talk2·82e401`: Nets, tide, wind. You read all three before breakfast or you do not get a breakfast.
+- `talk2·2f5335`: A boat is a hole in the water you pour work into. I would not do anything else.
+- `talk2·96b94d`: I can tell you the weather for three days by the smell. For the fourth you want a priest.
+- `talk2·9041dd`: Fish do not keep. Everything we do is done in a hurry because of it.
+- `talk2·8c8073` shop: Buy low, sell high, and remember who paid on time. That is all of it. People make it sound harder.
+- `talk2·992f54`: I sell what people need and three things they did not know they needed. The three pay the rent.
+- `talk2·e8b8c5`: Every price in here is an argument I have already had with myself and won.
+- `talk2·24234a`: A shop is trust with shelves. Lose the first and you may as well burn the second.
+- `talk2·191a46`: I know what everybody in this town buys. You would be amazed what that tells you.
+- `talk2·e1c627` law: I keep the peace. It is heavier than it looks and nobody thanks you for carrying it.
+- `talk2·3ebcbc`: There are four articles of the Law and about four hundred ways people think they have found round them.
+- `talk2·0fad86`: Most trouble is drink, debt, or somebody's brother. I keep a list. The brothers are winning.
+- `talk2·ddffd5`: I would rather talk a man down than cut him down. I am good at both, which is why the first usually works.
+- `talk2·fd03de`: You hold the line or there is no line. It is not complicated. It is only hard.
+- `talk2·7a575d` hunter: I walk a long way, sit very still, and am usually wrong about where they went.
+- `talk2·1826b7`: Take the old and the slow and leave the rest. The woods keep accounts better than any clerk.
+- `talk2·0d73bf`: Tracks, droppings, a bent stem. The ground is a letter if you were taught to read.
+- `talk2·436188`: People think it is the kill. It is the six hours of not sneezing.
+- `talk2·00d989`: I sell pelts and I sell warnings. Nobody buys the warnings.
+- `talk2·aa8fb7` miner: You go down in the dark, bring up a rock, and come back with fewer fingers than you would like.
+- `talk2·2f99dc`: Ore does not care who owns the hill. The people who own the hill care a great deal.
+- `talk2·63a619`: Listen to the timbers. They creak before they go. Not long before.
+- `talk2·54e86e`: Half of mining is carrying water out. Nobody tells you that when they are hiring.
+- `talk2·2bad05`: I have dug in three countries. The dark is the same. The pay is what changes.
+- `talk2·9ce60d` young: I am going to be somebody. I have not picked who yet. There is a list.
+- `talk2·68a7ce`: I run errands. I am the fastest. Nobody has timed it, but I am.
+- `talk2·12e953`: Everybody says wait till you are older. I have been waiting for years and I am still not.
+- `talk2·d22b0e`: I know every way over every roof in this town. That is a job. It is just not a paid one.
+- `talk2·3dbe05`: I am practising. For what, I will know when it turns up.
+- `talk2·efb7ec` old: I did things, once. Now I mostly watch other people do them worse.
+- `talk2·c88a3a`: I am retired. It means I work for nothing and nobody listens.
+- `talk2·1b03b1`: I remember when that road was a track and that inn was a field. Nobody asks.
+- `talk2·0f082d`: I keep things. Stories, grudges, a very good knife. They all still have an edge.
+- `talk2·5cf23c`: At my age the trade is staying alive out of spite. I am very good at it.
+- `talk2·73dc41` master: I teach. Most of teaching is watching people do it wrong until they are tired enough to listen.
+- `talk2·fd01ce`: A skill is a thousand small corrections. I sell them at a fair price, in order.
+- `talk2·2ca11f`: I can show you in an afternoon what took me ten years. It will still take you ten years.
+- `talk2·e377c4`: People want the secret. The secret is the dull part, done every day.
+- `talk2·4680b4`: I had a master once. I use her words. I used to think they were mine.
+- `talk2·746bfd` folk: A bit of this. Whatever wants doing, and pays, and does not need a ladder.
+- `talk2·0d6209`: I get by. Nobody writes that down as a trade, but most people have it.
+- `talk2·ccaebd`: I do what my mother did, less well, for more money. That is progress.
+- `talk2·7e5cd8`: Work is work. I would rather talk about nearly anything else, which you may take as an answer.
+- `talk2·1ac7df`: I mind my own business. It is a small business. It takes all day.
+- `talk2·2bb040` halwick: Halwick has never been attacked. People here think that is a law of nature. It is a run of luck.
+- `talk2·a7319b`: Market, well, Watch-house, in that order of importance. The Warden would put them the other way round.
+- `talk2·f76400`: Everybody knows everybody. It is a comfort until you want to do something privately.
+- `talk2·3fb5f0` hollin: Little Hollin is eleven people and a dispute about a hedge. I would not live anywhere else.
+- `talk2·d83e49`: Nothing happens here. We work quite hard at that.
+- `talk2·e93709`: You can hear a cart coming from a mile off, which gives us time to decide whether we are in.
+- `talk2·41cba4` salt: Saltmarrow is three towns on top of each other: the quay that works, the middle that sells, and the top that prays and counts.
+- `talk2·3f3198`: Everything here faces the sea, including the graves.
+- `talk2·c4aa89`: The Admiralty runs the harbour, the Company runs the money, and the tide runs both.
+- `talk2·d5b6e7` gullsend: Gullsend is fish, and people who smell of fish, and gulls who have opinions about both.
+- `talk2·c313e7`: We are a day from Saltmarrow and a century behind it. Suits us.
+- `talk2·cb1f44`: When the boats are out the village is women, children and me. I do not say which I count as.
+- `talk2·f494bb` cragwick: Cragwick hangs on the cliff like it is thinking about letting go.
+- `talk2·2d39ed`: The wind never stops here. You stop hearing it after a year. Then you go inland and cannot sleep.
+- `talk2·563cad`: We keep the beacon. Ships we will never meet stay off rocks because of us. Nobody says thank you. That is rather the point.
+- `talk2·d214a7` ironwater: Ironwater has one street, one well, and guns round the well. That is the whole constitution.
+- `talk2·cd0218`: The Combine pays the sheriff, the sheriff keeps the peace, and the peace is whatever the Combine can afford.
+- `talk2·425b72`: Water is two coin. Everything else in this town follows from that.
+- `talk2·5f7054` dustwell: Dustwell is a stage post and a hole with water in it. People have been shot over the hole.
+- `talk2·18c20b`: Nobody is from Dustwell. Everybody is passing through. Some have been passing through for twenty years.
+- `talk2·1bdf2b`: The wind-pump squeals. When it stops, start worrying.
+- `talk2·91d602` hollow: The Hollow is where people go when the Reach has no more use for them. It turns out to be most people.
+- `talk2·688d50`: We live in the caves the old ones cut. They were hiding from something too.
+- `talk2·be4940`: We share. It is not a virtue. There is not enough of anything to do it another way.
+- `talk2·15c163` redmesa: The Mesa is a camp, not a town. Towns have rules. We have an understanding.
+- `talk2·1dbcd1`: Up here you can see anybody coming for half a day. We like that in a home.
+- `talk2·87be6a`: They call us bandits in Ironwater. In Ironwater they also call the Combine honest.
+- `talk2·9b40a3` itzala: Itzala is a temple that people happen to live in. The Sun keeps the hours and the rest of us keep up.
+- `talk2·dd8dba`: No man walks here uninvited. It keeps the streets quiet and the gossip excellent.
+- `talk2·be0a6e`: The pyramid is older than the city. The city is older than the story about who built the pyramid.
+- `talk2·9edc79` landing: The Landing is the last place the river is polite. After this it belongs to the jungle.
+- `talk2·f8f7e2`: Everything that comes down the river stops here to be looked at. Including you.
+- `talk2·e6f78a`: We are the door. Nobody thanks a door.
+- `talk2·affab9` moontemple: The Moon keeps what the Sun would rather forget. Somebody has to.
+- `talk2·6cb7ad`: It is quieter here than Itzala. We think more and say less, and are disliked for both.
+- `talk2·f93a1b`: The Sun rules the day. Count how many hours that leaves.
+- `talk2·555bbf` cragholm: Cragholm is cut into the thing that is trying to kill us. Rock-folk find that restful.
+- `talk2·97db78`: The ground shakes twice a day. You stop spilling your drink after the first year.
+- `talk2·25369e`: When the Titan shifts in his seat, every house here leans. We build them to lean.
+- `talk2·fcf8ae` lastember: Last Ember is carts in a ring and a fire in the middle that has not gone out in nine years.
+- `talk2·f5feaa`: We are what is left. Of what, depends who you ask and how drunk they are.
+- `talk2·f7b77d`: Nobody planned to stay. The carts just stopped being able to leave.
+- `talk2·c7db0b` deepforge: Deepforge is a door, a forge, and four hundred shifts of grievance.
+- `talk2·b2e6ad`: The dwarves were here before the Titan sat down. They mention it.
+- `talk2·5ef079`: They make the best steel in the world and will not sell it to anybody they have met.
+- `talk2·7c34e9` vale: The Vale is soft country. Soft country gets taken, sooner or later, by somebody from hard country.
+- `talk2·d83c44`: Four passes out of the Vale and the Warden has shut all four. That is not a thing you do when nothing is wrong.
+- `talk2·593464`: Good soil, steady rain, and nothing worse than a wolf. We do not know we are born.
+- `talk2·85b6fb` north: The coast makes hard people and good soup. You get used to the first for the sake of the second.
+- `talk2·fa9791`: Everything up here is salt: the air, the fish, the tempers.
+- `talk2·a4db7d`: They say the dead walk out past Mourne. On this coast the dead have always had more to do than the living.
+- `talk2·edf6ef` west: The Reach has three laws and they are all whoever is holding the gun.
+- `talk2·123d29`: Out here water is money and money is water, and there is never enough of either.
+- `talk2·356cfb`: Something under the Reach hums. Miners hear it first. Then they stop wanting to be miners.
+- `talk2·52bd0e` south: The jungle was here before the temples and will be here after. It is patient in a way people are not.
+- `talk2·965f53`: Things grow in the Thornwild that should not, at a speed that should worry you.
+- `talk2·fc4a7a`: Sun and Moon have been arguing for six hundred years. The jungle is the only one enjoying it.
+- `talk2·5cb6ac` east: The Cinderlands are what is left when two things that cannot die keep trying to kill each other.
+- `talk2·4c1ad3`: You learn to read the ground here. Black is cool, grey is warm, red is too late.
+- `talk2·9766ee`: Nobody chose this country. We were just standing here when it happened.
+- `talk2·a30f0e`: A roof that does not leak and a door that shuts. I am halfway there. It is the wrong half.
+- `talk2·1298e5`: To see the sea, once. Or, if you are asking somebody who lives by it, to stop seeing it.
+- `talk2·ea55dd`: My father's debts paid, in full, to his face, at his grave.
+- `talk2·d5817c`: One quiet year. Just one. I would like to know what I am like in a quiet year.
+- `talk2·e532d4`: To be owed nothing and owe nothing. People say that is death. I say it is a Tuesday I have not had yet.
+- `talk2·507e9d`: A proper horse. Not a good one. A proper one.
+- `talk2·173495`: For my sister to write back.
+- `talk2·b73e85`: To finish the thing in the shed. Do not ask. It is nearly a boat.
+- `talk2·eacb35`: Enough put by that winter is a season and not a threat.
+- `talk2·0532a1`: To be asked, for once, instead of told.
+- `talk2·46fae6`: Somebody to leave it all to. There is not much. It still wants somebody.
+- `talk2·a33faf`: To go back to where I was born and find it smaller than I remember.
+- `talk2·0c10b4`: A good night's sleep. I had one in the spring of the year before last and I think about it.
+- `talk2·d3a5f6`: To be wrong about how this ends.
+- `talk2·7ffdf4`: My name on something that lasts. A bridge. A bench. A recipe.
+- `talk2·59a72f`: To win one argument with my mother before one of us dies. She is ahead on years and I am ahead on spite.
+- `talk2·4078af`: Less than I used to. That is either wisdom or tiredness and I have stopped checking.
+- `talk2·c27eb9`: To learn to read properly. I can do signs and bills. I would like to do a book.
+- `talk2·3c81a9`: A dog. A big, stupid, loyal one.
+- `talk2·7ce41a`: For people to stop asking me that.
+- `talk2·575117`: The dark, at my age. I know. I have a lamp and I use it.
+- `talk2·4a1699`: Owing money to somebody patient.
+- `talk2·f92707`: That the passes open and what comes through is not trade.
+- `talk2·3076aa`: Deep water. I can swim. That is how I know.
+- `talk2·fb9576`: Being the last one who remembers how it was.
+- `talk2·1dba5b`: Fire. I have seen what it does to a street in an hour.
+- `talk2·03bbf7`: The dead getting up. The Law forbids it, which tells you it can be done.
+- `talk2·75a2e6`: A winter like the one when I was nine.
+- `talk2·a7469a`: That I am exactly as ordinary as I look.
+- `talk2·a1f3bf`: Soldiers. Anybody's. They all eat the same amount.
+- `talk2·ae1796`: The quiet before something. I have got good at hearing it. I hear it now.
+- `talk2·640652`: Rats. I am not discussing it.
+- `talk2·42d109`: Solid. Would lend you a ladder and want it back.
+- `talk2·8cb924`: Talks too much and knows more than is said. Listen to the second part.
+- `talk2·8aa59c`: Do not play cards with that one.
+- `talk2·a2e424`: Honest, which is a harder trade than it looks.
+- `talk2·855693`: We have not spoken in six years. It was about a goose. I was right.
+- `talk2·c245cc`: Kinder than they let on. Do not tell them I said so.
+- `talk2·0204ad`: Clever. Knows it. Still worth knowing.
+- `talk2·40ce5d`: Would give you the shirt off their back and then tell everybody they had.
+- `talk2·8a290b`: Works harder than anybody here and has less to show for it. That is not justice, it is just what happened.
+- `talk2·a15daa`: If you need something done, ask them. If you need something kept quiet, do not.
+- `talk2·577e22`: Has a temper. Has reasons for it.
+- `talk2·e798e1`: The best of us, most days.
+- `talk2·e19dc0`: You are standing in what is left of ${LANDNAME[l]}. That is the news. There has not been other news since.
+- `talk2·ce5c0d`: ${LANDNAME[l]} has fallen. ${{ north: 'The Gravelord holds Saltmarrow and his ships are out.', west: 'The gold-rush took everything that could be carried and shot what could not.', south: 'The god under the ruins woke, and the jungle is his now.', east: 'The Titan ate the Hydra. He has more heads than he started with, and he is walking.' }[l]}
+- `talk2·d104c9`: We lost the town. You are talking to somebody who is only here because they could run.
+- `talk2·63a7ab`: ${TOWNNAME[tk]} is taken. People who got out came through here with what they could carry.
+- `talk2·172c7d`: They hit us once already. One more like that and there is no town.
+- `talk2·f3574e`: ${TOWNNAME[tk]} was raided. They held, this time.
+- `talk2·cfc121`: The many-headed one is on the road somewhere. You feel it in your feet before you hear anything.
+- `talk2·c6e28d`: It is quiet, for the first time in my life. People keep stopping in the street to listen to it.
+- `talk2·80d219`: Word is ${LANDNAME[l]} is at peace. Somebody sorted it out. Nobody agrees who.
+- `talk2·c59b05`: They are calling somebody "${S.world.eastTitle || S.world.southTitle || S.world.saltTitle}" these days. You have the look of it.
+- `talk2·61b239`: The news is a notice with your description on it and ${S.bounty} coin under that. I can read, you know.
+- `talk2·7b7825`: Somebody has been going round breaking fences and haystacks. People are sitting up with pitchforks. I would wash that look off your face.
+- `talk2·2687c4`: Half the trees on the road are stumps. Somebody is either building a navy or has a grudge against shade.
+- `talk2·ac594d`: It is raining. That is all the news there is and all there is going to be until it stops.
+- `talk2·1a4962`: People say you have killed somebody who did not need killing. I am being polite because of it. Notice the politeness.
+- `talk2·9acbc4`: I think you should not be standing where the Watch can see you, and I should not be seen standing next to you.
+- `talk2·6c1798`: I like you. I do not say that to many people, mainly because I do not like many people.
+- `talk2·34fd71`: You seem all right. I have been wrong before, but not often about that.
+- `talk2·658ad3`: I have not decided. You have not given me much to go on. Buy something, do something, be somebody.
+- `talk2·912537`: Honestly? Not much. You asked.
+- `talk2·c6ab3d`: You have the look of somebody things happen round. I would rather they happened somewhere else, but I am glad somebody is having them.
+- `talk2·c0b017`: You carry yourself like you have been in a few. It is in the shoulders.
+- `talk2·2db7df`: You are new at this. It shows. Everybody was, once; most of us hid it worse.
+- `talk2·7114c5`: Little Hollin
+- `talk2·cc60a1`: a farm on the Shrine Road
+- `talk2·40501a`: Born here, in the room I still sleep in. I have been as far as the next town and did not think much of it.
+- `talk2·8a7bfd`: Born here. Left at sixteen, swore I would never come back, came back at nineteen. Nobody mentioned it, which was decent of them.
+- `talk2·327a6a`: I came for a season's work. That was eleven years ago. The season has not finished.
+- `talk2·b649b1`: I followed somebody here. They moved on. I had unpacked by then.
+- `talk2·03a566`: We were going somewhere else and the cart broke. My mother said it was a sign. It was an axle.
+- `talk2·cf9a4d`: I ran from a debt. I will not say where. It was paid in the end, but by then I liked it here.
+- `talk2·d9eca8`: I came with the army, when there was one to come with. They went home. I was already home, it turned out.
+- `talk2·49dfaa`: I was sent here as a punishment. Do not tell the people who sent me that it did not take.
+- `talk2·1cef7a`: My mother is still alive and still right about everything. It is a strain on all of us.
+- `talk2·23bacb`: Two brothers. One is at sea and one is in the ground, and I get more letters from the second.
+- `talk2·71fa69`: A daughter, grown, cleverer than me. She tells me so, in case I had not noticed.
+- `talk2·9bb3cf`: No family left. I have a neighbour who shouts at me over the wall. It comes to much the same.
+- `talk2·fefdca`: My wife died four winters back. I still lay two bowls. I know I do it. I do not need telling.
+- `talk2·86709e`: My husband is the quiet one. Somebody in a house has to be, and I was never going to volunteer.
+- `talk2·fae4d0`: I was raised by an aunt with a stick and a great many sayings. I have kept the sayings.
+- `talk2·942bca`: Seven of us in two rooms, growing up. I can sleep through anything and I cannot stand an empty house.
+- `talk2·e11f37`: A sister in the next land over. We write. Since the passes shut the letters go by way of a man with a boat, and he reads them.
+- `talk2·0a1650`: I never knew my father. From what people will not say about him, I did not miss much.
+- `talk2·64b5f6`: I keep bees. Badly. They stay out of pity.
+- `talk2·6757e1`: I carve spoons in the evening. I have more spoons than there are mouths in this town.
+- `talk2·e5fd1d`: I am teaching myself the fiddle. The neighbours are learning patience at the same rate.
+- `talk2·fd5df4`: I walk out to the same rock every evening and look at nothing. It is the best part of the day.
+- `talk2·c9639c`: I collect buttons. Do not laugh. Every one of them fell off somebody.
+- `talk2·b5f28c`: I brew. It is not good. It is strong, which people round here take for the same thing.
+- `talk2·9795b2`: I am writing down every story my grandmother told, before I am the only place they are kept.
+- `talk2·6bb4d0`: I fish, for the sitting. If I catch one I put it back and we both pretend it did not happen.
+- `talk2·341f2c`: I play cards on a rest-day, for buttons. See the other matter.
+- `talk2·f020d6`: I grow one rose. One. It has taken six years and I will not hear a word about it.
+- `talk2·6f7522` guard: Pay your fine. It is always cheaper than the alternative, and the alternative is me.
+- `talk2·639828`: If you must break something, break it at night with nobody looking. I am not telling you to. I am telling you when we do not see it.
+- `talk2·7e267c`: A door bashed in is heard three streets off. A lock picked is heard by nobody. Work it out.
+- `talk2·ce1081` inn: Sleep before you go underground. Tired people make one mistake, and it is the last one.
+- `talk2·9e0aa4`: Eat something before a fight, not during. I have seen a man try to finish a pie at a wolf.
+- `talk2·c1cbb5`: Rent the bed. The ground is free and you will pay for it in your back.
+- `talk2·8761b0` smith: Look at the edge now and then. A worn blade hits like a spoon. Bring it to me, or buy a whetstone and do it on the road.
+- `talk2·bfefb4`: Axe for wood and doors, hammer for stone and walls, a blade for anything that grows. Carry the one the day wants.
+- `talk2·87ec0f`: Each weapon swings its own way. Learn the third stroke of yours; that is the one that ends things.
+- `talk2·907704` priest: Fire for what is wet or wooden, frost for what is fast, storm for what stands in water. The arts are simple. People are not.
+- `talk2·e3add2`: A touch spell hits harder than a thrown one and costs you standing next to it. Decide which you are before it decides.
+- `talk2·13b1f2`: Shaping is the school nobody respects until a wall of fire is between them and a bad end.
+- `talk2·3d560e` farmer: A shovel. People laugh. Then they see what is under the soft earth and they stop.
+- `talk2·0c7c6d`: Do not cut my wheat. I am saying it plainly because the last one said nobody told him.
+- `talk2·6ee2a1`: Hay burns, fences burn, sheds burn. Mind where you wave that torch.
+- `talk2·2ee87d` sea: Do not swim in armour. You would think it did not want saying.
+- `talk2·3d5ad3`: Watch the sky in the west. If it goes green, be indoors.
+- `talk2·03db45`: Anything washed up is yours. Anything in a net is somebody's. People get those two confused once.
+- `talk2·69c6d9` shop: Sell me what you cannot wear. I would rather have it than watch you carry it about.
+- `talk2·ba6b77`: Look at the little arrows by a thing before you buy it. Green is better than what you have on. I put them there for a reason.
+- `talk2·71f0ae`: Barrels and crates in the street belong to somebody. So does what is in them. I am only mentioning it.
+- `talk2·c5a53f` law: The Law does not mind what you do in a hole in the ground. It minds a great deal what you do in the street.
+- `talk2·b3eea9`: Wanted is a number. Pay the number or stay out of towns. There is no third way that ends well.
+- `talk2·03196b`: If you set a house on fire, do not be there when I arrive. That is advice and a warning in one.
+- `talk2·b0ebef` hunter: Aim for the head. With a bow it counts double, and with anything else it at least gets their attention.
+- `talk2·cea392`: Roll at the last instant, not the first. If you time it the world goes slow and you get four free hits. I did not believe it either.
+- `talk2·d87365`: Big things have thick hides. Light blows slide off. Stagger them first, or bring something heavy.
+- `talk2·4702ea` miner: Every deep place has ground over it that rings hollow. A hammer and you are in by the roof, past the front door and whatever is behind it.
+- `talk2·fb46f0`: Read the floor. Holes in a row are spikes. A crack is a floor that will not be there shortly.
+- `talk2·b3a7e1`: A lever shut is a gate shut. If a door will not open, the thing that opens it is in a room you walked past.
+- `talk2·9d9940` young: You can climb in at a window if you break it first. I do not do that. I am telling you a thing I heard.
+- `talk2·e87744`: Pots have coins in. Not all of them. Enough of them.
+- `talk2·2edf3a`: If you throw a barrel at somebody it counts. Hobb says it does not. It does.
+- `talk2·850880` old: Talk to people. Half of what is worth knowing in this world was told to me by somebody I nearly walked past.
+- `talk2·0dfa8d`: Carry a torch. The dark is not the danger. What you cannot see in it is.
+- `talk2·37bcac`: Rest at a fire when you find one down below. Nobody ever died of being too rested.
+- `talk2·976e2a` master: A skill only grows by use. Hitting things with an axe makes you better with an axe. Nobody likes this answer.
+- `talk2·10c9ed`: Axe and mace are different trades now. The axe bleeds and cleaves; the mace breaks guards and armour. Pick, or be middling at both.
+- `talk2·63898a`: Block late and it is a parry. Parry, and they stand open long enough to regret it.
+- `talk2·7293e3` folk: Keep your head down, pay what you owe, and do not go in the Ossuary. That has got me this far.
+- `talk2·8597d9`: If something glows, do not lick it. My cousin. Do not ask.
+- `talk2·1f6bc5`: Buy a shovel and a torch before anything with an edge. You will use them more.
+- `talk2·e085ea`: It is the middle of the night and I am being asked how I am. That is how I am.
+- `talk2·314f08`: I could not sleep. Now there is somebody to blame it on.
+- `talk2·7dd6b5`: At this hour? Awake, under protest.
+- `talk2·93d591`: Ask me after I have eaten.
+- `talk2·c199df`: Early. I am never at my best before the day has proved it means it.
+- `talk2·c32cc4`: The morning is the only honest part of the day. It goes downhill from here.
+- `talk2·19419f`: Busy. Not too busy to say so, apparently.
+- `talk2·de61dd`: Middling. Middling is underrated.
+- `talk2·0d9aa3`: The day is going about as well as days do.
+- `talk2·e14a95`: Tired, and it is the good kind for once.
+- `talk2·3a16bc`: The day is nearly off my hands. I shall not miss it.
+- `talk2·248c4d`: Better now the light is going. Everything looks kinder.
+- `talk2·d80987`: Wet. My knee told me yesterday. Nobody listens to the knee.
+- `talk2·e0a667`: The rain is good for the ground and bad for my roof, and the ground is not grateful.
+- `talk2·b28c8d`: I do not like this mist. Things stand in mist. You would not know until they moved.
+- `talk2·af0f61`: Never mind me. You are bleeding on the step. Sit down before you fall down.
+- `talk2·739e75`: Better than that blade of yours. It is one good knock from being two blades.
+- `talk2·e8f43e`: And when I am let alone: ${pk(k, 26, KEEP)}
+- `talk2·8eded8`: a short walk
+- `talk2·e10273`: a few hundred paces
+- `talk2·22e0e7`: most of a morning
+- `talk2·b510b4`: I hear nothing out here. That is rather the appeal.
+- `talk2·42a860`: ${pk(k, 31, ['Somebody was digging at night', 'There is a patch of turned earth', 'My dog will not leave a bit of ground alone', 'I saw a man bury something and not come back for it'])}, ${paces(md)} ${dirTo(a, m)} of here. If you have a shovel and fewer scruples than me, it is yours.
+- `talk2·3518dc`: ${pk(k, 32, ['The ground rings hollow', 'There is a cracked slab', 'A goat went through the ground'])} ${paces(sld)} to the ${dirTo(a, sl)}. Whatever is under it has a front door too, but a hammer would let you in by the ceiling.
+- `talk2·e9fb2c`: There is a merchant on the roads with more guards than goods. People who count that sort of thing think the guards are the goods.
+- `talk2·6b3770`: They say somebody has been going down into the old places and coming back up. That second part is what has people talking.
+- `talk2·5fc7f0`: They say you can put a shoulder to a locked door, or an axe. It opens. So does every shutter in the street.
+- `talk2·bab862`: A boy swears he climbed into the store by the window after somebody broke it. He would say that. He is also eating a great deal of cheese.
+- `talk2·5de4c0`: Somebody burnt a shed last month, they say with one word and a snap of the fingers. The Watch fined the weather.
+- `talk2·82cbb9`: The barrels outside the shops can be picked up and thrown. A drunk proved it at the inn. So did the man he hit.
+- `talk2·58cbe8`: Hit a tree with an axe enough and it comes down. Come back in a week and it is back. Nobody has explained that to my satisfaction.
+- `talk2·972f49`: There is a cellar under the old toll-house on the Kingsroad. The road gave way over it once. People who fell in came out different, or did not come out.
+- `talk2·f753a5`: Go on, then. I have a minute.
+- `talk2·3f7ccc`: If you like. Nobody else is asking.
+- `talk2·9f80c4`: Sit, if you can find somewhere. What do you want to know?
+- `talk2·3e41fc`: Ask. I will tell you if it is none of your business.
+- `talk2·411779`: I was hoping somebody would. What about?
+- `talk2·ace108` t: What do you do?
+- `talk2·e3fc49`: What people say of me is this: "${first(n.bio)}" They are not all wrong.
+- `talk2·25eb1a`: ${n.title ? 'They put me down as "' + n.title + '". ' : ''}${WORK[role === 'folk' ? 'old' : 'folk'][(sd(k, 3) * 5) | 0]}
+- `talk2·41dd7a` t: Tell me about this place
+- `talk2·358480` t: Who should I know here?
+- `talk2·2c132a` lines: Nobody. That is rather why I am out here.
+- `talk2·ae92e1` t: What is the news?
+- `talk2·142967` t: What do you want out of all this?
+- `talk2·4d2902`: And what frightens me? ${pk(k, 8, FEAR)}
+- `talk2·c48fc5` t: What do you make of me?
+- `talk2·13c3ff` t: That is all.
+- `talk2·8e4960`: Ask after them
+- `talk2·1bd8df`: Me? Nobody asks about me. Go on.
+- `talk2·572cad`: That is a new one. Ask.
+- `talk2·b55f38`: You want to know about me. Well. Sit down, then.
+- `talk2·40c25b`: I will answer what I feel like answering.
+- `talk2·7bc5e7` t: Where are you from?
+- `talk2·f7b3f9`: ${o === here || !here ? 'From further off than I care to walk again' : 'From ' + o}. ${pk(k, 13, CAME.slice(2))}
+- `talk2·9070bf` t: How are you keeping?
+- `talk2·004b1b` t: Heard anything worth my while?
+
+### reactions.js (47 lines)
+- `reactions·cb3a52`: well thought of
+- `reactions·1a165d`: a hero of the Vale
+- `reactions·9676d8`: talked about
+- `reactions·6a195c`: I want to make amends
+- `reactions·1c8acf`: Amends. Is that what this is.
+- `reactions·772650`: A hundred coin, and I stop paying people to find you. That is the price of me pretending.
+- `reactions·428f13` lines: You have not got it. Of course you have not.
+- `reactions·c74ebb` lines: Fine. We are done. We are not friends. We are done.
+- `reactions·f24d5e`: Prayers for the dead
+- `reactions·df58a9`: For someone you put there? The Four do not ask. I do, but I will not.
+- `reactions·2d905c`: Two hundred coin to the alms box, and their people are told the Temple has taken it up. They tend to let it lie, after that.
+- `reactions·df6875` lines: Two hundred. The Four are patient. I am fairly patient.
+- `reactions·d6786c` lines: It is done. Go carefully. Not for their sake.
+- `reactions·2eb79b`: ${n.name.split(' ')[0]} sees you coming. The bolt goes across.
+- `reactions·5e7623`: For what you did. Go on.
+- `reactions·ad6801`: Take it. You use them faster than we do.
+- `reactions·77149f`: Fresh this morning. You look like you need it.
+- `reactions·5e3dd1`: It is only an apple. It is a good apple.
+- `reactions·8823c5`: ${n.name.split(' ')[0]} gives you ${ITEMS[id].name.toLowerCase()}. "${say}"
+- `reactions·b3f096`: ${holder(k)} ${k.startsWith('kin_') ? 'send' : 'sends'} their regards.
+- `reactions·b384d1`: ${holder(k)} paid me. They said you would know why.
+- `reactions·dc5eb6`: Nothing personal. Somebody else made it personal.
+- `reactions·6546cf`: So you are the one they sing about. Brannoc Teague. You will have heard of me. No? You will.
+- `reactions·9d7082`: Teague again. I have been practising. Have you? Does not matter.
+- `reactions·0c6f2e`: Third time. They have started a song about me losing to you. It ends today.
+- `reactions·088a70`: Last time, I swear it. One of us is getting a song.
+- `reactions·061555`: All right! All right. Next time.
+- `reactions·aca4fd`: Yield. YIELD. I had something in my eye.
+- `reactions·3342ec`: Enough. You got lucky. Three times.
+- `reactions·e50c02`: Fine. You are better. I am going to Aurmouth, where nobody has heard of you.
+- `reactions·7cb598`: It was ${holder(blade.grudge)}. I am going to tell them you were too much. It is true.
+- `reactions·6bc6a5`: Brannoc Teague did not yield. Nobody will sing about that.
+- `reactions·0bee17`: Brannoc Teague has gone to Aurmouth. I think that means I won.
+- `reactions·4c3825`: Marta: "The bed's on the house. Do not tell anyone. They will all want one."
+- `reactions·cadd14`: Are we going to fight something?
+- `reactions·d88ac4`: I can carry that. I am very strong.
+- `reactions·c79e23`: Everyone is looking at us.
+- `reactions·beeb44`: When you are old can I have your sword?
+- `reactions·7889c2`: Do the walk again. The hero walk.
+- `reactions·68aad0`: Keep your hands where I can see them.
+- `reactions·0810dc`: That is the one. Do not look.
+- `reactions·a14746`: Lock the door tonight.
+- `reactions·122ae6`: I never saw you. I never see anything.
+- `reactions·22a5cc`: It is you! Morning!
+- `reactions·2e1d20`: My nan says you are a hero. My nan is never wrong.
+- `reactions·cc8e23`: Can I shake your hand? No? Fair.
+- `reactions·869bf6`: You are taller than in the song.
+
+### companions.js (89 lines)
+- `companions·61d0a8`:  Cellars: the Watch took her mother
+- `companions·7b0daa` say: The Weald smells better than this.
+- `companions·f5bdf3`: You walk loud. It is fine. The deer are not listening.
+- `companions·8713d5`: When we stop, I will show you how to skin a hare properly. You do it wrong.
+- `companions·dd04e1`: Rain later. The crows say so.
+- `companions·b0aefb` say: Paid by the day. I am not complaining. I am noting.
+- `companions·6aee8e`: Gharro would have charged you double for this road.
+- `companions·ac2e90`: If we die, I would like it noted I was on time.
+- `companions·be4883` joinSay: You hunt well enough for a townling. I will come. Do not make me regret it.
+- `companions·a861ba` say: The Weald remembers who walks in it.
+- `companions·de6237`: Your bow arm drops when you are tired. Mine does not.
+- `companions·d32282`: Tusk would have liked you. Tusk liked very few people.
+- `companions·476600`: There. A boar went this way. Yesterday. Big.
+- `companions·17f5e8` joinSay: Out of the Cat? With you? I will bring the dice. They are not loaded. They are lightly seasoned.
+- `companions·fdccba` say: Five coin says the next person we meet is carrying a cheese.
+- `companions·2ee36e`: I have never been this far from a tavern on purpose.
+- `companions·04117b`: If anyone asks, I am your accountant.
+- `companions·07c4d6`: That farmer cheated me at cards in the spring. I respect him.
+- `companions·fd4412` joinSay: Me? Out of the graveyard? Mother will say I am getting ideas. I would like one idea. Just to see.
+- `companions·9e3a1c` say: That soil would dig lovely.
+- `companions·1cad4d`: Mother says to tell you to eat something.
+- `companions·3c6382`: I know a song about worms. No? Fair enough.
+- `companions·bbac64`: Everybody ends up with me eventually. I try not to say that at parties.
+- `companions·224c6f` joinSay: The lamps will keep a while. The marsh is patient. Lead.
+- `companions·a6558c`: The light goes further when you do not look straight at it.
+- `companions·148169`: Sallow do not hurry. We arrive.
+- `companions·4b7e85`: Somebody is watching us from the reeds. It is a heron. Probably.
+- `companions·7c6865` joinSay: You got it back. Nobody gets things back for a Sallow. I am coming with you, and you cannot stop me, and also please.
+- `companions·5303c5` say: That house. The back window does not latch. I am only saying.
+- `companions·ae95de`: People look at you differently when you have a sword. They look at me differently anyway.
+- `companions·8a30ae`: My mother could walk across a gravel yard without a sound. I am still learning.
+- `companions·746a56`: If you want something nobody is watching, I can get it. If you do not want it, I will still get it. For practice.
+- `companions·47b470` joinSay: Then I stop running. If you have a road, I will walk it. Somebody should get some use out of what Gharro taught me.
+- `companions·8dd7bb` say: Gharro taught us to stand in a line. I have stopped standing in lines.
+- `companions·a585fe`: I keep looking over my shoulder. Habit. It will pass. Probably.
+- `companions·83e8d3`: That is a good place for an ambush. So is that. So is most of the world, to be honest.
+- `companions·b82c6a`: I owe the Hand three months. I owe you more than that.
+- `companions·0f4845` joinSay: Granny says I need to see more of the world. Tuppence says caw. That is two votes.
+- `companions·74dd00` say: Tuppence, no. That is not yours. Nothing is yours.
+- `companions·5d9245`: Granny says the Vale is older than the hills in it. I do not know what that means. I like it.
+- `companions·20ccbf`: Sunwort over there. Do not pick it all.
+- `companions·95317d`: I can nearly do a fire spell. Nearly is the important word.
+- `companions·620a10`: You have quick hands.
+- `companions·673696`: You have a quick mouth. Mine are more use.
+- `companions·c9859f`: Ironside. The Hand still has your name on a list.
+- `companions·1003fc`: Then the Hand can come and say it to me.
+- `companions·78505b`: Do you ever talk?
+- `companions·9fd03c`: You hold your bow like a townling, Uln.
+- `companions·1bfddc`: And you hold a grudge like a Varr, Hunt-Second. We are both very good at things.
+- `companions·b882b4`: Is your crow allowed in graveyards?
+- `companions·29bebb`: He is not allowed anywhere. He goes anyway.
+- `companions·005d13`: You are Sallow too.
+- `companions·e888ef`: Yes. Walk tall, little sister. They are going to look anyway.
+- `companions·2102ca`: Good. Better than good. Do not let it go to your head.
+- `companions·0d254e`: Fine. Getting finer.
+- `companions·96f89c`: I have been thinking about some of the things you do. I do not like most of the thoughts.
+- `companions·59cbbf`: One more like that and I am going home.
+- `companions·ceced6`: Was that necessary?
+- `companions·87abea`: I am going to pretend I did not see that.
+- `companions·f4a582`: Nicely done.
+- `companions·94bbf1`: ${NPCS[k].name} gives you something of theirs.
+- `companions·d43514`: That is it. I am going home. Do not follow me.
+- `companions·fe49fe`: ${NPCS[k].name} left. They did not like what I was doing.
+- `companions·00ea93`: You look like you lost something
+- `companions·f40f90`: The Watch took my mother's ring off me in the spring. Said it looked stolen. It looked like my mother's, because it was.
+- `companions·e91ab9`: It is in the evidence chest at the Watch-House. It is the only thing of hers I have. I cannot go in there. I am Sallow; they would keep me.
+- `companions·91cdd4`: Moth's mother's ring is in the evidence chest at the Watch-House.
+- `companions·94f153`: Your mother's ring
+- `companions·d50187`: You got it. You actually got it. I do not know what to say. I am going to say thank you and then not cry.
+- `companions·22305c`: I gave Moth her mother's ring.
+- `companions·25804e`: Waiting for someone?
+- `companions·0ef44a`: The Gilded Hand. I walked out on Gharro with three months' pay I had not earned. They send collectors.
+- `companions·9b36e4`: I am tired of running. When they come, will you stand with me?
+- `companions·a7a618` t: I will stand with you.
+- `companions·daecd5` lines: Then we wait. They are never late. It is the one thing Gharro taught them.
+- `companions·4efe2c` t: Not my fight.
+- `companions·6ea90b`: Gilded Collector
+- `companions·c475c4`: Ironside. Gharro wants his money. And your friend wants a lesson.
+- `companions·d0c68f`: They did not come. They will. Stand with me again?
+- `companions·a862de`: That is that. Talk to me.
+- `companions·0c4795`: Hesk Ironside and I saw off the Gilded collectors.
+- `companions·d4d2a6`: Are you all right?
+- `companions·5cf17b`: Tuppence is gone. My crow. Granny says familiars wander when they are bored. He is not bored; he is stupid.
+- `companions·429c41`: He likes shiny things. The Shrine of the Four has a brass bowl. I would go, but Granny needs me, and also I am scared of the road.
+- `companions·64a1ae`: Ysa Marrow's crow, Tuppence, may be at the Shrine of the Four, after the brass bowl.
+- `companions·95edd1`: TUPPENCE. You stupid, stupid bird. Thank you. Not you, bird. You.
+- `companions·4ac99c`: Tuppence is home with Ysa.
+- `companions·daa6da` name: A Crow on a Post
+- `companions·62c153`: Tuppence hops onto your arm, bites it, and settles in.
+
+### marriage.js (335 lines)
+- `marriage·5f0382` where: Dunmere dock, after dark
+- `marriage·89d68e` talk: Tell me about your mother
+- `marriage·54756f`: She could walk across a gravel yard without a sound. She taught me the Sallow way: you do not take what you need, you take what nobody will miss.
+- `marriage·af77b8`: The Watch did not see it that way. She died in the cells two winters back. A cough. Nobody came.
+- `marriage·254cff`: I am sorry. She sounds like someone worth knowing.
+- `marriage·04a379`: She was. You would have liked her. She would have robbed you blind and you would have thanked her.
+- `marriage·24bf80`: She taught you well. You are hard to look away from.
+- `marriage·e43583`: That is a very bad line. ...Say it again some time.
+- `marriage·b10dcc`: Thieves end up in cells.
+- `marriage·4b82c7`: Get out of my Cellars.
+- `marriage·199df1` ask: There is a silver ring at Odda's. Not to steal. I want to have something bought, once, with money, and see what it feels like. I have not got the money.
+- `marriage·361f37`: Do not steal it. I will know.
+- `marriage·5ddda8` got: Bought. You actually bought it. ...It feels strange. Good strange.
+- `marriage·7f6780`: I am going to wear it and look at it and not tell anyone why.
+- `marriage·7499d0` gotStolen: This is stolen. I can tell; I can always tell. ...It is still the nicest thing anyone has done. Idiot.
+- `marriage·d6766e` dateAsk: Meet me tomorrow night, at Dunmere dock, by the water. Nobody goes there after dark. Nobody looks.
+- `marriage·fac858` dateLines: You came. I was going to pretend I was not waiting.
+- `marriage·cf538d`: Look. The lake holds the stars still. Out here nobody is watching me. Except you. I do not mind that.
+- `marriage·9d34a6`: Sit with her and say nothing.
+- `marriage·119516`: She leans on your shoulder. Neither of you says anything for a long time. It is the best conversation you have had in weeks.
+- `marriage·a01922`: She kisses you back, then laughs at herself, then does it again.
+- `marriage·65a7df` trouble: Mags wants me to do a house in Hollin. The family will be home. She says it is easy money.
+- `marriage·bdf453`: I do not do houses with people in. My mother never did. But Mags is the only one who ever fed me.
+- `marriage·11488f`: Do not do it. I will square it with Mags.
+- `marriage·1087fb`: You would do that? ...All right. I will tell her no. You tell her the rest.
+- `marriage·7a5d56`: You have to stand on your own some time. Tell her no yourself.
+- `marriage·e6ea78`: You are right. I hate that you are right. I am going to go and be brave now. Do not watch.
+- `marriage·ac5cb6`: A job is a job.
+- `marriage·870aa8`: Then you do not know me at all.
+- `marriage·af6031` confess: I keep thinking about the dock. I am bad at this. I steal things; I do not say things.
+- `marriage·b617cd`: I love you. There. Somebody take it back before it gets stolen.
+- `marriage·08b037` yes: Good. Good. Nobody tell Mags; she will want a cut.
+- `marriage·43a331` no: Right. Fine. I am still going to watch your back. I just will not enjoy it as much.
+- `marriage·81fb70` propose: An amulet. For me. Ask me properly, then.
+- `marriage·cdf904` accept: Yes. Yes, you idiot. The Temple, tomorrow, noon, before I come to my senses.
+- `marriage·fa9340` vow: I promise to steal nothing of yours except the covers. And to come back. Every time. That one is the real one.
+- `marriage·cebe3a` home: Home. I have never said that and meant a place.
+- `marriage·cabd52` where: the Shrine of the Four, at sunset
+- `marriage·0771c9` talk: Why did you leave the Hand?
+- `marriage·6195f6`: Gharro sent us to clear a farm that was behind on its debt. Clear it, he said. He did not mean the weeds.
+- `marriage·ffdf29`: I took the pay for the quarter and walked. I did not do the farm. I did not stop the others doing it either. I think about that.
+- `marriage·0c5b28`: You walked away. That is more than most do.
+- `marriage·536dce`: Is it? Maybe. It does not feel like much from inside.
+- `marriage·e9b200`: You could still make it right.
+- `marriage·2a0c06`: Could I. ...You keep saying things like that. I keep listening.
+- `marriage·ea891e`: Sounds like you are still a sellsword. Just a cheap one.
+- `marriage·2c8c3a`: Then go and buy a better one.
+- `marriage·3ea42d` ask: I have not had a proper meal since I left. Gilded food is all boiled. If somebody made me a hunter's pot, I might cry, and I would deny it.
+- `marriage·b1872c` got: Hunter's pot. Proper. With the bay leaf.
+- `marriage·8654d3`: I am not crying. It is the steam. Sit down; you are having half.
+- `marriage·a7e4e8` dateAsk: Tomorrow, at sunset. The Shrine of the Four. I want to say something to the Four, and I want somebody there who will not laugh.
+- `marriage·2b01f4` dateLines: You came. Good. Stand there. No, there. Where the light is.
+- `marriage·78f14c`: Four, I am Hesk Ironside, and I did nothing at Barrow's End when I should have. I am done doing nothing. That is all. ...That is all I had.
+- `marriage·c941c1`: Take his hand.
+- `marriage·b09daa`: His hand is shaking. Then it is not.
+- `marriage·9c7db7`: Tell him the Four heard.
+- `marriage·8873ec`: Maybe they did. You did. That is plenty to be going on with.
+- `marriage·fcdf29` trouble: The farm. Barrow's End. The widow is alive. She lives in Little Hollin. I could go and tell her it was me there that day.
+- `marriage·5580cc`: Or I could leave it buried. She has a life. I would be doing it for me.
+- `marriage·5e73f5`: Go. I will come with you.
+- `marriage·c95ea5`: Then we go. If she spits at me, I will deserve it. If she does not, I will not know what to do.
+- `marriage·e16b69`: Leave it. Make it right some other way.
+- `marriage·8bfdc5`: Some other way. All right. I will find one. I will keep finding one.
+- `marriage·36354b`: You were a sellsword. It is what you were paid for.
+- `marriage·dde37c`: That is what Gharro said. Get away from me.
+- `marriage·ea05e4` confess: I have been running for a year and a half. I stopped when I met you. I did not notice I had stopped until I tried to leave and could not.
+- `marriage·6da577`: I love you. I am saying it now in case something kills me tomorrow; most things try.
+- `marriage·29cde3` yes: Then I am not running anywhere. Ever. You are stuck with me.
+- `marriage·b91de8` no: All right. Thank you for saying it straight. Most people do not.
+- `marriage·fcd673` propose: That is an amulet. You are asking me something. Ask it.
+- `marriage·112161` accept: Yes. Noon tomorrow, at the Temple. I will polish everything. Twice.
+- `marriage·2f5dc0` vow: I promise to stand where you stand. I am good at standing. I was trained for it. This is the first time it has meant anything.
+- `marriage·df7fb9` home: A house with a door I do not have to watch. I will watch it anyway. Habit.
+- `marriage·ba3c60` where: the Beast-Graves, at dawn
+- `marriage·10f4fe` talk: What does Hunt-Second mean?
+- `marriage·516ca5`: Second to the Hunt-Mother. When she dies, I lead the Varr of the Weald. She is very old and very stubborn and I hope she lives forever.
+- `marriage·a1b554`: I do not want to lead. I want to hunt. Nobody asks what the second wants.
+- `marriage·70fd16`: I am asking.
+- `marriage·82b571`: ...You are. Huh. Ask again some time. I will have an answer by then.
+- `marriage·f8c156`: You would lead well. People follow you without being told.
+- `marriage·847411`: They follow because I walk fast. Do not make it a poem.
+- `marriage·57cfcc`: Sounds like you want to be told what to do.
+- `marriage·e7085b`: And you sound like a townling who talks too much. Go.
+- `marriage·d2f97c` ask: A cave bear pelt. Mine is old and full of holes and the Hunt-Mother laughs at it. Bring me a better one. Kill the bear yourself; I will know if you did not.
+- `marriage·ad5ff0` got: A good pelt. A clean kill; one wound. You did not let it suffer.
+- `marriage·ab5734`: I will wear it to the Hunt-Mother's fire. She will ask who killed it. I will tell her.
+- `marriage·470b34` dateAsk: Come to the Beast-Graves at dawn tomorrow. The antler-stones. The Varr go there to tell the dead beasts thank you. I want to show you how.
+- `marriage·d5aaf2` dateLines: Hand on the stone. Like this. Say their names if you know them. Say thank you if you do not.
+- `marriage·3273f9`: Thank you, Old Greymane. Thank you, the boar by the river. ...You are supposed to say something too.
+- `marriage·e57223`: Thank you for the hunt.
+- `marriage·4a2899`: Good. Simple. The dead like simple. So do I.
+- `marriage·d0bd87`: Thank you for Brakka.
+- `marriage·10a61c`: That is not how it works. ...Say it again anyway.
+- `marriage·d0071a` trouble: The Hunt-Mother is sick. If she dies, I must choose: lead the Varr in the Weald, or stay with you, out here, and be nobody.
+- `marriage·cb0311`: The Varr will call me a coward. They will be right.
+- `marriage·29dd0b`: Lead. I will come to the Weald.
+- `marriage·8ca5fb`: You would? Townling, the Weald will eat you. ...I will make sure it does not.
+- `marriage·e7d83d`: Choose yourself, for once.
+- `marriage·9f6b4c`: Myself. Huh. I do not know who that is yet. I would like to find out with you watching.
+- `marriage·debd71`: That is your problem, not mine.
+- `marriage·f1ff0d`: Then I was wrong about you. The Weald is never wrong about people. I should have listened to it.
+- `marriage·544bd3` confess: The Varr say love is a trail you find, not one you make. I have found it. It goes wherever you go. It is very annoying.
+- `marriage·8f71fc`: I love you. Say something before I throw this spear at you.
+- `marriage·f02a56` yes: Good. Then we walk the same trail. Try to keep up.
+- `marriage·fc011b` no: Then I will walk mine. No anger. The Weald teaches that too.
+- `marriage·a65a79` propose: An amulet. Townlings give these. The Varr give a spear. ...I will take the amulet. Ask.
+- `marriage·0c42fa` accept: Yes. Your Temple, noon tomorrow. I will wear the pelt. Do not tell me it smells.
+- `marriage·8cbb41` vow: I promise to hunt with you, and to come home with you, and to tell you when you are wrong. Often.
+- `marriage·f0c664` home: Walls. Fine. I will sleep by the door. It is not a Varr thing; I just like doors.
+- `marriage·93fb15` where: the Wrong Cat, after it empties
+- `marriage·65ff80`: Because everyone thinks they know the odds, and nobody does, and for one roll everybody is equal. A lord and a ratcatcher lose the same way.
+- `marriage·c379bd`: My father was a lord, by the way. A small one. He lost us everything on one roll. I liked him better after.
+- `marriage·f1dfe8`: So you are a lady, technically.
+- `marriage·39ce4c`: Technically. Do not tell Marta; she will charge me more.
+- `marriage·cd7a82`: Equal for one roll. I like that.
+- `marriage·f9f436`: Do you. Most people just want to win. You are a strange one.
+- `marriage·0b6274`: Gambling ruined your family and you took it up?
+- `marriage·20dc35`: Wow. You should do sermons. Go and do one somewhere else.
+- `marriage·e1298b` ask: There is a book, The Book of Luck. Odda had one and sold it to some idiot. I want to read it so I can tell everyone it is wrong.
+- `marriage·b5f1a8` got: The Book of Luck. Oh, this is terrible. Listen: "Luck favours the bold." It does not. It favours the house. I love it. Thank you.
+- `marriage·bf292d` dateAsk: Come to the Cat tomorrow, late, when it empties out. I will teach you a game nobody else knows. I made it up.
+- `marriage·ac99e4` dateLines: It is called Two Liars. You roll, you lie about the roll, I lie about believing you. Whoever laughs first pays.
+- `marriage·5c6d69`: You are terrible at it. Good. I wanted to see your face.
+- `marriage·32b3aa`: Laugh first, on purpose.
+- `marriage·9e4b0c`: You let me win. Nobody has ever let me win. I do not know what to do with my hands.
+- `marriage·242789`: Lie about how you feel about her.
+- `marriage·f4d3e7`: I think that was the truth. Damn. You win. I pay. What do you want?
+- `marriage·aa8beb` trouble: There is a man in town from my father's old creditors. He says I still owe. Three hundred coin, or he goes to the Watch with a paper that says I am my father's heir.
+- `marriage·9b7861`: I could just leave town. I am good at leaving.
+- `marriage·0472ac`: I will pay it.
+- `marriage·8532dc`: You... all right. I will pay you back. I will not pay you back. I will think about paying you back with great affection.
+- `marriage·807744`: Do not leave. Face him; I will stand with you.
+- `marriage·06762f`: Face him. With you standing there looking like that. ...All right. He will fold. They always fold.
+- `marriage·b6e669`: Leaving sounds right.
+- `marriage·b26e86`: Then I will. Goodbye, then. It was a good game.
+- `marriage·bdf429` confess: I have bet on everything my whole life. I am not betting on this. I am just saying it.
+- `marriage·dcedd7`: I love you. No odds. No tricks. You can check the dice.
+- `marriage·4d4833` yes: Then we are both in. All in. That is the only bet worth making.
+- `marriage·b04aa9` no: Fair. The house usually wins. I just thought, this once.
+- `marriage·bd3014` propose: An amulet? You are betting on me? Terrible odds. Ask anyway.
+- `marriage·dc1478` accept: Yes. The Temple, noon tomorrow. I will bring dice for the vows. Not loaded. Lightly seasoned.
+- `marriage·74a82a` vow: I promise never to bet against you. And to lose to you on purpose, now and then, so you feel good.
+- `marriage·4d03cd` home: A house! I have never had a house. Can I paint the door red? I am painting the door red.
+- `marriage·473b4a` where: the orchard by Little Hollin, in the afternoon
+- `marriage·dba3b1` talk: How long have you kept the Cat?
+- `marriage·c693b9`: Twenty-two years. My husband kept it before me. He died of the Cat, if you want the truth. Too much of his own ale.
+- `marriage·fac4d2`: I do not drink it. I pour it. That is the difference between running a place and being run by one.
+- `marriage·609b01`: You have made it the warmest place in the Vale.
+- `marriage·eeb326`: Flatterer. ...Keep going, it is a slow night.
+- `marriage·45a32b`: Do you ever close the door and keep the warm for yourself?
+- `marriage·8b6ef0`: Never. ...I might. If somebody asked me to.
+- `marriage·7d3f1c`: A widow running a tavern. Brave or stubborn?
+- `marriage·728759`: Both, and none of your business. Drink up and go.
+- `marriage·8ddfcc` ask: I want to try mead. Proper mead. For that I need honey, and the bees in the Vale do not like me. Bring me some honey and I will name the first barrel after you.
+- `marriage·3ec90d` got: Honey! Good honey. Clover, by the smell.
+- `marriage·6d2ab8`: The first barrel is yours. I will call it something rude.
+- `marriage·341127` dateAsk: I close the Cat tomorrow afternoon. First time in two years. Meet me in the orchard by Little Hollin. Bring nothing. I am bringing everything.
+- `marriage·a01ca1` dateLines: Bread, cheese, the good ale, and a pie I did not make for anybody but me. Sit.
+- `marriage·1fa3d5`: I have not sat down in daylight since my husband died. It is strange. The sky is very large.
+- `marriage·7b41f1`: Lie back and look at the sky with her.
+- `marriage·2ebefc`: She lies back. After a while she says: I could get used to this. Then: do not let me.
+- `marriage·8f89cd`: She tastes of ale and apple. She says: well. Then she says it again, more slowly.
+- `marriage·5624bd` trouble: The Gilded Hand wants to buy the Cat. Gharro has offered a lot. I could stop working. I could rest.
+- `marriage·5d7a10`: It is his name on the sign next year, though. The Gilded Cat. It makes my teeth hurt.
+- `marriage·a2e205`: Do not sell. I will help you keep it.
+- `marriage·ab203d`: Then I will not. He can find another tavern to make shiny. Thank you. I mean it.
+- `marriage·ab94fc`: Sell it and rest. You have earned it.
+- `marriage·c5e8a3`: Earned it. Maybe. I will think. ...No. I will not sell. But you asked about me, not the Cat. Nobody does that.
+- `marriage·9eaff8`: It is just a building.
+- `marriage·88f676`: It is not just a building. Get out of it.
+- `marriage·c68fea` confess: I am too old for this. I have been saying that to myself for a month, and it has not worked once.
+- `marriage·f8f44e`: I love you. There. Now drink something; you have gone pale.
+- `marriage·8665eb` yes: Good. Then the Cat has two keepers. One of them is useless behind the bar. I will teach you.
+- `marriage·a190ba` no: Ah. Well. The ale is still on the house. Some of it.
+- `marriage·f64d58` propose: An amulet. Oh, you fool. Ask me, then. Quickly, before somebody wants a drink.
+- `marriage·e44b55` accept: Yes. Noon tomorrow. I will close the Cat for a wedding. The town will think somebody died.
+- `marriage·ee4d52` vow: I promise to keep a fire lit and a chair warm and a pie I made only for you. That last one is the big one.
+- `marriage·a659da` home: I keep a room at the Cat. But yes. I will come home to you at night. The Cat can manage. It always says it cannot.
+- `marriage·b7423d` where: the smithy yard, after dark
+- `marriage·259edb` talk: Who taught you to smith?
+- `marriage·003fbf`: Nobody. My father said smithing was not for girls. I watched him through a knothole for six years, and the day after he died I lit the forge and nobody has said a word since.
+- `marriage·414c37`: Some of that is true. The knothole is true.
+- `marriage·14a850`: Your work is the best in the Vale.
+- `marriage·1e63cb`: It is. Thank you for noticing. Most people notice the sword, not the smith.
+- `marriage·96c57d`: What is the part that is not true?
+- `marriage·b7996a`: He did teach me. He just never said I was good. I am saying it now, for him.
+- `marriage·543387`: Nobody? Then how do you know you do it right?
+- `marriage·effafa`: Because nothing I have made has broken. Unlike this conversation. Go.
+- `marriage·92e7bf` ask: I want to make something that is not a weapon, for once. I need a silver ingot. Proper silver; the ore round here is half lead.
+- `marriage·db313b` got: Silver. Clean silver. I will make something with it. You will find out what.
+- `marriage·c865c4` dateAsk: Come to the yard tomorrow after dark. I will be working. I want you to watch something.
+- `marriage·fe2a9c` dateLines: There. It is cooling. Do not touch it. It is a rose. Silver, every petal hammered. It took me all night and I burned my thumb twice.
+- `marriage·6b14cf`: It is for you. I do not know how to say things. I know how to make them.
+- `marriage·6b77e9`: Take the rose, and her burned hand.
+- `marriage·b60ced`: She lets you hold her hand. Her grip could crack walnuts. It does not.
+- `marriage·fa27a9`: Tell her it is the most beautiful thing you own.
+- `marriage·02c747`: Good. It should be. I made it.
+- `marriage·ccd759` trouble: Master Terrothy wants me to make blades for the Watch. A hundred of them. It is a fortune. It is also a hundred people with my swords, and I do not choose who they swing at.
+- `marriage·17c3ec`: Make them. Make them well. The Watch keeps the peace.
+- `marriage·bb2c35`: Mostly. All right. I will make them well. If one goes bad, I will know which.
+- `marriage·9a2b79`: Make half. Make the rest into ploughs.
+- `marriage·dc68dc`: Ploughs. Ha. Terrothy will choke. ...I like it. I like you.
+- `marriage·a3c1bc`: A fortune is a fortune.
+- `marriage·164b43`: That is my father talking. I did not like it from him either. Go.
+- `marriage·2b3794` confess: I have been hitting things for thirty years to avoid saying things. It stops working.
+- `marriage·1f88ca`: I love you. Do not make a fuss. Hand me that hammer.
+- `marriage·6e98bb` yes: Good. Then that is decided. Now hand me the hammer.
+- `marriage·8ad956` no: Fine. Fair. I will make you a knife anyway. A small one.
+- `marriage·7cd1be` propose: An amulet. You did not make it. ...I will forgive that. Ask.
+- `marriage·e6dedb` accept: Yes. Noon tomorrow. I will wear the clean apron.
+- `marriage·7f68dd` vow: I promise to make you things that do not break. And not to break either. That one will be harder.
+- `marriage·7317d2` home: I will sleep there and work here. The forge does not like being left alone; neither do I, it turns out.
+- `marriage·e78384` where: the Halwick stable, at dawn
+- `marriage·2b5a45` talk: Why the post?
+- `marriage·760ccb`: Because the letters have to get there. Somebody's mother, somebody's debt, somebody saying sorry. If the post is late, sorry is late.
+- `marriage·1f7023`: Also Thursday likes it. He does not like anything else.
+- `marriage·e730ed`: You carry the whole Vale's heart around in a bag.
+- `marriage·ce353a`: That is either very lovely or very heavy. Both, today.
+- `marriage·e48688`: Does anyone ever write to you?
+- `marriage·60d36d`: Never. I carry everyone's letters and nobody writes to the post-rider. ...You could. If you wanted.
+- `marriage·6c4a42`: It is just paper.
+- `marriage·ea3dce`: Then you have never had a letter worth reading. Mind the horse.
+- `marriage·b34d0c` ask: Thursday's mane is a disgrace. I want a ribbon for it. A red one. He will hate it, and I will love that.
+- `marriage·abfc7d` got: Red! Oh, he is going to sulk for a week.
+- `marriage·21d35b`: Thank you. I am going to put it on him right now and you are going to watch his face.
+- `marriage·65968c` dateAsk: Ride out with me tomorrow at dawn, before the post. From the stable. There is a place on the coast road where the sun comes up out of the lake.
+- `marriage·bd2873`: I have seen it four hundred times. I wanted to see it once with someone who had not.
+- `marriage·dd2799`: Watch the sun, then her.
+- `marriage·119f7a`: She catches you looking. She does not look away either.
+- `marriage·ad9c68`: Write her a letter, there and then.
+- `marriage·692b28`: She reads it twice. She folds it very small and puts it inside her cap. She does not say anything. She does not need to.
+- `marriage·2f2f64` trouble: The Crown wants the post to go through the north pass. Faster. Also nobody who has gone through the north pass this year has come back.
+- `marriage·4e9752`: If I say no, they give the post to someone else.
+- `marriage·a5c2e6`: Say no. Some letters can wait.
+- `marriage·3daef3`: Some can. ...I am going to say no. It will be the first time I have said no to the post. It feels terrible and wonderful.
+- `marriage·4cd1a4`: Go, but not alone. I will ride with you.
+- `marriage·7262bc`: Through the pass? You would. You would actually. ...Let us see if they really mean it first.
+- `marriage·11a32b`: Your job is to carry letters.
+- `marriage·927bff`: And yours is apparently to tell me so. Thursday, we are leaving.
+- `marriage·9d9968` confess: I wrote you a letter. I did not send it. I am the post; I could have, and I did not.
+- `marriage·936c88`: It says I love you. It says it about nine times. I am sorry about the spelling.
+- `marriage·6b111f` yes: Then you get it delivered. By hand. By me. Always.
+- `marriage·adb3ce` no: Oh. Then I will keep it. Letters can be kept. That is what they are for.
+- `marriage·543359` propose: An amulet. Is this a delivery? Do I sign for it? Ask me.
+- `marriage·499e32` accept: Yes! Noon tomorrow. The post will be late. The whole Vale can wait for once.
+- `marriage·eaccee` vow: I promise to come back by sundown, every day, and to tell you about every letter. Even the dull ones. Especially the dull ones.
+- `marriage·b99ad3` home: A house! I will hang the post bag by the door. Thursday will stay at the stable. He is not a house pony.
+- `marriage·f176da` where: the marsh lamps, after dark
+- `marriage·246215` talk: Why do you keep the lamps?
+- `marriage·275f8b`: ...Someone has to.
+- `marriage·ffcc84`: My sister drowned in the marsh, at night, between two lamps that were out. Since then, none have been out.
+- `marriage·63abd9`: Say nothing. Stand with them a while.
+- `marriage·4d0b11`: ...Thank you. Most people need to say something.
+- `marriage·d64ff0`: She would be proud of you.
+- `marriage·477821`: Maybe. She was always more proud of me than I deserved. Some habits outlast people.
+- `marriage·bcda0d`: It is only a marsh.
+- `marriage·87c131`: ...Go home. Use the road. It is lit.
+- `marriage·dba036` ask: There is a lamp the Lantern Compact makes. A wick-lamp. It burns longer than mine. I would like one for the deepest post, where it was.
+- `marriage·753bda` got: A wick-lamp. ...I will hang it where she went in. Thank you. I do not say that often. You will notice.
+- `marriage·958829` dateAsk: Tomorrow night. Walk the lamps with me. I want to light the new one with someone there.
+- `marriage·e0e3e9` dateLines: This is the place.
+- `marriage·795217`: ...There. It is lit. It will burn till morning. Every morning.
+- `marriage·5c2717`: Stand close in the dark with Tam.
+- `marriage·a585a9`: Tam does not move away. Tam has not stood this close to anyone in a long time. It is very quiet. It is a good quiet.
+- `marriage·af6d88`: Say her name, if Tam will tell you.
+- `marriage·a9d118`: ...Wren. Her name was Wren. Nobody has said it out loud in nine years.
+- `marriage·804051` trouble: The Choir has been seen at the edge of the marsh. Singing. My sister's grave is there. If they raise her...
+- `marriage·62df10`: I will not let them. I do not know how to stop them. I keep lamps.
+- `marriage·5e0402`: We stop them together. Tonight.
+- `marriage·9e06d3`: Move her. Somewhere they will not look.
+- `marriage·cadcd4`: Move Wren. ...It is right. It hurts. It is right.
+- `marriage·26058a`: The dead are the dead.
+- `marriage·524f21`: Then you are one of them. Go.
+- `marriage·f67e42` confess: I do not talk. You know that. So listen carefully, because I will only say this once. ...Twice, maybe.
+- `marriage·dc553e`: I love you. That is all. That is a lot, for me.
+- `marriage·b6315c` yes: ...Good. Good. I will say it again tomorrow. Practise.
+- `marriage·03e26e` no: ...All right. The lamps are still lit for you. They always will be.
+- `marriage·b56959` propose: An amulet. ...Yes. Ask. I want to hear it.
+- `marriage·c3cb17` accept: ...Yes. Noon. I will come out of the marsh for it. I have not been to Halwick in daylight for nine years.
+- `marriage·cbfb2d` vow: I promise to keep a light on. Always. That is the only promise I know how to make. I will make it every night.
+- `marriage·c57a62` home: A roof. ...I will still walk the lamps. I will walk back.
+- `marriage·6e9b75` joinSay: The Cat can manage a day. It will say it cannot. Lead on.
+- `marriage·0d2239` say: I have never been this far from a bar. I feel naked.
+- `marriage·1e490b`: If we stop, I am cooking. You are not.
+- `marriage·7f9523`: Somebody owes me for a slate of ale three years old, and he lives near here.
+- `marriage·dd2411` joinSay: The forge will sulk. Fine. Lead.
+- `marriage·12a1a6` say: That gate hinge is mine. 1189. Still swinging.
+- `marriage·68d553`: Your sword wants an edge. Later.
+- `marriage·c9d22e`: Fresh air. Overrated. Fine.
+- `marriage·9032cd` joinSay: The post can be late. Once. Do not tell anyone I said so.
+- `marriage·ac7cb4` say: I know everyone on this road. That one owes me a stamp.
+- `marriage·961f1f`: Thursday would have taken this hill at a canter.
+- `marriage·59ab94`: Letters go faster when you talk to them. Do not tell the Crown.
+- `marriage·b465cb`: Things between ${NPCS[k].name} and me are over.
+- `marriage·8f2762` lines: You have not got it.
+- `marriage·bf507e`: ${nm} told me something true. I think it matters what I said back.
+- `marriage·05d24a`: Is there anything you want?
+- `marriage·651854`: ${nm} would like ${ITEMS[C.want].name.toLowerCase()}.
+- `marriage·501289`: ${ITEMS[C.want].name}, for you
+- `marriage·bb4ebc`: Could we spend some time together?
+- `marriage·e64087`: ${nm} asked me to meet at ${C.date.where}, tomorrow.
+- `marriage·da65b1`: About the other day
+- `marriage·23f66f`: You did not come. I waited. ...Ask me again if you mean it.
+- `marriage·7c86e4`: Something is wrong
+- `marriage·453f19`: You wanted to tell me something
+- `marriage·33cf81` t: I love you too.
+- `marriage·d62723`: ${nm} and I said it. Both of us.
+- `marriage·ce66b2` t: I need time.
+- `marriage·ba4532` lines: Then take it. I am not going anywhere.
+- `marriage·5aceb4` t: I do not feel the same.
+- `marriage·8a52df`: I have something to ask you
+- `marriage·3cf5d9` t: Will you marry me?
+- `marriage·75e71f`: ${nm} said yes. The Temple, at noon tomorrow. Sister Maren will marry us.
+- `marriage·e44315`: About the wedding
+- `marriage·97d869`: You were not there. I was. In the good clothes. ...Ask me the day, and I will be there again. Once more.
+- `marriage·d6d1d1` t: Tomorrow. I swear it.
+- `marriage·4f1267` lines: Noon. Do not make me wear these clothes a third time.
+- `marriage·d216be`: We should talk
+- `marriage·889743`: I heard. About you and someone else. No, it is all right. It is. I would rather know.
+- `marriage·03b9ac`: We were good company. We still are. That is not nothing.
+- `marriage·7668d1`: Come and live with me
+- `marriage·ba2b9b`: Anything to eat?
+- `marriage·294ee6`: Sit. Eat. Do not talk with your mouth full; you always do.
+- `marriage·1a23e6`: I made too much. I always make too much. It is a sign of love or bad sums.
+- `marriage·2bd56f`: Here. Still hot. Mind it.
+- `marriage·c397d0`: How is business?
+- `marriage·b11f9a`: Good enough. Here is your half: ${Math.min(30, dayOf() - (spouse().paid ?? spouse().day)) * ROM[k].shop} coin. Do not spend it on swords.
+- `marriage·82ecc7`: We are here to be married
+- `marriage·ff451b`: Then stand together. Here, before the Four.
+- `marriage·23e3b2`: And you have said yours, and I heard it, and so did the Four. You are married. Go on, then. Kiss. The pews have seen worse.
+- `marriage·203491`: I married ${NPCS[k].name} at the Temple of the Four.
+- `marriage·95b6fc`: Wallside House
+- `marriage·20b462`: the Widow's Cottage
+- `marriage·eeff82`: the Harbour House in Saltmarrow
+- `marriage·9c5a50`: ${NPCS[k].name} is dead. I married them before the Four. I do not know what to write.
+
+### archery.js (14 lines)
+- `archery·319c22` say: Straw and sacking, painted. Shoot from the peg.
+- `archery·ba86c7` say: Shoot from here. Twenty-five paces to the straw. Oake counted them.
+- `archery·6d070d`: Pull arrows (${b.stuck.length})
+- `archery·1e2274`: From the peg. The peg is the stick in the ground with the rag on it.
+- `archery·e0704f`: ${sc}. I have seen that once before, and he was lying.
+- `archery·ecb043`: ${sc}. The Watch would have you, if you were not you.
+- `archery·289211`: ${sc}. Fair. The crows are not worried.
+- `archery·2bd4f9`: ${sc}. The straw is safe from you.
+- `archery·970a6b`: I won the Fair Shoot at the butts with ${sc}, beating Watchwoman Brand's forty-four. She wants a word.
+- `archery·caaef2`: Oake's old Ironbark Bow
+- `archery·42960b`: Watchman Oake gave me his old Ironbark bow for a round of forty at the butts. He says it pulls left. It does not.
+- `archery·fa140f`: That is not a round. That is a walk.
+- `archery·c89e58`: You pull ${n === 1 ? 'an arrow' : n + ' arrows'} out of the straw.
+- `archery·203c74`: Six arrows, from the peg.
+
+### auction.js (20 lines)
+- `auction·a764f9` name: a spyglass off a Saltmarrow ship
+- `auction·25a733`: Netmender Aldous
+- `auction·62063d`: Aurelian Gharro
+- `auction·87167f` name: a new sail, good Saltmarrow cloth
+- `auction·2bf3ec`: Bryn Holloway
+- `auction·e2302e` name: a fishing rod of Saltmarrow make, whalebone and silk
+- `auction·a77e53` name: a map of the Kilnlands, drawn by somebody who went
+- `auction·60593e`: Harron Ashlar
+- `auction·aa5855`: Slag-Sister Onna
+- `auction·a19be6` lines: ${next}? You have not got ${next}, love. I can see your purse from here.
+- `auction·c50b1d` lines: Going once. Going twice. Sold, to you, for ${a.cur}. Pay at the bar. You are at the bar.
+- `auction·d3144d` lines: Going once. Going twice. Sold, to ${a.lead}, for ${a.cur}.
+- `auction·e276cb`: He will not use it. He will have it.
+- `auction·14c89e`: Better luck next fair.
+- `auction·874f13`: Where were we. ${L.name}, and the bid stands at ${A.cur}, with ${A.lead || 'you'}.
+- `auction·904273`: Tonight's lot is ${L.name}. Bidding starts at ${L.start}.
+- `auction·0a900f`: ? Somebody will.
+- `auction·fd6f03`: Walls. Very clear walls.
+- `auction·9389e2`: Through the glass: places you have already been. It is a good glass.
+- `auction·b9de8b`: Through the glass: ${placeName(best)}, to the ${dir}. You mark it on your map.
+
+### bake.js (26 lines)
+- `bake·3b9359`: s mutton pie, Goodwife Hartley
+- `bake·0ecd2d` f_ham: A whole smoked ham. Somebody has been busy.
+- `bake·78e592` f_stew: Tuskwood stew. The proper way, with the root. Good.
+- `bake·b770d9` f_roastduck: Roast duck. Crisp. Somebody can cook.
+- `bake·6866b7` f_smokedeel: Smoked eel. I do not like eel. This is good eel.
+- `bake·c227c5` f_jam: Jam. Hollin berries. Sweet, and not too sweet.
+- `bake·2cdbb0` f_pie: A turnip pie. Honest. A bit pale.
+- `bake·da022a` f_grilled: Grilled perch. Plain. Fine.
+- `bake·672ddb` f_roast: Roast meat. It is meat, and it has been near a fire.
+- `bake·27806f` f_bread: Bread. You have brought bread. To a baker.
+- `bake·437012` f_ration: A trail ration. You walked here with that. On purpose.
+- `bake·d45cfb` f_candyapple: That is one of Ma Pruett's. I would know that stick anywhere.
+- `bake·81eaa3` f_bun: That is my own bun. You are entering my own bun, in my own contest. Points for nerve. None for the bun.
+- `bake·0577b1` f_ghostloaf: Haskett's loaf. Where did you... no. Do not tell me. It is cold, and it is perfect, and I hate it.
+- `bake·a499c6`: Goodwife Hartley
+- `bake·b76b92` lines: You had it a moment ago.
+- `bake·c51ae6`: ${rv[0].who}'s ${rv[0].what}, ${rv[0].s}. ${rv[1].who}'s ${rv[1].what}, ${rv[1].s}. ${rv[2].who}'s ${rv[2].what}, ${rv[2].s}, and it is still not a dish. Yours, ${mine}.
+- `bake·29bf40`: First. The blue ribbon, and thirty coin. Marta will not speak to either of us for a week.
+- `bake·7ddbb3`: And take these. My rules for bread. I have never shown anyone. Do not show anyone.
+- `bake·90733b`: Second. Ten coin, and next time, more salt.
+- `bake·5089b5`: Third. Ahead of the toffee, which is something.
+- `bake·bdb4f6`: Last. Behind the toffee. I am so sorry.
+- `bake·8b3ab6`: The Fair Bake
+- `bake·02be36`: Best dish wins. One dish each.
+- `bake·9cc36c`: Marta is in, and Goodwife Hartley, and Ma Pruett, who enters toffee every year, and every year I tell her toffee is not a dish. What have you brought?
+- `bake·16a693`: Best dish wins. One dish each. You have not brought a dish. You have brought yourself, which is not the same thing.
+
+### ballad.js (16 lines)
+- `ballad·2efdd7`: Old Greymane's den is quiet, and the sheep are sleeping sound. / Somebody had a word with him. He won't be coming round.
+- `ballad·fdd8bc`: They went down to the Ossuary where the coin-press used to ring, / and came back up holding the die, which is a dangerous sort of thing.
+- `ballad·51e710`: They raised the bell from Dunmere that drowned in sixty-one. / It rings a little flat these days, but still, it rings, and that is done.
+- `ballad·2339e2`: Down the race beneath the mill a boy was holding shut the gate. / The wheel is turning now. Old Haskett says it's turning late.
+- `ballad·fdd742`: They ran the walls of Halwick and they left young Gilly blown. / She says she let them do it. Gilly says that on her own.
+- `ballad·8d795b`: They've got the miller's dog now, and the dog has got a stick. / He brings it back, eventually. He isn't very quick.
+- `ballad·11940c`: They've knocked down Bram the tanner, and they knocked down others too. / I won't be fighting them myself. I'm only telling you.
+- `ballad·694384`: They baked a thing for Mabel and it beat out Marta's pie. / Marta isn't speaking. Nobody will tell you why.
+- `ballad·144c4c`: They jumped off something high one day with a bedsheet and a hope. / Old Hobb says it's a glider. Hobb would say it was a rope.
+- `ballad·c5230e`: They had a word with Granny and they flew off as a crow. / Or so the crows are saying. Crows are liars, as you know.
+- `ballad·0e2228`: They play a little fiddle, and they don't play it too bad. / I've heard worse at a wedding. I was playing. I was sad.
+- `ballad·778736`: There's someone in the Watch-house who says it wasn't them. / The Warden says it was. I'm saying nothing. Ahem.
+- `ballad·9534b4`: Is there a song about me?
+- `ballad·360e9d`: A song about you? Do something first. Something with a rhyme in it.
+- `ballad·b64a8d`: Right. This one is new. Mind your feet.
+- `ballad·3bb5c2`: And that is the song. It wants a chorus. Go and do something with a chorus in it.
+
+### barrel.js (4 lines)
+- `barrel·bf56bf`: Not here, and not now.
+- `barrel·d7d8c8`: You get into the barrel. It smells of apples.
+- `barrel·47e0dc`: The barrel floats. You do not.
+- `barrel·eb5c28`: Something cracks the barrel. You come out of it fast.
+
+### brawl.js (22 lines)
+- `brawl·082bcb` say: A scrap? Ten coin. Fists. If you bleed on the hides, you buy the hides.
+- `brawl·b1fe6a` win: Fine. FINE. Take it. My nose was ugly anyway.
+- `brawl·12917e` lose: Down you go. Ten coin, and mind the hides.
+- `brawl·81ccfa` say: Twenty coin says you fall over. Fists only. I will not hit you with the hammer. Probably.
+- `brawl·fa4aa9` win: Hah. Good arm. Come and swing a hammer for me some time.
+- `brawl·0b0cbf` lose: Told you. Get up slowly.
+- `brawl·59a335` say: Twenty-five. Fists. Nobody goes for the eyes. That is the rule. It is the only rule.
+- `brawl·7174f9` win: Ow. Do not tell the door.
+- `brawl·caa339` lose: Stay down. The door says stay down.
+- `brawl·180b65` say: The Varr settle things with hands. Forty coin. Fall down and it is over. Get up and it is not.
+- `brawl·9e3bde` win: Good. The Varr will hear of this. I will tell it as a draw.
+- `brawl·8b4312` lose: You got up twice. That is something. It is not enough.
+- `brawl·ef4016` lines: You have not got the stake. I do not fight for nothing. Nobody does.
+- `brawl·865aa9`: You put your weapon away. Fists up.
+- `brawl·d4c042`: Come on, then.
+- `brawl·9d9a21`: I have been looking forward to this.
+- `brawl·85aa9f`: You win. ${b.stake * 2} coin.
+- `brawl·408664`: You lose. The stake is theirs.
+- `brawl·134a11`: Neither of you will go down. Call it a draw; the stake comes back.
+- `brawl·086d5c`: You walked off. The stake is theirs.
+- `brawl·98bde2`: That was not a fist. Now it is not a scrap, either.
+- `brawl·ff119a`: A friendly scrap?
+
+### busk.js (30 lines)
+- `busk·597995` n: The Wrong Cat
+- `busk·cb2de2` n: Lantern Road
+- `busk·a94ee7` n: Halwick Fair
+- `busk·5ebb40`: Was that on purpose?
+- `busk·122b68` fair: Not bad. Not good, either.
+- `busk·77b6ee`: I have heard worse. At a funeral.
+- `busk·692249`: Keep at it. Somewhere else.
+- `busk·4bcbe4` good: That was all right, that.
+- `busk·49fd27`: My feet went on their own.
+- `busk·e2b45c` fine: Now that is playing.
+- `busk·ee0d78`: Jory had better watch himself.
+- `busk·86a8a9`: Do you know any others?
+- `busk·973288`: Not from here. Both hands, and both feet on the ground.
+- `busk·21015d`: Now is not the time for a jig.
+- `busk·464dad`: Not bad. Your elbow is wrong.
+- `busk·deec12`: You are in my spot.
+- `busk·e2c1ce`: I taught you that. Did I? I must have.
+- `busk·1fc05a`: ${W2}. ${ls.length === 1 ? 'One listener' : ls.length + ' listeners'}; ${payers ? coin + ' coin in the hat.' : 'nothing in the hat.'}
+- `busk·68a361`: ${W2}. Nobody heard it, which is one kind of mercy.
+- `busk·9c3587` lines: ${cost}. I can count, even if I cannot read.
+- `busk·d2ad48`: Teach me a tune
+- `busk·b13740`: Lantern Road. Slow. People cry at it, or go home. Either way they are quiet.
+- `busk·91870d`: Twenty-five coin, and do not play it at weddings.
+- `busk·74296f`: There. Slow, mind. Slower than that. Play it after dark; they like it sad after dark.
+- `busk·baed0a`: The quick one you play
+- `busk·62b6a1`: Halwick Fair. The reel. I heard you the other day. You will do.
+- `busk·dad8a1`: Forty coin. It is the one that pays, on a fair day.
+- `busk·3bcb5f`: The reel? When you can play the Cat clean, all the way through, ask me. Not before.
+- `busk·2ee82e`: Faster than you think. Then a bit faster. Fair days, they throw money at it.
+- `busk·35878b` t: Fair enough.
+
+### camp.js (8 lines)
+- `camp·038669` name: Your Campfire
+- `camp·875759`: Not in here.
+- `camp·c26f81`: Not from there.
+- `camp·d70f79`: Everything is wet. The sparks die in it.
+- `camp·466270`: You need firewood.
+- `camp·3170a6`: Not on the water.
+- `camp·b95bd7`: Sparks, smoke, and then a fire.
+- `camp·2dec06`: Your fire has gone out.
+
+### cheats.js (41 lines)
+- `cheats·4746e8`: No such place.
+- `cheats·6ee8b9`: The Salt Coast
+- `cheats·9242e2`: The Red Reach
+- `cheats·f030fc`: The Thornwild
+- `cheats·32126a`: The Cinderlands
+- `cheats·1a5df4`: Choir Catacombs
+- `cheats·8b7e2e`: Mines under the Waste
+- `cheats·d80691`: The Hollow Oak
+- `cheats·76370b`: The Mill Race
+- `cheats·8c3748`: Gullwatch Light
+- `cheats·1a7e65`: Fort Kell undercroft
+- `cheats·c729a6`: Fort Grimhold cellars
+- `cheats·c77a8d`: The War Shaft
+- `cheats·b11fd3`: The Undercity
+- `cheats·aacdc3`: The Drowned Steps
+- `cheats·2025ab`: Inside the Sunken Throne
+- `cheats·30f2c9`: The Ember Lord's Deep
+- `cheats·37967b`: The Heart of the Mountain
+- `cheats·58df6f`: Salt Coast: at the North Gate (Act 1)
+- `cheats·90c227`: Salt Coast: Act 2 (allies)
+- `cheats·82216a`: Salt Coast: the siege
+- `cheats·f0258a`: Salt Coast: Act 3 (the Admiral's choice)
+- `cheats·f9fcda`: Red Reach: at the Folly hatch
+- `cheats·691870`: Red Reach: top of the lift
+- `cheats·b82297`: Red Reach: Act 2 (the three sides)
+- `cheats·436693`: Red Reach: the night Deepcut opens
+- `cheats·05a597`: Thornwild: Act 2 (the god's name)
+- `cheats·d994bb`: Thornwild: the Sunken Throne
+- `cheats·9165b1`: Red Reach: Act 3 (Deepcut)
+- `cheats·bb6e16`: God mode: ${on(c.god)}
+- `cheats·f2bcbb`: Nothing hurts you; health, mana and stamina stay full.
+- `cheats·76bd16`: One-hit kills: ${on(c.oneHit)}
+- `cheats·0ac4fa`: Anything you hit goes down.
+- `cheats·9963aa`: Triple speed: ${on(c.fast)}
+- `cheats·8f7a65`: Run three times as fast.
+- `cheats·f270e8`: Nothing notices you unless you hit it.
+- `cheats·8a7e8f`: <h3>Jump the story</h3>
+- `cheats·c9337f`: ${named().length} named items.
+- `cheats·56413f`: Every skill +20.
+- `cheats·6be980`: Every place is on your map.
+- `cheats·4fb3f6`: Story moved on. Check your journal.
+
+### combat.js (35 lines)
+- `combat·ef53be`: It passes straight through. Silver, or magic.
+- `combat·6427a1`: Guard broken.
+- `combat·3554fd`: A shield-bearer. Nothing gets past the front: break the guard with a held blow, stagger them, or get round the side.
+- `combat·366eb6`: Blocked. Break the guard with a held blow, or get behind.
+- `combat·4c07f8`: A shield-bearer blocks every blow from the front. Hold the attack for a heavy blow to break the guard, stagger them (hammers, maces, a thrown pot), or dodge round to the side or back.
+- `combat·586d19`: You slip the blow.
+- `combat·e028aa`: Your guard breaks.
+- `combat·eff25d`: Thick hide. Stagger it with a finisher or a held blow, then hit it.
+- `combat·7b194f`: Right. You asked.
+- `combat·8696ae`: Wrong choice.
+- `combat·f3efbb`: Get away from me!
+- `combat·fe52f2`: That is my dog.
+- `combat·7508c2`: ${e.name} is dead. They were travelling with me.
+- `combat·3e0dc5`: A wick-lamp lights. Something is burning in it.
+- `combat·0c5f62`: Sneak attack, ${m} times the harm
+- `combat·730b77`: Backflips and side-hops
+- `combat·47e3e9`: With a foe in front of you, roll with the stick pulled back to backflip, or sideways to side-hop. A backflip beats thrusts and charges; a side-hop beats swings and slams. Get the right one and you have a moment to hit back for free.
+- `combat·1993ef`: Backflip. It goes straight past. Counter!
+- `combat·4cee87`: Backflip. The thrust falls short. Counter!
+- `combat·8a5fb4`: Side-hop. The blow goes wide. Counter!
+- `combat·d7252d`: Nothing in your hand to throw.
+- `combat·f9378b`: No spell readied.
+- `combat·d99f53`: ${sp.n} is beyond your ${SKILLS[sp.sch]?.n || sp.sch} yet.
+- `combat·8c82eb`: Not enough mana.
+- `combat·ac109b`: Nothing here will burn. Outdoors.
+- `combat·96a620`: Nothing here it will work on.
+- `combat·c272c9`: ${t.name} shrugs it off.
+- `combat·4b43d3`: Five bound. The second article says four.
+- `combat·c63ed2`: Nobody here to ask.
+- `combat·424b6b`: The lock gives up.
+- `combat·bd9da7`: This lock is too much for it.
+- `combat·c7cdab`: Nothing locked in front of you.
+- `combat·b96f84`: You will remember this spot.
+- `combat·120bab`: You have marked nowhere.
+- `combat·206145`: Enough! Take it, take all of it!
+
+### crow.js (10 lines)
+- `crow·f2727f`: Indoors, the crows are not interested.
+- `crow·8b7daf`: The crows have gone to roost. Try in the morning.
+- `crow·48341c`: No crow is flying in this.
+- `crow·d6dd53`: Stand still somewhere quiet first.
+- `crow·20c87c`: A crow comes down, sits on your head, and looks at the world for you.
+- `crow·dabcfd`: Something hits you, and the crow is off.
+- `crow·b4feb1`: The crow will not go in the water, and neither will it take you.
+- `crow·4e9406`: The crow lands, has a look at you from over there, and goes.
+- `crow·254f39`: That is as far as it goes for a pinch of seed. The crow turns for home.
+- `crow·b505f8`: The crow has had its seed and its fly. It is off.
+
+### cut.js (7 lines)
+- `cut·33bacf` text: The Vale of Hulrouhn, a hundred years after the summoner wars.
+- `cut·689a34` text: Halwick. The four passes are shut until further notice. Nobody has said whose notice.
+- `cut·878abf` text: You have a little coin, and nowhere you have to be.
+- `cut·4cba1f` text: Fair Day in Halwick. Every seventh day, whether or not anybody has anything to sell.
+- `cut·122005` text: Something in Dunmere has a look at you.
+- `cut·958c71` text: Haskett's wheel, turning for the first time since the flood of '61.
+- `cut·0152fc` text: The Dunmere bell, a little flat, over the roofs of Halwick.
+
+### delve.js (94 lines)
+- `delve·7db957` name: The Cells under the Old Toll-House
+- `delve·70063e` name: The Catacombs
+- `delve·be5c34`: The Sexton Who Stayed
+- `delve·89ee4a` name: The Old Workings
+- `delve·1c7cd5`: The Shaft-Mother
+- `delve·a16b56`: The Third Article
+- `delve·3d5cb7` name: Under the Hollow Oak
+- `delve·ce03a5`: The Root-Spinner
+- `delve·e8cfd7` name: The Gullwatch Stair
+- `delve·2a7812` name: Fort Kell, Below
+- `delve·3f0733`: The Gate Sergeant
+- `delve·541e28` name: Fort Grimhold, Below
+- `delve·f6300c` name: The Merrow Cave
+- `delve·6de544`: The Tide-Singer
+- `delve·b80a74` name: The Keep of Mourne
+- `delve·5602ff`: The Gravelord's Steward
+- `delve·c77a8d` name: The War Shaft
+- `delve·57d1ee`: Shift-Captain, Still On Duty
+- `delve·b11fd3` name: The Undercity
+- `delve·19eeb3`: The Warden of the Third Gate
+- `delve·aed16a`: The Foreman Who Listened
+- `delve·aacdc3` name: The Drowned Steps
+- `delve·b29a98`: The Stair-Keeper
+- `delve·a3c382` name: The Sunken Throne
+- `delve·592b4d`: First of the Changed
+- `delve·edce91` name: The Emberdeep
+- `delve·4f36e1`: The Kiln-Father
+- `delve·37967b` name: The Heart of the Mountain
+- `delve·71bf38`: The Engine's Hand
+- `delve·f6259f` stone: Scratched into the wall: "Third door sticks. Kick it." It does not say which is the third door.
+- `delve·bae070`: A tally of days in chalk. It stops at forty-one. The chalk is still here.
+- `delve·377aac`: A soldier's letter, never sent: "The food is bad and the dead are worse. Send socks."
+- `delve·b9052b`: Someone has drawn a map of this place on the floor. It is wrong, and signed.
+- `delve·6a3b93` dead: A page from a hymnal, annotated in a neat hand: "louder", "slower", "no".
+- `delve·83f386`: Bones stacked by size, with labels. Somebody down here is tidy.
+- `delve·242c72`: "The Mother gives; the Mother takes; the Mother would like the candles put back where they were."
+- `delve·565ea4`: A list of names, each crossed out. Yours is not on it. There is room.
+- `delve·3dad90` sea: A ship's log, swollen with damp: "Day 9. Crew restless. Day 10. Crew quiet. Day 11. I do not like how quiet."
+- `delve·a3c5af`: Barnacles have grown over a sword. The barnacles are winning.
+- `delve·25b65d`: A bottle with a message: "If found, do not come looking." Too late.
+- `delve·9ce323`: Chalked by the waterline: HIGH TIDE COMES UP TO HERE. The mark is above your head.
+- `delve·7ad12a` white: The keeper's rota. Every shift for a year has the same name on it.
+- `delve·dbc866`: A note pinned by the stair: "Lamp oil is counted. So are you."
+- `delve·f7b2c0`: Gull feathers, swept into a neat pile and then, it seems, forgotten for a decade.
+- `delve·9bb90a` jungle: A carving of a woman holding the sun. Someone has scratched out her face, carefully, with a tool.
+- `delve·102b64`: Roots have pushed a doorway out of true. The roots were patient. So was the door.
+- `delve·82c648`: Painted on the wall in old ochre: a man kneeling, a tree standing. The tree looks pleased.
+- `delve·55ea43`: A priestess's tally of offerings. The last line reads "not enough".
+- `delve·c5be22` lava: A dwarf's work-sheet, scorched: "Shift 400. Still hot. Complaint lodged with the mountain."
+- `delve·632646`: Hammer marks in the wall, in a pattern. If it is writing, it is angry.
+- `delve·6c08e6`: A clay cup, fused to the floor. Whoever put it down did not get to pick it up.
+- `delve·c2c4e1`: Carved by the door: THE TITAN IS ASLEEP. DO NOT. Nothing after that.
+- `delve·5185b5` hum: A panel of small lights. One of them goes out as you look at it.
+- `delve·77a0b8`: A miner's note: "It counts when we dig. Tell Crane it counts faster now."
+- `delve·bae964`: Marks on the floor where something heavy walked in a circle for a very long time.
+- `delve·fde13b`: The wall is warm here. It hums a little higher when you touch it. You stop touching it.
+- `delve·4beea0`: ${D.name}${D.floors > 1 ? ', ' + ['', 'the First Deep', 'the Second Deep', 'the Third Deep'][f] : ''}
+- `delve·1a3e1e`: The Guardian's Hoard
+- `delve·51cbad` name: Your Things, on the Pegs
+- `delve·690bec` verb: Take them back
+- `delve·89648a` name: A Fire Somebody Left
+- `delve·26c089`: Not with something hunting you.
+- `delve·159ed7`: You sit an hour by the fire. Everything hurts less.
+- `delve·1f4fa9` name: Something Written
+- `delve·5acfa1` name: A Key on a Plinth
+- `delve·a5ec96`: An empty plinth.
+- `delve·cb31a8`: An iron key. Something near here is locked.
+- `delve·fa82bf`: It has been pulled. It does not un-pull.
+- `delve·cc137a`: Somewhere near, a gate grinds up.
+- `delve·d7cead` name: A Cold Brazier
+- `delve·060d8d`: Cold. It wants a flame: a torch, flint and steel, or a fire spell.
+- `delve·f8aca7`: The last one catches. A gate grinds up.
+- `delve·f56c60`: It catches. There are more.
+- `delve·2e08f8` name: A Cracked Wall
+- `delve·f0b1e8` verb: Break through
+- `delve·6f258b`: It was never much of a wall.
+- `delve·d02a2c` name: The Cell Door
+- `delve·86f5af` verb: Try the lock
+- `delve·dba7b4`: The cell door swings out. Nobody comes. Yet.
+- `delve·627bf5` name: A Locked Door
+- `delve·7596f7`: Locked, and too heavy to force. The key will be in this room.
+- `delve·47abdb`: The key turns. It has not turned in a long time.
+- `delve·08657d`: Down, to the heart of it
+- `delve·aebc53` name: A Barred Window
+- `delve·24ccce`: Rain, a strip of the Kingsroad, and the lights of Halwick a mile off. The bars are as thick as your wrist. Not that way.
+- `delve·c9483f`: ${boss.name} stands between you and the stair.
+- `delve·65c0d3`: From now on, the door outside will bring you straight here.
+- `delve·02dfeb`: Spikes. They come in waves; watch one go round first.
+- `delve·43599c`: Click. Darts: step off the line, roll, or get a shield up.
+- `delve·c82d0e`: A blade on a chain. Count it, then go when it is at the top of its swing.
+- `delve·7afd57`: The floor is not there any more. You climb back out where you started.
+- `delve·ebf4df`: The floor gives way behind you. Keep moving.
+- `delve·7886ba`: The plate sinks. A gate grinds up.
+- `delve·61c1f4`: The plate dips under you and comes back up. It wants something heavier left on it.
+
+### economy.js (11 lines)
+- `economy·b5f857`: Invest in the business (${INVEST} coin)
+- `economy·85634e`: Invest? In me? Well. Nobody has ever said that out loud before.
+- `economy·c4ade0`: ${INVEST} coin, and I keep more on hand for buying from you, and I remember who put it there.
+- `economy·e32499` lines: You have not got it. I was looking forward to that.
+- `economy·5378c0` lines: Done. Come and sell to me. I mean it.
+- `economy·96c59e` n: a share of the Wrong Cat
+- `economy·c82e53`: You get a cut of every ale, every bed and every bowl of stew. You do not get a say in the stew.
+- `economy·f5fff1`: A cut of every sack that goes through. The wheel turns again. I would like it to turn for somebody.
+- `economy·ebe7f9` lines: Not enough. Come back when there is.
+- `economy·b1eede` lines: It is yours. Come and ask for your money. I will not bring it round.
+- `economy·21b457`: ${owed(k)} coin since you last asked.
+
+### everyday.js (22 lines)
+- `everyday·1f0dc4`: Somebody is sitting there.
+- `everyday·a6a99c`: A proper sit-down meal. You feel the better for it.
+- `everyday·5cb586`: Sit on the ground
+- `everyday·0f8864`: Do I know you?
+- `everyday·def90a` bow: Very proper.
+- `everyday·281c1b`: Oh, there is no need for that.
+- `everyday·6c6f34` point: What? What is it?
+- `everyday·c4964a`: I do not see anything.
+- `everyday·bfebe4`: Rude to point.
+- `everyday·4bd42c`: That is how it goes.
+- `everyday·88f393`: Good news, is it?
+- `everyday·d3aa26`: Somebody is happy.
+- `everyday·89e400`: Hooray! What for?
+- `everyday·d9a6e6`: Something hot (8 coin)
+- `everyday·153ac2`: Eight coin. You have not got eight coin.
+- `everyday·8f8642`: Stew. Sit there and eat it while it is hot.
+- `everyday·deaa4f`: It is good stew. It is always good stew. I only make the one.
+- `everyday·e5624f`: Stew. Take it with you, then, if you cannot sit down like a person.
+- `everyday·2a9f72`: A bed for the week (55 coin)
+- `everyday·cddc40`: Fifty-five for the week. Any bed with a red blanket, any night, and nobody asks where you have been.
+- `everyday·fecea8` lines: Fifty-five. Come back when you have it.
+- `everyday·6a73f0` lines: Paid to the end of the week. Upstairs.
+
+### fallen.js (20 lines)
+- `fallen·204cc1` name: The Black Crown
+- `fallen·641ce7` name: A Ship of the Black Fleet
+- `fallen·06a877`: Black sails off the coast. The Black Crown has come with them.
+- `fallen·64738a`: Black sails off the coast. The dead come up the beach.
+- `fallen·e6f2e1`: ${TOWNNAME[g.town]} pays ${sunk * 80} more for the ships you sank.
+- `fallen·f6b48c`: The Titan Walks Again (${T.gen + 1})
+- `fallen·700f2c`: The Titan Walks
+- `fallen·caf4cb` text: The Many-Headed Titan has left the Cinderlands. He walks from town to town, and where he stops, the town is his. Find him on the road and stop him.
+- `fallen·d3151a` done: I cut down the Many-Headed Titan. The heads will grow back. They always do.
+- `fallen·f1d659`: Far to the south-west, something very big has started walking.
+- `fallen·84626a`: The ground shakes again. The heads grew back. He is walking.
+- `fallen·c24df3`: The Many-Headed Titan is back, bigger than before. Killing him only buys time.
+- `fallen·b7c4f7`: The Many-Headed Titan falls, all of him, all at once. The ground stops shaking. For now.
+- `fallen·8e72b8`: I killed the titan.
+- `fallen·8495b0`: The Many-Headed Titan walked into ${TOWNNAME[T.to]}${was ? 
+- `fallen·8bd0ab`:  : ''}. It is his now.
+- `fallen·79a806`: ${TOWNNAME[T.to]} has fallen to the Many-Headed Titan.
+- `fallen·1afc32`: The Many-Headed Titan. More heads than last time.
+- `fallen·f634b5`: The Many-Headed Titan. All of him.
+- `fallen·93cc30`: The ground shakes. Something big is close.
+
+### game.js (88 lines)
+- `game·fb81b0`: ${e.name} travels with me now.
+- `game·7f4cf8`: You reel in.
+- `game·caed91`: Thursday does not swim.
+- `game·edfa1f`: Your arms give out.
+- `game·24065c`: I flew ${Math.round(p.glideD)} paces on Hobb's glider and came down alive. Hobb owes me half my money.
+- `game·f662ea`: You are going under.
+- `game·e05cbe`: The bound blade fades.
+- `game·acceee`: Something takes the line, and then the rest of it, and has a look at you. It has a lot of eye.
+- `game·854900`: Nothing. The lake keeps it.
+- `game·9eb3ec`: A Dunmere perch.
+- `game·f75776`: Something small and round. A Dunmere pearl.
+- `game·7904fc`: Gold, the size of a boot, and looking at you. The golden carp. The pearlers were right.
+- `game·9a7672`: I caught the golden carp in Dunmere. The pearlers swore it was real. Aldous will want to see it.
+- `game·345385`: A Dunmere eel. It disagrees.
+- `game·913c46`: A pike, ${lb} lb${lb > best ? best ? '. Your biggest yet.' : '.' : '.'}
+- `game·f9ea64`: Nobody close enough to borrow from.
+- `game·fbbaf6`: There! Take them down!
+- `game·9b379b`: Halt! In the name of the Warden!
+- `game·35a6fa`: You. Stop there.
+- `game·06b956`: Who is there?
+- `game·160ced`: You should not be in here.
+- `game·c5f89d`: We are closed. How did you get in?
+- `game·cf7540`: I know what you did.
+- `game·ef41dd`: The Watch is looking for you.
+- `game·22b1c9`: Sallow. Keep walking.
+- `game·373fd6`: Your kind are not welcome. I did not say that.
+- `game·7a5f78`: Put that back!
+- `game·7987cf` necromancy: The dead shall stay dead!
+- `game·56b8e1` horde: No summoner binds more than four!
+- `game·9c5130` lockpick: What are you doing to that lock?
+- `game·4d31ba`: Leave them be!
+- `game·cb7afe` livestock: That was mine!
+- `game·e67be3`: Seen. ${amt} added to your bounty (${S.bounty}).
+- `game·139710`: ${days} day${days > 1 ? 's' : ''} in the cells.${n ? ' Stolen goods are in the evidence chest.' : ''} You are rustier for it.
+- `game·d1295e`: s piglet can be grabbed at */ } else if (e === p.ride || ((e.def?.mount || e.def?.pet) && !e.ai.tgt && !e.hostilePC && !(e.ai.alertT > 0))) { /* a pony will be ridden, a dog patted */ } else if (X.canHail?.(e)) { /* a necromancer can speak to the dead */ } else if (!e.yielded && (e.t !== 
+- `game·6e759a`: Speak to the dead
+- `game·d3591d`: Tell him to stay
+- `game·c1accd`: the post-rider's pony
+- `game·1a89b6`: Pick lock: ${LOCK_NAMES[lk.lvl]}
+- `game·8d9fff` verb: Clear the fall
+- `game·6c57fd` verb: Burn the webs
+- `game·de4e95` name: Something on the bottom
+- `game·f960ee`: a small sailing boat
+- `game·ee700d`: Unlocked with the key.
+- `game·81e022`: Locked (${LOCK_NAMES[lk.lvl]}). You have no lockpicks. You could still hit it until it gives.
+- `game·a3bb81`: Webbed shut, thick as rope. It would burn, if you had a flame.
+- `game·454871`: The webs go up like paper.
+- `game·e220a2`: Caved in. A pickaxe and an hour would shift it.
+- `game·2f0783`: An hour of digging, and there is a way through.
+- `game·1183e8`: The seal of the third article breaks.
+- `game·786fd3`: You need a pickaxe.
+- `game·d825be`: Not with something trying to kill you.
+- `game·93d3e6`: Rent the bed first.
+- `game·7f2270`: The waystone remembers you.
+- `game·23caab`: Cold. Tastes of stone.
+- `game·d2ee42`: The Four have heard you today.
+- `game·5e00ca`: Blessing of the Four: health fortified.
+- `game·c41c7a`: The lamp goes dark.
+- `game·a6c93b`: Already disturbed.
+- `game·3fef9f`: You would need a shovel. And a reason.
+- `game·a36782`: Soft, and turned not long ago. A shovel would settle it.
+- `game·8bc396`: Nothing happens.
+- `game·68a00c`: You cast a line and wait.
+- `game·e3ddb3`: A third of the way up, you think better of it. (Acrobatics ${o.need})
+- `game·8d223d`: Hand over hand. Do not look down.
+- `game·a81c02`: Sealed by the third article of the Law, and by a lock nobody here could pick. Not yet.
+- `game·a1d0bf`: Shut and barred. Nobody is going this way for now.
+- `game·ce53ac`: No way in. Not yet.
+- `game·531082`: Not in here. It wants sky.
+- `game·34f432`: Jump off something high, then jump again in the air.
+- `game·ada7cc`: Not enough breath left to hold it.
+- `game·d6bc33`: The sheet fills. Jump again to let go.
+- `game·99964f`: He is not having it. Something has spooked him.
+- `game·4bd466`: ${e.name} allows it. Horses stop at deep water, and for very little else.
+- `game·122a87`: Two notes. He does not do stairs.
+- `game·ab5c85`: Two notes. Nothing answers, and nothing will for a while.
+- `game·7592d9`: Two notes. Nothing. He knows who is paying.
+- `game·e9266c`: Two notes. He has nowhere to stand.
+- `game·a0dc84`: Two notes. Somewhere behind you, a pony thinks it over, and comes.
+- `game·14a7a6`: Something lives in Dunmere. It came up to look at me. It has a lot of eye.
+- `game·1128b0`: You push off. She goes best with the wind behind her.
+- `game·d233eb` say: Something big turns over in the water, has a look at you, and goes back down.
+- `game·773679`: Too fast. She has to sit still over it.
+- `game·2b235d`: I hauled the pearler's strongbox up from the bed of Dunmere. He was right: it is the heavy one.
+- `game·b1a5c2`: Hand over hand. It comes up green, and very heavy.
+- `game·6a3be6` say: Whatever was keeping it comes up to see who took it.
+- `game·3613bb` name: The Heavy One
+- `game·d91be5`: You wake in the Temple. ${lost} coin to the Four.
+
+### grades.js (1 lines)
+- `grades·7c9367`: It comes out ${GRADES[g][0].toLowerCase()}.
+
+### guilds.js (80 lines)
+- `guilds·27ba63` n: the Cellar Ring
+- `guilds·86a6a4` ask: Any work for clever hands?
+- `guilds·af0d75` no: Come back when you can cross a room without the room knowing. Sneak, locks or fingers: fifteen in any of them.
+- `guilds·048de5` up: A Pocket. Everybody starts as somewhere to put things.
+- `guilds·3fd6f7`: Cutpurse. I will buy from you like I buy from family, which is to say slightly less badly.
+- `guilds·52437f`: Night-Key. That opens Odd's gate now. Do not let him see you use it; it upsets him.
+- `guilds·65ed3b`: They are yours. I will keep the counter. You keep the rest, and a cut of everything that goes through.
+- `guilds·b72d06` done: Good. Nobody screamed. I like it when nobody screams.
+- `guilds·c1de69`: Clean hands, full bag. Here.
+- `guilds·5992c5`: Lovely. Do not tell me how. Tell me how later.
+- `guilds·870e99` n: the Quiet Book
+- `guilds·08fee7` ask: Is there a name in the book?
+- `guilds·fd4777` up: Unwritten. You are nobody. That is the point.
+- `guilds·1bd417`: Pen. You write the endings now. Neatly, please.
+- `guilds·7b9666`: Ink. People say your name in this tunnel and then stop talking.
+- `guilds·fb406d`: The book is yours. Choose carefully. I always did, mostly.
+- `guilds·b4d484` done: It is written. Here.
+- `guilds·c2ff6b`: Quiet. I could hardly hear it from here.
+- `guilds·f2db29`: Another line ruled through. Here is your share.
+- `guilds·b9f621` ask: Has the Circle any work?
+- `guilds·d4b01e` no: Magic first, then the Circle. Twenty in anything, and do not tell me lamp-lighting counts. It does count. Do not tell me.
+- `guilds·1f2a51` up: Apprentice. You may touch the books. Gently.
+- `guilds·4f8fee`: Adept. You may disagree with me. Out loud, even.
+- `guilds·fbc252`: Magister. I have stopped explaining things to you. That is a compliment.
+- `guilds·0ab2a4`: I am old, the socks are going, and the tower likes you. It is yours, in all the ways that matter.
+- `guilds·66eb33` done: Adequate. That is high praise. Here.
+- `guilds·d4421c`: Good. Now go and rest your hands; you are holding them wrong.
+- `guilds·ada5bc`: Correct. I did not expect correct.
+- `guilds·2741a6` n: the Iron Company
+- `guilds·3bacdb` ask: Does the Company need a sword?
+- `guilds·f7cb4c` no: Come back when more things have tried to kill you and failed. Third level, if anybody counted.
+- `guilds·fd3735` up: Hireling. You get paid. Do not get killed; it is bad for business.
+- `guilds·189592`: Blade. The lads stand up when you come in. Some of them.
+- `guilds·5e45e8`: Sergeant-at-Arms. You may now shout at people. I recommend it.
+- `guilds·e898ab`: I am retiring to a chair by that fire. The Company is yours. Do not sell it to Gharro.
+- `guilds·4082d9` done: Done and nobody lost a hand. Here.
+- `guilds·f753cf`: Good work. The Company pays on the nail.
+- `guilds·37c9ea`: That is a tale for the Cat. Here, drink some of this on me.
+- `guilds·c69832` say: ${b.name}. Get in, take thirty coin's worth, get out. If anyone sees you, you have never heard of me.
+- `guilds·435da5` log: Take 30 coin's worth from ${b.name}, unseen.
+- `guilds·5544c1` say: Bring me a hundred and twenty coin's worth of things that are not yours. I am not fussy what. I am fussy that they are not yours.
+- `guilds·1caca1` log: Bring Mags 120 coin's worth of stolen goods.
+- `guilds·a8ee6e` n: Garrick Fell
+- `guilds·30067b` who: he sells names to the Choir, children's mostly
+- `guilds·8520ff` place: the east post stop
+- `guilds·529cab` place: the west post stop
+- `guilds·59b989` n: Hollis Crane
+- `guilds·231470` who: a Gilded courier who knows a little too much, and says so
+- `guilds·11e15a` place: the south post stop
+- `guilds·6b5dd8` n: Wenna Scathe
+- `guilds·9a3fa4` who: she poisons wells, for whoever pays
+- `guilds·9207a9` place: the north fields
+- `guilds·0afeb9` say: ${m.n}. ${m.who[0].toUpperCase() + m.who.slice(1)}. Near ${m.place}. Quietly, and there is half as much again.
+- `guilds·d1013d` log: Find ${m.n}, near ${m.place}, and end them.
+- `guilds·7d9011` say: Enchant something. Anything. Bring it here and I will tell you everything you did wrong.
+- `guilds·e96f44` log: Bring Harron something you enchanted.
+- `guilds·ace2a5`: Wraith ash, two pinches. For ink. Do not ask what I write with it.
+- `guilds·97d563`: Cold air, two jars. The mill has plenty. So does the Ossuary, which I do not recommend.
+- `guilds·757f6f`: Things made of magic that should have stopped. Two of them, unmade.
+- `guilds·97f987`: Unmake two things made of magic (fire spirits, golems, wraiths).
+- `guilds·75a509`: A cave bear has taken a liking to a farm. Change its mind.
+- `guilds·7b2a59`: Kill a cave bear.
+- `guilds·e732d4`: Spiders in somebody's cellar. Four. The client does not want to know how big.
+- `guilds·40f360`: Kill four spiders.
+- `guilds·a2ef82`: Boars in the barley. Three. The farmer wants the barley; you can keep the boar.
+- `guilds·086764`: Kill three boars.
+- `guilds·708e9f`: Gilt raiders, three, on the east road. The Company does not like competition.
+- `guilds·1fd950`: Kill three Gilt raiders.
+- `guilds·026320`: A bear pelt. For the captain's chair. The captain is me.
+- `guilds·0a7a1e`: Work done. Back to Mags.
+- `guilds·15e5f5`: Work done${j.quiet ? ', and quietly' : ''}. Back to Sable.
+- `guilds·5540d3`: Somebody asked after me?
+- `guilds·d897e5`: A woman. In the old tunnel, under the hatch in the grass. She asked for you by name, and I did not like how she said it.
+- `guilds·b6cd60`: Her name is Sable. If you go, go quiet. If you do not go, also go quiet.
+- `guilds·3c80c3`: Someone called Sable wants to meet me in the old tunnel under the Smugglers' Cellars. The hatch in the grass, outside the west wall.
+- `guilds·c71f44`: Who are you?
+- `guilds·3c4150`: Sable. I keep a book. People pay to have names written in it, and then somebody closes the matter.
+- `guilds·5a2bf4`: Not anybody. People who earned it. I read every page before I write. You will want to believe that. You may.
+- `guilds·a3a654`: The leader's cut
+- `guilds·5a92dc`: ${owed()} coin since you last asked. It is yours. It always was, technically.
+
+### hardy.js (6 lines)
+- `hardy·6f6ba3` food: Your stomach mentions it has been a while.
+- `hardy·2225b5`: You are starving. Eat something.
+- `hardy·ba1845` rest: You could do with a sleep.
+- `hardy·fcb8f5`: You are dead on your feet. Find a bed.
+- `hardy·fb0acd` cold: You are cold. A fire would help, or a roof.
+- `hardy·243471`: You are freezing. Get to a fire.
+
+### homes.js (53 lines)
+- `homes·4856d1`: A house in town
+- `homes·4725e0`: Wallside House. Under the west wall, behind Hetta's. Two rooms, if you count the cupboard, which I do, for the price.
+- `homes·7997ae`: Eighteen hundred coin. It has a roof. I have checked the roof personally, from the street.
+- `homes·e82eda`: Eighteen hundred. The roof is not going anywhere. Neither, it seems, are you.
+- `homes·d85b9a`: I own Wallside House, in Halwick, under the west wall.
+- `homes·8f5fc1` lines: Signed, and the door is open. Old Hobb will fit it out, for money. Everybody pays Hobb eventually.
+- `homes·8ce6cc`: An alchemy table
+- `homes·5a7c05`: A rune bench
+- `homes·2a0941`: Something for Wallside House
+- `homes·110def`: Wallside. Good walls. One of them belongs to the town, so do not hang anything heavy on it. What do you want in?
+- `homes·267c4e`: That is not enough. I do not do half a bench.
+- `homes·c9b656` lines: It will be in before you are. I have a key. Everyone gives Hobb a key.
+- `homes·a35e33` t: Nothing today.
+- `homes·0e7809`: A house. Four walls, a roof, a hearth, a bed and a door that shuts. Money first. The wood insists.
+- `homes·53f355`: A range and a larder. The larder fills itself, which is to say I know a woman with hens.
+- `homes·88b935`: An anvil, an alchemy table and a rune bench, under a roof. No walls. Walls are extra and you do not need them.
+- `homes·f1168e`: A stall for a horse
+- `homes·75c471`: A stall, a trough and some hay. Your horse will come home to it. Horses like a home. So do I.
+- `homes·f81f97`: A herb garden
+- `homes·759287`: Three beds and a fence. Sunwort, duskcap, hollin, tuskroot. Pick them and they come back, if you leave the roots.
+- `homes·d0c7fc`: There is a field above the mill road that nobody is using. It has a stake and a board in it, and a view of the mill, if you like mills.
+- `homes·0fd51f`: Four hundred coin. The Crown sells it, and for this purpose I am the Crown.
+- `homes·55b861`: Four hundred. It is a field. It will wait.
+- `homes·fc3143`: I own a field above the mill road. Old Hobb, in Halwick, builds on land for money.
+- `homes·c9ac5f` lines: The field is yours. Go and see Old Hobb. He has been wanting to build something nobody asked for.
+- `homes·40fc87`: Build on my land
+- `homes·2fdbf6`: Your field above the mill road? I have been up. I have paced it out twice and got two answers. What first?
+- `homes·51ca8c`: Not enough. I could build you a third of it, but you would not like where the third stops.
+- `homes·7bf0be`: Done by seven tomorrow morning. The lads work at night. I do not ask why.
+- `homes·1667ce`: How is the building going?
+- `homes·0f0385`: A room of my own (350 coin)
+- `homes·535695`: Room three. The window shuts, the bed is long enough, and the chest is yours. I have not got a key to it, which is the selling point.
+- `homes·bc1134`: Three hundred and fifty, and it is yours for as long as the Cat stands.
+- `homes·739410`: Three fifty. I am fond of you. Not that fond.
+- `homes·547377` lines: Sleep when you like. Put what you like in the chest. Do not put Bryn in the chest; he has asked.
+- `homes·20b462` cotD: the Widow's Cottage
+- `homes·95b6fc` wallside: Wallside House
+- `homes·eeff82` shome: the Harbour House in Saltmarrow
+- `homes·b51427`: Let it? I know three people who want a house. Two of them pay. I take a tenth, and the third one.
+- `homes·81f448` lines: Done. ${r} coin a day, less my tenth, which I have already counted. Keep out while they are in. Tenants have rights. Not many.
+- `homes·4bc118`: ${t} coin since you last asked. Less my tenth, ${net(t)}.
+- `homes·e0ffbf`: Turn them out? I will write a letter. I write a very good letter.
+- `homes·94cc0c` lines: They will be out by tonight.${t ? ' Here is what they owed, less my tenth.' : ''}
+- `homes·d07212` t: Leave them be.
+- `homes·9bbbfc`: Let to a tenant. There is a chair against the door and a smell of somebody else's supper.
+- `homes·ce993b`: Your name on the board, in Mott's hand. Old Hobb builds. You pay him, in Halwick.
+- `homes·62e162`: FOR SALE, BY ORDER. Enquire at Mott &amp; Nephew, Halwick. Somebody has drawn a cow on it.
+- `homes·a7b34c`: A board on a stake
+- `homes·bb732f` foot: <button data-a="close">Done</button>
+- `homes·4dbe38`: An empty stall. It smells hopeful.
+- `homes·9f3998`: Get down first. ${h.name} will not walk into a stall with you on top.
+- `homes·2b9e64`: ${h.name} is home. There is hay. ${h.name} approves of hay.
+- `homes·c0b430`: Old Hobb's lads finished on my land: ${n}.
+
+### hook.js (10 lines)
+- `hook·48b79c`: Too winded to throw it.
+- `hook·5ad7f1`: Nothing for the hook to bite. Face a tree, a boulder, a hooking-post or a foe, inside forty paces.
+- `hook·830546`: Nothing to hook in here but a foe.
+- `hook·8fbaf0`: Small foes are pulled to your feet and staggered. Big ones do not move: the vine pulls you to them instead.
+- `hook·2201d8`: The vine-hook
+- `hook·994fa5`: It pulls you to trees, balanced boulders and hooking-posts, over water and gaps. You arrive high: jump in the air to open the glider, or just drop. On a foe it pulls them to you, or you to them.
+- `hook·ee30af`: Is there a quicker way through the jungle?
+- `hook·10ae3b`: You walked from the Landing? On the ground? With the snakes?
+- `hook·e5c1ac`: Here. Every warden carries one. Throw it at a tree, or one of the posts on the road with the brass rings, and hold on.
+- `hook·4ac528`: It is a living vine. Water it. I am not joking.
+
+### horses.js (24 lines)
+- `horses·2c2a4e` d: a steady grey; slow to start, never slow to stop
+- `horses·68f0b3` d: a fast black, bought off a Gilded courier who lost a bet
+- `horses·8ef175`: Sell me Thursday
+- `horses·488721`: Sell you Thursday. Sell you THURSDAY.
+- `horses·4ab15b`: Four hundred. And you bring him by now and then so he can bite me. He likes that.
+- `horses·249682` lines: Four hundred. You have not got four hundred. He is relieved.
+- `horses·22ac33` lines: There. He is yours. Be good to him. He will not be good to you; he is not good to anyone.
+- `horses·750ce9`: A horse of my own
+- `horses·818c0f`: You have ${mine().name}. One at a time. I am a post-rider, not a horse fair.
+- `horses·e37949`: Three in the back. Look them over.
+- `horses·35878b` t: Fair enough.
+- `horses·113132` lines: ${h.cost}. Come back when you have it. ${h.n} will wait. ${h.n} has nowhere to be.
+- `horses·8357b3` lines: ${h.n} is yours. Saddle is included. Do not ask about the saddle.
+- `horses·b30314`: How is Thursday?
+- `horses·4a0eed`: You are asking me? You have him. Is he eating? He should be eating.
+- `horses·3fd75c`: Does he still do the thing with his ear? He does it when he is about to bite.
+- `horses·4ac89d`: I walk past the stable and he is not in it. It is very quiet.
+- `horses·daca9e`: A Skewbald Pony
+- `horses·00b6db`: A Mealy Pony
+- `horses·a5b154`: It looks at your empty hands, and at you, and walks off a few paces.
+- `horses·8c6179`: It takes the ${food === 'f_turnip' ? 'turnip' : 'apple'}, and then it takes you. ${old ? old.name + ' goes back to the stable.' : 'Yours, now.'}
+- `horses·d0d0cf`: It takes the food and backs off. Not yet.
+- `horses·69daa4`: Two notes. Horses do not do stairs.
+- `horses·348338`: Two notes. ${mine().name} comes.
+
+### life.js (191 lines)
+- `life·4c648d`: They say the passes open in spring.
+- `life·45647e`: They said that last spring.
+- `life·e17fd4`: Seen the price of turnips?
+- `life·dcac69`: Seen the turnips?
+- `life·117290`: Wick says the graveyard sings.
+- `life·46e982`: Wick says a lot of things. Mostly to graves.
+- `life·337d07`: The lamps were out again on the Shrine Road.
+- `life·dc4fd1`: I stay in at night. I recommend it.
+- `life·2ee15d`: The Warden has the wrong cat.
+- `life·308c0a`: Everybody has the wrong cat.
+- `life·b73ef7`: Gharro is building a tower.
+- `life·5abeb7`: Gharro is building half a tower.
+- `life·847bbd`: Heard wolves last night.
+- `life·07af93`: That was Bram. He sings.
+- `life·17e34f`: Bone coins. Would you take one?
+- `life·258a8e`: I would take two and say nothing.
+- `life·abba2b`: How is the ghost miller?
+- `life·14e370`: Dead. Busy. Same as ever.
+- `life·6422a5`: Dapple brought the post.
+- `life·db18d3`: My cousin says the Grael are at the pass.
+- `life·ec2e92`: Your cousin says the moon is a cheese.
+- `life·3a317f`: Tally wants the guild dues early.
+- `life·37452e`: Tally wants a great many things.
+- `life·9fb3f3`: Is that a new hat?
+- `life·faa973`: It is the old hat. I turned it round.
+- `life·a66a0e`: The hermit was in town.
+- `life·7b4e69`: Did he buy anything?
+- `life·0cdf30`: Somebody is digging at night.
+- `life·ef0d2a`: Somebody is always digging at night. It is that sort of valley.
+- `life·108c0e`: Sister Maren asked after you.
+- `life·87f4a2`: I have been meaning to be good.
+- `life·f10f52`: A hundred years since the war.
+- `life·36ed78`: And still nobody has swept up.
+- `life·e26925`: How are the bees?
+- `life·8069b2`: You look tired.
+- `life·e8b93f`: I am awake. It is the same thing.
+- `life·fd9adb`: Never dice with Bryn.
+- `life·0914e0`: Never with her dice. With anybody else's she is hopeless.
+- `life·ee7334`: Odda has books in.
+- `life·d7afe8`: Odda has had the same four books in since the lamps were new.
+- `life·42d93b`: The Folly is leaning.
+- `life·df4cda`: It is not leaning. The hill is.
+- `life·43e6db`: There is a man on top of Gharro's tower.
+- `life·4498f5`: There has been a man on top of Gharro's tower since Tuesday.
+- `life·86b65c`: Did you get post?
+- `life·4b318e`: I got a bill for a dead man's flour.
+- `life·2042b5`: What is under the Ossuary?
+- `life·0f81af`: The third article. Ask it.
+- `life·4c6e43`: The Choir pays in bone.
+- `life·b120b9`: Bone spends. I checked. I am not proud of it.
+- `life·736259`: I saw a light in the Hollow Oak.
+- `life·13bf98`: Then stop looking at the Hollow Oak.
+- `life·77f0a6`: The Watch is hiring.
+- `life·10e485`: The Watch is always hiring. Ask what happened to the last one.
+- `life·432c54`: Somebody won at dice.
+- `life·a768b1`: Against Bryn? With whose dice?
+- `life·5903bb`: The pig got out again.
+- `life·b31ce7`: The pig was let out. There is a difference, and the Warden knows it.
+- `life·9bb6a9`: Greymane took two sheep.
+- `life·5a34d6`: Greymane takes two sheep every year. It is practically a tithe.
+- `life·46cb1f`: Is Tally still at the Registrar?
+- `life·37f307`: Somebody is at his desk. It may be him.
+- `life·abfe05`: They say no garrison is coming.
+- `life·6c541f`: They say a lot. Who are they, and who told them?
+- `life·a13466`: I could eat.
+- `life·120312`: You can always eat. It is your only skill.
+- `life·7ba772`: I slept. Let us not grade it.
+- `life·b3142b`: Bread is out.
+- `life·a1c4b7`: Then so am I.
+- `life·2f1ba6`: I have work in the morning. Yes.
+- `life·bd3d8e`: They are all the same length. I have checked.
+- `life·2ef901`: Lamps are lit.
+- `life·9ad216`: Good. Count them anyway.
+- `life·cd4cbd`: Lovely weather.
+- `life·f0dd51`: For turnips.
+- `life·b59b74`: My knees said rain.
+- `life·ee3fe3`: Your knees said rain all summer.
+- `life·8546a1`: It will pass.
+- `life·d0add0`: Everything passes. That is not the comfort people think.
+- `life·7d4e18`: Good for the wells.
+- `life·bd8935`: I am not a well.
+- `life·e7754c`: Who told you that?
+- `life·da01d1`: Well. It is that sort of year.
+- `life·2eb08b`: Keep your voice down.
+- `life·7ba8ac`: Who did this?
+- `life·107fcf`: Nobody touch anything.
+- `life·de2160`: ${body.name}. Gods. Stand back, all of you.
+- `life·7383eb`: Gods. Is that ${body.name}?
+- `life·c0a06d`: Somebody fetch the Watch!
+- `life·fb82a6`: Do not look. Do not look.
+- `life·752f9d`: I can see you, you know.
+- `life·c40755`: Why are you walking like that?
+- `life·3097b2`: Lost something down there?
+- `life·878958`: Is that thing dead? It is dead. Why is it walking?
+- `life·ef998f`: Keep it away from me.
+- `life·aa356e`: Not in Halwick. Not ever.
+- `life·0a14f2`: Does it bite?
+- `life·18e97d`: Keep that on a lead.
+- `life·811e83`: Not near the stall, please.
+- `life·83ea74`: That barrel moved.
+- `life·aa473f`: Did that barrel just walk?
+- `life·f9f084`: Barrels do not do that.
+- `life·a79182`: I am not drinking at the Cat again.
+- `life·e7191f`: Is that a bed sheet?
+- `life·b5b5d4`: Hobb sold you that, did he.
+- `life·aff717`: Not on the stall. Not on the stall!
+- `life·896909`: I have seen that sheet on his line.
+- `life·aadf65`: Is that a pig?
+- `life·bdcb96`: That is somebody's pig.
+- `life·34966b`: He is looking at me.
+- `life·381cc1`: You are bleeding on the cobbles.
+- `life·cb272d`: Sit down before you fall down.
+- `life·719865`: The temple is that way. Go.
+- `life·c57fb3`: I have children.
+- `life·c147d0`: I never saw anything. I never do.
+- `life·dd4a7b`: That is the one who went down the Ossuary.
+- `life·cde704`: Mind yourself. That one opened the Ossuary and walked out.
+- `life·6f530a`: The Warden sends her regards.
+- `life·233ceb`: ${S.bounty} coin, walking about loose. Not for long.
+- `life·572a2b`: Nothing personal. It is a very good price.
+- `life·75cb52` name: A Half-Buried Chest
+- `life·142e1e`: Your coin or your boots. Both, for preference.
+- `life·4b0ea6`: Nice pack. Heavy, is it? We can help with that.
+- `life·695bb8`: Nobody about. Funny how that happens on this road.
+- `life·fadf79`: Take the pack! Not the boots!
+- `life·896b16`: I have nothing! I have less than nothing!
+- `life·b21445`: They wanted my boots. My boots! Here. It is all I was hiding.
+- `life·c0cd9b`: I had that under control. I did not. Take this.
+- `life·8aab7b`: Bless you. Tell nobody I screamed.
+- `life·cb1a0b`: It was not buried. It was planted.
+- `life·e4d0e8`: Not through the market!
+- `life·43e750`: Walk him! WALK him!
+- `life·4ff7a6`: That is a bun you owe me for!
+- `life·c498a5`: A bun bounces off your head. It is still good.
+- `life·b47bc2`: s fast post on Thursday, Aldous
+- `life·cc73f9` name: Dapple's Fast Post
+- `life·6eb14b`: I rode Dapple's fast post inside the hour: the coast road, the graveyard gate, the Four and home. She gave me her spare cap. It still smells of pony.
+- `life·32a9fe` done: Inside the hour! I knew he had it in him. You, I mean. Him, mostly.
+- `life·749971`: Not bad. Thursday says he could have done it without you.
+- `life·5a5335`: Faster than the post has ever been. Do not tell the Crown, they will want it every time.
+- `life·b2660a`: I sailed Aldous's buoys round Pearler's Rock inside the bell. He says the pearlers raced that course for the good spot. He says he never lost.
+- `life·d732f7` done: She went round like she meant it.
+- `life·78c10b`: Round the rock and back before the bell. The perch are still talking about it.
+- `life·b7164a`: You sail like a pearler. That is a compliment, from me. From anyone else it is not.
+- `life·021baa` name: Round the Walls
+- `life·42a2b0`: Gilly's Old Runners
+- `life·d9cf21`: I ran round the walls of Halwick inside Gilly Barrow's time. She gave me her old running shoes. They are mostly holes, but they are fast holes.
+- `life·80fa6f` done: Round the walls and back! Oake cheered. Oake never cheers.
+- `life·73645e`: Not bad. For somebody with legs that long.
+- `life·33806b`: You ran it! Now do it again, faster.
+- `life·f8252c`: 20 coin. You beat Gilly's one fifty.
+- `life·8cdb32`: ${C.name}: home in ${fmt(t)}${best ? (t < best ? '. A new best.' : 
+- `life·f1e805`: ${C.name}: ${C.by === 'ride' ? 'get on Thursday, and the clock starts.' : C.by === 'boat' ? 'push off, and the clock starts.' : 'run!'}
+- `life·f18dc5`: Off the course. That run is over.
+- `life·1820a7`: On foot, Gilly said. On foot.
+- `life·fb40ae`: You never set off. Ask again when you mean it.
+- `life·d0f64d`: Too slow. ${{ dapple: 'Dapple', aldous: 'Aldous', gilly: 'Gilly' }[C.who] || 'Somebody'} will have something to say about it.
+- `life·03d877`: ${C.name} · ${fmt(left)} · ${run.i >= n ? 'now home' : 
+- `life·31951f`: *Up, and at your heel.*
+- `life·cc24fe`: *Pleased to see you. Very pleased. Sits on your foot.*
+- `life·a1b11e`: *Has had his dinner. Would have another. Will not be getting one.*
+- `life·36b5e9`: *Eats it, carefully. Looks at you. Looks at the mill.*
+- `life·2c7aeb`: *Eats it. Walks you as far as the road, and goes back to the wheel.*
+- `life·1ee21e`: *Gets up, shakes off the flour, and comes with you.*
+- `life·f9e5af`: Muddle has decided. He is coming with you.
+- `life·da1dae`: Haskett's dog Muddle has decided to come with me. Haskett, by the wheel, lifted a hand.
+- `life·34b9ce`: Muddle yelps and bolts for home. He will be back at the mill tomorrow.
+- `life·28c077`: *Digs up something round and shiny. Will not give it back. Gives it back.*
+- `life·092c67`: *Brings you a boot. It is not yours. It is not his.*
+- `life·edb54f`: *Digs. Digs harder. Has something.*
+- `life·c4b0ce`: *Was sure there was something. There was not.*
+- `life·ed52c4`: *Drops a stick at your feet. Looks at the stick. Looks at you.*
+- `life·b1bfd5`: The stick floats off. Muddle watches it go, with feeling.
+- `life·e3a95d`: Nobody fetches it.
+- `life·f17c95`: *Drops it. Sits. Has never been so pleased with anything.*
+- `life·41e878`: *Drops it. Sits. Again?*
+- `life·7eb908`: *Drops it on your foot. On purpose.*
+- `life·cf715a`: *Brings it back. Not all of it.*
+- `life·d8fa28`: Muddle has brought the same stick back ten times now. He would do a hundred. I would not.
+- `life·663217`: A star comes down, somewhere ${dir} of you.
+- `life·c161f1`: Go! Catch the piglet!
+- `life·8e6b16`: Not close enough. He knows.
+- `life·0c00a0`: He slips straight through your hands. Greased.
+- `life·93acc4`: Blue Ribbon, and 25 coin
+- `life·52282e`: I caught the greased piglet at the Halwick fair. Gilly Barrow gave me a blue ribbon. Nobody has given me a ribbon before.
+- `life·7f1974`: Somebody caught him! Somebody actually caught him!
+- `life·23ca33`: He will sulk for a week. Well done.
+- `life·be8bf5`: Again? He is starting to like you.
+- `life·c9122f`: You are making him look bad.
+- `life·5c63de`: Time. Gilly catches him on the first try. Show-off.
+- `life·fd1cde`: The greased piglet · ${Math.ceil(pigRun.t)}s
+
+### magic.js (11 lines)
+- `magic·d813ed`: quicker swings
+- `magic·1c4e2a`: drinks health
+- `magic·b217f6`: harms the dead
+- `magic·a549fe`: You have the pattern of the Rune of ${f.n} now.
+- `magic·be1d0e`: Nothing new in it.
+- `magic·46e4cc` d: Made at Harron's tower from ${b.n}${a ? ' and ' + a.n : ''}.
+- `magic·d7c923`: You know no spell to start from.
+- `magic·4f996e`: New spell: ${SPELLS[id].n}.
+- `magic·9b2fe1`: Help me make a spell
+- `magic·2868ee`: You want to make your own. Everybody does, eventually. Most of them should not.
+- `magic·a28004`: Sit. Touch nothing. We will see.
+
+### marks.js (1 lines)
+- `marks·d20408`: the nearest of these
+
+### mayhem.js (6 lines)
+- `mayhem·025030`: It rocks, and settles. The ground is too flat here.
+- `mayhem·1ed97b`: Balanced boulders
+- `mayhem·e908eb`: A boulder on a slope will roll if you hit it: twice with most weapons, once with a hammer or mace. It flattens whatever is below. Stand uphill.
+- `mayhem·61efd3`: The boulder shifts. Once more.
+- `mayhem·b72fc5`: Attack throws it. It goes off where it lands, or when fire reaches it: a torch swing, a fire spell on the grass, a burning arrow. Do not be standing next to it.
+- `mayhem·93b7cd`: Hot air off the fire. The glider lifts.
+
+### pack.js (1 lines)
+- `pack·7d83b4`: <button data-a="pkfav" data-id="${sel}">${P.fav[sel] ? 'Unstar' : 'Star'}</button></div></div>
+
+### picto.js (2 lines)
+- `picto·46a8cb`: Something in Dunmere
+- `picto·bd4ec1`: The box is full: ${MAXPICS} pictures. Throw one away in the Journal.
+
+### places.js (90 lines)
+- `places·418668`: s post stops by the roads, Aldous
+- `places·597995`: The Wrong Cat
+- `places·1e55b0`: Tallow House
+- `places·841541`: The Watch-House
+- `places·f08809`: Temple of the Four
+- `places·50612d`: The Guild Registrar's Office
+- `places·530aba`: Old Wenlock's House
+- `places·f47613`: Odda's General Goods
+- `places·c47129`: Weaver House
+- `places·95b6fc`: Wallside House
+- `places·5c093f` name: Halwick Waystone
+- `places·b0e340` name: Watch Notice Board
+- `places·10c9cc` name: Tanning Rack
+- `places·9e6cf3` name: Cellar Hatch
+- `places·69379e` name: A Hatch in the Grass
+- `places·199534`: The Mayor's House
+- `places·e48291`: The Old Schoolhouse
+- `places·052953`: Reed Cottage
+- `places·d26357`: Fenner Cottage
+- `places·c149d8`: Lowe Cottage
+- `places·e505db`: The Widow's Cottage
+- `places·ffc6d5` name: Little Hollin Waystone
+- `places·df31f4`: Granny Wenlow's Cottage
+- `places·f782a2`: Hartley Farm
+- `places·16eb50`: Shrine Road Farm
+- `places·3ec041`: South Pasture
+- `places·155b36` name: Shrine of the Four
+- `places·7cf4c8` name: Grave of a soldier of the last war
+- `places·21819d`: An old Hollin grave
+- `places·a3c136`: A grave, name worn off
+- `places·d0cca2`: Grave of someone called Pell
+- `places·0f5505` name: The Old Crypt
+- `places·350a25`: The Gravedigger's Hut
+- `places·3387e1` say: Cold bark, and older than the graves. Nothing happens. Probably.
+- `places·7bd765`: s buoys round Pearler
+- `places·37e46a` name: Gharro's Folly (the door is barred from inside)
+- `places·f7290c` name: The scaffolding
+- `places·7da1f7` name: The Patience
+- `places·8ee61e`: The Netmender's Hut
+- `places·a8f645` name: End of the Pier
+- `places·1b9f53` name: The Pearler's Chest
+- `places·b11365` name: Buried Strongbox
+- `places·39c565` name: The Beast-Graves
+- `places·b08594` say: Antler and stone. Each marker is a beast the Varr hunted, and thanked.
+- `places·d80691` name: The Hollow Oak
+- `places·ed5a3f` name: The Mines under the Waste
+- `places·63c2c4`: SOUTH, Halwick. EAST, the Old Graveyard. NORTH, the pass, which is shut.
+- `places·332034`: EAST, Halwick. WEST, Little Hollin. SOUTH, Haskett's Mill.
+- `places·ac829c`: WEST, Halwick. NORTH, Harron's Tower. EAST, the pass, which is shut. Somebody has added, with a knife: AND RAIDERS.
+- `places·fa692b`: NORTH, Halwick. SOUTH-WEST, Dunmere Dock. SOUTH, the pass, which is shut.
+- `places·4a590e`: LITTLE HOLLIN. EAST, Halwick. SOUTH-WEST, Granny Wenlow. WEST, the Varr, who do not hold with signs.
+- `places·a0714c`: EAST, the pass, which is shut. The board that pointed south-west has been taken off with an axe.
+- `places·084731`: SOUTH, Halwick. NORTH, the pass, which is shut. NORTH-EAST: nothing. There is nothing up there. Go home.
+- `places·cf8272`: north, to the Blighted Wastes
+- `places·e7e20b`: east, to Saltmarrow and the coast
+- `places·6a46b9`: south, to the Kilnlands
+- `places·373f6a`: west, to the Ironbark Weald
+- `places·cadc8d` name: The pass ${nm} (shut: Warden's orders)
+- `places·2de431` name: Alchemy Table
+- `places·424540` name: Herb Cupboard
+- `places·cbbf5e` name: Evidence Chest
+- `places·cf63d2` name: Altar of the Four
+- `places·677a1d` name: Tally's Locked Desk
+- `places·7bc3e8` name: Hobb's Alchemy Bench
+- `places·be69c5` name: Up to the Waste
+- `places·cac823` name: The Paymaster's Chest
+- `places·bc970e` name: Out into the Tuskwood
+- `places·6a96c4` name: A Pony-Sized Cocoon
+- `places·ac7bf2` name: Out to the Waste
+- `places·89a569` name: Stone Coffin
+- `places·095913` name: Crate of Bone Coins
+- `places·910ba0` name: The Reliquary
+- `places·76370b`: The Mill Race
+- `places·5a2e0e` name: Up into the mill
+- `places·ddf27b` name: The Apprentice's Box
+- `places·e24ab3` say: Oak and iron, swollen shut, and the water behind it.
+- `places·3881f6`:  Cellars: under the Wrong Cat and on under the wall. Mags
+- `places·29998e`: The Smugglers' Cellars
+- `places·70c9f5` name: Up to the yard
+- `places·1aec50` name: Out under the wall
+- `places·39f10c` name: Big Odd's Gate
+- `places·ad6c05` name: The Rat King's Hoard
+- `places·799db1`: The Choir Catacombs
+- `places·0e4f7b` name: Up to the Graveyard
+- `places·8a09df` name: The Deacon's Coffer
+- `places·aaabb4` name: Your Drawers
+- `places·343a7f` name: Kitchen Range
+- `places·1171f8` name: A Board on a Stake
+- `places·5aa026` name: Your Alchemy Table
+- `places·2b04f4` name: Your Rune Bench
+
+### rules.js (16 lines)
+- `rules·831104`: Hit harder up close; carry more.
+- `rules·a1f553`: Shoot harder; more stamina.
+- `rules·f986f2`: More health, and more each level; more stamina.
+- `rules·43618e`: More magicka.
+- `rules·f8a732`: Magicka comes back faster; spells bite harder.
+- `rules·20b656`: Better prices; people warm to you sooner.
+- `rules·c7e27a`: A little better at everything left to chance.
+- `rules·a42364`: ${SKILLS[k].n} is now ${s.v}
+- `rules·d0483e`: You should rest, and think on what you have learned.
+- `rules·ac0e55`: Your next blow will carry it.
+- `rules·3d46b1`: That was raw. You regret it.
+- `rules·17cbab`: Not indoors. There are beds for that.
+- `rules·26c089`: Not with something hunting you.
+- `rules·88ac1e`: It congeals into something nobody should drink.
+- `rules·c21886`: It smells of ${EFFECTS[f].n.toLowerCase()}, and of failure.
+- `rules·de57bd`: Journal updated
+
+### screens.js (102 lines)
+- `screens·cbd51e`: That save would not open.
+- `screens·f306aa` title: Three journeys already
+- `screens·0a1e21` foot: <button data-a="close">Never mind</button>
+- `screens·cb83c3` glider: Open it and jump
+- `screens·865325` barrel: Get under it
+- `screens·89e9ec` camp: Make camp here
+- `screens·6c626d` spyglass: Look through it
+- `screens·494841`: Who are your people?
+- `screens·b9e3d2`: What do you look like?
+- `screens·052211`: What have you been doing?
+- `screens·522d1d`: And your name?
+- `screens·6a267a`: Harm ${d.dmg} · ${d.spd >= 1.2 ? 'fast' : d.spd <= .75 ? 'slow' : 'steady'} · reach ${d.reach}${d.twoH ? ' · two hands' : ''} · ${SKILLS[d.sk].n}${d.silver ? ' · bites the dead' : ''}
+- `screens·0002d1`: Gilt colours
+- `screens·559f71`:  · Rune of ${R.RUNE_FX[rn].n}
+- `screens·b89b0d`: Something to keep. Not gear.
+- `screens·e1558b`: For crafting or selling. Not gear.
+- `screens·93912a`: To sell, give or keep. Not gear.
+- `screens·549df4`: Lay out and sleep
+- `screens·8f567c`: Off quick slot 
+- `screens·0b249f`: 800 ${Math.max(11, W / 46)}px ui-rounded,system-ui,sans-serif
+- `screens·e1c0df`:  (off this map)
+- `screens·6445f4`: 800 ${Math.max(11, W / 50)}px ui-rounded,system-ui,sans-serif
+- `screens·796a3b`: stay in the cells
+- `screens·d54bf7`: stays in the cells
+- `screens·069cc8`: tuft of grass cut
+- `screens·d96eb1`: tufts of grass cut
+- `screens·7270ca`: quarrel with the hens
+- `screens·43fc50`: quarrels with the hens
+- `screens·6938b6`: bird brought down
+- `screens·a7553c`: birds brought down
+- `screens·184ef0`: ${Math.round(d.glided)} paces flown on a bed sheet
+- `screens·8c0f83`: ${Math.round(d.barrel)} paces walked in a barrel
+- `screens·bbfaa8`: winds turned
+- `screens·ad8f00`: ${d.busked} ${d.busked === 1 ? 'tune' : 'tunes'} played for coin (${d.buskCoin || 0} in the hat)
+- `screens·7792b1`: ${d.horses} ${d.horses === 1 ? 'horse' : 'horses'} of your own
+- `screens·ebf832`: ${d.ferried} ${d.ferried === 1 ? 'crossing' : 'crossings'} by ferry
+- `screens·a6006c`: ${d.shareCoin} coin from your shares
+- `screens·55c9a1`: ${d.brawlsWon || 0} of ${d.brawls} friendly scraps won
+- `screens·9f5a1c`: ${d.bakesWon || 0} of ${d.bakes} fair bakes won
+- `screens·1ee2fc`: ${d.framed} ${d.framed === 1 ? 'person' : 'people'} taken in by the Watch on your word
+- `screens·9aae8a`: ${Math.round(d.ridden)} paces on a borrowed pony
+- `screens·b0a89b`: ${Object.keys(S.world.found).length} of 19 places found
+- `screens·70479b`: Your journey is saved.
+- `screens·fd203c`: To the title
+- `screens·9fd56b`: I know what you did. Make it quick.
+- `screens·51a7d7`: #modal .chips button
+- `screens·2412a9`: ${icon('bed')} A bed for the night (${n.inn})
+- `screens·b0db00` lines: You have paid. Upstairs, any bed with a red blanket.
+- `screens·5e2a30` lines: Ten coin. You have fewer than ten coin.
+- `screens·e7ad7b` lines: Any bed with a red blanket. Do not touch the cat.
+- `screens·5bdbbd`: ${icon('map')} Ride along
+- `screens·86626e` lines: Where to? Thursday knows the roads better than I do.
+- `screens·905415`: Not enough coin.
+- `screens·f60e7d`: Dapple drops you at ${label}.
+- `screens·18e458`: Here. Right. I will count the birds.
+- `screens·e43d1b`: Standing still costs the same as walking.
+- `screens·7ebb92`: We part ways here
+- `screens·cfe4af`: Then I will see you when I see you.
+- `screens·8bf663`: Your coin was good. So was the company. Mostly.
+- `screens·5b9e5c`: ${icon('sword')} Travel with me${hc ? 
+- `screens·2dad6b` lines: Come back when you can pay.
+- `screens·4dd9af`: Lead on. I will keep the pointed end toward the other side.
+- `screens·1e4608`: Paid is paid. Where to?
+- `screens·6f6a9e`: ${icon('hammer')} Use the ${esc(stn.name.toLowerCase())}
+- `screens·5f8558`: Heard anything?
+- `screens·e8ba56`: About my bounty
+- `screens·fb7f9f`: Hm. Go on, then.
+- `screens·c02889`: Well. That is kind of you.
+- `screens·9259fc`: You are not wrong.
+- `screens·971f91`: I have a mirror, thank you.
+- `screens·9b4b57`: What do you want?
+- `screens·09790e`: Slip them 20 coin
+- `screens·359912`: I did not see that. I did, however, feel it.
+- `screens·032a82`: Friends already.
+- `screens·ba229e` sub: ${esc(n.title || '')} · ${disp >= 70 ? 'likes you' : disp >= 45 ? 'civil' : disp >= 25 ? 'cool' : 'cannot stand you'}
+- `screens·25dcdc`: .chips button
+- `screens·9ed541` lines: You owe the Watch nothing. Keep it that way.
+- `screens·d8318f` lines: The Warden will take ${cost} from me, and ask fewer questions than her guards would.
+- `screens·ce573e` lines: It is done. Go and be better. Or at least quieter.
+- `screens·48a971` sub: has ${st.gold} coin${n.fence ? ' · asks no questions' : ''}
+- `screens·636d85` foot: <button data-a="back">Back</button>
+- `screens·014bd7` sub: yours ${v} · teaches to ${max}
+- `screens·4f0681` sub: ${S.gold} coin · ${5 - done} lessons left this level
+- `screens·c6ca7b`:  : ''}<button data-a="close">Done</button>
+- `screens·3b5095`: ${e.name} turns out their pockets
+- `screens·b25e6d` foot: <button data-a="close">Leave it</button>
+- `screens·9af2d5`: Try that again and lose the hand.
+- `screens·298ab4`: Your last pick snaps.
+- `screens·dc3510`: ${R.itemCount('lockpick')} picks · ${G.touch ? 'slide to set the pick, hold the button to turn' : 'A and D set the pick, hold Space to turn'}. If it sticks, ease off and move the pick.
+- `screens·55a967`: You are shaken awake and told to leave.
+- `screens·b95c23`: Time passes.
+- `screens·2dacdd`: ${h} hour${h > 1 ? 's' : ''}, until about ${((hh + 11) % 12) + 1} ${hh < 12 ? 'in the morning' : hh < 18 ? 'in the afternoon' : 'at night'}
+- `screens·64e35a`: Not while something is after you.
+- `screens·011363`: Cut into ${ITEMS[S.eq[d.k]].name}.
+- `screens·80fdfe` foot: <button data-a="close">Stay</button>
+- `screens·b0e340` title: Watch Notice Board
+- `screens·bb732f` foot: <button data-a="close">Done</button>
+- `screens·7d58a8`:  : 'stolen goods are taken' })}${row('lock', 'Go to the cells', '', { a: 'jail', sub: 'days pass; you come out rustier' })}
+    ${R.sk('speech') >= 40 ? row('hand', 
+- `screens·fc7e6d`: , '', { a: 'bribe', off: S.gold < b * .6, sub: 'they did not see you; you keep what you took' }) : ''}${R.hasPerk('speech', 3) && b <= 500 ? row('speech', 'Talk your way out', '', { a: 'talk' }) : ''}${row('sword', 'Resist', '', { a: 'res', col: 'var(--red)', sub: 'the whole Watch will want a word' })}</div>
+- `screens·6e9601`: Fine. Fine. Get out of my sight.
+- `screens·74b37e`: Have it your way.
+- `screens·298deb` title: You have fallen
+
+### seadungeons.js (9 lines)
+- `seadungeons·f7d5ad`: s undercroft: the war dead of the old pass garrison, and Kell
+- `seadungeons·626a8f`: s cellar: the Drowned Captain who has been taking the pirates
+- `seadungeons·3b5bd4`: The Gullwatch Light
+- `seadungeons·24d0a8` name: The Great Lamp
+- `seadungeons·534c67` name: The Keeper's Chest
+- `seadungeons·39238e`: The Undercroft of Fort Kell
+- `seadungeons·d8b954` name: Captain Kell's Tomb
+- `seadungeons·a11721`: The Cellars of Fort Grimhold
+- `seadungeons·5834eb` name: The Captain's Strongbox
+
+### stealth.js (14 lines)
+- `stealth·6e0b0b`: <path d="M3 12c3-2.5 6-3.5 9-3.5s6 1 9 3.5c-3 2.5-6 3.5-9 3.5s-6-1-9-3.5z" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12.4" r="2.2" fill="#fff"/>
+- `stealth·6c6318`: <path d="M2 12c3-4.5 6.5-6.5 10-6.5s7 2 10 6.5c-3 4.5-6.5 6.5-10 6.5S5 16.5 2 12z" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="#fff"/>
+- `stealth·aa0533`: No stones left.
+- `stealth·0f4a40`: What was that?
+- `stealth·06b956`: Who is there?
+- `stealth·52a85f`: Hm. Keep your nose clean.
+- `stealth·b580aa`: Right. Off you go.
+- `stealth·f2e363`: Turn out your pockets. ${n} stolen ${n === 1 ? 'thing' : 'things'} taken; ${Math.round(b.val / 2)} on your bounty.
+- `stealth·22500e`: Not believed. ${Math.round(b.val / 2)} on your bounty.
+- `stealth·016d13`: I did not think so.
+- `stealth·d76b85`: I never saw you.
+- `stealth·9ad426`: Paid back. Honest, at least.
+- `stealth·b02f08`: You cannot pay it; ${owe} on your bounty.
+- `stealth·76f064`: In the Watch's tabard, at a distance, you are one of them.
+
+### storm.js (3 lines)
+- `storm·5ff3ef`: The sky finds your blade.
+- `storm·35d07b`: Your blade hums. The hair on your arms stands up.
+- `storm·ef0811`: The humming stops.
+
+### throwstick.js (1 lines)
+- `throwstick·c26f81`: Not from there.
+
+### towns.js (1 lines)
+- `towns·ed62d9`: s standard facing the Moon
+
+### travel.js (18 lines)
+- `travel·799db1`: The Choir Catacombs
+- `travel·d80691`: The Hollow Oak
+- `travel·29998e`: The Smugglers' Cellars
+- `travel·59678c`: ${k[1]}: the waystones will remember its door.
+- `travel·930314` n: ${n[1]} (the door)
+- `travel·3a5e30` n: Your pocket waystone
+- `travel·80fdfe` foot: <button data-a="close">Stay</button>
+- `travel·1ad9cf` title: Pocket Waystone
+- `travel·fc4d8b` foot: <button data-a="close">Put it away</button>
+- `travel·91077f`: You set the stone down. The others know about it now.
+- `travel·2380e3`: Dunmere Dock
+- `travel·3e2586`: the South Shore
+- `travel·7627e8`: the Reed Bank
+- `travel·907c79` name: Ferry bell, ${n}
+- `travel·db7939`: Ferry bell, 
+- `travel·0a1e21` foot: <button data-a="close">Never mind</button>
+- `travel·0331d1`: Five coin. He waits while you look for it, and then he rows off.
+- `travel·b8dd60`: Half an hour on the water. The lad says nothing the whole way, which is a kindness.
+
+### treasure.js (13 lines)
+- `treasure·7cb5e0`: out in the country
+- `treasure·9dc883`: just outside ${n}
+- `treasure·64304e`: ${d < 160 ? 'a short walk' : d < 400 ? 'a fair way' : 'a long way'} ${dir} of ${n}
+- `treasure·f5daeb` name: Treasure Map: ${LANDNAME[land].replace(/^The /, 'the ')}
+- `treasure·e77211` 10: The X on the map is ${TM()[land]?.w || 'somewhere'}. Soft earth. It wants a shovel.
+- `treasure·f20736` 100: I dug up what the map was for.
+- `treasure·1db86c`: This is the X. Somebody buried it properly, for once.
+- `treasure·b8bce0`: I dug up the treasure on the map of ${LANDNAME[land].replace(/^The /, 'the ')}.
+- `treasure·da3069`: The same X as before: ${TM()[land].w}.
+- `treasure·d502ef`: The map is too far gone to match to the ground.
+- `treasure·f41009`: A treasure map of ${LANDNAME[land].replace(/^The /, 'the ')}. The X is ${TM()[land].w}. It is marked on my map. Bring a shovel.
+- `treasure·1fa50f`: Treasure maps
+- `treasure·a475c0`: The X is on your map screen, and the line under the compass can follow it. It marks a mound of soft earth. A shovel opens it.
+
+### ui.js (30 lines)
+- `ui·7114c5` hollin: Little Hollin
+- `ui·770787` graveyard: The Old Graveyard
+- `ui·352073` raid: The Gilt Camp
+- `ui·2380e3` dock: Dunmere Dock
+- `ui·969571` stones: The Standing Stones
+- `ui·418b31` varr: The Varr Camp
+- `ui·762880` grael: The Grael Traders
+- `ui·8b5f2b` sallow: The Marsh Lamps
+- `ui·155b36` shrine: Shrine of the Four
+- `ui·d80691` hollowoak: The Hollow Oak
+- `ui·ed5a3f` mines: The Mines under the Waste
+- `ui·39c565` beastgraves: The Beast-Graves
+- `ui·527a18` northgate: The North Gate
+- `ui·3b5bd4` lighthouse: The Gullwatch Light
+- `ui·d7baf1` fortgrim: Fort Grimhold
+- `ui·91ce50` blackwater: Blackwater Cove
+- `ui·f1a57a` mourne: The Isle of Mourne
+- `ui·722cf5` lifthead: The Lift-Head
+- `ui·baf017` redmesa: The Red Mesa
+- `ui·fd467b` stockade: The Thorn Stockade
+- `ui·3b4cc9` moontemple: The Moon Temple
+- `ui·0635ce` apes: The Ape Ruins
+- `ui·83a4ba` sunshrine: The Sun Shrine
+- `ui·a3c382` throne: The Sunken Throne
+- `ui·43f2be` ashcircle: The Ash Circle
+- `ui·9bce0e` hydrashore: The Burning Mere
+- `ui·c65c8e` titanseat: The Titan's Seat
+- `ui·214c33`: 800 26px ui-rounded,system-ui,sans-serif
+- `ui·8cca51`: <span>Rest to level up</span>
+- `ui·e1a5e6`: <span>Blade poisoned</span>
+
+### work.js (130 lines)
+- `work·14449d` ask: Has the Watch any work?
+- `work·0e0153` no: Not while there is a price on you. Pay it, then ask.
+- `work·552add` up: You are on the rolls. Deputy. Try to look it.
+- `work·48a6e5`: Sergeant. It comes with a tabard and no more pay.
+- `work·393304`: Warden's Hand. When you speak in this Vale it is me speaking. Do not make me regret my voice.
+- `work·c49e94` done: Good. It is in the book.
+- `work·12acae`: Done? Done. The Watch pays its debts.
+- `work·b66d3a`: Hm. Faster than my own people. Do not tell them.
+- `work·e81a73` ask: Does the Temple need hands?
+- `work·b9d40b`: Voice of the Four
+- `work·616230` up: The Four have noticed you. So have I. Lay Hand.
+- `work·2fa623`: Keeper. You may use the side door. It sticks.
+- `work·da7758`: Voice of the Four. Speak softly. It carries further.
+- `work·a89951` done: The Four keep accounts too. This is in them.
+- `work·b99f1b`: Thank you. Sit a moment, if you like. Nobody ever does.
+- `work·033868`: Good. That is one less thing I pray about.
+- `work·eb3cf5` n: the Lantern Compact
+- `work·e6efbe` ask: Any lamps want tending?
+- `work·3c6c9e` no: The Shrine Road first. Then we will see what else is dark.
+- `work·17e58e` up: A Wick of the Compact. Everybody starts as the part that burns.
+- `work·7826fb`: Lamplighter. You may now complain about the oil like the rest of us.
+- `work·6dd857`: Lantern-bearer. I held that name forty years. Mind it.
+- `work·58fba1` done: A lit road is a promise kept.
+- `work·17c275`: Good. Good. I counted them from the window.
+- `work·e8f269`: That is the work. Nobody thanks you for it. I do.
+- `work·4a2eb2` n: the Gilded Hand
+- `work·c1b3c3` ask: Has the Hand any work?
+- `work·ca702d` up: A Finger of the Hand. We all point at something.
+- `work·1d4aec`: Knuckle. My sellswords will take half from you now. Professional courtesy.
+- `work·2441e4`: Fist. I had hoped not to need another. I am rarely so lucky.
+- `work·2449c8` done: Prompt. I do like prompt.
+- `work·d02c94`: The Hand remembers. It also pays, which is rarer.
+- `work·629223`: Clean. Nobody is shouting in the street. Well done.
+- `work·4348c0` n: the Pale Choir
+- `work·9631c2` ask: What does the Choir need dug?
+- `work·ac3880` up: You dig for the Mother now.
+- `work·be634b`: A Voice. You may hum.
+- `work·d487fc`: Cantor. The Mother knows your name now. I am sorry. I mean: rejoice.
+- `work·a7a853` done: The Mother hears it. Here. Bone for bone.
+- `work·e77e48`: Good digging. Quiet digging.
+- `work·12c18f`: She is pleased. I think. It is hard to tell with her.
+- `work·426246` say: ${nm(from)} owes the Hand ${amt} coin. Fetch it. I do not need to know how.
+- `work·9427c6` log: Collect ${amt} coin from ${nm(from)} and bring it to Gharro.
+- `work·93140d` say: Three lamps went dark on the Shrine Road last night. Something blows them out. Walk it and light them.
+- `work·d43132` log: Light the three dark lamps on the Shrine Road.
+- `work·6fd8d9` say: Two graves, opened. Bring nothing. They will get up by themselves when they are sung to.
+- `work·d24eca` log: Open two graves for the Choir.
+- `work·36ec8b`: Wolves on the south road again. Four of them, dead, and I pay.
+- `work·897d12`: Kill four wolves.
+- `work·cd8a1d`: The war dead are walking the Waste. Put five back down.
+- `work·ada32f`: Put down five of the walking dead.
+- `work·e6554b`: Gilt raiders on the east road. Three fewer would be three fewer.
+- `work·1fd950`: Kill three Gilt raiders.
+- `work·64afad`: A writ for ${n}. Hand it over. Do not read it. It is very dull.
+- `work·fd2174`: Gravebloom, four heads. It grows where the dead are restless, which is a recommendation.
+- `work·dc4385`: The risen were somebody. Four of them need to stop walking. Be kind about it.
+- `work·c904d3`: Lay four risen to rest.
+- `work·0a4869`: Alms for ${n}. Bread money. Count it in front of them, not before.
+- `work·61e10c`: Sunwort for the sick-room. Five, with the roots on.
+- `work·334423`: Things that hate a lamp are out past the walls. Three of them. Carry a light.
+- `work·d99832`: Put down three things that hate a lamp.
+- `work·9bdcb6`: Wraith ash, one pinch, for the long wicks. The wraith will object.
+- `work·45c35b`: A purse for ${n}. Sealed, weighed and counted. So are you.
+- `work·e0533f`: Three wolf pelts. A client wants a coat and does not want to meet a wolf.
+- `work·adabd7`: Bone meal, five measures. Ground fine. The Mother does not chew.
+- `work·1b54df`: Cold air, jarred. One. The mill in Hollin is full of it, if you ask the miller nicely. He is dead. Ask anyway.
+- `work·daa7f7`: Nothing today. Ask me tomorrow.
+- `work·d683c6`: ${wage(h, j)} in bone when it is done.
+- `work·d3cffe`: ${wage(h, j)} coin when it is done.
+- `work·bb0416`: ${j.amt} coin, I said. You are holding ${S.gold}. The Hand counts.
+- `work·7a0989`: I am now ${H.ranks[want - 1]} of ${H.n}.
+- `work·1df473`: There was nothing to give up.
+- `work·16f763`: You collected it. I know you collected it. We will not speak of this again, because I will not be speaking to you.
+- `work·870c0a`: And the parcel? I see. I will remember this.
+- `work·7742a8`: Then somebody else will. Close the door on your way.
+- `work·a559ea`: Hm. I had you down as someone who finishes.
+- `work·ef3d71`: The work is done
+- `work·7570ac`: About that work
+- `work·e0cf37`: ${j.log} ${count(j)} of ${need(j)} so far.
+- `work·2f804f` t: I cannot do it.
+- `work·e3cb0b` x_writ: A writ from the Warden
+- `work·3dbea9`: From Ilse? What have I done now. Oh. A census. Fine.
+- `work·ed9b99`: She writes like she talks. Short. Tell her it is received.
+- `work·822d6a`: Every year. Tell her yes, I still live here.
+- `work·d48071` x_alms: Alms from the Temple
+- `work·512abd`: Maren sent you? Bless her. And you, I suppose.
+- `work·5198ae`: I will not say no. I would like to. I will not.
+- `work·c425e7`: Tell the Sister the bread was good last time. This is for more.
+- `work·2f6b52` x_purse: A purse from the Hand
+- `work·edbcaa`: Sealed? Good. Do not tell me what you think is in it.
+- `work·0e31e9`: Gharro pays on the day. I will say that for him.
+- `work·359a1a`: It is light. It is always light. Go on.
+- `work·ff63f9`: Delivered. Go and be paid.
+- `work·4e47d5`: ${j.amt} coin. The Hand's, not yours.
+- `work·2af9ff`: The Hand wants its coin
+- `work·126cac`: Gharro sent you. Of course he did.
+- `work·c59f3d`: I know what I owe. I know it to the copper.
+- `work·be2d9e`: Already? The ink is not dry.
+- `work·155a4f` t: Pay what you owe: ${j.amt} coin.
+- `work·97ab2d`: Take it. Tell Gharro I counted it twice.
+- `work·f884d0`: There. Every coin. I hope it buys him something that bites.
+- `work·1d0545`: I have not got it. Come back when the season turns.
+- `work·83c166`: Tell Gharro he can whistle.
+- `work·25a10a`: Next week. I said next week last week. I know.
+- `work·2abb78` t: Pay, or something of yours gets broken.
+- `work·80b9d3`: All right! All right. Here. Take it and go.
+- `work·2fd275`: You people. Here. Count it somewhere else.
+- `work·3a6fa7`: You do not frighten me. Gharro frightens me. You are just standing there.
+- `work·1e6692`: Break it, then. It is the Hand that will want it mended.
+- `work·baeb1f` t: Keep your coin. I will cover it.
+- `work·ab4d6a` lines: You have not got it either. We are the same, you and I.
+- `work·965f61`: You would... why? No. Do not tell me. Thank you.
+- `work·eca04b`: Nobody has done that for me. I will not forget it.
+- `work·694e6f`: Work done. Back to ${nm(HOUSES[h].boss)}.
+- `work·645b87`: Work done. Back to Old Wenlock.
+- `work·b28c94`: Stand still. There. The Four have you until supper.
+- `work·db8e22`: Quiet watch so far, {r}.
+- `work·65513a`: The Warden speaks well of you, {r}. She does not do that.
+- `work·56636e` gilded: One of ours. Good.
+- `work·ef5749`: The Hand pays. You would know.
+- `work·f16be5`: Make it quick, {r}. Same as always.
+- `work·dce8c7` maren: {r}. The side door still sticks.
+- `work·fefbf4`: Sit, {r}. Nobody ever does.
+- `work·194307` wenlock: Lamps lit, {r}?
+- `work·f53bc6`: Counted them on your way in, {r}? Good.
+- `work·a2503c` thorne: My {r}. What have you brought me?
+- `work·4ce7e8`: The Hand is glad to see its {r}. Gladness is free.
+- `work·bbf9f5`: Not so loud, {r}. They are sleeping. For now.
+- `work·1e6583` name: Work for ${HOUSES[h].n}
+- `work·3e9036`: ${j.log} Done: ${nm(HOUSES[h].boss)} is waiting to pay.
+
+### wreck.js (19 lines)
+- `wreck·9cbccf`: A wall. It wants a hammer, a mace, an axe, or a pick in your pack, and some patience.
+- `wreck·c95cd6`: That wants a hammer, a mace, or a pick in your pack.
+- `wreck·a933aa`: Soft, and turned not long ago. A shovel would open it.
+- `wreck·5bd2c0`: That wants an edge.
+- `wreck·48a88d`: The door gives. Everybody within three streets heard that.
+- `wreck·6917b1`: The lock tears out of the wood.
+- `wreck·e01fdd`: It shudders. Keep at it; an axe or a hammer is quickest.
+- `wreck·dad45b` name: A Broken Window
+- `wreck·d3dba1` name: A Hole in the Wall
+- `wreck·4be789` verb: Climb through
+- `wreck·fca6d1`: Bricked up again.
+- `wreck·96c065`: The wall comes in. That was not a quiet way to do it.
+- `wreck·79c642`: Something was buried here that did not want digging up.
+- `wreck·c73aef` name: A Hole in the Ground
+- `wreck·09328a`: The slab falls in. A long way down, something echoes.
+- `wreck·1f089a`: You land badly, somewhere in the middle of it.
+- `wreck·152127`: ${b.name || 'The house'} is alight.
+- `wreck·b05aaa`: Fire spreads
+- `wreck·9c61bb`: Wooden houses burn. The door will stand open and the walls will stay black for six days, and the Watch call it arson: the fine is large. Stone, in the south and east, does not catch.
