@@ -20,15 +20,6 @@ Each person here has their own side of it, or was not there.
 - `town.hollin.side3` One side of it (3): I rowed people out. Two days and two nights. I left one house till last because I did not like the man. He lived. I think about it.
 - `town.hollin.side4` One side of it (4): The village pulled together, people say. Some did. I remember who took a boat and did not come back for the rest.
 
-## What the Cinderlands went through together: The forty days of ash
-Each person here has their own side of it, or was not there.
-- `town.east.what` What happened: The mountain opened eight years ago and the ash fell for forty days. The old road went under it, and so did the three villages along the road.
-- `town.east.side1` One side of it (1): We walked out with what we could carry on our backs. My mother could not walk that far. She told us to go on, and we went on. I have never decided whether that was right.
-- `town.east.side2` One side of it (2): I was a child. I remember that it was dark at noon and that the grown people had stopped giving orders. That frightened me more than the ash did.
-- `town.east.side3` One side of it (3): I stayed forty days under a roof I had to sweep every hour to keep it from coming down. When it stopped I was the only one left on my street. I am still on it.
-- `town.east.side4` One side of it (4): We built the wall at Last Ember out of what came down the mountain. Everyone who is alive here carried stone for it. The ones who would not carry are not here.
-- `town.east.side5` One side of it (5): People say nobody could have known. The rock-folk knew. They had been singing about it for a year, and nobody thought to ask them what the song was about.
-
 ## Their own pasts
 Each of these people has one moment taken from what was already written about them. It comes first in their life, and the dice fill the rest from 01-lives.md.
 
@@ -398,6 +389,25 @@ Twenty-five things hold it together. *What the town says* turns up in gossip aft
 ### The one who knew (town)
 - `choir.witness.sign` What the town says: Somebody started to tell the baker something on Tuesday, and then bought a loaf.
 - `choir.witness.how1` How it broke: {name} knew about {name}, and said nothing, and nobody asked them.
+
+## The Choir line: the four proper endings
+Each needs particular things done and particular people still in place. *The journal* is written when the line ends that way. *What the town says* turns up in gossip afterwards.
+
+### north
+- `choir.end.north.text` The journal: I carried the die over the pass myself. It was not broken by someone I had to trust and it was not buried under a floor I cannot watch. It is going to the one who is owed, in my own hands, and the Vale behind me is quiet.
+- `choir.end.north.sign` What the town says: The North Gate stands open by day now. People stop and look up the road, and then go on with what they were doing.
+
+### turned
+- `choir.end.turned.text` The journal: Brother Ansel took off the grey and went to the others who wear it. Most of them joined for one grave, as he did. He told them what was in the crypt and who is paid for it. What is left of the Pale Choir in the Vale has stopped digging, and it stopped because one of its own asked it to.
+- `choir.end.turned.sign` What the town says: There are grey robes hung on the graveyard fence, a dozen or more. Nobody has come back for them.
+
+### sealed
+- `choir.end.sealed.text` The journal: The die is broken. The crypt is closed with the hymn that was made to close it. The Shrine Road is lit from the west gate to the Hollin bridge, and Old Wenlock is no longer the only one who knows which lamps matter. Every door the Choir opened in the Vale is shut, and there is someone to keep each of them shut.
+- `choir.end.sealed.sign` What the town says: The carter from Little Hollin has gone back to setting out before dawn.
+
+### rest
+- `choir.end.rest.text` The journal: The die is under the temple floor, put there by someone who still means the words she says over it. Ned Gravel's six are back in their own graves with their own names. The dead of the Vale were not beaten. They were laid to rest, which is what they were owed in the first place.
+- `choir.end.rest.sign` What the town says: There were fresh flowers on six of the old graves this morning, and Ned Gravel says he did not put them there.
 
 ## Everything else written for the Vale
 In the order it sits in the code, file by file. Some lines are joined to others in play, so a line may start or end in the middle of a thought.

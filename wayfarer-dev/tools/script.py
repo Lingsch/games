@@ -56,7 +56,7 @@ put('lives', '\n## The big questions\nAnswered by outlook: fatalist, grateful, b
 for k, bq in d['big'].items():
     put('lives', f'\n### {bq["chip"]}')
     for o, v in bq['a'].items(): line('lives', f'big.{k}.{o}', o.capitalize(), v)
-TOWNLAND = {'halwick': 'vale', 'hollin': 'vale', 'salt': 'north', 'west': 'west', 'south': 'south'}
+TOWNLAND = {'halwick': 'vale', 'hollin': 'vale', 'salt': 'north', 'west': 'west', 'south': 'south', 'east': 'east'}
 for k, t in d['towns'].items():
     b = TOWNLAND.get(k, 'vale'); put(b, f'\n## What {t["name"]} went through together: {t["chip"]}\nEach person here has their own side of it, or was not there.'); line(b, f'town.{k}.what', 'What happened', t['what'])
     for n, v in enumerate(t['sides']): line(b, f'town.{k}.side{n + 1}', f'One side of it ({n + 1})', v)
@@ -92,6 +92,9 @@ for h in d['choir']:
     blk = src[src.index(f"{{ id: '{h['id']}'"):]; nx = blk.find('\n  { id: ', 5); blk = blk[:nx if nx > 0 else len(blk)]
     hows = re.findall(r"how: (['`])((?:\\.|(?!\1).)*)\1", blk)
     for n, (q, v) in enumerate(hows): line('vale', f'choir.{h["id"]}.how{n + 1}', 'How it broke' + (f' ({n + 1})' if len(hows) > 1 else ''), re.sub(r'\$\{name\([^)]*\)\}', '{name}', v).replace("\\'", "'"))
+put('vale', '\n## The Choir line: the four proper endings\nEach needs particular things done and particular people still in place. *The journal* is written when the line ends that way. *What the town says* turns up in gossip afterwards.')
+for m in re.finditer(r"\n  (\w+): \{ ok: .*?text: '((?:\\.|[^'])*)', sign: '((?:\\.|[^'])*)' \}", src):
+    put('vale', f'\n### {m.group(1)}'); line('vale', f'choir.end.{m.group(1)}.text', 'The journal', m.group(2).replace("\\'", "'")); line('vale', f'choir.end.{m.group(1)}.sign', 'What the town says', m.group(3).replace("\\'", "'"))
 # ---------- part two: everything else, by file, sorted by land and by far zone ----------
 SKIP = {'three.js', 'lives.js', 'lives2.js', 'lives3.js', 'lives4.js', 'lives5.js', 'choir.js', 'geo.js', 'toon.js', 'atlas.js', 'core.js', 'vfx.js', 'audio.js', 'chars.js', 'creatures.js', 'world.js', 'frame.js', 'touch.js', 'main.js', 'dev.js', 'elements.js', 'birds.js', 'wind.js', 'fireworks.js'}
 FILELAND = {}

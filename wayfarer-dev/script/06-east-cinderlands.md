@@ -4,6 +4,15 @@ Through Harron's tower: Cragholm, Deepforge, the Titan and the Hydra.
 
 To rewrite: change the text after the colon and keep the tag in backticks. See 00-read-me.md.
 
+## What the Cinderlands went through together: The forty days of ash
+Each person here has their own side of it, or was not there.
+- `town.east.what` What happened: The mountain opened eight years ago and the ash fell for forty days. The old road went under it, and so did the three villages along the road.
+- `town.east.side1` One side of it (1): We walked out with what we could carry on our backs. My mother could not walk that far. She told us to go on, and we went on. I have never decided whether that was right.
+- `town.east.side2` One side of it (2): I was a child. I remember that it was dark at noon and that the grown people had stopped giving orders. That frightened me more than the ash did.
+- `town.east.side3` One side of it (3): I stayed forty days under a roof I had to sweep every hour to keep it from coming down. When it stopped I was the only one left on my street. I am still on it.
+- `town.east.side4` One side of it (4): We built the wall at Last Ember out of what came down the mountain. Everyone who is alive here carried stone for it. The ones who would not carry are not here.
+- `town.east.side5` One side of it (5): People say nobody could have known. The rock-folk knew. They had been singing about it for a year, and nobody thought to ask them what the song was about.
+
 ## Their own pasts
 Each of these people has one moment taken from what was already written about them. It comes first in their life, and the dice fill the rest from 01-lives.md.
 
