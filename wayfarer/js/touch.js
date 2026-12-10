@@ -76,12 +76,14 @@ function burnProps(dt) { if ((tB -= dt) > 0) return; tB = .8; const B = G.cell?.
 on('enter', () => { const c = G.cell; if (!c) return; { const mv = S.world.moved; if (mv) for (const o of c.pots || []) { const m = mv[o.id]; if (m) { o.x = m[0]; o.y = m[1]; o.z = m[2]; if (o.mesh) o.mesh.position.set(o.x, o.y, o.z); } } falls.length = 0; flying.length = 0; if (G.player) G.player.carry = null; for (const o of c.pots || []) o.held = false; } });
 // ---------- heavy crates: lean on one and it slides ----------
 function heavyTick(dt) { const c = G.cell, p = G.player, L = c?.heavy; if (!L || !L.length || !c.outdoor) return; const I = G.input, mv = S.world.moved || (S.world.moved = {});
+  // the ground under a crate, not counting the crate's own top (which is somewhere to stand, so the cell's height includes it: the crate used to climb onto itself and hang in the air)
+  const gnd = (h, x, z) => { const pl = h.plat, y = pl?.y; if (pl) pl.y = -1e9; const v = c.hgt(x, z); if (pl) pl.y = y; return v; };
   for (const h of L) { if (Math.abs(h.x - p.x) > 60 || Math.abs(h.z - p.z) > 60) continue;
-    if (!h.mesh) { const m = mv[h.id]; if (m) { h.x = m[0]; h.z = m[2]; } h.mesh = heavyMesh(); c.group.add(h.mesh); h.col = c.col.add({ x: h.x, z: h.z, r: .78, low: true, top: c.hgt(h.x, h.z) + 1.25 }); h.cx = h.x; h.cz = h.z; h.plat = { x: h.x, z: h.z, hw: .64, hd: .64, y: c.hgt(h.x, h.z) + 1.25 }; (c.plat = c.plat || []).push(h.plat); }
-    h.mesh.position.set(h.x, c.hgt(h.x, h.z), h.z);
+    if (!h.mesh) { const m = mv[h.id]; if (m) { h.x = m[0]; h.z = m[2]; } h.mesh = heavyMesh(); c.group.add(h.mesh); h.col = c.col.add({ x: h.x, z: h.z, r: .78, low: true, top: gnd(h, h.x, h.z) + 1.25 }); h.cx = h.x; h.cz = h.z; h.plat = { x: h.x, z: h.z, hw: .64, hd: .64, y: gnd(h, h.x, h.z) + 1.25 }; (c.plat = c.plat || []).push(h.plat); }
+    h.mesh.position.set(h.x, gnd(h, h.x, h.z), h.z);
     const dx = h.x - p.x, dz = h.z - p.z, d = Math.hypot(dx, dz); if (d > 1.55 || !(I.mx || I.my) || p.act || p.carry || !p.grounded) { h.t = 0; continue; }
     const fx = Math.sin(p.yaw), fz = Math.cos(p.yaw); if ((dx * fx + dz * fz) / (d || 1) < .75) { h.t = 0; continue; }
-    h.t = (h.t || 0) + dt; if (h.t < .25) continue; const nx = h.x + fx * 1.5 * dt, nz = h.z + fz * 1.5 * dt, y0 = c.hgt(h.x, h.z), y1 = c.hgt(nx, nz); if (Math.abs(y1 - y0) > .12 || (c.water != null && y1 < c.water + .15)) continue;
+    h.t = (h.t || 0) + dt; if (h.t < .25) continue; const nx = h.x + fx * 1.5 * dt, nz = h.z + fz * 1.5 * dt, y0 = gnd(h, h.x, h.z), y1 = gnd(h, nx, nz); if (Math.abs(y1 - y0) > .12 || (c.water != null && y1 < c.water + .15)) continue;
     h.col.off = true; const q = { x: nx, z: nz }; const hit = c.col.resolve(q, .7, y1); if (hit && Math.hypot(q.x - nx, q.z - nz) > .02) { h.col.off = false; continue; }
     h.x = nx; h.z = nz; if (Math.hypot(h.x - h.cx, h.z - h.cz) > .35) { h.col = c.col.add({ x: h.x, z: h.z, r: .78, low: true, top: y1 + 1.25 }); h.cx = h.x; h.cz = h.z; h.plat.x = h.x; h.plat.z = h.z; h.plat.y = y1 + 1.25; mv[h.id] = [+h.x.toFixed(1), 0, +h.z.toFixed(1)]; } else h.col.off = false;
     if (Math.random() < dt * 6) V.dust(h.x - fx * .6, y1 + .05, h.z - fz * .6, 1); if (!h.told) { h.told = 1; X.toast?.('Heavy. It slides if you keep leaning.', '', 'heavytip'); S.stats.pushed = (S.stats.pushed || 0) + 1; } } }
