@@ -226,14 +226,18 @@ export const ATTACKS = {
   punchL: { spine: [null, [[0, 0], [.35, .4], [.6, -.45], [1, 0]], null], armL: [[[0, -.3], [.35, .3], [.6, -1.55], [1, -.3]], null, null], foreL: [[[0, -.9], [.35, -1.8], [.6, -.05], [1, -.9]], null, null] },
   cast: { spine: [null, [[0, 0], [.4, .35], [.65, -.3], [1, 0]], null], armL: [[[0, -.3], [.4, .2], [.65, -1.6], [1, -.3]], null, [[0, 0], [.4, .5], [.65, 0], [1, 0]]], foreL: [[[0, -.3], [.4, -1.6], [.65, -.05], [1, -.3]], null, null] },
   castSelf: { spine: [[[0, 0], [.5, -.2], [1, 0]], null, null], armL: [[[0, -.3], [.5, -2.6], [1, -.3]], null, [[0, 0], [.5, .5], [1, 0]]], armR: [[[0, -.3], [.5, -2.6], [1, -.3]], null, [[0, 0], [.5, -.5], [1, 0]]] },
-  shoot: { armR: [[[0, -1.35], [1, -1.35]], null, null], foreR: [[[0, -1.9], [.3, -.6], [1, -.3]], null, null] },
+  // the release: the bow arm stays up and on the mark while the string hand comes off the cheek, then both come down
+  loose: { spine: [null, [[0, -.7], [.6, -.7], [1, 0]], null], head: [null, [[0, .6], [.6, .6], [1, 0]], null], armL: [[[0, -1.57], [.6, -1.57], [1, -.3]], null, [[0, .7], [.6, .7], [1, 0]]], foreL: [[[0, -.05], [1, -.05]], null, null],
+    armR: [[[0, -1.45], [.6, -1.35], [1, -.4]], null, [[0, .5], [.25, -.25], [.6, -.25], [1, 0]]], foreR: [[[0, -2.1], [.25, -1.1], [.6, -1.0], [1, -.4]], null, null] },
+  // a foe's whole shot: the stance comes from the aim, this is the string hand drawing back and letting go at .6
+  shoot: { armR: [[[0, -1.45], [1, -1.45]], null, [[0, .5], [.6, .5], [.7, -.25], [1, -.25]]], foreR: [[[0, -.6], [.5, -2.1], [.6, -2.1], [.7, -1.1], [1, -1.0]], null, null] },
   pickup: { spine: [[[0, 0], [.5, .9], [1, 0]], null, null], armR: [[[0, -.3], [.5, -1.3], [1, -.3]], null, null] },
   upper: { spine: [[[0, 0], [.3, .35], [.6, -.35], [1, 0]], [[0, 0], [.3, -.4], [.6, .3], [1, 0]], null], armR: [[[0, -.3], [.3, .6], [.6, -2.8], [1, -.3]], null, [[0, 0], [.3, -.3], [.6, .1], [1, 0]]], foreR: [[[0, -.3], [.3, -.4], [.6, -.9], [1, -.3]], null, null] },
   sweep: { spine: [[[0, 0], [.3, .35], [.6, .4], [1, 0]], [[0, 0], [.3, -1.05], [.62, 1.05], [1, 0]], null], armR: [[[0, -.3], [.3, -.7], [.62, -.95], [1, -.3]], null, [[0, 0], [.3, -1.5], [.62, .9], [1, 0]]], foreR: [[[0, -.3], [.3, -.5], [.62, -.05], [1, -.3]], null, null] },
   slam: { spine: [[[0, 0], [.4, -.45], [.62, .75], [1, 0]], null, null], armR: [[[0, -.3], [.4, -3.05], [.62, -.55], [1, -.3]], null, [[0, 0], [.4, -.25], [1, 0]]], foreR: [[[0, -.3], [.4, -.5], [.62, -.05], [1, -.3]], null, null], armL: [[[0, -.3], [.4, -3.0], [.62, -.6], [1, -.3]], null, [[0, 0], [.4, .3], [1, 0]]], foreL: [[[0, -.3], [.4, -.5], [.62, -.05], [1, -.3]], null, null], wR: [[[0, Math.PI * .46], [.4, Math.PI * .38], [.62, Math.PI * .7], [1, Math.PI * .46]], null, null] },
   roll: {},
 };
-const Z3 = [0, 0, 0];
+const Z3 = [0, 0, 0], IKV1 = new THREE.Vector3(), IKV2 = new THREE.Vector3();
 // st: { speed, sneak, block, air, swim, dead, sit, sleep, talk, work, act:{name,u}, hurt (0..1), aim (bow drawn 0..1), float }
 // the fiddle and bow, made the first time someone plays and kept on the model. The fiddle sits on the chest with its
 // neck in the left hand; the bow is held in the right and laid across the strings by the bridge. Both are placed from
@@ -306,7 +310,8 @@ export function animate(m, dt, st) {
   if (st.talk) { const k = Math.sin(p.t * 2.6); T.armR = [-.45 + k * .15, 0, -.25]; T.foreR = [-1.25 + Math.sin(p.t * 3.7) * .25, 0, 0]; T.head[0] += Math.sin(p.t * 3.1) * .04; T.head[2] = Math.sin(p.t * 1.3) * .05; }
   if (st.block) { if (m.gear.shield) { T.armL = [-1.2, 0, -.25]; T.foreL = [-1.05, 0, 0]; } else { T.armR = [-1.25, 0, .55]; T.foreR = [-1.2, 0, 0]; T.armL = [-1.0, 0, -.3]; T.foreL = [-1.3, 0, 0]; } T.spine[0] += .1; by -= .04; }
   if (st.push) { T.spine = [.42, 0, 0]; T.head = [-.3, 0, 0]; T.armR = [-1.5, 0, -.18]; T.foreR = [-.35, 0, 0]; T.armL = [-1.5, 0, .18]; T.foreL = [-.35, 0, 0]; by -= .06; }      // both hands on the stone, leaning in
-  if (st.aim > 0 && m.bow) { T.spine[1] = .45; T.head[1] = -.4; T.armL = [-1.5, 0, .25]; T.foreL = [-.05, 0, 0]; T.armR = [-1.4, 0, -.2]; T.foreR = [-.5 - st.aim * 1.5, 0, 0]; }
+  // an archer stands side on: left shoulder to the mark, bow arm straight out along the line, string hand drawn back to the chin
+  if (st.aim > 0 && m.bow) { T.spine[1] = -.7; T.head[1] = .6; T.armL = [-1.57, 0, .7]; T.foreL = [-.05, 0, 0]; T.armR = [-1.45, 0, .5]; T.foreR = [-.5 - st.aim * 1.6, 0, 0]; }
   let rate = 13; if (B.wR) T.wR = [Math.PI * .46, 0, 0];
   if (st.act && ATTACKS[st.act.name]) { const a = ATTACKS[st.act.name], u = st.act.u; rate = 30;
     for (const b in a) { const ks = a[b], cur = T[b] ? T[b].slice() : [0, 0, 0]; for (let i = 0; i < 3; i++) if (ks[i]) cur[i] = key(u, ks[i]); T[b] = cur; }
@@ -320,10 +325,17 @@ export function animate(m, dt, st) {
   if (st.look && !st.dead && !st.sleep && !st.act) { const a = clamp(st.look, -1.2, 1.2); T.head = (T.head || Z3).slice(); T.head[1] += a * .68; T.spine = (T.spine || Z3).slice(); T.spine[1] += a * .16; }      // glance at whatever has their attention
   if (m.floaty) by += .25 + Math.sin(p.t * 2) * .08;
   // a long-hafted weapon takes both hands: the left arm follows the right onto the shaft (not while it is sheathed, or a bow)
-  if (m.mounts?.weapon && m.mounts.weapon.parent === B.wR && TWOH[m.gear?.weapon?.type] && !st.swim && !st.ride && !st.sleep && !st.sit && !st.dead && !st.work) { const a = T.armR || [-.3, 0, 0], f = T.foreR || [-.3, 0, 0]; T.armL = [a[0] * .95, a[1] || 0, (a[2] || 0) + .3]; T.foreL = [Math.min(f[0], -.4), f[1] || 0, f[2] || 0]; if (!st.act) { T.armR = [Math.min(a[0], -.55), a[1], (a[2] || 0) - .25]; T.foreR = [Math.min(f[0], -.9), f[1], f[2]]; } }
+  const twoH = m.mounts?.weapon && m.mounts.weapon.parent === B.wR && TWOH[m.gear?.weapon?.type] && !st.swim && !st.ride && !st.sleep && !st.sit && !st.dead && !st.work && !st.push && st.act?.name !== 'roll' && st.act?.name !== 'cast' && st.act?.name !== 'castSelf' && st.act?.name !== 'pickup';
+  if (twoH && !st.act) { const a = T.armR || [-.3, 0, 0], f = T.foreR || [-.3, 0, 0]; T.armR = [Math.min(a[0], -.5), a[1], .22]; T.foreR = [Math.min(f[0], -1.05), f[1], f[2]]; T.wR = [Math.PI * .34, 0, -.62]; }
+  if (twoH && st.block) { T.armR = [-1.1, 0, .1]; T.foreR = [-1.0, 0, 0]; T.wR = [Math.PI * .2, 0, -1.3]; }      // the shaft held level across the chest
   // ease every bone toward its target
   const k = 1 - Math.exp(-rate * dt);
   for (const b in T) { const o = B[b]; if (!o) continue; const t = T[b], r = o.rotation; r.x += (t[0] - r.x) * k; r.y += (t[1] - r.y) * k; r.z += (t[2] - r.z) * k; }
+  // a long-hafted weapon takes both hands. The left hand is put on the shaft a forearm's length above the right, wherever
+  // the right hand has taken it: the elbow bend comes from how far away that point is, the shoulder turns to reach it.
+  if (twoH) { const P = B.armL.parent; B.wR.updateWorldMatrix(true, false); const t = IKV1.set(0, .34, 0).applyMatrix4(B.wR.matrixWorld); P.worldToLocal(t).sub(B.armL.position);
+    const L1 = .25, L2 = .265, D = clamp(t.length(), .14, L1 + L2 - .004), el = Math.PI - Math.acos(clamp((L1 * L1 + L2 * L2 - D * D) / (2 * L1 * L2), -1, 1));
+    B.foreL.rotation.set(-el, 0, 0); B.armL.quaternion.setFromUnitVectors(IKV2.set(0, -L1 - L2 * Math.cos(el), L2 * Math.sin(el)).normalize(), t.normalize()); }
   const bd = m.body, kb = st.act?.name === 'roll' ? 1 : 1 - Math.exp(-12 * dt);
   bd.position.y += (by - bd.position.y) * kb; bd.rotation.x += (brx - bd.rotation.x) * kb; bd.rotation.z += (brz - bd.rotation.z) * kb;
   bd.position.z += (bz - bd.position.z) * kb;

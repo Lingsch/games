@@ -186,7 +186,7 @@ export function playerCombat(dt) {
   const wasB = p.blocking; p.blocking = !!(I.alt && free && !bow); p.blockT = p.blocking ? (wasB ? p.blockT + dt : 0) : 9;
   if (bow) { const ammo = S.eq.ammo && R.itemCount(S.eq.ammo) ? S.eq.ammo : R.itemCount('arrow_iron') ? 'arrow_iron' : R.itemCount('arrow_crow') ? 'arrow_crow' : R.itemCount('arrow_silver') ? 'arrow_silver' : null;
     if (I.atk && free) { if (!ammo) { if (I.atkDown) X.toast?.('No arrows.', 'warn'); } else { p.aim = Math.min(1, (p.aim || 0) + dt * 1.1 * w.spd * (R.hasPerk('archery', 1) ? 1.2 : 1)); p.yaw += angDiff(p.yaw, G.lockOn ? Math.atan2(G.lockOn.x - p.x, G.lockOn.z - p.z) : G.camYaw + Math.PI) * Math.min(1, dt * 14); } }
-    else if (p.aim > 0) { if (p.aim > .3 && ammo) { R.removeItem(ammo, 1); shoot(p, p.aim, ammo); p.act = { name: 'shoot', t: 0, dur: .3, hitU: 2 }; } p.aim = 0; } }
+    else if (p.aim > 0) { if (p.aim > .3 && ammo) { R.removeItem(ammo, 1); shoot(p, p.aim, ammo); p.act = { name: 'loose', t: 0, dur: .34, hitU: 2 }; } p.aim = 0; } }
   else { p.aim = 0; if (I.atkDown && (free || (p.act?.swing && p.act.t / p.act.dur > .55)) && !p.swim && !(p.stun > 0)) { p.act = null; startSwing(p, false); }
     else if (p.act?.kind === 'light' && I.atk && !p.act.done && p.act.t > .15 && p.act.t < p.act.dur * p.act.hitU && p.st > 12 && !I.atkDown) { const c = p.combo; p.act = null; p.comboT = 1; p.combo = c - 1; startSwing(p, true); } }
   if (I.cast && free) castSpell(S.spell);
