@@ -21,10 +21,10 @@ def moment(i, m):
     if m.get('lie'): line(f'{i}.lie', 'The lie they tell instead', m['lie'])
     for k, v in (m.get('re') or {}).items(): line(f'{i}.re.{k}', f'Told by someone who also has {k} ({chip(k)})' if k in M else f'Told by {STAND.get(k, k)}', v)
 W('# Wayfarer: the live script\n')
-W('Every line of talk from the lives system and the Choir line, generated from the game itself. It is rebuilt every build, so it is always what is in the game now.\n')
+W('Every written line in the game, generated from the game itself. It is rebuilt every time the game is published, so it is always what is in the game now. Part one is the lives system and the Choir line, laid out by moment. Part two, The rest of the game, is everything else, area by area.\n')
 W('**How to rewrite:** change the text after the colon. Keep the tag in backticks at the start of the line, so the line can find its way back. Leave `{who}`, `{what}` and `{name}` where they are: the game fills them in. Delete nothing; a line you do not want, mark with `CUT` after the colon. Send the file back and the changed lines go into the game.\n')
 W('Who says what: *to a stranger* is a first meeting; *to someone they know* is fair trust; *to a friend* is high trust; *what a neighbour says* is gossip about them.\n')
-W('## Contents\n1. The pool: moments anyone can roll\n2. The written people\n3. Hindsight: two moments together\n4. Ties between kinds of moment\n5. The big questions\n6. The towns\n7. The Choir line\n8. Stock replies\n')
+W('## Contents\n**Part one: lives and the Choir line**\n1. The pool: moments anyone can roll\n2. The written people\n3. Hindsight: two moments together\n4. Ties between kinds of moment\n5. The big questions\n6. The towns\n7. The Choir line\n8. Stock replies\n\n**Part two: the rest of the game**\n- The Vale: quests and the opening\n- The Vale: people, what they say, and how they react\n- The Vale: guilds, work, homes, towns and trade\n- The north: the Salt Coast\n- The west: the Red Reach\n- The south and the east\n- The four lands and the long story\n- Items, books and spells\n- The Far Lands: zones, word lists, and what happens there\n')
 W('\n## 1. The pool: moments anyone can roll')
 for s in '12345678':
     ids = [i for i in M if i[0] == s and not M[i].get('own')]
