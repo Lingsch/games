@@ -304,6 +304,7 @@ export function animate(m, dt, st) {
   if (st.work === 'fiddle') (m.fid || (m.fid = fiddleKit(m))).on(true); else if (m.fid) m.fid.on(false);
   if (st.talk) { const k = Math.sin(p.t * 2.6); T.armR = [-.45 + k * .15, 0, -.25]; T.foreR = [-1.25 + Math.sin(p.t * 3.7) * .25, 0, 0]; T.head[0] += Math.sin(p.t * 3.1) * .04; T.head[2] = Math.sin(p.t * 1.3) * .05; }
   if (st.block) { if (m.gear.shield) { T.armL = [-1.2, 0, -.25]; T.foreL = [-1.05, 0, 0]; } else { T.armR = [-1.25, 0, .55]; T.foreR = [-1.2, 0, 0]; T.armL = [-1.0, 0, -.3]; T.foreL = [-1.3, 0, 0]; } T.spine[0] += .1; by -= .04; }
+  if (st.push) { T.spine = [.42, 0, 0]; T.head = [-.3, 0, 0]; T.armR = [-1.5, 0, -.18]; T.foreR = [-.35, 0, 0]; T.armL = [-1.5, 0, .18]; T.foreL = [-.35, 0, 0]; by -= .06; }      // both hands on the stone, leaning in
   if (st.aim > 0 && m.bow) { T.spine[1] = .45; T.head[1] = -.4; T.armL = [-1.5, 0, .25]; T.foreL = [-.05, 0, 0]; T.armR = [-1.4, 0, -.2]; T.foreR = [-.5 - st.aim * 1.5, 0, 0]; }
   let rate = 13; if (B.wR) T.wR = [Math.PI * .46, 0, 0];
   if (st.act && ATTACKS[st.act.name]) { const a = ATTACKS[st.act.name], u = st.act.u; rate = 30;

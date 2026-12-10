@@ -117,6 +117,10 @@ const curWeapon = () => ITEMS[P().bound?.id || S.eq.weapon];
 // every kind of weapon has its own string of blows. Tap to walk through it; the last blow is the finisher. Hold the
 // attack and you get the charged blow instead. Attack out of a sprint and you lunge; attack in the air and you come down on them.
 const MV = (n, dur, dm, o = {}) => ({ n, dur, dm, ...o });
+// the point in each blow where the pose meets the target, so the hit lands when it looks as if it should
+export const HITU = { slash1: .55, slash2: .55, chop: .6, thrust: .58, slam: .62, sweep: .6, upper: .6, punchL: .58 };
+// what a foe does with what is in its hand: [ordinary blows], heavy blow
+const FOEMOVES = { sword: [['slash1', 'slash2', 'thrust'], 'slam'], dagger: [['thrust', 'slash2', 'thrust'], 'thrust'], axe: [['chop', 'slash1'], 'slam'], mace: [['chop', 'slash2'], 'slam'], hammer: [['sweep', 'slam'], 'slam'], shovel: [['slam', 'sweep'], 'slam'], hoe: [['chop', 'sweep'], 'slam'], pick: [['chop'], 'slam'], spear: [['thrust', 'thrust', 'sweep'], 'thrust'], staff: [['thrust', 'sweep', 'slash2'], 'sweep'], broom: [['sweep'], 'sweep'], torch: [['slash2', 'chop'], 'slam'], rod: [['thrust', 'sweep'], 'sweep'], lantern: [['slash2'], 'slam'], bow: [['slash2'], 'thrust'], none: [['punchL', 'thrust'], 'upper'] };
 export const MOVES = {
   sword: [MV('slash1', 1, 1), MV('slash2', 1, 1.05), MV('thrust', 1.05, 1.2, { lunge: 5 }), MV('slash1', 1.55, 1.7, { spin: 1, all: 1, arc: 3.3, kb: .9, fin: 1 })],
   great: [MV('slash1', 1.15, 1, { all: 1, arc: 1.45 }), MV('slash2', 1.15, 1.1, { all: 1, arc: 1.45 }), MV('slam', 1.5, 1.9, { aoe: 2.6, stag: .8, fin: 1 })],
@@ -145,7 +149,7 @@ function startSwing(p, power) {
   else if (!(p.comboT > 0) && G.input.sprint && (p.an?.speed || 0) > 5.5) mv = DASHES[mk] || DASH;
   else { p.combo = p.comboT > 0 ? ((p.combo || 0) + 1) % list.length : 0; mv = list[p.combo]; }
   p.st = Math.max(0, p.st - cost); if (!p.act) faceFoe(p);
-  p.act = { name: mv.n, t: 0, dur: (power ? .8 : .45) * mv.dur / sp * (weak ? 1.3 : 1), hitU: power ? .56 : .5, kind: power ? 'power' : 'light', weak, slow: .45, swing: true, mv, yaw0: p.yaw, hits: mv.multi ? mv.multi.slice() : null };
+  p.act = { name: mv.n, t: 0, dur: (power ? .8 : .45) * mv.dur / sp * (weak ? 1.3 : 1), hitU: HITU[mv.n] ?? (power ? .56 : .5), kind: power ? 'power' : 'light', weak, slow: .45, swing: true, mv, yaw0: p.yaw, hits: mv.multi ? mv.multi.slice() : null };
   p.comboT = mv.fin ? 0 : 1.1; if (mv.fin) p.combo = -1; X.sfx?.('swing'); if (mv.fin || power) X.sfx?.('swing');
 }
 function playerHit(p) {
@@ -315,8 +319,8 @@ function mobSwing(e, tgt, d) {
   const hum = e.model.kind === 'human', w = hum && e.model.gear?.weapon ? e.model.gear.weapon.type : null, lv = e.lvl || d?.lvl || 1, r = Math.random(), sum = e.team === 'summon';
   const base = (e.t === 'npc' ? 6 + e.lvl * 1.5 : d.dmg * (e.dmgK || 1)) * rnd(.85, 1.15) * (sum ? .8 + (e.lvl || 1) * .03 : 1), hy = e.y + (e.h || 1.6) + .35;
   let kind = 'norm'; if (!sum && tgt === P()) { const hv = Math.min(.3, .06 + lv * .014); if (r < hv) kind = 'heavy'; else if (r < hv + (hum ? .2 : .26) && lv >= 2) kind = hum ? 'double' : 'lunge'; }
-  const name = hum ? (kind === 'heavy' ? (w === 'spear' || w === 'staff' ? 'thrust' : 'slam') : w === 'spear' || w === 'staff' || w === 'shovel' || w === 'hoe' ? 'thrust' : pick(['slash1', 'chop', 'slash2'])) : 'bite';
-  e.act = { name, t: 0, dur: (hum ? .78 : .62) * (kind === 'heavy' ? 1.7 : kind === 'lunge' ? 1.25 : 1), hitU: kind === 'heavy' ? .62 : .55, tgt, dmg: base * (kind === 'heavy' ? 1.7 : kind === 'lunge' ? 1.2 : kind === 'double' ? .8 : 1), heavy: kind === 'heavy', lunge: kind === 'lunge', again: kind === 'double' };
+  const fm = FOEMOVES[w || 'none'] || FOEMOVES.sword, name = hum ? (kind === 'heavy' ? fm[1] : pick(fm[0])) : 'bite';
+  e.act = { name, t: 0, dur: (hum ? .78 : .62) * (kind === 'heavy' ? 1.7 : kind === 'lunge' ? 1.25 : 1), hitU: hum ? HITU[name] ?? .55 : kind === 'heavy' ? .62 : .55, tgt, dmg: base * (kind === 'heavy' ? 1.7 : kind === 'lunge' ? 1.2 : kind === 'double' ? .8 : 1), heavy: kind === 'heavy', lunge: kind === 'lunge', again: kind === 'double' };
   e.cd = rnd(1.0, 1.7) + (d?.undead ? .4 : 0) + (kind === 'heavy' ? .5 : 0);
   if (!sum && tgt === P()) { if (kind === 'heavy') { V.mark(e.x, hy, e.z, undefined, [1, .25, .2]); V.burst(e.x, hy, e.z, [1, .3, .2], 6, 2); X.sfx?.('growl'); } else V.mark(e.x, hy, e.z, undefined, [1, 1, 1]); }
 }

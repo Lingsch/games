@@ -9,7 +9,7 @@ window.GAMES = [
   {
     title: "Wayfarer",
     folder: "wayfarer",
-    version: "Build 10.2",
+    version: "Build 10.3",
     updated: "December 2026",
     kind: "Open-world RPG, solo",
     blurb: "The Vale of Hulrouhn in cartoon 3D, a hundred years after the summoner wars. No class and no main road: twenty-five skills that rise as you use them, a town that keeps its own hours, and a Watch that keeps count. Talk, trade, forge, brew, pick locks, pick pockets, dig up graves, take work from five houses, pay the fine or run. Anyone can die. The story carries on without them.",
