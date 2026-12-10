@@ -4112,6 +4112,61 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `seadungeons·a11721`: The Cellars of Fort Grimhold
 - `seadungeons·5834eb` name: The Captain's Strongbox
 
+### since.js (53 lines)
+- `since·208906`: What has happened since
+- `since·98e018`: the Salt Coast
+- `since·f17135`: the Red Reach
+- `since·35e430`: the Thornwild
+- `since·9a5689`: the Cinderlands
+- `since·8a5ca9` death: A death in the town
+- `since·030e37`: {a} is dead. I keep expecting to see them in the usual place, and then I remember that I will not.
+- `since·2342b7`: We buried {a} this month. It was a small burying. People here have been quieter with each other since then.
+- `since·97e673` kin: A death in the family
+- `since·630477`: {a} was my family, and {a} is dead. I do not have anything to say about it that would be of use to you. I get up in the morning and I do the work. That is all there is to tell.
+- `since·ebb929`: I have lost {a}. We shared a name and a table for most of my life. The house sounds different now, and I have not got used to it.
+- `since·f89347` killedByYou: What you did
+- `since·06af84`: {a} is dead, and it was you that did it. Everybody here knows that. I am speaking to you because I have to live in the same place as you, and not because I have forgiven it.
+- `since·b331d0`: You killed {a}. People saw it done. Whatever your reasons were, nobody here was told them, and we are the ones who have to walk past the place.
+- `since·970e34`: I was there when you killed {a}. I saw how long it took. I have not slept properly since that day, and I would rather not stand this close to you.
+- `since·cd97b0`: I watched you kill {a}. I had known them for years. I am not going to pretend to you that I did not see it.
+- `since·660ac6` kinKilled: What you did to my family
+- `since·09a386`: You killed {a}. That was my family. I do not want your reasons and I do not want your coin. I want you to know that I will remember it every time I look at you.
+- `since·14697a` jailed: The Warden's cell
+- `since·497887`: You took what I told you to the Warden. I told you that in confidence, and a month in the cell is what it cost me. I have learned which people I should not talk to.
+- `since·d63bde`: A month in the Watch-house cell, on your word. I had a good deal of time in there to think about who put me in it. I am out now. Things are not the same at home.
+- `since·f6b022` neighbourJailed: A neighbour in the cell
+- `since·5e2ecf`: {a} is in the Warden's cell, and it was your word that put them there. Perhaps it needed doing. People here are more careful about what they say when you are in the room now.
+- `since·481471`: They took {a} to the Watch-house. Everybody knows who spoke to the Warden. Some of us are grateful for it and some of us have stopped talking when you come in.
+- `since·4a5907`: You paid what I owed. Nobody has ever done a thing like that for me, and I do not know yet how to carry it. I have not gone near those people since that day.
+- `since·e2acf6`: The debt is gone, because of you. I sleep now. I had forgotten what it was like to hear a knock on the door and not be afraid of it.
+- `since·85d82d` stopped: What you said to me
+- `since·f0fc1a`: You told me it had to stop, and it has stopped. It was harder than I let you see at the time. I am still glad that somebody said it to my face.
+- `since·eb823f` burned: The six on the brazier
+- `since·85064f`: I burned the six, the way you said to. It kept them down. I knew every one of them by name, and I said the names while I did it, and I do not want to do a thing like that again.
+- `since·08e169` travelled: The road with you
+- `since·efa012`: I went on the road with you for a while. I saw more in those days than I had in the ten years before them. I have not decided yet whether I am glad of it.
+- `since·d78a26`: I travelled with you, and then I came home. The house is the same as it was. I am not sure that I am.
+- `since·690396` moved: Leaving the Vale
+- `since·fdb5ed`: I left the Vale. There was nothing to stay for after what happened, and too many people who knew about it. I came to {land} because nobody here has heard my name. I do not know anybody yet.
+- `since·e9f642`: I could not stay where I was. Everyone there knew my business. I walked out one morning and kept walking until I reached {land}. It is not home, but nobody here looks at me twice.
+- `since·98f74b` choir_sealed: How it ended
+- `since·37036a`: They say every door the grey ones opened has been shut again, and that there is somebody keeping each one shut. I walked up to the graveyard to see for myself. It was only a graveyard.
+- `since·871089`: The six that walked are back in their own graves, with their own names over them. I went up and read the names. It is a small thing, and it is the first night this year that I have not listened for the gate.
+- `since·a37959`: The ones in grey have stopped digging. One of their own asked them to, the story goes. There are robes hanging on the graveyard fence, and nobody has come back for them.
+- `since·1088f2`: The North Gate is open and the thing that was struck under the Ossuary has gone over the pass. That is what people say. The town is quiet in a way that it has not been since the autumn.
+- `since·94047e`: Whatever was going on up at the old graves, it has stopped. Nobody has told us what it was. Most people here have decided they would rather not be told.
+- `since·819665`: It is over, they say, but it did not end cleanly. There are people missing from this town who were here in the autumn. We set fewer places at the feast than we did last year.
+- `since·702279`: They say it is finished. I do not see that it made any difference. The lamps are out on half the road and people do not go out after dark. If that is finished, I would not like to see what unfinished looks like.
+- `since·9cf6e8`: another land
+- `since·35fdd7` lines: You have three on the road with you already. There is no room in that company for a fourth, and I would not want to be the one who made it crowded.
+- `since·8a00e0` lines: I am not allowed further than the bridge. I would come if I was allowed. Ask me again when I am older.
+- `since·f5f864` lines: I have a post here, and people who are counting on me to be at it. I cannot walk away from that because the road sounds better. I am sorry.
+- `since·90b37d` lines: You asked me that not long ago, and my answer has not had time to change. Give it a few days.
+- `since·9bef9d` lines: All right. I will come with you. Give me a moment to shut the door properly, because I do not know when I will be back to open it.
+- `since·69947e`: I have never been further than the next town. Lead on, and tell me if I am doing it wrong.
+- `since·aaccc5` lines: I like you well enough, but that is a great deal to ask. Everything I have is here. I do not think I can leave it for the road.
+- `since·c0fa9a` t: Travel with me
+
 ### stealth.js (14 lines)
 - `stealth·6e0b0b`: <path d="M3 12c3-2.5 6-3.5 9-3.5s6 1 9 3.5c-3 2.5-6 3.5-9 3.5s-6-1-9-3.5z" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12.4" r="2.2" fill="#fff"/>
 - `stealth·6c6318`: <path d="M2 12c3-4.5 6.5-6.5 10-6.5s7 2 10 6.5c-3 4.5-6.5 6.5-10 6.5S5 16.5 2 12z" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="#fff"/>

@@ -1,4 +1,4 @@
-// Wayfarer: companions. Two can travel with you at once (S.followers); swap whenever you like by parting ways with one.
+// Wayfarer: companions. Three can travel with you at once (S.followers); swap whenever you like by parting ways with one.
 // Nine so far (the tenth is whoever you marry): three for hire (the two Gilded sellswords, Uln), four who come along once
 // they like you enough (Brakka, Bryn, Wick, Quiet Tam), and three with a story of their own first:
 //   Moth, a Sallow girl in the Smugglers' Cellars: the Watch took her mother's ring; it is in their evidence chest.

@@ -50,7 +50,7 @@ export function spawnNPC(id, at) {
 // someone hired to travel with you: fights at your side, follows you through doors, answers to nobody's clock
 function asFollower(e) { e.team = 'summon'; e.follower = true; e.law = false; e.hostilePC = false; e.goal = null; e.pose = null; e.asleep = false; e.leaving = false; return e; }
 const FL = () => S.followers || (S.followers = S.follower ? [S.follower] : []);
-export function hire(e) { S.followers = [...FL().filter(k => k !== e.key), e.key].slice(-2); delete S.follower; asFollower(e); R.journal(`${e.name} travels with me now.`); }
+export function hire(e) { S.followers = [...FL().filter(k => k !== e.key), e.key].slice(-3); delete S.follower; asFollower(e); R.journal(`${e.name} travels with me now.`); }
 export function dismiss(e) { S.followers = FL().filter(k => k !== e.key); delete S.follower; e.follower = false; e.team = LAWFUL[e.npc.faction] ? 'law' : 'free'; e.law = !!LAWFUL[e.npc.faction]; e.plKey = null; e.ai.tgt = null; }
 const playerLook = () => makeLook('pc_' + (S.look?.seed ?? S.name), { ...S.look, people: S.people });
 const eqNow = () => { const e = { ...S.eq }; if (G.player?.bound) { e.weapon = G.player.bound.id; delete e.light; } return e; };
@@ -82,7 +82,7 @@ function settle(e, rp) { e.x = rp.x; e.z = rp.z; e.y = G.cell.hgt(e.x, e.z); if 
 function populate(c) {
   const h = hourOf();
   for (const id in NPCS) { const n = NPCS[id]; if (!npcAlive(id) || FL().includes(id)) continue; const pl = whereIs(n, h); if (pl.gone || pl.cell !== c.id) continue; const rp = resolvePlace(c, n, pl), e = spawnNPC(id, rp); e.plKey = plKey(pl); settle(e, rp); }
-  FL().forEach((k, i) => { if (!npcAlive(k) || !NPCS[k]) return; const p = G.player, q = { x: p.x - Math.sin(p.yaw) * 1.4 + (i ? -.6 : .6), z: p.z - Math.cos(p.yaw) * 1.4 }; c.col.resolve(q, .5); asFollower(spawnNPC(k, q)); });
+  FL().forEach((k, i) => { if (!npcAlive(k) || !NPCS[k]) return; const p = G.player, q = { x: p.x - Math.sin(p.yaw) * 1.4 + (i ? -.6 : .6), z: p.z - Math.cos(p.yaw) * 1.4 - (i > 1 ? .9 : 0) }; c.col.resolve(q, .5); asFollower(spawnNPC(k, q)); });
   (c.mobs || []).forEach((m, i) => { const k = `${c.id}_m${i}`, d = S.world.dead[k]; if (d && dayOf() - d < 5) return; const e = spawnMob(m.mob, m.x, m.z, { r: 3, dkey: k, seed: i }); if (m.sing) e.work = 'sing'; });
 }
 function doorOf(c, n, pl) { if (!c.outdoor) return c.spots.in; const k = pl && !pl.gone && pl.cell?.startsWith('in_') ? pl.cell.slice(3) : n.home; return BUILDINGS[k]?.door || null; }

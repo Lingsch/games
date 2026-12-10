@@ -336,6 +336,7 @@ export function say(e, raw, labels = []) { const n = e.npc, text = String(raw ||
   for (const id in MOMENTS) if (!has(id) && !MOMENTS[id].small && !MOMENTS[id].own && MOMENTS[id].kw.test(text) && /\b(were you|did you|have you|was your|did your|is it true|you ever|were your)\b/.test(text)) return { lines: [pickBy(NOTHING, e.key, id)] };
   // a place named in passing: tell them where it is
   { const pl = placeIn(text); if (pl) return wayTo(e, pl); const who = personIn(text, n.id); if (who) return whereWho(e, who); }
+  { const sn = X.sinceSay?.(e, text); if (sn) return sn; }
   { const sm = smallTalk(e, text, L, st); if (sm) return sm; }
   if (/^(hello|hi|good morning|good evening|greetings|well met)\b/.test(text)) return { lines: [pickBy(n.greet || ['Hello.'], e.key, text)] };
   st.miss = (st.miss || 0) + 1; return { lines: [DEFLECT[o][(st.miss - 1) % DEFLECT[o].length]], miss: 1 }; }

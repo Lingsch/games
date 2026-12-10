@@ -32,7 +32,7 @@
    "shot": "t106_party.png"
   },
   {
-   "expect": "HI.mig[0] === 'uln' && HI.two.length === 2 && !HI.b1 && HI.b2 === 'Travel with me' && HI.said.includes('townling') && HI.now.join() === 'uln,brakka' && HI.fol.includes('uln') && HI.fol.includes('brakka')"
+   "expect": "HI.mig[0] === 'uln' && HI.two.length === 2 && HI.b1 && HI.b2 === 'Travel with me' && HI.said.includes('townling') && HI.now.join() === 'uln,brakka' && HI.fol.includes('uln') && HI.fol.includes('brakka')"
   },
   {
    "js": "(() => { wf.X.compTest.tT(0); wf.step(3); const bk = H.barks().join(' | '); const A = wf.X.compTest.A(); wf.X.compTest.judge('murder'); const a1 = { uln: A.uln, brakka: A.brakka }; wf.X.compTest.judge('murder'); wf.step(5); window.AP = { bk: bk.slice(0, 200), a1, left: wf.S.followers.slice(), j: wf.S.journal.slice(0, 2).map(q => q.t) }; return { ...AP, errs: T.errs() }; })()"
