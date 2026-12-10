@@ -274,7 +274,8 @@ Twenty-five things hold it together. *What the town says* turns up in gossip aft
 
 ### The hymn that closes the crypt (graves)
 - `choir.hymn.sign` What the town says: Somebody was humming up at the old graves last night. Only the first half of a tune, over and over.
-- `choir.hymn.how1` How it broke: Brother Ansel is dead. He was the only one who knew the hymn that closes the crypt.
+- `choir.hymn.how1` How it broke (1): Brother Ansel is dead. He was the only one who knew the hymn that closes the crypt.
+- `choir.hymn.how2` How it broke (2): You told Brother Ansel his brother was not in the crypt. He went looking, found the grave empty, and understood what you had told him. He went back to the Choir and took the closing hymn with him.
 
 ### The gravedigger (graves)
 - `choir.digger.sign` What the town says: There is fresh earth up at the graveyard and nobody has been paid to turn it.
@@ -284,17 +285,23 @@ Twenty-five things hold it together. *What the town says* turns up in gossip aft
 - `choir.six.sign` What the town says: Ned Gravel has started counting the graves in the morning. He counts them twice.
 - `choir.six.how1` How it broke (1): Ned Gravel is dead. Nobody else kept count of which graves were empty.
 - `choir.six.how2` How it broke (2): The six that Ned Gravel wanted put down were left walking. They have been joined by others.
+- `choir.six.how3` How it broke (3): The six were put down and then left lying where they fell. Nothing was done to keep them there, and they were up again within the week.
 
 ### The crypt under the graveyard (graves)
 - `choir.crypt.sign` What the town says: People on the north side say they sleep badly. They cannot say why. A sound, some of them think.
-- `choir.crypt.how1` How it broke: The Deacon was left to sing. Every night he sang, more came up.
+- `choir.crypt.how1` How it broke (1): The Deacon was left to sing. Every night he sang, more came up.
+- `choir.crypt.how2` How it broke (2): The Deacon was killed and the crypt under him was left standing open. Nobody closed it, and what he had called went on coming up without him.
+- `choir.crypt.how3` How it broke (3): Sister Maren closed the crypt with a rite, and the rite lasted as long as she was there to mean it. She is gone.
+- `choir.crypt.how4` How it broke (4): Sister Maren said the rite of closing over the crypt. She no longer believes what she says, and nobody had asked her. The rite did not hold.
 
 ### The Choir's map (graves)
 - `choir.map.sign` What the town says: Somebody has been walking the fields with a paper in their hand, stopping at places where there is nothing to stop for.
 - `choir.map.how1` How it broke (1): You sold the Choir's map to Aurelian Gharro. It marks every old grave in the Vale, and he has buyers.
 - `choir.map.how2` How it broke (2): You gave the Choir's map to Sister Maren. She did not burn it. She has someone under one of the graves it marks, and she went to look.
 - `choir.map.how3` How it broke (3): Sister Maren had the Choir's map, and she is gone. Nobody knows where she kept it.
-- `choir.map.how4` How it broke (4): The Warden had the Choir's map, and she is gone. It was in her desk. The desk has been emptied.
+- `choir.map.how4` How it broke (4): Wick Tallow had the Choir's map to bury with the next coffin. He is gone, and the map was not in the ground yet.
+- `choir.map.how5` How it broke (5): You gave the Choir's map to Wick Tallow to bury. He owes money to people who do not wait for it. He sold the map to them instead.
+- `choir.map.how6` How it broke (6): The Warden had the Choir's map, and she is gone. It was in her desk. The desk has been emptied.
 
 ### The rites over the graves (graves)
 - `choir.ground.sign` What the town says: The candles in the temple were lit late on feast day. Only by an hour.
@@ -310,6 +317,8 @@ Twenty-five things hold it together. *What the town says* turns up in gossip aft
 - `choir.die.how1` How it broke (1): You sold the die to Aurelian Gharro. It strikes the dead into coin. He did not buy it to keep it idle.
 - `choir.die.how2` How it broke (2): You gave the die to Sister Maren to bury. She is missing someone. She struck one coin first, to see.
 - `choir.die.how3` How it broke (3): You gave the die to the Warden to break. She did not break it. She has a need you did not know about.
+- `choir.die.how4` How it broke (4): You said you would carry the die north yourself. It is no longer in your pack, and you cannot say for certain where it went.
+- `choir.die.how5` How it broke (5): You kept the die to carry north, and did not go. Twelve nights is a long time to carry a thing like that. A coin was struck with it, once, and nobody will say by whom.
 
 ### The tithe (ossuary)
 - `choir.tithe.sign` What the town says: A cart went north on the Kingsroad after dark, well laden, with its wheels wrapped in sacking.
@@ -337,7 +346,8 @@ Twenty-five things hold it together. *What the town says* turns up in gossip aft
 
 ### The last lantern-bearer (lamps)
 - `choir.bearer.sign` What the town says: Somebody has moved a lamp post on the Kingsroad. Only by a few paces. It looks tidier.
-- `choir.bearer.how1` How it broke: Old Wenlock died without anyone learning which lamps matter and which are only lamps.
+- `choir.bearer.how1` How it broke (1): Old Wenlock died without anyone learning which lamps matter and which are only lamps.
+- `choir.bearer.how2` How it broke (2): Old Wenlock taught the seven lamps to Tam of Little Hollin before he died. Tam is gone too, and nobody else was told.
 
 ### The woman with the lantern (lamps)
 - `choir.walker.sign` What the town says: In Little Hollin they have started leaving a place laid at table for someone. Nobody will say whose idea it was.
@@ -3051,6 +3061,101 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `cheats·56413f`: Every skill +20.
 - `cheats·6be980`: Every place is on your map.
 - `cheats·4fb3f6`: Story moved on. Check your journal.
+
+### choir2.js (93 lines)
+- `choir2·fc166d`: The hymn that closes it
+- `choir2·19ccfa`: There is a hymn that opens the ground and there is a hymn that closes it. The Deacon only ever taught us the first.
+- `choir2·0d129b`: I learned the second by listening at the crypt door when he thought we had all gone up. I have never sung it aloud to anyone.
+- `choir2·95bfc9` t: Teach it to me. (Speech ${R.sk('speech')})
+- `choir2·785f93`: Brother Ansel taught me the hymn that closes the crypt. It is eight lines, and it is sung with the door shut.
+- `choir2·547004` lines: Listen, then. It is eight lines, and the tune falls in the places where you expect it to rise.
+- `choir2·d3f561`: Sing it at the crypt door with the door shut. If you sing it with the door open it does nothing at all.
+- `choir2·78c872`: Now there are two of us who know it. I have wanted that for longer than I knew.
+- `choir2·34d90f` lines: I cannot. If he heard that I had passed it on, he would sing me down there with the rest of them.
+- `choir2·4a7161`: Ask me again when he is no longer under our feet.
+- `choir2·9fd2ed`: Your brother
+- `choir2·dbd65e`: You have been down there, and you came back up, so you saw all of them.
+- `choir2·06f455`: My brother is Edric. He is taller than I am, and he has a split in his left eyebrow from a fall when he was nine. Was he there?
+- `choir2·c36bc0` t: He was there. I put him down.
+- `choir2·18a82e`: I told Brother Ansel that his brother Edric was among the dead in the crypt, and that I put him down. He has taken off the grey.
+- `choir2·b6dba9` lines: Then he is lying still, which is more than the Choir ever gave him.
+- `choir2·641b1c`: I dug for them for a year to get him back. I would have dug for another year. Thank you for saying it to my face.
+- `choir2·4a45d4`: I am taking off the grey. I do not know yet what I am without it.
+- `choir2·1c0565`: I told Brother Ansel that I put his brother down in the crypt. He did not thank me for it.
+- `choir2·5df470` lines: You put him down. You say it the way a man says he has drowned a dog.
+- `choir2·1a13bf`: I asked and you answered. I will not thank you for the answer.
+- `choir2·0cfb14` t: He was not there.
+- `choir2·03f69a`: I told Brother Ansel that his brother was not in the crypt. That was not true.
+- `choir2·48869c` lines: Not there. Then he is still walking somewhere, and the Deacon never had him.
+- `choir2·c20de9`: I will keep looking. The map showed other places besides this one.
+- `choir2·f2b5ab` t: I did not look at their faces.
+- `choir2·37b47b` lines: No. I do not suppose anyone does look.
+- `choir2·7cba98`: Then I still do not know, and I will go on as I was until I do.
+- `choir2·060074`: The others in grey
+- `choir2·416961`: There are about thirty of us in the grey between here and the pass. Most of them are there for one grave, the same as I was.
+- `choir2·3fa336`: They will not listen to the Warden and they will not listen to the temple. They might listen to one of their own who has stopped digging.
+- `choir2·705dec`: I will go to them and tell them what was in the crypt, and who is paid for it. If I do not come back, then it did not work.
+- `choir2·66ccd1`: Brother Ansel has gone to the rest of the Pale Choir in the Vale, to tell them what he saw and ask them to stop.
+- `choir2·aac700`: Sing the crypt shut
+- `choir2·b3a254`: I have never sung it aloud. I will do it tonight, with the door shut, the way it is meant to be done.
+- `choir2·6299fe`: If it works you will hear nothing at all afterwards. That is how you will know it has worked.
+- `choir2·23479b`: Brother Ansel sang the crypt under the graveyard shut.
+- `choir2·272e1f`: Help me close the crypt
+- `choir2·a9720b`: You know the words to it? Then I will hold the door and you sing, and I will try not to hear a line of it.
+- `choir2·1af91f`: It is shut. I felt it go through the door and into my hands. I will mortar the frame in the morning, and that will be the end of it.
+- `choir2·820b30`: I sang the crypt under the graveyard shut myself, with the hymn Brother Ansel taught me. Wick Tallow held the door.
+- `choir2·fa20de`: The crypt is still open
+- `choir2·7e130f`: An open crypt is the temple's business, whatever the Watch may say about it. I will say the rite of closing over it at dawn.
+- `choir2·f6d12e`: It is an old rite and a long one. It holds for as long as the one who said it meant what she said.
+- `choir2·0874da`: Sister Maren said the rite of closing over the crypt under the graveyard.
+- `choir2·51b91c`: The Choir's map
+- `choir2·e35986`: Every one of mine is on here. Every grave I ever dug, and my father's before me, each with a red mark beside it.
+- `choir2·741b39`: Give it to me. It goes into the ground with the next one I bury, under the box, where nobody ever digs twice.
+- `choir2·828438`: I gave the Choir's map to Wick Tallow, to bury under the next coffin. Someone called the Gravelord is buying the war dead.
+- `choir2·3dbbc2`: Burn the Choir's map
+- `choir2·dda7ff`: A list of where everybody is lying. No good ever came of keeping a list like that.
+- `choir2·a36cc0`: Put it on the brazier. I will stand here until it is ash, and then I will rake the ash into the path.
+- `choir2·b007e4`: I burned the Choir's map at Ned Gravel's brazier. Nobody will dig by it again. Nobody in the Vale has read the part marked in red, either.
+- `choir2·76c8e7`: Wick Tallow has the Choir's map, to bury under the next coffin. The Ossuary was next on it, in red.
+- `choir2·a421f7`: I burned the Choir's map. The Ossuary was next on it, in red, and I am the only one who saw that.
+- `choir2·1ad633`: What becomes of the six
+- `choir2·6d8f1d`: Six of them are lying in the grass where they dropped. They cannot stay there, whatever else happens.
+- `choir2·3a8c1f`: Wick can put them back properly, each one in their own place, but it is three days of digging and he will want paying for it. Or there is the brazier. Or we leave them where they are and hope.
+- `choir2·7f2b7c` t: Pay Wick to rebury them. (40)
+- `choir2·8dc145` lines: Wick is not here to do it. It will have to be one of the other two ways.
+- `choir2·e05e3e` lines: He will not dig for three days on a promise. Come back when you have the forty.
+- `choir2·e68482`: I paid Wick Tallow to rebury the six that Ned Gravel wanted put down, each in their own grave.
+- `choir2·2368a6` lines: That is the right way to do it. Each of them had a name, and I can still tell you all six.
+- `choir2·7a7851`: I will stand by him while he does it, and say them as they go down.
+- `choir2·d844a9`: I had the six that Ned Gravel wanted put down burned, so that they would stay down.
+- `choir2·27e003` lines: It will keep them down. It is not how any one of them asked to go.
+- `choir2·cc32e8`: I will do it myself. Do not ask me to be glad about it.
+- `choir2·8cb4b7` lines: Then we hope. I have not had much luck with hoping this year.
+- `choir2·04d52e`: Which lamps matter
+- `choir2·29fc3f`: Most of them are only lamps. Seven of them are not, and those seven were set where they stand for a reason that is older than the road.
+- `choir2·bb4a4a`: I am the last one who knows which seven. I have been meaning to tell somebody for ten years, and I have kept putting it off.
+- `choir2·625b17`: Old Wenlock taught me which seven lamps on the Shrine Road matter, and why they stand where they do.
+- `choir2·251c77` lines: Then walk the road with me in your head. The one at the west gate. The one at the split oak. The one where the road dips and you cannot see either end of it.
+- `choir2·fea7ad`: Seven. Say them back to me. Good. Now there are two of us, and I can stop lying awake over it.
+- `choir2·9f790a` t: Teach someone who will still be here in forty years.
+- `choir2·d66ee5` lines: I had thought of Tam Reed, in Hollin. He is not there to be taught. It will have to be you, or nobody.
+- `choir2·24b4b2`: Old Wenlock is going to teach Tam Reed of Little Hollin which seven lamps on the Shrine Road matter.
+- `choir2·69e4a9` lines: Tam Reed, in Hollin. He has carried oil for me for years and has never once asked what it was for. That is the right sort of person.
+- `choir2·c1d48c`: I will have him walk the road with me this week, while my knees still allow it.
+- `choir2·eb3ff3` t: Another time.
+- `choir2·ed278e`: Break this on your anvil
+- `choir2·460f41`: I do not like the look of that. I do not like the weight of it either. It is heavier than a thing that size should be.
+- `choir2·54ee0c`: Stand back from the anvil. If it is going to be broken, it will be broken once, and all the way through.
+- `choir2·d60333`: There. Four pieces. They are going into the quench and then into the river, and I would thank you never to bring me another one.
+- `choir2·fd77e0`: Brann Coldiron broke the coin die into four pieces on his anvil and put them in the river. Nobody paid me for it. Someone called the Gravelord, north of the pass, is still owed his tithe.
+- `choir2·29e50d`: I will carry the die north myself
+- `choir2·76a155`: Over the pass, to the one who is owed. You mean to put it into his hands, or to break it in front of him.
+- `choir2·3f5386`: Then it is not buried and it is not broken. It is only carried, and everything depends on the one who carries it.
+- `choir2·9f4ffc`: Do not sleep with it under your head. Do not let anyone strike a coin with it, least of all to see whether it still works.
+- `choir2·2f1bd4`: I have kept the coin die. I mean to carry it north over the pass myself, to the one called the Gravelord, and end it where it starts.
+- `choir2·6f9a57`: Brann Coldiron broke the die on his anvil and put the pieces in the river. The pass stays shut. Whoever is north of it is still owed.
+- `choir2·32a05a`: I have kept the die, and I am carrying it north myself. Whoever is north of the pass is still owed.
+- `choir2·2bcbf7`: I kept the die to carry north. I no longer have it.
 
 ### combat.js (35 lines)
 - `combat·ef53be`: It passes straight through. Silver, or magic.

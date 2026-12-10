@@ -89,6 +89,7 @@ import './farkits.js';
 import './talk3.js';
 import './lives.js';
 import './choir.js';
+import './choir2.js';
 import './farsky.js';
 import './story.js';
 import './talk2.js';
