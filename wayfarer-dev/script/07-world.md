@@ -7,7 +7,7 @@ To rewrite: change the text after the colon and keep the tag in backticks. See 0
 ## Everything written here
 In the order it sits in the code, file by file.
 
-### data.js (622 lines)
+### data.js (633 lines)
 - `data·4e3bb1` d: Swords and knives.
 - `data·1a079c` perks: Third strike in a chain hits harder
 - `data·6468a1`: Power attacks can disarm
@@ -188,6 +188,17 @@ In the order it sits in the code, file by file.
 - `data·03f4ad`: Tuskroot Tonic
 - `data·8097d4`: Barkhide Draught
 - `data·f9d90c`: Frost-ward Draught
+- `data·cd3ae6`: Hollin Cider
+- `data·1b665c`: Honeyed Milk
+- `data·f5052e`: Southern Red Wine
+- `data·6c0c02` name: Limewood Block
+- `data·99b0bb` name: Set of Playing Stones
+- `data·99a833` name: Sheaf of Old Songs
+- `data·3e234c` name: Paper of Fish Hooks
+- `data·8f86d7` name: Packet of Flower Seed
+- `data·4f2e09` name: Book of Tales
+- `data·3de9b6` name: Skein of Wool
+- `data·128845` name: Pouch of Pipe Leaf
 - `data·50bf16`: Tuskwood Stew
 - `data·3a4188`: Dunmere Perch
 - `data·a6da58`: Grilled Perch

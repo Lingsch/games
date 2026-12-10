@@ -339,6 +339,7 @@ export function say(e, raw, labels = []) { const n = e.npc, text = String(raw ||
   // a place named in passing: tell them where it is
   { const pl = placeIn(text); if (pl) return wayTo(e, pl); const who = personIn(text, n.id); if (who) return whereWho(e, who); }
   { const sn = X.sinceSay?.(e, text); if (sn) return sn; }
+  { const gf = X.giftTalk?.(e, text); if (gf) return gf; }
   { const sm = smallTalk(e, text, L, st); if (sm) return sm; }
   if (/^(hello|hi|good morning|good evening|greetings|well met)\b/.test(text)) return { lines: [pickBy(n.greet || ['Hello.'], e.key, text)] };
   st.miss = (st.miss || 0) + 1; return { lines: [DEFLECT[o][(st.miss - 1) % DEFLECT[o].length]], miss: 1 }; }

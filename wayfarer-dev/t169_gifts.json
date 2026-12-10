@@ -1,0 +1,51 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 300,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "wf.Gm.enterCell('vale', { x: 2, z: 6, yaw: 0 }); wf.step(10); import('/wayfarer/js/people.js').then(P => { window.NP = P.NPCS; }); import('/wayfarer/js/data.js').then(D => { window.IT = D.ITEMS; }); 1",
+   "wait": 1500
+  },
+  {
+   "js": "(() => { const bad = []; let n = 0; for (const k in NP) for (const kd of ['food', 'drink', 'hobby']) { n++; const f = wf.X.giftTest.favOf(k, kd); if (!f || !IT[f[1]]) bad.push(k + ':' + kd); } const spread = {}; for (const k in NP) { const id = wf.X.giftTest.favOf(k, 'food')[1]; spread[id] = (spread[id] || 0) + 1; } window.__fv = { n, bad, spread }; return window.__fv; })()",
+   "expect": "window.__fv.bad.length === 0 && Object.keys(window.__fv.spread).length >= 8"
+  },
+  {
+   "js": "(() => { const inn = Object.keys(NP).filter(k => (NP[k].sells || []).some(a => a[0] === 'd_cider')), gen = Object.keys(NP).filter(k => (NP[k].sells || []).some(a => a[0] === 'g_wood')); window.__sh = { inn, gen }; return window.__sh; })()",
+   "expect": "window.__sh.inn.length >= 3 && window.__sh.gen.includes('odda')"
+  },
+  {
+   "js": "(() => { const k = 'hetta', e = { key: k, npc: NP[k] }; window.__e = e; wf.S.npc[k] = { disp: 10 }; const id = wf.X.giftTest.favOf(k, 'food')[1]; window.__id = id; wf.R.addItem(id, 2); const before = wf.X.lifeChips(e).filter(c => /^Give them/.test(c.t)).length; const a = wf.X.lifeSay(e, 'what is your favourite food', []); const chips = wf.X.lifeChips(e).filter(c => /^Give them/.test(c.t)); window.__g1 = { before, ans: a.lines[0].slice(0, 60), chips: chips.map(c => c.t), say: chips[0] && chips[0].say, id }; return window.__g1; })()",
+   "expect": "window.__g1.before === 0 && window.__g1.chips.length === 1"
+  },
+  {
+   "js": "(() => { const e = window.__e, d0 = wf.S.npc[e.key].disp, n0 = wf.R.itemCount(window.__id); const r = wf.X.lifeChipSay(e, window.__g1.say, []); const d1 = wf.S.npc[e.key].disp, n1 = wf.R.itemCount(window.__id); const r2 = wf.X.lifeChipSay(e, window.__g1.say, []); window.__g2 = { line: r.lines[0], up: d1 - d0, took: n0 - n1, again: r2.lines[0], up2: wf.S.npc[e.key].disp - d1, left: wf.R.itemCount(window.__id) }; return window.__g2; })()",
+   "expect": "window.__g2.up === 12 && window.__g2.took === 1 && window.__g2.up2 === 0 && window.__g2.left === 1 && window.__g2.line.length > 80"
+  },
+  {
+   "js": "(() => { const e = window.__e; wf.S.clock += 1440; const id = wf.X.giftTest.favOf(e.key, 'drink')[1]; wf.R.addItem(id, 1); const w = IT[id].name.toLowerCase().split(' ').pop(); const d0 = wf.S.npc[e.key].disp; const r = wf.X.lifeSay(e, 'i brought you some ' + w, []); window.__g3 = { id, w, line: r.lines[0], up: wf.S.npc[e.key].disp - d0, left: wf.R.itemCount(id), learned: !!wf.S.npc[e.key].life.fav.drink }; return window.__g3; })()",
+   "expect": "window.__g3.up === 12 && window.__g3.left === 0 && window.__g3.learned && /How did you know|do not remember telling/.test(window.__g3.line)"
+  },
+  {
+   "js": "(() => { const e = window.__e; wf.S.clock += 1440; const fav = wf.X.giftTest.favOf(e.key, 'hobby')[1]; const id = ['g_wood', 'g_wool'].find(x => x !== fav); wf.R.addItem(id, 1); const d0 = wf.S.npc[e.key].disp; const r = wf.X.lifeSay(e, 'have this ' + IT[id].name.toLowerCase(), []); const none = wf.X.lifeSay(e, 'i have a gift for you', []); window.__g4 = { id, line: r.lines[0], up: wf.S.npc[e.key].disp - d0, none: none.lines[0] }; return window.__g4; })()",
+   "expect": "window.__g4.up === 3 && /Name the thing|tell me what it is|already/.test(window.__g4.none)"
+  },
+  {
+   "js": "(() => { const e = window.__e; wf.S.clock += 1440; wf.S.npc[e.key].disp = -40; wf.R.addItem(window.__id, 1); const n0 = wf.R.itemCount(window.__id); const r = wf.X.lifeChipSay(e, 'x:gift:' + window.__id, []); window.__g5 = { line: r.lines[0], kept: wf.R.itemCount(window.__id) === n0 }; const q = wf.X.lifeSay(e, 'do you have a family', []); window.__g5.fam = q.lines[0].slice(0, 50); const w = wf.X.lifeSay(e, 'can you give me directions to the temple', []); window.__g5.dir = w.lines[0].slice(0, 60); return window.__g5; })()",
+   "expect": "window.__g5.kept && /do not want anything|Take it back/.test(window.__g5.line)"
+  },
+  {
+   "js": "T.errs()",
+   "expect": "T.errs().length === 0"
+  }
+ ]
+}

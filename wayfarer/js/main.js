@@ -92,6 +92,7 @@ import './choir.js';
 import './choir2.js';
 import './since.js';
 import './mylife.js';
+import './gifts.js';
 import './farsky.js';
 import './story.js';
 import './talk2.js';
