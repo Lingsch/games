@@ -20,13 +20,15 @@ mob = [k for k, v in collections.Counter(re.findall(r"(?:^\s+|,\s*)([a-z0-9_]+):
 print('duplicate npc keys:', npc) if npc else None; print('duplicate mob keys:', mob) if mob else None
 sys.exit(1 if npc or mob else 0)
 PYEOF
+# the live script: every line of talk, rebuilt from the game so it is always current (wayfarer-dev/SCRIPT.md)
+python3 -I /home/claude/wftest/tools/dumpscript.py /home/claude/wftest/script.json > /dev/null 2>&1 && python3 /home/claude/wftest/tools/script.py /home/claude/wftest/script.json $R/wayfarer-dev/SCRIPT.md || echo "live script not rebuilt"
 cd $R
-git add wayfarer games.js
+git add wayfarer games.js wayfarer-dev/SCRIPT.md
 if git diff --cached --quiet; then echo "nothing to commit"; else
 git commit -q -m "$MSG
 
-Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01NrgTDYQa1g2baxXLX68mu5"; fi
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01NrgTDVBaaSetrYCb3MwSD3"; fi
 git fetch -q --depth=50 origin main
 if ! git merge-base --is-ancestor origin/main HEAD; then echo "origin/main moved: rebasing"; git rebase origin/main || { echo "REBASE FAILED"; git rebase --abort; exit 1; }; fi
 git -c push.negotiate=true push origin HEAD:main 2>&1 | tail -3
