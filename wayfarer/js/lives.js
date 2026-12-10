@@ -38,7 +38,7 @@ export const MOMENTS = {
   '1h': { tags: ['war'], chip: 'The soldiers', kw: /\b(soldiers|war|army|occupied|born|parents|mother|father)\b/,
     h: 'I was born in a bad year.', p: 'I was born the year the soldiers came through. They stayed two winters. We fed them, since the other choice was worse.', d: 'There was a sergeant who was kind to me. He carved me a whistle. Later I learned what he had done two villages over. I still have the whistle. I do not know what that makes me.', g: 'Born the year of the soldiers. That whole street had a hard start.' },
   // ---- 2: youth ----
-  '2a': { tags: ['water', 'magic'], needs: 'fire', chip: 'The water magic', kw: /\b(water|magic|mage|spell|fear|afraid)\b/,
+  '2a': { tags: ['water', 'magic'], needs: ['1a'], chip: 'The water magic', kw: /\b(water|magic|mage|spell|fear|afraid)\b/,
     h: 'I do not like an open flame. I have my reasons.', p: 'After the fire I could not sit in a room with a hearth. An old woman taught me to call water, so I would never be without it. That is where the magic comes from. Fear.', d: 'People think it is a gift. It is a child checking the bucket by the door six times before sleep. I only got good enough at it that the checking looks like skill.', g: 'Cannot abide fire. Learned water-craft because of it, and is better at it than they let on.' },
   '2b': { tags: ['craft'], chip: 'Your old master', kw: /\b(apprentice|master|learned|taught|trade|craft)\b/,
     h: 'I learned my trade the hard way.', p: 'I was bound seven years to a master who used his hands for teaching. I learned. I will give him that.', d: 'The day my time was up I walked out without a word and did not look round. He died last winter. I went to the burial. I am still working out why.', g: 'Was apprenticed to a brute. Seven years of it.' },
@@ -59,7 +59,7 @@ export const MOMENTS = {
   // ---- 3: coming of age ----
   '3a': { tags: ['bandits', 'law'], chip: 'The bandits', kw: /\b(bandit|bandits|outlaw|robber|taken|kidnap|road)\b/, secret: 1,
     h: 'I was away for some years. Up country.', p: 'Bandits took me off the road at fifteen. Nobody paid. After a year I was not a prisoner any more. I was one of them.', d: 'I held the horses, at first. Then I did not only hold the horses. I left when the old chief died. There are people on that road who would know my face, and they would be right to.', g: 'Was taken by bandits young, and rode with them after. They do not say so. Others remember.', lie: 'I worked the upland farms for some years. Hired hand. Nothing to tell.', re: { fire: 'Bandits took me at fifteen. They kept a big fire going every night and I sat as far from it as the rope let me. After a year there was no rope. I was one of them.' } },
-  '3b': { tags: ['bandits', 'water'], needs: 'water', chip: 'The night the bandits came', kw: /\b(bandit|bandits|raid|attack|night|magic)\b/,
+  '3b': { tags: ['bandits', 'water'], needs: ['2a'], chip: 'The night the bandits came', kw: /\b(bandit|bandits|raid|attack|night|magic)\b/,
     h: 'People here think I did something brave once.', p: 'Bandits came for the village when I was sixteen. I pulled the millpond over the road. I had never moved so much water. Three of them drowned.', d: 'I learned the craft so I would never be helpless again. Then I found out what not being helpless looks like. They were not much older than I was.', g: 'Turned the bandits back with water-craft, years ago, hardly grown. Killed some. Does not like it mentioned.' },
   '3c': { tags: ['bandits', 'debt'], chip: 'The ransom', kw: /\b(bandit|bandits|ransom|taken|kidnap|paid)\b/,
     h: 'I owe someone a great deal. It is an old matter.', p: 'Bandits took me at fifteen and asked a price. My uncle sold his land to pay it.', d: 'He never once brought it up. He died a hired man on the land he had owned. I would rather he had shouted at me. I could have answered that.', g: 'Was ransomed from bandits as a youngster. It ruined the uncle who paid.' },
@@ -150,6 +150,10 @@ const LINKS = {
   'hunger|law': 'I broke the law when I was hungry. I would again. I do not say that to the Watch.',
 };
 Object.assign(LINKS, LINKS2);
+// the first retellings were keyed by a kind of moment ("anything to do with the sea"), which let a farmer's child
+// say they were raised on a boat. Each now names the particular moments it is true for.
+{ const TO = { '2d.sea': ['1b'], '3d.sea': ['1b'], '5f.war': ['2h', '3f'], '4a.fire': ['1a', '5k'], '5h.faith': ['1c', '2e', '3g'], '8f.fire': ['1a'], '3a.fire': ['1a', '2a'], '2h.war': ['1h'], '5k.fire': ['1a'], '5j.bandits': ['3a'], '5m.bandits': ['3a'] }, STAND = ['vow', 'oath', 'wed', 'trade', 'heal'];
+  for (const id in MOMENTS) { const m = MOMENTS[id]; if (!m.re) continue; const out = {}; for (const k in m.re) { if (MOMENTS[k] || STAND.includes(k)) { if (!(k in out)) out[k] = m.re[k]; } else for (const q of TO[id + '.' + k] || []) if (!(q in out)) out[q] = m.re[k]; } m.re = out; } }
 // what a town went through together; each person has a side of it, or was not there
 const TOWNS = {
   halwick: { name: 'Halwick', chip: 'The granary fire', kw: /\b(granary|fire|great fire|burned)\b/, tag: 'fire', what: 'The old granary burned nine years ago, with the winter\'s grain in it. Four people died bringing sacks out.',
@@ -207,6 +211,19 @@ for (const id in VS) MOMENTS[id].vs = VS[id];
 MOMENTS['5h'].re = { vow: 'I do not believe any of it. I have not for years. I say the rites because people need them said. A dying woman asked me if there was anything after. I said yes, at once, and she went easy.', ...MOMENTS['5h'].re };
 MOMENTS['3a'].re = { oath: 'Bandits took me at fifteen, and after a year I was one of them. I took the oath to get clear of it. My captain thinks I came off a farm.', ...MOMENTS['3a'].re };
 MOMENTS['5a'].re = { vow: 'I am married. The vow I took does not allow for it. We were wed in another town, by a priest who did not ask, and we do not talk much, and we do not need to.' };
+// Contrary is welcome; impossible is not. These are pairs of moments that cannot both be true of one person
+// (a foundling with a mother who sang; two different marriages; clear of all debt and in debt), so the dice
+// never put them in the same life. This is about facts only. It is not for keeping people consistent.
+const EXCL = [['1c', '7b'], ['1c', '7c'], ['1c', '2g'], ['1c', '3p'], ['1e', '7b'], ['1e', '7c'], ['1g', '2h'], ['1b', '2h'], ['1b', '2o'], ['1b', '2l'],
+  ['5a', '5b'], ['5a', '5j'], ['5a', '5k'], ['5a', '5l'], ['5b', '5j'], ['5b', '5k'], ['5b', '5l'], ['5j', '5k'], ['5j', '5l'], ['5k', '5l'], ['5p', '5a'], ['5p', '5b'],
+  ['6f', '6q'], ['6q', '6b'], ['6d', '6k'], ['6d', '6f'], ['6a', '5d'], ['2h', '2l'], ['2h', '2o'], ['2h', '2n'], ['2h', '2j'], ['2l', '2o'], ['2l', '2n'], ['2o', '2n'], ['2o', '2j'], ['2j', '2n'], ['2b', '2l'], ['2c', '2b'],
+  ['1e', '7a'], ['1c', '7a'], ['1b', '7a'], ['1c', '2h'], ['1b', '7g'], ['1b', '2g'], ['1f', '2g'], ['6h', '6i'], ['3g', '5r@'], ['5h', '6p'], ['5h', '4m'], ['3j', '4p'], ['2j', '6r@'], ['3q', '6d@']].filter(p => !p[1].endsWith('@'));
+const EX = {}; for (const [a, b] of EXCL) { (EX[a] = EX[a] || []).push(b); (EX[b] = EX[b] || []).push(a); }
+// what is already written about a person rules out the rolled moments that would restate it differently
+const PINFACT = [[/\bmy (father|mother|da|mam)\b|\bfrom my father\b/i, ['1c']], [/\b(my husband|my wife|married|widow)\b/i, ['5a', '5b', '5j', '5k', '5l', '5p']], [/\bmy (brothers|brother)\b/i, ['1c']], [/\b(my son|my daughter|children)\b/i, ['5d', '6a']]];
+const pinNot = {}; for (const k in PINNED) { const t = PINNED[k].m.map(a => `${a[4]} ${a[5]} ${a[6]}`).join(' ') + ' ' + (NPCS[k]?.bio || '') + ' ' + (NPCS[k]?.name || ''); pinNot[k] = PINFACT.filter(([re]) => re.test(t)).flatMap(x => x[1]); }
+const FIXDEATH = { gubbins: '8e', jonas: '8a', ell: '8d' };      // how these dead died is already written
+const YOUNGBAN = ['6a', '6q', '6l', '6o', '6k', '4h', '4l', '4n'];
 const HAILED = {};      // the dead you have spoken to, by key
 const YOUNG = new Set(['ysa', 'prentice', 'moth', 'pim', 'lark', 'ketta']);      // too young to have done some things
 const WRIT = { merrin: 1, pruitt: 1, harrow: 1 };      // their husband's death is already written: no second marriage or second loss on top
@@ -216,7 +233,7 @@ const lifeless = n => !PINNED[n.id] && child(n);      // only children have no p
 export function rolesOf(n) { const r = [], t = `${n.name} ${n.title || ''}`; if (['temple', 'sun', 'moon', 'choir'].includes(n.faction) || /\b(Sister|Brother|Priestess|Mother-of)\b/.test(t)) r.push('vow'); if (n.guard || /\b(Watchman|Watchwoman|Warden|Deputy|Sheriff|Marine|Lieutenant)\b/.test(t)) r.push('oath'); if (n.sells) r.push('trade'); if (['granny', 'zeli', 'nettle'].includes(n.id)) r.push('heal'); return r; }
 const standOf = (n, ids) => { const s = new Set(rolesOf(n)); if (ids.includes('5a') || ids.includes('5b')) s.add('wed'); return s; };
 const clashOf = (n, ids) => { const s = standOf(n, ids); return ids.filter(id => (MOMENTS[id].vs || []).some(t => s.has(t))); };
-function choose(rnd, slot, have, ban = [], ctx = {}) { const tags = tagsOf(have); for (const g of ctx.stand || []) tags.add(g); const opts = bySlot(slot).filter(id => { const m = MOMENTS[id]; if (have.includes(id) || ban.includes(id)) return false; return !m.needs || (m.needs === '@who' ? !!ctx.who : [].concat(m.needs).some(x => have.includes(x) || tags.has(x))); }); if (!opts.length) return null;
+function choose(rnd, slot, have, ban = [], ctx = {}) { const tags = tagsOf(have); for (const g of ctx.stand || []) tags.add(g); const opts = bySlot(slot).filter(id => { const m = MOMENTS[id]; if (have.includes(id) || ban.includes(id) || (EX[id] || []).some(x => have.includes(x))) return false; return !m.needs || (m.needs === '@who' ? !!ctx.who : [].concat(m.needs).some(x => (ctx.stand || []).includes(x) || (have.includes(x) && slotOf(x) < slot))); }); if (!opts.length) return null;
   const w = opts.map(id => { const m = MOMENTS[id]; return 1 + (m.needs && m.needs !== '@who' ? ([].concat(m.needs).some(x => have.includes(x)) ? 3 : 2) : 0) + m.tags.filter(g => tags.has(g)).length * 1.5 + (m.re && Object.keys(m.re).some(g => tags.has(g)) ? 2 : 0); }); let r = rnd() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < opts.length; i++) { r -= w[i]; if (r <= 0) return opts[i]; } return opts[opts.length - 1]; }
 // somebody in the same town who happens to have something to hide, if there is anyone: what "I know something about someone" points at
 const whoMemo = {};
@@ -226,10 +243,10 @@ const stOf = key => { const s = S.npc[key] = S.npc[key] || {}; return s.life || 
 // the whole life as far as it has been made: three to begin with, one more for each time the player dug
 export function lifeOf(key, shallow) { const n = NPCS[key] || HAILED[key]; if (!n) return null; const st = S.npc[key]?.life, dug = shallow ? 0 : st?.dug || 0, rnd = mulberry32(hashS(key + ':' + (S.seed || 1)));
   const pin = PINNED[key], own = pin ? pin.m.map(a => a[0] + '_' + key) : [], taken = s => own.some(id => slotOf(id) === s), only = !!pin?.only, dead = isDead(n), town = townOf(n);
-  const ban = YOUNG.has(key) ? pin?.ban || [] : WRIT[key] ? ['5a', '5b', '5j', '5k', '5l'] : [], ctx = { who: shallow || n.hailed ? null : whoOf(key, town), stand: rolesOf(n) };
+  const young = YOUNG.has(key), ban = [...(young ? [...(pin?.ban || []), ...YOUNGBAN] : []), ...(WRIT[key] ? ['5a', '5b', '5j', '5k', '5l', '5p'] : []), ...(pinNot[key] || [])], ctx = { who: shallow || n.hailed ? null : whoOf(key, town), stand: rolesOf(n) };
   const ids = own.slice(), add = s => { const id = choose(rnd, s, ids, ban, ctx); if (id) ids.push(id); return id; }, none = lifeless(n);
-  const mid = rnd() < .5 ? 3 : 5; if (!none && !only) for (const s of dead ? [1, 3, 8] : [1, mid, 6]) if (!taken(s)) add(s); const coreN = ids.length;
-  const order = none || only ? [] : dead ? [2, 7, 7, 2, 7] : [2, mid === 3 ? 5 : 3, 4, 7, 5, 6, 7, 2, 7, 7].filter((s, i) => s === 7 || s === 2 || i > 3 || !taken(s));
+  const mid = rnd() < .5 ? 3 : 5; if (!none && !only) for (const s of dead ? [1, 3, 8] : young ? [1, 2, 6] : [1, mid, 6]) { if (taken(s)) continue; if (s === 8 && FIXDEATH[key]) ids.push(FIXDEATH[key]); else add(s); } const coreN = ids.length;
+  const order = none || only ? [] : dead ? [2, 7, 7, 2, 7] : young ? [7, key === 'ysa' ? 7 : 3, 7, 7] : [2, mid === 3 ? 5 : 3, 4, 7, 5, 6, 2, 7, 7].filter((s, i) => s === 7 || s === 2 || i > 3 || !taken(s));
   let made = 0; for (const s of order) { if (made >= dug) break; if (add(s)) made++; }
   const score = { fatalist: 0, grateful: 0, bitter: 0, devout: 0, striver: 0 }, W = { loss: ['fatalist', 'devout'], hunger: ['bitter'], faith: ['devout', 'devout'], debt: ['striver', 'bitter'], law: ['striver'], love: ['grateful', 'grateful'], craft: ['grateful'], war: ['fatalist', 'bitter'], magic: ['devout'], road: ['grateful'], beasts: ['grateful'], fire: ['grateful'], water: ['devout'], sea: ['fatalist'], bandits: ['bitter'], ravage: ['fatalist'] };
   for (const id of ids.slice(0, coreN)) for (const g of MOMENTS[id].tags) for (const o of W[g] || []) score[o]++;
@@ -332,4 +349,4 @@ X.hail = e => { const nec = R.sk('necro'), sp = R.sk('speech'); if (!e.npc) { if
 function deadRest(e) { const n = e.npc, ok = Math.random() * 100 < 30 + R.sk('necro') * .5 + R.sk('speech') * .4 + (trustOf(n) - 50) * .5; if (!ok) { bump(e.key, -6); return { lines: ['I cannot. I have tried. Something has hold of me, and it is not you.'] }; } R.gain?.('necro', 4); R.gain?.('speech', 2); C.kill(e, G.player); return { close: 1, toast: `${n.name} lies down. It does not get up.` }; }
 function deadServe(e) { const n = e.npc, ok = Math.random() * 100 < 10 + R.sk('necro') * .7 + R.sk('speech') * .2 + (trustOf(n) - 50) * .4; if (!ok) { bump(e.key, -8); return { lines: ['No. I served enough while I lived. I will not be made to again.'] }; } e.team = 'summon'; e.hostilePC = false; e.raised = true; e.timer = 180; e.ai = { st: 'idle', t: 0 }; R.gain?.('necro', 5); return { close: 1, toast: `${n.name} turns, and stands behind you.` }; }
 X.lifeSay = say; X.lifeChips = chips; X.lifeChipSay = chipSay; X.lifeOf = lifeOf;
-X.lifeTest = { RE, PAIRS, LINKS, pairFor, PINNED, MOMENTS, HAILED, YOUNG, rolesOf, standOf, clashOf, whoOf, deadRest, deadServe, TOWNS, BIG, LINKS, lifeOf, stOf, say, chips, townOf, known, tell };
+X.lifeTest = { EXCL, EX, pinNot, RE, PAIRS, LINKS, pairFor, PINNED, MOMENTS, HAILED, YOUNG, rolesOf, standOf, clashOf, whoOf, deadRest, deadServe, TOWNS, BIG, LINKS, lifeOf, stOf, say, chips, townOf, known, tell };
