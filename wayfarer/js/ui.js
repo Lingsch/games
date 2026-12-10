@@ -53,7 +53,7 @@ function updateBubbles(dt) {
   for (let i = toasts.length - 1; i >= 0; i--) { const t = toasts[i]; t.t -= dt; if (t.t <= 0) { t.node.remove(); toasts.splice(i, 1); } else if (t.t < .4) t.node.style.opacity = t.t / .4; }
   const w = innerWidth, h = innerHeight;
   for (let i = barks.length - 1; i >= 0; i--) { const b = barks[i]; b.t -= dt; if (b.t <= 0 || b.e.gone) { b.node.remove(); barks.splice(i, 1); continue; } _v.set(b.e.x, b.e.y + (b.e.h || 1.7) + .45, b.e.z).project(G.cam); const d = Math.hypot(b.e.x - G.player.x, b.e.z - G.player.z);
-    if (_v.z > 1 || d > 34 || G.menu) { b.node.style.display = 'none'; continue; } b.node.style.display = ''; b.node.style.left = clamp((_v.x * .5 + .5) * w, 70, w - 70) + 'px'; b.node.style.top = Math.max(40, (-_v.y * .5 + .5) * h) + 'px'; b.node.style.opacity = Math.min(1, b.t * 3); }
+    if (_v.z > 1 || d > 34 || G.menu) { b.node.style.display = 'none'; b.sx = null; continue; } b.node.style.display = ''; { const tx = clamp((_v.x * .5 + .5) * w, 70, w - 70), ty = Math.max(40, (-_v.y * .5 + .5) * h); if (b.sx == null || Math.abs(tx - b.sx) > 160 || Math.abs(ty - b.sy) > 160) { b.sx = tx; b.sy = ty; } else { const k = 1 - Math.exp(-12 * dt); b.sx += (tx - b.sx) * k; b.sy += (ty - b.sy) * k; } const px = Math.round(b.sx), py = Math.round(b.sy); if (px !== b.px || py !== b.py) { b.px = px; b.py = py; b.node.style.left = px + 'px'; b.node.style.top = py + 'px'; } } b.node.style.opacity = Math.min(1, b.t * 3); }
 }
 
 // ---------- controls ----------

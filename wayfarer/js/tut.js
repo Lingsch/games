@@ -16,9 +16,10 @@ const { flag, setFlag } = Q;
 const css = document.createElement('style'); css.textContent = `#hintc{position:fixed;left:50%;top:calc(var(--st-top,10px) + 64px);transform:translateX(-50%);max-width:min(440px,86vw);background:#fffaf0;border:2px solid var(--ink,#22343c);border-radius:14px;padding:9px 12px;box-shadow:0 4px 0 rgba(34,52,60,.25);z-index:40;font-size:14px;line-height:1.35;cursor:pointer;transition:opacity .4s}#hintc.hide{opacity:0;pointer-events:none}#hintc b{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--acc,#3b8fe6);margin-bottom:2px}#hintc small{display:block;color:var(--dim,#6a7a80);margin-top:4px;font-size:11px}`; document.head.appendChild(css);
 let box = null, q = [], showT = 0;
 const seen = () => S.hints || (S.hints = {});
-export function hint(key, title, text, force) { if (!S.world || (S.opts?.hints === false && !force) || seen()[key]) return false; seen()[key] = 1; q.push([title, text]); return true; }
+export function hint(key, title, text, force) { if (!S.world || S.opts?.hints === false || seen()[key]) return false; seen()[key] = 1; q.push([title, text]); return true; }
 X.hint = hint;
 function pump(dt) { if (!box) { box = document.createElement('div'); box.id = 'hintc'; box.className = 'hide'; box.onclick = ev => { ev.stopPropagation(); showT = 0; box.classList.add('hide'); }; addEventListener('keydown', e => { if (showT > 0 && (e.code === 'Escape' || e.code === 'Enter')) { showT = 0; box.classList.add('hide'); } }); addEventListener('mousedown', () => { if (showT > 0 && document.pointerLockElement) { showT = 0; box.classList.add('hide'); } }); document.body.appendChild(box); }
+  if (S.opts?.hints === false) { q.length = 0; if (showT > 0) { showT = 0; box.classList.add('hide'); } return; }      // switched off: the one on screen goes, and so does anything waiting
   if (showT > 0) { showT -= dt; if (showT <= 0 || G.menu) { box.classList.add('hide'); if (G.menu && showT > 0) showT = 0; } return; }
   if (q.length && !G.menu && !G.cut) { const [t, x] = q.shift(); box.innerHTML = `<b>${t}</b>${x}<small>${G.touch ? 'Tap to put this away.' : 'Click to put this away.'} Hints can be turned off under System.</small>`; box.classList.remove('hide'); showT = 11; X.sfx?.('ui'); } }
 const K = (a, b) => G.touch ? a : b;

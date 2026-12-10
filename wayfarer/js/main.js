@@ -70,6 +70,7 @@ import './wreck.js';
 import './tut.js';
 import './guide.js';
 import './marks.js';
+import './guide2.js';
 import './arrive.js';
 import './treasure.js';
 import './mayhem.js';

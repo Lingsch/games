@@ -1,0 +1,81 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 300,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + 12 * 60; wf.Gm.enterCell('vale', { x: 2, z: 6, yaw: 0 }); wf.step(10); wf.G.cell.id",
+   "expect": "wf.G.cell.id === 'vale'"
+  },
+  {
+   "js": "wf.S.hints = {}; wf.S.opts.hints = true; wf.X.hint('zz1','One','first'); wf.X.hint('zz2','Two','second'); wf.step(3); document.getElementById('hintc').className + '|' + wf.X.tutTest.q().length",
+   "expect": "!document.getElementById('hintc').classList.contains('hide') && wf.X.tutTest.q().length === 1"
+  },
+  {
+   "js": "wf.S.opts.hints = false; wf.step(3); document.getElementById('hintc').className + '|' + wf.X.tutTest.q().length",
+   "expect": "document.getElementById('hintc').classList.contains('hide') && wf.X.tutTest.q().length === 0"
+  },
+  {
+   "js": "wf.X.hint('zz3','Three','third')",
+   "expect": "wf.X.hint('zz4','Four','x') === false && wf.X.tutTest.q().length === 0"
+  },
+  {
+   "js": "wf.S.opts.hints = true; wf.X.hint('zz5','Five','fifth'); wf.step(3); document.getElementById('hintc').click(); wf.step(2); document.getElementById('hintc').className",
+   "expect": "document.getElementById('hintc').classList.contains('hide')",
+   "shot": "t163_a.png"
+  },
+  {
+   "js": "wf.R.addItem('x_alms',1); (wf.S.world.work = wf.S.world.work || {}).temple = { done: 0, job: { k: 'alms', t: 'carry', item: 'x_alms', to: 'ada', pay: 35, say: 's', log: 'Carry alms to Ada Fenner.' } }; wf.S.track = 'job_temple'; wf.step(12); JSON.stringify(wf.X.guideTest.tasks().filter(t => t.id.startsWith('job_')))",
+   "expect": "(() => { const t = wf.X.guideTest.tasks().find(t => t.id === 'job_temple'); return t && t.mark && Math.hypot(t.mark.x + 208, t.mark.z - 38) < 30; })()"
+  },
+  {
+   "js": "wf.X.whereLine('ada')",
+   "expect": "/Little Hollin/.test(wf.X.whereLine('ada')) && /west/.test(wf.X.whereLine('ada'))"
+  },
+  {
+   "js": "wf.step(12); document.getElementById('track').innerText",
+   "expect": "/Ada Fenner/.test(document.getElementById('track').innerText) && / m|km/.test(document.getElementById('track').innerText)",
+   "shot": "t163_b.png"
+  },
+  {
+   "js": "wf.S.world.work.temple.job.ok = 1; wf.R.removeItem('x_alms',1); JSON.stringify(wf.X.guideTest.tasks().find(t => t.id === 'job_temple'))",
+   "expect": "(() => { const t = wf.X.guideTest.tasks().find(t => t.id === 'job_temple'); return t && /pay/.test(t.text) && t.mark && Math.hypot(t.mark.x, t.mark.z) < 60; })()"
+  },
+  {
+   "js": "wf.S.world.work.temple.job = null; wf.S.track = 'none'; (async () => { const W = await import('/wayfarer/js/work.js'); const out = []; for (let i = 0; i < 40; i++) { wf.S.world.work.temple.job = null; wf.S.world.work.temple.last = null; const ts = wf.X.topics('maren').find(t => /Temple need hands/.test(t.q)); const a = typeof ts.a === 'function' ? ts.a() : ts.a; const j = wf.S.world.work.temple.job; if (j && j.t === 'carry') { out.push(a.join(' | '), wf.S.track); break; } } return out; })()",
+   "expect": "wf.S.track === 'job_temple'"
+  },
+  {
+   "js": "(async () => { const { Q } = await import('/wayfarer/js/quests.js'); let n = 0, hit = 0, bad = []; for (const id in Q.QD) { n++; try { if (wf.X.autoMark(id)) hit++; } catch (e) { bad.push(id + ':' + e.message); } } window.__am = { n, hit, bad }; return window.__am; })()",
+   "expect": "window.__am && window.__am.n > 50 && window.__am.bad.length === 0"
+  },
+  {
+   "js": "wf.S.quests.buns = { st: 10 }; wf.S.track = 'buns'; JSON.stringify(wf.X.guideTest.tasks().find(t => t.id === 'buns'))",
+   "expect": "(() => { const t = wf.X.guideTest.tasks().find(t => t.id === 'buns'); return !!(t && t.mark); })()"
+  },
+  {
+   "js": "(async () => { const { Q } = await import('/wayfarer/js/quests.js'); const out = {}; for (const id of ['post','folly','cellars','buns','pip','dare','redeye','ned','honey','rumours','snares','sap','queen','proof','portrait','stariron','marbles','boars','charms','whisper','venom']) { const d = Q.QD[id]; const sts = Object.keys(d.stages).map(Number).filter(s => s < 99); let m = 0; for (const s of sts) { wf.S.quests[id] = { st: s }; if (wf.X.autoMark(id)) m++; } delete wf.S.quests[id]; out[id] = m + '/' + sts.length; } window.__hm = out; return out; })()",
+   "expect": "['buns','pip','honey','sap','queen','proof','boars','venom','dare','redeye','rumours','snares','whisper','post','folly'].every(k => window.__hm[k] && window.__hm[k][0] !== '0')"
+  },
+  {
+   "js": "(() => { const e = wf.G.ents.find(e => e.npc && !e.dead); const p = wf.G.player; p.x = e.x + 2; p.z = e.z + 3; wf.G.camYaw = 0; wf.step(4); wf.X.bark(e, 'A line to say.'); const xs = []; for (let i = 0; i < 20; i++) { p.x += .12; wf.G.camYaw += .01; wf.step(1); const n = document.querySelector('#barks div'); xs.push(n ? n.style.left + ',' + n.style.top : 'none'); } window.__bx = xs; return xs; })()",
+   "expect": "window.__bx.every(s => s === 'none' || /^-?\\d+px,-?\\d+px$/.test(s))"
+  },
+  {
+   "js": "(async () => { const L = await import('/wayfarer/js/lives.js'); const e = wf.G.ents.find(e => e.npc && !e.dead && !e.npc.guard); const a = L.say(e, 'how are you'); const b = L.say(e, 'I was wondering if you could possibly tell me how a traveller might reach the old graveyard before dark'); const c = L.say(e, 'purple monkey dishwasher'); const d = L.say(e, 'were you ever in prison'); window.__tk = { a: a.lines, b: b.lines, c: c.lines, d: d && d.lines, who: e.npc.name }; return window.__tk; })()",
+   "expect": "window.__tk.a[0].length > 60 && /Graveyard/i.test(window.__tk.b.join(' ')) && window.__tk.c[0].length > 60"
+  },
+  {
+   "js": "T.errs()",
+   "expect": "T.errs().length === 0"
+  }
+ ]
+}
