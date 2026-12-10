@@ -4028,7 +4028,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `storm·35d07b`: Your blade hums. The hair on your arms stands up.
 - `storm·ef0811`: The humming stops.
 
-### talk3.js (78 lines)
+### talk3.js (113 lines)
 - `talk3·ed608f`: the salt coast
 - `talk3·98e018`: the Salt Coast
 - `talk3·521194`: the red reach
@@ -4100,6 +4100,41 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `talk3·6ca677`: The same as I told you before. If anything changes, I expect you will see it in my face before I say it.
 - `talk3·65f7df`: You have asked me that already today, and the answer has not moved. Was there something else?
 - `talk3·179253`: And it is late. You might have noticed.
+- `talk3·f3823b`: Mutton stew, the way the Wrong Cat makes it in winter, with barley in it and bread to finish the bowl. I have not found better anywhere, and I have stopped looking.
+- `talk3·d98dec`: Fresh bread, still warm, with butter and nothing else. People make a great deal of fuss over food. Give me that and I am content.
+- `talk3·fe047c`: Perch out of Dunmere, fried in a pan the same day it was caught. My mother cooked it that way, and I have never wanted it any other.
+- `talk3·f92d45`: A meat pie from the market, eaten standing up. It is not grand, but it is hot and it is honest, and it is what I look forward to at the end of a week.
+- `talk3·610138`: Apples, baked with honey when there is honey to be had. We had them at harvest when I was small. One mouthful and I am back there.
+- `talk3·21c670`: Whatever is in the pot, most days. But if I am asked to choose, a roast fowl with onions. We have it twice a year, and I think about it in between.
+- `talk3·91de0a`: I do not eat now. I remember bread, warm from the oven. I would give a great deal to taste it once more.
+- `talk3·635d99`: The dark ale at the Wrong Cat. Marta keeps it better than she lets on. One mug at the end of the day, and I am the better for it.
+- `talk3·243722`: Cider, when the apples have been good. It is sharp and it is cold, and there is nothing like it after a day in the sun.
+- `talk3·b3fede`: Water from the well, and I mean that. I have seen what drink does to people who lean on it, and I would rather keep a clear head.
+- `talk3·ed8c47`: A cup of hot milk with honey before bed. It is a child's drink, I know. I have never grown out of it, and I do not intend to.
+- `talk3·ab4747`: Nothing passes my lips now. I miss the taste of cold water more than I ever thought I could.
+- `talk3·f6b012`: Old enough to have seen the last war, and young enough to worry about the next one. I stopped counting the years some time ago.
+- `talk3·f87380`: Older than I look, or so people tell me. I was born in a hard winter, and that is as much as my mother ever said about it.
+- `talk3·58f962`: I do not rightly know. Nobody wrote it down. I count from the year of the fire, and by that reckoning I have had a fair run.
+- `talk3·17edef`: Not so old that I cannot work, and not so young that I enjoy it. Past that, I would rather not say.
+- `talk3·33a74f`: I had a number of years, once. They stopped. I do not know how many have gone by since.
+- `talk3·ac2a4a`: It will turn before the week is out. You can feel it in the air in the mornings, and the birds are keeping low. I would not plan anything out of doors.
+- `talk3·566d22`: Fair enough for the season. We have had worse, and we will have worse again. A day like this one is not to be wasted on complaining.
+- `talk3·e6d4bf`: The wind is from the north, and that never means anything good in the Vale. Keep a cloak by you if you are going far.
+- `talk3·9aede5`: I do not mind it. Rain keeps the dust down and sun dries the washing. There is something to be said for every kind of day.
+- `talk3·722ae7`: I do not feel the weather. Rain goes through me now. I used to love the smell of it on dry ground.
+- `talk3·7b280b`: I like the autumn best. The work is nearly done, the larder is full, and the light comes in low and gold across the fields. Everything else is waiting for it.
+- `talk3·2ba39f`: When the work is finished I walk down to the lake and sit a while. I do not fish, and I do not think. It is the only hour of the day that is mine.
+- `talk3·d19764`: I whittle, in the evenings. Spoons, mostly, and a bird now and then. Nobody needs them. I find that I do.
+- `talk3·d85ef4`: There is an old song about the road to Saltmarrow that my father used to sing. I hum it when I am alone. I could not tell you all the words now.
+- `talk3·978758`: I play at stones with the neighbours on a rest day. I lose more than I win. It was never about the winning.
+- `talk3·dc6f47`: There is nothing I do now for the pleasure of it. I walk. I remember. That is all there is.
+- `talk3·fb8dd6`: That is a longer story than it sounds, and not one I tell on a first asking. Ask me where I grew up, and we may come round to it.
+- `talk3·30b428`: There are people I answer to, and people who answer to me. More than that I keep for those who have earned it. I mean no offence.
+- `talk3·0308ad`: I have had family, and I have lost some of it. Get to know me a little, and I will tell you about them properly.
+- `talk3·6a7366`: There were people who were mine. I hope they are well. I do not go and look, for their sake.
+- `talk3·388642`: Find it yourself.
+- `talk3·1afd62`: That is no business of yours.
+- `talk3·c719cb`: I am not going to tell you. You have not earned so much as small talk from me.
 - `talk3·fa56d6`: Marked. It is in the talk log, under Missed.
 - `talk3·c88970`: Day ${r.d} | ${r.who} | ${r.flag ? 'MARKED' : r.miss ? 'NOT UNDERSTOOD' : 'ok'} | You: ${r.said} | Reply: ${r.reply}
 - `talk3·c0481e`: Copied. Paste it into a message.

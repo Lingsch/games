@@ -82,6 +82,10 @@
    "expect": "!wf.G.menu"
   },
   {
+   "js": "(async () => { const L = await import('/wayfarer/js/lives.js'); wf.Gm.enterCell('vale', { x: 2, z: 6, yaw: 0 }); wf.step(10); const e = wf.G.ents.find(e => e.npc && !e.dead && !e.npc.guard); wf.S.npc[e.key] = wf.S.npc[e.key] || {}; wf.S.npc[e.key].disp = 20; const qs = ['what is your favorite food', 'What is your favourite food?', 'what do you like to drink', 'how old are you', 'what do you do for fun', 'do you think it will rain', 'are you married']; const r = qs.map(q => L.say(e, q)); window.__sm = r.map(x => [!!x.miss, x.lines[0].length]); const again = L.say(e, 'what is your favorite food').lines[0]; return { who: e.npc.name, r: r.map(x => x.lines[0].slice(0, 90)), sm: window.__sm, again: again.slice(0, 40) }; })()",
+   "expect": "window.__sm.every(([m, n]) => !m && n > 60)"
+  },
+  {
    "js": "T.errs()",
    "expect": "T.errs().length === 0"
   }

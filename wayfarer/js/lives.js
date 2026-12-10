@@ -13,7 +13,7 @@ import { NPCS } from './people.js';
 import { PINNED } from './lives2.js';
 import { MOMENTS3 } from './lives3.js';
 import { MOMENTS4 } from './lives4.js';
-import { placeIn, personIn, wayTo, whereWho, howAreYou } from './talk3.js';
+import { placeIn, personIn, wayTo, whereWho, howAreYou, smallTalk } from './talk3.js';
 import { RE, PAIRS, LINKS2 } from './lives5.js';
 import * as C from './combat.js';
 
@@ -316,7 +316,7 @@ export function say(e, raw, labels = []) { const n = e.npc, text = String(raw ||
   // who, work
   if (/\b(how are you|how are things|how do you do|how have you been|how is life|hows life|how you doing|how are you doing|you well|you keeping|how goes it|how is it going)\b/.test(text) || /^(hows it going|how goes)\b/.test(text)) return howAreYou(e, L, st);
   if (/\b(who are you|your name|what are you called)\b/.test(text)) return { lines: [`${n.name}. ${n.title ? n.title + '.' : ''}`.trim(), BIG.self.a[o]] };
-  if (/\b(your work|your job|your trade|what do you do|your living|your business)\b/.test(text)) { const side = L.ids.find(id => slotOf(id) === 4); return { lines: [`${n.title || 'I get by'}. It is a living.`, ...(side ? tell(e, L, side, st) : [])] }; }
+  if (/\b(your work|your job|your trade|what do you do(?! for fun| for pleasure| when you are not| in your spare| in your free)|your living|your business)\b/.test(text)) { const side = L.ids.find(id => slotOf(id) === 4); return { lines: [`${n.title || 'I get by'}. It is a living.`, ...(side ? tell(e, L, side, st) : [])] }; }
   // the town's own history
   if (tw.kw.test(text) || /\b(history|what happened here|this town|this place|the town)\b/.test(text)) { const direct = tw.kw.test(text); st.rev.town = 1; if (!direct) return { lines: [BIG.home.a[o], tw.what] }; const c = st.asked.town = (st.asked.town || 0) + 1; if (L.side < 0) return { lines: [tw.what, 'I was not here then. I have only heard it told.'] }; if (T < 55) return { lines: [tw.what, 'Everyone here has a story about it. I keep mine.'] }; warm(e, st, 1); const own = L.ids.find(id => MOMENTS[id].tags.includes(tw.tag) && (st.rev[id] || 0) >= 2); return { lines: [(c > 1 ? AGAIN[0] : '') + tw.sides[L.side], ...(own && tw.tag === 'fire' ? ['It was the second fire of my life. I knew what the sound meant before anyone shouted.'] : own ? ['It was not the first time for me. That did not make it easier.'] : [])] }; }
   // "I need to get to the mill": a place named with somewhere to go
@@ -336,6 +336,7 @@ export function say(e, raw, labels = []) { const n = e.npc, text = String(raw ||
   for (const id in MOMENTS) if (!has(id) && !MOMENTS[id].small && !MOMENTS[id].own && MOMENTS[id].kw.test(text) && /\b(were you|did you|have you|was your|did your|is it true|you ever|were your)\b/.test(text)) return { lines: [pickBy(NOTHING, e.key, id)] };
   // a place named in passing: tell them where it is
   { const pl = placeIn(text); if (pl) return wayTo(e, pl); const who = personIn(text, n.id); if (who) return whereWho(e, who); }
+  { const sm = smallTalk(e, text, L, st); if (sm) return sm; }
   if (/^(hello|hi|good morning|good evening|greetings|well met)\b/.test(text)) return { lines: [pickBy(n.greet || ['Hello.'], e.key, text)] };
   st.miss = (st.miss || 0) + 1; return { lines: [DEFLECT[o][(st.miss - 1) % DEFLECT[o].length]], miss: 1 }; }
 // ---------- the suggestions ----------
