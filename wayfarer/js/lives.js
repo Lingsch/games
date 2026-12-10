@@ -13,6 +13,7 @@ import { NPCS } from './people.js';
 import { PINNED } from './lives2.js';
 import { MOMENTS3 } from './lives3.js';
 import { MOMENTS4 } from './lives4.js';
+import { placeIn, personIn, wayTo, whereWho, howAreYou } from './talk3.js';
 import { RE, PAIRS, LINKS2 } from './lives5.js';
 import * as C from './combat.js';
 
@@ -303,6 +304,8 @@ export function say(e, raw, labels = []) { const n = e.npc, text = String(raw ||
     st.black = dayOf(); if (speech(35, n)) { const c = 30 + (n.lvl || 5) * 4; S.gold += c; bump(e.key, -25); townTalk(n, -2); X.sfx?.('coin'); R.gain?.('speech', 4); return { lines: [`Here. ${c} coin. It is what I have.`, 'I thought better of you. That is my mistake, and I will not make it again.'] }; } bump(e.key, -15); townTalk(n, -3); return { lines: ['No. Tell them. I have been afraid of that for years and I am tired of it.', 'Now get out of my sight.'] }; }
   if (/\b(kill you|hurt you|threaten|break your|or i will)\b/.test(text)) { bump(e.key, -10); townTalk(n, -2); if (speech(25, n) && !st.thr) { st.thr = dayOf(); const mm = L.core.find(id => !(st.rev[id] >= 2)); return { lines: ['All right. All right. Ask what you want.', ...(mm ? tell(e, L, mm, st, 2) : []), 'People will hear how you got that.'] }; } return { lines: [n.guard || n.fight ? 'Try it.' : 'I will call the Watch. I mean it.'] }; }
   if (/\b(fool|idiot|stupid|ugly|hate you|worthless|coward|shut up)\b/.test(text)) { bump(e.key, -6); townTalk(n, -1); return { lines: [pickBy(['There was no call for that.', 'I see. Is that everything?', 'People told me you were civil. I will tell them otherwise.'], e.key, text)] }; }
+  // the way to a place or a person
+  if (/\b(where|whereabouts|how do i get|how do i find|how far|which way|way to|directions?|find|get to|is there a)\b/.test(text)) { const who = personIn(text, n.id), pl = placeIn(text); if (who && (!pl || /\b(where is|wheres|find)\b/.test(text))) return whereWho(e, who); if (pl) return wayTo(e, pl); if (who) return whereWho(e, who); if (/^where\b/.test(text) && text.split(' ').length <= 3) return { lines: ['Where is what?'] }; }
   // someone else in town
   { const who = whoIn(text, n); if (who) { const WL = lifeOf(who.id), cand = WL.core.filter(id => MOMENTS[id].g), id = cand.find(x => MOMENTS[x].own && !(known()[who.id] || {})[x]) || cand[hashS(e.key + who.id) % cand.length]; if (T < 45) return { lines: [`${who.name}? Ask ${firstName(who)}. I do not talk about my neighbours to people I do not know.`] };
       const c = st.asked['w' + who.id] = (st.asked['w' + who.id] || 0) + 1; if (c > 1) return { lines: [`I have said what I know about ${firstName(who)}. More than I should have.`] }; (known()[who.id] = known()[who.id] || {})[id] = 1; const fam = hashS(e.key + '|' + who.id) % 9 === 0 || hashS(who.id + '|' + e.key) % 9 === 0; return { lines: [`${who.name}. ${fam ? 'We are kin, on my mother\'s side, so I will say this once.' : 'I will tell you what everyone knows.'}`, MOMENTS[id].g, WL.lieOn === id ? `You will hear it told differently by ${firstName(who)}.` : 'Do not say you had it from me.'] }; } }
@@ -311,10 +314,13 @@ export function say(e, raw, labels = []) { const n = e.npc, text = String(raw ||
   // what they know of you
   if (/\b(about me|know of me|think of me|remember me|what did i tell)\b/.test(text)) { if (!st.said.length) return { lines: ['I know your name, and what people say. You have told me nothing of yourself.'] }; return { lines: ['You told me this:', ...st.said.map(s => `"${s}"`), T >= 55 ? 'I have not forgotten it.' : 'Whether it is true, I could not say.'] }; }
   // who, work
+  if (/\b(how are you|how are things|how do you do|how have you been|how is life|hows life|how you doing|how are you doing|you well|you keeping|how goes it|how is it going)\b/.test(text) || /^(hows it going|how goes)\b/.test(text)) return howAreYou(e, L, st);
   if (/\b(who are you|your name|what are you called)\b/.test(text)) return { lines: [`${n.name}. ${n.title ? n.title + '.' : ''}`.trim(), BIG.self.a[o]] };
   if (/\b(your work|your job|your trade|what do you do|your living|your business)\b/.test(text)) { const side = L.ids.find(id => slotOf(id) === 4); return { lines: [`${n.title || 'I get by'}. It is a living.`, ...(side ? tell(e, L, side, st) : [])] }; }
   // the town's own history
   if (tw.kw.test(text) || /\b(history|what happened here|this town|this place|the town)\b/.test(text)) { const direct = tw.kw.test(text); st.rev.town = 1; if (!direct) return { lines: [BIG.home.a[o], tw.what] }; const c = st.asked.town = (st.asked.town || 0) + 1; if (L.side < 0) return { lines: [tw.what, 'I was not here then. I have only heard it told.'] }; if (T < 55) return { lines: [tw.what, 'Everyone here has a story about it. I keep mine.'] }; warm(e, st, 1); const own = L.ids.find(id => MOMENTS[id].tags.includes(tw.tag) && (st.rev[id] || 0) >= 2); return { lines: [(c > 1 ? AGAIN[0] : '') + tw.sides[L.side], ...(own && tw.tag === 'fire' ? ['It was the second fire of my life. I knew what the sound meant before anyone shouted.'] : own ? ['It was not the first time for me. That did not make it easier.'] : [])] }; }
+  // "I need to get to the mill": a place named with somewhere to go
+  if (/\b(go|get|going|looking for|need|heading|reach|visit|lost)\b/.test(text)) { const pl = placeIn(text); if (pl) return wayTo(e, pl); }
   // telling them about yourself
   if (/^(i |im |i am |my |when i )/.test(text) && text.split(' ').length >= 4 && !/\b(you|your)\b|\?/.test(text)) { const t0 = String(raw).trim().slice(0, 140); if (!st.said.includes(t0)) { st.said.push(t0); if (st.said.length > 4) st.said.shift(); warm(e, st, 2); } return { lines: [pickBy(o === 'bitter' ? ['So you say. I will remember it.', 'Everyone has a story. I have heard yours now.'] : ['I will remember that.', 'Thank you for telling me. Not everyone would.', 'I did not know that about you.'], e.key, t0), ...(T >= 50 && L.core.some(id => !(st.rev[id] >= 2)) ? ['Since you have told me something:', ...tell(e, L, L.core.find(id => !(st.rev[id] >= 2)), st)] : [])] }; }
   // go on: make more of the life
@@ -326,12 +332,15 @@ export function say(e, raw, labels = []) { const n = e.npc, text = String(raw ||
   // the big questions
   for (const k in BIG) if (BIG[k].kw.test(text)) { const c = st.asked['b' + k] = (st.asked['b' + k] || 0) + 1; return { lines: [(c > 1 ? AGAIN[Math.min(c - 2, 2)] : '') + BIG[k].a[o]] }; }
   // a subject from somebody else's life: they have no such thing
-  for (const id in MOMENTS) if (!has(id) && !MOMENTS[id].small && !MOMENTS[id].own && MOMENTS[id].kw.test(text) && /\b(you|your)\b/.test(text)) return { lines: [pickBy(NOTHING, e.key, id)] };
+  // asked straight out whether something happened to them that did not
+  for (const id in MOMENTS) if (!has(id) && !MOMENTS[id].small && !MOMENTS[id].own && MOMENTS[id].kw.test(text) && /\b(were you|did you|have you|was your|did your|is it true|you ever|were your)\b/.test(text)) return { lines: [pickBy(NOTHING, e.key, id)] };
+  // a place named in passing: tell them where it is
+  { const pl = placeIn(text); if (pl) return wayTo(e, pl); const who = personIn(text, n.id); if (who) return whereWho(e, who); }
   if (/^(hello|hi|good morning|good evening|greetings|well met)\b/.test(text)) return { lines: [pickBy(n.greet || ['Hello.'], e.key, text)] };
   st.miss = (st.miss || 0) + 1; return { lines: [DEFLECT[o][(st.miss - 1) % DEFLECT[o].length]], miss: 1 }; }
 // ---------- the suggestions ----------
 export function chips(e) { const n = e.npc; if (!n) return []; const L = lifeOf(e.key), st = stOf(e.key), K = known()[e.key] || {}, T = trustOf(n), tw = TOWNS[L.town], out = [];
-  out.push({ t: L.dead ? 'Who were you?' : 'Who are you?', say: 'who are you' }); if (L.dead && !L.none) out.push({ t: 'How you died', say: 'how did you die' }); if (n.hailed) { out.push({ t: 'You can rest now', say: 'you can rest now' }); out.push({ t: 'Rise and follow me', say: 'rise and follow me' }); } if (!L.none) out.push({ t: 'Where you grew up', say: 'where did you grow up' });
+  out.push({ t: L.dead ? 'Who were you?' : 'Who are you?', say: 'who are you' }); out.push({ t: 'How are you?', say: 'how are you' }); if (L.dead && !L.none) out.push({ t: 'How you died', say: 'how did you die' }); if (n.hailed) { out.push({ t: 'You can rest now', say: 'you can rest now' }); out.push({ t: 'Rise and follow me', say: 'rise and follow me' }); } if (!L.none) out.push({ t: 'Where you grew up', say: 'where did you grow up' });
   if (T >= 58 && !L.none && Object.keys(st.rev).length) out.push({ t: 'Go on', say: 'tell me more' });
   { let np = 0; for (const a of L.ids) for (const b of L.ids) { if (np >= 2 || a >= b || !((st.rev[a] || 0) >= 2 && (st.rev[b] || 0) >= 2)) continue; const k = pairKey(a, b); if (k && !st.rev['p' + k]) { const [x, y] = k.split('|'); out.push({ t: `${MOMENTS[x].chip}, and ${MOMENTS[y].chip.charAt(0).toLowerCase() + MOMENTS[y].chip.slice(1)}`, say: 'p:' + k }); np++; } } }
   for (const c of X.lifeExtraChips?.(e) || []) out.push(c);

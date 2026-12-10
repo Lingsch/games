@@ -216,10 +216,12 @@ export function disposeModel(m) { m.root.traverse(o => { if (o.isMesh) { o.geome
 const key = (u, ks) => { if (u <= ks[0][0]) return ks[0][1]; for (let i = 1; i < ks.length; i++) if (u <= ks[i][0]) { const a = ks[i - 1], b = ks[i], t = (u - a[0]) / (b[0] - a[0]); return a[1] + (b[1] - a[1]) * (t * t * (3 - 2 * t)); } return ks[ks.length - 1][1]; };
 // each attack: bone → [ [rx keys], [ry keys], [rz keys] ] over u = 0..1
 export const ATTACKS = {
+  // wR is the wrist: how the weapon sits in the hand. At rest it stands across the fist (.46 of a half turn); a thrust
+  // turns it to point along the arm, so a spear or a blade stabs instead of being waved upright; a chop tips the head down.
   slash1: { spine: [[[0, 0], [.3, -.1], [.55, .2], [1, 0]], [[0, 0], [.3, -.7], [.55, .75], [1, 0]], null], armR: [[[0, -.3], [.3, .2], [.55, -1.5], [1, -.3]], null, [[0, 0], [.3, -1.35], [.55, .5], [1, 0]]], foreR: [[[0, -.3], [.3, -1.2], [.55, -.1], [1, -.3]], null, null] },
   slash2: { spine: [[[0, 0], [.55, .15], [1, 0]], [[0, 0], [.3, .7], [.55, -.7], [1, 0]], null], armR: [[[0, -.3], [.3, -1.3], [.55, -1.35], [1, -.3]], null, [[0, 0], [.3, .75], [.55, -1.3], [1, 0]]], foreR: [[[0, -.3], [.3, -1.1], [.55, -.1], [1, -.3]], null, null] },
-  chop: { spine: [[[0, 0], [.35, -.28], [.6, .42], [1, 0]], null, null], armR: [[[0, -.3], [.35, -2.95], [.6, -.75], [1, -.3]], null, [[0, 0], [.35, -.2], [1, 0]]], foreR: [[[0, -.3], [.35, -.7], [.6, -.05], [1, -.3]], null, null] },
-  thrust: { spine: [[[0, 0], [.35, -.1], [.6, .3], [1, 0]], [[0, 0], [.35, -.5], [.6, .35], [1, 0]], null], armR: [[[0, -.3], [.35, .45], [.6, -1.55], [1, -.3]], null, [[0, 0], [.35, -.3], [.6, .1], [1, 0]]], foreR: [[[0, -.3], [.35, -1.7], [.6, -.02], [1, -.3]], null, null] },
+  chop: { spine: [[[0, 0], [.35, -.28], [.6, .42], [1, 0]], null, null], armR: [[[0, -.3], [.35, -2.95], [.6, -.75], [1, -.3]], null, [[0, 0], [.35, -.2], [1, 0]]], foreR: [[[0, -.3], [.35, -.7], [.6, -.05], [1, -.3]], null, null], wR: [[[0, Math.PI * .46], [.35, Math.PI * .38], [.6, Math.PI * .66], [1, Math.PI * .46]], null, null] },
+  thrust: { spine: [[[0, 0], [.35, -.1], [.6, .3], [1, 0]], [[0, 0], [.35, -.5], [.6, .35], [1, 0]], null], armR: [[[0, -.3], [.35, .45], [.6, -1.55], [1, -.3]], null, [[0, 0], [.35, -.3], [.6, .1], [1, 0]]], foreR: [[[0, -.3], [.35, -1.7], [.6, -.02], [1, -.3]], null, null], wR: [[[0, Math.PI * .46], [.3, Math.PI * .7], [.55, Math.PI * .98], [.8, Math.PI * .98], [1, Math.PI * .46]], null, null] },
   punchL: { spine: [null, [[0, 0], [.35, .4], [.6, -.45], [1, 0]], null], armL: [[[0, -.3], [.35, .3], [.6, -1.55], [1, -.3]], null, null], foreL: [[[0, -.9], [.35, -1.8], [.6, -.05], [1, -.9]], null, null] },
   cast: { spine: [null, [[0, 0], [.4, .35], [.65, -.3], [1, 0]], null], armL: [[[0, -.3], [.4, .2], [.65, -1.6], [1, -.3]], null, [[0, 0], [.4, .5], [.65, 0], [1, 0]]], foreL: [[[0, -.3], [.4, -1.6], [.65, -.05], [1, -.3]], null, null] },
   castSelf: { spine: [[[0, 0], [.5, -.2], [1, 0]], null, null], armL: [[[0, -.3], [.5, -2.6], [1, -.3]], null, [[0, 0], [.5, .5], [1, 0]]], armR: [[[0, -.3], [.5, -2.6], [1, -.3]], null, [[0, 0], [.5, -.5], [1, 0]]] },
@@ -227,7 +229,7 @@ export const ATTACKS = {
   pickup: { spine: [[[0, 0], [.5, .9], [1, 0]], null, null], armR: [[[0, -.3], [.5, -1.3], [1, -.3]], null, null] },
   upper: { spine: [[[0, 0], [.3, .35], [.6, -.35], [1, 0]], [[0, 0], [.3, -.4], [.6, .3], [1, 0]], null], armR: [[[0, -.3], [.3, .6], [.6, -2.8], [1, -.3]], null, [[0, 0], [.3, -.3], [.6, .1], [1, 0]]], foreR: [[[0, -.3], [.3, -.4], [.6, -.9], [1, -.3]], null, null] },
   sweep: { spine: [[[0, 0], [.3, .35], [.6, .4], [1, 0]], [[0, 0], [.3, -1.05], [.62, 1.05], [1, 0]], null], armR: [[[0, -.3], [.3, -.7], [.62, -.95], [1, -.3]], null, [[0, 0], [.3, -1.5], [.62, .9], [1, 0]]], foreR: [[[0, -.3], [.3, -.5], [.62, -.05], [1, -.3]], null, null] },
-  slam: { spine: [[[0, 0], [.4, -.45], [.62, .75], [1, 0]], null, null], armR: [[[0, -.3], [.4, -3.05], [.62, -.55], [1, -.3]], null, [[0, 0], [.4, -.25], [1, 0]]], foreR: [[[0, -.3], [.4, -.5], [.62, -.05], [1, -.3]], null, null], armL: [[[0, -.3], [.4, -3.0], [.62, -.6], [1, -.3]], null, [[0, 0], [.4, .3], [1, 0]]], foreL: [[[0, -.3], [.4, -.5], [.62, -.05], [1, -.3]], null, null] },
+  slam: { spine: [[[0, 0], [.4, -.45], [.62, .75], [1, 0]], null, null], armR: [[[0, -.3], [.4, -3.05], [.62, -.55], [1, -.3]], null, [[0, 0], [.4, -.25], [1, 0]]], foreR: [[[0, -.3], [.4, -.5], [.62, -.05], [1, -.3]], null, null], armL: [[[0, -.3], [.4, -3.0], [.62, -.6], [1, -.3]], null, [[0, 0], [.4, .3], [1, 0]]], foreL: [[[0, -.3], [.4, -.5], [.62, -.05], [1, -.3]], null, null], wR: [[[0, Math.PI * .46], [.4, Math.PI * .38], [.62, Math.PI * .7], [1, Math.PI * .46]], null, null] },
   roll: {},
 };
 const Z3 = [0, 0, 0];
@@ -303,7 +305,7 @@ export function animate(m, dt, st) {
   if (st.talk) { const k = Math.sin(p.t * 2.6); T.armR = [-.45 + k * .15, 0, -.25]; T.foreR = [-1.25 + Math.sin(p.t * 3.7) * .25, 0, 0]; T.head[0] += Math.sin(p.t * 3.1) * .04; T.head[2] = Math.sin(p.t * 1.3) * .05; }
   if (st.block) { if (m.gear.shield) { T.armL = [-1.2, 0, -.25]; T.foreL = [-1.05, 0, 0]; } else { T.armR = [-1.25, 0, .55]; T.foreR = [-1.2, 0, 0]; T.armL = [-1.0, 0, -.3]; T.foreL = [-1.3, 0, 0]; } T.spine[0] += .1; by -= .04; }
   if (st.aim > 0 && m.bow) { T.spine[1] = .45; T.head[1] = -.4; T.armL = [-1.5, 0, .25]; T.foreL = [-.05, 0, 0]; T.armR = [-1.4, 0, -.2]; T.foreR = [-.5 - st.aim * 1.5, 0, 0]; }
-  let rate = 13;
+  let rate = 13; if (B.wR) T.wR = [Math.PI * .46, 0, 0];
   if (st.act && ATTACKS[st.act.name]) { const a = ATTACKS[st.act.name], u = st.act.u; rate = 30;
     for (const b in a) { const ks = a[b], cur = T[b] ? T[b].slice() : [0, 0, 0]; for (let i = 0; i < 3; i++) if (ks[i]) cur[i] = key(u, ks[i]); T[b] = cur; }
     if (st.act.name === 'roll' && (st.act.dir === 'left' || st.act.dir === 'right')) { const k = Math.sin(u * Math.PI), sg = st.act.dir === 'left' ? 1 : -1; by = .45 * k; brz = sg * .55 * k; for (const q of ['legL', 'legR']) T[q] = [-.9 * k, 0, 0]; for (const q of ['shinL', 'shinR']) T[q] = [1.3 * k, 0, 0]; T.armL = [0, 0, 1.1 * k]; T.armR = [0, 0, -1.1 * k]; }

@@ -18,7 +18,7 @@ let box = null, q = [], showT = 0;
 const seen = () => S.hints || (S.hints = {});
 export function hint(key, title, text, force) { if (!S.world || (S.opts?.hints === false && !force) || seen()[key]) return false; seen()[key] = 1; q.push([title, text]); return true; }
 X.hint = hint;
-function pump(dt) { if (!box) { box = document.createElement('div'); box.id = 'hintc'; box.className = 'hide'; box.onclick = () => { showT = 0; }; document.body.appendChild(box); }
+function pump(dt) { if (!box) { box = document.createElement('div'); box.id = 'hintc'; box.className = 'hide'; box.onclick = ev => { ev.stopPropagation(); showT = 0; box.classList.add('hide'); }; addEventListener('keydown', e => { if (showT > 0 && (e.code === 'Escape' || e.code === 'Enter')) { showT = 0; box.classList.add('hide'); } }); addEventListener('mousedown', () => { if (showT > 0 && document.pointerLockElement) { showT = 0; box.classList.add('hide'); } }); document.body.appendChild(box); }
   if (showT > 0) { showT -= dt; if (showT <= 0 || G.menu) { box.classList.add('hide'); if (G.menu && showT > 0) showT = 0; } return; }
   if (q.length && !G.menu && !G.cut) { const [t, x] = q.shift(); box.innerHTML = `<b>${t}</b>${x}<small>${G.touch ? 'Tap to put this away.' : 'Click to put this away.'} Hints can be turned off under System.</small>`; box.classList.remove('hide'); showT = 11; X.sfx?.('ui'); } }
 const K = (a, b) => G.touch ? a : b;

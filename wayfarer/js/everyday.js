@@ -32,11 +32,12 @@ X.stand = () => { const p = G.player, o = p.seat; if (!o) return; p.seat = null;
 // a meal sitting down does more good
 { const a0 = X.ate; X.ate = d => { a0?.(d); const p = G.player; if (p?.seat && d.type === 'food') { R.applyFx(p, ['wellfed', 10, 900]); if (S.world.flags.mealDay !== dayOf()) { S.world.flags.mealDay = dayOf(); X.toast?.('A proper sit-down meal. You feel the better for it.'); } } }; }
 // ---------- gestures ----------
-export const GESTURES = [['wave', 'Wave', 'hand', 2.2], ['bow', 'Bow', 'speech', 1.9], ['point', 'Point', 'arrow', 2], ['shrug', 'Shrug', 'knot', 1.5], ['cheer', 'Cheer', 'star', 2.2], ['lean', 'Lean', 'sneak', 0], ['ground', 'Sit on the ground', 'jump', 0]];
+export const GESTURES = [['wave', 'Wave', 'hand', 2.2], ['bow', 'Bow', 'speech', 1.9], ['point', 'Point', 'arrow', 2], ['shrug', 'Shrug', 'knot', 1.5], ['cheer', 'Cheer', 'star', 2.2], ['lean', 'Lean', 'sneak', 0], ['ground', 'Sit on the ground', 'jump', 0], ['sheath', 'Sheathe or draw', 'sword', 0]];
 const SAYS = { wave: ['Hello.', 'Morning.', 'Do I know you?', 'Yes, hello.'], bow: ['Very proper.', 'Hm. Manners.', 'Oh, there is no need for that.'], point: ['What? What is it?', 'I do not see anything.', 'Rude to point.'],
   shrug: ['Me neither.', 'That is how it goes.'], cheer: ['Steady on.', 'Good news, is it?', 'Somebody is happy.'] };
 const KIDS = ['pip', 'gilly', 'brin', 'fiddler'];
 export function gesture(k) {
+  if (k === 'sheath') { X.sheath?.(); return; }
   const p = G.player, g = GESTURES.find(x => x[0] === k); if (!g || p.ride || p.boat || p.swim || G.busk || G.crow || p.dead) return false; if (p.seat) X.stand();
   p.gesture = { name: k, t: g[3] || 1e9 }; S.stats.gestures = (S.stats.gestures || 0) + 1; if (!SAYS[k]) return true;
   const e = G.ents.filter(q => q.t === 'npc' && !q.dead && !q.asleep && !q.hostilePC && !q.ai?.tgt && Math.hypot(q.x - p.x, q.z - p.z) < 9).sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z))[0];

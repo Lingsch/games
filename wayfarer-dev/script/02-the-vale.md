@@ -3219,10 +3219,11 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `economy·b1eede` lines: It is yours. Come and ask for your money. I will not bring it round.
 - `economy·21b457`: ${owed(k)} coin since you last asked.
 
-### everyday.js (22 lines)
+### everyday.js (23 lines)
 - `everyday·1f0dc4`: Somebody is sitting there.
 - `everyday·a6a99c`: A proper sit-down meal. You feel the better for it.
 - `everyday·5cb586`: Sit on the ground
+- `everyday·49eebc`: Sheathe or draw
 - `everyday·0f8864`: Do I know you?
 - `everyday·def90a` bow: Very proper.
 - `everyday·281c1b`: Oh, there is no need for that.
@@ -3265,8 +3266,10 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `fallen·f634b5`: The Many-Headed Titan. All of him.
 - `fallen·93cc30`: The ground shakes. Something big is close.
 
-### game.js (88 lines)
+### game.js (90 lines)
 - `game·fb81b0`: ${e.name} travels with me now.
+- `game·c353a3`: Weapon put away.
+- `game·b980a1`: Weapon drawn.
 - `game·7f4cf8`: You reel in.
 - `game·caed91`: Thursday does not swim.
 - `game·edfa1f`: Your arms give out.
@@ -3875,7 +3878,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `rules·c21886`: It smells of ${EFFECTS[f].n.toLowerCase()}, and of failure.
 - `rules·de57bd`: Journal updated
 
-### screens.js (102 lines)
+### screens.js (103 lines)
 - `screens·cbd51e`: That save would not open.
 - `screens·f306aa` title: Three journeys already
 - `screens·0a1e21` foot: <button data-a="close">Never mind</button>
@@ -3922,6 +3925,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `screens·fd203c`: To the title
 - `screens·9fd56b`: I know what you did. Make it quick.
 - `screens·51a7d7`: #modal .chips button
+- `screens·79d787`: (did what the button does)
 - `screens·2412a9`: ${icon('bed')} A bed for the night (${n.inn})
 - `screens·b0db00` lines: You have paid. Upstairs, any bed with a red blanket.
 - `screens·5e2a30` lines: Ten coin. You have fewer than ten coin.
@@ -4012,6 +4016,84 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `storm·35d07b`: Your blade hums. The hair on your arms stands up.
 - `storm·ef0811`: The humming stops.
 
+### talk3.js (76 lines)
+- `talk3·ed608f`: the salt coast
+- `talk3·98e018`: the Salt Coast
+- `talk3·521194`: the red reach
+- `talk3·f17135`: the Red Reach
+- `talk3·e3d035`: the thornwild
+- `talk3·35e430`: the Thornwild
+- `talk3·8f4289`: the cinderlands
+- `talk3·9a5689`: the Cinderlands
+- `talk3·54abd4`: the north gate
+- `talk3·37d0e9`: the North Gate
+- `talk3·4c6877`: the north pass
+- `talk3·346153`: the square in Halwick
+- `talk3·6b1492`: general goods
+- `talk3·87f4e8`: guild office
+- `talk3·804204`: harrons tower
+- `talk3·8a73f1`: little hollin
+- `talk3·6feac7` stones: standing stones
+- `talk3·c4c074`: raiders camp
+- `talk3·f7ac3f`: old workings
+- `talk3·dd0ee5` islet: pearlers rock
+- `talk3·cb8d7a` beastgraves: beast graves
+- `talk3·896055`: The cellars under the Wrong Cat
+- `talk3·fea3c2`: the market below
+- `talk3·d3a92e`: black market
+- `talk3·fbb7a1`: under the inn
+- `talk3·04f791`: Right here. You are standing in it, near enough.
+- `talk3·8eded8`: a short walk
+- `talk3·385a5a`: a good way, ${Math.round(d / 50) * 50} paces or so
+- `talk3·38512c`: days off, on the road
+- `talk3·9ae2b4`: ${DIRS[i][0].toUpperCase() + DIRS[i].slice(1)} of here, ${far}.
+- `talk3·388642`: Find it yourself.
+- `talk3·b3f70d`: Ask someone who likes you.
+- `talk3·233065`: I am not your map.
+- `talk3·f0f915`: I have never been. Somewhere past the passes, they say. I would ask someone who has.
+- `talk3·f93b08`: I could not tell you. I have not been further than the market in years.
+- `talk3·10559e`: I have heard the name. That is all I have.
+- `talk3·a0288b`: Never heard of it.
+- `talk3·48e621`: There is no such place, that I know of.
+- `talk3·5e223a`: You have been listening to the wrong people.
+- `talk3·310f16`: Mind how you go.
+- `talk3·735d6c`: You cannot miss it, though people do.
+- `talk3·5fb65b`: Keep to the road and you will not go wrong.
+- `talk3·b3edb9` toast: The compass is following the way to ${p.name}.
+- `talk3·8c09c2` lines: You are talking to me. I am here.
+- `talk3·bf77c1` lines: ${o.name}? Not about, these days. I could not say where.
+- `talk3·80e0d8` lines: ${o.name}? Somewhere about. I do not keep track of people.
+- `talk3·0f3073`: At this hour? ${bn}, most likely. ${way(from, at)}
+- `talk3·2f4396`: At this hour? Out and about. ${way(from, at)}
+- `talk3·476b2c` toast: The compass is following the way to ${o.name}.
+- `talk3·9d9df9` fatalist: Still here. That is the most anyone can say.
+- `talk3·1ec0ad`: Same as yesterday. I expect tomorrow will be the same as well.
+- `talk3·d9b4cf`: I get up. I do the work. It will do.
+- `talk3·4a1d7f` grateful: Well enough, thank you. Better than I have any right to be.
+- `talk3·19715e`: Not bad at all. Thank you for asking. Not many do.
+- `talk3·dfc637`: Good. Tired, but good.
+- `talk3·1db9c6` bitter: How do you think?
+- `talk3·c54eb4`: No worse than usual. That is not saying much.
+- `talk3·438e86`: You do not want to know, and I do not want to tell you.
+- `talk3·d73a9d` devout: I am at peace, most days. Today is one of the days.
+- `talk3·1a2f7f`: Well, by the grace of the Four.
+- `talk3·6c5b67`: Better for being asked. Thank you.
+- `talk3·49e5a4` striver: Busy. Doing well out of it, mind.
+- `talk3·ba32de`: Could be better. Will be, soon.
+- `talk3·dcca0c`: Well enough to be getting on with. What do you need?
+- `talk3·930635`: How am I? I am dead. Ask me something else.
+- `talk3·861ea1`: Cold. It does not go away.
+- `talk3·99d199`: Better than I was. Worse than I was before that.
+- `talk3·458bb0` lines: No different from when you last asked.
+- `talk3·179253`: And it is late. You might have noticed.
+- `talk3·fa56d6`: Marked. It is in the talk log, under Missed.
+- `talk3·c88970`: Day ${r.d} | ${r.who} | ${r.flag ? 'MARKED' : r.miss ? 'NOT UNDERSTOOD' : 'ok'} | You: ${r.said} | Reply: ${r.reply}
+- `talk3·c0481e`: Copied. Paste it into a message.
+- `talk3·204c38`: Could not copy here.
+- `talk3·3db425`: Talk log cleared.
+- `talk3·7067e1` name: The way to ${d.name}
+- `talk3·a6ed29` text: The way to ${d.name}, as I was told it
+
 ### throwstick.js (1 lines)
 - `throwstick·c26f81`: Not from there.
 
@@ -4053,7 +4135,9 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `treasure·1fa50f`: Treasure maps
 - `treasure·a475c0`: The X is on your map screen, and the line under the compass can follow it. It marks a mound of soft earth. A shovel opens it.
 
-### ui.js (30 lines)
+### ui.js (32 lines)
+- `ui·1f4fa9`: Something Written
+- `ui·a9a28d` foot: <button data-a="close">Put it down</button>
 - `ui·7114c5` hollin: Little Hollin
 - `ui·770787` graveyard: The Old Graveyard
 - `ui·352073` raid: The Gilt Camp

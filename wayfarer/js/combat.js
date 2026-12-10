@@ -130,7 +130,7 @@ export const MOVES = {
 };
 const CHARGED = { sword: MV('slash1', 1, 1.1, { spin: 1, all: 1, arc: 3.3, kb: 1.2 }), great: MV('slash2', 1.1, 1.15, { spin: 1, all: 1, arc: 3.3, kb: 1.4 }), dagger: MV('thrust', .9, 1.25, { lunge: 9 }), axe: MV('slam', 1, 1.2, { stag: 1.2, brk: 1 }),
   mace: MV('upper', 1, 1.1, { stag: 1.8, kb: 1.5, brk: 1 }), hammer: MV('slam', 1.1, 1.2, { aoe: 4.2, stag: 1.4, brk: 1 }), spear: MV('thrust', 1.25, .55, { multi: [.3, .5, .7], lunge: 3, all: 1 }), staff: MV('sweep', 1, 1, { all: 1, arc: 2, kb: 2.2, stag: .6 }), fist: MV('upper', 1, 1.1, { stag: 1.2, kb: 1.6 }) };
-const DASH = MV('thrust', 1, 1.35, { lunge: 10 }), PLUNGE = MV('slam', 1.1, 1.6, { aoe: 2.4, stag: .7, plunge: 1 });
+const DASH = MV('thrust', 1, 1.35, { lunge: 10 }), DASHES = { axe: MV('chop', 1, 1.35, { lunge: 9 }), mace: MV('chop', 1, 1.35, { lunge: 9 }), hammer: MV('slam', 1.1, 1.4, { lunge: 8, aoe: 2 }), great: MV('slash1', 1, 1.35, { lunge: 9, all: 1, arc: 1.5 }) }, PLUNGE = MV('slam', 1.1, 1.6, { aoe: 2.4, stag: .7, plunge: 1 });
 const moveKey = w => !w ? 'fist' : w.twoH && (w.wtype === 'sword' || w.wtype === 'axe') ? 'great' : MOVES[w.wtype] ? w.wtype : 'sword';
 function faceFoe(p, maxD = 4.6) {
   const I = G.input, want = G.lockOn && !G.lockOn.dead ? Math.atan2(G.lockOn.x - p.x, G.lockOn.z - p.z) : (I.mx || I.my) ? p.yaw : G.camYaw + Math.PI; let best = null, bd = maxD;
@@ -138,10 +138,11 @@ function faceFoe(p, maxD = 4.6) {
   p.yaw = best ? Math.atan2(best.x - p.x, best.z - p.z) : want; return best;
 }
 function startSwing(p, power) {
+  if (S.sheathed && S.eq.weapon && !p.bound) { X.sheath?.(true); p.act = { name: 'pickup', t: 0, dur: .3, hitU: 2 }; return; }      // the first press draws it
   const w = curWeapon(), mk = moveKey(w), rune = R.weaponRune(), fl = p.flurry > 0, sp = (w?.spd || 1.35) * (rune?.[0] === 'runeSwift' ? 1 + rune[1] / 100 : 1) * (fl ? 2 : 1), cost = fl ? 0 : (4 + (w?.wt || 1) * .3) * (power ? 2.3 : 1), weak = p.st < cost;
   const list = MOVES[mk]; let mv;
   if (power) mv = CHARGED[mk]; else if (!p.grounded && !p.swim && !p.glide) { mv = PLUNGE; p.vy = Math.min(p.vy, -11); p.comboT = 0; }
-  else if (!(p.comboT > 0) && G.input.sprint && (p.an?.speed || 0) > 5.5) mv = DASH;
+  else if (!(p.comboT > 0) && G.input.sprint && (p.an?.speed || 0) > 5.5) mv = DASHES[mk] || DASH;
   else { p.combo = p.comboT > 0 ? ((p.combo || 0) + 1) % list.length : 0; mv = list[p.combo]; }
   p.st = Math.max(0, p.st - cost); if (!p.act) faceFoe(p);
   p.act = { name: mv.n, t: 0, dur: (power ? .8 : .45) * mv.dur / sp * (weak ? 1.3 : 1), hitU: power ? .56 : .5, kind: power ? 'power' : 'light', weak, slow: .45, swing: true, mv, yaw0: p.yaw, hits: mv.multi ? mv.multi.slice() : null };
