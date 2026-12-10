@@ -33,11 +33,11 @@ PYEOF
 # the live script: every written line in the game, rebuilt from the game so it is always current (wayfarer-dev/script/)
 python3 -I /home/claude/wftest/tools/dumpscript.py /home/claude/wftest/script.json > /dev/null 2>&1 && python3 /home/claude/wftest/tools/script.py /home/claude/wftest/script.json $R/wayfarer-dev/script || echo "live script not rebuilt"
 cd $R
-git add -A wayfarer games.js wayfarer-dev/script
+git add -A wayfarer games.js wayfarer-dev
 if git diff --cached --quiet; then echo "nothing to commit"; else
 git commit -q -m "$MSG
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01NrgTDVBaaSetrYCb3MwSD3"; fi
 git fetch -q --depth=50 origin main
 if ! git merge-base --is-ancestor origin/main HEAD; then echo "origin/main moved: rebasing"; git rebase origin/main || { echo "REBASE FAILED"; git rebase --abort; exit 1; }; fi
