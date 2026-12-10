@@ -43,6 +43,8 @@ export function setState(o) { for (const k of Object.keys(S)) delete S[k]; Objec
 const L = {};
 export const on = (e, f) => { (L[e] = L[e] || []).push(f); };
 export const emit = (e, ...a) => { for (const f of L[e] || []) { try { f(...a); } catch (err) { console.error('event ' + e, err); } } };
+// an animal's strike: draws back first (the warning), reaches full stretch exactly when the blow lands (h), then recovers
+export const strike = (u, h = .55) => { const a = h * .62; if (u < a) return -.35 * Math.sin(u / a * Math.PI / 2); if (u < h) { const t = (u - a) / (h - a); return -.35 + 1.35 * t * t * (3 - 2 * t); } const t = Math.min(1, (u - h) / .38); return 1 - t * t * (3 - 2 * t); };
 export const hourOf = () => (S.clock / 60) % 24;                 // S.clock counts game minutes since day 1, 00:00
 export const dayOf = () => Math.floor(S.clock / 1440) + 1;
 export const isNight = () => { const h = hourOf(); return h < 5.5 || h >= 20.5; };

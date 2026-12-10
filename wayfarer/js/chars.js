@@ -215,6 +215,7 @@ export function disposeModel(m) { m.root.traverse(o => { if (o.isMesh) { o.geome
 // ---------- animation ----------
 const key = (u, ks) => { if (u <= ks[0][0]) return ks[0][1]; for (let i = 1; i < ks.length; i++) if (u <= ks[i][0]) { const a = ks[i - 1], b = ks[i], t = (u - a[0]) / (b[0] - a[0]); return a[1] + (b[1] - a[1]) * (t * t * (3 - 2 * t)); } return ks[ks.length - 1][1]; };
 // each attack: bone → [ [rx keys], [ry keys], [rz keys] ] over u = 0..1
+const TWOH = { hammer: 1, staff: 1, shovel: 1, hoe: 1, broom: 1, pick: 1 };
 export const ATTACKS = {
   // wR is the wrist: how the weapon sits in the hand. At rest it stands across the fist (.46 of a half turn); a thrust
   // turns it to point along the arm, so a spear or a blade stabs instead of being waved upright; a chop tips the head down.
@@ -318,6 +319,8 @@ export function animate(m, dt, st) {
   if (st.sleep) { brx = -Math.PI / 2; by = (st.bedY || .45) + .1; bz = .8; T.armL = [0, 0, .25]; T.armR = [0, 0, -.25]; T.legL = [0, 0, .06]; T.legR = [0, 0, -.06]; T.shinL = Z3; T.shinR = Z3; T.spine = Z3; T.head = [0, .3, 0]; }
   if (st.look && !st.dead && !st.sleep && !st.act) { const a = clamp(st.look, -1.2, 1.2); T.head = (T.head || Z3).slice(); T.head[1] += a * .68; T.spine = (T.spine || Z3).slice(); T.spine[1] += a * .16; }      // glance at whatever has their attention
   if (m.floaty) by += .25 + Math.sin(p.t * 2) * .08;
+  // a long-hafted weapon takes both hands: the left arm follows the right onto the shaft (not while it is sheathed, or a bow)
+  if (m.mounts?.weapon && m.mounts.weapon.parent === B.wR && TWOH[m.gear?.weapon?.type] && !st.swim && !st.ride && !st.sleep && !st.sit && !st.dead && !st.work) { const a = T.armR || [-.3, 0, 0], f = T.foreR || [-.3, 0, 0]; T.armL = [a[0] * .95, a[1] || 0, (a[2] || 0) + .3]; T.foreL = [Math.min(f[0], -.4), f[1] || 0, f[2] || 0]; if (!st.act) { T.armR = [Math.min(a[0], -.55), a[1], (a[2] || 0) - .25]; T.foreR = [Math.min(f[0], -.9), f[1], f[2]]; } }
   // ease every bone toward its target
   const k = 1 - Math.exp(-rate * dt);
   for (const b in T) { const o = B[b]; if (!o) continue; const t = T[b], r = o.rotation; r.x += (t[0] - r.x) * k; r.y += (t[1] - r.y) * k; r.z += (t[2] - r.z) * k; }

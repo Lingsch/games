@@ -42,6 +42,10 @@
   },
   {
    "js": "T.key('KeyW',0);wf.step(2);1"
+  },
+  {
+   "js": "(async()=>{const C=await import('/wayfarer/js/core.js');const s=C.strike;const r={back:+s(.2,.55).toFixed(2),peak:+s(.55,.55).toFixed(2),late:+s(.95,.55).toFixed(2),early:+s(.3,.55).toFixed(2)};let mx=-9,at=0;for(let u=0;u<=1;u+=.01){const v=s(u,.55);if(v>mx){mx=v;at=u;}}r.at=+at.toFixed(2);\nconst p=wf.G.player;wf.Gm.enterCell('vale',{x:2,z:60,yaw:0});wf.step(5);CALM();const w=wf.Gm.spawnMob('wolf',p.x+2,p.z+2,{});w.hostilePC=true;w.ai.tgt=p;let saw=0;for(let i=0;i<600&&!saw;i++){GOD();wf.step(1);if(w.act&&w.ast&&w.ast.act&&w.ast.act.h)saw=w.ast.act.h;}r.wolfH=saw;wf.Gm.removeEnt(w);r.errs=T.errs();window.A4=r;return r})()",
+   "expect": "A4.back<0 && A4.peak>.99 && Math.abs(A4.at-.55)<.02 && A4.late<.2 && A4.wolfH>.5 && A4.errs.length===0"
   }
  ]
 }
