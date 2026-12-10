@@ -1113,15 +1113,17 @@ Answered by outlook: fatalist, grateful, bitter, devout, striver (someone on the
 ## Stock replies
 
 ### Turning you away
-- `stock.refuse.1` (1): I do not know you well enough for that.
-- `stock.refuse.2` (2): That is my own business.
-- `stock.refuse.3` (3): Why would I tell a stranger that?
-- `stock.refuse.4` (4): Not to you. Not yet.
+- `stock.refuse.1` (1): I do not know you well enough for that. It is not a thing I tell people I met this week. Come back when we have spoken more.
+- `stock.refuse.2` (2): That is my own business, and I keep it to myself. I mean no offence by it. Ask me something else.
+- `stock.refuse.3` (3): Why would I tell a stranger that? You may be a decent sort, but I do not know it yet, and that is not a story for people I do not know.
+- `stock.refuse.4` (4): Not to you, and not yet. Let me see what kind of person you are first. People here take their time with newcomers.
 
 ### Asked about something that never happened to them
-- `stock.nothing.1` (1): No. Nothing like that in my life.
-- `stock.nothing.2` (2): No. You have me confused with someone.
-- `stock.nothing.3` (3): That never happened to me.
+- `stock.nothing.1` (1): No. There has been nothing like that in my life, and I am glad of it. I have had other troubles. Ask me about those, if you want to know me.
+- `stock.nothing.2` (2): No. You have me confused with someone else, I think. I do not know who told you that, but it was not about me.
+- `stock.nothing.3` (3): That never happened to me. I can see why you might ask, but no. My life went another way, and I will tell you about it if you ask.
+- `stock.nothing.4` (4): No, not me. I have known people it happened to, and I would not wish it on anyone. Mine is a different story.
+- `stock.nothing.5` (5): I cannot say that it did. Whoever you heard it of, it was not me. Ask me where I grew up, or what I do, and I will tell you true.
 
 ### Asked the same thing twice (starts the line)
 - `stock.again.1` (1): As I said. 
@@ -1129,21 +1131,21 @@ Answered by outlook: fatalist, grateful, bitter, devout, striver (someone on the
 - `stock.again.3` (3): You asked me before. 
 
 ### When they cannot place what you said, by outlook
-- `stock.deflect.fatalist.1` Fatalist (1): I do not know what to say to that.
-- `stock.deflect.fatalist.2` Fatalist (2): That is not something I think about.
-- `stock.deflect.fatalist.3` Fatalist (3): Ask someone who has time to wonder.
-- `stock.deflect.grateful.1` Grateful (1): I am not sure I follow you. Say it another way?
-- `stock.deflect.grateful.2` Grateful (2): I wish I had an answer for you.
-- `stock.deflect.grateful.3` Grateful (3): That is beyond me. I am sorry.
-- `stock.deflect.bitter.1` Bitter (1): Why do you want to know?
-- `stock.deflect.bitter.2` Bitter (2): I am not here to be questioned.
-- `stock.deflect.bitter.3` Bitter (3): Is there something you came for?
-- `stock.deflect.devout.1` Devout (1): That is not for me to say.
-- `stock.deflect.devout.2` Devout (2): I would have to think on that, and pray on it.
-- `stock.deflect.devout.3` Devout (3): I have no answer. Perhaps there is none.
-- `stock.deflect.striver.1` Striver (1): I do not see how that concerns either of us.
-- `stock.deflect.striver.2` Striver (2): Let us keep to business.
-- `stock.deflect.striver.3` Striver (3): I have work waiting. What do you need?
+- `stock.deflect.fatalist.1` Fatalist (1): I do not know what to say to that. It is not a thing I have ever had to put into words. Ask me about the town, or my work, or where something is.
+- `stock.deflect.fatalist.2` Fatalist (2): That is not something I think about. I think about today and what it needs from me. Ask me something nearer to hand.
+- `stock.deflect.fatalist.3` Fatalist (3): Ask someone who has time to wonder about such things. I can tell you who I am, how I am keeping, or the way to anywhere in the Vale.
+- `stock.deflect.grateful.1` Grateful (1): I am not sure I follow you. Could you say it another way? I would like to help if I can. Ask me about myself, or this place, or where to find someone.
+- `stock.deflect.grateful.2` Grateful (2): I wish I had an answer for you, and I do not. If it is a person or a place you are after, name it and I will tell you what I know.
+- `stock.deflect.grateful.3` Grateful (3): That is beyond me, and I am sorry for it. I know this town and the people in it. Ask me about those and I will do better.
+- `stock.deflect.bitter.1` Bitter (1): Why do you want to know that? I do not see what it has to do with me. If you want a place or a person, name them. Otherwise say what you came for.
+- `stock.deflect.bitter.2` Bitter (2): I am not here to be questioned by anyone who walks up. Ask me something plain, like where a thing is, and you may get a plain answer.
+- `stock.deflect.bitter.3` Bitter (3): Is there something you came for? Because I did not follow that, and I have no patience for riddles. Say it straight.
+- `stock.deflect.devout.1` Devout (1): That is not for me to say. Some questions belong to the Four and not to the people who serve them. Ask me about the town, or about my own life, and I can answer.
+- `stock.deflect.devout.2` Devout (2): I would have to think on that, and pray on it, before I gave you an answer worth having. Ask me something simpler in the meantime.
+- `stock.deflect.devout.3` Devout (3): I have no answer for that. Perhaps there is none to be had. If you are looking for a person or a place, though, I can help you there.
+- `stock.deflect.striver.1` Striver (1): I do not see how that concerns either of us. Tell me what you need: a name, a place, the news. Those I can give you quickly.
+- `stock.deflect.striver.2` Striver (2): Let us keep to business. I did not follow what you meant, and I would rather not guess at it. Ask me where something is, or what I do.
+- `stock.deflect.striver.3` Striver (3): I have work waiting, and I did not understand the question. Put it another way, or ask me about the town. What do you need?
 
 ### The line that closes a secret, by what it cuts across
 - `stock.frame.vow` Someone sworn to a faith: None of that is permitted to me. You understand what I am telling you.

@@ -3361,6 +3361,17 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 ### grades.js (1 lines)
 - `grades·7c9367`: It comes out ${GRADES[g][0].toLowerCase()}.
 
+### guide2.js (9 lines)
+- `guide2·b9850b` name: Work for ${w.n}
+- `guide2·22a0cf`: Done. ${NPCS[w.boss]?.name || 'They'} will pay for it
+- `guide2·9ec81c`: That is close by, a few steps from this door.
+- `guide2·8eded8`: a short walk
+- `guide2·385a5a`: a good way, ${Math.round(d / 50) * 50} paces or so
+- `guide2·0115eb`: That is ${DIRS[i]} of here, ${far}. Keep to the road where there is one.
+- `guide2·5ba034`: By day you will find ${n.name} ${ln || 'out at work'}.
+- `guide2·25dd91`: ${n.name} lives ${ln || 'not far off'}.
+- `guide2·2a488a`:  The house is ${hb.name}, after dark.
+
 ### guilds.js (80 lines)
 - `guilds·27ba63` n: the Cellar Ring
 - `guilds·86a6a4` ask: Any work for clever hands?
@@ -3878,7 +3889,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `rules·c21886`: It smells of ${EFFECTS[f].n.toLowerCase()}, and of failure.
 - `rules·de57bd`: Journal updated
 
-### screens.js (103 lines)
+### screens.js (104 lines)
 - `screens·cbd51e`: That save would not open.
 - `screens·f306aa` title: Three journeys already
 - `screens·0a1e21` foot: <button data-a="close">Never mind</button>
@@ -3963,6 +3974,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `screens·636d85` foot: <button data-a="back">Back</button>
 - `screens·014bd7` sub: yours ${v} · teaches to ${max}
 - `screens·4f0681` sub: ${S.gold} coin · ${5 - done} lessons left this level
+- `screens·e2c86c`: Take all (E)
 - `screens·c6ca7b`:  : ''}<button data-a="close">Done</button>
 - `screens·3b5095`: ${e.name} turns out their pockets
 - `screens·b25e6d` foot: <button data-a="close">Leave it</button>
@@ -4016,7 +4028,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `storm·35d07b`: Your blade hums. The hair on your arms stands up.
 - `storm·ef0811`: The humming stops.
 
-### talk3.js (76 lines)
+### talk3.js (78 lines)
 - `talk3·ed608f`: the salt coast
 - `talk3·98e018`: the Salt Coast
 - `talk3·521194`: the red reach
@@ -4047,44 +4059,46 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `talk3·385a5a`: a good way, ${Math.round(d / 50) * 50} paces or so
 - `talk3·38512c`: days off, on the road
 - `talk3·9ae2b4`: ${DIRS[i][0].toUpperCase() + DIRS[i].slice(1)} of here, ${far}.
-- `talk3·388642`: Find it yourself.
-- `talk3·b3f70d`: Ask someone who likes you.
-- `talk3·233065`: I am not your map.
+- `talk3·dbeed8`: Find it yourself. I have nothing to say to you, and I would rather you asked somebody else from now on.
+- `talk3·276441`: Ask someone who thinks better of you than I do. There must be one or two left in this town.
+- `talk3·dd962d`: I know where it is, and I am not going to tell you. You have not earned so much as directions from me.
 - `talk3·f0f915`: I have never been. Somewhere past the passes, they say. I would ask someone who has.
 - `talk3·f93b08`: I could not tell you. I have not been further than the market in years.
 - `talk3·10559e`: I have heard the name. That is all I have.
-- `talk3·a0288b`: Never heard of it.
-- `talk3·48e621`: There is no such place, that I know of.
-- `talk3·5e223a`: You have been listening to the wrong people.
+- `talk3·615c2a`: I have never heard of it. I have lived here long enough that I would have, if it were anywhere near.
+- `talk3·3a7533`: There is no such place that I know of. Whoever told you about it was having a joke at your cost.
+- `talk3·b66bbb`: You have been listening to the wrong people. I would leave that question alone, if I were you, and not ask it twice.
 - `talk3·310f16`: Mind how you go.
 - `talk3·735d6c`: You cannot miss it, though people do.
 - `talk3·5fb65b`: Keep to the road and you will not go wrong.
 - `talk3·b3edb9` toast: The compass is following the way to ${p.name}.
-- `talk3·8c09c2` lines: You are talking to me. I am here.
-- `talk3·bf77c1` lines: ${o.name}? Not about, these days. I could not say where.
-- `talk3·80e0d8` lines: ${o.name}? Somewhere about. I do not keep track of people.
+- `talk3·8722f2` lines: That is me. You are talking to me, and I am standing here in front of you.
+- `talk3·01361d` lines: ${o.name}? Not about, these days. I have not seen them in a good while, and I could not tell you where they have gone.
+- `talk3·bde6a0` lines: ${o.name}? Somewhere about, I expect. I do not keep track of where people go. Try asking at the inn, where somebody usually knows.
 - `talk3·0f3073`: At this hour? ${bn}, most likely. ${way(from, at)}
 - `talk3·2f4396`: At this hour? Out and about. ${way(from, at)}
 - `talk3·476b2c` toast: The compass is following the way to ${o.name}.
-- `talk3·9d9df9` fatalist: Still here. That is the most anyone can say.
-- `talk3·1ec0ad`: Same as yesterday. I expect tomorrow will be the same as well.
-- `talk3·d9b4cf`: I get up. I do the work. It will do.
-- `talk3·4a1d7f` grateful: Well enough, thank you. Better than I have any right to be.
-- `talk3·19715e`: Not bad at all. Thank you for asking. Not many do.
-- `talk3·dfc637`: Good. Tired, but good.
-- `talk3·1db9c6` bitter: How do you think?
-- `talk3·c54eb4`: No worse than usual. That is not saying much.
-- `talk3·438e86`: You do not want to know, and I do not want to tell you.
-- `talk3·d73a9d` devout: I am at peace, most days. Today is one of the days.
-- `talk3·1a2f7f`: Well, by the grace of the Four.
-- `talk3·6c5b67`: Better for being asked. Thank you.
-- `talk3·49e5a4` striver: Busy. Doing well out of it, mind.
-- `talk3·ba32de`: Could be better. Will be, soon.
-- `talk3·dcca0c`: Well enough to be getting on with. What do you need?
-- `talk3·930635`: How am I? I am dead. Ask me something else.
-- `talk3·861ea1`: Cold. It does not go away.
-- `talk3·99d199`: Better than I was. Worse than I was before that.
-- `talk3·458bb0` lines: No different from when you last asked.
+- `talk3·bcef52` fatalist: Still here, and that is the most anyone can say. I slept, I ate, and nothing fell on me. I do not ask for more than that from a day.
+- `talk3·e072d5`: The same as yesterday, and I expect tomorrow will be the same as well. There is some comfort in that, once you stop wanting it to be otherwise.
+- `talk3·e0b341`: I get up and I do the work, and when it is done I go home. It is not much of a life to describe, but it holds together.
+- `talk3·c3153c` grateful: Well enough, thank you. Better than I have any right to be, when I think of how things might have gone for me. I try to remember that on the hard mornings.
+- `talk3·187c0b`: Not bad at all, and thank you for asking. Not many people do. They ask for what they want and they go.
+- `talk3·2df31c`: Good. Tired, because the day started early and has not let up, but it is the good kind of tired. I would not trade it.
+- `talk3·41cdd9` bitter: How do you think I am? I am here, doing this, the same as every day. Nobody asks unless they want something, so tell me what it is.
+- `talk3·a630f7`: No worse than usual, and that is not saying much. My back hurts, the work does not end, and nothing I am owed has come. You asked.
+- `talk3·9bf356`: You do not want to know, and I do not much want to tell you. Leave it at that, and we will both get on with the day.
+- `talk3·1c626d` devout: I am at peace, most days, and today is one of the days. I said my prayers at first light and the morning has been kind since.
+- `talk3·ea1ae9`: Well, by the grace of the Four. They have given me work to do and the strength to do it, and I do not think a person should ask for more.
+- `talk3·7e5494`: Better for being asked, thank you. It is a small kindness, and small kindnesses are most of what holds a town together.
+- `talk3·c45b23` striver: Busy, and doing well out of it. There is more work than hours, which is the right way round. Ask me again in a year and I will have more to tell.
+- `talk3·b272d5`: It could be better, and it will be soon. I have plans laid for the season, and most of them are going the way I meant them to.
+- `talk3·558b4d`: Well enough to be getting on with. I do not stop long enough to think about it, in truth. What is it you need from me?
+- `talk3·61e637`: How am I? I am dead. I know it, and knowing it does not help. Ask me something I can answer.
+- `talk3·524761`: Cold. It does not go away, whatever I stand next to. I remember being warm, and I cannot remember what it felt like.
+- `talk3·69acd6`: Better than I was when it happened, and worse than I was before that. There is not much else to say about being as I am.
+- `talk3·3ed726`: No different from when you last asked. It was kind of you the first time, but nothing has changed since.
+- `talk3·6ca677`: The same as I told you before. If anything changes, I expect you will see it in my face before I say it.
+- `talk3·65f7df`: You have asked me that already today, and the answer has not moved. Was there something else?
 - `talk3·179253`: And it is late. You might have noticed.
 - `talk3·fa56d6`: Marked. It is in the talk log, under Missed.
 - `talk3·c88970`: Day ${r.d} | ${r.who} | ${r.flag ? 'MARKED' : r.miss ? 'NOT UNDERSTOOD' : 'ok'} | You: ${r.said} | Reply: ${r.reply}
@@ -4251,23 +4265,23 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `work·e0cf37`: ${j.log} ${count(j)} of ${need(j)} so far.
 - `work·2f804f` t: I cannot do it.
 - `work·e3cb0b` x_writ: A writ from the Warden
-- `work·3dbea9`: From Ilse? What have I done now. Oh. A census. Fine.
-- `work·ed9b99`: She writes like she talks. Short. Tell her it is received.
-- `work·822d6a`: Every year. Tell her yes, I still live here.
+- `work·618ce3`: From Warden Ilse? I thought for a moment I was in trouble. It is the census again. Tell her I have it, and that the count for this house has not changed since last year.
+- `work·78dcf8`: She writes the way she talks, short and to the point. Tell her it is received, and that I will have my answer at the Watch-house before the week is out.
+- `work·ae85c5`: This comes every year at about this time. Tell the Warden yes, I still live here, and thank you for bringing it all this way.
 - `work·d48071` x_alms: Alms from the Temple
-- `work·512abd`: Maren sent you? Bless her. And you, I suppose.
-- `work·5198ae`: I will not say no. I would like to. I will not.
-- `work·c425e7`: Tell the Sister the bread was good last time. This is for more.
+- `work·cf3075`: Sister Maren sent you? Bless her for it, and bless you for the walk out here. It has been a thin month in this house, and this will see us through to the end of it.
+- `work·e39b3b`: I will not say no to it. I would like to be able to, and I am not. Tell the Sister I am grateful, and that I will come to the temple myself when I can.
+- `work·8da687`: Tell the Sister the bread was good last time, and that this will go on more of the same. Thank you for carrying it. Not everyone would come this far for somebody else.
 - `work·2f6b52` x_purse: A purse from the Hand
-- `work·edbcaa`: Sealed? Good. Do not tell me what you think is in it.
-- `work·0e31e9`: Gharro pays on the day. I will say that for him.
-- `work·359a1a`: It is light. It is always light. Go on.
+- `work·1b52fa`: Still sealed? Good. I would rather you did not tell me what you think is in it, and I will not tell you. That is how the Hand likes its business done.
+- `work·67ab94`: Gharro pays on the day he says he will. I will say that much for him, whatever else people say. Tell him it arrived, and that it was counted in front of you.
+- `work·a58d90`: It is light. It is always lighter than was agreed, and there is never anyone to complain to. Go on, you have done your part. Tell him I have it.
 - `work·ff63f9`: Delivered. Go and be paid.
 - `work·4e47d5`: ${j.amt} coin. The Hand's, not yours.
 - `work·2af9ff`: The Hand wants its coin
-- `work·126cac`: Gharro sent you. Of course he did.
-- `work·c59f3d`: I know what I owe. I know it to the copper.
-- `work·be2d9e`: Already? The ink is not dry.
+- `work·4720d6`: Gharro sent you. I thought he would send someone before long. I know why you are here, so say what you have come to say.
+- `work·ca9e32`: I know what I owe. I know it to the copper, and I think about it every night. You do not need to remind me of the sum.
+- `work·afb72a`: Already? I signed for it not a month ago, and the season has been bad for everyone. Well. You are here now. What does he want?
 - `work·155a4f` t: Pay what you owe: ${j.amt} coin.
 - `work·97ab2d`: Take it. Tell Gharro I counted it twice.
 - `work·f884d0`: There. Every coin. I hope it buys him something that bites.
