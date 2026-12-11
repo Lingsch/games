@@ -30,7 +30,7 @@ X.fpToggle = () => { S.opts = S.opts || {}; S.opts.fp = !S.opts.fp; R.keepOpts?.
 let xh = null, hitT = 0, hitHead = false, cleanT = 0;
 function cross() { if (xh) return xh; xh = document.createElement('div'); xh.id = 'xhair';
   xh.style.cssText = 'position:fixed;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:5;display:none';
-  xh.innerHTML = '<div class="xr" style="position:absolute;border:1.5px solid rgba(255,255,255,.85);border-radius:50%;box-shadow:0 0 2px rgba(0,0,0,.7)"></div><div class="xd" style="position:absolute;left:-2px;top:-2px;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 2px #000"></div><div class="xh" style="position:absolute;left:-9px;top:-9px;width:18px;height:18px;opacity:0;font:bold 18px/18px sans-serif;text-align:center;color:#fff;text-shadow:0 0 3px #000">✕</div>';
+  xh.innerHTML = '<div class="xr" style="position:absolute;border:2px solid rgba(255,255,255,.9);border-radius:50%;box-shadow:0 0 2px rgba(0,0,0,.7)"></div><div class="xd" style="position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 2px #000"></div><div class="xh" style="position:absolute;left:-9px;top:-9px;width:18px;height:18px;opacity:0;font:bold 18px/18px sans-serif;text-align:center;color:#fff;text-shadow:0 0 3px #000">✕</div>';
   document.body.appendChild(xh); return xh; }
 X.hitMark = head => { hitT = .35; hitHead = !!head; X.sfx?.('thunk'); };
 // how wide the shot will scatter now (radians)
@@ -51,7 +51,7 @@ X.aimPoint = () => { const c = G.cam, cell = G.cell, p = G.player; if (!c || !ce
 // returns extra for the shot: { perfect } or null
 let drawSnd = 0;
 X.bowTick = (p, dt, I, drawing) => { const st0 = p.st;
-  if (drawing) { if (!drawSnd) { drawSnd = 1; X.sfx?.('bowdraw'); }
+  if (drawing) { if (!drawSnd) { drawSnd = 1; X.sfx?.('bowdraw'); if (S.sheathed) { S.sheathed = false; X.regear?.(); } }
     if (p.aim >= 1) { const was = p.fullT || 0; p.fullT = was + dt; if (!was) { X.sfx?.('bowfull'); cleanT = .3; }
       if (p.fullT > 2.2) { p.st = Math.max(0, p.st - dt * (6 + (p.fullT - 2.2) * 6)); const k = Math.min(1, (p.fullT - 2.2) * .5) * .5; G.camYaw += Math.sin(G.time * 3.1) * dt * k; G.camPitch += Math.sin(G.time * 2.3 + 1) * dt * k * .6; if (p.st <= 0) p.aim = .7; } }
     else p.fullT = 0;
@@ -92,22 +92,22 @@ let VM = null, vmId = null, vArrow = null, vString = null;
 function vm(on, dt = 0) { const cam = G.cam; if (!cam) return; if (!on) { if (VM) VM.visible = false; if (cam.near !== .2 && !fp()) { cam.near = .2; cam.updateProjectionMatrix(); } return; }
   if (!cam.parent) G.scene.add(cam); const id = S.eq?.weapon || null;
   if (!VM || vmId !== id) { if (VM) cam.remove(VM); VM = new THREE.Group(); vmId = id; vArrow = vString = null; const it = ITEMS[id];
-    if (it?.wtype === 'bow') { const b = weaponMesh(it.look, M.char); b.rotation.set(-Math.PI / 2, 0, .12); b.position.set(-.2, -.18, -.62); b.scale.setScalar(.9); VM.add(b); VM.userData.bow = b;
-      vArrow = new THREE.Mesh(geo(), M.char); vArrow.position.set(-.17, -.17, -.9); VM.add(vArrow);
+    if (it?.wtype === 'bow') { const b = weaponMesh(it.look, M.char); b.rotation.set(-Math.PI / 2, 0, .1); b.position.set(-.13, -.1, -.62); b.scale.setScalar(.9); VM.add(b); VM.userData.bow = b;
+      vArrow = new THREE.Mesh(geo(), M.char); vArrow.scale.set(.7, .7, 1); vArrow.position.set(-.1, -.085, -1.05); VM.add(vArrow);
       const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(9), 3)); vString = new THREE.Line(sg, new THREE.LineBasicMaterial({ color: 0xe8e0c8 })); VM.add(vString); }
     else if (it) { const w = weaponMesh(it.look, M.char); w.position.set(.26, -.3, -.55); w.rotation.set(-.4, .2, -.15); VM.add(w); VM.userData.w = w; }
     cam.add(VM); }
   VM.visible = true; const p = G.player, a = p.aim || 0, bob = Math.sin(G.time * 9) * Math.min(1, Math.hypot(p.vx || 0, p.vz || 0) / 5) * .012;
   VM.position.set(0, bob, 0);
-  if (vArrow) { vArrow.visible = a > 0 || !p.act; const pull = a * .2; vArrow.position.set(-.17 + a * .03, -.17 + a * .02, -1.02 + pull); const by = .5; const pos = vString.geometry.attributes.position.array, nz = -.64 + pull;
-    pos.set([-.2, -.18 + by * .9, -.6, -.17 + a * .03, -.17, a > 0 ? nz : -.56, -.2, -.18 - by * .9, -.6]); vString.geometry.attributes.position.needsUpdate = true; vString.geometry.computeBoundingSphere();
+  if (vArrow) { vArrow.visible = a > 0 || !p.act; const pull = a * .2; vArrow.position.set(-.1 + a * .02, -.085 + a * .01, -1.05 + pull); const by = .5; const pos = vString.geometry.attributes.position.array, nz = -.64 + pull;
+    pos.set([-.13, -.1 + by * .9, -.6, -.1 + a * .02, -.085, a > 0 ? nz - .03 : -.58, -.13, -.1 - by * .9, -.6]); vString.geometry.attributes.position.needsUpdate = true; vString.geometry.computeBoundingSphere();
     VM.position.x = -a * .03; }
   if (VM.userData.w) { const w = VM.userData.w, act = p.act, u = act && act.dur ? Math.min(1, act.t / act.dur) : 0; const sw = act && !act.roll ? Math.sin(u * Math.PI) : 0; w.rotation.set(-.4 - sw * 1.3, .2 + sw * .9, -.15 - sw * .5); w.position.set(.26 - sw * .2, -.3 + sw * .08, -.55 - sw * .12); if (p.blocking) { w.rotation.set(.1, .9, -1.2); w.position.set(.05, -.18, -.5); } } }
 
 // ---------- every frame ----------
 X.bowFrame = dt => { const p = G.player; stuckTick(dt); const el = cross(), aiming = p && (p.aim || 0) > 0 && bowOut();
   const show = !!p && !G.menu && !p.dead && (aiming || fp()); el.style.display = show ? 'block' : 'none'; if (!show) return;
-  const s = aiming ? spread() : 0, px = Math.max(5, Math.min(60, s * (innerHeight / ((G.cam?.fov || 52) * Math.PI / 180)))), r = el.querySelector('.xr');
+  const s = aiming ? spread() : 0, px = Math.max(8, Math.min(60, s * (innerHeight / ((G.cam?.fov || 52) * Math.PI / 180)))), r = el.querySelector('.xr');
   r.style.width = r.style.height = px * 2 + 'px'; r.style.left = r.style.top = -px + 'px'; r.style.display = aiming ? 'block' : 'none'; r.style.borderColor = (p.fullT > 0 && p.fullT <= .3) ? 'rgba(255,220,120,.95)' : p.fullT > 2.2 ? 'rgba(255,140,120,.9)' : 'rgba(255,255,255,.85)';
   const h = el.querySelector('.xh'); hitT = Math.max(0, hitT - dt); h.style.opacity = hitT > 0 ? Math.min(1, hitT * 4) : 0; h.style.color = hitHead ? '#ff5040' : '#fff';
   let v = document.getElementById('focusVeil'); if (!v) { v = document.createElement('div'); v.id = 'focusVeil'; v.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:4;opacity:0;transition:opacity .25s;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 45%,rgba(20,30,40,.55) 100%)'; document.body.appendChild(v); }
