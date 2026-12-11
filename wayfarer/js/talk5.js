@@ -43,3 +43,27 @@ Object.assign(LORE, {
   hydrashore: { what: 'The Burning Mere, a lake of fire under the mountain, where the Lava Hydra lives.', why: 'The Hydra has fought the Titan King for a thousand years. Get between them and you will not live long enough to regret it.', past: 'Every time the Hydra dies, the thing under the mountain puts it back. Every time.' },
   titanseat: { what: 'The Titan\'s Seat, high on the mountain, where the Titan King sits when he is not fighting.', why: 'The Titan King is a giant of basalt, and he has no patience left after a thousand years of war.', past: 'He and the Hydra have fought since before Cragholm had a name. The thing under the mountain will not let either of them stay dead.' },
 });
+
+// ---------- the Far Lands: people talk about their own land (Build 11.8) ----------
+// In a far land the seed has already made the land's name, its look, its ruler, its trouble, its god, its deep
+// place and its towns. Anyone living there can tell you about them, in plain words.
+import { G, X } from './core.js';
+const capF = t => t ? t.charAt(0).toUpperCase() + t.slice(1) : t;
+const nrmF = raw => String(raw || '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9 ?]/g, ' ').replace(/\s+/g, ' ').trim();
+const hasW = (t, s) => !!s && t.includes(nrmF(s).replace(/^the /, ''));
+const fillF = (t, L) => String(t || '').replace(/\{R\}/g, L.ruler?.name || 'the ruler').replace(/\{L\}/g, L.name).replace(/\{T\}/g, L.town).replace(/\{[NP]2?\}/g, L.folkNames?.[0]?.name || 'somebody').replace(/\{G\}/g, L.god || 'the god').replace(/\{[A-Z0-9]+\}/g, 'someone');
+const dot = t => { t = String(t || '').trim(); return !t ? t : /[.!?]$/.test(t) ? t : t + '.'; };
+function farSay(text) { const L = G.cell?.far; if (!L || L.makers) return null; const R0 = L.ruler || {}, T = L.threat || {}, D = L.dungeon || {};
+  if (/\b(where am i|what is this place|what place is this|tell me about (here|this place|this land|your land|the land)|this land|what land|what country|where is this)\b/.test(text))
+    return [`${capF(L.name)}, in ${L.zoneName}. It is ${L.look}.`, `${L.town} is the biggest town. ${R0.title ? `${R0.title} ${R0.name}` : R0.name} rules here.`];
+  if (/\b(who rules|who is in charge|who runs|your ruler|the ruler|your king|your queen|your lord|who governs|who leads)\b/.test(text) || hasW(text, R0.name))
+    return [`${R0.title ? `${R0.title} ${R0.name}` : R0.name}. ${dot(capF(fillF(R0.desc, L)))}`.trim(), R0.wants ? `What they want, more than anything, is ${fillF(R0.wants, L).replace(/\.$/, '')}.` : 'What they want, nobody here could tell you.'];
+  if (/\b(any trouble|whats wrong|what is wrong|is it dangerous|is it safe|danger|threat|whats happening|what is happening|whats going on|what is going on|the trouble)\b/.test(text) || hasW(text, T.name) || hasW(text, T.boss))
+    return [`${capF(fillF(T.name, L))}. It has been ${fillF(T.doing, L)}.`, T.foes?.length ? `Keep away from the ${T.foes.slice(0, 2).join(' and the ')}. ${T.boss ? `They say ${T.boss} is behind it.` : ''}`.trim() : 'Nobody here knows who is behind it.'];
+  if (/\b(what god|your god|worship|pray to|your faith|which god|the gods)\b/.test(text)) return [`We keep faith with ${L.god}.`, L.oath ? `When we swear, we swear ${L.oath}.` : 'We do not swear by it lightly.'];
+  if (hasW(text, D.name) || /\b(dungeon|ruin|the deep place|under the ground|caves?)\b/.test(text)) return [`${capF(D.name || 'There is an old place under the ground')}. ${dot(capF(fillF(D.odd, L)))}`.trim(), T.deep ? `That is where the trouble comes from, if you ask me.` : 'People who go down do not always come up.'];
+  if (/\b(what do you eat|food here|what do people eat|what do you drink|drink here)\b/.test(text) && L.food) return [`${capF(L.food)}, mostly${L.drink ? `, and ${L.drink} to drink` : ''}. It is what the land gives.`];
+  if (/\b(towns?|villages?|cities|where do people live|settlements?)\b/.test(text)) return [`${L.town} is the biggest. ${L.village ? `${L.village} is smaller, out past the fields.` : ''}`.trim(), L.places?.odd ? `And there is ${L.places.odd}, if you want to see something strange.` : 'There are camps besides, here and there.'];
+  return null; }
+{ const s0 = X.lifeSay; X.lifeSay = (e, raw, labels = []) => { if (G.cell?.far && e?.npc) { const lines = farSay(nrmF(raw)); if (lines) return { lines, kind: 'place' }; } return s0(e, raw, labels); }; }
+X.farSayTest = t => farSay(nrmF(t));

@@ -11,7 +11,7 @@ Who says what, in the lives lines: *to a stranger* is a first meeting; *to someo
 | File | What is in it | Lines | Words |
 |---|---|---|---|
 | 01-lives.md | Lives: what anyone can have lived | 788 | 16474 |
-| 02-the-vale.md | The Vale | 4946 | 67186 |
+| 02-the-vale.md | The Vale | 4963 | 67317 |
 | 03-north-salt-coast.md | The north: the Salt Coast | 928 | 11756 |
 | 04-west-red-reach.md | The west: the Red Reach | 515 | 7059 |
 | 05-south-thornwild.md | The south: the Thornwild | 307 | 3871 |

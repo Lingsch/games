@@ -4876,7 +4876,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `talk4·d890e0` t: What do you do here?
 - `talk4·9ea62c` say: f:what do you do here
 
-### talk5.js (90 lines)
+### talk5.js (107 lines)
 - `talk5·d4eb36` what: Gullsend, the fishing village on the beach south of Saltmarrow. Boats, nets drying on poles, and the Net Loft.
 - `talk5·d7d27d` why: The village is safe. The water off it is not, these days: there are raiders out of Gull Isle taking the fishing boats.
 - `talk5·76181a` past: It was there before the port was, they say. Saltmarrow grew up around the harbour and left Gullsend on its beach.
@@ -4967,6 +4967,23 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `talk5·d0ca66` what: The Titan's Seat, high on the mountain, where the Titan King sits when he is not fighting.
 - `talk5·b45e78` why: The Titan King is a giant of basalt, and he has no patience left after a thousand years of war.
 - `talk5·70c6e7` past: He and the Hydra have fought since before Cragholm had a name. The thing under the mountain will not let either of them stay dead.
+- `talk5·6146ff`: ${capF(L.name)}, in ${L.zoneName}. It is ${L.look}.
+- `talk5·d1de95`: ${L.town} is the biggest town. ${R0.title ? 
+- `talk5·b24fda`:  : R0.name} rules here.
+- `talk5·8adf79`: What they want, more than anything, is ${fillF(R0.wants, L).replace(/\.$/, '')}.
+- `talk5·71c0aa`: What they want, nobody here could tell you.
+- `talk5·831f38`: ${capF(fillF(T.name, L))}. It has been ${fillF(T.doing, L)}.
+- `talk5·f1f3ab`: Nobody here knows who is behind it.
+- `talk5·ca222b`: We keep faith with ${L.god}.
+- `talk5·9abcd6`: When we swear, we swear ${L.oath}.
+- `talk5·c41448`: We do not swear by it lightly.
+- `talk5·4e945c`: ${capF(D.name || 'There is an old place under the ground')}. ${dot(capF(fillF(D.odd, L)))}
+- `talk5·69c2e9`: That is where the trouble comes from, if you ask me.
+- `talk5·e1fa36`: People who go down do not always come up.
+- `talk5·dd9e8e`:  : ''}. It is what the land gives.
+- `talk5·396acd`: ${L.town} is the biggest. ${L.village ? 
+- `talk5·942603`: And there is ${L.places.odd}, if you want to see something strange.
+- `talk5·8c92f1`: There are camps besides, here and there.
 
 ### throwstick.js (1 lines)
 - `throwstick·c26f81`: Not from there.
