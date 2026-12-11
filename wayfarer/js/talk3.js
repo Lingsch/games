@@ -46,8 +46,9 @@ export function wayTo(e, p) { const n = e.npc, T = R.dispOf(n);
   if (SECRET.test(p.key) && !KEEPERS[n.faction] && T < 70) return { lines: [pickBy(KEEP, e.key, p.key)] };
   const from = standAt(e), d = Math.hypot(p.x - from.x, p.z - from.z);
   if (d > 600 && hashS(e.key + p.key) % 3 === 0) return { lines: [pickBy(NOTKNOW, e.key, p.key)] };
-  S.world.dirTo = { name: p.name, x: p.x, z: p.z, day: dayOf() }; S.track = 'dirto';
-  return { lines: [`${p.name}? ${way(from, p)} ${pickBy(TOLD, e.key, p.key)}`.trim()], toast: `The compass is following the way to ${p.name}.` }; }
+  const to = (d >= 14 && X.lieWay?.(e, p, from)) || p;      // Build 12.1: anyone may lie about the way (lies.js)
+  S.world.dirTo = { name: p.name, x: to.x, z: to.z, day: dayOf(), lie: to !== p || undefined }; S.track = 'dirto';
+  return { lines: [`${p.name}? ${way(from, to)} ${pickBy(TOLD, e.key, p.key)}`.trim()], toast: `The compass is following the way to ${p.name}.` }; }
 // where a person is, at this hour
 export function whereWho(e, o) { const n = e.npc, T = R.dispOf(n); if (T < 22) return { lines: [pickBy(HATE, e.key, o.id)] };
   if (o.id === n.id) return { lines: ['That is me. You are talking to me, and I am standing here in front of you.'] };

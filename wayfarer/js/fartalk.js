@@ -10,7 +10,7 @@ import { farReply, press, pressChance, trickOf } from './farsay.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
-const tkOf = c => { const s = X.farLandTest.LS(c.id); s.trick = s.trick || { caught: 0, told: 0, tried: {} }; return s.trick; };
+const tkOf = c => { const s = X.farLandTest.LS(c.id); s.trick = s.trick || { caught: 0, told: 0, tried: {} }; s.trick.honest = s.trick.honest || {}; return s.trick; };
 X.farTrick = c => ({ ...trickOf(c.far), ...tkOf(c) });
 // the conversation in hand: who, what was said, the last place spoken of
 const conv = { c: null, i: null, log: [], mem: {} };
@@ -19,20 +19,20 @@ X.farMem = () => conv.mem;
 X.farMemSet = (c, i, m) => { fresh(c, i); conv.mem = { ...m }; };
 // press someone: a Speech check, once a day per person
 X.farPress = (c, i, kind, roll = Math.random() * 100) => { const who = X.farAskTest.whoOf(c, i), P = X.farAskTest.listOf(c), m = conv.mem, p = P.find(x => x.key === m.key), tk = tkOf(c), st = X.farAskTest.stOf(c), day = dayOf();
-  const last = { lie: m.lie, refuse: m.refuse, q: m.q }, needs = kind === 'true' ? !!m.lie : !!m.refuse;
+  const last = { lie: m.lie, refuse: m.refuse, q: m.q, cause: m.cause }, needs = kind === 'true' ? !!m.lie : !!m.refuse;
   if (needs && tk.tried[i + kind] === day) return { lines: [kind === 'true' ? 'I have answered you once today. That is enough.' : 'I said no already. Not today.'] };
   const ok = roll < pressChance(R.sk('speech'), st.done, kind); if (needs) tk.tried[i + kind] = day;
   const r = press(c.far, p, who, kind, last, ok, st);
-  if (r.caught) { tk.caught = 1; m.lie = false; R.gain('speech', 3); R.journal?.(`${who.name} in ${c.far.town} lied to me about ${p.name}, and owned up to it when I pressed.`); }
-  if (r.told) { tk.told = 1; m.refuse = false; R.gain('speech', 3); R.journal?.(`${who.name} in ${c.far.town} told me something about ${p.name} that nobody else knows.`); }
+  if (r.caught) { if (last.cause) tk.honest[`${i}|${p.key}`] = 1; else tk.caught = 1; m.lie = false; R.gain('speech', 3); R.journal?.(`${who.name} in ${c.far.town} lied to me about ${p.name}, and owned up to it when I pressed.`); }
+  if (r.told) { tk.told = 1; m.refuse = false; R.gain('speech', 3); X.farSecretTold?.(c); R.journal?.(`${who.name} in ${c.far.town} told me something about ${p.name} that nobody else knows.`); }
   if (r.failed) R.gain('speech', .5);
   return r; };
 // answer typed text: returns the lines said
 X.farSayTo = (c, i, raw) => { fresh(c, i); const who = X.farAskTest.whoOf(c, i), P = X.farAskTest.listOf(c), st = X.farAskTest.stOf(c);
   const r = farReply(c.far, who, raw, { mem: conv.mem, st, tk: tkOf(c), P, farSay: t => X.farSayTest?.(t) }); if (!r) return null; let lines = r.lines || [];
   if (r.kind === 'press') lines = X.farPress(c, i, r.press).lines;
-  else if (r.kind === 'way') { const p = P.find(x => x.key === r.key), w = X.farAskTest.where(c, i, p); lines = w.lines; if (w.toast) X.toast?.(w.toast); conv.mem = { key: r.key, q: 'way', lie: !!w.lie }; }
-  else if (r.key) conv.mem = { key: r.key, q: r.q, lie: r.lie, refuse: r.refuse };
+  else if (r.kind === 'way') { const p = P.find(x => x.key === r.key), w = X.farAskTest.where(c, i, p); lines = w.lines; if (w.toast) X.toast?.(w.toast); conv.mem = { key: r.key, q: 'way', lie: !!w.lie, cause: w.cause || null }; }
+  else if (r.key) conv.mem = { key: r.key, q: r.q, lie: r.lie, refuse: r.refuse, cause: r.cause || null };
   if (r.kind !== 'miss') R.gain?.('speech', .2); S.stats.farSaid = (S.stats.farSaid || 0) + 1;
   conv.log.push({ you: String(raw).slice(0, 160), them: lines }); if (conv.log.length > 8) conv.log.shift(); return lines; };
 // what to suggest next

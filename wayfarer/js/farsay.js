@@ -8,6 +8,7 @@
 // Written straight.
 import { placesOf, askPlace } from './farlore.js';
 import { personOf, rumourOf } from './farscript.js';
+import * as LW from './liewords.js';
 
 const hashS = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
 const pk = (a, ...k) => a[hashS(k.join('|')) % a.length];
@@ -133,8 +134,15 @@ export function trickOf(L) { const h = hashS('trick|' + L.id), n = Math.min(5, L
 export function fillS(t, L, p, extra = {}) { const v = { P: p ? p.name : 'that place', T: L.town, R: `${L.ruler.title} ${L.ruler.name}`, G: L.god || 'the god', B: L.threat?.boss || 'the thing behind the trouble', L: L.name, ...extra };
   return t.replace(/\{(\w+)\}/g, (m, k) => v[k] ?? m).replace(/^(.)/, c => c.toUpperCase()); }
 // tk: this land's state { caught, told }; returns { lines, lie?, refuse? }
+// Build 12.1: anyone may lie, not only the one liar the seed picks. st.like is how much this land likes you (settling it
+// makes it 75 or more, and then nobody lies to you), st.bounty and st.murders your name, st.day today. Nobody lies about where the town or the next land is.
+export function farLies(L, p, who, st = {}, tk = {}) { if (!p || p.kind === 'town' || p.kind === 'next' || tk.honest?.[`${who.i}|${p.key}`]) return null;
+  const I = { like: st.like ?? 50, bounty: st.bounty || 0, murders: st.murders || 0, helpful: who.i === -1 }; if (!LW.liesNow(`${L.id}|${who.i}`, p.key, st.day || 0, LW.lieChance(I))) return null; return LW.causeOf(I); }
+// the tell, if Speech notices it
+export const farTell = (L, p, who, st = {}) => LW.noticed(`${L.id}|${who.i}`, p.key, st.day || 0, LW.noticeChance(st.speech ?? 5, st.per ?? 40)) ? LW.pick(LW.TELL, L.id, who.i, p.key, st.day || 0) : null;
 export function askTrue(L, p, who, k, st = {}, tk = {}) { const T = trickOf(L);
-  if (!tk.caught && who.i === T.liar && p.key === T.lieKey && (k === 'what' || k === 'why')) return { lines: [fillS(pk(k === 'what' ? LIE_WHAT : LIE_SAFE, L.id, k), L, p)], lie: true };
+  if (!tk.caught && who.i === T.liar && p.key === T.lieKey && (k === 'what' || k === 'why')) { const t = farTell(L, p, who, st); return { lines: [fillS(pk(k === 'what' ? LIE_WHAT : LIE_SAFE, L.id, k), L, p), ...(t ? [t] : [])], lie: true }; }
+  if (k === 'what' || k === 'why') { const cause = farLies(L, p, who, st, tk); if (cause) { const t = farTell(L, p, who, st); return { lines: [LW.fillP(LW.pick(k === 'what' ? LW.LIE_WHAT : LW.LIE_SAFE, L.id, who.i, p.key), p.name), ...(t ? [t] : [])], lie: true, cause }; } }
   if (!tk.told && who.i === T.secret && p.key === T.secretKey && k === 'past') return { lines: [fillS(pk(KEEP, L.id, p.key), L, p)], refuse: true };
   if (tk.told && who.i === T.secret && p.key === T.secretKey && k === 'past') return { lines: ['I told you already, and I will not tell it twice.', fillS(SECRET[T.story], L, p)] };
   return { lines: askPlace(L, p, who, k, st) }; }
@@ -143,7 +151,7 @@ export function press(L, p, who, kind, last, ok, st = {}) { const T = trickOf(L)
   if (kind === 'true') { if (!last?.lie) return { lines: [pk(AFFIRM, L.id, who.i, p?.key || '')] };
     if (!ok) return { lines: [pk(DOUBLE, L.id, who.i)], failed: true };
     const truth = askPlace(L, p, who, last.q === 'way' ? 'why' : last.q || 'what', st);
-    return { lines: [pk(ADMIT, L.id), fillS(MOTIVE[T.motive], L, p), 'The truth is this. ' + truth.join(' '), last.q === 'way' ? 'And it is not where I said. I will tell you the right way if you ask me again.' : ''].filter(Boolean), caught: true }; }
+    return { lines: [pk(ADMIT, L.id), last.cause ? LW.pick(LW.WHY[last.cause] || LW.WHY.plain, L.id, who.i, p?.key || '') : fillS(MOTIVE[T.motive], L, p), 'The truth is this. ' + truth.join(' '), last.q === 'way' ? 'And it is not where I said. I will tell you the right way if you ask me again.' : ''].filter(Boolean), caught: true }; }
   if (!last?.refuse) return { lines: ['I am not keeping anything from you. Ask what you want to ask.'] };
   if (!ok) return { lines: [pk(KEPT, L.id, who.i)], failed: true };
   return { lines: [fillS(SECRET[T.story], L, p), pk(TOLD, L.id)], told: true }; }
@@ -184,7 +192,7 @@ export function farReply(L, who, raw, ctx = {}) { const text = nrm(raw), mem = c
   if (p || (pi < 0 && mem.key && isQ && text.split(' ').length <= 6)) { p = p || P.find(x => x.key === mem.key);
     const q = Q_WAY.test(text) ? 'way' : Q_PAST.test(text) ? 'past' : Q_WHY.test(text) && !(Q_WHAT.test(text) && !/careful|danger|safe/.test(text) && !back) ? 'why' : 'what';
     if (q === 'way') return { kind: 'way', key: p.key, q };
-    const r = askTrue(L, p, who, q, st, tk); return { kind: 'place', key: p.key, q, lines: r.lines, lie: !!r.lie, refuse: !!r.refuse }; }
+    const r = askTrue(L, p, who, q, st, tk); return { kind: 'place', key: p.key, q, lines: r.lines, lie: !!r.lie, refuse: !!r.refuse, cause: r.cause || null }; }
   // somebody in the square
   if (pi >= 0) { const f = L.folkNames[pi], first = f.name.split(' ')[0], warn = pi === T.liar && who.i !== T.liar && who.i !== -1 ? (hashS(L.id + who.i) % 3 !== 0) : who.i === -1 && pi === T.liar;
     return { kind: 'person', lines: [`${f.name}? The ${f.trade}. ${pi < 5 ? `You will find ${first} in the square in ${L.town}.` : `${first} lives out at ${L.village}.`}`, warn ? fillS(pk(WARN, L.id, who.i), L, null, { N: first }) : pk(['A decent sort, as far as I know.', 'We get on well enough.', 'I do not know them well.', 'They keep to themselves.'], L.id, who.i, pi)] }; }

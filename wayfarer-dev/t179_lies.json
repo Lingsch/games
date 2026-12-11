@@ -1,0 +1,48 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 300,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "window.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.team !== 'summon' && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); }; window.BTNS = () => [...document.querySelectorAll('#modal button')].map(x => x.textContent.trim()); window.TT = []; { const t0 = wf.X.toast; wf.X.toast = (m, k) => { TT.push(String(m)); return t0?.(m, k); }; } window.DOOR = to => wf.G.cells.vale.objs.find(o => o.kind === 'door' && o.to === to); window.USE = ob => { wf.G.focus = { ob }; wf.Gm.interact(); wf.step(3); }; 1"
+  },
+  {
+   "js": "(async () => { wf.S.world.flags.tutDone=1; wf.S.quests.first={st:100}; wf.S.opts.hints=false; wf.Gm.enterCell('vale',{x:0,z:20,yaw:0}); wf.step(10); CALM(); const X = wf.X, P = await import('/wayfarer/js/people.js'), o = { lies: 0, tells: 0, tried: 0, caught: 0, held: 0, samples: [] };\n wf.S.skills.speech.v = 100; wf.S.bounty = 600; const places = X.talkWhere.places().filter(p => !/cellar|quiet|sallow|squiet|mags/.test(p.key)).slice(0, 40);\n const keys = Object.keys(P.NPCS).filter(k => !P.NPCS[k].kind).slice(0, 30);\n for (const k of keys) { const n = P.NPCS[k]; wf.S.npc[k] = { ...(wf.S.npc[k] || {}), disp: -80 }; const e = { key: k, npc: n, x: 0, z: 20 }; for (const p of places) { o.tried++; const r = X.lifeSay(e, 'what is ' + p.name.replace(/^the /i, '') + '?'); const m = X.lieTest.LM[k]; if (m && m.p.key === p.key) { o.lies++; const txt = (r?.lines || []).join(' '); if (/\\(.*(truth|lie|lied|believe|trust|made up).*\\)/.test(txt)) o.tells++; if (o.samples.length < 3) o.samples.push(n.name + ': ' + txt.slice(0, 220)); const pr = X.lifeSay(e, 'is that true?'); const pt = (pr?.lines || []).join(' '); if (X.lieTest.LM[k]) o.held++; else { o.caught++; o.caughtSample = o.caughtSample || pt.slice(0, 300); } break; } } }\n window.__a = o; return JSON.stringify(o); })()",
+   "expect": "window.__a.lies >= 3 && window.__a.tells >= 1 && window.__a.caught >= 1"
+  },
+  {
+   "js": "(async () => { const X = wf.X, PP = await import('/wayfarer/js/people.js'), o = { ways: 0 }; const places = X.talkWhere.places().filter(p => !/cellar|quiet|sallow|squiet|mags/.test(p.key)); for (const k of Object.keys(PP.NPCS).filter(k => !PP.NPCS[k].kind).slice(0, 30)) { wf.S.npc[k] = { ...(wf.S.npc[k] || {}), disp: 20, honest: {} }; const e = { key: k, npc: PP.NPCS[k], x: 0, z: 20 }; for (const p of places) { const r = X.talkWhere.wayTo(e, p); if (wf.S.world.dirTo?.lie) { o.ways++; o.lieDir = { ...wf.S.world.dirTo }; o.real = { x: p.x, z: p.z }; o.line = (r.lines || []).join(' ').slice(0, 200); const pr = X.liePress(e, 'is that true?'); o.press = pr ? pr.lines.join(' ').slice(0, 300) : null; o.after = { ...wf.S.world.dirTo }; break; } } if (o.ways) break; }\n if (o.lieDir) { wf.S.world.dirTo = { ...o.lieDir }; wf.S.track = 'dirto'; wf.Gm.enterCell('vale', { x: o.lieDir.x, z: o.lieDir.z + 4, yaw: 0 }); TT.length = 0; for (let i = 0; i < 30; i++) { wf.X.dirTask(); wf.step(1); const p = wf.G.player; p.x = o.lieDir.x; p.z = o.lieDir.z; } o.toasts = TT.slice(-3); o.cleared = !wf.S.world.dirTo; } window.__b = o; return JSON.stringify(o); })()",
+   "expect": "window.__b.ways >= 1 && Math.hypot(window.__b.lieDir.x - window.__b.real.x, window.__b.lieDir.z - window.__b.real.z) > 10 && window.__b.cleared && window.__b.toasts.some(t => /told you|wrong way|nothing here|not tell you the truth/i.test(t))"
+  },
+  {
+   "js": "wf.S.bounty = 0; wf.S.seed=424242; wf.Gm.enterCell('vale',{x:0,z:20,yaw:0}); wf.step(10); CALM(); wf.X.farLandTest.FS().open=1; wf.X.farGo(0,-1,'north'); 1",
+   "wait": 2500
+  },
+  {
+   "js": "(() => { wf.step(20); const c = wf.G.cell, X = wf.X, T = X.farTrick(c), P = X.farAskTest.listOf(c).filter(p => p.kind !== 'town' && p.kind !== 'next'), o = { far: !!c.far, sit: 0 }; wf.S.bounty = 900; wf.S.skills.speech.v = 100;\n for (const i of [-1, 0, 1, 2, 3, 4, 5, 6, 7]) { if (i === T.liar) continue; for (const p of P) { const L = X.farAskOn(c, i, p.key, 'what'); const m = X.farMem(); if (m.lie && m.cause) { o.sit++; o.sample = o.sample || (i + ' ' + p.name + ': ' + (L || []).join(' ')).slice(0, 240); if (!o.pressed) { const r = X.farPress(c, i, 'true', 0); o.pressed = r.lines.join(' ').slice(0, 300); o.honestAfter = !!X.farTrick(c).honest[i + '|' + p.key]; } } } }\n document.querySelector('#modal [data-a=close]')?.click(); window.__f = o; return JSON.stringify(o); })()",
+   "expect": "window.__f.far && window.__f.sit >= 1 && window.__f.honestAfter"
+  },
+  {
+   "js": "(() => { wf.S.bounty = 0; const c = wf.G.cell, X = wf.X, T = X.farTrick(c), o = {}; const g0 = wf.S.gold; X.farAskOn(c, T.secret, T.secretKey, 'past'); wf.step(2); const r = X.farPress(c, T.secret, 'why', 0); o.told = r.told; wf.step(3); const ob = c.objs.find(x => x.id === c.id + '_find'); o.obj = ob ? ob.name : null; o.dir = wf.S.world.dirTo ? wf.S.world.dirTo.name : null; if (ob) { document.querySelector('#modal [data-a=close]')?.click(); const p = wf.G.player; p.x = ob.x; p.z = ob.z + 2; wf.step(3); ob.act(); wf.step(2); o.card = document.getElementById('modal').innerText.slice(0, 400); o.gold = wf.S.gold - g0; o.found = !!X.farTrick(c).found; } window.__g = o; return JSON.stringify(o); })()",
+   "expect": "window.__g.told && window.__g.obj && window.__g.found && window.__g.card.length > 40"
+  },
+  {
+   "shot": "t179_find.png"
+  },
+  {
+   "js": "T.errs()",
+   "expect": "T.errs().length === 0"
+  }
+ ]
+}

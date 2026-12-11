@@ -87,7 +87,9 @@ const L0 = (p, k) => { const l = LORE[p.key]; if (!l) return null; const v = l[k
 const LANDN = { vale: 'the Vale', north: 'the Salt Coast', west: 'the Red Reach', south: 'the Thornwild', east: 'the Cinderlands' };
 const spLand = e => { if (e && e.x != null && G.cell?.outdoor) return landOf(e.x, e.z); const n = e?.npc, w = n?.work; if (w && w.cell === 'vale' && w.x != null) return landOf(w.x, w.z); const b = n?.home && BUILDINGS[n.home]; if (b) return landOf(b.x, b.z); return X.playerLand?.() || 'vale'; };
 const low = t => /^(A|An|The|It|There|They|Nobody|Every|Some|Something|That|This|What|Go|Men|No|Only|Most|Whatever|If|Do|Get|Deal)\b/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t;
-function loreOf(p, k, e) { const base = loreBase(p, k); if (!e || !LORE[p.key]) return base; const pl = landOf(p.x, p.z), sl = spLand(e); if (pl === sl) return base;
+// Build 12.1: anyone may lie about what a place is or whether it is safe (lies.js)
+const loreOf = (p, k, e) => { const t = loreOf0(p, k, e); return e && X.lieLore ? X.lieLore(e, p, k, t) : t; };
+function loreOf0(p, k, e) { const base = loreBase(p, k); if (!e || !LORE[p.key]) return base; const pl = landOf(p.x, p.z), sl = spLand(e); if (pl === sl) return base;
   if (k === 'past') return hashS(e.key + p.key) % 3 === 0 ? `I could not tell you its history. I have never been to ${LANDN[pl] || 'that country'}, and I do not know anyone who stayed there long.` : `I am not from ${LANDN[pl] || 'there'}, so I only have what travellers say. ${base}`;
   return `${pickBy(['From what I hear, ', 'I have never been there myself, but ', 'Travellers say '], e.key, p.key)}${low(base)}`; }
 const loreBase = (p, k) => L0(p, k) || ({ what: `${p.name}. I can tell you where it is, but I could not tell you much more about it than that.`, why: `I do not know of any reason to keep away from ${p.name}. That is not the same as there being none.`, past: `I do not know its history. Somebody older might.` })[k];
@@ -157,6 +159,8 @@ function aboutPerson(e, o, deep) { const n = e.npc, w = whereIs(o, 12), bn = w &
   return { lines }; }
 function followUp(e, text) { const c = cv(e), n = e.npc, you = !FU.mean.test(text) && /\b(you|your|yourself|here|this town)\b/.test(text), p = you ? null : c.place, o = you ? null : c.person, short = text.split(' ').length <= 9;
   const named = placeIn(text), nameP = personIn(text, n.id);
+  // Build 12.1: "is that true?" after a lie presses it (lies.js)
+  { const pr = X.liePress?.(e, text); if (pr) return pr; }
   // "why not" after a refusal: an appeal
   if (FU.whyNot.test(text) && c.kind === 'refuse') return persuade(e, c);
   if (/^why not\b/.test(text) && c.kind !== 'refuse' && c.kind !== 'moment') return { lines: ['I have not refused you anything. Ask me again, plainly, and I will answer it if I can.'], follow: 1 };

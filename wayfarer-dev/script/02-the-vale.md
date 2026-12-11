@@ -3394,6 +3394,515 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `fallen·f634b5`: The Many-Headed Titan. All of him.
 - `fallen·93cc30`: The ground shakes. Something big is close.
 
+### farask.js (15 lines)
+- `farask·62443b`: Ask about a place
+- `farask·bc596f`: How do I get there?
+- `farask·40b659` lines: I could not point you to it. It is somewhere out in ${L.name}, and people find it when they are not looking for it.
+- `farask·c4de8c` lines: You are standing in it, near enough.
+- `farask·8eded8`: a short walk
+- `farask·2e05de`: a good way, ${Math.round(dist / 50) * 50} paces or so
+- `farask·7c98b7`:  Walk off the ${p.dir} edge of ${L.name} and you are in it.
+- `farask·5e0cc3`:  The way down is at the far side of it.
+- `farask·7e939d` lines: ${cap(DIRS[k])} of here, ${far}.${tail}
+- `farask·b3edb9` toast: The compass is following the way to ${p.name}.
+- `farask·22cd76`: Why should I be careful of it?
+- `farask·07b4dc`: What happened there?
+- `farask·035277` sub: Asking about places
+- `farask·7067e1` name: The way to ${d.name}
+- `farask·a6ed29` text: The way to ${d.name}, as I was told it
+
+### farfind.js (44 lines)
+- `farfind·ba601b` name: A Small Grave
+- `farfind·53b1d5` see: Under a flat stone, the small bones of a child, and a wooden whistle worn smooth. Nobody ever came to look for them here.
+- `farfind·44df13` take: You cover the bones again and lay the stone back. The whistle you keep, so that somebody has it.
+- `farfind·21d2a4` name: A Cairn of Loose Stones
+- `farfind·34f8ad` see: Under the stones, a body three winters old. A silver ring is still on one hand, with a name cut inside it.
+- `farfind·7b75a6` take: You take the ring. Somebody in {T} will know the name.
+- `farfind·951d33` name: A Buried Chest
+- `farfind·f88749` see: A chest under the turf, bound in iron. Inside, wrapped in oilcloth, are letters under the seal of {R}, and coin.
+- `farfind·8014a4` take: You take the coin and read the letters. They are orders, and they are not the kind a ruler signs in daylight.
+- `farfind·752011` name: A Grave Under Another Name
+- `farfind·fe2c5d` see: The stone names somebody else. There are flowers on it, and they are not old. Somebody still comes here.
+- `farfind·236b74` take: You leave the flowers as they were.
+- `farfind·2d2e93` name: A Gap Behind a Fallen Slab
+- `farfind·3aced7` see: A gap just wide enough to squeeze through, with a cold draught coming out of it. The edges are worn smooth by somebody's shoulders. Inside the mouth of it, a bundle: rope, a lamp, and a purse.
+- `farfind·734089` take: You take the purse and leave the rope and the lamp for whoever uses this way.
+- `farfind·0808cb` name: Five Dead in a Cleft
+- `farfind·a59a21` see: Five sets of bones in the cleft, still in their gear. Their packs were never emptied. One of them still has a hand round a stone the colour of wine.
+- `farfind·a9eda4` take: You take what they carried. They have no more use for it.
+- `farfind·2e40f0` name: A Bundle Wrapped in Rotten Cloth
+- `farfind·b73808` see: Under a stone, wrapped in cloth gone black with damp: a censer and a bowl of beaten silver, marked for the temple of {G}.
+- `farfind·03c863` take: You take the silver. Whether it goes back to the temple is up to you.
+- `farfind·19ee3e` name: The Offering Stone
+- `farfind·83790b` see: A flat stone, swept clean, with grain and salt laid on it, fresh. The tracks round it are not any animal you know, and they are large.
+- `farfind·25f33b` take: You leave the grain and the salt where they are. Something comes for them.
+- `farfind·5b61ea` name: What the Fire Left
+- `farfind·c20b6b` see: Burnt timbers, and under them a tinderbox and a flask that still smells of lamp oil. There are letters scratched into the flask.
+- `farfind·2bbbb3` take: You take the flask. The letters on it are somebody's in {T}.
+- `farfind·a7a86d` name: A Ring of Standing Stones
+- `farfind·9368f0` see: Nothing here but stones, and quiet. Then, low, from nowhere you can find, somebody says your name.
+- `farfind·96ac3f` take: You do not wait to hear it a second time.
+- `farfind·029983` name: A Mound With Flowers
+- `farfind·67ea7a` see: A low mound with wildflowers planted along it in a row, and kept. There is no name, and no stone.
+- `farfind·453492` take: You leave it as it is.
+- `farfind·c93eba` name: A Ring of Logs
+- `farfind·16bfba` see: A ring of logs round an old fire, and under one of them a tin box. In it, a ledger: names, sums and dates, and some of the names are from {T}.
+- `farfind·ed3905` take: You take the ledger and the coin that was with it.
+- `farfind·78fb71` name: A Hut Under the Turf
+- `farfind·ffdb32` see: A hut dug into the bank and roofed with turf, so that you could walk past it and never know. Inside: a bed, a pot, dried food, and nothing else.
+- `farfind·828a55` take: You rest a while and leave it exactly as you found it.
+- `farfind·72c0bf` name: Old Marks in the Rock
+- `farfind·ba96c1` see: Great gouges in the rock, old and weathered, made long before the trouble started. Whatever made them is the same thing behind the trouble now. It was here first.
+- `farfind·a6230b` take: You look at them long enough to know their shape again if you see it.
+- `farfind·c2ed97`: At ${L.spots?.[spotOf(c)?.i]?.name || 'the place'} in ${L.name} I found what ${L.folkNames[T.secret].name} told me about: ${x(f.name).toLowerCase()}.
+- `farfind·f5a95c`: If it is true, it is out at ${nm}. The compass is following the way.
+
+### farlore.js (285 lines)
+- `farlore·bcb002` danger: The cold kills more people out there than anything with teeth. Do not be caught away from a fire after dark.
+- `farlore·5d3f5c`: The ice looks thick until it is not. Test it with a pole, and keep off the dark patches.
+- `farlore·596fe7` old: There were warm summers here once. The old people still talk about them, and nobody under forty believes them.
+- `farlore·f5f11c` road: In winter you go by sled or not at all, and winter is most of the year.
+- `farlore·7f754c` danger: The weather turns in an hour. A clear sky at noon means nothing by evening, and the wind will take you off the cliffs.
+- `farlore·6c0eb4`: The wreckers put false lights on the headlands. If you see a lamp where no house should be, keep away from it.
+- `farlore·5ca051` old: Every family on this coast has lost someone to the sea. The graveyards are half empty stones, for the ones it kept.
+- `farlore·75d112` road: The cliff roads wash out every winter. Most people go by boat, when the sea allows it.
+- `farlore·9d98a6` danger: The tide comes in faster than you can walk. People get cut off on the sandbars and drown in sight of their own houses.
+- `farlore·c1eadf`: The reefs are sharp and the water over them is clear, so you think you can see the bottom. You cannot.
+- `farlore·f4b713` old: There were more islands once. The sea took the low ones one at a time, and the people on them came here.
+- `farlore·733e4b` road: Nobody walks far here. You take a boat from island to island, and you pay the boatman before you get in.
+- `farlore·efc544` danger: There is nowhere to hide out there. Riders can see you from a mile off, and if they want you they will have you.
+- `farlore·63d482`: The grass fires come with the wind and they come faster than a horse. If you see smoke upwind, ride for water.
+- `farlore·dab95e` old: The clans have ridden these plains since before there were towns. They still do not think much of towns.
+- `farlore·b8f539` road: Everyone rides. A man on foot out on the grass is either poor or lost, and the clans treat him as both.
+- `farlore·ee3006` danger: The sun kills people who do not respect it. Travel at dawn and at dusk, and lie up in the shade at noon.
+- `farlore·315273`: The dunes move. A road that was there last month can be under the sand this month, and the wells with it.
+- `farlore·f3e4b2` old: There were kingdoms in this sand before the sand came. Their stones still come up when the wind shifts.
+- `farlore·0d9c85` road: You travel from well to well. A guide who knows the wells is worth whatever he asks.
+- `farlore·c59514` danger: The flash floods come down the canyons with no rain where you are. If the stream goes brown, climb.
+- `farlore·8b711b`: There are men out there who would shoot you for your boots. The law does not reach far past the town.
+- `farlore·48b13f` old: It was empty country until the strike. Then everyone came at once, and most of them are buried out there.
+- `farlore·e38097` road: The trails follow the canyon floors, and the canyons were not made with travellers in mind.
+- `farlore·99fe81` danger: Everything out there wants to eat you, sting you or grow on you. Keep your skin covered and your boots on.
+- `farlore·3b9204`: You can be ten paces off the path and not find it again. People have died lost within earshot of the town.
+- `farlore·fee423` old: There were cities under these trees. The jungle has had them for a thousand years, and it does not give things back.
+- `farlore·8074ce` road: The paths close up in a month if nobody cuts them. The river is the only road that stays open.
+- `farlore·f54ed4` danger: The river is the life of this land, and it drowns more people than any war. Do not cross where you cannot see the bottom.
+- `farlore·fd0ba8`: Officials own the river and they tax everything on it. Cross them and you will find out how much paper weighs.
+- `farlore·041028` old: The empire on this river is older than any other in the world. It has had more dynasties than anyone can name.
+- `farlore·5180e9` road: Everything goes by barge. The tow-paths are the roads, and every lock has a toll.
+- `farlore·c6e976` danger: Keep to the causeways. The mire looks like ground and it is not, and it does not give back what it takes.
+- `farlore·772399`: Lights move about the fen at night. Do not follow them, whatever they look like.
+- `farlore·a6293c` old: The fen people were here before anyone drained a field. They have outlasted everyone who tried.
+- `farlore·fdaee5` road: The causeways shift. Ask the way every time, even if you went the same way yesterday.
+- `farlore·af0e0a` danger: The mountain kills you slowly: the cold, the thin air, the fall. Rope yourself on the high paths.
+- `farlore·d634e2`: Snow comes off the slopes without warning in the spring. Do not shout in the high valleys.
+- `farlore·e930c8` old: The monasteries were built up here to be out of reach of the wars below. Mostly it worked.
+- `farlore·7fb28b` road: The passes close in winter. If you are on the wrong side when they do, you stay there till spring.
+- `farlore·f7a0dd` danger: The ground is hot in places and thin in others, and you cannot always tell which. Walk where others have walked.
+- `farlore·3104cd`: The air near the vents will kill you before you smell it. If you feel dizzy, get uphill.
+- `farlore·91a57d` old: The mountain has burned this land three times that anyone remembers. People came back every time.
+- `farlore·0e7326` road: The black-glass roads are the only ones the lava has not crossed yet.
+- `farlore·6bfc09` danger: The rocks drift, and the bridges between them fray. Check a bridge before you put your weight on it.
+- `farlore·75ff78`: The wind up here does not stop. It will pick up anyone who is not tied to something.
+- `farlore·8afea9` old: The rocks were on the ground once. Nobody agrees on what lifted them, but everyone agrees it has not finished.
+- `farlore·71e8ec` road: Bridges, ropes and baskets. And dragons, for those who can afford to ride one.
+- `farlore·d1eead` danger: Do not eat or drink anything the wood offers you, and do not give your name to anyone you meet in it.
+- `farlore·4eedb5`: Time does not run straight in the deep wood. People come out a week later and think it was an hour.
+- `farlore·73a014` old: The Courts were here before people. They let the towns be, on terms, and the terms are old.
+- `farlore·6075e4` road: Keep to the roads with the iron mile-stones. The others go where the wood wants.
+- `farlore·c03684` danger: The dead do not lie quiet here. Be indoors by dark, and bar the door.
+- `farlore·877a4a`: The grey grass grows where the battles were, and the ground there is still full of the men who fought them.
+- `farlore·2bc6bc` old: This was the battlefield of every war in the old world. It never got a chance to be anything else.
+- `farlore·fdbdde` road: The roads go round the barrows, never over them. There is a reason for that.
+- `farlore·ef41f6` danger: The machines out there are still working. Nobody knows what they are working at, and they do not like to be stopped.
+- `farlore·ec4eb0`: Some of the ground is not ground. It is the roof of something, and the roof is old.
+- `farlore·40bba2` old: Somebody built all of this and went away. The people here live in what was left.
+- `farlore·27fafb` road: The old rails still run in places. Nobody knows where all of them go.
+- `farlore·d49f9f` danger: There is no daylight down here to tell you the time or the way. Mark your path, and carry two lights.
+- `farlore·58ea53`: Some of the glowing things are harmless and some are bait. You learn which, or you do not live to.
+- `farlore·f1da73` old: People came down here to get away from something on the surface. Nobody remembers what.
+- `farlore·8cff97` road: The tunnels are the roads. Some are cut and some are grown, and the grown ones change.
+- `farlore·6ddfb7` danger: It looks safe. That is the trouble with it. People let their guard down here, and then the trouble comes.
+- `farlore·83d3c6`: There is something wrong under the quiet in the lanes. The people will not say it to a stranger.
+- `farlore·12bcf7` old: The shires have been farmed for a thousand years and every field has a name. Most of the names are about somebody who died in it.
+- `farlore·7d95f0` road: The lanes are good and the hedges are high. You cannot see who is coming round the bend.
+- `farlore·44c9d6` danger: The old roads are good, but the bandits know them as well as you do, and they wait at the mile-stones.
+- `farlore·139eeb`: The ruins fall down without warning. Do not shelter in anything with an arch, however tempting it looks.
+- `farlore·f6af77` old: The Empire ruled the whole world once. Now it rules this one land, badly, and pretends it still rules the rest.
+- `farlore·db7a92` road: The Empire built the best roads in the world. Nobody has mended them since.
+- `farlore·007bb8` danger: The giants do not mean any harm most of the time. They just do not see you. Stay out from under their feet.
+- `farlore·56ebbc`: The trees here are so tall that a falling branch can kill a horse. Do not camp under a dead one.
+- `farlore·3e85e9` old: The giants were here first, and they will be here after. They think in centuries and do not notice us much.
+- `farlore·32fc2a` road: The giants made the roads, for giants. A day's walk for them is a week for anyone else.
+- `farlore·bf6b98` danger: The gods here take an interest. That is worse than it sounds. Do not boast, and do not swear an oath you cannot keep.
+- `farlore·0ee52b`: The sea is warm and blue and full of things that sing to sailors. Plug your ears past the white rocks.
+- `farlore·c3ae1c` old: Every hill here has a story about a god, and some of the stories are true. The temples keep count.
+- `farlore·58828c` road: The ships go everywhere and the roads go nowhere much. Buy passage, and pay the god of the harbour.
+- `farlore·ed8a31` danger: Everyone here is selling something, and some of them are selling you. Keep your purse inside your coat.
+- `farlore·1a314a`: The guilds run the streets, and the streets you do not know belong to a guild you have not paid.
+- `farlore·21c72d` old: There has been a market here since before there were coins. People traded salt for shells on this spot.
+- `farlore·df7472` road: Every road in the world ends here eventually. The tolls on the last mile are the worst.
+- `farlore·6ef838` danger: Do not fall asleep out there. People who sleep in the open here wake somewhere else, or do not wake.
+- `farlore·8afb87`: Places move when you are not looking at them. Keep your eyes on where you are going.
+- `farlore·030f07` old: Nobody remembers how this land started. The people say they dreamed it, and nobody has proved them wrong.
+- `farlore·7db615` road: You get where you are going by wanting to be there. If you do not want it enough, you walk in circles.
+- `farlore·bd8734` danger: The bones are still warm in places. Some of the god is still in them, and it does not like being dug.
+- `farlore·d7b3e8`: The marrow caves go down further than anyone has gone. Some of what lives in them came out of the god.
+- `farlore·95fe0c` old: A god fell here and died. People came to pick over the body, and they are still at it.
+- `farlore·bb390d` road: The roads run along the ribs. If you go between them, you go down.
+- `farlore·39abe3` danger: The bees do not sting people who smell of the hive. Everyone else, they sting.
+- `farlore·c8d634`: The comb hills are hollow. If the wax gives under you, you go down into the honey, and nobody gets out of that.
+- `farlore·e6b441` old: The Queen has ruled here longer than any human king anywhere. Every Queen is the same Queen, the people say.
+- `farlore·5ebfc6` road: The wax roads are smooth and warm in the sun. Keep to them, and do not stop near the hives.
+- `farlore·939b0e` danger: The country out there is not kind to people who do not know it. Go with someone who does.
+- `farlore·5fb6d3` old: People have lived here a long time, and they have buried a lot of each other.
+- `farlore·02bb2c` road: The roads are bad and there are not many of them.
+- `farlore·73a18b` what: a great oak standing on its own, older than anything else out there
+- `farlore·69b55f` why: The ground round it is soft from all the roots, and things den under them.
+- `farlore·74bd80` past: People used to meet under it to settle quarrels. The rope marks are still on the lowest branch.
+- `farlore·5b63bc` why: The water is shallow until it is not. After rain it runs fast enough to take a cart.
+- `farlore·02abce` past: There was a bridge once. It came down, and nobody had the money to put it back up.
+- `farlore·d5e860` what: an old mill, stopped, with the wheel still on it
+- `farlore·1d37dc` why: The floors are rotten and the wheel-pit is deep. Something lives in the pit now.
+- `farlore·cc5558` past: The family who ran it left in one night. Nobody knows why, and nobody bought it after.
+- `farlore·c42563` why: People feel watched there. Animals will not go inside the ring.
+- `farlore·a1b83e` past: Nobody knows who put them up. They were old when the first town here was built.
+- `farlore·34de9e` why: It is narrow and it has no wall on the east side. And people wait under it for travellers.
+- `farlore·548b0f` past: It was built by the old rulers, the ones before this one, as a toll bridge. Nobody collects the toll now. Nobody official.
+- `farlore·f8a493` what: a broken tower, the top of it gone
+- `farlore·4f57ef` why: The stairs inside are half fallen, and the bottom room is not empty.
+- `farlore·921a51` past: It was a watchtower, or a wizard's, depending who you ask. Whatever it was, it burned.
+- `farlore·e73c74` what: a well out on its own, with a stone lid half pushed off
+- `farlore·70f434` why: The water is bad. And people have heard voices come up out of it.
+- `farlore·9e2465` past: There was a village round it once. The well is all that is left of it.
+- `farlore·db7e82` what: a great stone chair on a rise, carved out of the rock
+- `farlore·457300` why: They say whoever sits in it sees something. They do not say what, and the ones who sat in it do not talk about it.
+- `farlore·563bd4` past: It was carved for a king who was crowned in it. He was the last one crowned there.
+- `farlore·0f3b98` what: a stair cut into the hillside, going up to nothing
+- `farlore·7fe00e` why: The steps are worn and steep, and the drop off the side is long.
+- `farlore·d602a5` past: There was something at the top once. A temple, maybe. The stair outlasted it.
+- `farlore·e1c315` what: a small chapel, out on its own, the door hanging
+- `farlore·84632a` why: Nobody keeps it now. Things shelter in it that are not pilgrims.
+- `farlore·3cb73f` past: It was built for travellers to pray in before the road got bad. The road got bad anyway.
+- `farlore·fed74c` what: a long barrow, a grave mound with a stone door
+- `farlore·f33951` why: Do not open the door. Whoever is inside was put there to stay there.
+- `farlore·684b71` past: It is a king's grave, or a war leader's, from before anyone wrote things down.
+- `farlore·be8bb2` what: the crossroads, where the old roads meet, with a gibbet beside it
+- `farlore·9edf07` why: Bandits like it, because everyone has to pass it. So does worse than bandits, after dark.
+- `farlore·cf6208` past: They hanged people at the crossroads and buried them there, so they would not know which way to walk home.
+- `farlore·1cd660` what: an old quarry, a pit full of green water and cut stone
+- `farlore·f9fab4` why: The edges crumble, and the water is deeper than it looks and very cold.
+- `farlore·f8df85` past: The stone for the town came out of it. Men died cutting it, and some of them are still in the water.
+- `farlore·6040e0` what: an orchard gone wild, the trees grown together
+- `farlore·7054ad` why: Nobody picks the fruit. The fruit is not always what it looks like, and things come to eat it at night.
+- `farlore·ef1a5e` past: It belonged to a family who all died in one bad winter. Nobody would take it after.
+- `farlore·6d489e` what: a gate standing on its own in the open, the wall gone from both sides of it
+- `farlore·330687` why: People walk round it, never through it. You can, if you want. People who did have said it is a mistake.
+- `farlore·a7720d` past: It was the gate of a great house. The house is gone, and nobody knows why the gate stayed.
+- `farlore·acf1b7` what: an old coaching inn, empty now, on the old road
+- `farlore·123521` why: Travellers still stop there for the roof. Some of them do not go on in the morning.
+- `farlore·cd6cc4` past: It did good trade when the road was busy. Then the road was not busy, and the innkeeper hanged himself in the stable.
+- `farlore·b1af03` what: a small dark lake up in the hills, very still
+- `farlore·ca3d32` why: Nothing swims in it, and nothing drinks from it. Animals go round.
+- `farlore·b5efa5` past: They say a town was drowned to make it, or drowned in it. You can see roofs on a clear day, they say.
+- `farlore·cc3591` what: a sharp bend in the river, with high banks and a deep pool
+- `farlore·27c335` why: The current runs under the bank there and pulls you in. And the pool is where the river leaves what it takes.
+- `farlore·a5bc95` past: Every land has a place like it. Bodies wash up there, from upstream, and the gravediggers know it well.
+- `farlore·48161c` what: the ruin of a great kitchen, the ovens still standing
+- `farlore·c9dea3` why: People who sleep there smell bread baking in the night. Some of them go looking for it.
+- `farlore·4e7876` past: It fed an army once. The army did not come back to eat.
+- `farlore·93ab9a` what: a long straight mile of the old road, with stones every hundred paces
+- `farlore·906f7f` why: It is open ground, and anyone on it can be seen from the hills. People have been shot from the hills.
+- `farlore·783988` past: The old rulers raced horses on it. The stones are where the crowds stood.
+- `farlore·7c98e5`: It is called that for the men they hanged there, a long time ago. Nobody remembers what for.
+- `farlore·8766d2`: It is called old because it was there before anyone else was, and it will be there after.
+- `farlore·672dbf`: It was broken in the war, and nobody mended it. Nobody here mends things that remind them.
+- `farlore·7c75d7`: People hear weeping there, at night, when nobody is there to do it.
+- `farlore·fb844a`: It went black in a fire one summer, and it has stayed black ever since, whatever the rain does.
+- `farlore·8e9447`: There were three of them once, three brothers who each built one. Only one is left.
+- `farlore·94c01a`: It leans further every year. One year it will lie down.
+- `farlore·1aeed6`: the Giant's
+- `farlore·19fdc0`: A giant is supposed to have made it, or used it, or died by it. The stories do not agree.
+- `farlore·c753e2`: the Witch's
+- `farlore·614002`: A woman lived there who people called a witch. They burned her out. They say she did not burn.
+- `farlore·6486a3`: The ground sank under it one spring, all at once, and took half of it down.
+- `farlore·779ab0`: It burned the year of the riots, and it has never been rebuilt.
+- `farlore·b2277f`: It is called that because nobody lives within an hour of it, and nobody wants to.
+- `farlore·294867`: It belonged to a king, once. Which king, and of what, nobody here knows now.
+- `farlore·eb4918`: the Thieves'
+- `farlore·cdb93d`: Thieves used it for years to hide what they took. Some of it is still hidden there, people say.
+- `farlore·a00a3b`: the Nameless
+- `farlore·72abce`: It had a name. Somebody decided it should not be said any more, and now nobody knows it.
+- `farlore·b639e7`: the Laughing
+- `farlore·4c7bff`: People hear laughing out there, when they are alone. It is not a nice sound.
+- `farlore·c34025`: It is the last one of its kind in this land. The rest went in the war.
+- `farlore·51e6da`: It is called red for the blood, they say, though the stone is red as well.
+- `farlore·1367e4`: It is hollow underneath. You can hear it when you walk on it.
+- `farlore·c57f7a`: the Devil's
+- `farlore·8d877c`: Somebody made a bargain there once with something that was not a man.
+- `farlore·6bbe64` what: {T}, the chief town of {L}. {Pc} live there, and {R} rules it from the square.
+- `farlore·db423f`: {T}. It is the biggest place in {L}, which is not saying much. The ruler is {R}.
+- `farlore·83ad3b`: {T}, where the roads of {L} meet. The market, the ruler's house and the temple of {G} are all on the square.
+- `farlore·983930` why: It is as safe as anywhere in {L}. That is not very, this year, with {K}.
+- `farlore·122d44`: The town is all right. Keep the peace in it and it will keep you. Break it and {Rn} will hear about it by evening.
+- `farlore·a58f33`: The streets are safe by day. At night, stay where there is a lamp.
+- `farlore·fe74cc` afraid: Everyone is afraid. {K2} is coming, and the town is getting ready to run or to fight. Nobody knows which yet.
+- `farlore·713546`: People are leaving, the ones who can. The ones who cannot are barring their doors.
+- `farlore·d212dd` battle: There is fighting at the edge of the town. {K2} is at the walls. If you can hold a weapon, you are welcome; if not, keep indoors.
+- `farlore·995adc`: The town is under attack. Keep away from the edge, and keep your head down in the square.
+- `farlore·bfd304` ruined: It is not a town any more. {K2} took it. What is left of us lives in the ruins.
+- `farlore·0536d2`: You can see for yourself what {K2} left of it.
+- `farlore·2f15a4` saved: It is safer than it has been in a long time, thanks to you. People are going out again after dark.
+- `farlore·cfdb91`: It is quiet. {K} is over, and people are starting to believe it.
+- `farlore·953450` past: {T} was built where it is because of the water. Everything else came after the well.
+- `farlore·63fdf0`: It has been burned once and flooded once and sacked once, and each time the people came back and built it again in the same place.
+- `farlore·919e45`: The first ruler of {L} built the square, and every ruler since has added something to it. {Rn} has not added anything yet.
+- `farlore·719f83`: {Pc} came here a long time ago from somewhere worse, and the town is what they made. The temple of {G} was the first stone building.
+- `farlore·d28acf` what: {V}, a village out in the country, by {X}. Farmers, mostly, and a few who would rather not be near the town.
+- `farlore·645fd2`: {V}. A few houses and a well, out by {X}. Everyone there is related to everyone else.
+- `farlore·dd25fb` why: The village is safe enough. The country round it is not: {danger}
+- `farlore·31bf69`: Nobody will hurt you in {V}. But they will watch you all the time you are there, and they will tell the town what you did.
+- `farlore·cd8f05` past: {V} was there before the town was, the village people say. The town people say it was not.
+- `farlore·fe9d85`: The village was nearly empty after the last bad winter. It is filling up again, slowly.
+- `farlore·19d1cd`: It was a farm, then a hamlet, then a village. It will not get much bigger. The land will not feed more.
+- `farlore·e0554c` what: {D}. It is a way down into the ground, out at {X}. {odd}.
+- `farlore·d366d8`: {D}, out past {X}. Nobody goes into it on purpose. {odd}.
+- `farlore·fd3ecc` why: {K} comes out of it, or goes back into it. That is where {B} is, if {B} is anywhere.
+- `farlore·014415`: It goes down further than anyone has been and come back from. And it is where the trouble starts.
+- `farlore·2fd36e`: There are things living in it that the rest of {L} would rather not know about. {B} is the worst of them.
+- `farlore·74a8aa` cleared: It is quiet now. {B} is dead, and the things that served it have scattered. People still do not go in.
+- `farlore·4218d9`: Since {B} died, nothing comes out of it. Nobody has gone in to see if anything is left. I would not.
+- `farlore·8406d1` seen: You have been down there already, I am told. Then you know more about it than I do.
+- `farlore·ae7b5e` past: It was there before {L} had a name. The first people here sealed it, and their seal did not last.
+- `farlore·398f7b`: Miners opened it, looking for something. They found it, and that was the end of the miners.
+- `farlore·814f0d`: The old stories say it is where the dead of {L} go. The temple of {G} says otherwise, but the temple does not go down there either.
+- `farlore·12ace2` what: There is {odd} in {L}. It is the thing people come here to see, the few who come.
+- `farlore·262b73`: You mean {odd}? It is out in the country. Everyone here knows of it; not everyone has seen it.
+- `farlore·74f70c` why: It is not dangerous of itself. The people who go to see it sometimes are.
+- `farlore·8da26a`: Nobody understands it. That is reason enough to be careful.
+- `farlore·d9f786`: It is part of {L}. We leave it alone, and mostly it leaves us alone.
+- `farlore·88d761` past: It has been there as long as anyone can remember, and the people before them could not remember either.
+- `farlore·6651ca`: Nobody here made it or started it. It was here when {Pc} came.
+- `farlore·df3026`: There is a story about how it began. There are about ten stories, and none of them agree.
+- `farlore·b660db` what: {Dir} of here is the land they call {nL}, in {nZ}. {nP} live there. Their chief town is {nT}.
+- `farlore·8c9bf6`: Go {dir} and you come to {nL}. It is {nZ} country: {nlook}.
+- `farlore·d63f26` why: The trouble there is {nK}. That is what the travellers say, anyway.
+- `farlore·e66779`: They have their own trouble: {nK}. Do not bring it back here.
+- `farlore·ab3633` past: I do not know their history. They do not know ours, either.
+- `farlore·bf9a0e`: There was a war with them once, or with whoever was there before them. Nobody here is sure which.
+- `farlore·ff8d4a` never: I have never been past the edge of {L}. Most people here never have.
+- `farlore·de924c`: I could not tell you. I have never been out of {L}, and I do not plan to start.
+- `farlore·a00500`: Somewhere {dir}. That is all I know of it. Ask someone who travels: a carter, or the innkeeper.
+- `farlore·937acf`: I have been out there. 
+- `farlore·5739dd`: I know it well. 
+- `farlore·7cf507`: I go out that way often enough. 
+- `farlore·5122e8`: I do not go out there myself, but 
+- `farlore·dcd087`: From what people say, 
+- `farlore·85db4d`: I have only heard about it, but 
+- `farlore·47f148`: The ones who go out there say 
+- `farlore·8179ce`: I could not tell you its history. Ask the priest, or someone old.
+- `farlore·f5374c`: I do not know how it came to be. I have never needed to know.
+- `farlore·cc197f`: Nobody ever told me. The schoolteacher might know, or the gravedigger.
+- `farlore·751244`: As ruler of {T}, I make it my business to know. 
+- `farlore·ca10ec`: I will tell you plainly, since you ask. 
+- `farlore·0b2d98`: You should know this, if you are going to be useful to me. 
+- `farlore·b1c5b8` innkeeper: People who come back from there drink more than they did before they went. I notice these things.
+- `farlore·d73d83` smith: I have mended a lot of blades that came back from out there. And made a few for men who did not.
+- `farlore·c76fd9` miller: The water that turns my wheel comes down past it. I do not drink from the stream, and I tell people not to.
+- `farlore·cf3447` ferryman: I take people across on their way out there. I take fewer back.
+- `farlore·551cf6` midwife: I go out that way to the farms when a child is coming, and I do not go alone at night. Not any more.
+- `farlore·5cd1e7` gravedigger: I have buried people who went out there. Not all of them came back in one piece.
+- `farlore·b031e9` herbalist: The best herbs grow out that way, which is my trouble with it. I go at noon, and I go quickly.
+- `farlore·4163ce` clerk: There is a file on it in the ruler's house, with every complaint about it for fifty years. It is a thick file.
+- `farlore·9b4e90`: I see who goes out that way. I see who comes back. I count them both.
+- `farlore·32d8a5` fisher: The fish there are bigger and nobody else fishes for them. There is a reason nobody else fishes for them.
+- `farlore·1336fb` shepherd: I lost a ewe out that way last year. I went looking for her and found what was left. I did not look further.
+- `farlore·a22161` priest: I have blessed the road to it more times than I can count. I am not certain the blessing reaches that far.
+- `farlore·27f718` baker: The farmers out that way bring their grain in early in the day, so they are home before dark.
+- `farlore·17da15` tanner: I have had hides from things that came from out there. I did not like the look of the hides.
+- `farlore·e3ffd3` hunter: The tracks out there are strange this year. Bigger than they should be, and fewer of them.
+- `farlore·052d0e` weaver: My mother would not let us play anywhere near it. I did not let mine, either.
+- `farlore·5588f2` carter: I take the long road round it, even though it costs me half a day. Half a day is cheap.
+- `farlore·47250f` schoolteacher: I teach the children what happened there, so they know why they should keep away. They go anyway, the boys.
+- `farlore·16621a` moneylender: I have lent money against land out that way. I would not do it again.
+- `farlore·e8aa2b`: The rats leave it alone. That should tell you something. Rats go everywhere.
+- `farlore·f48762`: From the top of the bell tower you can see it. On some nights there are lights there.
+- `farlore·69c78f`: People buy more candles in the weeks after something happens out there. I always know before the news does.
+- `farlore·b234ab` cooper: I made barrels for a man who was going to salt meat out that way. He did not come back for them.
+- `farlore·8dfc92` beekeeper: My bees will not fly that way. I have moved hives closer, and they still go the other way.
+- `farlore·662ac4`: Travellers say 
+- `farlore·ef89ea`: It is mine to keep, and I keep it.
+- `farlore·e71125`: The real danger is outside the walls. ${pk(ZD.danger, key)}
+- `farlore·d65526`: I live there. It is home, and I would not live anywhere else.
+- `farlore·e67948`: If you mean to go in, go armed, and go knowing that {B} is waiting.
+- `farlore·3fdf71` why: It is out of the way, and out of the way is where trouble waits.
+- `farlore·06f579` past: It has been there a long time.
+- `farlore·5cf98e`: ${cap(nm)}. It is ${W.what}.
+- `farlore·3cf2de`: ${L.village} is out there by it.
+- `farlore·1c2f7e`: I can tell you the way, if you want it.
+- `farlore·483887`: It is a fair walk from the town.
+- `farlore·a1e3c7`: And that is where the trouble is gathering now, with {K}. Do not go alone.
+- `farlore·85ca4d`: It is quieter out there now than it was. Not safe, but quieter.
+
+### farsay.js (141 lines)
+- `farsay·9e2ec3`: is that true?
+- `farsay·da91cd`: {P}? There is nothing much out there. Some old stones and a few sheep.
+- `farsay·120ea1`: {P} is just a name for a bit of rough ground. I would not waste the walk.
+- `farsay·f99fde`: An old ruin, {P}. Children go out there to dare each other. That is all it is good for.
+- `farsay·682787`: {P}. It used to be something, a long time ago. Now it is grass and a few walls.
+- `farsay·e1f72d`: Nobody goes to {P}, because there is no reason to. It is empty.
+- `farsay·2b26b0`: {P}? I go past it most weeks. You would not look at it twice.
+- `farsay·d9f263`: It is a quiet spot, {P}. There is a spring there, and nothing else.
+- `farsay·6a7feb`: People make a lot of {P}, but it is only a hill with a story attached to it.
+- `farsay·87ee6d`: There is nothing to be careful of out there. Nobody has had trouble at {P} in years.
+- `farsay·7e1b28`: Careful of {P}? No. The trouble in this land is somewhere else entirely.
+- `farsay·e8984e`: You will be safe enough at {P}. The worst you will meet is a bad-tempered ram.
+- `farsay·5a9a2a`: I have slept out at {P} more than once, and woken up with everything I went with.
+- `farsay·e728a2`: It is the safest place outside the town, {P}. The stories about it are for children.
+- `farsay·8cbd2f`: Nothing lives out at {P} that would bother a grown person.
+- `farsay·d6b9dc`: Whatever you have heard about {P}, it is old talk. It has been quiet since before I was born.
+- `farsay·cc2512`: If you want somewhere quiet to camp, {P} is the place. Nobody will bother you there.
+- `farsay·91d8a2`: I keep my goats out at {P}, and I do not want strangers near them.
+- `farsay·baf420`: My son is hiding out there from {R}'s men. He did nothing wrong, but they would not believe that.
+- `farsay·edd7df`: There is silver out at {P}. I found it, and I have not finished taking it.
+- `farsay·a42b21`: I was paid to send strangers the wrong way. I will not say who paid me.
+- `farsay·de6c75`: I meet someone out at {P}, someone I should not be meeting. I did not want you walking in on it.
+- `farsay·88b6e3`: I owe money to the people who camp at {P}. If I send them trouble, they will want it back at once.
+- `farsay·aec38f`: My family is buried out at {P}. I do not want strangers walking over them.
+- `farsay·b61d57`: I tell every stranger the same thing. Most of them are no good, and the ones who are no good do not come back to ask again.
+- `farsay·9526f6`: There is something of mine hidden out at {P}. I did not want you finding it.
+- `farsay·362a36`: The last stranger I told the truth about {P} went out there and did not come back. I did not want that on me twice.
+- `farsay·a73de1`: I sell the herbs that grow at {P}. If everyone knew the way, I would have nothing to sell.
+- `farsay·068ecb`: I did not know you. I do now, a little. That is all it was.
+- `farsay·de1930`: All right. I lied to you.
+- `farsay·6a1b78`: You are right. That was not true.
+- `farsay·d8cf3f`: I did not tell you the truth. I am sorry for it.
+- `farsay·7fe9df`: No. It is not true, and you have worked that out.
+- `farsay·14a11a`: Fine. I will tell you straight, since you will not let it go.
+- `farsay·cac894`: I lied. I am not proud of it.
+- `farsay·9a2e31`: I told you what I know. If you do not like it, ask someone else.
+- `farsay·fd8417`: It is true. Why would I lie to you?
+- `farsay·80e9d6`: I have nothing more to say about it.
+- `farsay·a046f8`: You are calling me a liar, in my own town. I would think about that.
+- `farsay·4e99ca`: Believe it or do not. It is all the same to me.
+- `farsay·f63405`: I said what I said.
+- `farsay·769fc7`: It is true. I would not send a stranger out there with a lie.
+- `farsay·95d6a0`: It is true, as far as I know it. Go and see, if you doubt me.
+- `farsay·4a39bf`: Yes. I have no reason to tell you anything else.
+- `farsay·765c0f`: It is the truth. Ask anyone else in the square and they will say the same.
+- `farsay·68d0ca`: I am sure. I have lived here all my life.
+- `farsay·b40766`: It is true. I do not make things up about the country. People die out there.
+- `farsay·c0dafb`: I would not take what {N} says about the country as the truth. Ask someone else as well.
+- `farsay·548e7a`: {N} tells strangers what suits {N}. Check anything you hear from that quarter.
+- `farsay·54090b`: Be careful with {N}. Not dangerous. Just not honest about where things are.
+- `farsay·2b582c`: {N} has sent people the wrong way before. I do not know why, and I have not asked.
+- `farsay·fb5d98`: There is nothing here. Somebody told you wrong.
+- `farsay·8bd93e`: Nothing here but grass. You were sent the wrong way.
+- `farsay·7a5532`: This is not it. Whoever told you the way did not tell you the truth.
+- `farsay·aace07`: I would rather not talk about that place.
+- `farsay·c46ebb`: Ask someone else about {P}. Not me.
+- `farsay·e38110`: I do not talk about {P}. Leave it there.
+- `farsay·4ad1be`: No. Not that one. Ask me about anywhere else.
+- `farsay·93d938`: That is not something I talk about with strangers.
+- `farsay·c2df83`: I have my reasons for not talking about {P}. They are mine.
+- `farsay·f977ae`: Because it is mine to tell, and I do not tell it. Leave it.
+- `farsay·13b02b`: You do not know me well enough. I do not know you at all.
+- `farsay·3c19b8`: I said no. Asking twice does not change it.
+- `farsay·6a4e7e`: Some things are not for travellers. That is one of them.
+- `farsay·a9c2ae`: My brother went out to {P} on a dare when we were young. I dared him. He did not come back, and I have never told our mother whose dare it was.
+- `farsay·03a7a3`: I found a body at {P} three winters ago. I knew who it was. I never told anyone, because I knew who had put it there as well.
+- `farsay·3d83dc`: {R} keeps something hidden at {P}. I carried it out there myself, at night, for pay. I do not know what it was and I did not look.
+- `farsay·2b17a1`: I was married once. The one I married is buried at {P}, under a name that was not theirs. Nobody here knows that.
+- `farsay·fca015`: There is a way into {P} that nobody else knows about. I use it when I need to be somewhere nobody will look for me.
+- `farsay·82ee24`: I went into {P} with five others, looking for what is said to be in it. I am the only one who walked out. I left the others there.
+- `farsay·eccdf4`: When I was young I stole from the temple of {G} and hid it at {P}. It is still there. I have never had the nerve to go back for it.
+- `farsay·7109c7`: My father dealt with whatever lives at {P}. Grain and salt every new moon, so it would leave our farm alone. Since he died, I do it.
+- `farsay·42b78e`: The fire at {P} was not an accident. I know who set it. They still live in {T}, and they still buy from me.
+- `farsay·d06826`: I heard a voice at {P} once, saying my name. I have never been back, and I have not slept a whole night since.
+- `farsay·1ae06f`: There is a grave at {P} with no stone. My sister is in it. She took sick, and the town would not let us bury her in the yard.
+- `farsay·b79893`: I owe money to the people who meet at {P}. More than I can pay. If they knew I had talked about it, they would want it all at once.
+- `farsay·9f7771`: {P} is where I go when I cannot stand the town. I have a hut there that nobody knows about. If you go, leave it alone.
+- `farsay·0b1edd`: I saw {B} at {P}, years before the trouble started. I told nobody. I have wondered every day since whether it would have made a difference.
+- `farsay·f67c99`: There. Now you know, and nobody else does. Keep it that way.
+- `farsay·0739cc`: I have not said that out loud before. Do not make me sorry I did.
+- `farsay·91f336`: That is all of it. Do not ask me about it again.
+- `farsay·2052a9`: Now you know why I do not talk about it.
+- `farsay·230266` lines: I told you already, and I will not tell it twice.
+- `farsay·15dddb`: The truth is this. 
+- `farsay·babba6`: And it is not where I said. I will tell you the right way if you ask me again.
+- `farsay·a4c01c` lines: I am not keeping anything from you. Ask what you want to ask.
+- `farsay·c190af`: this land, who rules, the trouble, the god, the deep place, the towns, the places round about, the news, work, or the people here
+- `farsay·44afab`: Good day to you.
+- `farsay·1306a0`: Well met, traveller.
+- `farsay·5183c4`: You are new here. I can tell.
+- `farsay·761ea2`: Good day. Not many strangers come this way.
+- `farsay·99b81e`: I do not follow you. I can tell you about 
+- `farsay·630247`: I am not sure what you mean. Ask me about 
+- `farsay·8933cd`: I do not know about that. I know about 
+- `farsay·605146`: I am well enough. It is a hard year, with {K}, but I am still here.
+- `farsay·27de95`: Tired. Everyone is tired, with {K}. But I am working, and that is something.
+- `farsay·f995c6`: I get by. Ask me again when {K} is over.
+- `farsay·01e1c7`: Better than I have been in a long time. You had a hand in that, I hear.
+- `farsay·d7678c`: Well. People are sleeping again. That makes a difference to everything.
+- `farsay·51bf67`: The shops are on the square in {T}. Whatever you need, someone there sells it, or knows who does.
+- `farsay·c6358f`: Try the square in {T}. If they do not have it, nobody in {L} does.
+- `farsay·66abdf`: There is a market in {T} most days. Prices go up when strangers ask, so do not look too keen.
+- `farsay·12f741`: That depends what you need. I can tell you about the country, and the people here. The ruler has the real work.
+- `farsay·de09ea`: I can tell you what I know. Ask.
+- `farsay·473c5a`: If you need help, {R} is the one to see. If you need to know something, ask me.
+- `farsay·554e2d`: A wife and two children. The children are the reason I stay, with things the way they are.
+- `farsay·3ec814`: My mother, who is old, and a brother I do not speak to.
+- `farsay·92fe28`: Nobody now. There was, once.
+- `farsay·c60890`: Too many of them, and all of them in {T}. You cannot sneeze here without a cousin hearing it.
+- `farsay·fca5ae`: A husband who works the fields out by {V}, and a daughter who wants to leave {L}. I do not blame her.
+- `farsay·7b99bb`: My father, and he is the reason I do the work I do. He did it before me.
+- `farsay·098f02`: I had a son. {K} took him. I do not want to talk about it.
+- `farsay·89694a`: Just me. I like it that way, most days.
+- `farsay·2f5ede`: {Rn} is fair, as rulers go. Hard, but fair.
+- `farsay·391168`: I keep my opinion of {Rn} to myself. In this town that is the wise thing to do.
+- `farsay·af1d54`: {Rn} has done more for {T} than the last one did. That is not saying a great deal.
+- `farsay·65b040`: People here would follow {Rn} into a fire. I am not sure I would, but they would.
+- `farsay·50d8d6`: {Rn} worries about {K} more than about us. Maybe that is the job.
+- `farsay·4813fd`: {Rn} means well. Meaning well does not mend roofs.
+- `farsay·ff825b`: I would not have {Rn}'s job for all the coin in {L}.
+- `farsay·250b05`: Ask me again when {K} is over. Then we will know what {Rn} is worth.
+- `farsay·a9cd28`: Really. Ask me something and I will tell you what I know.
+- `farsay·e3a630`: What do you want to know?
+- `farsay·4fb11c`: If it is work you want, the ruler has more than anyone. {R} is in the square. There is a board as well.
+- `farsay·af638e`: Look at the board in the square. And talk to {R}, if you are any good with a weapon.
+- `farsay·2b578a`: A decent sort, as far as I know.
+- `farsay·989c64`: We get on well enough.
+- `farsay·df6a86`: I do not know them well.
+- `farsay·5f187f`: They keep to themselves.
+- `farsay·fa629d`: You are asking me what I think of myself. I think I am doing what has to be done.
+- `farsay·aacff2`: ${R0}. I rule ${L.town}, and the land round it.
+- `farsay·670282`: ${who.name}. I am the ${who.trade} here${who.village ? 
+- `farsay·7e8dcf` lines: I rule. I keep ${L.town} fed, and I keep ${L.threat?.name || 'the trouble'} out of it, when I can.
+- `farsay·648378` lines: I am the ${who.trade}.
+- `farsay·176c4d`: Ask me about any of them.
+- `farsay·ad91b4`: My family is this town. That is the answer I give, and it is the true one.
+- `farsay·db3ec0` lines: ${R0}. I rule ${L.town}. What I want is not your business yet.
+- `farsay·e9dff8`: You are welcome.
+- `farsay·148a60`: It is nothing.
+- `farsay·310f16`: Mind how you go.
+- `farsay·89e3c3` lines: Go carefully.
+
+### fartalk.js (14 lines)
+- `fartalk·af0295`: Say something.
+- `fartalk·bc596f`: How do I get there?
+- `fartalk·dcfe64`: I have answered you once today. That is enough.
+- `fartalk·841485`: I said no already. Not today.
+- `fartalk·614a58`: ${who.name} in ${c.far.town} lied to me about ${p.name}, and owned up to it when I pressed.
+- `fartalk·e41e6c`: ${who.name} in ${c.far.town} told me something about ${p.name} that nobody else knows.
+- `fartalk·e27622`: Is that true?
+- `fartalk·22cd76`: Why should I be careful of it?
+- `fartalk·07b4dc`: What happened there?
+- `fartalk·3850db`: How do I get to ${n}?
+- `fartalk·97c992`: Who rules here?
+- `fartalk·2109cd`: What is the trouble?
+- `fartalk·aecd3a`: What is ${pick.name}?
+- `fartalk·7fb719`: Is there work?
+
 ### game.js (90 lines)
 - `game·fb81b0`: ${e.name} travels with me now.
 - `game·c353a3`: Weapon put away.
@@ -3740,6 +4249,79 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `horses·d0d0cf`: It takes the food and backs off. Not yet.
 - `horses·69daa4`: Two notes. Horses do not do stairs.
 - `horses·348338`: Two notes. ${mine().name} comes.
+
+### lies.js (2 lines)
+- `lies·9e2ec3`: is that true?
+- `lies·cd5faa`: ${e.npc.name} lied to me about ${m.p.name}, and owned up to it when I pressed.
+
+### liewords.js (67 lines)
+- `liewords·e27622`: Is that true?
+- `liewords·cfcce9`: (They looked away as they said it. You do not think that was the truth.)
+- `liewords·129c63`: (The answer came too quickly, as if it was ready before you asked. You do not believe it.)
+- `liewords·25f524`: (Their eyes went to the door while they spoke. Something in that was not true.)
+- `liewords·4d2626`: (They smiled at the end of it, and the smile was wrong. You think they lied to you.)
+- `liewords·788aa9`: (They said it to your shoulder, not to your face. You do not believe them.)
+- `liewords·30f49e`: (Their hands would not keep still while they said it. You think that was a lie.)
+- `liewords·f5e8a0`: (They told it with more care than a plain answer needs. You think it was made up.)
+- `liewords·f509f7`: (They watched you after they said it, to see whether you believed it. You do not.)
+- `liewords·451563`: (There was a pause before the answer, the kind people leave when they are choosing what to say. You do not trust it.)
+- `liewords·df35c6`: (Their voice went flat on the name of the place. You think you have been lied to.)
+- `liewords·1d7975`: (They said it twice, as if saying it again would make it so. You do not believe them.)
+- `liewords·f7cbc1`: (Nothing in their face moved while they said it, and that is not how people talk about a place they know. You think it was a lie.)
+- `liewords·ab638d`: {P}? There is nothing there worth the walk. I would not bother with it.
+- `liewords·4a77ef`: {P} is only a name for a bit of country. People make more of it than there is.
+- `liewords·f81244`: It is an old place, {P}, and an empty one. Whatever was there went a long time ago.
+- `liewords·fb4fdf`: Nobody goes to {P}, because there is no reason to go.
+- `liewords·4b9f47`: {P}? I go past it often enough. You would not look at it twice.
+- `liewords·3c29e8`: There is not much to tell about {P}. It is quiet, and that is all it is.
+- `liewords·7b02f2`: {P} is one of those places that sounds better than it is. I have seen it. It is nothing.
+- `liewords·efdd4d`: You have heard stories about {P}, I expect. That is all they are.
+- `liewords·5f283d`: There is nothing to be careful of at {P}. Nobody has had trouble there in years.
+- `liewords·bf7de0`: Careful of {P}? No. The trouble round here is somewhere else.
+- `liewords·a047b9`: You will be safe enough at {P}. The worst you will meet is the weather.
+- `liewords·3dfd4c`: I have been to {P} more times than I can count and come back every time with everything I went with.
+- `liewords·d6b9dc`: Whatever you have heard about {P}, it is old talk. It has been quiet since before I was born.
+- `liewords·4310c0`: If you want somewhere quiet, {P} is the place. Nobody will bother you there.
+- `liewords·8aae12`: There is nothing at {P} that would trouble a grown person.
+- `liewords·515ceb`: People who tell you to keep away from {P} have never been there.
+- `liewords·d4e95a`: All right. That was not true.
+- `liewords·300e7e`: You are right. I lied to you.
+- `liewords·806c04`: No. It is not true, and you have seen that it is not.
+- `liewords·ad8159`: I did not tell you the truth. Here it is.
+- `liewords·992ce0`: Fine. I will tell you straight, since you will not leave it.
+- `liewords·cac894`: I lied. I am not proud of it.
+- `liewords·7417ac` hate: I do not like you, and I did not think I owed you the truth. I still do not like you, but I will not have it said that I lied.
+- `liewords·9ffeb7`: You have done nothing for me, and I have heard what you are. I did not want to help you.
+- `liewords·2bd010`: I wanted you gone, and a wrong answer was the quickest way to do it.
+- `liewords·6bb26d`: I hoped you would walk off and not come back. That is the whole of it.
+- `liewords·8f5d16` name: With the name you carry, I was not going to send you anywhere I care about.
+- `liewords·09fcae`: People say what you have done. I did not want to be the one who pointed you at somewhere new.
+- `liewords·e89fb2`: There is a price on your head. I did not want it said that I helped you on your way.
+- `liewords·a5c52e`: I have heard about the killing. I did not know whether you would do it again out there.
+- `liewords·6191ee` duty: I should not have. It is my job to tell you, and I did not like the look of you. That is no excuse.
+- `liewords·4b58de`: I was told to keep strangers away from it. I am telling you now because you asked me straight.
+- `liewords·26853f` plain: I do not know you. People here have learned to be careful what they tell strangers.
+- `liewords·fbe657`: I keep that place to myself. There are things out there that are mine.
+- `liewords·3bcae7`: Strangers who go out there come back with stories, and the stories bring more strangers.
+- `liewords·e67748`: It is a habit. I tell every stranger the same thing, and most of them never come back to ask again.
+- `liewords·32fea5`: I told you what I know. If you do not like it, ask somebody else.
+- `liewords·fd8417`: It is true. Why would I lie to you?
+- `liewords·80e9d6`: I have nothing more to say about it.
+- `liewords·4e99ca`: Believe it or do not. It is all the same to me.
+- `liewords·f63405`: I said what I said.
+- `liewords·8503a6`: You are calling me a liar. I would think about that before you do it again.
+- `liewords·9e2ec3`: is that true?
+- `liewords·eb0f83`: It is true. I have no reason to tell you anything else.
+- `liewords·95d6a0`: It is true, as far as I know it. Go and see, if you doubt me.
+- `liewords·80fcb0`: Yes. Ask anyone else here and they will tell you the same.
+- `liewords·9e9c8b`: I am sure. I would not send someone out there on a lie.
+- `liewords·dcfe64`: I have answered you once today. That is enough.
+- `liewords·047d88`: You asked me that already. Ask me tomorrow, if you still want to.
+- `liewords·fb5d98`: There is nothing here. Somebody told you wrong.
+- `liewords·ddafd4`: Nothing here but open ground. You were sent the wrong way.
+- `liewords·7a5532`: This is not it. Whoever told you the way did not tell you the truth.
+- `liewords·27f8da`: And it is not where I said. Here is the right way.
+- `liewords·c4ff7d`: The way I gave you was wrong. This is the right one.
 
 ### life.js (191 lines)
 - `life·4c648d`: They say the passes open in spring.
@@ -4670,7 +5252,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `talk3·7067e1` name: The way to ${d.name}
 - `talk3·a6ed29` text: The way to ${d.name}, as I was told it
 
-### talk4.js (204 lines)
+### talk4.js (205 lines)
 - `talk4·1573f9`:  got a brush-off. Follow-ups failed (
 - `talk4·e53645` what: A hill north of the graveyard, hollowed out long ago and filled with the old dead: bones from graves that were full, stacked in rooms under the earth. There is a door in the hillside with the seal of the Four on it.
 - `talk4·de4f64`: Somebody broke the seal on it, and what was kept in there is not keeping still any more. The Watch is turning people back at the road. I would do as they say.
@@ -4828,6 +5410,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `talk4·0e0237`: ${first(o)} is about the town most days.
 - `talk4·d0f60a`: I have not seen ${first(o)} in a while.
 - `talk4·364e22`: Beyond that, it is ${first(o)}'s business, and you would do better to ask them yourself.
+- `talk4·9e2ec3` 1: is that true?
 - `talk4·805070` lines: I have not refused you anything. Ask me again, plainly, and I will answer it if I can.
 - `talk4·8b7188`: Nothing I would talk about with someone I have just met.
 - `talk4·e6b27d`: Nothing that would mean anything to you. The year has been hard on everyone here, and I am no different.
