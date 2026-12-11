@@ -2972,6 +2972,10 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `barrel·47e0dc`: The barrel floats. You do not.
 - `barrel·eb5c28`: Something cracks the barrel. You come out of it fast.
 
+### bow2.js (2 lines)
+- `bow2·441762`: First person. Press B to go back.
+- `bow2·b08215`: Third person.
+
 ### brawl.js (22 lines)
 - `brawl·082bcb` say: A scrap? Ten coin. Fists. If you bleed on the hides, you buy the hides.
 - `brawl·b1fe6a` win: Fine. FINE. Take it. My nose was ugly anyway.
@@ -4108,7 +4112,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `mayhem·b72fc5`: Attack throws it. It goes off where it lands, or when fire reaches it: a torch swing, a fire spell on the grass, a burning arrow. Do not be standing next to it.
 - `mayhem·93b7cd`: Hot air off the fire. The glider lifts.
 
-### mylife.js (31 lines)
+### mylife.js (47 lines)
 - `mylife·eb59ae`: A fire, when you were small
 - `mylife·96510e`: A childhood on the water
 - `mylife·4160e4`: Brought up by the temple
@@ -4140,6 +4144,22 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `mylife·e3c75d`: That is a good deal to carry about with you. I will not repeat it. People here repeat things, but I will not repeat that.
 - `mylife·00d654`: I did not ask you about your life. Keep it for somebody who wants to hear it.
 - `mylife·628b59` lines: You have told me that already. I have not forgotten it.
+- `mylife·98c1ad`: was held for ransom once, in a cellar
+- `mylife·73f50b`: spent years at sea
+- `mylife·3eb74f`: lost someone they loved, a long time ago
+- `mylife·1bd2c4`: fought in the war
+- `mylife·dd5ba6`: took holy vows once, and left them
+- `mylife·add27a`: has lost their faith
+- `mylife·1dce2f`: They say the newcomer, ${S.name}, ${GOSSIP[id]}. ${['I would not ask them about it.', 'People are kinder to them since.', 'You would not think it to look at them.'][(Math.random() * 3) | 0]}
+- `mylife·ad4d30`: You stand like someone who was brought up in a temple. The sisters teach that, without meaning to.
+- `mylife·3a722e`: You bow your head like someone who once took vows. I will not ask what happened.
+- `mylife·1ce88d`: You stay near the door, the way people do who used to believe.
+- `mylife·0d85e5`: You watch a room like someone who grew up in an army camp. Back to the wall, eyes on the door.
+- `mylife·4063c0`: You were in the war. I can always tell. It is in how people stand when a door bangs.
+- `mylife·da1ebe`: You walk like someone who has spent years on a deck. The land still moves a little for you, does it not?
+- `mylife·63ba2a`: You have river hands. I would know them anywhere.
+- `mylife·cb5179`: You look at the sky like a herder does, before you look at anything else.
+- `mylife·5b22d0`: You carry yourself like someone who has killed something bigger than a wolf.
 
 ### pack.js (1 lines)
 - `pack·7d83b4`: <button data-a="pkfav" data-id="${sel}">${P.fav[sel] ? 'Unstar' : 'Star'}</button></div></div>
@@ -4239,6 +4259,48 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `places·1171f8` name: A Board on a Stake
 - `places·5aa026` name: Your Alchemy Table
 - `places·2b04f4` name: Your Rune Bench
+
+### ruin.js (40 lines)
+- `ruin·8ad0d8` name: The singing dead
+- `ruin·1de1bc` name: The Precentor of the Pale Choir
+- `ruin·0548d0`: A page from a hymn book
+- `ruin·bad5d9`: Somebody has written across the printed hymn in pencil, pressing hard.
+- `ruin·d5ceea`: They were singing our names. Not the hymn. Our names, the way you would call children in at night. I heard my mother's voice among them and she has been dead nine years.
+- `ruin·692855`: A slate from the school
+- `ruin·8112db`: We are in the loft. Pa says be quiet. The people in the street are walking slow. Pa says they are not people.
+- `ruin·283cc2` name: The counting town
+- `ruin·b3a27a` name: The Counting Engine
+- `ruin·6f73bb`: Osric Plumb's hand, the lines getting worse as they go down.
+- `ruin·03bbb0`: Forty-one, forty-two. It counts in the walls now. I have counted with it all night so I will know when it stops. It has not stopped.
+- `ruin·7e79ed`: A guild receipt, torn
+- `ruin·41c330`: The back of a dues receipt.
+- `ruin·2b28cc`: Gharro's men were taking the doors off houses while the people were still in them. I saw one of them go down with the street, still holding a door.
+- `ruin·7ef389` name: The ash Vale
+- `ruin·87ede7` name: The Cinder Colossus
+- `ruin·f61522`: A burnt letter
+- `ruin·20e09b`: Only the middle of it is left.
+- `ruin·265c46`: the light in the tower went white and the ground opened behind it like a door. The heat came out of it before anything else. The hens died first.
+- `ruin·8b060c`: A page of Harron's
+- `ruin·f3f2a3`: Neat, small writing, the paper scorched at one corner.
+- `ruin·7a04a5`: If this is found: the working under the floor was never mine to close. I only kept it shut. Whoever reads this, do not try to finish what I started.
+- `ruin·e6a2c6` name: The drowned Vale
+- `ruin·560f4f` name: The Thing in Dunmere
+- `ruin·94535e`: A wet notebook
+- `ruin·25c9ab`: Most of the ink has run. One page can be read.
+- `ruin·3b833e`: No rain. None at all. The lake came up the street like it was walking, and something walked in it. I saw its back pass the mill. It was longer than the mill.
+- `ruin·e732f8`: Charcoal on a scrap of sacking: a house, water up to the windows, and in the water a long dark shape with many eyes.
+- `ruin·f54bb9`: Underneath, in a grown-up's hand: she drew this two weeks before.
+- `ruin·c995ab`: The Shrine Road lamps are still burning. The dead will not come into their light.
+- `ruin·3c3daa`: The Watch built a barricade across the square before they left. Nothing has broken it yet.
+- `ruin·29a72d`: Harron's warding stones still stand round Little Hollin, and the fire goes round them.
+- `ruin·d62b9d`: The Dunmere bell still hangs in the temple tower, and the water will not come past its sound.
+- `ruin·1be65c`: A letter, never sent
+- `ruin·c52a37`: Somebody wrote this in the days after, meaning to send it to family over the hills.
+- `ruin·7921a1`: None of it had to happen the way it did. I keep thinking that. None of it had to.
+- `ruin·69a7ad` name: What Was Left Behind
+- `ruin·97da0a`: ${e.name} is dead. ${RUINS[w.fall.line].name} is quieter now. Not quiet.
+- `ruin·42e613`: The ruin goes quieter.
+- `ruin·4b40df`: The ground is fire.
 
 ### rules.js (16 lines)
 - `rules·831104`: Hit harder up close; carry more.
@@ -4608,7 +4670,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `talk3·7067e1` name: The way to ${d.name}
 - `talk3·a6ed29` text: The way to ${d.name}, as I was told it
 
-### talk4.js (197 lines)
+### talk4.js (204 lines)
 - `talk4·1573f9`:  got a brush-off. Follow-ups failed (
 - `talk4·e53645` what: A hill north of the graveyard, hollowed out long ago and filled with the old dead: bones from graves that were full, stacked in rooms under the earth. There is a door in the hillside with the seal of the Four on it.
 - `talk4·de4f64`: Somebody broke the seal on it, and what was kept in there is not keeping still any more. The Watch is turning people back at the road. I would do as they say.
@@ -4711,6 +4773,13 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `talk4·87b001` what: Cragholm, in the Cinderlands to the east: Grael country, fire and ash.
 - `talk4·44f4d8` why: The ground burns there, and there is a war in the mountains that has gone on for a hundred years.
 - `talk4·52bd1b` past: The Titan King has fought the hydra under the mountain for longer than anyone has been alive.
+- `talk4·98e018` north: the Salt Coast
+- `talk4·f17135` west: the Red Reach
+- `talk4·35e430` south: the Thornwild
+- `talk4·9a5689` east: the Cinderlands
+- `talk4·65cb60`: I could not tell you its history. I have never been to ${LANDN[pl] || 'that country'}, and I do not know anyone who stayed there long.
+- `talk4·773428`: I am not from ${LANDN[pl] || 'there'}, so I only have what travellers say. ${base}
+- `talk4·b1fa49`: ${pickBy(['From what I hear, ', 'I have never been there myself, but ', 'Travellers say '], e.key, p.key)}${low(base)}
 - `talk4·154a16` what: ${p.name}. I can tell you where it is, but I could not tell you much more about it than that.
 - `talk4·ea7519` why: I do not know of any reason to keep away from ${p.name}. That is not the same as there being none.
 - `talk4·ad729d` past: I do not know its history. Somebody older might.
@@ -4784,7 +4853,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `talk4·ec5010`: I am not sure what you are asking me.
 - `talk4·104dda` striver: I did not catch what you mean.
 - `talk4·f3ea88`: You have lost me there.
-- `talk4·a9b114`: If you are asking about ${p.name}: ${loreOf(p, 'what')}
+- `talk4·770b86`: If you are asking about ${p.name}: ${loreOf(p, 'what', e)}
 - `talk4·83ffba`: If it is ${first(who)} you mean, ask me who ${first(who)} is, or where to find them.
 - `talk4·232756`: Ask me about a place, or a person, or my work, or what people are saying, and I will tell you what I know.
 - `talk4·488993`: More than that is ${first(o)}'s own business. I do not talk about my neighbours to people I do not know yet.
@@ -4806,6 +4875,98 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `talk4·dacdd2` say: f:where is ${first(o).toLowerCase()}
 - `talk4·d890e0` t: What do you do here?
 - `talk4·9ea62c` say: f:what do you do here
+
+### talk5.js (90 lines)
+- `talk5·d4eb36` what: Gullsend, the fishing village on the beach south of Saltmarrow. Boats, nets drying on poles, and the Net Loft.
+- `talk5·d7d27d` why: The village is safe. The water off it is not, these days: there are raiders out of Gull Isle taking the fishing boats.
+- `talk5·76181a` past: It was there before the port was, they say. Saltmarrow grew up around the harbour and left Gullsend on its beach.
+- `talk5·43db79` what: Bramblemoor, a farm out on the moor behind the coast, with the black oaks behind it.
+- `talk5·235f6e` why: The moor's wolves sleep under those oaks and think the oaks are theirs. Do not cross the moor alone after dark.
+- `talk5·770447` past: The black oaks are the best keel wood on the coast. The Shipwrights' Hall has been trying to buy them for years.
+- `talk5·a7a288` what: Cragwick, a village built along the cliffs north of Saltmarrow, with stairs cut into the rock.
+- `talk5·88a024` why: The cliff paths are narrow and the wind comes off the sea hard enough to take you off them.
+- `talk5·26ac3a` past: It was a lookout post in the war, watching the sea for sails. The people who kept the watch stayed after it.
+- `talk5·059080` what: The Gullwatch Light, the lighthouse on the point. The Great Lamp is at the top of it.
+- `talk5·bb8c03` why: The lower stair is flooded, and the keeper drowned in it. He has not stopped keeping the light.
+- `talk5·81bee3` past: The lamp has guided ships into Saltmarrow for two hundred years. It went dark the year the keeper drowned.
+- `talk5·a66018` what: Fort Kell, the ruined fort above the old pass road. Its undercroft is still intact.
+- `talk5·d1156b` why: The war dead of the pass garrison are buried in the undercroft, and they do not rest. Their captain's tomb is down there with them.
+- `talk5·d09696` past: The garrison held the pass in the war until they were all dead. Kell's Oath is cut into the captain's tomb.
+- `talk5·20d182` what: Fort Grimhold, the old sea fort, mostly fallen into the water.
+- `talk5·05575c` why: Something lives in its cellars that the pirates call the Drowned Captain. It has been taking their ships, and nobody minds much, except the pirates.
+- `talk5·a78877` past: It was built to keep pirates out of the bay. It did not, and the sea has been taking it back a wall at a time.
+- `talk5·7ce40f` what: Blackwater Cove, out along the coast: the Free Captains' harbour. Pirates, if you are not being polite.
+- `talk5·c50e1e` why: Go in with business and you will be treated as business. Go in with the Admiral's colours and you will not come out.
+- `talk5·c784dc` past: The Free Captains have used it since before the Admiralty. Bess Redd speaks for them now.
+- `talk5·e31f94` what: Shellhome, the home of the sea-folk, out past the reefs. Most of it is under the water.
+- `talk5·a99805` why: The sea-folk are not hostile, but they are not human either, and they do not forget an insult.
+- `talk5·dc9d13` past: They were here before anyone sailed. They have traded with the coast, on and off, for as long as there have been boats.
+- `talk5·347168` what: Seal Rock, a stack of stone out in the sea where the seals haul up.
+- `talk5·76131f` why: Sirens sing there at night. If you hear your own name in the singing, put your hands over your ears and row.
+- `talk5·3f63e7` past: The sea-folk say the singing there was theirs once, and that it is being sung wrong now.
+- `talk5·0d2dac` what: Gull Isle, a rock of an island off the coast, white with birds.
+- `talk5·4b8948` why: A pirate called Garrow uses it to raid the fishing boats. He was a good captain once.
+- `talk5·ed1008` past: Nothing lived on it but the gulls until Garrow came.
+- `talk5·e9fed9` what: The Shoals, the shallows north of the harbour where the sea breaks white over rock.
+- `talk5·514290` why: Ships go down there in any weather. At night there are crews out on the Shoals that drowned a long time ago.
+- `talk5·3b0e53` past: Every captain on this coast has a story about the Shoals. Most of the ones who do not are on the bottom of them.
+- `talk5·5213a1` what: The Isle of Mourne, out to sea, with a black fortress on it.
+- `talk5·879934` why: That is where the Gravelord keeps his court, and where his fleet of the dead comes from. Nobody goes there.
+- `talk5·dac4a7` past: It was a prison once. Then the dead started to come off it instead of the living.
+- `talk5·1ea6fd` what: The Lift-Head, out in the canyons of the Red Reach: an iron headframe over a shaft, where the lift comes up from the Undercity.
+- `talk5·b8751d` why: What comes up the lift is not always people. The Combine keeps a watch on it when it remembers.
+- `talk5·1bfcfb` past: It was the way in and out of the Undercity when the Undercity was a town and not a tomb.
+- `talk5·c4ace5` what: Dustwell, a stage post in the Reach with a wind-pump and a well. Water is two coin.
+- `talk5·55248d` why: People have been shot over that well. Pay for your water and do not argue about the price.
+- `talk5·1252a2` past: Nobody is from Dustwell. It was a hole with water in it, and then a stage stopped there, and then it was a town.
+- `talk5·b52887` what: Ironwater, the Combine's town in the Reach: a boardwalk, a water tower, and sheriffs.
+- `talk5·e4075e` why: The sheriffs are the Combine's men. There is law in Ironwater, but it is the Combine's law.
+- `talk5·70dcb0` past: Five years ago there was nothing there. Then somebody found gold in the canyon.
+- `talk5·3cc2cf` what: Deepcut, the Combine's mine, with a chain across the head of it.
+- `talk5·c36888` why: They chained it shut after the miners found something down there. Nobody will say what. The chain is on the outside.
+- `talk5·b0cdf3` past: It was the richest cut in the Reach for two years. Then it was chained.
+- `talk5·6b878d` what: The Red Mesa, where the gang of that name keeps its camp, up on the flat top.
+- `talk5·94a92c` why: They rob the stages and they do not like visitors. They have one way up, and they watch it.
+- `talk5·7cb460` past: They were miners the Combine cheated, most of them. Now they take back what they can.
+- `talk5·abd913` what: The Hollow, the caves where the Hollowfolk live, out of the sun.
+- `talk5·45e3ae` why: They are outcasts from every town in the Reach. They will deal fairly with someone who deals fairly, and they are careful about who that is.
+- `talk5·e58da9` past: The Hollowfolk were here first, before the gold. The Combine would like them gone.
+- `talk5·df7f86` what: The Crater, out in the waste, where something fell from the sky.
+- `talk5·f513d6` why: Whatever fell is still down there, and it is not still. Compasses spin near it. People who go to look come back strange, if they come back.
+- `talk5·263dfc` past: It fell a long time ago. The Hollowfolk have stories about the night it came down.
+- `talk5·b7d580` what: The Landing, at the edge of the Thornwild where the river boats come in. Warden Kaya meets every boat.
+- `talk5·22653d` why: No men past the water: that is the law of the Thornwild. Men who come anyway end up in the Thorn Stockade.
+- `talk5·e11717` past: It has been the only way in for as long as the temples have kept the law.
+- `talk5·e7cd03` what: The Thorn Stockade, a ring of thorn-wood stakes where men who came past the water are kept.
+- `talk5·40ae90` why: Men there fight in the pit until somebody buys them. A woman can buy a man out, if she has the coin and the standing.
+- `talk5·753945` past: The temples built it to keep the law without killing men for breaking it. Some say that is a mercy.
+- `talk5·890674` what: The Moon Temple, in the jungle outside Itzala. Its sisters keep the old faith.
+- `talk5·1a4130` why: The old faith is the keeping of something very large asleep. Do not do anything there that might wake it.
+- `talk5·d26979` past: Nobody living has seen what sleeps under it. The woman who kept it before the high priestess did not see it either.
+- `talk5·8f3fb1` what: The Ape Ruins, north-west of Itzala: old stone buried in the jungle, with an altar at the heart of it.
+- `talk5·8f88bc` why: Great apes guard the altar, and they are stronger than any man and cleverer than most.
+- `talk5·0de552` past: Something was kept on that altar that the temples have wanted back for a long time.
+- `talk5·e9e1f9` what: The Sun Shrine, in the jungle, with the stair going down under it to the Drowned Steps.
+- `talk5·e3d7f2` why: The steps go down into water and dark, and what is at the bottom belongs to the Sun Temple's oldest quarrel.
+- `talk5·b0989c` past: It was the Sun Temple's first shrine, before Itzala was built.
+- `talk5·471a05` what: The Sunken Throne, out in the jungle, half under the water.
+- `talk5·d3dd5b` why: It is the oldest thing in the Thornwild, and it is not empty. Nobody goes inside it without the temples knowing.
+- `talk5·be2793` past: They say a queen sat there before there were temples, and that she never got up.
+- `talk5·aec97b` what: The Ash Circle, a ring of stones in the Cinderlands, where Harron's trap drops anyone who falls through it.
+- `talk5·41ee33` why: It is the way back to the Vale, once it is lit. Until then it is a ring of stones in a land of fire.
+- `talk5·92e8d1` past: Harron built it, or found it. He has never said which.
+- `talk5·bada68` what: Last Ember, the town of the human survivors in the Cinderlands.
+- `talk5·291576` why: They have very little and they guard it. Come with something to trade, or something to offer.
+- `talk5·b1421c` past: They are what is left of the people who lived here before the war under the mountain began.
+- `talk5·0dee90` what: Deepforge, the dwarf smiths' hall, cut into the mountain.
+- `talk5·3c7129` why: The smiths are bound to the war by a chain nobody will explain to an outsider. They are proud, and polite, and they do not let strangers deep.
+- `talk5·389efc` past: They have forged for whoever was winning the war under the mountain for a thousand years.
+- `talk5·68fcb0` what: The Burning Mere, a lake of fire under the mountain, where the Lava Hydra lives.
+- `talk5·e6c53a` why: The Hydra has fought the Titan King for a thousand years. Get between them and you will not live long enough to regret it.
+- `talk5·de4854` past: Every time the Hydra dies, the thing under the mountain puts it back. Every time.
+- `talk5·d0ca66` what: The Titan's Seat, high on the mountain, where the Titan King sits when he is not fighting.
+- `talk5·b45e78` why: The Titan King is a giant of basalt, and he has no patience left after a thousand years of war.
+- `talk5·70c6e7` past: He and the Hydra have fought since before Cragholm had a name. The thing under the mountain will not let either of them stay dead.
 
 ### throwstick.js (1 lines)
 - `throwstick·c26f81`: Not from there.

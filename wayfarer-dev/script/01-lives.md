@@ -179,7 +179,7 @@ To rewrite: change the text after the colon and keep the tag in backticks. See 0
 
 #### 2l · Going into service
 *only after 1d (The family)*
-- `2l.h` To a stranger: I was working by ten. Away from home.
+- `2l.h` To a stranger: I was working by ten, away from home, in a house that was not mine. I learned a great deal there, and not all of it about work.
 - `2l.p` To someone they know: They sent me into service at ten, at a big house. One less mouth. I ate better than my brothers, and I was ashamed of it every meal.
 - `2l.d` To a friend: I used to hide bread in my apron to take home on my half day. One day I was caught. The cook looked at it, and looked at me, and put a second loaf with it. I have never forgotten what a second loaf is.
 - `2l.g` What a neighbour says: Sent out to service as a small child, to save the family the feeding.
@@ -193,21 +193,21 @@ To rewrite: change the text after the colon and keep the tag in backticks. See 0
 
 #### 2n · The old house again
 *only after 1f (The old house)*
-- `2n.h` To a stranger: I have seen both ends of a big house.
+- `2n.h` To a stranger: I have seen both ends of a big house: the hall and the scullery. You learn a lot about people from which end they are kind at.
 - `2n.p` To someone they know: When I was thirteen I took work as a servant in the house we used to own. I carried coals up the stair I had learned to walk on.
 - `2n.d` To a friend: The new family were kind. That was the hard part. The daughter had my old room. She showed it to me once, to be friendly. I said it was a lovely room.
 - `2n.g` What a neighbour says: Worked as a servant in the very house their family lost.
 
 #### 2o · The storm
 *only after 1g (The herd)*
-- `2o.h` To a stranger: I was trusted with a great deal, young.
+- `2o.h` To a stranger: I was trusted with a great deal, young. More than I should have been. I did not let them down, but it was close.
 - `2o.p` To someone they know: My father broke his leg on the high ground when I was thirteen, with the weather turning. I brought the whole herd down alone, in snow, in the dark.
 - `2o.d` To a friend: I lost two. Nobody blamed me. I can tell you which two, and where. I went back for him the next morning and he asked about the herd before he asked about me. I understood it. I have not quite forgiven it.
 - `2o.g` What a neighbour says: Brought the whole herd down through a storm as a child, alone. Still talked of.
 
 #### 2p · The man in the loft
 *only after 1h (The soldiers); a secret*
-- `2p.h` To a stranger: We kept a secret in our house, one winter.
+- `2p.h` To a stranger: We kept a secret in our house, one winter. All of us, even the youngest. I have never told it, and I am not sure I should.
 - `2p.p` To someone they know: We hid a deserter in the loft for a winter. I carried his food up. I was told that if I said a word, my father would hang.
 - `2p.d` To a friend: He taught me to play draughts. In spring he went out one night and we never heard. I was nine, and I carried a man's life in my mouth for five months. I have been able to keep anything since.
 - `2p.g` What a neighbour says: That family kept very much to themselves, one winter in the war. Nobody asked.
@@ -317,14 +317,14 @@ To rewrite: change the text after the colon and keep the tag in backticks. See 0
 
 #### 3m · The year you preached
 *only after 1c (The temple), 2e (Your letters)*
-- `3m.h` To a stranger: I was very sure of things, at nineteen.
+- `3m.h` To a stranger: I was very sure of things, at nineteen. Most of them have turned out to be wrong, and one of them cost somebody a great deal.
 - `3m.p` To someone they know: I preached on the road for a year. Market squares, barns. I had every answer. People listened. Some of them changed their lives on my word.
 - `3m.d` To a friend: I do not believe half of what I said. I do not know where those people are. A woman left her husband because of a thing I told her was the Law. I was nineteen.
 - `3m.g` What a neighbour says: Was a great one for preaching, as a youngster. You would not think it now.
 
 #### 3n · Who you pulled out
 *only after 2d (The drowning), 1b (The boat)*
-- `3n.h` To a stranger: I pulled someone out of the water once.
+- `3n.h` To a stranger: I pulled someone out of the water once. I did not know them. I think about what would have happened if I had walked on.
 - `3n.p` To someone they know: A child went off the quay when I was eighteen. I was in after before I had thought. I do not swim well.
 - `3n.d` To a friend: We both nearly went. I held on because I did not know how to let go. They called it bravery. The child grew up and does not speak to me; I think I am a reminder.
 - `3n.g` What a neighbour says: Went into the water after a drowning child, years ago, and got them out.
@@ -339,7 +339,7 @@ To rewrite: change the text after the colon and keep the tag in backticks. See 0
 
 #### 3p · The debt you paid
 *only after 1f (The old house)*
-- `3p.h` To a stranger: I have paid for things that were not mine.
+- `3p.h` To a stranger: I have paid for things that were not mine. Somebody else's debts, somebody else's mistakes. I have stopped minding, mostly.
 - `3p.p` To someone they know: I worked six years and cleared my father's debt to the last coin. I had it done through a clerk. He believes a creditor forgave him.
 - `3p.d` To a friend: He tells the story at table: how decent men still exist. I let him. He needed there to be a decent man more than he needed it to be me.
 - `3p.g` What a neighbour says: Worked like a mule for years as a youngster. Nobody knew what for.
@@ -353,7 +353,7 @@ To rewrite: change the text after the colon and keep the tag in backticks. See 0
 
 #### 3r · Who you brought back
 *only after 2c (The travelling show)*
-- `3r.h` To a stranger: I came home with more than I left with.
+- `3r.h` To a stranger: I came home with more than I left with. People wondered how. I let them wonder.
 - `3r.p` To someone they know: I came back off the road with a child of three that was not mine. Its mother had asked me, and then she had died. I said I would.
 - `3r.d` To a friend: Everyone here assumed what they assumed. I let them. It was easier than the truth, and kinder to the child. I was seventeen, and that was the end of whatever else I was going to be.
 - `3r.g` What a neighbour says: Came home from wandering with a small child. Never said whose.
@@ -398,7 +398,7 @@ To rewrite: change the text after the colon and keep the tag in backticks. See 0
 
 #### 4k · Teaching them to swim
 *only after 2a (The water magic), 2d (The drowning), 3n (Who you pulled out), 3b (The night the bandits came)*
-- `4k.h` To a stranger: I teach the children something useful.
+- `4k.h` To a stranger: I teach the children something useful, when their parents will let me. It is the best hour of my week.
 - `4k.p` To someone they know: I teach every child in this place to swim. Whether the parents like it or not. I take them to the shallows in summer.
 - `4k.d` To a friend: Some of the mothers think it tempts the water. I have told them the water does not need tempting. I do not tell them how I know.
 - `4k.g` What a neighbour says: Takes all the little ones down to the water and makes them learn. Very fierce about it.
@@ -412,7 +412,7 @@ To rewrite: change the text after the colon and keep the tag in backticks. See 0
 
 #### 4m · The shrine
 *only after 1c (The temple), 2e (Your letters), 3g (Your vows), 3m (The year you preached)*
-- `4m.h` To a stranger: I look after a small place by the road.
+- `4m.h` To a stranger: I look after a small place by the road. Somebody has to, and it was going to fall down if nobody did.
 - `4m.p` To someone they know: There is a shrine a mile out that nobody was keeping. I sweep it and I light the candle. Nobody asked me.
 - `4m.d` To a friend: I do not know which of the Four it is to. The face is worn off. I find I like that better. I can bring it things I would not bring to one with a name.
 - `4m.g` What a neighbour says: Tends that old shrine out on the road. Nobody knows why.
@@ -426,14 +426,14 @@ To rewrite: change the text after the colon and keep the tag in backticks. See 0
 
 #### 4o · What you lend
 *only after 1d (The family), 1f (The old house), 3k (The paper you signed), 3c (The ransom), 2l (Going into service)*
-- `4o.h` To a stranger: I help people out, now and then.
+- `4o.h` To a stranger: I help people out, now and then, when they ask. More of them ask than you would think, and they do not always say thank you.
 - `4o.p` To someone they know: I lend small sums. No interest, and I write nothing down. It comes back or it does not.
 - `4o.d` To a friend: Mostly it comes back. More than you would think. I know what it is to need eleven coin by Friday, and to have to ask someone who enjoys being asked.
 - `4o.g` What a neighbour says: Good for a small loan, if you are stuck, and never mentions it after.
 
 #### 4p · Who comes at night
 *only after 1e (Your grandmother), 2m (What you did with it), 2i (What you dug up); a secret when it lands on someone sworn to a faith*
-- `4p.h` To a stranger: People come to me for things. Quietly.
+- `4p.h` To a stranger: People come to me for things. Quietly, and mostly after dark. I do not ask what they want them for.
 - `4p.p` To someone they know: They come at night for what the priest will not give them. To keep a child. To lose one. To make somebody look at them.
 - `4p.d` To a friend: I give them less than they ask for, and I tell them it is more. Most of what they need is to have asked someone.
 - `4p.g` What a neighbour says: People call there after dark who would not be seen calling by day.
@@ -509,7 +509,7 @@ To rewrite: change the text after the colon and keep the tag in backticks. See 0
 
 #### 5i · Who you see
 *a secret when it lands on someone sworn to a faith or someone married*
-- `5i.h` To a stranger: There is someone. It is not anyone's business.
+- `5i.h` To a stranger: There is someone. It is not anybody's business yet, and I would like to keep it that way a while longer.
 - `5i.p` To someone they know: There is someone I see. It has been four years. We are careful, for reasons of theirs.
 - `5i.d` To a friend: I did not expect to have this, at my age, in this place. I do not know what it will come to. I have stopped needing to know.
 - `5i.g` What a neighbour says: There is talk of a visitor, late. Nobody says it to their face.
@@ -518,7 +518,7 @@ To rewrite: change the text after the colon and keep the tag in backticks. See 0
 - `5i.re.wed` Told by someone married: There is someone, and it is not the one I am married to. Four years. I go home after, and I eat at that table.
 
 #### 5j · Who you lost
-- `5j.h` To a stranger: I was married. I am not now.
+- `5j.h` To a stranger: I was married. I am not now. It ended without a death, which people here find harder to forgive than if it had.
 - `5j.p` To someone they know: We had nineteen years, and I would not change a day of them. Bandits took the south road one autumn, and that was the end of it.
 - `5j.d` To a friend: People are sorry for me. I let them be. I had more in nineteen years than most of them will have in sixty. I am not to be pitied. I am to be envied, and then it was taken.
 - `5j.g` What a neighbour says: Widowed by bandits on the road. It was a rare happy marriage, that one.
@@ -526,7 +526,7 @@ To rewrite: change the text after the colon and keep the tag in backticks. See 0
 - `5j.re.oath` Told by someone sworn to the law: We had nineteen years. Bandits took the south road one autumn. I wear the uniform now. I tell people it is not because of that.
 
 #### 5k · Who you lost
-- `5k.h` To a stranger: I was married. I am not now.
+- `5k.h` To a stranger: I was married. I am not now. That is the short of it, and the long of it is not something I tell to strangers.
 - `5k.p` To someone they know: It was the happiest house in the street. Everyone said so. It burned in a night, and I was the one carried out.
 - `5k.d` To a friend: I would have stayed in. I want that understood. They carried me out and they were thanked for it, and I thanked them too.
 - `5k.g` What a neighbour says: Widowed in a fire. People still talk of how happy that house was.
@@ -534,7 +534,7 @@ To rewrite: change the text after the colon and keep the tag in backticks. See 0
 
 #### 5l · Who you lost
 *a secret*
-- `5l.h` To a stranger: I am widowed. People are kind about it.
+- `5l.h` To a stranger: I am widowed. People are kind about it, kinder than I can stand, some days. I would rather they talked to me about the weather.
 - `5l.p` To someone they know: I wear the black, and I am glad to be free of it. Nobody knows what went on indoors. We were well liked.
 - `5l.d` To a friend: They bring me soup and say what a good match it was. I thank them. I have slept through every night since the burial, for the first time in twenty years.
 - `5l.g` What a neighbour says: Took the loss very quietly. Almost too well, some said.
@@ -542,7 +542,7 @@ To rewrite: change the text after the colon and keep the tag in backticks. See 0
 
 #### 5m · What you found out
 *only after @who*
-- `5m.h` To a stranger: I notice things. I keep them to myself.
+- `5m.h` To a stranger: I notice things. Who comes and goes, who is not where they said they would be. I keep it to myself, mostly.
 - `5m.p` To someone they know: I have found something out about {who}. {what} I have told nobody.
 - `5m.d` To a friend: If I speak, it is my word against theirs, and people will ask why I was looking. So I watch, and I say nothing, and every day I do not, I am part of it.
 - `5m.g` What a neighbour says: Watches people. Knows more than they say.
@@ -583,7 +583,7 @@ To rewrite: change the text after the colon and keep the tag in backticks. See 0
 
 #### 5r · The night you broke it
 *only after 3g (Your vows), someone sworn to a faith; a secret when it lands on someone sworn to a faith*
-- `5r.h` To a stranger: I have kept my word to the Four. Nearly.
+- `5r.h` To a stranger: I have kept my word to the Four. Nearly. There is one part of it I broke, and I have been trying to make it up ever since.
 - `5r.p` To someone they know: I broke it once. One night, ten years ago. Nobody knows.
 - `5r.d` To a friend: I have kept it every day since, more strictly than anyone asks. People think me devout. I am a debtor paying down a sum.
 - `5r.g` What a neighbour says: Stricter with themselves than the priests are. Almost as if making up for something.
@@ -604,7 +604,7 @@ To rewrite: change the text after the colon and keep the tag in backticks. See 0
 
 #### 5u · What it left behind
 *only after 3i (The beast you killed)*
-- `5u.h` To a stranger: I went back up there, the spring after.
+- `5u.h` To a stranger: I went back up there, the spring after. I had to see it again in daylight. I wish I had not.
 - `5u.p` To someone they know: The spring after I killed it, I found the den. There had been young. They had not lasted the winter.
 - `5u.d` To a friend: It came down to feed them. That is all it was doing. I was given a feast for it. I buried what was in the den, and I have never told anyone here.
 - `5u.g` What a neighbour says: Went back up to the high ground alone the spring after. Came down quiet.
@@ -677,7 +677,7 @@ To rewrite: change the text after the colon and keep the tag in backticks. See 0
 
 #### 6h · What you take
 *a secret when it lands on someone sworn to the law or someone sworn to a faith or someone who lives by selling*
-- `6h.h` To a stranger: I get by. Everyone finds a way.
+- `6h.h` To a stranger: I get by. Everyone here finds a way, and mine is not one I would put on a sign over the door.
 - `6h.p` To someone they know: I take a little from where I work. Every month. It has never been missed.
 - `6h.d` To a friend: I know where the key is kept and who counts. Some part of me worked that out in the first week, without my asking it to.
 - `6h.g` What a neighbour says: Always seems to have a little more coin than the work would pay.
@@ -688,7 +688,7 @@ To rewrite: change the text after the colon and keep the tag in backticks. See 0
 
 #### 6i · What you are paid for
 *a secret when it lands on someone sworn to the law*
-- `6i.h` To a stranger: I mind my own business. It pays to.
+- `6i.h` To a stranger: I mind my own business. It pays to, in a town this size. You would be surprised what people will pay you not to know.
 - `6i.p` To someone they know: People pay me not to notice things. Who came by late. What was on the cart.
 - `6i.d` To a friend: The first time, I would have kept quiet for nothing. They pressed a coin on me. By the next time, I already knew what the coin felt like.
 - `6i.g` What a neighbour says: Never short of money. People have noticed. Nobody has asked.
@@ -697,7 +697,7 @@ To rewrite: change the text after the colon and keep the tag in backticks. See 0
 
 #### 6j · What you give away
 *a secret*
-- `6j.h` To a stranger: I am not a soft touch. Ask anyone.
+- `6j.h` To a stranger: I am not a soft touch. Ask anyone. I was once, and I learned better the hard way.
 - `6j.p` To someone they know: I am thought hard. I have paid three families' rent this winter. They think the landlord forgot.
 - `6j.d` To a friend: If it were known, everyone would come, and I would have nothing left to be kind with. So I am the hard one. My own family think it of me.
 - `6j.g` What a neighbour says: Tight as a drum, that one. Never gave away a crumb.
@@ -714,14 +714,14 @@ To rewrite: change the text after the colon and keep the tag in backticks. See 0
 
 #### 6l · What you are forgetting
 *only after 2g (Your brother), 5d (Your child), 5j (Who you lost), 5k (Who you lost), 7b (Your mother), 7c (Your father)*
-- `6l.h` To a stranger: My memory is not what it was.
+- `6l.h` To a stranger: My memory is not what it was. I lose words, and sometimes days. I have started writing things down.
 - `6l.p` To someone they know: I am forgetting the face. I can see the coat, and the hands. The face has gone soft at the edges.
 - `6l.d` To a friend: I did not think that could be taken as well. I say the name aloud when I am alone, so that at least one thing stays where I put it.
 - `6l.g` What a neighbour says: Has gone a bit absent, this last year. Stops in the middle of things.
 
 #### 6m · How you sleep
 *only after 1a (The fire), 5k (Who you lost), 4a (The fire brigade)*
-- `6m.h` To a stranger: I do not sleep deeply.
+- `6m.h` To a stranger: I do not sleep deeply. I have not for years. The smallest sound and I am up, and I know exactly why.
 - `6m.p` To someone they know: I sleep with my boots by the bed and a full bucket by the door. I wake at any smell of smoke. Every house has smoke in it.
 - `6m.d` To a friend: I have got up four times in a night to put my hand on the chimney breast. The others have stopped asking. It is not fear, by now. It is only what I am like.
 - `6m.g` What a neighbour says: Up at all hours. You see the light moving about in there.
@@ -735,7 +735,7 @@ To rewrite: change the text after the colon and keep the tag in backticks. See 0
 
 #### 6o · The letters
 *only after 3e (Who you loved), 5i (Who you see), 5j (Who you lost), 5k (Who you lost)*
-- `6o.h` To a stranger: I write a little, in the evenings.
+- `6o.h` To a stranger: I write a little, in the evenings. Not for anyone. There is a box of it under the bed by now.
 - `6o.p` To someone they know: I write letters. I do not send them. There is a box of them.
 - `6o.d` To a friend: They are better than anything I could say aloud. If I sent one, there would be an answer, and then it would be two people again. In the box I have it my own way.
 - `6o.g` What a neighbour says: Buys a good deal of paper for someone who never posts anything.
@@ -749,14 +749,14 @@ To rewrite: change the text after the colon and keep the tag in backticks. See 0
 
 #### 6q · Being clear of it
 *only after 3c (The ransom), 3k (The paper you signed), 5e (The bad year), 1f (The old house), 3p (The debt you paid)*
-- `6q.h` To a stranger: I owe nobody anything. It is new.
+- `6q.h` To a stranger: I owe nobody anything. It is new, and I do not know what to do with myself yet. I keep reaching for the purse to count it.
 - `6q.p` To someone they know: I made the last payment a month ago. Twenty-two years. I owe nobody a coin.
 - `6q.d` To a friend: I thought I would feel it lift. I get up at the same hour and I do not know what the day is for. I had not known how much of me was the debt.
 - `6q.g` What a neighbour says: Finally out from under, they say. You would think they would look happier.
 
 #### 6r · The evening walk
 *only after 3d (Your time at sea), 1b (The boat), 2j (Leaving the boat), 5t (The berth you turned down)*
-- `6r.h` To a stranger: I take the air, of an evening.
+- `6r.h` To a stranger: I take the air, of an evening, down by the water. I always go the same way. There is a reason.
 - `6r.p` To someone they know: I go down to the water every evening. I tell people it is for the air.
 - `6r.d` To a friend: I stand there until I have stopped wanting to be on it. Some evenings that is a few minutes. Some evenings they have to come and find me.
 - `6r.g` What a neighbour says: Down at the water every evening, rain or not. Just stands there.
@@ -764,121 +764,121 @@ To rewrite: change the text after the colon and keep the tag in backticks. See 0
 ### Small things
 
 #### 7a · Your first wage
-- `7a.h` To a stranger: I have worked since I was small.
+- `7a.h` To a stranger: I have worked since I was small. I do not remember a time before it, and I am not sure I would know what to do with one.
 - `7a.p` To someone they know: My first wage was a copper for a day picking stones out of a field. I gave it to my mother. She gave it back the next morning and said she had found it.
 - `7a.d` To a friend: I knew she had not found it. I kept it anyway. I have it still.
 - `7a.g` What a neighbour says: A worker, from a child.
 
 #### 7b · Your mother
-- `7b.h` To a stranger: My mother is dead now.
+- `7b.h` To a stranger: My mother is dead now. I still go to say something to her, some evenings, and then remember there is nobody to say it to.
 - `7b.p` To someone they know: My mother sang while she worked. Always the same four songs. I did not know I knew them till I heard myself.
 - `7b.d` To a friend: I cannot recall her face without the picture we had made. The songs I have exactly.
 - `7b.g` What a neighbour says: Close to the mother, when she lived.
 
 #### 7c · Your father
-- `7c.h` To a stranger: My father and I did not speak much.
+- `7c.h` To a stranger: My father and I did not speak much. When we did, it was mostly about the weather, and we were both glad when it was over.
 - `7c.p` To someone they know: My father taught me one thing on purpose, which was how to sharpen a blade. Everything else I learned from watching what he got wrong.
 - `7c.d` To a friend: At the end he asked if he had been a good father. I said yes. It was the kindest lie I have told and I would tell it again.
 - `7c.g` What a neighbour says: No love lost with the father.
 
 #### 7d · The furthest you have been
-- `7d.h` To a stranger: I have not been far.
+- `7d.h` To a stranger: I have not been far. The next valley, once, for a wedding. I came back the day after and I have not wanted to go again.
 - `7d.p` To someone they know: The furthest I have been is the city, once, for a hanging. I was eleven. I remember the crowd more than the man.
 - `7d.d` To a friend: A woman next to me was eating an apple. That is what stayed. That you could.
 - `7d.g` What a neighbour says: Hardly been out of the valley.
 
 #### 7e · What you pray for
-- `7e.h` To a stranger: I ask for the usual things.
+- `7e.h` To a stranger: I ask for the usual things, when I pray. Bread, a dry roof, nobody sick. I have never seen the sense in asking for more than that.
 - `7e.p` To someone they know: I ask for an ordinary year. No more than that. Nobody I know dying and nothing catching fire.
 - `7e.d` To a friend: I used to ask for more. I think that is what getting older is.
 - `7e.g` What a neighbour says: Not one for big wishes.
 
 #### 7f · The dog
-- `7f.h` To a stranger: I had a dog once.
+- `7f.h` To a stranger: I had a dog once. I still look for her by the door when I come in, and she has been gone a good while now.
 - `7f.p` To someone they know: I had a dog for fourteen years. I have not got another.
 - `7f.d` To a friend: I will not, either. I know my limits.
 - `7f.g` What a neighbour says: Was soft on an old dog. Went quiet for a month when it died.
 
 #### 7g · The worst winter
-- `7g.h` To a stranger: We have had hard winters.
+- `7g.h` To a stranger: We have had hard winters here. One of them harder than the rest. People still date things from it.
 - `7g.p` To someone they know: The worst winter, we ate the seed corn. You know what that means for the year after.
 - `7g.d` To a friend: We ate it in the dark so as not to see each other doing it.
 - `7g.g` What a neighbour says: Came through the bad winter thinner than most.
 
 #### 7h · What you regret
-- `7h.h` To a stranger: I have regrets. Who has not.
+- `7h.h` To a stranger: I have regrets. Who has not. Most of mine I could put right, if I were braver than I am.
 - `7h.p` To someone they know: I saw a man beaten in the street once, and I walked on. I had my reasons.
 - `7h.d` To a friend: The reasons were good ones. I have gone over them a great many times, and that is how I know they were not good enough.
 - `7h.g` What a neighbour says: Keeps their head down. Always has.
 
 #### 7i · What you are good at
-- `7i.h` To a stranger: I have a knack or two.
+- `7i.h` To a stranger: I have a knack or two that I do not advertise. One of them people would pay for, if they knew.
 - `7i.p` To someone they know: I can tell the weight of a thing by lifting it, to the ounce. I have never been wrong by more than a thumb.
 - `7i.d` To a friend: It is no use for anything. I have won some drinks by it. It is the only thing about me that has never let me down.
 - `7i.g` What a neighbour says: Has a trick of guessing weights. Wins bets by it.
 
 #### 7j · A stranger you remember
-- `7j.h` To a stranger: You meet people, over the years.
+- `7j.h` To a stranger: You meet people, over the years. A few of them stay with you. There is one I still think about.
 - `7j.p` To someone they know: A pedlar came through when I was small and gave me an orange. I had never seen one. I kept the peel in a box until it was dust.
 - `7j.d` To a friend: I do not know why he did it. I have given a good many things to children since, hoping one of them would keep the peel.
 - `7j.g` What a neighbour says: Soft on children. Always has something in a pocket for them.
 
 #### 7k · What you kept
-- `7k.h` To a stranger: I am not one for keepsakes. I have one.
+- `7k.h` To a stranger: I am not one for keepsakes. I have one. I keep it where I can put my hand on it in the dark.
 - `7k.p` To someone they know: I carry a button. It came off a coat. I am not going to tell you whose coat.
 - `7k.d` To a friend: I had the chance to give it back, the day it came off. I closed my hand instead. That was all that ever happened between us.
 - `7k.g` What a neighbour says: Carries something in the left pocket. Touches it when they think nobody is looking.
 
 #### 7l · What you are afraid of
-- `7l.h` To a stranger: Everyone is afraid of something.
+- `7l.h` To a stranger: Everyone is afraid of something. Mine is a small thing, and I am ashamed of it, and it has never once let go.
 - `7l.p` To someone they know: I am afraid of being buried before I am dead. I have asked them to wait three days. I have it written down.
 - `7l.d` To a friend: I saw a coffin opened once, for a reason I will not go into. The lid was scratched on the inside.
 - `7l.g` What a neighbour says: Has made everyone promise to wait three days before they bury them. Nobody knows why.
 
 #### 7m · What you would have been
-- `7m.h` To a stranger: I might have done something else. Who might not.
+- `7m.h` To a stranger: I might have done something else with my life. Who might not. There was a road I did not take, and I can still see where it went.
 - `7m.p` To someone they know: I wanted to draw. Maps, I think. I was told it was not work.
 - `7m.d` To a friend: I have a drawer of them. The whole valley, every wall and gate, paced out. Nobody has seen them. They are better than the ones the Watch uses.
 - `7m.g` What a neighbour says: Always pacing things out and counting under their breath.
 
 #### 7n · What you eat
-- `7n.h` To a stranger: I eat what there is.
+- `7n.h` To a stranger: I eat what there is, and I am glad of it. There was a year when there was not, and I have not forgotten it.
 - `7n.p` To someone they know: I have the same supper every night. Bread, an onion, a bit of cheese. I could afford better.
 - `7n.d` To a friend: It is what we had on the one good night I remember from being small. I have been trying to eat my way back to it for forty years.
 - `7n.g` What a neighbour says: Never varies their supper. You could set a clock by it.
 
 #### 7o · The worst thing you saw
-- `7o.h` To a stranger: I have seen things. Everyone has by my age.
+- `7o.h` To a stranger: I have seen things. Everyone has, by my age. One or two I would give a good deal to stop seeing at night.
 - `7o.p` To someone they know: I saw a hanging go wrong. The rope was too long. I will not describe it.
 - `7o.d` To a friend: The crowd laughed. I am fairly sure I laughed. I have never been able to stand in a crowd since without watching my own face.
 - `7o.g` What a neighbour says: Will not go to a hanging. Leaves town on those days.
 
 #### 7p · Who was kind to you
-- `7p.h` To a stranger: People have been good to me, now and then.
+- `7p.h` To a stranger: People have been good to me, now and then, when they did not have to be. I try to remember who, and pay it back.
 - `7p.p` To someone they know: A neighbour left a pot of soup on our step every week for a winter, and never once knocked.
 - `7p.d` To a friend: I found out who, years later. I never thanked her. She had gone to some trouble not to be thanked, and I thought I should let her have that.
 - `7p.g` What a neighbour says: Leaves things on doorsteps. Thinks nobody knows.
 
 #### 7q · The bird
-- `7q.h` To a stranger: I put crumbs out.
+- `7q.h` To a stranger: I put crumbs out, of a morning. It is a small thing. There is a reason for it that is not small.
 - `7q.p` To someone they know: There is a crow that comes to my window. Eleven years. It brings me things. A nail. A bit of blue glass.
 - `7q.d` To a friend: I do not know what I have done to deserve a crow. I keep all of it. It is the most honest dealing I have with anyone.
 - `7q.g` What a neighbour says: Talks to a crow. It seems to listen.
 
 #### 7r · Where you would go
-- `7r.h` To a stranger: I have not seen much of the world.
+- `7r.h` To a stranger: I have not seen much of the world. I have read about some of it. I used to think I would go and look.
 - `7r.p` To someone they know: I would like to see the sea once. Or, if I have seen it, the mountains. Whichever is further.
 - `7r.d` To a friend: I do not think I will go. I have noticed that I like having somewhere I have not been. I would be sorry to use it up.
 - `7r.g` What a neighbour says: Always asking travellers what it is like where they have come from.
 
 #### 7s · What you believe in
-- `7s.h` To a stranger: I am not superstitious.
+- `7s.h` To a stranger: I am not superstitious. I still will not walk under the gallows tree, and I knock twice on a door that has had a death behind it.
 - `7s.p` To someone they know: I go out by the same door I came in by. Always. I once walked round a whole building to do it.
 - `7s.d` To a friend: The one time I did not, something happened. I am not going to say what. I know it was not the door. I use the door.
 - `7s.g` What a neighbour says: Fussy about doors. Will not go out the back if they came in the front.
 
 #### 7t · What you never said
-- `7t.h` To a stranger: There are things I should have said to people.
+- `7t.h` To a stranger: There are things I should have said to people, while they were alive to hear them. I am trying to do better with the ones who are left.
 - `7t.p` To someone they know: I had a friend, and we quarrelled over nothing, and I waited for them to come round. They moved away. That was twenty years ago.
 - `7t.d` To a friend: I know the town. I have known it for twenty years. It is a day and a half on foot.
 - `7t.g` What a neighbour says: Had a great friend once. Something came between them. Neither would bend.
@@ -886,37 +886,37 @@ To rewrite: change the text after the colon and keep the tag in backticks. See 0
 ### How they died (the dead)
 
 #### 8a · How you died
-- `8a.h` To a stranger: Water. I do not want to say more.
+- `8a.h` To a stranger: Water. It was water that took them. I do not want to say more than that today.
 - `8a.p` To someone they know: I drowned. It was not quick, whatever they tell the families. I remember the cold going out of it near the end.
 - `8a.d` To a friend: I was angry, not afraid. There was a thing I had meant to say to someone, and I had put it off for a week. I am still angry. I think that is what is holding me up.
 - `8a.g` What a neighbour says: Drowned. They never found enough to bury.
 
 #### 8b · How you died
-- `8b.h` To a stranger: A fever. Nothing worth a story.
+- `8b.h` To a stranger: A fever. Nothing worth a story, people said, as if that made it smaller. It came in a week and it was over in three days.
 - `8b.p` To someone they know: I died of a fever, in my own bed, with people round me. It is the death everyone says they want.
 - `8b.d` To a friend: They were talking about the cost of the burial before I had gone. Quietly, by the door. They thought I could not hear. I do not blame them. I heard every word.
 - `8b.g` What a neighbour says: A fever took them. It was quick.
 
 #### 8c · How you died
-- `8c.h` To a stranger: On the road. For what I was carrying.
+- `8c.h` To a stranger: On the road. They were killed for what they were carrying, and it was not worth much. I think about that more than anything.
 - `8c.p` To someone they know: I was killed on the road for a purse with nine coin in it. I gave it up. They did it anyway.
 - `8c.d` To a friend: One of them was no more than a boy. He looked sick afterwards. I find I want to know what became of him more than I want him punished. I did not expect that.
 - `8c.g` What a neighbour says: Killed on the road by bandits, for next to nothing.
 
 #### 8d · How you died
-- `8d.h` To a stranger: In a fight. I did not see who.
+- `8d.h` To a stranger: In a fight. I did not see who did it, and nobody would tell me. I have stopped asking, mostly.
 - `8d.p` To someone they know: I fell in the line. A spear, from the side. I was looking the other way.
 - `8d.d` To a friend: We were told what we were holding the ground for. I believed it. I have had a long time to go over it since, and I cannot now remember what it was.
 - `8d.g` What a neighbour says: Fell in the fighting. One of a great many.
 
 #### 8e · How you died
-- `8e.h` To a stranger: Old. In bed. It was time.
+- `8e.h` To a stranger: Old, in their own bed, with people round them. It was time. That does not make it easier the way people say it does.
 - `8e.p` To someone they know: I died old. Everyone said I was ready. I said so too.
 - `8e.d` To a friend: I was not ready. There is no ready. There was a pear tree I had planted that had not fruited yet, and I wanted to see it. That is all. It seems a small thing to be kept here by.
 - `8e.g` What a neighbour says: Died old and full of years, they said at the burial.
 
 #### 8f · How you died
-- `8f.h` To a stranger: Fire. I would rather not.
+- `8f.h` To a stranger: Fire. I would rather not talk about it. Ask me something else, and some day I may come back to it on my own.
 - `8f.p` To someone they know: It was the smoke, not the flame. I went back in for something. I do not remember what it was now.
 - `8f.d` To a friend: It mattered enough to die for, and I cannot remember it. I have looked through the ash of that house more times than you would believe. I do not know what I am looking for.
 - `8f.g` What a neighbour says: Died in a fire. Went back in for something.

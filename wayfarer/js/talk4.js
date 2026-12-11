@@ -20,6 +20,7 @@ import { NPCS, whereIs } from './people.js';
 import { BUILDINGS } from './places.js';
 import { lifeOf, MOMENTS } from './lives.js';
 import { placeIn, personIn, wayTo, whereWho } from './talk3.js';
+import { landOf } from './world.js';
 import { Q } from './quests.js';
 
 const { st, flag } = Q;
@@ -35,7 +36,7 @@ const trust = n => R.dispOf(n);
 
 // ---------- what everyone knows about the places of the world ----------
 // what: what it is. why: why be careful of it (or why people go). past: what happened there.
-const LORE = {
+export const LORE = {
   ossuary: { what: 'A hill north of the graveyard, hollowed out long ago and filled with the old dead: bones from graves that were full, stacked in rooms under the earth. There is a door in the hillside with the seal of the Four on it.',
     why: () => flag('ossOpened') ? 'Somebody broke the seal on it, and what was kept in there is not keeping still any more. The Watch is turning people back at the road. I would do as they say.' : 'The dead are kept there, and lately they do not all stay kept. People have heard singing from inside the hill at night. The Watch says to keep out, and anyone who has been up there at dusk will tell you the same.',
     past: 'It was dug when the graveyard filled, three or four lifetimes ago, and the temple sealed it. Nobody went near it for years. Then this year the singing started, up at the old graveyard first, and then under the hill.' },
@@ -82,7 +83,14 @@ const LORE = {
   cragholm: { what: 'Cragholm, in the Cinderlands to the east: Grael country, fire and ash.', why: 'The ground burns there, and there is a war in the mountains that has gone on for a hundred years.', past: 'The Titan King has fought the hydra under the mountain for longer than anyone has been alive.' },
 };
 const L0 = (p, k) => { const l = LORE[p.key]; if (!l) return null; const v = l[k]; return typeof v === 'function' ? v() : v; };
-const loreOf = (p, k) => L0(p, k) || ({ what: `${p.name}. I can tell you where it is, but I could not tell you much more about it than that.`, why: `I do not know of any reason to keep away from ${p.name}. That is not the same as there being none.`, past: `I do not know its history. Somebody older might.` })[k];
+// who is telling it: someone from that land speaks from having been there; someone from elsewhere has what travellers say
+const LANDN = { vale: 'the Vale', north: 'the Salt Coast', west: 'the Red Reach', south: 'the Thornwild', east: 'the Cinderlands' };
+const spLand = e => { if (e && e.x != null && G.cell?.outdoor) return landOf(e.x, e.z); const n = e?.npc, w = n?.work; if (w && w.cell === 'vale' && w.x != null) return landOf(w.x, w.z); const b = n?.home && BUILDINGS[n.home]; if (b) return landOf(b.x, b.z); return X.playerLand?.() || 'vale'; };
+const low = t => /^(A|An|The|It|There|They|Nobody|Every|Some|Something|That|This|What|Go|Men|No|Only|Most|Whatever|If|Do|Get|Deal)\b/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t;
+function loreOf(p, k, e) { const base = loreBase(p, k); if (!e || !LORE[p.key]) return base; const pl = landOf(p.x, p.z), sl = spLand(e); if (pl === sl) return base;
+  if (k === 'past') return hashS(e.key + p.key) % 3 === 0 ? `I could not tell you its history. I have never been to ${LANDN[pl] || 'that country'}, and I do not know anyone who stayed there long.` : `I am not from ${LANDN[pl] || 'there'}, so I only have what travellers say. ${base}`;
+  return `${pickBy(['From what I hear, ', 'I have never been there myself, but ', 'Travellers say '], e.key, p.key)}${low(base)}`; }
+const loreBase = (p, k) => L0(p, k) || ({ what: `${p.name}. I can tell you where it is, but I could not tell you much more about it than that.`, why: `I do not know of any reason to keep away from ${p.name}. That is not the same as there being none.`, past: `I do not know its history. Somebody older might.` })[k];
 
 // ---------- their own work ----------
 const WORK = [
@@ -162,11 +170,11 @@ function followUp(e, text) { const c = cv(e), n = e.npc, you = !FU.mean.test(tex
   // about a place: named now, or the one last spoken of
   const own = named && (named.key === 'in_' + (n.home || '') || named.key === n.work?.cell); if (own) return null;
   const P = named || (short ? p : null);
-  if (P && (FU.why.test(text) || FU.danger.test(text) || /\b(stay out|keep out|keep away|stay away|not go|shouldnt go|avoid)\b/.test(text))) return { lines: [loreOf(P, 'why')], kind: 'place', follow: 1 };
-  if (P && (FU.happened.test(text) || /\b(what happened|history|story)\b/.test(text))) return { lines: [loreOf(P, 'past')], kind: 'place', follow: 1 };
-  if (P && (FU.mean.test(text) || FU.what.test(text) || (named && /^(what is|whats|tell me about|what about|have you been to|do you know)\b/.test(text)))) return { lines: [loreOf(P, 'what'), ...(FU.mean.test(text) ? [loreOf(P, 'why')] : [])], kind: 'place', follow: 1 };
+  if (P && (FU.why.test(text) || FU.danger.test(text) || /\b(stay out|keep out|keep away|stay away|not go|shouldnt go|avoid)\b/.test(text))) return { lines: [loreOf(P, 'why', e)], kind: 'place', follow: 1 };
+  if (P && (FU.happened.test(text) || /\b(what happened|history|story)\b/.test(text))) return { lines: [loreOf(P, 'past', e)], kind: 'place', follow: 1 };
+  if (P && (FU.mean.test(text) || FU.what.test(text) || (named && /^(what is|whats|tell me about|what about|have you been to|do you know)\b/.test(text)))) return { lines: [loreOf(P, 'what', e), ...(FU.mean.test(text) ? [loreOf(P, 'why', e)] : [])], kind: 'place', follow: 1 };
   if (!named && p && short && FU.where.test(text)) return wayTo(e, p);
-  if (P && FU.really.test(text)) return { lines: ['I am sure. Ask anyone in town and they will tell you the same.', loreOf(P, 'why')], kind: 'place', follow: 1 };
+  if (P && FU.really.test(text)) return { lines: ['I am sure. Ask anyone in town and they will tell you the same.', loreOf(P, 'why', e)], kind: 'place', follow: 1 };
   if (P && FU.know.test(text)) return { lines: [pickBy(['Everyone here knows it. You live in a town long enough and you hear these things.', 'I have been there myself, once, and once was enough. The rest I had from people I trust.'], e.key, P.key)], kind: 'place', follow: 1 };
   // about a person
   const O = nameP || (short ? o : null);
@@ -195,7 +203,7 @@ const MISS = {
 function betterMiss(e, text, r) { const c = cv(e), L = lifeOf(e.key), o = L?.outlook || 'fatalist', a = pickBy(MISS[o] || MISS.fatalist, e.key, text);
   const p = c.place, who = c.person; let tail;
   const pro = /\b(it|that|there|him|her|them|they|he|she)\b/.test(text) && text.split(' ').length <= 8;
-  if (p && pro) tail = `If you are asking about ${p.name}: ${loreOf(p, 'what')}`;
+  if (p && pro) tail = `If you are asking about ${p.name}: ${loreOf(p, 'what', e)}`;
   else if (who && pro) tail = `If it is ${first(who)} you mean, ask me who ${first(who)} is, or where to find them.`;
   else tail = 'Ask me about a place, or a person, or my work, or what people are saying, and I will tell you what I know.';
   return { ...r, lines: [`${a} ${tail}`], kind: 'miss' }; }

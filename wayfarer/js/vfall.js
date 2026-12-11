@@ -207,10 +207,10 @@ function leave(exit) { const p = G.player; if (!p) return;
 // ---------- the ruined Vale (first pass: the full ruin is the next build) ----------
 let spawnT = 0;
 function ruin(dt) { const v = VF(); if (!v.fall || G.cell?.id !== 'vale' || X.playerLand?.() !== 'vale' || G.menu) return; spawnT -= dt; if (spawnT > 0) return; spawnT = 3;
-  const p = G.player; if (!p || p.dead) return; const F = FALLS[v.fall.line], mine = G.ents.filter(e => e.ruin && !e.dead && !e.gone);
+  const p = G.player; if (!p || p.dead) return; const F = FALLS[v.fall.line], mine = G.ents.filter(e => e.ruin && !e.ruinBoss && !e.dead && !e.gone);
   for (const e of mine) if (Math.hypot(e.x - p.x, e.z - p.z) > 120) Gm.removeEnt(e);
-  if (mine.length >= 6) return; const a = Math.random() * Math.PI * 2, r = 26 + Math.random() * 18, x = p.x + Math.sin(a) * r, z = p.z + Math.cos(a) * r;
-  if (landOf(x, z) !== 'vale') return; const mk = F.mobs[Math.floor(Math.random() * F.mobs.length)], d = MOBS[mk]; if (!d) return;
+  if (mine.length >= (S.world.vfall.bossDown ? 2 : 3) + Math.ceil(v.fall.sev / 2) * (S.world.vfall.bossDown ? 1 : 2)) return; const a = Math.random() * Math.PI * 2, r = 26 + Math.random() * 18, x = p.x + Math.sin(a) * r, z = p.z + Math.cos(a) * r;
+  if (landOf(x, z) !== 'vale' || X.ruinSafe?.(x, z) || X.ruinSafe?.(p.x, p.z)) return; const mk = F.mobs[Math.floor(Math.random() * F.mobs.length)], d = MOBS[mk]; if (!d) return;
   const L = Math.max(30, (S.lvl || 1) + 14), kx = L / Math.max(1, d.lvl), e = Gm.spawnMob(mk, x, z, { r: 30 });
   e.ruin = 1; e.lvl = L; e.def = { ...d, dmg: Math.round((d.dmg || 8) * Math.min(6, 1 + kx * .35)), loot: [['gold', .8, 40]] }; e.hp = e.hpMax = Math.round(d.hp * Math.min(12, 1 + kx * .6)); e.name = d.n + ' of the ruin'; }
 

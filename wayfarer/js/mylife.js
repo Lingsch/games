@@ -7,6 +7,7 @@
 import { S, X } from './core.js';
 import * as R from './rules.js';
 import { MOMENTS, lifeOf } from './lives.js';
+import { NPCS } from './people.js';
 import { story, randomName } from './lifestory.js';
 export { story as lifeStory };
 
@@ -55,3 +56,19 @@ function tellMine(e, id) { const k = e.key, n = e.npc, st = S.npc[k] = S.npc[k] 
   X.lifeExtraChips = e => { const out = [...(c0?.(e) || [])]; if (e.npc && !e.hailed && !(lifeOf(e.key) || {}).none) { const u = untold(e.key); if (u.length) out.push({ t: 'Tell them: ' + labelOf(u[0]), say: 'x:me:' + u[0] }); } return out; };
   X.lifeExtraSay = (e, s) => { const m = /^x:me:(\w+)$/.exec(s); return m ? tellMine(e, m[1]) : s0?.(e, s) ?? null; }; }
 X.myLifeTest = { MINE, myLife, tellMine, untold, labelOf };
+
+// ---------- Build 11.8: your story in what people say ----------
+// What you have told anyone gets round the town, and a few people notice things about you the first time you meet.
+const GOSSIP = { '1a': 'lost their family in a fire as a child', '1b': 'grew up on a river boat', '1c': 'was brought up by the temple', '1d': 'comes from a big family that never had enough', '1e': 'was brought up by a grandmother', '1f': 'comes from a family that had money once', '1g': 'grew up with the herds on the high pastures', '1h': 'grew up in the baggage train of an army',
+  '3a': 'was taken by bandits when they were young', '3c': 'was held for ransom once, in a cellar', '3d': 'spent years at sea', '3e': 'lost someone they loved, a long time ago', '3f': 'fought in the war', '3g': 'took holy vows once, and left them', '3h': 'lost everything at dice once', '3i': 'killed some great beast alone',
+  '5a': 'buried a husband or a wife', '5c': 'was sold out by a friend', '5d': 'buried a child', '5e': 'lost everything they had in one year', '5f': 'saw something on the road they will not talk about', '5g': 'was told their future by a stranger on the road', '5h': 'has lost their faith' };
+const told = () => { const out = new Set(); for (const k in S.npc) for (const id in S.npc[k]?.life?.me || {}) out.add(id); return [...out]; };
+{ const r0 = X.rumor; X.rumor = () => { const t = told().filter(id => GOSSIP[id]); if (t.length && Math.random() < .14) { const id = t[(Math.random() * t.length) | 0]; return `They say the newcomer, ${S.name}, ${GOSSIP[id]}. ${['I would not ask them about it.', 'People are kinder to them since.', 'You would not think it to look at them.'][(Math.random() * 3) | 0]}`; } return r0?.(); }; }
+const NOTICE = [
+  [/Keeper of|Temple|Chapel|Priest|Sister|Brother|Choir/, { '1c': 'You stand like someone who was brought up in a temple. The sisters teach that, without meaning to.', '3g': 'You bow your head like someone who once took vows. I will not ask what happened.', '5h': 'You stay near the door, the way people do who used to believe.' }],
+  [/Watch|Gate|Captain|Company|Armory|Sheriff|Deputy/, { '1h': 'You watch a room like someone who grew up in an army camp. Back to the wall, eyes on the door.', '3f': 'You were in the war. I can always tell. It is in how people stand when a door bangs.' }],
+  [/Fish|Net|harbour|Kestrel|Quay|Chandler|Rope|Dunmere/, { '3d': 'You walk like someone who has spent years on a deck. The land still moves a little for you, does it not?', '1b': 'You have river hands. I would know them anywhere.' }],
+  [/Farm|Pasture|Hollin|beast-warden|Hunter/, { '1g': 'You look at the sky like a herder does, before you look at anything else.', '3i': 'You carry yourself like someone who has killed something bigger than a wolf.' }],
+];
+{ const g0 = X.greet; X.greet = k => { const base = g0?.(k); const n = NPCS[k], st = S.npc[k]; if (!n || st?.met || !S.myLife?.ids) return base;
+  const t = `${n.title || ''} ${n.name}`; for (const [re, m] of NOTICE) if (re.test(t)) for (const id of S.myLife.ids) if (m[id]) { const g = base || (n.greet || [''])[0]; return `${g} ${m[id]}`.trim(); } return base; }; }

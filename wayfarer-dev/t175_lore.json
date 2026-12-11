@@ -1,0 +1,50 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 300,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "(async () => { wf.S.world.flags.tutDone = 1; wf.S.quests.first = { st: 100 }; window.E = {}; for (const k of ['ilse','hetta','odda']) { E[k] = await H.go(k, 12); H.bye(); } window.SAY = (k, t) => { const r = wf.X.lifeSay(E[k], t, []); return { said: t, lines: (r && r.lines || []).join(' '), miss: !!(r && r.miss), kind: r && r.kind }; }; window.CH = k => wf.X.lifeChips(E[k]).map(c => c.t); return Object.keys(E).filter(k => E[k]); })()",
+   "expect": "Object.keys(E).filter(k => E[k]).length === 3",
+   "wait": 1500
+  },
+  {
+   "js": "(() => { wf.X.talk4Test.reset('odda'); wf.X.talk4Test.reset('ilse'); const a = SAY('odda', 'what is dustwell?'), b = SAY('odda', 'what happened there?'), c = SAY('ilse', 'tell me about the gullwatch light'), d = SAY('ilse', 'is it dangerous?'); window.__l = { a, b, c, d }; return window.__l; })()",
+   "expect": "/stage post|well/i.test(window.__l.a.lines) && /never been|hear|Travellers/i.test(window.__l.a.lines) && !window.__l.b.miss && /lighthouse|Lamp/i.test(window.__l.c.lines) && /drowned|keeper|flooded/i.test(window.__l.d.lines)"
+  },
+  {
+   "js": "(async () => { const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS.rose, 12); const e = { key: 'rose', npc: P.NPCS.rose, x: w.x, z: w.z }; window.__rw = w; wf.X.talk4Test.reset('rose'); const r = wf.X.lifeSay(e, 'what is the gullwatch light?', []); window.__loc = (r.lines || []).join(' '); return { loc: window.__loc, w: window.__rw }; })()",
+   "expect": "!/never been|Travellers say|From what I hear/.test(window.__loc) && /lighthouse/i.test(window.__loc)"
+  },
+  {
+   "js": "(() => { wf.S.myLife = { ids: ['1h', '3f', '5h'] }; wf.S.npc.g1 = {}; const g = wf.X.greet('g1'); const m = wf.X.greet('maren'); window.__g = { g, m }; return window.__g; })()",
+   "expect": "/war|camp/i.test(window.__g.g || '') && /believe/i.test(window.__g.m || '')"
+  },
+  {
+   "js": "(() => { wf.S.npc.odda.life = wf.S.npc.odda.life || { rev: {}, asked: {}, said: [] }; wf.S.npc.odda.life.me = { '3f': 1 }; let n = 0; for (let i = 0; i < 300; i++) { const r = wf.X.rumor(); if (r && /fought in the war/.test(r)) n++; } window.__rm = n; return n; })()",
+   "expect": "window.__rm > 10 && window.__rm < 120"
+  },
+  {
+   "js": "(async () => { const L = await import('/wayfarer/js/lives.js'); const short = Object.entries(L.MOMENTS).filter(([k, m]) => m.h && m.h.split(' ').length < 10).map(([k]) => k); window.__sh = short; return { n: Object.keys(L.MOMENTS).length, short }; })()",
+   "expect": "window.__sh.length <= 220"
+  },
+  {
+   "js": "T.errs()",
+   "expect": "T.errs().length === 0"
+  }
+ ]
+}

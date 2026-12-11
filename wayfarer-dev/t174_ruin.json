@@ -1,0 +1,147 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 300,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "wf.Gm.enterCell('vale', { x: 2, z: 6, yaw: 0 }); wf.step(10); import('/wayfarer/js/people.js').then(P => { window.NP = P.NPCS; window.PP = P; }); 1",
+   "wait": 1200
+  },
+  {
+   "js": "wf.S.world.flags.tutDone = 1; wf.S.quests.first = { st: 100 }; window.RUIN = (line, first) => { wf.S.quests = { first: { st: 100 } }; delete wf.S.world.choir; wf.S.world.fallOn = 1; wf.S.world.vfall = { ends: [{ line: first, day: 1, grade: 'well' }], due: 1, seed: 11, doom: line }; wf.Gm.enterCell('vale', { x: 2, z: 6, yaw: 0 }); wf.step(5); const f = wf.X.vfall.now(); const b = [...document.querySelectorAll('#modal button')].find(x => /Go/.test(x.textContent)); if (b) b.click(); wf.step(10); return f && f.line; }; window.GOTO = k => { const s = wf.G.cells.vale.spots[k] || { x: 0, z: 0 }; wf.Gm.enterCell('vale', { x: s.x + 6, z: s.z + 8, yaw: Math.PI }); wf.G.player.iframe = 999; wf.G.player.hp = 99999; for (let i = 0; i < 30; i++) wf.step(2); }; 1"
+  },
+  {
+   "js": "(() => { const r = RUIN('choir', 'river'); wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + 13 * 60; GOTO('halwick'); const T2 = wf.X.ruinTest, c = wf.G.cell; window.__r = { line: r, built: !!T2.built(), bl: T2.built() && T2.built().line, notes: c.objs.filter(o => o.ruin && o.kind === 'touch').length, cache: c.objs.filter(o => o.cid === 'ruin_cache').length, fog: '#' + wf.U ? 1 : 0, mobs: wf.G.ents.filter(e => e.ruin && !e.dead).length, pools: T2.pools().length }; return window.__r; })()",
+   "expect": "window.__r.line === 'choir' && window.__r.bl === 'choir' && window.__r.notes === 3 && window.__r.cache === 1",
+   "wait": 1500
+  },
+  {
+   "js": "1",
+   "wait": 300,
+   "shot": "t174_choir.png"
+  },
+  {
+   "js": "(() => { const p = wf.G.player; wf.G.camPitch = 1.15; wf.G.camDist = 16; for (let i = 0; i < 20; i++) wf.step(1); const b = wf.X.ruinTest.built(); const kids = b ? b.group.children.map(m => ({ t: m.type, y: +m.position.y.toFixed(2) })) : []; return { py: +p.y.toFixed(2), gy: +wf.G.cell.hgt(p.x, p.z).toFixed(2), kids }; })()",
+   "wait": 300
+  },
+  {
+   "shot": "t174_choir_top.png"
+  },
+  {
+   "js": "wf.G.camPitch = .28; wf.G.camDist = 5.6; 1"
+  },
+  {
+   "js": "(() => { GOTO('graveyard'); for (let i = 0; i < 20; i++) wf.step(3); const b = wf.G.ents.find(e => e.ruinBoss && !e.dead); window.__b = b ? { name: b.name, lvl: b.lvl, hp: b.hpMax } : null; return window.__b; })()",
+   "expect": "!!window.__b && window.__b.lvl >= 40",
+   "wait": 800
+  },
+  {
+   "js": "(() => { const b = wf.G.ents.find(e => e.ruinBoss && !e.dead); wf.Gm ? 0 : 0; b.hp = 1; const C = wf.X.ruinTest; b.dead = true; b.hp = 0; for (let i = 0; i < 4; i++) wf.step(20); return { down: wf.S.world.vfall.bossDown }; })()",
+   "expect": "wf.S.world.vfall.bossDown === 1"
+  },
+  {
+   "js": "(() => { const r = RUIN('folly', 'choir'); wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + 13 * 60; GOTO('halwick'); const T2 = wf.X.ruinTest, c = wf.G.cell; window.__r = { line: r, built: !!T2.built(), bl: T2.built() && T2.built().line, notes: c.objs.filter(o => o.ruin && o.kind === 'touch').length, cache: c.objs.filter(o => o.cid === 'ruin_cache').length, fog: '#' + wf.U ? 1 : 0, mobs: wf.G.ents.filter(e => e.ruin && !e.dead).length, pools: T2.pools().length }; return window.__r; })()",
+   "expect": "window.__r.line === 'folly' && window.__r.bl === 'folly' && window.__r.notes === 3 && window.__r.cache === 1",
+   "wait": 1500
+  },
+  {
+   "js": "1",
+   "wait": 300,
+   "shot": "t174_folly.png"
+  },
+  {
+   "js": "(() => { const p = wf.G.player; wf.G.camPitch = 1.15; wf.G.camDist = 16; for (let i = 0; i < 20; i++) wf.step(1); const b = wf.X.ruinTest.built(); const kids = b ? b.group.children.map(m => ({ t: m.type, y: +m.position.y.toFixed(2) })) : []; return { py: +p.y.toFixed(2), gy: +wf.G.cell.hgt(p.x, p.z).toFixed(2), kids }; })()",
+   "wait": 300
+  },
+  {
+   "shot": "t174_folly_top.png"
+  },
+  {
+   "js": "wf.G.camPitch = .28; wf.G.camDist = 5.6; 1"
+  },
+  {
+   "js": "(() => { GOTO('folly'); for (let i = 0; i < 20; i++) wf.step(3); const b = wf.G.ents.find(e => e.ruinBoss && !e.dead); window.__b = b ? { name: b.name, lvl: b.lvl, hp: b.hpMax } : null; return window.__b; })()",
+   "expect": "!!window.__b && window.__b.lvl >= 40",
+   "wait": 800
+  },
+  {
+   "js": "(() => { const b = wf.G.ents.find(e => e.ruinBoss && !e.dead); wf.Gm ? 0 : 0; b.hp = 1; const C = wf.X.ruinTest; b.dead = true; b.hp = 0; for (let i = 0; i < 4; i++) wf.step(20); return { down: wf.S.world.vfall.bossDown }; })()",
+   "expect": "wf.S.world.vfall.bossDown === 1"
+  },
+  {
+   "js": "(() => { const r = RUIN('harron', 'folly'); wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + 13 * 60; GOTO('halwick'); const T2 = wf.X.ruinTest, c = wf.G.cell; window.__r = { line: r, built: !!T2.built(), bl: T2.built() && T2.built().line, notes: c.objs.filter(o => o.ruin && o.kind === 'touch').length, cache: c.objs.filter(o => o.cid === 'ruin_cache').length, fog: '#' + wf.U ? 1 : 0, mobs: wf.G.ents.filter(e => e.ruin && !e.dead).length, pools: T2.pools().length }; return window.__r; })()",
+   "expect": "window.__r.line === 'harron' && window.__r.bl === 'harron' && window.__r.notes === 3 && window.__r.cache === 1",
+   "wait": 1500
+  },
+  {
+   "js": "1",
+   "wait": 300,
+   "shot": "t174_harron.png"
+  },
+  {
+   "js": "(() => { const p = wf.G.player; wf.G.camPitch = 1.15; wf.G.camDist = 16; for (let i = 0; i < 20; i++) wf.step(1); const b = wf.X.ruinTest.built(); const kids = b ? b.group.children.map(m => ({ t: m.type, y: +m.position.y.toFixed(2) })) : []; return { py: +p.y.toFixed(2), gy: +wf.G.cell.hgt(p.x, p.z).toFixed(2), kids }; })()",
+   "wait": 300
+  },
+  {
+   "shot": "t174_harron_top.png"
+  },
+  {
+   "js": "wf.G.camPitch = .28; wf.G.camDist = 5.6; 1"
+  },
+  {
+   "js": "(() => { GOTO('tower'); for (let i = 0; i < 20; i++) wf.step(3); const b = wf.G.ents.find(e => e.ruinBoss && !e.dead); window.__b = b ? { name: b.name, lvl: b.lvl, hp: b.hpMax } : null; return window.__b; })()",
+   "expect": "!!window.__b && window.__b.lvl >= 40",
+   "wait": 800
+  },
+  {
+   "js": "(() => { const b = wf.G.ents.find(e => e.ruinBoss && !e.dead); wf.Gm ? 0 : 0; b.hp = 1; const C = wf.X.ruinTest; b.dead = true; b.hp = 0; for (let i = 0; i < 4; i++) wf.step(20); return { down: wf.S.world.vfall.bossDown }; })()",
+   "expect": "wf.S.world.vfall.bossDown === 1"
+  },
+  {
+   "js": "(() => { const r = RUIN('river', 'harron'); wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + 13 * 60; GOTO('halwick'); const T2 = wf.X.ruinTest, c = wf.G.cell; window.__r = { line: r, built: !!T2.built(), bl: T2.built() && T2.built().line, notes: c.objs.filter(o => o.ruin && o.kind === 'touch').length, cache: c.objs.filter(o => o.cid === 'ruin_cache').length, fog: '#' + wf.U ? 1 : 0, mobs: wf.G.ents.filter(e => e.ruin && !e.dead).length, pools: T2.pools().length }; return window.__r; })()",
+   "expect": "window.__r.line === 'river' && window.__r.bl === 'river' && window.__r.notes === 3 && window.__r.cache === 1",
+   "wait": 1500
+  },
+  {
+   "js": "1",
+   "wait": 300,
+   "shot": "t174_river.png"
+  },
+  {
+   "js": "(() => { const p = wf.G.player; wf.G.camPitch = 1.15; wf.G.camDist = 16; for (let i = 0; i < 20; i++) wf.step(1); const b = wf.X.ruinTest.built(); const kids = b ? b.group.children.map(m => ({ t: m.type, y: +m.position.y.toFixed(2) })) : []; return { py: +p.y.toFixed(2), gy: +wf.G.cell.hgt(p.x, p.z).toFixed(2), kids }; })()",
+   "wait": 300
+  },
+  {
+   "shot": "t174_river_top.png"
+  },
+  {
+   "js": "wf.G.camPitch = .28; wf.G.camDist = 5.6; 1"
+  },
+  {
+   "js": "(() => { GOTO('dock'); for (let i = 0; i < 20; i++) wf.step(3); const b = wf.G.ents.find(e => e.ruinBoss && !e.dead); window.__b = b ? { name: b.name, lvl: b.lvl, hp: b.hpMax } : null; return window.__b; })()",
+   "expect": "!!window.__b && window.__b.lvl >= 40",
+   "wait": 800
+  },
+  {
+   "js": "(() => { const b = wf.G.ents.find(e => e.ruinBoss && !e.dead); wf.Gm ? 0 : 0; b.hp = 1; const C = wf.X.ruinTest; b.dead = true; b.hp = 0; for (let i = 0; i < 4; i++) wf.step(20); return { down: wf.S.world.vfall.bossDown }; })()",
+   "expect": "wf.S.world.vfall.bossDown === 1"
+  },
+  {
+   "js": "(() => { const n = wf.G.cell.objs.find(o => o.id === 'ruinnote2'); n.act(n); return document.getElementById('modal').innerText.slice(0, 300); })()",
+   "expect": "/letter|sent/i.test(document.getElementById('modal').innerText)",
+   "wait": 300
+  },
+  {
+   "js": "T.errs()",
+   "expect": "T.errs().length === 0"
+  }
+ ]
+}

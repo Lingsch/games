@@ -1,0 +1,99 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 300,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "(() => { wf.S.world.flags.tutDone = 1; wf.S.quests.first = { st: 100 }; H.setH(12); wf.Gm.enterCell('vale', { x: 55, z: 15, yaw: Math.PI / 2 }); wf.step(20); for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead) wf.Gm.removeEnt(e); wf.R.addItem('w_bow_iron', 1); wf.R.addItem('arrow_iron', 40); wf.R.equip ? wf.R.equip('w_bow_iron') : (wf.S.eq.weapon = 'w_bow_iron'); wf.X.regear?.(); wf.S.eq.ammo = 'arrow_iron'; const p = wf.G.player; p.st = wf.R.maxSt(); wf.G.camYaw = Math.PI * 1.5; wf.G.camPitch = .02; p.yaw = Math.PI / 2; wf.step(10); return { w: wf.S.eq.weapon, n: wf.R.itemCount('arrow_iron') }; })()",
+   "expect": "wf.S.eq.weapon === 'w_bow_iron'",
+   "wait": 800
+  },
+  {
+   "js": "(() => { const p = wf.G.player; window.TG = wf.Gm.spawnMob('wolf', p.x + 20, p.z, {}); TG.ai.tgt = null; TG.hp = TG.hpMax = 5000; TG.def = { ...TG.def, spd: 0, dmg: 0 }; wf.step(5); return { tg: [TG.x, TG.z], p: [p.x, p.z] }; })()",
+   "expect": "!!window.TG"
+  },
+  {
+   "js": "(() => { T.key('KeyJ', 1); for (let i = 0; i < 40; i++) { TG.x = wf.G.player.x + 12; TG.z = wf.G.player.z; TG.vx = TG.vz = 0; { const cp = wf.G.cam.position, dx = TG.x - cp.x, dz = TG.z - cp.z; wf.G.camPitch = Math.atan2(cp.y - (TG.y + .55), Math.hypot(dx, dz)); wf.G.camYaw = Math.atan2(-dx, -dz); } wf.step(1); } const p = wf.G.player, xh = document.getElementById('xhair'); window.__a = { aim: p.aim, full: p.fullT, ak: wf.X.aimK(0), xh: xh && xh.style.display, fov: wf.G.cam.fov, ap: wf.X.aimPoint() }; return window.__a; })()",
+   "expect": "window.__a.aim >= 1 && window.__a.xh === 'block' && window.__a.fov < 46",
+   "wait": 300
+  },
+  {
+   "js": "(() => { const c = wf.G.cam, p = wf.G.player, d = new (c.position.constructor)(); c.getWorldDirection(d); return { cam: [c.position.x, c.position.y, c.position.z].map(v => +v.toFixed(2)), dir: [d.x, d.y, d.z].map(v => +v.toFixed(3)), p: [p.x, p.y, p.z].map(v => +v.toFixed(2)), tg: [TG.x, TG.y, TG.z, TG.h, TG.r].map(v => +(+v).toFixed(2)), pitch: +wf.G.camPitch.toFixed(3), yaw: +wf.G.camYaw.toFixed(3), gAt: [58, 62, 66, 70].map(x => +wf.G.cell.hgt(x, p.z).toFixed(2)), ap: wf.X.aimPoint() }; })()"
+  },
+  {
+   "js": "1",
+   "wait": 200,
+   "shot": "t173_aim3p.png"
+  },
+  {
+   "js": "(() => { const hp0 = TG.hp; T.key('KeyJ', 0); for (let i = 0; i < 90; i++) { TG.x = wf.G.player.x + 12; TG.z = wf.G.player.z; wf.step(1); } window.__h = { hp0, hp: TG.hp, n: wf.R.itemCount('arrow_iron') }; return window.__h; })()",
+   "expect": "window.__h.hp < window.__h.hp0 && window.__h.n === 39"
+  },
+  {
+   "js": "(() => { const p = wf.G.player; p.st = wf.R.maxSt(); const s0 = p.st; T.key('KeyJ', 1); T.key('KeyK', 1); for (let i = 0; i < 30; i++) wf.step(1); const r = { slow: wf.G.slowT, f: wf.G.focus2, st: [s0, p.st] }; T.key('KeyK', 0); T.key('KeyJ', 0); for (let i = 0; i < 40; i++) wf.step(1); window.__f = r; return r; })()",
+   "expect": "window.__f.slow > 0 && window.__f.st[1] < window.__f.st[0]"
+  },
+  {
+   "js": "(() => { const p = wf.G.player; p.st = wf.R.maxSt(); T.key('KeyJ', 1); let mx = 0; for (let i = 0; i < 260; i++) { wf.step(1); mx = Math.max(mx, p.fullT || 0); } const r = { full: mx, st: p.st, max: wf.R.maxSt() }; T.key('KeyJ', 0); for (let i = 0; i < 30; i++) wf.step(1); window.__l = r; return r; })()",
+   "expect": "window.__l.full > 2.5 && window.__l.st < window.__l.max"
+  },
+  {
+   "js": "(() => { wf.G.camPitch = .5; T.key('KeyJ', 1); for (let i = 0; i < 40; i++) wf.step(1); T.key('KeyJ', 0); for (let i = 0; i < 80; i++) wf.step(1); wf.G.camPitch = .05; return { ok: 1 }; })()"
+  },
+  {
+   "js": "(() => { wf.X.fpToggle(); for (let i = 0; i < 10; i++) wf.step(1); const p = wf.G.player; window.__fp = { vis: p.model.root.visible, near: wf.G.cam.near, camY: wf.G.cam.position.y - p.y, d: Math.hypot(wf.G.cam.position.x - p.x, wf.G.cam.position.z - p.z), kids: wf.G.cam.children.length }; return window.__fp; })()",
+   "expect": "window.__fp.vis === false && window.__fp.camY > 1.2 && window.__fp.d < .5 && window.__fp.kids >= 1",
+   "wait": 300
+  },
+  {
+   "js": "1",
+   "wait": 200,
+   "shot": "t173_fp_idle.png"
+  },
+  {
+   "js": "(() => { TG.x = wf.G.player.x + 12; TG.z = wf.G.player.z; const hp0 = TG.hp; T.key('KeyJ', 1); for (let i = 0; i < 40; i++) { TG.x = wf.G.player.x + 12; TG.z = wf.G.player.z; { const cp = wf.G.cam.position, dx = TG.x - cp.x, dz = TG.z - cp.z; wf.G.camPitch = Math.atan2(cp.y - (TG.y + .55), Math.hypot(dx, dz)); wf.G.camYaw = Math.atan2(-dx, -dz); } wf.step(1); } window.__fa = { hp0 }; return { aim: wf.G.player.aim, fov: wf.G.cam.fov }; })()",
+   "expect": "wf.G.player.aim >= 1",
+   "wait": 300
+  },
+  {
+   "js": "1",
+   "wait": 200,
+   "shot": "t173_fp_draw.png"
+  },
+  {
+   "js": "(() => { T.key('KeyJ', 0); for (let i = 0; i < 90; i++) { TG.x = wf.G.player.x + 12; TG.z = wf.G.player.z; wf.step(1); } return { hp0: window.__fa.hp0, hp: TG.hp }; })()",
+   "expect": "TG.hp < window.__fa.hp0"
+  },
+  {
+   "js": "(() => { wf.X.fpToggle(); for (let i = 0; i < 10; i++) wf.step(1); return { vis: wf.G.player.model.root.visible, near: wf.G.cam.near }; })()",
+   "expect": "wf.G.player.model.root.visible === true && wf.G.cam.near === .2"
+  },
+  {
+   "js": "(() => { wf.R.addItem('w_sword_iron', 1); wf.R.equip ? wf.R.equip('w_sword_iron') : (wf.S.eq.weapon = 'w_sword_iron'); wf.X.regear?.(); wf.X.fpToggle(); for (let i = 0; i < 10; i++) wf.step(1); T.key('KeyJ', 1); wf.step(4); T.key('KeyJ', 0); wf.step(4); return { act: !!wf.G.player.act }; })()",
+   "wait": 200
+  },
+  {
+   "js": "1",
+   "wait": 200,
+   "shot": "t173_fp_sword.png"
+  },
+  {
+   "js": "(() => { wf.X.fpToggle(); wf.step(5); return T.errs(); })()",
+   "expect": "T.errs().length === 0"
+  }
+ ]
+}
