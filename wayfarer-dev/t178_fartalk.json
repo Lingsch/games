@@ -1,0 +1,56 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 300,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "window.JUMP = () => { T.key('Space', 1); wf.step(1); T.key('Space', 0); wf.step(1); };\nwindow.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); };\nwindow.UP = (x, z, hgt) => { H.setH(12); wf.Gm.enterCell('vale', { x, z, yaw: 0 }); wf.step(20); CALM(); const p = wf.G.player; p.y = wf.G.cell.hgt(p.x, p.z) + hgt; p.grounded = false; p.vy = 0; p.vx = p.vz = 0; p.st = wf.R.maxSt(); return p; };\nwindow.GS = () => { const p = wf.G.player; return { glide: !!p.glide, y: +(p.y - wf.G.cell.hgt(p.x, p.z)).toFixed(1), vy: +p.vy.toFixed(1), d: +(p.glideD || 0).toFixed(1), st: +p.st.toFixed(0), at: [+p.x.toFixed(0), +p.z.toFixed(0)] }; };\n1"
+  },
+  {
+   "js": "window.CALM = () => { for (const e of wf.G.ents.slice()) if (e.t === 'mob' && !e.dead && e.team !== 'summon' && e.def.ai !== 'farm' && e.def.ai !== 'timid') wf.Gm.removeEnt(e); wf.G.threat = false; wf.G.combatT = 0; wf.G.player.hp = wf.R.maxHp(); }; window.BTNS = () => [...document.querySelectorAll('#modal button')].map(x => x.textContent.trim()); window.TT = []; { const t0 = wf.X.toast; wf.X.toast = (m, k) => { TT.push(String(m)); return t0?.(m, k); }; } window.DOOR = to => wf.G.cells.vale.objs.find(o => o.kind === 'door' && o.to === to); window.USE = ob => { wf.G.focus = { ob }; wf.Gm.interact(); wf.step(3); }; 1"
+  },
+  {
+   "js": "wf.S.world.flags.tutDone=1; wf.S.quests.first={st:100}; wf.S.opts.hints=false; wf.S.seed=424242; wf.Gm.enterCell('vale',{x:0,z:20,yaw:0}); wf.step(10); CALM(); wf.X.farLandTest.FS().open=1; wf.X.farGo(0,-1,'north'); 1",
+   "wait": 2500
+  },
+  {
+   "js": "(() => { wf.step(20); const c = wf.G.cell, o = {}; o.far = !!c.far; let a = null; for (const i of [0, 1, 2, 3, 4, -1]) { document.querySelector('#modal [data-a=close]')?.click(); wf.X.farLandTest.talk(c, i); wf.step(2); a = document.querySelector('#modal [data-a=say]'); if (a) { o.who = i; break; } } o.rowSay = !!a; a?.click(); wf.step(2); const box = document.getElementById('farsay'); o.box = !!box; const type = v => { const b = document.getElementById('farsay'); b.value = v; b.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); wf.step(2); }; type('where am i'); type('who rules here'); const w = wf.X.farAskTest.listOf(c).find(p => p.kind === 'wild'); type('tell me about ' + w.name); type('why should I be careful of it?'); type('what happened there?'); type('any news?'); type('do you have family?'); type('blue cheese moon'); o.log = wf.X.farTalkTest.conv.log.map(x => x.you + ' => ' + x.them.join(' ')); o.chips = [...document.querySelectorAll('#modal .chips button')].map(b => b.textContent); o.miss = o.log.filter(l => /I do not follow|not sure what you mean|I do not know about that/.test(l)).length; o.short = o.log.filter(l => l.split('=> ')[1].length < 20).length; window.__a = o; return JSON.stringify(o).slice(0, 2500); })()",
+   "expect": "window.__a.far && window.__a.rowSay && window.__a.box && window.__a.log.length === 8 && window.__a.miss === 1 && window.__a.short === 0 && window.__a.chips.length >= 4",
+   "wait": 300
+  },
+  {
+   "shot": "t178_say.png"
+  },
+  {
+   "js": "(() => { const c = wf.G.cell, X = wf.X, T = X.farTrick(c), P = X.farAskTest.listOf(c), o = { T }; const lp = P.find(p => p.key === T.lieKey), sp = P.find(p => p.key === T.secretKey); const fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } };\n o.honest = X.farSayTo(c, T.secret, 'tell me about ' + lp.name).join(' '); o.honestTrue = X.farSayTo(c, T.secret, 'is that true?').join(' ');\n o.lie = X.farSayTo(c, T.liar, 'tell me about ' + lp.name).join(' '); o.memLie = X.farMem().lie; o.way = X.farSayTo(c, T.liar, 'how do i get there?').join(' '); o.dir = { ...wf.S.world.dirTo }; const spot = c.far.spots[lp.i]; o.offSpot = Math.hypot(o.dir.x - spot.x, o.dir.z - spot.z) > 20; const n0 = wf.S.stats.farLiedTo || 0; wf.G.player.x = o.dir.x; wf.G.player.z = o.dir.z + 2; wf.step(3); X.tracked?.(); o.wrongToast = (wf.S.stats.farLiedTo || 0) === n0 + 1 && !wf.S.world.dirTo;\n X.farSayTo(c, T.liar, 'tell me about ' + lp.name); o.caughtLines = fix(0, () => X.farSayTo(c, T.liar, 'is that true?')).join(' '); o.caught = X.farTrick(c).caught; o.after = X.farSayTo(c, T.liar, 'tell me about ' + lp.name).join(' '); o.wayTrue = X.farSayTo(c, T.liar, 'how do i get there?').join(' '); const d2 = wf.S.world.dirTo; o.trueWay = d2 && !d2.lie && Math.hypot(d2.x - spot.x, d2.z - spot.z) < 2;\n o.keep = X.farSayTo(c, T.secret, 'what happened at ' + sp.name + '?').join(' '); o.refuse = X.farMem().refuse; o.fail = fix(.999, () => X.farSayTo(c, T.secret, 'why not?')).join(' '); o.again = fix(0, () => X.farSayTo(c, T.secret, 'why not?')).join(' '); X.farTalkTest.tkOf(c).tried = {}; X.farSayTo(c, T.secret, 'what happened at ' + sp.name + '?'); o.told = fix(0, () => X.farSayTo(c, T.secret, 'why not?')).join(' '); o.toldFlag = X.farTrick(c).told; o.later = X.farSayTo(c, T.secret, 'what happened at ' + sp.name + '?').join(' ');\n const other = [0, 1, 2, 3, 4].filter(i => i !== T.liar); o.warns = other.map(i => X.farSayTo(c, i, 'who is ' + c.far.folkNames[T.liar].name.split(' ')[0] + '?').join(' '));\n o.journal = (wf.S.journal || []).slice(-3).map(j => j.t || j.text || JSON.stringify(j)).join(' | '); window.__b = o; return JSON.stringify(o).slice(0, 3500); })()",
+   "expect": "window.__b.memLie && window.__b.offSpot && window.__b.wrongToast && window.__b.caught && /truth/i.test(window.__b.caughtLines) && window.__b.trueWay && window.__b.refuse && window.__b.toldFlag && window.__b.told.length > 80 && /said no already|Not today/.test(window.__b.again) && window.__b.honestTrue.length > 20 && window.__b.lie !== window.__b.honest",
+   "wait": 300
+  },
+  {
+   "js": "(() => { const c = wf.G.cell, X = wf.X, T = X.farTrick(c); document.querySelector('#modal [data-a=close]')?.click(); X.farAsk(c, T.liar); wf.step(2); const n = [...document.querySelectorAll('#modal .row .n')]; const i = X.farAskTest.listOf(c).findIndex(p => p.key === T.secretKey); X.farAskOn(c, T.secret, T.secretKey, 'past'); wf.step(2); const o = { rows: [...document.querySelectorAll('#modal .row .n')].map(x => x.textContent) }; window.__c = o; return JSON.stringify(o); })()",
+   "expect": "window.__c.rows.includes('Why will you not talk about it?') || window.__c.rows.includes('Is that true?')"
+  },
+  {
+   "js": "(() => { document.querySelector('#modal [data-a=close]')?.click(); wf.G.menu = null; const c = wf.G.cell; const ob = c.objs.find(o => /_v\\d+$/.test(o.id)); const o = { vill: !!ob }; if (ob) { ob.act(); wf.step(2); o.say = !!document.querySelector('#modal [data-a=say]'); document.querySelector('#modal [data-a=say]')?.click(); wf.step(2); o.box = !!document.getElementById('farsay'); } window.__d = o; return JSON.stringify(o); })()",
+   "expect": "!window.__d.vill || (window.__d.say && window.__d.box)"
+  },
+  {
+   "js": "T.errs()",
+   "expect": "T.errs().length === 0"
+  }
+ ]
+}

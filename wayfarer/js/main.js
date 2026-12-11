@@ -96,6 +96,8 @@ import './gifts.js';
 import './vfall.js';
 import './talk4.js';
 import './talk5.js';
+import './farask.js';
+import './fartalk.js';
 import './bow2.js';
 import './ruin.js';
 import './farsky.js';
