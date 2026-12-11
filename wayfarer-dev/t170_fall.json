@@ -1,0 +1,83 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 300,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "wf.Gm.enterCell('vale', { x: 2, z: 6, yaw: 0 }); wf.step(10); import('/wayfarer/js/people.js').then(P => { window.NP = P.NPCS; window.PP = P; }); 1",
+   "wait": 1200
+  },
+  {
+   "js": "({ on: wf.X.vfall.on(), fallOn: wf.S.world.fallOn, folk: wf.X.vfall.folk().length, lines: wf.X.vfall.lines() })",
+   "expect": "wf.S.world.fallOn === 1 && wf.X.vfall.folk().length >= 30"
+  },
+  {
+   "js": "(() => { const Q = wf.S.quests; for (const id of ['bell','race','proof']) Q[id] = { st: 100 }; wf.S.world.flags.bellHung = 1; wf.S.world.flags.watRest = 1; Q.graves = { st: 20 }; Q.ledger = { st: 10 }; wf.step(5); const v = wf.X.vfall.state(); window.__d0 = wf.X.vfall.doomed(); return { v, doomed: window.__d0 }; })()",
+   "expect": "wf.X.vfall.state().ends.length === 1 && wf.X.vfall.state().ends[0].line === 'river' && wf.X.vfall.state().ends[0].grade === 'well' && wf.X.vfall.state().due >= 7 && ['choir','folly','harron'].includes(window.__d0) && !wf.X.vfall.state().fall"
+  },
+  {
+   "js": "(() => { let n = 0, tot = 400; const om = []; for (let i = 0; i < tot; i++) { const r = wf.X.rumor(); if (r && /dogs on the north|lych-gate|tasted of iron|Osric Plumb says|frost will not settle|light in his tower/.test(r)) n++; } window.__om = n; return n; })()",
+   "expect": "window.__om > 5 && window.__om < 120"
+  },
+  {
+   "js": "wf.S.clock += 1440 * 3; wf.step(5); ({ fall: !!wf.X.vfall.state().fall, menu: wf.G.menu })",
+   "expect": "!wf.X.vfall.state().fall"
+  },
+  {
+   "js": "(() => { wf.S.world.choir = Object.assign(wf.S.world.choir || {}, { end: { day: 5, kind: 'held', n: 1, ids: [], proper: 'sealed' } }); wf.step(5); return { ends: wf.X.vfall.state().ends, doomed: wf.X.vfall.doomed() }; })()",
+   "expect": "wf.X.vfall.state().ends.length === 2 && wf.X.vfall.state().ends[1].line === 'choir' && ['folly','harron'].includes(wf.X.vfall.doomed())"
+  },
+  {
+   "js": "(() => { const F = wf.S.world.flags, Q = wf.S.quests; const save = JSON.stringify({ F, Q }); F.follyEnd = 'watch'; F.cellarEnd = 'watch'; F.tallyJailed = 1; Q.folly = { st: 100 }; const good = wf.X.vfall.shape('folly'); F.follyEnd = 'thorne'; F.cellarEnd = 'thorne'; delete F.tallyJailed; F.ledger = 'sold'; const bad = wf.X.vfall.shape('folly'); const o = JSON.parse(save); wf.S.world.flags = o.F; wf.S.quests = o.Q; window.__sh = { good: good.sev, bad: bad.sev, gm: good.mods.length, bm: bad.mods.length }; return window.__sh; })()",
+   "expect": "window.__sh.good < window.__sh.bad && window.__sh.gm >= 3"
+  },
+  {
+   "js": "(() => { const b = Object.keys(wf.G.cells).find(k => k.startsWith('in_')); window.__inn = 'in_inn'; wf.S.clock += 1440 * 5; try { wf.Gm.enterCell('in_inn', { x: 0, z: 0 }); } catch (e) { return 'no inn ' + e.message; } wf.step(5); return { cell: wf.G.cell.id, fall: !!wf.X.vfall.state().fall }; })()",
+   "wait": 800,
+   "expect": "!wf.X.vfall.state().fall"
+  },
+  {
+   "js": "wf.Gm.enterCell('vale', { x: 2, z: 6, yaw: 0 }); wf.step(10); ({ fall: wf.X.vfall.state().fall && { line: wf.X.vfall.state().fall.line, exit: wf.X.vfall.state().fall.exit, sev: wf.X.vfall.state().fall.sev, dead: wf.X.vfall.state().fall.dead.length, moved: Object.keys(wf.X.vfall.state().fall.moved).length, wrong: wf.X.vfall.state().fall.wrong.length, lost: wf.X.vfall.state().fall.lostQuests, mods: wf.X.vfall.state().fall.mods }, modal: T.txt() })",
+   "wait": 1500,
+   "expect": "!!wf.X.vfall.state().fall && wf.X.vfall.state().fall.exit === 'north' && wf.X.vfall.state().fall.exitLine === 'choir' && wf.G.menu === 'vfall' && /over the pass/.test(document.getElementById('modal').innerText)"
+  },
+  {
+   "js": "(() => { const f = wf.X.vfall.state().fall, mv = Object.keys(f.moved); const withM = mv.filter(k => (wf.S.world.since[k] || []).some(m => /^fall_/.test(m.id))).length; const plain = mv.filter(k => (wf.S.world.since[k] || []).some(m => m.id === 'moved')).length; const deadOk = f.dead.every(k => !PP.npcAlive(k)); const lands = {}; for (const k of mv) lands[f.moved[k]] = (lands[f.moved[k]] || 0) + 1; const ql = wf.X.questList(); const ended = ql.done.filter(d => /\\(ended\\)/.test(d.name)); window.__sc = { mv: mv.length, withM, plain, deadOk, lands, graves: wf.S.quests.graves.st, ledger: wf.S.quests.ledger.st, bell: wf.S.quests.bell.st, endedShown: ended.length, ended: ended.map(e => e.name + ': ' + e.text) }; return window.__sc; })()",
+   "expect": "window.__sc.withM === window.__sc.mv && window.__sc.plain === 0 && window.__sc.deadOk && Object.keys(window.__sc.lands).length >= 3 && window.__sc.graves === 99 && window.__sc.ledger === 99 && window.__sc.bell === 100 && window.__sc.endedShown === 2 && wf.X.vfall.state().fall.wrong.length <= Math.ceil(window.__sc.mv * .35)"
+  },
+  {
+   "js": "T.btn('Go')",
+   "wait": 2500
+  },
+  {
+   "js": "wf.step(20); ({ land: wf.X.playerLand(), salt2: wf.S.quests.salt2, north: wf.S.world.flags.northOpen, menu: wf.G.menu, pos: [wf.G.player.x, wf.G.player.z] })",
+   "expect": "wf.X.playerLand() === 'north' && wf.S.quests.salt2.st >= 10 && !!wf.S.world.flags.northOpen && !wf.G.menu"
+  },
+  {
+   "js": "(() => { const f = wf.X.vfall.state().fall; const k = Object.keys(f.moved).find(k => f.moved[k] === 'north'); const w = PP.whereIs(NP[k], 12); window.__mv = { k, w }; return window.__mv; })()",
+   "expect": "!!window.__mv.k && window.__mv.w && window.__mv.w.cell === 'vale' && window.__mv.w.z < -900"
+  },
+  {
+   "js": "wf.Gm.enterCell('vale', { x: 2, z: 6, yaw: 0 }); for (let i = 0; i < 20; i++) wf.step(30); const r = wf.G.ents.filter(e => e.ruin && !e.dead); ({ n: r.length, lv: r.map(e => e.lvl), names: r.map(e => e.name).slice(0, 3), hp: r.map(e => e.hpMax) })",
+   "wait": 1500,
+   "expect": "wf.G.ents.filter(e => e.ruin && !e.dead).length >= 2 && wf.G.ents.filter(e => e.ruin).every(e => e.lvl >= 30)"
+  },
+  {
+   "js": "(() => { wf.R.newGame({ name: 'Old', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); wf.Gm.startGame(); delete wf.S.world.fallOn; wf.Gm.enterCell('vale', { x: 2, z: 6, yaw: 0 }); for (const id of ['bell','race','proof']) wf.S.quests[id] = { st: 100 }; wf.step(5); wf.S.clock += 1440 * 9; wf.step(10); return { vf: wf.S.world.vfall || null, menu: wf.G.menu }; })()",
+   "wait": 1500,
+   "expect": "!wf.S.world.vfall || !wf.S.world.vfall.fall"
+  },
+  {
+   "js": "T.errs()",
+   "expect": "T.errs().length === 0"
+  }
+ ]
+}

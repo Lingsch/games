@@ -12,7 +12,7 @@ export function newGame(o) {
   for (const k of SKILL_KEYS) skills[k] = { v: Math.max(1, 5 + (pe.sk[k] || 0)), xp: 0 }; for (const k of maj) skills[k].v += 20;
   setState({ v: 1, name: o.name || 'Wayfarer', people: o.people, calling: o.calling, maj, look: o.look || {}, clock: 8 * 60, cell: 'vale', pos: { x: 2, z: 62, yaw: Math.PI },
     base: { hp: pe.hp, mp: pe.mp, st: pe.st }, hp: pe.hp, mp: pe.mp, st: pe.st, lvl: 1, lvlPts: 0, lvlReady: false, attr: attrStart(o.people), need: { food: 0, rest: 0, cold: 0 }, skills, inv: [], eq: {}, gold: 30, spells: ca.spells.slice(), spell: ca.spells[0] || null, hot: [],
-    fx: [], bounty: 0, quests: {}, journal: [], fac: {}, npc: {}, world: { picked: {}, cont: {}, taken: {}, unlocked: {}, dead: {}, lampsOut: {}, found: {}, ways: {}, flags: {}, drops: [] },
+    fx: [], bounty: 0, quests: {}, journal: [], fac: {}, npc: {}, world: { fallOn: 1, picked: {}, cont: {}, taken: {}, unlocked: {}, dead: {}, lampsOut: {}, found: {}, ways: {}, flags: {}, drops: [] },
     ingr: {}, books: {}, runed: {}, powerDay: 0, mark: null, stats: { kills: 0, stolen: 0, murders: 0, jailed: 0 }, opts: deviceOpts() });
   for (const k of ca.kit) Array.isArray(k) ? addItem(k[0], k[1]) : addItem(k, 1);
   addItem('f_bread', 2); addItem('torch', 1); addItem('x_stones', 6);

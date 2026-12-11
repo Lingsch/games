@@ -610,7 +610,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `quests·4bf3af`: I hear the cells had a guest. I hear it was you.
 - `quests·2d99ec`: You keep paid company these days. Mind who pays them next.
 - `quests·9c28f9`: People step off the road for you now. Had you noticed?
-- `quests·9f7d09` text: With ${q.lost} dead, that is the end of it.
+- `quests·9f7d09`: With ${q.lost} dead, that is the end of it.
 - `quests·9556f6`: I came up the Kingsroad to Halwick with thirty coin and no particular plans.
 - `quests·64000a`: Halwick is through the gate ahead.
 - `quests·40ca96`: Left thumb walks. Drag to look. Tap a name to use it.
@@ -4528,6 +4528,96 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `ui·214c33`: 800 26px ui-rounded,system-ui,sans-serif
 - `ui·8cca51`: <span>Rest to level up</span>
 - `ui·e1a5e6`: <span>Blade poisoned</span>
+
+### vfall.js (88 lines)
+- `vfall·505bdb` name: The Choir and the dead
+- `vfall·b5fdaa` name: Gharro and the Folly
+- `vfall·a183bf` name: Harron and the hum
+- `vfall·1eb8f9` name: Dunmere and the river
+- `vfall·c192fc`: Nobody had gone up to the graveyard to find out what the singing was. Nobody knew until it was in the street.
+- `vfall·fdaa72`: Too much of what held the dead down had already given way.
+- `vfall·ec0ef6`: Most of what kept the dead down was still in place, and it held for the first hour.
+- `vfall·82531c`: The Shrine Road lamps were lit, and ${flag('lampsTaught') === 'tam' ? 'Tam Reed' : 'you'} knew the seven. The people who ran north ran in the light.
+- `vfall·18796e`: The crypt under the graveyard had been closed. The Choir had to come up through the Ossuary alone, and that took them most of the night.
+- `vfall·48abd3`: The six that Ned Gravel had counted were still lying in the grass, and they were the first up.
+- `vfall·c68b1d`: Gharro had the Bonewright's die and had struck coin with it. Everyone who had been paid in bone woke up already answering.
+- `vfall·636ee8`: Brother Ansel stood on the temple steps and sang the Choir's own closing hymn at them until the street was empty of the living.
+- `vfall·0be5d3`: Nobody had listened to Osric Plumb about the hole under the hill.
+- `vfall·4f6575`: The Watch had a guard on the hill. She saw the tower lean before anyone else did and rang the alarm.
+- `vfall·ab691f`: Gharro had kept building. The weight of his tower was the last thing the hill could carry.
+- `vfall·84f084`: The cellars under the Wrong Cat had been cleared and bricked up, and the ground under the inn held longest.
+- `vfall·33d03b`: Gharro's people were in the cellars when the floors went, digging where Mags had never let anyone dig.
+- `vfall·895645`: With Tally in the cells, the guild dues had stopped going east, and whatever answered at the bottom had less to count with.
+- `vfall·b6cc7e`: The dues had kept going east. Whatever was counting under the hill had been paid in full.
+- `vfall·14d427`: You had been down the War Shaft and come back. People remembered which way you had come out, and took it.
+- `vfall·f1702c`: Harron Ashlar was dead, and nobody else knew there was a door under his floor.
+- `vfall·bcad65`: The hum had had Harron for months. He did not hold the door. He opened it wider.
+- `vfall·ed953e`: Harron Ashlar held his door from the inside for as long as a man can hold anything.
+- `vfall·c04163`: Harron's notes on stone were still in a raider's camp, and the working under the tower had nobody minding it.
+- `vfall·2f5882`: Harron had seen enough of the long thread to know what was coming. He sent the Hollin carts down the west road the day before.
+- `vfall·bc5124`: Nobody had believed there was anything in the lake.
+- `vfall·2721cf`: The Dunmere bell rang from the Temple of the Four at the first of the water, and people climbed.
+- `vfall·5a0439`: The Dunmere bell was in Saltmarrow, ringing for somebody else. Nobody in the Vale heard anything until the water was at the door.
+- `vfall·7db229`: At the mill the race ran backwards just before it came. Haskett got his household up the hill because of it.
+- `vfall·3fb8d8`: Haskett's mill went first. Nobody had been listening to the race since Little Wat was put down.
+- `vfall·863495`: Everybody had seen your picture of the eye in Dunmere. When the lake came up, nobody stood about asking what it was.
+- `vfall·a74505`: Aldous took the Patience back and forth across the flood eleven times.
+- `vfall·d9be31`: The Choir's business had been finished properly. The dead of that night stayed dead.
+- `vfall·41ce79`: What had gone wrong with the Choir had never been put right, and the dead of that night got up again.
+- `vfall·358309`: Gharro's men went through the houses before the people in them were out.
+- `vfall·ea730e`: The Watch had been tested once already that year, and knew how to clear a street.
+- `vfall·28d0dd`: Harron came back through his door in time to stand in the square with his staff.
+- `vfall·88c3d1`: The hum that had Harron reached for the rest of the town as well.
+- `vfall·b8131e`: The Dunmere bell rang the alarm from the temple, as it rang for the flood of '61.
+- `vfall·946270` title: The Ossuary opens
+- `vfall·8ad0d8` dungeon: The singing dead
+- `vfall·aeaa38` text: It began a little after midnight, with singing under the north side of Halwick. The Ossuary opened from beneath. The Pale Choir came up through it, and the dead came up with them, out of the graveyard and out of every grave on every farm, and by morning they were in the houses.
+- `vfall·fd569d` omens: The dogs on the north side will not go past the graveyard wall any more. Not even for meat.
+- `vfall·bc1004`: Somebody keeps leaving the lych-gate open. Every morning it is open, and every evening Wick shuts it again.
+- `vfall·3e249d` title: The hill opens
+- `vfall·283cc2` dungeon: The counting town
+- `vfall·c548bb` text: The Folly went first. It leaned, and then it went down into the hill as if the hill had opened its mouth, and the hill did not close again. The ground under Halwick followed it street by street, into old workings nobody alive had known were there. Something at the bottom started to count, loud enough to feel in the teeth.
+- `vfall·c950e8` omens: The well by the Wrong Cat has tasted of iron since the spring.
+- `vfall·dc896d`: Osric Plumb says he can hear it at night now from the bottom of the town, not only up on the hill.
+- `vfall·e3bda1` title: The door under the tower
+- `vfall·7ef389` dungeon: The ash Vale
+- `vfall·7d7ccc` text: The light in Harron's tower went white, and then the tower was gone and the crag was open. Heat came through it, and ash, and then the things that live in the Cinderlands. The fields burned first. By the second day the mill race ran with fire and the sky over the Vale was the colour of a bruise.
+- `vfall·9abec7` omens: There is a patch on the east road where the frost will not settle.
+- `vfall·63775b`: Harron has had a light in his tower every night this week, and he has stopped coming down for his post.
+- `vfall·f4dd94` title: Dunmere comes up
+- `vfall·e6a2c6` dungeon: The drowned Vale
+- `vfall·d67a06` text: Dunmere rose in one night, without rain. The thing in the lake came up with it, and the water followed it into the Vale: over the mill, over the low fields, into Halwick to the eaves. In the days after, the Thornwild's green came up the river behind it and began to grow over everything the water had left standing.
+- `vfall·31eef1` omens: Dunmere is a hand higher than it was, and there has been no rain to speak of.
+- `vfall·10a86f`: Aldous has stopped putting his nets out on the north-west shore. He will not say why.
+- `vfall·34d6fd` north: You went north, the way the Choir line had taken you: through the North Gate and over the pass, and did not stop until the sea.
+- `vfall·438f7f` west: You went under, the way the Folly had shown you: down the War Shaft, with the town coming apart over your head.
+- `vfall·3fa510` east: You went east, the way Harron's floor had taken you once already: through the door under the tower, into the ash.
+- `vfall·84fb6d` south: You went south, the way the river goes: down past Dunmere on whatever would float, until the jungle closed over you.
+- `vfall·cf3f41`: The Vale is lost, but most of its people got out.
+- `vfall·4ffafb`: The Vale is lost. Many got out. Not all.
+- `vfall·3d77db`: The Vale is lost, and a good many of its people with it.
+- `vfall·1fe1c5`: The Vale is lost, and most of the people you knew there with it.
+- `vfall·1638dd`: The Vale is lost. Almost nobody got out.
+- `vfall·d16de6` fall_choir: The night the Vale fell
+- `vfall·25dd48`: I was in Halwick the night the Ossuary opened. I heard the singing under the floor before I heard anything else. I took nothing with me. I came to {land} because it was the road that had nobody dead on it.
+- `vfall·01befb`: The dead came into the houses. I saw people I had buried walk past my window. I do not talk about that night with anyone here, and I would rather not talk about it with you.
+- `vfall·529adc`: The street went down in front of me. Not a crack in it, the whole street, and the houses with it. I could hear something counting at the bottom. I walked until I reached {land}, and I still hear it some nights.
+- `vfall·a0e7a2`: Gharro's tower went into the hill and then the hill took the town. I was on the right side of the road when it happened. That is the only reason I am here in {land} to tell you.
+- `vfall·23cb40`: The light in Harron's tower went white and then there was fire in the fields. I ran with what I had on. The smell of it is still in my clothes, and I have washed them every day since I came to {land}.
+- `vfall·a5af2f`: Things came out of the crag that were made of fire. I saw one walk through a hedge and leave nothing behind it. I came to {land} with nothing, the same as everybody else.
+- `vfall·4a7273`: The lake came up without any rain. I woke with the water at the bed. I got out through the roof. I came to {land} on a door that floated, and I have not been near deep water since.
+- `vfall·2595c3`: Dunmere came into the Vale in one night, and something came with it. I saw its back in the street, going past the houses. I came to {land} because it was the way the water was not going.
+- `vfall·a6e4dd` fall_lost: How I came here
+- `vfall·a82bf6`: I never meant to come to {land}. In the dark I followed the wrong cart, and by the time I knew it we were too far to turn back. I have no people here, and no money to go anywhere else.
+- `vfall·e990c8`: I was with you when the Vale went. I keep thinking about who else I could have pulled out of it if I had been somewhere else that night. I know that is no use to either of us.
+- `vfall·32a4a8`: We got out of the Vale together. I have not thanked you for that. I am not sure yet that I am glad of it, and I did not want to thank you before I was.
+- `vfall·d78bbf`: The Vale fell before this was finished.
+- `vfall·084b7b`: Nobody you knew by name was among the dead.
+- `vfall·472743` foot: <button data-a="go">${inVale ? 'Go' : 'Go on'}</button>
+- `vfall·04cd2a`: Two days over the pass, and the sea below you.
+- `vfall·e224f7`: Light, a falling feeling, and then heat.
+- `vfall·8d14be`:  of the ruin
+- `vfall·2b34a6` null: People are still coming in from the Vale, with what they could carry. ${FALLS[v.fall.line].title}, they say, and nobody wants to say more than that.
 
 ### work.js (130 lines)
 - `work·14449d` ask: Has the Watch any work?
