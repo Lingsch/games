@@ -33,7 +33,15 @@ export function itemIcon(id) { const d = ITEMS[id]; if (!d) return 'bag'; if (d.
 
 // ---------- panels ----------
 let onCloseFn = null;
-export function open(node, o = {}) { const m = $('modal'), prev = onCloseFn; onCloseFn = null; if (prev) prev(); m.innerHTML = ''; m.appendChild(node); m.classList.remove('hide'); m.classList.toggle('low', !!o.low); G.menu = o.name || 'panel'; G.paused = o.pause !== false; onCloseFn = o.onClose || null; if (document.pointerLockElement) document.exitPointerLock(); for (const k in keys) delete keys[k]; mouseAtk = mouseAlt = false; return node; }
+// Build 11.5: a menu that redraws itself (a click on a chip, a tab, an item) keeps where it was scrolled to.
+// Every scrolled element in the old card is found again in the new one by its place in the tree.
+const menuKey = (name, n) => `${name}|${n.querySelector?.('header h2')?.textContent || ''}|${n.querySelector?.('.tabs .on, .tabs .sel, [role=tab].on')?.textContent || ''}`;
+const pathOf = (root, e) => { const p = []; while (e && e !== root) { const par = e.parentElement; if (!par) return null; p.unshift([...par.children].indexOf(e)); e = par; } return p; };
+const atPath = (root, p) => { let e = root; for (const i of p) { e = e?.children?.[i]; if (!e) return null; } return e; };
+function keepScroll(m, name, node) { const old = m.firstElementChild; if (!old || name === 'talk' || m.classList.contains('hide') || G.menu !== name || menuKey(name, old) !== menuKey(name, node)) return null;
+  const out = []; for (const e of [old, ...old.querySelectorAll('*')]) if (e.scrollTop > 0 || e.scrollLeft > 0) { const p = pathOf(old, e); if (p) out.push([p, e.scrollTop, e.scrollLeft, e.className]); } return out.length ? out : null; }
+function putScroll(node, list) { if (!list) return; const go = () => { for (const [p, t, l, c] of list) { const e = atPath(node, p); if (e && e.className === c) { e.scrollTop = t; e.scrollLeft = l; } } }; go(); setTimeout(go, 0); requestAnimationFrame(go); }
+export function open(node, o = {}) { const m = $('modal'), prev = onCloseFn, kept = keepScroll(m, o.name || 'panel', node); onCloseFn = null; if (prev) prev(); m.innerHTML = ''; m.appendChild(node); putScroll(node, kept); m.classList.remove('hide'); m.classList.toggle('low', !!o.low); G.menu = o.name || 'panel'; G.paused = o.pause !== false; onCloseFn = o.onClose || null; if (document.pointerLockElement) document.exitPointerLock(); for (const k in keys) delete keys[k]; mouseAtk = mouseAlt = false; return node; }
 export function close() { const m = $('modal'); if (m.classList.contains('hide')) return; m.classList.add('hide'); m.innerHTML = ''; G.menu = null; G.paused = false; const f = onCloseFn; onCloseFn = null; if (f) f(); for (const e of G.ents) e.talking = false; }
 export const isOpen = () => !$('modal').classList.contains('hide');
 // a card: { title, sub, body (html), foot (html), cls, tabs }

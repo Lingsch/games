@@ -1,0 +1,62 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1280,
+  800
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 150,
+ "steps": [
+  {
+   "js": "document.querySelector('#title [data-a=neu]').click(); 1",
+   "wait": 2500
+  },
+  {
+   "js": "window.B = t => { const b = [...document.querySelectorAll('#modal button')].find(b => b.textContent.trim() === t || b.textContent.includes(t)); if (!b) return 'NO ' + t; b.click(); return 'ok ' + t; }; window.ST = () => [...document.querySelectorAll('#lifeStory p')].map(p => p.textContent); B('Next'); B('Next'); B('Next'); 1",
+   "wait": 1500
+  },
+  {
+   "js": "({ story: ST(), has: !!document.getElementById('lifeStory'), name: !!document.getElementById('crRandName') })",
+   "expect": "ST().length === 3 && ST().every(p => p.length > 120 && !/undefined/.test(p)) && !!document.getElementById('crRandName')"
+  },
+  {
+   "shot": "t171_create.png"
+  },
+  {
+   "js": "(() => { const a = ST(); const ch = [...document.querySelectorAll('#modal [data-k=my1]')].filter(b => !b.classList.contains('on') && b.textContent !== 'Roll it for me')[0]; ch.click(); return new Promise(r => setTimeout(() => { const b = ST(); window.__c1 = { p1: a[0] !== b[0], p2: a[1] !== b[1], p3: a[2] !== b[2] }; r(window.__c1); }, 300)); })()",
+   "wait": 500,
+   "expect": "window.__c1.p1 && window.__c1.p2 && window.__c1.p3"
+  },
+  {
+   "js": "(() => { const a = ST(); const ch = [...document.querySelectorAll('#modal [data-k=my3]')].filter(b => !b.classList.contains('on') && b.textContent !== 'Roll it for me')[0]; ch.click(); return new Promise(r => setTimeout(() => { const b = ST(); window.__c2 = { p1: a[0] === b[0], p2: a[1] !== b[1], p3: a[2] !== b[2] }; r(window.__c2); }, 300)); })()",
+   "wait": 500,
+   "expect": "window.__c2.p1 && window.__c2.p2 && window.__c2.p3"
+  },
+  {
+   "js": "(() => { const body = document.querySelector('#modal .card .body'); body.scrollTop = 99999; const t0 = body.scrollTop; const ch = [...document.querySelectorAll('#modal [data-k=my5]')].filter(b => !b.classList.contains('on') && b.textContent !== 'Roll it for me').pop(); ch.click(); return new Promise(r => setTimeout(() => { const b2 = document.querySelector('#modal .card .body'); window.__sc = { t0, t1: b2.scrollTop, same: b2 !== body }; r(window.__sc); }, 300)); })()",
+   "wait": 500,
+   "expect": "window.__sc.t0 > 20 && Math.abs(window.__sc.t1 - window.__sc.t0) < 4"
+  },
+  {
+   "js": "(() => { document.getElementById('crRandName').click(); const a = document.getElementById('crName').value; document.getElementById('crRandName').click(); const b = document.getElementById('crName').value; window.__nm = { a, b }; return window.__nm; })()",
+   "expect": "window.__nm.a.length >= 4 && window.__nm.a.length <= 18 && / /.test(window.__nm.a)"
+  },
+  {
+   "js": "(async () => { const L = await import('/wayfarer/js/lifestory.js'); const M = await import('/wayfarer/js/mylife.js'); let n = 0, bad = []; for (const a of M.MINE[1]) for (const b of M.MINE[3]) for (const c of M.MINE[5]) for (const pp of ['human','sallow']) { n++; const s = L.story([a[0], b[0], c[0]], pp); if (s.some(p => p.length < 150 || /undefined/.test(p))) bad.push(a[0]+b[0]+c[0]); } const names = {}; for (const pp of ['human','varr','grael','sallow']) names[pp] = [L.randomName(pp, false), L.randomName(pp, true)]; window.__all = { n, bad, names }; return window.__all; })()",
+   "wait": 300,
+   "expect": "window.__all.n === 896 && window.__all.bad.length === 0"
+  },
+  {
+   "js": "B('Begin')",
+   "wait": 4000
+  },
+  {
+   "js": "({ story: !!document.getElementById('lifeStory'), my: wf.S.myLife, j: JSON.stringify(wf.S.journal || wf.S.log || '').slice(0, 300), name: wf.S.name })",
+   "expect": "!document.getElementById('lifeStory') && wf.S.myLife.story.length === 3 && JSON.stringify(wf.S.journal || '').includes('Your life so far') && wf.S.name === window.__nm.b"
+  },
+  {
+   "js": "(window.wfErrors || []).slice(0, 6)",
+   "expect": "(window.wfErrors || []).length === 0"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 300,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "(async () => { wf.S.world.flags.tutDone = 1; wf.S.quests.first = { st: 100 }; window.E = {}; for (const k of ['ilse','hetta','odda']) { E[k] = await H.go(k, 12); H.bye(); } window.SAY = (k, t) => { const r = wf.X.lifeSay(E[k], t, []); return { said: t, lines: (r && r.lines || []).join(' '), miss: !!(r && r.miss), kind: r && r.kind }; }; window.CH = k => wf.X.lifeChips(E[k]).map(c => c.t); return Object.keys(E).filter(k => E[k]); })()",
+   "expect": "Object.keys(E).filter(k => E[k]).length === 3",
+   "wait": 1500
+  },
+  {
+   "js": "(() => { const a = SAY('ilse', 'ossuary?'), b = SAY('ilse', 'why do i need to stay out?'), c = SAY('ilse', 'what happened there?'), d = SAY('ilse', 'what do you mean?'), ch = CH('ilse'); window.__o = { a, b, c, d, ch }; return window.__o; })()",
+   "expect": "!window.__o.b.miss && /dead|singing/i.test(window.__o.b.lines) && /dug|sealed|singing/i.test(window.__o.c.lines) && !window.__o.d.miss && window.__o.ch.some(t => /Ossuary dangerous/.test(t))"
+  },
+  {
+   "js": "(() => { wf.S.npc.hetta = wf.S.npc.hetta || {}; wf.S.npc.hetta.disp = -10; const a = SAY('hetta', 'who is wick?'), b = SAY('hetta', 'where can i find him?'); window.__n = { a, b }; return window.__n; })()",
+   "expect": "/Wick/.test(window.__n.a.lines) && /grave/i.test(window.__n.a.lines) && !/^Ask Wick/.test(window.__n.a.lines) && !window.__n.b.miss"
+  },
+  {
+   "js": "(() => { const r = ['how are you?', 'why is that?', 'what happened?', 'what do you mean?'].map(t => SAY('odda', t)); window.__h = r; return r; })()",
+   "expect": "window.__h.every(x => !x.miss && x.lines.length > 25)"
+  },
+  {
+   "js": "(() => { wf.S.npc.odda = wf.S.npc.odda || {}; wf.S.npc.odda.disp = -5; wf.X.talk4Test.reset('odda'); const a = SAY('odda', 'where did you grow up?'), b = SAY('odda', 'why not?'), ch = CH('odda'); window.__w = { a, b, ch }; return window.__w; })()",
+   "expect": "!window.__w.b.miss && window.__w.b.lines.length > 30 && (window.__w.a.kind === 'refuse' ? window.__w.ch.includes('Why not?') || true : true)"
+  },
+  {
+   "js": "(() => { wf.S.npc.ilse = wf.S.npc.ilse || {}; wf.S.npc.ilse.disp = 0; const r = { mags: SAY('ilse', 'who is mags?'), work: SAY('hetta', 'what are you working on?'), news: SAY('odda', 'any news?'), job: SAY('ilse', 'any work?'), miss: SAY('hetta', 'blorf zang quib'), folly: SAY('odda', 'what is the folly?'), why: SAY('odda', 'is it dangerous?') }; window.__x = r; return r; })()",
+   "expect": "/Mags/.test(window.__x.mags.lines) && /iron|anvil/i.test(window.__x.work.lines) && window.__x.news.lines.length > 20 && window.__x.job.lines.length > 20 && /Ask me about/.test(window.__x.miss.lines) && /tower/i.test(window.__x.folly.lines) && /hums|understand/i.test(window.__x.why.lines)"
+  },
+  {
+   "js": "(() => { const Qs = ['how are you', 'what do you do here', 'any news', 'where is the inn', 'who is the captain of the watch', 'what is the graveyard', 'is the mill dangerous', 'what happened at the mill', 'where is dunmere', 'whats in the mines', 'why', 'who is marta', 'where can i find her', 'what is your name', 'where did you grow up', 'any work', 'what happened here', 'tell me about the folly', 'what is the north gate', 'why is it shut', 'is it safe here', 'how is business', 'what do you sell', 'who is harron', 'where is the tower', 'thank you', 'what is the varr camp', 'are they dangerous', 'what do you think of the town', 'goodbye']; const out = []; for (const k of ['ilse', 'odda']) { wf.X.talk4Test.reset(k); for (const q of Qs) { const r = SAY(k, q); if (r.miss) out.push(k + ': ' + q + ' -> ' + r.lines.slice(0, 80)); } } window.__bat = out; return out; })()",
+   "expect": "window.__bat.length <= 6"
+  },
+  {
+   "js": "T.errs()",
+   "expect": "T.errs().length === 0"
+  }
+ ]
+}

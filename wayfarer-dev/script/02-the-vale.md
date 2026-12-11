@@ -3930,6 +3930,160 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `life·5c63de`: Time. Gilly catches him on the first try. Show-off.
 - `life·fd1cde`: The greased piglet · ${Math.ceil(pigRun.t)}s
 
+### lifestory.js (152 lines)
+- `lifestory·76c1dc`: You were five when the house burned. You remember the sound of it more than the sight: the roof beams going one after another, and your mother's voice somewhere in the smoke, and then not. A neighbour carried you out wrapped in a wet blanket. You grew up in other people's houses after that, always a little apart, always the child they had taken in. You still wake when you smell woodsmoke at night.
+- `lifestory·326965`: You grew up on the water, on a flat-bottomed boat that carried grain and salt along the river and was never in one place for more than a few days. Your father steered and your mother kept the ledger, and you learned to swim before you could read. Towns were things that went past. You knew every bend of the river by its shape at night, and you never had a friend you kept for longer than a season.
+- `lifestory·eef0f8`: You were left at the temple door before you could walk, with a blanket and no name. The priests gave you one, and gave you bread and chores and the long cold hours of the morning prayers. You learned your letters from the holy books and your manners from the sisters' sticks. It was not an unkind place. It was never quite yours, either, and you always knew you were there because somebody had not wanted you.
+- `lifestory·f03d42`: There were nine of you, and you were the fourth. The farm was too small for so many, and in the bad years there was one meal a day and you fought your brothers and sisters for it. You learned early to look after yourself, to take what was in front of you, to work without being told. You loved them, all of them. There was simply never enough of anything to go round, and you have never got used to having more than you need.
+- `lifestory·d242c3`: Your parents went to work in the city when you were small, and did not come back for you. Your grandmother raised you instead, in a two-room cottage at the end of a lane, with a herb garden and a temper. She taught you which plants heal and which kill, how to mend a coat, and how to tell when someone is lying to you. She is the reason you are the way you are. She was old even then.
+- `lifestory·f807b3`: Your family had money once. You remember a house with glass in the windows, a tutor, a pony. Then your father made a bad bargain, and another to cover it, and by the time you were ten the house was sold and you were living over a chandler's shop in a town where people still remembered your name and smiled at it. Your mother never stopped talking about how things had been. You learned to stop listening.
+- `lifestory·cfda14`: You grew up on the high pastures with the herd, sleeping in a stone shelter half the year and bringing the beasts down to the valley when the snow came. You knew every animal by its face and its temper. You learned to read the weather from the hills, to sit still for hours, to kill a wolf with a sling and a stone. People were few up there. Coming down, you found you did not much miss them.
+- `lifestory·642230`: You grew up in the baggage train of an army, the child of a sergeant and a camp cook. Your first memories are of tents struck at dawn, the noise of a camp, and men coming back from a fight fewer than they went out. You could strip and oil a crossbow before you were eight. Soldiers were your aunts and uncles, and they died often, and you learned not to ask after one who had stopped coming to the fire.
+- `lifestory·0dc41c`: You were living with the family who had taken you in, and it was their wagon that was stopped on the hill road.
+- `lifestory·c4a2cc`: They came aboard at night, from a skiff with no lamp, while the boat was tied up at a lonely landing.
+- `lifestory·30cdab`: The priests sent you with a cart of offerings to a shrine in the hills, and the cart never got there.
+- `lifestory·e131ed`: You had gone to the market town alone to sell eggs, the first time you had been trusted with it.
+- `lifestory·5471e2`: You had gone into the woods to gather for your grandmother, further than she had ever let you go.
+- `lifestory·21f4a7`: Somebody on the road recognised your father's name and decided there might still be money behind it.
+- `lifestory·70be9f`: They came up to the high pasture for the beasts, and took you because you would not let go of them.
+- `lifestory·863302`: The army was beaten in a skirmish nobody remembers now, and in the rout you were cut off from the baggage train.
+- `lifestory·d38568`: The family who had taken you in had a little money, and somebody knew it.
+- `lifestory·45cce0`: Your father's boat carried a merchant's goods that season. The merchant's enemies took the merchant's son, and you with him for good measure.
+- `lifestory·d12479`: There was a rumour that the temple had once paid well for a child, and somebody decided to try it again.
+- `lifestory·6b5ce7`: Someone mistook you for the landlord's child, and by the time they knew their mistake they did not know how to let you go.
+- `lifestory·f7ea9e`: Your grandmother had once been somebody, it turned out, and there were people who had not forgotten it.
+- `lifestory·416b7a`: Your family's name was still worth something to the kind of men who read old lists of debts.
+- `lifestory·358bd2`: The herd belonged to a lord, and the men who took you thought the lord would pay for his herder.
+- `lifestory·19d710`: The other side took you from the camp one night. A sergeant's child was worth more to them alive than dead.
+- `lifestory·b6619f`: With no home to hold you, you walked to the coast at fourteen and signed on to the first ship that would take you.
+- `lifestory·ef5992`: The river runs out into the sea, and in the end so did you. At fourteen you went aboard a salt-trader at the river's mouth.
+- `lifestory·3d95b4`: You ran from the temple at fourteen, and the sea was the only place far enough away.
+- `lifestory·6bdf42`: There was one mouth too many at home, and at fourteen you took yours to sea.
+- `lifestory·6cb522`: When your grandmother could no longer keep you, she put you on a ship with a captain she knew, and told you to write.
+- `lifestory·3b29e1`: Your mother found you a place as a ship's clerk. It was the last favour anybody owed her.
+- `lifestory·7fa9da`: A drought killed the herd, and you went down to the coast with nothing to do with your hands.
+- `lifestory·815bbc`: When the army was paid off, you went to the ports with half the camp, and found a ship.
+- `lifestory·2e81a2`: There was someone in the house that had taken you in, the only one there who never treated you as a guest.
+- `lifestory·4178f6`: At a landing the boat stopped at every spring, there was someone who was always waiting on the bank when you came in.
+- `lifestory·44d285`: There was a novice at the temple, the same age as you, who stole bread with you and laughed during the prayers.
+- `lifestory·1311dc`: On the next farm was someone you had known all your life, and one summer you looked at them and saw them for the first time.
+- `lifestory·bedb18`: Someone came to your grandmother's door for remedies every week, and after a while it was not for remedies.
+- `lifestory·9b9b07`: In the town over the chandler's shop you met someone who had never heard of your family, and liked you anyway.
+- `lifestory·3cbd16`: A drover came up to the high pasture every summer, and every summer you were gladder to see them.
+- `lifestory·6e8b21`: In the camp there was a young soldier who walked you to the edge of the firelight every night, and stayed.
+- `lifestory·e5d38e`: When the recruiters came through, you had no family to tell, and you went.
+- `lifestory·ae63ba`: The war came down the river and took the boat for carrying troops, and took you with it.
+- `lifestory·27bfdd`: The temple sent its young to carry the wounded, and you went with the first of them.
+- `lifestory·d14ec1`: The army paid a silver penny a week, and at home that was more than all of you had.
+- `lifestory·a6f07a`: You went to the war against your grandmother's wishes. She did not speak to you the day you left.
+- `lifestory·c9e486`: You bought a commission with the last of your mother's jewellery, because an officer's name was still a name.
+- `lifestory·bde17e`: The army took the herd for meat, and you followed it, because it was the only work you knew.
+- `lifestory·9891d3`: You had grown up in the army. When the war came, there was nothing to decide.
+- `lifestory·cec800`: With nobody to belong to, you went to a holy order that would take anyone, and asked to belong to it.
+- `lifestory·49e7d5`: A travelling priest rode with you down the river one summer, and by the time she went ashore you had decided to follow her.
+- `lifestory·d3fa7e`: You took the vows of the temple that had raised you. It seemed the only way to repay them.
+- `lifestory·2c1cbe`: One less mouth to feed and a roof for life: you took the vows, and your family was grateful.
+- `lifestory·c1122c`: Your grandmother had been a lay sister once, and she took you to her old order herself.
+- `lifestory·3bb808`: Your mother hoped an order would give back something of the family's standing. You went to please her.
+- `lifestory·93c2a4`: A hermit lived above the high pasture, and over three summers you began to want what he had.
+- `lifestory·69027d`: After a battle that killed half the camp, you swore yourself to a war-order and its god.
+- `lifestory·0000e0`: You had nothing to lose, and the first time you played, that felt like freedom.
+- `lifestory·df6104`: Every landing on the river had a game going in the back of the tavern, and you learned them all.
+- `lifestory·8b49b3`: The temple's gardener taught you to play behind the woodshed, for buttons.
+- `lifestory·65ebaf`: You won a week's bread at the market dice table once, and never forgot how it felt.
+- `lifestory·73edcb`: Your grandmother caught you playing and beat you for it, which only made you better at hiding it.
+- `lifestory·994804`: Your father had lost the family's money at a table. You were going to win it back.
+- `lifestory·2890e1`: Drovers play for coins all through the long summer nights on the pastures, and you learned from them.
+- `lifestory·8669c4`: In the army everybody played: for pay, for boots, for the right to sleep nearest the fire.
+- `lifestory·9e48e0`: Something came to the village that winter that killed sheep and then killed a man, and nobody else would go.
+- `lifestory·469606`: Something in the river had been taking cattle at the fords, and your father's boat was the bait.
+- `lifestory·b437d5`: A creature had made its den in the hills below the shrine, and the priests asked for someone to go.
+- `lifestory·0870ff`: A wolf took the farm's only cow. Your brothers were too young, and your father was too tired.
+- `lifestory·777946`: Your grandmother needed something from a creature's body for a cure, and was too old to go and get it.
+- `lifestory·62041d`: A lord offered a purse for the head of something in his woods, and you needed the purse.
+- `lifestory·59d343`: There was a great wolf that took the herd's calves every spring, and you had hunted it for three years.
+- `lifestory·694b44`: Something left over from the war, a summoner's beast, was killing the camp's sentries one by one.
+- `lifestory·fb4d05`: The bandits kept you for most of a year. You carried and cooked and kept watch, and you learned their ways, which were quicker and crueller than anything you had known. One of them was kind to you, in his fashion. When the chance came to run, you took it, and you did not look back to see what became of him.
+- `lifestory·00339c`: They kept you in a cellar for forty-one days. You counted. You learned the footsteps of each man who came down, and which of them would bring water and which would not. In the end the money was paid, or most of it, and you were left at a crossroads at dawn with a sack over your head. You still do not like small rooms.
+- `lifestory·f853ac`: You were at sea for six years. You learned knots and stars and how to sleep anywhere, and how small a person is in a storm. You saw cities on the far side of the water that nobody in the Vale believes in. You came ashore for good after a wreck that you swam away from and twelve others did not.
+- `lifestory·da0dad`: It lasted two years, and they were the best years you have had. Then it ended, the way such things end: not with a quarrel, but with a choice that other people made for both of you. You have not loved anyone like that since. You are not certain you would let yourself.
+- `lifestory·f9d7c1`: You were in the war for three years, at the end of it, when the summoners' armies were tearing themselves apart. You saw a town burned by things that were not men. You killed people, and you remember some of their faces. When it ended, nobody thanked you, and you walked home through a country you no longer recognised.
+- `lifestory·a17da5`: You kept the vows for four years: silence at meals, prayer at the hours, poverty and obedience. For a long time they were a comfort. Then something happened that the vows could not answer, and you walked out of the gate one morning in the clothes they had given you. Some of the habits have stayed. You still wake for the dawn prayer.
+- `lifestory·c087da`: For a few years you lived by it. You were good, better than good for a while, and then you were not. It went in a single night, everything you had and money you did not have, to a man who smiled the whole time. You paid it back over two years. You have not touched dice since, though your hands still want to.
+- `lifestory·3098cb`: You went after it alone. It took you nine days to find it and most of a night to kill it, and you nearly died doing it; you carry the scar still. People looked at you differently afterwards. Some of them were afraid of you, and some of them wanted you to do it again.
+- `lifestory·d5b6c7`: After the bandits you wanted a quiet life, and for a while you found one. You married someone who knew nothing about that year and never asked.
+- `lifestory·b5b5e6`: Someone sat with you through the nights after the cellar, when you could not sleep in a closed room, and in time you married them.
+- `lifestory·97a285`: You married in the first port that felt like home, to someone who said they would never live by the water.
+- `lifestory·0ce904`: You married, in the end, but not the one you had loved, and you both knew it.
+- `lifestory·6288b4`: You married someone who had lost a brother in the war, and you understood each other without needing to say so.
+- `lifestory·d49ef8`: You came out of the order with nothing, and married the first person who made you feel you had not lost everything with it.
+- `lifestory·6a1d93`: You married the person who helped you pay back the debt, and you never told them all of it.
+- `lifestory·574643`: You married someone from the village who had been afraid of you after the beast, and then was not.
+- `lifestory·90621f`: One of the others the bandits had taken became your closest friend afterwards.
+- `lifestory·43c105`: The one person you told everything about the cellar was the friend you had known longest.
+- `lifestory·ca1652`: Your shipmate of six years came ashore with you, and you went into business together.
+- `lifestory·953418`: After it ended, one friend stood by you through the worst of it.
+- `lifestory·b81906`: You came back from the war with one friend who had been through all of it at your side.
+- `lifestory·6056ae`: A friend from the order left at the same time as you, and you went out into the world together.
+- `lifestory·981fe3`: When the dice took everything, one friend lent you money and asked no questions.
+- `lifestory·a99d5e`: The friend who had gone with you to the edge of the woods, and stopped there, was the one who carried you home.
+- `lifestory·3c37d9`: Years after the bandits you had a child, and you watched over them the way nobody had watched over you.
+- `lifestory·71302a`: You had a child, and you never let them out of your sight, because you remembered the cellar.
+- `lifestory·1db487`: You had a child with someone in a port town, and came home from every voyage to see how much they had grown.
+- `lifestory·5e0a1c`: You had a child, not with the one you had loved, and you loved the child more than you had thought possible.
+- `lifestory·442ac4`: You had a child after the war, and for a while it seemed the world had made you a promise.
+- `lifestory·32fbf3`: Within a year of leaving the order you had a child, as if to prove that you could.
+- `lifestory·f536f0`: You had a child, and gave up the dice the day they were born.
+- `lifestory·c81bb0`: You had a child, and taught them everything you knew about the woods.
+- `lifestory·0b773e`: After the bandits you built a life slowly, one coin at a time.
+- `lifestory·3b3b78`: After the cellar you made sure you would never be worth ransoming again, and worked to make yourself safe instead.
+- `lifestory·09d44e`: You came ashore with six years of wages and bought a share in a business.
+- `lifestory·cc6809`: When it ended you threw yourself into work, and made more money than you had ever had.
+- `lifestory·6e5494`: With your back pay from the war you bought land, a little house, a future.
+- `lifestory·5b5331`: You had come out of the order with nothing, and you worked for years to have something.
+- `lifestory·858f3e`: You stopped playing and started saving, and for a while you had more than you had ever had.
+- `lifestory·e78643`: The purse for the beast set you up: a house, a trade, a place in the town.
+- `lifestory·a56208`: The bandits had taught you to move at night and keep off the main roads, and you never lost the habit.
+- `lifestory·ac1532`: After the cellar you never slept indoors if you could help it, and so you were on the road a great deal.
+- `lifestory·032dda`: After the sea you could not stay in one place, and took to the roads instead.
+- `lifestory·3b86a6`: After it ended you walked, because walking was the only thing that helped.
+- `lifestory·55756c`: After the war you were on the roads with every other soldier nobody wanted any more.
+- `lifestory·928fbf`: Leaving the order, you went on foot from shrine to shrine, looking for something you could not name.
+- `lifestory·386f72`: You had debts in three towns, and you kept moving between them.
+- `lifestory·915a4d`: After the beast, people sent for you whenever there was something in the woods, and you travelled a good deal.
+- `lifestory·6d7629`: You were travelling alone on a hill road, the kind the bandits had taught you to fear.
+- `lifestory·412e37`: You were on the road at dusk, the hour you still dislike most.
+- `lifestory·cb998f`: You were walking inland from the coast, a sailor with no ship and nowhere to be.
+- `lifestory·f2d525`: You were on the road with nowhere in particular to go, which was how you lived then.
+- `lifestory·1e0826`: You were walking home from somewhere, still in your old army coat.
+- `lifestory·f5fa69`: You had left the order and were walking with nowhere to go and nothing to eat.
+- `lifestory·26b566`: You were on the road with a debt behind you and no money in front.
+- `lifestory·3caaf8`: You were on the road between one hunt and the next.
+- `lifestory·0be823`: You prayed every night of the year with the bandits, and nothing came.
+- `lifestory·bf5b71`: You prayed every day in the cellar, and when you were let go you could not believe that prayer had done it.
+- `lifestory·76443d`: You prayed through every storm at sea, and in the last one you watched twelve men drown who had prayed harder than you.
+- `lifestory·2d43b0`: You prayed for it not to end, and it ended.
+- `lifestory·aaba2f`: You prayed before battles like everyone else, until the day you saw a priest burn in the same fire as the rest.
+- `lifestory·5eaf25`: The vows were supposed to carry you, and in the end they did not.
+- `lifestory·e98931`: You prayed for luck at the table like everyone, and you began to notice who answered.
+- `lifestory·e7b2e8`: Killing the beast should have felt like a gift from the Four, and it did not.
+- `lifestory·f36a6c`: It was a good marriage for longer than most. It ended at a graveside, not in a quarrel: a fever went through the town one winter and took the strong as well as the weak. You still carry something of theirs with you.
+- `lifestory·15dd14`: You trusted them as you have trusted nobody before or since. Then they sold you out, to a creditor or a magistrate or a rival, for a sum you found out later was not very large. You have thought about finding them again. You have not decided what you would do.
+- `lifestory·8ad472`: They died in their fourth year, of a sickness that came in the night and was gone by morning and took them with it. There is a small grave in a churchyard you have not been back to. You do not speak about it, and the people who know you have learned not to ask.
+- `lifestory·1e4125`: Then, in one year, it went. A fire, a debt called in early, a partner who ran, a harvest that failed: one thing after another until there was nothing left to take. You sold what you could carry and gave away the rest.
+- `lifestory·e1fe7d`: One night on an empty road you saw something you have never been able to explain: a procession of lights moving through a field where there was no path, and singing in no language you knew. You hid until it had passed. In the morning the grass where it had gone was white with frost, in the middle of summer. You have told almost nobody.
+- `lifestory·ddf6fc`: A stranger fell in beside you and walked with you for three days. They knew things about you that nobody could have told them. On the third morning they gave you a direction and a warning, and were gone before you could ask their name. Most of what they said has come true. Some of it has not, yet.
+- `lifestory·0ce60a`: You had believed, simply and completely, the way you were taught. Now you do not. You still go into temples sometimes and stand at the back, and wait to feel what you used to feel. It does not come. You have not decided whether that is your fault or theirs.
+- `lifestory·31bd00`: And so you came up the Kingsroad to Halwick with thirty coin and a dislike of woodsmoke, looking for somewhere you might stay longer than a season.
+- `lifestory·228aeb`: And so you came up the Kingsroad to Halwick with thirty coin and the river still in your sleep, to a place where nobody knows your face.
+- `lifestory·ce9462`: And so you came up the Kingsroad to Halwick with thirty coin and a temple's manners, to find out who you are without anyone telling you.
+- `lifestory·8814ab`: And so you came up the Kingsroad to Halwick with thirty coin, more than you have ever had to yourself, and the habit of making it last.
+- `lifestory·3cad6f`: And so you came up the Kingsroad to Halwick with thirty coin and your grandmother's knife, the only thing of hers you kept.
+- `lifestory·b9f1b8`: And so you came up the Kingsroad to Halwick with thirty coin and a name that means nothing to anyone here. You find you prefer it.
+- `lifestory·e0dc2f`: And so you came up the Kingsroad to Halwick with thirty coin, looking at the hills above the town the way other people look at a door home.
+- `lifestory·c58310`: And so you came up the Kingsroad to Halwick with thirty coin and an old soldier's habit of sitting with your back to the wall.
+- `lifestory·b0e4cb` sallow: This is what you remember, or what you have pieced together since you woke. 
+
 ### magic.js (11 lines)
 - `magic·d813ed`: quicker swings
 - `magic·1c4e2a`: drinks health
@@ -4453,6 +4607,205 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `talk3·3db425`: Talk log cleared.
 - `talk3·7067e1` name: The way to ${d.name}
 - `talk3·a6ed29` text: The way to ${d.name}, as I was told it
+
+### talk4.js (197 lines)
+- `talk4·1573f9`:  got a brush-off. Follow-ups failed (
+- `talk4·e53645` what: A hill north of the graveyard, hollowed out long ago and filled with the old dead: bones from graves that were full, stacked in rooms under the earth. There is a door in the hillside with the seal of the Four on it.
+- `talk4·de4f64`: Somebody broke the seal on it, and what was kept in there is not keeping still any more. The Watch is turning people back at the road. I would do as they say.
+- `talk4·8a376c`: The dead are kept there, and lately they do not all stay kept. People have heard singing from inside the hill at night. The Watch says to keep out, and anyone who has been up there at dusk will tell you the same.
+- `talk4·ac1531` past: It was dug when the graveyard filled, three or four lifetimes ago, and the temple sealed it. Nobody went near it for years. Then this year the singing started, up at the old graveyard first, and then under the hill.
+- `talk4·8ccf39` what: The Old Graveyard, on the rise north of town. Most of Halwick's dead are there. Wick the gravedigger keeps it, with his lanterns.
+- `talk4·5ddb82`: It has been quieter since the singing was dealt with. I still would not go up after dark without a light.
+- `talk4·0ee12a`: There has been singing up there at night, and some of the dead have been getting up out of the ground. Wick keeps his lanterns lit, and you would do well to stay inside his light after dark.
+- `talk4·9da5cc` past: It has been the town's burying ground since there was a town. This year something started singing under it, and some of the dead began to answer.
+- `talk4·f0a03d` what: Gharro's tower, on the high ground south-east of town. A tall stone tower with no door, built over an old hole in the hill.
+- `talk4·a87398` why: It is built over something nobody understands, and the ground around it hums. Osric Plumb, who built it, says it is not safe to stand under. Gharro's people do not like questions asked up there either.
+- `talk4·ca1bf4` past: Gharro paid for it with guild money, and nobody has been told what it is for. There were workings in that hill long before there was a town, old ones, and he built straight on top of them.
+- `talk4·414ede` what: Haskett's Mill, on the race below Dunmere. It grinds for most of the Vale.
+- `talk4·f2bfa8`: It is quiet now. For a long time it was not: cold air, the wheel turning on its own at night. Since the boy was laid to rest there has been none of that.
+- `talk4·4950cb`: There has been trouble at the mill. Cold air, the wheel turning on its own at night, something in the race. Haskett's household would tell you more than I can.
+- `talk4·622368` past: A boy drowned in the mill race some years back, Little Wat. Some say he never left it.
+- `talk4·2e19a2` what: Dunmere Dock, on the lake. Aldous keeps his boats there, and the ferry goes from it.
+- `talk4·3288a6` why: Dunmere is deep and very cold, and there is something in it. People have seen it. Do not swim out past the reeds, and do not go out on the water at night.
+- `talk4·5ed847` past: The lake has always taken a few, fishermen mostly. The temple's old bell went into it once, in a flood. Lately people say something has been coming up to look at the boats.
+- `talk4·886922` what: Harron Ashlar's tower, on the crag to the east. He is a wizard, of a kind, and keeps to himself.
+- `talk4·6ba27b`: Harron is not there any more. There was a fight up there, and a light, and then nothing. The floor still hums. I would leave it alone.
+- `talk4·7424de`: Harron does not like visitors, and the floor of that tower hums. Things he has made have got loose before.
+- `talk4·83ab91` past: He came here years ago and built it alone. They say he was a scholar in the city once, until something made him leave it.
+- `talk4·eb4c6d` what: The Gilt Camp, out by the road: the raiders who rob the carts going west for the gold.
+- `talk4·010ab8` why: They will kill you for your boots. The Watch will not go near the camp in fewer than six.
+- `talk4·7fbba3` past: They came after the gold strike in the west, and stayed to rob the people going to it.
+- `talk4·ae46b3` what: Seven standing stones in a ring, north and west past the last farm. Nobody alive put them there.
+- `talk4·f76226` why: On clear nights something walks among them, burning. Harron says it is an old mistake of his, and that it does not like company.
+- `talk4·c951cb` past: They are older than the Vale's first houses. The Varr say their grandmothers' grandmothers prayed there.
+- `talk4·6b174e` what: The Varr camp, in the Tuskwood to the west. A few families of the horned folk live there.
+- `talk4·776b26` why: They are proud, and they remember being hunted. Go in peace and they will treat you fairly. Go in any other way and they will not.
+- `talk4·f42e48` past: The druids bred them for the war and left them behind when it was over. They have lived in the Tuskwood since.
+- `talk4·82d24a` what: The Grael traders: stone-folk who come down from the east to sell iron and fire-goods.
+- `talk4·ffcd66` why: They are slow to anger and hard to cheat. Deal fairly with them and they will deal fairly with you.
+- `talk4·7793dd` past: They are what is left of the elementalists' war golems. They have traded with the Vale for as long as there has been peace.
+- `talk4·48fc56` what: The Marsh Lamps, south-west along the lake shore, where lights move about in the reeds at night.
+- `talk4·28b1b8` why: The lights lead people into the marsh, and the marsh does not give them back. The Sallow live out there too, and they are outlawed.
+- `talk4·16904f` past: When the necromancers died, their thralls fled into the marsh. Some say the lights are theirs. Some say the lights were there first.
+- `talk4·9ff19a` what: The Shrine of the Four, on the road out of town. Travellers stop there to pray before a journey.
+- `talk4·aaab18` why: The shrine itself is safe. The road past it is less so after dark.
+- `talk4·5b341e` past: It is older than the temple in town. The first priests of the Four set it up, before there were walls here.
+- `talk4·4f09d8` what: A wolf den in the rocks south-east of town, short of the Folly.
+- `talk4·dff935` why: The pack hunts the roads at dusk, and there is a pale one with them that is bigger than any wolf should be.
+- `talk4·628112` past: They came down out of the hills two winters ago, and stayed.
+- `talk4·aacc47` what: A great hollow oak in the Tuskwood, west of here. You could stable a pony inside it.
+- `talk4·dc94f6` why: Spiders have taken it, big ones. The crows that go in do not come out.
+- `talk4·480811` past: The Varr say it was a holy tree once, before the spiders.
+- `talk4·f9a4f3` what: The old silver mines under the Waste, north-east of town.
+- `talk4·03644c` why: The tunnels fall in, and things live down there now. Nobody who went down for the silver came up richer.
+- `talk4·e4f11e` past: There was a silver rush there in my grandfather's day. It ended when the deep shafts flooded and the men who went down began not coming back.
+- `talk4·b680d3` what: Pearler's Rock, out in the middle of Dunmere. Pearl divers camp on it in the summer.
+- `talk4·2dced1` why: The water round it is the deepest in the lake, and whatever lives in Dunmere comes up close to it.
+- `talk4·90f077` past: There have been pearlers on it as long as anyone remembers. There are fewer every year.
+- `talk4·5e8d7f` what: The Beast-Graves, north and east of the Varr camp, where the stones have antlers set into them.
+- `talk4·64dcc8` why: It is holy ground to the Varr. Disturb it and you will have the whole camp against you.
+- `talk4·b37e16` past: Every stone is a beast the Varr hunted and said sorry to.
+- `talk4·e1fe1b` what: The North Gate, at the head of the north road. The way over the pass to the Salt Coast.
+- `talk4·d10f86`: It is open now. The road over the pass is long and cold, and Saltmarrow at the end of it is a hard town.
+- `talk4·521bac`: It is kept shut. The Captain of the Watch keeps it shut, because of what is on the other side of the pass. You would need her word to go through.
+- `talk4·f3f09b` past: It was built after the war, to keep the war out. It has been closed most of this year.
+- `talk4·18cf63` what: Little Hollin, the village down the road: farms and a few houses.
+- `talk4·10117e` why: It is quiet. The road there is safe enough by day.
+- `talk4·ebb4b2` past: There was a village there before Halwick, they say. Now it is the smaller of the two.
+- `talk4·5cee20` what: Halwick, the town. The square is the middle of it, with the well, and everything else is a short walk from there.
+- `talk4·84aa7f` why: It is safe enough by day. The Watch keeps the square.
+- `talk4·90495e` past: Halwick grew up around the Kingsroad and the lake. It burned once, long ago, and was built again in stone.
+- `talk4·84e0e1` what: The cellars under the Wrong Cat.
+- `talk4·2f25b9` why: That is not a place for strangers. If you are meant to go down there, someone will tell you.
+- `talk4·aaafe2` past: There have been cellars under that inn as long as there has been an inn.
+- `talk4·2b79e4` what: The Temple of the Four, in town. The priests and sisters keep it, and Sister Maren keeps the law of it.
+- `talk4·e4c6c5` why: You will be welcome, if you are civil.
+- `talk4·3039c7` past: It was built when the town was built again after the fire.
+- `talk4·29bdaf` what: The Wrong Cat, the inn. Beds, food and ale, and most of the town's news.
+- `talk4·554176` why: Marta keeps a quiet house. If you want to know what is going on in Halwick, sit there for an evening.
+- `talk4·619b00` past: It has been the Wrong Cat for as long as anyone can remember. Nobody agrees on why.
+- `talk4·e11a4a` what: The smithy, by the square. Hetta works there.
+- `talk4·0b8aa1` why: If it is iron, she can make it or mend it.
+- `talk4·c8c567` past: There has been a smith on that spot since the town was rebuilt.
+- `talk4·9aa9d1` what: The Watch house, where Captain Ilse keeps the town's guard and the cells.
+- `talk4·91e866` why: If you have trouble, take it there. If you are trouble, they will come and find you.
+- `talk4·76876b` past: It was the old toll house once, when the Kingsroad was taxed.
+- `talk4·aee898` what: Mott and Nephew, the bank. Money in and money out, at a price.
+- `talk4·05b03f` why: Mind what you sign there.
+- `talk4·eca6de` past: The Motts have kept the town's money for three generations.
+- `talk4·5abcfc` what: Odda's general goods, by the square. Rope, lamp oil, bread, most things.
+- `talk4·9e6c2f` why: If you need it for the road, she has it.
+- `talk4·056ab2` past: Odda has had that shop since she was young.
+- `talk4·948d18` what: The guild office, where Tally keeps the registers.
+- `talk4·eb520e` why: If you want work from the guild, or a licence, that is where you go.
+- `talk4·bddf05` past: The guild has kept its books there since the Kingsroad was paved.
+- `talk4·3ba468` what: Saltmarrow, the port on the Salt Coast, over the pass to the north. The Admiral rules it.
+- `talk4·75363f` why: It is a hard town. The Admiral hangs people for less than you would think, and the sea takes the rest.
+- `talk4·fda64b` past: It was a fishing town, and then a naval port in the war. It has been the Admiral's since.
+- `talk4·012714` what: Ironwater, in the Red Reach to the west: a boom town, sprung up on the gold.
+- `talk4·447657` why: There is no law there worth the name. The Combine owns the sheriffs.
+- `talk4·d0c24d` past: There was nothing there five years ago. Then somebody found gold in the canyon.
+- `talk4·058f83` what: Itzala, down the river in the Thornwild: a city of temples, and the warrior women who keep them.
+- `talk4·0d2219` why: Men are not let in. Women are watched. Anyone who goes in should know which temple they are going to.
+- `talk4·ebc85c` past: The temples were old when the Vale was forest. They have been at odds with each other for longer than anyone has kept count.
+- `talk4·87b001` what: Cragholm, in the Cinderlands to the east: Grael country, fire and ash.
+- `talk4·44f4d8` why: The ground burns there, and there is a war in the mountains that has gone on for a hundred years.
+- `talk4·52bd1b` past: The Titan King has fought the hydra under the mountain for longer than anyone has been alive.
+- `talk4·154a16` what: ${p.name}. I can tell you where it is, but I could not tell you much more about it than that.
+- `talk4·ea7519` why: I do not know of any reason to keep away from ${p.name}. That is not the same as there being none.
+- `talk4·ad729d` past: I do not know its history. Somebody older might.
+- `talk4·e85b63`: I keep the peace, or the part of it I am given: the gate, the road, the square. Most days that means standing and watching. Some days it does not.
+- `talk4·bb97a5`: If something is wrong in this town, we hear about it first. If you see anything, tell one of us.
+- `talk4·0733eb`: Iron. Mending, mostly: hinges, ploughshares, a sword now and then for somebody who has decided they need one. I have a commission on the anvil now that will take me most of the week.
+- `talk4·65a235`: If you want something made, bring me the metal or the coin. Good steel takes time, and I will not rush it.
+- `talk4·088260`: I keep the house: rooms, food, ale, and the peace inside my own walls. I hear most of what is said in this town, sooner or later.
+- `talk4·1ba9dc`: If you want a bed, I have them. If you want news, sit in the corner for an evening and listen.
+- `talk4·a262a2`: I keep the rites of the Four: the hours, the burials, the blessings. And I listen, which is most of the work.
+- `talk4·88e8ef`: If you have something on your conscience, the temple is open. If you only want somewhere quiet, it is open for that as well.
+- `talk4·bd2a15`: Money. People bring it to us to keep, and borrow it from us when they need it, and we write all of it down.
+- `talk4·14a40c`: If you want to keep your coin safe, or need a loan, we can talk terms.
+- `talk4·0885b0`: I keep the registers: who belongs to which guild, who owes dues, who has a licence and who does not.
+- `talk4·2130f9`: If you want guild work, I can tell you who is hiring.
+- `talk4·9baff5`: I sell what people need: rope, oil, bread, nails, the things you only notice when you run out of them.
+- `talk4·449156`: Have a look at what I have. If I do not have it, I can tell you who does.
+- `talk4·1f321c`: The land. There is always something that needs doing: a fence, a field, a beast that has got out. It does not stop for weather.
+- `talk4·f33db7`: It is honest work, and it feeds the town. Nobody thanks a farmer until the bread runs out.
+- `talk4·d46dca`: The water. Nets, lines, boats, and mending all three. The lake gives what it gives.
+- `talk4·cb6e52`: It has been giving less this year, and nobody wants to say why.
+- `talk4·8a49e1`: Remedies. Herbs for the cough, salves for burns, something for the women who cannot sleep. People come to me before they go to the temple.
+- `talk4·f48964`: If you are hurt, or sick, come to me. Bring your own jar.
+- `talk4·92f0eb`: The dead. I bury them and keep their ground, and lately I keep the lanterns lit up there as well, all night.
+- `talk4·b28282`: It is quiet work, mostly. This year it has not been quiet.
+- `talk4·3823f7`: My trade, the same as every day. It keeps a roof over me and bread on the table, and I am good at it.
+- `talk4·2524ac`: If you need work done, ask. I do not do it for nothing, but I do it properly.
+- `talk4·bc44d7`: Study. Things most people would rather not know about, written down carefully so that somebody does not have to learn them the hard way.
+- `talk4·d2cd6d`: If you want to learn anything from me, you will have to be patient.
+- `talk4·a88063`: ${n.title ? n.title + '. ' : ''}I work, the same as everyone. It keeps me fed.
+- `talk4·6da556`: It is not much to talk about, but it is mine.
+- `talk4·45783c` fatalist: Because that is how days go, if you let them. I stopped expecting more of them a long time ago, and I have been easier since.
+- `talk4·8c7aa6` grateful: Because I have seen how bad it can be, and this is not that. I try to remember it on the hard mornings.
+- `talk4·255c35` bitter: Because nothing I am owed ever comes, and everything I owe arrives on time. You asked.
+- `talk4·68bbae` devout: Because the Four have kept me, and I try to keep their days in return. It is a simple life, but it holds.
+- `talk4·c924d7` striver: Because there is work to be done and I am the one doing it. The rest takes care of itself if you keep moving.
+- `talk4·1b0251` lines: I have told you why. Asking again will not change it.
+- `talk4·69fe3c`: You are right. That is what I am here for.
+- `talk4·1e5ab3`: Very well. Since you ask it like that.
+- `talk4·ab9e43`: Because I do not like you, and I do not owe you anything. That is the whole of it.
+- `talk4·c47a79`: Because it is mine, and I do not hand it to people I have only just met. Come back when I know you better, and ask me again.
+- `talk4·48bb08`: Because I do not know you. This town has had a bad year, and people have learned to be careful who they talk to. That is not about you. Give it time.
+- `talk4·887436` lines: That is me. You are talking to me.
+- `talk4·b7b6f6`: ${first(o)} is dead. I am sorry to be the one to tell you.
+- `talk4·2054b8`: You will usually find ${first(o)} at ${bn}.
+- `talk4·0e0237`: ${first(o)} is about the town most days.
+- `talk4·d0f60a`: I have not seen ${first(o)} in a while.
+- `talk4·364e22`: Beyond that, it is ${first(o)}'s business, and you would do better to ask them yourself.
+- `talk4·805070` lines: I have not refused you anything. Ask me again, plainly, and I will answer it if I can.
+- `talk4·8b7188`: Nothing I would talk about with someone I have just met.
+- `talk4·e6b27d`: Nothing that would mean anything to you. The year has been hard on everyone here, and I am no different.
+- `talk4·be746c`: tell me more
+- `talk4·cf8cee` lines: I am sure. Ask anyone in town and they will tell you the same.
+- `talk4·ef528c`: Everyone here knows it. You live in a town long enough and you hear these things.
+- `talk4·67fff4`: I have been there myself, once, and once was enough. The rest I had from people I trust.
+- `talk4·619916`: what do you mean
+- `talk4·1eb35c`: I mean I did not follow you. Ask me plainly about a place, a person, the news, or my work, and I will tell you what I know.
+- `talk4·9638fe`: Only what I said. I do not have more to it than that.
+- `talk4·66141f`: ${helpful(n) ? 'Here is what the Watch has heard.' : 'Only what people are saying.'} ${r}
+- `talk4·e6242f`: Nothing new that I have heard. It has been a quiet few days, which is not the same as a good few days.
+- `talk4·c5fc77`: There is always work for someone willing. Ask around the square, and look at the notices outside the guild office. The Captain of the Watch pays for trouble dealt with.
+- `talk4·1c45ef`: Not from me, not today. But there is trouble enough in this town for anyone who wants it. Ask at the inn, or the Watch house.
+- `talk4·03dd4f`: I did not follow
+- `talk4·a6a004` fatalist: I do not know what you are asking me.
+- `talk4·608abc`: I did not follow that.
+- `talk4·527503` grateful: I am sorry, I did not follow you.
+- `talk4·aa349f`: Forgive me, I do not understand what you are asking.
+- `talk4·95a28a` bitter: I do not know what you are on about.
+- `talk4·d6dc69`: Say that plainly, or not at all.
+- `talk4·3028bb` devout: I do not understand you, I am afraid.
+- `talk4·ec5010`: I am not sure what you are asking me.
+- `talk4·104dda` striver: I did not catch what you mean.
+- `talk4·f3ea88`: You have lost me there.
+- `talk4·a9b114`: If you are asking about ${p.name}: ${loreOf(p, 'what')}
+- `talk4·83ffba`: If it is ${first(who)} you mean, ask me who ${first(who)} is, or where to find them.
+- `talk4·232756`: Ask me about a place, or a person, or my work, or what people are saying, and I will tell you what I know.
+- `talk4·488993`: More than that is ${first(o)}'s own business. I do not talk about my neighbours to people I do not know yet.
+- `talk4·da31e8` t: Why is that?
+- `talk4·614f90` say: f:why is that
+- `talk4·4fade8` t: What is on your mind?
+- `talk4·a3f845` say: f:what is on your mind
+- `talk4·1fd839` t: What happened then?
+- `talk4·e59b6d` say: f:what happened then
+- `talk4·c86a27` t: What is ${w}?
+- `talk4·544d0a` say: f:what is ${p.words[0]}
+- `talk4·184a06` t: What happened at ${w}?
+- `talk4·a77ecf` say: f:what happened at ${p.words[0]}
+- `talk4·bc596f` t: How do I get there?
+- `talk4·0940b4` say: f:how do i get there
+- `talk4·46ae7f` t: Who is ${first(o)}?
+- `talk4·5fda9c` say: f:who is ${first(o).toLowerCase()}
+- `talk4·60f2ac` t: Where can I find ${first(o)}?
+- `talk4·dacdd2` say: f:where is ${first(o).toLowerCase()}
+- `talk4·d890e0` t: What do you do here?
+- `talk4·9ea62c` say: f:what do you do here
 
 ### throwstick.js (1 lines)
 - `throwstick·c26f81`: Not from there.
