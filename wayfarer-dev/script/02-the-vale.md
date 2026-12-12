@@ -3232,6 +3232,12 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `crow·254f39`: That is as far as it goes for a pinch of seed. The crow turns for home.
 - `crow·b505f8`: The crow has had its seed and its fly. It is off.
 
+### cursor.js (2 lines)
+- `cursor·c72a39`: s own. Made here, in code, like all the game
+- `cursor·3860f8`: @media (pointer: fine) { body, #modal, #modal *, #hud, #hud *, #title, #title * { cursor: ${ARROW}, default !important; }
+  button, a, [data-a], .row, .pick, summary, select, input[type=range], [role=button], .chips button { cursor: ${HAND}, pointer !important; }
+  input[type=text], textarea { cursor: text !important; } }
+
 ### cut.js (7 lines)
 - `cut·33bacf` text: The Vale of Hulrouhn, a hundred years after the summoner wars.
 - `cut·689a34` text: Halwick. The four passes are shut until further notice. Nobody has said whose notice.

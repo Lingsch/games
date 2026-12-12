@@ -103,6 +103,7 @@ import './highlight.js';
 import './talkview.js';
 import './jmarks.js';
 import './lifemore.js';
+import './cursor.js';
 import './farfind.js';
 import './bow2.js';
 import './ruin.js';
