@@ -1,0 +1,152 @@
+[
+  {
+    "k": "yard",
+    "site": "Itzala",
+    "yard": "Itzala-Orchids",
+    "host": "b:ward_itzala_1",
+    "items": [
+      {
+        "f": "p/itzala/itzala-orchids.glb",
+        "n": "Orchids",
+        "b": [
+          [
+            -0.66468,
+            0.0,
+            -0.4355
+          ],
+          [
+            0.75173,
+            1.59184,
+            0.53039
+          ]
+        ],
+        "t": 4836
+      }
+    ]
+  },
+  {
+    "k": "yard",
+    "site": "Itzala",
+    "yard": "Itzala-Plumage",
+    "host": "b:ward_itzala_5",
+    "items": [
+      {
+        "f": "p/itzala/itzala-plumage.glb",
+        "n": "Plumage",
+        "b": [
+          [
+            -1.13632,
+            0.0,
+            -0.4215
+          ],
+          [
+            1.13632,
+            1.58066,
+            0.581
+          ]
+        ],
+        "t": 1428
+      }
+    ]
+  },
+  {
+    "k": "yard",
+    "site": "Itzala",
+    "yard": "Itzala-Rainshade",
+    "host": "b:ward_itzala_4",
+    "items": [
+      {
+        "f": "p/itzala/itzala-rainshade.glb",
+        "n": "Rainshade",
+        "b": [
+          [
+            -0.8205,
+            0.0,
+            -0.67254
+          ],
+          [
+            0.8205,
+            1.55314,
+            0.822
+          ]
+        ],
+        "t": 1444
+      }
+    ]
+  },
+  {
+    "k": "yard",
+    "site": "Moon Temple",
+    "yard": "Moontemple-Reflection",
+    "host": "b:ward_moontemple_1",
+    "items": [
+      {
+        "f": "p/moon-temple/moontemple-reflection.glb",
+        "n": "Reflection",
+        "b": [
+          [
+            -0.721,
+            0.0,
+            -0.687
+          ],
+          [
+            0.721,
+            1.48247,
+            0.524
+          ]
+        ],
+        "t": 1524
+      }
+    ]
+  },
+  {
+    "k": "yard",
+    "site": "Moon Temple",
+    "yard": "Moontemple-Nightbloom",
+    "host": "b:ward_moontemple_3",
+    "items": [
+      {
+        "f": "p/moon-temple/moontemple-nightbloom.glb",
+        "n": "Nightbloom",
+        "b": [
+          [
+            -0.723,
+            0.0,
+            -0.55
+          ],
+          [
+            0.69606,
+            1.65629,
+            0.4635
+          ]
+        ],
+        "t": 3424
+      }
+    ]
+  },
+  {
+    "k": "yard",
+    "site": "Moon Temple",
+    "yard": "Moontemple-Reading",
+    "host": "b:ward_moontemple_0",
+    "items": [
+      {
+        "f": "p/moon-temple/moontemple-reading.glb",
+        "n": "Reading",
+        "b": [
+          [
+            -0.7615,
+            0.0,
+            -0.5365
+          ],
+          [
+            0.831,
+            1.2305,
+            0.594
+          ]
+        ],
+        "t": 1624
+      }
+    ]
+  }
+]
