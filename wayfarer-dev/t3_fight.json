@@ -143,19 +143,19 @@
    "expect": "!wf.G.player.dead && wf.G.menu === null"
   },
   {
-   "js": "wf.Gm.clearCrime(); wf.S.lvlPts = 10; wf.S.lvlReady = true; wf.X.sleep({ name: 'Bedroll' }); 1",
-   "wait": 500
+   "js": "wf.Gm.clearCrime(); wf.G.combatT = 0; wf.S.lvlPts = 10; wf.S.lvlReady = true; wf.X.levelUI(); 1",
+   "wait": 800,
+   "shot": "t3_levelup.png"
   },
   {
-   "js": "T.btn('Sleep')",
-   "wait": 2500,
-   "shot": "t3_levelup.png"
+   "js": "[...document.querySelectorAll('#modal [data-a=pk]')].slice(0,3).map(r=>{r.click();return r.dataset.id;})",
+   "wait": 300
   },
   {
    "expect": "wf.G.menu === 'level'"
   },
   {
-   "js": "for (let i = 0; i < 4; i++) document.querySelector('#modal [data-a=up][data-id=end]').click(); T.btn('Rise'); ({ lvl: wf.S.lvl, base: wf.S.base, attr: wf.S.attr, menu: wf.G.menu })",
+   "js": "document.querySelector('#modal [data-a=ok]').click(); ({ lvl: wf.S.lvl, attr: wf.S.attr, menu: wf.G.menu })",
    "wait": 400
   },
   {
