@@ -3960,7 +3960,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `farsay·310f16`: Mind how you go.
 - `farsay·89e3c3` lines: Go carefully.
 
-### fartalk.js (17 lines)
+### fartalk.js (18 lines)
 - `fartalk·af0295`: Say something.
 - `fartalk·bc596f`: How do I get there?
 - `fartalk·dcfe64`: I have answered you once today. That is enough.
@@ -3978,6 +3978,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `fartalk·130742`: What is ${p.name}?
 - `fartalk·8c2c39`: Tell me about ${w}
 - `fartalk·0c533d`: Tap a marked word to ask about it.
+- `fartalk·533c30`: .chips button, details button
 
 ### game.js (90 lines)
 - `game·fb81b0`: ${e.name} travels with me now.
@@ -5539,7 +5540,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `talk4·3039c7` past: It was built when the town was built again after the fire.
 - `talk4·29bdaf` what: The Wrong Cat, the inn. Beds, food and ale, and most of the town's news.
 - `talk4·554176` why: Marta keeps a quiet house. If you want to know what is going on in Halwick, sit there for an evening.
-- `talk4·619b00` past: It has been the Wrong Cat for as long as anyone can remember. Nobody agrees on why.
+- `talk4·9a4b3e` past: Marta named it, after a story the Warden does not like told. Ask Wick for the story, if you want it. Do not ask the Warden.
 - `talk4·e11a4a` what: The smithy, by the square. Hetta works there.
 - `talk4·0b8aa1` why: If it is iron, she can make it or mend it.
 - `talk4·c8c567` past: There has been a smith on that spot since the town was rebuilt.
@@ -5783,7 +5784,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `talk5·942603`: And there is ${L.places.odd}, if you want to see something strange.
 - `talk5·8c92f1`: There are camps besides, here and there.
 
-### talkview.js (51 lines)
+### talkview.js (52 lines)
 - `talkview·c71f44`: Who are you?
 - `talkview·303189`: How are you?
 - `talkview·d890e0`: What do you do here?
@@ -5815,8 +5816,9 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `talkview·244f96`: I have had enough of you.
 - `talkview·f8c0d0`: Right. Come here.
 - `talkview·7adf57`: tell me about ${h}
-- `talkview·1aa463`: f:who is ${p.w.toLowerCase()}
+- `talkview·c01c91`: f:who is ${(p.sur ? p.full : p.w).toLowerCase()}
 - `talkview·2b1bd3`: f:what is ${w}
+- `talkview·5bb9ff`: tell me about 
 - `talkview·0c533d`: Tap a marked word to ask about it.
 - `talkview·60643b`: What do you know about me?
 - `talkview·0e3890`: Type something
@@ -5838,6 +5840,45 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 
 ### throwstick.js (1 lines)
 - `throwstick·c26f81`: Not from there.
+
+### topics.js (37 lines)
+- `topics·f1132a` a: The South Gate is the way in from the Kingsroad. Everyone who comes up from the south passes me, and I look at every one of them. Most are farmers. Some are not.
+- `topics·aee017` t: I have had the South Gate eleven years. They put the new ones on the north gate, where nothing happens, and the ones they trust on the south. I tell myself that.
+- `topics·d8b458` a: Three gates: south, east and north. The south sees the most traffic and the most trouble. We close them at dark and open them at first light, and anyone who wants in between has to give the Watch a reason.
+- `topics·628d4f` a: The Kingsroad runs south from the gate down to the coast road. We ride it to the first milestone and no further. Past that, you are on your own, and so are the wolves.
+- `topics·6b88ae` a: The square is where the town meets, so it is where the town argues. Market days are the worst. Two people want the same goat, and then six people want the same goat.
+- `topics·32c11c` a: Standing and watching is most of it. You learn who walks the same way every day, and then you notice the day they do not. That is the whole skill. Nobody believes me when I say so.
+- `topics·d5df81` t: I caught a cutpurse last spring because a woman who buys bread every morning did not buy bread. I asked her why. She had been robbed and was too ashamed to say. Watching. That is all it was.
+- `topics·521fbd` a: Halwick is small enough that most of what goes wrong here, somebody saw. The trick is getting them to say so before it is too late to matter.
+- `topics·4cc551` a: The Watch-house by the square, or whoever is on a gate. We write it down, whatever it is, and somebody looks into it. Not always quickly. But it gets looked into.
+- `topics·58956b` a: My father said it. Work hard and the world sees you right. He worked hard all his life and the world saw him into a debt he never got out of.
+- `topics·8c415f` t: I believed him for a long time. I joined the Watch to prove him right. Some days I think I have. Most days I think I am still standing at the same gate he would have stood at, waiting to be noticed.
+- `topics·44cc2a` a: Trouble here is mostly drink, debts and boundary stones. The rest comes up the road from somewhere else. If it is the second kind, come and find us before you deal with it yourself.
+- `topics·1cd209` a: We will. It is a small town, and we know every way out of it. People who think they can hide here learn otherwise in a day or two.
+- `topics·c8e377` a: The Kingsroad was built for the old kings' armies, which is why it is straighter than it needs to be. It runs from the north pass to the coast road, with Halwick in the middle of it.
+- `topics·02dddc` a: There was a toll on every cart that came through, back when there was a king to pay it to. The toll house is the Watch-house now. My grandmother remembered paying it, and she never forgave the king for it.
+- `topics·fe7218` a: It is true. You cannot buy a loaf here without three people knowing what kind. It means nobody goes hungry without someone noticing. It also means nobody can keep a secret for long.
+- `topics·167e73` a: Strangers say it as if it were a kindness, that everybody knows everybody. Sometimes it is. Sometimes it is just everybody knowing what you did, for the rest of your life.
+- `topics·0a8714` a: The old granary stood behind the square. It burned nine years ago, at the start of winter, with the whole year's grain in it. Nobody ever said how it started. That winter was hard on everyone.
+- `topics·6668f9` t: People say it was a lamp knocked over. I have heard it said it was not, and who was owed money by whom. I would not repeat the names. Some of them are still here.
+- `topics·ba2ddb` a: Four people died bringing sacks out. They went back in for one more each, and the roof came down. There is a stone for them in the temple yard. People still leave bread on it in winter.
+- `topics·9a4b3e` a: Marta named it, after a story the Warden does not like told. Ask Wick for the story, if you want it. Do not ask the Warden.
+- `topics·8626f0` a: The Ferris family had the big house down by the mill. Her father borrowed against it from Mott and Nephew to buy into a cart business, and the business went under in a year. The bank took the house.
+- `topics·6b116f` t: Ferris was twelve. She watched them carry the furniture out. She has never borrowed so much as a copper since, and she will not let anyone in the Watch run a tab at the Wrong Cat. Now you know why.
+- `topics·30cc4a` a: Her mother went back to her own people in the Thornwild after the house went. Her father stayed, and drank, and died. Ferris stayed too. She joined the Watch the year she was old enough.
+- `topics·eed03f` a: Eleven people to keep three gates, a square and a road, and a Vale full of things that should be dead and are not. I sleep when I can.
+- `topics·7acb42` a: I mean that the Vale is changing. The dead walking, the singing in the graveyard, the Folly. In a year it will have settled one way or another, and I will know which. I would rather not guess out loud.
+- `topics·a78cb8` t: I mean that I asked for twenty more people and was given four. If what is coming comes, the Watch will not hold the Vale on its own. I would like to be wrong.
+- `topics·5fb373` a: Every coin the Watch owes is written in the book in my office, and every one of them gets paid. If the Watch does not pay its debts, nobody in this town has any reason to pay theirs.
+- `topics·a674e6` a: The Law was written down so that nobody could change it to suit themselves. Keeping the letter of it means doing what it says, not what I would like it to say. It is harder than it sounds.
+- `topics·690aff` t: The letter of it is easy. The spirit of it is where I fail. I can tell you every article by heart and still not know what to do when a hungry child steals bread.
+- `topics·196446` a: Four articles. The first: the dead stay dead. The second: nobody binds more than four. The third: what the Law seals stays sealed. The fourth is the one people forget, and it is about keeping your word. The rest is commentary, and there is a great deal of commentary.
+- `topics·05fd93` a: The Four gave us the Law, one article each, and they keep us while we keep it. I do not claim to know more of them than that. People who claim to know more usually want something from you.
+- `topics·d34993` a: A prayer should be the length of a breath. If you need more than that, you are telling the Four something they already know.
+- `topics·8467cf` a: The Four, I mean. I have never had an answer in words, so I go by what seems to work. Short prayers seem to work.
+- `topics·d61220` a: The sick to sit with, the dead to bury properly, the Law to read aloud on the first of every month whether anyone comes or not. Usually three people come. One of them is asleep.
+- `topics·8f3bd7` a: Past the hour honest people are in bed. The Watch does its rounds every hour now, after dark. You would do well to be indoors before the next one.
+- `topics·e80858` lines: I would not know about that. Ask someone who does.
 
 ### towns.js (1 lines)
 - `towns·ed62d9`: s standard facing the Moon

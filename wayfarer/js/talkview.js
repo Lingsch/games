@@ -53,17 +53,18 @@ function mood(e, r, key) { const n = e.npc; if (!n || !r || r.click || r.close) 
 
 // ---------- words in a reply you can ask about ----------
 let PEOPLE = null;
-function people() { if (PEOPLE) return PEOPLE; PEOPLE = []; for (const k in NPCS) { const o = NPCS[k]; if (!o?.name) continue; const full = o.name.replace(/[’']/g, "'"); const first = full.split(' ').filter(w => !/^(Old|Sister|Brother|Warden|Watchman|Watchwoman|Teller|Clerk|Master|Mayor|Mrs|Goodwife|Granny|Captain|Ma|Big|Widow|Farmer|Lieutenant|Admiral|Chief|Junior)$/.test(w))[0]; if (first && first.length > 2) PEOPLE.push({ k, w: first, full }); } return PEOPLE; }
+function people() { if (PEOPLE) return PEOPLE; PEOPLE = []; for (const k in NPCS) { const o = NPCS[k]; if (!o?.name) continue; const full = o.name.replace(/[’']/g, "'"); const first = full.split(' ').filter(w => !/^(Old|Sister|Brother|Warden|Watchman|Watchwoman|Teller|Clerk|Master|Mayor|Mrs|Goodwife|Granny|Captain|Ma|Big|Widow|Farmer|Lieutenant|Admiral|Chief|Junior)$/.test(w))[0]; if (first && first.length > 2) PEOPLE.push({ k, w: first, full }); const last = full.split(' ').slice(-1)[0]; if (last && last !== first && last.length > 3 && /^[A-Z]/.test(last) && !/^(Watch|Gate|Keeper|Law)$/.test(last)) PEOPLE.push({ k, w: last, full, sur: 1 }); } return PEOPLE; }
 const hlWords = () => { const s = new Set(); for (const r of S.talkLog || []) for (const h of r.hl || []) if (h.length > 2) s.add(h.toLowerCase()); return [...s]; };
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // spans: [start, end, say, kind]
 export function topicsIn(text, e) { const out = [], taken = [], free = (a, b) => !taken.some(([x, y]) => a < y && b > x), put = (a, b, say, kind) => { if (b > a && free(a, b)) { taken.push([a, b]); out.push([a, b, say, kind]); } };
+  for (const [a, b, say] of X.topicLinks?.(text, e) || []) put(a, b, say, 'topic');      // Build 13.0: key words people can answer (topics.js)
   for (const h of hlWords()) { const m = new RegExp(`\\b${reEsc(h)}\\b`, 'i').exec(text); if (m) put(m.index, m.index + m[0].length, `tell me about ${h}`, 'hl'); }
   const L = X.lifeOf?.(e.key); for (const id of L?.ids || []) { const kw = MOMENTS[id]?.kw; if (!kw) continue; const m = new RegExp(kw.source, 'i').exec(text); if (m) put(m.index, m.index + m[0].length, 'm:' + id, 'life'); }
-  for (const p of people()) { if (p.k === e.key) continue; const m = new RegExp(`\\b${reEsc(p.w)}\\b`).exec(text); if (m) put(m.index, m.index + m[0].length, `f:who is ${p.w.toLowerCase()}`, 'person'); }
+  for (const p of people()) { if (p.k === e.key) continue; const m = new RegExp(`\\b${reEsc(p.w)}\\b`).exec(text); if (m) put(m.index, m.index + m[0].length, `f:who is ${(p.sur ? p.full : p.w).toLowerCase()}`, 'person'); }
   for (const p of X.talkWhere?.places?.() || []) for (const w of p.words) { if (w.length < 4) continue; const m = new RegExp(`\\b${reEsc(w)}\\b`, 'i').exec(text); if (m) { put(m.index, m.index + m[0].length, `f:what is ${w}`, 'place'); break; } }
   return out.sort((a, b) => a[0] - b[0]); }
-const STY = { hl: 'color:#7a4a00;border-bottom:2px solid #f0b400', life: 'color:#8a3a10;border-bottom:2px solid #d9784a', person: 'color:#1f4f8a;border-bottom:2px solid #6a9ad8', place: 'color:#2a6a3a;border-bottom:2px solid #6ab87a' };
+const STY = { topic: 'color:#6a3d8f;border-bottom:2px solid #a77fcf', hl: 'color:#7a4a00;border-bottom:2px solid #f0b400', life: 'color:#8a3a10;border-bottom:2px solid #d9784a', person: 'color:#1f4f8a;border-bottom:2px solid #6a9ad8', place: 'color:#2a6a3a;border-bottom:2px solid #6ab87a' };
 function linkify(p, e, ask) { const text = p.textContent, sp = topicsIn(text, e); if (!sp.length) return 0; let h = '', at = 0;
   for (const [a, b, say, kind] of sp) { h += esc(text.slice(at, a)) + `<a href="#" data-say="${esc(say)}" data-w="${esc(text.slice(a, b))}" style="${STY[kind]};text-decoration:none;font-weight:600;cursor:pointer">${esc(text.slice(a, b))}</a>`; at = b; }
   p.innerHTML = h + esc(text.slice(at)); p.querySelectorAll('a[data-say]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); if (X.hlOn) return; ev.stopPropagation(); ask(a.dataset.say, a.dataset.w); })); return sp.length; }
@@ -76,7 +77,7 @@ function linkify(p, e, ask) { const text = p.textContent, sp = topicsIn(text, e)
 // answer, and the day. Green: never asked. Blue: a key word in the answer not yet asked, or an answer that grows with
 // trust (their past, who they are, how they are, other people, what they know of you) asked before they trusted you
 // fully, or a refusal. Grey: nothing more there. "Any news?" is new again each day.
-const TRUSTY = k => /^(m:|tell me about|f:who is|Who are you\?|Who were you\?|How are you\?|What do you know about me\?|About )/.test(k);
+const TRUSTY = k => /^(m:|tell me about|f:who is|Who are you\?|Who were you\?|How are you\?|What do you know about me\?|About )/.test(k) || (k.startsWith('t:') && !!X.topicTrusty?.(k.slice(2)));
 const DAILY = k => /^(Any news\?|f:any news|Heard anything\?)/.test(k);
 const TV = e => { const st = S.npc[e.key] = S.npc[e.key] || {}; return st.tv = st.tv || {}; };
 let lastAsk = null;
@@ -90,7 +91,7 @@ function paint(e, b, k) { const s = seenState(e, k); if (s === 'new') return; b.
 // ---------- laying out the window ----------
 // card: the talk card. o: { e, page, run(r, you), say(text), chip(say) } from screens.js talk()
 X.talkView = (card, o) => { if (S.opts?.oldTalk) return; const { e } = o, chips = card.querySelector('.chips'); if (!chips || !e?.npc) return;
-  const ask = (say, label, key = label) => { lastAsk = { e: e.key, k: key }; if (say.startsWith('m:')) learn(e, say.slice(2)); const r0 = say.startsWith('m:') || say.startsWith('f:') || say.startsWith('p:') || say.startsWith('x:') ? X.lifeChipSay(e, say, []) : X.lifeSay(e, say, []); const r = mood(e, r0, say); o.run(r, label); r?.after?.(); if (r?.after) setTimeout(() => close(), 900); };
+  const ask = (say, label, key = label) => { lastAsk = { e: e.key, k: key }; if (say.startsWith('m:')) learn(e, say.slice(2)); const r0 = say.startsWith('t:') ? (X.topicSay?.(e, say.slice(2)) || X.lifeSay(e, 'tell me about ' + say.slice(2), [])) : say.startsWith('m:') || say.startsWith('f:') || say.startsWith('p:') || say.startsWith('x:') ? X.lifeChipSay(e, say, []) : X.lifeSay(e, say, []); const r = mood(e, r0, say); o.run(r, label); r?.after?.(); if (r?.after) setTimeout(() => close(), 900); };
   // the words in what they just said
   const paras = [...card.querySelectorAll('p.say')].filter(p => !/^You:/.test(p.textContent)); let nk = 0; for (const p of paras) nk += linkify(p, e, (s, w) => ask(s, `About ${/^[A-Z]/.test(w) && !/^(I|The)\b/.test(w) ? w : 'the ' + w.replace(/^the /i, '')}`));
   // the answer just given: remember how much they liked you, its key words, the day
