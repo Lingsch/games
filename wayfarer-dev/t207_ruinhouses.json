@@ -1,0 +1,49 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 300,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "wf.Gm.enterCell('vale', { x: 2, z: 6, yaw: 0 }); wf.step(10); import('/wayfarer/js/people.js').then(P => { window.NP = P.NPCS; window.PP = P; }); 1",
+   "wait": 1200
+  },
+  {
+   "js": "wf.S.world.flags.tutDone = 1; wf.S.quests.first = { st: 100 }; window.RUIN = (line, first) => { wf.S.quests = { first: { st: 100 } }; delete wf.S.world.choir; wf.S.world.fallOn = 1; wf.S.world.vfall = { ends: [{ line: first, day: 1, grade: 'well' }], due: 1, seed: 11, doom: line }; wf.Gm.enterCell('vale', { x: 2, z: 6, yaw: 0 }); wf.step(5); const f = wf.X.vfall.now(); const b = [...document.querySelectorAll('#modal button')].find(x => /Go/.test(x.textContent)); if (b) b.click(); wf.step(10); return f && f.line; }; window.GOTO = k => { const s = wf.G.cells.vale.spots[k] || { x: 0, z: 0 }; wf.Gm.enterCell('vale', { x: s.x + 6, z: s.z + 8, yaw: Math.PI }); wf.G.player.iframe = 999; wf.G.player.hp = 99999; for (let i = 0; i < 30; i++) wf.step(2); }; 1"
+  },
+  {
+   "js": "(async()=>{ const P=await import('/wayfarer/js/places.js'); const B=Object.values(P.BUILDINGS); const W=(await import('/wayfarer/js/world.js')); const v=B.filter(b=>W.landOf(b.x,b.z)==='vale'); window.__BB=v; return JSON.stringify({n:B.length, vale:v.length, ex:v.slice(0,6).map(b=>[b.key,b.x|0,b.z|0,+(b.yaw||0).toFixed(2),b.w,b.d,b.y==null?'noy':(+b.y).toFixed(1), Object.keys(b.o||{}).join('/')])}); })()"
+  },
+  {
+   "js": "(() => { RUIN('choir','river'); wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + 13 * 60; GOTO('halwick'); for(let i=0;i<5;i++) wf.step(1); const b=window.__BB.find(b=>b.key==='houseB')||window.__BB[0]; const sn=Math.sin(b.yaw||0), c=Math.cos(b.yaw||0), dz=b.d/2+8; const p=wf.G.player; p.x=b.x+sn*dz; p.z=b.z+c*dz; p.y=wf.G.cell.hgt(p.x,p.z); wf.G.camPitch=.3; wf.G.camDist=6; wf.G.camYaw=(b.yaw||0); for(let i=0;i<6;i++) wf.step(1); return [b.key, wf.X.ruinTest.built()?.line]; })()",
+   "wait": 700,
+   "shot": "r_choir.png"
+  },
+  {
+   "js": "(() => { RUIN('folly','choir'); wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + 13 * 60; GOTO('halwick'); for(let i=0;i<5;i++) wf.step(1); const b=window.__BB.find(b=>b.key==='houseB')||window.__BB[0]; const sn=Math.sin(b.yaw||0), c=Math.cos(b.yaw||0), dz=b.d/2+8; const p=wf.G.player; p.x=b.x+sn*dz; p.z=b.z+c*dz; p.y=wf.G.cell.hgt(p.x,p.z); wf.G.camPitch=.3; wf.G.camDist=6; wf.G.camYaw=(b.yaw||0); for(let i=0;i<6;i++) wf.step(1); return [b.key, wf.X.ruinTest.built()?.line]; })()",
+   "wait": 700,
+   "shot": "r_folly.png"
+  },
+  {
+   "js": "(() => { RUIN('harron','choir'); wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + 13 * 60; GOTO('halwick'); for(let i=0;i<5;i++) wf.step(1); const b=window.__BB.find(b=>b.key==='houseB')||window.__BB[0]; const sn=Math.sin(b.yaw||0), c=Math.cos(b.yaw||0), dz=b.d/2+8; const p=wf.G.player; p.x=b.x+sn*dz; p.z=b.z+c*dz; p.y=wf.G.cell.hgt(p.x,p.z); wf.G.camPitch=.3; wf.G.camDist=6; wf.G.camYaw=(b.yaw||0); for(let i=0;i<6;i++) wf.step(1); return [b.key, wf.X.ruinTest.built()?.line]; })()",
+   "wait": 700,
+   "shot": "r_harron.png"
+  },
+  {
+   "js": "(() => { RUIN('river','choir'); wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + 13 * 60; GOTO('halwick'); for(let i=0;i<5;i++) wf.step(1); const b=window.__BB.find(b=>b.key==='houseB')||window.__BB[0]; const sn=Math.sin(b.yaw||0), c=Math.cos(b.yaw||0), dz=b.d/2+8; const p=wf.G.player; p.x=b.x+sn*dz; p.z=b.z+c*dz; p.y=wf.G.cell.hgt(p.x,p.z); wf.G.camPitch=.3; wf.G.camDist=6; wf.G.camYaw=(b.yaw||0); for(let i=0;i<6;i++) wf.step(1); return [b.key, wf.X.ruinTest.built()?.line]; })()",
+   "wait": 700,
+   "shot": "r_river.png"
+  },
+  {
+   "js": "T.errs()",
+   "expect": "T.errs().length === 0"
+  }
+ ]
+}

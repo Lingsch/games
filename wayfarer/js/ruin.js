@@ -63,6 +63,29 @@ X.ruinSafe = (x, z) => safeZones().some(s => Math.hypot(s.p.x - x, s.p.z - z) < 
 
 // ---------- building it ----------
 let built = null, pools = [];
+
+// Build 13.2: the ruin reaches the buildings themselves. Each ending marks every house in the Vale its own way:
+//   the singing dead: doors and windows boarded from outside, pale moss, a grave-candle on the step;
+//   the counting town: walls split by cracks, a corner fallen into a heap, doors taken off their frames;
+//   the ash Vale: walls blackened from the roof down, the roof burned to its charred ribs, embers;
+//   the drowned Vale: a dark water-line round every wall, mud on the step, reeds at the corners, driftwood.
+function ruinHouses(gb, c, line) { for (const k in BUILDINGS) { const b = BUILDINGS[k]; if (!b || landOf(b.x, b.z) !== 'vale') continue; const o = b.o || {}, w = b.w || 6, d = b.d || 5, base = .5, H = base + (o.h || 3) * (o.floors || 1), zf = d / 2 + .42, dx = o.doorX ?? 0, y = b.y ?? c.hgt(b.x, b.z);
+    gb.push(b.x, y, b.z, b.yaw || 0);
+    if (line === 'choir') { for (const [a, yy] of [[.35, 1.0], [-.3, 1.7], [.1, 2.3]]) gb.box(1.9, .22, .08, { p: [dx, base + yy, zf + .06], r: [0, 0, a], col: 0x6a5a44 });
+      for (const sx of [-1, 1]) { const x = sx * (w * .5 - 1.5); if (Math.abs(x - dx) < 1.6) continue; gb.box(1.3, .2, .08, { p: [x, base + (o.h || 3) * .58, zf], r: [0, 0, sx * .5], col: 0x5e5040 }); gb.box(1.3, .2, .08, { p: [x, base + (o.h || 3) * .58, zf + .02], r: [0, 0, -sx * .5], col: 0x5e5040 }); }
+      for (let i = 0; i < 3; i++) { const t = rnd.n(); gb.box(.6 + rnd.n(), .5 + rnd.n() * .8, .05, { p: [(t - .5) * w * .9, base + .3 + rnd.n() * .4, zf - .12], col: 0x6c7c5c }); }
+      gb.box(.14, .3, .14, { p: [dx + .7, .55, d / 2 + .7], col: 0xd8e8d0 }); if (rnd.n() < .35) c.fires.push({ x: b.x, y: y + 1, z: b.z, c: [.55, 1, .8], ruin: 1, small: 1 }); }
+    if (line === 'folly') { for (let i = 0, x = (rnd.n() - .5) * w * .6, yy = H - .2; i < 5; i++) { const nx = x + (rnd.n() - .5) * 1.2, ny = yy - .55; gb.box(.12, Math.hypot(nx - x, .55) + .05, .06, { p: [(x + nx) / 2, (yy + ny) / 2, zf - .1], r: [0, 0, Math.atan2(nx - x, .55)], col: 0x1a1612 }); x = nx; yy = ny; }
+      const sx = rnd.n() < .5 ? -1 : 1; for (let i = 0; i < 9; i++) gb.box(.5 + rnd.n() * .6, .3 + rnd.n() * .4, .5 + rnd.n() * .5, { p: [sx * (w / 2 + .3 + rnd.n() * 1.2), .2 + rnd.n() * .6, d / 2 - rnd.n() * 1.6], r: [rnd.n(), rnd.n() * 3, rnd.n()], col: rnd.n() < .5 ? 0x8a8070 : 0x6a5c4c });
+      gb.plane(1.3, 2.15, { p: [dx, base + 1.08, zf + .02], col: 0x0c0a08 }); gb.box(.3, 2.2, .1, { p: [dx + 1.6, .6, d / 2 + 1.2], r: [1.35, .3, 0], col: 0xb8824a }); }
+    if (line === 'harron') { for (const ry of [0, Math.PI]) { gb.push(0, 0, 0, ry); for (let i = 0; i < 9; i++) { const pw = .6 + rnd.n() * 1.4, ph = .8 + rnd.n() * (H * .55); gb.push((rnd.n() - .5) * (w - pw), H - ph / 2 + .1, zf + i * .008, 0); gb.plane(pw, ph, { r: [0, 0, (rnd.n() - .5) * .5], col: i % 3 ? 0x161009 : 0x241810 }); gb.pop(); } gb.pop(); }
+      for (let i = 0; i < 5; i++) { const x = (i / 4 - .5) * w * .95; gb.box(.22, .22, d * .62, { p: [x, H + .9, d * .17], r: [.75, 0, 0], col: 0x221812 }); gb.box(.22, .22, d * .62, { p: [x, H + .9, -d * .17], r: [-.75, 0, 0], col: 0x221812 }); }
+      gb.box(w * 1.02, .26, .26, { p: [0, H + 1.6, 0], col: 0x1a120e }); if (rnd.n() < .4) c.fires.push({ x: b.x, y: y + H, z: b.z, c: [1, .5, .2], ruin: 1, small: 1 }); }
+    if (line === 'river') { const hb = .9, yb = base + .85; gb.box(w + .08, hb, .06, { p: [0, yb, zf - .14], col: 0x2c3c30 }); gb.box(w + .08, hb, .06, { p: [0, yb, -zf + .14], col: 0x2c3c30 }); gb.box(.06, hb, d + .08, { p: [w / 2 + .06, yb, 0], col: 0x2c3c30 }); gb.box(.06, hb, d + .08, { p: [-w / 2 - .06, yb, 0], col: 0x2c3c30 });
+      gb.box(2.1, .06, 1.2, { p: [dx, .3, d / 2 + .7], col: 0x3a3022 });
+      for (const [sx, sz] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) for (let k = 0; k < 4; k++) gb.cone(.05, 1 + rnd.n() * .8, 4, { p: [sx * (w / 2 + .5) + (rnd.n() - .5) * .6, .5, sz * (d / 2 + .5) + (rnd.n() - .5) * .6], col: 0x4a7a3a });
+      gb.box(2.4, .12, .3, { p: [(rnd.n() - .5) * w, .2, d / 2 + 1.6], r: [0, rnd.n() * 3, 0], col: 0x7a6a50 }); }
+    gb.pop(); } }
 function build(c) { const f = F(), R0 = RUINS[f.line]; built = { cell: c, line: f.line, group: new THREE.Group() }; pools = []; const gb = new GB(), h = spot('halwick'); rnd.seed(f.day * 7919 + f.sev * 31 + 7);
   let cnt = 0; const n = 10 + f.sev * 4, around = (r0, r1) => { if (cnt++ < 4) { r0 = 9; r1 = 24; } const a = rnd.n() * Math.PI * 2, r = r0 + rnd.n() * (r1 - r0); return { x: h.x + Math.cos(a) * r, z: h.z + Math.sin(a) * r }; };
   if (f.line === 'choir') for (let i = 0; i < n * 2; i++) { const q = around(8, 140), y = c.hgt(q.x, q.z); if (landOf(q.x, q.z) !== 'vale') continue; gb.push(q.x, y, q.z, rnd.n() * 6);
@@ -82,6 +105,7 @@ function build(c) { const f = F(), R0 = RUINS[f.line]; built = { cell: c, line: 
   // what was left behind, under the square
   { const q = { x: h.x + 4, z: h.z - 3 }, y = c.hgt(q.x, q.z); gb.push(q.x, y, q.z, .4); gb.box(1.1, .7, .7, { p: [0, .35, 0], col: 0x5a3e24 }); gb.box(1.14, .1, .74, { p: [0, .72, 0], col: 0x3a2a1a }); gb.pop();
     c.objs.push({ kind: 'container', x: q.x, y, z: q.z, r: 1.9, cid: 'ruin_cache', loot: 'chestGood', name: 'What Was Left Behind', lock: 3, items: [['gold', 600 + f.sev * 150], ['p_heal2', 4], ['gem_pearl', 3]], ruin: 1 }); }
+  ruinHouses(gb, c, f.line);      /* Build 13.2 */
   built.group.add(gb.mesh(M.world)); c.group.add(built.group); }
 function unbuild() { if (!built) return; built.cell.group.remove(built.group); built.cell.fires = built.cell.fires.filter(f => !f.ruin); built.cell.objs = built.cell.objs.filter(o => !o.ruin); built = null; pools = []; }
 

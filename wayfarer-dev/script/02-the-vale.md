@@ -4841,6 +4841,62 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `lifestory·c58310`: And so you came up the Kingsroad to Halwick with thirty coin and an old soldier's habit of sitting with your back to the wall.
 - `lifestory·b0e4cb` sallow: This is what you remember, or what you have pieced together since you woke. 
 
+### lorevoice.js (54 lines)
+- `lorevoice·3fa848` watch: We do not patrol up there. Gharro's men have it in hand, he says. Last time a watchman went up to look, he came back with a nosebleed that did not stop for two days.
+- `lorevoice·33616e` temple: There is something under that hill that predates the Four. The temple has asked Gharro what he built over it. He has not answered, and that is an answer of its own.
+- `lorevoice·a6fe36` kid: If you put your ear on the ground by the tower you can hear it humming. Tobin did it for a dare and his ear went numb.
+- `lorevoice·c8cafb` old: My father said nothing grew on that hill when he was a boy, not even weeds. Then Gharro put a tower on it. Nothing grows there now either, but now it hums.
+- `lorevoice·ee174d` trade: Gharro bought half the stone in the Vale for that tower and paid in guild scrip. Half the masons who built it will not talk about what they saw at the foundations.
+- `lorevoice·b7fdae` watch: Built three summers back. The Captain asked for the plans and got told it was guild business. That is the end of what the Watch knows.
+- `lorevoice·ee9220` old: There were holes in that hill before there was a Halwick. Smooth holes, square ones. My grandmother called them the old doors. Gharro built his tower right over the biggest.
+- `lorevoice·75fafc` watch: We have pulled four bodies out of Dunmere since spring. Two of them drowned. Two of them did not, and we have not said so in public.
+- `lorevoice·baef55` temple: The old bell lies at the bottom of the lake. Some nights the fishermen say they hear it ring. A bell under water should not ring.
+- `lorevoice·aa6df3` kid: Something big came up by the reeds and looked at Aldous's boat. He says it had eyes like plates. Mam says he was drinking. He says he was not.
+- `lorevoice·772384` old: Dunmere was always deep and always cold. When I was young we swam it in summer. Nobody my grandson's age has ever been in past their knees, and I would not let them.
+- `lorevoice·5c00ae` temple: The flood of the old priest's time took the temple bell down into the lake. The priest who rang it went with it. The sisters still say a word for him at the dock, every first frost.
+- `lorevoice·fd5ae2` old: My uncle fished Dunmere forty years. He said the lake gives fish and takes men, and it keeps a fair account. Lately it has been taking more than it gives.
+- `lorevoice·99c0bd` watch: Something burns out there among the stones at night. We see it from the north wall. The Captain has given orders. Nobody goes, not for any reason.
+- `lorevoice·b58c35` temple: Seven stones for the seven who came before the Four, the oldest books say. I do not know if that is true. I know the temple will not bless the ground near them.
+- `lorevoice·44f561` kid: If you count the stones you always get a different number. Tobin got seven and I got eight. We went back in the day and there were seven.
+- `lorevoice·90ea8f` old: Shepherds would not graze near the ring when I was a girl. They said the grass there grows backwards. I never checked.
+- `lorevoice·6d93a2` watch: The Varr keep to their wood and we keep to our town. There is an agreement, old as my grandfather, and both sides keep it. Do not be the one who breaks it.
+- `lorevoice·5d1e86` temple: The Varr pray to the Wild Mother, not to the Four. The temple does not count that against them. They were here first.
+- `lorevoice·3803d4` kid: The Varr have horns! Real ones. Brin let me touch his. It was warm.
+- `lorevoice·1e9272` trade: The Varr trade hides and antler for salt and iron. Fair trade, always. They will remember if you cheat them, and they will tell their children to remember.
+- `lorevoice·ecdc71` old: In my grandfather's time the town paid a bounty on Varr horns. I am ashamed to say it. They have not forgotten, and they have every right not to.
+- `lorevoice·8b1722` trade: The Grael bring iron better than anything we smelt and they ask fair prices. Haggle and they will wait you out. They can wait longer than you can live.
+- `lorevoice·bb1eb7` kid: The Grael are made of stone! They eat it too. One of them let me watch him eat a rock. It crunched.
+- `lorevoice·fad76f` old: The Grael have come down out of the east every autumn as long as I can remember, and my mother before me. They never stay the winter. They say the cold makes them slow.
+- `lorevoice·1de1f6` watch: The marsh takes one or two a year. We find the boots at the edge. Never the rest of them.
+- `lorevoice·718487` temple: The Sallow call the lights the drowned-candles. They say they are souls that could not find the shore. Whatever they are, they are not the Four's.
+- `lorevoice·fc5620` kid: Mam says if you see a light in the reeds you close your eyes and count to a hundred. I never got to a hundred. I always peek.
+- `lorevoice·a46574` old: My brother followed a marsh light, sixty years ago this winter. I still put a cup out for him at the solstice. Do not follow the lights.
+- `lorevoice·22507a` temple: The shrine is the Four's ground. Anyone may pray there. Anyone may rest there. Nobody may draw a blade there, and the Four have their own ways of making sure.
+- `lorevoice·d2b796` old: I have prayed at that shrine before every journey of my life, and I have come home from every one. You may make of that what you like.
+- `lorevoice·4b2261` temple: The first Halwick priests raised it from four stones, one for each of the Four. The roof came later. The stones underneath are older than the temple itself.
+- `lorevoice·22ff6f` kid: There are old coins under the shrine step. People leave them for luck. You are not supposed to take them. I took one once and put it back the next day.
+- `lorevoice·8d9ffa` watch: The pack has taken three sheep this month and a carter's horse. The pale one leads them. Arrows go through it, our archers say, and it keeps running.
+- `lorevoice·0e8d53` kid: There is a white wolf bigger than a pony. Jem's da saw it. He came home and did not talk all night.
+- `lorevoice·d0c326` old: Wolves were always in those rocks. They were afraid of us once. That pale one is not afraid of anything.
+- `lorevoice·74b992` trade: Spider silk from the hollow oak used to fetch good money. Nobody has been brave enough to gather it in a year. The spiders got bigger.
+- `lorevoice·034cbc` kid: The big oak has spiders as big as dogs. Real ones. Do not go.
+- `lorevoice·65905d` old: We used to shelter in the hollow oak in summer storms, a dozen of us at a time. It was dry as a barn inside. Now look at it.
+- `lorevoice·2b7431` watch: There are things down the old shafts that come up at night after the goats. We have boarded the main entrance twice. Something pulled the boards off from inside.
+- `lorevoice·1cd9b1` trade: There is still silver down there. Everybody knows. Nobody who has gone after it has come back up with any, or come back up at all.
+- `lorevoice·5dfbab` old: The silver ran out in my grandmother's time. The last crew went down for one more seam and the roof came down on them. The tunnels were never cleared. They are still down there.
+- `lorevoice·0b223f` temple: Holy ground to the Varr. The temple respects it, and so should you. The dead there are not ours, but they are dead, and the Law covers all the dead.
+- `lorevoice·de6d6d` watch: Quiet by day. By night, Hollin has the same trouble we do, and fewer people to deal with it. We send a patrol when we can. It is not often enough.
+- `lorevoice·17af63` old: Hollin was the bigger village, once. Then the war came down the road, and Halwick had walls and Hollin did not.
+- `lorevoice·87f080` kid: The square is the best place. You can see everybody and nobody looks at you.
+- `lorevoice·1cd52d` old: When I was a girl the square was a cattle market and smelt of it. They paved it the year the Kingsroad came through, and the town has not stopped growing since.
+- `lorevoice·b3d866` watch: The temple keeps its own peace. We only go in if Sister Maren sends for us.
+- `lorevoice·aa9402` kid: Sister Maren gives you a honey cake if you sit still through the reading. I have never sat still through the reading.
+- `lorevoice·8e9fa7` temple: Captain Ilse is a fair woman with too few men. Bring her real trouble and she will act on it.
+- `lorevoice·811fd3` kid: There are cells under the Watch house. Odd says there is a man in the bottom one who has been there since before he was born.
+- `lorevoice·d43a00` old: My father borrowed from old Mott and paid it back three times over. Mind what you sign there. They mind it very closely.
+- `lorevoice·688948` trade: Every trader in the Vale owes Mott and Nephew something. That is how they like it.
+- `lorevoice·c9a247` kid: Odda keeps toffee under the counter. You have to ask. She says no the first time.
+
 ### magic.js (11 lines)
 - `magic·d813ed`: quicker swings
 - `magic·1c4e2a`: drinks health
@@ -5469,7 +5525,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `talk3·7067e1` name: The way to ${d.name}
 - `talk3·a6ed29` text: The way to ${d.name}, as I was told it
 
-### talk4.js (208 lines)
+### talk4.js (209 lines)
 - `talk4·1573f9`:  got a brush-off. Follow-ups failed (
 - `talk4·e53645` what: A hill north of the graveyard, hollowed out long ago and filled with the old dead: bones from graves that were full, stacked in rooms under the earth. There is a door in the hillside with the seal of the Four on it.
 - `talk4·de4f64`: Somebody broke the seal on it, and what was kept in there is not keeping still any more. The Watch is turning people back at the road. I would do as they say.
@@ -5576,6 +5632,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `talk4·f17135` west: the Red Reach
 - `talk4·35e430` south: the Thornwild
 - `talk4·9a5689` east: the Cinderlands
+- `talk4·13bfff`: s voice, only when they are local */      /* Build 13.1: the Wrong Cat
 - `talk4·65cb60`: I could not tell you its history. I have never been to ${LANDN[pl] || 'that country'}, and I do not know anyone who stayed there long.
 - `talk4·773428`: I am not from ${LANDN[pl] || 'there'}, so I only have what travellers say. ${base}
 - `talk4·b1fa49`: ${pickBy(['From what I hear, ', 'I have never been there myself, but ', 'Travellers say '], e.key, p.key)}${low(base)}
@@ -5845,7 +5902,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 ### throwstick.js (1 lines)
 - `throwstick·c26f81`: Not from there.
 
-### topics.js (138 lines)
+### topics.js (243 lines)
 - `topics·f1132a` a: The South Gate is the way in from the Kingsroad. Everyone who comes up from the south passes me, and I look at every one of them. Most are farmers. Some are not.
 - `topics·aee017` t: I have had the South Gate eleven years. They put the new ones on the north gate, where nothing happens, and the ones they trust on the south. I tell myself that.
 - `topics·d8b458` a: Three gates: south, east and north. The south sees the most traffic and the most trouble. We close them at dark and open them at first light, and anyone who wants in between has to give the Watch a reason.
@@ -5983,6 +6040,111 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `topics·316c12` watch: The war dead are walking. The Choir is digging them up, and someone is paying the Choir. That is all the Watch knows for certain.
 - `topics·5e7cbe` temple: They were buried under the Law. Somebody is breaking the first article over and over, and the dead are paying for it.
 - `topics·a26d56` any: The old graves from the war. Nobody tends them. Someone has been opening them.
+- `topics·81b304`: s own words. p: the person
+- `topics·07ad25` rose: Ships going out and not coming back in. Families, mostly. They load what they can carry onto anything that floats and point it south, away from the fog. I write the name of the boat and the number aboard. I stopped writing where they say they are going. Nobody ever gets there.
+- `topics·acca26` salt: Rose means the ones leaving. Half of Tidewall Row is empty now. You can hear the doors bang in the wind at night.
+- `topics·bee7fe`: People are going. You cannot blame them. I would go too, if the sea were not the only thing I know.
+- `topics·d6dd8b` navy: The Admiral stopped issuing leave papers last month. People go anyway, on fishing boats, at night. We are told not to look too hard.
+- `topics·f250a4` rose: Delphine. She married a miller and went inland to the Vale, nine years ago. She writes every spring. She did not write this spring. I tell myself the roads are bad.
+- `topics·4631fc` any: Rose's sister went to the Vale years back. Rose reads her letters to anyone who will sit still. She has not had one in a while, and she has stopped reading the old ones out.
+- `topics·b16796` tolland: She is a two-masted coaster, forty years old, and she has outrun the Admiral's cutters twice and the Gravelord's black hulls once. I do not say which of those was harder. She goes where I tell her and she comes home. That is all I ask of anything.
+- `topics·529672` salt: The fastest boat on the quay that is not a navy boat. Captain Tolland carries what she likes, for whom she likes, and pays her harbour fee early so nobody asks.
+- `topics·32b46b` navy: The Kestrel is on a list. Not the bad list. The list of boats we watch.
+- `topics·750fe3` pirates: Tolland could have been a Free Captain. She would have been a good one. She chose to be honest, and poorer, and I have never understood it.
+- `topics·b210c2` brina: My mother's place, and her mother's. Sailors drink here, marines drink here, and once a year a Free Captain drinks here and everybody pretends not to know her. One rule: what starts in the Cellar is finished by me. Nobody has argued with that in a long time.
+- `topics·c32e79` salt: The Salt Cellar is the only inn on the quay. Brina runs it, and nobody fights in it, which tells you something about Brina.
+- `topics·36894d`: Go to the Cellar if you want to hear anything. Sailors talk when they are dry and when they are drunk, and Brina makes sure they are one or the other.
+- `topics·eb5406` navy: We drink at the Cellar off duty. On duty we stand outside it and listen.
+- `topics·651955` brina: Cod, mostly, when the boats can go out. Lately it is whatever Cobb brings in, and he brings in less every week. I make the stew thinner and the pie crust thicker and hope nobody notices. Everybody notices.
+- `topics·7b9db0` any: Brina's stew. It has been getting thinner. Nobody says it to her face.
+- `topics·1d6132` cobb: Thirty years I have fished off the Teeth. The fish never left before. Now I drop a line and it hangs there like it is in a bucket of nothing. When something does take it, I pull it up and it is grey and soft and it has no eyes. I throw those back. I do not know what else to do with them.
+- `topics·5ab270` salt: The fishing has gone bad since the fog. Cobb will tell you about it if you let him. Bring a drink; it is a long telling and he gets slower toward the end.
+- `topics·82788d` salt: Dunstan sells fish on the quay. He buys it from Gullsend now, since ours stopped coming. He charges twice what he used to and he is not wrong to.
+- `topics·7b7257`: Dunstan has the fish stall by the steps. Do not ask him where the fish came from. He does not always know.
+- `topics·04da6d` gorm: Folded steel from a wreck off the Teeth, the old warship Constance. Six weeks at the forge. She came to collect it herself and stood there while I put the edge on, and she did not speak once. When I finished she paid double and said, 'This will be used.' I have not slept so well since.
+- `topics·ad63fe` salt: Gorm made the Admiral's blade, and he wants you to ask about it, and he wants you not to. That is Gorm.
+- `topics·30eeb5` navy: The Admiral's sword was forged on this quay, by Anvilsea. She has drawn it in front of the marines once, to make a point. The point was made.
+- `topics·31439a` peg: Hemp from the Vale, tarred here. Three strands, laid tight, and I test every fathom on the walk myself. Rope is what holds a ship to the land and a man to the ship. I have buried husbands of women who bought cheap rope. Not mine. Never mine.
+- `topics·039ddf` salt: Peg's ropes are the best on the coast. She will tell you so, and so will every bosun on the quay.
+- `topics·bb5659` tolly: The fog came in, and the dog ran out into it barking, and the Mercer boy ran after it, and his mother caught him by the collar at the door. In the morning the dog was on the step. Wet through. It does not bark now. It does not eat. It sits facing the sea, and the boy will not go near it.
+- `topics·06ece6` salt: Something in Gullsend about a dog that came back out of the fog. People there will not say much. They lock up earlier than we do now.
+- `topics·728795` ness: Gullsend had eleven boats in the spring. Now it has six. The men who are left are old or scared, and the young ones went north to work the Admiral's ships. If you can pull an oar and you do not run when the water stands up, there is work here, and food, and my thanks.
+- `topics·14ddbf` any: Ness keeps the net loft. Since the boats went down she runs the village, near enough, though nobody voted for it.
+- `topics·58567f` pruitt: My Aldous. His boat went down off the point in the spring gale. Every night since, when the fog is in, he stands at the waterline below the house. Just stands. He does not come up. I think he does not know how. I leave the candle so he knows which house.
+- `topics·28d051` any: Widow Pruitt sees her husband on the beach. Maybe she does. Maybe the fog shows her what she wants. Either way, we all leave a candle in the window now, and none of us talk about why.
+- `topics·8f4c20` redd: We are what is left of the ships that would not swear to the Admiral. Nine hulls, more or less, and a cove she cannot reach with anything that draws deep water. We take what sails past. We do not take from Gullsend. That is the one promise I keep.
+- `topics·01057c` pirates: The Free Captains answer to no flag. Bess Redd speaks for them, because she is the one nobody wants to argue with.
+- `topics·42342c`: Free is a big word. We are free to starve, free to hang, and free to be eaten by the Gravelord's dead, same as everyone. But nobody tells us when to do it.
+- `topics·dec8e3` navy: Pirates. They give themselves a better name than they deserve. The Admiral would hang every one of them, and she might yet.
+- `topics·43e1cd` salt: The Free Captains raid the trade ships and leave the fishing boats alone. People here are not as against them as the Admiral would like.
+- `topics·3c5939` finch: A habit of the trade. I cut purses in Saltmarrow before I cut anchor ropes. Redd took me on because I can get into anything, a hold, a lock, a man's confidence. Do not worry. You do not look like you have anything worth taking. Yet.
+- `topics·3e425a` pirates: Finch. Keep your hand on your purse and your eyes on his hands. He is the best thief in the cove and he does it for fun.
+- `topics·d4eabf` pask: Brings the ore up from Deepcut. Two hundred feet of chain and a steam engine the Baron bought from somewhere east. Nobody rides it but Combine men. A miner fell from it last month. Lift was fine. That is what I wrote down.
+- `topics·fde06f` combine: The lift takes the ore up from the mine. Everything in Ironwater turns on that lift, and the Combine owns every link of the chain.
+- `topics·9e6427`: Do not stand under the lift. Things fall. Men too, sometimes, and the deputy writes it down as an accident.
+- `topics·46f863` pask: The Sheriff gave me the badge. The Baron pays for it. Some days those are the same thing and some days they are not, and on those days I find somewhere else to be.
+- `topics·c1f258` combine: Pask is the Combine's deputy. He is not cruel. He is just tired, and he does what keeps him paid.
+- `topics·27f2a8` redmesa: Lyle Pask came out to Red Mesa with a paper and three men. He read the paper and left. He did not look at us when he read it.
+- `topics·c16be8` dora: Named it for the well out back. It went dry the summer the Combine dug Deepcut, and it has not filled since. I kept the name so nobody forgets. People forget fast in the Reach. Beer is one coin because I make it. Water is two because I have to buy it from them.
+- `topics·cb147d` combine: Dora's place. The only spot in Ironwater where the Combine men and the miners drink at the same time and nobody gets shot. Most nights.
+- `topics·b721d6` redmesa: Dora Wicks is a friend of Red Mesa. Quietly. She sends word when the Combine is coming.
+- `topics·bdcaee` hix: The Reach runs on things that used to belong to someone else. The land, the water, the gold. I sell picks to the men who dig the Combine's gold. I buy back what the Hollowfolk find in the canyons. I do not ask. Asking is how a storekeeper ends up in the ground.
+- `topics·07987f` any: Hix will buy anything and sell anything. Do not ask him where it came from. He would tell you, and then you would know.
+- `topics·c511bf` brann: The ore from down there is dark and heavy, heavier than it should be. When it goes in the fire it hums, a low note, like a held breath let out slow. The steel it makes is good. I do not like holding it. I have started sleeping with the forge door shut.
+- `topics·3c426b` combine: Deepcut is the Combine's mine, under the town. They keep digging deeper. The deeper they go, the richer the ore, and the fewer men come back up at the end of a shift.
+- `topics·8a0ac2`: Miners say you can hear something down in Deepcut, past the third level. A sound like singing. The Combine pays extra for that level.
+- `topics·1c7d06` redmesa: Deepcut is where our water went. They hit something down there and the springs on this side of the Reach all dropped a foot that same week.
+- `topics·4a18b2` hollow: They are digging toward what sleeps. We have told them. They laughed. The ground does not laugh.
+- `topics·aac348` ruby: My father built the first house on the mesa with his own hands, and I buried him under the last one. We are forty people, a well, a spring, and more horses than sense. The Combine has a deed that says the land is theirs. I have a rifle that says otherwise. So far the rifle is winning.
+- `topics·cc3cbd` redmesa: The Mesa is ours. Not the Combine's, not the Baron's. Ruby Carn holds it together with her bare hands and a lot of shouting.
+- `topics·07c5c3`: We ride, we herd, we keep our water. Nobody comes up the switchback without Lark seeing them first.
+- `topics·f53db6` combine: Red Mesa is a squatters' camp on Combine land. That is what the deed says. The deed has not yet persuaded Ruby Carn.
+- `topics·664949` ruby: Two summers ago they sent a surveyor with an escort. We sent him back on a wagon. Whole, that time. I wanted the Baron to know we could have done otherwise. He sent a lawyer next. I did not send the lawyer back at all. He stayed. He keeps our books now.
+- `topics·6ef97c` any: Ruby is not joking about the wagon. Ask about the surveyor.
+- `topics·d45d2c` lark: Ruby found me at six, alone in the canyon with a dead horse and no family. She brought me up to the Mesa, and I have never been lost since. I ride the rim every morning before the sun. I know every stone. If something moves out there, I see it first, and then everyone else does.
+- `topics·a45eb2` any: Lark rides the rim for Red Mesa. Ruby took her in as a child. She would die for Ruby, and Ruby knows it, and hates that she knows it.
+- `topics·3c4f52` ama: The big willow in Halwick, by the jetty. My father tied his boat to it, and I tied mine, and when I left for the jungle I put my hand on it and promised I would come back and tie up there again. That was eleven years ago. I trade cloth and steel now and I do well. I still have not gone back.
+- `topics·db817d` any: Ama is from the Vale. She asks every Vale face about that willow. Tell her it is still standing.
+- `topics·89fe98` zeli: Leaf tea, jungle mint, a bark the Moon sisters sell me, and something else I will not name. It keeps the fever off. Not always. More often than not. The Sun temple says only prayer keeps the fever off. The Sun temple drinks here when it thinks nobody is looking.
+- `topics·ea80ff` sun: Zeli's green drink keeps the fever away. The priests say it is faithless to say so, and then they send boys to fetch it.
+- `topics·ac62eb` moon: Zeli buys her bark from us. She is a good woman. She cares more for the sick than either temple does, and the Sun temple will not forgive her for it.
+- `topics·b5f737` sun: The fever comes with the rains and goes with the dry. This year it did not go. The priests say it is the god stirring. They say it like good news.
+- `topics·9fe397`: Half the river quarter has the fever now. The temple gives out bread and blessings. Zeli gives out her green drink. People recover from one of those.
+- `topics·82a6eb` moon: The fever is in the water. The water is warm where it should be cool. Something under the pyramid is heating it. Tahla has said so to the Sun temple. They did not listen.
+- `topics·d32630` kaya: The river divides Itzala. East bank is the Sun's, west bank is the Moon's. That was the bargain, three hundred years ago, when the temples stopped killing each other. I keep the bridges and I keep the bargain. Men may cross with leave. Thorn Sisters may not cross at all. I enforce that with this spear, and I have.
+- `topics·2fdd1f` moon: Warden Kaya holds the river for the Moon. She has kept the peace on the bridges for twelve years without drawing blood twice.
+- `topics·46ce76` sun: The Moon Warden. She thinks the river belongs to the Moon temple. The treaty says it belongs to no one. We disagree on what the treaty says.
+- `topics·ee8356` tahla: Under the pyramid, under the water, there is something old that sleeps. The Moon has sung it to sleep every night since before the city. We sing softly because it hears us. The Sun temple sings loudly, at noon, every day. I think they are trying to wake it. I think Ixmel knows exactly what she is doing.
+- `topics·5ed6f2` moon: Mother Tahla says the god under the pyramid can hear us. So we sing low. If she is wrong, nothing is lost. If she is right, the Sun temple is shouting at it.
+- `topics·5ac28c` sun: The Moon temple whispers. They always have. They say it is to keep something asleep. We say there is nothing to fear in the Sun's own god.
+- `topics·61c540` gorrum: Grael eat stone. Granite is the best of it, grey and sweet. Basalt is common food. Obsidian is for feasts. Out here in the ash, nothing grows, so we eat the mountain, a little at a time, and the mountain does not mind. Do you have any? Gorrum would trade well for granite.
+- `topics·02d125` east: Grael eat stone, outsider. The chief likes granite best. Bring him some and you will have a friend for life, and he will tell you so, loudly, more than once.
+- `topics·e21f7a` rokk: Rokk has never been past the ash. The sky here is red in the day and black at night. Travellers say outside the sky is blue and water falls from it and nobody dies. Rokk will go someday. Father says when Rokk is bigger. Rokk is already very big.
+- `topics·3ab65b` any: The chief's son wants to see the world. The chief wants him to stay. Most families have that argument somewhere.
+- `topics·787e13` voss: The Hydra hunts by the shaking. Footsteps, wagons, raised voices, it feels them through the rock. We learned that from the men we lost on the ash road. We walk soft and we talk low, and we light only one fire. That is why the company is still called the Last Ember. We were down to one fire, once.
+- `topics·9f1202` east: Voss's people walk like cats on the ash. They learned it the hard way. Listen to them about the road.
+- `topics·18583e` hollow: The ground listens everywhere. In the Reach too. The Combine stamps on it all day long.
+- `topics·d7a1e4` thrain: The great chain runs from the bellows down to the fire-pit, three hundred links, each one forged here. It works the bellows that feed the Deepforge. If it stops, the forge cools, and if the forge cools, Cragholm dies, because the forge is what keeps the Hydra from coming up the shaft. So, yes. Mind the chain.
+- `topics·7b3d6a` any: The Deepforge chain. Do not touch it, do not step on it, do not even look at it funny. Thrain would never forgive you.
+- `topics·50ea57` thrain: Grael hands are made for heat. Soft-skin hands are made for fine work. I need both. The Titan's armour needs rivets smaller than my thumb can set, and I have no apprentice with fingers that small. Come back when you are not so busy saving the world, and I will teach you a trade worth having.
+- `topics·895204` any: Thrain wants a soft-skin apprentice for the fine work. He has asked everyone who has come through the ash. None have stayed.
+- `topics·a67223` pell: Street lamps! Four of them, one at each corner of the green. With lamps lit all night, the risen would see we are awake and go elsewhere. I wrote it all out, with costs, and a drawing. The Warden wrote back: 'No.' One word. I am writing again. Five pages this time.
+- `topics·39d2f6` hollin: The mayor wants lamps on the green. He thinks lights will keep the dead off. The dead came up the lane last week with their own lantern. Nobody has told him.
+- `topics·fe7d4f`: Dobbin means well. He always means well. Lamps will not stop what walks here.
+- `topics·398a56` gubbins: It was my husband's desk. He sat by the window every evening and wrote up the mill accounts. Somebody keeps moving it to the wall. I come in the morning, and it is by the wall. I move it back. I have not told anyone who moves it. I think you can guess, and I would rather you did not say it out loud.
+- `topics·a3ee54` any: Mrs Gubbins moves her husband's desk back to the window every morning. Something moves it in the night. She does not ask for help, and nobody offers, because nobody knows what help would look like.
+- `topics·bc67be` granny: Gravebell. Pale blue, little bells, grows only where the dead were buried without the rite. Since the war it grows everywhere in the Vale. Boiled, it makes you sleep and never wake. Dried and burned, it keeps the risen away from a door for one night. I burn some on every doorstep in Hollin. I am running out.
+- `topics·5dd188` any: Granny Wenlow burns something blue on every doorstep at dusk. The risen do not come to those doors. Ask her what it is. She may tell you, if you ask properly.
+- `topics·cf6090` tam: I saw her once, close. I was coming back late from the mill and she was at the gate of the widow's cottage with her lantern held up, looking down the lane. She turned and looked at me. Her face was not wrong, that is the worst of it. It was just sad. I ran. I have bolted the door at dusk every night since.
+- `topics·73e76b` hollin: Everyone in Hollin bolts the door at sundown now. Even the mayor, who says there is nothing to be afraid of.
+- `topics·d33820` ada: There are lights out past the graves at night. Little ones, low down, like someone carrying a candle. My brother Bram followed one, two winters ago. We found his boots at the edge of the marsh. Granny says they are the dead looking for the way home. I think some of them are looking for company.
+- `topics·e6850e` hollin: Lights in the marsh past the graves. Do not follow them. Everyone in Hollin knows someone who did.
+- `topics·b71d7d` jory: Men from the hills, a dozen or so, come down every few weeks for grain and whatever else they can carry. They are not soldiers. They were farmers once, I think, before the war took their farms. Now they take ours. And at night the dead walk up the lane. I used to complain that nothing ever happened in Hollin.
+- `topics·fedea3` hollin: Hill raiders take our grain by day. The risen come by night. Between them there is not much left of Little Hollin to defend.
+- `topics·a1079d`: We have asked the Watch for help with the raiders. The Watch has its hands full in Halwick. So we bolt the doors.
+- `topics·17a056` haskett: I died in my own mill, in the autumn of the war. Fell from the loft. Broke my neck. And then I got up, the way you do, and went on grinding, because who else would? The flour I make now is not real, I know that. The loaf tastes of nothing. But the village still brings me grain every week, and I still grind it. It is the only thing I know how to do.
+- `topics·81c51b` hollin: Haskett the miller died years back and did not stop working. He is not like the others that walk. He does not hurt anyone. We bring him grain. It seems the decent thing.
+- `topics·2e910e`: Old Haskett is a ghost. A kind one. We do not talk about him to the Watch, and we would thank you not to either.
 - `topics·e80858` lines: I would not know about that. Ask someone who does.
 
 ### towns.js (1 lines)
