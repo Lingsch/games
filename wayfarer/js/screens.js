@@ -12,7 +12,7 @@ import { hgt, groundCol, WH } from './world.js';
 const mapImgs = {}; const mapFrame = () => { const q = (G.cell?.outdoor ? G.player : (G.cell?.backTo || G.player)); return q && q.x < -660 && q.z < -410 ? { k: 'f', x0: -1840, z0: -1600, s: 1200 } : mapFrame0(q); }; const mapFrame0 = q => q?.z < -410 ? { k: 'n', x0: -600, z0: -1600, s: 1200 } : q?.x < -410 ? { k: 'w', x0: -1840, z0: -720, s: 1440 } : { k: 'v', x0: -WH, z0: -WH, s: 800 };
 import { BUILDINGS } from './places.js';
 
-const VERSION = 'Build 12.3';
+const VERSION = 'Build 12.4';
 const SCH = { blast: 'Blasting', touch: 'Touch', shaping: 'Shaping', druid: 'Druidry', necro: 'Necromancy', lamp: 'Lamplight', illusion: 'Illusion', binding: 'Binding' }, SCH_IC = { blast: 'flame', touch: 'hand', shaping: 'rune', druid: 'paw', necro: 'skull', lamp: 'sun', illusion: 'eye', binding: 'knot' };
 const keepScroll = (c, fn) => { const b = c.querySelector('.body'), t = b ? b.scrollTop : 0; fn(); const nb = $('modal').querySelector('.body'); if (nb) nb.scrollTop = t; };
 const row = (ic, name, right, o = {}) => `<div class="row ${o.sel ? 'sel' : ''} ${o.off ? 'off' : ''}" data-a="${o.a || 'sel'}" data-id="${o.id ?? ''}" data-k="${o.k ?? ''}">${icon(ic, o.col ? `color:${o.col}` : '')}<span class="n">${esc(name)}${o.tags || ''}${o.sub ? `<small>${o.sub}</small>` : ''}</span><span class="v">${right || ''}</span></div>`;
@@ -160,6 +160,7 @@ function talk(e, page) {
     box.addEventListener('input', () => { const ws = box.value.toLowerCase().split(/\s+/).filter(w => w.length > 1), all = [...c.querySelectorAll('.chips button')], hit = all.filter(x => ws.some(w => x.textContent.toLowerCase().includes(w))); for (const x of all) x.style.display = !ws.length || !hit.length || hit.includes(x) ? '' : 'none'; });
     if (page?.said || matchMedia('(pointer: fine)').matches) setTimeout(() => { if (document.body.contains(box)) box.focus(); }, 30); } }
   open(c, { name: 'talk', low: true, onClose: () => { e.talking = false; } }); e.talking = true;
+  X.hlMount?.(c, { who: n.name, lines: lines.map(l => String(l).replace('{name}', S.name)), you: page?.you, li: page?.li, e });      // Build 12.4: Highlight (highlight.js)
 }
 X.talk = talk;
 function absolve(e) { const cost = Math.round(S.bounty * 1.2); if (!S.bounty) return talk(e, { lines: ['You owe the Watch nothing. Keep it that way.'] }); talk(e, { lines: [`The Warden will take ${cost} from me, and ask fewer questions than her guards would.`], opts: [{ t: `Pay ${cost}`, then: () => { if (S.gold < cost) { X.toast('Not enough coin.', 'warn'); return; } S.gold -= cost; Gm.clearCrime(); X.sfx?.('bell'); return { lines: ['It is done. Go and be better. Or at least quieter.'] }; } }, { t: 'Not today', then: () => null }] }); }

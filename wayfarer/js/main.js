@@ -99,6 +99,7 @@ import './talk5.js';
 import './farask.js';
 import './fartalk.js';
 import './lies.js';
+import './highlight.js';
 import './farfind.js';
 import './bow2.js';
 import './ruin.js';

@@ -1,0 +1,47 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 300,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "(async () => { wf.S.world.flags.tutDone=1; wf.S.quests.first={st:100}; const e = await H.go('marta', 12); if (!e) return 'NO MARTA'; wf.X.talk(e); await new Promise(r=>setTimeout(r,200)); const box=document.getElementById('saybox'); box.value='where are you from?'; box.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true})); await new Promise(r=>setTimeout(r,300)); return document.querySelector('#modal').innerText.slice(0,300); })()",
+   "wait": 300
+  },
+  {
+   "js": "(async () => { const b=[...document.querySelectorAll('#modal .chips button')].find(x=>x.textContent.trim()==='Highlight'); if(!b) return 'NO BUTTON'; b.click(); await new Promise(r=>setTimeout(r,100)); const ws=[...document.querySelectorAll('#modal p.say span[data-w]')]; const o={n:ws.length}; [2,3,7].forEach(i=>ws[i]?.click()); o.words=[2,3,7].map(i=>ws[i]?.textContent); o.btn=b.textContent; window.__hb=b; return JSON.stringify(o); })()",
+   "wait": 300,
+   "shot": "t181_hl.png"
+  },
+  {
+   "js": "(async () => { window.__hb.click(); await new Promise(r=>setTimeout(r,200)); const l=wf.S.talkLog; const r=l[l.length-1]; window.__hl={hl:r.hl, who:r.who, said:r.said}; return JSON.stringify(window.__hl); })()",
+   "expect": "window.__hl.hl && window.__hl.hl.length === 2"
+  },
+  {
+   "js": "(async () => { document.querySelector('#modal [data-a]') ; wf.X.talkLogCard(); await new Promise(r=>setTimeout(r,300)); return document.querySelector('#modal').innerText.slice(0,500); })()",
+   "wait": 300,
+   "shot": "t181_log.png",
+   "expect": "document.querySelector('#modal').innerText.includes('Highlighted')"
+  },
+  {
+   "js": "(async () => { const P = await import('/wayfarer/js/people.js'); return 1; })()"
+  },
+  {
+   "js": "T.errs()",
+   "expect": "T.errs().length === 0"
+  }
+ ]
+}

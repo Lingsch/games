@@ -4224,6 +4224,17 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `hardy·fb0acd` cold: You are cold. A fire would help, or a roof.
 - `hardy·243471`: You are freezing. Get to a fire.
 
+### highlight.js (9 lines)
+- `highlight·651b65`: , with a picture of a reply where he had marked 
+- `highlight·8523c8`: One is at sea
+- `highlight·9cfcfe`: check the log
+- `highlight·619d27`: Copy the log
+- `highlight·eba0ff`: Mark words that need an answer
+- `highlight·d052db`: Done highlighting
+- `highlight·18c26b`: (no question: from a button or a greeting)
+- `highlight·4076cd`: Tap the words that need an answer. Tap Done when finished.
+- `highlight·2146db`: ${n} marked. They are in the talk log, under Highlighted.
+
 ### homes.js (53 lines)
 - `homes·4856d1`: A house in town
 - `homes·4725e0`: Wallside House. Under the west wall, behind Hetta's. Two rooms, if you count the cupboard, which I do, for the price.
@@ -5337,7 +5348,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `talk3·1afd62`: That is no business of yours.
 - `talk3·c719cb`: I am not going to tell you. You have not earned so much as small talk from me.
 - `talk3·fa56d6`: Marked. It is in the talk log, under Missed.
-- `talk3·c88970`: Day ${r.d} | ${r.who} | ${r.flag ? 'MARKED' : r.miss ? 'NOT UNDERSTOOD' : 'ok'} | You: ${r.said} | Reply: ${r.reply}
+- `talk3·b2d1f3`: Day ${r.d} | ${r.who} | ${r.flag ? 'MARKED' : r.miss ? 'NOT UNDERSTOOD' : 'ok'} | You: ${r.said} | Reply: ${r.reply}${X.hlText?.(r) || ''}
 - `talk3·c0481e`: Copied. Paste it into a message.
 - `talk3·204c38`: Could not copy here.
 - `talk3·3db425`: Talk log cleared.
