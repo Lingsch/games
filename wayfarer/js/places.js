@@ -135,10 +135,10 @@ function building(key, name, x, z, yaw, o) {
   if (o.kit === undefined) { const k = KITLAND[landOf(x, z)]; if (k) o = { ...o, kit: k, seed: x * .37 + z * .11 }; }
   [x,z,yaw]=frontage(key,flat,x,z,yaw);
   const y = yOf(x, z), gb = new GB();
-  if(o.ward==='cragholm'&&!o.shell)plinth(gb,'cragholm',x,z,yaw,o.w,o.d,y-.12,hgt);
-  gb.push(x, y - .12, z, yaw); house(gb, o); gb.pop(); cell.group.add(gb.mesh(M.world));
+  if(o.ward==='cragholm'&&!o.shell){const pg=new GB();plinth(pg,'cragholm',x,z,yaw,o.w,o.d,y-.12,hgt);cell.group.add(pg.mesh(M.world));}      // the plinth is ground, kept apart from the house so art.js can swap the house alone
+  gb.push(x, y - .12, z, yaw); house(gb, o); gb.pop(); const bm = gb.mesh(M.world); cell.group.add(bm);
   cell.col.add({ x, z, hw: o.w / 2 + .25, hd: o.d / 2 + .25, yaw }); const s = Math.sin(yaw), c = Math.cos(yaw), dx = o.doorX ?? 0, fz = o.d / 2 + 1.0;
-  const door = { x: x + dx * c + fz * s, z: z - dx * s + fz * c, yaw }; const b = BUILDINGS[key] = { key, name, x, y, z, yaw, w: o.w, d: o.d, door, kind: o.kind || 'house', owner: o.owner, lock: o.lock || 0, o };
+  const door = { x: x + dx * c + fz * s, z: z - dx * s + fz * c, yaw }; const b = BUILDINGS[key] = { key, name, x, y, z, yaw, w: o.w, d: o.d, door, kind: o.kind || 'house', owner: o.owner, lock: o.lock || 0, o, mesh: bm };
   if (o.chimney !== false && o.smoke !== false) cell.emit.push({ x: x + (o.w * .28) * c, y: y + .5 + (o.h || 3) * (o.floors || 1) + o.d * .5 + 1.2, z: z - (o.w * .28) * s, t: 'smoke' });
   cell.objs.push({ kind: 'door', x: door.x - s * .55, y, z: door.z - c * .55, r: 1.9, to: 'in_' + key, name, b, lock: o.lock || 0, lockId: 'd_' + key, key: o.key, owner: o.owner, hours: o.hours });
   return b;
@@ -335,9 +335,9 @@ function buildCountry() {
   { const f = flat('tower'), gb = new GB(); gb.push(f.x, f.y - .2, f.z, 0);
     gb.cyl(3.4, 4.2, 13, 12, { p: [0, 6.5, 0], col: [0x9196a6, 0xd0d4de], tile: TILE.stone, uvS: .4 }); gb.cyl(4.2, 3.6, 1, 12, { p: [0, 13.4, 0], col: 0xb4b9c6 }); gb.cone(4.6, 6, 12, { p: [0, 16.9, 0], col: [0x4a2f7a, 0x7a5ac0], tile: TILE.shingle, uvS: .5, def: v => { if (v.y > 2) v.x += .7; } });
     gb.box(1.7, 2.5, .4, { p: [0, 1.25, 4.0], col: DARKW }); gb.plane(1.3, 2.15, { p: [0, 1.1, 4.22], col: 0x7a5ac0, tile: TILE.door, uvFit: 1 }); for (const [a, y] of [[.9, 5], [2.4, 8.5], [4.1, 6], [5.4, 10.5]]) { gb.push(Math.sin(a) * 3.75, y, Math.cos(a) * 3.75, a); gb.box(1.0, 1.3, .2, { col: DARKW }); gb.plane(.8, 1.1, { p: [0, 0, .11], col: 0xfff0c0, tile: TILE.window, uvFit: 1, glow: 1 }); gb.pop(); }
-    towerBands(gb); gb.ico(.5, 1, { p: [.7, 20.2, 0], col: 0xff9040, glow: 1 }); gb.pop(); cell.group.add(gb.mesh(M.world)); cell.col.add({ x: f.x, z: f.z, r: 4.1 });
+    towerBands(gb); gb.ico(.5, 1, { p: [.7, 20.2, 0], col: 0xff9040, glow: 1 }); gb.pop(); const tm = gb.mesh(M.world); cell.group.add(tm); cell.col.add({ x: f.x, z: f.z, r: 4.1 });
     cell.spots.tower = { x: f.x, z: f.z };
-    BUILDINGS.tower = { key: 'tower', name: "Harron's Tower", x: f.x, y: f.y, z: f.z, yaw: 0, w: 7, d: 7, door: { x: f.x, z: f.z + 5.4, yaw: 0 }, kind: 'tower', owner: 'corwin' };
+    BUILDINGS.tower = { key: 'tower', name: "Harron's Tower", x: f.x, y: f.y, z: f.z, yaw: 0, w: 7, d: 7, door: { x: f.x, z: f.z + 5.4, yaw: 0 }, kind: 'tower', owner: 'corwin', mesh: tm, artY: f.y - .2 };
     cell.objs.push({ kind: 'door', x: f.x, y: f.y, z: f.z + 4.8, r: 2, to: 'in_tower', name: "Harron's Tower", b: BUILDINGS.tower, owner: 'corwin', lock: 0, lockId: 'd_tower' }); }
   // the Gilt camp in the east hills
   { const f = flat('raid'); for (let i = 0; i < 22; i++) { const a = i / 22 * TAU; if (Math.abs(a - 4.2) < .25) continue; const x = f.x + Math.sin(a) * 17, z = f.z + Math.cos(a) * 17; stat(g => { for (let k = -2; k <= 2; k++) g.cyl(.2, .24, 3.2 + (k & 1) * .3, 5, { p: [k * .95, 1.6, 0], col: WOOD, tile: TILE.bark, uvS: .6 }), g.cone(.2, .5, 5, { p: [k * .95, 3.4 + (k & 1) * .3, 0], col: 0xb8824a }); }, x, z, a, { hw: 2.5, hd: .3 }); }

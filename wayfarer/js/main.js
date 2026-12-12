@@ -115,6 +115,7 @@ import './talk2.js';
 import './fallen.js';
 import './cheats.js';
 import './audio.js';
+import './art.js';      // Rod's modelled art over the drawn world: imported last, so it is set down after everything else
 
 const fade = $('fade');
 let shown = 0, frames = 0, last = performance.now(), fpsN = 0, fpsT = 0;

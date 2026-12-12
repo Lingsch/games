@@ -1,0 +1,177 @@
+// Wayfarer: the modelled art from Rod's art handoff 13, worn over the drawn world.
+// Nothing about a building changes but how it looks: its walls (collision), door, owner, lock and save data stay as
+// places.js made them. Near the player its drawn shell is hidden and the modelled one shown: the light "distance"
+// model a way off, the full one close by. Far off, and whenever something else is drawn over the old shell (a ruined
+// Vale, a house on fire, burned Gullsend), the drawn shell comes back so nothing floats or pokes through.
+// Small things (courtyard trades, home yards, market goods, Far Lands trades) are set down once per place, clear of
+// doors, streets and anything else, and drawn only near the player. Files load a few at a time, nearest first, and
+// are let go again once the player is well away, so a phone only ever holds what is around it.
+import * as THREE from './three.js';
+import { GLTFLoader } from './gltf/GLTFLoader.js';
+import { MeshoptDecoder } from './gltf/meshopt_decoder.module.js';
+import { G, S, X, hash2 } from './core.js';
+import { SALT } from './saltplaces.js';
+import { toonMat } from './toon.js';
+import { BUILDINGS } from './places.js';
+import { flat, landOf, roadDist } from './world.js';
+import { ART_B, ART_G } from './artlist.js';
+
+const BASE = new URL('../art/', import.meta.url).href;
+export const artOn = () => S.opts?.art !== false;
+let MAT = null;      // one cel material for all of it: colour per vertex, and alpha marks what glows at night
+const mat = () => MAT || (MAT = toonMat({ fx: 1, band: .12, soft: .03, side: THREE.DoubleSide }));
+const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
+
+// how far each kind reaches, by the Sharpness setting (low, medium, high); phones get the medium step a little shorter
+const REACH = () => { const q = G.quality ?? 1, t = G.touch;
+  return { hd: [0, t ? 30 : 45, t ? 55 : 80][q], hdMax: [0, t ? 4 : 8, t ? 7 : 14][q], d: [170, 240, 320][q], p: [50, t ? 65 : 85, 115][q] }; };
+
+// ---------- files: one load per file, shared by everything that uses it ----------
+const FILES = new Map();      // url -> { st, tpl, users, idle, err }
+let busy = 0;
+function file(f) { let e = FILES.get(f); if (!e) FILES.set(f, e = { f, st: 'idle', tpl: null, users: 0, idle: 0, want: Infinity }); return e; }
+function pump() { const max = G.touch ? 2 : 3; if (busy >= max) return;
+  const q = [...FILES.values()].filter(e => e.st === 'idle' && e.want < Infinity).sort((a, b) => a.want - b.want);
+  for (const e of q.slice(0, max - busy)) { e.st = 'load'; busy++;
+    loader.load(BASE + e.f, g => { busy--; e.tpl = prep(g.scene); e.st = 'ok'; }, undefined, err => { busy--; e.st = 'err'; e.err = String(err?.message || err); (window.wfArtErrors = window.wfArtErrors || []).push(e.f + ': ' + e.err); }); } }
+// the cel material in place of the file's, and the glow (vertex alpha) moved where the cel shader looks for it
+// (the cel shader takes a three-part colour, so the fourth part is read off here and the colour cut to three)
+function prep(root) { root.traverse(o => { if (!o.isMesh) return; const g = o.geometry, c = g.getAttribute('color');
+    if (c && c.itemSize === 4) { const n = c.count, fx = new Float32Array(n * 3), rgb = new Uint8Array(n * 3);
+      for (let i = 0; i < n; i++) { fx[i * 3] = -1; fx[i * 3 + 2] = c.getW(i) > .5 ? 1 : 0; rgb[i * 3] = Math.round(c.getX(i) * 255); rgb[i * 3 + 1] = Math.round(c.getY(i) * 255); rgb[i * 3 + 2] = Math.round(c.getZ(i) * 255); }
+      g.setAttribute('color', new THREE.BufferAttribute(rgb, 3, true)); g.setAttribute('aFx', new THREE.BufferAttribute(fx, 3)); }
+    o.material = mat(); o.castShadow = o.receiveShadow = false; o.matrixAutoUpdate = false; o.updateMatrix(); });
+  root.matrixAutoUpdate = false; root.updateMatrix(); return root; }
+function drop(e) { e.tpl?.traverse(o => o.isMesh && o.geometry.dispose()); e.tpl = null; e.st = 'idle'; }
+function tris(o) { let n = 0; o?.traverse(m => { if (m.isMesh) n += (m.geometry.index ? m.geometry.index.count : m.geometry.getAttribute('position').count) / 3; }); return n; }
+
+// ---------- slots: one place where a model may be shown ----------
+// { key, x, z, holder, files: [near, far] or [one], hide(on), skip(), cur, inst }
+const SLOTS = new Set();
+function show(s, f) { if (s.cur === f) return; if (s.inst) { s.holder.remove(s.inst); file(s.cur).users--; file(s.cur).idle = 0; s.inst = null; }
+  s.cur = f; if (f) { const e = file(f); s.inst = e.tpl.clone(); s.holder.add(s.inst); s.holder.updateMatrixWorld(true); e.users++; }
+  s.hide?.(!!f); }
+function decide(s, d, R, hdOK) {
+  if (!artOn() || s.skip?.()) return null;
+  if (s.files.length === 1) return d < R.p || (s.cur && d < R.p + 15) ? s.files[0] : null;
+  const [hd, far] = s.files;
+  if (hdOK && (d < R.hd || (s.cur === hd && d < R.hd + 10))) return hd;
+  return d < R.d || (s.cur && d < R.d + 40) ? far : null;
+}
+let tA = 0;
+function tick(dt) {
+  if ((tA -= dt) > 0) return; tA = .25; const c = G.cell, p = G.player; if (!c || !p) return;
+  { const v = G.cells.vale; if (v && !v._artSet && v.objs?.length) { v._artSet = 1; setupVale(v); } }
+  const R = REACH(), list = [];
+  const inside = !c.outdoor && !c.far;      // indoors or underground: the world outside keeps what it has, ready for the way out
+  for (const s of [...SLOTS]) { if (G.cells[s.cell.id] !== s.cell) { show(s, null); SLOTS.delete(s); continue; }
+    if (s.cell !== c && inside) { if (s.cur) file(s.cur).want = 0; continue; } list.push([s, s.cell === c ? Math.hypot(s.x - p.x, s.z - p.z) : Infinity]); }
+  list.sort((a, b) => a[1] - b[1]); let hdN = 0;
+  for (const e of FILES.values()) if (!(inside && e.users > 0)) e.want = Infinity;
+  for (const [s, d] of list) {
+    const hdOK = s.files.length === 2 && hdN < R.hdMax, w = decide(s, d, R, hdOK); if (w === s.files[0] && s.files.length === 2) hdN++;
+    if (!w) { show(s, null); continue; }
+    const e = file(w); e.want = Math.min(e.want, d);
+    if (e.st === 'ok') show(s, w);
+    else if (s.files.length === 2 && w === s.files[0]) { const f = file(s.files[1]); f.want = Math.min(f.want, d - 1); if (f.st === 'ok' && !s.cur) show(s, s.files[1]); }      // the far model while the near one comes
+    else if (e.st === 'err') show(s, null);
+  }
+  pump();
+  for (const e of FILES.values()) if (e.st === 'ok' && e.users <= 0 && e.want === Infinity && (e.idle += .25) > 20) drop(e);      // let go of what nobody near needs
+}
+{ const t0 = X.questTick; X.questTick = dt => { t0?.(dt); try { tick(dt); } catch (e) { (window.wfArtErrors = window.wfArtErrors || []).push(String(e?.stack || e)); } }; }
+
+// ---------- buildings ----------
+const ruined = () => !!X.ruinTest?.built?.();
+const burnedGull = () => !!S.world?.flags?.gullBurned;
+function buildingSlot(b, cell) {
+  const holder = new THREE.Group(); holder.position.set(b.x, b.artY ?? b.y - .12, b.z); holder.rotation.y = b.yaw || 0; holder.matrixAutoUpdate = false; holder.updateMatrix(); cell.group.add(holder);
+  const land = landOf(b.x, b.z);
+  const s = { key: b.key, b, cell, x: b.x, z: b.z, holder, files: ['b/' + b.key + '.glb', 'd/' + b.key + '.glb'],
+    hide: on => { if (b.mesh) b.mesh.visible = !on; },
+    skip: () => (b._char && b._char.visible) || (land === 'vale' && ruined()) || (b.key.startsWith('gull') && burnedGull()) };
+  SLOTS.add(s); b._art = s; return s;
+}
+// the mill wheel turns: its model hangs where the art puts the axle (1.72 above the mill's base) and copies the drawn
+// wheel's turn every frame; the drawn wheel's own shape is hidden by drawing none of it
+function wheelSlot(cell) { const w = cell.millWheel, mill = BUILDINGS.mill; if (!w || !mill) return;
+  const holder = new THREE.Group(); holder.rotation.order = 'YXZ'; holder.position.set(w.position.x, (mill.artY ?? mill.y - .12) + 1.72, w.position.z); holder.rotation.y = w.rotation.y; cell.group.add(holder);
+  const n = w.geometry.drawRange.count;
+  SLOTS.add({ key: 'wheel', cell, x: mill.x, z: mill.z, holder, files: ['b/wheel.glb', 'd/wheel.glb'], hide: on => w.geometry.setDrawRange(0, on ? 0 : n), skip: () => mill._art?.skip?.() });
+  { const t0 = X.questTick; X.questTick = dt => { t0?.(dt); if (holder.children.length && holder.parent) holder.rotation.x = w.rotation.x; }; } }
+
+// ---------- small things: where each group goes ----------
+const R2 = (lx, lz, yaw) => { const s = Math.sin(yaw), c = Math.cos(yaw); return [lx * c + lz * s, -lx * s + lz * c]; };
+function clearAt(cell, x, z, r, near) {
+  const q = { x, z }; if (cell.col.resolve(q, r)) return false;
+  for (const o of cell.objs) if (Math.hypot(o.x - x, o.z - z) < (o.kind === 'door' ? 3.6 : 2.2) + r * .5) return false;
+  for (const b of near) { const [lx, lz] = R2(x - b.x, z - b.z, -(b.yaw || 0)); if (Math.abs(lx) < b.w / 2 + r + .8 && Math.abs(lz) < b.d / 2 + r + (lz > 0 ? 2.2 : .8)) return false; }
+  for (const k of cell.brk || []) if (Math.hypot(k.x - x, k.z - z) < 1.6 + r) return false;
+  if (roadDist && cell.outdoor && (roadDist(x, z) ?? 99) < 2.2 + r) return false;
+  const y0 = cell.hgt(x, z); if (y0 < .7) return false;
+  for (const [dx, dz] of [[r, 0], [-r, 0], [0, r], [0, -r]]) if (Math.abs(cell.hgt(x + dx, z + dz) - y0) > .45) return false;
+  return true;
+}
+// three pieces about a centre, turned to face the same way as the house (or the square's middle)
+const LAYOUT = [[-1, -.35], [1, -.25], [0, .85]];
+function place(cell, g, at, yaw) {
+  const items = g.items, out = []; let k = 0;
+  for (const it of items) { const [mn, mx] = it.b, w = mx[0] - mn[0], dd = mx[2] - mn[2], o = items.length === 1 ? [0, 0] : LAYOUT[k++ % 3], sp = items.length === 1 ? 0 : 1.05;
+    const [ox, oz] = R2(o[0] * sp * Math.max(1, w * .6), o[1] * sp * Math.max(1, dd * .7), yaw), x = at.x + ox, z = at.z + oz, ry = yaw + (hash2(x, z, 3) - .5) * .5;
+    out.push({ f: it.f, x, y: cell.hgt(x, z) - .02, z, yaw: ry, r: Math.max(.25, Math.min(w, dd) * .42), low: mx[1] < 1.2 }); }
+  return out;
+}
+function spotNearBuilding(cell, b, rad) { const near = Object.values(BUILDINGS).filter(o => o.w && Math.hypot(o.x - b.x, o.z - b.z) < 40);
+  const W = b.w / 2 + rad + 1.4, D = b.d / 2 + rad + 1.4;
+  const tries = [[0, -D], [-W, -b.d * .2], [W, -b.d * .2], [-W, b.d * .2], [W, b.d * .2], [-b.w * .3, -D], [b.w * .3, -D], [-W - 1.2, 0], [W + 1.2, 0], [0, -D - 1.5], [-W, b.d / 2 + rad + 1.2], [W, b.d / 2 + rad + 1.2], [-W - 2.5, -b.d * .3], [W + 2.5, -b.d * .3], [-b.w * .3, -D - 2.5], [b.w * .3, -D - 2.5], [-W - 2.5, b.d * .3], [W + 2.5, b.d * .3]];
+  for (const [lx, lz] of tries) { const [ox, oz] = R2(lx, lz, b.yaw || 0), x = b.x + ox, z = b.z + oz; if (clearAt(cell, x, z, rad, near)) return { x, z, yaw: (b.yaw || 0) + (lz < -b.d / 2 ? Math.PI : lx < 0 ? -Math.PI / 2 : lx > 0 ? Math.PI / 2 : 0) }; }
+  return null; }
+function spotInFlat(cell, f, rad) { const near = Object.values(BUILDINGS).filter(o => o.w && Math.hypot(o.x - f.x, o.z - f.z) < f.r + 30);
+  for (const k of [.5, .65, .35, .8]) for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2 + .4, x = f.x + Math.sin(a) * f.r * k, z = f.z + Math.cos(a) * f.r * k;
+    if (clearAt(cell, x, z, rad, near)) return { x, z, yaw: a + Math.PI }; }
+  return null; }
+const SKIPPED = [];      // groups with no clear ground found: listed for the build note, never forced in
+function propSlot(cell, it) {
+  const holder = new THREE.Group(); holder.position.set(it.x, it.y, it.z); holder.rotation.y = it.yaw; holder.matrixAutoUpdate = false; holder.updateMatrix(); cell.group.add(holder);
+  const col = cell.col.add({ x: it.x, z: it.z, r: it.r, low: it.low });
+  const s = { key: it.f, cell, x: it.x, z: it.z, holder, files: [it.f], col, hide: () => {}, skip: () => false };
+  SLOTS.add(s); return s; }
+const PLACED = [];
+function setGroup(cell, g, spot) { if (!spot) { SKIPPED.push(g.site + (g.yard ? ' ' + g.yard : '')); return; }
+  for (const it of place(cell, g, spot, spot.yaw)) { propSlot(cell, it); PLACED.push([g.site, it.f, +it.x.toFixed(1), +it.z.toFixed(1)]); } }
+
+// market goods sit on the stalls that are already there, one display to a stall (Mabel's bread stall keeps its loaves)
+function markets(cell) { const g = s => ART_G.find(x => x.k === 'market' && x.site === s), on = (it, x, z, yaw, top) => propSlot(cell, { f: it.f, x, y: cell.hgt(x, z) - .04 + top, z, yaw, r: 0, low: true });
+  const hw = g('Halwick'), hf = f => hw?.items.find(i => i.f.endsWith('/' + f + '.glb'));
+  if (hw) for (const [f, x, z, yaw] of [['fruit', -8, 8.5, -.6], ['honey', 8.5, -8, 2.5], ['bread', -9, -7, .7]]) { const it = hf(f); if (it) on(it, x, z, yaw, .82); }
+  const sm = g('Saltmarrow'), cx = SALT.x, cz = SALT.z;
+  if (sm && cx != null) { const sf = f => sm.items.find(i => i.f.endsWith('/' + f + '.glb'));
+    for (const [f, dx, dz, yaw] of [['fish', -10, -12, .4], ['pots', 11, -13, -.5], ['cloth', 12, 12, 2.6]]) { const it = sf(f); if (it) on(it, cx + dx, cz + dz, yaw, .94); } } }
+
+// ---------- the outdoor world: once it is wholly built (the wards and Cragholm come after places.js's EXTRA list) ----------
+function setupVale(cell) {
+  for (const k in BUILDINGS) { const b = BUILDINGS[k]; if (ART_B[k] && b.mesh) buildingSlot(b, cell); }
+  wheelSlot(cell);
+  try { markets(cell); } catch (e) { SKIPPED.push('markets: ' + e.message); }
+  for (const g of ART_G) {
+    if (g.k !== 'court' && g.k !== 'yard') continue; const [t, id] = g.host.split(':'), rad = g.items.length === 1 ? 1.6 : 2.3;
+    if (t === 'b') { const b = BUILDINGS[id]; setGroup(cell, g, b ? spotNearBuilding(cell, b, rad) : null); }
+    else { const f = flat(id); setGroup(cell, g, f ? spotInFlat(cell, f, rad) : null); }
+  }
+}
+// the market square at the middle of every Far Lands capital keeps its trades
+{ const b0 = X.buildCell; X.buildCell = id => { const c = b0?.(id) ?? null; try { if (c?.far) farTrades(c); } catch (e) { SKIPPED.push('far ' + id + ': ' + e.message); } return c; }; }
+let PLANS = null; import('./streets.js').then(m => PLANS = m.plans);
+function farTrades(c) { const L = c.far, g = ART_G.find(x => x.k === 'far' && x.zone === L.zone), pl = PLANS?.[L.zone]; if (!g || !pl?.commons) return;
+  const [ox, oz, rr] = pl.commons; let k = 0;
+  for (const it of g.items) { const [mn, mx] = it.b; let done = false;
+    for (let t = 0; t < 10 && !done; t++) { const a = (k * 2.1 + t * .63 + (L.seed % 7)) , r = rr * (.55 + (t % 3) * .12), x = ox + Math.sin(a) * r, z = oz + Math.cos(a) * r;
+      const q = { x, z }, rad = Math.max(.3, Math.min(mx[0] - mn[0], mx[2] - mn[2]) * .42);
+      if (c.col.resolve(q, rad + .4) || c.objs.some(o => Math.hypot(o.x - x, o.z - z) < 2.6)) continue;
+      propSlot(c, { f: it.f, x, y: c.hgt(x, z) - .02, z, yaw: Math.atan2(ox - x, oz - z), r: rad, low: mx[1] < 1.2 }); done = true; }
+    if (!done) SKIPPED.push('far ' + L.zone + ' ' + it.n); k++; } }
+
+X.artSync = () => { tA = 0; for (const s of SLOTS) if (s.col) s.col.off = !artOn(); tick(0); };
+X.artTest = { SLOTS, FILES, REACH, SKIPPED, PLACED, tris, decide, artOn,
+  shown: () => [...SLOTS].filter(s => s.cur).map(s => [s.key, s.cur]),
+  stats: () => { let t = 0, n = 0; for (const s of SLOTS) if (s.inst) { t += tris(s.inst); n++; } return { shown: n, tris: Math.round(t), files: [...FILES.values()].filter(e => e.st === 'ok').length, loading: busy, errs: (window.wfArtErrors || []).slice(0, 5) }; } };
