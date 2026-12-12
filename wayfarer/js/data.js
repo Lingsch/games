@@ -537,6 +537,19 @@ Object.assign(SKILLS, {
 });
 for (const k of ['unarmed', 'unarmored', 'armorer']) if (!SKILL_KEYS.includes(k)) SKILL_KEYS.push(k);
 
+// ---------- Build 15.0: survival skills of their own (survive.js) ----------
+Object.assign(SKILLS, {
+  merc: { n: 'Mercantile', g: 'Survival', d: 'Buying and selling: knowing what a thing is worth, and what the other one thinks it is worth.', perks: ['Better prices', 'Sell stolen goods to any merchant', 'A tenth more for what you sell', 'Never pay much over the odds'] },
+  tongues: { n: 'Tongues', g: 'Survival', d: 'The Varr tongue, the old Grael stone-speech, Sallow hand-sign, and the noises beasts make to each other.', perks: ['Beasts that hear you speak are slower to attack', 'Varr, Grael and Sallow warm to you', 'Beasts weaker than you leave you be', 'The dead and the spirits stop to listen'] },
+  climb: { n: 'Climbing', g: 'Survival', d: 'Up cliffs and steep ground that would turn back anyone else.', perks: ['Climbing tires you less', 'Climb faster', 'Climb nearly anything', 'Climbing costs almost nothing'] },
+  swim: { n: 'Swimming', g: 'Survival', d: 'Swimming, holding your breath, and diving for what the water keeps.', perks: ['Swim half again as fast', 'Hold your breath twice as long', 'Find more on the bottom', 'Swimming does not tire you'] },
+  ride: { n: 'Riding', g: 'Survival', d: 'Horses, and anything else that will carry you.', perks: ['Your mount is a tenth faster', 'Your mount tires less', 'Strike from the saddle with no penalty', 'Your mount a fifth faster again'] },
+  boat: { n: 'Boating', g: 'Survival', d: 'Sail, oar and tiller.', perks: ['Turn the boat faster', 'A tenth more speed from any wind', 'Sail into the wind with little loss', 'A fifth more speed again'] },
+  hunt: { n: 'Hunting', g: 'Survival', d: 'Tracking, killing cleanly, and taking what a beast leaves.', perks: ['More meat and hide from a kill', 'Beasts hit a tenth harder by you', 'Beasts do not notice you as far off', 'Twice the meat and hide'] },
+});
+for (const k of ['merc', 'tongues', 'climb', 'swim', 'ride', 'boat', 'hunt']) if (!SKILL_KEYS.includes(k)) SKILL_KEYS.push(k);
+Object.assign(SKILLS.speech, { d: 'Persuade, flatter, bribe and lie: how people feel about you, and what they will tell you.', perks: ['People warm to you sooner', 'Your lies are harder to see through', 'Talk your way out of an arrest', 'People tell you more'] });
+
 // ---------- Build 13.3: the three new schools, and every school's spells (spellbook.js) ----------
 import { addSpellbook } from './spellbook.js';
 addSpellbook({ SKILLS, SKILL_KEYS, SPELLS, TIER_NEED, CALLINGS, EFFECTS, ITEMS, LOOT });

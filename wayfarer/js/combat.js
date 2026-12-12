@@ -19,7 +19,7 @@ export function hostile(a, b) {
   if (a === b || a.dead || b.dead || a.yielded || b.yielded || fxHas(a, 'calm')) return false; if (a.t !== 'pc' && fxHas(a, 'frenzy')) return true; const ta = a.team, tb = b.team, p = P();
   if (ta === 'summon') return tb !== 'pc' && tb !== 'summon' && !b.brawl && (b.hostilePC || (AGGRO[tb] && !disguised(b)) || b === p.lastHit);
   if (tb === 'summon') return !a.brawl && (hostile(a, p) || !!AGGRO[ta]);
-  if (tb === 'pc') return !!a.hostilePC || (AGGRO[ta] && !disguised(a));
+  if (tb === 'pc') return !!a.hostilePC || (AGGRO[ta] && !disguised(a) && !X.leaveBe?.(a));
   if (ta === 'pc') return !!b.hostilePC || !!AGGRO[tb];
   if (ta === 'law' || ta === 'free') return !!AGGRO[tb] && (a.npc?.fight || false) && !(tb === 'choir' && !b.hostilePC && !b.revealed);
   if (AGGRO[ta]) return (tb === 'law' || tb === 'free') && ta !== 'choir' && (ta !== 'beast' || b.t === 'npc');
@@ -37,7 +37,7 @@ export function perceives(e, t) { if (S.cheat?.ghost && t === P() && !(e.ai?.tgt
   if (e.dead || e.asleep || fxHas(e, 'hold')) return false; const dx = t.x - e.x, dz = t.z - e.z, d = Math.hypot(dx, dz); let range = e.def?.aggro || (e.t === 'npc' ? 24 : e.def?.ai === 'timid' ? 13 : 17); if (e.distractT > G.time) range *= .4; if (fxHas(e, 'blind')) range *= .3;
   if (t === P()) { let k = .4 + .6 * Math.min(1, lightAt(t)); const sp = t.an.speed;
     if (t.sneak) { k *= 1 - R.sk('sneak') * .0056; if (sp < .3) k *= .68; else if (sp > 3 && !R.hasPerk('sneak', 3)) k *= 1.5; }
-    if (fxHas(t, 'invis')) k *= .1; if (t.barrel) k *= sp < .25 ? 0 : .45; const ak = R.armorKinds(); if (!R.hasPerk('sneak', 2)) k *= 1 + ak.heavy * .07; k *= X.noiseK?.() ?? 1; range *= k;      // nobody looks twice at a barrel standing still
+    if (fxHas(t, 'invis')) k *= .1; if (t.barrel) k *= sp < .25 ? 0 : .45; const ak = R.armorKinds(); if (!R.hasPerk('sneak', 2)) k *= 1 + ak.heavy * .07; k *= (X.noiseK?.() ?? 1) * (X.seenBy?.(e) ?? 1); range *= k;      // nobody looks twice at a barrel standing still
     const noise = fxHas(t, 'muffle') || (t.sneak && R.hasPerk('sneak', 2)) ? 0 : sp > 5.6 ? 9 : sp > 1 ? (t.sneak ? 2 : 5) : t.act && !t.sneak ? 6 : 0; if (d < noise) return true; }
   if (d > range) return false; if ((d > 1.8 || (t === P() && t.sneak)) && Math.abs(angDiff(e.yaw, Math.atan2(dx, dz))) > 1.8) return false;      // a creeper behind you is not seen, however close
   return !G.cell.col.blocked(e.x, e.z, t.x, t.z);

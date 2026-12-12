@@ -129,12 +129,12 @@ function updatePlayer(dt) {
   p.stun = Math.max(0, (p.stun || 0) - dt); const held = p.fx.some(f => f.id === 'hold') || p.stun > 0;
   let mx = I.mx, my = I.my; if (G.cut) { mx = my = 0; I.jumpTap = false; } if (p.seat) { if (Math.hypot(mx, my) > .3 || I.jumpTap) { X.stand?.(); I.jumpTap = false; } else { mx = my = 0; p.x = p.seat.x; p.z = p.seat.z; p.yaw = p.seat.yaw; p.vx = p.vz = 0; } } if (G.crow) { G.crow.mx = mx; G.crow.flap = G.crow.flap || !!I.jumpTap; mx = my = 0; I.jumpTap = false; } const mag = Math.min(1, Math.hypot(mx, my)); if (mag > 1e-3) { mx /= Math.max(1, Math.hypot(I.mx, I.my)); my /= Math.max(1, Math.hypot(I.mx, I.my)); }
   const a = G.camYaw, dx = -Math.sin(a) * my + Math.cos(a) * mx, dz = -Math.cos(a) * my - Math.sin(a) * mx, enc = R.carried() > R.carryMax(), ath = R.sk('athletics');
-  if (I.sneakTap && !p.swim && !p.ride) { p.sneak = !p.sneak; X.sfx?.('ui'); } if (p.swim || p.ride) p.sneak = false;
+  if (I.sneakTap && !p.swim && !p.ride) { p.sneak = !p.sneak; X.sfx?.('ui'); } if (p.swim || p.ride) p.sneak = false; if (I.sneakTap && p.swim) p.dive = !p.dive; if (!p.swim) p.dive = false;      // Build 15.0: sneak while swimming dives
   const sprint = !p.ride && I.sprint && mag > .5 && p.st > 1 && !enc && !p.sneak && !p.blocking && !p.act && !p.aim && p.grounded;
-  let spd = p.swim ? (2.3 + ath * .02) * (R.hasPerk('athletics', 2) ? 1.7 : 1) : p.sneak ? 1.9 + R.sk('sneak') * .014 : sprint ? 6.9 + ath * .022 : 4.5 + ath * .012;
+  let spd = p.swim ? (2.3 + R.sk('swim') * .025) * (R.hasPerk('swim', 1) ? 1.5 : 1) : p.sneak ? 1.9 + R.sk('sneak') * .014 : sprint ? 6.9 + ath * .022 : 4.5 + ath * .012;
   spd *= Math.max(.3, mag) * (p.swim ? 1 : 1 + (R.at('spd') - 40) * .004) * (X.moveK?.(p) ?? 1); if (p.blocking) spd *= .5; if (p.act?.slow) spd *= p.act.slow; if (p.aim > 0) spd *= .45; if (enc) spd = Math.min(spd, 1.3); spd *= (1 - Math.min(.8, R.fxSum(p.fx, 'slow') / 100)) * (1 + R.fxP('swift') / 100) * (S.cheat?.fast ? 3 : 1);
   if (p.barrel) spd = Math.min(spd, 1.7);      // a barrel shuffles
-  if (p.ride) spd = (I.sprint && mag > .5 ? (p.ride.def?.gallop || 10.4) : (p.ride.def?.trot || 6)) * Math.max(.3, mag);      // his legs, not yours: your load and your wind do not come into it
+  if (p.ride) spd = (I.sprint && mag > .5 ? (p.ride.def?.gallop || 10.4) : (p.ride.def?.trot || 6)) * Math.max(.3, mag) * (X.rideK?.() ?? 1);      // his legs, not yours: your load and your wind do not come into it
   if (held || G.fishing || p.boat) spd = 0; if (p.act?.roll) { spd = 7.2; } if (p.float && !p.grounded && !p.swim) spd = (4.5 + ath * .012) * Math.max(.3, mag) * (p.float === 2 ? (I.sprint ? 2.6 : 1.9) : .8);      // Build 13.3: levitating drifts; flying is quick
   const tx = p.act?.roll ? Math.sin(p.yaw + (p.act.off || 0)) * spd : dx * spd, tz = p.act?.roll ? Math.cos(p.yaw + (p.act.off || 0)) * spd : dz * spd, k = p.grounded || p.swim || p.float ? 14 : 3; if (!p.glide) { p.vx = damp(p.vx, tx, k, dt); p.vz = damp(p.vz, tz, k, dt); }
   if (mag > .05 && !held && !p.act?.swing && !p.act?.roll && !p.aim && !(G.lockOn && (p.blocking || G.combatT > 0))) p.yaw += angDiff(p.yaw, Math.atan2(dx, dz)) * Math.min(1, dt * (p.ride ? 5 : p.glide ? 2.2 : 13));
@@ -144,11 +144,11 @@ function updatePlayer(dt) {
   // step, with the ground, walls and water all having a say
   const ox = p.x, oz = p.z, oh = c.hgt(ox, oz); p.x += p.vx * dt; p.z += p.vz * dt; if (!((p.glide || p.float) && p.y - oh > 11)) c.col.resolve(p, p.ride ? .6 : p.r, p.y);      // high on the glider you are over the roofs
   let gh = p.boat ? (c.water ?? 0) + .25 + (c.boat?.bob || 0) + (c.boat?.deck || 0) : c.hgt(p.x, p.z); const step = Math.hypot(p.x - ox, p.z - oz);
-  if (c.outdoor && p.grounded && step > 1e-4 && (gh - oh) / step > 1.35 && gh - p.y > .3) { p.x = ox; p.z = oz; gh = oh; p.vx *= .2; p.vz *= .2; }
+  p.climbing = false; if (c.outdoor && p.grounded && step > 1e-4 && (gh - oh) / step > 1.35 && gh - p.y > .3 && !X.climb?.(p, I, gh - oh, dt)) { p.x = ox; p.z = oz; gh = oh; p.vx *= .2; p.vz *= .2; }
   if (p.ride && c.water != null && gh < c.water - .5 && gh < oh) { p.x = ox; p.z = oz; gh = oh; p.vx = p.vz = 0; X.toast?.('Thursday does not swim.', 'warn', 'noswim'); }
   const wl = c.water; if (wl != null && gh < wl && R.fxP('waterWalk') > 0) gh = wl;      // Build 13.3: water walking
   const deep = wl != null && gh < wl - 1.25;
-  if (deep) { p.glide = false; if (!p.swim) { p.swim = true; V.splash(p.x, wl, p.z, 10); X.sfx?.('splash'); } p.y = damp(p.y, wl - 1.28, 8, dt); p.vy = 0; p.grounded = false; if (step > .01 && Math.random() < dt * 4) V.splash(p.x, wl, p.z, 2); }
+  if (deep) { p.glide = false; if (!p.swim) { p.swim = true; V.splash(p.x, wl, p.z, 10); X.sfx?.('splash'); } p.y = damp(p.y, wl - 1.28 - (X.diveY?.(p, I, dt) || 0), 8, dt); p.vy = 0; p.grounded = false; if (step > .01 && Math.random() < dt * 4) V.splash(p.x, wl, p.z, 2); }
   else { if (p.swim) { p.swim = false; p.grounded = true; p.y = Math.max(p.y, gh); }
     if (p.grounded) p.glide = false;
     if (I.jumpTap && p.barrel) X.barrelOut?.();      // and out you leap
@@ -159,11 +159,11 @@ function updatePlayer(dt) {
     else { if (gh < p.y - .6) { p.grounded = false; p.vy = 0; } else p.y = gh; } }
   if (wl != null && !deep && gh < wl - .15 && step > .02 && Math.random() < dt * 5) V.splash(p.x, wl, p.z, 1);
   const moved = Math.hypot(p.x - ox, p.z - oz), sp = moved / Math.max(dt, 1e-4); if (p.glide) { p.glideD = (p.glideD || 0) + moved; S.stats.glided = (S.stats.glided || 0) + moved; } p.an.speed = damp(p.an.speed, sp, 14, dt);
-  if (moved > 0) { if (!p.ride) R.gain('athletics', moved * (p.swim ? .07 : sprint ? .035 : .018)); else S.stats.ridden = (S.stats.ridden || 0) + moved; p.stepD = (p.stepD || 0) + moved; if (p.stepD > (sprint ? 2.6 : 2.1) && p.grounded) { p.stepD = 0; if (!p.sneak) X.sfx?.('step'); if (sp > 5 && c.outdoor) V.dust(p.x, p.y, p.z, 1); } }
+  if (moved > 0) { if (p.swim) R.gain('swim', moved * .07); else if (!p.ride) R.gain('athletics', moved * (sprint ? .035 : .018)); else R.gain('ride', moved * .02); else S.stats.ridden = (S.stats.ridden || 0) + moved; p.stepD = (p.stepD || 0) + moved; if (p.stepD > (sprint ? 2.6 : 2.1) && p.grounded) { p.stepD = 0; if (!p.sneak) X.sfx?.('step'); if (sp > 5 && c.outdoor) V.dust(p.x, p.y, p.z, 1); } }
   if (p.boat) boatStep(dt, dx, dz, held ? 0 : mag);
   // breath, mana and mending
   const mst = R.maxSt(), mmp = R.maxMp(), mhp = R.maxHp();
-  if (sprint && moved > 0) p.st = Math.max(0, p.st - dt * 8.5 * (R.hasPerk('athletics', 1) ? .7 : 1) * (X.stK?.() ?? 1)); if (p.swim && !(R.fxP('waterBr') > 0)) p.st = Math.max(0, p.st - dt * 1.5);
+  if (sprint && moved > 0) p.st = Math.max(0, p.st - dt * 8.5 * (R.hasPerk('athletics', 1) ? .7 : 1) * (X.stK?.() ?? 1)); if (p.swim && !(R.fxP('waterBr') > 0)) p.st = Math.max(0, p.st - dt * 1.5 * (X.swimTire?.() ?? 1));
   if (p.swim && p.st <= 0) { p.drownT = (p.drownT || 0) + dt; if (p.drownT > 1) { p.drownT = 0; X.toast?.('You are going under.', 'warn', 'drown'); C.damage(null, p, 6, { el: 'water' }); } }
   if ((!sprint || R.hasPerk('athletics', 4)) && !p.blocking && !p.act && !p.aim && !p.swim && !p.glide) p.st = Math.min(mst, p.st + dt * (8 + mst * .04) * (R.hasPerk('light', 1) && R.armorKinds().light ? 1.3 : 1) * (p.st <= 0 ? .5 : 1));
   p.mp = Math.min(mmp, p.mp + dt * (.5 + mmp * .012) * (1 + (R.at('wil') - 40) * .015) * (X.needK?.('mpr') ?? 1)); if (!(G.combatT > 0) && (X.needK?.('hpr') ?? 1) > 0) p.hp = Math.min(mhp, p.hp + dt * (.25 + mhp * .002)); p.hp = Math.min(p.hp, mhp); p.st = Math.min(p.st, mst);
@@ -425,8 +425,8 @@ function leaveBoat() {
 // the stick says where you want to go; she comes round to it in her own time, and the sail does the rest
 function boatStep(dt, dx, dz, mag) {
   const p = G.player, c = G.cell, b = S.world.boat; if (!b || !c.boat) { p.boat = false; return; }
-  const off = mag > .1 ? angDiff(b.yaw, Math.atan2(dx, dz)) : 0; b.yaw += off * Math.min(1, dt * 1.7);
-  const fx = Math.sin(b.yaw), fz = Math.cos(b.yaw), top = mag > .1 ? mag * 5.6 * (c.boat.speed || (S.world.flags.newSail ? 1.15 : 1)) * (1 + .3 * Math.cos(angDiff(b.yaw, WIND.yaw))) * Math.max(.2, Math.cos(off)) : 0; let v = G.boatV || 0; v = damp(v, top, top > v ? 1.3 : .8, dt);
+  const off = mag > .1 ? angDiff(b.yaw, Math.atan2(dx, dz)) : 0; b.yaw += off * Math.min(1, dt * 1.7) * (X.helmK?.() ?? 1); if (mag > .1) R.gain('boat', dt * .25);
+  const fx = Math.sin(b.yaw), fz = Math.cos(b.yaw), top = mag > .1 ? mag * 5.6 * (c.boat.speed || (S.world.flags.newSail ? 1.15 : 1)) * (1 + .3 * Math.cos(angDiff(b.yaw, WIND.yaw))) * Math.max(.2, Math.cos(off)) * (X.sailK?.() ?? 1) : 0; let v = G.boatV || 0; v = damp(v, top, top > v ? 1.3 : .8, dt);
   const nx = b.x + fx * v * dt, nz = b.z + fz * v * dt;
   if (boatFits(c, nx, nz) && boatFits(c, nx + fx * 1.6, nz + fz * 1.6)) { b.x = nx; b.z = nz; } else { if (v > 2) { X.sfx?.('land'); G.shake = Math.max(G.shake || 0, .35); } v = 0; }      // aground: a bump and a stop
   G.boatV = v; if (v > 1.6 && Math.random() < dt * v * 1.2) V.splash(b.x - fx * 2 + (Math.random() - .5) * .5, c.water ?? 0, b.z - fz * 2 + (Math.random() - .5) * .5, 1);
