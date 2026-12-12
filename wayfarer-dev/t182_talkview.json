@@ -1,0 +1,50 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 300,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, async go(k, h = 12) { H.setH(h); const P = await import('/wayfarer/js/people.js'); const w = P.whereIs(P.NPCS[k], h); if (!w || w.gone) return null; if (w.cell === 'vale') wf.Gm.enterCell('vale', { x: w.x, z: w.z + 2.2, yaw: Math.PI }); else wf.Gm.enterCell(w.cell); wf.step(12); const e = wf.G.ents.find(e => e.key === k); if (e) wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, barks() { return [...document.querySelectorAll('#barks div')].map(d => d.textContent); }, E() { T.key('KeyE', 1); wf.step(2); T.key('KeyE', 0); wf.step(3); }, prompt() { const n = document.getElementById('prompt'); return n && !n.classList.contains('hide') ? n.innerText : ''; }, toasts() { return document.getElementById('toasts').innerText.slice(-300); } }; 1"
+  },
+  {
+   "js": "H.fix = (v, fn) => { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }; H.greet = async (k, h = 12) => { const e = await H.go(k, h); const t = e ? T.txt() : 'NOT FOUND'; H.bye(); return t.split('\\n').filter(Boolean).slice(2, 3)[0] || t.slice(0, 120); }; 1"
+  },
+  {
+   "js": "(async () => { wf.S.world.flags.tutDone=1; wf.S.quests.first={st:100}; const e = await H.go('marta', 12); window.__E=e; wf.X.talk(e); await new Promise(r=>setTimeout(r,250)); return document.querySelector('#modal').innerText.slice(0,600); })()",
+   "shot": "t182_open.png"
+  },
+  {
+   "js": "(async () => { const b=[...document.querySelectorAll('#modal button')].find(x=>x.textContent.trim()==='Who are you?'); b.click(); await new Promise(r=>setTimeout(r,250)); const links=[...document.querySelectorAll('#modal a[data-say]')].map(a=>a.dataset.w+' -> '+a.dataset.say); window.__L=links; return JSON.stringify({links, txt: document.querySelector('#modal').innerText.slice(0,400)}); })()",
+   "shot": "t182_who.png"
+  },
+  {
+   "js": "(async () => { for (const q of ['How are you?','This place','Any news?']) { const b=[...document.querySelectorAll('#modal button')].find(x=>x.textContent.trim()===q); if(b){b.click(); await new Promise(r=>setTimeout(r,250));} const a=document.querySelectorAll('#modal a[data-say]'); if (a.length) break; } const a=[...document.querySelectorAll('#modal a[data-say]')]; const o={n:a.length, words:a.map(x=>x.dataset.w+' -> '+x.dataset.say)}; if(a[0]){ a[0].click(); await new Promise(r=>setTimeout(r,250)); o.after=document.querySelector('#modal p.say:last-of-type')?.innerText.slice(0,300); o.all=document.querySelector('#modal').innerText.slice(0,500);} window.__K=o; return JSON.stringify(o); })()",
+   "shot": "t182_word.png",
+   "expect": "window.__K.n >= 1"
+  },
+  {
+   "js": "(async () => { wf.S.npc.marta = {...(wf.S.npc.marta||{}), disp:-70}; const b=[...document.querySelectorAll('#modal button')].find(x=>x.textContent.trim()==='How are you?'); b.click(); await new Promise(r=>setTimeout(r,250)); return document.querySelector('#modal').innerText.slice(0,300); })()",
+   "shot": "t182_cold.png"
+  },
+  {
+   "js": "(async () => { wf.S.npc.marta = {...(wf.S.npc.marta||{}), disp: 50}; document.querySelector('#modal [data-a]'); const P = await import('/wayfarer/js/people.js'), TV = wf.X.talkViewTest; wf.X.talkViewTest.learn({key:'marta', npc:P.NPCS.marta}, Object.keys(wf.S.heard||{})[0]?.split('|')[1] || '4_marta'); const ks = Object.keys(P.NPCS).filter(k=>k!=='marta' && !P.NPCS[k].kind); const rel = {}; for (const k of ks) { const r = TV.relation('marta', k); (rel[r] = rel[r] || []).push(k); } const o = {counts: Object.fromEntries(Object.entries(rel).map(([a,b])=>[a,b.length])), heard: TV.heardList({key:'x'}).map(h=>h.label)}; for (const r of ['home','work','town','kid','traveller']) { const k = (rel[r]||[])[0]; if (!k) continue; o[r] = k + ': ' + TV.shared({key:k, npc:P.NPCS[k]}, TV.heardList({key:'x'})[0]).lines.join(' ').slice(0,200); } const w = (rel.work||rel.home||[])[0]; if (w) { const e = await H.go(w, 12); if (e) { wf.X.talk(e); await new Promise(r=>setTimeout(r,250)); const d=[...document.querySelectorAll('#modal details summary')].find(x=>/heard/.test(x.textContent)); if (d) { d.click(); await new Promise(r=>setTimeout(r,250)); const b=d.parentElement.querySelector('button'); b?.click(); await new Promise(r=>setTimeout(r,250)); o.asked = document.querySelector('#modal').innerText.slice(0,300); } } } window.__S=o; return JSON.stringify(o); })()",
+   "shot": "t182_heard.png",
+   "expect": "window.__S.heard.length >= 1"
+  },
+  {
+   "js": "(() => { const M = wf.X.talkViewTest.moodOf; return JSON.stringify([90,60,40,25,15,8,2].map(l=>[l,M(l),M(l,{kid:true})])); })()"
+  },
+  {
+   "js": "T.errs()",
+   "expect": "T.errs().length === 0"
+  }
+ ]
+}

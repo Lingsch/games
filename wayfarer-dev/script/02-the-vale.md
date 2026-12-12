@@ -4224,16 +4224,17 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `hardy·fb0acd` cold: You are cold. A fire would help, or a roof.
 - `hardy·243471`: You are freezing. Get to a fire.
 
-### highlight.js (9 lines)
+### highlight.js (10 lines)
 - `highlight·651b65`: , with a picture of a reply where he had marked 
 - `highlight·8523c8`: One is at sea
 - `highlight·9cfcfe`: check the log
 - `highlight·619d27`: Copy the log
+- `highlight·942671`: Highlight words
 - `highlight·eba0ff`: Mark words that need an answer
 - `highlight·d052db`: Done highlighting
 - `highlight·18c26b`: (no question: from a button or a greeting)
-- `highlight·4076cd`: Tap the words that need an answer. Tap Done when finished.
-- `highlight·2146db`: ${n} marked. They are in the talk log, under Highlighted.
+- `highlight·b53555`: Tap each word that needs an answer (tap again to undo). Then tap Done.
+- `highlight·7609d3`: ${n} marked and saved with your game. To send them to Claude, just say "check the log" (or use Copy for Claude in the talk log).
 
 ### homes.js (53 lines)
 - `homes·4856d1`: A house in town
@@ -5199,7 +5200,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `streets·80de03`: The rib roads
 - `streets·0b1e98`: Three wax cells
 
-### talk3.js (154 lines)
+### talk3.js (157 lines)
 - `talk3·ed608f`: the salt coast
 - `talk3·98e018`: the Salt Coast
 - `talk3·521194`: the red reach
@@ -5349,6 +5350,9 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `talk3·c719cb`: I am not going to tell you. You have not earned so much as small talk from me.
 - `talk3·fa56d6`: Marked. It is in the talk log, under Missed.
 - `talk3·b2d1f3`: Day ${r.d} | ${r.who} | ${r.flag ? 'MARKED' : r.miss ? 'NOT UNDERSTOOD' : 'ok'} | You: ${r.said} | Reply: ${r.reply}${X.hlText?.(r) || ''}
+- `talk3·4955b4`: Wayfarer: words I highlighted (they need answers) / 
+- `talk3·4e5f0c`: Copied. Paste it to Claude.
+- `talk3·b8a936`: Could not copy. Say "check the log" to Claude instead.
 - `talk3·c0481e`: Copied. Paste it into a message.
 - `talk3·204c38`: Could not copy here.
 - `talk3·3db425`: Talk log cleared.
@@ -5670,6 +5674,58 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `talk5·396acd`: ${L.town} is the biggest. ${L.village ? 
 - `talk5·942603`: And there is ${L.places.odd}, if you want to see something strange.
 - `talk5·8c92f1`: There are camps besides, here and there.
+
+### talkview.js (50 lines)
+- `talkview·c71f44`: Who are you?
+- `talkview·303189`: How are you?
+- `talkview·d890e0`: What do you do here?
+- `talkview·9ea62c`: f:what do you do here
+- `talkview·58f1a2`: Who were you?
+- `talkview·942671`: Highlight words
+- `talkview·d052db`: Done highlighting
+- `talkview·b39bb4` happy: They brighten at the question.
+- `talkview·663113`: They smile before they answer.
+- `talkview·ddff84`: They seem glad you asked.
+- `talkview·f8c74a` rude: If you must know.
+- `talkview·b2f23b`: Why do you care? Fine.
+- `talkview·7cf5fc`: You ask a lot. Here.
+- `talkview·399eb5`: I will tell you, and then you can go.
+- `talkview·8290ed` deflect: That is not something I talk about.
+- `talkview·bd229e`: Ask me something else.
+- `talkview·4d1baf`: I would rather not get into that with you.
+- `talkview·eedb25`: Leave that alone.
+- `talkview·95d4c2`: That is my business, not yours.
+- `talkview·441fdc` ignore: (They look past you and say nothing.)
+- `talkview·c4f3e1`: (They turn away as if you had not spoken.)
+- `talkview·42ea93`: (Nothing. They go on with what they were doing.)
+- `talkview·e70cd8`: (They pretend not to hear you.)
+- `talkview·c479aa` yell: Enough! Stop asking me things!
+- `talkview·f3efbb`: Get away from me!
+- `talkview·bc3607`: I said leave it! Are you deaf?
+- `talkview·2e88ab`: Who do you think you are? Go!
+- `talkview·6458c8` attack: That is it. You asked for this.
+- `talkview·244f96`: I have had enough of you.
+- `talkview·f8c0d0`: Right. Come here.
+- `talkview·7adf57`: tell me about ${h}
+- `talkview·1aa463`: f:who is ${p.w.toLowerCase()}
+- `talkview·2b1bd3`: f:what is ${w}
+- `talkview·0c533d`: Tap a marked word to ask about it.
+- `talkview·0e3890`: Type something
+- `talkview·c2bcdd` home: We live under the same roof. I know it better than I would like.
+- `talkview·c6ce95`: I live with them. Of course I know.
+- `talkview·c0acbe` work: We work side by side. You hear things.
+- `talkview·11b8dd`: I see them every day at work. They have told me.
+- `talkview·3fa1cb` town: I only know what people say.
+- `talkview·50feb7`: It is common talk, more or less.
+- `talkview·32047a` kid: Nobody tells me things like that.
+- `talkview·77a753`: I am not supposed to know about grown-up things.
+- `talkview·23ed13` traveller: I am not from here. I could not tell you.
+- `talkview·b4e77a`: I am only passing through. Ask someone who lives here.
+- `talkview·a9e346` none: I do not know them well enough to say.
+- `talkview·58e5f2`: I could not tell you. We are not close.
+- `talkview·490512` town: I have not heard anything about that.
+- `talkview·1d2c1f`: If there is talk about it, it has not reached me.
+- `talkview·83c54c`: I have heard something about it, not enough to repeat.
 
 ### throwstick.js (1 lines)
 - `throwstick·c26f81`: Not from there.

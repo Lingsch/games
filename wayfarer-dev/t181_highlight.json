@@ -22,7 +22,7 @@
    "wait": 300
   },
   {
-   "js": "(async () => { const b=[...document.querySelectorAll('#modal .chips button')].find(x=>x.textContent.trim()==='Highlight'); if(!b) return 'NO BUTTON'; b.click(); await new Promise(r=>setTimeout(r,100)); const ws=[...document.querySelectorAll('#modal p.say span[data-w]')]; const o={n:ws.length}; [2,3,7].forEach(i=>ws[i]?.click()); o.words=[2,3,7].map(i=>ws[i]?.textContent); o.btn=b.textContent; window.__hb=b; return JSON.stringify(o); })()",
+   "js": "(async () => { const b=[...document.querySelectorAll('#modal .chips button')].find(x=>/^Highlight/.test(x.textContent.trim())); if(!b) return 'NO BUTTON'; b.click(); await new Promise(r=>setTimeout(r,100)); const ws=[...document.querySelectorAll('#modal p.say span[data-w]')]; const o={n:ws.length}; [2,3].forEach(i=>ws[i]?.click()); { const ps=[...document.querySelectorAll('#modal p[data-hl]')], last=ps[ps.length-1], sp=[...last.querySelectorAll('span[data-w]')], w=sp[sp.length-1], r=w.getBoundingClientRect(); last.dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:r.right+4,clientY:r.top+r.height/2})); o.lastWord=w.textContent; o.lastOn=!!w.dataset.on; } o.words=[2,3,7].map(i=>ws[i]?.textContent); o.btn=b.textContent; window.__hb=b; return JSON.stringify(o); })()",
    "wait": 300,
    "shot": "t181_hl.png"
   },
@@ -34,7 +34,7 @@
    "js": "(async () => { document.querySelector('#modal [data-a]') ; wf.X.talkLogCard(); await new Promise(r=>setTimeout(r,300)); return document.querySelector('#modal').innerText.slice(0,500); })()",
    "wait": 300,
    "shot": "t181_log.png",
-   "expect": "document.querySelector('#modal').innerText.includes('Highlighted')"
+   "expect": "document.querySelector('#modal').innerText.includes('Highlighted') && !!document.querySelector('#modal [data-a=copyhl]')"
   },
   {
    "js": "(async () => { const P = await import('/wayfarer/js/people.js'); return 1; })()"

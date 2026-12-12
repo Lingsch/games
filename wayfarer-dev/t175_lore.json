@@ -23,7 +23,7 @@
    "wait": 1500
   },
   {
-   "js": "(() => { wf.X.talk4Test.reset('odda'); wf.X.talk4Test.reset('ilse'); const a = SAY('odda', 'what is dustwell?'), b = SAY('odda', 'what happened there?'), c = SAY('ilse', 'tell me about the gullwatch light'), d = SAY('ilse', 'is it dangerous?'); window.__l = { a, b, c, d }; return window.__l; })()",
+   "js": "(() => { wf.X.talk4Test.reset('odda'); wf.X.talk4Test.reset('ilse'); wf.S.npc.ilse = { ...(wf.S.npc.ilse || {}), disp: 40 }; wf.S.npc.odda = { ...(wf.S.npc.odda || {}), disp: 40 }; const a = SAY('odda', 'what is dustwell?'), b = SAY('odda', 'what happened there?'), c = SAY('ilse', 'tell me about the gullwatch light'), d = SAY('ilse', 'is it dangerous?'); window.__l = { a, b, c, d }; return window.__l; })()",
    "expect": "/stage post|well/i.test(window.__l.a.lines) && /never been|hear|Travellers/i.test(window.__l.a.lines) && !window.__l.b.miss && /lighthouse|Lamp/i.test(window.__l.c.lines) && /drowned|keeper|flooded/i.test(window.__l.d.lines)"
   },
   {
