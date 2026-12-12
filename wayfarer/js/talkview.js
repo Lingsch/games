@@ -66,14 +66,36 @@ export function topicsIn(text, e) { const out = [], taken = [], free = (a, b) =>
 const STY = { hl: 'color:#7a4a00;border-bottom:2px solid #f0b400', life: 'color:#8a3a10;border-bottom:2px solid #d9784a', person: 'color:#1f4f8a;border-bottom:2px solid #6a9ad8', place: 'color:#2a6a3a;border-bottom:2px solid #6ab87a' };
 function linkify(p, e, ask) { const text = p.textContent, sp = topicsIn(text, e); if (!sp.length) return 0; let h = '', at = 0;
   for (const [a, b, say, kind] of sp) { h += esc(text.slice(at, a)) + `<a href="#" data-say="${esc(say)}" data-w="${esc(text.slice(a, b))}" style="${STY[kind]};text-decoration:none;font-weight:600;cursor:pointer">${esc(text.slice(a, b))}</a>`; at = b; }
-  p.innerHTML = h + esc(text.slice(at)); p.querySelectorAll('a[data-say]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); ask(a.dataset.say, a.dataset.w); })); return sp.length; }
+  p.innerHTML = h + esc(text.slice(at)); p.querySelectorAll('a[data-say]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); if (X.hlOn) return; ev.stopPropagation(); ask(a.dataset.say, a.dataset.w); })); return sp.length; }
+
+// ---------- what you have already learned (Build 12.8) ----------
+// Rod: "if you've already read a response the green button should turn blue if there's more to learn (when you become
+// trusted, or there's a key word you haven't read) or grey if there's nothing else to learn. Key words should turn grey
+// when you've exhausted the dialogue and blue if you have more to learn when trusted."
+// Each person remembers, per question or key word: how much they liked you when they answered, the key words in that
+// answer, and the day. Green: never asked. Blue: a key word in the answer not yet asked, or an answer that grows with
+// trust (their past, who they are, how they are, other people, what they know of you) asked before they trusted you
+// fully, or a refusal. Grey: nothing more there. "Any news?" is new again each day.
+const TRUSTY = k => /^(m:|tell me about|f:who is|Who are you\?|Who were you\?|How are you\?|What do you know about me\?|About )/.test(k);
+const DAILY = k => /^(Any news\?|f:any news|Heard anything\?)/.test(k);
+const TV = e => { const st = S.npc[e.key] = S.npc[e.key] || {}; return st.tv = st.tv || {}; };
+let lastAsk = null;
+export function seenState(e, k) { const tv = TV(e), r = tv[k]; if (!r) return 'new'; if (DAILY(k) && r.d !== Math.floor((S.clock || 0) / 1440)) return 'new';
+  if (r.ref) return 'more'; if ((r.links || []).some(l => !tv[l])) return 'more'; if (TRUSTY(k) && r.t < 70) return 'more'; return 'done'; }
+const BTN = { more: 'background:#2f6db3;border-color:#1f4f86;color:#fff', done: 'background:#a3a3a3;border-color:#8a8a8a;color:#f6f6f6' };
+const BTN_W = { more: 'border-color:#2f6db3;color:#2f6db3', done: 'border-color:#bdbdbd;color:#9a9a9a' };
+const LNK = { more: 'color:#2f6db3;border-bottom:2px solid #7aa6dc', done: 'color:#8f8f8f;border-bottom:2px solid #cfcfcf' };
+function paint(e, b, k) { const s = seenState(e, k); if (s === 'new') return; b.style.cssText += ';' + (b.classList.contains('pri') ? BTN[s] : BTN_W[s]); b.dataset.seen = s; }
 
 // ---------- laying out the window ----------
 // card: the talk card. o: { e, page, run(r, you), say(text), chip(say) } from screens.js talk()
 X.talkView = (card, o) => { if (S.opts?.oldTalk) return; const { e } = o, chips = card.querySelector('.chips'); if (!chips || !e?.npc) return;
-  const ask = (say, label) => { if (say.startsWith('m:')) learn(e, say.slice(2)); const r0 = say.startsWith('m:') || say.startsWith('f:') || say.startsWith('p:') || say.startsWith('x:') ? X.lifeChipSay(e, say, []) : X.lifeSay(e, say, []); const r = mood(e, r0, say); o.run(r, label); r?.after?.(); if (r?.after) setTimeout(() => close(), 900); };
+  const ask = (say, label, key = label) => { lastAsk = { e: e.key, k: key }; if (say.startsWith('m:')) learn(e, say.slice(2)); const r0 = say.startsWith('m:') || say.startsWith('f:') || say.startsWith('p:') || say.startsWith('x:') ? X.lifeChipSay(e, say, []) : X.lifeSay(e, say, []); const r = mood(e, r0, say); o.run(r, label); r?.after?.(); if (r?.after) setTimeout(() => close(), 900); };
   // the words in what they just said
   const paras = [...card.querySelectorAll('p.say')].filter(p => !/^You:/.test(p.textContent)); let nk = 0; for (const p of paras) nk += linkify(p, e, (s, w) => ask(s, `About ${/^[A-Z]/.test(w) && !/^(I|The)\b/.test(w) ? w : 'the ' + w.replace(/^the /i, '')}`));
+  // the answer just given: remember how much they liked you, its key words, the day
+  { const links = [...card.querySelectorAll('a[data-say]')].map(a => a.dataset.say), tv = TV(e); if (lastAsk && lastAsk.e === e.key) { const refused = !!o.page?.refused || /^\((They|Nothing)|^(That is not something|Ask me something else|I would rather not|Leave that alone|That is my business|Enough!|Get away|I said leave it|Who do you think)/.test(paras[0]?.textContent || ''); tv[lastAsk.k] = { t: R.dispOf(e.npc), links, d: Math.floor((S.clock || 0) / 1440), ref: refused ? 1 : 0 }; lastAsk = null; }
+    for (const a of card.querySelectorAll('a[data-say]')) { const st = seenState(e, a.dataset.say); if (st !== 'new') a.style.cssText = a.style.cssText.replace(/color:[^;]+;border-bottom:[^;]+/, LNK[st]); } }
   // sort the old buttons into rows
   const all = [...chips.querySelectorAll('button')], life = all.filter(b => b.classList.contains('life')), SOC = /^(Talk a while|Ask after them|Heard anything\?|Flatter|Slip them)/, BIZ = b => !SOC.test(b.textContent.trim()) && b.classList.contains('pri') || !SOC.test(b.textContent.trim()) && /coin|Trade|Training|\bbed\b|\broom\b|Hire|Use the|bounty|Pay |Rent|Buy|Sell|Ride|Teach|Join/i.test(b.textContent), other = all.filter(b => !b.classList.contains('life') && !/^Goodbye$/.test(b.textContent.trim())), biz = other.filter(BIZ), social = other.filter(b => !BIZ(b)), bye = all.find(b => /^Goodbye$/.test(b.textContent.trim()));
   const five = [], follow = [], more = [...social], tools = [];
@@ -94,6 +116,8 @@ X.talkView = (card, o) => { if (S.opts?.oldTalk) return; const { e } = o, chips 
   const box = card.querySelector('#saybox'); if (box) { box.style.display = S.opts?.typeOpen ? '' : 'none'; const tb = document.createElement('button'); tb.textContent = box.style.display ? 'Type something' : 'Hide typing'; tb.addEventListener('click', ev => { ev.stopPropagation(); const show = box.style.display === 'none'; box.style.display = show ? '' : 'none'; S.opts = S.opts || {}; S.opts.typeOpen = show; tb.textContent = show ? 'Hide typing' : 'Type something'; if (show) box.focus(); }); tools.unshift(tb); }
   if (biz.length) wrap.appendChild(row('Business', biz));
   wrap.appendChild(row('', [...tools, ...(bye ? [bye] : [])], ';opacity:.85'));
+  // colour every talk button by what is left to learn behind it, and remember which one was pressed
+  { const skip = new Set([...biz, ...tools, ...(bye ? [bye] : [])]); for (const b of wrap.querySelectorAll('button')) { if (skip.has(b)) continue; const k = b.textContent.trim(); paint(e, b, k); b.addEventListener('click', () => { lastAsk = { e: e.key, k }; }, true); } }
   chips.replaceWith(wrap);
   // the box's word-filter looked for .chips buttons; keep it working over the new rows
   if (box) box.addEventListener('input', () => { const ws = box.value.toLowerCase().split(/\s+/).filter(w => w.length > 1), bs = [...wrap.querySelectorAll('button')]; for (const x of bs) x.style.display = !ws.length || ws.some(w => x.textContent.toLowerCase().includes(w)) ? '' : 'none'; });

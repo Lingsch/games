@@ -44,6 +44,15 @@
    "expect": "/stone-born|Grael|fire in your chest/.test(window.__M)"
   },
   {
+   "js": "(async () => { const e=window.__E; wf.S.npc.marta = {...(wf.S.npc.marta||{}), disp: 50}; wf.X.talk(e); await new Promise(r=>setTimeout(r,250)); const click=async t=>{ const b=[...document.querySelectorAll('#modal button')].find(x=>x.textContent.trim()===t); b?.click(); await new Promise(r=>setTimeout(r,250)); }; await click('What do you do here?'); await click('Who are you?'); const col=t=>{ const b=[...document.querySelectorAll('#modal button')].find(x=>x.textContent.trim()===t); return b ? (b.dataset.seen||'new') : 'missing'; }; const links=[...document.querySelectorAll('#modal a[data-say]')].map(a=>a.dataset.say); const o={work:col('What do you do here?'), who:col('Who are you?'), how:col('How are you?'), links}; window.__C=o; return JSON.stringify(o); })()",
+   "shot": "t182_colours.png",
+   "expect": "window.__C.work === 'done' || window.__C.work === 'more'"
+  },
+  {
+   "js": "(async () => { wf.X.talk(window.__E); await new Promise(r=>setTimeout(r,250)); [...document.querySelectorAll('#modal button')].find(x=>x.textContent.trim()==='Who are you?').click(); await new Promise(r=>setTimeout(r,250)); const b=[...document.querySelectorAll('#modal button')].find(x=>/^Highlight/.test(x.textContent.trim())); b.click(); await new Promise(r=>setTimeout(r,250)); const a=document.querySelector('#modal a[data-say]'); const o={linkKept: !!a, inLink: a ? !!a.querySelector('span[data-w]') : null}; if (a) { a.click(); await new Promise(r=>setTimeout(r,250)); o.marked = !!a.querySelector('span[data-on]'); o.stillHere = document.querySelector('#modal p.say') ? true : false; } b.click(); await new Promise(r=>setTimeout(r,250)); o.after = !!document.querySelector('#modal a[data-say]'); window.__H=o; return JSON.stringify(o); })()",
+   "expect": "window.__H.linkKept && window.__H.inLink && window.__H.marked && window.__H.after"
+  },
+  {
    "js": "(() => { const M = wf.X.talkViewTest.moodOf; return JSON.stringify([90,60,40,25,15,8,2].map(l=>[l,M(l),M(l,{kid:true})])); })()"
   },
   {

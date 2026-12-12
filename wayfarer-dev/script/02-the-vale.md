@@ -4933,7 +4933,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `picto·46a8cb`: Something in Dunmere
 - `picto·bd4ec1`: The box is full: ${MAXPICS} pictures. Throw one away in the Journal.
 
-### places.js (90 lines)
+### places.js (91 lines)
 - `places·418668`: s post stops by the roads, Aldous
 - `places·597995`: The Wrong Cat
 - `places·1e55b0`: Tallow House
@@ -4969,6 +4969,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `places·350a25`: The Gravedigger's Hut
 - `places·3387e1` say: Cold bark, and older than the graves. Nothing happens. Probably.
 - `places·7bd765`: s buoys round Pearler
+- `places·724c08` Rod: can't jump onto the platform
 - `places·37e46a` name: Gharro's Folly (the door is barred from inside)
 - `places·f7290c` name: The scaffolding
 - `places·7da1f7` name: The Patience

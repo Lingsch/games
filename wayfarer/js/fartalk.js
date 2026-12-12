@@ -72,7 +72,7 @@ X.farTalk = (c, i) => { if (!c?.far) return; fresh(c, i); const who = X.farAskTe
   { const last = L4[L4.length - 1]; if (last) { const tools = k.querySelector('.chips.tools'); X.hlMount?.(k, { who: who.name, lines: last.them, you: last.you, chips: tools }); } }
   // places and people in what they just said can be tapped
   let nk = 0; for (const p of k.querySelectorAll('.flog p.say')) { const tx = p.textContent, sp = farLinks(c, tx); if (!sp.length) continue; let h = '', at = 0; for (const [a, b, say, kd] of sp) { h += esc(tx.slice(at, a)) + `<a href="#" data-say="${esc(say)}" style="${LINK[kd]};text-decoration:none;font-weight:600">${esc(tx.slice(a, b))}</a>`; at = b; } p.innerHTML = h + esc(tx.slice(at)); nk += sp.length;
-    p.querySelectorAll('a[data-say]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); go(a.dataset.say); })); }
+    p.querySelectorAll('a[data-say]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); if (X.hlOn) return; ev.stopPropagation(); go(a.dataset.say); })); }
   if (nk) { const t = document.createElement('div'); t.style.cssText = 'font-size:12px;opacity:.6;margin:4px 0 0'; t.textContent = 'Tap a marked word to ask about it.'; k.querySelector('.flog')?.after(t); }
   const lg = k.querySelector('.flog'); if (lg) lg.scrollTop = lg.scrollHeight;
   const box = k.querySelector('#farsay'); if (box) { const send = () => { const v = box.value.trim(); if (!v) return; go(v); setTimeout(() => document.getElementById('farsay')?.focus({ preventScroll: true }), 0); };
