@@ -11,7 +11,7 @@ const { topic, st, give, pay, has, disp } = Q;
 const nm = k => NPCS[k].name;
 const W = h => { const w = S.world.work = S.world.work || {}; return w[h] = w[h] || { done: 0 }; };
 const rankOf = h => Math.min(HOUSES[h]?.ranks.length || 3, S.fac[h] | 0);
-X.houseRank = rankOf; X.houses = HOUSES;
+X.houseRank = rankOf; Object.defineProperty(X, 'houses', { get: () => HOUSES, configurable: true });
 const alive = ks => ks.filter(k => NPCS[k] && npcAlive(k));
 
 export const HOUSES = {
