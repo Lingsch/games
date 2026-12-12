@@ -6,11 +6,12 @@ import { SKILLS, SKILL_KEYS, RANKS, PEOPLES, CALLINGS, ITEMS, EFFECTS, LOOT, MAT
 // three journeys can be kept side by side; KEY is whichever one is being played
 export const SLOTS = ['wayfarer-1', 'wayfarer-2', 'wayfarer-3']; export let KEY = SLOTS[0];
 export const useSlot = i => { KEY = SLOTS[i] || SLOTS[0]; };
-export const slotInfo = i => { try { const t = localStorage.getItem(SLOTS[i]); if (!t) return null; const o = JSON.parse(t); return o && o.skills ? { name: o.name || 'Wayfarer', lvl: o.lvl || 1, day: Math.floor((o.clock || 0) / 1440) + 1 } : null; } catch (e) { return null; } };
+export const slotInfo = i => { try { const t = localStorage.getItem(SLOTS[i]); if (!t) return null; const o = JSON.parse(t); return o && o.skills ? { name: o.name || 'Wayfarer', lvl: o.lvl || 1, day: Math.floor((o.clock || 0) / 1440) + 1, old: (o.v || 1) < SAVE_V } : null; } catch (e) { return null; } };
+export const SAVE_V = 2;      // Build 13.4: the new magic, skills and levelling need a new journey; older saves do not open
 export function newGame(o) {
   const pe = PEOPLES[o.people], ca = CALLINGS[o.calling] || { kit: ['w_dagger_iron', 'c_tunic', 'p_heal'], spells: [] }, maj = (o.maj || ca.maj).slice(0, 5), skills = {};
   for (const k of SKILL_KEYS) skills[k] = { v: Math.max(1, 5 + (pe.sk[k] || 0)), xp: 0 }; for (const k of maj) skills[k].v += 20;
-  setState({ v: 1, name: o.name || 'Wayfarer', people: o.people, calling: o.calling, maj, look: o.look || {}, clock: 8 * 60, cell: 'vale', pos: { x: 2, z: 62, yaw: Math.PI },
+  setState({ v: SAVE_V, name: o.name || 'Wayfarer', people: o.people, calling: o.calling, maj, look: o.look || {}, clock: 8 * 60, cell: 'vale', pos: { x: 2, z: 62, yaw: Math.PI },
     base: { hp: pe.hp, mp: pe.mp, st: pe.st }, hp: pe.hp, mp: pe.mp, st: pe.st, lvl: 1, lvlPts: 0, lvlReady: false, attr: attrStart(o.people), need: { food: 0, rest: 0, cold: 0 }, skills, inv: [], eq: {}, gold: 30, spells: ca.spells.slice(), spell: ca.spells[0] || null, hot: [],
     fx: [], bounty: 0, quests: {}, journal: [], fac: {}, npc: {}, world: { fallOn: 1, picked: {}, cont: {}, taken: {}, unlocked: {}, dead: {}, lampsOut: {}, found: {}, ways: {}, flags: {}, drops: [] },
     ingr: {}, books: {}, runed: {}, powerDay: 0, mark: null, stats: { kills: 0, stolen: 0, murders: 0, jailed: 0 }, opts: deviceOpts() });
@@ -21,7 +22,7 @@ export function newGame(o) {
 }
 export function save() { const p = G.player; if (p) { S.hp = p.hp; S.mp = p.mp; S.st = p.st; S.fx = p.fx.map(f => ({ id: f.id, mag: f.mag, t: f.t, a: f.a || 0 })); S.pos = { x: +p.x.toFixed(2), z: +p.z.toFixed(2), yaw: +p.yaw.toFixed(2) }; S.cell = G.cell?.id || 'vale'; if (G.cell && !G.cell.outdoor) S.pos.out = G.cell.backTo; }
   try { localStorage.setItem(KEY, JSON.stringify(S)); return true; } catch (e) { console.warn('save failed', e); return false; } }
-export function load() { try { const t = localStorage.getItem(KEY); if (!t) return false; const o = JSON.parse(t); if (!o || !o.skills) return false; o.world.drops = o.world.drops || []; o.runed = o.runed || {}; { const sk = o.skills, cp = (to, from) => { if (!sk[to] && sk[from]) sk[to] = { ...sk[from] }; }; cp('axe', 'hafted'); cp('mace', 'hafted'); cp('blast', 'elem'); cp('touch', 'elem'); cp('shaping', 'elem'); for (const k of SKILL_KEYS) if (!sk[k]) sk[k] = { v: 5, xp: 0 }; o.maj = (o.maj || []).map(k => k === 'hafted' ? 'mace' : k === 'elem' ? 'blast' : k); } o.attr = o.attr || attrStart(o.people); o.opts = { ...(o.opts || {}), ...deviceOpts() }; setState(o); X.gradeScan?.(); X.enchScan?.(); X.spellScan?.(); return true; } catch (e) { console.warn('load failed', e); return false; } }
+export function load() { try { const t = localStorage.getItem(KEY); if (!t) return false; const o = JSON.parse(t); if (!o || !o.skills || (o.v || 1) < SAVE_V) return false; o.world.drops = o.world.drops || []; o.runed = o.runed || {}; { const sk = o.skills, cp = (to, from) => { if (!sk[to] && sk[from]) sk[to] = { ...sk[from] }; }; cp('axe', 'hafted'); cp('mace', 'hafted'); cp('blast', 'elem'); cp('touch', 'elem'); cp('shaping', 'elem'); for (const k of SKILL_KEYS) if (!sk[k]) sk[k] = { v: 5, xp: 0 }; o.maj = (o.maj || []).map(k => k === 'hafted' ? 'mace' : k === 'elem' ? 'blast' : k); } o.attr = o.attr || attrStart(o.people); o.opts = { ...(o.opts || {}), ...deviceOpts() }; setState(o); X.gradeScan?.(); X.enchScan?.(); X.spellScan?.(); return true; } catch (e) { console.warn('load failed', e); return false; } }
 const OPTS = 'wayfarer-opts';
 export const deviceOpts = () => { try { return JSON.parse(localStorage.getItem(OPTS) || '{}') || {}; } catch (e) { return {}; } };
 export const keepOpts = () => { try { localStorage.setItem(OPTS, JSON.stringify(S.opts || {})); } catch (e) { /* no storage: the setting lasts for this visit */ } };
@@ -38,7 +39,7 @@ export const ATTRS = [['str', 'Strength', 'sword', 'Hit harder up close; carry m
   ['int', 'Intelligence', 'book', 'More magicka.'], ['wil', 'Willpower', 'spark', 'Magicka comes back faster; spells bite harder.'], ['per', 'Personality', 'speech', 'Better prices; people warm to you sooner.'], ['luk', 'Luck', 'star', 'A little better at everything left to chance.']];
 const ATTR_PEOPLE = { human: { per: 10, luk: 5 }, varr: { agi: 10, end: 5 }, grael: { str: 10, end: 5 }, sallow: { int: 10, wil: 5 } };
 export const attrStart = people => { const o = {}; for (const [k] of ATTRS) o[k] = 40 + ((ATTR_PEOPLE[people] || {})[k] || 0); return o; };
-export const at = k => S.attr?.[k] ?? 40;
+export const at = k => (S.attr?.[k] ?? 40) + (X.attrFx?.(k) || 0);
 export const luck = () => (at('luk') - 40) * .15;      // added to any percentage chance
 export const LVL_PTS = 4;
 
@@ -73,7 +74,7 @@ export const wearing = fac => { const c = ITEMS[S.eq.chest]; return !!c && c.fac
 // ---------- effects and what they add up to ----------
 const P = () => G.player;
 export const fxSum = (list, id) => { let s = 0; for (const f of list) if (f.id === id) s += f.mag; return s; };
-export const fxP = id => (P() ? fxSum(P().fx, id) : 0) + eqFx(id);
+export const fxP = id => (P() ? fxSum(P().fx, id) : 0) + eqFx(id) + (X.perkFx?.(id) || 0);
 export const hasFxP = id => !!P() && P().fx.some(f => f.id === id);
 function eqFx(id) { let s = 0; for (const k in S.eq) { const d = ITEMS[S.eq[k]]; if (d?.fx && !Array.isArray(d.fx) && d.fx[id]) s += d.fx[id]; const r = S.runed[S.eq[k]]; if (r && RUNE_FX[r]?.[k === 'weapon' ? 'w' : 'a']?.[0] === id) s += RUNE_FX[r][k === 'weapon' ? 'w' : 'a'][1] * (1 + sk('rune') / 100); } return s; }
 export const maxHp = () => Math.round(S.base.hp + (at('end') - 40) + fxP('fortHp'));
@@ -98,7 +99,7 @@ export function tickFx(e, dt) {
   return harm;
 }
 export function useItem(id) {
-  const d = ITEMS[id], p = P(); if (!d || !itemCount(id)) return false; X.onUse?.(id);
+  const d = ITEMS[id], p = P(); if (!d || !itemCount(id)) return false; X.onUse?.(id); if (X.useOther?.(id, d)) return true;
   if (d.type === 'potion' || d.type === 'food') { if (d.poison) { S.poisoned = id; removeItem(id); X.toast?.('Your next blow will carry it.'); return true; } for (const f of d.fx) applyFx(p, cookFx(f, d)); removeItem(id); X.sfx?.(d.type === 'food' ? 'eat' : 'drink'); if (d.type === 'food') X.ate?.(d); if (d.raw && Math.random() < .25) { applyFx(p, ['drainSt', 3, 20]); X.toast?.('That was raw. You regret it.'); } return true; }
   if (d.type === 'ingr') { const k = S.ingr[id] || 0; S.ingr[id] = k | 1; applyFx(p, [d.fx[0], EFFECTS[d.fx[0]].buff ? 5 : 3, EFFECTS[d.fx[0]].buff ? 20 : 4]); removeItem(id); X.toast?.(`${d.name}: ${EFFECTS[d.fx[0]].n}.`); gain('alchemy', 1); return true; }
   if (d.type === 'book') { if (d.skill && !S.books[id]) { S.books[id] = 1; gain(d.skill, xpNeed(sk(d.skill)) + 1); } else S.books[id] = 1; emit('read', id); X.book?.(d); return true; }

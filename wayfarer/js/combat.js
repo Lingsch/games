@@ -16,7 +16,7 @@ const fxMag = (e, id) => R.fxSum(e.fx, id);
 const AGGRO = { beast: 1, undead: 1, gilt: 1, choir: 1, poach: 1 };
 // would a attack b on sight?
 export function hostile(a, b) {
-  if (a === b || a.dead || b.dead || a.yielded || b.yielded || fxHas(a, 'calm')) return false; const ta = a.team, tb = b.team, p = P();
+  if (a === b || a.dead || b.dead || a.yielded || b.yielded || fxHas(a, 'calm')) return false; if (a.t !== 'pc' && fxHas(a, 'frenzy')) return true; const ta = a.team, tb = b.team, p = P();
   if (ta === 'summon') return tb !== 'pc' && tb !== 'summon' && !b.brawl && (b.hostilePC || (AGGRO[tb] && !disguised(b)) || b === p.lastHit);
   if (tb === 'summon') return !a.brawl && (hostile(a, p) || !!AGGRO[ta]);
   if (tb === 'pc') return !!a.hostilePC || (AGGRO[ta] && !disguised(a));
@@ -34,7 +34,7 @@ export function lightAt(p) {
 }
 // can e notice t?
 export function perceives(e, t) { if (S.cheat?.ghost && t === P() && !(e.ai?.tgt === t)) return false;
-  if (e.dead || e.asleep || fxHas(e, 'hold')) return false; const dx = t.x - e.x, dz = t.z - e.z, d = Math.hypot(dx, dz); let range = e.def?.aggro || (e.t === 'npc' ? 24 : e.def?.ai === 'timid' ? 13 : 17); if (e.distractT > G.time) range *= .4;
+  if (e.dead || e.asleep || fxHas(e, 'hold')) return false; const dx = t.x - e.x, dz = t.z - e.z, d = Math.hypot(dx, dz); let range = e.def?.aggro || (e.t === 'npc' ? 24 : e.def?.ai === 'timid' ? 13 : 17); if (e.distractT > G.time) range *= .4; if (fxHas(e, 'blind')) range *= .3;
   if (t === P()) { let k = .4 + .6 * Math.min(1, lightAt(t)); const sp = t.an.speed;
     if (t.sneak) { k *= 1 - R.sk('sneak') * .0056; if (sp < .3) k *= .68; else if (sp > 3 && !R.hasPerk('sneak', 3)) k *= 1.5; }
     if (fxHas(t, 'invis')) k *= .1; if (t.barrel) k *= sp < .25 ? 0 : .45; const ak = R.armorKinds(); if (!R.hasPerk('sneak', 2)) k *= 1 + ak.heavy * .07; range *= k;      // nobody looks twice at a barrel standing still
@@ -187,9 +187,10 @@ export function playerCombat(dt) {
   if (bow) { const ammo = S.eq.ammo && R.itemCount(S.eq.ammo) ? S.eq.ammo : R.itemCount('arrow_iron') ? 'arrow_iron' : R.itemCount('arrow_crow') ? 'arrow_crow' : R.itemCount('arrow_silver') ? 'arrow_silver' : null;
     if (I.atk && free) { if (S.sheathed && I.atkDown) X.sheath?.(true); if (!ammo) { if (I.atkDown) X.toast?.('No arrows.', 'warn'); } else { p.aim = Math.min(1, (p.aim || 0) + dt * 1.15 * w.spd * (R.hasPerk('archery', 1) ? 1.2 : 1)); p.yaw += angDiff(p.yaw, G.lockOn ? Math.atan2(G.lockOn.x - p.x, G.lockOn.z - p.z) : G.camYaw + Math.PI) * Math.min(1, dt * 18); X.bowTick?.(p, dt, I, true); } }
     else { if (p.aim > 0) { const rel = X.bowRelease?.(p) || {}; if (p.aim > .2 && ammo) { R.removeItem(ammo, 1); shoot(p, p.aim, ammo, null, rel); p.act = { name: 'loose', t: 0, dur: .3, hitU: 2 }; } p.aim = 0; } else X.bowTick?.(p, dt, I, false); } }
-  else { p.aim = 0; if (I.atkDown && (free || (p.act?.swing && p.act.t / p.act.dur > .55)) && !p.swim && !(p.stun > 0)) { p.act = null; startSwing(p, false); }
+  else { p.aim = 0; if (I.atkDown && free && !p.swim && X.staffStrike?.(p)) { /* a staff with charges casts its spell (arcana.js) */ }
+    else if (I.atkDown && (free || (p.act?.swing && p.act.t / p.act.dur > .55)) && !p.swim && !(p.stun > 0)) { p.act = null; startSwing(p, false); }
     else if (p.act?.kind === 'light' && I.atk && !p.act.done && p.act.t > .15 && p.act.t < p.act.dur * p.act.hitU && p.st > 12 && !I.atkDown) { const c = p.combo; p.act = null; p.comboT = 1; p.combo = Math.max(0, c - 1); startSwing(p, true); } }
-  if (I.cast && free) castSpell(S.spell);
+  if (X.castInput) X.castInput(p, I, free); else if (I.cast && free) castSpell(S.spell);      // Build 13.3: hold to charge, cast with both hands (arcana.js)
   if (I.roll && free && p.grounded && p.st > 12) { p.st -= R.hasPerk('acrobatics', 1) ? 9 : 14;
     // which way: with a foe locked (or one close and after you), back on the stick is a backflip and sideways is a side-hop; anything else is the old roll
     let dir = 'fwd', off = 0; const wy = I.mx || I.my ? Math.atan2(-Math.sin(G.camYaw) * I.my + Math.cos(G.camYaw) * I.mx, -Math.cos(G.camYaw) * I.my - Math.sin(G.camYaw) * I.mx) : null; let foe = G.lockOn && !G.lockOn.dead ? G.lockOn : null; if (!foe) { let bd = 6; for (const e of G.ents) { if (e === p || e.dead || !e.ai || e.ai.tgt !== p) continue; const d = dist(e, p); if (d < bd) { bd = d; foe = e; } } }
@@ -272,26 +273,29 @@ export function updateShots(dt) {
 }
 
 // ---------- spells ----------
-export const spellCost = sp => Math.max(1, Math.round(sp.cost * (1.35 - R.sk(sp.sch) * .007) * (ELEMENTAL.includes(sp.sch) && R.hasPerk(sp.sch, 4) ? .67 : 1)));
-export function castSpell(id) {
-  const p = P(), sp = SPELLS[id]; if (!sp) { X.toast?.('No spell readied.', 'warn', 'nospell'); return; }
-  if (R.sk(sp.sch) < TIER_NEED[sp.tier]) { X.toast?.(`${sp.n} is beyond your ${SKILLS[sp.sch]?.n || sp.sch} yet.`, 'warn', 'tier'); X.sfx?.('deny'); return; }
-  const cost = spellCost(sp); if (p.mp < cost) { X.toast?.('Not enough mana.', 'warn', 'mana'); X.sfx?.('deny'); return; }
-  const self = sp.kind === 'self' || sp.kind === 'summon' || sp.kind === 'area' || sp.kind === 'mark' || sp.kind === 'return'; if (!self) faceFoe(p, 20);
+export const overRank = sp => R.sk(sp.sch) < (TIER_NEED[sp.tier] ?? 0);      // Build 13.3: a spell above your rank works, at four times the mana
+export const spellCost = sp => Math.max(1, Math.round(sp.cost * (1.35 - (R.sk(sp.sch) || 0) * .007) * (overRank(sp) ? 4 : 1) * (X.costK?.(sp) ?? 1)));
+export function castSpell(id, o = {}) {
+  const p = P(); let sp = SPELLS[id]; if (!sp) { X.toast?.('No spell readied.', 'warn', 'nospell'); return; }
+  sp = X.modSpell?.(sp, o) || (o.k && o.k !== 1 ? X.chargedSpell?.(sp, o) : null) || sp;      // charged, both hands (arcana.js), and perks (perks.js)
+  if (overRank(sp) && !o.free) X.toast?.(`${sp.n} is above your ${SKILLS[sp.sch]?.n || sp.sch} rank: four times the mana.`, 'warn', 'tier');
+  const cost = o.free ? 0 : Math.round(spellCost(sp) * (o.k || 1)); if (p.mp < cost) { X.toast?.('Not enough mana.', 'warn', 'mana'); X.sfx?.('deny'); return; }
+  const self = sp.kind === 'self' || sp.kind === 'summon' || sp.kind === 'area' || sp.kind === 'mark' || sp.kind === 'return' || !!X.selfKinds?.[sp.kind]; if (!self) faceFoe(p, 20);
   p.act = { name: self ? 'castSelf' : 'cast', t: 0, dur: .55, hitU: 2, slow: .4, cast: () => {
     p.mp -= cost; R.gain(sp.sch, 1.5 + cost * .22); V.magic(p.x, p.y + 1.4, p.z, sp.col, 8, .4); let ok = true;
-    const sv = R.sk(sp.sch), mul = (.7 + sv * .008) * (1 + (R.at('wil') - 40) * .004);
-    if (sp.kind === 'bolt') bolt(p, sp, null, mul);
-    else if (sp.kind === 'touch') { let t = null, bd = 2.8; for (const e of G.ents) if (e !== p && !e.dead && dist(e, p) < bd && Math.abs(angDiff(p.yaw, Math.atan2(e.x - p.x, e.z - p.z))) < 1) { bd = dist(e, p); t = e; } if (t) { if (sp.grip && t !== p) { t.chill = (t.chillT > 0 ? t.chill || 0 : 0) + sp.grip - 1; t.chillT = 6; } const d = damage(p, t, sp.dmg * mul * (ELEMENTAL.includes(sp.sch) ? 1.15 : 1), { el: sp.el, magic: true, fx: sp.fx, stagger: sp.stag, kb: sp.stag ? .8 : 0 }); V.burst(t.x, t.y + 1, t.z, sp.col, 10, 4); if (sp.leech) { p.hp = Math.min(R.maxHp(), p.hp + d); V.heal(p.x, p.y, p.z, [.8, .4, 1]); } } X.sfx?.('cast'); }
+    const sv = R.sk(sp.sch), mul = (.7 + sv * .008) * (1 + (R.at('wil') - 40) * .004) * (o.pow || 1) * (X.spellMul?.(sp) ?? 1);
+    if (X.castKinds?.[sp.kind]) ok = X.castKinds[sp.kind](p, sp, mul, sv) !== false;
+    else if (sp.kind === 'bolt') bolt(p, sp, null, mul);
+    else if (sp.kind === 'touch') { let t = null, bd = 2.8; for (const e of G.ents) if (e !== p && !e.dead && dist(e, p) < bd && Math.abs(angDiff(p.yaw, Math.atan2(e.x - p.x, e.z - p.z))) < 1) { bd = dist(e, p); t = e; } if (t) { if (sp.leechMp) { const m = Math.min(sp.leechMp * mul, t.mp ?? sp.leechMp); if (t.mp != null) t.mp = Math.max(0, t.mp - m); p.mp = Math.min(R.maxMp(), p.mp + m); } if (sp.grip && t !== p) { t.chill = (t.chillT > 0 ? t.chill || 0 : 0) + sp.grip - 1; t.chillT = 6; } const d = damage(p, t, sp.dmg * mul * (ELEMENTAL.includes(sp.sch) ? 1.15 : 1), { el: sp.el, magic: true, fx: sp.fx, stagger: sp.stag, kb: sp.stag ? .8 : 0 }); V.burst(t.x, t.y + 1, t.z, sp.col, 10, 4); if (sp.leech) { p.hp = Math.min(R.maxHp(), p.hp + d); V.heal(p.x, p.y, p.z, [.8, .4, 1]); } } X.sfx?.('cast'); }
     else if (sp.kind === 'wall') { if (!G.cell.outdoor) { X.toast?.('Nothing here will burn. Outdoors.', 'warn'); ok = false; } else { const n = 5 + Math.round(sv / 25), fx = Math.sin(p.yaw), fz = Math.cos(p.yaw); for (let i = 0; i < n; i++) { const k = i - (n - 1) / 2; X.ignite?.(p.x + fx * 3.4 + fz * k * 1.5, p.z + fz * 3.4 - fx * k * 1.5, 2, 1.4); } X.sfx?.('fire'); } }
     else if (sp.kind === 'gust') { V.burst(p.x + Math.sin(p.yaw) * 2, p.y + 1, p.z + Math.cos(p.yaw) * 2, sp.col, 20, 9); X.sfx?.('cast'); for (const e of G.ents) { if (e === p || e.dead || e.team === 'summon' || e.follower || dist(e, p) > 8 || Math.abs(angDiff(p.yaw, Math.atan2(e.x - p.x, e.z - p.z))) > .9) continue; damage(p, e, sp.dmg * mul, { el: 'storm', magic: true, kb: 4.5 + sv * .03, stagger: .5 }); } for (const b of G.cell.burns || []) if (Math.hypot(b.x - p.x, b.z - p.z) < 9) b.t = 0; for (const s of shots) if (s.owner !== p && Math.hypot(s.x - p.x, s.z - p.z) < 7) { s.vx *= -1; s.vz *= -1; s.owner = p; } }
     else if (sp.kind === 'self') { if (sp.bound) { p.bound = { id: sp.bound, t: sp.dur }; X.regear?.(); } for (const f of sp.fx || []) R.applyFx(p, f[0] === 'heal' || f[0] === 'armor' || f[0] === 'ward' ? [f[0], Math.round(f[1] * mul), f[2]] : f); V.heal(p.x, p.y, p.z, sp.col); X.sfx?.(sp.fx?.[0]?.[0] === 'heal' ? 'heal' : 'cast'); }
     else if (sp.kind === 'area') { V.burst(p.x, p.y + .3, p.z, sp.col, 22, sp.area * 1.4); X.sfx?.('cast'); for (const e of G.ents) { if (e === p || e.dead || e.team === 'summon' || dist(e, p) > sp.area) continue; if (sp.only === 'undead' && !e.def?.undead) continue; if (sp.grip) { e.chill = (e.chillT > 0 ? e.chill || 0 : 0) + sp.grip - 1; e.chillT = 6; } damage(p, e, (sp.dmg || 0) * mul, { el: sp.el || 'nature', magic: true, fx: sp.fx, kb: sp.quake ? 1 : .6, stagger: sp.quake }); } if (sp.quake) G.shake = .6; }
     else if (sp.kind === 'target') { let t = G.lockOn && !G.lockOn.dead ? G.lockOn : null, bs = 1e9; if (!t) for (const e of G.ents) { if (e === p || e.dead) continue; const d = dist(e, p), a = Math.abs(angDiff(G.camYaw + Math.PI, Math.atan2(e.x - p.x, e.z - p.z))); if (d < 20 && a < .5 && d + a * 20 < bs) { bs = d + a * 20; t = e; } }
       if (!t || (sp.only === 'beast' && !t.def?.beast) || (sp.only === 'person' && t.t !== 'npc')) { X.toast?.('Nothing here it will work on.', 'warn'); ok = false; }
-      else { const lv = t.lvl || 1, cap = 4 + sv * .22; if (lv > cap && sp.fx[0][0] !== 'bindspirit') X.toast?.(`${t.name} shrugs it off.`, 'warn'); else { for (const f of sp.fx) { if (f[0] === 'charm' && t.t === 'npc') { (S.npc[t.key] = S.npc[t.key] || {}).disp = Math.min(40, (S.npc[t.key].disp || 0) + 12); } t.fx.push({ id: f[0], mag: f[1], t: f[2], a: 0 }); if (f[0] === 'calm') { t.hostilePC = false; t.ai.tgt = null; } } V.burst(t.x, t.y + 1.2, t.z, sp.col, 10, 2); }
+      else { const lv = t.lvl || 1, cap = (4 + sv * .22) * (sp.capK || 1); if (lv > cap && sp.fx[0][0] !== 'bindspirit') X.toast?.(`${t.name} shrugs it off.`, 'warn'); else { for (const f of sp.fx) { if (f[0] === 'charm' && t.t === 'npc') { (S.npc[t.key] = S.npc[t.key] || {}).disp = Math.min(40, (S.npc[t.key].disp || 0) + 12); } t.fx.push({ id: f[0], mag: f[1], t: f[2], a: 0 }); if (f[0] === 'calm') { t.hostilePC = false; t.ai.tgt = null; } } V.burst(t.x, t.y + 1.2, t.z, sp.col, 10, 2); }
         if (t.t === 'npc' && t.law && !sp.illegal && sp.fx[0][0] !== 'charm' && sp.fx[0][0] !== 'calm') Gm.commit('assault', 0, t); } X.sfx?.('cast'); }
-    else if (sp.kind === 'summon') { const a = p.yaw + rnd(-.6, .6), e = Gm.spawnMob(sp.summon, p.x + Math.sin(a) * 2, p.z + Math.cos(a) * 2, { team: 'summon' }); e.timer = sp.dur * (sp.sch === 'druid' && R.hasPerk('druid', 4) ? 2 : sp.sch === 'necro' && R.hasPerk('necro', 4) ? 99 : 1); e.lvl = Math.round(e.lvl * (.8 + sv * .006)); V.poof(e.x, e.y + 1, e.z, sp.col); X.sfx?.('poof');
+    else if (sp.kind === 'summon') { const a = p.yaw + rnd(-.6, .6), e = Gm.spawnMob(sp.summon, p.x + Math.sin(a) * 2, p.z + Math.cos(a) * 2, { team: 'summon' }); e.timer = sp.dur * (sp.sch === 'druid' && R.hasPerk('druid', 4) ? 2 : sp.sch === 'necro' && R.hasPerk('necro', 4) ? 99 : 1) * (X.summonDurK?.(sp) ?? 1); e.lvl = Math.round(e.lvl * (.8 + sv * .006) * (sp.lvlK || 1)); X.onSummon?.(e, sp); V.poof(e.x, e.y + 1, e.z, sp.col); X.sfx?.('poof');
       if (G.ents.filter(q => q.team === 'summon' && !q.dead).length > 4) { X.toast?.('Five bound. The second article says four.', 'warn', 'horde'); Gm.commit('horde', 0); } }
     else if (sp.kind === 'corpse') { let t = null, bd = 9; for (const e of G.ents) if (e.dead && !e.raised && e.t !== 'pc' && !e.def?.ghostly && dist(e, p) < bd) { bd = dist(e, p); t = e; } if (!t) { X.toast?.('Nobody here to ask.', 'warn'); ok = false; } else { t.dead = false; t.deadT = 0; t.hp = t.hpMax * .7; t.team = 'summon'; t.hostilePC = false; t.raised = true; t.timer = sp.dur; t.loot = []; t.ai = { st: 'idle', t: 0 }; t.fx = []; V.poof(t.x, t.y + 1, t.z, sp.col); X.sfx?.('poof'); } }
     else if (sp.kind === 'unlock') { const f = G.focus?.ob; if (f && f.lock && !S.world.unlocked[f.lockId || f.cid] && f.lock <= sp.lvl + (sv >= 75 ? 1 : 0)) { S.world.unlocked[f.lockId || f.cid] = 1; X.sfx?.('lock'); X.toast?.('The lock gives up.'); if (f.owner) Gm.commit('lockpick', 0); } else { X.toast?.(f?.lock ? 'This lock is too much for it.' : 'Nothing locked in front of you.', 'warn'); ok = false; } }
@@ -360,7 +364,7 @@ export function updateAI(e, dt) {
     if (ai === 'archer' || ai === 'caster') { const los = !G.cell.col.blocked(e.x, e.z, tgt.x, tgt.z);
       if (dt2 < 5.5 && !e.act && e.cd > .35 && !d.named) { moveToward(e, e.x + (e.x - tgt.x) * 2, e.z + (e.z - tgt.z) * 2, spd * .9, dt, 0); e.yaw = Math.atan2(tgt.x - e.x, tgt.z - e.z); }      // nobody with a bow stands still to be hit
       if (dt2 < 5.5) { const a = Math.atan2(e.x - tgt.x, e.z - tgt.z); moveToward(e, e.x + Math.sin(a) * 4, e.z + Math.cos(a) * 4, spd * .9, dt); } else if (dt2 > 17 || !los) moveToward(e, tgt.x, tgt.z, spd, dt, 6); else { e.an.speed = 0; e.yaw += angDiff(e.yaw, Math.atan2(tgt.x - e.x, tgt.z - e.z)) * Math.min(1, dt * 8); }
-      if (e.cd <= 0 && los && dt2 < 24) { e.cd = rnd(1.8, 2.8); const sp = SPELLS[d.spell]; e.act = { name: ai === 'archer' ? 'shoot' : 'cast', t: 0, dur: ai === 'archer' ? .9 : .7, hitU: .6, tgt, shot: () => { if (tgt.dead) return; if (ai === 'archer') shoot(e, .8, 'arrow_iron', tgt); else bolt(e, { ...sp, dmg: d.dmg }, tgt); } }; if (ai === 'archer') e.aimT = .5; }
+      if (e.cd <= 0 && los && dt2 < 24 && !(ai === 'caster' && fxHas(e, 'silence'))) { e.cd = rnd(1.8, 2.8); const sp = SPELLS[d.spell]; e.act = { name: ai === 'archer' ? 'shoot' : 'cast', t: 0, dur: ai === 'archer' ? .9 : .7, hitU: .6, tgt, shot: () => { if (tgt.dead) return; if (ai === 'archer') shoot(e, .8, 'arrow_iron', tgt); else bolt(e, { ...sp, dmg: d.dmg }, tgt); } }; if (ai === 'archer') e.aimT = .5; }
       return; }
     // charge: a boar lowers its head from a way off
     if (d.charge && !A.charge && dt2 > 5 && dt2 < 13 && e.cd <= 0 && Math.random() < dt * 1.2) { A.charge = { t: -.55, a: Math.atan2(tgt.x - e.x, tgt.z - e.z) }; V.mark(e.x, e.y + e.h + .3, e.z); X.sfx?.('growl'); }

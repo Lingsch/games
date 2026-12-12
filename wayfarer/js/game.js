@@ -135,26 +135,27 @@ function updatePlayer(dt) {
   spd *= Math.max(.3, mag); if (p.blocking) spd *= .5; if (p.act?.slow) spd *= p.act.slow; if (p.aim > 0) spd *= .45; if (enc) spd = Math.min(spd, 1.3); spd *= (1 - Math.min(.8, R.fxSum(p.fx, 'slow') / 100)) * (1 + R.fxP('swift') / 100) * (S.cheat?.fast ? 3 : 1);
   if (p.barrel) spd = Math.min(spd, 1.7);      // a barrel shuffles
   if (p.ride) spd = (I.sprint && mag > .5 ? (p.ride.def?.gallop || 10.4) : (p.ride.def?.trot || 6)) * Math.max(.3, mag);      // his legs, not yours: your load and your wind do not come into it
-  if (held || G.fishing || p.boat) spd = 0; if (p.act?.roll) { spd = 7.2; }
-  const tx = p.act?.roll ? Math.sin(p.yaw + (p.act.off || 0)) * spd : dx * spd, tz = p.act?.roll ? Math.cos(p.yaw + (p.act.off || 0)) * spd : dz * spd, k = p.grounded || p.swim ? 14 : 3; if (!p.glide) { p.vx = damp(p.vx, tx, k, dt); p.vz = damp(p.vz, tz, k, dt); }
+  if (held || G.fishing || p.boat) spd = 0; if (p.act?.roll) { spd = 7.2; } if (p.float && !p.grounded && !p.swim) spd = (4.5 + ath * .012) * Math.max(.3, mag) * (p.float === 2 ? (I.sprint ? 2.6 : 1.9) : .8);      // Build 13.3: levitating drifts; flying is quick
+  const tx = p.act?.roll ? Math.sin(p.yaw + (p.act.off || 0)) * spd : dx * spd, tz = p.act?.roll ? Math.cos(p.yaw + (p.act.off || 0)) * spd : dz * spd, k = p.grounded || p.swim || p.float ? 14 : 3; if (!p.glide) { p.vx = damp(p.vx, tx, k, dt); p.vz = damp(p.vz, tz, k, dt); }
   if (mag > .05 && !held && !p.act?.swing && !p.act?.roll && !p.aim && !(G.lockOn && (p.blocking || G.combatT > 0))) p.yaw += angDiff(p.yaw, Math.atan2(dx, dz)) * Math.min(1, dt * (p.ride ? 5 : p.glide ? 2.2 : 13));
   else if (G.lockOn && !G.lockOn.dead && !p.act?.roll && (p.blocking || G.combatT > 0)) p.yaw += angDiff(p.yaw, Math.atan2(G.lockOn.x - p.x, G.lockOn.z - p.z)) * Math.min(1, dt * 10);
   if (p.glide) { const s = 7.6 * (1 + .25 * Math.cos(angDiff(p.yaw, WIND.yaw))); p.vx = damp(p.vx, Math.sin(p.yaw) * s, 2.5, dt); p.vz = damp(p.vz, Math.cos(p.yaw) * s, 2.5, dt); }      // a glider goes where you face, better with the wind
   if (mag > .1 && G.fishing) { G.fishing = null; X.toast?.('You reel in.'); }
   // step, with the ground, walls and water all having a say
-  const ox = p.x, oz = p.z, oh = c.hgt(ox, oz); p.x += p.vx * dt; p.z += p.vz * dt; if (!(p.glide && p.y - oh > 11)) c.col.resolve(p, p.ride ? .6 : p.r, p.y);      // high on the glider you are over the roofs
+  const ox = p.x, oz = p.z, oh = c.hgt(ox, oz); p.x += p.vx * dt; p.z += p.vz * dt; if (!((p.glide || p.float) && p.y - oh > 11)) c.col.resolve(p, p.ride ? .6 : p.r, p.y);      // high on the glider you are over the roofs
   let gh = p.boat ? (c.water ?? 0) + .25 + (c.boat?.bob || 0) + (c.boat?.deck || 0) : c.hgt(p.x, p.z); const step = Math.hypot(p.x - ox, p.z - oz);
   if (c.outdoor && p.grounded && step > 1e-4 && (gh - oh) / step > 1.35 && gh - p.y > .3) { p.x = ox; p.z = oz; gh = oh; p.vx *= .2; p.vz *= .2; }
   if (p.ride && c.water != null && gh < c.water - .5 && gh < oh) { p.x = ox; p.z = oz; gh = oh; p.vx = p.vz = 0; X.toast?.('Thursday does not swim.', 'warn', 'noswim'); }
-  const wl = c.water, deep = wl != null && gh < wl - 1.25;
+  const wl = c.water; if (wl != null && gh < wl && R.fxP('waterWalk') > 0) gh = wl;      // Build 13.3: water walking
+  const deep = wl != null && gh < wl - 1.25;
   if (deep) { p.glide = false; if (!p.swim) { p.swim = true; V.splash(p.x, wl, p.z, 10); X.sfx?.('splash'); } p.y = damp(p.y, wl - 1.28, 8, dt); p.vy = 0; p.grounded = false; if (step > .01 && Math.random() < dt * 4) V.splash(p.x, wl, p.z, 2); }
   else { if (p.swim) { p.swim = false; p.grounded = true; p.y = Math.max(p.y, gh); }
     if (p.grounded) p.glide = false;
     if (I.jumpTap && p.barrel) X.barrelOut?.();      // and out you leap
     if (I.jumpTap && !p.grounded && !p.swim && !p.ride && !p.boat && !held && R.itemCount('x_glider')) toggleGlide(p, true);      // Hobb's glider opens in the air
     if (p.glide) { p.vy = Math.max(p.vy - 22 * dt, -2.3); p.st -= dt * 3.5; if (p.act || p.aim > 0) p.glide = false; else if (p.st <= 0) { p.st = 0; p.glide = false; X.toast?.('Your arms give out.', 'warn'); } }
-    if (I.jumpTap && p.grounded && !held && !p.act && p.st > 5 && !p.ride) { p.vy = 6.6 + R.sk('acrobatics') * .03; p.grounded = false; p.st -= 5; R.gain('acrobatics', 1.2); X.sfx?.('jump'); }
-    if (!p.grounded) { if (!p.glide) p.vy -= 22 * dt; p.y += p.vy * dt; if (p.y <= gh) { const v = -p.vy; if (p.glide) { p.glide = false; if (p.glideD > 40 && !S.world.flags.glided40) { S.world.flags.glided40 = 1; R.journal(`I flew ${Math.round(p.glideD)} paces on Hobb's glider and came down alive. Hobb owes me half my money.`); } } p.y = gh; p.grounded = true; p.vy = 0; if (v > 4) { V.dust(p.x, p.y, p.z, 3); X.sfx?.('land'); } if (v > 14) { const d = (v - 14) * 4.5 * (R.hasPerk('acrobatics', 2) ? .5 : 1); C.damage(null, p, d, { el: 'fall' }); R.gain('acrobatics', d * .3); } } }
+    if (I.jumpTap && p.grounded && !held && !p.act && p.st > 5 && !p.ride) { p.vy = (6.6 + R.sk('acrobatics') * .03) * Math.sqrt(1 + R.fxP('jumpK') / 100) * (X.jumpK?.() ?? 1); p.grounded = false; p.st -= 5; R.gain('acrobatics', 1.2); X.sfx?.('jump'); }
+    X.floatLift?.(p, I, held); if (!p.grounded) { if (!p.glide && !X.floatVy?.(p, I, dt)) p.vy -= 22 * dt; p.y += p.vy * dt; if (p.y <= gh) { const v = -p.vy; if (p.glide) { p.glide = false; if (p.glideD > 40 && !S.world.flags.glided40) { S.world.flags.glided40 = 1; R.journal(`I flew ${Math.round(p.glideD)} paces on Hobb's glider and came down alive. Hobb owes me half my money.`); } } p.y = gh; p.grounded = true; p.vy = 0; if (v > 4) { V.dust(p.x, p.y, p.z, 3); X.sfx?.('land'); } if (v > 14 && !(R.fxP('slowfall') > 0)) { const d = (v - 14) * 4.5 * (R.hasPerk('acrobatics', 2) ? .5 : 1); C.damage(null, p, d, { el: 'fall' }); R.gain('acrobatics', d * .3); } } }
     else { if (gh < p.y - .6) { p.grounded = false; p.vy = 0; } else p.y = gh; } }
   if (wl != null && !deep && gh < wl - .15 && step > .02 && Math.random() < dt * 5) V.splash(p.x, wl, p.z, 1);
   const moved = Math.hypot(p.x - ox, p.z - oz), sp = moved / Math.max(dt, 1e-4); if (p.glide) { p.glideD = (p.glideD || 0) + moved; S.stats.glided = (S.stats.glided || 0) + moved; } p.an.speed = damp(p.an.speed, sp, 14, dt);
@@ -166,7 +167,7 @@ function updatePlayer(dt) {
   if (p.swim && p.st <= 0) { p.drownT = (p.drownT || 0) + dt; if (p.drownT > 1) { p.drownT = 0; X.toast?.('You are going under.', 'warn', 'drown'); C.damage(null, p, 6, { el: 'water' }); } }
   if ((!sprint || R.hasPerk('athletics', 4)) && !p.blocking && !p.act && !p.aim && !p.swim && !p.glide) p.st = Math.min(mst, p.st + dt * (8 + mst * .04) * (R.hasPerk('light', 1) && R.armorKinds().light ? 1.3 : 1) * (p.st <= 0 ? .5 : 1));
   p.mp = Math.min(mmp, p.mp + dt * (.5 + mmp * .012) * (1 + (R.at('wil') - 40) * .015) * (X.needK?.('mpr') ?? 1)); if (!(G.combatT > 0) && (X.needK?.('hpr') ?? 1) > 0) p.hp = Math.min(mhp, p.hp + dt * (.25 + mhp * .002)); p.hp = Math.min(p.hp, mhp); p.st = Math.min(p.st, mst);
-  if (p.bound) { p.bound.t -= dt * (G.combatT > 0 && R.hasPerk('binding', 4) ? 0 : 1); if (p.bound.t <= 0) { p.bound = null; X.regear(); X.toast?.('The bound blade fades.'); } }
+  if (p.bound) { p.bound.t -= dt * (G.combatT > 0 && X.hasTree?.('bi_fight') ? 0 : 1); if (p.bound.t <= 0) { p.bound = null; X.regear(); X.toast?.('The bound blade fades.'); } }
   if (p.fx.some(f => f.id === 'invis') && (p.act?.swing)) p.fx = p.fx.filter(f => f.id !== 'invis');
   if (G.fishing) { G.fishing.t -= dt; if (G.fishing.t <= 0) { const fl = G.fishing; G.fishing = null; if (fl.big && Math.random() < .12) { X.toast?.('Something takes the line, and then the rest of it, and has a look at you. It has a lot of eye.', 'warn'); V.splash(p.x, 0, p.z + 2.5, 16); X.sfx?.('splash'); G.shake = Math.max(G.shake || 0, .5); riseThing(p.x + Math.sin(p.yaw) * 8.5, p.z + Math.cos(p.yaw) * 8.5); }
     else if (Math.random() < .5 + R.sk('forage') * .005) { fishCatch(fl, Math.random()); R.gain('forage', 4); V.splash(p.x, 0, p.z + 2.5, 8); } else X.toast?.('Nothing. The lake keeps it.'); } }

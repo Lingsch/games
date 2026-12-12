@@ -15,7 +15,7 @@ const IC = { sword: 'M4 20l3-3M5 14l5 5M8 16L20 4l-4 1L6 15', axe: 'M6 20L16 6M1
   shield: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z', helm: 'M5 14a7 7 0 0 1 14 0v5h-4v-4H9v4H5z', armor: 'M8 4l4 2 4-2 4 3-2 4-2-1v10H8V10l-2 1-2-4z', boots: 'M8 4h5v9l5 3v3H8z', hand: 'M8 20v-8M8 12V6M11 12V4M14 12V5M17 13V8M8 20h7l2-7',
   potion: 'M10 3h4M10 3v5l-4 8a3 3 0 0 0 3 5h6a3 3 0 0 0 3-5l-4-8V3M8 15h8', food: 'M5 13a7 5 0 0 1 14 0v4H5zM9 10v2M12 9v3M15 10v2', leaf: 'M5 19c0-9 5-14 14-14 0 9-5 14-14 14zM5 19l9-9', ore: 'M4 17l4-8 5-3 7 5-2 7H7zM8 9l4 5 8-3M12 14l-5 4',
   book: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6', key: 'M4 14a4 4 0 1 0 8 0a4 4 0 1 0-8 0M11 11l9-8M17 5l2 2M15 7l2 2', coin: 'M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0M12 8v8M10 10h3a1.5 1.5 0 0 1 0 3h-2', gem: 'M7 4h10l4 6-9 11L3 10zM3 10h18M9 4l3 6 3-6',
-  rune: 'M7 3h10l2 18H5zM12 7v10M12 7l3 3-3 3M9.5 15l2.5 2', bag: 'M6 9h12l2 11H4zM9 9V6a3 3 0 0 1 6 0v3', lamp: 'M9 8h6l2 10H7zM10 8V5h4v3M12 2v3M7 21h10', pick: 'M4 20l10-10M14 10l3-6 3 1-2 5zM8 16l2 2',
+  alter: 'M20 4c-8 0-14 6-14 14v2M6 18c4 0 9-2 11-6M9 13h6M12 9h5', conj: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7l4 8H8z', myst: 'M12 12m-2 0a2 2 0 1 0 4 0a4 4 0 1 0-8 0a6 6 0 1 0 12 0M12 2v2M12 20v2', rune: 'M7 3h10l2 18H5zM12 7v10M12 7l3 3-3 3M9.5 15l2.5 2', bag: 'M6 9h12l2 11H4zM9 9V6a3 3 0 0 1 6 0v3', lamp: 'M9 8h6l2 10H7zM10 8V5h4v3M12 2v3M7 21h10', pick: 'M4 20l10-10M14 10l3-6 3 1-2 5zM8 16l2 2',
   flame: 'M12 3c4 5 6 7 6 11a6 6 0 0 1-12 0c0-2 1-4 3-5 0 3 1 4 2 4 0-4-1-6 1-10z', skull: 'M5 11a7 7 0 0 1 14 0c0 3-1 4-2 5v3H7v-3c-1-1-2-2-2-5zM9 11h.01M15 11h.01M11 16l1-2 1 2', paw: 'M12 13c3 0 5 2 5 4s-2 3-5 3-5-1-5-3 2-4 5-4zM6 9h.01M10 6h.01M14 6h.01M18 9h.01',
   sun: 'M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4', eye: 'M2 12c3-5 6-7 10-7s7 2 10 7c-3 5-6 7-10 7s-7-2-10-7zM9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0', knot: 'M5 12a7 7 0 1 0 14 0a7 7 0 1 0-14 0M12 5c-4 3-4 11 0 14M12 5c4 3 4 11 0 14M5 12h14',
   hammer: 'M14 4l6 6-3 3-6-6zM12.5 8.5L4 17l3 3 8.5-8.5', needle: 'M4 20L18 6M18 6l2-2M15 9c2-3 6-3 5 1M7 17c-2 1-3 3-2 3', pot: 'M4 10h16v5a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6zM2 10h20M9 6c0-2 2-2 2-4M14 6c0-2 2-2 2-4',
@@ -26,7 +26,7 @@ const IC = { sword: 'M4 20l3-3M5 14l5 5M8 16L20 4l-4 1L6 15', axe: 'M6 20L16 6M1
   up: 'M12 20V5M5 12l7-7 7 7', target: 'M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0M10 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0M12 1v4M12 19v4M1 12h4M19 12h4', roll: 'M5 12a7 7 0 1 1 7 7M12 19l-3-3M12 19l-3 3', arrow: 'M4 20L20 4M20 4h-6M20 4v6M4 20l2-6M4 20l6-2',
   bed: 'M3 18V8M3 14h18v4M21 18v-6a3 3 0 0 0-3-3h-7v5M5 11a2 2 0 1 0 4 0a2 2 0 1 0-4 0', clock: 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 7v5l3 2', person: 'M8 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M4 21c0-5 3-8 8-8s8 3 8 8' };
 export const icon = (n, style = '') => `<svg class="ic" viewBox="0 0 24 24" style="${style}"><path d="${IC[n] || IC.bag}"/></svg>`;
-export const SKILL_IC = { blade: 'sword', axe: 'axe', mace: 'mace', spear: 'spear', archery: 'bow', block: 'shield', heavy: 'helm', light: 'armor', blast: 'flame', touch: 'hand', shaping: 'rune', druid: 'paw', necro: 'skull', lamp: 'sun', illusion: 'eye', binding: 'knot', smith: 'hammer', leather: 'needle', alchemy: 'potion', cooking: 'pot', rune: 'rune', sneak: 'sneak', lock: 'lock', pick: 'hand', speech: 'speech', athletics: 'run', acrobatics: 'jump', forage: 'basket' };
+export const SKILL_IC = { blade: 'sword', axe: 'axe', mace: 'mace', spear: 'spear', archery: 'bow', block: 'shield', heavy: 'helm', light: 'armor', blast: 'flame', touch: 'hand', shaping: 'rune', druid: 'paw', necro: 'skull', lamp: 'sun', illusion: 'eye', binding: 'knot', alter: 'alter', conj: 'conj', myst: 'myst', smith: 'hammer', leather: 'needle', alchemy: 'potion', cooking: 'pot', rune: 'rune', sneak: 'sneak', lock: 'lock', pick: 'hand', speech: 'speech', athletics: 'run', acrobatics: 'jump', forage: 'basket' };
 export function itemIcon(id) { const d = ITEMS[id]; if (!d) return 'bag'; if (d.type === 'weapon') return { dagger: 'sword', sword: 'sword', axe: 'axe', mace: 'mace', hammer: 'hammer', spear: 'spear', staff: 'spear', bow: 'bow' }[d.wtype] || 'sword'; if (d.type === 'shield') return 'shield';
   if (d.type === 'armor') return d.slot === 'head' ? 'helm' : d.slot === 'feet' ? 'boots' : d.slot === 'hands' ? 'hand' : 'armor'; if (d.type === 'potion') return 'potion'; if (d.type === 'food') return 'food'; if (d.type === 'ingr') return 'leaf'; if (d.type === 'book') return 'book'; if (d.type === 'ammo') return 'arrow';
   if (d.key) return 'key'; if (d.rune) return 'rune'; if (id.startsWith('gem')) return 'gem'; if (id === 'gold' || id === 'bonecoin') return 'coin'; if (id === 'lockpick') return 'pick'; if (d.use === 'torch' || id.startsWith('wick')) return 'lamp'; if (id.startsWith('o_') || id.startsWith('g_')) return 'ore'; return 'bag'; }
@@ -70,13 +70,13 @@ function updateBubbles(dt) {
 }
 
 // ---------- controls ----------
-const keys = {}; let mouseAtk = false, mouseAlt = false, tAtk = false, tAlt = false, stickId = null, sx = 0, sy = 0, camId = null, cmx = 0, cmy = 0, dragging = false;
+const keys = {}; let mouseAtk = false, mouseAlt = false, tAtk = false, tAlt = false, tJmp = false, tCast = false, stickId = null, sx = 0, sy = 0, camId = null, cmx = 0, cmy = 0, dragging = false;
 const tap = {};      // one-frame presses, read then cleared by poll()
 export function poll() {
   const I = G.input; let mx = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0) + sx, my = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) + sy;
   I.mx = clamp(mx, -1, 1); I.my = clamp(my, -1, 1); I.sprint = !!(keys.ShiftLeft || keys.ShiftRight) || (G.touch && Math.hypot(sx, sy) > .96 && !G.player?.sneak);
   const atk = mouseAtk || tAtk || !!keys.KeyJ; I.atkDown = atk && !I.atk || !!tap.atk; I.atk = atk; I.alt = mouseAlt || tAlt || !!keys.KeyK;
-  I.jumpTap = !!tap.jump; I.sneakTap = !!tap.sneak; I.cast = !!tap.cast; I.roll = !!tap.roll; for (const k in tap) delete tap[k];
+  I.jumpHeld = !!keys.Space || tJmp; I.castHeld = !!keys.KeyQ || tCast; I.jumpTap = !!tap.jump; I.sneakTap = !!tap.sneak; I.cast = !!tap.cast; I.roll = !!tap.roll; for (const k in tap) delete tap[k];
 }
 function hotUse(i) { const h = S.hot[i]; if (!h) return; if (h.t === 'spell') { S.spell = h.id; tap.cast = 1; hotDirty = true; } else if (R.itemCount(h.id)) { R.useItem(h.id); hotDirty = true; } else X.toast('None left.', 'warn', 'none'); }
 export function initInput() {
@@ -101,7 +101,7 @@ export function initInput() {
   const endT = e => { for (const t of e.changedTouches) { if (t.identifier === stickId) { stickId = null; sx = sy = 0; nub.style.transform = ''; } if (t.identifier === camId) camId = null; } }; addEventListener('touchend', endT); addEventListener('touchcancel', endT);
   cv.addEventListener('touchstart', e => { setTouch(); wake(); if (isOpen()) return; const t = e.changedTouches[0]; if (camId === null) { camId = t.identifier; cmx = t.clientX; cmy = t.clientY; } e.preventDefault(); }, { passive: false });
   const hold = (id, on, off) => { const b = $(id); b.addEventListener('touchstart', e => { setTouch(); wake(); on(); b.classList.add('on'); e.preventDefault(); e.stopPropagation(); }, { passive: false }); const up = e => { off && off(); b.classList.remove('on'); e.preventDefault(); }; b.addEventListener('touchend', up); b.addEventListener('touchcancel', up); b.addEventListener('mousedown', e => { on(); e.stopPropagation(); }); b.addEventListener('mouseup', () => off && off()); };
-  hold('bAtk', () => { tAtk = true; tap.atk = 1; }, () => { tAtk = false; }); hold('bBlk', () => { tAlt = true; }, () => { tAlt = false; }); hold('bCast', () => { tap.cast = 1; }); hold('bJmp', () => { tap.jump = 1; }); hold('bSnk', () => { tap.sneak = 1; }); hold('bLock', () => Gm.toggleLock()); hold('bRoll', () => { tap.roll = 1; });
+  hold('bAtk', () => { tAtk = true; tap.atk = 1; }, () => { tAtk = false; }); hold('bBlk', () => { tAlt = true; }, () => { tAlt = false; }); hold('bCast', () => { tap.cast = 1; tCast = true; }, () => { tCast = false; }); hold('bJmp', () => { tap.jump = 1; tJmp = true; }, () => { tJmp = false; }); hold('bSnk', () => { tap.sneak = 1; }); hold('bLock', () => Gm.toggleLock()); hold('bRoll', () => { tap.roll = 1; });
   $('bAtk').innerHTML = icon('sword'); $('bBlk').innerHTML = icon('shield'); $('bCast').innerHTML = icon('spark'); $('bJmp').innerHTML = icon('up'); $('bSnk').innerHTML = icon('sneak'); $('bLock').innerHTML = icon('target'); $('bRoll').innerHTML = icon('roll'); $('menuB').innerHTML = icon('menu');
   $('menuB').addEventListener('click', () => { wake(); X.menu?.('items'); }); $('prompt').addEventListener('click', () => Gm.interact());
   $('hot').addEventListener('click', e => { const b = e.target.closest('button'); if (b) hotUse(+b.dataset.i); });
@@ -125,7 +125,7 @@ function drawCompass() {
 }
 function buildHot() {
   hotDirty = false; const n = G.touch ? 4 : 6; let h = '';
-  for (let i = 0; i < n; i++) { const s = S.hot[i]; if (!s) { h += `<button data-i="${i}" style="opacity:.45">${G.touch ? '' : `<u>${i + 1}</u>`}</button>`; continue; } const sp = s.t === 'spell', cnt = sp ? '' : R.itemCount(s.id), ic = sp ? ({ blast: 'flame', touch: 'hand', shaping: 'rune', druid: 'paw', necro: 'skull', lamp: 'sun', illusion: 'eye', binding: 'knot' }[SPELLS[s.id].sch]) : itemIcon(s.id);
+  for (let i = 0; i < n; i++) { const s = S.hot[i]; if (!s) { h += `<button data-i="${i}" style="opacity:.45">${G.touch ? '' : `<u>${i + 1}</u>`}</button>`; continue; } const sp = s.t === 'spell', cnt = sp ? '' : R.itemCount(s.id), ic = sp ? ({ blast: 'flame', touch: 'hand', shaping: 'rune', druid: 'paw', necro: 'skull', lamp: 'sun', illusion: 'eye', binding: 'knot', alter: 'alter', conj: 'conj', myst: 'myst' }[SPELLS[s.id].sch]) : itemIcon(s.id);
     h += `<button data-i="${i}" class="${sp && S.spell === s.id ? 'on' : ''}" title="${esc(sp ? SPELLS[s.id].n : ITEMS[s.id].name)}">${G.touch ? '' : `<u>${i + 1}</u>`}${icon(ic, sp ? 'color:#2d7fd3' : '')}${cnt !== '' ? `<b>${cnt}</b>` : ''}</button>`; }
   $('hot').innerHTML = h; $('bRoll').classList.remove('hide');
 }
