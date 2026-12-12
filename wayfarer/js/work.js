@@ -11,6 +11,7 @@ const { topic, st, give, pay, has, disp } = Q;
 const nm = k => NPCS[k].name;
 const W = h => { const w = S.world.work = S.world.work || {}; return w[h] = w[h] || { done: 0 }; };
 const rankOf = h => Math.min(HOUSES[h]?.ranks.length || 3, S.fac[h] | 0);
+X.houseRank = rankOf; X.houses = HOUSES;
 const alive = ks => ks.filter(k => NPCS[k] && npcAlive(k));
 
 export const HOUSES = {
@@ -63,7 +64,8 @@ function finish(h) {
   const H = HOUSES[h], w = W(h), j = w.job; if (!j || !isDone(j)) return ['Not yet.'];
   if (j.t === 'collect') { if (S.gold < j.amt) return [`${j.amt} coin, I said. You are holding ${S.gold}. The Hand counts.`]; S.gold -= j.amt; }
   if (j.t === 'fetch') R.removeItem(j.item, j.n); if (j.cnt) X.jobFinish?.(j); w.job = null; w.done++; const out = [pick(H.done)], amt = wage(h, j); if (H.coin) give(H.coin, amt); else pay(amt);
-  const want = w.done >= 10 && H.ranks.length > 3 ? 4 : w.done >= 6 ? 3 : w.done >= 3 ? 2 : 1, was = S.fac[h] | 0;
+  const byJobs = w.done >= 10 && H.ranks.length > 3 ? 4 : w.done >= 6 ? 3 : w.done >= 3 ? 2 : 1, was = S.fac[h] | 0, want = Math.max(Math.min(was || 1, byJobs), Math.min(byJobs, X.rankCap?.(h) ?? 9));      // Build 15.3: rank needs skill as well as jobs (fates.js)
+  if (byJobs > want && want >= was) out.push(X.rankWhy?.(h, want + 1) || '');
   if (want > was) { S.fac[h] = want; w.rankDay = dayOf(); for (let r = was + 1; r <= want; r++) for (const id of H.gifts[r] || []) give(id); out.push(H.up[want - 1]); X.toast?.(`${H.ranks[want - 1]} of ${H.n}`, 'skill'); R.journal(`I am now ${H.ranks[want - 1]} of ${H.n}.`); }
   return out;
 }
