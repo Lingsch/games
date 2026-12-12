@@ -159,7 +159,7 @@ function updatePlayer(dt) {
     else { if (gh < p.y - .6) { p.grounded = false; p.vy = 0; } else p.y = gh; } }
   if (wl != null && !deep && gh < wl - .15 && step > .02 && Math.random() < dt * 5) V.splash(p.x, wl, p.z, 1);
   const moved = Math.hypot(p.x - ox, p.z - oz), sp = moved / Math.max(dt, 1e-4); if (p.glide) { p.glideD = (p.glideD || 0) + moved; S.stats.glided = (S.stats.glided || 0) + moved; } p.an.speed = damp(p.an.speed, sp, 14, dt);
-  if (moved > 0) { if (p.swim) R.gain('swim', moved * .07); else if (!p.ride) R.gain('athletics', moved * (sprint ? .035 : .018)); else R.gain('ride', moved * .02); else S.stats.ridden = (S.stats.ridden || 0) + moved; p.stepD = (p.stepD || 0) + moved; if (p.stepD > (sprint ? 2.6 : 2.1) && p.grounded) { p.stepD = 0; if (!p.sneak) X.sfx?.('step'); if (sp > 5 && c.outdoor) V.dust(p.x, p.y, p.z, 1); } }
+  if (moved > 0) { if (p.swim) R.gain('swim', moved * .07); else if (!p.ride) R.gain('athletics', moved * (sprint ? .035 : .018)); else { R.gain('ride', moved * .02); S.stats.ridden = (S.stats.ridden || 0) + moved; } p.stepD = (p.stepD || 0) + moved; if (p.stepD > (sprint ? 2.6 : 2.1) && p.grounded) { p.stepD = 0; if (!p.sneak) X.sfx?.('step'); if (sp > 5 && c.outdoor) V.dust(p.x, p.y, p.z, 1); } }
   if (p.boat) boatStep(dt, dx, dz, held ? 0 : mag);
   // breath, mana and mending
   const mst = R.maxSt(), mmp = R.maxMp(), mhp = R.maxHp();
