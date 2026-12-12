@@ -58,7 +58,15 @@ function build(id) { if (id !== makersId()) return null; const L = F.landAt(seed
     for (let k = 0; k < 6; k++) for (let i = 0; i < 5; i++) { const a = (k * 5 + i) / 30 * TAU + .1, x = Math.sin(a) * 16, z = Math.cos(a) * 16, yy = hgt(x, z); if (i < 4) { g.box(.55, 3.4, .55, { p: [x, yy + 1.7, z], r: [0, a, 0], col: [0xb8b4a4, 0xf0ece0] }); c.col.add({ x, z, r: .45 }); c.hooks.push({ x, z, y: yy, top: 3.4, tree: true }); } else { const a2 = (k * 5 + 1.5) / 30 * TAU + .1, x2 = Math.sin(a2) * 16.5, z2 = Math.cos(a2) * 16.5; g.box(.4, .4, 11.5, { p: [x2, hgt(x2, z2) + 1.9, z2], r: [.32, a2 + Math.PI / 2, 0], col: [0xa8a494, 0xe0dccc] }); } }
     c.objs.push({ kind: 'touch', id: id + '_first', x: 0, y, z: 8.2, r: 2.6, name: 'The First Machine', verb: 'Listen', act: () => X.toast?.(MS().st >= 100 ? 'It ticks, evenly. It sounds like something that has finished a long sum and started the next.' : 'It is counting. You can hear your own steps get added, a moment after you take them.', 'quest') }); }
   // the three halls on the rim, each with its open tally out in front
-  HALLS.forEach((h, i) => { const y = hgt(h.x, h.z); g.push(h.x, y, h.z, h.a + Math.PI); g.box(16, .6, 12, { p: [0, .3, 0], col: [0xc8c4b4, 0xf0ece0] }); g.box(14, 7, 9, { p: [0, 4.1, -1], col: [0xb0ac9c, 0xe8e4d4] }); g.box(16.5, .8, 12.5, { p: [0, 8, 0], col: [0x9a9686, 0xd0ccbc] }); for (let k = 0; k < 6; k++) g.cyl(.45, .5, 7, 8, { p: [-6.5 + k * 2.6, 4.1, 4.6], col: [0xd0ccbc, 0xffffff] }); g.box(3, 5, .3, { p: [0, 3.1, 3.6], col: 0x0c0c10 }); for (let k = 0; k <= i; k++) g.box(.3, 1.4, .1, { p: [-.5 * i + k, 9.4, 5.6], col: [0x7a5a28, 0xd0a850] }); g.pop(); c.col.add({ x: h.x, z: h.z, hw: 8, hd: 6, yaw: h.a + Math.PI });
+  HALLS.forEach((h, i) => { const y = hgt(h.x, h.z); g.push(h.x, y, h.z, h.a + Math.PI); g.box(16, .6, 12, { p: [0, .3, 0], col: [0xc8c4b4, 0xf0ece0] }); g.box(14, 7, 9, { p: [0, 4.1, -1], col: [0xb0ac9c, 0xe8e4d4] }); g.box(16.5, .8, 12.5, { p: [0, 8, 0], col: [0x9a9686, 0xd0ccbc] }); for (let k = 0; k < 6; k++) g.cyl(.45, .5, 7, 8, { p: [-6.5 + k * 2.6, 4.1, 4.6], col: [0xd0ccbc, 0xffffff] }); g.box(3, 5, .3, { p: [0, 3.1, 3.6], col: 0x0c0c10 }); // One, two and three raised roof bays repeat the tally over the entrance.
+    const trim=[0x337a80,0x984639,0x514475][i];
+    g.box(16.65,.27,12.65,{p:[0,8.02,0],col:trim});
+    for(let k=0;k<=i;k++){
+      const u=(k-i/2)*4.3, height=i===2&&k===1?3.6:2.1;
+      g.box(3.9,height,9.6,{p:[u,8.4+height/2,0],col:0xd8cda9});
+      g.box(4.2,.41,10,{p:[u,8.4+height,0],col:trim});
+      g.box(.43,1.53,.24,{p:[u,9.42,4.86],col:0x976222});
+    } g.pop(); c.col.add({ x: h.x, z: h.z, hw: 8, hd: 6, yaw: h.a + Math.PI });
     const sy = hgt(h.sx, h.sz); g.push(h.sx, sy, h.sz, h.a + Math.PI); g.box(2.2, 2.6, .6, { p: [0, 1.3, 0], col: [0x8a8676, 0xc8c4b4] }); for (let k = 0; k < 4; k++) g.box(.14, 1.5, .08, { p: [-.6 + k * .4, 1.5, .32], col: 0x1a1a20 }); g.pop(); c.col.add({ x: h.sx, z: h.sz, r: 1.1 });
     const fx = h.sx - Math.sin(h.a) * 1.6, fz = h.sz - Math.cos(h.a) * 1.6; c.objs.push({ kind: 'touch', id: `${id}_tally${i}`, x: fx, y: sy, z: fz, r: 2.4, name: `The Open Tally, ${h.name}`, verb: 'Cut the fifth line', act: () => strike(c, i) }); });
   // the makers' inventory: ten stones round the middle

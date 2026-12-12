@@ -47,17 +47,20 @@ export const FLATS = [
   { k: 'lighthouse', x: -520, z: -1100, r: 10, b: 10 }, { k: 'fortkell', x: 115, z: -665, r: 18, b: 14 }, { k: 'fortgrim', x: 510, z: -895, r: 18, b: 12 },
   { k: 'blackwater', x: -446, z: -1362, r: 18, b: 10, y: 4 }, { k: 'shellhome', x: 300, z: -1300, r: 12, b: 8, y: 3 }, { k: 'mourne', x: 30, z: -1490, r: 30, b: 16, y: 28 }, { k: 'northgate', x: 0, z: -404, r: 9, b: 8 }, { k: 'saltW', x: -92, z: -1026, r: 20, b: 10, y: 2.6 }, { k: 'saltE', x: 92, z: -1026, r: 20, b: 10, y: 2.6 },
   // the west (y from the west's own land)
-  { k: 'lifthead', x: -540, z: 10, r: 14, b: 12 }, { k: 'dustwell', x: -680, z: 120, r: 18, b: 12 }, { k: 'ironwater', x: -880, z: -60, r: 46, b: 14 }, { k: 'deepcut', x: -1020, z: -300, r: 22, b: 14 },
+  { k: 'lifthead', x: -540, z: 10, r: 14, b: 12 }, { k: 'dustwell', x: -680, z: 120, r: 29, b: 12 }, { k: 'ironwater', x: -880, z: -60, r: 51, b: 14 }, { k: 'deepcut', x: -1020, z: -300, r: 22, b: 14 },
   { k: 'redmesa', x: -1200, z: 244, r: 24, b: 12 },
   // the south (the Thornwild) and the east (the Cinderlands)
-  { k: 'landing', x: -752, z: -468, r: 12, b: 8 }, { k: 'stockade', x: -880, z: -610, r: 20, b: 10 }, { k: 'itzala', x: -1080, z: -860, r: 48, b: 14 }, { k: 'moontemple', x: -830, z: -1160, r: 24, b: 12 }, { k: 'throne', x: -990, z: -1470, r: 26, b: 14 }, { k: 'apes', x: -1160, z: -620, r: 16, b: 10 }, { k: 'sunshrine', x: -900, z: -1330, r: 12, b: 10 },
-  { k: 'ashcircle', x: -1320, z: -1520, r: 12, b: 10 }, { k: 'cragholm', x: -1400, z: -1000, r: 36, b: 14 }, { k: 'lastember', x: -1720, z: -980, r: 20, b: 12 }, { k: 'deepforge', x: -1330, z: -560, r: 22, b: 12 }, { k: 'hydrashore', x: -1560, z: -1110, r: 16, b: 10 }, { k: 'titanseat', x: -1560, z: -700, r: 16, b: 10 }, { k: 'hollow', x: -1440, z: -220, r: 20, b: 12 }, { k: 'crater', x: -1600, z: 80, r: 30, b: 10, y: 2.4 },
+  { k: 'landing', x: -752, z: -468, r: 18, b: 8 }, { k: 'stockade', x: -880, z: -610, r: 20, b: 10 }, { k: 'itzala', x: -1080, z: -860, r: 51, b: 14 }, { k: 'moontemple', x: -830, z: -1160, r: 28, b: 12 }, { k: 'throne', x: -990, z: -1470, r: 26, b: 14 }, { k: 'apes', x: -1160, z: -620, r: 16, b: 10 }, { k: 'sunshrine', x: -900, z: -1330, r: 12, b: 10 },
+  { k: 'ashcircle', x: -1320, z: -1520, r: 12, b: 10 }, { k: 'cragholm', x: -1400, z: -1000, r: 52, b: 14 }, { k: 'lastember', x: -1720, z: -980, r: 33, b: 12 }, { k: 'deepforge', x: -1330, z: -560, r: 22, b: 12 }, { k: 'hydrashore', x: -1560, z: -1110, r: 16, b: 10 }, { k: 'titanseat', x: -1560, z: -700, r: 16, b: 10 }, { k: 'hollow', x: -1440, z: -220, r: 20, b: 12 }, { k: 'crater', x: -1600, z: 80, r: 30, b: 10, y: 2.4 },
 ];
 export const flat = k => FLATS.find(f => f.k === k);
 
 // ---------- the land's shape ----------
 const gi = (x, z) => clamp(Math.round((z - Z0) / HS), 0, NZ - 1) * NX + clamp(Math.round((x - X0) / HS), 0, NX - 1);
+import {triangle} from './relief.js';
 export function hgt(x, z) { const fx = clamp((x - X0) / HS, 0, NX - 1.001), fz = clamp((z - Z0) / HS, 0, NZ - 1.001), ix = fx | 0, iz = fz | 0, tx = fx - ix, tz = fz - iz, i = iz * HN + ix;
+  if(Math.abs(x+1400)<=66&&Math.abs(z+1000)<=66)
+    return triangle(H[i],H[i+1],H[i+HN],H[i+HN+1],tx,tz,(ix+iz)%2===0);
   return (H[i] * (1 - tx) + H[i + 1] * tx) * (1 - tz) + (H[i + HN] * (1 - tx) + H[i + HN + 1] * tx) * tz; }
 export const regionAt = (x, z) => REG[gi(x, z)];     // 0 fields 1 wood 2 waste 3 marsh 4 hills 5 moor 6 coast 7 pinewood
 export const roadDist = (x, z) => RD[gi(x, z)];
@@ -190,6 +193,20 @@ function genTerrain() {
     const lx = (x - BRIDGE.x) * bc - (z - BRIDGE.z) * bs, lz = (x - BRIDGE.x) * bs + (z - BRIDGE.z) * bc;
     if (Math.abs(lz) < BRIDGE.w / 2 + .5 && Math.abs(lx) < BRIDGE.len / 2 + 6) h = lerp(BRIDGE.y, Math.max(h, H[i]), smooth((Math.abs(lx) - BRIDGE.len / 2) / 6));
     H[i] = h; }
+  // Cragholm's lower works stay level under the four bridges. The
+  // northern cliff carries the casting houses. Blend into the ash beyond.
+  {
+    const f=flat('cragholm');
+    for(let z=-64;z<=64;z+=HS)for(let x=-64;x<=64;x+=HS){
+      const r=Math.hypot(x,z);
+      if(r>=64)continue;
+      const upper=7.2*smooth((-z-20)/10)*(1-smooth((Math.abs(x)-26)/10));
+      const east=5.6*smooth((x-20)/10)*(1-smooth((Math.abs(z)-26)/12));
+      const south=3.8*smooth((z-26)/8)*(1-smooth((Math.abs(x)-22)/12));
+      const west=3.6*smooth((-x-30)/6)*smooth((z+12)/4);
+      H[gi(f.x+x,f.z+z)]+=(upper+east+south+west)*(1-smooth((r-46)/18));
+    }
+  }
   // regions, colours and which painted ground goes where
   const c = h => { const k = new THREE.Color(h); return [k.r, k.g, k.b]; }, mixc = (a, b, t, o) => { o[0] = a[0] + (b[0] - a[0]) * t; o[1] = a[1] + (b[1] - a[1]) * t; o[2] = a[2] + (b[2] - a[2]) * t; };
   const P = { f1: c('#86d24a'), f2: c('#a2e05a'), f3: c('#74c044'), w1: c('#5cae40'), w2: c('#489636'), a1: c('#a9a3b6'), a2: c('#8f899e'), m1: c('#86b064'), m2: c('#93805a'), rock: c('#aeb3c0'), rock2: c('#9196a6'),
@@ -549,6 +566,22 @@ export function updateEnv(dt, cam, cell) {
   if (w > 0) { const k = 1 - glow * .72; SKY.uTop.value.lerp(_b.setRGB(.5 * k, .56 * k, .64 * k), w * .78); SKY.uMid.value.lerp(_b.setRGB(.62 * k, .67 * k, .73 * k), w * .78); SKY.uBot.value.lerp(_b.setRGB(.7 * k, .74 * k, .78 * k), w * .78); U.uFogCol.value.lerp(_b.setRGB(.66 * k, .71 * k, .76 * k), w * .82); U.uSunCol.value.multiplyScalar(1 - w * .26); SKY.uStars.value *= 1 - w; }
   env.rainFx.visible = w > .02; if (w > .02) { env.rainFx.material.uniforms.uAmt.value = .45 + w * .55; env.rainFx.material.uniforms.uPx.value = 1.7 / Math.max(320, innerWidth); env.rainFx.geometry.setDrawRange(0, Math.floor(env.rainFx.userData.n * w) * 6); }
   const lo = G.quality === 0 ? .7 : 1; U.uFogNear.value = out ? (120 - w * 55) * lo : (cell.amb?.near ?? 26); U.uFogFar.value = out ? (360 - w * 140) * lo : (cell.amb?.far ?? 70); U.uFogMax.value = out ? .9 : 1;
+  // Keep weather and clock interpolation. Only tint the Vale map near the port.
+  if (cell.id === 'vale' && out) {
+    const marine = 1 - smooth((Math.hypot(cam.position.x, cam.position.z + 1000) - 125) / 170);
+    if (marine > 0) {
+      const dusk = marine * (1-w) * Math.max(0,1-Math.abs(Math.abs(h-12)-6)/2.25);
+      const mist = marine * (1-glow*.86);
+      SKY.uTop.value.lerp(_b.setRGB(.12,.40,.59),.28*mist*(1-w));
+      SKY.uMid.value.lerp(_b.setRGB(.45,.71,.77),.29*mist*(1-w));
+      SKY.uBot.value.lerp(_b.setRGB(1,.63,.39),.62*dusk);
+      U.uFogCol.value.lerp(_b.setRGB(.65,.81,.82),.23*mist).lerp(_b.setRGB(.97,.67,.5),.29*dusk);
+      U.uShade.value.multiply(_b.setRGB(1-.08*marine,1,1+.055*marine));
+      U.uSunCol.value.multiply(_b.setRGB(1+.083*dusk,1-.04*dusk,1-.16*dusk));
+      U.uFogNear.value *= 1-.31*marine;
+      U.uFogFar.value *= 1-.16*marine;
+    }
+  }
   SKY.uSunC.value.setRGB(1, lerp(.96, .8, glow * (day ? 1 : 0)), lerp(.78, .5, glow * (day ? 1 : 0)));
   env.sky.visible = env.clouds.visible = out; env.sky.scale.setScalar(900); env.clouds.position.set(cam.position.x, 0, cam.position.z);
   _a.copy(SKY.uBot.value).lerp(_b.setRGB(1, 1, 1), .55 - glow * .4); if (h > 5 && h < 7.4 || h > 17.6 && h < 20) _a.lerp(_b.set('#ffc8a0'), .35);

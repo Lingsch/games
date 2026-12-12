@@ -200,6 +200,19 @@ export function waterMat() {
         float pch = sin(vW.x * .11 + uTime * .13) * sin(vW.z * .09 - uTime * .08) + sin(vW.x * .037 - vW.z * .051 + uTime * .05) * .6;
         float line = (1. - smoothstep(.012, .04, e)) * smoothstep(.25, .7, pch);
         vec3 c = mix(uShallow, uDeep, smoothstep(.1, 3.2, vDepth));
+        // A local current in the Salt Coast. Fade to the existing lake shader outside it.
+        float coast = 1. - smoothstep(195., 340., length(vW.xz - vec2(0.,-1060.)));
+        if(coast > .001) {
+          float phase = vW.z * 1.84 + uTime * 1.17 + sin(vW.x * .56 + uTime * .38);
+          float swell = sin(phase) * .55 + sin(.82 * vW.x - 1.23 * vW.z + uTime * .81) * .45;
+          float glint = smoothstep(.76,.96,swell) * smoothstep(.02,.42,e+.18*pch) * (1. - smoothstep(75.,175.,vD));
+          float shoal = smoothstep(.26,7.,vDepth + .26 * swell);
+          vec3 tide = mix(vec3(.28,.75,.72),vec3(.085,.29,.42),shoal);
+          tide *= 1. + .09 * swell + .055 * pch;
+          float breaker = 1. - smoothstep(.025,.19,abs(vDepth - .74 - .18*sin(phase*.64)));
+          tide = mix(tide, uFoam, max(.62 * breaker, .67 * glint));
+          c = mix(c,tide,coast);
+        }
         c *= 1. + .035 * sin(vW.x * .35 + vW.z * .22 + uTime * .8);
         c = mix(c, uFoam, line * .75 * smoothstep(.25, 1.4, vDepth));
         float fo = 1. - smoothstep(0., .3, vDepth - .1 - .09 * sin(uTime * 1.5 + vW.x * .8 + vW.z * .6));

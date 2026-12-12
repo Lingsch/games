@@ -3180,6 +3180,9 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `choir2·32a05a`: I have kept the die, and I am carrying it north myself. Whoever is north of the pass is still owed.
 - `choir2·2bcbf7`: I kept the die to carry north. I no longer have it.
 
+### civic.js (1 lines)
+- `civic·b22ed2`: Unknown civic plan 
+
 ### combat.js (35 lines)
 - `combat·ef53be`: It passes straight through. Silver, or magic.
 - `combat·6427a1`: Guard broken.
@@ -3333,6 +3336,70 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `delve·ebf4df`: The floor gives way behind you. Keep moving.
 - `delve·7886ba`: The plate sinks. A gate grinds up.
 - `delve·61c1f4`: The plate dips under you and comes back up. It wants something heavier left on it.
+
+### districts.js (62 lines)
+- `districts·957481`: Basalt Exchange
+- `districts·dfc710`: West Bellows
+- `districts·c43869`: The Ore Vault
+- `districts·730142`: Copper Choir
+- `districts·c2fb11`: Pitchstone Hall
+- `districts·3bdda1`: Fireglass House
+- `districts·ea8308`: Ember Archive
+- `districts·f69f85`: East Bellows
+- `districts·8fe816`: The Cooling House
+- `districts·fef2ed`: The Obsidian Steps
+- `districts·d97a1e`: Crown of Slag
+- `districts·d9bc6d`: Furnace Court
+- `districts·66a427`: Crystal Gallery
+- `districts·2f8b67`: The Listening Hall
+- `districts·29b96c`: The Old Wagon House
+- `districts·09e560`: Ashcloth House
+- `districts·790302`: The Bread Oven
+- `districts·5f3d86`: Cistern House
+- `districts·cf8781`: The Menders’ Shed
+- `districts·1effd4`: Last Light Lodge
+- `districts·1cfb2a`: Dry Gulch Telegraph
+- `districts·24cc18`: The Brass Scale
+- `districts·c23fd8`: Red Ledger House
+- `districts·d8e673`: Switchback Rooms
+- `districts·0323cf`: Railhead Lodge
+- `districts·acd077`: The Long Counter
+- `districts·7ca554`: The Boot Room
+- `districts·67ba90`: Red Mesa Press
+- `districts·5e12bb`: The Water Office
+- `districts·89796a`: West Spur House
+- `districts·41d909`: Dry Creek House
+- `districts·3abb35`: Clay Jug House
+- `districts·46f074`: The Mule Barn
+- `districts·016ead`: Sunbaked House
+- `districts·d203cf`: The Jade Archive
+- `districts·3710d3`: Orchid Court
+- `districts·3ba36f`: Sunrise Lodge
+- `districts·dc91e0`: The Goldleaf Hall
+- `districts·9f33a4`: House of Feathers
+- `districts·232c41`: Dawn Gallery
+- `districts·f57456`: The Drum House
+- `districts·536ba8`: The Jaguar Steps
+- `districts·661554`: Brocade Hall
+- `districts·89ae8b`: The River Loom
+- `districts·414a9c`: Garden of Reeds
+- `districts·8059f2`: Mosaic House
+- `districts·b0f928`: The Blue Vessel
+- `districts·793c2a`: West Terrace
+- `districts·1084c3`: The Night Archive
+- `districts·65c86c`: Moonwater House
+- `districts·9f188b`: The Star Loom
+- `districts·b80e01`: Silver Court
+- `districts·aa850a`: The Reed Exchange
+- `districts·e17a89`: The Rope Loft
+- `districts·a8fb23`: Flint Hearth
+- `districts·078dab`: The Twin Stacks
+- `districts·0cb25d`: Pumice Hearth
+- `districts·06b3c3`: The Quartz Eye
+- `districts·143ce4` ironwater: iwcombine iwsmith dwB iwhouseA iwhouseB
+- `districts·a2699a` dustwell: dwA dwB iwhouseB
+- `districts·589c22` landing: sland shouse2
+- `districts·ddf5a6` lastember: farmW farmS farmN wickhut
 
 ### economy.js (11 lines)
 - `economy·b5f857`: Invest in the business (${INVEST} coin)
@@ -5095,6 +5162,31 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `storm·5ff3ef`: The sky finds your blade.
 - `storm·35d07b`: Your blade hums. The hair on your arms stands up.
 - `storm·ef0811`: The humming stops.
+
+### streets.js (23 lines)
+- `streets·5a2d14`: The winter mile
+- `streets·3b2f4c`: Leeward crescents
+- `streets·a03fd5`: Five finger wharves
+- `streets·092ba4`: Great racing green
+- `streets·28b018`: The paired courts
+- `streets·0f9b75`: The bent stair
+- `streets·1c2582`: Temple causeway
+- `streets·e8901b`: Twin bank towns
+- `streets·f8cdbc`: The winding reed walk
+- `streets·4bce0b`: Three passes
+- `streets·6c0325`: Mooring islands
+- `streets·657063`: Oak and branches
+- `streets·0e70c1`: The long procession
+- `streets·3b2258`: Engine yards
+- `streets·0237ac`: Descending coil
+- `streets·c0d185`: Orchard villages
+- `streets·b430a4`: The diagonal forum
+- `streets·5dd543`: Three root courts
+- `streets·9d8525`: Harbour amphitheatre
+- `streets·642f19`: The cloth boulevard
+- `streets·209b17`: The figure eight
+- `streets·80de03`: The rib roads
+- `streets·0b1e98`: Three wax cells
 
 ### talk3.js (154 lines)
 - `talk3·ed608f`: the salt coast

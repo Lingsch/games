@@ -1,3 +1,5 @@
+import {civic} from './civic.js';
+import {relief,paving,plinth,triangle} from './relief.js';
 // Wayfarer: Far Lands you can walk into (Build 8.1). A far land is its own place: its own ground, made from the world
 // seed and its square on the planet, so it is the same every visit. Ways on stand at the far edge of each of the four
 // lands (open once any one of them is settled). Walk off the edge of a far land and the next one loads. In each land:
@@ -11,10 +13,10 @@ import * as Gm from './game.js';
 import * as R from './rules.js';
 import { V } from './vfx.js';
 import { M } from './toon.js';
-import { GB } from './geo.js';
+import { GB, shade } from './geo.js';
 import { CGrid, env } from './world.js';
 import { MOBS } from './data.js';
-import { EXTRA } from './places.js';
+import { EXTRA, wardRoom } from './places.js';
 import { Q } from './quests.js';
 import { DONE, fallen } from './lands.js';
 import { card, bind, open, close } from './ui.js';
@@ -49,22 +51,111 @@ function plant(g, kind, x, y, z, r) { const s = .8 + r() * .7, a = r() * TAU; g.
   else if (kind === 'thorn') { g.ico(.8, 0, { p: [0, .5, 0], s: [1.2, .7, 1.2], col: [0x4a5a30, 0x8a9a58] }); }
   else { g.ico(.7 + r() * .6, 0, { p: [0, .35, 0], s: [1.2, .7, 1], col: [0x6a665c, 0xa8a498] }); }
   g.pop(); return kind === 'giant' ? .9 : kind === 'thorn' || kind === 'reed' || kind === 'crystal' ? 0 : kind === 'none' ? .7 : .3; }
-// each zone builds its own way: [house style, fog and sky tint, the landmark in the square]
-const LOOK = { frost: ['long', '#c8d8e8', 'whale'], storm: ['boat', '#a8b8c4', 'mast'], isles: ['stilt', '#b8e0e8', 'tiki'], plains: ['yurt', '#d8d8b0', 'pole'], sands: ['cube', '#e8d8b0', 'dome'], canyon: ['adobe', '#e8c8a0', 'tower'], jungle: ['step', '#a8c8a0', 'idol'], river: ['pagoda', '#c8d8c0', 'obelisk'], fen: ['stilt', '#98a898', 'lantern'], peaks: ['stonehut', '#c0c8d8', 'bell'], fire: ['round', '#c89880', 'forge'], sky: ['balloon', '#d8e8ff', 'kite'], elder: ['mound', '#8890b0', 'stone'], dead: ['crypt', '#a0a0a8', 'gallows'], machine: ['brass', '#c0b8a0', 'gear'], under: ['cap', '#5a5078', 'crystal'], shire: ['cottage', '#c8e0d0', 'cross'], empire: ['marble', '#d8d0c0', 'column'], giant: ['tree', '#b8d0b8', 'boot'], bright: ['cube', '#c8e0f0', 'column'], market: ['cottage', '#d0c8b8', 'dome'], dream: ['balloon', '#c8b8e8', 'stone'], godbones: ['long', '#d8d0c0', 'whale'], hive: ['comb', '#e8d8a0', 'obelisk'] };
-function hut(g, x, y, z, yaw, wall, roof, big, style = 'hut') { const w = big ? 7 : 4.4, h = big ? 3.6 : 2.6; g.push(x, y, z, yaw); const door = (zz, hh = 1.8) => g.box(1, hh, .12, { p: [0, hh / 2, zz], col: 0x3a2418 });
+// each zone builds its own way: [house style, fog and sky tint]
+import { regional, shelter, crown } from './regional.js';
+import {plans} from './streets.js';
+const rooms=['Counting House','Lodge','Exchange','Reading Room','House'];
+function streets(g,L,hgt){
+  const path=paving(g,hgt);
+  const {roads,color}=plans[L.zone];
+  const deck=['isles','fen','sky','storm'].includes(L.zone);
+  const main=plans[L.zone].width;
+  const edge=shade(color,.57);
+  if(L.zone==='isles'){
+    for(let i=-7;i<=7;i++)path(0,i,0,15.96,.95,i%2?0xb78256:0xbd8b59,.063);
+    for(let i=1;i<94;i++){
+      const a=i*2.4,r=12+23*h2(i,7,9),x=Math.sin(a)*r,z=Math.cos(a)*r;
+      if(hgt(x,z)<4.07)path(x,z,0,.53+h2(i,1,9),.1,0x95d5cc,.017);
+    }
+  }
+  if(L.zone==='river')for(const side of [-1,1]){
+    path(side*5,0,0,3.35,96,0x317888,.013);
+    for(const s of [-1,1])path(side*5+s*1.66,0,0,.25,96,0x9d8e7a,.025);
+    for(const z of [-21,0,6,20])for(let i=-3;i<=3;i++)
+      path(5*side+i*.56,z,0,.55,3.45,i%2?0x8b4731:0xb35f3d,.1-.006*Math.abs(i));
+  }
+  if(L.zone==='market')for(const side of [-1,1])for(let j=0;j<4;j++){
+    const x=side*(11+j*2.8),top=hgt(x,0)+4.22;
+    for(const z of [-4.12,4.12]){
+      const bottom=hgt(x,z);
+      g.box(.1,top-bottom,.1,{p:[x,(top+bottom)/2,z],col:0x725032});
+    }
+    g.box(.1,.1,8.5,{p:[x,top,0],col:0x725032});
+    for(let i=0;i<7;i++){
+      const z=i*1.12-3.66;
+      g.poly([[x,top,z],[x,top,z+1.09],[x+.43,top-.85,z+.55]],{ds:1,col:[0xf2bc41,0xb74427,0x318d81][(i+j)%3]});
+    }
+  }
+  const seen=new Set();
+  for(const line of roads)for(let i=1;i<line.length;i++){
+    const width=line===roads[0]?main:Math.min(3.25,main);
+    const [x,z]=line[i-1],[u,v]=line[i],len=Math.hypot(u-x,v-z);
+    const key=[[x,z],[u,v]].map(p=>p.join(',')).sort().join('|');
+    if(seen.has(key))continue;
+    seen.add(key);
+    const midX=(x+u)/2,midZ=(z+v)/2,angle=Math.atan2(u-x,v-z);
+    path(midX,midZ,angle,width,len+.46,color);
+    if(deck){
+      const n=Math.ceil(len/1.12);
+      for(let k=0;k<n;k++){
+        const t=(k+.5)/n;
+        path(x+(u-x)*t,z+(v-z)*t,angle,width+.18,len/n-.064,shade(color,k%2?.89:1.1),.068);
+      }
+    }
+    if(!['elder','shire','plains','fen'].includes(L.zone))for(const s of [-1,1]){
+      const l=s*width*.47;
+      path(midX+l*Math.cos(angle),midZ-l*Math.sin(angle),angle,.14,len+.13,edge,.079);
+    }
+    // Cross courses mark the climbs. They follow the continuous walking
+    // surface, so the player camera never bounces between individual treads.
+    if(!deck){
+      const n=Math.ceil(len/.74);
+      for(let k=0;k<n;k++){
+        const a=x+(u-x)*(k+.5)/n,b=z+(v-z)*(k+.5)/n;
+        const slope=Math.abs(hgt(a+.5*Math.sin(angle),b+.5*Math.cos(angle))-hgt(a-.5*Math.sin(angle),b-.5*Math.cos(angle)));
+        if(slope>.23)path(a,b,angle,width-.36,.14,shade(color,.52),.056);
+      }
+    }
+    if(i<line.length-1)path(u,v,angle,width,width,color,.083);
+  }
+}
+function address(L,i){
+  const [x,z,yaw]=plans[L.zone].lots[i];
+  const big=i===5||(i===8&&L.places.cities>0);
+  const w=big?6.1:4.4,style=LOOK[L.zone][0];
+  const reach=w*({mound:.62,round:.55,yurt:.52,brass:.5,comb:.5}[style]||.4)+1.1;
+  const at={x:x+Math.sin(yaw)*reach,z:z+Math.cos(yaw)*reach,yaw};
+  const name=cap(L.town)+' · '+rooms[i%5]+' '+(1+Math.floor(i/5));
+  return {x,z,yaw,big,at,name};
+}
+function districtRoom(id){
+  const m=/^ward_(\d+)_(\d+)_(\d+)$/.exec(id);
+  if(!m||+m[3]>=30)return null;
+  const L=F.landAt(seedOf(),+m[1],+m[2],sizeOf()),i=+m[3],b=address(L,i);
+  return wardRoom(id,b.name,L.zone,i,'far_'+m[1]+'_'+m[2],b.at);
+}
+const LOOK = { frost: ['long', '#c8d8e8'], storm: ['boat', '#a8b8c4'], isles: ['stilt', '#b8e0e8'], plains: ['yurt', '#d8d8b0'], sands: ['cube', '#e8d8b0'], canyon: ['adobe', '#e8c8a0'], jungle: ['step', '#a8c8a0'], river: ['pagoda', '#c8d8c0'], fen: ['stilt', '#98a898'], peaks: ['stonehut', '#c0c8d8'], fire: ['round', '#c89880'], sky: ['balloon', '#d8e8ff'], elder: ['mound', '#8890b0'], dead: ['crypt', '#a0a0a8'], machine: ['brass', '#c0b8a0'], under: ['cap', '#5a5078'], shire: ['cottage', '#c8e0d0'], empire: ['marble', '#d8d0c0'], giant: ['tree', '#b8d0b8'], bright: ['cube', '#c8e0f0'], market: ['cottage', '#d0c8b8'], dream: ['balloon', '#c8b8e8'], godbones: ['long', '#d8d0c0'], hive: ['comb', '#e8d8a0'] };
+function ridge(g,width,depth,y,rise,color,wall) {
+  const w=width/2,d=depth/2;
+  for(const a of [-1,1]){
+    g.poly([[-w,y,a*d],[w,y,a*d],[0,y+rise,a*d]],{col:wall,ds:1});
+    g.box(Math.hypot(w,rise)+.14,.16,depth+.18,{p:[a*w/2,y+rise/2,0],r:[0,0,-a*Math.atan2(rise,w)],col:color});
+  }
+}
+function hut(g, x, y, z, yaw, wall, roof, big, style = 'hut', zone, village, index) { const w = big ? 6.1 : 4.4, h = big ? 4.15 : village?2.6:2.6+[.94,.14,.48,0,.27][index%5]; g.push(x, y, z, yaw); const door = (zz, hh = 1.8) => g.box(1, hh, .12, { p: [0, hh / 2, zz], col: 0x3a2418 });
   if (style === 'yurt') { g.cyl(w * .5, w * .52, h * .7, 10, { p: [0, h * .35, 0], col: [0xd8d0b8, 0xf0ece0] }); g.cone(w * .56, h * .7, 10, { p: [0, h * 1.05, 0], col: [roof, 0xe8e0c8] }); g.torus(w * .51, .07, 4, 12, { p: [0, h * .5, 0], r: [Math.PI / 2, 0, 0], col: roof }); door(w * .5 + .02, 1.5); }
   else if (style === 'stilt') { for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) g.cyl(.12, .14, 1.6, 5, { p: [a * w * .4, .8, b * w * .3], col: 0x4a3828 }); g.box(w, h * .8, w * .8, { p: [0, 1.6 + h * .4, 0], col: [wall, 0xffffff & (wall + 0x141414)] }); g.cone(w * .85, 1.8, 4, { p: [0, 1.6 + h * .8 + .9, 0], r: [0, Math.PI / 4, 0], col: [0x8a7a48, 0xc8b878] }); g.box(1, .1, 1.8, { p: [0, 1.0, w * .4 + .8], r: [.5, 0, 0], col: 0x5a4028 }); }
   else if (style === 'adobe') { g.box(w, h, w * .8, { p: [0, h / 2, 0], col: [0xb87a4a, 0xe8b888] }); g.box(w * .7, h * .7, w * .6, { p: [w * .1, h + h * .35, -.2], col: [0xc08858, 0xf0c898] }); for (let i = 0; i < 4; i++) g.cyl(.07, .07, .8, 4, { p: [-w * .4 + i * w * .26, h * .86, w * .4 + .3], r: [Math.PI / 2, 0, 0], col: 0x4a3020 }); door(w * .4 + .02); }
-  else if (style === 'long') { g.box(w * 1.3, h * .7, w * .7, { p: [0, h * .35, 0], col: [0x5a4030, 0x8a6a48] }); g.cyl(w * .4, w * .4, w * 1.34, 3, { p: [0, h * .7 + w * .18, 0], r: [0, 0, Math.PI / 2], s: [1, 1, 1], col: [0xd8e0e8, 0xffffff] }); door(w * .35 + .02, 1.6); g.cone(.2, 1.2, 4, { p: [w * .66, h * 1.25, 0], r: [0, 0, -.5], col: 0xe8e0d0 }); }
+  else if (style === 'long') { g.box(w * 1.3, h * .7, w * .7, { p: [0, h * .35, 0], col: [0x5a4030, 0x8a6a48] }); ridge(g,w*1.38,w*.8,h*.7,w*.47,0xe9f1ff,0x785739); door(w * .35 + .02, 1.6); g.cone(.2, 1.2, 4, { p: [w * .66, h * 1.25, 0], r: [0, 0, -.5], col: 0xe8e0d0 }); }
   else if (style === 'pagoda') { g.box(w, h, w * .8, { p: [0, h / 2, 0], col: [wall, 0xffffff] }); g.cone(w * .95, .9, 4, { p: [0, h + .45, 0], r: [0, Math.PI / 4, 0], col: roof }); if (big) { g.box(w * .6, h * .6, w * .5, { p: [0, h + 1.1, 0], col: [wall, 0xffffff] }); g.cone(w * .65, .8, 4, { p: [0, h + 1.1 + h * .3 + .4, 0], r: [0, Math.PI / 4, 0], col: roof }); } for (const sx of [-1, 1]) g.cyl(.1, .1, h, 5, { p: [sx * w * .42, h / 2, w * .42], col: 0x8a2a1a }); door(w * .4 + .02); }
   else if (style === 'round') { g.cyl(w * .5, w * .54, h * .9, 8, { p: [0, h * .45, 0], col: [0x18181c, 0x3a3a44] }); g.cyl(w * .6, w * .56, .5, 8, { p: [0, h * .9 + .25, 0], col: [0x24242a, 0x50505c] }); g.cyl(w * .56, w * .56, .1, 10, { p: [0, .06, 0], col: 0xff7a1a, glow: 2 }); door(w * .52, 1.6); }
   else if (style === 'step') { for (let i = 0; i < 3; i++) g.box(w * (1 - i * .22), h * .45, w * .8 * (1 - i * .22), { p: [0, h * .22 + i * h * .45, 0], col: [0x7a8a70, 0xb0b8a0] }); g.box(w * .3, h * .4, w * .3, { p: [0, h * 1.55, 0], col: [0xa85a3a, 0xd8906a] }); door(w * .4 + .02, 1.5); }
   else if (style === 'tree') { g.cyl(w * .32, w * .42, h * 2.2, 8, { p: [0, h * 1.1, 0], col: [0x4a3020, 0x7a5030] }); g.ico(w * .9, 1, { p: [0, h * 2.6, 0], s: [1.1, .8, 1.1], col: [0x2a5a28, 0x60a050] }); g.cyl(w * .5, w * .5, .15, 8, { p: [0, h * 1.2, 0], col: 0x6a4a2a }); door(w * .4, 1.5); g.sph(.14, 5, 4, { p: [.6, 1.9, w * .4], col: 0xffd070, glow: 2 }); }
-  else if (style === 'crypt') { g.box(w, h * .9, w * .8, { p: [0, h * .45, 0], col: [0x5a5a64, 0x9a9aa8] }); g.cyl(w * .42, w * .42, w, 3, { p: [0, h * .9 + w * .18, 0], r: [0, Math.PI / 2, Math.PI / 2], col: [0x4a4a54, 0x8a8a98] }); for (const sx of [-1, 1]) g.cyl(.16, .18, h * .9, 6, { p: [sx * w * .3, h * .45, w * .42], col: 0xb0b0b8 }); door(w * .4 + .02); g.sph(.1, 5, 4, { p: [0, 2.1, w * .42], col: 0x9affc0, glow: 2 }); }
+  else if (style === 'crypt') { g.box(w, h * .9, w * .8, { p: [0, h * .45, 0], col: [0x5a5a64, 0x9a9aa8] }); ridge(g,w*1.08,w*.9,h*.9,w*.38,0x4a4a54,0x868691); for (const sx of [-1, 1]) g.cyl(.16, .18, h * .9, 6, { p: [sx * w * .3, h * .45, w * .42], col: 0xb0b0b8 }); door(w * .4 + .02); g.sph(.1, 5, 4, { p: [0, 2.1, w * .42], col: 0x9affc0, glow: 2 }); }
   else if (style === 'brass') { g.cyl(w * .48, w * .5, h, 8, { p: [0, h / 2, 0], col: [0x7a5a28, 0xd0a850] }); g.sph(w * .5, 8, 5, { p: [0, h, 0], s: [1, .5, 1], col: [0x8a6a30, 0xe0b860] }); g.cyl(.2, .2, 1.6, 6, { p: [w * .25, h + 1, 0], col: 0x4a4038 }); g.torus(.9, .16, 5, 10, { p: [-w * .5, h * .6, 0], r: [0, Math.PI / 2, 0], col: [0x5a4a30, 0xb09058] }); door(w * .5, 1.6); }
   else if (style === 'cap') { g.cyl(w * .3, w * .38, h, 8, { p: [0, h / 2, 0], col: [0xd8d0c0, 0xf8f0e0] }); g.sph(w * .75, 10, 6, { p: [0, h * 1.05, 0], s: [1, .5, 1], col: [0x7a4aa0, 0xd0a0f0], glow: 1 }); door(w * .36, 1.5); g.sph(.12, 5, 4, { p: [.5, 1.3, w * .36], col: 0x80ffd0, glow: 2 }); }
-  else if (style === 'cottage') { g.box(w, h * .85, w * .8, { p: [0, h * .42, 0], col: [0xe8e0c8, 0xffffff] }); for (const sx of [-.5, 0, .5]) g.box(.1, h * .85, .06, { p: [sx * w * .9, h * .42, w * .4 + .02], col: 0x4a3020 }); g.cyl(w * .5, w * .5, w * 1.05, 3, { p: [0, h * .85 + w * .2, 0], r: [0, 0, Math.PI / 2], col: [0xa88a40, 0xd8c070] }); g.box(.5, 1.2, .5, { p: [w * .3, h * 1.5, 0], col: 0x8a5a48 }); door(w * .4 + .03); }
-  else if (style === 'marble') { g.box(w, .3, w * .8, { p: [0, .15, 0], col: 0xe8e4d8 }); g.box(w * .8, h, w * .6, { p: [0, .3 + h / 2, 0], col: [0xd8d4c8, 0xffffff] }); for (let i = 0; i < 4; i++) g.cyl(.17, .19, h, 8, { p: [-w * .4 + i * w * .267, .3 + h / 2, w * .37], col: [0xe0dcd0, 0xffffff] }); g.cyl(w * .5, w * .5, w * .82, 3, { p: [0, .3 + h + w * .14, 0], r: [0, Math.PI / 2, Math.PI / 2], s: [.55, 1, 1], col: [roof, 0xe8e0d0] }); door(w * .3 + .02); }
+  else if (style === 'cottage') { g.box(w, h * .85, w * .8, { p: [0, h * .42, 0], col: [0xe8e0c8, 0xffffff] }); for (const sx of [-.5, 0, .5]) g.box(.1, h * .85, .06, { p: [sx * w * .9, h * .42, w * .4 + .02], col: 0x4a3020 }); ridge(g,w*1.14,w*.95,h*.85,w*.4,zone==="market"?roof:0xc69c48,0xefe5c9); g.box(.5, 1.2, .5, { p: [w * .3, h * 1.5, 0], col: 0x8a5a48 }); door(w * .4 + .03); }
+  else if (style === 'marble') { g.box(w, .3, w * .8, { p: [0, .15, 0], col: 0xe8e4d8 }); g.box(w * .8, h, w * .6, { p: [0, .3 + h / 2, 0], col: [0xd8d4c8, 0xffffff] }); for (let i = 0; i < 4; i++) g.cyl(.17, .19, h, 8, { p: [-w * .4 + i * w * .267, .3 + h / 2, w * .37], col: [0xe0dcd0, 0xffffff] }); ridge(g,w*.98,w*.92,h+.3,w*.23,roof,0xe8e0d0); door(w * .3 + .02); }
   else if (style === 'stonehut') { g.box(w, h * .9, w * .8, { p: [0, h * .45, 0], col: [0x6a6a70, 0xa8a8b0] }); g.box(w * 1.1, .25, w * .9, { p: [0, h * .9 + .12, 0], r: [.12, 0, 0], col: [0x3a3a44, 0x6a6a78] }); for (let i = 0; i < 5; i++) g.box(.3, .4, .02, { p: [-w * .4 + i * w * .2, h + .9 - Math.abs(i - 2) * .12, w * .4], col: [0xb8281e, 0xe8a61c, 0x3a6ab0, 0x3a8a3a, 0xffffff][i] }); g.cyl(.02, .02, w, 3, { p: [0, h + 1, w * .4], r: [0, 0, Math.PI / 2], col: 0xd8d0c0 }); door(w * .4 + .02, 1.6); }
   else if (style === 'balloon') { g.box(w * .8, h * .8, w * .7, { p: [0, h * .4, 0], col: [0xd8d0c0, 0xffffff] }); g.cone(w * .6, 1, 4, { p: [0, h * .8 + .5, 0], r: [0, Math.PI / 4, 0], col: roof }); g.cyl(.03, .03, 3, 3, { p: [0, h + 2.3, 0], col: 0xd8d0c0 }); g.sph(1.5, 8, 6, { p: [0, h + 4.9, 0], s: [1, 1.2, 1], col: [roof, 0xffe8c0] }); door(w * .35 + .02, 1.6); }
   else if (style === 'boat') { g.cyl(w * .42, w * .42, w * 1.4, 8, { p: [0, w * .1, 0], r: [0, 0, Math.PI / 2], s: [1, 1, .6], col: [0x4a3828, 0x7a6048] }); g.box(w * 1.4, .16, .2, { p: [0, w * .5, 0], col: 0x3a2a1c }); g.box(.9, 1.5, .1, { p: [0, .75, w * .26], col: 0x2a1c12 }); g.cyl(.12, .12, 1.2, 5, { p: [w * .4, w * .5 + .6, 0], col: 0x4a4038 }); }
@@ -72,49 +163,71 @@ function hut(g, x, y, z, yaw, wall, roof, big, style = 'hut') { const w = big ? 
   else if (style === 'cube') { g.box(w, h, w * .8, { p: [0, h / 2, 0], col: [0xf0f0e8, 0xffffff] }); g.sph(w * .28, 8, 5, { p: [w * .15, h, 0], s: [1, .8, 1], col: [0x2a6ab0, 0x60a8e8] }); g.box(1, 1.8, .12, { p: [0, .9, w * .4 + .02], col: 0x2a6ab0 }); g.box(.7, .7, .1, { p: [w * .3, h * .6, w * .4 + .02], col: 0x2a6ab0 }); }
   else if (style === 'comb') { g.cyl(w * .5, w * .5, h * 1.2, 6, { p: [0, h * .6, 0], col: [0xc89830, 0xf0d070] }); g.cone(w * .56, 1.2, 6, { p: [0, h * 1.2 + .6, 0], col: [0xa87820, 0xd8b050] }); for (let i = 0; i < 3; i++) g.cyl(.4, .4, .06, 6, { p: [Math.sin(i * 2.1 + 1) * w * .44, h * (.5 + i * .25), Math.cos(i * 2.1 + 1) * w * .44], r: [Math.PI / 2, 0, i * 2.1 + 1], col: 0x4a3010 }); door(w * .45, 1.5); }
   else { g.box(w, h, w * .8, { p: [0, h / 2, 0], col: [wall, 0xffffff & (wall + 0x181818)] }); g.cone(w * .82, big ? 2.6 : 1.9, 4, { p: [0, h + (big ? 1.3 : .95), 0], r: [0, Math.PI / 4, 0], col: roof }); door(w * .4 + .02); }
-  g.pop(); return { x, z, hw: w / 2 + (style === 'long' ? 1 : 0), hd: w * .4, yaw }; }
-function landmark(g, kind, y) { g.push(0, y, -1.5);
-  if (kind === 'whale') { for (let i = 0; i < 5; i++) g.torus(2.2 - i * .2, .12, 4, 10, { p: [0, .2, -3 + i * 1.5], col: 0xe8e4d8 }); }
-  else if (kind === 'mast') { g.cyl(.18, .24, 9, 6, { p: [0, 4.5, 0], col: 0x5a4028 }); g.box(4.5, .14, .14, { p: [0, 6.5, 0], col: 0x5a4028 }); g.box(3.6, 2.4, .05, { p: [0, 5.2, .1], col: [0xc8c0a8, 0xf0ece0] }); }
-  else if (kind === 'tiki' || kind === 'idol') { g.box(1.1, 3.4, 1, { p: [0, 1.7, 0], col: kind === 'tiki' ? [0x5a3a20, 0x9a6a40] : [0x5a6a58, 0xa0b098] }); g.box(1.4, .3, .3, { p: [0, 2.6, .5], col: 0x2a1a10 }); for (const sx of [-.3, .3]) g.sph(.14, 5, 4, { p: [sx, 2.9, .52], col: 0xffd050, glow: 2 }); }
-  else if (kind === 'pole') { g.cyl(.1, .12, 7, 5, { p: [0, 3.5, 0], col: 0x5a4028 }); for (let i = 0; i < 9; i++) g.box(.06, 1.2 + (i % 3) * .3, .02, { p: [Math.sin(i * .7) * .5, 6.2 - (i % 3) * .2, Math.cos(i * .7) * .5], col: [0xb8281e, 0xe8a61c, 0x3a6ab0][i % 3] }); }
-  else if (kind === 'dome') { g.cyl(1.8, 1.9, 1.6, 10, { p: [0, .8, 0], col: [0xc8b088, 0xf0e0c0] }); g.sph(1.8, 10, 6, { p: [0, 1.6, 0], s: [1, .8, 1], col: [0x3a8aa0, 0x80d0e0] }); g.cone(.12, .9, 4, { p: [0, 3.4, 0], col: 0xe8c040, glow: 1 }); }
-  else if (kind === 'tower') { g.cyl(.9, 1.1, 5, 6, { p: [0, 2.5, 0], col: [0x6a4a30, 0xa07a50] }); g.cyl(1.4, 1.4, 1.5, 8, { p: [0, 5.7, 0], col: [0x5a4028, 0x8a6a40] }); g.cone(1.5, .9, 8, { p: [0, 6.9, 0], col: 0x4a3020 }); }
-  else if (kind === 'obelisk') { g.box(.9, 6, .9, { p: [0, 3, 0], col: [0xc8b890, 0xf0e8c8] }); g.cone(.66, .9, 4, { p: [0, 6.45, 0], r: [0, Math.PI / 4, 0], col: 0xe8c040, glow: 1 }); }
-  else if (kind === 'lantern') { g.cyl(.1, .1, 4, 5, { p: [0, 2, 0], col: 0x3a3028 }); g.sph(.4, 6, 5, { p: [0, 4.2, 0], col: 0x9affc0, glow: 2 }); }
-  else if (kind === 'bell') { for (const sx of [-1, 1]) g.cyl(.14, .16, 3.4, 5, { p: [sx * 1.2, 1.7, 0], col: 0x8a2a1a }); g.box(3, .2, .3, { p: [0, 3.5, 0], col: 0x8a2a1a }); g.cyl(.3, .6, 1, 8, { p: [0, 2.7, 0], col: [0x7a6030, 0xd0a850] }); }
-  else if (kind === 'forge') { g.cyl(1.6, 1.9, 1.2, 8, { p: [0, .6, 0], col: [0x18181c, 0x3a3a44] }); g.ico(.9, 1, { p: [0, 1.7, 0], col: 0xff7a1a, glow: 2 }); }
-  else if (kind === 'kite') { g.cyl(.06, .06, 8, 4, { p: [0, 4, 0], r: [.25, 0, 0], col: 0xd8d0c0 }); g.box(1.8, 1.8, .04, { p: [0, 8, 1.9], r: [0, 0, Math.PI / 4], col: [0xb8281e, 0xe8a61c] }); }
-  else if (kind === 'stone') { for (let i = 0; i < 5; i++) { const a = i / 5 * TAU; g.box(.7, 2.6 + (i % 2) * .7, .4, { p: [Math.sin(a) * 2.4, 1.4, Math.cos(a) * 2.4], r: [0, a, .05 * i], col: [0x6a7060, 0xa8b0a0] }); } }
-  else if (kind === 'gallows') { g.cyl(.14, .16, 4.4, 5, { p: [0, 2.2, 0], col: 0x3a3028 }); g.box(2, .16, .16, { p: [.9, 4.3, 0], col: 0x3a3028 }); g.cyl(.03, .03, 1.2, 4, { p: [1.7, 3.6, 0], col: 0xc8b890 }); }
-  else if (kind === 'gear') { g.torus(2, .35, 6, 14, { p: [0, 2.4, 0], col: [0x7a5a28, 0xd0a850] }); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; g.box(.5, .5, .5, { p: [Math.cos(a) * 2.5, 2.4 + Math.sin(a) * 2.5, 0], r: [0, 0, a], col: 0xb09058 }); } g.cyl(.3, .3, 1, 6, { p: [0, 2.4, 0], r: [Math.PI / 2, 0, 0], col: 0x4a4038 }); }
-  else if (kind === 'crystal') { for (let i = 0; i < 4; i++) g.cone(.5, 2.4 + i * .7, 5, { p: [(i - 1.5) * .7, 1.2 + i * .35, (i % 2) * .5], r: [(i - 1.5) * .18, i, 0], col: [0x8060d0, 0xe0d0ff], glow: 2 }); }
-  else if (kind === 'cross') { g.cyl(1.4, 1.6, .5, 8, { p: [0, .25, 0], col: 0xa8a498 }); g.cyl(.2, .24, 3, 6, { p: [0, 2, 0], col: 0xb8b4a8 }); g.cone(1.6, .8, 8, { p: [0, 3.8, 0], col: [0x8a3a2a, 0xb85a40] }); }
-  else if (kind === 'column') { g.cyl(.5, .56, 6, 10, { p: [0, 3, 0], col: [0xd8d4c8, 0xffffff] }); g.box(1.4, .3, 1.4, { p: [0, 6.15, 0], col: 0xe8e4d8 }); g.sph(.5, 8, 6, { p: [0, 6.8, 0], col: [0x8a7030, 0xe0c060] }); }
-  else if (kind === 'boot') { g.box(3, 4, 3.6, { p: [0, 2, -.6], col: [0x5a3a20, 0x8a5a38] }); g.box(3, 1.6, 3, { p: [0, .8, 2.4], col: [0x5a3a20, 0x8a5a38] }); g.sph(1.5, 8, 5, { p: [0, 1.4, 3.6], col: 0x6a4428 }); }
-  g.pop(); }
+  regional(g,zone,w,h,village,index,roof); if(!village)crown(g,zone,index,w,h,roof); g.pop(); return { x, z, hw: w / 2 + (style === 'long' ? 1 : 0), hd: w * .4, yaw }; }
 function build(id) { const m = /^far_(\d+)_(\d+)$/.exec(id); if (!m) return null; const L = F.landAt(seedOf(), +m[1], +m[2], sizeOf()), half = HALF[L.size], n = half * 2 / STEP + 1, sd = (L.seed ^ (L.gx * 7349 + L.gy * 9151)) | 0, r = F.rng(sd), amp = AMP[L.zone] || 5;
+  const radius=plans[L.zone].radius, fine=4*Math.ceil((radius+18)/4);
   const H = new Float32Array(n * n), B = new Uint8Array(n * n), bio = L.biomes, at = (i, j) => H[Math.max(0, Math.min(n - 1, j)) * n + Math.max(0, Math.min(n - 1, i))];
-  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const x = -half + i * STEP, z = -half + j * STEP, d = Math.hypot(x, z); let h = (vn(x / 46, z / 46, sd) * .6 + vn(x / 19, z / 19, sd + 1) * .3 + vn(x / 7, z / 7, sd + 2) * .1) * amp * 2 - amp * .4; const k = Math.min(1, Math.max(0, (d - 26) / 30)); h = 2 + (h - 2) * k * k; H[j * n + i] = Math.max(.6, h + 2); B[j * n + i] = Math.min(bio.length - 1, Math.floor(vn(x / 70 + 9, z / 70 + 5, sd + 5) * bio.length * .999)); }
-  const hgt = (x, z) => { const fx = Math.max(0, Math.min(n - 1.001, (x + half) / STEP)), fz = Math.max(0, Math.min(n - 1.001, (z + half) / STEP)), i = fx | 0, j = fz | 0, u = fx - i, v = fz - j; return (at(i, j) * (1 - u) + at(i + 1, j) * u) * (1 - v) + (at(i, j + 1) * (1 - u) + at(i + 1, j + 1) * u) * v; };
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const x = -half + i * STEP, z = -half + j * STEP, d = Math.hypot(x, z); let h = (vn(x / 46, z / 46, sd) * .6 + vn(x / 19, z / 19, sd + 1) * .3 + vn(x / 7, z / 7, sd + 2) * .1) * amp * 2 - amp * .4; const k = Math.min(1, Math.max(0, (d - radius) / 17)); h = 2 + (h - 2) * k * k; H[j * n + i] = Math.max(.6, h + 2); B[j * n + i] = Math.min(bio.length - 1, Math.floor(vn(x / 70 + 9, z / 70 + 5, sd + 5) * bio.length * .999)); }
+  const base = (x, z) => { const fx = Math.max(0, Math.min(n - 1.001, (x + half) / STEP)), fz = Math.max(0, Math.min(n - 1.001, (z + half) / STEP)), i = fx | 0, j = fz | 0, u = fx - i, v = fz - j; return triangle(at(i,j),at(i+1,j),at(i,j+1),at(i+1,j+1),u,v); };
+  const hgt=relief(L,base,address);
   const bAt = (x, z) => B[Math.max(0, Math.min(n - 1, Math.round((z + half) / STEP))) * n + Math.max(0, Math.min(n - 1, Math.round((x + half) / STEP)))];
   const c = { id, name: cap(L.name), outdoor: false, far: L, land: 'far', group: new THREE.Group(), hgt, col: new CGrid(16), objs: [], lights: [], ents: [], spots: {}, lamps: [], fires: [], emit: [], mobs: [], half, amb: { fog: '#b8c8d4', near: 70, far: 230, sun: [1, .96, .86], shade: [.5, .52, .62] } };
-  const g = new GB(), look = LOOK[L.zone] || ['hut', '#b8c8d4', 'cross']; c.amb.fog = look[1]; if (L.zone === 'under') { c.amb.sun = [.6, .55, .8]; c.amb.shade = [.25, .22, .4]; c.dark = 1; } else if (L.zone === 'dead') { c.amb.sun = [.8, .8, .85]; c.amb.shade = [.4, .42, .48]; } else if (L.zone === 'fire') { c.amb.sun = [1, .8, .65]; c.amb.shade = [.5, .36, .36]; }
+  const g = new GB(), look = LOOK[L.zone] || ['hut', '#b8c8d4']; c.amb.fog = look[1]; if (L.zone === 'under') { c.amb.sun = [.6, .55, .8]; c.amb.shade = [.25, .22, .4]; c.dark = 1; } else if (L.zone === 'dead') { c.amb.sun = [.8, .8, .85]; c.amb.shade = [.4, .42, .48]; } else if (L.zone === 'fire') { c.amb.sun = [1, .8, .65]; c.amb.shade = [.5, .36, .36]; }
+  function tidal(x,z,out){
+    if(L.zone!=='isles')return;
+    const d=Math.hypot(x,z)+3*Math.sin(x*.23+z*.17);
+    const wet=Math.min(1,Math.max(0,(radius-d)/8)),wave=h2(x,z,21)*.09;
+    out.r+=(.052-out.r)*wet;
+    out.g+=(.45+wave-out.g)*wet;
+    out.b+=(.51+wave-out.b)*wet;
+  }
   // the ground: one mesh, coloured by biome and height
-  { const pos = [], P = (i, j) => [-half + i * STEP, at(i, j), -half + j * STEP]; for (let j = 0; j < n - 1; j++) for (let i = 0; i < n - 1; i++) { const a = P(i, j), b = P(i + 1, j), d = P(i, j + 1), e = P(i + 1, j + 1); pos.push(...a, ...d, ...b, ...b, ...d, ...e); }
+  { const pos=[];
+    for(let z=-half;z<half;z+=STEP)for(let x=-half;x<half;x+=STEP){
+      const size=x>=-fine&&x<fine&&z>=-fine&&z<fine?2:STEP;
+      for(let a=x;a<x+STEP;a+=size)for(let b=z;b<z+STEP;b+=size){
+        const u=a+size,v=b+size;
+        const p=[a,hgt(a,b),b],q=[a,hgt(a,v),v],r=[u,hgt(u,b),b],s=[u,hgt(u,v),v];
+        pos.push(...p,...q,...r,...r,...q,...s);
+      }
+    }
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pos), 3)); geo.computeVertexNormals(); const lo = bio.map(b => hx(b.lo)), hi = bio.map(b => hx(b.hi));
-    g.add(geo, { col: (v, out, t) => { const k = bAt(v.x, v.z), q = Math.min(1, Math.max(0, (v.y - 1.5) / (amp * 1.6))) * .8 + h2(v.x, v.z, 3) * .2, d = Math.hypot(v.x, v.z), town = d < 30 ? 1 - d / 30 : 0; out.setRGB(lo[k][0] + (hi[k][0] - lo[k][0]) * q, lo[k][1] + (hi[k][1] - lo[k][1]) * q, lo[k][2] + (hi[k][2] - lo[k][2]) * q); if (town > 0) { out.r += (.62 - out.r) * town * .6; out.g += (.54 - out.g) * town * .6; out.b += (.42 - out.b) * town * .6; } } });
-    c.gcol = (x, z, out) => { const k = bAt(x, z), q = Math.min(1, Math.max(0, (hgt(x, z) - 1.5) / (amp * 1.6))) * .8 + h2(x, z, 3) * .2; out.setRGB(lo[k][0] + (hi[k][0] - lo[k][0]) * q, lo[k][1] + (hi[k][1] - lo[k][1]) * q, lo[k][2] + (hi[k][2] - lo[k][2]) * q); return k; }; }      // the ground's colour at a point, for what grows on it (farsky.js)
+    g.add(geo, { col: (v, out, t) => { const k = bAt(v.x, v.z), q = Math.min(1, Math.max(0, (v.y - 1.5) / (amp * 1.6))) * .8 + h2(v.x, v.z, 3) * .2, d = Math.hypot(v.x, v.z), town = d < 30 ? 1 - d / 30 : 0; out.setRGB(lo[k][0] + (hi[k][0] - lo[k][0]) * q, lo[k][1] + (hi[k][1] - lo[k][1]) * q, lo[k][2] + (hi[k][2] - lo[k][2]) * q); if (town > 0) { out.r += (.62 - out.r) * town * .6; out.g += (.54 - out.g) * town * .6; out.b += (.42 - out.b) * town * .6; } tidal(v.x,v.z,out);
+      if(d<radius+3){
+        const steep=Math.max(Math.abs(hgt(v.x+1,v.z)-hgt(v.x-1,v.z)),Math.abs(hgt(v.x,v.z+1)-hgt(v.x,v.z-1)))/2;
+        const rock=Math.min(.84,Math.max(0,(steep-.28)*1.88));
+        out.r+=(.34-out.r)*rock;out.g+=(.26-out.g)*rock;out.b+=(.21-out.b)*rock;
+        if(L.zone==='isles'&&v.y>4.25)out.setRGB(.32,.48,.23);
+        out.multiplyScalar(.75+.025*v.y);
+      } } });
+    c.gcol = (x, z, out) => { const k = bAt(x, z), q = Math.min(1, Math.max(0, (hgt(x, z) - 1.5) / (amp * 1.6))) * .8 + h2(x, z, 3) * .2; out.setRGB(lo[k][0] + (hi[k][0] - lo[k][0]) * q, lo[k][1] + (hi[k][1] - lo[k][1]) * q, lo[k][2] + (hi[k][2] - lo[k][2]) * q); tidal(x,z,out); return k; }; }      // the ground's colour at a point, for what grows on it (farsky.js)
   // what grows
-  const nProp = Math.round(half * half / 55); for (let i = 0; i < nProp; i++) { const x = (r() * 2 - 1) * (half - 4), z = (r() * 2 - 1) * (half - 4); if (Math.hypot(x, z) < 36) continue; const b = bio[bAt(x, z)], kind = r() < .72 ? b.grows : 'none', cr = plant(g, kind, x, hgt(x, z), z, r); if (cr) { c.col.add({ x, z, r: cr, low: true }); if (cr >= .25) (c.hooks = c.hooks || []).push({ x, z, y: hgt(x, z), top: 3.6, tree: true }); } }
-  // the chief town: houses in rings round a square, in the people's colours
-  const pal = [[0xe8dcc0, 0x8a3a2a], [0xd0c8b0, 0x3a5a7a], [0xc8b090, 0x5a3a20], [0xe0e0d8, 0x2a2a30], [0xb89868, 0x7a2a1a], [0xd8d0c0, 0x3a6a3a]][(h2(L.gx, L.gy, 9) * 6) | 0], P = L.places, nH = Math.min(14, 4 + P.cities * 7 + P.towns * 3);
-  for (let i = 0; i < nH; i++) { const m7 = Math.min(7, nH), ring = i < 7 ? 19 : 29, a = i < 7 ? 1 + i / Math.max(1, m7 - 1) * (TAU - 2) : 1.2 + (i - 7) / 6 * (TAU - 2.4), x = Math.sin(a) * ring, z = Math.cos(a) * ring; c.col.add(hut(g, x, hgt(x, z), z, a + Math.PI, pal[0], pal[1], i === (m7 >> 1) && P.cities > 0, look[0])); }
-  landmark(g, look[2], hgt(0, -1.5)); c.col.add({ x: 0, z: -1.5, r: 1.6 });
+  const nProp = Math.round(half * half / 55); for (let i = 0; i < nProp; i++) { const x = (r() * 2 - 1) * (half - 4), z = (r() * 2 - 1) * (half - 4); if (Math.hypot(x, z) < 36) continue; const b = bio[bAt(x, z)], kind = r() < .72 ? b.grows : 'none', edge = Math.hypot(x,z)<radius+2;
+    // Keep the original generator stream for quest sites beyond the town.
+    const cr = plant(edge?new GB():g, kind, x, hgt(x, z), z, r); if (cr&&!edge) { c.col.add({ x, z, r: cr, low: true }); if (cr >= .25) (c.hooks = c.hooks || []).push({ x, z, y: hgt(x, z), top: 3.6, tree: true }); } }
+  streets(g,L,hgt);
+  const path=paving(g,hgt);
+  const pal = [[0xe8dcc0, 0x8a3a2a], [0xd0c8b0, 0x3a5a7a], [0xc8b090, 0x5a3a20], [0xe0e0d8, 0x2a2a30], [0xb89868, 0x7a2a1a], [0xd8d0c0, 0x3a6a3a]][(h2(L.gx, L.gy, 9) * 6) | 0], P = L.places;
+  for(let i=0;i<30;i++){
+    const {x,z,yaw,big,at,name}=address(L,i);
+    const roof=shade([pal[1],0x944936,0x276169,0x97662c,0x49455a][(i+L.gx)%5],.88+.09*(i%4));
+    const wall=shade(pal[0],.8+.06*(i%4));
+    const w=big?6.1:4.4,sn=Math.sin(yaw),cs=Math.cos(yaw),front=Math.hypot(at.x-x,at.z-z)-.88;
+    const y=hgt(x+sn*front,z+cs*front)+.075;
+    plinth(g,L.zone,x,z,yaw,w*(look[0]==='long'?1.29:1),w*.81,y,hgt);
+    c.col.add(hut(g,x,y,z,yaw,wall,roof,big,look[0],L.zone,false,i));
+    path(x+sn*3.61,z+cs*3.61,yaw,1.96,5.22,shade(plans[L.zone].color,.96),.043);
+    if(L.zone==='isles')for(let j=0;j<7;j++){
+      const d=1.88+j*.57;
+      path(x+sn*d,z+cs*d,yaw,2.04,.53,j%2?0xb57947:0x895534,.073);
+    }
+    c.objs.push({kind:'door',name,x:at.x,z:at.z,y:hgt(at.x,at.z),r:1.76,to:'ward_'+L.gx+'_'+L.gy+'_'+i});
+  }
+  g.push(0,hgt(0,-1.5),-1.5); civic(g,L.zone); g.pop(); c.col.add({ x: 0, z: -1.5, r: 1.6 });
   // villages and camps out in the country
-  const spots = []; for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + r() * .5, d = half * (.5 + r() * .28), x = Math.sin(a) * d, z = Math.cos(a) * d; spots.push({ x, z, name: L.wilds[i] }); }
-  const homes = []; let vi = 0; for (let k = 0; k < Math.min(3, P.villages); k++, vi++) { const s = spots[vi % 5]; homes.push({ i: vi % 5, type: 'village' }); for (let i = 0; i < 3; i++) { const a = i * 2.1, x = s.x + Math.sin(a) * 7, z = s.z + Math.cos(a) * 7; c.col.add(hut(g, x, hgt(x, z), z, a + Math.PI, pal[0], pal[1], false, look[0])); } }
-  for (let k = 0; k < Math.min(3, P.camps); k++, vi++) { const s = spots[vi % 5]; homes.push({ i: vi % 5, type: 'camp' }); for (let i = 0; i < 3; i++) { const a = i * 2.1 + 1, x = s.x + Math.sin(a) * 5, z = s.z + Math.cos(a) * 5; g.cone(1.6, 2.2, 5, { p: [x, hgt(x, z) + 1.1, z], col: [0xa89060, 0xd8c8a0] }); } c.fires.push({ x: s.x, y: hgt(s.x, s.z) + .5, z: s.z }); }
+  const spots = []; for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + r() * .5, d = Math.max(radius+13,half * (.5 + r() * .28)), x = Math.sin(a) * d, z = Math.cos(a) * d; spots.push({ x, z, name: L.wilds[i] }); }
+  const homes = []; let vi = 0; for (let k = 0; k < Math.min(3, P.villages); k++, vi++) { const s = spots[vi % 5]; homes.push({ i: vi % 5, type: 'village' }); for (let i = 0; i < 3; i++) { const a = i * 2.1, x = s.x + Math.sin(a) * 7, z = s.z + Math.cos(a) * 7; c.col.add(hut(g, x, hgt(x, z), z, a + Math.PI, pal[0], pal[1], false, look[0], L.zone, true, i)); } }
+  for (let k = 0; k < Math.min(3, P.camps); k++, vi++) { const s = spots[vi % 5]; homes.push({ i: vi % 5, type: 'camp' }); for (let i = 0; i < 3; i++) { const a = i * 2.1 + 1, x = s.x + Math.sin(a) * 5, z = s.z + Math.cos(a) * 5; shelter(g,x,hgt(x,z),z,a+Math.PI,pal[1],i); } c.fires.push({ x: s.x, y: hgt(s.x, s.z) + .5, z: s.z }); }
   // wild places: a cairn and a sign at each; the sixth is the deep place
   spots.forEach((s, i) => { const y = hgt(s.x, s.z); if (i < 5) { g.push(s.x + 2.5, y, s.z); g.ico(.6, 0, { p: [0, .3, 0], col: 0x7a766c }); g.ico(.42, 0, { p: [0, .85, 0], col: 0x8a867c }); g.ico(.28, 0, { p: [0, 1.25, 0], col: 0x9a968c }); g.cyl(.06, .06, 1.6, 4, { p: [1.2, .8, 0], col: 0x5a4028 }); g.box(1, .5, .06, { p: [1.2, 1.5, 0], col: 0xc8b088 }); g.pop(); c.objs.push({ kind: 'touch', id: `${id}_sign${i}`, x: s.x + 3.7, y, z: s.z, r: 2.2, name: cap(s.name), verb: 'Read the sign', act: () => X.toast?.(F.signOf(L, i), 'quest') }); }
     else { g.push(s.x, y, s.z); g.box(7, 5, 2, { p: [0, 2.5, -1], col: [0x2a2a30, 0x5a5a64] }); g.box(2.6, 3.4, .3, { p: [0, 1.7, .1], col: 0x08080c }); for (const sx of [-1.8, 1.8]) g.cyl(.3, .36, 4.4, 6, { p: [sx, 2.2, .4], col: 0x4a4a54 }); g.ico(.3, 0, { p: [0, 4.2, .3], col: 0xff9040, glow: 2 }); g.pop(); c.col.add({ x: s.x, z: s.z - 1, hw: 3.5, hd: 1, yaw: 0 }); c.fires.push({ x: s.x, y: y + 4.2, z: s.z + .3 }); const dk = X.farDeepKey?.(L); if (dk) c.objs.push({ kind: 'door', id: `${id}_deep`, x: s.x, y, z: s.z + 1.4, r: 2.6, to: dk, back: { x: s.x, z: s.z + 4, yaw: 0 }, name: cap(L.dungeon.name) }); else c.objs.push({ kind: 'touch', id: `${id}_deep`, x: s.x, y, z: s.z + 1.4, r: 2.6, name: cap(L.dungeon.name), verb: 'Look in', act: () => X.toast?.(`${cap(L.dungeon.name)}: ${L.dungeon.odd}.`, 'quest') }); } });
@@ -128,7 +241,7 @@ function build(id) { const m = /^far_(\d+)_(\d+)$/.exec(id); if (!m) return null
   { const y = hgt(-5, 5); g.push(-5, y, 5); g.cyl(.5, .7, 2.4, 6, { p: [0, 1.2, 0], col: [0x6a7080, 0xb0b8c8] }); g.ico(.32, 0, { p: [0, 2.8, 0], col: 0x7affc8, glow: 2 }); g.pop(); c.col.add({ x: -5, z: 5, r: .7 }); c.objs.push({ kind: 'touch', id: id + '_way', x: -5, y, z: 6, r: 2.4, name: `${L.town} Waystone`, verb: 'Touch', act: () => wayCard() }); }
   c.group.add(g.mesh(M.worldIn)); c.spots.in = { x: 0, z: 10, yaw: Math.PI };
   c.sync = () => people(c); return c; }
-{ const b0 = X.buildCell; X.buildCell = id => (/^far_\d+_\d+$/.test(id) ? build(id) : null) || b0?.(id) || null; }
+{ const b0 = X.buildCell; X.buildCell = id => districtRoom(id) || (/^far_\d+_\d+$/.test(id) ? build(id) : null) || b0?.(id) || null; }
 // ---------- people: the ruler and five named townsfolk, each with something to say ----------
 const foesOf = L => { const own = X.farPool?.(L); return own ? [...own, ...(FOES[L.zone] || ['bandit']).slice(0, 1)] : FOES[L.zone] || ['bandit']; };
 function people(c) { const L = c.far; if (c.folk?.length && c.folk.every(o => G.ents.includes(o.ent))) return;       // the game calls sync more than once; only people an empty square

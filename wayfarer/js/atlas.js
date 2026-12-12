@@ -93,7 +93,7 @@ export function buildSurfaceSet() {
 //      browW, mouth (smile -1..1), blush, freckles, old, scar, gap (eye spacing mul), lash }
 const FW = 128;
 function eye(g, x, y, f, st, side) {
-  const s = f.eye || 1, rx = 14.5 * s, ry = 18 * s * (1 - (f.lid || 0) * .25);
+  const s = f.eye || 1, rx = 14.5 * s, ry = (f.kind === 'human' || f.kind === 'sallow' ? 14.6 : 18) * s * (1 - (f.lid || 0) * .25);
   if (st === 'shut' || st === 'happy') { g.strokeStyle = '#1b1210'; g.lineWidth = 4.2; g.lineCap = 'round'; g.beginPath(); if (st === 'happy') g.arc(x, y + 4, rx * .9, Math.PI * 1.12, Math.PI * 1.88); else g.arc(x, y - 6, rx * .9, Math.PI * .15, Math.PI * .85); g.stroke(); return; }
   if (st === 'hurt') { g.strokeStyle = '#1b1210'; g.lineWidth = 4.2; g.lineCap = 'round'; g.beginPath(); g.moveTo(x - rx * .8 * side, y - 6); g.lineTo(x + rx * .6 * side, y); g.lineTo(x - rx * .8 * side, y + 6); g.stroke(); return; }
   const sq = st === 'angry' ? .78 : 1;
@@ -144,7 +144,7 @@ export function faceTex(f) {
       if (f.freckles) { g.fillStyle = 'rgba(150,80,40,.55)'; for (const [dx, dy] of [[-30, 80], [-24, 84], [-35, 86], [30, 80], [24, 84], [35, 86], [-28, 89], [28, 89]]) { g.beginPath(); g.arc(64 + dx, dy, 1.6, 0, TAU); g.fill(); } }
       const es = st === 'open' || st === 'talk1' || st === 'talk2' ? 'open' : st;
       eye(g, 64 - gap, ey, f, es, 1); eye(g, 64 + gap, ey, f, es, -1);
-      brow(g, 64 - gap, ey - 27 * (f.eye || 1), f, st, 1); brow(g, 64 + gap, ey - 27 * (f.eye || 1), f, st, -1);
+      brow(g, 64 - gap, ey - 24 * (f.eye || 1), f, st, 1); brow(g, 64 + gap, ey - 24 * (f.eye || 1), f, st, -1);
       if (k !== 'varr') { if (k === 'sallow') { g.strokeStyle = '#3a3448'; g.lineWidth = 2.6; g.beginPath(); g.moveTo(50, 100); g.lineTo(78, 100); g.stroke(); if (st.startsWith('talk') || st === 'angry' || st === 'hurt') mouth(g, 100, f, st); else for (let t = 0; t < 4; t++) { g.beginPath(); g.moveTo(54 + t * 7, 96); g.lineTo(54 + t * 7, 104); g.stroke(); } } else mouth(g, 99, f, st); }
       if (f.scar) { g.strokeStyle = 'rgba(150,60,60,.7)'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(88, 34); g.lineTo(98, 78); g.stroke(); }
       if (f.stubble) { g.fillStyle = 'rgba(40,30,25,.3)'; for (let t = 0; t < 46; t++) { const a = Math.PI * (.08 + .84 * ((t * 37) % 46) / 46), rr = 30 + (t * 13 % 9); g.fillRect(64 + Math.cos(a) * rr * 1.2, 92 + Math.sin(a) * rr * .42, 1.6, 1.6); } }
@@ -152,7 +152,7 @@ export function faceTex(f) {
     g.restore();
   });
   const tex = new THREE.CanvasTexture(c); tex.minFilter = THREE.LinearFilter; tex.magFilter = THREE.LinearFilter; tex.generateMipmaps = false;
-  { const k = f.kind || 'human'; if (!['skull', 'wraith', 'sack', 'grael'].includes(k)) { const s = f.eye || 1, rx = 14.5 * s, ry = 18 * s * (1 - (f.lid || 0) * .25); tex.eyes = { p: [27.5 * (f.gap || 1) / FW, 1 - 58.5 / FW, rx * .68 / FW, ry * .74 / FW], iris: f.iris || '#3d7a3a', pup: k === 'varr' ? [.29, .81] : [.56, .62], go: (rx - rx * .68) / FW }; } }
+  { const k = f.kind || 'human'; if (!['skull', 'wraith', 'sack', 'grael'].includes(k)) { const s = f.eye || 1, rx = 14.5 * s, ry = (f.kind === 'human' || f.kind === 'sallow' ? 14.6 : 18) * s * (1 - (f.lid || 0) * .25); tex.eyes = { p: [27.5 * (f.gap || 1) / FW, 1 - 58.5 / FW, rx * .68 / FW, ry * .74 / FW], iris: f.iris || '#3d7a3a', pup: k === 'varr' ? [.29, .81] : k === 'human' ? [.78,.8] : [.56, .62], go: (rx - rx * .68) / FW }; } }
   faceCache.set(key, tex); return tex;
 }
 export const FACE_FRAME = { open: 0, shut: 1, talk1: 2, talk2: 3, angry: 4, hurt: 5, happy: 6, sleep: 7 };

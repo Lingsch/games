@@ -42,7 +42,8 @@ function build(cell) {
   // the Thorn Stockade: where men who come past the water end up
   { const f = flat('stockade'), x0 = f.x, z0 = f.z, n = 20;
     for (let i = 0; i < n; i++) { const a = i / n * TAU; if (Math.abs(a - Math.PI * .25) < .3) continue; const x = x0 + Math.cos(a) * 17, z = z0 + Math.sin(a) * 17; at(x, z, -a, g2 => { g2.cyl(.2, .24, 3.6, 6, { p: [0, 1.6, 0], col: [0x5a4a2a, 0x8a7a4a], tile: TILE.bark, uvS: .6 }); g2.cone(.22, .6, 6, { p: [0, 3.6, 0], col: 0x5a4a2a }); for (let k = 0; k < 3; k++) g2.cone(.05, .5, 4, { p: [0, 1 + k, .2], r: [Math.PI / 2, 0, 0], col: 0x3a5a2a }); }); cell.col.add({ x, z, r: .5 }); }
-    for (const [dx, dz] of [[-8, -6], [8, -6]]) at(x0 + dx, z0 + dz, 0, g2 => { for (let i = 0; i < 5; i++) for (const s of [-1, 1]) g2.cyl(.05, .05, 2.4, 4, { p: [s * 1.2, 1.2, -1.2 + i * .6], col: DARKW }); g2.box(2.6, .1, 2.6, { p: [0, 2.4, 0], col: DARKW }); });
+    for (const [dx, dz] of [[-8, -6], [8, -6]]) at(x0 + dx, z0 + dz, 0, g2 => { for (let i = 0; i < 5; i++) for (const s of [-1, 1]) g2.cyl(.05, .05, 2.4, 4, { p: [s * 1.2, 1.2, -1.2 + i * .6], col: DARKW }); g2.box(2.6,.14,2.6,{p:[0,2.4,0],col:DARKW});
+    for(const d of [-1,1]) g2.box(1.8,.12,3.2,{p:[d*.78,2.86,0],r:[0,0,-d*.44],col:dx<0?0x476338:0x768037}); });
     at(x0, z0 + 4, 0, g2 => { g2.torus(5, .3, 6, 24, { p: [0, .3, 0], r: [Math.PI / 2, 0, 0], col: [0x6a5a3a, 0x9a8a5a] }); }); sp('stockade', x0, z0 + 4); sp('stockpit', x0, z0 + 4); }
   // Itzala: the Sun's city, round a stepped pyramid
   { const f = flat('itzala'), cx = f.x, cz = f.z;

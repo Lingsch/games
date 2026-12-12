@@ -75,14 +75,15 @@ function build(cell) {
   // Red Mesa: the gang's camp in the lee of the red rock
   { const f = flat('redmesa'), x0 = f.x, z0 = f.z, n = 22;
     for (let i = 0; i < n; i++) { const a = i / n * TAU; if (Math.abs(a - Math.PI * 1.5) < .35) continue; const x = x0 + Math.cos(a) * 20, z = z0 + Math.sin(a) * 20; at(x, z, -a, g2 => { g2.cyl(.22, .26, 3.4, 6, { p: [0, 1.5, 0], col: [0x6a4a2a, 0x9a7a4a], tile: TILE.bark, uvS: .6 }); g2.cone(.24, .5, 6, { p: [0, 3.4, 0], col: 0x6a4a2a }); }); cell.col.add({ x, z, r: .5 }); }
-    stat(P.campfire, x0, z0, 0, .6); cell.fires.push({ x: x0, y: f.y + .5, z: z0 }); for (const [dx, dz] of [[-8, -6], [7, -8], [-9, 7], [8, 6], [0, -12]]) stat(g2 => P.tent(g2, 0x7a2a1a, 1), x0 + dx, z0 + dz, hash2(dx, dz, 2) * 3, 2);
+    stat(P.campfire, x0, z0, 0, .6); cell.fires.push({ x: x0, y: f.y + .5, z: z0 }); for (const [dx, dz] of [[-13, -6], [12, -10], [-12, 9], [13, 6], [0, -12]]) stat(g2 => P.tent(g2, 0x7a2a1a, 1), x0 + dx, z0 + dz, hash2(dx, dz, 2) * 3, 2);
     at(x0 + 3, z0 + 12, 0, g2 => { g2.cyl(.07, .08, 6, 5, { p: [0, 3, 0], col: DARKW }); g2.box(1.6, 1, .05, { p: [.8, 5.4, 0], col: 0xb83a2a, sway: .3 }); });
     for (const [k, dx, dz] of [['crate', 4, -3], ['barrel', 5, -2], ['crate', -4, 3], ['chest', -12, 0]]) container(k, k === 'chest' ? 'chestGood' : k, x0 + dx, z0 + dz, 0, { owner: 'ruby', lock: k === 'chest' ? 3 : 0 });
     sp('redmesa', x0, z0 + 10); }
   // the Hollow: the outcasts' cave-homes
   { const f = flat('hollow'), x0 = f.x, z0 = f.z;
-    for (const [dx, dz, s, r] of [[-10, -12, 1.2, .3], [6, -14, 1, -.2], [16, -4, .9, -.9]]) { at(x0 + dx, z0 + dz, r, g2 => { g2.ico(1, 2, { p: [0, 1.6 * s, 0], s: [5 * s, 3.6 * s, 4 * s], flat: 1, col: [0x9a4e34, 0xd08a56], tile: TILE.rock, uvS: .4 }); g2.sph(1, 10, 6, { p: [0, .9, 3.2 * s], s: [1.3 * s, 1.6 * s, .5], col: 0x120a08 }); g2.box(.06, 2.4, .06, { p: [-1.6 * s, 1.2, 3.6 * s], col: DARKW }); }); cell.col.add({ x: x0 + dx, z: z0 + dz, r: 3.6 * s }); }
-    stat(P.campfire, x0, z0 + 2, 0, .6); cell.fires.push({ x: x0, y: f.y + .5, z: z0 + 2 }); for (const [dx, dz] of [[-8, 6], [8, 8]]) stat(g2 => P.tent(g2, 0x8a6a48, 1), x0 + dx, z0 + dz, hash2(dx, dz, 2) * 3, 2);
+    for (const [dx, dz, s, r] of [[-10, -12, 1.2, .3], [6, -14, 1, -.2], [16, -4, .9, -.9]]) { at(x0 + dx, z0 + dz, r, g2 => { g2.ico(1, 2, { p: [0, 1.6 * s, 0], s: [5 * s, 3.6 * s, 4 * s], flat: 1, col: [0x9a4e34, 0xd08a56], tile: TILE.rock, uvS: .4 }); g2.sph(1, 10, 6, { p: [0, .9, 3.2 * s], s: [1.3 * s, 1.6 * s, .5], col: 0x120a08 }); for(const side of [-1,1]) g2.box(.18,2.7,.22,{p:[side*1.45*s,1.35,3.5*s],col:DARKW});
+      g2.box(3.35*s,.2,1.15,{p:[0,2.64,3.48*s],r:[.16,0,0],col:dx<0?0xbc6242:dx===6?0xdba458:0x397875}); }); cell.col.add({ x: x0 + dx, z: z0 + dz, r: 3.6 * s }); }
+    stat(P.campfire, x0, z0 + 2, 0, .6); cell.fires.push({ x: x0, y: f.y + .5, z: z0 + 2 }); for (const [dx, dz] of [[-12, 5], [10, 11]]) stat(g2 => P.tent(g2, 0x8a6a48, 1), x0 + dx, z0 + dz, hash2(dx, dz, 2) * 3, 2);
     for (const [dx, dz] of [[-4, 10], [3, 11]]) at(x0 + dx, z0 + dz, 0, g2 => { for (const s of [-1, 1]) g2.cyl(.05, .05, 1.8, 4, { p: [s * .8, .9, 0], col: DARKW }); g2.cyl(.03, .03, 1.7, 4, { p: [0, 1.7, 0], r: [0, 0, Math.PI / 2], col: DARKW }); for (let i = 0; i < 4; i++) g2.box(.3, .5, .04, { p: [-.6 + i * .4, 1.4, 0], col: 0xb8623e, sway: .2 }); });
     wsObj('hollow', 'The Hollow Waystone', x0 + 5, z0 + 4); sp('hollow', x0, z0 + 6); }
   // the crater, and what is in it

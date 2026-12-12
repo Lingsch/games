@@ -74,7 +74,9 @@ In the order it sits in the code, file by file.
 - `farkits·e77249`: ${S.name || 'Wayfarer'}, More or Less
 - `farkits·68c11c`: Something across the room has your face and is using it.
 
-### farland.js (21 lines)
+### farland.js (23 lines)
+- `farland·e355e1`: Counting House
+- `farland·fc98ed`: Reading Room
 - `farland·ccaf69` verb: Read the sign
 - `farland·d0bced` name: A Book on a Stand
 - `farland·2601f3` name: Something by the Road

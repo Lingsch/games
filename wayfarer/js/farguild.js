@@ -1,3 +1,4 @@
+import {plinth} from './relief.js';
 // Wayfarer: societies you found on the frontier (Build 8.6). In any far land you have settled, or held against a
 // front, a founding stone stands by the square. Three people there each have something they would build with your
 // coin: a watch-fort, a trading house, a temple, a lodge... one to a land. What a society does for you:
@@ -23,7 +24,7 @@ const PLOT = { x: 31, z: 12 }, STONE = { x: 9, z: 9 };
 export const guildOk = s => !!s?.guild && dayOf() - (s.guild.seen || 0) <= 30;
 X.farGuildOk = id => guildOk(FS().lands[id]);
 const cost = L => 250 + L.level * 15;
-function hall(c) { if (c.hallMesh) return; const s = LSt(c.id); if (!s.guild) return; const y = c.hgt(PLOT.x, PLOT.z), g = new GB(); g.push(PLOT.x, y, PLOT.z, -Math.PI / 2); g.box(9, 4.2, 7, { p: [0, 2.1, 0], col: [0x8a6a48, 0xc8a878] }); g.cone(7.4, 3, 4, { p: [0, 5.7, 0], r: [0, Math.PI / 4, 0], col: [0x6a2a1a, 0xa84a30] }); g.box(1.6, 2.6, .2, { p: [0, 1.3, 3.55], col: 0x3a2418 }); g.cyl(.1, .1, 4, 5, { p: [3.6, 6.4, 3], col: 0x5a4028 }); g.box(1.6, 1, .04, { p: [4.4, 7.8, 3], col: [0xe8a61c, 0xffd45a] }); for (const sx of [-3, 3]) g.sph(.16, 5, 4, { p: [sx, 2.6, 3.6], col: 0xffd070, glow: 2 }); g.pop();
+function hall(c) { if (c.hallMesh) return; const s = LSt(c.id); if (!s.guild) return; const y = c.hgt(PLOT.x, PLOT.z), g = new GB(); plinth(g,c.far.zone,PLOT.x,PLOT.z,-Math.PI/2,9,7,y,c.hgt); g.push(PLOT.x, y, PLOT.z, -Math.PI / 2); g.box(9, 4.2, 7, { p: [0, 2.1, 0], col: [0x8a6a48, 0xc8a878] }); g.cone(7.4, 3, 4, { p: [0, 5.7, 0], r: [0, Math.PI / 4, 0], col: [0x6a2a1a, 0xa84a30] }); g.box(1.6, 2.6, .2, { p: [0, 1.3, 3.55], col: 0x3a2418 }); g.cyl(.1, .1, 4, 5, { p: [3.6, 6.4, 3], col: 0x5a4028 }); g.box(1.6, 1, .04, { p: [4.4, 7.8, 3], col: [0xe8a61c, 0xffd45a] }); for (const sx of [-3, 3]) g.sph(.16, 5, 4, { p: [sx, 2.6, 3.6], col: 0xffd070, glow: 2 }); g.pop();
   const m = g.mesh(M.worldIn); c.group.add(m); c.hallMesh = m; c.col.add({ x: PLOT.x, z: PLOT.z, hw: 3.5, hd: 4.5, yaw: 0 }); c.objs.push({ kind: 'touch', id: c.id + '_hall', x: PLOT.x - 4.4, y, z: PLOT.z, r: 2.6, name: cap(s.guild.kind), verb: 'Go in', act: () => hallCard(c) }); }
 function stone(c) { if (c.fstone) return; c.fstone = 1; const y = c.hgt(STONE.x, STONE.z), g = new GB(); g.push(STONE.x, y, STONE.z); g.box(1.1, 1.3, .5, { p: [0, .65, 0], r: [0, .3, 0], col: [0x7a766c, 0xb8b4a8] }); g.box(.7, .5, .06, { p: [.08, .8, .27], r: [0, .3, 0], col: 0xe8a61c }); g.pop(); c.group.add(g.mesh(M.worldIn)); c.objs.push({ kind: 'touch', id: c.id + '_fstone', x: STONE.x, y, z: STONE.z + .9, r: 2.2, name: 'Founding Stone', verb: 'Read', act: () => foundCard(c) }); }
 function foundCard(c) { const L = c.far, s = LSt(c.id), may = !!s.done || !!s.held; let b;

@@ -1,3 +1,4 @@
+import { dressHarbour, fountain, booth } from './harbour.js';
 // Wayfarer: the north. The North Gate in the pass (shut until the Warden opens it), and beyond it Saltmarrow's land:
 // the walled port city on its harbour, Gullsend's beach, Bramblemoor's farm, Cragwick on the cliffs, the Gullwatch
 // lighthouse, the ruined forts Kell and Grimhold, and out at sea Blackwater Cove (the pirates), Shellhome (the merfolk),
@@ -60,6 +61,7 @@ function build(cell) {
     wg.push(cx, y0, cz - 57.5, 0); wg.box(118, 5, 2, { p: [0, -2, 0], col: [0x8a8f9c, 0xb8bcc8], tile: TILE.stone, uvS: .4 }); wg.box(118, .3, 2.4, { p: [0, .55, 0], col: 0xc8ced8 }); for (let k = 0; k < 12; k++) wg.cyl(.25, .3, .7, 8, { p: [-52 + k * 9.5, .9, -.6], col: 0x3a3a44 }); wg.pop();
     for (const px of [-34, 0, 34]) { wg.push(cx + px, 0, cz - 80, 0); wg.box(3.4, .3, 42, { p: [0, 2.6, 0], col: WOOD, tile: TILE.planks, uvS: .5 }); for (let i = 0; i < 8; i++) for (const s of [-1, 1]) wg.cyl(.18, .2, 5, 6, { p: [s * 1.6, .4, -19 + i * 5.4], col: DARKW }); wg.pop();
       cell.plat.push({ x: cx + px, z: cz - 80, hw: 1.7, hd: 21, y: 2.75 }); (cell.noBoat = cell.noBoat || []).push({ x: cx + px, z: cz - 80, hw: 2.4, hd: 22 }); cell.objs.push({ kind: 'fishing', x: cx + px, y: 2.75, z: cz - 99, r: 2.6, name: 'End of the Pier' }); }
+    dressHarbour(wg,cell,cx,cz,yOf,paintGround);
     cell.group.add(wg.mesh(M.world));
     // ships at the piers
     const sg = new GB(); for (const [x, z, ry, o] of [[cx - 41.5, cz - 82, 0, { len: 16, flag: 0x1f4f7a, furled: 1 }], [cx + 27, cz - 84, 0, { len: 13, hull: 0x6a4a2a, furled: 1, masts: 1 }], [cx + 41.5, cz - 78, Math.PI, { len: 18, hull: 0x2a3a5a, trim: 0xe8e8e8, flag: 0x1f4f7a, furled: 1, masts: 3 }]]) { sg.push(x, -.6, z, ry); ship(sg, o); sg.pop(); (cell.noBoat = cell.noBoat || []).push({ x, z, hw: 3, hd: 10 }); }
@@ -80,11 +82,11 @@ function build(cell) {
       ['shouseC', 'Salter House', 84, -1022, Math.PI, { w: 7, d: 6, style: 'cottage', wall: 0xf4f0e8, roof: 0xc8452f, beam: 0x4a3020, owner: 'dunstan', lock: 1 }],
       ['shouseD', 'Rope House', 100, -1020, Math.PI, { w: 6.5, d: 5.5, style: 'cottage', wall: 0xf0ece0, roof: 0x3a6a9a, beam: 0x4a3020, owner: 'peg', lock: 1, gable: true }],
     ];
-    for (const [k, n, x, z, yaw, o] of T) building(k, n, x, z, yaw, o);
+    for (const [k, n, x, z, yaw, o] of T) building(k, n, x, z, yaw, { ...o, saltKey:k });
     // the square: waystone, fountain, stalls, board, lamps
     wsObj('salt', 'Saltmarrow Waystone', cx - 6, cz + 6); spot('salt', cx, cz);
-    stat(P.well, cx + 6, cz + 4, 0, 1.3); cell.objs.push({ kind: 'well', x: cx + 6, y: y0, z: cz + 4, r: 2.4, name: 'The Fountain' });
-    stat(g => P.stall(g, 0x3a7ab0), cx - 10, cz - 12, .4, { hw: 1.4, hd: .7 }); stat(g => P.stall(g, 0xd9a441), cx + 11, cz - 13, -.5, { hw: 1.4, hd: .7 }); stat(g => P.stall(g, 0xd04a3a), cx + 12, cz + 12, 2.6, { hw: 1.4, hd: .7 });
+    stat(fountain, cx + 6, cz + 4, 0, 1.3); cell.objs.push({ kind: 'well', x: cx + 6, y: y0, z: cz + 4, r: 2.4, name: 'The Fountain' });
+    stat(g => booth(g, 0x203954), cx - 10, cz - 12, .4, { hw: 1.4, hd: .7 }); stat(g => booth(g, 0xd9a441), cx + 11, cz - 13, -.5, { hw: 1.4, hd: .7 }); stat(g => booth(g, 0xd04a3a), cx + 12, cz + 12, 2.6, { hw: 1.4, hd: .7 });
     stat(P.board, cx + 8, cz - 20, 0, { hw: 1, hd: .2 }); cell.objs.push({ kind: 'board', x: cx + 8, y: y0, z: cz - 19.2, r: 2.2, name: 'Admiralty Notices' });
     for (const [x, z] of [[-14, 16], [14, 16], [-14, -18], [14, -18], [0, 44], [-44, 0], [44, 0], [-20, -52], [20, -52], [0, -52]]) { const lx = cx + x, lz = cz + z; lamp(lx, lz, Math.atan2(-x, -z)); }
     for (const [k, x, z] of [['barrel', -20, -50], ['barrel', -21, -49], ['crate', -24, -50], ['crate', 22, -50], ['barrel', 25, -49], ['sack', 26, -51], ['crate', -8, -51]]) container(k, k, cx + x, cz + z, hash2(x, z, 3) * 3, { owner: 'admiral' });
@@ -137,7 +139,9 @@ function build(cell) {
     const cv = ISLES[0].cove; atG(g, cv.x - 4, cv.z + 18, -.7, 1, g2 => { g2.box(2.6, .25, 16, { p: [0, 1.4, 0], col: WOOD, tile: TILE.planks, uvS: .6 }); for (let i = 0; i < 5; i++) for (const s of [-1, 1]) g2.cyl(.14, .16, 3.6, 6, { p: [s * 1.2, -.3, -7 + i * 3.5], col: DARKW }); }, -yOf(cv.x - 4, cv.z + 18));
     cell.plat.push({ x: cv.x - 4, z: cv.z + 18, hw: 4.5, hd: 4.5, y: 1.52 }); const sg2 = new GB(); sg2.push(cv.x + 6, -.6, cv.z + 4, -.7); ship(sg2, { len: 15, hull: 0x2a2a2a, trim: 0xb8483a, flag: 0x141418, masts: 2 }); sg2.pop(); cell.group.add(sg2.mesh(M.world)); (cell.noBoat = cell.noBoat || []).push({ x: cv.x + 6, z: cv.z + 4, hw: 4, hd: 9 });
     spot('blackwater', x0, z0); spot('bwlanding', cv.x - 4, cv.z + 22); }
-  { const f = flat('shellhome'), x0 = f.x, z0 = f.z, g = cell.gb; for (let i = 0; i < 7; i++) { const a = i / 7 * TAU, x = x0 + Math.sin(a) * 9, z = z0 + Math.cos(a) * 9; atG(g, x, z, a, 1, g2 => { g2.lathe([[0, 0], [1.1, .2], [1.4, 1.2], [1.0, 2.6], [.4, 3.6], [0, 3.9]], 9, { col: [0xe8b0b8, 0xfff0f0] }); g2.torus(1.15, .18, 5, 12, { p: [0, .9, 0], col: 0xd890a0 }); }); cell.col.add({ x, z, r: 1.3 }); }
+  { const f = flat('shellhome'), x0 = f.x, z0 = f.z, g = cell.gb; for (let i = 0; i < 7; i++) { const a = .82+i*(TAU-1.64)/6, x = x0 + Math.sin(a)*10.4, z = z0 + Math.cos(a)*9.6; atG(g, x, z, a+Math.PI, 1, g2 => { g2.lathe([[0, 0], [1.1, .2], [1.4, 1.2], [1.0, 2.6], [.4, 3.3+i%3*.34], [0, 3.6+i%3*.34]], 9, { col: [[0xe8b0b8,0x8cc4c3,0xc5acd2][i%3], 0xfff0f0] });
+    g2.sph(1,8,4,{p:[0,.6,1.28],s:[.55,.85,.17],col:0x293751});
+    g2.torus(.61,.09,4,12,{p:[0,.64,1.39],s:[1,1.4,1],col:0xffe0ad}); }); cell.col.add({ x, z, r: 1.3 }); }
     for (let i = 0; i < 12; i++) { const a = hash2(i, 3, 7) * TAU, r = 12 + hash2(i, 4, 7) * 8; atG(g, x0 + Math.sin(a) * r, z0 + Math.cos(a) * r, a, .8 + hash2(i, 5, 7) * .6, g2 => { for (let k = 0; k < 4; k++) g2.cone(.18, 1.4 + k * .3, 5, { p: [(k - 1.5) * .3, .7 + k * .15, (k % 2) * .25], r: [(k - 1.5) * .2, 0, (k - 1.5) * .25], col: [0xff7a6a, 0xffb0a0, 0xb88aff, 0x7ad8c8][k] }); }); }
     atG(g, x0, z0 - 4, Math.PI, 1, g2 => { g2.torus(3.2, .9, 8, 14, { p: [0, .2, 0], r: [0, 0, 0], s: [1, 1, .6], col: [0x8ab8c8, 0xc8f0ff] }); g2.box(3.6, 3.6, .2, { p: [0, 1.6, 0], col: 0x0a1a28 }); });
     cell.objs.push({ kind: 'touch', id: 'grotto', x: x0, y: f.y, z: z0 - 2.6, r: 2.2, name: 'The Grotto', verb: 'Look', act: () => X.grotto?.() || X.toast?.('Water fills the arch to the brim. Whoever comes and goes here breathes it.') });

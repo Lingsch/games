@@ -1,3 +1,4 @@
+
 // Wayfarer: the east, the Cinderlands (Build 6.6). A volcanic wasteland reached only by magic: a trap under Harron's
 // tower, sprung in the middle of a fight with Harron himself (why he fights you depends on what you have done: the
 // hum has him, or it is his test, or you found what he hid). The Titan King, a giant of basalt, and the Lava Hydra
@@ -42,20 +43,26 @@ function build(cell) {
     touch('ashcircle', x0, z0, 'The Ash Circle', 'Step in', () => X.ashCircle?.(), { r: 3 }); wsObj('ashcircle', 'Ash Circle Waystone', x0 + 7, z0 + 6); sp('ashcircle', x0, z0 + 8); }
   // Cragholm: the rock-folk, in round stone houses half sunk in the ash
   { const f = flat('cragholm'), cx = f.x, cz = f.z;
-    for (let i = 0; i < 9; i++) { const a = i / 9 * TAU, r = 20 + (i % 3) * 6, x = cx + Math.cos(a) * r, z = cz + Math.sin(a) * r; at(x, z, a, g2 => { const n = 11; for (let k = 0; k < n; k++) { const b = k / n * TAU + .28; if (Math.abs(Math.sin(b)) < .3 && Math.cos(b) > 0) continue; const hk = 2.6 + ((k * 7 + i * 3) % 5) * .55; g2.cyl(.95, 1.02, hk, 6, { p: [Math.sin(b) * 3.1, hk / 2, Math.cos(b) * 3.1], r: [0, k * .5, 0], col: [0x1e1e24, 0x4a4a56] }); }
-        g2.cyl(2.5, 2.7, 2.4, 8, { p: [0, 1.2, 0], col: [0x18181c, 0x34343c] }); g2.cyl(3.3, 3.1, .5, 6, { p: [0, 3.9, 0], r: [.08, i * .7, .06], col: [0x24242a, 0x50505c] }); g2.cyl(2.2, 2.6, .4, 6, { p: [.3, 4.35, -.2], r: [.08, i * .7 + .5, .06], col: [0x2a2a30, 0x5a5a66] });
-        g2.box(1.5, 2.1, .2, { p: [0, 1.05, 2.75], col: [0x805a28, 0xb8823a] }); g2.cyl(.75, .75, .2, 10, { p: [0, 2.1, 2.75], r: [Math.PI / 2, 0, 0], col: [0x805a28, 0xb8823a] }); for (const sx of [-1, 1]) g2.box(.12, 2.6, .12, { p: [sx * .95, 1.3, 2.8], col: 0xff7a1a, glow: 2 });
-        g2.cyl(3.6, 3.7, .12, 12, { p: [0, .08, 0], col: 0xff7a1a, glow: 2 }); g2.cyl(.4, .5, 1.2, 6, { p: [-1, 4.9, -.6], col: [0x24242a, 0x4a4a56] }); g2.cyl(.3, .3, .1, 6, { p: [-1, 5.52, -.6], col: 0xff7a1a, glow: 2 }); }); cell.col.add({ x, z, r: 3.8 }); }
+    // Rock homes are registered alongside the new outer district.
     at(cx, cz, 0, g2 => { g2.cyl(3, 3.6, 1.2, 12, { p: [0, .6, 0], col: BAS }); g2.ico(1.3, 1, { p: [0, 2.2, 0], col: 0xff8a30, glow: 1 }); }); cell.col.add({ x: cx, z: cz, r: 3.4 }); cell.fires.push({ x: cx, y: 2.5, z: cz, c: [1, .6, .3] });
     building('cmine', 'The Rock-Mouth', cx - 30, cz - 14, Math.PI / 2, { style: 'stone', wall: 0x7a5a48, roof: 0x3a2a26, w: 8, d: 7, owner: 'gorrum', lock: 0 });
     wsObj('cragholm', 'Cragholm Waystone', cx + 5, cz + 6); sp('cragholm', cx, cz + 8); }
   // Last Ember: the human survivors, behind a wall of carts
-  { const f = flat('lastember'), x0 = f.x, z0 = f.z; for (let i = 0; i < 10; i++) { const a = i / 10 * TAU; if (i === 2) continue; at(x0 + Math.cos(a) * 15, z0 + Math.sin(a) * 15, a + Math.PI / 2, g2 => { g2.box(3, 1.2, 1.6, { p: [0, 1, 0], col: [0x4a3a2a, 0x7a5a3a], tile: TILE.planks, uvS: .5 }); for (const s of [-1, 1]) g2.cyl(.5, .5, .2, 10, { p: [s * 1.2, .5, .85], r: [Math.PI / 2, 0, 0], col: 0x2a2a2a }); }); cell.col.add({ x: x0 + Math.cos(a) * 15, z: z0 + Math.sin(a) * 15, r: 1.6 }); }
+  { const f = flat('lastember'), x0 = f.x, z0 = f.z; for (let i = 0; i < 10; i++) { const a = i / 10 * TAU; if (i === 2) continue; at(x0 + Math.cos(a) * 15, z0 + Math.sin(a) * 15, a + Math.PI / 2, g2 => { if(i%3!==1) {
+      for(const side of [-1,1]) g2.box(.11,1.05,.12,{p:[side*1.3,2,0],col:DARKW});
+      g2.box(3.2,.16,1.9,{p:[0,2.5,0],r:[.12,0,0],col:i%3?0xc58a43:0x9a5341});
+    }
+    g2.box(3, 1.2, 1.6, { p: [0, 1, 0], col: [0x4a3a2a, 0x7a5a3a], tile: TILE.planks, uvS: .5 }); for (const s of [-1, 1]) g2.cyl(.5, .5, .2, 10, { p: [s * 1.2, .5, .85], r: [Math.PI / 2, 0, 0], col: 0x2a2a2a }); }); cell.col.add({ x: x0 + Math.cos(a) * 15, z: z0 + Math.sin(a) * 15, r: 1.6 }); }
     stat(P.campfire, x0, z0, 0, .6); cell.fires.push({ x: x0, y: f.y + .5, z: z0 }); for (const [dx, dz] of [[-6, -5], [6, -5], [-6, 6], [6, 6]]) stat(g2 => P.tent(g2, 0x5a4a3a, 1), x0 + dx, z0 + dz, hash2(dx, dz, 2) * 3, 2);
     for (const [k, dx, dz] of [['crate', 3, -2], ['barrel', 4, -1], ['sack', -3, 2]]) container(k, k, x0 + dx, z0 + dz, 0, { owner: 'voss' }); sp('lastember', x0, z0 + 6); }
   // Deepforge: a dwarf door in the mountain, and a chain as thick as a house
-  { const f = flat('deepforge'), x0 = f.x, z0 = f.z; at(x0, z0 - 10, 0, g2 => { g2.box(14, 10, 4, { p: [0, 5, 0], col: BAS, tile: TILE.stone, uvS: .4 }); g2.box(5, 6, .3, { p: [0, 3, 2.1], col: [0x6a4a2a, 0xa07a3a] }); g2.box(6.4, .8, .6, { p: [0, 6.4, 2.1], col: 0xd9a441 }); for (const s of [-1, 1]) g2.cyl(.8, .9, 9, 8, { p: [s * 5, 4.5, 2], col: BAS }); });
-    cell.col.add({ x: x0, z: z0 - 10, hw: 7, hd: 2, yaw: 0 }); for (let i = 0; i < 6; i++) at(x0 + 10, z0 - 4 + i * 2.6, 0, g2 => g2.torus(1.1, .35, 6, 12, { p: [0, 1.2, 0], r: [0, i % 2 ? Math.PI / 2 : 0, 0], col: [0x4a4a52, 0x8a8a92] }));
+  { const f = flat('deepforge'), x0 = f.x, z0 = f.z; at(x0, z0 - 10, 0, g2 => { for(const d of [-1,1]) {
+      g2.box(.55,6,.65,{p:[d*2.87,3,2.1],col:0x97572b});
+      for(let j=0;j<3;j++) g2.box(1.9,.36,1.94,{p:[d*5,6.8+j*.87,2],col:0xda8742});
+    }
+    for(let j=0;j<3;j++) g2.box(5-j*1.6,.67,.62,{p:[0,7.1+j*.67,2.1],col:j===2?0xffae38:0x925530});
+    g2.box(14, 10, 4, { p: [0, 5, 0], col: BAS, tile: TILE.stone, uvS: .4 }); g2.box(5, 6, .3, { p: [0, 3, 2.1], col: [0x6a4a2a, 0xa07a3a] }); g2.box(6.4, .8, .6, { p: [0, 6.4, 2.1], col: 0xd9a441 }); for (const s of [-1, 1]) g2.cyl(.8, .9, 9, 8, { p: [s * 5, 4.5, 2], col: BAS }); });
+    cell.col.add({ x: x0, z: z0 - 10, hw: 7, hd: 2, yaw: 0 }); for (let i = 0; i < 6; i++) at(x0 + 10 + i * .92, z0 - 4 + i * 2.43, 0, g2 => g2.torus(1.1, .35, 6, 12, { p: [0, 1.2, 0], r: [0, i % 2 ? Math.PI / 2 : 0, 0], col: [0x4a4a52, 0x8a8a92] }));
     touch('forgedoor', x0, z0 - 7.6, 'The Door of Deepforge', 'Knock', () => X.forgeDoor?.()); sp('deepforge', x0, z0 + 4); }
   // the Burning Mere's shore, and the Titan's seat
   { const f = flat('hydrashore'), x0 = f.x, z0 = f.z; for (let i = 0; i < 5; i++) at(x0 - 10 + i * 5, z0 - 8, i, g2 => g2.cone(.4, 2 + i % 3, 5, { p: [0, 1 + (i % 3) / 2, 0], col: BAS })); sp('hydrashore', x0, z0 + 4); }

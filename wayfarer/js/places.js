@@ -1,3 +1,7 @@
+import {frontage,lanes} from "./townplans.js";
+import { plinth } from './relief.js';
+import { districts, foundry, facade, forgeCourt } from './districts.js';
+import { exterior, gate, towerBands } from './architecture.js';
 // Wayfarer: everything built. Halwick and its wall, Little Hollin, the farms, mill, graveyard, tower, camps and ruins,
 // plus the insides of buildings and the Choir Catacombs. Each area has its own way of building, so nothing reads as a copy.
 import * as THREE from './three.js';
@@ -40,7 +44,19 @@ export const P = {
   fence: (gb, L = 3) => { for (const x of [-L / 2, L / 2]) gb.box(.12, 1.1, .12, { p: [x, .55, 0], col: DARKW }); for (const y of [.45, .85]) gb.box(L, .09, .06, { p: [0, y, 0], col: WOOD }); },
   headstone: (gb, v = 0) => { if (v % 3 === 0) { gb.box(.6, .8, .16, { p: [0, .4, 0], col: STONE }); gb.cyl(.3, .3, .16, 8, { p: [0, .8, 0], r: [Math.PI / 2, 0, 0], col: 0xb4b9c6 }); } else if (v % 3 === 1) { gb.box(.14, 1.1, .12, { p: [0, .55, 0], col: STONE }); gb.box(.6, .14, .12, { p: [0, .8, 0], col: 0xb4b9c6 }); } else gb.box(.7, .6, .2, { p: [0, .28, 0], r: [.1, 0, .08], col: STONE, tile: TILE.rock, uvS: 1 }); gb.box(.8, .08, 1.7, { p: [0, .02, .9], col: 0x8a7458 }); },
   pillar: (gb, h = 4, broken = false) => { gb.box(1.2, .4, 1.2, { p: [0, .2, 0], col: STONE }); gb.cyl(.4, .46, h, 8, { p: [0, .4 + h / 2, 0], r: broken ? [.04, 0, .05] : [0, 0, 0], col: STONE, tile: TILE.crypt, uvS: .5 }); if (!broken) gb.box(1.1, .35, 1.1, { p: [0, h + .55, 0], col: 0xc2c7d2 }); },
-  tent: (gb, c = 0xc8b088, s = 1) => { gb.cone(2.2 * s, 2.6 * s, 6, { p: [0, 1.3 * s, 0], col: [shade(c, .75), c], tile: TILE.cloth, uvS: .5 }); gb.cyl(.05, .05, 3.2 * s, 5, { p: [0, 1.6 * s, 0], col: DARKW }); gb.poly([[-.5 * s, 0, 1.92 * s], [.5 * s, 0, 1.92 * s], [0, 1.5 * s, 1.3 * s]], { col: 0x1c1418, ds: 1 }); },
+  tent: (gb, c = 0xc8b088, s = 1) => { if (c === 0x7a2a1a || c === 0x8a5a3a || c === 0x5a4a3a) {
+    gb.push(0,0,0,0,s);
+    const h=c===0x7a2a1a?2.7:2.25;
+    for(const a of [-1,1]){
+      gb.poly([[0,h,-1.4],[0,h,1.4],[1.52*a,0,1.4],[1.52*a,0,-1.4]],{col:c,ds:1});
+      gb.poly([[0,h,1.4],[1.52*a,0,1.4],[.65*a,0,1.4]],{col:shade(c,.77),ds:1});
+      gb.box(.09,h+.25,.09,{p:[0,h/2,a*1.41],col:DARKW});
+    }
+    gb.poly([[0,h,-1.4],[1.52,0,-1.4],[-1.52,0,-1.4]],{col:shade(c,.55),ds:1});
+    gb.box(.19,.14,3.15,{p:[0,h,0],col:0xedba68});gb.pop();return;
+  }
+  gb.cyl(1.24*s,1.40*s,.18*s,6,{p:[0,1.05*s,0],col:c===0x7a8a9a?0x96eaff:0xf1c57b});
+  gb.cone(2.2 * s, 2.6 * s, 6, { p: [0, 1.3 * s, 0], col: [shade(c, .75), c], tile: TILE.cloth, uvS: .5 }); gb.cyl(.05, .05, 3.2 * s, 5, { p: [0, 1.6 * s, 0], col: DARKW }); gb.poly([[-.5 * s, 0, 1.92 * s], [.5 * s, 0, 1.92 * s], [0, 1.5 * s, 1.3 * s]], { col: 0x1c1418, ds: 1 }); },
   campfire: gb => { for (let i = 0; i < 7; i++) gb.ico(.16, 0, { p: [Math.cos(i * .9) * .55, .1, Math.sin(i * .9) * .55], col: 0x8f94a2, flat: 1 }); for (let i = 0; i < 4; i++) gb.cyl(.06, .07, .8, 5, { p: [0, .2, 0], r: [0, i * .8, 1.2], col: 0x4a3020 }); gb.ico(.22, 0, { p: [0, .32, 0], col: 0xffa020, glow: 1 }); },
   stall: (gb, c = 0xd04a3a) => { P.table(gb, 2.6, 1.1); for (const [x, z] of [[-1.3, -.6], [1.3, -.6], [-1.3, .6], [1.3, .6]]) gb.cyl(.045, .045, 2.6, 5, { p: [x, 1.3, z], col: DARKW }); gb.box(3.0, .08, 1.7, { p: [0, 2.62, .12], r: [.22, 0, 0], col: [shade(c, .85), c], tile: TILE.cloth, uvS: .9 }); },
   cart: gb => { gb.box(1.3, .5, 2.2, { p: [0, .85, 0], col: WOOD, tile: TILE.planks, uvS: 1 }); for (const x of [-.75, .75]) gb.cyl(.5, .5, .1, 10, { p: [x, .5, -.2], r: [0, 0, Math.PI / 2], col: DARKW }); for (const x of [-.4, .4]) gb.box(.07, .07, 1.6, { p: [x, .75, 1.8], col: DARKW }); },
@@ -61,6 +77,13 @@ export const P = {
 // ---------- houses ----------
 // local frame: front faces +z. o: { w, d, h, floors, style: 'town'|'stone'|'cottage'|'log', wall, roof, gable, chimney, win, doorX, tower }
 export function house(gb, o) {
+  if(o.ward==='cragholm')return foundry(gb,o);
+  if(o.ward){
+    const [base,finish]=facade(o);
+    exterior(gb,base,{...o,finish,shut:finish,style:o.ward==='lastember'?'log':'stone'});
+    return;
+  }
+  if (o.archKey && exterior(gb,o.archKey,o)) return;
   if (o.kit && KITS[o.kit]) return KITS[o.kit](gb, o);
   const w = o.w, d = o.d, fl = o.floors || 1, h = (o.h || 3.0) * fl, base = .5, st = o.style || 'town', wall = o.wall ?? 0xf8eed6, roofC = o.roof ?? 0xd4543c, beam = o.beam ?? 0x6a4428, H1 = base + h;
   gb.box(w + .4, base, d + .4, { p: [0, base / 2, 0], col: STONE, tile: TILE.stone, uvS: .45 });
@@ -108,8 +131,12 @@ export const DOORS = [];
 let cell;
 const yOf = (x, z) => hgt(x, z);
 function building(key, name, x, z, yaw, o) {
+  o = { ...o, archKey:key };
   if (o.kit === undefined) { const k = KITLAND[landOf(x, z)]; if (k) o = { ...o, kit: k, seed: x * .37 + z * .11 }; }
-  const y = yOf(x, z), gb = new GB(); gb.push(x, y - .12, z, yaw); house(gb, o); gb.pop(); cell.group.add(gb.mesh(M.world));
+  [x,z,yaw]=frontage(key,flat,x,z,yaw);
+  const y = yOf(x, z), gb = new GB();
+  if(o.ward==='cragholm'&&!o.shell)plinth(gb,'cragholm',x,z,yaw,o.w,o.d,y-.12,hgt);
+  gb.push(x, y - .12, z, yaw); house(gb, o); gb.pop(); cell.group.add(gb.mesh(M.world));
   cell.col.add({ x, z, hw: o.w / 2 + .25, hd: o.d / 2 + .25, yaw }); const s = Math.sin(yaw), c = Math.cos(yaw), dx = o.doorX ?? 0, fz = o.d / 2 + 1.0;
   const door = { x: x + dx * c + fz * s, z: z - dx * s + fz * c, yaw }; const b = BUILDINGS[key] = { key, name, x, y, z, yaw, w: o.w, d: o.d, door, kind: o.kind || 'house', owner: o.owner, lock: o.lock || 0, o };
   if (o.chimney !== false && o.smoke !== false) cell.emit.push({ x: x + (o.w * .28) * c, y: y + .5 + (o.h || 3) * (o.floors || 1) + o.d * .5 + 1.2, z: z - (o.w * .28) * s, t: 'smoke' });
@@ -205,9 +232,9 @@ function buildHalwick() {
     wallGB.box(L, 6, 1.7, { p: [0, 3, 0], col: [0x989daa, 0xcfd3dd], tile: TILE.stone, uvS: .4 }); wallGB.box(L + .1, .3, 2.1, { p: [0, 6.1, 0], col: 0xb4b9c6 }); for (let k = 0; k < 4; k++) wallGB.box(L / 8, .7, .5, { p: [-L / 2 + L / 8 + k * L / 4, 6.6, .8], col: 0xc2c7d2 });
     wallGB.pop(); cell.col.add({ x, z, hw: L / 2, hd: .95, yaw: a }); }
   for (const [gx, gz, ry] of [[0, -R, 0], [R, 0, -Math.PI / 2], [0, R, Math.PI], [-R, 0, Math.PI / 2]]) { wallGB.push(gx, y0 - .4, gz, ry);
-    for (const s of [-1, 1]) { wallGB.cyl(2.5, 2.9, 9, 10, { p: [s * 5.6, 4.5, 0], col: [0x989daa, 0xd4d8e2], tile: TILE.stone, uvS: .4 }); wallGB.cone(3.3, 3.4, 10, { p: [s * 5.6, 10.7, 0], col: [0x2f4f9a, 0x4a78d0], tile: TILE.shingle, uvS: .5 }); wallGB.box(.9, 1.1, .1, { p: [s * 5.6, 6.6, -2.7], col: 0xfff0b0, glow: 1 }); cell.col.add({ x: gx + Math.cos(ry) * s * 5.6, z: gz - Math.sin(ry) * s * 5.6, r: 2.8 }); }
+    for (const s of [-1, 1]) { wallGB.cyl(2.5, 2.9, 9, 10, { p: [s * 5.6, 4.5, 0], col: [0x989daa, 0xd4d8e2], tile: TILE.stone, uvS: .4 }); wallGB.cone(3.3, 3.4, 10, { p: [s * 5.6, 10.7, 0], col: gz<0?0x295575:gx>0?0x427354:gz>0?0xba4631:0x91552b, tile: TILE.shingle, uvS: .5 }); wallGB.box(.9, 1.1, .1, { p: [s * 5.6, 6.6, -2.7], col: 0xfff0b0, glow: 1 }); cell.col.add({ x: gx + Math.cos(ry) * s * 5.6, z: gz - Math.sin(ry) * s * 5.6, r: 2.8 }); }
     wallGB.box(7, 2.2, 1.8, { p: [0, 6.3, 0], col: [0x989daa, 0xcfd3dd], tile: TILE.stone, uvS: .4 }); wallGB.box(7, .5, 2.2, { p: [0, 7.6, 0], col: 0xb4b9c6 }); wallGB.box(1.6, 2.6, .08, { p: [0, 5.6, -1.0], col: [0x2f4f9a, 0x4a78d0], tile: TILE.cloth, uvS: 1, sway: .05 }); wallGB.ico(.3, 0, { p: [0, 5.9, -1.06], col: 0xffcf40, s: [1, 1, .2] });
-    wallGB.pop(); }
+    gate(wallGB,gz<0?0:gx>0?1:gz>0?2:3); wallGB.pop(); }
   cell.group.add(wallGB.mesh(M.world));
   for (const [key, name, x, z, yaw, o] of TOWN) building(key, name, x, z, yaw, o);
   // the square: waystone, well, stalls, benches, lamps
@@ -308,7 +335,7 @@ function buildCountry() {
   { const f = flat('tower'), gb = new GB(); gb.push(f.x, f.y - .2, f.z, 0);
     gb.cyl(3.4, 4.2, 13, 12, { p: [0, 6.5, 0], col: [0x9196a6, 0xd0d4de], tile: TILE.stone, uvS: .4 }); gb.cyl(4.2, 3.6, 1, 12, { p: [0, 13.4, 0], col: 0xb4b9c6 }); gb.cone(4.6, 6, 12, { p: [0, 16.9, 0], col: [0x4a2f7a, 0x7a5ac0], tile: TILE.shingle, uvS: .5, def: v => { if (v.y > 2) v.x += .7; } });
     gb.box(1.7, 2.5, .4, { p: [0, 1.25, 4.0], col: DARKW }); gb.plane(1.3, 2.15, { p: [0, 1.1, 4.22], col: 0x7a5ac0, tile: TILE.door, uvFit: 1 }); for (const [a, y] of [[.9, 5], [2.4, 8.5], [4.1, 6], [5.4, 10.5]]) { gb.push(Math.sin(a) * 3.75, y, Math.cos(a) * 3.75, a); gb.box(1.0, 1.3, .2, { col: DARKW }); gb.plane(.8, 1.1, { p: [0, 0, .11], col: 0xfff0c0, tile: TILE.window, uvFit: 1, glow: 1 }); gb.pop(); }
-    gb.ico(.5, 1, { p: [.7, 20.2, 0], col: 0xff9040, glow: 1 }); gb.pop(); cell.group.add(gb.mesh(M.world)); cell.col.add({ x: f.x, z: f.z, r: 4.1 });
+    towerBands(gb); gb.ico(.5, 1, { p: [.7, 20.2, 0], col: 0xff9040, glow: 1 }); gb.pop(); cell.group.add(gb.mesh(M.world)); cell.col.add({ x: f.x, z: f.z, r: 4.1 });
     cell.spots.tower = { x: f.x, z: f.z };
     BUILDINGS.tower = { key: 'tower', name: "Harron's Tower", x: f.x, y: f.y, z: f.z, yaw: 0, w: 7, d: 7, door: { x: f.x, z: f.z + 5.4, yaw: 0 }, kind: 'tower', owner: 'corwin' };
     cell.objs.push({ kind: 'door', x: f.x, y: f.y, z: f.z + 4.8, r: 2, to: 'in_tower', name: "Harron's Tower", b: BUILDINGS.tower, owner: 'corwin', lock: 0, lockId: 'd_tower' }); }
@@ -376,10 +403,15 @@ function buildCountry() {
   { const f = flat('beastgraves'); for (let i = 0; i < 7; i++) { const a = i / 7 * TAU + .3, r = 3.4 + (i % 2) * 1.7, x = f.x + Math.sin(a) * r, z = f.z + Math.cos(a) * r;
       stat(g => { g.ico(.36, 0, { p: [0, .22, 0], s: [1.25, .75, 1], col: 0x8e8e96, flat: 1 }); g.ico(.24, 0, { p: [.04, .6, 0], col: 0xa2a2aa, flat: 1 }); for (const s of [-1, 1]) { g.cyl(.025, .035, .5, 4, { p: [s * .16, .98, 0], r: [0, 0, -s * .5], col: 0xf0e6d0 }); g.cyl(.018, .025, .24, 4, { p: [s * .31, 1.16, 0], r: [0, 0, -s * 1.15], col: 0xf0e6d0 }); } }, x, z, a + 1.6, .45); }
     cell.objs.push({ kind: 'touch', id: 'beastgraves', verb: 'Stand a while', x: f.x, y: f.y, z: f.z, r: 2.6, name: 'The Beast-Graves', say: 'Antler and stone. Each marker is a beast the Varr hunted, and thanked.' }); cell.spots.beastgraves = { x: f.x, z: f.z }; }
-  { const f = flat('varr'); for (const [dx, dz, ry] of [[-5, -4, .9], [5, -5, -.7], [0, 7, 3]]) stat(g => { P.tent(g, 0xa87a52, 1.15); for (const s of [-1, 1]) g.cone(.12, 1.2, 5, { p: [s * .5, 3.4, 0], r: [0, 0, -s * .6], col: 0xf0e6d0 }); }, f.x + dx, f.z + dz, ry, 2.1);
+  { const f = flat('varr'); for (const [dx, dz, ry] of [[-5, -4, .9], [5, -5, -.7], [0, 7, 3]]) stat(g => { P.tent(g, 0xa87a52, 1.15); for(const s of [-1,1]){
+      g.cone(.14,1.55,5,{p:[s*.39,3.39,0],r:[0,0,-s*.6],col:0xf0e6d0});
+      for(let i=0;i<(dx<0?1:dx>0?2:3);i++)g.cone(.078,.58,4,{p:[s*(.27+.16*i),3.45+.2*i,0],r:[0,0,s*.22],col:0xffe8b5});
+    } }, f.x + dx, f.z + dz, ry, 2.1);
     stat(P.campfire, f.x, f.z, 0, .6); cell.fires.push({ x: f.x, y: f.y + .5, z: f.z }); cell.objs.push({ kind: 'station', st: 'cook', x: f.x, y: f.y, z: f.z, r: 2, name: 'Campfire' }); stat(P.tanrack, f.x + 6, f.z + 3, -1, { hw: .9, hd: .4 }); cell.objs.push({ kind: 'station', st: 'tan', x: f.x + 5.4, y: f.y, z: f.z + 3.4, r: 2, name: 'Hide Rack' });
     stat(g => { g.cyl(.3, .4, 4.4, 7, { p: [0, 2.2, 0], col: WOOD, tile: TILE.bark, uvS: .6 }); for (let i = 0; i < 3; i++) { g.ico(.45, 0, { p: [0, 1.2 + i * 1.3, .1], col: [0xc84a3a, 0xe8c040, 0x3f8f52][i], flat: 1 }); for (const s of [-1, 1]) g.cone(.1, .9, 5, { p: [s * .6, 1.5 + i * 1.3, 0], r: [0, 0, -s * 1.1], col: 0xf0e6d0 }); } }, f.x - 2, f.z - 8, .3, .5); cell.spots.varr = { x: f.x, z: f.z }; }
-  { const f = flat('grael'); stat(g => { g.sph(3.2, 12, 8, { p: [0, 0, 0], s: [1, .95, 1], col: [0x6a6e78, 0xa8a090], tile: TILE.stone, uvS: .4 }); g.box(1.2, 1.5, .5, { p: [0, .8, 3.0], col: 0x1c1418 }); g.ico(.5, 0, { p: [0, .7, 2.9], col: 0xff7a20, glow: 1 }); g.cyl(.5, .7, 2.2, 8, { p: [0, 3.6, 0], col: STONE }); }, f.x, f.z - 4, 0, 3.2);
+  { const f = flat('grael'); stat(g => { g.sph(3.2, 12, 8, { p: [0, 0, 0], s: [1, .95, 1], col: [0x6a6e78, 0xa8a090], tile: TILE.stone, uvS: .4 }); for(const s of [-1,1])g.box(.42,1.63,.64,{p:[s*.79,.815,2.9],col:0x59505a});
+    g.box(2.2,.43,.95,{p:[0,1.74,2.76],col:0x69646a});
+    g.box(1.2, 1.5, .5, { p: [0, .8, 3.0], col: 0x1c1418 }); g.ico(.5, 0, { p: [0, .7, 2.9], col: 0xff7a20, glow: 1 }); g.cyl(.5, .7, 2.2, 8, { p: [0, 3.6, 0], col: STONE }); }, f.x, f.z - 4, 0, 3.2);
     stat(P.anvil, f.x + 5, f.z + 2, 0, .45); cell.objs.push({ kind: 'station', st: 'smith', x: f.x + 5, y: f.y, z: f.z + 2.8, r: 2, name: 'Grael Anvil' }, { kind: 'station', st: 'smith', x: f.x, y: f.y, z: f.z - .4, r: 2.2, name: 'The Kiln' }); stat(P.cart, f.x - 6, f.z + 3, 1.2, { hw: .8, hd: 1.3 }); cell.fires.push({ x: f.x, y: f.y + 1, z: f.z - 1 }); cell.spots.grael = { x: f.x, z: f.z }; }
   { const f = flat('sallow'); for (let i = 0; i < 5; i++) { const a = i * 1.26; stat(g => { g.cyl(.06, .08, 3, 5, { p: [0, 1.5, 0], col: 0x5a5a68 }); g.box(.3, .4, .3, { p: [0, 3.1, 0], col: 0xa0e8ff, glow: 1 }); g.cone(.3, .2, 4, { p: [0, 3.4, 0], r: [0, Math.PI / 4, 0], col: 0x3a3a46 }); }, f.x + Math.cos(a) * 5, f.z + Math.sin(a) * 5, 0, .15); }
     stat(g => P.tent(g, 0x7a8a9a, .9), f.x, f.z - 1, 2.6, 1.7); cell.spots.sallow = { x: f.x, z: f.z }; cell.fires.push({ x: f.x, y: f.y + 2.6, z: f.z + 3, c: [.4, .8, 1] }); }
@@ -436,6 +468,11 @@ const fur = (c, fn, x, z, ry = 0, col = .5, y = 0) => { c.gb.push(x, y, z, ry); 
 const bedOb = (c, x, z, ry, owner, col, rent) => { fur(c, g => P.bed(g, col), x, z, ry, { hw: .55, hd: 1.05 }); c.objs.push({ kind: 'bed', x, y: 0, z, r: 1.8, ry, owner, rent, name: rent ? 'Rented Bed' : 'Bed' }); (c.beds = c.beds || []).push({ x, z, ry, owner }); };
 const onTable = (c, x, z, ids, owner, y = .84) => ids.forEach((id, i) => placeItem(c, id, x + (i - (ids.length - 1) / 2) * .34, y, z + ((i * 7) % 3 - 1) * .12, { owner }));
 export function buildInterior(key) {
+  const home=BUILDINGS[key];
+  if(home?.o?.ward){
+    const c=wardRoom('in_'+key,home.name,home.o.ward,home.o.lot,'vale',home.door);
+    c.b=home;c.kind='house';c.owner=home.owner;return c;
+  }
   const b = BUILDINGS[key], kind = ROOMS[b.kind] ? b.kind : 'house', R = ROOMS[kind], c = newCell('in_' + key, b.name), w = R.w, d = R.d, ow = b.owner, rng = mulberry32(strSeed(key)); c.gb = new GB(); room(c, w, d, R); c.owner = ow; c.b = b; c.kind = kind;
   const L = -w / 2, T = -d / 2, cont = (k, loot, x, z, ry, o = {}) => container(k, loot, x, z, ry, { cell: c, owner: ow, y: 0, ...o });
   if (kind === 'house' || kind === 'school' || kind === 'granny') { fur(c, P.hearth, 0, T + .45, 0, { hw: 1.1, hd: .45 }); c.fires.push({ x: 0, y: .8, z: T + .9 }); c.objs.push({ kind: 'station', st: 'cook', x: 0, y: 0, z: T + 1.5, r: 1.8, name: 'Hearth' });
@@ -738,9 +775,40 @@ export const PH = { building: (...a) => building(...a), brk: (...a) => brk(...a)
 export function buildPlaces(vale) {
   cell = vale; cell.gb = new GB(); cell.spots = {}; cell.lamps = []; cell.fires = []; cell.emit = []; cell.plat = []; cell.graves = [];
   buildHalwick(); buildHollin(); buildCountry(); buildPlot(); for (const f of EXTRA) f(cell);
+  lanes(flat,paintGround);districts(building);forgeCourt(cell.gb);
   cell.group.add(cell.gb.mesh(M.world)); cell.gb = null;
   // lamp flames: small always-lit meshes that game.js shows or hides
   const fg = new THREE.IcosahedronGeometry(.15, 0), fm = toonMat({ vc: false, tint: 0xffdc7a, band: -1, soft: .01, lit: 1 }); for (const l of cell.lamps) { l.flame = new THREE.Mesh(fg, fm); l.flame.position.set(l.x, l.y, l.z); l.flame.visible = false; cell.group.add(l.flame); }
   for (const o of cell.loose || []) { o.mesh = itemMesh(o.item); o.mesh.position.set(o.x, o.y, o.z); o.mesh.rotation.y = o.ry; cell.group.add(o.mesh); }      // things lying about outdoors
   const base = cell.hgt; cell.hgt = (x, z) => { let h = base(x, z); for (const p of cell.plat) if (Math.abs(x - p.x) < p.hw && Math.abs(z - p.z) < p.hd) h = Math.max(h, p.y); return h; };
+}
+
+// Furnished neighborhood rooms. No free loot, new merchants, beds for rent
+// or quest flags. Far Lands exits use the originating map even on reload.
+export function wardRoom(id,name,region,lot,to,out){
+  const c=newCell(id,name), w=8,d=7;
+  const stone=/cragholm|itzala|moontemple|dead|empire|fire|machine|godbones|peaks|jungle/.test(region);
+  const cool=/moontemple|frost|dream|sky|fen|under|dead/.test(region);
+  const color=cool?0x48679e:stone?0xa44d33:0x286459;
+  room(c,w,d,{stone,wall:cool?0xc6cce1:stone?0xc8b59c:0xe6ccaa,floor:stone?TILE.flag:TILE.floorwood});
+  const s=lot%2?-1:1;
+  c.gb.box(2.65,.025,3.2,{p:[0,.02,.21],col:color});
+  for(const a of [-1,1])c.gb.box(.09,.028,3.2,{p:[a*1.18,.024,.21],col:0xe2b46a});
+  const type=lot%5;
+  if(type===0||type===2){
+    fur(c,P.counter,0,-1.06,0,{hw:1.5,hd:.35});
+    for(const a of [-1,1])fur(c,P.shelf,a*1.76,-3.18,0,{hw:.72,hd:.24});
+    fur(c,type===0?P.crate:P.chair,s*2.89,.34,0,.45);
+  }else{
+    fur(c,P.hearth,0,-3,0,{hw:1.1,hd:.45});
+    c.fires.push({x:0,y:.8,z:-2.6});
+    fur(c,P.table,s*1.95,-.37,0,{hw:.8,hd:.45});
+    fur(c,P.chair,s*1.95,.58,Math.PI,.34);
+    if(type===3)fur(c,P.shelf,-s*2.42,-3.16,0,{hw:.72,hd:.24});
+    else fur(c,g=>P.bed(g,color),-s*2.88,-1.79,0,{hw:.56,hd:1.05});
+  }
+  c.group.add(c.gb.mesh(M.worldIn));c.gb=null;
+  c.spots.in={x:0,z:d/2-1.6};
+  c.objs.push({kind:'door',name:'Leave',x:0,y:0,z:d/2-.4,r:1.7,to,out,at:out,returnStreet:true});
+  return c;
 }
