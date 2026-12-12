@@ -489,13 +489,13 @@ function updateCamera(dt) {
   const ak = X.aimK?.(dt) || 0;
   const t = G.lockOn; if (t) { if (t.dead || t.gone || dist(t, p) > 34) G.lockOn = null; else G.camYaw += angDiff(G.camYaw, Math.atan2(p.x - t.x, p.z - t.z)) * (1 - Math.exp(-4.5 * dt)); }
   const ca = X.camAt?.(); if (ca) { camT.x = damp(camT.x, ca.x, 9, dt); camT.z = damp(camT.z, ca.z, 9, dt); camT.y = damp(camT.y, ca.y, 9, dt); } else { camT.x = damp(camT.x, p.x, 16, dt); camT.z = damp(camT.z, p.z, 16, dt); camT.y = damp(camT.y, p.y + (p.sneak ? 1.2 : 1.55) * p.model.L.h + (p.swim ? .5 : p.ride ? .45 : p.glide ? .45 : 0), 10, dt); }
-  const cp = Math.cos(G.camPitch), dx = Math.sin(G.camYaw) * cp, dy = Math.sin(G.camPitch), dz = Math.cos(G.camYaw) * cp; let d = G.camDist + (3.1 - G.camDist) * ak;
+  const cp = Math.cos(G.camPitch), dx = Math.sin(G.camYaw) * cp, dy = Math.sin(G.camPitch), dz = Math.cos(G.camYaw) * cp; let d = G.camDist + (4.1 - G.camDist) * ak;      // Build 12.3: further back while aiming, so the archer and the bow both read
   let lift = 0;       // outdoors a wall behind you pulls the view in, and lifts it so your own head is not all you see; underground the view stays high, over the walls
   if (c.outdoor || c.far || c.makers) { for (let s = 1.7; s < d; s += .5) if (c.col.blocked(camT.x, camT.z, camT.x + dx * s, camT.z + dz * s)) { d = Math.max(1.5, s - .9); break; } camD = d < camD ? d : damp(camD, d, 5, dt); d = camD; if (d < 2.8) lift = (2.8 - d) * .65 * (1 - ak); }
-  const sx = Math.cos(G.camYaw) * 1.4 * ak, sz = -Math.sin(G.camYaw) * 1.4 * ak; let cx = camT.x + dx * d + sx, cy = camT.y + dy * d + lift + .42 * ak, cz = camT.z + dz * d + sz; if (c.outdoor) { const gy = c.hgt(cx, cz) + .45; if (cy < gy) cy = gy; if (c.water != null && cy < c.water + .3) cy = c.water + .3; }
+  const sx = Math.cos(G.camYaw) * 1.3 * ak, sz = -Math.sin(G.camYaw) * 1.3 * ak; let cx = camT.x + dx * d + sx, cy = camT.y + dy * d + lift + .3 * ak, cz = camT.z + dz * d + sz; if (c.outdoor) { const gy = c.hgt(cx, cz) + .45; if (cy < gy) cy = gy; if (c.water != null && cy < c.water + .3) cy = c.water + .3; }
   cam.position.set(cx, cy, cz); if (G.shake > 0) { G.shake = Math.max(0, G.shake - dt * 2.6); const k = G.shake * G.shake * .2; cam.position.x += (Math.random() - .5) * k; cam.position.y += (Math.random() - .5) * k; cam.position.z += (Math.random() - .5) * k; }      // a jolt when you are hit hard
   { const f = (G.fov0 || 52) + (p.ride ? clamp((p.an.speed - 6.5) / 3.5, 0, 1) * 7 : 0) - ak * (4 + (p.aim || 0) * 7); if (cam.near !== .2) { cam.near = .2; cam.updateProjectionMatrix(); } if (Math.abs(cam.fov - f) > .05) { cam.fov = damp(cam.fov, f, 3, dt); cam.updateProjectionMatrix(); } }      // the view opens out at a gallop
-  cam.lookAt(camT.x + sx, camT.y + .42 * ak, camT.z + sz); U.uCamPos.value.copy(cam.position); U.uSee.value.set(camT.x, camT.y - .3, camT.z, c.dungeon ? 1.7 : X.seeThru?.(p) || 0); X.cutCam?.(cam);
+  cam.lookAt(camT.x + sx, camT.y + .3 * ak, camT.z + sz); U.uCamPos.value.copy(cam.position); U.uSee.value.set(camT.x, camT.y - .3, camT.z, c.dungeon ? 1.7 : X.seeThru?.(p) || 0); X.cutCam?.(cam);
 }
 function updateLights(dt) {
   clearLights(); const p = G.player, c = G.cell, L = [], fl = .92 + Math.sin(G.time * 11) * .05 + Math.sin(G.time * 23.7) * .04;

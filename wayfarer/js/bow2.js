@@ -20,6 +20,7 @@ import * as R from './rules.js';
 import { ITEMS } from './data.js';
 import { M } from './toon.js';
 import { weaponMesh } from './chars.js';
+import { GB } from './geo.js';
 
 const damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
 export const fp = () => !!S.opts?.fp && !G.creator && !G.titleCam;
@@ -93,14 +94,17 @@ function vm(on, dt = 0) { const cam = G.cam; if (!cam) return; if (!on) { if (VM
   if (!cam.parent) G.scene.add(cam); const id = S.eq?.weapon || null;
   if (!VM || vmId !== id) { if (VM) cam.remove(VM); VM = new THREE.Group(); vmId = id; vArrow = vString = null; const it = ITEMS[id];
     if (it?.wtype === 'bow') { const b = weaponMesh(it.look, M.char); b.rotation.set(-Math.PI / 2, 0, .1); b.position.set(-.13, -.1, -.62); b.scale.setScalar(.9); VM.add(b); VM.userData.bow = b;
-      vArrow = new THREE.Mesh(geo(), M.char); vArrow.scale.set(.7, .7, 1); vArrow.position.set(-.1, -.085, -1.05); VM.add(vArrow);
+      vArrow = new THREE.Mesh(geo(), M.char); vArrow.scale.set(.42, .42, .78); vArrow.position.set(-.1, -.085, -1.2); VM.add(vArrow);
+      // Build 12.3: hands. The bow hand closes round the grip; the string hand holds the nock and comes back with the draw
+      const sk = G.player?.model?.L?.skin ?? 0xd8a07a, hand = (w, cuff) => { const g = new GB(); g.box(.04, .046, .05, { col: sk }); g.box(.016, .02, .036, { p: [.024, .012, -.006], col: sk }); g.box(.046, .03, .05, { p: [0, -.004, .045], col: cuff }); return g.mesh(M.char); };
+      const cuff = G.player?.model?.L?.top ?? 0x7a4a2a; VM.userData.hL = hand(1, cuff); VM.userData.hL.position.set(-.13, -.1, -.6); VM.userData.hL.rotation.set(0, .2, 0); VM.add(VM.userData.hL); VM.userData.hR = hand(1, cuff); VM.add(VM.userData.hR);
       const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(9), 3)); vString = new THREE.Line(sg, new THREE.LineBasicMaterial({ color: 0xe8e0c8 })); VM.add(vString); }
     else if (it) { const w = weaponMesh(it.look, M.char); w.position.set(.26, -.3, -.55); w.rotation.set(-.4, .2, -.15); VM.add(w); VM.userData.w = w; }
     cam.add(VM); }
   VM.visible = true; const p = G.player, a = p.aim || 0, bob = Math.sin(G.time * 9) * Math.min(1, Math.hypot(p.vx || 0, p.vz || 0) / 5) * .012;
   VM.position.set(0, bob, 0);
-  if (vArrow) { vArrow.visible = a > 0 || !p.act; const pull = a * .2; vArrow.position.set(-.1 + a * .02, -.085 + a * .01, -1.05 + pull); const by = .5; const pos = vString.geometry.attributes.position.array, nz = -.64 + pull;
-    pos.set([-.13, -.1 + by * .9, -.6, -.1 + a * .02, -.085, a > 0 ? nz - .03 : -.58, -.13, -.1 - by * .9, -.6]); vString.geometry.attributes.position.needsUpdate = true; vString.geometry.computeBoundingSphere();
+  if (vArrow) { vArrow.visible = a > 0 || !p.act; const pull = a * .2; vArrow.position.set(-.1 + a * .02, -.085 + a * .01, -1.2 + pull); const by = .5; const pos = vString.geometry.attributes.position.array, nz = -.64 + pull;
+    pos.set([-.13, -.1 + by * .9, -.6, -.1 + a * .02, -.085, a > 0 ? nz - .03 : -.58, -.13, -.1 - by * .9, -.6]); if (VM.userData.hR) { VM.userData.hR.position.set(-.1 + a * .02, -.1, (a > 0 ? nz - .03 : -.58) + .02); VM.userData.hR.rotation.set(.3, -.3, 0); } vString.geometry.attributes.position.needsUpdate = true; vString.geometry.computeBoundingSphere();
     VM.position.x = -a * .03; }
   if (VM.userData.w) { const w = VM.userData.w, act = p.act, u = act && act.dur ? Math.min(1, act.t / act.dur) : 0; const sw = act && !act.roll ? Math.sin(u * Math.PI) : 0; w.rotation.set(-.4 - sw * 1.3, .2 + sw * .9, -.15 - sw * .5); w.position.set(.26 - sw * .2, -.3 + sw * .08, -.55 - sw * .12); if (p.blocking) { w.rotation.set(.1, .9, -1.2); w.position.set(.05, -.18, -.5); } } }
 
