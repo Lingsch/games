@@ -82,4 +82,4 @@ function tick(dt) {
   if ((syncT -= dt) < 0) { syncT = 1; sync(); }
 }
 const t0 = X.questTick; X.questTick = dt => { t0?.(dt); tick(dt); };
-X.homesTest = { STAGES, HOMES, lets, rentOwed, PLOT, sync };
+X.homesTest = { STAGES, HOMES, lets, rentOwed, PLOT, sync }; X.homeSync = sync;

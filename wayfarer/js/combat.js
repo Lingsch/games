@@ -172,7 +172,7 @@ function playerHit(p) {
     if (skill === 'axe') { if ((mv.all || mv.aoe) && R.hasPerk('axe', 1)) dmg *= 1.3; if (R.hasPerk('axe', 2)) o.fx = (o.fx || []).concat([['poison', 3, 5]]); if (R.hasPerk('axe', 3)) o.brk = 1; if (e.stun > 0 && R.hasPerk('axe', 4)) dmg *= 1.5; }
     if (skill === 'spear' && e.ai?.charge && R.hasPerk('spear', 3)) dmg *= 2;
     if (rune) { if (rune[0] === 'runeFire') o.fx = [['burn', Math.round(rune[1] * .4), 4]]; if (rune[0] === 'runeHoly' && e.def?.undead) dmg += rune[1] * 2; if (rune[0] === 'runeStagger' && Math.random() < rune[1] / 100) o.stagger = .8; }
-    if (S.poisoned) { o.fx = (o.fx || []).concat(ITEMS[S.poisoned].fx); S.poisoned = null; }
+    { const pz = X.coatHit?.('blade'); if (pz) o.fx = (o.fx || []).concat(pz); else if (S.poisoned) { o.fx = (o.fx || []).concat(ITEMS[S.poisoned].fx); S.poisoned = null; } }
     const done = damage(p, e, dmg, o); if (rune?.[0] === 'runeLeech' && done > 0) p.hp = Math.min(R.maxHp(), p.hp + done * rune[1] / 100);
     if (done > 0 || o.sneak) { any = true; R.gain(skill, 1.2 + Math.min(12, done * .11)); } n++; if (!(mv.all || mv.aoe) && !(skill === 'spear' && R.hasPerk('spear', 2) && n < 2) && t !== 'hammer') break; }
   if (any) { G.hitStop = mv.fin || power ? .09 : .055; X.wearUse?.('weapon', 1); }
@@ -246,7 +246,7 @@ export function shoot(e, power, ammoId, tgt, rel = {}) {
   if (me && rel.perfect) X.sfx?.('bowfull');
   if (!arrowGeo) { arrowGeo = new THREE.CylinderGeometry(.014, .014, .8, 4).rotateX(Math.PI / 2); const n = arrowGeo.attributes.position.count, c = new Float32Array(n * 3); for (let i = 0; i < n; i++) { c[i * 3] = .82; c[i * 3 + 1] = .7; c[i * 3 + 2] = .5; } arrowGeo.setAttribute('color', new THREE.BufferAttribute(c, 3)); }
   const mesh = new THREE.Mesh(arrowGeo, M.char); mesh.position.copy(from); G.cell.group.add(mesh);
-  shots.push({ x: from.x, y: from.y, z: from.z, vx: dir.x * spd, vy: dir.y * spd, vz: dir.z * spd, grav: me ? (am.flat ? 3.2 : 4.5) : am.flat ? 5.2 : 7, owner: e, dmg, el: 'phys', ranged: true, silver: am.silver, mesh, life: 3, ammo: ammoId, power, sneak: me && !G.detected, arrow: true }); X.sfx?.('bow');
+  shots.push({ x: from.x, y: from.y, z: from.z, vx: dir.x * spd, vy: dir.y * spd, vz: dir.z * spd, grav: me ? (am.flat ? 3.2 : 4.5) : am.flat ? 5.2 : 7, owner: e, dmg, el: 'phys', ranged: true, silver: am.silver, mesh, life: 3, ammo: ammoId, power, sneak: me && !G.detected, arrow: true, fx: me ? X.coatHit?.('arrow') || undefined : undefined }); X.sfx?.('bow');
 }
 export function bolt(e, sp, tgt, mul = 1) {
   const me = e === P(), from = new THREE.Vector3(e.x + Math.sin(e.yaw) * .6, e.y + (e.h || 1.7) * .68, e.z + Math.cos(e.yaw) * .6); if (me) tgt = autoTarget(e);
