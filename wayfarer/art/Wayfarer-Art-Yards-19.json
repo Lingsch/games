@@ -1,0 +1,152 @@
+[
+  {
+    "k": "yard",
+    "site": "The Landing",
+    "yard": "Landing-Cradle",
+    "host": "b:sland",
+    "items": [
+      {
+        "f": "p/the-landing/landing-cradle.glb",
+        "n": "Cradle",
+        "b": [
+          [
+            -0.7219,
+            0.00121,
+            -0.61281
+          ],
+          [
+            0.75,
+            0.98632,
+            0.624
+          ]
+        ],
+        "t": 1648
+      }
+    ]
+  },
+  {
+    "k": "yard",
+    "site": "The Landing",
+    "yard": "Landing-Paddles",
+    "host": "b:ward_landing_1",
+    "items": [
+      {
+        "f": "p/the-landing/landing-paddles.glb",
+        "n": "Paddles",
+        "b": [
+          [
+            -0.7775,
+            -0.00051,
+            -0.4945
+          ],
+          [
+            0.895,
+            1.442,
+            0.605
+          ]
+        ],
+        "t": 1456
+      }
+    ]
+  },
+  {
+    "k": "yard",
+    "site": "The Landing",
+    "yard": "Landing-Sundry",
+    "host": "b:ward_landing_0",
+    "items": [
+      {
+        "f": "p/the-landing/landing-sundry.glb",
+        "n": "Sundry",
+        "b": [
+          [
+            -0.84,
+            -0.004,
+            -0.549
+          ],
+          [
+            0.84,
+            1.216,
+            0.59
+          ]
+        ],
+        "t": 3064
+      }
+    ]
+  },
+  {
+    "k": "yard",
+    "site": "Shellhome",
+    "yard": "Shellhome-Shutters",
+    "host": "f:shellhome",
+    "items": [
+      {
+        "f": "p/shellhome/shellhome-shutters.glb",
+        "n": "Shutters",
+        "b": [
+          [
+            -0.81069,
+            0.0,
+            -0.3405
+          ],
+          [
+            0.81069,
+            1.41325,
+            0.66061
+          ]
+        ],
+        "t": 3660
+      }
+    ]
+  },
+  {
+    "k": "yard",
+    "site": "Shellhome",
+    "yard": "Shellhome-Tidepool",
+    "host": "f:shellhome",
+    "items": [
+      {
+        "f": "p/shellhome/shellhome-tidepool.glb",
+        "n": "Tidepool",
+        "b": [
+          [
+            -0.74437,
+            -0.04378,
+            -0.98922
+          ],
+          [
+            0.761,
+            0.67518,
+            0.842
+          ]
+        ],
+        "t": 4012
+      }
+    ]
+  },
+  {
+    "k": "yard",
+    "site": "Shellhome",
+    "yard": "Shellhome-Chimes",
+    "host": "f:shellhome",
+    "items": [
+      {
+        "f": "p/shellhome/shellhome-chimes.glb",
+        "n": "Chimes",
+        "b": [
+          [
+            -0.754,
+            0.0,
+            -0.354
+          ],
+          [
+            0.754,
+            1.49602,
+            0.5075
+          ]
+        ],
+        "t": 6540
+      }
+    ]
+  }
+]
