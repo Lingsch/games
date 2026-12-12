@@ -4329,6 +4329,13 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `horses·69daa4`: Two notes. Horses do not do stairs.
 - `horses·348338`: Two notes. ${mine().name} comes.
 
+### jmarks.js (5 lines)
+- `jmarks·ff951f`:  clocks and the saga
+- `jmarks·6ee8b9` north: The Salt Coast
+- `jmarks·9242e2` west: The Red Reach
+- `jmarks·f030fc` south: The Thornwild
+- `jmarks·32126a` east: The Cinderlands
+
 ### lies.js (2 lines)
 - `lies·9e2ec3`: is that true?
 - `lies·cd5faa`: ${e.npc.name} lied to me about ${m.p.name}, and owned up to it when I pressed.

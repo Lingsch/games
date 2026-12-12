@@ -1,0 +1,40 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 150,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 400
+  },
+  {
+   "js": "window.H = { setH(h) { wf.S.clock = Math.floor(wf.S.clock / 1440) * 1440 + h * 60; }, talk(key) { const e = wf.G.ents.find(e => e.key === key); if (!e) return null; wf.X.talk(e); return e; }, bye() { T.btn('Back'); T.btn('Goodbye'); const x = document.querySelector('#modal [data-a=close]'); if (wf.G.menu && x) x.click(); }, fix(v, fn) { const mr = Math.random; Math.random = () => v; try { return fn(); } finally { Math.random = mr; } }, wolves(n) { const p = wf.G.player; for (let i = 0; i < n; i++) { const m = wf.Gm.spawnMob('wolf', p.x + 3, p.z + 3, {}); wf.C.kill(m, p); } }, W: h => wf.S.world.work[h] }; 1"
+  },
+  {
+   "js": "H.setH(12); wf.S.bounty = 0; wf.Gm.enterCell('in_watch'); wf.step(5); const e = H.talk('ilse'); const topics = T.txt(); const r = H.fix(0, () => T.btn('Has the Watch any work?')); const said = T.txt(); H.bye(); ({ ilse: !!e, topics: topics.slice(0, 260), r, said: said.slice(0, 260), job: H.W('watch').job, list: wf.X.questList().on, errs: T.errs() })"
+  },
+  {
+   "expect": "H.W('watch').job && H.W('watch').job.k === 'wolves'"
+  },
+  {
+   "js": "(() => { wf.S.quests.pip = { st: 10 }; wf.Gm.enterCell('vale', { x: 0, z: 30, yaw: 0 }); wf.step(10); wf.X.menu('journal'); wf.step(2); const rows=[...document.querySelectorAll('#modal .pick')].map(r=>({h:r.querySelector('h3')?.innerText, follow:!!r.querySelector('[data-a=follow]'), map:!!r.querySelector('[data-a=showmap]')})); window.__J=rows; return JSON.stringify(rows); })()",
+   "wait": 300,
+   "shot": "t183_journal.png",
+   "expect": "window.__J.length >= 2 && window.__J.every(r => r.follow) && window.__J.filter(r=>/Work for|Justice/.test(r.h)).every(r=>r.map)"
+  },
+  {
+   "js": "(() => { const b=[...document.querySelectorAll('#modal [data-a=showmap]')].find(x=>/Work for/.test(x.closest('.pick').innerText)); b.click(); wf.step(2); return JSON.stringify({menu: wf.G.menu, tracked: wf.X.tracked()}); })()",
+   "wait": 300,
+   "shot": "t183_map.png",
+   "expect": "!!wf.X.tracked() && /job_/.test(wf.X.tracked().id)"
+  },
+  {
+   "js": "T.errs()",
+   "expect": "T.errs().length === 0"
+  }
+ ]
+}
