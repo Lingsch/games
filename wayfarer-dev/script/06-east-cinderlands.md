@@ -18,25 +18,25 @@ Each of these people has one moment taken from what was already written about th
 
 ### Captain Maera Voss (Last Ember)
 *The caravan*
-- `4_voss.h` To a stranger: I lead what is left of a caravan.
+- `4_voss.h` To a stranger: I lead what is left of a caravan. You get used to sleeping where you stop. You never quite get used to leaving.
 - `4_voss.p` To someone they know: Twenty years, through ash and earthquakes and a war of giants. We set out as three hundred.
 - `4_voss.d` To a friend: I was not the captain. I was the captain's clerk. I had the list of names, so people came to me, and one day I was giving orders. There are forty-one names left on the list.
 
 ### Chief Gorrum (Cragholm)
 *Your house*
-- `4_gorrum.h` To a stranger: I am chief at Cragholm.
+- `4_gorrum.h` To a stranger: I am chief at Cragholm. My hands know it better than my head does now.
 - `4_gorrum.p` To someone they know: I have rebuilt my house forty times. The ground moves. You build again.
 - `4_gorrum.d` To a friend: The young ones ask why we do not leave. I say a house you have built forty times is more yours than any house that stood.
 
 ### Forgemaster Thrain (Deepforge)
 *The chain*
-- `4_thrain.h` To a stranger: I am Forgemaster here.
+- `4_thrain.h` To a stranger: I am Forgemaster here. I was bad at it for years before I was any good. Nobody tells you that part.
 - `4_thrain.p` To someone they know: I have worked one chain for three hundred years.
 - `4_thrain.d` To a friend: I know what it is to hold. I was told when I began. I have added a link each season since, and I have not once hurried.
 
 ### Rokk (Son of Gorrum)
 *The sky*
-- `6_rokk.h` To a stranger: I am Rokk. Son of Gorrum.
+- `6_rokk.h` To a stranger: I am Rokk. Son of Gorrum. I came here meaning to move on in a week. That was years ago.
 - `6_rokk.p` To someone they know: I want to see the sky. No one else here does.
 - `6_rokk.d` To a friend: My father thinks it is a child's wish. I am sixty. I have thought about it every day. I think it is the only thing I have ever wanted that was mine.
 

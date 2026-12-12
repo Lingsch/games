@@ -40,6 +40,10 @@
    "expect": "window.__S.heard.length >= 1"
   },
   {
+   "js": "(async () => { wf.S.people='grael'; wf.S.npc.marta = {...(wf.S.npc.marta||{}), disp: 50}; wf.X.talk(window.__E); await new Promise(r=>setTimeout(r,250)); const b=[...document.querySelectorAll('#modal button')].find(x=>x.textContent.trim()==='What do you know about me?'); if(!b) return 'NO BUTTON'; b.click(); await new Promise(r=>setTimeout(r,250)); const t=document.querySelector('#modal').innerText.slice(0,400); window.__M=t; const L=wf.X.aboutMe({key:'ilse', npc:{title:'Captain of the Watch', name:'Warden Ilse'}}, 30); return JSON.stringify({t, ilse:L}); })()",
+   "expect": "/stone-born|Grael|fire in your chest/.test(window.__M)"
+  },
+  {
    "js": "(() => { const M = wf.X.talkViewTest.moodOf; return JSON.stringify([90,60,40,25,15,8,2].map(l=>[l,M(l),M(l,{kid:true})])); })()"
   },
   {

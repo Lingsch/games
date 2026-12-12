@@ -2,7 +2,7 @@
 // Keep the room table, architecture seeds, landmark mounts and quest locations stable.
 export const plots={
  halwick:{houseB:[-29,-28,.24],houseB2:[-17,-35,.23],houseC:[18,-34,-.35],houseD:[29,-26,-.43],houseF:[-30,26,1.4],hobb:[-18,34,1.72],houseE:[9,37,-1.93]},
- hollin:{cotA:[23,-12,-.72],cotB:[22,12,-1.3],cotC:[2,27,2],cotD:[-23,11,1.32]},
+ hollin:{cotA:[7,-14,-.72],cotB:[14,12,-1.3],cotC:[2,27,2],cotD:[-23,11,1.32]},
  salt:{ssaltcellar:[-32,-5,1],schandler:[20,-26,0],sforge:[-36,24,1],shome:[-27,34,1.62],squiet:[-16,41,1.78],srose:[19,37,-1.64]},
  gullsend:{gullA:[-18,-5,.89],gullC:[-17,8,1.39],gullD:[-6,17,1.89]},
  bramble:{bramB:[10,8,-1.46]},

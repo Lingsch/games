@@ -10,14 +10,14 @@ Who says what, in the lives lines: *to a stranger* is a first meeting; *to someo
 
 | File | What is in it | Lines | Words |
 |---|---|---|---|
-| 01-lives.md | Lives: what anyone can have lived | 788 | 16474 |
-| 02-the-vale.md | The Vale | 5686 | 76604 |
-| 03-north-salt-coast.md | The north: the Salt Coast | 928 | 11756 |
-| 04-west-red-reach.md | The west: the Red Reach | 515 | 7059 |
-| 05-south-thornwild.md | The south: the Thornwild | 307 | 3871 |
-| 06-east-cinderlands.md | The east: the Cinderlands | 264 | 3655 |
-| 07-world.md | The whole world: the lands' fall, the long story, items, books and spells | 746 | 7920 |
-| 10-far-lands-shared.md | The Far Lands: shared by every zone | 1922 | 22179 |
+| 01-lives.md | Lives: what anyone can have lived | 788 | 17948 |
+| 02-the-vale.md | The Vale | 5779 | 78615 |
+| 03-north-salt-coast.md | The north: the Salt Coast | 928 | 12065 |
+| 04-west-red-reach.md | The west: the Red Reach | 515 | 7198 |
+| 05-south-thornwild.md | The south: the Thornwild | 307 | 3991 |
+| 06-east-cinderlands.md | The east: the Cinderlands | 264 | 3711 |
+| 07-world.md | The whole world: the lands' fall, the long story, items, books and spells | 745 | 7899 |
+| 10-far-lands-shared.md | The Far Lands: shared by every zone | 1922 | 22174 |
 | 11-far-frost.md | The Far Lands: the Frozen Marches | 138 | 971 |
 | 12-far-storm.md | The Far Lands: the Storm Coasts | 117 | 858 |
 | 13-far-isles.md | The Far Lands: the Drowned Isles | 130 | 919 |

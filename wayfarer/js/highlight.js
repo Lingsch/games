@@ -15,7 +15,7 @@ function phrases(root) { const out = []; for (const p of root.querySelectorAll('
   for (const w of p.querySelectorAll('span[data-w]')) { if (w.dataset.on) run.push(w.textContent); else if (run.length) { out.push(run.join(' ')); run = []; } } if (run.length) out.push(run.join(' ')); }
   return out.map(s => s.replace(/^[^\w']+|[^\w']+$/g, '')).filter(Boolean); }
 // who: the person's name; lines: what they said; you: what you said (if typed); li: the log line, if there is one
-X.hlMount = (card, { who, lines, you, li, e }) => { const chips = card.querySelector('.chips'); if (!chips || !lines?.length) return;
+X.hlMount = (card, { who, lines, you, li, e, chips: ch0 }) => { const chips = ch0 || card.querySelector('.chips'); if (!chips || !lines?.length) return;
   // every paragraph of what they said: anything in the card that is not your own line, a hint, or a button
   const paras = [...card.querySelectorAll('p')].filter(p => !/^You:/.test(p.textContent.trim()) && !p.classList.contains('dim') && !p.closest('details,.chips,.rows,button') && p.textContent.trim().length > 1); if (!paras.length) return;
   const b = document.createElement('button'); b.className = 'life'; b.textContent = 'Highlight words'; b.title = 'Mark words that need an answer'; chips.appendChild(b);

@@ -25,247 +25,247 @@ Each of these people has one moment taken from what was already written about th
 
 ### Aurelian Gharro (the Gilded Hand)
 *Who pays you*
-- `4_thorne.h` To a stranger: I am a hero. For hire.
+- `4_thorne.h` To a stranger: I am a hero. For hire. I do not tell the stories people want to hear about it. There are none worth telling.
 - `4_thorne.p` To someone they know: I do what heroes do, and I am paid first. People find that distasteful. They pay.
 - `4_thorne.d` To a friend: I did it for nothing once. A village, a winter, a thing in the woods. They buried four of my company and forgot our names by spring. I have taken coin in advance ever since.
 
 ### Big Odd (The door)
 *Being the door*
-- `4_odd.h` To a stranger: Door.
+- `4_odd.h` To a stranger: Door. I paid for it, one way and another. I am still paying for some of it.
 - `4_odd.p` To someone they know: I was the door of the old gaol. I am the door of this.
 - `4_odd.d` To a friend: A door does not decide who comes through. I like that.
 
 ### Brakka Thornhide (Hunt-Second of the Weald)
 *The hunt*
-- `4_brakka.h` To a stranger: I am Hunt-Second of the Hornstead.
+- `4_brakka.h` To a stranger: I am Hunt-Second of the Hornstead. Animals are honest. They want what they want and they show you.
 - `4_brakka.p` To someone they know: We are camped here until the pass opens. I am second of the hunt. The first is on the far side of it.
 - `4_brakka.d` To a friend: If the pass does not open by the snows I am first, and thirty people look to me to say where we winter. I have been practising saying it as though I were sure.
 
 ### Bram the Tanner (Hides and Leathers)
 *The tannery*
-- `4_bram.h` To a stranger: I work leather. I have for a long time.
+- `4_bram.h` To a stranger: I work leather. I have for a long time. I was bad at it for years before I was any good. Nobody tells you that part.
 - `4_bram.p` To someone they know: I was tanning hides here before most of the Watch was born. The smell kept the neighbours off, and I found I liked that.
 - `4_bram.d` To a friend: There is nobody to take the yard on. When I stop, it stops. I think about that at the pits. Forty years of work, and it ends with a locked gate.
 
 ### Brother Ansel (of the Pale Choir)
 *Your brother*
-- `5_ansel.h` To a stranger: I am of the Choir.
+- `5_ansel.h` To a stranger: I am of the Choir. I still set out one cup too many some mornings, before I remember.
 - `5_ansel.p` To someone they know: I joined the Pale Choir because I wanted my brother back.
 - `5_ansel.d` To a friend: They gave him back. He stands when he is told and he walks when he is told. He does not know me. I sing with them still, because if I leave, there is nobody who remembers what he was.
 
 ### Bryn Holloway (Cards, dice and bad decisions)
 *What you owe*
-- `6_bryn.h` To a stranger: I play cards. I do not play them well.
+- `6_bryn.h` To a stranger: I play cards. I do not play them well. Money is the easy part of a debt. The rest of it takes longer to settle.
 - `6_bryn.p` To someone they know: I lose most nights. I owe half the town. They let me play because they like winning.
 - `6_bryn.d` To a friend: I had a trade once. A cooper. I have not touched a stave in four years. I sit down at that table each night meaning to win enough to stop, and I know exactly how that sounds.
 
 ### Captain Wendel Rook (The Iron Company)
 *Forty years of it*
-- `4_rook.h` To a stranger: Forty years a sellsword. All my fingers.
+- `4_rook.h` To a stranger: Forty years a sellsword. All my fingers. I came home. That is the most I will say about it to someone I do not know.
 - `4_rook.p` To someone they know: I have fought for nine lords and outlived seven. I count my fingers each morning. It is a habit and it is also a prayer.
 - `4_rook.d` To a friend: I kept my fingers by knowing when to leave a field. There are men who did not leave, because I had told them the line would hold. I run the company from by the fire now. I am always cold.
 
 ### Clerk Oswin Tally (Guild Registrar)
 *The guild rolls*
-- `4_tally.h` To a stranger: I keep the guild rolls. They are in order.
+- `4_tally.h` To a stranger: I keep the guild rolls. They are in order. I was bad at it for years before I was any good. Nobody tells you that part.
 - `4_tally.p` To someone they know: Thirty years of rolls, every name in my own hand. They are correct. I would know if they were not.
 - `4_tally.d` To a friend: My eyes are going. I have known for two years. The girl finds the errors and corrects them and says nothing, and I say nothing. I do not know how to thank her without admitting it.
 
 ### Dapple the Post-Rider (Letters, late and otherwise)
 *The letters*
-- `4_dapple.h` To a stranger: I carry the post.
+- `4_dapple.h` To a stranger: I carry the post. I have walked more roads than I can name, and none of them were as long as the first one.
 - `4_dapple.p` To someone they know: I have never lost a letter. I delivered one ten years late.
 - `4_dapple.d` To a friend: It was a proposal. She had married someone else by then. I put it in her hand anyway, because it was hers. She read it on the step and thanked me. I have never been thanked like that before or since.
 
 ### Edwin Marsh (Bank Clerk)
 *The deposit book*
-- `4_edwin.h` To a stranger: I am Mr Mott's clerk. I am careful.
+- `4_edwin.h` To a stranger: I am Mr Mott's clerk. I am careful. It is honest work. You can see what you did at the end of the day.
 - `4_edwin.p` To someone they know: I check every sum three times. Mr Mott says I am the most careful man he has hired. He does not ask why.
 - `4_edwin.d` To a friend: I made one mistake, in my first post, in another town. A family lost a house by it. Nobody knew it was mine. So I check three times.
 
 ### Gant Pellow (The other tinker)
 *Your brother*
-- `4_gant.h` To a stranger: I am a tinker. The other one.
+- `4_gant.h` To a stranger: I am a tinker. The other one. Every place I stopped took something off me, and gave something back I did not ask for.
 - `4_gant.p` To someone they know: I mend pots and grind knives, and I sell what falls off my brother's cart.
 - `4_gant.d` To a friend: He has the cart, the name and the good pitch. I have the roads he does not want. We have not spoken properly in eight years. I could not tell you what it was about. Neither could he.
 
 ### Gilly Barrow (Runs the greased piglet)
 *The piglet*
-- `4_gilly.h` To a stranger: I run the piglet at the fair.
+- `4_gilly.h` To a stranger: I run the piglet at the fair. You learn their moods. People take longer.
 - `4_gilly.p` To someone they know: Nobody has caught her yet. I am Ned Barrow's daughter. That is the other thing people know.
 - `4_gilly.d` To a friend: I would like to be known for something besides a pig and a father. I have not worked out what. I am good with animals and there is not a great deal else here to be good at.
 
 ### Granny Wenlow (Herbalist)
 *The charm bags*
-- `4_granny.h` To a stranger: I know herbs. I delivered half this village.
+- `4_granny.h` To a stranger: I know herbs. I delivered half this village. There are things it will do and things it will not, and the second list is longer.
 - `4_granny.p` To someone they know: Herbalist and midwife. They are frightened of me, and I let them be. It saves talk.
 - `4_granny.d` To a friend: My charm bags work. I do not know why. My mother's did not. I have never told anyone that I do not know why.
 
 ### Harron Ashlar (Hermit of the Tower)
 *The war*
-- `3_corwin.h` To a stranger: I fought in a war. Before your grandfather was born.
+- `3_corwin.h` To a stranger: I fought in a war. Before your grandfather was born. I came home. That is the most I will say about it to someone I do not know.
 - `3_corwin.p` To someone they know: I fought in the last war against the necromancers. I have spent a hundred years avoiding anyone who might ask about it.
 - `3_corwin.d` To a friend: We won. I want you to understand what that means. We did what they did, and we did it better, and then we wrote that we had not. I am what is left of the proof.
 
 ### Hesk Ironside (Lately of the Gilded Hand)
 *The Gilded Hand*
-- `5_hesk.h` To a stranger: I was with the Gilded Hand. I am not now.
+- `5_hesk.h` To a stranger: I was with the Gilded Hand. I am not now. It is paid now, or near enough. The people I owed are not the kind who forget.
 - `5_hesk.p` To someone they know: Three years with Gharro. I walked out with three months' pay I had not earned.
 - `5_hesk.d` To a friend: I took it because of what he had us do at a farm on the east road. I thought the coin would feel like a fine laid on him. It feels like what it is. And he will send someone.
 
 ### Hetta Coalhand (Smith)
 *The forge*
-- `4_hetta.h` To a stranger: I am the smith. That is most of what there is to know.
+- `4_hetta.h` To a stranger: I am the smith. That is most of what there is to know. I was bad at it for years before I was any good. Nobody tells you that part.
 - `4_hetta.p` To someone they know: I have the forge from my father. He wanted a son. He got a better smith.
 - `4_hetta.d` To a friend: I work iron because it does what you make it do, if you are patient and hit it true. Very little else in my life has.
 
 ### Jory the Fiddler (Plays the fair)
 *The four songs*
-- `4_fiddler.h` To a stranger: I play the fair.
+- `4_fiddler.h` To a stranger: I play the fair. I have walked more roads than I can name, and none of them were as long as the first one.
 - `4_fiddler.p` To someone they know: I know four songs. People say they are the same song. They are nearly right.
 - `4_fiddler.d` To a friend: There was a fifth. I wrote it for someone. I have not played it since, and the other four are what is left when you take it out.
 
 ### Junior Clerk Pim (Guild Registrar (junior))
 *Master Tally*
-- `4_pim.h` To a stranger: I am the junior clerk. Three years.
+- `4_pim.h` To a stranger: I am the junior clerk. Three years. I was bad at it for years before I was any good. Nobody tells you that part.
 - `4_pim.p` To someone they know: I have found eleven mistakes in Master Tally's rolls. I mend them after he has gone home.
 - `4_pim.d` To a friend: He taught me everything I know and he cannot see the page any more. If I tell the guild, they will retire him, and I will have his chair. I want the chair. That is why I cannot be the one to tell them.
 
 ### Ma Pruett (Sweets)
 *The fair days*
-- `6_pruett.h` To a stranger: I bring sweets in on fair days.
+- `6_pruett.h` To a stranger: I bring sweets in on fair days. I was bad at it for years before I was any good. Nobody tells you that part.
 - `6_pruett.p` To someone they know: A cart of apples and a pot of sugar. I go home with neither.
 - `6_pruett.d` To a friend: I make very little by it. I come for the children's faces. Mine are grown and gone to the coast, and they do not write.
 
 ### Mabel Thatch (The baker)
 *The bread*
-- `4_mabel.h` To a stranger: I bake the town's bread. Every morning.
+- `4_mabel.h` To a stranger: I bake the town's bread. Every morning. It is honest work. You can see what you did at the end of the day.
 - `4_mabel.p` To someone they know: Thirty-one years, every morning. The morning the Choir came I took the loaves up to the Watch on the wall.
 - `4_mabel.d` To a friend: I was more frightened than I have ever been. I did not know what else to do with my hands. So I baked, and I carried it up, and people call that courage.
 
 ### Mags (Buys and sells. Mostly buys.)
 *The market below*
-- `4_mags.h` To a stranger: I buy and sell. Mostly I buy.
+- `4_mags.h` To a stranger: I buy and sell. Mostly I buy. The Watch has its version and I have mine, and they do not meet in the middle.
 - `4_mags.p` To someone they know: I have kept the market under the inn nineteen years. The Watch has looked for it for nine.
 - `4_mags.d` To a friend: The Warden knows where it is. She has known for years. A town needs a place for what it cannot be seen to want. She and I have never spoken of it, and we understand each other completely.
 
 ### Marta Vane (The Wrong Cat)
 *The inn*
-- `4_marta.h` To a stranger: I keep the inn. The only one.
+- `4_marta.h` To a stranger: I keep the inn. The only one. Someone taught me patiently, and I try to do the same.
 - `4_marta.p` To someone they know: The Wrong Cat is mine. I named it for a story the Warden would rather forget. She has not been in since, and I am sorry for that now.
 - `4_marta.d` To a friend: An inn hears everything. I know who is leaving town before their family does. I have learned to pour the drink and keep my face still.
 
 ### Master Terrothy (Armory Master)
 *The yard*
-- `4_corvin.h` To a stranger: I run the training yard.
+- `4_corvin.h` To a stranger: I run the training yard. I came home. That is the most I will say about it to someone I do not know.
 - `4_corvin.p` To someone they know: Every weapon in that yard is earned. I do not hand a blade to someone who has not bled a little learning it.
 - `4_corvin.d` To a friend: I trained a boy too fast once, because he was eager and I was flattered. He is on the hill. I am slow with all of them now, and they hate me for it, and they are alive.
 
 ### Mayor Dobbin Pell (Little Hollin)
 *Being mayor*
-- `4_pell.h` To a stranger: I am the mayor. Twenty-two years.
+- `4_pell.h` To a stranger: I am the mayor. Twenty-two years. There are people in this Vale who will never look at me the same, and I cannot say they are wrong.
 - `4_pell.p` To someone they know: I have led Little Hollin twenty-two years, mostly by saying yes to everything.
 - `4_pell.d` To a friend: I say yes because I cannot bear to be disliked. That is the whole of my statecraft. The village has done well by it, and one day it will ask me for something I should refuse.
 
 ### Moth (Sallow, and quick with it)
 *The door*
-- `6_moth.h` To a stranger: I keep my eyes on the door. Habit.
+- `6_moth.h` To a stranger: I keep my eyes on the door. Habit. I keep to the right side of things now. Mostly because I know what the other side costs.
 - `6_moth.p` To someone they know: I am Sallow. In most towns that is enough to be chased. I learned to be fast before I learned to read.
 - `6_moth.d` To a friend: I count the ways out of every room. I did it when you came in. I will do it when I am sixty, if I am ever sixty, in a house of my own with the door barred.
 
 ### Ned Gravel (The old gravedigger)
 *The burying*
-- `4_ned.h` To a stranger: I dug the graves here, before Wick.
+- `4_ned.h` To a stranger: I dug the graves here, before Wick. People tell you it gets easier. It gets quieter, which is not the same thing.
 - `4_ned.p` To someone they know: I have buried half this town. I knew each of them. I dug every one to the proper depth.
 - `4_ned.d` To a friend: Now they are getting up. I put them down gently and I put them down right, and something has undone it. I cannot tell you how much I hate that. It is not fear. It is that the work was good.
 
 ### Nettle (Herb-wife)
 *The Tuskwood*
-- `4_nettle.h` To a stranger: I grow things, and I sell them.
+- `4_nettle.h` To a stranger: I grow things, and I sell them. I was bad at it for years before I was any good. Nobody tells you that part.
 - `4_nettle.p` To someone they know: Everything green in the Tuskwood passes through my hands. I have opinions about all of it.
 - `4_nettle.d` To a friend: The wood is going quiet at the north end. Plants I have picked for twenty years are not coming up. I have told nobody. I would have to say what I think is doing it.
 
 ### Odda Coin-Purse (General Goods)
 *Your haggling*
-- `4_odda.h` To a stranger: I buy and I sell. I do not give things away.
+- `4_odda.h` To a stranger: I buy and I sell. I do not give things away. It is paid now, or near enough. The people I owed are not the kind who forget.
 - `4_odda.p` To someone they know: I haggle as if my life depended on it. For a good many years it did.
 - `4_odda.d` To a friend: I was a widow at twenty with two children and a handcart. Every copper I did not win off someone was bread they did not eat. They are grown now and fed. I cannot stop. I have tried.
 
 ### Old Hobb Allhands (Every trade, a little)
 *Your trades*
-- `4_hobb.h` To a stranger: I have done a little of everything.
+- `4_hobb.h` To a stranger: I have done a little of everything. It is honest work. You can see what you did at the end of the day.
 - `4_hobb.p` To someone they know: Smith, tanner, tailor, cook, brewer, scribe. I never stayed with one long enough to be good at it.
 - `4_hobb.d` To a friend: And one summer, an enchanter. I will not tell you what happened. A man lost the use of his hand. I have been useful to everyone since, in small ways, to make up a sum that does not get smaller.
 
 ### Old Tusk (Retired beast-warden)
 *The beast-graves*
-- `4_tusk.h` To a stranger: I kept the beast-graves. Forty years.
+- `4_tusk.h` To a stranger: I kept the beast-graves. Forty years. I have the scars to prove I did not always know what I was doing.
 - `4_tusk.p` To someone they know: A boar did this to my arm. I was burying its mate. I did not blame it.
 - `4_tusk.d` To a friend: The Varr bury a beast as we would kin. I am not sure the city folk understand that we mean it. I talked to them as I dug. All of them. I miss the talking.
 
 ### Old Wenlock (Lantern-bearer, retired)
 *The Lantern Guard*
-- `3_wenlock.h` To a stranger: I carried a lamp once. In the Guard.
+- `3_wenlock.h` To a stranger: I carried a lamp once. In the Guard. I do not tell the stories people want to hear about it. There are none worth telling.
 - `3_wenlock.p` To someone they know: I was a lantern-bearer in the Fourfold Guard. We kept the Kingsroad lit so that the dead would not walk it. I still check every lamp.
 - `3_wenlock.d` To a friend: There were sixty of us. I am the last who can still walk the road. When I go, nobody will know which lamps matter and which are only lamps. I have written it down. Nobody has asked to read it.
 
 ### Osric Plumb (Master Builder, in dispute)
 *The eleventh tower*
-- `5_plumb.h` To a stranger: I have built eleven towers. Ten are standing.
+- `5_plumb.h` To a stranger: I have built eleven towers. Ten are standing. Someone taught me patiently, and I try to do the same.
 - `5_plumb.p` To someone they know: The eleventh came down. I will tell anyone that the stone was bad, and the stone was bad.
 - `5_plumb.d` To a friend: I knew the stone was bad. I was behind on the contract. Nobody was inside when it fell, and I have thanked the Four for that every morning for six years. It does not make me a builder again.
 
 ### Quiet Tam (Keeper of the marsh lamps)
 *The marsh lamps*
-- `4_qtam.h` To a stranger: I keep lamps. In the marsh.
+- `4_qtam.h` To a stranger: I keep lamps. In the marsh. I keep my prayers short. I think they prefer it.
 - `4_qtam.p` To someone they know: I am Sallow. I keep the lamps where the witchfinders do not look.
 - `4_qtam.d` To a friend: Each lamp is for someone they took. I light forty-one. I knew thirty of them. The rest I light because somebody did, and I would want it done for me.
 
 ### Sable (Keeps the Quiet Book)
 *The Quiet Book*
-- `6_sable.h` To a stranger: I keep the book. That is all I do.
+- `6_sable.h` To a stranger: I keep the book. That is all I do. There are people in this Vale who will never look at me the same, and I cannot say they are wrong.
 - `6_sable.p` To someone they know: Nobody here knows where I came from. I read every page before I write in it.
 - `6_sable.d` To a friend: I had a name before this. I wrote it on the first page, and then I wrote over it. If you find which page, you may ask me about it.
 
 ### Sister Maren (Keeper of the Fourfold Law)
 *The Law*
-- `4_maren.h` To a stranger: I keep the temple, and the letter of the Law.
+- `4_maren.h` To a stranger: I keep the temple, and the letter of the Law. I keep my prayers short. I think they prefer it.
 - `4_maren.p` To someone they know: I keep the temple of the Four. People think the Law is a list of things forbidden. It is a list of what we owe each other.
 - `4_maren.d` To a friend: I hear what this town confesses. I know who is kind in secret and who is cruel in secret, and I must greet them all the same in the street. That is the hardest part of the vow. Nobody warned me.
 
 ### Slag-Sister Onna (Kilnlands trader)
 *The cart*
-- `6_onna.h` To a stranger: I am a trader. Stuck, at present.
+- `6_onna.h` To a stranger: I am a trader. Stuck, at present. I learned what a promise costs. I do not make them lightly any more.
 - `6_onna.p` To someone they know: A full cart of kilnsteel and a shut pass. Every day here costs me.
 - `6_onna.d` To a friend: It is not my steel. I carry it for the kiln, on my name. If I come back without the price, I do not come back a Slag-Sister.
 
 ### Teller Mott (Mott & Nephew, Bankers)
 *The bank*
-- `4_mott.h` To a stranger: I count coin. I have done it all my life.
+- `4_mott.h` To a stranger: I count coin. I have done it all my life. It is paid now, or near enough. The people I owed are not the kind who forget.
 - `4_mott.p` To someone they know: Forty years at that counter. I remember every coin, and every man who tried to short me. It is not a gift. I cannot stop.
 - `4_mott.d` To a friend: I know to the copper what every family in Halwick is worth. I know which of them will not last the winter. I am not permitted to say, and I am not sure I am permitted to help. I do, a little, in the ledger, where no one looks.
 
 ### Warden Ilse (Captain of the Watch)
 *The Watch*
-- `4_ilse.h` To a stranger: I keep the peace. Eleven years now.
+- `4_ilse.h` To a stranger: I keep the peace. Eleven years now. I paid for it, one way and another. I am still paying for some of it.
 - `4_ilse.p` To someone they know: I have been Warden eleven years. I took it because the man before me was found drunk at his post, and somebody had to stand there.
 - `4_ilse.d` To a friend: I have forty people and four gates, and something is raising the war dead on the other side of all of them. I do not say that aloud in this building. I am saying it to you.
 
 ### Wick Tallow (Gravedigger)
 *The graves*
-- `4_wick.h` To a stranger: I dig the graves. Someone must.
+- `4_wick.h` To a stranger: I dig the graves. Someone must. I still set out one cup too many some mornings, before I remember.
 - `4_wick.p` To someone they know: I took over from old Ned. Three lanterns, two shovels. I try to do it properly.
 - `4_wick.d` To a friend: I buried the wrong cat, once, and the town has not let it go. I do not mind. It is easier for them to laugh at me than to think about what I do the rest of the week.
 
 ### Widow Harrow (Knows everyone's business)
 *The bench by the well*
-- `6_harrow.h` To a stranger: I sit by the well. I see who passes.
+- `6_harrow.h` To a stranger: I sit by the well. I see who passes. People tell you it gets easier. It gets quieter, which is not the same thing.
 - `6_harrow.p` To someone they know: I know everything that happens in the Vale. People think it is nosiness.
 - `6_harrow.d` To a friend: My husband died in the next room and I did not know until morning. I had not noticed he was ill. I notice everything now.
 
 ### Ysa Marrow (Granny Wenlow's apprentice)
 *Granny Wenlow*
-- `4_ysa.h` To a stranger: I am learning herbs. From Granny Wenlow.
+- `4_ysa.h` To a stranger: I am learning herbs. From Granny Wenlow. There are things it will do and things it will not, and the second list is longer.
 - `4_ysa.p` To someone they know: She says I have the hands for it and the patience of a wasp. I have a crow, when he stays.
 - `4_ysa.d` To a friend: I am sixteen. She is the first person who has shouted at me because she thought I could do better. I would walk into a fire for that old woman, and she must never know.
 
@@ -3954,7 +3954,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `farsay·310f16`: Mind how you go.
 - `farsay·89e3c3` lines: Go carefully.
 
-### fartalk.js (14 lines)
+### fartalk.js (17 lines)
 - `fartalk·af0295`: Say something.
 - `fartalk·bc596f`: How do I get there?
 - `fartalk·dcfe64`: I have answered you once today. That is enough.
@@ -3969,6 +3969,9 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `fartalk·2109cd`: What is the trouble?
 - `fartalk·aecd3a`: What is ${pick.name}?
 - `fartalk·7fb719`: Is there work?
+- `fartalk·130742`: What is ${p.name}?
+- `fartalk·8c2c39`: Tell me about ${w}
+- `fartalk·0c533d`: Tap a marked word to ask about it.
 
 ### game.js (90 lines)
 - `game·fb81b0`: ${e.name} travels with me now.
@@ -4602,6 +4605,77 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `life·5c63de`: Time. Gilly catches him on the first try. Show-off.
 - `life·fd1cde`: The greased piglet · ${Math.ceil(pigRun.t)}s
 
+### lifemore.js (69 lines)
+- `lifemore·52a587`: s to-do: "lengthen the short life pieces so 
+- `lifemore·310106` loss: It was a long time ago, and some days that helps and some days it does not.
+- `lifemore·13a53d`: You learn to carry it. You do not learn to put it down.
+- `lifemore·fc181a`: I still set out one cup too many some mornings, before I remember.
+- `lifemore·915619`: People tell you it gets easier. It gets quieter, which is not the same thing.
+- `lifemore·df7859` law: The Watch has its version and I have mine, and they do not meet in the middle.
+- `lifemore·326631`: I paid for it, one way and another. I am still paying for some of it.
+- `lifemore·559927`: I keep to the right side of things now. Mostly because I know what the other side costs.
+- `lifemore·c764e5`: There are people in this Vale who will never look at me the same, and I cannot say they are wrong.
+- `lifemore·e76954` love: I do not say more than that to people I have only just met.
+- `lifemore·7ce99f`: It is the best thing that ever happened to me, and the hardest, and I would not trade it.
+- `lifemore·a339af`: Some things you keep close, or they stop being yours.
+- `lifemore·79be47`: If you have ever had someone like that, you know why I will not say more.
+- `lifemore·007c93` road: I have walked more roads than I can name, and none of them were as long as the first one.
+- `lifemore·6aafd5`: You get used to sleeping where you stop. You never quite get used to leaving.
+- `lifemore·7a82e4`: Every place I stopped took something off me, and gave something back I did not ask for.
+- `lifemore·c67b68`: I came here meaning to move on in a week. That was years ago.
+- `lifemore·97fabc` debt: It is paid now, or near enough. The people I owed are not the kind who forget.
+- `lifemore·6d4451`: Money is the easy part of a debt. The rest of it takes longer to settle.
+- `lifemore·0518e9`: I learned what a promise costs. I do not make them lightly any more.
+- `lifemore·19ab51`: There are still some doors in this Vale I would rather not knock on.
+- `lifemore·7b0681` faith: I do not push it on anyone. It holds me up, and that is enough.
+- `lifemore·59d67d`: There were years I did not believe a word of it. Those were not good years.
+- `lifemore·e29add`: The Four have never answered me in words. I have learned to listen for other things.
+- `lifemore·410e36`: I keep my prayers short. I think they prefer it.
+- `lifemore·5136e6` sea: You never quite get the salt out of you, once it is in.
+- `lifemore·59aea0`: I still wake up some nights listening for water that is not there.
+- `lifemore·72fb42`: The sea gives and it takes, and it never tells you which it is going to do.
+- `lifemore·a1c8f9`: Land is steadier. I miss it all the same, the moving.
+- `lifemore·b93e01` hunger: I do not waste bread. I never will.
+- `lifemore·2f0724`: You remember a hungry winter in your body, long after your head has let it go.
+- `lifemore·6905f3`: When I see someone thin in the face, I know what they are not telling me.
+- `lifemore·785766`: We came through it. Not everyone did, and I think of them when I eat.
+- `lifemore·174a82` magic: I do not do it in front of people. It makes them nervous, and I understand why.
+- `lifemore·e11747`: It is not what the stories say. It is harder, and it costs more.
+- `lifemore·a8ab0a`: Some days I wish I had never found out I could. Most days I am glad.
+- `lifemore·06fc57`: There are things it will do and things it will not, and the second list is longer.
+- `lifemore·d2e5c8` beasts: Animals are honest. They want what they want and they show you.
+- `lifemore·e14afb`: I have the scars to prove I did not always know what I was doing.
+- `lifemore·0479ae`: I would rather sit up all night with a sick beast than an hour in company.
+- `lifemore·059171`: You learn their moods. People take longer.
+- `lifemore·702d8e` war: I do not tell the stories people want to hear about it. There are none worth telling.
+- `lifemore·badc77`: I came home. That is the most I will say about it to someone I do not know.
+- `lifemore·fba6dc`: Loud noises still find me before I find them.
+- `lifemore·7534d2`: Everyone who was there lost something. Some of us lost it slower.
+- `lifemore·40e395` fire: I keep a bucket by the door. I always will.
+- `lifemore·6b240f`: The smell of it still turns my stomach, even on a cooking fire.
+- `lifemore·c84cdd`: We built again, after. It was not the same house.
+- `lifemore·560c28`: I check the hearth twice before I sleep. Everyone who knows me knows why.
+- `lifemore·5ce747` water: I can swim now. I made myself learn.
+- `lifemore·072fb9`: Still water bothers me more than rough. I could not tell you why.
+- `lifemore·cc029c`: I go down to the bank sometimes and just look at it. I do not know what I am looking for.
+- `lifemore·d35fcf`: It took more than it gave, that year.
+- `lifemore·b11492` craft: My hands know it better than my head does now.
+- `lifemore·6a048c`: It is honest work. You can see what you did at the end of the day.
+- `lifemore·2eb369`: I was bad at it for years before I was any good. Nobody tells you that part.
+- `lifemore·eb07ec`: Someone taught me patiently, and I try to do the same.
+- `lifemore·8f14d0` bandits: I do not walk the roads alone after dark. Not since.
+- `lifemore·aebd71`: They took what they wanted and left the rest of us to make sense of it.
+- `lifemore·c15ddb`: I would know some of their faces again. I hope I never have to.
+- `lifemore·3b7ec8`: The Watch said they would look into it. I expect they did, a little.
+- `lifemore·d59220` ravage: Nobody who saw it talks about it easily.
+- `lifemore·42735f`: We put things back as best we could. Some of it does not go back.
+- `lifemore·63fbed`: There are places I will not go now, and I do not need to say which.
+- `lifemore·72c192`: It changed the shape of things. Not only the land.
+- `lifemore·ea5c76` any: That is the short of it. The long of it is for people I know better.
+- `lifemore·7e5ba6`: I do not tell it often, and I do not tell it all.
+- `lifemore·d52781`: It made me who I am, more or less. I am still deciding if I mind.
+- `lifemore·51eec7`: There is more, but not for today.
+
 ### lifestory.js (152 lines)
 - `lifestory·76c1dc`: You were five when the house burned. You remember the sound of it more than the sight: the roof beams going one after another, and your mother's voice somewhere in the smoke, and then not. A neighbour carried you out wrapped in a wet blanket. You grew up in other people's houses after that, always a little apart, always the child they had taken in. You still wake when you smell woodsmoke at night.
 - `lifestory·326965`: You grew up on the water, on a flat-bottomed boat that carried grain and salt along the river and was never in one place for more than a few days. Your father steered and your mother kept the ledger, and you learned to swim before you could read. Towns were things that went past. You knew every bend of the river by its shape at night, and you never had a friend you kept for longer than a season.
@@ -4780,7 +4854,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `mayhem·b72fc5`: Attack throws it. It goes off where it lands, or when fire reaches it: a torch swing, a fire spell on the grass, a burning arrow. Do not be standing next to it.
 - `mayhem·93b7cd`: Hot air off the fire. The glider lifts.
 
-### mylife.js (47 lines)
+### mylife.js (64 lines)
 - `mylife·eb59ae`: A fire, when you were small
 - `mylife·96510e`: A childhood on the water
 - `mylife·4160e4`: Brought up by the temple
@@ -4819,6 +4893,23 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `mylife·dd5ba6`: took holy vows once, and left them
 - `mylife·add27a`: has lost their faith
 - `mylife·1dce2f`: They say the newcomer, ${S.name}, ${GOSSIP[id]}. ${['I would not ask them about it.', 'People are kinder to them since.', 'You would not think it to look at them.'][(Math.random() * 3) | 0]}
+- `mylife·60643b` 8: What do you know about me?
+- `mylife·68d676` human: You are a stranger here. Most people arrive with a reason, and I have not heard yours.
+- `mylife·17282b`: You came up the Kingsroad like everyone else. That is the whole of what I know, and I do not mind.
+- `mylife·39d786`: Nobody here knows your family, which is either a fresh start or something you are running from.
+- `mylife·62f1f1` grael: You are stone-born. People here have not had many of your kind through, and they watch you because of it.
+- `mylife·cace8c`: The Grael I have known kept their word and kept their temper. I am waiting to see which of those you are.
+- `mylife·a79df0`: There is fire in your chest and the old folk here remember what fire did in the war. Do not take the looks to heart.
+- `mylife·bbd455` varr: You have the horns. Some here remember what the druids bred your people for, and not all of them have forgiven it.
+- `mylife·ad57c9`: The Varr I have met were plain-spoken and quick to take offence. You seem the first, so far.
+- `mylife·56f179`: Children here will stare at the horns. Their parents stare too, they are only better at hiding it.
+- `mylife·5b62fa` sallow: You are Sallow. Some people here will not sit at a table with you. I am not one of them, but I know who is.
+- `mylife·cc3866`: The Sallow were thralls once, and people remember whose. That is not your fault, and they will treat you as if it were.
+- `mylife·364ea9`: You look like someone who has been told to leave a lot of places. You can stay here, as far as I am concerned.
+- `mylife·8c7db7`: People say you ${GOSSIP[id]}. ${T >= 55 ? 'I do not hold it against you.' : 'I do not know if that is true.'}
+- `mylife·dc67fb`: Anything else is talk, and I do not repeat talk.
+- `mylife·5002e6`: I have heard things. I keep them to myself until I know you better.
+- `mylife·a8920b`: You have told me nothing of yourself, and nobody else has anything to tell.
 - `mylife·ad4d30`: You stand like someone who was brought up in a temple. The sisters teach that, without meaning to.
 - `mylife·3a722e`: You bow your head like someone who once took vows. I will not ask what happened.
 - `mylife·1ce88d`: You stay near the door, the way people do who used to believe.
@@ -5366,7 +5457,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `talk3·7067e1` name: The way to ${d.name}
 - `talk3·a6ed29` text: The way to ${d.name}, as I was told it
 
-### talk4.js (205 lines)
+### talk4.js (208 lines)
 - `talk4·1573f9`:  got a brush-off. Follow-ups failed (
 - `talk4·e53645` what: A hill north of the graveyard, hollowed out long ago and filled with the old dead: bones from graves that were full, stacked in rooms under the earth. There is a door in the hillside with the seal of the Four on it.
 - `talk4·de4f64`: Somebody broke the seal on it, and what was kept in there is not keeping still any more. The Watch is turning people back at the road. I would do as they say.
@@ -5523,6 +5614,9 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `talk4·2054b8`: You will usually find ${first(o)} at ${bn}.
 - `talk4·0e0237`: ${first(o)} is about the town most days.
 - `talk4·d0f60a`: I have not seen ${first(o)} in a while.
+- `talk4·3ba0c1`: That is what the rolls say. What people say about them is not my business to repeat.
+- `talk4·0d2f4a`: That is all I know for certain, and I keep to what I know for certain.
+- `talk4·b83990`: Anything more than that is talk, and I do not pass on talk to people I do not know.
 - `talk4·364e22`: Beyond that, it is ${first(o)}'s business, and you would do better to ask them yourself.
 - `talk4·9e2ec3` 1: is that true?
 - `talk4·805070` lines: I have not refused you anything. Ask me again, plainly, and I will answer it if I can.
@@ -5682,7 +5776,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `talk5·942603`: And there is ${L.places.odd}, if you want to see something strange.
 - `talk5·8c92f1`: There are camps besides, here and there.
 
-### talkview.js (50 lines)
+### talkview.js (51 lines)
 - `talkview·c71f44`: Who are you?
 - `talkview·303189`: How are you?
 - `talkview·d890e0`: What do you do here?
@@ -5717,6 +5811,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `talkview·1aa463`: f:who is ${p.w.toLowerCase()}
 - `talkview·2b1bd3`: f:what is ${w}
 - `talkview·0c533d`: Tap a marked word to ask about it.
+- `talkview·60643b`: What do you know about me?
 - `talkview·0e3890`: Type something
 - `talkview·c2bcdd` home: We live under the same roof. I know it better than I would like.
 - `talkview·c6ce95`: I live with them. Of course I know.

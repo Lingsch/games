@@ -17,43 +17,43 @@ Each of these people has one moment taken from what was already written about th
 
 ### Ama Netmender (Trader, from the Vale)
 *Coming down the river*
-- `3_ama.h` To a stranger: I am from the Vale. A long time ago.
+- `3_ama.h` To a stranger: I am from the Vale. A long time ago. I have walked more roads than I can name, and none of them were as long as the first one.
 - `3_ama.p` To someone they know: I came down the river twenty years ago with a boat of Vale cloth, and I stayed. Aldous is my brother.
 - `3_ama.d` To a friend: I meant to go back in a season. Then it was a year. Then I had a house here. I have not seen my brother in twenty years, and I could not tell you which day I decided that.
 
 ### High Priestess Ixmel (The Temple of the Sun)
 *Speaking for the Sun*
-- `4_ixmel.h` To a stranger: I speak for the Sun.
+- `4_ixmel.h` To a stranger: I speak for the Sun. There were years I did not believe a word of it. Those were not good years.
 - `4_ixmel.p` To someone they know: I am High Priestess. I speak for the Sun, and I am told I do not always wait for the Sun to finish.
 - `4_ixmel.d` To a friend: The Sun has not spoken to me in two years. The city needs it to speak, so I say what I believe it would say. I am right, I think. I would give a great deal to hear it tell me so.
 
 ### Oro (Oro's Forge)
 *Both sides*
-- `4_oro.h` To a stranger: I keep the forge.
+- `4_oro.h` To a stranger: I keep the forge. I was bad at it for years before I was any good. Nobody tells you that part.
 - `4_oro.p` To someone they know: I make spears for the Sun and arrowheads for the Moon. I do not ask which side anyone is on.
 - `4_oro.d` To a friend: I have a son with the Sun and a daughter with the Moon. I make each of them the best I can make. I think about where the points will end up. I make them anyway.
 
 ### Tahla, Mother-of-Moons (The Moon Temple)
 *The old faith*
-- `4_tahla.h` To a stranger: I keep the Moon Temple.
+- `4_tahla.h` To a stranger: I keep the Moon Temple. The Four have never answered me in words. I have learned to listen for other things.
 - `4_tahla.p` To someone they know: The old faith is mostly a habit. The habit of keeping a very large thing asleep.
 - `4_tahla.d` To a friend: I have never seen it. Nor did the woman before me. We do the rites because the rites were done. I cannot tell you whether we are holding something down, or singing to an empty room.
 
 ### Teo (Prisoner, from the Vale)
 *The woman you followed*
-- `5_teo.h` To a stranger: I am from the Vale. I am a prisoner.
+- `5_teo.h` To a stranger: I am from the Vale. I am a prisoner. If you have ever had someone like that, you know why I will not say more.
 - `5_teo.p` To someone they know: I followed a woman down the river three years ago. She did not wait. The stockade did.
 - `5_teo.d` To a friend: She never asked me to come. That is the part I leave out. I told myself she had. I have had three years in here to stop telling it.
 
 ### Warden Kaya (Warden of the Water)
 *The river gate*
-- `4_kaya.h` To a stranger: I am Warden of the Water.
+- `4_kaya.h` To a stranger: I am Warden of the Water. I keep to the right side of things now. Mostly because I know what the other side costs.
 - `4_kaya.p` To someone they know: I meet every boat that comes down the river. I send back every man who is not a prisoner or a joke.
 - `4_kaya.d` To a friend: I have sent back people who were running from something real. I could see it in them. The Moon does not ask me to judge, only to keep the water. I keep it.
 
 ### Zeli (The Green Cup)
 *The sick*
-- `4_zeli.h` To a stranger: I keep the Green Cup.
+- `4_zeli.h` To a stranger: I keep the Green Cup. I was bad at it for years before I was any good. Nobody tells you that part.
 - `4_zeli.p` To someone they know: I nurse whoever is sick. This year that is half the city.
 - `4_zeli.d` To a friend: I have no training. I began by bringing broth to one neighbour. Now they carry people to my door, and I look as though I know what I am doing, because someone must.
 

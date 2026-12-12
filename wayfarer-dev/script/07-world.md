@@ -658,7 +658,7 @@ In the order it sits in the code, file by file.
 - `data·acd4c7` d: Cold poured outward. Whatever is wet near you is frozen where it stands.
 - `data·bc3f7b` n: Raider Turnkey
 
-### lands.js (12 lines)
+### lands.js (11 lines)
 - `lands·6ee8b9` north: The Salt Coast
 - `lands·9242e2` west: The Red Reach
 - `lands·f030fc` south: The Thornwild
@@ -669,8 +669,7 @@ In the order it sits in the code, file by file.
 - `lands·f4ee17`: The Thornwild has fallen to its god.
 - `lands·652a1d` east: The ground shakes for a whole night. Travellers say the Titan King of the Cinderlands ate the Lava Hydra whole, and the hydra's heads are growing out of him. He has started walking.
 - `lands·8694ba`: The Cinderlands have fallen to the many-headed titan.
-- `lands·ffa210`: Back in ${LANDNAME[cur]} in time.
-- `lands·61dbfc` text: While I am away, ${LANDNAME[k]} gets worse. In ${daysLeft(k)} days it will fall, unless I go back or finish what is wrong there.
+- `lands·c357d0` Rod: there shouldn't be any in game countdown
 
 ### story.js (85 lines)
 - `story·7114c5` hollin: Little Hollin

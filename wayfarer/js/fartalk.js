@@ -7,6 +7,7 @@ import { G, S, X, dayOf } from './core.js';
 import * as R from './rules.js';
 import { card, bind, open, close } from './ui.js';
 import { farReply, press, pressChance, trickOf } from './farsay.js';
+import { moodOf, MOOD } from './talkview.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
@@ -41,15 +42,40 @@ function chips(c) { const m = conv.mem, P = X.farAskTest.listOf(c), out = [];
   const w = P.filter(x => x.kind === 'wild'), pick = w[(conv.log.length + 1) % w.length];
   for (const t of ['Where am I?', 'Who rules here?', 'What is the trouble?', pick ? `What is ${pick.name}?` : null, 'Any news?', 'Is there work?']) if (t && out.length < 6) out.push(t);
   return out; }
+// Build 12.7: the Far Lands talk box in the new layout (as talkview.js does for the Vale). Five fixed questions, then
+// follow-ups from what was just said; places and people in what they say can be tapped; how they answer depends on how
+// the land feels about you; typing behind a button. Every old suggestion is still offered.
+const FIVE_F = ['Where am I?', 'Who rules here?', 'What is the trouble?', 'Any news?', 'Is there work?'];
+const hS = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+const reE = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const LINK = { place: 'color:#2a6a3a;border-bottom:2px solid #6ab87a', person: 'color:#1f4f8a;border-bottom:2px solid #6a9ad8' };
+function sayM(c, i, t, pest) { const lines = X.farSayTo(c, i, t); const st = X.farAskTest.stOf(c), m = moodOf(st.like ?? 50, { official: i === -1, pest }), last = conv.log[conv.log.length - 1]; if (!last || !lines || /I do not follow|not sure what you mean|I do not know about that/.test(last.them.join(' '))) return;
+  const ln = k => MOOD[k][hS(c.id + i + t) % MOOD[k].length];
+  if (m === 'happy' && hS(t) % 3 === 0) last.them = [ln('happy'), ...last.them]; else if (m === 'rude') last.them = [ln('rude'), ...last.them];
+  else if (m === 'deflect' || m === 'ignore' || m === 'yell' || m === 'attack') last.them = [ln(m === 'attack' ? 'yell' : m)]; }
+function farLinks(c, text) { const P = X.farAskTest.listOf(c), out = [], taken = [], put = (a, b, say, k) => { if (b > a && !taken.some(([x, y]) => a < y && b > x)) { taken.push([a, b]); out.push([a, b, say, k]); } };
+  for (const p of P) { const nm = p.name.replace(/^the /i, ''); if (nm.length < 4) continue; const m = new RegExp('\\b' + reE(nm) + '\\b', 'i').exec(text); if (m) put(m.index, m.index + m[0].length, `What is ${p.name}?`, 'place'); }
+  for (const f of c.far.folkNames || []) { const w = (f.name || '').split(' ')[0]; if (w.length < 3) continue; const m = new RegExp('\\b' + reE(w) + '\\b').exec(text); if (m) put(m.index, m.index + m[0].length, `Tell me about ${w}`, 'person'); }
+  return out.sort((a, b) => a[0] - b[0]); }
+let pestT = 0, pestN = 0;
 X.farTalk = (c, i) => { if (!c?.far) return; fresh(c, i); const who = X.farAskTest.whoOf(c, i);
   const L4 = conv.log.slice(-4), log = L4.map((x, j) => `<p class="dim" style="margin:6px 0 2px">You: ${esc(x.you)}</p>${x.them.map(t => `<p${j === L4.length - 1 ? ' class="say"' : ''} style="margin:2px 0">${esc(t)}</p>`).join('')}`).join('') || `<p class="dim">${esc(who.i === -1 ? 'The ruler waits for you to speak.' : `${who.name.split(' ')[0]} looks at you and waits.`)}</p>`;
-  const ch = chips(c), acts = { x: () => close(), back: () => X.farAsk?.(c, i) };
-  ch.forEach((t, j) => { acts['c' + j] = () => { X.farSayTo(c, i, t); X.farTalk(c, i); }; });
-  const body = `<div class="flog" style="max-height:34vh;overflow-y:auto">${log}</div><input id="farsay" type="text" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" maxlength="160" placeholder="Say something" style="width:100%;box-sizing:border-box;min-height:38px;padding:6px 10px;font:inherit;font-size:16px;border-radius:8px;border:1px solid rgba(128,128,128,.5);background:rgba(255,255,255,.9);color:#222;margin:8px 0 4px">`
-    + `<div class="chips" style="margin-top:4px">${ch.map((t, j) => `<button data-a="c${j}">${esc(t)}</button>`).join('')}</div><div class="rows" style="margin-top:6px"><div class="row" data-a="back"><span class="n">Ask about a place.</span></div><div class="row" data-a="x"><span class="n">Goodbye.</span></div></div>`;
-  const k = card({ title: esc(who.name), sub: esc(cap(who.trade)), cls: 'sm', body }); bind(k, acts); open(k, { name: 'farsay' }); { const last = L4[L4.length - 1]; if (last) X.hlMount?.(k, { who: who.name, lines: last.them, you: last.you }); }      // Build 12.4: Highlight
+  const ch = chips(c), follow = ch.filter(t => !FIVE_F.includes(t)).slice(0, 3), more = ch.filter(t => !FIVE_F.includes(t)).slice(3), acts = { x: () => close(), back: () => X.farAsk?.(c, i) };
+  const go = t => { const now = G.time || 0; pestN = now - pestT < 30 ? pestN + 1 : 0; pestT = now; sayM(c, i, t, Math.max(0, pestN - 4)); X.farTalk(c, i); };
+  const btn = (t, k, cls = '') => { acts[k] = () => go(t); return `<button class="${cls}" data-a="${k}">${esc(t)}</button>`; };
+  const body = `<div class="flog" style="max-height:34vh;overflow-y:auto">${log}</div><input id="farsay" type="text" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" maxlength="160" placeholder="Say something" style="display:${S.opts?.typeOpen ? '' : 'none'};width:100%;box-sizing:border-box;min-height:38px;padding:6px 10px;font:inherit;font-size:16px;border-radius:8px;border:1px solid rgba(128,128,128,.5);background:rgba(255,255,255,.9);color:#222;margin:8px 0 4px">`
+    + `<div class="chips" style="margin-top:6px">${FIVE_F.map((t, j) => btn(t, 'f' + j, 'pri')).join('')}${follow.map((t, j) => btn(t, 'u' + j, 'pri')).join('')}</div>`
+    + (more.length ? `<details style="margin-top:6px"><summary style="cursor:pointer;font-size:14px">More to ask (${more.length})</summary><div class="chips">${more.map((t, j) => btn(t, 'm' + j)).join('')}</div></details>` : '')
+    + `<div class="rows" style="margin-top:6px"><div class="row" data-a="back"><span class="n">Ask about a place.</span></div></div><div class="chips tools" style="margin-top:6px;opacity:.85"><button data-a="typ">${S.opts?.typeOpen ? 'Hide typing' : 'Type something'}</button><button data-a="x">Goodbye</button></div>`;
+  acts.typ = () => { S.opts = S.opts || {}; S.opts.typeOpen = !S.opts.typeOpen; X.farTalk(c, i); if (S.opts.typeOpen) setTimeout(() => document.getElementById('farsay')?.focus(), 0); };
+  const k = card({ title: esc(who.name), sub: esc(cap(who.trade)), cls: 'sm', body }); bind(k, acts); open(k, { name: 'farsay' });
+  { const last = L4[L4.length - 1]; if (last) { const tools = k.querySelector('.chips.tools'); X.hlMount?.(k, { who: who.name, lines: last.them, you: last.you, chips: tools }); } }
+  // places and people in what they just said can be tapped
+  let nk = 0; for (const p of k.querySelectorAll('.flog p.say')) { const tx = p.textContent, sp = farLinks(c, tx); if (!sp.length) continue; let h = '', at = 0; for (const [a, b, say, kd] of sp) { h += esc(tx.slice(at, a)) + `<a href="#" data-say="${esc(say)}" style="${LINK[kd]};text-decoration:none;font-weight:600">${esc(tx.slice(a, b))}</a>`; at = b; } p.innerHTML = h + esc(tx.slice(at)); nk += sp.length;
+    p.querySelectorAll('a[data-say]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); go(a.dataset.say); })); }
+  if (nk) { const t = document.createElement('div'); t.style.cssText = 'font-size:12px;opacity:.6;margin:4px 0 0'; t.textContent = 'Tap a marked word to ask about it.'; k.querySelector('.flog')?.after(t); }
   const lg = k.querySelector('.flog'); if (lg) lg.scrollTop = lg.scrollHeight;
-  const box = k.querySelector('#farsay'); if (box) { const send = () => { const v = box.value.trim(); if (!v) return; X.farSayTo(c, i, v); X.farTalk(c, i); setTimeout(() => document.getElementById('farsay')?.focus({ preventScroll: true }), 0); };
+  const box = k.querySelector('#farsay'); if (box) { const send = () => { const v = box.value.trim(); if (!v) return; go(v); setTimeout(() => document.getElementById('farsay')?.focus({ preventScroll: true }), 0); };
     box.addEventListener('keydown', ev => { ev.stopPropagation(); if (ev.key === 'Enter') { ev.preventDefault(); send(); } else if (ev.key === 'Escape') close(); }); box.addEventListener('keyup', ev => ev.stopPropagation()); }
   X.sfx?.('ui'); };
 X.farTalkTest = { conv, chips, tkOf };

@@ -41,7 +41,7 @@ function tick(dt) {
   const cur = playerLand(), today = dayOf(), C = clocks();
   if (cur in DONE) {
     (S.world.landsSeen = S.world.landsSeen || {})[cur] = S.world.landsSeen[cur] || today;
-    if (C[cur] != null && !fallen(cur)) { delete C[cur]; if (cur !== 'north') X.toast?.(`Back in ${LANDNAME[cur]} in time.`, 'quest'); }
+    if (C[cur] != null && !fallen(cur)) { delete C[cur]; /* Build 12.7: no 'in time' notice */ }
     for (const k in DONE) if (k !== cur && !DONE[k]() && !fallen(k) && C[k] == null) C[k] = today;
     // the north keeps its own older clock (saltend.js): keep the two in step
     if (cur === 'north') { if (S.world.westDay && !flag('necropolis')) delete S.world.westDay; } else X.leftForWest?.();
@@ -51,7 +51,7 @@ function tick(dt) {
 }
 { const t0 = X.questTick; X.questTick = dt => { t0?.(dt); tick(dt); }; }
 // the journal shows the clocks
-{ const j0 = X.workList; X.workList = () => [...(j0?.() || []), ...Object.entries(clocks()).filter(([k]) => !fallen(k)).map(([k]) => ({ name: `${LANDNAME[k]}: ${daysLeft(k)} days`, text: `While I am away, ${LANDNAME[k]} gets worse. In ${daysLeft(k)} days it will fall, unless I go back or finish what is wrong there.` }))]; }
+{ const j0 = X.workList; X.workList = () => [...(j0?.() || [])]; }      /* Build 12.7: no countdowns shown (Rod: "there shouldn't be any in game countdown"); the clocks still run */
 // ---------- the west, fallen: the gold rush ----------
 const WESTGONE = ['ruby', 'lark', 'ash', 'ketta'];
 { const w0 = X.whereOver; X.whereOver = (n, h) => flag('westRuin') && WESTGONE.includes(n.id) && !(S.followers || []).includes(n.id) ? { gone: true } : w0?.(n, h) ?? null; }

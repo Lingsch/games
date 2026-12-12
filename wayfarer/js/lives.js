@@ -318,7 +318,7 @@ export function say(e, raw, labels = []) { const n = e.npc, text = String(raw ||
   // kindness
   if (/\b(sorry|i am sorry|that is hard|that must|my condolences|thank you|thanks)\b/.test(text)) { warm(e, st, 2); return { lines: [pickBy(o === 'bitter' ? ['Hm. Thank you.', 'That is more than most say.'] : ['Thank you. I mean that.', 'It is good of you to say so.', 'You did not have to say that. I am glad you did.'], e.key, text)] }; }
   // what they know of you
-  if (/\b(about me|know of me|think of me|remember me|what did i tell)\b/.test(text)) { if (!st.said.length) return { lines: ['I know your name, and what people say. You have told me nothing of yourself.'] }; return { lines: ['You told me this:', ...st.said.map(s => `"${s}"`), T >= 55 ? 'I have not forgotten it.' : 'Whether it is true, I could not say.'] }; }
+  if (/\b(about me|know of me|think of me|remember me|what did i tell)\b/.test(text)) { if (!st.said.length) return { lines: X.aboutMe?.(e, T) || ['I know your name, and what people say. You have told me nothing of yourself.'] }; return { lines: ['You told me this:', ...st.said.map(s => `"${s}"`), T >= 55 ? 'I have not forgotten it.' : 'Whether it is true, I could not say.'] }; }
   // who, work
   if (/\b(how are you|how are things|how do you do|how have you been|how is life|hows life|how you doing|how are you doing|you well|you keeping|how goes it|how is it going)\b/.test(text) || /^(hows it going|how goes)\b/.test(text)) return howAreYou(e, L, st);
   if (/\b(who are you|your name|what are you called)\b/.test(text)) return { lines: [`${n.name}. ${n.title ? n.title + '.' : ''}`.trim(), BIG.self.a[o]] };

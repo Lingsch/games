@@ -17,133 +17,133 @@ Each of these people has one moment taken from what was already written about th
 
 ### Admiral Varga Stroud (Admiral of Saltmarrow)
 *Thirty years at sea*
-- `4_admiral.h` To a stranger: I am the Admiral. Saltmarrow stands.
+- `4_admiral.h` To a stranger: I am the Admiral. Saltmarrow stands. The sea gives and it takes, and it never tells you which it is going to do.
 - `4_admiral.p` To someone they know: Thirty years at sea. This town is still here because of decisions I made. I would like that remembered.
 - `4_admiral.d` To a friend: I burned a ship of my own once, with plague aboard, in sight of the quay. Sixty hands. The town lived. I would do it again. I say that every night, and so far it has been true every night.
 
 ### Agna Gale (The Gull and Gale)
 *The Gull and Gale*
-- `4_agna.h` To a stranger: I keep the inn at Cragwick.
+- `4_agna.h` To a stranger: I keep the inn at Cragwick. It is honest work. You can see what you did at the end of the day.
 - `4_agna.p` To someone they know: The wind comes in under every door and nobody minds. It is that sort of house.
 - `4_agna.d` To a friend: People come up here to be out of the town for a night. I do not ask why. Half of them only want somebody to bring them a hot plate and not need anything back.
 
 ### Brina Salt (The Salt Cellar)
 *The Salt Cellar*
-- `4_brina.h` To a stranger: I keep the Salt Cellar.
+- `4_brina.h` To a stranger: I keep the Salt Cellar. I was bad at it for years before I was any good. Nobody tells you that part.
 - `4_brina.p` To someone they know: I keep the Cellar, and the peace in it. Fishermen, navy and pirates drink side by side here because I tell them to.
 - `4_brina.d` To a friend: I keep a cudgel under the bar. I have used it four times. One of them did not get up for a month. They behave here because they remember that I did not look sorry.
 
 ### Captain Bess Redd (Speaks for the Free Captains)
 *The Free Captains*
-- `4_redd.h` To a stranger: I speak for the Free Captains.
+- `4_redd.h` To a stranger: I speak for the Free Captains. I still wake up some nights listening for water that is not there.
 - `4_redd.p` To someone they know: Twenty ships answer to me. I have never lost a vote or a duel.
 - `4_redd.d` To a friend: I cannot afford to lose either one, even once. That is what it is. Every morning, twenty captains look at me to see whether today is the day.
 
 ### Captain Marra Tolland (Master of the Kestrel)
 *The Kestrel*
-- `6_tolland.h` To a stranger: I am master of the Kestrel.
+- `6_tolland.h` To a stranger: I am master of the Kestrel. You never quite get the salt out of you, once it is in.
 - `6_tolland.p` To someone they know: I own one ship and owe for half of her. I have outsailed the Admiralty twice.
 - `6_tolland.d` To a friend: She is the only thing I have ever loved that did what I asked. If they take her for the debt I will burn her at the mooring first. I have the oil aboard.
 
 ### Cobb Netter (Fisherman)
 *The west pier*
-- `4_cobb.h` To a stranger: I fish off the west pier.
+- `4_cobb.h` To a stranger: I fish off the west pier. The sea gives and it takes, and it never tells you which it is going to do.
 - `4_cobb.p` To someone they know: Every day for forty years. I say I have caught the same fish nine thousand times.
 - `4_cobb.d` To a friend: I fish the pier because I will not go out in a boat. My father and both brothers did. I was called a coward at twenty. I am the only one of us who got old.
 
 ### Darro Finch (Free Captain, of a sort)
 *The small boats*
-- `4_finch.h` To a stranger: A free captain. Of a sort.
+- `4_finch.h` To a stranger: A free captain. Of a sort. The sea gives and it takes, and it never tells you which it is going to do.
 - `4_finch.p` To someone they know: I am the best small-boat sailor on this coast. Ask anyone. They will be annoyed to agree.
 - `4_finch.d` To a friend: I am charming because I found out early that nobody looks hard at a man who makes them laugh. There is not a person alive who knows where I sleep.
 
 ### Dunstan Salter (Salt and fish)
 *The salting*
-- `4_dunstan.h` To a stranger: I salt fish.
+- `4_dunstan.h` To a stranger: I salt fish. Someone taught me patiently, and I try to do the same.
 - `4_dunstan.p` To someone they know: What I salt in autumn is what this town eats in winter. I make jokes while I do it. People need those too.
 - `4_dunstan.d` To a friend: The catch is down by a third and I am the one who knows it, because I count the barrels. I have been telling jokes a great deal this year.
 
 ### Farmer Ottery (Bramblemoor)
 *The turnips*
-- `4_ottery.h` To a stranger: I farm. Between the pass and the sea.
+- `4_ottery.h` To a stranger: I farm. Between the pass and the sea. It is honest work. You can see what you did at the end of the day.
 - `4_ottery.p` To someone they know: I am the only farmer between the pass and the sea. I grow turnips, mostly out of spite.
 - `4_ottery.d` To a friend: My father said nothing would grow here and that I would come home within the year. He has been dead eleven years. I am still proving it to him.
 
 ### Gorm Anvilsea (The Anchor Forge)
 *The admiral's sword*
-- `4_gorm.h` To a stranger: I make anchors and chain.
+- `4_gorm.h` To a stranger: I make anchors and chain. Someone taught me patiently, and I try to do the same.
 - `4_gorm.p` To someone they know: I made a sword for an admiral once. I will tell you about it if you let me.
 - `4_gorm.d` To a friend: It was the only fine thing I ever made. The rest is anchors. An anchor matters more, I know that. Nobody asks to hear about an anchor.
 
 ### Harl the Lookout (Cragwick)
 *The beacon*
-- `6_harl.h` To a stranger: I watch the sea. From the tower.
+- `6_harl.h` To a stranger: I watch the sea. From the tower. Land is steadier. I miss it all the same, the moving.
 - `6_harl.p` To someone they know: I light the beacon when the dead ships come. I have lit it four times this month.
 - `6_harl.d` To a friend: The third time, I knew one of the hulls. I served on her as a boy. I lit the beacon. Then I sat down on the floor of the tower for some time.
 
 ### Lieutenant Aldo Prentice (Of the Admiralty)
 *Your orders*
-- `6_prentice.h` To a stranger: I am a lieutenant of the Admiralty.
+- `6_prentice.h` To a stranger: I am a lieutenant of the Admiralty. The Watch has its version and I have mine, and they do not meet in the middle.
 - `6_prentice.p` To someone they know: I am twenty. I follow orders well. That is what my reports say.
 - `6_prentice.d` To a friend: I was ordered to turn a boat back last month. Fishermen, from up the coast, with children aboard. I turned it back. I do not know what became of them. I have not asked, because then I would know.
 
 ### Master Halloran Wright (The Shipwrights' Hall)
 *The ships you built*
-- `4_wright.h` To a stranger: I build ships.
+- `4_wright.h` To a stranger: I build ships. It is honest work. You can see what you did at the end of the day.
 - `4_wright.p` To someone they know: Half the hulls in this harbour are mine. None of mine has sunk from a fault of the building.
 - `4_wright.d` To a friend: The Grey Lady was mine. She did not fail. She was overloaded and sent out in weather. I know that. I have been over her drawings every winter since, looking for what I missed.
 
 ### Merrin Gale (Net-mender)
 *Your husband's boat*
-- `6_merrin.h` To a stranger: I mend nets. I know every boat by its knots.
+- `6_merrin.h` To a stranger: I mend nets. I know every boat by its knots. People tell you it gets easier. It gets quieter, which is not the same thing.
 - `6_merrin.p` To someone they know: My husband's boat has not come back yet. I used to say yet.
 - `6_merrin.d` To a friend: I mend his nets with the rest. They are hanging dry in the loft, with nothing wrong with them. I take them down and I go over every knot. It is the only way left to touch something he will use.
 
 ### Mother Oona (Chapel of the Tides)
 *The sailors you buried*
-- `4_oona.h` To a stranger: I keep the Chapel of the Tides.
+- `4_oona.h` To a stranger: I keep the Chapel of the Tides. I keep my prayers short. I think they prefer it.
 - `4_oona.p` To someone they know: I have buried more sailors than anyone living. Lately some of them have not stayed buried.
 - `4_oona.d` To a friend: I said the words over each of them. I promised them rest, in the Tide's name. I was not lying. Something has made a liar of me, and of the Tide, and I intend to find out what.
 
 ### Ness Tarry (The Net Loft)
 *The list*
-- `4_ness.h` To a stranger: I run the Net Loft.
+- `4_ness.h` To a stranger: I run the Net Loft. Someone taught me patiently, and I try to do the same.
 - `4_ness.p` To someone they know: I have a list of what this village needs. You are on it now.
 - `4_ness.d` To a friend: Nobody asked me to run Gullsend. The men who did are on the Bright Mary. I picked up the list because it was lying there, and I have not been able to put it down.
 
 ### Peg Ropewalk (Rope-maker)
 *The rope-walk*
-- `4_peg.h` To a stranger: I make rope.
+- `4_peg.h` To a stranger: I make rope. My hands know it better than my head does now.
 - `4_peg.p` To someone they know: I have walked the rope-walk so long that I cannot walk any other way.
 - `4_peg.d` To a friend: Every ship lost from this harbour went down with my rope aboard. It is not the rope that fails. I know that. I test each length twice all the same.
 
 ### Rose Dapple (Keeps the harbour book)
 *The harbour book*
-- `4_rose.h` To a stranger: I keep the harbour book.
+- `4_rose.h` To a stranger: I keep the harbour book. Land is steadier. I miss it all the same, the moving.
 - `4_rose.p` To someone they know: I write down every ship that comes in, and every one that does not. The second list is longer this year.
 - `4_rose.d` To a friend: I know before the families do. A ship is a week late, then two, and I move the name across. Then I walk home past their doors.
 
 ### Siv (Of the deep, once)
 *Shellhome*
-- `5_siv.h` To a stranger: I was of the deep, once.
+- `5_siv.h` To a stranger: I was of the deep, once. I still wake up some nights listening for water that is not there.
 - `5_siv.p` To someone they know: They cast me out of Shellhome for speaking to your kind.
 - `5_siv.d` To a friend: I look north because there is an island there that you all pretend not to see. My people pretend the same. I was cast out for saying so, not for speaking to you.
 
 ### Tamsin Hook (Chandler)
 *What people owe*
-- `4_tamsin.h` To a stranger: I am the chandler.
+- `4_tamsin.h` To a stranger: I am the chandler. It is paid now, or near enough. The people I owed are not the kind who forget.
 - `4_tamsin.p` To someone they know: I sell what a ship needs. I remember what you owe, to the copper.
 - `4_tamsin.d` To a friend: Half this town sails on my credit. When a boat does not come back, the debt goes down with it. I am owed more by the dead than the living. I still give credit. I do not know what else a chandler is for.
 
 ### Tolly Brine (Gullsend)
 *Gullsend*
-- `6_tolly.h` To a stranger: I have lived in Gullsend all my life.
+- `6_tolly.h` To a stranger: I have lived in Gullsend all my life. The sea gives and it takes, and it never tells you which it is going to do.
 - `6_tolly.p` To someone they know: I have seen every kind of weather here, and complained of all of it.
 - `6_tolly.d` To a friend: I complain because it is the only thing I am asked for now. My wife used to tell me to stop. The house is very quiet.
 
 ### Widow Pruitt (Gullsend)
 *What you saw on the beach*
-- `6_pruitt.h` To a stranger: I have not been sleeping.
+- `6_pruitt.h` To a stranger: I have not been sleeping. I still set out one cup too many some mornings, before I remember.
 - `6_pruitt.p` To someone they know: My husband went out on the Bright Mary. Last month I saw him on the beach at night, walking up out of the water.
 - `6_pruitt.d` To a friend: He looked at the house. He knew it. I had the door barred, and I did not open it. Thirty years married, and I did not open the door.
 

@@ -17,61 +17,61 @@ Each of these people has one moment taken from what was already written about th
 
 ### Baron Silas Crane (The Combine)
 *The Red Reach*
-- `4_crane.h` To a stranger: I own the Combine.
+- `4_crane.h` To a stranger: I own the Combine. Money is the easy part of a debt. The rest of it takes longer to settle.
 - `4_crane.p` To someone they know: I own the water, the mine and the wagons. I bought the Red Reach from nobody, which is the best kind of seller.
 - `4_crane.d` To a friend: There were people here. I am aware of that. If I had not taken it, a worse man would have, and there would be no town. I have repeated that often enough that I no longer hear it.
 
 ### Brann Coldiron (Smith)
 *The metal from the deep shaft*
-- `4_brann.h` To a stranger: I am the smith here.
+- `4_brann.h` To a stranger: I am the smith here. Someone taught me patiently, and I try to do the same.
 - `4_brann.p` To someone they know: I shoe the Combine's mules and mend its crossbows. The metal from the deep shaft, I would rather not handle.
 - `4_brann.d` To a friend: It does not cool as it should. I left a bar of it on the anvil overnight and it was warm in the morning. And the hammer marks were gone. I have told Crane. He pays me more to keep working it.
 
 ### Deputy Lyle Pask (Combine deputy)
 *The badge*
-- `4_pask.h` To a stranger: I am a deputy.
+- `4_pask.h` To a stranger: I am a deputy. I paid for it, one way and another. I am still paying for some of it.
 - `4_pask.p` To someone they know: I bought this badge from the Combine for a month's pay. In Ironwater it is the law.
 - `4_pask.d` To a friend: Before the badge I was the one who got moved along. From every porch in this town. I know what I am now. I would still rather be this than that.
 
 ### Dora Wicks (The Dry Well)
 *The Dry Well*
-- `4_dora.h` To a stranger: I run the Dry Well.
+- `4_dora.h` To a stranger: I run the Dry Well. My hands know it better than my head does now.
 - `4_dora.p` To someone they know: The only water in Ironwater, and the only beer. I charge more for the water.
 - `4_dora.d` To a friend: The Combine sets what I pay for the water. I set what I charge, and I am hated for it. Crane drinks here free. He has never once been spat at in the street.
 
 ### Hix Morrow (General store)
 *The Combine's prices*
-- `4_hix.h` To a stranger: I keep the store.
+- `4_hix.h` To a stranger: I keep the store. Money is the easy part of a debt. The rest of it takes longer to settle.
 - `4_hix.p` To someone they know: I sell at the Combine's price and I complain of it to everyone who buys.
 - `4_hix.d` To a friend: Complaining is what I do in place of anything. My father kept a store here when it was his own. I sold them the name for a debt. Every day I stand behind his counter and charge his neighbours double.
 
 ### Ketta (Hollowfolk scout)
 *The lift*
-- `6_ketta.h` To a stranger: I watch the lift.
+- `6_ketta.h` To a stranger: I watch the lift. You get used to sleeping where you stop. You never quite get used to leaving.
 - `6_ketta.p` To someone they know: I have watched it three years. Nothing ever came up it before you.
 - `6_ketta.d` To a friend: It is the post they give to someone they do not need elsewhere. I knew that when I took it. I watched it properly anyway. And then you came up, and I had no idea what I was meant to do.
 
 ### Lark Vossel (Red Mesa rider)
 *Riding for Ruby*
-- `4_lark.h` To a stranger: I ride for Ruby Carn.
+- `4_lark.h` To a stranger: I ride for Ruby Carn. I do not walk the roads alone after dark. Not since.
 - `4_lark.p` To someone they know: So does my brother Jem. I am better at it than I let on.
 - `4_lark.d` To a friend: I let him think he is the better rider. He needs it and I do not. Some day that is going to get one of us killed, and I do not know how to stop now.
 
 ### Mother Ash (Speaks for the Hollowfolk)
 *Leaving the Vale*
-- `3_ash.h` To a stranger: I speak for the Hollowfolk.
+- `3_ash.h` To a stranger: I speak for the Hollowfolk. You get used to sleeping where you stop. You never quite get used to leaving.
 - `3_ash.p` To someone they know: I led us out of the Vale forty years ago, when the Vale had no use for us.
 - `3_ash.d` To a friend: A third of us died on the way. I chose the road. I know what is buried in the Reach because we buried some of our own beside it, and I will not have either dug up.
 
 ### Ruby Carn (Red Mesa)
 *The wagons*
-- `4_ruby.h` To a stranger: I ride at Red Mesa.
+- `4_ruby.h` To a stranger: I ride at Red Mesa. I do not walk the roads alone after dark. Not since.
 - `4_ruby.p` To someone they know: I rob the Combine's wagons and give some of it away. That makes me a hero to people who have not met me.
 - `4_ruby.d` To a friend: I keep most of it. I mean to buy my way out of this country before I am hanged in it. The people who cheer me would not, if they knew the sum I have put by.
 
 ### Sheriff Cole Vantry (Sheriff of Ironwater)
 *Who pays the sheriff*
-- `4_vantry.h` To a stranger: I am the sheriff.
+- `4_vantry.h` To a stranger: I am the sheriff. I keep to the right side of things now. Mostly because I know what the other side costs.
 - `4_vantry.p` To someone they know: The Combine pays me and the town fears me. Here that comes to the same thing.
 - `4_vantry.d` To a friend: I was a good lawman, in another territory. It got my deputy killed and a guilty man acquitted. Out here I keep the peace the way the money wants, and nobody dies who was not going to.
 

@@ -199,7 +199,7 @@ In the order it sits in the code, file by file.
 - `farmap·ef8d08` green: The Overgrowth
 - `farmap·8ccf06`: 800 ${Math.max(18, W / 30)}px system-ui, sans-serif
 - `farmap·cdc2d3`: <b>${RNAME[far.worldRav]}</b> has the whole world, at your word. Lands with one of your societies are only afraid. Any envoy will take "Call it home".
-- `farmap·e546f9`: }, one more land every ${f.pace || 6} days${f.held ? 
+- `farmap·db7004`: }, and still spreading${f.held ? 
 - `farmap·97efdb`: No front is moving. The four lands have held, or nobody has lost one yet. Enjoy the map while it is all one colour scheme.
 - `farmap·6e9be8` afraid: afraid: the front is next door
 - `farmap·a7cd4f` battle: the front is here

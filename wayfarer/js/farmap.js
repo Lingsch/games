@@ -63,7 +63,7 @@ function star(g, x, y, r) { g.beginPath(); for (let i = 0; i < 10; i++) { const 
 export function frontsSay() { const far = FS(), fr = far.fronts || {}, out = [], n = nOf();
   if (far.worldRav) out.push(`<b>${RNAME[far.worldRav]}</b> has the whole world, at your word. Lands with one of your societies are only afraid. Any envoy will take "Call it home".`);
   for (const dir of ['north', 'east', 'south', 'west']) { const f = fr[dir], k = RKEY[dir]; if (!f) continue; const reach = Math.floor((dayNow() - f.day) / (f.pace || 6)) + 1 - (f.held || 0), r = Math.max(0, Math.min(reach, n / 2));
-    out.push(`<b style="color:${RCOL[k][1]};-webkit-text-stroke:.4px #222">■</b> <b>${RNAME[k]}</b>, ${dir}: ${r <= 0 ? 'pushed back to where it started' : r >= n / 2 ? 'has gone as far as there is to go' : `fighting ${r} land${r === 1 ? '' : 's'} out`}, one more land every ${f.pace || 6} days${f.held ? `. You have set it back ${f.held}` : ''}.`); }
+    out.push(`<b style="color:${RCOL[k][1]};-webkit-text-stroke:.4px #222">■</b> <b>${RNAME[k]}</b>, ${dir}: ${r <= 0 ? 'pushed back to where it started' : r >= n / 2 ? 'has gone as far as there is to go' : `fighting ${r} land${r === 1 ? '' : 's'} out`}, and still spreading${f.held ? `. You have set it back ${f.held}` : ''}.`); }
   if (!out.length) out.push('No front is moving. The four lands have held, or nobody has lost one yet. Enjoy the map while it is all one colour scheme.');
   return out; }
 const ST_SAY = { whole: 'untouched', afraid: 'afraid: the front is next door', battle: 'the front is here', ruined: 'taken' };

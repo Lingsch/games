@@ -64,6 +64,24 @@ const GOSSIP = { '1a': 'lost their family in a fire as a child', '1b': 'grew up 
   '5a': 'buried a husband or a wife', '5c': 'was sold out by a friend', '5d': 'buried a child', '5e': 'lost everything they had in one year', '5f': 'saw something on the road they will not talk about', '5g': 'was told their future by a stranger on the road', '5h': 'has lost their faith' };
 const told = () => { const out = new Set(); for (const k in S.npc) for (const id in S.npc[k]?.life?.me || {}) out.add(id); return [...out]; };
 { const r0 = X.rumor; X.rumor = () => { const t = told().filter(id => GOSSIP[id]); if (t.length && Math.random() < .14) { const id = t[(Math.random() * t.length) | 0]; return `They say the newcomer, ${S.name}, ${GOSSIP[id]}. ${['I would not ask them about it.', 'People are kinder to them since.', 'You would not think it to look at them.'][(Math.random() * 3) | 0]}`; } return r0?.(); }; }
+// Build 12.8: "What do you know about me?" from someone you have told nothing: what they make of your people, and what
+// is going round about you (what you have told anyone, as gossip). Each people is seen differently. Officials and
+// anyone who does not trust you keep the gossip to themselves.
+const SEEN = {
+  human: ['You are a stranger here. Most people arrive with a reason, and I have not heard yours.', 'You came up the Kingsroad like everyone else. That is the whole of what I know, and I do not mind.', 'Nobody here knows your family, which is either a fresh start or something you are running from.'],
+  grael: ['You are stone-born. People here have not had many of your kind through, and they watch you because of it.', 'The Grael I have known kept their word and kept their temper. I am waiting to see which of those you are.', 'There is fire in your chest and the old folk here remember what fire did in the war. Do not take the looks to heart.'],
+  varr: ['You have the horns. Some here remember what the druids bred your people for, and not all of them have forgiven it.', 'The Varr I have met were plain-spoken and quick to take offence. You seem the first, so far.', 'Children here will stare at the horns. Their parents stare too, they are only better at hiding it.'],
+  sallow: ['You are Sallow. Some people here will not sit at a table with you. I am not one of them, but I know who is.', 'The Sallow were thralls once, and people remember whose. That is not your fault, and they will treat you as if it were.', 'You look like someone who has been told to leave a lot of places. You can stay here, as far as I am concerned.'],
+};
+const told2 = () => { const out = new Set(); for (const k in S.npc) for (const id in S.npc[k]?.life?.me || {}) out.add(id); return [...out]; };
+const hS2 = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+X.aboutMe = (e, T = 50) => { const pool = SEEN[S.people] || SEEN.human, lines = [pool[hS2(e.key) % pool.length]];
+  const official = !!(e.npc?.guard || /warden|watch|captain|clerk|priest|mayor|teller|lieutenant|admiral/i.test(e.npc?.title || e.npc?.name || ''));
+  const t = told2().filter(id => GOSSIP[id]); if (t.length && T >= (official ? 55 : 30)) { const id = t[hS2(e.key + 'g') % t.length]; lines.push(`People say you ${GOSSIP[id]}. ${T >= 55 ? 'I do not hold it against you.' : 'I do not know if that is true.'}`); }
+  else if (t.length) lines.push(official ? 'Anything else is talk, and I do not repeat talk.' : 'I have heard things. I keep them to myself until I know you better.');
+  else lines.push('You have told me nothing of yourself, and nobody else has anything to tell.');
+  return lines; };
+X.aboutMeTest = { SEEN };
 const NOTICE = [
   [/Keeper of|Temple|Chapel|Priest|Sister|Brother|Choir/, { '1c': 'You stand like someone who was brought up in a temple. The sisters teach that, without meaning to.', '3g': 'You bow your head like someone who once took vows. I will not ask what happened.', '5h': 'You stay near the door, the way people do who used to believe.' }],
   [/Watch|Gate|Captain|Company|Armory|Sheriff|Deputy/, { '1h': 'You watch a room like someone who grew up in an army camp. Back to the wall, eyes on the door.', '3f': 'You were in the war. I can always tell. It is in how people stand when a door bangs.' }],
