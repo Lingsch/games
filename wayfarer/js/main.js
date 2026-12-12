@@ -105,7 +105,7 @@ import './talkview.js';
 import './jmarks.js';
 import './lifemore.js';
 import './cursor.js';
-import './topics.js'; import './lorevoice.js';
+import './topics.js'; import './lorevoice.js'; import './lorevoice2.js';
 import './farfind.js';
 import './bow2.js';
 import './ruin.js';

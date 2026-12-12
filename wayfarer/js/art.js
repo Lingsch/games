@@ -104,9 +104,12 @@ function wheelSlot(cell) { const w = cell.millWheel, mill = BUILDINGS.mill; if (
 const R2 = (lx, lz, yaw) => { const s = Math.sin(yaw), c = Math.cos(yaw); return [lx * c + lz * s, -lx * s + lz * c]; };
 function clearAt(cell, x, z, r, near) {
   const q = { x, z }; if (cell.col.resolve(q, r)) return false;
+  for (const o of cell._artAt || []) if (Math.hypot(o.x - x, o.z - z) < o.r + r + 2.4) return false;      // two groups never share ground, and keep a walk between them
   for (const o of cell.objs) if (Math.hypot(o.x - x, o.z - z) < (o.kind === 'door' ? 3.6 : 2.2) + r * .5) return false;
   for (const b of near) { const [lx, lz] = R2(x - b.x, z - b.z, -(b.yaw || 0)); if (Math.abs(lx) < b.w / 2 + r + .8 && Math.abs(lz) < b.d / 2 + r + (lz > 0 ? 2.2 : .8)) return false; }
   for (const k of cell.brk || []) if (Math.hypot(k.x - x, k.z - z) < 1.6 + r) return false;
+  if (cell.outdoor) for (const k of X.wreckTest?.BR || []) if (!k.gone && Math.hypot(k.x - x, k.z - z) < (k.r || 1) + r + 1.2) return false;      // hay bales, lines, sheds
+  for (const k of cell.pots || []) if (Math.hypot(k.x - x, k.z - z) < r + .9) return false;
   if (roadDist && cell.outdoor && (roadDist(x, z) ?? 99) < 2.2 + r) return false;
   const y0 = cell.hgt(x, z); if (y0 < .7) return false;
   for (const [dx, dz] of [[r, 0], [-r, 0], [0, r], [0, -r]]) if (Math.abs(cell.hgt(x + dx, z + dz) - y0) > .45) return false;
@@ -125,6 +128,8 @@ function spotNearBuilding(cell, b, rad) { const near = Object.values(BUILDINGS).
   const W = b.w / 2 + rad + 1.4, D = b.d / 2 + rad + 1.4;
   const tries = [[0, -D], [-W, -b.d * .2], [W, -b.d * .2], [-W, b.d * .2], [W, b.d * .2], [-b.w * .3, -D], [b.w * .3, -D], [-W - 1.2, 0], [W + 1.2, 0], [0, -D - 1.5], [-W, b.d / 2 + rad + 1.2], [W, b.d / 2 + rad + 1.2], [-W - 2.5, -b.d * .3], [W + 2.5, -b.d * .3], [-b.w * .3, -D - 2.5], [b.w * .3, -D - 2.5], [-W - 2.5, b.d * .3], [W + 2.5, b.d * .3]];
   for (const [lx, lz] of tries) { const [ox, oz] = R2(lx, lz, b.yaw || 0), x = b.x + ox, z = b.z + oz; if (clearAt(cell, x, z, rad, near)) return { x, z, yaw: (b.yaw || 0) + (lz < -b.d / 2 ? Math.PI : lx < 0 ? -Math.PI / 2 : lx > 0 ? Math.PI / 2 : 0) }; }
+  for (const out of [1.5, 3, 4.5, 6]) for (let i = 0; i < 16; i++) { const a = (b.yaw || 0) + Math.PI + i / 16 * Math.PI * 2, R = Math.max(W, D) + out, x = b.x + Math.sin(a) * R, z = b.z + Math.cos(a) * R;      // then all the way round, further out
+    if (clearAt(cell, x, z, rad, near)) return { x, z, yaw: a + Math.PI }; }
   return null; }
 function spotInFlat(cell, f, rad) { const near = Object.values(BUILDINGS).filter(o => o.w && Math.hypot(o.x - f.x, o.z - f.z) < f.r + 30);
   for (const k of [.5, .65, .35, .8]) for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2 + .4, x = f.x + Math.sin(a) * f.r * k, z = f.z + Math.cos(a) * f.r * k;
@@ -137,7 +142,7 @@ function propSlot(cell, it) {
   const s = { key: it.f, cell, x: it.x, z: it.z, holder, files: [it.f], col, hide: () => {}, skip: () => false };
   SLOTS.add(s); return s; }
 const PLACED = [];
-function setGroup(cell, g, spot) { if (!spot) { SKIPPED.push(g.site + (g.yard ? ' ' + g.yard : '')); return; }
+function setGroup(cell, g, spot, rad = 2) { if (!spot) { SKIPPED.push(g.site + (g.yard ? ' ' + g.yard : '')); return; } (cell._artAt = cell._artAt || []).push({ x: spot.x, z: spot.z, r: rad });
   for (const it of place(cell, g, spot, spot.yaw)) { propSlot(cell, it); PLACED.push([g.site, it.f, +it.x.toFixed(1), +it.z.toFixed(1)]); } }
 
 // market goods sit on the stalls that are already there, one display to a stall (Mabel's bread stall keeps its loaves)
@@ -155,8 +160,8 @@ function setupVale(cell) {
   try { markets(cell); } catch (e) { SKIPPED.push('markets: ' + e.message); }
   for (const g of ART_G) {
     if (g.k !== 'court' && g.k !== 'yard') continue; const [t, id] = g.host.split(':'), rad = g.items.length === 1 ? 1.6 : 2.3;
-    if (t === 'b') { const b = BUILDINGS[id]; setGroup(cell, g, b ? spotNearBuilding(cell, b, rad) : null); }
-    else { const f = flat(id); setGroup(cell, g, f ? spotInFlat(cell, f, rad) : null); }
+    if (t === 'b') { let at = null; for (const k of id.split('|')) { const b = BUILDINGS[k]; if (b && (at = spotNearBuilding(cell, b, rad))) break; } setGroup(cell, g, at, rad); }      // the first house of the list with clear ground
+    else { const f = flat(id); setGroup(cell, g, f ? spotInFlat(cell, f, rad) : null, rad); }
   }
 }
 // the market square at the middle of every Far Lands capital keeps its trades
