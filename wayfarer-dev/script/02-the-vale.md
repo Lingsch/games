@@ -5525,7 +5525,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `talk3·7067e1` name: The way to ${d.name}
 - `talk3·a6ed29` text: The way to ${d.name}, as I was told it
 
-### talk4.js (209 lines)
+### talk4.js (208 lines)
 - `talk4·1573f9`:  got a brush-off. Follow-ups failed (
 - `talk4·e53645` what: A hill north of the graveyard, hollowed out long ago and filled with the old dead: bones from graves that were full, stacked in rooms under the earth. There is a door in the hillside with the seal of the Four on it.
 - `talk4·de4f64`: Somebody broke the seal on it, and what was kept in there is not keeping still any more. The Watch is turning people back at the road. I would do as they say.
@@ -5723,7 +5723,6 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `talk4·a3f845` say: f:what is on your mind
 - `talk4·1fd839` t: What happened then?
 - `talk4·e59b6d` say: f:what happened then
-- `talk4·c86a27` t: What is ${w}?
 - `talk4·544d0a` say: f:what is ${p.words[0]}
 - `talk4·184a06` t: What happened at ${w}?
 - `talk4·a77ecf` say: f:what happened at ${p.words[0]}

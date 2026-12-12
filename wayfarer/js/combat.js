@@ -147,7 +147,7 @@ function startSwing(p, power) {
   const list = MOVES[mk]; let mv;
   if (power) mv = CHARGED[mk]; else if (!p.grounded && !p.swim && !p.glide) { mv = PLUNGE; p.vy = Math.min(p.vy, -11); p.comboT = 0; }
   else if (!(p.comboT > 0) && G.input.sprint && (p.an?.speed || 0) > 5.5) mv = DASHES[mk] || DASH;
-  else { p.combo = p.comboT > 0 ? ((p.combo || 0) + 1) % list.length : 0; mv = list[p.combo]; }
+  else { p.combo = p.comboT > 0 ? ((p.combo || 0) + 1) % list.length : 0; if (!(p.combo >= 0)) p.combo = 0; mv = list[p.combo]; }      /* Build 13.3: a held finisher left combo at -2, which crashed the next swing */
   p.st = Math.max(0, p.st - cost); if (!p.act) faceFoe(p);
   p.act = { name: mv.n, t: 0, dur: (power ? .8 : .45) * mv.dur / sp * (weak ? 1.3 : 1), hitU: HITU[mv.n] ?? (power ? .56 : .5), kind: power ? 'power' : 'light', weak, slow: .45, swing: true, mv, yaw0: p.yaw, hits: mv.multi ? mv.multi.slice() : null };
   p.comboT = mv.fin ? 0 : 1.1; if (mv.fin) p.combo = -1; X.sfx?.('swing'); if (mv.fin || power) X.sfx?.('swing');
@@ -188,7 +188,7 @@ export function playerCombat(dt) {
     if (I.atk && free) { if (S.sheathed && I.atkDown) X.sheath?.(true); if (!ammo) { if (I.atkDown) X.toast?.('No arrows.', 'warn'); } else { p.aim = Math.min(1, (p.aim || 0) + dt * 1.15 * w.spd * (R.hasPerk('archery', 1) ? 1.2 : 1)); p.yaw += angDiff(p.yaw, G.lockOn ? Math.atan2(G.lockOn.x - p.x, G.lockOn.z - p.z) : G.camYaw + Math.PI) * Math.min(1, dt * 18); X.bowTick?.(p, dt, I, true); } }
     else { if (p.aim > 0) { const rel = X.bowRelease?.(p) || {}; if (p.aim > .2 && ammo) { R.removeItem(ammo, 1); shoot(p, p.aim, ammo, null, rel); p.act = { name: 'loose', t: 0, dur: .3, hitU: 2 }; } p.aim = 0; } else X.bowTick?.(p, dt, I, false); } }
   else { p.aim = 0; if (I.atkDown && (free || (p.act?.swing && p.act.t / p.act.dur > .55)) && !p.swim && !(p.stun > 0)) { p.act = null; startSwing(p, false); }
-    else if (p.act?.kind === 'light' && I.atk && !p.act.done && p.act.t > .15 && p.act.t < p.act.dur * p.act.hitU && p.st > 12 && !I.atkDown) { const c = p.combo; p.act = null; p.comboT = 1; p.combo = c - 1; startSwing(p, true); } }
+    else if (p.act?.kind === 'light' && I.atk && !p.act.done && p.act.t > .15 && p.act.t < p.act.dur * p.act.hitU && p.st > 12 && !I.atkDown) { const c = p.combo; p.act = null; p.comboT = 1; p.combo = Math.max(0, c - 1); startSwing(p, true); } }
   if (I.cast && free) castSpell(S.spell);
   if (I.roll && free && p.grounded && p.st > 12) { p.st -= R.hasPerk('acrobatics', 1) ? 9 : 14;
     // which way: with a foe locked (or one close and after you), back on the stick is a backflip and sideways is a side-hop; anything else is the old roll
