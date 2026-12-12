@@ -3420,6 +3420,10 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `economy·b1eede` lines: It is yours. Come and ask for your money. I will not bring it round.
 - `economy·21b457`: ${owed(k)} coin since you last asked.
 
+### errlog.js (2 lines)
+- `errlog·9cfcfe`: check the log
+- `errlog·12bc17`: Something went wrong. It has been noted in your save, so Claude can see it if you say "check the log".
+
 ### everyday.js (23 lines)
 - `everyday·1f0dc4`: Somebody is sitting there.
 - `everyday·a6a99c`: A proper sit-down meal. You feel the better for it.
@@ -5841,7 +5845,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 ### throwstick.js (1 lines)
 - `throwstick·c26f81`: Not from there.
 
-### topics.js (37 lines)
+### topics.js (138 lines)
 - `topics·f1132a` a: The South Gate is the way in from the Kingsroad. Everyone who comes up from the south passes me, and I look at every one of them. Most are farmers. Some are not.
 - `topics·aee017` t: I have had the South Gate eleven years. They put the new ones on the north gate, where nothing happens, and the ones they trust on the south. I tell myself that.
 - `topics·d8b458` a: Three gates: south, east and north. The south sees the most traffic and the most trouble. We close them at dark and open them at first light, and anyone who wants in between has to give the Watch a reason.
@@ -5855,14 +5859,44 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `topics·8c415f` t: I believed him for a long time. I joined the Watch to prove him right. Some days I think I have. Most days I think I am still standing at the same gate he would have stood at, waiting to be noticed.
 - `topics·44cc2a` a: Trouble here is mostly drink, debts and boundary stones. The rest comes up the road from somewhere else. If it is the second kind, come and find us before you deal with it yourself.
 - `topics·1cd209` a: We will. It is a small town, and we know every way out of it. People who think they can hide here learn otherwise in a day or two.
-- `topics·c8e377` a: The Kingsroad was built for the old kings' armies, which is why it is straighter than it needs to be. It runs from the north pass to the coast road, with Halwick in the middle of it.
-- `topics·02dddc` a: There was a toll on every cart that came through, back when there was a king to pay it to. The toll house is the Watch-house now. My grandmother remembered paying it, and she never forgave the king for it.
-- `topics·fe7218` a: It is true. You cannot buy a loaf here without three people knowing what kind. It means nobody goes hungry without someone noticing. It also means nobody can keep a secret for long.
-- `topics·167e73` a: Strangers say it as if it were a kindness, that everybody knows everybody. Sometimes it is. Sometimes it is just everybody knowing what you did, for the rest of your life.
-- `topics·0a8714` a: The old granary stood behind the square. It burned nine years ago, at the start of winter, with the whole year's grain in it. Nobody ever said how it started. That winter was hard on everyone.
+- `topics·840ed1`: The Kingsroad is ours from the north pass to the first milestone south. Straight, wide, and easy to watch. The old kings built it for marching, and it shows.
+- `topics·7e124c`: My father helped mend the Kingsroad when the frost broke it up. He said the old stones went down further than a man is tall. Kings built things to last. Then they did not.
+- `topics·49eb94`: Every cart I have ever unloaded came up the Kingsroad. When it is good, business is good. When the wolves are on it, I eat my own stock.
+- `topics·e940d1`: The Kingsroad was built for the old kings' armies, which is why it is straighter than it needs to be. It runs from the north pass to the coast road, with Halwick in the middle of it.
+- `topics·492b04`: The toll house is our Watch-house now. Some of the old ledgers are still in the cellar. Half the names in them have descendants in town, and none of them have forgotten what their grandfathers paid.
+- `topics·439983`: A copper a wheel. My mother paid it every week of her life and cursed the king every time. When the kings went, she went and danced on the toll house steps. I was six.
+- `topics·629b5f`: There was a toll on every cart, back when there was a king to pay it to. If anyone tries that again, the whole market will be at the gate.
+- `topics·02dddc`: There was a toll on every cart that came through, back when there was a king to pay it to. The toll house is the Watch-house now. My grandmother remembered paying it, and she never forgave the king for it.
+- `topics·ac83ee`: It helps us. I can tell you who is out of their own street after dark in this town without asking. It also means nobody ever believes we did not already know.
+- `topics·1b1fd1`: Everybody knows everybody, and everybody knows everybody's sins. It makes my work easier and harder at the same time. Nobody confesses anything I do not already know.
+- `topics·9f65d8`: It is true! My mum knows if I go anywhere. I do not know how. I think the birds tell her.
+- `topics·fe7218`: It is true. You cannot buy a loaf here without three people knowing what kind. It means nobody goes hungry without someone noticing. It also means nobody can keep a secret for long.
+- `topics·bbb4cf`: It is a kindness when you are lost. It is less of one when you are the one being talked about. I have been both.
+- `topics·d42c28`: It can be a kindness. It can be a cage. Most things in a small town are both, depending on the day.
+- `topics·167e73`: Strangers say it as if it were a kindness, that everybody knows everybody. Sometimes it is. Sometimes it is just everybody knowing what you did, for the rest of your life.
+- `topics·6900af`: The granary fire was before my time on the Watch. The report says a lamp. The report was written by a man who owed money to the grain merchant. I have read it. I do not like it.
+- `topics·d7768f`: We buried four that winter, and fed half the town from the temple stores until the thaw. The Four were kind to us that year, in the end. It did not feel like it at the time.
+- `topics·70ea90`: I saw it go up. The whole sky over the square was orange, and the smell was bread, burning bread, for three days. I cannot stand the smell of toast to this day.
+- `topics·2821b6`: It burned down before I was born. My dad says the whole sky went orange. There is just grass there now, and you are not supposed to dig.
+- `topics·a8ce4d`: The old granary held the whole winter's grain. It went up in a night, and grain cost four times as much till spring. Some people made a lot of money that winter. Funny, that.
+- `topics·075755`: The old granary stood behind the square. It burned nine years ago, at the start of winter, with the whole year's grain in it. Nobody ever said how it started. That winter was hard on everyone.
 - `topics·6668f9` t: People say it was a lamp knocked over. I have heard it said it was not, and who was owed money by whom. I would not repeat the names. Some of them are still here.
-- `topics·ba2ddb` a: Four people died bringing sacks out. They went back in for one more each, and the roof came down. There is a stone for them in the temple yard. People still leave bread on it in winter.
-- `topics·9a4b3e` a: Marta named it, after a story the Warden does not like told. Ask Wick for the story, if you want it. Do not ask the Warden.
+- `topics·3c8edf`: Four. Two of them were Watch. They went back in for one more sack each, because that is what we do, and the roof came down. Their names are on the board in the Watch-house.
+- `topics·57deb4`: There is a stone for them in the temple yard. I say their names on the anniversary. People leave bread on it in winter. I let them.
+- `topics·b021f7`: I knew all four. One of them owed me money and I never asked his widow for it. I think about that more than I should.
+- `topics·ba2ddb`: Four people died bringing sacks out. They went back in for one more each, and the roof came down. There is a stone for them in the temple yard. People still leave bread on it in winter.
+- `topics·62121b` marta: I named it, and I know why, and the Warden knows why. That makes two of us, and I would like to keep it at two. Wick will tell you his version. His is wrong, and funnier.
+- `topics·88560e` wick: Sit down. It was twenty years back, when the Warden was a sergeant with more hair and less sense, and there was a cat in the cellar of what was then the Copper Kettle. Ask me the rest when I have had a drink. You are buying.
+- `topics·9a4516`: The Warden has an opinion about that name and you will not hear it from me. Ask Marta. Then ask Wick. Their stories do not agree, and the Warden's does not agree with either.
+- `topics·88ba85`: There is a story behind it that the Warden would rather was not told. I am on the Warden's side of that, for now.
+- `topics·cb1b9a`: Marta named it after a story the Warden would rather was forgotten. I will not repeat it. A name is a small thing to carry a grudge in, but people manage.
+- `topics·5c6c5f`: I was there the night it got its name. There was a cat, there was a Watch captain who was not yet Warden, and there was a great deal of ale. That is all I will say while she is alive.
+- `topics·c73ced`: Ask Wick. He tells it best, and he tells it loudest, and he tells it wrong in all the places that matter.
+- `topics·a4b6fa`: It is because of a cat! A wrong one. Nobody will tell me what it did. I think it bit the Warden.
+- `topics·ffe640`: Marta named it to annoy the Warden, and it has worked for twenty years. Good for business. Everyone comes in once just to ask.
+- `topics·bfd7ca`: Something about a cat and the Warden, years back. Marta will not say, and I have stopped asking. She gives you a look.
+- `topics·9a4b3e`: Marta named it, after a story the Warden does not like told. Ask Wick for the story, if you want it. Do not ask the Warden.
+- `topics·6aaa9f`: It was named for a cat, and the cat was in the wrong place, and the Warden was there. That is how I heard it. The rest depends on who is telling it.
 - `topics·8626f0` a: The Ferris family had the big house down by the mill. Her father borrowed against it from Mott and Nephew to buy into a cart business, and the business went under in a year. The bank took the house.
 - `topics·6b116f` t: Ferris was twelve. She watched them carry the furniture out. She has never borrowed so much as a copper since, and she will not let anyone in the Watch run a tab at the Wrong Cat. Now you know why.
 - `topics·30cc4a` a: Her mother went back to her own people in the Thornwild after the house went. Her father stayed, and drank, and died. Ferris stayed too. She joined the Watch the year she was old enough.
@@ -5877,7 +5911,78 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `topics·d34993` a: A prayer should be the length of a breath. If you need more than that, you are telling the Four something they already know.
 - `topics·8467cf` a: The Four, I mean. I have never had an answer in words, so I go by what seems to work. Short prayers seem to work.
 - `topics·d61220` a: The sick to sit with, the dead to bury properly, the Law to read aloud on the first of every month whether anyone comes or not. Usually three people come. One of them is asleep.
-- `topics·8f3bd7` a: Past the hour honest people are in bed. The Watch does its rounds every hour now, after dark. You would do well to be indoors before the next one.
+- `topics·b2feae`: It is late, and I am on until the next bell. The Watch walks every hour after dark now. If you are out, walk where we can see you.
+- `topics·56aeee`: It is late. The Four do not sleep, but their servants have to. Say what you came to say.
+- `topics·4cb1cb`: It is late, and I am old, and those two things are not friends. Be quick.
+- `topics·8f3bd7`: Past the hour honest people are in bed. The Watch does its rounds every hour now, after dark. You would do well to be indoors before the next one.
+- `topics·2f92ba` navy: The Admiral holds Saltmarrow the way she holds a ship: one hand on the wheel and one on the rope. Disobey her once and you find out which hand.
+- `topics·9d9b3c`: Admiral Stroud has not lost a ship in fourteen years. She has hanged three captains who might have. Draw your own sums.
+- `topics·607906` salt: The Admiral keeps the dead off the quay and the price of salt where she wants it. We are grateful for the first.
+- `topics·c2cebb`: She is hard. Nobody says cruel where a marine can hear it.
+- `topics·842928` pirates: Varga Stroud was a Free Captain once, before she found a flag she liked better. Ask her about the Redwater sometime. Then run.
+- `topics·fd179a` navy: The Admiralty is the grey building at the top of the terraces. Orders come down from it. Nothing goes back up except reports.
+- `topics·176ee1` salt: The Admiralty sits at the top of the town and looks down on the rest of us. On purpose, I think.
+- `topics·f7839a` navy: Every hull that ties up on the quay is searched, every cargo is written down, and every captain swears to the Admiral before he sells a fish.
+- `topics·160ba2` salt: The harbour feeds the town. When the fog sits on it for a week, nobody eats well. When the drowned come up it, nobody sleeps.
+- `topics·48ddb2`: Rose Dapple keeps the harbour book. If a boat came in, she knows when and what it carried. She knows a great deal else besides.
+- `topics·f304c5` pirates: A good harbour, badly run. Too many marines and not enough rum.
+- `topics·689a55` navy: The fog comes in off the sea most evenings. The drowned come in with it. We light the lamps on the sea wall and we count heads at dawn.
+- `topics·8131f7` salt: My grandmother said the fog was the sea breathing out. These days it breathes out the dead.
+- `topics·588904`: Do not go down to the shingle in fog. Whatever you hear calling, it is not your mother.
+- `topics·8f03ca` navy: Sailors who went down, walking back up the beach. They do not stop when you cut them. Fire stops them. Salt slows them.
+- `topics·26452a` salt: Some of them we knew. That is the worst of it. You see a face you buried at sea, and it does not know you.
+- `topics·0789f0` pirates: The Gravelord takes the drowned. Every one of them is a sailor somebody owed money to. That is how I think of it.
+- `topics·448510` navy: A lich with a fleet of the dead. The Admiral has a price on him and a plan for him, and neither has been paid yet.
+- `topics·cb4a7a` salt: People say his ships have no crews, only the drowned at the oars. People say a lot. I have seen the ships.
+- `topics·b17748` temple: A thing that has broken the first article for so long it has forgotten there was ever a Law. Pray you never meet it.
+- `topics·13d6f5` any: Somebody is buying the war dead, and the dead at sea, and calls himself the Gravelord. That is more than I want to know.
+- `topics·0b69f1` navy: Gullsend is the fishing village west along the cliffs. Through the west gate and keep to the path. Mind the fog.
+- `topics·54eeb6` salt: Gullsend is all nets and gulls and Widow Pruitt knowing your business before you do.
+- `topics·105dea` combine: The Combine owns the water, the store, the smithy and the law. You can live here without them. Not for long.
+- `topics·08302c`: The Combine keeps the peace. It keeps it the way a hand keeps a throat.
+- `topics·4a61bf` redmesa: The Combine came for Red Mesa's well with a deed nobody had ever seen. We still have the well. We do not have the men who stood in front of it.
+- `topics·688ae0` hollow: They dig where the ground tells them not to. The ground will answer them. We would rather not be standing near when it does.
+- `topics·d77bad` any: Robber barons with a printing press. They call it a company.
+- `topics·6e7855` combine: Sheriff Vantry was a decent man before the Combine bought his star. He still thinks he is. That is the dangerous part.
+- `topics·b531a6` redmesa: The sheriff is the Combine with a badge on. Do not take a complaint to him. Take it somewhere else.
+- `topics·f3a71e` combine: Baron Crane signs the pay. He has never been seen to smile and he has never been seen to lose.
+- `topics·f849de` redmesa: Silas Crane wants every well in the Reach, and he has not yet met a no he could not buy.
+- `topics·43cedc` hollow: The man who wants to open the ground. He does not know what is under it. We do.
+- `topics·ae1787` combine: Water is two coin a bucket at the pump, and the pump is the Combine's. Out here that makes them God, near enough.
+- `topics·fba82b` redmesa: Red Mesa has its own well and its own spring, and that is the whole reason the Combine wants us gone.
+- `topics·b697f0` combine: There is gold in the Reach, and the Combine has the claims. Everybody else has the shovels.
+- `topics·df030b` redmesa: Gold brought the Combine and the Combine brought everything else. I wish to the Four we had found copper.
+- `topics·c6891f` any: Gold. It is always gold, and it is never the people digging who keep it.
+- `topics·3c7310` combine: Outcasts who live in the canyons and say the ground talks to them. The Combine pays a bounty on them. I do not collect it.
+- `topics·6207dd` redmesa: The Hollowfolk have never stolen from Red Mesa, which is more than I can say for the Combine.
+- `topics·06c106` hollow: We are the ones who listened when the ground spoke. The rest of the Reach calls that being outcast.
+- `topics·5fa5a0` sun: The Sun keeps the hours of Itzala. We rise with it and we bow to it at noon, and the High Priestess speaks for it.
+- `topics·f66a9a`: Everything in Itzala faces the Sun. The doors, the graves, the market stalls. You will notice it once someone tells you.
+- `topics·cea89a` moon: The Sun temple thinks the light belongs to them. Ask them where the Sun goes at night. They do not like the question.
+- `topics·dfc084` sun: The Moon temple is older than ours, and smaller, and proud of both. We do not speak of them at the noon bow.
+- `topics·b08d07` moon: The Moon keeps the water and the dead. The Sun keeps the hours and the money. You can guess which of us has more visitors.
+- `topics·cfb2fd` sun: The High Priestess speaks for the Sun. When she is angry, the Sun is angry. That is the teaching.
+- `topics·971109`: Ixmel has kept the temple for twenty years. She has not aged in ten. People notice, and do not say.
+- `topics·4e765c` moon: Ixmel speaks for the Sun the way a thief speaks for a purse. Tahla could tell you what she has been feeding.
+- `topics·a69c7b` sun: The Thorn Sisters keep the gates and the law of Itzala. No man walks the city uninvited. They see to it.
+- `topics·d3bee4` moon: Good women, most of them, sworn to a bad woman. We take them in when they stop believing her.
+- `topics·24c92e` sun: The god sleeps under the pyramid. The High Priestess says it will wake for the faithful. I am faithful. I am not sure I want it awake.
+- `topics·d592c8` moon: Something under the pyramid is waking, and it is not the Sun. The water in the sacred pool has gone warm.
+- `topics·629067` east: The Titan King has fought the Hydra since before my grandmother's grandmother. When the ground shakes in Cragholm, it is them. We set our cups down and wait.
+- `topics·d0a913`: The Titan is our king the way the mountain is our mountain. We do not choose it. We live on it.
+- `topics·54bb01` grael: Old Cinder fought beside the Titan once. Ask him about it, and give him time to answer.
+- `topics·18ad9c` east: The Lava Hydra came up out of the deep fire long ago. Cut a head off and two come back, hotter. The Titan holds it. Nobody else could.
+- `topics·b4c945` grael: Some say the Hydra is what the forges are fed from. Some say it is the other way round.
+- `topics·ee4d50` east: The great forge burns on the fire that comes up from under the mountain. It has not gone out since Cragholm was founded. If it ever does, run.
+- `topics·9194ac`: Forgemaster Thrain keeps the Deepforge. He has not been above ground in a year and does not see why he should.
+- `topics·0bb2c7` grael: A Grael is born at a forge, or near one. The fire in our chests is the same fire. We do not say that to outsiders, usually.
+- `topics·517173` east: The Last Ember is Captain Voss's company. Humans, mostly, who came east and stayed. They hold the ash road for the Chief and are paid in what Cragholm makes.
+- `topics·26c225` hollin: The widow's cottage has stood empty since the war. Mostly empty. She walks the lanes at night with a lantern, looking for her husband, and he is not coming.
+- `topics·628432`: We leave a light in the window for her. It is foolish. Nobody here would stop doing it.
+- `topics·402bc0` hollin: The war dead are buried all over the Vale, wherever they fell. Now some of them get up and walk home. Home, for some of them, was here.
+- `topics·316c12` watch: The war dead are walking. The Choir is digging them up, and someone is paying the Choir. That is all the Watch knows for certain.
+- `topics·5e7cbe` temple: They were buried under the Law. Somebody is breaking the first article over and over, and the dead are paying for it.
+- `topics·a26d56` any: The old graves from the war. Nobody tends them. Someone has been opening them.
 - `topics·e80858` lines: I would not know about that. Ask someone who does.
 
 ### towns.js (1 lines)

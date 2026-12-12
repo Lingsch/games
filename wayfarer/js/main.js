@@ -5,6 +5,7 @@ import * as R from './rules.js';
 import * as C from './combat.js';
 import { $, initInput, poll } from './ui.js';
 import { title } from './screens.js';
+import './errlog.js';
 import './quests.js';
 import './work.js';
 import './life.js';
@@ -117,7 +118,7 @@ import './audio.js';
 
 const fade = $('fade');
 let shown = 0, frames = 0, last = performance.now(), fpsN = 0, fpsT = 0;
-function oops(e) { console.error(e); (window.wfErrors = window.wfErrors || []).push(String(e?.stack || e)); if (shown++ < 3) X.toast?.('Something went wrong: ' + (e?.message || e), 'warn'); }
+function oops(e) { console.error(e); (window.wfErrors = window.wfErrors || []).push(String(e?.stack || e)); X.errLogTest?.keep(e?.message || e, (String(e?.stack || '').split('\n')[1] || '').trim(), e?.stack, true); if (shown++ < 3) X.toast?.('Something went wrong: ' + (e?.message || e) + ' (noted in your save)', 'warn'); }
 const playing = () => !!G.player && !G.creator && !G.titleCam && !G.player.dead;
 
 function frame(now) {

@@ -23,6 +23,10 @@
    "expect": "window.__T.links.some(l=>/t:gate/.test(l)) && /South Gate|three gates|Three gates/i.test(window.__T.ans) && /mill|Mott/.test(window.__T.ilse.lines[0]) && window.__T.kid.kind === 'refuse'"
   },
   {
+   "js": "(async () => { const P=(await import('/wayfarer/js/people.js')).NPCS, S=(k,id)=>{ const r=wf.X.topicSay({key:k,npc:P[k]},id); return r ? r.lines[0].slice(0,90) : null; }; const L=(k,txt)=>wf.X.topicLinks(txt,{key:k,npc:P[k]}).map(x=>x[2]); const o={ admiral:[S('sn1','admiral'),S('rose','admiral'),S('redd','admiral')], combine:[S('vantry','combine'),S('ruby','combine'),S('ash','combine')], wrongcat:['g2','maren','pip','marta','bryn','wick'].map(k=>P[k]?k+': '+S(k,'wrongcat'):null), linksIron:L('dora','The Combine owns the water here, and the sheriff knows it. As well as anyone.'), linksSalt:L('cobb','The fog came in and the drowned came up the harbour.') }; window.__V=o; return JSON.stringify(o); })()",
+   "expect": "new Set(window.__V.wrongcat.filter(Boolean).map(x=>x.split(': ')[1])).size >= 3 && window.__V.linksIron.includes('t:combine') && !window.__V.linksIron.some(x=>/well/.test(x))"
+  },
+  {
    "js": "T.errs()",
    "expect": "T.errs().length === 0"
   }
