@@ -30,28 +30,29 @@ export const hasSave = () => { try { return !!localStorage.getItem(KEY); } catch
 
 // ---------- skills ----------
 export const sk = k => S.skills[k].v;
-export const hasPerk = (k, rank) => S.skills[k].v >= rank * 25;
+export const hasPerk = (k, rank) => X.perkGate ? X.perkGate(k, rank) : S.skills[k].v >= rank * 25;      // Build 14.1: outside magic, a perk counts once it is taken (perks.js)
 export const xpNeed = v => 6 + Math.pow(v, 1.5) * .55;
 // ---------- the seven stats ----------
-// Every skill-up counts toward the next level (a major skill a whole point, a minor half); ten and you can rest to rise.
-// Rising gives four points to spread across these seven, and health, magicka and stamina grow a little by themselves.
+// Build 14.0: eight attributes, Morrowind style. Every skill-up counts toward the next level (a major skill a whole
+// point, a minor half); at ten you rise at once (no sleeping on it). Rising: pick three attributes, each goes up five.
 export const ATTRS = [['str', 'Strength', 'sword', 'Hit harder up close; carry more.'], ['agi', 'Agility', 'bow', 'Shoot harder; more stamina.'], ['end', 'Endurance', 'heart', 'More health, and more each level; more stamina.'],
-  ['int', 'Intelligence', 'book', 'More magicka.'], ['wil', 'Willpower', 'spark', 'Magicka comes back faster; spells bite harder.'], ['per', 'Personality', 'speech', 'Better prices; people warm to you sooner.'], ['luk', 'Luck', 'star', 'A little better at everything left to chance.']];
-const ATTR_PEOPLE = { human: { per: 10, luk: 5 }, varr: { agi: 10, end: 5 }, grael: { str: 10, end: 5 }, sallow: { int: 10, wil: 5 } };
+  ['int', 'Intelligence', 'book', 'More magicka.'], ['wil', 'Willpower', 'spark', 'Magicka comes back faster; spells bite harder.'], ['per', 'Personality', 'speech', 'Better prices; people warm to you sooner.'], ['luk', 'Luck', 'star', 'A little better at everything left to chance.'], ['spd', 'Speed', 'run', 'You move faster on foot.']];
+const ATTR_PEOPLE = { human: { per: 10, luk: 5 }, varr: { agi: 10, end: 5, spd: 10 }, grael: { str: 10, end: 5, spd: -10 }, sallow: { int: 10, wil: 5 } };
 export const attrStart = people => { const o = {}; for (const [k] of ATTRS) o[k] = 40 + ((ATTR_PEOPLE[people] || {})[k] || 0); return o; };
 export const at = k => (S.attr?.[k] ?? 40) + (X.attrFx?.(k) || 0);
 export const luck = () => (at('luk') - 40) * .15;      // added to any percentage chance
-export const LVL_PTS = 4;
+export const LVL_PTS = 3, LVL_STEP = 5;      // three picks, five each
 
 export function gain(k, amt) {
-  const s = S.skills[k]; if (!s || s.v >= 100 || !(amt > 0)) return; const maj = S.maj.includes(k); s.xp += amt * (maj ? 1.6 : 1) * (hasFxP('wellfed') ? 1.1 : 1);
+  const s = S.skills[k]; if (!s || s.v >= 100 || !(amt > 0)) return; const maj = S.maj.includes(k); s.xp += amt * (maj ? 1.6 : 1) * (hasFxP('wellfed') ? 1.1 : 1) * (X.xpK?.(k) ?? 1);
   while (s.v < 100 && s.xp >= xpNeed(s.v)) { s.xp -= xpNeed(s.v); s.v++; S.lvlPts += maj ? 1 : .5; X.toast?.(`${SKILLS[k].n} is now ${s.v}`, 'skill'); X.sfx?.('skill');
-    if (s.v % 25 === 0) X.toast?.(`${RANKS[s.v / 25]} of ${SKILLS[k].n}: ${SKILLS[k].perks[s.v / 25 - 1]}.`, 'perk');
-    if (S.lvlPts >= 10 && !S.lvlReady) { S.lvlReady = true; X.toast?.('You should rest, and think on what you have learned.', 'perk'); } }
+    if (s.v % 25 === 0) X.toast?.(`${RANKS[s.v / 25]} of ${SKILLS[k].n}. ${SKILLS[k].g === 'Magic' ? `${RANKS[s.v / 25]} spells are yours to cast.` : `A new perk can be taken: ${SKILLS[k].perks[s.v / 25 - 1]}.`}`, 'perk');
+    if (S.lvlPts >= 10 && !S.lvlReady) { S.lvlReady = true; X.toast?.('You have learned enough to rise a level.', 'perk'); } }
 }
 export function levelUp(spend = {}) { S.lvl++; S.lvlPts -= 10; S.lvlReady = S.lvlPts >= 10; const A = S.attr || (S.attr = attrStart(S.people));
-  if (typeof spend === 'string') { const k0 = { hp: 'end', mp: 'int', st: 'agi' }[spend] || 'end'; spend = { [k0]: LVL_PTS }; }
-  let left = LVL_PTS; for (const [k] of ATTRS) { const n = Math.max(0, Math.min(spend[k] | 0, left, 100 - A[k])); A[k] += n; left -= n; }
+  if (typeof spend === 'string') spend = [{ hp: 'end', mp: 'int', st: 'agi' }[spend] || 'end'];
+  const picks = (Array.isArray(spend) ? spend : Object.keys(spend).filter(k => spend[k] > 0)).filter((k, i, a) => a.indexOf(k) === i && ATTRS.some(x => x[0] === k)).slice(0, LVL_PTS);
+  for (const k of picks) A[k] = Math.min(100, (A[k] ?? 40) + LVL_STEP); S.lvlLog = [...(S.lvlLog || []), picks].slice(-60);
   S.base.hp += 4 + Math.floor(at('end') / 10); S.base.mp += 3; S.base.st += 4; const p = G.player; if (p) { p.hp = maxHp(); p.mp = maxMp(); p.st = maxSt(); } }
 
 // ---------- the pack ----------
@@ -75,13 +76,13 @@ export const wearing = fac => { const c = ITEMS[S.eq.chest]; return !!c && c.fac
 const P = () => G.player;
 export const fxSum = (list, id) => { let s = 0; for (const f of list) if (f.id === id) s += f.mag; return s; };
 export const fxP = id => (P() ? fxSum(P().fx, id) : 0) + eqFx(id) + (X.perkFx?.(id) || 0);
-export const hasFxP = id => !!P() && P().fx.some(f => f.id === id);
+export const hasFxP = id => !!P() && (P().fx.some(f => f.id === id) || (X.perkFx?.(id) || 0) > 0);
 function eqFx(id) { let s = 0; for (const k in S.eq) { const d = ITEMS[S.eq[k]]; if (d?.fx && !Array.isArray(d.fx) && d.fx[id]) s += d.fx[id]; const r = S.runed[S.eq[k]]; if (r && RUNE_FX[r]?.[k === 'weapon' ? 'w' : 'a']?.[0] === id) s += RUNE_FX[r][k === 'weapon' ? 'w' : 'a'][1] * (1 + sk('rune') / 100); } return s; }
 export const maxHp = () => Math.round(S.base.hp + (at('end') - 40) + fxP('fortHp'));
 export const maxMp = () => Math.round((S.base.mp + (at('int') - 40) * 1.2 + fxP('fortMp')) * (X.needK?.('mp') ?? 1));
 export const maxSt = () => Math.round((S.base.st + (at('end') - 40) * .5 + (at('agi') - 40) * .5 + fxP('fortSt')) * (X.needK?.('st') ?? 1));
 export function armorRating() { let ar = 0, n = 0, light = 0; for (const slot of ['head', 'chest', 'legs', 'feet', 'hands', 'shield']) { const d = ITEMS[S.eq[slot]]; if (!d || !d.ar) continue; const s = d.cls === 'heavy' ? sk('heavy') : d.cls === 'light' ? sk('light') : 30; ar += d.ar * (.45 + s / 100 * .9) * (X.wearK?.(S.eq[slot]) ?? 1); if (slot !== 'shield') { n++; if (d.cls === 'light') light++; } }
-  if (light >= 4 && hasPerk('light', 4)) ar *= 1.5; if (hasPerk('leather', 4) && light) ar *= 1.1; return ar + fxP('armor') + fxP('stoneform'); }
+  if (light >= 4 && hasPerk('light', 4)) ar *= 1.5; if (hasPerk('leather', 4) && light) ar *= 1.1; ar *= X.treeAr?.() ?? 1; return ar + fxP('armor') + fxP('stoneform'); }
 export const armorKinds = () => { const o = { heavy: 0, light: 0 }; for (const slot of ['head', 'chest', 'legs', 'feet', 'hands']) { const d = ITEMS[S.eq[slot]]; if (d && o[d.cls] !== undefined) o[d.cls]++; } return o; };
 // add an effect to something alive: [id, magnitude, seconds]. Zero seconds = at once.
 export function applyFx(e, [id, mag, dur], src) {
@@ -164,6 +165,6 @@ export const weaponRune = () => { const r = S.runed[S.eq.weapon]; return r ? [RU
 
 // ---------- trade ----------
 export const dispOf = n => { const st = S.npc[n.id] || {}; let d = (n.disp ?? 50) + (st.disp || 0) + (at('per') - 40) * .25 + fxP('charm') * .5 + (S.fac[n.faction] > 0 ? 15 : 0) - Math.min(40, S.bounty / 25) + (X.repDisp?.(n) || 0); if (PEOPLES[S.people].outcast && n.people !== 'sallow' && !n.kind) d -= 15; if (n.people && n.people === S.people && S.people !== 'human') d += 10; return clamp(Math.round(d), 0, 100); };
-export const buyPrice = (d, n) => Math.max(1, Math.ceil(d.val * clamp(2.0 - sk('speech') * .008 - (at('per') - 40) * .004 - dispOf(n) * .005 - (hasPerk('speech', 1) ? .1 : 0), 1.05, 2.2)));
-export const sellPrice = (d, n) => Math.max(d.val ? 1 : 0, Math.floor(d.val * clamp(.22 + sk('speech') * .004 + (at('per') - 40) * .002 + dispOf(n) * .002 + (hasPerk('speech', 1) ? .06 : 0), .1, .85)));
+export const buyPrice = (d, n) => Math.max(1, Math.ceil(d.val * clamp(2.0 - sk('speech') * .008 - (at('per') - 40) * .004 - dispOf(n) * .005 - (hasPerk('speech', 1) ? .1 : 0) - (X.priceK?.() || 0), 1.05, 2.2)));
+export const sellPrice = (d, n) => Math.max(d.val ? 1 : 0, Math.floor(d.val * clamp(.22 + sk('speech') * .004 + (at('per') - 40) * .002 + dispOf(n) * .002 + (hasPerk('speech', 1) ? .06 : 0) + (X.priceK?.() || 0) * .6, .1, .85)));
 export const journal = text => { S.journal.unshift({ d: dayOf(), t: text }); if (S.journal.length > 140) S.journal.length = 140; X.toast?.('Journal updated', 'quest'); };

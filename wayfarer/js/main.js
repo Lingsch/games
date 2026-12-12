@@ -113,7 +113,7 @@ import './farsky.js';
 import './story.js';
 import './talk2.js';
 import './fallen.js';
-import './arcana.js'; import './perks.js'; import './circle.js'; import './college.js'; import './news.js';      // Build 13.3: the new magic
+import './arcana.js'; import './perks.js'; import './character.js'; import './circle.js'; import './college.js'; import './news.js';      // Build 13.3: the new magic
 import './cheats.js';
 import './audio.js';
 import './art.js';      // Rod's modelled art over the drawn world: imported last, so it is set down after everything else
