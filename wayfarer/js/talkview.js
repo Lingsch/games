@@ -106,7 +106,9 @@ X.talkView = (card, o) => { if (S.opts?.oldTalk) return; const { e } = o, chips 
   const mk = (t, say) => { const b = document.createElement('button'); b.className = 'life pri'; b.textContent = t; b.addEventListener('click', ev => { ev.stopPropagation(); ask(say, t); }); return b; };
   const fiveB = FIVE.map(([t, s]) => mk(X.lifeOf?.(e.key)?.dead && t === 'Who are you?' ? 'Who were you?' : t, s)); five.forEach(b => b.remove());
   const wrap = document.createElement('div'); wrap.className = 'tv';
-  wrap.appendChild(row(follow.length ? '' : '', [...fiveB, ...follow.map(b => { b.classList.add('pri'); return b; })]));
+  // Build 15.5 (Rod): Persuade sits on the main row, after the five
+  const pers = more.find(b => b.textContent.trim() === 'Persuade'); if (pers) { more.splice(more.indexOf(pers), 1); pers.classList.add('pri'); }
+  wrap.appendChild(row(follow.length ? '' : '', [...fiveB, ...(pers ? [pers] : []), ...follow.map(b => { b.classList.add('pri'); return b; })]));
   if (nk) { const t = document.createElement('div'); t.style.cssText = 'font-size:12px;opacity:.6;margin:4px 0 0'; t.textContent = 'Tap a marked word to ask about it.'; card.querySelector('p.say:last-of-type')?.after(t); }
   // things you have heard from other people, to ask this one about
   { const H = heardList(e); if (H.length) { const d = document.createElement('details'); d.style.cssText = 'margin-top:6px'; d.innerHTML = `<summary style="cursor:pointer;font-size:14px">Ask about something you heard (${H.length})</summary>`;

@@ -86,3 +86,77 @@ X.persuade = (e, back) => { const n = e.npc; if (!n) return; const st = S.npc[e.
     st.disp = Math.max(-60, Math.min(60, (st.disp || 0) + Math.round(dd))); line = pick(SAYP[k][ok ? 'ok' : 'no']); close(); back({ lines: [line, ok ? '' : ''].filter(Boolean) }); } });
   open(c, { name: 'persuade' }); };
 const esc2 = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+// ---------- Build 15.5: climbing any surface (Rod: "it's a magical skill, so any surface can be climbed given skill and stamina") ----------
+// Jump at a wall to take hold of it. Hold forward to climb; let go of the stick to hang; jump again to let go.
+// At the top you go over and down the far side. Speed rises and the stamina cost falls with Climbing and its perks.
+const BLD = () => import('./places.js').then(m => m.BUILDINGS);
+let BUILD = null; BLD().then(b => BUILD = b);
+function nearCols(c, x, z) { const g = c.col, cs = g.cs, out = []; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const l = g.m.get((Math.floor(x / cs) + a + 512) * 2048 + Math.floor(z / cs) + b + 512); if (l) for (const k of l) if (!k.off && !out.includes(k)) out.push(k); } return out; }
+// the surface in front of you: within reach, and roughly the way you are facing
+function faceWall(p, c) { const fx = Math.sin(p.yaw), fz = Math.cos(p.yaw), r = p.r || .4;
+  for (const k of nearCols(c, p.x, p.z)) { if (k.low) continue; let nx, nz, d;
+    if (k.hw === undefined) { const dx = p.x - k.x, dz = p.z - k.z, L = Math.hypot(dx, dz); if (L < 1e-4 || k.r < .9) continue; d = L - k.r; nx = dx / L; nz = dz / L; }
+    else { const dx = p.x - k.x, dz = p.z - k.z, lx = dx * k.c - dz * k.s, lz = dx * k.s + dz * k.c, qx = Math.max(-k.hw, Math.min(k.hw, lx)), qz = Math.max(-k.hd, Math.min(k.hd, lz)), ex = lx - qx, ez = lz - qz; d = Math.hypot(ex, ez); if (d < 1e-4) continue; const ux = ex / d, uz = ez / d; nx = ux * k.c + uz * k.s; nz = -ux * k.s + uz * k.c; }
+    if (d < r + .35 && -(nx * fx + nz * fz) > .6) return { k, nx, nz }; }
+  return null; }
+function topOf(k, base) { if (k.top !== undefined) return k.top;
+  for (const b of Object.values(BUILD || {})) if (b.w && Math.abs(b.x - k.x) < .05 && Math.abs(b.z - k.z) < .05) return (b.y ?? base) + .5 + (b.o?.h || 3) * (b.o?.floors || 1) + .2;
+  return base + (k.hw !== undefined ? 5.5 : Math.min(6, 1.5 + k.r * 1.2)); }
+X.wallStart = (p, I, c) => { if (!c?.col || p.ride || p.boat || p.swim || p.barrel || p.st < 8 || !(Math.hypot(I.mx || 0, I.my || 0) > .3)) return false;
+  const w = faceWall(p, c); if (!w) return false; const base = c.hgt(p.x, p.z), top = topOf(w.k, base); if (top - base < 1.2) return false;
+  p.wc = { ...w, top, x: p.x, z: p.z }; p.grounded = false; p.vy = 0; p.climbing = true; X.toast?.('You take hold of the wall.', 'skill', 'climb'); return true; };
+const climbRate = () => (1.1 + R.sk('climb') * .018) * (R.hasPerk('climb', 2) ? 1.3 : 1), climbCost = () => 7 * (1 - R.sk('climb') / 160) * (R.hasPerk('climb', 1) ? .65 : 1) * (R.hasPerk('climb', 4) ? .15 : 1);
+function over(p, c) { const w = p.wc, k = w.k, dx = -w.nx, dz = -w.nz; let ext;
+  if (k.hw === undefined) ext = k.r; else { const lx = dx * k.c - dz * k.s, lz = dx * k.s + dz * k.c; ext = Math.abs(lx) * k.hw + Math.abs(lz) * k.hd; }
+  const through = (k.x - p.x) * dx + (k.z - p.z) * dz + ext + (p.r || .4) + .6, q = { x: p.x + dx * through, z: p.z + dz * through };
+  const t = { x: q.x, z: q.z }; c.col.resolve(t, p.r || .4, 0); const wl = c.water;
+  if (Math.hypot(t.x - q.x, t.z - q.z) > .5 || (wl != null && c.hgt(q.x, q.z) < wl - 1)) { X.toast?.('No way down on the other side. You hang on.', 'warn', 'climbover'); return false; }
+  p.x = q.x; p.z = q.z; p.y = c.hgt(q.x, q.z); p.vy = 0; p.grounded = true; p.wc = null; p.climbing = false; R.gain('climb', 4); X.toast?.('Up and over.', 'skill', 'climb'); return true; }
+{ const f0 = X.floatVy; X.floatVy = (p, I, dt) => { const w = p.wc; if (!w) return f0 ? f0(p, I, dt) : false; const c = G.cell;
+    p.vx = p.vz = 0; p.x = w.x; p.z = w.z; p.vy = 0; p.climbing = true;
+    if (I.jumpTap || p.dead) { p.wc = null; p.climbing = false; p.vx = w.nx * 2; p.vz = w.nz * 2; return false; }      // let go, and drop
+    const push = Math.hypot(I.mx || 0, I.my || 0) > .3;
+    if (push) { p.y += climbRate() * dt; p.st -= climbCost() * dt; R.gain('climb', dt * 1.6); } else p.st -= climbCost() * .25 * dt;      // hanging still costs a little
+    if (p.st <= 0) { p.st = 0; p.wc = null; p.climbing = false; X.toast?.('Your grip goes.', 'warn', 'climbfall'); return false; }
+    if (p.y >= w.top && !over(p, c)) p.y = w.top;
+    return true; }; }
+{ const was = X.moveK; X.moveK = p => p.wc ? 0 : (was ? was(p) : 1); }
+
+// ---------- Build 15.5: talking to beasts (Rod: "yes, a short beast talk box") ----------
+// With Tongues at 10 or more, a beast can be spoken to like a person. It answers in what it means rather than in words.
+// Calm it (it stops hunting you for a while), tell it to go (it leaves), or ask what it has seen (the nearest of its
+// kind's enemies, or ground somebody dug and filled). How it goes rests on Tongues, how hurt and angry it is, and levels.
+const BEAST_N = e => (e.def?.n || 'The beast').replace(/^(Old|Great) /, ''), lowN = e => BEAST_N(e).toLowerCase();
+const DIRW = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
+const dirTo = (p, q) => { const a = Math.atan2(q.x - p.x, -(q.z - p.z)); return DIRW[((Math.round(a / (Math.PI / 4)) % 8) + 8) % 8]; };
+const beastOK = e => e?.t === 'mob' && !e.dead && !!e.def?.beast && e.team !== 'summon' && !e.def?.mount && !e.def?.pet && R.sk('tongues') >= 10;
+const MOOD_B = e => { const hurt = e.hp < (e.hpMax || e.hp) * .5, angry = e.ai?.tgt === G.player || e.hostilePC; return angry ? (hurt ? 'hurt and angry' : 'ready to fight') : hurt ? 'hurt, and wary of you' : (e.calmUntil || 0) > G.time ? 'easy with you' : 'watchful'; };
+const chance = (e, k) => { const t = R.sk('tongues'), lv = (S.lvl || 1) - (e.lvl || e.def?.lvl || 1), hurt = e.hp < (e.hpMax || e.hp) * .5, angry = e.ai?.tgt === G.player || e.hostilePC;
+  const b = 25 + t * .7 + lv * 4 - (hurt ? 15 : 0) - (angry ? 20 : 0) + (R.hasPerk('tongues', 1) ? 10 : 0) + ({ calm: 0, go: -5, seen: 10 }[k] || 0); return Math.round(Math.max(5, Math.min(95, b))); };
+const SAYB = {
+  calm: { ok: ['Its hackles go down. What it means comes across plainly: you are not prey, and you are not a threat. Not today.', 'It lowers its head and breathes out, long and slow. It will not hunt you for a while.'],
+    no: ['It shows its teeth. What it means comes across plainly: words are what prey makes before it runs.', 'It does not believe you. It circles to your left, and its eyes do not leave your throat.'] },
+  go: { ok: ['It looks at you a long moment, then turns and goes, unhurried, as if leaving had been its own idea.', 'It gives ground. What it means is clear enough: this place is not worth the blood. It lopes off.'],
+    no: ['It stays where it is. This ground is its ground, and it has decided you are the one who should leave.', 'It does not move, except to set its feet.'] },
+  seen: { no: ['It will not tell you anything. You have not earned that.', 'It turns its head away. What it has seen is its own.'] } };
+function seen(e) { const p = G.player, c = G.cell; let best = null, bd = 160;
+  for (const o of G.ents) { if (o === e || o === p || o.dead || o.t !== 'mob' || o.team === 'summon' || o.def?.n === e.def?.n) continue; const d = Math.hypot(o.x - p.x, o.z - p.z); if (d < bd && d > 15) { bd = d; best = { k: 'foe', o, d }; } }
+  for (const o of c.objs || []) { if (o.kind !== 'dig' || S.world.flags['dug_' + o.id]) continue; const d = Math.hypot(o.x - p.x, o.z - p.z); if (d < 150 && (!best || d < best.d * .8)) best = { k: 'dig', o, d }; }
+  if (!best) return 'Nothing it cares to mention. The ground round here is quiet, and it has walked all of it.';
+  const far = best.d < 50 ? 'not far' : best.d < 100 ? 'a good way' : 'far off', dir = dirTo(p, best.o);
+  return best.k === 'dig' ? `It remembers a smell of turned earth to the ${dir}, ${far}: somebody dug there and filled it in again, and they did not come back for it.` : `It points its nose ${dir}, ${far}. ${best.o.def?.n ? `There are ${best.o.def.n.toLowerCase()}s that way` : 'Something is that way'}, and it does not go there.`; }
+function beastTalk(e) { const st = e.btalk || (e.btalk = {}); e.yaw = Math.atan2(G.player.x - e.x, G.player.z - e.z);
+  const NAMES = [['calm', 'Speak calmly', 'Tell it you mean no harm.'], ['go', 'Tell it to go', 'Ask it to leave this ground to you.'], ['seen', 'Ask what it has seen', 'Beasts know the land better than anyone.']];
+  const c = card({ title: `Speak to the ${lowN(e)}`, cls: 'sm', body: `<p class="say">The ${lowN(e)} is ${MOOD_B(e)}. Your Tongues is ${Math.round(R.sk('tongues'))}.</p><div class="rows">${NAMES.map(([k, t, d]) => `<div class="row ${st[k] ? 'off' : ''}" data-a="go" data-id="${k}"><span class="n">${t}<small>${st[k] ? 'already tried' : d}</small></span><span class="v">${chance(e, k)}%</span></div>`).join('')}</div>`, foot: '<button data-a="close">Leave it be</button>' });
+  bind(c, { go: d => { const k = d.id; if (st[k]) return; st[k] = 1; const ok = Math.random() * 100 < chance(e, k); let line;
+    if (k === 'seen') line = ok ? seen(e) : pick(SAYB.seen.no);
+    else { line = pick(SAYB[k][ok ? 'ok' : 'no']); if (ok) { e.calmUntil = G.time + 180; if (e.ai) { e.ai.tgt = null; e.ai.alertT = 0; } e.hostilePC = false; if (k === 'go') e.leaveT = G.time + 2.5; } else if (e.ai && k !== 'seen') { e.ai.tgt = G.player; e.ai.alertT = 6; } }
+    R.gain('tongues', ok ? 5 : 2); close(); X.toast?.(line, ok ? 'skill' : 'warn', 'beast');
+    } });
+  open(c, { name: 'beast' }); }
+{ const c0 = X.canHail; X.canHail = e => beastOK(e) || (c0 ? c0(e) : false); }
+{ const h0 = X.hail; X.hail = e => beastOK(e) && !(c0n(e)) ? beastTalk(e) : h0?.(e); }
+const c0n = e => !!e.def?.undead;
+{ const l0 = X.leaveBe; X.leaveBe = a => ((a.calmUntil || 0) > G.time) || (l0 ? l0(a) : false); }
+{ const t0 = X.questTick; X.questTick = dt => { t0?.(dt); for (const e of G.ents) if (e.leaveT && G.time > e.leaveT && !e.dead) { e.leaveT = 0; X.removeBeast?.(e) || import('./game.js').then(Gm => Gm.removeEnt(e)); } }; }

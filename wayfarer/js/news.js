@@ -2,6 +2,14 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 15.5', 'Rod\'s answers: climbing anything, both hands, beasts, the College.', [
+    'Climbing: jump at any wall to take hold of it, hold forward to climb, and go over the top and down the other side. Climbing skill makes you faster and cheaper on stamina; when your stamina runs out, you fall.',
+    'Both Hands has its own button (the small double spark, or H). Press it, then cast, with no shield and no two-handed weapon.',
+    'A perk point for every twenty-five skills you raise, as well as the one each level brings.',
+    'Persuade is on the main row when you talk to someone.',
+    'With Tongues at ten or more you can speak to beasts: calm them, tell them to go, or ask what they have seen.',
+    'Harron keeps only the Vale\'s house of the Ashlar College. His apprentice, Edda Fenwick, sits in the tower, and if Harron is lost she keeps the College going in his place.',
+    'The modelled buildings and yards from the art handoff, the coast\'s new yards, places told in local voices, and a key word for everyone.' ]],
   ['Build 15.3', 'The world: sickness, curses, guild rank, and what each house teaches.', [
     'Diseases: rats, the drowned, the dead, wolves and fire-things can make you sick. Grave Cough, Rat Fever, Bog Rot, Wolf Shakes and Ashlung each cost you something until cured. Sister Maren cures them for thirty coin; Cure Disease potions (Maren, Odda) do it too.',
     'Three curses. Undeath, from Orvane the Gravelord and the great dead: strong and sharp-eyed at night, unmending in the sun, and the living keep away. The Beast Curse, from the great beasts at night: fast and fierce after dark, and frightening. Godling Taint, from the godlings of the south: stronger, cheaper magic and less of you to hurt. Sister Maren, Granny Wenlow and Harron can lift them, for a price and something they need.',
@@ -129,7 +137,7 @@ export const NEWS = [
     'Conjuration now holds every summon: wolves, bears, spirits, golems and the raised dead all moved there. Mark and Return moved to Mysticism.',
     'Spells never fail. A spell above your rank in its school still works, at four times the mana.',
     'Hold the cast key (Q, or the blue button) to charge a spell: stronger, wider and longer, for more mana. A quick press casts it plain.',
-    'Cast while holding block, with no shield and no two-handed weapon, to cast with both hands: far stronger, far dearer.',
+    'Press Both Hands (the small double-spark button, or H) and then cast, with no shield and no two-handed weapon, to cast with both hands: far stronger, far dearer.',
     'Utility magic: Levitate and Flight (hold jump to climb, sneak to sink), Soft Fall, Leap, Water Walking, Gills, Featherweight, Telekinesis.',
     'Detect Life, Sense the Dead and Detect Treasure mark what they find through walls.',
     'Reflect, Spell Absorption and Will Ward turn spells aside. Silence stops a caster casting. Dispel strips a foe\'s spells and unmakes summoned things.',

@@ -62,6 +62,26 @@ X.spellMaker = makerUI;
 // the College, in Harron's tower
 const old = Q.T.find(t => t.npc === 'corwin' && t.q === 'Help me make a spell'); if (old) old.when = () => false;
 Q.topic('corwin', 'The College', () => !S.college, () => canJoin()
-  ? ['The tower takes students now. The old schools are gone and somebody has to teach it properly, or people will keep learning it from graves and fires.', 'You have enough of the art to be worth teaching. Say yes and you are a student of the Ashlar College. My table is yours, at half the fee, and my books.']
-  : ['The tower takes students now. Not you, not yet.', 'Come back when you have one school of the art at twenty-five, or the head for it: Intelligence fifty.'], () => { if (canJoin()) { S.college = 1; S.perkBonus = (S.perkBonus || 0); R.journal('Harron Ashlar took me as a student of the Ashlar College. I can make spells at his table.'); X.toast?.('You are a student of the Ashlar College.', 'quest'); } });
+  ? ['The tower takes students now. The Ashlar College is older than me and a great deal bigger than this tower. I keep its house in the Vale, nothing more. Somebody has to teach the art properly here, or people will keep learning it from graves and fires.', 'You have enough of the art to be worth teaching. Say yes and you are a student of the College, at its Vale house. My table is yours, at half the fee, and my books.']
+  : ['The tower takes students now: this is the Vale\'s house of the Ashlar College. Not you, not yet.', 'Come back when you have one school of the art at twenty-five, or the head for it: Intelligence fifty.'], () => { if (canJoin()) { S.college = 1; S.perkBonus = (S.perkBonus || 0); R.journal('Harron Ashlar took me as a student of the Ashlar College. I can make spells at his table.'); X.toast?.('You are a student of the Ashlar College.', 'quest'); } });
 Q.topic('corwin', 'Make a spell', () => !!S.college, ['Sit. Choose how it goes out of you, then what it does. Only what you already know how to do. I will tell you what it costs.'], null, () => [{ t: 'Begin', then: () => { setTimeout(makerUI, 30); return null; } }, { t: 'Not today.', then: () => null }]);
+
+// ---------- Build 15.5 (Rod): Harron keeps only the Vale's house of the College, and his apprentice takes it on if he is gone ----------
+// Edda Fenwick sits in the tower. While Harron lives she is his apprentice. If he dies (the Vale's fall can take him) she
+// keeps the Vale house: joining, spellmaking, his teaching and his spells all pass to her. Losing him is part of what the
+// fall costs the Vale.
+import { NPCS, npcAlive } from './people.js';
+const gone = () => !npcAlive('corwin');
+NPCS.edda = { id: 'edda', name: 'Edda Fenwick', title: "Harron's apprentice", people: 'human', look: { female: true, hairStyle: 2, hair: 0x6a4a2a, outfit: 'robe', top: 0x7a5aa8, freckles: true, brow: .2 }, faction: 'none', lvl: 9, home: 'tower', sched: 'stay', work: { cell: 'in_tower', spot: 'seat', act: 'sit' },
+  bio: 'Came up from Little Hollin to learn the art from Harron, and stayed. Reads in the window seat when he will not teach.',
+  greet: ['The tower is open. Mind the stairs; the fourth one is a liar.', 'If you are here for the College, I can tell you how it works. If you are here for the socks, no.'],
+  sells: [['p_mana', 3], ['sc_detlife', 1]], gold: 120, buys: ['book', 'ingr'],
+  topics: [{ q: 'The College', a: ['The Ashlar College is old, and its masters are a long way from the Vale. They keep a house in every country that will have them. This tower is the Vale\'s house, and Harron keeps it.', 'I write the letters to the masters. They write back about once a year, and always to ask whether Harron is still alive.'] }] };
+Object.defineProperty(NPCS.edda, 'trains', { get: () => gone() ? NPCS.corwin?.trains : undefined, configurable: true });
+Object.defineProperty(NPCS.edda, 'spells', { get: () => gone() ? NPCS.corwin?.spells : undefined, configurable: true });
+Q.topic('edda', 'Harron', () => !gone(), ['He has taught me for six years. He teaches the way he does everything: rarely, badly, and then all at once, so that you cannot sleep for a week.', 'He will not talk about the war. I have stopped asking. I read about it instead, and I understand now why he will not talk about it.']);
+Q.topic('edda', 'Harron', () => gone(), ['He is gone. The tower is still full of him: his books, his socks, his notes in the margins telling me I am wrong.', 'The College masters wrote to say the Vale house is mine to keep, if I can keep it. I am trying.']);
+Q.topic('edda', 'Join the College', () => gone() && !S.college, () => canJoin()
+  ? ['The Vale house still takes students. It has to, or the art goes back to graves and fires. You have enough of it to be worth teaching. Say yes and the table is yours, at half the fee.']
+  : ['The Vale house still takes students, but not you yet. One school of the art at twenty-five, or Intelligence fifty. Harron\'s rule. I am keeping it.'], () => { if (canJoin()) { S.college = 1; R.journal('Edda Fenwick took me as a student at the Vale house of the Ashlar College, in Harron\'s place.'); X.toast?.('You are a student of the Ashlar College.', 'quest'); } });
+Q.topic('edda', 'Make a spell', () => gone() && !!S.college, ['Sit. The table works for me the way it worked for him, mostly. Choose how it goes out of you, then what it does.'], null, () => [{ t: 'Begin', then: () => { setTimeout(makerUI, 30); return null; } }, { t: 'Not today.', then: () => null }]);

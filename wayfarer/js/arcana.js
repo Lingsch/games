@@ -1,7 +1,7 @@
 // Wayfarer: how the new magic works (Build 13.3). The spells themselves are in spellbook.js.
 //   - Hold the cast key (or the blue button) to charge a spell: up to four-fifths stronger, with a wider area and
 //     longer effects, for up to nine-tenths more mana. A quick press casts it plain.
-//   - Cast while holding block with no shield on your arm and you cast with both hands: much stronger, much dearer.
+//   - Press Both Hands (its own button, or H) before casting, with no shield and no two-handed weapon: the next cast is much stronger, much dearer (Build 15.5; it was block + cast).
 //   - The new kinds of spell: cleanse, dispel, intervene, command, dismiss, tend, transmute, host.
 //   - Levitate, flight, slow fall, jump and water walking move you; detect life, the dead and treasure mark them
 //     through walls; reflect, absorb and resist magic turn spells; silence, frenzy, blind and sunder work on foes.
@@ -23,9 +23,10 @@ const chT = () => X.chTime?.() ?? 1.4;
 X.chargedSpell = (sp, o) => { const k = o.spread || 1; return { ...sp, area: sp.area ? sp.area * k : sp.area, fx: sp.fx ? sp.fx.map(f => [f[0], f[1], f[2] ? Math.round(f[2] * k) : f[2]]) : sp.fx, dur: sp.dur ? Math.round(sp.dur * k) : sp.dur }; };
 function release(p, I) {
   const u = ch ? clamp((performance.now() - ch.t0) / 1000 / chT(), 0, 1) : 0; ch = null; if (!S.spell) return C.castSpell(S.spell);
-  const dual = !!I.alt && !S.eq.shield && !ITEMS[S.eq.weapon]?.twoH, o = { k: 1 + u * .9, pow: 1 + u * .8, spread: 1 + u * .5 };
+  const free2 = !S.eq.shield && !ITEMS[S.eq.weapon]?.twoH, dual = !!G.dualArm && free2, o = { k: 1 + u * .9, pow: 1 + u * .8, spread: 1 + u * .5 };
   if (dual) { o.k *= 2.2; o.pow *= 1.75; o.spread *= 1.4; }
   if (u > .2 || dual) X.toast?.(`${dual ? 'Both hands' : ''}${dual && u > .2 ? ', ' : ''}${u > .2 ? `charged ${Math.round(u * 100)}%` : ''}`, 'skill', 'charge');
+  if (G.dualArm && !free2) X.toast?.('Both hands need to be free: no shield and no two-handed weapon.', 'warn'); G.dualArm = false; X.dualSync?.();
   C.castSpell(S.spell, o);
 }
 X.castInput = (p, I, free) => {
@@ -136,3 +137,7 @@ X.staffStrike = p => { const id = S.eq.weapon, d = ITEMS[id]; if (!d?.staff || p
   chg()[id].n = n - 1; const keep = S.spell; S.spell = d.staff; C.castSpell(d.staff, { free: 1, pow: 1 + R.sk(SPELLS[d.staff].sch) * .004 }); S.spell = keep; X.toast?.(`${d.name}: ${n - 1} ${n - 1 === 1 ? 'charge' : 'charges'} left.`, '', 'staff'); return true; };
 if (NPCS.corwin) { const s = NPCS.corwin.sells = NPCS.corwin.sells || []; for (const it of ['sc_featherweight', 'sc_leap', 'sc_detlife', 'sc_waterwalk', 'sc_levitate', 'sc_dettreasure', 'sc_templeint', 'sc_fireball', 'w_staff_firebolt', 'w_staff_frost', 'st_oakflesh', 'st_detlife']) if (ITEMS[it] && !s.some(x => x[0] === it)) s.push([it, it.startsWith('w_') ? 1 : 2]); }
 if (NPCS.maren) { const s = NPCS.maren.sells = NPCS.maren.sells || []; for (const it of ['sc_mend', 'sc_curepoison', 'sc_templeint', 'w_staff_mend']) if (ITEMS[it] && !s.some(x => x[0] === it)) s.push([it, it.startsWith('w_') ? 1 : 3]); }
+
+// Build 15.5: Both Hands is its own button (Rod: block + cast was not it). Press it and the next cast uses both hands.
+X.dualToggle = () => { G.dualArm = !G.dualArm; X.dualSync?.(); if (G.dualArm) X.toast?.('Both hands: the next spell.', 'skill', 'dual'); };
+X.dualSync = () => { const b = document.getElementById('bDual'); if (b) b.classList.toggle('on', !!G.dualArm); };

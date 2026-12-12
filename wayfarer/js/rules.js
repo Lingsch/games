@@ -46,6 +46,7 @@ export const LVL_PTS = 3, LVL_STEP = 5;      // three picks, five each
 export function gain(k, amt) {
   const s = S.skills[k]; if (!s || s.v >= 100 || !(amt > 0)) return; const maj = S.maj.includes(k); s.xp += amt * (maj ? 1.6 : 1) * (hasFxP('wellfed') ? 1.1 : 1) * (X.xpK?.(k) ?? 1);
   while (s.v < 100 && s.xp >= xpNeed(s.v)) { s.xp -= xpNeed(s.v); s.v++; S.lvlPts += maj ? 1 : .5; X.toast?.(`${SKILLS[k].n} is now ${s.v}`, 'skill'); X.sfx?.('skill');
+    S.skillUps = (S.skillUps || 0) + 1; if (S.skillUps % 25 === 0) { S.perkBonus = (S.perkBonus || 0) + 1; X.toast?.('Twenty-five skills risen: a perk point for the practice.', 'perk'); }      // Build 15.5 (Rod): a perk point for every 25 skill-ups, as well as the level's
     if (s.v % 25 === 0) X.toast?.(`${RANKS[s.v / 25]} of ${SKILLS[k].n}. ${SKILLS[k].g === 'Magic' ? `${RANKS[s.v / 25]} spells are yours to cast.` : `A new perk can be taken: ${SKILLS[k].perks[s.v / 25 - 1]}.`}`, 'perk');
     if (S.lvlPts >= 10 && !S.lvlReady) { S.lvlReady = true; X.toast?.('You have learned enough to rise a level.', 'perk'); } }
 }
