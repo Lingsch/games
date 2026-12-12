@@ -1,0 +1,152 @@
+[
+  {
+    "k": "yard",
+    "site": "Bramblemoor",
+    "yard": "Bramblemoor-Preserves",
+    "host": "b:bramA",
+    "items": [
+      {
+        "f": "p/bramblemoor/bramblemoor-preserves.glb",
+        "n": "Preserves",
+        "b": [
+          [
+            -0.778,
+            0.0,
+            -0.5485
+          ],
+          [
+            0.74,
+            1.49799,
+            0.752
+          ]
+        ],
+        "t": 3636
+      }
+    ]
+  },
+  {
+    "k": "yard",
+    "site": "Bramblemoor",
+    "yard": "Bramblemoor-Apiary",
+    "host": "b:bramA",
+    "items": [
+      {
+        "f": "p/bramblemoor/bramblemoor-apiary.glb",
+        "n": "Apiary",
+        "b": [
+          [
+            -0.84175,
+            0.0,
+            -0.546
+          ],
+          [
+            0.799,
+            1.407,
+            0.57
+          ]
+        ],
+        "t": 1988
+      }
+    ]
+  },
+  {
+    "k": "yard",
+    "site": "Bramblemoor",
+    "yard": "Bramblemoor-Peat",
+    "host": "b:bramB",
+    "items": [
+      {
+        "f": "p/bramblemoor/bramblemoor-peat.glb",
+        "n": "Peat",
+        "b": [
+          [
+            -0.8345,
+            0.0,
+            -0.62166
+          ],
+          [
+            0.897,
+            1.27138,
+            0.69
+          ]
+        ],
+        "t": 976
+      }
+    ]
+  },
+  {
+    "k": "yard",
+    "site": "Cragwick",
+    "yard": "Cragwick-Leeward",
+    "host": "b:cragA",
+    "items": [
+      {
+        "f": "p/cragwick/cragwick-leeward.glb",
+        "n": "Leeward",
+        "b": [
+          [
+            -0.7925,
+            -0.014,
+            -0.591
+          ],
+          [
+            0.7925,
+            1.363,
+            0.551
+          ]
+        ],
+        "t": 1000
+      }
+    ]
+  },
+  {
+    "k": "yard",
+    "site": "Cragwick",
+    "yard": "Cragwick-Herbs",
+    "host": "b:cragB",
+    "items": [
+      {
+        "f": "p/cragwick/cragwick-herbs.glb",
+        "n": "Herbs",
+        "b": [
+          [
+            -0.8864,
+            -0.002,
+            -0.6675
+          ],
+          [
+            0.8864,
+            1.20486,
+            0.569
+          ]
+        ],
+        "t": 9184
+      }
+    ]
+  },
+  {
+    "k": "yard",
+    "site": "Cragwick",
+    "yard": "Cragwick-Spring",
+    "host": "b:cragC",
+    "items": [
+      {
+        "f": "p/cragwick/cragwick-spring.glb",
+        "n": "Spring",
+        "b": [
+          [
+            -0.919,
+            -0.00889,
+            -0.823
+          ],
+          [
+            0.88043,
+            2.0065,
+            0.63623
+          ]
+        ],
+        "t": 2728
+      }
+    ]
+  }
+]
