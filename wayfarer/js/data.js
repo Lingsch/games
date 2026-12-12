@@ -528,6 +528,15 @@ export const ELEMENTAL = ['blast', 'touch', 'shaping'];
 MOBS.tollguard = { ...MOBS.bandit, n: 'Raider Turnkey', lvl: 1, hp: 24, dmg: 5, spd: 4.6, loot: [['gold', 1, 6], ['lockpick', .5, 1]] };
 MOBS.tollboss = { ...MOBS.bandit, n: 'The Gaoler', lvl: 3, hp: 80, dmg: 9, spd: 4.8, loot: [['gold', 1, 30], ['p_heal', 1, 1], ['lockpick', 1, 2]] };
 
+
+// ---------- Build 14.3: Unarmed, Unarmored and Armorer are skills of their own ----------
+Object.assign(SKILLS, {
+  unarmed: { n: 'Unarmed', g: 'Combat', d: 'Fists, elbows and knees, when there is nothing in your hand.', perks: ['Fists hit a third harder', 'Power punches stagger', 'Punches ignore a quarter of armour', 'Every third punch knocks a foe flat'] },
+  unarmored: { n: 'Unarmored', g: 'Combat', d: 'Turning blows with nothing on: footwork, and knowing where the blade will be.', perks: ['Unarmored defence a quarter higher', 'Move a twentieth faster with no armour on', 'A tenth chance to slip a blow with no armour on', 'Spells cost a tenth less with no armour on'] },
+  armorer: { n: 'Armorer', g: 'Crafting', d: 'Keeping your own gear whole: whetstones, armour kits, rivets and patience.', perks: ['Kits mend a quarter more', 'Gear wears a third slower', 'Either kit mends weapon and armour both', 'Gear wears half as fast'] },
+});
+for (const k of ['unarmed', 'unarmored', 'armorer']) if (!SKILL_KEYS.includes(k)) SKILL_KEYS.push(k);
+
 // ---------- Build 13.3: the three new schools, and every school's spells (spellbook.js) ----------
 import { addSpellbook } from './spellbook.js';
 addSpellbook({ SKILLS, SKILL_KEYS, SPELLS, TIER_NEED, CALLINGS, EFFECTS, ITEMS, LOOT });

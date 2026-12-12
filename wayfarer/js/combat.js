@@ -37,7 +37,7 @@ export function perceives(e, t) { if (S.cheat?.ghost && t === P() && !(e.ai?.tgt
   if (e.dead || e.asleep || fxHas(e, 'hold')) return false; const dx = t.x - e.x, dz = t.z - e.z, d = Math.hypot(dx, dz); let range = e.def?.aggro || (e.t === 'npc' ? 24 : e.def?.ai === 'timid' ? 13 : 17); if (e.distractT > G.time) range *= .4; if (fxHas(e, 'blind')) range *= .3;
   if (t === P()) { let k = .4 + .6 * Math.min(1, lightAt(t)); const sp = t.an.speed;
     if (t.sneak) { k *= 1 - R.sk('sneak') * .0056; if (sp < .3) k *= .68; else if (sp > 3 && !R.hasPerk('sneak', 3)) k *= 1.5; }
-    if (fxHas(t, 'invis')) k *= .1; if (t.barrel) k *= sp < .25 ? 0 : .45; const ak = R.armorKinds(); if (!R.hasPerk('sneak', 2)) k *= 1 + ak.heavy * .07; range *= k;      // nobody looks twice at a barrel standing still
+    if (fxHas(t, 'invis')) k *= .1; if (t.barrel) k *= sp < .25 ? 0 : .45; const ak = R.armorKinds(); if (!R.hasPerk('sneak', 2)) k *= 1 + ak.heavy * .07; k *= X.noiseK?.() ?? 1; range *= k;      // nobody looks twice at a barrel standing still
     const noise = fxHas(t, 'muffle') || (t.sneak && R.hasPerk('sneak', 2)) ? 0 : sp > 5.6 ? 9 : sp > 1 ? (t.sneak ? 2 : 5) : t.act && !t.sneak ? 6 : 0; if (d < noise) return true; }
   if (d > range) return false; if ((d > 1.8 || (t === P() && t.sneak)) && Math.abs(angDiff(e.yaw, Math.atan2(dx, dz))) > 1.8) return false;      // a creeper behind you is not seen, however close
   return !G.cell.col.blocked(e.x, e.z, t.x, t.z);
@@ -60,7 +60,7 @@ export function damage(src, tgt, amt, o = {}) {
   } else {
     if (p.iframe > 0) return 0; if (src?.brawl && X.brawlDmg) amt = X.brawlDmg(src); amt *= [.6, 1, 1.45][S.opts?.diff ?? 1];      // System: fights gentle, fair or cruel
     if (el === 'phys') { let ar = R.armorRating(); amt *= 1 - Math.min(.8, ar * .012); const ak = R.armorKinds(); if (ak.heavy) R.gain('heavy', .5 + ak.heavy * .25); if (ak.light) R.gain('light', .5 + ak.light * .25);
-      if (R.hasPerk('light', 3) && ak.light >= 3 && Math.random() < .1) { X.toast?.('You slip the blow.', '', 'slip'); return 0; } }
+      if ((R.hasPerk('light', 3) && ak.light >= 3 && Math.random() < .1) || X.slipBlow?.(ak)) { X.toast?.('You slip the blow.', '', 'slip'); return 0; } }
     else if (el === 'fire') amt *= 1 - Math.min(.8, R.fxP('resFire') / 100); else if (el === 'frost') amt *= 1 - Math.min(.8, R.fxP('resFrost') / 100);
     if (fxHas(p, 'stoneform')) amt *= .6; if (el === 'phys' && amt > 0) X.wearUse?.('armor', 1);
     if (p.blocking && src && (o.melee || (o.ranged && R.hasPerk('block', 3))) && Math.abs(angDiff(p.yaw, Math.atan2(src.x - p.x, src.z - p.z))) < 1.25) {
@@ -144,16 +144,16 @@ function faceFoe(p, maxD = 4.6) {
 function startSwing(p, power) {
   if (S.sheathed && S.eq.weapon && !p.bound) { X.sheath?.(true); p.act = { name: 'pickup', t: 0, dur: .3, hitU: 2 }; return; }      // the first press draws it
   const w = curWeapon(), mk = moveKey(w), rune = R.weaponRune(), fl = p.flurry > 0, sp = (w?.spd || 1.35) * (rune?.[0] === 'runeSwift' ? 1 + rune[1] / 100 : 1) * (fl ? 2 : 1), cost = fl ? 0 : (4 + (w?.wt || 1) * .3) * (power ? 2.3 : 1), weak = p.st < cost;
-  const list = MOVES[mk]; let mv;
-  if (power) mv = CHARGED[mk]; else if (!p.grounded && !p.swim && !p.glide) { mv = PLUNGE; p.vy = Math.min(p.vy, -11); p.comboT = 0; }
-  else if (!(p.comboT > 0) && G.input.sprint && (p.an?.speed || 0) > 5.5) mv = DASHES[mk] || DASH;
+  const list = X.moveList?.(mk) || MOVES[mk]; let mv;      // Build 14.5: perks add moves (fight.js)
+  if (power) mv = X.powerMove?.(mk) || CHARGED[mk]; else if (!p.grounded && !p.swim && !p.glide) { mv = PLUNGE; p.vy = Math.min(p.vy, -11); p.comboT = 0; }
+  else if (!(p.comboT > 0) && G.input.sprint && (p.an?.speed || 0) > 5.5) mv = X.dashMove?.(mk) || DASHES[mk] || DASH;
   else { p.combo = p.comboT > 0 ? ((p.combo || 0) + 1) % list.length : 0; if (!(p.combo >= 0)) p.combo = 0; mv = list[p.combo]; }      /* Build 13.3: a held finisher left combo at -2, which crashed the next swing */
-  p.st = Math.max(0, p.st - cost); if (!p.act) faceFoe(p);
-  p.act = { name: mv.n, t: 0, dur: (power ? .8 : .45) * mv.dur / sp * (weak ? 1.3 : 1), hitU: HITU[mv.n] ?? (power ? .56 : .5), kind: power ? 'power' : 'light', weak, slow: .45, swing: true, mv, yaw0: p.yaw, hits: mv.multi ? mv.multi.slice() : null };
+  p.st = Math.max(0, p.st - cost * (X.stK?.() ?? 1)); if (!p.act) faceFoe(p);
+  p.act = { name: mv.n, t: 0, dur: (power ? .8 : .45) * mv.dur / sp * (weak ? 1.3 : 1), hitU: HITU[mv.n] ?? (power ? .56 : .5), kind: power ? 'power' : 'light', weak, slow: .45, swing: true, mv, off: X.offSwing?.(p, power) || 0, yaw0: p.yaw, hits: mv.multi ? mv.multi.slice() : null };
   p.comboT = mv.fin ? 0 : 1.1; if (mv.fin) p.combo = -1; X.sfx?.('swing'); if (mv.fin || power) X.sfx?.('swing');
 }
 function playerHit(p) {
-  const a = p.act, mv = a.mv || {}, w = curWeapon(), t = w ? w.wtype : 'fist', skill = w ? w.sk : 'athletics', sv = R.sk(skill), power = a.kind === 'power', rune = R.weaponRune(), wk = X.wearK?.(S.eq.weapon) ?? 1;
+  const a = p.act, mv = a.mv || {}, w = (a.off === 1 && !p.bound && ITEMS[S.eq.left]) || curWeapon(), t = w ? w.wtype : 'fist', skill = w ? w.sk : 'unarmed', sv = R.sk(skill), power = a.kind === 'power', rune = R.weaponRune(), wk = X.wearK?.(S.eq.weapon) ?? 1;
   const reach = (w ? w.reach : 1.25) + (t === 'spear' && R.hasPerk('spear', 1) ? .35 : 0), arc = mv.arc || (a.name === 'thrust' || a.name === 'punchL' ? .55 : 1.05); let any = false, n = 0;
   if (mv.aoe) { const ax = p.x + Math.sin(p.yaw) * 1.2, az = p.z + Math.cos(p.yaw) * 1.2; V.burst(ax, p.y + .1, az, [1, .9, .6], 16, 6); V.dust?.(ax, p.y + .2, az, 10); G.shake = Math.max(G.shake || 0, .35); X.sfx?.('land'); }
   V.slash(p.x, p.y, p.z, p.yaw, rune ? { runeFire: [1, .6, .3], runeHoly: [1, 1, .7], runeLeech: [1, .4, .4], runeSwift: [.7, 1, .9], runeStagger: [.9, .8, .6] }[rune[0]] : [1, 1, 1]);
@@ -163,10 +163,11 @@ function playerHit(p) {
   for (const o of G.cell.pots || []) { if (o.gone || o.held) continue; const d = Math.hypot(o.x - p.x, o.z - p.z); if (d > reach + .35 || Math.abs(o.y - p.y) > 2 || Math.abs(angDiff(p.yaw, Math.atan2(o.x - p.x, o.z - p.z))) > arc + (d < 1 ? .6 : 0)) continue; Gm.smashPot(o); }      // pots do not survive being hit
   const list = G.ents.filter(e => e !== p && !e.dead && e.team !== 'summon').map(e => [e, dist(e, p)]).sort((x, y) => x[1] - y[1]);
   for (const [e, d] of list) { if (mv.aoe ? d > mv.aoe + e.r : (d > reach + e.r || Math.abs(angDiff(a.yaw0 ?? p.yaw, Math.atan2(e.x - p.x, e.z - p.z))) > arc + (d < 1 ? .6 : 0))) continue; if (Math.abs((e.y || 0) - p.y) > 2.2) continue; if (e.follower || e.dog) continue; if (!(e.hostilePC || hostile(e, p)) && (n > 0 || ((mv.all || mv.aoe) && G.lockOn !== e && list.some(([q, qd]) => qd < reach + 3 && (q.hostilePC || hostile(q, p)))))) continue;
-    let dmg = (w ? w.dmg : 3 + R.sk('athletics') * .05) * (.55 + sv * .009) * (1 + (R.at('str') - 40) * .006) * (power ? 2.0 : 1) * (mv.dm || 1) * wk * (e.stun > 0 ? 1.4 : 1) * (a.weak ? .6 : 1) * (1 + R.fxP('fortDmg') / 100 + (fxHas(p, 'howl') ? .2 : 0)) * (X.treeDmg?.(skill, power) ?? 1) * rnd(.9, 1.1);
+    let dmg = (w ? w.dmg : 3 + R.sk('unarmed') * .08) * (.55 + sv * .009) * (1 + (R.at('str') - 40) * .006) * (power ? 2.0 : 1) * (mv.dm || 1) * wk * (e.stun > 0 ? 1.4 : 1) * (a.weak ? .6 : 1) * (1 + R.fxP('fortDmg') / 100 + (fxHas(p, 'howl') ? .2 : 0)) * (X.treeDmg?.(skill, power) ?? 1) * (a.off ? X.offK?.(a.off) ?? 1 : 1) * rnd(.9, 1.1);
     if (mv.fin && R.hasPerk('blade', 1) && skill === 'blade') dmg *= 1.35; if (e.frozenT > 0) { dmg *= 2; e.frozenT = 0; e.stun = 0; X.toast?.('Shattered.', 'skill', 'shatter'); V.burst(e.x, e.y + 1, e.z, [.7, .9, 1], 14, 6); } p.hits = (p.hits || 0) + 1; if (R.hasPerk('blade', 4) && skill === 'blade' && p.hits % 5 === 0) dmg *= 2;
     const unaware = e.ai && !e.ai.tgt && !(e.ai.alertT > 0) && !perceives(e, p), o = { el: 'phys', melee: true, silver: w?.silver, magic: !!rune || !!p.bound, power, brk: mv.brk, kb: mv.kb || (power ? 1 : .35) }; if (mv.stag) o.stagger = mv.stag;
     if (unaware) { const m = t === 'dagger' ? (R.hasPerk('blade', 3) ? 8 : 4) : (w?.twoH ? 2 : 2.5) + (R.hasPerk('sneak', 1) ? 1 : 0); dmg *= m; o.sneak = true; X.toast?.(`Sneak attack, ${m} times the harm`, 'skill', 'sneakhit'); R.gain('sneak', 7); X.sneakFlash?.(e, m); }
+    if (skill === 'unarmed') { if (power && R.hasPerk('unarmed', 2)) o.stagger = Math.max(o.stagger || 0, .9); if (R.hasPerk('unarmed', 3)) o.pierce = .25; if (R.hasPerk('unarmed', 4) && p.hits % 3 === 0) { o.stagger = 1.8; o.kb = 2.5; } }      // Build 14.3: fists are their own skill
     if (skill === 'mace') { if (R.hasPerk('mace', 2)) o.pierce = .25; if (power && R.hasPerk('mace', 1)) o.stagger = Math.max(o.stagger || 0, R.hasPerk('mace', 4) ? 1.8 : .8); if (e.stun > 0 && R.hasPerk('mace', 3)) dmg *= 1.5; }
     if (skill === 'axe') { if ((mv.all || mv.aoe) && R.hasPerk('axe', 1)) dmg *= 1.3; if (R.hasPerk('axe', 2)) o.fx = (o.fx || []).concat([['poison', 3, 5]]); if (R.hasPerk('axe', 3)) o.brk = 1; if (e.stun > 0 && R.hasPerk('axe', 4)) dmg *= 1.5; }
     if (skill === 'spear' && e.ai?.charge && R.hasPerk('spear', 3)) dmg *= 2;
@@ -185,8 +186,8 @@ export function playerCombat(dt) {
   const free = !p.act && !p.swim && !(p.stun > 0) && !fxHas(p, 'hold');
   const wasB = p.blocking; p.blocking = !!(I.alt && free && !bow); p.blockT = p.blocking ? (wasB ? p.blockT + dt : 0) : 9;
   if (bow) { const ammo = S.eq.ammo && R.itemCount(S.eq.ammo) ? S.eq.ammo : R.itemCount('arrow_iron') ? 'arrow_iron' : R.itemCount('arrow_crow') ? 'arrow_crow' : R.itemCount('arrow_silver') ? 'arrow_silver' : null;
-    if (I.atk && free) { if (S.sheathed && I.atkDown) X.sheath?.(true); if (!ammo) { if (I.atkDown) X.toast?.('No arrows.', 'warn'); } else { p.aim = Math.min(1, (p.aim || 0) + dt * 1.15 * w.spd * (R.hasPerk('archery', 1) ? 1.2 : 1)); p.yaw += angDiff(p.yaw, G.lockOn ? Math.atan2(G.lockOn.x - p.x, G.lockOn.z - p.z) : G.camYaw + Math.PI) * Math.min(1, dt * 18); X.bowTick?.(p, dt, I, true); } }
-    else { if (p.aim > 0) { const rel = X.bowRelease?.(p) || {}; if (p.aim > .2 && ammo) { R.removeItem(ammo, 1); shoot(p, p.aim, ammo, null, rel); p.act = { name: 'loose', t: 0, dur: .3, hitU: 2 }; } p.aim = 0; } else X.bowTick?.(p, dt, I, false); } }
+    if (I.atk && free) { if (S.sheathed && I.atkDown) X.sheath?.(true); if (!ammo) { if (I.atkDown) X.toast?.('No arrows.', 'warn'); } else { p.aim = Math.min(1, (p.aim || 0) + dt * 1.15 * w.spd * (R.hasPerk('archery', 1) ? 1.2 : 1) * (X.drawK?.() ?? 1)); p.yaw += angDiff(p.yaw, G.lockOn ? Math.atan2(G.lockOn.x - p.x, G.lockOn.z - p.z) : G.camYaw + Math.PI) * Math.min(1, dt * 18); X.bowTick?.(p, dt, I, true); } }
+    else { if (p.aim > 0) { const rel = X.bowRelease?.(p) || {}; if (p.aim > .2 && ammo) { R.removeItem(ammo, 1); shoot(p, p.aim, ammo, null, rel); X.afterShot?.(p, ammo, rel); p.act = { name: 'loose', t: 0, dur: .3, hitU: 2 }; } p.aim = 0; } else X.bowTick?.(p, dt, I, false); } }
   else { p.aim = 0; if (I.atkDown && free && !p.swim && X.staffStrike?.(p)) { /* a staff with charges casts its spell (arcana.js) */ }
     else if (I.atkDown && (free || (p.act?.swing && p.act.t / p.act.dur > .55)) && !p.swim && !(p.stun > 0)) { p.act = null; startSwing(p, false); }
     else if (p.act?.kind === 'light' && I.atk && !p.act.done && p.act.t > .15 && p.act.t < p.act.dur * p.act.hitU && p.st > 12 && !I.atkDown) { const c = p.combo; p.act = null; p.comboT = 1; p.combo = Math.max(0, c - 1); startSwing(p, true); } }
@@ -329,7 +330,7 @@ function mobSwing(e, tgt, d) {
   const base = (e.t === 'npc' ? 6 + e.lvl * 1.5 : d.dmg * (e.dmgK || 1)) * rnd(.85, 1.15) * (sum ? .8 + (e.lvl || 1) * .03 : 1), hy = e.y + (e.h || 1.6) + .35;
   let kind = 'norm'; if (!sum && tgt === P()) { const hv = Math.min(.3, .06 + lv * .014); if (r < hv) kind = 'heavy'; else if (r < hv + (hum ? .2 : .26) && lv >= 2) kind = hum ? 'double' : 'lunge'; }
   const fm = FOEMOVES[w || 'none'] || FOEMOVES.sword, name = hum ? (kind === 'heavy' ? fm[1] : pick(fm[0])) : 'bite';
-  e.act = { name, t: 0, dur: (hum ? .78 : .62) * (kind === 'heavy' ? 1.7 : kind === 'lunge' ? 1.25 : 1), hitU: hum ? HITU[name] ?? .55 : kind === 'heavy' ? .62 : .55, tgt, dmg: base * (kind === 'heavy' ? 1.7 : kind === 'lunge' ? 1.2 : kind === 'double' ? .8 : 1), heavy: kind === 'heavy', lunge: kind === 'lunge', again: kind === 'double' };
+  e.act = { name, t: 0, dur: (hum ? .78 : .62) * (kind === 'heavy' ? 1.7 : kind === 'lunge' ? 1.25 : 1), hitU: hum ? HITU[name] ?? .55 : kind === 'heavy' ? .62 : .55, tgt, dmg: base * (X.foeDmgK?.(e, kind) ?? 1) * (kind === 'heavy' ? 1.7 : kind === 'lunge' ? 1.2 : kind === 'double' ? .8 : 1), heavy: kind === 'heavy', lunge: kind === 'lunge', again: kind === 'double' };
   e.cd = rnd(1.0, 1.7) + (d?.undead ? .4 : 0) + (kind === 'heavy' ? .5 : 0);
   if (!sum && tgt === P()) { if (kind === 'heavy') { V.mark(e.x, hy, e.z, undefined, [1, .25, .2]); V.burst(e.x, hy, e.z, [1, .3, .2], 6, 2); X.sfx?.('growl'); } else V.mark(e.x, hy, e.z, undefined, [1, 1, 1]); }
 }
@@ -364,7 +365,7 @@ export function updateAI(e, dt) {
     if (ai === 'archer' || ai === 'caster') { const los = !G.cell.col.blocked(e.x, e.z, tgt.x, tgt.z);
       if (dt2 < 5.5 && !e.act && e.cd > .35 && !d.named) { moveToward(e, e.x + (e.x - tgt.x) * 2, e.z + (e.z - tgt.z) * 2, spd * .9, dt, 0); e.yaw = Math.atan2(tgt.x - e.x, tgt.z - e.z); }      // nobody with a bow stands still to be hit
       if (dt2 < 5.5) { const a = Math.atan2(e.x - tgt.x, e.z - tgt.z); moveToward(e, e.x + Math.sin(a) * 4, e.z + Math.cos(a) * 4, spd * .9, dt); } else if (dt2 > 17 || !los) moveToward(e, tgt.x, tgt.z, spd, dt, 6); else { e.an.speed = 0; e.yaw += angDiff(e.yaw, Math.atan2(tgt.x - e.x, tgt.z - e.z)) * Math.min(1, dt * 8); }
-      if (e.cd <= 0 && los && dt2 < 24 && !(ai === 'caster' && fxHas(e, 'silence'))) { e.cd = rnd(1.8, 2.8); const sp = SPELLS[d.spell]; e.act = { name: ai === 'archer' ? 'shoot' : 'cast', t: 0, dur: ai === 'archer' ? .9 : .7, hitU: .6, tgt, shot: () => { if (tgt.dead) return; if (ai === 'archer') shoot(e, .8, 'arrow_iron', tgt); else bolt(e, { ...sp, dmg: d.dmg }, tgt); } }; if (ai === 'archer') e.aimT = .5; }
+      if (e.cd <= 0 && los && dt2 < 24 && !(ai === 'caster' && fxHas(e, 'silence'))) { e.cd = rnd(1.8, 2.8); const sp = SPELLS[(ai === 'caster' && X.foeSpell?.(e, tgt)) || d.spell]; e.act = { name: ai === 'archer' ? 'shoot' : 'cast', t: 0, dur: ai === 'archer' ? .9 : .7, hitU: .6, tgt, shot: () => { if (tgt.dead) return; if (ai === 'archer') shoot(e, .8, 'arrow_iron', tgt); else bolt(e, { ...sp, dmg: d.dmg * (X.foeSpellK?.(e, sp) ?? 1) }, tgt); } }; if (ai === 'archer') e.aimT = .5; }
       return; }
     // charge: a boar lowers its head from a way off
     if (d.charge && !A.charge && dt2 > 5 && dt2 < 13 && e.cd <= 0 && Math.random() < dt * 1.2) { A.charge = { t: -.55, a: Math.atan2(tgt.x - e.x, tgt.z - e.z) }; V.mark(e.x, e.y + e.h + .3, e.z); X.sfx?.('growl'); }

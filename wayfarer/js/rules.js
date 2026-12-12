@@ -63,11 +63,11 @@ export function removeItem(id, n = 1) { if (id === 'gold') { if (S.gold < n) ret
 export const isEquipped = id => { for (const k in S.eq) if (S.eq[k] === id) return true; return false; };
 export function equip(id, quiet) {
   const d = ITEMS[id]; if (!d) return; let slot = null;
-  if (d.type === 'weapon') { slot = 'weapon'; if (d.twoH) { delete S.eq.shield; delete S.eq.light; } } else if (d.type === 'shield') { slot = 'shield'; if (ITEMS[S.eq.weapon]?.twoH) delete S.eq.weapon; delete S.eq.light; }
-  else if (d.type === 'armor') slot = d.slot; else if (d.type === 'ammo') slot = 'ammo'; else if (d.wear) slot = d.wear === 'amulet' ? 'amulet' : S.eq.ring1 === id ? 'ring1' : S.eq.ring2 === id ? 'ring2' : !S.eq.ring1 ? 'ring1' : 'ring2'; else if (d.use === 'torch') { slot = 'light'; delete S.eq.shield; if (ITEMS[S.eq.weapon]?.twoH) delete S.eq.weapon; }
+  if (d.type === 'weapon') { slot = 'weapon'; if (S.eq.left === id && itemCount(id) < 2) delete S.eq.left; if (d.twoH) { if (!X.bulwark?.()) delete S.eq.shield; delete S.eq.light; if (ITEMS[S.eq.left]?.twoH || !X.titanGrip?.()) delete S.eq.left; } } else if (d.type === 'shield') { slot = 'shield'; if (ITEMS[S.eq.weapon]?.twoH && !X.bulwark?.()) delete S.eq.weapon; delete S.eq.light; delete S.eq.left; }      // Build 14.4: S.eq.left is a weapon in the off hand
+  else if (d.type === 'armor') slot = d.slot; else if (d.type === 'ammo') slot = 'ammo'; else if (d.wear) slot = d.wear === 'amulet' ? 'amulet' : S.eq.ring1 === id ? 'ring1' : S.eq.ring2 === id ? 'ring2' : !S.eq.ring1 ? 'ring1' : 'ring2'; else if (d.use === 'torch') { slot = 'light'; delete S.eq.shield; delete S.eq.left; if (ITEMS[S.eq.weapon]?.twoH) delete S.eq.weapon; }
   if (!slot) return; if (S.eq[slot] === id && slot !== 'weapon' && slot !== 'ammo') delete S.eq[slot]; else if (S.eq[slot] === id && slot === 'weapon') delete S.eq[slot]; else S.eq[slot] = id; if (!quiet) { X.regear?.(); X.sfx?.('equip'); }
 }
-export function gearOf(eq) { const g = {}, L = id => ITEMS[id]?.look; for (const k of ['weapon', 'shield', 'head', 'chest', 'legs', 'feet', 'hands']) if (eq[k] && L(eq[k])) g[k] = L(eq[k]); if (eq.light) g.offhand = { type: eq.light === 'lantern' ? 'lantern' : 'torch' }; return g; }
+export function gearOf(eq) { const g = {}, L = id => ITEMS[id]?.look; for (const k of ['weapon', 'shield', 'head', 'chest', 'legs', 'feet', 'hands']) if (eq[k] && L(eq[k])) g[k] = L(eq[k]); if (eq.left && L(eq.left)) g.offhand = L(eq.left); else if (eq.light) g.offhand = { type: eq.light === 'lantern' ? 'lantern' : 'torch' }; return g; }
 export function carried() { let w = 0; for (const e of S.inv) { const d = ITEMS[e.id]; let wt = d.wt * e.n; if (d.type === 'armor' && isEquipped(e.id)) { if (d.cls === 'heavy') wt *= hasPerk('heavy', 3) ? 0 : hasPerk('heavy', 1) ? .5 : 1; else if (d.cls === 'light' && hasPerk('light', 2)) wt = 0; } w += wt; } return w; }
 export const carryMax = () => Math.round((110 + maxSt() * .5 + (at('str') - 40) * 1.5 + fxP('feather')) * (hasPerk('athletics', 3) ? 1.25 : 1));
 export const wearing = fac => { const c = ITEMS[S.eq.chest]; return !!c && c.faction === fac; };
@@ -82,7 +82,7 @@ export const maxHp = () => Math.round(S.base.hp + (at('end') - 40) + fxP('fortHp
 export const maxMp = () => Math.round((S.base.mp + (at('int') - 40) * 1.2 + fxP('fortMp')) * (X.needK?.('mp') ?? 1));
 export const maxSt = () => Math.round((S.base.st + (at('end') - 40) * .5 + (at('agi') - 40) * .5 + fxP('fortSt')) * (X.needK?.('st') ?? 1));
 export function armorRating() { let ar = 0, n = 0, light = 0; for (const slot of ['head', 'chest', 'legs', 'feet', 'hands', 'shield']) { const d = ITEMS[S.eq[slot]]; if (!d || !d.ar) continue; const s = d.cls === 'heavy' ? sk('heavy') : d.cls === 'light' ? sk('light') : 30; ar += d.ar * (.45 + s / 100 * .9) * (X.wearK?.(S.eq[slot]) ?? 1); if (slot !== 'shield') { n++; if (d.cls === 'light') light++; } }
-  if (light >= 4 && hasPerk('light', 4)) ar *= 1.5; if (hasPerk('leather', 4) && light) ar *= 1.1; ar *= X.treeAr?.() ?? 1; return ar + fxP('armor') + fxP('stoneform'); }
+  if (light >= 4 && hasPerk('light', 4)) ar *= 1.5; if (hasPerk('leather', 4) && light) ar *= 1.1; ar *= X.treeAr?.() ?? 1; return ar + (X.bareAr?.() || 0) + fxP('armor') + fxP('stoneform'); }
 export const armorKinds = () => { const o = { heavy: 0, light: 0 }; for (const slot of ['head', 'chest', 'legs', 'feet', 'hands']) { const d = ITEMS[S.eq[slot]]; if (d && o[d.cls] !== undefined) o[d.cls]++; } return o; };
 // add an effect to something alive: [id, magnitude, seconds]. Zero seconds = at once.
 export function applyFx(e, [id, mag, dur], src) {
