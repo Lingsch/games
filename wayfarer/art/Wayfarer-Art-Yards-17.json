@@ -1,0 +1,152 @@
+[
+  {
+    "k": "yard",
+    "site": "Deepforge",
+    "yard": "Deepforge-Baths",
+    "host": "f:deepforge",
+    "items": [
+      {
+        "f": "p/deepforge/deepforge-baths.glb",
+        "n": "Baths",
+        "b": [
+          [
+            -0.68,
+            -0.00124,
+            -0.795
+          ],
+          [
+            0.8865,
+            1.021,
+            0.621
+          ]
+        ],
+        "t": 844
+      }
+    ]
+  },
+  {
+    "k": "yard",
+    "site": "Deepforge",
+    "yard": "Deepforge-Lamplight",
+    "host": "f:deepforge",
+    "items": [
+      {
+        "f": "p/deepforge/deepforge-lamplight.glb",
+        "n": "Lamplight",
+        "b": [
+          [
+            -0.753,
+            -0.00191,
+            -0.64
+          ],
+          [
+            0.706,
+            1.52828,
+            0.5
+          ]
+        ],
+        "t": 876
+      }
+    ]
+  },
+  {
+    "k": "yard",
+    "site": "Deepforge",
+    "yard": "Deepforge-Drying",
+    "host": "f:deepforge",
+    "items": [
+      {
+        "f": "p/deepforge/deepforge-drying.glb",
+        "n": "Drying",
+        "b": [
+          [
+            -0.64201,
+            0.0,
+            -0.5675
+          ],
+          [
+            0.63124,
+            1.737,
+            0.65024
+          ]
+        ],
+        "t": 1196
+      }
+    ]
+  },
+  {
+    "k": "yard",
+    "site": "Last Ember",
+    "yard": "Lastember-Ashcap",
+    "host": "b:ward_lastember_3",
+    "items": [
+      {
+        "f": "p/last-ember/lastember-ashcap.glb",
+        "n": "Ashcap",
+        "b": [
+          [
+            -0.715,
+            0.0,
+            -0.70766
+          ],
+          [
+            0.745,
+            1.323,
+            0.793
+          ]
+        ],
+        "t": 1016
+      }
+    ]
+  },
+  {
+    "k": "yard",
+    "site": "Last Ember",
+    "yard": "Lastember-Bread",
+    "host": "b:ward_lastember_2",
+    "items": [
+      {
+        "f": "p/last-ember/lastember-bread.glb",
+        "n": "Bread",
+        "b": [
+          [
+            -0.944,
+            -0.00131,
+            -0.621
+          ],
+          [
+            0.769,
+            1.26253,
+            0.599
+          ]
+        ],
+        "t": 900
+      }
+    ]
+  },
+  {
+    "k": "yard",
+    "site": "Last Ember",
+    "yard": "Lastember-Quilt",
+    "host": "b:ward_lastember_1",
+    "items": [
+      {
+        "f": "p/last-ember/lastember-quilt.glb",
+        "n": "Quilt",
+        "b": [
+          [
+            -0.851,
+            -0.006,
+            -0.461
+          ],
+          [
+            0.851,
+            1.468,
+            0.561
+          ]
+        ],
+        "t": 2056
+      }
+    ]
+  }
+]
