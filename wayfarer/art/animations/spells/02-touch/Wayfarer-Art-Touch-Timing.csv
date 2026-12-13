@@ -1,0 +1,23 @@
+Index,Spell,Rank,Palette,Actor clip,Gather frame,Contact frame,File,Animated nodes,Usage
+1,Burning Hand,Novice,fire,Flick,4,11,FX/01-BurningHand.glb,22,Touch
+2,Numbing Touch,Novice,frost,Clasp,6,15,FX/02-NumbingTouch.glb,22,Touch
+3,Shock Palm,Novice,storm,Flick,4,11,FX/03-ShockPalm.glb,49,Touch
+4,Stinging Hand,Novice,nettle,Flick,4,11,FX/04-StingingHand.glb,26,Touch
+5,Weaken,Novice,shadow,Siphon,7,17,FX/05-Weaken.glb,23,Touch
+6,Frost Grasp,Novice,frost,Clasp,6,15,FX/06-FrostGrasp.glb,16,Touch
+7,Sap Strength,Apprentice,shadow,Siphon,7,17,FX/07-SapStrength.glb,24,Touch
+8,Mana Burn,Apprentice,mana,Siphon,7,17,FX/08-ManaBurn.glb,42,Touch
+9,Rime Hand,Apprentice,frost,Clasp,6,15,FX/09-RimeHand.glb,27,Touch
+10,Searing Grip,Apprentice,fire,Clasp,6,15,FX/10-SearingGrip.glb,22,Touch
+11,Storm Grip,Apprentice,storm,Clasp,6,15,FX/11-StormGrip.glb,71,Touch
+12,Thunder Palm,Apprentice,storm,Flick,4,11,FX/12-ThunderPalm.glb,58,Touch
+13,Stone Fist,Journeyman,stone,Quake,8,18,FX/13-StoneFist.glb,31,Touch
+14,Heart of Winter,Journeyman,frost,Seal,8,20,FX/14-HeartofWinter.glb,51,Touch
+15,Molten Grip,Journeyman,magma,Clasp,6,15,FX/15-MoltenGrip.glb,28,Touch
+16,Ember Heart,Journeyman,fire,Heart,5,22,FX/16-EmberHeart.glb,39,Touch
+17,Thunderclap,Journeyman,storm,Quake,8,18,FX/17-Thunderclap.glb,80,Touch
+18,Dragon's Hand,Expert,dragon,Heart,5,22,FX/18-DragonsHand.glb,34,Touch
+19,Grip of the Deep,Expert,deep,Seal,8,20,FX/19-GripoftheDeep.glb,37,Touch
+20,Storm Heart,Expert,storm,Heart,5,22,FX/20-StormHeart.glb,143,Touch
+21,Hand of Ruin,Master,ruin,Quake,8,18,FX/21-HandofRuin.glb,96,Touch
+22,Sunheart,Master,sun,Heart,5,22,FX/22-Sunheart.glb,57,Touch

@@ -1,0 +1,27 @@
+Index,Spell,Rank,Kind,Palette,Actor clip,Release,Accent,File,Nodes
+1,Douse,Novice,Bolt,water,Douse,12,21,FX/01-Douse.glb,38
+2,Pebble Skin,Novice,On self,earth,Mantle,16,16,FX/02-PebbleSkin.glb,30
+3,Ember Ward,Novice,On self,flame,Mantle,16,16,FX/03-EmberWard.glb,24
+4,Gust,Novice,Gust,wind,Gust,13,20,FX/04-Gust.glb,23
+5,Rime Coat,Novice,On self,frost,Mantle,16,16,FX/05-RimeCoat.glb,31
+6,Dust Cloud,Novice,Everyone near,dust,Pulse,17,24,FX/06-DustCloud.glb,61
+7,Wall of Flame,Novice,Wall,flame,Gust,13,20,FX/07-WallofFlame.glb,60
+8,Storm Ward,Apprentice,On self,storm,Mantle,16,16,FX/08-StormWard.glb,77
+9,Stoneskin,Apprentice,On self,earth,Mantle,16,16,FX/09-Stoneskin.glb,27
+10,Gale,Apprentice,Gust,wind,Gale,14,20,FX/10-Gale.glb,51
+11,Oil Slick,Apprentice,Everyone near,oil,Pulse,17,24,FX/11-OilSlick.glb,46
+12,Frost Nova,Apprentice,Around you,frost,Pulse,17,24,FX/12-FrostNova.glb,48
+13,Mudslide,Apprentice,Around you,earth,Pulse,17,24,FX/13-Mudslide.glb,63
+14,Ring of Fire,Apprentice,Around you,flame,Pulse,17,24,FX/14-RingofFire.glb,57
+15,Still Water,Apprentice,Around you,frost,Pulse,17,24,FX/15-StillWater.glb,21
+16,Shaken Ground,Apprentice,Around you,earth,Stamp,16,22,FX/16-ShakenGround.glb,84
+17,Steam Burst,Journeyman,Around you,steam,Pulse,17,24,FX/17-SteamBurst.glb,53
+18,Elemental Ward,Journeyman,On self,prism,Mantle,16,16,FX/18-ElementalWard.glb,32
+19,Whirlwind,Journeyman,Gust,wind,Lift,18,24,FX/19-Whirlwind.glb,42
+20,Earthquake,Journeyman,Around you,earth,Stamp,16,22,FX/20-Earthquake.glb,110
+21,Thunderstorm,Journeyman,Around you,storm,Tempest,20,26,FX/21-Thunderstorm.glb,98
+22,Mountain Skin,Expert,On self,magma,Mantle,16,16,FX/22-MountainSkin.glb,51
+23,Blizzard,Expert,Around you,frost,Tempest,20,26,FX/23-Blizzard.glb,79
+24,Inferno,Expert,Around you,flame,Tempest,20,26,FX/24-Inferno.glb,94
+25,Cataclysm,Master,Around you,magma,Stamp,16,22,FX/25-Cataclysm.glb,114
+26,Firestorm,Master,Around you,flame,Tempest,20,26,FX/26-Firestorm.glb,78

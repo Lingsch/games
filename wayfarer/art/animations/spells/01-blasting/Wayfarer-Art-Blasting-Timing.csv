@@ -1,0 +1,28 @@
+Index,Spell,Rank,Palette,Actor clip,Release frame,Impact frame,File,Animated nodes,Usage
+1,Spark,Novice,storm,Snap,10,13,FX/01-Spark.glb,37,Study
+2,Static,Novice,storm,Snap,10,13,FX/02-Static.glb,78,Study
+3,Cinder,Novice,fire,Sweep,14,22,FX/03-Cinder.glb,34,Study
+4,Sling Stone,Novice,stone,Sweep,14,22,FX/04-SlingStone.glb,29,Study
+5,Naphtha Bolt,Novice,oil,Sweep,14,22,FX/05-NaphthaBolt.glb,48,Study
+6,Frost Shard,Novice,frost,Sweep,14,22,FX/06-FrostShard.glb,37,Study
+7,Firebolt,Novice,fire,Sweep,14,22,FX/07-Firebolt.glb,37,Study
+8,Scald,Apprentice,steam,Gather,18,26,FX/08-Scald.glb,42,Study
+9,Flash Freeze,Apprentice,frost,Gather,18,26,FX/09-FlashFreeze.glb,44,Study
+10,Ice Spear,Apprentice,frost,Gather,18,26,FX/10-IceSpear.glb,35,Study
+11,Lightning Bolt,Apprentice,storm,Snap,10,13,FX/11-LightningBolt.glb,55,Study
+12,Hail,Apprentice,frost,Gather,18,26,FX/12-Hail.glb,46,Study
+13,Shock Burst,Apprentice,storm,Gather,18,26,FX/13-ShockBurst.glb,98,Study
+14,Fireball,Apprentice,fire,Gather,18,26,FX/14-Fireball.glb,45,Study
+15,Acid Spray,Journeyman,acid,Sweep,14,22,FX/15-AcidSpray.glb,64,Study
+16,Boulder,Journeyman,stone,Heave,15,27,FX/16-Boulder.glb,44,Study
+17,Chain Lightning,Journeyman,storm,Snap,10,13,FX/17-ChainLightning.glb,99,Study
+18,Ice Storm,Journeyman,frost,Crown,22,28,FX/18-IceStorm.glb,56,Study
+19,Great Fireball,Journeyman,fire,Crown,22,28,FX/19-GreatFireball.glb,73,Study
+20,Thunderbolt,Expert,storm,Snap,10,13,FX/20-Thunderbolt.glb,81,Study
+21,Glacier Lance,Expert,frost,Crown,22,28,FX/21-GlacierLance.glb,42,Study
+22,Sunfire,Expert,sun,Crown,22,28,FX/22-Sunfire.glb,62,Study
+23,Meteor,Expert,meteor,Heave,15,27,FX/23-Meteor.glb,59,Study
+24,Absolute Cold,Master,frost,Crown,22,28,FX/24-AbsoluteCold.glb,67,Study
+25,Incinerate,Master,fire,Crown,22,28,FX/25-Incinerate.glb,66,Study
+26,Storm of the Four Winds,Master,storm,Crown,22,28,FX/26-StormoftheFourWinds.glb,108,Study
+27,The Hum,Special,hum,Sweep,14,22,FX/27-TheHum.glb,17,Gallery only

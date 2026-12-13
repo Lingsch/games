@@ -1,0 +1,13 @@
+Move,First frame,Last frame,Accent frames at 24 fps
+Spear / Thrust,1,36,14
+Spear / Quick thrust,37,72,46
+Spear / Wide sweep,73,108,87
+Spear / Long lunge,109,144,126
+Spear / Triple thrust,145,180,152 160 168
+Spear / Sprint thrust,181,216,194
+Sword / Slash,217,252,229
+Sword / Backhand,253,288,265
+Sword / Lunging thrust,289,324,303
+Sword / Spinning slash,325,360,341
+Sword / Charged spin,361,396,381
+Sword / Sprint lunge,397,432,410

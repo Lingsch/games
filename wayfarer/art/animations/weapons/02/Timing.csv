@@ -1,0 +1,15 @@
+Move,First frame,Last frame,Accent at 24 fps,Release
+Bow / Quick shot,1,48,24,18
+Bow / Full draw,49,108,85,79
+Dagger / Quick slash,109,126,116,
+Dagger / Quick backhand,127,144,134,
+Dagger / Short lunge,145,164,154,
+Dagger / Returning slash,165,184,174,
+Dagger / Long lunge,185,214,199,
+Dagger / Charged lunge,215,248,234,
+Dagger / Sprint lunge,249,276,261,
+Two-handed / Wide slash,277,312,293,
+Two-handed / Wide backhand,313,348,329,
+Two-handed / Overhead slam,349,394,372,
+Two-handed / Spinning backhand,395,442,421,
+Two-handed / Sprint slash,443,480,460,
