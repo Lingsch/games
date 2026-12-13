@@ -1,0 +1,120 @@
+{
+  "race": "Troll kin",
+  "frames": {
+    "Idle": 72,
+    "Walk": 36,
+    "Run": 24,
+    "Wave": 48,
+    "Listen": 48
+  },
+  "presets": [
+    {
+      "file": "Wayfarer-Art-Bram-05.glb",
+      "character": "Bram",
+      "outfit": "Hill wool",
+      "meshes": {
+        "armL": "Bram \u2022 armL",
+        "armR": "Bram \u2022 armR",
+        "collar": "Bram \u2022 collar",
+        "earL": "Bram \u2022 earL",
+        "earR": "Bram \u2022 earR",
+        "eyes": "Bram \u2022 eyes",
+        "footL": "Bram \u2022 footL",
+        "footR": "Bram \u2022 footR",
+        "foreL": "Bram \u2022 foreL",
+        "foreR": "Bram \u2022 foreR",
+        "handL": "Bram \u2022 handL",
+        "handR": "Bram \u2022 handR",
+        "head": "Bram \u2022 head",
+        "jaw": "Bram \u2022 jaw",
+        "legL": "Bram \u2022 legL",
+        "legR": "Bram \u2022 legR",
+        "pelvis": "Bram \u2022 pelvis",
+        "shinL": "Bram \u2022 shinL",
+        "shinR": "Bram \u2022 shinR",
+        "spine": "Bram \u2022 spine"
+      }
+    },
+    {
+      "file": "Wayfarer-Art-Luma-05.glb",
+      "character": "Luma",
+      "outfit": "River beads",
+      "meshes": {
+        "armL": "Luma \u2022 armL",
+        "armR": "Luma \u2022 armR",
+        "collar": "Luma \u2022 collar",
+        "earL": "Luma \u2022 earL",
+        "earR": "Luma \u2022 earR",
+        "eyes": "Luma \u2022 eyes",
+        "footL": "Luma \u2022 footL",
+        "footR": "Luma \u2022 footR",
+        "foreL": "Luma \u2022 foreL",
+        "foreR": "Luma \u2022 foreR",
+        "handL": "Luma \u2022 handL",
+        "handR": "Luma \u2022 handR",
+        "head": "Luma \u2022 head",
+        "jaw": "Luma \u2022 jaw",
+        "legL": "Luma \u2022 legL",
+        "legR": "Luma \u2022 legR",
+        "pelvis": "Luma \u2022 pelvis",
+        "shinL": "Luma \u2022 shinL",
+        "shinR": "Luma \u2022 shinR",
+        "spine": "Luma \u2022 spine"
+      }
+    },
+    {
+      "file": "Wayfarer-Art-Bram-Luma-05.glb",
+      "character": "Bram",
+      "outfit": "River beads",
+      "meshes": {
+        "armL": "Bram \u2022 armL",
+        "armR": "Bram \u2022 armR",
+        "earL": "Bram \u2022 earL",
+        "earR": "Bram \u2022 earR",
+        "eyes": "Bram \u2022 eyes",
+        "foreL": "Bram \u2022 foreL",
+        "foreR": "Bram \u2022 foreR",
+        "handL": "Bram \u2022 handL",
+        "handR": "Bram \u2022 handR",
+        "head": "Bram \u2022 head",
+        "jaw": "Bram \u2022 jaw",
+        "collar": "Luma \u2022 collar",
+        "footL": "Luma \u2022 footL",
+        "footR": "Luma \u2022 footR",
+        "legL": "Luma \u2022 legL",
+        "legR": "Luma \u2022 legR",
+        "pelvis": "Luma \u2022 pelvis",
+        "shinL": "Luma \u2022 shinL",
+        "shinR": "Luma \u2022 shinR",
+        "spine": "Luma \u2022 spine"
+      }
+    },
+    {
+      "file": "Wayfarer-Art-Luma-Bram-05.glb",
+      "character": "Luma",
+      "outfit": "Hill wool",
+      "meshes": {
+        "collar": "Bram \u2022 collar",
+        "footL": "Bram \u2022 footL",
+        "footR": "Bram \u2022 footR",
+        "legL": "Bram \u2022 legL",
+        "legR": "Bram \u2022 legR",
+        "pelvis": "Bram \u2022 pelvis",
+        "shinL": "Bram \u2022 shinL",
+        "shinR": "Bram \u2022 shinR",
+        "spine": "Bram \u2022 spine",
+        "armL": "Luma \u2022 armL",
+        "armR": "Luma \u2022 armR",
+        "earL": "Luma \u2022 earL",
+        "earR": "Luma \u2022 earR",
+        "eyes": "Luma \u2022 eyes",
+        "foreL": "Luma \u2022 foreL",
+        "foreR": "Luma \u2022 foreR",
+        "handL": "Luma \u2022 handL",
+        "handR": "Luma \u2022 handR",
+        "head": "Luma \u2022 head",
+        "jaw": "Luma \u2022 jaw"
+      }
+    }
+  ]
+}

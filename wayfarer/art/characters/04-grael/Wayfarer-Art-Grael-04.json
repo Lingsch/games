@@ -1,0 +1,132 @@
+{
+  "race": "Grael",
+  "joints": [
+    "pelvis",
+    "spine",
+    "ember",
+    "mantle",
+    "head",
+    "eyes",
+    "armL",
+    "foreL",
+    "handL",
+    "armR",
+    "foreR",
+    "handR",
+    "legL",
+    "shinL",
+    "footL",
+    "legR",
+    "shinR",
+    "footR"
+  ],
+  "actions_seconds": {
+    "Idle": 3,
+    "Run": 0.91667,
+    "ShoulderRoll": 2,
+    "Walk": 1.33333,
+    "Wave": 2
+  },
+  "presets": [
+    {
+      "file": "Wayfarer-Art-Flint-04.glb",
+      "character": "Flint",
+      "outfit": "Trail pack",
+      "meshes": {
+        "armL": "Flint \u2022 armL",
+        "armR": "Flint \u2022 armR",
+        "ember": "Flint \u2022 ember",
+        "eyes": "Flint \u2022 eyes",
+        "footL": "Flint \u2022 footL",
+        "footR": "Flint \u2022 footR",
+        "foreL": "Flint \u2022 foreL",
+        "foreR": "Flint \u2022 foreR",
+        "handL": "Flint \u2022 handL",
+        "handR": "Flint \u2022 handR",
+        "head": "Flint \u2022 head",
+        "legL": "Flint \u2022 legL",
+        "legR": "Flint \u2022 legR",
+        "mantle": "Flint \u2022 mantle",
+        "pelvis": "Flint \u2022 pelvis",
+        "shinL": "Flint \u2022 shinL",
+        "shinR": "Flint \u2022 shinR",
+        "spine": "Flint \u2022 spine"
+      }
+    },
+    {
+      "file": "Wayfarer-Art-Flint-Ochre-04.glb",
+      "character": "Flint",
+      "outfit": "Council cape",
+      "meshes": {
+        "armL": "Flint \u2022 armL",
+        "armR": "Flint \u2022 armR",
+        "ember": "Flint \u2022 ember",
+        "eyes": "Flint \u2022 eyes",
+        "foreL": "Flint \u2022 foreL",
+        "foreR": "Flint \u2022 foreR",
+        "handL": "Flint \u2022 handL",
+        "handR": "Flint \u2022 handR",
+        "head": "Flint \u2022 head",
+        "footL": "Ochre \u2022 footL",
+        "footR": "Ochre \u2022 footR",
+        "legL": "Ochre \u2022 legL",
+        "legR": "Ochre \u2022 legR",
+        "mantle": "Ochre \u2022 mantle",
+        "pelvis": "Ochre \u2022 pelvis",
+        "shinL": "Ochre \u2022 shinL",
+        "shinR": "Ochre \u2022 shinR",
+        "spine": "Ochre \u2022 spine"
+      }
+    },
+    {
+      "file": "Wayfarer-Art-Ochre-04.glb",
+      "character": "Ochre",
+      "outfit": "Council cape",
+      "meshes": {
+        "armL": "Ochre \u2022 armL",
+        "armR": "Ochre \u2022 armR",
+        "ember": "Ochre \u2022 ember",
+        "eyes": "Ochre \u2022 eyes",
+        "footL": "Ochre \u2022 footL",
+        "footR": "Ochre \u2022 footR",
+        "foreL": "Ochre \u2022 foreL",
+        "foreR": "Ochre \u2022 foreR",
+        "handL": "Ochre \u2022 handL",
+        "handR": "Ochre \u2022 handR",
+        "head": "Ochre \u2022 head",
+        "legL": "Ochre \u2022 legL",
+        "legR": "Ochre \u2022 legR",
+        "mantle": "Ochre \u2022 mantle",
+        "pelvis": "Ochre \u2022 pelvis",
+        "shinL": "Ochre \u2022 shinL",
+        "shinR": "Ochre \u2022 shinR",
+        "spine": "Ochre \u2022 spine"
+      }
+    },
+    {
+      "file": "Wayfarer-Art-Ochre-Flint-04.glb",
+      "character": "Ochre",
+      "outfit": "Trail pack",
+      "meshes": {
+        "footL": "Flint \u2022 footL",
+        "footR": "Flint \u2022 footR",
+        "legL": "Flint \u2022 legL",
+        "legR": "Flint \u2022 legR",
+        "mantle": "Flint \u2022 mantle",
+        "pelvis": "Flint \u2022 pelvis",
+        "shinL": "Flint \u2022 shinL",
+        "shinR": "Flint \u2022 shinR",
+        "spine": "Flint \u2022 spine",
+        "armL": "Ochre \u2022 armL",
+        "armR": "Ochre \u2022 armR",
+        "ember": "Ochre \u2022 ember",
+        "eyes": "Ochre \u2022 eyes",
+        "foreL": "Ochre \u2022 foreL",
+        "foreR": "Ochre \u2022 foreR",
+        "handL": "Ochre \u2022 handL",
+        "handR": "Ochre \u2022 handR",
+        "head": "Ochre \u2022 head"
+      }
+    }
+  ]
+}

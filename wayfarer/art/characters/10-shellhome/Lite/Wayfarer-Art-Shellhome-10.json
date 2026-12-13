@@ -1,0 +1,124 @@
+[
+  {
+    "file": "Wayfarer-Art-Siv-Land-10.glb",
+    "character": "Siv",
+    "form": "Land",
+    "meshes": {
+      "armL": "Siv \u2022 armL",
+      "armR": "Siv \u2022 armR",
+      "earL": "Siv \u2022 earL",
+      "earR": "Siv \u2022 earR",
+      "eyes": "Siv \u2022 eyes",
+      "footL": "Siv \u2022 footL",
+      "footR": "Siv \u2022 footR",
+      "foreL": "Siv \u2022 foreL",
+      "foreR": "Siv \u2022 foreR",
+      "hair": "Siv \u2022 hair",
+      "handL": "Siv \u2022 handL",
+      "handR": "Siv \u2022 handR",
+      "head": "Siv \u2022 head",
+      "legL": "Siv \u2022 legL",
+      "legR": "Siv \u2022 legR",
+      "mantle": "Siv \u2022 mantle",
+      "pelvis": "Siv \u2022 pelvis",
+      "shinL": "Siv \u2022 shinL",
+      "shinR": "Siv \u2022 shinR",
+      "spine": "Siv \u2022 spine"
+    },
+    "frames": {
+      "Idle": 72,
+      "Run": 18,
+      "Walk": 28,
+      "Wave": 48
+    }
+  },
+  {
+    "file": "Wayfarer-Art-Cove-Land-10.glb",
+    "character": "Cove",
+    "form": "Land",
+    "meshes": {
+      "armL": "Cove \u2022 armL",
+      "armR": "Cove \u2022 armR",
+      "earL": "Cove \u2022 earL",
+      "earR": "Cove \u2022 earR",
+      "eyes": "Cove \u2022 eyes",
+      "footL": "Cove \u2022 footL",
+      "footR": "Cove \u2022 footR",
+      "foreL": "Cove \u2022 foreL",
+      "foreR": "Cove \u2022 foreR",
+      "hair": "Cove \u2022 hair",
+      "handL": "Cove \u2022 handL",
+      "handR": "Cove \u2022 handR",
+      "head": "Cove \u2022 head",
+      "legL": "Cove \u2022 legL",
+      "legR": "Cove \u2022 legR",
+      "mantle": "Cove \u2022 mantle",
+      "pelvis": "Cove \u2022 pelvis",
+      "shinL": "Cove \u2022 shinL",
+      "shinR": "Cove \u2022 shinR",
+      "spine": "Cove \u2022 spine"
+    },
+    "frames": {
+      "Idle": 72,
+      "Run": 18,
+      "Walk": 28,
+      "Wave": 48
+    }
+  },
+  {
+    "file": "Wayfarer-Art-Siv-Sea-10.glb",
+    "character": "Siv",
+    "form": "Sea",
+    "meshes": {
+      "armL": "Siv \u2022 armL",
+      "armR": "Siv \u2022 armR",
+      "earL": "Siv \u2022 earL",
+      "earR": "Siv \u2022 earR",
+      "eyes": "Siv \u2022 eyes",
+      "fluke": "Siv \u2022 fluke",
+      "foreL": "Siv \u2022 foreL",
+      "foreR": "Siv \u2022 foreR",
+      "hair": "Siv \u2022 hair",
+      "handL": "Siv \u2022 handL",
+      "handR": "Siv \u2022 handR",
+      "head": "Siv \u2022 head",
+      "mantle": "Siv \u2022 mantle",
+      "pelvis": "Siv \u2022 pelvis",
+      "spine": "Siv \u2022 spine",
+      "tail": "Siv \u2022 tail"
+    },
+    "frames": {
+      "Dive": 48,
+      "Hover": 60,
+      "Swim": 36
+    }
+  },
+  {
+    "file": "Wayfarer-Art-Cove-Sea-10.glb",
+    "character": "Cove",
+    "form": "Sea",
+    "meshes": {
+      "armL": "Cove \u2022 armL",
+      "armR": "Cove \u2022 armR",
+      "earL": "Cove \u2022 earL",
+      "earR": "Cove \u2022 earR",
+      "eyes": "Cove \u2022 eyes",
+      "fluke": "Cove \u2022 fluke",
+      "foreL": "Cove \u2022 foreL",
+      "foreR": "Cove \u2022 foreR",
+      "hair": "Cove \u2022 hair",
+      "handL": "Cove \u2022 handL",
+      "handR": "Cove \u2022 handR",
+      "head": "Cove \u2022 head",
+      "mantle": "Cove \u2022 mantle",
+      "pelvis": "Cove \u2022 pelvis",
+      "spine": "Cove \u2022 spine",
+      "tail": "Cove \u2022 tail"
+    },
+    "frames": {
+      "Dive": 48,
+      "Hover": 60,
+      "Swim": 36
+    }
+  }
+]

@@ -1,0 +1,116 @@
+{
+  "race": "Dwarf",
+  "frames": {
+    "Idle": 72,
+    "Walk": 22,
+    "Run": 16,
+    "Wave": 48,
+    "Nod": 48
+  },
+  "presets": [
+    {
+      "file": "Wayfarer-Art-Thrain-Smith-09.glb",
+      "character": "Thrain",
+      "outfit": "Smith",
+      "meshes": {
+        "armL": "Thrain \u2022 armL",
+        "armR": "Thrain \u2022 armR",
+        "braids": "Thrain \u2022 braids",
+        "eyes": "Thrain \u2022 eyes",
+        "footL": "Thrain \u2022 footL",
+        "footR": "Thrain \u2022 footR",
+        "foreL": "Thrain \u2022 foreL",
+        "foreR": "Thrain \u2022 foreR",
+        "hair": "Thrain \u2022 hair",
+        "handL": "Thrain \u2022 handL",
+        "handR": "Thrain \u2022 handR",
+        "head": "Thrain \u2022 head",
+        "legL": "Thrain \u2022 legL",
+        "legR": "Thrain \u2022 legR",
+        "mantle": "Thrain \u2022 mantle",
+        "pelvis": "Thrain \u2022 pelvis",
+        "shinL": "Thrain \u2022 shinL",
+        "shinR": "Thrain \u2022 shinR",
+        "spine": "Thrain \u2022 spine"
+      }
+    },
+    {
+      "file": "Wayfarer-Art-Dagna-Jeweler-09.glb",
+      "character": "Dagna",
+      "outfit": "Jeweler",
+      "meshes": {
+        "armL": "Dagna \u2022 armL",
+        "armR": "Dagna \u2022 armR",
+        "braids": "Dagna \u2022 braids",
+        "eyes": "Dagna \u2022 eyes",
+        "footL": "Dagna \u2022 footL",
+        "footR": "Dagna \u2022 footR",
+        "foreL": "Dagna \u2022 foreL",
+        "foreR": "Dagna \u2022 foreR",
+        "hair": "Dagna \u2022 hair",
+        "handL": "Dagna \u2022 handL",
+        "handR": "Dagna \u2022 handR",
+        "head": "Dagna \u2022 head",
+        "legL": "Dagna \u2022 legL",
+        "legR": "Dagna \u2022 legR",
+        "mantle": "Dagna \u2022 mantle",
+        "pelvis": "Dagna \u2022 pelvis",
+        "shinL": "Dagna \u2022 shinL",
+        "shinR": "Dagna \u2022 shinR",
+        "spine": "Dagna \u2022 spine"
+      }
+    },
+    {
+      "file": "Wayfarer-Art-Thrain-Jeweler-09.glb",
+      "character": "Thrain",
+      "outfit": "Jeweler",
+      "meshes": {
+        "armL": "Dagna \u2022 armL",
+        "armR": "Dagna \u2022 armR",
+        "footL": "Dagna \u2022 footL",
+        "footR": "Dagna \u2022 footR",
+        "foreL": "Dagna \u2022 foreL",
+        "foreR": "Dagna \u2022 foreR",
+        "legL": "Dagna \u2022 legL",
+        "legR": "Dagna \u2022 legR",
+        "mantle": "Dagna \u2022 mantle",
+        "pelvis": "Dagna \u2022 pelvis",
+        "shinL": "Dagna \u2022 shinL",
+        "shinR": "Dagna \u2022 shinR",
+        "spine": "Dagna \u2022 spine",
+        "braids": "Thrain \u2022 braids",
+        "eyes": "Thrain \u2022 eyes",
+        "hair": "Thrain \u2022 hair",
+        "handL": "Thrain \u2022 handL",
+        "handR": "Thrain \u2022 handR",
+        "head": "Thrain \u2022 head"
+      }
+    },
+    {
+      "file": "Wayfarer-Art-Dagna-Smith-09.glb",
+      "character": "Dagna",
+      "outfit": "Smith",
+      "meshes": {
+        "braids": "Dagna \u2022 braids",
+        "eyes": "Dagna \u2022 eyes",
+        "hair": "Dagna \u2022 hair",
+        "handL": "Dagna \u2022 handL",
+        "handR": "Dagna \u2022 handR",
+        "head": "Dagna \u2022 head",
+        "armL": "Thrain \u2022 armL",
+        "armR": "Thrain \u2022 armR",
+        "footL": "Thrain \u2022 footL",
+        "footR": "Thrain \u2022 footR",
+        "foreL": "Thrain \u2022 foreL",
+        "foreR": "Thrain \u2022 foreR",
+        "legL": "Thrain \u2022 legL",
+        "legR": "Thrain \u2022 legR",
+        "mantle": "Thrain \u2022 mantle",
+        "pelvis": "Thrain \u2022 pelvis",
+        "shinL": "Thrain \u2022 shinL",
+        "shinR": "Thrain \u2022 shinR",
+        "spine": "Thrain \u2022 spine"
+      }
+    }
+  ]
+}
