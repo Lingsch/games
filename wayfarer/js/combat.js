@@ -6,6 +6,7 @@ import { ITEMS, MOBS, SPELLS, TIER_NEED, EFFECTS, ELEMENTAL, SKILLS } from './da
 import * as R from './rules.js';
 import { V } from './vfx.js';
 import { flash } from './chars.js';
+import { SPELLART } from './clips.js';
 import { M } from './toon.js';
 import { env, cutGrass } from './world.js';
 import * as Gm from './game.js';
@@ -135,6 +136,18 @@ export const MOVES = {
 const CHARGED = { sword: MV('slash1', 1, 1.1, { spin: 1, all: 1, arc: 3.3, kb: 1.2 }), great: MV('slash2', 1.1, 1.15, { spin: 1, all: 1, arc: 3.3, kb: 1.4 }), dagger: MV('thrust', .9, 1.25, { lunge: 9 }), axe: MV('slam', 1, 1.2, { stag: 1.2, brk: 1 }),
   mace: MV('upper', 1, 1.1, { stag: 1.8, kb: 1.5, brk: 1 }), hammer: MV('slam', 1.1, 1.2, { aoe: 4.2, stag: 1.4, brk: 1 }), spear: MV('thrust', 1.25, .55, { multi: [.3, .5, .7], lunge: 3, all: 1 }), staff: MV('sweep', 1, 1, { all: 1, arc: 2, kb: 2.2, stag: .6 }), fist: MV('upper', 1, 1.1, { stag: 1.2, kb: 1.6 }) };
 const DASH = MV('thrust', 1, 1.35, { lunge: 10 }), DASHES = { axe: MV('chop', 1, 1.35, { lunge: 9 }), mace: MV('chop', 1, 1.35, { lunge: 9 }), hammer: MV('slam', 1.1, 1.4, { lunge: 8, aoe: 2 }), great: MV('slash1', 1, 1.35, { lunge: 9, all: 1, arc: 1.5 }) }, PLUNGE = MV('slam', 1.1, 1.6, { aoe: 2.4, stag: .7, plunge: 1 });
+// Build 16.3: the art chat's clip for each move (clips.js). Moves a perk adds keep the game's own poses.
+const CLIPOF = new Map([[MOVES.sword[0], 'sword.slash'], [MOVES.sword[1], 'sword.backhand'], [MOVES.sword[2], 'sword.thrust'], [MOVES.sword[3], 'sword.spin'],
+  [MOVES.spear[0], 'spear.thrust'], [MOVES.spear[1], 'spear.quick'], [MOVES.spear[2], 'spear.sweep'], [MOVES.spear[3], 'spear.lunge'],
+  [MOVES.dagger[0], 'dagger.slash'], [MOVES.dagger[1], 'dagger.backhand'], [MOVES.dagger[2], 'dagger.short'], [MOVES.dagger[3], 'dagger.return'], [MOVES.dagger[4], 'dagger.lunge'],
+  [MOVES.great[0], 'great.slash'], [MOVES.great[1], 'great.backhand'], [MOVES.great[2], 'great.slam'],
+  [CHARGED.sword, 'sword.charged'], [CHARGED.spear, 'spear.triple'], [CHARGED.dagger, 'dagger.charged'], [CHARGED.great, 'great.spin'], [DASHES.great, 'great.sprint']]);
+const DASHCLIP = { sword: 'sword.sprint', spear: 'spear.sprint', dagger: 'dagger.sprint' };
+// a spell's casting clip: the art's own pairing by name, else the motion that fits its kind
+const DUELCLIP = { Fireball: 'Fireball', Ward: 'Ward', Spark: 'Spark', 'Frost Shard': 'FrostShard' };
+const KINDCLIP = { bolt: 'Sweep', touch: 'Flick', self: 'Mantle', area: 'Pulse', summon: 'Crown', corpse: 'Crown', target: 'Snap', mark: 'Seal', return: 'Seal', unlock: 'Snap' };
+export const castClip = sp => { const c = DUELCLIP[sp.n] || SPELLART[sp.n] || KINDCLIP[sp.kind] || 'Gather'; return 'cast.' + c; };
+export const clipOf = (mv, mk) => mv === DASH ? DASHCLIP[mk] || null : CLIPOF.get(mv) || null;
 const moveKey = w => !w ? 'fist' : w.twoH && (w.wtype === 'sword' || w.wtype === 'axe') ? 'great' : MOVES[w.wtype] ? w.wtype : 'sword';
 function faceFoe(p, maxD = 4.6) {
   const I = G.input, want = G.lockOn && !G.lockOn.dead ? Math.atan2(G.lockOn.x - p.x, G.lockOn.z - p.z) : (I.mx || I.my) ? p.yaw : G.camYaw + Math.PI; let best = null, bd = maxD;
@@ -149,7 +162,8 @@ function startSwing(p, power) {
   else if (!(p.comboT > 0) && G.input.sprint && (p.an?.speed || 0) > 5.5) mv = X.dashMove?.(mk) || DASHES[mk] || DASH;
   else { p.combo = p.comboT > 0 ? ((p.combo || 0) + 1) % list.length : 0; if (!(p.combo >= 0)) p.combo = 0; mv = list[p.combo]; }      /* Build 13.3: a held finisher left combo at -2, which crashed the next swing */
   p.st = Math.max(0, p.st - cost * (X.stK?.() ?? 1)); if (!p.act) faceFoe(p);
-  p.act = { name: mv.n, t: 0, dur: (power ? .8 : .45) * mv.dur / sp * (weak ? 1.3 : 1), hitU: HITU[mv.n] ?? (power ? .56 : .5), kind: power ? 'power' : 'light', weak, slow: .45, swing: true, mv, off: X.offSwing?.(p, power) || 0, yaw0: p.yaw, hits: mv.multi ? mv.multi.slice() : null };
+  p.act = { name: mv.n, t: 0, dur: (power ? .8 : .45) * mv.dur / sp * (weak ? 1.3 : 1), hitU: HITU[mv.n] ?? (power ? .56 : .5), kind: power ? 'power' : 'light', weak, slow: .45, swing: true, mv, off: X.offSwing?.(p, power) || 0, yaw0: p.yaw, hits: mv.multi ? mv.multi.slice() : null, clip: clipOf(mv, mk) };
+  if (p.act.clip) p.act.hk = mv.multi ? mv.multi.slice() : [p.act.hitU];
   p.comboT = mv.fin ? 0 : 1.1; if (mv.fin) p.combo = -1; X.sfx?.('swing'); if (mv.fin || power) X.sfx?.('swing');
 }
 function playerHit(p) {
@@ -187,7 +201,7 @@ export function playerCombat(dt) {
   const wasB = p.blocking; p.blocking = !!(I.alt && free && !bow); p.blockT = p.blocking ? (wasB ? p.blockT + dt : 0) : 9;
   if (bow) { const ammo = S.eq.ammo && R.itemCount(S.eq.ammo) ? S.eq.ammo : R.itemCount('arrow_iron') ? 'arrow_iron' : R.itemCount('arrow_crow') ? 'arrow_crow' : R.itemCount('arrow_silver') ? 'arrow_silver' : null;
     if (I.atk && free) { if (S.sheathed && I.atkDown) X.sheath?.(true); if (!ammo) { if (I.atkDown) X.toast?.('No arrows.', 'warn'); } else { p.aim = Math.min(1, (p.aim || 0) + dt * 1.15 * w.spd * (R.hasPerk('archery', 1) ? 1.2 : 1) * (X.drawK?.() ?? 1)); p.yaw += angDiff(p.yaw, G.lockOn ? Math.atan2(G.lockOn.x - p.x, G.lockOn.z - p.z) : G.camYaw + Math.PI) * Math.min(1, dt * 18); X.bowTick?.(p, dt, I, true); } }
-    else { if (p.aim > 0) { const rel = X.bowRelease?.(p) || {}; if (p.aim > .2 && ammo) { R.removeItem(ammo, 1); shoot(p, p.aim, ammo, null, rel); X.afterShot?.(p, ammo, rel); p.act = { name: 'loose', t: 0, dur: .3, hitU: 2 }; } p.aim = 0; } else X.bowTick?.(p, dt, I, false); } }
+    else { if (p.aim > 0) { const rel = X.bowRelease?.(p) || {}; if (p.aim > .2 && ammo) { R.removeItem(ammo, 1); shoot(p, p.aim, ammo, null, rel); X.afterShot?.(p, ammo, rel); p.act = { name: 'loose', t: 0, dur: .3, hitU: 2, clip: 'bow.quick' }; } p.aim = 0; } else X.bowTick?.(p, dt, I, false); } }
   else { p.aim = 0; if (I.atkDown && free && !p.swim && X.staffStrike?.(p)) { /* a staff with charges casts its spell (arcana.js) */ }
     else if (I.atkDown && (free || (p.act?.swing && p.act.t / p.act.dur > .55)) && !p.swim && !(p.stun > 0)) { p.act = null; startSwing(p, false); }
     else if (p.act?.kind === 'light' && I.atk && !p.act.done && p.act.t > .15 && p.act.t < p.act.dur * p.act.hitU && p.st > 12 && !I.atkDown) { const c = p.combo; p.act = null; p.comboT = 1; p.combo = Math.max(0, c - 1); startSwing(p, true); } }
@@ -282,7 +296,8 @@ export function castSpell(id, o = {}) {
   if (overRank(sp) && !o.free) X.toast?.(`${sp.n} is above your ${SKILLS[sp.sch]?.n || sp.sch} rank: four times the mana.`, 'warn', 'tier');
   const cost = o.free ? 0 : Math.round(spellCost(sp) * (o.k || 1)); if (p.mp < cost) { X.toast?.('Not enough mana.', 'warn', 'mana'); X.sfx?.('deny'); return; }
   const self = sp.kind === 'self' || sp.kind === 'summon' || sp.kind === 'area' || sp.kind === 'mark' || sp.kind === 'return' || !!X.selfKinds?.[sp.kind]; if (!self) faceFoe(p, 20);
-  p.act = { name: self ? 'castSelf' : 'cast', t: 0, dur: .55, hitU: 2, slow: .4, cast: () => {
+  X.spellFx?.(p, sp);
+  p.act = { name: self ? 'castSelf' : 'cast', clip: castClip(sp), hk: [.6], t: 0, dur: .55, hitU: 2, slow: .4, cast: () => {
     p.mp -= cost; R.gain(sp.sch, 1.5 + cost * .22); V.magic(p.x, p.y + 1.4, p.z, sp.col, 8, .4); let ok = true;
     const sv = R.sk(sp.sch), mul = (.7 + sv * .008) * (1 + (R.at('wil') - 40) * .004) * (o.pow || 1) * (X.spellMul?.(sp) ?? 1);
     if (X.castKinds?.[sp.kind]) ok = X.castKinds[sp.kind](p, sp, mul, sv) !== false;

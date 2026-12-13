@@ -64,7 +64,7 @@ X.modSpell = (sp0, o) => {
     if (f[0].startsWith('det') && hasTree('my_detect')) f[1] *= 2;
     if (s === 'alter' && hasTree('al_stab') && f[2]) f[2] *= 1.5; }
   if (s === 'illusion' || s === 'druid') { const ids = (sp.fx || []).map(f => f[0]); let ck = 1; if (hasTree('il_gaze') && s === 'illusion' && (ids.includes('calm') || ids.includes('charm'))) ck *= 1.5; if (hasTree('il_terror') && ids.includes('fear')) ck *= 1.5; if (hasTree('il_rage') && ids.includes('frenzy')) ck *= 1.5; if (hasTree('il_master') && s === 'illusion') ck *= 3; if (hasTree('dr_wild') && s === 'druid' && sp.only === 'beast') ck *= 1.5; sp.capK = (sp.capK || 1) * ck; }
-  if (s === 'conj' && (hasTree('co_bond') || hasTree('co_summon') || hasTree('co_host'))) { if (sp.dur && hasTree('co_summon')) sp.dur *= 2; if (hasTree('co_bond')) sp.lvlK = (sp.lvlK || 1) * 1.25; if (sp.kind === 'host' && hasTree('co_host')) sp.n = (sp.n || 3) + 2; }
+  if (s === 'conj' && (hasTree('co_bond') || hasTree('co_summon') || hasTree('co_host'))) { if (sp.dur && hasTree('co_summon')) sp.dur *= 2; if (hasTree('co_bond')) sp.lvlK = (sp.lvlK || 1) * 1.25; if (sp.kind === 'host' && hasTree('co_host')) sp.count = (sp.count || 3) + 2; }
   if (s === 'binding' && sp.bound && hasTree('bi_long')) sp.dur *= 2; if (s === 'binding' && sp.kind === 'unlock' && hasTree('bi_lock')) sp.lvl += 2;
   return sp;
 };

@@ -78,7 +78,7 @@ const LIST = [
   ['calltree', 'Wake the Old Tree', 'conj', 3, 90, 'summon', { summon: 'walkingtree', dur: 110, col: c(.35, .7, .25) }, 'An old tree walks. It is slow, and it does not stop.'],
   ['calldustbear', 'Call Dust Bear', 'conj', 3, 85, 'summon', { summon: 'dustbear', dur: 100, col: c(.75, .6, .4) }, 'A great bear of the western canyons.'],
   ['commandperson', 'Command Person', 'conj', 3, 70, 'command', { cmd: 'person', dur: 30, col: CON }, 'Someone fights at your side, then wakes as if from a dream. An assault, in law.'],
-  ['raisehost', 'Raise the Host', 'conj', 4, 150, 'host', { n: 3, dur: 90, illegal: 1, col: c(.6, 1, .8) }, 'Every body near you gets up, three at most. Forbidden, and seen for miles.'],
+  ['raisehost', 'Raise the Host', 'conj', 4, 150, 'host', { count: 3, dur: 90, illegal: 1, col: c(.6, 1, .8) }, 'Every body near you gets up, three at most. Forbidden, and seen for miles.'],
   ['wakemountain', 'Wake the Mountain', 'conj', 4, 150, 'summon', { summon: 'golem', dur: 240, lvlK: 1.6, col: c(.7, .65, .55) }, 'A war-golem in its full strength, for four minutes.'],
   // ---------------- Mysticism ----------------
   ['detlife', 'Detect Life', 'myst', 0, 14, 'self', { fx: [['detLife', 45, 60]], col: MYS }, 'You see the living through walls, out to forty-five paces.'],

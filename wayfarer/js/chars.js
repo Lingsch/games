@@ -6,6 +6,7 @@ import { charMat, faceMat } from './toon.js';
 import { faceTex, FACE_FRAME } from './atlas.js';
 import { mulberry32, strSeed, clamp, TAU, damp } from './core.js';
 import { templateFor, bodyFrom, moveExtra } from './charmodels.js';
+import { BONES, CLIPS } from './clips.js';
 
 export const SKIN = { human: [0xf4c8a0, 0xe9b388, 0xd89c70, 0xbd7d52, 0x93603e, 0xf8d9bc], varr: [0x9d7652, 0x7f5c3e, 0xb48f66, 0x62492f, 0xc6a880, 0x8a8078, 0xe8e0d0, 0x2e2622, 0xa8552e, 0x5a5e66],
   grael: [0x958f84, 0x7c7870, 0xa8a090, 0x6f7480, 0x34323a, 0xc9a877, 0xe4dfd4, 0x6f8a62, 0x9a4f38, 0x4a6a8a], sallow: [0xbfd0d2, 0xaebecb, 0xcad6cc, 0x8f9aa8, 0xd8d4c4, 0x9fb09a, 0xb4a4c4, 0x6f7f86] };
@@ -286,6 +287,16 @@ export const ATTACKS = {
   slam: { spine: [[[0, 0], [.4, -.45], [.62, .75], [1, 0]], null, null], armR: [[[0, -.3], [.4, -3.05], [.62, -.55], [1, -.3]], null, [[0, 0], [.4, -.25], [1, 0]]], foreR: [[[0, -.3], [.4, -.5], [.62, -.05], [1, -.3]], null, null], armL: [[[0, -.3], [.4, -3.0], [.62, -.6], [1, -.3]], null, [[0, 0], [.4, .3], [1, 0]]], foreL: [[[0, -.3], [.4, -.5], [.62, -.05], [1, -.3]], null, null], wR: [[[0, Math.PI * .46], [.4, Math.PI * .38], [.62, Math.PI * .7], [1, Math.PI * .46]], null, null] },
   roll: {},
 };
+// Build 16.3: a baked clip (clips.js) played on the game's clock. The art's accent frames land where the game hits:
+// u 0 is the clip's first moving frame, each accent is put at its u in hk (the game's hit moments), u 1 is where it settles.
+function clipPose(T, C, u, hk, wrist) {
+  const a = C.a[0] === 0 ? [] : C.a, h = hk && hk.length === a.length ? hk : a.map((v, i) => (i + 1) / (a.length + 1)), last = C.n - 1;
+  let f = last * u; for (let i = 0, u0 = 0, f0 = 0; i <= a.length; i++) { const u1 = i < a.length ? h[i] : 1, f1 = i < a.length ? a[i] : last; if (u <= u1 || i === a.length) { f = f0 + (f1 - f0) * clamp((u - u0) / Math.max(1e-4, u1 - u0), 0, 1); break; } u0 = u1; f0 = f1; }
+  const i0 = Math.min(last, Math.floor(f)), i1 = Math.min(last, i0 + 1), k = f - i0, st = BONES.length * 3 + 1 + (C.w ? 3 : 0), F = C.f, o0 = i0 * st, o1 = i1 * st, g = j => (F[o0 + j] + (F[o1 + j] - F[o0 + j]) * k) / 100;
+  for (let b = 0; b < BONES.length; b++) T[BONES[b]] = [g(b * 3), g(b * 3 + 1), g(b * 3 + 2)];
+  if (C.w && wrist) { const j = BONES.length * 3 + 1; T.wR = [g(j), g(j + 1), g(j + 2)]; }
+  return g(BONES.length * 3);
+}
 const Z3 = [0, 0, 0], IKV1 = new THREE.Vector3(), IKV2 = new THREE.Vector3();
 // st: { speed, sneak, block, air, swim, dead, sit, sleep, talk, work, act:{name,u}, hurt (0..1), aim (bow drawn 0..1), float }
 // the fiddle and bow, made the first time someone plays and kept on the model. The fiddle sits on the chest with its
@@ -318,7 +329,7 @@ export function animate(m, dt, st) {
   let by = 0, bz = 0, brx = 0, brz = 0; const br = Math.sin(p.t * 1.7); if (m.body.rotation.x > Math.PI) m.body.rotation.x -= TAU;
   T.spine = [br * .015 + run * .13, s * A * .12, 0]; T.head = [-br * .01 - run * .04, -s * A * .08, 0];
   T.legL = [-s * A * .82 * robe, 0, 0]; T.legR = [s * A * .82 * robe, 0, 0]; T.shinL = [Math.max(0, co) * A * 1.25 * robe, 0, 0]; T.shinR = [Math.max(0, -co) * A * 1.25 * robe, 0, 0];
-  T.footL = [0, 0, 0]; T.footR = [0, 0, 0];
+  T.footL = [0, 0, 0]; T.footR = [0, 0, 0]; T.pelvis = Z3;
   T.armL = [s * A * .7, 0, .09 + br * .01]; T.armR = [-s * A * .7, 0, -.09 - br * .01]; T.foreL = [-.14 - A * .55 - Math.max(0, -s) * A * .35, 0, 0]; T.foreR = [-.14 - A * .55 - Math.max(0, s) * A * .35, 0, 0]; T.handL = Z3; T.handR = Z3;
   T.footL = [(Math.max(0, -s) * .45 - Math.max(0, s) * .3) * A, 0, 0]; T.footR = [(Math.max(0, s) * .45 - Math.max(0, -s) * .3) * A, 0, 0];      // heel down in front, toe down behind
   by = Math.abs(s) * A * .05; brz = s * A * .03;      // the hips roll a little
@@ -365,7 +376,9 @@ export function animate(m, dt, st) {
   if (st.aim > 0 && m.bow) { T.spine[1] = -.7; T.head[1] = .6; T.armL = [-1.57, 0, 1.05]; T.foreL = [-.05, 0, 0]; T.armR = [-1.45, 0, .5]; T.foreR = [-.5 - st.aim * 1.6, 0, 0]; }
   { const w = m.bow && m.mounts?.weapon; if (w && w.parent === B.wL) { const k = st.aim > 0 ? Math.min(1, st.aim * 3) : 0; w.rotation.y = CANT * k; } }
   let rate = 13; if (B.wR) T.wR = [Math.PI * .46, 0, 0];
-  if (st.act && ATTACKS[st.act.name]) { const a = ATTACKS[st.act.name], u = st.act.u; rate = 30;
+  const CL = st.act?.c && CLIPS[st.act.c];
+  if (CL) { rate = 30; by += clipPose(T, CL, st.act.u, st.act.hk, B.wR && !m.bow); }      // Build 16.3: the art chat's animation, on the game's timing
+  else if (st.act && ATTACKS[st.act.name]) { const a = ATTACKS[st.act.name], u = st.act.u; rate = 30;
     for (const b in a) { const ks = a[b], cur = T[b] ? T[b].slice() : [0, 0, 0]; for (let i = 0; i < 3; i++) if (ks[i]) cur[i] = key(u, ks[i]); T[b] = cur; }
     if (st.act.name === 'roll' && (st.act.dir === 'left' || st.act.dir === 'right')) { const k = Math.sin(u * Math.PI), sg = st.act.dir === 'left' ? 1 : -1; by = .45 * k; brz = sg * .55 * k; for (const q of ['legL', 'legR']) T[q] = [-.9 * k, 0, 0]; for (const q of ['shinL', 'shinR']) T[q] = [1.3 * k, 0, 0]; T.armL = [0, 0, 1.1 * k]; T.armR = [0, 0, -1.1 * k]; }
     else if (st.act.name === 'roll') { const th = (st.act.dir === 'back' ? -1 : 1) * u * TAU; brx = th; by = .6 * (1 - Math.cos(th)) - .3 * Math.sin(u * Math.PI); bz = -.6 * Math.sin(th); for (const k of ['legL', 'legR']) T[k] = [-1.6, 0, 0]; for (const k of ['shinL', 'shinR']) T[k] = [1.9, 0, 0]; T.spine = [.9, 0, 0]; T.head = [.5, 0, 0]; }

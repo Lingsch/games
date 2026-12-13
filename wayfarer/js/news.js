@@ -2,6 +2,12 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 16.3', 'Swings and spells, animated.', [
+    'Sword, spear, dagger and two-handed sword now move as the art chat animated them: every regular swing, the finisher, the charged move and the sprint attack. Each lands on the same beat as before, so timing, reach and damage are unchanged.',
+    'Every spell has a casting motion from the art chat (snap, sweep, gather, heave, crown, flick, clasp, siphon, quake, heart, seal, douse, mantle, gust, gale, pulse, stamp, lift, tempest), chosen by the spell. The bow\'s release is animated too.',
+    '76 spells now show the art chat\'s own spell light when cast: fire, frost, storm, stone, water, wind and the rest. Bolts gather and leave the hand; the game\'s bolt still carries them to the target.',
+    'Settings: Fighting and casting, animated or classic.',
+    'Fixed: Raise the Host named itself "3" in the spellbook.' ]],
   ['Build 16.2', 'Everyone as the art chat made them.', [
     'The people of Wayfarer are now modelled in the art chat\'s style. Humans are built from a new kit made from the art chat\'s Courier: five hairstyles, two beards, four hats (cap, hood, straw, helm), a dress, a robe and an apron, chosen and coloured from who each person is.',
     'Every Varr, Grael and Sallow you meet is now the modelled figure from the Character Gallery, moving the way people in Wayfarer move: walking, running, working, fighting, holding their tools and weapons. The Varr keep their six kinds of horns, and their tails and ears move. The Sallow\'s veils trail behind them.',

@@ -67,7 +67,7 @@ X.castKinds = {
       if ((t.lvl || 1) > lvCap(sv) * mul * (sp.capK || 1) || (t.def?.named && sp.fx[0][0] !== 'blind')) continue; for (const f of sp.fx) { const cur = t.fx.find(q => q.id === f[0]); if (cur) cur.t = Math.max(cur.t, f[2]); else t.fx.push({ id: f[0], mag: f[1], t: f[2], a: 0 }); }
       if (sp.fx.some(f => f[0] === 'calm')) { t.hostilePC = false; if (t.ai) t.ai.tgt = null; } else if (t.t === 'npc' && t.law && !sp.illegal) Gm.commit('assault', 0, t); V.burst(t.x, t.y + 1.2, t.z, sp.col, 6, 1.5); n++; }
     if (!n) X.toast?.('Nobody near enough that it would work on.', 'warn'); return true; },
-  host: (p, sp, mul) => { const list = G.ents.filter(e => e.dead && !e.raised && e.t !== 'pc' && !e.def?.ghostly && dist(e, p) < 12).sort((a, b) => dist(a, p) - dist(b, p)).slice(0, sp.n);
+  host: (p, sp, mul) => { const list = G.ents.filter(e => e.dead && !e.raised && e.t !== 'pc' && !e.def?.ghostly && dist(e, p) < 12).sort((a, b) => dist(a, p) - dist(b, p)).slice(0, sp.count || 3);      // Build 16.2: 'count', so the spell keeps its name (it showed as '3')
     if (!list.length) { X.toast?.('Nobody here to ask.', 'warn'); return false; } for (const t of list) { t.dead = false; t.deadT = 0; t.hp = t.hpMax * .8 * Math.min(1.5, mul); t.team = 'summon'; t.hostilePC = false; t.raised = true; t.timer = sp.dur; t.loot = []; t.ai = { st: 'idle', t: 0 }; t.fx = []; V.poof(t.x, t.y + 1, t.z, sp.col); } X.sfx?.('poof'); return true; },
 };
 // ---------- moving ----------
