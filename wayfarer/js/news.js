@@ -2,6 +2,8 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 15.9', 'The talk log can go straight to Claude.', [
+    'Talk log: Send to Claude. Paste a key once on each device and your talk log goes to a private repository on your GitHub, where Claude can read it whenever you say "check the log". It sends every two minutes, when you mark a line or highlight words, and when you put the game away.' ]],
   ['Build 15.8', 'Four storylines of equal weight, and an art colour slider.', [
     'Gharro and the Folly, Harron and the hum, and Dunmere and the river now run as deep as the Choir. Each has a fourth quest: The Hill\'s Weight (shore up the ground under Halwick), Who Holds the Door (Harron\'s ward-book) and The Flood Mark (warn the low houses and choose who keeps the watch on Dunmere).',
     'Under each line there are now twenty-five things that can quietly give way: people, promises, timber, bells and ledgers. What gave way decides how the line ends, and how the Vale falls. Listen to the town\'s talk; it never says outright.',

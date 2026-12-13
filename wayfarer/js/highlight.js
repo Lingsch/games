@@ -40,7 +40,7 @@ X.hlMount = (card, { who, lines, you, li, e, chips: ch0 }) => { const chips = ch
     r.hl = [...new Set([...(r.hl || []), ...hl])]; r.reply = lines.join(' ').slice(0, 600); S.stats.hlMarked = (S.stats.hlMarked || 0) + hl.length; return hl.length; };
   b.addEventListener('click', ev => { ev.stopPropagation(); ev.preventDefault();
     if (!on) { on = true; wrap(); b.classList.add('pri'); count(); X.toast?.('Tap each word that needs an answer (tap again to undo). Then tap Done.', 'quest'); return; }
-    on = false; b.classList.remove('pri'); const n = save(); unwrap(); saved = saved || n > 0; b.textContent = n ? 'Highlighted' : 'Highlight'; if (n) X.toast?.(`${n} marked and saved with your game. To send them to Claude, just say "check the log" (or use Copy for Claude in the talk log).`, 'quest'); });
+    on = false; b.classList.remove('pri'); const n = save(); if (n) setTimeout(() => X.logSend?.(), 500); unwrap(); saved = saved || n > 0; b.textContent = n ? 'Highlighted' : 'Highlight'; if (n) X.toast?.(`${n} marked and saved with your game. To send them to Claude, just say "check the log" (or use Copy for Claude in the talk log).`, 'quest'); });
   // closing the window or moving on with words still marked keeps them
   const mo = new MutationObserver(() => { if (!document.body.contains(card)) { mo.disconnect(); if (on) { save(); X.hlOn = false; } } }); mo.observe(document.body, { childList: true, subtree: true });
 };
