@@ -1,0 +1,15 @@
+clip,family,move,fps,start_frame,impact_frame,end_frame,impact_seconds
+1,Axe,Chop,24,1,12,26,0.458
+2,Axe,Wide slash,24,1,13,29,0.500
+3,Axe,Overhead slam,24,1,20,42,0.792
+4,Axe,Charged slam,24,1,28,52,1.125
+5,Axe,Lunging chop,24,1,17,36,0.667
+6,Mace,Backhand,24,1,11,25,0.417
+7,Mace,Chop,24,1,13,28,0.500
+8,Mace,Uppercut,24,1,16,34,0.625
+9,Mace,Charged uppercut,24,1,25,45,1.000
+10,Mace,Lunging chop,24,1,17,36,0.667
+11,Hammer,Wide sweep,24,1,17,37,0.667
+12,Hammer,Ground slam,24,1,21,47,0.833
+13,Hammer,Charged slam,24,1,30,57,1.208
+14,Hammer,Lunging slam,24,1,20,47,0.792

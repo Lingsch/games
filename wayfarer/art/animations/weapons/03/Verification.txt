@@ -1,0 +1,17 @@
+01-Axe-Chop.glb 179 channels
+02-Axe-Wide-slash.glb 179 channels
+03-Axe-Overhead-slam.glb 180 channels
+04-Axe-Charged-slam.glb 180 channels
+05-Axe-Lunging-chop.glb 179 channels
+06-Mace-Backhand.glb 179 channels
+07-Mace-Chop.glb 179 channels
+08-Mace-Uppercut.glb 179 channels
+09-Mace-Charged-uppercut.glb 179 channels
+10-Mace-Lunging-chop.glb 179 channels
+11-Hammer-Wide-sweep.glb 179 channels
+12-Hammer-Ground-slam.glb 180 channels
+13-Hammer-Charged-slam.glb 180 channels
+14-Hammer-Lunging-slam.glb 180 channels
+PASS: 14 staged GLBs, 3 standalone GLBs, and 14 compact motion records.
+
+Blender re-import and actor motion checks: 14/14.
