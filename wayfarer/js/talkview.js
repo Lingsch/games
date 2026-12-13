@@ -61,8 +61,13 @@ export function topicsIn(text, e) { const out = [], taken = [], free = (a, b) =>
   for (const [a, b, say] of X.topicLinks?.(text, e) || []) put(a, b, say, 'topic');      // Build 13.0: key words people can answer (topics.js)
   for (const h of hlWords()) { const m = new RegExp(`\\b${reEsc(h)}\\b`, 'i').exec(text); if (m) put(m.index, m.index + m[0].length, `tell me about ${h}`, 'hl'); }
   const L = X.lifeOf?.(e.key); for (const id of L?.ids || []) { const kw = MOMENTS[id]?.kw; if (!kw) continue; const m = new RegExp(kw.source, 'i').exec(text); if (m) put(m.index, m.index + m[0].length, 'm:' + id, 'life'); }
-  for (const p of people()) { if (p.k === e.key) continue; const m = new RegExp(`\\b${reEsc(p.w)}\\b`).exec(text); if (m) put(m.index, m.index + m[0].length, `f:who is ${(p.sur ? p.full : p.w).toLowerCase()}`, 'person'); }
-  for (const p of X.talkWhere?.places?.() || []) for (const w of p.words) { if (w.length < 4) continue; const m = new RegExp(`\\b${reEsc(w)}\\b`, 'i').exec(text); if (m) { put(m.index, m.index + m[0].length, `f:what is ${w}`, 'place'); break; } }
+  // Build 15.8: places before people, longest first, so "the Salt Coast" is a place and not Brina Salt (Rod's talk log, 12 December)
+  { const cand = []; for (const p of X.talkWhere?.places?.() || []) for (const w of p.words) { if (w.length < 4) continue; const m = new RegExp(`\\b${reEsc(w)}\\b`, 'i').exec(text); if (m) cand.push([m.index, m.index + m[0].length, w]); }
+    cand.sort((a, b) => (b[1] - b[0]) - (a[1] - a[0])); for (const [a, b, w] of cand) put(a, b, `f:what is ${w}`, 'place'); }
+  // a name that runs straight on into another capitalised word is part of something else ("Salt Cellar", "Marsh Road"), unless it is their whole name
+  for (const p of people()) { if (p.k === e.key) continue; const re = new RegExp(`\\b${reEsc(p.w)}\\b`, 'g'); let m; while ((m = re.exec(text))) { const a = m.index, b = a + m[0].length, rest = text.slice(b), prev = text.slice(0, a);
+      const whole = p.full && text.slice(a).startsWith(p.full.split(' ').slice(p.full.split(' ').indexOf(p.w)).join(' ')) && p.full.split(' ').indexOf(p.w) < p.full.split(' ').length - 1;
+      if (!whole && /^ [A-Z][a-z]/.test(rest)) continue; put(a, b, `f:who is ${(p.sur ? p.full : p.w).toLowerCase()}`, 'person'); break; } }
   return out.sort((a, b) => a[0] - b[0]); }
 const STY = { topic: 'color:#6a3d8f;border-bottom:2px solid #a77fcf', hl: 'color:#7a4a00;border-bottom:2px solid #f0b400', life: 'color:#8a3a10;border-bottom:2px solid #d9784a', person: 'color:#1f4f8a;border-bottom:2px solid #6a9ad8', place: 'color:#2a6a3a;border-bottom:2px solid #6ab87a' };
 function linkify(p, e, ask) { const text = p.textContent, sp = topicsIn(text, e); if (!sp.length) return 0; let h = '', at = 0;

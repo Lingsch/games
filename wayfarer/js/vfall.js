@@ -19,6 +19,7 @@ import { Q } from './quests.js';
 import { card, bind, open, close } from './ui.js';
 import { enterDungeon } from './seadungeons.js';
 import { MOBS } from './data.js';
+import { gradeOf, brokeN as lineBroke } from './lines.js';
 
 const { st, flag, setFlag, set, give, has, QD } = Q;
 const hashS = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; };
@@ -36,12 +37,10 @@ export const LAST = 37;      // Build 15.7 (Rod): 37 days after you start, the m
 export const LINES = {
   choir: { name: 'The Choir and the dead', exit: 'north', ended: () => !!S.world.choir?.end,
     grade: () => { const e = S.world.choir?.end; return !e ? null : e.proper || e.kind === 'held' ? 'well' : e.kind; } },
-  folly: { name: 'Gharro and the Folly', exit: 'west', ended: () => done('folly') && done('cellars') && done('ledger'),
-    grade: () => { const n = (flag('follyEnd') !== 'watch' ? 1 : 0) + (flag('cellarEnd') === 'thorne' ? 1 : 0) + (flag('ledger') === 'sold' ? 1 : 0) + (S.quests.ledger?.st === 99 || !npcAlive('edwin') ? 1 : 0); return n === 0 ? 'well' : n <= 2 ? 'scarred' : 'fell'; } },
-  harron: { name: 'Harron and the hum', exit: 'east', ended: () => st('east1') >= 100,
-    grade: () => !npcAlive('corwin') ? 'fell' : EW().why === 'hum' ? 'scarred' : st('jam') >= 100 && st('notes') >= 100 ? 'well' : 'scarred' },
-  river: { name: 'Dunmere and the river', exit: 'south', ended: () => done('bell') && done('race') && done('proof'),
-    grade: () => { const n = (flag('bellSold') ? 1 : 0) + (flag('watKilled') ? 1 : 0); return n === 0 ? 'well' : n === 1 ? 'scarred' : 'fell'; } },
+  // Build 15.8: the other three lines end the way the Choir's does, made of what broke under them (lines.js)
+  folly: { name: 'Gharro and the Folly', exit: 'west', ended: () => !!S.world.lines?.folly?.end, grade: () => gradeOf('folly') },
+  harron: { name: 'Harron and the hum', exit: 'east', ended: () => !!S.world.lines?.harron?.end, grade: () => gradeOf('harron') },
+  river: { name: 'Dunmere and the river', exit: 'south', ended: () => !!S.world.lines?.river?.end, grade: () => gradeOf('river') },
 };
 const KEYS = Object.keys(LINES);
 
@@ -67,14 +66,18 @@ const PROGRESS = {
     if (flag('tallyJailed')) m.push([-1, 'With Tally in the cells, the guild dues had stopped going east, and whatever answered at the bottom had less to count with.']);
     if (flag('ledger') === 'sold') m.push([1, 'The dues had kept going east. Whatever was counting under the hill had been paid in full.']);
     if (st('west1') >= 20) m.push([-1, 'You had been down the War Shaft and come back. People remembered which way you had come out, and took it.']);
-    return m; },
+    if (flag('shoreEnd') === 'osric' && npcAlive('plumb')) m.push([-1, 'Osric Plumb knew which props carried the weight. He stood in the square and told people which streets to run down.']);
+    if (flag('shoreEnd') === 'thorne') m.push([1, 'Gharro\'s men had been taking props out where the rent was late. The streets that went first were the poor ones.']);
+    m.push(...breaks('folly')); return m; },
   harron: () => { const m = [];
     if (!npcAlive('corwin')) m.push([1, 'Harron Ashlar was dead, and nobody else knew there was a door under his floor.']);
     else if (EW().why === 'hum') m.push([1, 'The hum had had Harron for months. He did not hold the door. He opened it wider.']);
     else if (st('jam') >= 100 && st('notes') >= 100) m.push([-1, 'Harron Ashlar held his door from the inside for as long as a man can hold anything.']);
     if (!st('notes')) m.push([1, 'Harron\'s notes on stone were still in a raider\'s camp, and the working under the tower had nobody minding it.']);
     if (Object.keys(S.world.thread || {}).length >= 2) m.push([-1, 'Harron had seen enough of the long thread to know what was coming. He sent the Hollin carts down the west road the day before.']);
-    return m; },
+    if (flag('doorEnd') === 'edda' && npcAlive('edda')) m.push([-1, 'Edda Fenwick held the ward from the top of the stair for as long as she could, and that was most of the night.']);
+    if (flag('doorEnd') === 'thorne') m.push([1, 'The people Gharro sold the ward-book to were at the tower that night. They were not there to hold anything shut.']);
+    m.push(...breaks('harron')); return m; },
   river: () => { const m = [];
     if (!st('bell') && !st('proof')) m.push([1, 'Nobody had believed there was anything in the lake.']);
     if (flag('bellHung')) m.push([-1, 'The Dunmere bell rang from the Temple of the Four at the first of the water, and people climbed.']);
@@ -83,8 +86,13 @@ const PROGRESS = {
     if (flag('watKilled')) m.push([1, 'Haskett\'s mill went first. Nobody had been listening to the race since Little Wat was put down.']);
     if (st('proof') >= 100) m.push([-1, 'Everybody had seen your picture of the eye in Dunmere. When the lake came up, nobody stood about asking what it was.']);
     if (flag('boatMine') && npcAlive('aldous')) m.push([-1, 'Aldous took the Patience back and forth across the flood eleven times.']);
-    return m; },
+    if (flag('floodEnd') === 'boat' && npcAlive('aldous') && !flag('boatMine')) m.push([-1, 'Aldous had the Patience tied at the low dock with a lantern in her bow. He took the low houses off their roofs one boatload at a time.']);
+    if (flag('floodEnd') === 'thorne') m.push([1, 'Gharro\'s dyke held for an hour and then went all at once, and everything behind it went with it.']);
+    if (['aldous', 'harrow', 'haskett', 'gubbins'].filter(k => flag('warned_' + k)).length >= 3) m.push([-1, 'The low houses knew the \'61 mark. They had their things on the top shelf and their boots by the door.']);
+    m.push(...breaks('river')); return m; },
 };
+// what had given way under the line (lines.js), the same way the Choir's broken holds count
+function breaks(k) { const n = lineBroke(k); return n >= 8 ? [[1, 'Too much under it had already given way before the night came.']] : n && n <= 2 && S.world.lines?.[k]?.start ? [[-1, 'Most of what held it together was still in place, and it held for the first hour.']] : []; }
 // 2. how the lines you had already finished ended (they reach into this one)
 const CROSS = {
   choir: g => g === 'well' ? [-1, 'The Choir\'s business had been finished properly. The dead of that night stayed dead.'] : g === 'fell' ? [1, 'What had gone wrong with the Choir had never been put right, and the dead of that night got up again.'] : null,
@@ -153,7 +161,7 @@ function doomed() { const v = VF(); if (!v.ends.length) return v.doom = 'harron'
   if (!pool.length) pool = KEYS.filter(k => k !== v.ends[v.ends.length - 1].line);
   if (v.doom && pool.includes(v.doom)) return v.doom; v.doom = pool[(v.seed || 1) % pool.length]; return v.doom; }
 // nothing finished when the tower went: out by whichever road you knew best, the pass north if none
-const FAR = { choir: () => st('graves'), folly: () => Math.max(st('folly'), st('cellars'), st('ledger')), river: () => Math.max(st('bell'), st('race'), st('proof')) };
+const FAR = { choir: () => st('graves'), folly: () => Math.max(st('folly'), st('cellars'), st('ledger'), st('shore')), river: () => Math.max(st('bell'), st('race'), st('proof'), st('flood')) };
 const exitLine = () => { const e = VF().ends.filter(x => !x.after); if (e.length) return e[e.length - 1].line;
   let b = 'choir', bv = 0; for (const k in FAR) { const n = FAR[k]() || 0; if (n > bv) { bv = n; b = k; } } return b; };
 
@@ -189,7 +197,7 @@ function scatter(line, sev, seed) { const F = FALLS[line], rate = SEV_DEAD[sev],
   return out; }
 
 const KEEP = new Set(['salt1', 'west1', 'east1', 'south1', 'thread', 'first', 'boy', 'boars', 'charms', 'sap', 'queen', 'whisper']);
-const VALEQ = ['graves', 'lamps', 'turnips', 'jam', 'notes', 'wolves', 'ledger', 'charm', 'loaf', 'boy', 'bones', 'post', 'folly', 'cellars', 'buns', 'pip', 'dare', 'redeye', 'ned', 'honey', 'rumours', 'snares', 'sap', 'queen', 'proof', 'portrait', 'stariron', 'marbles', 'bell', 'race', 'boars', 'charms', 'whisper', 'venom', 'giltcamp'];
+const VALEQ = ['shore', 'door', 'flood', 'graves', 'lamps', 'turnips', 'jam', 'notes', 'wolves', 'ledger', 'charm', 'loaf', 'boy', 'bones', 'post', 'folly', 'cellars', 'buns', 'pip', 'dare', 'redeye', 'ned', 'honey', 'rumours', 'snares', 'sap', 'queen', 'proof', 'portrait', 'stariron', 'marbles', 'bell', 'race', 'boars', 'charms', 'whisper', 'venom', 'giltcamp'];
 function endQuests() { const n = { lost: 0 };
   for (const id of VALEQ) { if (KEEP.has(id) || !QD[id]) continue; const q = S.quests[id]; if (q && q.st >= 99) continue;
     if (q && q.st > 0) { q.st = 99; q.fall = 'The Vale fell before this was finished.'; n.lost++; } else S.quests[id] = { st: 99, fall: 'x', hide: 1 }; }
@@ -231,8 +239,8 @@ function ruin(dt) { const v = VF(); if (!v.fall || G.cell?.id !== 'vale' || X.pl
 // ---------- Build 15.6: the main thread through the Vale (Rod: make the story propel you to a new area) ----------
 // After the first night, the Vale's four troubles are named in one quest with a marker to the nearest one not yet
 // taken up. It follows you through seeing one to its end (no clock is ever shown) and closes when the Vale falls.
-const LEADQ = [['graves', () => spot('graveyard'), ['graves']], ['folly', () => flat('folly') || spot('folly'), ['folly', 'cellars', 'ledger']],
-  ['jam', () => spot('temple') || (BUILDINGS.temple && { x: BUILDINGS.temple.x, z: BUILDINGS.temple.z + 6 }), ['jam', 'notes', 'east1']], ['bell', () => spot('dock'), ['bell', 'race', 'proof']]];
+const LEADQ = [['graves', () => spot('graveyard'), ['graves']], ['folly', () => flat('folly') || spot('folly'), ['folly', 'cellars', 'ledger', 'shore']],
+  ['jam', () => spot('temple') || (BUILDINGS.temple && { x: BUILDINGS.temple.x, z: BUILDINGS.temple.z + 6 }), ['jam', 'notes', 'door', 'east1']], ['bell', () => spot('dock'), ['bell', 'race', 'proof', 'flood']]];
 const anyLine = () => LEADQ.some(([, , ids]) => ids.some(id => st(id) > 0)) || !!S.world.choir?.end;
 QD.vtrouble = { name: "The Vale's Troubles", mark: s => { if (s !== 10 && s !== 20) return null; const p = G.player; let b = null, bd = 1e9;
     for (const [, f, ids] of LEADQ) { if (ids.some(id => st(id) > 0)) continue; const m = f(); if (!m || !p) continue; const d = Math.hypot(m.x - p.x, m.z - p.z); if (d < bd) { bd = d; b = m; } } return s === 10 ? b : null; },

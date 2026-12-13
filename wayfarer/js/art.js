@@ -39,10 +39,17 @@ function pump() { const max = G.touch ? 2 : 3; if (busy >= max) return;
 function prep(root) { root.traverse(o => { if (!o.isMesh) return; const g = o.geometry, c = g.getAttribute('color');
     if (c && c.itemSize === 4) { const n = c.count, fx = new Float32Array(n * 3), rgb = new Uint8Array(n * 3);
       for (let i = 0; i < n; i++) { fx[i * 3] = -1; fx[i * 3 + 2] = c.getW(i) > .5 ? 1 : 0; rgb[i * 3] = Math.round(c.getX(i) * 255); rgb[i * 3 + 1] = Math.round(c.getY(i) * 255); rgb[i * 3 + 2] = Math.round(c.getZ(i) * 255); }
-      g.setAttribute('color', new THREE.BufferAttribute(rgb, 3, true)); g.setAttribute('aFx', new THREE.BufferAttribute(fx, 3)); }
+      g.userData.c0 = rgb.slice(); g.setAttribute('color', new THREE.BufferAttribute(rgb, 3, true)); g.setAttribute('aFx', new THREE.BufferAttribute(fx, 3)); toneGeo(g); TONED.add(g); }
     o.material = mat(); o.castShadow = o.receiveShadow = false; o.matrixAutoUpdate = false; o.updateMatrix(); });
   root.matrixAutoUpdate = false; root.updateMatrix(); return root; }
-function drop(e) { e.tpl?.traverse(o => o.isMesh && o.geometry.dispose()); e.tpl = null; e.st = 'idle'; }
+// Build 15.8: the art colour slider. The bake turned the art's linear colours into the sRGB the game draws with
+// (bright, matching the world). S.opts.artDark 0..100 mixes back toward the colours as they were made (deep).
+const TONED = new Set(); let lutT = -1, LUT = null;
+function lut() { const t = Math.max(0, Math.min(100, S.opts?.artDark ?? 0)) / 100; if (t === lutT && LUT) return LUT; lutT = t; LUT = new Uint8Array(256);
+  for (let i = 0; i < 256; i++) { const c = i / 255, lin = c <= .04045 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); LUT[i] = Math.round((c + (lin - c) * t) * 255); } return LUT; }
+function toneGeo(g) { const c0 = g.userData.c0, a = g.getAttribute('color'); if (!c0 || !a) return; const L = lut(), d = a.array; for (let i = 0; i < c0.length; i++) d[i] = L[c0[i]]; a.needsUpdate = true; }
+X.artTone = () => { lut(); for (const g of TONED) toneGeo(g); };
+function drop(e) { e.tpl?.traverse(o => { if (o.isMesh) { TONED.delete(o.geometry); o.geometry.dispose(); } }); e.tpl = null; e.st = 'idle'; }
 function tris(o) { let n = 0; o?.traverse(m => { if (m.isMesh) n += (m.geometry.index ? m.geometry.index.count : m.geometry.getAttribute('position').count) / 3; }); return n; }
 
 // ---------- slots: one place where a model may be shown ----------

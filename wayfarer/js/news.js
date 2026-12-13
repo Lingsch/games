@@ -2,6 +2,12 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 15.8', 'Four storylines of equal weight, and an art colour slider.', [
+    'Gharro and the Folly, Harron and the hum, and Dunmere and the river now run as deep as the Choir. Each has a fourth quest: The Hill\'s Weight (shore up the ground under Halwick), Who Holds the Door (Harron\'s ward-book) and The Flood Mark (warn the low houses and choose who keeps the watch on Dunmere).',
+    'Under each line there are now twenty-five things that can quietly give way: people, promises, timber, bells and ledgers. What gave way decides how the line ends, and how the Vale falls. Listen to the town\'s talk; it never says outright.',
+    'When enough has gone wrong, the trouble comes closer at night: rats out of the workings by the Folly, fire spirits round Harron\'s crag, the drowned on the shore of Dunmere.',
+    'Settings: an Art colour slider, from Bright (matches the rest of the world) to Deep (the art as it was made, darker and richer).',
+    'Talk: "the Salt Coast" in someone\'s answer is now a place you can ask about. It used to take you to Brina Salt.' ]],
   ['Build 15.7', 'The Vale does not wait.', [
     'The Vale does not wait for you for ever. If none of its troubles has been seen to its end in time, the worst of them comes anyway, and you get out by whichever road you know best.' ]],
   ['Build 15.6', 'The Vale\'s story points the way, and more yards.', [

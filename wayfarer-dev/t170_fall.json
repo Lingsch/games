@@ -20,7 +20,7 @@
    "expect": "wf.S.world.fallOn === 1 && wf.X.vfall.folk().length >= 30"
   },
   {
-   "js": "(() => { const Q = wf.S.quests; for (const id of ['bell','race','proof']) Q[id] = { st: 100 }; wf.S.world.flags.bellHung = 1; wf.S.world.flags.watRest = 1; Q.graves = { st: 20 }; Q.ledger = { st: 10 }; wf.step(5); const v = wf.X.vfall.state(); window.__d0 = wf.X.vfall.doomed(); return { v, doomed: window.__d0 }; })()",
+   "js": "(() => { const Q = wf.S.quests; for (const id of ['bell','race','proof','flood']) Q[id] = { st: 100 }; wf.S.world.flags.bellHung = 1; wf.S.world.flags.watRest = 1; Q.graves = { st: 20 }; Q.ledger = { st: 10 }; wf.step(60); const v = wf.X.vfall.state(); window.__d0 = wf.X.vfall.doomed(); return { v, doomed: window.__d0 }; })()",
    "expect": "wf.X.vfall.state().ends.length === 1 && wf.X.vfall.state().ends[0].line === 'river' && wf.X.vfall.state().ends[0].grade === 'well' && wf.X.vfall.state().due >= 7 && ['choir','folly','harron'].includes(window.__d0) && !wf.X.vfall.state().fall"
   },
   {
