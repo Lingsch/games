@@ -5,6 +5,7 @@ import { GB, shade, mix } from './geo.js';
 import { charMat, faceMat } from './toon.js';
 import { faceTex, FACE_FRAME } from './atlas.js';
 import { mulberry32, strSeed, clamp, TAU, damp } from './core.js';
+import { templateFor, bodyFrom, moveExtra } from './charmodels.js';
 
 export const SKIN = { human: [0xf4c8a0, 0xe9b388, 0xd89c70, 0xbd7d52, 0x93603e, 0xf8d9bc], varr: [0x9d7652, 0x7f5c3e, 0xb48f66, 0x62492f, 0xc6a880, 0x8a8078, 0xe8e0d0, 0x2e2622, 0xa8552e, 0x5a5e66],
   grael: [0x958f84, 0x7c7870, 0xa8a090, 0x6f7480, 0x34323a, 0xc9a877, 0xe4dfd4, 0x6f8a62, 0x9a4f38, 0x4a6a8a], sallow: [0xbfd0d2, 0xaebecb, 0xcad6cc, 0x8f9aa8, 0xd8d4c4, 0x9fb09a, 0xb4a4c4, 0x6f7f86] };
@@ -26,7 +27,7 @@ export function makeLook(seed, o = {}) {
     outfit: female ? pk(['dress', 'tunic', 'dress']) : pk(['tunic', 'tunic', 'shirt']), top: pk(TOPS), legs: pk(LEGC), boots: pk([0x5c3b23, 0x3b2a1d, 0x6c4b2b]), belt: 0x4b301b, trim: pk([0xf2e6c4, 0xd9a441, 0xe8e0c8]),
     hat: null, cloak: null, apron: null, kind: null, stubble: !female && r() < .2 };
   if (old) { L.old = true; if (!female && r() < .5 && people === 'human') L.hairStyle = 8; }
-  Object.assign(L, o); L.trimC = L.trim; return L;
+  L.sd = strSeed(String(seed)); Object.assign(L, o); L.trimC = L.trim; return L;
 }
 const browOf = L => shade(L.hair, .72);
 const cs = h => '#' + h.toString(16).padStart(6, '0');
@@ -93,6 +94,7 @@ export function buildHuman(Lk, gear = {}) {
   B.armR = bone(B.spine, -shx, .36, 0); B.foreR = bone(B.armR, 0, -.25, 0); B.handR = bone(B.foreR, 0, -.23, 0);
   B.legL = bone(B.pelvis, hx, 0, 0); B.shinL = bone(B.legL, 0, -.3, 0); B.footL = bone(B.shinL, 0, -.27, 0);
   B.legR = bone(B.pelvis, -hx, 0, 0); B.shinR = bone(B.legR, 0, -.3, 0); B.footR = bone(B.shinR, 0, -.27, 0);
+  const NT = ordinary && !k ? templateFor(Lk, gear) : null;      // Build 16.2: the art chat's model for this people, once loaded (charmodels.js)
   const parts = [], put = (b, gb, cw) => { if (gb.count) parts.push([b, gb, cw]); };      // gathered, and made into one skinned mesh at the end
   const ch = gear.chest, heavy = ch?.cls === 'heavy', light = ch?.cls === 'light';
   let outfit = L.outfit; if (ch?.cls === 'robe') outfit = 'robe'; if (heavy || light) outfit = outfit === 'robe' || outfit === 'dress' ? 'tunic' : outfit;
@@ -229,18 +231,23 @@ export function buildHuman(Lk, gear = {}) {
     put(B.head, gb, bones || k === 'sack' ? null : (x, y, z) => { const r = Math.hypot(x / rx, (y - cy) / ry, z / rz); if (r < 1.02 || y > cy - .03) return 0; if (z > rz * .5) return y < cy - ry * .65 ? Math.min(.45, (cy - ry * .65 - y) / .25) : 0; return Math.min(1, (cy - .03 - y) / .32); }); }      // hair that hangs, a hood's tail, a long beard
   // the face: a patch on the front of the head with the painted expressions
   let face = null;
-  if (L.people !== 'faceless') { const fg = new THREE.BufferGeometry(), nx = 10, nyy = 8, pos = [], uv = [], idx = [], v = new THREE.Vector3();
+  if (L.people !== 'faceless' && !NT) { const fg = new THREE.BufferGeometry(), nx = 10, nyy = 8, pos = [], uv = [], idx = [], v = new THREE.Vector3();
     for (let j = 0; j <= nyy; j++) for (let i = 0; i <= nx; i++) { const yaw = -1.0 + 2.0 * i / nx, pit = -.95 + 1.55 * j / nyy; v.set(Math.sin(yaw) * Math.cos(pit), Math.sin(pit), Math.cos(yaw) * Math.cos(pit)); hd(v); v.y -= cy; v.multiplyScalar(1.014); v.y += cy; pos.push(v.x, v.y, v.z + .001); uv.push(i / nx, j / nyy); }
     for (let j = 0; j < nyy; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i; idx.push(a, a + 1, a + nx + 1, a + 1, a + nx + 2, a + nx + 1); }
     fg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); fg.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); fg.setIndex(idx); fg.computeVertexNormals();
     const fm = faceMat(faceTex(faceSpec(L)), mo); fm.uniforms.uUvT.value.set(0, .5, .25, .5); face = new THREE.Mesh(fg, fm); B.head.add(face); }
+  let NB = null; if (NT) { parts.length = 0; NB = bodyFrom(NT, L, B, { skin: L.skin, top: ch && !light ? ch.col : heavy ? metal : L.top, legs: legC, armour: ch ? ch.col : null, hair: L.hair, hat: gear.helm?.col ?? gear.head?.col ?? L.hatCol ?? null }); }
   // gear in the hands
   const mounts = {};
   B.wR = bone(B.handR, 0, -.035, .01); B.wR.rotation.x = Math.PI * .46; B.wL = bone(B.handL, 0, -.035, .01); B.wL.rotation.x = Math.PI * .46; B.sh = bone(B.foreL, .065, -.12, 0); B.sh.rotation.y = Math.PI / 2;
   if (gear.weapon) { const bow = gear.weapon.type === 'bow'; mounts.weapon = weaponMesh(gear.weapon, mat); (bow ? B.wL : B.wR).add(mounts.weapon); if (bow) mounts.weapon.rotation.x = -Math.PI * .46; }
   if (gear.shield) { mounts.shield = shieldMesh(gear.shield, mat); B.sh.add(mounts.shield); }
   if (gear.offhand) { mounts.off = weaponMesh(gear.offhand, mat); B.wL.add(mounts.off); if (gear.offhand.type === 'lantern' || gear.offhand.type === 'torch') mounts.off.rotation.x = -Math.PI * .46; }
-  { root.updateMatrixWorld(true); const order = [...new Set(parts.map(q => q[0]))], P = [], N = [], C = [], SI = [], CW = [], v = new THREE.Vector3();      // one mesh for the whole body: a draw call, not fifteen
+  if (NB) { root.updateMatrixWorld(true); const objs = NB.names.map(n => NB.bOf(n)), nv = NB.P.length / 3, sg = new THREE.BufferGeometry(), SIa = new Uint16Array(nv * 4), SW = new Float32Array(nv * 4);
+    for (let i = 0; i < nv; i++) { SIa[i * 4] = NB.bones[i]; SW[i * 4] = 1; SW[i * 4 + 1] = NB.CW?.[i] || 0; }
+    sg.setAttribute('position', new THREE.BufferAttribute(NB.P, 3)); sg.setAttribute('normal', new THREE.BufferAttribute(NB.N, 3)); sg.setAttribute('color', new THREE.BufferAttribute(NB.C, 3)); sg.setAttribute('skinIndex', new THREE.BufferAttribute(SIa, 4)); sg.setAttribute('skinWeight', new THREE.BufferAttribute(SW, 4));
+    const sk = new THREE.SkinnedMesh(sg, mat); root.add(sk); sk.bind(new THREE.Skeleton(objs), new THREE.Matrix4()); sk.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, .9, 0), 2.6); sk.boundingBox = new THREE.Box3(new THREE.Vector3(-2, -1, -2), new THREE.Vector3(2, 2.8, 2)); root.userData.skin = sk; }
+  else { root.updateMatrixWorld(true); const order = [...new Set(parts.map(q => q[0]))], P = [], N = [], C = [], SI = [], CW = [], v = new THREE.Vector3();      // one mesh for the whole body: a draw call, not fifteen
     for (const [b, gb, cw] of parts) { const mw = b.matrixWorld, bi = order.indexOf(b), n = gb.P.length / 3; for (let i = 0; i < n; i++) { CW.push(cw ? cw(gb.P[i * 3], gb.P[i * 3 + 1], gb.P[i * 3 + 2]) : 0); v.set(gb.P[i * 3], gb.P[i * 3 + 1], gb.P[i * 3 + 2]).applyMatrix4(mw); P.push(v.x, v.y, v.z); v.set(gb.N[i * 3], gb.N[i * 3 + 1], gb.N[i * 3 + 2]).transformDirection(mw); N.push(v.x, v.y, v.z); C.push(gb.C[i * 3], gb.C[i * 3 + 1], gb.C[i * 3 + 2]); SI.push(bi, 0, 0, 0); } }
     if (P.length) { const sg = new THREE.BufferGeometry(), nv = P.length / 3, SW = new Float32Array(nv * 4); for (let i = 0; i < nv; i++) { SW[i * 4] = 1; SW[i * 4 + 1] = CW[i]; }
       sg.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); sg.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); sg.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); sg.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(SI, 4)); sg.setAttribute('skinWeight', new THREE.BufferAttribute(SW, 4));
@@ -248,10 +255,10 @@ export function buildHuman(Lk, gear = {}) {
   root.scale.setScalar(L.h);
   const rest = {}; for (const kx in B) rest[kx] = B[kx].rotation.clone();
   return { kind: 'human', root, body, B, mat, face, L, gear, rest, height: 1.72 * L.h, pose: { cyc: Math.random() * 6, t: Math.random() * 10, blink: 1 + Math.random() * 3, frame: 'open', talkT: 0 }, cur: {}, mounts,
-    bow: gear.weapon?.type === 'bow', robed: outfit === 'robe' || outfit === 'dress', floaty: k === 'wraith' };
+    bow: gear.weapon?.type === 'bow', robed: !NB && (outfit === 'robe' || outfit === 'dress'), floaty: k === 'wraith', nm: NT?.file || null, Lk, extra: NB?.extra || null, eyes: NB?.extra?.eyes || null };
 }
 export let CANT = .62; export const setCant = v => { CANT = v; };
-export function setFace(m, name) { if (!m.face || m.pose.frame === name) return; m.pose.frame = name; const i = FACE_FRAME[name] ?? 0; m.face.material.uniforms.uUvT.value.set((i % 4) * .25, i < 4 ? .5 : 0, .25, .5); }
+export function setFace(m, name) { if (!m.face) { if (m.eyes && m.pose.frame !== name) { m.pose.frame = name; m.eyes.scale.y = name === 'shut' || name === 'sleep' ? .12 : name === 'happy' ? .55 : 1; } return; } if (m.pose.frame === name) return; m.pose.frame = name; const i = FACE_FRAME[name] ?? 0; m.face.material.uniforms.uUvT.value.set((i % 4) * .25, i < 4 ? .5 : 0, .25, .5); }
 export function disposeModel(m) { m.root.traverse(o => { if (o.isMesh) { o.geometry.dispose(); if (o.isSkinnedMesh) o.skeleton.dispose(); } }); m.mat.dispose(); if (m.face) m.face.material.dispose(); }
 
 // ---------- animation ----------
@@ -396,7 +403,7 @@ export function animate(m, dt, st) {
   if (st.talk) { p.talkT += dt; f = ['talk1', 'open', 'talk2', 'talk1'][Math.floor(p.talkT * 7) % 4]; }
   if (st.work === 'sing') f = Math.floor(p.t * 2.5) % 2 ? 'talk2' : 'talk1';
   if (st.act && st.act.name !== 'pickup' && st.act.name !== 'roll') f = 'angry'; if (st.mood) f = st.mood; if (st.hurt > .15) f = 'hurt'; if (st.dead || st.sleep) f = 'sleep';
-  setFace(m, f);
+  setFace(m, f); if (m.extra) moveExtra(m, dt, sp);
 }
 export function flash(m, v) { m.mat.uniforms.uFlash.value = v; if (m.face) m.face.material.uniforms.uFlash.value = v; }
 export function fade(m, a) { for (const mt of [m.mat, m.face?.material]) if (mt) { mt.transparent = a < 1 || mt.transparent; mt.uniforms.uAlpha.value = a; } }

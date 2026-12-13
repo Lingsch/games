@@ -2,6 +2,11 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 16.2', 'Everyone as the art chat made them.', [
+    'The people of Wayfarer are now modelled in the art chat\'s style. Humans are built from a new kit made from the art chat\'s Courier: five hairstyles, two beards, four hats (cap, hood, straw, helm), a dress, a robe and an apron, chosen and coloured from who each person is.',
+    'Every Varr, Grael and Sallow you meet is now the modelled figure from the Character Gallery, moving the way people in Wayfarer move: walking, running, working, fighting, holding their tools and weapons. The Varr keep their six kinds of horns, and their tails and ears move. The Sallow\'s veils trail behind them.',
+    'Grael and Sallow take their skin and clothes from who they are, so no two are quite alike. The Varr wear the art chat\'s twelve coats as painted.',
+    'Settings: People, modelled or drawn. Faces no longer change expression on modelled people yet; they still blink.' ]],
   ['Build 16.1', 'The Character Gallery.', [
     'Settings: Character gallery. All sixteen peoples from the art chat, moving: Human, Varr, Grael and Sallow (already in the game) and twelve more who are not (Deepforge dwarves, Shellhome merfolk, axolotl, quetzal, troll kin, treant, goblin, kobold, bee, mushroom, moth and clockwork folk). Each walks, runs, waves and has a move of its own. Drag to turn them.',
     'Looking only: none of them is in play yet, and the people you meet are drawn as before.' ]],

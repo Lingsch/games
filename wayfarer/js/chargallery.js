@@ -55,7 +55,7 @@ function show(cv, label, file, P, M) { const view = {}; if (!cv) return view;
   cv.addEventListener('pointermove', e => { if (drag == null) return; st.yaw += (e.clientX - drag) * .01; drag = e.clientX; });
   cv.addEventListener('pointerup', () => { drag = null; }); cv.addEventListener('pointercancel', () => { drag = null; });
   const size = () => { const w = cv.clientWidth || 300, h = cv.clientHeight || 300; if (cv.width !== Math.round(w * r.getPixelRatio()) || cv.height !== Math.round(h * r.getPixelRatio())) { r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); } };
-  const frame = now => { if (!alive) return; if (!document.body.contains(cv)) { alive = false; r.dispose(); holder.traverse(o => { if (o.isMesh) { o.geometry.dispose(); [].concat(o.material).forEach(m => m.dispose()); } }); return; }
+  const frame = now => { if (!alive) return; if (!document.body.contains(cv)) { alive = false; r.dispose(); r.forceContextLoss?.(); holder.traverse(o => { if (o.isMesh) { o.geometry.dispose(); [].concat(o.material).forEach(m => m.dispose()); } }); return; }
     const dt = Math.min(.05, (now - last) / 1000); last = now; size(); mixer?.update(dt); holder.rotation.y = st.yaw; r.render(sc, cam); view.frames = (view.frames || 0) + 1; requestAnimationFrame(frame); };
   requestAnimationFrame(frame); X.charView = view; return view; }
 X.charTest = { CHARS, BASE, st };

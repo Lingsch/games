@@ -1,0 +1,46 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 560,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 300
+  },
+  {
+   "js": "(async()=>{wf.Gm.enterCell('vale',{x:2,z:6,yaw:0});for(let i=0;i<4;i++){wf.step(10);await new Promise(r=>setTimeout(r,40));}\nconst T=wf.X.newPeopleTest;T.preload();let n=0;while(Object.values(T.TPL).some(t=>!t.ready&&!t.err)&&n<200){await new Promise(r=>setTimeout(r,100));n++;}\nconst {NPCS}=await import('./js/people.js');const p=wf.G.player;const list=[['varr',{horns:'ram'}],['varr',{horns:'stag',female:true}],['grael',{}],['sallow',{}],['sallow',{female:true}],['varr',{horns:'crown'}]];const out=[];\nlist.forEach(([pp,lk],i)=>{const id='tnp'+i;NPCS[id]={...NPCS.hetta,name:'Test '+pp,people:pp,look:lk,wander:0,gear:i===0?['sword']:NPCS.hetta.gear};const a=-.9+i*.36;const e=wf.Gm.spawnNPC(id,{x:p.x+Math.sin(p.yaw+a)*4.5,z:p.z+Math.cos(p.yaw+a)*4.5,yaw:p.yaw+Math.PI});out.push([pp,e.model.nm,!!e.model.extra]);});\nconst ok=Object.values(T.TPL).filter(t=>t.ready).length,errs=Object.values(T.TPL).filter(t=>t.err).map(t=>t.err);return {ok,errs,out};})()",
+   "expect": "true"
+  },
+  {
+   "js": "(async()=>{const C=await import('./js/chars.js');const p=wf.G.player;const list=[['varr',{horns:'ram'}],['varr',{horns:'stag',female:true}],['grael',{}],['sallow',{}],['sallow',{female:true}],['varr',{horns:'crown'}],['human',{}]];const ms=[];\nlist.forEach(([pp,lk],i)=>{const m=C.buildHuman(C.makeLook('show'+i,{people:pp,...lk}),i===0?{weapon:{type:'sword',col:0xb9c2ca}}:{});const a=-.75+i*.25;m.root.position.set(p.x+Math.sin(p.yaw+a)*4.2,p.y,p.z+Math.cos(p.yaw+a)*4.2);m.root.rotation.y=p.yaw+Math.PI;wf.G.cell.group.add(m.root);ms.push(m);});\nwindow.__ms=ms;wf.G.camYaw=p.yaw+Math.PI;for(let f=0;f<30;f++){ms.forEach((m,i)=>C.animate(m,1/30,{speed:i===3?2.5:0}));wf.step(1);await new Promise(r=>setTimeout(r,30));}\nreturn ms.map(m=>[m.L.people,m.nm]);})()",
+   "wait": 600,
+   "shot": "np_row.png"
+  },
+  {
+   "js": "(async()=>{const C=await import('./js/chars.js');for(let f=0;f<14;f++){window.__ms.forEach((m,i)=>C.animate(m,1/30,{speed:4.5}));wf.step(1);await new Promise(r=>setTimeout(r,30));}return 1;})()",
+   "wait": 300,
+   "shot": "np_run.png"
+  },
+  {
+   "js": "(async()=>{const C=await import('./js/chars.js');const T=wf.X.newPeopleTest;T.preload();let n=0;while(!T.kitReady()&&n<100){await new Promise(r=>setTimeout(r,100));n++;}\nconst p=wf.G.player;const list=[{female:true,outfit:'dress',hairStyle:3},{female:false,beard:3,hairStyle:1},{female:false,old:true,hairStyle:8,beard:1,outfit:'robe'},{female:true,hairStyle:6,apron:0xe8dcc0},{female:false,hat:'straw',hairStyle:7},{female:false,hat:'hood',hairStyle:2},{female:true,hat:'cap',hairStyle:9}];const ms=[];\nfor(const m0 of (window.__ms||[])) m0.root.parent&&m0.root.parent.remove(m0.root);\nlist.forEach((lk,i)=>{const m=C.buildHuman(C.makeLook('hum'+i,{people:'human',...lk}),i===1?{weapon:{type:'sword',col:0xb9c2ca},head:{type:'helm',col:0x9aa4ae}}:{});const a=-.75+i*.25;m.root.position.set(p.x+Math.sin(p.yaw+a)*4.2,p.y,p.z+Math.cos(p.yaw+a)*4.2);m.root.rotation.y=p.yaw+Math.PI;wf.G.cell.group.add(m.root);ms.push(m);});\nwindow.__ms=ms;wf.G.camYaw=p.yaw+Math.PI;for(let f=0;f<30;f++){ms.forEach((m,i)=>C.animate(m,1/30,{speed:0}));wf.step(1);await new Promise(r=>setTimeout(r,30));}\nreturn ms.map(m=>[m.nm]);})()",
+   "wait": 600,
+   "shot": "np_humans.png"
+  },
+  {
+   "js": "(async()=>{const C=await import('./js/chars.js');for(let f=0;f<16;f++){window.__ms.forEach((m,i)=>C.animate(m,1/30,{speed:3}));wf.step(1);await new Promise(r=>setTimeout(r,30));}return 1;})()",
+   "wait": 300,
+   "shot": "np_humans_walk.png"
+  },
+  {
+   "js": "(()=>{wf.S.opts.newPeople=false;wf.X.regear();const n=wf.G.player.model.nm;wf.S.opts.newPeople=true;return n;})()"
+  },
+  {
+   "js": "({errs:T.errs(),art:window.wfArtErrors||[]})",
+   "expect": "T.errs().length===0&&!(window.wfArtErrors||[]).length"
+  }
+ ]
+}
