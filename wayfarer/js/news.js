@@ -2,6 +2,10 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 15.6', 'The Vale\'s story points the way, and more yards.', [
+    'A new main quest, The Vale\'s Troubles, opens after your first night. It names the four troubles (the singing graves, Gharro\'s tower, the hermit\'s humming floor and the drowned chapel in Dunmere) and marks the nearest one you have not taken up.',
+    'When the Vale falls and you get out, the first quest of the land you reach is the one you follow.',
+    'Thirty-six more home yards from the art chat, in Bramblemoor, Cragwick, Deepforge, Dustwell, Ironwater, Itzala, Last Ember, the Moon Temple, Red Mesa, Shellhome, the Hollow and the Landing.' ]],
   ['Build 15.5', 'Rod\'s answers: climbing anything, both hands, beasts, the College.', [
     'Climbing: jump at any wall to take hold of it, hold forward to climb, and go over the top and down the other side. Climbing skill makes you faster and cheaper on stamina; when your stamina runs out, you fall.',
     'Both Hands has its own button (the small double spark, or H). Press it, then cast, with no shield and no two-handed weapon.',

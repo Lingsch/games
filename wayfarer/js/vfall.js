@@ -202,7 +202,8 @@ function leave(exit) { const p = G.player; if (!p) return;
     Gm.passTime?.(30, false, true); Gm.enterCell('vale', { x: q.x + 3, z: q.z + 8, yaw: Math.PI }); X.toast?.('Two days over the pass, and the sea below you.', 'quest'); }
   else if (exit === 'west') { setFlag('shaftOk'); if (!st('west1')) set('west1', 10); const h = spot('follyhatch'); if (h) enterDungeon('warshaft', { x: h.x, z: h.z, yaw: 0 }); }
   else if (exit === 'east') { if (st('east1') < 100) set('east1', 100); if (!st('east2')) set('east2', 10); const f = flat('ashcircle'); if (f) Gm.enterCell('vale', { x: f.x, z: f.z + 2, yaw: 0 }); X.toast?.('Light, a falling feeling, and then heat.', 'warn'); }
-  else if (exit === 'south') { if (!S.look?.female && !has('c_veil')) give('c_veil'); X.riverDown?.(); } }
+  else if (exit === 'south') { if (!S.look?.female && !has('c_veil')) give('c_veil'); X.riverDown?.(); }
+  S.track = { north: 'salt2', west: 'west1', east: 'east2', south: 'south1' }[exit]; }      // Build 15.6: the new land's first quest is the one you follow
 
 // ---------- the ruined Vale (first pass: the full ruin is the next build) ----------
 let spawnT = 0;
@@ -213,6 +214,26 @@ function ruin(dt) { const v = VF(); if (!v.fall || G.cell?.id !== 'vale' || X.pl
   if (landOf(x, z) !== 'vale' || X.ruinSafe?.(x, z) || X.ruinSafe?.(p.x, p.z)) return; const mk = F.mobs[Math.floor(Math.random() * F.mobs.length)], d = MOBS[mk]; if (!d) return;
   const L = Math.max(30, (S.lvl || 1) + 14), kx = L / Math.max(1, d.lvl), e = Gm.spawnMob(mk, x, z, { r: 30 });
   e.ruin = 1; e.lvl = L; e.def = { ...d, dmg: Math.round((d.dmg || 8) * Math.min(6, 1 + kx * .35)), loot: [['gold', .8, 40]] }; e.hp = e.hpMax = Math.round(d.hp * Math.min(12, 1 + kx * .6)); e.name = d.n + ' of the ruin'; }
+
+// ---------- Build 15.6: the main thread through the Vale (Rod: make the story propel you to a new area) ----------
+// After the first night, the Vale's four troubles are named in one quest with a marker to the nearest one not yet
+// taken up. It follows you through seeing one to its end (no clock is ever shown) and closes when the Vale falls.
+const LEADQ = [['graves', () => spot('graveyard'), ['graves']], ['folly', () => flat('folly') || spot('folly'), ['folly', 'cellars', 'ledger']],
+  ['jam', () => spot('temple') || (BUILDINGS.temple && { x: BUILDINGS.temple.x, z: BUILDINGS.temple.z + 6 }), ['jam', 'notes', 'east1']], ['bell', () => spot('dock'), ['bell', 'race', 'proof']]];
+const anyLine = () => LEADQ.some(([, , ids]) => ids.some(id => st(id) > 0)) || !!S.world.choir?.end;
+QD.vtrouble = { name: "The Vale's Troubles", mark: s => { if (s !== 10 && s !== 20) return null; const p = G.player; let b = null, bd = 1e9;
+    for (const [, f, ids] of LEADQ) { if (ids.some(id => st(id) > 0)) continue; const m = f(); if (!m || !p) continue; const d = Math.hypot(m.x - p.x, m.z - p.z); if (d < bd) { bd = d; b = m; } } return s === 10 ? b : null; },
+  stages: { 10: 'The Vale has more trouble than turnips, and four things keep coming up. Wick hears singing at the old graves after dark. Gharro\'s builder will not come down from the tower on the hill. Sister Maren has a jar for the hermit in the tower, and people say the hermit\'s floor hums. Widow Harrow says there is a drowned chapel under Dunmere. Any of them could be the one that matters.',
+    20: 'I have taken up one of the Vale\'s troubles. The others are still out there, and none of them is going to wait for me.',
+    30: 'I saw one of the Vale\'s troubles through to its end. The Vale ought to be quieter for it. It is not.',
+    100: () => { const f = VF().fall; return f ? `The Vale is gone: ${FALLS[f.line].title.toLowerCase()}. I got out, and there is no going back to the Vale as it was.` : 'The Vale is gone.'; } } };
+let tV = 0;
+function thread(dt) { if ((tV -= dt) > 0 || !S.world) return; tV = 1.5; const v = VF(), s = st('vtrouble');
+  if (v.fall) { if (s && s < 100) set('vtrouble', 100); return; }
+  if (!s) { if (st('first') >= 100) { set('vtrouble', anyLine() ? 20 : 10); if (!S.track || S.track === 'first') S.track = 'vtrouble'; } return; }
+  if (s === 10 && anyLine()) set('vtrouble', 20);
+  if (s < 30 && v.ends?.length) set('vtrouble', 30); }
+{ const t0 = X.questTick; X.questTick = dt => { t0?.(dt); try { thread(dt); } catch (e) {} }; }
 
 // ---------- ticking ----------
 function tick(dt) { if (!S.world || !fallOn()) return; const v = VF(); if (v.fall) return ruin(dt); checkEnds(); if (!v.due || dayOf() < v.due || G.menu || G.player?.dead) return;

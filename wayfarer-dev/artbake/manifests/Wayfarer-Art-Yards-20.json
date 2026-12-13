@@ -1,0 +1,152 @@
+[
+  {
+    "k": "yard",
+    "site": "Red Mesa Camp",
+    "yard": "redmesa-cookfire",
+    "host": "f:redmesa",
+    "items": [
+      {
+        "f": "p/red-mesa-camp/redmesa-cookfire.glb",
+        "n": "cookfire",
+        "b": [
+          [
+            -0.8135,
+            -0.01089,
+            -0.94944
+          ],
+          [
+            0.87521,
+            1.5946,
+            0.697
+          ]
+        ],
+        "t": 2340
+      }
+    ]
+  },
+  {
+    "k": "yard",
+    "site": "Red Mesa Camp",
+    "yard": "redmesa-saddle",
+    "host": "f:redmesa",
+    "items": [
+      {
+        "f": "p/red-mesa-camp/redmesa-saddle.glb",
+        "n": "saddle",
+        "b": [
+          [
+            -0.764,
+            0.0,
+            -0.60027
+          ],
+          [
+            0.764,
+            1.18746,
+            0.626
+          ]
+        ],
+        "t": 2920
+      }
+    ]
+  },
+  {
+    "k": "yard",
+    "site": "Red Mesa Camp",
+    "yard": "redmesa-cooler",
+    "host": "f:redmesa",
+    "items": [
+      {
+        "f": "p/red-mesa-camp/redmesa-cooler.glb",
+        "n": "cooler",
+        "b": [
+          [
+            -0.72,
+            -0.00659,
+            -0.71321
+          ],
+          [
+            0.786,
+            0.90785,
+            0.544
+          ]
+        ],
+        "t": 2016
+      }
+    ]
+  },
+  {
+    "k": "yard",
+    "site": "The Hollow",
+    "yard": "hollow-spores",
+    "host": "f:hollow",
+    "items": [
+      {
+        "f": "p/the-hollow/hollow-spores.glb",
+        "n": "spores",
+        "b": [
+          [
+            -0.76,
+            -0.0041,
+            -0.73483
+          ],
+          [
+            0.76,
+            1.19171,
+            0.714
+          ]
+        ],
+        "t": 4528
+      }
+    ]
+  },
+  {
+    "k": "yard",
+    "site": "The Hollow",
+    "yard": "hollow-pantry",
+    "host": "f:hollow",
+    "items": [
+      {
+        "f": "p/the-hollow/hollow-pantry.glb",
+        "n": "pantry",
+        "b": [
+          [
+            -0.75,
+            -0.00674,
+            -0.67
+          ],
+          [
+            0.739,
+            1.37023,
+            0.709
+          ]
+        ],
+        "t": 2468
+      }
+    ]
+  },
+  {
+    "k": "yard",
+    "site": "The Hollow",
+    "yard": "hollow-rest",
+    "host": "f:hollow",
+    "items": [
+      {
+        "f": "p/the-hollow/hollow-rest.glb",
+        "n": "rest",
+        "b": [
+          [
+            -0.81752,
+            -0.0025,
+            -0.438
+          ],
+          [
+            0.81752,
+            1.2069,
+            0.556
+          ]
+        ],
+        "t": 1888
+      }
+    ]
+  }
+]

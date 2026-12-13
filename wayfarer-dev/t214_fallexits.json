@@ -1,0 +1,94 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 560,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 300
+  },
+  {
+   "js": "(async()=>{wf.Gm.enterCell('vale',{x:2,z:6,yaw:0});wf.step(5);wf.S.quests.first={st:100};for(let i=0;i<4;i++){wf.step(30);await new Promise(r=>setTimeout(r,30));}const a={st:wf.S.quests.vtrouble&&wf.S.quests.vtrouble.st,track:wf.S.track};wf.S.quests.folly={st:10};for(let i=0;i<4;i++){wf.step(30);await new Promise(r=>setTimeout(r,30));}const b=wf.S.quests.vtrouble.st;wf.S.quests.folly={st:100};wf.S.quests.cellars={st:100};wf.S.quests.ledger={st:100};for(let i=0;i<4;i++){wf.step(30);await new Promise(r=>setTimeout(r,30));}return {start:a,afterTaken:b,afterEnded:wf.S.quests.vtrouble.st};})()"
+  },
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 300
+  },
+  {
+   "js": "wf.Gm.enterCell('vale',{x:2,z:6,yaw:0});wf.step(10);wf.S.world.choir=Object.assign(wf.S.world.choir||{},{end:{day:1,kind:'held',n:1,ids:[],proper:'sealed'}});wf.step(5);const v=wf.X.vfall.state();({line:'choir',ends:v&&v.ends,due:v&&v.due,doomed:wf.X.vfall.doomed()})"
+  },
+  {
+   "js": "(()=>{const f=wf.X.vfall.now();return {fell:!!f,line:f&&f.line,exit:f&&f.exit,menu:wf.G.menu,card:(document.getElementById('modal')||{}).innerText?.slice(0,160)};})()"
+  },
+  {
+   "js": "T.btn('Go')",
+   "wait": 600
+  },
+  {
+   "js": "(async()=>{for(let i=0;i<40;i++){wf.step(2);await new Promise(r=>setTimeout(r,40));}const Q=wf.S.quests;const pick=k=>Q[k]&&Q[k].st;return {exit:'choir',cell:wf.G.cell&&wf.G.cell.id,land:wf.X.playerLand&&wf.X.playerLand(),pos:[Math.round(wf.G.player.x),Math.round(wf.G.player.z)],salt2:pick('salt2'),west1:pick('west1'),east2:pick('east2'),south1:pick('south1'),track:wf.S.track,vtrouble:pick('vtrouble'),trackName:wf.S.track&&(wf.Q?wf.Q.QD[wf.S.track]?.name:null),menu:wf.G.menu,errs:T.errs()};})()",
+   "shot": "f_exit_choir.png"
+  },
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 300
+  },
+  {
+   "js": "wf.Gm.enterCell('vale',{x:2,z:6,yaw:0});wf.step(10);for(const id of ['folly','cellars','ledger'])wf.S.quests[id]={st:100};wf.step(5);const v=wf.X.vfall.state();({line:'folly',ends:v&&v.ends,due:v&&v.due,doomed:wf.X.vfall.doomed()})"
+  },
+  {
+   "js": "(()=>{const f=wf.X.vfall.now();return {fell:!!f,line:f&&f.line,exit:f&&f.exit,menu:wf.G.menu,card:(document.getElementById('modal')||{}).innerText?.slice(0,160)};})()"
+  },
+  {
+   "js": "T.btn('Go')",
+   "wait": 600
+  },
+  {
+   "js": "(async()=>{for(let i=0;i<40;i++){wf.step(2);await new Promise(r=>setTimeout(r,40));}const Q=wf.S.quests;const pick=k=>Q[k]&&Q[k].st;return {exit:'folly',cell:wf.G.cell&&wf.G.cell.id,land:wf.X.playerLand&&wf.X.playerLand(),pos:[Math.round(wf.G.player.x),Math.round(wf.G.player.z)],salt2:pick('salt2'),west1:pick('west1'),east2:pick('east2'),south1:pick('south1'),track:wf.S.track,vtrouble:pick('vtrouble'),trackName:wf.S.track&&(wf.Q?wf.Q.QD[wf.S.track]?.name:null),menu:wf.G.menu,errs:T.errs()};})()",
+   "shot": "f_exit_folly.png"
+  },
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 300
+  },
+  {
+   "js": "wf.Gm.enterCell('vale',{x:2,z:6,yaw:0});wf.step(10);wf.S.quests.east1={st:100};wf.S.quests.jam={st:100};wf.S.quests.notes={st:100};wf.step(5);const v=wf.X.vfall.state();({line:'harron',ends:v&&v.ends,due:v&&v.due,doomed:wf.X.vfall.doomed()})"
+  },
+  {
+   "js": "(()=>{const f=wf.X.vfall.now();return {fell:!!f,line:f&&f.line,exit:f&&f.exit,menu:wf.G.menu,card:(document.getElementById('modal')||{}).innerText?.slice(0,160)};})()"
+  },
+  {
+   "js": "T.btn('Go')",
+   "wait": 600
+  },
+  {
+   "js": "(async()=>{for(let i=0;i<40;i++){wf.step(2);await new Promise(r=>setTimeout(r,40));}const Q=wf.S.quests;const pick=k=>Q[k]&&Q[k].st;return {exit:'harron',cell:wf.G.cell&&wf.G.cell.id,land:wf.X.playerLand&&wf.X.playerLand(),pos:[Math.round(wf.G.player.x),Math.round(wf.G.player.z)],salt2:pick('salt2'),west1:pick('west1'),east2:pick('east2'),south1:pick('south1'),track:wf.S.track,vtrouble:pick('vtrouble'),trackName:wf.S.track&&(wf.Q?wf.Q.QD[wf.S.track]?.name:null),menu:wf.G.menu,errs:T.errs()};})()",
+   "shot": "f_exit_harron.png"
+  },
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 300
+  },
+  {
+   "js": "wf.Gm.enterCell('vale',{x:2,z:6,yaw:0});wf.step(10);for(const id of ['bell','race','proof'])wf.S.quests[id]={st:100};wf.S.world.flags.bellHung=1;wf.step(5);const v=wf.X.vfall.state();({line:'river',ends:v&&v.ends,due:v&&v.due,doomed:wf.X.vfall.doomed()})"
+  },
+  {
+   "js": "(()=>{const f=wf.X.vfall.now();return {fell:!!f,line:f&&f.line,exit:f&&f.exit,menu:wf.G.menu,card:(document.getElementById('modal')||{}).innerText?.slice(0,160)};})()"
+  },
+  {
+   "js": "T.btn('Go')",
+   "wait": 600
+  },
+  {
+   "js": "(async()=>{for(let i=0;i<40;i++){wf.step(2);await new Promise(r=>setTimeout(r,40));}const Q=wf.S.quests;const pick=k=>Q[k]&&Q[k].st;return {exit:'river',cell:wf.G.cell&&wf.G.cell.id,land:wf.X.playerLand&&wf.X.playerLand(),pos:[Math.round(wf.G.player.x),Math.round(wf.G.player.z)],salt2:pick('salt2'),west1:pick('west1'),east2:pick('east2'),south1:pick('south1'),track:wf.S.track,vtrouble:pick('vtrouble'),trackName:wf.S.track&&(wf.Q?wf.Q.QD[wf.S.track]?.name:null),menu:wf.G.menu,errs:T.errs()};})()",
+   "shot": "f_exit_river.png"
+  },
+  {
+   "js": "T.errs()",
+   "expect": "T.errs().length===0"
+  }
+ ]
+}
