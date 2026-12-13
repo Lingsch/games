@@ -2,6 +2,8 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 15.7', 'The Vale does not wait.', [
+    'The Vale does not wait for you for ever. If none of its troubles has been seen to its end in time, the worst of them comes anyway, and you get out by whichever road you know best.' ]],
   ['Build 15.6', 'The Vale\'s story points the way, and more yards.', [
     'A new main quest, The Vale\'s Troubles, opens after your first night. It names the four troubles (the singing graves, Gharro\'s tower, the hermit\'s humming floor and the drowned chapel in Dunmere) and marks the nearest one you have not taken up.',
     'When the Vale falls and you get out, the first quest of the land you reach is the one you follow.',

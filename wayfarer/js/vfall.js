@@ -29,6 +29,7 @@ const done = id => st(id) >= 99;
 const EW = () => S.world.east || {};
 const DIRS = ['north', 'west', 'south', 'east'];
 export const DAYS = 7;
+export const LAST = 37;      // Build 15.7 (Rod): 37 days after you start, the mage's tower goes, whatever you have or have not done
 
 // ---------- the four lines ----------
 // ended: has the line been brought to an end. grade: how it ended, as 'well' | 'scarred' | 'fell'.
@@ -112,6 +113,11 @@ export const FALLS = {
     mobs: ['drowned', 'drownedcap', 'drownedkeeper', 'drowned'], risk: ['aldous', 'harrow', 'haskett'],
     omens: ['Dunmere is a hand higher than it was, and there has been no rain to speak of.', 'Aldous has stopped putting his nets out on the north-west shore. He will not say why.'] },
 };
+const EXIT_LATE = {
+  north: 'You went north, because it was the road out: through the North Gate and over the pass, and did not stop until the sea.',
+  west: 'You went under, because the hill was the only place the fire was not: down the War Shaft by Gharro\'s Folly, with the town burning over your head.',
+  south: 'You went south, the way the river goes: down past Dunmere on whatever would float, until the jungle closed over you.',
+};
 const EXIT = {
   north: 'You went north, the way the Choir line had taken you: through the North Gate and over the pass, and did not stop until the sea.',
   west: 'You went under, the way the Folly had shown you: down the War Shaft, with the town coming apart over your head.',
@@ -134,16 +140,22 @@ Object.assign(SINCE, {
 // ---------- the clock ----------
 const fallOn = () => !!S.world?.fallOn;
 const pending = () => { const v = VF(); return v.due && !v.fall; };
+const lastDay = () => (VF().start ?? 1) + LAST;
+const late = () => { const v = VF(); return !v.fall && !v.due && dayOf() >= lastDay() - DAYS; };      // the tower's last week, with nothing else under way
 function checkEnds() { const v = VF();
   for (const k of KEYS) { if (v.ends.some(e => e.line === k) || !LINES[k].ended()) continue;
     if (v.fall) { v.ends.push({ line: k, day: dayOf(), after: 1 }); continue; }
     v.ends.push({ line: k, day: dayOf(), grade: LINES[k].grade() });
     if (!v.due) { v.due = dayOf() + DAYS; v.seed = hashS(String(S.seed || 1) + k + dayOf()); } } }
 // the line that goes bad: one of the others, not yet ended, chosen once (and again only if it gets ended in time)
-function doomed() { const v = VF(), ended = new Set(v.ends.map(e => e.line)); let pool = KEYS.filter(k => !ended.has(k));
+function doomed() { const v = VF(); if (!v.ends.length) return v.doom = 'harron';      // nothing finished: it is the tower
+  const ended = new Set(v.ends.map(e => e.line)); let pool = KEYS.filter(k => !ended.has(k));
   if (!pool.length) pool = KEYS.filter(k => k !== v.ends[v.ends.length - 1].line);
   if (v.doom && pool.includes(v.doom)) return v.doom; v.doom = pool[(v.seed || 1) % pool.length]; return v.doom; }
-const exitLine = () => { const e = VF().ends.filter(x => !x.after); return e[e.length - 1].line; };
+// nothing finished when the tower went: out by whichever road you knew best, the pass north if none
+const FAR = { choir: () => st('graves'), folly: () => Math.max(st('folly'), st('cellars'), st('ledger')), river: () => Math.max(st('bell'), st('race'), st('proof')) };
+const exitLine = () => { const e = VF().ends.filter(x => !x.after); if (e.length) return e[e.length - 1].line;
+  let b = 'choir', bv = 0; for (const k in FAR) { const n = FAR[k]() || 0; if (n > bv) { bv = n; b = k; } } return b; };
 
 // ---------- who goes where ----------
 const valeHome = n => { const w = n.work; if (w && w.x != null && w.cell === 'vale') return landOf(w.x, w.z); const b = n.home && BUILDINGS[n.home]; return b ? landOf(b.x, b.z) : 'vale'; };
@@ -191,9 +203,10 @@ function fall() { const v = VF(), line = doomed(), ex = exitLine(), exit = LINES
   v.fall = { day: dayOf(), line, exit, exitLine: ex, sev: f.sev, mods: f.mods.map(m => m.t), tags: f.mods.map(m => m.from + (m.s < 0 ? '-' : '+')), dead: sc.dead, moved: sc.moved, wrong: sc.lost, lostQuests: lost };
   setFlag('valeFell', line);
   for (const e of G.ents.slice()) if (e.t === 'npc' && e.key && (sc.dead.includes(e.key) || sc.moved[e.key])) Gm.removeEnt(e);
-  const inVale = X.playerLand?.() === 'vale', text = story(line, f, sc);
-  R.journal(`${FALLS[line].title}. ${text}${inVale ? ' ' + EXIT[exit] : ''}`);
-  const k = card({ title: FALLS[line].title, cls: 'sm', noX: true, body: `<p class="say">${text}</p>${inVale ? `<p class="say">${EXIT[exit]}</p>` : `<p class="say">Word reaches you from the Vale. You were not there.</p>`}`, foot: `<button data-a="go">${inVale ? 'Go' : 'Go on'}</button>` });
+  const inVale = X.playerLand?.() === 'vale', text = story(line, f, sc), ends = v.ends.some(e => !e.after), EX = ends ? EXIT : EXIT_LATE;
+  v.fall.late = ends ? 0 : 1;
+  R.journal(`${FALLS[line].title}. ${text}${inVale ? ' ' + EX[exit] : ''}`);
+  const k = card({ title: FALLS[line].title, cls: 'sm', noX: true, body: `<p class="say">${text}</p>${inVale ? `<p class="say">${EX[exit]}</p>` : `<p class="say">Word reaches you from the Vale. You were not there.</p>`}`, foot: `<button data-a="go">${inVale ? 'Go' : 'Go on'}</button>` });
   bind(k, { go: () => { close(); if (inVale) leave(exit); } }); open(k, { name: 'vfall' }); X.sfx?.('quest'); return v.fall; }
 
 // ---------- sending you out ----------
@@ -236,13 +249,15 @@ function thread(dt) { if ((tV -= dt) > 0 || !S.world) return; tV = 1.5; const v 
 { const t0 = X.questTick; X.questTick = dt => { t0?.(dt); try { thread(dt); } catch (e) {} }; }
 
 // ---------- ticking ----------
-function tick(dt) { if (!S.world || !fallOn()) return; const v = VF(); if (v.fall) return ruin(dt); checkEnds(); if (!v.due || dayOf() < v.due || G.menu || G.player?.dead) return;
+function tick(dt) { if (!S.world || !fallOn()) return; const v = VF(); if (v.fall) return ruin(dt); if (v.start == null) v.start = dayOf(); checkEnds();
+  const last = lastDay(); if (!v.due && dayOf() >= last) { v.due = last; v.seed = hashS(String(S.seed || 1) + 'tower' + last); }
+  if (!v.due || dayOf() < Math.min(v.due, last) || G.menu || G.player?.dead) return;
   const land = X.playerLand?.(); if (land === 'vale' && G.cell?.id !== 'vale') return;      // in a Vale house or dungeon: it waits for you to come out
   fall(); }
 { const t0 = X.questTick; X.questTick = dt => { t0?.(dt); tick(dt); }; }
 // the town's talk: a hint while it is coming, so faint it reads as weather; word of it everywhere afterwards
 { const r0 = X.rumor; X.rumor = () => { const v = S.world?.vfall;
-  if (fallOn() && v && pending() && X.playerLand?.() === 'vale' && Math.random() < .12) { const o = FALLS[doomed()].omens; return o[hashS(String(dayOf())) % o.length]; }
+  if (fallOn() && v && (pending() || late()) && X.playerLand?.() === 'vale' && Math.random() < .12) { const o = FALLS[pending() ? doomed() : 'harron'].omens; return o[hashS(String(dayOf())) % o.length]; }
   if (v?.fall && Math.random() < .3) return X.playerLand?.() === 'vale' ? null : `People are still coming in from the Vale, with what they could carry. ${FALLS[v.fall.line].title}, they say, and nobody wants to say more than that.`;
   return r0?.(); }; }
 
