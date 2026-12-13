@@ -54,16 +54,19 @@ function mood(e, r, key) { const n = e.npc; if (!n || !r || r.click || r.close) 
 // ---------- words in a reply you can ask about ----------
 let PEOPLE = null;
 function people() { if (PEOPLE) return PEOPLE; PEOPLE = []; for (const k in NPCS) { const o = NPCS[k]; if (!o?.name) continue; const full = o.name.replace(/[’']/g, "'"); const first = full.split(' ').filter(w => !/^(Old|Sister|Brother|Warden|Watchman|Watchwoman|Teller|Clerk|Master|Mayor|Mrs|Goodwife|Granny|Captain|Ma|Big|Widow|Farmer|Lieutenant|Admiral|Chief|Junior)$/.test(w))[0]; if (first && first.length > 2) PEOPLE.push({ k, w: first, full }); const last = full.split(' ').slice(-1)[0]; if (last && last !== first && last.length > 3 && /^[A-Z]/.test(last) && !/^(Watch|Gate|Keeper|Law)$/.test(last)) PEOPLE.push({ k, w: last, full, sur: 1 }); } return PEOPLE; }
-const hlWords = () => { const s = new Set(); for (const r of S.talkLog || []) for (const h of r.hl || []) if (h.length > 2) s.add(h.toLowerCase()); return [...s]; };
+// Build 15.9: a word highlighted with a capital (the Four) only links where it has its capital, so 'four gates' is not 'the Four'
+const hlWords = () => { const s = new Map(); for (const r of S.talkLog || []) for (const h of r.hl || []) if (h.length > 2) { const k = h.toLowerCase(); if (!s.has(k) || /^[a-z]/.test(h)) s.set(k, h); } return [...s.values()]; };
 const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // spans: [start, end, say, kind]
 export function topicsIn(text, e) { const out = [], taken = [], free = (a, b) => !taken.some(([x, y]) => a < y && b > x), put = (a, b, say, kind) => { if (b > a && free(a, b)) { taken.push([a, b]); out.push([a, b, say, kind]); } };
   for (const [a, b, say] of X.topicLinks?.(text, e) || []) put(a, b, say, 'topic');      // Build 13.0: key words people can answer (topics.js)
-  for (const h of hlWords()) { const m = new RegExp(`\\b${reEsc(h)}\\b`, 'i').exec(text); if (m) put(m.index, m.index + m[0].length, `tell me about ${h}`, 'hl'); }
+  for (const h of hlWords()) { const m = new RegExp(`\\b${reEsc(h)}\\b`, /^[A-Z]/.test(h) ? '' : 'i').exec(text); if (m) put(m.index, m.index + m[0].length, `tell me about ${h.toLowerCase()}`, 'hl'); }
   const L = X.lifeOf?.(e.key); for (const id of L?.ids || []) { const kw = MOMENTS[id]?.kw; if (!kw) continue; const m = new RegExp(kw.source, 'i').exec(text); if (m) put(m.index, m.index + m[0].length, 'm:' + id, 'life'); }
   // Build 15.8: places before people, longest first, so "the Salt Coast" is a place and not Brina Salt (Rod's talk log, 12 December)
   { const cand = []; for (const p of X.talkWhere?.places?.() || []) for (const w of p.words) { if (w.length < 4) continue; const m = new RegExp(`\\b${reEsc(w)}\\b`, 'i').exec(text); if (m) cand.push([m.index, m.index + m[0].length, w]); }
     cand.sort((a, b) => (b[1] - b[0]) - (a[1] - a[0])); for (const [a, b, w] of cand) put(a, b, `f:what is ${w}`, 'place'); }
+  // Build 15.9: "I can tell you where it is" asks the way to the place they just named (Rod's talk log, the Salt Cellar)
+  { const wm = /\bwhere (it|that) is\b/i.exec(text); if (wm) { const pl = out.filter(x => x[3] === 'place').sort((a, b) => b[1] - a[1])[0]; if (pl) put(wm.index, wm.index + wm[0].length, `f:where is ${pl[2].replace(/^f:what is /, '')}`, 'place'); } }
   // a name that runs straight on into another capitalised word is part of something else ("Salt Cellar", "Marsh Road"), unless it is their whole name
   for (const p of people()) { if (p.k === e.key) continue; const re = new RegExp(`\\b${reEsc(p.w)}\\b`, 'g'); let m; while ((m = re.exec(text))) { const a = m.index, b = a + m[0].length, rest = text.slice(b), prev = text.slice(0, a);
       const whole = p.full && text.slice(a).startsWith(p.full.split(' ').slice(p.full.split(' ').indexOf(p.w)).join(' ')) && p.full.split(' ').indexOf(p.w) < p.full.split(' ').length - 1;

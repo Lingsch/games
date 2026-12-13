@@ -16,6 +16,10 @@
    "expect": "true"
   },
   {
+   "js": "(async()=>{const {topicsIn}=await import('./js/talkview.js');const E=k=>wf.G.ents.find(q=>q.key===k);\nwf.S.talkLog=[{d:1,who:'Nan Dyer',said:'How are you?',reply:'x',hl:['Four']}];\nconst f=(k,s)=>{const e=E(k);return e?topicsIn(s,e).map(([a,b,say,kd])=>[s.slice(a,b),kd,say]):'no '+k;};\nconst say=(k,id)=>{const e=E(k);return e&&wf.X.topicSay(e,id);};\nconst r={nan:f('nan','Well, by the grace of the Four. They have given me work to do.'),nanSay:say('nan','thefour'),ilseSay:say('ilse','thefour'),\ntusk:f('g2','He sold the whole Tuskwood road bad lamp oil.'),south:f('g2','Everyone who comes up from the south passes me.'),kings:f('g2','The old kings built it for marching.'),\nwhere:f('g2','The Salt Cellar. I can tell you where it is, but not much more.'),four:f('g2','There are four of us on the gate tonight.')};\nconst w=r.where.find&&r.where.find(x=>/^f:where is/.test(x[2]));if(w){const e=E('g2');r.whereSay=wf.X.lifeChipSay(e,w[2],[]);}return r;})()",
+   "expect": "true"
+  },
+  {
    "js": "T.errs()",
    "expect": "T.errs().length===0"
   }

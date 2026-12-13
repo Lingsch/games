@@ -17,7 +17,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const hashS = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
 const pickBy = (arr, key, salt = '') => arr[hashS(key + salt) % arr.length];
 // ---------- the places of the world ----------
-const SECRET = /cellar|quiet|sallow|squiet|mags/;      // kept from strangers by the people who use them
+const SECRET = /^cellar$|^in_cellar|quiet|sallow|mags/;      // Build 15.9: the Salt Cellar (in_ssaltcellar) is a public house, not Mags's cellars      // kept from strangers by the people who use them
 const KEEPERS = { cellar: 1, quiet: 1, sallow: 1 };
 const LANDS = [['saltmarrow', 'Saltmarrow', 'salt'], ['the salt coast', 'the Salt Coast', 'salt'], ['ironwater', 'Ironwater', 'ironwater'], ['the red reach', 'the Red Reach', 'ironwater'], ['itzala', 'Itzala', 'itzala'], ['the thornwild', 'the Thornwild', 'itzala'], ['cragholm', 'Cragholm', 'cragholm'], ['the cinderlands', 'the Cinderlands', 'cragholm'], ['gullsend', 'Gullsend', 'gullsend'], ['cragwick', 'Cragwick', 'cragwick'], ['red mesa', 'Red Mesa', 'redmesa'], ['the north gate', 'the North Gate', 'northgate'], ['the north pass', 'the north pass', 'northgate'], ['halwick', 'Halwick', 'square'], ['the square', 'the square in Halwick', 'square']];
 const ALIAS = { in_temple: ['temple', 'the temple'], in_inn: ['inn', 'the cat', 'wrong cat', 'tavern', 'pub'], in_smithy: ['smithy', 'smith', 'forge', 'blacksmith'], in_bank: ['bank'], in_watch: ['watch house', 'watch-house', 'the watch', 'barracks', 'jail', 'gaol'], in_store: ['store', 'shop', 'general goods'], in_mayor: ['mayor'], in_registrar: ['registrar', 'guild hall', 'guild office'], in_tanner: ['tannery', 'tanner'], graveyard: ['graveyard', 'cemetery', 'graves'], dock: ['dock', 'the lake', 'dunmere', 'ferry'], tower: ['tower', 'hermit', 'harrons tower'], mill: ['mill', 'the mill'], folly: ['folly'], ossuary: ['ossuary'], hollin: ['hollin', 'little hollin'], stones: ['standing stones', 'the stones'], varr: ['varr', 'varr camp'], raid: ['gilt camp', 'raiders camp', 'raiders'], hollowoak: ['hollow oak', 'the oak'], mines: ['mines', 'the waste', 'old workings'], shrine: ['shrine'], islet: ['pearlers rock'], beastgraves: ['beast graves', 'beast-graves'], grael: ['grael'], wolfden: ['wolf den', 'wolves'], stable: ['stable', 'stables', 'horses', 'post rider'] };
@@ -45,7 +45,7 @@ export function wayTo(e, p) { const n = e.npc, T = R.dispOf(n);
   if (T < 22) return { lines: [pickBy(HATE, e.key, p.key)] };
   if (SECRET.test(p.key) && !KEEPERS[n.faction] && T < 70) return { lines: [pickBy(KEEP, e.key, p.key)] };
   const from = standAt(e), d = Math.hypot(p.x - from.x, p.z - from.z);
-  if (d > 600 && hashS(e.key + p.key) % 3 === 0) return { lines: [pickBy(NOTKNOW, e.key, p.key)] };
+  if (d > 600 && n.faction !== 'watch' && hashS(e.key + p.key) % 3 === 0) return { lines: [pickBy(NOTKNOW, e.key, p.key)] };      // Build 16.0: the Watch always knows the way (Rod: guards should help)
   const to = (d >= 14 && X.lieWay?.(e, p, from)) || p;      // Build 12.1: anyone may lie about the way (lies.js)
   S.world.dirTo = { name: p.name, x: to.x, z: to.z, day: dayOf(), lie: to !== p || undefined }; S.track = 'dirto';
   return { lines: [`${p.name}? ${way(from, to)} ${pickBy(TOLD, e.key, p.key)}`.trim()], toast: `The compass is following the way to ${p.name}.` }; }

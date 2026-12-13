@@ -2,6 +2,10 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 16.0', 'Answers for the words Rod marked.', [
+    'Anyone in Halwick can now tell you about the Four, each in their own way, as well as the Tuskwood, the south and the old kings who built the Kingsroad.',
+    '"I can tell you where it is" now asks the way to the place they just named, and the Salt Cellar in Saltmarrow is no longer treated as a secret like the cellars under the Wrong Cat.',
+    'A word highlighted with a capital (the Four) no longer turns every "four" in conversation into a question.' ]],
   ['Build 15.9', 'The talk log can go straight to Claude.', [
     'Talk log: Send to Claude. Paste a key once on each device and your talk log goes to a private repository on your GitHub, where Claude can read it whenever you say "check the log". It sends every two minutes, when you mark a line or highlight words, and when you put the game away.' ]],
   ['Build 15.8', 'Four storylines of equal weight, and an art colour slider.', [
