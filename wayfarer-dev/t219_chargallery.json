@@ -1,0 +1,51 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 560,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.T = { key(c, d) { window.dispatchEvent(new KeyboardEvent(d ? 'keydown' : 'keyup', { code: c, bubbles: true })); }, btn(t) { const b = [...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b => b.textContent.includes(t)); if (!b) return 'NO BUTTON: ' + t + ' | have: ' + [...document.querySelectorAll('#modal button')].map(b => b.textContent.trim()).join(' / '); b.click(); return 'clicked ' + t; }, errs() { return (window.wfErrors || []).slice(0, 6); }, txt() { return document.getElementById('modal').innerText.slice(0, 700); }, swing(n = 1, gap = 22) { for (let i = 0; i < n; i++) { T.key('KeyJ', 1); wf.step(3); T.key('KeyJ', 0); wf.step(gap); } }, near(e, d = 1.4) { const p = wf.G.player; p.x = e.x; p.z = e.z + d; p.yaw = Math.PI; wf.G.camYaw = 0; wf.step(2); } }; 1",
+   "wait": 300
+  },
+  {
+   "js": "wf.X.menu('system');[...document.querySelectorAll('#modal .row')].some(r=>/Character gallery/.test(r.textContent))",
+   "expect": "[...document.querySelectorAll('#modal .row')].some(r=>/Character gallery/.test(r.textContent))"
+  },
+  {
+   "js": "T.btn('Character gallery')",
+   "wait": 3000
+  },
+  {
+   "js": "({frames:wf.X.charView&&wf.X.charView.frames,loaded:wf.X.charView&&wf.X.charView.loaded,txt:T.txt().slice(0,200)})",
+   "wait": 500,
+   "shot": "cg_human.png",
+   "expect": "!!(wf.X.charView&&wf.X.charView.loaded)"
+  },
+  {
+   "js": "(async()=>{const out=[];const C=wf.X.charTest.CHARS;for(let i=0;i<C.length;i++){for(const lite of [true,false]){wf.X.charTest.st.lite=lite;wf.X.charGallery(i);let n=0;while(!(wf.X.charView.loaded||wf.X.charView.err)&&n<150){await new Promise(r=>setTimeout(r,100));n++;}\nconst v=wf.X.charView;out.push([C[i].n,lite?'lite':'hd',v.loaded?+v.loaded.h.toFixed(2):null,v.err||null,v.playing||null]);}}return out;})()",
+   "expect": "true"
+  },
+  {
+   "js": "(async()=>{wf.X.charTest.st.lite=false;wf.X.charGallery(6);await new Promise(r=>setTimeout(r,2500));T.btn('Alert');await new Promise(r=>setTimeout(r,800));return wf.X.charView.playing;})()",
+   "wait": 300,
+   "shot": "cg_varr.png"
+  },
+  {
+   "js": "(async()=>{wf.X.charGallery(14);await new Promise(r=>setTimeout(r,2500));T.btn('Walk');await new Promise(r=>setTimeout(r,600));return wf.X.charView.playing;})()",
+   "wait": 300,
+   "shot": "cg_moth.png"
+  },
+  {
+   "js": "T.btn('Close')",
+   "wait": 400
+  },
+  {
+   "js": "({errs:T.errs(),art:window.wfArtErrors||[]})",
+   "expect": "T.errs().length===0&&!(window.wfArtErrors||[]).length"
+  }
+ ]
+}

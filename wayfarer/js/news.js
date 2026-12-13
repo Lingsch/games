@@ -2,6 +2,9 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 16.1', 'The Character Gallery.', [
+    'Settings: Character gallery. All sixteen peoples from the art chat, moving: Human, Varr, Grael and Sallow (already in the game) and twelve more who are not (Deepforge dwarves, Shellhome merfolk, axolotl, quetzal, troll kin, treant, goblin, kobold, bee, mushroom, moth and clockwork folk). Each walks, runs, waves and has a move of its own. Drag to turn them.',
+    'Looking only: none of them is in play yet, and the people you meet are drawn as before.' ]],
   ['Build 16.0', 'Answers for the words Rod marked.', [
     'Anyone in Halwick can now tell you about the Four, each in their own way, as well as the Tuskwood, the south and the old kings who built the Kingsroad.',
     '"I can tell you where it is" now asks the way to the place they just named, and the Salt Cellar in Saltmarrow is no longer treated as a secret like the cellars under the Wrong Cat.',
