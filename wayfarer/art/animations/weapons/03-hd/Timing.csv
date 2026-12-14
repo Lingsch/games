@@ -1,0 +1,15 @@
+Move,First,Accent,Last,Hold
+Axe / Chop,1,12,26,1
+Axe / Wide slash,27,39,55,1
+Axe / Overhead slam,56,73,93,2
+Axe / Charged slam,94,119,140,2
+Axe / Lunging chop,141,154,169,1
+Mace / Backhand,170,178,191,1
+Mace / Chop,192,202,215,1
+Mace / Uppercut,216,228,243,1
+Mace / Charged uppercut,244,265,283,2
+Mace / Lunging chop,284,296,310,1
+Hammer / Wide sweep,311,328,348,2
+Hammer / Ground slam,349,369,391,3
+Hammer / Charged slam,392,422,445,3
+Hammer / Lunging slam,446,463,483,2

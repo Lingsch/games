@@ -10,6 +10,6 @@ Open a batch folder for editable Blender scenes, exported GLBs, audio, timing no
 | [Shaping](spells/03-shaping/) | 26 spells | [Sheet](spells/03-shaping/Wayfarer-Art-Shaping-Sheet.jpg) |
 | [Weapons 01](weapons/01/) | 12 spear and sword clips | [Preview](weapons/01/Wayfarer-Art-Weapons-01.gif) |
 | [Weapons 02](weapons/02/) | 14 bow, dagger and two-handed clips | [Preview](weapons/02/Wayfarer-Art-Weapons-02.gif) |
-| [Weapons 03](weapons/03/) | 14 axe, mace and hammer clips | [Still preview](weapons/03/Wayfarer-Weapons-03-Contact-Sheet.jpg) |
+| [Weapons 03 HD](weapons/03-hd/) | 14 rebuilt axe, mace and hammer clips · [Originals](weapons/03/) | [Movie](weapons/03-hd/Wayfarer-Art-Tempo.mp4) |
 
 The [spell inventory](spells/03-shaping/Wayfarer-Art-Spell-Coverage-03.csv) counts 76 distinct studies out of 258. The three Blasting spells in the duel count once each. Weapon coverage is 40 staged clips across eight of ten move sets. The weapon clips include both characters. Standalone props are at the top of each weapon folder.
