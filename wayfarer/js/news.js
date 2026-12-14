@@ -2,6 +2,9 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 16.4', 'Spells glow.', [
+    'The art chat\'s spell light now glows in the game as it does in its reels: every piece has a soft halo and a bright shell, moving pieces leave afterglow behind them, and the ground under you lights up in the spell\'s colour while it plays.',
+    'Settings: Spell glow, on or off. Off is lighter on an old phone.' ]],
   ['Build 16.3', 'Swings and spells, animated.', [
     'Sword, spear, dagger and two-handed sword now move as the art chat animated them: every regular swing, the finisher, the charged move and the sprint attack. Each lands on the same beat as before, so timing, reach and damage are unchanged.',
     'Every spell has a casting motion from the art chat (snap, sweep, gather, heave, crown, flick, clasp, siphon, quake, heart, seal, douse, mantle, gust, gale, pulse, stamp, lift, tempest), chosen by the spell. The bow\'s release is animated too.',
