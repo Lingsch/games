@@ -9,4 +9,7 @@ Saltmarrow.blend contains the original Saltmarrow HD town and the upgraded Couri
 Courier-Quay.blend is the isolated editable character. Choose material preview in the viewport. The new hair, eyelid, iris, feather, clasp, stitching and lacing details move with the original skeleton. Courier-Quay.glb has 40,792 triangles, one skin and Idle, Walk, Run and Wave. The original had 8,992 triangles. The GLB uses separate materials instead of the game's original single vertex-color material. The browser viewer loads the GLB directly. Adapt material handling and test recoloring before any runtime substitution.
 
 ## Scope
-This is a visual prototype. The existing building plots, town layout and character scale are preserved. The rendered street does not run in the model viewer. The game, default characters and deployment branches are unchanged. Next tests include a dusk lighting pass, character crowds, overlapping spells and matched browser frame times on desktop and phone.
+This is a visual prototype. The existing building plots, town layout and character scale are preserved. The rendered street does not run in the model viewer. The game, default characters and deployment branches are unchanged. See Saltmarrow-Dusk.blend for the matching evening lighting pass. Next tests include character crowds, overlapping spells and matched browser frame times on desktop and phone.
+
+## Lantern light
+Saltmarrow-Dusk.blend keeps the Street camera, changes the world and key lighting, and adds four suspended lanterns, window spill and a restrained compositor glow. Saltmarrow-Dusk.jpg shows the result. Dusk.py reproduces the alternate scene when run from the daytime Blender file in Blender 4.3.2 and writes a new blend and PNG alongside it.
