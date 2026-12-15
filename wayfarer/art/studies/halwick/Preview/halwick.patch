@@ -1,0 +1,16 @@
+--- a/wayfarer/js/art.js
++++ b/wayfarer/js/art.js
+@@ -1,3 +1,4 @@
++import {marketFront} from './marketfronts.js';
+ // Wayfarer: the modelled art from Rod's art handoff 13, worn over the drawn world.
+ // Nothing about a building changes but how it looks: its walls (collision), door, owner, lock and save data stay as
+ // places.js made them. Near the player its drawn shell is hidden and the modelled one shown: the light "distance"
+@@ -112,7 +113,7 @@
+     hide: on => { if (b.mesh) b.mesh.visible = !on; },
+     skip: () => (b._char && b._char.visible) || (land === 'vale' && ruined()) || (b.key.startsWith('gull') && burnedGull()) };
+   SLOTS.add(s); b._art = s;
+-  const front = saltFront(s);
++  const front = saltFront(s) || marketFront(s);
+   if (front) SLOTS.add(front);
+   return s;
+ }

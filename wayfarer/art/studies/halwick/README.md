@@ -2,6 +2,8 @@
 
 Nine proposals for the opening town. Source architecture and coordinates come from Wayfarer 16.4. Each business retains its own building. These are review assets on the art branch, separate from the playable Saltmarrow update.
 
+![Nine Halwick shopfronts](Halwick-Market.jpg)
+
 Open Halwick.blend in Blender 4.3.2. Select a timeline marker and use camera view. The Courier moves to the new site at each marker. Frames between markers are for positioning. The nine businesses are shown on a neutral surface so the frontage can be assessed independently of the rest of the town. The camera does not represent a normal player view.
 
 | Frame | Plot | Study |
@@ -16,8 +18,24 @@ Open Halwick.blend in Blender 4.3.2. Select a timeline marker and use camera vie
 | 85 | tanner | Stretched hide, two dye vats and six pairs of boots |
 | 97 | hobb | Clockwork, a cuckoo and a miniature orrery |
 
-Each plot has six editable groups in each detail collection. Only the close groups render by default. The 18 GLBs include additions in the building's local coordinates. The base buildings and the Courier remain in the Blender study. The combined close sets have 123,984 triangles. Distance sets have 41,626. All exports were reimported and checked. Before any release, check them in play against existing market stalls, paths, door targets and people.
+Each plot has six editable groups in each detail collection. Only the close groups render by default. The 18 GLBs include additions in the building's local coordinates. The base buildings and the Courier remain in the Blender study. The combined close sets have 123,984 triangles. Distance sets have 41,626. All exports were reimported and checked. Renders contains the full-size Blender views. The F numbers on the review sheet match the camera markers.
 
 ### Rebuild the study
 
 Start in the source folder with Halwick-base.blend. Run Blender with render.py from that directory. The script reads street.py and tools.py. Use RENDER=0 to skip images, OUT to choose an output directory, and WIDTH and SAMPLES for render quality. It exports the models and saves a separate project. Run verify.py against the new project from its output directory to compare frame markers and reimport the models. The optional decode.mjs and base.py recover the architecture from the game and the Saltmarrow source if the base ever needs rebuilding.
+
+### In-game preview
+
+The Preview directory contains a small optional overlay for a disposable checkout of Build 16.5 at a1d1d7d. This overlay adds near and far models, a shared shadow texture and 22 collision boxes. Keep it separate from a live installation. From the root of that disposable game checkout, set P to the absolute path of this Preview folder and run the following commands with Python, Playwright and Chromium available.
+
+```sh
+git apply --check "$P/halwick.patch"
+cp -R "$P/wayfarer/." wayfarer/
+git apply "$P/halwick.patch"
+python "$P/inspect_streets.py" "$PWD" /tmp/halwick-desktop
+python "$P/inspect_streets.py" "$PWD" /tmp/halwick-touch phone
+```
+
+The check compares the original straight approach against the same route with displays active. It tries 41 approach angles at each shop, opens and exits the interiors in an isolated test save, and exercises both model levels. The eight broad streets allow a straight approach from five metres. At Hobb’s the opposite building intrudes between 4.25 and 5 metres with or without these displays. Approach from the left. The regular follow camera stays inside the lane. The review camera for this location uses a shorter distance and a wider field of view.
+
+Before a public release, check crowds at market hours, evening lighting, saved games in town and frame times on a physical phone. The preview uses the town’s existing light sources.
