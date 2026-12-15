@@ -6,6 +6,8 @@
 
 ## Current status
 
+**Approved format, 2026-12-15 CT.** Focus on player-led keyword conversations, readable records, and independent NPC knowledge. No narrative prose, stage directions or scripted scenes in current writing. Defer scene design until Rod reopens it. Keep cloning and the quarry inquiry. The funeral can be background history. No encounter is required to introduce the two Clems.
+
 Vale inventory complete for story review. Mage’s tower retained. Clem crossover endorsed. The good tower mage is a failed clone. The evil original directs events in secret. New ensemble, opening, optional inquiry and four linked plots drafted for review. The shared deadline and interacting disasters stand. No production change.
 
 ## Vale inventory and Clem crossover | 2026-12-15 CT
@@ -54,38 +56,18 @@ The evil mage is trying to find out whether copying a living person also copies 
 
 **Clue order.** The current work sheet lists two unrecorded workers. One is the second Clem. Use the other as a witness. No third missing worker. The disagreement over the brass still affects Tilda’s claim. The two men have separate injuries, promises and memories from the sitting onward. Neither inherits a relationship developed afterward. No instantaneous recognition by strangers.
 
-| Entry | Scene and knowledge limit |
+| Entry | Evidence and knowledge limit |
 |---|---|
-| Wake first | Tilda confirms Joss. The baker says Clem burned the first batch and spent the morning scraping tins. Nothing here proves a copy. |
+| Inn first | Tilda confirms Joss. The baker says Clem burned the first batch and spent the morning scraping tins. Nothing here proves a copy. |
 | Workings first | The trapped man gives the player a message for his sister. If the player already met him below, the inn offers a question about the rescue. Let the player report the discrepancy immediately. |
 | Tower first | A page among the recovered notes records two sets of answers in the same handwriting. Both stop at the same childhood mistake. Without a link to Clem it remains an unidentified exercise. The mage’s addition is on a loose page, distinct from Harron’s original notes. |
 | Rescue missed | A signed shift chit and the baker’s testimony establish a conflict. No automatic confirmation that either man survived or was copied. A later search of the ruined Vale may recover evidence. |
 
 **Optional follow-up, new writing only.** No live IDs. Requires two credible conflicting accounts. The first rescue stays open without tower progress. Journal steps: “Check when Clem left the bakehouse.” “Find out who hired the relief crew at the Folly.” “Ask each surviving witness what happened after the sitting.” If neither man survives, investigate the written evidence instead. Let the player warn the men privately, name the experimenter with corroboration or trade the notes to protect a threatened household. A public accusation without corroboration can cost a witness’s trust. Rewards are testimony, shelter or access to a witness, never privileged knowledge for an absent NPC. Preserve the independent option to correct Joss’s death record.
 
-**Revised supper scene • proposed.** Both Clems have met and agreed to stay for supper. The rescued man has his arm in a sling. He remembers arranging the trial at the bakehouse but has heard nothing about the result. Lettie knows how it went. Do not play this exchange if anyone has told him already.
-
-> “Let, did you get word to Mrs. Finch?”
->
-> Lettie was picking the bones out of a piece of fish for him. “What about?”
->
-> “Why I didn’t turn up Monday. She’ll think I’ve gone and changed my mind again.”
->
-> Across the table, Clem put down his fork. “I went.”
->
-> “Oh. Course you did.” He watched Lettie work a long, fine bone loose with her thumbnail. “How’d it go?”
->
-> “She’s keeping me on.”
->
-> “Is she?” He grinned at his sister. “Let, I got it.”
->
-> “I know, love.” She slid his plate back to him.
-
-The injured brother has just heard the best news of his working life. Let the player decide whether to ask about tomorrow’s shift. Leave room for him to understand what the job means to the other man in his own time.
-
 **After the fall.** If the men travel separately, either might hear that his sister reached the coast. A letter addressed to Clem can be delivered to the wrong one. If only one survives, the player can still honour a promise made to the other. The spell never restores a dead companion by default. No existing quest requires accepting a copy as the original.
 
-**Open decisions.** What made the original judge the tower keeper a failure? Does the keeper know his origin? Is the copying voluntary, and what can it reproduce? Next Writing pass should compare the wake, rescue and tower-first dialogue against the two mages’ separate knowledge, then check the ward-book, College and Long Thread paths before replacing any names.
+**Open decisions.** What made the original judge the tower keeper a failure? Does the keeper know his origin? Is the copying voluntary, and what can it reproduce? Next Writing pass should compare inn, rescue and tower-first topics against the two mages’ separate knowledge, then check the ward-book, College and Long Thread paths before replacing any names.
 
 ## Halwick rebuild 01 | Who Paid for Clem Dorr’s Funeral? | 2026-12-15 CT
 
@@ -95,7 +77,7 @@ The injured brother has just heard the best news of his working life. Let the pl
 
 I checked the [live script index](https://github.com/Lingsch/games/blob/a1d1d7d/wayfarer-dev/script/00-read-me.md), [Vale opening](https://github.com/Lingsch/games/blob/a1d1d7d/wayfarer-dev/script/02-the-vale.md#L416-L437) and [guide.js](https://github.com/Lingsch/games/blob/a1d1d7d/wayfarer/js/guide.js#L18-L25) on main. Preserve optional escape, Watch, board, inn, then any of the three starters. Keep 40 coin and 4 Speech gain on the raider report only. A lead already underway still counts. The wake is independent. Keep [the four lines](https://github.com/Lingsch/games/blob/a1d1d7d/wayfarer/js/vfall.js#L37-L44), cumulative hidden consequences, separate fall and escape selection, the seven-day window and day 37 backstop when enabled. After the fall use the approved shared 30-day deadline and rival or combined disasters. The last two remain design instructions for Gameplay.
 
-### The people in the room
+### Halwick cast
 
 These are proposed replacements for narrative roles. Old keys identify dependencies only. Use distinct identities in any migration so old spouses, crimes and memories cannot silently transfer.
 
@@ -112,29 +94,18 @@ These are proposed replacements for narrative roles. Old keys identify dependenc
 | Sidra Malm | Works owner, `thorne` | Grew up in the houses over the workings. Has bought one for her mother. Wants the flooded lower gallery sealed before the street gives way, even if the men still missing below cannot get out. |
 | Fen Dace | Boat owner, `aldous` | Runs the Patience with his former wife. They split the fares on Sundays and barely speak otherwise. He has promised the same boat to quarry families and to the low houses, counting on two trips. |
 
-### Opening scene • new dialogue, trigger once
+### Proposed keyword routes • independent conversations
 
-After the board, first entry to the Wrong Cat while the wake is still underway. A coffin rests on two benches. Lettie has been cutting a pie at the bar. Clem comes in with flour up both sleeves.
+| Ask about | Source | What becomes known |
+|---|---|---|
+| Funeral | Lettie or the Watch record | The payment was issued in Clem’s name. This establishes the claim only. |
+| Work shirt | Tilda after identification | She identified Joss. Ask about the hiring brass. |
+| Monday shift | Bakehouse Clem or his employer | Clem worked the ovens. The employer can corroborate the hours. |
+| Relief crew | Quarry Clem or the other worker | A man answering to Clem worked underground during those hours. |
+| Two shifts | Either Clem after conflicting accounts | Each can describe his own day and the earlier memory test. Neither knows what the other did unless told. |
+| Memory test | Tower keeper or recovered research | Separate what the keeper recognises from what the original did. Evidence can arrive before either account. |
 
-**Lettie** “Where the bloody hell have you been?”
-
-**Clem** “I was at the bakehouse. What’s happened?”
-
-Lettie puts the knife down. She gets as far as the end of the bar before she has to sit.
-
-**Clem** “Let, who’s died?”
-
-**Lettie** “You have.”
-
-From the back of the room a woman asks if somebody will help her get the lid off.
-
-**Player • Help her.** Tilda takes one look at the cuff and asks for a basin of warm water. If asked how she knows him, “See how short that sleeve is? I had to cut the whole end off. He caught it in the mangle trying to show me how to use it.” She draws back the cloth and confirms his face in private.
-
-**Player • Take Clem outside.** “Joss asked me for the brass on Monday. I said he could have it till Friday. Is that him in there?” Clem knows about the substitution. He cannot identify the body from outside.
-
-**Player • Stay with Lettie.** “There’s a blue purse under the till. Count what’s in it for me, would you?” If the player asks why, “Because the Watch’ll want twelve silver back and I know damn well there’s only four.” This is a household account, no player currency transfer.
-
-**Leave or arrive late.** The family eventually opens the coffin. If the board is bypassed, the first visit to the graveyard after meeting the Watch can instead introduce Merrit digging the grave and hearing the song. Keep the identity hidden until the family opens the coffin. No replay. Two benches stand outside drying. Lettie asks, “Were you looking for the wake? We’ve taken him over to the temple.” If the wake has moved on again, point to the grave record instead. Never require attendance or a surviving speaker for the three job leads. Ordinary service and leads remain available separately.
+No fixed sequence. A missed rescue leaves documents and surviving witnesses. Keep the three starter jobs accessible independently. These are draft topics, not implemented flags.
 
 ### Existing guide slots • proposed replacement text
 
@@ -186,14 +157,14 @@ A completed line opens its usual way out. Another threat can destroy the Vale. K
 
 ### First test of long-term consequences
 
-Keep the same world seed and change the player’s disclosure. Track who heard it, who travelled and which documents survived. The following are new scene samples.
+Keep the same world seed and change the player’s disclosure. Track who heard it, who travelled and which documents survived. These are optional topic conditions.
 
-- **Corrected, Tilda escaped with the certificate.** At a relief table she hands it over before the clerk asks. “He’s down as Rusk now. Look under Joss. They’ve put the family name first on yours.” If Lettie is there she can still be angry about the eight silver.
-- **Concealed, Clem alive, death roll reached the coast.** At the quay the pay clerk passes his slip back. “I can pay your next of kin. Who did you leave it to?” Clem asks the player outside, “Could you fetch my sister? Don’t tell her what it’s for. She won’t come.” Only offer this if Lettie is alive and reachable.
+- **Corrected, Tilda escaped with the certificate.** Ask Tilda about the register. “He’s down as Rusk now. Look under Joss. They’ve put the family name first on yours.” If Lettie is there she can still be angry about the eight silver.
+- **Concealed, Clem alive, death roll reached the coast.** Pay clerk, wages topic. “I can pay your next of kin. Who did you leave it to?” Clem, family topic. “Could you fetch my sister? Don’t tell her what it’s for. She won’t come.” Only offer this if Lettie is alive and reachable.
 - **Neither witness nor record arrived.** The clerk pays Clem normally. A stranger cannot recite the plot. If the paper later turns up on a captured ship, the record can disturb an established life long after the player has forgotten the wake.
 - **After day 30.** If northern and southern disasters fight, a contested crossing can separate the clerk from the register. If they combine, a drowned grove might call the names on recovered death rolls. Clem hears his own name only if his false entry survives. Keep this supernatural use of the record optional until the collision rules are established.
 
-**Open questions.** Keep the Wrong Cat sign permanently? How will old saves retain their existing relationships? Which evidence can travel through a combined disaster? Next Writing pass covers the inn, the graveyard and the first wedding rehearsal in both visit orders, with stranger, familiar and friend lines. Gameplay owns changes to triggers and saves. No production import yet.
+**Open questions.** Keep the Wrong Cat sign permanently? How will old saves retain their existing relationships? Which evidence can travel through a combined disaster? Next Writing pass covers the inn, the graveyard and wedding rehearsal leads in any visit order, with stranger, familiar and friend lines. Gameplay owns changes to triggers and saves. No production import yet.
 
 ## Archive • previous dialogue direction and continuity checks
 
@@ -299,5 +270,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-15 | Halwick rebuild 01 drafted from main `a1d1d7d` and the generated Vale script. New cast and quests proposed only. | Writing checks both entry orders. Gameplay to assess save identities before integration. |
 | 2026-12-15 | Checked 32 script files and relevant main modules at `a1d1d7d`. Inventoried Vale stories, identified door history conflict and drafted Clem crossover. No live edits. | Writing reconciles mage identity and investigation order after review. |
 | 2026-12-15 | Rod chose the good failed clone and evil original. Revised supper scene proposed. Live script still names Harron Ashlar. | Writing separates the two mages’ histories. Failure criterion and spelling open. |
+| 2026-12-15 | Rod deferred scripted scenes. Removed wake and supper sequences from the active draft. Kept six proposed inquiry topics. | Writing checks topic availability against evidence and surviving witnesses. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
