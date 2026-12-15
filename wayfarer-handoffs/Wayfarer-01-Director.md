@@ -6,20 +6,19 @@
 
 ## Current status
 
-Build 16.5 is the verified public baseline. Saltmarrow and the Quay Courier shipped. Nine Halwick storefronts are available in a separate test copy. The open decision is whether to release Halwick as shown or revise specific locations. Keep the existing engineering backlog visible while that decision is pending.
+On December 15, `main` and `gh-pages` matched at [a1d1d7d](https://github.com/Lingsch/games/commit/a1d1d7d5187851f67230ac14ebff874afa4b3923). The [title source](https://github.com/Lingsch/games/blob/a1d1d7d/wayfarer/js/screens.js) and hub both identify Build 16.5. Saltmarrow’s 14 sites and optional Quay Courier shipped. The nine [Halwick storefronts](https://github.com/Lingsch/games/blob/50005b78fafb3118de69fc542af15d5f411a3d14/wayfarer/art/studies/halwick/README.md) remain a separate preview on `wayfarer-art`. No release approval recorded.
 
 ## Master checklist
 
-| State | Owner | Work and completion evidence |
+| Priority / state | Owner | Deliverable and completion check |
 |---|---|---|
-| Released | Gameplay | [16.5](https://github.com/Lingsch/games/commit/a1d1d7d5187851f67230ac14ebff874afa4b3923) includes 14 Saltmarrow sites and the optional human Courier. |
-| Review | Art | Compare all nine Halwick storefronts in Blender and in play. Note any lighting or crowd problems and point to the selected revision. |
-| Review | Writing | Cross-check the inn name, proprietors, signs and keyword dialogue. Cite line IDs for any conflict. |
-| Decision | Rod | Review Halwick, particularly evening lighting and the view at Hobb’s. Record the decision here. |
-| Pending | Gameplay | Once release is requested, integrate the selected art, test saves and doors, and verify the public build. |
-| Backlog | Gameplay | Check the pending Batch 03 HD animation work against current code and the December 14 handoff. |
-| Backlog | Art | Check the Alteration effects inventory. Update coverage before starting the next school. |
-| Open | Gameplay | Physical phone performance at market hours and with active effects is unmeasured. |
+| 1 • Review | Art | Compare all nine Blender and player views with Saltmarrow at market hours and dusk. Identify any fixes by site and revision. Check Hobb’s clock from the left and normal camera. The opposite building also obstructs the original straight approach at 4.25–5 m. |
+| 1 • Review | Writing | Check proprietors, signs and keywords against [Vale dialogue](https://github.com/Lingsch/games/blob/a1d1d7d/wayfarer-dev/script/02-the-vale.md). Does the Warden link Marta’s story to Wick’s burial? `4_marta.p` and `4_wick.d` alone leave that open. Check the clock display against generalist `4_hobb.h`. Return sourced exceptions or clearance. |
+| 1 • Readiness | Gameplay | Report desktop and touch results for all nine entries/exits, both Hobb approaches, distance swaps, fallbacks and existing in-town saves. Record physical phone frame times with market crowds and effects. Hardware performance remains unknown. |
+| 2 • Decision | Rod | After the three reports, approve the reviewed revision for release or name sites to revise. |
+| 3 • Pending approval | Gameplay | Integrate only the approved assets, verify saves and Courier toggles, compare diagnostics against the 64 baseline findings, then verify the release on both branches and the public site. |
+| Backlog | Gameplay | Reconcile December 14 Batch 03 HD animation integration against current code. |
+| Backlog | Art | Recount Alteration coverage against the older 24-spell list before moving to another school. |
 
 ## How to direct a session
 
@@ -43,5 +42,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | Central date | Evidence and status | Next owner and action |
 |---|---|---|
 | 2026-12-15 | 16.5 live, Halwick in review | Director checks open decisions and available budget |
+| 2026-12-15 | Reconciled all four entries on `wayfarer-handoffs` at `6a9086f` against production `a1d1d7d` and preview `50005b7`. Source review only. No new playtest or hardware result. | Art, Writing and Gameplay return findings. Director consolidates them for Rod’s ship-or-revise decision. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
