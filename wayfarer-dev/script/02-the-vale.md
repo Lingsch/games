@@ -2882,6 +2882,34 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `marriage·eeff82`: the Harbour House in Saltmarrow
 - `marriage·9c5a50`: ${NPCS[k].name} is dead. I married them before the Four. I do not know what to write.
 
+### arcana.js (26 lines)
+- `arcana·e2d9c3`: ${dual ? 'Both hands' : ''}${dual && u > .2 ? ', ' : ''}${u > .2 ? 
+- `arcana·eaaa32`: Both hands need to be free: no shield and no two-handed weapon.
+- `arcana·003342`: Lifted ${n} ${n === 1 ? 'thing' : 'things'} from you.
+- `arcana·cdde2c`: Nothing on you to lift.
+- `arcana·3d9604`: Nothing in front of you to dispel.
+- `arcana·a408d8`: Nothing on ${t.name || 'it'} to dispel.
+- `arcana·4cdb5b`: Nothing answers here.
+- `arcana·61ebfd`: The Four bring you to their door.
+- `arcana·59e33a`: You stand at the Registrar's door.
+- `arcana·96a620`: Nothing here it will work on.
+- `arcana·c272c9`: ${t.name} shrugs it off.
+- `arcana·6724ad`: ${t.name} fights for you, for now.
+- `arcana·2467d0`: They go back.
+- `arcana·2342d5`: Nothing of yours to send back.
+- `arcana·ed7a26`: Nothing of yours near to tend.
+- `arcana·cb3516`: You carry no ${ITEMS[sp.from]?.name || 'ore'}.
+- `arcana·8bbd10`: Nobody near enough that it would work on.
+- `arcana·c63ed2`: Nobody here to ask.
+- `arcana·210d35`: Turned back.
+- `arcana·fb3d6f`: position:absolute;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 6px currentColor
+- `arcana·e58b58`: ${how}: you know ${SPELLS[id].n} now.
+- `arcana·07ca52`: ${sp.n}: ${st[d.spell]} of ${need} readings toward learning it.
+- `arcana·0ade99`: You already know ${SPELLS[d.spell].n}.
+- `arcana·112cca`: Owning this is a crime under the first article.
+- `arcana·23e64c`: ${d.name} is spent. It recharges with the hours.
+- `arcana·8db51f`: Both hands: the next spell.
+
 ### archery.js (14 lines)
 - `archery·319c22` say: Straw and sacking, painted. Shoot from the peg.
 - `archery·ba86c7` say: Shoot from here. Twenty-five paces to the straw. Oake counted them.
@@ -2897,6 +2925,150 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `archery·fa140f`: That is not a round. That is a walk.
 - `archery·c89e58`: You pull ${n === 1 ? 'an arrow' : n + ' arrows'} out of the straw.
 - `archery·203c74`: Six arrows, from the peg.
+
+### art.js (1 lines)
+- `art·2e8963`: s turn every frame; the drawn wheel
+
+### artfx.js (22 lines)
+- `artfx·8cc562`: Naphtha Bolt
+- `artfx·01ef82`: Flash Freeze
+- `artfx·be2d99`: Lightning Bolt
+- `artfx·b1f177`: Chain Lightning
+- `artfx·ab5850`: Great Fireball
+- `artfx·282d82`: Glacier Lance
+- `artfx·47afe7`: Absolute Cold
+- `artfx·1c4350`: Storm of the Four Winds
+- `artfx·f9bd8f`: Burning Hand
+- `artfx·24aca2`: Numbing Touch
+- `artfx·94268a`: Stinging Hand
+- `artfx·568be3`: Sap Strength
+- `artfx·cfce37`: Searing Grip
+- `artfx·f6d815`: Thunder Palm
+- `artfx·48698b`: Heart of Winter
+- `artfx·8cb050`: Grip of the Deep
+- `artfx·2e2743`: Hand of Ruin
+- `artfx·b0e0b7`: Wall of Flame
+- `artfx·d7dc44`: Ring of Fire
+- `artfx·1efe83`: Shaken Ground
+- `artfx·4bdd7b`: Elemental Ward
+- `artfx·36abd6`: Mountain Skin
+
+### artlist.js (115 lines)
+- `artlist·91ce50`: Blackwater Cove
+- `artlist·0c4415`: Marsh lily bowl
+- `artlist·134a22`: Reedlight post
+- `artlist·6c057f`: Wharf freight
+- `artlist·1f001b`: Butter churn
+- `artlist·d90cde`: Byre milk can
+- `artlist·ca4c44`: Cheesemonger stool
+- `artlist·ac838f`: Coal scuttle
+- `artlist·f633af`: Cooling bench
+- `artlist·38881d`: Fireglass kiln
+- `artlist·383fad`: Cliff telescope
+- `artlist·dd1b32`: Tide journal
+- `artlist·d3d41f`: Wind pennants
+- `artlist·c0edc3`: Casting mould
+- `artlist·152646`: Fireglass tram
+- `artlist·fe1538`: Blue water jar
+- `artlist·017f37`: Prickly pear pot
+- `artlist·4f4707`: Marker floats
+- `artlist·d11b41`: Sailmakers sample
+- `artlist·a65ef0`: Dyers yarn chest
+- `artlist·47c84f`: Menders wheel
+- `artlist·7114c5`: Little Hollin
+- `artlist·550a86`: Duskcap basket
+- `artlist·ca4ec1`: Sunwort window box
+- `artlist·9fb00c`: Wenlow herb hutch
+- `artlist·95ce50`: Archive scrolls
+- `artlist·bfdaed`: Moonwater font
+- `artlist·ac1146`: Silver court orrery
+- `artlist·c697a2`: Red Mesa Camp
+- `artlist·1b3c36`: Survey awning
+- `artlist·c1a5a0`: Branch coral
+- `artlist·2f56d5`: Pearl cradle
+- `artlist·542191`: Pearl sorting tray
+- `artlist·af9e8c`: Flatbread platter
+- `artlist·9e63ce`: Rope loft reel
+- `artlist·5832f2`: Bones of the Gods
+- `artlist·b41690`: Ammonite slab
+- `artlist·055375`: Fossil mount
+- `artlist·798cb2`: Blue glaze amphora
+- `artlist·7898fa`: Shell scoops
+- `artlist·d28a69`: Sun salt pans
+- `artlist·1cc1e7`: Canyon Frontier
+- `artlist·16a9d3`: Cliff cargo hoist
+- `artlist·3f808a`: Strata samples
+- `artlist·08172f`: Dead Marches
+- `artlist·db7218`: Votive slate
+- `artlist·650eb7`: Bromeliad pot
+- `artlist·7893c6`: Cacao basket
+- `artlist·e54a40`: Plantain shade
+- `artlist·fb3475`: Drowned Isles
+- `artlist·8c2e80`: Coconut float
+- `artlist·6a6fba`: Floating taro bed
+- `artlist·9068a5`: Pitcher of blooms
+- `artlist·409298`: Acorn nursery
+- `artlist·540fb2`: Fallen Empire
+- `artlist·6506b8`: Fluted remnant
+- `artlist·d56d3b`: Mosaic conservator
+- `artlist·c6bd88`: Tessera case
+- `artlist·b67dd3`: Cattail bundle
+- `artlist·d01b3a`: Heron reed screen
+- `artlist·57feac`: Jeweler drawers
+- `artlist·1e58d2`: Obsidian specimen fan
+- `artlist·eda247`: Polishing basin
+- `artlist·f22ff0`: Frozen Marches
+- `artlist·4cc78f`: Winter dye kettle
+- `artlist·e37495`: Giant Country
+- `artlist·df2f73`: Brass buckles
+- `artlist·f872de`: Giant cobbler boot
+- `artlist·f2190f`: Golden Shires
+- `artlist·e4067e`: Windfall apples
+- `artlist·f9d097`: Yak butter lamps
+- `artlist·2045e7`: Honey Kingdoms
+- `artlist·85b9c6`: Honeycomb stall
+- `artlist·11eba2`: Horse Plains
+- `artlist·4c7cec`: Festival saddlecloth
+- `artlist·ed7475`: Grooming box
+- `artlist·6e56be`: Machine Wastes
+- `artlist·92d919`: Pressure works
+- `artlist·29af25`: River Empires
+- `artlist·62f003`: Irrigation wheel
+- `artlist·5c61e0`: Paddy starts
+- `artlist·5a7277`: Rice measure
+- `artlist·1b64f2`: Sand Kingdoms
+- `artlist·710ae1`: Date court fountain
+- `artlist·a910f6`: Date platter
+- `artlist·6448a0`: Water merchant amphora
+- `artlist·7f4d0f`: Cloud carp streamer
+- `artlist·316307`: Mooring cleat
+- `artlist·91cd06`: Storm Coasts
+- `artlist·6b3198`: Storm shutter trestle
+- `artlist·d4daec`: Tar cauldron
+- `artlist·33a229`: The Dreaming
+- `artlist·7b125b`: Dream cushions
+- `artlist·487ee0`: Thousand Markets
+- `artlist·006335`: Carpet cascade
+- `artlist·967f15`: Crystal litter
+- `artlist·3b1772`: Glowcap farm
+- `artlist·bcfb52`: Dovecote Blue dovecote
+- `artlist·e479aa`: Dovecote Feeding dove
+- `artlist·747135`: Dovecote Stone birdbath
+- `artlist·c429c0`: Harvest Potting fork
+- `artlist·4cf253`: Harvest Seedling pots
+- `artlist·7ae69f`: Harvest Squash bed
+- `artlist·11c2ed`: Rose Walk Garden pinks
+- `artlist·466b74`: Rose Walk Rose arbor
+- `artlist·9f94cd`: Rose Walk Watering can
+- `artlist·8acfcf`: Net Loft Cork buoy basket
+- `artlist·21bd9f`: Net Loft Hawser coil
+- `artlist·ffa535`: Net Loft Net stretching frame
+- `artlist·62febd`: Shipwright Cut boards
+- `artlist·a85716`: Shipwright Paint kettles
+- `artlist·886aa6`: Shipwright Painted toy cutter
+- `artlist·85cfa2`: Washday Folded linen
+- `artlist·c84baf`: Washday Tide line
+- `artlist·e56bb9`: Washday Wash tub
 
 ### auction.js (20 lines)
 - `auction·a764f9` name: a spyglass off a Saltmarrow ship
@@ -3042,6 +3214,139 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `camp·b95bd7`: Sparks, smoke, and then a fire.
 - `camp·2dec06`: Your fire has gone out.
 
+### character.js (81 lines)
+- `character·57b304`: Quick to Learn
+- `character·163381`: Every skill rises a tenth faster.
+- `character·613d46`: No Hide to Speak Of
+- `character·246c55`: Poison works on you a tenth more.
+- `character·d02006`: You move a tenth faster.
+- `character·218aff`: The Leash Remembered
+- `character·036650`: Druidry costs a fifth more mana.
+- `character·0108fb`: You resist fire by a quarter.
+- `character·30382d`: Stone Weight
+- `character·af9d75`: Athletics and Acrobatics rise a fifth slower.
+- `character·d0712c`: You resist frost and poison by a fifth.
+- `character·c75991`: Ten less health.
+- `character·d63dd7`: You resist fire by a fifth.
+- `character·8c9f9d`: Smoke in the Lungs
+- `character·693347`: Ten less stamina.
+- `character·7748e2`: Athletics rises a quarter faster.
+- `character·23f0fd`: Never at a Forge
+- `character·6fa2a1`: Smithing rises a fifth slower.
+- `character·57fc3d`: Temple Taught
+- `character·37130b`: Lamplight costs a sixth less mana.
+- `character·ce1a30`: Honest Hands
+- `character·7f005c`: Lockpicking and Pickpocket rise a fifth slower.
+- `character·59750f`: Used to Carrying
+- `character·b90539`: Carry twenty more.
+- `character·0b68fc`: No Time for Books
+- `character·e6e2c6`: Ten less mana.
+- `character·7e2458`: Alchemy and Foraging rise a fifth faster.
+- `character·f3af48`: Never Wore Iron
+- `character·e3ecfa`: Heavy Armor rises a fifth slower.
+- `character·0e7537`: Good Manners
+- `character·db35dd`: Better prices with anyone.
+- `character·07c359`: Spear rises a fifth faster.
+- `character·589be5`: Speech rises a fifth slower.
+- `character·adfc6a`: Barracks Child
+- `character·5164af`: Block and Heavy Armor rise a fifth faster.
+- `character·b7f07d`: Sneak rises a fifth slower.
+- `character·d84c34`: Swords and knives hit a tenth harder.
+- `character·5d36d1`: No Head for Spells
+- `character·f52b4b`: Every spell costs a tenth more mana.
+- `character·bae821`: Steady Hands
+- `character·241251`: Arrows hit a tenth harder.
+- `character·c8a90c`: Light on the Feet
+- `character·8deb3e`: Bearer of the Light
+- `character·ca73d1`: Seen from Afar
+- `character·b51615`: Twenty more mana.
+- `character·83fd47`: Druidry costs a sixth less mana.
+- `character·98f51e`: Hates the Forge
+- `character·a7e733`: Sneak rises a quarter faster.
+- `character·c33c9c`: Necromancy costs a sixth less mana.
+- `character·0cfae9`: Shunned by the Light
+- `character·37339b`: Lamplight costs a quarter more mana.
+- `character·8ba460`: Smithing, Leatherwork and Cooking rise a sixth faster.
+- `character·bcbea9`: Blades, axes and spears hit a tenth softer.
+- `character·0f9e39`: Fast learner
+- `character·5d05df`: Every skill rises a fifth faster.
+- `character·cba43c`: Twenty more health.
+- `character·1c6f82`: Twenty-five more mana.
+- `character·735c21`: Twenty-five more stamina.
+- `character·36790b`: Early training
+- `character·878c57`: Two more perk points to start.
+- `character·2c84c3`: Thrifty caster
+- `character·2e9526`: Every spell costs a tenth less mana.
+- `character·82d3e8`: You resist poison by a third.
+- `character·6ae901`: Slow learner
+- `character·26d08d`: Every skill rises a tenth slower.
+- `character·729c17`: Fifteen less health.
+- `character·ef5738`: Dull to magic
+- `character·21dc9c`: Every spell costs a fifth more mana.
+- `character·e300b8`: Short of breath
+- `character·b45b68`: Twenty less stamina.
+- `character·a7cb49`: You move a tenth slower.
+- `character·354503`: Bad with money
+- `character·b43378`: Worse prices with anyone.
+- `character·17ae37`: Burns easily
+- `character·c55045`: Fire harms you a quarter more.
+- `character·fe277c`: Every weapon hits a tenth softer.
+- `character·ab622e`: How you grew up
+- `character·dd28fe`: Your calling
+- `character·e4424e`: Your own way
+- `character·dac6a0`: ${SKILLS[k].n} is Legendary${S.legend[k] > 1 ? 
+- `character·2cde8b`:  : ''}. ${back.length} ${back.length === 1 ? 'perk' : 'perks'} given back.
+
+### chargallery.js (4 lines)
+- `chargallery·52db1e` title: Character gallery
+- `chargallery·aecd27`: Show the full model
+- `chargallery·b1fa8a`: Show the light model
+- `chargallery·027c86`: Could not load this model.
+
+### charlist.js (37 lines)
+- `charlist·f126c8`: Birch Autumn
+- `charlist·2c6692`: Birch Spring
+- `charlist·ef0d15`: Rowan Autumn
+- `charlist·e3f5e8`: Rowan Spring
+- `charlist·f49237`: Sorrel broken
+- `charlist·0294e3`: Sorrel crown
+- `charlist·4f59c9`: Neris Bob Dusk
+- `charlist·c9bd2f`: Neris Bob Tide
+- `charlist·0b7b88`: Neris Pin Dusk
+- `charlist·bed737`: Neris Pin Tide
+- `charlist·cba1e4`: Vey Bob Dusk
+- `charlist·935e8b`: Vey Bob Tide
+- `charlist·c3d304`: Vey Pin Dusk
+- `charlist·9ef134`: Vey Pin Tide
+- `charlist·a2ff57`: Deepforge dwarf
+- `charlist·8150ce`: Dagna Jeweler
+- `charlist·8928eb`: Thrain Jeweler
+- `charlist·521ffc`: Thrain Smith
+- `charlist·2094e9`: Shellhome merfolk
+- `charlist·147b0a`: Nettle Tinker
+- `charlist·716b6b`: Nettle Trader
+- `charlist·3730ea`: Aster Lamplighter
+- `charlist·9b7932`: Aster Prospector
+- `charlist·cb673f`: Kip Lamplighter
+- `charlist·6fff26`: Kip Prospector
+- `charlist·090c01`: Bram Courier
+- `charlist·77533b`: Bram Florist
+- `charlist·187426`: Merri Courier
+- `charlist·392e23`: Merri Florist
+- `charlist·10de7e`: Lumi Forager
+- `charlist·c2a265`: Russet Forager
+- `charlist·d433cb`: Orin Stargazer
+- `charlist·09061f`: Vela Stargazer
+- `charlist·b820f7`: Chime Chorister
+- `charlist·fe962f`: Chime Mechanic
+- `charlist·6d395e`: Tick Chorister
+- `charlist·188d48`: Tick Mechanic
+
+### charmodels.js (3 lines)
+- `charmodels·a82ff6`: s own colours are known: the tunic
+- `charmodels·285de3`: s hair; a hat its own colour (by joint, so a hat
+- `charmodels·8bf755`: s bones (already made). Moves them to the model
+
 ### cheats.js (41 lines)
 - `cheats·4746e8`: No such place.
 - `cheats·6ee8b9`: The Salt Coast
@@ -3180,10 +3485,91 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `choir2·32a05a`: I have kept the die, and I am carrying it north myself. Whoever is north of the pass is still owed.
 - `choir2·2bcbf7`: I kept the die to carry north. I no longer have it.
 
+### circle.js (25 lines)
+- `circle·68ec46`: The oil catches.
+- `circle·a0d36f`: A spark, and the oil catches.
+- `circle·e63ff3`: Mud, to the knees.
+- `circle·b30d6d`: Master of the Circle
+- `circle·abed10` give: Bring the Circle three handfuls of bone meal. Graves and urns have it.
+- `circle·e9fb62` give: Raise one of the dead after dark, anywhere, and let it walk a while. We want to know you can.
+- `circle·2d09c7` give: Bring three bone coins from the old graves. The Circle pays its debts in them.
+- `circle·4f97e6` give: Read one of the forbidden scrolls aloud. The words have to be said by someone, or they are lost.
+- `circle·d9fbb3` give: Bring wraith ash. A wraith leaves it when it is put down.
+- `circle·edd70d`: The Circle: ${RANKS[r]}. Tomes and one more perk point.
+- `circle·f1f9b7`: You were made by it. I can see it in how you hold still. There are people who keep the art without the Mother, and without the Choir. They call themselves the Quiet Circle.
+- `circle·3492a8`: They would have you. Say the word and I will tell them your name. Nobody else can know.
+- `circle·b7d880`: You have been raising the dead. Do not tell me otherwise; it stays on the hands. There are people who keep the art without the Mother, and without the Choir. The Quiet Circle.
+- `circle·e7f677`: They do not dig anyone up for a goddess. They keep the old learning from dying with the last of them. Say the word and I will tell them your name.
+- `circle·fb8cdc`: Brother Ansel gave my name to the Quiet Circle. They keep the old art in secret. Nobody can know I am one of them.
+- `circle·5618ca`: Work for the Circle
+- `circle·c2b2a9`: You are ${RANKS[c.rank]}. ${c.rank < 4 ? 
+- `circle·a5d9b3`:  : 'There is nothing above you.'}
+- `circle·60d352`: The Circle's work is done
+- `circle·ecaa53`: They have heard. You are ${RANKS[c.rank]} now. There are books for you; read them where nobody can see.
+- `circle·d1925c`: Good. They will hear of it.
+- `circle·b31e87`: ${c.jobs} ${c.jobs === 1 ? 'job' : 'jobs'} done for the Circle.
+- `circle·4f29e7`: Where I stand in the Circle
+- `circle·10e288`: For ${RANKS[c.rank + 1]}: ${JOBS[c.rank + 1]} jobs and Necromancy ${NEED[c.rank + 1]}. You have ${R.sk('necro')}.
+- `circle·bcb0b7`: There is no rank above yours.
+
 ### civic.js (1 lines)
 - `civic·b22ed2`: Unknown civic plan 
 
-### combat.js (35 lines)
+### clips.js (22 lines)
+- `clips·8cc562`: Naphtha Bolt
+- `clips·01ef82`: Flash Freeze
+- `clips·be2d99`: Lightning Bolt
+- `clips·b1f177`: Chain Lightning
+- `clips·ab5850`: Great Fireball
+- `clips·282d82`: Glacier Lance
+- `clips·47afe7`: Absolute Cold
+- `clips·1c4350`: Storm of the Four Winds
+- `clips·f9bd8f`: Burning Hand
+- `clips·24aca2`: Numbing Touch
+- `clips·94268a`: Stinging Hand
+- `clips·568be3`: Sap Strength
+- `clips·cfce37`: Searing Grip
+- `clips·f6d815`: Thunder Palm
+- `clips·48698b`: Heart of Winter
+- `clips·8cb050`: Grip of the Deep
+- `clips·2e2743`: Hand of Ruin
+- `clips·b0e0b7`: Wall of Flame
+- `clips·d7dc44`: Ring of Fire
+- `clips·1efe83`: Shaken Ground
+- `clips·4bdd7b`: Elemental Ward
+- `clips·36abd6`: Mountain Skin
+
+### college.js (28 lines)
+- `college·4239cc`: In a burst around you
+- `college·f751ac` nature: Thorn and sting
+- `college·cacc4c` sub: The Ashlar College
+- `college·5f3971`: <button data-a="add" data-id="${e.k}">${esc(e.n)}</button>
+- `college·459af6`: New spell: ${s2.n}.
+- `college·9b2fe1`: Help me make a spell
+- `college·a61deb`: The tower takes students now. The Ashlar College is older than me and a great deal bigger than this tower. I keep its house in the Vale, nothing more. Somebody has to teach the art properly here, or people will keep learning it from graves and fires.
+- `college·c83e1e`: You have enough of the art to be worth teaching. Say yes and you are a student of the College, at its Vale house. My table is yours, at half the fee, and my books.
+- `college·bc8b75`: The tower takes students now: this is the Vale's house of the Ashlar College. Not you, not yet.
+- `college·7cc6f1`: Come back when you have one school of the art at twenty-five, or the head for it: Intelligence fifty.
+- `college·9ebaef`: Harron Ashlar took me as a student of the Ashlar College. I can make spells at his table.
+- `college·567aed`: You are a student of the Ashlar College.
+- `college·ddb22c`: Sit. Choose how it goes out of you, then what it does. Only what you already know how to do. I will tell you what it costs.
+- `college·727a89` name: Edda Fenwick
+- `college·e9c24d` bio: Came up from Little Hollin to learn the art from Harron, and stayed. Reads in the window seat when he will not teach.
+- `college·cac078` greet: The tower is open. Mind the stairs; the fourth one is a liar.
+- `college·ee1cd0`: If you are here for the College, I can tell you how it works. If you are here for the socks, no.
+- `college·6fb07f` a: The Ashlar College is old, and its masters are a long way from the Vale. They keep a house in every country that will have them. This tower is the Vale's house, and Harron keeps it.
+- `college·3580ce`: I write the letters to the masters. They write back about once a year, and always to ask whether Harron is still alive.
+- `college·4691b8`: He has taught me for six years. He teaches the way he does everything: rarely, badly, and then all at once, so that you cannot sleep for a week.
+- `college·47fc3b`: He will not talk about the war. I have stopped asking. I read about it instead, and I understand now why he will not talk about it.
+- `college·bebcdf`: He is gone. The tower is still full of him: his books, his socks, his notes in the margins telling me I am wrong.
+- `college·6357e0`: The College masters wrote to say the Vale house is mine to keep, if I can keep it. I am trying.
+- `college·4573b5`: Join the College
+- `college·351e4d`: The Vale house still takes students. It has to, or the art goes back to graves and fires. You have enough of it to be worth teaching. Say yes and the table is yours, at half the fee.
+- `college·edfd78`: The Vale house still takes students, but not you yet. One school of the art at twenty-five, or Intelligence fifty. Harron's rule. I am keeping it.
+- `college·057d8b`: Edda Fenwick took me as a student at the Vale house of the Ashlar College, in Harron's place.
+- `college·ebe199`: Sit. The table works for me the way it worked for him, mostly. Choose how it goes out of you, then what it does.
+
+### combat.js (37 lines)
 - `combat·ef53be`: It passes straight through. Silver, or magic.
 - `combat·6427a1`: Guard broken.
 - `combat·3554fd`: A shield-bearer. Nothing gets past the front: break the guard with a held blow, stagger them, or get round the side.
@@ -3198,6 +3584,8 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `combat·fe52f2`: That is my dog.
 - `combat·7508c2`: ${e.name} is dead. They were travelling with me.
 - `combat·3e0dc5`: A wick-lamp lights. Something is burning in it.
+- `combat·9972c5`: s clip for each move (clips.js). Moves a perk adds keep the game
+- `combat·d627e8`: s casting clip: the art
 - `combat·0c5f62`: Sneak attack, ${m} times the harm
 - `combat·730b77`: Backflips and side-hops
 - `combat·47e3e9`: With a foe in front of you, roll with the stick pulled back to backflip, or sideways to side-hop. A backflip beats thrusts and charges; a side-hop beats swings and slams. Get the right one and you have a moment to hit back for free.
@@ -3206,7 +3594,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `combat·8a5fb4`: Side-hop. The blow goes wide. Counter!
 - `combat·d7252d`: Nothing in your hand to throw.
 - `combat·f9378b`: No spell readied.
-- `combat·d99f53`: ${sp.n} is beyond your ${SKILLS[sp.sch]?.n || sp.sch} yet.
+- `combat·96f29e`: ${sp.n} is above your ${SKILLS[sp.sch]?.n || sp.sch} rank: four times the mana.
 - `combat·8c82eb`: Not enough mana.
 - `combat·ac109b`: Nothing here will burn. Outdoors.
 - `combat·96a620`: Nothing here it will work on.
@@ -3219,6 +3607,83 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `combat·b96f84`: You will remember this spot.
 - `combat·120bab`: You have marked nowhere.
 - `combat·206145`: Enough! Take it, take all of it!
+
+### crafts.js (75 lines)
+- `crafts·7fe88f` d: Putting power into things: the five old runes cut into gear, and spells bound into weapons, armour, rings and amulets with a captured spirit. Runecraft and enchanting are one art now.
+- `crafts·0a1a93` perks: Runes and enchantments hold a quarter more
+- `crafts·70ba5d`: Two runes on one piece
+- `crafts·7f817e`: Lamps hold stronger spirits
+- `crafts·9981bc`: Recut a rune without destroying it
+- `crafts·e4b116` d: Arrows and bows: shafts, feathers, heads, and a good string.
+- `crafts·6270be` perks: A bundle of shafts makes twice the arrows
+- `crafts·bec8d6`: Arrows you shoot hit a tenth harder
+- `crafts·6624e6`: Make steel, silver and kilnsteel arrows
+- `crafts·a86de5`: Bows draw a tenth faster
+- `crafts·038ad2` d: Cloth, wool and silk: clothes, robes, padded coats and bowstrings.
+- `crafts·73b14f` perks: Twice the yarn from a fleece
+- `crafts·954bf4`: Robes add ten mana while worn
+- `crafts·1aef07`: Make silk robes and padded coats
+- `crafts·f550b1`: Cloth you wear counts as nothing on you (for Unarmored)
+- `crafts·25896d` d: Wood worked to a purpose: planks, shafts, staves, shields, and everything a house needs.
+- `crafts·a40282` perks: Twice the planks from a log
+- `crafts·e1c4e9`: Shields turn a tenth more
+- `crafts·81cba2`: Make tower shields and fine furniture
+- `crafts·fa6b5b`: Building at home takes half the materials
+- `crafts·f70447` d: Rings and amulets in copper, silver and gold, and stones set into them.
+- `crafts·d7b0f1` perks: Better prices with anyone
+- `crafts·1e0394`: Set gems into rings and amulets
+- `crafts·eed67c`: Set the rarest stones: diamond and star-stone
+- `crafts·14e5e4`: Better prices again
+- `crafts·2487cd` d: From the south, by way of three traders and a lot of markup.
+- `crafts·bd8b33`: Arrow Shafts
+- `crafts·67d180`: Copper Ingot
+- `crafts·d4b3a2` name: Kilnsteel Arrow
+- `crafts·2e2733`: Padded Gambeson
+- `crafts·b71eea` name: Oak Tower Shield
+- `crafts·cf06db` d: Taller than it is sensible to carry. Arrows do not get past it.
+- `crafts·2ed722`: Silver, with a garnet the colour of a cut.
+- `crafts·3af696`: Sapphire Ring
+- `crafts·d4fddc`: Silver, and a stone like deep water.
+- `crafts·e4c79f`: Gold, and green jade. Said to turn poison.
+- `crafts·4538a0`: Diamond Band
+- `crafts·7bbdb1`: Gold, and a diamond that catches every light.
+- `crafts·bc4c2e`: Gold, and a ruby warm to the touch.
+- `crafts·ca64cb`: Pearl Amulet
+- `crafts·330145`: Silver, with a pearl. Sailors swear by them.
+- `crafts·29c08c`: Amber Amulet
+- `crafts·f85830`: Copper, and a drop of amber with a fly in it.
+- `crafts·278610`: Star-stone Amulet
+- `crafts·ea509b`: Gold, and a stone with a light in it that does not come from outside.
+- `crafts·a6952e`: Table and Benches
+- `crafts·9ca786`: Glazed Window
+- `crafts·042ab7` d: Furniture, made to be put in a house of your own.
+- `crafts·9c62f9`: A bookshelf, by the door
+- `crafts·0a8695`: A weapon rack
+- `crafts·eac8f6`: Your workbench: every craft but cooking and alchemy
+- `crafts·24fa14`: A loom: tailoring at home
+- `crafts·643c41`:  · needs Carpentry ${s[0]}
+- `crafts·cfa6c0`:  · the house first
+- `crafts·925fe8`: needs ${ITEMS[id].name} (${R.itemCount(id)} carried) · made at a carpenter's bench
+- `crafts·bb732f` foot: <button data-a="close">Done</button>
+- `crafts·aa8d72`: ${ITEMS[d.k].name}: in place.
+- `crafts·c108ac` d: A poison. Coat a blade or your arrows with it.
+- `crafts·4e59e4`: Wither Poison
+- `crafts·01b431`: Numbwort Poison
+- `crafts·c7f1f0`: Exhaustion Poison
+- `crafts·bdaf16`: Deathcap Poison
+- `crafts·ac4176`: Your next ${S.coat.n} arrows carry ${d.name.toLowerCase()}.
+- `crafts·1bfa09`: Your blade carries ${d.name.toLowerCase()} for ${S.coat.n} blows.
+- `crafts·4ee70a`: The coated arrows are spent.
+- `crafts·bf79fb`: The poison is worn off the blade.
+- `crafts·e61d7f`: burns what it cuts
+- `crafts·3e9bb8`: bites the dead
+- `crafts·c203df`: swings quicker
+- `crafts·c3dd1b` d: Drink from it. It fills itself when you stand in water or by a well, if you let it.
+- `crafts·c2ff5d`: Empty. Fill it in water or at a well.
+- `crafts·239706`: You drink. ${S.skin} ${S.skin === 1 ? 'mouthful' : 'mouthfuls'} left.
+- `crafts·983e5d`: You fill your waterskin.
+- `crafts·25f95a`: Your mouth is dry as dust. Drink something.
+- `crafts·f9a33e`: You are thirsty.
 
 ### crow.js (10 lines)
 - `crow·f2727f`: Indoors, the crows are not interested.
@@ -3983,6 +4448,98 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `fartalk·8c2c39`: Tell me about ${w}
 - `fartalk·0c533d`: Tap a marked word to ask about it.
 - `fartalk·533c30`: .chips button, details button
+
+### fates.js (62 lines)
+- `fates·009136` d: A dry cough from the air of old tombs. Stamina a fifth lower.
+- `fates·1d5cea` d: Hot, then cold. Health mends slowly and there is less of it.
+- `fates·1054ce` d: The skin goes soft and grey. Fifteen less mana and poison bites harder.
+- `fates·a94d29` d: A trembling that will not stop. Blows land a little softer.
+- `fates·228478` d: Breathing hurts. Sprinting tires you a third faster.
+- `fates·474516`: You have caught ${DISEASES[id].n}.
+- `fates·0e6de8`: I have caught ${DISEASES[id].n}. ${DISEASES[id].d} The temple can cure it, or a Cure Disease potion.
+- `fates·c35160` name: Cure Disease
+- `fates·d5314c` d: Bitter. It takes away any sickness you carry.
+- `fates·8e153f`: The sickness leaves you.
+- `fates·b29fc6`: You were not sick. It was still bitter.
+- `fates·d473cf` who: Sister Maren at the Temple of the Four
+- `fates·eb6632` d: Orvane's touch. At night you strike harder and see in the dark; by day, out of doors, your wounds do not mend. Frost and poison hardly touch you. The living do not like to stand near you.
+- `fates·54b53f` n: The Beast Curse
+- `fates·6096b6` who: Granny Wenlow
+- `fates·a2855d` d: What the Varr were made from. At night you are a fifth faster and strike a quarter harder, and people are afraid of you. By day you are hungry for something you cannot name.
+- `fates·f3d246` n: Godling Taint
+- `fates·60593e` who: Harron Ashlar
+- `fates·16c15b` d: Something of the south's small gods got into you. Spells strike a fifth harder and cost a tenth less, and there is a fifth less of you to hurt.
+- `fates·46f05b`: Something is wrong with you: ${CURSES[k].n}.
+- `fates·79ba18`: ${CURSES[k].d} ${CURSES[k].who} may know how to lift it.
+- `fates·766563`: Cure my sickness
+- `fates·2ad1cf`: Thirty coin for the Temple, and the Four take it away.
+- `fates·afc0d6` lines: Thirty. The Temple does not haggle. Come back.
+- `fates·3f6b8b` lines: There. Go carefully where you caught it.
+- `fates·ea44d6`: Lift the ${CURSES[k].n.toLowerCase().replace(/^the /, '')}
+- `fates·691f1f` lines: Not with what you have on you.
+- `fates·5b500d`: ${CURSES[k].n} is lifted.
+- `fates·2cb0bf`: Orvane's touch. It is in you, and it is cold. The Four can take it out, but it costs. A night at the altar, and something pure for the water: a pearl.
+- `fates·09686e`: Done. You will sleep badly for a week. That is the last of it leaving.
+- `fates·8c4581`: That is the old curse. The one they put into the Varr. I can draw it out with the right teeth, and you will not like the taste of what I give you after.
+- `fates·3d2e73`: There. Spit. Again. Good. You are yourself.
+- `fates·82778e`: Godling taint. I have seen it twice. Jade draws it, if you burn it hot enough. Bring jade, and coin for the fire.
+- `fates·828b04`: It is out. The spells will feel weaker now. They are not; you are just yourself again.
+- `fates·7f6e6d`: Blades and spears a tenth harder.
+- `fates·943861`: Your shield turns a fifth more.
+- `fates·61befb`: Temple Rites
+- `fates·bc7a2e`: You resist disease by half.
+- `fates·b7003c`: You learn Restoration and Purify.
+- `fates·f76b85`: You see in the dark.
+- `fates·f147b8`: Lantern Ward
+- `fates·259e07`: You learn Guardian Ward and Sunlight.
+- `fates·16e0ef`: Better prices everywhere.
+- `fates·3aa827`: Gilded Tongue
+- `fates·65f1d5`: People warm to you sooner.
+- `fates·dacc89`: Shadow and frost bite you less.
+- `fates·bb68b8`: The Mother's Gift
+- `fates·4498e7`: You learn Raise Wraith and Drain Vitality.
+- `fates·b55184`: Cellar Hands
+- `fates·5c74e6`: Lockpicking and Pickpocket rise a quarter faster.
+- `fates·66c4a5`: You learn Shadow Step and Silent Step.
+- `fates·7f873a`: Daggers and swords a fifth harder.
+- `fates·d8567e`: The Book's Poisons
+- `fates·f7b576`: Poison coats last twice as long.
+- `fates·0c75eb`: Circle Study
+- `fates·39750c`: Every spell costs a tenth less.
+- `fates·1a69e2`: You learn Spell Absorption and Dispel.
+- `fates·67467a`: Company Drill
+- `fates·593234`: Every weapon a tenth harder.
+- `fates·0a03f7`: The Long March
+- `fates·44dd96`: A quarter more stamina.
+- `fates·f0f100`: ${n}: you know ${SPELLS[id].n} now.
+
+### fight.js (26 lines)
+- `fight·cfc67e` n: Bulwark Arms
+- `fight·506473` d: Carry a shield together with a two-handed weapon.
+- `fight·35fd7c` d: A two-handed weapon in each hand.
+- `fight·220d6f`: That cannot go in the off hand.
+- `fight·8aef4f`: You have only the one.
+- `fight·cf90d7`: Two-handed weapons need both hands. Titan's Grip (Block, Strength 80) changes that.
+- `fight·39fed6`: <button data-a="pkfav" data-id="${mSel}">
+- `fight·c924e4`: <button data-a="offhand" data-id="${mSel}">${S.eq.left === mSel ? 'Off hand: put away' : 'Off hand'}</button><button data-a="pkfav" data-id="${mSel}">
+- `fight·72a1e2` d: With a ${k === 'unarmed' ? 'fist' : SKILLS[k].n.toLowerCase()} in the off hand it strikes as hard as the main hand, and power attacks with both hit harder.
+- `fight·bd912b`: A new blow in the chain: three quick cuts in one.
+- `fight·e0edd6`: Your power attack becomes a long lunge that staggers.
+- `fight·e0147b`: Whirling Axe
+- `fight·682fcd`: Your power attack spins, cutting everything around you.
+- `fight·07c95e`: The last blow of the chain splits the ground around the foe.
+- `fight·d20edf`: Ground Breaker
+- `fight·655fe0`: Your power attack strikes the ground and knocks back all near.
+- `fight·eb34b9`: Crushing Chain
+- `fight·01da71`: A new blow in the chain: an upward strike that breaks guards.
+- `fight·5cf87d`: Running Thrust
+- `fight·176437`: A sprinting blow carries you far and hits hard.
+- `fight·f9849d`: Your power attack sweeps the legs of everyone in front of you.
+- `fight·8c86cf`: Your power punch staggers and throws foes back.
+- `fight·f36112`: Flurry of Fists
+- `fight·7c4693`: A new blow in the chain: three punches in one.
+- `fight·bf9640`: You draw a quarter faster.
+- `fight·bc108a`: A full draw looses two arrows.
 
 ### game.js (90 lines)
 - `game·fb81b0`: ${e.name} travels with me now.
@@ -4841,6 +5398,352 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `lifestory·c58310`: And so you came up the Kingsroad to Halwick with thirty coin and an old soldier's habit of sitting with your back to the wall.
 - `lifestory·b0e4cb` sallow: This is what you remember, or what you have pieced together since you woke. 
 
+### lines.js (323 lines)
+- `lines·851fdd` name: The one who knew
+- `lines·f16e4c` sign: Somebody started to tell the baker something on Tuesday, and then bought a loaf.
+- `lines·30c9e0` how: ${name(k)} knew about ${name(L.who.key)} and ${what}, and said nothing, and nobody asked them.
+- `lines·0840a7` sign: The Watch-house lamp was out by ten. It has never been out by ten.
+- `lines·15b8fd` how: The Warden is gone. There is nobody left with the standing to ${what}.
+- `lines·f6c82c`: A Cart of Pit Props
+- `lines·01b273`: Twelve props, cut to length. The ground under Halwick is to sit on them.
+- `lines·a78078`: Small, black, sealed with wax and string. Whoever can read it can hold a door.
+- `lines·a41d1f`: The Flood Rubbing
+- `lines·10d5ff`: A rubbing of the '61 mark on the mill wall. It is higher than you would like.
+- `lines·ef606a` sign: Somebody has been asking at the Cat whether anyone has seen Osric Plumb. Nobody had thought to look.
+- `lines·bb2aa2` how: Osric Plumb is gone. He was the only one who had been down the shaft under the Folly and knew how far it ran.
+- `lines·4ad453` sign: There is a new course of stone on the Folly. Nobody heard it go up.
+- `lines·943c38` how: Gharro got his plans back and kept building. Every course of stone on the Folly is weight the hill was never asked to carry.
+- `lines·ac804f` name: The guard on the hill
+- `lines·23b433` sign: The watch fire at the foot of the Folly was cold this morning.
+- `lines·e21757` how: The watchwoman on the hill is gone, and nobody was sent to take her place. Gharro's men were digging by lantern light within the week.
+- `lines·ac58cf` name: The hole under the tower
+- `lines·053642` sign: Carts going past the Folly at night have started to take the long way round.
+- `lines·c2e807` how: Nobody went up the Folly to talk Osric down. He sat on the plans, and Gharro dug the footings deeper without them.
+- `lines·f7290c` name: The scaffolding
+- `lines·24f865` sign: The scaffold on the Folly creaks in the wind now. It did not use to.
+- `lines·39925f` how: ${name(w.k)} sold the good timber out of the Folly's scaffold and put green wood back in its place.
+- `lines·23e581` name: The gate under the Cat
+- `lines·2825a5` sign: There is mud on the stairs of the Wrong Cat that did not come in from the street.
+- `lines·3798e7` how: Big Odd is gone and nobody minds the gate under the Cat. People go down further than the cellars now, and some of them come back up.
+- `lines·e63306` name: The tally sticks
+- `lines·3425d9` sign: Three households paid a debt this week that nobody knew they had.
+- `lines·33fd89` how: Gharro read Mags's tally sticks. Everyone who ever sold her a spoon pays him now, and the ones who cannot pay dig for him under the hill.
+- `lines·e8273a` sign: The cellar market has moved. Nobody will say where to. Lower, is all anyone says.
+- `lines·2b1c89` how: With Mags gone, the market under the Cat did not close. It moved down, into workings nobody had a map of, and Mags was the only one who knew where to stop digging.
+- `lines·6ac307` name: The cellars below the cellars
+- `lines·b39232` sign: The Wrong Cat's cellar door has a new bar on it, on the inside.
+- `lines·c006b4` how: Nobody went down under the Cat. Whoever was in the cellars below the cellars dug toward the Folly, and met the shaft coming the other way.
+- `lines·72330d` name: The well by the Wrong Cat
+- `lines·633c06` sign: The well by the Wrong Cat tastes of iron again.
+- `lines·3ea8f0` how: The workings broke into the spring that feeds the well by the Wrong Cat. The water under the town found somewhere new to go.
+- `lines·322b48` name: The dues going east
+- `lines·4fe3e6` sign: Somebody saw a guild seal on a cart going east. It was probably nothing.
+- `lines·f352df` how: You sold Tally his second ledger back. The guild dues kept going east, a tenth of every crown, to be counted by something at the bottom of the hill.
+- `lines·d518fd` name: The one who was counting
+- `lines·9ef1c0` sign: The Registrar's side door has been left open two nights running.
+- `lines·edb607` how: Edwin Marsh is gone. He was the only one in the Registrar's office who was still counting.
+- `lines·cd7a26` name: The guild dues
+- `lines·279972` sign: Teller Mott has been adding up the same column all week.
+- `lines·541525` how: Nobody went looking for the second ledger. Every tenth crown of the guild dues went on going east.
+- `lines·b02bd5` name: The clerk's desk
+- `lines·6b37bd` sign: The Registrar's office has a new lock on the drawer that used to be Tally's.
+- `lines·d13736` how: ${name(w.k)} took over Tally's desk, and Tally's habits with it.
+- `lines·d3f682` name: The bank's vault
+- `lines·bcc51b` sign: The bank opened late on market day. The teller said it was the lock.
+- `lines·6e00c0` how: ${name(w.k)} owed Gharro money, and paid it in keys. The bank's vault sits on the old workings, and Gharro's men have been under it.
+- `lines·f1c192`: s weight (The Hill
+- `lines·cbfecc` name: The pit props
+- `lines·2bcb11` sign: A prop under the Cat has bowed in the middle. Somebody has chalked a face on it.
+- `lines·4d214c` how: The props from Bryn Holloway were green wood stained to look seasoned. They bowed within the week, and the ground they held came down a hand's width.
+- `lines·f2b03d` name: Who set the props
+- `lines·591e6d` sign: There is a man from the Hand at every cellar door on Mill Street, with a book.
+- `lines·8271f7` how: Gharro's men set the props, and charge rent for every one. Where the rent was late, the prop came out again.
+- `lines·9a9677` name: The workings, unshored
+- `lines·9e1333` sign: A crack has opened across the floor of the Registrar's office. Pim has put a rug over it.
+- `lines·1c332e` how: Nobody shored the hill. The old workings under Halwick were left to carry the town on their own, and they were never built to.
+- `lines·9f28b7` name: The two who knew the props
+- `lines·fbf025` sign: Somebody has been tapping the props under the Cat with a hammer and listening.
+- `lines·52cbfc` how: Osric Plumb and Big Odd set the props under Halwick, and only they knew which ones carry the weight. One of them is gone, and a prop was moved that should not have been.
+- `lines·a61f85` name: The Watch's oak
+- `lines·2d64f3` sign: The Watch-house woodpile is bigger than it was. It is mostly oak.
+- `lines·16d07f` how: ${name(w.k)} sold the Watch's oak props and set pine in their place. Pine is fine, until it is not.
+- `lines·95c7b9` name: The Gilded Hand
+- `lines·4b552d` sign: A digger in a Hand coat asked the way to a cellar on the square. He knew whose it was.
+- `lines·5389b5` how: You rose in the Gilded Hand, and doors opened for Gharro's diggers because they said your name. People stopped asking whose cellar was whose.
+- `lines·648348` name: The man who owes Gharro
+- `lines·62e8c0` sign: Someone on the square is keeping their cellar door locked in the daytime.
+- `lines·072efc` how: ${name(w.k)} owes Gharro, and let his diggers in through their own cellar to clear the debt.
+- `lines·0e790a` name: Who tells the diggers
+- `lines·4833f5` sign: The Watch changed its rounds on Monday. The diggers changed theirs on Tuesday.
+- `lines·36ae0d` how: ${name(w.k)} sells the Watch's rounds to Gharro's diggers, so they know which streets they can go under at night.
+- `lines·b414fe` text: Osric Plumb and Big Odd set every prop under Halwick with their own hands, in oak from Old Hobb's stack. The Watch stands on the hill, and Gharro builds nothing more on it. When the ground creaks at night now, it is only settling.
+- `lines·18f3ca` sign: Osric Plumb walks the cellars on the first of every month with a hammer, tapping. Nobody minds the noise.
+- `lines·d3406e` text: The guild dues stay in the Vale now. Edwin Marsh counts them and Teller Mott checks his counting. Whatever was being paid at the bottom of the hill is not being paid any more, and it has gone quiet.
+- `lines·c7f0b0` sign: The guild dues were lowered this quarter. Nobody can remember that happening before.
+- `lines·d5460e` text: The Watch went down under the Cat and came up again, and the Watch set the props. The cellars are bricked up below the first stair. Halwick is poorer and duller and standing on something.
+- `lines·9a24c6` sign: The Wrong Cat's cellar is just a cellar now. Marta keeps the beer in it.
+- `lines·1f85b7` name: The one who still went up
+- `lines·aa8d91` sign: Nobody has been up the crag road this month. The grass is growing in the ruts.
+- `lines·edc14a` how: Sister Maren is gone. She was the only one in Halwick who still went up to the tower.
+- `lines·4415f8` name: The solstice jar
+- `lines·b3ce3d` sign: There is a jar of jam on the temple shelf with a label on it and nobody to take it.
+- `lines·f541dd` how: Nobody took Harron his jar this year. He stopped coming down, and nobody went up to ask why.
+- `lines·25c0c7` sign: A letter for the tower was delivered open. Dapple says it came that way.
+- `lines·8df33f` how: ${name(w.k)} reads Harron's letters before he does and sells what is in them to people outside the walls.
+- `lines·a37329` name: The lamp in the tower
+- `lines·c6aba7` sign: Harron has had a light in his tower every night this week.
+- `lines·667d81` how: Harron sat up every night with the hum under his floor and nothing written down to hold it by.
+- `lines·3f5575` name: The apprentice
+- `lines·92101a` sign: The apprentice's chair in the tower has a coat over it that nobody has moved.
+- `lines·6e3419` how: Edda Fenwick is gone. She was the only one Harron had taught to listen to the floor.
+- `lines·503979` name: The notes on stone
+- `lines·75b907` sign: Somebody in the raiders' camp has been heard reading aloud at night, very slowly.
+- `lines·af142f` how: Harron's notes on stone stayed in Sorrel Gilt's camp, and somebody there has started reading them aloud.
+- `lines·501e37` name: The east road
+- `lines·4febbe` sign: The carter for the tower went round by the Shrine Road. It adds a day.
+- `lines·30af4b` how: Sorrel Gilt still holds the east road. The carts stopped going up to the tower, and Harron stopped getting what he sends for.
+- `lines·21c0da` name: A copy of the notes
+- `lines·49ea20` sign: A pedlar on the Kingsroad had a page of somebody's handwriting for sale, about stone.
+- `lines·606373` how: ${name(w.k)} copied out pages of Harron's notes and sold them east, to people who wanted to know where the floor is thin.
+- `lines·19d6f4` name: Someone to sit with him
+- `lines·5bd165` sign: Harron came down for his post and did not speak to anyone. Not even to complain.
+- `lines·f32c03` how: Nobody in the Vale joined Harron's Circle, and nobody went to sit with him. When the hum got loud, he had it to himself.
+- `lines·5ad46f` name: The First Spark
+- `lines·496219` sign: A haystack on the east farm caught fire in the rain.
+- `lines·b09033` how: Harron's first spark was left loose in the Vale. It went to ground under the crag, where the warm was.
+- `lines·6e25a5` name: The ward-book
+- `lines·8b4db5` sign: Two strangers asked the way to the tower and did not ask for Harron.
+- `lines·02a12a` how: You sold Harron's ward-book to Gharro. He sold what was in it to people who wanted the door opened, not held.
+- `lines·d8aa39` name: The one who holds the door
+- `lines·7fe224` sign: The ward-marks round the tower door have been chalked over fresh. Then they were not.
+- `lines·a7f37b` how: Edda Fenwick learned the ward, and she is gone. Nobody else can read the book she left.
+- `lines·530b05` name: A keeper who was not here
+- `lines·8a9281` sign: The ward-marks round the tower door are fading. Whoever keeps them has not been by.
+- `lines·f49c4a` how: You took the ward on yourself and then left the Vale for days at a time. A ward has to be kept, and you were not there to keep it.
+- `lines·ea81b1` name: The ward nobody learned
+- `lines·651b20` sign: Harron asked Sister Maren whether anyone ever asks after him. She did not know what to say.
+- `lines·bb9672` how: Nobody learned the ward. If Harron could not hold the door, nobody could.
+- `lines·68c5dc` name: An old man alone
+- `lines·75e0ab` sign: The light in the tower burned all night, and then all the next day.
+- `lines·4b2089` how: Harron said he would hold the door himself, as he always had. He is old, and the hum is patient.
+- `lines·45dd5a` name: Harron himself
+- `lines·756695` sign: Harron was seen on the crag at noon, standing still, listening to something.
+- `lines·fb7d11` how: The hum had Harron by the end. He did not hold the door. He opened it wider.
+- `lines·d33b3c` name: The man who knew the door
+- `lines·7a3d9a` sign: The tower door has been standing open for a week.
+- `lines·847d13` how: Harron Ashlar is dead, and the door under his floor is nobody's now.
+- `lines·b6f8da` name: The warm ground
+- `lines·7f339c` sign: There is a patch on the east road where the frost will not settle. It is wider than it was.
+- `lines·dbc7a6` how: Nobody went into the tower to find out what was humming. The warm ground on the east road spread a pace every night.
+- `lines·728056` name: The secret he kept
+- `lines·f82e3a` sign: Harron has put a second bar on his door.
+- `lines·ca5077` how: Harron fought to keep his secret instead of telling it, and the only thing he would not tell anyone was where the door is.
+- `lines·e9e272` name: The stones round the crag
+- `lines·97ff74` sign: Somebody has been selling very good whetstones on the Kingsroad. Black ones.
+- `lines·8479b8` how: ${name(w.k)} took the old ward-stones from round the crag and sold them as whetstones.
+- `lines·d55ea0` name: The Iron Company
+- `lines·5846b1` sign: The table by the fire at the Wrong Cat has been empty three nights running.
+- `lines·fb1c82` how: Captain Rook is gone, and the Iron Company with him. Nobody else in the Vale knows how to stand against something that burns.
+- `lines·d67fd9` name: What was seen on the east road
+- `lines·505709` sign: Somebody burned their own hedge to the ground and says they did it on purpose.
+- `lines·182e2b` how: ${name(w.k)} saw something made of fire walking on the east road one night, and told nobody, because nobody asked.
+- `lines·7eba09` name: The hum's offer
+- `lines·061f98` sign: Someone has been walking up the crag road after dark and coming back before dawn.
+- `lines·330d61` how: ${name(k)} went up to the tower at night to listen to the floor. It promised them someone back. Nobody here had ever asked them who they had lost.
+- `lines·e8ff30` text: Edda Fenwick knows the ward. Harron went down through his floor to see what was on the other side, and she held the door from above until he came back up. The Vale's house of the College has two keepers now, and the floor has stopped humming.
+- `lines·5a44d4` sign: Edda Fenwick comes down to the market on Thursdays now, with Harron's list and her own.
+- `lines·3b7ab4` text: I hold the ward myself. I learned it from Harron's book and I kept it, every night I was in the Vale. The door under the tower is shut because I keep it shut.
+- `lines·699b01` sign: The ward-marks round the tower door are fresh every morning. People say they know who does it.
+- `lines·290589` text: Harron's Circle sits with him in the tower in turns, so he is never alone with the floor. Between them they know the hum the way you know weather. When it rises, someone is awake.
+- `lines·1cc436` sign: There is always somebody up at the tower now. They take it in turns, and they complain about the stairs.
+- `lines·82d488` name: The drowned bell
+- `lines·0e076b` sign: On still nights people say they hear a bell on Dunmere. They do not.
+- `lines·e49b46` how: The Dunmere bell stayed at the bottom of the lake. Whatever lives down there has had it to itself.
+- `lines·ad9ee7` name: The bell in Saltmarrow
+- `lines·7c6421` sign: A carter from the coast says there is a new bell at a chapel in Saltmarrow. A little flat.
+- `lines·03caf6` how: The Dunmere bell rings in Saltmarrow, for somebody else. There is nothing in the Vale that rings for water.
+- `lines·15db89` name: Who rings the bell
+- `lines·80bda2` sign: The bell in the temple rang late at dusk. Then it did not ring at all.
+- `lines·0a4e5c` how: The Dunmere bell hangs in the temple, and Sister Maren rang it. She is gone, and the rope is tied up.
+- `lines·e8f7c5` name: The man who knows the lake
+- `lines·891094` sign: Nobody has put a net out on Dunmere for a week.
+- `lines·922d7e` how: Netmender Aldous is gone. Nobody else knew where the water goes black, or what comes up there.
+- `lines·c64f80` sign: The Patience has a stranger's mark painted on her bow.
+- `lines·d2a2c9` how: ${name(w.k)} was in debt and sold their boat time on Dunmere to people who wanted to fish where they should not.
+- `lines·3623b5` sign: The mill race ran backwards for a moment this morning. Haskett says it was the wind.
+- `lines·75c367` how: Little Wat was put down instead of being told he could go home. He was the one who always heard the water coming. Nobody listens to the race now.
+- `lines·75cc49` sign: The mill pond is green to the edges. Haskett has stopped skimming it.
+- `lines·98db57` how: Haskett's wheel stayed still and the race silted up. When the water rose, it had nowhere to go but out.
+- `lines·17bb29` sign: There was no bread at Haskett's this morning. There is always bread.
+- `lines·8d2bdf` how: Haskett the Miller is gone. He was the only one who kept the marks of the old floods on his wall.
+- `lines·fcc1db` name: The sluice iron
+- `lines·ef0238` sign: The sluice in the race sticks halfway now. Somebody has been at the gears.
+- `lines·867234` how: ${name(w.k)} sold the iron out of the sluice gear. It opens, but it does not shut.
+- `lines·423584` name: The flood log
+- `lines·f325c0` sign: The schoolhouse in Little Hollin has its shutters closed in the daytime.
+- `lines·404f62` how: Mrs. Gubbins is gone. She kept the old flood log at the schoolhouse, with every year the water came up written in it.
+- `lines·cfe76a` sign: Somebody at the Cat said they saw an eye in the lake. Everyone laughed. Then nobody did.
+- `lines·404c9c` how: Nobody believed there was anything in Dunmere. Nobody was watching the water.
+- `lines·f91ed8` name: The one who tells everyone
+- `lines·12897c` sign: Widow Harrow's front step has not been swept.
+- `lines·a8d08d` how: Widow Harrow is gone. She was the one who told everyone everything, and when the water started to rise there was nobody to tell them.
+- `lines·5e1beb` name: The picture nobody saw
+- `lines·a744dd` sign: Old Hobb says somebody bought a picture box and never once came back to complain about it.
+- `lines·514877` how: You had a picture of the eye in Dunmere and showed it to nobody.
+- `lines·bb4f6a` name: The thing in the lake
+- `lines·31eef1` sign: Dunmere is a hand higher than it was, and there has been no rain to speak of.
+- `lines·a85f79` how: The thing in Dunmere came up to look more often, and nobody marked when, or how much higher the water was each time.
+- `lines·12b7bc` name: The marsh lamps
+- `lines·343d63` sign: The mist came in off the marsh at noon. It never comes in at noon.
+- `lines·87635b` how: Quiet Tam is gone, and nobody keeps the Sallow lamps. The mist comes in when it likes, and the water comes in under it.
+- `lines·a6c7d8` name: The low houses
+- `lines·d39308` sign: Somebody has carved a line on the mill wall, chest-high. It was not there last week.
+- `lines·92b796` how: Nobody walked the low houses with the flood mark. The people by the water went to bed every night as if it were '60.
+- `lines·96bbc9` sign: There is a toll on the dyke path now. A man from the Hand collects it.
+- `lines·44b288` how: Gharro built a dyke along Dunmere with spoil from under his Folly. He charges a toll to walk it, and it seeps.
+- `lines·7da1f7` name: The Patience
+- `lines·8aa73d` sign: The Patience was out on the lake at night with an old sail, beating back against nothing.
+- `lines·f3b396`: Aldous was to take the Patience across the flood, and Aldous is gone.
+- `lines·01e7ab`: The Patience is the only boat that could cross a flood, and she is still on her old sail.
+- `lines·44675c` name: Who rings for the water
+- `lines·f49b93` sign: The flood bell in the temple tower has a rope that nobody has touched.
+- `lines·67d3d3` how: ${name(w.k)} was to ring the bell when the water rose, and no longer believes anyone is listening.
+- `lines·0345c2` name: The houses nobody told
+- `lines·3446c6` sign: A family by the dock has moved their bed upstairs. The one next door has not.
+- `lines·2b1517` how: Not everyone by the water was told. You left out the houses that were hardest to get to, which were the lowest.
+- `lines·542525` name: The river crossings
+- `lines·05bc0f` sign: Somebody has been counting the boats tied up at the dock at night.
+- `lines·c7acb9` how: ${name(w.k)} sells the times of the river crossings to people outside the walls.
+- `lines·887098` name: The lake's offer
+- `lines·6851a6` sign: Someone was seen on the shore of Dunmere at dawn, up to the knees, waiting.
+- `lines·2099f7` how: ${name(k)} goes down to the lake at night. The thing in Dunmere promised them someone they lost to the water.
+- `lines·75411c` sign: Two rowing boats were sold to a man from the coast this week.
+- `lines·a81a04` how: ${name(w.k)} sold their boat to pay what they owe. There are fewer boats on Dunmere than there were in '61.
+- `lines·526c28` text: The Dunmere bell hangs in the temple, and the temple rings it for water. Everybody has seen the picture of the eye. Little Wat went home. When Dunmere next rises, it will rise to a town that is listening.
+- `lines·0a615f` sign: The temple rang the flood bell for practice on Sunday. Half the low town was up the hill before it stopped.
+- `lines·d6f4e4` text: Aldous keeps the Patience rigged on her new sail and tied at the low dock, with a lantern in her bow. Every house by the water knows his whistle. He says he has done it before, in '61, with a worse boat.
+- `lines·e92338` sign: Aldous has taught three of the dock children to sail. He says they are terrible.
+- `lines·c50b83` text: The race runs, the wheel turns, Little Wat has gone home, and Haskett has painted the flood marks fresh on his wall where everyone can see them. Dunmere is what it always was. People just look at it now.
+- `lines·af4c11` sign: Haskett has started giving the dock children a bun for every flood mark they can name.
+- `lines·044821` held: The hill is shored and the dues stay home. As far as I can tell, it held.
+- `lines·33d892` scarred: The Folly is finished with, and the hill under it is not. These are the things I know went wrong:
+- `lines·9a76d9` fell: I saw it through, and it did not matter. Too much under the hill had already given way:
+- `lines·c23eec` held: The floor is quiet and the ward is kept. As far as I can tell, it held.
+- `lines·0412ed` scarred: I went through Harron's floor, and not everything behind me was in order. These are the things I know went wrong:
+- `lines·95089c` fell: I went through Harron's floor, and by then it did not matter. Too much had already given way:
+- `lines·458a4a` held: The low houses know the mark and the town is watching the water. As far as I can tell, it held.
+- `lines·ceda03` scarred: It is done, the river's business. Not cleanly. These are the things I know went wrong:
+- `lines·8bf09c` fell: I saw it through, and the water did not care. Too much had already given way:
+- `lines·a930fc`:  It was not clean. These things went wrong on the way:
+- `lines·9ecd1f` name: The Hill's Weight
+- `lines·838948` 10: The ground under Halwick is hollow. The old workings under the Folly run under the Wrong Cat's cellars and on under the square. It wants shoring before it goes: twelve pit props, and somebody to set them. Old Hobb has oak. Bryn Holloway says she can do it cheaper.
+- `lines·c85e3e` 20: I have a cart of pit props. Somebody has to set them under the town: the Watch, if the Warden will spare the hands; Gharro's men, who will do it quickly and want something for it; or Osric Plumb and Big Odd, who know the workings.
+- `lines·4e42ca` watch: The Watch set the props under Halwick. It took them a week and they complained the whole time.
+- `lines·c9826c` thorne: Gharro's men set the props under Halwick in two days. Gharro owns every one of them.
+- `lines·e949d8` osric: Osric Plumb and Big Odd set the props under Halwick, one by one, and Osric tapped each one and listened before he let go of it.
+- `lines·439457`: The hill is shored.
+- `lines·71b498`: The ground under this town is hollow. I have been down the shaft under the Folly. It goes under the Cat, and it does not stop there.
+- `lines·3a37c9`: It wants shoring. Twelve pit props of good oak, cut to length, and somebody who knows what they are doing to set them. Old Hobb has oak. Bryn will tell you she has it cheaper. Bryn will tell you a lot of things.
+- `lines·dc4659`: Is the ground safe?
+- `lines·eb7d63`: Safe? I have had two anvils go through my floor since spring. The second one I did not get back.
+- `lines·27a912`: Osric Plumb used to say the town wants shoring. He is not here to say it. Twelve pit props, and somebody to set them. Old Hobb has the oak.
+- `lines·75e185`: Pit props (80)
+- `lines·fd346a`: Oak. Seasoned. I was keeping it for a boat I am never going to build.
+- `lines·9b2dc6`: Eighty, and you cart it yourself.
+- `lines·f8f89f` lines: Eighty is a number. You do not have it.
+- `lines·c215a4` lines: There is a cart round the back. Bring the cart back. The cart is not for sale.
+- `lines·7fd668`: Pit props (40)
+- `lines·b682b7`: Props? I can do props. Forty, and they are as good as Hobb's.
+- `lines·582b5b`: Better. Newer. You can smell how new they are.
+- `lines·ea28b4` lines: You do not have forty. I can tell from here.
+- `lines·0bfc9e` lines: Pleasure. Do not leave them in the rain.
+- `lines·8692b5`: Shoring the town
+- `lines·0eb84e`: You want my people under the town with a cart of wood.
+- `lines·198d2e`: Fine. It is the town. It is my job to keep it standing up. It will take a week, and they will complain.
+- `lines·1d16aa` t: Here are the props.
+- `lines·5c3dc7`: Good. If anyone asks, it was my idea.
+- `lines·9c2a8c`: Props. Under my town. My men can have them in by Thursday.
+- `lines·24206b`: I will pay you for the wood, a hundred, and the town can pay me for the rest. Over time.
+- `lines·5460bc`: Thursday. You will not hear a thing.
+- `lines·37e46b`: Osric says I am the only one strong enough to hold a prop while he wedges it. He says it like it is a compliment.
+- `lines·9003de`: Tell him I will do it. Tell him he buys the beer.
+- `lines·285e74`: Right. Down we go. Do not tell Mags it was her cellar first.
+- `lines·b0008b`: Big Odd holds them and I wedge them. That is the only way it gets done properly.
+- `lines·7083ea`: Bring him. No: I will fetch him. You bring the beer.
+- `lines·e21faf`: Right. One at a time, and I listen to each one.
+- `lines·8d4ce3` name: Who Holds the Door
+- `lines·b04748` 10: Harron gave me his ward-book. There is a door under his floor and he has held it shut for forty years. If he cannot, someone else must, and whoever can read the book can do it. He says Edda. He says it as if he is not sure. Gharro has asked about the tower before, and would pay for anything written down about it. Or I could keep it myself, and stay near enough to keep it.
+- `lines·53ac2f` edda: Edda Fenwick has the ward-book. She read it twice and then asked Harron a question he could not answer.
+- `lines·390a40` you: I keep Harron's ward myself. It has to be kept, which means I have to be here.
+- `lines·6bf4fe` thorne: I sold Harron's ward-book to Gharro.
+- `lines·369f49` harron: Harron took his book back. He will hold the door himself, as he always has.
+- `lines·6c3d85`: The ward-book is settled.
+- `lines·535bf4`: What is under your floor?
+- `lines·bc112b`: A door. There. I have said it. It was here before the tower; I built the tower on it to keep it shut. I have kept it shut for forty years.
+- `lines·7d830e`: I am old. If I cannot hold it, someone must. This is the ward. Whoever can read it can hold the door. Edda, I think. Take it to her, or to whoever you think. Not Gharro. Please, not Gharro.
+- `lines·9626ca`: He gave it to you? Not to me?
+- `lines·5c4f64`: No. He gave it to you to give to me. That is the sort of thing he does. Thank you. I will learn it. I will hold it if he cannot.
+- `lines·43d366`: The hermit's little black book. I know people who have been asking about that tower for years.
+- `lines·e857e7`: Two hundred, and you never saw me.
+- `lines·7c4987` t: Two hundred.
+- `lines·6dcc3c` lines: A pleasure. Do not visit the tower for a while.
+- `lines·355f3c` t: It is not for sale.
+- `lines·226a1b`: I will keep the ward myself
+- `lines·a1e6d7`: You. Hm. You have the patience of a dropped cat, but you do keep coming back.
+- `lines·7f7a02`: Then read it here, now, with me, and do not leave the Vale for long. A ward has to be kept. It does not care how busy you are.
+- `lines·547d6e` t: I will keep it.
+- `lines·02b7f4` lines: There. You have it. Do not wander off.
+- `lines·23d96f` t: Take it back. Hold it yourself.
+- `lines·e5ba44` lines: As I always have. Fine. Fine.
+- `lines·38f98b` name: The Flood Mark
+- `lines·860e6b` 10: Haskett's '61 flood mark is chest-high on the mill wall, and Dunmere is a hand higher than it was. The low houses want telling: Netmender Aldous at the dock, Widow Harrow, Haskett himself, and Mrs. Gubbins at the old schoolhouse in Little Hollin.
+- `lines·d81f70` 20: Enough of the low houses know. Now somebody has to keep the watch on the water: the Temple could ring the Dunmere bell for it, if the bell is hung; Aldous could keep the Patience ready at the low dock; or Gharro says he will build a dyke.
+- `lines·e8a8a6` bell: The Temple keeps the flood watch, and will ring the Dunmere bell when the water rises.
+- `lines·03e8d2` boat: Aldous keeps the Patience ready at the low dock, for when the water comes.
+- `lines·19155d` thorne: Gharro is building a dyke along Dunmere.
+- `lines·fce834`: The flood watch is settled.
+- `lines·4c9fd1`: The flood marks
+- `lines·cd33db`: See the marks on the wall? '61 is the top one. Chest-high, on a tall man. The lake is a hand higher this year than it was that spring.
+- `lines·85b77d`: Somebody ought to tell the low houses. I would, but I have bread in. Here, take a rubbing of the mark. People believe a thing they can hold.
+- `lines·cd315e` aldous: A hand higher? I know. I measure it on the pier post every morning. Nobody ever asked me what it said.
+- `lines·1c9be8`: I will keep a bag packed. I kept one packed in '61 too. It floated.
+- `lines·61f753` harrow: The '61 mark? I was there. I was on the roof of the chapel with my mother.
+- `lines·1bcadd`: I will tell everyone. You know I will. By tonight the whole low town will have their bread on the top shelf.
+- `lines·37d757` gubbins: The flood log! I have it here. Every year since the schoolhouse was built. Look, there is '61, underlined twice.
+- `lines·73af40`: I will move the children's things up to the loft. And mine. Mine first, if I am honest.
+- `lines·cc13ab`: The water is rising
+- `lines·4762e4`: A flood watch
+- `lines·b05443`: Ring the Dunmere bell for water. Not for dawn or dusk; for water. Three and three.
+- `lines·5a03e5`: Yes. The Temple will keep that watch. The Four have never minded being woken.
+- `lines·c67710`: Keep the Patience ready
+- `lines·ab374a`: Tied at the low dock, with a lantern in her bow and the oars shipped. I did it in '61 with a worse boat.
+- `lines·a28c8e`: I will do it. Every house by the water will know my whistle by the end of the week.
+- `lines·d9af7b`: A dyke on Dunmere
+- `lines·1eeed6`: A dyke. Along the whole low shore. I have more spoil from under the Folly than I know what to do with.
+- `lines·a84f5e`: I will build it. The town can pay to walk on it. Here is something for your trouble.
+- `lines·9b1218` lines: Splendid. Nobody will get their feet wet. Not for free, at any rate.
+
+### locks.js (6 lines)
+- `locks·7461f2`: Hear the pin
+- `locks·0303da`: Too late. It had passed the line.
+- `locks·9ae9d6`: Too early. It had not reached the line.
+- `locks·3cbb30`: The pick snaps.
+- `locks·298ab4`: Your last pick snaps.
+- `locks·d4a165`: 12px sans-serif
+
+### logsync.js (11 lines)
+- `logsync·36dc9a`: s side, so the talk log (and only the talk log) is also written to a private repository on Rod
+- `logsync·61cfcb`: GitHub said 
+- `logsync·7fa7c6` message: Talk log: ${(S.talkLog || []).length} lines
+- `logsync·99ae69`: GitHub did not accept the key.
+- `logsync·6dac65`: The key cannot write to that repository.
+- `logsync·aa08d5`: No repository by that name, or the key cannot see it.
+- `logsync·5eb244`: Could not reach GitHub.
+- `logsync·ca87e7` title: Send the log to Claude
+- `logsync·44a16d`: Sent. Claude can read it now.
+- `logsync·ff8c91`: Paste the key first.
+- `logsync·648e3e`: The log will not be sent from this device.
+
 ### lorevoice.js (54 lines)
 - `lorevoice·3fa848` watch: We do not patrol up there. Gharro's men have it in hand, he says. Last time a watchman went up to look, he came back with a nosebleed that did not stop for two days.
 - `lorevoice·33616e` temple: There is something under that hill that predates the Four. The temple has asked Gharro what he built over it. He has not answered, and that is an answer of its own.
@@ -4896,6 +5799,85 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `lorevoice·d43a00` old: My father borrowed from old Mott and paid it back three times over. Mind what you sign there. They mind it very closely.
 - `lorevoice·688948` trade: Every trader in the Vale owes Mott and Nephew something. That is how they like it.
 - `lorevoice·c9a247` kid: Odda keeps toffee under the counter. You have to ask. She says no the first time.
+
+### lorevoice2.js (77 lines)
+- `lorevoice2·b0648b`:  places told in the speaker
+- `lorevoice2·25db88`: from what I hear
+- `lorevoice2·1c9776` navy: Saltmarrow is a naval port first and a town second. Keep to the Admiral's rules and the marines will not look at you twice. Break one and they will not look away again.
+- `lorevoice2·3d6c2e` kid: You can see the whole harbour from the top of the sea wall, if the marines do not catch you up there. They always catch you.
+- `lorevoice2·cf1708` old: The sea gives this town everything it has and takes a man a month for it. That was true before the Admiral, and it will be true after her.
+- `lorevoice2·c1b28d` trade: Everything that comes over the pass or off a ship goes through the Admiralty's books first. The tax is steep, but nobody robs you in the street. Not twice, anyway.
+- `lorevoice2·b8e02b` any: It is a hard town, and most of us like it that way. You know where you stand here. It is usually on the wrong side of a rule you did not know about.
+- `lorevoice2·7c2dd5` navy: This was a fishing harbour with a wall until the war. The navy came for the deep water and stayed for the wall. The town grew up around the docks, not the other way about.
+- `lorevoice2·dc1c0b` old: My grandfather mended nets on that quay when there were twelve boats and no flag over the gate. Then the war came, and the ships, and the Admiral. Now there are fifty boats, and none of them are ours.
+- `lorevoice2·fd7313` kid: There was a battle in the bay a long time ago. You can still find cannonballs on the beach at low tide. I have three.
+- `lorevoice2·930ddc` navy: The Admiralty. Orders, charts, the brig in the cellar and the Admiral's own rooms at the top. If you are called there, go straight up and do not touch anything on the way.
+- `lorevoice2·604dc0` any: The big stone house over the square, with the anchors on the corners. That is where the Admiral works, and where the coast is run from.
+- `lorevoice2·2402c8` navy: Nobody goes in without being sent for, and nobody leaves until they are dismissed. That is not a threat. It is just how the building works.
+- `lorevoice2·4e0aac` kid: There is a clock in the tower that the marines wind every morning. Wren says a man is locked in behind it. I do not believe her, but I do not go near it either.
+- `lorevoice2·c10065` trade: Every licence on this coast is signed in that building. If your papers are wrong, that is where you will hear about it, and it will cost you.
+- `lorevoice2·c06969` any: The Salt Cellar, Brina Salt's tavern on the west side of the square. Ale, a bed, and every rumour that came off a ship this week.
+- `lorevoice2·ba0077` navy: The Salt Cellar. Off-duty marines drink there, and so do people we would like a word with. Brina keeps the peace better than we would.
+- `lorevoice2·b59a9d` kid: Brina gives me a copper to carry plates when it is busy. You hear everything. Sailors say things they should not when they have been at sea a long time.
+- `lorevoice2·79c132` old: There has been a tavern on that spot since before the wall. The cellar under it is older than the town. I would not go down there without a lamp.
+- `lorevoice2·08922e` any: The Chapel of the Tides, on the east side of the square. Mother Oona keeps it. Sailors light a lamp there before a voyage and leave a coin when they get back.
+- `lorevoice2·7e548b` navy: The Chapel of the Tides. The Admiral lets Mother Oona keep it, and every crew has its names read there before it sails.
+- `lorevoice2·d2677d` old: The drowned are remembered there, every one of them, by name. The list on the wall is longer than the town. I have four on it.
+- `lorevoice2·1d34ba` kid: Mother Oona keeps shells in a bowl by the door. You can take one if you leave a wish. Mine has not come true yet.
+- `lorevoice2·4b3eb4` any: Tamsin Hook's chandlery. Rope, lamp oil, tar, sailcloth, anything a ship needs and some things it should not. She sells to anyone with coin.
+- `lorevoice2·d739dc` trade: Tamsin's chandlery is the best stocked on the coast. She keeps a second book for what she sells to crews who do not fly the Admiral's flag.
+- `lorevoice2·fb949a` any: The Anchor Forge, on the west side under the wall. Gorm Anvilsea works there. Anchors, chain, fittings for the ships, and blades for the marines.
+- `lorevoice2·55a91e` navy: The Anchor Forge. Gorm makes every chain on the Admiral's ships. If a link fails at sea, he will hear about it before the ship comes home.
+- `lorevoice2·6d2b40` any: The Shipwrights' Hall, down by the quay. Every hull on this coast was laid down there or patched there. Mind the sawpit.
+- `lorevoice2·2a47d8` kid: They let you sweep the shavings at the Shipwrights' Hall. If you sweep long enough they let you hold the plane. I have held the plane twice.
+- `lorevoice2·2a5196` any: The Iron Company's hall, east end of the quay. Sellswords. Captain Rook hires them out by the season to anyone who can pay.
+- `lorevoice2·d5f318` navy: The Iron Company. Hired swords who answer to Captain Rook, and to the Admiral when she pays more. We watch them, and they know it.
+- `lorevoice2·38bfa8` any: The Quiet House, down the north lane. Nobody knocks there. Nobody lives there either, as far as anyone will say.
+- `lorevoice2·6b5a0a` old: The Quiet House has had its shutters closed since I was a boy. Lamps behind them some nights, though. I have learned not to look.
+- `lorevoice2·be99e5` law: There is law in Ironwater, and it is the Combine's. Pay your water ticket, keep your claim papers on you, and the sheriffs will leave you be.
+- `lorevoice2·7b2990` trade: There is money in this town for anyone who sells shovels and whisky. There is very little for the men who dig. Most of them learn that in a month.
+- `lorevoice2·79f915` old: I came for the gold like everyone else. I stayed because by the time I had any, I could not afford the road back.
+- `lorevoice2·f89787` kid: My da says there is something under the canyon that is not gold. He went down the shaft to look and now he will not talk about it.
+- `lorevoice2·3e8d9a` any: It is a boom town. Everyone here owes the Combine something: water, rent, a claim fee. Nobody here owns anything outright, whatever their papers say.
+- `lorevoice2·286c28` law: Five years ago this was a dry wash and a well. Then the gold came up, and the Combine came in behind it with surveyors and sheriffs. They built the town in a summer.
+- `lorevoice2·adecef` old: I remember when the only building here was the well-house. Then a man walked out of the canyon with a nugget the size of his fist, and the whole of the Reach came running.
+- `lorevoice2·f87576` trade: The first store was a wagon with its tailboard down. Hix Morrow's father ran it. The town grew up around that wagon.
+- `lorevoice2·60cdd0` any: The Dry Well, Dora Wicks's saloon on the north side of the street. Whisky, cards, a piano with half its keys, and the only beds in town that do not belong to the Combine.
+- `lorevoice2·06064b` law: The Dry Well. Most of the trouble in town starts there, and Dora usually finishes it before we are called.
+- `lorevoice2·329f66` any: The sheriff's office, across from the Dry Well. Sheriff Cole Vantry keeps it, and the Combine pays for it.
+- `lorevoice2·5722c4` law: The office. Cells at the back, wanted notices on the wall, and the claim register under lock. You can see the register if you have a ticket.
+- `lorevoice2·b82089` old: A sheriff paid by the Combine settles every claim the same way. I have watched it happen a dozen times.
+- `lorevoice2·1db0c9` kid: There is a man in the back cell who sings at night. He sings well. The sheriff says that is no reason to let him out.
+- `lorevoice2·608d9c` any: The Combine Office, the big house at the top of the street. Baron Silas Crane runs the Reach from there: the water, the claims, the sheriffs and the bank.
+- `lorevoice2·93d1c8` law: Head office. Water tickets, claim fees, wages. If you have business with the Combine, it starts and ends in that building.
+- `lorevoice2·0684b9` trade: Every price in Ironwater is set in that office, including mine. I do not complain about it out loud. Nobody does.
+- `lorevoice2·9c0639` any: Morrow's General, on the south side. Hix Morrow sells everything a miner needs and most of what he does not.
+- `lorevoice2·a8e286` kid: Hix keeps rock candy in a jar on the counter. It costs a copper. It is worth it.
+- `lorevoice2·7d74a6` any: Coldiron Smithy, on the south side of the street. Brann Coldiron sharpens picks, shoes mules and mends anything iron.
+- `lorevoice2·9551e4` trade: Brann does the Combine's work first and everyone else's after. If you want something today, pay him twice.
+- `lorevoice2·a06a76` sun: Itzala belongs to the temples. The Sun keeps the day and the law. Walk where you are told to walk, and do not stare at what you are not meant to see.
+- `lorevoice2·a932d3` moon: The city has two temples and one river. The Sun will tell you the river is hers. The Moon remembers who was here first.
+- `lorevoice2·4d28dd` trade: Trade comes to Itzala by the river, and the temples take their share at the landing. Men trade from the boats. Women may come up into the market.
+- `lorevoice2·d1d2ba` kid: There are jaguars carved on every step of the big stair. If you count them all you get a wish. Nobody has ever counted them all.
+- `lorevoice2·348c4d` any: Men are not let past the landing, and women are watched. That is the law of the temples, and it is older than anyone's grandmother.
+- `lorevoice2·57cede` sun: The Sun Temple was raised when the river was young, and its priestesses have kept the calendar since. Every flood and harvest is on the steps.
+- `lorevoice2·1556f9` moon: The Moon Temple is older than the Sun's. We do not say that loudly. We do not need to. The stones say it for us.
+- `lorevoice2·243cc5` old: When I was a girl the two temples sang to each other across the city at dusk. They do not do that any more. Nobody will say when it stopped, or why.
+- `lorevoice2·fd0214` any: The Green Cup, on the east side of the plaza. Zeli keeps it. Cacao, river fish, and rooms for travellers the temples have allowed in.
+- `lorevoice2·5a68ef` kid: Zeli makes cacao with chilli in it. It burns your mouth and then it is the best thing you have ever had.
+- `lorevoice2·314346` any: Ama's Trade-House, on the west side of the plaza. Ama Netmender came down the river from the Vale and stayed. She trades northern goods for southern ones.
+- `lorevoice2·c3e00e` trade: Ama is the only trader here who knows what things cost in the Vale. She makes a good living out of knowing it.
+- `lorevoice2·eacd2e` any: Oro's Forge, by the west wall. Bronze and obsidian as much as iron. The warrior women have their blades made there.
+- `lorevoice2·a9de51` sun: Oro forges for the temple guard. The edges on our spears are his. He has never made a bad one.
+- `lorevoice2·7402b5` grael: Cragholm is Grael ground. The fire under it is ours to work. Walk on the stone, not on the glow, and do not touch what is still cooling.
+- `lorevoice2·6e327d` trade: Everything in Cragholm is made from what the mountain throws up: glass, iron, slag brick. Fuel costs nothing here. Water costs a great deal.
+- `lorevoice2·c9c822` old: The war in the mountains has gone on longer than I have been alive, and longer than my mother was. You stop hearing the thunder after a while. You never stop feeling it.
+- `lorevoice2·863b44` kid: When the hydra screams, all the glass in town hums. We have a game to see who can hum the same note. I always win.
+- `lorevoice2·6d50d3` any: The ground burns, and the mountain shakes when the Titan King and the hydra fight. It is home. You learn where to step.
+- `lorevoice2·43d285` grael: Our people came to the mountain to work its fire, long before the war. The war came after. We stayed through it, because the fire was here first and we were here second.
+- `lorevoice2·d420b3` old: My grandmother said the hydra was smaller once. She also said that about the town. She was right about the town.
+- `lorevoice2·b28639` any: The Rock-Mouth, the mine at the top of Cragholm. Ore comes out of it hot. Men and Grael go into it with water on their backs.
+- `lorevoice2·a08a91` grael: The Rock-Mouth. It goes deeper than anyone has mapped. The lower galleries are warm enough to bake bread, and some of us do.
 
 ### magic.js (11 lines)
 - `magic·d813ed`: quicker swings
@@ -4987,14 +5969,280 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `mylife·cb5179`: You look at the sky like a herder does, before you look at anything else.
 - `mylife·5b22d0`: You carry yourself like someone who has killed something bigger than a wolf.
 
+### news.js (159 lines)
+- `news·93c079`: Spells glow.
+- `news·e2e39d`: The art chat's spell light now glows in the game as it does in its reels: every piece has a soft halo and a bright shell, moving pieces leave afterglow behind them, and the ground under you lights up in the spell's colour while it plays.
+- `news·ea093a`: Settings: Spell glow, on or off. Off is lighter on an old phone.
+- `news·000748`: Swings and spells, animated.
+- `news·aec0d6`: Sword, spear, dagger and two-handed sword now move as the art chat animated them: every regular swing, the finisher, the charged move and the sprint attack. Each lands on the same beat as before, so timing, reach and damage are unchanged.
+- `news·f34fa9`: Every spell has a casting motion from the art chat (snap, sweep, gather, heave, crown, flick, clasp, siphon, quake, heart, seal, douse, mantle, gust, gale, pulse, stamp, lift, tempest), chosen by the spell. The bow's release is animated too.
+- `news·ececfc`: 76 spells now show the art chat's own spell light when cast: fire, frost, storm, stone, water, wind and the rest. Bolts gather and leave the hand; the game's bolt still carries them to the target.
+- `news·099af8`: Settings: Fighting and casting, animated or classic.
+- `news·a82ca2`: Fixed: Raise the Host named itself "3" in the spellbook.
+- `news·6a56c2`: Everyone as the art chat made them.
+- `news·527fae`: The people of Wayfarer are now modelled in the art chat's style. Humans are built from a new kit made from the art chat's Courier: five hairstyles, two beards, four hats (cap, hood, straw, helm), a dress, a robe and an apron, chosen and coloured from who each person is.
+- `news·3f7d0b`: Every Varr, Grael and Sallow you meet is now the modelled figure from the Character Gallery, moving the way people in Wayfarer move: walking, running, working, fighting, holding their tools and weapons. The Varr keep their six kinds of horns, and their tails and ears move. The Sallow's veils trail behind them.
+- `news·1f5fad`: Grael and Sallow take their skin and clothes from who they are, so no two are quite alike. The Varr wear the art chat's twelve coats as painted.
+- `news·57886b`: Settings: People, modelled or drawn. Faces no longer change expression on modelled people yet; they still blink.
+- `news·dd750f`: The Character Gallery.
+- `news·b778a2`: Settings: Character gallery. All sixteen peoples from the art chat, moving: Human, Varr, Grael and Sallow (already in the game) and twelve more who are not (Deepforge dwarves, Shellhome merfolk, axolotl, quetzal, troll kin, treant, goblin, kobold, bee, mushroom, moth and clockwork folk). Each walks, runs, waves and has a move of its own. Drag to turn them.
+- `news·d83564`: Looking only: none of them is in play yet, and the people you meet are drawn as before.
+- `news·0f0a46`: Answers for the words Rod marked.
+- `news·8e162a`: Anyone in Halwick can now tell you about the Four, each in their own way, as well as the Tuskwood, the south and the old kings who built the Kingsroad.
+- `news·c875f8`: "I can tell you where it is" now asks the way to the place they just named, and the Salt Cellar in Saltmarrow is no longer treated as a secret like the cellars under the Wrong Cat.
+- `news·dbbde8`: A word highlighted with a capital (the Four) no longer turns every "four" in conversation into a question.
+- `news·8af65b`: The talk log can go straight to Claude.
+- `news·9d2ad1`: Talk log: Send to Claude. Paste a key once on each device and your talk log goes to a private repository on your GitHub, where Claude can read it whenever you say "check the log". It sends every two minutes, when you mark a line or highlight words, and when you put the game away.
+- `news·b7b8cb`: Four storylines of equal weight, and an art colour slider.
+- `news·6f9eb7`: Gharro and the Folly, Harron and the hum, and Dunmere and the river now run as deep as the Choir. Each has a fourth quest: The Hill's Weight (shore up the ground under Halwick), Who Holds the Door (Harron's ward-book) and The Flood Mark (warn the low houses and choose who keeps the watch on Dunmere).
+- `news·fab452`: Under each line there are now twenty-five things that can quietly give way: people, promises, timber, bells and ledgers. What gave way decides how the line ends, and how the Vale falls. Listen to the town's talk; it never says outright.
+- `news·464418`: When enough has gone wrong, the trouble comes closer at night: rats out of the workings by the Folly, fire spirits round Harron's crag, the drowned on the shore of Dunmere.
+- `news·cca5bd`: Settings: an Art colour slider, from Bright (matches the rest of the world) to Deep (the art as it was made, darker and richer).
+- `news·343aa1`: Talk: "the Salt Coast" in someone's answer is now a place you can ask about. It used to take you to Brina Salt.
+- `news·ea0972`: The Vale does not wait.
+- `news·95cc61`: The Vale does not wait for you for ever. If none of its troubles has been seen to its end in time, the worst of them comes anyway, and you get out by whichever road you know best.
+- `news·ef5d27`: The Vale's story points the way, and more yards.
+- `news·dc1b10`: A new main quest, The Vale's Troubles, opens after your first night. It names the four troubles (the singing graves, Gharro's tower, the hermit's humming floor and the drowned chapel in Dunmere) and marks the nearest one you have not taken up.
+- `news·0e0fe7`: When the Vale falls and you get out, the first quest of the land you reach is the one you follow.
+- `news·b03f6e`: Thirty-six more home yards from the art chat, in Bramblemoor, Cragwick, Deepforge, Dustwell, Ironwater, Itzala, Last Ember, the Moon Temple, Red Mesa, Shellhome, the Hollow and the Landing.
+- `news·d6bd3f`: Rod's answers: climbing anything, both hands, beasts, the College.
+- `news·a323e9`: Climbing: jump at any wall to take hold of it, hold forward to climb, and go over the top and down the other side. Climbing skill makes you faster and cheaper on stamina; when your stamina runs out, you fall.
+- `news·4fa8be`: Both Hands has its own button (the small double spark, or H). Press it, then cast, with no shield and no two-handed weapon.
+- `news·2abc5c`: A perk point for every twenty-five skills you raise, as well as the one each level brings.
+- `news·b0225a`: Persuade is on the main row when you talk to someone.
+- `news·84edf3`: With Tongues at ten or more you can speak to beasts: calm them, tell them to go, or ask what they have seen.
+- `news·aa16dd`: Harron keeps only the Vale's house of the Ashlar College. His apprentice, Edda Fenwick, sits in the tower, and if Harron is lost she keeps the College going in his place.
+- `news·9bd645`: The modelled buildings and yards from the art handoff, the coast's new yards, places told in local voices, and a key word for everyone.
+- `news·19c6f6`: The world: sickness, curses, guild rank, and what each house teaches.
+- `news·053359`: Diseases: rats, the drowned, the dead, wolves and fire-things can make you sick. Grave Cough, Rat Fever, Bog Rot, Wolf Shakes and Ashlung each cost you something until cured. Sister Maren cures them for thirty coin; Cure Disease potions (Maren, Odda) do it too.
+- `news·e68f46`: Three curses. Undeath, from Orvane the Gravelord and the great dead: strong and sharp-eyed at night, unmending in the sun, and the living keep away. The Beast Curse, from the great beasts at night: fast and fierce after dark, and frightening. Godling Taint, from the godlings of the south: stronger, cheaper magic and less of you to hurt. Sister Maren, Granny Wenlow and Harron can lift them, for a price and something they need.
+- `news·5593cb`: Guild rank now needs skill as well as work: the second rank needs 25 in one of the house's skills, the third 40, the fourth 60. The house tells you when the work is there and you are not.
+- `news·546258`: Every house teaches its own: at the second rank a perk of the house, at the third its spells or its way of fighting. Examples: Watch Drill, Temple Rites and the Litany, the Lamp-keeper's Eye, the Hand's Prices, the Choir's Hymn and the Mother's Gift, Cellar Hands, the Quiet Blade and the Book's Poisons, Circle Study, and Company Drill.
+- `news·a8dc6c`: Skills shows what is wrong with you and what your houses have taught you.
+- `news·d74505`: Survival and talk, part three: persuasion.
+- `news·b4a902`: Flatter and the twenty-coin bribe are now one button in talk: Persuade. It shows how the person feels about you and how far they trust you.
+- `news·940935`: Five ways in, each once a day per person: Admire them (works on people already in a good mood), Reason with them (works on people who trust you), Intimidate them (your level and strength; costs trust even when it works, and the Watch report it), Tell them what they want to hear (a lie: if they notice, they trust you less for a week), and Bribe them (always works; dearer with people who dislike you or have money).
+- `news·ff4376`: Speech now makes people warm to you sooner, and makes your lies harder to see through.
+- `news·098c52`: Survival and talk, part two: picking a lock, our own way.
+- `news·27fced`: Inside every lock is a row of pins, one more for each grade: three in a Novice lock, seven in a Master lock. Each bobs on its own spring.
+- `news·4c00f6`: Tap (or Space, E, or the Set button) as the moving pin's top crosses the gold line. Too early or too late strains the pick; too much strain snaps it and the last pin drops.
+- `news·402b72`: Lockpicking widens the line and slows the springs. Its perks light the line as a pin crosses it, halve breakage, and in the end mean picks never break.
+- `news·1b1651`: Survival and talk, part one: seven new skills.
+- `news·4b47ab`: Mercantile: prices are its now, not Speech's. It rises when you trade. Perks: better prices, selling stolen goods to any merchant, a tenth more when you sell, and never paying far over the odds.
+- `news·8c1bde`: Tongues: the Varr tongue, Grael stone-speech, Sallow hand-sign and the noises beasts make. Varr, Grael and Sallow warm to you; at higher ranks beasts, and then the dead, weaker than you leave you be.
+- `news·44c05e`: Climbing: push into a cliff and you go up it, slowly, for stamina. Higher skill climbs higher faces for less.
+- `news·7a9ff6`: Swimming: swim faster as it rises. Press sneak while swimming to dive; hold your breath (a bar shows it) and search the bottom for pearls, coin and lost things.
+- `news·8c8d9d`: Riding (your mount is faster) and Boating (the boat turns and sails better) rise as you use them. Hunting rises when you kill wild beasts: more meat and hide, harder blows against beasts, and beasts that notice you later.
+- `news·7fed79`: Crafting, part three: poisons for blades and arrows, marks on fine gear, and thirst.
+- `news·3b93c1`: A poison now coats your weapon for several blows (more as Alchemy rises). With a bow in hand it coats your next arrows instead.
+- `news·32003e`: New poisons to brew or buy: Wither (weakness), Numbwort (slow), Manabane (drains mana), Exhaustion (drains stamina) and Deathcap.
+- `news·1522ba`: Every unique weapon, armour piece and piece of jewellery has an effect of its own, and so does anything Superb or Masterwork: weapons burn, drink, bite the dead, stagger or swing quicker; armour adds health, stamina, mana, or a resistance.
+- `news·7f61d6`: Hardy now has thirst. Drink from a waterskin (Odda sells them; it fills when you stand in water or by a well), or have ale, milk, soup or stew. Thirsty saps stamina; parched stops health mending.
+- `news·c81431`: Crafting, part two: build your own home.
+- `news·0cca1d`: On your field above the mill road, read the board to build each part yourself: the house, the kitchen, the workshop, the stall and the garden. It takes planks, nails, iron, and furniture you make, and some hours of work. Old Hobb will still build for coin.
+- `news·6b19b6`: Furnish the house with what you make at a carpenter's bench: a bookshelf, a weapon rack, a strongbox, a loom (tailoring at home) and a workbench (every craft but cooking and alchemy).
+- `news·233f3a`: Carpentry decides what you can raise; its last perk halves the materials.
+- `news·8f388f`: Crafting, part one: Enchanting, and four new crafts.
+- `news·ac5e62`: Runecraft is now Enchanting: cutting runes and binding spells into gear are one skill.
+- `news·124871`: Four new crafts, each a skill with its own perk tree: Fletching (arrows and bows), Tailoring (cloth, robes, padded coats, bowstrings), Carpentry (planks, shafts, staves, shields, furniture) and Jewelry (rings and amulets, set with gems).
+- `news·a7d35e`: Each bench offers its sister crafts as tabs: the anvil does Smithing, Jewelry and Carpentry; the tanning rack does Leatherwork, Tailoring and Fletching.
+- `news·e7fae7`: New materials: fleece, yarn, silk, dye, pine resin, planks, arrow shafts, nails, copper and gold ingots, and amber, jade, sapphire, ruby and diamond. Odda, Hetta, Brann, Old Hobb and Ama sell them; chests and vaults hold the rarer ones.
+- `news·babd0d`: New things to make include steel and kilnsteel arrows, the Oak Tower Shield, the Scholar's Robe and Silk Robe, the Padded Gambeson, and eight gem rings and amulets.
+- `news·59f100`: Combat, part four: foes use what you use.
+- `news·01e47d`: Casters draw on the same spellbook you do, in their own element, up to the rank their level allows. A level 10 wraith throws Ice Spear and Ice Storm as well as Frost.
+- `news·132bca`: Stronger casters mend themselves when badly hurt, and ward themselves against their own element once a fight.
+- `news·022de1`: Fighters take the same perks you can: past level 4 a fifth more harm, past 8 a third more on heavy blows, past 12 armour that turns more. Past level 6, many cast Oakflesh, Stoneflesh or Ironflesh on themselves once a fight.
+- `news·4aa911`: Combat, part three: every weapon tree has moves.
+- `news·44f1ac`: Blade: Flurry (three quick cuts in one blow) and Lunging Cut (the power attack becomes a long staggering lunge).
+- `news·25ebbb`: Axe: Whirling Axe (the power attack spins) and Cleave (the last blow of the chain splits the ground). Mace: Ground Breaker and Crushing Chain.
+- `news·e4bfa3`: Spear: Running Thrust (a sprinting blow) and Leg Sweep. Unarmed: Haymaker and Flurry of Fists. Archery: Quick Nock (draw a quarter faster) and Twin Arrows (a full draw looses two).
+- `news·e01680`: Combat, part two: a weapon in each hand.
+- `news·0258e6`: Any one-handed weapon can go in the off hand: select it in the Pack and press Off hand. Light blows alternate hands; a power attack swings both.
+- `news·a3087d`: The off hand strikes a little softer until you take the Dual perk in that weapon's tree (Blade, Axe, Mace, Spear).
+- `news·aa02ff`: At the top of the Block tree, two strength perks: Bulwark Arms (Strength 70) lets a shield go with a two-handed weapon, and Titan's Grip (Strength 80) lets a two-handed weapon go in each hand.
+- `news·1fc412`: Combat, part one: Unarmed, Unarmored, Armorer; what heavy armour costs; light and sound.
+- `news·2a90a8`: Unarmed is its own skill: fists, elbows and knees. Its perks make punches hit harder, stagger, pass armour and knock foes flat.
+- `news·0e899a`: Unarmored is its own skill: every piece of you with nothing on turns blows, more as the skill rises. Its perks add speed, a chance to slip blows, and cheaper spells, all with no armour on.
+- `news·de83ed`: Armorer is its own skill: whetstones and armour kits mend more as it rises, and its perks make gear wear slower.
+- `news·4265c2`: Heavy armour now costs you: each heavy piece makes you a little slower, louder when you sneak, quicker to tire, and every spell a little dearer. The Heavy Armor skill takes half of that away by 100.
+- `news·3ba074`: The sneak eye shows two meters: how lit you are, and how much noise you make.
+- `news·c65e7f`: Character, part three: strengths and weaknesses, your own calling, and Legendary skills.
+- `news·4a0a70`: Your people, how you grew up (the first life choice on the last page of a new journey) and your calling each give you one strength and one weakness. They are shown when you choose, and under Skills.
+- `news·cd8aaf`: Your own way (the custom calling), Daggerfall style: choose five major skills (they start at 25) and five minor skills (they start at 15 and rise a quarter faster), two favoured attributes (ten higher), and strengths paid for with weaknesses.
+- `news·6cb4f0`: Strengths include Fast learner, Tough, Gifted, Tireless, Early training (two more perk points), Fleet, Thrifty caster, Trader and Hardy. Weaknesses include Slow learner, Frail, Dull to magic, Short of breath, Heavy-footed, Bad with money, Burns easily and Weak arm.
+- `news·9c5f1b`: Legendary: a skill at 100 can be made Legendary from its perk tree. It goes back to 15, every perk you took in it is given back to spend again, and raising it counts toward levels again.
+- `news·c3902b`: Character, part two: a perk tree for every skill.
+- `news·d3c1f2`: Every skill now has a perk tree, not only magic. The four perks each skill used to give for free at 25, 50, 75 and 100 are now taken with perk points, in order.
+- `news·702713`: Each tree also has two perks of its own. Weapon skills: a fifth more harm, then a third more on power attacks. Armour and Block: armour that turns more. Crafts and thieving: the skill rises a quarter faster, and better prices or a standing effect. Athletics: more stamina and more to carry.
+- `news·632f4f`: You still get one perk point each level, and two at the start.
+- `news·34c367`: Character, part one: eight attributes, and levelling at once.
+- `news·05aada`: Speed joins the seven attributes: it makes you faster on foot. Varr start with ten more, Grael with ten less.
+- `news·486e83`: You rise a level the moment you have learned enough. There is no need to sleep on it. The card waits until you are out of a fight and out of talk.
+- `news·1b08b0`: At each level, choose three attributes. Each one rises by five.
+- `news·0c006a`: The Ashlar College, and real spellmaking.
+- `news·1aeded`: Harron's tower takes students now as the Ashlar College. Ask Harron about "The College". You need one school of magic at 25, or Intelligence 50.
+- `news·0346f3`: Students can make spells at Harron's table. Choose how the spell is cast: on yourself, by touch, as a bolt, or in a burst around you.
+- `news·696c60`: Then add up to three effects you already know from your own spells, each with its strength and how long it lasts, and choose how wide it lands.
+- `news·faec46`: The table shows the mana the spell will cost, the rank it needs, and the fee. Students pay half. You can name the spell.
+- `news·6663f1`: This replaces Harron's old way of making a spell stronger for a fee.
+- `news·45262e`: The elements meet; the Sallow and the art; the Quiet Circle.
+- `news·671103`: Oil burns: fire on an oiled foe does double harm and sets it burning. A spark of storm lights oil too.
+- `news·494400`: Water puts out burning. Wet things freeze faster and carry storm to those near them, as standing in water or rain already did.
+- `news·1e7216`: Fire on something wet, frozen or chilled makes steam, which blinds everyone close for a few seconds. Frost on something burning does the same.
+- `news·1659ed`: Magic that strikes something wet with earth or stone leaves it stuck in mud, slowed.
+- `news·31c136`: New spells: Naphtha Bolt and Flash Freeze (Blasting); Douse, Oil Slick, Mudslide and Steam Burst (Shaping).
+- `news·36d06e`: The Sallow and the art: Sallow pay a fifth less for Necromancy and for forbidden summons. Those spells hit a fifth harder for them, the raised last half again as long, and every Sallow resists shadow by a quarter.
+- `news·76ef1a`: The Quiet Circle: a secret society of necromancers, apart from the Pale Choir. Brother Ansel will speak for you once you have Necromancy 15, or at once if you are Sallow.
+- `news·39351d`: The Circle has five ranks: Initiate, Gravewright, Bonecaller, Deathspeaker and Master of the Circle. Each rank needs both jobs done for the Circle and Necromancy skill, and each gives its own tomes and one more perk point.
+- `news·7e5088`: Scrolls, staves and spell tomes.
+- `news·993722`: Every spell has a scroll. Read one aloud to cast its spell once, free.
+- `news·8a12bf`: Each scroll you read aloud also counts toward learning its spell. A Novice spell takes 2 readings and a Master spell 6; with Intelligence of 60 or more, each reading counts double.
+- `news·4c8101`: Every spell has a tome. Reading a tome teaches you the spell at once. Tomes of forbidden magic are a crime to own.
+- `news·09a7c6`: Fourteen staves: Embers, Rime, Sparks, Lightning, the Ice Spear, Fireballs, Chain Lightning, Thornwood, Lantern, the Sun, Grave, the Pack, Bone and Mending. Strike with a staff to cast its spell from a charge. It gets one charge back every twenty minutes of the day.
+- `news·da06ae`: Scrolls and tomes turn up in chests, coffins, urns, shelves, camps and vaults. Master tomes are rare and found only in the best chests and in vaults.
+- `news·dfadf6`: Harron sells scrolls, two staves and two tomes. Sister Maren sells healing scrolls and the Mending Staff.
+- `news·834c9e`: Perk trees for the eleven schools of magic.
+- `news·b729e4`: Perks are now chosen, not given. You have two perk points at the start and one more for every level.
+- `news·050eb6`: Open Skills, tap a school of magic, and take perks from its tree. Each perk needs a skill level and the perk before it.
+- `news·60f007`: Every school has five rank perks: Novice, Apprentice, Journeyman, Expert and Master spells of that school cost half.
+- `news·689e1a`: Every school also has four perks of its own. Examples: Kindled, Rimed and Charged for Blasting; Mage Armour and Atronach for Alteration; Summoner and Lord of the Host for Conjuration; The Four Remember for Lamplight, which mends you once a day at the edge of falling; Master of the Mind for Illusion.
+- `news·4ec9c4`: Rank in a school still comes from the skill: a Journeyman spell needs 50, or it costs four times the mana.
+- `news·70b5a5`: Magic, part two: every school has twenty or more spells.
+- `news·f49194`: There are now 252 spells. Blasting, Touch, Shaping, Druidry, Necromancy, Lamplight, Illusion and Binding each have between 21 and 25. Alteration, Conjuration and Mysticism have between 22 and 27.
+- `news·16ccf9`: Blasting adds Lightning Bolt, Ice Spear, Chain Lightning, Ice Storm, Meteor and Incinerate. Touch adds Thunder Palm, Rime Hand, Mana Burn, Stone Fist and Hand of Ruin.
+- `news·0f8f27`: Shaping adds Ring of Fire, Frost Nova, Earthquake, Thunderstorm, Blizzard, Firestorm, and wards against fire, frost and storm.
+- `news·9e8036`: Druidry adds Entangle, Root, Thornskin, Spore Cloud, Swarm, Calm the Wild and Plague of Thorns. Necromancy adds Wither, Life Tap, Black Bolt, Death Mark, Lichskin and Soul Harvest. All of them are forbidden.
+- `news·336758`: Lamplight adds Cure Poison, Sunlight, Restoration, Dawnbreak, Aegis and Miracle. Illusion adds Night-Eye, Blind, Frenzy, Rout, Mass Calm, Mayhem, Invisibility and Dominate.
+- `news·26af46`: Binding adds bound daggers, axes, maces, spears and mauls, Bound Armour, Greater and Master Open, Mass Hold and Spirit Chains.
+- `news·fefb76`: Spells that affect everyone near you (calm, fear, frenzy, hold) now work on each person within reach, up to the level the spell can overpower.
+- `news·d8e1fb`: Harron, Granny Wenlow, Brother Ansel, Sister Maren, Old Wenlock, Mrs. Gubbins and Quiet Tam teach more of their schools. Master spells are not for sale.
+- `news·bfb56a`: Magic, part one. This build needs a new journey: saves from before it do not open.
+- `news·962764`: Three new schools of magic: Alteration, Conjuration and Mysticism. Each has twenty or more spells.
+- `news·530a62`: Conjuration now holds every summon: wolves, bears, spirits, golems and the raised dead all moved there. Mark and Return moved to Mysticism.
+- `news·86e620`: Spells never fail. A spell above your rank in its school still works, at four times the mana.
+- `news·f0b8c5`: Hold the cast key (Q, or the blue button) to charge a spell: stronger, wider and longer, for more mana. A quick press casts it plain.
+- `news·8fbf8f`: Press Both Hands (the small double-spark button, or H) and then cast, with no shield and no two-handed weapon, to cast with both hands: far stronger, far dearer.
+- `news·30ce19`: Utility magic: Levitate and Flight (hold jump to climb, sneak to sink), Soft Fall, Leap, Water Walking, Gills, Featherweight, Telekinesis.
+- `news·f18920`: Detect Life, Sense the Dead and Detect Treasure mark what they find through walls.
+- `news·043e40`: Reflect, Spell Absorption and Will Ward turn spells aside. Silence stops a caster casting. Dispel strips a foe's spells and unmakes summoned things.
+- `news·1d3432`: Temple Intervention and Guild Intervention take you to the door of the Temple of the Four or the Guild Registrar in Halwick.
+- `news·e56bd9`: Command Beast, Command the Dead and Command Person turn a foe to your side for a while. Dismiss sends back what you called. Tend the Called heals it.
+- `news·a497db`: Teachers: Harron teaches Alteration, Mysticism and Conjuration; Granny Wenlow calls beasts; Brother Ansel raises the dead; Sister Maren, Quiet Tam, Mrs. Gubbins and Old Wenlock each teach a few.
+- `news·574e0f` foot: <button data-a="close">Close</button>
+
 ### pack.js (1 lines)
 - `pack·7d83b4`: <button data-a="pkfav" data-id="${sel}">${P.fav[sel] ? 'Unstar' : 'Star'}</button></div></div>
+
+### perks.js (103 lines)
+- `perks·907c42`: Fire you throw does a third more harm.
+- `perks·701e13`: Frost you throw does a third more harm.
+- `perks·30bebb`: Storm you throw does a third more harm.
+- `perks·025f64`: Any spell charges fully in half the time.
+- `perks·5e1bf5`: Touch spells do a third more harm.
+- `perks·d9c7b1`: Jolting Touch
+- `perks·fe1a04`: Every touch spell staggers.
+- `perks·0d7390`: Frost grips count once more toward freezing.
+- `perks·056254`: Searing Hands
+- `perks·aec6a7`: Burning and poison from your touch are twice as strong.
+- `perks·3063ba`: Wide Shaping
+- `perks·15636d`: Spells that work around you reach a third further.
+- `perks·8f12c9`: Your wards, resistances and stone skin are half again as strong.
+- `perks·5c6134`: Spells around you do a third more harm.
+- `perks·f88c4e`: Shaken ground knocks foes down longer.
+- `perks·2fd9c5`: Your healing and regrowth are half again as strong.
+- `perks·e2e586`: Slows and holds last half again as long.
+- `perks·7f0652`: Thorn, sting and spore do a third more harm.
+- `perks·56911a`: Beasts half again as strong still answer your calming and commands.
+- `perks·8fb67b`: Shadow you cast does a third more harm.
+- `perks·2b51e0`: Ossuary Skin
+- `perks·5d3bfb`: Your bone armour and shadow wards are half again as strong.
+- `perks·c826d0`: Lingering Curse
+- `perks·5a767c`: Weakness, sundering and drained strength from your spells are half again as strong.
+- `perks·c89491`: Spells that take life cost a quarter less.
+- `perks·9cf083`: Holy light does two fifths more harm.
+- `perks·28e9b9`: Your healing is half again as strong.
+- `perks·cd7058`: Strong Wards
+- `perks·54f3c0`: Your wards hold half again as much.
+- `perks·950e9e`: The Four Remember
+- `perks·b4a921`: Once a day, when you would fall, the Four mend you.
+- `perks·917c9e`: Hypnotic Gaze
+- `perks·b1114f`: Calm and charm work on people and beasts half again as strong.
+- `perks·8a6024`: Aspect of Terror
+- `perks·0e6258`: Fear works on stronger foes and lasts longer.
+- `perks·387072`: Frenzy works on stronger foes and lasts longer.
+- `perks·97df52`: Master of the Mind
+- `perks·a1d4e6`: Your illusions work on almost anyone.
+- `perks·20b858`: Lasting Binding
+- `perks·63b975`: Bound weapons last twice as long.
+- `perks·39b716`: Key of Light
+- `perks·4c7b66`: Open spells work on locks two grades harder.
+- `perks·bb785c`: Holds last half again as long.
+- `perks·73cfec`: Bound in Battle
+- `perks·8264d7`: Bound weapons never fade while you fight.
+- `perks·9a9312`: With no armour on, your flesh spells are twice as strong.
+- `perks·917b18`: Alteration lasts half again as long.
+- `perks·2d2d6f`: Magic Resistance
+- `perks·da1ef2`: You resist a sixth of all magic, always.
+- `perks·204109`: A sixth of any spell that strikes you becomes your mana.
+- `perks·24f0ad`: Things you call stay twice as long.
+- `perks·599561`: Things you call are a quarter stronger.
+- `perks·a176d3`: Banishing and commanding are half again as strong.
+- `perks·961786`: Lord of the Host
+- `perks·e90ae9`: Raise the Host raises two more.
+- `perks·a30a7d`: Detection reaches twice as far.
+- `perks·892315`: Mark, Return and Intervention cost half.
+- `perks·e8ba9e`: Spell Turning
+- `perks·dc14b6`: A tenth of any spell that strikes you goes back to its caster, always.
+- `perks·1861af`: A tenth of any spell that strikes you becomes your mana, always.
+- `perks·bca28a` d: ${RN[t]} ${nm} spells cost half the mana.
+- `perks·2eaeb5`: The Four remember you.
+- `perks·29e820`: needs Strength ${q.str}
+- `perks·ae9bab`: Swords and knives hit a fifth harder.
+- `perks·db73a6`: Power attacks with a blade hit a third harder.
+- `perks·ceaa17`: Axes hit a fifth harder.
+- `perks·70865d`: Power attacks with an axe hit a third harder.
+- `perks·8d9942`: Maces and hammers hit a fifth harder.
+- `perks·729f38`: Power attacks with a mace hit a third harder.
+- `perks·ccb3b9`: Spears and staves hit a fifth harder.
+- `perks·2f33a5`: Power thrusts hit a third harder.
+- `perks·666351`: Arrows hit a fifth harder.
+- `perks·602d67`: A full draw hits a third harder.
+- `perks·408f00`: Your shield turns a quarter more.
+- `perks·f09910`: Steady Stance
+- `perks·a73623`: A fifth more stamina.
+- `perks·b144bf`: Heavy armour turns a fifth more.
+- `perks·c1ff18`: Heavy armour turns a quarter more again.
+- `perks·42d19a`: Agile Defender
+- `perks·76307f`: Light armour turns a fifth more.
+- `perks·5c581d`: You move a twentieth faster.
+- `perks·2623d2`: Smithing rises a quarter faster.
+- `perks·db35dd`: Better prices with anyone.
+- `perks·936e86`: Leatherwork rises a quarter faster.
+- `perks·a21301`: Light armour turns a tenth more.
+- `perks·823a76`: Alchemy rises a quarter faster.
+- `perks·f6b35c`: Strong Stomach
+- `perks·86a946`: You resist poison by a quarter.
+- `perks·1e3080`: Cooking rises a quarter faster.
+- `perks·01a64e`: A tenth more health.
+- `perks·8b425c`: Runecraft rises a quarter faster.
+- `perks·6d257e`: Ten more mana.
+- `perks·a7e733`: Sneak rises a quarter faster.
+- `perks·f76b85`: You see in the dark.
+- `perks·34a825`: Lockpicking rises a quarter faster.
+- `perks·9e3236`: Light Fingers
+- `perks·422d38`: Pickpocket rises a quarter faster.
+- `perks·3c7e16`: Silver Tongue
+- `perks·236386`: Speech rises a quarter faster.
+- `perks·44dd96`: A quarter more stamina.
+- `perks·7eb028`: Carry forty more.
+- `perks·94eeb5`: Acrobatics rises a quarter faster.
+- `perks·910456`: Foraging rises a quarter faster.
 
 ### picto.js (2 lines)
 - `picto·46a8cb`: Something in Dunmere
 - `picto·bd4ec1`: The box is full: ${MAXPICS} pictures. Throw one away in the Journal.
 
-### places.js (91 lines)
+### places.js (93 lines)
 - `places·418668`: s post stops by the roads, Aldous
 - `places·597995`: The Wrong Cat
 - `places·1e55b0`: Tallow House
@@ -5083,6 +6331,8 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `places·8a09df` name: The Deacon's Coffer
 - `places·aaabb4` name: Your Drawers
 - `places·343a7f` name: Kitchen Range
+- `places·cf8633` name: Your Workbench
+- `places·6eb492` name: Your Strongbox
 - `places·1171f8` name: A Board on a Stake
 - `places·5aa026` name: Your Alchemy Table
 - `places·2b04f4` name: Your Rune Bench
@@ -5129,7 +6379,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `ruin·42e613`: The ruin goes quieter.
 - `ruin·4b40df`: The ground is fire.
 
-### rules.js (16 lines)
+### rules.js (18 lines)
 - `rules·831104`: Hit harder up close; carry more.
 - `rules·a1f553`: Shoot harder; more stamina.
 - `rules·f986f2`: More health, and more each level; more stamina.
@@ -5137,8 +6387,10 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `rules·f8a732`: Magicka comes back faster; spells bite harder.
 - `rules·20b656`: Better prices; people warm to you sooner.
 - `rules·c7e27a`: A little better at everything left to chance.
+- `rules·857331`: You move faster on foot.
 - `rules·a42364`: ${SKILLS[k].n} is now ${s.v}
-- `rules·d0483e`: You should rest, and think on what you have learned.
+- `rules·e97543`: Twenty-five skills risen: a perk point for the practice.
+- `rules·8693a9`: You have learned enough to rise a level.
 - `rules·ac0e55`: Your next blow will carry it.
 - `rules·3d46b1`: That was raw. You regret it.
 - `rules·17cbab`: Not indoors. There are beds for that.
@@ -5147,7 +6399,9 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `rules·c21886`: It smells of ${EFFECTS[f].n.toLowerCase()}, and of failure.
 - `rules·de57bd`: Journal updated
 
-### screens.js (104 lines)
+### screens.js (112 lines)
+- `screens·43dfe7`:  · will not open
+- `screens·1e4e2f`: That journey was started before Build 13.4. Magic, skills and levelling have changed, and it will not open. Start a new journey.
 - `screens·cbd51e`: That save would not open.
 - `screens·f306aa` title: Three journeys already
 - `screens·0a1e21` foot: <button data-a="close">Never mind</button>
@@ -5190,6 +6444,12 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `screens·1ee2fc`: ${d.framed} ${d.framed === 1 ? 'person' : 'people'} taken in by the Watch on your word
 - `screens·9aae8a`: ${Math.round(d.ridden)} paces on a borrowed pony
 - `screens·b0a89b`: ${Object.keys(S.world.found).length} of 19 places found
+- `screens·625119`: Fights and spells move as the art chat made them.
+- `screens·c885bc`: Fights and spells use the classic poses.
+- `screens·93c079`: Spells glow.
+- `screens·ccf038`: Spells drawn without glow.
+- `screens·6be686`: People will be modelled as they are met.
+- `screens·53a84e`: People will be drawn as they are met.
 - `screens·70479b`: Your journey is saved.
 - `screens·fd203c`: To the title
 - `screens·9fd56b`: I know what you did. Make it quick.
@@ -5320,6 +6580,327 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `since·aaccc5` lines: I like you well enough, but that is a great deal to ask. Everything I have is here. I do not think I can leave it for the road.
 - `since·c0fa9a` t: Travel with me
 
+### spellbook.js (319 lines)
+- `spellbook·cf800d` d: Changing what is already there: skin into bark and iron, weight into nothing, water into a floor, the air into something that holds you up.
+- `spellbook·da65de` perks: Apprentice spells
+- `spellbook·1498e3`: Journeyman spells
+- `spellbook·ecae33`: Expert spells
+- `spellbook·313046`: Master spells
+- `spellbook·1e5c50` d: Calling things that come when called: beasts, spirits, stone, and the dead. The second article of the Fourfold Law allows four.
+- `spellbook·ffc640` d: Magic that works on magic, and on where you are: sensing, marking, returning, turning spells back, and asking the Four to take you home.
+- `spellbook·e6565b` n: Water Walking
+- `spellbook·f96c08` n: Detect the Dead
+- `spellbook·c4ca7e` n: Detect Treasure
+- `spellbook·77d490` n: Spell Absorption
+- `spellbook·ffd614` n: Resist Magic
+- `spellbook·36ba93` n: Resist Storm
+- `spellbook·a98414` n: Resist Shadow
+- `spellbook·1d2a38` n: Resist Poison
+- `spellbook·209b39` n: Fortify Magic
+- `spellbook·bf5c74` n: Fortify Strength
+- `spellbook·788453` n: Fortify Agility
+- `spellbook·872f26` n: Fortify Endurance
+- `spellbook·d0411a` n: Fortify Intelligence
+- `spellbook·d68840` n: Fortify Willpower
+- `spellbook·23d8ac` n: Fortify Personality
+- `spellbook·cc289c` n: Fortify Luck
+- `spellbook·a6a8b3`: Your skin takes on the grain of oak. Blades bite less.
+- `spellbook·44d110`: What you carry weighs less, for a while.
+- `spellbook·286a73`: Your jumps go higher.
+- `spellbook·59ca72`: You come down slowly, and land on your feet.
+- `spellbook·d18f44`: Makes someone heavy. They move as if wading.
+- `spellbook·9b6aab`: Your legs move faster than they should.
+- `spellbook·96e943`: Breathe under water. It feels wrong, and it works.
+- `spellbook·501913`: Skin as hard as river stone.
+- `spellbook·de1fc4`: Deep water holds you up like a floor.
+- `spellbook·879c6c`: Rise with jump held, sink with sneak. The ground lets go of you.
+- `spellbook·a650a2`: Lighten Load
+- `spellbook·f1625d`: Much of what you carry weighs nothing.
+- `spellbook·282955`: Weakens the armour and hide of one foe. Blows land deeper.
+- `spellbook·eb7bb6`: The ground around you turns soft. Everyone near you is slowed.
+- `spellbook·ed7e0a`: Skin like a plate of iron.
+- `spellbook·54d1ca`: Jump over a wall, and come down gently.
+- `spellbook·79b451`: Fast on your feet, and light with it.
+- `spellbook·33fa25`: One foe can barely lift its feet.
+- `spellbook·4d4a80`: Transmute Ore
+- `spellbook·763e6d`: Turns one piece of iron ore in your pack into silver ore.
+- `spellbook·310516`: Skin as hard as black stone.
+- `spellbook·1fe48d`: Fly. Jump held to climb, sneak to drop. When it ends, you fall.
+- `spellbook·7eab9c`: For a short time almost nothing gets through.
+- `spellbook·86ccb0`: Wings of the Sky
+- `spellbook·5a2f38`: Three minutes in the air, and a gentle landing after.
+- `spellbook·95138b`: Everyone near you is weighed down.
+- `spellbook·5c41c7`: A cellar spider answers. It bites, and its bite poisons.
+- `spellbook·34918d`: A tusker comes and charges what you point it at.
+- `spellbook·d2d93e`: Call Shore Crab
+- `spellbook·c94937`: A hard-shelled crab, slow and stubborn.
+- `spellbook·2f1f43`: Sends back everything you have called or raised.
+- `spellbook·1efb13`: Raise the Drowned
+- `spellbook·9ad230`: A drowned body walks out of nowhere and fights for you. Forbidden.
+- `spellbook·95d731`: Raise Bowman
+- `spellbook·7006d5`: A dead archer, still good with a bow. Forbidden.
+- `spellbook·d2397c`: Wake Sapling
+- `spellbook·e1e7d7`: A young tree pulls up its roots and stands with you.
+- `spellbook·0c5cb1`: Hurts what was called or raised: summoned things, spirits and the dead. Little else.
+- `spellbook·901822`: Command Beast
+- `spellbook·5b608a`: A beast fights for you a while, then remembers itself.
+- `spellbook·92630e`: Call Ash Hound
+- `spellbook·8f8e9c`: A grey hound from the Cinderlands. It hunts in packs; it will hunt with you.
+- `spellbook·819f85`: Call Fire Wisp
+- `spellbook·861f30`: A wisp of fire that throws fire.
+- `spellbook·e67699`: Raise Wraith
+- `spellbook·20c3fc`: A wraith, bound to you for a while. Forbidden.
+- `spellbook·942c7e`: Command the Dead
+- `spellbook·2a9511`: One of the walking dead turns on its own. Forbidden.
+- `spellbook·c7b2c8`: Tend the Called
+- `spellbook·77546b`: Heals everything you have called or raised, and keeps it here longer.
+- `spellbook·293671`: Call Stone Jaguar
+- `spellbook·142cfb`: A jaguar of carved stone from the Thornwild temples.
+- `spellbook·dae415`: Raise Bone Giant
+- `spellbook·3f2a08`: A giant's bones, standing again. Forbidden.
+- `spellbook·1999e6`: Wake the Old Tree
+- `spellbook·c0ff7d`: An old tree walks. It is slow, and it does not stop.
+- `spellbook·95357a`: Call Dust Bear
+- `spellbook·adc9d4`: A great bear of the western canyons.
+- `spellbook·3bdeeb`: Command Person
+- `spellbook·15ef6a`: Someone fights at your side, then wakes as if from a dream. An assault, in law.
+- `spellbook·147a49`: Raise the Host
+- `spellbook·1bb930`: Every body near you gets up, three at most. Forbidden, and seen for miles.
+- `spellbook·b51cf4`: Wake the Mountain
+- `spellbook·0effd3`: A war-golem in its full strength, for four minutes.
+- `spellbook·02ea1a`: You see the living through walls, out to forty-five paces.
+- `spellbook·60f1f4`: Sense the Dead
+- `spellbook·7775b5`: You see the dead, and the spirits, through walls.
+- `spellbook·7cd08e`: Take, open and use things from four times as far.
+- `spellbook·7b9c29`: Lifts weak poisons, slows and fears from you.
+- `spellbook·dd73a6`: Chests, coin and things worth taking show through walls.
+- `spellbook·35fb84`: Part of any spell that strikes you becomes your mana.
+- `spellbook·bbb655`: Part of any spell that strikes you goes back to whoever cast it.
+- `spellbook·be81a1`: Temple Intervention
+- `spellbook·92275c`: The Four take you to the door of their temple.
+- `spellbook·97d8a1`: Guild Intervention
+- `spellbook·0fbb6d`: Takes you to the door of the Guild Registrar in Halwick.
+- `spellbook·f75857`: Strips the spells off one foe. Summoned things it overpowers are unmade.
+- `spellbook·ccd177`: Magic that strikes you does less.
+- `spellbook·5896fa`: Lifts most harm laid on you: poison, burning, slows, weakness, fear.
+- `spellbook·0ea4dc`: A caster cannot cast for a while.
+- `spellbook·318870`: Draws mana out of someone and into you.
+- `spellbook·03cd84`: Greater Reflect
+- `spellbook·291c29`: Nearly half of any spell goes back where it came from.
+- `spellbook·3b6c41`: Greater Absorption
+- `spellbook·da50d3`: Nearly half of any spell that strikes you feeds you instead.
+- `spellbook·a14a57`: Spirit Sight
+- `spellbook·0c7ecf`: Everything alive, dead or worth having, through walls, for two minutes.
+- `spellbook·8a9dc1`: Strips one foe of its spells and hurts it for each one torn off.
+- `spellbook·f3d0b9`: Mirror of the Four
+- `spellbook·26d48f`: For twenty seconds most magic turns back on its caster.
+- `spellbook·c36859`: Strips every foe near you of its spells and unmakes their summoned things.
+- `spellbook·6d5e08`: A coal thrown from the hand. Quick and small.
+- `spellbook·966b6f`: A stone pulled out of the air and thrown hard.
+- `spellbook·e48ff2`: A crackle that leaves the muscles tired.
+- `spellbook·be2d99`: Lightning Bolt
+- `spellbook·28f26c`: A straight line of storm. Very fast.
+- `spellbook·56a1fc`: A spear of ice. What it strikes moves slowly after.
+- `spellbook·2217f4`: Bursts into hail where it lands.
+- `spellbook·656e51`: Bursts into sparks where it lands.
+- `spellbook·f8c1a5`: Boiling water and fire together. It keeps burning.
+- `spellbook·b1f177`: Chain Lightning
+- `spellbook·dae5b3`: Strikes one and leaps to those near it.
+- `spellbook·22096b`: A burst of ice and cold wind.
+- `spellbook·ab5850`: Great Fireball
+- `spellbook·a0bf7d`: A larger fireball, and a wider burst.
+- `spellbook·f2c4b2`: A rock the size of a head. Slow, and heavy when it lands.
+- `spellbook·3c1bd0`: Eats into armour and the strength behind it.
+- `spellbook·51f1ea`: The storm's own stroke.
+- `spellbook·282d82`: Glacier Lance
+- `spellbook·98da05`: Ice that pins what it strikes for a moment.
+- `spellbook·526497`: Fire as hot as the southern sun.
+- `spellbook·5f2cf8`: A burning stone that breaks everything near where it lands.
+- `spellbook·3642a6`: Little is left after this.
+- `spellbook·1c4350`: Storm of the Four Winds
+- `spellbook·08f851`: Every wind at once, where it lands.
+- `spellbook·47afe7`: Absolute Cold
+- `spellbook·55fb6f`: Cold that stops everything it touches.
+- `spellbook·27b361`: The storm, through your palm.
+- `spellbook·24aca2`: Numbing Touch
+- `spellbook·a227a2`: Cold enough to slow a limb.
+- `spellbook·94268a`: Stinging Hand
+- `spellbook·226cb4`: A touch like a nettle, and it keeps stinging.
+- `spellbook·29efa7`: They strike a fifth softer for a while.
+- `spellbook·cfce37`: Searing Grip
+- `spellbook·a20310`: Take hold and burn.
+- `spellbook·f6d815`: Thunder Palm
+- `spellbook·d7cb22`: A blow of storm that staggers.
+- `spellbook·d3a37c`: A colder grip. Two freeze most things solid.
+- `spellbook·568be3`: Sap Strength
+- `spellbook·ec6bb0`: Pulls the stamina out of someone.
+- `spellbook·88f374`: Burns away a caster's mana.
+- `spellbook·0c0a3d`: Your hand runs like molten iron.
+- `spellbook·48698b`: Heart of Winter
+- `spellbook·6e4150`: A grip that freezes almost anything at once.
+- `spellbook·38cea8`: Throws them back and leaves them reeling.
+- `spellbook·3f218a`: Your fist turns to stone for the one blow.
+- `spellbook·123a5f`: Fire like the breath of the old beasts.
+- `spellbook·8cb050`: Grip of the Deep
+- `spellbook·945a7a`: Cold from the bottom of the sea. They cannot move.
+- `spellbook·b52391`: All the storm you have, in one touch.
+- `spellbook·2e2743`: Hand of Ruin
+- `spellbook·191c99`: Breaks bone and armour alike.
+- `spellbook·5af305`: The heat at the middle of the sun.
+- `spellbook·fbf251`: A cloud of dust. Those near you cannot see far.
+- `spellbook·e784c8`: A thin coat of rime that keeps the cold out.
+- `spellbook·2939ff`: A warmth around you that fire does not pass easily.
+- `spellbook·621b2a`: Grit over your skin. It turns a little.
+- `spellbook·3ae014`: Lightning slides off you.
+- `spellbook·7196f0`: A stronger wind. It throws them further.
+- `spellbook·d7dc44`: Ring of Fire
+- `spellbook·84cbd1`: Fire bursts out of the ground all around you.
+- `spellbook·21d2f8`: Cold bursts out of you. Close foes begin to freeze.
+- `spellbook·81ee0a`: The ground heaves. Everyone near you falls.
+- `spellbook·5f3388`: Lightning strikes all around you.
+- `spellbook·4bdd7b`: Elemental Ward
+- `spellbook·6084d3`: Fire, frost and storm all do less.
+- `spellbook·326b39`: A wind that lifts and flings.
+- `spellbook·668a94`: Everything near you burns.
+- `spellbook·3f7420`: Snow and ice from nowhere, all around you.
+- `spellbook·36abd6`: Mountain Skin
+- `spellbook·d97aad`: Skin like the side of a mountain.
+- `spellbook·981d05`: The ground breaks open around you.
+- `spellbook·df4f94`: A storm of fire with you at its eye.
+- `spellbook·d94a92`: A lash of nettles thrown from the hand.
+- `spellbook·fd07a1`: You feel where living things are, through walls.
+- `spellbook·92de56`: Run like a hare.
+- `spellbook·9a4c68`: Roots catch at their feet.
+- `spellbook·d84326`: Bark and thorns. Some of what is thrown at you comes back.
+- `spellbook·df84e9`: Spores burst around you. Breathing them hurts.
+- `spellbook·c33503`: Roots hold someone where they stand.
+- `spellbook·ef2672`: Your blows land like a bear's.
+- `spellbook·25c68b`: Calm the Wild
+- `spellbook·ab90ea`: Every beast near you settles.
+- `spellbook·8e70a1`: A cloud of stinging things, sent where you point.
+- `spellbook·6360b9`: Mends you now, and goes on mending.
+- `spellbook·8ec857`: You sense the living from far off, and see in the dark.
+- `spellbook·044a6a`: Strangling Vines
+- `spellbook·457361`: Vines climb everyone near you.
+- `spellbook·1fd57e`: The patience of an old oak.
+- `spellbook·1d9d8a`: Wrath of the Wild
+- `spellbook·d55555`: Thorn, root and sting, all around you.
+- `spellbook·fe59f2`: Madden Beast
+- `spellbook·67c83e`: A beast turns on whatever is nearest.
+- `spellbook·14d077`: Heart of the Forest
+- `spellbook·9d9752`: The forest closes every wound you have.
+- `spellbook·85400a`: Plague of Thorns
+- `spellbook·00d5fb`: Thorns out of every inch of ground near you.
+- `spellbook·7e9ba8`: The cold of the grave.
+- `spellbook·f4fbbb`: Flesh begins to spoil where you touch it.
+- `spellbook·54103f`: Corpse Sense
+- `spellbook·0577bb`: You feel the dead around you, walking or lying.
+- `spellbook·5f92f3`: Bone grows over you like a shell.
+- `spellbook·b7448a`: Their strength drains away.
+- `spellbook·171782`: Takes health and gives it to you.
+- `spellbook·d48293`: Tears at the spirit as well as the body.
+- `spellbook·a339e7`: Shadow wraps you. You make no sound.
+- `spellbook·b6c063`: Sickness spreads from you to those near.
+- `spellbook·d3f84d`: Drain Vitality
+- `spellbook·a24fce`: Drinks deeply.
+- `spellbook·a9e926`: A burst of splintered bone.
+- `spellbook·69e3af`: Everyone near you is afraid of you.
+- `spellbook·4381c5`: Curse of Weakness
+- `spellbook·d02b50`: A curse that leaves them weak and slow.
+- `spellbook·5d8812`: Marks someone for death: their armour fails and their arm weakens.
+- `spellbook·2c4db7`: Necrotic Wave
+- `spellbook·e9c51a`: A wave of death from your body outward.
+- `spellbook·532ed2`: Embrace of the Grave
+- `spellbook·128a08`: Takes most of a life, and keeps it.
+- `spellbook·33e115`: Soul Harvest
+- `spellbook·df9824`: Everything living near you begins to die.
+- `spellbook·193f34`: Your skin dries and hardens like an old king's in his tomb.
+- `spellbook·0b2cfa`: Soothe Wounds
+- `spellbook·d34ebb`: Small wounds close over a little while.
+- `spellbook·2f07ae`: A spark of the Lantern. The dead feel it most.
+- `spellbook·242761`: A small ward that takes the next blows.
+- `spellbook·3e551b`: Lifts poison and other harm laid on you.
+- `spellbook·3ed4d8`: A burst of light that burns the dead.
+- `spellbook·c1b8e5`: The Four keep you a little safer.
+- `spellbook·f95b7d`: You tire more slowly.
+- `spellbook·67a0ee`: A great deal of mending.
+- `spellbook·41341c`: A lance of light.
+- `spellbook·744889`: Guardian Ward
+- `spellbook·736029`: A strong ward.
+- `spellbook·1596aa`: Lifts almost any harm laid on you.
+- `spellbook·bbb8cc`: The dead around you burn as at sunrise.
+- `spellbook·51ef00`: Mends nearly anything, and keeps mending.
+- `spellbook·0d9f09`: A ward of the Four. Blows and spells both break on it.
+- `spellbook·2fd218`: Light of the Four
+- `spellbook·c65f05`: The full light of the Lantern. The dead are undone by it; the living are hurt.
+- `spellbook·1fd611`: The Four answer all at once.
+- `spellbook·f76b85`: You see in the dark.
+- `spellbook·3dba8c`: You strike as if you were not afraid.
+- `spellbook·ca8369`: Someone cannot see past arm's length.
+- `spellbook·ca9917`: They warm to you a little.
+- `spellbook·74b76a`: See in the dark, and see who is near.
+- `spellbook·d65839`: They attack whatever is nearest, friend or foe.
+- `spellbook·fc9289`: Those near you run.
+- `spellbook·e70e2e`: Unseen for a few heartbeats.
+- `spellbook·0a6308`: Phantom Pain
+- `spellbook·615100`: They feel a wound that is not there, and hold back.
+- `spellbook·7f3e09`: Everyone near you stops wanting to fight.
+- `spellbook·c16738`: A long frenzy.
+- `spellbook·1472d2`: Everyone near you flees.
+- `spellbook·8ee442`: Unseen and unheard, for a while.
+- `spellbook·44e8c7`: A wide stillness. Nobody near you fights.
+- `spellbook·3a846c`: Everyone near you turns on whoever is nearest.
+- `spellbook·8a698e`: Unseen until you touch something.
+- `spellbook·fe13ca`: Three minutes unseen and unheard.
+- `spellbook·94bbf4`: Their will bends almost all the way to yours.
+- `spellbook·3f1717`: Bound Dagger
+- `spellbook·f2d1bb`: A knife of held light.
+- `spellbook·9365d3`: Spirits and the dead strike you less.
+- `spellbook·3b1bdd`: A loop of binding around the ankles.
+- `spellbook·19a3e2`: An axe of held light.
+- `spellbook·d92e04`: A mace of held light.
+- `spellbook·f878da`: A spear of held light.
+- `spellbook·1edd8e`: Bound Armour
+- `spellbook·42e110`: Plates of held light around you.
+- `spellbook·75b357`: They stop, briefly.
+- `spellbook·858ed8`: A maul bound out of a kiln-spirit.
+- `spellbook·7395cb`: Greater Open
+- `spellbook·bb56bc`: Most locks give up.
+- `spellbook·59ea38`: Greater Bind Spirit
+- `spellbook·afcae3`: Holds a spirit longer, so a wick-lamp has time to catch it.
+- `spellbook·66c653`: Any lock there is.
+- `spellbook·9d302d`: Everyone near you stops.
+- `spellbook·32da8b`: Bound Lord's Blade
+- `spellbook·b62458`: A blade and plates of held light, for five minutes.
+- `spellbook·2379d8`: Spirit Chains
+- `spellbook·d268f0`: Chains of held spirit hold everyone near you.
+- `spellbook·88b78e`: Binding of the Four
+- `spellbook·54b2b6`: Blade, armour and ward, all of held light.
+- `spellbook·c20b91`: Staff of Embers
+- `spellbook·37c30a`: Staff of Rime
+- `spellbook·fea6cc`: Staff of Sparks
+- `spellbook·42d92f`: Staff of Lightning
+- `spellbook·b7912f`: Staff of the Ice Spear
+- `spellbook·5d864f`: Staff of Fireballs
+- `spellbook·a8bff4`: Staff of Chain Lightning
+- `spellbook·b6482b`: Thornwood Staff
+- `spellbook·72d7ce`: Lantern Staff
+- `spellbook·6ab26d`: Staff of the Sun
+- `spellbook·18ab00`: Staff of the Pack
+- `spellbook·6452b9`: Mending Staff
+- `spellbook·80b9e5` name: Scroll of ${sp.n}
+- `spellbook·4f4e93` d: ${RANK[sp.tier]} ${sp.sch}. Read it aloud to cast ${sp.n} once. Read enough of them and the spell stays with you.
+- `spellbook·78ebe2` text: ${sp.d} /  / The working of it is set down here, line by line, with the hand-signs drawn in the margins.
+- `spellbook·2c90b8` d: Holds charges of ${sp.n}. Strike to cast it. It recharges with the hours.
+- `spellbook·8cc562`: Naphtha Bolt
+- `spellbook·4bb76e`: Throws lamp oil. Oiled things burn twice as hard, and storm sets them alight.
+- `spellbook·6aaedd`: A throw of water. Puts out what is burning; wet things freeze faster and carry storm.
+- `spellbook·080afd`: Oil spreads over everyone near you. They slip, and they will burn.
+- `spellbook·6889be`: Wet earth runs out from you. Those near you are caught in mud.
+- `spellbook·ded463`: Scalding steam bursts around you. Nobody in it can see.
+- `spellbook·01ef82`: Flash Freeze
+- `spellbook·44ae90`: Water and cold together. It freezes far faster than frost alone.
+
 ### stealth.js (14 lines)
 - `stealth·6e0b0b`: <path d="M3 12c3-2.5 6-3.5 9-3.5s6 1 9 3.5c-3 2.5-6 3.5-9 3.5s-6-1-9-3.5z" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12.4" r="2.2" fill="#fff"/>
 - `stealth·6c6318`: <path d="M2 12c3-4.5 6.5-6.5 10-6.5s7 2 10 6.5c-3 4.5-6.5 6.5-10 6.5S5 16.5 2 12z" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="#fff"/>
@@ -5366,7 +6947,97 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `streets·80de03`: The rib roads
 - `streets·0b1e98`: Three wax cells
 
-### talk3.js (157 lines)
+### survive.js (88 lines)
+- `survive·183bec`: You need air.
+- `survive·86c220`: On the bottom: ${got === 'gold' ? 
+- `survive·f03889` happy: glad to see you
+- `survive·3c6583` calm: easy with you
+- `survive·6e683c` rude: short with you
+- `survive·3eeeec` ok: That is kind of you to say.
+- `survive·edd2d3`: Well. I will take that.
+- `survive·bbb5e5`: You have a good eye, then.
+- `survive·24d564`: Not many people notice. Thank you.
+- `survive·ee2df1`: Hm. I think I like you.
+- `survive·d026bc` no: I can see what you are doing.
+- `survive·a1e5a7`: Save it for someone who needs it.
+- `survive·eee984`: Is there something you want?
+- `survive·d013dd`: I do not need telling.
+- `survive·e65c1a`: That sort of thing does not work on me.
+- `survive·ce2163` ok: When you put it like that, yes.
+- `survive·cc44bd`: All right. That is fair.
+- `survive·758c6d`: I had not thought of it that way.
+- `survive·55a62e`: You make sense. I will grant you that.
+- `survive·09aaca`: Fine. I am listening.
+- `survive·c7ee3d` no: I do not see why I should.
+- `survive·e116de`: That is your side of it.
+- `survive·7c950b`: No. I have heard that before.
+- `survive·3207df`: You will have to do better than that.
+- `survive·16bee7`: Why would I believe you?
+- `survive·62d2e2` ok: All right. All right. No need for that.
+- `survive·a337c9`: Easy. I am not looking for trouble.
+- `survive·8e713b`: Whatever you say.
+- `survive·4c6e8f`: I will not cross you.
+- `survive·d98285`: You do not frighten me.
+- `survive·b906bd`: Is that a threat? Go on, then.
+- `survive·5f912c`: I have seen worse than you before breakfast.
+- `survive·3199a4` ok: Is that so? Then I owe you some thanks.
+- `survive·61a25d`: Oh. I did not know that.
+- `survive·dd28eb`: Well, that changes things.
+- `survive·102b5f`: If you say so, I believe you.
+- `survive·6fabca`: Good. That is good to hear.
+- `survive·7a2764` no: That is not true, and we both know it.
+- `survive·84fb75`: You are lying to me.
+- `survive·fd965e`: I was there. That is not how it went.
+- `survive·9543b6`: Do you take me for a fool?
+- `survive·65372f`: I will remember you said that.
+- `survive·359912` ok: I did not see that. I did, however, feel it.
+- `survive·2fad54`: That is generous. We understand each other.
+- `survive·ffc27b`: This stays between us.
+- `survive·f02f73`: You know how things work. Good.
+- `survive·f76445`: Say something good about them.
+- `survive·1577e6`: Reason with them
+- `survive·8bb50e`: Put your case. Works on people who trust you.
+- `survive·cde174`: Intimidate them
+- `survive·e1fe19`: Make them afraid. Costs trust even when it works.
+- `survive·eace61`: Tell them what they want to hear
+- `survive·623209`: A lie. If they notice, they will remember.
+- `survive·3e82f4`: Bribe them (${cost} coin)
+- `survive·fcaf40`: It always works. It is not cheap.
+- `survive·0a1e21` foot: <button data-a="close">Never mind</button>
+- `survive·e06c92` Rod: it's a magical skill, so any surface can be climbed given skill and stamina
+- `survive·22b58a`: You take hold of the wall.
+- `survive·8a5967`: No way down on the other side. You hang on.
+- `survive·31e68f`: Up and over.
+- `survive·c2cd36`: Your grip goes.
+- `survive·474b80` Rod: yes, a short beast talk box
+- `survive·872cbf`: hurt and angry
+- `survive·fcd0d5`: ready to fight
+- `survive·f892fe`: hurt, and wary of you
+- `survive·71e666` ok: Its hackles go down. What it means comes across plainly: you are not prey, and you are not a threat. Not today.
+- `survive·92dd5e`: It lowers its head and breathes out, long and slow. It will not hunt you for a while.
+- `survive·d5dabf` no: It shows its teeth. What it means comes across plainly: words are what prey makes before it runs.
+- `survive·72d5d1`: It does not believe you. It circles to your left, and its eyes do not leave your throat.
+- `survive·60ef99` ok: It looks at you a long moment, then turns and goes, unhurried, as if leaving had been its own idea.
+- `survive·903d41`: It gives ground. What it means is clear enough: this place is not worth the blood. It lopes off.
+- `survive·a303fa` no: It stays where it is. This ground is its ground, and it has decided you are the one who should leave.
+- `survive·d7f65d`: It does not move, except to set its feet.
+- `survive·6ba38a` no: It will not tell you anything. You have not earned that.
+- `survive·713be3`: It turns its head away. What it has seen is its own.
+- `survive·086c51`: Nothing it cares to mention. The ground round here is quiet, and it has walked all of it.
+- `survive·d7db60`: It remembers a smell of turned earth to the ${dir}, ${far}: somebody dug there and filled it in again, and they did not come back for it.
+- `survive·6cd86d`: It points its nose ${dir}, ${far}. ${best.o.def?.n ? 
+- `survive·a8211f`:  : 'Something is that way'}, and it does not go there.
+- `survive·5297e7`: Speak calmly
+- `survive·a75d16`: Tell it you mean no harm.
+- `survive·46e056`: Tell it to go
+- `survive·445461`: Ask it to leave this ground to you.
+- `survive·410fc6`: Ask what it has seen
+- `survive·16045e`: Beasts know the land better than anyone.
+- `survive·cf0dd2` title: Speak to the ${lowN(e)}
+- `survive·60ed3e`: already tried
+- `survive·1110f1` foot: <button data-a="close">Leave it be</button>
+
+### talk3.js (160 lines)
 - `talk3·ed608f`: the salt coast
 - `talk3·98e018`: the Salt Coast
 - `talk3·521194`: the red reach
@@ -5516,6 +7187,9 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `talk3·c719cb`: I am not going to tell you. You have not earned so much as small talk from me.
 - `talk3·fa56d6`: Marked. It is in the talk log, under Missed.
 - `talk3·b2d1f3`: Day ${r.d} | ${r.who} | ${r.flag ? 'MARKED' : r.miss ? 'NOT UNDERSTOOD' : 'ok'} | You: ${r.said} | Reply: ${r.reply}${X.hlText?.(r) || ''}
+- `talk3·aad518`: <button data-a="logsync">
+- `talk3·5bea55`: Sending to Claude
+- `talk3·4f64b2`: Send to Claude
 - `talk3·4955b4`: Wayfarer: words I highlighted (they need answers) / 
 - `talk3·4e5f0c`: Copied. Paste it to Claude.
 - `talk3·b8a936`: Could not copy. Say "check the log" to Claude instead.
@@ -5844,7 +7518,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `talk5·942603`: And there is ${L.places.odd}, if you want to see something strange.
 - `talk5·8c92f1`: There are camps besides, here and there.
 
-### talkview.js (52 lines)
+### talkview.js (55 lines)
 - `talkview·c71f44`: Who are you?
 - `talkview·303189`: How are you?
 - `talkview·d890e0`: What do you do here?
@@ -5875,9 +7549,12 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `talkview·6458c8` attack: That is it. You asked for this.
 - `talkview·244f96`: I have had enough of you.
 - `talkview·f8c0d0`: Right. Come here.
-- `talkview·7adf57`: tell me about ${h}
-- `talkview·c01c91`: f:who is ${(p.sur ? p.full : p.w).toLowerCase()}
+- `talkview·062ff9`: tell me about ${h.toLowerCase()}
+- `talkview·98e018`: the Salt Coast
 - `talkview·2b1bd3`: f:what is ${w}
+- `talkview·52a294` 9: I can tell you where it is
+- `talkview·8ed0ab`: f:where is ${pl[2].replace(/^f:what is /, '')}
+- `talkview·c01c91`: f:who is ${(p.sur ? p.full : p.w).toLowerCase()}
 - `talkview·5bb9ff`: tell me about 
 - `talkview·0c533d`: Tap a marked word to ask about it.
 - `talkview·60643b`: What do you know about me?
@@ -5901,7 +7578,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 ### throwstick.js (1 lines)
 - `throwstick·c26f81`: Not from there.
 
-### topics.js (243 lines)
+### topics.js (398 lines)
 - `topics·f1132a` a: The South Gate is the way in from the Kingsroad. Everyone who comes up from the south passes me, and I look at every one of them. Most are farmers. Some are not.
 - `topics·aee017` t: I have had the South Gate eleven years. They put the new ones on the north gate, where nothing happens, and the ones they trust on the south. I tell myself that.
 - `topics·d8b458` a: Three gates: south, east and north. The south sees the most traffic and the most trouble. We close them at dark and open them at first light, and anyone who wants in between has to give the Watch a reason.
@@ -5963,7 +7640,20 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `topics·a674e6` a: The Law was written down so that nobody could change it to suit themselves. Keeping the letter of it means doing what it says, not what I would like it to say. It is harder than it sounds.
 - `topics·690aff` t: The letter of it is easy. The spirit of it is where I fail. I can tell you every article by heart and still not know what to do when a hungry child steals bread.
 - `topics·196446` a: Four articles. The first: the dead stay dead. The second: nobody binds more than four. The third: what the Law seals stays sealed. The fourth is the one people forget, and it is about keeping your word. The rest is commentary, and there is a great deal of commentary.
-- `topics·05fd93` a: The Four gave us the Law, one article each, and they keep us while we keep it. I do not claim to know more of them than that. People who claim to know more usually want something from you.
+- `topics·7f9fd0`: s talk log, 12 December: Nan Dyer
+- `topics·3f599e`: by the grace of the Four
+- `topics·6e7e14`: About the four
+- `topics·05fd93` temple: The Four gave us the Law, one article each, and they keep us while we keep it. I do not claim to know more of them than that. People who claim to know more usually want something from you.
+- `topics·728773`: We do not name them. Names are for things that can be called, and the Four do not come when they are called. They come when the Law is kept, or they do not come at all.
+- `topics·a066e2` watch: The Four gave the Law, and the Watch keeps it. That is the order of things, and I find it a comfort, mostly. When a case is hard I ask myself what the Four would want, and then I do what the Warden wants.
+- `topics·d7d3f0`: I say the words at the temple on feast days like everyone else. On a gate at three in the morning, the Four feel a long way off. The Law feels close. I keep that.
+- `topics·e441b3` old: My mother said the Four were here before the Vale had a name, and they will be here after. I have buried a husband and two sisters. I still say the words. I am not sure any more who I say them for.
+- `topics·d983df`: When I was a girl there were four candles in every window on feast night. You hardly see one now. The Four have not changed. We have.
+- `topics·f5981f` trade: The grace of the Four is work to do and the strength to do it. I do not ask for more than that, and I do not trust anyone who prays for profit. The Four keep the Law, not the ledger.
+- `topics·423a67`: I light a candle at the temple when a big order goes out. Whether the Four look after it or Sister Maren does, it gets there.
+- `topics·636193` kid: The Four are the gods. You cannot see them. Sister Maren says they are watching anyway, so you have to be good even when nobody is looking, which is not fair.
+- `topics·6ca6eb` any: The Four gave us the Law. The dead stay dead, nobody binds more than four, what is sealed stays sealed, and you keep your word. Sister Maren can tell you the rest, and she will, at length.
+- `topics·319e8c`: Everyone here thanks the Four for something. A good harvest, a child born, a winter got through. Whether they hear it, nobody knows. We thank them anyway. It is good manners.
 - `topics·d34993` a: A prayer should be the length of a breath. If you need more than that, you are telling the Four something they already know.
 - `topics·8467cf` a: The Four, I mean. I have never had an answer in words, so I go by what seems to work. Short prayers seem to work.
 - `topics·d61220` a: The sick to sit with, the dead to bury properly, the Law to read aloud on the first of every month whether anyone comes or not. Usually three people come. One of them is asleep.
@@ -6144,6 +7834,148 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `topics·17a056` haskett: I died in my own mill, in the autumn of the war. Fell from the loft. Broke my neck. And then I got up, the way you do, and went on grinding, because who else would? The flour I make now is not real, I know that. The loaf tastes of nothing. But the village still brings me grain every week, and I still grind it. It is the only thing I know how to do.
 - `topics·81c51b` hollin: Haskett the miller died years back and did not stop working. He is not like the others that walk. He does not hurt anyone. We bring him grain. It seems the decent thing.
 - `topics·2e910e`: Old Haskett is a ghost. A kind one. We do not talk about him to the Watch, and we would thank you not to either.
+- `topics·0a2962` a: Last spring I waved a tinker through with a smile and a welcome. He sold the whole Tuskwood road bad lamp oil and was gone before the first wick smoked. I still say welcome. I just say it slower now.
+- `topics·4a6b5f` t: You want the truth? I say it to everyone so that I will remember to look at them properly. A welcome is a promise. I like to know who I am making it to.
+- `topics·cbb56a` a: Twelve years on the night watch. You stop a man in the dark, you want to see his hands before you see his face. After a while you say it to the baker in broad daylight. She has never forgiven me.
+- `topics·d7a641` t: My first winter on the Watch, a drover put a knife in my partner because nobody had looked at his hands. I was standing right there. So now I look. Everyone, every time.
+- `topics·a054de` a: That is how a good watch goes: nothing happens, and nobody thanks you for it. The nights there was something to see, I would give a month's pay to have back.
+- `topics·cd45aa` t: The night the granary burned there was a great deal to see. I saw all of it from the wall, and I could not get down fast enough to help. I prefer nothing.
+- `topics·c93e07` navy: The pass over the mountains has been shut from the Vale side for as long as I have served. Rockfall, the Halwick people said. The Admiral said it suited her to have one road fewer to watch.
+- `topics·72948d`: We keep a post at the top of the pass road. Nobody has come down it in years. Now you have, and somebody will want to know how.
+- `topics·b22c66` salt: The pass from the Vale was shut before I was born. My father said it was the Watch in Halwick that shut it, to keep the war out. It kept us in as well.
+- `topics·a9176b`: Anyone coming over the pass is news in Saltmarrow. Expect to be asked about it by everyone, and expect the marines to ask first.
+- `topics·2064df` navy: The cliff road runs east along the top of the bluffs to the lighthouse and Cragwick. By day it is a walk. By night the drowned climb up from the coves, and we close the gate at dusk.
+- `topics·bbff34`: We lost a patrol on the cliff road last winter. Four marines, one lantern. We found the lantern.
+- `topics·de788a` salt: The cliff road is the long way round to Cragwick. Folk walk it in daylight and run it after dark. Nobody walks it at night.
+- `topics·c4f2c7`: There are steps cut down the cliff to the coves, older than the town. The smugglers used them once. Now the drowned do.
+- `topics·0d98cb` gilded: Aurelian Gharro pays on the first of the month, in coin, never late. That puts him ahead of every lord I have served. What he does on that hill is his own business, and he has made sure it stays that way.
+- `topics·28d8dc`: Gharro talks a great deal and says very little, and he pays us not to repeat the little. It is easy money.
+- `topics·962406` gilded: Gharro writes verse about himself and has it read out at supper. Every supper. The man reading it gets a bonus. Nobody has ever asked twice for the job.
+- `topics·19aa4c`: There is an ode to his tower. Eleven verses. I know all of them now, and I did not try to learn any.
+- `topics·bd3729` sun: A sworn one is a man who has given an oath to the Sun Temple and wears the gold cord on his wrist. He may pass the landing and work in the lower city. He may not go up the great stair, ever.
+- `topics·ba7f4a`: Few men swear. The oath is for life, and the Sun holds you to it. Those who break it are sent down the river with nothing, and the river is not kind.
+- `topics·40742e` moon: The Moon takes sworn ones too, though the Sun will tell you otherwise. Ours wear silver at the throat and work by night. We do not ask them to give up their names.
+- `topics·3185d4` a: The Ossuary is the old bone-house in the hill north of the graveyard. It is sealed with the mark of the Four, and the Watch turns people back at the road. That order stands until I lift it, and I am not lifting it.
+- `topics·885912` t: Something in that hill has started singing at night. I have had two watchmen ask to be moved off the north gate. I said no to both, and I would have asked the same in their place.
+- `topics·fd5feb` a: Everyone who walks into Halwick asks about the inn's name, and then they ask me, as if the Watch keeps a file on it. Ask Marta. Ask Wick. Leave me out of it.
+- `topics·26e999` t: There was a cat. It was wrong. That is all I will say, and it is more than I say to most people.
+- `topics·873efe` a: Thirty years of ledgers, every one balanced to the copper. A bank is trust, written down. Lose a copper and you have lost the trust, and the copper was the cheap part.
+- `topics·f305fe` t: There was a copper missing once, in my second year. I found it in my own boot. I have never told my nephew, and I would thank you not to.
+- `topics·c5cdcd` a: We do not keep a complaints desk because we do not make mistakes. If you believe we have made one, write it down, sign it, and take it to the Registrar. He will lose it for you.
+- `topics·0772b2` a: Every guild in the Vale pays dues to the Registrar each quarter, by charter. The money pays for the rolls, the seals and the clerks. Some guilds pay late. One guild has not paid in two years, and nobody will say which.
+- `topics·a24ab6`: Dues are set by the size of the guild and the age of its charter. The oldest guilds pay the least. The new ones grumble about it, and they are right to.
+- `topics·f5acb7` a: The rolls list every guild member in the Vale: name, rank, dues paid, and when they joined. If you are not on the rolls, you are not in a guild, whatever your friends told you.
+- `topics·bb3829` t: The rolls are in order. Most of them. There is one page I have copied out three times and it still does not add up. I am working on it.
+- `topics·5f892c` a: Mister Tally keeps the bottom drawer of his desk locked, and the key on a string round his neck. I asked once. He said it was guild business. I am in the guild. He said it was other guild business.
+- `topics·1e0f15` t: I may have looked. Once. It is letters, all from the same hand, all sealed in grey wax, and all addressed to the tower on the hill.
+- `topics·de453f` a: I have run the Wrong Cat nineteen years. I know who drinks too much, who owes what, and who is sweet on whom. I give the opinions away. The facts cost a round.
+- `topics·d5833f` a: Six years of losing at my own table. Statistically I am owed. The dice have never heard of statistics, which is the trouble with dice.
+- `topics·5893f3` a: If you sell me something, I pay a fair price and forget your face. That is the courtesy. The Watch knows I do it. The Watch also knows I sometimes remember faces, when they ask nicely.
+- `topics·5841d2` a: Rule one: walk away when the price is wrong. Rule two: come back when you realise there is nowhere else. Every customer I have ever had has learned both.
+- `topics·d02b8c` a: Iron is what the Vale can afford. Steel takes good ore, a hot forge and a week of my temper. If you want steel, bring coin, or bring ore from the Grael and I will knock something off.
+- `topics·9d1d94` a: The Grael work fire like nobody else. Their blades come out of the Cinderlands with an edge you could shave a cat with. I have tried for twenty years to learn the trick. They will not show me.
+- `topics·ab62c9` t: I traded a Grael smith a year of my work for one look at her forge. She showed me. I still cannot do it. It is not the forge. It is something in the hands.
+- `topics·9d2aeb` a: A good hat is leather, wide in the brim, and oiled every spring. A bad hat is anything a Saltmarrow tailor ever sold you. I make the first kind. Ask me about the second kind and you will be here till dark.
+- `topics·df942a` a: Smithing, leather, carpentry, cooking: there is a bench for each in the workshop. Learn on mine. Ruin my wood, not yours. Sweep up after.
+- `topics·54d8d9` a: I carried the lantern for the Lantern Compact forty years. A lamp in a window means someone is awake and keeping watch. When the lamps go out, people stop believing anyone is.
+- `topics·f19b08` t: The lamps are going out west of here, one village at a time. Nobody is blowing them out that I can find. They just stop. I count ours every night because I am frightened, and counting helps.
+- `topics·7f5c7e` a: Every fighter looks at the blade and forgets the feet. Plant badly and the best swing in the world puts you on your back. Footwork first, then the weapon. Come and drill if you want it beaten into you.
+- `topics·6a1acc` a: One for the path, one for the graves, and one in case the other two go out. They have all three gone out at once. Twice. I stayed in after that.
+- `topics·d1f698` a: Every letter gets where it is going. Some go by the Kingsroad and the mill and Hollin and back again, because the rider stopped for lunch. That is still not lost.
+- `topics·b67e0b` a: Thursday is my horse. He is faster than me and he knows it. Monday was before him. Monday retired.
+- `topics·813fcb` a: Blue dye comes up the coast road from the south, and the coast road has raiders on it this year. A bolt of good blue costs what a sheep does. I am doing a lot of brown.
+- `topics·cabff5` a: The Warden had the town gates painted in spring. Same green as before. The Watch paid for it out of the fines. Nobody is sure why, and asking the Warden is a short conversation.
+- `topics·3ff098` a: The town well goes down past the water and keeps going. My grandfather dropped a lamp down it once. He said he watched it fall a long time, and then it went sideways.
+- `topics·5feae2` a: The villages west of the Vale keep lamps in their windows at night, an old custom. Traders say the windows are dark now, one village after another. Nobody says why.
+- `topics·5c5cca` a: Wick was born in a thunderstorm and has been jumping at noises ever since. He is a gentle boy, and he does a gravedigger's work, which is a hard thing for a gentle boy.
+- `topics·8302b5` a: Some nights there is singing from the hill above the graveyard. Low, many voices, no words anyone can make out. The Watch says it is the wind in the old stones. The wind does not keep time.
+- `topics·f99468` ottery: Bramblemoor grows turnips because nothing else will grow in the peat. Every farm on the moor has a cellar full of them and nobody on the coast wants to buy. The Admiralty takes a few barrels for the ships, at their own price.
+- `topics·07f317` a: Something has been taking the turnips at Hartley Farm, a row every night, roots and all. No tracks, no holes, no broken fences. The turnips are just gone in the morning.
+- `topics·80b0d3` t: Goodwife Hartley sat up one night with a lamp. She says she heard someone say sorry, very politely, and then the row was gone. She has not sat up since.
+- `topics·e1548e` a: There is something in Dunmere that is bigger than any boat on it. You see the water lift in the middle of the lake on still days, like something turning over in its sleep. I fish the shallows and I do not go out past the reeds.
+- `topics·e564f4` a: I am a master builder, and I was hired to build that tower to a plan. The plan changed every week. The money did not come. I am sitting on my scaffold until I am paid, and if I come down they will say I quit.
+- `topics·91f9d9` a: Forty courses of stone on four hands of sinking ground. The tower is going down on one side as fast as I build it up on the other. Gharro says it is settling. Stone does not settle like that.
+- `topics·1e9551` a: The tower will be the tallest thing in the Vale, and the most beautiful, and finished. People will come from Saltmarrow to look at it. I have commissioned a song about it, and the song is already finished, which is more than can be said for the builders.
+- `topics·420b4b` a: Rabbits take the tops and leave the roots. Whatever this is takes the whole plant and leaves the soil smooth, as if nothing grew there. And it apologises. I heard it.
+- `topics·77349c` a: The Gilt raiders work the roads round the Vale: masked, quick, and always gone by the time the Watch arrives. They wear little gold crowns stitched on their sleeves. Somebody pays them, and they are not poor.
+- `topics·86c925` a: Ned worries about raiders, wolves, the weather and the price of seed. I worry about Ned. It is a fair split, and it leaves me the evenings free.
+- `topics·f5296a` a: Greymane is the old grey wolf that runs the pack north of the pastures. Bigger than a pony, Colm says, and clever. There is sixty coin on his head at the Watch house, and nobody has come back with it.
+- `topics·16e7a5` t: Colm went after Greymane himself last winter, with a spear and his dog. He came back with the spear. He does not talk about the dog.
+- `topics·6b96fa` a: Sheep know when a wolf is near long before a man does. They bunch up and face the wood. When mine do that I bring them in and bar the fold, whatever the hour.
+- `topics·1dc2b9` a: Nobody fights well hungry. I give every watchman a bun at the change of shift. Some days they are the only ones who eat before noon.
+- `topics·e3517b` a: A real hero has a sword, a quest, and a scar they do not talk about. I have a stick, a list of quests, and a scar from the fence. I talk about it all the time.
+- `topics·4b0091` a: The cellar under the bakery has rats. I killed a medium one with a broom last week. Mabel says it was a mouse. It was not a mouse. It was medium.
+- `topics·7d6203` a: Everyone in the cellars knows everyone. A new face is either a customer, a mark or the Watch. Working out which is the most fun anyone has had all week.
+- `topics·177dd3` a: I wore the Gilded Hand's colours for three years. Good pay, and Gharro reading poetry at you over supper. Then he asked me to do something on that hill I would not do. I left with my sword and nothing else.
+- `topics·173ed3` t: They dig at night under the Folly. Not for stone. They found something down there, and Gharro talks to it. That is all I will say, on the road or anywhere else.
+- `topics·0aa43c` a: Tuppence is Granny Wenlow's crow. Rude, clever, and fond of shiny things. If you lose a ring in Hollin, look on Granny's roof before you blame anybody.
+- `topics·524eca` a: Granny can hear a moth land on a curtain. She pretends to be deaf so people will say things in front of her. It works. Do not say anything in front of her.
+- `topics·2438de` a: There is a tunnel from the back of the Wrong Cat's cellars to this room. Most people walk past the door without seeing it. That is what the Quiet Book is for: the people who do see it.
+- `topics·bc5113` a: The Iron Company sells swords by the season. Guard a caravan, hold a gate, clear a road. Work or trouble, you sign at the same desk, and I take the same cut.
+- `topics·166bb8` a: Mister Mott sneezes four times when he is lying. I have counted for a year. This morning he told the Warden the vault was full. Four sneezes.
+- `topics·fe7e5b` a: I know where the Registrar goes on Fridays, and who the Warden writes letters to. One bun per secret. Two for the good ones.
+- `topics·33449a` a: Pip is the captain, and I am the lieutenant, and the Warden does not know yet. We guard the well. Nobody has stolen it so far.
+- `topics·279a37` a: Somebody has to know who is courting, who is owing and who is ailing, or how would anyone help? I am a public service. The Warden has said so, though not in those words.
+- `topics·8626f8` a: Fifty years I have dug in that yard, and the dead stayed where I put them. This year they do not. You fill a grave at noon and it is open by morning, from the inside.
+- `topics·534ebb` t: It started the week the Ossuary seal cracked. I told the Watch. They told me to dig deeper. I did. It did not help.
+- `topics·1930bd` a: A boar never forgets who hunted it. I culled the old sow's litter thirty years ago, and her grandchildren still charge me on sight. Go quietly in the Tuskwood, and go with a spear.
+- `topics·b2d7a0` a: The Bone-King was a warlord who would not stay dead. The Varr drove him into the earth under the Tuskwood and sang over him for a year. The song kept him down. Nobody sings it now.
+- `topics·68db2f` t: The old Varr say the singing in the hills is the Bone-King learning his song back, a verse at a time. I tell it as a story. I do not think it is one.
+- `topics·9288df` a: Willowbark eases fever, and twice as much stops your heart. Mushrooms by the stones calm a cough or give you visions for three days. Everything in the Tuskwood is both. Bring me what you find, and I will tell you which before you eat it.
+- `topics·3903a6` a: Catch the greased piglet and keep it for one count of ten, and you win it. Nobody has won it this year. The piglet has won six times.
+- `topics·4b070d` a: Apples dipped in sugar, then dipped again. The children love them and the dentist in Saltmarrow loves them more. I have never met a dentist. I hear they are expensive.
+- `topics·04a7ac` a: A reel, a lament, a song about a pig, and a song about another pig. The fair only ever asks for the pigs.
+- `topics·80d439` a: My brother was the other tinker on the road, and the better one. The raiders took his cart last autumn, and him with it. I mend pots and grind knives, and I ask every carter I meet what they saw on the coast road.
+- `topics·7bf6ed` t: I know who wore the crowns that night. I am waiting until I can prove it. When I can, the Watch will have it, or I will.
+- `topics·15bbe7` a: Mister Haskett says the mill race will flood if the sluice is not watched. So I watch it. It has not flooded. I watch it anyway.
+- `topics·616db0` a: Everything on my shelves fell off a cart, a ship or a wall somewhere. Some of it is still falling, which means somebody is still looking for it. Pay quickly and take it far.
+- `topics·26b87f` a: There is a password. I will not tell you it. Mags tells people she likes, and she has not decided about you.
+- `topics·36b01f` a: Fish bite at dawn and dusk and whenever you have just put the rod down. Sit at the end of the pier, keep still, and let the lake come to you.
+- `topics·66c5ff` a: They are drying. They are enchanted to dry. The enchantment is delicate. Touch them and they will be damp for a month, and I will know who did it.
+- `topics·0bec79` a: The Choir digs at night, and I carry the shovel. I do not do the singing. I am not good enough, they say. I am glad.
+- `topics·e0e4cb` t: They told me the Mother gives the dead back. My sister died two winters ago. I joined to get her back. I have carried the shovel for a year, and every grave I dig is somebody else's sister.
+- `topics·f4fde7` a: Humans kept Varr on leashes once, in the old war, as hounds. We remember. We do not say the word, and neither do our friends.
+- `topics·e1bfd5` a: Old Mother Bristle is the great sow of the Weald, older than any hunter living. She is nobody's to kill. A boy from Hollin speared one of her young, and now she hunts the Vale's edge for him.
+- `topics·fcab95` a: A Grael smith never quenches hot iron in water. We let it cool in its own time, in ash. It takes days. The blade remembers the patience. Yours remember the hurry.
+- `topics·03233d` a: Hm. ... Kilnlands. Hot. Home. You talk a great deal for someone who has never been there.
+- `topics·fe1c5d` a: The Sallow wake from the marsh with no memory and a stranger's face. A hundred years ago I woke in a ditch by the lamps. I have kept the lamps ever since. Somebody once lit them for me.
+- `topics·714364` a: The sea has a song under it, a long low one the merfolk hear from birth. Since the Gravelord came it is out of tune, like a choir with one voice too many. That voice is his.
+- `topics·28adb5` a: I drowned off the point with the Gravelord's ships in sight. I woke up on the beach three days later, cold and wet, and still myself. Mostly. The others who came back did not come back themselves.
+- `topics·a20918` t: I know which captain sent us out that night, overloaded, into that weather. He is still trading in Saltmarrow. I want him to look at me.
+- `topics·bcf68c` a: A hull is only as good as the wood, the caulking and the men who sail her. Build her honest and she will bring you home. Skimp, and the sea finds out before you do.
+- `topics·8401bd` a: A ship's purser buys by the barrel and pays from the owner's purse, not his own. A man buying for himself counts every copper. I like ships.
+- `topics·610a18` a: A net-mender knows every hand in the harbour by their knots. Tight and neat is Rose. Loose and hopeful is Cobb, especially after the Salt Cellar.
+- `topics·401325` a: Salt keeps fish a winter and meat a year. Secrets it keeps about a week. My wife keeps them about a day.
+- `topics·9a1fad` a: The Gull and Gale stands on the top of the cliff. The wind comes in under the door, round the shutters and down the chimney. It has never paid a night's rent, and it always stays.
+- `topics·4ceb33` a: Everyone who comes down to the War Shaft signs the book: name, company, date. The war ended years ago. I keep the book anyway. Somebody should know who went down.
+- `topics·96ab57` a: Under the Red Reach there is a hum you feel more than hear. It is louder at night and louder still near the old shafts. The Hollowfolk came to live near it. The miners went deaf to it. Nobody knows what makes it.
+- `topics·9afd42` t: The hum has a rhythm. Count it long enough and it is counting too. Whatever is down there is adding something up, and it has nearly finished.
+- `topics·e41701` a: Ironwater has the Combine's rules: water tickets, claim papers, no shooting in the street. I enforce them. Where the rules run out, I make the rest up, and the Baron backs me.
+- `topics·7639a4` a: Water, land, a claim, a sheriff's patience. In the Red Reach all of it is for sale, and the Combine sets every price. I find that honest. Most places pretend.
+- `topics·789814` a: The Vale shut its road west long ago. Nobody came down the lift to look for us. We stopped waiting. And now here you are, asking questions.
+- `topics·7851ba` a: Bronze and obsidian, quenched in river clay. The edge holds through bone. If one of mine breaks, I make you another and I go and pray at the Sun's stair for a week.
+- `topics·e9889d` a: Men caught past the landing in Itzala end up here, in the stockade, until the temples decide what to do with them. Some wait a week. I have waited since the spring.
+- `topics·50fab4` a: The Sallow wake from the marsh with nothing. Not a name, not a coat. You learn to pick things up because you have nothing, and then you learn to put them back because people shout. I am still learning the second part.
+- `topics·fd27f9` t: I took a ribbon from a stall in Hollin, my first week awake. I do not know why. I still have it. I think somebody I used to be wore one.
+- `topics·360589` tusk: The Tuskwood is our wood. The Varr have hunted it since before your Vale had walls. The boars are ours to cull and the Bone-King is ours to keep down. Walk it quietly, or do not walk it.
+- `topics·9c34c2` brin: The Tuskwood goes from the camp all the way to the Hollow Oak, and the boars know every bit of it better than we do. I am writing them all down. The boars, I mean. And the spiders. Not the spiders. I do not like the spiders.
+- `topics·edf8bd` watch: The Tuskwood is the big wood south-west of the town, past the farms. Boars, poachers, and the Varr camp, which is not ours to police. The road through it has lamps now. The tinker's oil did not help.
+- `topics·3ce2b6`: We ride the Tuskwood road once a week and no further in. Past the lamps it is the Varr's wood, and they make that very plain.
+- `topics·82e56d` old: The Tuskwood was twice the size when I was a girl. The war burned the edges and the farms took the rest. The old trees in the middle still stand. Nobody cuts there. The Varr would not stand for it, and neither would I.
+- `topics·063f9d` trade: Half my timber comes out of the Tuskwood edge, and Old Tusk counts every log. Fair price, if you pay it to the Varr and not to a poacher.
+- `topics·e571e2`: Boar hides, bark, honey, mushrooms: the Tuskwood pays, if you go in with someone who knows it.
+- `topics·d0278d` kid: The Tuskwood has boars as big as a cart and a spider under a tree, and the Varr live there and they have tusks. Pip says he has been all the way in. Pip has not been all the way in.
+- `topics·102613` any: The Tuskwood is south-west, past the farms, where the Varr have their camp. Good wood, bad boars. Stay on the road and stay out after dark.
+- `topics·1df57f` watch: South is the Kingsroad, the farms either side of it, and then the coast road at the first milestone. Most who come up from the south are farmers and carters. The ones who are not usually come up from the coast road, and they come at dusk.
+- `topics·c26a4f`: Past the south farms the river runs down out of Dunmere and on to the jungle, they say. Nobody goes that way on purpose. The trouble that comes up from the south comes by the road.
+- `topics·4fc158` old: South was the way to market, when I was young. The coast road, and the fairs down on the coast. Then the raiders came and the fairs stopped. Now south is just the farms, and the river going away.
+- `topics·e4f9a8` trade: Most of what I sell comes up from the south: dye, salt fish, cloth off the coast road. When the road is bad, so is my shelf.
+- `topics·9165d7` any: South is the Kingsroad down past the farms to the coast road. And the river, past Dunmere, going down to wherever it goes. The Thornwild, people say. I have never been.
+- `topics·a3ab50` watch: The old kings ruled the Vale before the summoner wars, from a seat nobody can find now. They left us the Kingsroad, the toll house and the Law about who may raise a wall. The Watch-house was their toll house, which is why it has a cellar full of ledgers.
+- `topics·09ad78`: Kings who built for marching. That is all most people know of them. The road is straight because they did not care whose field it went through.
+- `topics·d3fcb0` temple: The old kings kept the Fourfold Law, or said they did. The last of them broke the second article, and bound more than four, and the summoner wars were what came of it. The temple remembers that, even if the town would rather not.
+- `topics·f89d2a` old: My grandmother said there was a king's stone at the head of the Kingsroad, with a crown cut in it, and the war broke it up for walls. The old kings were gone long before her. Nobody misses them. They taxed salt.
+- `topics·c84cc8` any: The old kings built the Kingsroad and the toll house and not much else that is still standing. The summoner wars finished them. Nobody in the Vale has wanted another since.
 - `topics·e80858` lines: I would not know about that. Ask someone who does.
 
 ### towns.js (1 lines)
@@ -6215,10 +8047,10 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `ui·9bce0e` hydrashore: The Burning Mere
 - `ui·c65c8e` titanseat: The Titan's Seat
 - `ui·214c33`: 800 26px ui-rounded,system-ui,sans-serif
-- `ui·8cca51`: <span>Rest to level up</span>
+- `ui·d4782b`: <span>Level up ready</span>
 - `ui·e1a5e6`: <span>Blade poisoned</span>
 
-### vfall.js (88 lines)
+### vfall.js (105 lines)
 - `vfall·505bdb` name: The Choir and the dead
 - `vfall·b5fdaa` name: Gharro and the Folly
 - `vfall·a183bf` name: Harron and the hum
@@ -6239,11 +8071,15 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `vfall·895645`: With Tally in the cells, the guild dues had stopped going east, and whatever answered at the bottom had less to count with.
 - `vfall·b6cc7e`: The dues had kept going east. Whatever was counting under the hill had been paid in full.
 - `vfall·14d427`: You had been down the War Shaft and come back. People remembered which way you had come out, and took it.
+- `vfall·4c6ada`: Osric Plumb knew which props carried the weight. He stood in the square and told people which streets to run down.
+- `vfall·43b93b`: Gharro's men had been taking props out where the rent was late. The streets that went first were the poor ones.
 - `vfall·f1702c`: Harron Ashlar was dead, and nobody else knew there was a door under his floor.
 - `vfall·bcad65`: The hum had had Harron for months. He did not hold the door. He opened it wider.
 - `vfall·ed953e`: Harron Ashlar held his door from the inside for as long as a man can hold anything.
 - `vfall·c04163`: Harron's notes on stone were still in a raider's camp, and the working under the tower had nobody minding it.
 - `vfall·2f5882`: Harron had seen enough of the long thread to know what was coming. He sent the Hollin carts down the west road the day before.
+- `vfall·059caf`: Edda Fenwick held the ward from the top of the stair for as long as she could, and that was most of the night.
+- `vfall·2e6a49`: The people Gharro sold the ward-book to were at the tower that night. They were not there to hold anything shut.
 - `vfall·bc5124`: Nobody had believed there was anything in the lake.
 - `vfall·2721cf`: The Dunmere bell rang from the Temple of the Four at the first of the water, and people climbed.
 - `vfall·5a0439`: The Dunmere bell was in Saltmarrow, ringing for somebody else. Nobody in the Vale heard anything until the water was at the door.
@@ -6251,6 +8087,11 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `vfall·3fb8d8`: Haskett's mill went first. Nobody had been listening to the race since Little Wat was put down.
 - `vfall·863495`: Everybody had seen your picture of the eye in Dunmere. When the lake came up, nobody stood about asking what it was.
 - `vfall·a74505`: Aldous took the Patience back and forth across the flood eleven times.
+- `vfall·07e300`: Aldous had the Patience tied at the low dock with a lantern in her bow. He took the low houses off their roofs one boatload at a time.
+- `vfall·44749e`: Gharro's dyke held for an hour and then went all at once, and everything behind it went with it.
+- `vfall·758139`: The low houses knew the '61 mark. They had their things on the top shelf and their boots by the door.
+- `vfall·0b7153`: Too much under it had already given way before the night came.
+- `vfall·41ec70`: Most of what held it together was still in place, and it held for the first hour.
 - `vfall·d9be31`: The Choir's business had been finished properly. The dead of that night stayed dead.
 - `vfall·41ce79`: What had gone wrong with the Choir had never been put right, and the dead of that night got up again.
 - `vfall·358309`: Gharro's men went through the houses before the people in them were out.
@@ -6278,10 +8119,12 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `vfall·d67a06` text: Dunmere rose in one night, without rain. The thing in the lake came up with it, and the water followed it into the Vale: over the mill, over the low fields, into Halwick to the eaves. In the days after, the Thornwild's green came up the river behind it and began to grow over everything the water had left standing.
 - `vfall·31eef1` omens: Dunmere is a hand higher than it was, and there has been no rain to speak of.
 - `vfall·10a86f`: Aldous has stopped putting his nets out on the north-west shore. He will not say why.
+- `vfall·49ce28` north: You went north, because it was the road out: through the North Gate and over the pass, and did not stop until the sea.
+- `vfall·86f9c7` west: You went under, because the hill was the only place the fire was not: down the War Shaft by Gharro's Folly, with the town burning over your head.
+- `vfall·84fb6d` south: You went south, the way the river goes: down past Dunmere on whatever would float, until the jungle closed over you.
 - `vfall·34d6fd` north: You went north, the way the Choir line had taken you: through the North Gate and over the pass, and did not stop until the sea.
 - `vfall·438f7f` west: You went under, the way the Folly had shown you: down the War Shaft, with the town coming apart over your head.
 - `vfall·3fa510` east: You went east, the way Harron's floor had taken you once already: through the door under the tower, into the ash.
-- `vfall·84fb6d` south: You went south, the way the river goes: down past Dunmere on whatever would float, until the jungle closed over you.
 - `vfall·cf3f41`: The Vale is lost, but most of its people got out.
 - `vfall·4ffafb`: The Vale is lost. Many got out. Not all.
 - `vfall·3d77db`: The Vale is lost, and a good many of its people with it.
@@ -6306,6 +8149,12 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `vfall·04cd2a`: Two days over the pass, and the sea below you.
 - `vfall·e224f7`: Light, a falling feeling, and then heat.
 - `vfall·8d14be`:  of the ruin
+- `vfall·42b410` name: The Vale's Troubles
+- `vfall·6851c5` 10: The Vale has more trouble than turnips, and four things keep coming up. Wick hears singing at the old graves after dark. Gharro's builder will not come down from the tower on the hill. Sister Maren has a jar for the hermit in the tower, and people say the hermit's floor hums. Widow Harrow says there is a drowned chapel under Dunmere. Any of them could be the one that matters.
+- `vfall·24b2df` 20: I have taken up one of the Vale's troubles. The others are still out there, and none of them is going to wait for me.
+- `vfall·fa05fc` 30: I saw one of the Vale's troubles through to its end. The Vale ought to be quieter for it. It is not.
+- `vfall·6c4974`: The Vale is gone: ${FALLS[f.line].title.toLowerCase()}. I got out, and there is no going back to the Vale as it was.
+- `vfall·f68045`: The Vale is gone.
 - `vfall·2b34a6` null: People are still coming in from the Vale, with what they could carry. ${FALLS[v.fall.line].title}, they say, and nobody wants to say more than that.
 
 ### work.js (130 lines)

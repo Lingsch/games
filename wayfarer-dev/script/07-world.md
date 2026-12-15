@@ -7,7 +7,7 @@ To rewrite: change the text after the colon and keep the tag in backticks. See 0
 ## Everything written here
 In the order it sits in the code, file by file.
 
-### data.js (649 lines)
+### data.js (702 lines)
 - `data·4e3bb1` d: Swords and knives.
 - `data·1a079c` perks: Third strike in a chain hits harder
 - `data·6468a1`: Power attacks can disarm
@@ -657,6 +657,59 @@ In the order it sits in the code, file by file.
 - `data·339d10` d: Stamp, and everything near you loses its feet.
 - `data·acd4c7` d: Cold poured outward. Whatever is wet near you is frozen where it stands.
 - `data·bc3f7b` n: Raider Turnkey
+- `data·6ff3ed` d: Fists, elbows and knees, when there is nothing in your hand.
+- `data·04a957` perks: Fists hit a third harder
+- `data·1dc504`: Power punches stagger
+- `data·245e1b`: Punches ignore a quarter of armour
+- `data·9d1804`: Every third punch knocks a foe flat
+- `data·c61ce1` d: Turning blows with nothing on: footwork, and knowing where the blade will be.
+- `data·b06f9f` perks: Unarmored defence a quarter higher
+- `data·a96c4f`: Move a twentieth faster with no armour on
+- `data·7d19a9`: A tenth chance to slip a blow with no armour on
+- `data·ea45cc`: Spells cost a tenth less with no armour on
+- `data·ab8634` d: Keeping your own gear whole: whetstones, armour kits, rivets and patience.
+- `data·dab794` perks: Kits mend a quarter more
+- `data·7ba914`: Gear wears a third slower
+- `data·64c449`: Either kit mends weapon and armour both
+- `data·0bbf47`: Gear wears half as fast
+- `data·cb06d0` d: Buying and selling: knowing what a thing is worth, and what the other one thinks it is worth.
+- `data·3e8649`: Sell stolen goods to any merchant
+- `data·9808c2`: A tenth more for what you sell
+- `data·4a8e5f`: Never pay much over the odds
+- `data·8f438e` d: The Varr tongue, the old Grael stone-speech, Sallow hand-sign, and the noises beasts make to each other.
+- `data·76bcf0` perks: Beasts that hear you speak are slower to attack
+- `data·2fc74c`: Varr, Grael and Sallow warm to you
+- `data·0f1ca5`: Beasts weaker than you leave you be
+- `data·4c93ea`: The dead and the spirits stop to listen
+- `data·e0a646` d: Up cliffs and steep ground that would turn back anyone else.
+- `data·b79dca` perks: Climbing tires you less
+- `data·e1845a`: Climb faster
+- `data·804896`: Climb nearly anything
+- `data·aeda11`: Climbing costs almost nothing
+- `data·b03340` d: Swimming, holding your breath, and diving for what the water keeps.
+- `data·ef1cb8` perks: Swim half again as fast
+- `data·519f0e`: Hold your breath twice as long
+- `data·2c8dc4`: Find more on the bottom
+- `data·37ee65`: Swimming does not tire you
+- `data·e0a086` d: Horses, and anything else that will carry you.
+- `data·063557` perks: Your mount is a tenth faster
+- `data·a119fd`: Your mount tires less
+- `data·cf366d`: Strike from the saddle with no penalty
+- `data·ac7c3b`: Your mount a fifth faster again
+- `data·882fa2` d: Sail, oar and tiller.
+- `data·00f633` perks: Turn the boat faster
+- `data·f020a6`: A tenth more speed from any wind
+- `data·f94755`: Sail into the wind with little loss
+- `data·f88882`: A fifth more speed again
+- `data·a4377e` d: Tracking, killing cleanly, and taking what a beast leaves.
+- `data·43a6a5` perks: More meat and hide from a kill
+- `data·946bae`: Beasts hit a tenth harder by you
+- `data·a7eabb`: Beasts do not notice you as far off
+- `data·4e8763`: Twice the meat and hide
+- `data·552ce9` d: Persuade, flatter, bribe and lie: how people feel about you, and what they will tell you.
+- `data·52d5ca` perks: People warm to you sooner
+- `data·b3237a`: Your lies are harder to see through
+- `data·40a986`: People tell you more
 
 ### lands.js (11 lines)
 - `lands·6ee8b9` north: The Salt Coast
