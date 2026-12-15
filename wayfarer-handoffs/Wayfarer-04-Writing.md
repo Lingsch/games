@@ -18,6 +18,15 @@ The [live script index](https://github.com/Lingsch/games/blob/main/wayfarer-dev/
 
 **Writing mandate.** Rewrite the prose and character voices throughout the game, starting with handwritten Halwick. Keep events, quest logic and player choices intact. Rework dialogue, narration, journal entries, books, gossip and recurring text. In generated scenes, vary what people know, want and are willing to admit. Read lines together across routes so speakers can disagree without sounding like the same writer delivering successive punchlines.
 
+### Marta | Second reading, 2026-12-15 CT
+
+Rod found the first pass too formal. The two Marta drafts below supersede her earlier samples for review only. Her expectation of being told off is proposed. No new story facts approved.
+
+- `topics.js` • `topics·62121b` • Marta, Wrong Cat history. “Oh, you want the cat story? Ask Wick. He tells it better than I do. Just don’t go repeating it to the Warden.” Keep the Wick and Warden leads. This version leaves the dispute implicit.
+- `lives2.js` • `4_marta.p` • Marta, familiar, The inn. “When I put up the sign for the Wrong Cat, I thought Ilse would come straight in here and give me hell for it. I wish she had. She hasn’t been through that door since.” Keep Wrong Cat and Ilse. Check the Warden keyword before implementation.
+
+Open story question for Writing: what did Marta think she and Ilse could laugh about together? Decide privately before rewriting the rest of the exchange. No plot change requested yet.
+
 ### Voice test | Draft only, no new canon
 
 Original tags in [02-the-vale.md](https://github.com/Lingsch/games/blob/a1d1d7d/wayfarer-dev/script/02-the-vale.md). Conditions and source references are in the continuity review below. Keep the existing buttons, keyword case and line order. No new mechanics or drink requirement.
@@ -99,5 +108,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-15 | Writing reviewed main `a1d1d7d` and art `50005b7` on `wayfarer-handoffs`. Ilse links the burial and renaming. Date and rank remain disputed. | Director reviews findings. Writing awaits direction on hearsay. |
 | 2026-12-15 | Recorded Rod’s handwritten opening and continuing story plan against main `a1d1d7d`. No game edits. | Writing traces one choice. Rod to clarify clocks and routes. |
 | 2026-12-15 | Rod confirmed one shared deadline, competing and combined disasters, and a complete prose overhaul. Seven draft lines checked against main `a1d1d7d` by source only. | Writing reviews the opening cast. Gameplay owns timing and collision behavior. |
+| 2026-12-15 | Rechecked Marta’s inn and name prompts. Second draft for review only. | Writing checks the reason for the rift before expanding the scene. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
