@@ -6,11 +6,33 @@
 
 ## Current status
 
-Vale opening and long-term consequences are the writing priority. See story direction below.
+Full prose and voice rewrite authorized as direction. First seven lines drafted for review. No production text changed.
 
 Wrong Cat continuity review complete on Build 16.5. The treatment and seeded example remain proposals.
 
 The [live script index](https://github.com/Lingsch/games/blob/main/wayfarer-dev/script/00-read-me.md) is the starting point for existing text. Use `02-the-vale.md` for Halwick and `03-north-salt-coast.md` for Saltmarrow. Verify conditions and outcomes in the source on main. Art previews can suggest ideas. Only established game text and accepted decisions establish canon.
+
+## Decisions | 2026-12-15 CT
+
+**Approved direction.** One shared 30-day deadline starts at the Vale’s fall. Visiting a region never pauses or restarts it. Unprevented regional catastrophes break loose at the deadline. Advancing disasters can fight each other or combine, with replayability a primary goal. Gameplay owns implementation. The current clocks below still differ. No collision rules were implemented or tested here.
+
+**Writing mandate.** Rewrite the prose and character voices throughout the game, starting with handwritten Halwick. Keep events, quest logic and player choices intact. Rework dialogue, narration, journal entries, books, gossip and recurring text. In generated scenes, vary what people know, want and are willing to admit. Read lines together across routes so speakers can disagree without sounding like the same writer delivering successive punchlines.
+
+### Voice test | Draft only, no new canon
+
+Original tags in [02-the-vale.md](https://github.com/Lingsch/games/blob/a1d1d7d/wayfarer-dev/script/02-the-vale.md). Conditions and source references are in the continuity review below. Keep the existing buttons, keyword case and line order. No new mechanics or drink requirement.
+
+| Source and tag | Speaker and condition | Proposed text | Keyword or purpose |
+|---|---|---|---|
+| topics.js `topics·62121b` | Marta, inn history | I named it. The Warden could tell you why, but she won’t, and neither will I. Go on, ask Wick. I like his version better. I wish it were true. | Wrong Cat, Warden, Wick. Deflect without disclosing regret. |
+| lives2.js `4_marta.p` | Marta, familiar | The Wrong Cat’s mine. I named it after something the Warden would sooner forget. She hasn’t been in since. I’d change the name tomorrow if I thought she’d come back. | The inn, Wrong Cat, Warden. Let regret surface here. |
+| people.js `people·418832` | Wick, direct answer 1 | Well, the Warden’s cat was grey. So was the one I buried. I gave it a lovely service. | The wrong cat, Warden. Let Wick defend the care he took. |
+| people.js `people·3fbe4d` | Wick, direct answer 2 | Hers came home that evening. Nobody ever came looking for the one I buried. | Keep the owner unknown. |
+| lives2.js `4_wick.d` | Wick, friend | I buried the wrong cat once. They still bring it up. I don’t mind. Say you met me coming out of the graveyard with a shovel. Would you sooner ask me about the cat or who I’d buried that morning? | The graves, cat. Reveal why he allows the joke. |
+| people.js `people·94f968` | Ilse, direct answer 1 | Yes, Wick buried the wrong cat. Mine slept through the whole service on top of the wall. | Wick and the cat. Correct the record. |
+| people.js `people·8b5a94` | Ilse, direct answer 2 | Then Marta changed the name of the inn. I haven’t set foot in there since. | Inn. End the subject without explaining her motive. |
+
+**Next.** Writing reviews the opening conversations together, including repeat visits and who can know what. Keep the current escape routing pending a separate decision. Gameplay and Director should account for the shared deadline and both collision outcomes. Which circumstances produce each outcome remains open.
 
 ## Story direction | 2026-12-15 CT
 
@@ -20,7 +42,7 @@ The [live script index](https://github.com/Lingsch/games/blob/main/wayfarer-dev/
 
 **Proposed writing method.** For each opening choice record who knows, what changes in their life, how the news travels, and one later choice that becomes possible or harder. Follow the consequences even when the original witness dies. For example, if the Choir rises and the Shrine Road lamps helped someone escape, that survivor might later insist on lighting a refugee route despite the risk of revealing it. Require a plausible witness. This later scene is a proposal.
 
-**Open decisions.** Is the thirty-day deadline shared from escape, or can visits restart it? Should the disaster determine the destination directly? Writing next maps the Shrine Road choice through the four possible falls, including cases where it has no effect on the escape. Preserve the Wrong Cat review below as a local example.
+The shared deadline is settled above. The Shrine Road consequence study remains proposed.
 
 ## Halwick, the Vale | The Wrong Cat | 2026-12-15 CT
 
@@ -58,7 +80,7 @@ Maintain dated, sourced entries below or in `wayfarer-handoffs/writing/` on the 
 
 ## Text delivery
 
-1. Preserve the existing character voice, regional vocabulary and keyword system. Check the journal, gossip, earlier choices and alternate outcomes for contradictions.
+1. Rebuild each voice around the speaker’s circumstances. Preserve established facts, regional terms and the keyword system. Check the journal, gossip, earlier choices and alternate outcomes for contradictions.
 2. Copy exact backtick IDs and preserve every placeholder, including `${...}` and `{...}`. Keep edits in a tagged draft. Use the script index’s CUT convention only for intentional removals. Avoid silently replacing generated files.
 3. For each proposed change supply the source file, tag, speaker, condition, proposed text, affected keywords and expected result. For new quests add prerequisites, stages, branches, failure paths, journal entries, reward intent and unresolved decisions.
 4. Give accepted text to Gameplay for implementation and script regeneration. Verify the resulting line against the new live script before marking it released. Useful checks include `saycheck.mjs`, `t181_highlight.json`, `t186_topics.json` and `t193_talk_salt_iron.json` in `wayfarer-dev/`.
@@ -76,5 +98,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-15 | Three verified Vale references recorded | Writing checks the Warden’s account |
 | 2026-12-15 | Writing reviewed main `a1d1d7d` and art `50005b7` on `wayfarer-handoffs`. Ilse links the burial and renaming. Date and rank remain disputed. | Director reviews findings. Writing awaits direction on hearsay. |
 | 2026-12-15 | Recorded Rod’s handwritten opening and continuing story plan against main `a1d1d7d`. No game edits. | Writing traces one choice. Rod to clarify clocks and routes. |
+| 2026-12-15 | Rod confirmed one shared deadline, competing and combined disasters, and a complete prose overhaul. Seven draft lines checked against main `a1d1d7d` by source only. | Writing reviews the opening cast. Gameplay owns timing and collision behavior. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
