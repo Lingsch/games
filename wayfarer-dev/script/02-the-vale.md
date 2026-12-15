@@ -2926,8 +2926,15 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `archery·c89e58`: You pull ${n === 1 ? 'an arrow' : n + ' arrows'} out of the straw.
 - `archery·203c74`: Six arrows, from the peg.
 
-### art.js (1 lines)
+### art.js (3 lines)
 - `art·2e8963`: s turn every frame; the drawn wheel
+- `art·9c35d4`: void main(){
+- `art·143f64`: void main(){
+        if (vW.y>.025 && ((cameraPosition.z>${cz.toFixed(2)} && vW.z>${front.toFixed(2)}) ||
+          (cameraPosition.z< -${cz.toFixed(2)} && vW.z< -${back.toFixed(2)}) ||
+          (cameraPosition.x>${cx.toFixed(2)} && vW.x>${side.toFixed(2)}) ||
+          (cameraPosition.x< -${cx.toFixed(2)} && vW.x< -${side.toFixed(2)}))) discard;
+      
 
 ### artfx.js (22 lines)
 - `artfx·8cc562`: Naphtha Bolt
@@ -5973,7 +5980,21 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `mylife·cb5179`: You look at the sky like a herder does, before you look at anything else.
 - `mylife·5b22d0`: You carry yourself like someone who has killed something bigger than a wolf.
 
-### news.js (171 lines)
+### news.js (185 lines)
+- `news·794bb2`: Music for the Far Lands
+- `news·cb3c5d`: Every kind of far land now has its own piece, each built on the Call in its own way, with a quieter version for the night.
+- `news·8b96d1`: Listen for a harvest dance in the Golden Shires, harp and sunken bells in the Drowned Isles, a lonely harmonica in the Canyon Frontier, clockwork in the Machine Wastes and a street band in the Thousand Markets.
+- `news·516049`: Further out: log drums in the Deep Jungle, fiddle and drums in a driving seven in the Fire Lands, horn calls echoing in the High Peaks, a giant's tread with a small whistle answering in Giant Country, and a ghostly waltz in the Dead Marches.
+- `news·2d7d68`: The Makers' ground has music of its own, with the Call on horns as on the title screen.
+- `news·d29d4d`: Three doors in Halwick
+- `news·a448b4`: Follow the route pins on the Watch-House wall, walk the red aisle beneath the rose window at the Temple of the Four, and visit the brass-trimmed counters at Mott & Nephew.
+- `news·7c2285`: The evidence chest now stands beside the bunks. The alms box sits clear of the nearest statue.
+- `news·3a2971`: In Halwick, look for the wheel and hanging order tags behind the anvil. Hetta’s chest now stands against the east wall, clear of her bed. Find her working outside during the day.
+- `news·1b8133`: Odda’s General Goods
+- `news·f4d67c`: In Halwick, look for the brass scales and bins of fruit on Odda’s counter. Cloth, pottery and drying herbs line the back wall. Two containers have moved clear of her bed.
+- `news·c88a3d`: The streets of Halwick
+- `news·817dbc`: Look for the clock at Hobb’s Workshop and the produce stalls at Odda’s. Nine Halwick storefronts have new details, and lanterns light the street after dark.
+- `news·748622`: Step inside The Wrong Cat to see the new bar, curtained beds and hearth. One table has moved to give the first bed more room.
 - `news·9c8e3d`: The soundtrack
 - `news·d433b4`: Wayfarer has music. Every land has its own piece, and all of them grow from one short tune, the Call: up, up again, and a step down. You hear it first on the title screen as a horn call. Listen for it in every land.
 - `news·f442fd`: The Vale is a jig for whistle and fiddle. The Salt Coast is a sea song for accordion, low whistle and the men of the docks. The Thornwild has marimba, log drums and pan pipes. The Red Reach is a tune whistled over a galloping guitar. The Cinderlands have war drums, horns and a chant.

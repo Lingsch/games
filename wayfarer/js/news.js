@@ -2,6 +2,12 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 16.11', 'Music for the Far Lands', [
+    'Every kind of far land now has its own piece, each built on the Call in its own way, with a quieter version for the night.',
+    'Listen for a harvest dance in the Golden Shires, harp and sunken bells in the Drowned Isles, a lonely harmonica in the Canyon Frontier, clockwork in the Machine Wastes and a street band in the Thousand Markets.',
+    'Further out: log drums in the Deep Jungle, fiddle and drums in a driving seven in the Fire Lands, horn calls echoing in the High Peaks, a giant\'s tread with a small whistle answering in Giant Country, and a ghostly waltz in the Dead Marches.',
+    'The Makers\' ground has music of its own, with the Call on horns as on the title screen.'
+  ]],
   ['Build 16.10', 'Three doors in Halwick', [
     'Follow the route pins on the Watch-House wall, walk the red aisle beneath the rose window at the Temple of the Four, and visit the brass-trimmed counters at Mott & Nephew.',
     'The evidence chest now stands beside the bunks. The alms box sits clear of the nearest statue.',
