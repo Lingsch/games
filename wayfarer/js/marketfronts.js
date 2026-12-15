@@ -3,15 +3,18 @@ import * as THREE from './three.js';
 // Each tile of the contact sheet is sampled from the near model at ground level.
 // [tile number, local Z]. The atlas is requested once, on the first visit.
 const tiles = {"inn": [0, 7.01], "temple": [1, 9.13], "bank": [2, 6.7], "store": [3, 6.6], "smithy": [4, 6.13], "watch": [5, 6.12], "registrar": [6, 6.03], "tanner": [7, 6.33], "hobb": [8, 5.98]};
-let contact;
+const homes = {houseB:[0,5.27], houseB2:[1,3.89], houseC:[2,4.07]};
+const sheets = {};
 function shadow(key) {
+  const sheet = homes[key] ? 'homes' : 'contact';
+  let contact = sheets[sheet];
   if (!contact) {
-    const url = new URL('../art/halwick/contact.png',import.meta.url).href;
+    const url = new URL('../art/halwick/'+sheet+'.png',import.meta.url).href;
     const map = new THREE.TextureLoader().load(url, () => { contact.visible = true; });
-    contact = new THREE.MeshBasicMaterial({ alphaMap:map, color:0x17122b,
+    contact = sheets[sheet] = new THREE.MeshBasicMaterial({ alphaMap:map, color:0x17122b,
       transparent:true, visible:false, opacity:.85, depthWrite:false });
   }
-  const [i,z] = tiles[key];
+  const [i,z] = homes[key] || tiles[key];
   const geo = new THREE.PlaneGeometry(13,6).rotateX(-Math.PI/2);
   const uv = geo.attributes.uv;
   for (let n=0; n<uv.count; n++)
@@ -23,6 +26,9 @@ function shadow(key) {
 
 // Solid parts of the market displays. Leave the doorway free.
 const fronts = {
+  houseB:[[-3.58,-1.33,4.87,5.66],[1.6,3.58,4.87,5.66]],
+  houseB2:[[-3.16,-1.48,3.76,4.44],[1.23,1.58,3.95,4.25],[1.91,2.72,3.69,4.51]],
+  houseC:[[-2.69,-1.94,3.73,4.46],[1.18,3.22,3.76,4.44]],
   inn:[[-5.62,-1.52,6.55,7.58],[1.72,4.75,6.24,7.63],[4.75,5.62,6.9,7.63]],
   temple:[[-5.08,-1.13,8.48,9.57],[1.13,5.08,8.48,9.57]],
   bank:[[-4.7,-1.25,6.32,7.12],[1.21,4.7,6.2,7.12]],
@@ -36,6 +42,7 @@ const fronts = {
 // Centers just outside the glass in building-local coordinates.
 // Share the existing night fade and three-light limit with the street lamps.
 const glass = {
+  houseB:[[-1.437,1.88,5.257]], houseB2:[[1.406,1.88,4.097]], houseC:[[1.315,1.88,4.097]],
   inn:[[-1.46,2.53,7.09],[1.46,2.53,7.09]],
   temple:[[-2.4,2.15,9.59],[2.4,2.15,9.59]],
   store:[[-1.53,2.55,6.62],[1.53,2.55,6.62]],
@@ -51,7 +58,7 @@ export function marketFront(parent) {
     const dx = (l+r)/2, dz = (a+f)/2;
     return cell.col.add({ x: x+dx*c+dz*s, z: z-dx*s+dz*c, yaw, hw:(r-l)/2, hd:(f-a)/2, low:true, off:true });
   });
-  const strength = {inn:.49, store:.43, temple:.68, smithy:.78, watch:.8, hobb:.86}[b.key];
+  const strength = {houseB:.42, houseB2:.39, houseC:.41, inn:.49, store:.43, temple:.68, smithy:.78, watch:.8, hobb:.86}[b.key];
   const lamps=(glass[b.key] || []).map(([dx,dy,dz])=>({
     x:x+dx*c+dz*s, y:holder.position.y+dy, z:z-dx*s+dz*c, strength, on:false
   }));
