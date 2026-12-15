@@ -5903,6 +5903,10 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `mayhem·b72fc5`: Attack throws it. It goes off where it lands, or when fire reaches it: a torch swing, a fire spell on the grass, a burning arrow. Do not be standing next to it.
 - `mayhem·93b7cd`: Hot air off the fire. The glider lifts.
 
+### music.js (2 lines)
+- `music·a1a671`: s piece in at once. Night gets each land
+- `music·1c493c`: s buttons wakes the sound too (the game
+
 ### mylife.js (64 lines)
 - `mylife·eb59ae`: A fire, when you were small
 - `mylife·96510e`: A childhood on the water
@@ -5969,7 +5973,15 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `mylife·cb5179`: You look at the sky like a herder does, before you look at anything else.
 - `mylife·5b22d0`: You carry yourself like someone who has killed something bigger than a wolf.
 
-### news.js (163 lines)
+### news.js (171 lines)
+- `news·9c8e3d`: The soundtrack
+- `news·d433b4`: Wayfarer has music. Every land has its own piece, and all of them grow from one short tune, the Call: up, up again, and a step down. You hear it first on the title screen as a horn call. Listen for it in every land.
+- `news·f442fd`: The Vale is a jig for whistle and fiddle. The Salt Coast is a sea song for accordion, low whistle and the men of the docks. The Thornwild has marimba, log drums and pan pipes. The Red Reach is a tune whistled over a galloping guitar. The Cinderlands have war drums, horns and a chant.
+- `news·269440`: Each land has a quieter night version, and indoors you hear it softly. If the Vale falls, it has a lament of its own.
+- `news·4cd04d`: Dungeons and caves have slow music in the style of the land above them. Fights have battle music, with a short fanfare when you win. Finishing a quest and rising a level have fanfares too.
+- `news·9fe05b`: On a boat you hear the sea music and three shanties in turn.
+- `news·f2cf53`: The music comes and goes, like weather: a piece plays, then there is quiet for a minute or three. The Far Lands use the music of the land they are most like until their own pieces are done.
+- `news·26dd58`: Settings: Music volume, under Music. All of it is made here in code, with no recorded instruments.
 - `news·3ebae9`: A morning in Saltmarrow
 - `news·2259ff`: Look for the citrus stall outside the Admiralty, the bells at the Chapel of the Tides and the letter waiting under the roses. Fourteen Saltmarrow streets and doorways have new details.
 - `news·f6fe65`: Open System, then Character gallery, to see the Quay Courier. Human travellers with modelled people can also turn on Quay Courier in System. Switch it off to return to your usual appearance.

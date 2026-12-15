@@ -2,6 +2,15 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 16.6', 'The soundtrack', [
+    'Wayfarer has music. Every land has its own piece, and all of them grow from one short tune, the Call: up, up again, and a step down. You hear it first on the title screen as a horn call. Listen for it in every land.',
+    'The Vale is a jig for whistle and fiddle. The Salt Coast is a sea song for accordion, low whistle and the men of the docks. The Thornwild has marimba, log drums and pan pipes. The Red Reach is a tune whistled over a galloping guitar. The Cinderlands have war drums, horns and a chant.',
+    'Each land has a quieter night version, and indoors you hear it softly. If the Vale falls, it has a lament of its own.',
+    'Dungeons and caves have slow music in the style of the land above them. Fights have battle music, with a short fanfare when you win. Finishing a quest and rising a level have fanfares too.',
+    'On a boat you hear the sea music and three shanties in turn.',
+    'The music comes and goes, like weather: a piece plays, then there is quiet for a minute or three. The Far Lands use the music of the land they are most like until their own pieces are done.',
+    'Settings: Music volume, under Music. All of it is made here in code, with no recorded instruments.'
+  ]],
   ['Build 16.5', 'A morning in Saltmarrow', [
     'Look for the citrus stall outside the Admiralty, the bells at the Chapel of the Tides and the letter waiting under the roses. Fourteen Saltmarrow streets and doorways have new details.',
     'Open System, then Character gallery, to see the Quay Courier. Human travellers with modelled people can also turn on Quay Courier in System. Switch it off to return to your usual appearance.',
