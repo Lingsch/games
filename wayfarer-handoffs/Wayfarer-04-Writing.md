@@ -6,21 +6,43 @@
 
 ## Current status
 
+Wrong Cat continuity review complete on Build 16.5. The treatment and seeded example remain proposals.
+
 The [live script index](https://github.com/Lingsch/games/blob/main/wayfarer-dev/script/00-read-me.md) is the starting point for existing text. Use `02-the-vale.md` for Halwick and `03-north-salt-coast.md` for Saltmarrow. Verify conditions and outcomes in the source on main. Art previews can suggest ideas. Only established game text and accepted decisions establish canon.
 
-## First assignment • The Wrong Cat
+## Halwick, the Vale | The Wrong Cat | 2026-12-15 CT
 
-| Source in 02-the-vale.md | Established fact | Continuity question |
+**Ready for Director review.** Checked all 32 indexed script files and production source on `main` at [a1d1d7d](https://github.com/Lingsch/games/tree/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer-dev/script). Source review only. No dialogue, gameplay, art or release changes.
+
+### Established in the game
+
+The story ties Wick’s burial to the inn’s name. Ilse recounts both in a single answer. Marta explicitly directs questions about the name to Wick and disputes his telling. Nobody gives a complete, agreed account of the night.
+
+| Speaker | What the player can learn | Evidence |
 |---|---|---|
-| Marta Vane, `4_marta.p` | The inn’s name refers to a story the Warden would rather forget. Marta regrets the fallout. | Does another line explain why the Warden stopped visiting? |
-| Wick Tallow, `4_wick.d` | Wick once buried the wrong cat and townspeople still joke about it. | Is that burial explicitly linked to the name? |
-| Old Hobb Allhands, `4_hobb.h` | Hobb describes himself as a general tradesman. | Does the clockwork display imply an unsupported job change? |
+| Marta Vane | She owns Halwick’s only inn and named it for a story Ilse would rather forget. She regrets losing Ilse as a visitor. Asked about the name, she says only the two of them know why and calls Wick’s version wrong and funnier. Her friend line concerns keeping confidences. | `4_marta.h`, `4_marta.p`, `4_marta.d`, `topics·62121b` in [lives2.js 15](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/lives2.js#L15), [people.js 32-33](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/people.js#L32-L33) and [topics.js 32](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/topics.js#L32) |
+| Wick Tallow | The gravedigger gave a grey cat a service. He says Ilse’s grey cat returned that evening and nobody claimed the buried one. To a friend he explains why he accepts the laughter. It spares people from thinking about his usual work. | `people·418832`, `people·3fbe4d`, `4_wick.d` in [people.js 54-55](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/people.js#L54-L55) and [lives2.js 23](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/lives2.js#L23) |
+| Warden Ilse | Under “Wick and the cat” she says her own cat slept on the wall throughout the burial. She follows with “The inn renamed itself. I have not been in since.” This confirms the absence. She gives no fuller motive. She has been Warden eleven years. | `people·94f968`, `people·8b5a94`, `4_ilse.p` in [people.js 11-13](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/people.js#L11-L13) and [lives2.js 9](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/lives2.js#L9) |
 
-Search the full script and source before connecting the two cat stories. Treat a possible connection as a theory until verified. Preserve the difference between a stranger’s knowledge and what a friend learns. Return evidence, uncertainty and one recommended treatment. Send naming conflicts to Art and any implementation concerns to Gameplay.
+**Access matters.** Wick’s “The wrong cat” and Ilse’s “Wick and the cat” have no friendship requirement ([screens.js 145-153](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/screens.js#L145-L153), [quests.js 25](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/quests.js#L25)). The separate life stories normally progress from stranger to familiar at 55 disposition and friend at 72, subject to conversation state ([lives.js 275-283](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/lives.js#L275-L283)). Keep Marta’s regret and Wick’s private explanation at their respective depths. The capitalized `Wrong Cat` keyword and the inn’s history both use `wrongcat`. Marta and Wick have personal answers. Ilse uses the Watch pool on this route, distinct from her direct answer ([topics.js 248-253](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/topics.js#L248-L253), [talk4.js 91](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/talk4.js#L91), [talkview.js 62](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/talkview.js#L62)). Do not merge these routes during rewriting.
+
+### Accounts, gossip and open questions
+
+- Wick places a cat in the Copper Kettle cellar twenty years ago and calls Ilse a sergeant. An older voice remembers a captain and ale. Marta says she has run the inn nineteen years. Did she name it before taking over, or are the dates approximate? Neither rank nor the sequence is settled. The owner of the buried cat is unknown. See `topics·88560e`, `topics·5c6c5f`, `topics·de453f` in [topics.js 32](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/topics.js#L32) and [topics.js 148](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/topics.js#L148).
+- The Watch reports disagreement. A child guesses at a bite. A trader attributes spite to Marta. Street banter spreads the joke. The ballad says the Watch brought a cat of the right colour and the inn kept the name. The Deputy’s Handbook warns against mentioning the cat. These are in-world sources. None establishes a bite, a deliberate insult or who handed Wick the animal. See [life.js 15](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/life.js#L15), [data.js 248](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/data.js#L248), [data.js 256](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/data.js#L256) and [the Vale accounts](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer-dev/script/02-the-vale.md#L7628-L7639).
+- The inn and cellar have separate place entries. The cellar journal, Watch outcome, well, repairs and fall of the Vale concern the site. No naming resolution found in those branches. The Salt Coast also offers the name for a ship. See [talk3.js 23-30](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/talk3.js#L23-L30), [quests.js 254-259](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/quests.js#L254-L259), [lines.js 69-114](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/lines.js#L69-L114), [vfall.js 64](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/vfall.js#L64) and [saltwar.js 70-75](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/saltwar.js#L70-L75).
+
+### Proposed treatment only
+
+Keep the disagreement. Give the player the joke early and let friendship change how they hear it. Leave the precise night unresolved unless Rod chooses a definitive account. For Art, the [two-cat study on wayfarer-art](https://github.com/Lingsch/games/blob/50005b78fafb3118de69fc542af15d5f411a3d14/wayfarer/art/studies/halwick/README.md) fits. Keep “The Wrong Cat” and “Hobb’s Workshop” on signs. Clockwork can be a display. Hobb describes himself as a generalist, with no established clockmaker title (`4_hobb.h`, [lives2.js 20](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/lives2.js#L20), [places.js 210-224](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/places.js#L210-L224)). No naming blocker found in the study descriptions.
+
+Rod’s long-term direction is a broad rewrite and thousands of characters whose seeded backgrounds affect one another. **Proposed pilot** for the existing [seeded lives and pinned stories](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/lives.js#L243-L256) follows one shared event through two neighbours. A regular repeats Wick’s joke to a new acquaintance. If the regular later learns why Wick laughs along, they stop passing it on. The acquaintance remembers the earlier telling and can ask why it stopped. Keep each person’s knowledge tied to what they heard. Never generate a witness who resolves the burial by accident. No such behaviour is claimed as live.
+
+**Next step.** Director carries the naming clearance to review. Writing’s next decision with Rod is whether the date and rank differences should remain deliberate hearsay before drafting a tagged rewrite. No Gameplay change requested.
 
 ## Living world bible
 
-Maintain dated, sourced entries below or in `wayfarer-handoffs/writing/` on the handoff branch. Record region, person or faction, fact, source tag, trust or quest condition and status. Keep proposed lore separate. Start with the three entries above and add approved decisions as they arrive.
+Maintain dated, sourced entries below or in `wayfarer-handoffs/writing/` on the handoff branch. Record region, person or faction, fact, source tag, trust or quest condition and status. Keep proposed lore separate. Add approved decisions as they arrive.
 
 ## Text delivery
 
@@ -40,5 +62,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | Central date | Evidence and status | Next owner and action |
 |---|---|---|
 | 2026-12-15 | Three verified Vale references recorded | Writing checks the Warden’s account |
+| 2026-12-15 | Writing reviewed main `a1d1d7d` and art `50005b7` on `wayfarer-handoffs`. Ilse links the burial and renaming. Date and rank remain disputed. | Director reviews findings. Writing awaits direction on hearsay. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
