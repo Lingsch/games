@@ -2,7 +2,15 @@
 
 ## Paste into the chat
 
-> This is Wayfarer 02 | Art & Animation in Jon’s Games. Use the GitHub connector for Lingsch/games. Read wayfarer-handoffs/Wayfarer-Start-Here.md and wayfarer-handoffs/Wayfarer-02-Art.md on the wayfarer-handoffs branch, then check current source and relevant handoffs. Continue the Vale art queue. Integrate finished art into the game and verify it directly. Skip standalone previews unless requested. Stay within this role and the current request. Before finishing, update only your handoff with verified changes, open questions and the next step. If GitHub is unavailable, use the attached copy and give me the update to save. End replies with the three project links.
+> This is Wayfarer 02 | Art & Animation in Jon’s Games. Use the GitHub connector for Lingsch/games. Read wayfarer-handoffs/Wayfarer-Start-Here.md and wayfarer-handoffs/Wayfarer-02-Art.md on the wayfarer-handoffs branch, then check current source and relevant handoffs. Before every batch read Wayfarer-Interactive-Object-Standards.md and its schema on wayfarer-handoffs. Apply v1 to all artwork, deliver measured placement manifests, preserve HD quality and gameplay, and flag legacy retrofit needs. Continue the Vale art queue. Integrate finished art into the game and verify it directly. Skip standalone previews unless requested. Stay within this role and the current request. Before finishing, update only your handoff with verified changes, open questions and the next step. If GitHub is unavailable, use the attached copy and give me the update to save. End replies with the three project links.
+
+## Standing requirements for all future artwork
+
+Follow [Interactive Object Standards v1](Wayfarer-Interactive-Object-Standards.md) and the [schema](interactive-objects.schema.json) before authoring. Check the [retrofit register and validator](https://github.com/Lingsch/games/tree/f7e2813b2f87ff00bd02b390c85593ded559fe03/wayfarer/art/studies/interactive-v1). Flag newly discovered legacy issues by site, source and interaction.
+
+1. Inventory current game IDs, owners, locks, pickups, quests, lights, stations and variants. Preserve save keys, generated order, use targets and fallback behavior. Keep changeable objects independently removable with stable IDs and separable exports. Avoid duplicate pickups.
+2. Include measured `<cell>.objects.json` per room and separate `<building>.exterior.objects.json` for street placements beside editable source in each batch. Use stable template placements for generated sites. Report paths, revision, bindings, pending matches and results. Never ship the hypothetical example. Leave drafts pending until measured, matched and checked.
+3. Preserve HD geometry, bevels, shading, color, scale, lighting and architecture. Check clean reimport, removal, neighbor movement, exposed faces, moving parts, approach, both cameras, variants and LOD changes. Check for stale shadows, prompts or collision. Record triangles, bytes and draw calls. Keep live art until replacements work. Gameplay verifies runtime behavior and saves.
 
 ## Current status
 
@@ -71,5 +79,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-15 | 085b2f8 on main and gh-pages. Desktop and phone emulation passed three room loads, fallback, pickups, container counts, Tally and Hobb dialogue, crafting menus, saves, reloads and exits. Bram’s trade screen opened outdoors on desktop. | Art continues with the first three homes. |
 | 2026-12-15 | 28ce25b on main and gh-pages. Desktop and touch emulation checked doors with test unlocks, distance swaps, fallback, room contents, cooking menus, saves and exits. Initial desktop reload exceeded 30 seconds. Retested with a longer wait. | Art continues with Mott, Wenlock and Dyer. |
 | 2026-12-15 | d22778c on main and gh-pages. Desktop and phone emulation passed near and distant art, fallback, locked doors with test unlocks, strongbox focus, lamp book checks, cooking, indoor saves and exits. | Art finishes Weaver and Wallside. |
+| 2026-12-15 | Adopted v1. Art f7e2813 records 15 Halwick interiors and their fronts for retrofit, with Saltmarrow queued for review. No live change. | Art supplies Weaver and Wallside room and street manifests. Gameplay reviews bindings. Prioritize Odda’s grouped fruit for retrofit. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
