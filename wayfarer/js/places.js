@@ -478,7 +478,7 @@ export function buildInterior(key) {
   }
   const b = BUILDINGS[key], kind = ROOMS[b.kind] ? b.kind : 'house', R = ROOMS[kind], c = newCell('in_' + key, b.name), w = R.w, d = R.d, ow = b.owner, rng = mulberry32(strSeed(key)); c.gb = new GB(); room(c, w, d, R); c.owner = ow; c.b = b; c.kind = kind;
   // Modelled interiors keep their interactive furniture in a separate batch.
-  if (['watch', 'temple', 'bank', 'registrar', 'tanner', 'hobb', 'houseB', 'houseB2', 'houseC'].includes(key)) {
+  if (['watch', 'temple', 'bank', 'registrar', 'tanner', 'hobb', 'houseB', 'houseB2', 'houseC', 'houseD', 'wenlock', 'houseE'].includes(key)) {
     c.roomBase = c.gb.mesh(M.worldIn);
     c.group.add(c.roomBase);
     c.gb = new GB();
@@ -490,8 +490,8 @@ export function buildInterior(key) {
     cont('cupboard', 'cupboard', -L - .5, T + 1.6, -Math.PI / 2); cont('drawers', 'drawers', L + 2.4, T + .4, 0); cont('chest', 'chest', -L - .8, d / 2 - 1, -Math.PI / 2, { lock: 1 + (strSeed(key) % 2) }); cont('barrel', 'barrel', L + .6, d / 2 - .8, 0);
     if (kind === 'school') { for (let i = 0; i < 4; i++) fur(c, P.desk, -1.5 + (i % 2) * 3, 1 + Math.floor(i / 2) * 1.6, Math.PI, .5); fur(c, g => { g.box(2.6, 1.4, .08, { p: [0, 1.7, 0], col: 0x2a3a34 }); g.box(2.8, .1, .12, { p: [0, .98, 0], col: DARKW }); }, 2.2, T + .1, 0, 0); placeItem(c, 'b_peoples', -1.5, .84, 1, { owner: ow }); }
     if (kind === 'granny') { fur(c, P.alch, -L - 1.2, 1.5, -Math.PI / 2, { hw: .8, hd: .45 }); c.objs.push({ kind: 'station', st: 'alch', x: -L - 1.9, y: 0, z: 1.5, r: 1.8, name: 'Alchemy Table', owner: ow }); cont('cupboard', 'alch', L + .5, 1.6, Math.PI / 2, { name: 'Herb Cupboard' }); placeItem(c, 'sb_alchemy', -L - 1.2, .86, 1.2, { owner: ow }); placeItem(c, 'p_charm', -L - 1.2, .86, 1.9, { owner: ow }); }
-    if (key === 'wenlock') { fur(c, g => P.shelf(g), L + 3.9, T + .22, 0, { hw: .7, hd: .2 }); placeItem(c, 'b_lamp', w * .18, .84, .7, { owner: ow }); placeItem(c, 'sb_lamp', L + 2.4, .9, T + .4, { owner: ow }); }
-    if (key === 'houseC') placeItem(c, 'x_ledger', w * .18, .84, .1, { owner: ow }); if (key === 'houseD') cont('chest', 'chestGood', L + .8, d / 2 - 1, Math.PI / 2, { lock: 3, name: "Mott's Strongbox", items: [['k_bank', 1]] });
+    if (key === 'wenlock') { fur(c, g => P.shelf(g), 1.9, T + .22, 0, { hw: .7, hd: .2 }); placeItem(c, 'b_lamp', w * .18, .84, .7, { owner: ow }); placeItem(c, 'sb_lamp', L + 2.4, .9, T + .4, { owner: ow }); }
+    if (key === 'houseC') placeItem(c, 'x_ledger', w * .18, .84, .1, { owner: ow }); if (key === 'houseD') cont('chest', 'chestGood', L + 2, d / 2 - 1, Math.PI / 2, { lock: 3, name: "Mott's Strongbox", items: [['k_bank', 1]] });
     if (key === 'houseB2') { placeItem(c, 'x_dice', w * .18, .84, .7, { owner: ow }); placeItem(c, 'f_ale', w * .18 + .4, .84, .2, { owner: ow }); } if (key === 'cotD') { placeItem(c, 'x_necklace', L + 2.4, .9, T + .4, {}); placeItem(c, 'b_wars', w * .18, .84, .6, {}); placeItem(c, 'x_tag', w * .18 - .4, .84, .22, {});
       // benches Old Hobb will build in once the place is yours: there from the start, shown when paid for
       const ups = [['cotAlch', P.alch, -L - .5, .6, -Math.PI / 2, { kind: 'station', st: 'alch', x: -L - 1.3, y: 0, z: .6, r: 1.8, name: 'Alchemy Table' }], ['cotRune', P.runebench, L + .5, .7, Math.PI / 2, { kind: 'station', st: 'rune', x: L + 1.3, y: 0, z: .7, r: 1.8, name: 'Rune Bench' }]].map(([f, fn, x, z, ry, ob]) => { const g2 = new GB(); g2.push(x, 0, z, ry); fn(g2); g2.pop(); const mesh = g2.mesh(M.worldIn); mesh.visible = false; c.group.add(mesh); ob.gone = true; c.objs.push(ob); return { f, mesh, ob, col: { x, z, hw: .8, hd: .45, yaw: ry, low: true }, on: false }; });

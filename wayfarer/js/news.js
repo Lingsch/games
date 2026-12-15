@@ -2,6 +2,9 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 16.14', 'Three more homes in Halwick', [
+    'Look for clipped shrubs outside Mott’s House, twin lamp stands at Old Wenlock’s, and lengths of freshly dyed cloth at Dyer House. Mott’s strongbox now sits beside the barrel. Wenlock’s bookshelf stands to the right of the hearth.',
+  ]],
   ['Build 16.13', 'At home in Halwick', [
     'Find the cat among the pots at Tallow House, a game under the awning at Holloway’s Rooms, and a little sailboat outside Marsh House. Each home has a new interior, too.',
   ]],
