@@ -209,6 +209,7 @@ X.artTest = { SLOTS, FILES, REACH, SKIPPED, PLACED, tris, decide, artOn,
 // Model, camera cutaway bounds and wall inset in metres.
 const interiors = {
   in_inn:   ['inn/Wrong-Cat-Room.glb', 6.55, 5.0, 6.45, 4.87, 4.93],
+  in_smithy: ['interiors/Coalhand.glb', 4.1, 3.6, 4.04, 3.52, 3.46],
   in_store: ['interiors/Odda.glb', 4.6, 3.6, 4.56, 3.52, 3.45]
 };
 // Keep the original mesh until the GLB is ready.

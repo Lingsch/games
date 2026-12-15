@@ -505,9 +505,17 @@ export function buildInterior(key) {
       c.gb = new GB();
     }
     cont('chest', 'chestGood', -L - .8, T + 1.2, -Math.PI / 2, { lock: 3, name: "Odda's Lockbox" }); for (const [x, z] of [[L + .7, -.55], [L + .7, .55], [-L - .7, 2.4]]) cont(rng() < .5 ? 'crate' : 'barrel', rng() < .5 ? 'crate' : 'barrel', x, z, 0); cont('sack', 'sack', -L - .8, 3.3, 0); bedOb(c, L + .9, d / 2 - 1.5, 0, ow, 0xd9a441); }
-  else if (kind === 'smithy') { fur(c, P.forge, L + 1.4, T + 1.2, 0, { hw: 1, hd: .8 }); c.fires.push({ x: L + 1.4, y: 1.1, z: T + 1.2 }); fur(c, P.anvil, L + 3.6, T + 2.4, .4, .45); c.objs.push({ kind: 'station', st: 'smith', x: L + 3.6, y: 0, z: T + 3.2, r: 1.9, name: 'Anvil', owner: ow });
-    fur(c, P.rack, -L - 1.4, T + .3, 0, { hw: .9, hd: .2 }); ['w_sword_iron', 'w_axe_iron', 'w_mace_iron'].forEach((id, i) => placeItem(c, id, -L - 2 + i * .6, 1.0, T + .5, { owner: ow, ry: 0 })); fur(c, g => P.counter(g, 3), 1.5, 1.5, 0, { hw: 1.6, hd: .4 }); c.spots.bar = { x: 1.5, z: .6 };
-    onTable(c, 1.5, 1.5, ['w_dagger_iron', 'a_helm_iron', 'sb_smith'], ow, 1.1); cont('chest', 'smith', -L - .8, 2.6, -Math.PI / 2, { lock: 2, name: 'Smith\'s Chest' }); cont('crate', 'smith', L + .7, 2.8, 0); cont('barrel', 'crate', L + .7, 1.6, 0); bedOb(c, -L - .9, d / 2 - 1.5, 0, ow, 0x5a5a68); }
+  else if (kind === 'smithy') { fur(c, P.forge, L + 1.4, T + 1.2, 0, { hw: 1, hd: .8 }); c.fires.push({ x: L + 1.4, y: 1.1, z: T + 1.2 });
+    fur(c, g => P.counter(g, 3), 1.5, 1.5, 0, { hw: 1.6, hd: .4 });
+    // The interactive station, rack, bed and containers keep their game meshes.
+    if (key === 'smithy') {
+      c.roomBase = c.gb.mesh(M.worldIn);
+      c.group.add(c.roomBase);
+      c.gb = new GB();
+    }
+    fur(c, P.anvil, L + 3.6, T + 2.4, .4, .45); c.objs.push({ kind: 'station', st: 'smith', x: L + 3.6, y: 0, z: T + 3.2, r: 1.9, name: 'Anvil', owner: ow });
+    fur(c, P.rack, -L - 1.4, T + .3, 0, { hw: .9, hd: .2 }); ['w_sword_iron', 'w_axe_iron', 'w_mace_iron'].forEach((id, i) => placeItem(c, id, -L - 2 + i * .6, 1.0, T + .5, { owner: ow, ry: 0 })); c.spots.bar = { x: 1.5, z: .6 };
+    onTable(c, 1.5, 1.5, ['w_dagger_iron', 'a_helm_iron', 'sb_smith'], ow, 1.1); cont('chest', 'smith', -L - .8, -1.65, -Math.PI / 2, { lock: 2, name: 'Smith\'s Chest' }); cont('crate', 'smith', L + .7, 2.8, 0); cont('barrel', 'crate', L + .7, 1.6, 0); bedOb(c, -L - .9, d / 2 - 1.5, 0, ow, 0x5a5a68); }
   else if (kind === 'watch') { fur(c, P.desk, L + 2, T + 1.5, 0, { hw: .8, hd: .45 }); fur(c, P.chair, L + 2, T + .7, 0, .3); c.spots.bar = { x: L + 2, z: T + .7 }; onTable(c, L + 2, T + 1.5, ['b_gilt', 'x_quill'], 'watch');
     fur(c, P.rack, 0, T + .3, 0, { hw: .9, hd: .2 }); ['w_sword_iron', 'w_spear_iron', 'sh_watch'].forEach((id, i) => placeItem(c, id, -.6 + i * .6, 1.0, T + .5, { owner: 'watch' }));
     // the cells

@@ -2,6 +2,9 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 16.9', 'Coalhand’s Smithy', [
+    'In Halwick, look for the wheel and hanging order tags behind the anvil. Hetta’s chest now stands against the east wall, clear of her bed. Find her working outside during the day.',
+  ]],
   ['Build 16.8', 'Odda’s General Goods', [
     'In Halwick, look for the brass scales and bins of fruit on Odda’s counter. Cloth, pottery and drying herbs line the back wall. Two containers have moved clear of her bed.',
   ]],
