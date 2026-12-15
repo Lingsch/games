@@ -77,7 +77,7 @@ function decide(s, d, R, hdOK) {
 }
 let tA = 0;
 function tick(dt) {
-  if ((tA -= dt) > 0) return; tA = .25; syncInn(); const c = G.cell, p = G.player; if (!c || !p) return;
+  if ((tA -= dt) > 0) return; tA = .25; syncInterior(); const c = G.cell, p = G.player; if (!c || !p) return;
   { const v = G.cells.vale; if (v && !v._artSet && v.objs?.length) { v._artSet = 1; setupVale(v); } }
   const R = REACH(), list = [];
   const inside = !c.outdoor && !c.far;      // indoors or underground: the world outside keeps what it has, ready for the way out
@@ -206,26 +206,32 @@ X.artTest = { SLOTS, FILES, REACH, SKIPPED, PLACED, tris, decide, artOn,
   shown: () => [...SLOTS].filter(s => s.cur).map(s => [s.key, s.cur]),
   stats: () => { let t = 0, n = 0; for (const s of SLOTS) if (s.inst) { t += tris(s.inst); n++; } return { shown: n, tris: Math.round(t), files: [...FILES.values()].filter(e => e.st === 'ok').length, loading: busy, errs: (window.wfArtErrors || []).slice(0, 5) }; } };
 
+// Model, camera cutaway bounds and wall inset in metres.
+const interiors = {
+  in_inn:   ['inn/Wrong-Cat-Room.glb', 6.55, 5.0, 6.45, 4.87, 4.93],
+  in_store: ['interiors/Odda.glb', 4.6, 3.6, 4.56, 3.52, 3.45]
+};
 // Keep the original mesh until the GLB is ready.
-function syncInn() {
+function syncInterior() {
   const c = G.cell;
-  if (!c?.innBase) return;
-  if (!c.innAsset && artOn() && !c.innPending && Date.now() >= (c.innRetry || 0)) {
-    c.innPending=true;
-    loader.load(BASE+'inn/Wrong-Cat-Room.glb',g=>{
+  if (!c?.roomBase) return;
+  if (!c.roomAsset && artOn() && !c.roomPending && Date.now() >= (c.roomRetry || 0)) {
+    c.roomPending=true;
+    const [file, cx, cz, side, front, back] = interiors[c.id];
+    loader.load(BASE + file, g => {
       const room = prep(g.scene);
       const inner=toonMat({fx:1,band:.12,soft:.03,lit:.55,side:THREE.DoubleSide});
       // Cut away the wall between the high follow camera and the player.
       inner.fragmentShader=inner.fragmentShader.replace('void main(){',`void main(){
-        if (vW.y>.025 && ((cameraPosition.z>5.0 && vW.z>4.87) ||
-          (cameraPosition.z< -5.0 && vW.z< -4.93) ||
-          (cameraPosition.x>6.55 && vW.x>6.45) ||
-          (cameraPosition.x< -6.55 && vW.x< -6.45))) discard;
+        if (vW.y>.025 && ((cameraPosition.z>${cz.toFixed(2)} && vW.z>${front.toFixed(2)}) ||
+          (cameraPosition.z< -${cz.toFixed(2)} && vW.z< -${back.toFixed(2)}) ||
+          (cameraPosition.x>${cx.toFixed(2)} && vW.x>${side.toFixed(2)}) ||
+          (cameraPosition.x< -${cx.toFixed(2)} && vW.x< -${side.toFixed(2)}))) discard;
       `);
       room.traverse(o=>{ if(o.isMesh)o.material=inner; });
-      c.group.add(room); c.innAsset=room;
-      room.visible=artOn(); c.innBase.visible=!room.visible;
-    },undefined,e=>{c.innPending=false; c.innRetry=Date.now()+60000; (window.wfArtErrors ||= []).push(String(e));});
+      c.group.add(room); c.roomAsset=room;
+      room.visible=artOn(); c.roomBase.visible=!room.visible;
+    },undefined,e=>{c.roomPending=false; c.roomRetry=Date.now()+60000; (window.wfArtErrors ||= []).push(String(e));});
   }
-  if (c.innAsset) { c.innAsset.visible=artOn(); c.innBase.visible=!artOn(); }
+  if (c.roomAsset) { c.roomAsset.visible=artOn(); c.roomBase.visible=!artOn(); }
 }

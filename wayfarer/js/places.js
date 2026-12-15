@@ -497,7 +497,14 @@ export function buildInterior(key) {
     placeItem(c, 'x_dice', -.5, .84, .3, { owner: 'bryn', id: 'bryndice' }); for (let i = 0; i < 3; i++) bedOb(c, -L - 1 - i * 1.7, T + 1.4, 0, ow, 0xb8483a, 10); cont('chest', 'chest', L + .7, T + 3.6, Math.PI / 2, { lock: 2, name: 'Innkeeper\'s Chest' }); c.spots.bar = { x: L + 3.4, z: T + 1.5 }; }
   else if (kind === 'store') { fur(c, g => P.counter(g, 4.4), 0, T + 3, 0, { hw: 2.3, hd: .4 }); c.spots.bar = { x: 0, z: T + 2 }; for (let i = 0; i < 3; i++) { fur(c, g => P.shelf(g, 1.6, false), L + 1.4 + i * 3.2, T + .25, 0, { hw: .8, hd: .2 });
       const ids = [['p_heal', 'p_mana', 'p_stam'], ['torch', 'lockpick', 'f_cheese'], ['x_candle', 'b_bestiary', 'p_night']][i]; ids.forEach((id, k) => placeItem(c, id, L + 1.0 + i * 3.2 + k * .4, .52 + (k % 2) * .6, T + .3, { owner: ow })); }
-    onTable(c, 0, T + 3, ['f_bread', 'f_apple', 'lantern', 'sb_speech'], ow, 1.1); cont('chest', 'chestGood', -L - .8, T + 1.2, -Math.PI / 2, { lock: 3, name: "Odda's Lockbox" }); for (const [x, z] of [[L + .7, 2], [L + .7, 3], [-L - .7, 2.4]]) cont(rng() < .5 ? 'crate' : 'barrel', rng() < .5 ? 'crate' : 'barrel', x, z, 0); cont('sack', 'sack', -L - .8, 3.3, 0); bedOb(c, L + .9, d / 2 - 1.5, 0, ow, 0xd9a441); }
+    onTable(c, 0, T + 3, ['f_bread', 'f_apple', 'lantern', 'sb_speech'], ow, 1.1);
+    // Keep the original lockbox, stock containers and bed in both art modes.
+    if (key === 'store') {
+      c.roomBase = c.gb.mesh(M.worldIn);
+      c.group.add(c.roomBase);
+      c.gb = new GB();
+    }
+    cont('chest', 'chestGood', -L - .8, T + 1.2, -Math.PI / 2, { lock: 3, name: "Odda's Lockbox" }); for (const [x, z] of [[L + .7, -.55], [L + .7, .55], [-L - .7, 2.4]]) cont(rng() < .5 ? 'crate' : 'barrel', rng() < .5 ? 'crate' : 'barrel', x, z, 0); cont('sack', 'sack', -L - .8, 3.3, 0); bedOb(c, L + .9, d / 2 - 1.5, 0, ow, 0xd9a441); }
   else if (kind === 'smithy') { fur(c, P.forge, L + 1.4, T + 1.2, 0, { hw: 1, hd: .8 }); c.fires.push({ x: L + 1.4, y: 1.1, z: T + 1.2 }); fur(c, P.anvil, L + 3.6, T + 2.4, .4, .45); c.objs.push({ kind: 'station', st: 'smith', x: L + 3.6, y: 0, z: T + 3.2, r: 1.9, name: 'Anvil', owner: ow });
     fur(c, P.rack, -L - 1.4, T + .3, 0, { hw: .9, hd: .2 }); ['w_sword_iron', 'w_axe_iron', 'w_mace_iron'].forEach((id, i) => placeItem(c, id, -L - 2 + i * .6, 1.0, T + .5, { owner: ow, ry: 0 })); fur(c, g => P.counter(g, 3), 1.5, 1.5, 0, { hw: 1.6, hd: .4 }); c.spots.bar = { x: 1.5, z: .6 };
     onTable(c, 1.5, 1.5, ['w_dagger_iron', 'a_helm_iron', 'sb_smith'], ow, 1.1); cont('chest', 'smith', -L - .8, 2.6, -Math.PI / 2, { lock: 2, name: 'Smith\'s Chest' }); cont('crate', 'smith', L + .7, 2.8, 0); cont('barrel', 'crate', L + .7, 1.6, 0); bedOb(c, -L - .9, d / 2 - 1.5, 0, ow, 0x5a5a68); }
@@ -533,7 +540,7 @@ export function buildInterior(key) {
   if (kind === 'house' || kind === 'school' || kind === 'granny') { pot(c, L + 1.55, d / 2 - .6, { owner: ow }); pot(c, -L - 2.1, d / 2 - .55, { owner: ow, big: 1 }); }
   const originalRoom = c.gb.mesh(M.worldIn);
   c.group.add(originalRoom);
-  if (key === 'inn') c.innBase = originalRoom;
+  if (key === 'inn') c.roomBase = originalRoom;
   c.gb = null; c.spots.in = { x: 0, z: d / 2 - 1.6 }; c.objs.push({ kind: 'door', x: 0, y: 0, z: d / 2 - .4, r: 1.7, to: 'vale', out: b.door, name: 'Leave' });
   for (const o of c.loose || []) { o.mesh = itemMesh(o.item); o.mesh.position.set(o.x, o.y, o.z); o.mesh.rotation.y = o.ry; c.group.add(o.mesh); }
   return c;

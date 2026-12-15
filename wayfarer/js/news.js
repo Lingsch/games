@@ -2,6 +2,9 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 16.8', 'Odda’s General Goods', [
+    'In Halwick, look for the brass scales and bins of fruit on Odda’s counter. Cloth, pottery and drying herbs line the back wall. Two containers have moved clear of her bed.',
+  ]],
   ['Build 16.7', 'The streets of Halwick', [
     'Look for the clock at Hobb’s Workshop and the produce stalls at Odda’s. Nine Halwick storefronts have new details, and lanterns light the street after dark.',
     'Step inside The Wrong Cat to see the new bar, curtained beds and hearth. One table has moved to give the first bed more room.',
