@@ -6,9 +6,294 @@
 
 ## Current status
 
+First Halwick character group drafted. See Halwick people 01 for 24 profiles, 80 topic or document samples and six branching consequences. No production edits.
+
 **Approved format, 2026-12-15 CT.** Focus on player-led keyword conversations, readable records, and independent NPC knowledge. No narrative prose, stage directions or scripted scenes in current writing. Defer scene design until Rod reopens it. Keep cloning and the quarry inquiry. The funeral can be background history. No encounter is required to introduce the two Clems.
 
 Vale inventory complete for story review. Mage’s tower retained. Clem crossover endorsed. The good tower mage is a failed clone. The evil original directs events in secret. New ensemble, opening, optional inquiry and four linked plots drafted for review. The shared deadline and interacting disasters stand. No production change.
+
+## Halwick people 01 | 2026-12-15 CT
+
+**Writing draft for review.** These private notes are for writers. Only the quoted replies are proposed player text. Each is an independent keyword response. No scripted scenes. Names in parentheses identify existing roles or related content, never automatic replacements for save IDs. Keep regional visitors on their own routes. No changes to player-facing files.
+
+**Approved foundation.** The tower keeper is a good clone. The evil original secretly directs the experiments. The Clem crossover connects the families to the tower. Why the original judged his own copy a failure remains open. Use Harron Ashlar provisionally for the keeper, as in the [live script](https://github.com/Lingsch/games/blob/5ba233bfbb5316df7327627312a0fb6ee5376898/wayfarer-dev/script/02-the-vale.md#L104-L108). Retire Oren as a separate person in this draft. Keep the keeper’s hearing problem as a proposal. The older outline below is revision history wherever it differs.
+
+**Reading the entries.** Public answers require only the topic. Familiar and friend mean the existing life-story tiers. Evidence conditions apply even at high trust. No quotation grants an item or starts a quest by itself. The names of the two jobs distinguish the Clems for writers. Each introduces himself as Clem Dorr. Let the player supply a nickname if desired.
+
+### The inn, the ovens and the workings
+
+**01 · Lettie Dorr | Wrong Cat, innkeeper (`marta`)**
+
+Lettie quit a travelling cook’s job when her father took ill. Clem was fourteen. She kept telling him they’d go to the coast once he was earning. She has a room picked out in Saltmarrow from a description on the back of a bill. She’s never been. She can price a wedding for sixty while taking orders at the bar. When she owes somebody an apology she tries paying for something instead.
+
+- **Room, public** “Upstairs, last door on the left. Give it a good shove. It’s the carpet.”
+- **Allowance, after seeing the receipt** “Twelve silver came in. Four’s still under the till. I can get you the names of the people I paid if that’ll help Tilda.”
+- **Cellar, after learning the rescue route** “How much of the floor do they need up? I’ve got a wedding booked for Saturday.”
+- **Coast, friend** “I used to tell him you could see the ships from bed. I made that bit up.”
+
+If the floor comes up, move the wedding meal to the temple if Brida has cover. Lettie loses the booking otherwise. Access to the crew must never depend on paying her. Her friendship with Tilda can survive disclosure if Tilda hears it from her first.
+
+**02 · Clem Dorr | Bakehouse, new**
+
+Clem’s been leaving a little dough in a covered pot by the inn stove since he was twelve. He likes working alone before anybody else is up. He loaned Joss his brass before the memory sitting. Afterward he kept his Monday trial with Mrs. Finch. He tells people far too much when a short answer might cost him a job.
+
+- **Monday, public** “Half past three I got there. She said four, but I wasn’t sure if she meant have the oven going by four.”
+- **Hiring brass, when shown the entry** “Joss had mine. Has he got in trouble for it?”
+- **Joss, only after learning of his death** “I’ll tell Tilda myself. Does she know about the brass yet?”
+- **Lettie’s payment, friend, once he learns of Lettie’s payment** “Those were my bills. Has she been telling people I paid them?”
+
+If told about the other Clem, he first wants to know whether Finch has heard. If neither has been told, neither mentions a double.
+
+**03 · Clem Dorr | Relief crew, new**
+
+Same childhood, vocabulary, wish to bake and knowledge of the loan. His first separate memory is accepting a cash shift. He believes he has missed his trial. He saw who turned back for him underground. The baker has no access to that memory.
+
+- **Monday, if unaware of the bakehouse result** “I was meant to be there at four. I should’ve gone round Sunday and told her. I thought I’d be out by then.”
+- **Rescue, after both workers are safe** “Renn went back for my boots. You might think that’s daft. I paid nearly a month’s wages for those.”
+- **The job, if told Finch hired the other Clem** “Did she say anything about a second pair of hands? Even just on market days?”
+- **Memory test, familiar** “He asked me how you’d go about setting a prop. I drew it for him. He made me do it again with my left hand.”
+
+The injured Clem can seek other work, lodge with Renn or ask Finch himself. Keep promises, wages, trust and any later relationships separate from the moment of copying.
+
+**04 · Una Finch | Baker, proposed Mrs. Finch, distinct from Mabel’s honey and bun trade**
+
+Una baked for the relief kitchen after the granary fire. She took the shop on a Tuesday because the previous tenant left dough rising and somebody had to bake it. She has a standing argument with Odda over how much flour fits in a standard sack. She wants one morning off each week to fish with her granddaughter.
+
+- **Work, public** “Can you do Thursdays? That’s the day I need.”
+- **Monday, after asking about Clem** “He burnt the first lot. He was here scraping tins when the quarry horn went, and I was here helping him.”
+- **Two Clems, after credible disclosure** “Which one did I promise Thursdays to?”
+
+The Monday horn marks the meal break before the collapse. Her account establishes a time. She cannot identify a clone. If the flour cart is still missing, she can offer training but no extra paid shift. Tie that decision to Flour Thieves.
+
+**05 · Tilda Rusk | Laundress, new**
+
+She and Joss put two households through the bad winter by taking in washing. Lettie gave her the inn linen contract. Tilda can afford one week without it. She knows when crew wages clear because half the street settles with her the same evening. Leave her free to pursue the claim herself if the player walks away.
+
+- **Shirt, before confirmation** “I put that cuff on. Joss used to lend the shirt out, though. I’ll need to see him.”
+- **Identification, once confirmed** “It’s Joss. Will you ask Brida if I can have the little room to wash him in?”
+- **Payday, in private** “Friday morning. Give them till Friday morning to draw their pay. Then I’ll go with you to Orla.”
+- **Lettie, friend** “I’d like her to come round. I wish she’d stop sending the girl with food.”
+
+If the player delays the correction, warn the crew separately. Tilda wants their wages protected and would object to leaving them trapped. If she dies or leaves, use the burial description and an independent witness.
+
+**06 · Joss Rusk | Deceased, evidence only**
+
+He repaired other people’s furniture for the pleasure of getting a bad joint to fit. He stopped a shift over split timber and lost his place. His temper made him a poor witness in his own defence. Sidra took his warning as an attempt to force back pay. His brass belonged to Clem. He had no part in the copying.
+
+- **Unsent note to the works clerk, found with his tools** “I’ve drawn a cross on the bad one. If somebody’s already cut it up, ask Renn where the other half went. J. Rusk”
+- **Household account, available with Tilda’s permission** “Owe Lettie two pillow slips. Owe Joss a morning to turn that bloody mattress.”
+
+The second entry is Tilda’s. Keep personal papers out of general gossip. Neither document proves the identity of the body.
+
+**07 · Renn Cobb | Relief worker, new**
+
+The other missing worker. Renn took a night job so he could look after his grandson while his daughter worked at the tannery. He saved half the split timber for a stool. He was ashamed to admit he had taken company wood. Renn ate with Clem for a week before the sitting and recognised his face on Monday. He cannot distinguish the two by sight.
+
+- **Missing workers, after contact** “Me and Clem down here. They took Joss up first. Did he make it?”
+- **Split prop, shown Joss’s note** “It’s in my yard under the rabbit hutch. Tell Sidra I pinched it if you like. Just get her to look at it.”
+- **Monday, after rescue** “We were eating when the horn went. Clem had the heel of my loaf. I remember because he asked who’d baked it.”
+
+If both men are lost, the timber can still establish danger. No one inherits Renn’s eyewitness account. The shift chit alone leaves room for mistaken identity.
+
+**08 · Sidra Malm | Works owner, proposed Folly patron (`thorne`)**
+
+She learned to measure stone on piecework with her mother. Her first purchase as owner was the house her mother had rented for thirty years. It sits over the failing gallery. She still pays rent to her mother for the use of its back room as an office. Sidra cut off Joss’s shifts. She doesn’t know who supplied the extra hand.
+
+- **Seal, public** “My mother’s front step dropped six inches since breakfast. How long are you asking me to wait?”
+- **Timber, with the marked piece** “That’s from the lot I sent back. Who signed for it the second time?”
+- **Joss, friend after confirmation** “I told him if he walked the men out again he could stay out. He asked if I wanted that in writing.”
+
+She can release timber and still oppose the rescue plan. Keep the Gilded Hand’s separate money trail intact until the Gharro role is settled. Sidra does not automatically own his faction, debts or tower secrets.
+
+### People who can make a mistake official
+
+**09 · Orla Venn | Warden (`ilse`)**
+
+Her father sent her for wages when his hands got too stiff to sign. A stamped brass used to be the only proof his family needed. She extended the same courtesy to bereaved families. That is how she paid Lettie before anyone unwrapped the body. She wants the next claimant paid promptly even if it costs her the office.
+
+- **Death roll, public** “I signed it. What have you heard?”
+- **Disputed identity, brass alone** “I know whose number it is. Were you there when they brought him up?”
+- **Correction, identification corroborated** “Will Tilda come in, or shall I take the book round to hers?”
+- **Earlier claims, friend** “There’s six more just like it since winter. I’ve been through them twice.”
+
+Correcting one entry can open a voluntary review. It does not establish six more copies. Her former lodging with the Mott family makes a bank inquiry awkward.
+
+**10 · Pim Dyer | Junior registrar (`pim`)**
+
+Pim learned double entry keeping score for her mother’s dye customers. She wants her own seal. For months she’s quietly mended the senior clerk’s errors because he’s teaching her for free. The second wage sheet is the first correction she has refused to make without a witness.
+
+- **Shift sheet, public** “Do you want who was due in, or who got fed?”
+- **Missing names, with a meal chit** “Seven dinners. Five men on the roll. I put the other two in the margin in pencil.”
+- **Copy, if Orla has agreed to protect her** “Will you sign across the bottom? Leave me enough room to put the date in.”
+
+Her count sends help without identifying the two workers. A public accusation before protection can cost the player her certified copy. The kitchen count remains available.
+
+**11 · Iven Mott | Bank counter, Mott & Nephew (`mott`)**
+
+The nephew on the sign is now a grandfather. He has spent years trying to buy his late uncle’s name out of the partnership. He and Orla shared a room as children when the fire displaced her family. His bank advanced the first burial payments. He is weary of being asked to produce other people’s balances.
+
+- **Allowance, public** “Twelve silver per household. I can give you a blank form.”
+- **Lettie, with her consent** “Eight went out that afternoon. You’ll have to ask her who got it. She drew it in cash.”
+- **Guild dues, with both ledgers** “Turn yours sideways. Those little marks along the edge are the dates the money actually moved.”
+
+He can expose a transfer without knowing where the coin die is. A debt to the bank gives the original mage no automatic access to its records.
+
+**12 · Odda | General goods (`odda`)**
+
+Odda and her sister inherited a cart with one serviceable wheel. Her sister took the horse. Odda traded the ironwork for seed and worked up to a shop. She still visits her sister every year to buy the first onions. She rents sacks to Una and supplies the temple on credit. She wants the wedding trade to stay in town.
+
+- **Flour, public** “Bring the empty back when you’re done. You’ve paid for the flour. The sack’s mine.”
+- **Meals, if Pim mentioned the shortage** “Seven bowls went down. I sent six spoons because Renn carries his own.”
+- **Wedding, if the inn closes** “Brida can have my long tables. Who’s going to carry them up those steps?”
+
+Odda can corroborate meal count, never the names underground. Lending tables creates a practical opening for a player who cannot afford to fund the feast.
+
+### A wedding and a grave
+
+**13 · Merrit Valehouse | Gravedigger and bass singer (`wick`)**
+
+At seventeen he took over digging for a sexton with a bad hip. The sexton kept the better-paid singing engagements until Merrit learned to read music. Merrit has a small, devoted audience of old women who turn up early for weddings to hear him warm up. Recently he heard his own bass part coming from under the graves. He suspects a prank by his former teacher.
+
+- **Singing, public** “About nine, usually. If you’re coming up, come round by the yews. The gate squeals.”
+- **Wedding music, after hearing the tune** “Where’d you hear that ending? I changed it on Tuesday. Sal couldn’t get up to the high bit.”
+- **Grave, after the name is disputed** “I’ve left the stone blank. Is there anybody you’d like me to keep away till you’re sure?”
+- **Old sexton, friend** “I wish it was him. I’d be quite happy to look a fool over this.”
+
+An altered ending dates the song. It cannot identify the diggers. Preserve the live nine-to-four night investigation and keep Ansel available as an independent source.
+
+**14 · Sal Coalhand | Smith’s daughter, bride and singer, new**
+
+Sal works the bellows when the shop is busy and sells cut flowers the rest of the week. She and her intended, Kit, have already taken a lease on a room above his mother’s tannery. The wedding was her father’s last request. Sal would happily marry on a weekday with six people present, but she wants her mother to have the day she saved for.
+
+- **Rehearsal, public** “We’ve gone back to the old tune for the walk in. My auntie knows the words to that one.”
+- **Choirmaster, after Merrit dates the ending** “He asked us to sing the last bit over and over. I thought it was me. Nobody said what I was doing wrong.”
+- **Warning, private** “Can I tell Kit? We walk home past there.”
+
+If the player asks for discretion, Sal still tells Kit unless he already knows or is absent. She asks before passing on the player’s name. A private warning changes their route. A public accusation can scatter the singers before the diggers are identified.
+
+**15 · Hetta Coalhand | Smith (`hetta`)**
+
+Hetta finished her father’s orders after he died. She raised Sal behind the shop and has been putting a little aside from every wheel she rims. She commissioned the wedding feast from Lettie. She also forged the fittings below Dunmere mill. Sal knows nothing about the envelope of money Hetta keeps for the musicians.
+
+- **Wedding, public** “How many’s Lettie got us down for? My husband’s people keep writing to say they’re coming.”
+- **Sluice, shown the bent pin** “I can make another. Bring the other half with you. There’s a shoulder on it I need to measure.”
+- **Deposit, if the cellar is opened** “Let her keep it till the floor’s back down. Tell her yourself. She won’t open a letter from me just now.”
+
+The extension buys Lettie time. It does not erase the allowance debt. If there is no feast the musicians can still be paid, giving Merrit a reason to stay for a vigil.
+
+**16 · Kit Bram | Tannery worker, groom, new**
+
+Kit’s mother bought Bram’s Tannery from her father. She taught Kit to cut a whole side without wasting the belly leather. He and Renn’s daughter share the early shift. He can cover for her during the rescue if someone collects his little brothers from school. He cannot carry a tune and has been asked to sit in the back at rehearsals.
+
+- **Singing, public** “You’d have to ask Sal. I’m outside most of the time.”
+- **Road, if asked about the rehearsal night** “There was a handcart by the yews. I moved it so the girls could get by. It knocked twice when I turned it left.”
+- **Warning, after Sal tells him** “She said we ought to take the long way home. Has somebody been following her?”
+
+He knows where the cart was. He never saw the cargo. Give the player a chance to trace it via Hobb without involving Sal.
+
+### The temple and the two mages
+
+**17 · Sister Brida | Temple steward and former student (`maren`)**
+
+Brida went up to the College at nineteen. During the granary fire she went home to feed the displaced families and lost her place by the time she returned. Una taught her how to stretch the flour. She still sends the solstice jam. Neighbours carry ordinary food up in between. She wants wages for a kitchen replacement before she’ll take a night watch at the tower.
+
+- **Jam, public** “It’s plum. Keep it upright, would you? I couldn’t get the lid to catch.”
+- **Tower, asked to return** “Who opens up here at five? Tell me who’s doing breakfast and I’ll give you an answer.”
+- **Stipend, after learning Edda was promised it** “Oh, he’s done it again. Has she given up her room yet?”
+- **Fire, friend** “I went back for my books in the spring. There was a girl at my desk with my name still scratched in it.”
+
+She can train others without agreeing to every shift. If the wedding meal moves here, Odda’s tables solve space. Somebody still has to cook. Cancelling the feast alone cannot secure the ward.
+
+**18 · Harron Ashlar | Keeper met in the tower (`corwin`), good clone**
+
+He knows the original’s lessons by heart up to the point they separated. His own years of teaching have taught him to let a student make a harmless mistake. Edda knows he has trouble hearing high tones. His memory of the war feels personal. Leave his awareness of his origin unresolved. He has promised the same College stipend to Edda for her post and to Brida for a kitchen replacement because he expected a second grant and was too embarrassed to tell Brida when it fell through.
+
+- **Jam, public** “Would you mind opening it? If I go downstairs for a cloth I’ll forget what we were doing.”
+- **Hum, with permission to examine the floor** “Put your cup down here a moment. Can you see the rings? Tell me when they stop.”
+- **Memory test, shown the left-handed drawing** “I used to give that exercise to first years. May I see the other drawing?”
+- **Edda, with both promises known** “I’ll go down and tell Brida. Would you stay here till I get back? Edda’s got an examination in the morning.”
+- **War, friend** “I remember signing the order. For years I could have drawn you the room. I still can.”
+
+Neither the handwriting nor a memory proves who ran the experiment. Preserve the possibility of a fight under compulsion, a test or a secret. None automatically reveals the original. The keeper’s culpability for his promises belongs to him.
+
+**19 · Edda Fenwick | Apprentice and prospective keeper, retained College role**
+
+Edda grew up doing sums for her aunt’s ferry trade. She learned pitch by tuning the cracked bells on the harness horses. She has already given notice on her room to move into the College. Brida once helped her apply. She wants her first paid appointment, especially if it means giving up private lessons to half the well-off children in town.
+
+- **Lessons, public** “I can do Wednesday after dinner. How old’s the child?”
+- **Stipend, after seeing the offer** “It says from the first of the month. I asked twice because my rent’s due on the third.”
+- **Ward-book, after studying it** “Will you read that line aloud? I want to try it exactly as he wrote it before I tell you what I think’s wrong.”
+- **Drawing, after examining both sheets** “Hold them up to the window. If one’s a tracing, those two lines ought to meet.”
+
+Edda supplies an ordinary explanation for a suspicious clue. Offer a way to verify the claim. Two independent drawings of the same memory can share a mistake without being identical documents. Her aunt is Iva Dace. A river warning can pull Edda away if nobody else reaches Iva.
+
+**20 · The original mage | Hidden, no public duplicate in town**
+
+He trained assistants to reproduce skilled tasks during the war. The clone in the tower is a person he has written off as a failed experiment. His current question is whether years of training can be copied cheaply enough to replace a whole shift. He knowingly sent a man into an unsafe gallery. He paid for the sitting under the description of a memory study. No shopkeeper knows the author of the following papers on sight.
+
+- **Unsigned instruction, only if recovered at the works** “Pay the second man in cash. Have him set the first prop without help. I want the foreman’s account before he sees the drawing.”
+- **Private research correction, only if recovered separately** “I asked which hand he used. You have written ‘left’ in both columns. Was that his answer or what you saw him do?”
+
+These records establish a test. Require independent provenance before naming its author. His motive, funding and the keeper’s failure criterion remain proposals or open questions. Neither man is responsible for every calamity in the Vale.
+
+### The low houses and the market
+
+**21 · Fen Dace | Skipper of the Patience (`aldous`), Dunmere contact**
+
+Fen and Iva bought their boat with the proceeds of three years carrying stone. He used to bring the crew home from the late shift. They kept paying him through a winter when his back gave out, so when Sidra asks for a crossing he agrees before checking with Iva. He has already promised passage to the low houses.
+
+- **Fare, public** “Going over or coming back as well? Cheaper if you know now.”
+- **Quarry families, after seeing their list** “I can get the first lot across in twenty minutes. Ask Iva how long she wants to load.”
+- **Mill mark, shown the measurement** “When did you take that? How high was it when you left?”
+
+He can change his plan once given the clearance and a second reading. He cannot promise a successful second crossing simply because the player likes him.
+
+**22 · Iva Dace | Co-owner of the Patience, Fen’s former wife, Dunmere contact**
+
+Iva measures the river from the same iron staple every morning. She still collects her half of the fares on Sundays, usually through Edda. Her weak knee is the reason Fen takes the wet end of the boat even when they are furious with each other. She knows exactly which people need help climbing the bank.
+
+- **Bridge, public** “We’ll get through loaded. Coming back empty’s the trouble. She rides higher.”
+- **Passengers, with both lists** “Cross my name off. I’ll walk. Leave the space for Mrs. Harrow’s chair.”
+- **Fen, friend** “He came round and put a rail up my steps last week. Then he sent me a bill for half the nails.”
+
+If Iva walks, find another person to load the boat. Edda can carry warnings or work the ward. Her presence at one job cannot also cover the other.
+
+**23 · Old Hobb Allhands | Workshop (`hobb`)**
+
+Hobb takes apprentices for six weeks at a time. His best pupil left to mend umbrellas and makes more than he does. The workshop clock belongs to a customer who stopped paying for repairs. He knows the sound of the graveyard handcart because he turned one hub too narrow himself. He has dry oak for shoring, some of it already reserved for the school roof.
+
+- **Clock, public** “If you’re here to collect it I’ll need the ticket. What was the name again?”
+- **Handcart, after Kit’s account** “Does it knock twice when you turn left? Fetch it round. I said I’d put that right for nothing.”
+- **Oak, when the crew asks** “Take the short lengths. If you want those two long ones, Mrs. Gubbins’ll have to hear it from you.”
+
+Hobb stays a general tradesman. Delivering school timber to the works can move lessons into the temple, competing with Brida’s kitchen. A substitute roof repair can free that space.
+
+**24 · Dapple | Post-rider (`dapple`)**
+
+Dapple boards at Lettie’s on the nights she makes it back before the gate closes. She learned letters by reading undelivered envelopes to Old Wenlock. Once she took a decade to find the right recipient. She now asks for a detail that only the sender and recipient share. The two Clems can both answer a childhood question.
+
+- **Post, public** “What name would they have used for you back home?”
+- **Clem, only after both claim the letter** “They both knew the dog’s name. Is there anything you wrote about after Monday?”
+- **Lettie, with consent to pass news** “I’m going north as far as the pass. Who’s to take it on from there?”
+
+If there’s no newer fact, hold the letter, return it or let the sender choose. A misdelivery gives its recipient knowledge of the contents only if opened. No second copy appears in the other man’s memory.
+
+### Where the stories meet • proposed outcomes
+
+| Opening decision | Immediate consequence | What can survive the fall |
+|---|---|---|
+| Give Pim’s count to Sidra before naming Joss | Search for two people now. Tilda can wait for payday. The crew may still need oak. | A rescued Renn can challenge a false claim in the Red Reach. Without him, the timber proves a defect but cannot name who worked. |
+| Open the inn floor for access | Lettie needs a new venue for Sal’s wedding. Odda can supply tables. Una can cover breakfast if she has flour and a trained worker. | If the feast moves to the temple, a displaced singer can later identify a guest by the song they requested. If it was cancelled, remove that memory. |
+| Warn Sal about the rehearsals | Kit learns the route may be unsafe. Follow up on the cart before the singers disperse or use Merrit’s changed ending instead. | Only a singer who learned the changed ending can recognise it in a Salt Coast ship’s call. |
+| Offer Brida the stipend without telling Edda | Edda may lose her room. Iva can put her up at the river, farther from the ward. A second grant or volunteer cover can keep both working. | A trained keeper may teach the ward in the Cinderlands. Verify who completed the lessons and who survived. |
+| Send Edda to Iva on a night she is due at the tower | Find relief for one post. A rider can carry a warning but cannot move passengers or hold a ward. | A passenger who got away may vouch for Fen in the Thornwild. The people waiting ashore have a different account. |
+| Hand a letter to one Clem | Dapple records which man accepted it. The other has to learn the news from somebody. | A misdirected request for help can turn into a search for the other Clem. If one died, check whether the sender knows. |
+
+**Continuity checks.** Keep exactly two unrecorded workers below, Renn and quarry Clem. The five booked meals include Joss under Clem’s number. Seven dinners support the count, not seven surviving workers. The two men missing after the collapse are distinct from Joss, whose body has come out. Marked wood, the wrong burial claim and the two living Clems are three separate findings. New arrivals should hear only the parts that a surviving witness or a document could carry. No new countdown or mandatory scene.
+
+**Source check.** Compared the [generated Vale script](https://github.com/Lingsch/games/blob/5ba233bfbb5316df7327627312a0fb6ee5376898/wayfarer-dev/script/02-the-vale.md) with [live roles](https://github.com/Lingsch/games/blob/5ba233bfbb5316df7327627312a0fb6ee5376898/wayfarer/js/people.js), [named locations](https://github.com/Lingsch/games/blob/5ba233bfbb5316df7327627312a0fb6ee5376898/wayfarer/js/places.js) and [quest dependencies](https://github.com/Lingsch/games/blob/5ba233bfbb5316df7327627312a0fb6ee5376898/wayfarer/js/lines.js). Anchors include `town.halwick.what`, `quests·c3809a`, `quests·fcc616`, `lines·9ecd1f`, `lines·b04748`, `lines·860e6b`, `4_dapple.p`, `4_hobb.h` and `3_corwin.d`. These support the framework only. New topics have no production IDs. Gameplay should preserve old save identities and check name lookup for two Clems before any import.
+
+**Open for review.** Which duties remain with Gharro if Sidra controls the works? Does the keeper know he is a copy? Can the Circle cover the ward while Edda is away? Next Writing group covers the six Watch posts, the senior registrar, the cellar market, the Choir’s insiders and the other households around the school. Continue the cast before implementing.
 
 ## Vale inventory and Clem crossover | 2026-12-15 CT
 
@@ -271,5 +556,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-15 | Checked 32 script files and relevant main modules at `a1d1d7d`. Inventoried Vale stories, identified door history conflict and drafted Clem crossover. No live edits. | Writing reconciles mage identity and investigation order after review. |
 | 2026-12-15 | Rod chose the good failed clone and evil original. Revised supper scene proposed. Live script still names Harron Ashlar. | Writing separates the two mages’ histories. Failure criterion and spelling open. |
 | 2026-12-15 | Rod deferred scripted scenes. Removed wake and supper sequences from the active draft. Kept six proposed inquiry topics. | Writing checks topic availability against evidence and surviving witnesses. |
+| 2026-12-15 | Writing checked main `5ba233b` and drafted Halwick people 01 in this handoff. New material for review. | Writing continues with the Watch, registry, cellar market, Choir and school households. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
