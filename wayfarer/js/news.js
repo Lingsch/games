@@ -2,6 +2,10 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 16.10', 'Three doors in Halwick', [
+    'Follow the route pins on the Watch-House wall, walk the red aisle beneath the rose window at the Temple of the Four, and visit the brass-trimmed counters at Mott & Nephew.',
+    'The evidence chest now stands beside the bunks. The alms box sits clear of the nearest statue.',
+  ]],
   ['Build 16.9', 'Coalhand’s Smithy', [
     'In Halwick, look for the wheel and hanging order tags behind the anvil. Hetta’s chest now stands against the east wall, clear of her bed. Find her working outside during the day.',
   ]],

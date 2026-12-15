@@ -210,6 +210,9 @@ X.artTest = { SLOTS, FILES, REACH, SKIPPED, PLACED, tris, decide, artOn,
 const interiors = {
   in_inn:   ['inn/Wrong-Cat-Room.glb', 6.55, 5.0, 6.45, 4.87, 4.93],
   in_smithy: ['interiors/Coalhand.glb', 4.1, 3.6, 4.04, 3.52, 3.46],
+  in_watch:  ['interiors/Watch.glb', 5.65, 4.1, 5.58, 4.0, 4.05],
+  in_temple: ['interiors/Temple.glb', 5.1, 7.1, 5.07, 7.0, 7.0],
+  in_bank:   ['interiors/Bank.glb', 5.1, 4.6, 5.07, 4.5, 4.5],
   in_store: ['interiors/Odda.glb', 4.6, 3.6, 4.56, 3.52, 3.45]
 };
 // Keep the original mesh until the GLB is ready.
