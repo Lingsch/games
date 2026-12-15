@@ -6,7 +6,9 @@
 
 ## Current status
 
-**Stay in the Vale.** Next up is Coalhand’s Smithy in Halwick. Use the [Vale checklist](https://github.com/Lingsch/games/blob/cce6094866c2b8f1ad08be5d53205027422bc727/wayfarer/art/studies/vale-inn/Vale-Art-Plan.md) for interiors, homes, Little Hollin and the roads beyond. Recheck Writing before adding named props.
+**Stay in the Vale.** Next up is the Watch-House in Halwick. Use the [Vale checklist](https://github.com/Lingsch/games/blob/cce6094866c2b8f1ad08be5d53205027422bc727/wayfarer/art/studies/vale-inn/Vale-Art-Plan.md) for interiors, homes, Little Hollin and the roads beyond. Recheck Writing before adding named props.
+
+[Build 16.9](https://github.com/Lingsch/games/commit/bae365cae0713e3f34fb1add4be2ceefac8f27db) adds Coalhand’s Smithy. [Editable generator and production model](https://github.com/Lingsch/games/tree/876d92f8133ff3b30ca88d36866840a5859c2ae1/wayfarer/art/studies/vale-coalhand). The game loads wayfarer/art/interiors/Coalhand.glb. The chest has moved off the bed to the east wall at (3.7, -1.65). The indoor anvil and outdoor trader follow the existing gameplay schedule. The wheel display reflects Hetta’s work in Writing’s character notes.
 
 [Build 16.8](https://github.com/Lingsch/games/commit/42d43706f50ad12ec79a6dec723c2400f9909e46) adds Odda’s General Goods. [Editable generator and production model](https://github.com/Lingsch/games/tree/2faaea94b5c07df9e3a44c7a63972c1cf8c3336a/wayfarer/art/studies/vale-odda). The game uses wayfarer/art/interiors/Odda.glb. The room loader now shares the inn’s fallback and camera cutaway behavior. Two stock containers moved along the west wall to clear the bed. Aiming from the center targets merchandise first. Standing to the right and facing Odda opened Trade.
 
@@ -56,5 +58,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-15 | About 15 minutes CT. Verified cce6094. Wrong Cat indoor model, four renders, player view and Vale checklist. Standalone walkthrough and local Build 16.5 preview tested at desktop and phone widths. Fallback, interaction data, save, reload and exit passed. | Art continues with Odda’s. Gameplay reviews integration. |
 | 2026-12-15 | 5ba233b on main and gh-pages. Nine entries, returns, lights, distance models, fallback and indoor save, reload and exit checked in Chromium including touch emulation for the inn. | Art continues directly in game with Odda’s. |
 | 2026-12-15 | 42d4370 on main and gh-pages. Checked shop stock, lockbox, bed, art settings, save and exit in desktop and touch-emulated Chromium. Trade screen loaded. Rechecked the inn. | Art continues with Coalhand’s Smithy. |
+| 2026-12-15 | bae365c on main and gh-pages. Verified six pickup meshes, three containers, bed, fallback, anvil menu, save, reload and exit on desktop and touch emulation. Hetta’s outdoor Trade menu opened. | Art continues with the Watch-House. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
