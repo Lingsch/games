@@ -6,6 +6,10 @@
 
 ## Current status
 
+**Stay in the Vale.** Next up is Odda’s General Goods in Halwick. Use the [Vale checklist](https://github.com/Lingsch/games/blob/cce6094866c2b8f1ad08be5d53205027422bc727/wayfarer/art/studies/vale-inn/Vale-Art-Plan.md) for interiors, homes, Little Hollin and the roads beyond. Recheck Writing before adding named props.
+
+The [Wrong Cat interior](https://github.com/Lingsch/games/tree/cce6094866c2b8f1ad08be5d53205027422bc727/wayfarer/art/studies/vale-inn) is on wayfarer-art at cce6094. Gameplay should use Preview/preview.patch plus Preview/wayfarer/art/inn/Wrong-Cat-Room.glb on a fresh Build 16.5 copy. The fourth table and its seats move clear of a bed in this preview. Player.jpg shows the normal camera. Test the combined street and indoor overlays, older saves, crowd paths, pickups, cutaway angles and physical phones before any release. Neither preview is live.
+
 Saltmarrow’s 14 locations and the playable Quay Courier are live in 16.5. The [Halwick study](https://github.com/Lingsch/games/tree/127ee7315e2f3bb006b8bc85e286588b713d6b9d/wayfarer/art/studies/halwick) includes an editable Blender project, nine full-size renders, 18 source exports, optimized models and an optional test overlay. Keep original art on `wayfarer-art`. Gameplay owns the public build.
 
 ## Art review complete • Lamplight revision
@@ -14,7 +18,7 @@ Saltmarrow’s 14 locations and the playable Quay Courier are live in 16.5. The 
 
 The Wrong Cat and Odda’s have new copper lanterns. Eleven light anchors share the existing three-light selection across six locations. The bank, registrar and tannery retain their existing illumination. The clock has a slimmer case and a crescent pendulum. Both cats remain, in line with Writing’s review. No lore, sign names or town coordinates changed.
 
-All 18 GLBs were reimported. All nine doors, returns and distance models passed locally on desktop and touch emulation. Hobb’s clock fits the wider review frame. The normal follow camera shows the full clock coming from the left, but crops the display right at the doorway. Some approaches still show the opposite wall fading through the view. Gameplay should check camera occlusion, older saves and physical phone performance before release. The next art queue is the Alteration inventory, beginning with a small review set.
+All 18 GLBs were reimported. All nine doors, returns and distance models passed locally on desktop and touch emulation. Hobb’s clock fits the wider review frame. The normal follow camera shows the full clock coming from the left, but crops the display right at the doorway. Some approaches still show the opposite wall fading through the view. Gameplay should check camera occlusion, older saves and physical phone performance before release.
 
 ## Review reference
 
@@ -33,7 +37,7 @@ Hobb’s has a building across the lane. The close player camera and a left appr
 - Use original Blender geometry with readable silhouettes, bevels, material variation, grounded shadows and restrained lighting. Preserve established architecture, scale, world coordinates and door clearances. Saltmarrow is the benchmark. Switch or Switch 2 quality is a visual ambition. No hardware result has been established.
 - Include editable source, clean GLBs for close and distant views, thumbnails, a placement manifest, triangle counts and a short change list. Reimport the GLBs. Provide Gameplay the branch, revision and exact directory. Keep visual studies separate from release assets.
 - For animation, follow the December 14 art handoff and `wayfarer/art/animations/README.md`. Preserve Pip’s 15-joint rest pose, GLB +Z facing and 24 fps Timing.csv. For spell effects preserve release and contact frames, emissive colors and the established 48-frame staging.
-- After Halwick, reconcile the older 24-spell Alteration list against what exists. The prior eight-school estimate of 182 missing custom effects needs a fresh count. Deliver a small review set before a full school when direction remains uncertain.
+- The spell queue is deferred while the Vale is in progress. When resumed, reconcile the older 24-spell Alteration list against what exists. The prior eight-school estimate of 182 missing custom effects needs a fresh count. Deliver a small review set before a full school when direction remains uncertain.
 
 ## Working agreement
 
@@ -47,5 +51,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 |---|---|---|
 | 2026-12-15 | Halwick source and overlay at 50005b7 | Art reviews street views with Writing |
 | 2026-12-15 | About 10 minutes CT. Art revision 127ee73 verified. Nine sites tested on two browser layouts, 37 gallery views checked. | Director collects release decision. Gameplay checks physical devices and the narrow lane. |
+| 2026-12-15 | About 15 minutes CT. Verified cce6094. Wrong Cat indoor model, four renders, player view and Vale checklist. Standalone walkthrough and local Build 16.5 preview tested at desktop and phone widths. Fallback, interaction data, save, reload and exit passed. | Art continues with Odda’s. Gameplay reviews integration. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
