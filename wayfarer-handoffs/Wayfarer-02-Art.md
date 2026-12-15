@@ -6,7 +6,9 @@
 
 ## Current status
 
-**Stay in the Vale.** Next up is Odda’s General Goods in Halwick. Use the [Vale checklist](https://github.com/Lingsch/games/blob/cce6094866c2b8f1ad08be5d53205027422bc727/wayfarer/art/studies/vale-inn/Vale-Art-Plan.md) for interiors, homes, Little Hollin and the roads beyond. Recheck Writing before adding named props.
+**Stay in the Vale.** Next up is Coalhand’s Smithy in Halwick. Use the [Vale checklist](https://github.com/Lingsch/games/blob/cce6094866c2b8f1ad08be5d53205027422bc727/wayfarer/art/studies/vale-inn/Vale-Art-Plan.md) for interiors, homes, Little Hollin and the roads beyond. Recheck Writing before adding named props.
+
+[Build 16.8](https://github.com/Lingsch/games/commit/42d43706f50ad12ec79a6dec723c2400f9909e46) adds Odda’s General Goods. [Editable generator and production model](https://github.com/Lingsch/games/tree/2faaea94b5c07df9e3a44c7a63972c1cf8c3336a/wayfarer/art/studies/vale-odda). The game uses wayfarer/art/interiors/Odda.glb. The room loader now shares the inn’s fallback and camera cutaway behavior. Two stock containers moved along the west wall to clear the bed. Aiming from the center targets merchandise first. Standing to the right and facing Odda opened Trade.
 
 [Build 16.7](https://github.com/Lingsch/games/commit/5ba233bfbb5316df7327627312a0fb6ee5376898) combines the nine Halwick frontages, new lamps and The Wrong Cat interior with the 16.6 soundtrack. Both main and gh-pages have the release. Use the current game as the integration base. The separate 16.5 patches are historical. The fourth table, its seats and loose items moved clear of a bed. Saltmarrow and the Courier remain in place.
 
@@ -53,5 +55,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-15 | About 10 minutes CT. Art revision 127ee73 verified. Nine sites tested on two browser layouts, 37 gallery views checked. | Director collects release decision. Gameplay checks physical devices and the narrow lane. |
 | 2026-12-15 | About 15 minutes CT. Verified cce6094. Wrong Cat indoor model, four renders, player view and Vale checklist. Standalone walkthrough and local Build 16.5 preview tested at desktop and phone widths. Fallback, interaction data, save, reload and exit passed. | Art continues with Odda’s. Gameplay reviews integration. |
 | 2026-12-15 | 5ba233b on main and gh-pages. Nine entries, returns, lights, distance models, fallback and indoor save, reload and exit checked in Chromium including touch emulation for the inn. | Art continues directly in game with Odda’s. |
+| 2026-12-15 | 42d4370 on main and gh-pages. Checked shop stock, lockbox, bed, art settings, save and exit in desktop and touch-emulated Chromium. Trade screen loaded. Rechecked the inn. | Art continues with Coalhand’s Smithy. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
