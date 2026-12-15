@@ -6,11 +6,151 @@
 
 ## Current status
 
-First Halwick character group drafted. See Halwick people 01 for 24 profiles, 80 topic or document samples and six branching consequences. No production edits.
+Halwick people 02 adds entries 25 to 39, plus Kit and Sal, for review. Revision 5 remains unchanged. First Halwick character group drafted. See Halwick people 01 for 24 profiles, 80 topic or document samples and six branching consequences. No production edits.
 
 **Approved format, 2026-12-15 CT.** Focus on player-led keyword conversations, readable records, and independent NPC knowledge. No narrative prose, stage directions or scripted scenes in current writing. Defer scene design until Rod reopens it. Keep cloning and the quarry inquiry. The funeral can be background history. No encounter is required to introduce the two Clems.
 
 Vale inventory complete for story review. Mage’s tower retained. Clem crossover endorsed. The good tower mage is a failed clone. The evil original directs events in secret. New ensemble, opening, optional inquiry and four linked plots drafted for review. The shared deadline and interacting disasters stand. No production change.
+
+## Halwick people 02 | Who gets the boys? | 2026-12-15 CT
+
+**New draft for review.** Revision 5 stays intact. Each bold topic below is a proposed keyword. The number and topic together identify a draft reply. Speaker IDs point to [Vale script](https://github.com/Lingsch/games/blob/main/wayfarer-dev/script/02-the-vale.md) and [Choir conditions](https://github.com/Lingsch/games/blob/main/wayfarer/js/choir.js). New household names, errands and records are proposals. No new mandatory quest. All local replies require a present speaker and an accessible location.
+
+### School and tannery
+
+**25 · Nell Cobb | Renn’s daughter, new**
+
+- **Who are you?** “Nell Cobb. You’ll have to come round this side if you want me to hear you over the scraping.”
+- **Renn, whereabouts unknown** “I went down there once already. They asked me what he had on his feet. I’d have sworn he wore his good boots till I came home and found them under the bed.”
+- **Going back, relief still needed and Kit available** “I could go down when I finish here. Kit said he’d do the rest for me if I’d fetch his brothers. Well, if I’m fetching his brothers I might as well stay here and finish it myself.”
+- **Cover, pickup arranged and Kit working, edges finished** “Will you tell Kit I’ve done the edges on that one? He’ll go all round it again if he thinks I’ve just left it there.”
+- **Renn, safe and Nell informed** “He says they fit him fine. I’ve just had to cut the backs out of both his slippers.”
+- **Renn, death confirmed and Nell informed** “Would you mind telling them at the temple I got the broth? I’ve washed the bowl. I’ll bring it round.”
+
+**16 · Kit Bram | Additions only**
+
+- **Brothers, before arrangements** “Will you call in at the school for me? Ask Mrs Burdock if she’ll let the boys walk home with Sal. I’ve got to stay and give Nell a hand.”
+- **Brothers, Sal unavailable** “Mum can have them here if somebody walks them over. She’ll be up to her elbows till supper. Do you know anybody they’d go with?”
+- **Shift, arrangements confirmed** “Nell can go. Oh, hang on. Did she say if she’d done the edges?”
+
+**26 · Mrs Ada Burdock | Schoolmistress, new.**
+
+- **Who are you?** “Mrs Burdock. If you’re here about a place, how old will the child be come winter?”
+- **School, lessons at home site** “Mind where you put your coat. We’ve a leak right over those pegs.”
+- **School, lessons moved** “We’re in the temple till Hobb can get us dry again. Bring something to sit on. The little ones slide straight through the backs of those benches.”
+- **Bram boys, no consent yet** “I know Sal. I had her all the way through. Has anybody asked her?”
+- **Bram boys, Sal agreed and Kit requested her** “Yes, of course. Will you tell her to come right in? Last time she waited outside, the boys went out the other door looking for her.”
+- **Bram boys, trusted player with family permission** “You can take them over to the tannery. Let the big one tell you the way. He’s been learning his left from his right.”
+- **Bram boys, collected** “They’ve gone. Whichever of you sees Kit first, tell him I’ve got the small one’s coat.”
+
+**14 · Sal Coalhand | Additions only**
+
+- **Bram boys, free** “I can take them. Will you let Mrs Burdock know? I promised the little one he could sit up with me and work the bellows. I’d best go and ask Mum about that.”
+- **Bram boys, committed elsewhere** “I won’t be back by then. I can fetch them most days, only you’ve picked the one I can’t.”
+
+**27 · Bess Bram | Tannery owner, new**
+
+- **Work** “I can give you a morning to see how you get on. Wear something you can bear to lose.”
+- **Boys, trusted player** “Yes, I’d be obliged. Tell Mrs Burdock I said you could walk them here. If the little one says I let him ride home on the hides, I did. Once.”
+- **Boys, after arrival** “Did Mrs Burdock keep his coat again or do I need to go looking for it?”
+
+**School slate | private, after Sal confirmed** “Bram boys with Sal Coalhand today. Let the big one copy his sums before you rub them out. He’s to show his mother how we do it now.”
+
+**Effect.** Ask Sal or the family first. Mrs Burdock accepts Sal once both sides agree. A trusted player can volunteer with Bess’s permission. Confirm the pickup once, release Kit to cover and let Nell leave if the rescue is still open. No child escort assumed in the Sal route. Retire both offers when collected. If the rescue ends first, honour existing childcare and retire rescue prompts. Keep the quarry accessible independently. Optional journal while pending, “Find someone to collect Kit’s brothers from school so he can take Nell’s shift.” Use “the temple” after relocation. No reward or trust increase assumed.
+
+### Six Watch voices
+
+Provisional assignments to g1 through g6. Preserve generated names, actual duty and private histories. These are observations and requests. None identifies the rolled culprit.
+
+**28 · g1**
+
+- **Tickets, passes closed** “Where did you buy it? No, keep hold of it. I’m trying to find out how far back I’ve got to walk to catch the fellow.”
+- **Ticket seller, after a location is reported** “Was he still there when you left?”
+
+**29 · g2**
+
+- **Dogs, after the night sign** “I heard them from my bed. I’d only just got the baby off and there she was barking along with them.”
+- **Gate, same incident** “Couldn’t see it from ours. We’ve got the whole of the smithy in the way.”
+
+**30 · g3**
+
+- **Boots, after the pay sign, observed mending boots** “That’s wax on the thread. Here, run it through your fingers. See how it grips?”
+- **Pay, personally unpaid and willing to talk** “I’ve been home twice to ask my wife for my own pay in case she’d drawn it. You can imagine how well that went the second time.”
+
+**31 · g4**
+
+- **Watch House, while staffed** “Give the bell a good pull. We had a woman out there the better part of an hour once. She’d been knocking.”
+- **Warden, absent and whereabouts unknown** “I wish I could tell you. I’ve still got her dinner here.”
+
+**32 · g5**
+
+- **Graveyard, public** “If it’s a burial you want, Merrit takes the names. I can never tell you which bit of ground is whose.”
+- **Singing, heard by this guard** “I thought they were practising for the wedding. Then I met Sal on her way home and she asked me who was singing.”
+
+**33 · g6**
+
+- **Company, Rook present at the Cat** “The one by the fire. You’ll have to speak up. He can hear you perfectly well, only he likes to finish his dinner.”
+- **Company, after departure confirmed** “I went round to see if they’d take my lad. Lettie gave me his letter back. It was still folded up the way I’d done it.”
+
+### Guild rolls and the market below
+
+**34 · Oswin Tally | 4_tally, senior registrar**
+
+- **Who are you?** “Oswin Tally. If you’ve come to put your name on the rolls, spell it for me as you go.”
+- **Seal** “Yes, I take it to dinner. I came back one afternoon to find half the children in Halwick apprenticed to a dog.”
+- **Dorr, brass known** “The ring means the brass came back. When a man leaves of his own accord we put down the day he left. What’s Pim got in the margin?”
+- **Pim, friend** “Would you read me the top line? I can manage the rest once I know where to start. Pim does it every morning. She makes out she’s asking me if she’s got the right book.”
+
+**35 · Mags | 4_mags**
+
+- **Trade, market reached** “Put it down here where I can see the bottom of it. People always show me the good side.”
+- **Watch, trusted** “Nine years they’ve been looking for me. I’d be hurt if they stopped.”
+- **Warden, friend and discretion intact** “She knows. I’ve been down here nineteen years and she’s been in this inn often enough. You needn’t go telling her I said so.”
+- **Lost goods, trusted and item described** “Leave me a drawing of the mark. If you can’t draw it, tell me what you’d feel for with your thumb.”
+
+**36 · Big Odd | 4_odd**
+
+- **Work** “I used to do this at the gaol. People generally wanted to go the other way.”
+- **Mags, admitted** “She’s down there. Duck a bit sooner than you think.”
+
+**37 · Moth | 6_moth**
+
+- **Door** “Would you mind swapping seats? I like to see who’s coming in.”
+- **Lost goods, after Mags asks for a mark** “You can take a rubbing if you’ve got another one like it. Here, use the back of this.”
+
+**Market chit | after Mags accepts a description** “If it comes in, keep it till I’ve had a look. Don’t go offering extra for the mark. We’ll have a dozen by dinner.”
+
+**Effect.** The registry clarifies the limits of the brass evidence. The chit is an optional lead, pending a matching item and ownership check. No automatic recovery, guild admission or report to the Watch. Mags’s confidence requires personal trust. Keep criminal affiliation separate.
+
+### Inside the Pale Choir
+
+**38 · Brother Ansel | 5_ansel**
+
+- **Brother, known** “I’d got so used to singing the low part with him that when he died I kept coming in where he ought to have come in.”
+- **Brother, friend after the return is disclosed** “He used to put a finger in his ear when I went flat. I sang flat on purpose the other night. Went lower and lower till the man beside me had to stop.”
+- **Leaving, while his brother remains bound** “Who’ll know which one he is if I go?”
+
+**39 · Effie Lark | Choir linen keeper, new**
+
+- **Work** “I wash the singers’ collars. You’d think they could take them off before they ate.”
+- **Ansel, acquainted** “He brings me two every week. I used to put them in together till he asked me to give him his brother’s back just as it was.”
+- **Collar, trusted** “There’s a bit of a darn inside where it rubbed his neck. Ansel did it himself. He likes to be able to find it in the dark.”
+
+**Laundry wrapper | available independently in Effie’s keeping** “Effie, I’ve put his in again by mistake. Would you leave it out of the wash please? I’ll come for both on Thursday. Ansel”
+
+**Effect.** The wrapper opens Collar and Ansel with Effie. It establishes a request only. Keep the brother’s fate behind Ansel’s own disclosure. Neither the temple nor the wedding singers acquire Choir membership through these topics.
+
+### Gameplay limits and next pass
+
+Rod’s December 15 Gameplay answers 101–115 describe the day 30 calamity, loss of Vale population centres and the four story sites, and trusted people initiating requests. Use those as design direction. The current [fall code](https://github.com/Lingsch/games/blob/main/wayfarer/js/vfall.js) and [Choir checks](https://github.com/Lingsch/games/blob/main/wayfarer/js/choir.js) remain the implementation references. The graveyard informer comes from outside the Watch. Keep that separate from gate and payroll misconduct.
+
+On loss of Halwick, close unattended local errands. Retain witnessed outcomes. Never assume the player took the route associated with the winning disaster. Only offer these lines to survivors who know the relevant outcome, wherever encountered.
+
+- **Kit, boys reached Bess and Kit knows** “Mum says they walked all the way holding hands. I’d have paid good money to see who reached out first.”
+- **Mrs Burdock, collected before the fall and later whereabouts unknown** “I can tell you who came for them. After that you’ll have to ask somebody who went with them.”
+- **Nell, Renn missing and Nell escaped separately** “Have you seen my dad on the road? Renn Cobb. He’ll answer to Renn. He won’t hear you if you’re on his left.”
+
+Open for Gameplay review before implementation. Which household outcomes survive the reset? Can an NPC take over a pickup without an escort system? Does the released build store individual unpaid status? Suppress unsupported conditional replies. Next writing pass follows one displaced household across the four possible routes.
 
 ## Halwick people 01 | 2026-12-15 CT
 
@@ -557,5 +697,7 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-15 | Rod chose the good failed clone and evil original. Revised supper scene proposed. Live script still names Harron Ashlar. | Writing separates the two mages’ histories. Failure criterion and spelling open. |
 | 2026-12-15 | Rod deferred scripted scenes. Removed wake and supper sequences from the active draft. Kept six proposed inquiry topics. | Writing checks topic availability against evidence and surviving witnesses. |
 | 2026-12-15 | Writing checked main `5ba233b` and drafted Halwick people 01 in this handoff. New material for review. | Writing continues with the Watch, registry, cellar market, Choir and school households. |
+
+| 2026-12-15 | Drafted Halwick people 02 with 54 replies and three records. Checked main Choir and fall logic. No release. | Writing follows separated households. Gameplay to confirm pickup and reset state. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
