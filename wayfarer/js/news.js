@@ -2,6 +2,10 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 16.7', 'The streets of Halwick', [
+    'Look for the clock at Hobb’s Workshop and the produce stalls at Odda’s. Nine Halwick storefronts have new details, and lanterns light the street after dark.',
+    'Step inside The Wrong Cat to see the new bar, curtained beds and hearth. One table has moved to give the first bed more room.',
+  ]],
   ['Build 16.6', 'The soundtrack', [
     'Wayfarer has music. Every land has its own piece, and all of them grow from one short tune, the Call: up, up again, and a step down. You hear it first on the title screen as a horn call. Listen for it in every land.',
     'The Vale is a jig for whistle and fiddle. The Salt Coast is a sea song for accordion, low whistle and the men of the docks. The Thornwild has marimba, log drums and pan pipes. The Red Reach is a tune whistled over a galloping guitar. The Cinderlands have war drums, horns and a chant.',

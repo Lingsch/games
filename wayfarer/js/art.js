@@ -1,3 +1,4 @@
+import {marketFront} from './marketfronts.js';
 // Wayfarer: the modelled art from Rod's art handoff 13, worn over the drawn world.
 // Nothing about a building changes but how it looks: its walls (collision), door, owner, lock and save data stay as
 // places.js made them. Near the player its drawn shell is hidden and the modelled one shown: the light "distance"
@@ -76,7 +77,7 @@ function decide(s, d, R, hdOK) {
 }
 let tA = 0;
 function tick(dt) {
-  if ((tA -= dt) > 0) return; tA = .25; const c = G.cell, p = G.player; if (!c || !p) return;
+  if ((tA -= dt) > 0) return; tA = .25; syncInn(); const c = G.cell, p = G.player; if (!c || !p) return;
   { const v = G.cells.vale; if (v && !v._artSet && v.objs?.length) { v._artSet = 1; setupVale(v); } }
   const R = REACH(), list = [];
   const inside = !c.outdoor && !c.far;      // indoors or underground: the world outside keeps what it has, ready for the way out
@@ -112,7 +113,7 @@ function buildingSlot(b, cell) {
     hide: on => { if (b.mesh) b.mesh.visible = !on; },
     skip: () => (b._char && b._char.visible) || (land === 'vale' && ruined()) || (b.key.startsWith('gull') && burnedGull()) };
   SLOTS.add(s); b._art = s;
-  const front = saltFront(s);
+  const front = saltFront(s) || marketFront(s);
   if (front) SLOTS.add(front);
   return s;
 }
@@ -204,3 +205,27 @@ X.artSync = () => { tA = 0; for (const s of SLOTS) if (s.col) s.col.off = !artOn
 X.artTest = { SLOTS, FILES, REACH, SKIPPED, PLACED, tris, decide, artOn,
   shown: () => [...SLOTS].filter(s => s.cur).map(s => [s.key, s.cur]),
   stats: () => { let t = 0, n = 0; for (const s of SLOTS) if (s.inst) { t += tris(s.inst); n++; } return { shown: n, tris: Math.round(t), files: [...FILES.values()].filter(e => e.st === 'ok').length, loading: busy, errs: (window.wfArtErrors || []).slice(0, 5) }; } };
+
+// Keep the original mesh until the GLB is ready.
+function syncInn() {
+  const c = G.cell;
+  if (!c?.innBase) return;
+  if (!c.innAsset && artOn() && !c.innPending && Date.now() >= (c.innRetry || 0)) {
+    c.innPending=true;
+    loader.load(BASE+'inn/Wrong-Cat-Room.glb',g=>{
+      const room = prep(g.scene);
+      const inner=toonMat({fx:1,band:.12,soft:.03,lit:.55,side:THREE.DoubleSide});
+      // Cut away the wall between the high follow camera and the player.
+      inner.fragmentShader=inner.fragmentShader.replace('void main(){',`void main(){
+        if (vW.y>.025 && ((cameraPosition.z>5.0 && vW.z>4.87) ||
+          (cameraPosition.z< -5.0 && vW.z< -4.93) ||
+          (cameraPosition.x>6.55 && vW.x>6.45) ||
+          (cameraPosition.x< -6.55 && vW.x< -6.45))) discard;
+      `);
+      room.traverse(o=>{ if(o.isMesh)o.material=inner; });
+      c.group.add(room); c.innAsset=room;
+      room.visible=artOn(); c.innBase.visible=!room.visible;
+    },undefined,e=>{c.innPending=false; c.innRetry=Date.now()+60000; (window.wfArtErrors ||= []).push(String(e));});
+  }
+  if (c.innAsset) { c.innAsset.visible=artOn(); c.innBase.visible=!artOn(); }
+}

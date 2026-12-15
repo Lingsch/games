@@ -493,7 +493,7 @@ export function buildInterior(key) {
   else if (kind === 'home') homeRoom(c, key, w, d, L, T, cont);
   else if (kind === 'inn') { fur(c, g => P.counter(g, 5), L + 3.4, T + 2.4, 0, { hw: 2.6, hd: .4 }); for (let i = 0; i < 3; i++) fur(c, P.barrel, L + 1.2 + i * 1.0, T + .6, 0, .4); cont('cupboard', 'cupboard', L + 5, T + .4, 0); onTable(c, L + 3.4, T + 2.4, ['f_ale', 'f_ale', 'x_cup', 'f_bread', 'f_pie'], ow, 1.1);
     fur(c, P.hearth, w / 2 - .5, -1, -Math.PI / 2, { hw: 1.1, hd: .45 }); c.fires.push({ x: w / 2 - 1, y: .8, z: -1 }); c.objs.push({ kind: 'station', st: 'cook', x: w / 2 - 1.7, y: 0, z: -1, r: 1.8, name: 'Inn Hearth' });
-    for (const [x, z] of [[-.5, 0], [2.6, 2.6], [-3.4, 2.6], [3, -3]]) { fur(c, g => P.table(g, 1.4, 1.0), x, z, 0, { hw: .7, hd: .5 }); fur(c, P.stool, x - 1, z, 0, .25); fur(c, P.stool, x + 1, z, 0, .25); fur(c, P.stool, x, z - .9, 0, .25); onTable(c, x, z, ['x_cup', rng() < .5 ? 'f_ale' : 'x_plate'], ow); (c.seats = c.seats || []).push({ x: x - 1, z }, { x: x + 1, z }); c.objs.push({ kind: 'seat', x: x - 1, y: 0, z, yaw: Math.PI / 2, r: 1.1, name: 'Stool' }, { kind: 'seat', x: x + 1, y: 0, z, yaw: -Math.PI / 2, r: 1.1, name: 'Stool' }, { kind: 'seat', x, y: 0, z: z - .9, yaw: 0, r: 1.1, name: 'Stool' }); }
+    for (const [x, z] of [[-.5, 0], [2.6, 2.6], [-3.4, 2.6], key === 'inn' ? [.69, -3.12] : [3, -3]]) { fur(c, g => P.table(g, 1.4, 1.0), x, z, 0, { hw: .7, hd: .5 }); fur(c, P.stool, x - 1, z, 0, .25); fur(c, P.stool, x + 1, z, 0, .25); fur(c, P.stool, x, z - .9, 0, .25); onTable(c, x, z, ['x_cup', rng() < .5 ? 'f_ale' : 'x_plate'], ow); (c.seats = c.seats || []).push({ x: x - 1, z }, { x: x + 1, z }); c.objs.push({ kind: 'seat', x: x - 1, y: 0, z, yaw: Math.PI / 2, r: 1.1, name: 'Stool' }, { kind: 'seat', x: x + 1, y: 0, z, yaw: -Math.PI / 2, r: 1.1, name: 'Stool' }, { kind: 'seat', x, y: 0, z: z - .9, yaw: 0, r: 1.1, name: 'Stool' }); }
     placeItem(c, 'x_dice', -.5, .84, .3, { owner: 'bryn', id: 'bryndice' }); for (let i = 0; i < 3; i++) bedOb(c, -L - 1 - i * 1.7, T + 1.4, 0, ow, 0xb8483a, 10); cont('chest', 'chest', L + .7, T + 3.6, Math.PI / 2, { lock: 2, name: 'Innkeeper\'s Chest' }); c.spots.bar = { x: L + 3.4, z: T + 1.5 }; }
   else if (kind === 'store') { fur(c, g => P.counter(g, 4.4), 0, T + 3, 0, { hw: 2.3, hd: .4 }); c.spots.bar = { x: 0, z: T + 2 }; for (let i = 0; i < 3; i++) { fur(c, g => P.shelf(g, 1.6, false), L + 1.4 + i * 3.2, T + .25, 0, { hw: .8, hd: .2 });
       const ids = [['p_heal', 'p_mana', 'p_stam'], ['torch', 'lockpick', 'f_cheese'], ['x_candle', 'b_bestiary', 'p_night']][i]; ids.forEach((id, k) => placeItem(c, id, L + 1.0 + i * 3.2 + k * .4, .52 + (k % 2) * .6, T + .3, { owner: ow })); }
@@ -531,7 +531,10 @@ export function buildInterior(key) {
   if (kind === 'inn') laterGB(c, 'innRoom', M.worldIn, g => { g.push(1, 0, T + .6, 0); P.chest(g, 0x3a62a8); g.pop(); }, [{ kind: 'container', x: 1, y: 0, z: T + .6, r: 1.7, cid: 'home_inn', name: 'Your Chest', lock: 0 }], [{ x: 1, z: T + .6, r: .55, low: true }]);
   if (c.ups) { const s0 = c.sync; c.sync = () => { s0?.(); syncUps(c); }; }
   if (kind === 'house' || kind === 'school' || kind === 'granny') { pot(c, L + 1.55, d / 2 - .6, { owner: ow }); pot(c, -L - 2.1, d / 2 - .55, { owner: ow, big: 1 }); }
-  c.group.add(c.gb.mesh(M.worldIn)); c.gb = null; c.spots.in = { x: 0, z: d / 2 - 1.6 }; c.objs.push({ kind: 'door', x: 0, y: 0, z: d / 2 - .4, r: 1.7, to: 'vale', out: b.door, name: 'Leave' });
+  const originalRoom = c.gb.mesh(M.worldIn);
+  c.group.add(originalRoom);
+  if (key === 'inn') c.innBase = originalRoom;
+  c.gb = null; c.spots.in = { x: 0, z: d / 2 - 1.6 }; c.objs.push({ kind: 'door', x: 0, y: 0, z: d / 2 - .4, r: 1.7, to: 'vale', out: b.door, name: 'Leave' });
   for (const o of c.loose || []) { o.mesh = itemMesh(o.item); o.mesh.position.set(o.x, o.y, o.z); o.mesh.rotation.y = o.ry; c.group.add(o.mesh); }
   return c;
 }

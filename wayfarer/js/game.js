@@ -510,7 +510,10 @@ function updateLights(dt) {
     const n = (env.night - .12) / .88;
     for (const q of c.quayLamps) if (q.on) {
       const d = Math.hypot(q.x - p.x, q.z - p.z);
-      if (d < 14) L.push([d+3, q.x, q.y, q.z, 5.8, [.83*n, .46*n, .18*n]]);
+      if (d < 14) {
+        const gain = n * (q.strength ?? 1);
+        L.push([d+3, q.x, q.y, q.z, 5.8, [.83*gain, .46*gain, .18*gain]]);
+      }
     }
   }
   L.sort((a, b) => a[0] - b[0]); for (const l of L.slice(0, 3)) addLight(l[1], l[2], l[3], l[4], l[5][0] * fl, l[5][1] * fl, l[5][2] * fl);
