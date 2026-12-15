@@ -1,0 +1,146 @@
+[
+  {
+    "key": "inn",
+    "title": "The Wrong Cat",
+    "frame": 1,
+    "depth": 6.88,
+    "Close": {
+      "triangles": 12152,
+      "doorHalfWidth": 1.438,
+      "meshes": 6
+    },
+    "Distance": {
+      "triangles": 4666,
+      "doorHalfWidth": 1.438,
+      "meshes": 6
+    }
+  },
+  {
+    "key": "temple",
+    "title": "Temple of the Four",
+    "frame": 13,
+    "depth": 8.91,
+    "Close": {
+      "triangles": 18828,
+      "doorHalfWidth": 0.997,
+      "meshes": 6
+    },
+    "Distance": {
+      "triangles": 7596,
+      "doorHalfWidth": 0.997,
+      "meshes": 6
+    }
+  },
+  {
+    "key": "bank",
+    "title": "Mott and Nephew",
+    "frame": 25,
+    "depth": 6.57,
+    "Close": {
+      "triangles": 12638,
+      "doorHalfWidth": 1.136,
+      "meshes": 6
+    },
+    "Distance": {
+      "triangles": 4682,
+      "doorHalfWidth": 1.136,
+      "meshes": 6
+    }
+  },
+  {
+    "key": "store",
+    "title": "Odda",
+    "frame": 37,
+    "depth": 6.41,
+    "Close": {
+      "triangles": 11708,
+      "doorHalfWidth": 1.387,
+      "meshes": 6
+    },
+    "Distance": {
+      "triangles": 3737,
+      "doorHalfWidth": 1.387,
+      "meshes": 6
+    }
+  },
+  {
+    "key": "smithy",
+    "title": "Coalhand",
+    "frame": 49,
+    "depth": 5.96,
+    "Close": {
+      "triangles": 12004,
+      "doorHalfWidth": 1.523,
+      "meshes": 6
+    },
+    "Distance": {
+      "triangles": 3492,
+      "doorHalfWidth": 1.523,
+      "meshes": 6
+    }
+  },
+  {
+    "key": "watch",
+    "title": "Watch House",
+    "frame": 61,
+    "depth": 6.07,
+    "Close": {
+      "triangles": 9460,
+      "doorHalfWidth": 1.117,
+      "meshes": 6
+    },
+    "Distance": {
+      "triangles": 3332,
+      "doorHalfWidth": 1.117,
+      "meshes": 6
+    }
+  },
+  {
+    "key": "registrar",
+    "title": "Guild Registrar",
+    "frame": 73,
+    "depth": 5.92,
+    "Close": {
+      "triangles": 23998,
+      "doorHalfWidth": 0.948,
+      "meshes": 6
+    },
+    "Distance": {
+      "triangles": 4784,
+      "doorHalfWidth": 0.948,
+      "meshes": 6
+    }
+  },
+  {
+    "key": "tanner",
+    "title": "Bram",
+    "frame": 85,
+    "depth": 5.96,
+    "Close": {
+      "triangles": 12426,
+      "doorHalfWidth": 1.048,
+      "meshes": 6
+    },
+    "Distance": {
+      "triangles": 4823,
+      "doorHalfWidth": 1.048,
+      "meshes": 6
+    }
+  },
+  {
+    "key": "hobb",
+    "title": "Hobb",
+    "frame": 97,
+    "depth": 5.73,
+    "Close": {
+      "triangles": 10770,
+      "doorHalfWidth": 1.252,
+      "meshes": 6
+    },
+    "Distance": {
+      "triangles": 4514,
+      "doorHalfWidth": 1.252,
+      "meshes": 6
+    }
+  }
+]

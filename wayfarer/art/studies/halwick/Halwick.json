@@ -1,0 +1,56 @@
+[
+  {
+    "key": "inn",
+    "title": "The Wrong Cat",
+    "frame": 1,
+    "depth": 6.88
+  },
+  {
+    "key": "temple",
+    "title": "Temple of the Four",
+    "frame": 13,
+    "depth": 8.91
+  },
+  {
+    "key": "bank",
+    "title": "Mott and Nephew",
+    "frame": 25,
+    "depth": 6.57
+  },
+  {
+    "key": "store",
+    "title": "Odda",
+    "frame": 37,
+    "depth": 6.41
+  },
+  {
+    "key": "smithy",
+    "title": "Coalhand",
+    "frame": 49,
+    "depth": 5.96
+  },
+  {
+    "key": "watch",
+    "title": "Watch House",
+    "frame": 61,
+    "depth": 6.07
+  },
+  {
+    "key": "registrar",
+    "title": "Guild Registrar",
+    "frame": 73,
+    "depth": 5.92
+  },
+  {
+    "key": "tanner",
+    "title": "Bram",
+    "frame": 85,
+    "depth": 5.96
+  },
+  {
+    "key": "hobb",
+    "title": "Hobb",
+    "frame": 97,
+    "depth": 5.73
+  }
+]

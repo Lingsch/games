@@ -4,7 +4,7 @@ The approved [Admiralty lane and Courier study](Saltmarrow-Comparison.html) sets
 
 ## December 15 art review
 
-All 14 plots now have an art study. [Open the atlas and Blender package](../saltmarrow-coast/README.md) for all sites. The new displays have been reimported and their camera positions verified. Integration and playtesting remain open.
+All 14 plots now have an art study. [Open the atlas and Blender package](../saltmarrow-coast/README.md) for all sites. The new displays have been reimported and their camera positions verified. Build 16.5 integrates the displays and optional Quay Courier. Desktop Chromium and an emulated touch viewport passed all 14 door checks. Physical phone testing remains open.
 
 ## Building order
 
@@ -29,8 +29,8 @@ Work along a street so each review can show the finished building beside its nei
 
 ## Review each group
 
-- [ ] Keep reusable props separate from building geometry. Check door and path clearance.
-- [ ] Compare daylight and dusk from the same street camera with the Courier for scale.
+- [x] Keep reusable props separate from building geometry. Check door and path clearance.
+- [x] Compare daylight and night from the same street camera with the Courier for scale.
 - [x] Export close and distance models. Record and compare triangle counts.
 - [ ] Review every view on a phone and check materials in the game.
 - [x] Save editable sources, previews and exports to wayfarer-art.
@@ -39,3 +39,7 @@ Work along a street so each review can show the finished building beside its nei
 
 Use the 40,792-triangle Courier for close views. Test the 8,992-triangle original as a distance option. Check facial movement, clothing, recoloring and animation timing before expanding to the remaining races. Measure a crowded street on desktop and phone before selecting default detail levels.
 
+
+## Halwick
+
+[The market streets](../halwick/README.md) have nine separate Blender studies ready for review. These are not deployed.
