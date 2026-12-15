@@ -9,6 +9,7 @@ import * as THREE from './three.js';
 import { GLTFLoader } from './gltf/GLTFLoader.js';
 import { MeshoptDecoder } from './gltf/meshopt_decoder.module.js';
 import { G, S, X } from './core.js';
+import { QUAY } from './quay.js';
 import { CHARS } from './charlist.js';
 
 const BASE = new URL('../art/chars/', import.meta.url).href;
@@ -32,7 +33,14 @@ export function modelFor(L) { const P = PEOPLE[L.people]; if (!P) return null; l
   if (L.people === 'varr') { const h = list.filter(m => m.n.toLowerCase().endsWith(' ' + (L.horns || 'stag'))); if (h.length) list = h; }
   const sd = L.sd ?? Math.round((L.skin || 0) % 9973 + (L.top || 0) % 7919); return list[Math.abs(sd) % list.length]; }
 // a ready template for this look, or null (and start loading it)
-export function templateFor(L, gear = {}) { if (!on() || !NEWFOR[L.people] || L.kind) return null; if (L.people === 'human') return humanFor(L, gear); const M = modelFor(L); if (!M) return null; const f = useLite() && M.lite ? M.lite : M.f, t = TPL[f];
+export function templateFor(L, gear = {}) { if (!on() || !NEWFOR[L.people] || L.kind) return null; if (L.people === 'human') {
+    if (L.quayCourier) {
+      if (!TPL[QUAY.f]) load(QUAY.f);
+      if (TPL[QUAY.f].ready) return TPL[QUAY.f];
+    }
+    return humanFor(L, gear);
+  }
+  const M = modelFor(L); if (!M) return null; const f = useLite() && M.lite ? M.lite : M.f, t = TPL[f];
   if (t?.ready) return t; if (!t) load(f); return null; }
 function load(f) { TPL[f] = { ready: false }; pending++;
   loader.load(BASE + f, g => { try { TPL[f] = prep(g, f.includes('07-varr') ? 'varr' : f.includes('04-grael') ? 'grael' : f.includes('08-sallow') ? 'sallow' : 'human'); TPL[f].file = f; } catch (e) { TPL[f] = { ready: false, err: String(e) }; (window.wfArtErrors = window.wfArtErrors || []).push(f + ': ' + e); }
@@ -116,6 +124,9 @@ export function bodyFrom(T, L, B, cols) { const bone = (parent, x, y, z) => { co
   const extra = {}; const bOf = n => B[n] && BODY.includes(n) ? B[n] : extra[n] || mk(n);
   function mk(n) { const j = T.joints[n]; if (!j) return B.spine; const par = j.parent ? bOf(j.parent) : B.pelvis, pw = j.parent ? T.joints[j.parent]?.w : new THREE.Vector3(); const p = j.w.clone().sub(pw || new THREE.Vector3()); return extra[n] = bone(par, p.x, p.y, p.z); }
   for (const n of T.jn) bOf(n);
+  // The Courier has an authored palette. Keep the skin, brass, feather, irises
+  // and coat together, leaving the saved human appearance and gear untouched.
+  if (T.file === QUAY.f) return { P:T.P, N:T.N, C:T.C, CW:T.cw, bones:T.J, names:T.jn, bOf, extra };
   // recolour: skin from the look; the main clothes from the look (or the armour worn); the rest as painted
   const want = (RECOL[T.people] ? [cols.skin, cols.top, cols.legs] : [null, cols.armour, null]).map(h => h == null ? null : hexRGB(h)); const n = T.J.length, C = new Float32Array(n * 3);
   const pc = T.pal.map((e, i) => { const r = T.role[i], w = r >= 0 ? want[r] : null, rc = r >= 0 ? T.roleC[r] : null; if (!w || !rc) return e.c; const k = (lum(e.c) + .02) / (lum(rc) + .02); return w.map(x => Math.min(1, x * k)); });

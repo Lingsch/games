@@ -5969,7 +5969,11 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `mylife·cb5179`: You look at the sky like a herder does, before you look at anything else.
 - `mylife·5b22d0`: You carry yourself like someone who has killed something bigger than a wolf.
 
-### news.js (159 lines)
+### news.js (163 lines)
+- `news·3ebae9`: A morning in Saltmarrow
+- `news·2259ff`: Look for the citrus stall outside the Admiralty, the bells at the Chapel of the Tides and the letter waiting under the roses. Fourteen Saltmarrow streets and doorways have new details.
+- `news·f6fe65`: Open System, then Character gallery, to see the Quay Courier. Human travellers with modelled people can also turn on Quay Courier in System. Switch it off to return to your usual appearance.
+- `news·2c77b6`: The town uses simpler details in the distance. The Buildings setting still lets you return to the drawn town.
 - `news·93c079`: Spells glow.
 - `news·e2e39d`: The art chat's spell light now glows in the game as it does in its reels: every piece has a soft halo and a bright shell, moving pieces leave afterglow behind them, and the ground under you lights up in the spell's colour while it plays.
 - `news·ea093a`: Settings: Spell glow, on or off. Off is lighter on an old phone.
@@ -6336,6 +6340,9 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `places·1171f8` name: A Board on a Stake
 - `places·5aa026` name: Your Alchemy Table
 - `places·2b04f4` name: Your Rune Bench
+
+### quay.js (1 lines)
+- `quay·64e4bd` n: Quay Courier
 
 ### ruin.js (40 lines)
 - `ruin·8ad0d8` name: The singing dead

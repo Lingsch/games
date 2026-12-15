@@ -506,6 +506,13 @@ function updateLights(dt) {
   if (S.eq.light || R.hasFxP('light')) addLight(p.x, p.y + 1.8, p.z, 12.5, 1.0 * fl, .8 * fl, .45 * fl);
   for (const f of c.fires) { const d = Math.hypot(f.x - p.x, f.z - p.z); if (d < 36) L.push([d, f.x, f.y + .4, f.z, 10, f.c || [1, .62, .28]]); }
   if (c.outdoor) { const n = env.night; for (const q of c.lamps) { const lit = !S.world.lampsOut[q.id]; q.flame.visible = lit && n > .15; if (!lit || n < .25) continue; const d = Math.hypot(q.x - p.x, q.z - p.z); if (d < 32) L.push([d + 3, q.x, q.y, q.z, 9.5, [.95 * n, .78 * n, .45 * n]]); } }
+  if (c.quayLamps && env.night > .12) {
+    const n = (env.night - .12) / .88;
+    for (const q of c.quayLamps) if (q.on) {
+      const d = Math.hypot(q.x - p.x, q.z - p.z);
+      if (d < 14) L.push([d+3, q.x, q.y, q.z, 5.8, [.83*n, .46*n, .18*n]]);
+    }
+  }
   L.sort((a, b) => a[0] - b[0]); for (const l of L.slice(0, 3)) addLight(l[1], l[2], l[3], l[4], l[5][0] * fl, l[5][1] * fl, l[5][2] * fl);
   if (c.outdoor && env.rain > .05) for (let i = 0; i < 2; i++) if (Math.random() < env.rain) { const x = p.x + (Math.random() - .5) * 18, z = p.z + (Math.random() - .5) * 18, y = c.hgt(x, z); if (y > (c.water || -99)) V.drip(x, y, z); }
   X.rain?.((env.rain || 0) * (c.outdoor ? 1 : .3));

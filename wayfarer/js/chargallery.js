@@ -7,7 +7,10 @@ import { GLTFLoader } from './gltf/GLTFLoader.js';
 import { MeshoptDecoder } from './gltf/meshopt_decoder.module.js';
 import { G, S, X } from './core.js';
 import { card, bind, open, close } from './ui.js';
-import { CHARS } from './charlist.js';
+import { CHARS as catalog } from './charlist.js';
+import { QUAY } from './quay.js';
+
+const CHARS = catalog.map(p => p.inGame === 'human' ? { ...p, models: [QUAY, ...p.models] } : p);
 
 const BASE = new URL('../art/chars/', import.meta.url).href;
 const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);

@@ -10,6 +10,7 @@ import * as THREE from './three.js';
 import { GLTFLoader } from './gltf/GLTFLoader.js';
 import { MeshoptDecoder } from './gltf/meshopt_decoder.module.js';
 import { G, S, X, hash2 } from './core.js';
+import { saltFront } from './saltfronts.js';
 import { SALT } from './saltplaces.js';
 import { toonMat } from './toon.js';
 import { BUILDINGS } from './places.js';
@@ -60,6 +61,14 @@ function show(s, f) { if (s.cur === f) return; if (s.inst) { s.holder.remove(s.i
   s.hide?.(!!f); }
 function decide(s, d, R, hdOK) {
   if (!artOn() || s.skip?.()) return null;
+  if (s.parent) {
+    // The house is processed first at the same distance. Never float a display over
+    // the fallback shell, or spend a building's HD slot on the street furniture.
+    if (!s.parent.cur || d >= R.p + (s.cur ? 12 : 0)) return null;
+    const close = Math.min(R.hd, G.touch ? 19 : 30);
+    return hdOK && s.parent.cur === s.parent.files[0] && d < close + (s.cur === s.files[0] ? 5 : 0)
+      ? s.files[0] : s.files[1];
+  }
   if (s.files.length === 1) return d < R.p || (s.cur && d < R.p + 15) ? s.files[0] : null;
   const [hd, far] = s.files;
   if (hdOK && (d < R.hd || (s.cur === hd && d < R.hd + 10))) return hd;
@@ -73,13 +82,18 @@ function tick(dt) {
   const inside = !c.outdoor && !c.far;      // indoors or underground: the world outside keeps what it has, ready for the way out
   for (const s of [...SLOTS]) { if (G.cells[s.cell.id] !== s.cell) { show(s, null); SLOTS.delete(s); continue; }
     if (s.cell !== c && inside) { if (s.cur) file(s.cur).want = 0; continue; } list.push([s, s.cell === c ? Math.hypot(s.x - p.x, s.z - p.z) : Infinity]); }
-  list.sort((a, b) => a[1] - b[1]); let hdN = 0;
+  list.sort((a, b) => a[1] - b[1]); let hdN = 0, frontN = 0;
   for (const e of FILES.values()) if (!(inside && e.users > 0)) e.want = Infinity;
   for (const [s, d] of list) {
-    const hdOK = s.files.length === 2 && hdN < R.hdMax, w = decide(s, d, R, hdOK); if (w === s.files[0] && s.files.length === 2) hdN++;
+    const hdOK = s.parent ? frontN < (G.touch ? 2 : 4) : s.files.length === 2 && hdN < R.hdMax;
+    const w = decide(s, d, R, hdOK);
+    if (w === s.files[0] && s.files.length === 2) { if (s.parent) frontN++; else hdN++; }
     if (!w) { show(s, null); continue; }
     const e = file(w); e.want = Math.min(e.want, d);
     if (e.st === 'ok') show(s, w);
+    // A frontage can wait for its near file without fetching two models on arrival.
+    // If the near file fails, keep the distance set as a fallback.
+    else if (s.parent && w === s.files[0] && e.st !== 'err') continue;
     else if (s.files.length === 2 && w === s.files[0]) { const f = file(s.files[1]); f.want = Math.min(f.want, d - 1); if (f.st === 'ok' && !s.cur) show(s, s.files[1]); }      // the far model while the near one comes
     else if (e.st === 'err') show(s, null);
   }
@@ -97,7 +111,10 @@ function buildingSlot(b, cell) {
   const s = { key: b.key, b, cell, x: b.x, z: b.z, holder, files: ['b/' + b.key + '.glb', 'd/' + b.key + '.glb'],
     hide: on => { if (b.mesh) b.mesh.visible = !on; },
     skip: () => (b._char && b._char.visible) || (land === 'vale' && ruined()) || (b.key.startsWith('gull') && burnedGull()) };
-  SLOTS.add(s); b._art = s; return s;
+  SLOTS.add(s); b._art = s;
+  const front = saltFront(s);
+  if (front) SLOTS.add(front);
+  return s;
 }
 // the mill wheel turns: its model hangs where the art puts the axle (1.72 above the mill's base) and copies the drawn
 // wheel's turn every frame; the drawn wheel's own shape is hidden by drawing none of it

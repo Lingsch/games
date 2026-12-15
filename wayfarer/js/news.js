@@ -2,6 +2,11 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 16.5', 'A morning in Saltmarrow', [
+    'Look for the citrus stall outside the Admiralty, the bells at the Chapel of the Tides and the letter waiting under the roses. Fourteen Saltmarrow streets and doorways have new details.',
+    'Open System, then Character gallery, to see the Quay Courier. Human travellers with modelled people can also turn on Quay Courier in System. Switch it off to return to your usual appearance.',
+    'The town uses simpler details in the distance. The Buildings setting still lets you return to the drawn town.'
+  ]],
   ['Build 16.4', 'Spells glow.', [
     'The art chat\'s spell light now glows in the game as it does in its reels: every piece has a soft halo and a bright shell, moving pieces leave afterglow behind them, and the ground under you lights up in the spell\'s colour while it plays.',
     'Settings: Spell glow, on or off. Off is lighter on an old phone.' ]],
