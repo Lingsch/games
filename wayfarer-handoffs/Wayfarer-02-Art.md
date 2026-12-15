@@ -6,9 +6,17 @@
 
 ## Current status
 
-Saltmarrow’s 14 locations and the playable Quay Courier are live in 16.5. The [Halwick study](https://github.com/Lingsch/games/tree/50005b78fafb3118de69fc542af15d5f411a3d14/wayfarer/art/studies/halwick) includes an editable Blender project, nine full-size renders, 18 source exports, optimized models and an optional test overlay. Keep original art on `wayfarer-art`. Gameplay owns the public build.
+Saltmarrow’s 14 locations and the playable Quay Courier are live in 16.5. The [Halwick study](https://github.com/Lingsch/games/tree/127ee7315e2f3bb006b8bc85e286588b713d6b9d/wayfarer/art/studies/halwick) includes an editable Blender project, nine full-size renders, 18 source exports, optimized models and an optional test overlay. Keep original art on `wayfarer-art`. Gameplay owns the public build.
 
-## First review
+## Art review complete • Lamplight revision
+
+**Ready for Rod’s review.** Gameplay should use the entire folder at `127ee73` on `wayfarer-art` under `wayfarer/art/studies/halwick/`. Apply Preview/halwick.patch and its matching assets to a fresh Build 16.5 checkout as described in README.md. The revised shadow atlas, lamp settings and model pairs belong together. No live release was made by Art.
+
+The Wrong Cat and Odda’s have new copper lanterns. Eleven light anchors share the existing three-light selection across six locations. The bank, registrar and tannery retain their existing illumination. The clock has a slimmer case and a crescent pendulum. Both cats remain, in line with Writing’s review. No lore, sign names or town coordinates changed.
+
+All 18 GLBs were reimported. All nine doors, returns and distance models passed locally on desktop and touch emulation. Hobb’s clock fits the wider review frame. The normal follow camera shows the full clock coming from the left, but crops the display right at the doorway. Some approaches still show the opposite wall fading through the view. Gameplay should check camera occlusion, older saves and physical phone performance before release. The next art queue is the Alteration inventory, beginning with a small review set.
+
+## Review reference
 
 Open `wayfarer/art/studies/halwick/Halwick.blend` in Blender 4.3.2. Select the camera markers below. Compare the study against the player camera in the preview. Check the near and distance models, daytime readability and the evening silhouette.
 
@@ -38,5 +46,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | Central date | Evidence and status | Next owner and action |
 |---|---|---|
 | 2026-12-15 | Halwick source and overlay at 50005b7 | Art reviews street views with Writing |
+| 2026-12-15 | About 10 minutes CT. Art revision 127ee73 verified. Nine sites tested on two browser layouts, 37 gallery views checked. | Director collects release decision. Gameplay checks physical devices and the narrow lane. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
