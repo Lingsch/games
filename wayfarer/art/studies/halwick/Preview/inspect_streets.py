@@ -34,8 +34,8 @@ with sync_playwright() as pw:
  wf.step(3);for(let i=0;i<160;i++){X.artSync();await sleep(55);if(i>6&&![...A().FILES.values()].some(e=>e.st==='load'||e.st==='idle'&&e.want<Infinity))break}
  wf.step(3);return [k,b._art.cur,A().stats(),G.cell.id,S.clock,G.player.y]};
  window.snap=(k,pose=0)=>{const {cam,renderer:r,player:p}=G,b=B[k],yaw=b.yaw||0,sn=Math.sin(yaw),cs=Math.cos(yaw),D=b.d*.5;
- if(pose!==1){const d=D+(k==='hobb'?5.5:k==='inn'?11:k==='temple'?10:9),side=pose===2?3:.3;
- cam.fov=k==='hobb'?68:50;cam.updateProjectionMatrix();cam.position.set(b.x+sn*d+cs*side,b.y+2.15,b.z+cs*d-sn*side);cam.lookAt(b.x+sn*D,b.y+1.85,b.z+cs*D);Uni?.uCamPos.value.copy(cam.position)}
+ if(pose!==1){const d=D+(k==='hobb'?5.5:k==='inn'?11:k==='temple'?10:9),side=k==='hobb'?0:pose===2?3:.3;
+ cam.fov=k==='hobb'?78:50;cam.updateProjectionMatrix();cam.position.set(b.x+sn*d+cs*side,b.y+2.15,b.z+cs*d-sn*side);cam.lookAt(b.x+sn*D,b.y+1.85,b.z+cs*D);Uni?.uCamPos.value.copy(cam.position)}
  Gm.render();return [r.domElement.toDataURL('image/jpeg',.93).split(',')[1],r.info.render.calls,r.info.render.triangles,r.info.memory.geometries, r.getContext().getError()]};
  }''',[keys,touch])
  print('setup',p.evaluate('K.map(k=>[k,B[k]?.x,B[k]?.y,B[k]?.z,B[k]?.yaw])'))
@@ -84,6 +84,8 @@ with sync_playwright() as pw:
   shot(k)
   p.evaluate('''k=>{wf.S.clock=1320;wf.step(4)}''',k)
   shot(k,0,k+'-night')
+  if k in ('inn','hobb','store'):
+   check(p.evaluate("wf.G.cell.quayLamps.some(l=>l.on)"),k+' market lights active')
   p.evaluate("wf.S.clock=780;wf.step(4)")
   r=p.evaluate((here/'compare.js').read_text(),k)
   result.append(r)
@@ -96,6 +98,6 @@ with sync_playwright() as pw:
  for k in keys:
   p.evaluate('k=>move(k,3)',k)
   check(p.evaluate('k=>[...A().SLOTS].find(a=>a.key==="front/"+k).cur==="halwick/far/"+k+".glb"',k),k+' far')
-  if k in ['inn','bank','hobb']:shot(k,0,k+'-lite')
+  shot(k,0,k+'-lite')
  check(not errors and p.evaluate('!(window.wfErrors||[]).length&&!(window.wfArtErrors||[]).length'),'runtime and assets')
  b.close()

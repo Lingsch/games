@@ -75,6 +75,19 @@ def cat(x,y,z,s,m):
   oval(x+s*(.13+k*.106),y-.133*s,z+.048*s,.08*s,.09*s,.051*s,milk,6)
  disk(x+.16*s,y-.215*s,z+.266*s,.024*s,.027,coral)
  tube([(x+s*a,y+s*b,z+s*c) for a,b,c in [(-.23,0,.15),(-.39,-.06,.19),(-.51,0,.3),(-.45,.05,.52),(-.53,.04,.58)]],[.066*s,.059*s,.05*s,.046*s,.033*s],m,7)
+def bracket(x,y,z,paint):
+ # Hanging copper lantern on an oak beam, fastened to the shop wall
+ box(x,y+.48,z+.31,.156,.15,.715,walnut)
+ box(x,y+.23,z+.58,.126,.85,.115,elm)
+ rail(x,y+.47,z+.14,x,y+.05,z+.564,.05,foil)
+ lantern(x,y,z-.122,.188)
+ vsl(x,y,z+.284,[(0,.242),(.032,.246),(.144,.079),(.166,.068)],paint,8)
+ ring(x,y,z+.305,.233,.022,foil,12)
+ post(x,y,z+.438,.135,.028,iron)
+ if not lite:
+  for sign in (-1,1):
+   rail(x+sign*.126,y-.137,z-.024,x-sign*.126,y-.137,z+.238,.012,foil,5)
+  disk(x,y-.21,z+.107,.049,.024,foil)
 def inn():
  paving(11.98,2.44)
  for i in range(3):box(0,-.64+i*.58,.033,1.8,.558,.048,wine)
@@ -107,7 +120,8 @@ def inn():
   post(x,.49,.014,2.88,.087,walnut)
   lantern(x,.49,2.89)
   ring(x,.49,2.83,.117,.03,foil,12)
- done('Two gas lamps and primroses')
+ for x in (-1.46,1.46):bracket(x,.109,2.292,teal)
+ done('Hearth lamps and primroses')
  panel(4.258,-.37,.753,1.038,1.22,night,elm)
  for j in [-1,1]:box(4.258+j*.445,-.33,.123,.101,.124,.248,walnut)
  disk(4.258,-.447,1.036,.198,.036,quince)
@@ -271,7 +285,8 @@ def store():
   vsl(x,-.36,0,[(0,.109),(.36,.086),(.489,.042)],rope)
   post(x,-.36,.318,.073,.102,redwax,8)
  garden(4.466,-.659,.016,.325,.49,ink,[quince,white])
- done('Brooms and buttercups')
+ for x in (-1.53,1.53):bracket(x,.061,2.31,spruce)
+ done('Lanterns, brooms and buttercups')
 def smithy():
  paving(9.28,2.25)
  for s in [-1,1]:
@@ -497,7 +512,7 @@ def hobb():
   box(0,.642-j*.318,.032,1.684,.301,.026,slate)
   for s in [-1,1]:disk(.699*s,.631-j*.318,.056,.037,.066,foil)
  done('Slate entry')
- x=-2.381
+ x=-2.147
  box(x,0,1.482,1.422,.766,2.94,walnut)
  panel(x,-.388,1.177,1.217,1.864,night,elm)
  for z in [.154,2.086,3.184]:
@@ -514,12 +529,37 @@ def hobb():
  for a,r in [(2.61,.308),(.64,.405)]:
   rail(x,-.637,2.609,x+r*cos(a),-.637,2.609+r*sin(a),.031,night)
  disk(x,-.669,2.609,.071,.049,redwax)
+ # Polished chapter ring, midnight quarters and a pierced brass sun
+ for j in range(4):
+  a=j*pi/2
+  disk(x+.467*cos(a),-.64,2.609+.467*sin(a),.056,.036,teal)
+ if not lite:
+  for j in range(60):
+   a=j*pi/30
+   if j%5:disk(x+.485*cos(a),-.598,2.609+.485*sin(a),.011,.025,elm)
+  arc(x,-.594,2.609,.386,0,pi*2,.01,foil,48)
+ disk(x,-.716,2.609,.038,.031,gold)
+ for a in (-1,1):
+  disk(x+a*.571,-.524,3.071,.061,.044,light)
+  disk(x+a*.57,-.524,2.18,.051,.044,teal)
  bird(x,.024,3.294,1.189,teal)
  done('Ten past ten and cuckoo')
  rail(x,-.573,1.867,x+.2,-.573,.611,.034,foil)
  disk(x+.2,-.573,.611,.234,.092,gold)
  cog(x-.172,-.525,1.637,.36,foil,14);cog(x+.329,-.528,1.268,.251,silver,11)
+ disk(x+.2,-.635,.611,.177,.032,teal)
+ disk(x+.2,-.664,.611,.121,.036,foil)
+ disk(x+.247,-.688,.653,.105,.022,teal)
+ for j in range(7):
+  dx=-.39+.089*j
+  disk(x+dx,-.49,.298+.043*sin(j*2),.027,.053,light if j%2 else gold)
  done('Pendulum and escapement')
+ # Slim the clock case and recess it toward the wall in the narrow lane.
+ for ob in batch[-3:]:
+  for v in ob.data.vertices:
+   v.co.x=x+(v.co.x-x)*.889
+   v.co.y=v.co.y*.766+.244
+   v.co.z*=.844
  table(2.354,0,2.115,.923,.801,night)
  vsl(2.24,.022,.851,[(0,.416),(.093,.472),(.117,.328),(.29,.122),(.451,.111)],walnut)
  oval(2.24,.022,1.842,.306,.306,.306,gold)
@@ -529,10 +569,16 @@ def hobb():
   arc(2.24,.022,1.842,r,0,pi*2,.021,foil,36)
   a=[1.41,3.66,.426][i];oval(2.24+r*cos(a),.022,1.842+r*sin(a),.112,.112,.112,[teal,berry,lapis][i])
  for i in range(3):book(3.11,-.184,.916+i*.14,.482,[wine,night,spruce][i])
+ for j in range(8):
+  a=j*pi/4
+  disk(2.24+.826*cos(a),-.01,1.842+.826*sin(a),.044,.056,foil)
+ for i in [-1,1]:
+  rail(2.24+i*.52,0,.87,2.24+i*.52,0,1.184,.042,foil)
  done('Orrery and tables')
  for s in [-1,1]:
-  x=3.371*s
+  x=3.68*s
   box(x,.251,1.267,.104,.099,2.475,walnut)
   lantern(x,.251,2.512,.177)
+  vsl(x,.251,2.94,[(0,.236),(.036,.24),(.164,.072)],teal,8)
   garden(x,-.677,.013,.306,.417,frog,[sun,white])
  done('Window lights and calendula')

@@ -5,12 +5,12 @@
     "frame": 1,
     "depth": 6.88,
     "Close": {
-      "triangles": 12152,
+      "triangles": 13684,
       "doorHalfWidth": 1.438,
       "meshes": 6
     },
     "Distance": {
-      "triangles": 4666,
+      "triangles": 5658,
       "doorHalfWidth": 1.438,
       "meshes": 6
     }
@@ -53,12 +53,12 @@
     "frame": 37,
     "depth": 6.41,
     "Close": {
-      "triangles": 11708,
+      "triangles": 13240,
       "doorHalfWidth": 1.387,
       "meshes": 6
     },
     "Distance": {
-      "triangles": 3737,
+      "triangles": 4729,
       "doorHalfWidth": 1.387,
       "meshes": 6
     }
@@ -133,12 +133,12 @@
     "frame": 97,
     "depth": 5.73,
     "Close": {
-      "triangles": 10770,
+      "triangles": 17424,
       "doorHalfWidth": 1.252,
       "meshes": 6
     },
     "Distance": {
-      "triangles": 4514,
+      "triangles": 5606,
       "doorHalfWidth": 1.252,
       "meshes": 6
     }

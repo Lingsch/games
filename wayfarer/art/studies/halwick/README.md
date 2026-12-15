@@ -4,6 +4,14 @@ Nine proposals for the opening town. Source architecture and coordinates come fr
 
 ![Nine Halwick shopfronts](Halwick-Market.jpg)
 
+### Lamplight revision • 15 December 2026
+
+Use this folder as a complete set, replacing the earlier preview in a fresh test checkout. The Wrong Cat and Odda’s now have hanging lanterns. Hobb’s has a shallower clock case, enamel details, a crescent pendulum and revised clearance. Its clock and orrery share a tight lane. The full clock is visible on the approach from the left. Standing directly at the threshold can crop the display. The 78-degree review camera at Hobb’s is for stills only. The usual 52-degree follow camera stays unchanged.
+
+Eleven light anchors serve six sites. The bank, tannery and registrar retain existing lighting. Preview/halwick.patch connects the art and allows a per-lamp strength, with the original strength as default for Saltmarrow. The existing night fade, distance limit and three-light selection remain in use. The shared contact texture and the new tile coordinates must travel together.
+
+### Blender views
+
 Open Halwick.blend in Blender 4.3.2. Select a timeline marker and use camera view. The Courier moves to the new site at each marker. Frames between markers are for positioning. The nine businesses are shown on a neutral surface so the frontage can be assessed independently of the rest of the town. The camera does not represent a normal player view.
 
 | Frame | Plot | Study |
@@ -18,7 +26,7 @@ Open Halwick.blend in Blender 4.3.2. Select a timeline marker and use camera vie
 | 85 | tanner | Stretched hide, two dye vats and six pairs of boots |
 | 97 | hobb | Clockwork, a cuckoo and a miniature orrery |
 
-Each plot has six editable groups in each detail collection. Only the close groups render by default. The 18 GLBs include additions in the building's local coordinates. The base buildings and the Courier remain in the Blender study. The combined close sets have 123,984 triangles. Distance sets have 41,626. All exports were reimported and checked. Renders contains the full-size Blender views. The F numbers on the review sheet match the camera markers.
+Each plot has six editable groups in each detail collection. Only the close groups render by default. The 18 GLBs include additions in the building's local coordinates. The base buildings and the Courier remain in the Blender study. The combined close sets have 133,702 triangles. Distance sets have 44,702. All exports were reimported and checked. Renders contains the full-size Blender views. The F numbers on the review sheet match the camera markers.
 
 ### Rebuild the study
 
@@ -26,7 +34,7 @@ Start in the source folder with Halwick-base.blend. Run Blender with render.py f
 
 ### In-game preview
 
-The Preview directory contains a small optional overlay for a disposable checkout of Build 16.5 at a1d1d7d. This overlay adds near and far models, a shared shadow texture and 22 collision boxes. Keep it separate from a live installation. From the root of that disposable game checkout, set P to the absolute path of this Preview folder and run the following commands with Python, Playwright and Chromium available.
+The Preview directory contains a small optional overlay for a disposable checkout of Build 16.5 at a1d1d7d. This overlay adds near and far models, a shared shadow texture and 24 collision boxes. Keep it separate from a live installation. From the root of that disposable game checkout, set P to the absolute path of this Preview folder and run the following commands with Python, Playwright and Chromium available.
 
 ```sh
 git apply --check "$P/halwick.patch"
@@ -38,4 +46,4 @@ python "$P/inspect_streets.py" "$PWD" /tmp/halwick-touch phone
 
 The check compares the original straight approach against the same route with displays active. It tries 41 approach angles at each shop, opens and exits the interiors in an isolated test save, and exercises both model levels. The eight broad streets allow a straight approach from five metres. At Hobb’s the opposite building intrudes between 4.25 and 5 metres with or without these displays. Approach from the left. The regular follow camera stays inside the lane. The review camera for this location uses a shorter distance and a wider field of view.
 
-Before a public release, check crowds at market hours, evening lighting, saved games in town and frame times on a physical phone. The preview uses the town’s existing light sources.
+Before a public release, check crowds at market hours, evening lighting, saved games in town and frame times on a physical phone. The public game has not been changed by this preview.
