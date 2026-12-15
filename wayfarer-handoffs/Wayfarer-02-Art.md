@@ -6,7 +6,9 @@
 
 ## Current status
 
-**Stay in the Vale.** Next up is the Watch-House in Halwick. Use the [Vale checklist](https://github.com/Lingsch/games/blob/cce6094866c2b8f1ad08be5d53205027422bc727/wayfarer/art/studies/vale-inn/Vale-Art-Plan.md) for interiors, homes, Little Hollin and the roads beyond. Recheck Writing before adding named props.
+**Stay in the Vale.** Group interiors in batches of three. The last three Halwick public interiors are the Guild Registrar, Bram’s Tannery and Hobb’s Workshop. Then continue with the eight homes. Use the [Vale checklist](https://github.com/Lingsch/games/blob/cce6094866c2b8f1ad08be5d53205027422bc727/wayfarer/art/studies/vale-inn/Vale-Art-Plan.md) for interiors, homes, Little Hollin and the roads beyond. Recheck Writing before adding named props.
+
+[Build 16.10](https://github.com/Lingsch/games/commit/4166388a855ea511d4afe1b3f52ad7c8b7fcc224) adds the Watch-House, Temple of the Four and Mott & Nephew. [Generator and optimized models](https://github.com/Lingsch/games/tree/58813b5844cbb3aa250009096620ecc3a4c3e8f4/wayfarer/art/studies/vale-civic). The game uses Watch.glb, Temple.glb and Bank.glb under wayfarer/art/interiors. The evidence chest moved beside the bunks and the alms box moved clear of the statue. Six of nine public interiors and all nine public exteriors have received the upgrade.
 
 [Build 16.9](https://github.com/Lingsch/games/commit/bae365cae0713e3f34fb1add4be2ceefac8f27db) adds Coalhand’s Smithy. [Editable generator and production model](https://github.com/Lingsch/games/tree/876d92f8133ff3b30ca88d36866840a5859c2ae1/wayfarer/art/studies/vale-coalhand). The game loads wayfarer/art/interiors/Coalhand.glb. The chest has moved off the bed to the east wall at (3.7, -1.65). The indoor anvil and outdoor trader follow the existing gameplay schedule. The wheel display reflects Hetta’s work in Writing’s character notes.
 
@@ -59,5 +61,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-15 | 5ba233b on main and gh-pages. Nine entries, returns, lights, distance models, fallback and indoor save, reload and exit checked in Chromium including touch emulation for the inn. | Art continues directly in game with Odda’s. |
 | 2026-12-15 | 42d4370 on main and gh-pages. Checked shop stock, lockbox, bed, art settings, save and exit in desktop and touch-emulated Chromium. Trade screen loaded. Rechecked the inn. | Art continues with Coalhand’s Smithy. |
 | 2026-12-15 | bae365c on main and gh-pages. Verified six pickup meshes, three containers, bed, fallback, anvil menu, save, reload and exit on desktop and touch emulation. Hetta’s outdoor Trade menu opened. | Art continues with the Watch-House. |
+| 2026-12-15 | 4166388 on main and gh-pages. Desktop and phone emulation passed all three room loads, character and item checks, fallback, saves, reloads and exits. Temple blessing and teller dialogue worked. | Art continues with Registrar, Tannery and Workshop as one batch. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
