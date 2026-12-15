@@ -6,7 +6,17 @@
 
 ## Current status
 
-[Build 16.5](https://github.com/Lingsch/games/commit/a1d1d7d5187851f67230ac14ebff874afa4b3923) matched both `main` and `gh-pages` on December 15. The published changes cover Saltmarrow and the optional Quay Courier. A human with modelled people can toggle it under System. Preserve the original outfit, equipment, save slots, and drawn fallback.
+[Build 16.5](https://github.com/Lingsch/games/commit/a1d1d7d5187851f67230ac14ebff874afa4b3923) is live on `main` and `gh-pages`. On December 15 the public HTML, hub script, title, art loader, Quay Courier, Saltmarrow contact sheet and both srose models matched the release byte for byte. Browser tests used isolated local copies. No game files were published.
+
+**Halwick is ready for review.** The [50005b7 preview](https://github.com/Lingsch/games/tree/50005b78fafb3118de69fc542af15d5f411a3d14/wayfarer/art/studies/halwick/Preview) on `wayfarer-art` applied cleanly to a1d1d7d. Syntax and imports passed on both copies. The full `check.mjs` output matched, including all 64 existing findings. Desktop and touch-emulated Chromium passed all nine door targets, entry and return, close and far models, drawn fallback and asset checks. Test saves unlocked locked doors after checking focus. These runs do not validate normal lock progression.
+
+**Hobb’s** had identical straight-line obstruction from 4.25 to 5 m with all 22 display colliders enabled or disabled. Five left routes passed at offsets of −3 to −2 m. Eight other approaches were clear straight ahead. The close follow-camera image crops the clock on both layouts. Art should review the left approach in motion before recommending any change.
+
+**Release checks.** Build 16.5 passed all 14 Saltmarrow entries and returns, distance and drawn swaps, travel unloading, Courier on/off, equipment and both appearance reloads. Startup passed. t199 hit a 30 s reload timeout under load, then passed with manual game stepping and longer reload waits, including the 333 to 444 gold update and missing fields. t221, t224 and t230 completed without console errors. A fresh 16.5 save at The Wrong Cat at 19:00 retained position, time, inventory and gear in the preview. With the game loop paused, the display needed explicit art synchronization. Blocking the Courier file on reload restored the original kit. The continuous gallery sweep was slow under software rendering. With background game frames paused, all 32 gallery selections loaded and Alert and Walk played.
+
+**Test maintenance.** The [t111 test](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer-dev/t111_salt3.json) counted [Highlight words](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/highlight.js#L21) as a fourth reply. Excluding the control in a temporary test passed all state checks through the Salt-Warden rewards. The original battle capture timed out and the stepped rerun produced identical screenshots. Visual verification remains open.
+
+**Decision.** Keep Halwick unpublished pending a physical phone run with moving market crowds, evening lighting and active effects, Art and Writing review, and Rod’s release decision. Record frame times and check ordinary play with a long-running save. Use only the reviewed overlay if approved.
 
 ## First integration check
 
@@ -24,7 +34,9 @@
 
 ## Other engineering work
 
-The December 14 engineering handoff lists Batch 03 HD animation integration first. Verify status against current source before scheduling. Also track daylight glow, NPC movement, face animation, effects coverage, keyword dialogue and device performance. Keep gameplay balance changes separate from art imports.
+Batch 03 HD is still the next animation integration. The [14 takes](https://github.com/Lingsch/games/tree/50005b78fafb3118de69fc542af15d5f411a3d14/wayfarer/art/animations/weapons/03-hd) are absent from the [live clip mappings](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/combat.js#L140-L150). Correction to December 14: [Tidebreaker](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/data.js#L182) and [The Humming Hammer](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/data.js#L460) already have unique item records. Preserve them. Should the new art supply motion alone or also replace visuals? No Lanternhead item was found by name.
+
+Live FXMAP covers 76 of 258 spells. The 182 remaining include 24 Alteration spells. Daylight glow review, NPC clip playback, trails, staff and fist clips, facial motion beyond blinking, keyword dialogue tests and phone performance remain open. Keep balance changes separate.
 
 ## Working agreement
 
@@ -37,5 +49,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | Central date | Evidence and status | Next owner and action |
 |---|---|---|
 | 2026-12-15 | 16.5 at a1d1d7d, Halwick preview tested separately | Gameplay checks current release readiness |
+| 2026-12-15 | Gameplay review, about 12 min CT. Live a1d1d7d verified. Preview 50005b7 passed 9/9 on desktop and emulated touch. Hobb’s clock cropped. No publication. | Gameplay checks physical phone and older saves. Art reviews framing. Director gathers Writing and Art findings for Rod. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
