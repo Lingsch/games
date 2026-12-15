@@ -1,0 +1,121 @@
+[
+  [
+    "inn",
+    "The Wrong Cat",
+    -13,
+    -19,
+    "inn"
+  ],
+  [
+    "smithy",
+    "Coalhand's Smithy",
+    -27,
+    -9,
+    "smithy"
+  ],
+  [
+    "houseB",
+    "Tallow House",
+    -29,
+    -28,
+    "house"
+  ],
+  [
+    "houseB2",
+    "Holloway's Rooms",
+    -17,
+    -35,
+    "house"
+  ],
+  [
+    "watch",
+    "The Watch-House",
+    13,
+    -20,
+    "watch"
+  ],
+  [
+    "temple",
+    "Temple of the Four",
+    29,
+    -13,
+    "temple"
+  ],
+  [
+    "houseC",
+    "Marsh House",
+    18,
+    -34,
+    "house"
+  ],
+  [
+    "houseD",
+    "Mott's House",
+    29,
+    -26,
+    "house"
+  ],
+  [
+    "bank",
+    "Mott & Nephew, Bankers",
+    13,
+    22,
+    "bank"
+  ],
+  [
+    "registrar",
+    "The Guild Registrar's Office",
+    28,
+    9,
+    "registrar"
+  ],
+  [
+    "wenlock",
+    "Old Wenlock's House",
+    29,
+    26,
+    "house"
+  ],
+  [
+    "houseE",
+    "Dyer House",
+    9,
+    37,
+    "house"
+  ],
+  [
+    "store",
+    "Odda's General Goods",
+    -13,
+    21,
+    "store"
+  ],
+  [
+    "tanner",
+    "Bram's Tannery",
+    -29,
+    10,
+    "tanner"
+  ],
+  [
+    "hobb",
+    "Hobb's Workshop",
+    -18,
+    34,
+    "workshop"
+  ],
+  [
+    "houseF",
+    "Weaver House",
+    -30,
+    26,
+    "house"
+  ],
+  [
+    "wallside",
+    "Wallside House",
+    -37,
+    -12,
+    "home"
+  ]
+]

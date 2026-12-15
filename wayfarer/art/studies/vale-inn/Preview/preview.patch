@@ -1,0 +1,48 @@
+--- a/wayfarer/js/places.js
++++ b/wayfarer/js/places.js
+@@ -495,3 +495,3 @@
+     fur(c, P.hearth, w / 2 - .5, -1, -Math.PI / 2, { hw: 1.1, hd: .45 }); c.fires.push({ x: w / 2 - 1, y: .8, z: -1 }); c.objs.push({ kind: 'station', st: 'cook', x: w / 2 - 1.7, y: 0, z: -1, r: 1.8, name: 'Inn Hearth' });
+-    for (const [x, z] of [[-.5, 0], [2.6, 2.6], [-3.4, 2.6], [3, -3]]) { fur(c, g => P.table(g, 1.4, 1.0), x, z, 0, { hw: .7, hd: .5 }); fur(c, P.stool, x - 1, z, 0, .25); fur(c, P.stool, x + 1, z, 0, .25); fur(c, P.stool, x, z - .9, 0, .25); onTable(c, x, z, ['x_cup', rng() < .5 ? 'f_ale' : 'x_plate'], ow); (c.seats = c.seats || []).push({ x: x - 1, z }, { x: x + 1, z }); c.objs.push({ kind: 'seat', x: x - 1, y: 0, z, yaw: Math.PI / 2, r: 1.1, name: 'Stool' }, { kind: 'seat', x: x + 1, y: 0, z, yaw: -Math.PI / 2, r: 1.1, name: 'Stool' }, { kind: 'seat', x, y: 0, z: z - .9, yaw: 0, r: 1.1, name: 'Stool' }); }
++    for (const [x, z] of [[-.5, 0], [2.6, 2.6], [-3.4, 2.6], key === 'inn' ? [.69, -3.12] : [3, -3]]) { fur(c, g => P.table(g, 1.4, 1.0), x, z, 0, { hw: .7, hd: .5 }); fur(c, P.stool, x - 1, z, 0, .25); fur(c, P.stool, x + 1, z, 0, .25); fur(c, P.stool, x, z - .9, 0, .25); onTable(c, x, z, ['x_cup', rng() < .5 ? 'f_ale' : 'x_plate'], ow); (c.seats = c.seats || []).push({ x: x - 1, z }, { x: x + 1, z }); c.objs.push({ kind: 'seat', x: x - 1, y: 0, z, yaw: Math.PI / 2, r: 1.1, name: 'Stool' }, { kind: 'seat', x: x + 1, y: 0, z, yaw: -Math.PI / 2, r: 1.1, name: 'Stool' }, { kind: 'seat', x, y: 0, z: z - .9, yaw: 0, r: 1.1, name: 'Stool' }); }
+     placeItem(c, 'x_dice', -.5, .84, .3, { owner: 'bryn', id: 'bryndice' }); for (let i = 0; i < 3; i++) bedOb(c, -L - 1 - i * 1.7, T + 1.4, 0, ow, 0xb8483a, 10); cont('chest', 'chest', L + .7, T + 3.6, Math.PI / 2, { lock: 2, name: 'Innkeeper\'s Chest' }); c.spots.bar = { x: L + 3.4, z: T + 1.5 }; }
+@@ -533,3 +533,6 @@
+   if (kind === 'house' || kind === 'school' || kind === 'granny') { pot(c, L + 1.55, d / 2 - .6, { owner: ow }); pot(c, -L - 2.1, d / 2 - .55, { owner: ow, big: 1 }); }
+-  c.group.add(c.gb.mesh(M.worldIn)); c.gb = null; c.spots.in = { x: 0, z: d / 2 - 1.6 }; c.objs.push({ kind: 'door', x: 0, y: 0, z: d / 2 - .4, r: 1.7, to: 'vale', out: b.door, name: 'Leave' });
++  const originalRoom = c.gb.mesh(M.worldIn);
++  c.group.add(originalRoom);
++  if (key === 'inn') c.innBase = originalRoom;
++  c.gb = null; c.spots.in = { x: 0, z: d / 2 - 1.6 }; c.objs.push({ kind: 'door', x: 0, y: 0, z: d / 2 - .4, r: 1.7, to: 'vale', out: b.door, name: 'Leave' });
+   for (const o of c.loose || []) { o.mesh = itemMesh(o.item); o.mesh.position.set(o.x, o.y, o.z); o.mesh.rotation.y = o.ry; c.group.add(o.mesh); }
+--- a/wayfarer/js/art.js
++++ b/wayfarer/js/art.js
+@@ -78,3 +78,3 @@
+ function tick(dt) {
+-  if ((tA -= dt) > 0) return; tA = .25; const c = G.cell, p = G.player; if (!c || !p) return;
++  if ((tA -= dt) > 0) return; tA = .25; previewInn(); const c = G.cell, p = G.player; if (!c || !p) return;
+   { const v = G.cells.vale; if (v && !v._artSet && v.objs?.length) { v._artSet = 1; setupVale(v); } }
+@@ -206 +206,25 @@
+   stats: () => { let t = 0, n = 0; for (const s of SLOTS) if (s.inst) { t += tris(s.inst); n++; } return { shown: n, tris: Math.round(t), files: [...FILES.values()].filter(e => e.st === 'ok').length, loading: busy, errs: (window.wfArtErrors || []).slice(0, 5) }; } };
++
++// One-room review overlay. Keep the original mesh until the GLB is ready.
++function previewInn() {
++  const c = G.cell;
++  if (!c?.innBase) return;
++  if (!c.innAsset && artOn() && !c.innPending) {
++    c.innPending=true;
++    loader.load(BASE+'inn/Wrong-Cat-Room.glb',g=>{
++      const room = prep(g.scene);
++      const inner=toonMat({fx:1,band:.12,soft:.03,lit:.55,side:THREE.DoubleSide});
++      // Cut away the wall between the high follow camera and the player.
++      inner.fragmentShader=inner.fragmentShader.replace('void main(){',`void main(){
++        if (vW.y>.025 && ((cameraPosition.z>5.0 && vW.z>4.87) ||
++          (cameraPosition.z< -5.0 && vW.z< -4.93) ||
++          (cameraPosition.x>6.55 && vW.x>6.45) ||
++          (cameraPosition.x< -6.55 && vW.x< -6.45))) discard;
++      `);
++      room.traverse(o=>{ if(o.isMesh)o.material=inner; });
++      c.group.add(room); c.innAsset=room;
++      room.visible=artOn(); c.innBase.visible=!room.visible;
++    },undefined,e=>{(window.wfArtErrors ||= []).push(String(e));});
++  }
++  if (c.innAsset) { c.innAsset.visible=artOn(); c.innBase.visible=!artOn(); }
++}
