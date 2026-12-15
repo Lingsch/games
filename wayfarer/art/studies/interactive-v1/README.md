@@ -2,6 +2,10 @@
 
 Surveyed December 15, 2026 against [Build 16.14](https://github.com/Lingsch/games/tree/d22778c1c32406df7ced4189014af100775ffae9/wayfarer/js) and [editable studies](https://github.com/Lingsch/games/tree/2a3265b85aaa09311ed8085adc8b247bcdc82dde/wayfarer/art/studies). No v1 placement files were present in those studies. This is a source audit. Model reimport, removal tests and runtime verification remain open. Preserve working models and game objects until replacements pass.
 
+## Retrofit progress | December 15
+
+[Odda’s interior](../vale-odda/README.md) now has a separable authoring export and draft manifest. Keep the existing joined runtime version until integration passes. Street display work remains open.
+
 ## Next delivery
 
 Follow [v1](https://github.com/Lingsch/games/blob/wayfarer-handoffs/wayfarer-handoffs/Wayfarer-Interactive-Object-Standards.md). Include the following files beside the next generators. Measure exported geometry before recording placements.
@@ -39,7 +43,7 @@ For the nine public fronts (halwick/source/street.py) and six home fronts (vale-
 
 ## Wider review
 
-Queue Saltmarrow’s 14 paired frontages for the same survey. Its site inventory lacks per-object placements. Triage the shared building and prop libraries by use as each site comes up. Check harvestable resources for depleted states. Count reused meshes once for source work and record each placement independently. Fixed architecture, characters and effects need no automatic rebuild.
+The [Saltmarrow inspection](Saltmarrow.md) found 14 joined frontage pairs. All need separable exports for independent changes. Its site inventory lacks per-object placements. Triage the shared building and prop libraries by use as each site comes up. Check harvestable resources for depleted states. Count reused meshes once for source work and record each placement independently. Fixed architecture, characters and effects need no automatic rebuild.
 
 ## Batch checks
 

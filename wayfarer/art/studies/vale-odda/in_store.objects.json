@@ -1,0 +1,5127 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "room",
+  "anchor": "store",
+  "cell": "in_store",
+  "objects": [
+    {
+      "id": "threshold_mat",
+      "node": "threshold_mat",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.008,
+        2.94
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          0.0
+        ],
+        "size_m": [
+          2.08,
+          0.033,
+          1.464
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        0.0
+      ]
+    },
+    {
+      "id": "counter_mat",
+      "node": "counter_mat",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.008,
+        0.98
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          0.0
+        ],
+        "size_m": [
+          3.55,
+          0.033,
+          1.444
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        0.0
+      ]
+    },
+    {
+      "id": "east_south_left",
+      "node": "east_south_left",
+      "asset": "decor.planter",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "ceramic",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.745145,
+        1.19,
+        -1.81
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2844,
+          0.0
+        ],
+        "size_m": [
+          0.257684,
+          0.5688,
+          0.21
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2844,
+        0.0
+      ]
+    },
+    {
+      "id": "east_south_right",
+      "node": "east_south_right",
+      "asset": "decor.planter",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "ceramic",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.745145,
+        1.19,
+        -0.63
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2844,
+          0.0
+        ],
+        "size_m": [
+          0.257684,
+          0.5688,
+          0.21
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2844,
+        0.0
+      ]
+    },
+    {
+      "id": "east_north_left",
+      "node": "east_north_left",
+      "asset": "decor.planter",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "ceramic",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.745145,
+        1.19,
+        0.63
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2844,
+          0.0
+        ],
+        "size_m": [
+          0.257684,
+          0.5688,
+          0.21
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2844,
+        0.0
+      ]
+    },
+    {
+      "id": "east_north_right",
+      "node": "east_north_right",
+      "asset": "decor.planter",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "ceramic",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.745145,
+        1.19,
+        1.81
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2844,
+          0.0
+        ],
+        "size_m": [
+          0.257684,
+          0.5688,
+          0.21
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2844,
+        0.0
+      ]
+    },
+    {
+      "id": "shop_door",
+      "node": "shop_door",
+      "asset": "building.door",
+      "kind": "fixture",
+      "owner": "odda",
+      "material": "wood",
+      "actions": [
+        "open"
+      ],
+      "position_m": [
+        -0.763,
+        0.0,
+        3.72
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "hinge",
+      "bounds": {
+        "center_m": [
+          0.763,
+          1.12,
+          -0.061
+        ],
+        "size_m": [
+          1.58,
+          2.24,
+          0.232
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "in_store.exit"
+      },
+      "notes": "Existing exit stays active. Proposed local +Y swing 0 to 90 degrees inward. Keep 1.6 m clear and verify wall cutout before enabling motion."
+    },
+    {
+      "id": "west_south_left",
+      "node": "west_south_left",
+      "asset": "decor.planter",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "ceramic",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -4.745145,
+        1.19,
+        1.81
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2844,
+          0.0
+        ],
+        "size_m": [
+          0.257684,
+          0.5688,
+          0.21
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2844,
+        0.0
+      ]
+    },
+    {
+      "id": "west_south_right",
+      "node": "west_south_right",
+      "asset": "decor.planter",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "ceramic",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -4.745145,
+        1.19,
+        0.63
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2844,
+          0.0
+        ],
+        "size_m": [
+          0.257684,
+          0.5688,
+          0.21
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2844,
+        0.0
+      ]
+    },
+    {
+      "id": "west_north_left",
+      "node": "west_north_left",
+      "asset": "decor.planter",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "ceramic",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -4.745145,
+        1.19,
+        -0.63
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2844,
+          0.0
+        ],
+        "size_m": [
+          0.257684,
+          0.5688,
+          0.21
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2844,
+        0.0
+      ]
+    },
+    {
+      "id": "west_north_right",
+      "node": "west_north_right",
+      "asset": "decor.planter",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "ceramic",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -4.745145,
+        1.19,
+        -1.81
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2844,
+          0.0
+        ],
+        "size_m": [
+          0.257684,
+          0.5688,
+          0.21
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2844,
+        0.0
+      ]
+    },
+    {
+      "id": "orchard_counter",
+      "node": "orchard_counter",
+      "asset": "shop.counter",
+      "kind": "furniture",
+      "owner": "odda",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.0,
+        -0.911553
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.549,
+          0.0
+        ],
+        "size_m": [
+          4.48,
+          1.098,
+          1.014894
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "places.js buildInterior store P.counter at (0,-1)"
+      }
+    },
+    {
+      "id": "apple_bin",
+      "node": "apple_bin",
+      "asset": "shop.fruit_bin",
+      "kind": "container",
+      "owner": "odda",
+      "material": "wood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.878,
+        1.098,
+        -0.98775
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1115,
+          0.0
+        ],
+        "size_m": [
+          0.455,
+          0.223,
+          0.6685
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1115,
+        0.0
+      ],
+      "support": "orchard_counter",
+      "notes": "Use bins.proxies.json base and four sides. Keep opening clear."
+    },
+    {
+      "id": "apple_01",
+      "node": "apple_01",
+      "asset": "food.apple",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "fruit",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.972,
+        1.202049,
+        -0.82
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.126315,
+          0.0
+        ],
+        "size_m": [
+          0.186,
+          0.252631,
+          0.174937
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.126315,
+        0.0
+      ],
+      "support": "apple_bin",
+      "notes": "Display only until Gameplay assigns stock. Never alias in_store_i10.",
+      "item": "f_apple"
+    },
+    {
+      "id": "apple_02",
+      "node": "apple_02",
+      "asset": "food.apple",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "fruit",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.784,
+        1.202049,
+        -0.82
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.126315,
+          0.0
+        ],
+        "size_m": [
+          0.186,
+          0.252631,
+          0.174937
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.126315,
+        0.0
+      ],
+      "support": "apple_bin",
+      "notes": "Display only until Gameplay assigns stock. Never alias in_store_i10.",
+      "item": "f_apple"
+    },
+    {
+      "id": "apple_03",
+      "node": "apple_03",
+      "asset": "food.apple",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "fruit",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.972,
+        1.202049,
+        -1.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.126315,
+          0.0
+        ],
+        "size_m": [
+          0.186,
+          0.252631,
+          0.174937
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.126315,
+        0.0
+      ],
+      "support": "apple_bin",
+      "notes": "Display only until Gameplay assigns stock. Never alias in_store_i10.",
+      "item": "f_apple"
+    },
+    {
+      "id": "apple_04",
+      "node": "apple_04",
+      "asset": "food.apple",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "fruit",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.784,
+        1.202049,
+        -1.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.126315,
+          0.0
+        ],
+        "size_m": [
+          0.186,
+          0.252631,
+          0.174937
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.126315,
+        0.0
+      ],
+      "support": "apple_bin",
+      "notes": "Display only until Gameplay assigns stock. Never alias in_store_i10.",
+      "item": "f_apple"
+    },
+    {
+      "id": "apple_05",
+      "node": "apple_05",
+      "asset": "food.apple",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "fruit",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.972,
+        1.202049,
+        -1.18
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.126315,
+          0.0
+        ],
+        "size_m": [
+          0.186,
+          0.252631,
+          0.174937
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.126315,
+        0.0
+      ],
+      "support": "apple_bin",
+      "notes": "Display only until Gameplay assigns stock. Never alias in_store_i10.",
+      "item": "f_apple"
+    },
+    {
+      "id": "apple_06",
+      "node": "apple_06",
+      "asset": "food.apple",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "fruit",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.784,
+        1.202049,
+        -1.18
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.126315,
+          0.0
+        ],
+        "size_m": [
+          0.186,
+          0.252631,
+          0.174937
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.126315,
+        0.0
+      ],
+      "support": "apple_bin",
+      "notes": "Display only until Gameplay assigns stock. Never alias in_store_i10.",
+      "item": "f_apple"
+    },
+    {
+      "id": "apple_07",
+      "node": "apple_07",
+      "asset": "food.apple",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "fruit",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.878,
+        1.350049,
+        -0.91
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.126315,
+          0.0
+        ],
+        "size_m": [
+          0.186,
+          0.252631,
+          0.174937
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.126315,
+        0.0
+      ],
+      "support": "apple_bin",
+      "notes": "Display only until Gameplay assigns stock. Never alias in_store_i10.",
+      "item": "f_apple"
+    },
+    {
+      "id": "apple_08",
+      "node": "apple_08",
+      "asset": "food.apple",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "fruit",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.878,
+        1.350049,
+        -1.09
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.126315,
+          0.0
+        ],
+        "size_m": [
+          0.186,
+          0.252631,
+          0.174937
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.126315,
+        0.0
+      ],
+      "support": "apple_bin",
+      "notes": "Display only until Gameplay assigns stock. Never alias in_store_i10.",
+      "item": "f_apple"
+    },
+    {
+      "id": "green_fruit_bin",
+      "node": "green_fruit_bin",
+      "asset": "shop.fruit_bin",
+      "kind": "container",
+      "owner": "odda",
+      "material": "wood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.42,
+        1.098,
+        -0.98775
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1115,
+          0.0
+        ],
+        "size_m": [
+          0.455,
+          0.223,
+          0.6685
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1115,
+        0.0
+      ],
+      "support": "orchard_counter",
+      "notes": "Use bins.proxies.json base and four sides. Keep opening clear."
+    },
+    {
+      "id": "green_fruit_01",
+      "node": "green_fruit_01",
+      "asset": "food.green_fruit",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "fruit",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.514,
+        1.202049,
+        -0.82
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.126315,
+          0.0
+        ],
+        "size_m": [
+          0.186,
+          0.252631,
+          0.174937
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.126315,
+        0.0
+      ],
+      "support": "green_fruit_bin",
+      "notes": "Display only until Gameplay assigns stock. Never alias in_store_i10."
+    },
+    {
+      "id": "green_fruit_02",
+      "node": "green_fruit_02",
+      "asset": "food.green_fruit",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "fruit",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.326,
+        1.202049,
+        -0.82
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.126315,
+          0.0
+        ],
+        "size_m": [
+          0.186,
+          0.252631,
+          0.174937
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.126315,
+        0.0
+      ],
+      "support": "green_fruit_bin",
+      "notes": "Display only until Gameplay assigns stock. Never alias in_store_i10."
+    },
+    {
+      "id": "green_fruit_03",
+      "node": "green_fruit_03",
+      "asset": "food.green_fruit",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "fruit",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.514,
+        1.202049,
+        -1.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.126315,
+          0.0
+        ],
+        "size_m": [
+          0.186,
+          0.252631,
+          0.174937
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.126315,
+        0.0
+      ],
+      "support": "green_fruit_bin",
+      "notes": "Display only until Gameplay assigns stock. Never alias in_store_i10."
+    },
+    {
+      "id": "green_fruit_04",
+      "node": "green_fruit_04",
+      "asset": "food.green_fruit",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "fruit",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.326,
+        1.202049,
+        -1.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.126315,
+          0.0
+        ],
+        "size_m": [
+          0.186,
+          0.252631,
+          0.174937
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.126315,
+        0.0
+      ],
+      "support": "green_fruit_bin",
+      "notes": "Display only until Gameplay assigns stock. Never alias in_store_i10."
+    },
+    {
+      "id": "green_fruit_05",
+      "node": "green_fruit_05",
+      "asset": "food.green_fruit",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "fruit",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.514,
+        1.202049,
+        -1.18
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.126315,
+          0.0
+        ],
+        "size_m": [
+          0.186,
+          0.252631,
+          0.174937
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.126315,
+        0.0
+      ],
+      "support": "green_fruit_bin",
+      "notes": "Display only until Gameplay assigns stock. Never alias in_store_i10."
+    },
+    {
+      "id": "green_fruit_06",
+      "node": "green_fruit_06",
+      "asset": "food.green_fruit",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "fruit",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.326,
+        1.202049,
+        -1.18
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.126315,
+          0.0
+        ],
+        "size_m": [
+          0.186,
+          0.252631,
+          0.174937
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.126315,
+        0.0
+      ],
+      "support": "green_fruit_bin",
+      "notes": "Display only until Gameplay assigns stock. Never alias in_store_i10."
+    },
+    {
+      "id": "green_fruit_07",
+      "node": "green_fruit_07",
+      "asset": "food.green_fruit",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "fruit",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.42,
+        1.350049,
+        -0.91
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.126315,
+          0.0
+        ],
+        "size_m": [
+          0.186,
+          0.252631,
+          0.174937
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.126315,
+        0.0
+      ],
+      "support": "green_fruit_bin",
+      "notes": "Display only until Gameplay assigns stock. Never alias in_store_i10."
+    },
+    {
+      "id": "green_fruit_08",
+      "node": "green_fruit_08",
+      "asset": "food.green_fruit",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "fruit",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.42,
+        1.350049,
+        -1.09
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.126315,
+          0.0
+        ],
+        "size_m": [
+          0.186,
+          0.252631,
+          0.174937
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.126315,
+        0.0
+      ],
+      "support": "green_fruit_bin",
+      "notes": "Display only until Gameplay assigns stock. Never alias in_store_i10."
+    },
+    {
+      "id": "orange_fruit_bin",
+      "node": "orange_fruit_bin",
+      "asset": "shop.fruit_bin",
+      "kind": "container",
+      "owner": "odda",
+      "material": "wood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.962,
+        1.098,
+        -0.98775
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1115,
+          0.0
+        ],
+        "size_m": [
+          0.455,
+          0.223,
+          0.6685
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1115,
+        0.0
+      ],
+      "support": "orchard_counter",
+      "notes": "Use bins.proxies.json base and four sides. Keep opening clear."
+    },
+    {
+      "id": "orange_fruit_01",
+      "node": "orange_fruit_01",
+      "asset": "food.orange_fruit",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "fruit",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.056,
+        1.202049,
+        -0.82
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.126315,
+          0.0
+        ],
+        "size_m": [
+          0.186,
+          0.252631,
+          0.174937
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.126315,
+        0.0
+      ],
+      "support": "orange_fruit_bin",
+      "notes": "Display only until Gameplay assigns stock. Never alias in_store_i10."
+    },
+    {
+      "id": "orange_fruit_02",
+      "node": "orange_fruit_02",
+      "asset": "food.orange_fruit",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "fruit",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.868,
+        1.202049,
+        -0.82
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.126315,
+          0.0
+        ],
+        "size_m": [
+          0.186,
+          0.252631,
+          0.174937
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.126315,
+        0.0
+      ],
+      "support": "orange_fruit_bin",
+      "notes": "Display only until Gameplay assigns stock. Never alias in_store_i10."
+    },
+    {
+      "id": "orange_fruit_03",
+      "node": "orange_fruit_03",
+      "asset": "food.orange_fruit",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "fruit",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.056,
+        1.202049,
+        -1.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.126315,
+          0.0
+        ],
+        "size_m": [
+          0.186,
+          0.252631,
+          0.174937
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.126315,
+        0.0
+      ],
+      "support": "orange_fruit_bin",
+      "notes": "Display only until Gameplay assigns stock. Never alias in_store_i10."
+    },
+    {
+      "id": "orange_fruit_04",
+      "node": "orange_fruit_04",
+      "asset": "food.orange_fruit",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "fruit",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.868,
+        1.202049,
+        -1.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.126315,
+          0.0
+        ],
+        "size_m": [
+          0.186,
+          0.252631,
+          0.174937
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.126315,
+        0.0
+      ],
+      "support": "orange_fruit_bin",
+      "notes": "Display only until Gameplay assigns stock. Never alias in_store_i10."
+    },
+    {
+      "id": "orange_fruit_05",
+      "node": "orange_fruit_05",
+      "asset": "food.orange_fruit",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "fruit",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.056,
+        1.202049,
+        -1.18
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.126315,
+          0.0
+        ],
+        "size_m": [
+          0.186,
+          0.252631,
+          0.174937
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.126315,
+        0.0
+      ],
+      "support": "orange_fruit_bin",
+      "notes": "Display only until Gameplay assigns stock. Never alias in_store_i10."
+    },
+    {
+      "id": "orange_fruit_06",
+      "node": "orange_fruit_06",
+      "asset": "food.orange_fruit",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "fruit",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.868,
+        1.202049,
+        -1.18
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.126315,
+          0.0
+        ],
+        "size_m": [
+          0.186,
+          0.252631,
+          0.174937
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.126315,
+        0.0
+      ],
+      "support": "orange_fruit_bin",
+      "notes": "Display only until Gameplay assigns stock. Never alias in_store_i10."
+    },
+    {
+      "id": "orange_fruit_07",
+      "node": "orange_fruit_07",
+      "asset": "food.orange_fruit",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "fruit",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.962,
+        1.350049,
+        -0.91
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.126315,
+          0.0
+        ],
+        "size_m": [
+          0.186,
+          0.252631,
+          0.174937
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.126315,
+        0.0
+      ],
+      "support": "orange_fruit_bin",
+      "notes": "Display only until Gameplay assigns stock. Never alias in_store_i10."
+    },
+    {
+      "id": "orange_fruit_08",
+      "node": "orange_fruit_08",
+      "asset": "food.orange_fruit",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "fruit",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.962,
+        1.350049,
+        -1.09
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.126315,
+          0.0
+        ],
+        "size_m": [
+          0.186,
+          0.252631,
+          0.174937
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.126315,
+        0.0
+      ],
+      "support": "orange_fruit_bin",
+      "notes": "Display only until Gameplay assigns stock. Never alias in_store_i10."
+    },
+    {
+      "id": "beam_scale",
+      "node": "beam_scale",
+      "asset": "shop.scale",
+      "kind": "fixture",
+      "owner": "odda",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.48,
+        1.1,
+        -1.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.452982,
+          0.0
+        ],
+        "size_m": [
+          1.056,
+          0.905964,
+          0.48
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "support": "orchard_counter"
+    },
+    {
+      "id": "parcel_lower",
+      "node": "parcel_lower",
+      "asset": "shop.parcel",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.896,
+        1.096,
+        -0.998
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.068,
+          0.0
+        ],
+        "size_m": [
+          0.349,
+          0.136,
+          0.418
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.068,
+        0.0
+      ],
+      "support": "orchard_counter"
+    },
+    {
+      "id": "parcel_upper",
+      "node": "parcel_upper",
+      "asset": "shop.parcel",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.896,
+        1.227,
+        -0.998
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.068,
+          0.0
+        ],
+        "size_m": [
+          0.349,
+          0.136,
+          0.418
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.068,
+        0.0
+      ],
+      "support": "parcel_lower"
+    },
+    {
+      "id": "remedies",
+      "node": "remedies",
+      "asset": "shop.shelf",
+      "kind": "furniture",
+      "owner": "odda",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.6,
+        0.0,
+        -3.72175
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          1.32,
+          0.0
+        ],
+        "size_m": [
+          1.69,
+          2.64,
+          0.5485
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "places.js buildInterior store P.shelf[0]"
+      }
+    },
+    {
+      "id": "remedies_left",
+      "node": "remedies_left",
+      "asset": "shop.drawer",
+      "kind": "container",
+      "owner": "odda",
+      "material": "wood",
+      "actions": [
+        "open",
+        "close"
+      ],
+      "position_m": [
+        -3.964,
+        0.0965,
+        -3.60525
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1715,
+          0.0
+        ],
+        "size_m": [
+          0.695,
+          0.343,
+          0.4245
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "remedies",
+      "notes": "Local +Z slide 0 to 0.28 m. Keep 0.35 m clear in front."
+    },
+    {
+      "id": "remedies_right",
+      "node": "remedies_right",
+      "asset": "shop.drawer",
+      "kind": "container",
+      "owner": "odda",
+      "material": "wood",
+      "actions": [
+        "open",
+        "close"
+      ],
+      "position_m": [
+        -3.236,
+        0.0965,
+        -3.60525
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1715,
+          0.0
+        ],
+        "size_m": [
+          0.695,
+          0.343,
+          0.4245
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "remedies",
+      "notes": "Local +Z slide 0 to 0.28 m. Keep 0.35 m clear in front."
+    },
+    {
+      "id": "bottle_1",
+      "node": "bottle_1",
+      "asset": "shop.bottle",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "glass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -4.182,
+        1.71,
+        -3.67
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.157168,
+          0.0
+        ],
+        "size_m": [
+          0.15062,
+          0.314337,
+          0.15062
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.157168,
+        0.0
+      ],
+      "support": "remedies"
+    },
+    {
+      "id": "cork_1",
+      "node": "cork_1",
+      "asset": "shop.stopper",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -4.182,
+        2.021062,
+        -3.67
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.019237,
+          0.0
+        ],
+        "size_m": [
+          0.045841,
+          0.038474,
+          0.045841
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.019237,
+        0.0
+      ],
+      "parent": "bottle_1"
+    },
+    {
+      "id": "bottle_2",
+      "node": "bottle_2",
+      "asset": "shop.bottle",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "glass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.891,
+        1.71,
+        -3.67
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.243385,
+          0.0
+        ],
+        "size_m": [
+          0.233244,
+          0.48677,
+          0.233244
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.243385,
+        0.0
+      ],
+      "support": "remedies"
+    },
+    {
+      "id": "cork_2",
+      "node": "cork_2",
+      "asset": "shop.stopper",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.891,
+        2.191699,
+        -3.67
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.029789,
+          0.0
+        ],
+        "size_m": [
+          0.070987,
+          0.059579,
+          0.070987
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.029789,
+        0.0
+      ],
+      "parent": "bottle_2"
+    },
+    {
+      "id": "bottle_3",
+      "node": "bottle_3",
+      "asset": "shop.bottle",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "glass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.6,
+        1.71,
+        -3.67
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.210776,
+          0.0
+        ],
+        "size_m": [
+          0.201993,
+          0.421552,
+          0.201993
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.210776,
+        0.0
+      ],
+      "support": "remedies"
+    },
+    {
+      "id": "cork_3",
+      "node": "cork_3",
+      "asset": "shop.stopper",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.6,
+        2.127161,
+        -3.67
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.025798,
+          0.0
+        ],
+        "size_m": [
+          0.061476,
+          0.051596,
+          0.061476
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.025798,
+        0.0
+      ],
+      "parent": "bottle_3"
+    },
+    {
+      "id": "bottle_4",
+      "node": "bottle_4",
+      "asset": "shop.bottle",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "glass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.309,
+        1.71,
+        -3.67
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.231755,
+          0.0
+        ],
+        "size_m": [
+          0.222099,
+          0.46351,
+          0.222099
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.231755,
+        0.0
+      ],
+      "support": "remedies"
+    },
+    {
+      "id": "cork_4",
+      "node": "cork_4",
+      "asset": "shop.stopper",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.309,
+        2.168682,
+        -3.67
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.028366,
+          0.0
+        ],
+        "size_m": [
+          0.067595,
+          0.056732,
+          0.067595
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.028366,
+        0.0
+      ],
+      "parent": "bottle_4"
+    },
+    {
+      "id": "bottle_5",
+      "node": "bottle_5",
+      "asset": "shop.bottle",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "glass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.018,
+        1.71,
+        -3.67
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.22854,
+          0.0
+        ],
+        "size_m": [
+          0.219018,
+          0.457081,
+          0.219018
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.22854,
+        0.0
+      ],
+      "support": "remedies"
+    },
+    {
+      "id": "cork_5",
+      "node": "cork_5",
+      "asset": "shop.stopper",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.018,
+        2.162319,
+        -3.67
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.027972,
+          0.0
+        ],
+        "size_m": [
+          0.066658,
+          0.055945,
+          0.066658
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.027972,
+        0.0
+      ],
+      "parent": "bottle_5"
+    },
+    {
+      "id": "remedies_pack_1",
+      "node": "remedies_pack_1",
+      "asset": "shop.pack",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -4.1565,
+        2.3215,
+        -3.7275
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1095,
+          0.0
+        ],
+        "size_m": [
+          0.344,
+          0.219,
+          0.357
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1095,
+        0.0
+      ],
+      "support": "remedies"
+    },
+    {
+      "id": "remedies_pack_2",
+      "node": "remedies_pack_2",
+      "asset": "shop.pack",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.7855,
+        2.3215,
+        -3.7275
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1095,
+          0.0
+        ],
+        "size_m": [
+          0.344,
+          0.219,
+          0.357
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1095,
+        0.0
+      ],
+      "support": "remedies"
+    },
+    {
+      "id": "remedies_pack_3",
+      "node": "remedies_pack_3",
+      "asset": "shop.pack",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.4145,
+        2.3215,
+        -3.7275
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1095,
+          0.0
+        ],
+        "size_m": [
+          0.344,
+          0.219,
+          0.357
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1095,
+        0.0
+      ],
+      "support": "remedies"
+    },
+    {
+      "id": "remedies_pack_4",
+      "node": "remedies_pack_4",
+      "asset": "shop.pack",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.0435,
+        2.3215,
+        -3.7275
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1095,
+          0.0
+        ],
+        "size_m": [
+          0.344,
+          0.219,
+          0.357
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1095,
+        0.0
+      ],
+      "support": "remedies"
+    },
+    {
+      "id": "linen",
+      "node": "linen",
+      "asset": "shop.shelf",
+      "kind": "furniture",
+      "owner": "odda",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -0.4,
+        0.0,
+        -3.72175
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          1.32,
+          0.0
+        ],
+        "size_m": [
+          1.69,
+          2.64,
+          0.5485
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "places.js buildInterior store P.shelf[1]"
+      }
+    },
+    {
+      "id": "linen_left",
+      "node": "linen_left",
+      "asset": "shop.drawer",
+      "kind": "container",
+      "owner": "odda",
+      "material": "wood",
+      "actions": [
+        "open",
+        "close"
+      ],
+      "position_m": [
+        -0.764,
+        0.0965,
+        -3.60525
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1715,
+          0.0
+        ],
+        "size_m": [
+          0.695,
+          0.343,
+          0.4245
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "linen",
+      "notes": "Local +Z slide 0 to 0.28 m. Keep 0.35 m clear in front."
+    },
+    {
+      "id": "linen_right",
+      "node": "linen_right",
+      "asset": "shop.drawer",
+      "kind": "container",
+      "owner": "odda",
+      "material": "wood",
+      "actions": [
+        "open",
+        "close"
+      ],
+      "position_m": [
+        -0.036,
+        0.0965,
+        -3.60525
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1715,
+          0.0
+        ],
+        "size_m": [
+          0.695,
+          0.343,
+          0.4245
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "linen",
+      "notes": "Local +Z slide 0 to 0.28 m. Keep 0.35 m clear in front."
+    },
+    {
+      "id": "bolt_1_1",
+      "node": "bolt_1_1",
+      "asset": "shop.bolt",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "linen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.982,
+        1.727503,
+        -3.66125
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.087497,
+          0.0
+        ],
+        "size_m": [
+          0.184,
+          0.174994,
+          0.3655
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.087497,
+        0.0
+      ],
+      "support": "linen"
+    },
+    {
+      "id": "bolt_1_2",
+      "node": "bolt_1_2",
+      "asset": "shop.bolt",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "linen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.982,
+        1.907503,
+        -3.66125
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.087497,
+          0.0
+        ],
+        "size_m": [
+          0.184,
+          0.174994,
+          0.3655
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.087497,
+        0.0
+      ],
+      "support": "bolt_1_1"
+    },
+    {
+      "id": "bolt_1_3",
+      "node": "bolt_1_3",
+      "asset": "shop.bolt",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "linen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.982,
+        2.087503,
+        -3.66125
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.087497,
+          0.0
+        ],
+        "size_m": [
+          0.184,
+          0.174994,
+          0.3655
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.087497,
+        0.0
+      ],
+      "support": "bolt_1_2"
+    },
+    {
+      "id": "bolt_2_1",
+      "node": "bolt_2_1",
+      "asset": "shop.bolt",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "linen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.691,
+        1.727503,
+        -3.66125
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.087497,
+          0.0
+        ],
+        "size_m": [
+          0.184,
+          0.174994,
+          0.3655
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.087497,
+        0.0
+      ],
+      "support": "linen"
+    },
+    {
+      "id": "bolt_2_2",
+      "node": "bolt_2_2",
+      "asset": "shop.bolt",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "linen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.691,
+        1.907503,
+        -3.66125
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.087497,
+          0.0
+        ],
+        "size_m": [
+          0.184,
+          0.174994,
+          0.3655
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.087497,
+        0.0
+      ],
+      "support": "bolt_2_1"
+    },
+    {
+      "id": "bolt_2_3",
+      "node": "bolt_2_3",
+      "asset": "shop.bolt",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "linen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.691,
+        2.087503,
+        -3.66125
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.087497,
+          0.0
+        ],
+        "size_m": [
+          0.184,
+          0.174994,
+          0.3655
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.087497,
+        0.0
+      ],
+      "support": "bolt_2_2"
+    },
+    {
+      "id": "bolt_3_1",
+      "node": "bolt_3_1",
+      "asset": "shop.bolt",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "linen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.4,
+        1.727503,
+        -3.66125
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.087497,
+          0.0
+        ],
+        "size_m": [
+          0.184,
+          0.174994,
+          0.3655
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.087497,
+        0.0
+      ],
+      "support": "linen"
+    },
+    {
+      "id": "bolt_3_2",
+      "node": "bolt_3_2",
+      "asset": "shop.bolt",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "linen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.4,
+        1.907503,
+        -3.66125
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.087497,
+          0.0
+        ],
+        "size_m": [
+          0.184,
+          0.174994,
+          0.3655
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.087497,
+        0.0
+      ],
+      "support": "bolt_3_1"
+    },
+    {
+      "id": "bolt_3_3",
+      "node": "bolt_3_3",
+      "asset": "shop.bolt",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "linen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.4,
+        2.087503,
+        -3.66125
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.087497,
+          0.0
+        ],
+        "size_m": [
+          0.184,
+          0.174994,
+          0.3655
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.087497,
+        0.0
+      ],
+      "support": "bolt_3_2"
+    },
+    {
+      "id": "bolt_4_1",
+      "node": "bolt_4_1",
+      "asset": "shop.bolt",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "linen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.109,
+        1.727503,
+        -3.66125
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.087497,
+          0.0
+        ],
+        "size_m": [
+          0.184,
+          0.174994,
+          0.3655
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.087497,
+        0.0
+      ],
+      "support": "linen"
+    },
+    {
+      "id": "bolt_4_2",
+      "node": "bolt_4_2",
+      "asset": "shop.bolt",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "linen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.109,
+        1.907503,
+        -3.66125
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.087497,
+          0.0
+        ],
+        "size_m": [
+          0.184,
+          0.174994,
+          0.3655
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.087497,
+        0.0
+      ],
+      "support": "bolt_4_1"
+    },
+    {
+      "id": "bolt_4_3",
+      "node": "bolt_4_3",
+      "asset": "shop.bolt",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "linen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.109,
+        2.087503,
+        -3.66125
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.087497,
+          0.0
+        ],
+        "size_m": [
+          0.184,
+          0.174994,
+          0.3655
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.087497,
+        0.0
+      ],
+      "support": "bolt_4_2"
+    },
+    {
+      "id": "bolt_5_1",
+      "node": "bolt_5_1",
+      "asset": "shop.bolt",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "linen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.182,
+        1.727503,
+        -3.66125
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.087497,
+          0.0
+        ],
+        "size_m": [
+          0.184,
+          0.174994,
+          0.3655
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.087497,
+        0.0
+      ],
+      "support": "linen"
+    },
+    {
+      "id": "bolt_5_2",
+      "node": "bolt_5_2",
+      "asset": "shop.bolt",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "linen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.182,
+        1.907503,
+        -3.66125
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.087497,
+          0.0
+        ],
+        "size_m": [
+          0.184,
+          0.174994,
+          0.3655
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.087497,
+        0.0
+      ],
+      "support": "bolt_5_1"
+    },
+    {
+      "id": "bolt_5_3",
+      "node": "bolt_5_3",
+      "asset": "shop.bolt",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "linen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.182,
+        2.087503,
+        -3.66125
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.087497,
+          0.0
+        ],
+        "size_m": [
+          0.184,
+          0.174994,
+          0.3655
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.087497,
+        0.0
+      ],
+      "support": "bolt_5_2"
+    },
+    {
+      "id": "linen_pack_1",
+      "node": "linen_pack_1",
+      "asset": "shop.pack",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.9565,
+        2.3215,
+        -3.7275
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1095,
+          0.0
+        ],
+        "size_m": [
+          0.344,
+          0.219,
+          0.357
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1095,
+        0.0
+      ],
+      "support": "linen"
+    },
+    {
+      "id": "linen_pack_2",
+      "node": "linen_pack_2",
+      "asset": "shop.pack",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.5855,
+        2.3215,
+        -3.7275
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1095,
+          0.0
+        ],
+        "size_m": [
+          0.344,
+          0.219,
+          0.357
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1095,
+        0.0
+      ],
+      "support": "linen"
+    },
+    {
+      "id": "linen_pack_3",
+      "node": "linen_pack_3",
+      "asset": "shop.pack",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.2145,
+        2.3215,
+        -3.7275
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1095,
+          0.0
+        ],
+        "size_m": [
+          0.344,
+          0.219,
+          0.357
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1095,
+        0.0
+      ],
+      "support": "linen"
+    },
+    {
+      "id": "linen_pack_4",
+      "node": "linen_pack_4",
+      "asset": "shop.pack",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.1565,
+        2.3215,
+        -3.7275
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1095,
+          0.0
+        ],
+        "size_m": [
+          0.344,
+          0.219,
+          0.357
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1095,
+        0.0
+      ],
+      "support": "linen"
+    },
+    {
+      "id": "stoneware",
+      "node": "stoneware",
+      "asset": "shop.shelf",
+      "kind": "furniture",
+      "owner": "odda",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.8,
+        0.0,
+        -3.72175
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          1.32,
+          0.0
+        ],
+        "size_m": [
+          1.69,
+          2.64,
+          0.5485
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "places.js buildInterior store P.shelf[2]"
+      }
+    },
+    {
+      "id": "stoneware_left",
+      "node": "stoneware_left",
+      "asset": "shop.drawer",
+      "kind": "container",
+      "owner": "odda",
+      "material": "wood",
+      "actions": [
+        "open",
+        "close"
+      ],
+      "position_m": [
+        2.436,
+        0.0965,
+        -3.60525
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1715,
+          0.0
+        ],
+        "size_m": [
+          0.695,
+          0.343,
+          0.4245
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "stoneware",
+      "notes": "Local +Z slide 0 to 0.28 m. Keep 0.35 m clear in front."
+    },
+    {
+      "id": "stoneware_right",
+      "node": "stoneware_right",
+      "asset": "shop.drawer",
+      "kind": "container",
+      "owner": "odda",
+      "material": "wood",
+      "actions": [
+        "open",
+        "close"
+      ],
+      "position_m": [
+        3.164,
+        0.0965,
+        -3.60525
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1715,
+          0.0
+        ],
+        "size_m": [
+          0.695,
+          0.343,
+          0.4245
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "stoneware",
+      "notes": "Local +Z slide 0 to 0.28 m. Keep 0.35 m clear in front."
+    },
+    {
+      "id": "pot_1",
+      "node": "pot_1",
+      "asset": "shop.pot",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "ceramic",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.218,
+        1.71,
+        -3.683
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.239871,
+          0.0
+        ],
+        "size_m": [
+          0.262,
+          0.479742,
+          0.262
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.239871,
+        0.0
+      ],
+      "support": "stoneware"
+    },
+    {
+      "id": "pot_2",
+      "node": "pot_2",
+      "asset": "shop.pot",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "ceramic",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.509,
+        1.71,
+        -3.683
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.253782,
+          0.0
+        ],
+        "size_m": [
+          0.262,
+          0.507564,
+          0.262
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.253782,
+        0.0
+      ],
+      "support": "stoneware"
+    },
+    {
+      "id": "pot_3",
+      "node": "pot_3",
+      "asset": "shop.pot",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "ceramic",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.8,
+        1.71,
+        -3.683
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.143992,
+          0.0
+        ],
+        "size_m": [
+          0.262,
+          0.287984,
+          0.262
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.143992,
+        0.0
+      ],
+      "support": "stoneware"
+    },
+    {
+      "id": "pot_4",
+      "node": "pot_4",
+      "asset": "shop.pot",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "ceramic",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.091,
+        1.71,
+        -3.683
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.238757,
+          0.0
+        ],
+        "size_m": [
+          0.262,
+          0.477514,
+          0.262
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.238757,
+        0.0
+      ],
+      "support": "stoneware"
+    },
+    {
+      "id": "pot_5",
+      "node": "pot_5",
+      "asset": "shop.pot",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "ceramic",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.382,
+        1.71,
+        -3.683
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.161162,
+          0.0
+        ],
+        "size_m": [
+          0.262,
+          0.322323,
+          0.262
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.161162,
+        0.0
+      ],
+      "support": "stoneware"
+    },
+    {
+      "id": "stoneware_pack_1",
+      "node": "stoneware_pack_1",
+      "asset": "shop.pack",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.2435,
+        2.3215,
+        -3.7275
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1095,
+          0.0
+        ],
+        "size_m": [
+          0.344,
+          0.219,
+          0.357
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1095,
+        0.0
+      ],
+      "support": "stoneware"
+    },
+    {
+      "id": "stoneware_pack_2",
+      "node": "stoneware_pack_2",
+      "asset": "shop.pack",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.6145,
+        2.3215,
+        -3.7275
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1095,
+          0.0
+        ],
+        "size_m": [
+          0.344,
+          0.219,
+          0.357
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1095,
+        0.0
+      ],
+      "support": "stoneware"
+    },
+    {
+      "id": "stoneware_pack_3",
+      "node": "stoneware_pack_3",
+      "asset": "shop.pack",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.9855,
+        2.3215,
+        -3.7275
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1095,
+          0.0
+        ],
+        "size_m": [
+          0.344,
+          0.219,
+          0.357
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1095,
+        0.0
+      ],
+      "support": "stoneware"
+    },
+    {
+      "id": "stoneware_pack_4",
+      "node": "stoneware_pack_4",
+      "asset": "shop.pack",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.3565,
+        2.3215,
+        -3.7275
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1095,
+          0.0
+        ],
+        "size_m": [
+          0.344,
+          0.219,
+          0.357
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1095,
+        0.0
+      ],
+      "support": "stoneware"
+    },
+    {
+      "id": "herbs_west_bundle_1",
+      "node": "herbs_west_bundle_1",
+      "asset": "shop.herbs",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.301,
+        2.011334,
+        -3.685
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.419333,
+          0.0
+        ],
+        "size_m": [
+          0.32,
+          0.838666,
+          0.336
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.419333,
+        0.0
+      ],
+      "support": "herbs_west"
+    },
+    {
+      "id": "herbs_west_bundle_2",
+      "node": "herbs_west_bundle_2",
+      "asset": "shop.herbs",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.0,
+        2.16975,
+        -3.685
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.340125,
+          0.0
+        ],
+        "size_m": [
+          0.32,
+          0.68025,
+          0.336
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.340125,
+        0.0
+      ],
+      "support": "herbs_west"
+    },
+    {
+      "id": "herbs_west_bundle_3",
+      "node": "herbs_west_bundle_3",
+      "asset": "shop.herbs",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.699,
+        2.033936,
+        -3.685
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.408032,
+          0.0
+        ],
+        "size_m": [
+          0.32,
+          0.816064,
+          0.336
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.408032,
+        0.0
+      ],
+      "support": "herbs_west"
+    },
+    {
+      "id": "herbs_west",
+      "node": "herbs_west",
+      "asset": "shop.rail",
+      "kind": "fixture",
+      "owner": "odda",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.0,
+        2.8195,
+        -3.793
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0405,
+          0.0
+        ],
+        "size_m": [
+          1.234,
+          0.081,
+          0.32
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "herbs_west_sample_1",
+      "node": "herbs_west_sample_1",
+      "asset": "shop.sample",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "cloth",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.3765,
+        1.2475,
+        -3.8435
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1925,
+          0.0
+        ],
+        "size_m": [
+          0.238,
+          0.385,
+          0.175
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1925,
+        0.0
+      ]
+    },
+    {
+      "id": "herbs_west_sample_2",
+      "node": "herbs_west_sample_2",
+      "asset": "shop.sample",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "cloth",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.1255,
+        1.2475,
+        -3.8435
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1925,
+          0.0
+        ],
+        "size_m": [
+          0.238,
+          0.385,
+          0.175
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1925,
+        0.0
+      ]
+    },
+    {
+      "id": "herbs_west_sample_3",
+      "node": "herbs_west_sample_3",
+      "asset": "shop.sample",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "cloth",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.8745,
+        1.2475,
+        -3.8435
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1925,
+          0.0
+        ],
+        "size_m": [
+          0.238,
+          0.385,
+          0.175
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1925,
+        0.0
+      ]
+    },
+    {
+      "id": "herbs_west_sample_4",
+      "node": "herbs_west_sample_4",
+      "asset": "shop.sample",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "cloth",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.6235,
+        1.2475,
+        -3.8435
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1925,
+          0.0
+        ],
+        "size_m": [
+          0.238,
+          0.385,
+          0.175
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1925,
+        0.0
+      ]
+    },
+    {
+      "id": "herbs_east_bundle_1",
+      "node": "herbs_east_bundle_1",
+      "asset": "shop.herbs",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.899,
+        2.059481,
+        -3.685
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.39526,
+          0.0
+        ],
+        "size_m": [
+          0.32,
+          0.790519,
+          0.336
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.39526,
+        0.0
+      ],
+      "support": "herbs_east"
+    },
+    {
+      "id": "herbs_east_bundle_2",
+      "node": "herbs_east_bundle_2",
+      "asset": "shop.herbs",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.2,
+        2.120766,
+        -3.685
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.364617,
+          0.0
+        ],
+        "size_m": [
+          0.32,
+          0.729234,
+          0.336
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.364617,
+        0.0
+      ],
+      "support": "herbs_east"
+    },
+    {
+      "id": "herbs_east_bundle_3",
+      "node": "herbs_east_bundle_3",
+      "asset": "shop.herbs",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.501,
+        2.012774,
+        -3.685
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.418613,
+          0.0
+        ],
+        "size_m": [
+          0.32,
+          0.837226,
+          0.336
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.418613,
+        0.0
+      ],
+      "support": "herbs_east"
+    },
+    {
+      "id": "herbs_east",
+      "node": "herbs_east",
+      "asset": "shop.rail",
+      "kind": "fixture",
+      "owner": "odda",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.2,
+        2.8195,
+        -3.793
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0405,
+          0.0
+        ],
+        "size_m": [
+          1.234,
+          0.081,
+          0.32
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "herbs_east_sample_1",
+      "node": "herbs_east_sample_1",
+      "asset": "shop.sample",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "cloth",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.8235,
+        1.2475,
+        -3.8435
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1925,
+          0.0
+        ],
+        "size_m": [
+          0.238,
+          0.385,
+          0.175
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1925,
+        0.0
+      ]
+    },
+    {
+      "id": "herbs_east_sample_2",
+      "node": "herbs_east_sample_2",
+      "asset": "shop.sample",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "cloth",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.0745,
+        1.2475,
+        -3.8435
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1925,
+          0.0
+        ],
+        "size_m": [
+          0.238,
+          0.385,
+          0.175
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1925,
+        0.0
+      ]
+    },
+    {
+      "id": "herbs_east_sample_3",
+      "node": "herbs_east_sample_3",
+      "asset": "shop.sample",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "cloth",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.3255,
+        1.2475,
+        -3.8435
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1925,
+          0.0
+        ],
+        "size_m": [
+          0.238,
+          0.385,
+          0.175
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1925,
+        0.0
+      ]
+    },
+    {
+      "id": "herbs_east_sample_4",
+      "node": "herbs_east_sample_4",
+      "asset": "shop.sample",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "cloth",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.5765,
+        1.2475,
+        -3.8435
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1925,
+          0.0
+        ],
+        "size_m": [
+          0.238,
+          0.385,
+          0.175
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1925,
+        0.0
+      ]
+    },
+    {
+      "id": "west_lamp",
+      "node": "west_lamp",
+      "asset": "shop.lantern",
+      "kind": "fixture",
+      "owner": "odda",
+      "material": "iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.41,
+        2.197,
+        -2.84
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          0.0
+        ],
+        "size_m": [
+          0.48768,
+          0.65,
+          0.48768
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "west_mount",
+      "notes": "Remove emissive glass with lantern. No additional runtime light."
+    },
+    {
+      "id": "west_mount",
+      "node": "west_mount",
+      "asset": "shop.bracket",
+      "kind": "fixture",
+      "owner": "odda",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.404366,
+        2.58,
+        -3.361
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.306556,
+          0.0
+        ],
+        "size_m": [
+          0.106732,
+          0.613112,
+          1.088
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "east_lamp",
+      "node": "east_lamp",
+      "asset": "shop.lantern",
+      "kind": "fixture",
+      "owner": "odda",
+      "material": "iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.41,
+        2.197,
+        -2.84
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          0.0
+        ],
+        "size_m": [
+          0.48768,
+          0.65,
+          0.48768
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "east_mount",
+      "notes": "Remove emissive glass with lantern. No additional runtime light."
+    },
+    {
+      "id": "east_mount",
+      "node": "east_mount",
+      "asset": "shop.bracket",
+      "kind": "fixture",
+      "owner": "odda",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.415634,
+        2.58,
+        -3.361
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.306556,
+          0.0
+        ],
+        "size_m": [
+          0.106732,
+          0.613112,
+          1.088
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    }
+  ]
+}
