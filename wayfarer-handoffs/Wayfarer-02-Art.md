@@ -6,13 +6,15 @@
 
 ## Standing requirements for all future artwork
 
-Follow [Interactive Object Standards v1](Wayfarer-Interactive-Object-Standards.md) and the [schema](interactive-objects.schema.json) before authoring. Check the [retrofit register and validator](https://github.com/Lingsch/games/tree/f7e2813b2f87ff00bd02b390c85593ded559fe03/wayfarer/art/studies/interactive-v1). Flag newly discovered legacy issues by site, source and interaction.
+Follow [Interactive Object Standards v1](Wayfarer-Interactive-Object-Standards.md) and the [schema](interactive-objects.schema.json) before authoring. Check the [retrofit register and validator](https://github.com/Lingsch/games/tree/7f2889cf2e15194747a6cebae916922d0451fc7d/wayfarer/art/studies/interactive-v1). Flag newly discovered legacy issues by site, source and interaction.
 
 1. Inventory current game IDs, owners, locks, pickups, quests, lights, stations and variants. Preserve save keys, generated order, use targets and fallback behavior. Keep changeable objects independently removable with stable IDs and separable exports. Avoid duplicate pickups.
 2. Include measured `<cell>.objects.json` per room and separate `<building>.exterior.objects.json` for street placements beside editable source in each batch. Use stable template placements for generated sites. Report paths, revision, bindings, pending matches and results. Never ship the hypothetical example. Leave drafts pending until measured, matched and checked.
 3. Preserve HD geometry, bevels, shading, color, scale, lighting and architecture. Check clean reimport, removal, neighbor movement, exposed faces, moving parts, approach, both cameras, variants and LOD changes. Check for stale shadows, prompts or collision. Record triangles, bytes and draw calls. Keep live art until replacements work. Gameplay verifies runtime behavior and saves.
 
 ## Current status
+
+[Odda’s v1 retrofit](https://github.com/Lingsch/games/tree/7f2889cf2e15194747a6cebae916922d0451fc7d/wayfarer/art/studies/vale-odda) is a draft on the art branch. Use apple_07 and apple_08 for independent targeting. Preserve the game apple in_store_i10 and all 12 other existing pickups. Keep the joined game model while Gameplay reviews bindings and ownership. Art still needs door clearance, camera and shadow checks and an optimized export. [Saltmarrow audit](https://github.com/Lingsch/games/blob/7f2889cf2e15194747a6cebae916922d0451fc7d/wayfarer/art/studies/interactive-v1/Saltmarrow.md) confirms 14 joined frontage pairs needing separable exports for object changes.
 
 **Stay in the Vale.** Group interiors in batches of three. All nine Halwick public buildings have upgraded exteriors and interiors. Six of eight homes have upgraded exteriors and interiors. Finish Halwick with Weaver House and Wallside House. Check Wallside’s home ownership and furnishing states. Check each street approach and keep the house-specific interactions intact. Use the [Vale checklist](https://github.com/Lingsch/games/blob/cce6094866c2b8f1ad08be5d53205027422bc727/wayfarer/art/studies/vale-inn/Vale-Art-Plan.md) for interiors, homes, Little Hollin and the roads beyond. Recheck Writing before adding named props.
 
@@ -80,5 +82,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-15 | 28ce25b on main and gh-pages. Desktop and touch emulation checked doors with test unlocks, distance swaps, fallback, room contents, cooking menus, saves and exits. Initial desktop reload exceeded 30 seconds. Retested with a longer wait. | Art continues with Mott, Wenlock and Dyer. |
 | 2026-12-15 | d22778c on main and gh-pages. Desktop and phone emulation passed near and distant art, fallback, locked doors with test unlocks, strongbox focus, lamp book checks, cooking, indoor saves and exits. | Art finishes Weaver and Wallside. |
 | 2026-12-15 | Adopted v1. Art f7e2813 records 15 Halwick interiors and their fronts for retrofit, with Saltmarrow queued for review. No live change. | Art supplies Weaver and Wallside room and street manifests. Gameplay reviews bindings. Prioritize Odda’s grouped fruit for retrofit. |
+| 2026-12-15 | Art 7f2889c. Inspected 28 Saltmarrow models. Odda draft passes schema, clean Blender reimport, 113 bounds checks, fruit separation and movement isolation. Live build unchanged. | Gameplay reviews in_store.objects.json and stock identity. Art retains Weaver and Wallside as next new homes. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
