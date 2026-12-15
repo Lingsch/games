@@ -8,13 +8,16 @@
 
 On December 15, `main` and `gh-pages` matched at [a1d1d7d](https://github.com/Lingsch/games/commit/a1d1d7d5187851f67230ac14ebff874afa4b3923). The [title source](https://github.com/Lingsch/games/blob/a1d1d7d/wayfarer/js/screens.js) and hub both identify Build 16.5. Saltmarrow’s 14 sites and optional Quay Courier shipped. The nine [Halwick storefronts](https://github.com/Lingsch/games/blob/50005b78fafb3118de69fc542af15d5f411a3d14/wayfarer/art/studies/halwick/README.md) remain a separate preview on `wayfarer-art`. No release approval recorded.
 
+Rod reports the building upgrades are hard to see in live play. Town, build shown and settings are unknown. Build 16.5 adds displays to existing Saltmarrow buildings. [System](https://github.com/Lingsch/games/blob/a1d1d7d/wayfarer/js/screens.js) controls Buildings and People separately.
+
 ## Master checklist
 
 | Priority / state | Owner | Deliverable and completion check |
 |---|---|---|
+| 1 • Live report | Gameplay | Confirm town and Buildings setting. If Saltmarrow is missing the Admiralty citrus stall or Chapel bells up close on modelled buildings, reproduce on the public site and check [display loading](https://github.com/Lingsch/games/blob/a1d1d7d/wayfarer/js/saltfronts.js). |
 | 1 • Review | Art | Compare all nine Blender and player views with Saltmarrow at market hours and dusk. Identify any fixes by site and revision. Check Hobb’s clock from the left and normal camera. The opposite building also obstructs the original straight approach at 4.25–5 m. |
-| 1 • Review | Writing | Check proprietors, signs and keywords against [Vale dialogue](https://github.com/Lingsch/games/blob/a1d1d7d/wayfarer-dev/script/02-the-vale.md). Does the Warden link Marta’s story to Wick’s burial? `4_marta.p` and `4_wick.d` alone leave that open. Check the clock display against generalist `4_hobb.h`. Return sourced exceptions or clearance. |
-| 1 • Readiness | Gameplay | Report desktop and touch results for all nine entries/exits, both Hobb approaches, distance swaps, fallbacks and existing in-town saves. Record physical phone frame times with market crowds and effects. Hardware performance remains unknown. |
+| Continuity reviewed | Writing | Ilse links the burial and renaming. Date and rank remain disputed. Keep proposed additions separate. Confirm remaining sign and proprietor checks. |
+| 1 • Readiness | Gameplay | All nine preview sites passed desktop and emulated touch per Gameplay. Physical phone and older saves remain open. Art to review cropped clock at Hobb’s. |
 | 2 • Decision | Rod | After the three reports, approve the reviewed revision for release or name sites to revise. |
 | 3 • Pending approval | Gameplay | Integrate only the approved assets, verify saves and Courier toggles, compare diagnostics against the 64 baseline findings, then verify the release on both branches and the public site. |
 | Backlog | Gameplay | Reconcile December 14 Batch 03 HD animation integration against current code. |
@@ -43,5 +46,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 |---|---|---|
 | 2026-12-15 | 16.5 live, Halwick in review | Director checks open decisions and available budget |
 | 2026-12-15 | Reconciled all four entries on `wayfarer-handoffs` at `6a9086f` against production `a1d1d7d` and preview `50005b7`. Source review only. No new playtest or hardware result. | Art, Writing and Gameplay return findings. Director consolidates them for Rod’s ship-or-revise decision. |
+| 2026-12-15 | Live visibility report logged on wayfarer-handoffs. Verified main and gh-pages a1d1d7d, art 50005b7, role reports at cfe47a3. No reproduction on Rod’s device. | Director confirms location and settings with Rod. Gameplay investigates any missing Saltmarrow displays. Halwick remains unpublished. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
