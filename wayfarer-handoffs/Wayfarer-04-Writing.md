@@ -6,11 +6,11 @@
 
 ## Current status
 
-Vale inventory complete for story review. Mage’s tower retained. Cloning crossover proposed. New ensemble, opening, optional inquiry and four linked plots drafted for review. The shared deadline and interacting disasters stand. No production change.
+Vale inventory complete for story review. Mage’s tower retained. Clem crossover endorsed. The good tower mage is a failed clone. The evil original directs events in secret. New ensemble, opening, optional inquiry and four linked plots drafted for review. The shared deadline and interacting disasters stand. No production change.
 
 ## Vale inventory and Clem crossover | 2026-12-15 CT
 
-**Approved direction.** Keep the mage’s tower. Rod introduced an evil mage experimenting with cloning magic and a crossover with Clem. The mage’s identity, who gets copied and the workings of the spell are open. No cuts or character replacements approved by this inventory.
+**Approved direction.** Keep the mage’s tower. Rod introduced an evil mage experimenting with cloning magic and a crossover with Clem. The player meets the good clone in the tower. His evil original is still alive and manipulating events. “Failed” is the original’s assessment. The specific failure remains open. Live text uses Harron Ashlar, Rod wrote Barron. Preserve the existing spelling pending clarification. No cuts or character replacements approved by this inventory.
 
 ### Live baseline • main a1d1d7d
 
@@ -50,7 +50,7 @@ Every row describes live material. The final column is editorial advice. The cor
 
 **Writer’s truth for this version only.** Joss Rusk died in the collapse wearing Clem’s hiring brass. Tilda identifies him correctly. The Clem who walks into the wake has been working at the bakehouse. A second living Clem is trapped with the unrecorded crew. Both remember lending Joss the brass. The copy was made afterward. Nobody in the inn is lying about which man went to work.
 
-The evil mage is trying to find out whether copying a living person also copies a skill. He paid Clem to sit for what he called a test of memory. The mage sent the second Clem down as an unregistered relief worker to see if he could shore a gallery on his own. That Clem thinks he agreed to a single cash shift after lending out his brass. The baker and the crew each have hours of firsthand experience of the same man. The caster knew the lower gallery was unsafe. Keep his identity open. A separate researcher using the stolen notes preserves Harron’s three motives. Harron himself as the experimenter would make his wartime confession and teaching role central to the betrayal.
+The evil mage is trying to find out whether copying a living person also copies a skill. He paid Clem to sit for what he called a test of memory. The mage sent the second Clem down as an unregistered relief worker to see if he could shore a gallery on his own. That Clem thinks he agreed to a single cash shift after lending out his brass. The baker and the crew each have hours of firsthand experience of the same man. The caster knew the lower gallery was unsafe. The original ran this experiment. The tower keeper may recognise the method without knowing the victims. Do not assign the original’s actions to the clone in the journal.
 
 **Clue order.** The current work sheet lists two unrecorded workers. One is the second Clem. Use the other as a witness. No third missing worker. The disagreement over the brass still affects Tilda’s claim. The two men have separate injuries, promises and memories from the sitting onward. Neither inherits a relationship developed afterward. No instantaneous recognition by strangers.
 
@@ -63,27 +63,29 @@ The evil mage is trying to find out whether copying a living person also copies 
 
 **Optional follow-up, new writing only.** No live IDs. Requires two credible conflicting accounts. The first rescue stays open without tower progress. Journal steps: “Check when Clem left the bakehouse.” “Find out who hired the relief crew at the Folly.” “Ask each surviving witness what happened after the sitting.” If neither man survives, investigate the written evidence instead. Let the player warn the men privately, name the experimenter with corroboration or trade the notes to protect a threatened household. A public accusation without corroboration can cost a witness’s trust. Rewards are testimony, shelter or access to a witness, never privileged knowledge for an absent NPC. Preserve the independent option to correct Joss’s death record.
 
-**Draft encounter after both men survive.** Requires both present and the bakehouse shift known. No forced meeting if either refuses.
+**Revised supper scene • proposed.** Both Clems have met and agreed to stay for supper. The rescued man has his arm in a sling. He remembers arranging the trial at the bakehouse but has heard nothing about the result. Lettie knows how it went. Do not play this exchange if anyone has told him already.
 
-> Lettie pushed the bread knife across the table. “Here. Cut us a few slices while I get the stew.”
+> “Let, did you get word to Mrs. Finch?”
 >
-> Both men reached for it.
+> Lettie was picking the bones out of a piece of fish for him. “What about?”
 >
-> The one with his arm in a sling pulled his hand back. “Sorry, Let. I keep forgetting.”
+> “Why I didn’t turn up Monday. She’ll think I’ve gone and changed my mind again.”
 >
-> “You’ll want to turn it over,” the baker said. “I burnt the bottom.”
+> Across the table, Clem put down his fork. “I went.”
 >
-> “How’d you get on with old Mrs. Finch?”
+> “Oh. Course you did.” He watched Lettie work a long, fine bone loose with her thumbnail. “How’d it go?”
 >
-> “She took me on.”
+> “She’s keeping me on.”
 >
-> “Did she really? What’s she paying us?”
+> “Is she?” He grinned at his sister. “Let, I got it.”
+>
+> “I know, love.” She slid his plate back to him.
 
-Mrs. Finch is a provisional employer. The shared ambition predates the sitting. Only the baker knows he got the job. Let the player decide whether to interrupt before the answer.
+The injured brother has just heard the best news of his working life. Let the player decide whether to ask about tomorrow’s shift. Leave room for him to understand what the job means to the other man in his own time.
 
 **After the fall.** If the men travel separately, either might hear that his sister reached the coast. A letter addressed to Clem can be delivered to the wrong one. If only one survives, the player can still honour a promise made to the other. The spell never restores a dead companion by default. No existing quest requires accepting a copy as the original.
 
-**Open decisions.** Is the villain Harron, another mage or a successor? Is the copying voluntary, and what can it reproduce? Next Writing pass should compare the wake, rescue and tower-first dialogue against the chosen identity, then check the ward-book, College and Long Thread paths before replacing any names.
+**Open decisions.** What made the original judge the tower keeper a failure? Does the keeper know his origin? Is the copying voluntary, and what can it reproduce? Next Writing pass should compare the wake, rescue and tower-first dialogue against the two mages’ separate knowledge, then check the ward-book, College and Long Thread paths before replacing any names.
 
 ## Halwick rebuild 01 | Who Paid for Clem Dorr’s Funeral? | 2026-12-15 CT
 
@@ -296,5 +298,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-15 | Rechecked Marta’s inn and name prompts. Second draft for review only. | Writing checks the reason for the rift before expanding the scene. |
 | 2026-12-15 | Halwick rebuild 01 drafted from main `a1d1d7d` and the generated Vale script. New cast and quests proposed only. | Writing checks both entry orders. Gameplay to assess save identities before integration. |
 | 2026-12-15 | Checked 32 script files and relevant main modules at `a1d1d7d`. Inventoried Vale stories, identified door history conflict and drafted Clem crossover. No live edits. | Writing reconciles mage identity and investigation order after review. |
+| 2026-12-15 | Rod chose the good failed clone and evil original. Revised supper scene proposed. Live script still names Harron Ashlar. | Writing separates the two mages’ histories. Failure criterion and spelling open. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
