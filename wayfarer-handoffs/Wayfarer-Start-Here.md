@@ -6,7 +6,13 @@ Use this conversation for **02 Art & Animation**. Create three other chats in th
 
 The [shared handoff folder](https://github.com/Lingsch/games/tree/wayfarer-handoffs/wayfarer-handoffs) holds the current instructions. Each chat reads it when it runs. Updates do not automatically start another chat.
 
-## Current position
+## Shared gameplay reference
+
+All four roles should consult the [Gameplay Design Bible](Wayfarer-Gameplay-Design-Bible.md) for Rod’s decisions on interactions, ownership, the Vale, the Far Lands and victory. See [delivery and role guidance](Wayfarer-Gameplay-Design-Bible.md#11-delivery-plan) before designing new assets, dialogue or systems. Keep internal spoilers out of player-facing material.
+
+## Historical position at Build 16.5
+
+The following snapshot predates later Halwick releases. Check current branches and the latest role entries for release status.
 
 - **Live** [Build 16.5](https://github.com/Lingsch/games/commit/a1d1d7d5187851f67230ac14ebff874afa4b3923) includes 14 Saltmarrow locations and the optional Quay Courier.
 - **In review** [Halwick](https://github.com/Lingsch/games/tree/50005b78fafb3118de69fc542af15d5f411a3d14/wayfarer/art/studies/halwick) has nine storefronts in a local preview. Look at the Blender sheet and the in-game views before deciding on release.
