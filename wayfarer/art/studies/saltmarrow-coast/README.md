@@ -50,4 +50,7 @@ The script writes the GLBs and PNGs. Delivered JPEGs have additional noise reduc
 
 ## Opening the repository copy
 
-Download all five Studio.zip parts to one directory. Open Studio.zip.001 in 7-Zip and extract the two files together. The recombined archive SHA-256 is a09ab8dce4a605146874821c6b4ee3f1d2d95435e2ba0afec01c2a44581fabbb. The separate GLB files can be loaded directly without extracting the studio archive.
+Download all five Studio.zip parts to one directory. Open Studio.zip.001 in 7-Zip and extract the two files together. The recombined archive SHA-256 is c2a5c9c6f4efd955e4aa956ed577b821cc35f5cb96ebb6170ac69574b59808fe. The separate GLB files can be loaded directly without extracting the studio archive.
+
+
+The revised atlas fits all fourteen pins on a 412-pixel-wide simulated phone screen. Bells.jpg, Morning.jpg and Netting.jpg show three additional lighting studies in the assembled scene.
