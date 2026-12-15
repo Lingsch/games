@@ -6,17 +6,125 @@
 
 ## Current status
 
-Full prose and voice rewrite authorized as direction. First seven lines drafted for review. No production text changed.
+Halwick rebuild commissioned. New ensemble, opening, optional inquiry and four linked plots drafted for review. The shared deadline and interacting disasters stand. No production change.
 
-Wrong Cat continuity review complete on Build 16.5. The treatment and seeded example remain proposals.
+## Halwick rebuild 01 | Who Paid for Clem Dorr’s Funeral? | 2026-12-15 CT
 
-The [live script index](https://github.com/Lingsch/games/blob/main/wayfarer-dev/script/00-read-me.md) is the starting point for existing text. Use `02-the-vale.md` for Halwick and `03-north-salt-coast.md` for Saltmarrow. Verify conditions and outcomes in the source on main. Art previews can suggest ideas. Only established game text and accepted decisions establish canon.
+**Direction approved, story draft for review.** Rebuild the people, their histories and plots from scratch. Keep the framework. This replaces the earlier plan to polish the old voices. The Wrong Cat remains the inn’s public name for now. The old cat story and prior voice tests are archived reference. No new biography, alias, quest or outcome below is in the game.
+
+### What stays playable
+
+I checked the [live script index](https://github.com/Lingsch/games/blob/a1d1d7d/wayfarer-dev/script/00-read-me.md), [Vale opening](https://github.com/Lingsch/games/blob/a1d1d7d/wayfarer-dev/script/02-the-vale.md#L416-L437) and [guide.js](https://github.com/Lingsch/games/blob/a1d1d7d/wayfarer/js/guide.js#L18-L25) on main. Preserve optional escape, Watch, board, inn, then any of the three starters. Keep 40 coin and 4 Speech gain on the raider report only. A lead already underway still counts. The wake is independent. Keep [the four lines](https://github.com/Lingsch/games/blob/a1d1d7d/wayfarer/js/vfall.js#L37-L44), cumulative hidden consequences, separate fall and escape selection, the seven-day window and day 37 backstop when enabled. After the fall use the approved shared 30-day deadline and rival or combined disasters. The last two remain design instructions for Gameplay.
+
+### The people in the room
+
+These are proposed replacements for narrative roles. Old keys identify dependencies only. Use distinct identities in any migration so old spouses, crimes and memories cannot silently transfer.
+
+| New person | Role reference | What they want, and what gets in the way |
+|---|---|---|
+| Lettie Dorr | Innkeeper, `marta` | Wants her brother out of the pits. She used his death allowance to clear his tab with three households and paid for the wake herself. She remembers every debt except the ones she forgives. She’ll talk money in front of anyone, but needs privacy to apologise. |
+| Clem Dorr | New, quarry hand | Has been learning to bake on his nights off. Lent his hiring brass to a barred workmate so he could try a week at the ovens. He talks faster when he thinks someone might be about to do him a favour. He’s just found out what his sister paid. |
+| Warden Orla Venn | Watch, `ilse` | Used to collect quarry pay for her father. Signed the death certificate on the strength of the brass. She can reopen it, at the cost of admitting how many others she signed that way. When uncertain she asks people to show her exactly where they stood. |
+| Merrit Valehouse | Gravedigger, `wick` | Sings the low part at weddings for extra cash. He heard his own part being sung under the ground while he dug Clem’s grave. Afraid to go back alone. He’ll hum the tune for you if you get it wrong. |
+| Tilda Rusk | New, laundress | Recognises the repairs she made to her missing husband’s work shirt. Wants to wash and dress him herself. She is prepared to let the wrong name stand until the rest of his crew gets paid. |
+| Joss Rusk | New, deceased | Barred after he stopped a shift over a split roof support. He took Clem’s shift for full wages and promised Tilda he’d be home to turn the mattress. She’d already stripped the bed. |
+| Sister Brida | Temple, `maren` | Organises meals for households sitting up with the dead. She finds somebody to carry a jar up the hill every week because the tower keeper keeps forgetting to eat. She was once his pupil and still hates being corrected in front of others. |
+| Oren Pellin | Tower keeper, `corwin` | Struggling to hear the pitch that keeps the door shut. Can still pick out a mistake by watching the surface of his tea. Wants Brida to take over. Has never offered to pay her. |
+| Sidra Malm | Works owner, `thorne` | Grew up in the houses over the workings. Has bought one for her mother. Wants the flooded lower gallery sealed before the street gives way, even if the men still missing below cannot get out. |
+| Fen Dace | Boat owner, `aldous` | Runs the Patience with his former wife. They split the fares on Sundays and barely speak otherwise. He has promised the same boat to quarry families and to the low houses, counting on two trips. |
+
+### Opening scene • new dialogue, trigger once
+
+After the board, first entry to the Wrong Cat while the wake is still underway. A coffin rests on two benches. Lettie has been cutting a pie at the bar. Clem comes in with flour up both sleeves.
+
+**Lettie** “Where the bloody hell have you been?”
+
+**Clem** “I was at the bakehouse. What’s happened?”
+
+Lettie puts the knife down. She gets as far as the end of the bar before she has to sit.
+
+**Clem** “Let, who’s died?”
+
+**Lettie** “You have.”
+
+From the back of the room a woman asks if somebody will help her get the lid off.
+
+**Player • Help her.** Tilda takes one look at the cuff and asks for a basin of warm water. If asked how she knows him, “See how short that sleeve is? I had to cut the whole end off. He caught it in the mangle trying to show me how to use it.” She draws back the cloth and confirms his face in private.
+
+**Player • Take Clem outside.** “Joss asked me for the brass on Monday. I said he could have it till Friday. Is that him in there?” Clem knows about the substitution. He cannot identify the body from outside.
+
+**Player • Stay with Lettie.** “There’s a blue purse under the till. Count what’s in it for me, would you?” If the player asks why, “Because the Watch’ll want twelve silver back and I know damn well there’s only four.” This is a household account, no player currency transfer.
+
+**Leave or arrive late.** The family eventually opens the coffin. If the board is bypassed, the first visit to the graveyard after meeting the Watch can instead introduce Merrit digging the grave and hearing the song. Keep the identity hidden until the family opens the coffin. No replay. Two benches stand outside drying. Lettie asks, “Were you looking for the wake? We’ve taken him over to the temple.” If the wake has moved on again, point to the grave record instead. Never require attendance or a surviving speaker for the three job leads. Ordinary service and leads remain available separately.
+
+### Existing guide slots • proposed replacement text
+
+All IDs below come from `02-the-vale.md`, source `guide.js`. Dialogue labels and journal targets are paired with their conditions. Keep the old tutorial name, stage 10, raider label, newcomer label and board objective. This is a design draft, unsuitable for importing before the cast and quest references change.
+
+| Tag | Speaker or gate | Text |
+|---|---|---|
+| `guide·b26e83` | Journal 20, skipped | Find Warden Orla Venn at the Watch-House in Halwick. |
+| `guide·002d55` | Journal 20, escaped | Tell Warden Orla Venn about the Gilt raiders under the old toll-house. |
+| `guide·df680d` | Orla, report only | Under it? Here, show me on the map. Where did you come out? |
+| `guide·4b1df2` | Orla, report only | Give me a moment. I’ve got two men out on that road. |
+| `guide·d3292e` | Orla, report reward | Forty coin for finding the camp. Count it before you go. |
+| `guide·e7d624` | Orla, report to board | If you want more work, have a look at the notice board in the market. |
+| `guide·3d3a5b` | Orla, skipped only | Staying in Halwick? You’ll have to for a bit. We’ve shut the passes. |
+| `guide·8bbde8` | Orla, skipped to board | There’s paid work on the notice board in the market. Keep out of the Ossuary, please. |
+| `guide·1643b5` | Journal 40 | Ask Lettie Dorr about work at the Wrong Cat. |
+| `guide·9d023d` | Player, inn | Do you know anyone who’s hiring? |
+| `guide·882182` | Lettie, work topic | Depends. Can you stay awake all night? |
+| `guide·726778` | Lettie, turnips | The Hartleys want someone to sit out in the turnip field. Their farm’s just northeast of town. |
+| `guide·c369ca` | Lettie, jam | Or you could take a jar of jam up to the tower for Sister Brida. Ask at the temple. |
+| `guide·12b148` | Lettie, graves | Merrit wants someone to go up to the Old Graveyard with him. He says he can hear singing up there. |
+| `guide·1c1357` | Lettie, graves | He asked if I’d go with him. I can’t leave the bar. |
+| `guide·60cb24` | Journal 50 | Pick a job. Find the Hartleys at the farm, Sister Brida at the temple, or Merrit Valehouse about the Old Graveyard. |
+| `guide·ee1550` | Journal 100 | I’ve followed up on a lead in Halwick. |
+
+Use those introductions only while leads are fresh. On prior progress, skip stale offers and acknowledge the actual active job. On repeat visits use short service prompts. A closed inn or missing keeper needs a board fallback. New conditional variants require Gameplay. Preserve `turnips`, `jam`, `graves` and place keywords. Recheck names in person links, portraits, gossip, lives, schedules, shops, marriage, guide markers, the Choir and fall risk lists. The old guide calls Wick a lamplighter while his life describes a gravedigger. Merrit digs graves. Assign lamp duties explicitly before rewriting the Shrine Road.
+
+### New optional quest • Two Days’ Pay
+
+**Private truth.** Joss died when the roof he warned about came down. His brass went to the Watch before his body came up wrapped for burial. Lettie got the allowance the previous evening. The coffin arrived just before Clem. Nobody has risen. The singing is real and independent. Tilda had come to ask Clem’s family who else was on the shift.
+
+**Proposed stages and journal.** No live tags. Available after Watch contact by inn or graveyard. The player can walk away at every step.
+
+1. “Find out who was brought up from the Folly.” Examine the brass entry at the Watch or speak to Clem. Tilda can identify Joss. If she’s absent, compare the temple’s record of his damaged hand with the burial description and obtain a crew member’s confirmation. The brass alone proves only which shift was booked.
+2. “Find the missing shift sheet at the works office.” The sheet shows two unrecorded substitutes still below. Obtain a copy from the clerk or persuade a survivor to name both. Tell Sidra or the crew directly. This rescue stays available even if the player withholds evidence from Orla.
+3. “Decide what to tell Warden Venn before the crew draws pay.” Public correction gives Tilda the family claim, leaves Lettie owing eight silver and exposes the crew to withheld wages. Quietly submit the names after payday to protect earned wages, risking the gallery being sealed before anyone checks it unless a warning already went out. Conceal the switch and the town keeps Clem on its death roll. The living Clem must find someone else to sign for his work. Only a witness can later expose him.
+4. If the Vale falls first, close the local inquiry. Carry the last proven identity, who heard it, the fate of the crew and the unpaid claim forward. The journal records the known outcome and never declares an unknown worker dead. Reward intent is access to a household, a crew introduction or testimony at a later hearing. No route guarantees all three. No second tutorial payout.
+
+### Four connected plots • first eight hours, open order
+
+| Existing anchor | Replacement storyline | Decisions that accumulate | Where it can come back |
+|---|---|---|---|
+| Choir, north to Salt Coast • `quests·3152d0` | **The Wedding Part.** Merrit recognises a harmony he taught to people still alive. A wedding party has been rehearsing with a supposed choirmaster who uses their voices to cover the digging. | Attend rehearsal, warn the singers privately, or let the performance continue to follow the diggers. Who keeps vigil, who believes the warning and which graves are disturbed all matter. | A surviving singer in Saltmarrow recognises a call from a ship before the harbour watch does. With no witness, the player hears an unfamiliar welcome. |
+| Folly, west to Red Reach • `lines·9ecd1f` | **The Second Shift.** Sealing the gallery protects the market and strands workers. A second entrance runs under the inn. Opening it will put Lettie out of business. | Learn who is missing, secure timber, negotiate access and find a crew willing to go below. Rescue and shoring can succeed independently. | A rescued miner can recognise fraudulent hiring brass in the Reach. An unpaid crew may refuse to vouch for the player. |
+| Tower, east to Cinderlands • `quests·ea13f4`, `lines·b04748` | **Brida’s Fee.** Brida wants the college to fund a replacement at the temple before she agrees to live up the tower. Oren has promised the same stipend to another pupil. | Deliver the jam, discover the hearing loss with permission, choose who trains, secure kitchen cover and test a handover. Oren’s confidence can survive even if he loses his post. | The trained keeper can teach a displaced settlement how to hear a door opening in the ash. A pupil passed over may sell a partial lesson. |
+| Dunmere, south to Thornwild • `lines·38f98b` | **The Return Fare.** Fen promises two evacuations. His former wife knows the boat cannot get back under the bridge once the water reaches the mill mark. | Check the clearance, warn both groups, arrange an uphill walk for those able and negotiate who gets a seat. A spare crew matters if Fen disappears. | Survivors on the Thornwild bank remember who gave up a place. Passengers cannot testify about events after the boat left. |
+
+A completed line opens its usual way out. Another threat can destroy the Vale. Keep the fall and destination independent. A buried worker does not cause four apocalypses. Other people were already in trouble before the player arrived.
+
+### First test of long-term consequences
+
+Keep the same world seed and change the player’s disclosure. Track who heard it, who travelled and which documents survived. The following are new scene samples.
+
+- **Corrected, Tilda escaped with the certificate.** At a relief table she hands it over before the clerk asks. “He’s down as Rusk now. Look under Joss. They’ve put the family name first on yours.” If Lettie is there she can still be angry about the eight silver.
+- **Concealed, Clem alive, death roll reached the coast.** At the quay the pay clerk passes his slip back. “I can pay your next of kin. Who did you leave it to?” Clem asks the player outside, “Could you fetch my sister? Don’t tell her what it’s for. She won’t come.” Only offer this if Lettie is alive and reachable.
+- **Neither witness nor record arrived.** The clerk pays Clem normally. A stranger cannot recite the plot. If the paper later turns up on a captured ship, the record can disturb an established life long after the player has forgotten the wake.
+- **After day 30.** If northern and southern disasters fight, a contested crossing can separate the clerk from the register. If they combine, a drowned grove might call the names on recovered death rolls. Clem hears his own name only if his false entry survives. Keep this supernatural use of the record optional until the collision rules are established.
+
+**Open questions.** Keep the Wrong Cat sign permanently? How will old saves retain their existing relationships? Which evidence can travel through a combined disaster? Next Writing pass covers the inn, the graveyard and the first wedding rehearsal in both visit orders, with stranger, familiar and friend lines. Gameplay owns changes to triggers and saves. No production import yet.
+
+## Archive • previous dialogue direction and continuity checks
+
+The following records how Build 16.5 works and preserves earlier review history. The new commission supersedes the old requirement to retain individual plots and voices.
 
 ## Decisions | 2026-12-15 CT
 
 **Approved direction.** One shared 30-day deadline starts at the Vale’s fall. Visiting a region never pauses or restarts it. Unprevented regional catastrophes break loose at the deadline. Advancing disasters can fight each other or combine, with replayability a primary goal. Gameplay owns implementation. The current clocks below still differ. No collision rules were implemented or tested here.
 
-**Writing mandate.** Rewrite the prose and character voices throughout the game, starting with handwritten Halwick. Keep events, quest logic and player choices intact. Rework dialogue, narration, journal entries, books, gossip and recurring text. In generated scenes, vary what people know, want and are willing to admit. Read lines together across routes so speakers can disagree without sounding like the same writer delivering successive punchlines.
+**Writing mandate.** Rewrite the prose and character voices throughout the game, starting with handwritten Halwick. Earlier scope, superseded by the Halwick rebuild. Rework dialogue, narration, journal entries, books, gossip and recurring text. In generated scenes, vary what people know, want and are willing to admit. Read lines together across routes so speakers can disagree without sounding like the same writer delivering successive punchlines.
 
 ### Marta | Second reading, 2026-12-15 CT
 
@@ -89,7 +197,7 @@ Maintain dated, sourced entries below or in `wayfarer-handoffs/writing/` on the 
 
 ## Text delivery
 
-1. Rebuild each voice around the speaker’s circumstances. Preserve established facts, regional terms and the keyword system. Check the journal, gossip, earlier choices and alternate outcomes for contradictions.
+1. Rebuild each voice around the speaker’s circumstances. Preserve the agreed framework and keyword system. Mark replacement lore separately from live facts. Check the journal, gossip, earlier choices and alternate outcomes for contradictions.
 2. Copy exact backtick IDs and preserve every placeholder, including `${...}` and `{...}`. Keep edits in a tagged draft. Use the script index’s CUT convention only for intentional removals. Avoid silently replacing generated files.
 3. For each proposed change supply the source file, tag, speaker, condition, proposed text, affected keywords and expected result. For new quests add prerequisites, stages, branches, failure paths, journal entries, reward intent and unresolved decisions.
 4. Give accepted text to Gameplay for implementation and script regeneration. Verify the resulting line against the new live script before marking it released. Useful checks include `saycheck.mjs`, `t181_highlight.json`, `t186_topics.json` and `t193_talk_salt_iron.json` in `wayfarer-dev/`.
@@ -109,5 +217,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-15 | Recorded Rod’s handwritten opening and continuing story plan against main `a1d1d7d`. No game edits. | Writing traces one choice. Rod to clarify clocks and routes. |
 | 2026-12-15 | Rod confirmed one shared deadline, competing and combined disasters, and a complete prose overhaul. Seven draft lines checked against main `a1d1d7d` by source only. | Writing reviews the opening cast. Gameplay owns timing and collision behavior. |
 | 2026-12-15 | Rechecked Marta’s inn and name prompts. Second draft for review only. | Writing checks the reason for the rift before expanding the scene. |
+| 2026-12-15 | Halwick rebuild 01 drafted from main `a1d1d7d` and the generated Vale script. New cast and quests proposed only. | Writing checks both entry orders. Gameplay to assess save identities before integration. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
