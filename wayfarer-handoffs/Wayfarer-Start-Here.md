@@ -8,6 +8,8 @@ The [shared handoff folder](https://github.com/Lingsch/games/tree/wayfarer-hando
 
 ## Shared gameplay reference
 
+**Art and Gameplay, before the next batch** — use the [Interactive Object Standards](Wayfarer-Interactive-Object-Standards.md), [example placements](odda.objects.json) and [validation schema](interactive-objects.schema.json). Keep removable objects separate in source and preserve existing gameplay bindings. Section 6 covers Weaver and Wallside.
+
 All four roles should consult the [Gameplay Design Bible](Wayfarer-Gameplay-Design-Bible.md) for Rod’s decisions on interactions, ownership, the Vale, the Far Lands and victory. See [delivery and role guidance](Wayfarer-Gameplay-Design-Bible.md#11-delivery-plan) before designing new assets, dialogue or systems. Keep internal spoilers out of player-facing material.
 
 ## Historical position at Build 16.5

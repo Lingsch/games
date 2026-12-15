@@ -154,6 +154,8 @@ Earlier handoffs describe older release states. A model on screen, a dialogue dr
 
 ### Art handoff
 
+Use the [Interactive Object Standards](Wayfarer-Interactive-Object-Standards.md) v1 for new batches. It specifies editable parts, persistent placement IDs, pivots, collision, upgrade variants and the example handoff for Odda’s. The game does not yet load these manifests.
+
 Retain editable parts for objects players can remove or operate. Record the asset, placement ID, origin, hinge or grip, collision shape and supporting surface. Mark contents separately from their vessel. A combined distant model is acceptable if the nearby version and saved state agree. Avoid a permanent decorative copy of a collectible. Check empty shelves, opened shutters, removed furniture and the drawn fallback.
 
 ### Writing handoff

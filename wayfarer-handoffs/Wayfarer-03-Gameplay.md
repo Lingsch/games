@@ -8,7 +8,7 @@
 
 Use the [Gameplay Design Bible](Wayfarer-Gameplay-Design-Bible.md) for gameplay decisions 1–180. The [Vale timing rules](Wayfarer-Gameplay-Design-Bible.md#6-the-vale) supersede the earlier fixed regional deadline. The latest source review covered [Build 16.14](https://github.com/Lingsch/games/commit/d22778c1c32406df7ced4189014af100775ffae9). This was documentation work only. The current game still caps active Vale countdowns at 37 days.
 
-Next, agree on stable object identities and removable parts with Art. Confirm how original, moved and replaced quest evidence will behave for Writing. The first proposed test is one individually selectable apple at Odda’s. Implementation is on hold until Rod requests it.
+The [Interactive Object Standards](Wayfarer-Interactive-Object-Standards.md) v1 now defines placement identity and removable parts. Review Art’s first manifest against existing game IDs. Confirm how original, moved and replaced quest evidence will behave for Writing. The first proposed test is one individually selectable apple at Odda’s. Implementation is on hold until Rod requests it.
 
 ## Historical verification at Build 16.5
 
@@ -57,5 +57,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-15 | 16.5 at a1d1d7d, Halwick preview tested separately | Gameplay checks current release readiness |
 | 2026-12-15 | Gameplay review, about 12 min CT. Live a1d1d7d verified. Preview 50005b7 passed 9/9 on desktop and emulated touch. Hobb’s clock cropped. No publication. | Gameplay checks physical phone and older saves. Art reviews framing. Director gathers Writing and Art findings for Rod. |
 | 2026-12-15 | [Gameplay Design Bible, edition 1](https://github.com/Lingsch/games/commit/49de0293ca246c4a1b5507033fe1e4a61aa109cf) on wayfarer-handoffs. Confirmed actual Vale fall plus 30 days for regional events. Day 37 is the no-trigger wizard fallback. | Gameplay and Director resolve started but unfinished quests and control scoring. Art and Writing consult section 11. |
+| 2026-12-15 | Published [Interactive Object Standards](Wayfarer-Interactive-Object-Standards.md) v1 on wayfarer-handoffs. Verified sample JSON and schema against three negative controls. Source baseline main d22778c and wayfarer-art 2a3265b. No runtime changes. | Art prepares Weaver and Wallside manifests. Gameplay reviews fallback IDs, save migration and record ownership before integration. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)

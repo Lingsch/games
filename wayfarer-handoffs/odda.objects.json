@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "stage": "example",
+  "cell": "in_store",
+  "space": "room",
+  "anchor": "store",
+  "objects": [
+    {
+      "id": "produce_bin_a",
+      "asset": "shop.fruit_bin",
+      "node": "produce_bin_a",
+      "kind": "container",
+      "actions": [
+        "examine",
+        "move"
+      ],
+      "position_m": [
+        0,
+        0.84,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "owner": "odda",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0,
+        0.06,
+        0
+      ],
+      "bounds": {
+        "center_m": [
+          0,
+          0.06,
+          0
+        ],
+        "size_m": [
+          0.44,
+          0.12,
+          0.26
+        ]
+      },
+      "collision": "dynamic",
+      "material": "wood",
+      "notes": "Open bin. Use separate base and rim collision proxies so contents can be reached."
+    },
+    {
+      "id": "apple_01",
+      "asset": "food.apple",
+      "node": "apple_01",
+      "kind": "loose",
+      "actions": [
+        "buy",
+        "steal",
+        "move",
+        "examine",
+        "eat"
+      ],
+      "position_m": [
+        -0.08,
+        0.86,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "owner": "odda",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0,
+        0.04,
+        0
+      ],
+      "bounds": {
+        "center_m": [
+          0,
+          0.04,
+          0
+        ],
+        "size_m": [
+          0.08,
+          0.08,
+          0.08
+        ]
+      },
+      "collision": "dynamic",
+      "material": "fruit",
+      "item": "f_apple",
+      "support": "produce_bin_a"
+    },
+    {
+      "id": "apple_02",
+      "asset": "food.apple",
+      "node": "apple_02",
+      "kind": "loose",
+      "actions": [
+        "buy",
+        "steal",
+        "move",
+        "examine",
+        "eat"
+      ],
+      "position_m": [
+        0.08,
+        0.86,
+        0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "owner": "odda",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0,
+        0.04,
+        0
+      ],
+      "bounds": {
+        "center_m": [
+          0,
+          0.04,
+          0
+        ],
+        "size_m": [
+          0.08,
+          0.08,
+          0.08
+        ]
+      },
+      "collision": "dynamic",
+      "material": "fruit",
+      "item": "f_apple",
+      "support": "produce_bin_a"
+    }
+  ]
+}
