@@ -6,6 +6,12 @@
 
 ## Current status
 
+Use the [Gameplay Design Bible](Wayfarer-Gameplay-Design-Bible.md) for gameplay decisions 1–180. The [Vale timing rules](Wayfarer-Gameplay-Design-Bible.md#6-the-vale) supersede the earlier fixed regional deadline. The latest source review covered [Build 16.14](https://github.com/Lingsch/games/commit/d22778c1c32406df7ced4189014af100775ffae9). This was documentation work only. The current game still caps active Vale countdowns at 37 days.
+
+Next, agree on stable object identities and removable parts with Art. Confirm how original, moved and replaced quest evidence will behave for Writing. The first proposed test is one individually selectable apple at Odda’s. Implementation is on hold until Rod requests it.
+
+## Historical verification at Build 16.5
+
 [Build 16.5](https://github.com/Lingsch/games/commit/a1d1d7d5187851f67230ac14ebff874afa4b3923) is live on `main` and `gh-pages`. On December 15 the public HTML, hub script, title, art loader, Quay Courier, Saltmarrow contact sheet and both srose models matched the release byte for byte. Browser tests used isolated local copies. No game files were published.
 
 **Halwick is ready for review.** The [50005b7 preview](https://github.com/Lingsch/games/tree/50005b78fafb3118de69fc542af15d5f411a3d14/wayfarer/art/studies/halwick/Preview) on `wayfarer-art` applied cleanly to a1d1d7d. Syntax and imports passed on both copies. The full `check.mjs` output matched, including all 64 existing findings. Desktop and touch-emulated Chromium passed all nine door targets, entry and return, close and far models, drawn fallback and asset checks. Test saves unlocked locked doors after checking focus. These runs do not validate normal lock progression.
@@ -18,7 +24,7 @@
 
 **Decision.** Keep Halwick unpublished pending a physical phone run with moving market crowds, evening lighting and active effects, Art and Writing review, and Rod’s release decision. Record frame times and check ordinary play with a long-running save. Use only the reviewed overlay if approved.
 
-## First integration check
+## Historical Halwick preview procedure
 
 1. Fetch current branches. Read `wayfarer-dev/README.md` and `wayfarer-dev/artbake/saltmarrow/README.md` on main. Use separate checkouts for production and experiments. Adapt any older machine-specific paths to the actual workspace.
 2. Open the [Halwick preview instructions](https://github.com/Lingsch/games/blob/50005b78fafb3118de69fc542af15d5f411a3d14/wayfarer/art/studies/halwick/README.md). In a clean test checkout, check `Preview/halwick.patch` before applying it with the matching overlay. Do not merge the entire art branch into main.
@@ -50,5 +56,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 |---|---|---|
 | 2026-12-15 | 16.5 at a1d1d7d, Halwick preview tested separately | Gameplay checks current release readiness |
 | 2026-12-15 | Gameplay review, about 12 min CT. Live a1d1d7d verified. Preview 50005b7 passed 9/9 on desktop and emulated touch. Hobb’s clock cropped. No publication. | Gameplay checks physical phone and older saves. Art reviews framing. Director gathers Writing and Art findings for Rod. |
+| 2026-12-15 | [Gameplay Design Bible, edition 1](https://github.com/Lingsch/games/commit/49de0293ca246c4a1b5507033fe1e4a61aa109cf) on wayfarer-handoffs. Confirmed actual Vale fall plus 30 days for regional events. Day 37 is the no-trigger wizard fallback. | Gameplay and Director resolve started but unfinished quests and control scoring. Art and Writing consult section 11. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
