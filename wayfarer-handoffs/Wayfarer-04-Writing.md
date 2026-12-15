@@ -6,9 +6,21 @@
 
 ## Current status
 
+Vale opening and long-term consequences are the writing priority. See story direction below.
+
 Wrong Cat continuity review complete on Build 16.5. The treatment and seeded example remain proposals.
 
 The [live script index](https://github.com/Lingsch/games/blob/main/wayfarer-dev/script/00-read-me.md) is the starting point for existing text. Use `02-the-vale.md` for Halwick and `03-north-salt-coast.md` for Saltmarrow. Verify conditions and outcomes in the source on main. Art previews can suggest ideas. Only established game text and accepted decisions establish canon.
+
+## Story direction | 2026-12-15 CT
+
+**Rod’s direction.** Handwrite at least Halwick and the Vale’s main quest. Treat roughly eight hours as a pacing target. Every opening decision should influence later writing. One of four disasters takes the Vale. The player escapes into one of four regions, each with a preventable catastrophe. After thirty days the other disasters break loose, progressively remaking the lands beyond them. Thousands of seeded characters should carry that same opening story forward through their changing relationships.
+
+**Verified on main at a1d1d7d, source review only.** With the fall enabled, the first completed line normally starts a seven-day window. The last completed line determines the escape route if the player is in the Vale. A separate seeded choice normally selects an unfinished threat. [Vale rules](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/vfall.js#L150-L166) and [escape](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/vfall.js#L209-L227). [Early actions](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/vfall.js#L50-L57) can change severity. [Survivors](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/vfall.js#L181-L196) can move and learn of deaths. [Regional clocks](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/lands.js#L40-L50) and [northern clock](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/saltend.js#L105-L113) reset on visits and trigger after more than 30 days away. [Advancing disasters](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/farrav.js#L1-L30) already spread into the Far Lands. Coverage of every opening choice through later writing remains unverified.
+
+**Proposed writing method.** For each opening choice record who knows, what changes in their life, how the news travels, and one later choice that becomes possible or harder. Follow the consequences even when the original witness dies. For example, if the Choir rises and the Shrine Road lamps helped someone escape, that survivor might later insist on lighting a refugee route despite the risk of revealing it. Require a plausible witness. This later scene is a proposal.
+
+**Open decisions.** Is the thirty-day deadline shared from escape, or can visits restart it? Should the disaster determine the destination directly? Writing next maps the Shrine Road choice through the four possible falls, including cases where it has no effect on the escape. Preserve the Wrong Cat review below as a local example.
 
 ## Halwick, the Vale | The Wrong Cat | 2026-12-15 CT
 
@@ -63,5 +75,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 |---|---|---|
 | 2026-12-15 | Three verified Vale references recorded | Writing checks the Warden’s account |
 | 2026-12-15 | Writing reviewed main `a1d1d7d` and art `50005b7` on `wayfarer-handoffs`. Ilse links the burial and renaming. Date and rank remain disputed. | Director reviews findings. Writing awaits direction on hearsay. |
+| 2026-12-15 | Recorded Rod’s handwritten opening and continuing story plan against main `a1d1d7d`. No game edits. | Writing traces one choice. Rod to clarify clocks and routes. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
