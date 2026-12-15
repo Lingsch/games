@@ -6,7 +6,84 @@
 
 ## Current status
 
-Halwick rebuild commissioned. New ensemble, opening, optional inquiry and four linked plots drafted for review. The shared deadline and interacting disasters stand. No production change.
+Vale inventory complete for story review. Mage’s tower retained. Cloning crossover proposed. New ensemble, opening, optional inquiry and four linked plots drafted for review. The shared deadline and interacting disasters stand. No production change.
+
+## Vale inventory and Clem crossover | 2026-12-15 CT
+
+**Approved direction.** Keep the mage’s tower. Rod introduced an evil mage experimenting with cloning magic and a crossover with Clem. The mage’s identity, who gets copied and the workings of the spell are open. No cuts or character replacements approved by this inventory.
+
+### Live baseline • main a1d1d7d
+
+Read the [script index](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer-dev/script/00-read-me.md) and checked all 32 indexed files for explicit clone, cloning, doppelgänger, evil mage and Clem references. No matches for those terms. This does not exclude magic described in other words. Clem is in the Writing draft. Harron Ashlar is the live tower keeper. Oren Pellin is a proposed replacement only.
+
+**Two towers.** Gharro’s unfinished Folly is the building with the ladder dispute, above the western workings. Harron’s inhabited tower on the eastern crag houses the College and the humming floor. Keep both distinguishable in dialogue, map labels and art.
+
+### Story inventory for review
+
+Every row describes live material. The final column is editorial advice. The core quest groups and smaller stories below account for the 34 directly named QD entries in [quests.js](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/quests.js). The wider survey also includes other modules. It is not a count of every repeatable activity or dialogue permutation.
+
+| Existing strand | What the player can discover or change | Recommendation |
+|---|---|---|
+| A Bad Night on the Kingsroad and The Camp behind the Cells • [Vale 416–437](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer-dev/script/02-the-vale.md#L416-L437), [Vale 566–570](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer-dev/script/02-the-vale.md#L566-L570) | Optional toll-house escape, report or newcomer branch, market board, inn and three possible starter jobs. The Gilt camp remains available as a follow-up. | Keep both entry paths. Never require the wake. |
+| The Singing in the Graveyard, When the Lanterns Go Out, Restless Neighbours, Dead Letters, The Third Article • [Vale 618–693](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer-dev/script/02-the-vale.md#L618-L693), [choir.js](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/choir.js#L40-L117) | Night digging, Ansel, the crypt, a woman looking for Tobias, the missing post, disturbed graves, bone currency and the Bonewright’s die. Bringing the die north, changing leadership, sealing the threat and laying the dead to rest are distinct possibilities. | Preserve the supernatural investigation and the townspeople’s private losses. Keep the Quiet Circle distinct from the Pale Choir. |
+| A Tower Wants a Top, The Second Ledger, Further Downstairs, The Hill’s Weight • [Vale 922–934](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer-dev/script/02-the-vale.md#L922-L934), [Vale 1007–1046](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer-dev/script/02-the-vale.md#L1007-L1046), [Vale 5638–5646](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer-dev/script/02-the-vale.md#L5638-L5646) | Plumb’s standoff, stolen dues, a market below the inn, Mags’s tally sticks, a sinking town and competing ways to shore it. | Retain the criminal economy and the western exit. Fit Clem’s crew into a specific shift here. |
+| Jam for a Hermit, Socks and Spellbooks, Star Iron, Who Holds the Door, The Floor That Hums • [Vale 746–767](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer-dev/script/02-the-vale.md#L746-L767), [quests.js](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/quests.js#L367), [east.js](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/east.js#L75-L85) | A solstice errand becomes an apprenticeship opportunity. Sorrel Gilt has the stolen notes. Fallen stars, a ward-book, a fight and a floor glyph lead into the wider magic story. | Protect the ordinary first visit. Make investigation possible before or after the fight. |
+| The Drowned Bell, Down the Race, Proof, The Flood Mark • [Vale 1317–1352](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer-dev/script/02-the-vale.md#L1317-L1352), [Vale 5698–5704](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer-dev/script/02-the-vale.md#L5698-L5704) | Recover or sell the chapel bell, clear the mill race, photograph the lake creature, warn the low houses and arrange protection through the temple, the Patience or a dyke. | Preserve the physical evidence and the cost of sending the bell to Saltmarrow. |
+| Turnips, Again and local survival • [Vale 693–699](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer-dev/script/02-the-vale.md#L693-L699), [quests.js](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/quests.js#L117-L153) | Nessa leaves coins when she can. The player may kill her, inform the Watch or help her out. Wolves at the Sty, A Charm for the Doors, A Loaf of Cold Air and Bristle’s Boy connect farmers, gravebloom, the old schoolhouse and a missing piglet. | Keep everyday stories that can end without a mage or a prophecy. |
+| Families and roads • [quests.js](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/quests.js#L283-L326), [quests.js](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/quests.js#L360-L393) | Flour Thieves, Honey for the Buns, Justice, Pip’s Dare, Pip’s Portrait, Pip’s Marbles, Old Redeye and Rumours on the Road. Baking, the children, the bear and the raiders give the town recurring neighbours. | Let a baker remember Clem’s shifts. Keep Pip’s concerns his own. |
+| Tuskwood and the Varr • [quests.js](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/quests.js#L327-L340), [quests.js](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/quests.js#L464-L480), [beasts.js](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/beasts.js) | The Poachers’ Snares, Bitter Sap, The Thorn-Queen, Boar Season, Stories in the Bones, The Heartwood Whisper, Stinger Venom and Brin’s Beast-Book. | Retain a separate woodland culture, its spiritual questions and its own reasons to distrust outsiders. |
+| Work and loyalties • [quests.js](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/quests.js#L99-L104), [tales.js](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/tales.js#L41-L67), [circle.js](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/circle.js) | Bounties on Old Greymane, Old Mother Bristle, Mister Tatters and Sorrel Gilt. Guild stories include The Hand Wants a Cut, A Name in Her Own Hand, The First Spark and The Company Banner. Secret necromancy has its own society. | Keep overlapping loyalties. Check how killing a target closes another person’s story. |
+| Companion stories • [tales.js](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/tales.js#L92-L118) | Silverback, Back Pay, The Poacher Chief, The Card Sharp, The Old Sexton, The Lamp-Eater, One Last House, The Last Collector and Tuppence’s Flock. | Reassign deliberately if replacing companions. Back Pay is a natural independent witness to the crew’s wage dispute. |
+| Shared memory and leisure • [Vale 7–13](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer-dev/script/02-the-vale.md#L7-L13), [life.js](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/life.js), [post.js](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/post.js), [ballad.js](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/ballad.js) | Four people died in the granary fire. Witnesses disagree about profiteering. Letters, gossip, the fair, songs about the player, races, pictures, home life and courtship carry history between jobs. | Revisit earlier claims through witnesses. Keep unconnected pleasures and friendships. |
+| Beyond the fall • [vfall.js](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/vfall.js#L37-L44), [Vale 6348–6387](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer-dev/script/02-the-vale.md#L6348-L6387), [thread.js](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/thread.js#L1-L20) | Choir leads north, Folly west, tower east and river south. The route can differ from the disaster. What Was Left Behind returns to the Precentor, Counting Engine, Cinder Colossus or Thing in Dunmere. The Long Thread joins the die, the Gravelord’s letter and Deepcut’s Engine. | Keep the return journey and the possibility that crucial witnesses escaped elsewhere. |
+
+### Tower details worth protecting
+
+- Harron fought necromancers. Only a friend hears that his own side used the same methods and falsified the record. See `3_corwin.d`, [Vale 104–108](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer-dev/script/02-the-vale.md#L104-L108). That confession permits suspicion and does not establish that he cloned anyone.
+- The Vale house of Ashlar College teaches spellmaking. Edda Fenwick is an apprentice. The ward-book can go to Edda, the player, Gharro or back to Harron. The Circle can share the vigil. See [college.js](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/college.js), [Vale 5553–5558](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer-dev/script/02-the-vale.md#L5553-L5558) and [Vale 5674–5697](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer-dev/script/02-the-vale.md#L5674-L5697).
+- The hum promises a bereaved person someone back. This is the strongest existing link to the proposed experiment. See `lines·330d61`, [Vale 5550–5552](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer-dev/script/02-the-vale.md#L5550-L5552). Keep the speaker’s loss private until learned.
+- At level 6 or higher the floor conversation can lead to control by the hum, a test or protection of a secret. Two Long Thread clues or the die flag take precedence over Circle rank. The Ash Circle can bring the player back. See [east.js](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/east.js#L75-L98) and [the eastern script](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer-dev/script/06-east-cinderlands.md#L95-L107).
+- **Continuity conflict.** `lines·bc112b` says the door predates the tower and Harron has guarded it for forty years. `east·2cfafc` says he made the door sixty years ago. Proposed fix only: an ancient opening, a passage he made usable sixty years ago, then a tower built twenty years later to seal it. A second speaker or an unreliable account is also possible. Do not silently resolve this by declaring a clone.
+- The eastern machine already restores the Titan and Hydra. This offers a possible precedent for the villain’s research, not proof of a human copying spell. See [east.js](https://github.com/Lingsch/games/blob/a1d1d7d5187851f67230ac14ebff874afa4b3923/wayfarer/js/east.js#L2-L10).
+
+### Proposed crossover • The Other Shift
+
+**Writer’s truth for this version only.** Joss Rusk died in the collapse wearing Clem’s hiring brass. Tilda identifies him correctly. The Clem who walks into the wake has been working at the bakehouse. A second living Clem is trapped with the unrecorded crew. Both remember lending Joss the brass. The copy was made afterward. Nobody in the inn is lying about which man went to work.
+
+The evil mage is trying to find out whether copying a living person also copies a skill. He paid Clem to sit for what he called a test of memory. The mage sent the second Clem down as an unregistered relief worker to see if he could shore a gallery on his own. That Clem thinks he agreed to a single cash shift after lending out his brass. The baker and the crew each have hours of firsthand experience of the same man. The caster knew the lower gallery was unsafe. Keep his identity open. A separate researcher using the stolen notes preserves Harron’s three motives. Harron himself as the experimenter would make his wartime confession and teaching role central to the betrayal.
+
+**Clue order.** The current work sheet lists two unrecorded workers. One is the second Clem. Use the other as a witness. No third missing worker. The disagreement over the brass still affects Tilda’s claim. The two men have separate injuries, promises and memories from the sitting onward. Neither inherits a relationship developed afterward. No instantaneous recognition by strangers.
+
+| Entry | Scene and knowledge limit |
+|---|---|
+| Wake first | Tilda confirms Joss. The baker says Clem burned the first batch and spent the morning scraping tins. Nothing here proves a copy. |
+| Workings first | The trapped man gives the player a message for his sister. If the player already met him below, the inn offers a question about the rescue. Let the player report the discrepancy immediately. |
+| Tower first | A page among the recovered notes records two sets of answers in the same handwriting. Both stop at the same childhood mistake. Without a link to Clem it remains an unidentified exercise. The mage’s addition is on a loose page, distinct from Harron’s original notes. |
+| Rescue missed | A signed shift chit and the baker’s testimony establish a conflict. No automatic confirmation that either man survived or was copied. A later search of the ruined Vale may recover evidence. |
+
+**Optional follow-up, new writing only.** No live IDs. Requires two credible conflicting accounts. The first rescue stays open without tower progress. Journal steps: “Check when Clem left the bakehouse.” “Find out who hired the relief crew at the Folly.” “Ask each surviving witness what happened after the sitting.” If neither man survives, investigate the written evidence instead. Let the player warn the men privately, name the experimenter with corroboration or trade the notes to protect a threatened household. A public accusation without corroboration can cost a witness’s trust. Rewards are testimony, shelter or access to a witness, never privileged knowledge for an absent NPC. Preserve the independent option to correct Joss’s death record.
+
+**Draft encounter after both men survive.** Requires both present and the bakehouse shift known. No forced meeting if either refuses.
+
+> Lettie pushed the bread knife across the table. “Here. Cut us a few slices while I get the stew.”
+>
+> Both men reached for it.
+>
+> The one with his arm in a sling pulled his hand back. “Sorry, Let. I keep forgetting.”
+>
+> “You’ll want to turn it over,” the baker said. “I burnt the bottom.”
+>
+> “How’d you get on with old Mrs. Finch?”
+>
+> “She took me on.”
+>
+> “Did she really? What’s she paying us?”
+
+Mrs. Finch is a provisional employer. The shared ambition predates the sitting. Only the baker knows he got the job. Let the player decide whether to interrupt before the answer.
+
+**After the fall.** If the men travel separately, either might hear that his sister reached the coast. A letter addressed to Clem can be delivered to the wrong one. If only one survives, the player can still honour a promise made to the other. The spell never restores a dead companion by default. No existing quest requires accepting a copy as the original.
+
+**Open decisions.** Is the villain Harron, another mage or a successor? Is the copying voluntary, and what can it reproduce? Next Writing pass should compare the wake, rescue and tower-first dialogue against the chosen identity, then check the ward-book, College and Long Thread paths before replacing any names.
 
 ## Halwick rebuild 01 | Who Paid for Clem Dorr’s Funeral? | 2026-12-15 CT
 
@@ -218,5 +295,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-15 | Rod confirmed one shared deadline, competing and combined disasters, and a complete prose overhaul. Seven draft lines checked against main `a1d1d7d` by source only. | Writing reviews the opening cast. Gameplay owns timing and collision behavior. |
 | 2026-12-15 | Rechecked Marta’s inn and name prompts. Second draft for review only. | Writing checks the reason for the rift before expanding the scene. |
 | 2026-12-15 | Halwick rebuild 01 drafted from main `a1d1d7d` and the generated Vale script. New cast and quests proposed only. | Writing checks both entry orders. Gameplay to assess save identities before integration. |
+| 2026-12-15 | Checked 32 script files and relevant main modules at `a1d1d7d`. Inventoried Vale stories, identified door history conflict and drafted Clem crossover. No live edits. | Writing reconciles mage identity and investigation order after review. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
