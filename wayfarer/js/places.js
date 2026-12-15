@@ -478,7 +478,7 @@ export function buildInterior(key) {
   }
   const b = BUILDINGS[key], kind = ROOMS[b.kind] ? b.kind : 'house', R = ROOMS[kind], c = newCell('in_' + key, b.name), w = R.w, d = R.d, ow = b.owner, rng = mulberry32(strSeed(key)); c.gb = new GB(); room(c, w, d, R); c.owner = ow; c.b = b; c.kind = kind;
   // Civic interiors keep their interactive furniture in a separate batch.
-  if (key === 'watch' || key === 'temple' || key === 'bank') {
+  if (['watch', 'temple', 'bank', 'registrar', 'tanner', 'hobb'].includes(key)) {
     c.roomBase = c.gb.mesh(M.worldIn);
     c.group.add(c.roomBase);
     c.gb = new GB();
@@ -541,7 +541,7 @@ export function buildInterior(key) {
   else if (kind === 'tanner' || kind === 'workshop') { fur(c, g => P.counter(g, 3), 0, .5, 0, { hw: 1.6, hd: .4 }); c.spots.bar = { x: 0, z: -.4 }; onTable(c, 0, .5, kind === 'tanner' ? ['a_cap', 'a_gloves', 'm_leather'] : ['x_cup', 'lockpick', 'p_heal'], ow, 1.1); bedOb(c, -L - .9, T + 1.5, 0, ow, 0x8a5a34);
     fur(c, P.hearth, L + 1.5, T + .45, 0, { hw: 1.1, hd: .45 }); c.fires.push({ x: L + 1.5, y: .8, z: T + .9 }); c.objs.push({ kind: 'station', st: 'cook', x: L + 1.5, y: 0, z: T + 1.5, r: 1.8, name: 'Hearth' }); cont('chest', kind === 'tanner' ? 'crate' : 'chest', -L - .8, 2.4, -Math.PI / 2, { lock: 1 }); cont('crate', 'crate', L + .7, 2.6, 0); cont('barrel', 'barrel', L + .7, 1.4, 0);
     if (kind === 'workshop') { fur(c, P.anvil, 2.6, T + 1.4, 0, .45); c.objs.push({ kind: 'station', st: 'smith', x: 2.6, y: 0, z: T + 2.2, r: 1.8, name: 'Hobb\'s Anvil' }); fur(c, P.alch, L + 3.8, T + .6, 0, { hw: .8, hd: .45 }); c.objs.push({ kind: 'station', st: 'alch', x: L + 3.8, y: 0, z: T + 1.4, r: 1.8, name: 'Hobb\'s Alchemy Bench' });
-      fur(c, P.runebench, -L - 1, .2, -Math.PI / 2, { hw: .8, hd: .45 }); c.objs.push({ kind: 'station', st: 'rune', x: -L - 1.8, y: 0, z: .2, r: 1.8, name: 'Rune Bench' }); } else { fur(c, P.tanrack, 2.4, T + .9, 0, { hw: .9, hd: .4 }); c.objs.push({ kind: 'station', st: 'tan', x: 2.4, y: 0, z: T + 1.7, r: 1.8, name: 'Tanning Rack' }); } }
+      fur(c, P.runebench, -L - 1, .2, -Math.PI / 2, { hw: .8, hd: .45 }); c.objs.push({ kind: 'station', st: 'rune', x: -L - 1.8, y: 0, z: .2, r: 1.8, name: 'Rune Bench' }); } else { fur(c, P.tanrack, 1.95, T + .9, 0, { hw: .9, hd: .4 }); c.objs.push({ kind: 'station', st: 'tan', x: 1.95, y: 0, z: T + 1.7, r: 1.8, name: 'Tanning Rack' }); } }
   else if (kind === 'mill') { fur(c, g => { g.cyl(1.3, 1.3, .5, 14, { p: [0, .6, 0], col: STONE, tile: TILE.rock, uvS: .5 }); g.cyl(1.1, 1.1, .4, 14, { p: [0, 1.1, 0], col: 0xc2c7d2 }); g.cyl(.12, .12, 3, 6, { p: [0, 1.8, 0], col: DARKW }); g.cyl(1.5, 1.6, .35, 14, { p: [0, .18, 0], col: DARKW }); }, 0, -.6, 0, 1.5);
     for (let i = 0; i < 5; i++) cont('sack', 'sack', L + .8 + (i % 2) * .8, T + .8 + Math.floor(i / 2) * .9, i); bedOb(c, -L - .9, T + 1.5, 0, ow, 0xd8e8f0); placeItem(c, 'f_ghostloaf', -L - 2.4, .1, 1, { owner: ow }); placeItem(c, 'f_ghostloaf', -L - 2.0, .1, 1.3, { owner: ow }); c.spots.bar = { x: 2, z: 1.2 };
     fur(c, g => { g.box(1.4, .06, 1.2, { p: [0, .03, 0], col: DARKW, tile: TILE.planks, uvS: .6 }); g.box(.5, .07, .07, { p: [.3, .08, .4], col: 0x3a3a40 }); }, L + 1.4, d / 2 - 1.6, 0, 0);      // a trapdoor down to the race

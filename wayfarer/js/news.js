@@ -2,6 +2,9 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 16.12', 'At work in Halwick', [
+    'Look for sealed letters behind the guild clerks, belts and dye samples at Bram’s, and a clock with a repair ticket at Hobb’s Workshop. The tanning rack now stands clear of Bram’s bed.',
+  ]],
   ['Build 16.11', 'Music for the Far Lands', [
     'Every kind of far land now has its own piece, each built on the Call in its own way, with a quieter version for the night.',
     'Listen for a harvest dance in the Golden Shires, harp and sunken bells in the Drowned Isles, a lonely harmonica in the Canyon Frontier, clockwork in the Machine Wastes and a street band in the Thousand Markets.',
