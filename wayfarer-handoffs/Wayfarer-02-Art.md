@@ -1,0 +1,42 @@
+# Wayfarer | 02 • Art & Animation
+
+## Paste into the chat
+
+> This is Wayfarer 02 | Art & Animation in Jon’s Games. Use the GitHub connector for Lingsch/games. Read wayfarer-handoffs/Wayfarer-Start-Here.md and wayfarer-handoffs/Wayfarer-02-Art.md on the wayfarer-handoffs branch, then check current source and relevant handoffs. Check the Halwick preview against the approved Saltmarrow style and give Gameplay the exact assets and any remaining visual issues. Stay within this role and the current request. Before finishing, update only your handoff with verified changes, open questions and the next step. If GitHub is unavailable, use the attached copy and give me the update to save. End replies with the three project links.
+
+## Current status
+
+Saltmarrow’s 14 locations and the playable Quay Courier are live in 16.5. The [Halwick study](https://github.com/Lingsch/games/tree/50005b78fafb3118de69fc542af15d5f411a3d14/wayfarer/art/studies/halwick) includes an editable Blender project, nine full-size renders, 18 source exports, optimized models and an optional test overlay. Keep original art on `wayfarer-art`. Gameplay owns the public build.
+
+## First review
+
+Open `wayfarer/art/studies/halwick/Halwick.blend` in Blender 4.3.2. Select the camera markers below. Compare the study against the player camera in the preview. Check the near and distance models, daytime readability and the evening silhouette.
+
+| Frames | Sites | Look for |
+|---|---|---|
+| 1, 13, 25 | The Wrong Cat, Temple of the Four, Mott and Nephew | Cat sign, four reliquaries and counting scales readable from the street |
+| 37, 49, 61 | Odda’s, Coalhand’s, Watch House | Produce, hearth and pigeon loft distinct at distance |
+| 73, 85, 97 | Registrar, Bram’s tannery, Hobb’s workshop | Seals and dyed hides clear of doors, clock visible in the narrow lane |
+
+Hobb’s has a building across the lane. The close player camera and a left approach worked in testing. Preserve the street plan. Ask Writing to verify signs against character names before changing them.
+
+## Art direction and delivery
+
+- Use original Blender geometry with readable silhouettes, bevels, material variation, grounded shadows and restrained lighting. Preserve established architecture, scale, world coordinates and door clearances. Saltmarrow is the benchmark. Switch or Switch 2 quality is a visual ambition. No hardware result has been established.
+- Include editable source, clean GLBs for close and distant views, thumbnails, a placement manifest, triangle counts and a short change list. Reimport the GLBs. Provide Gameplay the branch, revision and exact directory. Keep visual studies separate from release assets.
+- For animation, follow the December 14 art handoff and `wayfarer/art/animations/README.md`. Preserve Pip’s 15-joint rest pose, GLB +Z facing and 24 fps Timing.csv. For spell effects preserve release and contact frames, emissive colors and the established 48-frame staging.
+- After Halwick, reconcile the older 24-spell Alteration list against what exists. The prior eight-school estimate of 182 missing custom effects needs a fresh count. Deliver a small review set before a full school when direction remains uncertain.
+
+## Working agreement
+
+Read the latest [start page](https://github.com/Lingsch/games/blob/wayfarer-handoffs/wayfarer-handoffs/Wayfarer-Start-Here.md) and this role’s file on the `wayfarer-handoffs` branch of `Lingsch/games`. Use `main` for current game code and `wayfarer-art` for source art. The handoff branch is for documentation only. Its inherited game files can be stale. Read the newest instruction from Rod before acting on an older plan.
+
+When finishing, update this file’s current status and append a dated entry. Fetch the latest branch first, preserve other chats’ edits and verify the remote revision. If a write fails, supply the unsaved entry in chat. Link the exact commit or source path whenever work crosses roles. End every reply with the three project links below.
+
+## Session log
+
+| Central date | Evidence and status | Next owner and action |
+|---|---|---|
+| 2026-12-15 | Halwick source and overlay at 50005b7 | Art reviews street views with Writing |
+
+[Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
