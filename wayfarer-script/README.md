@@ -4,6 +4,18 @@ Writing maintains the [script index](manifest.json) on the `wayfarer-script` bra
 
 ## Current scripts
 
+### New Vale drafts for review
+
+[Halwick 05](vale/halwick-05.jsonl) adds 213 entries about Harry’s apples, the Cat’s bill and Florrie’s cart. [Gameplay notes](vale/halwick-05.md) propose the first inspection clue on a single red apple at Odda’s. It requires persistent identity and visible lettering.
+
+[Little Hollin 02](vale/little-hollin-02.jsonl) adds 206 entries about Peter’s school mark, the second boat trip and the boots addressed to Bram. [Gameplay notes](vale/little-hollin-02.md) separate the green book from the existing schoolbook and the new parcel from Bram’s old boots.
+
+[Halwick 06](vale/halwick-06.jsonl) adds 212 entries about the temporary registrar and Lo’s seven letters. [Gameplay notes](vale/halwick-06.md) cover applicants, witness choices, confidential information and the optional Cellar contact.
+
+All three batches are untested writing drafts. Each has a separate 5,000-word review sample outside the hub. Use the actor keys from the earlier scripts. New people, physical markings and quest outcomes require mapping. The player sees only the text field. Do not auto-trigger a conversation on inspecting a clue.
+
+### Earlier batches
+
 [Halwick 04](vale/halwick-04.jsonl) adds 224 passages covering the College, ward-book and optional quarry inquiry. See the [branch and integration notes](vale/halwick-04.md). These supplement the earlier Halwick file. The full first review preserved 87 entries unchanged and revised flagged text in 137 entries. The first retest cleared 84 of those revisions. The second retest cleared 23 more. The third retest cleared six more. The final retest cleared the remaining 24 entries. All 224 have completed review across passes.
 
 [Little Hollin 01](vale/little-hollin.jsonl) contains 263 draft passages. See the [Gameplay handoff](vale/little-hollin.md) for conditions and the first integration pass.
