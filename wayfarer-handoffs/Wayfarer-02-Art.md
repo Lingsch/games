@@ -14,11 +14,15 @@ Follow [Interactive Object Standards v1](Wayfarer-Interactive-Object-Standards.m
 
 ## Current status
 
+**Character creation, Build 1 only • 2026-12-16** · [Art 7fc8f74](https://github.com/Lingsch/games/tree/7fc8f74a43f9322281a082ccb183266aea10aa9e/wayfarer/art/studies/creation-01) matches the tested tree. All 16 visual races, 73 reference choices including the human kit, fitted eye meshes, rig-aware proportions, race-specific adjustments, expressions, portrait views and persistent look.creation settings. Four existing gameplay backgrounds stay separate. Twelve new rulesets remain undecided. Existing models supply the wardrobe. No new world objects. See creation.placements.json for the attachment survey.
+
+**Gameplay** · Follow creation-01/README.md and integrate.py against a development copy of 16.19 (0f1dbd6). The 73 choices passed both detail paths. Local Chromium saved and reloaded a customized Kobold. Check extreme profiles, especially Troll kin and Kobold snouts, gear on unusually sized characters, camera clearance and device performance before publication. Switch HD is a target awaiting visual review. Keep the classic path for old saves. No game deployment by Art. Wait for review before Build 2.
+
 **Coastal closeout • 2026-12-16** · [Art a3d752e](https://github.com/Lingsch/games/tree/a3d752edf2e12324ef0cedbec8ef87a2d4aeff1c/wayfarer/art/studies/saltmarrow-offshore) covers 39 sites, 78 GLBs and 175 placements in 39 draft manifests. The tested and published trees match. Includes Kell and Grimhold, Mourne, Gull Isle, the Grotto, seven large scenic vessels including wrecks, Gullsend boats and jetty, two island landings, stalls, freight, fountain and notices. No live deployment by Art.
 
 **Gameplay** · On a development copy of 16.18 (46f55cf), follow saltmarrow-offshore/README.md. Install saltmarrow-tide first if taking both. The new installer separates 15 replacement meshes and corrects the fallback wrecks to roll about their own origins. Original collision, fishing, prompts and fleet logic remain. Blender reimport, schema, packed ranges and near bounds passed. Coast tests passed alone and with Tide installed, including 37 nearby objects, desktop and touch distance changes, fire state and simulated missing ship. Test camera views, waterlines, frame rate, saves and quests on devices. Resolve vendor and stock identities before activation. Existing tower bases, skiff hulls, pier decks, rack cloth, fountain water, terrain and scripted vessels still need separation if made interactive.
 
-**Art paused** · The requested coastal batch is delivered. Wait for the user's new direction before starting another batch.
+**Coastal batch delivered.** Art shifted to character creation at the user’s request.
 
 **Saltmarrow and the coast • 2026-12-15** · [Art 8194d49](https://github.com/Lingsch/games/tree/8194d49f4a5cfb7410d98e5a8eb7ce39368bd904/wayfarer/art/studies/saltmarrow-tide). Verified the published tree against the tested files. 14 Saltmarrow buildings and 13 surrounding sites each have a new room and near/far exterior detail. Ten additional near/far sets cover three split piers, two hoists, the wind rose and lighthouse. Total 101 GLBs and 64 draft manifests with 1,345 placements, including 674 loose objects. No live release by Art.
 
@@ -120,5 +124,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-15 | Verified a800f3b against the tested tree. 1,324 new placements passed Blender and Three.js checks. All 44 manifests validated including Odda’s previous 113. Rechecked 16.16 indoor apple records, unchanged Admiralty mesh and glTF loader. | Gameplay to review source splits and prepare runtime variants. No live art change from this retrofit. |
 | 2026-12-15 | Verified 8194d49. Saltmarrow coast, 101 GLBs and 1,345 placements across 64 manifests. Headless 16.17 overlay passed. | Gameplay reviews camera, performance and bindings before release. |
 | 2026-12-16 | Verified a3d752e. Coastal closeout, 39 sites, 78 GLBs, 175 placements. | Gameplay reviews and deploys. Art paused for change of direction. |
+| 2026-12-16 | Verified 7fc8f74. Character creator, 16 visual races, 73 variants, local save and reload. | Gameplay reviews integration and hardware tests. Await Build 1 review. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
