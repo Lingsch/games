@@ -6,6 +6,16 @@
 
 ## Current status
 
+**Build 16.16 • Gameplay pass 8 of 10** · [Release 7538825](https://github.com/Lingsch/games/commit/75388256f9b7b7c123976af6c16845b7ebaa46e6) includes passes 1–8 and [Art 8342550](https://github.com/Lingsch/games/tree/834255016f252cab431cda10502d0092a3413c21/wayfarer/art/studies) farms and landmarks. Gameplay publishes through main and gh-pages. The old Gameplay branch is historical. No Script hub import. Regenerated the game script index.
+
+Little Hollin’s six chests have hinged lids. Hold Z and press E on an unlocked chest, then target a stack to take, the body to browse or the lid to close. Up to six stacks share the underlying container inventory. Ordinary interaction opens the menu. The 75 base targets include 29 movable objects. Dynamic contents are counted separately. Art adds 15 sites including four exterior-only barns, with nine interiors.
+
+All 75 changed runtime and hub files matched the public site byte for byte. Chromium passed 48 fixture targets, chest lock denial, direct and menu transfers, lid closure, furniture, reloads and shop regression. Farm and landmark tests passed. Syntax and imports passed. Same 64 baseline findings.
+
+Open checks include uninterrupted play, long-running saves, physical devices and full quest routes. Two straight-line samples at Harron’s tower were blocked in both the original and upgraded versions. Should visible storage expand to cupboards or more towns first? Next is pass 9, object inspection with rotation and zoom. For rollback, revert the release against its first parent b73483a, verify and publish the revert to both branches.
+
+## Previous builds
+
 **Gameplay development** • [f735e43](https://github.com/Lingsch/games/commit/f735e43daa6666ab351000b65461d35044a62c8e) on wayfarer-gameplay, verified tree 4d53f7cdb568d0a64ae704ebdc7f5956c31cddd7. Pass 7 of 10. No hub imports or release. Live branches still 16.15. Both chairs and the table move only in the purchased Widow’s Cottage. Table turns in 90-degree steps, chairs in 30-degree steps. 75 precision targets including 29 movable and 46 fixed. Original-frame pickup coordinates preserve older table placements. The book and tag travel with the table under their original IDs. Floor and taken items stay separate.
 
 Stepped Chromium passed both chairs, cancel, rotation, tabletop pickup targeting after reload, cupboard, locked chest, purchase and 48 fixture checks. Node passed 100 table poses plus chair and reach tests. Syntax, imports and static baseline matched. Continuous play, physical devices, NPC furniture permissions and broader rollout remain open.
@@ -78,9 +88,11 @@ Live FXMAP covers 76 of 258 spells. The 182 remaining include 24 Alteration spel
 
 Rod wants each update to briefly summarize completed work, the next few builds and the current cycle total. Distinguish development from live. Count gameplay passes separately from public releases and report changes to scope.
 
-**Proposed interaction cycle** • 10 passes including the seven completed through f735e43. Planning estimate only. Pass 6 tested one movable chair with collision and seating. Pass 7 covered the second cottage chair and moving the table with supported items. Pass 8 pilots a working container lid and visible contents with existing locks. Pass 9 covers inspection, rotation and zoom. Pass 10 tests saves, ownership, performance and release readiness. Container work depends on separable art. Reassess after the container test. The six priorities in the design bible cover the broader game.
+**Interaction cycle** • Eight of ten passes shipped in 16.16. Pass 9 adds inspection, rotation and zoom. Pass 10 tests saves, ownership, performance and regressions. Broader rollout remains separate.
 
 ## Working agreement
+
+Gameplay integrates and publishes each requested build through main and gh-pages, including requested deliveries from Art and Script. Do not create or maintain a separate gameplay branch. The previous one remains for history.
 
 Read the latest [start page](https://github.com/Lingsch/games/blob/wayfarer-handoffs/wayfarer-handoffs/Wayfarer-Start-Here.md) and this role’s file on the `wayfarer-handoffs` branch of `Lingsch/games`. Use `main` for current game code and `wayfarer-art` for source art. The handoff branch is for documentation only. Its inherited game files can be stale. Read the newest instruction from Rod before acting on an older plan.
 
@@ -102,5 +114,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-15 | Recorded update format and proposed 10-pass interaction cycle. No game changes. | Gameplay revisits the estimate after the chair pilot. |
 | 2026-12-15 | [bc2c9ba](https://github.com/Lingsch/games/commit/bc2c9bacc4e3ed35f4172236e5ddfe20648fb58d) on wayfarer-gameplay. Pass 6 tested movable chair collision, rotation, seating and persistence. Unpublished. | Gameplay expands furniture and tests table support. |
 | 2026-12-15 | [f735e43](https://github.com/Lingsch/games/commit/f735e43daa6666ab351000b65461d35044a62c8e) on wayfarer-gameplay. Tested the cottage dining set and persistent table contents. Unpublished. | Gameplay checks lid and contents support for pass 8. |
+| 2026-12-15 | [16.16 at 7538825](https://github.com/Lingsch/games/commit/75388256f9b7b7c123976af6c16845b7ebaa46e6) published on both branches. Pass 8 and Art 8342550. All 75 changed runtime and hub files matched the public site byte for byte. | Gameplay takes pass 9 and owns publishing. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
