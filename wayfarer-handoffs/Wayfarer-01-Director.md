@@ -6,20 +6,18 @@
 
 ## Current status
 
-On December 15, `main` and `gh-pages` matched at [a1d1d7d](https://github.com/Lingsch/games/commit/a1d1d7d5187851f67230ac14ebff874afa4b3923). The [title source](https://github.com/Lingsch/games/blob/a1d1d7d/wayfarer/js/screens.js) and hub both identify Build 16.5. Saltmarrow’s 14 sites and optional Quay Courier shipped. The nine [Halwick storefronts](https://github.com/Lingsch/games/blob/50005b78fafb3118de69fc542af15d5f411a3d14/wayfarer/art/studies/halwick/README.md) remain a separate preview on `wayfarer-art`. No release approval recorded.
+December 16 CT. [Build 16.18](https://github.com/Lingsch/games/commit/46f55cfaf6d69dee093e195b4803c428a67bb7fd) matches main and gh-pages. Rod's previous visibility report was in Halwick on 16.5. The nine fronts shipped in 16.7. Rod now reports one throwable vase and no response from fruit, windows or flowers in Saltmarrow. Exact prop and location unknown.
 
-Rod reports the building upgrades are hard to see in live play. Town, build shown and settings are unknown. Build 16.5 adds displays to existing Saltmarrow buildings. [System](https://github.com/Lingsch/games/blob/a1d1d7d/wayfarer/js/screens.js) controls Buildings and People separately.
+[Gameplay coverage](https://github.com/Lingsch/games/blob/46f55cf/wayfarer-dev/objects/README.md) counts 368 targets in 32 modelled Vale interiors. The eight display apples are inside Odda’s. Saltmarrow’s original displays still need gameplay bindings. The [coast](https://github.com/Lingsch/games/tree/8194d49/wayfarer/art/studies/saltmarrow-tide) and [offshore](https://github.com/Lingsch/games/tree/a3d752e/wayfarer/art/studies/saltmarrow-offshore) packs contain 1,520 draft placements across the wider region. No confirmation of general window or flower actions.
 
 ## Master checklist
 
 | Priority / state | Owner | Deliverable and completion check |
 |---|---|---|
-| 1 • Live report | Gameplay | Confirm town and Buildings setting. If Saltmarrow is missing the Admiralty citrus stall or Chapel bells up close on modelled buildings, reproduce on the public site and check [display loading](https://github.com/Lingsch/games/blob/a1d1d7d/wayfarer/js/saltfronts.js). |
-| 1 • Review | Art | Compare all nine Blender and player views with Saltmarrow at market hours and dusk. Identify any fixes by site and revision. Check Hobb’s clock from the left and normal camera. The opposite building also obstructs the original straight approach at 4.25–5 m. |
-| Continuity reviewed | Writing | Ilse links the burial and renaming. Date and rank remain disputed. Keep proposed additions separate. Confirm remaining sign and proprietor checks. |
-| 1 • Readiness | Gameplay | All nine preview sites passed desktop and emulated touch per Gameplay. Physical phone and older saves remain open. Art to review cropped clock at Hobb’s. |
-| 2 • Decision | Rod | After the three reports, approve the reviewed revision for release or name sites to revise. |
-| 3 • Pending approval | Gameplay | Integrate only the approved assets, verify saves and Courier toggles, compare diagnostics against the 64 baseline findings, then verify the release on both branches and the public site. |
+| 1 • Proposed | Gameplay | Test one Saltmarrow market display from the usual walking route. Verify targeting outdoors, ownership, taking and persistence after reload. Record location and actions in release notes. |
+| 2 • Open | Director | Decide with Rod what windows and flowers should do and which examples to prioritize. |
+| Pending | Art | Existing draft packs await Gameplay review. Identify separable parts for selected examples if needed. |
+| Draft | Writing | Halwick 05 apple dialogue depends on item identity and ownership. Coordinate with Gameplay before integration. |
 | Backlog | Gameplay | Reconcile December 14 Batch 03 HD animation integration against current code. |
 | Backlog | Art | Recount Alteration coverage against the older 24-spell list before moving to another school. |
 
@@ -47,5 +45,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-15 | 16.5 live, Halwick in review | Director checks open decisions and available budget |
 | 2026-12-15 | Reconciled all four entries on `wayfarer-handoffs` at `6a9086f` against production `a1d1d7d` and preview `50005b7`. Source review only. No new playtest or hardware result. | Art, Writing and Gameplay return findings. Director consolidates them for Rod’s ship-or-revise decision. |
 | 2026-12-15 | Live visibility report logged on wayfarer-handoffs. Verified main and gh-pages a1d1d7d, art 50005b7, role reports at cfe47a3. No reproduction on Rod’s device. | Director confirms location and settings with Rod. Gameplay investigates any missing Saltmarrow displays. Halwick remains unpublished. |
+| 2026-12-16 | Reconciled role reports at 21858f4 with main and gh-pages 46f55cf and art a3d752e. Saltmarrow report is consistent with limited object coverage. Source review only. | Gameplay to assess market example. Window and flower actions open. No release requested. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
