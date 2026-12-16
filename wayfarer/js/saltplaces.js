@@ -30,6 +30,12 @@ export function ship(g, o = {}) {
 }
 function build(cell) {
   const { building, stat, container, placeItem, lamp, pot, later, laterGB, P, TILE, DARKW, WOOD, STONE, flat, yOf, GB, M, shade } = PH;
+  cell.shoreBase={};
+  const retain=(key,m)=>{cell.shoreBase[key]=m;cell.group.add(m);};
+  const display=(key,fn,x,z,yaw,col)=>{
+    const g=new GB();g.push(x,yOf(x,z)-.04,z,yaw);fn(g);g.pop();
+    retain(key,g.mesh(M.world));cell.col.add({x,z,...col,yaw});
+  };
   const S4 = (x, z) => yOf(x, z), spot = (k, x, z) => { cell.spots[k] = { x, z }; };
   const wsObj = (id, name, x, z) => { stat(P.waystone, x, z, 0, 1.3); cell.objs.push({ kind: 'waystone', x, y: S4(x, z), z, r: 2.6, name, id }); };
   const atG = (g, x, z, yaw, s, fn, dy = 0) => { g.push(x, S4(x, z) + dy, z, yaw, s); fn(g); g.pop(); };
@@ -61,11 +67,12 @@ function build(cell) {
     wg.push(cx, y0, cz - 57.5, 0); wg.box(118, 5, 2, { p: [0, -2, 0], col: [0x8a8f9c, 0xb8bcc8], tile: TILE.stone, uvS: .4 }); wg.box(118, .3, 2.4, { p: [0, .55, 0], col: 0xc8ced8 }); for (let k = 0; k < 12; k++) wg.cyl(.25, .3, .7, 8, { p: [-52 + k * 9.5, .9, -.6], col: 0x3a3a44 }); wg.pop();
     for (const px of [-34, 0, 34]) { wg.push(cx + px, 0, cz - 80, 0); wg.box(3.4, .3, 42, { p: [0, 2.6, 0], col: WOOD, tile: TILE.planks, uvS: .5 }); for (let i = 0; i < 8; i++) for (const s of [-1, 1]) wg.cyl(.18, .2, 5, 6, { p: [s * 1.6, .4, -19 + i * 5.4], col: DARKW }); wg.pop();
       cell.plat.push({ x: cx + px, z: cz - 80, hw: 1.7, hd: 21, y: 2.75 }); (cell.noBoat = cell.noBoat || []).push({ x: cx + px, z: cz - 80, hw: 2.4, hd: 22 }); cell.objs.push({ kind: 'fishing', x: cx + px, y: 2.75, z: cz - 99, r: 2.6, name: 'End of the Pier' }); }
-    dressHarbour(wg,cell,cx,cz,yOf,paintGround);
+    dressHarbour(wg,cell,cx,cz,yOf,paintGround,()=>new GB(),g=>g.mesh(M.world));
     cell.group.add(wg.mesh(M.world));
     // ships at the piers
-    const sg = new GB(); for (const [x, z, ry, o] of [[cx - 41.5, cz - 82, 0, { len: 16, flag: 0x1f4f7a, furled: 1 }], [cx + 27, cz - 84, 0, { len: 13, hull: 0x6a4a2a, furled: 1, masts: 1 }], [cx + 41.5, cz - 78, Math.PI, { len: 18, hull: 0x2a3a5a, trim: 0xe8e8e8, flag: 0x1f4f7a, furled: 1, masts: 3 }]]) { sg.push(x, -.6, z, ry); ship(sg, o); sg.pop(); (cell.noBoat = cell.noBoat || []).push({ x, z, hw: 3, hd: 10 }); }
-    cell.group.add(sg.mesh(M.world));
+    for (const [x, z, ry, o] of [[cx - 41.5, cz - 82, 0, { len: 16, flag: 0x1f4f7a, furled: 1 }], [cx + 27, cz - 84, 0, { len: 13, hull: 0x6a4a2a, furled: 1, masts: 1 }], [cx + 41.5, cz - 78, Math.PI, { len: 18, hull: 0x2a3a5a, trim: 0xe8e8e8, flag: 0x1f4f7a, furled: 1, masts: 3 }]]) { const sg=new GB();sg.push(x,-.6,z,ry);ship(sg,o);sg.pop();
+      retain(x<cx?'packet':x<cx+34?'lugger':'merchant',sg.mesh(M.world)); (cell.noBoat = cell.noBoat || []).push({ x, z, hw: 3, hd: 10 }); }
+
     const T = [
       ['sadmiralty', 'The Admiralty', cx, cz - 30, 0, { w: 14, d: 10, floors: 2, style: 'stone', roof: 0x1f4f7a, sign: 0x3a62a8, kind: 'watch', owner: 'admiral', tower: true, gable: true }],
       ['ssaltcellar', 'The Salt Cellar', cx - 30, cz - 6, Math.PI / 2, { w: 12, d: 9, floors: 2, wall: 0xf4f0e8, roof: 0x2f6f9a, sign: 0xd9a441, kind: 'inn', owner: 'brina', gable: true, hours: [6, 26] }],
@@ -86,8 +93,8 @@ function build(cell) {
     // the square: waystone, fountain, stalls, board, lamps
     wsObj('salt', 'Saltmarrow Waystone', cx - 6, cz + 6); spot('salt', cx, cz);
     stat(fountain, cx + 6, cz + 4, 0, 1.3); cell.objs.push({ kind: 'well', x: cx + 6, y: y0, z: cz + 4, r: 2.4, name: 'The Fountain' });
-    stat(g => booth(g, 0x203954), cx - 10, cz - 12, .4, { hw: 1.4, hd: .7 }); stat(g => booth(g, 0xd9a441), cx + 11, cz - 13, -.5, { hw: 1.4, hd: .7 }); stat(g => booth(g, 0xd04a3a), cx + 12, cz + 12, 2.6, { hw: 1.4, hd: .7 });
-    stat(P.board, cx + 8, cz - 20, 0, { hw: 1, hd: .2 }); cell.objs.push({ kind: 'board', x: cx + 8, y: y0, z: cz - 19.2, r: 2.2, name: 'Admiralty Notices' });
+    display('fishmongers',g => booth(g, 0x203954), cx - 10, cz - 12, .4, { hw: 1.4, hd: .7 }); display('orchard',g => booth(g, 0xd9a441), cx + 11, cz - 13, -.5, { hw: 1.4, hd: .7 }); display('spices',g => booth(g, 0xd04a3a), cx + 12, cz + 12, 2.6, { hw: 1.4, hd: .7 });
+    display('notices',P.board, cx + 8, cz - 20, 0, { hw: 1, hd: .2 }); cell.objs.push({ kind: 'board', x: cx + 8, y: y0, z: cz - 19.2, r: 2.2, name: 'Admiralty Notices' });
     for (const [x, z] of [[-14, 16], [14, 16], [-14, -18], [14, -18], [0, 44], [-44, 0], [44, 0], [-20, -52], [20, -52], [0, -52]]) { const lx = cx + x, lz = cz + z; lamp(lx, lz, Math.atan2(-x, -z)); }
     for (const [k, x, z] of [['barrel', -20, -50], ['barrel', -21, -49], ['crate', -24, -50], ['crate', 22, -50], ['barrel', 25, -49], ['sack', 26, -51], ['crate', -8, -51]]) container(k, k, cx + x, cz + z, hash2(x, z, 3) * 3, { owner: 'admiral' });
     for (const [x, z, big] of [[-8, 8], [9, -6, 1], [-26, 30], [26, 30, 1], [-18, -24]]) pot(cell, cx + x, cz + z, { big, owner: 'town' });
@@ -137,7 +144,7 @@ function build(cell) {
     stat(P.campfire, x0 + 2, z0 + 6, 0, .6); cell.fires.push({ x: x0 + 2, y: f.y + .5, z: z0 + 6 }); for (const [dx, dz] of [[-4, 12], [9, 13]]) stat(g2 => P.tent(g2, 0x5a4a3a, 1), x0 + dx, z0 + dz, hash2(dx, dz, 2) * 3, 2);
     for (const [k, dx, dz] of [['crate', 4, -2], ['barrel', 5, -1], ['crate', -3, -14], ['barrel', 8, 8]]) container(k, k, x0 + dx, z0 + dz, 0, { owner: 'redd' });
     const cv = ISLES[0].cove; atG(g, cv.x - 4, cv.z + 18, -.7, 1, g2 => { g2.box(2.6, .25, 16, { p: [0, 1.4, 0], col: WOOD, tile: TILE.planks, uvS: .6 }); for (let i = 0; i < 5; i++) for (const s of [-1, 1]) g2.cyl(.14, .16, 3.6, 6, { p: [s * 1.2, -.3, -7 + i * 3.5], col: DARKW }); }, -yOf(cv.x - 4, cv.z + 18));
-    cell.plat.push({ x: cv.x - 4, z: cv.z + 18, hw: 4.5, hd: 4.5, y: 1.52 }); const sg2 = new GB(); sg2.push(cv.x + 6, -.6, cv.z + 4, -.7); ship(sg2, { len: 15, hull: 0x2a2a2a, trim: 0xb8483a, flag: 0x141418, masts: 2 }); sg2.pop(); cell.group.add(sg2.mesh(M.world)); (cell.noBoat = cell.noBoat || []).push({ x: cv.x + 6, z: cv.z + 4, hw: 4, hd: 9 });
+    cell.plat.push({ x: cv.x - 4, z: cv.z + 18, hw: 4.5, hd: 4.5, y: 1.52 }); const sg2 = new GB(); sg2.push(cv.x + 6, -.6, cv.z + 4, -.7); ship(sg2, { len: 15, hull: 0x2a2a2a, trim: 0xb8483a, flag: 0x141418, masts: 2 }); sg2.pop(); retain('corsair',sg2.mesh(M.world)); (cell.noBoat = cell.noBoat || []).push({ x: cv.x + 6, z: cv.z + 4, hw: 4, hd: 9 });
     spot('blackwater', x0, z0); spot('bwlanding', cv.x - 4, cv.z + 22); }
   { const f = flat('shellhome'), x0 = f.x, z0 = f.z, g = cell.gb; for (let i = 0; i < 7; i++) { const a = .82+i*(TAU-1.64)/6, x = x0 + Math.sin(a)*10.4, z = z0 + Math.cos(a)*9.6; atG(g, x, z, a+Math.PI, 1, g2 => { g2.lathe([[0, 0], [1.1, .2], [1.4, 1.2], [1.0, 2.6], [.4, 3.3+i%3*.34], [0, 3.6+i%3*.34]], 9, { col: [[0xe8b0b8,0x8cc4c3,0xc5acd2][i%3], 0xfff0f0] });
     g2.sph(1,8,4,{p:[0,.6,1.28],s:[.55,.85,.17],col:0x293751});
@@ -149,8 +156,8 @@ function build(cell) {
   { const I = ISLES.find(i => i.k === 'gullisle'), g = cell.gb; atG(g, I.x + 3, I.z, .4, 1, g2 => { P.pillar(g2, 3, true); }); atG(g, I.x - 4, I.z + 2, 1.3, 1, g2 => { P.pillar(g2, 4.4); }); atG(g, I.x, I.z - 3, 0, 1, g2 => { g2.box(6, 2.2, .9, { p: [0, 1.1, 0], col: [0x7a7f8c, 0xa8adb8], tile: TILE.stone, uvS: .4 }); });
     cell.col.add({ x: I.x, z: I.z - 3, hw: 3, hd: .5, yaw: 0 }); container('chest', 'chestGood', I.x + 1, I.z + 1, .4, { lock: 2, name: "A Drowned Man's Chest", id: 'gullchest' }); spot('gullisle', I.x, I.z); }
   { const I = ISLES.find(i => i.k === 'sealrock'); spot('sealrock', I.x, I.z); }
-  { const I = ISLES.find(i => i.k === 'shoals'), sg = new GB(); sg.push(I.x + 6, -1.4, I.z + 2, .9); ship(sg, { len: 15, dead: 1, hull: 0x4a3a2a, masts: 2 }); sg.pop(); const m = sg.mesh(M.world); m.rotation.z = .35; m.position.y = .4; cell.group.add(m); spot('shoals', I.x, I.z); }
-  for (const [x, z, ry] of [[-250, -1012, 1.2], [-470, -1046, .3]]) { const sg = new GB(); sg.push(x, -1.2, z, ry); ship(sg, { len: 12, dead: 1, hull: 0x5a4a3a, masts: 1 }); sg.pop(); const m = sg.mesh(M.world); m.rotation.z = -.3; cell.group.add(m); cell.col.add({ x, z, hw: 2.2, hd: 6, yaw: ry, low: true }); }
+  { const I = ISLES.find(i => i.k === 'shoals'), sg = new GB(); sg.push(0, 0, 0, .9); ship(sg, { len: 15, dead: 1, hull: 0x4a3a2a, masts: 2 }); sg.pop(); const m = sg.mesh(M.world); m.rotation.z=.35;m.position.set(I.x+6,-1,I.z+2);retain('shoals',m); spot('shoals', I.x, I.z); }
+  for (const [x, z, ry] of [[-250, -1012, 1.2], [-470, -1046, .3]]) { const sg = new GB(); sg.push(0, 0, 0, ry); ship(sg, { len: 12, dead: 1, hull: 0x5a4a3a, masts: 1 }); sg.pop(); const m = sg.mesh(M.world); m.rotation.z=-.3;m.position.set(x,-1.2,z);retain(x===-250?'strand':'reef',m); cell.col.add({ x, z, hw: 2.2, hd: 6, yaw: ry, low: true }); }
   // ---------- the Isle of Mourne ----------
   { const f = flat('mourne'), x0 = f.x, z0 = f.z, y = f.y, g = new GB(), R = 26, DS = [0x3a3a46, 0x5a5a68];
     g.push(x0, y - .4, z0, 0); for (let i = 0; i < 24; i++) { if (i === 0) continue; const a = i / 24 * TAU, x = Math.sin(a) * R, z = Math.cos(a) * R, L = 2 * R * Math.tan(Math.PI / 24) + .3; g.push(x, 0, z, a); g.box(L, 9, 2.2, { p: [0, 4.5, 0], col: DS, tile: TILE.stone, uvS: .4 }); for (let k = 0; k < 3; k++) g.box(L / 6, 1, .6, { p: [-L / 2 + L / 6 + k * L / 3, 9.4, 1], col: 0x4a4a56 }); g.pop(); cell.col.add({ x: x0 + x, z: z0 + z, hw: L / 2, hd: 1.2, yaw: a }); }

@@ -1,3 +1,6 @@
+const tideBays = {"sadmiralty": [], "ssaltcellar": [], "schandler": [], "sforge": [], "schapel": [], "swrights": [], "scompany": [], "squiet": [], "shome": [], "srose": [], "shouseA": [], "shouseB": [], "shouseC": [], "shouseD": [], "gullA": [[-2.877, -1.215, 4.095, 4.885], [1.215, 2.877, 4.095, 4.885]], "gullB": [[-2.877, -1.215, 3.282, 4.072], [1.215, 2.877, 3.282, 4.072]], "gullC": [[-2.877, -1.215, 4.125, 4.915], [1.215, 2.877, 4.125, 4.915]], "gullD": [[-2.877, -1.215, 3.215, 4.005], [1.215, 2.877, 3.215, 4.005]], "bramA": [[-3.348, -1.686, 3.945, 4.735], [1.686, 3.348, 3.945, 4.735]], "bramB": [[-3.348, -1.686, 4.635, 5.425], [1.686, 3.348, 4.635, 5.425]], "cragA": [[-3.0475, -1.3855, 3.415, 4.205], [1.3855, 3.0475, 3.415, 4.205]], "cragB": [[-3.0475, -1.3855, 3.586, 4.376], [1.3855, 3.0475, 3.586, 4.376]], "cragC": [[-3.348, -1.686, 5.255, 6.045], [1.686, 3.348, 5.255, 6.045]], "lkeeper": [[-2.7065, -1.0445, 3.275, 4.065], [1.0445, 2.7065, 3.275, 4.065]], "bwA": [[-3.348, -1.686, 5.265, 6.055], [1.686, 3.348, 5.265, 6.055]], "bwB": [[-2.877, -1.215, 4.125, 4.915], [1.215, 2.877, 4.125, 4.915]], "bwC": [[-2.877, -1.215, 3.274, 4.064], [1.215, 2.877, 3.274, 4.064]]};
+const quayPoints = {"westHead": [-34, 2.75, -1090.5], "westFoot": [-34, 2.75, -1069.5], "middleHead": [0, 2.75, -1090.5], "middleFoot": [0, 2.75, -1069.5], "eastHead": [34, 2.75, -1090.5], "eastFoot": [34, 2.75, -1069.5], "westCrane": [-29, 1.69756657, -1054], "eastCrane": [29, 1.58662117, -1054], "windRose": [0, 4.900000095, -1000], "highLight": [-520, 27.86747551, -1100]};
+import { orchard } from './orchard.js';
 import { loadRoom, syncDisplay } from './objects.js';
 import {marketFront} from './marketfronts.js';
 // Wayfarer: the modelled art from Rod's art handoff 13, worn over the drawn world.
@@ -58,11 +61,15 @@ function tris(o) { let n = 0; o?.traverse(m => { if (m.isMesh) n += (m.geometry.
 // ---------- slots: one place where a model may be shown ----------
 // { key, x, z, holder, files: [near, far] or [one], hide(on), skip(), cur, inst }
 const SLOTS = new Set();
-function show(s, f) { if (s.cur === f) return; if (s.inst) { s.holder.remove(s.inst); file(s.cur).users--; file(s.cur).idle = 0; s.inst = null; }
-  s.cur = f; if (f) { const e = file(f); s.inst = e.tpl.clone(); s.holder.add(s.inst); s.holder.updateMatrixWorld(true); e.users++; }
+function show(s, f) { if (s.cur === f) return; if (s.inst) { s.clearStock?.(); s.holder.remove(s.inst); file(s.cur).users--; file(s.cur).idle = 0; s.inst = null; }
+  s.cur = f; if (f) { const e = file(f); s.inst = e.tpl.clone(); s.holder.add(s.inst); s.holder.updateMatrixWorld(true); e.users++; if(s.key==='shore/orchard') orchard(s); }
   s.hide?.(!!f); }
 function decide(s, d, R, hdOK) {
   if (!artOn() || s.skip?.()) return null;
+  if (s.shore) {
+    if (hdOK && d < Math.min(R.hd,G.touch?26:42)+(s.cur===s.files[0]?5:0)) return s.files[0];
+    return d < Math.min(R.d,G.touch?112:166)+(s.cur?15:0) ? s.files[1] : null;
+  }
   if (s.parent) {
     // The house is processed first at the same distance. Never float a display over
     // the fallback shell, or spend a building's HD slot on the street furniture.
@@ -84,12 +91,12 @@ function tick(dt) {
   const inside = !c.outdoor && !c.far;      // indoors or underground: the world outside keeps what it has, ready for the way out
   for (const s of [...SLOTS]) { if (G.cells[s.cell.id] !== s.cell) { show(s, null); SLOTS.delete(s); continue; }
     if (s.cell !== c && inside) { if (s.cur) file(s.cur).want = 0; continue; } list.push([s, s.cell === c ? Math.hypot(s.x - p.x, s.z - p.z) : Infinity]); }
-  list.sort((a, b) => a[1] - b[1]); let hdN = 0, frontN = 0;
+  list.sort((a, b) => a[1] - b[1]); let hdN = 0, frontN = 0, shoreN = 0;
   for (const e of FILES.values()) if (!(inside && e.users > 0)) e.want = Infinity;
   for (const [s, d] of list) {
-    const hdOK = s.parent ? frontN < (G.touch ? 2 : 4) : s.files.length === 2 && hdN < R.hdMax;
+    const hdOK = s.shore ? shoreN < (G.touch ? 2 : 4) : s.parent ? frontN < (G.touch ? 2 : 4) : s.files.length === 2 && hdN < R.hdMax;
     const w = decide(s, d, R, hdOK);
-    if (w === s.files[0] && s.files.length === 2) { if (s.parent) frontN++; else hdN++; }
+    if (w === s.files[0] && s.files.length === 2) { if (s.shore) shoreN++; else if (s.parent) frontN++; else hdN++; }
     if (!w) { show(s, null); continue; }
     const e = file(w); e.want = Math.min(e.want, d);
     if (e.st === 'ok') show(s, w);
@@ -116,6 +123,16 @@ function buildingSlot(b, cell) {
   SLOTS.add(s); b._art = s;
   const front = saltFront(s) || marketFront(s);
   if (front) SLOTS.add(front);
+  if (Object.hasOwn(tideBays,b.key)) {
+    const yaw=b.yaw||0, c=Math.cos(yaw), sn=Math.sin(yaw);
+    const solids=tideBays[b.key].map(([l,r,back,f])=>{
+      const dx=(l+r)/2,dz=(back+f)/2;
+      return cell.col.add({x:b.x+dx*c+dz*sn,z:b.z-dx*sn+dz*c,yaw,hw:(r-l)/2,hd:(f-back)/2,low:true,off:true});
+    });
+    SLOTS.add({key:'tide/'+b.key,cell,parent:s,holder,x:b.x,z:b.z,solids,
+      files:['tideline/near/'+b.key+'.glb','tideline/far/'+b.key+'.glb'],
+      hide:visible=>{for(const col of solids)col.off=!visible;}});
+  }
   return s;
 }
 // the mill wheel turns: its model hangs where the art puts the axle (1.72 above the mill's base) and copies the drawn
@@ -180,7 +197,24 @@ function markets(cell) { const g = s => ART_G.find(x => x.k === 'market' && x.si
     for (const [f, dx, dz, yaw] of [['fish', -10, -12, .4], ['pots', 11, -13, -.5], ['cloth', 12, 12, 2.6]]) { const it = sf(f); if (it) on(it, cx + dx, cz + dz, yaw, .94); } } }
 
 // ---------- the outdoor world: once it is wholly built (the wards and Cragholm come after places.js's EXTRA list) ----------
+const shoreModels = {"fortkell": [115, 10.401056241989135, -665], "fortkell_west_north": [105.102755763036, 17.901445459853857, -683.7628504368041], "fortkell_west_south": [96.23714956319581, 18.829249138059094, -655.102755763036], "fortkell_east_north": [133.76285043680417, 17.95839540513698, -674.897244236964], "fortkell_east_south": [124.897244236964, 19.356987031688913, -646.2371495631959], "fortgrim": [510, 15.24572057723999, -895], "fortgrim_west_north": [490.34280995532697, 24.170845408504828, -902.9746397754135], "fortgrim_west_south": [502.0253602245865, 24.19646855366882, -875.342809955327], "fortgrim_east_north": [517.9746397754135, 23.585539030539802, -914.657190044673], "fortgrim_east_south": [529.657190044673, 23.731989408889785, -887.0253602245865], "mourne_gate": [30, 27.6, -1464], "mourne_keep": [30, 27.6, -1494], "mourne_crown": [30, 53.6, -1494], "mourne_landing": [30, 1.42, -1409.04], "cove_landing": [-400, 1.525, -1296], "grotto": [300, 3, -1304], "gull_isle": [-150, 12.475433349609375, -1238], "packet": [-41.5, -0.6, -1082], "lugger": [27, -0.6, -1084], "merchant": [41.5, -0.6, -1078], "corsair": [-390, -0.6, -1310], "shoals": [476, -1, -1158], "strand": [-250, -1.2, -1012], "reef": [-470, -1.2, -1046], "fishmongers": [-10, 4.860000095367432, -1012], "orchard": [11, 4.690000019073486, -1013], "spices": [12, 4.860000095367432, -988], "fountain": [6, 4.860000095367432, -996], "notices": [8, 3.160000047683716, -1020], "jetty": [-380, 1.525, -1015], "tender": [-388, 2.00713529586792, -1005], "dory": [-373, 2.0928273439407348, -1004], "skiff": [-396, 2.003908061981201, -1002], "netwest": [-384, 2.1955044269561768, -997], "neteast": [-375, 2.1991467475891113, -996], "wharf_west": [-39, 1.7525580823421478, -1051], "wharf_east": [40, 1.638736367225647, -1051], "salt_load": [-16, 3.200000047683716, -1044], "cloth_load": [17, 3.200000047683716, -1044]};
 function setupVale(cell) {
+  for (const [key,[x,y,z]] of Object.entries(shoreModels)) {
+    const holder=new THREE.Group(), base=cell.shoreBase[key];
+    holder.position.set(x,y,z);
+    cell.group.add(holder);
+    const gull=['jetty','dory','tender','skiff','neteast','netwest'].includes(key);
+    SLOTS.add({key:'shore/'+key,x,z,holder,cell,shore:true,
+      files:['coast/near/'+key+'.glb','coast/far/'+key+'.glb'],
+      skip:gull?burnedGull:undefined,
+      hide:on=>{if(base)base.visible=!on;}});
+  }
+  for(const [key,[x,y,z]] of Object.entries(quayPoints)){
+    const holder=new THREE.Group();
+    holder.position.set(x,y,z);cell.group.add(holder);
+    SLOTS.add({key:'coast/'+key,cell,holder,x,z,hide:()=>{},
+      files:['harbour/near/'+key+'.glb','harbour/far/'+key+'.glb']});
+  }
   for (const k in BUILDINGS) { const b = BUILDINGS[k]; if (ART_B[k] && b.mesh) buildingSlot(b, cell); }
   wheelSlot(cell);
   // Barn replacements have drawn fallbacks. Outdoor landmarks are additive.
@@ -221,6 +255,33 @@ X.artTest = { SLOTS, FILES, REACH, SKIPPED, PLACED, tris, decide, artOn,
 
 // Model, camera cutaway bounds and wall inset in metres.
 const interiors = {
+  in_sadmiralty: ["interiors/sadmiralty.glb", 5.6, 4.1, 5.56, 4.03, 4.02],
+  in_ssaltcellar: ["interiors/ssaltcellar.glb", 6.6, 5.1, 6.56, 5.03, 5.02],
+  in_schandler: ["interiors/schandler.glb", 4.6, 3.6, 4.56, 3.53, 3.52],
+  in_sforge: ["interiors/sforge.glb", 4.1, 3.6, 4.06, 3.53, 3.52],
+  in_schapel: ["interiors/schapel.glb", 5.1, 7.1, 5.06, 7.03, 7.02],
+  in_swrights: ["interiors/swrights.glb", 4.1, 3.6, 4.06, 3.53, 3.52],
+  in_scompany: ["interiors/scompany.glb", 4.1, 3.6, 4.06, 3.53, 3.52],
+  in_squiet: ["interiors/squiet.glb", 3.6, 3.1, 3.56, 3.03, 3.02],
+  in_shome: ["interiors/shome.glb", 3.6, 3.1, 3.56, 3.03, 3.02],
+  in_srose: ["interiors/srose.glb", 3.6, 3.1, 3.56, 3.03, 3.02],
+  in_shouseA: ["interiors/shouseA.glb", 3.6, 3.1, 3.56, 3.03, 3.02],
+  in_shouseB: ["interiors/shouseB.glb", 3.6, 3.1, 3.56, 3.03, 3.02],
+  in_shouseC: ["interiors/shouseC.glb", 3.6, 3.1, 3.56, 3.03, 3.02],
+  in_shouseD: ["interiors/shouseD.glb", 3.6, 3.1, 3.56, 3.03, 3.02],
+  in_gullA: ["interiors/gullA.glb", 3.6, 3.1, 3.56, 3.03, 3.02],
+  in_gullB: ["interiors/gullB.glb", 3.6, 3.1, 3.56, 3.03, 3.02],
+  in_gullC: ["interiors/gullC.glb", 3.6, 3.1, 3.56, 3.03, 3.02],
+  in_gullD: ["interiors/gullD.glb", 3.6, 3.1, 3.56, 3.03, 3.02],
+  in_bramA: ["interiors/bramA.glb", 3.6, 3.1, 3.56, 3.03, 3.02],
+  in_bramB: ["interiors/bramB.glb", 3.6, 3.1, 3.56, 3.03, 3.02],
+  in_cragA: ["interiors/cragA.glb", 3.6, 3.1, 3.56, 3.03, 3.02],
+  in_cragB: ["interiors/cragB.glb", 3.6, 3.1, 3.56, 3.03, 3.02],
+  in_cragC: ["interiors/cragC.glb", 6.6, 5.1, 6.56, 5.03, 5.02],
+  in_lkeeper: ["interiors/lkeeper.glb", 3.6, 3.1, 3.56, 3.03, 3.02],
+  in_bwA: ["interiors/bwA.glb", 6.6, 5.1, 6.56, 5.03, 5.02],
+  in_bwB: ["interiors/bwB.glb", 3.6, 3.1, 3.56, 3.03, 3.02],
+  in_bwC: ["interiors/bwC.glb", 3.6, 3.1, 3.56, 3.03, 3.02],
   in_houseF: ['interiors/Weaver.glb', 3.6, 3.1, 3.56, 3.03, 3.02],
   in_farmN: ["interiors/Hartley.glb", 3.6, 3.1, 3.56, 3.03, 3.02],
   in_farmW: ["interiors/ShrineRoad.glb", 3.6, 3.1, 3.56, 3.03, 3.02],

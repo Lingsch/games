@@ -1,4 +1,4 @@
-import { buildChest } from './chests.js';
+import { buildChest, buildCabinet } from './chests.js';
 import {frontage,lanes} from "./townplans.js";
 import { plinth } from './relief.js';
 import { districts, foundry, facade, forgeCourt } from './districts.js';
@@ -169,6 +169,14 @@ export function buriedChest() { const gb = new GB();
   gb.push(.1, -.08, 0, .3, 1.05, .32, .14); P.chest(gb); gb.pop(); return gb.mesh(M.world); }
 export function itemMesh(id) {
   const it = ITEMS[id], gb = new GB(); if (!it) return new THREE.Mesh(new THREE.BoxGeometry(.2, .2, .2), M.char);
+  if (id === 'x_ledger') {
+    gb.box(.28,.068,.34,{p:[0,.035,0],col:0x573126});
+    gb.box(.268,.046,.32,{p:[.009,.035,0],col:0xf3d49a});
+    gb.box(.027,.078,.35,{p:[-.131,.04,0],col:0x3c2119});
+    for(const z of [-.12,.12]) gb.box(.28,.004,.014,{p:[0,.071,z],col:0xd3a851});
+    gb.box(.145,.004,.071,{p:[0,.071,0],col:0xf1d8a4});
+    return gb.mesh(M.char,true);
+  }
   if (id === 'x_tag') {
     gb.box(.19,.016,.107,{p:[0,.012,0],col:0xb18a4c});
     gb.box(.177,.002,.095,{p:[0,.021,0],col:0x88734c});
@@ -504,16 +512,17 @@ export function buildInterior(key) {
   const b = BUILDINGS[key], kind = ROOMS[b.kind] ? b.kind : 'house', R = ROOMS[kind], c = newCell('in_' + key, b.name), w = R.w, d = R.d, ow = b.owner, rng = mulberry32(strSeed(key)); c.gb = new GB(); room(c, w, d, R); c.owner = ow; c.b = b; c.kind = kind;
   const hollin = ['mayor','school','cotA','cotB','cotC','cotD'].includes(key);
   // Modelled interiors keep their interactive furniture in a separate batch.
-  if (hollin || ['farmN', 'farmW', 'farmW2', 'farmS', 'mill', 'granny', 'wickhut', 'fisher', 'tower', 'watch', 'temple', 'bank', 'registrar', 'tanner', 'hobb', 'houseB', 'houseB2', 'houseC', 'houseD', 'wenlock', 'houseE', 'houseF', 'wallside'].includes(key)) {
+  if (hollin || ['sadmiralty', 'ssaltcellar', 'schandler', 'sforge', 'schapel', 'swrights', 'scompany', 'squiet', 'shome', 'srose', 'shouseA', 'shouseB', 'shouseC', 'shouseD', 'gullA', 'gullB', 'gullC', 'gullD', 'bramA', 'bramB', 'cragA', 'cragB', 'cragC', 'lkeeper', 'bwA', 'bwB', 'bwC', 'farmN', 'farmW', 'farmW2', 'farmS', 'mill', 'granny', 'wickhut', 'fisher', 'tower', 'watch', 'temple', 'bank', 'registrar', 'tanner', 'hobb', 'houseB', 'houseB2', 'houseC', 'houseD', 'wenlock', 'houseE', 'houseF', 'wallside'].includes(key)) {
     c.roomBase = c.gb.mesh(M.worldIn);
     c.group.add(c.roomBase);
     c.gb = new GB();
   }
   const L = -w / 2, T = -d / 2;
   const cont = (k,loot,x,z,ry,o={}) => {
-    const start=c.gb.count/3, hinged=k==='chest' && !!c.roomBase;
+    const start=c.gb.count/3, hinged=['chest','cupboard','drawers'].includes(k) && !!c.roomBase;
     const ob=container(k,loot,x,z,ry,{cell:c,owner:ow,y:0,...o,hinged});
-    if (hinged) buildChest(c,ob,ry,itemMesh);
+    if (hinged && k!=='chest') buildCabinet(c,ob,ry,itemMesh,k);
+    else if (hinged) buildChest(c,ob,ry,itemMesh);
     else register(c,start);
     return ob;
   };
@@ -571,7 +580,7 @@ export function buildInterior(key) {
       const ids = [['p_heal', 'p_mana', 'p_stam'], ['torch', 'lockpick', 'f_cheese'], ['x_candle', 'b_bestiary', 'p_night']][i]; ids.forEach((id, k) => placeItem(c, id, L + 1.0 + i * 3.2 + k * .4, .52 + (k % 2) * .6, T + .3, { owner: ow })); }
     onTable(c, 0, T + 3, ['f_bread', 'f_apple', 'lantern', 'sb_speech'], ow, 1.1);
     // Keep the original lockbox, stock containers and bed in both art modes.
-    if (key === 'store') {
+    if (key === 'store' || key === 'schandler') {
       c.roomBase = c.gb.mesh(M.worldIn);
       c.group.add(c.roomBase);
       c.gb = new GB();

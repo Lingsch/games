@@ -8,6 +8,7 @@ const {buildVale}=await import('../../wayfarer/js/world.js');
 const {buildPlaces,buildInterior}=await import('../../wayfarer/js/places.js');
 const T=await import('../../wayfarer/js/three.js');
 S.opts={art:true};S.world={flags:{},unlocked:{},taken:{},displayPositions:{}};
+await import("../../wayfarer/js/saltplaces.js");
 buildPlaces(buildVale(new T.Scene()));
 G.cam=new T.PerspectiveCamera(52,1,.2,100);
 G.renderer={domElement:{getBoundingClientRect:()=>({width:800,height:800,left:0,top:0})}};
@@ -17,7 +18,7 @@ const {markOf}=await import('../../wayfarer/js/inscriptions.js');
 const {readFileSync}=await import('node:fs');
 const art=readFileSync(new URL('../../wayfarer/js/art.js',import.meta.url),'utf8').split('const interiors = {')[1].split('};')[0];
 const keys=[...art.matchAll(/in_(\w+):/g)].map(m=>m[1]);
-assert.equal(keys.length,32);
+assert.equal(keys.length,59);
 let total=0, hits=0,hinges=0,movable=0;
 const point=new T.Vector3(),bounds=new T.Box3();
 for (const key of keys) {
@@ -36,7 +37,7 @@ for (const key of keys) {
   assert(c.objs.includes(o)||o===c.table);
   const f=c.fixtures?.find(q=>q.ob===o);
   const chest=c.chests?.get(o);
-  if (chest) hinges++;
+  if (chest && !chest.kind) hinges++;
   if(o.movable||o.collider)movable++;
   if(chest||o.mesh)bounds.setFromObject(chest?.root||o.mesh,true);
   else {
@@ -64,7 +65,7 @@ for (const key of keys) {
  console.log(key,list.length,misses.join(','));
 }
 console.log({total,hits,hinges,movable});
-assert.deepEqual([total,hits,hinges,movable],[360,360,33,65]);
+assert.deepEqual([total,hits,hinges,movable],[684,684,60,118]);
 // Simultaneous vault lids and different inventory records cannot alias.
 const {fillChest,tickChest}=await import('../../wayfarer/js/chests.js');
 const bank=G.cell=buildInterior('bank');

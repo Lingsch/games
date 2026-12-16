@@ -4552,7 +4552,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `fight·bf9640`: You draw a quarter faster.
 - `fight·bc108a`: A full draw looses two arrows.
 
-### game.js (93 lines)
+### game.js (95 lines)
 - `game·fb81b0`: ${e.name} travels with me now.
 - `game·c353a3`: Weapon put away.
 - `game·b980a1`: Weapon drawn.
@@ -4598,10 +4598,12 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `game·1a89b6`: Pick lock: ${LOCK_NAMES[lk.lvl]}
 - `game·8d9fff` verb: Clear the fall
 - `game·6c57fd` verb: Burn the webs
+- `game·71f94d`: Try combination
 - `game·de4e95` name: Something on the bottom
 - `game·f960ee`: a small sailing boat
 - `game·ee700d`: Unlocked with the key.
 - `game·81e022`: Locked (${LOCK_NAMES[lk.lvl]}). You have no lockpicks. You could still hit it until it gives.
+- `game·771165`: Aim at an item to take it, the frame to browse, or the moving panel to close.
 - `game·53e902`: Point at an item to take it, the chest to browse, or the lid to close.
 - `game·a3bb81`: Webbed shut, thick as rope. It would burn, if you had a flame.
 - `game·454871`: The webs go up like paper.
@@ -4914,8 +4916,10 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `horses·69daa4`: Two notes. Horses do not do stairs.
 - `horses·348338`: Two notes. ${mine().name} comes.
 
-### inscriptions.js (1 lines)
+### inscriptions.js (3 lines)
 - `inscriptions·c7ba40` note: The soldier’s tag on the table in the widow’s cottage has Tobias’s name on the back.
+- `inscriptions·3e2eb4` note: Under the ledger on the left desk at the Registrar’s Office I found the first pair of numbers, 4 and 7.
+- `inscriptions·a1719f` note: The ledger on the right desk at the Registrar’s Office has the second pair, 2 and 9.
 
 ### jmarks.js (5 lines)
 - `jmarks·ff951f`:  clocks and the saga
@@ -5990,7 +5994,12 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `mylife·cb5179`: You look at the sky like a herder does, before you look at anything else.
 - `mylife·5b22d0`: You carry yourself like someone who has killed something bigger than a wolf.
 
-### news.js (208 lines)
+### news.js (213 lines)
+- `news·cdcfa3`: The Saltmarrow market
+- `news·c90638`: Hold Z and aim at an apple at the fruit stall northeast of Saltmarrow’s square. Press E to buy when Dunstan is there. Sneaking makes it theft.
+- `news·382c57`: Try Z and E on a cupboard or drawers. Point at a stack to take it, the frame to browse, or a moving panel to close. Owners can walk over to put misplaced goods back.
+- `news·64f846`: Turn the ledgers over in Halwick’s Registrar’s Office. Your journal keeps both clues. Try the locked desk with Z and E.
+- `news·70d151`: Explore 27 newly modelled interiors across the northern coast. Look for new harbour details, forts, boats and islands outside.
 - `news·f126be`: What people notice
 - `news·e76c1a`: Hold Z to point at objects in modelled Vale interiors. I examines, E uses. Try the sacks at the mill, the altar at the temple or the workbenches at Hobb’s.
 - `news·ef3ae0`: Take a close look at the soldier’s tag in Little Hollin. Turn it over and zoom in before you pick it up. Check your journal afterward.
@@ -8109,7 +8118,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `treasure·1fa50f`: Treasure maps
 - `treasure·a475c0`: The X is on your map screen, and the line under the compass can follow it. It marks a mound of soft earth. A shovel opens it.
 
-### ui.js (39 lines)
+### ui.js (45 lines)
 - `ui·1f4fa9`: Something Written
 - `ui·a9a28d` foot: <button data-a="close">Put it down</button>
 - `ui·7114c5` hollin: Little Hollin
@@ -8149,6 +8158,12 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `ui·f62d91`: Turn it over and zoom in
 - `ui·511f47`:  · Recorded in Journal
 - `ui·bc9f39`: Unable to open the model viewer.
+- `ui·301a11` sub: Four brass wheels
+- `ui·1bbffd` body: <p>Two pairs of figures. The first ledger is marked I, the second II.</p>
+- `ui·791e1f`: <button data-a="digit" data-id="
+- `ui·54fe8e`: </div><p data-hint>Check the notes in your journal if you need a reminder.</p>
+- `ui·c5c7cd` foot: <button data-a="pick">Pick lock</button><button data-a="clear">Clear</button><button data-a="try">Try</button>
+- `ui·b6afae`: The drawer stays shut.
 
 ### vfall.js (105 lines)
 - `vfall·505bdb` name: The Choir and the dead

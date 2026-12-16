@@ -31,7 +31,7 @@ export function booth(g,c){
   }
 }
 
-export function dressHarbour(g,cell,x0,z0,yOf,paint){
+export function dressHarbour(g,cell,x0,z0,yOf,paint,create,mesh){
   const at=(x,z,yaw,fn)=>{g.push(x0+x,yOf(x0+x,z0+z),z0+z,yaw);fn();g.pop();};
   const box=(x,y,z,w,h,d,col,roll=0)=>g.box(w,h,d,{p:[x,y,z],r:[0,0,roll],col});
   const post=(x,y,z,r,h,col)=>g.cyl(r,r,h,7,{p:[x,y,z],col});
@@ -120,6 +120,7 @@ export function dressHarbour(g,cell,x0,z0,yOf,paint){
   }
   // Cargo groups clear of the clickable containers
   for(const [x,z] of [[-39,-51],[40,-51],[-16,-44],[17,-44]]){
+    const original=g;if(create)g=create();
     at(x,z,.24,()=>{
       for(const [a,b] of [[-.68,0],[.68,0],[.22,1.24]]){
         box(a,b+.62,0,1.26,1.24,1.28,[0x8e512d,0xc28b52]);
@@ -127,6 +128,10 @@ export function dressHarbour(g,cell,x0,z0,yOf,paint){
         box(a,b+.62,.66,.13,1.32,.07,oak,.73);
       }
     });
+    if(create){
+      const key=({'-39':'wharf_west','40':'wharf_east','-16':'salt_load','17':'cloth_load'})[x];
+      const base=mesh(g);cell.shoreBase[key]=base;cell.group.add(base);g=original;
+    }
     cell.col.add({x:x+x0,z:z+z0,hw:1.34,hd:.72,yaw:.24});
   }
   // A band of damp sand under the boards, with a broken line of shale.

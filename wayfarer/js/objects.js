@@ -146,8 +146,12 @@ export function syncDisplay(c) {
 const ray = new THREE.Raycaster();
 const cursor = new THREE.Vector2();
 let marker;
+export function byOrchard(c) {
+  return !!(c?.outdoor && c.orchard?.root.visible && G.player &&
+    Math.hypot(G.player.x-c.orchard.x,G.player.z-c.orchard.z)<7);
+}
 function aiming() {
-  return !!(G.cell?.display && G.cell.roomAsset?.visible && S.opts.art !== false &&
+  return !!(((G.cell?.display && G.cell.roomAsset?.visible) || byOrchard(G.cell)) && S.opts.art !== false &&
     !G.menu && !G.creator && !G.titleCam && !G.player?.dead && !G.player?.carry);
 }
 export function moveCursor(e) {
@@ -168,6 +172,14 @@ export function moveCursor(e) {
 function surface(skip) {
   const c = G.cell, cam = G.cam;
   cam.updateMatrixWorld();
+  if (c.outdoor) {
+    const market=c.orchard;
+    if(!byOrchard(c)) return;
+    market.root.updateWorldMatrix(true,true);
+    ray.setFromCamera(cursor,cam);
+    ray.near=cam.near;
+    return ray.intersectObject(market.root,true).find(h=>h.object.visible);
+  }
   c.roomAsset.updateWorldMatrix(true, true);
   ray.setFromCamera(cursor, cam);
   ray.near = cam.near;
@@ -176,7 +188,7 @@ function surface(skip) {
   const targets = [c.roomAsset];
   if (c.chests) for (const chest of c.chests.values()) {
     chest.root.updateWorldMatrix(true,true);
-    targets.push(chest.body,chest.top);
+    targets.push(chest.body,...chest.movers);
     if (chest.open && chest.progress===1) targets.push(chest.tray);
   }
   if (c.table) {
@@ -201,9 +213,10 @@ function surface(skip) {
 function pick() {
   const c = G.cell, hit = surface();
   if (!hit) return;
+  if (c.outdoor) return c.orchard?.stock.get(hit.object);
   if (c.chests) for (const s of c.chests.values()) {
     if (hit.object===s.body) return s.ob;
-    if (hit.object===s.top) return s.open ? s.close : s.ob;
+    if (s.movers.includes(hit.object)) return s.open ? s.close : s.ob;
     if (s.rows.has(hit.object)) return s.open && s.progress===1 ? s.rows.get(hit.object) : s.ob;
   }
   if (hit.object === c.table?.mesh) return c.table;
@@ -306,11 +319,12 @@ export function endMove(drop=false) {
 }
 function inRange(o) {
   const p = G.player;
-  return Math.hypot(p.x-o.x, p.z-o.z, p.y+1.3-o.y) <= (R.hasFxP('farhand') ? 6 : 1.5);
+  return Math.hypot(p.x-o.x, p.z-o.z, p.y+1.3-o.y) <= (R.hasFxP('farhand') ? 6 : o.market ? 1.85 : 1.5);
 }
 // Match the normal interaction distance for fixed objects. Only containers
 // inherit Far Hand here. Sitting and sleeping require physical proximity.
 function fixtureReach(o) {
+  if (o.market) return inRange(o);
   const far = (o.kind === 'container' || o.kind==='item' || o.container) && R.hasFxP('farhand') ? 4 : 1;
   return Math.hypot(G.player.x-o.x,G.player.z-o.z) <= o.r * far;
 }
@@ -347,7 +361,7 @@ export function pointDisplay() {
   G.focus = ob ? { ob, precise:true, tooFar:!ob.movable && !fixtureReach(ob) } : null;
 }
 function seller(o) {
-  return G.ents.find(e => e.key === o.owner && e.npc && !e.dead && !e.gone &&
+  return G.ents.find(e => e.key === o.owner && e.npc && !e.dead && !e.gone && (!o.market || Math.hypot(o.x-e.x,o.z-e.z)<5) &&
     !e.asleep && !e.hostilePC && npcAlive(o.owner));
 }
 export function displayInfo(o) {
@@ -357,12 +371,16 @@ export function displayInfo(o) {
   return { name:d.name, verb, red, sub:owner.name + ' · ' + d.wt + ' wt', val:d.val };
 }
 export function stockOnDisplay(e) {
+  if (byOrchard(G.cell) && S.opts.art!==false)
+    return [...G.cell.orchard.stock.values()].filter(o=>o.mesh.visible && seller(o)===e);
   if (!G.cell?.display || !G.cell.roomAsset?.visible || S.opts.art === false) return [];
   return [...G.cell.display.values()].filter(o => o.kind === 'display' && o.owner === e.key && !S.world.taken[o.id]);
 }
 export function transferDisplay(o, merchant, stolen = false) {
-  if (!G.cell?.display || G.cell.display.get(o.mesh) !== o || !o.mesh.visible ||
-      !G.cell.roomAsset?.visible || S.opts.art === false || S.world.taken[o.id]) return false;
+  const c=G.cell;
+  const active=o.market ? byOrchard(c) && c.orchard.stock.get(o.mesh)===o :
+    c?.display?.get(o.mesh)===o && c.roomAsset?.visible;
+  if (!active || !o.mesh.visible || S.opts.art===false || S.world.taken[o.id]) return false;
   const d = ITEMS[o.item];
   if (!stolen) {
     if (!merchant || merchant !== seller(o)) return false;
@@ -397,7 +415,7 @@ export function useDisplay(commit) {
   const o = G.focus?.ob;
   if (!o || pick() !== o || G.player.act) return true;
   if (o.kind==='table') return true;
-  if (!o.movable) return !fixtureReach(o);
+  if (!o.movable && !o.market) return !fixtureReach(o);
   if (!inRange(o)) return true;
   if (o.kind === 'item') return false; // Original pickup, ownership and crime handling.
   if (o.kind !== 'display') return true;
@@ -481,12 +499,47 @@ export function tidyDisplay(c,dt,owned,perceives) {
     if (S.clock-saved.movedAt<15) continue;
     const e=seller(o);
     if (!e || e.talking || e.alarm>0 || e.ai?.tgt || e.goal || e.act ||
-        Math.hypot(e.x-o.x,e.z-o.z)>1.8 || !perceives(e,o)) continue;
+        !perceives(e,o)) continue;
     const place=returnPlace(c,o);
-    if (!place || Math.hypot(e.x-place.dest.x,e.z-place.dest.z)>1.8) continue;
+    if (!place) continue;
+    const d=Math.hypot(e.x-o.x,e.z-o.z), dest=place.dest;
+    if (d>1.8 || Math.hypot(e.x-dest.x,e.z-dest.z)>1.8) {
+      // Walk only if both the item and its vacant spot can be reached together.
+      if (d<=6 && Math.hypot(o.x-dest.x,o.z-dest.z)<3.2 && e.ai &&
+          !e.pose?.act && !e.pose?.patrol && !e.ai.retrieve && !(e.ai.retryAt>S.clock))
+        e.ai.retrieve={o,until:S.clock+6,left:6};
+      continue;
+    }
+    if(e.ai) delete e.ai.retrieve;
     e.yaw=Math.atan2(o.x-e.x,o.z-e.z);
     putBack(c,o,place);
     X.toast(e.npc.name+' put the '+ITEMS[o.item].name.toLowerCase()+' back.');
     return;
   }
+}
+
+// A short diversion from idle movement. Never reserve an item or change
+// inventory while walking. tidyDisplay rechecks ownership and both distances.
+export function approachGoods(e,dt,spd,C,owned) {
+  const a=e.ai, job=a.retrieve;
+  if (!job) return false;
+  const {o}=job;
+  if (drag || G.menu || e.talking || e.alarm>0 || e.act || a.tgt || e.pose?.act ||
+      !G.cell.roomAsset?.visible || S.opts.art===false || !canReturn(o) ||
+      seller(o)!==e || !owned(o) || !C.perceives(e,o)) {
+    delete a.retrieve;
+    return false;
+  }
+  const place=returnPlace(G.cell,o);
+  if (!place || (job.left-=dt)<=0 || S.clock>job.until) {
+    delete a.retrieve;
+    a.retryAt=S.clock+10;
+    return false;
+  }
+  const b=place.dest;
+  if (Math.max(Math.hypot(e.x-o.x,e.z-o.z),Math.hypot(e.x-b.x,e.z-b.z))<=1.8) {
+    e.an.speed=0;
+    G.cell.tidyIn=0;
+  } else C.moveToward(e,(o.x+b.x)/2,(o.z+b.z)/2,spd*.48,dt,.15);
+  return true;
 }

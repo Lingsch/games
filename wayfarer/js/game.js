@@ -1,5 +1,5 @@
 import { fillChest, tickChest } from './chests.js';
-import { tidyDisplay, clearCloseView, endMove, pointDisplay, useDisplay, displayInfo, syncDisplay } from './objects.js';
+import { approachGoods, byOrchard, tidyDisplay, clearCloseView, endMove, pointDisplay, useDisplay, displayInfo, syncDisplay } from './objects.js';
 // Wayfarer: the running world. You, the camera, everyone's day, doors and rooms, what you can touch, what the Watch
 // thinks of it, and the passing of time.
 import * as THREE from './three.js';
@@ -113,7 +113,7 @@ function updateSpawns() {
 export function enterCell(id, at = {}, first) {
   endMove();
   if (G.cell?.chests) for (const s of G.cell.chests.values()) {
-    s.open=false; s.progress=0; s.top.rotation.x=0; fillChest(s,[]);
+    s.open=false; s.progress=0; s.pose(0); fillChest(s,[]);
   }
   { const r = X.cellRedirect?.(id, at); if (r) id = r; }
   const p = G.player, old = G.cell; if (p?.ride) getDown(true); if (p) p.glide = false;
@@ -221,6 +221,7 @@ export function npcIdle(e, dt, spd) {
   if (e.asleep) { e.an.speed = 0; if (Math.random() < dt * .5 && dp < 20) V.zed(e.x + Math.sin(e.yaw) * -.7, e.y + 1.1, e.z + Math.cos(e.yaw) * -.7); if (dp < 3.5 && p.an.speed > 3.2 && !p.sneak && !R.hasFxP('muffle')) { e.asleep = false; e.pose = { ...e.pose, sleep: false }; bark(e, 'Who is there?'); } return; }
   // someone found where they should not be
   if (c.trespass && e.law && !c.tresDone && C.perceives(e, p)) { c.tresT += dt; if (!A.tres) { A.tres = 1; bark(e, pick(['You should not be in here.', 'Out. Now.', 'We are closed. How did you get in?'])); } if (c.tresT > 7) { c.tresDone = true; commit('trespass', 0, e); bark(e, 'Guards!'); } }
+  if (A.retrieve && approachGoods(e,dt,spd,C,owned)) return;
   if (n.wander && !e.pose?.act) { A.t -= dt; if (A.t <= 0) { A.t = 3 + Math.random() * 7; if (Math.random() < .55) { const a = Math.random() * TAU, r = Math.random() * n.wander; A.wx = e.home.x + Math.sin(a) * r; A.wz = e.home.z + Math.cos(a) * r; } else A.wx = null; } if (A.wx != null && dp > 2.6) { if (C.moveToward(e, A.wx, A.wz, spd * .32, dt, .6)) A.wx = null; return; } }
   e.an.speed = 0;
   if (dp < 3 && !p.sneak && !e.pose?.act) e.yaw += angDiff(e.yaw, Math.atan2(p.x - e.x, p.z - e.z)) * Math.min(1, dt * 4); else if (e.pose?.yaw !== undefined && !n.wander) e.yaw += angDiff(e.yaw, e.pose.yaw) * Math.min(1, dt * 3);
@@ -277,12 +278,16 @@ function updateFocus() {
     const mine = e === p.ride; if (mine && p.an.speed > 2.2) continue; const a = mine ? 0 : Math.abs(angDiff(fy, Math.atan2(e.x - p.x, e.z - p.z))); if (a > 1.8) continue; const s = mine ? 6 : d + a * 1.1 - .5; if (s < bs) { bs = s; best = { ent: e }; } }
   G.focus = best;
 }
+function knowsDeskCode(o,lk) {
+  return o.kind==='container' && lk && !lk.key && G.cell.id==='in_registrar' &&
+    o.key==='k_registrar' && G.input.precise && S.world.flags.deskLeft && S.world.flags.deskRight;
+}
 export function focusInfo(f) {
   if (f?.tooFar) return { name:f.ob.item ? ITEMS[f.ob.item].name : f.ob.name, verb:'Move closer' };
-  if (f?.ob?.kind==='lid') return {name:'Chest',verb:'Close'};
+  if (f?.ob?.kind==='lid') return {name:f.ob.container.name,verb:'Close'};
   if (f?.ob?.kind==='contents') {
     const {row,container}=f.ob, red=owned(container);
-    return {name:ITEMS[row[0]].name,verb:red?'Steal':'Take',sub:'Chest ×'+row[1],red};
+    return {name:ITEMS[row[0]].name,verb:red?'Steal':'Take',sub:container.name+' ×'+row[1],red};
   }
   if (f?.ob?.kind === 'table') return {name:'Table', verb:S.world.flags.ownCottage ? 'Drag to move' : 'Cottage not owned'};
   if (f?.ob?.kind === 'display') return displayInfo(f.ob);
@@ -291,7 +296,7 @@ export function focusInfo(f) {
   const o = f.ob, lk = (o.kind === 'door' || o.kind === 'container' || o.kind === 'celldoor') ? lockState(o) : null, lv = lk ? (lk.key ? 'Unlock' : `Pick lock: ${LOCK_NAMES[lk.lvl]}`) : null;
   switch (o.kind) {
     case 'door': if (o.rubble && !S.world.flags[o.rubble]) return { name: o.name, verb: 'Clear the fall', sub: 'caved in' }; if (o.web && !S.world.flags[o.web]) return { name: o.name, verb: 'Burn the webs', sub: 'webbed shut' }; return { name: o.name, verb: lv || (o.returnStreet || o.to === 'vale' ? 'Leave' : 'Enter'), red: !!lk && !lk.key && owned(o) };
-    case 'container': return { name: o.name, verb: lv || (G.cell.chests?.get(o)?.open ? 'Browse' : 'Open'), red: owned(o) }; case 'celldoor': return { name: o.name, verb: lv || 'Pass', red: !!lk && !lk.key };
+    case 'container': return { name: o.name, verb: knowsDeskCode(o,lk) ? 'Try combination' : lv || (G.cell.chests?.get(o)?.open ? 'Browse' : 'Open'), red: owned(o) }; case 'celldoor': return { name: o.name, verb: lv || 'Pass', red: !!lk && !lk.key };
     case 'item': { const it = ITEMS[o.item]; return { name: it.name + (o.n > 1 ? ` (${o.n})` : ''), verb: owned(o) ? 'Steal' : 'Take', red: owned(o), val: it.val }; }
     case 'plant': { const pl = PLANTS[o.plant.kind]; return { name: pl.n, verb: owned(o) ? 'Steal' : pl.tool ? 'Mine' : 'Pick', red: owned(o) }; }
     case 'bed': return { name: o.name, verb: 'Sleep', red: owned(o) && !o.rent }; case 'seat': return { name: o.name, verb: 'Sit' }; case 'ferry': return { name: o.name, verb: 'Ring' }; case 'station': return { name: o.name, verb: 'Use' }; case 'waystone': return { name: o.name, verb: S.world.ways[o.id] ? 'Travel' : 'Touch' };
@@ -317,13 +322,13 @@ function openStorage(o) {
   if (s?.ob===o && !s.open && G.input.precise) {
     s.open=true;
     X.refreshChest(o);
-    X.toast('Point at an item to take it, the chest to browse, or the lid to close.');
+    X.toast(s.kind ? 'Aim at an item to take it, the frame to browse, or the moving panel to close.' : 'Point at an item to take it, the chest to browse, or the lid to close.');
     return;
   }
   X.container?.(o);
 }
 export function interact() {
-  if (G.focus?.precise && (!G.input.precise || !G.cell.roomAsset?.visible || S.opts.art === false)) return;
+  if (G.focus?.precise && (!G.input.precise || (!G.cell.roomAsset?.visible && !byOrchard(G.cell)) || S.opts.art === false)) return;
   if (useDisplay(commit) || G.focus?.ob?.kind === 'display' || X.carryKey?.()) return;
   const f = G.focus, p = G.player, c = G.cell; if (!f || p.act || G.menu || p.dead) return;
   if (f.ent) { const e = f.ent; if (e.dead) return X.loot?.(e); if (e.yielded) return X.loot?.(e, true); if (e.t === 'mob' && X.canHail?.(e)) return X.hail(e); if (e.def?.catchme) { p.act = { name: 'pickup', t: 0, dur: .35, hitU: 2 }; emit('grab', e); return; } if (e.def?.pet) { e.yaw = Math.atan2(p.x - e.x, p.z - e.z); e.an.speed = 0; if (e.ai) { e.ai.wx = null; e.ai.t = 3; } p.act = { name: 'pickup', t: 0, dur: .45, hitU: 2 }; bark(e, pick(e.def.pet)); X.sfx?.('ui'); emit('pat', e); return; } if (e.def?.mount) return p.ride === e ? getDown() : rideUp(e); if (e.t !== 'npc') return; if (p.sneak && !e.sees) return X.pickpocket?.(e); if (e.asleep) { e.asleep = false; e.pose = { ...e.pose, sleep: false }; bark(e, 'Mm? What?'); return; }
@@ -343,6 +348,19 @@ export function interact() {
     else if (s.progress===1) { X.takeVisible(s.ob,o.row); X.refreshChest(s.ob); }
     G.focus=null;
     return;
+  }
+  if (knowsDeskCode(o,lk)) {
+    return X.deskCode(o,()=>{
+      if (G.cell!==c || G.player.dead || !lockState(o) ||
+          Math.hypot(G.player.x-o.x,G.player.z-o.z)>o.r*(R.hasFxP('farhand')?4:1)) return;
+      S.world.unlocked[lk.id]=1;
+      X.sfx?.('lock');
+      if (owned(o)) commit('lockpick',0);
+      openStorage(o);
+    },()=>tryLock(o,lk,picked=>{
+      if (picked && owned(o)) commit('lockpick',0);
+      openStorage(o);
+    }));
   }
   if (o.kind === 'container') { if (lk) return tryLock(o, lk, picked => { if (picked && owned(o)) commit('lockpick', 0); openStorage(o); }); X.sfx?.('open'); return openStorage(o); }
   if (o.kind === 'celldoor') { const pass = () => { X.sfx?.('door'); p.z = p.z < o.z ? o.z + 1.1 : o.z - 1.1; p.x = o.x; camT.set(p.x, p.y + 1.5, p.z); emit('pass', o.lockId || o.cid); }; if (lk) return tryLock(o, lk, picked => { if (picked) commit('lockpick', 0); pass(); }); return pass(); }

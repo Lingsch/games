@@ -118,7 +118,10 @@ with sync_playwright() as pw:
  js("""wf.S.clock+=16;owner().asleep=true;
  window.clean=()=>obj.tidyDisplay(wf.G.cell,2,wf.Gm.owned,cr.perceives);clean()""")
  assert js('!!wf.S.world.displayPositions[apple(7).id]')
- js('owner().asleep=false;clean()')
+ js('owner().asleep=false;owner().x=-3;owner().yaw=1.3;clean()')
+ assert js("!!owner().ai.retrieve")
+ js("for(let i=0;i<120 && owner().ai.retrieve;i++){obj.approachGoods(owner(),1/30,3,cr,wf.Gm.owned);if(i%15===0)clean()}")
+ assert js("owner().x>-3")
  print("return check",js("[owner().key,owner().ai?.tgt?.id,cr.perceives(owner(),apple(7)),apple(7).x,wf.S.world.displayPositions[apple(7).id]]"))
  assert js('!wf.S.world.displayPositions[apple(7).id] && apple(7).x===apple(7).home[0]')
  assert js('JSON.stringify([count(),wf.S.gold,wf.S.bounty])')==proof

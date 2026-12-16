@@ -173,3 +173,28 @@ function showObject() {
   if (cursor) cursor.hidden=true;
   open(panel,{name:'examine',onClose:view.dispose});
 }
+
+// The normal key and lockpick routes remain available without the clues.
+X.deskCode=(o,unlock,pickLock)=>{
+  const panel=card({title:esc(o.name),sub:'Four brass wheels',cls:'sm',
+    body:'<p>Two pairs of figures. The first ledger is marked I, the second II.</p>'+
+      '<p class="dim" data-entry aria-live="polite" style="letter-spacing:8px;font-size:24px"></p>'+
+      '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px">'+
+      [...'1234567890'].map(d=>'<button data-a="digit" data-id="'+d+'">'+d+'</button>').join('')+
+      '</div><p data-hint>Check the notes in your journal if you need a reminder.</p>',
+    foot:'<button data-a="pick">Pick lock</button><button data-a="clear">Clear</button><button data-a="try">Try</button>'});
+  let digits='';
+  const refresh=()=>{panel.querySelector('[data-entry]').textContent=digits.padEnd(4,'·');};
+  refresh();
+  bind(panel,{
+    digit:d=>{if(digits.length<4) digits+=d.id;refresh();},
+    clear:()=>{digits='';refresh();},
+    pick:()=>{close();pickLock();},
+    try:()=>{
+      if(digits==='4729'){close();unlock();return;}
+      panel.querySelector('[data-hint]').textContent='The drawer stays shut.';
+      digits='';refresh();
+    }
+  });
+  open(panel,{name:'deskCode'});
+};

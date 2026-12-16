@@ -2,6 +2,12 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 16.19', 'The Saltmarrow market', [
+    'Hold Z and aim at an apple at the fruit stall northeast of Saltmarrow’s square. Press E to buy when Dunstan is there. Sneaking makes it theft.',
+    'Try Z and E on a cupboard or drawers. Point at a stack to take it, the frame to browse, or a moving panel to close. Owners can walk over to put misplaced goods back.',
+    'Turn the ledgers over in Halwick’s Registrar’s Office. Your journal keeps both clues. Try the locked desk with Z and E.',
+    'Explore 27 newly modelled interiors across the northern coast. Look for new harbour details, forts, boats and islands outside.'
+  ]],
   ['Build 16.18', 'What people notice', [
     'Hold Z to point at objects in modelled Vale interiors. I examines, E uses. Try the sacks at the mill, the altar at the temple or the workbenches at Hobb’s.',
     'Take a close look at the soldier’s tag in Little Hollin. Turn it over and zoom in before you pick it up. Check your journal afterward.',

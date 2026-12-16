@@ -1,16 +1,20 @@
-# Wayfarer 16.18 · PC object interactions
+# Wayfarer 16.19 · PC object interactions
 
-## Vale coverage
+## Vale and north coast coverage
 
-In modelled Vale interiors hold Z to aim. Press E for the normal action or I for a read-only inspection. Drag the model, use the zoom controls and press Escape to return. The game identifies each placed object separately. A reverse inscription on the original cottage tag adds one journal note at 1.2× or greater with the back toward the camera. Generic copies and loot stacks do not teach it. Picking up the tag first skips this optional observation. Existing quest requirements still apply.
+In supported HD interiors hold Z to aim. Press E for the normal action or I for a read-only inspection. Drag the model, use the zoom controls and press Escape to return. The game identifies each placed object separately. A reverse inscription on the original cottage tag adds one journal note at 1.2× or greater with the back toward the camera. Generic copies and loot stacks do not teach it. Picking up the tag first skips this optional observation. Existing quest requirements still apply.
 
 Use Z and left drag for supported dining items, shop apples or the purchased cottage dining set. Hold Z and press R on a moved small item to put it back. Both positions must be in reach and the original location must be clear. Owners who see a move can ask for the item back. After 15 in-game minutes an awake idle owner can tidy a visible item if both locations are within 1.8 metres. Moving alone carries no bounty. The existing crime checks decide who witnesses a theft. A lawful owner who witnessed one remembers the last item through the current game day.
 
-The 32 modelled interiors include 368 fixed and movable targets, including 73 movable objects. Hinged chests count once each. Visible stacks come from each chest’s existing inventory and are additional temporary targets. The Wrong Cat uses loose pickups in this pass. Its furniture remains part of the authored room. The home purchase rule for moving furniture still applies.
+The 59 modelled interiors include 692 targets, including 126 movable objects. Saltmarrow adds nine outdoor apples at the fruit stall northeast of the square. Buy with Z and E when Dunstan is at work or sneak to steal. These apples are tied to the stall until transferred. Hinged chests count once each. Visible stacks come from each chest’s existing inventory and are additional temporary targets. The Wrong Cat uses loose pickups in this pass. Its furniture remains part of the authored room. The home purchase rule for moving furniture still applies.
+
+Cupboards, drawers and chests share the same inventory as ordinary E. Use Z and E to open them, select visible contents, browse at the frame or close with the panel. At the Registrar’s Office, inspect both ledger undersides before taking them. Use Z and E at the locked desk with both notes to enter the combination. Using the key or picking the lock still works. Witness and quest rules still apply.
+
+Idle owners can approach displaced goods from up to six metres if they see them and can get within reach of both spots. The six-second attempt ends if interrupted. Blocked attempts have a cooldown.
 
 ## Regression checks
 
-Use an isolated local save. Run the Node checks in `reach.mjs` and `vale.mjs`, then the Playwright scripts `test.py`, `hollin.py`, `vale.py` and `viewer.py` in this directory. Set CHROMIUM to an executable path if needed. The HD audit aims from scripted viewpoints with the player in range. It measures target binding and visibility, not navigation. The viewer renders on demand in a reusable canvas. The resource test checks geometry, program and texture counts after repeated opens.
+Use an isolated local save. Run the Node checks in `reach.mjs` and `vale.mjs`, then the Playwright scripts `test.py`, `hollin.py`, `vale.py`, `coast.py` and `viewer.py` in this directory. Set CHROMIUM to an executable path if needed. The HD audit aims from scripted viewpoints with the player in range. It measures target binding and visibility, not navigation. The viewer renders on demand in a reusable canvas. The resource test checks geometry, program and texture counts after repeated opens.
 
 ## Little Hollin chests
 

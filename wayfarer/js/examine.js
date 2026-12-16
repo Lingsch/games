@@ -14,11 +14,11 @@ function stamp(model,geometries,materials,mark) {
   g.fillStyle='#ffe294'; g.fillText(mark.text,258,138);
   g.fillStyle='#281c10'; g.fillText(mark.text,256,134);
   const map=new T.CanvasTexture(c);
-  const plane=new T.PlaneGeometry(.16,.08);
+  const plane=mark.book ? new T.PlaneGeometry(.228,.114) : new T.PlaneGeometry(.16,.08);
   const ink=new T.MeshBasicMaterial({map,transparent:true,depthWrite:false});
   const label=new T.Mesh(plane,ink);
   label.rotation.x=Math.PI/2;
-  label.position.y=.0035;
+  label.position.y=mark.book?.0005:.0035;
   model.add(label);
   geometries.push(plane); materials.push(ink);
   return {label,map};
@@ -41,7 +41,7 @@ export function examine(slot, selection) {
   const geometries=[];
   source.updateWorldMatrix(true,true);
   source.traverse(node=>{
-    if (!node.isMesh || (chest && node!==chest.body && node!==chest.top)) return;
+    if (!node.isMesh || (chest && node!==chest.body && !chest.movers.includes(node))) return;
     let g=node.geometry;
     if (range) {
       // Fixed fixtures share an unindexed room buffer. Copy just this range.

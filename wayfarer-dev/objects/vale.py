@@ -17,7 +17,7 @@ with sync_playwright() as pw:
  p.add_init_script('window.raf=requestAnimationFrame;window.requestAnimationFrame=f=>f.name==="frame"?0:window.raf(f)')
  js=p.evaluate
  def boot():
-  p.goto(f'http://127.0.0.1:{srv.server_address[1]}/wayfarer/index.html',timeout=90000)
+  p.goto(f'http://127.0.0.1:{srv.server_address[1]}/wayfarer/index.html',timeout=200000)
   p.wait_for_function(spec['ready'],timeout=240000)
   js("document.getElementById('fade').classList.add('out')")
  boot()
@@ -25,7 +25,7 @@ with sync_playwright() as pw:
  js(spec['steps'][1]['js'])
  import re
  keys=re.findall(r'in_(\w+):',(root/'wayfarer/js/art.js').read_text().split('const interiors = {')[1].split('};')[0])
- assert len(keys)==32
+ assert len(keys)==59
  js("""async()=>{
  window.T3=await import('/wayfarer/js/three.js');
  window.objects=await import('/wayfarer/js/objects.js');
@@ -75,5 +75,5 @@ with sync_playwright() as pw:
   totals=[a+b for a,b in zip(totals,[n,len(miss),ch,mov])]
  print('all, missed, hinged, movable',totals)
  assert not errors and not js('(window.wfArtErrors||[]).length')
- assert totals==[368,0,33,73]
+ assert totals==[692,0,146,126]
  b.close()
