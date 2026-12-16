@@ -40,30 +40,33 @@
     },
     {
       "path": "wayfarer-script/vale/halwick-05.jsonl",
-      "git_blob": "22fe4582dd2c449a40d53af8228ff0a0d7d9e1d2",
+      "git_blob": "57102acb58a4b5d1c9a52723af2b741ae5064e5a",
       "entries": 213,
       "counts": {
-        "draft": 213
+        "preserved": 153,
+        "revised_pending_retest": 60
       },
       "runtime_mapping": "pending",
       "notes": "wayfarer-script/vale/halwick-05.md"
     },
     {
       "path": "wayfarer-script/vale/little-hollin-02.jsonl",
-      "git_blob": "76bcb0f9d5ba5c3a5285dbf60ae7189ecf46d892",
+      "git_blob": "10f1c2353bb96f495c43ac86f27e1b3f3a793ff5",
       "entries": 206,
       "counts": {
-        "draft": 206
+        "preserved": 163,
+        "revised_pending_retest": 43
       },
       "runtime_mapping": "pending",
       "notes": "wayfarer-script/vale/little-hollin-02.md"
     },
     {
       "path": "wayfarer-script/vale/halwick-06.jsonl",
-      "git_blob": "bf6f7007b88ef6e7f7f4e5b83faa0eb245bbda9f",
+      "git_blob": "5fb3802df5339792b28a263811835ed9c0bfa311",
       "entries": 212,
       "counts": {
-        "draft": 212
+        "preserved": 106,
+        "revised_pending_retest": 106
       },
       "runtime_mapping": "pending",
       "notes": "wayfarer-script/vale/halwick-06.md"
