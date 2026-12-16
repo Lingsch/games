@@ -1,0 +1,290 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "anchor": "shouseC",
+  "cell": "vale",
+  "objects": [
+    {
+      "id": "crest_west",
+      "node": "crest_west",
+      "asset": "coast.roof_pennant",
+      "kind": "fixture",
+      "owner": "dunstan",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.01,
+        7.2491,
+        -0.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "mount",
+      "bounds": {
+        "center_m": [
+          0.41095,
+          -0.18544,
+          0.00102
+        ],
+        "size_m": [
+          0.8361,
+          0.478156,
+          0.235909
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Local Y swivel, full turn. Cloth follows the sleeve."
+    },
+    {
+      "id": "crest_east",
+      "node": "crest_east",
+      "asset": "coast.weather_vane",
+      "kind": "fixture",
+      "owner": "dunstan",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.86,
+        6.9601,
+        -0.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "mount",
+      "bounds": {
+        "center_m": [
+          0.033369,
+          0.159554,
+          0.000239
+        ],
+        "size_m": [
+          1.184738,
+          0.618892,
+          0.179523
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Full local Y turn. Retain post on removal."
+    },
+    {
+      "id": "stern_sunset",
+      "node": "stern_sunset",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "dunstan",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.09,
+        1.628,
+        -3.621
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.31232,
+          0.730266,
+          0.31232
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "stern_sunset_glow",
+      "node": "stern_sunset_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "dunstan",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.09,
+        1.724,
+        -3.621
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.234972,
+          0.31,
+          0.234972
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "stern_sunset",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "stern_dawn",
+      "node": "stern_dawn",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "dunstan",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.09,
+        1.628,
+        -3.621
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.31232,
+          0.730266,
+          0.31232
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "stern_dawn_glow",
+      "node": "stern_dawn_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "dunstan",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.09,
+        1.724,
+        -3.621
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.234972,
+          0.31,
+          0.234972
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "stern_dawn",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "stern_mark",
+      "node": "stern_mark",
+      "asset": "coast.rear_badge",
+      "kind": "fixture",
+      "owner": "dunstan",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        1.172597,
+        -3.217272
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.497403,
+          0.0
+        ],
+        "size_m": [
+          1.046,
+          0.994805,
+          0.883543
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    }
+  ]
+}

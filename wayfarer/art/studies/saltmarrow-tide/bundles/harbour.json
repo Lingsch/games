@@ -1,0 +1,162 @@
+{
+  "harbour/far/eastCrane.glb": {
+    "placements": 3,
+    "triangles": 1560,
+    "draws": 1,
+    "bytes": 59796,
+    "sha256": "1c8531f5c202df3ff1958f77734449a86aee633367e266c3f9d7851c8aa23be0",
+    "archive": "harbour-01.zip"
+  },
+  "harbour/far/eastFoot.glb": {
+    "placements": 10,
+    "triangles": 2424,
+    "draws": 1,
+    "bytes": 93912,
+    "sha256": "f59cd071c0bd46580ecab5fd0021576eeff769b0003b1b7b2304786fa06f3171",
+    "archive": "harbour-01.zip"
+  },
+  "harbour/far/eastHead.glb": {
+    "placements": 10,
+    "triangles": 2424,
+    "draws": 1,
+    "bytes": 93720,
+    "sha256": "9cd07fd054de7224b208d33ccd4ca7978318a9a45402a5a2186ba03bbd535227",
+    "archive": "harbour-01.zip"
+  },
+  "harbour/far/highLight.glb": {
+    "placements": 2,
+    "triangles": 5624,
+    "draws": 1,
+    "bytes": 227936,
+    "sha256": "b0f3a5be0873eff86fe89ae545e718c83046a8d1d6d976a9997b4eccc7a972f2",
+    "archive": "harbour-01.zip"
+  },
+  "harbour/far/middleFoot.glb": {
+    "placements": 10,
+    "triangles": 2424,
+    "draws": 1,
+    "bytes": 93932,
+    "sha256": "50a81b6f1369dd40cdfe51f69cdcfe0510f68ea8c10f478f6a958736a013d853",
+    "archive": "harbour-01.zip"
+  },
+  "harbour/far/middleHead.glb": {
+    "placements": 8,
+    "triangles": 2280,
+    "draws": 1,
+    "bytes": 87204,
+    "sha256": "29c9b251c7f8834d9d8be90c9527552f01ba533c5f65dc1dddc4d3f1f19a43ad",
+    "archive": "harbour-01.zip"
+  },
+  "harbour/far/westCrane.glb": {
+    "placements": 3,
+    "triangles": 1560,
+    "draws": 1,
+    "bytes": 59800,
+    "sha256": "b69afeaea52342976dbd823ff5a79f14f17847e362e3c488035ea68ae003193b",
+    "archive": "harbour-01.zip"
+  },
+  "harbour/far/westFoot.glb": {
+    "placements": 8,
+    "triangles": 2280,
+    "draws": 1,
+    "bytes": 87380,
+    "sha256": "4712f5ef0353990d986a683a053c9e2cc703f2face29dd4f88f04d89efbd9e6a",
+    "archive": "harbour-01.zip"
+  },
+  "harbour/far/westHead.glb": {
+    "placements": 10,
+    "triangles": 2424,
+    "draws": 1,
+    "bytes": 93720,
+    "sha256": "e1e5ecdb5ecf4e6b739ea8e4ca6a7e4754ac94c70a0f55b9a8845e23f12e0f4c",
+    "archive": "harbour-01.zip"
+  },
+  "harbour/far/windRose.glb": {
+    "placements": 8,
+    "triangles": 5336,
+    "draws": 1,
+    "bytes": 229320,
+    "sha256": "1e0274c46bd3810b1c4a1f7c9d816d9f4baf50830f6f7eab57c07b65dfa21d8c",
+    "archive": "harbour-01.zip"
+  },
+  "harbour/near/eastCrane.glb": {
+    "placements": 3,
+    "triangles": 5736,
+    "draws": 1,
+    "bytes": 260224,
+    "sha256": "b2526e61609f32cba68dcaa171b1b2a6ae022ec246ca8b116a98a8d844ece5ed",
+    "archive": "harbour-01.zip"
+  },
+  "harbour/near/eastFoot.glb": {
+    "placements": 10,
+    "triangles": 14552,
+    "draws": 1,
+    "bytes": 633168,
+    "sha256": "5435f36437507a93c97366c46820df62eac73ce641e194b630c01036b88b902e",
+    "archive": "harbour-01.zip"
+  },
+  "harbour/near/eastHead.glb": {
+    "placements": 10,
+    "triangles": 14552,
+    "draws": 1,
+    "bytes": 632784,
+    "sha256": "35b48c4a6ecd5b2da262be05fdb8b833a03378f8d38e7e3f50e5c53031a78390",
+    "archive": "harbour-01.zip"
+  },
+  "harbour/near/highLight.glb": {
+    "placements": 2,
+    "triangles": 7752,
+    "draws": 1,
+    "bytes": 323524,
+    "sha256": "4a31bda69306de53d206c7ed2e77b6e0f31a4b68289fd021c902cac8f72da192",
+    "archive": "harbour-01.zip"
+  },
+  "harbour/near/middleFoot.glb": {
+    "placements": 10,
+    "triangles": 14552,
+    "draws": 1,
+    "bytes": 633220,
+    "sha256": "fd2347c07d28844fa7d6e1523387895391cfbd9049fcd1180e54ada17f4584d5",
+    "archive": "harbour-01.zip"
+  },
+  "harbour/near/middleHead.glb": {
+    "placements": 8,
+    "triangles": 14408,
+    "draws": 1,
+    "bytes": 626108,
+    "sha256": "73de73f55fbde9bb127914b345eba98431b7ef4f42a58075ba4e0dfba84edb79",
+    "archive": "harbour-02.zip"
+  },
+  "harbour/near/westCrane.glb": {
+    "placements": 3,
+    "triangles": 5736,
+    "draws": 1,
+    "bytes": 260228,
+    "sha256": "a60bfdb6aa7c1ae57c1e507be30db894ae5ef4248ad8d5b832cd63b417a4556c",
+    "archive": "harbour-02.zip"
+  },
+  "harbour/near/westFoot.glb": {
+    "placements": 8,
+    "triangles": 14408,
+    "draws": 1,
+    "bytes": 627148,
+    "sha256": "e82235e24b053cdcfb384ac97506f05b717d271b7069e89a6897dc242329589b",
+    "archive": "harbour-02.zip"
+  },
+  "harbour/near/westHead.glb": {
+    "placements": 10,
+    "triangles": 14552,
+    "draws": 1,
+    "bytes": 632976,
+    "sha256": "c7f362d11ff6d5991b77d2cbd674036796b128c0d96aa88f07e5da236da33ce2",
+    "archive": "harbour-02.zip"
+  },
+  "harbour/near/windRose.glb": {
+    "placements": 8,
+    "triangles": 7384,
+    "draws": 1,
+    "bytes": 329576,
+    "sha256": "56fd2bae89c42a502251d83f4977dfe6191162c47867b56da697b99beaa2e8ff",
+    "archive": "harbour-02.zip"
+  }
+}

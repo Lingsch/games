@@ -1,0 +1,929 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "room",
+  "anchor": "swrights",
+  "cell": "in_swrights",
+  "objects": [
+    {
+      "id": "entry_leaf",
+      "node": "entry_leaf",
+      "asset": "building.door",
+      "kind": "fixture",
+      "owner": "wright",
+      "material": "wood",
+      "actions": [
+        "open"
+      ],
+      "position_m": [
+        -0.777,
+        0.0,
+        3.787
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "hinge",
+      "bounds": {
+        "center_m": [
+          0.777,
+          1.132,
+          -0.088297
+        ],
+        "size_m": [
+          1.563,
+          2.264,
+          0.293595
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "in_swrights.exit"
+      },
+      "notes": "Local +Y, 0 to +90 degrees inward. Maintain the game exit trigger and 1.56 m sweep."
+    },
+    {
+      "id": "mat",
+      "node": "mat",
+      "asset": "coast.threshold_mat",
+      "kind": "loose",
+      "owner": "wright",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.008,
+        3.375
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          0.0
+        ],
+        "size_m": [
+          1.924,
+          0.033,
+          1.253
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        0.0
+      ]
+    },
+    {
+      "id": "port_lamp",
+      "node": "port_lamp",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "wright",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.756,
+        2.146,
+        -3.381
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.36352,
+          0.730266,
+          0.36352
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "port_lamp_glow",
+      "node": "port_lamp_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "wright",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.756,
+        2.242,
+        -3.381
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.273492,
+          0.31,
+          0.273492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "port_lamp",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "starboard_lamp",
+      "node": "starboard_lamp",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "wright",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.756,
+        2.146,
+        -3.381
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.36352,
+          0.730266,
+          0.36352
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "starboard_lamp_glow",
+      "node": "starboard_lamp_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "wright",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.756,
+        2.242,
+        -3.381
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.273492,
+          0.31,
+          0.273492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "starboard_lamp",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "hall_compass",
+      "node": "hall_compass",
+      "asset": "coast.compass_rug",
+      "kind": "loose",
+      "owner": "wright",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.011,
+        1.776
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.018,
+          0.0
+        ],
+        "size_m": [
+          2.97,
+          0.036,
+          2.97
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.018,
+        0.0
+      ]
+    },
+    {
+      "id": "ship_shelf",
+      "node": "ship_shelf",
+      "asset": "coast.wall_shelf",
+      "kind": "fixture",
+      "owner": "wright",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.523,
+        1.085,
+        -3.638
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.198,
+          0.0
+        ],
+        "size_m": [
+          2.857,
+          0.396,
+          0.414
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "brig",
+      "node": "brig",
+      "asset": "coast.ship_model",
+      "kind": "loose",
+      "owner": "wright",
+      "material": "wood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.47,
+        1.481,
+        -3.64
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.730205,
+          0.0
+        ],
+        "size_m": [
+          1.601736,
+          1.46041,
+          0.37107
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.730205,
+        0.0
+      ],
+      "support": "ship_shelf"
+    },
+    {
+      "id": "sheet_0",
+      "node": "sheet_0",
+      "asset": "coast.rope_coil",
+      "kind": "loose",
+      "owner": "wright",
+      "material": "hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.577,
+        1.488885,
+        -3.64978
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.077115,
+          0.0
+        ],
+        "size_m": [
+          0.343063,
+          0.15423,
+          0.34356
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.077115,
+        0.0
+      ],
+      "support": "ship_shelf"
+    },
+    {
+      "id": "sheet_2",
+      "node": "sheet_2",
+      "asset": "coast.rope_coil",
+      "kind": "loose",
+      "owner": "wright",
+      "material": "hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.559,
+        1.488885,
+        -3.64978
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.077115,
+          0.0
+        ],
+        "size_m": [
+          0.343063,
+          0.15423,
+          0.34356
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.077115,
+        0.0
+      ],
+      "support": "ship_shelf"
+    },
+    {
+      "id": "stays_0",
+      "node": "stays_0",
+      "asset": "coast.skein",
+      "kind": "loose",
+      "owner": "wright",
+      "material": "fiber",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.133986,
+        2.016685,
+        -3.648
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.393315,
+          0.0
+        ],
+        "size_m": [
+          0.270603,
+          0.786629,
+          0.116
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.393315,
+        0.0
+      ]
+    },
+    {
+      "id": "stays_1",
+      "node": "stays_1",
+      "asset": "coast.skein",
+      "kind": "loose",
+      "owner": "wright",
+      "material": "fiber",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.463986,
+        2.016685,
+        -3.648
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.393315,
+          0.0
+        ],
+        "size_m": [
+          0.270602,
+          0.786629,
+          0.116
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.393315,
+        0.0
+      ]
+    },
+    {
+      "id": "stays_2",
+      "node": "stays_2",
+      "asset": "coast.skein",
+      "kind": "loose",
+      "owner": "wright",
+      "material": "fiber",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.793986,
+        2.016685,
+        -3.648
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.393315,
+          0.0
+        ],
+        "size_m": [
+          0.270602,
+          0.786629,
+          0.116
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.393315,
+        0.0
+      ]
+    },
+    {
+      "id": "stays_3",
+      "node": "stays_3",
+      "asset": "coast.skein",
+      "kind": "loose",
+      "owner": "wright",
+      "material": "fiber",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.123987,
+        2.016685,
+        -3.648
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.393315,
+          0.0
+        ],
+        "size_m": [
+          0.270602,
+          0.786629,
+          0.116
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.393315,
+        0.0
+      ]
+    },
+    {
+      "id": "stays_4",
+      "node": "stays_4",
+      "asset": "coast.skein",
+      "kind": "loose",
+      "owner": "wright",
+      "material": "fiber",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.453987,
+        2.016685,
+        -3.648
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.393315,
+          0.0
+        ],
+        "size_m": [
+          0.270602,
+          0.786629,
+          0.116
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.393315,
+        0.0
+      ]
+    },
+    {
+      "id": "canvas_0",
+      "node": "canvas_0",
+      "asset": "coast.swatch",
+      "kind": "loose",
+      "owner": "wright",
+      "material": "linen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.531,
+        2.3,
+        -3.666065
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.3085,
+          0.0
+        ],
+        "size_m": [
+          0.273,
+          0.617,
+          0.062129
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.3085,
+        0.0
+      ]
+    },
+    {
+      "id": "canvas_1",
+      "node": "canvas_1",
+      "asset": "coast.swatch",
+      "kind": "loose",
+      "owner": "wright",
+      "material": "linen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.201,
+        2.206,
+        -3.666065
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.3555,
+          0.0
+        ],
+        "size_m": [
+          0.273,
+          0.711,
+          0.062129
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.3555,
+        0.0
+      ]
+    },
+    {
+      "id": "canvas_2",
+      "node": "canvas_2",
+      "asset": "coast.swatch",
+      "kind": "loose",
+      "owner": "wright",
+      "material": "linen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.871,
+        2.112,
+        -3.666065
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.4025,
+          0.0
+        ],
+        "size_m": [
+          0.273,
+          0.805,
+          0.062129
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.4025,
+        0.0
+      ]
+    },
+    {
+      "id": "canvas_3",
+      "node": "canvas_3",
+      "asset": "coast.swatch",
+      "kind": "loose",
+      "owner": "wright",
+      "material": "linen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.541,
+        2.3,
+        -3.666065
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.3085,
+          0.0
+        ],
+        "size_m": [
+          0.273,
+          0.617,
+          0.062129
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.3085,
+        0.0
+      ]
+    },
+    {
+      "id": "canvas_4",
+      "node": "canvas_4",
+      "asset": "coast.swatch",
+      "kind": "loose",
+      "owner": "wright",
+      "material": "linen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.211,
+        2.206,
+        -3.666065
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.3555,
+          0.0
+        ],
+        "size_m": [
+          0.273,
+          0.711,
+          0.062129
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.3555,
+        0.0
+      ]
+    }
+  ]
+}

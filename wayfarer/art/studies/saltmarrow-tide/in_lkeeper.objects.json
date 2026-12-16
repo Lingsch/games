@@ -1,0 +1,953 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "room",
+  "anchor": "lkeeper",
+  "cell": "in_lkeeper",
+  "objects": [
+    {
+      "id": "entry_leaf",
+      "node": "entry_leaf",
+      "asset": "building.door",
+      "kind": "fixture",
+      "owner": "nobody",
+      "material": "wood",
+      "actions": [
+        "open"
+      ],
+      "position_m": [
+        -0.777,
+        0.0,
+        3.287
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "hinge",
+      "bounds": {
+        "center_m": [
+          0.777,
+          1.132,
+          -0.139697
+        ],
+        "size_m": [
+          1.563,
+          2.264,
+          0.396395
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "in_lkeeper.exit"
+      },
+      "notes": "Local +Y, 0 to +90 degrees inward. Maintain the game exit trigger and 1.56 m sweep."
+    },
+    {
+      "id": "mat",
+      "node": "mat",
+      "asset": "coast.threshold_mat",
+      "kind": "loose",
+      "owner": "nobody",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.008,
+        2.875
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          0.0
+        ],
+        "size_m": [
+          1.924,
+          0.033,
+          1.253
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        0.0
+      ]
+    },
+    {
+      "id": "firelight_0",
+      "node": "firelight_0",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "nobody",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.281,
+        2.116,
+        -2.726
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.36352,
+          0.730266,
+          0.36352
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "firelight_0_glow",
+      "node": "firelight_0_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "nobody",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.281,
+        2.212,
+        -2.726
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.273492,
+          0.31,
+          0.273492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "firelight_0",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "firelight_2",
+      "node": "firelight_2",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "nobody",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.281,
+        2.116,
+        -2.726
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.36352,
+          0.730266,
+          0.36352
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "firelight_2_glow",
+      "node": "firelight_2_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "nobody",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.281,
+        2.212,
+        -2.726
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.273492,
+          0.31,
+          0.273492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "firelight_2",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "tide_clock",
+      "node": "tide_clock",
+      "asset": "coast.tide_dial",
+      "kind": "fixture",
+      "owner": "nobody",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        1.711981,
+        -2.49175
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.602019,
+          0.0
+        ],
+        "size_m": [
+          1.266,
+          1.204038,
+          0.3135
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Display only. Retain the original game clock."
+    },
+    {
+      "id": "tide_clock_hand_0",
+      "node": "tide_clock_hand_0",
+      "asset": "coast.dial_pointer",
+      "kind": "fixture",
+      "owner": "nobody",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        2.314,
+        -2.304
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "center",
+      "bounds": {
+        "center_m": [
+          0.129334,
+          0.15568,
+          0.0
+        ],
+        "size_m": [
+          0.440668,
+          0.484452,
+          0.066
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "tide_clock",
+      "notes": "Local Z rotates through 360 degrees on the dial face."
+    },
+    {
+      "id": "tide_clock_hand_1",
+      "node": "tide_clock_hand_1",
+      "asset": "coast.dial_pointer",
+      "kind": "fixture",
+      "owner": "nobody",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        2.314,
+        -2.244
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "center",
+      "bounds": {
+        "center_m": [
+          -0.133457,
+          0.017692,
+          0.0
+        ],
+        "size_m": [
+          0.448915,
+          0.208477,
+          0.066
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "tide_clock",
+      "notes": "Local Z rotates through 360 degrees on the dial face."
+    },
+    {
+      "id": "votive_0",
+      "node": "votive_0",
+      "asset": "coast.candle",
+      "kind": "loose",
+      "owner": "nobody",
+      "material": "wax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.849,
+        1.586,
+        -2.561
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1395,
+          0.0
+        ],
+        "size_m": [
+          0.195918,
+          0.279,
+          0.206
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1395,
+        0.0
+      ]
+    },
+    {
+      "id": "votive_0_flame",
+      "node": "votive_0_flame",
+      "asset": "coast.flame",
+      "kind": "fixture",
+      "owner": "nobody",
+      "material": "light",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -0.849,
+        1.828039,
+        -2.561
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.081961,
+          0.0
+        ],
+        "size_m": [
+          0.074,
+          0.163922,
+          0.064086
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "votive_0",
+      "notes": "Hide flame only when unlit. Wick stays."
+    },
+    {
+      "id": "votive_2",
+      "node": "votive_2",
+      "asset": "coast.candle",
+      "kind": "loose",
+      "owner": "nobody",
+      "material": "wax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.849,
+        1.586,
+        -2.561
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1885,
+          0.0
+        ],
+        "size_m": [
+          0.195918,
+          0.377,
+          0.206
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1885,
+        0.0
+      ]
+    },
+    {
+      "id": "votive_2_flame",
+      "node": "votive_2_flame",
+      "asset": "coast.flame",
+      "kind": "fixture",
+      "owner": "nobody",
+      "material": "light",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.849,
+        1.926039,
+        -2.561
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.081961,
+          0.0
+        ],
+        "size_m": [
+          0.074,
+          0.163922,
+          0.064086
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "votive_2",
+      "notes": "Hide flame only when unlit. Wick stays."
+    },
+    {
+      "id": "dinner_mat",
+      "node": "dinner_mat",
+      "asset": "coast.compass_rug",
+      "kind": "loose",
+      "owner": "nobody",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.419,
+        0.011,
+        0.462
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.018,
+          0.0
+        ],
+        "size_m": [
+          2.826,
+          0.036,
+          2.826
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.018,
+        0.0
+      ]
+    },
+    {
+      "id": "bedside",
+      "node": "bedside",
+      "asset": "coast.runner",
+      "kind": "loose",
+      "owner": "nobody",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.958,
+        0.008,
+        -1.51
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          0.0
+        ],
+        "size_m": [
+          0.924,
+          0.033,
+          2.861
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        0.0
+      ]
+    },
+    {
+      "id": "survey_chart",
+      "node": "survey_chart",
+      "asset": "coast.coast_chart",
+      "kind": "fixture",
+      "owner": "nobody",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.573,
+        1.506,
+        -3.1805
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.611,
+          0.0
+        ],
+        "size_m": [
+          1.806,
+          1.222,
+          0.195
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Decorative plotting lines. No additional location or quest information."
+    },
+    {
+      "id": "lookout",
+      "node": "lookout",
+      "asset": "coast.wall_shelf",
+      "kind": "fixture",
+      "owner": "nobody",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.564,
+        1.267,
+        -3.141
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.198,
+          0.0
+        ],
+        "size_m": [
+          1.941,
+          0.396,
+          0.414
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "miniature",
+      "node": "miniature",
+      "asset": "coast.tower_miniature",
+      "kind": "loose",
+      "owner": "nobody",
+      "material": "ceramic",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.564,
+        1.663,
+        -3.153
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.5295,
+          0.0
+        ],
+        "size_m": [
+          0.462,
+          1.059,
+          0.462
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.5295,
+        0.0
+      ],
+      "support": "lookout",
+      "notes": "Painted souvenir only. Independent of the distant working beacon."
+    },
+    {
+      "id": "oil_0",
+      "node": "oil_0",
+      "asset": "coast.bottle",
+      "kind": "loose",
+      "owner": "nobody",
+      "material": "glass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.942,
+        1.663,
+        -3.153
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2095,
+          0.0
+        ],
+        "size_m": [
+          0.208,
+          0.419,
+          0.212
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2095,
+        0.0
+      ],
+      "support": "lookout",
+      "notes": "Empty. Stopper lifts out. Limit fill to shoulder at 0.22 m."
+    },
+    {
+      "id": "oil_0_cork",
+      "node": "oil_0_cork",
+      "asset": "coast.stopper",
+      "kind": "loose",
+      "owner": "nobody",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.942,
+        2.034,
+        -3.153
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0465,
+          0.0
+        ],
+        "size_m": [
+          0.086,
+          0.093,
+          0.086
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0465,
+        0.0
+      ],
+      "support": "oil_0"
+    },
+    {
+      "id": "oil_2",
+      "node": "oil_2",
+      "asset": "coast.bottle",
+      "kind": "loose",
+      "owner": "nobody",
+      "material": "glass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.186,
+        1.663,
+        -3.153
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2095,
+          0.0
+        ],
+        "size_m": [
+          0.208,
+          0.419,
+          0.212
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2095,
+        0.0
+      ],
+      "support": "lookout",
+      "notes": "Empty. Stopper lifts out. Limit fill to shoulder at 0.22 m."
+    },
+    {
+      "id": "oil_2_cork",
+      "node": "oil_2_cork",
+      "asset": "coast.stopper",
+      "kind": "loose",
+      "owner": "nobody",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.186,
+        2.034,
+        -3.153
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0465,
+          0.0
+        ],
+        "size_m": [
+          0.086,
+          0.093,
+          0.086
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0465,
+        0.0
+      ],
+      "support": "oil_2"
+    }
+  ]
+}

@@ -1,0 +1,2075 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "room",
+  "anchor": "scompany",
+  "cell": "in_scompany",
+  "objects": [
+    {
+      "id": "entry_leaf",
+      "node": "entry_leaf",
+      "asset": "building.door",
+      "kind": "fixture",
+      "owner": "rook",
+      "material": "wood",
+      "actions": [
+        "open"
+      ],
+      "position_m": [
+        -0.777,
+        0.0,
+        3.787
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "hinge",
+      "bounds": {
+        "center_m": [
+          0.777,
+          1.132,
+          -0.088677
+        ],
+        "size_m": [
+          1.563,
+          2.264,
+          0.294354
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "in_scompany.exit"
+      },
+      "notes": "Local +Y, 0 to +90 degrees inward. Maintain the game exit trigger and 1.56 m sweep."
+    },
+    {
+      "id": "mat",
+      "node": "mat",
+      "asset": "coast.threshold_mat",
+      "kind": "loose",
+      "owner": "rook",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.008,
+        3.375
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          0.0
+        ],
+        "size_m": [
+          1.924,
+          0.033,
+          1.253
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        0.0
+      ]
+    },
+    {
+      "id": "port_lamp",
+      "node": "port_lamp",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "rook",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.756,
+        2.146,
+        -3.381
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.36352,
+          0.730266,
+          0.36352
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "port_lamp_glow",
+      "node": "port_lamp_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "rook",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.756,
+        2.242,
+        -3.381
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.273492,
+          0.31,
+          0.273492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "port_lamp",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "starboard_lamp",
+      "node": "starboard_lamp",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "rook",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.756,
+        2.146,
+        -3.381
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.36352,
+          0.730266,
+          0.36352
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "starboard_lamp_glow",
+      "node": "starboard_lamp_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "rook",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.756,
+        2.242,
+        -3.381
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.273492,
+          0.31,
+          0.273492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "starboard_lamp",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "hall_compass",
+      "node": "hall_compass",
+      "asset": "coast.compass_rug",
+      "kind": "loose",
+      "owner": "rook",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.011,
+        1.776
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.018,
+          0.0
+        ],
+        "size_m": [
+          2.97,
+          0.036,
+          2.97
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.018,
+        0.0
+      ]
+    },
+    {
+      "id": "metal_stand",
+      "node": "metal_stand",
+      "asset": "coast.wall_shelf",
+      "kind": "fixture",
+      "owner": "rook",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.293,
+        1.05,
+        -3.658
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.198,
+          0.0
+        ],
+        "size_m": [
+          2.757,
+          0.396,
+          0.414
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "metal_stand_1_0",
+      "node": "metal_stand_1_0",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "rook",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.888571,
+        1.446,
+        -3.657406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "metal_stand"
+    },
+    {
+      "id": "metal_stand_1_1",
+      "node": "metal_stand_1_1",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "rook",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.888571,
+        1.537,
+        -3.657406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "metal_stand_1_0"
+    },
+    {
+      "id": "metal_stand_1_2",
+      "node": "metal_stand_1_2",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "rook",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.888571,
+        1.628,
+        -3.657406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "metal_stand_1_1"
+    },
+    {
+      "id": "metal_stand_2_0",
+      "node": "metal_stand_2_0",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "rook",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.494714,
+        1.446,
+        -3.657406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "metal_stand"
+    },
+    {
+      "id": "metal_stand_2_1",
+      "node": "metal_stand_2_1",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "rook",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.494714,
+        1.537,
+        -3.657406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "metal_stand_2_0"
+    },
+    {
+      "id": "metal_stand_2_2",
+      "node": "metal_stand_2_2",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "rook",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.494714,
+        1.628,
+        -3.657406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "metal_stand_2_1"
+    },
+    {
+      "id": "metal_stand_3_0",
+      "node": "metal_stand_3_0",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "rook",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.100857,
+        1.446,
+        -3.657406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "metal_stand"
+    },
+    {
+      "id": "metal_stand_3_1",
+      "node": "metal_stand_3_1",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "rook",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.100857,
+        1.537,
+        -3.657406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "metal_stand_3_0"
+    },
+    {
+      "id": "metal_stand_3_2",
+      "node": "metal_stand_3_2",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "rook",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.100857,
+        1.628,
+        -3.657406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "metal_stand_3_1"
+    },
+    {
+      "id": "metal_stand_4_0",
+      "node": "metal_stand_4_0",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "rook",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.293,
+        1.446,
+        -3.657406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "metal_stand"
+    },
+    {
+      "id": "metal_stand_4_1",
+      "node": "metal_stand_4_1",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "rook",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.293,
+        1.537,
+        -3.657406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "metal_stand_4_0"
+    },
+    {
+      "id": "metal_stand_4_2",
+      "node": "metal_stand_4_2",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "rook",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.293,
+        1.628,
+        -3.657406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "metal_stand_4_1"
+    },
+    {
+      "id": "metal_stand_5_0",
+      "node": "metal_stand_5_0",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "rook",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.686857,
+        1.446,
+        -3.657406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "metal_stand"
+    },
+    {
+      "id": "metal_stand_5_1",
+      "node": "metal_stand_5_1",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "rook",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.686857,
+        1.537,
+        -3.657406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "metal_stand_5_0"
+    },
+    {
+      "id": "metal_stand_5_2",
+      "node": "metal_stand_5_2",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "rook",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.686857,
+        1.628,
+        -3.657406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "metal_stand_5_1"
+    },
+    {
+      "id": "metal_stand_6_0",
+      "node": "metal_stand_6_0",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "rook",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.080714,
+        1.446,
+        -3.657406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "metal_stand"
+    },
+    {
+      "id": "metal_stand_6_1",
+      "node": "metal_stand_6_1",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "rook",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.080714,
+        1.537,
+        -3.657406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "metal_stand_6_0"
+    },
+    {
+      "id": "metal_stand_6_2",
+      "node": "metal_stand_6_2",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "rook",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.080714,
+        1.628,
+        -3.657406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "metal_stand_6_1"
+    },
+    {
+      "id": "metal_stand_7_0",
+      "node": "metal_stand_7_0",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "rook",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.474571,
+        1.446,
+        -3.657406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "metal_stand"
+    },
+    {
+      "id": "metal_stand_7_1",
+      "node": "metal_stand_7_1",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "rook",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.474571,
+        1.537,
+        -3.657406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "metal_stand_7_0"
+    },
+    {
+      "id": "metal_stand_7_2",
+      "node": "metal_stand_7_2",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "rook",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.474571,
+        1.628,
+        -3.657406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "metal_stand_7_1"
+    },
+    {
+      "id": "castings_0",
+      "node": "castings_0",
+      "asset": "coast.bell",
+      "kind": "fixture",
+      "owner": "rook",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.161,
+        2.23,
+        -3.666
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.253718,
+          0.0
+        ],
+        "size_m": [
+          0.276,
+          0.507436,
+          0.276
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "castings_0_tongue",
+      "node": "castings_0_tongue",
+      "asset": "coast.clapper",
+      "kind": "fixture",
+      "owner": "rook",
+      "material": "iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.161,
+        2.298,
+        -3.666
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "mount",
+      "bounds": {
+        "center_m": [
+          -0.0,
+          -0.075489,
+          0.0
+        ],
+        "size_m": [
+          0.076,
+          0.150978,
+          0.065818
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "castings_0",
+      "notes": "Swing about local X within 16 degrees either side of rest."
+    },
+    {
+      "id": "castings_1",
+      "node": "castings_1",
+      "asset": "coast.bell",
+      "kind": "fixture",
+      "owner": "rook",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.491,
+        2.23,
+        -3.666
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.253718,
+          0.0
+        ],
+        "size_m": [
+          0.276,
+          0.507436,
+          0.276
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "castings_1_tongue",
+      "node": "castings_1_tongue",
+      "asset": "coast.clapper",
+      "kind": "fixture",
+      "owner": "rook",
+      "material": "iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.491,
+        2.298,
+        -3.666
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "mount",
+      "bounds": {
+        "center_m": [
+          0.0,
+          -0.075489,
+          0.0
+        ],
+        "size_m": [
+          0.076,
+          0.150978,
+          0.065818
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "castings_1",
+      "notes": "Swing about local X within 16 degrees either side of rest."
+    },
+    {
+      "id": "castings_2",
+      "node": "castings_2",
+      "asset": "coast.bell",
+      "kind": "fixture",
+      "owner": "rook",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.821,
+        2.23,
+        -3.666
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.253718,
+          0.0
+        ],
+        "size_m": [
+          0.276,
+          0.507436,
+          0.276
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "castings_2_tongue",
+      "node": "castings_2_tongue",
+      "asset": "coast.clapper",
+      "kind": "fixture",
+      "owner": "rook",
+      "material": "iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.821,
+        2.298,
+        -3.666
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "mount",
+      "bounds": {
+        "center_m": [
+          0.0,
+          -0.075489,
+          0.0
+        ],
+        "size_m": [
+          0.076,
+          0.150978,
+          0.065818
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "castings_2",
+      "notes": "Swing about local X within 16 degrees either side of rest."
+    },
+    {
+      "id": "castings_3",
+      "node": "castings_3",
+      "asset": "coast.bell",
+      "kind": "fixture",
+      "owner": "rook",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.151,
+        2.23,
+        -3.666
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.253718,
+          0.0
+        ],
+        "size_m": [
+          0.276,
+          0.507436,
+          0.276
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "castings_3_tongue",
+      "node": "castings_3_tongue",
+      "asset": "coast.clapper",
+      "kind": "fixture",
+      "owner": "rook",
+      "material": "iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.151,
+        2.298,
+        -3.666
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "mount",
+      "bounds": {
+        "center_m": [
+          0.0,
+          -0.075489,
+          0.0
+        ],
+        "size_m": [
+          0.076,
+          0.150978,
+          0.065818
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "castings_3",
+      "notes": "Swing about local X within 16 degrees either side of rest."
+    },
+    {
+      "id": "castings_4",
+      "node": "castings_4",
+      "asset": "coast.bell",
+      "kind": "fixture",
+      "owner": "rook",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.481,
+        2.23,
+        -3.666
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.253718,
+          0.0
+        ],
+        "size_m": [
+          0.276,
+          0.507436,
+          0.276
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "castings_4_tongue",
+      "node": "castings_4_tongue",
+      "asset": "coast.clapper",
+      "kind": "fixture",
+      "owner": "rook",
+      "material": "iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.481,
+        2.298,
+        -3.666
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "mount",
+      "bounds": {
+        "center_m": [
+          0.0,
+          -0.075489,
+          0.0
+        ],
+        "size_m": [
+          0.076,
+          0.150978,
+          0.065818
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "castings_4",
+      "notes": "Swing about local X within 16 degrees either side of rest."
+    },
+    {
+      "id": "cargo_sheet_0",
+      "node": "cargo_sheet_0",
+      "asset": "coast.posted_notice",
+      "kind": "loose",
+      "owner": "rook",
+      "material": "paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.492,
+        1.578,
+        -3.6435
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2465,
+          0.0
+        ],
+        "size_m": [
+          0.339,
+          0.493,
+          0.084
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2465,
+        0.0
+      ],
+      "notes": "Decorative marks. No quest or writing binding."
+    },
+    {
+      "id": "cargo_sheet_1",
+      "node": "cargo_sheet_1",
+      "asset": "coast.posted_notice",
+      "kind": "loose",
+      "owner": "rook",
+      "material": "paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.084,
+        1.578,
+        -3.6435
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2465,
+          0.0
+        ],
+        "size_m": [
+          0.339,
+          0.493,
+          0.084
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2465,
+        0.0
+      ],
+      "notes": "Decorative marks. No quest or writing binding."
+    },
+    {
+      "id": "cargo_sheet_2",
+      "node": "cargo_sheet_2",
+      "asset": "coast.posted_notice",
+      "kind": "loose",
+      "owner": "rook",
+      "material": "paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.676,
+        1.578,
+        -3.6435
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2465,
+          0.0
+        ],
+        "size_m": [
+          0.339,
+          0.493,
+          0.084
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2465,
+        0.0
+      ],
+      "notes": "Decorative marks. No quest or writing binding."
+    },
+    {
+      "id": "cargo_sheet_3",
+      "node": "cargo_sheet_3",
+      "asset": "coast.posted_notice",
+      "kind": "loose",
+      "owner": "rook",
+      "material": "paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.268,
+        1.578,
+        -3.6435
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2465,
+          0.0
+        ],
+        "size_m": [
+          0.339,
+          0.493,
+          0.084
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2465,
+        0.0
+      ],
+      "notes": "Decorative marks. No quest or writing binding."
+    },
+    {
+      "id": "cargo_sheet_4",
+      "node": "cargo_sheet_4",
+      "asset": "coast.posted_notice",
+      "kind": "loose",
+      "owner": "rook",
+      "material": "paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.492,
+        2.187,
+        -3.6435
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2465,
+          0.0
+        ],
+        "size_m": [
+          0.339,
+          0.493,
+          0.084
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2465,
+        0.0
+      ],
+      "notes": "Decorative marks. No quest or writing binding."
+    },
+    {
+      "id": "cargo_sheet_5",
+      "node": "cargo_sheet_5",
+      "asset": "coast.posted_notice",
+      "kind": "loose",
+      "owner": "rook",
+      "material": "paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.084,
+        2.187,
+        -3.6435
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2465,
+          0.0
+        ],
+        "size_m": [
+          0.339,
+          0.493,
+          0.084
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2465,
+        0.0
+      ],
+      "notes": "Decorative marks. No quest or writing binding."
+    },
+    {
+      "id": "cargo_sheet_6",
+      "node": "cargo_sheet_6",
+      "asset": "coast.posted_notice",
+      "kind": "loose",
+      "owner": "rook",
+      "material": "paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.676,
+        2.187,
+        -3.6435
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2465,
+          0.0
+        ],
+        "size_m": [
+          0.339,
+          0.493,
+          0.084
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2465,
+        0.0
+      ],
+      "notes": "Decorative marks. No quest or writing binding."
+    },
+    {
+      "id": "cargo_sheet_7",
+      "node": "cargo_sheet_7",
+      "asset": "coast.posted_notice",
+      "kind": "loose",
+      "owner": "rook",
+      "material": "paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.268,
+        2.187,
+        -3.6435
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2465,
+          0.0
+        ],
+        "size_m": [
+          0.339,
+          0.493,
+          0.084
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2465,
+        0.0
+      ],
+      "notes": "Decorative marks. No quest or writing binding."
+    }
+  ]
+}

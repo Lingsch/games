@@ -1,0 +1,1295 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "anchor": "gullD",
+  "cell": "vale",
+  "objects": [
+    {
+      "id": "ridge_marker",
+      "node": "ridge_marker",
+      "asset": "coast.weather_vane",
+      "kind": "fixture",
+      "owner": "tolly",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        4.5701,
+        -1.93
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "mount",
+      "bounds": {
+        "center_m": [
+          0.033369,
+          0.068894,
+          0.000239
+        ],
+        "size_m": [
+          1.184738,
+          0.437572,
+          0.179523
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Full local Y turn. Retain post on removal."
+    },
+    {
+      "id": "stern_mark",
+      "node": "stern_mark",
+      "asset": "coast.rear_badge",
+      "kind": "fixture",
+      "owner": "tolly",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.993598,
+        -2.73662
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.497403,
+          0.0
+        ],
+        "size_m": [
+          1.046,
+          0.994805,
+          0.92224
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "west",
+      "node": "west",
+      "asset": "coast.trestle",
+      "kind": "fixture",
+      "owner": "tolly",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.046,
+        0.107,
+        3.61
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.402,
+          0.0
+        ],
+        "size_m": [
+          1.663,
+          0.804,
+          0.766
+        ]
+      },
+      "collision": "solid",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Fixed work bay. Reuse the supplied low frontage proxy."
+    },
+    {
+      "id": "west_catch_0",
+      "node": "west_catch_0",
+      "asset": "coast.hung_catch",
+      "kind": "loose",
+      "owner": "tolly",
+      "material": "fish",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.5215,
+        1.359171,
+        3.381011
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.485915,
+          0.0
+        ],
+        "size_m": [
+          0.279043,
+          0.971829,
+          0.172978
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.485915,
+        0.0
+      ]
+    },
+    {
+      "id": "west_catch_1",
+      "node": "west_catch_1",
+      "asset": "coast.hung_catch",
+      "kind": "loose",
+      "owner": "tolly",
+      "material": "fish",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.2045,
+        1.359171,
+        3.381011
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.485915,
+          0.0
+        ],
+        "size_m": [
+          0.279043,
+          0.971829,
+          0.172978
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.485915,
+        0.0
+      ]
+    },
+    {
+      "id": "west_catch_2",
+      "node": "west_catch_2",
+      "asset": "coast.hung_catch",
+      "kind": "loose",
+      "owner": "tolly",
+      "material": "fish",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.8875,
+        1.359171,
+        3.381011
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.485915,
+          0.0
+        ],
+        "size_m": [
+          0.279043,
+          0.971829,
+          0.172978
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.485915,
+        0.0
+      ]
+    },
+    {
+      "id": "west_catch_3",
+      "node": "west_catch_3",
+      "asset": "coast.hung_catch",
+      "kind": "loose",
+      "owner": "tolly",
+      "material": "fish",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.5705,
+        1.359171,
+        3.381011
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.485915,
+          0.0
+        ],
+        "size_m": [
+          0.279043,
+          0.971829,
+          0.172978
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.485915,
+        0.0
+      ]
+    },
+    {
+      "id": "west_stock_1",
+      "node": "west_stock_1",
+      "asset": "coast.bottle",
+      "kind": "loose",
+      "owner": "tolly",
+      "material": "glass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.507,
+        0.906,
+        3.61
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2095,
+          0.0
+        ],
+        "size_m": [
+          0.208,
+          0.419,
+          0.212
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2095,
+        0.0
+      ],
+      "support": "west",
+      "notes": "Empty. Stopper lifts out. Limit fill to shoulder at 0.22 m."
+    },
+    {
+      "id": "west_stock_1_cork",
+      "node": "west_stock_1_cork",
+      "asset": "coast.stopper",
+      "kind": "loose",
+      "owner": "tolly",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.507,
+        1.277,
+        3.61
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0465,
+          0.0
+        ],
+        "size_m": [
+          0.086,
+          0.093,
+          0.086
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0465,
+        0.0
+      ],
+      "support": "west_stock_1"
+    },
+    {
+      "id": "west_stock_2",
+      "node": "west_stock_2",
+      "asset": "coast.bottle",
+      "kind": "loose",
+      "owner": "tolly",
+      "material": "glass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.046,
+        0.906,
+        3.61
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2095,
+          0.0
+        ],
+        "size_m": [
+          0.208,
+          0.419,
+          0.212
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2095,
+        0.0
+      ],
+      "support": "west",
+      "notes": "Empty. Stopper lifts out. Limit fill to shoulder at 0.22 m."
+    },
+    {
+      "id": "west_stock_2_cork",
+      "node": "west_stock_2_cork",
+      "asset": "coast.stopper",
+      "kind": "loose",
+      "owner": "tolly",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.046,
+        1.277,
+        3.61
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0465,
+          0.0
+        ],
+        "size_m": [
+          0.086,
+          0.093,
+          0.086
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0465,
+        0.0
+      ],
+      "support": "west_stock_2"
+    },
+    {
+      "id": "west_stock_3",
+      "node": "west_stock_3",
+      "asset": "coast.bottle",
+      "kind": "loose",
+      "owner": "tolly",
+      "material": "glass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.585,
+        0.906,
+        3.61
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2095,
+          0.0
+        ],
+        "size_m": [
+          0.208,
+          0.419,
+          0.212
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2095,
+        0.0
+      ],
+      "support": "west",
+      "notes": "Empty. Stopper lifts out. Limit fill to shoulder at 0.22 m."
+    },
+    {
+      "id": "west_stock_3_cork",
+      "node": "west_stock_3_cork",
+      "asset": "coast.stopper",
+      "kind": "loose",
+      "owner": "tolly",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.585,
+        1.277,
+        3.61
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0465,
+          0.0
+        ],
+        "size_m": [
+          0.086,
+          0.093,
+          0.086
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0465,
+        0.0
+      ],
+      "support": "west_stock_3"
+    },
+    {
+      "id": "west_basket_0",
+      "node": "west_basket_0",
+      "asset": "coast.willow_basket",
+      "kind": "loose",
+      "owner": "tolly",
+      "material": "willow",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.344,
+        0.387,
+        3.61
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.24323,
+          0.0
+        ],
+        "size_m": [
+          0.484,
+          0.48646,
+          0.484
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.24323,
+        0.0
+      ],
+      "support": "west",
+      "notes": "Open top. Query bounds only."
+    },
+    {
+      "id": "west_basket_2",
+      "node": "west_basket_2",
+      "asset": "coast.willow_basket",
+      "kind": "loose",
+      "owner": "tolly",
+      "material": "willow",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.748,
+        0.387,
+        3.61
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.24323,
+          0.0
+        ],
+        "size_m": [
+          0.484,
+          0.48646,
+          0.484
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.24323,
+        0.0
+      ],
+      "support": "west",
+      "notes": "Open top. Query bounds only."
+    },
+    {
+      "id": "east",
+      "node": "east",
+      "asset": "coast.trestle",
+      "kind": "fixture",
+      "owner": "tolly",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.046,
+        0.107,
+        3.61
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.402,
+          0.0
+        ],
+        "size_m": [
+          1.663,
+          0.804,
+          0.766
+        ]
+      },
+      "collision": "solid",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Fixed work bay. Reuse the supplied low frontage proxy."
+    },
+    {
+      "id": "east_catch_0",
+      "node": "east_catch_0",
+      "asset": "coast.hung_catch",
+      "kind": "loose",
+      "owner": "tolly",
+      "material": "fish",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.5705,
+        1.359171,
+        3.381011
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.485915,
+          0.0
+        ],
+        "size_m": [
+          0.279043,
+          0.971829,
+          0.172978
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.485915,
+        0.0
+      ]
+    },
+    {
+      "id": "east_catch_1",
+      "node": "east_catch_1",
+      "asset": "coast.hung_catch",
+      "kind": "loose",
+      "owner": "tolly",
+      "material": "fish",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.8875,
+        1.359171,
+        3.381011
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.485915,
+          0.0
+        ],
+        "size_m": [
+          0.279043,
+          0.971829,
+          0.172978
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.485915,
+        0.0
+      ]
+    },
+    {
+      "id": "east_catch_2",
+      "node": "east_catch_2",
+      "asset": "coast.hung_catch",
+      "kind": "loose",
+      "owner": "tolly",
+      "material": "fish",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.2045,
+        1.359171,
+        3.381011
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.485915,
+          0.0
+        ],
+        "size_m": [
+          0.279043,
+          0.971829,
+          0.172978
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.485915,
+        0.0
+      ]
+    },
+    {
+      "id": "east_catch_3",
+      "node": "east_catch_3",
+      "asset": "coast.hung_catch",
+      "kind": "loose",
+      "owner": "tolly",
+      "material": "fish",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.5215,
+        1.359171,
+        3.381011
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.485915,
+          0.0
+        ],
+        "size_m": [
+          0.279043,
+          0.971829,
+          0.172978
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.485915,
+        0.0
+      ]
+    },
+    {
+      "id": "east_stock_1",
+      "node": "east_stock_1",
+      "asset": "coast.sealed_parcel",
+      "kind": "loose",
+      "owner": "tolly",
+      "material": "wood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.585,
+        0.902,
+        3.61575
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.138,
+          0.0
+        ],
+        "size_m": [
+          0.354,
+          0.276,
+          0.3765
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.138,
+        0.0
+      ],
+      "support": "east"
+    },
+    {
+      "id": "east_stock_2",
+      "node": "east_stock_2",
+      "asset": "coast.sealed_parcel",
+      "kind": "loose",
+      "owner": "tolly",
+      "material": "wood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.046,
+        0.902,
+        3.61575
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.138,
+          0.0
+        ],
+        "size_m": [
+          0.354,
+          0.276,
+          0.3765
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.138,
+        0.0
+      ],
+      "support": "east"
+    },
+    {
+      "id": "east_stock_3",
+      "node": "east_stock_3",
+      "asset": "coast.sealed_parcel",
+      "kind": "loose",
+      "owner": "tolly",
+      "material": "wood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.507,
+        0.902,
+        3.61575
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.138,
+          0.0
+        ],
+        "size_m": [
+          0.354,
+          0.276,
+          0.3765
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.138,
+        0.0
+      ],
+      "support": "east"
+    },
+    {
+      "id": "east_basket_0",
+      "node": "east_basket_0",
+      "asset": "coast.willow_basket",
+      "kind": "loose",
+      "owner": "tolly",
+      "material": "willow",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.748,
+        0.387,
+        3.61
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.24323,
+          0.0
+        ],
+        "size_m": [
+          0.484,
+          0.48646,
+          0.484
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.24323,
+        0.0
+      ],
+      "support": "east",
+      "notes": "Open top. Query bounds only."
+    },
+    {
+      "id": "east_basket_2",
+      "node": "east_basket_2",
+      "asset": "coast.willow_basket",
+      "kind": "loose",
+      "owner": "tolly",
+      "material": "willow",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.344,
+        0.387,
+        3.61
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.24323,
+          0.0
+        ],
+        "size_m": [
+          0.484,
+          0.48646,
+          0.484
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.24323,
+        0.0
+      ],
+      "support": "east",
+      "notes": "Open top. Query bounds only."
+    },
+    {
+      "id": "left_lamp",
+      "node": "left_lamp",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "tolly",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.363,
+        2.543,
+        3.29
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.36864,
+          0.730266,
+          0.36864
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "left_lamp_glow",
+      "node": "left_lamp_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "tolly",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.363,
+        2.639,
+        3.29
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.277344,
+          0.31,
+          0.277344
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "left_lamp",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "right_lamp",
+      "node": "right_lamp",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "tolly",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.363,
+        2.543,
+        3.29
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.36864,
+          0.730266,
+          0.36864
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "right_lamp_glow",
+      "node": "right_lamp_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "tolly",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.363,
+        2.639,
+        3.29
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.277344,
+          0.31,
+          0.277344
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "right_lamp",
+      "notes": "Remove emission together with its point light when extinguished."
+    }
+  ]
+}

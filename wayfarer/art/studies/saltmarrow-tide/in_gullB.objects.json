@@ -1,0 +1,1142 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "room",
+  "anchor": "gullB",
+  "cell": "in_gullB",
+  "objects": [
+    {
+      "id": "entry_leaf",
+      "node": "entry_leaf",
+      "asset": "building.door",
+      "kind": "fixture",
+      "owner": "ness",
+      "material": "wood",
+      "actions": [
+        "open"
+      ],
+      "position_m": [
+        -0.777,
+        0.0,
+        3.287
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "hinge",
+      "bounds": {
+        "center_m": [
+          0.777,
+          1.132,
+          -0.101903
+        ],
+        "size_m": [
+          1.563,
+          2.264,
+          0.320806
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "in_gullB.exit"
+      },
+      "notes": "Local +Y, 0 to +90 degrees inward. Maintain the game exit trigger and 1.56 m sweep."
+    },
+    {
+      "id": "mat",
+      "node": "mat",
+      "asset": "coast.threshold_mat",
+      "kind": "loose",
+      "owner": "ness",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.008,
+        2.875
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          0.0
+        ],
+        "size_m": [
+          1.924,
+          0.033,
+          1.253
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        0.0
+      ]
+    },
+    {
+      "id": "firelight_0",
+      "node": "firelight_0",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "ness",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.281,
+        2.116,
+        -2.726
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.36352,
+          0.730266,
+          0.36352
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "firelight_0_glow",
+      "node": "firelight_0_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "ness",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.281,
+        2.212,
+        -2.726
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.273492,
+          0.31,
+          0.273492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "firelight_0",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "firelight_2",
+      "node": "firelight_2",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "ness",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.281,
+        2.116,
+        -2.726
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.36352,
+          0.730266,
+          0.36352
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "firelight_2_glow",
+      "node": "firelight_2_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "ness",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.281,
+        2.212,
+        -2.726
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.273492,
+          0.31,
+          0.273492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "firelight_2",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "hearth_tile",
+      "node": "hearth_tile",
+      "asset": "coast.emblem",
+      "kind": "fixture",
+      "owner": "ness",
+      "material": "ceramic",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        1.6285,
+        -2.466135
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.6805,
+          0.0
+        ],
+        "size_m": [
+          1.338,
+          1.361,
+          0.355731
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "votive_0",
+      "node": "votive_0",
+      "asset": "coast.candle",
+      "kind": "loose",
+      "owner": "ness",
+      "material": "wax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.849,
+        1.586,
+        -2.561
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1395,
+          0.0
+        ],
+        "size_m": [
+          0.195918,
+          0.279,
+          0.206
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1395,
+        0.0
+      ]
+    },
+    {
+      "id": "votive_0_flame",
+      "node": "votive_0_flame",
+      "asset": "coast.flame",
+      "kind": "fixture",
+      "owner": "ness",
+      "material": "light",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -0.849,
+        1.828039,
+        -2.561
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.081961,
+          0.0
+        ],
+        "size_m": [
+          0.074,
+          0.163922,
+          0.064086
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "votive_0",
+      "notes": "Hide flame only when unlit. Wick stays."
+    },
+    {
+      "id": "votive_2",
+      "node": "votive_2",
+      "asset": "coast.candle",
+      "kind": "loose",
+      "owner": "ness",
+      "material": "wax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.849,
+        1.586,
+        -2.561
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1885,
+          0.0
+        ],
+        "size_m": [
+          0.195918,
+          0.377,
+          0.206
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1885,
+        0.0
+      ]
+    },
+    {
+      "id": "votive_2_flame",
+      "node": "votive_2_flame",
+      "asset": "coast.flame",
+      "kind": "fixture",
+      "owner": "ness",
+      "material": "light",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.849,
+        1.926039,
+        -2.561
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.081961,
+          0.0
+        ],
+        "size_m": [
+          0.074,
+          0.163922,
+          0.064086
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "votive_2",
+      "notes": "Hide flame only when unlit. Wick stays."
+    },
+    {
+      "id": "dinner_mat",
+      "node": "dinner_mat",
+      "asset": "coast.compass_rug",
+      "kind": "loose",
+      "owner": "ness",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.419,
+        0.011,
+        0.462
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.018,
+          0.0
+        ],
+        "size_m": [
+          2.826,
+          0.036,
+          2.826
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.018,
+        0.0
+      ]
+    },
+    {
+      "id": "bedside",
+      "node": "bedside",
+      "asset": "coast.runner",
+      "kind": "loose",
+      "owner": "ness",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.958,
+        0.008,
+        -1.51
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          0.0
+        ],
+        "size_m": [
+          0.924,
+          0.033,
+          2.861
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        0.0
+      ]
+    },
+    {
+      "id": "netting",
+      "node": "netting",
+      "asset": "coast.weighted_net",
+      "kind": "loose",
+      "owner": "ness",
+      "material": "fiber",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.573,
+        1.600035,
+        -3.103
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.616962,
+          0.0
+        ],
+        "size_m": [
+          1.726,
+          1.233925,
+          0.090067
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.616962,
+        0.0
+      ],
+      "notes": "Headrope, sewn corks and lead line move together."
+    },
+    {
+      "id": "samples",
+      "node": "samples",
+      "asset": "coast.wall_shelf",
+      "kind": "fixture",
+      "owner": "ness",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.564,
+        1.096,
+        -3.141
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.198,
+          0.0
+        ],
+        "size_m": [
+          1.939,
+          0.396,
+          0.414
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "samples_1",
+      "node": "samples_1",
+      "asset": "coast.rope_coil",
+      "kind": "loose",
+      "owner": "ness",
+      "material": "hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.7884,
+        1.499885,
+        -3.15278
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.077115,
+          0.0
+        ],
+        "size_m": [
+          0.343063,
+          0.15423,
+          0.34356
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.077115,
+        0.0
+      ],
+      "support": "samples"
+    },
+    {
+      "id": "samples_2",
+      "node": "samples_2",
+      "asset": "coast.rope_coil",
+      "kind": "loose",
+      "owner": "ness",
+      "material": "hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.1762,
+        1.499885,
+        -3.15278
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.077115,
+          0.0
+        ],
+        "size_m": [
+          0.343064,
+          0.15423,
+          0.34356
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.077115,
+        0.0
+      ],
+      "support": "samples"
+    },
+    {
+      "id": "samples_3",
+      "node": "samples_3",
+      "asset": "coast.rope_coil",
+      "kind": "loose",
+      "owner": "ness",
+      "material": "hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.564,
+        1.499885,
+        -3.15278
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.077115,
+          0.0
+        ],
+        "size_m": [
+          0.343064,
+          0.15423,
+          0.34356
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.077115,
+        0.0
+      ],
+      "support": "samples"
+    },
+    {
+      "id": "samples_4",
+      "node": "samples_4",
+      "asset": "coast.rope_coil",
+      "kind": "loose",
+      "owner": "ness",
+      "material": "hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.9518,
+        1.499885,
+        -3.15278
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.077115,
+          0.0
+        ],
+        "size_m": [
+          0.343064,
+          0.15423,
+          0.34356
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.077115,
+        0.0
+      ],
+      "support": "samples"
+    },
+    {
+      "id": "samples_5",
+      "node": "samples_5",
+      "asset": "coast.rope_coil",
+      "kind": "loose",
+      "owner": "ness",
+      "material": "hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.3396,
+        1.499885,
+        -3.15278
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.077115,
+          0.0
+        ],
+        "size_m": [
+          0.343064,
+          0.15423,
+          0.34356
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.077115,
+        0.0
+      ],
+      "support": "samples"
+    },
+    {
+      "id": "spares",
+      "node": "spares",
+      "asset": "coast.wall_shelf",
+      "kind": "fixture",
+      "owner": "ness",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.564,
+        1.842,
+        -3.141
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.198,
+          0.0
+        ],
+        "size_m": [
+          1.939,
+          0.396,
+          0.414
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "spares_1",
+      "node": "spares_1",
+      "asset": "coast.cork_float",
+      "kind": "loose",
+      "owner": "ness",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.7884,
+        2.238,
+        -3.152625
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.23996,
+          0.0
+        ],
+        "size_m": [
+          0.316,
+          0.47992,
+          0.31525
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.23996,
+        0.0
+      ],
+      "support": "spares"
+    },
+    {
+      "id": "spares_2",
+      "node": "spares_2",
+      "asset": "coast.cork_float",
+      "kind": "loose",
+      "owner": "ness",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.1762,
+        2.238,
+        -3.152625
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.23996,
+          0.0
+        ],
+        "size_m": [
+          0.316,
+          0.47992,
+          0.31525
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.23996,
+        0.0
+      ],
+      "support": "spares"
+    },
+    {
+      "id": "spares_3",
+      "node": "spares_3",
+      "asset": "coast.cork_float",
+      "kind": "loose",
+      "owner": "ness",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.564,
+        2.238,
+        -3.152625
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.23996,
+          0.0
+        ],
+        "size_m": [
+          0.316,
+          0.47992,
+          0.31525
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.23996,
+        0.0
+      ],
+      "support": "spares"
+    },
+    {
+      "id": "spares_4",
+      "node": "spares_4",
+      "asset": "coast.cork_float",
+      "kind": "loose",
+      "owner": "ness",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.9518,
+        2.238,
+        -3.152625
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.23996,
+          0.0
+        ],
+        "size_m": [
+          0.316,
+          0.47992,
+          0.31525
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.23996,
+        0.0
+      ],
+      "support": "spares"
+    },
+    {
+      "id": "spares_5",
+      "node": "spares_5",
+      "asset": "coast.cork_float",
+      "kind": "loose",
+      "owner": "ness",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.3396,
+        2.238,
+        -3.152625
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.23996,
+          0.0
+        ],
+        "size_m": [
+          0.316,
+          0.47992,
+          0.31525
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.23996,
+        0.0
+      ],
+      "support": "spares"
+    }
+  ]
+}

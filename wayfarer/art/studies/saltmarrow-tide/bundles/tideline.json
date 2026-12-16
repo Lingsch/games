@@ -1,0 +1,434 @@
+{
+  "tideline/far/bramA.glb": {
+    "placements": 34,
+    "triangles": 3367,
+    "draws": 1,
+    "bytes": 128432,
+    "sha256": "016b9d91443ef872b2889870e6c605f81955f3bf0cd62470dff7190f527511f0",
+    "archive": "tideline-01.zip"
+  },
+  "tideline/far/bramB.glb": {
+    "placements": 22,
+    "triangles": 3080,
+    "draws": 1,
+    "bytes": 118620,
+    "sha256": "a833cba201ec6df971a6408714e8e66f5193fd69c58fc2b71b26c1ee75f9153d",
+    "archive": "tideline-01.zip"
+  },
+  "tideline/far/bwA.glb": {
+    "placements": 25,
+    "triangles": 3483,
+    "draws": 1,
+    "bytes": 129696,
+    "sha256": "1a0843df8f44ce66504ff36b3bc8ac940604e919d481d5f59781196995ada511",
+    "archive": "tideline-01.zip"
+  },
+  "tideline/far/bwB.glb": {
+    "placements": 20,
+    "triangles": 2536,
+    "draws": 1,
+    "bytes": 101892,
+    "sha256": "66f79246f1798ee22239da93b7835d35d8f4b28a44c35a1c2fe9b8976c13ed41",
+    "archive": "tideline-01.zip"
+  },
+  "tideline/far/bwC.glb": {
+    "placements": 22,
+    "triangles": 3240,
+    "draws": 1,
+    "bytes": 123744,
+    "sha256": "4b7d7fcd6dbaad1f2c88b51324159e0a2d98d0cea7b04bb975a6c278f000d11d",
+    "archive": "tideline-01.zip"
+  },
+  "tideline/far/cragA.glb": {
+    "placements": 22,
+    "triangles": 2840,
+    "draws": 1,
+    "bytes": 108668,
+    "sha256": "c7d10d310b6044ae6e16117efc702ba7ee112b92e82fdf305f6d850677d9be95",
+    "archive": "tideline-01.zip"
+  },
+  "tideline/far/cragB.glb": {
+    "placements": 27,
+    "triangles": 2301,
+    "draws": 1,
+    "bytes": 89068,
+    "sha256": "76489f3de444059e786e319f38ded13fde8d883b4a4bd1b64fe1b9f02db38968",
+    "archive": "tideline-01.zip"
+  },
+  "tideline/far/cragC.glb": {
+    "placements": 27,
+    "triangles": 3593,
+    "draws": 1,
+    "bytes": 142956,
+    "sha256": "3646a785ef30eaee4bb2f7fbddf90c8bc05d807e714a39638e4f50d056996d49",
+    "archive": "tideline-01.zip"
+  },
+  "tideline/far/gullA.glb": {
+    "placements": 23,
+    "triangles": 3368,
+    "draws": 1,
+    "bytes": 132312,
+    "sha256": "e641d3e124cf96220458945baec62d05663c7541df31b1b75c9dbe69d9f2fc9f",
+    "archive": "tideline-01.zip"
+  },
+  "tideline/far/gullB.glb": {
+    "placements": 23,
+    "triangles": 3566,
+    "draws": 1,
+    "bytes": 138168,
+    "sha256": "4213fb9f30845ceed66da6b5dfe93dcfd207d35dbcbc98ea1176840209a39b56",
+    "archive": "tideline-01.zip"
+  },
+  "tideline/far/gullC.glb": {
+    "placements": 25,
+    "triangles": 3400,
+    "draws": 1,
+    "bytes": 131164,
+    "sha256": "98111661bb46aab96bd710fc1c752551cdc04415979fb2c859b5bd8e798505a3",
+    "archive": "tideline-01.zip"
+  },
+  "tideline/far/gullD.glb": {
+    "placements": 29,
+    "triangles": 3164,
+    "draws": 1,
+    "bytes": 126652,
+    "sha256": "521bf5f4ff01c1d8ea3e19ee7be877c4cc22626998a788c6ecfb218d33ce29b0",
+    "archive": "tideline-01.zip"
+  },
+  "tideline/far/lkeeper.glb": {
+    "placements": 25,
+    "triangles": 3300,
+    "draws": 1,
+    "bytes": 113336,
+    "sha256": "b4f7b90cb85fa9946afd028e1eff60e2a908834474b925c1dedd1ce8fdcfa7ae",
+    "archive": "tideline-01.zip"
+  },
+  "tideline/far/sadmiralty.glb": {
+    "placements": 6,
+    "triangles": 1632,
+    "draws": 1,
+    "bytes": 59240,
+    "sha256": "b489c7d56cef0a0f8658c5f6976c1b82611246dca9c0066566634eaea3708272",
+    "archive": "tideline-01.zip"
+  },
+  "tideline/far/schandler.glb": {
+    "placements": 6,
+    "triangles": 1280,
+    "draws": 1,
+    "bytes": 45988,
+    "sha256": "d5185d5d0dc9c64c6ea8febcb8cba79b05a55588c1fb87b3eff63a5363721a00",
+    "archive": "tideline-01.zip"
+  },
+  "tideline/far/schapel.glb": {
+    "placements": 6,
+    "triangles": 1748,
+    "draws": 1,
+    "bytes": 70208,
+    "sha256": "1dd1ec658200e7a19ad10717710bed61d479df81713ae1787ebaf3a1fd5b03af",
+    "archive": "tideline-01.zip"
+  },
+  "tideline/far/scompany.glb": {
+    "placements": 6,
+    "triangles": 1696,
+    "draws": 1,
+    "bytes": 58888,
+    "sha256": "04ef3e6e77da7aa17eae5d35ed2d5ad4208d874ff1522c063c8b1cb5e80f795b",
+    "archive": "tideline-01.zip"
+  },
+  "tideline/far/sforge.glb": {
+    "placements": 6,
+    "triangles": 1952,
+    "draws": 1,
+    "bytes": 64456,
+    "sha256": "8183b54716c800093c3dbeab1975d81896a292de0676dbc59a91deac40a2e1b1",
+    "archive": "tideline-01.zip"
+  },
+  "tideline/far/shome.glb": {
+    "placements": 6,
+    "triangles": 1956,
+    "draws": 1,
+    "bytes": 77052,
+    "sha256": "2f4c78c4e9e541d9dd8c28453343aff02a8276e2f49c0cc7b4001830e74dccdb",
+    "archive": "tideline-01.zip"
+  },
+  "tideline/far/shouseA.glb": {
+    "placements": 6,
+    "triangles": 1796,
+    "draws": 1,
+    "bytes": 69372,
+    "sha256": "9b300d26c1bc015f2001eff79fd5b2496ab750d8d7406345a092b1527e006c68",
+    "archive": "tideline-01.zip"
+  },
+  "tideline/far/shouseB.glb": {
+    "placements": 6,
+    "triangles": 1956,
+    "draws": 1,
+    "bytes": 79836,
+    "sha256": "b6ed0b5ab9411a57ca3ad7d1b8b53a32901627349a3816a1726b47530d5e60f9",
+    "archive": "tideline-01.zip"
+  },
+  "tideline/far/shouseC.glb": {
+    "placements": 7,
+    "triangles": 1750,
+    "draws": 1,
+    "bytes": 67328,
+    "sha256": "22e1e61cff7573b09e2cc9d35a2968fda7ff8c81ebbe55dbe0bb399d2c77f51a",
+    "archive": "tideline-01.zip"
+  },
+  "tideline/far/shouseD.glb": {
+    "placements": 6,
+    "triangles": 1956,
+    "draws": 1,
+    "bytes": 80412,
+    "sha256": "ec4a9c4d41e51c8d007d65635a3ed65f821a1ab7148b969dc8fd11cbb260a2c4",
+    "archive": "tideline-01.zip"
+  },
+  "tideline/far/squiet.glb": {
+    "placements": 6,
+    "triangles": 2036,
+    "draws": 1,
+    "bytes": 79212,
+    "sha256": "63590640783889c132ace1951b2c1069fc9ce3a230826426360f818e8ba26154",
+    "archive": "tideline-01.zip"
+  },
+  "tideline/far/srose.glb": {
+    "placements": 7,
+    "triangles": 1910,
+    "draws": 1,
+    "bytes": 74400,
+    "sha256": "a8d2ccdb69199b5b176a61609cbdad4079dc4cc43cc39ba30597c9eac13790ee",
+    "archive": "tideline-01.zip"
+  },
+  "tideline/far/ssaltcellar.glb": {
+    "placements": 6,
+    "triangles": 1280,
+    "draws": 1,
+    "bytes": 43976,
+    "sha256": "994097063b83680f2959a623c45d9ae8ca7fc42f751e619a52c8db9ee3064439",
+    "archive": "tideline-01.zip"
+  },
+  "tideline/far/swrights.glb": {
+    "placements": 6,
+    "triangles": 1956,
+    "draws": 1,
+    "bytes": 76768,
+    "sha256": "2ffb19ce9abe30be5e1a3eaa0c932a15838d404143d7b5af409828cdf1b9d04b",
+    "archive": "tideline-01.zip"
+  },
+  "tideline/near/bramA.glb": {
+    "placements": 34,
+    "triangles": 15068,
+    "draws": 1,
+    "bytes": 650864,
+    "sha256": "5d30be393f66f6b9479531dac4ee9094ec4cfbf77e638e5f705181bfd794566a",
+    "archive": "tideline-01.zip"
+  },
+  "tideline/near/bramB.glb": {
+    "placements": 22,
+    "triangles": 14938,
+    "draws": 1,
+    "bytes": 637660,
+    "sha256": "fac4ba5bdfc6a4b0d0a4eb4d917e367eb5f510958e6e2f43c9f600bfe904b938",
+    "archive": "tideline-02.zip"
+  },
+  "tideline/near/bwA.glb": {
+    "placements": 25,
+    "triangles": 14201,
+    "draws": 1,
+    "bytes": 589780,
+    "sha256": "8303c0b43b18b65afa33c0ef49c3074e20e26ed2104f998c5d5e73411212ad2a",
+    "archive": "tideline-02.zip"
+  },
+  "tideline/near/bwB.glb": {
+    "placements": 20,
+    "triangles": 15244,
+    "draws": 1,
+    "bytes": 663056,
+    "sha256": "c5cb1efd56cf9f8fdb1bb52689d79bbc3b063c18fb6c40aef626a3758b10c926",
+    "archive": "tideline-02.zip"
+  },
+  "tideline/near/bwC.glb": {
+    "placements": 22,
+    "triangles": 14498,
+    "draws": 1,
+    "bytes": 610376,
+    "sha256": "b680cc8847ad93c8e11803c31c281dda9d1d797ce0c7d20b4348c0c0df7bfae6",
+    "archive": "tideline-02.zip"
+  },
+  "tideline/near/cragA.glb": {
+    "placements": 22,
+    "triangles": 15124,
+    "draws": 1,
+    "bytes": 638684,
+    "sha256": "24f09e6281e7410b63b348a572cb293de36fe4e91aa2975e752adf56a14c4b33",
+    "archive": "tideline-02.zip"
+  },
+  "tideline/near/cragB.glb": {
+    "placements": 27,
+    "triangles": 12260,
+    "draws": 1,
+    "bytes": 529212,
+    "sha256": "62c222a84d4283f7bc167221e0cf22f15ce6d929d940d31ecc51a582e65ec9d9",
+    "archive": "tideline-02.zip"
+  },
+  "tideline/near/cragC.glb": {
+    "placements": 27,
+    "triangles": 14181,
+    "draws": 1,
+    "bytes": 601908,
+    "sha256": "e5d77bb152e26b8f0c65d4d7b7e70243b181a5ea39dd21e487070a1976ee9b39",
+    "archive": "tideline-03.zip"
+  },
+  "tideline/near/gullA.glb": {
+    "placements": 23,
+    "triangles": 15518,
+    "draws": 1,
+    "bytes": 659728,
+    "sha256": "1b3ed6a8f37720e8bac886bfa6c101018a223f0b798b32d205e5ebdd7983f408",
+    "archive": "tideline-03.zip"
+  },
+  "tideline/near/gullB.glb": {
+    "placements": 23,
+    "triangles": 15976,
+    "draws": 1,
+    "bytes": 679752,
+    "sha256": "758d9e748e2b5f5d572ab4c1f6d3b3393de9d383fbe65339fb9ced5e0ee029a3",
+    "archive": "tideline-03.zip"
+  },
+  "tideline/near/gullC.glb": {
+    "placements": 25,
+    "triangles": 16471,
+    "draws": 1,
+    "bytes": 694140,
+    "sha256": "23791afb06cf95592be93a97f313796a670c8e8ca8c69f2f8079a522d58edbbf",
+    "archive": "tideline-03.zip"
+  },
+  "tideline/near/gullD.glb": {
+    "placements": 29,
+    "triangles": 12896,
+    "draws": 1,
+    "bytes": 544488,
+    "sha256": "8a26caa9faf13033e1331e08cbe330bcebf3ad97fbe0ac85c00d7e3057be031d",
+    "archive": "tideline-03.zip"
+  },
+  "tideline/near/lkeeper.glb": {
+    "placements": 25,
+    "triangles": 16046,
+    "draws": 1,
+    "bytes": 663220,
+    "sha256": "2a35391943be40d59dfb2faca6a73e0a464a40f7bbbc0aa3a596317782d010b7",
+    "archive": "tideline-04.zip"
+  },
+  "tideline/near/sadmiralty.glb": {
+    "placements": 6,
+    "triangles": 5718,
+    "draws": 1,
+    "bytes": 226688,
+    "sha256": "1bfaa65eda93deaa413e3228ae748be59e196446ea7095b85cdd0216be6ccda7",
+    "archive": "tideline-04.zip"
+  },
+  "tideline/near/schandler.glb": {
+    "placements": 6,
+    "triangles": 4732,
+    "draws": 1,
+    "bytes": 190112,
+    "sha256": "71ed50d47b780438346061928648d5a9dbff86427462901f3b6aa37ee5c16169",
+    "archive": "tideline-04.zip"
+  },
+  "tideline/near/schapel.glb": {
+    "placements": 6,
+    "triangles": 5580,
+    "draws": 1,
+    "bytes": 234720,
+    "sha256": "ac96afbed6df4675005e4b13a04d624c10b27c63a5432d016f111599b0a4710b",
+    "archive": "tideline-04.zip"
+  },
+  "tideline/near/scompany.glb": {
+    "placements": 6,
+    "triangles": 6368,
+    "draws": 1,
+    "bytes": 252636,
+    "sha256": "e11f7716429149f1162f317e2d9283edf5b7931698c6d780e5824d80723a0e71",
+    "archive": "tideline-04.zip"
+  },
+  "tideline/near/sforge.glb": {
+    "placements": 6,
+    "triangles": 6676,
+    "draws": 1,
+    "bytes": 256208,
+    "sha256": "cb5122987d043c74ba4b27d0d72511e8f0582c7b7ed1f9a2c337717fd5c54ce9",
+    "archive": "tideline-04.zip"
+  },
+  "tideline/near/shome.glb": {
+    "placements": 6,
+    "triangles": 6098,
+    "draws": 1,
+    "bytes": 250852,
+    "sha256": "fc1e0495342d74a292eca7aea664dfb9964712b54ead43184ac1e11f13a1ff4c",
+    "archive": "tideline-04.zip"
+  },
+  "tideline/near/shouseA.glb": {
+    "placements": 6,
+    "triangles": 6016,
+    "draws": 1,
+    "bytes": 244792,
+    "sha256": "132a8b8e0ccbe443cf560d335978e036359f89b9db1b33f67561be0ef7ba6ad3",
+    "archive": "tideline-04.zip"
+  },
+  "tideline/near/shouseB.glb": {
+    "placements": 6,
+    "triangles": 6184,
+    "draws": 1,
+    "bytes": 259784,
+    "sha256": "e56fc6184d0410ed2f1fba918b1155e6473089799bc44578ceb3671d6305914d",
+    "archive": "tideline-04.zip"
+  },
+  "tideline/near/shouseC.glb": {
+    "placements": 7,
+    "triangles": 5738,
+    "draws": 1,
+    "bytes": 234184,
+    "sha256": "16d4bae88461ac39cfd0b895c8df83bcf05aee850f7e919f4142265c31e86d2e",
+    "archive": "tideline-04.zip"
+  },
+  "tideline/near/shouseD.glb": {
+    "placements": 6,
+    "triangles": 6642,
+    "draws": 1,
+    "bytes": 282884,
+    "sha256": "bfd738f4fbd201487439b9e9083e1d65614a8133edc8e0d24a3931cc4f470876",
+    "archive": "tideline-04.zip"
+  },
+  "tideline/near/squiet.glb": {
+    "placements": 6,
+    "triangles": 6134,
+    "draws": 1,
+    "bytes": 247980,
+    "sha256": "2e6984cac8d60cbb45ec7c1df5e28aa63daeb7082f058b27bd08b3b2996f70fb",
+    "archive": "tideline-04.zip"
+  },
+  "tideline/near/srose.glb": {
+    "placements": 7,
+    "triangles": 5951,
+    "draws": 1,
+    "bytes": 243004,
+    "sha256": "e136a62331bd69d921cb5c5dddf398f172df38db450b57507d63a0b8a0930199",
+    "archive": "tideline-04.zip"
+  },
+  "tideline/near/ssaltcellar.glb": {
+    "placements": 6,
+    "triangles": 4608,
+    "draws": 1,
+    "bytes": 181976,
+    "sha256": "16e51bf211c909c12fdf41231fd1727c7894007868e1cf458b0fbddb192dd395",
+    "archive": "tideline-05.zip"
+  },
+  "tideline/near/swrights.glb": {
+    "placements": 6,
+    "triangles": 5986,
+    "draws": 1,
+    "bytes": 245860,
+    "sha256": "aa819d0a2b4a35dae68d9ca1c81cc202a65d865c7b7765f3dc29477b0e85db30",
+    "archive": "tideline-05.zip"
+  }
+}

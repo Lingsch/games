@@ -1,0 +1,250 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "anchor": "swrights",
+  "cell": "vale",
+  "objects": [
+    {
+      "id": "crest_west",
+      "node": "crest_west",
+      "asset": "coast.weather_vane",
+      "kind": "fixture",
+      "owner": "wright",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        9.6102,
+        -3.4475
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "mount",
+      "bounds": {
+        "center_m": [
+          0.033369,
+          0.159554,
+          0.000239
+        ],
+        "size_m": [
+          1.184738,
+          0.618892,
+          0.179523
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Full local Y turn. Retain post on removal."
+    },
+    {
+      "id": "stern_sunset",
+      "node": "stern_sunset",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "wright",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -5.09,
+        1.628,
+        -4.621
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.31232,
+          0.730266,
+          0.31232
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "stern_sunset_glow",
+      "node": "stern_sunset_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "wright",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -5.09,
+        1.724,
+        -4.621
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.234972,
+          0.31,
+          0.234972
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "stern_sunset",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "stern_dawn",
+      "node": "stern_dawn",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "wright",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        5.09,
+        1.628,
+        -4.621
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.31232,
+          0.730266,
+          0.31232
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "stern_dawn_glow",
+      "node": "stern_dawn_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "wright",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        5.09,
+        1.724,
+        -4.621
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.234972,
+          0.31,
+          0.234972
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "stern_dawn",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "stern_mark",
+      "node": "stern_mark",
+      "asset": "coast.rear_badge",
+      "kind": "fixture",
+      "owner": "wright",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        1.172597,
+        -4.213887
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.497403,
+          0.0
+        ],
+        "size_m": [
+          1.046,
+          0.994805,
+          0.876773
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    }
+  ]
+}

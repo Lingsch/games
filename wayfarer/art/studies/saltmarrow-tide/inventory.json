@@ -1,0 +1,7238 @@
+{
+  "sites": {
+    "sadmiralty": {
+      "key": "sadmiralty",
+      "name": "The Admiralty",
+      "origin": [
+        0,
+        3.0800000476837157,
+        -1030,
+        0
+      ],
+      "shell": [
+        14,
+        10,
+        null,
+        2
+      ],
+      "door": {
+        "kind": "door",
+        "x": 0,
+        "y": 3.200000047683716,
+        "z": -1024.55,
+        "owner": "admiral",
+        "to": "in_sadmiralty",
+        "name": "The Admiralty",
+        "lock": 0,
+        "lockId": "d_sadmiralty",
+        "r": 1.9
+      },
+      "owner": "admiral",
+      "kind": "watch",
+      "size": [
+        12,
+        9
+      ],
+      "objects": [
+        {
+          "kind": "seat",
+          "x": -4,
+          "y": 0,
+          "z": -3.76,
+          "name": "Chair",
+          "r": 1.2
+        },
+        {
+          "kind": "item",
+          "x": -4.17,
+          "y": 0.84,
+          "z": -3.12,
+          "id": "in_sadmiralty_i1",
+          "owner": "watch",
+          "item": "b_gilt",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -3.83,
+          "y": 0.84,
+          "z": -3,
+          "id": "in_sadmiralty_i2",
+          "owner": "watch",
+          "item": "x_quill",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -0.6,
+          "y": 1,
+          "z": -4,
+          "id": "in_sadmiralty_i3",
+          "owner": "watch",
+          "item": "w_sword_iron",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 0,
+          "y": 1,
+          "z": -4,
+          "id": "in_sadmiralty_i4",
+          "owner": "watch",
+          "item": "w_spear_iron",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 0.6,
+          "y": 1,
+          "z": -4,
+          "id": "in_sadmiralty_i5",
+          "owner": "watch",
+          "item": "sh_watch",
+          "r": 1.5
+        },
+        {
+          "kind": "celldoor",
+          "x": 4,
+          "y": 0,
+          "z": -0.5,
+          "name": "Cell Door",
+          "lock": 3,
+          "lockId": "d_cell",
+          "r": 1.6
+        },
+        {
+          "kind": "container",
+          "x": -3.35,
+          "y": 0,
+          "z": 3.3,
+          "cid": "evidence",
+          "owner": "admiral",
+          "name": "Evidence Chest",
+          "lock": 3,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -2.4,
+          "y": 0,
+          "z": -4.1,
+          "cid": "in_sadmiralty_c1",
+          "owner": "admiral",
+          "name": "Drawers",
+          "lock": 2,
+          "r": 1.7
+        },
+        {
+          "kind": "bed",
+          "x": -5.2,
+          "y": 0,
+          "z": 0.6,
+          "owner": "watch",
+          "name": "Bed",
+          "r": 1.8
+        },
+        {
+          "kind": "bed",
+          "x": -5.2,
+          "y": 0,
+          "z": 2.9,
+          "owner": "watch",
+          "name": "Bed",
+          "r": 1.8
+        },
+        {
+          "kind": "door",
+          "x": 0,
+          "y": 0,
+          "z": 4.1,
+          "to": "vale",
+          "name": "Leave",
+          "r": 1.7
+        }
+      ],
+      "stock": [
+        {
+          "kind": "item",
+          "x": -4.17,
+          "y": 0.84,
+          "z": -3.12,
+          "id": "in_sadmiralty_i1",
+          "owner": "watch",
+          "item": "b_gilt",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -3.83,
+          "y": 0.84,
+          "z": -3,
+          "id": "in_sadmiralty_i2",
+          "owner": "watch",
+          "item": "x_quill",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -0.6,
+          "y": 1,
+          "z": -4,
+          "id": "in_sadmiralty_i3",
+          "owner": "watch",
+          "item": "w_sword_iron",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 0,
+          "y": 1,
+          "z": -4,
+          "id": "in_sadmiralty_i4",
+          "owner": "watch",
+          "item": "w_spear_iron",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 0.6,
+          "y": 1,
+          "z": -4,
+          "id": "in_sadmiralty_i5",
+          "owner": "watch",
+          "item": "sh_watch",
+          "r": 1.5
+        }
+      ],
+      "spots": {
+        "bar": {
+          "x": -4,
+          "z": -3.8
+        },
+        "cell": {
+          "x": 4.2,
+          "z": -2.1
+        },
+        "cellOut": {
+          "x": 4,
+          "z": 1
+        },
+        "in": {
+          "x": 0,
+          "z": 2.9
+        }
+      },
+      "fires": [],
+      "pots": []
+    },
+    "ssaltcellar": {
+      "key": "ssaltcellar",
+      "name": "The Salt Cellar",
+      "origin": [
+        -32,
+        4.7800000953674315,
+        -1005,
+        1.5707963267948966
+      ],
+      "shell": [
+        12,
+        9,
+        null,
+        2
+      ],
+      "door": {
+        "kind": "door",
+        "x": -27.05,
+        "y": 4.900000095367432,
+        "z": -1005,
+        "owner": "brina",
+        "to": "in_ssaltcellar",
+        "name": "The Salt Cellar",
+        "lock": 0,
+        "lockId": "d_ssaltcellar",
+        "r": 1.9,
+        "hours": [
+          6,
+          26
+        ]
+      },
+      "owner": "brina",
+      "kind": "inn",
+      "size": [
+        14,
+        11
+      ],
+      "objects": [
+        {
+          "kind": "container",
+          "x": -2,
+          "y": 0,
+          "z": -5.1,
+          "cid": "in_ssaltcellar_c1",
+          "owner": "brina",
+          "name": "Cupboard",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "item",
+          "x": -4.28,
+          "y": 1.1,
+          "z": -3.22,
+          "id": "in_ssaltcellar_i1",
+          "owner": "brina",
+          "item": "f_ale",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -3.94,
+          "y": 1.1,
+          "z": -3.1,
+          "id": "in_ssaltcellar_i2",
+          "owner": "brina",
+          "item": "f_ale",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -3.6,
+          "y": 1.1,
+          "z": -2.98,
+          "id": "in_ssaltcellar_i3",
+          "owner": "brina",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -3.2600000000000002,
+          "y": 1.1,
+          "z": -3.22,
+          "id": "in_ssaltcellar_i4",
+          "owner": "brina",
+          "item": "f_bread",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -2.92,
+          "y": 1.1,
+          "z": -3.1,
+          "id": "in_ssaltcellar_i5",
+          "owner": "brina",
+          "item": "f_pie",
+          "r": 1.5
+        },
+        {
+          "kind": "station",
+          "x": 5.3,
+          "y": 0,
+          "z": -1,
+          "st": "cook",
+          "name": "Inn Hearth",
+          "r": 1.8
+        },
+        {
+          "kind": "item",
+          "x": -0.67,
+          "y": 0.84,
+          "z": -0.12,
+          "id": "in_ssaltcellar_i7",
+          "owner": "brina",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -0.32999999999999996,
+          "y": 0.84,
+          "z": 0,
+          "id": "in_ssaltcellar_i8",
+          "owner": "brina",
+          "item": "x_plate",
+          "r": 1.5
+        },
+        {
+          "kind": "seat",
+          "x": -1.5,
+          "y": 0,
+          "z": 0,
+          "name": "Stool",
+          "r": 1.1
+        },
+        {
+          "kind": "seat",
+          "x": 0.5,
+          "y": 0,
+          "z": 0,
+          "name": "Stool",
+          "r": 1.1
+        },
+        {
+          "kind": "seat",
+          "x": -0.5,
+          "y": 0,
+          "z": -0.9,
+          "name": "Stool",
+          "r": 1.1
+        },
+        {
+          "kind": "item",
+          "x": 2.43,
+          "y": 0.84,
+          "z": 2.48,
+          "id": "in_ssaltcellar_i12",
+          "owner": "brina",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 2.77,
+          "y": 0.84,
+          "z": 2.6,
+          "id": "in_ssaltcellar_i13",
+          "owner": "brina",
+          "item": "f_ale",
+          "r": 1.5
+        },
+        {
+          "kind": "seat",
+          "x": 1.6,
+          "y": 0,
+          "z": 2.6,
+          "name": "Stool",
+          "r": 1.1
+        },
+        {
+          "kind": "seat",
+          "x": 3.6,
+          "y": 0,
+          "z": 2.6,
+          "name": "Stool",
+          "r": 1.1
+        },
+        {
+          "kind": "seat",
+          "x": 2.6,
+          "y": 0,
+          "z": 1.7000000000000002,
+          "name": "Stool",
+          "r": 1.1
+        },
+        {
+          "kind": "item",
+          "x": -3.57,
+          "y": 0.84,
+          "z": 2.48,
+          "id": "in_ssaltcellar_i17",
+          "owner": "brina",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -3.23,
+          "y": 0.84,
+          "z": 2.6,
+          "id": "in_ssaltcellar_i18",
+          "owner": "brina",
+          "item": "x_plate",
+          "r": 1.5
+        },
+        {
+          "kind": "seat",
+          "x": -4.4,
+          "y": 0,
+          "z": 2.6,
+          "name": "Stool",
+          "r": 1.1
+        },
+        {
+          "kind": "seat",
+          "x": -2.4,
+          "y": 0,
+          "z": 2.6,
+          "name": "Stool",
+          "r": 1.1
+        },
+        {
+          "kind": "seat",
+          "x": -3.4,
+          "y": 0,
+          "z": 1.7000000000000002,
+          "name": "Stool",
+          "r": 1.1
+        },
+        {
+          "kind": "item",
+          "x": 2.83,
+          "y": 0.84,
+          "z": -3.12,
+          "id": "in_ssaltcellar_i22",
+          "owner": "brina",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 3.17,
+          "y": 0.84,
+          "z": -3,
+          "id": "in_ssaltcellar_i23",
+          "owner": "brina",
+          "item": "f_ale",
+          "r": 1.5
+        },
+        {
+          "kind": "seat",
+          "x": 2,
+          "y": 0,
+          "z": -3,
+          "name": "Stool",
+          "r": 1.1
+        },
+        {
+          "kind": "seat",
+          "x": 4,
+          "y": 0,
+          "z": -3,
+          "name": "Stool",
+          "r": 1.1
+        },
+        {
+          "kind": "seat",
+          "x": 3,
+          "y": 0,
+          "z": -3.9,
+          "name": "Stool",
+          "r": 1.1
+        },
+        {
+          "kind": "item",
+          "x": -0.5,
+          "y": 0.84,
+          "z": 0.3,
+          "id": "bryndice",
+          "owner": "bryn",
+          "item": "x_dice",
+          "r": 1.5
+        },
+        {
+          "kind": "bed",
+          "x": 6,
+          "y": 0,
+          "z": -4.1,
+          "owner": "brina",
+          "name": "Rented Bed",
+          "r": 1.8
+        },
+        {
+          "kind": "bed",
+          "x": 4.3,
+          "y": 0,
+          "z": -4.1,
+          "owner": "brina",
+          "name": "Rented Bed",
+          "r": 1.8
+        },
+        {
+          "kind": "bed",
+          "x": 2.6,
+          "y": 0,
+          "z": -4.1,
+          "owner": "brina",
+          "name": "Rented Bed",
+          "r": 1.8
+        },
+        {
+          "kind": "container",
+          "x": -6.3,
+          "y": 0,
+          "z": -1.9,
+          "cid": "in_ssaltcellar_c2",
+          "owner": "brina",
+          "name": "Innkeeper's Chest",
+          "lock": 2,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": 1,
+          "y": 0,
+          "z": -4.9,
+          "cid": "home_inn",
+          "name": "Your Chest",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "door",
+          "x": 0,
+          "y": 0,
+          "z": 5.1,
+          "to": "vale",
+          "name": "Leave",
+          "r": 1.7
+        }
+      ],
+      "stock": [
+        {
+          "kind": "item",
+          "x": -4.28,
+          "y": 1.1,
+          "z": -3.22,
+          "id": "in_ssaltcellar_i1",
+          "owner": "brina",
+          "item": "f_ale",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -3.94,
+          "y": 1.1,
+          "z": -3.1,
+          "id": "in_ssaltcellar_i2",
+          "owner": "brina",
+          "item": "f_ale",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -3.6,
+          "y": 1.1,
+          "z": -2.98,
+          "id": "in_ssaltcellar_i3",
+          "owner": "brina",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -3.2600000000000002,
+          "y": 1.1,
+          "z": -3.22,
+          "id": "in_ssaltcellar_i4",
+          "owner": "brina",
+          "item": "f_bread",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -2.92,
+          "y": 1.1,
+          "z": -3.1,
+          "id": "in_ssaltcellar_i5",
+          "owner": "brina",
+          "item": "f_pie",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -0.67,
+          "y": 0.84,
+          "z": -0.12,
+          "id": "in_ssaltcellar_i7",
+          "owner": "brina",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -0.32999999999999996,
+          "y": 0.84,
+          "z": 0,
+          "id": "in_ssaltcellar_i8",
+          "owner": "brina",
+          "item": "x_plate",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 2.43,
+          "y": 0.84,
+          "z": 2.48,
+          "id": "in_ssaltcellar_i12",
+          "owner": "brina",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 2.77,
+          "y": 0.84,
+          "z": 2.6,
+          "id": "in_ssaltcellar_i13",
+          "owner": "brina",
+          "item": "f_ale",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -3.57,
+          "y": 0.84,
+          "z": 2.48,
+          "id": "in_ssaltcellar_i17",
+          "owner": "brina",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -3.23,
+          "y": 0.84,
+          "z": 2.6,
+          "id": "in_ssaltcellar_i18",
+          "owner": "brina",
+          "item": "x_plate",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 2.83,
+          "y": 0.84,
+          "z": -3.12,
+          "id": "in_ssaltcellar_i22",
+          "owner": "brina",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 3.17,
+          "y": 0.84,
+          "z": -3,
+          "id": "in_ssaltcellar_i23",
+          "owner": "brina",
+          "item": "f_ale",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -0.5,
+          "y": 0.84,
+          "z": 0.3,
+          "id": "bryndice",
+          "owner": "bryn",
+          "item": "x_dice",
+          "r": 1.5
+        }
+      ],
+      "spots": {
+        "bar": {
+          "x": -3.6,
+          "z": -4
+        },
+        "in": {
+          "x": 0,
+          "z": 3.9
+        }
+      },
+      "fires": [
+        {
+          "x": 6,
+          "y": 0.8,
+          "z": -1
+        }
+      ],
+      "pots": []
+    },
+    "schandler": {
+      "key": "schandler",
+      "name": "Tamsin's Chandlery",
+      "origin": [
+        20,
+        3.0800000476837157,
+        -1026,
+        0
+      ],
+      "shell": [
+        10,
+        8,
+        null,
+        null
+      ],
+      "door": {
+        "kind": "door",
+        "x": 20,
+        "y": 3.200000047683716,
+        "z": -1021.55,
+        "owner": "tamsin",
+        "to": "in_schandler",
+        "name": "Tamsin's Chandlery",
+        "lock": 0,
+        "lockId": "d_schandler",
+        "r": 1.9,
+        "hours": [
+          8,
+          19
+        ]
+      },
+      "owner": "tamsin",
+      "kind": "store",
+      "size": [
+        10,
+        8
+      ],
+      "objects": [
+        {
+          "kind": "item",
+          "x": -4,
+          "y": 0.52,
+          "z": -3.7,
+          "id": "in_schandler_i0",
+          "owner": "tamsin",
+          "item": "p_heal",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -3.6,
+          "y": 1.12,
+          "z": -3.7,
+          "id": "in_schandler_i1",
+          "owner": "tamsin",
+          "item": "p_mana",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -3.2,
+          "y": 0.52,
+          "z": -3.7,
+          "id": "in_schandler_i2",
+          "owner": "tamsin",
+          "item": "p_stam",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -0.7999999999999998,
+          "y": 0.52,
+          "z": -3.7,
+          "id": "in_schandler_i3",
+          "owner": "tamsin",
+          "item": "torch",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -0.3999999999999998,
+          "y": 1.12,
+          "z": -3.7,
+          "id": "in_schandler_i4",
+          "owner": "tamsin",
+          "item": "lockpick",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 2.220446049250313e-16,
+          "y": 0.52,
+          "z": -3.7,
+          "id": "in_schandler_i5",
+          "owner": "tamsin",
+          "item": "f_cheese",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 2.4000000000000004,
+          "y": 0.52,
+          "z": -3.7,
+          "id": "in_schandler_i6",
+          "owner": "tamsin",
+          "item": "x_candle",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 2.8000000000000003,
+          "y": 1.12,
+          "z": -3.7,
+          "id": "in_schandler_i7",
+          "owner": "tamsin",
+          "item": "b_bestiary",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 3.2,
+          "y": 0.52,
+          "z": -3.7,
+          "id": "in_schandler_i8",
+          "owner": "tamsin",
+          "item": "p_night",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -0.51,
+          "y": 1.1,
+          "z": -1.12,
+          "id": "in_schandler_i9",
+          "owner": "tamsin",
+          "item": "f_bread",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -0.17,
+          "y": 1.1,
+          "z": -1,
+          "id": "in_schandler_i10",
+          "owner": "tamsin",
+          "item": "f_apple",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 0.17,
+          "y": 1.1,
+          "z": -0.88,
+          "id": "in_schandler_i11",
+          "owner": "tamsin",
+          "item": "lantern",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 0.51,
+          "y": 1.1,
+          "z": -1.12,
+          "id": "in_schandler_i12",
+          "owner": "tamsin",
+          "item": "sb_speech",
+          "r": 1.5
+        },
+        {
+          "kind": "container",
+          "x": 4.2,
+          "y": 0,
+          "z": -2.8,
+          "cid": "in_schandler_c1",
+          "owner": "tamsin",
+          "name": "Odda's Lockbox",
+          "lock": 3,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -4.3,
+          "y": 0,
+          "z": -0.55,
+          "cid": "in_schandler_c2",
+          "owner": "tamsin",
+          "name": "Crate",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -4.3,
+          "y": 0,
+          "z": 0.55,
+          "cid": "in_schandler_c3",
+          "owner": "tamsin",
+          "name": "Barrel",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": 4.3,
+          "y": 0,
+          "z": 2.4,
+          "cid": "in_schandler_c4",
+          "owner": "tamsin",
+          "name": "Crate",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": 4.2,
+          "y": 0,
+          "z": 3.3,
+          "cid": "in_schandler_c5",
+          "owner": "tamsin",
+          "name": "Sack",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "bed",
+          "x": -4.1,
+          "y": 0,
+          "z": 2.5,
+          "owner": "tamsin",
+          "name": "Bed",
+          "r": 1.8
+        },
+        {
+          "kind": "door",
+          "x": 0,
+          "y": 0,
+          "z": 3.6,
+          "to": "vale",
+          "name": "Leave",
+          "r": 1.7
+        }
+      ],
+      "stock": [
+        {
+          "kind": "item",
+          "x": -4,
+          "y": 0.52,
+          "z": -3.7,
+          "id": "in_schandler_i0",
+          "owner": "tamsin",
+          "item": "p_heal",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -3.6,
+          "y": 1.12,
+          "z": -3.7,
+          "id": "in_schandler_i1",
+          "owner": "tamsin",
+          "item": "p_mana",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -3.2,
+          "y": 0.52,
+          "z": -3.7,
+          "id": "in_schandler_i2",
+          "owner": "tamsin",
+          "item": "p_stam",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -0.7999999999999998,
+          "y": 0.52,
+          "z": -3.7,
+          "id": "in_schandler_i3",
+          "owner": "tamsin",
+          "item": "torch",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -0.3999999999999998,
+          "y": 1.12,
+          "z": -3.7,
+          "id": "in_schandler_i4",
+          "owner": "tamsin",
+          "item": "lockpick",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 2.220446049250313e-16,
+          "y": 0.52,
+          "z": -3.7,
+          "id": "in_schandler_i5",
+          "owner": "tamsin",
+          "item": "f_cheese",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 2.4000000000000004,
+          "y": 0.52,
+          "z": -3.7,
+          "id": "in_schandler_i6",
+          "owner": "tamsin",
+          "item": "x_candle",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 2.8000000000000003,
+          "y": 1.12,
+          "z": -3.7,
+          "id": "in_schandler_i7",
+          "owner": "tamsin",
+          "item": "b_bestiary",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 3.2,
+          "y": 0.52,
+          "z": -3.7,
+          "id": "in_schandler_i8",
+          "owner": "tamsin",
+          "item": "p_night",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -0.51,
+          "y": 1.1,
+          "z": -1.12,
+          "id": "in_schandler_i9",
+          "owner": "tamsin",
+          "item": "f_bread",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -0.17,
+          "y": 1.1,
+          "z": -1,
+          "id": "in_schandler_i10",
+          "owner": "tamsin",
+          "item": "f_apple",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 0.17,
+          "y": 1.1,
+          "z": -0.88,
+          "id": "in_schandler_i11",
+          "owner": "tamsin",
+          "item": "lantern",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 0.51,
+          "y": 1.1,
+          "z": -1.12,
+          "id": "in_schandler_i12",
+          "owner": "tamsin",
+          "item": "sb_speech",
+          "r": 1.5
+        }
+      ],
+      "spots": {
+        "bar": {
+          "x": 0,
+          "z": -2
+        },
+        "in": {
+          "x": 0,
+          "z": 2.4
+        }
+      },
+      "fires": [],
+      "pots": []
+    },
+    "sforge": {
+      "key": "sforge",
+      "name": "The Anchor Forge",
+      "origin": [
+        -36,
+        6.479999904632568,
+        -976,
+        1.5707963267948966
+      ],
+      "shell": [
+        9,
+        7,
+        null,
+        null
+      ],
+      "door": {
+        "kind": "door",
+        "x": -32.05,
+        "y": 6.599999904632568,
+        "z": -976,
+        "owner": "gorm",
+        "to": "in_sforge",
+        "name": "The Anchor Forge",
+        "lock": 0,
+        "lockId": "d_sforge",
+        "r": 1.9,
+        "hours": [
+          7,
+          20
+        ]
+      },
+      "owner": "gorm",
+      "kind": "smithy",
+      "size": [
+        9,
+        8
+      ],
+      "objects": [
+        {
+          "kind": "station",
+          "x": -0.8999999999999999,
+          "y": 0,
+          "z": -0.7999999999999998,
+          "owner": "gorm",
+          "st": "smith",
+          "name": "Anvil",
+          "r": 1.9
+        },
+        {
+          "kind": "item",
+          "x": 2.5,
+          "y": 1,
+          "z": -3.5,
+          "id": "in_sforge_i1",
+          "owner": "gorm",
+          "item": "w_sword_iron",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 3.1,
+          "y": 1,
+          "z": -3.5,
+          "id": "in_sforge_i2",
+          "owner": "gorm",
+          "item": "w_axe_iron",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 3.7,
+          "y": 1,
+          "z": -3.5,
+          "id": "in_sforge_i3",
+          "owner": "gorm",
+          "item": "w_mace_iron",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.16,
+          "y": 1.1,
+          "z": 1.38,
+          "id": "in_sforge_i4",
+          "owner": "gorm",
+          "item": "w_dagger_iron",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.5,
+          "y": 1.1,
+          "z": 1.5,
+          "id": "in_sforge_i5",
+          "owner": "gorm",
+          "item": "a_helm_iron",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.84,
+          "y": 1.1,
+          "z": 1.62,
+          "id": "in_sforge_i6",
+          "owner": "gorm",
+          "item": "sb_smith",
+          "r": 1.5
+        },
+        {
+          "kind": "container",
+          "x": 3.7,
+          "y": 0,
+          "z": -1.65,
+          "cid": "in_sforge_c1",
+          "owner": "gorm",
+          "name": "Smith's Chest",
+          "lock": 2,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -3.8,
+          "y": 0,
+          "z": 2.8,
+          "cid": "in_sforge_c2",
+          "owner": "gorm",
+          "name": "Crate",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -3.8,
+          "y": 0,
+          "z": 1.6,
+          "cid": "in_sforge_c3",
+          "owner": "gorm",
+          "name": "Barrel",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "bed",
+          "x": 3.6,
+          "y": 0,
+          "z": 2.5,
+          "owner": "gorm",
+          "name": "Bed",
+          "r": 1.8
+        },
+        {
+          "kind": "door",
+          "x": 0,
+          "y": 0,
+          "z": 3.6,
+          "to": "vale",
+          "name": "Leave",
+          "r": 1.7
+        }
+      ],
+      "stock": [
+        {
+          "kind": "item",
+          "x": 2.5,
+          "y": 1,
+          "z": -3.5,
+          "id": "in_sforge_i1",
+          "owner": "gorm",
+          "item": "w_sword_iron",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 3.1,
+          "y": 1,
+          "z": -3.5,
+          "id": "in_sforge_i2",
+          "owner": "gorm",
+          "item": "w_axe_iron",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 3.7,
+          "y": 1,
+          "z": -3.5,
+          "id": "in_sforge_i3",
+          "owner": "gorm",
+          "item": "w_mace_iron",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.16,
+          "y": 1.1,
+          "z": 1.38,
+          "id": "in_sforge_i4",
+          "owner": "gorm",
+          "item": "w_dagger_iron",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.5,
+          "y": 1.1,
+          "z": 1.5,
+          "id": "in_sforge_i5",
+          "owner": "gorm",
+          "item": "a_helm_iron",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.84,
+          "y": 1.1,
+          "z": 1.62,
+          "id": "in_sforge_i6",
+          "owner": "gorm",
+          "item": "sb_smith",
+          "r": 1.5
+        }
+      ],
+      "spots": {
+        "bar": {
+          "x": 1.5,
+          "z": 0.6
+        },
+        "in": {
+          "x": 0,
+          "z": 2.4
+        }
+      },
+      "fires": [
+        {
+          "x": -3.1,
+          "y": 1.1,
+          "z": -2.8
+        }
+      ],
+      "pots": []
+    },
+    "schapel": {
+      "key": "schapel",
+      "name": "Chapel of the Tides",
+      "origin": [
+        32,
+        6.479999904632568,
+        -976,
+        -1.5707963267948966
+      ],
+      "shell": [
+        10,
+        12,
+        4,
+        null
+      ],
+      "door": {
+        "kind": "door",
+        "x": 25.55,
+        "y": 6.599999904632568,
+        "z": -976,
+        "owner": "oona",
+        "to": "in_schapel",
+        "name": "Chapel of the Tides",
+        "lock": 0,
+        "lockId": "d_schapel",
+        "r": 1.9,
+        "hours": [
+          6,
+          21
+        ]
+      },
+      "owner": "oona",
+      "kind": "temple",
+      "size": [
+        11,
+        15
+      ],
+      "objects": [
+        {
+          "kind": "shrine",
+          "x": 0,
+          "y": 0,
+          "z": -4.9,
+          "name": "Altar of the Four",
+          "r": 2
+        },
+        {
+          "kind": "item",
+          "x": -0.34,
+          "y": 1.12,
+          "z": -6.0200000000000005,
+          "id": "in_schapel_i1",
+          "owner": "oona",
+          "item": "x_goblet",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 0,
+          "y": 1.12,
+          "z": -5.9,
+          "id": "in_schapel_i2",
+          "owner": "oona",
+          "item": "b_law",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 0.34,
+          "y": 1.12,
+          "z": -5.78,
+          "id": "in_schapel_i3",
+          "owner": "oona",
+          "item": "x_candle",
+          "r": 1.5
+        },
+        {
+          "kind": "container",
+          "x": 3.38,
+          "y": 0,
+          "z": -6.38,
+          "cid": "in_schapel_c1",
+          "owner": "oona",
+          "name": "Alms Box",
+          "lock": 2,
+          "r": 1.7
+        },
+        {
+          "kind": "bed",
+          "x": -4.7,
+          "y": 0,
+          "z": 6,
+          "owner": "oona",
+          "name": "Bed",
+          "r": 1.8
+        },
+        {
+          "kind": "container",
+          "x": -5,
+          "y": 0,
+          "z": 3.9,
+          "cid": "in_schapel_c2",
+          "owner": "oona",
+          "name": "Cupboard",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "item",
+          "x": 4.9,
+          "y": 1.1,
+          "z": 4.5,
+          "id": "in_schapel_i7",
+          "owner": "oona",
+          "item": "sb_lamp",
+          "r": 1.5
+        },
+        {
+          "kind": "door",
+          "x": 0,
+          "y": 0,
+          "z": 7.1,
+          "to": "vale",
+          "name": "Leave",
+          "r": 1.7
+        }
+      ],
+      "stock": [
+        {
+          "kind": "item",
+          "x": -0.34,
+          "y": 1.12,
+          "z": -6.0200000000000005,
+          "id": "in_schapel_i1",
+          "owner": "oona",
+          "item": "x_goblet",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 0,
+          "y": 1.12,
+          "z": -5.9,
+          "id": "in_schapel_i2",
+          "owner": "oona",
+          "item": "b_law",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 0.34,
+          "y": 1.12,
+          "z": -5.78,
+          "id": "in_schapel_i3",
+          "owner": "oona",
+          "item": "x_candle",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 4.9,
+          "y": 1.1,
+          "z": 4.5,
+          "id": "in_schapel_i7",
+          "owner": "oona",
+          "item": "sb_lamp",
+          "r": 1.5
+        }
+      ],
+      "spots": {
+        "in": {
+          "x": 0,
+          "z": 5.9
+        }
+      },
+      "fires": [],
+      "pots": []
+    },
+    "swrights": {
+      "key": "swrights",
+      "name": "The Shipwrights' Hall",
+      "origin": [
+        -38,
+        3.1150692749023436,
+        -1040,
+        0
+      ],
+      "shell": [
+        11,
+        8,
+        null,
+        null
+      ],
+      "door": {
+        "kind": "door",
+        "x": -38,
+        "y": 3.2350692749023438,
+        "z": -1035.55,
+        "owner": "wright",
+        "to": "in_swrights",
+        "name": "The Shipwrights' Hall",
+        "lock": 0,
+        "lockId": "d_swrights",
+        "r": 1.9,
+        "hours": [
+          7,
+          19
+        ]
+      },
+      "owner": "wright",
+      "kind": "workshop",
+      "size": [
+        9,
+        8
+      ],
+      "objects": [
+        {
+          "kind": "item",
+          "x": -0.34,
+          "y": 1.1,
+          "z": 0.38,
+          "id": "in_swrights_i0",
+          "owner": "wright",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 0,
+          "y": 1.1,
+          "z": 0.5,
+          "id": "in_swrights_i1",
+          "owner": "wright",
+          "item": "lockpick",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 0.34,
+          "y": 1.1,
+          "z": 0.62,
+          "id": "in_swrights_i2",
+          "owner": "wright",
+          "item": "p_heal",
+          "r": 1.5
+        },
+        {
+          "kind": "bed",
+          "x": 3.6,
+          "y": 0,
+          "z": -2.5,
+          "owner": "wright",
+          "name": "Bed",
+          "r": 1.8
+        },
+        {
+          "kind": "station",
+          "x": -3,
+          "y": 0,
+          "z": -2.5,
+          "st": "cook",
+          "name": "Hearth",
+          "r": 1.8
+        },
+        {
+          "kind": "container",
+          "x": 3.7,
+          "y": 0,
+          "z": 2.4,
+          "cid": "in_swrights_c1",
+          "owner": "wright",
+          "name": "Chest",
+          "lock": 1,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -3.8,
+          "y": 0,
+          "z": 2.6,
+          "cid": "in_swrights_c2",
+          "owner": "wright",
+          "name": "Crate",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -3.8,
+          "y": 0,
+          "z": 1.4,
+          "cid": "in_swrights_c3",
+          "owner": "wright",
+          "name": "Barrel",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "station",
+          "x": 2.6,
+          "y": 0,
+          "z": -1.7999999999999998,
+          "st": "smith",
+          "name": "Hobb's Anvil",
+          "r": 1.8
+        },
+        {
+          "kind": "station",
+          "x": -0.7000000000000002,
+          "y": 0,
+          "z": -2.6,
+          "st": "alch",
+          "name": "Hobb's Alchemy Bench",
+          "r": 1.8
+        },
+        {
+          "kind": "station",
+          "x": 2.7,
+          "y": 0,
+          "z": 0.2,
+          "st": "rune",
+          "name": "Rune Bench",
+          "r": 1.8
+        },
+        {
+          "kind": "door",
+          "x": 0,
+          "y": 0,
+          "z": 3.6,
+          "to": "vale",
+          "name": "Leave",
+          "r": 1.7
+        }
+      ],
+      "stock": [
+        {
+          "kind": "item",
+          "x": -0.34,
+          "y": 1.1,
+          "z": 0.38,
+          "id": "in_swrights_i0",
+          "owner": "wright",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 0,
+          "y": 1.1,
+          "z": 0.5,
+          "id": "in_swrights_i1",
+          "owner": "wright",
+          "item": "lockpick",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 0.34,
+          "y": 1.1,
+          "z": 0.62,
+          "id": "in_swrights_i2",
+          "owner": "wright",
+          "item": "p_heal",
+          "r": 1.5
+        }
+      ],
+      "spots": {
+        "bar": {
+          "x": 0,
+          "z": -0.4
+        },
+        "in": {
+          "x": 0,
+          "z": 2.4
+        }
+      },
+      "fires": [
+        {
+          "x": -3,
+          "y": 0.8,
+          "z": -3.1
+        }
+      ],
+      "pots": []
+    },
+    "scompany": {
+      "key": "scompany",
+      "name": "The Iron Company Hall",
+      "origin": [
+        38,
+        3.1078175354003905,
+        -1040,
+        0
+      ],
+      "shell": [
+        10,
+        8,
+        null,
+        null
+      ],
+      "door": {
+        "kind": "door",
+        "x": 38,
+        "y": 3.2278175354003906,
+        "z": -1035.55,
+        "owner": "rook",
+        "to": "in_scompany",
+        "name": "The Iron Company Hall",
+        "lock": 0,
+        "lockId": "d_scompany",
+        "r": 1.9,
+        "hours": [
+          8,
+          22
+        ]
+      },
+      "owner": "rook",
+      "kind": "workshop",
+      "size": [
+        9,
+        8
+      ],
+      "objects": [
+        {
+          "kind": "item",
+          "x": -0.34,
+          "y": 1.1,
+          "z": 0.38,
+          "id": "in_scompany_i0",
+          "owner": "rook",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 0,
+          "y": 1.1,
+          "z": 0.5,
+          "id": "in_scompany_i1",
+          "owner": "rook",
+          "item": "lockpick",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 0.34,
+          "y": 1.1,
+          "z": 0.62,
+          "id": "in_scompany_i2",
+          "owner": "rook",
+          "item": "p_heal",
+          "r": 1.5
+        },
+        {
+          "kind": "bed",
+          "x": 3.6,
+          "y": 0,
+          "z": -2.5,
+          "owner": "rook",
+          "name": "Bed",
+          "r": 1.8
+        },
+        {
+          "kind": "station",
+          "x": -3,
+          "y": 0,
+          "z": -2.5,
+          "st": "cook",
+          "name": "Hearth",
+          "r": 1.8
+        },
+        {
+          "kind": "container",
+          "x": 3.7,
+          "y": 0,
+          "z": 2.4,
+          "cid": "in_scompany_c1",
+          "owner": "rook",
+          "name": "Chest",
+          "lock": 1,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -3.8,
+          "y": 0,
+          "z": 2.6,
+          "cid": "in_scompany_c2",
+          "owner": "rook",
+          "name": "Crate",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -3.8,
+          "y": 0,
+          "z": 1.4,
+          "cid": "in_scompany_c3",
+          "owner": "rook",
+          "name": "Barrel",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "station",
+          "x": 2.6,
+          "y": 0,
+          "z": -1.7999999999999998,
+          "st": "smith",
+          "name": "Hobb's Anvil",
+          "r": 1.8
+        },
+        {
+          "kind": "station",
+          "x": -0.7000000000000002,
+          "y": 0,
+          "z": -2.6,
+          "st": "alch",
+          "name": "Hobb's Alchemy Bench",
+          "r": 1.8
+        },
+        {
+          "kind": "station",
+          "x": 2.7,
+          "y": 0,
+          "z": 0.2,
+          "st": "rune",
+          "name": "Rune Bench",
+          "r": 1.8
+        },
+        {
+          "kind": "door",
+          "x": 0,
+          "y": 0,
+          "z": 3.6,
+          "to": "vale",
+          "name": "Leave",
+          "r": 1.7
+        }
+      ],
+      "stock": [
+        {
+          "kind": "item",
+          "x": -0.34,
+          "y": 1.1,
+          "z": 0.38,
+          "id": "in_scompany_i0",
+          "owner": "rook",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 0,
+          "y": 1.1,
+          "z": 0.5,
+          "id": "in_scompany_i1",
+          "owner": "rook",
+          "item": "lockpick",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 0.34,
+          "y": 1.1,
+          "z": 0.62,
+          "id": "in_scompany_i2",
+          "owner": "rook",
+          "item": "p_heal",
+          "r": 1.5
+        }
+      ],
+      "spots": {
+        "bar": {
+          "x": 0,
+          "z": -0.4
+        },
+        "in": {
+          "x": 0,
+          "z": 2.4
+        }
+      },
+      "fires": [
+        {
+          "x": -3,
+          "y": 0.8,
+          "z": -3.1
+        }
+      ],
+      "pots": []
+    },
+    "squiet": {
+      "key": "squiet",
+      "name": "The Quiet House",
+      "origin": [
+        -16,
+        6.479999904632568,
+        -959,
+        2.796017461694916
+      ],
+      "shell": [
+        6,
+        6,
+        null,
+        null
+      ],
+      "door": {
+        "kind": "door",
+        "x": -14.831354175153745,
+        "y": 6.599999904632568,
+        "z": -962.2460386528921,
+        "owner": "sable",
+        "to": "in_squiet",
+        "name": "The Quiet House",
+        "lock": 3,
+        "lockId": "d_squiet",
+        "r": 1.9
+      },
+      "owner": "sable",
+      "kind": "house",
+      "size": [
+        8,
+        7
+      ],
+      "objects": [
+        {
+          "kind": "station",
+          "x": 0,
+          "y": 0,
+          "z": -2,
+          "st": "cook",
+          "name": "Hearth",
+          "r": 1.8
+        },
+        {
+          "kind": "bed",
+          "x": -3.1,
+          "y": 0,
+          "z": -1.9,
+          "owner": "sable",
+          "name": "Bed",
+          "r": 1.8
+        },
+        {
+          "kind": "seat",
+          "x": 0.37999999999999984,
+          "y": 0,
+          "z": 0.4,
+          "name": "Chair",
+          "r": 1.2
+        },
+        {
+          "kind": "seat",
+          "x": 2.5,
+          "y": 0,
+          "z": 0.4,
+          "name": "Chair",
+          "r": 1.2
+        },
+        {
+          "kind": "item",
+          "x": 1.0999999999999999,
+          "y": 0.84,
+          "z": 0.28,
+          "id": "in_squiet_i4",
+          "owner": "sable",
+          "item": "f_bread",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.44,
+          "y": 0.84,
+          "z": 0.4,
+          "id": "in_squiet_i5",
+          "owner": "sable",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.78,
+          "y": 0.84,
+          "z": 0.52,
+          "id": "in_squiet_i6",
+          "owner": "sable",
+          "item": "x_plate",
+          "r": 1.5
+        },
+        {
+          "kind": "container",
+          "x": 3.5,
+          "y": 0,
+          "z": -1.9,
+          "cid": "in_squiet_c1",
+          "owner": "sable",
+          "name": "Cupboard",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -1.6,
+          "y": 0,
+          "z": -3.1,
+          "cid": "in_squiet_c2",
+          "owner": "sable",
+          "name": "Drawers",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": 3.2,
+          "y": 0,
+          "z": 2.5,
+          "cid": "in_squiet_c3",
+          "owner": "sable",
+          "name": "Chest",
+          "lock": 1,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -3.4,
+          "y": 0,
+          "z": 2.7,
+          "cid": "in_squiet_c4",
+          "owner": "sable",
+          "name": "Barrel",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "door",
+          "x": 0,
+          "y": 0,
+          "z": 3.1,
+          "to": "vale",
+          "name": "Leave",
+          "r": 1.7
+        }
+      ],
+      "stock": [
+        {
+          "kind": "item",
+          "x": 1.0999999999999999,
+          "y": 0.84,
+          "z": 0.28,
+          "id": "in_squiet_i4",
+          "owner": "sable",
+          "item": "f_bread",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.44,
+          "y": 0.84,
+          "z": 0.4,
+          "id": "in_squiet_i5",
+          "owner": "sable",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.78,
+          "y": 0.84,
+          "z": 0.52,
+          "id": "in_squiet_i6",
+          "owner": "sable",
+          "item": "x_plate",
+          "r": 1.5
+        }
+      ],
+      "spots": {
+        "in": {
+          "x": 0,
+          "z": 1.9
+        }
+      },
+      "fires": [
+        {
+          "x": 0,
+          "y": 0.8,
+          "z": -2.6
+        }
+      ],
+      "pots": [
+        {
+          "kind": "pot",
+          "x": -2.45,
+          "y": 0,
+          "z": 2.9,
+          "id": "in_squiet_pot0",
+          "owner": "sable"
+        },
+        {
+          "kind": "pot",
+          "x": 1.9,
+          "y": 0,
+          "z": 2.95,
+          "id": "in_squiet_pot1",
+          "owner": "sable"
+        }
+      ]
+    },
+    "shome": {
+      "key": "shome",
+      "name": "The Harbour House",
+      "origin": [
+        -27,
+        6.479999904632568,
+        -966,
+        2.5446900494077327
+      ],
+      "shell": [
+        8,
+        7,
+        null,
+        null
+      ],
+      "door": {
+        "kind": "door",
+        "x": -24.779770657484082,
+        "y": 6.599999904632568,
+        "z": -969.2669682683845,
+        "owner": "nobody",
+        "to": "in_shome",
+        "name": "The Harbour House",
+        "lock": 3,
+        "lockId": "d_shome",
+        "r": 1.9
+      },
+      "owner": "nobody",
+      "kind": "home",
+      "size": [
+        8,
+        7
+      ],
+      "objects": [
+        {
+          "kind": "station",
+          "x": 0,
+          "y": 0,
+          "z": -2,
+          "st": "cook",
+          "name": "Hearth",
+          "r": 1.8
+        },
+        {
+          "kind": "bed",
+          "x": -3.1,
+          "y": 0,
+          "z": -1.9,
+          "name": "Bed",
+          "r": 1.8
+        },
+        {
+          "kind": "seat",
+          "x": 0.37999999999999984,
+          "y": 0,
+          "z": 0.4,
+          "name": "Chair",
+          "r": 1.2
+        },
+        {
+          "kind": "seat",
+          "x": 2.5,
+          "y": 0,
+          "z": 0.4,
+          "name": "Chair",
+          "r": 1.2
+        },
+        {
+          "kind": "item",
+          "x": 1.27,
+          "y": 0.84,
+          "z": 0.28,
+          "id": "in_shome_i4",
+          "item": "x_candle",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.6099999999999999,
+          "y": 0.84,
+          "z": 0.4,
+          "id": "in_shome_i5",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "container",
+          "x": 3.2,
+          "y": 0,
+          "z": 2.5,
+          "cid": "home_shome",
+          "name": "Your Chest",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -1.6,
+          "y": 0,
+          "z": -3.1,
+          "cid": "home_shome_d",
+          "name": "Your Drawers",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "door",
+          "x": 0,
+          "y": 0,
+          "z": 3.1,
+          "to": "vale",
+          "name": "Leave",
+          "r": 1.7
+        }
+      ],
+      "stock": [
+        {
+          "kind": "item",
+          "x": 1.27,
+          "y": 0.84,
+          "z": 0.28,
+          "id": "in_shome_i4",
+          "item": "x_candle",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.6099999999999999,
+          "y": 0.84,
+          "z": 0.4,
+          "id": "in_shome_i5",
+          "item": "x_cup",
+          "r": 1.5
+        }
+      ],
+      "spots": {
+        "in": {
+          "x": 0,
+          "z": 1.9
+        }
+      },
+      "fires": [
+        {
+          "x": 0,
+          "y": 0.8,
+          "z": -2.6
+        }
+      ],
+      "pots": []
+    },
+    "srose": {
+      "key": "srose",
+      "name": "Rose's House",
+      "origin": [
+        19,
+        6.479999904632568,
+        -963,
+        -2.57610597594363
+      ],
+      "shell": [
+        7,
+        6,
+        null,
+        null
+      ],
+      "door": {
+        "kind": "door",
+        "x": 17.15139755732246,
+        "y": 6.599999904632568,
+        "z": -965.912931342982,
+        "owner": "rose",
+        "to": "in_srose",
+        "name": "Rose's House",
+        "lock": 1,
+        "lockId": "d_srose",
+        "r": 1.9
+      },
+      "owner": "rose",
+      "kind": "house",
+      "size": [
+        8,
+        7
+      ],
+      "objects": [
+        {
+          "kind": "station",
+          "x": 0,
+          "y": 0,
+          "z": -2,
+          "st": "cook",
+          "name": "Hearth",
+          "r": 1.8
+        },
+        {
+          "kind": "bed",
+          "x": -3.1,
+          "y": 0,
+          "z": -1.9,
+          "owner": "rose",
+          "name": "Bed",
+          "r": 1.8
+        },
+        {
+          "kind": "seat",
+          "x": 0.37999999999999984,
+          "y": 0,
+          "z": 0.4,
+          "name": "Chair",
+          "r": 1.2
+        },
+        {
+          "kind": "seat",
+          "x": 2.5,
+          "y": 0,
+          "z": 0.4,
+          "name": "Chair",
+          "r": 1.2
+        },
+        {
+          "kind": "item",
+          "x": 1.0999999999999999,
+          "y": 0.84,
+          "z": 0.28,
+          "id": "in_srose_i4",
+          "owner": "rose",
+          "item": "f_bread",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.44,
+          "y": 0.84,
+          "z": 0.4,
+          "id": "in_srose_i5",
+          "owner": "rose",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.78,
+          "y": 0.84,
+          "z": 0.52,
+          "id": "in_srose_i6",
+          "owner": "rose",
+          "item": "x_plate",
+          "r": 1.5
+        },
+        {
+          "kind": "container",
+          "x": 3.5,
+          "y": 0,
+          "z": -1.9,
+          "cid": "in_srose_c1",
+          "owner": "rose",
+          "name": "Cupboard",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -1.6,
+          "y": 0,
+          "z": -3.1,
+          "cid": "in_srose_c2",
+          "owner": "rose",
+          "name": "Drawers",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": 3.2,
+          "y": 0,
+          "z": 2.5,
+          "cid": "in_srose_c3",
+          "owner": "rose",
+          "name": "Chest",
+          "lock": 2,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -3.4,
+          "y": 0,
+          "z": 2.7,
+          "cid": "in_srose_c4",
+          "owner": "rose",
+          "name": "Barrel",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "door",
+          "x": 0,
+          "y": 0,
+          "z": 3.1,
+          "to": "vale",
+          "name": "Leave",
+          "r": 1.7
+        }
+      ],
+      "stock": [
+        {
+          "kind": "item",
+          "x": 1.0999999999999999,
+          "y": 0.84,
+          "z": 0.28,
+          "id": "in_srose_i4",
+          "owner": "rose",
+          "item": "f_bread",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.44,
+          "y": 0.84,
+          "z": 0.4,
+          "id": "in_srose_i5",
+          "owner": "rose",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.78,
+          "y": 0.84,
+          "z": 0.52,
+          "id": "in_srose_i6",
+          "owner": "rose",
+          "item": "x_plate",
+          "r": 1.5
+        }
+      ],
+      "spots": {
+        "in": {
+          "x": 0,
+          "z": 1.9
+        }
+      },
+      "fires": [
+        {
+          "x": 0,
+          "y": 0.8,
+          "z": -2.6
+        }
+      ],
+      "pots": [
+        {
+          "kind": "pot",
+          "x": -2.45,
+          "y": 0,
+          "z": 2.9,
+          "id": "in_srose_pot0",
+          "owner": "rose"
+        },
+        {
+          "kind": "pot",
+          "x": 1.9,
+          "y": 0,
+          "z": 2.95,
+          "id": "in_srose_pot1",
+          "owner": "rose"
+        }
+      ]
+    },
+    "shouseA": {
+      "key": "shouseA",
+      "name": "Netter House",
+      "origin": [
+        -84,
+        2.4799999046325683,
+        -1022,
+        3.141592653589793
+      ],
+      "shell": [
+        7,
+        6,
+        null,
+        null
+      ],
+      "door": {
+        "kind": "door",
+        "x": -84,
+        "y": 2.5999999046325684,
+        "z": -1025.45,
+        "owner": "cobb",
+        "to": "in_shouseA",
+        "name": "Netter House",
+        "lock": 1,
+        "lockId": "d_shouseA",
+        "r": 1.9
+      },
+      "owner": "cobb",
+      "kind": "house",
+      "size": [
+        8,
+        7
+      ],
+      "objects": [
+        {
+          "kind": "station",
+          "x": 0,
+          "y": 0,
+          "z": -2,
+          "st": "cook",
+          "name": "Hearth",
+          "r": 1.8
+        },
+        {
+          "kind": "bed",
+          "x": -3.1,
+          "y": 0,
+          "z": -1.9,
+          "owner": "cobb",
+          "name": "Bed",
+          "r": 1.8
+        },
+        {
+          "kind": "seat",
+          "x": 0.37999999999999984,
+          "y": 0,
+          "z": 0.4,
+          "name": "Chair",
+          "r": 1.2
+        },
+        {
+          "kind": "seat",
+          "x": 2.5,
+          "y": 0,
+          "z": 0.4,
+          "name": "Chair",
+          "r": 1.2
+        },
+        {
+          "kind": "item",
+          "x": 1.0999999999999999,
+          "y": 0.84,
+          "z": 0.28,
+          "id": "in_shouseA_i4",
+          "owner": "cobb",
+          "item": "f_bread",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.44,
+          "y": 0.84,
+          "z": 0.4,
+          "id": "in_shouseA_i5",
+          "owner": "cobb",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.78,
+          "y": 0.84,
+          "z": 0.52,
+          "id": "in_shouseA_i6",
+          "owner": "cobb",
+          "item": "x_plate",
+          "r": 1.5
+        },
+        {
+          "kind": "container",
+          "x": 3.5,
+          "y": 0,
+          "z": -1.9,
+          "cid": "in_shouseA_c1",
+          "owner": "cobb",
+          "name": "Cupboard",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -1.6,
+          "y": 0,
+          "z": -3.1,
+          "cid": "in_shouseA_c2",
+          "owner": "cobb",
+          "name": "Drawers",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": 3.2,
+          "y": 0,
+          "z": 2.5,
+          "cid": "in_shouseA_c3",
+          "owner": "cobb",
+          "name": "Chest",
+          "lock": 2,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -3.4,
+          "y": 0,
+          "z": 2.7,
+          "cid": "in_shouseA_c4",
+          "owner": "cobb",
+          "name": "Barrel",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "door",
+          "x": 0,
+          "y": 0,
+          "z": 3.1,
+          "to": "vale",
+          "name": "Leave",
+          "r": 1.7
+        }
+      ],
+      "stock": [
+        {
+          "kind": "item",
+          "x": 1.0999999999999999,
+          "y": 0.84,
+          "z": 0.28,
+          "id": "in_shouseA_i4",
+          "owner": "cobb",
+          "item": "f_bread",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.44,
+          "y": 0.84,
+          "z": 0.4,
+          "id": "in_shouseA_i5",
+          "owner": "cobb",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.78,
+          "y": 0.84,
+          "z": 0.52,
+          "id": "in_shouseA_i6",
+          "owner": "cobb",
+          "item": "x_plate",
+          "r": 1.5
+        }
+      ],
+      "spots": {
+        "in": {
+          "x": 0,
+          "z": 1.9
+        }
+      },
+      "fires": [
+        {
+          "x": 0,
+          "y": 0.8,
+          "z": -2.6
+        }
+      ],
+      "pots": [
+        {
+          "kind": "pot",
+          "x": -2.45,
+          "y": 0,
+          "z": 2.9,
+          "id": "in_shouseA_pot0",
+          "owner": "cobb"
+        },
+        {
+          "kind": "pot",
+          "x": 1.9,
+          "y": 0,
+          "z": 2.95,
+          "id": "in_shouseA_pot1",
+          "owner": "cobb"
+        }
+      ]
+    },
+    "shouseB": {
+      "key": "shouseB",
+      "name": "Gale House",
+      "origin": [
+        -100,
+        2.4799999046325683,
+        -1020,
+        3.141592653589793
+      ],
+      "shell": [
+        6.5,
+        5.5,
+        null,
+        null
+      ],
+      "door": {
+        "kind": "door",
+        "x": -100,
+        "y": 2.5999999046325684,
+        "z": -1023.2,
+        "owner": "merrin",
+        "to": "in_shouseB",
+        "name": "Gale House",
+        "lock": 1,
+        "lockId": "d_shouseB",
+        "r": 1.9
+      },
+      "owner": "merrin",
+      "kind": "house",
+      "size": [
+        8,
+        7
+      ],
+      "objects": [
+        {
+          "kind": "station",
+          "x": 0,
+          "y": 0,
+          "z": -2,
+          "st": "cook",
+          "name": "Hearth",
+          "r": 1.8
+        },
+        {
+          "kind": "bed",
+          "x": -3.1,
+          "y": 0,
+          "z": -1.9,
+          "owner": "merrin",
+          "name": "Bed",
+          "r": 1.8
+        },
+        {
+          "kind": "seat",
+          "x": 0.37999999999999984,
+          "y": 0,
+          "z": 0.4,
+          "name": "Chair",
+          "r": 1.2
+        },
+        {
+          "kind": "seat",
+          "x": 2.5,
+          "y": 0,
+          "z": 0.4,
+          "name": "Chair",
+          "r": 1.2
+        },
+        {
+          "kind": "item",
+          "x": 1.0999999999999999,
+          "y": 0.84,
+          "z": 0.28,
+          "id": "in_shouseB_i4",
+          "owner": "merrin",
+          "item": "f_bread",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.44,
+          "y": 0.84,
+          "z": 0.4,
+          "id": "in_shouseB_i5",
+          "owner": "merrin",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.78,
+          "y": 0.84,
+          "z": 0.52,
+          "id": "in_shouseB_i6",
+          "owner": "merrin",
+          "item": "x_plate",
+          "r": 1.5
+        },
+        {
+          "kind": "container",
+          "x": 3.5,
+          "y": 0,
+          "z": -1.9,
+          "cid": "in_shouseB_c1",
+          "owner": "merrin",
+          "name": "Cupboard",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -1.6,
+          "y": 0,
+          "z": -3.1,
+          "cid": "in_shouseB_c2",
+          "owner": "merrin",
+          "name": "Drawers",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": 3.2,
+          "y": 0,
+          "z": 2.5,
+          "cid": "in_shouseB_c3",
+          "owner": "merrin",
+          "name": "Chest",
+          "lock": 1,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -3.4,
+          "y": 0,
+          "z": 2.7,
+          "cid": "in_shouseB_c4",
+          "owner": "merrin",
+          "name": "Barrel",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "door",
+          "x": 0,
+          "y": 0,
+          "z": 3.1,
+          "to": "vale",
+          "name": "Leave",
+          "r": 1.7
+        }
+      ],
+      "stock": [
+        {
+          "kind": "item",
+          "x": 1.0999999999999999,
+          "y": 0.84,
+          "z": 0.28,
+          "id": "in_shouseB_i4",
+          "owner": "merrin",
+          "item": "f_bread",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.44,
+          "y": 0.84,
+          "z": 0.4,
+          "id": "in_shouseB_i5",
+          "owner": "merrin",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.78,
+          "y": 0.84,
+          "z": 0.52,
+          "id": "in_shouseB_i6",
+          "owner": "merrin",
+          "item": "x_plate",
+          "r": 1.5
+        }
+      ],
+      "spots": {
+        "in": {
+          "x": 0,
+          "z": 1.9
+        }
+      },
+      "fires": [
+        {
+          "x": 0,
+          "y": 0.8,
+          "z": -2.6
+        }
+      ],
+      "pots": [
+        {
+          "kind": "pot",
+          "x": -2.45,
+          "y": 0,
+          "z": 2.9,
+          "id": "in_shouseB_pot0",
+          "owner": "merrin"
+        },
+        {
+          "kind": "pot",
+          "x": 1.9,
+          "y": 0,
+          "z": 2.95,
+          "id": "in_shouseB_pot1",
+          "owner": "merrin"
+        }
+      ]
+    },
+    "shouseC": {
+      "key": "shouseC",
+      "name": "Salter House",
+      "origin": [
+        84,
+        2.4799999046325683,
+        -1022,
+        3.141592653589793
+      ],
+      "shell": [
+        7,
+        6,
+        null,
+        null
+      ],
+      "door": {
+        "kind": "door",
+        "x": 84,
+        "y": 2.5999999046325684,
+        "z": -1025.45,
+        "owner": "dunstan",
+        "to": "in_shouseC",
+        "name": "Salter House",
+        "lock": 1,
+        "lockId": "d_shouseC",
+        "r": 1.9
+      },
+      "owner": "dunstan",
+      "kind": "house",
+      "size": [
+        8,
+        7
+      ],
+      "objects": [
+        {
+          "kind": "station",
+          "x": 0,
+          "y": 0,
+          "z": -2,
+          "st": "cook",
+          "name": "Hearth",
+          "r": 1.8
+        },
+        {
+          "kind": "bed",
+          "x": -3.1,
+          "y": 0,
+          "z": -1.9,
+          "owner": "dunstan",
+          "name": "Bed",
+          "r": 1.8
+        },
+        {
+          "kind": "seat",
+          "x": 0.37999999999999984,
+          "y": 0,
+          "z": 0.4,
+          "name": "Chair",
+          "r": 1.2
+        },
+        {
+          "kind": "seat",
+          "x": 2.5,
+          "y": 0,
+          "z": 0.4,
+          "name": "Chair",
+          "r": 1.2
+        },
+        {
+          "kind": "item",
+          "x": 1.0999999999999999,
+          "y": 0.84,
+          "z": 0.28,
+          "id": "in_shouseC_i4",
+          "owner": "dunstan",
+          "item": "x_plate",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.44,
+          "y": 0.84,
+          "z": 0.4,
+          "id": "in_shouseC_i5",
+          "owner": "dunstan",
+          "item": "f_ale",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.78,
+          "y": 0.84,
+          "z": 0.52,
+          "id": "in_shouseC_i6",
+          "owner": "dunstan",
+          "item": "x_candle",
+          "r": 1.5
+        },
+        {
+          "kind": "container",
+          "x": 3.5,
+          "y": 0,
+          "z": -1.9,
+          "cid": "in_shouseC_c1",
+          "owner": "dunstan",
+          "name": "Cupboard",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -1.6,
+          "y": 0,
+          "z": -3.1,
+          "cid": "in_shouseC_c2",
+          "owner": "dunstan",
+          "name": "Drawers",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": 3.2,
+          "y": 0,
+          "z": 2.5,
+          "cid": "in_shouseC_c3",
+          "owner": "dunstan",
+          "name": "Chest",
+          "lock": 2,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -3.4,
+          "y": 0,
+          "z": 2.7,
+          "cid": "in_shouseC_c4",
+          "owner": "dunstan",
+          "name": "Barrel",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "door",
+          "x": 0,
+          "y": 0,
+          "z": 3.1,
+          "to": "vale",
+          "name": "Leave",
+          "r": 1.7
+        }
+      ],
+      "stock": [
+        {
+          "kind": "item",
+          "x": 1.0999999999999999,
+          "y": 0.84,
+          "z": 0.28,
+          "id": "in_shouseC_i4",
+          "owner": "dunstan",
+          "item": "x_plate",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.44,
+          "y": 0.84,
+          "z": 0.4,
+          "id": "in_shouseC_i5",
+          "owner": "dunstan",
+          "item": "f_ale",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.78,
+          "y": 0.84,
+          "z": 0.52,
+          "id": "in_shouseC_i6",
+          "owner": "dunstan",
+          "item": "x_candle",
+          "r": 1.5
+        }
+      ],
+      "spots": {
+        "in": {
+          "x": 0,
+          "z": 1.9
+        }
+      },
+      "fires": [
+        {
+          "x": 0,
+          "y": 0.8,
+          "z": -2.6
+        }
+      ],
+      "pots": [
+        {
+          "kind": "pot",
+          "x": -2.45,
+          "y": 0,
+          "z": 2.9,
+          "id": "in_shouseC_pot0",
+          "owner": "dunstan"
+        },
+        {
+          "kind": "pot",
+          "x": 1.9,
+          "y": 0,
+          "z": 2.95,
+          "id": "in_shouseC_pot1",
+          "owner": "dunstan"
+        }
+      ]
+    },
+    "shouseD": {
+      "key": "shouseD",
+      "name": "Rope House",
+      "origin": [
+        100,
+        2.4799999046325683,
+        -1020,
+        3.141592653589793
+      ],
+      "shell": [
+        6.5,
+        5.5,
+        null,
+        null
+      ],
+      "door": {
+        "kind": "door",
+        "x": 100,
+        "y": 2.5999999046325684,
+        "z": -1023.2,
+        "owner": "peg",
+        "to": "in_shouseD",
+        "name": "Rope House",
+        "lock": 1,
+        "lockId": "d_shouseD",
+        "r": 1.9
+      },
+      "owner": "peg",
+      "kind": "house",
+      "size": [
+        8,
+        7
+      ],
+      "objects": [
+        {
+          "kind": "station",
+          "x": 0,
+          "y": 0,
+          "z": -2,
+          "st": "cook",
+          "name": "Hearth",
+          "r": 1.8
+        },
+        {
+          "kind": "bed",
+          "x": -3.1,
+          "y": 0,
+          "z": -1.9,
+          "owner": "peg",
+          "name": "Bed",
+          "r": 1.8
+        },
+        {
+          "kind": "seat",
+          "x": 0.37999999999999984,
+          "y": 0,
+          "z": 0.4,
+          "name": "Chair",
+          "r": 1.2
+        },
+        {
+          "kind": "seat",
+          "x": 2.5,
+          "y": 0,
+          "z": 0.4,
+          "name": "Chair",
+          "r": 1.2
+        },
+        {
+          "kind": "item",
+          "x": 1.0999999999999999,
+          "y": 0.84,
+          "z": 0.28,
+          "id": "in_shouseD_i4",
+          "owner": "peg",
+          "item": "f_bread",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.44,
+          "y": 0.84,
+          "z": 0.4,
+          "id": "in_shouseD_i5",
+          "owner": "peg",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.78,
+          "y": 0.84,
+          "z": 0.52,
+          "id": "in_shouseD_i6",
+          "owner": "peg",
+          "item": "x_plate",
+          "r": 1.5
+        },
+        {
+          "kind": "container",
+          "x": 3.5,
+          "y": 0,
+          "z": -1.9,
+          "cid": "in_shouseD_c1",
+          "owner": "peg",
+          "name": "Cupboard",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -1.6,
+          "y": 0,
+          "z": -3.1,
+          "cid": "in_shouseD_c2",
+          "owner": "peg",
+          "name": "Drawers",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": 3.2,
+          "y": 0,
+          "z": 2.5,
+          "cid": "in_shouseD_c3",
+          "owner": "peg",
+          "name": "Chest",
+          "lock": 1,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -3.4,
+          "y": 0,
+          "z": 2.7,
+          "cid": "in_shouseD_c4",
+          "owner": "peg",
+          "name": "Barrel",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "door",
+          "x": 0,
+          "y": 0,
+          "z": 3.1,
+          "to": "vale",
+          "name": "Leave",
+          "r": 1.7
+        }
+      ],
+      "stock": [
+        {
+          "kind": "item",
+          "x": 1.0999999999999999,
+          "y": 0.84,
+          "z": 0.28,
+          "id": "in_shouseD_i4",
+          "owner": "peg",
+          "item": "f_bread",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.44,
+          "y": 0.84,
+          "z": 0.4,
+          "id": "in_shouseD_i5",
+          "owner": "peg",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.78,
+          "y": 0.84,
+          "z": 0.52,
+          "id": "in_shouseD_i6",
+          "owner": "peg",
+          "item": "x_plate",
+          "r": 1.5
+        }
+      ],
+      "spots": {
+        "in": {
+          "x": 0,
+          "z": 1.9
+        }
+      },
+      "fires": [
+        {
+          "x": 0,
+          "y": 0.8,
+          "z": -2.6
+        }
+      ],
+      "pots": [
+        {
+          "kind": "pot",
+          "x": -2.45,
+          "y": 0,
+          "z": 2.9,
+          "id": "in_shouseD_pot0",
+          "owner": "peg"
+        },
+        {
+          "kind": "pot",
+          "x": 1.9,
+          "y": 0,
+          "z": 2.95,
+          "id": "in_shouseD_pot1",
+          "owner": "peg"
+        }
+      ]
+    },
+    "gullA": {
+      "key": "gullA",
+      "name": "Tolly's Cottage",
+      "origin": [
+        -398,
+        2.0800000476837157,
+        -990,
+        1.398008730847458
+      ],
+      "shell": [
+        6,
+        5,
+        2.6,
+        null
+      ],
+      "door": {
+        "kind": "door",
+        "x": -395.0939274878434,
+        "y": 2.200000047683716,
+        "z": -989.4928091541757,
+        "owner": "tolly",
+        "to": "in_gullA",
+        "name": "Tolly's Cottage",
+        "lock": 1,
+        "lockId": "d_gullA",
+        "r": 1.9
+      },
+      "owner": "tolly",
+      "kind": "house",
+      "size": [
+        8,
+        7
+      ],
+      "objects": [
+        {
+          "kind": "station",
+          "x": 0,
+          "y": 0,
+          "z": -2,
+          "st": "cook",
+          "name": "Hearth",
+          "r": 1.8
+        },
+        {
+          "kind": "bed",
+          "x": -3.1,
+          "y": 0,
+          "z": -1.9,
+          "owner": "tolly",
+          "name": "Bed",
+          "r": 1.8
+        },
+        {
+          "kind": "seat",
+          "x": 0.37999999999999984,
+          "y": 0,
+          "z": 0.4,
+          "name": "Chair",
+          "r": 1.2
+        },
+        {
+          "kind": "seat",
+          "x": 2.5,
+          "y": 0,
+          "z": 0.4,
+          "name": "Chair",
+          "r": 1.2
+        },
+        {
+          "kind": "item",
+          "x": 1.0999999999999999,
+          "y": 0.84,
+          "z": 0.28,
+          "id": "in_gullA_i4",
+          "owner": "tolly",
+          "item": "f_bread",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.44,
+          "y": 0.84,
+          "z": 0.4,
+          "id": "in_gullA_i5",
+          "owner": "tolly",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.78,
+          "y": 0.84,
+          "z": 0.52,
+          "id": "in_gullA_i6",
+          "owner": "tolly",
+          "item": "x_plate",
+          "r": 1.5
+        },
+        {
+          "kind": "container",
+          "x": 3.5,
+          "y": 0,
+          "z": -1.9,
+          "cid": "in_gullA_c1",
+          "owner": "tolly",
+          "name": "Cupboard",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -1.6,
+          "y": 0,
+          "z": -3.1,
+          "cid": "in_gullA_c2",
+          "owner": "tolly",
+          "name": "Drawers",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": 3.2,
+          "y": 0,
+          "z": 2.5,
+          "cid": "in_gullA_c3",
+          "owner": "tolly",
+          "name": "Chest",
+          "lock": 1,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -3.4,
+          "y": 0,
+          "z": 2.7,
+          "cid": "in_gullA_c4",
+          "owner": "tolly",
+          "name": "Barrel",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "door",
+          "x": 0,
+          "y": 0,
+          "z": 3.1,
+          "to": "vale",
+          "name": "Leave",
+          "r": 1.7
+        }
+      ],
+      "stock": [
+        {
+          "kind": "item",
+          "x": 1.0999999999999999,
+          "y": 0.84,
+          "z": 0.28,
+          "id": "in_gullA_i4",
+          "owner": "tolly",
+          "item": "f_bread",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.44,
+          "y": 0.84,
+          "z": 0.4,
+          "id": "in_gullA_i5",
+          "owner": "tolly",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.78,
+          "y": 0.84,
+          "z": 0.52,
+          "id": "in_gullA_i6",
+          "owner": "tolly",
+          "item": "x_plate",
+          "r": 1.5
+        }
+      ],
+      "spots": {
+        "in": {
+          "x": 0,
+          "z": 1.9
+        }
+      },
+      "fires": [
+        {
+          "x": 0,
+          "y": 0.8,
+          "z": -2.6
+        }
+      ],
+      "pots": [
+        {
+          "kind": "pot",
+          "x": -2.45,
+          "y": 0,
+          "z": 2.9,
+          "id": "in_gullA_pot0",
+          "owner": "tolly"
+        },
+        {
+          "kind": "pot",
+          "x": 1.9,
+          "y": 0,
+          "z": 2.95,
+          "id": "in_gullA_pot1",
+          "owner": "tolly"
+        }
+      ]
+    },
+    "gullB": {
+      "key": "gullB",
+      "name": "The Net Loft",
+      "origin": [
+        -367,
+        2.0777430582046508,
+        -991,
+        -1.5707963267948966
+      ],
+      "shell": [
+        6,
+        5,
+        2.6,
+        null
+      ],
+      "door": {
+        "kind": "door",
+        "x": -369.95,
+        "y": 2.197743058204651,
+        "z": -991,
+        "owner": "ness",
+        "to": "in_gullB",
+        "name": "The Net Loft",
+        "lock": 1,
+        "lockId": "d_gullB",
+        "r": 1.9
+      },
+      "owner": "ness",
+      "kind": "house",
+      "size": [
+        8,
+        7
+      ],
+      "objects": [
+        {
+          "kind": "station",
+          "x": 0,
+          "y": 0,
+          "z": -2,
+          "st": "cook",
+          "name": "Hearth",
+          "r": 1.8
+        },
+        {
+          "kind": "bed",
+          "x": -3.1,
+          "y": 0,
+          "z": -1.9,
+          "owner": "ness",
+          "name": "Bed",
+          "r": 1.8
+        },
+        {
+          "kind": "seat",
+          "x": 0.37999999999999984,
+          "y": 0,
+          "z": 0.4,
+          "name": "Chair",
+          "r": 1.2
+        },
+        {
+          "kind": "seat",
+          "x": 2.5,
+          "y": 0,
+          "z": 0.4,
+          "name": "Chair",
+          "r": 1.2
+        },
+        {
+          "kind": "item",
+          "x": 1.0999999999999999,
+          "y": 0.84,
+          "z": 0.28,
+          "id": "in_gullB_i4",
+          "owner": "ness",
+          "item": "f_bread",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.44,
+          "y": 0.84,
+          "z": 0.4,
+          "id": "in_gullB_i5",
+          "owner": "ness",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.78,
+          "y": 0.84,
+          "z": 0.52,
+          "id": "in_gullB_i6",
+          "owner": "ness",
+          "item": "x_plate",
+          "r": 1.5
+        },
+        {
+          "kind": "container",
+          "x": 3.5,
+          "y": 0,
+          "z": -1.9,
+          "cid": "in_gullB_c1",
+          "owner": "ness",
+          "name": "Cupboard",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -1.6,
+          "y": 0,
+          "z": -3.1,
+          "cid": "in_gullB_c2",
+          "owner": "ness",
+          "name": "Drawers",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": 3.2,
+          "y": 0,
+          "z": 2.5,
+          "cid": "in_gullB_c3",
+          "owner": "ness",
+          "name": "Chest",
+          "lock": 2,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -3.4,
+          "y": 0,
+          "z": 2.7,
+          "cid": "in_gullB_c4",
+          "owner": "ness",
+          "name": "Barrel",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "door",
+          "x": 0,
+          "y": 0,
+          "z": 3.1,
+          "to": "vale",
+          "name": "Leave",
+          "r": 1.7
+        }
+      ],
+      "stock": [
+        {
+          "kind": "item",
+          "x": 1.0999999999999999,
+          "y": 0.84,
+          "z": 0.28,
+          "id": "in_gullB_i4",
+          "owner": "ness",
+          "item": "f_bread",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.44,
+          "y": 0.84,
+          "z": 0.4,
+          "id": "in_gullB_i5",
+          "owner": "ness",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.78,
+          "y": 0.84,
+          "z": 0.52,
+          "id": "in_gullB_i6",
+          "owner": "ness",
+          "item": "x_plate",
+          "r": 1.5
+        }
+      ],
+      "spots": {
+        "in": {
+          "x": 0,
+          "z": 1.9
+        }
+      },
+      "fires": [
+        {
+          "x": 0,
+          "y": 0.8,
+          "z": -2.6
+        }
+      ],
+      "pots": [
+        {
+          "kind": "pot",
+          "x": -2.45,
+          "y": 0,
+          "z": 2.9,
+          "id": "in_gullB_pot0",
+          "owner": "ness"
+        },
+        {
+          "kind": "pot",
+          "x": 1.9,
+          "y": 0,
+          "z": 2.95,
+          "id": "in_gullB_pot1",
+          "owner": "ness"
+        }
+      ]
+    },
+    "gullC": {
+      "key": "gullC",
+      "name": "Widow Pruitt's",
+      "origin": [
+        -397,
+        2.0800000476837157,
+        -977,
+        2.183406894244906
+      ],
+      "shell": [
+        6,
+        5,
+        2.6,
+        null
+      ],
+      "door": {
+        "kind": "door",
+        "x": -394.58645833359617,
+        "y": 2.200000047683716,
+        "z": -978.6962654935277,
+        "owner": "pruitt",
+        "to": "in_gullC",
+        "name": "Widow Pruitt's",
+        "lock": 1,
+        "lockId": "d_gullC",
+        "r": 1.9
+      },
+      "owner": "pruitt",
+      "kind": "house",
+      "size": [
+        8,
+        7
+      ],
+      "objects": [
+        {
+          "kind": "station",
+          "x": 0,
+          "y": 0,
+          "z": -2,
+          "st": "cook",
+          "name": "Hearth",
+          "r": 1.8
+        },
+        {
+          "kind": "bed",
+          "x": -3.1,
+          "y": 0,
+          "z": -1.9,
+          "owner": "pruitt",
+          "name": "Bed",
+          "r": 1.8
+        },
+        {
+          "kind": "seat",
+          "x": 0.37999999999999984,
+          "y": 0,
+          "z": 0.4,
+          "name": "Chair",
+          "r": 1.2
+        },
+        {
+          "kind": "seat",
+          "x": 2.5,
+          "y": 0,
+          "z": 0.4,
+          "name": "Chair",
+          "r": 1.2
+        },
+        {
+          "kind": "item",
+          "x": 1.0999999999999999,
+          "y": 0.84,
+          "z": 0.28,
+          "id": "in_gullC_i4",
+          "owner": "pruitt",
+          "item": "f_cheese",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.44,
+          "y": 0.84,
+          "z": 0.4,
+          "id": "in_gullC_i5",
+          "owner": "pruitt",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.78,
+          "y": 0.84,
+          "z": 0.52,
+          "id": "in_gullC_i6",
+          "owner": "pruitt",
+          "item": "f_apple",
+          "r": 1.5
+        },
+        {
+          "kind": "container",
+          "x": 3.5,
+          "y": 0,
+          "z": -1.9,
+          "cid": "in_gullC_c1",
+          "owner": "pruitt",
+          "name": "Cupboard",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -1.6,
+          "y": 0,
+          "z": -3.1,
+          "cid": "in_gullC_c2",
+          "owner": "pruitt",
+          "name": "Drawers",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": 3.2,
+          "y": 0,
+          "z": 2.5,
+          "cid": "in_gullC_c3",
+          "owner": "pruitt",
+          "name": "Chest",
+          "lock": 1,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -3.4,
+          "y": 0,
+          "z": 2.7,
+          "cid": "in_gullC_c4",
+          "owner": "pruitt",
+          "name": "Barrel",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "door",
+          "x": 0,
+          "y": 0,
+          "z": 3.1,
+          "to": "vale",
+          "name": "Leave",
+          "r": 1.7
+        }
+      ],
+      "stock": [
+        {
+          "kind": "item",
+          "x": 1.0999999999999999,
+          "y": 0.84,
+          "z": 0.28,
+          "id": "in_gullC_i4",
+          "owner": "pruitt",
+          "item": "f_cheese",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.44,
+          "y": 0.84,
+          "z": 0.4,
+          "id": "in_gullC_i5",
+          "owner": "pruitt",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.78,
+          "y": 0.84,
+          "z": 0.52,
+          "id": "in_gullC_i6",
+          "owner": "pruitt",
+          "item": "f_apple",
+          "r": 1.5
+        }
+      ],
+      "spots": {
+        "in": {
+          "x": 0,
+          "z": 1.9
+        }
+      },
+      "fires": [
+        {
+          "x": 0,
+          "y": 0.8,
+          "z": -2.6
+        }
+      ],
+      "pots": [
+        {
+          "kind": "pot",
+          "x": -2.45,
+          "y": 0,
+          "z": 2.9,
+          "id": "in_gullC_pot0",
+          "owner": "pruitt"
+        },
+        {
+          "kind": "pot",
+          "x": 1.9,
+          "y": 0,
+          "z": 2.95,
+          "id": "in_gullC_pot1",
+          "owner": "pruitt"
+        }
+      ]
+    },
+    "gullD": {
+      "key": "gullD",
+      "name": "The Smokehouse",
+      "origin": [
+        -386,
+        2.0800000476837157,
+        -968,
+        2.968805057642354
+      ],
+      "shell": [
+        6,
+        5,
+        2.6,
+        null
+      ],
+      "door": {
+        "kind": "door",
+        "x": -385.4928091541757,
+        "y": 2.200000047683716,
+        "z": -970.9060725121566,
+        "owner": "tolly",
+        "to": "in_gullD",
+        "name": "The Smokehouse",
+        "lock": 0,
+        "lockId": "d_gullD",
+        "r": 1.9
+      },
+      "owner": "tolly",
+      "kind": "house",
+      "size": [
+        8,
+        7
+      ],
+      "objects": [
+        {
+          "kind": "station",
+          "x": 0,
+          "y": 0,
+          "z": -2,
+          "st": "cook",
+          "name": "Hearth",
+          "r": 1.8
+        },
+        {
+          "kind": "bed",
+          "x": -3.1,
+          "y": 0,
+          "z": -1.9,
+          "owner": "tolly",
+          "name": "Bed",
+          "r": 1.8
+        },
+        {
+          "kind": "seat",
+          "x": 0.37999999999999984,
+          "y": 0,
+          "z": 0.4,
+          "name": "Chair",
+          "r": 1.2
+        },
+        {
+          "kind": "seat",
+          "x": 2.5,
+          "y": 0,
+          "z": 0.4,
+          "name": "Chair",
+          "r": 1.2
+        },
+        {
+          "kind": "item",
+          "x": 1.0999999999999999,
+          "y": 0.84,
+          "z": 0.28,
+          "id": "in_gullD_i4",
+          "owner": "tolly",
+          "item": "f_cheese",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.44,
+          "y": 0.84,
+          "z": 0.4,
+          "id": "in_gullD_i5",
+          "owner": "tolly",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.78,
+          "y": 0.84,
+          "z": 0.52,
+          "id": "in_gullD_i6",
+          "owner": "tolly",
+          "item": "f_apple",
+          "r": 1.5
+        },
+        {
+          "kind": "container",
+          "x": 3.5,
+          "y": 0,
+          "z": -1.9,
+          "cid": "in_gullD_c1",
+          "owner": "tolly",
+          "name": "Cupboard",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -1.6,
+          "y": 0,
+          "z": -3.1,
+          "cid": "in_gullD_c2",
+          "owner": "tolly",
+          "name": "Drawers",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": 3.2,
+          "y": 0,
+          "z": 2.5,
+          "cid": "in_gullD_c3",
+          "owner": "tolly",
+          "name": "Chest",
+          "lock": 2,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -3.4,
+          "y": 0,
+          "z": 2.7,
+          "cid": "in_gullD_c4",
+          "owner": "tolly",
+          "name": "Barrel",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "door",
+          "x": 0,
+          "y": 0,
+          "z": 3.1,
+          "to": "vale",
+          "name": "Leave",
+          "r": 1.7
+        }
+      ],
+      "stock": [
+        {
+          "kind": "item",
+          "x": 1.0999999999999999,
+          "y": 0.84,
+          "z": 0.28,
+          "id": "in_gullD_i4",
+          "owner": "tolly",
+          "item": "f_cheese",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.44,
+          "y": 0.84,
+          "z": 0.4,
+          "id": "in_gullD_i5",
+          "owner": "tolly",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.78,
+          "y": 0.84,
+          "z": 0.52,
+          "id": "in_gullD_i6",
+          "owner": "tolly",
+          "item": "f_apple",
+          "r": 1.5
+        }
+      ],
+      "spots": {
+        "in": {
+          "x": 0,
+          "z": 1.9
+        }
+      },
+      "fires": [
+        {
+          "x": 0,
+          "y": 0.8,
+          "z": -2.6
+        }
+      ],
+      "pots": [
+        {
+          "kind": "pot",
+          "x": -2.45,
+          "y": 0,
+          "z": 2.9,
+          "id": "in_gullD_pot0",
+          "owner": "tolly"
+        },
+        {
+          "kind": "pot",
+          "x": 1.9,
+          "y": 0,
+          "z": 2.95,
+          "id": "in_gullD_pot1",
+          "owner": "tolly"
+        }
+      ]
+    },
+    "bramA": {
+      "key": "bramA",
+      "name": "Bramble Farm",
+      "origin": [
+        -166,
+        7.807741050720215,
+        -808,
+        0
+      ],
+      "shell": [
+        8,
+        6,
+        2.7,
+        null
+      ],
+      "door": {
+        "kind": "door",
+        "x": -166,
+        "y": 7.927741050720215,
+        "z": -804.55,
+        "owner": "hob",
+        "to": "in_bramA",
+        "name": "Bramble Farm",
+        "lock": 1,
+        "lockId": "d_bramA",
+        "r": 1.9
+      },
+      "owner": "hob",
+      "kind": "house",
+      "size": [
+        8,
+        7
+      ],
+      "objects": [
+        {
+          "kind": "station",
+          "x": 0,
+          "y": 0,
+          "z": -2,
+          "st": "cook",
+          "name": "Hearth",
+          "r": 1.8
+        },
+        {
+          "kind": "bed",
+          "x": -3.1,
+          "y": 0,
+          "z": -1.9,
+          "owner": "hob",
+          "name": "Bed",
+          "r": 1.8
+        },
+        {
+          "kind": "seat",
+          "x": 0.37999999999999984,
+          "y": 0,
+          "z": 0.4,
+          "name": "Chair",
+          "r": 1.2
+        },
+        {
+          "kind": "seat",
+          "x": 2.5,
+          "y": 0,
+          "z": 0.4,
+          "name": "Chair",
+          "r": 1.2
+        },
+        {
+          "kind": "item",
+          "x": 1.0999999999999999,
+          "y": 0.84,
+          "z": 0.28,
+          "id": "in_bramA_i4",
+          "owner": "hob",
+          "item": "f_bread",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.44,
+          "y": 0.84,
+          "z": 0.4,
+          "id": "in_bramA_i5",
+          "owner": "hob",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.78,
+          "y": 0.84,
+          "z": 0.52,
+          "id": "in_bramA_i6",
+          "owner": "hob",
+          "item": "x_plate",
+          "r": 1.5
+        },
+        {
+          "kind": "container",
+          "x": 3.5,
+          "y": 0,
+          "z": -1.9,
+          "cid": "in_bramA_c1",
+          "owner": "hob",
+          "name": "Cupboard",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -1.6,
+          "y": 0,
+          "z": -3.1,
+          "cid": "in_bramA_c2",
+          "owner": "hob",
+          "name": "Drawers",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": 3.2,
+          "y": 0,
+          "z": 2.5,
+          "cid": "in_bramA_c3",
+          "owner": "hob",
+          "name": "Chest",
+          "lock": 1,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -3.4,
+          "y": 0,
+          "z": 2.7,
+          "cid": "in_bramA_c4",
+          "owner": "hob",
+          "name": "Barrel",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "door",
+          "x": 0,
+          "y": 0,
+          "z": 3.1,
+          "to": "vale",
+          "name": "Leave",
+          "r": 1.7
+        }
+      ],
+      "stock": [
+        {
+          "kind": "item",
+          "x": 1.0999999999999999,
+          "y": 0.84,
+          "z": 0.28,
+          "id": "in_bramA_i4",
+          "owner": "hob",
+          "item": "f_bread",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.44,
+          "y": 0.84,
+          "z": 0.4,
+          "id": "in_bramA_i5",
+          "owner": "hob",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.78,
+          "y": 0.84,
+          "z": 0.52,
+          "id": "in_bramA_i6",
+          "owner": "hob",
+          "item": "x_plate",
+          "r": 1.5
+        }
+      ],
+      "spots": {
+        "in": {
+          "x": 0,
+          "z": 1.9
+        }
+      },
+      "fires": [
+        {
+          "x": 0,
+          "y": 0.8,
+          "z": -2.6
+        }
+      ],
+      "pots": [
+        {
+          "kind": "pot",
+          "x": -2.45,
+          "y": 0,
+          "z": 2.9,
+          "id": "in_bramA_pot0",
+          "owner": "hob"
+        },
+        {
+          "kind": "pot",
+          "x": 1.9,
+          "y": 0,
+          "z": 2.95,
+          "id": "in_bramA_pot1",
+          "owner": "hob"
+        }
+      ]
+    },
+    "bramB": {
+      "key": "bramB",
+      "name": "The Old Byre",
+      "origin": [
+        -150,
+        7.798690204620361,
+        -792,
+        -2.293362637120549
+      ],
+      "shell": [
+        9,
+        6,
+        2.7,
+        null
+      ],
+      "door": {
+        "kind": "door",
+        "x": -152.58788319022509,
+        "y": 7.918690204620361,
+        "z": -794.2815259353666,
+        "owner": "hob",
+        "to": "in_bramB",
+        "name": "The Old Byre",
+        "lock": 0,
+        "lockId": "d_bramB",
+        "r": 1.9
+      },
+      "owner": "hob",
+      "kind": "house",
+      "size": [
+        8,
+        7
+      ],
+      "objects": [
+        {
+          "kind": "station",
+          "x": 0,
+          "y": 0,
+          "z": -2,
+          "st": "cook",
+          "name": "Hearth",
+          "r": 1.8
+        },
+        {
+          "kind": "bed",
+          "x": -3.1,
+          "y": 0,
+          "z": -1.9,
+          "owner": "hob",
+          "name": "Bed",
+          "r": 1.8
+        },
+        {
+          "kind": "seat",
+          "x": 0.37999999999999984,
+          "y": 0,
+          "z": 0.4,
+          "name": "Chair",
+          "r": 1.2
+        },
+        {
+          "kind": "seat",
+          "x": 2.5,
+          "y": 0,
+          "z": 0.4,
+          "name": "Chair",
+          "r": 1.2
+        },
+        {
+          "kind": "item",
+          "x": 1.0999999999999999,
+          "y": 0.84,
+          "z": 0.28,
+          "id": "in_bramB_i4",
+          "owner": "hob",
+          "item": "f_cheese",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.44,
+          "y": 0.84,
+          "z": 0.4,
+          "id": "in_bramB_i5",
+          "owner": "hob",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.78,
+          "y": 0.84,
+          "z": 0.52,
+          "id": "in_bramB_i6",
+          "owner": "hob",
+          "item": "f_apple",
+          "r": 1.5
+        },
+        {
+          "kind": "container",
+          "x": 3.5,
+          "y": 0,
+          "z": -1.9,
+          "cid": "in_bramB_c1",
+          "owner": "hob",
+          "name": "Cupboard",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -1.6,
+          "y": 0,
+          "z": -3.1,
+          "cid": "in_bramB_c2",
+          "owner": "hob",
+          "name": "Drawers",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": 3.2,
+          "y": 0,
+          "z": 2.5,
+          "cid": "in_bramB_c3",
+          "owner": "hob",
+          "name": "Chest",
+          "lock": 2,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -3.4,
+          "y": 0,
+          "z": 2.7,
+          "cid": "in_bramB_c4",
+          "owner": "hob",
+          "name": "Barrel",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "door",
+          "x": 0,
+          "y": 0,
+          "z": 3.1,
+          "to": "vale",
+          "name": "Leave",
+          "r": 1.7
+        }
+      ],
+      "stock": [
+        {
+          "kind": "item",
+          "x": 1.0999999999999999,
+          "y": 0.84,
+          "z": 0.28,
+          "id": "in_bramB_i4",
+          "owner": "hob",
+          "item": "f_cheese",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.44,
+          "y": 0.84,
+          "z": 0.4,
+          "id": "in_bramB_i5",
+          "owner": "hob",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.78,
+          "y": 0.84,
+          "z": 0.52,
+          "id": "in_bramB_i6",
+          "owner": "hob",
+          "item": "f_apple",
+          "r": 1.5
+        }
+      ],
+      "spots": {
+        "in": {
+          "x": 0,
+          "z": 1.9
+        }
+      },
+      "fires": [
+        {
+          "x": 0,
+          "y": 0.8,
+          "z": -2.6
+        }
+      ],
+      "pots": [
+        {
+          "kind": "pot",
+          "x": -2.45,
+          "y": 0,
+          "z": 2.9,
+          "id": "in_bramB_pot0",
+          "owner": "hob"
+        },
+        {
+          "kind": "pot",
+          "x": 1.9,
+          "y": 0,
+          "z": 2.95,
+          "id": "in_bramB_pot1",
+          "owner": "hob"
+        }
+      ]
+    },
+    "cragA": {
+      "key": "cragA",
+      "name": "The Lookout's House",
+      "origin": [
+        390,
+        17.37435806274414,
+        -931,
+        1.5707963267948966
+      ],
+      "shell": [
+        6.5,
+        5.5,
+        2.8,
+        null
+      ],
+      "door": {
+        "kind": "door",
+        "x": 393.2,
+        "y": 17.49435806274414,
+        "z": -931,
+        "owner": "harl",
+        "to": "in_cragA",
+        "name": "The Lookout's House",
+        "lock": 1,
+        "lockId": "d_cragA",
+        "r": 1.9
+      },
+      "owner": "harl",
+      "kind": "house",
+      "size": [
+        8,
+        7
+      ],
+      "objects": [
+        {
+          "kind": "station",
+          "x": 0,
+          "y": 0,
+          "z": -2,
+          "st": "cook",
+          "name": "Hearth",
+          "r": 1.8
+        },
+        {
+          "kind": "bed",
+          "x": -3.1,
+          "y": 0,
+          "z": -1.9,
+          "owner": "harl",
+          "name": "Bed",
+          "r": 1.8
+        },
+        {
+          "kind": "seat",
+          "x": 0.37999999999999984,
+          "y": 0,
+          "z": 0.4,
+          "name": "Chair",
+          "r": 1.2
+        },
+        {
+          "kind": "seat",
+          "x": 2.5,
+          "y": 0,
+          "z": 0.4,
+          "name": "Chair",
+          "r": 1.2
+        },
+        {
+          "kind": "item",
+          "x": 1.0999999999999999,
+          "y": 0.84,
+          "z": 0.28,
+          "id": "in_cragA_i4",
+          "owner": "harl",
+          "item": "f_cheese",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.44,
+          "y": 0.84,
+          "z": 0.4,
+          "id": "in_cragA_i5",
+          "owner": "harl",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.78,
+          "y": 0.84,
+          "z": 0.52,
+          "id": "in_cragA_i6",
+          "owner": "harl",
+          "item": "f_apple",
+          "r": 1.5
+        },
+        {
+          "kind": "container",
+          "x": 3.5,
+          "y": 0,
+          "z": -1.9,
+          "cid": "in_cragA_c1",
+          "owner": "harl",
+          "name": "Cupboard",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -1.6,
+          "y": 0,
+          "z": -3.1,
+          "cid": "in_cragA_c2",
+          "owner": "harl",
+          "name": "Drawers",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": 3.2,
+          "y": 0,
+          "z": 2.5,
+          "cid": "in_cragA_c3",
+          "owner": "harl",
+          "name": "Chest",
+          "lock": 2,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -3.4,
+          "y": 0,
+          "z": 2.7,
+          "cid": "in_cragA_c4",
+          "owner": "harl",
+          "name": "Barrel",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "door",
+          "x": 0,
+          "y": 0,
+          "z": 3.1,
+          "to": "vale",
+          "name": "Leave",
+          "r": 1.7
+        }
+      ],
+      "stock": [
+        {
+          "kind": "item",
+          "x": 1.0999999999999999,
+          "y": 0.84,
+          "z": 0.28,
+          "id": "in_cragA_i4",
+          "owner": "harl",
+          "item": "f_cheese",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.44,
+          "y": 0.84,
+          "z": 0.4,
+          "id": "in_cragA_i5",
+          "owner": "harl",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.78,
+          "y": 0.84,
+          "z": 0.52,
+          "id": "in_cragA_i6",
+          "owner": "harl",
+          "item": "f_apple",
+          "r": 1.5
+        }
+      ],
+      "spots": {
+        "in": {
+          "x": 0,
+          "z": 1.9
+        }
+      },
+      "fires": [
+        {
+          "x": 0,
+          "y": 0.8,
+          "z": -2.6
+        }
+      ],
+      "pots": [
+        {
+          "kind": "pot",
+          "x": -2.45,
+          "y": 0,
+          "z": 2.9,
+          "id": "in_cragA_pot0",
+          "owner": "harl"
+        },
+        {
+          "kind": "pot",
+          "x": 1.9,
+          "y": 0,
+          "z": 2.95,
+          "id": "in_cragA_pot1",
+          "owner": "harl"
+        }
+      ]
+    },
+    "cragB": {
+      "key": "cragB",
+      "name": "Cliff Cottage",
+      "origin": [
+        415,
+        17.382716064453124,
+        -929,
+        -1.4451326206513049
+      ],
+      "shell": [
+        6.5,
+        5.5,
+        2.8,
+        null
+      ],
+      "door": {
+        "kind": "door",
+        "x": 411.82523295579364,
+        "y": 17.502716064453125,
+        "z": -928.5989336525942,
+        "owner": "agna",
+        "to": "in_cragB",
+        "name": "Cliff Cottage",
+        "lock": 1,
+        "lockId": "d_cragB",
+        "r": 1.9
+      },
+      "owner": "agna",
+      "kind": "house",
+      "size": [
+        8,
+        7
+      ],
+      "objects": [
+        {
+          "kind": "station",
+          "x": 0,
+          "y": 0,
+          "z": -2,
+          "st": "cook",
+          "name": "Hearth",
+          "r": 1.8
+        },
+        {
+          "kind": "bed",
+          "x": -3.1,
+          "y": 0,
+          "z": -1.9,
+          "owner": "agna",
+          "name": "Bed",
+          "r": 1.8
+        },
+        {
+          "kind": "seat",
+          "x": 0.37999999999999984,
+          "y": 0,
+          "z": 0.4,
+          "name": "Chair",
+          "r": 1.2
+        },
+        {
+          "kind": "seat",
+          "x": 2.5,
+          "y": 0,
+          "z": 0.4,
+          "name": "Chair",
+          "r": 1.2
+        },
+        {
+          "kind": "item",
+          "x": 1.0999999999999999,
+          "y": 0.84,
+          "z": 0.28,
+          "id": "in_cragB_i4",
+          "owner": "agna",
+          "item": "f_bread",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.44,
+          "y": 0.84,
+          "z": 0.4,
+          "id": "in_cragB_i5",
+          "owner": "agna",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.78,
+          "y": 0.84,
+          "z": 0.52,
+          "id": "in_cragB_i6",
+          "owner": "agna",
+          "item": "x_plate",
+          "r": 1.5
+        },
+        {
+          "kind": "container",
+          "x": 3.5,
+          "y": 0,
+          "z": -1.9,
+          "cid": "in_cragB_c1",
+          "owner": "agna",
+          "name": "Cupboard",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -1.6,
+          "y": 0,
+          "z": -3.1,
+          "cid": "in_cragB_c2",
+          "owner": "agna",
+          "name": "Drawers",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": 3.2,
+          "y": 0,
+          "z": 2.5,
+          "cid": "in_cragB_c3",
+          "owner": "agna",
+          "name": "Chest",
+          "lock": 1,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -3.4,
+          "y": 0,
+          "z": 2.7,
+          "cid": "in_cragB_c4",
+          "owner": "agna",
+          "name": "Barrel",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "door",
+          "x": 0,
+          "y": 0,
+          "z": 3.1,
+          "to": "vale",
+          "name": "Leave",
+          "r": 1.7
+        }
+      ],
+      "stock": [
+        {
+          "kind": "item",
+          "x": 1.0999999999999999,
+          "y": 0.84,
+          "z": 0.28,
+          "id": "in_cragB_i4",
+          "owner": "agna",
+          "item": "f_bread",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.44,
+          "y": 0.84,
+          "z": 0.4,
+          "id": "in_cragB_i5",
+          "owner": "agna",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.78,
+          "y": 0.84,
+          "z": 0.52,
+          "id": "in_cragB_i6",
+          "owner": "agna",
+          "item": "x_plate",
+          "r": 1.5
+        }
+      ],
+      "spots": {
+        "in": {
+          "x": 0,
+          "z": 1.9
+        }
+      },
+      "fires": [
+        {
+          "x": 0,
+          "y": 0.8,
+          "z": -2.6
+        }
+      ],
+      "pots": [
+        {
+          "kind": "pot",
+          "x": -2.45,
+          "y": 0,
+          "z": 2.9,
+          "id": "in_cragB_pot0",
+          "owner": "agna"
+        },
+        {
+          "kind": "pot",
+          "x": 1.9,
+          "y": 0,
+          "z": 2.95,
+          "id": "in_cragB_pot1",
+          "owner": "agna"
+        }
+      ]
+    },
+    "cragC": {
+      "key": "cragC",
+      "name": "The Gull and Gale",
+      "origin": [
+        409,
+        17.373562698364257,
+        -912,
+        -2.4975661596038856
+      ],
+      "shell": [
+        9,
+        7,
+        2.8,
+        null
+      ],
+      "door": {
+        "kind": "door",
+        "x": 406.6283401099628,
+        "y": 17.493562698364258,
+        "z": -915.158754401024,
+        "owner": "agna",
+        "to": "in_cragC",
+        "name": "The Gull and Gale",
+        "lock": 0,
+        "lockId": "d_cragC",
+        "r": 1.9,
+        "hours": [
+          8,
+          24
+        ]
+      },
+      "owner": "agna",
+      "kind": "inn",
+      "size": [
+        14,
+        11
+      ],
+      "objects": [
+        {
+          "kind": "container",
+          "x": -2,
+          "y": 0,
+          "z": -5.1,
+          "cid": "in_cragC_c1",
+          "owner": "agna",
+          "name": "Cupboard",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "item",
+          "x": -4.28,
+          "y": 1.1,
+          "z": -3.22,
+          "id": "in_cragC_i1",
+          "owner": "agna",
+          "item": "f_ale",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -3.94,
+          "y": 1.1,
+          "z": -3.1,
+          "id": "in_cragC_i2",
+          "owner": "agna",
+          "item": "f_ale",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -3.6,
+          "y": 1.1,
+          "z": -2.98,
+          "id": "in_cragC_i3",
+          "owner": "agna",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -3.2600000000000002,
+          "y": 1.1,
+          "z": -3.22,
+          "id": "in_cragC_i4",
+          "owner": "agna",
+          "item": "f_bread",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -2.92,
+          "y": 1.1,
+          "z": -3.1,
+          "id": "in_cragC_i5",
+          "owner": "agna",
+          "item": "f_pie",
+          "r": 1.5
+        },
+        {
+          "kind": "station",
+          "x": 5.3,
+          "y": 0,
+          "z": -1,
+          "st": "cook",
+          "name": "Inn Hearth",
+          "r": 1.8
+        },
+        {
+          "kind": "item",
+          "x": -0.67,
+          "y": 0.84,
+          "z": -0.12,
+          "id": "in_cragC_i7",
+          "owner": "agna",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -0.32999999999999996,
+          "y": 0.84,
+          "z": 0,
+          "id": "in_cragC_i8",
+          "owner": "agna",
+          "item": "x_plate",
+          "r": 1.5
+        },
+        {
+          "kind": "seat",
+          "x": -1.5,
+          "y": 0,
+          "z": 0,
+          "name": "Stool",
+          "r": 1.1
+        },
+        {
+          "kind": "seat",
+          "x": 0.5,
+          "y": 0,
+          "z": 0,
+          "name": "Stool",
+          "r": 1.1
+        },
+        {
+          "kind": "seat",
+          "x": -0.5,
+          "y": 0,
+          "z": -0.9,
+          "name": "Stool",
+          "r": 1.1
+        },
+        {
+          "kind": "item",
+          "x": 2.43,
+          "y": 0.84,
+          "z": 2.48,
+          "id": "in_cragC_i12",
+          "owner": "agna",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 2.77,
+          "y": 0.84,
+          "z": 2.6,
+          "id": "in_cragC_i13",
+          "owner": "agna",
+          "item": "f_ale",
+          "r": 1.5
+        },
+        {
+          "kind": "seat",
+          "x": 1.6,
+          "y": 0,
+          "z": 2.6,
+          "name": "Stool",
+          "r": 1.1
+        },
+        {
+          "kind": "seat",
+          "x": 3.6,
+          "y": 0,
+          "z": 2.6,
+          "name": "Stool",
+          "r": 1.1
+        },
+        {
+          "kind": "seat",
+          "x": 2.6,
+          "y": 0,
+          "z": 1.7000000000000002,
+          "name": "Stool",
+          "r": 1.1
+        },
+        {
+          "kind": "item",
+          "x": -3.57,
+          "y": 0.84,
+          "z": 2.48,
+          "id": "in_cragC_i17",
+          "owner": "agna",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -3.23,
+          "y": 0.84,
+          "z": 2.6,
+          "id": "in_cragC_i18",
+          "owner": "agna",
+          "item": "f_ale",
+          "r": 1.5
+        },
+        {
+          "kind": "seat",
+          "x": -4.4,
+          "y": 0,
+          "z": 2.6,
+          "name": "Stool",
+          "r": 1.1
+        },
+        {
+          "kind": "seat",
+          "x": -2.4,
+          "y": 0,
+          "z": 2.6,
+          "name": "Stool",
+          "r": 1.1
+        },
+        {
+          "kind": "seat",
+          "x": -3.4,
+          "y": 0,
+          "z": 1.7000000000000002,
+          "name": "Stool",
+          "r": 1.1
+        },
+        {
+          "kind": "item",
+          "x": 2.83,
+          "y": 0.84,
+          "z": -3.12,
+          "id": "in_cragC_i22",
+          "owner": "agna",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 3.17,
+          "y": 0.84,
+          "z": -3,
+          "id": "in_cragC_i23",
+          "owner": "agna",
+          "item": "x_plate",
+          "r": 1.5
+        },
+        {
+          "kind": "seat",
+          "x": 2,
+          "y": 0,
+          "z": -3,
+          "name": "Stool",
+          "r": 1.1
+        },
+        {
+          "kind": "seat",
+          "x": 4,
+          "y": 0,
+          "z": -3,
+          "name": "Stool",
+          "r": 1.1
+        },
+        {
+          "kind": "seat",
+          "x": 3,
+          "y": 0,
+          "z": -3.9,
+          "name": "Stool",
+          "r": 1.1
+        },
+        {
+          "kind": "item",
+          "x": -0.5,
+          "y": 0.84,
+          "z": 0.3,
+          "id": "bryndice",
+          "owner": "bryn",
+          "item": "x_dice",
+          "r": 1.5
+        },
+        {
+          "kind": "bed",
+          "x": 6,
+          "y": 0,
+          "z": -4.1,
+          "owner": "agna",
+          "name": "Rented Bed",
+          "r": 1.8
+        },
+        {
+          "kind": "bed",
+          "x": 4.3,
+          "y": 0,
+          "z": -4.1,
+          "owner": "agna",
+          "name": "Rented Bed",
+          "r": 1.8
+        },
+        {
+          "kind": "bed",
+          "x": 2.6,
+          "y": 0,
+          "z": -4.1,
+          "owner": "agna",
+          "name": "Rented Bed",
+          "r": 1.8
+        },
+        {
+          "kind": "container",
+          "x": -6.3,
+          "y": 0,
+          "z": -1.9,
+          "cid": "in_cragC_c2",
+          "owner": "agna",
+          "name": "Innkeeper's Chest",
+          "lock": 2,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": 1,
+          "y": 0,
+          "z": -4.9,
+          "cid": "home_inn",
+          "name": "Your Chest",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "door",
+          "x": 0,
+          "y": 0,
+          "z": 5.1,
+          "to": "vale",
+          "name": "Leave",
+          "r": 1.7
+        }
+      ],
+      "stock": [
+        {
+          "kind": "item",
+          "x": -4.28,
+          "y": 1.1,
+          "z": -3.22,
+          "id": "in_cragC_i1",
+          "owner": "agna",
+          "item": "f_ale",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -3.94,
+          "y": 1.1,
+          "z": -3.1,
+          "id": "in_cragC_i2",
+          "owner": "agna",
+          "item": "f_ale",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -3.6,
+          "y": 1.1,
+          "z": -2.98,
+          "id": "in_cragC_i3",
+          "owner": "agna",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -3.2600000000000002,
+          "y": 1.1,
+          "z": -3.22,
+          "id": "in_cragC_i4",
+          "owner": "agna",
+          "item": "f_bread",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -2.92,
+          "y": 1.1,
+          "z": -3.1,
+          "id": "in_cragC_i5",
+          "owner": "agna",
+          "item": "f_pie",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -0.67,
+          "y": 0.84,
+          "z": -0.12,
+          "id": "in_cragC_i7",
+          "owner": "agna",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -0.32999999999999996,
+          "y": 0.84,
+          "z": 0,
+          "id": "in_cragC_i8",
+          "owner": "agna",
+          "item": "x_plate",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 2.43,
+          "y": 0.84,
+          "z": 2.48,
+          "id": "in_cragC_i12",
+          "owner": "agna",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 2.77,
+          "y": 0.84,
+          "z": 2.6,
+          "id": "in_cragC_i13",
+          "owner": "agna",
+          "item": "f_ale",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -3.57,
+          "y": 0.84,
+          "z": 2.48,
+          "id": "in_cragC_i17",
+          "owner": "agna",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -3.23,
+          "y": 0.84,
+          "z": 2.6,
+          "id": "in_cragC_i18",
+          "owner": "agna",
+          "item": "f_ale",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 2.83,
+          "y": 0.84,
+          "z": -3.12,
+          "id": "in_cragC_i22",
+          "owner": "agna",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 3.17,
+          "y": 0.84,
+          "z": -3,
+          "id": "in_cragC_i23",
+          "owner": "agna",
+          "item": "x_plate",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -0.5,
+          "y": 0.84,
+          "z": 0.3,
+          "id": "bryndice",
+          "owner": "bryn",
+          "item": "x_dice",
+          "r": 1.5
+        }
+      ],
+      "spots": {
+        "bar": {
+          "x": -3.6,
+          "z": -4
+        },
+        "in": {
+          "x": 0,
+          "z": 3.9
+        }
+      },
+      "fires": [
+        {
+          "x": 6,
+          "y": 0.8,
+          "z": -1
+        }
+      ],
+      "pots": []
+    },
+    "lkeeper": {
+      "key": "lkeeper",
+      "name": "The Keeper's Hut",
+      "origin": [
+        -511,
+        14.09837067604065,
+        -1095,
+        -1.5707963267948966
+      ],
+      "shell": [
+        5.5,
+        4.5,
+        2.5,
+        null
+      ],
+      "door": {
+        "kind": "door",
+        "x": -513.7,
+        "y": 14.21837067604065,
+        "z": -1095,
+        "owner": "nobody",
+        "to": "in_lkeeper",
+        "name": "The Keeper's Hut",
+        "lock": 2,
+        "lockId": "d_lkeeper",
+        "r": 1.9
+      },
+      "owner": "nobody",
+      "kind": "house",
+      "size": [
+        8,
+        7
+      ],
+      "objects": [
+        {
+          "kind": "station",
+          "x": 0,
+          "y": 0,
+          "z": -2,
+          "st": "cook",
+          "name": "Hearth",
+          "r": 1.8
+        },
+        {
+          "kind": "bed",
+          "x": -3.1,
+          "y": 0,
+          "z": -1.9,
+          "owner": "nobody",
+          "name": "Bed",
+          "r": 1.8
+        },
+        {
+          "kind": "seat",
+          "x": 0.37999999999999984,
+          "y": 0,
+          "z": 0.4,
+          "name": "Chair",
+          "r": 1.2
+        },
+        {
+          "kind": "seat",
+          "x": 2.5,
+          "y": 0,
+          "z": 0.4,
+          "name": "Chair",
+          "r": 1.2
+        },
+        {
+          "kind": "item",
+          "x": 1.0999999999999999,
+          "y": 0.84,
+          "z": 0.28,
+          "id": "in_lkeeper_i4",
+          "owner": "nobody",
+          "item": "x_plate",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.44,
+          "y": 0.84,
+          "z": 0.4,
+          "id": "in_lkeeper_i5",
+          "owner": "nobody",
+          "item": "f_ale",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.78,
+          "y": 0.84,
+          "z": 0.52,
+          "id": "in_lkeeper_i6",
+          "owner": "nobody",
+          "item": "x_candle",
+          "r": 1.5
+        },
+        {
+          "kind": "container",
+          "x": 3.5,
+          "y": 0,
+          "z": -1.9,
+          "cid": "in_lkeeper_c1",
+          "owner": "nobody",
+          "name": "Cupboard",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -1.6,
+          "y": 0,
+          "z": -3.1,
+          "cid": "in_lkeeper_c2",
+          "owner": "nobody",
+          "name": "Drawers",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": 3.2,
+          "y": 0,
+          "z": 2.5,
+          "cid": "in_lkeeper_c3",
+          "owner": "nobody",
+          "name": "Chest",
+          "lock": 2,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -3.4,
+          "y": 0,
+          "z": 2.7,
+          "cid": "in_lkeeper_c4",
+          "owner": "nobody",
+          "name": "Barrel",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "door",
+          "x": 0,
+          "y": 0,
+          "z": 3.1,
+          "to": "vale",
+          "name": "Leave",
+          "r": 1.7
+        }
+      ],
+      "stock": [
+        {
+          "kind": "item",
+          "x": 1.0999999999999999,
+          "y": 0.84,
+          "z": 0.28,
+          "id": "in_lkeeper_i4",
+          "owner": "nobody",
+          "item": "x_plate",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.44,
+          "y": 0.84,
+          "z": 0.4,
+          "id": "in_lkeeper_i5",
+          "owner": "nobody",
+          "item": "f_ale",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.78,
+          "y": 0.84,
+          "z": 0.52,
+          "id": "in_lkeeper_i6",
+          "owner": "nobody",
+          "item": "x_candle",
+          "r": 1.5
+        }
+      ],
+      "spots": {
+        "in": {
+          "x": 0,
+          "z": 1.9
+        }
+      },
+      "fires": [
+        {
+          "x": 0,
+          "y": 0.8,
+          "z": -2.6
+        }
+      ],
+      "pots": [
+        {
+          "kind": "pot",
+          "x": -2.45,
+          "y": 0,
+          "z": 2.9,
+          "id": "in_lkeeper_pot0",
+          "owner": "nobody"
+        },
+        {
+          "kind": "pot",
+          "x": 1.9,
+          "y": 0,
+          "z": 2.95,
+          "id": "in_lkeeper_pot1",
+          "owner": "nobody"
+        }
+      ]
+    },
+    "bwA": {
+      "key": "bwA",
+      "name": "The Free Captains' Hall",
+      "origin": [
+        -446,
+        3.88,
+        -1370,
+        2.356194490192345
+      ],
+      "shell": [
+        10,
+        7,
+        2.5,
+        null
+      ],
+      "door": {
+        "kind": "door",
+        "x": -443.2069282143131,
+        "y": 4,
+        "z": -1372.7930717856868,
+        "owner": "redd",
+        "to": "in_bwA",
+        "name": "The Free Captains' Hall",
+        "lock": 0,
+        "lockId": "d_bwA",
+        "r": 1.9,
+        "hours": [
+          0,
+          24
+        ]
+      },
+      "owner": "redd",
+      "kind": "inn",
+      "size": [
+        14,
+        11
+      ],
+      "objects": [
+        {
+          "kind": "container",
+          "x": -2,
+          "y": 0,
+          "z": -5.1,
+          "cid": "in_bwA_c1",
+          "owner": "redd",
+          "name": "Cupboard",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "item",
+          "x": -4.28,
+          "y": 1.1,
+          "z": -3.22,
+          "id": "in_bwA_i1",
+          "owner": "redd",
+          "item": "f_ale",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -3.94,
+          "y": 1.1,
+          "z": -3.1,
+          "id": "in_bwA_i2",
+          "owner": "redd",
+          "item": "f_ale",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -3.6,
+          "y": 1.1,
+          "z": -2.98,
+          "id": "in_bwA_i3",
+          "owner": "redd",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -3.2600000000000002,
+          "y": 1.1,
+          "z": -3.22,
+          "id": "in_bwA_i4",
+          "owner": "redd",
+          "item": "f_bread",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -2.92,
+          "y": 1.1,
+          "z": -3.1,
+          "id": "in_bwA_i5",
+          "owner": "redd",
+          "item": "f_pie",
+          "r": 1.5
+        },
+        {
+          "kind": "station",
+          "x": 5.3,
+          "y": 0,
+          "z": -1,
+          "st": "cook",
+          "name": "Inn Hearth",
+          "r": 1.8
+        },
+        {
+          "kind": "item",
+          "x": -0.67,
+          "y": 0.84,
+          "z": -0.12,
+          "id": "in_bwA_i7",
+          "owner": "redd",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -0.32999999999999996,
+          "y": 0.84,
+          "z": 0,
+          "id": "in_bwA_i8",
+          "owner": "redd",
+          "item": "x_plate",
+          "r": 1.5
+        },
+        {
+          "kind": "seat",
+          "x": -1.5,
+          "y": 0,
+          "z": 0,
+          "name": "Stool",
+          "r": 1.1
+        },
+        {
+          "kind": "seat",
+          "x": 0.5,
+          "y": 0,
+          "z": 0,
+          "name": "Stool",
+          "r": 1.1
+        },
+        {
+          "kind": "seat",
+          "x": -0.5,
+          "y": 0,
+          "z": -0.9,
+          "name": "Stool",
+          "r": 1.1
+        },
+        {
+          "kind": "item",
+          "x": 2.43,
+          "y": 0.84,
+          "z": 2.48,
+          "id": "in_bwA_i12",
+          "owner": "redd",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 2.77,
+          "y": 0.84,
+          "z": 2.6,
+          "id": "in_bwA_i13",
+          "owner": "redd",
+          "item": "f_ale",
+          "r": 1.5
+        },
+        {
+          "kind": "seat",
+          "x": 1.6,
+          "y": 0,
+          "z": 2.6,
+          "name": "Stool",
+          "r": 1.1
+        },
+        {
+          "kind": "seat",
+          "x": 3.6,
+          "y": 0,
+          "z": 2.6,
+          "name": "Stool",
+          "r": 1.1
+        },
+        {
+          "kind": "seat",
+          "x": 2.6,
+          "y": 0,
+          "z": 1.7000000000000002,
+          "name": "Stool",
+          "r": 1.1
+        },
+        {
+          "kind": "item",
+          "x": -3.57,
+          "y": 0.84,
+          "z": 2.48,
+          "id": "in_bwA_i17",
+          "owner": "redd",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -3.23,
+          "y": 0.84,
+          "z": 2.6,
+          "id": "in_bwA_i18",
+          "owner": "redd",
+          "item": "x_plate",
+          "r": 1.5
+        },
+        {
+          "kind": "seat",
+          "x": -4.4,
+          "y": 0,
+          "z": 2.6,
+          "name": "Stool",
+          "r": 1.1
+        },
+        {
+          "kind": "seat",
+          "x": -2.4,
+          "y": 0,
+          "z": 2.6,
+          "name": "Stool",
+          "r": 1.1
+        },
+        {
+          "kind": "seat",
+          "x": -3.4,
+          "y": 0,
+          "z": 1.7000000000000002,
+          "name": "Stool",
+          "r": 1.1
+        },
+        {
+          "kind": "item",
+          "x": 2.83,
+          "y": 0.84,
+          "z": -3.12,
+          "id": "in_bwA_i22",
+          "owner": "redd",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 3.17,
+          "y": 0.84,
+          "z": -3,
+          "id": "in_bwA_i23",
+          "owner": "redd",
+          "item": "x_plate",
+          "r": 1.5
+        },
+        {
+          "kind": "seat",
+          "x": 2,
+          "y": 0,
+          "z": -3,
+          "name": "Stool",
+          "r": 1.1
+        },
+        {
+          "kind": "seat",
+          "x": 4,
+          "y": 0,
+          "z": -3,
+          "name": "Stool",
+          "r": 1.1
+        },
+        {
+          "kind": "seat",
+          "x": 3,
+          "y": 0,
+          "z": -3.9,
+          "name": "Stool",
+          "r": 1.1
+        },
+        {
+          "kind": "item",
+          "x": -0.5,
+          "y": 0.84,
+          "z": 0.3,
+          "id": "bryndice",
+          "owner": "bryn",
+          "item": "x_dice",
+          "r": 1.5
+        },
+        {
+          "kind": "bed",
+          "x": 6,
+          "y": 0,
+          "z": -4.1,
+          "owner": "redd",
+          "name": "Rented Bed",
+          "r": 1.8
+        },
+        {
+          "kind": "bed",
+          "x": 4.3,
+          "y": 0,
+          "z": -4.1,
+          "owner": "redd",
+          "name": "Rented Bed",
+          "r": 1.8
+        },
+        {
+          "kind": "bed",
+          "x": 2.6,
+          "y": 0,
+          "z": -4.1,
+          "owner": "redd",
+          "name": "Rented Bed",
+          "r": 1.8
+        },
+        {
+          "kind": "container",
+          "x": -6.3,
+          "y": 0,
+          "z": -1.9,
+          "cid": "in_bwA_c2",
+          "owner": "redd",
+          "name": "Innkeeper's Chest",
+          "lock": 2,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": 1,
+          "y": 0,
+          "z": -4.9,
+          "cid": "home_inn",
+          "name": "Your Chest",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "door",
+          "x": 0,
+          "y": 0,
+          "z": 5.1,
+          "to": "vale",
+          "name": "Leave",
+          "r": 1.7
+        }
+      ],
+      "stock": [
+        {
+          "kind": "item",
+          "x": -4.28,
+          "y": 1.1,
+          "z": -3.22,
+          "id": "in_bwA_i1",
+          "owner": "redd",
+          "item": "f_ale",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -3.94,
+          "y": 1.1,
+          "z": -3.1,
+          "id": "in_bwA_i2",
+          "owner": "redd",
+          "item": "f_ale",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -3.6,
+          "y": 1.1,
+          "z": -2.98,
+          "id": "in_bwA_i3",
+          "owner": "redd",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -3.2600000000000002,
+          "y": 1.1,
+          "z": -3.22,
+          "id": "in_bwA_i4",
+          "owner": "redd",
+          "item": "f_bread",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -2.92,
+          "y": 1.1,
+          "z": -3.1,
+          "id": "in_bwA_i5",
+          "owner": "redd",
+          "item": "f_pie",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -0.67,
+          "y": 0.84,
+          "z": -0.12,
+          "id": "in_bwA_i7",
+          "owner": "redd",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -0.32999999999999996,
+          "y": 0.84,
+          "z": 0,
+          "id": "in_bwA_i8",
+          "owner": "redd",
+          "item": "x_plate",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 2.43,
+          "y": 0.84,
+          "z": 2.48,
+          "id": "in_bwA_i12",
+          "owner": "redd",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 2.77,
+          "y": 0.84,
+          "z": 2.6,
+          "id": "in_bwA_i13",
+          "owner": "redd",
+          "item": "f_ale",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -3.57,
+          "y": 0.84,
+          "z": 2.48,
+          "id": "in_bwA_i17",
+          "owner": "redd",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -3.23,
+          "y": 0.84,
+          "z": 2.6,
+          "id": "in_bwA_i18",
+          "owner": "redd",
+          "item": "x_plate",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 2.83,
+          "y": 0.84,
+          "z": -3.12,
+          "id": "in_bwA_i22",
+          "owner": "redd",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 3.17,
+          "y": 0.84,
+          "z": -3,
+          "id": "in_bwA_i23",
+          "owner": "redd",
+          "item": "x_plate",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": -0.5,
+          "y": 0.84,
+          "z": 0.3,
+          "id": "bryndice",
+          "owner": "bryn",
+          "item": "x_dice",
+          "r": 1.5
+        }
+      ],
+      "spots": {
+        "bar": {
+          "x": -3.6,
+          "z": -4
+        },
+        "in": {
+          "x": 0,
+          "z": 3.9
+        }
+      },
+      "fires": [
+        {
+          "x": 6,
+          "y": 0.8,
+          "z": -1
+        }
+      ],
+      "pots": []
+    },
+    "bwB": {
+      "key": "bwB",
+      "name": "A Shack",
+      "origin": [
+        -433,
+        3.88,
+        -1361,
+        -1.398008730847458
+      ],
+      "shell": [
+        6,
+        5,
+        2.5,
+        null
+      ],
+      "door": {
+        "kind": "door",
+        "x": -435.9060725121566,
+        "y": 4,
+        "z": -1360.4928091541758,
+        "owner": "redd",
+        "to": "in_bwB",
+        "name": "A Shack",
+        "lock": 1,
+        "lockId": "d_bwB",
+        "r": 1.9
+      },
+      "owner": "redd",
+      "kind": "house",
+      "size": [
+        8,
+        7
+      ],
+      "objects": [
+        {
+          "kind": "station",
+          "x": 0,
+          "y": 0,
+          "z": -2,
+          "st": "cook",
+          "name": "Hearth",
+          "r": 1.8
+        },
+        {
+          "kind": "bed",
+          "x": -3.1,
+          "y": 0,
+          "z": -1.9,
+          "owner": "redd",
+          "name": "Bed",
+          "r": 1.8
+        },
+        {
+          "kind": "seat",
+          "x": 0.37999999999999984,
+          "y": 0,
+          "z": 0.4,
+          "name": "Chair",
+          "r": 1.2
+        },
+        {
+          "kind": "seat",
+          "x": 2.5,
+          "y": 0,
+          "z": 0.4,
+          "name": "Chair",
+          "r": 1.2
+        },
+        {
+          "kind": "item",
+          "x": 1.0999999999999999,
+          "y": 0.84,
+          "z": 0.28,
+          "id": "in_bwB_i4",
+          "owner": "redd",
+          "item": "f_cheese",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.44,
+          "y": 0.84,
+          "z": 0.4,
+          "id": "in_bwB_i5",
+          "owner": "redd",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.78,
+          "y": 0.84,
+          "z": 0.52,
+          "id": "in_bwB_i6",
+          "owner": "redd",
+          "item": "f_apple",
+          "r": 1.5
+        },
+        {
+          "kind": "container",
+          "x": 3.5,
+          "y": 0,
+          "z": -1.9,
+          "cid": "in_bwB_c1",
+          "owner": "redd",
+          "name": "Cupboard",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -1.6,
+          "y": 0,
+          "z": -3.1,
+          "cid": "in_bwB_c2",
+          "owner": "redd",
+          "name": "Drawers",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": 3.2,
+          "y": 0,
+          "z": 2.5,
+          "cid": "in_bwB_c3",
+          "owner": "redd",
+          "name": "Chest",
+          "lock": 1,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -3.4,
+          "y": 0,
+          "z": 2.7,
+          "cid": "in_bwB_c4",
+          "owner": "redd",
+          "name": "Barrel",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "door",
+          "x": 0,
+          "y": 0,
+          "z": 3.1,
+          "to": "vale",
+          "name": "Leave",
+          "r": 1.7
+        }
+      ],
+      "stock": [
+        {
+          "kind": "item",
+          "x": 1.0999999999999999,
+          "y": 0.84,
+          "z": 0.28,
+          "id": "in_bwB_i4",
+          "owner": "redd",
+          "item": "f_cheese",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.44,
+          "y": 0.84,
+          "z": 0.4,
+          "id": "in_bwB_i5",
+          "owner": "redd",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.78,
+          "y": 0.84,
+          "z": 0.52,
+          "id": "in_bwB_i6",
+          "owner": "redd",
+          "item": "f_apple",
+          "r": 1.5
+        }
+      ],
+      "spots": {
+        "in": {
+          "x": 0,
+          "z": 1.9
+        }
+      },
+      "fires": [
+        {
+          "x": 0,
+          "y": 0.8,
+          "z": -2.6
+        }
+      ],
+      "pots": [
+        {
+          "kind": "pot",
+          "x": -2.45,
+          "y": 0,
+          "z": 2.9,
+          "id": "in_bwB_pot0",
+          "owner": "redd"
+        },
+        {
+          "kind": "pot",
+          "x": 1.9,
+          "y": 0,
+          "z": 2.95,
+          "id": "in_bwB_pot1",
+          "owner": "redd"
+        }
+      ]
+    },
+    "bwC": {
+      "key": "bwC",
+      "name": "The Powder Store",
+      "origin": [
+        -459,
+        3.88,
+        -1361,
+        1.8849555921538759
+      ],
+      "shell": [
+        6,
+        5,
+        2.5,
+        null
+      ],
+      "door": {
+        "kind": "door",
+        "x": -456.1943832769293,
+        "y": 4,
+        "z": -1361.9116001334062,
+        "owner": "redd",
+        "to": "in_bwC",
+        "name": "The Powder Store",
+        "lock": 3,
+        "lockId": "d_bwC",
+        "r": 1.9
+      },
+      "owner": "redd",
+      "kind": "house",
+      "size": [
+        8,
+        7
+      ],
+      "objects": [
+        {
+          "kind": "station",
+          "x": 0,
+          "y": 0,
+          "z": -2,
+          "st": "cook",
+          "name": "Hearth",
+          "r": 1.8
+        },
+        {
+          "kind": "bed",
+          "x": -3.1,
+          "y": 0,
+          "z": -1.9,
+          "owner": "redd",
+          "name": "Bed",
+          "r": 1.8
+        },
+        {
+          "kind": "seat",
+          "x": 0.37999999999999984,
+          "y": 0,
+          "z": 0.4,
+          "name": "Chair",
+          "r": 1.2
+        },
+        {
+          "kind": "seat",
+          "x": 2.5,
+          "y": 0,
+          "z": 0.4,
+          "name": "Chair",
+          "r": 1.2
+        },
+        {
+          "kind": "item",
+          "x": 1.0999999999999999,
+          "y": 0.84,
+          "z": 0.28,
+          "id": "in_bwC_i4",
+          "owner": "redd",
+          "item": "f_bread",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.44,
+          "y": 0.84,
+          "z": 0.4,
+          "id": "in_bwC_i5",
+          "owner": "redd",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.78,
+          "y": 0.84,
+          "z": 0.52,
+          "id": "in_bwC_i6",
+          "owner": "redd",
+          "item": "x_plate",
+          "r": 1.5
+        },
+        {
+          "kind": "container",
+          "x": 3.5,
+          "y": 0,
+          "z": -1.9,
+          "cid": "in_bwC_c1",
+          "owner": "redd",
+          "name": "Cupboard",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -1.6,
+          "y": 0,
+          "z": -3.1,
+          "cid": "in_bwC_c2",
+          "owner": "redd",
+          "name": "Drawers",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": 3.2,
+          "y": 0,
+          "z": 2.5,
+          "cid": "in_bwC_c3",
+          "owner": "redd",
+          "name": "Chest",
+          "lock": 2,
+          "r": 1.7
+        },
+        {
+          "kind": "container",
+          "x": -3.4,
+          "y": 0,
+          "z": 2.7,
+          "cid": "in_bwC_c4",
+          "owner": "redd",
+          "name": "Barrel",
+          "lock": 0,
+          "r": 1.7
+        },
+        {
+          "kind": "door",
+          "x": 0,
+          "y": 0,
+          "z": 3.1,
+          "to": "vale",
+          "name": "Leave",
+          "r": 1.7
+        }
+      ],
+      "stock": [
+        {
+          "kind": "item",
+          "x": 1.0999999999999999,
+          "y": 0.84,
+          "z": 0.28,
+          "id": "in_bwC_i4",
+          "owner": "redd",
+          "item": "f_bread",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.44,
+          "y": 0.84,
+          "z": 0.4,
+          "id": "in_bwC_i5",
+          "owner": "redd",
+          "item": "x_cup",
+          "r": 1.5
+        },
+        {
+          "kind": "item",
+          "x": 1.78,
+          "y": 0.84,
+          "z": 0.52,
+          "id": "in_bwC_i6",
+          "owner": "redd",
+          "item": "x_plate",
+          "r": 1.5
+        }
+      ],
+      "spots": {
+        "in": {
+          "x": 0,
+          "z": 1.9
+        }
+      },
+      "fires": [
+        {
+          "x": 0,
+          "y": 0.8,
+          "z": -2.6
+        }
+      ],
+      "pots": [
+        {
+          "kind": "pot",
+          "x": -2.45,
+          "y": 0,
+          "z": 2.9,
+          "id": "in_bwC_pot0",
+          "owner": "redd"
+        },
+        {
+          "kind": "pot",
+          "x": 1.9,
+          "y": 0,
+          "z": 2.95,
+          "id": "in_bwC_pot1",
+          "owner": "redd"
+        }
+      ]
+    }
+  },
+  "flats": {
+    "salt": {
+      "k": "salt",
+      "x": 0,
+      "z": -1000,
+      "r": 54,
+      "b": 8,
+      "y": 3.2
+    },
+    "lighthouse": {
+      "k": "lighthouse",
+      "x": -520,
+      "z": -1100,
+      "r": 10,
+      "b": 10,
+      "y": 16.867475267083137
+    },
+    "cragwick": {
+      "k": "cragwick",
+      "x": 400,
+      "z": -925,
+      "r": 22,
+      "b": 14,
+      "y": 17.49356255289126
+    },
+    "gullsend": {
+      "k": "gullsend",
+      "x": -380,
+      "z": -985,
+      "r": 24,
+      "b": 14,
+      "y": 2.2
+    },
+    "bramble": {
+      "k": "bramble",
+      "x": -160,
+      "z": -800,
+      "r": 18,
+      "b": 12,
+      "y": 7.927741201446083
+    },
+    "fortkell": {
+      "k": "fortkell",
+      "x": 115,
+      "z": -665,
+      "r": 18,
+      "b": 14,
+      "y": 10.701193079302099
+    },
+    "fortgrim": {
+      "k": "fortgrim",
+      "x": 510,
+      "z": -895,
+      "r": 18,
+      "b": 12,
+      "y": 15.545585518956406
+    },
+    "blackwater": {
+      "k": "blackwater",
+      "x": -446,
+      "z": -1362,
+      "r": 18,
+      "b": 10,
+      "y": 4
+    }
+  },
+  "harbour": [
+    {
+      "kind": "fishing",
+      "x": -34,
+      "y": 2.75,
+      "z": -1099,
+      "name": "End of the Pier",
+      "r": 2.6
+    },
+    {
+      "kind": "fishing",
+      "x": 0,
+      "y": 2.75,
+      "z": -1099,
+      "name": "End of the Pier",
+      "r": 2.6
+    },
+    {
+      "kind": "fishing",
+      "x": 34,
+      "y": 2.75,
+      "z": -1099,
+      "name": "End of the Pier",
+      "r": 2.6
+    },
+    {
+      "kind": "door",
+      "x": 0,
+      "y": 3.200000047683716,
+      "z": -1024.55,
+      "owner": "admiral",
+      "to": "in_sadmiralty",
+      "name": "The Admiralty",
+      "lock": 0,
+      "lockId": "d_sadmiralty",
+      "r": 1.9
+    },
+    {
+      "kind": "door",
+      "x": -27.05,
+      "y": 4.900000095367432,
+      "z": -1005,
+      "owner": "brina",
+      "to": "in_ssaltcellar",
+      "name": "The Salt Cellar",
+      "lock": 0,
+      "lockId": "d_ssaltcellar",
+      "r": 1.9,
+      "hours": [
+        6,
+        26
+      ]
+    },
+    {
+      "kind": "door",
+      "x": 20,
+      "y": 3.200000047683716,
+      "z": -1021.55,
+      "owner": "tamsin",
+      "to": "in_schandler",
+      "name": "Tamsin's Chandlery",
+      "lock": 0,
+      "lockId": "d_schandler",
+      "r": 1.9,
+      "hours": [
+        8,
+        19
+      ]
+    },
+    {
+      "kind": "door",
+      "x": -32.05,
+      "y": 6.599999904632568,
+      "z": -976,
+      "owner": "gorm",
+      "to": "in_sforge",
+      "name": "The Anchor Forge",
+      "lock": 0,
+      "lockId": "d_sforge",
+      "r": 1.9,
+      "hours": [
+        7,
+        20
+      ]
+    },
+    {
+      "kind": "door",
+      "x": 25.55,
+      "y": 6.599999904632568,
+      "z": -976,
+      "owner": "oona",
+      "to": "in_schapel",
+      "name": "Chapel of the Tides",
+      "lock": 0,
+      "lockId": "d_schapel",
+      "r": 1.9,
+      "hours": [
+        6,
+        21
+      ]
+    },
+    {
+      "kind": "door",
+      "x": -38,
+      "y": 3.2350692749023438,
+      "z": -1035.55,
+      "owner": "wright",
+      "to": "in_swrights",
+      "name": "The Shipwrights' Hall",
+      "lock": 0,
+      "lockId": "d_swrights",
+      "r": 1.9,
+      "hours": [
+        7,
+        19
+      ]
+    },
+    {
+      "kind": "door",
+      "x": 38,
+      "y": 3.2278175354003906,
+      "z": -1035.55,
+      "owner": "rook",
+      "to": "in_scompany",
+      "name": "The Iron Company Hall",
+      "lock": 0,
+      "lockId": "d_scompany",
+      "r": 1.9,
+      "hours": [
+        8,
+        22
+      ]
+    },
+    {
+      "kind": "door",
+      "x": -14.831354175153745,
+      "y": 6.599999904632568,
+      "z": -962.2460386528921,
+      "owner": "sable",
+      "to": "in_squiet",
+      "name": "The Quiet House",
+      "lock": 3,
+      "lockId": "d_squiet",
+      "r": 1.9
+    },
+    {
+      "kind": "door",
+      "x": -24.779770657484082,
+      "y": 6.599999904632568,
+      "z": -969.2669682683845,
+      "owner": "nobody",
+      "to": "in_shome",
+      "name": "The Harbour House",
+      "lock": 3,
+      "lockId": "d_shome",
+      "r": 1.9
+    },
+    {
+      "kind": "door",
+      "x": 17.15139755732246,
+      "y": 6.599999904632568,
+      "z": -965.912931342982,
+      "owner": "rose",
+      "to": "in_srose",
+      "name": "Rose's House",
+      "lock": 1,
+      "lockId": "d_srose",
+      "r": 1.9
+    },
+    {
+      "kind": "waystone",
+      "x": -6,
+      "y": 4.900000095367432,
+      "z": -994,
+      "id": "salt",
+      "name": "Saltmarrow Waystone",
+      "r": 2.6
+    },
+    {
+      "kind": "well",
+      "x": 6,
+      "y": 3.2,
+      "z": -996,
+      "name": "The Fountain",
+      "r": 2.4
+    },
+    {
+      "kind": "board",
+      "x": 8,
+      "y": 3.2,
+      "z": -1019.2,
+      "name": "Admiralty Notices",
+      "r": 2.2
+    },
+    {
+      "kind": "lamp",
+      "x": -14.316082211776889,
+      "y": 9.060000228881837,
+      "z": -984.2765719353048,
+      "id": "lamp45",
+      "name": "Road Lamp",
+      "r": 1.5
+    },
+    {
+      "kind": "lamp",
+      "x": 13.683917788223111,
+      "y": 9.060000228881837,
+      "z": -983.7234280646952,
+      "id": "lamp46",
+      "name": "Road Lamp",
+      "r": 1.5
+    },
+    {
+      "kind": "lamp",
+      "x": -13.668472068701943,
+      "y": 6.000000047683716,
+      "z": -1018.2578550576762,
+      "id": "lamp47",
+      "name": "Road Lamp",
+      "r": 1.5
+    },
+    {
+      "kind": "lamp",
+      "x": 14.331527931298057,
+      "y": 6.000000047683716,
+      "z": -1017.7421449423238,
+      "id": "lamp48",
+      "name": "Road Lamp",
+      "r": 1.5
+    },
+    {
+      "kind": "lamp",
+      "x": -0.42,
+      "y": 9.399999904632569,
+      "z": -956,
+      "id": "lamp49",
+      "name": "Road Lamp",
+      "r": 1.5
+    },
+    {
+      "kind": "lamp",
+      "x": -44,
+      "y": 7.7000000953674315,
+      "z": -1000.42,
+      "id": "lamp50",
+      "name": "Road Lamp",
+      "r": 1.5
+    },
+    {
+      "kind": "lamp",
+      "x": 44,
+      "y": 7.7000000953674315,
+      "z": -999.58,
+      "id": "lamp51",
+      "name": "Road Lamp",
+      "r": 1.5
+    },
+    {
+      "kind": "lamp",
+      "x": -19.607994845394714,
+      "y": 5.870627450942993,
+      "z": -1052.1507712133098,
+      "id": "lamp52",
+      "name": "Road Lamp",
+      "r": 1.5
+    },
+    {
+      "kind": "lamp",
+      "x": 20.392005154605286,
+      "y": 5.855790662765503,
+      "z": -1051.8492287866902,
+      "id": "lamp53",
+      "name": "Road Lamp",
+      "r": 1.5
+    },
+    {
+      "kind": "lamp",
+      "x": 0.42,
+      "y": 6.000000047683716,
+      "z": -1052,
+      "id": "lamp54",
+      "name": "Road Lamp",
+      "r": 1.5
+    },
+    {
+      "kind": "container",
+      "x": -20,
+      "y": 3.200000047683716,
+      "z": -1050,
+      "cid": "vale_c30",
+      "owner": "admiral",
+      "name": "Barrel",
+      "lock": 0,
+      "r": 1.7
+    },
+    {
+      "kind": "container",
+      "x": -21,
+      "y": 3.196495532989502,
+      "z": -1049,
+      "cid": "vale_c31",
+      "owner": "admiral",
+      "name": "Barrel",
+      "lock": 0,
+      "r": 1.7
+    },
+    {
+      "kind": "container",
+      "x": -24,
+      "y": 3.126344919204712,
+      "z": -1050,
+      "cid": "vale_c32",
+      "owner": "admiral",
+      "name": "Crate",
+      "lock": 0,
+      "r": 1.7
+    },
+    {
+      "kind": "container",
+      "x": 22,
+      "y": 3.183004379272461,
+      "z": -1050,
+      "cid": "vale_c33",
+      "owner": "admiral",
+      "name": "Crate",
+      "lock": 0,
+      "r": 1.7
+    },
+    {
+      "kind": "container",
+      "x": 25,
+      "y": 3.11732679605484,
+      "z": -1049,
+      "cid": "vale_c34",
+      "owner": "admiral",
+      "name": "Barrel",
+      "lock": 0,
+      "r": 1.7
+    },
+    {
+      "kind": "container",
+      "x": 26,
+      "y": 2.7268399000167847,
+      "z": -1051,
+      "cid": "vale_c35",
+      "owner": "admiral",
+      "name": "Sack",
+      "lock": 0,
+      "r": 1.7
+    },
+    {
+      "kind": "container",
+      "x": -8,
+      "y": 3.200000047683716,
+      "z": -1051,
+      "cid": "vale_c36",
+      "owner": "admiral",
+      "name": "Crate",
+      "lock": 0,
+      "r": 1.7
+    }
+  ]
+}

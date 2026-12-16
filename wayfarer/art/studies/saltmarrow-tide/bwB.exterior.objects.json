@@ -1,0 +1,878 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "anchor": "bwB",
+  "cell": "vale",
+  "objects": [
+    {
+      "id": "ridge_marker",
+      "node": "ridge_marker",
+      "asset": "coast.weather_vane",
+      "kind": "fixture",
+      "owner": "redd",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.43,
+        4.3395,
+        -1.2982
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "mount",
+      "bounds": {
+        "center_m": [
+          0.033369,
+          0.068894,
+          0.000239
+        ],
+        "size_m": [
+          1.184738,
+          0.437572,
+          0.179523
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Full local Y turn. Retain post on removal."
+    },
+    {
+      "id": "stern_mark",
+      "node": "stern_mark",
+      "asset": "coast.rear_badge",
+      "kind": "fixture",
+      "owner": "redd",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.993598,
+        -2.698866
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.497403,
+          0.0
+        ],
+        "size_m": [
+          1.046,
+          0.994805,
+          0.846732
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "west",
+      "node": "west",
+      "asset": "coast.trestle",
+      "kind": "fixture",
+      "owner": "redd",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.046,
+        0.107,
+        4.52
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.402,
+          0.0
+        ],
+        "size_m": [
+          1.663,
+          0.804,
+          0.766
+        ]
+      },
+      "collision": "solid",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Fixed work bay. Reuse the supplied low frontage proxy."
+    },
+    {
+      "id": "west_net",
+      "node": "west_net",
+      "asset": "coast.mending_net",
+      "kind": "loose",
+      "owner": "redd",
+      "material": "fiber",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.046,
+        1.41037,
+        4.275949
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.471793,
+          0.0
+        ],
+        "size_m": [
+          1.4,
+          0.943586,
+          0.195408
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.471793,
+        0.0
+      ]
+    },
+    {
+      "id": "west_stock_1",
+      "node": "west_stock_1",
+      "asset": "coast.spool",
+      "kind": "loose",
+      "owner": "redd",
+      "material": "fiber",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.507,
+        0.906,
+        4.52
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1385,
+          0.0
+        ],
+        "size_m": [
+          0.180701,
+          0.277,
+          0.19
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1385,
+        0.0
+      ],
+      "support": "west"
+    },
+    {
+      "id": "west_stock_2",
+      "node": "west_stock_2",
+      "asset": "coast.spool",
+      "kind": "loose",
+      "owner": "redd",
+      "material": "fiber",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.046,
+        0.906,
+        4.52
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1385,
+          0.0
+        ],
+        "size_m": [
+          0.180701,
+          0.277,
+          0.19
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1385,
+        0.0
+      ],
+      "support": "west"
+    },
+    {
+      "id": "west_stock_3",
+      "node": "west_stock_3",
+      "asset": "coast.spool",
+      "kind": "loose",
+      "owner": "redd",
+      "material": "fiber",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.585,
+        0.906,
+        4.52
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1385,
+          0.0
+        ],
+        "size_m": [
+          0.180701,
+          0.277,
+          0.19
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1385,
+        0.0
+      ],
+      "support": "west"
+    },
+    {
+      "id": "west_basket_0",
+      "node": "west_basket_0",
+      "asset": "coast.willow_basket",
+      "kind": "loose",
+      "owner": "redd",
+      "material": "willow",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.344,
+        0.387,
+        4.52
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.24323,
+          0.0
+        ],
+        "size_m": [
+          0.484,
+          0.48646,
+          0.484
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.24323,
+        0.0
+      ],
+      "support": "west",
+      "notes": "Open top. Query bounds only."
+    },
+    {
+      "id": "west_basket_2",
+      "node": "west_basket_2",
+      "asset": "coast.willow_basket",
+      "kind": "loose",
+      "owner": "redd",
+      "material": "willow",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.748,
+        0.387,
+        4.52
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.24323,
+          0.0
+        ],
+        "size_m": [
+          0.484,
+          0.48646,
+          0.484
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.24323,
+        0.0
+      ],
+      "support": "west",
+      "notes": "Open top. Query bounds only."
+    },
+    {
+      "id": "east",
+      "node": "east",
+      "asset": "coast.trestle",
+      "kind": "fixture",
+      "owner": "redd",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.046,
+        0.107,
+        4.52
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.402,
+          0.0
+        ],
+        "size_m": [
+          1.663,
+          0.804,
+          0.766
+        ]
+      },
+      "collision": "solid",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Fixed work bay. Reuse the supplied low frontage proxy."
+    },
+    {
+      "id": "east_roundel",
+      "node": "east_roundel",
+      "asset": "coast.trade_roundel",
+      "kind": "fixture",
+      "owner": "redd",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.046,
+        1.220437,
+        4.008878
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.573281,
+          0.0
+        ],
+        "size_m": [
+          0.876,
+          1.146563,
+          0.623756
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "east_stock_1",
+      "node": "east_stock_1",
+      "asset": "coast.rope_coil",
+      "kind": "loose",
+      "owner": "redd",
+      "material": "hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.585,
+        0.913885,
+        4.52022
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.077115,
+          0.0
+        ],
+        "size_m": [
+          0.359063,
+          0.154229,
+          0.359559
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.077115,
+        0.0
+      ],
+      "support": "east"
+    },
+    {
+      "id": "east_stock_2",
+      "node": "east_stock_2",
+      "asset": "coast.rope_coil",
+      "kind": "loose",
+      "owner": "redd",
+      "material": "hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.046,
+        0.913885,
+        4.52022
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.077115,
+          0.0
+        ],
+        "size_m": [
+          0.359064,
+          0.154229,
+          0.359559
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.077115,
+        0.0
+      ],
+      "support": "east"
+    },
+    {
+      "id": "east_stock_3",
+      "node": "east_stock_3",
+      "asset": "coast.rope_coil",
+      "kind": "loose",
+      "owner": "redd",
+      "material": "hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.507,
+        0.913885,
+        4.52022
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.077115,
+          0.0
+        ],
+        "size_m": [
+          0.359064,
+          0.154229,
+          0.359559
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.077115,
+        0.0
+      ],
+      "support": "east"
+    },
+    {
+      "id": "east_basket_0",
+      "node": "east_basket_0",
+      "asset": "coast.willow_basket",
+      "kind": "loose",
+      "owner": "redd",
+      "material": "willow",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.748,
+        0.387,
+        4.52
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.24323,
+          0.0
+        ],
+        "size_m": [
+          0.484,
+          0.48646,
+          0.484
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.24323,
+        0.0
+      ],
+      "support": "east",
+      "notes": "Open top. Query bounds only."
+    },
+    {
+      "id": "east_basket_2",
+      "node": "east_basket_2",
+      "asset": "coast.willow_basket",
+      "kind": "loose",
+      "owner": "redd",
+      "material": "willow",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.344,
+        0.387,
+        4.52
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.24323,
+          0.0
+        ],
+        "size_m": [
+          0.484,
+          0.48646,
+          0.484
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.24323,
+        0.0
+      ],
+      "support": "east",
+      "notes": "Open top. Query bounds only."
+    },
+    {
+      "id": "left_lamp",
+      "node": "left_lamp",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "redd",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.363,
+        2.543,
+        4.2
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.36864,
+          0.730266,
+          0.36864
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "left_lamp_glow",
+      "node": "left_lamp_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "redd",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.363,
+        2.639,
+        4.2
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.277344,
+          0.31,
+          0.277344
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "left_lamp",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "right_lamp",
+      "node": "right_lamp",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "redd",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.363,
+        2.543,
+        4.2
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.36864,
+          0.730266,
+          0.36864
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "right_lamp_glow",
+      "node": "right_lamp_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "redd",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.363,
+        2.639,
+        4.2
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.277344,
+          0.31,
+          0.277344
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "right_lamp",
+      "notes": "Remove emission together with its point light when extinguished."
+    }
+  ]
+}

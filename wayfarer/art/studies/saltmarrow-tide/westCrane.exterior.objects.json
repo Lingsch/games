@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "cell",
+  "anchor": "vale",
+  "cell": "vale",
+  "objects": [
+    {
+      "id": "westcrane_sheave",
+      "node": "westcrane_sheave",
+      "asset": "coast.pulley",
+      "kind": "fixture",
+      "owner": "public",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -33.82,
+        9.313567,
+        -1054.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "mount",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "size_m": [
+          0.764,
+          0.726607,
+          0.843
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Local Z axle."
+    },
+    {
+      "id": "westcrane_bindings",
+      "node": "westcrane_bindings",
+      "asset": "coast.cargo_lashing",
+      "kind": "fixture",
+      "owner": "public",
+      "material": "rope",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -33.82,
+        5.783144,
+        -1054.005005
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.92019,
+          0.0
+        ],
+        "size_m": [
+          1.499811,
+          1.84038,
+          1.779878
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Suspended load is scenery in the base mesh."
+    },
+    {
+      "id": "westcrane_customs",
+      "node": "westcrane_customs",
+      "asset": "coast.seal",
+      "kind": "fixture",
+      "owner": "public",
+      "material": "wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -33.82,
+        6.260285,
+        -1053.060547
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.208282,
+          0.0
+        ],
+        "size_m": [
+          0.438,
+          0.416563,
+          0.155905
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    }
+  ]
+}

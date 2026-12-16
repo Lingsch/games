@@ -1,0 +1,1349 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "room",
+  "anchor": "sforge",
+  "cell": "in_sforge",
+  "objects": [
+    {
+      "id": "entry_leaf",
+      "node": "entry_leaf",
+      "asset": "building.door",
+      "kind": "fixture",
+      "owner": "gorm",
+      "material": "wood",
+      "actions": [
+        "open"
+      ],
+      "position_m": [
+        -0.777,
+        0.0,
+        3.787
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "hinge",
+      "bounds": {
+        "center_m": [
+          0.777,
+          1.132,
+          -0.082726
+        ],
+        "size_m": [
+          1.563,
+          2.264,
+          0.282453
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "in_sforge.exit"
+      },
+      "notes": "Local +Y, 0 to +90 degrees inward. Maintain the game exit trigger and 1.56 m sweep."
+    },
+    {
+      "id": "mat",
+      "node": "mat",
+      "asset": "coast.threshold_mat",
+      "kind": "loose",
+      "owner": "gorm",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.008,
+        3.375
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          0.0
+        ],
+        "size_m": [
+          1.924,
+          0.033,
+          1.253
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        0.0
+      ]
+    },
+    {
+      "id": "port_lamp",
+      "node": "port_lamp",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "gorm",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.756,
+        2.146,
+        -3.381
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.36352,
+          0.730266,
+          0.36352
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "port_lamp_glow",
+      "node": "port_lamp_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "gorm",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.756,
+        2.242,
+        -3.381
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.273492,
+          0.31,
+          0.273492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "port_lamp",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "starboard_lamp",
+      "node": "starboard_lamp",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "gorm",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.756,
+        2.146,
+        -3.381
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.36352,
+          0.730266,
+          0.36352
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "starboard_lamp_glow",
+      "node": "starboard_lamp_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "gorm",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.756,
+        2.242,
+        -3.381
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.273492,
+          0.31,
+          0.273492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "starboard_lamp",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "hall_compass",
+      "node": "hall_compass",
+      "asset": "coast.compass_rug",
+      "kind": "loose",
+      "owner": "gorm",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.011,
+        1.776
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.018,
+          0.0
+        ],
+        "size_m": [
+          2.97,
+          0.036,
+          2.97
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.018,
+        0.0
+      ]
+    },
+    {
+      "id": "casting_0",
+      "node": "casting_0",
+      "asset": "coast.cast_ring",
+      "kind": "loose",
+      "owner": "gorm",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.275862,
+        2.022664,
+        -3.652246
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.299336,
+          0.0
+        ],
+        "size_m": [
+          0.598395,
+          0.598672,
+          0.061507
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.299336,
+        0.0
+      ]
+    },
+    {
+      "id": "casting_1",
+      "node": "casting_1",
+      "asset": "coast.cast_ring",
+      "kind": "loose",
+      "owner": "gorm",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.957862,
+        2.022664,
+        -3.652246
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.299336,
+          0.0
+        ],
+        "size_m": [
+          0.598395,
+          0.598672,
+          0.061507
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.299336,
+        0.0
+      ]
+    },
+    {
+      "id": "casting_2",
+      "node": "casting_2",
+      "asset": "coast.cast_ring",
+      "kind": "loose",
+      "owner": "gorm",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.639862,
+        2.022664,
+        -3.652246
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.299336,
+          0.0
+        ],
+        "size_m": [
+          0.598395,
+          0.598672,
+          0.061507
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.299336,
+        0.0
+      ]
+    },
+    {
+      "id": "casting_3",
+      "node": "casting_3",
+      "asset": "coast.cast_ring",
+      "kind": "loose",
+      "owner": "gorm",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.321862,
+        2.022664,
+        -3.652246
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.299336,
+          0.0
+        ],
+        "size_m": [
+          0.598395,
+          0.598672,
+          0.061507
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.299336,
+        0.0
+      ]
+    },
+    {
+      "id": "foundry",
+      "node": "foundry",
+      "asset": "coast.wall_shelf",
+      "kind": "fixture",
+      "owner": "gorm",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.263,
+        1.111,
+        -3.599
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.198,
+          0.0
+        ],
+        "size_m": [
+          2.821,
+          0.396,
+          0.414
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "foundry_1_0",
+      "node": "foundry_1_0",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "gorm",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.087583,
+        1.507,
+        -3.598406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "foundry"
+    },
+    {
+      "id": "foundry_1_1",
+      "node": "foundry_1_1",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "gorm",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.087583,
+        1.598,
+        -3.598406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "foundry_1_0"
+    },
+    {
+      "id": "foundry_1_2",
+      "node": "foundry_1_2",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "gorm",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.087583,
+        1.689,
+        -3.598406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "foundry_1_1"
+    },
+    {
+      "id": "foundry_2_0",
+      "node": "foundry_2_0",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "gorm",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.55775,
+        1.507,
+        -3.598406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "foundry"
+    },
+    {
+      "id": "foundry_2_1",
+      "node": "foundry_2_1",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "gorm",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.55775,
+        1.598,
+        -3.598406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "foundry_2_0"
+    },
+    {
+      "id": "foundry_2_2",
+      "node": "foundry_2_2",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "gorm",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.55775,
+        1.689,
+        -3.598406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "foundry_2_1"
+    },
+    {
+      "id": "foundry_3_0",
+      "node": "foundry_3_0",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "gorm",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.027917,
+        1.507,
+        -3.598406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "foundry"
+    },
+    {
+      "id": "foundry_3_1",
+      "node": "foundry_3_1",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "gorm",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.027917,
+        1.598,
+        -3.598406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "foundry_3_0"
+    },
+    {
+      "id": "foundry_3_2",
+      "node": "foundry_3_2",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "gorm",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.027917,
+        1.689,
+        -3.598406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "foundry_3_1"
+    },
+    {
+      "id": "foundry_4_0",
+      "node": "foundry_4_0",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "gorm",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.498083,
+        1.507,
+        -3.598406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "foundry"
+    },
+    {
+      "id": "foundry_4_1",
+      "node": "foundry_4_1",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "gorm",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.498083,
+        1.598,
+        -3.598406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "foundry_4_0"
+    },
+    {
+      "id": "foundry_4_2",
+      "node": "foundry_4_2",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "gorm",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.498083,
+        1.689,
+        -3.598406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "foundry_4_1"
+    },
+    {
+      "id": "foundry_5_0",
+      "node": "foundry_5_0",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "gorm",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.96825,
+        1.507,
+        -3.598406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "foundry"
+    },
+    {
+      "id": "foundry_5_1",
+      "node": "foundry_5_1",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "gorm",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.96825,
+        1.598,
+        -3.598406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "foundry_5_0"
+    },
+    {
+      "id": "foundry_5_2",
+      "node": "foundry_5_2",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "gorm",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.96825,
+        1.689,
+        -3.598406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "foundry_5_1"
+    },
+    {
+      "id": "foundry_6_0",
+      "node": "foundry_6_0",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "gorm",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.438416,
+        1.507,
+        -3.598406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "foundry"
+    },
+    {
+      "id": "foundry_6_1",
+      "node": "foundry_6_1",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "gorm",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.438416,
+        1.598,
+        -3.598406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "foundry_6_0"
+    },
+    {
+      "id": "foundry_6_2",
+      "node": "foundry_6_2",
+      "asset": "coast.metal_sample",
+      "kind": "loose",
+      "owner": "gorm",
+      "material": "metal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.438416,
+        1.689,
+        -3.598406
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.044,
+          0.0
+        ],
+        "size_m": [
+          0.287,
+          0.088,
+          0.274188
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.044,
+        0.0
+      ],
+      "support": "foundry_6_1"
+    }
+  ]
+}

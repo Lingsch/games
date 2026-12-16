@@ -1,0 +1,1806 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "room",
+  "anchor": "cragC",
+  "cell": "in_cragC",
+  "objects": [
+    {
+      "id": "entry_leaf",
+      "node": "entry_leaf",
+      "asset": "building.door",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "wood",
+      "actions": [
+        "open"
+      ],
+      "position_m": [
+        -0.777,
+        0.0,
+        5.287
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "hinge",
+      "bounds": {
+        "center_m": [
+          0.777,
+          1.132,
+          -0.082853
+        ],
+        "size_m": [
+          1.563,
+          2.264,
+          0.282706
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "in_cragC.exit"
+      },
+      "notes": "Local +Y, 0 to +90 degrees inward. Maintain the game exit trigger and 1.56 m sweep."
+    },
+    {
+      "id": "mat",
+      "node": "mat",
+      "asset": "coast.threshold_mat",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.008,
+        4.875
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          0.0
+        ],
+        "size_m": [
+          1.924,
+          0.033,
+          1.253
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        0.0
+      ]
+    },
+    {
+      "id": "port_lamp",
+      "node": "port_lamp",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -6.256,
+        2.146,
+        -4.881
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.36352,
+          0.730266,
+          0.36352
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "port_lamp_glow",
+      "node": "port_lamp_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -6.256,
+        2.242,
+        -4.881
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.273492,
+          0.31,
+          0.273492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "port_lamp",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "starboard_lamp",
+      "node": "starboard_lamp",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        6.256,
+        2.146,
+        -4.881
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.36352,
+          0.730266,
+          0.36352
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "starboard_lamp_glow",
+      "node": "starboard_lamp_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        6.256,
+        2.242,
+        -4.881
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.273492,
+          0.31,
+          0.273492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "starboard_lamp",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "colours_0",
+      "node": "colours_0",
+      "asset": "coast.signal_flag",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -4.941,
+        2.051246,
+        -5.109
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.562877,
+          0.0
+        ],
+        "size_m": [
+          0.76248,
+          1.125754,
+          0.348
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "colours_1",
+      "node": "colours_1",
+      "asset": "coast.signal_flag",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.81,
+        2.051246,
+        -5.135129
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.562877,
+          0.0
+        ],
+        "size_m": [
+          0.76248,
+          1.125754,
+          0.295741
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "colours_2",
+      "node": "colours_2",
+      "asset": "coast.signal_flag",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -0.689,
+        2.051246,
+        -5.139864
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.562877,
+          0.0
+        ],
+        "size_m": [
+          0.76248,
+          1.125754,
+          0.286272
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "colours_3",
+      "node": "colours_3",
+      "asset": "coast.signal_flag",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.43,
+        2.051246,
+        -5.140426
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.562877,
+          0.0
+        ],
+        "size_m": [
+          0.76248,
+          1.125754,
+          0.285149
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "colours_4",
+      "node": "colours_4",
+      "asset": "coast.signal_flag",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.55,
+        2.051246,
+        -5.109
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.562877,
+          0.0
+        ],
+        "size_m": [
+          0.76248,
+          1.125754,
+          0.348
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "colours_5",
+      "node": "colours_5",
+      "asset": "coast.signal_flag",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        5.67,
+        2.051246,
+        -5.135129
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.562877,
+          0.0
+        ],
+        "size_m": [
+          0.76248,
+          1.125754,
+          0.295741
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "watch_light_0",
+      "node": "watch_light_0",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.844,
+        1.846,
+        -4.704
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.30208,
+          0.730266,
+          0.30208
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "watch_light_0_glow",
+      "node": "watch_light_0_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.844,
+        1.942,
+        -4.704
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.227268,
+          0.31,
+          0.227268
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "watch_light_0",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "watch_light_1",
+      "node": "watch_light_1",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.701,
+        1.846,
+        -4.704
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.30208,
+          0.730266,
+          0.30208
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "watch_light_1_glow",
+      "node": "watch_light_1_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.701,
+        1.942,
+        -4.704
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.227268,
+          0.31,
+          0.227268
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "watch_light_1",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "watch_light_2",
+      "node": "watch_light_2",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.382,
+        1.846,
+        -4.704
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.30208,
+          0.730266,
+          0.30208
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "watch_light_2_glow",
+      "node": "watch_light_2_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.382,
+        1.942,
+        -4.704
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.227268,
+          0.31,
+          0.227268
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "watch_light_2",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "watch_light_3",
+      "node": "watch_light_3",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.49,
+        1.846,
+        -4.704
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.30208,
+          0.730266,
+          0.30208
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "watch_light_3_glow",
+      "node": "watch_light_3_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.49,
+        1.942,
+        -4.704
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.227268,
+          0.31,
+          0.227268
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "watch_light_3",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "watch_light_4",
+      "node": "watch_light_4",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        4.652,
+        1.846,
+        -4.704
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.30208,
+          0.730266,
+          0.30208
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "watch_light_4_glow",
+      "node": "watch_light_4_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        4.652,
+        1.942,
+        -4.704
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.227268,
+          0.31,
+          0.227268
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "watch_light_4",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "upper_bar",
+      "node": "upper_bar",
+      "asset": "coast.wall_shelf",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -4.021,
+        0.94,
+        -5.177
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.198,
+          0.0
+        ],
+        "size_m": [
+          2.471,
+          0.396,
+          0.414
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "bar_glass_0",
+      "node": "bar_glass_0",
+      "asset": "coast.bottle",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "glass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -4.921,
+        1.336,
+        -5.189
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2095,
+          0.0
+        ],
+        "size_m": [
+          0.208,
+          0.419,
+          0.212
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2095,
+        0.0
+      ],
+      "support": "upper_bar",
+      "notes": "Empty. Stopper lifts out. Limit fill to shoulder at 0.22 m."
+    },
+    {
+      "id": "bar_glass_0_cork",
+      "node": "bar_glass_0_cork",
+      "asset": "coast.stopper",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -4.921,
+        1.707,
+        -5.189
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0465,
+          0.0
+        ],
+        "size_m": [
+          0.086,
+          0.093,
+          0.086
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0465,
+        0.0
+      ],
+      "support": "bar_glass_0"
+    },
+    {
+      "id": "bar_glass_1",
+      "node": "bar_glass_1",
+      "asset": "coast.bottle",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "glass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -4.621,
+        1.336,
+        -5.189
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2095,
+          0.0
+        ],
+        "size_m": [
+          0.208,
+          0.419,
+          0.212
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2095,
+        0.0
+      ],
+      "support": "upper_bar",
+      "notes": "Empty. Stopper lifts out. Limit fill to shoulder at 0.22 m."
+    },
+    {
+      "id": "bar_glass_1_cork",
+      "node": "bar_glass_1_cork",
+      "asset": "coast.stopper",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -4.621,
+        1.707,
+        -5.189
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0465,
+          0.0
+        ],
+        "size_m": [
+          0.086,
+          0.093,
+          0.086
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0465,
+        0.0
+      ],
+      "support": "bar_glass_1"
+    },
+    {
+      "id": "bar_glass_2",
+      "node": "bar_glass_2",
+      "asset": "coast.bottle",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "glass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -4.321,
+        1.336,
+        -5.189
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2095,
+          0.0
+        ],
+        "size_m": [
+          0.208,
+          0.419,
+          0.212
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2095,
+        0.0
+      ],
+      "support": "upper_bar",
+      "notes": "Empty. Stopper lifts out. Limit fill to shoulder at 0.22 m."
+    },
+    {
+      "id": "bar_glass_2_cork",
+      "node": "bar_glass_2_cork",
+      "asset": "coast.stopper",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -4.321,
+        1.707,
+        -5.189
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0465,
+          0.0
+        ],
+        "size_m": [
+          0.086,
+          0.093,
+          0.086
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0465,
+        0.0
+      ],
+      "support": "bar_glass_2"
+    },
+    {
+      "id": "bar_glass_3",
+      "node": "bar_glass_3",
+      "asset": "coast.bottle",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "glass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -4.021,
+        1.336,
+        -5.189
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2095,
+          0.0
+        ],
+        "size_m": [
+          0.208,
+          0.419,
+          0.212
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2095,
+        0.0
+      ],
+      "support": "upper_bar",
+      "notes": "Empty. Stopper lifts out. Limit fill to shoulder at 0.22 m."
+    },
+    {
+      "id": "bar_glass_3_cork",
+      "node": "bar_glass_3_cork",
+      "asset": "coast.stopper",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -4.021,
+        1.707,
+        -5.189
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0465,
+          0.0
+        ],
+        "size_m": [
+          0.086,
+          0.093,
+          0.086
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0465,
+        0.0
+      ],
+      "support": "bar_glass_3"
+    },
+    {
+      "id": "bar_glass_4",
+      "node": "bar_glass_4",
+      "asset": "coast.bottle",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "glass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.721,
+        1.336,
+        -5.189
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2095,
+          0.0
+        ],
+        "size_m": [
+          0.208,
+          0.419,
+          0.212
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2095,
+        0.0
+      ],
+      "support": "upper_bar",
+      "notes": "Empty. Stopper lifts out. Limit fill to shoulder at 0.22 m."
+    },
+    {
+      "id": "bar_glass_4_cork",
+      "node": "bar_glass_4_cork",
+      "asset": "coast.stopper",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.721,
+        1.707,
+        -5.189
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0465,
+          0.0
+        ],
+        "size_m": [
+          0.086,
+          0.093,
+          0.086
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0465,
+        0.0
+      ],
+      "support": "bar_glass_4"
+    },
+    {
+      "id": "bar_glass_5",
+      "node": "bar_glass_5",
+      "asset": "coast.bottle",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "glass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.421,
+        1.336,
+        -5.189
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2095,
+          0.0
+        ],
+        "size_m": [
+          0.208,
+          0.419,
+          0.212
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2095,
+        0.0
+      ],
+      "support": "upper_bar",
+      "notes": "Empty. Stopper lifts out. Limit fill to shoulder at 0.22 m."
+    },
+    {
+      "id": "bar_glass_5_cork",
+      "node": "bar_glass_5_cork",
+      "asset": "coast.stopper",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.421,
+        1.707,
+        -5.189
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0465,
+          0.0
+        ],
+        "size_m": [
+          0.086,
+          0.093,
+          0.086
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0465,
+        0.0
+      ],
+      "support": "bar_glass_5"
+    },
+    {
+      "id": "bar_glass_6",
+      "node": "bar_glass_6",
+      "asset": "coast.bottle",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "glass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.121,
+        1.336,
+        -5.189
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2095,
+          0.0
+        ],
+        "size_m": [
+          0.208,
+          0.419,
+          0.212
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2095,
+        0.0
+      ],
+      "support": "upper_bar",
+      "notes": "Empty. Stopper lifts out. Limit fill to shoulder at 0.22 m."
+    },
+    {
+      "id": "bar_glass_6_cork",
+      "node": "bar_glass_6_cork",
+      "asset": "coast.stopper",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.121,
+        1.707,
+        -5.189
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0465,
+          0.0
+        ],
+        "size_m": [
+          0.086,
+          0.093,
+          0.086
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0465,
+        0.0
+      ],
+      "support": "bar_glass_6"
+    },
+    {
+      "id": "table_mat_0",
+      "node": "table_mat_0",
+      "asset": "coast.compass_rug",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.5,
+        0.011,
+        0.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.018,
+          0.0
+        ],
+        "size_m": [
+          2.616,
+          0.036,
+          2.616
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.018,
+        0.0
+      ]
+    },
+    {
+      "id": "table_mat_1",
+      "node": "table_mat_1",
+      "asset": "coast.compass_rug",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.6,
+        0.011,
+        2.6
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.018,
+          0.0
+        ],
+        "size_m": [
+          2.616,
+          0.036,
+          2.616
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.018,
+        0.0
+      ]
+    },
+    {
+      "id": "table_mat_2",
+      "node": "table_mat_2",
+      "asset": "coast.compass_rug",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.4,
+        0.011,
+        2.6
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.018,
+          0.0
+        ],
+        "size_m": [
+          2.616,
+          0.036,
+          2.616
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.018,
+        0.0
+      ]
+    },
+    {
+      "id": "table_mat_3",
+      "node": "table_mat_3",
+      "asset": "coast.compass_rug",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.0,
+        0.011,
+        -3.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.018,
+          0.0
+        ],
+        "size_m": [
+          2.616,
+          0.036,
+          2.616
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.018,
+        0.0
+      ]
+    },
+    {
+      "id": "wind_chart",
+      "node": "wind_chart",
+      "asset": "coast.coast_chart",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.48,
+        0.961,
+        -5.2775
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.465,
+          0.0
+        ],
+        "size_m": [
+          1.752,
+          0.93,
+          0.195
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Decorative plotting lines. No additional location or quest information."
+    }
+  ]
+}

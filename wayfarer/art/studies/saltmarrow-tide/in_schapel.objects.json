@@ -1,0 +1,1672 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "room",
+  "anchor": "schapel",
+  "cell": "in_schapel",
+  "objects": [
+    {
+      "id": "entry_leaf",
+      "node": "entry_leaf",
+      "asset": "building.door",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "wood",
+      "actions": [
+        "open"
+      ],
+      "position_m": [
+        -0.777,
+        0.0,
+        7.287
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "hinge",
+      "bounds": {
+        "center_m": [
+          0.776999,
+          1.132,
+          -0.081967
+        ],
+        "size_m": [
+          1.563,
+          2.264,
+          0.280934
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "in_schapel.exit"
+      },
+      "notes": "Local +Y, 0 to +90 degrees inward. Maintain the game exit trigger and 1.56 m sweep."
+    },
+    {
+      "id": "mat",
+      "node": "mat",
+      "asset": "coast.threshold_mat",
+      "kind": "loose",
+      "owner": "oona",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.008,
+        6.875
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          0.0
+        ],
+        "size_m": [
+          1.924,
+          0.033,
+          1.253
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        0.0
+      ]
+    },
+    {
+      "id": "port_lamp",
+      "node": "port_lamp",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -4.756,
+        2.146,
+        -6.881
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.36352,
+          0.730266,
+          0.36352
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "port_lamp_glow",
+      "node": "port_lamp_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -4.756,
+        2.242,
+        -6.881
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.273492,
+          0.31,
+          0.273492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "port_lamp",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "starboard_lamp",
+      "node": "starboard_lamp",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        4.756,
+        2.146,
+        -6.881
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.36352,
+          0.730266,
+          0.36352
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "starboard_lamp_glow",
+      "node": "starboard_lamp_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        4.756,
+        2.242,
+        -6.881
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.273492,
+          0.31,
+          0.273492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "starboard_lamp",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "lunar_dial",
+      "node": "lunar_dial",
+      "asset": "coast.tide_dial",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        2.365044,
+        -7.09975
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.680956,
+          0.0
+        ],
+        "size_m": [
+          1.432,
+          1.361913,
+          0.3135
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Display only. Retain the original game clock."
+    },
+    {
+      "id": "lunar_dial_hand_0",
+      "node": "lunar_dial_hand_0",
+      "asset": "coast.dial_pointer",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        3.046,
+        -6.912
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "center",
+      "bounds": {
+        "center_m": [
+          0.149243,
+          0.178899,
+          0.0
+        ],
+        "size_m": [
+          0.480486,
+          0.53089,
+          0.066
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "lunar_dial",
+      "notes": "Local Z rotates through 360 degrees on the dial face."
+    },
+    {
+      "id": "lunar_dial_hand_1",
+      "node": "lunar_dial_hand_1",
+      "asset": "coast.dial_pointer",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        3.046,
+        -6.852
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "center",
+      "bounds": {
+        "center_m": [
+          -0.153907,
+          0.022818,
+          0.0
+        ],
+        "size_m": [
+          0.489814,
+          0.218729,
+          0.066
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "lunar_dial",
+      "notes": "Local Z rotates through 360 degrees on the dial face."
+    },
+    {
+      "id": "chapel_sail_0",
+      "node": "chapel_sail_0",
+      "asset": "coast.signal_flag",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -4.522,
+        2.88179,
+        -4.521
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.551605,
+          0.0
+        ],
+        "size_m": [
+          0.7452,
+          1.10321,
+          0.348
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "chapel_sail_1",
+      "node": "chapel_sail_1",
+      "asset": "coast.signal_flag",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -4.522,
+        2.88179,
+        -1.391353
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.551605,
+          0.0
+        ],
+        "size_m": [
+          0.7452,
+          1.10321,
+          0.295294
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "chapel_sail_2",
+      "node": "chapel_sail_2",
+      "asset": "coast.signal_flag",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -4.522,
+        2.88179,
+        1.76002
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.551605,
+          0.0
+        ],
+        "size_m": [
+          0.7452,
+          1.10321,
+          0.286039
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "chapel_sail_3",
+      "node": "chapel_sail_3",
+      "asset": "coast.signal_flag",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -4.522,
+        2.88179,
+        4.91547
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.551605,
+          0.0
+        ],
+        "size_m": [
+          0.7452,
+          1.10321,
+          0.284941
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "vigils_0",
+      "node": "vigils_0",
+      "asset": "coast.wall_shelf",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.086,
+        1.286,
+        -6.917
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.198,
+          0.0
+        ],
+        "size_m": [
+          1.2,
+          0.396,
+          0.414
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "vigils_0_1",
+      "node": "vigils_0_1",
+      "asset": "coast.candle",
+      "kind": "loose",
+      "owner": "oona",
+      "material": "wax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.536,
+        1.682,
+        -6.929
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.116,
+          0.0
+        ],
+        "size_m": [
+          0.195918,
+          0.232,
+          0.206
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.116,
+        0.0
+      ],
+      "support": "vigils_0"
+    },
+    {
+      "id": "vigils_0_1_flame",
+      "node": "vigils_0_1_flame",
+      "asset": "coast.flame",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "light",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.536,
+        1.877039,
+        -6.929
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.081961,
+          0.0
+        ],
+        "size_m": [
+          0.074,
+          0.163922,
+          0.064086
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "vigils_0_1",
+      "notes": "Hide flame only when unlit. Wick stays."
+    },
+    {
+      "id": "vigils_0_2",
+      "node": "vigils_0_2",
+      "asset": "coast.candle",
+      "kind": "loose",
+      "owner": "oona",
+      "material": "wax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.236,
+        1.682,
+        -6.929
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1505,
+          0.0
+        ],
+        "size_m": [
+          0.195918,
+          0.301,
+          0.206
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1505,
+        0.0
+      ],
+      "support": "vigils_0"
+    },
+    {
+      "id": "vigils_0_2_flame",
+      "node": "vigils_0_2_flame",
+      "asset": "coast.flame",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "light",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.236,
+        1.946039,
+        -6.929
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.081961,
+          0.0
+        ],
+        "size_m": [
+          0.074,
+          0.163922,
+          0.064086
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "vigils_0_2",
+      "notes": "Hide flame only when unlit. Wick stays."
+    },
+    {
+      "id": "vigils_0_3",
+      "node": "vigils_0_3",
+      "asset": "coast.candle",
+      "kind": "loose",
+      "owner": "oona",
+      "material": "wax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.936,
+        1.682,
+        -6.929
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.185,
+          0.0
+        ],
+        "size_m": [
+          0.195918,
+          0.37,
+          0.206
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.185,
+        0.0
+      ],
+      "support": "vigils_0"
+    },
+    {
+      "id": "vigils_0_3_flame",
+      "node": "vigils_0_3_flame",
+      "asset": "coast.flame",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "light",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.936,
+        2.015039,
+        -6.929
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.081961,
+          0.0
+        ],
+        "size_m": [
+          0.074,
+          0.163922,
+          0.064086
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "vigils_0_3",
+      "notes": "Hide flame only when unlit. Wick stays."
+    },
+    {
+      "id": "vigils_0_4",
+      "node": "vigils_0_4",
+      "asset": "coast.candle",
+      "kind": "loose",
+      "owner": "oona",
+      "material": "wax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.636,
+        1.682,
+        -6.929
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.116,
+          0.0
+        ],
+        "size_m": [
+          0.195918,
+          0.232,
+          0.206
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.116,
+        0.0
+      ],
+      "support": "vigils_0"
+    },
+    {
+      "id": "vigils_0_4_flame",
+      "node": "vigils_0_4_flame",
+      "asset": "coast.flame",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "light",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.636,
+        1.877039,
+        -6.929
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.081961,
+          0.0
+        ],
+        "size_m": [
+          0.074,
+          0.163922,
+          0.064086
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "vigils_0_4",
+      "notes": "Hide flame only when unlit. Wick stays."
+    },
+    {
+      "id": "choir_lamp_0",
+      "node": "choir_lamp_0",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.086,
+        3.414,
+        -6.82
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.36352,
+          0.730266,
+          0.36352
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "choir_lamp_0_glow",
+      "node": "choir_lamp_0_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.086,
+        3.51,
+        -6.82
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.273492,
+          0.31,
+          0.273492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "choir_lamp_0",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "chapel_sail_4",
+      "node": "chapel_sail_4",
+      "asset": "coast.signal_flag",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        4.522,
+        2.88179,
+        -4.521
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.551605,
+          0.0
+        ],
+        "size_m": [
+          0.7452,
+          1.10321,
+          0.348
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "chapel_sail_5",
+      "node": "chapel_sail_5",
+      "asset": "coast.signal_flag",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        4.522,
+        2.88179,
+        -1.391353
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.551605,
+          0.0
+        ],
+        "size_m": [
+          0.7452,
+          1.10321,
+          0.295294
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "chapel_sail_6",
+      "node": "chapel_sail_6",
+      "asset": "coast.signal_flag",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        4.522,
+        2.88179,
+        1.76002
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.551605,
+          0.0
+        ],
+        "size_m": [
+          0.7452,
+          1.10321,
+          0.286039
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "chapel_sail_7",
+      "node": "chapel_sail_7",
+      "asset": "coast.signal_flag",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        4.522,
+        2.88179,
+        4.91547
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.551605,
+          0.0
+        ],
+        "size_m": [
+          0.7452,
+          1.10321,
+          0.284941
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "vigils_2",
+      "node": "vigils_2",
+      "asset": "coast.wall_shelf",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.086,
+        1.286,
+        -6.917
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.198,
+          0.0
+        ],
+        "size_m": [
+          1.2,
+          0.396,
+          0.414
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "vigils_2_1",
+      "node": "vigils_2_1",
+      "asset": "coast.candle",
+      "kind": "loose",
+      "owner": "oona",
+      "material": "wax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.636,
+        1.682,
+        -6.929
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.116,
+          0.0
+        ],
+        "size_m": [
+          0.195918,
+          0.232,
+          0.206
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.116,
+        0.0
+      ],
+      "support": "vigils_2"
+    },
+    {
+      "id": "vigils_2_1_flame",
+      "node": "vigils_2_1_flame",
+      "asset": "coast.flame",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "light",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.636,
+        1.877039,
+        -6.929
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.081961,
+          0.0
+        ],
+        "size_m": [
+          0.074,
+          0.163922,
+          0.064086
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "vigils_2_1",
+      "notes": "Hide flame only when unlit. Wick stays."
+    },
+    {
+      "id": "vigils_2_2",
+      "node": "vigils_2_2",
+      "asset": "coast.candle",
+      "kind": "loose",
+      "owner": "oona",
+      "material": "wax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.936,
+        1.682,
+        -6.929
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1505,
+          0.0
+        ],
+        "size_m": [
+          0.195918,
+          0.301,
+          0.206
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1505,
+        0.0
+      ],
+      "support": "vigils_2"
+    },
+    {
+      "id": "vigils_2_2_flame",
+      "node": "vigils_2_2_flame",
+      "asset": "coast.flame",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "light",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.936,
+        1.946039,
+        -6.929
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.081961,
+          0.0
+        ],
+        "size_m": [
+          0.074,
+          0.163922,
+          0.064086
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "vigils_2_2",
+      "notes": "Hide flame only when unlit. Wick stays."
+    },
+    {
+      "id": "vigils_2_3",
+      "node": "vigils_2_3",
+      "asset": "coast.candle",
+      "kind": "loose",
+      "owner": "oona",
+      "material": "wax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.236,
+        1.682,
+        -6.929
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.185,
+          0.0
+        ],
+        "size_m": [
+          0.195918,
+          0.37,
+          0.206
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.185,
+        0.0
+      ],
+      "support": "vigils_2"
+    },
+    {
+      "id": "vigils_2_3_flame",
+      "node": "vigils_2_3_flame",
+      "asset": "coast.flame",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "light",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.236,
+        2.015039,
+        -6.929
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.081961,
+          0.0
+        ],
+        "size_m": [
+          0.074,
+          0.163922,
+          0.064086
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "vigils_2_3",
+      "notes": "Hide flame only when unlit. Wick stays."
+    },
+    {
+      "id": "vigils_2_4",
+      "node": "vigils_2_4",
+      "asset": "coast.candle",
+      "kind": "loose",
+      "owner": "oona",
+      "material": "wax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.536,
+        1.682,
+        -6.929
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.116,
+          0.0
+        ],
+        "size_m": [
+          0.195918,
+          0.232,
+          0.206
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.116,
+        0.0
+      ],
+      "support": "vigils_2"
+    },
+    {
+      "id": "vigils_2_4_flame",
+      "node": "vigils_2_4_flame",
+      "asset": "coast.flame",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "light",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.536,
+        1.877039,
+        -6.929
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.081961,
+          0.0
+        ],
+        "size_m": [
+          0.074,
+          0.163922,
+          0.064086
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "vigils_2_4",
+      "notes": "Hide flame only when unlit. Wick stays."
+    },
+    {
+      "id": "choir_lamp_2",
+      "node": "choir_lamp_2",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.086,
+        3.414,
+        -6.82
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.36352,
+          0.730266,
+          0.36352
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "choir_lamp_2_glow",
+      "node": "choir_lamp_2_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.086,
+        3.51,
+        -6.82
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.273492,
+          0.31,
+          0.273492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "choir_lamp_2",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "aisle",
+      "node": "aisle",
+      "asset": "coast.ceremonial_runner",
+      "kind": "loose",
+      "owner": "oona",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.008,
+        0.379
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          0.0
+        ],
+        "size_m": [
+          1.901,
+          0.033,
+          10.625
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        0.0
+      ]
+    }
+  ]
+}

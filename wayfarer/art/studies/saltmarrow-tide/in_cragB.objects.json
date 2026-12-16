@@ -1,0 +1,1851 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "room",
+  "anchor": "cragB",
+  "cell": "in_cragB",
+  "objects": [
+    {
+      "id": "entry_leaf",
+      "node": "entry_leaf",
+      "asset": "building.door",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "wood",
+      "actions": [
+        "open"
+      ],
+      "position_m": [
+        -0.777,
+        0.0,
+        3.287
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "hinge",
+      "bounds": {
+        "center_m": [
+          0.777,
+          1.132,
+          -0.081967
+        ],
+        "size_m": [
+          1.563,
+          2.264,
+          0.280934
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "in_cragB.exit"
+      },
+      "notes": "Local +Y, 0 to +90 degrees inward. Maintain the game exit trigger and 1.56 m sweep."
+    },
+    {
+      "id": "mat",
+      "node": "mat",
+      "asset": "coast.threshold_mat",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.008,
+        2.875
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          0.0
+        ],
+        "size_m": [
+          1.924,
+          0.033,
+          1.253
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        0.0
+      ]
+    },
+    {
+      "id": "firelight_0",
+      "node": "firelight_0",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.281,
+        2.116,
+        -2.726
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.36352,
+          0.730266,
+          0.36352
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "firelight_0_glow",
+      "node": "firelight_0_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.281,
+        2.212,
+        -2.726
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.273492,
+          0.31,
+          0.273492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "firelight_0",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "firelight_2",
+      "node": "firelight_2",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.281,
+        2.116,
+        -2.726
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.36352,
+          0.730266,
+          0.36352
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "firelight_2_glow",
+      "node": "firelight_2_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.281,
+        2.212,
+        -2.726
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.273492,
+          0.31,
+          0.273492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "firelight_2",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "hearth_tile",
+      "node": "hearth_tile",
+      "asset": "coast.emblem",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "ceramic",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        1.6285,
+        -2.500911
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.6805,
+          0.0
+        ],
+        "size_m": [
+          1.338,
+          1.361,
+          0.286178
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "votive_0",
+      "node": "votive_0",
+      "asset": "coast.candle",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "wax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.849,
+        1.586,
+        -2.561
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1395,
+          0.0
+        ],
+        "size_m": [
+          0.195918,
+          0.279,
+          0.206
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1395,
+        0.0
+      ]
+    },
+    {
+      "id": "votive_0_flame",
+      "node": "votive_0_flame",
+      "asset": "coast.flame",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "light",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -0.849,
+        1.828039,
+        -2.561
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.081961,
+          0.0
+        ],
+        "size_m": [
+          0.074,
+          0.163922,
+          0.064086
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "votive_0",
+      "notes": "Hide flame only when unlit. Wick stays."
+    },
+    {
+      "id": "votive_2",
+      "node": "votive_2",
+      "asset": "coast.candle",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "wax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.849,
+        1.586,
+        -2.561
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1885,
+          0.0
+        ],
+        "size_m": [
+          0.195918,
+          0.377,
+          0.206
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1885,
+        0.0
+      ]
+    },
+    {
+      "id": "votive_2_flame",
+      "node": "votive_2_flame",
+      "asset": "coast.flame",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "light",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.849,
+        1.926039,
+        -2.561
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.081961,
+          0.0
+        ],
+        "size_m": [
+          0.074,
+          0.163922,
+          0.064086
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "votive_2",
+      "notes": "Hide flame only when unlit. Wick stays."
+    },
+    {
+      "id": "dinner_rug",
+      "node": "dinner_rug",
+      "asset": "coast.woven_rug",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.401,
+        0.008,
+        0.437
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          0.0
+        ],
+        "size_m": [
+          3.215,
+          0.033,
+          1.968
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        0.0
+      ]
+    },
+    {
+      "id": "bedside",
+      "node": "bedside",
+      "asset": "coast.runner",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.958,
+        0.008,
+        -1.51
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          0.0
+        ],
+        "size_m": [
+          0.924,
+          0.033,
+          2.861
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        0.0
+      ]
+    },
+    {
+      "id": "collection",
+      "node": "collection",
+      "asset": "coast.curio_frame",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.573,
+        1.6235,
+        -3.13725
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.5835,
+          0.0
+        ],
+        "size_m": [
+          1.802,
+          1.167,
+          0.2795
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "collection_fan_0",
+      "node": "collection_fan_0",
+      "asset": "coast.scallop",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "shell",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.984946,
+        1.719735,
+        -3.060291
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.154379,
+          0.0
+        ],
+        "size_m": [
+          0.332188,
+          0.308758,
+          0.049407
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.154379,
+        0.0
+      ],
+      "support": "collection"
+    },
+    {
+      "id": "collection_fan_1",
+      "node": "collection_fan_1",
+      "asset": "coast.scallop",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "shell",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.572946,
+        1.719735,
+        -3.060291
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.154379,
+          0.0
+        ],
+        "size_m": [
+          0.332188,
+          0.308758,
+          0.049407
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.154379,
+        0.0
+      ],
+      "support": "collection"
+    },
+    {
+      "id": "collection_fan_2",
+      "node": "collection_fan_2",
+      "asset": "coast.scallop",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "shell",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.160946,
+        1.719735,
+        -3.060291
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.154379,
+          0.0
+        ],
+        "size_m": [
+          0.332188,
+          0.308758,
+          0.049407
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.154379,
+        0.0
+      ],
+      "support": "collection"
+    },
+    {
+      "id": "collection_fan_3",
+      "node": "collection_fan_3",
+      "asset": "coast.scallop",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "shell",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.984946,
+        2.221735,
+        -3.060291
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.154379,
+          0.0
+        ],
+        "size_m": [
+          0.332188,
+          0.308758,
+          0.049407
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.154379,
+        0.0
+      ],
+      "support": "collection"
+    },
+    {
+      "id": "collection_fan_4",
+      "node": "collection_fan_4",
+      "asset": "coast.scallop",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "shell",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.572946,
+        2.221735,
+        -3.060291
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.154379,
+          0.0
+        ],
+        "size_m": [
+          0.332188,
+          0.308758,
+          0.049407
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.154379,
+        0.0
+      ],
+      "support": "collection"
+    },
+    {
+      "id": "collection_fan_5",
+      "node": "collection_fan_5",
+      "asset": "coast.scallop",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "shell",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.160946,
+        2.221735,
+        -3.060291
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.154379,
+          0.0
+        ],
+        "size_m": [
+          0.332188,
+          0.308758,
+          0.049407
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.154379,
+        0.0
+      ],
+      "support": "collection"
+    },
+    {
+      "id": "samples",
+      "node": "samples",
+      "asset": "coast.wall_shelf",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.564,
+        1.096,
+        -3.141
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.198,
+          0.0
+        ],
+        "size_m": [
+          1.939,
+          0.396,
+          0.414
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "samples_1",
+      "node": "samples_1",
+      "asset": "coast.bottle",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "glass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.7884,
+        1.492,
+        -3.153
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2095,
+          0.0
+        ],
+        "size_m": [
+          0.208,
+          0.419,
+          0.212
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2095,
+        0.0
+      ],
+      "support": "samples",
+      "notes": "Empty. Stopper lifts out. Limit fill to shoulder at 0.22 m."
+    },
+    {
+      "id": "samples_1_cork",
+      "node": "samples_1_cork",
+      "asset": "coast.stopper",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.7884,
+        1.863,
+        -3.153
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0465,
+          0.0
+        ],
+        "size_m": [
+          0.086,
+          0.093,
+          0.086
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0465,
+        0.0
+      ],
+      "support": "samples_1"
+    },
+    {
+      "id": "samples_2",
+      "node": "samples_2",
+      "asset": "coast.bottle",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "glass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.1762,
+        1.492,
+        -3.153
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2095,
+          0.0
+        ],
+        "size_m": [
+          0.208,
+          0.419,
+          0.212
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2095,
+        0.0
+      ],
+      "support": "samples",
+      "notes": "Empty. Stopper lifts out. Limit fill to shoulder at 0.22 m."
+    },
+    {
+      "id": "samples_2_cork",
+      "node": "samples_2_cork",
+      "asset": "coast.stopper",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.1762,
+        1.863,
+        -3.153
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0465,
+          0.0
+        ],
+        "size_m": [
+          0.086,
+          0.093,
+          0.086
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0465,
+        0.0
+      ],
+      "support": "samples_2"
+    },
+    {
+      "id": "samples_3",
+      "node": "samples_3",
+      "asset": "coast.bottle",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "glass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.564,
+        1.492,
+        -3.153
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2095,
+          0.0
+        ],
+        "size_m": [
+          0.208,
+          0.419,
+          0.212
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2095,
+        0.0
+      ],
+      "support": "samples",
+      "notes": "Empty. Stopper lifts out. Limit fill to shoulder at 0.22 m."
+    },
+    {
+      "id": "samples_3_cork",
+      "node": "samples_3_cork",
+      "asset": "coast.stopper",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.564,
+        1.863,
+        -3.153
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0465,
+          0.0
+        ],
+        "size_m": [
+          0.086,
+          0.093,
+          0.086
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0465,
+        0.0
+      ],
+      "support": "samples_3"
+    },
+    {
+      "id": "samples_4",
+      "node": "samples_4",
+      "asset": "coast.bottle",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "glass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.9518,
+        1.492,
+        -3.153
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2095,
+          0.0
+        ],
+        "size_m": [
+          0.208,
+          0.419,
+          0.212
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2095,
+        0.0
+      ],
+      "support": "samples",
+      "notes": "Empty. Stopper lifts out. Limit fill to shoulder at 0.22 m."
+    },
+    {
+      "id": "samples_4_cork",
+      "node": "samples_4_cork",
+      "asset": "coast.stopper",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.9518,
+        1.863,
+        -3.153
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0465,
+          0.0
+        ],
+        "size_m": [
+          0.086,
+          0.093,
+          0.086
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0465,
+        0.0
+      ],
+      "support": "samples_4"
+    },
+    {
+      "id": "samples_5",
+      "node": "samples_5",
+      "asset": "coast.bottle",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "glass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.3396,
+        1.492,
+        -3.153
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2095,
+          0.0
+        ],
+        "size_m": [
+          0.208,
+          0.419,
+          0.212
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2095,
+        0.0
+      ],
+      "support": "samples",
+      "notes": "Empty. Stopper lifts out. Limit fill to shoulder at 0.22 m."
+    },
+    {
+      "id": "samples_5_cork",
+      "node": "samples_5_cork",
+      "asset": "coast.stopper",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.3396,
+        1.863,
+        -3.153
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0465,
+          0.0
+        ],
+        "size_m": [
+          0.086,
+          0.093,
+          0.086
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0465,
+        0.0
+      ],
+      "support": "samples_5"
+    },
+    {
+      "id": "spares",
+      "node": "spares",
+      "asset": "coast.wall_shelf",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.564,
+        1.842,
+        -3.141
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.198,
+          0.0
+        ],
+        "size_m": [
+          1.939,
+          0.396,
+          0.414
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "spares_1",
+      "node": "spares_1",
+      "asset": "coast.candle",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "wax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.7884,
+        2.238,
+        -3.153
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.116,
+          0.0
+        ],
+        "size_m": [
+          0.195918,
+          0.232,
+          0.206
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.116,
+        0.0
+      ],
+      "support": "spares"
+    },
+    {
+      "id": "spares_1_flame",
+      "node": "spares_1_flame",
+      "asset": "coast.flame",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "light",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.7884,
+        2.433039,
+        -3.153
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.081961,
+          0.0
+        ],
+        "size_m": [
+          0.074,
+          0.163922,
+          0.064086
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "spares_1",
+      "notes": "Hide flame only when unlit. Wick stays."
+    },
+    {
+      "id": "spares_2",
+      "node": "spares_2",
+      "asset": "coast.candle",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "wax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.1762,
+        2.238,
+        -3.153
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1505,
+          0.0
+        ],
+        "size_m": [
+          0.195918,
+          0.301,
+          0.206
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1505,
+        0.0
+      ],
+      "support": "spares"
+    },
+    {
+      "id": "spares_2_flame",
+      "node": "spares_2_flame",
+      "asset": "coast.flame",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "light",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.1762,
+        2.502039,
+        -3.153
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.081961,
+          0.0
+        ],
+        "size_m": [
+          0.074,
+          0.163922,
+          0.064086
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "spares_2",
+      "notes": "Hide flame only when unlit. Wick stays."
+    },
+    {
+      "id": "spares_3",
+      "node": "spares_3",
+      "asset": "coast.candle",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "wax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.564,
+        2.238,
+        -3.153
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.185,
+          0.0
+        ],
+        "size_m": [
+          0.195918,
+          0.37,
+          0.206
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.185,
+        0.0
+      ],
+      "support": "spares"
+    },
+    {
+      "id": "spares_3_flame",
+      "node": "spares_3_flame",
+      "asset": "coast.flame",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "light",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.564,
+        2.571039,
+        -3.153
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.081961,
+          0.0
+        ],
+        "size_m": [
+          0.074,
+          0.163922,
+          0.064086
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "spares_3",
+      "notes": "Hide flame only when unlit. Wick stays."
+    },
+    {
+      "id": "spares_4",
+      "node": "spares_4",
+      "asset": "coast.candle",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "wax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.9518,
+        2.238,
+        -3.153
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.116,
+          0.0
+        ],
+        "size_m": [
+          0.195918,
+          0.232,
+          0.206
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.116,
+        0.0
+      ],
+      "support": "spares"
+    },
+    {
+      "id": "spares_4_flame",
+      "node": "spares_4_flame",
+      "asset": "coast.flame",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "light",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.9518,
+        2.433039,
+        -3.153
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.081961,
+          0.0
+        ],
+        "size_m": [
+          0.074,
+          0.163922,
+          0.064086
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "spares_4",
+      "notes": "Hide flame only when unlit. Wick stays."
+    },
+    {
+      "id": "spares_5",
+      "node": "spares_5",
+      "asset": "coast.candle",
+      "kind": "loose",
+      "owner": "agna",
+      "material": "wax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.3396,
+        2.238,
+        -3.153
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1505,
+          0.0
+        ],
+        "size_m": [
+          0.195918,
+          0.301,
+          0.206
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1505,
+        0.0
+      ],
+      "support": "spares"
+    },
+    {
+      "id": "spares_5_flame",
+      "node": "spares_5_flame",
+      "asset": "coast.flame",
+      "kind": "fixture",
+      "owner": "agna",
+      "material": "light",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.3396,
+        2.502039,
+        -3.153
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.081961,
+          0.0
+        ],
+        "size_m": [
+          0.074,
+          0.163922,
+          0.064086
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "spares_5",
+      "notes": "Hide flame only when unlit. Wick stays."
+    }
+  ]
+}

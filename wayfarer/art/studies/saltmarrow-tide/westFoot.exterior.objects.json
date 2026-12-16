@@ -1,0 +1,349 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "cell",
+  "anchor": "vale",
+  "cell": "vale",
+  "objects": [
+    {
+      "id": "westfoot_west5_line",
+      "node": "westfoot_west5_line",
+      "asset": "coast.fender_line",
+      "kind": "fixture",
+      "owner": "public",
+      "material": "rope",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -35.797035,
+        2.008,
+        -1072.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.478287,
+          0.0
+        ],
+        "size_m": [
+          0.406966,
+          0.956573,
+          0.052
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "westfoot_west5_float",
+      "node": "westfoot_west5_float",
+      "asset": "coast.fender",
+      "kind": "loose",
+      "owner": "public",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -35.978001,
+        1.393,
+        -1072.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.319,
+          0.0
+        ],
+        "size_m": [
+          0.304338,
+          0.638,
+          0.32
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.319,
+        0.0
+      ],
+      "support": "westfoot_west5_line"
+    },
+    {
+      "id": "westfoot_cleat_0",
+      "node": "westfoot_cleat_0",
+      "asset": "coast.cleat",
+      "kind": "fixture",
+      "owner": "public",
+      "material": "iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -35.599998,
+        2.955,
+        -1072.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.098654,
+          0.0
+        ],
+        "size_m": [
+          0.306,
+          0.197308,
+          0.628
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "westfoot_warp_0",
+      "node": "westfoot_warp_0",
+      "asset": "coast.mooring_rope",
+      "kind": "loose",
+      "owner": "public",
+      "material": "rope",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -35.599998,
+        2.979876,
+        -1071.999634
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.070588,
+          0.0
+        ],
+        "size_m": [
+          0.424,
+          0.141177,
+          0.42325
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.070588,
+        0.0
+      ],
+      "support": "westfoot_cleat_0"
+    },
+    {
+      "id": "westfoot_east6_line",
+      "node": "westfoot_east6_line",
+      "asset": "coast.fender_line",
+      "kind": "fixture",
+      "owner": "public",
+      "material": "rope",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -32.202965,
+        2.008,
+        -1066.599976
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.478287,
+          0.0
+        ],
+        "size_m": [
+          0.406966,
+          0.956573,
+          0.052
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "westfoot_east6_float",
+      "node": "westfoot_east6_float",
+      "asset": "coast.fender",
+      "kind": "loose",
+      "owner": "public",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -32.021999,
+        1.393,
+        -1066.599976
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.319,
+          0.0
+        ],
+        "size_m": [
+          0.304338,
+          0.638,
+          0.32
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.319,
+        0.0
+      ],
+      "support": "westfoot_east6_line"
+    },
+    {
+      "id": "westfoot_cleat_2",
+      "node": "westfoot_cleat_2",
+      "asset": "coast.cleat",
+      "kind": "fixture",
+      "owner": "public",
+      "material": "iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -32.400002,
+        2.955,
+        -1066.599976
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.098654,
+          0.0
+        ],
+        "size_m": [
+          0.306,
+          0.197308,
+          0.628
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "westfoot_warp_2",
+      "node": "westfoot_warp_2",
+      "asset": "coast.mooring_rope",
+      "kind": "loose",
+      "owner": "public",
+      "material": "rope",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -32.400002,
+        2.979876,
+        -1066.599609
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.070588,
+          0.0
+        ],
+        "size_m": [
+          0.424,
+          0.141177,
+          0.42325
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.070588,
+        0.0
+      ],
+      "support": "westfoot_cleat_2"
+    }
+  ]
+}

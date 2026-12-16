@@ -1,0 +1,1266 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "room",
+  "anchor": "bramB",
+  "cell": "in_bramB",
+  "objects": [
+    {
+      "id": "entry_leaf",
+      "node": "entry_leaf",
+      "asset": "building.door",
+      "kind": "fixture",
+      "owner": "hob",
+      "material": "wood",
+      "actions": [
+        "open"
+      ],
+      "position_m": [
+        -0.777,
+        0.0,
+        3.287
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "hinge",
+      "bounds": {
+        "center_m": [
+          0.777,
+          1.132,
+          -0.139697
+        ],
+        "size_m": [
+          1.563,
+          2.264,
+          0.396395
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "in_bramB.exit"
+      },
+      "notes": "Local +Y, 0 to +90 degrees inward. Maintain the game exit trigger and 1.56 m sweep."
+    },
+    {
+      "id": "mat",
+      "node": "mat",
+      "asset": "coast.threshold_mat",
+      "kind": "loose",
+      "owner": "hob",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.008,
+        2.875
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          0.0
+        ],
+        "size_m": [
+          1.924,
+          0.033,
+          1.253
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        0.0
+      ]
+    },
+    {
+      "id": "firelight_0",
+      "node": "firelight_0",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "hob",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.281,
+        2.116,
+        -2.726
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.36352,
+          0.730266,
+          0.36352
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "firelight_0_glow",
+      "node": "firelight_0_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "hob",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.281,
+        2.212,
+        -2.726
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.273492,
+          0.31,
+          0.273492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "firelight_0",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "firelight_2",
+      "node": "firelight_2",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "hob",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.281,
+        2.116,
+        -2.726
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.36352,
+          0.730266,
+          0.36352
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "firelight_2_glow",
+      "node": "firelight_2_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "hob",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.281,
+        2.212,
+        -2.726
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.273492,
+          0.31,
+          0.273492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "firelight_2",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "hearth_tile",
+      "node": "hearth_tile",
+      "asset": "coast.emblem",
+      "kind": "fixture",
+      "owner": "hob",
+      "material": "ceramic",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        1.6285,
+        -2.400205
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.6805,
+          0.0
+        ],
+        "size_m": [
+          1.338,
+          1.361,
+          0.48759
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "votive_0",
+      "node": "votive_0",
+      "asset": "coast.candle",
+      "kind": "loose",
+      "owner": "hob",
+      "material": "wax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.849,
+        1.586,
+        -2.561
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1395,
+          0.0
+        ],
+        "size_m": [
+          0.195918,
+          0.279,
+          0.206
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1395,
+        0.0
+      ]
+    },
+    {
+      "id": "votive_0_flame",
+      "node": "votive_0_flame",
+      "asset": "coast.flame",
+      "kind": "fixture",
+      "owner": "hob",
+      "material": "light",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -0.849,
+        1.828039,
+        -2.561
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.081961,
+          0.0
+        ],
+        "size_m": [
+          0.074,
+          0.163922,
+          0.064086
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "votive_0",
+      "notes": "Hide flame only when unlit. Wick stays."
+    },
+    {
+      "id": "votive_2",
+      "node": "votive_2",
+      "asset": "coast.candle",
+      "kind": "loose",
+      "owner": "hob",
+      "material": "wax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.849,
+        1.586,
+        -2.561
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1885,
+          0.0
+        ],
+        "size_m": [
+          0.195918,
+          0.377,
+          0.206
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1885,
+        0.0
+      ]
+    },
+    {
+      "id": "votive_2_flame",
+      "node": "votive_2_flame",
+      "asset": "coast.flame",
+      "kind": "fixture",
+      "owner": "hob",
+      "material": "light",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.849,
+        1.926039,
+        -2.561
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.081961,
+          0.0
+        ],
+        "size_m": [
+          0.074,
+          0.163922,
+          0.064086
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "votive_2",
+      "notes": "Hide flame only when unlit. Wick stays."
+    },
+    {
+      "id": "dinner_rug",
+      "node": "dinner_rug",
+      "asset": "coast.woven_rug",
+      "kind": "loose",
+      "owner": "hob",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.401,
+        0.008,
+        0.437
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          0.0
+        ],
+        "size_m": [
+          3.215,
+          0.033,
+          1.968
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        0.0
+      ]
+    },
+    {
+      "id": "bedside",
+      "node": "bedside",
+      "asset": "coast.runner",
+      "kind": "loose",
+      "owner": "hob",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.958,
+        0.008,
+        -1.51
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          0.0
+        ],
+        "size_m": [
+          0.924,
+          0.033,
+          2.861
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        0.0
+      ]
+    },
+    {
+      "id": "stitchwork",
+      "node": "stitchwork",
+      "asset": "coast.embroidered_blossoms",
+      "kind": "fixture",
+      "owner": "hob",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.573,
+        1.5735,
+        -3.171525
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.6075,
+          0.0
+        ],
+        "size_m": [
+          1.755,
+          1.215,
+          0.31695
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "hanging_0",
+      "node": "hanging_0",
+      "asset": "coast.bell",
+      "kind": "fixture",
+      "owner": "hob",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.904,
+        2.217,
+        -2.959
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.253718,
+          0.0
+        ],
+        "size_m": [
+          0.276,
+          0.507436,
+          0.276
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "hanging_0_tongue",
+      "node": "hanging_0_tongue",
+      "asset": "coast.clapper",
+      "kind": "fixture",
+      "owner": "hob",
+      "material": "iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.904,
+        2.285,
+        -2.959
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "mount",
+      "bounds": {
+        "center_m": [
+          0.0,
+          -0.075489,
+          0.0
+        ],
+        "size_m": [
+          0.076,
+          0.150978,
+          0.065818
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "hanging_0",
+      "notes": "Swing about local X within 16 degrees either side of rest."
+    },
+    {
+      "id": "hanging_1",
+      "node": "hanging_1",
+      "asset": "coast.bell",
+      "kind": "fixture",
+      "owner": "hob",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.234,
+        2.217,
+        -2.959
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.253718,
+          0.0
+        ],
+        "size_m": [
+          0.276,
+          0.507436,
+          0.276
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "hanging_1_tongue",
+      "node": "hanging_1_tongue",
+      "asset": "coast.clapper",
+      "kind": "fixture",
+      "owner": "hob",
+      "material": "iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.234,
+        2.285,
+        -2.959
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "mount",
+      "bounds": {
+        "center_m": [
+          0.0,
+          -0.075489,
+          0.0
+        ],
+        "size_m": [
+          0.076,
+          0.150978,
+          0.065818
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "hanging_1",
+      "notes": "Swing about local X within 16 degrees either side of rest."
+    },
+    {
+      "id": "hanging_2",
+      "node": "hanging_2",
+      "asset": "coast.bell",
+      "kind": "fixture",
+      "owner": "hob",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.564,
+        2.217,
+        -2.959
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.253718,
+          0.0
+        ],
+        "size_m": [
+          0.276,
+          0.507436,
+          0.276
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "hanging_2_tongue",
+      "node": "hanging_2_tongue",
+      "asset": "coast.clapper",
+      "kind": "fixture",
+      "owner": "hob",
+      "material": "iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.564,
+        2.285,
+        -2.959
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "mount",
+      "bounds": {
+        "center_m": [
+          0.0,
+          -0.075489,
+          0.0
+        ],
+        "size_m": [
+          0.076,
+          0.150978,
+          0.065818
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "hanging_2",
+      "notes": "Swing about local X within 16 degrees either side of rest."
+    },
+    {
+      "id": "hanging_3",
+      "node": "hanging_3",
+      "asset": "coast.bell",
+      "kind": "fixture",
+      "owner": "hob",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.894,
+        2.217,
+        -2.959
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.253718,
+          0.0
+        ],
+        "size_m": [
+          0.276,
+          0.507436,
+          0.276
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "hanging_3_tongue",
+      "node": "hanging_3_tongue",
+      "asset": "coast.clapper",
+      "kind": "fixture",
+      "owner": "hob",
+      "material": "iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.894,
+        2.285,
+        -2.959
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "mount",
+      "bounds": {
+        "center_m": [
+          0.0,
+          -0.075489,
+          0.0
+        ],
+        "size_m": [
+          0.076,
+          0.150978,
+          0.065818
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "hanging_3",
+      "notes": "Swing about local X within 16 degrees either side of rest."
+    },
+    {
+      "id": "hanging_4",
+      "node": "hanging_4",
+      "asset": "coast.bell",
+      "kind": "fixture",
+      "owner": "hob",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.224,
+        2.217,
+        -2.959
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.253718,
+          0.0
+        ],
+        "size_m": [
+          0.276,
+          0.507436,
+          0.276
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "hanging_4_tongue",
+      "node": "hanging_4_tongue",
+      "asset": "coast.clapper",
+      "kind": "fixture",
+      "owner": "hob",
+      "material": "iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.224,
+        2.285,
+        -2.959
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "mount",
+      "bounds": {
+        "center_m": [
+          0.0,
+          -0.075489,
+          0.0
+        ],
+        "size_m": [
+          0.076,
+          0.150978,
+          0.065818
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "hanging_4",
+      "notes": "Swing about local X within 16 degrees either side of rest."
+    },
+    {
+      "id": "tools",
+      "node": "tools",
+      "asset": "coast.wall_shelf",
+      "kind": "fixture",
+      "owner": "hob",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.564,
+        0.962,
+        -3.141
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.198,
+          0.0
+        ],
+        "size_m": [
+          1.94,
+          0.396,
+          0.414
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "tools_1",
+      "node": "tools_1",
+      "asset": "coast.rope_coil",
+      "kind": "loose",
+      "owner": "hob",
+      "material": "hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.788,
+        1.365885,
+        -3.15278
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.077115,
+          0.0
+        ],
+        "size_m": [
+          0.343063,
+          0.15423,
+          0.34356
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.077115,
+        0.0
+      ],
+      "support": "tools"
+    },
+    {
+      "id": "tools_2",
+      "node": "tools_2",
+      "asset": "coast.rope_coil",
+      "kind": "loose",
+      "owner": "hob",
+      "material": "hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.176,
+        1.365885,
+        -3.15278
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.077115,
+          0.0
+        ],
+        "size_m": [
+          0.343064,
+          0.15423,
+          0.34356
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.077115,
+        0.0
+      ],
+      "support": "tools"
+    },
+    {
+      "id": "tools_3",
+      "node": "tools_3",
+      "asset": "coast.rope_coil",
+      "kind": "loose",
+      "owner": "hob",
+      "material": "hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.564,
+        1.365885,
+        -3.15278
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.077115,
+          0.0
+        ],
+        "size_m": [
+          0.343064,
+          0.15423,
+          0.34356
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.077115,
+        0.0
+      ],
+      "support": "tools"
+    },
+    {
+      "id": "tools_4",
+      "node": "tools_4",
+      "asset": "coast.rope_coil",
+      "kind": "loose",
+      "owner": "hob",
+      "material": "hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.952,
+        1.365885,
+        -3.15278
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.077115,
+          0.0
+        ],
+        "size_m": [
+          0.343064,
+          0.15423,
+          0.34356
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.077115,
+        0.0
+      ],
+      "support": "tools"
+    },
+    {
+      "id": "tools_5",
+      "node": "tools_5",
+      "asset": "coast.rope_coil",
+      "kind": "loose",
+      "owner": "hob",
+      "material": "hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.34,
+        1.365885,
+        -3.15278
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.077115,
+          0.0
+        ],
+        "size_m": [
+          0.343064,
+          0.15423,
+          0.34356
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.077115,
+        0.0
+      ],
+      "support": "tools"
+    }
+  ]
+}

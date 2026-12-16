@@ -1,0 +1,950 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "anchor": "cragA",
+  "cell": "vale",
+  "objects": [
+    {
+      "id": "ridge_marker",
+      "node": "ridge_marker",
+      "asset": "coast.weather_vane",
+      "kind": "fixture",
+      "owner": "harl",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        4.776,
+        -2.18
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "mount",
+      "bounds": {
+        "center_m": [
+          0.033369,
+          0.159554,
+          0.000239
+        ],
+        "size_m": [
+          1.184738,
+          0.618892,
+          0.179523
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Full local Y turn. Retain post on removal."
+    },
+    {
+      "id": "stern_mark",
+      "node": "stern_mark",
+      "asset": "coast.rear_badge",
+      "kind": "fixture",
+      "owner": "harl",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.993598,
+        -2.97725
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.497403,
+          0.0
+        ],
+        "size_m": [
+          1.046,
+          0.994805,
+          0.9035
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "west",
+      "node": "west",
+      "asset": "coast.trestle",
+      "kind": "fixture",
+      "owner": "harl",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.2165,
+        0.107,
+        3.81
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.402,
+          0.0
+        ],
+        "size_m": [
+          1.663,
+          0.804,
+          0.766
+        ]
+      },
+      "collision": "solid",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Fixed work bay. Reuse the supplied low frontage proxy."
+    },
+    {
+      "id": "west_cloth_0",
+      "node": "west_cloth_0",
+      "asset": "coast.signal_cloth",
+      "kind": "fixture",
+      "owner": "harl",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.6535,
+        1.6355,
+        3.5525
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.35804,
+          0.0
+        ],
+        "size_m": [
+          0.396,
+          0.716081,
+          0.192
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "west_cloth_1",
+      "node": "west_cloth_1",
+      "asset": "coast.signal_cloth",
+      "kind": "fixture",
+      "owner": "harl",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.2165,
+        1.6355,
+        3.5525
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.35804,
+          0.0
+        ],
+        "size_m": [
+          0.396,
+          0.716081,
+          0.192
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "west_cloth_2",
+      "node": "west_cloth_2",
+      "asset": "coast.signal_cloth",
+      "kind": "fixture",
+      "owner": "harl",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.7795,
+        1.6355,
+        3.5525
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.35804,
+          0.0
+        ],
+        "size_m": [
+          0.396,
+          0.716081,
+          0.192
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "west_stock_1",
+      "node": "west_stock_1",
+      "asset": "coast.rope_coil",
+      "kind": "loose",
+      "owner": "harl",
+      "material": "hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.6775,
+        0.913885,
+        3.81022
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.077115,
+          0.0
+        ],
+        "size_m": [
+          0.359064,
+          0.154229,
+          0.35956
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.077115,
+        0.0
+      ],
+      "support": "west"
+    },
+    {
+      "id": "west_stock_2",
+      "node": "west_stock_2",
+      "asset": "coast.rope_coil",
+      "kind": "loose",
+      "owner": "harl",
+      "material": "hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.2165,
+        0.913885,
+        3.81022
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.077115,
+          0.0
+        ],
+        "size_m": [
+          0.359064,
+          0.154229,
+          0.35956
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.077115,
+        0.0
+      ],
+      "support": "west"
+    },
+    {
+      "id": "west_stock_3",
+      "node": "west_stock_3",
+      "asset": "coast.rope_coil",
+      "kind": "loose",
+      "owner": "harl",
+      "material": "hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.7555,
+        0.913885,
+        3.81022
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.077115,
+          0.0
+        ],
+        "size_m": [
+          0.359063,
+          0.154229,
+          0.35956
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.077115,
+        0.0
+      ],
+      "support": "west"
+    },
+    {
+      "id": "west_basket_0",
+      "node": "west_basket_0",
+      "asset": "coast.willow_basket",
+      "kind": "loose",
+      "owner": "harl",
+      "material": "willow",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.5145,
+        0.387,
+        3.81
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.24323,
+          0.0
+        ],
+        "size_m": [
+          0.484,
+          0.48646,
+          0.484
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.24323,
+        0.0
+      ],
+      "support": "west",
+      "notes": "Open top. Query bounds only."
+    },
+    {
+      "id": "west_basket_2",
+      "node": "west_basket_2",
+      "asset": "coast.willow_basket",
+      "kind": "loose",
+      "owner": "harl",
+      "material": "willow",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.9185,
+        0.387,
+        3.81
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.24323,
+          0.0
+        ],
+        "size_m": [
+          0.484,
+          0.48646,
+          0.484
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.24323,
+        0.0
+      ],
+      "support": "west",
+      "notes": "Open top. Query bounds only."
+    },
+    {
+      "id": "east",
+      "node": "east",
+      "asset": "coast.trestle",
+      "kind": "fixture",
+      "owner": "harl",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.2165,
+        0.107,
+        3.81
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.402,
+          0.0
+        ],
+        "size_m": [
+          1.663,
+          0.804,
+          0.766
+        ]
+      },
+      "collision": "solid",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Fixed work bay. Reuse the supplied low frontage proxy."
+    },
+    {
+      "id": "east_roundel",
+      "node": "east_roundel",
+      "asset": "coast.trade_roundel",
+      "kind": "fixture",
+      "owner": "harl",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.2165,
+        1.220437,
+        3.3285
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.573281,
+          0.0
+        ],
+        "size_m": [
+          0.876,
+          1.146563,
+          0.683
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "east_stock_1",
+      "node": "east_stock_1",
+      "asset": "coast.cork_float",
+      "kind": "loose",
+      "owner": "harl",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.7555,
+        0.906,
+        3.810375
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.23996,
+          0.0
+        ],
+        "size_m": [
+          0.316,
+          0.47992,
+          0.315251
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.23996,
+        0.0
+      ],
+      "support": "east"
+    },
+    {
+      "id": "east_stock_2",
+      "node": "east_stock_2",
+      "asset": "coast.cork_float",
+      "kind": "loose",
+      "owner": "harl",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.2165,
+        0.906,
+        3.810375
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.23996,
+          0.0
+        ],
+        "size_m": [
+          0.316,
+          0.47992,
+          0.315251
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.23996,
+        0.0
+      ],
+      "support": "east"
+    },
+    {
+      "id": "east_stock_3",
+      "node": "east_stock_3",
+      "asset": "coast.cork_float",
+      "kind": "loose",
+      "owner": "harl",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.6775,
+        0.906,
+        3.810375
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.23996,
+          0.0
+        ],
+        "size_m": [
+          0.316,
+          0.47992,
+          0.315251
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.23996,
+        0.0
+      ],
+      "support": "east"
+    },
+    {
+      "id": "east_basket_0",
+      "node": "east_basket_0",
+      "asset": "coast.willow_basket",
+      "kind": "loose",
+      "owner": "harl",
+      "material": "willow",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.9185,
+        0.387,
+        3.81
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.24323,
+          0.0
+        ],
+        "size_m": [
+          0.484,
+          0.48646,
+          0.484
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.24323,
+        0.0
+      ],
+      "support": "east",
+      "notes": "Open top. Query bounds only."
+    },
+    {
+      "id": "east_basket_2",
+      "node": "east_basket_2",
+      "asset": "coast.willow_basket",
+      "kind": "loose",
+      "owner": "harl",
+      "material": "willow",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.5145,
+        0.387,
+        3.81
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.24323,
+          0.0
+        ],
+        "size_m": [
+          0.484,
+          0.48646,
+          0.484
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.24323,
+        0.0
+      ],
+      "support": "east",
+      "notes": "Open top. Query bounds only."
+    },
+    {
+      "id": "left_lamp",
+      "node": "left_lamp",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "harl",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.5335,
+        2.543,
+        3.49
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.36864,
+          0.730266,
+          0.36864
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "left_lamp_glow",
+      "node": "left_lamp_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "harl",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.5335,
+        2.639,
+        3.49
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.277344,
+          0.31,
+          0.277344
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "left_lamp",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "right_lamp",
+      "node": "right_lamp",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "harl",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.5335,
+        2.543,
+        3.49
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.36864,
+          0.730266,
+          0.36864
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "right_lamp_glow",
+      "node": "right_lamp_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "harl",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.5335,
+        2.639,
+        3.49
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.277344,
+          0.31,
+          0.277344
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "right_lamp",
+      "notes": "Remove emission together with its point light when extinguished."
+    }
+  ]
+}

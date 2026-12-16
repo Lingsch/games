@@ -1,0 +1,349 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "cell",
+  "anchor": "vale",
+  "cell": "vale",
+  "objects": [
+    {
+      "id": "middlehead_west1_line",
+      "node": "middlehead_west1_line",
+      "asset": "coast.fender_line",
+      "kind": "fixture",
+      "owner": "public",
+      "material": "rope",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.797034,
+        2.008,
+        -1093.599976
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.478287,
+          0.0
+        ],
+        "size_m": [
+          0.406966,
+          0.956573,
+          0.052
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "middlehead_west1_float",
+      "node": "middlehead_west1_float",
+      "asset": "coast.fender",
+      "kind": "loose",
+      "owner": "public",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.978,
+        1.393,
+        -1093.599976
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.319,
+          0.0
+        ],
+        "size_m": [
+          0.304338,
+          0.638,
+          0.32
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.319,
+        0.0
+      ],
+      "support": "middlehead_west1_line"
+    },
+    {
+      "id": "middlehead_cleat_0",
+      "node": "middlehead_cleat_0",
+      "asset": "coast.cleat",
+      "kind": "fixture",
+      "owner": "public",
+      "material": "iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.6,
+        2.955,
+        -1093.599976
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.098654,
+          0.0
+        ],
+        "size_m": [
+          0.306,
+          0.197308,
+          0.628
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "middlehead_warp_0",
+      "node": "middlehead_warp_0",
+      "asset": "coast.mooring_rope",
+      "kind": "loose",
+      "owner": "public",
+      "material": "rope",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.6,
+        2.979876,
+        -1093.599609
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.070588,
+          0.0
+        ],
+        "size_m": [
+          0.424,
+          0.141177,
+          0.42325
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.070588,
+        0.0
+      ],
+      "support": "middlehead_cleat_0"
+    },
+    {
+      "id": "middlehead_east2_line",
+      "node": "middlehead_east2_line",
+      "asset": "coast.fender_line",
+      "kind": "fixture",
+      "owner": "public",
+      "material": "rope",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.797034,
+        2.008,
+        -1088.199951
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.478287,
+          0.0
+        ],
+        "size_m": [
+          0.406966,
+          0.956573,
+          0.052
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "middlehead_east2_float",
+      "node": "middlehead_east2_float",
+      "asset": "coast.fender",
+      "kind": "loose",
+      "owner": "public",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.978,
+        1.393,
+        -1088.199951
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.319,
+          0.0
+        ],
+        "size_m": [
+          0.304338,
+          0.638,
+          0.32
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.319,
+        0.0
+      ],
+      "support": "middlehead_east2_line"
+    },
+    {
+      "id": "middlehead_cleat_2",
+      "node": "middlehead_cleat_2",
+      "asset": "coast.cleat",
+      "kind": "fixture",
+      "owner": "public",
+      "material": "iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.6,
+        2.955,
+        -1088.199951
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.098654,
+          0.0
+        ],
+        "size_m": [
+          0.306,
+          0.197308,
+          0.628
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "middlehead_warp_2",
+      "node": "middlehead_warp_2",
+      "asset": "coast.mooring_rope",
+      "kind": "loose",
+      "owner": "public",
+      "material": "rope",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.6,
+        2.979876,
+        -1088.199585
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.070588,
+          0.0
+        ],
+        "size_m": [
+          0.424,
+          0.141177,
+          0.42325
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.070588,
+        0.0
+      ],
+      "support": "middlehead_cleat_2"
+    }
+  ]
+}

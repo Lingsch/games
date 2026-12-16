@@ -1,0 +1,1427 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "room",
+  "anchor": "sadmiralty",
+  "cell": "in_sadmiralty",
+  "objects": [
+    {
+      "id": "entry_leaf",
+      "node": "entry_leaf",
+      "asset": "building.door",
+      "kind": "fixture",
+      "owner": "admiral",
+      "material": "wood",
+      "actions": [
+        "open"
+      ],
+      "position_m": [
+        -0.777,
+        0.0,
+        4.287
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "hinge",
+      "bounds": {
+        "center_m": [
+          0.777,
+          1.132,
+          -0.11075
+        ],
+        "size_m": [
+          1.563,
+          2.264,
+          0.3385
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "in_sadmiralty.exit"
+      },
+      "notes": "Local +Y, 0 to +90 degrees inward. Maintain the game exit trigger and 1.56 m sweep."
+    },
+    {
+      "id": "mat",
+      "node": "mat",
+      "asset": "coast.threshold_mat",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.008,
+        3.875
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          0.0
+        ],
+        "size_m": [
+          1.924,
+          0.033,
+          1.253
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        0.0
+      ]
+    },
+    {
+      "id": "port_lamp",
+      "node": "port_lamp",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "admiral",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -5.256,
+        2.146,
+        -3.881
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.36352,
+          0.730266,
+          0.36352
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "port_lamp_glow",
+      "node": "port_lamp_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "admiral",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -5.256,
+        2.242,
+        -3.881
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.273492,
+          0.31,
+          0.273492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "port_lamp",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "starboard_lamp",
+      "node": "starboard_lamp",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "admiral",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        5.256,
+        2.146,
+        -3.881
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.36352,
+          0.730266,
+          0.36352
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "starboard_lamp_glow",
+      "node": "starboard_lamp_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "admiral",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        5.256,
+        2.242,
+        -3.881
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.273492,
+          0.31,
+          0.273492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "starboard_lamp",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "hall_compass",
+      "node": "hall_compass",
+      "asset": "coast.compass_rug",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.011,
+        0.827
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.018,
+          0.0
+        ],
+        "size_m": [
+          2.97,
+          0.036,
+          2.97
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.018,
+        0.0
+      ]
+    },
+    {
+      "id": "harbour_chart",
+      "node": "harbour_chart",
+      "asset": "coast.coast_chart",
+      "kind": "fixture",
+      "owner": "admiral",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.57,
+        1.2815,
+        -4.2635
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.7855,
+          0.0
+        ],
+        "size_m": [
+          2.814,
+          1.571,
+          0.195
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Decorative plotting lines. No additional location or quest information."
+    },
+    {
+      "id": "ensign_0",
+      "node": "ensign_0",
+      "asset": "coast.signal_flag",
+      "kind": "fixture",
+      "owner": "admiral",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.966,
+        2.187279,
+        -4.201
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.46636,
+          0.0
+        ],
+        "size_m": [
+          0.61452,
+          0.932721,
+          0.348
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "ensign_1",
+      "node": "ensign_1",
+      "asset": "coast.signal_flag",
+      "kind": "fixture",
+      "owner": "admiral",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.704,
+        2.187279,
+        -4.229045
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.46636,
+          0.0
+        ],
+        "size_m": [
+          0.61452,
+          0.932721,
+          0.291911
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "ensign_2",
+      "node": "ensign_2",
+      "asset": "coast.signal_flag",
+      "kind": "fixture",
+      "owner": "admiral",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        4.442,
+        2.187279,
+        -4.232861
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.46636,
+          0.0
+        ],
+        "size_m": [
+          0.61452,
+          0.932721,
+          0.284278
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "port_dial",
+      "node": "port_dial",
+      "asset": "coast.tide_dial",
+      "kind": "fixture",
+      "owner": "admiral",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        1.712177,
+        -4.22875
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.605823,
+          0.0
+        ],
+        "size_m": [
+          1.274,
+          1.211646,
+          0.3135
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Display only. Retain the original game clock."
+    },
+    {
+      "id": "port_dial_hand_0",
+      "node": "port_dial_hand_0",
+      "asset": "coast.dial_pointer",
+      "kind": "fixture",
+      "owner": "admiral",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        2.318,
+        -4.041
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "center",
+      "bounds": {
+        "center_m": [
+          0.130294,
+          0.156799,
+          0.0
+        ],
+        "size_m": [
+          0.442587,
+          0.48669,
+          0.066
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "port_dial",
+      "notes": "Local Z rotates through 360 degrees on the dial face."
+    },
+    {
+      "id": "port_dial_hand_1",
+      "node": "port_dial_hand_1",
+      "asset": "coast.dial_pointer",
+      "kind": "fixture",
+      "owner": "admiral",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        2.318,
+        -3.981
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "center",
+      "bounds": {
+        "center_m": [
+          -0.134443,
+          0.017939,
+          0.0
+        ],
+        "size_m": [
+          0.450886,
+          0.208971,
+          0.066
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "port_dial",
+      "notes": "Local Z rotates through 360 degrees on the dial face."
+    },
+    {
+      "id": "registers",
+      "node": "registers",
+      "asset": "coast.wall_shelf",
+      "kind": "fixture",
+      "owner": "admiral",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.536,
+        0.852,
+        -4.144
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.198,
+          0.0
+        ],
+        "size_m": [
+          2.84,
+          0.396,
+          0.414
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "registers_1",
+      "node": "registers_1",
+      "asset": "coast.book",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "leather",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -4.719334,
+        1.244,
+        -4.14125
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.073,
+          0.0
+        ],
+        "size_m": [
+          0.351,
+          0.146,
+          0.3385
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.073,
+        0.0
+      ],
+      "support": "registers",
+      "notes": "Unmarked binding. No quest text or catalog pickup."
+    },
+    {
+      "id": "registers_1_upper",
+      "node": "registers_1_upper",
+      "asset": "coast.book",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "leather",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -4.719334,
+        1.386,
+        -4.14125
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.073,
+          0.0
+        ],
+        "size_m": [
+          0.351,
+          0.146,
+          0.3385
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.073,
+        0.0
+      ],
+      "support": "registers_1",
+      "notes": "Unmarked binding. No quest text or catalog pickup."
+    },
+    {
+      "id": "registers_2",
+      "node": "registers_2",
+      "asset": "coast.book",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "leather",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -4.246,
+        1.244,
+        -4.14125
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.073,
+          0.0
+        ],
+        "size_m": [
+          0.351,
+          0.146,
+          0.3385
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.073,
+        0.0
+      ],
+      "support": "registers",
+      "notes": "Unmarked binding. No quest text or catalog pickup."
+    },
+    {
+      "id": "registers_2_upper",
+      "node": "registers_2_upper",
+      "asset": "coast.book",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "leather",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -4.246,
+        1.386,
+        -4.14125
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.073,
+          0.0
+        ],
+        "size_m": [
+          0.351,
+          0.146,
+          0.3385
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.073,
+        0.0
+      ],
+      "support": "registers_2",
+      "notes": "Unmarked binding. No quest text or catalog pickup."
+    },
+    {
+      "id": "registers_3",
+      "node": "registers_3",
+      "asset": "coast.book",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "leather",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.772667,
+        1.244,
+        -4.14125
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.073,
+          0.0
+        ],
+        "size_m": [
+          0.351,
+          0.146,
+          0.3385
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.073,
+        0.0
+      ],
+      "support": "registers",
+      "notes": "Unmarked binding. No quest text or catalog pickup."
+    },
+    {
+      "id": "registers_3_upper",
+      "node": "registers_3_upper",
+      "asset": "coast.book",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "leather",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.772667,
+        1.386,
+        -4.14125
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.073,
+          0.0
+        ],
+        "size_m": [
+          0.351,
+          0.146,
+          0.3385
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.073,
+        0.0
+      ],
+      "support": "registers_3",
+      "notes": "Unmarked binding. No quest text or catalog pickup."
+    },
+    {
+      "id": "registers_4",
+      "node": "registers_4",
+      "asset": "coast.book",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "leather",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.299333,
+        1.244,
+        -4.14125
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.073,
+          0.0
+        ],
+        "size_m": [
+          0.351,
+          0.146,
+          0.3385
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.073,
+        0.0
+      ],
+      "support": "registers",
+      "notes": "Unmarked binding. No quest text or catalog pickup."
+    },
+    {
+      "id": "registers_4_upper",
+      "node": "registers_4_upper",
+      "asset": "coast.book",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "leather",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.299333,
+        1.386,
+        -4.14125
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.073,
+          0.0
+        ],
+        "size_m": [
+          0.351,
+          0.146,
+          0.3385
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.073,
+        0.0
+      ],
+      "support": "registers_4",
+      "notes": "Unmarked binding. No quest text or catalog pickup."
+    },
+    {
+      "id": "registers_5",
+      "node": "registers_5",
+      "asset": "coast.book",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "leather",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.826,
+        1.244,
+        -4.14125
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.073,
+          0.0
+        ],
+        "size_m": [
+          0.351,
+          0.146,
+          0.3385
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.073,
+        0.0
+      ],
+      "support": "registers",
+      "notes": "Unmarked binding. No quest text or catalog pickup."
+    },
+    {
+      "id": "registers_5_upper",
+      "node": "registers_5_upper",
+      "asset": "coast.book",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "leather",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.826,
+        1.386,
+        -4.14125
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.073,
+          0.0
+        ],
+        "size_m": [
+          0.351,
+          0.146,
+          0.3385
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.073,
+        0.0
+      ],
+      "support": "registers_5",
+      "notes": "Unmarked binding. No quest text or catalog pickup."
+    },
+    {
+      "id": "registers_6",
+      "node": "registers_6",
+      "asset": "coast.book",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "leather",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.352667,
+        1.244,
+        -4.14125
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.073,
+          0.0
+        ],
+        "size_m": [
+          0.351,
+          0.146,
+          0.3385
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.073,
+        0.0
+      ],
+      "support": "registers",
+      "notes": "Unmarked binding. No quest text or catalog pickup."
+    },
+    {
+      "id": "registers_6_upper",
+      "node": "registers_6_upper",
+      "asset": "coast.book",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "leather",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.352667,
+        1.386,
+        -4.14125
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.073,
+          0.0
+        ],
+        "size_m": [
+          0.351,
+          0.146,
+          0.3385
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.073,
+        0.0
+      ],
+      "support": "registers_6",
+      "notes": "Unmarked binding. No quest text or catalog pickup."
+    },
+    {
+      "id": "chart_lamp_0",
+      "node": "chart_lamp_0",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "admiral",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -4.453,
+        2.306,
+        -3.938
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.28928,
+          0.730266,
+          0.28928
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "chart_lamp_0_glow",
+      "node": "chart_lamp_0_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "admiral",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -4.453,
+        2.402,
+        -3.938
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.217638,
+          0.31,
+          0.217638
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "chart_lamp_0",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "chart_lamp_1",
+      "node": "chart_lamp_1",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "admiral",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.521,
+        2.306,
+        -3.938
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.28928,
+          0.730266,
+          0.28928
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "chart_lamp_1_glow",
+      "node": "chart_lamp_1_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "admiral",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.521,
+        2.402,
+        -3.938
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.217638,
+          0.31,
+          0.217638
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "chart_lamp_1",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "chart_lamp_2",
+      "node": "chart_lamp_2",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "admiral",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.589,
+        2.306,
+        -3.938
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.28928,
+          0.730266,
+          0.28928
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "chart_lamp_2_glow",
+      "node": "chart_lamp_2_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "admiral",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.589,
+        2.402,
+        -3.938
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.217638,
+          0.31,
+          0.217638
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "chart_lamp_2",
+      "notes": "Remove emission together with its point light when extinguished."
+    }
+  ]
+}
