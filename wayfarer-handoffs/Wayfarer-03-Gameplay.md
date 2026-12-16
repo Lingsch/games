@@ -66,6 +66,12 @@ Batch 03 HD is still the next animation integration. The [14 takes](https://gith
 
 Live FXMAP covers 76 of 258 spells. The 182 remaining include 24 Alteration spells. Daylight glow review, NPC clip playback, trails, staff and fist clips, facial motion beyond blinking, keyword dialogue tests and phone performance remain open. Keep balance changes separate.
 
+## Gameplay cycle reporting
+
+Rod wants each update to briefly summarize completed work, the next few builds and the current cycle total. Distinguish development from live. Count gameplay passes separately from public releases and report changes to scope.
+
+**Proposed interaction cycle** • 10 passes including the five completed through 34fb895. Planning estimate only. Pass 6 tests one movable chair with collision and seating. Pass 7 expands to the other chairs and tests table movement with items on top. Pass 8 pilots a working container lid and visible contents with existing locks. Pass 9 covers inspection, rotation and zoom. Pass 10 tests saves, ownership, performance and release readiness. Container work depends on separable art. Reassess after the chair test. The six priorities in the design bible cover the broader game.
+
 ## Working agreement
 
 Read the latest [start page](https://github.com/Lingsch/games/blob/wayfarer-handoffs/wayfarer-handoffs/Wayfarer-Start-Here.md) and this role’s file on the `wayfarer-handoffs` branch of `Lingsch/games`. Use `main` for current game code and `wayfarer-art` for source art. The handoff branch is for documentation only. Its inherited game files can be stale. Read the newest instruction from Rod before acting on an older plan.
@@ -85,5 +91,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-15 | [4ad830a](https://github.com/Lingsch/games/commit/4ad830a8afdbddc8c34eaddb9c230af7607c4d33) on wayfarer-gameplay. Verified carry, rug placement, reload and unpaid exit in Odda’s shop. Unpublished. | Gameplay expands support surfaces and tests another prop. |
 | 2026-12-15 | [91edf98](https://github.com/Lingsch/games/commit/91edf98ca7d5157669fda29e47899c058a6b4d4c) on wayfarer-gameplay integrates both Little Hollin batches and 18 movable pickups. Tested cottage purchase and save paths. Unpublished. | Gameplay checks camera obstruction and release readiness. |
 | 2026-12-15 | [34fb895](https://github.com/Lingsch/games/commit/34fb895edb988ef2b6926c432c2a58052f194a6f) on wayfarer-gameplay. Verified 48 fixed targets and improved close view. Unpublished. | Gameplay tests moving a chair with collision and seat position. |
+| 2026-12-15 | Recorded update format and proposed 10-pass interaction cycle. No game changes. | Gameplay revisits the estimate after the chair pilot. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
