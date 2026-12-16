@@ -1,0 +1,15 @@
+# Little Hollin 02 | The seventh person and Bram’s good boots
+
+206 draft additions for [the Vale](https://github.com/Lingsch/games/blob/29e8a25/wayfarer-dev/script/02-the-vale.md), [actors](https://github.com/Lingsch/games/blob/29e8a25/wayfarer/js/people.js) and [Little Hollin 01](little-hollin.jsonl). Read the keyword before •, the condition after it and the speaker key after the vertical bar. Records are inspectable with permission or conditional journal text. Do not expose labels or assign any proposed biography to canon yet.
+
+## The seventh person and The name in the green book
+
+Start with the LH01 arithmetic letters or Bea outside the school. Unseal only the public page of Pell’s clothing register. Two boys leave at the bridge. Four children, the woman and baby make six under the original rule. Peter crossed out that rule and counted his father ashore as seven. Robert or R. Fell’s coat belongs to Rose’s father, distinct from Peter’s father. Do not date the incident using the optional flood history. John Gubbins is the second boy. Polly brings six further children and John helps from the bank in her hat. Accept the mill account with the drawing, or authorised copies plus family testimony. Settle the correction with Mrs Gubbins, with Bea alone if the teacher is absent, or defer. The green book was lent ahead of the expected answer. Keep it separate from the existing schoolbook, the flood log and the ghost loaf. The optional garden problem is 40 × 12 less 38 × 10, giving 100 square feet and a shortfall of 20. Reveal width only on enquiry. No second Hush grant.
+
+Require consent separately for the drawer, flyleaf and personal pages. A breach affects Bea independently. No inference about the unseen mover of the desk. Ghost references are personal memories, not dates. Keep the wartime chronology and every existing flood variant intact. Never assume a child is present just because a ghost recalls one.
+
+## Bram’s good boots through A name to put on it
+
+Start with Giles or Ada after her LH01 testimony. A misread nickname is enough with voluntary signature. Other routes use the goose drawing or consensual fitting, never a compulsory search. Cissie’s pin was placed after the disappearance. Do not settle Bram’s fate. Distinguish Ada’s gift from the original old boots. Allow unopened delivery, refusal, redirection by consent or deferral. Keep the parcel at the shop when her whereabouts are private. Recheck consent immediately before the second gift. The reed bird may be offered either way. Gate the purse mix-up on visiting Tam Reed first. Quiet Tam is qtam, the neighbour is tam, the local Jory is jory. Never assign this to the fair musician. The Widdy nickname does not identify Tobias’s widow.
+
+All items, names, letters and histories introduced here are proposed. No currency or progression reward. Suggested benefits are new visits, optional keepsakes and companion conversations. Preserve priority of active warnings, displacement and unavailable actors. Test lost and returned books, contradictory evidence, privacy, travel, missing teachers and either gift order on reload.
