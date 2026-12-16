@@ -5,6 +5,7 @@ root=pathlib.Path(__file__).resolve().parents[2]
 spec=json.loads((root/'wayfarer-dev/t210_artquick.json').read_text())
 class H(http.server.SimpleHTTPRequestHandler):
  def log_message(self,*a): pass
+socketserver.ThreadingTCPServer.request_queue_size=128
 srv=socketserver.ThreadingTCPServer(('127.0.0.1',0),functools.partial(H,directory=root))
 threading.Thread(target=srv.serve_forever,daemon=True).start()
 errors=[]
@@ -19,6 +20,11 @@ with sync_playwright() as pw:
   p.goto(f'http://127.0.0.1:{srv.server_address[1]}/wayfarer/index.html',timeout=90000)
   p.wait_for_function(spec['ready'],timeout=120000)
   js("document.getElementById('fade').classList.add('out')")
+ def restore():
+  # Load from storage into a newly built interior without rebuilding the Vale.
+  assert js('wf.R.load()')
+  js('wf.Gm.startGame()')
+  room()
  def room():
   js('wf.step(6);wf.X.artSync()')
   p.wait_for_function('!!wf.G.cell.roomAsset',timeout=60000)
@@ -69,15 +75,42 @@ with sync_playwright() as pw:
  p.keyboard.press('e')
  assert js('count()')==before+1 and js('wf.S.gold')==200-price
  assert js('!apple(8).mesh.visible && apple(7).mesh.visible && !wf.S.world.taken.in_store_i10')
+ js('wf.step(24);wf.G.player.x=-1.22;wf.step(18)')
+ aim(7)
+ p.mouse.down()
+ p.mouse.move(2,2)
+ p.mouse.up()
+ assert js('apple(7).x===apple(7).home[0] && !wf.S.world.displayPositions')
+ aim(7)
+ p.mouse.down()
+ p.mouse.wheel(0,120)
+ p.mouse.move(*js('''()=>{const v=wf.G.cam.position.clone().set(-.46,1.098,-.74).project(wf.G.cam);
+ return [(1+v.x)*innerWidth/2,(1-v.y)*innerHeight/2]}'''))
+ js('wf.step(2)')
+ print('drag',js('[apple(7).mesh.position,document.querySelector("#objectCursor").style.background]'))
+ assert js('Math.abs(apple(7).mesh.matrix.elements[12]+.46)<.02')
+ p.keyboard.press('e')
+ p.mouse.up()
+ p.keyboard.up('z')
+ print('placement',js('wf.S.world.displayPositions'))
+ assert js('Math.abs(apple(7).x+.46)<.02 && apple(7).turn===1 && apple(7).owner==="odda"')
+ assert js('wf.S.gold')==200-price and js('count()')==before+1
+ js('wf.S.opts.art=false;wf.X.artSync();wf.S.opts.art=true;wf.X.artSync()')
+ assert js('wf.R.save()')
+ restore()
+ assert js('Math.abs(apple(7).x+.46)<.02 && apple(7).turn===1 && apple(7).mesh.rotation.y>.5 && apple(6).mesh.visible')
+ print('invalid drop, rotation, ownership and placement reload OK')
+ js('wf.S.opts.fp=false;wf.G.player.x=-1.22;wf.G.camYaw=0;wf.G.camPitch=.92;wf.G.camDist=3;wf.step(24)')
+ p.keyboard.down('z')
  js('wf.step(15);wf.G.player.sneak=true;wf.step(24)')
  aim(7)
  p.keyboard.press('e')
  p.keyboard.up('z')
  assert js('count()')==before+2 and js('wf.S.gold')==200-price
- assert js('!apple(7).mesh.visible && wf.S.inv.find(i=>i.id==="f_apple").s===1')
+ assert js('!apple(7).mesh.visible && !wf.S.world.displayPositions[apple(7).id] && wf.S.inv.find(i=>i.id==="f_apple").s===1')
  print('purchase, duplicate, funds, theft OK')
  js('wf.G.player.sneak=false;wf.step(18);wf.X.talk(wf.G.ents.find(e=>e.key==="odda"))')
- print(js('T.btn("Trade")'))
+ js('''[...document.querySelectorAll('#modal button, #modal .row, #modal .pick')].find(b=>b.textContent.includes('Trade')).click()''')
  label=js("document.querySelector('[data-a=display]')?.innerText")
  print(label)
  assert label and '×6' in label
@@ -93,24 +126,18 @@ with sync_playwright() as pw:
  assert js('wf.G.cell.id==="vale"')
  js("wf.Gm.enterCell('in_store',{x:-1.88,z:.05,yaw:Math.PI});wf.step(4)")
  assert js('list().filter(o=>o.mesh.visible).length===5 && wf.R.save()')
- boot()
- js("document.querySelector('#title [data-a=cont]').click()")
- room()
+ restore()
  assert js('count()')==before+3 and js('list().filter(o=>o.mesh.visible).length===5 && !apple(7).mesh.visible && !apple(8).mesh.visible && wf.G.cell.loose[10].mesh.visible')
  print('trade, fallback, exit, reentry and reload OK')
  # Reload an old-format save in which only the original apple is gone.
  js('''const s=wf.S;
  for(const id in s.world.taken) if(id.startsWith("in_store/store/"))delete s.world.taken[id];
  s.world.taken.in_store_i10=1;wf.R.save()''')
- boot()
- js("document.querySelector('#title [data-a=cont]').click()")
- room()
+ restore()
  assert js('!wf.G.cell.loose[10].mesh.visible && list().every(o=>o.mesh.visible)')
  print('legacy taken ID independent')
  p.route('**/objects/in_store.objects.json',lambda route:route.fulfill(status=200,json={'stage':'draft'}))
- boot()
- js("document.querySelector('#title [data-a=cont]').click()")
- room()
+ restore()
  assert js('!wf.G.cell.display && wf.G.cell.roomAsset.visible && !wf.G.cell.loose[10].mesh.visible')
  print('draft rejected, original HD asset restored')
  assert not errors and js('!(window.wfErrors||[]).length && !(window.wfArtErrors||[]).length')

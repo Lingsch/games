@@ -14,7 +14,8 @@
       "material": "fruit",
       "actions": [
         "buy",
-        "steal"
+        "steal",
+        "move"
       ],
       "position_m": [
         -1.972,
@@ -60,7 +61,8 @@
       "material": "fruit",
       "actions": [
         "buy",
-        "steal"
+        "steal",
+        "move"
       ],
       "position_m": [
         -1.784,
@@ -106,7 +108,8 @@
       "material": "fruit",
       "actions": [
         "buy",
-        "steal"
+        "steal",
+        "move"
       ],
       "position_m": [
         -1.972,
@@ -152,7 +155,8 @@
       "material": "fruit",
       "actions": [
         "buy",
-        "steal"
+        "steal",
+        "move"
       ],
       "position_m": [
         -1.784,
@@ -198,7 +202,8 @@
       "material": "fruit",
       "actions": [
         "buy",
-        "steal"
+        "steal",
+        "move"
       ],
       "position_m": [
         -1.972,
@@ -244,7 +249,8 @@
       "material": "fruit",
       "actions": [
         "buy",
-        "steal"
+        "steal",
+        "move"
       ],
       "position_m": [
         -1.784,
@@ -290,7 +296,8 @@
       "material": "fruit",
       "actions": [
         "buy",
-        "steal"
+        "steal",
+        "move"
       ],
       "position_m": [
         -1.878,
@@ -336,7 +343,8 @@
       "material": "fruit",
       "actions": [
         "buy",
-        "steal"
+        "steal",
+        "move"
       ],
       "position_m": [
         -1.878,

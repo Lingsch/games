@@ -1,16 +1,18 @@
-# Odda’s counter · Phase 1
+# Odda’s counter · Counter placement
 
-Experimental PC branch based on [16.14](https://github.com/Lingsch/games/commit/d22778c1c32406df7ced4189014af100775ffae9). The title still shows the base version. Use a fresh local origin for testing so a production save stays separate.
+Experimental PC branch based on [16.15](https://github.com/Lingsch/games/commit/b73483a5cc1210e8ac1514c92c03c48b0c1536c0). The title still shows the base version. Use a fresh local origin for testing so a production save stays separate.
 
 ## Try it
 
 From the repository root run `python -m http.server 8123 --bind 127.0.0.1` and open [Wayfarer](http://127.0.0.1:8123/wayfarer/). With modelled buildings enabled, visit Odda in Halwick while she is available. Approach the red apples on the left of the counter.
 
 - Hold **Z** and move the mouse onto an apple. When the pointer is locked, the mouse moves the selection ring while Z is held. Release Z for normal camera and interaction controls.
+- While holding **Z**, hold the left mouse button over an apple. Point at the clear wood in the center of the counter, near the front edge. Green means the apple fits. Red returns it to its previous spot. Roll the wheel to turn it in 30-degree steps. Release the mouse to place, or release Z first to cancel. Move closer if the bin or destination is out of reach.
+- Odda keeps ownership. Arranging her stock costs nothing. Saved positions and rotations live in `world.displayPositions` under the original placement ID. Only a completed drop changes the save. Taking an apple clears its placement.
 - Read the owner, weight, base worth and current price. Press **E** while holding Z to buy one. In sneak mode the red prompt changes to **Steal** and the existing witness and theft rules apply.
 - **B** switches camera mode. Far Hand extends reach from 1.5 to 6 metres. The counter row in Trade draws from the same eight placements. The original loose apple in the middle of the counter remains a separate pickup.
 
-Only the eight red apples are active. Each has a persistent key in world.taken. A taken placement stays empty. Inventory uses the existing stack and stolen count. Selling an apple back uses the normal barter stock. Physical resupply, identity after stacking, carrying, placing, rotation, examination, other produce and other rooms remain future work. Drawn or missing models retain the original interactions. No new physical counter offers appear in drawn mode.
+Only the eight red apples are active. Each has a persistent key in world.taken. A taken placement stays empty. Inventory uses the existing stack and stolen count. Selling an apple back uses the normal barter stock. Physical resupply, identity after stacking, free carrying, placement on other surfaces, examination, other produce and other rooms remain future work. Drawn or missing models retain the original interactions. No new physical counter offers appear in drawn mode.
 
 ## Build and test
 
@@ -23,4 +25,4 @@ python wayfarer-dev/objects/build.py /path/to/wayfarer-art/wayfarer/art/studies/
 CHROMIUM=/path/to/chromium python wayfarer-dev/objects/test.py
 ```
 
-The test advances game frames explicitly. It targets projected fruit positions with actual mouse events, uses keyboard interaction and tests barter, reach, old pickup keys, save/reload, drawn mode and rejection of a draft manifest. The legacy fixture simulates the older taken-key layout. Set SCREENSHOT to a local PNG path for a view of the target.
+The test advances game frames explicitly. It targets projected fruit positions with actual mouse events, uses keyboard interaction and tests drag, rotation, rejected drops, persistence, barter, reach, old pickup keys, save/reload, drawn mode and rejection of a draft manifest. The legacy fixture simulates the older taken-key layout. Set SCREENSHOT to a local PNG path for a view of the target.

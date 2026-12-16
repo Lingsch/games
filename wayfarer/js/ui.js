@@ -1,4 +1,4 @@
-import { moveCursor } from './objects.js';
+import { moveCursor, startMove, rotateMove, endMove } from './objects.js';
 // Wayfarer: the screen. Pictographs drawn here (no emoji, no icon packs), controls for keys, mouse and thumbs,
 // the small HUD, speech bubbles, and the frame every panel opens in.
 import * as THREE from './three.js';
@@ -88,12 +88,12 @@ export function initInput() {
     else if (c === 'Space') tap.jump = 1; else if (c === 'KeyC' || c === 'ControlLeft') tap.sneak = 1; else if (c === 'KeyQ') tap.cast = 1; else if (c === 'KeyR') tap.roll = 1; else if (c === 'KeyV') X.throwWeapon?.(); else if (c === 'KeyE') Gm.interact(); else if (c === 'KeyF') Gm.toggleLock(); else if (c === 'KeyG') Gm.usePower(); else if (c === 'KeyT') X.wait?.(); else if (c === 'KeyX') X.sheath?.(); else if (c === 'KeyB') X.fpToggle?.(); else if (c === 'KeyH') X.dualToggle?.();
     else if (c === 'Tab' || c === 'KeyI' || c === 'Escape') X.menu?.('items'); else if (c === 'KeyM') X.menu?.('map'); else if (c === 'KeyL') X.menu?.('journal'); else if (c === 'KeyP') X.menu?.('magic'); else if (c === 'KeyU') X.menu?.('skills'); else if (c === 'F5') { e.preventDefault(); R.save(); X.toast('Saved.'); }
     else if (/^Digit[1-8]$/.test(c)) hotUse(+c.slice(5) - 1); });
-  addEventListener('keyup', e => { delete keys[e.code]; if (e.code === 'KeyZ') G.input.precise = false; });
-  addEventListener('blur', () => { G.input.precise = false; for (const k in keys) delete keys[k]; mouseAtk = mouseAlt = false; });
-  cv.addEventListener('mousedown', e => { wake(); if (G.touch || isOpen() || G.creator) return; if (document.pointerLockElement !== cv) { dragging = true; try { const pr = cv.requestPointerLock(); if (pr && pr.catch) pr.catch(() => {}); } catch (er) { /* fine */ } if (e.button === 0) return; } if (e.button === 0) mouseAtk = true; else if (e.button === 2) mouseAlt = true; else if (e.button === 1) Gm.toggleLock(); });
-  addEventListener('mouseup', e => { dragging = false; if (e.button === 0) mouseAtk = false; else if (e.button === 2) mouseAlt = false; });
+  addEventListener('keyup', e => { delete keys[e.code]; if (e.code === 'KeyZ') { endMove(); G.input.precise = false; } });
+  addEventListener('blur', () => { endMove(); G.input.precise = false; for (const k in keys) delete keys[k]; mouseAtk = mouseAlt = false; });
+  cv.addEventListener('mousedown', e => { wake(); if (G.touch || isOpen() || G.creator) return; if (e.button === 0 && startMove()) return; if (document.pointerLockElement !== cv) { dragging = true; try { const pr = cv.requestPointerLock(); if (pr && pr.catch) pr.catch(() => {}); } catch (er) { /* fine */ } if (e.button === 0) return; } if (e.button === 0) mouseAtk = true; else if (e.button === 2) mouseAlt = true; else if (e.button === 1) Gm.toggleLock(); });
+  addEventListener('mouseup', e => { if (e.button === 0) endMove(true); dragging = false; if (e.button === 0) mouseAtk = false; else if (e.button === 2) mouseAlt = false; });
   addEventListener('mousemove', e => { if (isOpen() || G.touch || moveCursor(e)) return; if (document.pointerLockElement === cv || dragging) { G.input.camDX += e.movementX; G.input.camDY += e.movementY; } });
-  cv.addEventListener('wheel', e => { G.input.zoom += Math.sign(e.deltaY); e.preventDefault(); }, { passive: false }); cv.addEventListener('contextmenu', e => e.preventDefault());
+  cv.addEventListener('wheel', e => { if (!rotateMove(e.deltaY)) G.input.zoom += Math.sign(e.deltaY); e.preventDefault(); }, { passive: false }); cv.addEventListener('contextmenu', e => e.preventDefault());
   // thumbs
   const setTouch = () => { if (!G.touch) { G.touch = true; document.body.classList.add('touch'); hotDirty = true; } };
   if (matchMedia('(pointer: coarse)').matches) setTouch();

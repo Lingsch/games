@@ -19,7 +19,7 @@ def build(source):
         # Bin is static in this pass. Do not leave a dangling support reference.
         del o['support']
         o.pop('notes', None)
-        o['actions'] = ['buy', 'steal']
+        o['actions'] = ['buy', 'steal', 'move']
     doc.update(stage='ready', objects=selected)
     manifest.write_text(json.dumps(doc, indent=2) + '\n')
     tools = root / 'wayfarer-dev/artbake'

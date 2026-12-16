@@ -209,6 +209,8 @@ X.artTest = { SLOTS, FILES, REACH, SKIPPED, PLACED, tris, decide, artOn,
 
 // Model, camera cutaway bounds and wall inset in metres.
 const interiors = {
+  in_houseF: ['interiors/Weaver.glb', 3.6, 3.1, 3.56, 3.03, 3.02],
+  in_wallside: ['interiors/Wallside.glb', 3.6, 3.1, 3.56, 3.03, 3.02],
   in_inn:   ['inn/Wrong-Cat-Room.glb', 6.55, 5.0, 6.45, 4.87, 4.93],
   in_smithy: ['interiors/Coalhand.glb', 4.1, 3.6, 4.04, 3.52, 3.46],
   in_registrar: ['interiors/Registrar.glb', 4.6, 3.6, 4.56, 3.52, 3.45],
@@ -247,7 +249,7 @@ function syncInterior() {
       if (g.nodes) {
         c.display=g.nodes; c.cutaway=[cx,cz,side,front,back];
         syncDisplay(c);
-        if (G.cell===c && !G.touch && artOn()) X.toast?.('Hold Z and point at an apple. E buys, sneaking steals.');
+        if (G.cell===c && !G.touch && artOn()) X.toast?.('Hold Z over an apple. Drag to move. E buys or steals while sneaking.');
       }
       room.visible=artOn(); c.roomBase.visible=!room.visible;
     }).catch(e=>{c.roomPending=false; c.roomRetry=Date.now()+60000; (window.wfArtErrors ||= []).push(String(e));});
