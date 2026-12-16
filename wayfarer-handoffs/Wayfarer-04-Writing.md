@@ -6,6 +6,12 @@
 
 ## Current status
 
+December 16, 2026 CT. [Script Hub 167c531](https://github.com/Lingsch/games/tree/167c5316a2b22af28b3de2c94fdd3a1d72cd643b/wayfarer-script) has 638 new draft entries across Halwick 07 (8,110 words), Halwick 08 (8,067) and Saltmarrow 01 (8,150). Verified each script and its Gameplay notes at this commit. Review files include a separate 5,000-word sample and position key for each batch. Halwick 06 closed at 7% on the complete retest. Two Silas replies revised after that result without another test. Keep sub-1,000-word retest sets together.
+
+Writing next reviews reported spans in place. Gameplay selects drafts and maps quest states and hearing checks before release. Confirm Dapple’s roster and kinship wording, and handle a lamp lit before the Admiral assigns Gullwatch. No changes to main.
+
+### Earlier status
+
 [Script Hub e0bddf6](https://github.com/Lingsch/games/tree/e0bddf6b133ba08ddbeaa7a6b7502904d8700b3a/wayfarer-script) is the current writing source. Halwick 04 completed review across passes. Three new drafts total 24,801 player-facing words in 631 entries. Halwick 05 covers the apple and the handcart, Little Hollin 02 follows Peter’s mark and Ada’s parcel, and Halwick 06 covers the registry and post. All three await review and mapping. No release. Gameplay and Art can evaluate a single marked apple at Odda’s as the first inspection clue. Can a specific fruit retain a visible mark and identity through handling and reload? See the per-batch notes in the hub before integration.
 
 ### Prior milestones
@@ -1091,6 +1097,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-15 | Added recurring 5,000-word sampling request. Batch 02 has 1,238 new words plus 3,762 from Revision 5. | Writing includes a sample and key each update. |
 | 2026-12-15 | Halwick 03 drafted. Corrected sample scope and Vale clock. 8,144 fresh words, 5,000 sampled. | Writing reviews flagged IDs. Gameplay to check evidence ownership, split wages and travel conditions. |
 | 2026-12-15 | Verified [Script Hub e0bddf6](https://github.com/Lingsch/games/tree/e0bddf6b133ba08ddbeaa7a6b7502904d8700b3a/wayfarer-script). Halwick 05, Little Hollin 02 and Halwick 06 indexed. Three separate 5,000-word review samples prepared. | Writing reviews reported spans. Gameplay evaluates stable apple identity and selects scripts for integration. |
-
+| 2026-12-16 | Closed H06. Verified 24,327 new words in H07, H08 and S01 on Script Hub 167c531. | Writing awaits review. Gameplay owns integration. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
