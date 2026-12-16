@@ -41,4 +41,6 @@ The [earlier replacement table](https://github.com/Lingsch/games/blob/c12e40b0fc
 
 For regular batches, aim for 8,000 to 10,000 fresh player-facing words and supply a 5,000-word sample from the new batch with a separate key. Match Pangram reports to the tested passages and preserve human-labeled spans exactly. When the reported AI-generated share is below 10%, make any remaining useful fixes and move to new writing without another dedicated retest. Record any untested changes honestly.
 
+Once a review document is under 1,000 words, keep that entire set of passages together in the same order for subsequent retests. Apply revisions in place only to flagged spans. Include all unchanged wording from that version in the retest document. For Halwick 06 this means retaining all 30 passages from the 928-word version.
+
 Keep existing IDs stable when revising text. Assign new IDs for new lines. Update the index with each batch and verify the files at the final commit. Keep review samples and reports separate from runtime text.
