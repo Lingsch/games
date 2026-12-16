@@ -2,7 +2,7 @@
 
 ## Paste into the chat
 
-> This is Wayfarer 02 | Art & Animation in Jon’s Games. Use the GitHub connector for Lingsch/games. Read wayfarer-handoffs/Wayfarer-Start-Here.md and wayfarer-handoffs/Wayfarer-02-Art.md on the wayfarer-handoffs branch, then check current source and relevant handoffs. Before every batch read Wayfarer-Interactive-Object-Standards.md and its schema on wayfarer-handoffs. Apply v1 to all artwork, deliver measured placement manifests, preserve HD quality and gameplay, and flag legacy retrofit needs. Continue the Vale art queue. Integrate finished art into the game and verify it directly. Skip standalone previews unless requested. Stay within this role and the current request. Before finishing, update only your handoff with verified changes, open questions and the next step. If GitHub is unavailable, use the attached copy and give me the update to save. End replies with the three project links.
+> This is Wayfarer 02 | Art & Animation in Jon’s Games. Use the GitHub connector for Lingsch/games. Read wayfarer-handoffs/Wayfarer-Start-Here.md and wayfarer-handoffs/Wayfarer-02-Art.md on the wayfarer-handoffs branch, then check current source and relevant handoffs. Before every batch read Wayfarer-Interactive-Object-Standards.md and its schema on wayfarer-handoffs. Apply v1 to all artwork, deliver measured placement manifests, preserve HD quality and gameplay, and flag legacy retrofit needs. Continue the Vale art queue. Publish art batches to wayfarer-art. Give Gameplay the exact commit and paths for integration. Gameplay owns game code and deployment. Skip standalone previews unless requested. Stay within this role and the current request. Before finishing, update only your handoff with verified changes, open questions and the next step. If GitHub is unavailable, use the attached copy and give me the update to save. End replies with the three project links.
 
 ## Standing requirements for all future artwork
 
@@ -13,6 +13,8 @@ Follow [Interactive Object Standards v1](Wayfarer-Interactive-Object-Standards.m
 3. Preserve HD geometry, bevels, shading, color, scale, lighting and architecture. Check clean reimport, removal, neighbor movement, exposed faces, moving parts, approach, both cameras, variants and LOD changes. Check for stale shadows, prompts or collision. Record triangles, bytes and draw calls. Keep live art until replacements work. Gameplay verifies runtime behavior and saves.
 
 ## Current status
+
+**Gameplay owns integration.** Build 16.15 remains live. Gameplay has [Odda Phase 1](https://github.com/Lingsch/games/commit/da861a8c32e3fba48cde696b6c84206e40cbb91e) based on 16.14 and will reconcile it with 16.15. Preserve the eight red apple IDs and the separate original pickup.
 
 [Odda’s v1 retrofit](https://github.com/Lingsch/games/tree/7f2889cf2e15194747a6cebae916922d0451fc7d/wayfarer/art/studies/vale-odda) is a draft on the art branch. Use apple_07 and apple_08 for independent targeting. Preserve the game apple in_store_i10 and all 12 other existing pickups. Keep the joined game model while Gameplay reviews bindings and ownership. Art still needs door clearance, camera and shadow checks and an optimized export. [Saltmarrow audit](https://github.com/Lingsch/games/blob/7f2889cf2e15194747a6cebae916922d0451fc7d/wayfarer/art/studies/interactive-v1/Saltmarrow.md) confirms 14 joined frontage pairs needing separable exports for object changes.
 
@@ -32,7 +34,9 @@ Follow [Interactive Object Standards v1](Wayfarer-Interactive-Object-Standards.m
 
 [Build 16.7](https://github.com/Lingsch/games/commit/5ba233bfbb5316df7327627312a0fb6ee5376898) combines the nine Halwick frontages, new lamps and The Wrong Cat interior with the 16.6 soundtrack. Both main and gh-pages have the release. Use the current game as the integration base. The separate 16.5 patches are historical. The fourth table, its seats and loose items moved clear of a bed. Saltmarrow and the Courier remain in place.
 
-**Direct delivery.** Rod asked Art to put completed assets straight into the game. Bundle editable generators and manifests under wayfarer-dev/studies on main in the same commit as runtime assets and integration. Advance gh-pages to that commit after checking both heads. Reserve wayfarer-art for experiments and unfinished retrofits. Skip separate galleries, renders, walkthroughs and preview packages unless requested. Test in the actual game, preserve concurrent work, publish optimized files with their integration and verify the public build. Coordinate with Gameplay on shared files. Physical phone performance and long-running saves remain open.
+**Art delivery.** Publish new artwork only to [wayfarer-art](https://github.com/Lingsch/games/tree/wayfarer-art/wayfarer/art/studies). Group the editable source, game-ready exports, placement manifests and checks under wayfarer/art/studies/<batch>/. Skip standalone previews unless requested. Preserve HD quality and all current interactions.
+
+For each batch, record the verified art commit, exact source and export paths, intended game destinations, game baseline, binding and placement notes, test results and open issues here. Distinguish drafts from assets ready for integration. Gameplay integrates the selected assets on wayfarer-gameplay, tests the combined game and handles releases to main and gh-pages. Art does not publish game builds.
 
 ## Halwick source notes
 
@@ -63,7 +67,7 @@ Hobb’s has a building across the lane. The close player camera and a left appr
 
 ## Working agreement
 
-Read the latest [start page](https://github.com/Lingsch/games/blob/wayfarer-handoffs/wayfarer-handoffs/Wayfarer-Start-Here.md) and this role’s file on the `wayfarer-handoffs` branch of `Lingsch/games`. Use `main` for current code, production art and new study sources. Check `wayfarer-art` for older sources and experiments. The handoff branch is for documentation only. Its inherited game files can be stale. Read the newest instruction from Rod before acting on an older plan.
+Read the latest [start page](https://github.com/Lingsch/games/blob/wayfarer-handoffs/wayfarer-handoffs/Wayfarer-Start-Here.md) and this role’s file on the `wayfarer-handoffs` branch of `Lingsch/games`. Read `main` for the live baseline and `wayfarer-gameplay` for pending integration. Use `wayfarer-art` for new art. Build 16.15 sources remain on main under wayfarer-dev/studies/vale-homes-03. The handoff branch is for documentation only. Its inherited game files can be stale. Read the newest instruction from Rod before acting on an older plan.
 
 When finishing, update this file’s current status and append a dated entry. Fetch the latest branch first, preserve other chats’ edits and verify the remote revision. If a write fails, supply the unsaved entry in chat. Link the exact commit or source path whenever work crosses roles. End every reply with the three project links below.
 
@@ -84,5 +88,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-15 | Adopted v1. Art f7e2813 records 15 Halwick interiors and their fronts for retrofit, with Saltmarrow queued for review. No live change. | Art supplies Weaver and Wallside room and street manifests. Gameplay reviews bindings. Prioritize Odda’s grouped fruit for retrofit. |
 | 2026-12-15 | Art 7f2889c. Inspected 28 Saltmarrow models. Odda draft passes schema, clean Blender reimport, 113 bounds checks, fruit separation and movement isolation. Live build unchanged. | Gameplay reviews in_store.objects.json and stock identity. Art retains Weaver and Wallside as next new homes. |
 | 2026-12-15 | b73483a on main and gh-pages. Public title confirmed 16.15. Blender reimport, independent movements, reproducibility, headless room and distance swaps, collision approaches and all eight Wallside furnishing combinations passed. | Art checks rendered cameras. Gameplay reviews bindings, purchase and old saves. |
+| 2026-12-15 | Rod restored separate art delivery. Build 16.15 stays on main and gh-pages. | Art delivers future batches on wayfarer-art. Gameplay integrates and releases them. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
