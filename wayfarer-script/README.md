@@ -12,7 +12,7 @@ Writing maintains the [script index](manifest.json) on the `wayfarer-script` bra
 
 [Saltmarrow 01](north/saltmarrow-01.jsonl) follows the road north to Gullwatch and six local quests. [Gameplay notes](north/saltmarrow-01.md)
 
-First full reports, December 16. H07 42% with 96 revised entries, H08 59% with 126, S01 41% with 86. Revisions await retest. Human-rated wording preserved exactly. The 50-page PDF limit left H07-218 through H07-223 and S01-206 through S01-208 unreported. Only the opening two sentences of S01-205 were reported and revised. Keep the remaining sentence unchanged pending coverage. No runtime mapping yet.
+First full reports, December 16. H07 42% with 96 revised entries, H08 59% with 126, S01 41% with 86. Revisions await retest. Human-rated wording preserved exactly. The 50-page PDF limit left part of H07-218, all of H07-219 through H07-223, and S01-206 through S01-208 unreported. Only the opening two sentences of S01-205 were reported and revised. Keep the remaining sentence unchanged pending coverage. No runtime mapping yet.
 
 ### New Vale drafts for review
 
