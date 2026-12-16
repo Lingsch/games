@@ -1,3 +1,4 @@
+import { markOf } from './inscriptions.js';
 import { relative, tableSpot, tablePose } from './furniture.js';
 // Interactive Object Standards v1. Activate only catalog-backed stock from a
 // reviewed runtime subset. Physical display stock is separate from buybacks.
@@ -117,7 +118,7 @@ export function syncDisplay(c) {
     c.display = new Map();
     for (const o of c.loose || []) {
       if (![4,5,6].some(i => o.id === c.id+'_i'+i) ||
-          !['x_cup','x_plate','f_bread','f_cheese','f_apple'].includes(o.item)) continue;
+          !['x_cup','x_plate','f_bread','f_cheese','f_apple','f_ale','x_candle'].includes(o.item)) continue;
       Object.assign(o,{movable:true, home:[o.x,o.y,o.z], origin:o.mesh.position.clone()});
       c.display.set(o.mesh,o);
     }
@@ -173,10 +174,10 @@ function surface(skip) {
   const [cx, cz, side, front, back] = c.cutaway;
   const eye = cam.position;
   const targets = [c.roomAsset];
-  if (c.chest) {
-    c.chest.root.updateWorldMatrix(true,true);
-    targets.push(c.chest.body,c.chest.top);
-    if (c.chest.open && c.chest.progress===1) targets.push(c.chest.tray);
+  if (c.chests) for (const chest of c.chests.values()) {
+    chest.root.updateWorldMatrix(true,true);
+    targets.push(chest.body,chest.top);
+    if (chest.open && chest.progress===1) targets.push(chest.tray);
   }
   if (c.table) {
     for (const o of [...c.chairs,c.table]) {
@@ -184,7 +185,7 @@ function surface(skip) {
       targets.push(o.mesh);
     }
   }
-  if (c.tableSurface) targets.push(c.tableSurface.fixtureMesh);
+  if (c.fixtureMesh) targets.push(c.fixtureMesh);
   for (const o of c.loose || []) if (!o.gone && o.mesh?.visible && !(c.table && skip===c.table.mesh && o.onTable)) {
     o.mesh.updateWorldMatrix(true,false);
     targets.push(o.mesh);
@@ -200,8 +201,7 @@ function surface(skip) {
 function pick() {
   const c = G.cell, hit = surface();
   if (!hit) return;
-  const s=c.chest;
-  if (s) {
+  if (c.chests) for (const s of c.chests.values()) {
     if (hit.object===s.body) return s.ob;
     if (hit.object===s.top) return s.open ? s.close : s.ob;
     if (s.rows.has(hit.object)) return s.open && s.progress===1 ? s.rows.get(hit.object) : s.ob;
@@ -209,11 +209,14 @@ function pick() {
   if (hit.object === c.table?.mesh) return c.table;
   const seat = c.chairs?.find(o=>o.mesh===hit.object);
   if (seat) return seat;
-  if (hit.object === c.tableSurface?.fixtureMesh) {
+  if (hit.object === c.fixtureMesh) {
     const index = hit.faceIndex;
     return c.fixtures?.find(f => !f.mesh && index >= f.start && index < f.end)?.ob;
   }
-  return c.display.get(hit.object);
+  for (let node=hit.object;node;node=node.parent) {
+    const ob=c.display.get(node) || c.loose?.find(o=>o.mesh===node);
+    if (ob && !ob.gone && node.visible) return ob;
+  }
 }
 let drag;
 export function startMove() {
@@ -288,7 +291,11 @@ export function endMove(drop=false) {
     const local = G.cell.table && at.surface==='table' ? relative(G.cell.table,at,true) : null;
     if (G.cell.table && !o.collider) o.onTable = local;
     (S.world.displayPositions ??= {})[o.id] = local || at;
-    if (!o.collider) Object.assign(o,at);
+    if (!o.collider) {
+      Object.assign(o,at);
+      S.world.displayPositions[o.id].movedAt=S.clock;
+      X.movedGoods?.(o);
+    }
   } else if (drop) X.toast('No clear space in reach. Item returned.');
   if (o.collider) {
     if (o.kind==='table') tablePose(drag.cell,at || o,true);
@@ -304,7 +311,7 @@ function inRange(o) {
 // Match the normal interaction distance for fixed objects. Only containers
 // inherit Far Hand here. Sitting and sleeping require physical proximity.
 function fixtureReach(o) {
-  const far = (o.kind === 'container' || o.container) && R.hasFxP('farhand') ? 4 : 1;
+  const far = (o.kind === 'container' || o.kind==='item' || o.container) && R.hasFxP('farhand') ? 4 : 1;
   return Math.hypot(G.player.x-o.x,G.player.z-o.z) <= o.r * far;
 }
 export function clearCloseView() {
@@ -397,7 +404,7 @@ export function useDisplay(commit) {
   const stolen = !!G.player.sneak;
   if (transferDisplay(o, seller(o), stolen)) {
     G.player.act = { name:'pickup', t:0, dur:.32, hitU:2 };
-    if (stolen) commit('theft', ITEMS[o.item].val);
+    if (stolen) commit('theft', ITEMS[o.item].val,undefined,undefined,o);
   }
   return true;
 }
@@ -408,13 +415,78 @@ export function inspectTarget() {
   const o=pick(), c=G.cell;
   if (!o || (o.movable ? !inRange(o) : !fixtureReach(o))) return;
   if (o.kind==='contents') {
-    const s=c.chest;
-    if (!s.open || s.progress!==1 || !o.row[1]) return;
+    const s=c.chests?.get(o.container);
+    if (!s?.open || s.progress!==1 || !o.row[1]) return;
     return {source:o.source,name:ITEMS[o.row[0]].name};
   }
-  if (c.chest && (o===c.chest.ob || o===c.chest.close))
-    return {source:c.chest.root,chest:c.chest,name:c.chest.ob.name};
-  if (o.mesh) return {source:o.mesh,name:o.item ? ITEMS[o.item].name : o.name};
+  const chest=c.chests?.get(o.container || o);
+  if (chest) return {source:chest.root,chest,name:chest.ob.name};
+  if (o.mesh) return {source:o.mesh,mark:markOf(c,o),name:o.item ? ITEMS[o.item].name : o.name};
   const range=c.fixtures?.find(f=>f.ob===o);
-  if (range) return {source:c.tableSurface.fixtureMesh,range,name:o.name};
+  if (range) return {source:c.fixtureMesh,range,name:o.name};
+}
+
+// Restore the original instance, never create another pickup. Table coordinates
+// follow the current cottage layout even if the cup was left on the floor.
+function returnPlace(c,o) {
+  const [x,y,z]=o.home,local={x,y,z,turn:0,surface:'table'};
+  const dest=c.table ? relative(c.table,local) : local;
+  // The fruit pyramid has overlapping horizontal footprints by design.
+  // Unmoved stock is part of the support, not an obstruction.
+  const blocks=q=>q!==o && !q.gone && q.mesh?.visible &&
+    !(o.kind==="display" && q.kind==="display" && !S.world.displayPositions[q.id]) &&
+    Math.abs(q.y-dest.y)<.22 && Math.hypot(q.x-dest.x,q.z-dest.z)<.18;
+  if ([...c.display.values()].some(blocks) || c.loose?.some(blocks)) return;
+  return {dest,local};
+}
+function putBack(c,o,place) {
+  const {x,y,z,turn}=place.dest;
+  Object.assign(o,{x,y,z,turn});
+  if (c.table) o.onTable=place.local;
+  pose(o,o);
+  delete S.world.displayPositions[o.id];
+  G.focus=null;
+}
+export function canReturn(o) {
+  return !!(o?.movable && !o.gone && o.mesh.visible && !S.world.taken[o.id] &&
+    S.world.displayPositions?.[o.id] && G.cell.display?.get(o.mesh)===o);
+}
+export function returnTarget() {
+  if (drag || !aiming() || !G.input.precise || G.player.act) return;
+  const o=pick();
+  if (!canReturn(o) || !inRange(o)) return;
+  const place=returnPlace(G.cell,o);
+  if (!place) return X.toast('There’s something in the way.');
+  if (!inRange(place.dest)) return X.toast('Move closer to its original place.');
+  putBack(G.cell,o,place);
+  X.toast(ITEMS[o.item].name+' returned.');
+  X.sfx?.('pick');
+}
+
+// Check at most once per second of active play. An owner can notice their own
+// displaced goods without knowing who moved them. No crime for handling alone.
+export function tidyDisplay(c,dt,owned,perceives) {
+  if (!c?.display?.size || !c.roomAsset?.visible || S.opts.art===false ||
+      !S.world.displayPositions || drag || G.menu) return;
+  c.tidyIn=(c.tidyIn||0)-dt;
+  if (c.tidyIn>0) return;
+  c.tidyIn=1;
+  for (const o of c.display.values()) {
+    if (!canReturn(o) || !o.owner || !owned(o)) continue;
+    const saved=S.world.displayPositions[o.id];
+    if (!Number.isFinite(saved.movedAt) || S.clock<saved.movedAt) {
+      saved.movedAt=S.clock;
+      continue;
+    }
+    if (S.clock-saved.movedAt<15) continue;
+    const e=seller(o);
+    if (!e || e.talking || e.alarm>0 || e.ai?.tgt || e.goal || e.act ||
+        Math.hypot(e.x-o.x,e.z-o.z)>1.8 || !perceives(e,o)) continue;
+    const place=returnPlace(c,o);
+    if (!place || Math.hypot(e.x-place.dest.x,e.z-place.dest.z)>1.8) continue;
+    e.yaw=Math.atan2(o.x-e.x,o.z-e.z);
+    putBack(c,o,place);
+    X.toast(e.npc.name+' put the '+ITEMS[o.item].name.toLowerCase()+' back.');
+    return;
+  }
 }

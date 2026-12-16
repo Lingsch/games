@@ -2,6 +2,27 @@
 // mutate its material or expose the contents of a closed container.
 import * as T from './three.js';
 
+// One-sided type on the reverse of the brass plate. Keep this texture local
+// to the examiner so it cannot leak to another instance of the catalog item.
+function stamp(model,geometries,materials,mark) {
+  const c=document.createElement('canvas');
+  c.width=512; c.height=256;
+  const g=c.getContext('2d');
+  g.strokeStyle='#47321b'; g.lineWidth=6;
+  g.strokeRect(9,9,494,238);
+  g.textAlign='center'; g.textBaseline='middle'; g.font='bold 94px Georgia,serif';
+  g.fillStyle='#ffe294'; g.fillText(mark.text,258,138);
+  g.fillStyle='#281c10'; g.fillText(mark.text,256,134);
+  const map=new T.CanvasTexture(c);
+  const plane=new T.PlaneGeometry(.16,.08);
+  const ink=new T.MeshBasicMaterial({map,transparent:true,depthWrite:false});
+  const label=new T.Mesh(plane,ink);
+  label.rotation.x=Math.PI/2;
+  label.position.y=.0035;
+  model.add(label);
+  geometries.push(plane); materials.push(ink);
+  return {label,map};
+}
 let preview;
 export function examine(slot, selection) {
   // Keep the second context small and lazy. No GPU readback during dragging.
@@ -33,9 +54,10 @@ export function examine(slot, selection) {
     } else g=g.clone();
     geometries.push(g);
     const mesh=new T.Mesh(g,materials[+!!g.attributes.color]);
-    mesh.applyMatrix4(node.matrixWorld);
+    if (!selection.mark) mesh.applyMatrix4(node.matrixWorld);
     model.add(mesh);
   });
+  const imprint=selection.mark && stamp(model,geometries,materials,selection.mark);
   const bounds=new T.Box3().setFromObject(model,true);
   model.position.copy(bounds.getCenter(new T.Vector3())).negate();
   pivot.scale.setScalar(2/Math.max(.0001,bounds.getSize(new T.Vector3()).length()));
@@ -52,6 +74,10 @@ export function examine(slot, selection) {
     frame=0;
     renderer.render(scene,camera);
     canvas.dataset.ready='yes';
+    if (imprint) {
+      const normal=imprint.label.getWorldDirection(new T.Vector3());
+      selection.onRead?.(normal.z>.76 && camera.zoom>=1.2);
+    }
   }
   function refresh() { if (!frame) frame=requestAnimationFrame(draw); }
   function zoom(factor) {
@@ -60,7 +86,8 @@ export function examine(slot, selection) {
     refresh();
   }
   function reset() {
-    pivot.rotation.set(.28,-.45,0,'XYZ');
+    if (imprint) pivot.rotation.set(1.25,0,0,'XYZ');
+    else pivot.rotation.set(.28,-.45,0,'XYZ');
     camera.zoom=1;
     zoom(1);
   }
@@ -82,6 +109,7 @@ export function examine(slot, selection) {
   return {reset,zoom,renderer,dispose(){
     cancelAnimationFrame(frame);
     canvas.onpointerdown=canvas.onpointermove=canvas.onlostpointercapture=canvas.onwheel=null;
+    imprint?.map.dispose();
     geometries.forEach(g=>g.dispose());
     renderer.renderLists.dispose();
     materials.forEach(m=>m.dispose());

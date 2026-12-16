@@ -3922,6 +3922,9 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `everyday·fecea8` lines: Fifty-five. Come back when you have it.
 - `everyday·6a73f0` lines: Paid to the end of the week. Upstairs.
 
+### examine.js (1 lines)
+- `examine·af68df`: bold 94px Georgia,serif
+
 ### fallen.js (20 lines)
 - `fallen·204cc1` name: The Black Crown
 - `fallen·641ce7` name: A Ship of the Black Fleet
@@ -4910,6 +4913,9 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `horses·d0d0cf`: It takes the food and backs off. Not yet.
 - `horses·69daa4`: Two notes. Horses do not do stairs.
 - `horses·348338`: Two notes. ${mine().name} comes.
+
+### inscriptions.js (1 lines)
+- `inscriptions·c7ba40` note: The soldier’s tag on the table in the widow’s cottage has Tobias’s name on the back.
 
 ### jmarks.js (5 lines)
 - `jmarks·ff951f`:  clocks and the saga
@@ -5984,7 +5990,13 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `mylife·cb5179`: You look at the sky like a herder does, before you look at anything else.
 - `mylife·5b22d0`: You carry yourself like someone who has killed something bigger than a wolf.
 
-### news.js (202 lines)
+### news.js (208 lines)
+- `news·f126be`: What people notice
+- `news·e76c1a`: Hold Z to point at objects in modelled Vale interiors. I examines, E uses. Try the sacks at the mill, the altar at the temple or the workbenches at Hobb’s.
+- `news·ef3ae0`: Take a close look at the soldier’s tag in Little Hollin. Turn it over and zoom in before you pick it up. Check your journal afterward.
+- `news·857ba7`: Drag table settings and shop apples with Z and the left mouse button. Point at a moved item and press R while holding Z to put it back. Keep the original spot clear.
+- `news·76bb26`: An owner who sees you move something can ask for it back. Nearby owners can tidy up later. Steal in front of them and they may remember it when you speak.
+- `news·4ecb6d`: Each hinged chest now opens and closes independently. Aim at the body to browse everything inside or at the lid to close it.
 - `news·bd39ff`: A closer look
 - `news·4c9215`: With modelled interiors on, hold Z and point at an apple at Odda’s or a target in Little Hollin. Press I to examine it. Drag to turn it over, scroll to zoom and press Escape to return.
 - `news·d9a9d2`: Looking leaves goods where they are. Open a chest before examining individual items inside.
@@ -6188,7 +6200,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `news·a497db`: Teachers: Harron teaches Alteration, Mysticism and Conjuration; Granny Wenlow calls beasts; Brother Ansel raises the dead; Sister Maren, Quiet Tam, Mrs. Gubbins and Old Wenlock each teach a few.
 - `news·574e0f` foot: <button data-a="close">Close</button>
 
-### objects.js (15 lines)
+### objects.js (17 lines)
 - `objects·e4937a`: Manifest HTTP
 - `objects·395a1f`: Incompatible room manifest
 - `objects·5f7302`: Bad placement
@@ -6204,6 +6216,8 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `objects·496492`: Furniture stays in the cottage.
 - `objects·20cd46`: Item returned. Take it first to carry it outside.
 - `objects·84b0d5`: Apple returned. Buy it or take it while sneaking before leaving.
+- `objects·998b24`: There’s something in the way.
+- `objects·2ed8b3`: Move closer to its original place.
 
 ### pack.js (1 lines)
 - `pack·7d83b4`: <button data-a="pkfav" data-id="${sel}">${P.fav[sel] ? 'Unstar' : 'Star'}</button></div></div>
@@ -6477,7 +6491,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `rules·c21886`: It smells of ${EFFECTS[f].n.toLowerCase()}, and of failure.
 - `rules·de57bd`: Journal updated
 
-### screens.js (112 lines)
+### screens.js (113 lines)
 - `screens·43dfe7`:  · will not open
 - `screens·1e4e2f`: That journey was started before Build 13.4. Magic, skills and levelling have changed, and it will not open. Start a new journey.
 - `screens·cbd51e`: That save would not open.
@@ -6531,6 +6545,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `screens·70479b`: Your journey is saved.
 - `screens·fd203c`: To the title
 - `screens·9fd56b`: I know what you did. Make it quick.
+- `screens·fbd40a`:  saw you steal an item today (
 - `screens·51a7d7`: #modal .chips button
 - `screens·79d787`: (did what the button does)
 - `screens·2412a9`: ${icon('bed')} A bed for the night (${n.inn})
@@ -8094,7 +8109,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `treasure·1fa50f`: Treasure maps
 - `treasure·a475c0`: The X is on your map screen, and the line under the compass can follow it. It marks a mound of soft earth. A shovel opens it.
 
-### ui.js (36 lines)
+### ui.js (39 lines)
 - `ui·1f4fa9`: Something Written
 - `ui·a9a28d` foot: <button data-a="close">Put it down</button>
 - `ui·7114c5` hollin: Little Hollin
@@ -8125,11 +8140,14 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `ui·9bce0e` hydrashore: The Burning Mere
 - `ui·c65c8e` titanseat: The Titan's Seat
 - `ui·214c33`: 800 26px ui-rounded,system-ui,sans-serif
-- `ui·8146a6`: <b>${esc(info.name)}</b><span>${G.touch ? '' : '<kbd>E</kbd>'}<em>${esc(info.verb)}</em>${f?.precise && !f.tooFar && info.verb!=='Move closer' ? ' · <kbd>I</kbd> Examine' : ''}${info.sub ? ' · ' + esc(info.sub) : ''}${info.val ?
+- `ui·8417a1`: <b>${esc(info.name)}</b><span>${G.touch ? '' : '<kbd>E</kbd>'}<em>${esc(info.verb)}</em>${f?.precise && !f.tooFar && info.verb!=='Move closer' ? ' · <kbd>I</kbd> Examine' : ''}${f?.precise && canReturn(f.ob) ? ' · <kbd>R</kbd> Put back' : ''}${info.sub ? ' · ' + esc(info.sub) : ''}${info.val ?
 - `ui·d4782b`: <span>Level up ready</span>
 - `ui·e1a5e6`: <span>Blade poisoned</span>
 - `ui·1233d1` sub: Drag to turn · Scroll to zoom
 - `ui·22da6c` foot: <button data-a="out">Zoom out</button><button data-a="in">Zoom in</button><button data-a="reset">Reset</button><button data-a="close">Done</button>
+- `ui·a7ca01`: header small
+- `ui·f62d91`: Turn it over and zoom in
+- `ui·511f47`:  · Recorded in Journal
 - `ui·bc9f39`: Unable to open the model viewer.
 
 ### vfall.js (105 lines)

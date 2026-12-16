@@ -273,7 +273,7 @@ function syncInterior() {
       `);
       room.traverse(o=>{ if(o.isMesh)o.material=inner; });
       c.group.add(room); c.roomAsset=room;
-      if (c.tableSurface) c.cutaway=[cx,cz,side,front,back];
+      if (c.display) c.cutaway=[cx,cz,side,front,back];
       if (g.nodes) {
         c.display=g.nodes; c.cutaway=[cx,cz,side,front,back];
         syncDisplay(c);

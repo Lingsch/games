@@ -1,5 +1,6 @@
+import { readMark } from './inscriptions.js';
 import { examine } from './examine.js';
-import { inspectTarget, moveCursor, startMove, rotateMove, endMove } from './objects.js';
+import { returnTarget, canReturn, inspectTarget, moveCursor, startMove, rotateMove, endMove } from './objects.js';
 // Wayfarer: the screen. Pictographs drawn here (no emoji, no icon packs), controls for keys, mouse and thumbs,
 // the small HUD, speech bubbles, and the frame every panel opens in.
 import * as THREE from './three.js';
@@ -86,6 +87,7 @@ export function initInput() {
   addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; wake(); const c = e.code; if (c === 'Tab' || c === 'Space' || c.startsWith('Arrow')) e.preventDefault(); if (e.repeat) return;
     if (G.creator) return; if (isOpen()) { if (c === 'Escape' || c === 'Tab') { const m = $('modal'); if (!m.querySelector('.card') || m.querySelector('.card > header .x')) close(); } else X.menuKey?.(c); return; } if (!G.player || $('title') && !$('title').classList.contains('hide')) return; keys[c] = true;
     if (c === 'KeyZ') G.input.precise = true;
+    else if (c === 'KeyR' && G.input.precise) returnTarget();
     else if (c === 'KeyI' && G.input.precise) showObject();
     else if (c === 'Space') tap.jump = 1; else if (c === 'KeyC' || c === 'ControlLeft') tap.sneak = 1; else if (c === 'KeyQ') tap.cast = 1; else if (c === 'KeyR') tap.roll = 1; else if (c === 'KeyV') X.throwWeapon?.(); else if (c === 'KeyE') Gm.interact(); else if (c === 'KeyF') Gm.toggleLock(); else if (c === 'KeyG') Gm.usePower(); else if (c === 'KeyT') X.wait?.(); else if (c === 'KeyX') X.sheath?.(); else if (c === 'KeyB') X.fpToggle?.(); else if (c === 'KeyH') X.dualToggle?.();
     else if (c === 'Tab' || c === 'KeyI' || c === 'Escape') X.menu?.('items'); else if (c === 'KeyM') X.menu?.('map'); else if (c === 'KeyL') X.menu?.('journal'); else if (c === 'KeyP') X.menu?.('magic'); else if (c === 'KeyU') X.menu?.('skills'); else if (c === 'F5') { e.preventDefault(); R.save(); X.toast('Saved.'); }
@@ -139,7 +141,7 @@ X.hud = dt => {
   const eye = $('eye'); if (X.eyeDraw) X.eyeDraw(eye, p.sneak); else if (p.sneak) { eye.classList.add('on'); eye.classList.toggle('seen', !!G.detected); eye.textContent = G.detected ? 'SEEN' : 'HIDDEN'; } else eye.classList.remove('on');
   const t = G.lockOn || (p.lastHit && !p.lastHit.dead && !p.lastHit.gone && G.combatT > 0 ? p.lastHit : null), tg = $('tgt'); if (t && !t.dead) { tg.classList.remove('hide'); const nm = (G.lockOn === t ? '◎ ' : '') + t.name; if (tg.dataset.n !== nm) { tg.dataset.n = nm; $('tgtN').textContent = nm; } setW('tgtB', t.hp / t.hpMax); } else tg.classList.add('hide');
   const f = G.focus, fk = f ? (f.ent ? f.ent.id + (f.ent.dead ? 'd' : '') + (p.sneak ? 's' : '') : (f.ob.id || f.ob.cid || f.ob.name) + (f.ob.kind === 'display' ? Gm.focusInfo(f).verb : '') + (f.ob.gone ? 'g' : '')) + '|' + (G.menu ? 1 : 0) : 'none' + (G.menu ? 1 : 0);
-  const pr = $('prompt'); if (fk !== lastFocus || (f && (G.time * 2 | 0) !== (lastW.pt | 0))) { lastFocus = fk; lastW.pt = G.time * 2; const info = !G.menu && Gm.focusInfo(f); if (!info) pr.classList.add('hide'); else { pr.classList.remove('hide'); pr.classList.toggle('red', !!info.red); pr.innerHTML = `<b>${esc(info.name)}</b><span>${G.touch ? '' : '<kbd>E</kbd>'}<em>${esc(info.verb)}</em>${f?.precise && !f.tooFar && info.verb!=='Move closer' ? ' · <kbd>I</kbd> Examine' : ''}${info.sub ? ' · ' + esc(info.sub) : ''}${info.val ? ` · worth ${info.val}` : ''}</span>`; } }
+  const pr = $('prompt'); if (fk !== lastFocus || (f && (G.time * 2 | 0) !== (lastW.pt | 0))) { lastFocus = fk; lastW.pt = G.time * 2; const info = !G.menu && Gm.focusInfo(f); if (!info) pr.classList.add('hide'); else { pr.classList.remove('hide'); pr.classList.toggle('red', !!info.red); pr.innerHTML = `<b>${esc(info.name)}</b><span>${G.touch ? '' : '<kbd>E</kbd>'}<em>${esc(info.verb)}</em>${f?.precise && !f.tooFar && info.verb!=='Move closer' ? ' · <kbd>I</kbd> Examine' : ''}${f?.precise && canReturn(f.ob) ? ' · <kbd>R</kbd> Put back' : ''}${info.sub ? ' · ' + esc(info.sub) : ''}${info.val ? ` · worth ${info.val}` : ''}</span>`; } }
   if (hotDirty) buildHot();
   fxT -= dt; if (fxT <= 0) { fxT = .5; const seen = {}; let h = ''; for (const q of p.fx) { if (seen[q.id]) continue; seen[q.id] = 1; const e = EFFECTS[q.id]; if (!e) continue; h += `<span class="${e.bad ? 'bad' : ''}">${e.n} ${q.t > 60 ? Math.round(q.t / 60) + 'm' : Math.ceil(q.t) + 's'}</span>`; } if (S.lvlReady) h += '<span>Level up ready</span>'; h += X.needChips?.() || ''; if (R.carried() > R.carryMax()) h += '<span class="bad">Overloaded</span>'; if (S.poisoned) h += '<span>Blade poisoned</span>'; $('fxrow').innerHTML = h; hotDirty = true; }
   drawCompass(); updateBubbles(dt);
@@ -153,6 +155,14 @@ function showObject() {
     body:'<canvas width="512" height="512" style="display:block;width:min(100%,56vh);height:auto;margin:auto;cursor:grab;touch-action:none;border-radius:14px"></canvas>',
     foot:'<button data-a="out">Zoom out</button><button data-a="in">Zoom in</button><button data-a="reset">Reset</button><button data-a="close">Done</button>'});
   panel.style.width='min(540px,96vw)';
+  if (selection.mark) {
+    const label=panel.querySelector('header small');
+    label.textContent='Turn it over and zoom in';
+    selection.onRead=visible=>{
+      if (visible) readMark(selection.mark);
+      label.textContent=visible ? selection.mark.text+' · Recorded in Journal' : 'Turn it over and zoom in';
+    };
+  }
   let view;
   try { view=examine(panel.querySelector('canvas'),selection); }
   catch (err) { console.warn(err); X.toast('Unable to open the model viewer.','warn'); return; }

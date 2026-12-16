@@ -2,6 +2,13 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 16.18', 'What people notice', [
+    'Hold Z to point at objects in modelled Vale interiors. I examines, E uses. Try the sacks at the mill, the altar at the temple or the workbenches at Hobb’s.',
+    'Take a close look at the soldier’s tag in Little Hollin. Turn it over and zoom in before you pick it up. Check your journal afterward.',
+    'Drag table settings and shop apples with Z and the left mouse button. Point at a moved item and press R while holding Z to put it back. Keep the original spot clear.',
+    'An owner who sees you move something can ask for it back. Nearby owners can tidy up later. Steal in front of them and they may remember it when you speak.',
+    'Each hinged chest now opens and closes independently. Aim at the body to browse everything inside or at the lid to close it.',
+  ]],
   ['Build 16.17', 'A closer look', [
     'With modelled interiors on, hold Z and point at an apple at Odda’s or a target in Little Hollin. Press I to examine it. Drag to turn it over, scroll to zoom and press Escape to return.',
     'Looking leaves goods where they are. Open a chest before examining individual items inside.',

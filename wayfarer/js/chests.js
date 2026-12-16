@@ -36,7 +36,9 @@ export function buildChest(c,ob,yaw,itemMesh) {
   root.add(body,top,tray); c.group.add(root);
   const state={root,body,top,tray,ob,itemMesh,progress:0,open:false,rows:new Map(),
     close:{kind:'lid',name:'Chest',container:ob,x:ob.x,z:ob.z,r:ob.r}};
-  c.chest=state;
+  c.chest ||= state;
+  (c.chests ||= new Map()).set(ob,state);
+  c.fixtures ||= [];
   c.fixtures.push({mesh:body,start:0,end:base.count/3,ob});
 }
 export function fillChest(s,list) {
@@ -52,14 +54,17 @@ export function fillChest(s,list) {
     holder.add(m); holder.scale.setScalar(scale);
     holder.position.set((i%3-1)*.265-center.x*scale,.302-bounds.min.y*scale,
       (i<3?-.106:.106)-center.z*scale);
-    const target={kind:'contents',source:m,container:s.ob,row,x:s.ob.x,z:s.ob.z,r:s.ob.r};
+    const target={kind:'contents',name:s.ob.name,source:m,container:s.ob,row,x:s.ob.x,z:s.ob.z,r:s.ob.r};
     m.traverse(o=>{if(o.isMesh)s.rows.set(o,target);});
     s.tray.add(holder);
   }
 }
 export function tickChest(c,p,dt) {
-  const s=c.chest;
-  if (!s || (!s.open && !s.progress)) return;
+  if (!c.chests) return;
+  for (const s of c.chests.values()) animate(s,p,dt);
+}
+function animate(s,p,dt) {
+  if (!s.open && !s.progress) return;
   if (Math.hypot(p.x-s.ob.x,p.z-s.ob.z)>7 || p.dead) s.open=false;
   const u=s.progress=Math.max(0,Math.min(1,s.progress+(s.open?1:-1)*dt/.45));
   if (!u) fillChest(s,[]);

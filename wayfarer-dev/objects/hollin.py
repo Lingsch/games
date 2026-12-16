@@ -249,6 +249,41 @@ with sync_playwright() as pw:
  assert js('wf.G.focus?.ob===wf.G.cell.loose[2]')
  p.keyboard.up('z')
  print('right chair, table cancel, turn, contents, quest pickups and reload OK')
+ p.keyboard.down('z')
+ # Only the unique, still-placed cottage tag can teach the inscription.
+ js("""window.tag=()=>wf.G.cell.loose.find(o=>o.item==='x_tag');
+ window.aimTag=()=>{const o=tag(),p=wf.G.player;
+ Object.assign(p,{x:o.x,z:o.z+1,yaw:Math.PI,vx:0,vz:0});
+ wf.G.camYaw=0;wf.G.camPitch=1.23;wf.G.camDist=2.8;wf.step(25);
+ return project(o.x,o.y+.018,o.z)}""")
+ def stamp():
+  p.mouse.move(*js('aimTag()'))
+  js('wf.step(1)')
+  print('tag target',js('[tag().id,wf.G.focus?.ob?.id]'))
+  assert js('wf.G.focus?.ob===tag()')
+  p.keyboard.press('i')
+  cv=p.locator('#modal canvas')
+  cv.wait_for()
+  p.wait_for_function("document.querySelector('#modal canvas').dataset.ready==='yes'")
+  assert js('!document.querySelector("#modal header small").textContent.includes("TOBIAS")')
+  box=cv.bounding_box()
+  x,y=box['x']+.5*box['width'],box['y']+.84*box['height']
+  p.mouse.move(x,y);p.mouse.down();p.mouse.move(x,y-217);p.mouse.up()
+  js('()=>new Promise(requestAnimationFrame)')
+  assert js('!document.querySelector("#modal header small").textContent.includes("TOBIAS")')
+  p.mouse.wheel(0,-185)
+  p.wait_for_function('document.querySelector("#modal header small").textContent.includes("TOBIAS")')
+  if os.getenv('STAMP'):p.screenshot(path=os.environ['STAMP'])
+  p.keyboard.press('Escape')
+ before=js('JSON.stringify([wf.S.quests,wf.S.inv,wf.S.gold,wf.S.world.taken])')
+ stamp()
+ stamp()
+ assert js('JSON.stringify([wf.S.quests,wf.S.inv,wf.S.gold,wf.S.world.taken])')==before
+ assert js('wf.S.world.flags.tagInscription.source===tag().id && wf.S.journal.filter(j=>j.t.includes("Tobias’s name")).length===1')
+ print('inscription, angle, zoom, identity, quest isolation and duplicate checks OK')
+
+ p.keyboard.up('z')
+ assert js('wf.R.save() && wf.R.load() && wf.S.world.flags.tagInscription.source==="in_cotD_i13"')
  assert not errors and js('!(window.wfErrors||[]).length && !(window.wfArtErrors||[]).length')
  print('fixture hits',hits)
  assert hits==48

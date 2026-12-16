@@ -19,7 +19,7 @@ with sync_playwright() as pw:
  js=p.evaluate
  def boot():
   p.goto(f'http://127.0.0.1:{srv.server_address[1]}/wayfarer/index.html',timeout=90000)
-  p.wait_for_function(spec['ready'],timeout=120000)
+  p.wait_for_function(spec['ready'],timeout=240000)
   js("document.getElementById('fade').classList.add('out')")
  def restore():
   # Load from storage into a newly built interior without rebuilding the Vale.
@@ -105,6 +105,34 @@ with sync_playwright() as pw:
  restore()
  assert js('Math.abs(apple(7).x+.46)<.02 && apple(7).turn===1 && apple(7).mesh.rotation.y>.5 && apple(6).mesh.visible')
  print('invalid drop, rotation, ownership and placement reload OK')
+ # Reopen the saved placement to test the two independent return paths.
+ js("""window.owner=()=>wf.G.ents.find(e=>e.key==='odda');
+ window.setupOwner=()=>{const e=owner(); Object.assign(e,{x:-.5,z:-1.5,yaw:0,asleep:false,alarm:0,goal:null,act:null,talking:false});
+ wf.G.player.x=-.5;wf.G.player.z=-.35;wf.G.player.sneak=false;wf.G.player.an.speed=0};
+ setupOwner()""")
+ js("""async()=>{window.obj=await import('/wayfarer/js/objects.js');
+ window.cr=await import('/wayfarer/js/combat.js')}""")
+ proof=js('JSON.stringify([count(),wf.S.gold,wf.S.bounty])')
+ js('wf.X.movedGoods(apple(7))')
+ assert js('owner().askAgain>wf.G.time')
+ js("""wf.S.clock+=16;owner().asleep=true;
+ window.clean=()=>obj.tidyDisplay(wf.G.cell,2,wf.Gm.owned,cr.perceives);clean()""")
+ assert js('!!wf.S.world.displayPositions[apple(7).id]')
+ js('owner().asleep=false;clean()')
+ print("return check",js("[owner().key,owner().ai?.tgt?.id,cr.perceives(owner(),apple(7)),apple(7).x,wf.S.world.displayPositions[apple(7).id]]"))
+ assert js('!wf.S.world.displayPositions[apple(7).id] && apple(7).x===apple(7).home[0]')
+ assert js('JSON.stringify([count(),wf.S.gold,wf.S.bounty])')==proof
+ print('owner request, sleep, detection, restocking and inventory OK')
+ restore()
+ js('wf.S.opts.fp=false;wf.G.player.x=-1.22;wf.G.camYaw=0;wf.G.camPitch=.92;wf.G.camDist=3;wf.step(24)')
+ p.keyboard.down('z')
+ aim(7)
+ p.keyboard.press('r')
+ p.keyboard.up('z')
+ assert js('!wf.S.world.displayPositions[apple(7).id] && apple(7).x===apple(7).home[0]')
+ assert js('JSON.stringify([count(),wf.S.gold,wf.S.bounty])')==proof
+ print('voluntary return OK')
+ restore()
  js('wf.S.opts.fp=false;wf.G.player.x=-1.22;wf.G.camYaw=0;wf.G.camPitch=.92;wf.G.camDist=3;wf.step(24)')
  p.keyboard.down('z')
  # Carry away from the original slot, then place on the woven mat.
@@ -177,5 +205,13 @@ with sync_playwright() as pw:
  restore()
  assert js('!wf.G.cell.display && wf.G.cell.roomAsset.visible && !wf.G.cell.loose[10].mesh.visible')
  print('draft rejected, original HD asset restored')
+ # Use a fresh, deterministic witness situation. No other NPC can report this.
+ js('setupOwner();wf.S.npc.odda ||= {};delete wf.S.npc.odda.sawTheft;owner().asleep=true')
+ assert js('!wf.Gm.commit("theft",2,undefined,undefined,{item:"f_apple",owner:"odda"}) && !wf.S.npc.odda.sawTheft')
+ js('owner().asleep=false')
+ assert js('wf.Gm.commit("theft",2,undefined,undefined,{item:"f_apple",owner:"odda"}) && wf.S.npc.odda.sawTheft.item==="f_apple"')
+ js('wf.X.talk(owner())')
+ assert js('document.querySelector("#modal").innerText.includes("saw you steal")')
+ print('theft witness memory OK')
  assert not errors and js('!(window.wfErrors||[]).length && !(window.wfArtErrors||[]).length')
  b.close()

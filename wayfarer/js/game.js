@@ -1,5 +1,5 @@
 import { fillChest, tickChest } from './chests.js';
-import { clearCloseView, endMove, pointDisplay, useDisplay, displayInfo, syncDisplay } from './objects.js';
+import { tidyDisplay, clearCloseView, endMove, pointDisplay, useDisplay, displayInfo, syncDisplay } from './objects.js';
 // Wayfarer: the running world. You, the camera, everyone's day, doors and rooms, what you can touch, what the Watch
 // thinks of it, and the passing of time.
 import * as THREE from './three.js';
@@ -112,8 +112,7 @@ function updateSpawns() {
 }
 export function enterCell(id, at = {}, first) {
   endMove();
-  if (G.cell?.chest) {
-    const s=G.cell.chest;
+  if (G.cell?.chests) for (const s of G.cell.chests.values()) {
     s.open=false; s.progress=0; s.top.rotation.x=0; fillChest(s,[]);
   }
   { const r = X.cellRedirect?.(id, at); if (r) id = r; }
@@ -231,8 +230,25 @@ export function npcIdle(e, dt, spd) {
 // ---------- crime ----------
 const AMT = { theft: 0, pickpocket: 25, trespass: 5, assault: 40, murder: 1000, necromancy: 150, horde: 100, ruin: 50, lockpick: 10, grave: 60, livestock: 10 };
 const SHOUT = { theft: ['Thief!', 'Put that back!', 'I saw that!'], pickpocket: ['Hands off!', 'Thief! Thief!'], trespass: ['Guards!'], assault: ['Guards! Guards!'], murder: ['Murder!', 'Murderer!'], necromancy: ['The dead shall stay dead!', 'Necromancer!'], horde: ['No summoner binds more than four!'], lockpick: ['What are you doing to that lock?'], grave: ['Grave-robber!', 'Leave them be!'], livestock: ['That was mine!'] };
-export function commit(type, val = 0, victim, except) {
+X.movedGoods = o => {
+  if (!owned(o)) return;
+  const e=G.ents.find(e=>e.t==='npc' && e.key===o.owner && !e.gone && !e.hostilePC &&
+    !e.dead && !e.asleep && !e.talking && !e.alarm);
+  if (!e || (e.askAgain||0)>G.time || !C.perceives(e,G.player)) return;
+  e.askAgain=G.time+12;
+  e.yaw=Math.atan2(G.player.x-e.x,G.player.z-e.z);
+  bark(e,'Put that back!');
+};
+export function commit(type, val = 0, victim, except, goods) {
   const p = G.player, W = []; for (const e of G.ents) if (e.t === 'npc' && !e.dead && e.law && !e.asleep && e !== except && (e === victim || C.perceives(e, p))) W.push(e);
+  // Record only first-hand recognition. Other witnesses still use normal law.
+  if (type==='theft' && goods?.item && goods.owner) {
+    const owner=W.find(w=>w.key===goods.owner && !w.gone);
+    if (owner) {
+      const st=S.npc[owner.key] ||= {};
+      st.sawTheft={item:goods.item,day:dayOf()};
+    }
+  }
   if (!W.length) { X.unseen?.(type, val); return false; } const amt = type === 'theft' ? Math.max(1, Math.round(val)) : AMT[type] + (type === 'pickpocket' ? Math.round(val * .5) : type === 'livestock' ? val : 0);
   S.bounty += amt; X.toast?.(`Seen. ${amt} added to your bounty (${S.bounty}).`, 'warn'); X.sfx?.('alarm');
   for (const w of W) { w.alarm = 8; const st = S.npc[w.key] = S.npc[w.key] || {}; st.disp = (st.disp || 0) - (type === 'murder' ? 40 : 8); } bark(W[0], pick(SHOUT[type] || ['Guards!'])); emit('crime', type, amt, victim?.key); return true;
@@ -262,7 +278,7 @@ function updateFocus() {
   G.focus = best;
 }
 export function focusInfo(f) {
-  if (f?.tooFar) return { name:f.ob.name, verb:'Move closer' };
+  if (f?.tooFar) return { name:f.ob.item ? ITEMS[f.ob.item].name : f.ob.name, verb:'Move closer' };
   if (f?.ob?.kind==='lid') return {name:'Chest',verb:'Close'};
   if (f?.ob?.kind==='contents') {
     const {row,container}=f.ob, red=owned(container);
@@ -275,7 +291,7 @@ export function focusInfo(f) {
   const o = f.ob, lk = (o.kind === 'door' || o.kind === 'container' || o.kind === 'celldoor') ? lockState(o) : null, lv = lk ? (lk.key ? 'Unlock' : `Pick lock: ${LOCK_NAMES[lk.lvl]}`) : null;
   switch (o.kind) {
     case 'door': if (o.rubble && !S.world.flags[o.rubble]) return { name: o.name, verb: 'Clear the fall', sub: 'caved in' }; if (o.web && !S.world.flags[o.web]) return { name: o.name, verb: 'Burn the webs', sub: 'webbed shut' }; return { name: o.name, verb: lv || (o.returnStreet || o.to === 'vale' ? 'Leave' : 'Enter'), red: !!lk && !lk.key && owned(o) };
-    case 'container': return { name: o.name, verb: lv || (G.cell.chest?.ob===o && G.cell.chest.open ? 'Browse' : 'Open'), red: owned(o) }; case 'celldoor': return { name: o.name, verb: lv || 'Pass', red: !!lk && !lk.key };
+    case 'container': return { name: o.name, verb: lv || (G.cell.chests?.get(o)?.open ? 'Browse' : 'Open'), red: owned(o) }; case 'celldoor': return { name: o.name, verb: lv || 'Pass', red: !!lk && !lk.key };
     case 'item': { const it = ITEMS[o.item]; return { name: it.name + (o.n > 1 ? ` (${o.n})` : ''), verb: owned(o) ? 'Steal' : 'Take', red: owned(o), val: it.val }; }
     case 'plant': { const pl = PLANTS[o.plant.kind]; return { name: pl.n, verb: owned(o) ? 'Steal' : pl.tool ? 'Mine' : 'Pick', red: owned(o) }; }
     case 'bed': return { name: o.name, verb: 'Sleep', red: owned(o) && !o.rent }; case 'seat': return { name: o.name, verb: 'Sit' }; case 'ferry': return { name: o.name, verb: 'Ring' }; case 'station': return { name: o.name, verb: 'Use' }; case 'waystone': return { name: o.name, verb: S.world.ways[o.id] ? 'Travel' : 'Touch' };
@@ -293,11 +309,11 @@ function tryLock(o, lk, then) {
   X.lockpick?.(o, lk, ok => { if (ok) { S.world.unlocked[lk.id] = 1; R.gain('lock', 3 + lk.lvl * 4); then(true); } });
 }
 X.refreshChest = ob => {
-  const s=G.cell?.chest;
+  const s=G.cell?.chests?.get(ob);
   if (s?.ob===ob && s.open) fillChest(s,R.contOf(ob));
 };
 function openStorage(o) {
-  const s=G.cell.chest;
+  const s=G.cell.chests?.get(o);
   if (s?.ob===o && !s.open && G.input.precise) {
     s.open=true;
     X.refreshChest(o);
@@ -321,7 +337,7 @@ export function interact() {
   if (o.kind === 'door' && X.doorBlock?.(o)) return; if (o.kind === 'door') { const go = picked => { X.sfx?.('door'); if (o.sealed && !S.world.flags[o.sealed]) { S.world.flags[o.sealed] = 1; commit('ruin', 0); X.toast?.('The seal of the third article breaks.', 'warn'); } if (o.opens) S.world.unlocked[o.opens] = 1; if (o.to === 'vale') enterCell('vale', o.out || c.backTo); else enterCell(o.to, { ...(o.at || {}), back: o.back || { x: p.x, z: p.z, yaw: p.yaw + Math.PI }, trespass: (picked || lk?.closed || (o.lock > 0 && owned(o))) && owned(o) }); };
     if (lk) { if (!lk.key && owned(o) && C.lightAt(p) > 0) { /* picking is judged when seen, below */ } return tryLock(o, lk, picked => { if (picked && owned(o)) commit('lockpick', 0); go(true); }); } return go(false); }
   if (o.kind==='contents' || o.kind==='lid') {
-    const s=c.chest;
+    const s=c.chests?.get(o.container);
     if (!s?.open || s.ob!==o.container || lockState(s.ob)) return;
     if (o.kind==='lid') s.open=false;
     else if (s.progress===1) { X.takeVisible(s.ob,o.row); X.refreshChest(s.ob); }
@@ -331,7 +347,7 @@ export function interact() {
   if (o.kind === 'container') { if (lk) return tryLock(o, lk, picked => { if (picked && owned(o)) commit('lockpick', 0); openStorage(o); }); X.sfx?.('open'); return openStorage(o); }
   if (o.kind === 'celldoor') { const pass = () => { X.sfx?.('door'); p.z = p.z < o.z ? o.z + 1.1 : o.z - 1.1; p.x = o.x; camT.set(p.x, p.y + 1.5, p.z); emit('pass', o.lockId || o.cid); }; if (lk) return tryLock(o, lk, picked => { if (picked) commit('lockpick', 0); pass(); }); return pass(); }
   if (o.kind === 'item') { if (o.movable && S.world.displayPositions) delete S.world.displayPositions[o.id]; const own = owned(o), it = ITEMS[o.item]; R.addItem(o.item, o.n, own); o.gone = true; if (o.mesh) o.mesh.visible = false; if (o.drop) { const i = S.world.drops.indexOf(o.drop); if (i >= 0) S.world.drops.splice(i, 1); } else S.world.taken[o.id] = 1;
-    p.act = { name: 'pickup', t: 0, dur: .32, hitU: 2 }; X.sfx?.(o.item === 'gold' ? 'coin' : 'pick'); X.toast?.(`${it.name}${o.n > 1 ? ' ×' + o.n : ''}`, 'loot'); if (own) commit('theft', it.val * o.n); emit('take', o.item); return; }
+    p.act = { name: 'pickup', t: 0, dur: .32, hitU: 2 }; X.sfx?.(o.item === 'gold' ? 'coin' : 'pick'); X.toast?.(`${it.name}${o.n > 1 ? ' ×' + o.n : ''}`, 'loot'); if (own) commit('theft', it.val * o.n,undefined,undefined,o); emit('take', o.item); return; }
   if (o.kind === 'plant') { const pl = PLANTS[o.plant.kind]; if (pl.tool && !S.inv.some(e => ITEMS[e.id].tool === pl.tool)) { X.toast?.('You need a pickaxe.', 'warn'); return; }
     let n = pl.n2 ? pl.n2[0] + Math.floor(Math.random() * (pl.n2[1] - pl.n2[0] + 1)) : 1; if (R.hasPerk('forage', 4) || (R.hasPerk('forage', 1) && Math.random() < .35)) n *= 2; const own = owned(o); R.addItem(pl.give, n, own); S.world.picked[o.id] = dayOf(); if (o.plant.mesh) o.plant.mesh.visible = false;
     p.act = { name: pl.tool ? 'chop' : 'pickup', t: 0, dur: pl.tool ? .6 : .34, hitU: 2 }; X.sfx?.(pl.tool ? 'anvil' : 'pick'); X.toast?.(`${ITEMS[pl.give].name}${n > 1 ? ' ×' + n : ''}`, 'loot'); R.gain('forage', pl.tool ? 4 : 3); if (own) commit('theft', ITEMS[pl.give].val * n + 2); emit('take', pl.give); return; }
@@ -576,6 +592,7 @@ export function update(dt) {
   tA -= dt; if (tA <= 0) { tA = .2; let det = false, near = false, aw = 0; for (const e of G.ents) { if (e === p || e.dead || e.team === 'summon') continue; const d = dist(e, p); if (d > 42) { e.sees = false; continue; } if (e.t === 'npc' || (e.def.ai !== 'farm' && e.def.ai !== 'timid')) near = near || d < 22; e.sees = !e.asleep && C.perceives(e, p); if (e.sees && (e.t === 'npc' || C.hostile(e, p) || e.hostilePC)) det = true; if (e.sees) aw = Math.max(aw, e.hostilePC || e.ai?.tgt === p || e.alarm > 0 || C.hostile(e, p) ? 2 : 1); } G.detected = det; G.aware = aw; G.threat = G.ents.some(e => e !== p && !e.dead && e.ai?.tgt === p && e.team !== 'summon' && (e.hostilePC || C.hostile(e, p)) && dist(e, p) < 26); if (p.sneak && near && !det && p.an.speed > .3) R.gain('sneak', .28); if (G.cell.outdoor) for (const k of ['halwick', 'hollin', 'graveyard', 'mill', 'tower', 'raid', 'ossuary', 'folly', 'dock', 'stones', 'varr', 'grael', 'sallow', 'shrine', 'wolfden', 'hollowoak', 'mines', 'islet', 'beastgraves', 'northgate', 'salt', 'gullsend', 'bramble', 'cragwick', 'lighthouse', 'fortkell', 'fortgrim', 'blackwater', 'shellhome', 'sealrock', 'gullisle', 'shoals', 'mourne', 'lifthead', 'dustwell', 'ironwater', 'deepcut', 'redmesa', 'hollow', 'crater', 'landing', 'stockade', 'itzala', 'moontemple', 'apes', 'sunshrine', 'throne', 'ashcircle', 'cragholm', 'lastember', 'deepforge', 'hydrashore', 'titanseat']) { const s = c.spots[k] || (k === 'halwick' ? { x: 0, z: 0 } : null); if (s && !S.world.found[k] && Math.hypot(s.x - p.x, s.z - p.z) < (k === 'halwick' ? 60 : 34)) { S.world.found[k] = 1; emit('found', k); X.found?.(k); } } }
   updateFocus();
   tB -= dt; if (tB <= 0) { tB = 1.2; updateSpawns(); updateSchedules(); }
+  tidyDisplay(c,dt,owned,C.perceives);
   tickChest(c,p,dt); updateCamera(dt); pointDisplay(); if (c.outdoor) { const ca = X.camAt?.() || p; updateChunks(c, ca.x, ca.z); updateGrass(ca.x, ca.z); } updateEnv(dt, G.cam, c); if (R.hasFxP('nightEye')) { U.uSunCol.value.lerp(_ne1, .6 * env.night); U.uShade.value.lerp(_ne2, .6 * env.night); } X.afterEnv?.(dt, c); charLight(G.cam); updateLights(dt); G.fx.update(dt); X.ambient?.(dt, env.night > .6, c.outdoor); X.music?.(G.threat || G.combatT > 2 ? 'fight' : c.dungeon ? 'deep' : !c.outdoor ? 'inside' : env.night > .6 ? 'night' : p.x * p.x + p.z * p.z < 2500 ? 'town' : 'day'); X.musicTick?.(dt, env.night);
   tSave -= dt; if (tSave <= 0) { tSave = 45; if (!(G.combatT > 0) && !p.dead) R.save(); }
   X.hud?.(dt);

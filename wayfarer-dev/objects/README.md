@@ -1,14 +1,16 @@
-# Wayfarer 16.17 · PC object interactions
+# Wayfarer 16.18 · PC object interactions
 
-Use a fresh local origin for testing so a production save stays separate.
+## Vale coverage
 
-## Examine
+In modelled Vale interiors hold Z to aim. Press E for the normal action or I for a read-only inspection. Drag the model, use the zoom controls and press Escape to return. The game identifies each placed object separately. A reverse inscription on the original cottage tag adds one journal note at 1.2× or greater with the back toward the camera. Generic copies and loot stacks do not teach it. Picking up the tag first skips this optional observation. Existing quest requirements still apply.
 
-With modelled interiors on, hold Z over a nearby apple at Odda’s or a precision target in Little Hollin and press I. Drag to see the sides or underside. Use the wheel or zoom buttons, then Reset to return to the original angle. Escape or Done returns to the room. I alone still opens inventory. Inspecting a chest shows its shell. Open it first to examine a visible stack separately.
+Use Z and left drag for supported dining items, shop apples or the purchased cottage dining set. Hold Z and press R on a moved small item to put it back. Both positions must be in reach and the original location must be clear. Owners who see a move can ask for the item back. After 15 in-game minutes an awake idle owner can tidy a visible item if both locations are within 1.8 metres. Moving alone carries no bounty. The existing crime checks decide who witnesses a theft. A lawful owner who witnessed one remembers the last item through the current game day.
 
-The viewer uses the current mesh or a single fixture’s triangle range with neutral lighting. It renders on demand while play is paused. No item transfer, placement, unlock or clue is triggered by opening the viewer.
+The 32 modelled interiors include 368 fixed and movable targets, including 73 movable objects. Hinged chests count once each. Visible stacks come from each chest’s existing inventory and are additional temporary targets. The Wrong Cat uses loose pickups in this pass. Its furniture remains part of the authored room. The home purchase rule for moving furniture still applies.
 
-Run `node wayfarer-dev/objects/reach.mjs` and the Playwright scripts `test.py`, `hollin.py` and `viewer.py` in this directory. Set CHROMIUM to the executable path when needed. The viewer test checks GPU resource counts after repeated opens. Its software rendering times are environment specific.
+## Regression checks
+
+Use an isolated local save. Run the Node checks in `reach.mjs` and `vale.mjs`, then the Playwright scripts `test.py`, `hollin.py`, `vale.py` and `viewer.py` in this directory. Set CHROMIUM to an executable path if needed. The HD audit aims from scripted viewpoints with the player in range. It measures target binding and visibility, not navigation. The viewer renders on demand in a reusable canvas. The resource test checks geometry, program and texture counts after repeated opens.
 
 ## Little Hollin chests
 
@@ -24,7 +26,7 @@ From the repository root run `python -m http.server 8123 --bind 127.0.0.1` and o
 - Read the owner, weight, base worth and current price. Press **E** while holding Z to buy one. In sneak mode the red prompt changes to **Steal** and the existing witness and theft rules apply.
 - **B** switches camera mode. Far Hand extends reach from 1.5 to 6 metres. The counter row in Trade draws from the same eight placements. The original loose apple in the middle of the counter remains a separate pickup.
 
-Only the eight red apples are active. Each has a persistent key in world.taken. A taken placement stays empty. Inventory uses the existing stack and stolen count. Selling an apple back uses the normal barter stock. Physical resupply, identity after stacking, carrying through doors, throwing, placement on other surfaces, examination, other produce and other rooms remain future work. Drawn or missing models retain the original interactions. No new physical counter offers appear in drawn mode.
+Eight red apples are separately purchasable display stock. Each has a persistent key in world.taken. A taken placement stays empty. Inventory uses the existing stack and stolen count. Selling an apple back uses the normal barter stock. Physical resupply, identity after stacking, carrying through doors, throwing, placement on other surfaces, examination, other produce and other rooms remain future work. Drawn or missing models retain the original interactions. No new physical counter offers appear in drawn mode.
 
 ## Build and test
 
@@ -59,7 +61,7 @@ Set VIEWS to an existing directory for both camera views of each room. The test 
 
 Hold **Z** in a modelled Little Hollin interior and point at a cupboard, chest, barrel, set of drawers, bed, chair or hearth. Press **E** for the usual game action. Both chairs can be targeted independently. Locks, inventory, ownership, sleep restrictions and seat occupancy still use the original actions. Far Hand extends container reach. It does not extend seating, sleep or cooking range.
 
-In third person, holding Z temporarily hides the local player model while aiming in Little Hollin and Odda’s shop. Release Z to restore the normal view. The camera stays in place. Other furniture, including school desks, still blocks the cursor. Change angle if the pointer cannot reach the target.
+In third person, holding Z temporarily hides the local player model while aiming in supported interiors. Release Z to restore the normal view. The camera stays in place. Other furniture, including school desks, still blocks the cursor. Change angle if the pointer cannot reach the target.
 
 Except for the cottage chair below, these are fixed targets. Each range of triangles in the existing furniture mesh maps back to one action. If the geometry builder changes vertex order or starts indexing, update the range mapping and repeat the 48-target test in hollin.py. Opening storage uses the existing inventory interface. Doors and lids do not animate in this pass.
 
