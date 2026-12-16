@@ -26,6 +26,16 @@
       },
       "runtime_mapping": "pending",
       "notes": "wayfarer-script/vale/little-hollin.md"
+    },
+    {
+      "path": "wayfarer-script/vale/halwick-04.jsonl",
+      "git_blob": "5c1a1e4b6f94f086f7cc0ffdde943a13b6466313",
+      "entries": 224,
+      "counts": {
+        "draft": 224
+      },
+      "runtime_mapping": "pending",
+      "notes": "wayfarer-script/vale/halwick-04.md"
     }
   ]
 }
