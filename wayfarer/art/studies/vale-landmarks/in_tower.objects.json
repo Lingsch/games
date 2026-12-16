@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "room",
+  "cell": "in_tower",
+  "anchor": "tower",
+  "objects": [
+    {
+      "id": "entry_leaf",
+      "node": "entry_leaf",
+      "asset": "building.door",
+      "kind": "fixture",
+      "owner": "corwin",
+      "material": "wood",
+      "actions": [
+        "open"
+      ],
+      "position_m": [
+        -0.77,
+        0.0,
+        4.246
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "hinge",
+      "bounds": {
+        "center_m": [
+          0.77,
+          1.12,
+          -0.08173
+        ],
+        "size_m": [
+          1.568,
+          2.24,
+          0.285461
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "in_tower.exit"
+      },
+      "notes": "Local +Y, 0 to 90 degrees inward. Keep 1.6 m clear. Current game uses the exit trigger."
+    },
+    {
+      "id": "threshold",
+      "node": "threshold",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "corwin",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.008,
+        3.882
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          0.0
+        ],
+        "size_m": [
+          1.979,
+          0.033,
+          1.247
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        0.0
+      ]
+    },
+    {
+      "id": "celestial_globe",
+      "node": "celestial_globe",
+      "asset": "decor.armillary",
+      "kind": "fixture",
+      "owner": "corwin",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -5.7e-05,
+        2.86,
+        0.022763
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.665,
+          0.0
+        ],
+        "size_m": [
+          1.077837,
+          1.33,
+          1.119911
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Fixed teaching model with pinned planets."
+    }
+  ]
+}

@@ -1,0 +1,351 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "cell": "vale",
+  "anchor": "granny",
+  "objects": [
+    {
+      "id": "west_emblem",
+      "node": "west_emblem",
+      "asset": "decor.relief",
+      "kind": "fixture",
+      "owner": "granny",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.042,
+        1.484217,
+        4.2575
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.332783,
+          0.0
+        ],
+        "size_m": [
+          0.742,
+          0.665567,
+          0.109
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "west_posy_0",
+      "node": "west_posy_0",
+      "asset": "decor.dried_bundle",
+      "kind": "loose",
+      "owner": "granny",
+      "material": "fiber",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.569522,
+        1.836,
+        4.145
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.276182,
+          0.0
+        ],
+        "size_m": [
+          0.479044,
+          0.552364,
+          0.412745
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.276182,
+        0.0
+      ],
+      "notes": "Dried flowers only. No harvest or quest yield."
+    },
+    {
+      "id": "west_posy_2",
+      "node": "west_posy_2",
+      "asset": "decor.dried_bundle",
+      "kind": "loose",
+      "owner": "granny",
+      "material": "fiber",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.489522,
+        1.836,
+        4.145
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.276182,
+          0.0
+        ],
+        "size_m": [
+          0.479044,
+          0.552364,
+          0.412745
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.276182,
+        0.0
+      ],
+      "notes": "Dried flowers only. No harvest or quest yield."
+    },
+    {
+      "id": "west_beacon",
+      "node": "west_beacon",
+      "asset": "decor.lamp",
+      "kind": "fixture",
+      "owner": "granny",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.042,
+        2.449,
+        3.93
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          0.0
+        ],
+        "size_m": [
+          0.39116,
+          0.65,
+          0.39116
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed glass. Switch light with front slot."
+    },
+    {
+      "id": "east_emblem",
+      "node": "east_emblem",
+      "asset": "decor.relief",
+      "kind": "fixture",
+      "owner": "granny",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.042,
+        1.484217,
+        4.2575
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.332783,
+          0.0
+        ],
+        "size_m": [
+          0.742,
+          0.665567,
+          0.109
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "east_posy_0",
+      "node": "east_posy_0",
+      "asset": "decor.dried_bundle",
+      "kind": "loose",
+      "owner": "granny",
+      "material": "fiber",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.514478,
+        1.836,
+        4.145
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.276182,
+          0.0
+        ],
+        "size_m": [
+          0.479044,
+          0.552364,
+          0.412745
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.276182,
+        0.0
+      ],
+      "notes": "Dried flowers only. No harvest or quest yield."
+    },
+    {
+      "id": "east_posy_2",
+      "node": "east_posy_2",
+      "asset": "decor.dried_bundle",
+      "kind": "loose",
+      "owner": "granny",
+      "material": "fiber",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.594478,
+        1.836,
+        4.145
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.276182,
+          0.0
+        ],
+        "size_m": [
+          0.479044,
+          0.552364,
+          0.412745
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.276182,
+        0.0
+      ],
+      "notes": "Dried flowers only. No harvest or quest yield."
+    },
+    {
+      "id": "east_beacon",
+      "node": "east_beacon",
+      "asset": "decor.lamp",
+      "kind": "fixture",
+      "owner": "granny",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.042,
+        2.449,
+        3.93
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          0.0
+        ],
+        "size_m": [
+          0.39116,
+          0.65,
+          0.39116
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed glass. Switch light with front slot."
+    }
+  ]
+}

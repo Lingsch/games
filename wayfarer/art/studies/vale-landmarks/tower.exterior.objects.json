@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "cell": "vale",
+  "anchor": "tower",
+  "objects": [
+    {
+      "id": "west_orrery",
+      "node": "west_orrery",
+      "asset": "decor.armillary",
+      "kind": "fixture",
+      "owner": "corwin",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.320057,
+        1.578,
+        4.594763
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.665,
+          0.0
+        ],
+        "size_m": [
+          1.077836,
+          1.33,
+          1.11991
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Fixed teaching model with pinned planets."
+    },
+    {
+      "id": "east_orrery",
+      "node": "east_orrery",
+      "asset": "decor.armillary",
+      "kind": "fixture",
+      "owner": "corwin",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.319943,
+        1.578,
+        4.594763
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.665,
+          0.0
+        ],
+        "size_m": [
+          1.077836,
+          1.33,
+          1.11991
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Fixed teaching model with pinned planets."
+    }
+  ]
+}

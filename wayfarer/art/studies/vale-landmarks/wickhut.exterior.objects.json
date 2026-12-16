@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "cell": "vale",
+  "anchor": "wickhut",
+  "objects": [
+    {
+      "id": "west_emblem",
+      "node": "west_emblem",
+      "asset": "decor.relief",
+      "kind": "fixture",
+      "owner": "wick",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.042,
+        1.247,
+        3.445753
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.3345,
+          0.0
+        ],
+        "size_m": [
+          0.65811,
+          0.669,
+          0.119507
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "west_beacon",
+      "node": "west_beacon",
+      "asset": "decor.lamp",
+      "kind": "fixture",
+      "owner": "wick",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.042,
+        2.199,
+        3.14
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          0.0
+        ],
+        "size_m": [
+          0.39116,
+          0.65,
+          0.39116
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed glass. Switch light with front slot."
+    },
+    {
+      "id": "east_emblem",
+      "node": "east_emblem",
+      "asset": "decor.relief",
+      "kind": "fixture",
+      "owner": "wick",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.042,
+        1.247,
+        3.445753
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.3345,
+          0.0
+        ],
+        "size_m": [
+          0.65811,
+          0.669,
+          0.119507
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "east_beacon",
+      "node": "east_beacon",
+      "asset": "decor.lamp",
+      "kind": "fixture",
+      "owner": "wick",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.042,
+        2.199,
+        3.14
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          0.0
+        ],
+        "size_m": [
+          0.39116,
+          0.65,
+          0.39116
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed glass. Switch light with front slot."
+    }
+  ]
+}

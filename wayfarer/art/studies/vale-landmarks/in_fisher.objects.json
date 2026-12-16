@@ -1,0 +1,316 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "room",
+  "cell": "in_fisher",
+  "anchor": "fisher",
+  "objects": [
+    {
+      "id": "entry_leaf",
+      "node": "entry_leaf",
+      "asset": "building.door",
+      "kind": "fixture",
+      "owner": "aldous",
+      "material": "wood",
+      "actions": [
+        "open"
+      ],
+      "position_m": [
+        -0.77,
+        0.0,
+        3.246
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "hinge",
+      "bounds": {
+        "center_m": [
+          0.77,
+          1.12,
+          -0.081731
+        ],
+        "size_m": [
+          1.568,
+          2.24,
+          0.285461
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "in_fisher.exit"
+      },
+      "notes": "Local +Y, 0 to 90 degrees inward. Keep 1.6 m clear. Current game uses the exit trigger."
+    },
+    {
+      "id": "threshold",
+      "node": "threshold",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "aldous",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.008,
+        2.882
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          0.0
+        ],
+        "size_m": [
+          1.979,
+          0.033,
+          1.247
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        0.0
+      ]
+    },
+    {
+      "id": "supper_rug",
+      "node": "supper_rug",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "aldous",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.24,
+        0.008,
+        0.418
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          0.0
+        ],
+        "size_m": [
+          3.064,
+          0.033,
+          1.911
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        0.0
+      ]
+    },
+    {
+      "id": "bed_runner",
+      "node": "bed_runner",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "aldous",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.907,
+        0.008,
+        -1.42
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          0.0
+        ],
+        "size_m": [
+          0.94,
+          0.033,
+          2.474
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        0.0
+      ]
+    },
+    {
+      "id": "mantel_badge",
+      "node": "mantel_badge",
+      "asset": "decor.relief",
+      "kind": "fixture",
+      "owner": "aldous",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.025318,
+        2.103271,
+        -2.90575
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.172729,
+          0.0
+        ],
+        "size_m": [
+          0.684636,
+          0.345459,
+          0.1405
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "west_net",
+      "node": "west_net",
+      "asset": "fishing.cork_net",
+      "kind": "loose",
+      "owner": "aldous",
+      "material": "fiber",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.19,
+        1.91947,
+        -3.07
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.524244,
+          0.0
+        ],
+        "size_m": [
+          1.348,
+          1.048488,
+          0.093531
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.524244,
+        0.0
+      ],
+      "notes": "Floats sewn to the headrope. Move as one net."
+    },
+    {
+      "id": "east_net",
+      "node": "east_net",
+      "asset": "fishing.cork_net",
+      "kind": "loose",
+      "owner": "aldous",
+      "material": "fiber",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.19,
+        1.91947,
+        -3.07
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.524244,
+          0.0
+        ],
+        "size_m": [
+          1.348,
+          1.048488,
+          0.093531
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.524244,
+        0.0
+      ],
+      "notes": "Floats sewn to the headrope. Move as one net."
+    }
+  ]
+}

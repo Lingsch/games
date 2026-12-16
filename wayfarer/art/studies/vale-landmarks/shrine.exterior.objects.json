@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "cell",
+  "cell": "vale",
+  "anchor": "vale",
+  "objects": [
+    {
+      "id": "aureole_1",
+      "node": "aureole_1",
+      "asset": "shrine.aureole",
+      "kind": "fixture",
+      "owner": "public",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -92.808708,
+        7.296311,
+        25.157021
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          2.098,
+          0.0
+        ],
+        "size_m": [
+          1.106021,
+          4.196,
+          1.095143
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "aureole_2",
+      "node": "aureole_2",
+      "asset": "shrine.aureole",
+      "kind": "fixture",
+      "owner": "public",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -99.157021,
+        7.296311,
+        25.191292
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          2.098,
+          0.0
+        ],
+        "size_m": [
+          1.116312,
+          4.196,
+          1.084853
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "aureole_3",
+      "node": "aureole_3",
+      "asset": "shrine.aureole",
+      "kind": "fixture",
+      "owner": "public",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -99.191292,
+        7.296311,
+        18.842979
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          2.098,
+          0.0
+        ],
+        "size_m": [
+          1.106021,
+          4.196,
+          1.095143
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "aureole_4",
+      "node": "aureole_4",
+      "asset": "shrine.aureole",
+      "kind": "fixture",
+      "owner": "public",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -92.842979,
+        7.296311,
+        18.808708
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          2.098,
+          0.0
+        ],
+        "size_m": [
+          1.116312,
+          4.196,
+          1.084853
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    }
+  ]
+}
