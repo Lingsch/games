@@ -1,3 +1,4 @@
+import { loadRoom, syncDisplay } from './objects.js';
 import {marketFront} from './marketfronts.js';
 // Wayfarer: the modelled art from Rod's art handoff 13, worn over the drawn world.
 // Nothing about a building changes but how it looks: its walls (collision), door, owner, lock and save data stay as
@@ -231,7 +232,7 @@ function syncInterior() {
   if (!c.roomAsset && artOn() && !c.roomPending && Date.now() >= (c.roomRetry || 0)) {
     c.roomPending=true;
     const [file, cx, cz, side, front, back] = interiors[c.id];
-    loader.load(BASE + file, g => {
+    loadRoom(loader,c,file).then(g => {
       const room = prep(g.scene);
       const inner=toonMat({fx:1,band:.12,soft:.03,lit:.55,side:THREE.DoubleSide});
       // Cut away the wall between the high follow camera and the player.
@@ -243,8 +244,13 @@ function syncInterior() {
       `);
       room.traverse(o=>{ if(o.isMesh)o.material=inner; });
       c.group.add(room); c.roomAsset=room;
+      if (g.nodes) {
+        c.display=g.nodes; c.cutaway=[cx,cz,side,front,back];
+        syncDisplay(c);
+        if (G.cell===c && !G.touch && artOn()) X.toast?.('Hold Z and point at an apple. E buys, sneaking steals.');
+      }
       room.visible=artOn(); c.roomBase.visible=!room.visible;
-    },undefined,e=>{c.roomPending=false; c.roomRetry=Date.now()+60000; (window.wfArtErrors ||= []).push(String(e));});
+    }).catch(e=>{c.roomPending=false; c.roomRetry=Date.now()+60000; (window.wfArtErrors ||= []).push(String(e));});
   }
   if (c.roomAsset) { c.roomAsset.visible=artOn(); c.roomBase.visible=!artOn(); }
 }

@@ -1,3 +1,4 @@
+import { moveCursor } from './objects.js';
 // Wayfarer: the screen. Pictographs drawn here (no emoji, no icon packs), controls for keys, mouse and thumbs,
 // the small HUD, speech bubbles, and the frame every panel opens in.
 import * as THREE from './three.js';
@@ -83,14 +84,15 @@ export function initInput() {
   const cv = $('c');
   addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; wake(); const c = e.code; if (c === 'Tab' || c === 'Space' || c.startsWith('Arrow')) e.preventDefault(); if (e.repeat) return;
     if (G.creator) return; if (isOpen()) { if (c === 'Escape' || c === 'Tab') { const m = $('modal'); if (!m.querySelector('.card') || m.querySelector('.card > header .x')) close(); } else X.menuKey?.(c); return; } if (!G.player || $('title') && !$('title').classList.contains('hide')) return; keys[c] = true;
-    if (c === 'Space') tap.jump = 1; else if (c === 'KeyC' || c === 'ControlLeft') tap.sneak = 1; else if (c === 'KeyQ') tap.cast = 1; else if (c === 'KeyR') tap.roll = 1; else if (c === 'KeyV') X.throwWeapon?.(); else if (c === 'KeyE') Gm.interact(); else if (c === 'KeyF') Gm.toggleLock(); else if (c === 'KeyG') Gm.usePower(); else if (c === 'KeyT') X.wait?.(); else if (c === 'KeyX') X.sheath?.(); else if (c === 'KeyB') X.fpToggle?.(); else if (c === 'KeyH') X.dualToggle?.();
+    if (c === 'KeyZ') G.input.precise = true;
+    else if (c === 'Space') tap.jump = 1; else if (c === 'KeyC' || c === 'ControlLeft') tap.sneak = 1; else if (c === 'KeyQ') tap.cast = 1; else if (c === 'KeyR') tap.roll = 1; else if (c === 'KeyV') X.throwWeapon?.(); else if (c === 'KeyE') Gm.interact(); else if (c === 'KeyF') Gm.toggleLock(); else if (c === 'KeyG') Gm.usePower(); else if (c === 'KeyT') X.wait?.(); else if (c === 'KeyX') X.sheath?.(); else if (c === 'KeyB') X.fpToggle?.(); else if (c === 'KeyH') X.dualToggle?.();
     else if (c === 'Tab' || c === 'KeyI' || c === 'Escape') X.menu?.('items'); else if (c === 'KeyM') X.menu?.('map'); else if (c === 'KeyL') X.menu?.('journal'); else if (c === 'KeyP') X.menu?.('magic'); else if (c === 'KeyU') X.menu?.('skills'); else if (c === 'F5') { e.preventDefault(); R.save(); X.toast('Saved.'); }
     else if (/^Digit[1-8]$/.test(c)) hotUse(+c.slice(5) - 1); });
-  addEventListener('keyup', e => { delete keys[e.code]; });
-  addEventListener('blur', () => { for (const k in keys) delete keys[k]; mouseAtk = mouseAlt = false; });
+  addEventListener('keyup', e => { delete keys[e.code]; if (e.code === 'KeyZ') G.input.precise = false; });
+  addEventListener('blur', () => { G.input.precise = false; for (const k in keys) delete keys[k]; mouseAtk = mouseAlt = false; });
   cv.addEventListener('mousedown', e => { wake(); if (G.touch || isOpen() || G.creator) return; if (document.pointerLockElement !== cv) { dragging = true; try { const pr = cv.requestPointerLock(); if (pr && pr.catch) pr.catch(() => {}); } catch (er) { /* fine */ } if (e.button === 0) return; } if (e.button === 0) mouseAtk = true; else if (e.button === 2) mouseAlt = true; else if (e.button === 1) Gm.toggleLock(); });
   addEventListener('mouseup', e => { dragging = false; if (e.button === 0) mouseAtk = false; else if (e.button === 2) mouseAlt = false; });
-  addEventListener('mousemove', e => { if (isOpen() || G.touch) return; if (document.pointerLockElement === cv || dragging) { G.input.camDX += e.movementX; G.input.camDY += e.movementY; } });
+  addEventListener('mousemove', e => { if (isOpen() || G.touch || moveCursor(e)) return; if (document.pointerLockElement === cv || dragging) { G.input.camDX += e.movementX; G.input.camDY += e.movementY; } });
   cv.addEventListener('wheel', e => { G.input.zoom += Math.sign(e.deltaY); e.preventDefault(); }, { passive: false }); cv.addEventListener('contextmenu', e => e.preventDefault());
   // thumbs
   const setTouch = () => { if (!G.touch) { G.touch = true; document.body.classList.add('touch'); hotDirty = true; } };
@@ -134,7 +136,7 @@ X.hud = dt => {
   const ck = `Day ${dayOf()} · ${fmtTime()}${S.bounty ? ` · Bounty ${S.bounty}` : ''}`; if (ck !== lastClock) { lastClock = ck; $('clock').textContent = ck; }
   const eye = $('eye'); if (X.eyeDraw) X.eyeDraw(eye, p.sneak); else if (p.sneak) { eye.classList.add('on'); eye.classList.toggle('seen', !!G.detected); eye.textContent = G.detected ? 'SEEN' : 'HIDDEN'; } else eye.classList.remove('on');
   const t = G.lockOn || (p.lastHit && !p.lastHit.dead && !p.lastHit.gone && G.combatT > 0 ? p.lastHit : null), tg = $('tgt'); if (t && !t.dead) { tg.classList.remove('hide'); const nm = (G.lockOn === t ? '◎ ' : '') + t.name; if (tg.dataset.n !== nm) { tg.dataset.n = nm; $('tgtN').textContent = nm; } setW('tgtB', t.hp / t.hpMax); } else tg.classList.add('hide');
-  const f = G.focus, fk = f ? (f.ent ? f.ent.id + (f.ent.dead ? 'd' : '') + (p.sneak ? 's' : '') : (f.ob.id || f.ob.cid || f.ob.name) + (f.ob.gone ? 'g' : '')) + '|' + (G.menu ? 1 : 0) : 'none' + (G.menu ? 1 : 0);
+  const f = G.focus, fk = f ? (f.ent ? f.ent.id + (f.ent.dead ? 'd' : '') + (p.sneak ? 's' : '') : (f.ob.id || f.ob.cid || f.ob.name) + (f.ob.kind === 'display' ? Gm.focusInfo(f).verb : '') + (f.ob.gone ? 'g' : '')) + '|' + (G.menu ? 1 : 0) : 'none' + (G.menu ? 1 : 0);
   const pr = $('prompt'); if (fk !== lastFocus || (f && (G.time * 2 | 0) !== (lastW.pt | 0))) { lastFocus = fk; lastW.pt = G.time * 2; const info = !G.menu && Gm.focusInfo(f); if (!info) pr.classList.add('hide'); else { pr.classList.remove('hide'); pr.classList.toggle('red', !!info.red); pr.innerHTML = `<b>${esc(info.name)}</b><span>${G.touch ? '' : '<kbd>E</kbd>'}<em>${esc(info.verb)}</em>${info.sub ? ' · ' + esc(info.sub) : ''}${info.val ? ` · worth ${info.val}` : ''}</span>`; } }
   if (hotDirty) buildHot();
   fxT -= dt; if (fxT <= 0) { fxT = .5; const seen = {}; let h = ''; for (const q of p.fx) { if (seen[q.id]) continue; seen[q.id] = 1; const e = EFFECTS[q.id]; if (!e) continue; h += `<span class="${e.bad ? 'bad' : ''}">${e.n} ${q.t > 60 ? Math.round(q.t / 60) + 'm' : Math.ceil(q.t) + 's'}</span>`; } if (S.lvlReady) h += '<span>Level up ready</span>'; h += X.needChips?.() || ''; if (R.carried() > R.carryMax()) h += '<span class="bad">Overloaded</span>'; if (S.poisoned) h += '<span>Blade poisoned</span>'; $('fxrow').innerHTML = h; hotDirty = true; }

@@ -1,0 +1,377 @@
+{
+  "version": 1,
+  "stage": "ready",
+  "space": "room",
+  "anchor": "store",
+  "cell": "in_store",
+  "objects": [
+    {
+      "id": "apple_01",
+      "node": "apple_01",
+      "asset": "food.apple",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "fruit",
+      "actions": [
+        "buy",
+        "steal"
+      ],
+      "position_m": [
+        -1.972,
+        1.202049,
+        -0.82
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.126315,
+          0.0
+        ],
+        "size_m": [
+          0.186,
+          0.252631,
+          0.174937
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.126315,
+        0.0
+      ],
+      "item": "f_apple"
+    },
+    {
+      "id": "apple_02",
+      "node": "apple_02",
+      "asset": "food.apple",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "fruit",
+      "actions": [
+        "buy",
+        "steal"
+      ],
+      "position_m": [
+        -1.784,
+        1.202049,
+        -0.82
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.126315,
+          0.0
+        ],
+        "size_m": [
+          0.186,
+          0.252631,
+          0.174937
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.126315,
+        0.0
+      ],
+      "item": "f_apple"
+    },
+    {
+      "id": "apple_03",
+      "node": "apple_03",
+      "asset": "food.apple",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "fruit",
+      "actions": [
+        "buy",
+        "steal"
+      ],
+      "position_m": [
+        -1.972,
+        1.202049,
+        -1.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.126315,
+          0.0
+        ],
+        "size_m": [
+          0.186,
+          0.252631,
+          0.174937
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.126315,
+        0.0
+      ],
+      "item": "f_apple"
+    },
+    {
+      "id": "apple_04",
+      "node": "apple_04",
+      "asset": "food.apple",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "fruit",
+      "actions": [
+        "buy",
+        "steal"
+      ],
+      "position_m": [
+        -1.784,
+        1.202049,
+        -1.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.126315,
+          0.0
+        ],
+        "size_m": [
+          0.186,
+          0.252631,
+          0.174937
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.126315,
+        0.0
+      ],
+      "item": "f_apple"
+    },
+    {
+      "id": "apple_05",
+      "node": "apple_05",
+      "asset": "food.apple",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "fruit",
+      "actions": [
+        "buy",
+        "steal"
+      ],
+      "position_m": [
+        -1.972,
+        1.202049,
+        -1.18
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.126315,
+          0.0
+        ],
+        "size_m": [
+          0.186,
+          0.252631,
+          0.174937
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.126315,
+        0.0
+      ],
+      "item": "f_apple"
+    },
+    {
+      "id": "apple_06",
+      "node": "apple_06",
+      "asset": "food.apple",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "fruit",
+      "actions": [
+        "buy",
+        "steal"
+      ],
+      "position_m": [
+        -1.784,
+        1.202049,
+        -1.18
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.126315,
+          0.0
+        ],
+        "size_m": [
+          0.186,
+          0.252631,
+          0.174937
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.126315,
+        0.0
+      ],
+      "item": "f_apple"
+    },
+    {
+      "id": "apple_07",
+      "node": "apple_07",
+      "asset": "food.apple",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "fruit",
+      "actions": [
+        "buy",
+        "steal"
+      ],
+      "position_m": [
+        -1.878,
+        1.350049,
+        -0.91
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.126315,
+          0.0
+        ],
+        "size_m": [
+          0.186,
+          0.252631,
+          0.174937
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.126315,
+        0.0
+      ],
+      "item": "f_apple"
+    },
+    {
+      "id": "apple_08",
+      "node": "apple_08",
+      "asset": "food.apple",
+      "kind": "loose",
+      "owner": "odda",
+      "material": "fruit",
+      "actions": [
+        "buy",
+        "steal"
+      ],
+      "position_m": [
+        -1.878,
+        1.350049,
+        -1.09
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.126315,
+          0.0
+        ],
+        "size_m": [
+          0.186,
+          0.252631,
+          0.174937
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.126315,
+        0.0
+      ],
+      "item": "f_apple"
+    }
+  ]
+}

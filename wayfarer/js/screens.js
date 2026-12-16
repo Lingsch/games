@@ -1,3 +1,4 @@
+import { stockOnDisplay, transferDisplay } from './objects.js';
 // Wayfarer: every panel. Title and making a character, the pack, magic, skills, journal and map, talk and trade,
 // training, chests and pockets, locks, beds, the five crafts, the Watch.
 import { G, S, X, clamp, pick, esc, dayOf, hourOf, emit } from './core.js';
@@ -181,14 +182,29 @@ X.talk = talk;
 function absolve(e) { const cost = Math.round(S.bounty * 1.2); if (!S.bounty) return talk(e, { lines: ['You owe the Watch nothing. Keep it that way.'] }); talk(e, { lines: [`The Warden will take ${cost} from me, and ask fewer questions than her guards would.`], opts: [{ t: `Pay ${cost}`, then: () => { if (S.gold < cost) { X.toast('Not enough coin.', 'warn'); return; } S.gold -= cost; Gm.clearCrime(); X.sfx?.('bell'); return { lines: ['It is done. Go and be better. Or at least quieter.'] }; } }, { t: 'Not today', then: () => null }] }); }
 function stock(e) { const n = e.npc, st = npcSt(e); if (!st.stock || dayOf() - (st.stockDay || 0) >= 2) { st.stock = (n.sells || []).map(a => a.slice()); st.gold = (n.gold || 0) + (st.invest ? 400 : 0); st.stockDay = dayOf(); } return st; }
 const willBuy = (n, d) => !d.quest && d.val > 0 && (n.fence || n.buys === 'all' || (Array.isArray(n.buys) ? n.buys.includes(catOf(d)) || n.buys.includes(d.type) : (n.sells || []).some(([id]) => ITEMS[id].type === d.type)));
+X.payDisplay = (e, price) => {
+  const st = stock(e);
+  S.gold -= price;
+  st.gold += price;
+  markHot();
+};
 let qty = 1;
 function barter(e) {
   const n = e.npc, st = stock(e), take = c => Math.min(qty, c);
-  const theirs = st.stock.filter(a => a[1] > 0).map(([id, c]) => { const d = ITEMS[id], pr = R.buyPrice(d, n); return row(itemIcon(id), d.name, `${pr}c`, { a: 'buy', id, off: S.gold < pr, sub: `×${c}${d.type === 'weapon' ? ` · harm ${d.dmg}` : d.ar ? ` · armor ${d.ar}` : d.fx && Array.isArray(d.fx) && d.type !== 'ingr' ? ' · ' + fxText(d.fx) : ''}${X.cmpShort?.(id) || ''}` }); }).join('');
+  const display = stockOnDisplay(e);
+  const shelf = [...new Set(display.map(o => o.item))].map(id => {
+    const price = R.buyPrice(ITEMS[id], n), count = display.filter(o => o.item === id).length;
+    return row(itemIcon(id), ITEMS[id].name, price + 'c', { a:'display', id, off:S.gold < price, sub:'Counter · ×' + count });
+  }).join('');
+  const theirs = shelf + st.stock.filter(a => a[1] > 0).map(([id, c]) => { const d = ITEMS[id], pr = R.buyPrice(d, n); return row(itemIcon(id), d.name, `${pr}c`, { a: 'buy', id, off: S.gold < pr, sub: `×${c}${d.type === 'weapon' ? ` · harm ${d.dmg}` : d.ar ? ` · armor ${d.ar}` : d.fx && Array.isArray(d.fx) && d.type !== 'ingr' ? ' · ' + fxText(d.fx) : ''}${X.cmpShort?.(id) || ''}` }); }).join('');
   const mine = S.inv.filter(i => !R.isEquipped(i.id)).map(i => { const d = ITEMS[i.id], ok = willBuy(n, d) && (n.fence || i.n - (i.s || 0) > 0 || (R.hasPerk('merc', 2) && R.dispOf(n) >= 70)), pr = R.sellPrice(d, n); return row(itemIcon(i.id), d.name, ok ? `${pr}c` : '', { a: 'sell', id: i.id, off: !ok || st.gold < pr, sub: `×${i.n}`, tags: i.s ? '<span class="tag red">stolen</span>' : '' }); }).join('');
   const c = card({ title: esc(n.name), sub: `has ${st.gold} coin${n.fence ? ' · asks no questions' : ''}`, cls: 'wide', body: `<div class="chips"><span class="dim" style="align-self:center">You have ${S.gold} coin · at a time:</span>${[1, 5, 50].map(q => `<button class="${qty === q ? 'on' : ''}" data-a="qty" data-id="${q}">${q}</button>`).join('')}</div><div class="split"><div><p class="dim">Theirs</p><div class="rows">${theirs || '<p class="dim">Sold out.</p>'}</div></div><div><p class="dim">Yours</p><div class="rows">${mine || '<p class="dim">Nothing they want.</p>'}</div></div></div>`, foot: '<button data-a="back">Back</button>' });
   const re = () => keepScroll(c, () => barter(e));
-  bind(c, { qty: d => { qty = +d.id; re(); }, back: () => talk(e), buy: d => { const a = st.stock.find(q => q[0] === d.id), pr = R.buyPrice(ITEMS[d.id], n); let k = take(a[1]); k = Math.min(k, Math.floor(S.gold / pr)); if (k <= 0) return; S.gold -= pr * k; st.gold += pr * k; a[1] -= k; R.addItem(d.id, k); R.gain('merc', .3 + pr * k / 60); X.sfx?.('coin'); markHot(); re(); },
+  bind(c, { display: d => {
+    const available = stockOnDisplay(e).filter(o => o.item === d.id);
+    for (const o of available.slice(-qty).reverse()) if (!transferDisplay(o,e)) break;
+    re();
+  }, qty: d => { qty = +d.id; re(); }, back: () => talk(e), buy: d => { const a = st.stock.find(q => q[0] === d.id), pr = R.buyPrice(ITEMS[d.id], n); let k = take(a[1]); k = Math.min(k, Math.floor(S.gold / pr)); if (k <= 0) return; S.gold -= pr * k; st.gold += pr * k; a[1] -= k; R.addItem(d.id, k); R.gain('merc', .3 + pr * k / 60); X.sfx?.('coin'); markHot(); re(); },
     sell: d => { const i = S.inv.find(q => q.id === d.id), pr = R.sellPrice(ITEMS[d.id], n); if (!i) return; let k = take(n.fence ? i.n : Math.max(i.n - (i.s || 0), R.hasPerk('merc', 2) ? i.n : 0)); k = Math.min(k, pr ? Math.floor(st.gold / pr) : k); if (k <= 0) return; if (n.fence && i.s) i.s = Math.max(0, i.s - k); R.removeItem(d.id, k); S.gold += pr * k; st.gold -= pr * k; const a = st.stock.find(q => q[0] === d.id); if (a) a[1] += k; else st.stock.push([d.id, k]); R.gain('merc', .3 + pr * k / 60); X.sfx?.('coin'); markHot(); re(); } });
   open(c, { name: 'barter', onClose: () => { e.talking = false; } });
 }

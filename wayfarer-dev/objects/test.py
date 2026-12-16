@@ -1,0 +1,117 @@
+"""Playwright regression on a private save. Set CHROMIUM if needed."""
+import sys,json,threading,http.server,socketserver,os,functools,pathlib
+from playwright.sync_api import sync_playwright
+root=pathlib.Path(__file__).resolve().parents[2]
+spec=json.loads((root/'wayfarer-dev/t210_artquick.json').read_text())
+class H(http.server.SimpleHTTPRequestHandler):
+ def log_message(self,*a): pass
+srv=socketserver.ThreadingTCPServer(('127.0.0.1',0),functools.partial(H,directory=root))
+threading.Thread(target=srv.serve_forever,daemon=True).start()
+errors=[]
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM'),args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--no-sandbox','--mute-audio'])
+ p=b.new_page(viewport={'width':1100,'height':680})
+ p.on('pageerror',lambda e: (errors.append(str(e)),print(e)))
+ p.on('console',lambda m:print(m.text[:240]) if m.type in ('warning','error') else None)
+ p.add_init_script('window.raf=requestAnimationFrame;window.requestAnimationFrame=f=>f.name==="frame"?0:window.raf(f)')
+ js=p.evaluate
+ def boot():
+  p.goto(f'http://127.0.0.1:{srv.server_address[1]}/wayfarer/index.html',timeout=90000)
+  p.wait_for_function(spec['ready'],timeout=120000)
+  js("document.getElementById('fade').classList.add('out')")
+ def room():
+  js('wf.step(6);wf.X.artSync()')
+  p.wait_for_function('!!wf.G.cell.roomAsset',timeout=60000)
+  print('loaded',js('[wf.G.cell.id,wf.G.cell.display?.size,wf.G.ents.map(e=>e.key)]'))
+  js('''window.list=()=>[...wf.G.cell.display.values()];
+    window.apple=i=>list()[i-1];
+    window.count=()=>wf.R.itemCount("f_apple");
+    window.aim=i=>{const o=apple(i), v=wf.G.cam.position.clone().set(o.x,o.y+.105,o.z);
+      wf.G.cam.updateMatrixWorld();v.project(wf.G.cam);return [(1+v.x)*innerWidth/2,(1-v.y)*innerHeight/2]};
+    wf.step(8);wf.Gm.render()''')
+ def aim(i):
+  p.mouse.move(*js('aim('+str(i)+')'))
+  js('wf.step(1);wf.Gm.render()')
+  print('aim',i,js('[wf.G.focus?.ob?.id,document.querySelector("#prompt").innerText]'))
+  assert js('wf.G.focus?.ob === apple('+str(i)+')')
+ boot()
+ js(spec['steps'][0]['js'])
+ js(spec['steps'][1]['js'])
+ js("""wf.S.clock=780;wf.S.gold=200;wf.S.opts.art=true;wf.S.opts.fp=false;
+ wf.Gm.enterCell('in_store',{x:-1.88,z:0.05,yaw:Math.PI});
+ wf.G.camYaw=0; wf.G.camPitch=.92;wf.G.camDist=3;""")
+ room()
+ print(js('wf.G.cell.loose.map(o=>o.id)'))
+ p.keyboard.down('z')
+ aim(7)
+ if os.getenv('SCREENSHOT'): p.screenshot(path=os.environ['SCREENSHOT'])
+ js('wf.S.opts.fp=true;wf.G.camPitch=.2;wf.step(10)')
+ aim(7)
+ js('wf.S.opts.fp=false;wf.G.camPitch=.92;wf.step(12)')
+ aim(8)
+ assert js('wf.G.cell.loose.length===13 && wf.G.cell.loose[10].id==="in_store_i10"')
+ before=js('count()')
+ js('wf.G.player.z=1.22;wf.step(30)')
+ aim(7)
+ assert js('wf.Gm.focusInfo(wf.G.focus).verb==="Move closer"')
+ p.keyboard.press('e')
+ assert js('count()')==before
+ js('wf.G.player.fx.push({id:"farhand",t:120,mag:1});wf.step(1)')
+ assert js('wf.Gm.focusInfo(wf.G.focus).verb.startsWith("Buy")')
+ js('wf.G.player.fx=wf.G.player.fx.filter(f=>f.id!=="farhand");wf.G.player.z=.05;wf.step(30)')
+ aim(8)
+ js('wf.S.gold=0')
+ p.keyboard.press('e')
+ assert js('apple(8).mesh.visible && wf.S.gold===0') and js('count()')==before
+ js('wf.S.gold=200')
+ price=js("parseInt(wf.Gm.focusInfo(wf.G.focus).verb.split('·')[1])")
+ p.keyboard.press('e')
+ p.keyboard.press('e')
+ assert js('count()')==before+1 and js('wf.S.gold')==200-price
+ assert js('!apple(8).mesh.visible && apple(7).mesh.visible && !wf.S.world.taken.in_store_i10')
+ js('wf.step(15);wf.G.player.sneak=true;wf.step(24)')
+ aim(7)
+ p.keyboard.press('e')
+ p.keyboard.up('z')
+ assert js('count()')==before+2 and js('wf.S.gold')==200-price
+ assert js('!apple(7).mesh.visible && wf.S.inv.find(i=>i.id==="f_apple").s===1')
+ print('purchase, duplicate, funds, theft OK')
+ js('wf.G.player.sneak=false;wf.step(18);wf.X.talk(wf.G.ents.find(e=>e.key==="odda"))')
+ print(js('T.btn("Trade")'))
+ label=js("document.querySelector('[data-a=display]')?.innerText")
+ print(label)
+ assert label and '×6' in label
+ js("document.querySelector('[data-a=display]').click()")
+ assert js('count()')==before+3 and js('list().filter(o=>o.mesh.visible).length')==5
+ p.keyboard.press('Escape')
+ js("wf.step(3);wf.S.opts.art=false;wf.X.artSync()")
+ assert js('wf.G.cell.roomBase.visible && !wf.G.cell.roomAsset.visible')
+ js("wf.S.opts.art=true;wf.X.artSync();wf.step(3)")
+ assert js('list().filter(o=>o.mesh.visible).length')==5
+ js('Object.assign(wf.G.player,{x:0,z:3.2,yaw:0});wf.step(3);wf.Gm.interact()')
+ print('exit',js("wf.G.cell.id"))
+ assert js('wf.G.cell.id==="vale"')
+ js("wf.Gm.enterCell('in_store',{x:-1.88,z:.05,yaw:Math.PI});wf.step(4)")
+ assert js('list().filter(o=>o.mesh.visible).length===5 && wf.R.save()')
+ boot()
+ js("document.querySelector('#title [data-a=cont]').click()")
+ room()
+ assert js('count()')==before+3 and js('list().filter(o=>o.mesh.visible).length===5 && !apple(7).mesh.visible && !apple(8).mesh.visible && wf.G.cell.loose[10].mesh.visible')
+ print('trade, fallback, exit, reentry and reload OK')
+ # Reload an old-format save in which only the original apple is gone.
+ js('''const s=wf.S;
+ for(const id in s.world.taken) if(id.startsWith("in_store/store/"))delete s.world.taken[id];
+ s.world.taken.in_store_i10=1;wf.R.save()''')
+ boot()
+ js("document.querySelector('#title [data-a=cont]').click()")
+ room()
+ assert js('!wf.G.cell.loose[10].mesh.visible && list().every(o=>o.mesh.visible)')
+ print('legacy taken ID independent')
+ p.route('**/objects/in_store.objects.json',lambda route:route.fulfill(status=200,json={'stage':'draft'}))
+ boot()
+ js("document.querySelector('#title [data-a=cont]').click()")
+ room()
+ assert js('!wf.G.cell.display && wf.G.cell.roomAsset.visible && !wf.G.cell.loose[10].mesh.visible')
+ print('draft rejected, original HD asset restored')
+ assert not errors and js('!(window.wfErrors||[]).length && !(window.wfArtErrors||[]).length')
+ b.close()

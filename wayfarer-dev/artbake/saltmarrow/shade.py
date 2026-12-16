@@ -34,7 +34,7 @@ def ambient(scene, xyz, normals, samples, radius):
         light[i:i+len(p)] = np.mean(np.maximum(0,1-hits/radius)**2,axis=1)
     return light
 
-def shade(source, target, tile):
+def shade(source, target, tile, movable=()):
     data = Path(source).read_bytes()
     size, = struct.unpack_from('<I',data,12)
     doc = json.loads(data[20:20+size])
@@ -55,7 +55,8 @@ def shade(source, target, tile):
             p = rot.apply(read(at['POSITION']).reshape(-1,3)) + node.get('translation',[0,0,0])
             n = rot.apply(read(at['NORMAL']).reshape(-1,3))
             tri = p[read(prim['indices']).reshape(-1,3)]
-            faces.append(tri)
+            if node.get('name') not in movable:
+                faces.append(tri)
             primitives.append((at,p,n,doc['materials'][prim['material']]))
     triangles = np.vstack(faces).astype(np.float32)
     scene = rtcore_scene.EmbreeScene()
@@ -101,13 +102,15 @@ jobs = json.loads(Path(sys.argv[1]).read_text())
 stage = Path(sys.argv[2])
 atlas = np.zeros((512,1024),np.uint8)
 output = []
-for i,(source,dest) in enumerate(jobs):
+for i,job in enumerate(jobs):
+    source,dest = job[:2]
+    movable = {o['node'] for o in json.loads(Path(job[2]).read_text())['objects']} if len(job)>2 else set()
     name = Path(dest)
     target = stage / name.parent.name / name.name
     target.parent.mkdir(parents=True,exist_ok=True)
     row,col = divmod(i//2,4)
     tile = atlas[row*128:row*128+128,col*256:col*256+256] if i%2==0 else None
-    shade(source,target,tile)
-    output.append([str(target),dest])
+    shade(source,target,None if movable else tile,movable)
+    output.append([str(target),dest,*job[2:]])
 Image.fromarray(atlas).save(stage/'contact.png')
 (stage/'bake.json').write_text(json.dumps(output))
