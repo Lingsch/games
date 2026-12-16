@@ -4,9 +4,11 @@ Writing maintains the [script index](manifest.json) on the `wayfarer-script` bra
 
 ## Current scripts
 
+[Halwick 04](vale/halwick-04.jsonl) adds 224 passages covering the College, ward-book and optional quarry inquiry. See the [branch and integration notes](vale/halwick-04.md). These supplement the earlier Halwick file.
+
 [Little Hollin 01](vale/little-hollin.jsonl) contains 263 draft passages. See the [Gameplay handoff](vale/little-hollin.md) for conditions and the first integration pass.
 
-[Halwick](vale/halwick.jsonl) contains 505 UTF-8 JSON records, one per line. Read by stable `id`. The player sees only `text`. The `speaker`, `topic` and optional `section` fields describe the speaker or record, the keyword and the conditions for use. They are editorial descriptions. Preserve the existing game’s save keys, actor identities, topic unlocks, placeholders and quest effects when mapping them.
+[Halwick 01–03](vale/halwick.jsonl) contains 505 UTF-8 JSON records, one per line. Read by stable `id`. The player sees only `text`. The `speaker`, `topic` and optional `section` fields describe the speaker or record, the keyword and the conditions for use. They are editorial descriptions. Preserve the existing game’s save keys, actor identities, topic unlocks, placeholders and quest effects when mapping them.
 
 | IDs | Contents | Review |
 | --- | --- | --- |
