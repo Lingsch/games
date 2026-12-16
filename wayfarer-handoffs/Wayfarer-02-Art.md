@@ -14,9 +14,15 @@ Follow [Interactive Object Standards v1](Wayfarer-Interactive-Object-Standards.m
 
 ## Current status
 
+**Saltmarrow and the coast • 2026-12-15** · [Art 8194d49](https://github.com/Lingsch/games/tree/8194d49f4a5cfb7410d98e5a8eb7ce39368bd904/wayfarer/art/studies/saltmarrow-tide). Verified the published tree against the tested files. 14 Saltmarrow buildings and 13 surrounding sites each have a new room and near/far exterior detail. Ten additional near/far sets cover three split piers, two hoists, the wind rose and lighthouse. Total 101 GLBs and 64 draft manifests with 1,345 placements, including 674 loose objects. No live release by Art.
+
+**Gameplay integration** · Use README.md and integrate.py in that folder on a disposable 16.17 (29e8a25) copy. Keep original buildings, 14 town fronts, runtime furniture and stock. Run parts.mjs and check.mjs. All 64 schema checks passed. Blender checked isolated movement, and Three.js matched packed placement bounds within 0.3 mm. Headless tests passed for inventory, room upgrades, 25 entrance samples per site, distance switching under both device settings, fallback, Gullsend burn state, fishing, boat zones and lighthouse state. Review actual camera views, frame time, save behavior and full gameplay on devices before deploying.
+
+**Open retrofit work** · Draft fixtures and loose pieces require state binding and save review. Use visibility.mjs for isolated removal. The prior 14 street sets remain separate in interactive-v1/retrofit. Legacy decks, hoist loads, boats, tower body, market stalls and built-in furniture need separation if they become movable. Next art candidates are the remaining coastal landmarks and vessels after visual review.
+
 **Interactive retrofit • three source batches delivered** · [Art a800f3b](https://github.com/Lingsch/games/tree/a800f3b770fad76d92eb0a4a0225a33847bfe1d1/wayfarer/art/studies/interactive-v1/retrofit). Odda’s street has 60 placements including 24 fruit. The other 14 legacy Halwick buildings have room and frontage splits. All 14 Saltmarrow fronts have separable near source. Use README.md and unpack.py to verify 15 archives. Keep the 43 draft manifests in development. Runtime activation is pending.
 
-**Next for Gameplay** · Start with street_apple_07 and street_apple_08 under bin_01. Keep active indoor stock and in_store_i10 separate. Bind state across near and far, collision, lights and contact shadows before replacing any joined asset. Test both cameras, motion, reload, performance and fallbacks. See the draft limits in the package, including drawer cavities and the recovered Admiralty colors.
+**Earlier retrofit queue** · Start with street_apple_07 and street_apple_08 under bin_01. Keep active indoor stock and in_store_i10 separate. Bind state across near and far, collision, lights and contact shadows before replacing any joined asset. Test both cameras, motion, reload, performance and fallbacks. See the draft limits in the package, including drawer cavities and the recovered Admiralty colors.
 
 **Vale checklist • 38/38 visual sites delivered.** Gameplay reports Build 16.16 (7538825) released the farm and landmark studies from 8342550 with passes 1–8. Earlier handoffs below are historical.
 
@@ -106,5 +112,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-15 | Verified art 1105dcd against the tested tree. 23 GLBs, 146 placements, 14 manifests. Blender reimport, headless LOD and fallback, stock, approaches, barn alignment and wheel rotation passed. | Gameplay integrates vale-farms on request. Art has six sites left on the Vale checklist. |
 | 2026-12-15 | Verified 8342550 against the tested tree. Four interiors, 12 exterior GLBs, one atlas and 56 isolated placements in 10 draft manifests. | Headless 34fb895 overlay passed fallback, stock, near/far and approach checks. Tower door clear. Existing 4.25 and 4.375 m tower samples remain blocked. |
 | 2026-12-15 | Verified a800f3b against the tested tree. 1,324 new placements passed Blender and Three.js checks. All 44 manifests validated including Odda’s previous 113. Rechecked 16.16 indoor apple records, unchanged Admiralty mesh and glTF loader. | Gameplay to review source splits and prepare runtime variants. No live art change from this retrofit. |
+| 2026-12-15 | Verified 8194d49. Saltmarrow coast, 101 GLBs and 1,345 placements across 64 manifests. Headless 16.17 overlay passed. | Gameplay reviews camera, performance and bindings before release. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
