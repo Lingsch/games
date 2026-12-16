@@ -1,0 +1,70 @@
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+globalThis.window=globalThis
+globalThis.ProgressEvent=class {}
+globalThis.fetch=async r=>new Response(fs.readFileSync(new URL(r.url)))
+const T=await import('../../../wayfarer/js/three.js')
+T.TextureLoader.prototype.load=function(url,cb){assert(fs.existsSync(new URL(url)));queueMicrotask(cb);return new T.Texture()}
+const {G,S,X}=await import('../../../wayfarer/js/core.js'),{BUILDINGS,buildInterior}=await import('../../../wayfarer/js/places.js')
+await import('../../../wayfarer/js/art.js')
+S.opts={art:true};S.world={flags:{},unlocked:{}}
+const {buildVale}=await import('../../../wayfarer/js/world.js'), {buildPlaces}=await import('../../../wayfarer/js/places.js')
+const vale=buildVale(new T.Scene())
+buildPlaces(vale)
+const tick=async()=>{X.artSync();await new Promise(r=>setTimeout(r,12))}
+const keys=['mayor','school','cotA']
+for(const key of keys){
+ const b=BUILDINGS[key]
+ assert.equal(b.owner,({school:'gubbins',cotA:'tam',mayor:'pell'})[key])
+ const entry=vale.objs.find(o=>o.to==='in_'+key)
+ assert(entry);console.log(key,b.lock,b.yaw,b.door)
+ if(key==='cotA')assert.equal(b.lock,1)
+ const c=buildInterior(key)
+ G.cell=c;G.cells[c.id]=c
+ assert(c.roomBase.visible)
+ await tick()
+ assert(c.roomAsset.visible&&!c.roomBase.visible)
+ assert(c.objs.some(o=>o.kind==='bed') && c.objs.some(o=>o.st==='cook'))
+ assert.equal(c.objs.filter(o=>o.kind==='seat').length,2)
+ assert.equal(c.objs.find(o=>o.kind==='door').to,'vale')
+ assert.equal(c.loose.length,key==='school'?4:3)
+ console.log(key,c.loose.map(o=>o.item),c.pots?.length)
+ assert(!c.col.resolve({...c.spots.in},.32))
+ assert.equal(c.pots.length,2)
+ assert.equal(c.objs.filter(o=>o.kind==='container').length,4)
+ if(key==='school')assert(c.loose.some(o=>o.item==='b_peoples'))
+ console.log(c.objs.map(o=>o.cid||o.id||o.kind))
+ const size=new T.Box3().setFromObject(c.roomAsset).getSize(new T.Vector3())
+ assert(size.x>8&&size.x<9.5&&size.z>7&&size.z<7.5)
+ S.opts.art=false;await tick()
+ assert(!c.roomAsset.visible&&c.roomBase.visible)
+ S.opts.art=true
+}
+G.cells.vale=G.cell=vale
+G.player={x:0,z:0}
+S.opts.art=false;X.artSync()
+// Retain the actual buildings, terrain and collision grid. Limit requests to this batch.
+const {SLOTS,FILES}=X.artTest
+for(const slot of SLOTS)if(![...keys,...keys.map(k=>'front/'+k)].includes(slot.key)) SLOTS.delete(slot)
+assert.equal(SLOTS.size,6)
+for(const touch of [false,true])for(const key of keys){
+ G.touch=touch
+ const b=BUILDINGS[key],slot=[...SLOTS].find(s=>s.key==='front/'+key)
+ const approach=()=>Array.from({length:25},(_,i)=>b.d/2+0.75+i/8).filter(d=>vale.col.resolve({x:b.x+d*Math.sin(b.yaw),z:b.z+d*Math.cos(b.yaw)},.32))
+ S.opts.art=false;await tick()
+ const before=approach()
+ for(const [d,lod] of [[5,'near'],[43,'far']]){
+  G.player={x:b.x+d,z:b.z}
+  S.opts.art=true
+  for(let j=0;j<10;j++)await tick()
+  assert.equal(slot.cur,'hollin/'+lod+'/'+key+'.glb')
+  assert(slot.solids.every(o=>!o.off))
+  assert.deepEqual(approach(),before)
+ }
+ console.log(key,touch,'existing approach obstructions',before)
+ S.opts.art=false;await tick()
+ assert(!slot.cur&&slot.solids.every(o=>o.off)&&b.mesh.visible)
+}
+console.log(window.wfArtErrors?.slice(0,2))
+assert(!window.wfArtErrors?.length)
+console.log('PASS')

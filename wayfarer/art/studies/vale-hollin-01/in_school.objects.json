@@ -1,0 +1,499 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "room",
+  "cell": "in_school",
+  "anchor": "school",
+  "objects": [
+    {
+      "id": "entry_leaf",
+      "node": "entry_leaf",
+      "asset": "building.door",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "open"
+      ],
+      "position_m": [
+        -0.77,
+        0.0,
+        3.246
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "hinge",
+      "bounds": {
+        "center_m": [
+          0.77,
+          1.12,
+          -0.081731
+        ],
+        "size_m": [
+          1.568,
+          2.24,
+          0.285461
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "in_school.exit"
+      },
+      "notes": "Local +Y, 0 to 90 degrees inward. Keep 1.6 m clear. Current game uses the exit trigger."
+    },
+    {
+      "id": "threshold",
+      "node": "threshold",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "gubbins",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.008,
+        2.882
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          0.0
+        ],
+        "size_m": [
+          1.979,
+          0.033,
+          1.247
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        0.0
+      ]
+    },
+    {
+      "id": "supper_rug",
+      "node": "supper_rug",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "gubbins",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.409,
+        0.008,
+        0.418
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          0.0
+        ],
+        "size_m": [
+          3.424,
+          0.033,
+          1.911
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        0.0
+      ]
+    },
+    {
+      "id": "bed_runner",
+      "node": "bed_runner",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "gubbins",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.01,
+        0.008,
+        -1.517
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          0.0
+        ],
+        "size_m": [
+          0.972,
+          0.033,
+          2.847
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        0.0
+      ]
+    },
+    {
+      "id": "left_lamp",
+      "node": "left_lamp",
+      "asset": "decor.lamp",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.505,
+        2.165,
+        -2.904
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          0.0
+        ],
+        "size_m": [
+          0.33528,
+          0.65,
+          0.33528
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep luminous glass with frame."
+    },
+    {
+      "id": "right_lamp",
+      "node": "right_lamp",
+      "asset": "decor.lamp",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.505,
+        2.165,
+        -2.904
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          0.0
+        ],
+        "size_m": [
+          0.33528,
+          0.65,
+          0.33528
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep luminous glass with frame."
+    },
+    {
+      "id": "moon_chart",
+      "node": "moon_chart",
+      "asset": "school.moon_chart",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.53,
+        1.336,
+        -3.22575
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.537,
+          0.0
+        ],
+        "size_m": [
+          1.571,
+          1.074,
+          0.1945
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "counting_tile_1",
+      "node": "counting_tile_1",
+      "asset": "school.dot_tile",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.45,
+        2.568,
+        -3.2395
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.152,
+          0.0
+        ],
+        "size_m": [
+          0.318,
+          0.304,
+          0.139
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "counting_tile_2",
+      "node": "counting_tile_2",
+      "asset": "school.dot_tile",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.815,
+        2.568,
+        -3.2395
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.152,
+          0.0
+        ],
+        "size_m": [
+          0.318,
+          0.304,
+          0.139
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "counting_tile_3",
+      "node": "counting_tile_3",
+      "asset": "school.dot_tile",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.18,
+        2.568,
+        -3.2395
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.152,
+          0.0
+        ],
+        "size_m": [
+          0.318,
+          0.304,
+          0.139
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "counting_tile_4",
+      "node": "counting_tile_4",
+      "asset": "school.dot_tile",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.545,
+        2.568,
+        -3.2395
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.152,
+          0.0
+        ],
+        "size_m": [
+          0.318,
+          0.304,
+          0.139
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "counting_tile_5",
+      "node": "counting_tile_5",
+      "asset": "school.dot_tile",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.91,
+        2.568,
+        -3.2395
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.152,
+          0.0
+        ],
+        "size_m": [
+          0.318,
+          0.304,
+          0.139
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    }
+  ]
+}

@@ -1,0 +1,406 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "cell": "vale",
+  "anchor": "cotA",
+  "objects": [
+    {
+      "id": "drying_rack",
+      "node": "drying_rack",
+      "asset": "village.drying_rack",
+      "kind": "fixture",
+      "owner": "tam",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.24,
+        0.1195,
+        4.204
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          1.04725,
+          0.0
+        ],
+        "size_m": [
+          1.572,
+          2.0945,
+          0.362
+        ]
+      },
+      "collision": "solid",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Proposed building-local collision footprint 0 in layout.json. Switch with frontage."
+    },
+    {
+      "id": "green_lamp",
+      "node": "green_lamp",
+      "asset": "decor.lamp",
+      "kind": "fixture",
+      "owner": "tam",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.606,
+        2.214,
+        4.204
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          0.0
+        ],
+        "size_m": [
+          0.3937,
+          0.65,
+          0.3937
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "drying_rack",
+      "notes": "Keep luminous glass with frame. Toggle the matching street light with its frontage."
+    },
+    {
+      "id": "porch_bundle_1",
+      "node": "porch_bundle_1",
+      "asset": "garden.herbs",
+      "kind": "loose",
+      "owner": "tam",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.717658,
+        1.048723,
+        4.204
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.438139,
+          0.0
+        ],
+        "size_m": [
+          0.279316,
+          0.876277,
+          0.283625
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.438139,
+        0.0
+      ],
+      "notes": "Remove the cord and dried stems together."
+    },
+    {
+      "id": "porch_bundle_2",
+      "node": "porch_bundle_2",
+      "asset": "garden.herbs",
+      "kind": "loose",
+      "owner": "tam",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.396658,
+        0.945049,
+        4.204
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.489975,
+          0.0
+        ],
+        "size_m": [
+          0.279316,
+          0.979951,
+          0.283625
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.489975,
+        0.0
+      ],
+      "notes": "Remove the cord and dried stems together."
+    },
+    {
+      "id": "porch_bundle_3",
+      "node": "porch_bundle_3",
+      "asset": "garden.herbs",
+      "kind": "loose",
+      "owner": "tam",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.075658,
+        1.048723,
+        4.204
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.438139,
+          0.0
+        ],
+        "size_m": [
+          0.279316,
+          0.876277,
+          0.283625
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.438139,
+        0.0
+      ],
+      "notes": "Remove the cord and dried stems together."
+    },
+    {
+      "id": "porch_bundle_4",
+      "node": "porch_bundle_4",
+      "asset": "garden.herbs",
+      "kind": "loose",
+      "owner": "tam",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.754658,
+        0.945049,
+        4.204
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.489975,
+          0.0
+        ],
+        "size_m": [
+          0.279316,
+          0.979951,
+          0.283625
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.489975,
+        0.0
+      ],
+      "notes": "Remove the cord and dried stems together."
+    },
+    {
+      "id": "reed_table",
+      "node": "reed_table",
+      "asset": "village.reed_table",
+      "kind": "fixture",
+      "owner": "tam",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.207,
+        0.123,
+        4.21175
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2425,
+          0.0
+        ],
+        "size_m": [
+          1.527,
+          0.485,
+          0.6875
+        ]
+      },
+      "collision": "solid",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Proposed building-local collision footprint 1 in layout.json. Switch with frontage."
+    },
+    {
+      "id": "skep_1",
+      "node": "skep_1",
+      "asset": "garden.skep",
+      "kind": "loose",
+      "owner": "tam",
+      "material": "straw",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.85,
+        0.608,
+        4.204251
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.3545,
+          0.0
+        ],
+        "size_m": [
+          0.606405,
+          0.709,
+          0.621498
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.3545,
+        0.0
+      ],
+      "support": "reed_table"
+    },
+    {
+      "id": "skep_2",
+      "node": "skep_2",
+      "asset": "garden.skep",
+      "kind": "loose",
+      "owner": "tam",
+      "material": "straw",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.563,
+        0.608,
+        4.204251
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.3545,
+          0.0
+        ],
+        "size_m": [
+          0.606405,
+          0.709,
+          0.621498
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.3545,
+        0.0
+      ],
+      "support": "reed_table"
+    }
+  ]
+}

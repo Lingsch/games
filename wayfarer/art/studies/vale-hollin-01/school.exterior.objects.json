@@ -1,0 +1,1442 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "cell": "vale",
+  "anchor": "school",
+  "objects": [
+    {
+      "id": "counting_frame",
+      "node": "counting_frame",
+      "asset": "village.counting_frame",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.444,
+        0.1195,
+        4.55
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          1.06725,
+          0.0
+        ],
+        "size_m": [
+          1.861,
+          2.1345,
+          0.362
+        ]
+      },
+      "collision": "solid",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Proposed building-local collision footprint 0 in layout.json. Switch with frontage."
+    },
+    {
+      "id": "green_lamp",
+      "node": "green_lamp",
+      "asset": "decor.lamp",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.666,
+        2.254,
+        4.55
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          0.0
+        ],
+        "size_m": [
+          0.3937,
+          0.65,
+          0.3937
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "counting_frame",
+      "notes": "Keep luminous glass with frame. Toggle the matching street light with its frontage."
+    },
+    {
+      "id": "row_1_bead_1",
+      "node": "row_1_bead_1",
+      "asset": "school.bead",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.058,
+        0.773049,
+        4.55
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102951,
+          0.0
+        ],
+        "size_m": [
+          0.132,
+          0.205902,
+          0.185329
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "counting_frame",
+      "notes": "Local X, 0 to +0.228 m. Stop at adjacent bead or post."
+    },
+    {
+      "id": "row_1_bead_2",
+      "node": "row_1_bead_2",
+      "asset": "school.bead",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.688,
+        0.773049,
+        4.55
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102951,
+          0.0
+        ],
+        "size_m": [
+          0.132,
+          0.205902,
+          0.185329
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "counting_frame",
+      "notes": "Local X, -0.228 to 0 m. Stop at adjacent bead or post."
+    },
+    {
+      "id": "row_1_bead_3",
+      "node": "row_1_bead_3",
+      "asset": "school.bead",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.546,
+        0.773049,
+        4.55
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102951,
+          0.0
+        ],
+        "size_m": [
+          0.132,
+          0.205902,
+          0.185329
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "counting_frame",
+      "notes": "Local X, -0.228 to 0 m. Stop at adjacent bead or post."
+    },
+    {
+      "id": "row_1_bead_4",
+      "node": "row_1_bead_4",
+      "asset": "school.bead",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.404,
+        0.773049,
+        4.55
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102951,
+          0.0
+        ],
+        "size_m": [
+          0.132,
+          0.205902,
+          0.185329
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "counting_frame",
+      "notes": "Local X, -0.228 to 0 m. Stop at adjacent bead or post."
+    },
+    {
+      "id": "row_1_bead_5",
+      "node": "row_1_bead_5",
+      "asset": "school.bead",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.262,
+        0.773049,
+        4.55
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102951,
+          0.0
+        ],
+        "size_m": [
+          0.132,
+          0.205902,
+          0.185329
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "counting_frame",
+      "notes": "Local X, -0.228 to 0 m. Stop at adjacent bead or post."
+    },
+    {
+      "id": "row_1_bead_6",
+      "node": "row_1_bead_6",
+      "asset": "school.bead",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.12,
+        0.773049,
+        4.55
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102951,
+          0.0
+        ],
+        "size_m": [
+          0.132,
+          0.205902,
+          0.185329
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "counting_frame",
+      "notes": "Local X, -0.228 to 0 m. Stop at adjacent bead or post."
+    },
+    {
+      "id": "row_1_bead_7",
+      "node": "row_1_bead_7",
+      "asset": "school.bead",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.978,
+        0.773049,
+        4.55
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102951,
+          0.0
+        ],
+        "size_m": [
+          0.132,
+          0.205902,
+          0.185329
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "counting_frame",
+      "notes": "Local X, -0.228 to 0 m. Stop at adjacent bead or post."
+    },
+    {
+      "id": "row_1_bead_8",
+      "node": "row_1_bead_8",
+      "asset": "school.bead",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.836,
+        0.773049,
+        4.55
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102951,
+          0.0
+        ],
+        "size_m": [
+          0.132,
+          0.205902,
+          0.185329
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "counting_frame",
+      "notes": "Local X, -0.228 to 0 m. Stop at adjacent bead or post."
+    },
+    {
+      "id": "row_2_bead_1",
+      "node": "row_2_bead_1",
+      "asset": "school.bead",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.058,
+        1.069049,
+        4.55
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102951,
+          0.0
+        ],
+        "size_m": [
+          0.132,
+          0.205902,
+          0.185329
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "counting_frame",
+      "notes": "Local X, 0 to +0.228 m. Stop at adjacent bead or post."
+    },
+    {
+      "id": "row_2_bead_2",
+      "node": "row_2_bead_2",
+      "asset": "school.bead",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.916,
+        1.069049,
+        4.55
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102951,
+          0.0
+        ],
+        "size_m": [
+          0.132,
+          0.205902,
+          0.185329
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "counting_frame",
+      "notes": "Local X, 0 to +0.228 m. Stop at adjacent bead or post."
+    },
+    {
+      "id": "row_2_bead_3",
+      "node": "row_2_bead_3",
+      "asset": "school.bead",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.774,
+        1.069049,
+        4.55
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102951,
+          0.0
+        ],
+        "size_m": [
+          0.132,
+          0.205902,
+          0.185329
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "counting_frame",
+      "notes": "Local X, 0 to +0.228 m. Stop at adjacent bead or post."
+    },
+    {
+      "id": "row_2_bead_4",
+      "node": "row_2_bead_4",
+      "asset": "school.bead",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.404,
+        1.069049,
+        4.55
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102951,
+          0.0
+        ],
+        "size_m": [
+          0.132,
+          0.205902,
+          0.185329
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "counting_frame",
+      "notes": "Local X, -0.228 to 0 m. Stop at adjacent bead or post."
+    },
+    {
+      "id": "row_2_bead_5",
+      "node": "row_2_bead_5",
+      "asset": "school.bead",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.262,
+        1.069049,
+        4.55
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102951,
+          0.0
+        ],
+        "size_m": [
+          0.132,
+          0.205902,
+          0.185329
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "counting_frame",
+      "notes": "Local X, -0.228 to 0 m. Stop at adjacent bead or post."
+    },
+    {
+      "id": "row_2_bead_6",
+      "node": "row_2_bead_6",
+      "asset": "school.bead",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.12,
+        1.069049,
+        4.55
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102951,
+          0.0
+        ],
+        "size_m": [
+          0.132,
+          0.205902,
+          0.185329
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "counting_frame",
+      "notes": "Local X, -0.228 to 0 m. Stop at adjacent bead or post."
+    },
+    {
+      "id": "row_2_bead_7",
+      "node": "row_2_bead_7",
+      "asset": "school.bead",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.978,
+        1.069049,
+        4.55
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102951,
+          0.0
+        ],
+        "size_m": [
+          0.132,
+          0.205902,
+          0.185329
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "counting_frame",
+      "notes": "Local X, -0.228 to 0 m. Stop at adjacent bead or post."
+    },
+    {
+      "id": "row_2_bead_8",
+      "node": "row_2_bead_8",
+      "asset": "school.bead",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.836,
+        1.069049,
+        4.55
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102951,
+          0.0
+        ],
+        "size_m": [
+          0.132,
+          0.205902,
+          0.185329
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "counting_frame",
+      "notes": "Local X, -0.228 to 0 m. Stop at adjacent bead or post."
+    },
+    {
+      "id": "row_3_bead_1",
+      "node": "row_3_bead_1",
+      "asset": "school.bead",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.058,
+        1.365049,
+        4.55
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102951,
+          0.0
+        ],
+        "size_m": [
+          0.132,
+          0.205902,
+          0.185329
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "counting_frame",
+      "notes": "Local X, 0 to +0.228 m. Stop at adjacent bead or post."
+    },
+    {
+      "id": "row_3_bead_2",
+      "node": "row_3_bead_2",
+      "asset": "school.bead",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.916,
+        1.365049,
+        4.55
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102951,
+          0.0
+        ],
+        "size_m": [
+          0.132,
+          0.205902,
+          0.185329
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "counting_frame",
+      "notes": "Local X, 0 to +0.228 m. Stop at adjacent bead or post."
+    },
+    {
+      "id": "row_3_bead_3",
+      "node": "row_3_bead_3",
+      "asset": "school.bead",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.774,
+        1.365049,
+        4.55
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102951,
+          0.0
+        ],
+        "size_m": [
+          0.132,
+          0.205902,
+          0.185329
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "counting_frame",
+      "notes": "Local X, 0 to +0.228 m. Stop at adjacent bead or post."
+    },
+    {
+      "id": "row_3_bead_4",
+      "node": "row_3_bead_4",
+      "asset": "school.bead",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.632,
+        1.365049,
+        4.55
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102951,
+          0.0
+        ],
+        "size_m": [
+          0.132,
+          0.205902,
+          0.185329
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "counting_frame",
+      "notes": "Local X, 0 to +0.228 m. Stop at adjacent bead or post."
+    },
+    {
+      "id": "row_3_bead_5",
+      "node": "row_3_bead_5",
+      "asset": "school.bead",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.49,
+        1.365049,
+        4.55
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102951,
+          0.0
+        ],
+        "size_m": [
+          0.132,
+          0.205902,
+          0.185329
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "counting_frame",
+      "notes": "Local X, 0 to +0.228 m. Stop at adjacent bead or post."
+    },
+    {
+      "id": "row_3_bead_6",
+      "node": "row_3_bead_6",
+      "asset": "school.bead",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.12,
+        1.365049,
+        4.55
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102951,
+          0.0
+        ],
+        "size_m": [
+          0.132,
+          0.205902,
+          0.185329
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "counting_frame",
+      "notes": "Local X, -0.228 to 0 m. Stop at adjacent bead or post."
+    },
+    {
+      "id": "row_3_bead_7",
+      "node": "row_3_bead_7",
+      "asset": "school.bead",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.978,
+        1.365049,
+        4.55
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102951,
+          0.0
+        ],
+        "size_m": [
+          0.132,
+          0.205902,
+          0.185329
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "counting_frame",
+      "notes": "Local X, -0.228 to 0 m. Stop at adjacent bead or post."
+    },
+    {
+      "id": "row_3_bead_8",
+      "node": "row_3_bead_8",
+      "asset": "school.bead",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.836,
+        1.365049,
+        4.55
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102951,
+          0.0
+        ],
+        "size_m": [
+          0.132,
+          0.205902,
+          0.185329
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "counting_frame",
+      "notes": "Local X, -0.228 to 0 m. Stop at adjacent bead or post."
+    },
+    {
+      "id": "row_4_bead_1",
+      "node": "row_4_bead_1",
+      "asset": "school.bead",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.058,
+        1.661049,
+        4.55
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102951,
+          0.0
+        ],
+        "size_m": [
+          0.132,
+          0.205902,
+          0.185329
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "counting_frame",
+      "notes": "Local X, 0 to +0.228 m. Stop at adjacent bead or post."
+    },
+    {
+      "id": "row_4_bead_2",
+      "node": "row_4_bead_2",
+      "asset": "school.bead",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.916,
+        1.661049,
+        4.55
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102951,
+          0.0
+        ],
+        "size_m": [
+          0.132,
+          0.205902,
+          0.185329
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "counting_frame",
+      "notes": "Local X, 0 to +0.228 m. Stop at adjacent bead or post."
+    },
+    {
+      "id": "row_4_bead_3",
+      "node": "row_4_bead_3",
+      "asset": "school.bead",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.774,
+        1.661049,
+        4.55
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102951,
+          0.0
+        ],
+        "size_m": [
+          0.132,
+          0.205902,
+          0.185329
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "counting_frame",
+      "notes": "Local X, 0 to +0.228 m. Stop at adjacent bead or post."
+    },
+    {
+      "id": "row_4_bead_4",
+      "node": "row_4_bead_4",
+      "asset": "school.bead",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.632,
+        1.661049,
+        4.55
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102951,
+          0.0
+        ],
+        "size_m": [
+          0.132,
+          0.205902,
+          0.185329
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "counting_frame",
+      "notes": "Local X, 0 to +0.228 m. Stop at adjacent bead or post."
+    },
+    {
+      "id": "row_4_bead_5",
+      "node": "row_4_bead_5",
+      "asset": "school.bead",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.49,
+        1.661049,
+        4.55
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102951,
+          0.0
+        ],
+        "size_m": [
+          0.132,
+          0.205902,
+          0.185329
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "counting_frame",
+      "notes": "Local X, 0 to +0.228 m. Stop at adjacent bead or post."
+    },
+    {
+      "id": "row_4_bead_6",
+      "node": "row_4_bead_6",
+      "asset": "school.bead",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.348,
+        1.661049,
+        4.55
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102951,
+          0.0
+        ],
+        "size_m": [
+          0.132,
+          0.205902,
+          0.185329
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "counting_frame",
+      "notes": "Local X, 0 to +0.228 m. Stop at adjacent bead or post."
+    },
+    {
+      "id": "row_4_bead_7",
+      "node": "row_4_bead_7",
+      "asset": "school.bead",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.206,
+        1.661049,
+        4.55
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102951,
+          0.0
+        ],
+        "size_m": [
+          0.132,
+          0.205902,
+          0.185329
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "counting_frame",
+      "notes": "Local X, 0 to +0.228 m. Stop at adjacent bead or post."
+    },
+    {
+      "id": "row_4_bead_8",
+      "node": "row_4_bead_8",
+      "asset": "school.bead",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.836,
+        1.661049,
+        4.55
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102951,
+          0.0
+        ],
+        "size_m": [
+          0.132,
+          0.205902,
+          0.185329
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "counting_frame",
+      "notes": "Local X, -0.228 to 0 m. Stop at adjacent bead or post."
+    },
+    {
+      "id": "compass_rose",
+      "node": "compass_rose",
+      "asset": "village.compass_rose",
+      "kind": "fixture",
+      "owner": "gubbins",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.455,
+        0.1195,
+        4.571895
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          1.06725,
+          0.0
+        ],
+        "size_m": [
+          1.738,
+          2.1345,
+          0.40579
+        ]
+      },
+      "collision": "solid",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Proposed building-local collision footprint 1 in layout.json. Switch with frontage."
+    }
+  ]
+}

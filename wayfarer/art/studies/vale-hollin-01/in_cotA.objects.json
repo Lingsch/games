@@ -1,0 +1,849 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "room",
+  "cell": "in_cotA",
+  "anchor": "cotA",
+  "objects": [
+    {
+      "id": "entry_leaf",
+      "node": "entry_leaf",
+      "asset": "building.door",
+      "kind": "fixture",
+      "owner": "tam",
+      "material": "wood",
+      "actions": [
+        "open"
+      ],
+      "position_m": [
+        -0.77,
+        0.0,
+        3.246
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "hinge",
+      "bounds": {
+        "center_m": [
+          0.77,
+          1.12,
+          -0.081731
+        ],
+        "size_m": [
+          1.568,
+          2.24,
+          0.285461
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "in_cotA.exit"
+      },
+      "notes": "Local +Y, 0 to 90 degrees inward. Keep 1.6 m clear. Current game uses the exit trigger."
+    },
+    {
+      "id": "threshold",
+      "node": "threshold",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "tam",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.008,
+        2.882
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          0.0
+        ],
+        "size_m": [
+          1.979,
+          0.033,
+          1.247
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        0.0
+      ]
+    },
+    {
+      "id": "supper_rug",
+      "node": "supper_rug",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "tam",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.409,
+        0.008,
+        0.418
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          0.0
+        ],
+        "size_m": [
+          3.424,
+          0.033,
+          1.911
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        0.0
+      ]
+    },
+    {
+      "id": "bed_runner",
+      "node": "bed_runner",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "tam",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.01,
+        0.008,
+        -1.517
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          0.0
+        ],
+        "size_m": [
+          0.972,
+          0.033,
+          2.847
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        0.0
+      ]
+    },
+    {
+      "id": "left_lamp",
+      "node": "left_lamp",
+      "asset": "decor.lamp",
+      "kind": "fixture",
+      "owner": "tam",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.505,
+        2.165,
+        -2.904
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          0.0
+        ],
+        "size_m": [
+          0.33528,
+          0.65,
+          0.33528
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep luminous glass with frame."
+    },
+    {
+      "id": "right_lamp",
+      "node": "right_lamp",
+      "asset": "decor.lamp",
+      "kind": "fixture",
+      "owner": "tam",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.505,
+        2.165,
+        -2.904
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          0.0
+        ],
+        "size_m": [
+          0.33528,
+          0.65,
+          0.33528
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep luminous glass with frame."
+    },
+    {
+      "id": "drying_1",
+      "node": "drying_1",
+      "asset": "garden.herbs",
+      "kind": "loose",
+      "owner": "tam",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.646658,
+        2.232731,
+        -3.1
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.266135,
+          0.0
+        ],
+        "size_m": [
+          0.279316,
+          0.532269,
+          0.283625
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.266135,
+        0.0
+      ],
+      "notes": "Remove the cord and dried stems together."
+    },
+    {
+      "id": "drying_2",
+      "node": "drying_2",
+      "asset": "garden.herbs",
+      "kind": "loose",
+      "owner": "tam",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.344658,
+        2.146022,
+        -3.1
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.309489,
+          0.0
+        ],
+        "size_m": [
+          0.279316,
+          0.618978,
+          0.283625
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.309489,
+        0.0
+      ],
+      "notes": "Remove the cord and dried stems together."
+    },
+    {
+      "id": "drying_3",
+      "node": "drying_3",
+      "asset": "garden.herbs",
+      "kind": "loose",
+      "owner": "tam",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.042658,
+        2.059313,
+        -3.1
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.352844,
+          0.0
+        ],
+        "size_m": [
+          0.279316,
+          0.705687,
+          0.283625
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.352844,
+        0.0
+      ],
+      "notes": "Remove the cord and dried stems together."
+    },
+    {
+      "id": "drying_4",
+      "node": "drying_4",
+      "asset": "garden.herbs",
+      "kind": "loose",
+      "owner": "tam",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.740658,
+        2.232731,
+        -3.1
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.266135,
+          0.0
+        ],
+        "size_m": [
+          0.279316,
+          0.532269,
+          0.283625
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.266135,
+        0.0
+      ],
+      "notes": "Remove the cord and dried stems together."
+    },
+    {
+      "id": "drying_5",
+      "node": "drying_5",
+      "asset": "garden.herbs",
+      "kind": "loose",
+      "owner": "tam",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.438658,
+        2.146022,
+        -3.1
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.309489,
+          0.0
+        ],
+        "size_m": [
+          0.279316,
+          0.618978,
+          0.283625
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.309489,
+        0.0
+      ],
+      "notes": "Remove the cord and dried stems together."
+    },
+    {
+      "id": "plant_shelf_1",
+      "node": "plant_shelf_1",
+      "asset": "decor.shelf",
+      "kind": "fixture",
+      "owner": "tam",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.903,
+        1.261,
+        -3.183
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.047,
+          0.0
+        ],
+        "size_m": [
+          1.369,
+          0.094,
+          0.49
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "plant_shelf_1_pot_1",
+      "node": "plant_shelf_1_pot_1",
+      "asset": "garden.planter",
+      "kind": "loose",
+      "owner": "tam",
+      "material": "ceramic",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.46,
+        1.355,
+        -3.158666
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.249575,
+          0.0
+        ],
+        "size_m": [
+          0.292,
+          0.49915,
+          0.294667
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.249575,
+        0.0
+      ],
+      "support": "plant_shelf_1"
+    },
+    {
+      "id": "plant_shelf_1_pot_2",
+      "node": "plant_shelf_1_pot_2",
+      "asset": "garden.planter",
+      "kind": "loose",
+      "owner": "tam",
+      "material": "ceramic",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.906,
+        1.355,
+        -3.158666
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.249575,
+          0.0
+        ],
+        "size_m": [
+          0.292,
+          0.49915,
+          0.294667
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.249575,
+        0.0
+      ],
+      "support": "plant_shelf_1"
+    },
+    {
+      "id": "plant_shelf_1_pot_3",
+      "node": "plant_shelf_1_pot_3",
+      "asset": "garden.planter",
+      "kind": "loose",
+      "owner": "tam",
+      "material": "ceramic",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.352,
+        1.355,
+        -3.158666
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.249575,
+          0.0
+        ],
+        "size_m": [
+          0.292,
+          0.49915,
+          0.294667
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.249575,
+        0.0
+      ],
+      "support": "plant_shelf_1"
+    },
+    {
+      "id": "plant_shelf_2",
+      "node": "plant_shelf_2",
+      "asset": "decor.shelf",
+      "kind": "fixture",
+      "owner": "tam",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.903,
+        1.888,
+        -3.183
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.047,
+          0.0
+        ],
+        "size_m": [
+          1.369,
+          0.094,
+          0.49
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "plant_shelf_2_pot_1",
+      "node": "plant_shelf_2_pot_1",
+      "asset": "garden.planter",
+      "kind": "loose",
+      "owner": "tam",
+      "material": "ceramic",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.46,
+        1.982,
+        -3.158666
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.249575,
+          0.0
+        ],
+        "size_m": [
+          0.292,
+          0.49915,
+          0.294667
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.249575,
+        0.0
+      ],
+      "support": "plant_shelf_2"
+    },
+    {
+      "id": "plant_shelf_2_pot_2",
+      "node": "plant_shelf_2_pot_2",
+      "asset": "garden.planter",
+      "kind": "loose",
+      "owner": "tam",
+      "material": "ceramic",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.906,
+        1.982,
+        -3.158666
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.249575,
+          0.0
+        ],
+        "size_m": [
+          0.292,
+          0.49915,
+          0.294667
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.249575,
+        0.0
+      ],
+      "support": "plant_shelf_2"
+    },
+    {
+      "id": "plant_shelf_2_pot_3",
+      "node": "plant_shelf_2_pot_3",
+      "asset": "garden.planter",
+      "kind": "loose",
+      "owner": "tam",
+      "material": "ceramic",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.352,
+        1.982,
+        -3.158666
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.249575,
+          0.0
+        ],
+        "size_m": [
+          0.292,
+          0.49915,
+          0.294667
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.249575,
+        0.0
+      ],
+      "support": "plant_shelf_2"
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "cell": "vale",
+  "anchor": "mayor",
+  "objects": [
+    {
+      "id": "notice_board",
+      "node": "notice_board",
+      "asset": "village.notice_board",
+      "kind": "fixture",
+      "owner": "pell",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.52,
+        0.1195,
+        5.397
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          1.2105,
+          0.0
+        ],
+        "size_m": [
+          2.046,
+          2.421,
+          0.462
+        ]
+      },
+      "collision": "solid",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Proposed building-local collision footprint 0 in layout.json. Switch with frontage."
+    },
+    {
+      "id": "green_lamp",
+      "node": "green_lamp",
+      "asset": "decor.lamp",
+      "kind": "fixture",
+      "owner": "pell",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.649,
+        2.542,
+        5.397
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          0.0
+        ],
+        "size_m": [
+          0.3937,
+          0.65,
+          0.3937
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "notice_board",
+      "notes": "Keep luminous glass with frame. Toggle the matching street light with its frontage."
+    },
+    {
+      "id": "notice_1",
+      "node": "notice_1",
+      "asset": "office.notice",
+      "kind": "loose",
+      "owner": "pell",
+      "material": "paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.028,
+        1.1875,
+        5.53825
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.3315,
+          0.0
+        ],
+        "size_m": [
+          0.425,
+          0.663,
+          0.0725
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.3315,
+        0.0
+      ],
+      "support": "notice_board",
+      "notes": "Decorative strokes only. No quest letter or clue binding."
+    },
+    {
+      "id": "notice_2",
+      "node": "notice_2",
+      "asset": "office.notice",
+      "kind": "loose",
+      "owner": "pell",
+      "material": "paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.518,
+        1.1245,
+        5.53825
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.3315,
+          0.0
+        ],
+        "size_m": [
+          0.425,
+          0.663,
+          0.0725
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.3315,
+        0.0
+      ],
+      "support": "notice_board",
+      "notes": "Decorative strokes only. No quest letter or clue binding."
+    },
+    {
+      "id": "notice_3",
+      "node": "notice_3",
+      "asset": "office.notice",
+      "kind": "loose",
+      "owner": "pell",
+      "material": "paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.008,
+        1.1875,
+        5.53825
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.3315,
+          0.0
+        ],
+        "size_m": [
+          0.425,
+          0.663,
+          0.0725
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.3315,
+        0.0
+      ],
+      "support": "notice_board",
+      "notes": "Decorative strokes only. No quest letter or clue binding."
+    },
+    {
+      "id": "meeting_bench",
+      "node": "meeting_bench",
+      "asset": "village.meeting_bench",
+      "kind": "fixture",
+      "owner": "pell",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.566,
+        0.12,
+        5.397
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.62525,
+          0.0
+        ],
+        "size_m": [
+          1.873,
+          1.2505,
+          0.589
+        ]
+      },
+      "collision": "solid",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Proposed building-local collision footprint 1 in layout.json. Switch with frontage."
+    }
+  ]
+}
