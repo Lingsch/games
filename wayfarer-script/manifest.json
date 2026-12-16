@@ -5,17 +5,27 @@
   "scripts": [
     {
       "path": "wayfarer-script/vale/halwick.jsonl",
-      "git_blob": "7417fdd6c38c90ad99bb171aa512601d8495ea65",
+      "git_blob": "09cebe531cf3dfe77cf3d8b693d0d38634415b40",
       "entries": 505,
       "counts": {
         "reference_r5": 183,
         "draft": 58,
         "preserved": 66,
-        "revised_pending_retest": 2,
         "report_truncated": 9,
-        "retest_preserved": 187
+        "retest_preserved": 187,
+        "revised_retest_waived": 2
       },
       "runtime_mapping": "pending"
+    },
+    {
+      "path": "wayfarer-script/vale/little-hollin.jsonl",
+      "git_blob": "125464633f07a3c18fe4ef70892c8483dca1c389",
+      "entries": 263,
+      "counts": {
+        "draft": 263
+      },
+      "runtime_mapping": "pending",
+      "notes": "wayfarer-script/vale/little-hollin.md"
     }
   ]
 }
