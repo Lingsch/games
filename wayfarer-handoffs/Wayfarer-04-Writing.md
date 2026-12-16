@@ -6,11 +6,394 @@
 
 ## Current status
 
+Halwick 03 is ready for review with a 5,000-word sample drawn entirely from the new batch. No release.
+
 Halwick people 02 adds entries 25 to 39, plus Kit and Sal, for review. Revision 5 remains unchanged. First Halwick character group drafted. See Halwick people 01 for 24 profiles, 80 topic or document samples and six branching consequences. No production edits.
 
 **Approved format, 2026-12-15 CT.** Focus on player-led keyword conversations, readable records, and independent NPC knowledge. No narrative prose, stage directions or scripted scenes in current writing. Defer scene design until Rod reopens it. Keep cloning and the quarry inquiry. The funeral can be background history. No encounter is required to introduce the two Clems.
 
 Vale inventory complete for story review. Mage’s tower retained. Clem crossover endorsed. The good tower mage is a failed clone. The evil original directs events in secret. New ensemble, opening, optional inquiry and four linked plots drafted for review. The shared deadline and interacting disasters stand. No production change.
+
+## Halwick 03 | Work, wages and the roads out | 2026-12-15 CT
+
+Review draft only. 8,144 player-facing words across 215 replies, 27 records and 22 journal entries. H03 numbers identify new text for review. Speaker notes point to existing roles where known. Retain the original IDs and keywords on implementation. Proposed mechanics and characters remain subject to review. The first two batches and the tested Revision 5 copy remain separate.
+
+**Reading the conditions.** Require personal knowledge and actual presence throughout. Public replies work at first meeting. More specific conditions override general replies on the same topic. Documents require access to the actual object. Do not reveal a private letter through the journal. All errands are optional and grant no automatic reward. Suppress an objective after success, death, loss of access or a newer lead. Check [Gameplay sections 6 and 11](Wayfarer-Gameplay-Design-Bible.md) and [object identity](Wayfarer-Interactive-Object-Standards.md) before mapping text to code.
+
+- **Shop and bakehouse.** Apple lines depend on ownership, observed actions and the fruit's condition. Proposed original sack clue requires inspecting the folded hem. Green wool alone identifies a supplier. Washing removes the flour print. Moving preserves it. A fresh sack cannot inherit the print. Keep the carter available as an alternate lead. No price or inventory changes here.
+- **Registry.** Payment to Lettie, the unsigned receipt, confirmation of Joss and repayment are independent. A split payroll needs bank approval. Only issue the final receipt after the Watch acts. Resolve both Clems' employment independently. Preserve the possibility of finding either first.
+- **Wedding.** School relocation can block the meal. Confirm room, cover and consent before offering a venue. The blue trace and changed music narrow the inquiry without identifying a culprit. Keep the night investigation independent.
+- **River.** Cross-check actual passenger lists, return clearance and readings. No second journey guaranteed. Authorisation for Sidra's cash requires her explicit agreement and delivery. The player may decline.
+- **Roads and post.** Use a single consistent journey for each family member. Gate each eyewitness by that person's route and knowledge, independently of the player's exit or the calamity. North has both boys handed over, west has a search, east a shoe repair and south a divided crossing. Later sightings supersede earlier leads. Personal responsibility survives reconstruction. Use the job offer only if Renn survived and recommended the relief worker. No automatic shared knowledge after the sitting.
+
+### The price of the sack
+
+**Odda | odda**
+
+- `H03-001` **Who are you** Odda. If you’re waiting for the other woman she’s gone home to see to her hens. I can generally find whatever it is she’s put away.
+- `H03-002` **How are you** I’ve got a splinter somewhere in the heel of my hand. Can you see it? Hurts like the very devil every time I lean on the counter.
+- `H03-003` **Work** I sell most things by the pound. Eggs by the dozen if you want them cheap. If you want to pick out all the big ones you can pay me for them singly.
+- `H03-004` **This place** We used to live upstairs. I can remember sitting on the landing putting the tops on little pots of mustard. My sister got a penny a hundred. I got to lick the spoon.
+- `H03-005` **Apples • stock present** Have one out of the bottom if you like them soft. Hold the tray up while you do it or you’ll have the lot down round your feet.
+- `H03-006` **Apple • player holding unsold fruit** You going to want that one? I’ll have to weigh it before you take a bite.
+- `H03-007` **Apple • bought whole** There you are. Would you like me to rub it up for you? I’ve a bit of clean apron left somewhere.
+- `H03-008` **Apple • moved in shop and found by Odda** I wondered where that had got to. Leave it there a minute. I want to see if the shelf’s got a slope on it.
+- `H03-009` **Apple • taking witnessed and unpaid** You owe me for that apple. You can come back round the front and give it to me through the window if you’re in such a hurry.
+- `H03-010` **Apple • settled after challenge** Thank you. Now would you mind shutting the door properly? You’ve let her hens in again.
+- `H03-011` **News • flour missing** Una’s sent me a little boy to ask if I’m quite sure I sent the flour. I sent him back with the man who loaded it. I expect I’ll get the pair of them back in a minute.
+- `H03-012` **Sacks** A sound sack’s worth money. You get yours back when I get mine back. If you’d rather tip the whole business into your hat I shan’t charge you for the sack at all.
+- `H03-013` **Mark • stitch seen** Turn the mouth over. See where the wool goes through twice? My sister does that. I can do a row of those in the time she takes to start one, only hers stay in.
+- `H03-014` **Mark • after flour recovered** Yes, it’s one of ours. Have a look at the bottom before you give it back to Una. If it’s been dragged I’ll have to sit up half the night putting another piece in.
+- `H03-015` **Sister • familiar** I never did get my half of that horse. Every year I go out for onions and every year she gives me a little less change. She says I owe her for his keep.
+- `H03-016` **Wedding • tables free** How many do you want sitting down at once? I can let you have two good long ones if somebody fetches them back that evening. I’ve a delivery due first thing.
+- `H03-017` **Wedding • tables lent** Will you ask them to leave the cloths on when they bring them back? Last time everybody took an end and nobody took the legs.
+- `H03-018` **Wedding • one returned damaged** Oh, I know how it happened. I was standing on it myself when it went. Get Hobb to put it on my account.
+
+**Una Finch | proposed bakehouse**
+
+- `H03-019` **Flour • cart overdue** I’ve got enough for what’s in the window and that’s your lot. If you’re after bread for tomorrow I’d sooner you came back this afternoon before I took your money.
+- `H03-020` **Sack** Well, there’s a little wooden scoop lives in the bottom of each one as far as Odda’s concerned. I’ve bought that same scoop off her by weight about forty times.
+- `H03-021` **Mark • player shows stitching** I could show you six just like it in the yard. You want to see if there’s a floury little hand on the inside. My granddaughter went round stamping them all for me.
+- `H03-022` **Hand • asked why** We were doing numbers. I’d put one finger up and she’d dip hers in the water and do the same in the flour. We got all the way up to five before her mother came in.
+- `H03-023` **Pay • no flour** I can show you how to knead if your hands are clean. I can’t pay you to stand about with your fists in an empty bowl.
+- `H03-024` **Pay • supply restored and shift open** I could do with you here before the first lot goes in. It’ll seem a cruel hour when you get up. You’ll be finished in time to have your breakfast in bed if you’re that way inclined.
+- `H03-025` **Fishing • familiar** I’ve told her if she can get her mother to wake her we’ll go. She’s laid her clothes out on the floor in the order she means to get into them.
+- `H03-026` **Clem • only bakehouse applicant known** Aye, I took him on. Took him long enough to ask. He’s been bringing me little bits of his bread to try since he was about the height of the till.
+- `H03-027` **Clem • both have applied** I’ve one wage to give out on Friday. I could split it if they wanted half a week apiece. Would you work for half a week if you’d been promised a whole one?
+- `H03-028` **Trial • witness Monday** I’d burnt the bottoms on a dozen. He cut the crusts off so thin I was able to sell the lot down at the kitchen. I paid him for that morning. I’ll tell whoever wants to know.
+
+**Clem Dorr | bakehouse**
+
+- `H03-029` **Work** I go in early and get the boards out. She doesn’t like them laid flat overnight. If you do that they keep the damp underneath and you get a sort of taste to everything.
+- `H03-030` **Trial • Monday** I’d been awake since about two. Every time I started dropping off I’d get to thinking what if she’d meant the Monday before and I’d have to get up and look at the slip again.
+- `H03-031` **Other Clem • met** I wish people would stop asking him about the boat. Go and ask Lettie what she called it. She was the one who painted the bloody name on the side.
+- `H03-032` **Half shifts • offer known** Could I keep the mornings? I don’t mind if he gets the longer half. Only she’s going to show me the fancy work on the tops and that’s all done before anybody’s up.
+- `H03-033` **Fancy work** You do the leaves with scissors. I’d always thought she pinched them up with her fingers. I’ve spent hours at home trying to get mine to come to a point.
+- `H03-034` **Brass • loan acknowledged** Joss was going to leave it under the pot when he got in. I kept lifting the pot up and putting it back down. There’s a clean little circle there if you don’t believe me.
+- `H03-035` **Wages • mistaken payment received** She’s paid me for a day down the workings. I was going to take it back myself. Would you come along? The man at the desk gets a bit loud when he thinks you’re slow.
+
+**Clem Dorr | relief crew**
+
+- `H03-036` **Work • recovered** I asked about baking. They said I’d been in already. I went round the back to see if they’d put my things out and there was my apron going round the yard with a man in it.
+- `H03-037` **Monday • cash shift** A fellow came up while I was doing my boot up and asked did I fancy earning as much in a morning as I generally did in a week. I thought there’d be something filthy to shovel.
+- `H03-038` **Apron • met the baker** It’s mine all right. I did that pocket. It’s too far round the side and you end up with your hand down your trousers if you’re in a hurry.
+- `H03-039` **Half shifts • offer known** How much would I get if I did all the washing up as well? I can sit for that. I know where she keeps a stool.
+- `H03-040` **Boat • public** I put a little fellow in it for Lettie. He was half a clothes peg with a face done in ink. When we fished him out of the mud he’d got his mouth halfway round the back of his head.
+- `H03-041` **Rescue • Renn stayed** Renn kept asking what I’d have to eat when we got out. I’d got as far as the onions and he made me start over. I think he was having trouble keeping awake.
+- `H03-042` **Rescue • player reached him alone** I thought you’d gone when you stopped talking. I could hear my own voice coming straight back at me. I didn’t know if you’d got any of it.
+- `H03-043` **Pay • other Clem brought money** He came all that way to give me the money and then he stood about like he wanted me to count it. I wish now I’d asked him to stay for a bit.
+
+**Records | shop and bakehouse**
+
+- `H03-044` **Sack • examine original folded mouth** Two loops of green wool pass through the hem together. A little farther along, four finger marks show in the flour on the inside. The smallest has a streak down to the seam.
+- `H03-045` **Sack • washed original** A long green stitch has come loose where the mouth folds over. The inside smells of the yellow soap Tilda uses on the inn linen.
+- `H03-046` **Sack • unused replacement from same supplier** The green wool goes twice through the hem. A twist of straw is caught in the knot.
+- `H03-047` **Odda’s receipt • returned sack** Received of Mrs Finch one sack in fair order. Deposit returned and the cost of the other six to stand over till she’s had a chance to look in her yard. Odda
+- `H03-048` **Una’s note • before recovery** Odda, I’ve sent little Hal back with your carter. Will you ask him to point out to Hal just where he left the load? He keeps telling me the back door and we’ve been standing at it for a good ten minutes.
+- `H03-049` **Trial slip • bakehouse Clem** Clem, come Monday as soon as you see a light in the bakehouse. Bring your own dinner. I know what Lettie’s told you and she’s welcome to come and spend a day here on nothing but hot rolls if she thinks she can do it. Mrs Finch
+- `H03-050` **Wage envelope • crew Clem only** C. Dorr, relief. Paid one morning in advance. Balance to be collected in person. Ask him to bring back the little rule with the brass ends if he’s still got it.
+- `H03-051` **Journal • mark only** Odda recognises the green stitching. Ask Una Finch how to tell which sacks reached her bakehouse.
+- `H03-052` **Journal • hand seen** Show Una the finger marks inside the sack. Keep the mouth folded over till she’s seen them.
+- `H03-053` **Journal • marks gone** The sack has been washed. Ask the carter where he set down Una’s flour.
+
+### The back room
+
+**Tilda Rusk | laundry**
+
+- `H03-054` **Work • linen contract held** Leave it in the basket on the step if it’s ordinary washing. If you’ve spilt anything on it I want to know what it was before I get it wet.
+- `H03-055` **Joss • death unconfirmed** He can’t pass a line of washing without running his hand along it to see what’s dry. I put the shirts nearest the road so I can tell if he’s been by while I’m in the back.
+- `H03-056` **Joss • death confirmed to Tilda** I had them bring his clothes here. Somebody’s been good enough to go through all his pockets for me. I’d have liked to do that myself.
+- `H03-057` **Pockets • familiar after clothes returned** You’d find the oddest things. He’d bring home a nice bit of string if he found one and wind it round a stone so it didn’t get all in a tangle. I’ve got a drawer you can hardly lift.
+- `H03-058` **Brass • loan learned** I told him to go and see Sidra in the morning. He said he’d sooner lose a day than go round to that house asking her for work in front of her mother.
+- `H03-059` **Allowance • knows payment before correction** If they’ve already paid it out to Lettie what happens when I go in? I’d like to know before I walk all that way with my hand out.
+- `H03-060` **Lettie • told directly by Lettie** She came round with her purse. I got quite cross with her in the end. She kept trying to give me the bit she’d spent as well and I could see what she’d got left.
+- `H03-061` **Lettie • heard first from a customer** Mrs Bram asked would I be putting up my prices now. That’s how I found out. I’ve been in and out of that kitchen every day this week.
+- `H03-062` **Delay • asked before payday** I can wait till Friday if you’re sure they’ll pay the lads then. I’d like something down on paper today. I’ve had a bellyful of people telling me to come back.
+- `H03-063` **Delay • payday passed unpaid** They’ve had their Friday. I’ve put my good dress on and I’m going in as soon as I’ve got this lot off the line. Would you come and hold my place while I change my shoes?
+- `H03-064` **Receipt • correction complete and receipt in hand** Look at the name for me, will you? I’ve had my glasses on and off so often there’s a sore place behind my ear. I want to be sure before I put it away.
+- `H03-065` **Work • linen contract lost** I can take the whole house if you want. Sheets and all. I’ve got Mondays free now and I could do with the money.
+
+**Lettie Dorr | marta**
+
+- `H03-066` **Rooms** How long do you mean to stay? I can put you up over the kitchen quite cheaply if you’re up with the birds. If you’re here to sleep I’d spend the extra.
+- `H03-067` **Kitchen • familiar** Go on through. If you see the fellow with his hand in the pickle jar tell him I’ve found him a fork.
+- `H03-068` **Floor • before closure** Could you put your mug down on that end for me? I want to see if it goes the same way as mine did. Best drink a bit off it first.
+- `H03-069` **Floor • closed for rescue** I’m serving out the front window. If it’s a bed you’re after you can still get up the outside stairs. I’m afraid you’ll have to carry your own hot water.
+- `H03-070` **Receipt • still unsigned** I was going to sign it when I had a minute. Then somebody came in and told me my brother was round the corner teaching a little girl to plait dough.
+- `H03-071` **Money • refund pending** Four left. I can put the rest in out of tonight’s takings if we have a decent night. How soon do they want it?
+- `H03-072` **Tilda • knows identity and has not told her** I keep thinking I ought to take something round for her tea. She’ll know the minute she sees me coming up the path with a plate. Would you mind the bar while I go?
+- `H03-073` **Tilda • visit completed** She wants me to come back with the washing on Monday as usual. I’d got halfway home before it occurred to me I’d left the basket in her hall.
+- `H03-074` **Tilda • customer told her first** She sent my sheets back wet. They’re hanging off every rail in the place. I’d sooner she’d come in here and had a good shout at me where I could answer her.
+- `H03-075` **Brothers • both at inn** One of them wants to pay me rent and the other one’s been in the cupboard measuring up for another shelf. I’m going to have to start charging somebody. We’re getting through an awful lot of butter.
+- `H03-076` **Room • both want childhood bed** I offered them mine and they both said the draught makes their teeth ache. Well, I’ve been in there eleven years and I’ve still got most of mine.
+- `H03-077` **Coast • friend** I’d like a room where I can stay in bed and see a boat go by. Do you reckon they’d let you go up and have a look out of the window before you paid?
+
+**Pim Dyer | pim**
+
+- `H03-078` **Returns • second sheet absent** You can read what’s here. Mind that little bit tucked in the back. It came loose on me this morning and I’ve only just got it in the right place again.
+- `H03-079` **Returns • second sheet arrived** I’ve got a man paid twice for one morning and six others who’ve had nothing. Will you sit that end and call the numbers out? I keep going back to the same one.
+- `H03-080` **Ring • player asks to erase** I can draw a line through it and put my name beside it. If I rub it out, when they come in next week I’ll have to remember why there’s a hole.
+- `H03-081` **Brass • physical token only** The number agrees. Are you asking me who took it out or who brought it back? I can tell you the first one now.
+- `H03-082` **Times • player presses** I went out for a pie and when I got back it was sitting in my saucer. I don’t even know how long I was gone for the pie.
+- `H03-083` **Copy • protection granted** I’ll do you one now. Could you stand a little to the left? He can see my hand from his desk and I’m supposed to be getting on with the marriages.
+- `H03-084` **Copy • refused without protection** I’ll show it to anybody who comes in on business. If you want a piece of paper you can carry out of here with my writing on it, I’d like a word with Orla first.
+- `H03-085` **Correction • submitted** Has anybody told the woman who does the washing? She sat here yesterday with her gloves on her lap all through dinner. I thought she was waiting for somebody.
+- `H03-086` **Correction • paid** Here, take this one with the seal. The other’s for me. He makes me keep every scrap I spoil and that’s about the nicest mistake I’ve been able to put right all week.
+
+**Iven Mott | mott**
+
+- `H03-087` **Allowance • general** The Watch tells us who’s to have it. We’ll give it to you here or send it round if there’s nobody you can leave the house with.
+- `H03-088` **Receipt • unsigned and authorised inquiry** I can tell you the money went out. I can’t put my finger on who took it from the girl until somebody signs for it. Was there anybody else in the room?
+- `H03-089` **Tilda • player asks for balance** If she wants you to know what she’s got in here she can come in and tell you herself. You’re welcome to use my chair.
+- `H03-090` **Crew • concern about stopped wages** Bring me the names that nobody’s arguing over. I’ll have those fellows paid by dinner if I can get the order in time. Leave the disputed one on a sheet by himself.
+- `H03-091` **Crew • payment confirmed** They came in together. Had a job getting the last one in till the first one got out. Who told them they’d all have to come at once?
+- `H03-092` **Orla • friend** When we were little she used to draw a line down the middle of the bed with a damp finger. Spent half the night waiting for me to roll over it so she could have the whole thing.
+
+**Orla Venn | ilse**
+
+- `H03-093` **Report • missing workers** Start with the last one you spoke to yourself. Where were you standing? I’ll get the other names off you when I’ve got somebody on the way.
+- `H03-094` **Brass • two claimants** I can take a statement from each of them. You’ll have to give me something I can put at the top so the clerk knows which one to send for.
+- `H03-095` **Witness • Pim asks protection** Have her bring the book here if she can. If she can’t, I’ll go over there. You can tell her I’ll stay till they shut up for the day.
+- `H03-096` **Settlement • corroborated Joss and belongings at Watch** I’ll sign for the change. Will you tell Tilda she can come straight in the side way? Her husband’s things are still laid out in the front room.
+- `H03-097` **Settlement • conflicting accounts** One man’s told me what he heard in the dark. The other’s told me what he read off a bit of brass. I’d like to hear from the person who brought the body up.
+- `H03-098` **Rescue • contact made** How many answered you? Give me a number you’re sure of. I’ve got people out there waiting to hear if they can send a cart on to the next house.
+- `H03-099` **Rescue • player delayed report after contact** When did you first hear them? I need the hour as near as you can give it. Their people are going to ask me the same thing.
+- `H03-100` **Father • safe with neighbour** He’s next door playing cards for buttons. He’ll be round for his other coat when he runs out. I’ve taken the good ones off it.
+
+**Records | Watch and guild**
+
+- `H03-101` **Pim’s loose slip • original** The brass in my saucer came back while I was out. I’ve asked at the other desk and he thought I’d left it there myself. Put the time in if anyone comes forward who actually saw it handed over. P. Dyer
+- `H03-102` **Bank instruction • authorised split** Pay the six names below on presentation of their ordinary tickets. Keep the relief entry open for me. Anyone coming from the workings in wet boots may draw at the side window. We’ve only just had the boards done. I. Mott
+- `H03-103` **Laundry bill • relationship intact** Lettie, there’s one good sheet gone through at the foot. Turn it round tonight and I’ll fetch a patch when I come in. I’ve taken the cost of the soap off what I owe you for Joss’s dinners. Tilda
+- `H03-104` **Laundry bill • contract ended** Mrs Dorr, the enclosed is the last of your linen except for two pillow slips which were still soaking when your girl called. Please send someone for them before noon. I shall want my basket back.
+- `H03-105` **Watch receipt • signed correction** Burial allowance for Joss Rusk. Claim entered by Tilda Rusk in person. The first payment is under inquiry. Mrs Rusk is to be paid in full and need not attend again. Orla Venn, Warden
+- `H03-106` **Journal • unresolved payment** Take the disputed relief entry to Iven Mott at the bank. Ask whether the other workers can draw their wages separately.
+- `H03-107` **Journal • separate order accepted** Tell Tilda Rusk at the laundry that the other wages can go through. Ask when she wants to take her claim to the Watch.
+- `H03-108` **Journal • receipt issued** Take the sealed receipt to Tilda if she still wants you to check the name.
+
+### A place for the wedding
+
+**Sal Coalhand | flowers**
+
+- `H03-109` **Flowers • shop open** How far are you carrying them? I can leave the stems long and put a bit of wet rag round them if you’ve got a way to go.
+- `H03-110` **Wedding • date unsettled** Kit would do it this afternoon if I let him. He’s afraid if we leave it any longer somebody else will die and we’ll have to wait till the mourning’s over.
+- `H03-111` **Father • familiar** Dad wanted us to have the whole yard full of people. He drew me a little plan to show where he’d put everybody. He’s got himself down twice so he could eat with both his sisters.
+- `H03-112` **Mother • friend** She’s been putting by a penny every time somebody pays in cash. The jar got too heavy to lift last winter. I know because we had to move the cupboard with the jar still in it.
+- `H03-113` **Room • lease signed** We can just see my mother’s chimney from the bed if we put it where Kit wants it. If we put it where I want it we can open the cupboard.
+- `H03-114` **Meal • inn shut** I’ll go and tell Mum. Could you find out if Brida would let us eat over there? I don’t want to get Mum all dressed up and have her walking about looking for a chair.
+- `H03-115` **Meal • temple full of pupils** Oh, leave the children where they are. I’ve known what it’s like going all winter with a wet backside. Is Hobb still waiting for that wood?
+- `H03-116` **Small wedding • offered privately** Would you come? I know I said just family. I’d like somebody there who’d be willing to go and fetch my mother if she takes it into her head to stay home.
+- `H03-117` **Warning • player requested secrecy** I told Kit. I’m sorry if that makes things awkward for you. You know what time he gets home. How was I going to stop him going past there without telling him why?
+- `H03-118` **Wedding • meal held** We forgot to put the flowers out. Can you believe it? I got home and there they all were in the wash tub with the ends cut fresh that morning.
+
+**Kit Bram | tannery**
+
+- `H03-119` **Room** We’ve got a bit of a disagreement over the bed. I’ve asked Hobb what he’d charge to make it a foot shorter. He wants to know which of us is going to sleep curled up.
+- `H03-120` **Wedding coat** I bought it off a fellow who said he was about my size when he got married. I reckon his wife must’ve been feeding him awfully well ever since.
+- `H03-121` **Meal • room lost** I can get the yard clear if Mum lets me shift the hides. Would you eat in a tannery? Be honest. I’ve lived over one so long I can’t tell when it smells.
+- `H03-122` **Meal • yard offered and rain likely** I’ve enough oiled cloth to cover the tables. Everybody’ll have to get in under it to eat. Is Sal quite set on having those tall things in the middle?
+- `H03-123` **Music** Merrit says I’m to watch his mouth. When he shuts it I’m to shut mine. I’ve been doing that and now he says he wants me to start a bit later as well.
+- `H03-124` **Handcart • after seeing it** There was a bit of blue stuff caught up round the wheel. I got it on my cuff when I pushed the cart over. Have a look if you want. I haven’t had it washed yet.
+- `H03-125` **Handcart • cuff washed** I took the coat to Tilda’s. She’s got it out. You’ll have to ask her what it was, I’m afraid. I was rather hoping it’d come out a bit bigger as well.
+- `H03-126` **Yews • after Sal’s warning** She’s been coming to fetch me after work. I’ve started leaving a bit earlier so I can meet her halfway. It’s her walking up there on her own I don’t care for.
+
+**Hetta Coalhand | hetta**
+
+- `H03-127` **How are you** I’ve a mouthful of pins and a daughter who can’t stand still a minute. Here, take this end. Does that look level to you?
+- `H03-128` **Dress** I did the hem when she was standing in her stocking feet. She’s gone out this morning and bought herself a pair of shoes with heels on. I could wring her neck.
+- `H03-129` **Wedding • friend** There was a time when I’d have sold the lot for another afternoon with her dad. Now I get a bit of a fright when I think what he’d say if he came back and found out what I’d spent.
+- `H03-130` **Guest list** That’s his writing. See the little crosses? Those were the ones he’d have to go and fetch himself because they were too proud to come on a general invitation.
+- `H03-131` **Small wedding • Sal asked** Has she told you she wants it small? She keeps saying she doesn’t mind. I could do with hearing what the girl actually wants before I order another goose.
+- `H03-132` **Small wedding • agreed** We’ll have the rest of them in for a drink afterwards. I’d best go and tell my sisters before they get the news off somebody buying nails.
+- `H03-133` **Yard • proposed** Give me till tomorrow to ask round. I know what happens to a white frock the minute you sit down on something Kit says he’s wiped.
+- `H03-134` **Meal • cancelled by disaster and Sal safe** I got her out of the dress before we left. I’d a queer idea I could get it all back into the box if somebody held the lid for me.
+
+**Merrit Valehouse | wick**
+
+- `H03-135` **Work** If you’re wanting a stone cut I can give you the name of a fellow. I’ll do the lettering on wood myself if you don’t mind waiting till I’ve got daylight.
+- `H03-136` **Yews** See the one with the brown bit down the middle? Come up behind that one. The others are full of rooks and you’ll have the whole town up if you disturb them.
+- `H03-137` **Practice • tune heard** Sing me the bit just before they stop. Go on, I’ve heard worse. I need to know whether they go back up at the end or stay down with me.
+- `H03-138` **Ending • lower version confirmed** Well, I only wrote that out Tuesday evening. I left a copy on the seat for anybody who’d missed practice. It was gone when I came back for my hat.
+- `H03-139` **Old version • higher ending** That’s the way we used to do it. Ask Sal to show you where we changed it. She can sing either one if you catch her early enough in the day.
+- `H03-140` **Cart • public** I generally leave mine with the handles up on the wall. Somebody keeps setting them down flat and the first handful I get in the morning is usually slugs.
+- `H03-141` **Wheel • blue trace known** Hobb put blue round the new hub so I’d know which one to oil first. Does his other cart have it too? I’ve never had the two of them together.
+- `H03-142` **Audience • familiar** They bring their own cushions now. I was off with a cold one week and they came round to the house. I had to do a verse out of the bedroom window.
+- `H03-143` **Grave • correction authorised** I can cut Joss on it this afternoon. Would you ask Tilda if she wants Joseph? I knew a man thirty years once and only found out what he was called when I came to bury him.
+- `H03-144` **Grave • name still contested** There’s a woman been here twice to leave flowers. She stands there with them till I’ve gone past. I’d like to give her somewhere she can put them down.
+
+**Hobb Allhands | hobb**
+
+- `H03-145` **Cart • asked about blue** That’s the colour I had left over from a job on a front door. I did three hubs and the handle of my dinner pail before I got to the bottom of it.
+- `H03-146` **Wheel • cart present** Turn it slowly for me. Hear that? I bored it a shade off and I’ve been listening to it complain ever since. I’ve offered to put it right whenever he can spare the cart.
+- `H03-147` **Clock** Would you buy it? No, I thought as much. Fellow who brought it in for repair said he’d be round on payday. I’ve never found out who he works for.
+- `H03-148` **Roof • timber reserved** I promised the school they’d have it by the end of the week. If you take it down the workings I want you to come with me when I tell Mrs Burdock.
+- `H03-149` **Roof • timber diverted** I’ve had a look up there. I could cover the bad bit with sailcloth if I had a piece wide enough. Ask Iva if she’s still got that old one off the Patience.
+- `H03-150` **Roof • sailcloth offered** Let me spread it out on the ground and have a look through it first. What’ll keep a boat going along in a decent breeze won’t always keep the rain off a child.
+- `H03-151` **Roof • patched** I’d leave the pail where it is for the first good shower. If it stays empty you can tell the little fellow he’s welcome to have his drum back.
+
+**Sister Brida | maren**
+
+- `H03-152` **Wedding • room occupied** They’ve got their letters laid out on the floor in barley. I promised Mrs Burdock we’d leave them where they were for tomorrow. How late can you put off laying the tables?
+- `H03-153` **Wedding • available with cover and tower duty accepted** I can give you the room from dinner on. Somebody will have to stay and wash up. I’ve got to start the porridge before I go up to the tower.
+- `H03-154` **Kitchen • cover unfilled** I’ve had four offers to come and help serve it. Would any one of the four like to come in while it’s still dark and get the fire going?
+- `H03-155` **Kitchen • paid cover confirmed** Show whoever comes where the oats are. I put them up high after we had mice and half the people who open that cupboard think we’re out.
+- `H03-156` **Bowl • chipped original returned** Oh, let me see. Yes, that’s mine. I’d know that little blue bird anywhere. My mother did a whole set and that’s the only one she got facing the right way.
+- `H03-157` **Bowl • replacement offered** I can certainly use it. Would you keep an eye out for the old one all the same? I’d like to keep that one at home from now on.
+- `H03-158` **School • returned to schoolhouse** It’s very quiet in here. I found myself getting quite put out at a man for scraping his chair this morning and last week I doubt I’d have heard him drop it.
+
+**Records | household and temple**
+
+- `H03-159` **Seating plan • Hetta’s copy** Put my sisters at opposite ends and leave a place for me at each. They’ll be all right once they’ve eaten. Kit says his mother will want the door handy. Find out if she means the kitchen door before you move anybody else.
+- `H03-160` **Sal’s order book • wedding page** Six little bunches tied short for the tables. Keep the tall white ones for the window at home. Mum’s to have whatever she likes out of the front before I let anybody in on the morning.
+- `H03-161` **Practice sheet • lower ending** Alto parts as before. Basses please come in where I’ve made the blot. Sal, I’ve got you down with your aunt for the last two lines. See if that’s any easier and let me know before I make any more copies. Merrit
+- `H03-162` **Borrowed room • kitchen notice** Children are to leave their coats on the end bench. Please feel in the pockets before you take one home. We’ve had a little boy go all the way to the far end of town with somebody else’s pet mouse.
+- `H03-163` **Hobb’s estimate • temporary patch** To taking up the broken ends and making good with canvas supplied by the school, half a day. I’ll come back after the first rain at my own expense provided nobody’s been up there in the meantime to see how I did it.
+- `H03-164` **Journal • blue seen** Ask Hobb which carts he marked in blue. Kit found a scrap on his cuff after moving one by the yews.
+- `H03-165` **Journal • lower ending identified** Ask the wedding singers who could have taken Merrit’s copy after Tuesday’s practice.
+- `H03-166` **Journal • no singer available** Listen by the yews at the graveyard between nine at night and four in the morning.
+- `H03-167` **Journal • room available** Tell Sal where she sells flowers when Brida can spare the temple room.
+
+### Who came over
+
+**Iva Dace | Dunmere**
+
+- `H03-168` **Who are you** Iva Dace. I own the half of the Patience you’re standing in. You can pay me here if you’ve got the right money.
+- `H03-169` **How are you** Depends how far up that bank I’m going to have to climb to get my breakfast. Have they brought the basket down yet?
+- `H03-170` **River • public** See the iron staple in the wall? I get a bit of chalk round the water line there every morning. You can make out yesterday’s if you get your head down level with it.
+- `H03-171` **Reading • taken elsewhere** Whereabouts on the mill did you put your mark? There’s a step down between the two doors. It’s near enough a foot and it matters which side you stood on.
+- `H03-172` **Reading • second needed** Would you go back and see what it’s done since you left? Take the same bit of stick. I can work with that as long as you put the same end down.
+- `H03-173` **Bridge • clearance uncertain** I want to know how much daylight there was over the top when Fen brought her in empty. Did anybody have to get down to pass under?
+- `H03-174` **Passenger list • low houses only** I put the ones who need carrying at the top. Can you read that last one? I wrote it on my knee and now I can’t tell if I meant the woman or the street.
+- `H03-175` **Passenger lists • both seen** Here’s Mrs Malm on his and here she is on mine. Unless Sidra’s got another mother somewhere we can take one more than we thought.
+- `H03-176` **Sidra • priority requested** I’ll happily take her mother. She’s been down twice to ask after the people next door. Has Sidra got anybody going in for them?
+- `H03-177` **Sailcloth • spare aboard** There’s a bundle under the forward seat. You’ll have to get Fen to shift his things. He’ll tell you there’s nothing of his down there. Ask him whose trousers they are.
+- `H03-178` **Sailcloth • in use for passengers** We’ve got an old man lying on that and I’m afraid he’s liable to be lying on it for some little while. Will a piece off the end do?
+- `H03-179` **Knee • familiar** It goes out from under me coming downhill. Fen walks backwards in front of me like a man trying to coax a cat out of a tree. I’d be obliged if you didn’t encourage him.
+- `H03-180` **Fen • friend** We had a lovely first year after we parted. He took me to the fair and won me a comb. I can’t remember the last time we’d been anywhere together before that without somebody paying us to take them.
+- `H03-181` **Crossing • first trip complete and return uncertain** I’ll give you the names I saw get off. There’s one more little fellow than I put down. He was asleep inside his dad’s coat when they came on.
+- `H03-182` **Crossing • return impossible** I’ve sent a man along the bank to tell them. If you get there ahead of him will you make sure the ones waiting up at the houses hear as well?
+
+**Fen Dace | aldous**
+
+- `H03-183` **Work** I take her across and Iva gets everybody off. If she’s busy you can help by staying where you are till the people behind you have got their feet under them.
+- `H03-184` **Stone • familiar** Three years we carried it. By the finish I could tell you to within a shilling what a wall had cost just by looking at it from the water.
+- `H03-185` **Sidra • promise made** She asked me straight out in front of the lot of them. I said of course I would. I thought I could get back for the others well before anybody was ready to leave.
+- `H03-186` **Low houses • earlier promise** I gave them my word on Sunday. Go on up and ask if you like. They were all stood there in their good clothes and I said I’d take them as they were.
+- `H03-187` **Crew • friend** I spent a winter flat on my back. Every Saturday one of those men came down with the fare for a crossing he’d made on foot. I’ve had a long time to think about what I’d do for them.
+- `H03-188` **Bridge • full load passed** I could reach up and run my hand along the bottom of it coming through. I used to stand up there and try to spit into boats when I was a lad.
+- `H03-189` **Return • clearance verified and second reading safe** I’ll try her back while we’ve got room. Will you get the folk up the bank moving now? I’d like to find them ready to step aboard when I come in.
+- `H03-190` **Return • clearance lost** I’ve seen a boat wedged under there before. Took half the summer to get her out in pieces. If there’s a way round on foot you’d best tell them to take it.
+- `H03-191` **List • passenger unaccounted for** I helped a woman down with a basket on each arm. She wouldn’t let me put either of them in the boat till she’d been up to the house again. Did you ever see her come back?
+- `H03-192` **Sailcloth • Iva agreed and bundle free** Here, take the trousers out first. I’ve been looking all over for those. Has she been sitting on them the whole way down from the mill?
+
+**Sidra Malm | thorne proposal**
+
+- `H03-193` **Mother • waiting** She’s made me carry the good chair down to the door. Says she’ll go as far as the step now if I’ll let her sit a little before we go any farther.
+- `H03-194` **List • duplicate spotted** Oh, thank goodness. I thought I’d left her off when I copied it. Give the place to the woman who comes in to do for her. She’s still in there packing up the tea things.
+- `H03-195` **Office • evacuation** I want the narrow book with the black corners. You’re welcome to the cash in the drawer if you bring me that book. I’ve got a week’s work for forty people in there.
+- `H03-196` **Book • player asks about payment** Yes, I mean it. I’ll write you a receipt for the money if you’re worried what the Watch will say. You’ll have to lend me something to write on.
+- `H03-197` **Timber • shown unmarked substitute** That’s the same sort we buy. I’d need to see the end that came off with the yard mark on it before I could tell you who sold it to us.
+- `H03-198` **Timber • original examined and matches rejected lot** I sent the whole load away. My mother stood at that window and counted every piece back onto the cart. Now I’d like to know what we paid to have it brought in again.
+- `H03-199` **Mother • safely landed and news received** Was she wearing her shoes? I’ve got a pair here and for the life of me I can’t remember whether I put the others on her before we left.
+
+**Records | river**
+
+- `H03-200` **Iva’s passenger sheet • margin** Mrs Malm will need an arm each side. Mind the bad step outside her door. Ask the lad with the barrow to come back for Mrs Vale’s bedding if he’s any time left. She says she can walk if somebody else takes it.
+- `H03-201` **Fen’s scrap • handed to a runner** Tell Iva I said yes to the men from the workings. Would she count how many she’s got for the first trip and send me the number back with you? Don’t wait for her to come down. She’s got her knee strapped up again.
+- `H03-202` **Chalk under the staple • fresh** The chalk is still dry under the iron. A second line runs the width of a thumb below it. Little flakes of white drift out each time the water touches the wall.
+- `H03-203` **Office receipt • only if signed before retrieval** I have asked the bearer to collect my wage book from the back room of my mother’s house. The money in the small drawer is theirs on delivery of the book to me. Leave the drawer itself. It sticks. Sidra Malm
+- `H03-204` **Journal • return undecided** Check the water again at Iva’s staple by the mill. Tell Fen how much room the empty boat has under the bridge.
+- `H03-205` **Journal • no return and runner sent** Warn the households above the landing that the Patience can’t get back under the bridge.
+- `H03-206` **Journal • duplicate confirmed** Tell Iva that Sidra’s mother appears on both lists. Ask who still needs a place.
+
+### The boys on the road
+
+**Bess Bram | separated after the fall**
+
+- `H03-207` **Boys • destination unknown** Did they have their coats on when you saw them? I sent them to school without any dinner money and I can’t remember if I put anything in their pockets.
+- `H03-208` **Boys • Sal collected and Bess informed** Sal would take them home to her mother’s first if she could. The little one’s got a box of things he keeps there. He’d kick up an awful fuss about leaving it.
+- `H03-209` **Boys • player escorted them before separation** You had them by the hand when I saw you last. I know I told you to let go and help me up. Which way did they go when you let go?
+- `H03-210` **Boys • report secondhand** Who did you get that from? I’d like to speak to them myself. There’s another pair about the same size from the end house and they’re all in clothes I’ve passed on.
+- `H03-211` **Boys • verified together** Oh, good. Will you tell me the bit again about the big one getting his brother up? I’m going to want to tell it to Kit just the way you told me.
+- `H03-212` **Boys • one found** He’s asleep. He told me where they parted and then he fell asleep with a bit of bread in his mouth. I’m afraid to wake him up in case he tells me something different.
+- `H03-213` **Reunited • player helped and no known harm** They’ve been asking which bit you did. I said you could tell them yourself. Would you mind leaving out how long I took to come looking?
+- `H03-214` **Teacher • reunited and Ada absent** Would you let Mrs Burdock know I’ve got them? She’ll be sitting somewhere going through every name in that book till she knows where they all are.
+- `H03-215` **Reunited • player caused known damage** You did bring me my boys and I’ve told them that. If you want me to say I didn’t see you bring the house down I’m afraid we’re going to be here a good while.
+
+**Ada Burdock | schoolmistress displaced**
+
+- `H03-216` **Register • original saved** I’ve got it here. Will you turn the pages for me? I’ve been holding that handle so long I can’t seem to get my fingers to open out.
+- `H03-217` **Register • lost** I can do them in the order they sit. Give me a moment to get the front row straight. We had a change about after the trouble with the ink.
+- `H03-218` **Coat • still carried** I’ve been carrying it under my arm since we left. Several very kind people have tried to help me into it. I suppose I ought to take it as a compliment.
+- `H03-219` **Names • north eyewitness** I counted them at the foot of the pass and again where we stopped to get our breath. The Bram boys were with me both times. I handed them over to their brother at the top.
+- `H03-220` **Names • west eyewitness** I heard the little one counting his steps in the dark under the Folly. He got up to a hundred and asked me very politely if he could start again. I never saw who was ahead of him.
+- `H03-221` **Names • east eyewitness** Sal took them off the road to do something about a blister. I left them there with my sewing things. I thought they’d catch us up when we stopped for dinner.
+- `H03-222` **Names • south eyewitness** I put the elder one on the boat myself. His brother was sitting with me on the bank waiting for the next trip when they came up to tell us we’d have to walk.
+- `H03-223` **Lessons • settled** I can start them off again anywhere I can get them to sit down. I’ve been promised the use of this room till the owner finds somebody who’ll pay for it.
+
+**Kit Bram | separated after the fall**
+
+- `H03-224` **North • both received** They came up over the top with Mrs Burdock. First thing they did was tell me I was to go all the way back down for a coat. I don’t suppose you’ve seen her since?
+- `H03-225` **West • seeking younger boy** He counts when he’s afraid. If you heard him get as far as twenty you were fairly close to him. He has to whisper the next bit to get it right.
+- `H03-226` **East • Sal found with both** I caught up with them when Sal was trying to get a needle through his shoe. Would you believe he’d walked all that way with a penny in it?
+- `H03-227` **South • older boy safe** I’ve got the big one here. He keeps saying he ought to have got off. I’ve told him he did just what Mrs Burdock asked him to do. It might help if he heard it from her.
+- `H03-228` **Mother • not found** She’ll have stopped to help somebody get a cart out of a rut or some such thing. I used to get sent out to fetch her in for supper and end up pushing.
+- `H03-229` **Mother • reunited** I thought she’d be cross about the coat. She came right past me and got down on the ground and felt all over their legs. I don’t think I’ve ever seen her do that before.
+
+**Dapple | dapple displaced**
+
+- `H03-230` **Post • unsettled roads** I can take it as far as the next place I change horses. Put a few words on the outside about where you’ll be if it comes back to me.
+- `H03-231` **North • register sighted** Ask for the schoolmistress at the top of the pass. She was taking names when I went by and she had a little crowd round her waiting to borrow the pencil.
+- `H03-232` **West • message left** There’s a bit of brown paper pinned up where the road comes out from under the Folly. I saw Bram written on it. I was going to read the rest and my mare stood on my foot.
+- `H03-233` **East • sewing kit returned** A girl with a pin stuck through her collar gave me this to take to a Mrs Burdock. If you’re going that way I’d be glad to get it out of my bag. I’ve stuck myself twice.
+- `H03-234` **South • runner met** A lad came up from the landing asking after a woman with a school register. He’s gone along the bank calling out the name of every teacher he ever had.
+- `H03-235` **Letter • both Clems claim unopened post** I can take it back to the writer. If you know which of them it’s for I’ll listen, but I’d rather have something better to go on than which one you like best.
+- `H03-236` **Letter • opened by wrong recipient** Well, I can put it in another cover. What do you want me to say when he asks who’s had the first look at it?
+- `H03-237` **Letter • held at sender’s request** I’ve still got it. I see him often enough to give it to him. I’m waiting to hear from the person who paid me to carry it.
+
+**Records | road**
+
+- `H03-238` **North • pencil inside register** Kit Bram took both boys from me above the pass. The smaller one’s coat is still with me. If their mother comes asking please send her on up even if she says she’s too tired. He’s waiting where she can see him from the road.
+- `H03-239` **West • brown paper at exit after younger boy emerged** Mrs Bram, I had one of yours beside me coming out. He’s gone along with the man who lent him a light to look for his brother. I’ve told them to come back here before dark. I’m staying by the road till they do. Ada Burdock
+- `H03-240` **East • note in sewing case** Mrs Burdock, I’ve used the last of the stout thread. We’re all together again and Kit’s going to carry him for a bit. I’ve left your good needle stuck through the card the way you had it. Thank you ever so much. Sal
+- `H03-241` **South • older boy’s message dictated to Kit after collecting food** Mum, I did get across. They gave me two dinners when I got off. Will you please tell him I haven’t eaten his? Kit says he’ll write that bit down now so you can show him.
+- `H03-242` **Journal • north register** Find Kit Bram above the north pass. Ask whether his mother has reached him.
+- `H03-243` **Journal • west latest note** Go to the road beyond the Folly before dark and ask Mrs Burdock whether the searchers have come back.
+- `H03-244` **Journal • west after dark** Check the meeting place beyond the Folly for news of the Bram boys.
+- `H03-245` **Journal • east first sighting** Follow the east road from the place Sal stopped to mend a shoe. Look for Kit or the boys.
+- `H03-246` **Journal • south crossing split** Ask the walkers from the south landing where Mrs Burdock took the younger boy.
+- `H03-247` **Journal • all located and Bess absent** Take word to Bess Bram that both boys are safe with Kit.
+- `H03-248` **Journal • family reunited and message requested** Bess has both boys with her. She’s asked me to let their teacher know.
+
+### Where to send the letter
+
+**Lettie Dorr | marta displaced**
+
+- `H03-249` **Address • lodging found** You can give them this address till the end of the week. After that I might have to shift along a bit. The woman who lives here has a son coming home and I’m in his bed.
+- `H03-250` **Address • no lodging** Could you leave it with somebody who’s got a shop? I can generally find a shop again. You’d be surprised how many people have told me to look for a house with a green door.
+- `H03-251` **Letter • shared childhood answer** They had the same dog. Well, I suppose we only had the one dog in the house and now I’ve got two grown men who’ll go to their graves believing it slept on their feet.
+- `H03-252` **Letter • knows about apron** Ask about the apron if you mean the fellow who worked down below. He came home in a terrible state about seeing it on somebody else. I had to get mine out and show him which bits I’d copied off his.
+- `H03-253` **Post • both brothers missing** Would it be all right if I stood here while you went through those? I can pick out his writing upside down. I’ve spent years reading orders he’s pushed across the counter at me.
+- `H03-254` **Post • first reply received** He’s asked if I’ve got room to put somebody up. I haven’t even got a room of my own. Did you see if he had anybody with him when he gave you this?
+
+**Clem Dorr | bakehouse displaced**
+
+- `H03-255` **Address • paid work found** Put it care of the bakehouse for now. There’s a little slot in the door down near the ground. You have to fold anything bigger than a bill or the dog gets the end of it.
+- `H03-256` **Letter • directed to relief worker and unopened** I reckon this one belongs to him. I can feel a little round thing inside and I haven’t ordered so much as a shirt button. Will you take it back for me?
+- `H03-257` **Room • asked Lettie** It’s for the woman who gave me my first night’s lodging here. Her landlord’s put the rent up since everybody started coming in. I said I’d see what my sister could do.
+
+**Clem Dorr | relief crew displaced**
+
+- `H03-258` **Letter • first private answer after rescue** I asked Renn whether he thought my sister would recognise me. He said to try going in through the kitchen with muddy feet and I’d soon find out. Was that what you wanted?
+- `H03-259` **Letter • opened by the other Clem and informed** Did he read all the way down to the bit about what they’re paying me? I was going to tell him myself when I’d got a little put away.
+- `H03-260` **Letter • received intact** I thought the weight of it meant there’d be money in there. They’ve sent me a little brass button to show what colour coat I’m to get. I haven’t even said I’ll take the job.
+
+**Records | private correspondence**
+
+- `H03-261` **Lodging request to Lettie • from bakehouse Clem** Lettie, could you put a woman up for a week if I paid you on Friday? She let me have her bed the night I came in and sat in the kitchen with a shawl on. I thought she was waiting up for somebody. I didn’t find out till breakfast. I’ve got work now and I’m eating quite well. Clem
+- `H03-262` **Job offer • Renn recommended relief Clem after rescue** Dear Mr Dorr, Renn Cobb tells me you’d be willing to sit at the weigh table in the afternoons. I can offer the same money he had last winter with your dinner thrown in if you come a little early. I’ve enclosed a button off the old coat. Anything near that shade of brown will suit. Please let me know by the next post.
+- `H03-263` **Journal • unopened offer and both claimants** Ask the sender which job the letter concerns, or return it unopened to Dapple.
+- `H03-264` **Journal • request for lodging and consent** Find out whether Lettie has a bed to spare for the woman who took Clem in.
 
 ## Halwick people 02 | Who gets the boys? | 2026-12-15 CT
 
@@ -142,7 +525,7 @@ Provisional assignments to g1 through g6. Preserve generated names, actual duty 
 
 ### Gameplay limits and next pass
 
-Rod’s December 15 Gameplay answers 101–115 describe the day 30 calamity, loss of Vale population centres and the four story sites, and trusted people initiating requests. Use those as design direction. The current [fall code](https://github.com/Lingsch/games/blob/main/wayfarer/js/vfall.js) and [Choir checks](https://github.com/Lingsch/games/blob/main/wayfarer/js/choir.js) remain the implementation references. The graveyard informer comes from outside the Watch. Keep that separate from gate and payroll misconduct.
+The [Gameplay Design Bible](Wayfarer-Gameplay-Design-Bible.md#6-the-vale) sets the Vale fall seven days after the first major storyline completion. With no quest trigger the wizard takes the Vale on day 37. Regional events follow 30 days after the actual fall. Preserve the loss of Vale population centres and four story sites, and allow trusted people to initiate requests. Use those as design direction. The current [fall code](https://github.com/Lingsch/games/blob/main/wayfarer/js/vfall.js) and [Choir checks](https://github.com/Lingsch/games/blob/main/wayfarer/js/choir.js) remain the implementation references. The graveyard informer comes from outside the Watch. Keep that separate from gate and payroll misconduct.
 
 On loss of Halwick, close unattended local errands. Retain witnessed outcomes. Never assume the player took the route associated with the winning disaster. Only offer these lines to survivors who know the relevant outcome, wherever encountered.
 
@@ -587,7 +970,7 @@ Keep the same world seed and change the player’s disclosure. Track who heard i
 - **Corrected, Tilda escaped with the certificate.** Ask Tilda about the register. “He’s down as Rusk now. Look under Joss. They’ve put the family name first on yours.” If Lettie is there she can still be angry about the eight silver.
 - **Concealed, Clem alive, death roll reached the coast.** Pay clerk, wages topic. “I can pay your next of kin. Who did you leave it to?” Clem, family topic. “Could you fetch my sister? Don’t tell her what it’s for. She won’t come.” Only offer this if Lettie is alive and reachable.
 - **Neither witness nor record arrived.** The clerk pays Clem normally. A stranger cannot recite the plot. If the paper later turns up on a captured ship, the record can disturb an established life long after the player has forgotten the wake.
-- **After day 30.** If northern and southern disasters fight, a contested crossing can separate the clerk from the register. If they combine, a drowned grove might call the names on recovered death rolls. Clem hears his own name only if his false entry survives. Keep this supernatural use of the record optional until the collision rules are established.
+- **Thirty days after the Vale falls.** If northern and southern disasters fight, a contested crossing can separate the clerk from the register. If they combine, a drowned grove might call the names on recovered death rolls. Clem hears his own name only if his false entry survives. Keep this supernatural use of the record optional until the collision rules are established.
 
 **Open questions.** Keep the Wrong Cat sign permanently? How will old saves retain their existing relationships? Which evidence can travel through a combined disaster? Next Writing pass covers the inn, the graveyard and wedding rehearsal leads in any visit order, with stranger, familiar and friend lines. Gameplay owns changes to triggers and saves. No production import yet.
 
@@ -672,7 +1055,7 @@ Maintain dated, sourced entries below or in `wayfarer-handoffs/writing/` on the 
 
 ## Text delivery
 
-**Standing request, December 15, 2026.** Include a varied 5,000-word plain text sample with every writing update for optional AI voice testing. Use complete player-facing passages across speakers, relationships, outcomes and written formats. Keep headings, IDs and notes in a separate paragraph key. Prioritize new writing. If short, include all new copy first, disclose the amount drawn from earlier drafts and supply the new text separately. Preserve the tested wording.
+**Standing request, corrected December 15, 2026.** Each regular writing update should be substantially longer than 5,000 new player-facing words. Aim for about 8,000–10,000 as a working target. Deliver the complete new batch, a separate varied 5,000-word plain text sample from that batch alone and a paragraph key. Keep complete passages and represent different speakers, relationships, outcomes and written forms. Never fill a sample with older text. Keep test files free of labels and production notes. Preserve previously tested wording.
 
 1. Rebuild each voice around the speaker’s circumstances. Preserve the agreed framework and keyword system. Mark replacement lore separately from live facts. Check the journal, gossip, earlier choices and alternate outcomes for contradictions.
 2. Copy exact backtick IDs and preserve every placeholder, including `${...}` and `{...}`. Keep edits in a tagged draft. Use the script index’s CUT convention only for intentional removals. Avoid silently replacing generated files.
@@ -702,5 +1085,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 
 | 2026-12-15 | Drafted Halwick people 02 with 54 replies and three records. Checked main Choir and fall logic. No release. | Writing follows separated households. Gameplay to confirm pickup and reset state. |
 | 2026-12-15 | Added recurring 5,000-word sampling request. Batch 02 has 1,238 new words plus 3,762 from Revision 5. | Writing includes a sample and key each update. |
+| 2026-12-15 | Halwick 03 drafted. Corrected sample scope and Vale clock. 8,144 fresh words, 5,000 sampled. | Writing reviews flagged IDs. Gameplay to check evidence ownership, split wages and travel conditions. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
