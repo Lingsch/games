@@ -1,4 +1,10 @@
-// Character creation 01. The visual lineage is separate from the four gameplay records.
+import {adorn,glow,stain,dyes} from './adorn.js'
+import {details,resident} from './lineage.js'
+export function farLook(land,id,disaster){
+ const o=resident(land,id,disaster),f=forms[o.index]
+ return {hat:null,creation:clean({...o,v:1,form:f.k,variant:f.models[o.model%f.models.length].f})}
+}
+// Character creation 02. The visual lineage is separate from the four gameplay records.
 import {CHARS} from './charlist.js'
 const traits=[
  ['Cheekbones','cheek','round',0x238582],
@@ -29,7 +35,7 @@ export function clean(input){
  const o={v:1,form:form.k,variant:form.models.some(m=>m.f===input.variant)?input.variant:form.models[0].f}
  for(const f of fields)o[f]=step(input[f])
  for(const [f,max] of [['iris',8],['pupil',4],['mood',3],['tone',6]])o[f]=Number.isInteger(input[f])?clamp(input[f],0,max):0
- return o
+ return Object.assign(o,details(input))
 }
 export const pigmentNames=['Original','Copper','Dawn','Sea glass','Dusk','Frost','Sienna']
 const pigments=[null,[1,.64,.37],[1,.72,.71],[.39,.85,.73],[.65,.57,.94],[.67,.87,1],[.71,.395,.245]]
@@ -59,7 +65,7 @@ export function sockets(T){
 // Generate a convex cornea, dark limbal ring, streaked iris, pupil and catchlights.
 // Every face is wound toward +Z. The original eye joints remain animation targets.
 function lens(e,form,o,lite,emit){
- const s=e.side,iris=irisColors[o.iris]||form.iris
+ const s=e.side,iris=glow[o.ruin]||irisColors[o.iris]||form.iris
  const rgb=h=>[(h>>16)/255,((h>>8)&255)/255,(h&255)/255]
  const dark=rgb(0x251831),pupil=rgb(0x160f22),shine=rgb(0xfff9e8),base=rgb(iris)
  const shape=o.pupil?shapes[o.pupil].toLowerCase():form.pupil
@@ -155,6 +161,10 @@ export function sculpt(T,o,lite){
     ;[r,g,b]=[r,g,b].map((v,j)=>.38*v+.62*Math.min(1,pigment[j]*k))
    }
   }
+  if(o.ruin&&i>=0){
+   const c=stain[o.ruin],mix=.49
+   ;[r,g,b]=[r,g,b].map((v,j)=>v*(1-mix)+mix*((c>>(16-j*8))&255)/255*(.35+.65*v))
+  }
   P.push(...warp(n,x,y,z));N.push(nx/sx/len,ny/sy/len,nz/sz/len)
   C.push(r,g,b);J.push(ji);cw.push(T.cw[i]||0);source.push(i)
  }
@@ -163,6 +173,8 @@ export function sculpt(T,o,lite){
   const k=i*3
   add(T.J[i],T.P[k],T.P[k+1],T.P[k+2],T.N[k],T.N[k+1],T.N[k+2],T.C[k],T.C[k+1],T.C[k+2],i)
  }
+ const ornament=J.length
+ adorn(T,o,eyes,lite,add)
  const first=J.length
  for(const e of eyes)lens(e,form,o,lite,(...points)=>{
   for(const p of points)add(T.jn.indexOf(e.joint),...p,-1)
@@ -170,7 +182,7 @@ export function sculpt(T,o,lite){
  const scale=form.scale*(1+o.height*.037)
  return {...T,P:Float32Array.from(P),N:Float32Array.from(N),C:Float32Array.from(C),J:Uint8Array.from(J),cw:Float32Array.from(cw),joints,
    pid:Uint16Array.from(source,i=>T.pid[i]??0),vrole:Int8Array.from(source,i=>T.vrole[i]??-1),
-   creation:{first,scale,mouth,headY:joints.head.w.y,eyeY:warp('head',0,eyeY,0)[1],unit,form:form.k,eyes,mood:o.mood}}
+   creation:{hair:o.cut>1?dyes[o.dye]:null,ornament,ruin:o.ruin,first,scale,mouth,headY:joints.head.w.y,eyeY:warp('head',0,eyeY,0)[1],unit,form:form.k,eyes,mood:o.mood}}
 }
 
 // Limit the animation update to the new eye geometry. Work in the rest frame so

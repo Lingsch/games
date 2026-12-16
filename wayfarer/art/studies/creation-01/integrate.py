@@ -2,7 +2,7 @@
 from pathlib import Path
 import sys
 root=Path(sys.argv[1])/'js'
-files={f:(root/(f+'.js')).read_text() for f in ('charmodels','chars','screens','game')}
+files={f:(root/(f+'.js')).read_text() for f in ('charmodels','chars','screens','game','farland','farrav')}
 def patch(f,a,b):
  if files[f].count(a)!=1:raise ValueError(f+' '+a)
  files[f]=files[f].replace(a,b)
@@ -14,7 +14,9 @@ export function portraitFor(L,gear={}){
   if(!o||L.kind||L.quayCourier||!on())return null
   const f=forms.find(form=>form.k===o.form)
   if(f.inGame==='human'){
-    const kit=humanFor({...L,people:'human'},gear)
+    const covered=gear.helm?.type||gear.head?.type||L.hat
+    if(covered)o.cut=0
+    const kit=humanFor({...L,people:'human',creation:o},gear)
     return kit?bindFace(sculpt(kit,o,useLite())):null
   }
   const m=f.models.find(v=>v.f===o.variant)
@@ -29,6 +31,7 @@ export function portraitFor(L,gear={}){
         tpl.file=path
         portraitCache.set(path,tpl)
         for(const [k,v] of portraitCache)if(portraitCache.size>5&&!v.pending&&k!==path)portraitCache.delete(k)
+        X.portraitReady?.(o.variant)
         if(S.look?.creation?.variant===o.variant)X.regear?.()
       }catch(e){failed(e)}
     },undefined,failed)
@@ -45,8 +48,9 @@ export function templateFor(L, gear = {}) {
   if(made)return made
 """)
 patch('charmodels','  return { P: T.P, N: T.N, C, CW:',"""  if(T.creation){
-    const start=T.people==='portrait'?0:T.creation.first*3
+    const start=T.people==='portrait'?0:T.creation.ornament*3
     C.set(T.C.subarray(start),start)
+    if(T.creation.ruin&&start)for(let i=0;i<start;i++)C[i]=.36*C[i]+.64*T.C[i]
   }
   return { P: T.P, N: T.N, C, CW:""")
 files['chars']="import {express} from './creation.js';\n"+files['chars']
@@ -88,5 +92,25 @@ patch('game','  const wide = innerWidth > 760, h = p.model.L.h,',"""  if(G.portr
     backdrop(dt,c,p.x,p.z);return
   }
   const wide = innerWidth > 760, h = p.model.L.h,""")
-for f in ['creation','studio']:files[f]=Path(f+'.js').read_text()
+patch('charmodels','const hairW = cols.hair','const hairW = T.creation?.hair!=null?hexRGB(T.creation.hair):cols.hair')
+patch('charmodels',"  k.push('Hair-' +","  if(hatK||!L.creation?.cut)k.push('Hair-' +")
+files['game']="import {farLook} from './creation.js';\n"+files['game']
+patch('game',"{ ...d.model[1] }","{ ...d.model[1], ...(o.resident?farLook(...o.resident):{}) }")
+patch('game','X.newPeopleLoaded =',"""X.portraitReady = variant => {
+  for(const e of G.ents){
+    const m=e.model
+    if(e===G.player||e.dead||m?.creation||m?.Lk?.creation?.variant!==variant)continue
+    const n=buildHuman(m.Lk,m.gear)
+    if(!n.creation){disposeModel(n);continue}
+    n.root.position.copy(m.root.position);n.root.rotation.copy(m.root.rotation)
+    const par=m.root.parent
+    if(par){par.add(n.root);par.remove(m.root)}
+    disposeModel(m);e.model=n;e.h=n.height
+  }
+}
+X.newPeopleLoaded =""")
+patch('farland','seed: L.gx * 31','resident:[L,i], seed: L.gx * 31')
+patch('farland','seed: L.gx * 13 + L.gy * 7 + 50','resident:[L,100+k], seed: L.gx * 13 + L.gy * 7 + 50')
+patch('farrav','seed: 99 + L.gx','resident:[L,"envoy",k], seed: 99 + L.gx')
+for f in ['creation','studio','adorn','lineage']:files[f]=Path(f+'.js').read_text()
 for f,s in files.items():(root/(f+'.js')).write_text(s)

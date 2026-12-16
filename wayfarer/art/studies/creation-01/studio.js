@@ -1,9 +1,15 @@
 import {forms,fields,clean,pigmentNames,moods,irisNames,shapeNames} from './creation.js'
+import {options,details,vary} from './lineage.js'
 const labels={height:'Height',frame:'Build',head:'Head width and size',jaw:'Jaw width',depth:'Profile depth',nose:'Nose or muzzle',spacing:'Eye spacing',size:'Eye size',angle:'Outer eye tilt'}
 const presets=[
  ['Original',{}],['Round',{head:1,jaw:1,depth:-1,size:1,mood:3}],['Angular',{head:-1,jaw:2,depth:1,angle:1,mood:2}],
  ['Fine',{frame:-1,jaw:-2,spacing:-1,size:-1,trait:1}],['Open',{height:1,spacing:1,angle:-1,size:1,trait:2,mood:1}],
- ['Sturdy',{height:-1,frame:2,depth:1,jaw:2,trait:-1,size:-1}]
+ ['Sturdy',{height:-1,frame:2,depth:1,jaw:2,trait:-1,size:-1}],
+ ['Heart',{head:2,jaw:-2,spacing:1,size:1,nose:-1}],['Hawk',{angle:2,nose:2,depth:2,size:-1,jaw:-1}],
+ ['Broad',{head:2,jaw:2,spacing:2,depth:-2}],['Impish',{size:2,nose:-2,angle:2,mood:1,jaw:-1}],
+ ['Long',{head:-2,jaw:-1,nose:1,depth:2,spacing:-1}],['Soft',{angle:-2,size:2,depth:-1,mood:3}],
+ ['Weathered',{size:-2,jaw:1,nose:2,angle:-1,mood:2}],['Delicate',{size:1,head:-1,jaw:-2,depth:-2,angle:1}],
+ ['Stern',{size:-1,spacing:-2,angle:2,jaw:2,mood:2}],['Dreamy',{spacing:2,angle:-2,nose:-1,mood:3}]
 ]
 const button=(k,i,label,on)=>'<button type="button" data-a="studio" data-k="'+k+'" data-id="'+i+'" aria-pressed="'+on+'" class="'+(on?'on':'')+'">'+label+'</button>'
 const group=(name,html)=>'<p class="dim" style="margin:10px 0 5px">'+name+'</p><div class="chips" style="display:flex;flex-wrap:wrap;gap:4px">'+html+'</div>'
@@ -20,7 +26,7 @@ export function studio(){
   const o=data(),f=model()
   let s=row('View','view',['Full body','Portrait'],+state.close)
    +row('Turn','turn',['Front','Left','Right','Back'],state.turn)
-   +row('Customize','tab',['Features','Face','Eyes','Build'],state.tab)
+   +row('Customize','tab',['Features','Face','Eyes','Build','Hair','Traits','Wings & ink','Calamity'],state.tab)
   const control=k=>row(k==='trait'?f.label:labels[k],k,['−2','−1','Base','+1','+2'],o[k]+2)
   if(state.tab===0){
    if(f.models.length>1)s+=row('Model','variant',f.models.map(m=>m.n),f.models.findIndex(m=>m.f===o.variant))
@@ -31,22 +37,29 @@ export function studio(){
   if(state.tab===1)s+=control('head')+control('jaw')+control('depth')+control('nose')+row('Resting expression','mood',moods,o.mood)
   if(state.tab===2)s+=row('Iris','iris',irisNames,o.iris)+row('Pupil','pupil',shapeNames,o.pupil)+control('size')+control('spacing')+control('angle')
   if(state.tab===3)s+=control('height')+control('frame')+control('trait')
+  const choose=(k,label)=>row(label,k,options[k],o[k])
+  if(state.tab===4)s+=(state.current===0?choose('cut','Haircut')+choose('dye','Hair color for new cuts'):'<p>This model keeps its sculpted hair or head covering.</p>')+choose('crest','Crest')
+  if(state.tab===5)s+=choose('horns','Horns')+choose('antenna','Antennae')+choose('gills','Gills')+choose('accent','Accent color')
+  if(state.tab===6)s+=choose('wings','Wings')+choose('tattoo','Cheek tattoos')+choose('accent','Accent color')
+  if(state.tab===7)s+=choose('ruin','Corruption appearance')+'<p>Cosmetic only. This does not change your allegiance or the world.</p>'
   return s+group('Shape',button('shuffle',0,'Randomize',false)+button('reset',0,'Reset shape',false))
  }
  function change(k,i){
   const o=data()
   if(k==='form'){state.current=i;state.chosen=true;state.classic=false;state.turn=0;state.close=false}
-  else if(k==='tab'){state.tab=i;state.close=i===1||i===2}
+  else if(k==='tab'){state.tab=i;state.close=[1,2,4,5].includes(i)}
   else if(k==='turn')state.turn=i
   else if(k==='view')state.close=!!i
   else if(k==='classic')state.classic=!!i
   else if(k==='variant')o.variant=model().models[i].f
-  else if(k==='preset'||k==='reset')state.byForm[o.form]=clean({v:1,form:o.form,variant:o.variant,...presets[i][1]})
+  else if(k==='preset'||k==='reset')state.byForm[o.form]=clean({v:1,form:o.form,variant:o.variant,...(k==="preset"?details(o):{}),...presets[i][1]})
   else if(k==='shuffle'){
    const roll=n=>Math.floor(Math.random()*n)
    for(const f of fields)o[f]=roll(5)-2
+   Object.assign(o,details({...vary(roll,state.current),ruin:o.ruin}))
    o.mood=roll(4);o.iris=roll(9);o.pupil=roll(5)
   }else if(fields.includes(k))o[k]=i-2
+  else if(Object.hasOwn(options,k))o[k]=i
   else if(['mood','iris','pupil','tone'].includes(k))o[k]=i
  }
  return {state,raceList,page,change,

@@ -13,6 +13,8 @@ with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM') or shutil.which('chromium'),args=['--enable-unsafe-swiftshader','--disable-dev-shm-usage'])
  p=b.new_page(viewport=dict(width=1024,height=740),device_scale_factor=.6)
  p.set_default_timeout(60000)
+ missing=[]
+ p.on('response',lambda r:missing.append(r.url) if '/art/chars/' in r.url and r.status>=400 else None)
  p.on('pageerror',lambda e:print(str(e)[:180],flush=True))
  p.on('console',lambda m:print(m.text[:220],flush=True) if m.type=='error' and 'Failed to load' not in m.text else None)
  p.on('requestfailed',lambda r: print('failed',r.url,flush=True))
@@ -31,6 +33,7 @@ with sync_playwright() as pw:
  click('next')
  for k,i in [('tab',2),('size',4),('pupil',3),('iris',4),('turn',2),('tab',1),('jaw',0),('mood',1)]:
   click('studio',k,i)
+ for k,i in [('tab',5),('horns',3),('antenna',1),('gills',2),('tab',6),('tattoo',1),('wings',2),('tab',7),('ruin',3)]:click('studio',k,i)
  print(p.evaluate('wf.S.look.creation'),flush=True)
  p.set_viewport_size(dict(width=390,height=844))
  click('studio','view',0)
@@ -47,7 +50,16 @@ with sync_playwright() as pw:
  p.wait_for_function('!!window.wf')
  click('cont')
  p.wait_for_function("wf.G.player?.model.creation?.form==='12-kobold'")
- assert p.evaluate('wf.S.look.creation.iris===4&&!window.wfErrors?.length')
+ assert p.evaluate('wf.S.look.creation.iris===4&&wf.S.look.creation.ruin===3&&wf.S.look.creation.wings===2&&!window.wfErrors?.length')
  print('PASS new journey, customize, mobile width, save, reload',flush=True)
+ p.evaluate("""async()=>{
+  const g=await import('./js/game.js'),land={seed:19,gx:2,gy:8,zone:'isles'}
+  window.samples=Array.from({length:8},(_,i)=>g.spawnMob('traveller',wf.G.player.x+i,wf.G.player.z+4,{seed:i,resident:[land,i,i===7?'lich':'']}))
+ }""")
+ p.wait_for_function("samples.every(e=>e.model.creation?.form===e.model.Lk.creation.form)")
+ print(p.evaluate("({ruin:samples[7].model.creation.ruin,errors:window.wfArtErrors?.slice(0,3)})"),flush=True)
+ assert not missing,missing
+ assert p.evaluate("samples[7].model.creation.ruin===1 && !window.wfErrors?.length")
+ print('PASS eight traveller spawns including corruption',flush=True)
  b.close()
 server.shutdown()

@@ -1,6 +1,26 @@
-# Character creation 01 · Faces and proportions
+# Character creation 02 · Far Lands faces and calamities
 
-This art package extends the 16.19 character creator. It uses the game's original skinned characters and generates the new face geometry at runtime. It adds no character downloads beyond the existing models. The model list includes the modular Human kit and 72 nonhuman variants across 15 other peoples. The source of truth for their relative size is the game's height study in charlist.js.
+This art package extends the 16.19 character creator. It uses the game's original skinned characters and generates the new face geometry at runtime. It reuses existing models. A new settlement can request several different models on arrival. The model list includes the modular Human kit and 72 nonhuman variants across 15 other peoples. The source of truth for their relative size is the game's height study in charlist.js.
+
+![Rest pose study from game meshes](Character-Study-02.png)
+
+The first row shows one Kobold before and after each calamity. The next two rows show human hair and horn options. The last row samples other rigs. These are local rest poses with studio lighting. The folder retains its original name so the same integration path works.
+
+## New options
+
+Ten additional face presets bring the total to 16. Humans gain shaved hair and ten styled cuts with eight dyes. Use Original for the old kit choices. Hats take precedence. Other peoples retain sculpted hair. Every rig supports four horns, three gill shapes, three antennae, three crests, four wings, six tattoos and eight accent colors. Selecting None removes only the added layer. Wings stay attached to the spine and confer no flight.
+
+The Far Lands installer uses the world seed, coordinates and local slot to select the ruler, residents, campers and envoy appearances. Zone weighting is an art proposal and does not change dialogue, politics or gameplay ancestry. Existing residents disappear on ruin as before. The surviving envoy takes the active regional style. For a returning character, preserve the same land and slot in farLook(land, slot, key), or change only creation.ruin and rebuild the model. Index zero restores the original. No timing, mortality, faction or quest changes.
+
+| Index | Key | Visual treatment |
+|---|---|---|
+| 1 | lich | Bone collar and cold eyes |
+| 2 | gold | Gold crystal pauldrons |
+| 3 | green | Flowering branches |
+| 4 | titan | Volcanic spines |
+| 5 | wizard | Ring of violet shards, proposed for the wizard event |
+
+The creator offers these cosmetic forms independently of story progress. The wizard has no regional event hook yet. Multiple simultaneous effects and persistent transformed townsfolk need Gameplay decisions. The test in variety.mjs checks reproducibility across 1,200 records and exercises all 73 choices under all five effects at both detail levels. Distinct records can still look similar.
 
 ## Gameplay handoff
 
@@ -9,16 +29,17 @@ Start with a disposable [Build 16.19 checkout](https://github.com/Lingsch/games/
 ```sh
 python3 integrate.py "$GAME"
 node check.mjs "$GAME"
+node variety.mjs "$GAME"
 node fit.mjs "$GAME"
 python3 browser_test.py "$GAME"
 ```
 
-The installer copies creation.js and studio.js and patches charmodels.js, chars.js, screens.js and game.js. It checks source anchors before writing. Review the diff before release. The last test requires Playwright with Chromium on PATH or CHROMIUM set to the executable. It uses an isolated browser and suppresses remote sync. The verified path used a local copy with character assets, no live accounts or cloud saves.
+The installer copies creation.js and studio.js plus adorn.js and lineage.js and patches charmodels.js, chars.js, screens.js, game.js, farland.js and farrav.js. It checks source anchors before writing. Review the diff before release. The last test requires Playwright with Chromium on PATH or CHROMIUM set to the executable. It uses an isolated browser and suppresses remote sync. The verified path used a local copy with character assets, no live accounts or cloud saves.
 
 ## Player flow
 
 1. Select a visual race and one of four existing gameplay backgrounds. Selecting a race with its own rules initially matches it to that background. Any other model keeps the current background. The background controls the existing story checks, perks, power and skills.
-2. Choose Sculpt or Classic. The Features tab includes authored variants, six starting shapes and a control specific to each race. The other tabs cover head and jaw, projection, muzzle or nose, resting expression, iris, pupil, eye spacing, size, tilt, height and build. The tabs retain per-race choices during creation. Randomize changes shape and eyes without changing gameplay choices.
+2. Choose Sculpt or Classic. The Features tab includes authored variants, 16 starting shapes and a control specific to each race. The other tabs cover head and jaw, projection, muzzle or nose, resting expression, iris, pupil, eye spacing, size, tilt, height and build. The tabs retain per-race choices during creation. Randomize changes shape and eyes without changing gameplay choices.
 3. Use the portrait and full-body views, with front, back and both side angles. Finish the usual calling, name and world screens. The visual record is saved under look.creation. Existing saves without that field retain their original rendering path. The Quay Courier override takes precedence. The game's new people option must be enabled to see the new models.
 
 | Race | Distinct control | Race | Distinct control |
@@ -40,4 +61,4 @@ creation.placements.json records both fitted eye positions and radii for each re
 
 The automated checks cover 73 choices at each detail setting, finite geometry, rig transforms, extreme settings, expression reset and camera math. fit.mjs checks the control response and central pupil visibility on the 16 default forms. Some peripheral rays meet the existing brows or snout first, especially on Troll kin and Kobolds. Inspect profiles at extreme values, near-camera clipping, and equipment on tall and short characters. Chromium tested a new Kobold, customization, narrow layout, save and reload. This does not establish a handheld performance or visual quality rating.
 
-**Pending decisions.** Twelve races still need gameplay definitions if they are to have unique rules. Variants currently retain their authored clothing and accessories. Art for new hair, clothing, equipment and NPC-wide adoption is outside this build. Test device frame rates, texture and mesh loading, mounted and seated poses, and dialogue framing on representative devices before deployment.
+**Pending decisions.** Twelve races still need gameplay definitions if they are to have unique rules. Variants currently retain their authored clothing and accessories. Handwritten NPCs retain their authored designs. Check overlapping accessories, especially caps, horns, wings and large crests. Test device frame rates, texture and mesh loading, mounted and seated poses, and dialogue framing on representative devices before deployment.
