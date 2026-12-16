@@ -478,7 +478,7 @@ export function buildInterior(key) {
   }
   const b = BUILDINGS[key], kind = ROOMS[b.kind] ? b.kind : 'house', R = ROOMS[kind], c = newCell('in_' + key, b.name), w = R.w, d = R.d, ow = b.owner, rng = mulberry32(strSeed(key)); c.gb = new GB(); room(c, w, d, R); c.owner = ow; c.b = b; c.kind = kind;
   // Modelled interiors keep their interactive furniture in a separate batch.
-  if (['watch', 'temple', 'bank', 'registrar', 'tanner', 'hobb', 'houseB', 'houseB2', 'houseC', 'houseD', 'wenlock', 'houseE', 'houseF', 'wallside'].includes(key)) {
+  if (['watch', 'temple', 'bank', 'registrar', 'tanner', 'hobb', 'houseB', 'houseB2', 'houseC', 'houseD', 'wenlock', 'houseE', 'houseF', 'wallside', 'mayor', 'school', 'cotA', 'cotB', 'cotC', 'cotD'].includes(key)) {
     c.roomBase = c.gb.mesh(M.worldIn);
     c.group.add(c.roomBase);
     c.gb = new GB();
@@ -554,6 +554,9 @@ export function buildInterior(key) {
   if (kind === 'house' || kind === 'school' || kind === 'granny') { pot(c, L + 1.55, d / 2 - .6, { owner: ow }); pot(c, -L - 2.1, d / 2 - .55, { owner: ow, big: 1 }); }
   const originalRoom = c.gb.mesh(M.worldIn);
   c.group.add(originalRoom);
+  // The retained table is part of the interactive furniture batch.
+  if (['mayor','school','cotA','cotB','cotC','cotD'].includes(key))
+    c.tableSurface = {mesh:originalRoom, x:w*.18, z:.4, y:.82, hw:.8, hd:.45};
   if (key === 'inn') c.roomBase = originalRoom;
   c.gb = null; c.spots.in = { x: 0, z: d / 2 - 1.6 }; c.objs.push({ kind: 'door', x: 0, y: 0, z: d / 2 - .4, r: 1.7, to: 'vale', out: b.door, name: 'Leave' });
   for (const o of c.loose || []) { o.mesh = itemMesh(o.item); o.mesh.position.set(o.x, o.y, o.z); o.mesh.rotation.y = o.ry; c.group.add(o.mesh); }

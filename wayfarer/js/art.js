@@ -210,6 +210,12 @@ X.artTest = { SLOTS, FILES, REACH, SKIPPED, PLACED, tris, decide, artOn,
 // Model, camera cutaway bounds and wall inset in metres.
 const interiors = {
   in_houseF: ['interiors/Weaver.glb', 3.6, 3.1, 3.56, 3.03, 3.02],
+  in_mayor: ["interiors/Pell.glb", 3.6, 3.1, 3.56, 3.03, 3.02],
+  in_school: ["interiors/School.glb", 4.1, 3.1, 4.06, 3.03, 3.02],
+  in_cotA: ["interiors/Reed.glb", 3.6, 3.1, 3.56, 3.03, 3.02],
+  in_cotB: ["interiors/Fenner.glb", 3.6, 3.1, 3.56, 3.03, 3.02],
+  in_cotC: ["interiors/Lowe.glb", 3.6, 3.1, 3.56, 3.03, 3.02],
+  in_cotD: ["interiors/Widow.glb", 3.6, 3.1, 3.56, 3.03, 3.02],
   in_wallside: ['interiors/Wallside.glb', 3.6, 3.1, 3.56, 3.03, 3.02],
   in_inn:   ['inn/Wrong-Cat-Room.glb', 6.55, 5.0, 6.45, 4.87, 4.93],
   in_smithy: ['interiors/Coalhand.glb', 4.1, 3.6, 4.04, 3.52, 3.46],
@@ -246,6 +252,7 @@ function syncInterior() {
       `);
       room.traverse(o=>{ if(o.isMesh)o.material=inner; });
       c.group.add(room); c.roomAsset=room;
+      if (c.tableSurface) c.cutaway=[cx,cz,side,front,back];
       if (g.nodes) {
         c.display=g.nodes; c.cutaway=[cx,cz,side,front,back];
         syncDisplay(c);

@@ -26,3 +26,19 @@ CHROMIUM=/path/to/chromium python wayfarer-dev/objects/test.py
 ```
 
 The test advances game frames explicitly. It targets projected fruit positions with actual mouse events, uses keyboard interaction and tests walking with an apple, rotating it, rejected drops, counter and rug persistence, the exit warning, barter, reach, old pickup keys, save/reload, drawn mode and rejection of a draft manifest. The legacy fixture simulates the older taken-key layout. Set SCREENSHOT to a local PNG path for a view of the target.
+
+## Little Hollin
+
+The two [Art deliveries](https://github.com/Lingsch/games/tree/3095d2d3ebd10cc25535129e9b8cf7f4e052a7fc/wayfarer/art/studies) are vale-hollin-01 and vale-hollin-02. Only their game folders supply runtime assets. Layout values register the frontages, contact sheets, lamps and room cutaways. Keep the Widow’s Cottage unlit by new lamps.
+
+With modelled art enabled, try Z and left drag on the three original table pickups in each of the six buildings. Aim at empty table space or the clear floor between the table and hearth. Release Z to cancel. Ordinary pickup rules apply to E. A red Steal prompt means the item belongs to someone else. Arranging it leaves the original owner and ID intact. Quest items, books and the remaining draft placements stay outside this movement pass.
+
+The table uses its existing furniture mesh as the support, with a 15 cm inset. The floor uses the actual room surface height. Saved placements are validated against their own room. Tables use world.displayPositions under the original pickup key. Taking the item clears that entry and sets the existing world.taken key.
+
+Run the shop regression above and then run this from the repository root.
+
+```sh
+CHROMIUM=/path/to/chromium python wayfarer-dev/objects/hollin.py
+```
+
+Set VIEWS to an existing directory for both camera views of each room. The test sets the Lamps quest to complete to exercise Pell’s purchase callbacks directly. It uses an isolated browser profile.

@@ -43,9 +43,16 @@ export async function loadRoom(loader, c, original) {
 }
 
 // Measured bounds in the shop. Keep the entry, bed and storage clear.
-function supported(at) {
+function supported(at, table) {
   if (![at.x,at.y,at.z].every(Number.isFinite) ||
       !Number.isInteger(at.turn) || at.turn < 0 || at.turn >= 12) return false;
+  if (table) {
+    if (at.surface === 'table') return at.y === table.y &&
+      Math.abs(at.x-table.x) <= table.hw-.15 && Math.abs(at.z-table.z) <= table.hd-.15;
+    // Clear strip between table and hearth, away from cottage upgrades.
+    return at.surface === 'floor' && Math.abs(at.x) <= .7 && at.z >= -1.5 &&
+      at.z <= -.5 && at.y >= -.04 && at.y <= .05;
+  }
   if (at.surface === 'floor') return Math.abs(at.x) <= 2.65 && at.z >= -.12 &&
     at.z <= 2.9 && !(at.z > 2 && Math.abs(at.x) < 1.24) &&
     at.y >= -.025 && at.y <= .05;
@@ -58,18 +65,28 @@ function onCounter({x,y,z}) {
 function pose(o, at) {
   const [x,y,z] = o.home;
   o.mesh.position.set(o.origin.x + at.x-x, o.origin.y + at.y-y, o.origin.z + at.z-z);
-  o.mesh.rotation.y = at.turn * Math.PI / 6;
+  o.mesh.rotation.y = (o.ry || 0) + at.turn * Math.PI / 6;
   // Art preparation freezes room transforms. Refresh only the moved mesh.
   o.mesh.updateMatrix();
 }
 export function syncDisplay(c) {
+  if (c.tableSurface && !c.display) {
+    // Reuse the original pickups and IDs. No generated inventory or quest items.
+    c.display = new Map();
+    for (const o of c.loose || []) {
+      if (![4,5,6].some(i => o.id === c.id+'_i'+i) ||
+          !['x_cup','x_plate','f_bread','f_cheese','f_apple'].includes(o.item)) continue;
+      Object.assign(o,{movable:true, home:[o.x,o.y,o.z], origin:o.mesh.position.clone()});
+      c.display.set(o.mesh,o);
+    }
+  }
   c.display?.forEach(o => {
     const saved = S.world.displayPositions?.[o.id];
     const [x,y,z] = o.home;
-    Object.assign(o, o.movable && saved && supported(saved) ?
+    Object.assign(o, o.movable && saved && supported(saved,c.tableSurface) ?
       {x:saved.x,y:saved.y,z:saved.z,turn:saved.turn} : {x,y,z,turn:0});
     pose(o,o);
-    o.mesh.visible = !S.world.taken[o.id];
+    o.mesh.visible = !S.world.taken?.[o.id];
   });
 }
 
@@ -104,6 +121,7 @@ function surface(skip) {
   const [cx, cz, side, front, back] = c.cutaway;
   const eye = cam.position;
   const targets = [c.roomAsset];
+  if (c.tableSurface) targets.push(c.tableSurface.mesh);
   for (const o of c.loose || []) if (!o.gone && o.mesh?.visible) targets.push(o.mesh);
   for (const hit of ray.intersectObjects(targets, true)) {
     if (hit.object === skip || !hit.object.visible) continue;
@@ -122,7 +140,8 @@ export function startMove() {
   const o = pick();
   if (!drag && o?.movable && inRange(o) && !G.player.act) {
     drag = {o, turn:o.turn};
-    X.toast('Odda’s apple. Walk to carry, wheel to rotate. Green to place, release Z to return.');
+    if (o.kind === 'item') X.toast('Drag to clear table space or the floor by the hearth. Release Z to return.');
+    else X.toast('Odda’s apple. Walk to carry, wheel to rotate. Green to place, release Z to return.');
   }
   return true;
 }
@@ -144,14 +163,19 @@ function destination() {
   if (!aiming() || !G.input.precise || G.cell.display.get(o.mesh) !== o ||
       !o.mesh.visible || G.player.act) return;
   const hit = surface(o.mesh);
-  if (!hit || hit.object.parent !== o.mesh.parent || G.cell.display.has(hit.object)) return;
+  const table = G.cell.tableSurface;
+  if (!hit || G.cell.display.has(hit.object)) return;
   const {x,y,z} = hit.point;
-  const at = Math.abs(y-1.098) <= .002 ? {x,y:1.098,z,turn} : {x,y,z,turn,surface:'floor'};
-  if (!supported(at) || !inRange(at)) return;
-  if (at.surface && G.ents.some(e => !e.gone && Math.hypot(e.x-x,e.z-z) < (e.r || .35)+.11)) return;
-  const near = p => Math.hypot(p.x-x,p.z-z) < .22;
+  let at;
+  if (table && hit.object === table.mesh && Math.abs(y-table.y) < .002)
+    at = {x,y:table.y,z,turn,surface:'table'};
+  else if (hit.object.parent === G.cell.roomAsset)
+    at = !table && Math.abs(y-1.098) <= .002 ? {x,y:1.098,z,turn} : {x,y,z,turn,surface:'floor'};
+  if (!at || !supported(at,table) || !inRange(at)) return;
+  if (at.surface === 'floor' && G.ents.some(e => !e.gone && Math.hypot(e.x-x,e.z-z) < (e.r || .35)+.11)) return;
+  const near = p => Math.hypot(p.x-x,p.z-z) < (table ? .30 : .22);
   for (const p of G.cell.display.values()) if (p !== o && p.mesh.visible && near(p)) return;
-  if (G.cell.loose.some(p => !p.gone && near(p))) return;
+  if (G.cell.loose.some(p => p !== o && !p.gone && near(p))) return;
   return at;
 }
 export function endMove(drop=false) {
@@ -160,7 +184,7 @@ export function endMove(drop=false) {
   if (at) {
     (S.world.displayPositions ??= {})[o.id] = at;
     Object.assign(o,at);
-  } else if (drop) X.toast('No clear space in reach. Apple returned.');
+  } else if (drop) X.toast('No clear space in reach. Item returned.');
   pose(o,o);
   drag = null;
   G.focus = null;
@@ -206,12 +230,12 @@ export function displayInfo(o) {
   return { name:d.name, verb, red, sub:owner.name + ' · ' + d.wt + ' wt', val:d.val };
 }
 export function stockOnDisplay(e) {
-  if (!G.cell?.display || !G.cell.roomAsset.visible || S.opts.art === false) return [];
-  return [...G.cell.display.values()].filter(o => o.owner === e.key && !S.world.taken[o.id]);
+  if (!G.cell?.display || !G.cell.roomAsset?.visible || S.opts.art === false) return [];
+  return [...G.cell.display.values()].filter(o => o.kind === 'display' && o.owner === e.key && !S.world.taken[o.id]);
 }
 export function transferDisplay(o, merchant, stolen = false) {
   if (!G.cell?.display || G.cell.display.get(o.mesh) !== o || !o.mesh.visible ||
-      !G.cell.roomAsset.visible || S.opts.art === false || S.world.taken[o.id]) return false;
+      !G.cell.roomAsset?.visible || S.opts.art === false || S.world.taken[o.id]) return false;
   const d = ITEMS[o.item];
   if (!stolen) {
     if (!merchant || merchant !== seller(o)) return false;
@@ -235,13 +259,17 @@ export function useDisplay(commit) {
   if (drag) {
     const door = G.cell.exit, p = G.player;
     if (door && Math.hypot(p.x-door.x,p.z-door.z) < 1.15) {
+      const stock = drag.o.kind === 'display';
       endMove();
-      X.toast('Apple returned. Buy it or take it while sneaking before leaving.', 'warn');
+      if (!stock) X.toast('Item returned. Take it first to carry it outside.');
+      else X.toast('Apple returned. Buy it or take it while sneaking before leaving.', 'warn');
     }
     return true;
   }
   const o = G.focus?.ob;
-  if (o?.kind !== 'display' || pick() !== o || !inRange(o) || G.player.act) return true;
+  if (!o || pick() !== o || !inRange(o) || G.player.act) return true;
+  if (o.kind === 'item') return false; // Original pickup, ownership and crime handling.
+  if (o.kind !== 'display') return true;
   const stolen = !!G.player.sneak;
   if (transferDisplay(o, seller(o), stolen)) {
     G.player.act = { name:'pickup', t:0, dur:.32, hitU:2 };
