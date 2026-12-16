@@ -1,4 +1,16 @@
-# Character creation 06 · Face details
+# Character creation 07 · Complexion and face fitting
+
+![Age, texture, scar, facial hair and eye combinations](Features-07.jpg)
+
+[Angled views of Troll kin, Varr, Kobold and Grael](Profile-07.jpg)
+
+Choose Sculpt, then Complexion. All 16 peoples have four ages, five scars, four freckle patterns and four texture treatments alongside their original settings. Original keeps baked markings. Human facial hair can follow the original kit, clear the beard or add stubble, moustache, goatee, forked beard, full beard or sideburns. Dye also controls the new haircuts. Authored nonhuman facial hair stays on the source model.
+
+The version 1 save fields years, scar, specks, finish and whiskers default to zero. Generation draws them after the older identity choices. The same resident retains them across calamities. Both detail levels share the existing character draw. The largest sampled complexion added 1,226 triangles. The two new runtime modules total 7,460 bytes before compression. No new textures, room objects or pickups.
+
+The Varr mouth uses a continuous 32-segment strip fitted to the sculpted muzzle. Troll kin and Kobold eyes sit higher and slightly narrower. Both eyes now use a depth correction derived from the finished head at each lid column. The clearance test covers 584 mixed cases with 66,576 depth comparisons across the eye openings including the ends, and 96 Varr seam checks. These sample rest poses. Check speech, blinks, extreme sliders, hats and crowds on device before release.
+
+## Build 6 · Face details
 
 ![Four starting looks with the same eyes and hair](Features-06.jpg)
 
@@ -66,6 +78,7 @@ Start with a disposable [Build 16.19 checkout](https://github.com/Lingsch/games/
 python3 integrate.py "$GAME"
 node check.mjs "$GAME"
 node features.mjs "$GAME"
+node clearance.mjs "$GAME"
 node eyes.mjs "$GAME"
 node trades.mjs "$GAME"
 node wardrobe.mjs "$GAME"
@@ -75,7 +88,7 @@ node fit.mjs "$GAME"
 python3 browser_test.py "$GAME"
 ```
 
-The installer copies creation.js and studio.js plus adorn.js, wardrobe.js, trades.js, eyelids.js, features.js and lineage.js and patches charmodels.js, chars.js, screens.js, game.js, farland.js and farrav.js. It checks source anchors before writing. Review the diff before release. The last test requires Playwright with Chromium on PATH or CHROMIUM set to the executable. It uses an isolated browser and suppresses remote sync. The verified path used a local copy with character assets, no live accounts or cloud saves.
+The installer copies creation.js and studio.js plus adorn.js, wardrobe.js, trades.js, eyelids.js, features.js, faceSurface.js, complexion.js and lineage.js and patches charmodels.js, chars.js, screens.js, game.js, farland.js and farrav.js. It checks source anchors before writing. Review the diff before release. The last test requires Playwright with Chromium on PATH or CHROMIUM set to the executable. It uses an isolated browser and suppresses remote sync. The verified path used a local copy with character assets, no live accounts or cloud saves.
 
 ## Player flow
 
@@ -96,10 +109,10 @@ The installer copies creation.js and studio.js plus adorn.js, wardrobe.js, trade
 
 ## Art and verification
 
-The sculpt deforms the existing geometry and rest joints together, preserves the 15 main joints and fitted attachments, and leaves gameplay height and collision on their original settings. Eyes use 24 columns at full detail and 12 on the lighter path. The lid curves clip the iris, pupil and catchlight. The eye surface samples the underlying face mesh at nine points per eye. The old eye triangles are removed. Blink, sleep, talk, happy, hurt and angry events affect the new geometry. Mouth motion is a localized surface deformation, not speech synchronization.
+The sculpt deforms the existing geometry and rest joints together, preserves the 15 main joints and fitted attachments, and leaves gameplay height and collision on their original settings. Eyes use 24 columns at full detail and 12 on the lighter path. The lid curves clip the iris, pupil and catchlight. The initial depth estimate is corrected against the sculpted surface along each column. The old eye triangles are removed. Blink, sleep, talk, happy, hurt and angry events affect the new geometry. Mouth motion is a localized surface deformation, not speech synchronization.
 
 creation.placements.json records both fitted eye positions and radii for each reference variant in metres, before the character scale. Coordinates are rest-space measurements, with Z at the original front surface. The human variant key resolves to the existing modular body. The attachment manifest is separate from the room schema because no new cell fixtures, pickups or independent world objects are created. No existing artwork needs a placement retrofit for this change. Run check.mjs with --write only when intentionally resurveying changed assets.
 
-eyes.mjs compares the projected contours after normalizing for width and position. It checks the center of each eye from the front on all four options for both detail levels. The automated checks cover 73 choices at each detail setting, finite geometry, rig transforms, extreme settings, expression reset and camera math. fit.mjs checks the control response and central pupil visibility on the 16 default forms. Some peripheral rays meet the existing brows or snout first, especially on Troll kin and Kobolds. Inspect profiles at extreme values, near-camera clipping, and equipment on tall and short characters. Chromium tested a new Kobold, customization, narrow layout, save and reload. This does not establish a handheld performance or visual quality rating.
+eyes.mjs compares the projected contours after normalizing for width and position. It checks the center of each eye from the front on all four options for both detail levels. The automated checks cover 73 choices at each detail setting, finite geometry, rig transforms, extreme settings, expression reset and camera math. fit.mjs checks the control response and central pupil visibility on the 16 default forms. The rectangular ray grid extends beyond several lid contours. See clearance.mjs for samples inside the actual lids. Inspect profiles at extreme values, near-camera clipping, and equipment on tall and short characters. Chromium tested a new Kobold, customization, narrow layout, save and reload. This does not establish a handheld performance or visual quality rating.
 
 **Pending decisions.** Twelve races still need gameplay definitions if they are to have unique rules. Variants currently retain their authored clothing and accessories. Handwritten NPCs retain their authored designs. Check overlapping accessories, especially caps, horns, wings and large crests. Test device frame rates, texture and mesh loading, mounted and seated poses, and dialogue framing on representative devices before deployment.

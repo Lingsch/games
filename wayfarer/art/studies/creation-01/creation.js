@@ -1,3 +1,5 @@
+import {paint,silver} from './complexion.js'
+import {faceSurface,fitLids,varrLip} from './faceSurface.js'
 import {fitFeatures} from './features.js'
 import {cuts,lens} from './eyelids.js'
 import {dress} from './wardrobe.js'
@@ -65,7 +67,7 @@ export function sockets(T){
   return {side,joint,x:(lo[0]+hi[0])/2,y:(lo[1]+hi[1])/2,z:hi[2],w:(hi[0]-lo[0])/2,h:(hi[1]-lo[1])/2,d:hi[2]-lo[2]}
  })
 }
-export function sculpt(T,o,lite){
+export function sculpt(T,o,lite,skin,originalHair){
  const form=forms.find(f=>f.k===o.form),eyes=sockets(T),eyeY=(eyes[0].y+eyes[1].y)*.5
  const unit=eyes[1].h,features=new Set(),head=new Set(['head'])
  for(const n in T.joints){
@@ -95,7 +97,7 @@ export function sculpt(T,o,lite){
   }
   if(form.part==='cheek')x*=1+.042*o.trait*cheek
   if(form.part==='ridge')z+=unit*.119*o.trait*Math.exp(-(((y-eyeY)/unit-1.09)**2)*2)*clamp(z/.21,0,1)
-  return [x*skull*(1+(chin-1)*lower),offset.y+(y-offset.y)*skull,z*skull*depth]
+  return [x*skull*(1+(chin-1+[0,.035,-.012,.021,.052][o.years])*lower),offset.y+(y-offset.y)*skull,z*skull*depth]
  }
  const joints={}
  for(const [n,j] of Object.entries(T.joints))joints[n]={...j,w:j.w.clone().set(...warp(n,j.w.x,j.w.y,j.w.z))}
@@ -132,7 +134,13 @@ export function sculpt(T,o,lite){
   P.push(...warp(n,x,y,z));N.push(nx/sx/len,ny/sy/len,nz/sz/len)
   C.push(r,g,b);J.push(ji);cw.push(T.cw[i]||0);source.push(i)
  }
+ let lipColor
  for(let i=0;i<T.J.length;i++){
+  if(o.form==='07-varr'&&i%3===0&&T.jn[T.J[i]]==='head'&&varrLip(T.P,i,eyeY)){
+   lipColor??=Array.from(T.C.slice(3*i,3*i+3))
+   i+=2
+   continue
+  }
   if(isEye(T.jn[T.J[i]]))continue
   const k=i*3
   // The human brows are straight bars with vertices only at the ends.
@@ -148,16 +156,44 @@ export function sculpt(T,o,lite){
   add(T.J[i],T.P[k],T.P[k+1],T.P[k+2],T.N[k],T.N[k+1],T.N[k+2],T.C[k],T.C[k+1],T.C[k+2],i)
  }
  const ornament=J.length
+ const faceY=warp('head',0,eyeY,0)[1],front=faceSurface(P,J,T.jn,ornament,faceY)
+ // Surfaces added here already use the actor's sculpted coordinates.
+ function direct(x,y,z,col,moving=false){
+  const i=J.length
+  if(moving){
+   const u=x/unit,v=(y-faceY)/unit
+   mouth.push([i,Math.exp(-((v+1.68)**2)*3.1-u*u*.68),u])
+  }
+  P.push(x,y,z);N.push(0,0,1);C.push(...col);J.push(T.jn.indexOf('head'));cw.push(0);source.push(-1)
+ }
+ if(lipColor){
+  const length=.049*[1,1.21,.82,1.08,1.03,1.06][o.mouthShape]
+  let prior
+  for(let j=-16;j<=16;j++){
+   const t=j/16
+   const curve=[.007,.01,.003,.019,0,.007][o.mouthShape]+[0,.009,-.008,.004][o.mood]
+   const [x,y]=warp('head',t*length,eyeY-.122+curve*t*t+(o.mouthShape===5?.012*t:0),.31)
+   const pair=[-.004,.004].map(d=>[x,y+d,front(x,y+d)+.004])
+   if(prior)for(const p of [prior[0],pair[0],pair[1],prior[0],pair[1],prior[1]])direct(...p,lipColor,true)
+   prior=pair
+  }
+ }
+ const hair=silver(dyes[o.dye],o.years)
+ paint(o,{front,direct,C,faceY,skull,lite,skin,hair})
  dress(T,o,lite,add)
  adorn(T,o,eyes,lite,add)
  const first=J.length
- for(const e of eyes)lens(T,e,form,o,lite,glow[o.ruin]||irisColors[o.iris]||form.iris,o.pupil?shapes[o.pupil].toLowerCase():form.pupil,(...points)=>{
+ for(const e of eyes){
+  const begin=J.length
+  lens(T,e,form,o,lite,glow[o.ruin]||irisColors[o.iris]||form.iris,o.pupil?shapes[o.pupil].toLowerCase():form.pupil,(...points)=>{
   for(const p of points)add(T.jn.indexOf(e.joint),...p,-1)
- })
+  })
+  fitLids(P,begin,J.length,lite,front)
+ }
  const scale=form.scale*(1+o.height*.037)
  return {...T,P:Float32Array.from(P),N:Float32Array.from(N),C:Float32Array.from(C),J:Uint8Array.from(J),cw:Float32Array.from(cw),joints,
    pid:Uint16Array.from(source,i=>T.pid[i]??0),vrole:Int8Array.from(source,i=>T.vrole[i]??-1),
-   creation:{bearing:o.bearing,hair:o.cut>1?dyes[o.dye]:null,ornament,ruin:o.ruin,first,scale,mouth,headY:joints.head.w.y,eyeY:warp('head',0,eyeY,0)[1],unit,form:form.k,eyes,mood:o.mood}}
+   creation:{bearing:o.bearing,hair:o.cut>1?hair:silver(originalHair,o.years),ornament,ruin:o.ruin,first,scale,mouth,headY:joints.head.w.y,eyeY:warp('head',0,eyeY,0)[1],unit,form:form.k,eyes,mood:o.mood}}
 }
 
 // Limit the animation update to the new eye geometry. Work in the rest frame so

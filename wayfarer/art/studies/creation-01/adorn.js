@@ -1,3 +1,4 @@
+import {silver} from './complexion.js'
 import {Vector3 as V,CatmullRomCurve3} from './three.js'
 export const dyes=[0x63351e,0x241e31,0xeac379,0xb04823,0xd2dae3,0x713759,0x275574,0x43593e]
 const accents=[0x31bbc1,0xe8a439,0xe55b44,0x504b96,0x74ab45,0xffefd1,0xd56395,0x282339]
@@ -6,7 +7,7 @@ export const stain=[0,0x365266,0xac6d19,0x365933,0x402735,0x553377]
 const rgb=h=>[h>>16,(h>>8)&255,h&255].map(v=>v/255)
 export function adorn(T,o,eyes,lite,emit){
  const head=T.jn.indexOf('head'),back=T.jn.indexOf('spine'),y=eyes[1].y
- const r=Math.max(.19,Math.min(.36,eyes[1].z*.98)),a=accents[o.accent],hair=dyes[o.dye]
+ const r=Math.max(.19,Math.min(.36,eyes[1].z*.98)),a=accents[o.accent],hair=silver(dyes[o.dye],o.years)
  // Sweep tapered strands along rest-space splines with parallel transported rings.
  function strand(col,width,path,j=head){
   const curve=new CatmullRomCurve3(path.map(([u,v,w])=>new V(u*r,y+v*r,w*r)))

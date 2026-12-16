@@ -16,8 +16,8 @@ export function portraitFor(L,gear={}){
   if(f.inGame==='human'){
     const covered=gear.helm?.type||gear.head?.type||L.hat
     if(covered)o.cut=0
-    const kit=humanFor({...L,people:'human',creation:o},gear)
-    return kit?bindFace(sculpt(kit,o,useLite())):null
+    const kit=humanFor({...L,beard:o.whiskers?0:L.beard,people:'human',creation:o},gear)
+    return kit?bindFace(sculpt(kit,o,useLite(),L.skin,L.hair)):null
   }
   const m=f.models.find(v=>v.f===o.variant)
   const path=useLite()&&m.lite?m.lite:m.f
@@ -114,5 +114,5 @@ X.newPeopleLoaded =""")
 patch('farland','seed: L.gx * 31','resident:[L,i], seed: L.gx * 31')
 patch('farland','seed: L.gx * 13 + L.gy * 7 + 50','resident:[L,100+k], seed: L.gx * 13 + L.gy * 7 + 50')
 patch('farrav','seed: 99 + L.gx','resident:[L,"envoy",k], seed: 99 + L.gx')
-for f in ['creation','studio','adorn','lineage','wardrobe','trades','eyelids','features']:files[f]=Path(f+'.js').read_text()
+for f in ['creation','studio','adorn','lineage','wardrobe','trades','eyelids','features','faceSurface','complexion']:files[f]=Path(f+'.js').read_text()
 for f,s in files.items():(root/(f+'.js')).write_text(s)

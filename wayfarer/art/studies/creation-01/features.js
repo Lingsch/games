@@ -1,6 +1,6 @@
 // Measurements are millimetres relative to the original eye line, before scaling.
 // Brow height, nose depth below eye, nose half width, mouth drop, mouth half width.
-const anchors=[
+export const anchors=[
  [91,64,25,133,50],[113,47,56,113,107],[78,52,96,103,78],[92,44,60,153,87],
  [78,54,126,164,155],[94,42,29,116,69],[88,69,52,119,51],[77,60,20,127,46],
  [62,44,54,95,63],[78,63,19,125,52],[67,46,32,107,85],[67,36,87,117,114],

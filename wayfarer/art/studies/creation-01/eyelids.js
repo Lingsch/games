@@ -68,8 +68,8 @@ function surface(T,e,w,cx){
 }
 export function lens(T,e,form,o,lite,iris,shape,emit){
  const [name,width,rise,a,b,c,d,f,g,radius,tension]=form.cuts[o.cutEye]
- const race=parseInt(form.k),s=e.side,w=e.w*width*(1+.055*o.size)
- const cx=e.x+s*e.w*(.066*o.spacing+(race===5?.12:0)),z=surface(T,e,w,cx)
+ const race=parseInt(form.k),s=e.side,w=e.w*width*(1+.055*o.size)*(race===5?.85:race===12?.88:1)
+ const cx=e.x+s*e.w*(.066*o.spacing+(race===5?.26:race===12?.08:0)),z=surface(T,e,w,cx)
  const top=[0,a,b,c,rise],bottom=[0,-d,-f,-g,rise]
  const slope=.066*o.angle+[0,.024,.123,-.08][o.mood],squash=[1,1.045,.83,.91][o.mood]
  // Different corner anatomy also changes the silhouette independently of size.
@@ -102,7 +102,7 @@ export function lens(T,e,form,o,lite,iris,shape,emit){
  function point(x,y,offset,col){
   const slopeZ=(z(x+.04)-z(x-.04))/.08
   const nx=.24*x-slopeZ,ny=.26*y,l=Math.hypot(nx,ny,1)
-  return [cx+x*w,e.y+w*y,z(x)+w*(.188-.115*x*x-.13*y*y+offset+((race===13||race===15)?.07-.32*y:0)),nx/l,ny/l,1/l,...col]
+  return [cx+x*w,e.y+w*y+e.h*(race===5?.19:race===12?.38:0),z(x)+w*(.188-.115*x*x-.13*y*y+offset+((race===13||race===15)?.07-.32*y:0)),nx/l,ny/l,1/l,...col]
  }
  // Each column is clipped between the lids, including the iris and pupil.
  function strip(left,right,n,limits,colors,offset=0){
