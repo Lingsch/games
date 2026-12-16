@@ -1,0 +1,848 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "room",
+  "cell": "in_houseF",
+  "anchor": "houseF",
+  "objects": [
+    {
+      "id": "entry_leaf",
+      "node": "entry_leaf",
+      "asset": "building.door",
+      "kind": "fixture",
+      "owner": "tobin",
+      "material": "wood",
+      "actions": [
+        "open"
+      ],
+      "position_m": [
+        -0.77,
+        0.0,
+        3.246
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "hinge",
+      "bounds": {
+        "center_m": [
+          0.77,
+          1.12,
+          -0.081731
+        ],
+        "size_m": [
+          1.568,
+          2.24,
+          0.285461
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "in_houseF.exit"
+      },
+      "notes": "Local +Y, 0 to 90 degrees inward. Keep 1.6 m clear. Current game uses the exit trigger."
+    },
+    {
+      "id": "threshold",
+      "node": "threshold",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "tobin",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.008,
+        2.882
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          0.0
+        ],
+        "size_m": [
+          1.979,
+          0.033,
+          1.247
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        0.0
+      ]
+    },
+    {
+      "id": "supper_rug",
+      "node": "supper_rug",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "tobin",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.409,
+        0.008,
+        0.418
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          0.0
+        ],
+        "size_m": [
+          3.424,
+          0.033,
+          1.911
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        0.0
+      ]
+    },
+    {
+      "id": "bed_runner",
+      "node": "bed_runner",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "tobin",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.01,
+        0.008,
+        -1.517
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          0.0
+        ],
+        "size_m": [
+          0.972,
+          0.033,
+          2.847
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        0.0
+      ]
+    },
+    {
+      "id": "left_lamp",
+      "node": "left_lamp",
+      "asset": "decor.lamp",
+      "kind": "fixture",
+      "owner": "tobin",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.505,
+        2.165,
+        -2.904
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          0.0
+        ],
+        "size_m": [
+          0.33528,
+          0.65,
+          0.33528
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep luminous glass with frame."
+    },
+    {
+      "id": "right_lamp",
+      "node": "right_lamp",
+      "asset": "decor.lamp",
+      "kind": "fixture",
+      "owner": "tobin",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.505,
+        2.165,
+        -2.904
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          0.0
+        ],
+        "size_m": [
+          0.33528,
+          0.65,
+          0.33528
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep luminous glass with frame."
+    },
+    {
+      "id": "bed_weaving",
+      "node": "bed_weaving",
+      "asset": "textile.wall_hanging",
+      "kind": "loose",
+      "owner": "tobin",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.1,
+        1.328,
+        -3.141351
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.721,
+          0.0
+        ],
+        "size_m": [
+          1.237,
+          1.442,
+          0.132299
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.721,
+        0.0
+      ]
+    },
+    {
+      "id": "low_shelf",
+      "node": "low_shelf",
+      "asset": "decor.shelf",
+      "kind": "fixture",
+      "owner": "tobin",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.925,
+        1.167,
+        -3.22
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.12475,
+          0.0
+        ],
+        "size_m": [
+          1.33,
+          0.2495,
+          0.394
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "low_shelf_spool_1",
+      "node": "low_shelf_spool_1",
+      "asset": "textile.spool",
+      "kind": "loose",
+      "owner": "tobin",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.435,
+        1.417,
+        -3.19
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.147,
+          0.0
+        ],
+        "size_m": [
+          0.208,
+          0.294,
+          0.208
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.147,
+        0.0
+      ],
+      "support": "low_shelf"
+    },
+    {
+      "id": "low_shelf_spool_2",
+      "node": "low_shelf_spool_2",
+      "asset": "textile.spool",
+      "kind": "loose",
+      "owner": "tobin",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.68,
+        1.417,
+        -3.19
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.147,
+          0.0
+        ],
+        "size_m": [
+          0.208,
+          0.294,
+          0.208
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.147,
+        0.0
+      ],
+      "support": "low_shelf"
+    },
+    {
+      "id": "low_shelf_spool_3",
+      "node": "low_shelf_spool_3",
+      "asset": "textile.spool",
+      "kind": "loose",
+      "owner": "tobin",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.925,
+        1.417,
+        -3.19
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.147,
+          0.0
+        ],
+        "size_m": [
+          0.208,
+          0.294,
+          0.208
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.147,
+        0.0
+      ],
+      "support": "low_shelf"
+    },
+    {
+      "id": "low_shelf_spool_4",
+      "node": "low_shelf_spool_4",
+      "asset": "textile.spool",
+      "kind": "loose",
+      "owner": "tobin",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.17,
+        1.417,
+        -3.19
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.147,
+          0.0
+        ],
+        "size_m": [
+          0.208,
+          0.294,
+          0.208
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.147,
+        0.0
+      ],
+      "support": "low_shelf"
+    },
+    {
+      "id": "low_shelf_spool_5",
+      "node": "low_shelf_spool_5",
+      "asset": "textile.spool",
+      "kind": "loose",
+      "owner": "tobin",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.415,
+        1.417,
+        -3.19
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.147,
+          0.0
+        ],
+        "size_m": [
+          0.208,
+          0.294,
+          0.208
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.147,
+        0.0
+      ],
+      "support": "low_shelf"
+    },
+    {
+      "id": "high_shelf",
+      "node": "high_shelf",
+      "asset": "decor.shelf",
+      "kind": "fixture",
+      "owner": "tobin",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.925,
+        1.727,
+        -3.22
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.12475,
+          0.0
+        ],
+        "size_m": [
+          1.33,
+          0.2495,
+          0.394
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "high_shelf_spool_1",
+      "node": "high_shelf_spool_1",
+      "asset": "textile.spool",
+      "kind": "loose",
+      "owner": "tobin",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.435,
+        1.977,
+        -3.19
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.147,
+          0.0
+        ],
+        "size_m": [
+          0.208,
+          0.294,
+          0.208
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.147,
+        0.0
+      ],
+      "support": "high_shelf"
+    },
+    {
+      "id": "high_shelf_spool_2",
+      "node": "high_shelf_spool_2",
+      "asset": "textile.spool",
+      "kind": "loose",
+      "owner": "tobin",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.68,
+        1.977,
+        -3.19
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.147,
+          0.0
+        ],
+        "size_m": [
+          0.208,
+          0.294,
+          0.208
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.147,
+        0.0
+      ],
+      "support": "high_shelf"
+    },
+    {
+      "id": "high_shelf_spool_3",
+      "node": "high_shelf_spool_3",
+      "asset": "textile.spool",
+      "kind": "loose",
+      "owner": "tobin",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.925,
+        1.977,
+        -3.19
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.147,
+          0.0
+        ],
+        "size_m": [
+          0.208,
+          0.294,
+          0.208
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.147,
+        0.0
+      ],
+      "support": "high_shelf"
+    },
+    {
+      "id": "high_shelf_spool_4",
+      "node": "high_shelf_spool_4",
+      "asset": "textile.spool",
+      "kind": "loose",
+      "owner": "tobin",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.17,
+        1.977,
+        -3.19
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.147,
+          0.0
+        ],
+        "size_m": [
+          0.208,
+          0.294,
+          0.208
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.147,
+        0.0
+      ],
+      "support": "high_shelf"
+    },
+    {
+      "id": "high_shelf_spool_5",
+      "node": "high_shelf_spool_5",
+      "asset": "textile.spool",
+      "kind": "loose",
+      "owner": "tobin",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.415,
+        1.977,
+        -3.19
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.147,
+          0.0
+        ],
+        "size_m": [
+          0.208,
+          0.294,
+          0.208
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.147,
+        0.0
+      ],
+      "support": "high_shelf"
+    }
+  ]
+}

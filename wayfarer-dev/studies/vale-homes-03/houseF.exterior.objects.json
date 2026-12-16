@@ -1,0 +1,406 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "cell": "vale",
+  "anchor": "houseF",
+  "objects": [
+    {
+      "id": "warp_frame",
+      "node": "warp_frame",
+      "asset": "textile.warp_frame",
+      "kind": "fixture",
+      "owner": "tobin",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.21,
+        0.1155,
+        4.41
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          1.18675,
+          0.0
+        ],
+        "size_m": [
+          1.764,
+          2.3735,
+          0.342
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "marketfronts.js houseF fronts[0]"
+      }
+    },
+    {
+      "id": "gate_lamp",
+      "node": "gate_lamp",
+      "asset": "decor.lamp",
+      "kind": "fixture",
+      "owner": "tobin",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.48,
+        2.49,
+        4.41
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          0.0
+        ],
+        "size_m": [
+          0.3937,
+          0.65,
+          0.3937
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "warp_frame",
+      "notes": "Keep luminous glass with frame. Toggle the matching street light with its frontage."
+    },
+    {
+      "id": "porch_weaving",
+      "node": "porch_weaving",
+      "asset": "textile.wall_hanging",
+      "kind": "loose",
+      "owner": "tobin",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.21,
+        0.723,
+        4.489649
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.756,
+          0.0
+        ],
+        "size_m": [
+          1.207,
+          1.512,
+          0.132298
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.756,
+        0.0
+      ],
+      "support": "warp_frame"
+    },
+    {
+      "id": "thread_stand",
+      "node": "thread_stand",
+      "asset": "textile.stand",
+      "kind": "fixture",
+      "owner": "tobin",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.232,
+        0.121,
+        4.41
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.4425,
+          0.0
+        ],
+        "size_m": [
+          1.48,
+          0.885,
+          0.61
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "marketfronts.js houseF fronts[1]"
+      }
+    },
+    {
+      "id": "porch_spool_1",
+      "node": "porch_spool_1",
+      "asset": "textile.spool",
+      "kind": "loose",
+      "owner": "tobin",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.69,
+        1.006,
+        4.41
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.147,
+          0.0
+        ],
+        "size_m": [
+          0.208,
+          0.294,
+          0.208
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.147,
+        0.0
+      ],
+      "support": "thread_stand"
+    },
+    {
+      "id": "porch_spool_2",
+      "node": "porch_spool_2",
+      "asset": "textile.spool",
+      "kind": "loose",
+      "owner": "tobin",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.961,
+        1.006,
+        4.41
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.147,
+          0.0
+        ],
+        "size_m": [
+          0.208,
+          0.294,
+          0.208
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.147,
+        0.0
+      ],
+      "support": "thread_stand"
+    },
+    {
+      "id": "porch_spool_3",
+      "node": "porch_spool_3",
+      "asset": "textile.spool",
+      "kind": "loose",
+      "owner": "tobin",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.232,
+        1.006,
+        4.41
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.147,
+          0.0
+        ],
+        "size_m": [
+          0.208,
+          0.294,
+          0.208
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.147,
+        0.0
+      ],
+      "support": "thread_stand"
+    },
+    {
+      "id": "porch_spool_4",
+      "node": "porch_spool_4",
+      "asset": "textile.spool",
+      "kind": "loose",
+      "owner": "tobin",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.503,
+        1.006,
+        4.41
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.147,
+          0.0
+        ],
+        "size_m": [
+          0.208,
+          0.294,
+          0.208
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.147,
+        0.0
+      ],
+      "support": "thread_stand"
+    },
+    {
+      "id": "porch_spool_5",
+      "node": "porch_spool_5",
+      "asset": "textile.spool",
+      "kind": "loose",
+      "owner": "tobin",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.774,
+        1.006,
+        4.41
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.147,
+          0.0
+        ],
+        "size_m": [
+          0.208,
+          0.294,
+          0.208
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.147,
+        0.0
+      ],
+      "support": "thread_stand"
+    }
+  ]
+}

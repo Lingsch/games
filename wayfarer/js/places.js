@@ -478,7 +478,7 @@ export function buildInterior(key) {
   }
   const b = BUILDINGS[key], kind = ROOMS[b.kind] ? b.kind : 'house', R = ROOMS[kind], c = newCell('in_' + key, b.name), w = R.w, d = R.d, ow = b.owner, rng = mulberry32(strSeed(key)); c.gb = new GB(); room(c, w, d, R); c.owner = ow; c.b = b; c.kind = kind;
   // Modelled interiors keep their interactive furniture in a separate batch.
-  if (['watch', 'temple', 'bank', 'registrar', 'tanner', 'hobb', 'houseB', 'houseB2', 'houseC', 'houseD', 'wenlock', 'houseE'].includes(key)) {
+  if (['watch', 'temple', 'bank', 'registrar', 'tanner', 'hobb', 'houseB', 'houseB2', 'houseC', 'houseD', 'wenlock', 'houseE', 'houseF', 'wallside'].includes(key)) {
     c.roomBase = c.gb.mesh(M.worldIn);
     c.group.add(c.roomBase);
     c.gb = new GB();

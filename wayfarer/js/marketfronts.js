@@ -5,9 +5,10 @@ import * as THREE from './three.js';
 const tiles = {"inn": [0, 7.01], "temple": [1, 9.13], "bank": [2, 6.7], "store": [3, 6.6], "smithy": [4, 6.13], "watch": [5, 6.12], "registrar": [6, 6.03], "tanner": [7, 6.33], "hobb": [8, 5.98]};
 const homes = {houseB:[0,5.27], houseB2:[1,3.89], houseC:[2,4.07]};
 const homes2 = {houseD:[0,4], wenlock:[1,4.17], houseE:[2,4.96]};
+const homes3 = {houseF:[0,4.41], wallside:[1,4.41]};
 const sheets = {};
 function shadow(key) {
-  const sheet = homes2[key] ? 'homes2' : homes[key] ? 'homes' : 'contact';
+  const sheet = homes3[key] ? 'homes3' : homes2[key] ? 'homes2' : homes[key] ? 'homes' : 'contact';
   let contact = sheets[sheet];
   if (!contact) {
     const url = new URL('../art/halwick/'+sheet+'.png',import.meta.url).href;
@@ -15,7 +16,7 @@ function shadow(key) {
     contact = sheets[sheet] = new THREE.MeshBasicMaterial({ alphaMap:map, color:0x17122b,
       transparent:true, visible:false, opacity:.85, depthWrite:false });
   }
-  const [i,z] = homes2[key] || homes[key] || tiles[key];
+  const [i,z] = homes3[key] || homes2[key] || homes[key] || tiles[key];
   const geo = new THREE.PlaneGeometry(13,6).rotateX(-Math.PI/2);
   const uv = geo.attributes.uv;
   for (let n=0; n<uv.count; n++)
@@ -27,6 +28,8 @@ function shadow(key) {
 
 // Solid parts of the market displays. Leave the doorway free.
 const fronts = {
+  houseF:[[-3.09,-1.33,4.24,4.58],[1.49,2.98,4.1,4.72]],
+  wallside:[[-3.01,-1.45,4.01,4.81],[1.43,3.03,4.03,4.79]],
   houseD:[[-2.36,-1.5,3.59,4.32],[1.21,2.36,3.59,4.32]],
   wenlock:[[-3.09,-2.29,3.78,4.57],[2,3.38,3.89,4.46]],
   houseE:[[-3.28,-1.42,4.83,5.08],[1.42,3.12,4.55,5.36]],
@@ -46,6 +49,7 @@ const fronts = {
 // Centers just outside the glass in building-local coordinates.
 // Share the existing night fade and three-light limit with the street lamps.
 const glass = {
+  houseF:[[-1.48,2.71,4.41]], wallside:[[-1.596,2,4.41]],
   houseD:[[1.348,1.76,4.006]], wenlock:[[-2.69,2.82,4.173],[2.69,2.82,4.173]], houseE:[[-1.521,2.69,4.954]],
   houseB:[[-1.437,1.88,5.257]], houseB2:[[1.406,1.88,4.097]], houseC:[[1.315,1.88,4.097]],
   inn:[[-1.46,2.53,7.09],[1.46,2.53,7.09]],
@@ -63,7 +67,7 @@ export function marketFront(parent) {
     const dx = (l+r)/2, dz = (a+f)/2;
     return cell.col.add({ x: x+dx*c+dz*s, z: z-dx*s+dz*c, yaw, hw:(r-l)/2, hd:(f-a)/2, low:true, off:true });
   });
-  const strength = {houseD:.42, wenlock:.57, houseE:.44, houseB:.42, houseB2:.39, houseC:.41, inn:.49, store:.43, temple:.68, smithy:.78, watch:.8, hobb:.86}[b.key];
+  const strength = {houseF:.47, wallside:.45, houseD:.42, wenlock:.57, houseE:.44, houseB:.42, houseB2:.39, houseC:.41, inn:.49, store:.43, temple:.68, smithy:.78, watch:.8, hobb:.86}[b.key];
   const lamps=(glass[b.key] || []).map(([dx,dy,dz])=>({
     x:x+dx*c+dz*s, y:holder.position.y+dy, z:z-dx*s+dz*c, strength, on:false
   }));

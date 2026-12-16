@@ -1,0 +1,262 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "cell": "vale",
+  "anchor": "wallside",
+  "objects": [
+    {
+      "id": "garden_seat",
+      "node": "garden_seat",
+      "asset": "garden.bench",
+      "kind": "furniture",
+      "owner": "inherit",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.23,
+        0.1175,
+        4.41
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.82675,
+          0.0
+        ],
+        "size_m": [
+          1.56,
+          1.6535,
+          0.793
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "marketfronts.js wallside fronts[0]"
+      }
+    },
+    {
+      "id": "gate_lamp",
+      "node": "gate_lamp",
+      "asset": "decor.lamp",
+      "kind": "fixture",
+      "owner": "inherit",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.596,
+        1.776,
+        4.41
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          0.0
+        ],
+        "size_m": [
+          0.3937,
+          0.65,
+          0.3937
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "garden_seat",
+      "notes": "Keep luminous glass with frame. Toggle the matching street light with its frontage."
+    },
+    {
+      "id": "east_plinth",
+      "node": "east_plinth",
+      "asset": "garden.plinth",
+      "kind": "fixture",
+      "owner": "inherit",
+      "material": "stone",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.812,
+        0.1235,
+        4.463252
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.216,
+          0.0
+        ],
+        "size_m": [
+          0.768,
+          0.432,
+          0.863505
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "marketfronts.js wallside fronts[1] 0"
+      }
+    },
+    {
+      "id": "east_plinth_flowers",
+      "node": "east_plinth_flowers",
+      "asset": "garden.planter",
+      "kind": "loose",
+      "owner": "inherit",
+      "material": "ceramic",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.830897,
+        0.556,
+        4.41
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.503215,
+          0.0
+        ],
+        "size_m": [
+          0.720206,
+          1.00643,
+          0.727786
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.503215,
+        0.0
+      ],
+      "support": "east_plinth"
+    },
+    {
+      "id": "outer_plinth",
+      "node": "outer_plinth",
+      "asset": "garden.plinth",
+      "kind": "fixture",
+      "owner": "inherit",
+      "material": "stone",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.644,
+        0.1235,
+        4.463252
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.216,
+          0.0
+        ],
+        "size_m": [
+          0.768,
+          0.432,
+          0.863505
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "marketfronts.js wallside fronts[1] 1"
+      }
+    },
+    {
+      "id": "outer_plinth_flowers",
+      "node": "outer_plinth_flowers",
+      "asset": "garden.planter",
+      "kind": "loose",
+      "owner": "inherit",
+      "material": "ceramic",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.662897,
+        0.556,
+        4.41
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.594715,
+          0.0
+        ],
+        "size_m": [
+          0.720206,
+          1.18943,
+          0.727786
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.594715,
+        0.0
+      ],
+      "support": "outer_plinth"
+    }
+  ]
+}

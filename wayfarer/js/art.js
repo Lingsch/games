@@ -208,6 +208,8 @@ X.artTest = { SLOTS, FILES, REACH, SKIPPED, PLACED, tris, decide, artOn,
 
 // Model, camera cutaway bounds and wall inset in metres.
 const interiors = {
+  in_houseF: ['interiors/Weaver.glb', 3.6, 3.1, 3.56, 3.03, 3.02],
+  in_wallside: ['interiors/Wallside.glb', 3.6, 3.1, 3.56, 3.03, 3.02],
   in_inn:   ['inn/Wrong-Cat-Room.glb', 6.55, 5.0, 6.45, 4.87, 4.93],
   in_smithy: ['interiors/Coalhand.glb', 4.1, 3.6, 4.04, 3.52, 3.46],
   in_registrar: ['interiors/Registrar.glb', 4.6, 3.6, 4.56, 3.52, 3.45],
