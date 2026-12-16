@@ -6,6 +6,10 @@
 
 ## Current status
 
+December 16, 2026 CT. [Verified Script Hub fc89783](https://github.com/Lingsch/games/tree/fc897832c1cf991523c6d0a20aeabbee968290b0/wayfarer-script). Retests of changes only. H07 at 7% closed with eight final edits. H08 at 30% has 41 replacements for retest. S01 at 15% has 14 replacements totalling 457 words. Keep the 86-paragraph S01 set intact for the next report. Latest changes untested. First report coverage limits still apply. No runtime changes.
+
+### First reports
+
 December 16, 2026 CT. [Verified Script Hub f577399](https://github.com/Lingsch/games/tree/f57739906ac88d2f9546df70bef50d75edd0b3ff/wayfarer-script). Revised only the reported spans in H07 (42%, 96 entries), H08 (59%, 126) and S01 (41%, 86). Changes-only Word files await retest. No post-edit scores. Two 50-page PDFs ended partway through H07-218 and S01-205. Preserve unreported endings and all human-rated text. No changes on main.
 
 ### First delivery
@@ -1103,5 +1107,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-15 | Verified [Script Hub e0bddf6](https://github.com/Lingsch/games/tree/e0bddf6b133ba08ddbeaa7a6b7502904d8700b3a/wayfarer-script). Halwick 05, Little Hollin 02 and Halwick 06 indexed. Three separate 5,000-word review samples prepared. | Writing reviews reported spans. Gameplay evaluates stable apple identity and selects scripts for integration. |
 | 2026-12-16 | Closed H06. Verified 24,327 new words in H07, H08 and S01 on Script Hub 167c531. | Writing awaits review. Gameplay owns integration. |
 | 2026-12-16 | Verified f577399. Matched reported text and revised 308 passages. | Writing to review changes-only retests. Gameplay integration pending. |
+| 2026-12-16 | Verified fc89783. Updated 63 passages after retesting. | H07 closed. Writing reviews H08 and S01 next. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
