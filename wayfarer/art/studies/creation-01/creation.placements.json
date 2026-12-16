@@ -1,0 +1,2564 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "scope": "character attachments",
+  "space": "unscaled rig rest space, Y up, metres",
+  "objects": [],
+  "placements": [
+    {
+      "form": "01-courier",
+      "variant": "01-courier/Wayfarer-Art-Courier-01.glb",
+      "scale": 1,
+      "control": "Cheekbones",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.099997,
+            1.402,
+            0.266009
+          ],
+          "radii": [
+            0.066008,
+            0.07881
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.099997,
+            1.402,
+            0.255919
+          ],
+          "radii": [
+            0.066008,
+            0.07881
+          ]
+        }
+      ],
+      "triangles": 7886
+    },
+    {
+      "form": "02-axolotl",
+      "variant": "02-axolotl/Wayfarer-Art-Pearl-02.glb",
+      "scale": 0.73534,
+      "control": "Gill fans",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.155001,
+            1.406,
+            0.272983
+          ],
+          "radii": [
+            0.069123,
+            0.078805
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.155001,
+            1.406,
+            0.272983
+          ],
+          "radii": [
+            0.069123,
+            0.078805
+          ]
+        }
+      ],
+      "triangles": 14260
+    },
+    {
+      "form": "02-axolotl",
+      "variant": "02-axolotl/Wayfarer-Art-Pearl-Reed-02.glb",
+      "scale": 0.73534,
+      "control": "Gill fans",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.155001,
+            1.406,
+            0.272983
+          ],
+          "radii": [
+            0.069123,
+            0.078805
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.155001,
+            1.406,
+            0.272983
+          ],
+          "radii": [
+            0.069123,
+            0.078805
+          ]
+        }
+      ],
+      "triangles": 14924
+    },
+    {
+      "form": "02-axolotl",
+      "variant": "02-axolotl/Wayfarer-Art-Reed-02.glb",
+      "scale": 0.73534,
+      "control": "Gill fans",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.155001,
+            1.406,
+            0.272983
+          ],
+          "radii": [
+            0.069123,
+            0.078805
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.155001,
+            1.406,
+            0.272983
+          ],
+          "radii": [
+            0.069123,
+            0.078805
+          ]
+        }
+      ],
+      "triangles": 14924
+    },
+    {
+      "form": "02-axolotl",
+      "variant": "02-axolotl/Wayfarer-Art-Reed-Pearl-02.glb",
+      "scale": 0.73534,
+      "control": "Gill fans",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.155001,
+            1.406,
+            0.272983
+          ],
+          "radii": [
+            0.069123,
+            0.078805
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.155001,
+            1.406,
+            0.272983
+          ],
+          "radii": [
+            0.069123,
+            0.078805
+          ]
+        }
+      ],
+      "triangles": 14260
+    },
+    {
+      "form": "03-quetzal",
+      "variant": "03-quetzal/Wayfarer-Art-Kiri-03.glb",
+      "scale": 1.17766,
+      "control": "Crown feathers",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.122004,
+            1.405,
+            0.276996
+          ],
+          "radii": [
+            0.059225,
+            0.077817
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.122004,
+            1.405,
+            0.276996
+          ],
+          "radii": [
+            0.059225,
+            0.077817
+          ]
+        }
+      ],
+      "triangles": 11196
+    },
+    {
+      "form": "03-quetzal",
+      "variant": "03-quetzal/Wayfarer-Art-Kiri-Vesper-03.glb",
+      "scale": 1.17766,
+      "control": "Crown feathers",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.122004,
+            1.405,
+            0.276996
+          ],
+          "radii": [
+            0.059225,
+            0.077817
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.122004,
+            1.405,
+            0.276996
+          ],
+          "radii": [
+            0.059225,
+            0.077817
+          ]
+        }
+      ],
+      "triangles": 11728
+    },
+    {
+      "form": "03-quetzal",
+      "variant": "03-quetzal/Wayfarer-Art-Vesper-03.glb",
+      "scale": 1.17766,
+      "control": "Crown feathers",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.122004,
+            1.405,
+            0.276996
+          ],
+          "radii": [
+            0.059225,
+            0.077817
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.122004,
+            1.405,
+            0.276996
+          ],
+          "radii": [
+            0.059225,
+            0.077817
+          ]
+        }
+      ],
+      "triangles": 11728
+    },
+    {
+      "form": "03-quetzal",
+      "variant": "03-quetzal/Wayfarer-Art-Vesper-Kiri-03.glb",
+      "scale": 1.17766,
+      "control": "Crown feathers",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.122004,
+            1.405,
+            0.276996
+          ],
+          "radii": [
+            0.059225,
+            0.077817
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.122004,
+            1.405,
+            0.276996
+          ],
+          "radii": [
+            0.059225,
+            0.077817
+          ]
+        }
+      ],
+      "triangles": 11196
+    },
+    {
+      "form": "04-grael",
+      "variant": "04-grael/Wayfarer-Art-Flint-04.glb",
+      "scale": 1.13425,
+      "control": "Brow ridge",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.129993,
+            1.553,
+            0.347991
+          ],
+          "radii": [
+            0.086716,
+            0.075808
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.129993,
+            1.553,
+            0.347991
+          ],
+          "radii": [
+            0.086716,
+            0.075808
+          ]
+        }
+      ],
+      "triangles": 6724
+    },
+    {
+      "form": "04-grael",
+      "variant": "04-grael/Wayfarer-Art-Flint-Ochre-04.glb",
+      "scale": 1.13425,
+      "control": "Brow ridge",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.129993,
+            1.553,
+            0.347991
+          ],
+          "radii": [
+            0.086716,
+            0.075808
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.129993,
+            1.553,
+            0.347991
+          ],
+          "radii": [
+            0.086716,
+            0.075808
+          ]
+        }
+      ],
+      "triangles": 7704
+    },
+    {
+      "form": "04-grael",
+      "variant": "04-grael/Wayfarer-Art-Ochre-04.glb",
+      "scale": 1.13425,
+      "control": "Brow ridge",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.129993,
+            1.553,
+            0.347991
+          ],
+          "radii": [
+            0.086716,
+            0.075808
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.129993,
+            1.553,
+            0.347991
+          ],
+          "radii": [
+            0.086716,
+            0.075808
+          ]
+        }
+      ],
+      "triangles": 7532
+    },
+    {
+      "form": "04-grael",
+      "variant": "04-grael/Wayfarer-Art-Ochre-Flint-04.glb",
+      "scale": 1.13425,
+      "control": "Brow ridge",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.129993,
+            1.553,
+            0.347991
+          ],
+          "radii": [
+            0.086716,
+            0.075808
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.129993,
+            1.553,
+            0.347991
+          ],
+          "radii": [
+            0.086716,
+            0.075808
+          ]
+        }
+      ],
+      "triangles": 6552
+    },
+    {
+      "form": "05-trollkin",
+      "variant": "05-trollkin/Wayfarer-Art-Bram-05.glb",
+      "scale": 1.29203,
+      "control": "Lower jaw",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.121997,
+            1.511,
+            0.382008
+          ],
+          "radii": [
+            0.081968,
+            0.073425
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.121997,
+            1.511,
+            0.382008
+          ],
+          "radii": [
+            0.081968,
+            0.073425
+          ]
+        }
+      ],
+      "triangles": 20728
+    },
+    {
+      "form": "05-trollkin",
+      "variant": "05-trollkin/Wayfarer-Art-Bram-Luma-05.glb",
+      "scale": 1.29203,
+      "control": "Lower jaw",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.121997,
+            1.511,
+            0.382008
+          ],
+          "radii": [
+            0.081968,
+            0.073425
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.121997,
+            1.511,
+            0.382008
+          ],
+          "radii": [
+            0.081968,
+            0.073425
+          ]
+        }
+      ],
+      "triangles": 20260
+    },
+    {
+      "form": "05-trollkin",
+      "variant": "05-trollkin/Wayfarer-Art-Luma-05.glb",
+      "scale": 1.29203,
+      "control": "Lower jaw",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.121997,
+            1.511,
+            0.382008
+          ],
+          "radii": [
+            0.081968,
+            0.073425
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.121997,
+            1.511,
+            0.382008
+          ],
+          "radii": [
+            0.081968,
+            0.073425
+          ]
+        }
+      ],
+      "triangles": 21156
+    },
+    {
+      "form": "05-trollkin",
+      "variant": "05-trollkin/Wayfarer-Art-Luma-Bram-05.glb",
+      "scale": 1.29203,
+      "control": "Lower jaw",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.121997,
+            1.511,
+            0.382008
+          ],
+          "radii": [
+            0.081968,
+            0.073425
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.121997,
+            1.511,
+            0.382008
+          ],
+          "radii": [
+            0.081968,
+            0.073425
+          ]
+        }
+      ],
+      "triangles": 21624
+    },
+    {
+      "form": "06-treant",
+      "variant": "06-treant/Wayfarer-Art-Birch-Autumn-06.glb",
+      "scale": 1.34893,
+      "control": "Canopy",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.115994,
+            1.51,
+            0.320333
+          ],
+          "radii": [
+            0.072485,
+            0.083984
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.115994,
+            1.51,
+            0.320333
+          ],
+          "radii": [
+            0.072485,
+            0.083984
+          ]
+        }
+      ],
+      "triangles": 15136
+    },
+    {
+      "form": "06-treant",
+      "variant": "06-treant/Wayfarer-Art-Birch-Spring-06.glb",
+      "scale": 1.34893,
+      "control": "Canopy",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.115994,
+            1.51,
+            0.320333
+          ],
+          "radii": [
+            0.072485,
+            0.083984
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.115994,
+            1.51,
+            0.320333
+          ],
+          "radii": [
+            0.072485,
+            0.083984
+          ]
+        }
+      ],
+      "triangles": 15584
+    },
+    {
+      "form": "06-treant",
+      "variant": "06-treant/Wayfarer-Art-Rowan-Autumn-06.glb",
+      "scale": 1.34893,
+      "control": "Canopy",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.115994,
+            1.51,
+            0.320333
+          ],
+          "radii": [
+            0.072485,
+            0.083984
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.115994,
+            1.51,
+            0.320333
+          ],
+          "radii": [
+            0.072485,
+            0.083984
+          ]
+        }
+      ],
+      "triangles": 14608
+    },
+    {
+      "form": "06-treant",
+      "variant": "06-treant/Wayfarer-Art-Rowan-Spring-06.glb",
+      "scale": 1.34893,
+      "control": "Canopy",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.115994,
+            1.51,
+            0.320333
+          ],
+          "radii": [
+            0.072485,
+            0.083984
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.115994,
+            1.51,
+            0.320333
+          ],
+          "radii": [
+            0.072485,
+            0.083984
+          ]
+        }
+      ],
+      "triangles": 15056
+    },
+    {
+      "form": "07-varr",
+      "variant": "07-varr/Wayfarer-Art-Rime-broken-07.glb",
+      "scale": 1.02514,
+      "control": "Horn spread",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.111996,
+            1.454,
+            0.296333
+          ],
+          "radii": [
+            0.069709,
+            0.073488
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.111996,
+            1.454,
+            0.296333
+          ],
+          "radii": [
+            0.069709,
+            0.073488
+          ]
+        }
+      ],
+      "triangles": 13744
+    },
+    {
+      "form": "07-varr",
+      "variant": "07-varr/Wayfarer-Art-Rime-bull-07.glb",
+      "scale": 1.02514,
+      "control": "Horn spread",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.111996,
+            1.454,
+            0.296333
+          ],
+          "radii": [
+            0.069709,
+            0.073488
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.111996,
+            1.454,
+            0.296333
+          ],
+          "radii": [
+            0.069709,
+            0.073488
+          ]
+        }
+      ],
+      "triangles": 13892
+    },
+    {
+      "form": "07-varr",
+      "variant": "07-varr/Wayfarer-Art-Rime-crown-07.glb",
+      "scale": 1.02514,
+      "control": "Horn spread",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.111996,
+            1.454,
+            0.296333
+          ],
+          "radii": [
+            0.069709,
+            0.073488
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.111996,
+            1.454,
+            0.296333
+          ],
+          "radii": [
+            0.069709,
+            0.073488
+          ]
+        }
+      ],
+      "triangles": 13788
+    },
+    {
+      "form": "07-varr",
+      "variant": "07-varr/Wayfarer-Art-Rime-goat-07.glb",
+      "scale": 1.02514,
+      "control": "Horn spread",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.111996,
+            1.454,
+            0.296333
+          ],
+          "radii": [
+            0.069709,
+            0.073488
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.111996,
+            1.454,
+            0.296333
+          ],
+          "radii": [
+            0.069709,
+            0.073488
+          ]
+        }
+      ],
+      "triangles": 13892
+    },
+    {
+      "form": "07-varr",
+      "variant": "07-varr/Wayfarer-Art-Rime-ram-07.glb",
+      "scale": 1.02514,
+      "control": "Horn spread",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.111996,
+            1.454,
+            0.296333
+          ],
+          "radii": [
+            0.069709,
+            0.073488
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.111996,
+            1.454,
+            0.296333
+          ],
+          "radii": [
+            0.069709,
+            0.073488
+          ]
+        }
+      ],
+      "triangles": 17148
+    },
+    {
+      "form": "07-varr",
+      "variant": "07-varr/Wayfarer-Art-Rime-stag-07.glb",
+      "scale": 1.02514,
+      "control": "Horn spread",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.111996,
+            1.454,
+            0.296333
+          ],
+          "radii": [
+            0.069709,
+            0.073488
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.111996,
+            1.454,
+            0.296333
+          ],
+          "radii": [
+            0.069709,
+            0.073488
+          ]
+        }
+      ],
+      "triangles": 14020
+    },
+    {
+      "form": "07-varr",
+      "variant": "07-varr/Wayfarer-Art-Sorrel-broken-07.glb",
+      "scale": 1.02514,
+      "control": "Horn spread",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.111996,
+            1.454,
+            0.296333
+          ],
+          "radii": [
+            0.069709,
+            0.073488
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.111996,
+            1.454,
+            0.296333
+          ],
+          "radii": [
+            0.069709,
+            0.073488
+          ]
+        }
+      ],
+      "triangles": 13168
+    },
+    {
+      "form": "07-varr",
+      "variant": "07-varr/Wayfarer-Art-Sorrel-bull-07.glb",
+      "scale": 1.02514,
+      "control": "Horn spread",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.111996,
+            1.454,
+            0.296333
+          ],
+          "radii": [
+            0.069709,
+            0.073488
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.111996,
+            1.454,
+            0.296333
+          ],
+          "radii": [
+            0.069709,
+            0.073488
+          ]
+        }
+      ],
+      "triangles": 13316
+    },
+    {
+      "form": "07-varr",
+      "variant": "07-varr/Wayfarer-Art-Sorrel-crown-07.glb",
+      "scale": 1.02514,
+      "control": "Horn spread",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.111996,
+            1.454,
+            0.296333
+          ],
+          "radii": [
+            0.069709,
+            0.073488
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.111996,
+            1.454,
+            0.296333
+          ],
+          "radii": [
+            0.069709,
+            0.073488
+          ]
+        }
+      ],
+      "triangles": 13212
+    },
+    {
+      "form": "07-varr",
+      "variant": "07-varr/Wayfarer-Art-Sorrel-goat-07.glb",
+      "scale": 1.02514,
+      "control": "Horn spread",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.111996,
+            1.454,
+            0.296333
+          ],
+          "radii": [
+            0.069709,
+            0.073488
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.111996,
+            1.454,
+            0.296333
+          ],
+          "radii": [
+            0.069709,
+            0.073488
+          ]
+        }
+      ],
+      "triangles": 13316
+    },
+    {
+      "form": "07-varr",
+      "variant": "07-varr/Wayfarer-Art-Sorrel-ram-07.glb",
+      "scale": 1.02514,
+      "control": "Horn spread",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.111996,
+            1.454,
+            0.296333
+          ],
+          "radii": [
+            0.069709,
+            0.073488
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.111996,
+            1.454,
+            0.296333
+          ],
+          "radii": [
+            0.069709,
+            0.073488
+          ]
+        }
+      ],
+      "triangles": 16572
+    },
+    {
+      "form": "07-varr",
+      "variant": "07-varr/Wayfarer-Art-Sorrel-stag-07.glb",
+      "scale": 1.02514,
+      "control": "Horn spread",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.111996,
+            1.454,
+            0.296333
+          ],
+          "radii": [
+            0.069709,
+            0.073488
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.111996,
+            1.454,
+            0.296333
+          ],
+          "radii": [
+            0.069709,
+            0.073488
+          ]
+        }
+      ],
+      "triangles": 13444
+    },
+    {
+      "form": "08-sallow",
+      "variant": "08-sallow/Wayfarer-Art-Neris-Bob-Dusk-08.glb",
+      "scale": 1.07417,
+      "control": "Veil flare",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.115597,
+            1.433,
+            0.247495
+          ],
+          "radii": [
+            0.079947,
+            0.061804
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.115573,
+            1.433,
+            0.247495
+          ],
+          "radii": [
+            0.079935,
+            0.061804
+          ]
+        }
+      ],
+      "triangles": 11432
+    },
+    {
+      "form": "08-sallow",
+      "variant": "08-sallow/Wayfarer-Art-Neris-Bob-Tide-08.glb",
+      "scale": 1.07417,
+      "control": "Veil flare",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.115597,
+            1.433,
+            0.247495
+          ],
+          "radii": [
+            0.079947,
+            0.061804
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.115573,
+            1.433,
+            0.247495
+          ],
+          "radii": [
+            0.079935,
+            0.061804
+          ]
+        }
+      ],
+      "triangles": 9316
+    },
+    {
+      "form": "08-sallow",
+      "variant": "08-sallow/Wayfarer-Art-Neris-Pin-Dusk-08.glb",
+      "scale": 1.07417,
+      "control": "Veil flare",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.115597,
+            1.433,
+            0.247495
+          ],
+          "radii": [
+            0.079947,
+            0.061804
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.115573,
+            1.433,
+            0.247495
+          ],
+          "radii": [
+            0.079935,
+            0.061804
+          ]
+        }
+      ],
+      "triangles": 11460
+    },
+    {
+      "form": "08-sallow",
+      "variant": "08-sallow/Wayfarer-Art-Neris-Pin-Tide-08.glb",
+      "scale": 1.07417,
+      "control": "Veil flare",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.115597,
+            1.433,
+            0.247495
+          ],
+          "radii": [
+            0.079947,
+            0.061804
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.115573,
+            1.433,
+            0.247495
+          ],
+          "radii": [
+            0.079935,
+            0.061804
+          ]
+        }
+      ],
+      "triangles": 9344
+    },
+    {
+      "form": "08-sallow",
+      "variant": "08-sallow/Wayfarer-Art-Vey-Bob-Dusk-08.glb",
+      "scale": 1.07417,
+      "control": "Veil flare",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.115597,
+            1.433,
+            0.247495
+          ],
+          "radii": [
+            0.079947,
+            0.061804
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.115573,
+            1.433,
+            0.247495
+          ],
+          "radii": [
+            0.079935,
+            0.061804
+          ]
+        }
+      ],
+      "triangles": 11432
+    },
+    {
+      "form": "08-sallow",
+      "variant": "08-sallow/Wayfarer-Art-Vey-Bob-Tide-08.glb",
+      "scale": 1.07417,
+      "control": "Veil flare",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.115597,
+            1.433,
+            0.247495
+          ],
+          "radii": [
+            0.079947,
+            0.061804
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.115573,
+            1.433,
+            0.247495
+          ],
+          "radii": [
+            0.079935,
+            0.061804
+          ]
+        }
+      ],
+      "triangles": 9316
+    },
+    {
+      "form": "08-sallow",
+      "variant": "08-sallow/Wayfarer-Art-Vey-Pin-Dusk-08.glb",
+      "scale": 1.07417,
+      "control": "Veil flare",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.115597,
+            1.433,
+            0.247495
+          ],
+          "radii": [
+            0.079947,
+            0.061804
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.115573,
+            1.433,
+            0.247495
+          ],
+          "radii": [
+            0.079935,
+            0.061804
+          ]
+        }
+      ],
+      "triangles": 11460
+    },
+    {
+      "form": "08-sallow",
+      "variant": "08-sallow/Wayfarer-Art-Vey-Pin-Tide-08.glb",
+      "scale": 1.07417,
+      "control": "Veil flare",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.115597,
+            1.433,
+            0.247495
+          ],
+          "radii": [
+            0.079947,
+            0.061804
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.115573,
+            1.433,
+            0.247495
+          ],
+          "radii": [
+            0.079935,
+            0.061804
+          ]
+        }
+      ],
+      "triangles": 9344
+    },
+    {
+      "form": "09-deepforge",
+      "variant": "09-deepforge/Wayfarer-Art-Dagna-Jeweler-09.glb",
+      "scale": 1,
+      "control": "Braid volume",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.102999,
+            1.068,
+            0.259325
+          ],
+          "radii": [
+            0.055967,
+            0.057853
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.102999,
+            1.068,
+            0.259325
+          ],
+          "radii": [
+            0.055967,
+            0.057853
+          ]
+        }
+      ],
+      "triangles": 14720
+    },
+    {
+      "form": "09-deepforge",
+      "variant": "09-deepforge/Wayfarer-Art-Dagna-Smith-09.glb",
+      "scale": 1,
+      "control": "Braid volume",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.102999,
+            1.068,
+            0.259325
+          ],
+          "radii": [
+            0.055967,
+            0.057853
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.102999,
+            1.068,
+            0.259325
+          ],
+          "radii": [
+            0.055967,
+            0.057853
+          ]
+        }
+      ],
+      "triangles": 12492
+    },
+    {
+      "form": "09-deepforge",
+      "variant": "09-deepforge/Wayfarer-Art-Thrain-Jeweler-09.glb",
+      "scale": 1,
+      "control": "Braid volume",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.102999,
+            1.068,
+            0.259325
+          ],
+          "radii": [
+            0.055967,
+            0.057853
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.102999,
+            1.068,
+            0.259325
+          ],
+          "radii": [
+            0.055967,
+            0.057853
+          ]
+        }
+      ],
+      "triangles": 16256
+    },
+    {
+      "form": "09-deepforge",
+      "variant": "09-deepforge/Wayfarer-Art-Thrain-Smith-09.glb",
+      "scale": 1,
+      "control": "Braid volume",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.102999,
+            1.068,
+            0.259325
+          ],
+          "radii": [
+            0.055967,
+            0.057853
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.102999,
+            1.068,
+            0.259325
+          ],
+          "radii": [
+            0.055967,
+            0.057853
+          ]
+        }
+      ],
+      "triangles": 14028
+    },
+    {
+      "form": "10-shellhome",
+      "variant": "10-shellhome/Wayfarer-Art-Cove-Land-10.glb",
+      "scale": 1.00714,
+      "control": "Fin span",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.108999,
+            1.434,
+            0.259923
+          ],
+          "radii": [
+            0.065696,
+            0.068826
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.108999,
+            1.434,
+            0.259923
+          ],
+          "radii": [
+            0.065696,
+            0.068826
+          ]
+        }
+      ],
+      "triangles": 13684
+    },
+    {
+      "form": "10-shellhome",
+      "variant": "10-shellhome/Wayfarer-Art-Cove-Sea-10.glb",
+      "scale": 1.00714,
+      "control": "Fin span",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.108999,
+            1.434,
+            0.259923
+          ],
+          "radii": [
+            0.065696,
+            0.068826
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.108999,
+            1.434,
+            0.259923
+          ],
+          "radii": [
+            0.065696,
+            0.068826
+          ]
+        }
+      ],
+      "triangles": 22076
+    },
+    {
+      "form": "10-shellhome",
+      "variant": "10-shellhome/Wayfarer-Art-Siv-Land-10.glb",
+      "scale": 1.00714,
+      "control": "Fin span",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.108999,
+            1.434,
+            0.259923
+          ],
+          "radii": [
+            0.065696,
+            0.068826
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.108999,
+            1.434,
+            0.259923
+          ],
+          "radii": [
+            0.065696,
+            0.068826
+          ]
+        }
+      ],
+      "triangles": 14808
+    },
+    {
+      "form": "10-shellhome",
+      "variant": "10-shellhome/Wayfarer-Art-Siv-Sea-10.glb",
+      "scale": 1.00714,
+      "control": "Fin span",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyes",
+          "center": [
+            -0.108999,
+            1.434,
+            0.259923
+          ],
+          "radii": [
+            0.065696,
+            0.068826
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyes",
+          "center": [
+            0.108999,
+            1.434,
+            0.259923
+          ],
+          "radii": [
+            0.065696,
+            0.068826
+          ]
+        }
+      ],
+      "triangles": 23200
+    },
+    {
+      "form": "11-goblin",
+      "variant": "11-goblin/Wayfarer-Art-Nettle-Tinker-11.glb",
+      "scale": 0.99351,
+      "control": "Ear span",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyeR",
+          "center": [
+            -0.084,
+            0.899,
+            0.228584
+          ],
+          "radii": [
+            0.056176,
+            0.064841
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyeL",
+          "center": [
+            0.084,
+            0.899,
+            0.228584
+          ],
+          "radii": [
+            0.056176,
+            0.064841
+          ]
+        }
+      ],
+      "triangles": 9956
+    },
+    {
+      "form": "11-goblin",
+      "variant": "11-goblin/Wayfarer-Art-Nettle-Trader-11.glb",
+      "scale": 0.99351,
+      "control": "Ear span",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyeR",
+          "center": [
+            -0.084,
+            0.899,
+            0.228584
+          ],
+          "radii": [
+            0.056176,
+            0.064841
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyeL",
+          "center": [
+            0.084,
+            0.899,
+            0.228584
+          ],
+          "radii": [
+            0.056176,
+            0.064841
+          ]
+        }
+      ],
+      "triangles": 10292
+    },
+    {
+      "form": "11-goblin",
+      "variant": "11-goblin/Wayfarer-Art-Pip-Tinker-11.glb",
+      "scale": 0.99351,
+      "control": "Ear span",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyeR",
+          "center": [
+            -0.084,
+            0.899,
+            0.228584
+          ],
+          "radii": [
+            0.056176,
+            0.064841
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyeL",
+          "center": [
+            0.084,
+            0.899,
+            0.228584
+          ],
+          "radii": [
+            0.056176,
+            0.064841
+          ]
+        }
+      ],
+      "triangles": 10444
+    },
+    {
+      "form": "11-goblin",
+      "variant": "11-goblin/Wayfarer-Art-Pip-Trader-11.glb",
+      "scale": 0.99351,
+      "control": "Ear span",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyeR",
+          "center": [
+            -0.084,
+            0.899,
+            0.228584
+          ],
+          "radii": [
+            0.056176,
+            0.064841
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyeL",
+          "center": [
+            0.084,
+            0.899,
+            0.228584
+          ],
+          "radii": [
+            0.056176,
+            0.064841
+          ]
+        }
+      ],
+      "triangles": 10780
+    },
+    {
+      "form": "12-kobold",
+      "variant": "12-kobold/Wayfarer-Art-Aster-Lamplighter-12.glb",
+      "scale": 1.04234,
+      "control": "Crest height",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyeR",
+          "center": [
+            -0.11,
+            0.955,
+            0.230587
+          ],
+          "radii": [
+            0.052655,
+            0.068831
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyeL",
+          "center": [
+            0.11,
+            0.955,
+            0.230587
+          ],
+          "radii": [
+            0.052655,
+            0.068831
+          ]
+        }
+      ],
+      "triangles": 9708
+    },
+    {
+      "form": "12-kobold",
+      "variant": "12-kobold/Wayfarer-Art-Aster-Prospector-12.glb",
+      "scale": 1.04234,
+      "control": "Crest height",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyeR",
+          "center": [
+            -0.11,
+            0.955,
+            0.230587
+          ],
+          "radii": [
+            0.052655,
+            0.068831
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyeL",
+          "center": [
+            0.11,
+            0.955,
+            0.230587
+          ],
+          "radii": [
+            0.052655,
+            0.068831
+          ]
+        }
+      ],
+      "triangles": 9144
+    },
+    {
+      "form": "12-kobold",
+      "variant": "12-kobold/Wayfarer-Art-Kip-Lamplighter-12.glb",
+      "scale": 1.04234,
+      "control": "Crest height",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyeR",
+          "center": [
+            -0.11,
+            0.955,
+            0.230587
+          ],
+          "radii": [
+            0.052655,
+            0.068831
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyeL",
+          "center": [
+            0.11,
+            0.955,
+            0.230587
+          ],
+          "radii": [
+            0.052655,
+            0.068831
+          ]
+        }
+      ],
+      "triangles": 9708
+    },
+    {
+      "form": "12-kobold",
+      "variant": "12-kobold/Wayfarer-Art-Kip-Prospector-12.glb",
+      "scale": 1.04234,
+      "control": "Crest height",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyeR",
+          "center": [
+            -0.11,
+            0.955,
+            0.230587
+          ],
+          "radii": [
+            0.052655,
+            0.068831
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyeL",
+          "center": [
+            0.11,
+            0.955,
+            0.230587
+          ],
+          "radii": [
+            0.052655,
+            0.068831
+          ]
+        }
+      ],
+      "triangles": 9144
+    },
+    {
+      "form": "13-bee",
+      "variant": "13-bee/Wayfarer-Art-Bram-Courier-13.glb",
+      "scale": 0.8285,
+      "control": "Feelers",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyeR",
+          "center": [
+            -0.087,
+            0.908,
+            0.262582
+          ],
+          "radii": [
+            0.053211,
+            0.070826
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyeL",
+          "center": [
+            0.087,
+            0.908,
+            0.262582
+          ],
+          "radii": [
+            0.053211,
+            0.070826
+          ]
+        }
+      ],
+      "triangles": 12404
+    },
+    {
+      "form": "13-bee",
+      "variant": "13-bee/Wayfarer-Art-Bram-Florist-13.glb",
+      "scale": 0.8285,
+      "control": "Feelers",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyeR",
+          "center": [
+            -0.087,
+            0.908,
+            0.262582
+          ],
+          "radii": [
+            0.053211,
+            0.070826
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyeL",
+          "center": [
+            0.087,
+            0.908,
+            0.262582
+          ],
+          "radii": [
+            0.053211,
+            0.070826
+          ]
+        }
+      ],
+      "triangles": 16548
+    },
+    {
+      "form": "13-bee",
+      "variant": "13-bee/Wayfarer-Art-Merri-Courier-13.glb",
+      "scale": 0.8285,
+      "control": "Feelers",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyeR",
+          "center": [
+            -0.087,
+            0.908,
+            0.262582
+          ],
+          "radii": [
+            0.053211,
+            0.070826
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyeL",
+          "center": [
+            0.087,
+            0.908,
+            0.262582
+          ],
+          "radii": [
+            0.053211,
+            0.070826
+          ]
+        }
+      ],
+      "triangles": 13068
+    },
+    {
+      "form": "13-bee",
+      "variant": "13-bee/Wayfarer-Art-Merri-Florist-13.glb",
+      "scale": 0.8285,
+      "control": "Feelers",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyeR",
+          "center": [
+            -0.087,
+            0.908,
+            0.262582
+          ],
+          "radii": [
+            0.053211,
+            0.070826
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyeL",
+          "center": [
+            0.087,
+            0.908,
+            0.262582
+          ],
+          "radii": [
+            0.053211,
+            0.070826
+          ]
+        }
+      ],
+      "triangles": 17212
+    },
+    {
+      "form": "14-mushroom",
+      "variant": "14-mushroom/Wayfarer-Art-Lumi-Dyer-14.glb",
+      "scale": 0.98476,
+      "control": "Cap width",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyeR",
+          "center": [
+            -0.079,
+            0.85,
+            0.212585
+          ],
+          "radii": [
+            0.034093,
+            0.051873
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyeL",
+          "center": [
+            0.079,
+            0.85,
+            0.212585
+          ],
+          "radii": [
+            0.034093,
+            0.051873
+          ]
+        }
+      ],
+      "triangles": 12036
+    },
+    {
+      "form": "14-mushroom",
+      "variant": "14-mushroom/Wayfarer-Art-Lumi-Forager-14.glb",
+      "scale": 0.98476,
+      "control": "Cap width",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyeR",
+          "center": [
+            -0.079,
+            0.85,
+            0.212585
+          ],
+          "radii": [
+            0.034093,
+            0.051873
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyeL",
+          "center": [
+            0.079,
+            0.85,
+            0.212585
+          ],
+          "radii": [
+            0.034093,
+            0.051873
+          ]
+        }
+      ],
+      "triangles": 12768
+    },
+    {
+      "form": "14-mushroom",
+      "variant": "14-mushroom/Wayfarer-Art-Russet-Dyer-14.glb",
+      "scale": 0.98476,
+      "control": "Cap width",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyeR",
+          "center": [
+            -0.079,
+            0.85,
+            0.212585
+          ],
+          "radii": [
+            0.034093,
+            0.051873
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyeL",
+          "center": [
+            0.079,
+            0.85,
+            0.212585
+          ],
+          "radii": [
+            0.034093,
+            0.051873
+          ]
+        }
+      ],
+      "triangles": 12160
+    },
+    {
+      "form": "14-mushroom",
+      "variant": "14-mushroom/Wayfarer-Art-Russet-Forager-14.glb",
+      "scale": 0.98476,
+      "control": "Cap width",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyeR",
+          "center": [
+            -0.079,
+            0.85,
+            0.212585
+          ],
+          "radii": [
+            0.034093,
+            0.051873
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyeL",
+          "center": [
+            0.079,
+            0.85,
+            0.212585
+          ],
+          "radii": [
+            0.034093,
+            0.051873
+          ]
+        }
+      ],
+      "triangles": 12892
+    },
+    {
+      "form": "15-moth",
+      "variant": "15-moth/Wayfarer-Art-Orin-Stargazer-15.glb",
+      "scale": 1.35014,
+      "control": "Feelers",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyeR",
+          "center": [
+            -0.087,
+            0.908,
+            0.262582
+          ],
+          "radii": [
+            0.053211,
+            0.070826
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyeL",
+          "center": [
+            0.087,
+            0.908,
+            0.262582
+          ],
+          "radii": [
+            0.053211,
+            0.070826
+          ]
+        }
+      ],
+      "triangles": 17690
+    },
+    {
+      "form": "15-moth",
+      "variant": "15-moth/Wayfarer-Art-Orin-Weaver-15.glb",
+      "scale": 1.35014,
+      "control": "Feelers",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyeR",
+          "center": [
+            -0.087,
+            0.908,
+            0.262582
+          ],
+          "radii": [
+            0.053211,
+            0.070826
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyeL",
+          "center": [
+            0.087,
+            0.908,
+            0.262582
+          ],
+          "radii": [
+            0.053211,
+            0.070826
+          ]
+        }
+      ],
+      "triangles": 17302
+    },
+    {
+      "form": "15-moth",
+      "variant": "15-moth/Wayfarer-Art-Vela-Stargazer-15.glb",
+      "scale": 1.35014,
+      "control": "Feelers",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyeR",
+          "center": [
+            -0.087,
+            0.908,
+            0.262582
+          ],
+          "radii": [
+            0.053211,
+            0.070826
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyeL",
+          "center": [
+            0.087,
+            0.908,
+            0.262582
+          ],
+          "radii": [
+            0.053211,
+            0.070826
+          ]
+        }
+      ],
+      "triangles": 17690
+    },
+    {
+      "form": "15-moth",
+      "variant": "15-moth/Wayfarer-Art-Vela-Weaver-15.glb",
+      "scale": 1.35014,
+      "control": "Feelers",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyeR",
+          "center": [
+            -0.087,
+            0.908,
+            0.262582
+          ],
+          "radii": [
+            0.053211,
+            0.070826
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyeL",
+          "center": [
+            0.087,
+            0.908,
+            0.262582
+          ],
+          "radii": [
+            0.053211,
+            0.070826
+          ]
+        }
+      ],
+      "triangles": 17302
+    },
+    {
+      "form": "16-clockwork",
+      "variant": "16-clockwork/Wayfarer-Art-Chime-Chorister-16.glb",
+      "scale": 1.4793,
+      "control": "Crown width",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyeR",
+          "center": [
+            -0.082,
+            0.895,
+            0.235497
+          ],
+          "radii": [
+            0.037015,
+            0.050875
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyeL",
+          "center": [
+            0.082,
+            0.895,
+            0.235497
+          ],
+          "radii": [
+            0.037015,
+            0.050875
+          ]
+        }
+      ],
+      "triangles": 9340
+    },
+    {
+      "form": "16-clockwork",
+      "variant": "16-clockwork/Wayfarer-Art-Chime-Mechanic-16.glb",
+      "scale": 1.4793,
+      "control": "Crown width",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyeR",
+          "center": [
+            -0.082,
+            0.895,
+            0.235497
+          ],
+          "radii": [
+            0.037015,
+            0.050875
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyeL",
+          "center": [
+            0.082,
+            0.895,
+            0.235497
+          ],
+          "radii": [
+            0.037015,
+            0.050875
+          ]
+        }
+      ],
+      "triangles": 9336
+    },
+    {
+      "form": "16-clockwork",
+      "variant": "16-clockwork/Wayfarer-Art-Tick-Chorister-16.glb",
+      "scale": 1.4793,
+      "control": "Crown width",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyeR",
+          "center": [
+            -0.082,
+            0.895,
+            0.235497
+          ],
+          "radii": [
+            0.037015,
+            0.050875
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyeL",
+          "center": [
+            0.082,
+            0.895,
+            0.235497
+          ],
+          "radii": [
+            0.037015,
+            0.050875
+          ]
+        }
+      ],
+      "triangles": 8644
+    },
+    {
+      "form": "16-clockwork",
+      "variant": "16-clockwork/Wayfarer-Art-Tick-Mechanic-16.glb",
+      "scale": 1.4793,
+      "control": "Crown width",
+      "eyes": [
+        {
+          "side": -1,
+          "joint": "eyeR",
+          "center": [
+            -0.082,
+            0.895,
+            0.235497
+          ],
+          "radii": [
+            0.037015,
+            0.050875
+          ]
+        },
+        {
+          "side": 1,
+          "joint": "eyeL",
+          "center": [
+            0.082,
+            0.895,
+            0.235497
+          ],
+          "radii": [
+            0.037015,
+            0.050875
+          ]
+        }
+      ],
+      "triangles": 8640
+    }
+  ]
+}
