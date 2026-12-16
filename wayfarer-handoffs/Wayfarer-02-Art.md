@@ -14,6 +14,14 @@ Follow [Interactive Object Standards v1](Wayfarer-Interactive-Object-Standards.m
 
 ## Current status
 
+**2026-12-16 CT • Character creator Build 7** · [Verified 676b3d2](https://github.com/Lingsch/games/tree/676b3d21eb4a8339bb45d9b7bd3950a47ae44671/wayfarer/art/studies/creation-01) on wayfarer-art includes Builds 1 through 6. Gameplay should use wayfarer/art/studies/creation-01/README.md and integrate.py on a clean 16.19 development checkout. See Features-07.jpg and Profile-07.jpg. No new world objects or placement retrofits.
+
+Lids fit the deformed face by column. Troll kin and Kobold eye positions adjusted. Varr lip strips replaced by a continuous fitted mouth. Complexion adds age, freckles, scars and texture to all peoples, plus modular Human facial hair. Far Lands generation retains these choices through corruption. Measurements in creation.placements.json and clearance.mjs. Verified 66,576 rest-pose eye samples in 584 cases, 96 Varr mouth cases, 64 eye contours, 1,200 identities across five calamities and 1,440 baseline comparisons. Chromium passed new journey, narrow layout, customization, save, reload and eight traveller spawns. Local copy omitted building assets.
+
+Gameplay should check speech, extreme sliders, headgear and crowd performance in the full game. Art has not deployed this. Next art work could address species-specific facial hair and markings on baked models.
+
+## Previous face pass
+
 **2026-12-16 CT • Character creator Build 6** · [Verified 5437889](https://github.com/Lingsch/games/tree/5437889b7677bd8086c5ef863446d58fb6e670f8/wayfarer/art/studies/creation-01) on wayfarer-art includes Builds 1 through 5. Gameplay should follow README.md on a clean 16.19 development checkout. See Features-06.jpg and Faces-06.jpg. Independent brow, nose, mouth and cheek settings with four starting looks. Reference measurements in features.js. No new world objects.
 
 Verified 584 mixed model and eye cases, 320 single-control changes, 1,200 resident identities across five calamities and 1,440 baseline comparisons. Chromium saved and reloaded a customized Kobold and loaded eight travellers. Local checkout omitted building assets. Gameplay should check profile views, Varr muzzle seams, Troll eye corners, facial hair, expression extremes and crowd performance. No live deployment by Art.
@@ -151,6 +159,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-16 | Verified 3168d18 and 45aeee0 on wayfarer-art. Builds 3 and 4 extend 9710961. | Gameplay reviews complete installer and full game performance. |
 | 2026-12-16 | Verified ebb319e on wayfarer-art. Build 5 covers 64 eye designs on 16 peoples. | Gameplay tests and integrates the cumulative installer. |
 | 2026-12-16 | Build 6 verified at 5437889 on wayfarer-art. Four independent facial controls and Far Lands variation. | Gameplay reviews and integrates the combined study. |
-
+| 2026-12-16 | Build 7 verified at 676b3d2 on wayfarer-art. Face fitting and Complexion. | Gameplay integrates the cumulative installer and tests animation and crowd performance. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
