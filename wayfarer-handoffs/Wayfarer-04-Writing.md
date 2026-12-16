@@ -672,6 +672,8 @@ Maintain dated, sourced entries below or in `wayfarer-handoffs/writing/` on the 
 
 ## Text delivery
 
+**Standing request, December 15, 2026.** Include a varied 5,000-word plain text sample with every writing update for optional AI voice testing. Use complete player-facing passages across speakers, relationships, outcomes and written formats. Keep headings, IDs and notes in a separate paragraph key. Prioritize new writing. If short, include all new copy first, disclose the amount drawn from earlier drafts and supply the new text separately. Preserve the tested wording.
+
 1. Rebuild each voice around the speaker’s circumstances. Preserve the agreed framework and keyword system. Mark replacement lore separately from live facts. Check the journal, gossip, earlier choices and alternate outcomes for contradictions.
 2. Copy exact backtick IDs and preserve every placeholder, including `${...}` and `{...}`. Keep edits in a tagged draft. Use the script index’s CUT convention only for intentional removals. Avoid silently replacing generated files.
 3. For each proposed change supply the source file, tag, speaker, condition, proposed text, affected keywords and expected result. For new quests add prerequisites, stages, branches, failure paths, journal entries, reward intent and unresolved decisions.
@@ -699,5 +701,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-15 | Writing checked main `5ba233b` and drafted Halwick people 01 in this handoff. New material for review. | Writing continues with the Watch, registry, cellar market, Choir and school households. |
 
 | 2026-12-15 | Drafted Halwick people 02 with 54 replies and three records. Checked main Choir and fall logic. No release. | Writing follows separated households. Gameplay to confirm pickup and reset state. |
+| 2026-12-15 | Added recurring 5,000-word sampling request. Batch 02 has 1,238 new words plus 3,762 from Revision 5. | Writing includes a sample and key each update. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
