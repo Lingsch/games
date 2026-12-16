@@ -6,6 +6,19 @@
 
 ## Current status
 
+**Build [16.19 at 0f1dbd6](https://github.com/Lingsch/games/commit/0f1dbd6e88b7f9c7aedbfe796aa898eacf52b43c) • Saltmarrow and the northern coast**. Published directly to main and gh-pages on 2026-12-16. Three requested gameplay passes complete in one release. Integrated [Art through a3d752e](https://github.com/Lingsch/games/commit/a3d752edf2e12324ef0cedbec8ef87a2d4aeff1c) including Tide and Offshore, 179 GLBs. Regenerated the script index from current source. No Writing hub import.
+
+- Hold Z with HD models on. E interacts, I inspects. Verified 692 indoor targets, 126 movable, across Halwick 17 rooms, Little Hollin 6, Saltmarrow 14, Gullsend 4, Bramblemoor 2, Cragwick 3, Blackwater Cove 3, Gullwatch Keeper’s Hut 1 and nine outlying Vale interiors. The new coastal art includes scenic details. Draft placements do not grant actions. Windows and flower beds still need bindings.
+- 60 chests and 86 cupboards or drawer units use existing locks and inventories. Select a visible stack, the frame to browse or a panel to close. Owners can approach displaced goods after 15 game minutes. Current tuning allows six metres to notice, six seconds to approach and 1.8 metres to both locations before restoring. A blocked attempt waits ten game minutes. Long carries and reclaiming stolen inventory remain open.
+- Gameplay chose Dunstan as the merchant at Saltmarrow’s fruit stall northeast of the square. The nine apples are separate from his regular goods. Buy when present or sneak to steal. Tested all nine from the south with the normal camera, a sale, theft, duplicate prevention and seven remaining after reload. No free dragging here.
+- Gameplay added two underside clues on the placed Registrar ledgers. Inspect both before pickup, rotate and zoom, then use Z and E on Tally’s locked desk. The key and pick routes remain. Tested journal flags, incorrect and correct codes, visible drawer contents, saving and reload. The Second Ledger stayed unstarted through unlocking and reached stage 20 with one quest ledger upon pickup.
+
+**Checks** All 201 changed files served by GitHub Pages matched the tested files byte for byte, including 193 runtime and hub files. Both branches match. Scripted Chromium targeting reached 692/692 in loaded HD rooms. Node reached 684/684 before Odda’s eight manifest apples. Odda, Hollin, viewer and placement checks passed. Coastal loading tests passed on desktop and simulated touch after accounting for the existing 16.18 Admiralty placement in Tide’s older fixture snapshot. All 191 JS modules parsed, imports and duplicate checks passed, same 64 static findings. Roll back by reverting 0f1dbd6 against 46f55cf and retesting both branches.
+
+**Open questions and next step** Does the owner approach feel natural in crowded rooms? Are the market prices and the ledger route balanced? Gameplay should walk the new rooms from their doors and test long saves and device performance. Proposed next passes cover windows and shutters, flowers and harvesting, then more outdoor market goods. Scope beyond this three-pass batch remains open.
+
+## Previous builds
+
 **Build [16.18 at 46f55cf](https://github.com/Lingsch/games/commit/46f55cfaf6d69dee093e195b4803c428a67bb7fd) • Vale interactions**. One combined release on main and gh-pages. The overnight request was about six times the previous two-pass batch. Gameplay grouped this into 12 work areas. No new Art or Writing hub imports. The script index was regenerated from the live game.
 
 - Inspection now covers 368 targets in all 32 modelled Vale interiors, up from 75. There are 73 movable targets including the purchased cottage dining set. The Wrong Cat gained loose pickups. Baked scenery and most furniture remain fixed.
@@ -16,8 +29,6 @@
 **Verification** All 11 changed public files matched the tested release byte for byte. Chromium scripted views reached 368/368 targets with HD rooms loaded. The shop and six-room suites passed including 48 fixtures, returns, sleeping owners, theft memory, locks, reloads and two reads yielding a single journal entry. Node checked three concurrent vault lids, 360 underlying targets plus legacy placement and collision tests. All 190 modules passed syntax checks. Imports and duplicate checks passed. Same 64 existing static findings. For rollback, revert 46f55cf, test against 29e8a25 and publish both branches.
 
 **Open questions and next step** Do the owner delay and reach feel natural? Which authored clue should follow the tag? Next, verify on-foot reach and long saves, then consider cupboard and drawer mechanisms, owner recovery over longer distances and an approved second clue. Physical hardware and phone performance remain unverified. Coordinate Writing and Art hub imports only on request.
-
-## Previous builds
 
 **Build [16.17 at 29e8a25](https://github.com/Lingsch/games/commit/29e8a255f7086faf4266eed4897d58ac2d21aba0) • Gameplay passes 9 and 10 of 10.** Main and gh-pages verified. All seven changed public files matched the tested release byte for byte. No separate Gameplay branch or new Art or Script hub import. Regenerated the game script index.
 
@@ -107,7 +118,7 @@ Live FXMAP covers 76 of 258 spells. The 182 remaining include 24 Alteration spel
 
 Rod wants each update to briefly summarize completed work, the next few builds and the current cycle total. Distinguish development from live. Count gameplay passes separately from public releases and report changes to scope.
 
-**Interaction cycles** • First cycle 10/10 through 16.17. The 16.18 overnight batch covered 12 work areas in one release. They were tag model, angle and zoom check, journal persistence, home and farm bindings, workplace stations, civic rooms, loose pickups, independent chests, voluntary returns, owner requests, owner tidying and theft memory. Next cycle scope remains open.
+**Interaction cycles** • First cycle 10/10 through 16.17. The 16.18 overnight batch covered 12 work areas in one release. They were tag model, angle and zoom check, journal persistence, home and farm bindings, workplace stations, civic rooms, loose pickups, independent chests, voluntary returns, owner requests, owner tidying and theft memory. 16.19 completed 3/3 requested gameplay passes with Art integration. The following cycle remains open.
 
 ## Working agreement
 
@@ -136,5 +147,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-15 | [16.16 at 7538825](https://github.com/Lingsch/games/commit/75388256f9b7b7c123976af6c16845b7ebaa46e6) published on both branches. Pass 8 and Art 8342550. All 75 changed runtime and hub files matched the public site byte for byte. | Gameplay takes pass 9 and owns publishing. |
 | 2026-12-15 | [16.17 at 29e8a25](https://github.com/Lingsch/games/commit/29e8a255f7086faf4266eed4897d58ac2d21aba0) shipped inspection and completed cycle checks. All seven changed public files matched the tested release byte for byte. | Gameplay plans wider coverage and coordinates the first clue with Writing. |
 | 2026-12-15 | [16.18 at 46f55cf](https://github.com/Lingsch/games/commit/46f55cfaf6d69dee093e195b4803c428a67bb7fd) live and verified. 368 targets, 33 hinged chests, one inscription and owner responses. | Gameplay checks ordinary routes and expands storage. |
+| 2026-12-16 | [16.19 at 0f1dbd6](https://github.com/Lingsch/games/commit/0f1dbd6e88b7f9c7aedbfe796aa898eacf52b43c) live. Three passes, Tide and Offshore, 692 indoor targets and nine market apples. Verified all 201 published changes. | Gameplay checks on-foot reach and long saves, then outdoor interactions. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
