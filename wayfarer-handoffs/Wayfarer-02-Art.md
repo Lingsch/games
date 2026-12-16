@@ -14,7 +14,11 @@ Follow [Interactive Object Standards v1](Wayfarer-Interactive-Object-Standards.m
 
 ## Current status
 
-**Character creation, Build 1 only • 2026-12-16** · [Art 7fc8f74](https://github.com/Lingsch/games/tree/7fc8f74a43f9322281a082ccb183266aea10aa9e/wayfarer/art/studies/creation-01) matches the tested tree. All 16 visual races, 73 reference choices including the human kit, fitted eye meshes, rig-aware proportions, race-specific adjustments, expressions, portrait views and persistent look.creation settings. Four existing gameplay backgrounds stay separate. Twelve new rulesets remain undecided. Existing models supply the wardrobe. No new world objects. See creation.placements.json for the attachment survey.
+**Character creation Build 2 • 2026-12-16** · [Verified 9710961](https://github.com/Lingsch/games/tree/97109618e1f7ff711fa6e7e5865a2cd4cf8770bd/wayfarer/art/studies/creation-01) on wayfarer-art supersedes Build 1. Ready for Gameplay review. See Character-Study-02.png and the installer in that folder. Sixteen face presets, eleven new human hair choices, layered traits, tattoos and five corruption looks across all 73 model choices. Stable Far Lands residents and regional envoy forms. Local 16.19 tests covered 1,200 distinct records, 730 corruption cases, save, reload and eight traveller spawns. The isolated browser copy omitted building assets. No character requests failed.
+
+**Gameplay** · Apply integrate.py once to a clean development copy, then run the README tests. Check hats, clipping, crowded settlements and performance. Existing ruin logic still removes residents. Confirm which NPCs should persist, how mixed disasters should look and when to apply the proposed wizard form. No live release by Art.
+
+**Historical Build 1 • 2026-12-16** · [Art 7fc8f74](https://github.com/Lingsch/games/tree/7fc8f74a43f9322281a082ccb183266aea10aa9e/wayfarer/art/studies/creation-01) matches the tested tree. All 16 visual races, 73 reference choices including the human kit, fitted eye meshes, rig-aware proportions, race-specific adjustments, expressions, portrait views and persistent look.creation settings. Four existing gameplay backgrounds stay separate. Twelve new rulesets remain undecided. Existing models supply the wardrobe. No new world objects. See creation.placements.json for the attachment survey.
 
 **Gameplay** · Follow creation-01/README.md and integrate.py against a development copy of 16.19 (0f1dbd6). The 73 choices passed both detail paths. Local Chromium saved and reloaded a customized Kobold. Check extreme profiles, especially Troll kin and Kobold snouts, gear on unusually sized characters, camera clearance and device performance before publication. Switch HD is a target awaiting visual review. Keep the classic path for old saves. No game deployment by Art. Wait for review before Build 2.
 
@@ -124,6 +128,7 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-15 | Verified a800f3b against the tested tree. 1,324 new placements passed Blender and Three.js checks. All 44 manifests validated including Odda’s previous 113. Rechecked 16.16 indoor apple records, unchanged Admiralty mesh and glTF loader. | Gameplay to review source splits and prepare runtime variants. No live art change from this retrofit. |
 | 2026-12-15 | Verified 8194d49. Saltmarrow coast, 101 GLBs and 1,345 placements across 64 manifests. Headless 16.17 overlay passed. | Gameplay reviews camera, performance and bindings before release. |
 | 2026-12-16 | Verified a3d752e. Coastal closeout, 39 sites, 78 GLBs, 175 placements. | Gameplay reviews and deploys. Art paused for change of direction. |
-| 2026-12-16 | Verified 7fc8f74. Character creator, 16 visual races, 73 variants, local save and reload. | Gameplay reviews integration and hardware tests. Await Build 1 review. |
+| 2026-12-16 | Verified 7fc8f74. Character creator, 16 visual races, 73 variants, local save and reload. | Gameplay reviews integration and hardware tests. Build 2 supersedes this pass. |
+| 2026-12-16 | Verified 9710961. Character creation Build 2 and Far Lands generation on wayfarer-art. | Gameplay tests and integrates. Review survivor rules with Director. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
