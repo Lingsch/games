@@ -40,33 +40,34 @@
     },
     {
       "path": "wayfarer-script/vale/halwick-05.jsonl",
-      "git_blob": "57102acb58a4b5d1c9a52723af2b741ae5064e5a",
+      "git_blob": "4d8282699aa81337eda7aa3d532b3bc8abffbdad",
       "entries": 213,
       "counts": {
         "preserved": 153,
-        "revised_pending_retest": 60
+        "retest_preserved": 60
       },
       "runtime_mapping": "pending",
       "notes": "wayfarer-script/vale/halwick-05.md"
     },
     {
       "path": "wayfarer-script/vale/little-hollin-02.jsonl",
-      "git_blob": "10f1c2353bb96f495c43ac86f27e1b3f3a793ff5",
+      "git_blob": "cf4b57a847920f4d400ac3a6c40b4b16295e5203",
       "entries": 206,
       "counts": {
         "preserved": 163,
-        "revised_pending_retest": 43
+        "retest_preserved": 43
       },
       "runtime_mapping": "pending",
       "notes": "wayfarer-script/vale/little-hollin-02.md"
     },
     {
       "path": "wayfarer-script/vale/halwick-06.jsonl",
-      "git_blob": "5fb3802df5339792b28a263811835ed9c0bfa311",
+      "git_blob": "9003238a0b04ec92ab92afdabb03a0cd0da36447",
       "entries": 212,
       "counts": {
+        "retest_preserved": 76,
         "preserved": 106,
-        "revised_pending_retest": 106
+        "revised_pending_retest": 30
       },
       "runtime_mapping": "pending",
       "notes": "wayfarer-script/vale/halwick-06.md"
