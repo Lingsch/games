@@ -2926,7 +2926,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `archery·c89e58`: You pull ${n === 1 ? 'an arrow' : n + ' arrows'} out of the straw.
 - `archery·203c74`: Six arrows, from the peg.
 
-### art.js (3 lines)
+### art.js (4 lines)
 - `art·2e8963`: s turn every frame; the drawn wheel
 - `art·9c35d4`: void main(){
 - `art·143f64`: void main(){
@@ -2935,6 +2935,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
           (cameraPosition.x>${cx.toFixed(2)} && vW.x>${side.toFixed(2)}) ||
           (cameraPosition.x< -${cx.toFixed(2)} && vW.x< -${side.toFixed(2)}))) discard;
       
+- `art·83d7ec`: Hold Z over an apple. Drag to move. E buys or steals while sneaking.
 
 ### artfx.js (22 lines)
 - `artfx·8cc562`: Naphtha Bolt
@@ -4548,7 +4549,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `fight·bf9640`: You draw a quarter faster.
 - `fight·bc108a`: A full draw looses two arrows.
 
-### game.js (90 lines)
+### game.js (93 lines)
 - `game·fb81b0`: ${e.name} travels with me now.
 - `game·c353a3`: Weapon put away.
 - `game·b980a1`: Weapon drawn.
@@ -4586,6 +4587,8 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `game·e67be3`: Seen. ${amt} added to your bounty (${S.bounty}).
 - `game·139710`: ${days} day${days > 1 ? 's' : ''} in the cells.${n ? ' Stolen goods are in the evidence chest.' : ''} You are rustier for it.
 - `game·d1295e`: s piglet can be grabbed at */ } else if (e === p.ride || ((e.def?.mount || e.def?.pet) && !e.ai.tgt && !e.hostilePC && !(e.ai.alertT > 0))) { /* a pony will be ridden, a dog patted */ } else if (X.canHail?.(e)) { /* a necromancer can speak to the dead */ } else if (!e.yielded && (e.t !== 
+- `game·0d84b3`: Drag to move
+- `game·0b8156`: Cottage not owned
 - `game·6e759a`: Speak to the dead
 - `game·d3591d`: Tell him to stay
 - `game·c1accd`: the post-rider's pony
@@ -4596,6 +4599,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `game·f960ee`: a small sailing boat
 - `game·ee700d`: Unlocked with the key.
 - `game·81e022`: Locked (${LOCK_NAMES[lk.lvl]}). You have no lockpicks. You could still hit it until it gives.
+- `game·53e902`: Point at an item to take it, the chest to browse, or the lid to close.
 - `game·a3bb81`: Webbed shut, thick as rope. It would burn, if you had a flame.
 - `game·454871`: The webs go up like paper.
 - `game·e220a2`: Caved in. A pickaxe and an hour would shift it.
@@ -5980,7 +5984,20 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `mylife·cb5179`: You look at the sky like a herder does, before you look at anything else.
 - `mylife·5b22d0`: You carry yourself like someone who has killed something bigger than a wolf.
 
-### news.js (185 lines)
+### news.js (198 lines)
+- `news·8364a8`: Inside the Vale
+- `news·caaf54`: Visit Little Hollin, the farms and Haskett’s Mill. Look for new details at the graveyard, shrine, tower and cottages.
+- `news·db9b90`: With modelled art enabled, hold Z and point. At Odda’s, E buys a red apple or steals it while sneaking. Drag with the left mouse button and turn the wheel to rotate. Release on green to place.
+- `news·309d34`: Try the table settings in Little Hollin. After buying the Widow’s Cottage you can move both chairs and the table. Objects on top travel with it.
+- `news·70ced6`: Hold Z and press E on an unlocked Little Hollin chest. Aim at an item to take it, the chest body to browse all contents, or the lid to close it. Ordinary interaction still opens the inventory directly.
+- `news·d9c658`: Weaver House and Wallside House
+- `news·3aaa37`: Follow the double diamonds on the weaving outside Weaver House to find the matching tapestry inside. At Wallside, look for the blue bench and the flowers by the door. Inside, two wood inlays show the valley at sunset.
+- `news·f41ace`: Three more homes in Halwick
+- `news·b91051`: Look for clipped shrubs outside Mott’s House, twin lamp stands at Old Wenlock’s, and lengths of freshly dyed cloth at Dyer House. Mott’s strongbox now sits beside the barrel. Wenlock’s bookshelf stands to the right of the hearth.
+- `news·92e48a`: At home in Halwick
+- `news·a54fee`: Find the cat among the pots at Tallow House, a game under the awning at Holloway’s Rooms, and a little sailboat outside Marsh House. Each home has a new interior, too.
+- `news·f036c2`: At work in Halwick
+- `news·d850ac`: Look for sealed letters behind the guild clerks, belts and dye samples at Bram’s, and a clock with a repair ticket at Hobb’s Workshop. The tanning rack now stands clear of Bram’s bed.
 - `news·794bb2`: Music for the Far Lands
 - `news·cb3c5d`: Every kind of far land now has its own piece, each built on the Call in its own way, with a quieter version for the night.
 - `news·8b96d1`: Listen for a harvest dance in the Golden Shires, harp and sunken bells in the Drowned Isles, a lonely harmonica in the Canyon Frontier, clockwork in the Machine Wastes and a street band in the Thousand Markets.
@@ -6166,6 +6183,23 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `news·e56bd9`: Command Beast, Command the Dead and Command Person turn a foe to your side for a while. Dismiss sends back what you called. Tend the Called heals it.
 - `news·a497db`: Teachers: Harron teaches Alteration, Mysticism and Conjuration; Granny Wenlow calls beasts; Brother Ansel raises the dead; Sister Maren, Quiet Tam, Mrs. Gubbins and Old Wenlock each teach a few.
 - `news·574e0f` foot: <button data-a="close">Close</button>
+
+### objects.js (15 lines)
+- `objects·e4937a`: Manifest HTTP
+- `objects·395a1f`: Incompatible room manifest
+- `objects·5f7302`: Bad placement
+- `objects·baed85`: Using original room
+- `objects·8330ae`: Buy the cottage before rearranging its furniture.
+- `objects·18143b`: The chair is occupied.
+- `objects·4a0af2`: Wheel to rotate. Release on green to place, or release Z to cancel.
+- `objects·1c4490`: Drag to clear table space or the floor by the hearth. Release Z to return.
+- `objects·1f7359`: Odda’s apple. Walk to carry, wheel to rotate. Green to place, release Z to return.
+- `objects·a1256f`: No clear space in reach. Item returned.
+- `objects·618545`: Seller unavailable
+- `objects·905415`: Not enough coin.
+- `objects·496492`: Furniture stays in the cottage.
+- `objects·20cd46`: Item returned. Take it first to carry it outside.
+- `objects·84b0d5`: Apple returned. Buy it or take it while sneaking before leaving.
 
 ### pack.js (1 lines)
 - `pack·7d83b4`: <button data-a="pkfav" data-id="${sel}">${P.fav[sel] ? 'Unstar' : 'Star'}</button></div></div>

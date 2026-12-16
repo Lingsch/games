@@ -11,7 +11,7 @@ const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies(
 const toS = v => { v = Math.max(0, Math.min(1, v)); return v <= .0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - .055; };
 const jobs = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')); const log = [];
 let n = 0, inB = 0, outB = 0;
-for (const [src, dst] of jobs) {
+for (const [src, dst, placements] of jobs) {
   const doc = await io.read(src), root = doc.getRoot();
   const one = doc.createMaterial('art').setBaseColorFactor([1, 1, 1, 1]).setDoubleSided(true).setRoughnessFactor(1).setMetallicFactor(0);
   let prims = 0, glow = 0;
@@ -27,7 +27,16 @@ for (const [src, dst] of jobs) {
     p.setMaterial(one); prims++; if (lit) glow++;
   }
   for (const mt of root.listMaterials()) if (mt !== one) mt.dispose();
-  await doc.transform(uninstance(), flatten(), join({ keepNamed: false }), dedup(), prune(), weld(), unpartition(), meshopt({ encoder: MeshoptEncoder, level: 'medium' }));
+  // Only explicitly activated placements retain a separate draw and a named node.
+  if (placements) {
+    const keep = new Set(JSON.parse(fs.readFileSync(placements, 'utf8')).objects.map(o => o.node));
+    for (const node of root.listNodes()) {
+      node.getMesh()?.setName('');
+      if (!keep.delete(node.getName())) node.setName('');
+    }
+    if (keep.size) throw new Error('Missing placement nodes: ' + [...keep]);
+  }
+  await doc.transform(uninstance(), flatten(), join({ keepNamed: !!placements }), dedup(), prune(), weld(), unpartition(), meshopt({ encoder: MeshoptEncoder, level: 'medium' }));
   fs.mkdirSync(path.dirname(dst), { recursive: true }); await io.write(dst, doc);
   const draws = root.listMeshes().reduce((a, m) => a + m.listPrimitives().length, 0);
   log.push([path.basename(dst), prims, draws, glow]);

@@ -1,0 +1,74 @@
+# Wayfarer 16.16 · PC object interactions
+
+Use a fresh local origin for testing so a production save stays separate.
+
+## Little Hollin chests
+
+With modelled interiors enabled, hold Z and press E over an unlocked chest in any of the six rooms. Point at a stack and press E to take from it, at the body to browse, or at the lid to close. The first six stacks appear inside. The regular interaction opens the complete inventory. Locks and ownership still apply. Closing the lid or leaving the room preserves inventory changes.
+
+## Try it
+
+From the repository root run `python -m http.server 8123 --bind 127.0.0.1` and open [Wayfarer](http://127.0.0.1:8123/wayfarer/). With modelled buildings enabled, visit Odda in Halwick while she is available. Approach the red apples on the left of the counter.
+
+- Hold **Z** and move the mouse onto an apple. When the pointer is locked, the mouse moves the selection ring while Z is held. Release Z for normal camera and interaction controls.
+- While holding **Z**, hold the left mouse button over an apple. Walk with WASD while holding both. Aim at clear wood in the center of the counter or at the shop floor and rug in front of it. Keep the apple close and clear of feet, other stock and the doorway. Green means the apple fits. Red returns it to its previous spot. Roll the wheel to turn it in 30-degree steps. Release the mouse to place, or release Z first to cancel. Move closer if the bin or destination is out of reach.
+- Pressing **E** at the exit while carrying unpaid stock returns the apple to its last spot and keeps you inside. Release Z to resume ordinary door controls. Odda keeps ownership. Arranging her stock costs nothing. Saved positions and rotations live in `world.displayPositions` under the original placement ID. Only a completed drop changes the save. Taking an apple clears its placement.
+- Read the owner, weight, base worth and current price. Press **E** while holding Z to buy one. In sneak mode the red prompt changes to **Steal** and the existing witness and theft rules apply.
+- **B** switches camera mode. Far Hand extends reach from 1.5 to 6 metres. The counter row in Trade draws from the same eight placements. The original loose apple in the middle of the counter remains a separate pickup.
+
+Only the eight red apples are active. Each has a persistent key in world.taken. A taken placement stays empty. Inventory uses the existing stack and stolen count. Selling an apple back uses the normal barter stock. Physical resupply, identity after stacking, carrying through doors, throwing, placement on other surfaces, examination, other produce and other rooms remain future work. Drawn or missing models retain the original interactions. No new physical counter offers appear in drawn mode.
+
+## Build and test
+
+The runtime subset is derived from [Art’s measured source](https://github.com/Lingsch/games/tree/7f2889cf2e15194747a6cebae916922d0451fc7d/wayfarer/art/studies/vale-odda). Keep the original HD file in interiors for fallback. The optional third value in an art bake job is the runtime manifest path. Named placements stay separate, other geometry joins and removable apples do not cast permanent baked shadows.
+
+Use the existing artbake Python dependencies (numpy, scipy, embreex, Pillow), Node with @gltf-transform/core, extensions and functions 4.5.1 plus meshoptimizer, and Python Playwright with Chromium. From the repository root run
+
+```sh
+python wayfarer-dev/objects/build.py /path/to/wayfarer-art/wayfarer/art/studies/vale-odda
+CHROMIUM=/path/to/chromium python wayfarer-dev/objects/test.py
+```
+
+The test advances game frames explicitly. It targets projected fruit positions with actual mouse events, uses keyboard interaction and tests walking with an apple, rotating it, rejected drops, counter and rug persistence, the exit warning, barter, reach, old pickup keys, save/reload, drawn mode and rejection of a draft manifest. The legacy fixture simulates the older taken-key layout. Set SCREENSHOT to a local PNG path for a view of the target.
+
+## Little Hollin
+
+The two [Art deliveries](https://github.com/Lingsch/games/tree/3095d2d3ebd10cc25535129e9b8cf7f4e052a7fc/wayfarer/art/studies) are vale-hollin-01 and vale-hollin-02. Only their game folders supply runtime assets. Layout values register the frontages, contact sheets, lamps and room cutaways. Keep the Widow’s Cottage unlit by new lamps.
+
+With modelled art enabled, try Z and left drag on the three original table pickups in each of the six buildings. Aim at empty table space or the clear floor between the table and hearth. Release Z to cancel. Ordinary pickup rules apply to E. A red Steal prompt means the item belongs to someone else. Arranging it leaves the original owner and ID intact. Quest items, books and the remaining draft placements stay outside this movement pass.
+
+The table uses its existing furniture mesh as the support, with a 15 cm inset. The floor uses the actual room surface height. Saved placements are validated against their own room. Tables use world.displayPositions under the original pickup key. Taking the item clears that entry and sets the existing world.taken key.
+
+Run the shop regression above and then run this from the repository root.
+
+```sh
+CHROMIUM=/path/to/chromium python wayfarer-dev/objects/hollin.py
+```
+
+Set VIEWS to an existing directory for both camera views of each room. The test sets the Lamps quest to complete to exercise Pell’s purchase callbacks directly. It uses an isolated browser profile.
+
+## Precision controls for furniture and containers
+
+Hold **Z** in a modelled Little Hollin interior and point at a cupboard, chest, barrel, set of drawers, bed, chair or hearth. Press **E** for the usual game action. Both chairs can be targeted independently. Locks, inventory, ownership, sleep restrictions and seat occupancy still use the original actions. Far Hand extends container reach. It does not extend seating, sleep or cooking range.
+
+In third person, holding Z temporarily hides the local player model while aiming in Little Hollin and Odda’s shop. Release Z to restore the normal view. The camera stays in place. Other furniture, including school desks, still blocks the cursor. Change angle if the pointer cannot reach the target.
+
+Except for the cottage chair below, these are fixed targets. Each range of triangles in the existing furniture mesh maps back to one action. If the geometry builder changes vertex order or starts indexing, update the range mapping and repeat the 48-target test in hollin.py. Opening storage uses the existing inventory interface. Doors and lids do not animate in this pass.
+
+Run `node wayfarer-dev/objects/reach.mjs` to check physical reach and Far Hand separately from camera occlusion.
+
+## Widow’s Cottage chair pilot
+
+After purchasing the cottage, face the table from the entrance and aim at the left chair. Hold Z, then hold the left mouse button to lift it. Walk with WASD and turn the chair with the wheel in 30-degree steps. Aim at clear floor within 1.55 m. Green permits placement. Release the mouse to place the chair or release Z first to cancel. E still sits in the chair. Walk to stand.
+
+The chair stays in this room. Leave the doorway and workshop spaces clear. An occupied chair cannot be moved. Only a settled pose is saved under `world.displayPositions['in_cotD/chair_left']`. The separate chair mesh replaces the original triangles, and the same seat and collider follow it. Drawn mode retains the moved chair. Older saves start at the original position.
+
+Run hollin.py for the purchase, input, collision, save and seating tests. reach.mjs checks repeated collision grid moves and invalid save fallback.
+
+## Pass 7 | Moving the dining set
+
+Both chairs and the dining table can now move in the purchased Widow’s Cottage. Furniture elsewhere remains fixed. Hold Z and drag an exposed part of the tabletop. The wheel turns the table in 90-degree steps. Chairs still turn in 30-degree steps. Release the mouse over green floor space to place, or release Z first to cancel. Move a chair away first if it blocks the new footprint.
+
+The original table frame stores the placement of each item on the tabletop. A turn or move transforms the view and pickup locations together. This includes the existing book and tag. Their original IDs and pickup rules remain intact. The necklace stays on the drawers. Items on the floor remain in room coordinates. A removed item stays removed.
+
+The browser regression covers a rotated table, cancellation, both chair positions, a taken cup, targeting the apple after reload, and quest item locations. The reach test cycles through 100 table poses and checks bounds, collision, local coordinates, and floor independence.

@@ -2,6 +2,12 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 16.16', 'Inside the Vale', [
+    'Visit Little Hollin, the farms and Haskett’s Mill. Look for new details at the graveyard, shrine, tower and cottages.',
+    'With modelled art enabled, hold Z and point. At Odda’s, E buys a red apple or steals it while sneaking. Drag with the left mouse button and turn the wheel to rotate. Release on green to place.',
+    'Try the table settings in Little Hollin. After buying the Widow’s Cottage you can move both chairs and the table. Objects on top travel with it.',
+    'Hold Z and press E on an unlocked Little Hollin chest. Aim at an item to take it, the chest body to browse all contents, or the lid to close it. Ordinary interaction still opens the inventory directly.',
+  ]],
   ['Build 16.15', 'Weaver House and Wallside House', [
     'Follow the double diamonds on the weaving outside Weaver House to find the matching tapestry inside. At Wallside, look for the blue bench and the flowers by the door. Inside, two wood inlays show the valley at sunset.',
   ]],

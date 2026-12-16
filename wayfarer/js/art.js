@@ -1,3 +1,4 @@
+import { loadRoom, syncDisplay } from './objects.js';
 import {marketFront} from './marketfronts.js';
 // Wayfarer: the modelled art from Rod's art handoff 13, worn over the drawn world.
 // Nothing about a building changes but how it looks: its walls (collision), door, owner, lock and save data stay as
@@ -182,6 +183,18 @@ function markets(cell) { const g = s => ART_G.find(x => x.k === 'market' && x.si
 function setupVale(cell) {
   for (const k in BUILDINGS) { const b = BUILDINGS[k]; if (ART_B[k] && b.mesh) buildingSlot(b, cell); }
   wheelSlot(cell);
+  // Barn replacements have drawn fallbacks. Outdoor landmarks are additive.
+  function detail(key, folder, point, fallback) {
+    const holder = new THREE.Group();
+    holder.position.set(point.x,point.y,point.z);
+    if (fallback) holder.rotation.copy(fallback.rotation);
+    cell.group.add(holder);
+    SLOTS.add({key,cell,holder,x:point.x,z:point.z,skip:ruined,
+      files:['near','far'].map(lod=>folder+'/'+lod+'/'+key+'.glb'),
+      hide:fallback ? active=>{fallback.visible=!active;} : undefined});
+  }
+  for (const {key,mesh} of cell.barns || []) detail(key,'farms',mesh.position,mesh);
+  for (const key of ['graveyard','shrine']) detail(key,'landmarks',flat(key));
   try { markets(cell); } catch (e) { SKIPPED.push('markets: ' + e.message); }
   for (const g of ART_G) {
     if (g.k !== 'court' && g.k !== 'yard') continue; const [t, id] = g.host.split(':'), rad = g.items.length === 1 ? 1.6 : 2.3;
@@ -209,6 +222,21 @@ X.artTest = { SLOTS, FILES, REACH, SKIPPED, PLACED, tris, decide, artOn,
 // Model, camera cutaway bounds and wall inset in metres.
 const interiors = {
   in_houseF: ['interiors/Weaver.glb', 3.6, 3.1, 3.56, 3.03, 3.02],
+  in_farmN: ["interiors/Hartley.glb", 3.6, 3.1, 3.56, 3.03, 3.02],
+  in_farmW: ["interiors/ShrineRoad.glb", 3.6, 3.1, 3.56, 3.03, 3.02],
+  in_farmW2: ["interiors/Upper.glb", 3.6, 3.1, 3.56, 3.03, 3.02],
+  in_farmS: ["interiors/Pasture.glb", 3.6, 3.1, 3.56, 3.03, 3.02],
+  in_mill: ["interiors/Haskett.glb", 4.1, 3.6, 4.06, 3.53, 3.52],
+  in_granny: ["interiors/Wenlow.glb", 3.1, 2.85, 3.06, 2.78, 2.77],
+  in_wickhut: ["interiors/Wick.glb", 3.6, 3.1, 3.56, 3.03, 3.02],
+  in_fisher: ["interiors/Netmender.glb", 3.6, 3.1, 3.56, 3.03, 3.02],
+  in_tower: ["interiors/Harron.glb", 4.1, 4.1, 4.06, 4.03, 4.02],
+  in_mayor: ["interiors/Pell.glb", 3.6, 3.1, 3.56, 3.03, 3.02],
+  in_school: ["interiors/School.glb", 4.1, 3.1, 4.06, 3.03, 3.02],
+  in_cotA: ["interiors/Reed.glb", 3.6, 3.1, 3.56, 3.03, 3.02],
+  in_cotB: ["interiors/Fenner.glb", 3.6, 3.1, 3.56, 3.03, 3.02],
+  in_cotC: ["interiors/Lowe.glb", 3.6, 3.1, 3.56, 3.03, 3.02],
+  in_cotD: ["interiors/Widow.glb", 3.6, 3.1, 3.56, 3.03, 3.02],
   in_wallside: ['interiors/Wallside.glb', 3.6, 3.1, 3.56, 3.03, 3.02],
   in_inn:   ['inn/Wrong-Cat-Room.glb', 6.55, 5.0, 6.45, 4.87, 4.93],
   in_smithy: ['interiors/Coalhand.glb', 4.1, 3.6, 4.04, 3.52, 3.46],
@@ -233,7 +261,7 @@ function syncInterior() {
   if (!c.roomAsset && artOn() && !c.roomPending && Date.now() >= (c.roomRetry || 0)) {
     c.roomPending=true;
     const [file, cx, cz, side, front, back] = interiors[c.id];
-    loader.load(BASE + file, g => {
+    loadRoom(loader,c,file).then(g => {
       const room = prep(g.scene);
       const inner=toonMat({fx:1,band:.12,soft:.03,lit:.55,side:THREE.DoubleSide});
       // Cut away the wall between the high follow camera and the player.
@@ -245,8 +273,14 @@ function syncInterior() {
       `);
       room.traverse(o=>{ if(o.isMesh)o.material=inner; });
       c.group.add(room); c.roomAsset=room;
+      if (c.tableSurface) c.cutaway=[cx,cz,side,front,back];
+      if (g.nodes) {
+        c.display=g.nodes; c.cutaway=[cx,cz,side,front,back];
+        syncDisplay(c);
+        if (G.cell===c && !G.touch && artOn()) X.toast?.('Hold Z over an apple. Drag to move. E buys or steals while sneaking.');
+      }
       room.visible=artOn(); c.roomBase.visible=!room.visible;
-    },undefined,e=>{c.roomPending=false; c.roomRetry=Date.now()+60000; (window.wfArtErrors ||= []).push(String(e));});
+    }).catch(e=>{c.roomPending=false; c.roomRetry=Date.now()+60000; (window.wfArtErrors ||= []).push(String(e));});
   }
   if (c.roomAsset) { c.roomAsset.visible=artOn(); c.roomBase.visible=!artOn(); }
 }
