@@ -4,6 +4,16 @@ Writing maintains the [script index](manifest.json) on the `wayfarer-script` bra
 
 ## Current scripts
 
+### December 16 review drafts
+
+[Halwick 07](vale/halwick-07.jsonl) follows the graveyard voices, Ansel and Edric, and choices at the crypt. [Gameplay notes](vale/halwick-07.md)
+
+[Halwick 08](vale/halwick-08.jsonl) covers Edwin’s inquiry, Tally’s ledger and five outcomes for the die. [Gameplay notes](vale/halwick-08.md)
+
+[Saltmarrow 01](north/saltmarrow-01.jsonl) follows the road north to Gullwatch and six local quests. [Gameplay notes](north/saltmarrow-01.md)
+
+These 638 entries await review and runtime mapping. The three samples contain only new writing from their respective batches.
+
 ### New Vale drafts for review
 
 [Halwick 05](vale/halwick-05.jsonl) adds 213 entries about Harry’s apples, the Cat’s bill and Florrie’s cart. [Gameplay notes](vale/halwick-05.md) propose the first inspection clue on a single red apple at Odda’s. It requires persistent identity and visible lettering.
