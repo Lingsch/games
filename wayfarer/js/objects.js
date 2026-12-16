@@ -42,10 +42,18 @@ export async function loadRoom(loader, c, original) {
   return loader.loadAsync(new URL(original, base).href);
 }
 
-// Only the clear center of Odda's worktop supports placement in this pass.
-function onCounter({x,y,z,turn}) {
+// Measured bounds in the shop. Keep the entry, bed and storage clear.
+function supported(at) {
+  if (![at.x,at.y,at.z].every(Number.isFinite) ||
+      !Number.isInteger(at.turn) || at.turn < 0 || at.turn >= 12) return false;
+  if (at.surface === 'floor') return Math.abs(at.x) <= 2.65 && at.z >= -.12 &&
+    at.z <= 2.9 && !(at.z > 2 && Math.abs(at.x) < 1.24) &&
+    at.y >= -.025 && at.y <= .05;
+  return !at.surface && onCounter(at); // Includes the original counter saves.
+}
+function onCounter({x,y,z}) {
   return x >= -.61 && x <= .58 && z >= -1.29 && z <= -.70 &&
-    y === 1.098 && Number.isInteger(turn) && turn >= 0 && turn < 12;
+    y === 1.098;
 }
 function pose(o, at) {
   const [x,y,z] = o.home;
@@ -58,7 +66,7 @@ export function syncDisplay(c) {
   c.display?.forEach(o => {
     const saved = S.world.displayPositions?.[o.id];
     const [x,y,z] = o.home;
-    Object.assign(o, o.movable && saved && onCounter(saved) ?
+    Object.assign(o, o.movable && saved && supported(saved) ?
       {x:saved.x,y:saved.y,z:saved.z,turn:saved.turn} : {x,y,z,turn:0});
     pose(o,o);
     o.mesh.visible = !S.world.taken[o.id];
@@ -114,7 +122,7 @@ export function startMove() {
   const o = pick();
   if (!drag && o?.movable && inRange(o) && !G.player.act) {
     drag = {o, turn:o.turn};
-    X.toast('Move to the clear counter. Wheel rotates. Release Z to cancel. Odda still owns it.');
+    X.toast('Odda’s apple. Walk to carry, wheel to rotate. Green to place, release Z to return.');
   }
   return true;
 }
@@ -123,14 +131,24 @@ export function rotateMove(delta) {
   drag.turn = (drag.turn + Math.sign(delta) + 12) % 12;
   return true;
 }
+// The held pose is transient. Keep the last settled position for saves,
+// interrupted moves and room transitions.
+function carriedPose(turn) {
+  const p = G.player, a = G.camYaw;
+  return {x:p.x + .31*Math.cos(a) - .48*Math.sin(a),
+    z:p.z - .31*Math.sin(a) - .48*Math.cos(a),
+    y:p.y + (p.sneak ? .87 : 1.18),turn};
+}
 function destination() {
   const {o,turn} = drag;
   if (!aiming() || !G.input.precise || G.cell.display.get(o.mesh) !== o ||
-      !o.mesh.visible || G.player.act || !inRange(o)) return;
+      !o.mesh.visible || G.player.act) return;
   const hit = surface(o.mesh);
-  if (!hit || Math.abs(hit.point.y - 1.098) > .002) return;
-  const {x,z} = hit.point, at = {x,y:1.098,z,turn};
-  if (!onCounter(at) || !inRange(at)) return;
+  if (!hit || hit.object.parent !== o.mesh.parent || G.cell.display.has(hit.object)) return;
+  const {x,y,z} = hit.point;
+  const at = Math.abs(y-1.098) <= .002 ? {x,y:1.098,z,turn} : {x,y,z,turn,surface:'floor'};
+  if (!supported(at) || !inRange(at)) return;
+  if (at.surface && G.ents.some(e => !e.gone && Math.hypot(e.x-x,e.z-z) < (e.r || .35)+.11)) return;
   const near = p => Math.hypot(p.x-x,p.z-z) < .22;
   for (const p of G.cell.display.values()) if (p !== o && p.mesh.visible && near(p)) return;
   if (G.cell.loose.some(p => !p.gone && near(p))) return;
@@ -168,7 +186,7 @@ export function pointDisplay() {
   marker.style.top = (1-cursor.y)*50 + '%';
   if (drag) {
     const at = destination();
-    pose(drag.o,at || drag.o);
+    pose(drag.o,at || carriedPose(drag.turn));
     marker.style.background = at ? '#75ef90' : '#ef6956';
     G.focus = null;
     return;
@@ -214,7 +232,14 @@ export function transferDisplay(o, merchant, stolen = false) {
 }
 export function useDisplay(commit) {
   if (!G.input.precise || !aiming()) return false;
-  if (drag) return true;
+  if (drag) {
+    const door = G.cell.exit, p = G.player;
+    if (door && Math.hypot(p.x-door.x,p.z-door.z) < 1.15) {
+      endMove();
+      X.toast('Apple returned. Buy it or take it while sneaking before leaving.', 'warn');
+    }
+    return true;
+  }
   const o = G.focus?.ob;
   if (o?.kind !== 'display' || pick() !== o || !inRange(o) || G.player.act) return true;
   const stolen = !!G.player.sneak;

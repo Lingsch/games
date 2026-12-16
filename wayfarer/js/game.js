@@ -1,4 +1,4 @@
-import { pointDisplay, useDisplay, displayInfo, syncDisplay } from './objects.js';
+import { endMove, pointDisplay, useDisplay, displayInfo, syncDisplay } from './objects.js';
 // Wayfarer: the running world. You, the camera, everyone's day, doors and rooms, what you can touch, what the Watch
 // thinks of it, and the passing of time.
 import * as THREE from './three.js';
@@ -110,6 +110,7 @@ function updateSpawns() {
   }
 }
 export function enterCell(id, at = {}, first) {
+  endMove();
   { const r = X.cellRedirect?.(id, at); if (r) id = r; }
   const p = G.player, old = G.cell; if (p?.ride) getDown(true); if (p) p.glide = false;
   if (old) { for (const e of G.ents.slice()) if (e !== p) removeEnt(e); old.group.remove(p.model.root); old.group.remove(p.shadow); G.scene.remove(old.group); for (const s of C.shots) if (s.mesh) old.group.remove(s.mesh); C.shots.length = 0; for (const s of SPAWNS) s.ents = null;
