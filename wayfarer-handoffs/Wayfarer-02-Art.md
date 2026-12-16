@@ -14,6 +14,12 @@ Follow [Interactive Object Standards v1](Wayfarer-Interactive-Object-Standards.m
 
 ## Current status
 
+**2026-12-16 CT • Character creator Build 5** · [Verified ebb319e](https://github.com/Lingsch/games/tree/ebb319ec90dfa7490f4b8fcd3e43d162f2264f27/wayfarer/art/studies/creation-01) on wayfarer-art supersedes Build 4. Gameplay should use this complete package once on a clean 16.19 test checkout. See Eyes-05.jpg, Eye-Choices-05.jpg, eyelids.js, creation.placements.json and README.md. No room objects changed. Classic and unsculpted characters retain their authored eyes.
+
+Four unique lid designs per race. Far Lands residents keep their shape through corruption. All 584 model, shape and detail combinations passed center visibility checks, with 64 distinct normalized contours. Local Chromium saved and restored a fourth-shape Kobold and loaded eight travellers. This character-only checkout omitted buildings. Gameplay should test extreme angles, eyelids against snouts and brows, crowded towns and equipment before release. No live deployment.
+
+## Earlier creator builds
+
 **2026-12-16 CT • Character creator through Build 4** · [Verified 45aeee0](https://github.com/Lingsch/games/tree/45aeee0a65c21f7b463741a6673a7cfb0f960f75/wayfarer/art/studies/creation-01) on wayfarer-art includes Builds 2 and 3. Gameplay should apply this installer once to a clean 16.19 development copy. Follow README.md. See Wardrobe-03.png, Trades-04.png and wardrobe.placements.json. No new room objects. Existing equipment stats and ruin rules remain unchanged.
 
 Clothing, accessories, four postures and looks for 24 trades plus rulers and envoys. Verified 146 dressed model/detail cases and 1,440 original resident identities. Chromium saved and reloaded a dressed Kobold and loaded eight travellers. Browser checkout contained character assets only and reported missing buildings. Gameplay needs to test crowded towns, performance, existing scarves and beards hiding brooches, doubled wings and other clipping. No live deployment. Survivor and wizard event decisions remain open.
@@ -137,6 +143,7 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-16 | Verified 7fc8f74. Character creator, 16 visual races, 73 variants, local save and reload. | Gameplay reviews integration and hardware tests. Build 2 supersedes this pass. |
 | 2026-12-16 | Verified 9710961. Character creation Build 2 and Far Lands generation on wayfarer-art. | Gameplay tests and integrates. Review survivor rules with Director. |
 | 2026-12-16 | Verified 3168d18 and 45aeee0 on wayfarer-art. Builds 3 and 4 extend 9710961. | Gameplay reviews complete installer and full game performance. |
+| 2026-12-16 | Verified ebb319e on wayfarer-art. Build 5 covers 64 eye designs on 16 peoples. | Gameplay tests and integrates the cumulative installer. |
 
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
