@@ -4,13 +4,15 @@ Writing maintains the [script index](manifest.json) on the `wayfarer-script` bra
 
 ## Current scripts
 
+[Little Hollin 01](vale/little-hollin.jsonl) contains 263 draft passages. See the [Gameplay handoff](vale/little-hollin.md) for conditions and the first integration pass.
+
 [Halwick](vale/halwick.jsonl) contains 505 UTF-8 JSON records, one per line. Read by stable `id`. The player sees only `text`. The `speaker`, `topic` and optional `section` fields describe the speaker or record, the keyword and the conditions for use. They are editorial descriptions. Preserve the existing game’s save keys, actor identities, topic unlocks, placeholders and quest effects when mapping them.
 
 | IDs | Contents | Review |
 | --- | --- | --- |
 | H01-001 to H01-183 | Halwick Revision 5, including eight records | Reference copy |
 | H02-001 to H02-058 | School, Watch, guild, market and Choir | Draft |
-| H03-001 to H03-255 | Work, wages, wedding, river and displacement | 66 preserved on first review, 187 preserved across retests, 2 revised again pending retest |
+| H03-001 to H03-255 | Work, wages, wedding, river and displacement | 66 preserved on first review, 187 preserved across retests, 2 revised with further testing waived |
 | H03-256 to H03-264 | Correspondence | Original text retained where the PDF ended |
 
 The [earlier replacement table](https://github.com/Lingsch/games/blob/c12e40b0fce36ecce5d03e09523709fcfa9d8eec/wayfarer-handoffs/writing/Halwick-03-Replacements-02.tsv) is already applied. Do not replay it. The [writing notes](https://github.com/Lingsch/games/blob/wayfarer-handoffs/wayfarer-handoffs/Wayfarer-04-Writing.md) supply branch conditions and story context. This hub supersedes their earlier wording for these IDs.
@@ -22,5 +24,7 @@ The [earlier replacement table](https://github.com/Lingsch/games/blob/c12e40b0fc
 3. Apply mapped changes to Gameplay’s current source. Regenerate the script exports and test dialogue, conditions and existing saves before publishing. Record the hub commit, integrated IDs and deferred entries with the release. No automatic publication is configured.
 
 ## Writing updates
+
+For regular batches, aim for 8,000 to 10,000 fresh player-facing words and supply a 5,000-word sample from the new batch with a separate key. Match Pangram reports to the tested passages and preserve human-labeled spans exactly. When the reported AI-generated share is below 10%, make any remaining useful fixes and move to new writing without another dedicated retest. Record any untested changes honestly.
 
 Keep existing IDs stable when revising text. Assign new IDs for new lines. Update the index with each batch and verify the files at the final commit. Keep review samples and reports separate from runtime text.
