@@ -37,6 +37,36 @@
       },
       "runtime_mapping": "pending",
       "notes": "wayfarer-script/vale/halwick-04.md"
+    },
+    {
+      "path": "wayfarer-script/vale/halwick-05.jsonl",
+      "git_blob": "22fe4582dd2c449a40d53af8228ff0a0d7d9e1d2",
+      "entries": 213,
+      "counts": {
+        "draft": 213
+      },
+      "runtime_mapping": "pending",
+      "notes": "wayfarer-script/vale/halwick-05.md"
+    },
+    {
+      "path": "wayfarer-script/vale/little-hollin-02.jsonl",
+      "git_blob": "76bcb0f9d5ba5c3a5285dbf60ae7189ecf46d892",
+      "entries": 206,
+      "counts": {
+        "draft": 206
+      },
+      "runtime_mapping": "pending",
+      "notes": "wayfarer-script/vale/little-hollin-02.md"
+    },
+    {
+      "path": "wayfarer-script/vale/halwick-06.jsonl",
+      "git_blob": "bf6f7007b88ef6e7f7f4e5b83faa0eb245bbda9f",
+      "entries": 212,
+      "counts": {
+        "draft": 212
+      },
+      "runtime_mapping": "pending",
+      "notes": "wayfarer-script/vale/halwick-06.md"
     }
   ]
 }
