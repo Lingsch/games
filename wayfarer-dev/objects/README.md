@@ -1,6 +1,14 @@
-# Wayfarer 16.16 · PC object interactions
+# Wayfarer 16.17 · PC object interactions
 
 Use a fresh local origin for testing so a production save stays separate.
+
+## Examine
+
+With modelled interiors on, hold Z over a nearby apple at Odda’s or a precision target in Little Hollin and press I. Drag to see the sides or underside. Use the wheel or zoom buttons, then Reset to return to the original angle. Escape or Done returns to the room. I alone still opens inventory. Inspecting a chest shows its shell. Open it first to examine a visible stack separately.
+
+The viewer uses the current mesh or a single fixture’s triangle range with neutral lighting. It renders on demand while play is paused. No item transfer, placement, unlock or clue is triggered by opening the viewer.
+
+Run `node wayfarer-dev/objects/reach.mjs` and the Playwright scripts `test.py`, `hollin.py` and `viewer.py` in this directory. Set CHROMIUM to the executable path when needed. The viewer test checks GPU resource counts after repeated opens. Its software rendering times are environment specific.
 
 ## Little Hollin chests
 

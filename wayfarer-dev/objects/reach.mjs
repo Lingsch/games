@@ -33,6 +33,7 @@ const room = G.cell, chair = room.chair, grid = room.col;
 const count = grid.all.length;
 const blocks = (x,z) => grid.resolve({x:x+.05,z},.1);
 assert.equal(room.id,'in_cotD');
+S.world.flags.ownCottage=1;
 for (let i=0;i<100;i++) {
  const x = i%2 ? -1 : 1, z = -1;
  S.world.displayPositions[chair.id]={x,y:0,z,turn:i%12};
@@ -85,3 +86,16 @@ saved[table.id]={x:1,y:0,z:-1,turn:1};
 syncDisplay(room);
 assert.equal(table.x,table.home.x);
 console.log('Table rotation, contents, floor items, obstructions and legacy saves passed');
+const original=[apple.item,apple.owner,apple.id];
+saved[apple.id]={x:1.84,y:.82,z:.6,surface:'table',turn:2,owner:'other',item:'gold',id:'other'};
+saved[chair.id]={x:-1,y:0,z:-1,turn:2};
+S.world.flags.ownCottage=0;
+syncDisplay(room);
+assert.equal(chair.x,chair.home.x);
+assert.deepEqual([apple.item,apple.owner,apple.id],original);
+for(const bad of [undefined,'old',[],null]) {
+ S.world.displayPositions=bad;
+ syncDisplay(room);
+ assert.equal(apple.x,apple.home[0]);
+}
+console.log('Unowned furniture, old placement data and identity checks passed');

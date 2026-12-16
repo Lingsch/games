@@ -52,7 +52,7 @@ export function fillChest(s,list) {
     holder.add(m); holder.scale.setScalar(scale);
     holder.position.set((i%3-1)*.265-center.x*scale,.302-bounds.min.y*scale,
       (i<3?-.106:.106)-center.z*scale);
-    const target={kind:'contents',container:s.ob,row,x:s.ob.x,z:s.ob.z,r:s.ob.r};
+    const target={kind:'contents',source:m,container:s.ob,row,x:s.ob.x,z:s.ob.z,r:s.ob.r};
     m.traverse(o=>{if(o.isMesh)s.rows.set(o,target);});
     s.tray.add(holder);
   }
@@ -62,5 +62,6 @@ export function tickChest(c,p,dt) {
   if (!s || (!s.open && !s.progress)) return;
   if (Math.hypot(p.x-s.ob.x,p.z-s.ob.z)>7 || p.dead) s.open=false;
   const u=s.progress=Math.max(0,Math.min(1,s.progress+(s.open?1:-1)*dt/.45));
+  if (!u) fillChest(s,[]);
   s.top.rotation.x=-1.67*u*u*(3-2*u);
 }

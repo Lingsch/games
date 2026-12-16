@@ -1,4 +1,5 @@
 """Playwright regression on a private save. Set CHROMIUM if needed."""
+from examine import check_view
 import sys,json,threading,http.server,socketserver,os,functools,pathlib
 from playwright.sync_api import sync_playwright
 root=pathlib.Path(__file__).resolve().parents[2]
@@ -50,6 +51,8 @@ with sync_playwright() as pw:
  print(js('wf.G.cell.loose.map(o=>o.id)'))
  p.keyboard.down('z')
  aim(7)
+ check_view(p,True)
+ aim(7)
  if os.getenv('SCREENSHOT'): p.screenshot(path=os.environ['SCREENSHOT'])
  js('wf.S.opts.fp=true;wf.G.camPitch=.2;wf.step(10)')
  aim(7)
@@ -60,6 +63,8 @@ with sync_playwright() as pw:
  js('wf.G.player.z=1.22;wf.step(30)')
  aim(7)
  assert js('wf.Gm.focusInfo(wf.G.focus).verb==="Move closer"')
+ p.keyboard.press('i')
+ assert js('!wf.G.menu')
  p.keyboard.press('e')
  assert js('count()')==before
  js('wf.G.player.fx.push({id:"farhand",t:120,mag:1});wf.step(1)')

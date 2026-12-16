@@ -2,6 +2,11 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 16.17', 'A closer look', [
+    'With modelled interiors on, hold Z and point at an apple at Odda’s or a target in Little Hollin. Press I to examine it. Drag to turn it over, scroll to zoom and press Escape to return.',
+    'Looking leaves goods where they are. Open a chest before examining individual items inside.',
+    'Closed chests release their temporary displays. Loading a save checks furniture ownership and keeps item identities intact.',
+  ]],
   ['Build 16.16', 'Inside the Vale', [
     'Visit Little Hollin, the farms and Haskett’s Mill. Look for new details at the graveyard, shrine, tower and cottages.',
     'With modelled art enabled, hold Z and point. At Odda’s, E buys a red apple or steals it while sneaking. Drag with the left mouse button and turn the wheel to rotate. Release on green to place.',

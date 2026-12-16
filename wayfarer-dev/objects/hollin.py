@@ -1,4 +1,5 @@
 """Playwright regression on a private save. Set CHROMIUM if needed."""
+from examine import check_view
 import sys,json,threading,http.server,socketserver,os,functools,pathlib
 from playwright.sync_api import sync_playwright
 root=pathlib.Path(__file__).resolve().parents[2]
@@ -76,13 +77,19 @@ with sync_playwright() as pw:
     print('target',i,js('wf.Gm.focusInfo(wf.G.focus)'))
     assert js('wf.G.focus?.ob===fixture('+str(i)+') && !wf.G.focus.tooFar')
    target(2)
+   check_view(p)
+   target(2)
    p.keyboard.press('e')
    assert js('wf.G.player.seat===fixture(2)')
    js('wf.X.stand()')
    target(4)
+   check_view(p)
+   target(4)
    p.keyboard.press('e')
    assert js('!!wf.G.menu && !!wf.S.world.cont[fixture(4).cid]')
    p.keyboard.press('Escape')
+   target(6)
+   check_view(p)
    target(6)
    assert js('!!wf.Gm.lockState(fixture(6)) && !wf.S.world.cont[fixture(6).cid]')
    p.keyboard.press('e')
@@ -103,6 +110,9 @@ with sync_playwright() as pw:
     js('wf.step(1)')
     print('chest',js('[wf.G.focus?.ob?.kind,wf.Gm.focusInfo(wf.G.focus)]'))
     assert js('wf.G.focus?.ob?.kind==="'+kind+'"')
+    if kind=='contents':
+     check_view(p)
+     js('wf.step(1)')
     p.keyboard.press('e')
    prev=js('wf.R.itemCount("x_cup")')
    part('new TH.Box3().setFromObject(s8.tray.children[0]).getCenter(new TH.Vector3())','contents')
@@ -114,7 +124,7 @@ with sync_playwright() as pw:
    assert js('s8.tray.children.length===1 && wf.R.contOf(s8.ob)[0][0]==="gold"')
    part('s8.top.localToWorld(new TH.Vector3(0,.06,.32))','lid')
    js('wf.step(25)')
-   assert js('!s8.open && !s8.progress')
+   assert js('!s8.open && !s8.progress && !s8.rows.size && !s8.tray.children.length')
   js('Object.assign(wf.G.player,{x:1.44,z:1.25,yaw:Math.PI,vx:0,vz:0});camera()')
   p.keyboard.up('z')
   for fp in [False,True]:

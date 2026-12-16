@@ -99,8 +99,10 @@ function pose(o, at) {
   o.mesh.updateMatrix();
 }
 export function syncDisplay(c) {
+  if (S.world.displayPositions && (typeof S.world.displayPositions!=='object' ||
+      Array.isArray(S.world.displayPositions))) delete S.world.displayPositions;
   if (c.table) {
-    const saved = S.world.displayPositions || {};
+    const saved = S.world.flags.ownCottage && S.world.displayPositions || {};
     // Restore the whole group together, including swaps into vacated spots.
     for (const o of c.chairs) o.collider.off = true;
     const t = c.table, at = saved[t.id];
@@ -173,7 +175,8 @@ function surface(skip) {
   const targets = [c.roomAsset];
   if (c.chest) {
     c.chest.root.updateWorldMatrix(true,true);
-    targets.push(c.chest.root);
+    targets.push(c.chest.body,c.chest.top);
+    if (c.chest.open && c.chest.progress===1) targets.push(c.chest.tray);
   }
   if (c.table) {
     for (const o of [...c.chairs,c.table]) {
@@ -397,4 +400,21 @@ export function useDisplay(commit) {
     if (stolen) commit('theft', ITEMS[o.item].val);
   }
   return true;
+}
+
+// Resolve a fresh hit before opening a read-only view, just as for pickup.
+export function inspectTarget() {
+  if (!G.input.precise || !aiming() || drag || G.player.act) return;
+  const o=pick(), c=G.cell;
+  if (!o || (o.movable ? !inRange(o) : !fixtureReach(o))) return;
+  if (o.kind==='contents') {
+    const s=c.chest;
+    if (!s.open || s.progress!==1 || !o.row[1]) return;
+    return {source:o.source,name:ITEMS[o.row[0]].name};
+  }
+  if (c.chest && (o===c.chest.ob || o===c.chest.close))
+    return {source:c.chest.root,chest:c.chest,name:c.chest.ob.name};
+  if (o.mesh) return {source:o.mesh,name:o.item ? ITEMS[o.item].name : o.name};
+  const range=c.fixtures?.find(f=>f.ob===o);
+  if (range) return {source:c.tableSurface.fixtureMesh,range,name:o.name};
 }

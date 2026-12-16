@@ -5984,7 +5984,11 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `mylife·cb5179`: You look at the sky like a herder does, before you look at anything else.
 - `mylife·5b22d0`: You carry yourself like someone who has killed something bigger than a wolf.
 
-### news.js (198 lines)
+### news.js (202 lines)
+- `news·bd39ff`: A closer look
+- `news·4c9215`: With modelled interiors on, hold Z and point at an apple at Odda’s or a target in Little Hollin. Press I to examine it. Drag to turn it over, scroll to zoom and press Escape to return.
+- `news·d9a9d2`: Looking leaves goods where they are. Open a chest before examining individual items inside.
+- `news·92b0e2`: Closed chests release their temporary displays. Loading a save checks furniture ownership and keeps item identities intact.
 - `news·8364a8`: Inside the Vale
 - `news·caaf54`: Visit Little Hollin, the farms and Haskett’s Mill. Look for new details at the graveyard, shrine, tower and cottages.
 - `news·db9b90`: With modelled art enabled, hold Z and point. At Odda’s, E buys a red apple or steals it while sneaking. Drag with the left mouse button and turn the wheel to rotate. Release on green to place.
@@ -8090,7 +8094,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `treasure·1fa50f`: Treasure maps
 - `treasure·a475c0`: The X is on your map screen, and the line under the compass can follow it. It marks a mound of soft earth. A shovel opens it.
 
-### ui.js (32 lines)
+### ui.js (36 lines)
 - `ui·1f4fa9`: Something Written
 - `ui·a9a28d` foot: <button data-a="close">Put it down</button>
 - `ui·7114c5` hollin: Little Hollin
@@ -8121,8 +8125,12 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `ui·9bce0e` hydrashore: The Burning Mere
 - `ui·c65c8e` titanseat: The Titan's Seat
 - `ui·214c33`: 800 26px ui-rounded,system-ui,sans-serif
+- `ui·8146a6`: <b>${esc(info.name)}</b><span>${G.touch ? '' : '<kbd>E</kbd>'}<em>${esc(info.verb)}</em>${f?.precise && !f.tooFar && info.verb!=='Move closer' ? ' · <kbd>I</kbd> Examine' : ''}${info.sub ? ' · ' + esc(info.sub) : ''}${info.val ?
 - `ui·d4782b`: <span>Level up ready</span>
 - `ui·e1a5e6`: <span>Blade poisoned</span>
+- `ui·1233d1` sub: Drag to turn · Scroll to zoom
+- `ui·22da6c` foot: <button data-a="out">Zoom out</button><button data-a="in">Zoom in</button><button data-a="reset">Reset</button><button data-a="close">Done</button>
+- `ui·bc9f39`: Unable to open the model viewer.
 
 ### vfall.js (105 lines)
 - `vfall·505bdb` name: The Choir and the dead
