@@ -6,7 +6,11 @@
 
 ## Current status
 
-**Gameplay development** • [bc2c9ba](https://github.com/Lingsch/games/commit/bc2c9bacc4e3ed35f4172236e5ddfe20648fb58d) on wayfarer-gameplay, verified tree 2516c9123ab0a1f1c4094606e1c540490f34e028. Pass 6 of 10. No hub imports or release. The left chair in the purchased Widow’s Cottage is movable with Z + left drag and wheel rotation. This pilot restricts rearranging to the purchased home. E still sits. The same 74 targets now include 27 movable and 47 fixed. One mesh replaces the chair’s original triangles. Its seating point and collider follow the saved pose under in_cotD/chair_left.
+**Gameplay development** • [f735e43](https://github.com/Lingsch/games/commit/f735e43daa6666ab351000b65461d35044a62c8e) on wayfarer-gameplay, verified tree 4d53f7cdb568d0a64ae704ebdc7f5956c31cddd7. Pass 7 of 10. No hub imports or release. Live branches still 16.15. Both chairs and the table move only in the purchased Widow’s Cottage. Table turns in 90-degree steps, chairs in 30-degree steps. 75 precision targets including 29 movable and 46 fixed. Original-frame pickup coordinates preserve older table placements. The book and tag travel with the table under their original IDs. Floor and taken items stay separate.
+
+Stepped Chromium passed both chairs, cancel, rotation, tabletop pickup targeting after reload, cupboard, locked chest, purchase and 48 fixture checks. Node passed 100 table poses plus chair and reach tests. Syntax, imports and static baseline matched. Continuous play, physical devices, NPC furniture permissions and broader rollout remain open.
+
+**Pass 6** • [bc2c9ba](https://github.com/Lingsch/games/commit/bc2c9bacc4e3ed35f4172236e5ddfe20648fb58d) on wayfarer-gameplay, verified tree 2516c9123ab0a1f1c4094606e1c540490f34e028. Pass 6 of 10. No hub imports or release. The left chair in the purchased Widow’s Cottage is movable with Z + left drag and wheel rotation. This pilot restricts rearranging to the purchased home. E still sits. The same 74 targets now include 27 movable and 47 fixed. One mesh replaces the chair’s original triangles. Its seating point and collider follow the saved pose under in_cotD/chair_left.
 
 Stepped Chromium passed all 48 fixture targets, purchase gate, simulated NPC occupancy, blocked drop, rotation, old and new collision, reload, drawn fallback, seated direction and standing. Node tests passed reach, 100 reindexings and malformed or blocked save fallback. Syntax and imports passed, with unchanged 64 static findings. Still test continuous play, actual NPC routines and long-running saves.
 
@@ -28,7 +32,7 @@ Provisional ownership rule for this trial: Odda keeps stock until E buys or snea
 
 Stepped Chromium passed walking beyond original reach, saving while held, mat placement and reload into a rebuilt interior, retargeting, unpaid exit, sneak theft, purchase, shared trade stock, travel, art toggle, legacy ID and fallback. Syntax and imports passed. Static output matches all 64 baseline findings. Physical hardware, continuous play, pointer lock and cold restart remain unverified for this change.
 
-**Next** • Expand chair movement and pilot moving a table with supported objects. Decide permissions for rearranging furniture in NPC homes and how owners respond. Keep entrances and upgrade footprints clear.
+**Next** • Pilot an opening container with separate lid and visible stock, respecting existing lock, ownership and inventory records. Check art separability and prevent duplicate loot. Keep NPC homes fixed pending permission rules.
 
 ## Earlier planning notes
 
@@ -74,7 +78,7 @@ Live FXMAP covers 76 of 258 spells. The 182 remaining include 24 Alteration spel
 
 Rod wants each update to briefly summarize completed work, the next few builds and the current cycle total. Distinguish development from live. Count gameplay passes separately from public releases and report changes to scope.
 
-**Proposed interaction cycle** • 10 passes including the six completed through bc2c9ba. Planning estimate only. Pass 6 tested one movable chair with collision and seating. Pass 7 expands to the other chairs and tests table movement with items on top. Pass 8 pilots a working container lid and visible contents with existing locks. Pass 9 covers inspection, rotation and zoom. Pass 10 tests saves, ownership, performance and release readiness. Container work depends on separable art. Reassess after the table test. The six priorities in the design bible cover the broader game.
+**Proposed interaction cycle** • 10 passes including the seven completed through f735e43. Planning estimate only. Pass 6 tested one movable chair with collision and seating. Pass 7 covered the second cottage chair and moving the table with supported items. Pass 8 pilots a working container lid and visible contents with existing locks. Pass 9 covers inspection, rotation and zoom. Pass 10 tests saves, ownership, performance and release readiness. Container work depends on separable art. Reassess after the container test. The six priorities in the design bible cover the broader game.
 
 ## Working agreement
 
@@ -97,5 +101,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-15 | [34fb895](https://github.com/Lingsch/games/commit/34fb895edb988ef2b6926c432c2a58052f194a6f) on wayfarer-gameplay. Verified 48 fixed targets and improved close view. Unpublished. | Gameplay tests moving a chair with collision and seat position. |
 | 2026-12-15 | Recorded update format and proposed 10-pass interaction cycle. No game changes. | Gameplay revisits the estimate after the chair pilot. |
 | 2026-12-15 | [bc2c9ba](https://github.com/Lingsch/games/commit/bc2c9bacc4e3ed35f4172236e5ddfe20648fb58d) on wayfarer-gameplay. Pass 6 tested movable chair collision, rotation, seating and persistence. Unpublished. | Gameplay expands furniture and tests table support. |
+| 2026-12-15 | [f735e43](https://github.com/Lingsch/games/commit/f735e43daa6666ab351000b65461d35044a62c8e) on wayfarer-gameplay. Tested the cottage dining set and persistent table contents. Unpublished. | Gameplay checks lid and contents support for pass 8. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
