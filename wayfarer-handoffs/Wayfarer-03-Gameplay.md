@@ -6,6 +6,19 @@
 
 ## Current status
 
+**Build [16.18 at 46f55cf](https://github.com/Lingsch/games/commit/46f55cfaf6d69dee093e195b4803c428a67bb7fd) • Vale interactions**. One combined release on main and gh-pages. The overnight request was about six times the previous two-pass batch. Gameplay grouped this into 12 work areas. No new Art or Writing hub imports. The script index was regenerated from the live game.
+
+- Inspection now covers 368 targets in all 32 modelled Vale interiors, up from 75. There are 73 movable targets including the purchased cottage dining set. The Wrong Cat gained loose pickups. Baked scenery and most furniture remain fixed.
+- Each of 33 hinged chests has separate lid and inventory state. Keep existing locks, storage, ownership and ordinary E interaction. Visible stacks are additional, temporary targets.
+- Hold Z and press I over the soldier’s tag before taking it. A reverse view at 1.2× or higher teaches the existing Tobias connection on in_cotD_i13 only. This was a Gameplay choice from the existing Lamps quest. It adds one persistent journal observation without advancing the quest. Generic tags and inventory copies have no inscription.
+- Z + R returns a displaced small item if both spots are clear and in range. Handling alone carries no bounty. Owners can ask for it back if they perceive the player. After 15 in-game minutes an idle awake owner can put a visible item back within 1.8 m of both positions. These are initial tuning choices. A lawful owner who witnesses theft remembers the last item for that game day in conversation.
+
+**Verification** All 11 changed public files matched the tested release byte for byte. Chromium scripted views reached 368/368 targets with HD rooms loaded. The shop and six-room suites passed including 48 fixtures, returns, sleeping owners, theft memory, locks, reloads and two reads yielding a single journal entry. Node checked three concurrent vault lids, 360 underlying targets plus legacy placement and collision tests. All 190 modules passed syntax checks. Imports and duplicate checks passed. Same 64 existing static findings. For rollback, revert 46f55cf, test against 29e8a25 and publish both branches.
+
+**Open questions and next step** Do the owner delay and reach feel natural? Which authored clue should follow the tag? Next, verify on-foot reach and long saves, then consider cupboard and drawer mechanisms, owner recovery over longer distances and an approved second clue. Physical hardware and phone performance remain unverified. Coordinate Writing and Art hub imports only on request.
+
+## Previous builds
+
 **Build [16.17 at 29e8a25](https://github.com/Lingsch/games/commit/29e8a255f7086faf4266eed4897d58ac2d21aba0) • Gameplay passes 9 and 10 of 10.** Main and gh-pages verified. All seven changed public files matched the tested release byte for byte. No separate Gameplay branch or new Art or Script hub import. Regenerated the game script index.
 
 Hold Z over an in-range precision target at Odda’s or in Little Hollin, press I, drag to turn, scroll to zoom and use Reset or Escape. Inspection pauses play and isolates the object. Closed chests show only the shell. Visible stacks can be examined individually after opening. No new clue or quest content. The pilot covers the existing 75 base targets and visible chest stacks.
@@ -13,8 +26,6 @@ Hold Z over an in-range precision target at Odda’s or in Little Hollin, press 
 Build 10 checks ownership on furniture restore, ignores invalid placement data and releases temporary contents when lids close. The viewer renders on demand in one reusable canvas. In 16 Chromium cycles its tracked geometry, texture and program counts returned to zero on close. Software rendering does not establish physical PC or phone frame rates. Shop and Hollin browser tests passed, including inspect without transfer, 48 fixture targets, locks, contents, theft, purchase, movement and reload. Node checked legacy and malformed placements, identity and collisions. 189 modules passed syntax, imports and duplicate ID checks passed, and all 64 prior static findings matched. Long-running saves, sustained play and physical devices remain open.
 
 **Next decision** Which location should receive the next interaction pass, and which object will carry Writing’s first approved clue? Recommend testing an authored clue on one distinct object before expanding. Broader rollout is unnumbered. Roll back by reverting 29e8a25 onto the current main, retesting and publishing both branches.
-
-## Previous builds
 
 **Build 16.16 • Gameplay pass 8 of 10** · [Release 7538825](https://github.com/Lingsch/games/commit/75388256f9b7b7c123976af6c16845b7ebaa46e6) includes passes 1–8 and [Art 8342550](https://github.com/Lingsch/games/tree/834255016f252cab431cda10502d0092a3413c21/wayfarer/art/studies) farms and landmarks. Gameplay publishes through main and gh-pages. The old Gameplay branch is historical. No Script hub import. Regenerated the game script index.
 
@@ -96,7 +107,7 @@ Live FXMAP covers 76 of 258 spells. The 182 remaining include 24 Alteration spel
 
 Rod wants each update to briefly summarize completed work, the next few builds and the current cycle total. Distinguish development from live. Count gameplay passes separately from public releases and report changes to scope.
 
-**Interaction cycle** • 10 of 10 shipped through 16.17. Confirm the next cycle scope and estimate before numbering it.
+**Interaction cycles** • First cycle 10/10 through 16.17. The 16.18 overnight batch covered 12 work areas in one release. They were tag model, angle and zoom check, journal persistence, home and farm bindings, workplace stations, civic rooms, loose pickups, independent chests, voluntary returns, owner requests, owner tidying and theft memory. Next cycle scope remains open.
 
 ## Working agreement
 
@@ -124,5 +135,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-15 | [f735e43](https://github.com/Lingsch/games/commit/f735e43daa6666ab351000b65461d35044a62c8e) on wayfarer-gameplay. Tested the cottage dining set and persistent table contents. Unpublished. | Gameplay checks lid and contents support for pass 8. |
 | 2026-12-15 | [16.16 at 7538825](https://github.com/Lingsch/games/commit/75388256f9b7b7c123976af6c16845b7ebaa46e6) published on both branches. Pass 8 and Art 8342550. All 75 changed runtime and hub files matched the public site byte for byte. | Gameplay takes pass 9 and owns publishing. |
 | 2026-12-15 | [16.17 at 29e8a25](https://github.com/Lingsch/games/commit/29e8a255f7086faf4266eed4897d58ac2d21aba0) shipped inspection and completed cycle checks. All seven changed public files matched the tested release byte for byte. | Gameplay plans wider coverage and coordinates the first clue with Writing. |
+| 2026-12-15 | [16.18 at 46f55cf](https://github.com/Lingsch/games/commit/46f55cfaf6d69dee093e195b4803c428a67bb7fd) live and verified. 368 targets, 33 hinged chests, one inscription and owner responses. | Gameplay checks ordinary routes and expands storage. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
