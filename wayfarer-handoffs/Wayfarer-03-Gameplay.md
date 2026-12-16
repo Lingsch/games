@@ -6,6 +6,16 @@
 
 ## Current status
 
+**Build [16.17 at 29e8a25](https://github.com/Lingsch/games/commit/29e8a255f7086faf4266eed4897d58ac2d21aba0) • Gameplay passes 9 and 10 of 10.** Main and gh-pages verified. All seven changed public files matched the tested release byte for byte. No separate Gameplay branch or new Art or Script hub import. Regenerated the game script index.
+
+Hold Z over an in-range precision target at Odda’s or in Little Hollin, press I, drag to turn, scroll to zoom and use Reset or Escape. Inspection pauses play and isolates the object. Closed chests show only the shell. Visible stacks can be examined individually after opening. No new clue or quest content. The pilot covers the existing 75 base targets and visible chest stacks.
+
+Build 10 checks ownership on furniture restore, ignores invalid placement data and releases temporary contents when lids close. The viewer renders on demand in one reusable canvas. In 16 Chromium cycles its tracked geometry, texture and program counts returned to zero on close. Software rendering does not establish physical PC or phone frame rates. Shop and Hollin browser tests passed, including inspect without transfer, 48 fixture targets, locks, contents, theft, purchase, movement and reload. Node checked legacy and malformed placements, identity and collisions. 189 modules passed syntax, imports and duplicate ID checks passed, and all 64 prior static findings matched. Long-running saves, sustained play and physical devices remain open.
+
+**Next decision** Which location should receive the next interaction pass, and which object will carry Writing’s first approved clue? Recommend testing an authored clue on one distinct object before expanding. Broader rollout is unnumbered. Roll back by reverting 29e8a25 onto the current main, retesting and publishing both branches.
+
+## Previous builds
+
 **Build 16.16 • Gameplay pass 8 of 10** · [Release 7538825](https://github.com/Lingsch/games/commit/75388256f9b7b7c123976af6c16845b7ebaa46e6) includes passes 1–8 and [Art 8342550](https://github.com/Lingsch/games/tree/834255016f252cab431cda10502d0092a3413c21/wayfarer/art/studies) farms and landmarks. Gameplay publishes through main and gh-pages. The old Gameplay branch is historical. No Script hub import. Regenerated the game script index.
 
 Little Hollin’s six chests have hinged lids. Hold Z and press E on an unlocked chest, then target a stack to take, the body to browse or the lid to close. Up to six stacks share the underlying container inventory. Ordinary interaction opens the menu. The 75 base targets include 29 movable objects. Dynamic contents are counted separately. Art adds 15 sites including four exterior-only barns, with nine interiors.
@@ -13,8 +23,6 @@ Little Hollin’s six chests have hinged lids. Hold Z and press E on an unlocked
 All 75 changed runtime and hub files matched the public site byte for byte. Chromium passed 48 fixture targets, chest lock denial, direct and menu transfers, lid closure, furniture, reloads and shop regression. Farm and landmark tests passed. Syntax and imports passed. Same 64 baseline findings.
 
 Open checks include uninterrupted play, long-running saves, physical devices and full quest routes. Two straight-line samples at Harron’s tower were blocked in both the original and upgraded versions. Should visible storage expand to cupboards or more towns first? Next is pass 9, object inspection with rotation and zoom. For rollback, revert the release against its first parent b73483a, verify and publish the revert to both branches.
-
-## Previous builds
 
 **Gameplay development** • [f735e43](https://github.com/Lingsch/games/commit/f735e43daa6666ab351000b65461d35044a62c8e) on wayfarer-gameplay, verified tree 4d53f7cdb568d0a64ae704ebdc7f5956c31cddd7. Pass 7 of 10. No hub imports or release. Live branches still 16.15. Both chairs and the table move only in the purchased Widow’s Cottage. Table turns in 90-degree steps, chairs in 30-degree steps. 75 precision targets including 29 movable and 46 fixed. Original-frame pickup coordinates preserve older table placements. The book and tag travel with the table under their original IDs. Floor and taken items stay separate.
 
@@ -88,7 +96,7 @@ Live FXMAP covers 76 of 258 spells. The 182 remaining include 24 Alteration spel
 
 Rod wants each update to briefly summarize completed work, the next few builds and the current cycle total. Distinguish development from live. Count gameplay passes separately from public releases and report changes to scope.
 
-**Interaction cycle** • Eight of ten passes shipped in 16.16. Pass 9 adds inspection, rotation and zoom. Pass 10 tests saves, ownership, performance and regressions. Broader rollout remains separate.
+**Interaction cycle** • 10 of 10 shipped through 16.17. Confirm the next cycle scope and estimate before numbering it.
 
 ## Working agreement
 
@@ -115,5 +123,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-15 | [bc2c9ba](https://github.com/Lingsch/games/commit/bc2c9bacc4e3ed35f4172236e5ddfe20648fb58d) on wayfarer-gameplay. Pass 6 tested movable chair collision, rotation, seating and persistence. Unpublished. | Gameplay expands furniture and tests table support. |
 | 2026-12-15 | [f735e43](https://github.com/Lingsch/games/commit/f735e43daa6666ab351000b65461d35044a62c8e) on wayfarer-gameplay. Tested the cottage dining set and persistent table contents. Unpublished. | Gameplay checks lid and contents support for pass 8. |
 | 2026-12-15 | [16.16 at 7538825](https://github.com/Lingsch/games/commit/75388256f9b7b7c123976af6c16845b7ebaa46e6) published on both branches. Pass 8 and Art 8342550. All 75 changed runtime and hub files matched the public site byte for byte. | Gameplay takes pass 9 and owns publishing. |
+| 2026-12-15 | [16.17 at 29e8a25](https://github.com/Lingsch/games/commit/29e8a255f7086faf4266eed4897d58ac2d21aba0) shipped inspection and completed cycle checks. All seven changed public files matched the tested release byte for byte. | Gameplay plans wider coverage and coordinates the first clue with Writing. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
