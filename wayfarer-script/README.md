@@ -1,0 +1,26 @@
+# Wayfarer script hub
+
+Writing maintains the [script index](manifest.json) on the `wayfarer-script` branch of Lingsch/games. Gameplay selects the revision to integrate when preparing a release. Import only the files listed in the index. The rest of this branch is an inherited snapshot of the game.
+
+## Current scripts
+
+[Halwick](vale/halwick.jsonl) contains 505 UTF-8 JSON records, one per line. Read by stable `id`. The player sees only `text`. The `speaker`, `topic` and optional `section` fields describe the speaker or record, the keyword and the conditions for use. They are editorial descriptions. Preserve the existing game’s save keys, actor identities, topic unlocks, placeholders and quest effects when mapping them.
+
+| IDs | Contents | Review |
+| --- | --- | --- |
+| H01-001 to H01-183 | Halwick Revision 5, including eight records | Reference copy |
+| H02-001 to H02-058 | School, Watch, guild, market and Choir | Draft |
+| H03-001 to H03-255 | Work, wages, wedding, river and displacement | 189 revised pending retest and 66 preserved |
+| H03-256 to H03-264 | Correspondence | Original text retained where the PDF ended |
+
+The [earlier replacement table](https://github.com/Lingsch/games/blob/c12e40b0fce36ecce5d03e09523709fcfa9d8eec/wayfarer-handoffs/writing/Halwick-03-Replacements-02.tsv) is already applied. Do not replay it. The [writing notes](https://github.com/Lingsch/games/blob/wayfarer-handoffs/wayfarer-handoffs/Wayfarer-04-Writing.md) supply branch conditions and story context. This hub supersedes their earlier wording for these IDs.
+
+## Gameplay release procedure
+
+1. Fetch `wayfarer-script` and pin its commit. Read `wayfarer-script/manifest.json` and the indexed files at that commit. Check each Git blob and row count. Compare IDs and text against the last integrated version.
+2. Map each selected ID to its runtime speaker, keyword and state. On first integration review overlaps between batches. For example, both Clems use the same name, but the baker and the relief worker have separate knowledge and jobs. Never merge their post-sitting memories. Test the alternative routes, evidence ownership and missing witnesses. Keep unsupported lines pending.
+3. Apply mapped changes to Gameplay’s current source. Regenerate the script exports and test dialogue, conditions and existing saves before publishing. Record the hub commit, integrated IDs and deferred entries with the release. No automatic publication is configured.
+
+## Writing updates
+
+Keep existing IDs stable when revising text. Assign new IDs for new lines. Update the index with each batch and verify the files at the final commit. Keep review samples and reports separate from runtime text.
