@@ -51,3 +51,37 @@ for (const bad of [{x:0,z:1.7},{x:1.44,z:.4},{x:9,z:9},{x:-1,z:-1,turn:50},{x:nu
  assert(blocks(chair.home.x,chair.home.z));
 }
 console.log('Chair reindexing and invalid save fallback passed');
+
+const {relative,tableSpot}=await import('../../wayfarer/js/furniture.js');
+const table=room.table, saved=S.world.displayPositions;
+const [cheese,cup,apple,necklace,book,tag]=room.loose;
+delete saved[chair.id];
+delete saved[apple.id];
+delete S.world.taken[cheese.id];
+saved[cup.id]={x:-.55,y:0,z:-1,surface:'floor',turn:1};
+saved[apple.id]={x:1.84,y:.82,z:.6,surface:'table',turn:2};
+for (let i=0;i<100;i++) {
+ const at={x:1.12,y:.023,z:-1.15,turn:(i%4)*3};
+ saved[table.id]=at;
+ syncDisplay(room);
+ assert.equal(table.turn,at.turn);
+ assert.equal(table.z,at.z);
+ assert.equal(grid.all.length,count);
+ assert(blocks(table.x,table.z) && !blocks(1.44,.4));
+ assert.equal(cup.x,-.55);
+ assert.equal(cup.z,-1);
+ assert.equal(necklace.z,-3.1);
+ for(const o of [cheese,apple,book,tag]){
+   const local=relative(table,o,true);
+   assert(Math.abs(local.x-o.onTable.x)<1e-6 && Math.abs(local.z-o.onTable.z)<1e-6);
+   assert.equal(local.turn,o.onTable.turn);
+   assert.equal(o.mesh.position.z,o.z);
+ }
+ assert(!tableSpot(room,at,[{x:at.x,z:at.z,r:.36}]));
+}
+assert(!tableSpot(room,{x:0,y:0,z:1.55,turn:0},[]));
+assert(!tableSpot(room,{x:-.55,y:0,z:-1,turn:0},[]));
+saved[table.id]={x:1,y:0,z:-1,turn:1};
+syncDisplay(room);
+assert.equal(table.x,table.home.x);
+console.log('Table rotation, contents, floor items, obstructions and legacy saves passed');

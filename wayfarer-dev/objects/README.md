@@ -60,3 +60,11 @@ After purchasing the cottage, face the table from the entrance and aim at the le
 The chair stays in this room. Leave the doorway and workshop spaces clear. An occupied chair cannot be moved. Only a settled pose is saved under `world.displayPositions['in_cotD/chair_left']`. The separate chair mesh replaces the original triangles, and the same seat and collider follow it. Drawn mode retains the moved chair. Older saves start at the original position.
 
 Run hollin.py for the purchase, input, collision, save and seating tests. reach.mjs checks repeated collision grid moves and invalid save fallback.
+
+## Pass 7 | Moving the dining set
+
+Both chairs and the dining table can now move in the purchased Widow’s Cottage. Furniture elsewhere remains fixed. Hold Z and drag an exposed part of the tabletop. The wheel turns the table in 90-degree steps. Chairs still turn in 30-degree steps. Release the mouse over green floor space to place, or release Z first to cancel. Move a chair away first if it blocks the new footprint.
+
+The original table frame stores the placement of each item on the tabletop. A turn or move transforms the view and pickup locations together. This includes the existing book and tag. Their original IDs and pickup rules remain intact. The necklace stays on the drawers. Items on the floor remain in room coordinates. A removed item stays removed.
+
+The browser regression covers a rotated table, cancellation, both chair positions, a taken cup, targeting the apple after reload, and quest item locations. The reach test cycles through 100 table poses and checks bounds, collision, local coordinates, and floor independence.

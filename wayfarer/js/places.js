@@ -495,21 +495,35 @@ export function buildInterior(key) {
     };
     bindFixture(() => { fur(c, P.hearth, 0, T + .45, 0, { hw: 1.1, hd: .45 }); c.fires.push({ x: 0, y: .8, z: T + .9 }); c.objs.push({ kind: 'station', st: 'cook', x: 0, y: 0, z: T + 1.5, r: 1.8, name: 'Hearth' }); });
     bindFixture(() => bedOb(c, L + .9, T + 1.6, 0, ow, [0x3a62a8, 0xb8483a, 0x3f8f52, 0x7a4fa0][strSeed(key) % 4]));
-    fur(c, P.table, w * .18, .4, 0, { hw: .8, hd: .45 });
     if (key === 'cotD') {
-      // Keep the seat in the original object order but emit its mesh only once.
-      const gb = new GB(), x = w*.18-1.1, z = .4, yaw = Math.PI/2;
-      P.chair(gb);
+      // Keep the chairs in the original action order. The table is a separate
+      // precision target so it never competes with normal pickup prompts.
+      const x = w*.18, z = .4, gb = new GB();
+      P.table(gb);
       const mesh = gb.mesh(M.worldIn);
-      mesh.position.set(x,0,z); mesh.rotation.y = yaw;
+      mesh.position.set(x,0,z);
       c.group.add(mesh);
-      const ob = {kind:'seat', id:'in_cotD/chair_left', name:'Chair', x,y:0,z,yaw,r:1.2,
-        mesh, home:{x,y:0,z,turn:0}, turn:0, collider:c.col.add({x,z,r:.30,low:true})};
-      c.chair = ob;
-      c.objs.push(ob);
-      c.fixtures.push({mesh, start:0, end:gb.count/3, ob});
-    } else bindFixture(() => fur(c, P.chair, w * .18 - 1.1, .4, Math.PI / 2, .3));
-    bindFixture(() => fur(c, P.chair, w * .18 + 1.1, .4, -Math.PI / 2, .3));
+      c.table = {kind:'table', name:'Table', id:c.id+'/table', mesh, x,y:0,z,turn:0,r:1.8,
+        home:{x,y:0,z,turn:0}, collider:c.col.add({x,z,hw:.8,hd:.45,low:true})};
+      c.chairs = [-1,1].map(side => {
+        const g = new GB(), cx = x + side*1.1, yaw = -side*Math.PI/2;
+        P.chair(g);
+        const seat = g.mesh(M.worldIn);
+        seat.position.set(cx,0,z); seat.rotation.y = yaw;
+        c.group.add(seat);
+        const ob = {kind:'seat', id:c.id+(side<0?'/chair_left':'/chair_right'), name:'Chair',
+          x:cx,y:0,z,yaw,baseYaw:yaw,r:1.2,mesh:seat,home:{x:cx,y:0,z,turn:0},turn:0,
+          collider:c.col.add({x:cx,z,r:.30,low:true})};
+        c.objs.push(ob);
+        c.fixtures.push({mesh:seat,start:0,end:g.count/3,ob});
+        return ob;
+      });
+      c.chair = c.chairs[0];
+    } else {
+      fur(c, P.table, w * .18, .4, 0, { hw: .8, hd: .45 });
+      bindFixture(() => fur(c, P.chair, w * .18 - 1.1, .4, Math.PI / 2, .3));
+      bindFixture(() => fur(c, P.chair, w * .18 + 1.1, .4, -Math.PI / 2, .3));
+    }
     onTable(c, w * .18, .4, [['f_bread', 'x_cup', 'x_plate'], ['f_cheese', 'x_cup', 'f_apple'], ['x_plate', 'f_ale', 'x_candle']][strSeed(key) % 3], ow);
     bindFixture(() => cont('cupboard', 'cupboard', -L - .5, T + 1.6, -Math.PI / 2));
     bindFixture(() => cont('drawers', 'drawers', L + 2.4, T + .4, 0));
@@ -581,9 +595,9 @@ export function buildInterior(key) {
   if (kind === 'house' || kind === 'school' || kind === 'granny') { pot(c, L + 1.55, d / 2 - .6, { owner: ow }); pot(c, -L - 2.1, d / 2 - .55, { owner: ow, big: 1 }); }
   const originalRoom = c.gb.mesh(M.worldIn);
   c.group.add(originalRoom);
-  // The retained table is part of the interactive furniture batch.
+  // Keep fixture triangle ranges separate from the movable tabletop.
   if (hollin)
-    c.tableSurface = {mesh:originalRoom, x:w*.18, z:.4, y:.82, hw:.8, hd:.45};
+    c.tableSurface = {fixtureMesh:originalRoom, mesh:c.table?.mesh || originalRoom, x:w*.18, z:.4, y:.82, hw:.8, hd:.45};
   if (key === 'inn') c.roomBase = originalRoom;
   c.gb = null; c.spots.in = { x: 0, z: d / 2 - 1.6 }; c.objs.push({ kind: 'door', x: 0, y: 0, z: d / 2 - .4, r: 1.7, to: 'vale', out: b.door, name: 'Leave' });
   for (const o of c.loose || []) { o.mesh = itemMesh(o.item); o.mesh.position.set(o.x, o.y, o.z); o.mesh.rotation.y = o.ry; c.group.add(o.mesh); }

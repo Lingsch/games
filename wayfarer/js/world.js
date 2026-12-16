@@ -264,10 +264,10 @@ export class CGrid {
     if (c.hw !== undefined) { c.c = Math.cos(c.yaw || 0); c.s = Math.sin(c.yaw || 0); c.R = Math.hypot(c.hw, c.hd); } else c.R = c.r;
     this._cells(c.x - c.R, c.z - c.R, c.x + c.R, c.z + c.R, k => { let a = this.m.get(k); if (!a) this.m.set(k, a = []); a.push(c); }); this.all.push(c); return c;
   }
-  // Reindex a movable circle without leaving stale entries or growing all.
-  moveCircle(c, x, z) {
+  // Reindex a movable circle or box without leaving stale entries or growing all.
+  moveCollider(c, x, z) {
     if (c.x === x && c.z === z) return;
-    const visit = fn => this._cells(c.x-c.r, c.z-c.r, c.x+c.r, c.z+c.r, fn);
+    const visit = fn => this._cells(c.x-c.R, c.z-c.R, c.x+c.R, c.z+c.R, fn);
     visit(k => {
       const a = this.m.get(k), index = a?.indexOf(c) ?? -1;
       if (index >= 0) a.splice(index,1);

@@ -1,3 +1,4 @@
+import { relative, tableSpot, tablePose } from './furniture.js';
 // Interactive Object Standards v1. Activate only catalog-backed stock from a
 // reviewed runtime subset. Physical display stock is separate from buybacks.
 import * as THREE from './three.js';
@@ -62,13 +63,13 @@ function onCounter({x,y,z}) {
   return x >= -.61 && x <= .58 && z >= -1.29 && z <= -.70 &&
     y === 1.098;
 }
-function chairSpot(c, at, live) {
+function chairSpot(c, o, at, live) {
   const {x,y,z,turn} = at;
   if (![x,y,z].every(Number.isFinite) || !Number.isInteger(turn) || turn<0 || turn>=12 ||
       Math.abs(y)>.055 || x < -2 || x > 2.35 || z < -1.6 || z > 1.8 ||
       (z > 1.12 && Math.abs(x)<1.05)) return false;
   // Reserve the entry and both future workshop upgrades. Ignore only this chair.
-  const col = c.chair.collider, off = col.off;
+  const col = o.collider, off = col.off;
   col.off = true;
   try {
     if (c.col.resolve({x,z}, .30)) return false;
@@ -77,18 +78,17 @@ function chairSpot(c, at, live) {
   if (G.ents.some(e => !e.gone && Math.hypot(e.x-x,e.z-z) < .34+(e.r || .36))) return false;
   return !c.loose.some(o => !o.gone && Math.hypot(o.x-x,o.z-z)<.48);
 }
-function settleChair(c, at) {
-  const o = c.chair;
-  c.col.moveCircle(o.collider,at.x,at.z);
+function settleChair(c,o,at) {
+  c.col.moveCollider(o.collider,at.x,at.z);
   o.collider.off = false;
   o.x=at.x; o.y=at.y; o.z=at.z; o.turn=at.turn;
-  o.yaw=Math.PI/2 + at.turn*Math.PI/6;
+  o.yaw=o.baseYaw + at.turn*Math.PI/6;
   pose(o,o);
 }
 function pose(o, at) {
   if (o.collider) {
     o.mesh.position.set(at.x,at.y,at.z);
-    o.mesh.rotation.y = Math.PI/2 + at.turn*Math.PI/6;
+    o.mesh.rotation.y = o.baseYaw + at.turn*Math.PI/6;
     o.mesh.updateMatrix();
     return;
   }
@@ -99,9 +99,16 @@ function pose(o, at) {
   o.mesh.updateMatrix();
 }
 export function syncDisplay(c) {
-  if (c.chair) {
-    const saved = S.world.displayPositions?.[c.chair.id];
-    settleChair(c, saved && chairSpot(c,saved,false) ? saved : c.chair.home);
+  if (c.table) {
+    const saved = S.world.displayPositions || {};
+    // Restore the whole group together, including swaps into vacated spots.
+    for (const o of c.chairs) o.collider.off = true;
+    const t = c.table, at = saved[t.id];
+    tablePose(c, at && tableSpot(c,at) ? at : t.home,true);
+    for (const o of c.chairs) {
+      const pos = saved[o.id];
+      settleChair(c,o,pos && chairSpot(c,o,pos,false) ? pos : o.home);
+    }
   }
   if (c.tableSurface && !c.display) {
     // Reuse the original pickups and IDs. No generated inventory or quest items.
@@ -116,11 +123,21 @@ export function syncDisplay(c) {
   c.display?.forEach(o => {
     const saved = S.world.displayPositions?.[o.id];
     const [x,y,z] = o.home;
-    Object.assign(o, o.movable && saved && supported(saved,c.tableSurface) ?
-      {x:saved.x,y:saved.y,z:saved.z,turn:saved.turn} : {x,y,z,turn:0});
+    const support = c.table ? {...c.table.home,y:.82,hw:.8,hd:.45} : c.tableSurface;
+    const valid = o.movable && saved && supported(saved,support);
+    const pos = valid ? {x:saved.x,y:saved.y,z:saved.z,turn:saved.turn} : {x,y,z,turn:0};
+    if (c.table) o.onTable = valid && saved.surface==='floor' ? null : pos;
+    Object.assign(o,pos);
     pose(o,o);
     o.mesh.visible = !S.world.taken?.[o.id];
   });
+  if (c.table) {
+    for (const o of c.loose) {
+      if (o.id===c.id+'_i12' || o.id===c.id+'_i13')
+        o.onTable ||= {x:o.x,y:o.y,z:o.z,turn:0};
+    }
+    tablePose(c,c.table,true);
+  }
 }
 
 const ray = new THREE.Raycaster();
@@ -154,12 +171,17 @@ function surface(skip) {
   const [cx, cz, side, front, back] = c.cutaway;
   const eye = cam.position;
   const targets = [c.roomAsset];
-  if (c.chair) {
-    c.chair.mesh.updateWorldMatrix(true,false);
-    targets.push(c.chair.mesh);
+  if (c.table) {
+    for (const o of [...c.chairs,c.table]) {
+      o.mesh.updateWorldMatrix(true,false);
+      targets.push(o.mesh);
+    }
   }
-  if (c.tableSurface) targets.push(c.tableSurface.mesh);
-  for (const o of c.loose || []) if (!o.gone && o.mesh?.visible) targets.push(o.mesh);
+  if (c.tableSurface) targets.push(c.tableSurface.fixtureMesh);
+  for (const o of c.loose || []) if (!o.gone && o.mesh?.visible && !(c.table && skip===c.table.mesh && o.onTable)) {
+    o.mesh.updateWorldMatrix(true,false);
+    targets.push(o.mesh);
+  }
   for (const hit of ray.intersectObjects(targets, true)) {
     if (hit.object === skip || !hit.object.visible) continue;
     const { x, y, z } = hit.point;
@@ -171,8 +193,10 @@ function surface(skip) {
 function pick() {
   const c = G.cell, hit = surface();
   if (!hit) return;
-  if (hit.object === c.chair?.mesh) return c.chair;
-  if (hit.object === c.tableSurface?.mesh) {
+  if (hit.object === c.table?.mesh) return c.table;
+  const seat = c.chairs?.find(o=>o.mesh===hit.object);
+  if (seat) return seat;
+  if (hit.object === c.tableSurface?.fixtureMesh) {
     const index = hit.faceIndex;
     return c.fixtures?.find(f => !f.mesh && index >= f.start && index < f.end)?.ob;
   }
@@ -182,11 +206,11 @@ let drag;
 export function startMove() {
   if (!G.input.precise || !aiming()) return false;
   const o = pick();
-  if (!drag && o && o === G.cell.chair && fixtureReach(o) && !G.player.act) {
+  if (!drag && o?.collider && fixtureReach(o) && !G.player.act) {
     if (!S.world.flags.ownCottage) X.toast('Buy the cottage before rearranging its furniture.');
-    else if (G.player.seat || occupied(o)) X.toast('The chair is occupied.');
+    else if (G.player.seat || (o.kind==='seat' && occupied(o))) X.toast('The chair is occupied.');
     else {
-      drag = {o,turn:o.turn};
+      drag = {o,turn:o.turn,cell:G.cell};
       o.collider.off = true;
       X.toast('Wheel to rotate. Release on green to place, or release Z to cancel.');
     }
@@ -201,7 +225,7 @@ export function startMove() {
 }
 export function rotateMove(delta) {
   if (!drag) return false;
-  drag.turn = (drag.turn + Math.sign(delta) + 12) % 12;
+  drag.turn = (drag.turn + Math.sign(delta)*(drag.o.kind==='table'?3:1) + 12) % 12;
   return true;
 }
 // The held pose is transient. Keep the last settled position for saves,
@@ -218,16 +242,17 @@ function occupied(o) {
 }
 function destination() {
   const {o,turn} = drag;
-  if (!aiming() || !G.input.precise || (o !== G.cell.chair && G.cell.display.get(o.mesh) !== o) ||
+  if (!aiming() || !G.input.precise || (o.collider ? drag.cell!==G.cell : G.cell.display.get(o.mesh)!==o) ||
       !o.mesh.visible || G.player.act) return;
   const hit = surface(o.mesh);
   const table = G.cell.tableSurface;
   if (!hit || G.cell.display.has(hit.object)) return;
   const {x,y,z} = hit.point;
-  if (o === G.cell.chair) {
+  if (o.collider) {
     const at = {x,y,z,turn};
     if (hit.object.parent === G.cell.roomAsset && S.world.flags.ownCottage &&
-        Math.hypot(G.player.x-x,G.player.z-z) <= 1.55 && chairSpot(G.cell,at,true)) return at;
+        Math.hypot(G.player.x-x,G.player.z-z) <= o.r+.35 &&
+        (o.kind==='table' ? tableSpot(G.cell,at,G.ents) : chairSpot(G.cell,o,at,true))) return at;
     return;
   }
   let at;
@@ -236,7 +261,7 @@ function destination() {
   else if (hit.object.parent === G.cell.roomAsset)
     at = !table && Math.abs(y-1.098) <= .002 ? {x,y:1.098,z,turn} : {x,y,z,turn,surface:'floor'};
   if (!at || !supported(at,table) || !inRange(at)) return;
-  if (G.cell.chair && Math.hypot(x-G.cell.chair.x,z-G.cell.chair.z)<.48) return;
+  if (G.cell.chairs?.some(s=>Math.hypot(x-s.x,z-s.z)<.48)) return;
   if (at.surface === 'floor' && G.ents.some(e => !e.gone && Math.hypot(e.x-x,e.z-z) < (e.r || .35)+.11)) return;
   const near = p => Math.hypot(p.x-x,p.z-z) < (table ? .30 : .22);
   for (const p of G.cell.display.values()) if (p !== o && p.mesh.visible && near(p)) return;
@@ -247,12 +272,14 @@ export function endMove(drop=false) {
   if (!drag) return;
   const {o} = drag, at = drop && destination();
   if (at) {
-    (S.world.displayPositions ??= {})[o.id] = at;
+    const local = G.cell.table && at.surface==='table' ? relative(G.cell.table,at,true) : null;
+    if (G.cell.table && !o.collider) o.onTable = local;
+    (S.world.displayPositions ??= {})[o.id] = local || at;
     if (!o.collider) Object.assign(o,at);
   } else if (drop) X.toast('No clear space in reach. Item returned.');
   if (o.collider) {
-    if (G.cell?.chair === o) settleChair(G.cell,at || o);
-    else { o.collider.off = false; pose(o,o); }
+    if (o.kind==='table') tablePose(drag.cell,at || o,true);
+    else settleChair(drag.cell,o,at || o);
   } else pose(o,o);
   drag = null;
   G.focus = null;
@@ -289,7 +316,8 @@ export function pointDisplay() {
     const at = destination();
     const preview = at || carriedPose(drag.turn);
     if (!at && drag.o.collider) preview.y -= .68;
-    pose(drag.o,preview);
+    if (drag.o.kind==='table') tablePose(drag.cell,preview,false);
+    else pose(drag.o,preview);
     marker.style.background = at ? '#75ef90' : '#ef6956';
     G.focus = null;
     return;
@@ -340,7 +368,7 @@ export function useDisplay(commit) {
     if (door && Math.hypot(p.x-door.x,p.z-door.z) < 1.15) {
       const stock = drag.o.kind === 'display', chair = !!drag.o.collider;
       endMove();
-      if (chair) X.toast('The chair stays in the cottage.');
+      if (chair) X.toast('Furniture stays in the cottage.');
       else if (!stock) X.toast('Item returned. Take it first to carry it outside.');
       else X.toast('Apple returned. Buy it or take it while sneaking before leaving.', 'warn');
     }
@@ -348,6 +376,7 @@ export function useDisplay(commit) {
   }
   const o = G.focus?.ob;
   if (!o || pick() !== o || G.player.act) return true;
+  if (o.kind==='table') return true;
   if (!o.movable) return !fixtureReach(o);
   if (!inRange(o)) return true;
   if (o.kind === 'item') return false; // Original pickup, ownership and crime handling.
