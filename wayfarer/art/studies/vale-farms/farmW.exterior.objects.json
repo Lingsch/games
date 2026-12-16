@@ -1,0 +1,452 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "cell": "vale",
+  "anchor": "farmW",
+  "objects": [
+    {
+      "id": "sample_stand",
+      "node": "sample_stand",
+      "asset": "farm.sample_stand",
+      "kind": "fixture",
+      "owner": "barrow",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.38425,
+        0.047,
+        4.98
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          1.0215,
+          0.0
+        ],
+        "size_m": [
+          1.5725,
+          2.043,
+          0.64
+        ]
+      },
+      "collision": "solid",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Building-local footprint 0 in layout.json. Hide with frontage."
+    },
+    {
+      "id": "yard_lamp",
+      "node": "yard_lamp",
+      "asset": "decor.lamp",
+      "kind": "fixture",
+      "owner": "barrow",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.712,
+        2.091,
+        4.98
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          0.0
+        ],
+        "size_m": [
+          0.3937,
+          0.65,
+          0.3937
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "sample_stand",
+      "notes": "Keep luminous glass with frame. Toggle the matching street light with its frontage."
+    },
+    {
+      "id": "market_measure_1",
+      "node": "market_measure_1",
+      "asset": "farm.grain_measure",
+      "kind": "loose",
+      "owner": "barrow",
+      "material": "wood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.875,
+        0.83,
+        4.980205
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1215,
+          0.0
+        ],
+        "size_m": [
+          0.36805,
+          0.243,
+          0.367641
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1215,
+        0.0
+      ],
+      "support": "sample_stand"
+    },
+    {
+      "id": "market_measure_2",
+      "node": "market_measure_2",
+      "asset": "farm.grain_measure",
+      "kind": "loose",
+      "owner": "barrow",
+      "material": "wood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.412,
+        0.83,
+        4.980205
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.16,
+          0.0
+        ],
+        "size_m": [
+          0.409336,
+          0.32,
+          0.408927
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.16,
+        0.0
+      ],
+      "support": "sample_stand"
+    },
+    {
+      "id": "market_measure_3",
+      "node": "market_measure_3",
+      "asset": "farm.grain_measure",
+      "kind": "loose",
+      "owner": "barrow",
+      "material": "wood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.949,
+        0.83,
+        4.980205
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1985,
+          0.0
+        ],
+        "size_m": [
+          0.450622,
+          0.397,
+          0.450213
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1985,
+        0.0
+      ],
+      "support": "sample_stand"
+    },
+    {
+      "id": "sheaf_rack",
+      "node": "sheaf_rack",
+      "asset": "farm.sheaf_rack",
+      "kind": "fixture",
+      "owner": "barrow",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.396,
+        0.101,
+        4.98
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.973,
+          0.0
+        ],
+        "size_m": [
+          1.632,
+          1.946,
+          0.54
+        ]
+      },
+      "collision": "solid",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Building-local footprint 1 in layout.json. Hide with frontage."
+    },
+    {
+      "id": "bundle_1",
+      "node": "bundle_1",
+      "asset": "farm.sheaf",
+      "kind": "loose",
+      "owner": "barrow",
+      "material": "straw",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.873366,
+        0.464771,
+        4.980563
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.637184,
+          0.0
+        ],
+        "size_m": [
+          0.335996,
+          1.274367,
+          0.200874
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.637184,
+        0.0
+      ],
+      "support": "sheaf_rack"
+    },
+    {
+      "id": "bundle_2",
+      "node": "bundle_2",
+      "asset": "farm.sheaf",
+      "kind": "loose",
+      "owner": "barrow",
+      "material": "straw",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.217366,
+        0.464851,
+        4.980563
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.678976,
+          0.0
+        ],
+        "size_m": [
+          0.335996,
+          1.357952,
+          0.200874
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.678976,
+        0.0
+      ],
+      "support": "sheaf_rack"
+    },
+    {
+      "id": "bundle_3",
+      "node": "bundle_3",
+      "asset": "farm.sheaf",
+      "kind": "loose",
+      "owner": "barrow",
+      "material": "straw",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.561366,
+        0.46468,
+        4.980563
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.595397,
+          0.0
+        ],
+        "size_m": [
+          0.335996,
+          1.190794,
+          0.200874
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.595397,
+        0.0
+      ],
+      "support": "sheaf_rack"
+    },
+    {
+      "id": "bundle_4",
+      "node": "bundle_4",
+      "asset": "farm.sheaf",
+      "kind": "loose",
+      "owner": "barrow",
+      "material": "straw",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.905366,
+        0.464771,
+        4.980563
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.637184,
+          0.0
+        ],
+        "size_m": [
+          0.335996,
+          1.274367,
+          0.200874
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.637184,
+        0.0
+      ],
+      "support": "sheaf_rack"
+    }
+  ]
+}

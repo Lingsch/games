@@ -1,0 +1,388 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "room",
+  "cell": "in_mill",
+  "anchor": "mill",
+  "objects": [
+    {
+      "id": "entry_leaf",
+      "node": "entry_leaf",
+      "asset": "building.door",
+      "kind": "fixture",
+      "owner": "haskett",
+      "material": "wood",
+      "actions": [
+        "open"
+      ],
+      "position_m": [
+        -0.77,
+        0.0,
+        3.746
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "hinge",
+      "bounds": {
+        "center_m": [
+          0.77,
+          1.12,
+          -0.081731
+        ],
+        "size_m": [
+          1.568,
+          2.24,
+          0.285461
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "in_mill.exit"
+      },
+      "notes": "Local +Y, 0 to 90 degrees inward. Keep 1.6 m clear. Current game uses the exit trigger."
+    },
+    {
+      "id": "threshold",
+      "node": "threshold",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "haskett",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.008,
+        3.382
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          0.0
+        ],
+        "size_m": [
+          1.979,
+          0.033,
+          1.247
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        0.0
+      ]
+    },
+    {
+      "id": "lamp_west",
+      "node": "lamp_west",
+      "asset": "decor.lamp",
+      "kind": "fixture",
+      "owner": "haskett",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.39,
+        2.055,
+        -3.442
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          0.0
+        ],
+        "size_m": [
+          0.33528,
+          0.65,
+          0.33528
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep luminous glass with frame."
+    },
+    {
+      "id": "lamp_east",
+      "node": "lamp_east",
+      "asset": "decor.lamp",
+      "kind": "fixture",
+      "owner": "haskett",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.39,
+        2.055,
+        -3.442
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          0.0
+        ],
+        "size_m": [
+          0.33528,
+          0.65,
+          0.33528
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep luminous glass with frame."
+    },
+    {
+      "id": "pattern_west",
+      "node": "pattern_west",
+      "asset": "mill.gear_pattern",
+      "kind": "fixture",
+      "owner": "haskett",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.165,
+        1.082,
+        -3.63
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.895,
+          0.0
+        ],
+        "size_m": [
+          1.796,
+          1.79,
+          0.234
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "pattern_east",
+      "node": "pattern_east",
+      "asset": "mill.gear_pattern",
+      "kind": "fixture",
+      "owner": "haskett",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.165,
+        1.082,
+        -3.63
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.895,
+          0.0
+        ],
+        "size_m": [
+          1.796,
+          1.79,
+          0.234
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "bread_peel_1",
+      "node": "bread_peel_1",
+      "asset": "kitchen.peel",
+      "kind": "loose",
+      "owner": "haskett",
+      "material": "wood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.159,
+        1.326,
+        -3.56425
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.74675,
+          0.0
+        ],
+        "size_m": [
+          0.309,
+          1.4935,
+          0.0635
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.74675,
+        0.0
+      ]
+    },
+    {
+      "id": "bread_peel_2",
+      "node": "bread_peel_2",
+      "asset": "kitchen.peel",
+      "kind": "loose",
+      "owner": "haskett",
+      "material": "wood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.564,
+        1.326,
+        -3.56425
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.74675,
+          0.0
+        ],
+        "size_m": [
+          0.309,
+          1.4935,
+          0.0635
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.74675,
+        0.0
+      ]
+    },
+    {
+      "id": "bread_peel_3",
+      "node": "bread_peel_3",
+      "asset": "kitchen.peel",
+      "kind": "loose",
+      "owner": "haskett",
+      "material": "wood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.969,
+        1.326,
+        -3.56425
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.74675,
+          0.0
+        ],
+        "size_m": [
+          0.309,
+          1.4935,
+          0.0635
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.74675,
+        0.0
+      ]
+    }
+  ]
+}

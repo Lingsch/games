@@ -1,0 +1,882 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "cell": "vale",
+  "anchor": "farmN",
+  "objects": [
+    {
+      "id": "wash_stand",
+      "node": "wash_stand",
+      "asset": "farm.wash_stand",
+      "kind": "fixture",
+      "owner": "hartley",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.38425,
+        0.047,
+        5.12
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          1.0215,
+          0.0
+        ],
+        "size_m": [
+          1.5725,
+          2.043,
+          0.64
+        ]
+      },
+      "collision": "solid",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Building-local footprint 0 in layout.json. Hide with frontage."
+    },
+    {
+      "id": "yard_lamp",
+      "node": "yard_lamp",
+      "asset": "decor.lamp",
+      "kind": "fixture",
+      "owner": "hartley",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.712,
+        2.091,
+        5.12
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          0.0
+        ],
+        "size_m": [
+          0.3937,
+          0.65,
+          0.3937
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "wash_stand",
+      "notes": "Keep luminous glass with frame. Toggle the matching street light with its frontage."
+    },
+    {
+      "id": "wash_stand_root_1_1",
+      "node": "wash_stand_root_1_1",
+      "asset": "farm.turnip",
+      "kind": "loose",
+      "owner": "hartley",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.9015,
+        0.865906,
+        5.2725
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.239845,
+          0.0
+        ],
+        "size_m": [
+          0.292,
+          0.479689,
+          0.252879
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.239845,
+        0.0
+      ],
+      "support": "wash_stand",
+      "notes": "Unbound display crop. Do not duplicate field harvests or quest targets."
+    },
+    {
+      "id": "wash_stand_root_1_2",
+      "node": "wash_stand_root_1_2",
+      "asset": "farm.turnip",
+      "kind": "loose",
+      "owner": "hartley",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.9015,
+        0.865906,
+        4.9675
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.239845,
+          0.0
+        ],
+        "size_m": [
+          0.292,
+          0.479689,
+          0.25288
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.239845,
+        0.0
+      ],
+      "support": "wash_stand",
+      "notes": "Unbound display crop. Do not duplicate field harvests or quest targets."
+    },
+    {
+      "id": "wash_stand_root_2_1",
+      "node": "wash_stand_root_2_1",
+      "asset": "farm.turnip",
+      "kind": "loose",
+      "owner": "hartley",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.5645,
+        0.865906,
+        5.2725
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.239845,
+          0.0
+        ],
+        "size_m": [
+          0.292,
+          0.479689,
+          0.252879
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.239845,
+        0.0
+      ],
+      "support": "wash_stand",
+      "notes": "Unbound display crop. Do not duplicate field harvests or quest targets."
+    },
+    {
+      "id": "wash_stand_root_2_2",
+      "node": "wash_stand_root_2_2",
+      "asset": "farm.turnip",
+      "kind": "loose",
+      "owner": "hartley",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.5645,
+        0.865906,
+        4.9675
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.239845,
+          0.0
+        ],
+        "size_m": [
+          0.292,
+          0.479689,
+          0.25288
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.239845,
+        0.0
+      ],
+      "support": "wash_stand",
+      "notes": "Unbound display crop. Do not duplicate field harvests or quest targets."
+    },
+    {
+      "id": "wash_stand_root_3_1",
+      "node": "wash_stand_root_3_1",
+      "asset": "farm.turnip",
+      "kind": "loose",
+      "owner": "hartley",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.2275,
+        0.865906,
+        5.2725
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.239845,
+          0.0
+        ],
+        "size_m": [
+          0.292,
+          0.479689,
+          0.252879
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.239845,
+        0.0
+      ],
+      "support": "wash_stand",
+      "notes": "Unbound display crop. Do not duplicate field harvests or quest targets."
+    },
+    {
+      "id": "wash_stand_root_3_2",
+      "node": "wash_stand_root_3_2",
+      "asset": "farm.turnip",
+      "kind": "loose",
+      "owner": "hartley",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.2275,
+        0.865906,
+        4.9675
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.239845,
+          0.0
+        ],
+        "size_m": [
+          0.292,
+          0.479689,
+          0.25288
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.239845,
+        0.0
+      ],
+      "support": "wash_stand",
+      "notes": "Unbound display crop. Do not duplicate field harvests or quest targets."
+    },
+    {
+      "id": "wash_stand_root_4_1",
+      "node": "wash_stand_root_4_1",
+      "asset": "farm.turnip",
+      "kind": "loose",
+      "owner": "hartley",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.8905,
+        0.865906,
+        5.2725
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.239845,
+          0.0
+        ],
+        "size_m": [
+          0.292,
+          0.479689,
+          0.252879
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.239845,
+        0.0
+      ],
+      "support": "wash_stand",
+      "notes": "Unbound display crop. Do not duplicate field harvests or quest targets."
+    },
+    {
+      "id": "wash_stand_root_4_2",
+      "node": "wash_stand_root_4_2",
+      "asset": "farm.turnip",
+      "kind": "loose",
+      "owner": "hartley",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.8905,
+        0.865906,
+        4.9675
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.239845,
+          0.0
+        ],
+        "size_m": [
+          0.292,
+          0.479689,
+          0.25288
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.239845,
+        0.0
+      ],
+      "support": "wash_stand",
+      "notes": "Unbound display crop. Do not duplicate field harvests or quest targets."
+    },
+    {
+      "id": "sorting_stand",
+      "node": "sorting_stand",
+      "asset": "farm.sorting_stand",
+      "kind": "fixture",
+      "owner": "hartley",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.396,
+        0.047,
+        5.12
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.4855,
+          0.0
+        ],
+        "size_m": [
+          1.549,
+          0.971,
+          0.64
+        ]
+      },
+      "collision": "solid",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Building-local footprint 1 in layout.json. Hide with frontage."
+    },
+    {
+      "id": "sorting_stand_root_1_1",
+      "node": "sorting_stand_root_1_1",
+      "asset": "farm.turnip",
+      "kind": "loose",
+      "owner": "hartley",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.8905,
+        1.026906,
+        5.2725
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.239845,
+          0.0
+        ],
+        "size_m": [
+          0.292,
+          0.479689,
+          0.252879
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.239845,
+        0.0
+      ],
+      "support": "sorting_stand",
+      "notes": "Unbound display crop. Do not duplicate field harvests or quest targets."
+    },
+    {
+      "id": "sorting_stand_root_1_2",
+      "node": "sorting_stand_root_1_2",
+      "asset": "farm.turnip",
+      "kind": "loose",
+      "owner": "hartley",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.8905,
+        1.026906,
+        4.9675
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.239845,
+          0.0
+        ],
+        "size_m": [
+          0.292,
+          0.479689,
+          0.25288
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.239845,
+        0.0
+      ],
+      "support": "sorting_stand",
+      "notes": "Unbound display crop. Do not duplicate field harvests or quest targets."
+    },
+    {
+      "id": "sorting_stand_root_2_1",
+      "node": "sorting_stand_root_2_1",
+      "asset": "farm.turnip",
+      "kind": "loose",
+      "owner": "hartley",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.2275,
+        1.026906,
+        5.2725
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.239845,
+          0.0
+        ],
+        "size_m": [
+          0.292,
+          0.479689,
+          0.252879
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.239845,
+        0.0
+      ],
+      "support": "sorting_stand",
+      "notes": "Unbound display crop. Do not duplicate field harvests or quest targets."
+    },
+    {
+      "id": "sorting_stand_root_2_2",
+      "node": "sorting_stand_root_2_2",
+      "asset": "farm.turnip",
+      "kind": "loose",
+      "owner": "hartley",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.2275,
+        1.026906,
+        4.9675
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.239845,
+          0.0
+        ],
+        "size_m": [
+          0.292,
+          0.479689,
+          0.25288
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.239845,
+        0.0
+      ],
+      "support": "sorting_stand",
+      "notes": "Unbound display crop. Do not duplicate field harvests or quest targets."
+    },
+    {
+      "id": "sorting_stand_root_3_1",
+      "node": "sorting_stand_root_3_1",
+      "asset": "farm.turnip",
+      "kind": "loose",
+      "owner": "hartley",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.5645,
+        1.026906,
+        5.2725
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.239845,
+          0.0
+        ],
+        "size_m": [
+          0.292,
+          0.479689,
+          0.252879
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.239845,
+        0.0
+      ],
+      "support": "sorting_stand",
+      "notes": "Unbound display crop. Do not duplicate field harvests or quest targets."
+    },
+    {
+      "id": "sorting_stand_root_3_2",
+      "node": "sorting_stand_root_3_2",
+      "asset": "farm.turnip",
+      "kind": "loose",
+      "owner": "hartley",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.5645,
+        1.026906,
+        4.9675
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.239845,
+          0.0
+        ],
+        "size_m": [
+          0.292,
+          0.479689,
+          0.25288
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.239845,
+        0.0
+      ],
+      "support": "sorting_stand",
+      "notes": "Unbound display crop. Do not duplicate field harvests or quest targets."
+    },
+    {
+      "id": "sorting_stand_root_4_1",
+      "node": "sorting_stand_root_4_1",
+      "asset": "farm.turnip",
+      "kind": "loose",
+      "owner": "hartley",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.9015,
+        1.026906,
+        5.2725
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.239845,
+          0.0
+        ],
+        "size_m": [
+          0.292,
+          0.479689,
+          0.252879
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.239845,
+        0.0
+      ],
+      "support": "sorting_stand",
+      "notes": "Unbound display crop. Do not duplicate field harvests or quest targets."
+    },
+    {
+      "id": "sorting_stand_root_4_2",
+      "node": "sorting_stand_root_4_2",
+      "asset": "farm.turnip",
+      "kind": "loose",
+      "owner": "hartley",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.9015,
+        1.026906,
+        4.9675
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.239845,
+          0.0
+        ],
+        "size_m": [
+          0.292,
+          0.479689,
+          0.25288
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.239845,
+        0.0
+      ],
+      "support": "sorting_stand",
+      "notes": "Unbound display crop. Do not duplicate field harvests or quest targets."
+    }
+  ]
+}

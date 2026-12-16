@@ -1,0 +1,452 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "cell": "vale",
+  "anchor": "farmS",
+  "objects": [
+    {
+      "id": "wool_table",
+      "node": "wool_table",
+      "asset": "farm.wool_table",
+      "kind": "fixture",
+      "owner": "colm",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.38425,
+        0.047,
+        5.24
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          1.0215,
+          0.0
+        ],
+        "size_m": [
+          1.5725,
+          2.043,
+          0.64
+        ]
+      },
+      "collision": "solid",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Building-local footprint 0 in layout.json. Hide with frontage."
+    },
+    {
+      "id": "yard_lamp",
+      "node": "yard_lamp",
+      "asset": "decor.lamp",
+      "kind": "fixture",
+      "owner": "colm",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.712,
+        2.091,
+        5.24
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          0.0
+        ],
+        "size_m": [
+          0.3937,
+          0.65,
+          0.3937
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "wool_table",
+      "notes": "Keep luminous glass with frame. Toggle the matching street light with its frontage."
+    },
+    {
+      "id": "wool_1",
+      "node": "wool_1",
+      "asset": "textile.yarn",
+      "kind": "loose",
+      "owner": "colm",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.932,
+        0.762073,
+        5.240269
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.152927,
+          0.0
+        ],
+        "size_m": [
+          0.308142,
+          0.305855,
+          0.323462
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.152927,
+        0.0
+      ],
+      "support": "wool_table"
+    },
+    {
+      "id": "wool_2",
+      "node": "wool_2",
+      "asset": "textile.yarn",
+      "kind": "loose",
+      "owner": "colm",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.608,
+        0.762073,
+        5.240269
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.152927,
+          0.0
+        ],
+        "size_m": [
+          0.308142,
+          0.305855,
+          0.323462
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.152927,
+        0.0
+      ],
+      "support": "wool_table"
+    },
+    {
+      "id": "wool_3",
+      "node": "wool_3",
+      "asset": "textile.yarn",
+      "kind": "loose",
+      "owner": "colm",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.284,
+        0.762073,
+        5.240269
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.152927,
+          0.0
+        ],
+        "size_m": [
+          0.308142,
+          0.305855,
+          0.323462
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.152927,
+        0.0
+      ],
+      "support": "wool_table"
+    },
+    {
+      "id": "wool_4",
+      "node": "wool_4",
+      "asset": "textile.yarn",
+      "kind": "loose",
+      "owner": "colm",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.96,
+        0.762073,
+        5.240269
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.152927,
+          0.0
+        ],
+        "size_m": [
+          0.308142,
+          0.305855,
+          0.323462
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.152927,
+        0.0
+      ],
+      "support": "wool_table"
+    },
+    {
+      "id": "bell_stand",
+      "node": "bell_stand",
+      "asset": "farm.bell_stand",
+      "kind": "fixture",
+      "owner": "colm",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.3965,
+        0.099,
+        5.24
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          1.1045,
+          0.0
+        ],
+        "size_m": [
+          1.647,
+          2.209,
+          0.286
+        ]
+      },
+      "collision": "solid",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Building-local footprint 1 in layout.json. Hide with frontage."
+    },
+    {
+      "id": "bell_1",
+      "node": "bell_1",
+      "asset": "farm.bell",
+      "kind": "loose",
+      "owner": "colm",
+      "material": "brass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.967,
+        1.04303,
+        5.24
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.485485,
+          0.0
+        ],
+        "size_m": [
+          0.318,
+          0.97097,
+          0.318
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.485485,
+        0.0
+      ],
+      "support": "bell_stand"
+    },
+    {
+      "id": "bell_2",
+      "node": "bell_2",
+      "asset": "farm.bell",
+      "kind": "loose",
+      "owner": "colm",
+      "material": "brass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.394,
+        1.04303,
+        5.24
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.485485,
+          0.0
+        ],
+        "size_m": [
+          0.318,
+          0.97097,
+          0.318
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.485485,
+        0.0
+      ],
+      "support": "bell_stand"
+    },
+    {
+      "id": "bell_3",
+      "node": "bell_3",
+      "asset": "farm.bell",
+      "kind": "loose",
+      "owner": "colm",
+      "material": "brass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.821,
+        1.04303,
+        5.24
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.485485,
+          0.0
+        ],
+        "size_m": [
+          0.318,
+          0.97097,
+          0.318
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.485485,
+        0.0
+      ],
+      "support": "bell_stand"
+    }
+  ]
+}

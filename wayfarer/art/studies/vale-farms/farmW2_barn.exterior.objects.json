@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "cell": "vale",
+  "anchor": "farmW2_barn",
+  "objects": [
+    {
+      "id": "left_slider",
+      "node": "left_slider",
+      "asset": "barn.sliding_panel",
+      "kind": "fixture",
+      "owner": "ysolde",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -0.661,
+        0.4725,
+        3.2505
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          1.374048,
+          0.0
+        ],
+        "size_m": [
+          1.308,
+          2.748095,
+          0.279
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "places.js farm farmW2 barn footprint"
+      },
+      "notes": "Local -X travel 0 to 1.32 m. Leave 1.34 m clear along rail. Closed display only. Retain solid footprint."
+    },
+    {
+      "id": "right_slider",
+      "node": "right_slider",
+      "asset": "barn.sliding_panel",
+      "kind": "fixture",
+      "owner": "ysolde",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.661,
+        0.4725,
+        3.2505
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          1.374048,
+          0.0
+        ],
+        "size_m": [
+          1.308,
+          2.748095,
+          0.279
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "places.js farm farmW2 barn footprint"
+      },
+      "notes": "Local +X travel 0 to 1.32 m. Leave 1.34 m clear along rail. Closed display only. Retain solid footprint."
+    },
+    {
+      "id": "gable_sign",
+      "node": "gable_sign",
+      "asset": "barn.roundel",
+      "kind": "fixture",
+      "owner": "ysolde",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        4.204624,
+        3.280467
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.653376,
+          0.0
+        ],
+        "size_m": [
+          1.374,
+          1.306751,
+          0.202934
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    }
+  ]
+}
