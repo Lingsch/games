@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "branch": "wayfarer-script",
+  "scope": "writing_only",
+  "scripts": [
+    {
+      "path": "wayfarer-script/vale/halwick.jsonl",
+      "git_blob": "221b9a570a43c408d0b33409c8d154daab38d2be",
+      "entries": 505,
+      "counts": {
+        "reference_r5": 183,
+        "draft": 58,
+        "preserved": 66,
+        "revised_pending_retest": 189,
+        "report_truncated": 9
+      },
+      "runtime_mapping": "pending"
+    }
+  ]
+}
