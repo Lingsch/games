@@ -10,7 +10,7 @@ Writing maintains the [script index](manifest.json) on the `wayfarer-script` bra
 | --- | --- | --- |
 | H01-001 to H01-183 | Halwick Revision 5, including eight records | Reference copy |
 | H02-001 to H02-058 | School, Watch, guild, market and Choir | Draft |
-| H03-001 to H03-255 | Work, wages, wedding, river and displacement | 66 preserved on first review, 163 preserved across retests, 26 revised again pending retest |
+| H03-001 to H03-255 | Work, wages, wedding, river and displacement | 66 preserved on first review, 187 preserved across retests, 2 revised again pending retest |
 | H03-256 to H03-264 | Correspondence | Original text retained where the PDF ended |
 
 The [earlier replacement table](https://github.com/Lingsch/games/blob/c12e40b0fce36ecce5d03e09523709fcfa9d8eec/wayfarer-handoffs/writing/Halwick-03-Replacements-02.tsv) is already applied. Do not replay it. The [writing notes](https://github.com/Lingsch/games/blob/wayfarer-handoffs/wayfarer-handoffs/Wayfarer-04-Writing.md) supply branch conditions and story context. This hub supersedes their earlier wording for these IDs.
