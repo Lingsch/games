@@ -14,6 +14,12 @@ Follow [Interactive Object Standards v1](Wayfarer-Interactive-Object-Standards.m
 
 ## Current status
 
+**2026-12-16 CT • Character creator Build 6** · [Verified 5437889](https://github.com/Lingsch/games/tree/5437889b7677bd8086c5ef863446d58fb6e670f8/wayfarer/art/studies/creation-01) on wayfarer-art includes Builds 1 through 5. Gameplay should follow README.md on a clean 16.19 development checkout. See Features-06.jpg and Faces-06.jpg. Independent brow, nose, mouth and cheek settings with four starting looks. Reference measurements in features.js. No new world objects.
+
+Verified 584 mixed model and eye cases, 320 single-control changes, 1,200 resident identities across five calamities and 1,440 baseline comparisons. Chromium saved and reloaded a customized Kobold and loaded eight travellers. Local checkout omitted building assets. Gameplay should check profile views, Varr muzzle seams, Troll eye corners, facial hair, expression extremes and crowd performance. No live deployment by Art.
+
+## Previous eye pass
+
 **2026-12-16 CT • Character creator Build 5** · [Verified ebb319e](https://github.com/Lingsch/games/tree/ebb319ec90dfa7490f4b8fcd3e43d162f2264f27/wayfarer/art/studies/creation-01) on wayfarer-art supersedes Build 4. Gameplay should use this complete package once on a clean 16.19 test checkout. See Eyes-05.jpg, Eye-Choices-05.jpg, eyelids.js, creation.placements.json and README.md. No room objects changed. Classic and unsculpted characters retain their authored eyes.
 
 Four unique lid designs per race. Far Lands residents keep their shape through corruption. All 584 model, shape and detail combinations passed center visibility checks, with 64 distinct normalized contours. Local Chromium saved and restored a fourth-shape Kobold and loaded eight travellers. This character-only checkout omitted buildings. Gameplay should test extreme angles, eyelids against snouts and brows, crowded towns and equipment before release. No live deployment.
@@ -144,6 +150,7 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-16 | Verified 9710961. Character creation Build 2 and Far Lands generation on wayfarer-art. | Gameplay tests and integrates. Review survivor rules with Director. |
 | 2026-12-16 | Verified 3168d18 and 45aeee0 on wayfarer-art. Builds 3 and 4 extend 9710961. | Gameplay reviews complete installer and full game performance. |
 | 2026-12-16 | Verified ebb319e on wayfarer-art. Build 5 covers 64 eye designs on 16 peoples. | Gameplay tests and integrates the cumulative installer. |
+| 2026-12-16 | Build 6 verified at 5437889 on wayfarer-art. Four independent facial controls and Far Lands variation. | Gameplay reviews and integrates the combined study. |
 
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
