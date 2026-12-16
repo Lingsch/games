@@ -184,7 +184,7 @@ export function sculpt(T,o,lite){
  const scale=form.scale*(1+o.height*.037)
  return {...T,P:Float32Array.from(P),N:Float32Array.from(N),C:Float32Array.from(C),J:Uint8Array.from(J),cw:Float32Array.from(cw),joints,
    pid:Uint16Array.from(source,i=>T.pid[i]??0),vrole:Int8Array.from(source,i=>T.vrole[i]??-1),
-   creation:{hair:o.cut>1?dyes[o.dye]:null,ornament,ruin:o.ruin,first,scale,mouth,headY:joints.head.w.y,eyeY:warp('head',0,eyeY,0)[1],unit,form:form.k,eyes,mood:o.mood}}
+   creation:{bearing:o.bearing,hair:o.cut>1?dyes[o.dye]:null,ornament,ruin:o.ruin,first,scale,mouth,headY:joints.head.w.y,eyeY:warp('head',0,eyeY,0)[1],unit,form:form.k,eyes,mood:o.mood}}
 }
 
 // Limit the animation update to the new eye geometry. Work in the rest frame so

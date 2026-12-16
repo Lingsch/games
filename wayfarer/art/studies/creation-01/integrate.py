@@ -53,7 +53,9 @@ patch('charmodels','  return { P: T.P, N: T.N, C, CW:',"""  if(T.creation){
     if(T.creation.ruin&&start)for(let i=0;i<start;i++)C[i]=.36*C[i]+.64*T.C[i]
   }
   return { P: T.P, N: T.N, C, CW:""")
-files['chars']="import {express} from './creation.js';\n"+files['chars']
+patch('chars','  by = Math.abs(s) * A * .05;',"""  posture(m,T,st,c,sp)
+  by = Math.abs(s) * A * .05;""")
+files['chars']="import {posture} from './trades.js';\nimport {express} from './creation.js';\n"+files['chars']
 patch('chars','  root.scale.setScalar(L.h);',"""  root.scale.setScalar(NT?.creation?.scale ?? L.h);""")
 patch('chars',"return { kind: 'human', root, body, B, mat, face, L, gear, rest, height: 1.72 * L.h","return { kind: 'human', creation:NT?.creation, root, body, B, mat, face, L, gear, rest, height: 1.72 * L.h")
 patch('chars','export function setFace(m, name) {',"export function setFace(m, name) { if(m.creation)return express(m,name);")
@@ -112,5 +114,5 @@ X.newPeopleLoaded =""")
 patch('farland','seed: L.gx * 31','resident:[L,i], seed: L.gx * 31')
 patch('farland','seed: L.gx * 13 + L.gy * 7 + 50','resident:[L,100+k], seed: L.gx * 13 + L.gy * 7 + 50')
 patch('farrav','seed: 99 + L.gx','resident:[L,"envoy",k], seed: 99 + L.gx')
-for f in ['creation','studio','adorn','lineage','wardrobe']:files[f]=Path(f+'.js').read_text()
+for f in ['creation','studio','adorn','lineage','wardrobe','trades']:files[f]=Path(f+'.js').read_text()
 for f,s in files.items():(root/(f+'.js')).write_text(s)

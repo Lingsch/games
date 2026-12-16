@@ -1,4 +1,12 @@
-# Character creation 03 · Clothing and wearable accessories
+# Character creation 04 · Far Lands trades
+
+![The 24 occupations rendered from generated models](Trades-04.png)
+
+All 24 entries in farwords.js TRADES have a distinct combination of clothing, shoulder piece, belt, brooch and bearing. Rulers and envoys have their own looks. Colors vary by resident. The generator draws these new choices after the original traits to keep Build 2 identities stable. The image shows rest poses in studio lighting. Existing beards and scarves can obscure smaller accessories. Some models already have wings and can gain a second pair.
+
+Build offers Relaxed, Alert, Heavy and Formal upper-body postures alongside Original. They affect casual standing and walking. Movement speed, foot timing and action clips remain unchanged. Use Randomize to vary clothing too. The previous version of the installer is not needed. Apply this package once to a clean test copy.
+
+## Build 3 · Clothing and wearable accessories
 
 ![Clothing on sixteen rigs](Wardrobe-03.png)
 
@@ -33,6 +41,7 @@ Start with a disposable [Build 16.19 checkout](https://github.com/Lingsch/games/
 ```sh
 python3 integrate.py "$GAME"
 node check.mjs "$GAME"
+node trades.mjs "$GAME"
 node wardrobe.mjs "$GAME"
 node fittings.mjs "$GAME"
 node variety.mjs "$GAME"
@@ -40,7 +49,7 @@ node fit.mjs "$GAME"
 python3 browser_test.py "$GAME"
 ```
 
-The installer copies creation.js and studio.js plus adorn.js, wardrobe.js and lineage.js and patches charmodels.js, chars.js, screens.js, game.js, farland.js and farrav.js. It checks source anchors before writing. Review the diff before release. The last test requires Playwright with Chromium on PATH or CHROMIUM set to the executable. It uses an isolated browser and suppresses remote sync. The verified path used a local copy with character assets, no live accounts or cloud saves.
+The installer copies creation.js and studio.js plus adorn.js, wardrobe.js, trades.js and lineage.js and patches charmodels.js, chars.js, screens.js, game.js, farland.js and farrav.js. It checks source anchors before writing. Review the diff before release. The last test requires Playwright with Chromium on PATH or CHROMIUM set to the executable. It uses an isolated browser and suppresses remote sync. The verified path used a local copy with character assets, no live accounts or cloud saves.
 
 ## Player flow
 
