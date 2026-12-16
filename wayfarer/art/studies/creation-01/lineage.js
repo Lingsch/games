@@ -37,6 +37,7 @@ export function resident(land,id,disaster=''){
  const o={index,model:roll(10000),...vary(roll,index),iris:roll(9),tone:roll(7),mood:roll(4),pupil:roll(5)}
  for(const k of ['height','frame','head','jaw','depth','nose','angle','size','spacing','trait'])o[k]=roll(5)-2
  Object.assign(o,occupation(land,id,roll))
+ o.cutEye=roll(4)
  o.ruin=Math.max(0,disasters.indexOf(disaster))
  return o
 }

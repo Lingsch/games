@@ -35,7 +35,7 @@ export function studio(){
    else s+=row('Pigment wash','tone',pigmentNames,o.tone)
   }
   if(state.tab===1)s+=control('head')+control('jaw')+control('depth')+control('nose')+row('Resting expression','mood',moods,o.mood)
-  if(state.tab===2)s+=row('Iris','iris',irisNames,o.iris)+row('Pupil','pupil',shapeNames,o.pupil)+control('size')+control('spacing')+control('angle')
+  if(state.tab===2)s+=row(f.n+' eye shape','cutEye',f.cuts.map(c=>c[0]),o.cutEye)+row('Iris','iris',irisNames,o.iris)+row('Pupil','pupil',shapeNames,o.pupil)+control('size')+control('spacing')+control('angle')
   if(state.tab===3)s+=control('height')+control('frame')+control('trait')+row('Posture','bearing',options.bearing,o.bearing)
   const choose=(k,label)=>row(label,k,options[k],o[k])
   if(state.tab===4)s+=(state.current===0?choose('cut','Haircut')+choose('dye','Hair color for new cuts'):'<p>This model keeps its sculpted hair or head covering.</p>')+choose('crest','Crest')
@@ -54,15 +54,15 @@ export function studio(){
   else if(k==='view')state.close=!!i
   else if(k==='classic')state.classic=!!i
   else if(k==='variant')o.variant=model().models[i].f
-  else if(k==='preset'||k==='reset')state.byForm[o.form]=clean({v:1,form:o.form,variant:o.variant,...(k==="preset"?details(o):{}),...presets[i][1]})
+  else if(k==='preset'||k==='reset')state.byForm[o.form]=clean({v:1,form:o.form,variant:o.variant,...(k==="preset"?{...details(o),cutEye:o.cutEye,iris:o.iris,pupil:o.pupil}:{}),...presets[i][1]})
   else if(k==='shuffle'){
    const roll=n=>Math.floor(Math.random()*n)
    for(const f of fields)o[f]=roll(5)-2
    Object.assign(o,details({...o,...Object.fromEntries(['horns','crest','gills','antenna','wings'].map(k=>[k,0])),...vary(roll,state.current),bearing:roll(5),coat:roll(7),cloth:roll(10),border:roll(6),mantle:roll(5),belt:roll(6),badge:roll(6)}))
-   o.mood=roll(4);o.iris=roll(9);o.pupil=roll(5)
+   o.cutEye=roll(4);o.mood=roll(4);o.iris=roll(9);o.pupil=roll(5)
   }else if(fields.includes(k))o[k]=i-2
   else if(Object.hasOwn(options,k))o[k]=i
-  else if(['mood','iris','pupil','tone'].includes(k))o[k]=i
+  else if(['cutEye','mood','iris','pupil','tone'].includes(k))o[k]=i
  }
  return {state,raceList,page,change,
   follow(k){if(!state.chosen)state.current=forms.findIndex(f=>f.inGame===k)},

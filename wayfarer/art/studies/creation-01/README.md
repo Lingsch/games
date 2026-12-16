@@ -1,4 +1,14 @@
-# Character creation 04 · Far Lands trades
+# Character creation 05 · Eyes
+
+![Default eye designs for the 16 peoples](Eyes-05.jpg)
+
+[All 64 shapes in the same order as the creator](Eye-Choices-05.jpg)
+
+Choose Sculpt, then Eyes. Each race has four exclusive lid contours. Changing the starting face preserves the chosen shape, iris color and pupil. Reset shape returns the first design. The iris sits behind the upper lid and the original eye joints handle expressions. Blinking and sleeping temporarily hide the highlights.
+
+The visual save field look.creation.cutEye stores the local index from zero through three. Older sculpted records use the first shape. Far Lands generation selects it after the existing identity and trade rolls so a resident keeps their appearance through a calamity. Classic characters and authored NPCs outside this sculpting path retain their original art. Earlier review sheets below predate this eye pass.
+
+## Build 4 · Far Lands trades
 
 ![The 24 occupations rendered from generated models](Trades-04.png)
 
@@ -41,6 +51,7 @@ Start with a disposable [Build 16.19 checkout](https://github.com/Lingsch/games/
 ```sh
 python3 integrate.py "$GAME"
 node check.mjs "$GAME"
+node eyes.mjs "$GAME"
 node trades.mjs "$GAME"
 node wardrobe.mjs "$GAME"
 node fittings.mjs "$GAME"
@@ -49,7 +60,7 @@ node fit.mjs "$GAME"
 python3 browser_test.py "$GAME"
 ```
 
-The installer copies creation.js and studio.js plus adorn.js, wardrobe.js, trades.js and lineage.js and patches charmodels.js, chars.js, screens.js, game.js, farland.js and farrav.js. It checks source anchors before writing. Review the diff before release. The last test requires Playwright with Chromium on PATH or CHROMIUM set to the executable. It uses an isolated browser and suppresses remote sync. The verified path used a local copy with character assets, no live accounts or cloud saves.
+The installer copies creation.js and studio.js plus adorn.js, wardrobe.js, trades.js, eyelids.js and lineage.js and patches charmodels.js, chars.js, screens.js, game.js, farland.js and farrav.js. It checks source anchors before writing. Review the diff before release. The last test requires Playwright with Chromium on PATH or CHROMIUM set to the executable. It uses an isolated browser and suppresses remote sync. The verified path used a local copy with character assets, no live accounts or cloud saves.
 
 ## Player flow
 
@@ -70,10 +81,10 @@ The installer copies creation.js and studio.js plus adorn.js, wardrobe.js, trade
 
 ## Art and verification
 
-The sculpt deforms the existing geometry and rest joints together, preserves the 15 main joints and fitted attachments, and leaves gameplay height and collision on their original settings. Eyes use 40 segments at full detail and 20 on the lighter path. Curved surfaces, limbal rings, shaded iris streaks, shaped pupils and two catchlights share the character draw. The old eye triangles are removed. Blink, sleep, talk, happy, hurt and angry events affect the new geometry. Mouth motion is a localized surface deformation, not speech synchronization.
+The sculpt deforms the existing geometry and rest joints together, preserves the 15 main joints and fitted attachments, and leaves gameplay height and collision on their original settings. Eyes use 24 columns at full detail and 12 on the lighter path. The lid curves clip the iris, pupil and catchlight. The eye surface samples the underlying face mesh at nine points per eye. The old eye triangles are removed. Blink, sleep, talk, happy, hurt and angry events affect the new geometry. Mouth motion is a localized surface deformation, not speech synchronization.
 
 creation.placements.json records both fitted eye positions and radii for each reference variant in metres, before the character scale. Coordinates are rest-space measurements, with Z at the original front surface. The human variant key resolves to the existing modular body. The attachment manifest is separate from the room schema because no new cell fixtures, pickups or independent world objects are created. No existing artwork needs a placement retrofit for this change. Run check.mjs with --write only when intentionally resurveying changed assets.
 
-The automated checks cover 73 choices at each detail setting, finite geometry, rig transforms, extreme settings, expression reset and camera math. fit.mjs checks the control response and central pupil visibility on the 16 default forms. Some peripheral rays meet the existing brows or snout first, especially on Troll kin and Kobolds. Inspect profiles at extreme values, near-camera clipping, and equipment on tall and short characters. Chromium tested a new Kobold, customization, narrow layout, save and reload. This does not establish a handheld performance or visual quality rating.
+eyes.mjs compares the projected contours after normalizing for width and position. It checks the center of each eye from the front on all four options for both detail levels. The automated checks cover 73 choices at each detail setting, finite geometry, rig transforms, extreme settings, expression reset and camera math. fit.mjs checks the control response and central pupil visibility on the 16 default forms. Some peripheral rays meet the existing brows or snout first, especially on Troll kin and Kobolds. Inspect profiles at extreme values, near-camera clipping, and equipment on tall and short characters. Chromium tested a new Kobold, customization, narrow layout, save and reload. This does not establish a handheld performance or visual quality rating.
 
 **Pending decisions.** Twelve races still need gameplay definitions if they are to have unique rules. Variants currently retain their authored clothing and accessories. Handwritten NPCs retain their authored designs. Check overlapping accessories, especially caps, horns, wings and large crests. Test device frame rates, texture and mesh loading, mounted and seated poses, and dialogue framing on representative devices before deployment.

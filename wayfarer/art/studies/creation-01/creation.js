@@ -1,3 +1,4 @@
+import {cuts,lens} from './eyelids.js'
 import {dress} from './wardrobe.js'
 import {adorn,glow,stain,dyes} from './adorn.js'
 import {details,resident} from './lineage.js'
@@ -25,7 +26,7 @@ const traits=[
  ['Feelers','antenna','diamond',0xeab661],
  ['Crown width','cap','lens',0xffb747]
 ]
-export const forms=CHARS.map((c,i)=>({...c,label:traits[i][0],part:traits[i][1],pupil:traits[i][2],iris:traits[i][3]}))
+export const forms=CHARS.map((c,i)=>({...c,cuts:cuts[i],label:traits[i][0],part:traits[i][1],pupil:traits[i][2],iris:traits[i][3]}))
 const clamp=(v,l,h)=>Math.min(h,Math.max(l,v))
 const step=v=>Number.isInteger(v)?clamp(v,-2,2):0
 export const fields=['height','frame','head','jaw','depth','nose','spacing','size','angle','trait']
@@ -35,7 +36,7 @@ export function clean(input){
  if(!form)return null
  const o={v:1,form:form.k,variant:form.models.some(m=>m.f===input.variant)?input.variant:form.models[0].f}
  for(const f of fields)o[f]=step(input[f])
- for(const [f,max] of [['iris',8],['pupil',4],['mood',3],['tone',6]])o[f]=Number.isInteger(input[f])?clamp(input[f],0,max):0
+ for(const [f,max] of [['cutEye',3],['iris',8],['pupil',4],['mood',3],['tone',6]])o[f]=Number.isInteger(input[f])?clamp(input[f],0,max):0
  return Object.assign(o,details(input))
 }
 export const pigmentNames=['Original','Copper','Dawn','Sea glass','Dusk','Frost','Sienna']
@@ -62,52 +63,6 @@ export function sockets(T){
   if(!joint)throw Error('Missing eye on '+T.file)
   return {side,joint,x:(lo[0]+hi[0])/2,y:(lo[1]+hi[1])/2,z:hi[2],w:(hi[0]-lo[0])/2,h:(hi[1]-lo[1])/2,d:hi[2]-lo[2]}
  })
-}
-// Generate a convex cornea, dark limbal ring, streaked iris, pupil and catchlights.
-// Every face is wound toward +Z. The original eye joints remain animation targets.
-function lens(e,form,o,lite,emit){
- const s=e.side,iris=glow[o.ruin]||irisColors[o.iris]||form.iris
- const rgb=h=>[(h>>16)/255,((h>>8)&255)/255,(h&255)/255]
- const dark=rgb(0x251831),pupil=rgb(0x160f22),shine=rgb(0xfff9e8),base=rgb(iris)
- const shape=o.pupil?shapes[o.pupil].toLowerCase():form.pupil
- const count=lite?20:40,slant=.063*o.angle+([0,.028,.109,-.079][o.mood])
- const squash=[1,1.035,.84,.89][o.mood],size=1+.061*o.size
- const w=e.w*size,h=e.h*size*squash,bulge=Math.min(w,h)*.53
- const shade=(c,g)=>c.map(v=>Math.min(1,v*g))
- function point(u,v,z,col){
-  const x=e.x+s*e.w*.079*o.spacing+u*w
-  const y=e.y+h*(v+s*u*slant)
-  const depth=e.z+.002+z-bulge*(u*u+v*v)-s*u*w*.18
-  const nx=2*bulge*u/w+s*.18,ny=2*bulge*v/h,len=Math.hypot(nx,ny,1)
-  return [x,y,depth,nx/len,ny/len,1/len,...col]
- }
- function loop(rx,ry,z,color,cx=0,cy=0,diamond=false){
-  return Array.from({length:count},(_,i)=>{
-   const t=i*Math.PI*2/count,u=Math.cos(t),v=Math.sin(t),r=diamond?1/(Math.abs(u)+Math.abs(v)):1
-   return point(cx+rx*u*r,cy+ry*v*r,z,typeof color==='function'?color(i,v):color)
-  })
- }
- function link(a,b){
-  for(let i=0;i<count;i++){
-   const j=(i+1)%count
-   if(a.length===1)emit(a[0],b[i],b[j])
-   else emit(a[i],b[i],b[j],a[i],b[j],a[j])
-  }
- }
- const sclera=shape==='lens'?rgb(0x66472c):rgb(0xffefd7)
- const rx=shape==='bar'?.43:shape==='slit'?.135:.293,ry=shape==='bar'?.134:shape==='slit'?.56:.368
- const inner=loop(rx,ry,.0016,pupil,0,0,shape==='diamond')
- link([point(0,0,.0016,pupil)],inner)
- const a=loop(rx,ry,.0016,(i,v)=>shade(base,.89-.25*v),0,0,shape==='diamond')
- const b=loop(.51,.59,.001,(i,v)=>shade(base,1.09-.29*v+.14*Math.sin(i*4.57)))
- link(a,b);link(b,loop(.686,.746,.0007,shade(base,.52)))
- link(loop(.686,.746,.0007,dark),loop(.744,.795,0,dark))
- link(loop(.744,.795,0,sclera),loop(.919,.879,0,(i,v)=>shade(sclera,.87-.115*v)))
- link(loop(.919,.879,0,dark),loop(1.038,1.009,-.001,dark))
- link(loop(1.038,1.009,-.001,dark),loop(.965,.957,-.039,dark))
- for(const [u,v,r] of [[-.217,.392,.14],[.261,-.273,.055]]){
-  link([point(u,v,.004,shine)],loop(r,r*w/h,.0036,shine,u,v))
- }
 }
 export function sculpt(T,o,lite){
  const form=forms.find(f=>f.k===o.form),eyes=sockets(T),eyeY=(eyes[0].y+eyes[1].y)*.5
@@ -178,7 +133,7 @@ export function sculpt(T,o,lite){
  dress(T,o,lite,add)
  adorn(T,o,eyes,lite,add)
  const first=J.length
- for(const e of eyes)lens(e,form,o,lite,(...points)=>{
+ for(const e of eyes)lens(T,e,form,o,lite,glow[o.ruin]||irisColors[o.iris]||form.iris,o.pupil?shapes[o.pupil].toLowerCase():form.pupil,(...points)=>{
   for(const p of points)add(T.jn.indexOf(e.joint),...p,-1)
  })
  const scale=form.scale*(1+o.height*.037)
@@ -194,8 +149,21 @@ export function express(m,name){
  m.pose.frame=name
  const c=m.creation,attr=m.root.userData.skin.geometry.attributes.position
  const rest=c.rest,closed=name==='shut'||name==='sleep'
+ // Hide glints and iris during sleep and blinks. Only touch the eye colors on crossing the lid state.
+ if(!!c.closed!==closed){
+  const paint=m.root.userData.skin.geometry.attributes.color
+  if(closed){
+   c.eyePaint=paint.array.slice(c.first*3)
+   for(let k=c.first*3;k<paint.array.length;k+=3)paint.array.set([.15,.102,.145],k)
+  }else{
+   paint.array.set(c.eyePaint,c.first*3)
+   delete c.eyePaint
+  }
+  c.closed=closed
+  paint.needsUpdate=true
+ }
  const [open,tilt,curve]=({happy:[.67,.02,.29],angry:[.74,.23,0],hurt:[.44,-.19,-.07],
-  talk1:[.91,0,.028],talk2:[1.045,-.055,0],sleep:[.045,0,-.16],shut:[.052,0,.09]})[name]||[1,0,0]
+  talk1:[.91,0,.028],talk2:[1.045,-.055,0],sleep:[.085,0,-.19],shut:[.085,0,.09]})[name]||[1,0,0]
  for(let i=c.first,k=0;i<attr.count;i++,k+=3){
   const e=c.eyes[+(rest[k]>0)],u=(Math.abs(rest[k])-Math.abs(e.cx))/e.rx
   attr.array[3*i+1]=e.cy+(rest[k+1]-e.cy)*open+(tilt*u+curve*(1-u*u))*e.ry
