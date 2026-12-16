@@ -6,11 +6,15 @@
 
 ## Current status
 
-**Phase 1 uploaded.** [Odda’s gameplay branch](https://github.com/Lingsch/games/tree/wayfarer-gameplay/wayfarer-dev/objects) at [da861a8](https://github.com/Lingsch/games/commit/da861a8c32e3fba48cde696b6c84206e40cbb91e) has the same Git tree as local test commit b288340, based on 16.14. Rod authorized automatic GitHub uploads of future Wayfarer gameplay code, generated models and associated files to Lingsch/games. Keep development on wayfarer-gameplay and follow the release checklist before shipping.
+**Gameplay development** • [3b92e84](https://github.com/Lingsch/games/commit/3b92e841ff80d867d9c62679f47d3d9a7e486230) on wayfarer-gameplay incorporates live Build 16.15 (b73483a). Verified GitHub tree f1f5c11d1c0e63ec4fbbb495142e13f21d9a3b40 against the local test build. Main and gh-pages remain on 16.15. No new hub imports or release.
 
-Hold Z and aim at a red apple. E buys one, or steals when sneaking. Eight finite placements share stock with Trade. The original in_store_i10 remains separate. Local Chromium passed targeting, funds, theft, trade, exit, reload, a simulated legacy taken key and fallback tests. Placement IDs persist until pickup. Inventory stacks still combine items. Carry, rotation, placement and physical resupply remain open.
+Rod authorizes routine gameplay development and GitHub uploads of code, generated models and related files. Gameplay owns integration. Pull dedicated Art and Script deliveries only when Rod requests each update. Follow release checks before publishing.
 
-**Next** — integrate the newer [16.15 release](https://github.com/Lingsch/games/commit/b73483a5cc1210e8ac1514c92c03c48b0c1536c0) on the gameplay branch and retest before release. Local text merges of art.js and screens.js were clean. The combined build has not been playtested. Confirm record ownership and reset behavior with Writing.
+At Odda’s eight red apples, hold Z and drag with the left mouse button onto clear wood in the center. Wheel rotates. Release Z first to cancel. Odda retains ownership. E buys or sneak-steals. Trade and direct actions share stock. world.displayPositions holds completed placements by ID until pickup. world.taken and the separate legacy in_store_i10 still work. The renderer freezes interior transforms, so update the individual mesh matrix when moving a prop.
+
+Chromium with stepped frames passed targeting, reach, placement, rejection, rotation, save load into a rebuilt room, retargeting and theft, payment, Trade, travel, art toggles, simulated legacy keys and draft fallback. Weaver and Wallside headless tests, manifest schema, changed JS syntax and imports passed. All 64 static findings matched 16.15 exactly. Recheck continuous play, pointer lock and cold restart before release.
+
+**Next** • Generalize support surfaces and lifting beyond the counter. Resolve when moving owned goods becomes theft, how evidence retains identity after stacking and what resupply resets. Free carry and physical resupply remain open.
 
 ## Earlier planning notes
 
@@ -67,5 +71,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-15 | [Gameplay Design Bible, edition 1](https://github.com/Lingsch/games/commit/49de0293ca246c4a1b5507033fe1e4a61aa109cf) on wayfarer-handoffs. Confirmed actual Vale fall plus 30 days for regional events. Day 37 is the no-trigger wizard fallback. | Gameplay and Director resolve started but unfinished quests and control scoring. Art and Writing consult section 11. |
 | 2026-12-15 | Published [Interactive Object Standards](Wayfarer-Interactive-Object-Standards.md) v1 on wayfarer-handoffs. Verified sample JSON and schema against three negative controls. Source baseline main d22778c and wayfarer-art 2a3265b. No runtime changes. | Art prepares Weaver and Wallside manifests. Gameplay reviews fallback IDs, save migration and record ownership before integration. |
 | 2026-12-15 | Uploaded [Odda Phase 1](https://github.com/Lingsch/games/commit/da861a8c32e3fba48cde696b6c84206e40cbb91e) to wayfarer-gameplay. Verified remote branch and identical tested tree. No live update. | Gameplay integrates and retests against current production before release. |
+| 2026-12-15 | [3b92e84](https://github.com/Lingsch/games/commit/3b92e841ff80d867d9c62679f47d3d9a7e486230) on wayfarer-gameplay integrates 16.15 and adds persistent counter movement. Verified branch and regression checks. Unpublished. | Gameplay tests free carry and ownership boundaries. Await Rod’s requests for hub imports. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
