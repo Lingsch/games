@@ -5,15 +5,15 @@
   "scripts": [
     {
       "path": "wayfarer-script/vale/halwick.jsonl",
-      "git_blob": "543c496941b870690dd51def6fb5dce12fec0e8d",
+      "git_blob": "7417fdd6c38c90ad99bb171aa512601d8495ea65",
       "entries": 505,
       "counts": {
         "reference_r5": 183,
         "draft": 58,
         "preserved": 66,
-        "revised_pending_retest": 26,
+        "revised_pending_retest": 2,
         "report_truncated": 9,
-        "retest_preserved": 163
+        "retest_preserved": 187
       },
       "runtime_mapping": "pending"
     }
