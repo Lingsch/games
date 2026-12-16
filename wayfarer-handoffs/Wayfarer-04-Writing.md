@@ -6,6 +6,10 @@
 
 ## Current status
 
+December 16, 2026 CT. [Verified Script Hub f577399](https://github.com/Lingsch/games/tree/f57739906ac88d2f9546df70bef50d75edd0b3ff/wayfarer-script). Revised only the reported spans in H07 (42%, 96 entries), H08 (59%, 126) and S01 (41%, 86). Changes-only Word files await retest. No post-edit scores. Two 50-page PDFs ended partway through H07-218 and S01-205. Preserve unreported endings and all human-rated text. No changes on main.
+
+### First delivery
+
 December 16, 2026 CT. [Script Hub 167c531](https://github.com/Lingsch/games/tree/167c5316a2b22af28b3de2c94fdd3a1d72cd643b/wayfarer-script) has 638 new draft entries across Halwick 07 (8,110 words), Halwick 08 (8,067) and Saltmarrow 01 (8,150). Verified each script and its Gameplay notes at this commit. Review files include a separate 5,000-word sample and position key for each batch. Halwick 06 closed at 7% on the complete retest. Two Silas replies revised after that result without another test. Keep sub-1,000-word retest sets together.
 
 Writing next reviews reported spans in place. Gameplay selects drafts and maps quest states and hearing checks before release. Confirm Dapple’s roster and kinship wording, and handle a lamp lit before the Admiral assigns Gullwatch. No changes to main.
@@ -1098,5 +1102,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-15 | Halwick 03 drafted. Corrected sample scope and Vale clock. 8,144 fresh words, 5,000 sampled. | Writing reviews flagged IDs. Gameplay to check evidence ownership, split wages and travel conditions. |
 | 2026-12-15 | Verified [Script Hub e0bddf6](https://github.com/Lingsch/games/tree/e0bddf6b133ba08ddbeaa7a6b7502904d8700b3a/wayfarer-script). Halwick 05, Little Hollin 02 and Halwick 06 indexed. Three separate 5,000-word review samples prepared. | Writing reviews reported spans. Gameplay evaluates stable apple identity and selects scripts for integration. |
 | 2026-12-16 | Closed H06. Verified 24,327 new words in H07, H08 and S01 on Script Hub 167c531. | Writing awaits review. Gameplay owns integration. |
+| 2026-12-16 | Verified f577399. Matched reported text and revised 308 passages. | Writing to review changes-only retests. Gameplay integration pending. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
