@@ -12,7 +12,7 @@ Writing maintains the [script index](manifest.json) on the `wayfarer-script` bra
 
 [Halwick 06](vale/halwick-06.jsonl) adds 212 entries about the temporary registrar and Lo’s seven letters. [Gameplay notes](vale/halwick-06.md) cover applicants, witness choices, confidential information and the optional Cellar contact.
 
-The first full reviews left 153 entries unchanged in Halwick 05, 163 in Little Hollin 02 and 106 in Halwick 06. Retests cleared all 60 Halwick 05 and 43 Little Hollin 02 replacements, plus 76 of the 106 Halwick 06 replacements. The next retest cleared 23 more Halwick 06 passages. Seven revised spans remain for testing. Preserve the human-rated portions of mixed entries. The original 5,000-word samples predate these changes. Use the actor keys from the earlier scripts. New people, physical markings and quest outcomes require mapping. The player sees only the text field. Do not auto-trigger a conversation on inspecting a clue.
+The first full reviews left 153 entries unchanged in Halwick 05, 163 in Little Hollin 02 and 106 in Halwick 06. Retests cleared all 60 Halwick 05 and 43 Little Hollin 02 replacements, plus 76 of the 106 Halwick 06 replacements. The next retest cleared 23 more Halwick 06 passages. The retained 30-passage set returned 7% AI-generated. Two Silas spans were revised after that test and further testing was waived. Preserve the human-rated portions of mixed entries. The original 5,000-word samples predate these changes. Use the actor keys from the earlier scripts. New people, physical markings and quest outcomes require mapping. The player sees only the text field. Do not auto-trigger a conversation on inspecting a clue.
 
 ### Earlier batches
 
