@@ -1,0 +1,446 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "cell": "vale",
+  "anchor": "shouseB",
+  "objects": [
+    {
+      "id": "shutter_01",
+      "node": "shutter_01",
+      "asset": "decor.shutter",
+      "kind": "fixture",
+      "owner": "merrin",
+      "material": "Marine enamel",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.9415,
+        0.7445,
+        5.0015
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "hinge",
+      "bounds": {
+        "center_m": [
+          0.3905,
+          0.5415,
+          -0.0
+        ],
+        "size_m": [
+          0.781,
+          1.083,
+          0.267
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Local +Y, 0 to -75 degrees outward. Check the adjacent panel before release."
+    },
+    {
+      "id": "shutter_02",
+      "node": "shutter_02",
+      "asset": "decor.shutter",
+      "kind": "fixture",
+      "owner": "merrin",
+      "material": "Patina",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.7055,
+        0.7445,
+        5.0015
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "hinge",
+      "bounds": {
+        "center_m": [
+          0.3905,
+          0.5415,
+          -0.0
+        ],
+        "size_m": [
+          0.781,
+          1.083,
+          0.267
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Local +Y, 0 to -75 degrees outward. Check the adjacent panel before release."
+    },
+    {
+      "id": "shutter_03",
+      "node": "shutter_03",
+      "asset": "decor.shutter",
+      "kind": "fixture",
+      "owner": "merrin",
+      "material": "Marine enamel",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.9415,
+        0.7445,
+        5.0015
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "hinge",
+      "bounds": {
+        "center_m": [
+          -0.3905,
+          0.5415,
+          -0.0
+        ],
+        "size_m": [
+          0.781,
+          1.083,
+          0.267
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Local +Y, 0 to +75 degrees outward. Check the adjacent panel before release."
+    },
+    {
+      "id": "shutter_04",
+      "node": "shutter_04",
+      "asset": "decor.shutter",
+      "kind": "fixture",
+      "owner": "merrin",
+      "material": "Patina",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.7055,
+        0.7445,
+        5.0015
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "hinge",
+      "bounds": {
+        "center_m": [
+          -0.3905,
+          0.5415,
+          -0.0
+        ],
+        "size_m": [
+          0.781,
+          1.083,
+          0.267
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Local +Y, 0 to +75 degrees outward. Check the adjacent panel before release."
+    },
+    {
+      "id": "hanging_01",
+      "node": "hanging_01",
+      "asset": "decor.hanging",
+      "kind": "fixture",
+      "owner": "merrin",
+      "material": "Marine enamel",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.993,
+        1.878,
+        5.113
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.297528,
+          -0.0
+        ],
+        "size_m": [
+          0.38808,
+          0.595056,
+          0.38808
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_01",
+      "node": "glow_01",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "merrin",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.993,
+        1.985184,
+        5.113
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.15708,
+          -0.0
+        ],
+        "size_m": [
+          0.297528,
+          0.31416,
+          0.297528
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "hanging_01"
+    },
+    {
+      "id": "hanging_02",
+      "node": "hanging_02",
+      "asset": "decor.hanging",
+      "kind": "fixture",
+      "owner": "merrin",
+      "material": "Marine enamel",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.052,
+        1.878,
+        5.113
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.297528,
+          -0.0
+        ],
+        "size_m": [
+          0.38808,
+          0.595056,
+          0.38808
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_02",
+      "node": "glow_02",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "merrin",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.052,
+        1.985184,
+        5.113
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.15708,
+          -0.0
+        ],
+        "size_m": [
+          0.297528,
+          0.31416,
+          0.297528
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "hanging_02"
+    },
+    {
+      "id": "vane_01",
+      "node": "vane_01",
+      "asset": "decor.vane",
+      "kind": "fixture",
+      "owner": "merrin",
+      "material": "Marine enamel",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.604,
+        0.145,
+        4.639
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          1.9985,
+          -0.0
+        ],
+        "size_m": [
+          1.426,
+          3.997,
+          0.20419
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "windsock_01",
+      "node": "windsock_01",
+      "asset": "decor.windsock",
+      "kind": "fixture",
+      "owner": "merrin",
+      "material": "Hemp",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.751221,
+        2.496442,
+        4.694814
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.401106,
+          -0.0
+        ],
+        "size_m": [
+          1.809878,
+          0.802213,
+          0.573085
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "barrel_01",
+      "node": "barrel_01",
+      "asset": "decor.barrel",
+      "kind": "container",
+      "owner": "merrin",
+      "material": "Pine",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.681,
+        0.114046,
+        4.621
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.463953,
+          -0.0
+        ],
+        "size_m": [
+          0.805116,
+          0.927907,
+          0.81
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    }
+  ]
+}

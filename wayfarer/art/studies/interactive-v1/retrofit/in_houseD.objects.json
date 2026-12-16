@@ -1,0 +1,2428 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "room",
+  "cell": "in_houseD",
+  "anchor": "houseD",
+  "objects": [
+    {
+      "id": "door_01",
+      "node": "door_01",
+      "asset": "decor.door",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Guild burgundy",
+      "actions": [
+        "open"
+      ],
+      "position_m": [
+        -0.784,
+        0.0,
+        3.164269
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "hinge",
+      "bounds": {
+        "center_m": [
+          0.784,
+          1.12,
+          -0.0
+        ],
+        "size_m": [
+          1.568,
+          2.24,
+          0.285461
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "in_houseD.exit"
+      },
+      "notes": "Local +Y, 0 to +90 degrees inward. Retain the exit trigger and check the full sweep before enabling motion."
+    },
+    {
+      "id": "rug_01",
+      "node": "rug_01",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "mott",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.008,
+        2.882
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          -0.0
+        ],
+        "size_m": [
+          1.979,
+          0.033,
+          1.247
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        -0.0
+      ]
+    },
+    {
+      "id": "rug_02",
+      "node": "rug_02",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "mott",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.409,
+        0.008,
+        0.418
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          -0.0
+        ],
+        "size_m": [
+          3.424,
+          0.033,
+          1.911
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        -0.0
+      ]
+    },
+    {
+      "id": "rug_03",
+      "node": "rug_03",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "mott",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.01,
+        0.008,
+        -1.517
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          -0.0
+        ],
+        "size_m": [
+          0.972,
+          0.033,
+          2.847
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        -0.0
+      ]
+    },
+    {
+      "id": "lantern_01",
+      "node": "lantern_01",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.505,
+        2.165,
+        -2.904
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          -0.0
+        ],
+        "size_m": [
+          0.34798,
+          0.65,
+          0.34798
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_01",
+      "node": "glow_01",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.505,
+        2.248,
+        -2.904
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.283316,
+          0.31,
+          0.283316
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_01"
+    },
+    {
+      "id": "lantern_02",
+      "node": "lantern_02",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.505,
+        2.165,
+        -2.904
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          -0.0
+        ],
+        "size_m": [
+          0.34798,
+          0.65,
+          0.34798
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_02",
+      "node": "glow_02",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.505,
+        2.248,
+        -2.904
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.283316,
+          0.31,
+          0.283316
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_02"
+    },
+    {
+      "id": "abacus_01",
+      "node": "abacus_01",
+      "asset": "decor.abacus",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Smoked walnut",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.963,
+        1.232,
+        -3.208219
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.699,
+          -0.0
+        ],
+        "size_m": [
+          1.466,
+          1.398,
+          0.219563
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "bead_01",
+      "node": "bead_01",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Bone",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.424,
+        1.389038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080962,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_02",
+      "node": "bead_02",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Bone",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.539,
+        1.389038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080962,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_03",
+      "node": "bead_03",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Bone",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.654,
+        1.389038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080962,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_04",
+      "node": "bead_04",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Bone",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.038,
+        1.389038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080962,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_05",
+      "node": "bead_05",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.153,
+        1.389038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080962,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_06",
+      "node": "bead_06",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.268,
+        1.389038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080962,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_07",
+      "node": "bead_07",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.383,
+        1.389038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080962,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_08",
+      "node": "bead_08",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.498,
+        1.389038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080962,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_09",
+      "node": "bead_09",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Bone",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.424,
+        1.611038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080962,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_10",
+      "node": "bead_10",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Bone",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.539,
+        1.611038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080962,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_11",
+      "node": "bead_11",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Bone",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.654,
+        1.611038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080962,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_12",
+      "node": "bead_12",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Bone",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.769,
+        1.611038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080962,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_13",
+      "node": "bead_13",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.884,
+        1.611038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080962,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_14",
+      "node": "bead_14",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.999,
+        1.611038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080962,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_15",
+      "node": "bead_15",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.383,
+        1.611038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080962,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_16",
+      "node": "bead_16",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.498,
+        1.611038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080962,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_17",
+      "node": "bead_17",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Bone",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.424,
+        1.833038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080962,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_18",
+      "node": "bead_18",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Bone",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.808,
+        1.833038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080962,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_19",
+      "node": "bead_19",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Bone",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.923,
+        1.833038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080962,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_20",
+      "node": "bead_20",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Bone",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.038,
+        1.833038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080962,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_21",
+      "node": "bead_21",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.153,
+        1.833038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080962,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_22",
+      "node": "bead_22",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.268,
+        1.833038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080962,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_23",
+      "node": "bead_23",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.383,
+        1.833038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080962,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_24",
+      "node": "bead_24",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.498,
+        1.833038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080962,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_25",
+      "node": "bead_25",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Bone",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.424,
+        2.055038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080962,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_26",
+      "node": "bead_26",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Bone",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.539,
+        2.055038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080962,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_27",
+      "node": "bead_27",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Bone",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.654,
+        2.055038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080962,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_28",
+      "node": "bead_28",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Bone",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.769,
+        2.055038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080962,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_29",
+      "node": "bead_29",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.153,
+        2.055038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080962,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_30",
+      "node": "bead_30",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.268,
+        2.055038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080962,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_31",
+      "node": "bead_31",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.383,
+        2.055038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080962,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_32",
+      "node": "bead_32",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.498,
+        2.055038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080962,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_33",
+      "node": "bead_33",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Bone",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.424,
+        2.277038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080961,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_34",
+      "node": "bead_34",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Bone",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.539,
+        2.277038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080961,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_35",
+      "node": "bead_35",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Bone",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.923,
+        2.277038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080961,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_36",
+      "node": "bead_36",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Bone",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.038,
+        2.277038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080961,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_37",
+      "node": "bead_37",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.153,
+        2.277038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080961,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_38",
+      "node": "bead_38",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.268,
+        2.277038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080961,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_39",
+      "node": "bead_39",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.383,
+        2.277038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080961,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "bead_40",
+      "node": "bead_40",
+      "asset": "decor.bead",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.498,
+        2.277038,
+        -3.112
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.080961,
+          -0.0
+        ],
+        "size_m": [
+          0.106,
+          0.161923,
+          0.145492
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "abacus_01"
+    },
+    {
+      "id": "book_01",
+      "node": "book_01",
+      "asset": "decor.book",
+      "kind": "loose",
+      "owner": "mott",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.669,
+        0.9495,
+        -3.099
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0715,
+          -0.0
+        ],
+        "size_m": [
+          0.508,
+          0.143,
+          0.401
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0715,
+        -0.0
+      ]
+    },
+    {
+      "id": "book_02",
+      "node": "book_02",
+      "asset": "decor.book",
+      "kind": "loose",
+      "owner": "mott",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.669,
+        1.0965,
+        -3.099
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0715,
+          -0.0
+        ],
+        "size_m": [
+          0.508,
+          0.143,
+          0.401
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0715,
+        -0.0
+      ]
+    },
+    {
+      "id": "book_03",
+      "node": "book_03",
+      "asset": "decor.book",
+      "kind": "loose",
+      "owner": "mott",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.669,
+        1.2435,
+        -3.099
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0715,
+          -0.0
+        ],
+        "size_m": [
+          0.508,
+          0.143,
+          0.401
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0715,
+        -0.0
+      ]
+    },
+    {
+      "id": "book_04",
+      "node": "book_04",
+      "asset": "decor.book",
+      "kind": "loose",
+      "owner": "mott",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.669,
+        1.3905,
+        -3.099
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0715,
+          -0.0
+        ],
+        "size_m": [
+          0.508,
+          0.143,
+          0.401
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0715,
+        -0.0
+      ]
+    },
+    {
+      "id": "saucer_01",
+      "node": "saucer_01",
+      "asset": "decor.saucer",
+      "kind": "loose",
+      "owner": "mott",
+      "material": "Antique gilt",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.891,
+        1.592,
+        -2.48
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.018,
+          -0.0
+        ],
+        "size_m": [
+          0.174,
+          0.036,
+          0.174
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.018,
+        -0.0
+      ]
+    },
+    {
+      "id": "candle_01",
+      "node": "candle_01",
+      "asset": "decor.candle",
+      "kind": "loose",
+      "owner": "mott",
+      "material": "Bone",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.891,
+        1.628,
+        -2.48
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1435,
+          -0.0
+        ],
+        "size_m": [
+          0.108,
+          0.287,
+          0.108
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1435,
+        -0.0
+      ],
+      "support": "saucer_01"
+    },
+    {
+      "id": "flame_01",
+      "node": "flame_01",
+      "asset": "decor.flame",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Honey glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -0.891,
+        1.898034,
+        -2.48
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.070966,
+          -0.0
+        ],
+        "size_m": [
+          0.066,
+          0.141933,
+          0.057158
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "candle_01"
+    },
+    {
+      "id": "saucer_02",
+      "node": "saucer_02",
+      "asset": "decor.saucer",
+      "kind": "loose",
+      "owner": "mott",
+      "material": "Antique gilt",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.891,
+        1.592,
+        -2.48
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.018,
+          -0.0
+        ],
+        "size_m": [
+          0.174,
+          0.036,
+          0.174
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.018,
+        -0.0
+      ]
+    },
+    {
+      "id": "candle_02",
+      "node": "candle_02",
+      "asset": "decor.candle",
+      "kind": "loose",
+      "owner": "mott",
+      "material": "Bone",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.891,
+        1.628,
+        -2.48
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1435,
+          -0.0
+        ],
+        "size_m": [
+          0.108,
+          0.287,
+          0.108
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1435,
+        -0.0
+      ],
+      "support": "saucer_02"
+    },
+    {
+      "id": "flame_02",
+      "node": "flame_02",
+      "asset": "decor.flame",
+      "kind": "fixture",
+      "owner": "mott",
+      "material": "Honey glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.891,
+        1.898034,
+        -2.48
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.070966,
+          -0.0
+        ],
+        "size_m": [
+          0.066,
+          0.141933,
+          0.057158
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "candle_02"
+    }
+  ]
+}

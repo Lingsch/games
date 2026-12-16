@@ -1,0 +1,873 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "cell": "vale",
+  "anchor": "smithy",
+  "objects": [
+    {
+      "id": "table_01",
+      "node": "table_01",
+      "asset": "decor.table",
+      "kind": "furniture",
+      "owner": "hetta",
+      "material": "Walnut",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.822,
+        0.119,
+        5.956
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.428,
+          -0.0
+        ],
+        "size_m": [
+          2.594,
+          0.856,
+          0.837
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "horseshoe_01",
+      "node": "horseshoe_01",
+      "asset": "decor.horseshoe",
+      "kind": "loose",
+      "owner": "hetta",
+      "material": "Blued iron",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.134011,
+        1.667052,
+        5.82288
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.244718,
+          -0.0
+        ],
+        "size_m": [
+          0.54982,
+          0.489436,
+          0.099347
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.244718,
+        -0.0
+      ]
+    },
+    {
+      "id": "horseshoe_02",
+      "node": "horseshoe_02",
+      "asset": "decor.horseshoe",
+      "kind": "loose",
+      "owner": "hetta",
+      "material": "Blued iron",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.822011,
+        1.667052,
+        5.82288
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.244718,
+          -0.0
+        ],
+        "size_m": [
+          0.54982,
+          0.489436,
+          0.099347
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.244718,
+        -0.0
+      ]
+    },
+    {
+      "id": "horseshoe_03",
+      "node": "horseshoe_03",
+      "asset": "decor.horseshoe",
+      "kind": "loose",
+      "owner": "hetta",
+      "material": "Blued iron",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.510011,
+        1.667052,
+        5.82288
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.244718,
+          -0.0
+        ],
+        "size_m": [
+          0.54982,
+          0.489436,
+          0.099347
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.244718,
+        -0.0
+      ]
+    },
+    {
+      "id": "ingot_01",
+      "node": "ingot_01",
+      "asset": "decor.ingot",
+      "kind": "loose",
+      "owner": "hetta",
+      "material": "Blued iron",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.237,
+        0.9795,
+        6.064
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0635,
+          -0.0
+        ],
+        "size_m": [
+          0.303,
+          0.127,
+          0.346
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0635,
+        -0.0
+      ]
+    },
+    {
+      "id": "ingot_02",
+      "node": "ingot_02",
+      "asset": "decor.ingot",
+      "kind": "loose",
+      "owner": "hetta",
+      "material": "Blued iron",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.608,
+        0.9795,
+        6.064
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0635,
+          -0.0
+        ],
+        "size_m": [
+          0.303,
+          0.127,
+          0.346
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0635,
+        -0.0
+      ]
+    },
+    {
+      "id": "upper_ingot_01",
+      "node": "upper_ingot_01",
+      "asset": "decor.upper_ingot",
+      "kind": "loose",
+      "owner": "hetta",
+      "material": "Pewter",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.608,
+        1.1155,
+        6.064
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0565,
+          -0.0
+        ],
+        "size_m": [
+          0.298,
+          0.113,
+          0.316
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0565,
+        -0.0
+      ]
+    },
+    {
+      "id": "ingot_03",
+      "node": "ingot_03",
+      "asset": "decor.ingot",
+      "kind": "loose",
+      "owner": "hetta",
+      "material": "Blued iron",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.979,
+        0.9795,
+        6.064
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0635,
+          -0.0
+        ],
+        "size_m": [
+          0.303,
+          0.127,
+          0.346
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0635,
+        -0.0
+      ]
+    },
+    {
+      "id": "upper_ingot_02",
+      "node": "upper_ingot_02",
+      "asset": "decor.upper_ingot",
+      "kind": "loose",
+      "owner": "hetta",
+      "material": "Pewter",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.979,
+        1.1155,
+        6.064
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0565,
+          -0.0
+        ],
+        "size_m": [
+          0.298,
+          0.113,
+          0.316
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0565,
+        -0.0
+      ]
+    },
+    {
+      "id": "ingot_04",
+      "node": "ingot_04",
+      "asset": "decor.ingot",
+      "kind": "loose",
+      "owner": "hetta",
+      "material": "Blued iron",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.35,
+        0.9795,
+        6.064
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0635,
+          -0.0
+        ],
+        "size_m": [
+          0.303,
+          0.127,
+          0.346
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0635,
+        -0.0
+      ]
+    },
+    {
+      "id": "upper_ingot_03",
+      "node": "upper_ingot_03",
+      "asset": "decor.upper_ingot",
+      "kind": "loose",
+      "owner": "hetta",
+      "material": "Pewter",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.35,
+        1.1155,
+        6.064
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0565,
+          -0.0
+        ],
+        "size_m": [
+          0.298,
+          0.113,
+          0.316
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0565,
+        -0.0
+      ]
+    },
+    {
+      "id": "ingot_05",
+      "node": "ingot_05",
+      "asset": "decor.ingot",
+      "kind": "loose",
+      "owner": "hetta",
+      "material": "Blued iron",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.721,
+        0.9795,
+        6.064
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0635,
+          -0.0
+        ],
+        "size_m": [
+          0.303,
+          0.127,
+          0.346
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0635,
+        -0.0
+      ]
+    },
+    {
+      "id": "barrel_01",
+      "node": "barrel_01",
+      "asset": "decor.barrel",
+      "kind": "container",
+      "owner": "hetta",
+      "material": "Pine",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -4.039,
+        0.142609,
+        6.645
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.392391,
+          -0.0
+        ],
+        "size_m": [
+          0.999804,
+          0.784781,
+          1.002
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "water_01",
+      "node": "water_01",
+      "asset": "decor.water",
+      "kind": "fixture",
+      "owner": "hetta",
+      "material": "Font water",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -4.039,
+        0.926,
+        6.645
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.005,
+          -0.0
+        ],
+        "size_m": [
+          0.84,
+          0.01,
+          0.84
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Full at authored level. Hide for empty without removing the vessel.",
+      "parent": "barrel_01"
+    },
+    {
+      "id": "wheel_01",
+      "node": "wheel_01",
+      "asset": "decor.wheel",
+      "kind": "loose",
+      "owner": "hetta",
+      "material": "Blued iron",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.39,
+        0.124163,
+        6.783
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.593712,
+          -0.0
+        ],
+        "size_m": [
+          1.187674,
+          1.187424,
+          0.234
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.593712,
+        -0.0
+      ]
+    },
+    {
+      "id": "wheel_02",
+      "node": "wheel_02",
+      "asset": "decor.wheel",
+      "kind": "loose",
+      "owner": "hetta",
+      "material": "Blued iron",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.562,
+        0.124163,
+        6.603
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.593712,
+          -0.0
+        ],
+        "size_m": [
+          1.187675,
+          1.187424,
+          0.234
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.593712,
+        -0.0
+      ]
+    },
+    {
+      "id": "lantern_01",
+      "node": "lantern_01",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "hetta",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -4.216,
+        2.705,
+        5.32
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.359036,
+          -0.0
+        ],
+        "size_m": [
+          0.369444,
+          0.718072,
+          0.369444
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_01",
+      "node": "glow_01",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "hetta",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -4.216,
+        2.788,
+        5.32
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.304952,
+          0.31,
+          0.304953
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_01"
+    },
+    {
+      "id": "lantern_02",
+      "node": "lantern_02",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "hetta",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        4.216,
+        2.705,
+        5.32
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.359036,
+          -0.0
+        ],
+        "size_m": [
+          0.369444,
+          0.718072,
+          0.369444
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_02",
+      "node": "glow_02",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "hetta",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        4.216,
+        2.788,
+        5.32
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.304952,
+          0.31,
+          0.304953
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_02"
+    }
+  ]
+}

@@ -1,0 +1,848 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "room",
+  "cell": "in_houseB2",
+  "anchor": "houseB2",
+  "objects": [
+    {
+      "id": "door_01",
+      "node": "door_01",
+      "asset": "decor.door",
+      "kind": "fixture",
+      "owner": "bryn",
+      "material": "Fern",
+      "actions": [
+        "open"
+      ],
+      "position_m": [
+        -0.784,
+        0.0,
+        3.164269
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "hinge",
+      "bounds": {
+        "center_m": [
+          0.784,
+          1.12,
+          -0.0
+        ],
+        "size_m": [
+          1.568,
+          2.24,
+          0.285461
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "in_houseB2.exit"
+      },
+      "notes": "Local +Y, 0 to +90 degrees inward. Retain the exit trigger and check the full sweep before enabling motion."
+    },
+    {
+      "id": "rug_01",
+      "node": "rug_01",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "bryn",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.008,
+        2.882
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          -0.0
+        ],
+        "size_m": [
+          1.979,
+          0.033,
+          1.247
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        -0.0
+      ]
+    },
+    {
+      "id": "rug_02",
+      "node": "rug_02",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "bryn",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.409,
+        0.008,
+        0.418
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          -0.0
+        ],
+        "size_m": [
+          3.424,
+          0.033,
+          1.911
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        -0.0
+      ]
+    },
+    {
+      "id": "rug_03",
+      "node": "rug_03",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "bryn",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.01,
+        0.008,
+        -1.517
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          -0.0
+        ],
+        "size_m": [
+          0.972,
+          0.033,
+          2.847
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        -0.0
+      ]
+    },
+    {
+      "id": "lantern_01",
+      "node": "lantern_01",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "bryn",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.505,
+        2.165,
+        -2.904
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          -0.0
+        ],
+        "size_m": [
+          0.34798,
+          0.65,
+          0.34798
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_01",
+      "node": "glow_01",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "bryn",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.505,
+        2.248,
+        -2.904
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.283316,
+          0.31,
+          0.283316
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_01"
+    },
+    {
+      "id": "lantern_02",
+      "node": "lantern_02",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "bryn",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.505,
+        2.165,
+        -2.904
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          -0.0
+        ],
+        "size_m": [
+          0.34798,
+          0.65,
+          0.34798
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_02",
+      "node": "glow_02",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "bryn",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.505,
+        2.248,
+        -2.904
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.283316,
+          0.31,
+          0.283316
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_02"
+    },
+    {
+      "id": "pip_01",
+      "node": "pip_01",
+      "asset": "decor.pip",
+      "kind": "loose",
+      "owner": "bryn",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.279,
+        1.891,
+        -2.53925
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.208,
+          -0.0
+        ],
+        "size_m": [
+          0.416,
+          0.416,
+          0.0895
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.208,
+        -0.0
+      ]
+    },
+    {
+      "id": "pitcher_01",
+      "node": "pitcher_01",
+      "asset": "decor.pitcher",
+      "kind": "loose",
+      "owner": "bryn",
+      "material": "Earth",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.792133,
+        1.594,
+        -2.575
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2325,
+          -0.0
+        ],
+        "size_m": [
+          0.309734,
+          0.465,
+          0.246
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep legacy profile. Verify interior cavity before enabling liquid simulation.",
+      "grip_m": [
+        0.0,
+        0.2325,
+        -0.0
+      ]
+    },
+    {
+      "id": "pip_02",
+      "node": "pip_02",
+      "asset": "decor.pip",
+      "kind": "loose",
+      "owner": "bryn",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.279,
+        1.891,
+        -2.53925
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.208,
+          -0.0
+        ],
+        "size_m": [
+          0.416,
+          0.416,
+          0.0895
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.208,
+        -0.0
+      ]
+    },
+    {
+      "id": "pitcher_02",
+      "node": "pitcher_02",
+      "asset": "decor.pitcher",
+      "kind": "loose",
+      "owner": "bryn",
+      "material": "Earth",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.855867,
+        1.594,
+        -2.575
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2325,
+          -0.0
+        ],
+        "size_m": [
+          0.309734,
+          0.465,
+          0.246
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep legacy profile. Verify interior cavity before enabling liquid simulation.",
+      "grip_m": [
+        0.0,
+        0.2325,
+        -0.0
+      ]
+    },
+    {
+      "id": "gameboard_01",
+      "node": "gameboard_01",
+      "asset": "decor.gameboard",
+      "kind": "loose",
+      "owner": "bryn",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.581,
+        1.758,
+        -3.103
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.02975,
+          -0.0
+        ],
+        "size_m": [
+          0.753,
+          0.0595,
+          0.574
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.02975,
+        -0.0
+      ]
+    },
+    {
+      "id": "checker_01",
+      "node": "checker_01",
+      "asset": "decor.checker",
+      "kind": "loose",
+      "owner": "bryn",
+      "material": "Guild wax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.8635,
+        1.818,
+        -3.2725
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.023,
+          -0.0
+        ],
+        "size_m": [
+          0.094,
+          0.046,
+          0.094
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.023,
+        -0.0
+      ],
+      "support": "gameboard_01"
+    },
+    {
+      "id": "checker_02",
+      "node": "checker_02",
+      "asset": "decor.checker",
+      "kind": "loose",
+      "owner": "bryn",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.7505,
+        1.818,
+        -2.9335
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.023,
+          -0.0
+        ],
+        "size_m": [
+          0.094,
+          0.046,
+          0.094
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.023,
+        -0.0
+      ],
+      "support": "gameboard_01"
+    },
+    {
+      "id": "checker_03",
+      "node": "checker_03",
+      "asset": "decor.checker",
+      "kind": "loose",
+      "owner": "bryn",
+      "material": "Guild wax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.6375,
+        1.818,
+        -3.2725
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.023,
+          -0.0
+        ],
+        "size_m": [
+          0.094,
+          0.046,
+          0.094
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.023,
+        -0.0
+      ],
+      "support": "gameboard_01"
+    },
+    {
+      "id": "checker_04",
+      "node": "checker_04",
+      "asset": "decor.checker",
+      "kind": "loose",
+      "owner": "bryn",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.5245,
+        1.818,
+        -2.9335
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.023,
+          -0.0
+        ],
+        "size_m": [
+          0.094,
+          0.046,
+          0.094
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.023,
+        -0.0
+      ],
+      "support": "gameboard_01"
+    },
+    {
+      "id": "checker_05",
+      "node": "checker_05",
+      "asset": "decor.checker",
+      "kind": "loose",
+      "owner": "bryn",
+      "material": "Guild wax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.4115,
+        1.818,
+        -3.2725
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.023,
+          -0.0
+        ],
+        "size_m": [
+          0.094,
+          0.046,
+          0.094
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.023,
+        -0.0
+      ],
+      "support": "gameboard_01"
+    },
+    {
+      "id": "checker_06",
+      "node": "checker_06",
+      "asset": "decor.checker",
+      "kind": "loose",
+      "owner": "bryn",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.2985,
+        1.818,
+        -2.9335
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.023,
+          -0.0
+        ],
+        "size_m": [
+          0.094,
+          0.046,
+          0.094
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.023,
+        -0.0
+      ],
+      "support": "gameboard_01"
+    }
+  ]
+}

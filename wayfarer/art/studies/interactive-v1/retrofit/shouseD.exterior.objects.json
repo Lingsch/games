@@ -1,0 +1,756 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "cell": "vale",
+  "anchor": "shouseD",
+  "objects": [
+    {
+      "id": "wheel_01",
+      "node": "wheel_01",
+      "asset": "decor.wheel",
+      "kind": "loose",
+      "owner": "peg",
+      "material": "Blued iron",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.504,
+        0.412163,
+        5.28
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.790258,
+          -0.0
+        ],
+        "size_m": [
+          1.581674,
+          1.580517,
+          0.234
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.790258,
+        -0.0
+      ]
+    },
+    {
+      "id": "wheel_02",
+      "node": "wheel_02",
+      "asset": "decor.wheel",
+      "kind": "loose",
+      "owner": "peg",
+      "material": "Blued iron",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.504,
+        0.412163,
+        4.404
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.790258,
+          -0.0
+        ],
+        "size_m": [
+          1.581674,
+          1.580517,
+          0.234
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.790258,
+        -0.0
+      ]
+    },
+    {
+      "id": "axle_01",
+      "node": "axle_01",
+      "asset": "decor.axle",
+      "kind": "fixture",
+      "owner": "peg",
+      "material": "Polished brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.504,
+        1.131793,
+        4.838
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.071207,
+          -0.0
+        ],
+        "size_m": [
+          0.142413,
+          0.142413,
+          1.37
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "crank_01",
+      "node": "crank_01",
+      "asset": "decor.crank",
+      "kind": "fixture",
+      "owner": "peg",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.392098,
+        0.954793,
+        5.653634
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.135172,
+          -0.0
+        ],
+        "size_m": [
+          0.26861,
+          0.270343,
+          0.286732
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "drum_01",
+      "node": "drum_01",
+      "asset": "decor.drum",
+      "kind": "fixture",
+      "owner": "peg",
+      "material": "Hemp",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.503267,
+        0.680568,
+        4.83284
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.522684,
+          -0.0
+        ],
+        "size_m": [
+          1.046295,
+          1.045367,
+          0.856936
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "coil_01",
+      "node": "coil_01",
+      "asset": "decor.coil",
+      "kind": "loose",
+      "owner": "peg",
+      "material": "Hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.686,
+        0.125967,
+        5.599265
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.130033,
+          -0.0
+        ],
+        "size_m": [
+          0.807694,
+          0.260067,
+          0.815471
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.130033,
+        -0.0
+      ]
+    },
+    {
+      "id": "hank_01",
+      "node": "hank_01",
+      "asset": "decor.hank",
+      "kind": "loose",
+      "owner": "peg",
+      "material": "Limestone",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.542928,
+        0.74924,
+        4.727992
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.815854,
+          -0.0
+        ],
+        "size_m": [
+          0.361893,
+          1.631707,
+          0.187715
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.815854,
+        -0.0
+      ]
+    },
+    {
+      "id": "hank_02",
+      "node": "hank_02",
+      "asset": "decor.hank",
+      "kind": "loose",
+      "owner": "peg",
+      "material": "Hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.943936,
+        1.018529,
+        4.728053
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.681136,
+          -0.0
+        ],
+        "size_m": [
+          0.361909,
+          1.362271,
+          0.187758
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.681136,
+        -0.0
+      ]
+    },
+    {
+      "id": "hank_03",
+      "node": "hank_03",
+      "asset": "decor.hank",
+      "kind": "loose",
+      "owner": "peg",
+      "material": "Limestone",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.344919,
+        0.403834,
+        4.727942
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.988617,
+          -0.0
+        ],
+        "size_m": [
+          0.361876,
+          1.977233,
+          0.187673
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.988617,
+        -0.0
+      ]
+    },
+    {
+      "id": "hank_04",
+      "node": "hank_04",
+      "asset": "decor.hank",
+      "kind": "loose",
+      "owner": "peg",
+      "material": "Hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.745933,
+        0.922962,
+        4.728028
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.728949,
+          -0.0
+        ],
+        "size_m": [
+          0.361903,
+          1.457898,
+          0.187741
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.728949,
+        -0.0
+      ]
+    },
+    {
+      "id": "hank_05",
+      "node": "hank_05",
+      "asset": "decor.hank",
+      "kind": "loose",
+      "owner": "peg",
+      "material": "Limestone",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.146931,
+        0.871818,
+        4.728016
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.754535,
+          -0.0
+        ],
+        "size_m": [
+          0.3619,
+          1.50907,
+          0.187733
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.754535,
+        -0.0
+      ]
+    },
+    {
+      "id": "hank_06",
+      "node": "hank_06",
+      "asset": "decor.hank",
+      "kind": "loose",
+      "owner": "peg",
+      "material": "Hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.547919,
+        0.418289,
+        4.727943
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.981387,
+          -0.0
+        ],
+        "size_m": [
+          0.361877,
+          1.962774,
+          0.187674
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.981387,
+        -0.0
+      ]
+    },
+    {
+      "id": "bobbin_01",
+      "node": "bobbin_01",
+      "asset": "decor.bobbin",
+      "kind": "loose",
+      "owner": "peg",
+      "material": "Oiled oak",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.862,
+        0.124,
+        5.184
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.265,
+          -0.0
+        ],
+        "size_m": [
+          0.636,
+          0.53,
+          0.636
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.265,
+        -0.0
+      ]
+    },
+    {
+      "id": "bobbin_02",
+      "node": "bobbin_02",
+      "asset": "decor.bobbin",
+      "kind": "loose",
+      "owner": "peg",
+      "material": "Oiled oak",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.573,
+        0.124,
+        5.184
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.265,
+          -0.0
+        ],
+        "size_m": [
+          0.636,
+          0.53,
+          0.636
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.265,
+        -0.0
+      ]
+    },
+    {
+      "id": "bobbin_03",
+      "node": "bobbin_03",
+      "asset": "decor.bobbin",
+      "kind": "loose",
+      "owner": "peg",
+      "material": "Oiled oak",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.284,
+        0.124,
+        5.184
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.265,
+          -0.0
+        ],
+        "size_m": [
+          0.636,
+          0.53,
+          0.636
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.265,
+        -0.0
+      ]
+    },
+    {
+      "id": "garden_01",
+      "node": "garden_01",
+      "asset": "decor.garden",
+      "kind": "loose",
+      "owner": "peg",
+      "material": "Marine enamel",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.93944,
+        0.115,
+        5.628106
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.52805,
+          -0.0
+        ],
+        "size_m": [
+          0.849568,
+          1.0561,
+          0.94532
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.52805,
+        -0.0
+      ]
+    },
+    {
+      "id": "garden_02",
+      "node": "garden_02",
+      "asset": "decor.garden",
+      "kind": "loose",
+      "owner": "peg",
+      "material": "Marine enamel",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.94456,
+        0.115,
+        5.628106
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.52805,
+          -0.0
+        ],
+        "size_m": [
+          0.849569,
+          1.0561,
+          0.94532
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.52805,
+        -0.0
+      ]
+    }
+  ]
+}

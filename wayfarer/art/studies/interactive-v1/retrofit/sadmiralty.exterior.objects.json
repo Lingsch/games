@@ -1,0 +1,8501 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "cell": "vale",
+  "anchor": "sadmiralty",
+  "objects": [
+    {
+      "id": "citrus_01",
+      "node": "citrus_01",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.1478,
+        1.054151,
+        7.815992
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092193,
+          -0.0
+        ],
+        "size_m": [
+          0.154646,
+          0.184385,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.092193,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_02",
+      "node": "citrus_02",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.156722,
+        1.044238,
+        7.578075
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092193,
+          -0.0
+        ],
+        "size_m": [
+          0.156628,
+          0.184385,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.092193,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_03",
+      "node": "citrus_03",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.299472,
+        1.119578,
+        7.815992
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.156628,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_04",
+      "node": "citrus_04",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.310376,
+        1.11363,
+        7.459117
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.154645,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_05",
+      "node": "citrus_05",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.296498,
+        1.095786,
+        7.340159
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092193,
+          -0.0
+        ],
+        "size_m": [
+          0.154646,
+          0.184385,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.092193,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_06",
+      "node": "citrus_06",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.449161,
+        1.14337,
+        7.697034
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092193,
+          -0.0
+        ],
+        "size_m": [
+          0.154646,
+          0.184385,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.092193,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_07",
+      "node": "citrus_07",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.446187,
+        1.145352,
+        7.459117
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092193,
+          -0.0
+        ],
+        "size_m": [
+          0.156628,
+          0.184385,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.092193,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_08",
+      "node": "citrus_08",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.59885,
+        1.121561,
+        7.578075
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.156628,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_09",
+      "node": "citrus_09",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.604798,
+        1.099752,
+        7.340159
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.156628,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_10",
+      "node": "citrus_10",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.748539,
+        1.052168,
+        7.578075
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.154646,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_11",
+      "node": "citrus_11",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.742591,
+        1.066047,
+        7.340159
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.154646,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_12",
+      "node": "citrus_12",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.100457,
+        1.066047,
+        7.697034
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092193,
+          -0.0
+        ],
+        "size_m": [
+          0.156628,
+          0.184385,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.092193,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_13",
+      "node": "citrus_13",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.107396,
+        1.071995,
+        7.578075
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.154646,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_14",
+      "node": "citrus_14",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.104422,
+        1.070012,
+        7.459117
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.156628,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_15",
+      "node": "citrus_15",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.244198,
+        1.121561,
+        7.697034
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.154646,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_16",
+      "node": "citrus_16",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.394878,
+        1.167161,
+        7.578075
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.154646,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_17",
+      "node": "citrus_17",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.558446,
+        1.11363,
+        7.697034
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092193,
+          -0.0
+        ],
+        "size_m": [
+          0.156628,
+          0.184385,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.092193,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_18",
+      "node": "citrus_18",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.541594,
+        1.115613,
+        7.578075
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.154646,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_19",
+      "node": "citrus_19",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.706152,
+        1.040272,
+        7.815992
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.154646,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_20",
+      "node": "citrus_20",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.05807,
+        1.050186,
+        7.578075
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092193,
+          -0.0
+        ],
+        "size_m": [
+          0.156628,
+          0.184385,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.092193,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_21",
+      "node": "citrus_21",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.203794,
+        1.087856,
+        7.459117
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.154645,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_22",
+      "node": "citrus_22",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.506146,
+        1.093804,
+        7.815992
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092193,
+          -0.0
+        ],
+        "size_m": [
+          0.156629,
+          0.184385,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.092193,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_23",
+      "node": "citrus_23",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.497225,
+        1.099752,
+        7.578075
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092193,
+          -0.0
+        ],
+        "size_m": [
+          0.154645,
+          0.184385,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.092193,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_24",
+      "node": "citrus_24",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.499207,
+        1.119578,
+        7.340159
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092193,
+          -0.0
+        ],
+        "size_m": [
+          0.154645,
+          0.184385,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.092193,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_25",
+      "node": "citrus_25",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.655835,
+        1.048203,
+        7.459117
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.154645,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_26",
+      "node": "citrus_26",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.646914,
+        1.048203,
+        7.340159
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092193,
+          -0.0
+        ],
+        "size_m": [
+          0.156629,
+          0.184385,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.092193,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_27",
+      "node": "citrus_27",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.151765,
+        1.048203,
+        7.697034
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092193,
+          -0.0
+        ],
+        "size_m": [
+          0.154646,
+          0.184385,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.092193,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_28",
+      "node": "citrus_28",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.153748,
+        1.048203,
+        7.340159
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.154646,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_29",
+      "node": "citrus_29",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.440239,
+        1.157248,
+        7.340159
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092193,
+          -0.0
+        ],
+        "size_m": [
+          0.156628,
+          0.184385,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.092193,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_30",
+      "node": "citrus_30",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.105413,
+        1.073977,
+        7.815992
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.154646,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_31",
+      "node": "citrus_31",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.243207,
+        1.115613,
+        7.578075
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.156628,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_32",
+      "node": "citrus_32",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.251137,
+        1.115613,
+        7.340159
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092193,
+          -0.0
+        ],
+        "size_m": [
+          0.156628,
+          0.184385,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.092193,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_33",
+      "node": "citrus_33",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.408757,
+        1.141387,
+        7.697034
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.154646,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_34",
+      "node": "citrus_34",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.4038,
+        1.155265,
+        7.340159
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092193,
+          -0.0
+        ],
+        "size_m": [
+          0.156628,
+          0.184385,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.092193,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_35",
+      "node": "citrus_35",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.544568,
+        1.103717,
+        7.459117
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092193,
+          -0.0
+        ],
+        "size_m": [
+          0.156628,
+          0.184385,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.092193,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_36",
+      "node": "citrus_36",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.552498,
+        1.103717,
+        7.340159
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.156628,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_37",
+      "node": "citrus_37",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.701196,
+        1.044238,
+        7.459117
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.156628,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_38",
+      "node": "citrus_38",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.045183,
+        1.052168,
+        7.815992
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.154646,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_39",
+      "node": "citrus_39",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.060053,
+        1.044238,
+        7.340159
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.156628,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_40",
+      "node": "citrus_40",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.197846,
+        1.115613,
+        7.697034
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092193,
+          -0.0
+        ],
+        "size_m": [
+          0.154646,
+          0.184385,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.092193,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_41",
+      "node": "citrus_41",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.356457,
+        1.137422,
+        7.578075
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092193,
+          -0.0
+        ],
+        "size_m": [
+          0.154646,
+          0.184385,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.092193,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_42",
+      "node": "citrus_42",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.359431,
+        1.149318,
+        7.459117
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092193,
+          -0.0
+        ],
+        "size_m": [
+          0.156629,
+          0.184385,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.092193,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_43",
+      "node": "citrus_43",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.346544,
+        1.14337,
+        7.340159
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092193,
+          -0.0
+        ],
+        "size_m": [
+          0.154645,
+          0.184385,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.092193,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_44",
+      "node": "citrus_44",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.061044,
+        1.066047,
+        7.697034
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.154646,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_45",
+      "node": "citrus_45",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.046175,
+        1.042255,
+        7.459117
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092193,
+          -0.0
+        ],
+        "size_m": [
+          0.156628,
+          0.184385,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.092193,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_46",
+      "node": "citrus_46",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.204785,
+        1.111647,
+        7.815992
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.156628,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_47",
+      "node": "citrus_47",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.208751,
+        1.087856,
+        7.578075
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092193,
+          -0.0
+        ],
+        "size_m": [
+          0.156628,
+          0.184385,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.092193,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_48",
+      "node": "citrus_48",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.35844,
+        1.165179,
+        7.815992
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.154646,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_49",
+      "node": "citrus_49",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.344562,
+        1.165179,
+        7.697034
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.154646,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_50",
+      "node": "citrus_50",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.497225,
+        1.111647,
+        7.697034
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092193,
+          -0.0
+        ],
+        "size_m": [
+          0.154645,
+          0.184385,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.092193,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_51",
+      "node": "citrus_51",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.149783,
+        1.064064,
+        7.459117
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.154646,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_52",
+      "node": "citrus_52",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.294515,
+        1.099752,
+        7.697034
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092193,
+          -0.0
+        ],
+        "size_m": [
+          0.154646,
+          0.184385,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.092193,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_53",
+      "node": "citrus_53",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.447178,
+        1.163196,
+        7.815992
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.154646,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_54",
+      "node": "citrus_54",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.443213,
+        1.139404,
+        7.578075
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092193,
+          -0.0
+        ],
+        "size_m": [
+          0.154646,
+          0.184385,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.092193,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_55",
+      "node": "citrus_55",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.606781,
+        1.11363,
+        7.697034
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092193,
+          -0.0
+        ],
+        "size_m": [
+          0.156628,
+          0.184385,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.092193,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_56",
+      "node": "citrus_56",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.590919,
+        1.107682,
+        7.459117
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092193,
+          -0.0
+        ],
+        "size_m": [
+          0.156628,
+          0.184385,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.092193,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_57",
+      "node": "citrus_57",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.752504,
+        1.050186,
+        7.697034
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.154646,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_58",
+      "node": "citrus_58",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.405783,
+        1.157248,
+        7.459117
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.156628,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_59",
+      "node": "citrus_59",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.702187,
+        1.056134,
+        7.578075
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.154646,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_60",
+      "node": "citrus_60",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.299472,
+        1.091821,
+        7.578075
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.156628,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_61",
+      "node": "citrus_61",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.608763,
+        1.119578,
+        7.815992
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092193,
+          -0.0
+        ],
+        "size_m": [
+          0.156628,
+          0.184385,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.092193,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_62",
+      "node": "citrus_62",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.757461,
+        1.070012,
+        7.815992
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.156628,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_63",
+      "node": "citrus_63",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.753496,
+        1.04622,
+        7.459117
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092193,
+          -0.0
+        ],
+        "size_m": [
+          0.156628,
+          0.184385,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.092193,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_64",
+      "node": "citrus_64",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.093518,
+        1.056134,
+        7.340159
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.154646,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_65",
+      "node": "citrus_65",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.261051,
+        1.101734,
+        7.815992
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092193,
+          -0.0
+        ],
+        "size_m": [
+          0.156628,
+          0.184385,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.092193,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_66",
+      "node": "citrus_66",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.241224,
+        1.101734,
+        7.459117
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092193,
+          -0.0
+        ],
+        "size_m": [
+          0.156628,
+          0.184385,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.092193,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_67",
+      "node": "citrus_67",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.402809,
+        1.141387,
+        7.815992
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.154646,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_68",
+      "node": "citrus_68",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.548533,
+        1.111647,
+        7.815992
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092193,
+          -0.0
+        ],
+        "size_m": [
+          0.156628,
+          0.184385,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.092193,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_69",
+      "node": "citrus_69",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.699213,
+        1.064064,
+        7.697034
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.156628,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_70",
+      "node": "citrus_70",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.707144,
+        1.056134,
+        7.340159
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092193,
+          -0.0
+        ],
+        "size_m": [
+          0.156628,
+          0.184385,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.092193,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_71",
+      "node": "citrus_71",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.190907,
+        1.095786,
+        7.340159
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.156628,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_72",
+      "node": "citrus_72",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.493259,
+        1.115613,
+        7.459117
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092193,
+          -0.0
+        ],
+        "size_m": [
+          0.154645,
+          0.184385,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.092193,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_73",
+      "node": "citrus_73",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.646914,
+        1.068029,
+        7.815992
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.156629,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_74",
+      "node": "citrus_74",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.650879,
+        1.058116,
+        7.697034
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.156629,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "citrus_75",
+      "node": "citrus_75",
+      "asset": "food.citrus",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.654844,
+        1.040272,
+        7.578075
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.093184,
+          -0.0
+        ],
+        "size_m": [
+          0.156628,
+          0.186368,
+          0.152663
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.093184,
+        -0.0
+      ],
+      "notes": "Market display only. Fixed stall deck supports all three rims."
+    },
+    {
+      "id": "rim_01",
+      "node": "rim_01",
+      "asset": "decor.rim",
+      "kind": "fixture",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        4.35051,
+        0.97088,
+        7.580058
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.100123,
+          -0.0
+        ],
+        "size_m": [
+          0.919943,
+          0.200246,
+          0.723662
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "rim_02",
+      "node": "rim_02",
+      "asset": "decor.rim",
+      "kind": "fixture",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.449161,
+        0.97088,
+        7.580058
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.100123,
+          -0.0
+        ],
+        "size_m": [
+          0.919943,
+          0.200246,
+          0.723662
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "rim_03",
+      "node": "rim_03",
+      "asset": "decor.rim",
+      "kind": "fixture",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.400826,
+        0.97088,
+        7.580058
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.100123,
+          -0.0
+        ],
+        "size_m": [
+          0.919944,
+          0.200246,
+          0.723662
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "planter_01",
+      "node": "planter_01",
+      "asset": "decor.planter",
+      "kind": "fixture",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.279901,
+        0.140155,
+        7.758495
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.726636,
+          -0.0
+        ],
+        "size_m": [
+          1.290697,
+          1.453273,
+          1.203461
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "planter_02",
+      "node": "planter_02",
+      "asset": "decor.planter",
+      "kind": "fixture",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        7.54305,
+        0.140155,
+        7.545362
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.711767,
+          -0.0
+        ],
+        "size_m": [
+          1.134068,
+          1.423533,
+          1.237165
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "planter_03",
+      "node": "planter_03",
+      "asset": "decor.planter",
+      "kind": "fixture",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        5.554218,
+        0.140155,
+        7.763452
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.734567,
+          -0.0
+        ],
+        "size_m": [
+          1.269383,
+          1.469134,
+          1.29268
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "planter_04",
+      "node": "planter_04",
+      "asset": "decor.planter",
+      "kind": "fixture",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -5.477173,
+        0.140155,
+        7.608806
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.730602,
+          -0.0
+        ],
+        "size_m": [
+          1.370498,
+          1.461203,
+          1.328366
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "planter_05",
+      "node": "planter_05",
+      "asset": "decor.planter",
+      "kind": "fixture",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        12.439667,
+        0.140155,
+        8.573359
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.714741,
+          -0.0
+        ],
+        "size_m": [
+          1.314488,
+          1.429481,
+          1.251044
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "blossom_01",
+      "node": "blossom_01",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.439503,
+        1.36939,
+        7.757504
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.111028,
+          0.122924
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_02",
+      "node": "blossom_02",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.455364,
+        1.206814,
+        7.567171
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.111028,
+          0.122923
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_03",
+      "node": "blossom_03",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.2571,
+        1.210779,
+        7.560231
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.111028,
+          0.124906
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_04",
+      "node": "blossom_04",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.443468,
+        1.250432,
+        7.889349
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.111028,
+          0.124906
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_05",
+      "node": "blossom_05",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.189691,
+        1.559723,
+        7.849696
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.111028,
+          0.124906
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_06",
+      "node": "blossom_06",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.310632,
+        1.365425,
+        7.866549
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.054523,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.109045,
+          0.122924
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.054523,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_07",
+      "node": "blossom_07",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        5.825591,
+        1.450678,
+        7.797156
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.111028,
+          0.122923
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_08",
+      "node": "blossom_08",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        5.630301,
+        1.492314,
+        7.666303
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.054523,
+          -0.0
+        ],
+        "size_m": [
+          0.124907,
+          0.109045,
+          0.122924
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.054523,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_09",
+      "node": "blossom_09",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        5.605518,
+        1.478435,
+        7.66432
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.111028,
+          0.122923
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_10",
+      "node": "blossom_10",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -5.628597,
+        1.089838,
+        7.734704
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.111028,
+          0.124906
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_11",
+      "node": "blossom_11",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -5.385724,
+        1.139404,
+        7.507691
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.054522,
+          -0.0
+        ],
+        "size_m": [
+          0.124906,
+          0.109045,
+          0.122923
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.054522,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_12",
+      "node": "blossom_12",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -5.717815,
+        1.313876,
+        7.836809
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.054523,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.109045,
+          0.122923
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.054523,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_13",
+      "node": "blossom_13",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -5.218191,
+        1.179057,
+        7.818966
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.054523,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.109045,
+          0.122923
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.054523,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_14",
+      "node": "blossom_14",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        7.600547,
+        1.377321,
+        7.803104
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.054523,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.109045,
+          0.122923
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.054523,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_15",
+      "node": "blossom_15",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        12.492208,
+        1.290085,
+        8.588228
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126888,
+          0.111028,
+          0.122924
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_16",
+      "node": "blossom_16",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        12.478329,
+        1.422921,
+        8.359234
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126888,
+          0.111028,
+          0.124906
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_17",
+      "node": "blossom_17",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        12.258257,
+        1.14337,
+        8.607063
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.054523,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.109045,
+          0.124906
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.054523,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_18",
+      "node": "blossom_18",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        12.402988,
+        1.357494,
+        8.813258
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.111028,
+          0.124907
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_19",
+      "node": "blossom_19",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        12.63694,
+        1.196901,
+        8.675465
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126888,
+          0.111028,
+          0.122924
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_20",
+      "node": "blossom_20",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.155986,
+        1.301981,
+        7.694059
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.111028,
+          0.122923
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_21",
+      "node": "blossom_21",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.570357,
+        1.57955,
+        7.721817
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.111028,
+          0.122924
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_22",
+      "node": "blossom_22",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.154003,
+        1.520071,
+        7.715869
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.054523,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.109045,
+          0.122923
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.054523,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_23",
+      "node": "blossom_23",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.445451,
+        1.385251,
+        7.858619
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.111028,
+          0.122923
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_24",
+      "node": "blossom_24",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        5.442943,
+        1.430852,
+        7.761469
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.054523,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.109045,
+          0.122923
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.054523,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_25",
+      "node": "blossom_25",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        5.518283,
+        1.514123,
+        7.884393
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.054523,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.109045,
+          0.122924
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.054523,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_26",
+      "node": "blossom_26",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        5.698703,
+        1.258363,
+        7.965681
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.111028,
+          0.122923
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_27",
+      "node": "blossom_27",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        5.450872,
+        1.109665,
+        7.609797
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.111028,
+          0.124906
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_28",
+      "node": "blossom_28",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        5.26847,
+        1.337668,
+        7.727764
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.054523,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.109045,
+          0.122923
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.054523,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_29",
+      "node": "blossom_29",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        5.530178,
+        1.244484,
+        7.90521
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.054523,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.109045,
+          0.124906
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.054523,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_30",
+      "node": "blossom_30",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -5.287583,
+        1.192936,
+        7.411534
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.111028,
+          0.124906
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_31",
+      "node": "blossom_31",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -5.499725,
+        1.589463,
+        7.487865
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.111028,
+          0.122924
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_32",
+      "node": "blossom_32",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -5.701955,
+        1.545845,
+        7.537432
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.054523,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.109045,
+          0.122923
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.054523,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_33",
+      "node": "blossom_33",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -5.473951,
+        1.498262,
+        7.743626
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.054523,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.109045,
+          0.122923
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.054523,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_34",
+      "node": "blossom_34",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -5.37482,
+        1.185005,
+        7.719834
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.054523,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.109045,
+          0.122924
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.054523,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_35",
+      "node": "blossom_35",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -5.376802,
+        1.232588,
+        7.625659
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.054523,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.109045,
+          0.124906
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.054523,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_36",
+      "node": "blossom_36",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -5.584979,
+        1.385251,
+        7.339168
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.111028,
+          0.122924
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_37",
+      "node": "blossom_37",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        7.695713,
+        1.290085,
+        7.472004
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.054523,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.109045,
+          0.122923
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.054523,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_38",
+      "node": "blossom_38",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        7.406248,
+        1.551793,
+        7.516614
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.111028,
+          0.124906
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_39",
+      "node": "blossom_39",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        7.719505,
+        1.194918,
+        7.715869
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.054523,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.109045,
+          0.122923
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.054523,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_40",
+      "node": "blossom_40",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        7.745279,
+        1.363442,
+        7.577084
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.054523,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.109045,
+          0.122924
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.054523,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_41",
+      "node": "blossom_41",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        7.681835,
+        1.480418,
+        7.452178
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.111028,
+          0.122923
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_42",
+      "node": "blossom_42",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        7.515293,
+        1.276206,
+        7.395673
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.111028,
+          0.124907
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_43",
+      "node": "blossom_43",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        7.451849,
+        1.409043,
+        7.557258
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.111028,
+          0.122924
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_44",
+      "node": "blossom_44",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        7.368578,
+        1.315859,
+        7.77733
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.111028,
+          0.122924
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_45",
+      "node": "blossom_45",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        7.699678,
+        1.47447,
+        7.672251
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.111028,
+          0.122923
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_46",
+      "node": "blossom_46",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        12.5616,
+        1.177074,
+        8.286868
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.054523,
+          -0.0
+        ],
+        "size_m": [
+          0.126888,
+          0.109045,
+          0.122923
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.054523,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_47",
+      "node": "blossom_47",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        12.120462,
+        1.220693,
+        8.42367
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.054523,
+          -0.0
+        ],
+        "size_m": [
+          0.124906,
+          0.109045,
+          0.122923
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.054523,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_48",
+      "node": "blossom_48",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.082628,
+        1.438782,
+        7.888358
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.111028,
+          0.122923
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_49",
+      "node": "blossom_49",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.288823,
+        1.311894,
+        7.913141
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.054523,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.109045,
+          0.124906
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.054523,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_50",
+      "node": "blossom_50",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.417694,
+        1.161213,
+        7.567171
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.054523,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.109045,
+          0.122923
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.054523,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_51",
+      "node": "blossom_51",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.195639,
+        1.367408,
+        7.4839
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.111028,
+          0.122923
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_52",
+      "node": "blossom_52",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        5.446908,
+        1.595411,
+        7.491831
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.111028,
+          0.122923
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_53",
+      "node": "blossom_53",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        5.39635,
+        1.111647,
+        7.874479
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.124906,
+          0.111028,
+          0.122923
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_54",
+      "node": "blossom_54",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        5.827574,
+        1.589463,
+        7.756513
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.111028,
+          0.124906
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_55",
+      "node": "blossom_55",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        5.41915,
+        1.414991,
+        7.88241
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.111028,
+          0.122923
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_56",
+      "node": "blossom_56",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        5.787921,
+        1.545845,
+        7.992446
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.111028,
+          0.124906
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_57",
+      "node": "blossom_57",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -5.331202,
+        1.127509,
+        7.636563
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.054523,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.109045,
+          0.122923
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.054523,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_58",
+      "node": "blossom_58",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -5.777295,
+        1.204831,
+        7.553292
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.111028,
+          0.122923
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_59",
+      "node": "blossom_59",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -5.458091,
+        1.337668,
+        7.7694
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.111028,
+          0.122923
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_60",
+      "node": "blossom_60",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        7.697696,
+        1.198883,
+        7.59691
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.054523,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.109045,
+          0.122923
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.054523,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_61",
+      "node": "blossom_61",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        7.552963,
+        1.403095,
+        7.420456
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.111028,
+          0.122923
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_62",
+      "node": "blossom_62",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        7.471675,
+        1.452661,
+        7.672251
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.111028,
+          0.122923
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_63",
+      "node": "blossom_63",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        7.574773,
+        1.385251,
+        7.793191
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.054523,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.109045,
+          0.122924
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.054523,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_64",
+      "node": "blossom_64",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        12.693445,
+        1.234571,
+        8.497027
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.124907,
+          0.111028,
+          0.122923
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_65",
+      "node": "blossom_65",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        12.333596,
+        1.557741,
+        8.247215
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126888,
+          0.111028,
+          0.122923
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_66",
+      "node": "blossom_66",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        12.198777,
+        1.50421,
+        8.413757
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126888,
+          0.111028,
+          0.122924
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_67",
+      "node": "blossom_67",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        12.135332,
+        1.39913,
+        8.649691
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.055514,
+          -0.0
+        ],
+        "size_m": [
+          0.126889,
+          0.111028,
+          0.122923
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.055514,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_68",
+      "node": "blossom_68",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        12.371266,
+        1.238536,
+        8.726023
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.054523,
+          -0.0
+        ],
+        "size_m": [
+          0.126888,
+          0.109045,
+          0.124906
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.054523,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_69",
+      "node": "blossom_69",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        12.59927,
+        1.486366,
+        8.469271
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.054523,
+          -0.0
+        ],
+        "size_m": [
+          0.126888,
+          0.109045,
+          0.122923
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.054523,
+        -0.0
+      ]
+    },
+    {
+      "id": "blossom_70",
+      "node": "blossom_70",
+      "asset": "decor.blossom",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        12.307822,
+        1.208797,
+        8.274973
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.054523,
+          -0.0
+        ],
+        "size_m": [
+          0.126888,
+          0.109045,
+          0.122924
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.054523,
+        -0.0
+      ]
+    },
+    {
+      "id": "flag_01",
+      "node": "flag_01",
+      "asset": "decor.flag",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -6.690795,
+        4.297745,
+        6.294318
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.317222,
+          -0.0
+        ],
+        "size_m": [
+          0.450058,
+          0.634444,
+          0.257743
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.317222,
+        -0.0
+      ]
+    },
+    {
+      "id": "flag_02",
+      "node": "flag_02",
+      "asset": "decor.flag",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -6.048173,
+        4.010262,
+        6.404354
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.314248,
+          -0.0
+        ],
+        "size_m": [
+          0.450554,
+          0.628496,
+          0.259725
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.314248,
+        -0.0
+      ]
+    },
+    {
+      "id": "flag_03",
+      "node": "flag_03",
+      "asset": "decor.flag",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -4.119811,
+        3.326253,
+        6.736446
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.294421,
+          -0.0
+        ],
+        "size_m": [
+          0.448076,
+          0.588843,
+          0.257743
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.294421,
+        -0.0
+      ]
+    },
+    {
+      "id": "flag_04",
+      "node": "flag_04",
+      "asset": "decor.flag",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.951759,
+        4.010262,
+        6.404354
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.314248,
+          -0.0
+        ],
+        "size_m": [
+          0.450058,
+          0.628496,
+          0.259725
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.314248,
+        -0.0
+      ]
+    },
+    {
+      "id": "flag_05",
+      "node": "flag_05",
+      "asset": "decor.flag",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        6.165861,
+        3.127989,
+        6.958501
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.273604,
+          -0.0
+        ],
+        "size_m": [
+          0.450554,
+          0.547208,
+          0.257743
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.273604,
+        -0.0
+      ]
+    },
+    {
+      "id": "flag_06",
+      "node": "flag_06",
+      "asset": "decor.flag",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        8.095215,
+        3.318322,
+        7.290593
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.294422,
+          -0.0
+        ],
+        "size_m": [
+          0.450058,
+          0.588843,
+          0.259726
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.294422,
+        -0.0
+      ]
+    },
+    {
+      "id": "flag_07",
+      "node": "flag_07",
+      "asset": "decor.flag",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        9.379963,
+        3.732693,
+        7.511657
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.309291,
+          -0.0
+        ],
+        "size_m": [
+          0.450059,
+          0.618583,
+          0.257742
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.309291,
+        -0.0
+      ]
+    },
+    {
+      "id": "flag_08",
+      "node": "flag_08",
+      "asset": "decor.flag",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -5.40555,
+        3.742606,
+        6.515382
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.310282,
+          -0.0
+        ],
+        "size_m": [
+          0.450059,
+          0.620565,
+          0.259725
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.310282,
+        -0.0
+      ]
+    },
+    {
+      "id": "flag_09",
+      "node": "flag_09",
+      "asset": "decor.flag",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.549322,
+        3.191433,
+        7.179565
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.284508,
+          -0.0
+        ],
+        "size_m": [
+          0.450059,
+          0.569017,
+          0.259726
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.284508,
+        -0.0
+      ]
+    },
+    {
+      "id": "flag_10",
+      "node": "flag_10",
+      "asset": "decor.flag",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.022158,
+        3.998367,
+        7.622684
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.314248,
+          -0.0
+        ],
+        "size_m": [
+          0.450059,
+          0.628496,
+          0.257742
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.314248,
+        -0.0
+      ]
+    },
+    {
+      "id": "flag_11",
+      "node": "flag_11",
+      "asset": "decor.flag",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.664532,
+        4.285849,
+        7.732721
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.317222,
+          -0.0
+        ],
+        "size_m": [
+          0.450059,
+          0.634444,
+          0.259725
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.317222,
+        -0.0
+      ]
+    },
+    {
+      "id": "flag_12",
+      "node": "flag_12",
+      "asset": "decor.flag",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        5.523239,
+        3.195399,
+        6.847474
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.284508,
+          -0.0
+        ],
+        "size_m": [
+          0.450058,
+          0.569017,
+          0.257743
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.284508,
+        -0.0
+      ]
+    },
+    {
+      "id": "flag_13",
+      "node": "flag_13",
+      "asset": "decor.flag",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        10.665207,
+        4.285849,
+        7.732721
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.317222,
+          -0.0
+        ],
+        "size_m": [
+          0.450059,
+          0.634444,
+          0.259725
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.317222,
+        -0.0
+      ]
+    },
+    {
+      "id": "flag_14",
+      "node": "flag_14",
+      "asset": "decor.flag",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -4.763176,
+        3.510638,
+        6.62641
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.303344,
+          -0.0
+        ],
+        "size_m": [
+          0.450058,
+          0.606687,
+          0.259725
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.303344,
+        -0.0
+      ]
+    },
+    {
+      "id": "flag_15",
+      "node": "flag_15",
+      "asset": "decor.flag",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.476445,
+        3.195399,
+        6.847474
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.284508,
+          -0.0
+        ],
+        "size_m": [
+          0.450058,
+          0.569017,
+          0.257743
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.284508,
+        -0.0
+      ]
+    },
+    {
+      "id": "flag_16",
+      "node": "flag_16",
+      "asset": "decor.flag",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.834071,
+        3.127989,
+        6.958501
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.273604,
+          -0.0
+        ],
+        "size_m": [
+          0.450059,
+          0.547208,
+          0.257743
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.273604,
+        -0.0
+      ]
+    },
+    {
+      "id": "flag_17",
+      "node": "flag_17",
+      "asset": "decor.flag",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.262591,
+        3.502707,
+        7.40063
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.302352,
+          -0.0
+        ],
+        "size_m": [
+          0.450059,
+          0.604704,
+          0.257743
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.302352,
+        -0.0
+      ]
+    },
+    {
+      "id": "flag_18",
+      "node": "flag_18",
+      "asset": "decor.flag",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.309385,
+        4.297745,
+        6.294318
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.317222,
+          -0.0
+        ],
+        "size_m": [
+          0.450058,
+          0.634444,
+          0.257743
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.317222,
+        -0.0
+      ]
+    },
+    {
+      "id": "flag_19",
+      "node": "flag_19",
+      "asset": "decor.flag",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        6.808483,
+        3.127989,
+        7.068538
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.272613,
+          -0.0
+        ],
+        "size_m": [
+          0.450058,
+          0.545225,
+          0.259726
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.272613,
+        -0.0
+      ]
+    },
+    {
+      "id": "flag_20",
+      "node": "flag_20",
+      "asset": "decor.flag",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.191696,
+        3.127989,
+        7.068538
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.272613,
+          -0.0
+        ],
+        "size_m": [
+          0.450059,
+          0.545225,
+          0.259726
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.272613,
+        -0.0
+      ]
+    },
+    {
+      "id": "flag_21",
+      "node": "flag_21",
+      "asset": "decor.flag",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.904965,
+        3.318322,
+        7.290593
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.294422,
+          -0.0
+        ],
+        "size_m": [
+          0.450059,
+          0.588843,
+          0.259726
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.294422,
+        -0.0
+      ]
+    },
+    {
+      "id": "flag_22",
+      "node": "flag_22",
+      "asset": "decor.flag",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.379784,
+        3.732693,
+        7.511657
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.309291,
+          -0.0
+        ],
+        "size_m": [
+          0.450059,
+          0.618583,
+          0.257742
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.309291,
+        -0.0
+      ]
+    },
+    {
+      "id": "flag_23",
+      "node": "flag_23",
+      "asset": "decor.flag",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.594133,
+        3.742606,
+        6.515382
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.310282,
+          -0.0
+        ],
+        "size_m": [
+          0.450059,
+          0.620565,
+          0.259725
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.310282,
+        -0.0
+      ]
+    },
+    {
+      "id": "flag_24",
+      "node": "flag_24",
+      "asset": "decor.flag",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.236507,
+        3.510638,
+        6.62641
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.303344,
+          -0.0
+        ],
+        "size_m": [
+          0.450058,
+          0.606687,
+          0.259725
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.303344,
+        -0.0
+      ]
+    },
+    {
+      "id": "flag_25",
+      "node": "flag_25",
+      "asset": "decor.flag",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.879873,
+        3.326253,
+        6.736446
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.294421,
+          -0.0
+        ],
+        "size_m": [
+          0.448076,
+          0.588843,
+          0.257743
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.294421,
+        -0.0
+      ]
+    },
+    {
+      "id": "flag_26",
+      "node": "flag_26",
+      "asset": "decor.flag",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        7.450858,
+        3.191433,
+        7.179565
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.284508,
+          -0.0
+        ],
+        "size_m": [
+          0.450059,
+          0.569017,
+          0.259726
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.284508,
+        -0.0
+      ]
+    },
+    {
+      "id": "flag_27",
+      "node": "flag_27",
+      "asset": "decor.flag",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        8.737589,
+        3.502707,
+        7.40063
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.302352,
+          -0.0
+        ],
+        "size_m": [
+          0.450058,
+          0.604704,
+          0.257743
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.302352,
+        -0.0
+      ]
+    },
+    {
+      "id": "flag_28",
+      "node": "flag_28",
+      "asset": "decor.flag",
+      "kind": "loose",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        10.022585,
+        3.998367,
+        7.622684
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.314248,
+          -0.0
+        ],
+        "size_m": [
+          0.450555,
+          0.628496,
+          0.257742
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.314248,
+        -0.0
+      ]
+    },
+    {
+      "id": "glow_01",
+      "node": "glow_01",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.679402,
+        2.370622,
+        7.700007
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.169516,
+          -0.0
+        ],
+        "size_m": [
+          0.301361,
+          0.339031,
+          0.301361
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_01"
+    },
+    {
+      "id": "lantern_01",
+      "node": "lantern_01",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.680393,
+        2.249681,
+        7.700007
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.305326,
+          -0.0
+        ],
+        "size_m": [
+          0.434197,
+          0.610652,
+          0.432215
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_02",
+      "node": "glow_02",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        10.680078,
+        2.30916,
+        9.249438
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.170507,
+          -0.0
+        ],
+        "size_m": [
+          0.301361,
+          0.341014,
+          0.299377
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_02"
+    },
+    {
+      "id": "lantern_02",
+      "node": "lantern_02",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        10.681068,
+        2.190202,
+        9.249437
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.305326,
+          -0.0
+        ],
+        "size_m": [
+          0.434197,
+          0.610652,
+          0.434197
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_03",
+      "node": "glow_03",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -7.320282,
+        2.430101,
+        6.150577
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.169516,
+          -0.0
+        ],
+        "size_m": [
+          0.301361,
+          0.339031,
+          0.299378
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_03"
+    },
+    {
+      "id": "lantern_03",
+      "node": "lantern_03",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -7.319291,
+        2.30916,
+        6.150577
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.305326,
+          -0.0
+        ],
+        "size_m": [
+          0.434197,
+          0.610652,
+          0.434197
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_04",
+      "node": "glow_04",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        4.379258,
+        1.609289,
+        7.94982
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.170507,
+          -0.0
+        ],
+        "size_m": [
+          0.299378,
+          0.341014,
+          0.301361
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_04"
+    },
+    {
+      "id": "lantern_04",
+      "node": "lantern_04",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "admiral",
+      "material": "Quay pigments",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        4.379258,
+        1.490331,
+        7.950811
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.305326,
+          -0.0
+        ],
+        "size_m": [
+          0.434197,
+          0.610652,
+          0.434197
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    }
+  ]
+}

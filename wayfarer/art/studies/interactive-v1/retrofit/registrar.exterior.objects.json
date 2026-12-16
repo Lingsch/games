@@ -1,0 +1,1563 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "cell": "vale",
+  "anchor": "registrar",
+  "objects": [
+    {
+      "id": "table_01",
+      "node": "table_01",
+      "asset": "decor.table",
+      "kind": "furniture",
+      "owner": "tally",
+      "material": "Walnut",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.614,
+        0.119,
+        5.899
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.486,
+          -0.0
+        ],
+        "size_m": [
+          2.771,
+          0.972,
+          0.909
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "book_01",
+      "node": "book_01",
+      "asset": "decor.book",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.541,
+        1.1085,
+        5.82125
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0715,
+          -0.0
+        ],
+        "size_m": [
+          0.498,
+          0.143,
+          0.4115
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0715,
+        -0.0
+      ]
+    },
+    {
+      "id": "book_02",
+      "node": "book_02",
+      "asset": "decor.book",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.541,
+        1.2575,
+        5.82125
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0715,
+          -0.0
+        ],
+        "size_m": [
+          0.498,
+          0.143,
+          0.4115
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0715,
+        -0.0
+      ]
+    },
+    {
+      "id": "book_03",
+      "node": "book_03",
+      "asset": "decor.book",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.541,
+        1.4065,
+        5.82125
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0715,
+          -0.0
+        ],
+        "size_m": [
+          0.498,
+          0.143,
+          0.4115
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0715,
+        -0.0
+      ]
+    },
+    {
+      "id": "feather_01",
+      "node": "feather_01",
+      "asset": "decor.feather",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Antique gilt",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.457312,
+        1.239748,
+        6.094
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.383765,
+          -0.0
+        ],
+        "size_m": [
+          0.509862,
+          0.76753,
+          0.034
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.383765,
+        -0.0
+      ]
+    },
+    {
+      "id": "drawer_01",
+      "node": "drawer_01",
+      "asset": "decor.drawer",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Ash wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.687,
+        0.56,
+        6.28225
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.275,
+          -0.0
+        ],
+        "size_m": [
+          0.573,
+          0.55,
+          0.1815
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Local +Z, 0 to 0.20 m. Display front only where the cabinet is solid. Replace the backing and add a tray before enabling."
+    },
+    {
+      "id": "drawer_02",
+      "node": "drawer_02",
+      "asset": "decor.drawer",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Ash wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.296,
+        0.56,
+        6.28225
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.275,
+          -0.0
+        ],
+        "size_m": [
+          0.573,
+          0.55,
+          0.1815
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Local +Z, 0 to 0.20 m. Display front only where the cabinet is solid. Replace the backing and add a tray before enabling."
+    },
+    {
+      "id": "drawer_03",
+      "node": "drawer_03",
+      "asset": "decor.drawer",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Ash wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.905,
+        0.56,
+        6.28225
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.275,
+          -0.0
+        ],
+        "size_m": [
+          0.573,
+          0.55,
+          0.1815
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Local +Z, 0 to 0.20 m. Display front only where the cabinet is solid. Replace the backing and add a tray before enabling."
+    },
+    {
+      "id": "drawer_04",
+      "node": "drawer_04",
+      "asset": "decor.drawer",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Ash wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.514,
+        0.56,
+        6.28225
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.275,
+          -0.0
+        ],
+        "size_m": [
+          0.573,
+          0.55,
+          0.1815
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Local +Z, 0 to 0.20 m. Display front only where the cabinet is solid. Replace the backing and add a tray before enabling."
+    },
+    {
+      "id": "drawer_05",
+      "node": "drawer_05",
+      "asset": "decor.drawer",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Ash wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.687,
+        1.178,
+        6.28225
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.275,
+          -0.0
+        ],
+        "size_m": [
+          0.573,
+          0.55,
+          0.1815
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Local +Z, 0 to 0.20 m. Display front only where the cabinet is solid. Replace the backing and add a tray before enabling."
+    },
+    {
+      "id": "drawer_06",
+      "node": "drawer_06",
+      "asset": "decor.drawer",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Ash wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.296,
+        1.178,
+        6.28225
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.275,
+          -0.0
+        ],
+        "size_m": [
+          0.573,
+          0.55,
+          0.1815
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Local +Z, 0 to 0.20 m. Display front only where the cabinet is solid. Replace the backing and add a tray before enabling."
+    },
+    {
+      "id": "drawer_07",
+      "node": "drawer_07",
+      "asset": "decor.drawer",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Ash wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.905,
+        1.178,
+        6.28225
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.275,
+          -0.0
+        ],
+        "size_m": [
+          0.573,
+          0.55,
+          0.1815
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Local +Z, 0 to 0.20 m. Display front only where the cabinet is solid. Replace the backing and add a tray before enabling."
+    },
+    {
+      "id": "drawer_08",
+      "node": "drawer_08",
+      "asset": "decor.drawer",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Ash wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.514,
+        1.178,
+        6.28225
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "slide",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.275,
+          -0.0
+        ],
+        "size_m": [
+          0.573,
+          0.55,
+          0.1815
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Local +Z, 0 to 0.20 m. Display front only where the cabinet is solid. Replace the backing and add a tray before enabling."
+    },
+    {
+      "id": "scroll_01",
+      "node": "scroll_01",
+      "asset": "decor.scroll",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.602,
+        1.858518,
+        5.908283
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.077482,
+          -0.0
+        ],
+        "size_m": [
+          0.409,
+          0.154965,
+          0.165435
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.077482,
+        -0.0
+      ]
+    },
+    {
+      "id": "scroll_02",
+      "node": "scroll_02",
+      "asset": "decor.scroll",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.602,
+        1.858518,
+        5.722283
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.077482,
+          -0.0
+        ],
+        "size_m": [
+          0.409,
+          0.154965,
+          0.165435
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.077482,
+        -0.0
+      ]
+    },
+    {
+      "id": "scroll_03",
+      "node": "scroll_03",
+      "asset": "decor.scroll",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.602,
+        1.858518,
+        5.536283
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.077482,
+          -0.0
+        ],
+        "size_m": [
+          0.409,
+          0.154965,
+          0.165435
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.077482,
+        -0.0
+      ]
+    },
+    {
+      "id": "scroll_04",
+      "node": "scroll_04",
+      "asset": "decor.scroll",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.097,
+        1.858518,
+        5.908283
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.077482,
+          -0.0
+        ],
+        "size_m": [
+          0.409,
+          0.154965,
+          0.165435
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.077482,
+        -0.0
+      ]
+    },
+    {
+      "id": "scroll_05",
+      "node": "scroll_05",
+      "asset": "decor.scroll",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.097,
+        1.858518,
+        5.722283
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.077482,
+          -0.0
+        ],
+        "size_m": [
+          0.409,
+          0.154965,
+          0.165435
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.077482,
+        -0.0
+      ]
+    },
+    {
+      "id": "scroll_06",
+      "node": "scroll_06",
+      "asset": "decor.scroll",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.097,
+        1.858518,
+        5.536283
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.077482,
+          -0.0
+        ],
+        "size_m": [
+          0.409,
+          0.154965,
+          0.165435
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.077482,
+        -0.0
+      ]
+    },
+    {
+      "id": "scroll_07",
+      "node": "scroll_07",
+      "asset": "decor.scroll",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.592,
+        1.858518,
+        5.908283
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.077482,
+          -0.0
+        ],
+        "size_m": [
+          0.409,
+          0.154965,
+          0.165435
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.077482,
+        -0.0
+      ]
+    },
+    {
+      "id": "scroll_08",
+      "node": "scroll_08",
+      "asset": "decor.scroll",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.592,
+        1.858518,
+        5.722283
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.077482,
+          -0.0
+        ],
+        "size_m": [
+          0.409,
+          0.154965,
+          0.165435
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.077482,
+        -0.0
+      ]
+    },
+    {
+      "id": "scroll_09",
+      "node": "scroll_09",
+      "asset": "decor.scroll",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.592,
+        1.858518,
+        5.536283
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.077482,
+          -0.0
+        ],
+        "size_m": [
+          0.409,
+          0.154965,
+          0.165435
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.077482,
+        -0.0
+      ]
+    },
+    {
+      "id": "scroll_10",
+      "node": "scroll_10",
+      "asset": "decor.scroll",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.087,
+        1.858518,
+        5.908283
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.077482,
+          -0.0
+        ],
+        "size_m": [
+          0.409,
+          0.154965,
+          0.165435
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.077482,
+        -0.0
+      ]
+    },
+    {
+      "id": "scroll_11",
+      "node": "scroll_11",
+      "asset": "decor.scroll",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.087,
+        1.858518,
+        5.722283
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.077482,
+          -0.0
+        ],
+        "size_m": [
+          0.409,
+          0.154965,
+          0.165435
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.077482,
+        -0.0
+      ]
+    },
+    {
+      "id": "scroll_12",
+      "node": "scroll_12",
+      "asset": "decor.scroll",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.087,
+        1.858518,
+        5.536283
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.077482,
+          -0.0
+        ],
+        "size_m": [
+          0.409,
+          0.154965,
+          0.165435
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.077482,
+        -0.0
+      ]
+    },
+    {
+      "id": "scroll_13",
+      "node": "scroll_13",
+      "asset": "decor.scroll",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.582,
+        1.858518,
+        5.908283
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.077482,
+          -0.0
+        ],
+        "size_m": [
+          0.409,
+          0.154965,
+          0.165435
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.077482,
+        -0.0
+      ]
+    },
+    {
+      "id": "scroll_14",
+      "node": "scroll_14",
+      "asset": "decor.scroll",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.582,
+        1.858518,
+        5.722283
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.077482,
+          -0.0
+        ],
+        "size_m": [
+          0.409,
+          0.154965,
+          0.165435
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.077482,
+        -0.0
+      ]
+    },
+    {
+      "id": "scroll_15",
+      "node": "scroll_15",
+      "asset": "decor.scroll",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.582,
+        1.858518,
+        5.536283
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.077482,
+          -0.0
+        ],
+        "size_m": [
+          0.409,
+          0.154965,
+          0.165435
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.077482,
+        -0.0
+      ]
+    },
+    {
+      "id": "feather_02",
+      "node": "feather_02",
+      "asset": "decor.feather",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Antique gilt",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -4.000858,
+        1.857748,
+        5.68
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.446927,
+          -0.0
+        ],
+        "size_m": [
+          0.592768,
+          0.893855,
+          0.034
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.446927,
+        -0.0
+      ]
+    },
+    {
+      "id": "feather_03",
+      "node": "feather_03",
+      "asset": "decor.feather",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Antique gilt",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.135141,
+        1.857748,
+        5.68
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.446927,
+          -0.0
+        ],
+        "size_m": [
+          0.592768,
+          0.893855,
+          0.034
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.446927,
+        -0.0
+      ]
+    },
+    {
+      "id": "garden_01",
+      "node": "garden_01",
+      "asset": "decor.garden",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Merchant purple",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -4.037825,
+        0.155,
+        6.370735
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.44055,
+          -0.0
+        ],
+        "size_m": [
+          0.749639,
+          0.8811,
+          0.802985
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.44055,
+        -0.0
+      ]
+    },
+    {
+      "id": "lantern_01",
+      "node": "lantern_01",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.149,
+        1.131,
+        6.168
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.3598,
+          -0.0
+        ],
+        "size_m": [
+          0.40132,
+          0.719599,
+          0.40132
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_01",
+      "node": "glow_01",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.149,
+        1.214,
+        6.168
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.326744,
+          0.31,
+          0.326744
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_01"
+    },
+    {
+      "id": "garden_02",
+      "node": "garden_02",
+      "asset": "decor.garden",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Merchant purple",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.042175,
+        0.155,
+        6.370735
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.44055,
+          -0.0
+        ],
+        "size_m": [
+          0.74964,
+          0.8811,
+          0.802985
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.44055,
+        -0.0
+      ]
+    },
+    {
+      "id": "lantern_02",
+      "node": "lantern_02",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.149,
+        1.131,
+        6.168
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.3598,
+          -0.0
+        ],
+        "size_m": [
+          0.40132,
+          0.719599,
+          0.40132
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_02",
+      "node": "glow_02",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.149,
+        1.214,
+        6.168
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.326744,
+          0.31,
+          0.326744
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_02"
+    }
+  ]
+}

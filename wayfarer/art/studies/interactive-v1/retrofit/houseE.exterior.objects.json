@@ -1,0 +1,474 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "cell": "vale",
+  "anchor": "houseE",
+  "objects": [
+    {
+      "id": "cloth_01",
+      "node": "cloth_01",
+      "asset": "decor.cloth",
+      "kind": "loose",
+      "owner": "nan",
+      "material": "Registry blue",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.889,
+        0.898294,
+        4.995
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.772103,
+          -0.0
+        ],
+        "size_m": [
+          0.48,
+          1.544206,
+          0.168
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.772103,
+        -0.0
+      ]
+    },
+    {
+      "id": "cloth_02",
+      "node": "cloth_02",
+      "asset": "decor.cloth",
+      "kind": "loose",
+      "owner": "nan",
+      "material": "Mellow yellow",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.359,
+        0.752294,
+        4.995
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.845103,
+          -0.0
+        ],
+        "size_m": [
+          0.48,
+          1.690206,
+          0.168
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.845103,
+        -0.0
+      ]
+    },
+    {
+      "id": "cloth_03",
+      "node": "cloth_03",
+      "asset": "decor.cloth",
+      "kind": "loose",
+      "owner": "nan",
+      "material": "Merchant purple",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.829,
+        0.898294,
+        4.995
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.772103,
+          -0.0
+        ],
+        "size_m": [
+          0.48,
+          1.544206,
+          0.168
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.772103,
+        -0.0
+      ]
+    },
+    {
+      "id": "barrel_01",
+      "node": "barrel_01",
+      "asset": "decor.barrel",
+      "kind": "container",
+      "owner": "nan",
+      "material": "Pine",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.822,
+        0.105,
+        4.954
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.349,
+          -0.0
+        ],
+        "size_m": [
+          0.76608,
+          0.698,
+          0.798
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "dye_01",
+      "node": "dye_01",
+      "asset": "decor.dye",
+      "kind": "fixture",
+      "owner": "nan",
+      "material": "Patina",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.822,
+        0.809,
+        4.954
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.012,
+          -0.0
+        ],
+        "size_m": [
+          0.661001,
+          0.024,
+          0.678
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Full at authored level. Hide for empty without removing the vessel.",
+      "parent": "barrel_01"
+    },
+    {
+      "id": "paddle_01",
+      "node": "paddle_01",
+      "asset": "decor.paddle",
+      "kind": "loose",
+      "owner": "nan",
+      "material": "Pine",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.913115,
+        0.7989,
+        4.856079
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.418977,
+          -0.0
+        ],
+        "size_m": [
+          0.231276,
+          0.837954,
+          0.236872
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.418977,
+        -0.0
+      ]
+    },
+    {
+      "id": "barrel_02",
+      "node": "barrel_02",
+      "asset": "decor.barrel",
+      "kind": "container",
+      "owner": "nan",
+      "material": "Pine",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.715,
+        0.105,
+        4.954
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.427,
+          -0.0
+        ],
+        "size_m": [
+          0.76608,
+          0.854,
+          0.798
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "dye_02",
+      "node": "dye_02",
+      "asset": "decor.dye",
+      "kind": "fixture",
+      "owner": "nan",
+      "material": "Madder",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.715,
+        0.965,
+        4.954
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.012,
+          -0.0
+        ],
+        "size_m": [
+          0.661001,
+          0.024,
+          0.678
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Full at authored level. Hide for empty without removing the vessel.",
+      "parent": "barrel_02"
+    },
+    {
+      "id": "paddle_02",
+      "node": "paddle_02",
+      "asset": "decor.paddle",
+      "kind": "loose",
+      "owner": "nan",
+      "material": "Pine",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.806115,
+        0.9549,
+        4.856079
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.418977,
+          -0.0
+        ],
+        "size_m": [
+          0.231276,
+          0.837954,
+          0.236872
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.418977,
+        -0.0
+      ]
+    },
+    {
+      "id": "lantern_01",
+      "node": "lantern_01",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "nan",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.521,
+        2.461,
+        4.954
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          -0.0
+        ],
+        "size_m": [
+          0.37338,
+          0.65,
+          0.37338
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_01",
+      "node": "glow_01",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "nan",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.521,
+        2.544,
+        4.954
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.303996,
+          0.31,
+          0.303996
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_01"
+    }
+  ]
+}

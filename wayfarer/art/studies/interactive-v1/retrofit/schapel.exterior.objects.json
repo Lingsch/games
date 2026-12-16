@@ -1,0 +1,933 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "cell": "vale",
+  "anchor": "schapel",
+  "objects": [
+    {
+      "id": "bell_01",
+      "node": "bell_01",
+      "asset": "decor.bell",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "Polished brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -4.31,
+        1.745,
+        8.65
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2075,
+          -0.0
+        ],
+        "size_m": [
+          0.448,
+          0.415,
+          0.448
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "clapper_01",
+      "node": "clapper_01",
+      "asset": "decor.clapper",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -4.31,
+        1.647032,
+        8.65
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.067968,
+          -0.0
+        ],
+        "size_m": [
+          0.105397,
+          0.135935,
+          0.100239
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "bell_01"
+    },
+    {
+      "id": "hanging_01",
+      "node": "hanging_01",
+      "asset": "decor.hanging",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "Marine enamel",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -4.31,
+        0.507,
+        8.65
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.39606,
+          -0.0
+        ],
+        "size_m": [
+          0.5166,
+          0.79212,
+          0.5166
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_01",
+      "node": "glow_01",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -4.31,
+        0.64968,
+        8.65
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2091,
+          -0.0
+        ],
+        "size_m": [
+          0.39606,
+          0.4182,
+          0.396061
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "hanging_01"
+    },
+    {
+      "id": "bell_02",
+      "node": "bell_02",
+      "asset": "decor.bell",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "Polished brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        4.31,
+        1.745,
+        8.65
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2075,
+          -0.0
+        ],
+        "size_m": [
+          0.448,
+          0.415,
+          0.448
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "clapper_02",
+      "node": "clapper_02",
+      "asset": "decor.clapper",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        4.31,
+        1.647032,
+        8.65
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.067968,
+          -0.0
+        ],
+        "size_m": [
+          0.105397,
+          0.135935,
+          0.100239
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "bell_02"
+    },
+    {
+      "id": "hanging_02",
+      "node": "hanging_02",
+      "asset": "decor.hanging",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "Marine enamel",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        4.31,
+        0.507,
+        8.65
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.39606,
+          -0.0
+        ],
+        "size_m": [
+          0.5166,
+          0.79212,
+          0.5166
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_02",
+      "node": "glow_02",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        4.31,
+        0.64968,
+        8.65
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2091,
+          -0.0
+        ],
+        "size_m": [
+          0.39606,
+          0.4182,
+          0.396061
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "hanging_02"
+    },
+    {
+      "id": "garden_01",
+      "node": "garden_01",
+      "asset": "decor.garden",
+      "kind": "loose",
+      "owner": "oona",
+      "material": "Marine enamel",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.769876,
+        0.135,
+        8.836554
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.44355,
+          -0.0
+        ],
+        "size_m": [
+          0.736441,
+          0.8871,
+          0.784186
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.44355,
+        -0.0
+      ]
+    },
+    {
+      "id": "candle_01",
+      "node": "candle_01",
+      "asset": "decor.candle",
+      "kind": "loose",
+      "owner": "oona",
+      "material": "Sailcloth",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.49,
+        0.131,
+        9.059
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1965,
+          -0.0
+        ],
+        "size_m": [
+          0.148,
+          0.393,
+          0.148
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1965,
+        -0.0
+      ]
+    },
+    {
+      "id": "flame_01",
+      "node": "flame_01",
+      "asset": "decor.flame",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.49,
+        0.478044,
+        9.059
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092956,
+          -0.0
+        ],
+        "size_m": [
+          0.089783,
+          0.185912,
+          0.077754
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "candle_01"
+    },
+    {
+      "id": "candle_02",
+      "node": "candle_02",
+      "asset": "decor.candle",
+      "kind": "loose",
+      "owner": "oona",
+      "material": "Sailcloth",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.721,
+        0.131,
+        9.059
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.175,
+          -0.0
+        ],
+        "size_m": [
+          0.148,
+          0.35,
+          0.148
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.175,
+        -0.0
+      ]
+    },
+    {
+      "id": "flame_02",
+      "node": "flame_02",
+      "asset": "decor.flame",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.721,
+        0.435044,
+        9.059
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092956,
+          -0.0
+        ],
+        "size_m": [
+          0.089783,
+          0.185912,
+          0.077754
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "candle_02"
+    },
+    {
+      "id": "candle_03",
+      "node": "candle_03",
+      "asset": "decor.candle",
+      "kind": "loose",
+      "owner": "oona",
+      "material": "Sailcloth",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.952,
+        0.131,
+        9.059
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1535,
+          -0.0
+        ],
+        "size_m": [
+          0.148,
+          0.307,
+          0.148
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1535,
+        -0.0
+      ]
+    },
+    {
+      "id": "flame_03",
+      "node": "flame_03",
+      "asset": "decor.flame",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.952,
+        0.392044,
+        9.059
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092956,
+          -0.0
+        ],
+        "size_m": [
+          0.089782,
+          0.185912,
+          0.077754
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "candle_03"
+    },
+    {
+      "id": "garden_02",
+      "node": "garden_02",
+      "asset": "decor.garden",
+      "kind": "loose",
+      "owner": "oona",
+      "material": "Marine enamel",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.774124,
+        0.135,
+        8.836554
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.44355,
+          -0.0
+        ],
+        "size_m": [
+          0.736441,
+          0.8871,
+          0.784186
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.44355,
+        -0.0
+      ]
+    },
+    {
+      "id": "candle_04",
+      "node": "candle_04",
+      "asset": "decor.candle",
+      "kind": "loose",
+      "owner": "oona",
+      "material": "Sailcloth",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.49,
+        0.131,
+        9.059
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1965,
+          -0.0
+        ],
+        "size_m": [
+          0.148,
+          0.393,
+          0.148
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1965,
+        -0.0
+      ]
+    },
+    {
+      "id": "flame_04",
+      "node": "flame_04",
+      "asset": "decor.flame",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.49,
+        0.478044,
+        9.059
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092956,
+          -0.0
+        ],
+        "size_m": [
+          0.089783,
+          0.185912,
+          0.077754
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "candle_04"
+    },
+    {
+      "id": "candle_05",
+      "node": "candle_05",
+      "asset": "decor.candle",
+      "kind": "loose",
+      "owner": "oona",
+      "material": "Sailcloth",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.721,
+        0.131,
+        9.059
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.175,
+          -0.0
+        ],
+        "size_m": [
+          0.148,
+          0.35,
+          0.148
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.175,
+        -0.0
+      ]
+    },
+    {
+      "id": "flame_05",
+      "node": "flame_05",
+      "asset": "decor.flame",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.721,
+        0.435044,
+        9.059
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092956,
+          -0.0
+        ],
+        "size_m": [
+          0.089783,
+          0.185912,
+          0.077754
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "candle_05"
+    },
+    {
+      "id": "candle_06",
+      "node": "candle_06",
+      "asset": "decor.candle",
+      "kind": "loose",
+      "owner": "oona",
+      "material": "Sailcloth",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.952,
+        0.131,
+        9.059
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1535,
+          -0.0
+        ],
+        "size_m": [
+          0.148,
+          0.307,
+          0.148
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1535,
+        -0.0
+      ]
+    },
+    {
+      "id": "flame_06",
+      "node": "flame_06",
+      "asset": "decor.flame",
+      "kind": "fixture",
+      "owner": "oona",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.952,
+        0.392044,
+        9.059
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.092956,
+          -0.0
+        ],
+        "size_m": [
+          0.089782,
+          0.185912,
+          0.077754
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "candle_06"
+    }
+  ]
+}

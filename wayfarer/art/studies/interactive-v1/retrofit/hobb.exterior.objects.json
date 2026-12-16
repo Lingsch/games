@@ -1,0 +1,454 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "cell": "vale",
+  "anchor": "hobb",
+  "objects": [
+    {
+      "id": "bird_01",
+      "node": "bird_01",
+      "asset": "decor.bird",
+      "kind": "fixture",
+      "owner": "hobb",
+      "material": "Patina",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.147,
+        2.887161,
+        5.48351
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.199136,
+          -0.0
+        ],
+        "size_m": [
+          0.435203,
+          0.398273,
+          0.54
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "cog_01",
+      "node": "cog_01",
+      "asset": "decor.cog",
+      "kind": "fixture",
+      "owner": "hobb",
+      "material": "Antique gilt",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.299908,
+        1.197065,
+        5.93277
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.303563,
+          -0.0
+        ],
+        "size_m": [
+          0.64008,
+          0.607125,
+          0.164307
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "cog_02",
+      "node": "cog_02",
+      "asset": "decor.cog",
+      "kind": "fixture",
+      "owner": "hobb",
+      "material": "Pewter",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.854343,
+        0.975338,
+        5.935067
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.213854,
+          -0.0
+        ],
+        "size_m": [
+          0.445926,
+          0.427707,
+          0.164307
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "table_01",
+      "node": "table_01",
+      "asset": "decor.table",
+      "kind": "furniture",
+      "owner": "hobb",
+      "material": "Walnut",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.354,
+        0.119,
+        5.73
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.42,
+          -0.0
+        ],
+        "size_m": [
+          2.205,
+          0.84,
+          0.914
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "orrery_01",
+      "node": "orrery_01",
+      "asset": "decor.orrery",
+      "kind": "fixture",
+      "owner": "hobb",
+      "material": "Walnut",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.36725,
+        0.9635,
+        5.708
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.93375,
+          -0.0
+        ],
+        "size_m": [
+          1.9945,
+          1.8675,
+          0.944
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "lantern_01",
+      "node": "lantern_01",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "hobb",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.68,
+        2.631,
+        5.479
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.359799,
+          -0.0
+        ],
+        "size_m": [
+          0.44958,
+          0.719599,
+          0.44958
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_01",
+      "node": "glow_01",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "hobb",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.68,
+        2.714,
+        5.479
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.366036,
+          0.31,
+          0.366036
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_01"
+    },
+    {
+      "id": "garden_01",
+      "node": "garden_01",
+      "asset": "decor.garden",
+      "kind": "loose",
+      "owner": "hobb",
+      "material": "Verdigris",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.677774,
+        0.132,
+        6.414917
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.42105,
+          -0.0
+        ],
+        "size_m": [
+          0.762838,
+          0.8421,
+          0.821784
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.42105,
+        -0.0
+      ]
+    },
+    {
+      "id": "lantern_02",
+      "node": "lantern_02",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "hobb",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.68,
+        2.631,
+        5.479
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.359799,
+          -0.0
+        ],
+        "size_m": [
+          0.44958,
+          0.719599,
+          0.44958
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_02",
+      "node": "glow_02",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "hobb",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.68,
+        2.714,
+        5.479
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.366036,
+          0.31,
+          0.366036
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_02"
+    },
+    {
+      "id": "garden_02",
+      "node": "garden_02",
+      "asset": "decor.garden",
+      "kind": "loose",
+      "owner": "hobb",
+      "material": "Verdigris",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.682226,
+        0.132,
+        6.414917
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.42105,
+          -0.0
+        ],
+        "size_m": [
+          0.762838,
+          0.8421,
+          0.821784
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.42105,
+        -0.0
+      ]
+    }
+  ]
+}

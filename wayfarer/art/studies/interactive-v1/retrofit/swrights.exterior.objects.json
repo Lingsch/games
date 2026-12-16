@@ -1,0 +1,954 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "cell": "vale",
+  "anchor": "swrights",
+  "objects": [
+    {
+      "id": "board_01",
+      "node": "board_01",
+      "asset": "decor.board",
+      "kind": "loose",
+      "owner": "wright",
+      "material": "Pine",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.28,
+        0.11,
+        7.42
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.11,
+          -0.0
+        ],
+        "size_m": [
+          3.23,
+          0.22,
+          0.24
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.11,
+        -0.0
+      ]
+    },
+    {
+      "id": "board_02",
+      "node": "board_02",
+      "asset": "decor.board",
+      "kind": "loose",
+      "owner": "wright",
+      "material": "Pine",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.28,
+        0.11,
+        7.17
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.11,
+          -0.0
+        ],
+        "size_m": [
+          3.23,
+          0.22,
+          0.24
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.11,
+        -0.0
+      ]
+    },
+    {
+      "id": "board_03",
+      "node": "board_03",
+      "asset": "decor.board",
+      "kind": "loose",
+      "owner": "wright",
+      "material": "Pine",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.28,
+        0.11,
+        6.92
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.11,
+          -0.0
+        ],
+        "size_m": [
+          3.23,
+          0.22,
+          0.24
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.11,
+        -0.0
+      ]
+    },
+    {
+      "id": "board_04",
+      "node": "board_04",
+      "asset": "decor.board",
+      "kind": "loose",
+      "owner": "wright",
+      "material": "Pine",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.28,
+        0.11,
+        6.67
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.11,
+          -0.0
+        ],
+        "size_m": [
+          3.23,
+          0.22,
+          0.24
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.11,
+        -0.0
+      ]
+    },
+    {
+      "id": "board_05",
+      "node": "board_05",
+      "asset": "decor.board",
+      "kind": "loose",
+      "owner": "wright",
+      "material": "Pine",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.28,
+        0.11,
+        6.42
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.11,
+          -0.0
+        ],
+        "size_m": [
+          3.23,
+          0.22,
+          0.24
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.11,
+        -0.0
+      ]
+    },
+    {
+      "id": "plank_01",
+      "node": "plank_01",
+      "asset": "decor.plank",
+      "kind": "loose",
+      "owner": "wright",
+      "material": "Pine",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.57,
+        0.337,
+        7.24
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.085,
+          -0.0
+        ],
+        "size_m": [
+          2.55,
+          0.17,
+          0.249
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.085,
+        -0.0
+      ]
+    },
+    {
+      "id": "plank_02",
+      "node": "plank_02",
+      "asset": "decor.plank",
+      "kind": "loose",
+      "owner": "wright",
+      "material": "Pine",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.57,
+        0.337,
+        6.97
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.085,
+          -0.0
+        ],
+        "size_m": [
+          2.55,
+          0.17,
+          0.249
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.085,
+        -0.0
+      ]
+    },
+    {
+      "id": "plank_03",
+      "node": "plank_03",
+      "asset": "decor.plank",
+      "kind": "loose",
+      "owner": "wright",
+      "material": "Pine",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.57,
+        0.337,
+        6.7
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.085,
+          -0.0
+        ],
+        "size_m": [
+          2.55,
+          0.17,
+          0.249
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.085,
+        -0.0
+      ]
+    },
+    {
+      "id": "plank_04",
+      "node": "plank_04",
+      "asset": "decor.plank",
+      "kind": "loose",
+      "owner": "wright",
+      "material": "Oiled oak",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.46,
+        0.523,
+        7.12
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.085,
+          -0.0
+        ],
+        "size_m": [
+          2.24,
+          0.17,
+          0.249
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.085,
+        -0.0
+      ]
+    },
+    {
+      "id": "plank_05",
+      "node": "plank_05",
+      "asset": "decor.plank",
+      "kind": "loose",
+      "owner": "wright",
+      "material": "Oiled oak",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.46,
+        0.523,
+        6.849999
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.085,
+          -0.0
+        ],
+        "size_m": [
+          2.24,
+          0.17,
+          0.249
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.085,
+        -0.0
+      ]
+    },
+    {
+      "id": "plank_06",
+      "node": "plank_06",
+      "asset": "decor.plank",
+      "kind": "loose",
+      "owner": "wright",
+      "material": "Pine",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.35,
+        0.709,
+        7.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.085,
+          -0.0
+        ],
+        "size_m": [
+          1.93,
+          0.17,
+          0.249
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.085,
+        -0.0
+      ]
+    },
+    {
+      "id": "flag_01",
+      "node": "flag_01",
+      "asset": "decor.flag",
+      "kind": "loose",
+      "owner": "wright",
+      "material": "Vermilion",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -4.735,
+        2.37,
+        6.52
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.225,
+          -0.0
+        ],
+        "size_m": [
+          0.39,
+          0.45,
+          0.16
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.225,
+        -0.0
+      ]
+    },
+    {
+      "id": "flag_02",
+      "node": "flag_02",
+      "asset": "decor.flag",
+      "kind": "loose",
+      "owner": "wright",
+      "material": "Sailcloth",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -4.345,
+        2.37,
+        6.52
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.225,
+          -0.0
+        ],
+        "size_m": [
+          0.39,
+          0.45,
+          0.16
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.225,
+        -0.0
+      ]
+    },
+    {
+      "id": "flag_03",
+      "node": "flag_03",
+      "asset": "decor.flag",
+      "kind": "loose",
+      "owner": "wright",
+      "material": "Marine enamel",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.955,
+        2.37,
+        6.52
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.225,
+          -0.0
+        ],
+        "size_m": [
+          0.39,
+          0.45,
+          0.16
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.225,
+        -0.0
+      ]
+    },
+    {
+      "id": "flag_04",
+      "node": "flag_04",
+      "asset": "decor.flag",
+      "kind": "loose",
+      "owner": "wright",
+      "material": "Vermilion",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.565,
+        2.37,
+        6.52
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.225,
+          -0.0
+        ],
+        "size_m": [
+          0.39,
+          0.45,
+          0.16
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.225,
+        -0.0
+      ]
+    },
+    {
+      "id": "flag_05",
+      "node": "flag_05",
+      "asset": "decor.flag",
+      "kind": "loose",
+      "owner": "wright",
+      "material": "Sailcloth",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.175,
+        2.37,
+        6.52
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.225,
+          -0.0
+        ],
+        "size_m": [
+          0.39,
+          0.45,
+          0.16
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.225,
+        -0.0
+      ]
+    },
+    {
+      "id": "flag_06",
+      "node": "flag_06",
+      "asset": "decor.flag",
+      "kind": "loose",
+      "owner": "wright",
+      "material": "Marine enamel",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.785,
+        2.37,
+        6.52
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.225,
+          -0.0
+        ],
+        "size_m": [
+          0.39,
+          0.45,
+          0.16
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.225,
+        -0.0
+      ]
+    },
+    {
+      "id": "flag_07",
+      "node": "flag_07",
+      "asset": "decor.flag",
+      "kind": "loose",
+      "owner": "wright",
+      "material": "Vermilion",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.395,
+        2.37,
+        6.52
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.225,
+          -0.0
+        ],
+        "size_m": [
+          0.39,
+          0.45,
+          0.16
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.225,
+        -0.0
+      ]
+    },
+    {
+      "id": "flag_08",
+      "node": "flag_08",
+      "asset": "decor.flag",
+      "kind": "loose",
+      "owner": "wright",
+      "material": "Sailcloth",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.005,
+        2.37,
+        6.52
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.225,
+          -0.0
+        ],
+        "size_m": [
+          0.39,
+          0.45,
+          0.16
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.225,
+        -0.0
+      ]
+    },
+    {
+      "id": "flag_09",
+      "node": "flag_09",
+      "asset": "decor.flag",
+      "kind": "loose",
+      "owner": "wright",
+      "material": "Marine enamel",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.615,
+        2.37,
+        6.52
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.225,
+          -0.0
+        ],
+        "size_m": [
+          0.39,
+          0.45,
+          0.16
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.225,
+        -0.0
+      ]
+    },
+    {
+      "id": "wheel_01",
+      "node": "wheel_01",
+      "asset": "decor.wheel",
+      "kind": "loose",
+      "owner": "wright",
+      "material": "Blued iron",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.38,
+        1.185163,
+        6.637
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.635712,
+          -0.0
+        ],
+        "size_m": [
+          1.271674,
+          1.271424,
+          0.234
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.635712,
+        -0.0
+      ]
+    }
+  ]
+}

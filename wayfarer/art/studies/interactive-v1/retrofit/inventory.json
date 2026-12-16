@@ -1,0 +1,303 @@
+{
+  "in_inn": {
+    "placements": 122,
+    "triangles": 47444,
+    "primitives": 344,
+    "bytes": 2445468,
+    "sha256": "cb3e8cd2444ba4fd20f3013adc4e2d89dbf6652091c39912e2648750d121d1af"
+  },
+  "inn.exterior": {
+    "placements": 26,
+    "triangles": 13684,
+    "primitives": 86,
+    "bytes": 720288,
+    "sha256": "17db68b9fe263a9ff3dd951fc6c64cafe823a98e1c3f8eb50273cecb1173defc"
+  },
+  "in_smithy": {
+    "placements": 25,
+    "triangles": 20560,
+    "primitives": 76,
+    "bytes": 1089692,
+    "sha256": "a0f44eccbeda98d450999a89f622d27dc58b43ca92f0661871cef89751889bac"
+  },
+  "smithy.exterior": {
+    "placements": 20,
+    "triangles": 12004,
+    "primitives": 51,
+    "bytes": 659168,
+    "sha256": "2e70be4898c7f76ff325bd89356100514187ccf7d0e54652bb14561cccf4f371"
+  },
+  "in_houseB": {
+    "placements": 32,
+    "triangles": 15341,
+    "primitives": 84,
+    "bytes": 819604,
+    "sha256": "1383fe57ff60e62ccf18b1f4080abfae7652922261b93fb4a365e9feadf58d2b"
+  },
+  "houseB.exterior": {
+    "placements": 16,
+    "triangles": 2958,
+    "primitives": 60,
+    "bytes": 177696,
+    "sha256": "331c64ead90ac61332acf971f59dfbf2d0f6903709e7667d2a871b87c400acdd"
+  },
+  "in_houseB2": {
+    "placements": 19,
+    "triangles": 15332,
+    "primitives": 63,
+    "bytes": 812916,
+    "sha256": "e58beff7cf76099f62c59633217a757c02d00cf81da6fa5590d3ee1f7a7ecc9f"
+  },
+  "houseB2.exterior": {
+    "placements": 17,
+    "triangles": 2104,
+    "primitives": 32,
+    "bytes": 125476,
+    "sha256": "3545252bcda09cb79426f24d4098d50154de1fee0226956a5e1f437b8e36153c"
+  },
+  "in_watch": {
+    "placements": 18,
+    "triangles": 14656,
+    "primitives": 88,
+    "bytes": 790672,
+    "sha256": "f2e9a15cfad584d99b06e7c9c2df5b443730ec0e95a996f768e708532449fc88"
+  },
+  "watch.exterior": {
+    "placements": 12,
+    "triangles": 9460,
+    "primitives": 52,
+    "bytes": 516244,
+    "sha256": "d62fbf581380dde30d5c6d27c594483544716a807b2b315b3c1fe723a1949ca0"
+  },
+  "in_temple": {
+    "placements": 13,
+    "triangles": 25732,
+    "primitives": 61,
+    "bytes": 1362700,
+    "sha256": "ec3239239a0989d84a0dcaeb8ba6c0ce2122cd5e80753cb3b10c572ba1dc948d"
+  },
+  "temple.exterior": {
+    "placements": 48,
+    "triangles": 18828,
+    "primitives": 121,
+    "bytes": 971336,
+    "sha256": "b9384275bfbaf37408c09ed3b59abd90a9a69254396a7c590e7e6d0548cd30db"
+  },
+  "in_houseC": {
+    "placements": 31,
+    "triangles": 14814,
+    "primitives": 98,
+    "bytes": 802332,
+    "sha256": "406407a2dc2f9398b4f44f21cca00a13873f9ad259296ce3f587544239182264"
+  },
+  "houseC.exterior": {
+    "placements": 12,
+    "triangles": 1450,
+    "primitives": 32,
+    "bytes": 91900,
+    "sha256": "fc518939766c8d65449fdab8955ab24962af7c56ea895b7a93c556090a43b0b7"
+  },
+  "in_houseD": {
+    "placements": 59,
+    "triangles": 16792,
+    "primitives": 105,
+    "bytes": 903400,
+    "sha256": "2ab1b4868556c2cdbba4fb12c7605d19442a59b06249fb3749b3ab0174ed97d1"
+  },
+  "houseD.exterior": {
+    "placements": 4,
+    "triangles": 2768,
+    "primitives": 24,
+    "bytes": 146664,
+    "sha256": "6b0d20c02606b65ca7f761fba2e3303940f6ece3ed9227743ac4295aa9fcfedc"
+  },
+  "in_bank": {
+    "placements": 80,
+    "triangles": 18052,
+    "primitives": 222,
+    "bytes": 1015992,
+    "sha256": "ab8592d67a078b8aa41b19e54f73237f00d71c172b25ae1d4ec998992997bfb8"
+  },
+  "bank.exterior": {
+    "placements": 26,
+    "triangles": 12638,
+    "primitives": 70,
+    "bytes": 678984,
+    "sha256": "70232985ed1a29976e3c26b8a2711c6b29eb96794c635d36154a6e091f0dce84"
+  },
+  "in_registrar": {
+    "placements": 88,
+    "triangles": 16832,
+    "primitives": 149,
+    "bytes": 930364,
+    "sha256": "0d6bb407f4aa787879f0ec044f7f7db9b2f37cafea25cc547fa2201819db7ec3"
+  },
+  "registrar.exterior": {
+    "placements": 36,
+    "triangles": 23998,
+    "primitives": 145,
+    "bytes": 1227776,
+    "sha256": "062f11fe888e2a796242508310b1c8732c675d925284c3b0e709f0db310fc622"
+  },
+  "in_wenlock": {
+    "placements": 28,
+    "triangles": 15712,
+    "primitives": 71,
+    "bytes": 832516,
+    "sha256": "aafbcee14a80afb1847c358133bed0ac5b267e9b4fdc485104f5c0c4ebbecfc3"
+  },
+  "wenlock.exterior": {
+    "placements": 14,
+    "triangles": 1896,
+    "primitives": 25,
+    "bytes": 106960,
+    "sha256": "25a5ee3eb0ba64f483b94244132c4a4fcc404adf6642b3c2a4c44320cd2258a6"
+  },
+  "in_houseE": {
+    "placements": 28,
+    "triangles": 17684,
+    "primitives": 111,
+    "bytes": 941864,
+    "sha256": "30448b0a807532235617b5a77436670ba4d535d7a74f8ff8057f64ebe4a971d7"
+  },
+  "houseE.exterior": {
+    "placements": 11,
+    "triangles": 2144,
+    "primitives": 25,
+    "bytes": 120560,
+    "sha256": "1155692965103cdb5ada2f6ca694e55ca54d4d53a89bdca9fe3811f313e85bec"
+  },
+  "store.exterior": {
+    "placements": 60,
+    "triangles": 13416,
+    "primitives": 173,
+    "bytes": 726044,
+    "sha256": "6d9b435857ea69f9538e0f00628abc69e551a719d3fb6454a2e32c6d65917e56"
+  },
+  "in_tanner": {
+    "placements": 28,
+    "triangles": 16152,
+    "primitives": 96,
+    "bytes": 854804,
+    "sha256": "b7fdb02a242ebcd158d69f2f2c4cb4de7d41b683ec5914d8280a4e57b715cf55"
+  },
+  "tanner.exterior": {
+    "placements": 23,
+    "triangles": 12426,
+    "primitives": 85,
+    "bytes": 665216,
+    "sha256": "0dc11643c837eb7ddf5c95283252904c9464005d9ffb5f7e11d9e5e9d7c1853a"
+  },
+  "in_hobb": {
+    "placements": 19,
+    "triangles": 16788,
+    "primitives": 76,
+    "bytes": 887088,
+    "sha256": "c70824287a48aff61fda49494604434bea9453cf5ce201e572b7e48bcc673de9"
+  },
+  "hobb.exterior": {
+    "placements": 11,
+    "triangles": 17424,
+    "primitives": 63,
+    "bytes": 861288,
+    "sha256": "4cad8f6c5edeae3cde38de2e9684802f40bb0cdb413e3c6f911ddc995a444c7e"
+  },
+  "sadmiralty.exterior": {
+    "placements": 189,
+    "triangles": 24813,
+    "primitives": 190,
+    "bytes": 2360616,
+    "sha256": "7f99c8bb5ceba33906aa4c2b9f5569ae614143e349a911475b98087a9aa2b037"
+  },
+  "ssaltcellar.exterior": {
+    "placements": 22,
+    "triangles": 15429,
+    "primitives": 53,
+    "bytes": 824236,
+    "sha256": "a23e738896e6033f1f43b54b8a2e49ed6c24eb11bc1522f9594181d290f29ec3"
+  },
+  "schandler.exterior": {
+    "placements": 13,
+    "triangles": 14380,
+    "primitives": 35,
+    "bytes": 731528,
+    "sha256": "5e30a62d5deda9781f1607f72d1764a4011b4ff3052124f741a1f0ca56fa65d0"
+  },
+  "sforge.exterior": {
+    "placements": 14,
+    "triangles": 17072,
+    "primitives": 41,
+    "bytes": 889980,
+    "sha256": "be521e3cb22d911e86d3a716551e63eadeea83cc30517ba2ef871b69a628aa21"
+  },
+  "schapel.exterior": {
+    "placements": 22,
+    "triangles": 26748,
+    "primitives": 56,
+    "bytes": 1425560,
+    "sha256": "fdf4fc690f57ce7e9ed72da3c6cfc145487430a24de1e96b5c1823db65efa06e"
+  },
+  "swrights.exterior": {
+    "placements": 21,
+    "triangles": 9147,
+    "primitives": 32,
+    "bytes": 495876,
+    "sha256": "70182689cb768c15caa99b676ee9a4b9afd0d4eabae7b3a22ec465df12f8a2a0"
+  },
+  "scompany.exterior": {
+    "placements": 19,
+    "triangles": 24048,
+    "primitives": 49,
+    "bytes": 1266360,
+    "sha256": "e2537dbbb1353f9a968ab693b911893acf1f5a3cb9be63e99e4c41e4f5a47313"
+  },
+  "squiet.exterior": {
+    "placements": 15,
+    "triangles": 19840,
+    "primitives": 55,
+    "bytes": 1069072,
+    "sha256": "9e85212d28f45b261256b1cae663883da3788f6a0ee2ef890c2c8f34da4166f6"
+  },
+  "shome.exterior": {
+    "placements": 18,
+    "triangles": 18588,
+    "primitives": 52,
+    "bytes": 1004348,
+    "sha256": "9e3a3c497105026004541df6be031dd4a6bbd2730c96bdb9271b578a0f8a263a"
+  },
+  "srose.exterior": {
+    "placements": 8,
+    "triangles": 33356,
+    "primitives": 49,
+    "bytes": 1783372,
+    "sha256": "1af0d9a86cbb2ecb4314f4c5e67f313e69b5c60d816e0dd72eb6b90f89b67e72"
+  },
+  "shouseA.exterior": {
+    "placements": 11,
+    "triangles": 45438,
+    "primitives": 46,
+    "bytes": 2439652,
+    "sha256": "17cd8933bcd5e633277cce02c667be8333397a96e9b104ff3542d056230f2c2f"
+  },
+  "shouseB.exterior": {
+    "placements": 11,
+    "triangles": 17017,
+    "primitives": 48,
+    "bytes": 915828,
+    "sha256": "2dc40860757540397ade053f87079eeac7246a1eb93ab0715d5b050ec456a99d"
+  },
+  "shouseC.exterior": {
+    "placements": 18,
+    "triangles": 14200,
+    "primitives": 53,
+    "bytes": 753200,
+    "sha256": "ac78b318b63c50aa594d39fa0c396859eb8bbe00a2d80b09d48be69d96485ae6"
+  },
+  "shouseD.exterior": {
+    "placements": 17,
+    "triangles": 24426,
+    "primitives": 60,
+    "bytes": 1299188,
+    "sha256": "91cc75f88a4d61a96fcb51ef5771fe7c814cbfd7c1868e6529df5949688e7fae"
+  }
+}

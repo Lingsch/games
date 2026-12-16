@@ -4,9 +4,11 @@ Surveyed December 15, 2026 against [Build 16.14](https://github.com/Lingsch/game
 
 ## Retrofit progress | December 15
 
-[Odda’s interior](../vale-odda/README.md) now has a separable authoring export and draft manifest. Keep the existing joined runtime version until integration passes. Street display work remains open.
+[Retrofit package](retrofit/README.md) delivers 43 separable source models and draft manifests. Odda’s street, all 14 other legacy Halwick interiors and their fronts, and all 14 Saltmarrow fronts are included. The previous [Odda room](../vale-odda/README.md) remains authoritative for the full editable interior. Keep Gameplay’s eight active apples. All 44 manifests passed validation. Runtime lighting, matching distant variants, physical motion and interaction review are open.
 
-## Next delivery
+The tables below are the original triage list. Weaver and Wallside already shipped in Build 16.15.
+
+## Original delivery targets
 
 Follow [v1](https://github.com/Lingsch/games/blob/wayfarer-handoffs/wayfarer-handoffs/Wayfarer-Interactive-Object-Standards.md). Include the following files beside the next generators. Measure exported geometry before recording placements.
 
@@ -43,7 +45,7 @@ For the nine public fronts (halwick/source/street.py) and six home fronts (vale-
 
 ## Wider review
 
-The [Saltmarrow inspection](Saltmarrow.md) found 14 joined frontage pairs. All need separable exports for independent changes. Its site inventory lacks per-object placements. Triage the shared building and prop libraries by use as each site comes up. Check harvestable resources for depleted states. Count reused meshes once for source work and record each placement independently. Fixed architecture, characters and effects need no automatic rebuild.
+The [Saltmarrow inspection](Saltmarrow.md) found 14 joined frontage pairs. The new source splits are linked above. Its site inventory lacks per-object placements. Triage the shared building and prop libraries by use as each site comes up. Check harvestable resources for depleted states. Count reused meshes once for source work and record each placement independently. Fixed architecture, characters and effects need no automatic rebuild.
 
 ## Batch checks
 

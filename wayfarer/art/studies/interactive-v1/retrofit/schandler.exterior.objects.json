@@ -1,0 +1,579 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "cell": "vale",
+  "anchor": "schandler",
+  "objects": [
+    {
+      "id": "medallion_01",
+      "node": "medallion_01",
+      "asset": "decor.medallion",
+      "kind": "loose",
+      "owner": "tamsin",
+      "material": "Polished brass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.389999,
+        2.13,
+        5.979692
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.705,
+          -0.0
+        ],
+        "size_m": [
+          1.18,
+          1.41,
+          0.281384
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.705,
+        -0.0
+      ]
+    },
+    {
+      "id": "table_01",
+      "node": "table_01",
+      "asset": "decor.table",
+      "kind": "furniture",
+      "owner": "tamsin",
+      "material": "Oiled oak",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.66,
+        0.13,
+        5.12
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.46275,
+          -0.0
+        ],
+        "size_m": [
+          2.700001,
+          0.9255,
+          0.940001
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "coil_01",
+      "node": "coil_01",
+      "asset": "decor.coil",
+      "kind": "loose",
+      "owner": "tamsin",
+      "material": "Hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.81,
+        1.047,
+        5.210144
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.181,
+          -0.0
+        ],
+        "size_m": [
+          0.608999,
+          0.362,
+          0.601711
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.181,
+        -0.0
+      ]
+    },
+    {
+      "id": "coil_02",
+      "node": "coil_02",
+      "asset": "decor.coil",
+      "kind": "loose",
+      "owner": "tamsin",
+      "material": "Hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.46,
+        1.046,
+        5.160145
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.266,
+          -0.0
+        ],
+        "size_m": [
+          0.608999,
+          0.532,
+          0.601711
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.266,
+        -0.0
+      ]
+    },
+    {
+      "id": "storm_lamp_01",
+      "node": "storm_lamp_01",
+      "asset": "decor.storm_lamp",
+      "kind": "loose",
+      "owner": "tamsin",
+      "material": "Marine enamel",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.02,
+        1.065,
+        5.200001
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.260982,
+          -0.0
+        ],
+        "size_m": [
+          0.32,
+          0.521963,
+          0.32
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.260982,
+        -0.0
+      ],
+      "support": "table_01"
+    },
+    {
+      "id": "glow_01",
+      "node": "glow_01",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "tamsin",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.02,
+        1.131,
+        5.200001
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1185,
+          -0.0
+        ],
+        "size_m": [
+          0.228001,
+          0.237,
+          0.228001
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "storm_lamp_01"
+    },
+    {
+      "id": "storm_lamp_02",
+      "node": "storm_lamp_02",
+      "asset": "decor.storm_lamp",
+      "kind": "loose",
+      "owner": "tamsin",
+      "material": "Marine enamel",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.341999,
+        1.065,
+        5.07
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.260982,
+          -0.0
+        ],
+        "size_m": [
+          0.32,
+          0.521963,
+          0.32
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.260982,
+        -0.0
+      ],
+      "support": "table_01"
+    },
+    {
+      "id": "glow_02",
+      "node": "glow_02",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "tamsin",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.341999,
+        1.131,
+        5.07
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1185,
+          -0.0
+        ],
+        "size_m": [
+          0.228001,
+          0.237,
+          0.228001
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "storm_lamp_02"
+    },
+    {
+      "id": "storm_lamp_03",
+      "node": "storm_lamp_03",
+      "asset": "decor.storm_lamp",
+      "kind": "loose",
+      "owner": "tamsin",
+      "material": "Marine enamel",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.664,
+        1.065,
+        5.200001
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.260982,
+          -0.0
+        ],
+        "size_m": [
+          0.32,
+          0.521963,
+          0.32
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.260982,
+        -0.0
+      ],
+      "support": "table_01"
+    },
+    {
+      "id": "glow_03",
+      "node": "glow_03",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "tamsin",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.664,
+        1.131,
+        5.200001
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1185,
+          -0.0
+        ],
+        "size_m": [
+          0.228001,
+          0.237,
+          0.228001
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "storm_lamp_03"
+    },
+    {
+      "id": "float_01",
+      "node": "float_01",
+      "asset": "decor.float",
+      "kind": "loose",
+      "owner": "tamsin",
+      "material": "Marine enamel",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.969999,
+        0.215,
+        5.15
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.590475,
+          -0.0
+        ],
+        "size_m": [
+          0.453999,
+          1.180951,
+          0.453999
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.590475,
+        -0.0
+      ]
+    },
+    {
+      "id": "float_02",
+      "node": "float_02",
+      "asset": "decor.float",
+      "kind": "loose",
+      "owner": "tamsin",
+      "material": "Marine enamel",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.41,
+        0.215,
+        5.15
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.667975,
+          -0.0
+        ],
+        "size_m": [
+          0.453999,
+          1.335951,
+          0.453999
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.667975,
+        -0.0
+      ]
+    },
+    {
+      "id": "float_03",
+      "node": "float_03",
+      "asset": "decor.float",
+      "kind": "loose",
+      "owner": "tamsin",
+      "material": "Marine enamel",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.85,
+        0.215,
+        5.15
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.745475,
+          -0.0
+        ],
+        "size_m": [
+          0.453999,
+          1.490951,
+          0.453999
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.745475,
+        -0.0
+      ]
+    }
+  ]
+}

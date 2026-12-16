@@ -1,0 +1,747 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "room",
+  "cell": "in_watch",
+  "anchor": "watch",
+  "objects": [
+    {
+      "id": "shades_01",
+      "node": "shades_01",
+      "asset": "decor.shades",
+      "kind": "fixture",
+      "owner": "watch",
+      "material": "Watch blue",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        5.782869,
+        1.3625,
+        -3.429
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.7175,
+          -0.0
+        ],
+        "size_m": [
+          0.266262,
+          1.435,
+          0.95
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "shades_02",
+      "node": "shades_02",
+      "asset": "decor.shades",
+      "kind": "fixture",
+      "owner": "watch",
+      "material": "Watch blue",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        5.782869,
+        1.3625,
+        3.429
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.7175,
+          -0.0
+        ],
+        "size_m": [
+          0.266262,
+          1.435,
+          0.95
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "door_01",
+      "node": "door_01",
+      "asset": "decor.door",
+      "kind": "fixture",
+      "owner": "watch",
+      "material": "Watch blue",
+      "actions": [
+        "open"
+      ],
+      "position_m": [
+        -0.8,
+        0.0,
+        4.170528
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "hinge",
+      "bounds": {
+        "center_m": [
+          0.8,
+          1.145,
+          -0.0
+        ],
+        "size_m": [
+          1.6,
+          2.29,
+          0.260943
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "in_watch.exit"
+      },
+      "notes": "Local +Y, 0 to +90 degrees inward. Retain the exit trigger and check the full sweep before enabling motion."
+    },
+    {
+      "id": "shades_03",
+      "node": "shades_03",
+      "asset": "decor.shades",
+      "kind": "fixture",
+      "owner": "watch",
+      "material": "Watch blue",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -5.782869,
+        1.3625,
+        3.429
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.7175,
+          -0.0
+        ],
+        "size_m": [
+          0.266262,
+          1.435,
+          0.95
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "shades_04",
+      "node": "shades_04",
+      "asset": "decor.shades",
+      "kind": "fixture",
+      "owner": "watch",
+      "material": "Watch blue",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -5.782869,
+        1.3625,
+        -3.429
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.7175,
+          -0.0
+        ],
+        "size_m": [
+          0.266262,
+          1.435,
+          0.95
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "rug_01",
+      "node": "rug_01",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "watch",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.008,
+        3.851
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          -0.0
+        ],
+        "size_m": [
+          1.93,
+          0.033,
+          1.268
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        -0.0
+      ]
+    },
+    {
+      "id": "rug_02",
+      "node": "rug_02",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "watch",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.65,
+        0.008,
+        -1.359
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          -0.0
+        ],
+        "size_m": [
+          2.798,
+          0.033,
+          1.876
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        -0.0
+      ]
+    },
+    {
+      "id": "letter_01",
+      "node": "letter_01",
+      "asset": "decor.letter",
+      "kind": "loose",
+      "owner": "watch",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.546,
+        1.4855,
+        -4.13325
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.172698,
+          -0.0
+        ],
+        "size_m": [
+          0.602,
+          0.345395,
+          0.1255
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.172698,
+        -0.0
+      ]
+    },
+    {
+      "id": "letter_02",
+      "node": "letter_02",
+      "asset": "decor.letter",
+      "kind": "loose",
+      "owner": "watch",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.546,
+        1.9315,
+        -4.13325
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.172698,
+          -0.0
+        ],
+        "size_m": [
+          0.602,
+          0.345396,
+          0.1255
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.172698,
+        -0.0
+      ]
+    },
+    {
+      "id": "letter_03",
+      "node": "letter_03",
+      "asset": "decor.letter",
+      "kind": "loose",
+      "owner": "watch",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.546,
+        2.3775,
+        -4.13325
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.172698,
+          -0.0
+        ],
+        "size_m": [
+          0.602,
+          0.345395,
+          0.1255
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.172698,
+        -0.0
+      ]
+    },
+    {
+      "id": "shades_05",
+      "node": "shades_05",
+      "asset": "decor.shades",
+      "kind": "fixture",
+      "owner": "watch",
+      "material": "Watch blue",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.388,
+        1.2735,
+        -4.229869
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.7845,
+          -0.0
+        ],
+        "size_m": [
+          0.95,
+          1.569,
+          0.266262
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "shades_06",
+      "node": "shades_06",
+      "asset": "decor.shades",
+      "kind": "fixture",
+      "owner": "watch",
+      "material": "Watch blue",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.388,
+        1.2735,
+        -4.229869
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.7845,
+          -0.0
+        ],
+        "size_m": [
+          0.95,
+          1.569,
+          0.266262
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "shades_07",
+      "node": "shades_07",
+      "asset": "decor.shades",
+      "kind": "fixture",
+      "owner": "watch",
+      "material": "Watch blue",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.306,
+        1.2735,
+        -4.229869
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.7845,
+          -0.0
+        ],
+        "size_m": [
+          0.95,
+          1.569,
+          0.266262
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "shades_08",
+      "node": "shades_08",
+      "asset": "decor.shades",
+      "kind": "fixture",
+      "owner": "watch",
+      "material": "Watch blue",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        4.753,
+        1.2735,
+        -4.229869
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.7845,
+          -0.0
+        ],
+        "size_m": [
+          0.95,
+          1.569,
+          0.266262
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "lantern_01",
+      "node": "lantern_01",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "watch",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.837,
+        2.412,
+        -3.823
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          -0.0
+        ],
+        "size_m": [
+          0.41402,
+          0.65,
+          0.41402
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_01",
+      "node": "glow_01",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "watch",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.837,
+        2.495,
+        -3.823
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.337084,
+          0.31,
+          0.337084
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_01"
+    },
+    {
+      "id": "lantern_02",
+      "node": "lantern_02",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "watch",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.782,
+        2.412,
+        -3.823
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          -0.0
+        ],
+        "size_m": [
+          0.41402,
+          0.65,
+          0.41402
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_02",
+      "node": "glow_02",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "watch",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.782,
+        2.495,
+        -3.823
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.337084,
+          0.31,
+          0.337084
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_02"
+    }
+  ]
+}

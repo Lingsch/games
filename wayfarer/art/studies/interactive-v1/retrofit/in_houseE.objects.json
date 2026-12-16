@@ -1,0 +1,1245 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "room",
+  "cell": "in_houseE",
+  "anchor": "houseE",
+  "objects": [
+    {
+      "id": "door_01",
+      "node": "door_01",
+      "asset": "decor.door",
+      "kind": "fixture",
+      "owner": "nan",
+      "material": "Madder",
+      "actions": [
+        "open"
+      ],
+      "position_m": [
+        -0.784,
+        0.0,
+        3.164269
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "hinge",
+      "bounds": {
+        "center_m": [
+          0.784,
+          1.12,
+          -0.0
+        ],
+        "size_m": [
+          1.568,
+          2.24,
+          0.285461
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "in_houseE.exit"
+      },
+      "notes": "Local +Y, 0 to +90 degrees inward. Retain the exit trigger and check the full sweep before enabling motion."
+    },
+    {
+      "id": "rug_01",
+      "node": "rug_01",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "nan",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.008,
+        2.882
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          -0.0
+        ],
+        "size_m": [
+          1.979,
+          0.033,
+          1.247
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        -0.0
+      ]
+    },
+    {
+      "id": "rug_02",
+      "node": "rug_02",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "nan",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.409,
+        0.008,
+        0.418
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          -0.0
+        ],
+        "size_m": [
+          3.424,
+          0.033,
+          1.911
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        -0.0
+      ]
+    },
+    {
+      "id": "rug_03",
+      "node": "rug_03",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "nan",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.01,
+        0.008,
+        -1.517
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          -0.0
+        ],
+        "size_m": [
+          0.972,
+          0.033,
+          2.847
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        -0.0
+      ]
+    },
+    {
+      "id": "lantern_01",
+      "node": "lantern_01",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "nan",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.505,
+        2.165,
+        -2.904
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          -0.0
+        ],
+        "size_m": [
+          0.34798,
+          0.65,
+          0.34798
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_01",
+      "node": "glow_01",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "nan",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.505,
+        2.248,
+        -2.904
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.283316,
+          0.31,
+          0.283316
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_01"
+    },
+    {
+      "id": "lantern_02",
+      "node": "lantern_02",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "nan",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.505,
+        2.165,
+        -2.904
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          -0.0
+        ],
+        "size_m": [
+          0.34798,
+          0.65,
+          0.34798
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_02",
+      "node": "glow_02",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "nan",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.505,
+        2.248,
+        -2.904
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.283316,
+          0.31,
+          0.283316
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_02"
+    },
+    {
+      "id": "cloth_01",
+      "node": "cloth_01",
+      "asset": "decor.cloth",
+      "kind": "loose",
+      "owner": "nan",
+      "material": "Registry blue",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.689,
+        2.236295,
+        -3.066
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.335603,
+          -0.0
+        ],
+        "size_m": [
+          0.275,
+          0.671206,
+          0.168
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.335603,
+        -0.0
+      ]
+    },
+    {
+      "id": "cloth_02",
+      "node": "cloth_02",
+      "asset": "decor.cloth",
+      "kind": "loose",
+      "owner": "nan",
+      "material": "Patina",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.396,
+        2.168294,
+        -3.066
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.369603,
+          -0.0
+        ],
+        "size_m": [
+          0.275,
+          0.739206,
+          0.168
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.369603,
+        -0.0
+      ]
+    },
+    {
+      "id": "cloth_03",
+      "node": "cloth_03",
+      "asset": "decor.cloth",
+      "kind": "loose",
+      "owner": "nan",
+      "material": "Mellow yellow",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.103,
+        2.100294,
+        -3.066
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.403603,
+          -0.0
+        ],
+        "size_m": [
+          0.275,
+          0.807206,
+          0.168
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.403603,
+        -0.0
+      ]
+    },
+    {
+      "id": "cloth_04",
+      "node": "cloth_04",
+      "asset": "decor.cloth",
+      "kind": "loose",
+      "owner": "nan",
+      "material": "Madder",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.81,
+        2.236295,
+        -3.066
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.335603,
+          -0.0
+        ],
+        "size_m": [
+          0.275,
+          0.671206,
+          0.168
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.335603,
+        -0.0
+      ]
+    },
+    {
+      "id": "cloth_05",
+      "node": "cloth_05",
+      "asset": "decor.cloth",
+      "kind": "loose",
+      "owner": "nan",
+      "material": "Merchant purple",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.517,
+        2.168294,
+        -3.066
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.369603,
+          -0.0
+        ],
+        "size_m": [
+          0.275,
+          0.739206,
+          0.168
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.369603,
+        -0.0
+      ]
+    },
+    {
+      "id": "pigment_01",
+      "node": "pigment_01",
+      "asset": "decor.pigment",
+      "kind": "loose",
+      "owner": "nan",
+      "material": "Registry blue",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.343,
+        1.294,
+        -3.16175
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.156,
+          -0.0
+        ],
+        "size_m": [
+          0.244,
+          0.312,
+          0.2725
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.156,
+        -0.0
+      ]
+    },
+    {
+      "id": "pigment_02",
+      "node": "pigment_02",
+      "asset": "decor.pigment",
+      "kind": "loose",
+      "owner": "nan",
+      "material": "Patina",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.624,
+        1.294,
+        -3.16175
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.198,
+          -0.0
+        ],
+        "size_m": [
+          0.244,
+          0.396,
+          0.2725
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.198,
+        -0.0
+      ]
+    },
+    {
+      "id": "pigment_03",
+      "node": "pigment_03",
+      "asset": "decor.pigment",
+      "kind": "loose",
+      "owner": "nan",
+      "material": "Mellow yellow",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.905,
+        1.294,
+        -3.16175
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.156,
+          -0.0
+        ],
+        "size_m": [
+          0.244,
+          0.312,
+          0.2725
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.156,
+        -0.0
+      ]
+    },
+    {
+      "id": "pigment_04",
+      "node": "pigment_04",
+      "asset": "decor.pigment",
+      "kind": "loose",
+      "owner": "nan",
+      "material": "Madder",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.186,
+        1.294,
+        -3.16175
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.198,
+          -0.0
+        ],
+        "size_m": [
+          0.244,
+          0.396,
+          0.2725
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.198,
+        -0.0
+      ]
+    },
+    {
+      "id": "pigment_05",
+      "node": "pigment_05",
+      "asset": "decor.pigment",
+      "kind": "loose",
+      "owner": "nan",
+      "material": "Merchant purple",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.467,
+        1.294,
+        -3.16175
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.156,
+          -0.0
+        ],
+        "size_m": [
+          0.244,
+          0.312,
+          0.2725
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.156,
+        -0.0
+      ]
+    },
+    {
+      "id": "pigment_06",
+      "node": "pigment_06",
+      "asset": "decor.pigment",
+      "kind": "loose",
+      "owner": "nan",
+      "material": "Mellow yellow",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.343,
+        1.967,
+        -3.16175
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.198,
+          -0.0
+        ],
+        "size_m": [
+          0.244,
+          0.396,
+          0.2725
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.198,
+        -0.0
+      ]
+    },
+    {
+      "id": "pigment_07",
+      "node": "pigment_07",
+      "asset": "decor.pigment",
+      "kind": "loose",
+      "owner": "nan",
+      "material": "Madder",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.624,
+        1.967,
+        -3.16175
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.156,
+          -0.0
+        ],
+        "size_m": [
+          0.244,
+          0.312,
+          0.2725
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.156,
+        -0.0
+      ]
+    },
+    {
+      "id": "pigment_08",
+      "node": "pigment_08",
+      "asset": "decor.pigment",
+      "kind": "loose",
+      "owner": "nan",
+      "material": "Merchant purple",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.905,
+        1.967,
+        -3.16175
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.198,
+          -0.0
+        ],
+        "size_m": [
+          0.244,
+          0.396,
+          0.2725
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.198,
+        -0.0
+      ]
+    },
+    {
+      "id": "pigment_09",
+      "node": "pigment_09",
+      "asset": "decor.pigment",
+      "kind": "loose",
+      "owner": "nan",
+      "material": "Registry blue",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.186,
+        1.967,
+        -3.16175
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.156,
+          -0.0
+        ],
+        "size_m": [
+          0.244,
+          0.312,
+          0.2725
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.156,
+        -0.0
+      ]
+    },
+    {
+      "id": "pigment_10",
+      "node": "pigment_10",
+      "asset": "decor.pigment",
+      "kind": "loose",
+      "owner": "nan",
+      "material": "Patina",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.467,
+        1.967,
+        -3.16175
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.198,
+          -0.0
+        ],
+        "size_m": [
+          0.244,
+          0.396,
+          0.2725
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.198,
+        -0.0
+      ]
+    },
+    {
+      "id": "spool_01",
+      "node": "spool_01",
+      "asset": "decor.spool",
+      "kind": "loose",
+      "owner": "nan",
+      "material": "Registry blue",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.722,
+        1.587,
+        -2.489
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1545,
+          -0.0
+        ],
+        "size_m": [
+          0.23,
+          0.309,
+          0.23
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1545,
+        -0.0
+      ]
+    },
+    {
+      "id": "spool_02",
+      "node": "spool_02",
+      "asset": "decor.spool",
+      "kind": "loose",
+      "owner": "nan",
+      "material": "Patina",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.361,
+        1.587,
+        -2.489
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1545,
+          -0.0
+        ],
+        "size_m": [
+          0.23,
+          0.309,
+          0.23
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1545,
+        -0.0
+      ]
+    },
+    {
+      "id": "spool_03",
+      "node": "spool_03",
+      "asset": "decor.spool",
+      "kind": "loose",
+      "owner": "nan",
+      "material": "Mellow yellow",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        1.587,
+        -2.489
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1545,
+          -0.0
+        ],
+        "size_m": [
+          0.23,
+          0.309,
+          0.23
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1545,
+        -0.0
+      ]
+    },
+    {
+      "id": "spool_04",
+      "node": "spool_04",
+      "asset": "decor.spool",
+      "kind": "loose",
+      "owner": "nan",
+      "material": "Madder",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.361,
+        1.587,
+        -2.489
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1545,
+          -0.0
+        ],
+        "size_m": [
+          0.23,
+          0.309,
+          0.23
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1545,
+        -0.0
+      ]
+    },
+    {
+      "id": "spool_05",
+      "node": "spool_05",
+      "asset": "decor.spool",
+      "kind": "loose",
+      "owner": "nan",
+      "material": "Merchant purple",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.722,
+        1.587,
+        -2.489
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1545,
+          -0.0
+        ],
+        "size_m": [
+          0.23,
+          0.309,
+          0.23
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1545,
+        -0.0
+      ]
+    }
+  ]
+}

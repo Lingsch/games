@@ -1,0 +1,527 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "cell": "vale",
+  "anchor": "houseC",
+  "objects": [
+    {
+      "id": "barrel_01",
+      "node": "barrel_01",
+      "asset": "decor.barrel",
+      "kind": "container",
+      "owner": "edwin",
+      "material": "Pine",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.316,
+        0.12,
+        4.097
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.338,
+          -0.0
+        ],
+        "size_m": [
+          0.69696,
+          0.676,
+          0.726
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "bouquet_01",
+      "node": "bouquet_01",
+      "asset": "decor.bouquet",
+      "kind": "loose",
+      "owner": "edwin",
+      "material": "Evergreen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.277325,
+        0.806,
+        4.123621
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.5232,
+          -0.0
+        ],
+        "size_m": [
+          0.612521,
+          1.0464,
+          0.95326
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.5232,
+        -0.0
+      ]
+    },
+    {
+      "id": "reed_01",
+      "node": "reed_01",
+      "asset": "decor.reed",
+      "kind": "loose",
+      "owner": "edwin",
+      "material": "Evergreen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.45259,
+        0.7701,
+        4.094723
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.39095,
+          -0.0
+        ],
+        "size_m": [
+          0.304513,
+          0.7819,
+          0.087445
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.39095,
+        -0.0
+      ]
+    },
+    {
+      "id": "reed_02",
+      "node": "reed_02",
+      "asset": "decor.reed",
+      "kind": "loose",
+      "owner": "edwin",
+      "material": "Evergreen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.390991,
+        0.774057,
+        4.094723
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.461472,
+          -0.0
+        ],
+        "size_m": [
+          0.183711,
+          0.922943,
+          0.087445
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.461472,
+        -0.0
+      ]
+    },
+    {
+      "id": "reed_03",
+      "node": "reed_03",
+      "asset": "decor.reed",
+      "kind": "loose",
+      "owner": "edwin",
+      "material": "Evergreen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.316,
+        0.777,
+        4.094723
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.5325,
+          -0.0
+        ],
+        "size_m": [
+          0.089694,
+          1.065,
+          0.087445
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.5325,
+        -0.0
+      ]
+    },
+    {
+      "id": "reed_04",
+      "node": "reed_04",
+      "asset": "decor.reed",
+      "kind": "loose",
+      "owner": "edwin",
+      "material": "Evergreen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.240936,
+        0.773318,
+        4.094723
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.389341,
+          -0.0
+        ],
+        "size_m": [
+          0.183565,
+          0.778682,
+          0.087445
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.389341,
+        -0.0
+      ]
+    },
+    {
+      "id": "reed_05",
+      "node": "reed_05",
+      "asset": "decor.reed",
+      "kind": "loose",
+      "owner": "edwin",
+      "material": "Evergreen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.179658,
+        0.771358,
+        4.094723
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.462821,
+          -0.0
+        ],
+        "size_m": [
+          0.305009,
+          0.925642,
+          0.087445
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.462821,
+        -0.0
+      ]
+    },
+    {
+      "id": "table_01",
+      "node": "table_01",
+      "asset": "decor.table",
+      "kind": "furniture",
+      "owner": "edwin",
+      "material": "Smoked walnut",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.316,
+        0.067,
+        3.9845
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.33925,
+          -0.0
+        ],
+        "size_m": [
+          1.824,
+          0.6785,
+          0.875
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "boat_01",
+      "node": "boat_01",
+      "asset": "decor.boat",
+      "kind": "loose",
+      "owner": "edwin",
+      "material": "Chestnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.316,
+        0.751,
+        4.097
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.666425,
+          -0.0
+        ],
+        "size_m": [
+          1.560315,
+          1.33285,
+          0.3565
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.666425,
+        -0.0
+      ]
+    },
+    {
+      "id": "coil_01",
+      "node": "coil_01",
+      "asset": "decor.coil",
+      "kind": "loose",
+      "owner": "edwin",
+      "material": "Hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.637,
+        0.749483,
+        4.097443
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.070517,
+          -0.0
+        ],
+        "size_m": [
+          0.34,
+          0.141033,
+          0.339114
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.070517,
+        -0.0
+      ]
+    },
+    {
+      "id": "lantern_01",
+      "node": "lantern_01",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "edwin",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.315,
+        1.644,
+        4.097
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          -0.0
+        ],
+        "size_m": [
+          0.43942,
+          0.65,
+          0.43942
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_01",
+      "node": "glow_01",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "edwin",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.315,
+        1.727,
+        4.097
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.357764,
+          0.31,
+          0.357764
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_01"
+    }
+  ]
+}

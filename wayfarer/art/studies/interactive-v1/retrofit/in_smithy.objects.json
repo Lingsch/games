@@ -1,0 +1,1110 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "room",
+  "cell": "in_smithy",
+  "anchor": "smithy",
+  "objects": [
+    {
+      "id": "door_01",
+      "node": "door_01",
+      "asset": "decor.door",
+      "kind": "fixture",
+      "owner": "hetta",
+      "material": "Chestnut",
+      "actions": [
+        "open"
+      ],
+      "position_m": [
+        -0.7875,
+        0.0,
+        3.6375
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "hinge",
+      "bounds": {
+        "center_m": [
+          0.7875,
+          1.134,
+          -0.0
+        ],
+        "size_m": [
+          1.575,
+          2.268,
+          0.231
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "in_smithy.exit"
+      },
+      "notes": "Local +Y, 0 to +90 degrees inward. Retain the exit trigger and check the full sweep before enabling motion."
+    },
+    {
+      "id": "wheel_01",
+      "node": "wheel_01",
+      "asset": "decor.wheel",
+      "kind": "loose",
+      "owner": "hetta",
+      "material": "Blued iron",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.04,
+        0.944163,
+        -3.575
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.901712,
+          -0.0
+        ],
+        "size_m": [
+          1.803674,
+          1.803424,
+          0.234
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.901712,
+        -0.0
+      ]
+    },
+    {
+      "id": "rim_01",
+      "node": "rim_01",
+      "asset": "decor.rim",
+      "kind": "loose",
+      "owner": "hetta",
+      "material": "Blued iron",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.396,
+        1.405,
+        -3.674
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.483934,
+          -0.0
+        ],
+        "size_m": [
+          0.968,
+          0.967867,
+          0.086
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.483934,
+        -0.0
+      ]
+    },
+    {
+      "id": "rim_02",
+      "node": "rim_02",
+      "asset": "decor.rim",
+      "kind": "loose",
+      "owner": "hetta",
+      "material": "Blued iron",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.429,
+        1.432,
+        -3.674
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.456934,
+          -0.0
+        ],
+        "size_m": [
+          0.914,
+          0.913867,
+          0.086
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.456934,
+        -0.0
+      ]
+    },
+    {
+      "id": "order_01",
+      "node": "order_01",
+      "asset": "decor.order",
+      "kind": "loose",
+      "owner": "hetta",
+      "material": "Red oxide",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.404,
+        0.4855,
+        -3.5515
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1705,
+          -0.0
+        ],
+        "size_m": [
+          0.271,
+          0.341,
+          0.118
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1705,
+        -0.0
+      ]
+    },
+    {
+      "id": "order_02",
+      "node": "order_02",
+      "asset": "decor.order",
+      "kind": "loose",
+      "owner": "hetta",
+      "material": "Red oxide",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.092,
+        0.4855,
+        -3.5515
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1705,
+          -0.0
+        ],
+        "size_m": [
+          0.271,
+          0.341,
+          0.118
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1705,
+        -0.0
+      ]
+    },
+    {
+      "id": "order_03",
+      "node": "order_03",
+      "asset": "decor.order",
+      "kind": "loose",
+      "owner": "hetta",
+      "material": "Red oxide",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.78,
+        0.4855,
+        -3.5515
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1705,
+          -0.0
+        ],
+        "size_m": [
+          0.271,
+          0.341,
+          0.118
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1705,
+        -0.0
+      ]
+    },
+    {
+      "id": "order_04",
+      "node": "order_04",
+      "asset": "decor.order",
+      "kind": "loose",
+      "owner": "hetta",
+      "material": "Red oxide",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.468,
+        0.4855,
+        -3.5515
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1705,
+          -0.0
+        ],
+        "size_m": [
+          0.271,
+          0.341,
+          0.118
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1705,
+        -0.0
+      ]
+    },
+    {
+      "id": "order_05",
+      "node": "order_05",
+      "asset": "decor.order",
+      "kind": "loose",
+      "owner": "hetta",
+      "material": "Flax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.156,
+        0.4855,
+        -3.5515
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1705,
+          -0.0
+        ],
+        "size_m": [
+          0.271,
+          0.341,
+          0.118
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1705,
+        -0.0
+      ]
+    },
+    {
+      "id": "order_06",
+      "node": "order_06",
+      "asset": "decor.order",
+      "kind": "loose",
+      "owner": "hetta",
+      "material": "Flax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.156,
+        0.4855,
+        -3.5515
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1705,
+          -0.0
+        ],
+        "size_m": [
+          0.271,
+          0.341,
+          0.118
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1705,
+        -0.0
+      ]
+    },
+    {
+      "id": "order_07",
+      "node": "order_07",
+      "asset": "decor.order",
+      "kind": "loose",
+      "owner": "hetta",
+      "material": "Kingfisher",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.468,
+        0.4855,
+        -3.5515
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1705,
+          -0.0
+        ],
+        "size_m": [
+          0.271,
+          0.341,
+          0.118
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1705,
+        -0.0
+      ]
+    },
+    {
+      "id": "order_08",
+      "node": "order_08",
+      "asset": "decor.order",
+      "kind": "loose",
+      "owner": "hetta",
+      "material": "Red oxide",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.78,
+        0.4855,
+        -3.5515
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1705,
+          -0.0
+        ],
+        "size_m": [
+          0.271,
+          0.341,
+          0.118
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1705,
+        -0.0
+      ]
+    },
+    {
+      "id": "order_09",
+      "node": "order_09",
+      "asset": "decor.order",
+      "kind": "loose",
+      "owner": "hetta",
+      "material": "Flax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.092,
+        0.4855,
+        -3.5515
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1705,
+          -0.0
+        ],
+        "size_m": [
+          0.271,
+          0.341,
+          0.118
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1705,
+        -0.0
+      ]
+    },
+    {
+      "id": "order_10",
+      "node": "order_10",
+      "asset": "decor.order",
+      "kind": "loose",
+      "owner": "hetta",
+      "material": "Flax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.404,
+        0.4855,
+        -3.5515
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1705,
+          -0.0
+        ],
+        "size_m": [
+          0.271,
+          0.341,
+          0.118
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1705,
+        -0.0
+      ]
+    },
+    {
+      "id": "ingot_01",
+      "node": "ingot_01",
+      "asset": "decor.ingot",
+      "kind": "loose",
+      "owner": "hetta",
+      "material": "Gunmetal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.372,
+        1.099,
+        1.5
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.036,
+          -0.0
+        ],
+        "size_m": [
+          0.284,
+          0.072,
+          0.43
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.036,
+        -0.0
+      ]
+    },
+    {
+      "id": "ingot_02",
+      "node": "ingot_02",
+      "asset": "decor.ingot",
+      "kind": "loose",
+      "owner": "hetta",
+      "material": "Pewter",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.372,
+        1.177,
+        1.5
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.036,
+          -0.0
+        ],
+        "size_m": [
+          0.284,
+          0.072,
+          0.43
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.036,
+        -0.0
+      ]
+    },
+    {
+      "id": "ingot_03",
+      "node": "ingot_03",
+      "asset": "decor.ingot",
+      "kind": "loose",
+      "owner": "hetta",
+      "material": "Gunmetal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.372,
+        1.255,
+        1.5
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.036,
+          -0.0
+        ],
+        "size_m": [
+          0.284,
+          0.072,
+          0.43
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.036,
+        -0.0
+      ]
+    },
+    {
+      "id": "ingot_04",
+      "node": "ingot_04",
+      "asset": "decor.ingot",
+      "kind": "loose",
+      "owner": "hetta",
+      "material": "Gunmetal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.703,
+        1.099,
+        1.5
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.036,
+          -0.0
+        ],
+        "size_m": [
+          0.284,
+          0.072,
+          0.43
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.036,
+        -0.0
+      ]
+    },
+    {
+      "id": "ingot_05",
+      "node": "ingot_05",
+      "asset": "decor.ingot",
+      "kind": "loose",
+      "owner": "hetta",
+      "material": "Pewter",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.703,
+        1.177,
+        1.5
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.036,
+          -0.0
+        ],
+        "size_m": [
+          0.284,
+          0.072,
+          0.43
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.036,
+        -0.0
+      ]
+    },
+    {
+      "id": "ingot_06",
+      "node": "ingot_06",
+      "asset": "decor.ingot",
+      "kind": "loose",
+      "owner": "hetta",
+      "material": "Gunmetal",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.703,
+        1.255,
+        1.5
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.036,
+          -0.0
+        ],
+        "size_m": [
+          0.284,
+          0.072,
+          0.43
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.036,
+        -0.0
+      ]
+    },
+    {
+      "id": "book_01",
+      "node": "book_01",
+      "asset": "decor.book",
+      "kind": "loose",
+      "owner": "hetta",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.581,
+        1.0975,
+        1.487
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0715,
+          -0.0
+        ],
+        "size_m": [
+          0.376,
+          0.143,
+          0.401
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0715,
+        -0.0
+      ]
+    },
+    {
+      "id": "lantern_01",
+      "node": "lantern_01",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "hetta",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.676,
+        2.25,
+        -3.236
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          -0.0
+        ],
+        "size_m": [
+          0.40132,
+          0.65,
+          0.40132
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_01",
+      "node": "glow_01",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "hetta",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.676,
+        2.333,
+        -3.236
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.326744,
+          0.31,
+          0.326744
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_01"
+    },
+    {
+      "id": "lantern_02",
+      "node": "lantern_02",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "hetta",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.802,
+        2.25,
+        -3.236
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          -0.0
+        ],
+        "size_m": [
+          0.40132,
+          0.65,
+          0.40132
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_02",
+      "node": "glow_02",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "hetta",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.802,
+        2.333,
+        -3.236
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.326744,
+          0.31,
+          0.326744
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_02"
+    }
+  ]
+}

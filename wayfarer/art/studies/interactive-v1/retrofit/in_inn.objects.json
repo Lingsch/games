@@ -1,0 +1,5292 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "room",
+  "cell": "in_inn",
+  "anchor": "inn",
+  "objects": [
+    {
+      "id": "curtain_01",
+      "node": "curtain_01",
+      "asset": "decor.curtain",
+      "kind": "fixture",
+      "owner": "marta",
+      "material": "Kingfisher",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -4.557,
+        1.24545,
+        -5.143597
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.867786,
+          -0.0
+        ],
+        "size_m": [
+          0.358647,
+          1.735572,
+          0.126994
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "curtain_02",
+      "node": "curtain_02",
+      "asset": "decor.curtain",
+      "kind": "fixture",
+      "owner": "marta",
+      "material": "Kingfisher",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.283,
+        1.24545,
+        -5.143597
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.867786,
+          -0.0
+        ],
+        "size_m": [
+          0.358647,
+          1.735572,
+          0.126994
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "curtain_03",
+      "node": "curtain_03",
+      "asset": "decor.curtain",
+      "kind": "fixture",
+      "owner": "marta",
+      "material": "Kingfisher",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.283,
+        1.24545,
+        -5.143597
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.867786,
+          -0.0
+        ],
+        "size_m": [
+          0.358647,
+          1.735572,
+          0.126994
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "curtain_04",
+      "node": "curtain_04",
+      "asset": "decor.curtain",
+      "kind": "fixture",
+      "owner": "marta",
+      "material": "Kingfisher",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        4.557,
+        1.24545,
+        -5.143597
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.867786,
+          -0.0
+        ],
+        "size_m": [
+          0.358647,
+          1.735572,
+          0.126994
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "door_01",
+      "node": "door_01",
+      "asset": "decor.door",
+      "kind": "fixture",
+      "owner": "marta",
+      "material": "Kingfisher",
+      "actions": [
+        "open"
+      ],
+      "position_m": [
+        -0.752,
+        0.009,
+        4.99175
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "hinge",
+      "bounds": {
+        "center_m": [
+          0.752,
+          1.109,
+          -0.0
+        ],
+        "size_m": [
+          1.504,
+          2.218,
+          0.2295
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "in_inn.exit"
+      },
+      "notes": "Local +Y, 0 to +90 degrees inward. Retain the exit trigger and check the full sweep before enabling motion."
+    },
+    {
+      "id": "rug_01",
+      "node": "rug_01",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.008,
+        4.85
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          -0.0
+        ],
+        "size_m": [
+          1.78,
+          0.033,
+          1.244
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        -0.0
+      ]
+    },
+    {
+      "id": "rug_02",
+      "node": "rug_02",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.6,
+        0.008,
+        -1.948
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          -0.0
+        ],
+        "size_m": [
+          5.22,
+          0.033,
+          1.444
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        -0.0
+      ]
+    },
+    {
+      "id": "rug_03",
+      "node": "rug_03",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.603,
+        0.008,
+        -0.934
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          -0.0
+        ],
+        "size_m": [
+          2.114,
+          0.033,
+          2.519
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        -0.0
+      ]
+    },
+    {
+      "id": "barrel_01",
+      "node": "barrel_01",
+      "asset": "decor.barrel",
+      "kind": "container",
+      "owner": "marta",
+      "material": "Pine",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -5.8,
+        0.013141,
+        -4.9
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.550359,
+          -0.0
+        ],
+        "size_m": [
+          0.859872,
+          1.100718,
+          0.864
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "pitcher_01",
+      "node": "pitcher_01",
+      "asset": "decor.pitcher",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Patina",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -5.760941,
+        1.113,
+        -4.904
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2325,
+          -0.0
+        ],
+        "size_m": [
+          0.382119,
+          0.465,
+          0.304
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep legacy profile. Verify interior cavity before enabling liquid simulation.",
+      "grip_m": [
+        0.0,
+        0.2325,
+        -0.0
+      ]
+    },
+    {
+      "id": "barrel_02",
+      "node": "barrel_02",
+      "asset": "decor.barrel",
+      "kind": "container",
+      "owner": "marta",
+      "material": "Pine",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -4.8,
+        0.013141,
+        -4.9
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.550359,
+          -0.0
+        ],
+        "size_m": [
+          0.859872,
+          1.100718,
+          0.864
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "pitcher_02",
+      "node": "pitcher_02",
+      "asset": "decor.pitcher",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Cider glass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -4.760941,
+        1.113,
+        -4.904
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2325,
+          -0.0
+        ],
+        "size_m": [
+          0.382119,
+          0.465,
+          0.304
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep legacy profile. Verify interior cavity before enabling liquid simulation.",
+      "grip_m": [
+        0.0,
+        0.2325,
+        -0.0
+      ]
+    },
+    {
+      "id": "barrel_03",
+      "node": "barrel_03",
+      "asset": "decor.barrel",
+      "kind": "container",
+      "owner": "marta",
+      "material": "Pine",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.8,
+        0.013141,
+        -4.9
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.550359,
+          -0.0
+        ],
+        "size_m": [
+          0.859872,
+          1.100718,
+          0.864
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "pitcher_03",
+      "node": "pitcher_03",
+      "asset": "decor.pitcher",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.760941,
+        1.113,
+        -4.904
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2325,
+          -0.0
+        ],
+        "size_m": [
+          0.382118,
+          0.465,
+          0.304
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep legacy profile. Verify interior cavity before enabling liquid simulation.",
+      "grip_m": [
+        0.0,
+        0.2325,
+        -0.0
+      ]
+    },
+    {
+      "id": "bottle_01",
+      "node": "bottle_01",
+      "asset": "decor.bottle",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Ox blood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.598,
+        1.155,
+        -4.889
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.165964,
+          -0.0
+        ],
+        "size_m": [
+          0.159049,
+          0.331928,
+          0.159049
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep legacy profile. Verify interior cavity before enabling liquid simulation.",
+      "grip_m": [
+        0.0,
+        0.165964,
+        -0.0
+      ]
+    },
+    {
+      "id": "cork_01",
+      "node": "cork_01",
+      "asset": "decor.cork",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.598,
+        1.48347,
+        -4.889
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.020313,
+          -0.0
+        ],
+        "size_m": [
+          0.055321,
+          0.040627,
+          0.055322
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.020313,
+        -0.0
+      ],
+      "parent": "bottle_01"
+    },
+    {
+      "id": "bottle_02",
+      "node": "bottle_02",
+      "asset": "decor.bottle",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Cider glass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.31,
+        1.155,
+        -4.889
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.179767,
+          -0.0
+        ],
+        "size_m": [
+          0.172276,
+          0.359534,
+          0.172276
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep legacy profile. Verify interior cavity before enabling liquid simulation.",
+      "grip_m": [
+        0.0,
+        0.179767,
+        -0.0
+      ]
+    },
+    {
+      "id": "cork_02",
+      "node": "cork_02",
+      "asset": "decor.cork",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.31,
+        1.510788,
+        -4.889
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.022003,
+          -0.0
+        ],
+        "size_m": [
+          0.059922,
+          0.044005,
+          0.059922
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.022003,
+        -0.0
+      ],
+      "parent": "bottle_02"
+    },
+    {
+      "id": "bottle_03",
+      "node": "bottle_03",
+      "asset": "decor.bottle",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Cider glass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.022,
+        1.155,
+        -4.889
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.230188,
+          -0.0
+        ],
+        "size_m": [
+          0.220597,
+          0.460376,
+          0.220597
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep legacy profile. Verify interior cavity before enabling liquid simulation.",
+      "grip_m": [
+        0.0,
+        0.230188,
+        -0.0
+      ]
+    },
+    {
+      "id": "cork_03",
+      "node": "cork_03",
+      "asset": "decor.cork",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.022,
+        1.61058,
+        -4.889
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.028174,
+          -0.0
+        ],
+        "size_m": [
+          0.076729,
+          0.056348,
+          0.07673
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.028174,
+        -0.0
+      ],
+      "parent": "bottle_03"
+    },
+    {
+      "id": "bottle_04",
+      "node": "bottle_04",
+      "asset": "decor.bottle",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Cider glass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.734,
+        1.155,
+        -4.889
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.183654,
+          -0.0
+        ],
+        "size_m": [
+          0.176002,
+          0.367308,
+          0.176002
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep legacy profile. Verify interior cavity before enabling liquid simulation.",
+      "grip_m": [
+        0.0,
+        0.183654,
+        -0.0
+      ]
+    },
+    {
+      "id": "cork_04",
+      "node": "cork_04",
+      "asset": "decor.cork",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.734,
+        1.518482,
+        -4.889
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.022479,
+          -0.0
+        ],
+        "size_m": [
+          0.061218,
+          0.044957,
+          0.061218
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.022479,
+        -0.0
+      ],
+      "parent": "bottle_04"
+    },
+    {
+      "id": "bottle_05",
+      "node": "bottle_05",
+      "asset": "decor.bottle",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Cider glass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.446,
+        1.155,
+        -4.889
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.175523,
+          -0.0
+        ],
+        "size_m": [
+          0.16821,
+          0.351047,
+          0.16821
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep legacy profile. Verify interior cavity before enabling liquid simulation.",
+      "grip_m": [
+        0.0,
+        0.175523,
+        -0.0
+      ]
+    },
+    {
+      "id": "cork_05",
+      "node": "cork_05",
+      "asset": "decor.cork",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.446,
+        1.50239,
+        -4.889
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.021483,
+          -0.0
+        ],
+        "size_m": [
+          0.058508,
+          0.042967,
+          0.058508
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.021483,
+        -0.0
+      ],
+      "parent": "bottle_05"
+    },
+    {
+      "id": "bottle_06",
+      "node": "bottle_06",
+      "asset": "decor.bottle",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Patina",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.598,
+        1.796,
+        -4.889
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.172686,
+          -0.0
+        ],
+        "size_m": [
+          0.16549,
+          0.345371,
+          0.16549
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep legacy profile. Verify interior cavity before enabling liquid simulation.",
+      "grip_m": [
+        0.0,
+        0.172686,
+        -0.0
+      ]
+    },
+    {
+      "id": "cork_06",
+      "node": "cork_06",
+      "asset": "decor.cork",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.598,
+        2.137774,
+        -4.889
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.021136,
+          -0.0
+        ],
+        "size_m": [
+          0.057562,
+          0.042272,
+          0.057562
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.021136,
+        -0.0
+      ],
+      "parent": "bottle_06"
+    },
+    {
+      "id": "bottle_07",
+      "node": "bottle_07",
+      "asset": "decor.bottle",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Patina",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.31,
+        1.796,
+        -4.889
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.156109,
+          -0.0
+        ],
+        "size_m": [
+          0.149605,
+          0.312218,
+          0.149605
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep legacy profile. Verify interior cavity before enabling liquid simulation.",
+      "grip_m": [
+        0.0,
+        0.156109,
+        -0.0
+      ]
+    },
+    {
+      "id": "cork_07",
+      "node": "cork_07",
+      "asset": "decor.cork",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.31,
+        2.104966,
+        -4.889
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.019107,
+          -0.0
+        ],
+        "size_m": [
+          0.052036,
+          0.038214,
+          0.052036
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.019107,
+        -0.0
+      ],
+      "parent": "bottle_07"
+    },
+    {
+      "id": "bottle_08",
+      "node": "bottle_08",
+      "asset": "decor.bottle",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Cider glass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.022,
+        1.796,
+        -4.889
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.197414,
+          -0.0
+        ],
+        "size_m": [
+          0.189188,
+          0.394827,
+          0.189188
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep legacy profile. Verify interior cavity before enabling liquid simulation.",
+      "grip_m": [
+        0.0,
+        0.197414,
+        -0.0
+      ]
+    },
+    {
+      "id": "cork_08",
+      "node": "cork_08",
+      "asset": "decor.cork",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.022,
+        2.186715,
+        -4.889
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.024163,
+          -0.0
+        ],
+        "size_m": [
+          0.065804,
+          0.048325,
+          0.065804
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.024163,
+        -0.0
+      ],
+      "parent": "bottle_08"
+    },
+    {
+      "id": "bottle_09",
+      "node": "bottle_09",
+      "asset": "decor.bottle",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Ox blood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.734,
+        1.796,
+        -4.889
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.195668,
+          -0.0
+        ],
+        "size_m": [
+          0.187515,
+          0.391336,
+          0.187515
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep legacy profile. Verify interior cavity before enabling liquid simulation.",
+      "grip_m": [
+        0.0,
+        0.195668,
+        -0.0
+      ]
+    },
+    {
+      "id": "cork_09",
+      "node": "cork_09",
+      "asset": "decor.cork",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.734,
+        2.183259,
+        -4.889
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.023949,
+          -0.0
+        ],
+        "size_m": [
+          0.065223,
+          0.047898,
+          0.065223
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.023949,
+        -0.0
+      ],
+      "parent": "bottle_09"
+    },
+    {
+      "id": "bottle_10",
+      "node": "bottle_10",
+      "asset": "decor.bottle",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Ox blood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.446,
+        1.796,
+        -4.889
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.226111,
+          -0.0
+        ],
+        "size_m": [
+          0.21669,
+          0.452222,
+          0.21669
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep legacy profile. Verify interior cavity before enabling liquid simulation.",
+      "grip_m": [
+        0.0,
+        0.226111,
+        -0.0
+      ]
+    },
+    {
+      "id": "cork_10",
+      "node": "cork_10",
+      "asset": "decor.cork",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.446,
+        2.243512,
+        -4.889
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.027675,
+          -0.0
+        ],
+        "size_m": [
+          0.07537,
+          0.05535,
+          0.075371
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.027675,
+        -0.0
+      ],
+      "parent": "bottle_10"
+    },
+    {
+      "id": "bottle_11",
+      "node": "bottle_11",
+      "asset": "decor.bottle",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Cider glass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.598,
+        2.437,
+        -4.889
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.212224,
+          -0.0
+        ],
+        "size_m": [
+          0.203382,
+          0.424448,
+          0.203382
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep legacy profile. Verify interior cavity before enabling liquid simulation.",
+      "grip_m": [
+        0.0,
+        0.212224,
+        -0.0
+      ]
+    },
+    {
+      "id": "cork_11",
+      "node": "cork_11",
+      "asset": "decor.cork",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.598,
+        2.857027,
+        -4.889
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.025975,
+          -0.0
+        ],
+        "size_m": [
+          0.070742,
+          0.051951,
+          0.070742
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.025975,
+        -0.0
+      ],
+      "parent": "bottle_11"
+    },
+    {
+      "id": "bottle_12",
+      "node": "bottle_12",
+      "asset": "decor.bottle",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Cider glass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.31,
+        2.437,
+        -4.889
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.185877,
+          -0.0
+        ],
+        "size_m": [
+          0.178132,
+          0.371753,
+          0.178132
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep legacy profile. Verify interior cavity before enabling liquid simulation.",
+      "grip_m": [
+        0.0,
+        0.185877,
+        -0.0
+      ]
+    },
+    {
+      "id": "cork_12",
+      "node": "cork_12",
+      "asset": "decor.cork",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.31,
+        2.804881,
+        -4.889
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.022751,
+          -0.0
+        ],
+        "size_m": [
+          0.061959,
+          0.045501,
+          0.061959
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.022751,
+        -0.0
+      ],
+      "parent": "bottle_12"
+    },
+    {
+      "id": "bottle_13",
+      "node": "bottle_13",
+      "asset": "decor.bottle",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Patina",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.022,
+        2.437,
+        -4.889
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.152074,
+          -0.0
+        ],
+        "size_m": [
+          0.145738,
+          0.304148,
+          0.145738
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep legacy profile. Verify interior cavity before enabling liquid simulation.",
+      "grip_m": [
+        0.0,
+        0.152074,
+        -0.0
+      ]
+    },
+    {
+      "id": "cork_13",
+      "node": "cork_13",
+      "asset": "decor.cork",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.022,
+        2.73798,
+        -4.889
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.018613,
+          -0.0
+        ],
+        "size_m": [
+          0.050691,
+          0.037226,
+          0.050692
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.018613,
+        -0.0
+      ],
+      "parent": "bottle_13"
+    },
+    {
+      "id": "bottle_14",
+      "node": "bottle_14",
+      "asset": "decor.bottle",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Patina",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.734,
+        2.437,
+        -4.889
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.152471,
+          -0.0
+        ],
+        "size_m": [
+          0.146118,
+          0.304942,
+          0.146118
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep legacy profile. Verify interior cavity before enabling liquid simulation.",
+      "grip_m": [
+        0.0,
+        0.152471,
+        -0.0
+      ]
+    },
+    {
+      "id": "cork_14",
+      "node": "cork_14",
+      "asset": "decor.cork",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.734,
+        2.738765,
+        -4.889
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.018662,
+          -0.0
+        ],
+        "size_m": [
+          0.050824,
+          0.037324,
+          0.050823
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.018662,
+        -0.0
+      ],
+      "parent": "bottle_14"
+    },
+    {
+      "id": "bottle_15",
+      "node": "bottle_15",
+      "asset": "decor.bottle",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Spruce green",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.446,
+        2.437,
+        -4.889
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.222481,
+          -0.0
+        ],
+        "size_m": [
+          0.213211,
+          0.444963,
+          0.213211
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep legacy profile. Verify interior cavity before enabling liquid simulation.",
+      "grip_m": [
+        0.0,
+        0.222481,
+        -0.0
+      ]
+    },
+    {
+      "id": "cork_15",
+      "node": "cork_15",
+      "asset": "decor.cork",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.446,
+        2.877328,
+        -4.889
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.027231,
+          -0.0
+        ],
+        "size_m": [
+          0.07416,
+          0.054461,
+          0.074161
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.027231,
+        -0.0
+      ],
+      "parent": "bottle_15"
+    },
+    {
+      "id": "sign_01",
+      "node": "sign_01",
+      "asset": "decor.sign",
+      "kind": "fixture",
+      "owner": "marta",
+      "material": "Smoked walnut",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -0.315,
+        1.356,
+        -4.984214
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.815,
+          -0.0
+        ],
+        "size_m": [
+          1.63,
+          1.63,
+          0.387571
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "book_01",
+      "node": "book_01",
+      "asset": "decor.book",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.835,
+        1.1045,
+        -3.13875
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0715,
+          -0.0
+        ],
+        "size_m": [
+          0.505,
+          0.143,
+          0.4115
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0715,
+        -0.0
+      ]
+    },
+    {
+      "id": "book_02",
+      "node": "book_02",
+      "asset": "decor.book",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.876,
+        1.2455,
+        -3.12675
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0715,
+          -0.0
+        ],
+        "size_m": [
+          0.347,
+          0.143,
+          0.4115
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0715,
+        -0.0
+      ]
+    },
+    {
+      "id": "pitcher_04",
+      "node": "pitcher_04",
+      "asset": "decor.pitcher",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Patina",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -5.647221,
+        1.104,
+        -3.055
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2325,
+          -0.0
+        ],
+        "size_m": [
+          0.391558,
+          0.465,
+          0.312
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep legacy profile. Verify interior cavity before enabling liquid simulation.",
+      "grip_m": [
+        0.0,
+        0.2325,
+        -0.0
+      ]
+    },
+    {
+      "id": "pitcher_05",
+      "node": "pitcher_05",
+      "asset": "decor.pitcher",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Cider glass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -5.213221,
+        1.104,
+        -3.055
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2325,
+          -0.0
+        ],
+        "size_m": [
+          0.391558,
+          0.465,
+          0.312
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep legacy profile. Verify interior cavity before enabling liquid simulation.",
+      "grip_m": [
+        0.0,
+        0.2325,
+        -0.0
+      ]
+    },
+    {
+      "id": "chest_01",
+      "node": "chest_01",
+      "asset": "decor.chest",
+      "kind": "container",
+      "owner": "marta",
+      "material": "Oiled oak",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -6.294,
+        0.0085,
+        -1.8825
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.4055,
+          -0.0
+        ],
+        "size_m": [
+          1.166,
+          0.811,
+          0.815
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "cat_01",
+      "node": "cat_01",
+      "asset": "decor.cat",
+      "kind": "fixture",
+      "owner": "marta",
+      "material": "Dusk indigo",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -6.363959,
+        0.796403,
+        -1.822983
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.349728,
+          -0.0
+        ],
+        "size_m": [
+          1.03524,
+          0.699455,
+          0.458867
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "pitcher_06",
+      "node": "pitcher_06",
+      "asset": "decor.pitcher",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        5.969,
+        2.148,
+        -1.882021
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2325,
+          -0.0
+        ],
+        "size_m": [
+          0.292,
+          0.465,
+          0.367958
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep legacy profile. Verify interior cavity before enabling liquid simulation.",
+      "grip_m": [
+        0.0,
+        0.2325,
+        -0.0
+      ]
+    },
+    {
+      "id": "pitcher_07",
+      "node": "pitcher_07",
+      "asset": "decor.pitcher",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Earth",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        5.969,
+        2.148,
+        -1.492021
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2325,
+          -0.0
+        ],
+        "size_m": [
+          0.292,
+          0.465,
+          0.367958
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep legacy profile. Verify interior cavity before enabling liquid simulation.",
+      "grip_m": [
+        0.0,
+        0.2325,
+        -0.0
+      ]
+    },
+    {
+      "id": "pitcher_08",
+      "node": "pitcher_08",
+      "asset": "decor.pitcher",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        5.969,
+        2.148,
+        -0.442021
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2325,
+          -0.0
+        ],
+        "size_m": [
+          0.292,
+          0.465,
+          0.367958
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep legacy profile. Verify interior cavity before enabling liquid simulation.",
+      "grip_m": [
+        0.0,
+        0.2325,
+        -0.0
+      ]
+    },
+    {
+      "id": "pitcher_09",
+      "node": "pitcher_09",
+      "asset": "decor.pitcher",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Patina",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        5.969,
+        2.148,
+        -0.042021
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2325,
+          -0.0
+        ],
+        "size_m": [
+          0.292,
+          0.465,
+          0.367958
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep legacy profile. Verify interior cavity before enabling liquid simulation.",
+      "grip_m": [
+        0.0,
+        0.2325,
+        -0.0
+      ]
+    },
+    {
+      "id": "curtain_05",
+      "node": "curtain_05",
+      "asset": "decor.curtain",
+      "kind": "fixture",
+      "owner": "marta",
+      "material": "Currant",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        5.422,
+        0.21145,
+        -3.021518
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          1.246112,
+          -0.0
+        ],
+        "size_m": [
+          0.34254,
+          2.492225,
+          0.123837
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "curtain_06",
+      "node": "curtain_06",
+      "asset": "decor.curtain",
+      "kind": "fixture",
+      "owner": "marta",
+      "material": "Currant",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        6.578,
+        0.21145,
+        -3.021518
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          1.246112,
+          -0.0
+        ],
+        "size_m": [
+          0.34254,
+          2.492225,
+          0.123837
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "curtain_07",
+      "node": "curtain_07",
+      "asset": "decor.curtain",
+      "kind": "fixture",
+      "owner": "marta",
+      "material": "Currant",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.722,
+        0.21145,
+        -3.021518
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          1.246112,
+          -0.0
+        ],
+        "size_m": [
+          0.34254,
+          2.492225,
+          0.123837
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "curtain_08",
+      "node": "curtain_08",
+      "asset": "decor.curtain",
+      "kind": "fixture",
+      "owner": "marta",
+      "material": "Currant",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        4.878,
+        0.21145,
+        -3.021518
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          1.246112,
+          -0.0
+        ],
+        "size_m": [
+          0.34254,
+          2.492225,
+          0.123837
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "curtain_09",
+      "node": "curtain_09",
+      "asset": "decor.curtain",
+      "kind": "fixture",
+      "owner": "marta",
+      "material": "Currant",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.022,
+        0.21145,
+        -3.021518
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          1.246112,
+          -0.0
+        ],
+        "size_m": [
+          0.34254,
+          2.492225,
+          0.123837
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "curtain_10",
+      "node": "curtain_10",
+      "asset": "decor.curtain",
+      "kind": "fixture",
+      "owner": "marta",
+      "material": "Currant",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.178,
+        0.21145,
+        -3.021518
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          1.246112,
+          -0.0
+        ],
+        "size_m": [
+          0.34254,
+          2.492225,
+          0.123837
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "table_01",
+      "node": "table_01",
+      "asset": "decor.table",
+      "kind": "furniture",
+      "owner": "marta",
+      "material": "Smoked walnut",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -0.5,
+        0.0185,
+        -0.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.41075,
+          -0.0
+        ],
+        "size_m": [
+          1.4,
+          0.8215,
+          0.997
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "stool_01",
+      "node": "stool_01",
+      "asset": "decor.stool",
+      "kind": "furniture",
+      "owner": "marta",
+      "material": "Chestnut",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.5,
+        0.027668,
+        -0.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.274166,
+          -0.0
+        ],
+        "size_m": [
+          0.518,
+          0.548332,
+          0.518
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "stool_02",
+      "node": "stool_02",
+      "asset": "decor.stool",
+      "kind": "furniture",
+      "owner": "marta",
+      "material": "Chestnut",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.5,
+        0.027668,
+        -0.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.274166,
+          -0.0
+        ],
+        "size_m": [
+          0.518,
+          0.548332,
+          0.518
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "stool_03",
+      "node": "stool_03",
+      "asset": "decor.stool",
+      "kind": "furniture",
+      "owner": "marta",
+      "material": "Chestnut",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -0.5,
+        0.027668,
+        -0.9
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.274166,
+          -0.0
+        ],
+        "size_m": [
+          0.518,
+          0.548332,
+          0.518
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "runner_01",
+      "node": "runner_01",
+      "asset": "decor.runner",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Kingfisher",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.5,
+        0.841,
+        -0.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.01075,
+          -0.0
+        ],
+        "size_m": [
+          0.399,
+          0.0215,
+          1.008
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.01075,
+        -0.0
+      ]
+    },
+    {
+      "id": "table_02",
+      "node": "table_02",
+      "asset": "decor.table",
+      "kind": "furniture",
+      "owner": "marta",
+      "material": "Smoked walnut",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.6,
+        0.0185,
+        2.6
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.41075,
+          -0.0
+        ],
+        "size_m": [
+          1.4,
+          0.8215,
+          0.997
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "stool_04",
+      "node": "stool_04",
+      "asset": "decor.stool",
+      "kind": "furniture",
+      "owner": "marta",
+      "material": "Chestnut",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.6,
+        0.027668,
+        2.6
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.274166,
+          -0.0
+        ],
+        "size_m": [
+          0.518,
+          0.548332,
+          0.518
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "stool_05",
+      "node": "stool_05",
+      "asset": "decor.stool",
+      "kind": "furniture",
+      "owner": "marta",
+      "material": "Chestnut",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.6,
+        0.027668,
+        2.6
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.274166,
+          -0.0
+        ],
+        "size_m": [
+          0.518,
+          0.548332,
+          0.518
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "stool_06",
+      "node": "stool_06",
+      "asset": "decor.stool",
+      "kind": "furniture",
+      "owner": "marta",
+      "material": "Chestnut",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.6,
+        0.027668,
+        1.7
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.274166,
+          -0.0
+        ],
+        "size_m": [
+          0.518,
+          0.548332,
+          0.518
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "runner_02",
+      "node": "runner_02",
+      "asset": "decor.runner",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Currant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.6,
+        0.841,
+        2.6
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.01075,
+          -0.0
+        ],
+        "size_m": [
+          0.399,
+          0.0215,
+          1.008
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.01075,
+        -0.0
+      ]
+    },
+    {
+      "id": "table_03",
+      "node": "table_03",
+      "asset": "decor.table",
+      "kind": "furniture",
+      "owner": "marta",
+      "material": "Smoked walnut",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.4,
+        0.0185,
+        2.6
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.41075,
+          -0.0
+        ],
+        "size_m": [
+          1.4,
+          0.8215,
+          0.997
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "stool_07",
+      "node": "stool_07",
+      "asset": "decor.stool",
+      "kind": "furniture",
+      "owner": "marta",
+      "material": "Chestnut",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -4.4,
+        0.027668,
+        2.6
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.274166,
+          -0.0
+        ],
+        "size_m": [
+          0.518,
+          0.548332,
+          0.518
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "stool_08",
+      "node": "stool_08",
+      "asset": "decor.stool",
+      "kind": "furniture",
+      "owner": "marta",
+      "material": "Chestnut",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.4,
+        0.027668,
+        2.6
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.274166,
+          -0.0
+        ],
+        "size_m": [
+          0.518,
+          0.548332,
+          0.518
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "stool_09",
+      "node": "stool_09",
+      "asset": "decor.stool",
+      "kind": "furniture",
+      "owner": "marta",
+      "material": "Chestnut",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.4,
+        0.027668,
+        1.7
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.274166,
+          -0.0
+        ],
+        "size_m": [
+          0.518,
+          0.548332,
+          0.518
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "runner_03",
+      "node": "runner_03",
+      "asset": "decor.runner",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Kingfisher",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.4,
+        0.841,
+        2.6
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.01075,
+          -0.0
+        ],
+        "size_m": [
+          0.399,
+          0.0215,
+          1.008
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.01075,
+        -0.0
+      ]
+    },
+    {
+      "id": "table_04",
+      "node": "table_04",
+      "asset": "decor.table",
+      "kind": "furniture",
+      "owner": "marta",
+      "material": "Smoked walnut",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.69,
+        0.0185,
+        -3.12
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.41075,
+          -0.0
+        ],
+        "size_m": [
+          1.4,
+          0.8215,
+          0.997
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "stool_10",
+      "node": "stool_10",
+      "asset": "decor.stool",
+      "kind": "furniture",
+      "owner": "marta",
+      "material": "Chestnut",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -0.31,
+        0.027668,
+        -3.12
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.274166,
+          -0.0
+        ],
+        "size_m": [
+          0.518,
+          0.548332,
+          0.518
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "stool_11",
+      "node": "stool_11",
+      "asset": "decor.stool",
+      "kind": "furniture",
+      "owner": "marta",
+      "material": "Chestnut",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.69,
+        0.027668,
+        -3.12
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.274166,
+          -0.0
+        ],
+        "size_m": [
+          0.518,
+          0.548332,
+          0.518
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "stool_12",
+      "node": "stool_12",
+      "asset": "decor.stool",
+      "kind": "furniture",
+      "owner": "marta",
+      "material": "Chestnut",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.69,
+        0.027668,
+        -4.02
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.274166,
+          -0.0
+        ],
+        "size_m": [
+          0.518,
+          0.548332,
+          0.518
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "runner_04",
+      "node": "runner_04",
+      "asset": "decor.runner",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Currant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.69,
+        0.841,
+        -3.12
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.01075,
+          -0.0
+        ],
+        "size_m": [
+          0.399,
+          0.0215,
+          1.008
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.01075,
+        -0.0
+      ]
+    },
+    {
+      "id": "key_01",
+      "node": "key_01",
+      "asset": "decor.key",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Antique gilt",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.116918,
+        1.892215,
+        -4.997
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.211843,
+          -0.0
+        ],
+        "size_m": [
+          0.206217,
+          0.423686,
+          0.048
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.211843,
+        -0.0
+      ]
+    },
+    {
+      "id": "key_02",
+      "node": "key_02",
+      "asset": "decor.key",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Antique gilt",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.456918,
+        1.892215,
+        -4.997
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.211843,
+          -0.0
+        ],
+        "size_m": [
+          0.206217,
+          0.423686,
+          0.048
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.211843,
+        -0.0
+      ]
+    },
+    {
+      "id": "key_03",
+      "node": "key_03",
+      "asset": "decor.key",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Antique gilt",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.796918,
+        1.892215,
+        -4.997
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.211843,
+          -0.0
+        ],
+        "size_m": [
+          0.206217,
+          0.423686,
+          0.048
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.211843,
+        -0.0
+      ]
+    },
+    {
+      "id": "herbs_01",
+      "node": "herbs_01",
+      "asset": "decor.herbs",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -5.75602,
+        2.41433,
+        -4.891544
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.334846,
+          -0.0
+        ],
+        "size_m": [
+          0.29822,
+          0.669692,
+          0.234621
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.334846,
+        -0.0
+      ]
+    },
+    {
+      "id": "herbs_02",
+      "node": "herbs_02",
+      "asset": "decor.herbs",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -5.321774,
+        2.418555,
+        -4.891544
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.332822,
+          -0.0
+        ],
+        "size_m": [
+          0.225548,
+          0.665645,
+          0.23462
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.332822,
+        -0.0
+      ]
+    },
+    {
+      "id": "herbs_03",
+      "node": "herbs_03",
+      "asset": "decor.herbs",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -4.882915,
+        2.462082,
+        -4.891544
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.311241,
+          -0.0
+        ],
+        "size_m": [
+          0.348477,
+          0.622481,
+          0.23462
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.311241,
+        -0.0
+      ]
+    },
+    {
+      "id": "log_01",
+      "node": "log_01",
+      "asset": "decor.log",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Smoked walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        6.59825,
+        0.042286,
+        -2.754
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102714,
+          -0.0
+        ],
+        "size_m": [
+          0.6215,
+          0.205428,
+          0.216
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.102714,
+        -0.0
+      ]
+    },
+    {
+      "id": "log_02",
+      "node": "log_02",
+      "asset": "decor.log",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Smoked walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        6.59825,
+        0.042286,
+        -2.541
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102714,
+          -0.0
+        ],
+        "size_m": [
+          0.6215,
+          0.205428,
+          0.216
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.102714,
+        -0.0
+      ]
+    },
+    {
+      "id": "log_03",
+      "node": "log_03",
+      "asset": "decor.log",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Smoked walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        6.59825,
+        0.042286,
+        -2.328
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102714,
+          -0.0
+        ],
+        "size_m": [
+          0.6215,
+          0.205428,
+          0.216
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.102714,
+        -0.0
+      ]
+    },
+    {
+      "id": "log_04",
+      "node": "log_04",
+      "asset": "decor.log",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Smoked walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        6.59825,
+        0.042286,
+        -2.115
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102714,
+          -0.0
+        ],
+        "size_m": [
+          0.6215,
+          0.205428,
+          0.216
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.102714,
+        -0.0
+      ]
+    },
+    {
+      "id": "log_05",
+      "node": "log_05",
+      "asset": "decor.log",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Smoked walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        6.59825,
+        0.233286,
+        -2.6475
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102714,
+          -0.0
+        ],
+        "size_m": [
+          0.6215,
+          0.205428,
+          0.216
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.102714,
+        -0.0
+      ]
+    },
+    {
+      "id": "log_06",
+      "node": "log_06",
+      "asset": "decor.log",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Smoked walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        6.59825,
+        0.233286,
+        -2.4345
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102714,
+          -0.0
+        ],
+        "size_m": [
+          0.6215,
+          0.205428,
+          0.216
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.102714,
+        -0.0
+      ]
+    },
+    {
+      "id": "log_07",
+      "node": "log_07",
+      "asset": "decor.log",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Smoked walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        6.59825,
+        0.233286,
+        -2.2215
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102714,
+          -0.0
+        ],
+        "size_m": [
+          0.6215,
+          0.205428,
+          0.216
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.102714,
+        -0.0
+      ]
+    },
+    {
+      "id": "log_08",
+      "node": "log_08",
+      "asset": "decor.log",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Smoked walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        6.59825,
+        0.424286,
+        -2.541
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102714,
+          -0.0
+        ],
+        "size_m": [
+          0.6215,
+          0.205428,
+          0.216
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.102714,
+        -0.0
+      ]
+    },
+    {
+      "id": "log_09",
+      "node": "log_09",
+      "asset": "decor.log",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Smoked walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        6.59825,
+        0.424286,
+        -2.328
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102714,
+          -0.0
+        ],
+        "size_m": [
+          0.6215,
+          0.205428,
+          0.216
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.102714,
+        -0.0
+      ]
+    },
+    {
+      "id": "notice_01",
+      "node": "notice_01",
+      "asset": "decor.notice",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Limestone",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -6.599,
+        2.158552,
+        3.246458
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2305,
+          -0.0
+        ],
+        "size_m": [
+          0.07,
+          0.461,
+          0.289
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2305,
+        -0.0
+      ]
+    },
+    {
+      "id": "notice_02",
+      "node": "notice_02",
+      "asset": "decor.notice",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -6.589,
+        1.901279,
+        3.352777
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2305,
+          -0.0
+        ],
+        "size_m": [
+          0.07,
+          0.461,
+          0.289
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2305,
+        -0.0
+      ]
+    },
+    {
+      "id": "notice_03",
+      "node": "notice_03",
+      "asset": "decor.notice",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Limestone",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -6.579,
+        1.674696,
+        3.699917
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2305,
+          -0.0
+        ],
+        "size_m": [
+          0.07,
+          0.461,
+          0.289
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2305,
+        -0.0
+      ]
+    },
+    {
+      "id": "notice_04",
+      "node": "notice_04",
+      "asset": "decor.notice",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -6.569,
+        2.053628,
+        3.339173
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2305,
+          -0.0
+        ],
+        "size_m": [
+          0.07,
+          0.461,
+          0.289
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2305,
+        -0.0
+      ]
+    },
+    {
+      "id": "notice_05",
+      "node": "notice_05",
+      "asset": "decor.notice",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Limestone",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -6.599,
+        1.824294,
+        0.504731
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2305,
+          -0.0
+        ],
+        "size_m": [
+          0.07,
+          0.461,
+          0.289
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2305,
+        -0.0
+      ]
+    },
+    {
+      "id": "notice_06",
+      "node": "notice_06",
+      "asset": "decor.notice",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -6.589,
+        1.641273,
+        0.37464
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2305,
+          -0.0
+        ],
+        "size_m": [
+          0.07,
+          0.461,
+          0.289
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2305,
+        -0.0
+      ]
+    },
+    {
+      "id": "notice_07",
+      "node": "notice_07",
+      "asset": "decor.notice",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Limestone",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -6.579,
+        1.750678,
+        0.744251
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2305,
+          -0.0
+        ],
+        "size_m": [
+          0.07,
+          0.461,
+          0.289
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2305,
+        -0.0
+      ]
+    },
+    {
+      "id": "notice_08",
+      "node": "notice_08",
+      "asset": "decor.notice",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -6.569,
+        1.80712,
+        1.051172
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2305,
+          -0.0
+        ],
+        "size_m": [
+          0.07,
+          0.461,
+          0.289
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2305,
+        -0.0
+      ]
+    },
+    {
+      "id": "notice_09",
+      "node": "notice_09",
+      "asset": "decor.notice",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Limestone",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -6.599,
+        1.677864,
+        -1.926405
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2305,
+          -0.0
+        ],
+        "size_m": [
+          0.07,
+          0.461,
+          0.289
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2305,
+        -0.0
+      ]
+    },
+    {
+      "id": "notice_10",
+      "node": "notice_10",
+      "asset": "decor.notice",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -6.589,
+        1.996057,
+        -1.846398
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2305,
+          -0.0
+        ],
+        "size_m": [
+          0.07,
+          0.461,
+          0.289
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2305,
+        -0.0
+      ]
+    },
+    {
+      "id": "notice_11",
+      "node": "notice_11",
+      "asset": "decor.notice",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Limestone",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -6.579,
+        1.942638,
+        -1.713429
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2305,
+          -0.0
+        ],
+        "size_m": [
+          0.07,
+          0.461,
+          0.289
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2305,
+        -0.0
+      ]
+    },
+    {
+      "id": "notice_12",
+      "node": "notice_12",
+      "asset": "decor.notice",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -6.569,
+        1.801219,
+        -1.536996
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2305,
+          -0.0
+        ],
+        "size_m": [
+          0.07,
+          0.461,
+          0.289
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2305,
+        -0.0
+      ]
+    },
+    {
+      "id": "notice_13",
+      "node": "notice_13",
+      "asset": "decor.notice",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Limestone",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -6.599,
+        1.914684,
+        -3.422668
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2305,
+          -0.0
+        ],
+        "size_m": [
+          0.07,
+          0.461,
+          0.289
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2305,
+        -0.0
+      ]
+    },
+    {
+      "id": "notice_14",
+      "node": "notice_14",
+      "asset": "decor.notice",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -6.589,
+        2.028553,
+        -3.622801
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2305,
+          -0.0
+        ],
+        "size_m": [
+          0.07,
+          0.461,
+          0.289
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2305,
+        -0.0
+      ]
+    },
+    {
+      "id": "notice_15",
+      "node": "notice_15",
+      "asset": "decor.notice",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Limestone",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -6.579,
+        1.967004,
+        -3.949218
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2305,
+          -0.0
+        ],
+        "size_m": [
+          0.07,
+          0.461,
+          0.289
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2305,
+        -0.0
+      ]
+    },
+    {
+      "id": "notice_16",
+      "node": "notice_16",
+      "asset": "decor.notice",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -6.569,
+        1.995131,
+        -3.461588
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2305,
+          -0.0
+        ],
+        "size_m": [
+          0.07,
+          0.461,
+          0.289
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2305,
+        -0.0
+      ]
+    },
+    {
+      "id": "hanging_01",
+      "node": "hanging_01",
+      "asset": "decor.hanging",
+      "kind": "fixture",
+      "owner": "marta",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -5.63,
+        2.375,
+        -2.705
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.6025,
+          -0.0
+        ],
+        "size_m": [
+          0.49528,
+          1.205,
+          0.4984
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_01",
+      "node": "glow_01",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "marta",
+      "material": "Honey glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -5.63,
+        2.535,
+        -2.705
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.153,
+          -0.0
+        ],
+        "size_m": [
+          0.46288,
+          0.306,
+          0.46288
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "hanging_01"
+    },
+    {
+      "id": "hanging_02",
+      "node": "hanging_02",
+      "asset": "decor.hanging",
+      "kind": "fixture",
+      "owner": "marta",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.42,
+        2.375,
+        -2.705
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.6025,
+          -0.0
+        ],
+        "size_m": [
+          0.49528,
+          1.205,
+          0.4984
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_02",
+      "node": "glow_02",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "marta",
+      "material": "Honey glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.42,
+        2.535,
+        -2.705
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.153,
+          -0.0
+        ],
+        "size_m": [
+          0.46288,
+          0.306,
+          0.46288
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "hanging_02"
+    },
+    {
+      "id": "hanging_03",
+      "node": "hanging_03",
+      "asset": "decor.hanging",
+      "kind": "fixture",
+      "owner": "marta",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.46,
+        2.375,
+        -1.18
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.6025,
+          -0.0
+        ],
+        "size_m": [
+          0.49528,
+          1.205,
+          0.4984
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_03",
+      "node": "glow_03",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "marta",
+      "material": "Honey glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.46,
+        2.535,
+        -1.18
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.153,
+          -0.0
+        ],
+        "size_m": [
+          0.46288,
+          0.306,
+          0.46288
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "hanging_03"
+    },
+    {
+      "id": "hanging_04",
+      "node": "hanging_04",
+      "asset": "decor.hanging",
+      "kind": "fixture",
+      "owner": "marta",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        4.644,
+        2.375,
+        1.67
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.6025,
+          -0.0
+        ],
+        "size_m": [
+          0.49528,
+          1.205,
+          0.4984
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_04",
+      "node": "glow_04",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "marta",
+      "material": "Honey glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        4.644,
+        2.535,
+        1.67
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.153,
+          -0.0
+        ],
+        "size_m": [
+          0.46288,
+          0.306,
+          0.46288
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "hanging_04"
+    },
+    {
+      "id": "hanging_05",
+      "node": "hanging_05",
+      "asset": "decor.hanging",
+      "kind": "fixture",
+      "owner": "marta",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.91,
+        2.375,
+        2.32
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.6025,
+          -0.0
+        ],
+        "size_m": [
+          0.49528,
+          1.205,
+          0.4984
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_05",
+      "node": "glow_05",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "marta",
+      "material": "Honey glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.91,
+        2.535,
+        2.32
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.153,
+          -0.0
+        ],
+        "size_m": [
+          0.46288,
+          0.306,
+          0.46288
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "hanging_05"
+    }
+  ]
+}

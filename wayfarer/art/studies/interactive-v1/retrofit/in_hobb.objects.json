@@ -1,0 +1,822 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "room",
+  "cell": "in_hobb",
+  "anchor": "hobb",
+  "objects": [
+    {
+      "id": "door_01",
+      "node": "door_01",
+      "asset": "decor.door",
+      "kind": "fixture",
+      "owner": "hobb",
+      "material": "Blue enamel",
+      "actions": [
+        "open"
+      ],
+      "position_m": [
+        -0.784,
+        0.0,
+        3.664269
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "hinge",
+      "bounds": {
+        "center_m": [
+          0.784,
+          1.12,
+          -0.0
+        ],
+        "size_m": [
+          1.568,
+          2.24,
+          0.285461
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "in_hobb.exit"
+      },
+      "notes": "Local +Y, 0 to +90 degrees inward. Retain the exit trigger and check the full sweep before enabling motion."
+    },
+    {
+      "id": "rug_01",
+      "node": "rug_01",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "hobb",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.008,
+        3.382
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          -0.0
+        ],
+        "size_m": [
+          1.979,
+          0.033,
+          1.247
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        -0.0
+      ]
+    },
+    {
+      "id": "rug_02",
+      "node": "rug_02",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "hobb",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.008,
+        1.809
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          -0.0
+        ],
+        "size_m": [
+          3.471,
+          0.033,
+          1.483
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        -0.0
+      ]
+    },
+    {
+      "id": "cog_01",
+      "node": "cog_01",
+      "asset": "decor.cog",
+      "kind": "fixture",
+      "owner": "hobb",
+      "material": "Antique gilt",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.28,
+        1.354562,
+        -3.6895
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.531438,
+          -0.0
+        ],
+        "size_m": [
+          1.08324,
+          1.062876,
+          0.171
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "cog_02",
+      "node": "cog_02",
+      "asset": "decor.cog",
+      "kind": "fixture",
+      "owner": "hobb",
+      "material": "Ash wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.093129,
+        1.985431,
+        -3.6895
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.401569,
+          -0.0
+        ],
+        "size_m": [
+          0.793581,
+          0.803138,
+          0.171
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "cog_03",
+      "node": "cog_03",
+      "asset": "decor.cog",
+      "kind": "fixture",
+      "owner": "hobb",
+      "material": "Polished brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.478413,
+        1.36211,
+        -3.6895
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.31689,
+          -0.0
+        ],
+        "size_m": [
+          0.623479,
+          0.633781,
+          0.171
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "ticket_01",
+      "node": "ticket_01",
+      "asset": "decor.ticket",
+      "kind": "loose",
+      "owner": "hobb",
+      "material": "Chestnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.363,
+        1.6365,
+        -3.711
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.6265,
+          -0.0
+        ],
+        "size_m": [
+          0.263,
+          1.253,
+          0.186
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.6265,
+        -0.0
+      ]
+    },
+    {
+      "id": "ticket_02",
+      "node": "ticket_02",
+      "asset": "decor.ticket",
+      "kind": "loose",
+      "owner": "hobb",
+      "material": "Chestnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.958,
+        1.6365,
+        -3.711
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.6265,
+          -0.0
+        ],
+        "size_m": [
+          0.263,
+          1.253,
+          0.186
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.6265,
+        -0.0
+      ]
+    },
+    {
+      "id": "ticket_03",
+      "node": "ticket_03",
+      "asset": "decor.ticket",
+      "kind": "loose",
+      "owner": "hobb",
+      "material": "Chestnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.567,
+        1.6365,
+        -3.711
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.6265,
+          -0.0
+        ],
+        "size_m": [
+          0.263,
+          1.253,
+          0.186
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.6265,
+        -0.0
+      ]
+    },
+    {
+      "id": "spool_01",
+      "node": "spool_01",
+      "asset": "decor.spool",
+      "kind": "loose",
+      "owner": "hobb",
+      "material": "Chestnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.232,
+        1.093,
+        0.493
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1365,
+          -0.0
+        ],
+        "size_m": [
+          0.168,
+          0.273,
+          0.168
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1365,
+        -0.0
+      ]
+    },
+    {
+      "id": "spool_02",
+      "node": "spool_02",
+      "asset": "decor.spool",
+      "kind": "loose",
+      "owner": "hobb",
+      "material": "Chestnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.055,
+        1.093,
+        0.493
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1365,
+          -0.0
+        ],
+        "size_m": [
+          0.168,
+          0.273,
+          0.168
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1365,
+        -0.0
+      ]
+    },
+    {
+      "id": "spool_03",
+      "node": "spool_03",
+      "asset": "decor.spool",
+      "kind": "loose",
+      "owner": "hobb",
+      "material": "Chestnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.878,
+        1.093,
+        0.493
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1365,
+          -0.0
+        ],
+        "size_m": [
+          0.168,
+          0.273,
+          0.168
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1365,
+        -0.0
+      ]
+    },
+    {
+      "id": "spool_04",
+      "node": "spool_04",
+      "asset": "decor.spool",
+      "kind": "loose",
+      "owner": "hobb",
+      "material": "Chestnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.885,
+        1.093,
+        0.493
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1365,
+          -0.0
+        ],
+        "size_m": [
+          0.168,
+          0.273,
+          0.168
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1365,
+        -0.0
+      ]
+    },
+    {
+      "id": "spool_05",
+      "node": "spool_05",
+      "asset": "decor.spool",
+      "kind": "loose",
+      "owner": "hobb",
+      "material": "Chestnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.062,
+        1.093,
+        0.493
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1365,
+          -0.0
+        ],
+        "size_m": [
+          0.168,
+          0.273,
+          0.168
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1365,
+        -0.0
+      ]
+    },
+    {
+      "id": "spool_06",
+      "node": "spool_06",
+      "asset": "decor.spool",
+      "kind": "loose",
+      "owner": "hobb",
+      "material": "Chestnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.239,
+        1.093,
+        0.493
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1365,
+          -0.0
+        ],
+        "size_m": [
+          0.168,
+          0.273,
+          0.168
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1365,
+        -0.0
+      ]
+    },
+    {
+      "id": "lantern_01",
+      "node": "lantern_01",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "hobb",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.766,
+        2.281,
+        -3.212
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          -0.0
+        ],
+        "size_m": [
+          0.3683,
+          0.65,
+          0.3683
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_01",
+      "node": "glow_01",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "hobb",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.766,
+        2.364,
+        -3.212
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.29986,
+          0.31,
+          0.29986
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_01"
+    },
+    {
+      "id": "lantern_02",
+      "node": "lantern_02",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "hobb",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.762,
+        2.281,
+        -3.212
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          -0.0
+        ],
+        "size_m": [
+          0.3683,
+          0.65,
+          0.3683
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_02",
+      "node": "glow_02",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "hobb",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.762,
+        2.364,
+        -3.212
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.29986,
+          0.31,
+          0.29986
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_02"
+    }
+  ]
+}

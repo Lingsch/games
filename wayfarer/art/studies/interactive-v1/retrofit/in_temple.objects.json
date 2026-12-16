@@ -1,0 +1,534 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "room",
+  "cell": "in_temple",
+  "anchor": "temple",
+  "objects": [
+    {
+      "id": "door_01",
+      "node": "door_01",
+      "asset": "decor.door",
+      "kind": "fixture",
+      "owner": "maren",
+      "material": "Claret",
+      "actions": [
+        "open"
+      ],
+      "position_m": [
+        -0.800001,
+        0.0,
+        7.170528
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "hinge",
+      "bounds": {
+        "center_m": [
+          0.8,
+          1.145,
+          -0.0
+        ],
+        "size_m": [
+          1.6,
+          2.29,
+          0.260943
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "in_temple.exit"
+      },
+      "notes": "Local +Y, 0 to +90 degrees inward. Retain the exit trigger and check the full sweep before enabling motion."
+    },
+    {
+      "id": "rug_01",
+      "node": "rug_01",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "maren",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.008,
+        6.851
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          -0.0
+        ],
+        "size_m": [
+          1.93,
+          0.033,
+          1.268
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        -0.0
+      ]
+    },
+    {
+      "id": "carpet_01",
+      "node": "carpet_01",
+      "asset": "decor.carpet",
+      "kind": "loose",
+      "owner": "maren",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.0115,
+        0.304
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.01425,
+          -0.0
+        ],
+        "size_m": [
+          2.168,
+          0.0285,
+          12.086
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.01425,
+        -0.0
+      ]
+    },
+    {
+      "id": "shades_01",
+      "node": "shades_01",
+      "asset": "decor.shades",
+      "kind": "fixture",
+      "owner": "maren",
+      "material": "Claret",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.427,
+        1.03,
+        -7.229869
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          1.669,
+          -0.0
+        ],
+        "size_m": [
+          0.95,
+          3.338,
+          0.266262
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "stand_01",
+      "node": "stand_01",
+      "asset": "decor.stand",
+      "kind": "fixture",
+      "owner": "maren",
+      "material": "Limestone",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -4.7,
+        0.016,
+        -6.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1365,
+          -0.0
+        ],
+        "size_m": [
+          1.196,
+          0.273,
+          1.196
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "stand_02",
+      "node": "stand_02",
+      "asset": "decor.stand",
+      "kind": "fixture",
+      "owner": "maren",
+      "material": "Limestone",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -4.7,
+        0.016,
+        -1.5
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1365,
+          -0.0
+        ],
+        "size_m": [
+          1.196,
+          0.273,
+          1.196
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "shades_02",
+      "node": "shades_02",
+      "asset": "decor.shades",
+      "kind": "fixture",
+      "owner": "maren",
+      "material": "Claret",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.427,
+        1.03,
+        -7.229869
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          1.669,
+          -0.0
+        ],
+        "size_m": [
+          0.95,
+          3.338,
+          0.266262
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "stand_03",
+      "node": "stand_03",
+      "asset": "decor.stand",
+      "kind": "fixture",
+      "owner": "maren",
+      "material": "Limestone",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        4.7,
+        0.016,
+        -6.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1365,
+          -0.0
+        ],
+        "size_m": [
+          1.196,
+          0.273,
+          1.196
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "stand_04",
+      "node": "stand_04",
+      "asset": "decor.stand",
+      "kind": "fixture",
+      "owner": "maren",
+      "material": "Limestone",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        4.7,
+        0.016,
+        -1.5
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1365,
+          -0.0
+        ],
+        "size_m": [
+          1.196,
+          0.273,
+          1.196
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "lantern_01",
+      "node": "lantern_01",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "maren",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.68,
+        4.012,
+        -6.829
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          -0.0
+        ],
+        "size_m": [
+          0.41402,
+          0.65,
+          0.41402
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_01",
+      "node": "glow_01",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "maren",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.68,
+        4.095,
+        -6.829
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.337084,
+          0.31,
+          0.337084
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_01"
+    },
+    {
+      "id": "lantern_02",
+      "node": "lantern_02",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "maren",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.68,
+        4.012,
+        -6.829
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          -0.0
+        ],
+        "size_m": [
+          0.41402,
+          0.65,
+          0.41402
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_02",
+      "node": "glow_02",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "maren",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.68,
+        4.095,
+        -6.829
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.337084,
+          0.31,
+          0.337084
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_02"
+    }
+  ]
+}

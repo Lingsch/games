@@ -1,0 +1,1245 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "room",
+  "cell": "in_tanner",
+  "anchor": "tanner",
+  "objects": [
+    {
+      "id": "door_01",
+      "node": "door_01",
+      "asset": "decor.door",
+      "kind": "fixture",
+      "owner": "bram",
+      "material": "Evergreen",
+      "actions": [
+        "open"
+      ],
+      "position_m": [
+        -0.784,
+        0.0,
+        3.664269
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "hinge",
+      "bounds": {
+        "center_m": [
+          0.784,
+          1.12,
+          -0.0
+        ],
+        "size_m": [
+          1.568,
+          2.24,
+          0.285461
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "in_tanner.exit"
+      },
+      "notes": "Local +Y, 0 to +90 degrees inward. Retain the exit trigger and check the full sweep before enabling motion."
+    },
+    {
+      "id": "rug_01",
+      "node": "rug_01",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.008,
+        3.382
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          -0.0
+        ],
+        "size_m": [
+          1.979,
+          0.033,
+          1.247
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        -0.0
+      ]
+    },
+    {
+      "id": "rug_02",
+      "node": "rug_02",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.008,
+        1.809
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          -0.0
+        ],
+        "size_m": [
+          3.471,
+          0.033,
+          1.483
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        -0.0
+      ]
+    },
+    {
+      "id": "strap_01",
+      "node": "strap_01",
+      "asset": "decor.strap",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Saddle hide",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.251,
+        1.342,
+        -3.55275
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.741,
+          -0.0
+        ],
+        "size_m": [
+          0.147,
+          1.482,
+          0.0875
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.741,
+        -0.0
+      ]
+    },
+    {
+      "id": "strap_02",
+      "node": "strap_02",
+      "asset": "decor.strap",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Madder",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.98,
+        1.45,
+        -3.55275
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.687,
+          -0.0
+        ],
+        "size_m": [
+          0.147,
+          1.374,
+          0.0875
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.687,
+        -0.0
+      ]
+    },
+    {
+      "id": "strap_03",
+      "node": "strap_03",
+      "asset": "decor.strap",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Harness",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.709,
+        1.558,
+        -3.55275
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.633,
+          -0.0
+        ],
+        "size_m": [
+          0.147,
+          1.266,
+          0.0875
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.633,
+        -0.0
+      ]
+    },
+    {
+      "id": "strap_04",
+      "node": "strap_04",
+      "asset": "decor.strap",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Evergreen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.438,
+        1.666,
+        -3.55275
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.579,
+          -0.0
+        ],
+        "size_m": [
+          0.147,
+          1.158,
+          0.0875
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.579,
+        -0.0
+      ]
+    },
+    {
+      "id": "strap_05",
+      "node": "strap_05",
+      "asset": "decor.strap",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Ash wood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.167,
+        1.342,
+        -3.55275
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.741,
+          -0.0
+        ],
+        "size_m": [
+          0.147,
+          1.482,
+          0.0875
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.741,
+        -0.0
+      ]
+    },
+    {
+      "id": "strap_06",
+      "node": "strap_06",
+      "asset": "decor.strap",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Saddle hide",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.104,
+        1.45,
+        -3.55275
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.687,
+          -0.0
+        ],
+        "size_m": [
+          0.147,
+          1.374,
+          0.0875
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.687,
+        -0.0
+      ]
+    },
+    {
+      "id": "strap_07",
+      "node": "strap_07",
+      "asset": "decor.strap",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Madder",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.375,
+        1.558,
+        -3.55275
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.633,
+          -0.0
+        ],
+        "size_m": [
+          0.147,
+          1.266,
+          0.0875
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.633,
+        -0.0
+      ]
+    },
+    {
+      "id": "strap_08",
+      "node": "strap_08",
+      "asset": "decor.strap",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Harness",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.646,
+        1.666,
+        -3.55275
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.579,
+          -0.0
+        ],
+        "size_m": [
+          0.147,
+          1.158,
+          0.0875
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.579,
+        -0.0
+      ]
+    },
+    {
+      "id": "strap_09",
+      "node": "strap_09",
+      "asset": "decor.strap",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Evergreen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.917,
+        1.342,
+        -3.55275
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.741,
+          -0.0
+        ],
+        "size_m": [
+          0.147,
+          1.482,
+          0.0875
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.741,
+        -0.0
+      ]
+    },
+    {
+      "id": "roll_01",
+      "node": "roll_01",
+      "asset": "decor.roll",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Madder",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.155,
+        1.089482,
+        0.5135
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.106518,
+          -0.0
+        ],
+        "size_m": [
+          0.224,
+          0.213037,
+          0.599
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.106518,
+        -0.0
+      ]
+    },
+    {
+      "id": "roll_02",
+      "node": "roll_02",
+      "asset": "decor.roll",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Harness",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.044,
+        1.089482,
+        0.5135
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.106518,
+          -0.0
+        ],
+        "size_m": [
+          0.224,
+          0.213037,
+          0.599
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.106518,
+        -0.0
+      ]
+    },
+    {
+      "id": "roll_03",
+      "node": "roll_03",
+      "asset": "decor.roll",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Saddle hide",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.044,
+        1.263482,
+        0.5135
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.106518,
+          -0.0
+        ],
+        "size_m": [
+          0.224,
+          0.213037,
+          0.599
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.106518,
+        -0.0
+      ]
+    },
+    {
+      "id": "roll_04",
+      "node": "roll_04",
+      "asset": "decor.roll",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Madder",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.933,
+        1.089482,
+        0.5135
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.106518,
+          -0.0
+        ],
+        "size_m": [
+          0.224,
+          0.213037,
+          0.599
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.106518,
+        -0.0
+      ]
+    },
+    {
+      "id": "roll_05",
+      "node": "roll_05",
+      "asset": "decor.roll",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Harness",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.044,
+        1.089482,
+        0.5135
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.106518,
+          -0.0
+        ],
+        "size_m": [
+          0.224,
+          0.213037,
+          0.599
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.106518,
+        -0.0
+      ]
+    },
+    {
+      "id": "roll_06",
+      "node": "roll_06",
+      "asset": "decor.roll",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Saddle hide",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.044,
+        1.263482,
+        0.5135
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.106518,
+          -0.0
+        ],
+        "size_m": [
+          0.224,
+          0.213037,
+          0.599
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.106518,
+        -0.0
+      ]
+    },
+    {
+      "id": "swatch_01",
+      "node": "swatch_01",
+      "asset": "decor.swatch",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Saddle hide",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.431,
+        2.2455,
+        -3.69
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.3015,
+          -0.0
+        ],
+        "size_m": [
+          0.334,
+          0.603,
+          0.138
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.3015,
+        -0.0
+      ]
+    },
+    {
+      "id": "swatch_02",
+      "node": "swatch_02",
+      "asset": "decor.swatch",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Harness",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.825,
+        2.2455,
+        -3.69
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.3015,
+          -0.0
+        ],
+        "size_m": [
+          0.334,
+          0.603,
+          0.138
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.3015,
+        -0.0
+      ]
+    },
+    {
+      "id": "swatch_03",
+      "node": "swatch_03",
+      "asset": "decor.swatch",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Madder",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.219,
+        2.2455,
+        -3.69
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.3015,
+          -0.0
+        ],
+        "size_m": [
+          0.334,
+          0.603,
+          0.138
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.3015,
+        -0.0
+      ]
+    },
+    {
+      "id": "swatch_04",
+      "node": "swatch_04",
+      "asset": "decor.swatch",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Evergreen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.613,
+        2.2455,
+        -3.69
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.3015,
+          -0.0
+        ],
+        "size_m": [
+          0.334,
+          0.603,
+          0.138
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.3015,
+        -0.0
+      ]
+    },
+    {
+      "id": "swatch_05",
+      "node": "swatch_05",
+      "asset": "decor.swatch",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Ash wood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.007,
+        2.2455,
+        -3.69
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.3015,
+          -0.0
+        ],
+        "size_m": [
+          0.334,
+          0.603,
+          0.138
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.3015,
+        -0.0
+      ]
+    },
+    {
+      "id": "swatch_06",
+      "node": "swatch_06",
+      "asset": "decor.swatch",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Currant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.401,
+        2.2455,
+        -3.69
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.3015,
+          -0.0
+        ],
+        "size_m": [
+          0.334,
+          0.603,
+          0.138
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.3015,
+        -0.0
+      ]
+    },
+    {
+      "id": "lantern_01",
+      "node": "lantern_01",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "bram",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.612,
+        2.281,
+        -3.212
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          -0.0
+        ],
+        "size_m": [
+          0.3683,
+          0.65,
+          0.3683
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_01",
+      "node": "glow_01",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "bram",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.612,
+        2.364,
+        -3.212
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.29986,
+          0.31,
+          0.29986
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_01"
+    },
+    {
+      "id": "lantern_02",
+      "node": "lantern_02",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "bram",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.162,
+        2.281,
+        -3.212
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          -0.0
+        ],
+        "size_m": [
+          0.3683,
+          0.65,
+          0.3683
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_02",
+      "node": "glow_02",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "bram",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.162,
+        2.364,
+        -3.212
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.29986,
+          0.31,
+          0.29986
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_02"
+    }
+  ]
+}

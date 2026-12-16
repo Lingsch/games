@@ -1,0 +1,361 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "cell": "vale",
+  "anchor": "srose",
+  "objects": [
+    {
+      "id": "cart_01",
+      "node": "cart_01",
+      "asset": "decor.cart",
+      "kind": "furniture",
+      "owner": "rose",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.816,
+        0.118163,
+        6.976
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.428169,
+          -0.0
+        ],
+        "size_m": [
+          1.789674,
+          0.856337,
+          0.854
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "flowers_01",
+      "node": "flowers_01",
+      "asset": "decor.flowers",
+      "kind": "loose",
+      "owner": "rose",
+      "material": "Evergreen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.309,
+        0.803,
+        7.088428
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.3094,
+          -0.0
+        ],
+        "size_m": [
+          0.387598,
+          0.618799,
+          0.357545
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.3094,
+        -0.0
+      ],
+      "support": "cart_01"
+    },
+    {
+      "id": "flowers_02",
+      "node": "flowers_02",
+      "asset": "decor.flowers",
+      "kind": "loose",
+      "owner": "rose",
+      "material": "Evergreen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.644,
+        0.803,
+        7.088428
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.218,
+          -0.0
+        ],
+        "size_m": [
+          0.387598,
+          0.436,
+          0.357545
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.218,
+        -0.0
+      ],
+      "support": "cart_01"
+    },
+    {
+      "id": "flowers_03",
+      "node": "flowers_03",
+      "asset": "decor.flowers",
+      "kind": "loose",
+      "owner": "rose",
+      "material": "Evergreen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.979,
+        0.803,
+        7.088428
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.280434,
+          -0.0
+        ],
+        "size_m": [
+          0.387598,
+          0.560867,
+          0.357545
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.280434,
+        -0.0
+      ],
+      "support": "cart_01"
+    },
+    {
+      "id": "flowers_04",
+      "node": "flowers_04",
+      "asset": "decor.flowers",
+      "kind": "loose",
+      "owner": "rose",
+      "material": "Evergreen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.314,
+        0.803,
+        7.088428
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.25784,
+          -0.0
+        ],
+        "size_m": [
+          0.387598,
+          0.51568,
+          0.357545
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.25784,
+        -0.0
+      ],
+      "support": "cart_01"
+    },
+    {
+      "id": "mailbox_01",
+      "node": "mailbox_01",
+      "asset": "decor.mailbox",
+      "kind": "container",
+      "owner": "rose",
+      "material": "Patina",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.049,
+        0.121,
+        7.086
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.791,
+          -0.0
+        ],
+        "size_m": [
+          0.597,
+          1.582,
+          0.531
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "letter_01",
+      "node": "letter_01",
+      "asset": "decor.letter",
+      "kind": "loose",
+      "owner": "rose",
+      "material": "Limestone",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.049,
+        1.304,
+        7.337484
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.084,
+          -0.0
+        ],
+        "size_m": [
+          0.312477,
+          0.168,
+          0.074032
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.084,
+        -0.0
+      ]
+    },
+    {
+      "id": "garden_01",
+      "node": "garden_01",
+      "asset": "decor.garden",
+      "kind": "loose",
+      "owner": "rose",
+      "material": "Firebrick",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.836774,
+        0.115,
+        7.148741
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.434972,
+          -0.0
+        ],
+        "size_m": [
+          0.762838,
+          0.869944,
+          0.803537
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.434972,
+        -0.0
+      ]
+    }
+  ]
+}

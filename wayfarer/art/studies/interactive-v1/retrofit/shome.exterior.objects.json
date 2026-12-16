@@ -1,0 +1,759 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "cell": "vale",
+  "anchor": "shome",
+  "objects": [
+    {
+      "id": "bench_01",
+      "node": "bench_01",
+      "asset": "decor.bench",
+      "kind": "furniture",
+      "owner": "nobody",
+      "material": "Oiled oak",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.661,
+        0.295,
+        6.191
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.50525,
+          -0.0
+        ],
+        "size_m": [
+          1.986,
+          1.0105,
+          0.55
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "table_01",
+      "node": "table_01",
+      "asset": "decor.table",
+      "kind": "furniture",
+      "owner": "nobody",
+      "material": "Marine enamel",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.58,
+        0.281115,
+        6.226
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.426443,
+          -0.0
+        ],
+        "size_m": [
+          1.272,
+          0.852885,
+          1.272
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "teapot_01",
+      "node": "teapot_01",
+      "asset": "decor.teapot",
+      "kind": "loose",
+      "owner": "nobody",
+      "material": "Patina",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.577,
+        1.136,
+        6.148
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1805,
+          -0.0
+        ],
+        "size_m": [
+          0.342908,
+          0.361,
+          0.342909
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1805,
+        -0.0
+      ]
+    },
+    {
+      "id": "cup_01",
+      "node": "cup_01",
+      "asset": "decor.cup",
+      "kind": "loose",
+      "owner": "nobody",
+      "material": "Sailcloth",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.260902,
+        1.136,
+        6.396
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.083,
+          -0.0
+        ],
+        "size_m": [
+          0.248603,
+          0.166,
+          0.187275
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep legacy profile. Verify interior cavity before enabling liquid simulation.",
+      "grip_m": [
+        0.0,
+        0.083,
+        -0.0
+      ]
+    },
+    {
+      "id": "tea_01",
+      "node": "tea_01",
+      "asset": "decor.tea",
+      "kind": "fixture",
+      "owner": "nobody",
+      "material": "Oiled oak",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.226,
+        1.303,
+        6.396
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.002,
+          -0.0
+        ],
+        "size_m": [
+          0.154071,
+          0.004,
+          0.161276
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Full at authored level. Hide for empty without removing the vessel.",
+      "parent": "cup_01"
+    },
+    {
+      "id": "cup_02",
+      "node": "cup_02",
+      "asset": "decor.cup",
+      "kind": "loose",
+      "owner": "nobody",
+      "material": "Sailcloth",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.968902,
+        1.136,
+        6.396
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.083,
+          -0.0
+        ],
+        "size_m": [
+          0.248603,
+          0.166,
+          0.187275
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep legacy profile. Verify interior cavity before enabling liquid simulation.",
+      "grip_m": [
+        0.0,
+        0.083,
+        -0.0
+      ]
+    },
+    {
+      "id": "tea_02",
+      "node": "tea_02",
+      "asset": "decor.tea",
+      "kind": "fixture",
+      "owner": "nobody",
+      "material": "Oiled oak",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.934,
+        1.303,
+        6.396
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.002,
+          -0.0
+        ],
+        "size_m": [
+          0.154071,
+          0.004,
+          0.161276
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Full at authored level. Hide for empty without removing the vessel.",
+      "parent": "cup_02"
+    },
+    {
+      "id": "stool_01",
+      "node": "stool_01",
+      "asset": "decor.stool",
+      "kind": "furniture",
+      "owner": "nobody",
+      "material": "Marine enamel",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.666,
+        0.291,
+        6.265151
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2515,
+          -0.0
+        ],
+        "size_m": [
+          0.558,
+          0.503,
+          0.557697
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "stool_02",
+      "node": "stool_02",
+      "asset": "decor.stool",
+      "kind": "furniture",
+      "owner": "nobody",
+      "material": "Marine enamel",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.494,
+        0.291,
+        6.264999
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2515,
+          -0.0
+        ],
+        "size_m": [
+          0.557394,
+          0.503,
+          0.557394
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "hanging_01",
+      "node": "hanging_01",
+      "asset": "decor.hanging",
+      "kind": "fixture",
+      "owner": "nobody",
+      "material": "Marine enamel",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.473,
+        2.179,
+        6.873
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.274666,
+          -0.0
+        ],
+        "size_m": [
+          0.35826,
+          0.549332,
+          0.35826
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_01",
+      "node": "glow_01",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "nobody",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.473,
+        2.277948,
+        6.873
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.14501,
+          -0.0
+        ],
+        "size_m": [
+          0.274666,
+          0.29002,
+          0.274666
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "hanging_01"
+    },
+    {
+      "id": "hanging_02",
+      "node": "hanging_02",
+      "asset": "decor.hanging",
+      "kind": "fixture",
+      "owner": "nobody",
+      "material": "Marine enamel",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.84,
+        2.179,
+        6.873
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.274666,
+          -0.0
+        ],
+        "size_m": [
+          0.35826,
+          0.549332,
+          0.35826
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_02",
+      "node": "glow_02",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "nobody",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.84,
+        2.277948,
+        6.873
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.14501,
+          -0.0
+        ],
+        "size_m": [
+          0.274666,
+          0.29002,
+          0.274666
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "hanging_02"
+    },
+    {
+      "id": "hanging_03",
+      "node": "hanging_03",
+      "asset": "decor.hanging",
+      "kind": "fixture",
+      "owner": "nobody",
+      "material": "Marine enamel",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.56,
+        2.179,
+        6.873
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.274666,
+          -0.0
+        ],
+        "size_m": [
+          0.35826,
+          0.549332,
+          0.35826
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_03",
+      "node": "glow_03",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "nobody",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.56,
+        2.277948,
+        6.873
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.14501,
+          -0.0
+        ],
+        "size_m": [
+          0.274666,
+          0.29002,
+          0.274666
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "hanging_03"
+    },
+    {
+      "id": "garden_01",
+      "node": "garden_01",
+      "asset": "decor.garden",
+      "kind": "loose",
+      "owner": "nobody",
+      "material": "Limestone",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.998262,
+        0.298,
+        6.665183
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.41605,
+          -0.0
+        ],
+        "size_m": [
+          0.636512,
+          0.8321,
+          0.641851
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.41605,
+        -0.0
+      ]
+    },
+    {
+      "id": "garden_02",
+      "node": "garden_02",
+      "asset": "decor.garden",
+      "kind": "loose",
+      "owner": "nobody",
+      "material": "Limestone",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.001739,
+        0.298,
+        6.665183
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.41605,
+          -0.0
+        ],
+        "size_m": [
+          0.636512,
+          0.8321,
+          0.641851
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.41605,
+        -0.0
+      ]
+    },
+    {
+      "id": "telescope_01",
+      "node": "telescope_01",
+      "asset": "decor.telescope",
+      "kind": "loose",
+      "owner": "nobody",
+      "material": "Oiled oak",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.743725,
+        0.304496,
+        6.705634
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.799923,
+          -0.0
+        ],
+        "size_m": [
+          0.858953,
+          1.599846,
+          0.63014
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.799923,
+        -0.0
+      ]
+    }
+  ]
+}

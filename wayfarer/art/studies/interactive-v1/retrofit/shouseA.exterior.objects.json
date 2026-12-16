@@ -1,0 +1,498 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "cell": "vale",
+  "anchor": "shouseA",
+  "objects": [
+    {
+      "id": "net_01",
+      "node": "net_01",
+      "asset": "decor.net",
+      "kind": "fixture",
+      "owner": "cobb",
+      "material": "Hemp",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.407,
+        0.344868,
+        5.028751
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          1.043882,
+          -0.0
+        ],
+        "size_m": [
+          2.330733,
+          2.087763,
+          0.484703
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "trap_01",
+      "node": "trap_01",
+      "asset": "decor.trap",
+      "kind": "loose",
+      "owner": "cobb",
+      "material": "Oiled oak",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.922,
+        0.2755,
+        5.164001
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.309922,
+          -0.0
+        ],
+        "size_m": [
+          1.053,
+          0.619845,
+          1.017
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.309922,
+        -0.0
+      ]
+    },
+    {
+      "id": "trap_02",
+      "node": "trap_02",
+      "asset": "decor.trap",
+      "kind": "loose",
+      "owner": "cobb",
+      "material": "Oiled oak",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.225,
+        0.2755,
+        5.164001
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.309922,
+          -0.0
+        ],
+        "size_m": [
+          1.053,
+          0.619845,
+          1.017
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.309922,
+        -0.0
+      ]
+    },
+    {
+      "id": "buoy_01",
+      "node": "buoy_01",
+      "asset": "decor.buoy",
+      "kind": "loose",
+      "owner": "cobb",
+      "material": "Oiled oak",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.648543,
+        0.381101,
+        4.374
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.767399,
+          -0.0
+        ],
+        "size_m": [
+          0.39286,
+          1.534797,
+          0.328
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.767399,
+        -0.0
+      ]
+    },
+    {
+      "id": "buoy_02",
+      "node": "buoy_02",
+      "asset": "decor.buoy",
+      "kind": "loose",
+      "owner": "cobb",
+      "material": "Oiled oak",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.199543,
+        0.381101,
+        4.374
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.767399,
+          -0.0
+        ],
+        "size_m": [
+          0.39286,
+          1.534797,
+          0.328
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.767399,
+        -0.0
+      ]
+    },
+    {
+      "id": "buoy_03",
+      "node": "buoy_03",
+      "asset": "decor.buoy",
+      "kind": "loose",
+      "owner": "cobb",
+      "material": "Oiled oak",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.750543,
+        0.381101,
+        4.374
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.767399,
+          -0.0
+        ],
+        "size_m": [
+          0.39286,
+          1.534797,
+          0.328
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.767399,
+        -0.0
+      ]
+    },
+    {
+      "id": "buoy_04",
+      "node": "buoy_04",
+      "asset": "decor.buoy",
+      "kind": "loose",
+      "owner": "cobb",
+      "material": "Oiled oak",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.301543,
+        0.381101,
+        4.374
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.767399,
+          -0.0
+        ],
+        "size_m": [
+          0.39286,
+          1.534797,
+          0.328
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.767399,
+        -0.0
+      ]
+    },
+    {
+      "id": "coil_01",
+      "node": "coil_01",
+      "asset": "decor.coil",
+      "kind": "loose",
+      "owner": "cobb",
+      "material": "Hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.644,
+        0.282761,
+        5.680184
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.037239,
+          -0.0
+        ],
+        "size_m": [
+          0.688,
+          0.074478,
+          0.687632
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.037239,
+        -0.0
+      ]
+    },
+    {
+      "id": "coil_02",
+      "node": "coil_02",
+      "asset": "decor.coil",
+      "kind": "loose",
+      "owner": "cobb",
+      "material": "Hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.229,
+        0.335761,
+        5.680184
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.037239,
+          -0.0
+        ],
+        "size_m": [
+          0.688,
+          0.074478,
+          0.687632
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.037239,
+        -0.0
+      ]
+    },
+    {
+      "id": "coil_03",
+      "node": "coil_03",
+      "asset": "decor.coil",
+      "kind": "loose",
+      "owner": "cobb",
+      "material": "Hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.814,
+        0.388761,
+        5.680184
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.037239,
+          -0.0
+        ],
+        "size_m": [
+          0.688,
+          0.074478,
+          0.687632
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.037239,
+        -0.0
+      ]
+    },
+    {
+      "id": "bucket_01",
+      "node": "bucket_01",
+      "asset": "decor.bucket",
+      "kind": "loose",
+      "owner": "cobb",
+      "material": "Pine",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.48,
+        0.274726,
+        5.444
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.312137,
+          -0.0
+        ],
+        "size_m": [
+          0.667212,
+          0.624274,
+          0.674
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.312137,
+        -0.0
+      ]
+    }
+  ]
+}

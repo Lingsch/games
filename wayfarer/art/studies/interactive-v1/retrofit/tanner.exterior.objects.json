@@ -1,0 +1,1024 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "cell": "vale",
+  "anchor": "tanner",
+  "objects": [
+    {
+      "id": "hide_01",
+      "node": "hide_01",
+      "asset": "decor.hide",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Earth",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.799966,
+        0.468219,
+        5.847501
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          1.175482,
+          -0.0
+        ],
+        "size_m": [
+          2.249722,
+          2.350964,
+          0.162998
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        1.175482,
+        -0.0
+      ]
+    },
+    {
+      "id": "boot_01",
+      "node": "boot_01",
+      "asset": "decor.boot",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.195,
+        0.489025,
+        6.043439
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.220352,
+          -0.0
+        ],
+        "size_m": [
+          0.238678,
+          0.440705,
+          0.331239
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.220352,
+        -0.0
+      ]
+    },
+    {
+      "id": "boot_02",
+      "node": "boot_02",
+      "asset": "decor.boot",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.499,
+        0.489025,
+        6.043439
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.220352,
+          -0.0
+        ],
+        "size_m": [
+          0.238678,
+          0.440705,
+          0.331239
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.220352,
+        -0.0
+      ]
+    },
+    {
+      "id": "boot_03",
+      "node": "boot_03",
+      "asset": "decor.boot",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.093,
+        0.489025,
+        6.043439
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.220352,
+          -0.0
+        ],
+        "size_m": [
+          0.238678,
+          0.440705,
+          0.331239
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.220352,
+        -0.0
+      ]
+    },
+    {
+      "id": "boot_04",
+      "node": "boot_04",
+      "asset": "decor.boot",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.397,
+        0.489025,
+        6.043439
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.220352,
+          -0.0
+        ],
+        "size_m": [
+          0.238678,
+          0.440705,
+          0.331239
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.220352,
+        -0.0
+      ]
+    },
+    {
+      "id": "boot_05",
+      "node": "boot_05",
+      "asset": "decor.boot",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.195,
+        1.146027,
+        6.047401
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.239998,
+          -0.0
+        ],
+        "size_m": [
+          0.259958,
+          0.479997,
+          0.360771
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.239998,
+        -0.0
+      ]
+    },
+    {
+      "id": "boot_06",
+      "node": "boot_06",
+      "asset": "decor.boot",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.499,
+        1.146027,
+        6.047401
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.239998,
+          -0.0
+        ],
+        "size_m": [
+          0.259958,
+          0.479997,
+          0.360771
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.239998,
+        -0.0
+      ]
+    },
+    {
+      "id": "boot_07",
+      "node": "boot_07",
+      "asset": "decor.boot",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.093,
+        1.146027,
+        6.047401
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.239998,
+          -0.0
+        ],
+        "size_m": [
+          0.259958,
+          0.479997,
+          0.360771
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.239998,
+        -0.0
+      ]
+    },
+    {
+      "id": "boot_08",
+      "node": "boot_08",
+      "asset": "decor.boot",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.397,
+        1.146027,
+        6.047401
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.239998,
+          -0.0
+        ],
+        "size_m": [
+          0.259958,
+          0.479997,
+          0.360771
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.239998,
+        -0.0
+      ]
+    },
+    {
+      "id": "boot_09",
+      "node": "boot_09",
+      "asset": "decor.boot",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.195,
+        1.80303,
+        6.051364
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.259644,
+          -0.0
+        ],
+        "size_m": [
+          0.281238,
+          0.519288,
+          0.390303
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.259644,
+        -0.0
+      ]
+    },
+    {
+      "id": "boot_10",
+      "node": "boot_10",
+      "asset": "decor.boot",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.499,
+        1.80303,
+        6.051364
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.259644,
+          -0.0
+        ],
+        "size_m": [
+          0.281238,
+          0.519288,
+          0.390303
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.259644,
+        -0.0
+      ]
+    },
+    {
+      "id": "boot_11",
+      "node": "boot_11",
+      "asset": "decor.boot",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.093,
+        1.80303,
+        6.051364
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.259644,
+          -0.0
+        ],
+        "size_m": [
+          0.281238,
+          0.519288,
+          0.390303
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.259644,
+        -0.0
+      ]
+    },
+    {
+      "id": "boot_12",
+      "node": "boot_12",
+      "asset": "decor.boot",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.397,
+        1.80303,
+        6.051364
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.259644,
+          -0.0
+        ],
+        "size_m": [
+          0.281238,
+          0.519288,
+          0.390303
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.259644,
+        -0.0
+      ]
+    },
+    {
+      "id": "barrel_01",
+      "node": "barrel_01",
+      "asset": "decor.barrel",
+      "kind": "container",
+      "owner": "bram",
+      "material": "Pine",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.245,
+        0.133264,
+        6.647
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.273736,
+          -0.0
+        ],
+        "size_m": [
+          0.876096,
+          0.547473,
+          0.88
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "dye_01",
+      "node": "dye_01",
+      "asset": "decor.dye",
+      "kind": "fixture",
+      "owner": "bram",
+      "material": "Ox blood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.245,
+        0.684,
+        6.647
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0135,
+          -0.0
+        ],
+        "size_m": [
+          0.754,
+          0.027,
+          0.754
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Full at authored level. Hide for empty without removing the vessel.",
+      "parent": "barrel_01"
+    },
+    {
+      "id": "paddle_01",
+      "node": "paddle_01",
+      "asset": "decor.paddle",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Ash wood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.0995,
+        0.692461,
+        6.623
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.305539,
+          -0.0
+        ],
+        "size_m": [
+          0.364138,
+          0.611079,
+          0.141646
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.305539,
+        -0.0
+      ]
+    },
+    {
+      "id": "barrel_02",
+      "node": "barrel_02",
+      "asset": "decor.barrel",
+      "kind": "container",
+      "owner": "bram",
+      "material": "Pine",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.233,
+        0.133264,
+        6.647
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.273736,
+          -0.0
+        ],
+        "size_m": [
+          0.876096,
+          0.547473,
+          0.88
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "dye_02",
+      "node": "dye_02",
+      "asset": "decor.dye",
+      "kind": "fixture",
+      "owner": "bram",
+      "material": "Patina",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.233,
+        0.684,
+        6.647
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0135,
+          -0.0
+        ],
+        "size_m": [
+          0.754,
+          0.027,
+          0.754
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Full at authored level. Hide for empty without removing the vessel.",
+      "parent": "barrel_02"
+    },
+    {
+      "id": "paddle_02",
+      "node": "paddle_02",
+      "asset": "decor.paddle",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Ash wood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.0875,
+        0.692461,
+        6.623
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.305539,
+          -0.0
+        ],
+        "size_m": [
+          0.364138,
+          0.611079,
+          0.141646
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.305539,
+        -0.0
+      ]
+    },
+    {
+      "id": "roll_01",
+      "node": "roll_01",
+      "asset": "decor.roll",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Cider glass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.206,
+        0.141,
+        6.483
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.348,
+          -0.0
+        ],
+        "size_m": [
+          0.316,
+          0.696,
+          0.316
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.348,
+        -0.0
+      ]
+    },
+    {
+      "id": "roll_02",
+      "node": "roll_02",
+      "asset": "decor.roll",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Ox blood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.497,
+        0.141,
+        6.483
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.411,
+          -0.0
+        ],
+        "size_m": [
+          0.316,
+          0.822,
+          0.316
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.411,
+        -0.0
+      ]
+    },
+    {
+      "id": "roll_03",
+      "node": "roll_03",
+      "asset": "decor.roll",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Ox blood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.788,
+        0.141,
+        6.483
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.474,
+          -0.0
+        ],
+        "size_m": [
+          0.316,
+          0.948,
+          0.316
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.474,
+        -0.0
+      ]
+    },
+    {
+      "id": "garden_01",
+      "node": "garden_01",
+      "asset": "decor.garden",
+      "kind": "loose",
+      "owner": "bram",
+      "material": "Oiled oak",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.149138,
+        0.135,
+        6.528606
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.46555,
+          -0.0
+        ],
+        "size_m": [
+          0.740212,
+          0.9311,
+          0.789557
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.46555,
+        -0.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3840 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "room",
+  "cell": "in_registrar",
+  "anchor": "registrar",
+  "objects": [
+    {
+      "id": "door_01",
+      "node": "door_01",
+      "asset": "decor.door",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Guild burgundy",
+      "actions": [
+        "open"
+      ],
+      "position_m": [
+        -0.784,
+        0.0,
+        3.664269
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "hinge",
+      "bounds": {
+        "center_m": [
+          0.784,
+          1.12,
+          -0.0
+        ],
+        "size_m": [
+          1.568,
+          2.24,
+          0.285461
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "in_registrar.exit"
+      },
+      "notes": "Local +Y, 0 to +90 degrees inward. Retain the exit trigger and check the full sweep before enabling motion."
+    },
+    {
+      "id": "rug_01",
+      "node": "rug_01",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.008,
+        3.382
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          -0.0
+        ],
+        "size_m": [
+          1.979,
+          0.033,
+          1.247
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        -0.0
+      ]
+    },
+    {
+      "id": "rug_02",
+      "node": "rug_02",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.008,
+        1.323
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          -0.0
+        ],
+        "size_m": [
+          5.864,
+          0.033,
+          2.151
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        -0.0
+      ]
+    },
+    {
+      "id": "paper_01",
+      "node": "paper_01",
+      "asset": "decor.paper",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Flax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.117,
+        1.4355,
+        -3.661
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0215,
+          -0.0
+        ],
+        "size_m": [
+          0.397,
+          0.043,
+          0.355
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0215,
+        -0.0
+      ]
+    },
+    {
+      "id": "paper_02",
+      "node": "paper_02",
+      "asset": "decor.paper",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.117,
+        1.4845,
+        -3.661
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0215,
+          -0.0
+        ],
+        "size_m": [
+          0.397,
+          0.043,
+          0.355
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0215,
+        -0.0
+      ]
+    },
+    {
+      "id": "letter_01",
+      "node": "letter_01",
+      "asset": "decor.letter",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.117,
+        1.498,
+        -3.54111
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.117,
+          -0.0
+        ],
+        "size_m": [
+          0.331,
+          0.234,
+          0.056781
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.117,
+        -0.0
+      ]
+    },
+    {
+      "id": "seal_01",
+      "node": "seal_01",
+      "asset": "decor.seal",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.117,
+        1.54986,
+        -3.509
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.03614,
+          -0.0
+        ],
+        "size_m": [
+          0.076,
+          0.07228,
+          0.032
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "letter_01"
+    },
+    {
+      "id": "paper_03",
+      "node": "paper_03",
+      "asset": "decor.paper",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Flax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.117,
+        1.8905,
+        -3.661
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0215,
+          -0.0
+        ],
+        "size_m": [
+          0.397,
+          0.043,
+          0.355
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0215,
+        -0.0
+      ]
+    },
+    {
+      "id": "paper_04",
+      "node": "paper_04",
+      "asset": "decor.paper",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.117,
+        1.9395,
+        -3.661
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0215,
+          -0.0
+        ],
+        "size_m": [
+          0.397,
+          0.043,
+          0.355
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0215,
+        -0.0
+      ]
+    },
+    {
+      "id": "paper_05",
+      "node": "paper_05",
+      "asset": "decor.paper",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Flax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.117,
+        1.9885,
+        -3.661
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0215,
+          -0.0
+        ],
+        "size_m": [
+          0.397,
+          0.043,
+          0.355
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0215,
+        -0.0
+      ]
+    },
+    {
+      "id": "letter_02",
+      "node": "letter_02",
+      "asset": "decor.letter",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.117,
+        1.953,
+        -3.54111
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.117,
+          -0.0
+        ],
+        "size_m": [
+          0.331,
+          0.234,
+          0.056781
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.117,
+        -0.0
+      ]
+    },
+    {
+      "id": "seal_02",
+      "node": "seal_02",
+      "asset": "decor.seal",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.117,
+        2.00486,
+        -3.509
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.03614,
+          -0.0
+        ],
+        "size_m": [
+          0.076,
+          0.07228,
+          0.032
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "letter_02"
+    },
+    {
+      "id": "paper_06",
+      "node": "paper_06",
+      "asset": "decor.paper",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Flax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.117,
+        2.3455,
+        -3.661
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0215,
+          -0.0
+        ],
+        "size_m": [
+          0.397,
+          0.043,
+          0.355
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0215,
+        -0.0
+      ]
+    },
+    {
+      "id": "letter_03",
+      "node": "letter_03",
+      "asset": "decor.letter",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.117,
+        2.408,
+        -3.54111
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.117,
+          -0.0
+        ],
+        "size_m": [
+          0.331,
+          0.234,
+          0.056781
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.117,
+        -0.0
+      ]
+    },
+    {
+      "id": "seal_03",
+      "node": "seal_03",
+      "asset": "decor.seal",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.117,
+        2.45986,
+        -3.509
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.03614,
+          -0.0
+        ],
+        "size_m": [
+          0.076,
+          0.07228,
+          0.032
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "letter_03"
+    },
+    {
+      "id": "paper_07",
+      "node": "paper_07",
+      "asset": "decor.paper",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Flax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.617,
+        0.9805,
+        -3.661
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0215,
+          -0.0
+        ],
+        "size_m": [
+          0.397,
+          0.043,
+          0.355
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0215,
+        -0.0
+      ]
+    },
+    {
+      "id": "paper_08",
+      "node": "paper_08",
+      "asset": "decor.paper",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.617,
+        1.0295,
+        -3.661
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0215,
+          -0.0
+        ],
+        "size_m": [
+          0.397,
+          0.043,
+          0.355
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0215,
+        -0.0
+      ]
+    },
+    {
+      "id": "letter_04",
+      "node": "letter_04",
+      "asset": "decor.letter",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.617,
+        1.043,
+        -3.54111
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.117,
+          -0.0
+        ],
+        "size_m": [
+          0.331,
+          0.234,
+          0.056781
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.117,
+        -0.0
+      ]
+    },
+    {
+      "id": "seal_04",
+      "node": "seal_04",
+      "asset": "decor.seal",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.617,
+        1.09486,
+        -3.509
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.03614,
+          -0.0
+        ],
+        "size_m": [
+          0.076,
+          0.07228,
+          0.032
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "letter_04"
+    },
+    {
+      "id": "paper_09",
+      "node": "paper_09",
+      "asset": "decor.paper",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Flax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.617,
+        1.4355,
+        -3.661
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0215,
+          -0.0
+        ],
+        "size_m": [
+          0.397,
+          0.043,
+          0.355
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0215,
+        -0.0
+      ]
+    },
+    {
+      "id": "paper_10",
+      "node": "paper_10",
+      "asset": "decor.paper",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.617,
+        1.4845,
+        -3.661
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0215,
+          -0.0
+        ],
+        "size_m": [
+          0.397,
+          0.043,
+          0.355
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0215,
+        -0.0
+      ]
+    },
+    {
+      "id": "paper_11",
+      "node": "paper_11",
+      "asset": "decor.paper",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Flax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.617,
+        1.5335,
+        -3.661
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0215,
+          -0.0
+        ],
+        "size_m": [
+          0.397,
+          0.043,
+          0.355
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0215,
+        -0.0
+      ]
+    },
+    {
+      "id": "letter_05",
+      "node": "letter_05",
+      "asset": "decor.letter",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.617,
+        1.498,
+        -3.54111
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.117,
+          -0.0
+        ],
+        "size_m": [
+          0.331,
+          0.234,
+          0.056781
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.117,
+        -0.0
+      ]
+    },
+    {
+      "id": "seal_05",
+      "node": "seal_05",
+      "asset": "decor.seal",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.617,
+        1.54986,
+        -3.509
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.03614,
+          -0.0
+        ],
+        "size_m": [
+          0.076,
+          0.07228,
+          0.032
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "letter_05"
+    },
+    {
+      "id": "paper_12",
+      "node": "paper_12",
+      "asset": "decor.paper",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Flax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.617,
+        1.8905,
+        -3.661
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0215,
+          -0.0
+        ],
+        "size_m": [
+          0.397,
+          0.043,
+          0.355
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0215,
+        -0.0
+      ]
+    },
+    {
+      "id": "letter_06",
+      "node": "letter_06",
+      "asset": "decor.letter",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.617,
+        1.953,
+        -3.54111
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.117,
+          -0.0
+        ],
+        "size_m": [
+          0.331,
+          0.234,
+          0.056781
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.117,
+        -0.0
+      ]
+    },
+    {
+      "id": "seal_06",
+      "node": "seal_06",
+      "asset": "decor.seal",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.617,
+        2.00486,
+        -3.509
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.03614,
+          -0.0
+        ],
+        "size_m": [
+          0.076,
+          0.07228,
+          0.032
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "letter_06"
+    },
+    {
+      "id": "paper_13",
+      "node": "paper_13",
+      "asset": "decor.paper",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Flax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.617,
+        2.3455,
+        -3.661
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0215,
+          -0.0
+        ],
+        "size_m": [
+          0.397,
+          0.043,
+          0.355
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0215,
+        -0.0
+      ]
+    },
+    {
+      "id": "paper_14",
+      "node": "paper_14",
+      "asset": "decor.paper",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.617,
+        2.3945,
+        -3.661
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0215,
+          -0.0
+        ],
+        "size_m": [
+          0.397,
+          0.043,
+          0.355
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0215,
+        -0.0
+      ]
+    },
+    {
+      "id": "letter_07",
+      "node": "letter_07",
+      "asset": "decor.letter",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.617,
+        2.408,
+        -3.54111
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.117,
+          -0.0
+        ],
+        "size_m": [
+          0.331,
+          0.234,
+          0.056781
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.117,
+        -0.0
+      ]
+    },
+    {
+      "id": "seal_07",
+      "node": "seal_07",
+      "asset": "decor.seal",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.617,
+        2.45986,
+        -3.509
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.03614,
+          -0.0
+        ],
+        "size_m": [
+          0.076,
+          0.07228,
+          0.032
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "letter_07"
+    },
+    {
+      "id": "paper_15",
+      "node": "paper_15",
+      "asset": "decor.paper",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Flax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.117,
+        0.9805,
+        -3.661
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0215,
+          -0.0
+        ],
+        "size_m": [
+          0.397,
+          0.043,
+          0.355
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0215,
+        -0.0
+      ]
+    },
+    {
+      "id": "paper_16",
+      "node": "paper_16",
+      "asset": "decor.paper",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.117,
+        1.0295,
+        -3.661
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0215,
+          -0.0
+        ],
+        "size_m": [
+          0.397,
+          0.043,
+          0.355
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0215,
+        -0.0
+      ]
+    },
+    {
+      "id": "paper_17",
+      "node": "paper_17",
+      "asset": "decor.paper",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Flax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.117,
+        1.0785,
+        -3.661
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0215,
+          -0.0
+        ],
+        "size_m": [
+          0.397,
+          0.043,
+          0.355
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0215,
+        -0.0
+      ]
+    },
+    {
+      "id": "letter_08",
+      "node": "letter_08",
+      "asset": "decor.letter",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.117,
+        1.043,
+        -3.54111
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.117,
+          -0.0
+        ],
+        "size_m": [
+          0.331,
+          0.234,
+          0.056781
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.117,
+        -0.0
+      ]
+    },
+    {
+      "id": "seal_08",
+      "node": "seal_08",
+      "asset": "decor.seal",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.117,
+        1.09486,
+        -3.509
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.03614,
+          -0.0
+        ],
+        "size_m": [
+          0.076,
+          0.07228,
+          0.032
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "letter_08"
+    },
+    {
+      "id": "paper_18",
+      "node": "paper_18",
+      "asset": "decor.paper",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Flax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.117,
+        1.4355,
+        -3.661
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0215,
+          -0.0
+        ],
+        "size_m": [
+          0.397,
+          0.043,
+          0.355
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0215,
+        -0.0
+      ]
+    },
+    {
+      "id": "letter_09",
+      "node": "letter_09",
+      "asset": "decor.letter",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.117,
+        1.498,
+        -3.54111
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.117,
+          -0.0
+        ],
+        "size_m": [
+          0.331,
+          0.234,
+          0.056781
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.117,
+        -0.0
+      ]
+    },
+    {
+      "id": "seal_09",
+      "node": "seal_09",
+      "asset": "decor.seal",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.117,
+        1.54986,
+        -3.509
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.03614,
+          -0.0
+        ],
+        "size_m": [
+          0.076,
+          0.07228,
+          0.032
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "letter_09"
+    },
+    {
+      "id": "paper_19",
+      "node": "paper_19",
+      "asset": "decor.paper",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Flax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.117,
+        1.8905,
+        -3.661
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0215,
+          -0.0
+        ],
+        "size_m": [
+          0.397,
+          0.043,
+          0.355
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0215,
+        -0.0
+      ]
+    },
+    {
+      "id": "paper_20",
+      "node": "paper_20",
+      "asset": "decor.paper",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.117,
+        1.9395,
+        -3.661
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0215,
+          -0.0
+        ],
+        "size_m": [
+          0.397,
+          0.043,
+          0.355
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0215,
+        -0.0
+      ]
+    },
+    {
+      "id": "letter_10",
+      "node": "letter_10",
+      "asset": "decor.letter",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.117,
+        1.953,
+        -3.54111
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.117,
+          -0.0
+        ],
+        "size_m": [
+          0.331,
+          0.234,
+          0.056781
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.117,
+        -0.0
+      ]
+    },
+    {
+      "id": "seal_10",
+      "node": "seal_10",
+      "asset": "decor.seal",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.117,
+        2.00486,
+        -3.509
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.03614,
+          -0.0
+        ],
+        "size_m": [
+          0.076,
+          0.07228,
+          0.032
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "letter_10"
+    },
+    {
+      "id": "paper_21",
+      "node": "paper_21",
+      "asset": "decor.paper",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Flax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.617,
+        0.9805,
+        -3.661
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0215,
+          -0.0
+        ],
+        "size_m": [
+          0.397,
+          0.043,
+          0.355
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0215,
+        -0.0
+      ]
+    },
+    {
+      "id": "letter_11",
+      "node": "letter_11",
+      "asset": "decor.letter",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.617,
+        1.043,
+        -3.54111
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.117,
+          -0.0
+        ],
+        "size_m": [
+          0.331,
+          0.234,
+          0.056781
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.117,
+        -0.0
+      ]
+    },
+    {
+      "id": "seal_11",
+      "node": "seal_11",
+      "asset": "decor.seal",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.617,
+        1.09486,
+        -3.509
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.03614,
+          -0.0
+        ],
+        "size_m": [
+          0.076,
+          0.07228,
+          0.032
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "letter_11"
+    },
+    {
+      "id": "paper_22",
+      "node": "paper_22",
+      "asset": "decor.paper",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Flax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.617,
+        1.4355,
+        -3.661
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0215,
+          -0.0
+        ],
+        "size_m": [
+          0.397,
+          0.043,
+          0.355
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0215,
+        -0.0
+      ]
+    },
+    {
+      "id": "paper_23",
+      "node": "paper_23",
+      "asset": "decor.paper",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.617,
+        1.4845,
+        -3.661
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0215,
+          -0.0
+        ],
+        "size_m": [
+          0.397,
+          0.043,
+          0.355
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0215,
+        -0.0
+      ]
+    },
+    {
+      "id": "letter_12",
+      "node": "letter_12",
+      "asset": "decor.letter",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.617,
+        1.498,
+        -3.54111
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.117,
+          -0.0
+        ],
+        "size_m": [
+          0.331,
+          0.234,
+          0.056781
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.117,
+        -0.0
+      ]
+    },
+    {
+      "id": "seal_12",
+      "node": "seal_12",
+      "asset": "decor.seal",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.617,
+        1.54986,
+        -3.509
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.03614,
+          -0.0
+        ],
+        "size_m": [
+          0.076,
+          0.07228,
+          0.032
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "letter_12"
+    },
+    {
+      "id": "paper_24",
+      "node": "paper_24",
+      "asset": "decor.paper",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Flax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.617,
+        2.3455,
+        -3.661
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0215,
+          -0.0
+        ],
+        "size_m": [
+          0.397,
+          0.043,
+          0.355
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0215,
+        -0.0
+      ]
+    },
+    {
+      "id": "letter_13",
+      "node": "letter_13",
+      "asset": "decor.letter",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.617,
+        2.408,
+        -3.54111
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.117,
+          -0.0
+        ],
+        "size_m": [
+          0.331,
+          0.234,
+          0.056781
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.117,
+        -0.0
+      ]
+    },
+    {
+      "id": "seal_13",
+      "node": "seal_13",
+      "asset": "decor.seal",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.617,
+        2.45986,
+        -3.509
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.03614,
+          -0.0
+        ],
+        "size_m": [
+          0.076,
+          0.07228,
+          0.032
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "letter_13"
+    },
+    {
+      "id": "paper_25",
+      "node": "paper_25",
+      "asset": "decor.paper",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Flax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.117,
+        0.9805,
+        -3.661
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0215,
+          -0.0
+        ],
+        "size_m": [
+          0.397,
+          0.043,
+          0.355
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0215,
+        -0.0
+      ]
+    },
+    {
+      "id": "paper_26",
+      "node": "paper_26",
+      "asset": "decor.paper",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.117,
+        1.0295,
+        -3.661
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0215,
+          -0.0
+        ],
+        "size_m": [
+          0.397,
+          0.043,
+          0.355
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0215,
+        -0.0
+      ]
+    },
+    {
+      "id": "letter_14",
+      "node": "letter_14",
+      "asset": "decor.letter",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.117,
+        1.043,
+        -3.54111
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.117,
+          -0.0
+        ],
+        "size_m": [
+          0.331,
+          0.234,
+          0.056781
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.117,
+        -0.0
+      ]
+    },
+    {
+      "id": "seal_14",
+      "node": "seal_14",
+      "asset": "decor.seal",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.117,
+        1.09486,
+        -3.509
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.03614,
+          -0.0
+        ],
+        "size_m": [
+          0.076,
+          0.07228,
+          0.032
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "letter_14"
+    },
+    {
+      "id": "paper_27",
+      "node": "paper_27",
+      "asset": "decor.paper",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Flax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.117,
+        1.8905,
+        -3.661
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0215,
+          -0.0
+        ],
+        "size_m": [
+          0.397,
+          0.043,
+          0.355
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0215,
+        -0.0
+      ]
+    },
+    {
+      "id": "letter_15",
+      "node": "letter_15",
+      "asset": "decor.letter",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.117,
+        1.953,
+        -3.54111
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.117,
+          -0.0
+        ],
+        "size_m": [
+          0.331,
+          0.234,
+          0.056781
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.117,
+        -0.0
+      ]
+    },
+    {
+      "id": "seal_15",
+      "node": "seal_15",
+      "asset": "decor.seal",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.117,
+        2.00486,
+        -3.509
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.03614,
+          -0.0
+        ],
+        "size_m": [
+          0.076,
+          0.07228,
+          0.032
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "letter_15"
+    },
+    {
+      "id": "paper_28",
+      "node": "paper_28",
+      "asset": "decor.paper",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Flax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.117,
+        2.3455,
+        -3.661
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0215,
+          -0.0
+        ],
+        "size_m": [
+          0.397,
+          0.043,
+          0.355
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0215,
+        -0.0
+      ]
+    },
+    {
+      "id": "paper_29",
+      "node": "paper_29",
+      "asset": "decor.paper",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.117,
+        2.3945,
+        -3.661
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0215,
+          -0.0
+        ],
+        "size_m": [
+          0.397,
+          0.043,
+          0.355
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0215,
+        -0.0
+      ]
+    },
+    {
+      "id": "letter_16",
+      "node": "letter_16",
+      "asset": "decor.letter",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.117,
+        2.408,
+        -3.54111
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.117,
+          -0.0
+        ],
+        "size_m": [
+          0.331,
+          0.234,
+          0.056781
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.117,
+        -0.0
+      ]
+    },
+    {
+      "id": "seal_16",
+      "node": "seal_16",
+      "asset": "decor.seal",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.117,
+        2.45986,
+        -3.509
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.03614,
+          -0.0
+        ],
+        "size_m": [
+          0.076,
+          0.07228,
+          0.032
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "letter_16"
+    },
+    {
+      "id": "paper_30",
+      "node": "paper_30",
+      "asset": "decor.paper",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Flax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.617,
+        1.4355,
+        -3.661
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0215,
+          -0.0
+        ],
+        "size_m": [
+          0.397,
+          0.043,
+          0.355
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0215,
+        -0.0
+      ]
+    },
+    {
+      "id": "letter_17",
+      "node": "letter_17",
+      "asset": "decor.letter",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.617,
+        1.498,
+        -3.54111
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.117,
+          -0.0
+        ],
+        "size_m": [
+          0.331,
+          0.234,
+          0.056781
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.117,
+        -0.0
+      ]
+    },
+    {
+      "id": "seal_17",
+      "node": "seal_17",
+      "asset": "decor.seal",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.617,
+        1.54986,
+        -3.509
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.03614,
+          -0.0
+        ],
+        "size_m": [
+          0.076,
+          0.07228,
+          0.032
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "letter_17"
+    },
+    {
+      "id": "paper_31",
+      "node": "paper_31",
+      "asset": "decor.paper",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Flax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.617,
+        1.8905,
+        -3.661
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0215,
+          -0.0
+        ],
+        "size_m": [
+          0.397,
+          0.043,
+          0.355
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0215,
+        -0.0
+      ]
+    },
+    {
+      "id": "paper_32",
+      "node": "paper_32",
+      "asset": "decor.paper",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.617,
+        1.9395,
+        -3.661
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0215,
+          -0.0
+        ],
+        "size_m": [
+          0.397,
+          0.043,
+          0.355
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0215,
+        -0.0
+      ]
+    },
+    {
+      "id": "letter_18",
+      "node": "letter_18",
+      "asset": "decor.letter",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.617,
+        1.953,
+        -3.54111
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.117,
+          -0.0
+        ],
+        "size_m": [
+          0.331,
+          0.234,
+          0.056781
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.117,
+        -0.0
+      ]
+    },
+    {
+      "id": "seal_18",
+      "node": "seal_18",
+      "asset": "decor.seal",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.617,
+        2.00486,
+        -3.509
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.03614,
+          -0.0
+        ],
+        "size_m": [
+          0.076,
+          0.07228,
+          0.032
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "letter_18"
+    },
+    {
+      "id": "paper_33",
+      "node": "paper_33",
+      "asset": "decor.paper",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Flax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.617,
+        2.3455,
+        -3.661
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0215,
+          -0.0
+        ],
+        "size_m": [
+          0.397,
+          0.043,
+          0.355
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0215,
+        -0.0
+      ]
+    },
+    {
+      "id": "paper_34",
+      "node": "paper_34",
+      "asset": "decor.paper",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.617,
+        2.3945,
+        -3.661
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0215,
+          -0.0
+        ],
+        "size_m": [
+          0.397,
+          0.043,
+          0.355
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0215,
+        -0.0
+      ]
+    },
+    {
+      "id": "paper_35",
+      "node": "paper_35",
+      "asset": "decor.paper",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Flax",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.617,
+        2.4435,
+        -3.661
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0215,
+          -0.0
+        ],
+        "size_m": [
+          0.397,
+          0.043,
+          0.355
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0215,
+        -0.0
+      ]
+    },
+    {
+      "id": "letter_19",
+      "node": "letter_19",
+      "asset": "decor.letter",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.617,
+        2.408,
+        -3.54111
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.117,
+          -0.0
+        ],
+        "size_m": [
+          0.331,
+          0.234,
+          0.056781
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.117,
+        -0.0
+      ]
+    },
+    {
+      "id": "seal_19",
+      "node": "seal_19",
+      "asset": "decor.seal",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Guild wax",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.617,
+        2.45986,
+        -3.509
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.03614,
+          -0.0
+        ],
+        "size_m": [
+          0.076,
+          0.07228,
+          0.032
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "letter_19"
+    },
+    {
+      "id": "book_01",
+      "node": "book_01",
+      "asset": "decor.book",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.43,
+        0.8455,
+        -1.001
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0715,
+          -0.0
+        ],
+        "size_m": [
+          0.304,
+          0.143,
+          0.401
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0715,
+        -0.0
+      ]
+    },
+    {
+      "id": "book_02",
+      "node": "book_02",
+      "asset": "decor.book",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.43,
+        0.9895,
+        -1.001
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0715,
+          -0.0
+        ],
+        "size_m": [
+          0.304,
+          0.143,
+          0.401
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0715,
+        -0.0
+      ]
+    },
+    {
+      "id": "book_03",
+      "node": "book_03",
+      "asset": "decor.book",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.43,
+        1.1335,
+        -1.001
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0715,
+          -0.0
+        ],
+        "size_m": [
+          0.304,
+          0.143,
+          0.401
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0715,
+        -0.0
+      ]
+    },
+    {
+      "id": "book_04",
+      "node": "book_04",
+      "asset": "decor.book",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.77,
+        0.8455,
+        -1.001
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0715,
+          -0.0
+        ],
+        "size_m": [
+          0.304,
+          0.143,
+          0.401
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0715,
+        -0.0
+      ]
+    },
+    {
+      "id": "book_05",
+      "node": "book_05",
+      "asset": "decor.book",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.77,
+        0.9895,
+        -1.001
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0715,
+          -0.0
+        ],
+        "size_m": [
+          0.304,
+          0.143,
+          0.401
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0715,
+        -0.0
+      ]
+    },
+    {
+      "id": "book_06",
+      "node": "book_06",
+      "asset": "decor.book",
+      "kind": "loose",
+      "owner": "tally",
+      "material": "Laid paper",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.77,
+        1.1335,
+        -1.001
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0715,
+          -0.0
+        ],
+        "size_m": [
+          0.304,
+          0.143,
+          0.401
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0715,
+        -0.0
+      ]
+    },
+    {
+      "id": "lantern_01",
+      "node": "lantern_01",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.897,
+        2.281,
+        -3.212
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          -0.0
+        ],
+        "size_m": [
+          0.3683,
+          0.65,
+          0.3683
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_01",
+      "node": "glow_01",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.897,
+        2.364,
+        -3.212
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.29986,
+          0.31,
+          0.29986
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_01"
+    },
+    {
+      "id": "lantern_02",
+      "node": "lantern_02",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.369,
+        2.281,
+        -3.212
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          -0.0
+        ],
+        "size_m": [
+          0.3683,
+          0.65,
+          0.3683
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_02",
+      "node": "glow_02",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.369,
+        2.364,
+        -3.212
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.29986,
+          0.31,
+          0.29986
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_02"
+    },
+    {
+      "id": "lantern_03",
+      "node": "lantern_03",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.681,
+        2.281,
+        -3.212
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          -0.0
+        ],
+        "size_m": [
+          0.3683,
+          0.65,
+          0.3683
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_03",
+      "node": "glow_03",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "tally",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.681,
+        2.364,
+        -3.212
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.29986,
+          0.31,
+          0.29986
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_03"
+    }
+  ]
+}

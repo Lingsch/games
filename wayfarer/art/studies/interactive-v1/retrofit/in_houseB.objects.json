@@ -1,0 +1,1404 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "room",
+  "cell": "in_houseB",
+  "anchor": "houseB",
+  "objects": [
+    {
+      "id": "door_01",
+      "node": "door_01",
+      "asset": "decor.door",
+      "kind": "fixture",
+      "owner": "mtallow",
+      "material": "Blue enamel",
+      "actions": [
+        "open"
+      ],
+      "position_m": [
+        -0.784,
+        0.0,
+        3.164269
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "hinge",
+      "bounds": {
+        "center_m": [
+          0.784,
+          1.12,
+          -0.0
+        ],
+        "size_m": [
+          1.568,
+          2.24,
+          0.285461
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "in_houseB.exit"
+      },
+      "notes": "Local +Y, 0 to +90 degrees inward. Retain the exit trigger and check the full sweep before enabling motion."
+    },
+    {
+      "id": "rug_01",
+      "node": "rug_01",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "mtallow",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.008,
+        2.882
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          -0.0
+        ],
+        "size_m": [
+          1.979,
+          0.033,
+          1.247
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        -0.0
+      ]
+    },
+    {
+      "id": "rug_02",
+      "node": "rug_02",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "mtallow",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.409,
+        0.008,
+        0.418
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          -0.0
+        ],
+        "size_m": [
+          3.424,
+          0.033,
+          1.911
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        -0.0
+      ]
+    },
+    {
+      "id": "rug_03",
+      "node": "rug_03",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "mtallow",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.01,
+        0.008,
+        -1.517
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          -0.0
+        ],
+        "size_m": [
+          0.972,
+          0.033,
+          2.847
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        -0.0
+      ]
+    },
+    {
+      "id": "lantern_01",
+      "node": "lantern_01",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "mtallow",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.505,
+        2.165,
+        -2.904
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          -0.0
+        ],
+        "size_m": [
+          0.34798,
+          0.65,
+          0.34798
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_01",
+      "node": "glow_01",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "mtallow",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.505,
+        2.248,
+        -2.904
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.283316,
+          0.31,
+          0.283316
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_01"
+    },
+    {
+      "id": "lantern_02",
+      "node": "lantern_02",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "mtallow",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.505,
+        2.165,
+        -2.904
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          -0.0
+        ],
+        "size_m": [
+          0.34798,
+          0.65,
+          0.34798
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_02",
+      "node": "glow_02",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "mtallow",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.505,
+        2.248,
+        -2.904
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.283316,
+          0.31,
+          0.283316
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_02"
+    },
+    {
+      "id": "saucer_01",
+      "node": "saucer_01",
+      "asset": "decor.saucer",
+      "kind": "loose",
+      "owner": "mtallow",
+      "material": "Antique gilt",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.825,
+        1.586,
+        -2.511
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.018,
+          -0.0
+        ],
+        "size_m": [
+          0.174,
+          0.036,
+          0.174
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.018,
+        -0.0
+      ]
+    },
+    {
+      "id": "candle_01",
+      "node": "candle_01",
+      "asset": "decor.candle",
+      "kind": "loose",
+      "owner": "mtallow",
+      "material": "Bone",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.825,
+        1.622,
+        -2.511
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0775,
+          -0.0
+        ],
+        "size_m": [
+          0.108,
+          0.155,
+          0.108
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0775,
+        -0.0
+      ],
+      "support": "saucer_01"
+    },
+    {
+      "id": "flame_01",
+      "node": "flame_01",
+      "asset": "decor.flame",
+      "kind": "fixture",
+      "owner": "mtallow",
+      "material": "Honey glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -0.825,
+        1.760034,
+        -2.511
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.070966,
+          -0.0
+        ],
+        "size_m": [
+          0.066,
+          0.141933,
+          0.057158
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "candle_01"
+    },
+    {
+      "id": "saucer_02",
+      "node": "saucer_02",
+      "asset": "decor.saucer",
+      "kind": "loose",
+      "owner": "mtallow",
+      "material": "Antique gilt",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.55,
+        1.586,
+        -2.511
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.018,
+          -0.0
+        ],
+        "size_m": [
+          0.174,
+          0.036,
+          0.174
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.018,
+        -0.0
+      ]
+    },
+    {
+      "id": "candle_02",
+      "node": "candle_02",
+      "asset": "decor.candle",
+      "kind": "loose",
+      "owner": "mtallow",
+      "material": "Bone",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.55,
+        1.622,
+        -2.511
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1185,
+          -0.0
+        ],
+        "size_m": [
+          0.108,
+          0.237,
+          0.108
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1185,
+        -0.0
+      ],
+      "support": "saucer_02"
+    },
+    {
+      "id": "flame_02",
+      "node": "flame_02",
+      "asset": "decor.flame",
+      "kind": "fixture",
+      "owner": "mtallow",
+      "material": "Honey glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -0.55,
+        1.842034,
+        -2.511
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.070966,
+          -0.0
+        ],
+        "size_m": [
+          0.066,
+          0.141933,
+          0.057158
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "candle_02"
+    },
+    {
+      "id": "saucer_03",
+      "node": "saucer_03",
+      "asset": "decor.saucer",
+      "kind": "loose",
+      "owner": "mtallow",
+      "material": "Antique gilt",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.275,
+        1.586,
+        -2.511
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.018,
+          -0.0
+        ],
+        "size_m": [
+          0.174,
+          0.036,
+          0.174
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.018,
+        -0.0
+      ]
+    },
+    {
+      "id": "candle_03",
+      "node": "candle_03",
+      "asset": "decor.candle",
+      "kind": "loose",
+      "owner": "mtallow",
+      "material": "Bone",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.275,
+        1.622,
+        -2.511
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1595,
+          -0.0
+        ],
+        "size_m": [
+          0.108,
+          0.319,
+          0.108
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1595,
+        -0.0
+      ],
+      "support": "saucer_03"
+    },
+    {
+      "id": "flame_03",
+      "node": "flame_03",
+      "asset": "decor.flame",
+      "kind": "fixture",
+      "owner": "mtallow",
+      "material": "Honey glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -0.275,
+        1.924034,
+        -2.511
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.070966,
+          -0.0
+        ],
+        "size_m": [
+          0.066,
+          0.141933,
+          0.057158
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "candle_03"
+    },
+    {
+      "id": "saucer_04",
+      "node": "saucer_04",
+      "asset": "decor.saucer",
+      "kind": "loose",
+      "owner": "mtallow",
+      "material": "Antique gilt",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        1.586,
+        -2.511
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.018,
+          -0.0
+        ],
+        "size_m": [
+          0.174,
+          0.036,
+          0.174
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.018,
+        -0.0
+      ]
+    },
+    {
+      "id": "candle_04",
+      "node": "candle_04",
+      "asset": "decor.candle",
+      "kind": "loose",
+      "owner": "mtallow",
+      "material": "Bone",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        1.622,
+        -2.511
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0775,
+          -0.0
+        ],
+        "size_m": [
+          0.108,
+          0.155,
+          0.108
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0775,
+        -0.0
+      ],
+      "support": "saucer_04"
+    },
+    {
+      "id": "flame_04",
+      "node": "flame_04",
+      "asset": "decor.flame",
+      "kind": "fixture",
+      "owner": "mtallow",
+      "material": "Honey glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        1.760034,
+        -2.511
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.070966,
+          -0.0
+        ],
+        "size_m": [
+          0.066,
+          0.141933,
+          0.057158
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "candle_04"
+    },
+    {
+      "id": "saucer_05",
+      "node": "saucer_05",
+      "asset": "decor.saucer",
+      "kind": "loose",
+      "owner": "mtallow",
+      "material": "Antique gilt",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.275,
+        1.586,
+        -2.511
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.018,
+          -0.0
+        ],
+        "size_m": [
+          0.174,
+          0.036,
+          0.174
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.018,
+        -0.0
+      ]
+    },
+    {
+      "id": "candle_05",
+      "node": "candle_05",
+      "asset": "decor.candle",
+      "kind": "loose",
+      "owner": "mtallow",
+      "material": "Bone",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.275,
+        1.622,
+        -2.511
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1185,
+          -0.0
+        ],
+        "size_m": [
+          0.108,
+          0.237,
+          0.108
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1185,
+        -0.0
+      ],
+      "support": "saucer_05"
+    },
+    {
+      "id": "flame_05",
+      "node": "flame_05",
+      "asset": "decor.flame",
+      "kind": "fixture",
+      "owner": "mtallow",
+      "material": "Honey glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.275,
+        1.842034,
+        -2.511
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.070966,
+          -0.0
+        ],
+        "size_m": [
+          0.066,
+          0.141933,
+          0.057158
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "candle_05"
+    },
+    {
+      "id": "saucer_06",
+      "node": "saucer_06",
+      "asset": "decor.saucer",
+      "kind": "loose",
+      "owner": "mtallow",
+      "material": "Antique gilt",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.55,
+        1.586,
+        -2.511
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.018,
+          -0.0
+        ],
+        "size_m": [
+          0.174,
+          0.036,
+          0.174
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.018,
+        -0.0
+      ]
+    },
+    {
+      "id": "candle_06",
+      "node": "candle_06",
+      "asset": "decor.candle",
+      "kind": "loose",
+      "owner": "mtallow",
+      "material": "Bone",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.55,
+        1.622,
+        -2.511
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1595,
+          -0.0
+        ],
+        "size_m": [
+          0.108,
+          0.319,
+          0.108
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1595,
+        -0.0
+      ],
+      "support": "saucer_06"
+    },
+    {
+      "id": "flame_06",
+      "node": "flame_06",
+      "asset": "decor.flame",
+      "kind": "fixture",
+      "owner": "mtallow",
+      "material": "Honey glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.55,
+        1.924034,
+        -2.511
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.070966,
+          -0.0
+        ],
+        "size_m": [
+          0.066,
+          0.141933,
+          0.057158
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "candle_06"
+    },
+    {
+      "id": "saucer_07",
+      "node": "saucer_07",
+      "asset": "decor.saucer",
+      "kind": "loose",
+      "owner": "mtallow",
+      "material": "Antique gilt",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.825,
+        1.586,
+        -2.511
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.018,
+          -0.0
+        ],
+        "size_m": [
+          0.174,
+          0.036,
+          0.174
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.018,
+        -0.0
+      ]
+    },
+    {
+      "id": "candle_07",
+      "node": "candle_07",
+      "asset": "decor.candle",
+      "kind": "loose",
+      "owner": "mtallow",
+      "material": "Bone",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.825,
+        1.622,
+        -2.511
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0775,
+          -0.0
+        ],
+        "size_m": [
+          0.108,
+          0.155,
+          0.108
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0775,
+        -0.0
+      ],
+      "support": "saucer_07"
+    },
+    {
+      "id": "flame_07",
+      "node": "flame_07",
+      "asset": "decor.flame",
+      "kind": "fixture",
+      "owner": "mtallow",
+      "material": "Honey glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.825,
+        1.760034,
+        -2.511
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.070966,
+          -0.0
+        ],
+        "size_m": [
+          0.066,
+          0.141933,
+          0.057158
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "candle_07"
+    },
+    {
+      "id": "urn_01",
+      "node": "urn_01",
+      "asset": "decor.urn",
+      "kind": "loose",
+      "owner": "mtallow",
+      "material": "Marine enamel",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.879,
+        2.395,
+        -3.141
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.125,
+          -0.0
+        ],
+        "size_m": [
+          0.208,
+          0.25,
+          0.208
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.125,
+        -0.0
+      ]
+    },
+    {
+      "id": "urn_02",
+      "node": "urn_02",
+      "asset": "decor.urn",
+      "kind": "loose",
+      "owner": "mtallow",
+      "material": "Sea glass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.619,
+        2.395,
+        -3.141
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1575,
+          -0.0
+        ],
+        "size_m": [
+          0.208,
+          0.315,
+          0.208
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1575,
+        -0.0
+      ]
+    },
+    {
+      "id": "urn_03",
+      "node": "urn_03",
+      "asset": "decor.urn",
+      "kind": "loose",
+      "owner": "mtallow",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.359,
+        2.395,
+        -3.141
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.125,
+          -0.0
+        ],
+        "size_m": [
+          0.208,
+          0.25,
+          0.208
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.125,
+        -0.0
+      ]
+    }
+  ]
+}

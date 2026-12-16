@@ -1,0 +1,618 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "cell": "vale",
+  "anchor": "sforge",
+  "objects": [
+    {
+      "id": "fire_01",
+      "node": "fire_01",
+      "asset": "decor.fire",
+      "kind": "fixture",
+      "owner": "gorm",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.97,
+        1.3425,
+        5.8675
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.364596,
+          -0.0
+        ],
+        "size_m": [
+          1.196,
+          0.729193,
+          0.943
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal."
+    },
+    {
+      "id": "anvil_01",
+      "node": "anvil_01",
+      "asset": "decor.anvil",
+      "kind": "fixture",
+      "owner": "gorm",
+      "material": "Pine",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.977638,
+        0.111977,
+        5.757639
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.650761,
+          -0.0
+        ],
+        "size_m": [
+          1.419724,
+          1.301523,
+          0.926074
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "horseshoe_01",
+      "node": "horseshoe_01",
+      "asset": "decor.horseshoe",
+      "kind": "loose",
+      "owner": "gorm",
+      "material": "Blued iron",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.48,
+        1.713627,
+        5.131848
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.223355,
+          -0.0
+        ],
+        "size_m": [
+          0.407456,
+          0.446711,
+          0.097304
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.223355,
+        -0.0
+      ]
+    },
+    {
+      "id": "horseshoe_02",
+      "node": "horseshoe_02",
+      "asset": "decor.horseshoe",
+      "kind": "loose",
+      "owner": "gorm",
+      "material": "Blued iron",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.948,
+        1.713627,
+        5.131848
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.223355,
+          -0.0
+        ],
+        "size_m": [
+          0.407456,
+          0.446711,
+          0.097304
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.223355,
+        -0.0
+      ]
+    },
+    {
+      "id": "horseshoe_03",
+      "node": "horseshoe_03",
+      "asset": "decor.horseshoe",
+      "kind": "loose",
+      "owner": "gorm",
+      "material": "Blued iron",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.416,
+        1.713627,
+        5.131848
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.223355,
+          -0.0
+        ],
+        "size_m": [
+          0.407456,
+          0.446711,
+          0.097304
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.223355,
+        -0.0
+      ]
+    },
+    {
+      "id": "horseshoe_04",
+      "node": "horseshoe_04",
+      "asset": "decor.horseshoe",
+      "kind": "loose",
+      "owner": "gorm",
+      "material": "Blued iron",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.884,
+        1.713627,
+        5.131848
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.223355,
+          -0.0
+        ],
+        "size_m": [
+          0.407456,
+          0.446711,
+          0.097304
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.223355,
+        -0.0
+      ]
+    },
+    {
+      "id": "barrel_01",
+      "node": "barrel_01",
+      "asset": "decor.barrel",
+      "kind": "container",
+      "owner": "gorm",
+      "material": "Pine",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.397,
+        0.110787,
+        5.841
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.436713,
+          -0.0
+        ],
+        "size_m": [
+          0.967356,
+          0.873425,
+          0.97
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "water_01",
+      "node": "water_01",
+      "asset": "decor.water",
+      "kind": "fixture",
+      "owner": "gorm",
+      "material": "Patina",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.397,
+        0.987,
+        5.841
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.008,
+          -0.0
+        ],
+        "size_m": [
+          0.818,
+          0.016,
+          0.818
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Full at authored level. Hide for empty without removing the vessel.",
+      "parent": "barrel_01"
+    },
+    {
+      "id": "log_01",
+      "node": "log_01",
+      "asset": "decor.log",
+      "kind": "loose",
+      "owner": "gorm",
+      "material": "Oiled oak",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.398679,
+        0.125853,
+        5.80725
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.120147,
+          -0.0
+        ],
+        "size_m": [
+          0.236643,
+          0.240293,
+          1.3945
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.120147,
+        -0.0
+      ]
+    },
+    {
+      "id": "log_02",
+      "node": "log_02",
+      "asset": "decor.log",
+      "kind": "loose",
+      "owner": "gorm",
+      "material": "Oiled oak",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.644679,
+        0.125853,
+        5.80725
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.120147,
+          -0.0
+        ],
+        "size_m": [
+          0.236643,
+          0.240293,
+          1.3945
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.120147,
+        -0.0
+      ]
+    },
+    {
+      "id": "log_03",
+      "node": "log_03",
+      "asset": "decor.log",
+      "kind": "loose",
+      "owner": "gorm",
+      "material": "Oiled oak",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.890679,
+        0.125853,
+        5.80725
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.120147,
+          -0.0
+        ],
+        "size_m": [
+          0.236643,
+          0.240293,
+          1.3945
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.120147,
+        -0.0
+      ]
+    },
+    {
+      "id": "log_04",
+      "node": "log_04",
+      "asset": "decor.log",
+      "kind": "loose",
+      "owner": "gorm",
+      "material": "Oiled oak",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.521679,
+        0.336853,
+        5.80725
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.120147,
+          -0.0
+        ],
+        "size_m": [
+          0.236643,
+          0.240293,
+          1.3945
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.120147,
+        -0.0
+      ]
+    },
+    {
+      "id": "log_05",
+      "node": "log_05",
+      "asset": "decor.log",
+      "kind": "loose",
+      "owner": "gorm",
+      "material": "Oiled oak",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.767679,
+        0.336853,
+        5.80725
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.120147,
+          -0.0
+        ],
+        "size_m": [
+          0.236643,
+          0.240293,
+          1.3945
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.120147,
+        -0.0
+      ]
+    },
+    {
+      "id": "log_06",
+      "node": "log_06",
+      "asset": "decor.log",
+      "kind": "loose",
+      "owner": "gorm",
+      "material": "Oiled oak",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.644679,
+        0.547853,
+        5.80725
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.120147,
+          -0.0
+        ],
+        "size_m": [
+          0.236643,
+          0.240293,
+          1.3945
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.120147,
+        -0.0
+      ]
+    }
+  ]
+}

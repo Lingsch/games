@@ -1,0 +1,1089 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "cell": "vale",
+  "anchor": "inn",
+  "objects": [
+    {
+      "id": "table_01",
+      "node": "table_01",
+      "asset": "decor.table",
+      "kind": "furniture",
+      "owner": "marta",
+      "material": "Walnut",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.36,
+        0.119,
+        6.88
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.4295,
+          -0.0
+        ],
+        "size_m": [
+          3.49,
+          0.859,
+          0.841
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "cup_01",
+      "node": "cup_01",
+      "asset": "decor.cup",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.744978,
+        0.983,
+        6.988834
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1155,
+          -0.0
+        ],
+        "size_m": [
+          0.296853,
+          0.231,
+          0.203668
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep legacy profile. Verify interior cavity before enabling liquid simulation.",
+      "grip_m": [
+        0.0,
+        0.1155,
+        -0.0
+      ]
+    },
+    {
+      "id": "cider_01",
+      "node": "cider_01",
+      "asset": "decor.cider",
+      "kind": "fixture",
+      "owner": "marta",
+      "material": "Cider glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.79,
+        1.209,
+        6.989256
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0065,
+          -0.0
+        ],
+        "size_m": [
+          0.179235,
+          0.013,
+          0.176512
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Full at authored level. Hide for empty without removing the vessel.",
+      "parent": "cup_01"
+    },
+    {
+      "id": "cup_02",
+      "node": "cup_02",
+      "asset": "decor.cup",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.284978,
+        0.983,
+        6.988834
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1155,
+          -0.0
+        ],
+        "size_m": [
+          0.296853,
+          0.231,
+          0.203668
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep legacy profile. Verify interior cavity before enabling liquid simulation.",
+      "grip_m": [
+        0.0,
+        0.1155,
+        -0.0
+      ]
+    },
+    {
+      "id": "cider_02",
+      "node": "cider_02",
+      "asset": "decor.cider",
+      "kind": "fixture",
+      "owner": "marta",
+      "material": "Cider glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.33,
+        1.209,
+        6.989256
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0065,
+          -0.0
+        ],
+        "size_m": [
+          0.179235,
+          0.013,
+          0.176512
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Full at authored level. Hide for empty without removing the vessel.",
+      "parent": "cup_02"
+    },
+    {
+      "id": "cup_03",
+      "node": "cup_03",
+      "asset": "decor.cup",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.824978,
+        0.983,
+        6.988834
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1155,
+          -0.0
+        ],
+        "size_m": [
+          0.296853,
+          0.231,
+          0.203668
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep legacy profile. Verify interior cavity before enabling liquid simulation.",
+      "grip_m": [
+        0.0,
+        0.1155,
+        -0.0
+      ]
+    },
+    {
+      "id": "cider_03",
+      "node": "cider_03",
+      "asset": "decor.cider",
+      "kind": "fixture",
+      "owner": "marta",
+      "material": "Cider glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.87,
+        1.209,
+        6.989256
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0065,
+          -0.0
+        ],
+        "size_m": [
+          0.179235,
+          0.013,
+          0.176512
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Full at authored level. Hide for empty without removing the vessel.",
+      "parent": "cup_03"
+    },
+    {
+      "id": "pitcher_01",
+      "node": "pitcher_01",
+      "asset": "decor.pitcher",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Patina",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.298061,
+        0.983,
+        6.83
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2325,
+          -0.0
+        ],
+        "size_m": [
+          0.419878,
+          0.465,
+          0.336
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep legacy profile. Verify interior cavity before enabling liquid simulation.",
+      "grip_m": [
+        0.0,
+        0.2325,
+        -0.0
+      ]
+    },
+    {
+      "id": "loaf_01",
+      "node": "loaf_01",
+      "asset": "decor.loaf",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Bread crust",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -4.53,
+        0.969049,
+        6.802
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102951,
+          -0.0
+        ],
+        "size_m": [
+          0.454768,
+          0.205902,
+          0.21347
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.102951,
+        -0.0
+      ]
+    },
+    {
+      "id": "loaf_02",
+      "node": "loaf_02",
+      "asset": "decor.loaf",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Bread crust",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -4.53,
+        0.969049,
+        7.042
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.102951,
+          -0.0
+        ],
+        "size_m": [
+          0.454768,
+          0.205902,
+          0.213471
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.102951,
+        -0.0
+      ]
+    },
+    {
+      "id": "barrel_01",
+      "node": "barrel_01",
+      "asset": "decor.barrel",
+      "kind": "container",
+      "owner": "marta",
+      "material": "Pine",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.16,
+        0.132913,
+        6.79
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.491087,
+          -0.0
+        ],
+        "size_m": [
+          0.97344,
+          0.982174,
+          0.976
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "barrel_02",
+      "node": "barrel_02",
+      "asset": "decor.barrel",
+      "kind": "container",
+      "owner": "marta",
+      "material": "Pine",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.21,
+        0.132948,
+        6.67
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.536052,
+          -0.0
+        ],
+        "size_m": [
+          1.028196,
+          1.072104,
+          1.03
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "barrel_03",
+      "node": "barrel_03",
+      "asset": "decor.barrel",
+      "kind": "container",
+      "owner": "marta",
+      "material": "Pine",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.85,
+        0.13264,
+        7.483
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.31536,
+          -0.0
+        ],
+        "size_m": [
+          0.784836,
+          0.630721,
+          0.79
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "cat_01",
+      "node": "cat_01",
+      "asset": "decor.cat",
+      "kind": "fixture",
+      "owner": "marta",
+      "material": "Dusk indigo",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.098041,
+        1.187532,
+        6.731837
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.346633,
+          -0.0
+        ],
+        "size_m": [
+          1.026078,
+          0.693265,
+          0.454926
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "cat_02",
+      "node": "cat_02",
+      "asset": "decor.cat",
+      "kind": "fixture",
+      "owner": "marta",
+      "material": "Cider glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.035031,
+        1.10702,
+        6.776995
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.263069,
+          -0.0
+        ],
+        "size_m": [
+          0.77872,
+          0.526139,
+          0.34851
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "garden_01",
+      "node": "garden_01",
+      "asset": "decor.garden",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Verdigris",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -5.306945,
+        0.131,
+        7.340866
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.54755,
+          -0.0
+        ],
+        "size_m": [
+          0.977779,
+          1.0951,
+          1.127939
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.54755,
+        -0.0
+      ]
+    },
+    {
+      "id": "lantern_01",
+      "node": "lantern_01",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "marta",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -5.31,
+        3.009,
+        6.39
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.359799,
+          -0.0
+        ],
+        "size_m": [
+          0.381,
+          0.719599,
+          0.381
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_01",
+      "node": "glow_01",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "marta",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -5.31,
+        3.092,
+        6.39
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.3102,
+          0.31,
+          0.3102
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_01"
+    },
+    {
+      "id": "garden_02",
+      "node": "garden_02",
+      "asset": "decor.garden",
+      "kind": "loose",
+      "owner": "marta",
+      "material": "Verdigris",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        5.313055,
+        0.131,
+        7.340866
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.54755,
+          -0.0
+        ],
+        "size_m": [
+          0.977779,
+          1.0951,
+          1.127939
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.54755,
+        -0.0
+      ]
+    },
+    {
+      "id": "lantern_02",
+      "node": "lantern_02",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "marta",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        5.31,
+        3.009,
+        6.39
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.359799,
+          -0.0
+        ],
+        "size_m": [
+          0.381,
+          0.719599,
+          0.381
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_02",
+      "node": "glow_02",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "marta",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        5.31,
+        3.092,
+        6.39
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.3102,
+          0.31,
+          0.3102
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_02"
+    },
+    {
+      "id": "lantern_03",
+      "node": "lantern_03",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "marta",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.46,
+        2.289,
+        6.771375
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.359799,
+          -0.0
+        ],
+        "size_m": [
+          0.51,
+          0.719599,
+          0.50925
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_03",
+      "node": "glow_03",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "marta",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.46,
+        2.372,
+        6.771
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.388784,
+          0.31,
+          0.388784
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_03"
+    },
+    {
+      "id": "lantern_04",
+      "node": "lantern_04",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "marta",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.46,
+        2.289,
+        6.771375
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.359799,
+          -0.0
+        ],
+        "size_m": [
+          0.51,
+          0.719599,
+          0.50925
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_04",
+      "node": "glow_04",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "marta",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.46,
+        2.372,
+        6.771
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.388784,
+          0.31,
+          0.388784
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_04"
+    },
+    {
+      "id": "chalkboard_01",
+      "node": "chalkboard_01",
+      "asset": "decor.chalkboard",
+      "kind": "fixture",
+      "owner": "marta",
+      "material": "Dusk indigo",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        4.258,
+        0.118,
+        7.285202
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.682,
+          -0.0
+        ],
+        "size_m": [
+          1.038,
+          1.364,
+          0.274404
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    }
+  ]
+}

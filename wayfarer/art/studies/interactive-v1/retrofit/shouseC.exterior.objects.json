@@ -1,0 +1,774 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "cell": "vale",
+  "anchor": "shouseC",
+  "objects": [
+    {
+      "id": "tray_01",
+      "node": "tray_01",
+      "asset": "decor.tray",
+      "kind": "loose",
+      "owner": "dunstan",
+      "material": "Granite 978182",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.867,
+        0.119,
+        5.099
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.18825,
+          -0.0
+        ],
+        "size_m": [
+          1.219,
+          0.3765,
+          1.379
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Pick bounds only. Use open base and side proxies for contents.",
+      "grip_m": [
+        0.0,
+        0.18825,
+        -0.0
+      ]
+    },
+    {
+      "id": "brine_01",
+      "node": "brine_01",
+      "asset": "decor.brine",
+      "kind": "fixture",
+      "owner": "dunstan",
+      "material": "Sea glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.867,
+        0.383,
+        5.099
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.024,
+          -0.0
+        ],
+        "size_m": [
+          1.116,
+          0.048,
+          1.217
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Full at authored level. Hide for empty without removing the vessel.",
+      "parent": "tray_01"
+    },
+    {
+      "id": "tray_02",
+      "node": "tray_02",
+      "asset": "decor.tray",
+      "kind": "loose",
+      "owner": "dunstan",
+      "material": "Granite 978182",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.121,
+        0.119,
+        5.099
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.18825,
+          -0.0
+        ],
+        "size_m": [
+          1.219,
+          0.3765,
+          1.379
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Pick bounds only. Use open base and side proxies for contents.",
+      "grip_m": [
+        0.0,
+        0.18825,
+        -0.0
+      ]
+    },
+    {
+      "id": "brine_02",
+      "node": "brine_02",
+      "asset": "decor.brine",
+      "kind": "fixture",
+      "owner": "dunstan",
+      "material": "Font water",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.121,
+        0.383,
+        5.099
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.024,
+          -0.0
+        ],
+        "size_m": [
+          1.116,
+          0.048,
+          1.217
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Full at authored level. Hide for empty without removing the vessel.",
+      "parent": "tray_02"
+    },
+    {
+      "id": "tray_03",
+      "node": "tray_03",
+      "asset": "decor.tray",
+      "kind": "loose",
+      "owner": "dunstan",
+      "material": "Granite 978182",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.867,
+        0.119,
+        5.099
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.18825,
+          -0.0
+        ],
+        "size_m": [
+          1.219,
+          0.3765,
+          1.379
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Pick bounds only. Use open base and side proxies for contents.",
+      "grip_m": [
+        0.0,
+        0.18825,
+        -0.0
+      ]
+    },
+    {
+      "id": "brine_03",
+      "node": "brine_03",
+      "asset": "decor.brine",
+      "kind": "fixture",
+      "owner": "dunstan",
+      "material": "Sea glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.867,
+        0.383,
+        5.099
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.024,
+          -0.0
+        ],
+        "size_m": [
+          1.116,
+          0.048,
+          1.217
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Full at authored level. Hide for empty without removing the vessel.",
+      "parent": "tray_03"
+    },
+    {
+      "id": "tray_04",
+      "node": "tray_04",
+      "asset": "decor.tray",
+      "kind": "loose",
+      "owner": "dunstan",
+      "material": "Granite 978182",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.121,
+        0.119,
+        5.099
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.18825,
+          -0.0
+        ],
+        "size_m": [
+          1.219,
+          0.3765,
+          1.379
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Pick bounds only. Use open base and side proxies for contents.",
+      "grip_m": [
+        0.0,
+        0.18825,
+        -0.0
+      ]
+    },
+    {
+      "id": "brine_04",
+      "node": "brine_04",
+      "asset": "decor.brine",
+      "kind": "fixture",
+      "owner": "dunstan",
+      "material": "Font water",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.121,
+        0.383,
+        5.099
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.024,
+          -0.0
+        ],
+        "size_m": [
+          1.116,
+          0.048,
+          1.217
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Full at authored level. Hide for empty without removing the vessel.",
+      "parent": "tray_04"
+    },
+    {
+      "id": "salt_01",
+      "node": "salt_01",
+      "asset": "decor.salt",
+      "kind": "fixture",
+      "owner": "dunstan",
+      "material": "Glacier",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.975126,
+        0.426,
+        5.07056
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.344105,
+          -0.0
+        ],
+        "size_m": [
+          0.972437,
+          0.68821,
+          0.920317
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Full at authored level. Hide for empty without removing the vessel.",
+      "support": "tray_03"
+    },
+    {
+      "id": "salt_02",
+      "node": "salt_02",
+      "asset": "decor.salt",
+      "kind": "fixture",
+      "owner": "dunstan",
+      "material": "Glacier",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.207126,
+        0.426,
+        5.07056
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.344105,
+          -0.0
+        ],
+        "size_m": [
+          0.972437,
+          0.68821,
+          0.920317
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Full at authored level. Hide for empty without removing the vessel.",
+      "support": "tray_04"
+    },
+    {
+      "id": "ripple_01",
+      "node": "ripple_01",
+      "asset": "decor.ripple",
+      "kind": "fixture",
+      "owner": "dunstan",
+      "material": "Sailcloth",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.16,
+        0.428206,
+        5.167033
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.007794,
+          -0.0
+        ],
+        "size_m": [
+          0.583713,
+          0.015588,
+          0.587934
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "brine_02"
+    },
+    {
+      "id": "ripple_02",
+      "node": "ripple_02",
+      "asset": "decor.ripple",
+      "kind": "fixture",
+      "owner": "dunstan",
+      "material": "Sailcloth",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.922,
+        0.428206,
+        5.167033
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.007794,
+          -0.0
+        ],
+        "size_m": [
+          0.583713,
+          0.015588,
+          0.587934
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "brine_01"
+    },
+    {
+      "id": "jar_01",
+      "node": "jar_01",
+      "asset": "decor.jar",
+      "kind": "loose",
+      "owner": "dunstan",
+      "material": "Firebrick",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.273,
+        0.128,
+        4.566
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.473,
+          -0.0
+        ],
+        "size_m": [
+          0.584,
+          0.946,
+          0.584
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.473,
+        -0.0
+      ]
+    },
+    {
+      "id": "cover_01",
+      "node": "cover_01",
+      "asset": "decor.cover",
+      "kind": "fixture",
+      "owner": "dunstan",
+      "material": "Sailcloth",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        4.273,
+        1.043,
+        4.566
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.083,
+          -0.0
+        ],
+        "size_m": [
+          0.676,
+          0.166,
+          0.688
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "jar_01"
+    },
+    {
+      "id": "jar_02",
+      "node": "jar_02",
+      "asset": "decor.jar",
+      "kind": "loose",
+      "owner": "dunstan",
+      "material": "Marine enamel",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.697393,
+        0.128,
+        5.095
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.258349,
+          -0.0
+        ],
+        "size_m": [
+          0.584,
+          0.516698,
+          0.584
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.258349,
+        -0.0
+      ]
+    },
+    {
+      "id": "cover_02",
+      "node": "cover_02",
+      "asset": "decor.cover",
+      "kind": "fixture",
+      "owner": "dunstan",
+      "material": "Sailcloth",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.697392,
+        0.613698,
+        5.095
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.083,
+          -0.0
+        ],
+        "size_m": [
+          0.676,
+          0.166,
+          0.688
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "jar_02"
+    },
+    {
+      "id": "jar_03",
+      "node": "jar_03",
+      "asset": "decor.jar",
+      "kind": "loose",
+      "owner": "dunstan",
+      "material": "Firebrick",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.960504,
+        0.128,
+        5.624
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.471607,
+          -0.0
+        ],
+        "size_m": [
+          0.584,
+          0.943213,
+          0.584
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.471607,
+        -0.0
+      ]
+    },
+    {
+      "id": "cover_03",
+      "node": "cover_03",
+      "asset": "decor.cover",
+      "kind": "fixture",
+      "owner": "dunstan",
+      "material": "Sailcloth",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.960503,
+        1.040213,
+        5.624
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.083,
+          -0.0
+        ],
+        "size_m": [
+          0.676,
+          0.166,
+          0.688
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "jar_03"
+    }
+  ]
+}

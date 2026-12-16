@@ -1,0 +1,1205 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "room",
+  "cell": "in_wenlock",
+  "anchor": "wenlock",
+  "objects": [
+    {
+      "id": "door_01",
+      "node": "door_01",
+      "asset": "decor.door",
+      "kind": "fixture",
+      "owner": "wenlock",
+      "material": "Registry blue",
+      "actions": [
+        "open"
+      ],
+      "position_m": [
+        -0.784,
+        0.0,
+        3.164269
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "hinge",
+      "bounds": {
+        "center_m": [
+          0.784,
+          1.12,
+          -0.0
+        ],
+        "size_m": [
+          1.568,
+          2.24,
+          0.285461
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "in_wenlock.exit"
+      },
+      "notes": "Local +Y, 0 to +90 degrees inward. Retain the exit trigger and check the full sweep before enabling motion."
+    },
+    {
+      "id": "rug_01",
+      "node": "rug_01",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "wenlock",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.008,
+        2.882
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          -0.0
+        ],
+        "size_m": [
+          1.979,
+          0.033,
+          1.247
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        -0.0
+      ]
+    },
+    {
+      "id": "rug_02",
+      "node": "rug_02",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "wenlock",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.409,
+        0.008,
+        0.418
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          -0.0
+        ],
+        "size_m": [
+          3.424,
+          0.033,
+          1.911
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        -0.0
+      ]
+    },
+    {
+      "id": "rug_03",
+      "node": "rug_03",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "wenlock",
+      "material": "Walnut",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.01,
+        0.008,
+        -1.517
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          -0.0
+        ],
+        "size_m": [
+          0.972,
+          0.033,
+          2.847
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        -0.0
+      ]
+    },
+    {
+      "id": "lantern_01",
+      "node": "lantern_01",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "wenlock",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.505,
+        2.165,
+        -2.904
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          -0.0
+        ],
+        "size_m": [
+          0.34798,
+          0.65,
+          0.34798
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_01",
+      "node": "glow_01",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "wenlock",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.505,
+        2.248,
+        -2.904
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.283316,
+          0.31,
+          0.283316
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_01"
+    },
+    {
+      "id": "lantern_02",
+      "node": "lantern_02",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "wenlock",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.505,
+        2.165,
+        -2.904
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          -0.0
+        ],
+        "size_m": [
+          0.34798,
+          0.65,
+          0.34798
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_02",
+      "node": "glow_02",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "wenlock",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.505,
+        2.248,
+        -2.904
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.283316,
+          0.31,
+          0.283316
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_02"
+    },
+    {
+      "id": "lantern_03",
+      "node": "lantern_03",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "wenlock",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.647,
+        2.104,
+        -3.014
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          -0.0
+        ],
+        "size_m": [
+          0.23114,
+          0.65,
+          0.23114
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_03",
+      "node": "glow_03",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "wenlock",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.647,
+        2.187,
+        -3.014
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.188188,
+          0.31,
+          0.188188
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_03"
+    },
+    {
+      "id": "lantern_04",
+      "node": "lantern_04",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "wenlock",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.295,
+        2.104,
+        -3.014
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          -0.0
+        ],
+        "size_m": [
+          0.2794,
+          0.65,
+          0.2794
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_04",
+      "node": "glow_04",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "wenlock",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.295,
+        2.187,
+        -3.014
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.22748,
+          0.31,
+          0.22748
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_04"
+    },
+    {
+      "id": "lantern_05",
+      "node": "lantern_05",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "wenlock",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.943,
+        2.104,
+        -3.014
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          -0.0
+        ],
+        "size_m": [
+          0.32766,
+          0.65,
+          0.32766
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_05",
+      "node": "glow_05",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "wenlock",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.943,
+        2.187,
+        -3.014
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.266772,
+          0.31,
+          0.266772
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_05"
+    },
+    {
+      "id": "lantern_06",
+      "node": "lantern_06",
+      "asset": "decor.lantern",
+      "kind": "fixture",
+      "owner": "wenlock",
+      "material": "Blued iron",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.591,
+        2.104,
+        -3.014
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          -0.0
+        ],
+        "size_m": [
+          0.37592,
+          0.65,
+          0.37592
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "glow_06",
+      "node": "glow_06",
+      "asset": "decor.glow",
+      "kind": "fixture",
+      "owner": "wenlock",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.591,
+        2.187,
+        -3.014
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          -0.0
+        ],
+        "size_m": [
+          0.306064,
+          0.31,
+          0.306064
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "lantern_06"
+    },
+    {
+      "id": "bottle_01",
+      "node": "bottle_01",
+      "asset": "decor.bottle",
+      "kind": "loose",
+      "owner": "wenlock",
+      "material": "Kingfisher",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.515,
+        2.098,
+        -3.132
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.204864,
+          -0.0
+        ],
+        "size_m": [
+          0.196328,
+          0.409728,
+          0.196328
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep legacy profile. Verify interior cavity before enabling liquid simulation.",
+      "grip_m": [
+        0.0,
+        0.204864,
+        -0.0
+      ]
+    },
+    {
+      "id": "cork_01",
+      "node": "cork_01",
+      "asset": "decor.cork",
+      "kind": "loose",
+      "owner": "wenlock",
+      "material": "Hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.515,
+        2.50346,
+        -3.132
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.025074,
+          -0.0
+        ],
+        "size_m": [
+          0.068288,
+          0.050149,
+          0.068288
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.025074,
+        -0.0
+      ],
+      "parent": "bottle_01"
+    },
+    {
+      "id": "bottle_02",
+      "node": "bottle_02",
+      "asset": "decor.bottle",
+      "kind": "loose",
+      "owner": "wenlock",
+      "material": "Cider glass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.875,
+        2.098,
+        -3.132
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.204864,
+          -0.0
+        ],
+        "size_m": [
+          0.196328,
+          0.409728,
+          0.196328
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep legacy profile. Verify interior cavity before enabling liquid simulation.",
+      "grip_m": [
+        0.0,
+        0.204864,
+        -0.0
+      ]
+    },
+    {
+      "id": "cork_02",
+      "node": "cork_02",
+      "asset": "decor.cork",
+      "kind": "loose",
+      "owner": "wenlock",
+      "material": "Hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.875,
+        2.50346,
+        -3.132
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.025074,
+          -0.0
+        ],
+        "size_m": [
+          0.068288,
+          0.050149,
+          0.068288
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.025074,
+        -0.0
+      ],
+      "parent": "bottle_02"
+    },
+    {
+      "id": "bottle_03",
+      "node": "bottle_03",
+      "asset": "decor.bottle",
+      "kind": "loose",
+      "owner": "wenlock",
+      "material": "Evergreen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.235,
+        2.098,
+        -3.132
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.204864,
+          -0.0
+        ],
+        "size_m": [
+          0.196328,
+          0.409728,
+          0.196328
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep legacy profile. Verify interior cavity before enabling liquid simulation.",
+      "grip_m": [
+        0.0,
+        0.204864,
+        -0.0
+      ]
+    },
+    {
+      "id": "cork_03",
+      "node": "cork_03",
+      "asset": "decor.cork",
+      "kind": "loose",
+      "owner": "wenlock",
+      "material": "Hemp",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.235,
+        2.50346,
+        -3.132
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.025074,
+          -0.0
+        ],
+        "size_m": [
+          0.068288,
+          0.050149,
+          0.068288
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.025074,
+        -0.0
+      ],
+      "parent": "bottle_03"
+    },
+    {
+      "id": "saucer_01",
+      "node": "saucer_01",
+      "asset": "decor.saucer",
+      "kind": "loose",
+      "owner": "wenlock",
+      "material": "Antique gilt",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.878,
+        1.592,
+        -2.481
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.018,
+          -0.0
+        ],
+        "size_m": [
+          0.174,
+          0.036,
+          0.174
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.018,
+        -0.0
+      ]
+    },
+    {
+      "id": "candle_01",
+      "node": "candle_01",
+      "asset": "decor.candle",
+      "kind": "loose",
+      "owner": "wenlock",
+      "material": "Bone",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -0.878,
+        1.628,
+        -2.481
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1285,
+          -0.0
+        ],
+        "size_m": [
+          0.108,
+          0.257,
+          0.108
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1285,
+        -0.0
+      ],
+      "support": "saucer_01"
+    },
+    {
+      "id": "flame_01",
+      "node": "flame_01",
+      "asset": "decor.flame",
+      "kind": "fixture",
+      "owner": "wenlock",
+      "material": "Honey glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -0.878,
+        1.868034,
+        -2.481
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.070966,
+          -0.0
+        ],
+        "size_m": [
+          0.066,
+          0.141933,
+          0.057158
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "candle_01"
+    },
+    {
+      "id": "saucer_02",
+      "node": "saucer_02",
+      "asset": "decor.saucer",
+      "kind": "loose",
+      "owner": "wenlock",
+      "material": "Antique gilt",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.878,
+        1.592,
+        -2.481
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.018,
+          -0.0
+        ],
+        "size_m": [
+          0.174,
+          0.036,
+          0.174
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.018,
+        -0.0
+      ]
+    },
+    {
+      "id": "candle_02",
+      "node": "candle_02",
+      "asset": "decor.candle",
+      "kind": "loose",
+      "owner": "wenlock",
+      "material": "Bone",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.878,
+        1.628,
+        -2.481
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1285,
+          -0.0
+        ],
+        "size_m": [
+          0.108,
+          0.257,
+          0.108
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1285,
+        -0.0
+      ],
+      "support": "saucer_02"
+    },
+    {
+      "id": "flame_02",
+      "node": "flame_02",
+      "asset": "decor.flame",
+      "kind": "fixture",
+      "owner": "wenlock",
+      "material": "Honey glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        0.878,
+        1.868034,
+        -2.481
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.070966,
+          -0.0
+        ],
+        "size_m": [
+          0.066,
+          0.141933,
+          0.057158
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "candle_02"
+    }
+  ]
+}

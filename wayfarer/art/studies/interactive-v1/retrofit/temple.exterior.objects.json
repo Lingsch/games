@@ -1,0 +1,2109 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "cell": "vale",
+  "anchor": "temple",
+  "objects": [
+    {
+      "id": "stand_01",
+      "node": "stand_01",
+      "asset": "decor.stand",
+      "kind": "fixture",
+      "owner": "maren",
+      "material": "Granite 564c5f",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.63,
+        0.139,
+        9.066999
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.8775,
+          -0.0
+        ],
+        "size_m": [
+          1.14,
+          1.755,
+          1.14
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "stand_02",
+      "node": "stand_02",
+      "asset": "decor.stand",
+      "kind": "fixture",
+      "owner": "maren",
+      "material": "Granite 564c5f",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.4,
+        0.139,
+        9.066999
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.8775,
+          -0.0
+        ],
+        "size_m": [
+          1.14,
+          1.755,
+          1.14
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "stand_03",
+      "node": "stand_03",
+      "asset": "decor.stand",
+      "kind": "fixture",
+      "owner": "maren",
+      "material": "Granite 564c5f",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.4,
+        0.139,
+        9.066999
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.8775,
+          -0.0
+        ],
+        "size_m": [
+          1.14,
+          1.755,
+          1.14
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "stand_04",
+      "node": "stand_04",
+      "asset": "decor.stand",
+      "kind": "fixture",
+      "owner": "maren",
+      "material": "Granite 564c5f",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.63,
+        0.139,
+        9.066999
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.8775,
+          -0.0
+        ],
+        "size_m": [
+          1.14,
+          1.755,
+          1.14
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "reliquary_01",
+      "node": "reliquary_01",
+      "asset": "decor.reliquary",
+      "kind": "loose",
+      "owner": "maren",
+      "material": "Antique gilt",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.63,
+        1.546848,
+        9.104
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.643186,
+          -0.0
+        ],
+        "size_m": [
+          0.78444,
+          1.286372,
+          0.64
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.643186,
+        -0.0
+      ]
+    },
+    {
+      "id": "reliquary_02",
+      "node": "reliquary_02",
+      "asset": "decor.reliquary",
+      "kind": "loose",
+      "owner": "maren",
+      "material": "Antique gilt",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.4,
+        1.546848,
+        9.104
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.643186,
+          -0.0
+        ],
+        "size_m": [
+          0.78444,
+          1.286372,
+          0.64
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.643186,
+        -0.0
+      ]
+    },
+    {
+      "id": "reliquary_03",
+      "node": "reliquary_03",
+      "asset": "decor.reliquary",
+      "kind": "loose",
+      "owner": "maren",
+      "material": "Antique gilt",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.4,
+        1.546848,
+        9.104
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.643186,
+          -0.0
+        ],
+        "size_m": [
+          0.78444,
+          1.286372,
+          0.64
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.643186,
+        -0.0
+      ]
+    },
+    {
+      "id": "reliquary_04",
+      "node": "reliquary_04",
+      "asset": "decor.reliquary",
+      "kind": "loose",
+      "owner": "maren",
+      "material": "Antique gilt",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.63,
+        1.546848,
+        9.104
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.643186,
+          -0.0
+        ],
+        "size_m": [
+          0.78444,
+          1.286372,
+          0.64
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.643186,
+        -0.0
+      ]
+    },
+    {
+      "id": "candle_01",
+      "node": "candle_01",
+      "asset": "decor.candle",
+      "kind": "loose",
+      "owner": "maren",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.76,
+        0.169,
+        9.732
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1145,
+          -0.0
+        ],
+        "size_m": [
+          0.174,
+          0.229,
+          0.174001
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1145,
+        -0.0
+      ],
+      "support": "saucer_01"
+    },
+    {
+      "id": "flame_01",
+      "node": "flame_01",
+      "asset": "decor.flame",
+      "kind": "fixture",
+      "owner": "maren",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.76,
+        0.327041,
+        9.732
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.086959,
+          -0.0
+        ],
+        "size_m": [
+          0.078072,
+          0.173917,
+          0.067613
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "candle_01"
+    },
+    {
+      "id": "saucer_01",
+      "node": "saucer_01",
+      "asset": "decor.saucer",
+      "kind": "loose",
+      "owner": "maren",
+      "material": "Polished brass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.76,
+        0.156,
+        9.732
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.031,
+          -0.0
+        ],
+        "size_m": [
+          0.266296,
+          0.062,
+          0.28
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.031,
+        -0.0
+      ]
+    },
+    {
+      "id": "candle_02",
+      "node": "candle_02",
+      "asset": "decor.candle",
+      "kind": "loose",
+      "owner": "maren",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.267,
+        0.169,
+        9.732
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1725,
+          -0.0
+        ],
+        "size_m": [
+          0.174,
+          0.345,
+          0.174001
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1725,
+        -0.0
+      ],
+      "support": "saucer_02"
+    },
+    {
+      "id": "flame_02",
+      "node": "flame_02",
+      "asset": "decor.flame",
+      "kind": "fixture",
+      "owner": "maren",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.267,
+        0.443041,
+        9.732
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.086959,
+          -0.0
+        ],
+        "size_m": [
+          0.078072,
+          0.173917,
+          0.067613
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "candle_02"
+    },
+    {
+      "id": "saucer_02",
+      "node": "saucer_02",
+      "asset": "decor.saucer",
+      "kind": "loose",
+      "owner": "maren",
+      "material": "Polished brass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.267,
+        0.156,
+        9.732
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.031,
+          -0.0
+        ],
+        "size_m": [
+          0.266296,
+          0.062,
+          0.28
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.031,
+        -0.0
+      ]
+    },
+    {
+      "id": "candle_03",
+      "node": "candle_03",
+      "asset": "decor.candle",
+      "kind": "loose",
+      "owner": "maren",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.774,
+        0.169,
+        9.732
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2305,
+          -0.0
+        ],
+        "size_m": [
+          0.174,
+          0.461,
+          0.174001
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2305,
+        -0.0
+      ],
+      "support": "saucer_03"
+    },
+    {
+      "id": "flame_03",
+      "node": "flame_03",
+      "asset": "decor.flame",
+      "kind": "fixture",
+      "owner": "maren",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.774,
+        0.559041,
+        9.732
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.086959,
+          -0.0
+        ],
+        "size_m": [
+          0.078072,
+          0.173918,
+          0.067613
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "candle_03"
+    },
+    {
+      "id": "saucer_03",
+      "node": "saucer_03",
+      "asset": "decor.saucer",
+      "kind": "loose",
+      "owner": "maren",
+      "material": "Polished brass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.774,
+        0.156,
+        9.732
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.031,
+          -0.0
+        ],
+        "size_m": [
+          0.266296,
+          0.062,
+          0.28
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.031,
+        -0.0
+      ]
+    },
+    {
+      "id": "candle_04",
+      "node": "candle_04",
+      "asset": "decor.candle",
+      "kind": "loose",
+      "owner": "maren",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.281,
+        0.169,
+        9.732
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1145,
+          -0.0
+        ],
+        "size_m": [
+          0.174,
+          0.229,
+          0.174001
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1145,
+        -0.0
+      ],
+      "support": "saucer_04"
+    },
+    {
+      "id": "flame_04",
+      "node": "flame_04",
+      "asset": "decor.flame",
+      "kind": "fixture",
+      "owner": "maren",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.281,
+        0.327041,
+        9.732
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.086959,
+          -0.0
+        ],
+        "size_m": [
+          0.078072,
+          0.173917,
+          0.067613
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "candle_04"
+    },
+    {
+      "id": "saucer_04",
+      "node": "saucer_04",
+      "asset": "decor.saucer",
+      "kind": "loose",
+      "owner": "maren",
+      "material": "Polished brass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.281,
+        0.156,
+        9.732
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.031,
+          -0.0
+        ],
+        "size_m": [
+          0.266296,
+          0.062,
+          0.28
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.031,
+        -0.0
+      ]
+    },
+    {
+      "id": "candle_05",
+      "node": "candle_05",
+      "asset": "decor.candle",
+      "kind": "loose",
+      "owner": "maren",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.788,
+        0.169,
+        9.732
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1725,
+          -0.0
+        ],
+        "size_m": [
+          0.174,
+          0.345,
+          0.174001
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1725,
+        -0.0
+      ],
+      "support": "saucer_05"
+    },
+    {
+      "id": "flame_05",
+      "node": "flame_05",
+      "asset": "decor.flame",
+      "kind": "fixture",
+      "owner": "maren",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.788,
+        0.443041,
+        9.732
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.086959,
+          -0.0
+        ],
+        "size_m": [
+          0.078072,
+          0.173917,
+          0.067613
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "candle_05"
+    },
+    {
+      "id": "saucer_05",
+      "node": "saucer_05",
+      "asset": "decor.saucer",
+      "kind": "loose",
+      "owner": "maren",
+      "material": "Polished brass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -3.788,
+        0.156,
+        9.732
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.031,
+          -0.0
+        ],
+        "size_m": [
+          0.266296,
+          0.062,
+          0.28
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.031,
+        -0.0
+      ]
+    },
+    {
+      "id": "candle_06",
+      "node": "candle_06",
+      "asset": "decor.candle",
+      "kind": "loose",
+      "owner": "maren",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -4.295,
+        0.169,
+        9.732
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2305,
+          -0.0
+        ],
+        "size_m": [
+          0.174,
+          0.461,
+          0.174001
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2305,
+        -0.0
+      ],
+      "support": "saucer_06"
+    },
+    {
+      "id": "flame_06",
+      "node": "flame_06",
+      "asset": "decor.flame",
+      "kind": "fixture",
+      "owner": "maren",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -4.295,
+        0.559041,
+        9.732
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.086959,
+          -0.0
+        ],
+        "size_m": [
+          0.078072,
+          0.173918,
+          0.067613
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "candle_06"
+    },
+    {
+      "id": "saucer_06",
+      "node": "saucer_06",
+      "asset": "decor.saucer",
+      "kind": "loose",
+      "owner": "maren",
+      "material": "Polished brass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -4.295,
+        0.156,
+        9.732
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.031,
+          -0.0
+        ],
+        "size_m": [
+          0.266295,
+          0.062,
+          0.28
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.031,
+        -0.0
+      ]
+    },
+    {
+      "id": "candle_07",
+      "node": "candle_07",
+      "asset": "decor.candle",
+      "kind": "loose",
+      "owner": "maren",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.76,
+        0.169,
+        9.732
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1145,
+          -0.0
+        ],
+        "size_m": [
+          0.174,
+          0.229,
+          0.174001
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1145,
+        -0.0
+      ],
+      "support": "saucer_07"
+    },
+    {
+      "id": "flame_07",
+      "node": "flame_07",
+      "asset": "decor.flame",
+      "kind": "fixture",
+      "owner": "maren",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.76,
+        0.327041,
+        9.732
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.086959,
+          -0.0
+        ],
+        "size_m": [
+          0.078072,
+          0.173917,
+          0.067613
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "candle_07"
+    },
+    {
+      "id": "saucer_07",
+      "node": "saucer_07",
+      "asset": "decor.saucer",
+      "kind": "loose",
+      "owner": "maren",
+      "material": "Polished brass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.76,
+        0.156,
+        9.732
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.031,
+          -0.0
+        ],
+        "size_m": [
+          0.266296,
+          0.062,
+          0.28
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.031,
+        -0.0
+      ]
+    },
+    {
+      "id": "candle_08",
+      "node": "candle_08",
+      "asset": "decor.candle",
+      "kind": "loose",
+      "owner": "maren",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.267,
+        0.169,
+        9.732
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1725,
+          -0.0
+        ],
+        "size_m": [
+          0.174,
+          0.345,
+          0.174001
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1725,
+        -0.0
+      ],
+      "support": "saucer_08"
+    },
+    {
+      "id": "flame_08",
+      "node": "flame_08",
+      "asset": "decor.flame",
+      "kind": "fixture",
+      "owner": "maren",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.267,
+        0.443041,
+        9.732
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.086959,
+          -0.0
+        ],
+        "size_m": [
+          0.078072,
+          0.173917,
+          0.067613
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "candle_08"
+    },
+    {
+      "id": "saucer_08",
+      "node": "saucer_08",
+      "asset": "decor.saucer",
+      "kind": "loose",
+      "owner": "maren",
+      "material": "Polished brass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.267,
+        0.156,
+        9.732
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.031,
+          -0.0
+        ],
+        "size_m": [
+          0.266296,
+          0.062,
+          0.28
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.031,
+        -0.0
+      ]
+    },
+    {
+      "id": "candle_09",
+      "node": "candle_09",
+      "asset": "decor.candle",
+      "kind": "loose",
+      "owner": "maren",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.774,
+        0.169,
+        9.732
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2305,
+          -0.0
+        ],
+        "size_m": [
+          0.174,
+          0.461,
+          0.174001
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2305,
+        -0.0
+      ],
+      "support": "saucer_09"
+    },
+    {
+      "id": "flame_09",
+      "node": "flame_09",
+      "asset": "decor.flame",
+      "kind": "fixture",
+      "owner": "maren",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.774,
+        0.559041,
+        9.732
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.086959,
+          -0.0
+        ],
+        "size_m": [
+          0.078072,
+          0.173918,
+          0.067613
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "candle_09"
+    },
+    {
+      "id": "saucer_09",
+      "node": "saucer_09",
+      "asset": "decor.saucer",
+      "kind": "loose",
+      "owner": "maren",
+      "material": "Polished brass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.774,
+        0.156,
+        9.732
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.031,
+          -0.0
+        ],
+        "size_m": [
+          0.266296,
+          0.062,
+          0.28
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.031,
+        -0.0
+      ]
+    },
+    {
+      "id": "candle_10",
+      "node": "candle_10",
+      "asset": "decor.candle",
+      "kind": "loose",
+      "owner": "maren",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.281,
+        0.169,
+        9.732
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1145,
+          -0.0
+        ],
+        "size_m": [
+          0.174,
+          0.229,
+          0.174001
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1145,
+        -0.0
+      ],
+      "support": "saucer_10"
+    },
+    {
+      "id": "flame_10",
+      "node": "flame_10",
+      "asset": "decor.flame",
+      "kind": "fixture",
+      "owner": "maren",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.281,
+        0.327041,
+        9.732
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.086959,
+          -0.0
+        ],
+        "size_m": [
+          0.078072,
+          0.173917,
+          0.067613
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "candle_10"
+    },
+    {
+      "id": "saucer_10",
+      "node": "saucer_10",
+      "asset": "decor.saucer",
+      "kind": "loose",
+      "owner": "maren",
+      "material": "Polished brass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.281,
+        0.156,
+        9.732
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.031,
+          -0.0
+        ],
+        "size_m": [
+          0.266296,
+          0.062,
+          0.28
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.031,
+        -0.0
+      ]
+    },
+    {
+      "id": "candle_11",
+      "node": "candle_11",
+      "asset": "decor.candle",
+      "kind": "loose",
+      "owner": "maren",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.788,
+        0.169,
+        9.732
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1725,
+          -0.0
+        ],
+        "size_m": [
+          0.174,
+          0.345,
+          0.174001
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1725,
+        -0.0
+      ],
+      "support": "saucer_11"
+    },
+    {
+      "id": "flame_11",
+      "node": "flame_11",
+      "asset": "decor.flame",
+      "kind": "fixture",
+      "owner": "maren",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        3.788,
+        0.443041,
+        9.732
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.086959,
+          -0.0
+        ],
+        "size_m": [
+          0.078072,
+          0.173917,
+          0.067613
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "candle_11"
+    },
+    {
+      "id": "saucer_11",
+      "node": "saucer_11",
+      "asset": "decor.saucer",
+      "kind": "loose",
+      "owner": "maren",
+      "material": "Polished brass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        3.788,
+        0.156,
+        9.732
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.031,
+          -0.0
+        ],
+        "size_m": [
+          0.266296,
+          0.062,
+          0.28
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.031,
+        -0.0
+      ]
+    },
+    {
+      "id": "candle_12",
+      "node": "candle_12",
+      "asset": "decor.candle",
+      "kind": "loose",
+      "owner": "maren",
+      "material": "Glazed cream",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.295,
+        0.169,
+        9.732
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.2305,
+          -0.0
+        ],
+        "size_m": [
+          0.174,
+          0.461,
+          0.174001
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.2305,
+        -0.0
+      ],
+      "support": "saucer_12"
+    },
+    {
+      "id": "flame_12",
+      "node": "flame_12",
+      "asset": "decor.flame",
+      "kind": "fixture",
+      "owner": "maren",
+      "material": "Lamp glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        4.295,
+        0.559041,
+        9.732
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.086959,
+          -0.0
+        ],
+        "size_m": [
+          0.078072,
+          0.173918,
+          0.067613
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Switch emitter with this part. Never leave a light after removal.",
+      "parent": "candle_12"
+    },
+    {
+      "id": "saucer_12",
+      "node": "saucer_12",
+      "asset": "decor.saucer",
+      "kind": "loose",
+      "owner": "maren",
+      "material": "Polished brass",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.295,
+        0.156,
+        9.732
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.031,
+          -0.0
+        ],
+        "size_m": [
+          0.266295,
+          0.062,
+          0.28
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.031,
+        -0.0
+      ]
+    },
+    {
+      "id": "garden_01",
+      "node": "garden_01",
+      "asset": "decor.garden",
+      "kind": "loose",
+      "owner": "maren",
+      "material": "Dusk indigo",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -4.757221,
+        0.141,
+        9.349882
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.45405,
+          -0.0
+        ],
+        "size_m": [
+          0.906132,
+          0.9081,
+          1.025887
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.45405,
+        -0.0
+      ]
+    },
+    {
+      "id": "garden_02",
+      "node": "garden_02",
+      "asset": "decor.garden",
+      "kind": "loose",
+      "owner": "maren",
+      "material": "Granite 978182",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.387702,
+        0.131,
+        9.273174
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.39255,
+          -0.0
+        ],
+        "size_m": [
+          0.781692,
+          0.7851,
+          0.848639
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.39255,
+        -0.0
+      ]
+    },
+    {
+      "id": "garden_03",
+      "node": "garden_03",
+      "asset": "decor.garden",
+      "kind": "loose",
+      "owner": "maren",
+      "material": "Dusk indigo",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        4.762778,
+        0.141,
+        9.349882
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.45405,
+          -0.0
+        ],
+        "size_m": [
+          0.906132,
+          0.9081,
+          1.025887
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.45405,
+        -0.0
+      ]
+    },
+    {
+      "id": "garden_04",
+      "node": "garden_04",
+      "asset": "decor.garden",
+      "kind": "loose",
+      "owner": "maren",
+      "material": "Granite 978182",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.392298,
+        0.131,
+        9.273174
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.39255,
+          -0.0
+        ],
+        "size_m": [
+          0.781692,
+          0.7851,
+          0.848639
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.39255,
+        -0.0
+      ]
+    }
+  ]
+}
