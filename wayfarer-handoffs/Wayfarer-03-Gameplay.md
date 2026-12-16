@@ -6,9 +6,17 @@
 
 ## Current status
 
+**Phase 1 uploaded.** [Odda’s gameplay branch](https://github.com/Lingsch/games/tree/wayfarer-gameplay/wayfarer-dev/objects) at [da861a8](https://github.com/Lingsch/games/commit/da861a8c32e3fba48cde696b6c84206e40cbb91e) has the same Git tree as local test commit b288340, based on 16.14. Rod authorized automatic GitHub uploads of future Wayfarer gameplay code, generated models and associated files to Lingsch/games. Keep development on wayfarer-gameplay and follow the release checklist before shipping.
+
+Hold Z and aim at a red apple. E buys one, or steals when sneaking. Eight finite placements share stock with Trade. The original in_store_i10 remains separate. Local Chromium passed targeting, funds, theft, trade, exit, reload, a simulated legacy taken key and fallback tests. Placement IDs persist until pickup. Inventory stacks still combine items. Carry, rotation, placement and physical resupply remain open.
+
+**Next** — integrate the newer [16.15 release](https://github.com/Lingsch/games/commit/b73483a5cc1210e8ac1514c92c03c48b0c1536c0) on the gameplay branch and retest before release. Local text merges of art.js and screens.js were clean. The combined build has not been playtested. Confirm record ownership and reset behavior with Writing.
+
+## Earlier planning notes
+
 Use the [Gameplay Design Bible](Wayfarer-Gameplay-Design-Bible.md) for gameplay decisions 1–180. The [Vale timing rules](Wayfarer-Gameplay-Design-Bible.md#6-the-vale) supersede the earlier fixed regional deadline. The latest source review covered [Build 16.14](https://github.com/Lingsch/games/commit/d22778c1c32406df7ced4189014af100775ffae9). This was documentation work only. The current game still caps active Vale countdowns at 37 days.
 
-The [Interactive Object Standards](Wayfarer-Interactive-Object-Standards.md) v1 now defines placement identity and removable parts. Review Art’s first manifest against existing game IDs. Confirm how original, moved and replaced quest evidence will behave for Writing. The first proposed test is one individually selectable apple at Odda’s. Implementation is on hold until Rod requests it.
+The [Interactive Object Standards](Wayfarer-Interactive-Object-Standards.md) v1 now defines placement identity and removable parts. Review Art’s first manifest against existing game IDs. Confirm how original, moved and replaced quest evidence will behave for Writing. The initial apple test is recorded above.
 
 ## Historical verification at Build 16.5
 
@@ -58,5 +66,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-15 | Gameplay review, about 12 min CT. Live a1d1d7d verified. Preview 50005b7 passed 9/9 on desktop and emulated touch. Hobb’s clock cropped. No publication. | Gameplay checks physical phone and older saves. Art reviews framing. Director gathers Writing and Art findings for Rod. |
 | 2026-12-15 | [Gameplay Design Bible, edition 1](https://github.com/Lingsch/games/commit/49de0293ca246c4a1b5507033fe1e4a61aa109cf) on wayfarer-handoffs. Confirmed actual Vale fall plus 30 days for regional events. Day 37 is the no-trigger wizard fallback. | Gameplay and Director resolve started but unfinished quests and control scoring. Art and Writing consult section 11. |
 | 2026-12-15 | Published [Interactive Object Standards](Wayfarer-Interactive-Object-Standards.md) v1 on wayfarer-handoffs. Verified sample JSON and schema against three negative controls. Source baseline main d22778c and wayfarer-art 2a3265b. No runtime changes. | Art prepares Weaver and Wallside manifests. Gameplay reviews fallback IDs, save migration and record ownership before integration. |
+| 2026-12-15 | Uploaded [Odda Phase 1](https://github.com/Lingsch/games/commit/da861a8c32e3fba48cde696b6c84206e40cbb91e) to wayfarer-gameplay. Verified remote branch and identical tested tree. No live update. | Gameplay integrates and retests against current production before release. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
