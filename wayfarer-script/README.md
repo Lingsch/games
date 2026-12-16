@@ -4,7 +4,7 @@ Writing maintains the [script index](manifest.json) on the `wayfarer-script` bra
 
 ## Current scripts
 
-[Halwick 04](vale/halwick-04.jsonl) adds 224 passages covering the College, ward-book and optional quarry inquiry. See the [branch and integration notes](vale/halwick-04.md). These supplement the earlier Halwick file. The full first review preserved 87 entries unchanged and revised flagged text in 137 entries. The first retest cleared 84 of those revisions. Another 53 entries have revised wording pending retest.
+[Halwick 04](vale/halwick-04.jsonl) adds 224 passages covering the College, ward-book and optional quarry inquiry. See the [branch and integration notes](vale/halwick-04.md). These supplement the earlier Halwick file. The full first review preserved 87 entries unchanged and revised flagged text in 137 entries. The first retest cleared 84 of those revisions. The second retest cleared 23 more. The remaining 30 entries have revised wording pending retest.
 
 [Little Hollin 01](vale/little-hollin.jsonl) contains 263 draft passages. See the [Gameplay handoff](vale/little-hollin.md) for conditions and the first integration pass.
 
