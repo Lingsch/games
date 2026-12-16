@@ -1,5 +1,7 @@
+import {wardrobe} from './wardrobe.js'
 // Numeric choices are part of the save format. Append new options at the end.
 export const options={
+ ...wardrobe,
  cut:['Original','Shaved','Side sweep','Twin buns','High knot','Twin plaits','Ridge cut','Bob','Long locks','Quiff','High tail','Temple braids'],
  dye:['Chestnut','Ink','Flax','Copper','Silver','Plum','Ocean','Moss'],
  horns:['None','Ibex','Ram','Antlers','Imp'],

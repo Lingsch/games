@@ -1,0 +1,1182 @@
+{
+  "version": 1,
+  "space": "unscaled rest metres",
+  "joint": "spine",
+  "slots": [
+    "coat",
+    "mantle",
+    "belt",
+    "badge"
+  ],
+  "objects": [],
+  "placements": [
+    {
+      "variant": "01-courier/Wayfarer-Art-Courier-01.glb",
+      "lite": false,
+      "hip": 0.64,
+      "shoulderY": 1.1,
+      "halfWidth": 0.219,
+      "depth": 0.20469
+    },
+    {
+      "variant": "01-courier/Wayfarer-Art-Courier-01.glb",
+      "lite": true,
+      "hip": 0.64,
+      "shoulderY": 1.1,
+      "halfWidth": 0.219,
+      "depth": 0.20469
+    },
+    {
+      "variant": "02-axolotl/Wayfarer-Art-Pearl-02.glb",
+      "lite": false,
+      "hip": 0.64,
+      "shoulderY": 1.1,
+      "halfWidth": 0.219,
+      "depth": 0.187858
+    },
+    {
+      "variant": "02-axolotl/Wayfarer-Art-Pearl-02.glb",
+      "lite": true,
+      "hip": 0.64,
+      "shoulderY": 1.1,
+      "halfWidth": 0.219,
+      "depth": 0.187858
+    },
+    {
+      "variant": "02-axolotl/Wayfarer-Art-Pearl-Reed-02.glb",
+      "lite": false,
+      "hip": 0.64,
+      "shoulderY": 1.1,
+      "halfWidth": 0.219,
+      "depth": 0.187858
+    },
+    {
+      "variant": "02-axolotl/Wayfarer-Art-Pearl-Reed-02.glb",
+      "lite": true,
+      "hip": 0.64,
+      "shoulderY": 1.1,
+      "halfWidth": 0.219,
+      "depth": 0.187858
+    },
+    {
+      "variant": "02-axolotl/Wayfarer-Art-Reed-02.glb",
+      "lite": false,
+      "hip": 0.64,
+      "shoulderY": 1.1,
+      "halfWidth": 0.219,
+      "depth": 0.187858
+    },
+    {
+      "variant": "02-axolotl/Wayfarer-Art-Reed-02.glb",
+      "lite": true,
+      "hip": 0.64,
+      "shoulderY": 1.1,
+      "halfWidth": 0.219,
+      "depth": 0.187858
+    },
+    {
+      "variant": "02-axolotl/Wayfarer-Art-Reed-Pearl-02.glb",
+      "lite": false,
+      "hip": 0.64,
+      "shoulderY": 1.1,
+      "halfWidth": 0.219,
+      "depth": 0.187858
+    },
+    {
+      "variant": "02-axolotl/Wayfarer-Art-Reed-Pearl-02.glb",
+      "lite": true,
+      "hip": 0.64,
+      "shoulderY": 1.1,
+      "halfWidth": 0.219,
+      "depth": 0.187858
+    },
+    {
+      "variant": "03-quetzal/Wayfarer-Art-Kiri-03.glb",
+      "lite": false,
+      "hip": 0.64,
+      "shoulderY": 1.095,
+      "halfWidth": 0.218,
+      "depth": 0.173866
+    },
+    {
+      "variant": "03-quetzal/Wayfarer-Art-Kiri-03.glb",
+      "lite": true,
+      "hip": 0.64,
+      "shoulderY": 1.095,
+      "halfWidth": 0.218,
+      "depth": 0.173866
+    },
+    {
+      "variant": "03-quetzal/Wayfarer-Art-Kiri-Vesper-03.glb",
+      "lite": false,
+      "hip": 0.64,
+      "shoulderY": 1.095,
+      "halfWidth": 0.218,
+      "depth": 0.173866
+    },
+    {
+      "variant": "03-quetzal/Wayfarer-Art-Kiri-Vesper-03.glb",
+      "lite": true,
+      "hip": 0.64,
+      "shoulderY": 1.095,
+      "halfWidth": 0.218,
+      "depth": 0.173866
+    },
+    {
+      "variant": "03-quetzal/Wayfarer-Art-Vesper-03.glb",
+      "lite": false,
+      "hip": 0.64,
+      "shoulderY": 1.095,
+      "halfWidth": 0.218,
+      "depth": 0.173866
+    },
+    {
+      "variant": "03-quetzal/Wayfarer-Art-Vesper-03.glb",
+      "lite": true,
+      "hip": 0.64,
+      "shoulderY": 1.095,
+      "halfWidth": 0.218,
+      "depth": 0.173866
+    },
+    {
+      "variant": "03-quetzal/Wayfarer-Art-Vesper-Kiri-03.glb",
+      "lite": false,
+      "hip": 0.64,
+      "shoulderY": 1.095,
+      "halfWidth": 0.218,
+      "depth": 0.173866
+    },
+    {
+      "variant": "03-quetzal/Wayfarer-Art-Vesper-Kiri-03.glb",
+      "lite": true,
+      "hip": 0.64,
+      "shoulderY": 1.095,
+      "halfWidth": 0.218,
+      "depth": 0.173866
+    },
+    {
+      "variant": "04-grael/Wayfarer-Art-Flint-04.glb",
+      "lite": false,
+      "hip": 0.74,
+      "shoulderY": 1.21,
+      "halfWidth": 0.355,
+      "depth": 0.249849
+    },
+    {
+      "variant": "04-grael/Wayfarer-Art-Flint-04.glb",
+      "lite": true,
+      "hip": 0.74,
+      "shoulderY": 1.21,
+      "halfWidth": 0.355,
+      "depth": 0.249849
+    },
+    {
+      "variant": "04-grael/Wayfarer-Art-Flint-Ochre-04.glb",
+      "lite": false,
+      "hip": 0.74,
+      "shoulderY": 1.21,
+      "halfWidth": 0.355,
+      "depth": 0.249849
+    },
+    {
+      "variant": "04-grael/Wayfarer-Art-Flint-Ochre-04.glb",
+      "lite": true,
+      "hip": 0.74,
+      "shoulderY": 1.21,
+      "halfWidth": 0.355,
+      "depth": 0.249849
+    },
+    {
+      "variant": "04-grael/Wayfarer-Art-Ochre-04.glb",
+      "lite": false,
+      "hip": 0.74,
+      "shoulderY": 1.21,
+      "halfWidth": 0.355,
+      "depth": 0.249849
+    },
+    {
+      "variant": "04-grael/Wayfarer-Art-Ochre-04.glb",
+      "lite": true,
+      "hip": 0.74,
+      "shoulderY": 1.21,
+      "halfWidth": 0.355,
+      "depth": 0.249849
+    },
+    {
+      "variant": "04-grael/Wayfarer-Art-Ochre-Flint-04.glb",
+      "lite": false,
+      "hip": 0.74,
+      "shoulderY": 1.21,
+      "halfWidth": 0.355,
+      "depth": 0.249849
+    },
+    {
+      "variant": "04-grael/Wayfarer-Art-Ochre-Flint-04.glb",
+      "lite": true,
+      "hip": 0.74,
+      "shoulderY": 1.21,
+      "halfWidth": 0.355,
+      "depth": 0.249849
+    },
+    {
+      "variant": "05-trollkin/Wayfarer-Art-Bram-05.glb",
+      "lite": false,
+      "hip": 0.68,
+      "shoulderY": 1.149,
+      "halfWidth": 0.33,
+      "depth": 0.2422
+    },
+    {
+      "variant": "05-trollkin/Wayfarer-Art-Bram-05.glb",
+      "lite": true,
+      "hip": 0.68,
+      "shoulderY": 1.149,
+      "halfWidth": 0.33,
+      "depth": 0.242204
+    },
+    {
+      "variant": "05-trollkin/Wayfarer-Art-Bram-Luma-05.glb",
+      "lite": false,
+      "hip": 0.68,
+      "shoulderY": 1.149,
+      "halfWidth": 0.33,
+      "depth": 0.2422
+    },
+    {
+      "variant": "05-trollkin/Wayfarer-Art-Bram-Luma-05.glb",
+      "lite": true,
+      "hip": 0.68,
+      "shoulderY": 1.149,
+      "halfWidth": 0.33,
+      "depth": 0.242204
+    },
+    {
+      "variant": "05-trollkin/Wayfarer-Art-Luma-05.glb",
+      "lite": false,
+      "hip": 0.68,
+      "shoulderY": 1.149,
+      "halfWidth": 0.33,
+      "depth": 0.2422
+    },
+    {
+      "variant": "05-trollkin/Wayfarer-Art-Luma-05.glb",
+      "lite": true,
+      "hip": 0.68,
+      "shoulderY": 1.149,
+      "halfWidth": 0.33,
+      "depth": 0.242204
+    },
+    {
+      "variant": "05-trollkin/Wayfarer-Art-Luma-Bram-05.glb",
+      "lite": false,
+      "hip": 0.68,
+      "shoulderY": 1.149,
+      "halfWidth": 0.33,
+      "depth": 0.2422
+    },
+    {
+      "variant": "05-trollkin/Wayfarer-Art-Luma-Bram-05.glb",
+      "lite": true,
+      "hip": 0.68,
+      "shoulderY": 1.149,
+      "halfWidth": 0.33,
+      "depth": 0.242204
+    },
+    {
+      "variant": "06-treant/Wayfarer-Art-Birch-Autumn-06.glb",
+      "lite": false,
+      "hip": 0.72,
+      "shoulderY": 1.183,
+      "halfWidth": 0.262,
+      "depth": 0.221943
+    },
+    {
+      "variant": "06-treant/Wayfarer-Art-Birch-Autumn-06.glb",
+      "lite": true,
+      "hip": 0.72,
+      "shoulderY": 1.183,
+      "halfWidth": 0.262,
+      "depth": 0.219573
+    },
+    {
+      "variant": "06-treant/Wayfarer-Art-Birch-Spring-06.glb",
+      "lite": false,
+      "hip": 0.72,
+      "shoulderY": 1.183,
+      "halfWidth": 0.262,
+      "depth": 0.221943
+    },
+    {
+      "variant": "06-treant/Wayfarer-Art-Birch-Spring-06.glb",
+      "lite": true,
+      "hip": 0.72,
+      "shoulderY": 1.183,
+      "halfWidth": 0.262,
+      "depth": 0.219573
+    },
+    {
+      "variant": "06-treant/Wayfarer-Art-Rowan-Autumn-06.glb",
+      "lite": false,
+      "hip": 0.72,
+      "shoulderY": 1.183,
+      "halfWidth": 0.262,
+      "depth": 0.221943
+    },
+    {
+      "variant": "06-treant/Wayfarer-Art-Rowan-Autumn-06.glb",
+      "lite": true,
+      "hip": 0.72,
+      "shoulderY": 1.183,
+      "halfWidth": 0.262,
+      "depth": 0.219573
+    },
+    {
+      "variant": "06-treant/Wayfarer-Art-Rowan-Spring-06.glb",
+      "lite": false,
+      "hip": 0.72,
+      "shoulderY": 1.183,
+      "halfWidth": 0.262,
+      "depth": 0.221943
+    },
+    {
+      "variant": "06-treant/Wayfarer-Art-Rowan-Spring-06.glb",
+      "lite": true,
+      "hip": 0.72,
+      "shoulderY": 1.183,
+      "halfWidth": 0.262,
+      "depth": 0.219573
+    },
+    {
+      "variant": "07-varr/Wayfarer-Art-Rime-broken-07.glb",
+      "lite": false,
+      "hip": 0.668,
+      "shoulderY": 1.128,
+      "halfWidth": 0.231,
+      "depth": 0.203044
+    },
+    {
+      "variant": "07-varr/Wayfarer-Art-Rime-broken-07.glb",
+      "lite": true,
+      "hip": 0.668,
+      "shoulderY": 1.128,
+      "halfWidth": 0.231,
+      "depth": 0.201667
+    },
+    {
+      "variant": "07-varr/Wayfarer-Art-Rime-bull-07.glb",
+      "lite": false,
+      "hip": 0.668,
+      "shoulderY": 1.128,
+      "halfWidth": 0.231,
+      "depth": 0.203044
+    },
+    {
+      "variant": "07-varr/Wayfarer-Art-Rime-bull-07.glb",
+      "lite": true,
+      "hip": 0.668,
+      "shoulderY": 1.128,
+      "halfWidth": 0.231,
+      "depth": 0.201667
+    },
+    {
+      "variant": "07-varr/Wayfarer-Art-Rime-crown-07.glb",
+      "lite": false,
+      "hip": 0.668,
+      "shoulderY": 1.128,
+      "halfWidth": 0.231,
+      "depth": 0.203044
+    },
+    {
+      "variant": "07-varr/Wayfarer-Art-Rime-crown-07.glb",
+      "lite": true,
+      "hip": 0.668,
+      "shoulderY": 1.128,
+      "halfWidth": 0.231,
+      "depth": 0.201667
+    },
+    {
+      "variant": "07-varr/Wayfarer-Art-Rime-goat-07.glb",
+      "lite": false,
+      "hip": 0.668,
+      "shoulderY": 1.128,
+      "halfWidth": 0.231,
+      "depth": 0.203044
+    },
+    {
+      "variant": "07-varr/Wayfarer-Art-Rime-goat-07.glb",
+      "lite": true,
+      "hip": 0.668,
+      "shoulderY": 1.128,
+      "halfWidth": 0.231,
+      "depth": 0.201667
+    },
+    {
+      "variant": "07-varr/Wayfarer-Art-Rime-ram-07.glb",
+      "lite": false,
+      "hip": 0.668,
+      "shoulderY": 1.128,
+      "halfWidth": 0.231,
+      "depth": 0.203044
+    },
+    {
+      "variant": "07-varr/Wayfarer-Art-Rime-ram-07.glb",
+      "lite": true,
+      "hip": 0.668,
+      "shoulderY": 1.128,
+      "halfWidth": 0.231,
+      "depth": 0.201667
+    },
+    {
+      "variant": "07-varr/Wayfarer-Art-Rime-stag-07.glb",
+      "lite": false,
+      "hip": 0.668,
+      "shoulderY": 1.128,
+      "halfWidth": 0.231,
+      "depth": 0.203044
+    },
+    {
+      "variant": "07-varr/Wayfarer-Art-Rime-stag-07.glb",
+      "lite": true,
+      "hip": 0.668,
+      "shoulderY": 1.128,
+      "halfWidth": 0.231,
+      "depth": 0.201667
+    },
+    {
+      "variant": "07-varr/Wayfarer-Art-Sorrel-broken-07.glb",
+      "lite": false,
+      "hip": 0.668,
+      "shoulderY": 1.128,
+      "halfWidth": 0.231,
+      "depth": 0.203044
+    },
+    {
+      "variant": "07-varr/Wayfarer-Art-Sorrel-broken-07.glb",
+      "lite": true,
+      "hip": 0.668,
+      "shoulderY": 1.128,
+      "halfWidth": 0.231,
+      "depth": 0.201667
+    },
+    {
+      "variant": "07-varr/Wayfarer-Art-Sorrel-bull-07.glb",
+      "lite": false,
+      "hip": 0.668,
+      "shoulderY": 1.128,
+      "halfWidth": 0.231,
+      "depth": 0.203044
+    },
+    {
+      "variant": "07-varr/Wayfarer-Art-Sorrel-bull-07.glb",
+      "lite": true,
+      "hip": 0.668,
+      "shoulderY": 1.128,
+      "halfWidth": 0.231,
+      "depth": 0.201667
+    },
+    {
+      "variant": "07-varr/Wayfarer-Art-Sorrel-crown-07.glb",
+      "lite": false,
+      "hip": 0.668,
+      "shoulderY": 1.128,
+      "halfWidth": 0.231,
+      "depth": 0.203044
+    },
+    {
+      "variant": "07-varr/Wayfarer-Art-Sorrel-crown-07.glb",
+      "lite": true,
+      "hip": 0.668,
+      "shoulderY": 1.128,
+      "halfWidth": 0.231,
+      "depth": 0.201667
+    },
+    {
+      "variant": "07-varr/Wayfarer-Art-Sorrel-goat-07.glb",
+      "lite": false,
+      "hip": 0.668,
+      "shoulderY": 1.128,
+      "halfWidth": 0.231,
+      "depth": 0.203044
+    },
+    {
+      "variant": "07-varr/Wayfarer-Art-Sorrel-goat-07.glb",
+      "lite": true,
+      "hip": 0.668,
+      "shoulderY": 1.128,
+      "halfWidth": 0.231,
+      "depth": 0.201667
+    },
+    {
+      "variant": "07-varr/Wayfarer-Art-Sorrel-ram-07.glb",
+      "lite": false,
+      "hip": 0.668,
+      "shoulderY": 1.128,
+      "halfWidth": 0.231,
+      "depth": 0.203044
+    },
+    {
+      "variant": "07-varr/Wayfarer-Art-Sorrel-ram-07.glb",
+      "lite": true,
+      "hip": 0.668,
+      "shoulderY": 1.128,
+      "halfWidth": 0.231,
+      "depth": 0.201667
+    },
+    {
+      "variant": "07-varr/Wayfarer-Art-Sorrel-stag-07.glb",
+      "lite": false,
+      "hip": 0.668,
+      "shoulderY": 1.128,
+      "halfWidth": 0.231,
+      "depth": 0.203044
+    },
+    {
+      "variant": "07-varr/Wayfarer-Art-Sorrel-stag-07.glb",
+      "lite": true,
+      "hip": 0.668,
+      "shoulderY": 1.128,
+      "halfWidth": 0.231,
+      "depth": 0.201667
+    },
+    {
+      "variant": "08-sallow/Wayfarer-Art-Neris-Bob-Dusk-08.glb",
+      "lite": false,
+      "hip": 0.668,
+      "shoulderY": 1.118,
+      "halfWidth": 0.209,
+      "depth": 0.176057
+    },
+    {
+      "variant": "08-sallow/Wayfarer-Art-Neris-Bob-Dusk-08.glb",
+      "lite": true,
+      "hip": 0.668,
+      "shoulderY": 1.118,
+      "halfWidth": 0.209,
+      "depth": 0.176986
+    },
+    {
+      "variant": "08-sallow/Wayfarer-Art-Neris-Bob-Tide-08.glb",
+      "lite": false,
+      "hip": 0.668,
+      "shoulderY": 1.118,
+      "halfWidth": 0.209,
+      "depth": 0.176057
+    },
+    {
+      "variant": "08-sallow/Wayfarer-Art-Neris-Bob-Tide-08.glb",
+      "lite": true,
+      "hip": 0.668,
+      "shoulderY": 1.118,
+      "halfWidth": 0.209,
+      "depth": 0.176986
+    },
+    {
+      "variant": "08-sallow/Wayfarer-Art-Neris-Pin-Dusk-08.glb",
+      "lite": false,
+      "hip": 0.668,
+      "shoulderY": 1.118,
+      "halfWidth": 0.209,
+      "depth": 0.176057
+    },
+    {
+      "variant": "08-sallow/Wayfarer-Art-Neris-Pin-Dusk-08.glb",
+      "lite": true,
+      "hip": 0.668,
+      "shoulderY": 1.118,
+      "halfWidth": 0.209,
+      "depth": 0.176986
+    },
+    {
+      "variant": "08-sallow/Wayfarer-Art-Neris-Pin-Tide-08.glb",
+      "lite": false,
+      "hip": 0.668,
+      "shoulderY": 1.118,
+      "halfWidth": 0.209,
+      "depth": 0.176057
+    },
+    {
+      "variant": "08-sallow/Wayfarer-Art-Neris-Pin-Tide-08.glb",
+      "lite": true,
+      "hip": 0.668,
+      "shoulderY": 1.118,
+      "halfWidth": 0.209,
+      "depth": 0.176986
+    },
+    {
+      "variant": "08-sallow/Wayfarer-Art-Vey-Bob-Dusk-08.glb",
+      "lite": false,
+      "hip": 0.668,
+      "shoulderY": 1.118,
+      "halfWidth": 0.209,
+      "depth": 0.176057
+    },
+    {
+      "variant": "08-sallow/Wayfarer-Art-Vey-Bob-Dusk-08.glb",
+      "lite": true,
+      "hip": 0.668,
+      "shoulderY": 1.118,
+      "halfWidth": 0.209,
+      "depth": 0.176986
+    },
+    {
+      "variant": "08-sallow/Wayfarer-Art-Vey-Bob-Tide-08.glb",
+      "lite": false,
+      "hip": 0.668,
+      "shoulderY": 1.118,
+      "halfWidth": 0.209,
+      "depth": 0.176057
+    },
+    {
+      "variant": "08-sallow/Wayfarer-Art-Vey-Bob-Tide-08.glb",
+      "lite": true,
+      "hip": 0.668,
+      "shoulderY": 1.118,
+      "halfWidth": 0.209,
+      "depth": 0.176986
+    },
+    {
+      "variant": "08-sallow/Wayfarer-Art-Vey-Pin-Dusk-08.glb",
+      "lite": false,
+      "hip": 0.668,
+      "shoulderY": 1.118,
+      "halfWidth": 0.209,
+      "depth": 0.176057
+    },
+    {
+      "variant": "08-sallow/Wayfarer-Art-Vey-Pin-Dusk-08.glb",
+      "lite": true,
+      "hip": 0.668,
+      "shoulderY": 1.118,
+      "halfWidth": 0.209,
+      "depth": 0.176986
+    },
+    {
+      "variant": "08-sallow/Wayfarer-Art-Vey-Pin-Tide-08.glb",
+      "lite": false,
+      "hip": 0.668,
+      "shoulderY": 1.118,
+      "halfWidth": 0.209,
+      "depth": 0.176057
+    },
+    {
+      "variant": "08-sallow/Wayfarer-Art-Vey-Pin-Tide-08.glb",
+      "lite": true,
+      "hip": 0.668,
+      "shoulderY": 1.118,
+      "halfWidth": 0.209,
+      "depth": 0.176986
+    },
+    {
+      "variant": "09-deepforge/Wayfarer-Art-Dagna-Jeweler-09.glb",
+      "lite": false,
+      "hip": 0.465,
+      "shoulderY": 0.793,
+      "halfWidth": 0.248,
+      "depth": 0.245949
+    },
+    {
+      "variant": "09-deepforge/Wayfarer-Art-Dagna-Jeweler-09.glb",
+      "lite": true,
+      "hip": 0.465,
+      "shoulderY": 0.793,
+      "halfWidth": 0.248,
+      "depth": 0.247831
+    },
+    {
+      "variant": "09-deepforge/Wayfarer-Art-Dagna-Smith-09.glb",
+      "lite": false,
+      "hip": 0.465,
+      "shoulderY": 0.793,
+      "halfWidth": 0.248,
+      "depth": 0.245936
+    },
+    {
+      "variant": "09-deepforge/Wayfarer-Art-Dagna-Smith-09.glb",
+      "lite": true,
+      "hip": 0.465,
+      "shoulderY": 0.793,
+      "halfWidth": 0.248,
+      "depth": 0.247818
+    },
+    {
+      "variant": "09-deepforge/Wayfarer-Art-Thrain-Jeweler-09.glb",
+      "lite": false,
+      "hip": 0.465,
+      "shoulderY": 0.793,
+      "halfWidth": 0.248,
+      "depth": 0.245949
+    },
+    {
+      "variant": "09-deepforge/Wayfarer-Art-Thrain-Jeweler-09.glb",
+      "lite": true,
+      "hip": 0.465,
+      "shoulderY": 0.793,
+      "halfWidth": 0.248,
+      "depth": 0.247831
+    },
+    {
+      "variant": "09-deepforge/Wayfarer-Art-Thrain-Smith-09.glb",
+      "lite": false,
+      "hip": 0.465,
+      "shoulderY": 0.793,
+      "halfWidth": 0.248,
+      "depth": 0.245936
+    },
+    {
+      "variant": "09-deepforge/Wayfarer-Art-Thrain-Smith-09.glb",
+      "lite": true,
+      "hip": 0.465,
+      "shoulderY": 0.793,
+      "halfWidth": 0.248,
+      "depth": 0.247818
+    },
+    {
+      "variant": "10-shellhome/Wayfarer-Art-Cove-Land-10.glb",
+      "lite": false,
+      "hip": 0.668,
+      "shoulderY": 1.118,
+      "halfWidth": 0.215,
+      "depth": 0.197971
+    },
+    {
+      "variant": "10-shellhome/Wayfarer-Art-Cove-Land-10.glb",
+      "lite": true,
+      "hip": 0.668,
+      "shoulderY": 1.118,
+      "halfWidth": 0.215,
+      "depth": 0.199087
+    },
+    {
+      "variant": "10-shellhome/Wayfarer-Art-Cove-Sea-10.glb",
+      "lite": false,
+      "hip": 0.668,
+      "shoulderY": 1.118,
+      "halfWidth": 0.215,
+      "depth": 0.197971
+    },
+    {
+      "variant": "10-shellhome/Wayfarer-Art-Cove-Sea-10.glb",
+      "lite": true,
+      "hip": 0.668,
+      "shoulderY": 1.118,
+      "halfWidth": 0.215,
+      "depth": 0.199087
+    },
+    {
+      "variant": "10-shellhome/Wayfarer-Art-Siv-Land-10.glb",
+      "lite": false,
+      "hip": 0.668,
+      "shoulderY": 1.118,
+      "halfWidth": 0.215,
+      "depth": 0.197971
+    },
+    {
+      "variant": "10-shellhome/Wayfarer-Art-Siv-Land-10.glb",
+      "lite": true,
+      "hip": 0.668,
+      "shoulderY": 1.118,
+      "halfWidth": 0.215,
+      "depth": 0.199087
+    },
+    {
+      "variant": "10-shellhome/Wayfarer-Art-Siv-Sea-10.glb",
+      "lite": false,
+      "hip": 0.668,
+      "shoulderY": 1.118,
+      "halfWidth": 0.215,
+      "depth": 0.197971
+    },
+    {
+      "variant": "10-shellhome/Wayfarer-Art-Siv-Sea-10.glb",
+      "lite": true,
+      "hip": 0.668,
+      "shoulderY": 1.118,
+      "halfWidth": 0.215,
+      "depth": 0.199087
+    },
+    {
+      "variant": "11-goblin/Wayfarer-Art-Nettle-Tinker-11.glb",
+      "lite": false,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.139721
+    },
+    {
+      "variant": "11-goblin/Wayfarer-Art-Nettle-Tinker-11.glb",
+      "lite": true,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.138669
+    },
+    {
+      "variant": "11-goblin/Wayfarer-Art-Nettle-Trader-11.glb",
+      "lite": false,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.134885
+    },
+    {
+      "variant": "11-goblin/Wayfarer-Art-Nettle-Trader-11.glb",
+      "lite": true,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.133788
+    },
+    {
+      "variant": "11-goblin/Wayfarer-Art-Pip-Tinker-11.glb",
+      "lite": false,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.139721
+    },
+    {
+      "variant": "11-goblin/Wayfarer-Art-Pip-Tinker-11.glb",
+      "lite": true,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.138669
+    },
+    {
+      "variant": "11-goblin/Wayfarer-Art-Pip-Trader-11.glb",
+      "lite": false,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.134885
+    },
+    {
+      "variant": "11-goblin/Wayfarer-Art-Pip-Trader-11.glb",
+      "lite": true,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.133788
+    },
+    {
+      "variant": "12-kobold/Wayfarer-Art-Aster-Lamplighter-12.glb",
+      "lite": false,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.155801
+    },
+    {
+      "variant": "12-kobold/Wayfarer-Art-Aster-Lamplighter-12.glb",
+      "lite": true,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.156764
+    },
+    {
+      "variant": "12-kobold/Wayfarer-Art-Aster-Prospector-12.glb",
+      "lite": false,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.155799
+    },
+    {
+      "variant": "12-kobold/Wayfarer-Art-Aster-Prospector-12.glb",
+      "lite": true,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.156752
+    },
+    {
+      "variant": "12-kobold/Wayfarer-Art-Kip-Lamplighter-12.glb",
+      "lite": false,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.155801
+    },
+    {
+      "variant": "12-kobold/Wayfarer-Art-Kip-Lamplighter-12.glb",
+      "lite": true,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.156764
+    },
+    {
+      "variant": "12-kobold/Wayfarer-Art-Kip-Prospector-12.glb",
+      "lite": false,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.155799
+    },
+    {
+      "variant": "12-kobold/Wayfarer-Art-Kip-Prospector-12.glb",
+      "lite": true,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.156752
+    },
+    {
+      "variant": "13-bee/Wayfarer-Art-Bram-Courier-13.glb",
+      "lite": false,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.137658
+    },
+    {
+      "variant": "13-bee/Wayfarer-Art-Bram-Courier-13.glb",
+      "lite": true,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.136547
+    },
+    {
+      "variant": "13-bee/Wayfarer-Art-Bram-Florist-13.glb",
+      "lite": false,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.17844
+    },
+    {
+      "variant": "13-bee/Wayfarer-Art-Bram-Florist-13.glb",
+      "lite": true,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.176865
+    },
+    {
+      "variant": "13-bee/Wayfarer-Art-Merri-Courier-13.glb",
+      "lite": false,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.137658
+    },
+    {
+      "variant": "13-bee/Wayfarer-Art-Merri-Courier-13.glb",
+      "lite": true,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.136547
+    },
+    {
+      "variant": "13-bee/Wayfarer-Art-Merri-Florist-13.glb",
+      "lite": false,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.17844
+    },
+    {
+      "variant": "13-bee/Wayfarer-Art-Merri-Florist-13.glb",
+      "lite": true,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.176865
+    },
+    {
+      "variant": "14-mushroom/Wayfarer-Art-Lumi-Dyer-14.glb",
+      "lite": false,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.153018
+    },
+    {
+      "variant": "14-mushroom/Wayfarer-Art-Lumi-Dyer-14.glb",
+      "lite": true,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.154443
+    },
+    {
+      "variant": "14-mushroom/Wayfarer-Art-Lumi-Forager-14.glb",
+      "lite": false,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.188602
+    },
+    {
+      "variant": "14-mushroom/Wayfarer-Art-Lumi-Forager-14.glb",
+      "lite": true,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.189446
+    },
+    {
+      "variant": "14-mushroom/Wayfarer-Art-Russet-Dyer-14.glb",
+      "lite": false,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.153018
+    },
+    {
+      "variant": "14-mushroom/Wayfarer-Art-Russet-Dyer-14.glb",
+      "lite": true,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.154443
+    },
+    {
+      "variant": "14-mushroom/Wayfarer-Art-Russet-Forager-14.glb",
+      "lite": false,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.188602
+    },
+    {
+      "variant": "14-mushroom/Wayfarer-Art-Russet-Forager-14.glb",
+      "lite": true,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.189446
+    },
+    {
+      "variant": "15-moth/Wayfarer-Art-Orin-Stargazer-15.glb",
+      "lite": false,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.193642
+    },
+    {
+      "variant": "15-moth/Wayfarer-Art-Orin-Stargazer-15.glb",
+      "lite": true,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.194566
+    },
+    {
+      "variant": "15-moth/Wayfarer-Art-Orin-Weaver-15.glb",
+      "lite": false,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.193642
+    },
+    {
+      "variant": "15-moth/Wayfarer-Art-Orin-Weaver-15.glb",
+      "lite": true,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.194566
+    },
+    {
+      "variant": "15-moth/Wayfarer-Art-Vela-Stargazer-15.glb",
+      "lite": false,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.193642
+    },
+    {
+      "variant": "15-moth/Wayfarer-Art-Vela-Stargazer-15.glb",
+      "lite": true,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.194566
+    },
+    {
+      "variant": "15-moth/Wayfarer-Art-Vela-Weaver-15.glb",
+      "lite": false,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.193642
+    },
+    {
+      "variant": "15-moth/Wayfarer-Art-Vela-Weaver-15.glb",
+      "lite": true,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.194566
+    },
+    {
+      "variant": "16-clockwork/Wayfarer-Art-Chime-Chorister-16.glb",
+      "lite": false,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.156157
+    },
+    {
+      "variant": "16-clockwork/Wayfarer-Art-Chime-Chorister-16.glb",
+      "lite": true,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.156245
+    },
+    {
+      "variant": "16-clockwork/Wayfarer-Art-Chime-Mechanic-16.glb",
+      "lite": false,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.177
+    },
+    {
+      "variant": "16-clockwork/Wayfarer-Art-Chime-Mechanic-16.glb",
+      "lite": true,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.177
+    },
+    {
+      "variant": "16-clockwork/Wayfarer-Art-Tick-Chorister-16.glb",
+      "lite": false,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.156157
+    },
+    {
+      "variant": "16-clockwork/Wayfarer-Art-Tick-Chorister-16.glb",
+      "lite": true,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.156245
+    },
+    {
+      "variant": "16-clockwork/Wayfarer-Art-Tick-Mechanic-16.glb",
+      "lite": false,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.177
+    },
+    {
+      "variant": "16-clockwork/Wayfarer-Art-Tick-Mechanic-16.glb",
+      "lite": true,
+      "hip": 0.393,
+      "shoulderY": 0.657,
+      "halfWidth": 0.165,
+      "depth": 0.177
+    }
+  ]
+}

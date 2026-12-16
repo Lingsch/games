@@ -26,7 +26,7 @@ export function studio(){
   const o=data(),f=model()
   let s=row('View','view',['Full body','Portrait'],+state.close)
    +row('Turn','turn',['Front','Left','Right','Back'],state.turn)
-   +row('Customize','tab',['Features','Face','Eyes','Build','Hair','Traits','Wings & ink','Calamity'],state.tab)
+   +row('Customize','tab',['Features','Face','Eyes','Build','Hair','Traits','Wings & ink','Calamity','Clothing','Accessories'],state.tab)
   const control=k=>row(k==='trait'?f.label:labels[k],k,['−2','−1','Base','+1','+2'],o[k]+2)
   if(state.tab===0){
    if(f.models.length>1)s+=row('Model','variant',f.models.map(m=>m.n),f.models.findIndex(m=>m.f===o.variant))
@@ -42,6 +42,8 @@ export function studio(){
   if(state.tab===5)s+=choose('horns','Horns')+choose('antenna','Antennae')+choose('gills','Gills')+choose('accent','Accent color')
   if(state.tab===6)s+=choose('wings','Wings')+choose('tattoo','Cheek tattoos')+choose('accent','Accent color')
   if(state.tab===7)s+=choose('ruin','Corruption appearance')+'<p>Cosmetic only. This does not change your allegiance or the world.</p>'
+  if(state.tab===8)s+=choose('coat','Overgarment')+choose('cloth','Fabric')+choose('border','Trim')
+  if(state.tab===9)s+=choose('mantle','Shoulders')+choose('belt','Belt accessory')+choose('badge','Brooch')+'<p>Cosmetic only. These items do not change gear stats.</p>'
   return s+group('Shape',button('shuffle',0,'Randomize',false)+button('reset',0,'Reset shape',false))
  }
  function change(k,i){

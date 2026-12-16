@@ -1,4 +1,8 @@
-# Character creation 02 · Far Lands faces and calamities
+# Character creation 03 · Clothing and wearable accessories
+
+![Clothing on sixteen rigs](Wardrobe-03.png)
+
+Clothing adds six overgarments, ten fabric colors and six trims. Accessories adds four shoulder pieces, five belt designs and five brooches. Each slot can be cleared. The original outfit remains underneath. These are cosmetic spine attachments with no inventory, armor or collision effects. The placement survey in wardrobe.placements.json records the default rigs at both detail levels. Runtime fitting uses the current model. No new room objects or pickups. Check baked scarves, large shoulders, seated poses, belt intersections and equipment before release.
 
 This art package extends the 16.19 character creator. It uses the game's original skinned characters and generates the new face geometry at runtime. It reuses existing models. A new settlement can request several different models on arrival. The model list includes the modular Human kit and 72 nonhuman variants across 15 other peoples. The source of truth for their relative size is the game's height study in charlist.js.
 
@@ -29,12 +33,14 @@ Start with a disposable [Build 16.19 checkout](https://github.com/Lingsch/games/
 ```sh
 python3 integrate.py "$GAME"
 node check.mjs "$GAME"
+node wardrobe.mjs "$GAME"
+node fittings.mjs "$GAME"
 node variety.mjs "$GAME"
 node fit.mjs "$GAME"
 python3 browser_test.py "$GAME"
 ```
 
-The installer copies creation.js and studio.js plus adorn.js and lineage.js and patches charmodels.js, chars.js, screens.js, game.js, farland.js and farrav.js. It checks source anchors before writing. Review the diff before release. The last test requires Playwright with Chromium on PATH or CHROMIUM set to the executable. It uses an isolated browser and suppresses remote sync. The verified path used a local copy with character assets, no live accounts or cloud saves.
+The installer copies creation.js and studio.js plus adorn.js, wardrobe.js and lineage.js and patches charmodels.js, chars.js, screens.js, game.js, farland.js and farrav.js. It checks source anchors before writing. Review the diff before release. The last test requires Playwright with Chromium on PATH or CHROMIUM set to the executable. It uses an isolated browser and suppresses remote sync. The verified path used a local copy with character assets, no live accounts or cloud saves.
 
 ## Player flow
 

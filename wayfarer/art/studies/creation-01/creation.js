@@ -1,3 +1,4 @@
+import {dress} from './wardrobe.js'
 import {adorn,glow,stain,dyes} from './adorn.js'
 import {details,resident} from './lineage.js'
 export function farLook(land,id,disaster){
@@ -174,6 +175,7 @@ export function sculpt(T,o,lite){
   add(T.J[i],T.P[k],T.P[k+1],T.P[k+2],T.N[k],T.N[k+1],T.N[k+2],T.C[k],T.C[k+1],T.C[k+2],i)
  }
  const ornament=J.length
+ dress(T,o,lite,add)
  adorn(T,o,eyes,lite,add)
  const first=J.length
  for(const e of eyes)lens(e,form,o,lite,(...points)=>{

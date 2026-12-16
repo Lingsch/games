@@ -33,7 +33,7 @@ with sync_playwright() as pw:
  click('next')
  for k,i in [('tab',2),('size',4),('pupil',3),('iris',4),('turn',2),('tab',1),('jaw',0),('mood',1)]:
   click('studio',k,i)
- for k,i in [('tab',5),('horns',3),('antenna',1),('gills',2),('tab',6),('tattoo',1),('wings',2),('tab',7),('ruin',3)]:click('studio',k,i)
+ for k,i in [('tab',5),('horns',3),('antenna',1),('gills',2),('tab',6),('tattoo',1),('wings',2),('tab',7),('ruin',3),('tab',8),('coat',3),('cloth',2),('border',1),('tab',9),('mantle',3),('belt',4),('badge',1)]:click('studio',k,i)
  print(p.evaluate('wf.S.look.creation'),flush=True)
  p.set_viewport_size(dict(width=390,height=844))
  click('studio','view',0)
@@ -50,7 +50,7 @@ with sync_playwright() as pw:
  p.wait_for_function('!!window.wf')
  click('cont')
  p.wait_for_function("wf.G.player?.model.creation?.form==='12-kobold'")
- assert p.evaluate('wf.S.look.creation.iris===4&&wf.S.look.creation.ruin===3&&wf.S.look.creation.wings===2&&!window.wfErrors?.length')
+ assert p.evaluate('wf.S.look.creation.coat===3&&wf.S.look.creation.belt===4&&wf.S.look.creation.iris===4&&wf.S.look.creation.ruin===3&&wf.S.look.creation.wings===2&&!window.wfErrors?.length')
  print('PASS new journey, customize, mobile width, save, reload',flush=True)
  p.evaluate("""async()=>{
   const g=await import('./js/game.js'),land={seed:19,gx:2,gy:8,zone:'isles'}
