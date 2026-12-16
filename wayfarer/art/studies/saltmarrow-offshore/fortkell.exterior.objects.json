@@ -1,0 +1,367 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "cell",
+  "anchor": "vale",
+  "cell": "vale",
+  "objects": [
+    {
+      "id": "fortkell_left_colors",
+      "node": "fortkell_left_colors",
+      "asset": "coast.hanging",
+      "kind": "fixture",
+      "owner": "public",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        112.4608,
+        12.337556,
+        -665.52655
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          1.276331,
+          0.0
+        ],
+        "size_m": [
+          0.927112,
+          2.552661,
+          0.408658
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "fortkell_left_fern",
+      "node": "fortkell_left_fern",
+      "asset": "coast.rock_fern",
+      "kind": "fixture",
+      "owner": "public",
+      "material": "leaf",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        112.349426,
+        15.63765,
+        -665.667358
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.41975,
+          0.0
+        ],
+        "size_m": [
+          0.932791,
+          0.839499,
+          0.489661
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "fortkell_left_lamp",
+      "node": "fortkell_left_lamp",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "public",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        112.453255,
+        11.960056,
+        -665.517761
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.354621,
+          0.730266,
+          0.354621
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "fortkell_left_lamp_glow",
+      "node": "fortkell_left_lamp_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "public",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        112.453255,
+        12.056056,
+        -665.517761
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.266797,
+          0.31,
+          0.266797
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "fortkell_left_lamp",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "fortkell_right_colors",
+      "node": "fortkell_right_colors",
+      "asset": "coast.hanging",
+      "kind": "fixture",
+      "owner": "public",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        117.401802,
+        12.337556,
+        -663.998108
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          1.276331,
+          0.0
+        ],
+        "size_m": [
+          0.927112,
+          2.552661,
+          0.408658
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "fortkell_right_fern",
+      "node": "fortkell_right_fern",
+      "asset": "coast.rock_fern",
+      "kind": "fixture",
+      "owner": "public",
+      "material": "leaf",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        117.290428,
+        15.63765,
+        -664.138916
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.41975,
+          0.0
+        ],
+        "size_m": [
+          0.932791,
+          0.839499,
+          0.489661
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "fortkell_right_lamp",
+      "node": "fortkell_right_lamp",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "public",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        117.394257,
+        11.960056,
+        -663.989319
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.354621,
+          0.730266,
+          0.354621
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "fortkell_right_lamp_glow",
+      "node": "fortkell_right_lamp_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "public",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        117.394257,
+        12.056056,
+        -663.989319
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.266797,
+          0.31,
+          0.266797
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "fortkell_right_lamp",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "fortkell_keystone",
+      "node": "fortkell_keystone",
+      "asset": "coast.crest",
+      "kind": "fixture",
+      "owner": "public",
+      "material": "stone",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        114.906616,
+        14.220535,
+        -664.679993
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.37852,
+          0.0
+        ],
+        "size_m": [
+          0.787636,
+          0.757041,
+          0.359389
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Stair trigger belongs to fortkelldoor. No new portal."
+    }
+  ]
+}

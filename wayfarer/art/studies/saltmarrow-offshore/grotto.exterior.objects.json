@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "cell",
+  "anchor": "vale",
+  "cell": "vale",
+  "objects": [
+    {
+      "id": "grotto_fan_0",
+      "node": "grotto_fan_0",
+      "asset": "coast.coral",
+      "kind": "fixture",
+      "owner": "public",
+      "material": "shell",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        297.402008,
+        3.060201,
+        -1302.994507
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.62637,
+          0.0
+        ],
+        "size_m": [
+          0.868,
+          1.252741,
+          0.190833
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "grotto_fan_2",
+      "node": "grotto_fan_2",
+      "asset": "coast.coral",
+      "kind": "fixture",
+      "owner": "public",
+      "material": "shell",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        302.597992,
+        3.060201,
+        -1302.994507
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.62637,
+          0.0
+        ],
+        "size_m": [
+          0.868,
+          1.252741,
+          0.190833
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    }
+  ]
+}

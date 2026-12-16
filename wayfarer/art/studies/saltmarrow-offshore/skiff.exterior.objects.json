@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "cell",
+  "anchor": "vale",
+  "cell": "vale",
+  "objects": [
+    {
+      "id": "skiff_canvas",
+      "node": "skiff_canvas",
+      "asset": "coast.sail",
+      "kind": "fixture",
+      "owner": "public",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -396.151489,
+        2.821181,
+        -1002.061584
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          1.041364,
+          0.0
+        ],
+        "size_m": [
+          1.630403,
+          2.082727,
+          0.671079
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    }
+  ]
+}

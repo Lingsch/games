@@ -1,0 +1,324 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "cell",
+  "anchor": "vale",
+  "cell": "vale",
+  "objects": [
+    {
+      "id": "netwest_float_0",
+      "node": "netwest_float_0",
+      "asset": "coast.net_float",
+      "kind": "loose",
+      "owner": "public",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -385.320007,
+        4.163061,
+        -996.927063
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.168615,
+          0.0
+        ],
+        "size_m": [
+          0.176,
+          0.33723,
+          0.173058
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.168615,
+        0.0
+      ]
+    },
+    {
+      "id": "netwest_float_1",
+      "node": "netwest_float_1",
+      "asset": "coast.net_float",
+      "kind": "loose",
+      "owner": "public",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -384.880005,
+        4.163061,
+        -996.927063
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.168615,
+          0.0
+        ],
+        "size_m": [
+          0.176,
+          0.33723,
+          0.173058
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.168615,
+        0.0
+      ]
+    },
+    {
+      "id": "netwest_float_2",
+      "node": "netwest_float_2",
+      "asset": "coast.net_float",
+      "kind": "loose",
+      "owner": "public",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -384.440002,
+        4.163061,
+        -996.927063
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.168615,
+          0.0
+        ],
+        "size_m": [
+          0.176,
+          0.33723,
+          0.173058
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.168615,
+        0.0
+      ]
+    },
+    {
+      "id": "netwest_float_3",
+      "node": "netwest_float_3",
+      "asset": "coast.net_float",
+      "kind": "loose",
+      "owner": "public",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -384.0,
+        4.163061,
+        -996.927063
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.168615,
+          0.0
+        ],
+        "size_m": [
+          0.176,
+          0.33723,
+          0.173058
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.168615,
+        0.0
+      ]
+    },
+    {
+      "id": "netwest_float_4",
+      "node": "netwest_float_4",
+      "asset": "coast.net_float",
+      "kind": "loose",
+      "owner": "public",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -383.559998,
+        4.163061,
+        -996.927063
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.168615,
+          0.0
+        ],
+        "size_m": [
+          0.176,
+          0.33723,
+          0.173058
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.168615,
+        0.0
+      ]
+    },
+    {
+      "id": "netwest_float_5",
+      "node": "netwest_float_5",
+      "asset": "coast.net_float",
+      "kind": "loose",
+      "owner": "public",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -383.119995,
+        4.163061,
+        -996.927063
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.168615,
+          0.0
+        ],
+        "size_m": [
+          0.176,
+          0.33723,
+          0.173058
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.168615,
+        0.0
+      ]
+    },
+    {
+      "id": "netwest_float_6",
+      "node": "netwest_float_6",
+      "asset": "coast.net_float",
+      "kind": "loose",
+      "owner": "public",
+      "material": "cork",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -382.679993,
+        4.163061,
+        -996.927063
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.168615,
+          0.0
+        ],
+        "size_m": [
+          0.176,
+          0.33723,
+          0.173058
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.168615,
+        0.0
+      ]
+    }
+  ]
+}

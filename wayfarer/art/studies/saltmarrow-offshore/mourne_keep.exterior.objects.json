@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "cell",
+  "anchor": "vale",
+  "cell": "vale",
+  "objects": [
+    {
+      "id": "mourne_keep_eclipse",
+      "node": "mourne_keep_eclipse",
+      "asset": "coast.crest",
+      "kind": "fixture",
+      "owner": "public",
+      "material": "stone",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        30.0,
+        32.049953,
+        -1484.647461
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.582047,
+          0.0
+        ],
+        "size_m": [
+          1.224,
+          1.164093,
+          0.207001
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Existing mournekeep prompt remains at the threshold."
+    }
+  ]
+}

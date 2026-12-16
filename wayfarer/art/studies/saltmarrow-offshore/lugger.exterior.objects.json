@@ -1,0 +1,340 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "cell",
+  "anchor": "vale",
+  "cell": "vale",
+  "objects": [
+    {
+      "id": "lugger_poop_port",
+      "node": "lugger_poop_port",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "pending",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        25.601999,
+        2.097,
+        -1089.707031
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.35072,
+          0.730266,
+          0.35072
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "lugger_poop_port_glow",
+      "node": "lugger_poop_port_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "pending",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        25.601999,
+        2.193,
+        -1089.707031
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.263862,
+          0.31,
+          0.263862
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "lugger_poop_port",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "lugger_poop_starboard",
+      "node": "lugger_poop_starboard",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "pending",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        28.398001,
+        2.097,
+        -1089.707031
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.35072,
+          0.730266,
+          0.35072
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "lugger_poop_starboard_glow",
+      "node": "lugger_poop_starboard_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "pending",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        28.398001,
+        2.193,
+        -1089.707031
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.263862,
+          0.31,
+          0.263862
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "lugger_poop_starboard",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "lugger_sail_0",
+      "node": "lugger_sail_0",
+      "asset": "coast.sail",
+      "kind": "fixture",
+      "owner": "pending",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        26.984308,
+        6.665572,
+        -1083.424316
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.230834,
+          0.0
+        ],
+        "size_m": [
+          4.591385,
+          0.461668,
+          0.465394
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Furled or torn state belongs to this scenic vessel."
+    },
+    {
+      "id": "lugger_colors_0",
+      "node": "lugger_colors_0",
+      "asset": "coast.pennant",
+      "kind": "fixture",
+      "owner": "pending",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        27.600014,
+        7.796,
+        -1083.446289
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.344,
+          0.0
+        ],
+        "size_m": [
+          1.279972,
+          0.688,
+          0.308714
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "lugger_hawser",
+      "node": "lugger_hawser",
+      "asset": "coast.coil",
+      "kind": "loose",
+      "owner": "pending",
+      "material": "rope",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        27.966999,
+        0.553421,
+        -1082.400879
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.132579,
+          0.0
+        ],
+        "size_m": [
+          0.607455,
+          0.265158,
+          0.613366
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.132579,
+        0.0
+      ]
+    },
+    {
+      "id": "lugger_painter",
+      "node": "lugger_painter",
+      "asset": "coast.coil",
+      "kind": "loose",
+      "owner": "pending",
+      "material": "rope",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        25.919001,
+        0.556421,
+        -1084.961792
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.132579,
+          0.0
+        ],
+        "size_m": [
+          0.607455,
+          0.265158,
+          0.613366
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.132579,
+        0.0
+      ]
+    }
+  ]
+}

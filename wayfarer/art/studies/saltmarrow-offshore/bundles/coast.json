@@ -1,0 +1,626 @@
+{
+  "coast/far/cloth_load.glb": {
+    "placements": 3,
+    "triangles": 1488,
+    "draws": 1,
+    "bytes": 60452,
+    "sha256": "5d5bfb2c5b73a124f2f52fa951887c921b84f8de7dfe1ab1e3c32f9b4595a2bc",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/corsair.glb": {
+    "placements": 10,
+    "triangles": 4828,
+    "draws": 1,
+    "bytes": 220116,
+    "sha256": "75c31917cf89cd59ee45887d9ce9400bc0582c5efa1f8a466f5ca381d54b7cb4",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/cove_landing.glb": {
+    "placements": 4,
+    "triangles": 1344,
+    "draws": 1,
+    "bytes": 61676,
+    "sha256": "ed4516e26705db3942006a8e90af7b203dfe8ee9e06ac62a03f039eb2e83be91",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/dory.glb": {
+    "placements": 1,
+    "triangles": 474,
+    "draws": 1,
+    "bytes": 25464,
+    "sha256": "3315e34c6c0c28402daa30c99b2a03f281adb1ca0898c491daff8246a59e2e7d",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/fishmongers.glb": {
+    "placements": 13,
+    "triangles": 4420,
+    "draws": 1,
+    "bytes": 211468,
+    "sha256": "3e83a452403c8c6211ca6e9ef96a7dacc25f8348bdc5ff2d58430dae361eda6e",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/fortgrim.glb": {
+    "placements": 9,
+    "triangles": 3354,
+    "draws": 1,
+    "bytes": 159288,
+    "sha256": "1c7a219cafc65d578900891961034eb401607c51210a9c34026e1fea5d5b4f2f",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/fortgrim_east_north.glb": {
+    "placements": 1,
+    "triangles": 732,
+    "draws": 1,
+    "bytes": 34240,
+    "sha256": "3554b171bb500836d7752c47081097f3c63384d1f6a67354474e3076c93f4300",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/fortgrim_east_south.glb": {
+    "placements": 1,
+    "triangles": 732,
+    "draws": 1,
+    "bytes": 34240,
+    "sha256": "199a2e3b8f048b0444ef411eb822fd4422cdefc80117800bc20649d85933e687",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/fortgrim_west_north.glb": {
+    "placements": 1,
+    "triangles": 732,
+    "draws": 1,
+    "bytes": 34240,
+    "sha256": "aa0b95f2859bd56267c2346a7ee8d1fde96e4cca9f08342d382c49023454a397",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/fortgrim_west_south.glb": {
+    "placements": 1,
+    "triangles": 732,
+    "draws": 1,
+    "bytes": 34240,
+    "sha256": "1aeef8c9f400ffb0fdda117d205abda130ab3604c665e1109d138042cd484a03",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/fortkell.glb": {
+    "placements": 9,
+    "triangles": 2964,
+    "draws": 1,
+    "bytes": 136496,
+    "sha256": "dbfd44a85cf600537fd3e7eeaa0d64446de13cce90d1f835eb03d75dbf000d0f",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/fortkell_east_north.glb": {
+    "placements": 1,
+    "triangles": 732,
+    "draws": 1,
+    "bytes": 34240,
+    "sha256": "ee9f05d5c276ed84016c7ed9907a6e9f2aaefb0fd731e6564dfafe9076bf3212",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/fortkell_east_south.glb": {
+    "placements": 1,
+    "triangles": 732,
+    "draws": 1,
+    "bytes": 34240,
+    "sha256": "0df446f6764e67fb386359b7df06bf1e9b46fbb5de21374b1e1c80f20c816d16",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/fortkell_west_north.glb": {
+    "placements": 1,
+    "triangles": 732,
+    "draws": 1,
+    "bytes": 34240,
+    "sha256": "7088d26da9a66d486a16b4ced6dead208d0ac7f64c0aaeb8c1fbb7e48ba65d17",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/fortkell_west_south.glb": {
+    "placements": 1,
+    "triangles": 732,
+    "draws": 1,
+    "bytes": 34240,
+    "sha256": "46150a77b1b904c9274db6f67abc18681de78dce57a61496b39900cfacd4800a",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/fountain.glb": {
+    "placements": 6,
+    "triangles": 2952,
+    "draws": 1,
+    "bytes": 135720,
+    "sha256": "94771576bf58fa146793e999d6d698f037bfa424041983a11db47b1503c42a73",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/grotto.glb": {
+    "placements": 2,
+    "triangles": 1896,
+    "draws": 1,
+    "bytes": 96748,
+    "sha256": "95cc47b6f2f6c0482051be42aee90fb9f01431c4680e95f9e02cebceb35ed835",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/gull_isle.glb": {
+    "placements": 4,
+    "triangles": 1828,
+    "draws": 1,
+    "bytes": 87612,
+    "sha256": "03fbbbc5ec7e33af9aa605b7f76799b1a734bf4c661682dfda93841a1d347440",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/jetty.glb": {
+    "placements": 4,
+    "triangles": 1520,
+    "draws": 1,
+    "bytes": 65004,
+    "sha256": "1fe7fb699ce73d6b64054fc9500881afb13fe10d1e4d6c7a6c09dac127a42546",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/lugger.glb": {
+    "placements": 8,
+    "triangles": 3752,
+    "draws": 1,
+    "bytes": 162168,
+    "sha256": "3d6182cf0f8f07afd2a6fd9079f68f3dda87fa2ed4cf22a9ea898b365b8e71bd",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/merchant.glb": {
+    "placements": 12,
+    "triangles": 4816,
+    "draws": 1,
+    "bytes": 209524,
+    "sha256": "1725caf4e963f8545c81cd8f4f32dc868fb222a729705a74cc66b4c26b3166bd",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/mourne_crown.glb": {
+    "placements": 1,
+    "triangles": 850,
+    "draws": 1,
+    "bytes": 40984,
+    "sha256": "47fffa3fb04b76b07ecafb330dd0435e4db7f86b905cf6d0d19d2ee48d8cd63e",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/mourne_gate.glb": {
+    "placements": 2,
+    "triangles": 1044,
+    "draws": 1,
+    "bytes": 42472,
+    "sha256": "776bd1fb21f4efede17e47e48a93d34242d2ba9b02ba8bf85f910b9524df2a15",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/mourne_keep.glb": {
+    "placements": 1,
+    "triangles": 624,
+    "draws": 1,
+    "bytes": 23208,
+    "sha256": "2356a0ffd00a1fa7672be32f8042bab5b1cb6ca249840dcfdf852ae423d29efd",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/mourne_landing.glb": {
+    "placements": 4,
+    "triangles": 1344,
+    "draws": 1,
+    "bytes": 58288,
+    "sha256": "1922318cc59785394a4c4f428ff9e8f8e9376d2dcfc2126f3df595d34ffd6413",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/neteast.glb": {
+    "placements": 7,
+    "triangles": 688,
+    "draws": 1,
+    "bytes": 31852,
+    "sha256": "dad5259f29e03d360032fcdfe1e93a70879db26ad017b75c5388c76c5bdd91d5",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/netwest.glb": {
+    "placements": 7,
+    "triangles": 688,
+    "draws": 1,
+    "bytes": 31852,
+    "sha256": "751b147e2c6ac288d5ffd9fd87a34497d3b21087c4021b3c14e83b111e075254",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/notices.glb": {
+    "placements": 4,
+    "triangles": 1280,
+    "draws": 1,
+    "bytes": 50808,
+    "sha256": "34026792dbccea17b89ef66647866e06a226acca9b89fcb6b6e40344d1191ea1",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/orchard.glb": {
+    "placements": 13,
+    "triangles": 3988,
+    "draws": 1,
+    "bytes": 188024,
+    "sha256": "736a46bf5b393efb676ca8fc642d6097f1dbd7079694c2df2f4619f9d5629312",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/packet.glb": {
+    "placements": 10,
+    "triangles": 4284,
+    "draws": 1,
+    "bytes": 183944,
+    "sha256": "1a65faa924b32c6dd215aaeb5c625ed9354f35fec8f412b63a66e36dc04a2119",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/reef.glb": {
+    "placements": 3,
+    "triangles": 2944,
+    "draws": 1,
+    "bytes": 158588,
+    "sha256": "3814db78f1832c98f15724051488ed9d3c856a73bd15882f6c06ca502702f4dc",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/salt_load.glb": {
+    "placements": 3,
+    "triangles": 1488,
+    "draws": 1,
+    "bytes": 60448,
+    "sha256": "748e6a62dc764fdd0a4e0292266b31f3ae72d4c065062b3bc41f003517ad2b99",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/shoals.glb": {
+    "placements": 3,
+    "triangles": 3092,
+    "draws": 1,
+    "bytes": 166204,
+    "sha256": "fa75b0a03c3bf7d7151c2c20100e942560c344ba5b798df14170807b9e13f1c0",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/skiff.glb": {
+    "placements": 1,
+    "triangles": 474,
+    "draws": 1,
+    "bytes": 25372,
+    "sha256": "a28133e439eb8642317c03e3d80c551655c6b087cc624ea4176af0031194e3b0",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/spices.glb": {
+    "placements": 13,
+    "triangles": 4564,
+    "draws": 1,
+    "bytes": 210380,
+    "sha256": "2427def83450def4c86a0f4b649483e719e5c414b6f446515d0a6a821bc5fc11",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/strand.glb": {
+    "placements": 3,
+    "triangles": 2944,
+    "draws": 1,
+    "bytes": 158980,
+    "sha256": "fe0cacb0999083baa706234adf3bd7ab234934c34076a893ff9960f78aad6ca0",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/tender.glb": {
+    "placements": 1,
+    "triangles": 474,
+    "draws": 1,
+    "bytes": 25452,
+    "sha256": "4d6dec3865bbc89b393686314a2ed490dfe3aac0da5fca7ca7a22f02461b7ac4",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/wharf_east.glb": {
+    "placements": 3,
+    "triangles": 1488,
+    "draws": 1,
+    "bytes": 60452,
+    "sha256": "9b5ebd6d45f666f7bb7242731ae1dd822f7531b85c93ef324930bcf756b0e356",
+    "archive": "coast-01.zip"
+  },
+  "coast/far/wharf_west.glb": {
+    "placements": 3,
+    "triangles": 1488,
+    "draws": 1,
+    "bytes": 60452,
+    "sha256": "2e9c904ff96eab6bb7563adc920998ff74c11e74420a07dd42e0c1d15179ec15",
+    "archive": "coast-01.zip"
+  },
+  "coast/near/cloth_load.glb": {
+    "placements": 3,
+    "triangles": 1488,
+    "draws": 1,
+    "bytes": 60452,
+    "sha256": "5d5bfb2c5b73a124f2f52fa951887c921b84f8de7dfe1ab1e3c32f9b4595a2bc",
+    "archive": "coast-01.zip"
+  },
+  "coast/near/corsair.glb": {
+    "placements": 10,
+    "triangles": 11908,
+    "draws": 1,
+    "bytes": 572112,
+    "sha256": "5b8de89d58642b82bb05a75604911b1c53049206ebb211c88fc0db81acf153dc",
+    "archive": "coast-02.zip"
+  },
+  "coast/near/cove_landing.glb": {
+    "placements": 4,
+    "triangles": 5184,
+    "draws": 1,
+    "bytes": 234676,
+    "sha256": "edc1c9a11a45e837bf85c7eaae9ea12956b6c0af216faac202c69477adb33779",
+    "archive": "coast-02.zip"
+  },
+  "coast/near/dory.glb": {
+    "placements": 1,
+    "triangles": 474,
+    "draws": 1,
+    "bytes": 25464,
+    "sha256": "3315e34c6c0c28402daa30c99b2a03f281adb1ca0898c491daff8246a59e2e7d",
+    "archive": "coast-02.zip"
+  },
+  "coast/near/fishmongers.glb": {
+    "placements": 13,
+    "triangles": 4924,
+    "draws": 1,
+    "bytes": 236448,
+    "sha256": "d89389a761a36fbef9ee72bb03ae03aad2c8b01d1816e57a285a0729f6a51edd",
+    "archive": "coast-02.zip"
+  },
+  "coast/near/fortgrim.glb": {
+    "placements": 9,
+    "triangles": 8174,
+    "draws": 1,
+    "bytes": 395900,
+    "sha256": "b86da15645570281333a39f12c55bb11469e418a0de2d3d99ad3c4e26329e654",
+    "archive": "coast-02.zip"
+  },
+  "coast/near/fortgrim_east_north.glb": {
+    "placements": 1,
+    "triangles": 2676,
+    "draws": 1,
+    "bytes": 126548,
+    "sha256": "877ac5d8db3211bd5871b582aeefa1f0367151d5bd80afb0a050536f53426066",
+    "archive": "coast-02.zip"
+  },
+  "coast/near/fortgrim_east_south.glb": {
+    "placements": 1,
+    "triangles": 2676,
+    "draws": 1,
+    "bytes": 126548,
+    "sha256": "3b9571d72c416d75e22fa80f0673604b9e080ff5c9a6156d460747539314dc74",
+    "archive": "coast-02.zip"
+  },
+  "coast/near/fortgrim_west_north.glb": {
+    "placements": 1,
+    "triangles": 2676,
+    "draws": 1,
+    "bytes": 126548,
+    "sha256": "2e6b6de218ba0cf060a324ad5ad192c47cb52b9fa44699d1a633a12c858b391d",
+    "archive": "coast-02.zip"
+  },
+  "coast/near/fortgrim_west_south.glb": {
+    "placements": 1,
+    "triangles": 2676,
+    "draws": 1,
+    "bytes": 126548,
+    "sha256": "8920617795dee22293fa0787e39a2a4012f886c38b21c5e9dc6518b4ceff0b04",
+    "archive": "coast-02.zip"
+  },
+  "coast/near/fortkell.glb": {
+    "placements": 9,
+    "triangles": 7784,
+    "draws": 1,
+    "bytes": 372052,
+    "sha256": "94a46d08db6994f6b708bb0564ee3207e996fc4f76d0a70f48f0b7e76dd92f88",
+    "archive": "coast-02.zip"
+  },
+  "coast/near/fortkell_east_north.glb": {
+    "placements": 1,
+    "triangles": 2676,
+    "draws": 1,
+    "bytes": 126548,
+    "sha256": "a6ab961bbdd0fa2e5dd57c3abdda368f006960fd0f27b55656412f9209e3e737",
+    "archive": "coast-02.zip"
+  },
+  "coast/near/fortkell_east_south.glb": {
+    "placements": 1,
+    "triangles": 2676,
+    "draws": 1,
+    "bytes": 126548,
+    "sha256": "5594c0f11db8cdafa4ad1168a746caa97610baeeb96d8598c8979fc15595df6a",
+    "archive": "coast-02.zip"
+  },
+  "coast/near/fortkell_west_north.glb": {
+    "placements": 1,
+    "triangles": 2676,
+    "draws": 1,
+    "bytes": 126548,
+    "sha256": "b217f2a5eb861b29e6ecdc3c65a8c9f2e35b366130f88f201867682ae3820cb6",
+    "archive": "coast-02.zip"
+  },
+  "coast/near/fortkell_west_south.glb": {
+    "placements": 1,
+    "triangles": 2676,
+    "draws": 1,
+    "bytes": 126548,
+    "sha256": "24b632a3ebd3adcfaa204d98a7a864b39fa0110d014e893573fbbf31981c9574",
+    "archive": "coast-02.zip"
+  },
+  "coast/near/fountain.glb": {
+    "placements": 6,
+    "triangles": 2952,
+    "draws": 1,
+    "bytes": 135720,
+    "sha256": "94771576bf58fa146793e999d6d698f037bfa424041983a11db47b1503c42a73",
+    "archive": "coast-02.zip"
+  },
+  "coast/near/grotto.glb": {
+    "placements": 2,
+    "triangles": 5424,
+    "draws": 1,
+    "bytes": 274244,
+    "sha256": "1e1ddecda75741df2576a1130b4aa3f8869b3bec48c98fba2f49c2cbf9ceac25",
+    "archive": "coast-02.zip"
+  },
+  "coast/near/gull_isle.glb": {
+    "placements": 4,
+    "triangles": 6892,
+    "draws": 1,
+    "bytes": 328916,
+    "sha256": "dcd283af15efcbf90728cf92cf686b15927c32e2acbf8bef6de992f4ba18fa46",
+    "archive": "coast-02.zip"
+  },
+  "coast/near/jetty.glb": {
+    "placements": 4,
+    "triangles": 6128,
+    "draws": 1,
+    "bytes": 273448,
+    "sha256": "464dba56686310c22977c6a1425cf5d21e0984b4fa44de847b86d0baca22cf96",
+    "archive": "coast-03.zip"
+  },
+  "coast/near/lugger.glb": {
+    "placements": 8,
+    "triangles": 10544,
+    "draws": 1,
+    "bytes": 488828,
+    "sha256": "2dbe3417311a5191ee45b4f3bc9558694a8903149291fe729e4d18f31fcc407e",
+    "archive": "coast-03.zip"
+  },
+  "coast/near/merchant.glb": {
+    "placements": 12,
+    "triangles": 12184,
+    "draws": 1,
+    "bytes": 561528,
+    "sha256": "b24c82cc8207a66a91db5fcef86b595a78836e781e057c047a01617e80a344c6",
+    "archive": "coast-03.zip"
+  },
+  "coast/near/mourne_crown.glb": {
+    "placements": 1,
+    "triangles": 3650,
+    "draws": 1,
+    "bytes": 180544,
+    "sha256": "3350798cf7e3f300f50b83866ce98b02a80eb390da92129d45e8f727527979c3",
+    "archive": "coast-03.zip"
+  },
+  "coast/near/mourne_gate.glb": {
+    "placements": 2,
+    "triangles": 2620,
+    "draws": 1,
+    "bytes": 104540,
+    "sha256": "a064044a20fb5d663fe5aa61b6a82321757de1d4b27e5c9a7548f1109a379ce2",
+    "archive": "coast-03.zip"
+  },
+  "coast/near/mourne_keep.glb": {
+    "placements": 1,
+    "triangles": 1880,
+    "draws": 1,
+    "bytes": 70108,
+    "sha256": "c5a3f11986c2a39377ed1082a01595863db9b0db28587717717e8097a616b3d9",
+    "archive": "coast-03.zip"
+  },
+  "coast/near/mourne_landing.glb": {
+    "placements": 4,
+    "triangles": 5184,
+    "draws": 1,
+    "bytes": 230264,
+    "sha256": "5074bfa75b7b4330b1553a8736671304f2f86e0ac59bad0fe8e6de3c8c94880f",
+    "archive": "coast-03.zip"
+  },
+  "coast/near/neteast.glb": {
+    "placements": 7,
+    "triangles": 688,
+    "draws": 1,
+    "bytes": 31852,
+    "sha256": "dad5259f29e03d360032fcdfe1e93a70879db26ad017b75c5388c76c5bdd91d5",
+    "archive": "coast-03.zip"
+  },
+  "coast/near/netwest.glb": {
+    "placements": 7,
+    "triangles": 688,
+    "draws": 1,
+    "bytes": 31852,
+    "sha256": "751b147e2c6ac288d5ffd9fd87a34497d3b21087c4021b3c14e83b111e075254",
+    "archive": "coast-03.zip"
+  },
+  "coast/near/notices.glb": {
+    "placements": 4,
+    "triangles": 1280,
+    "draws": 1,
+    "bytes": 50808,
+    "sha256": "34026792dbccea17b89ef66647866e06a226acca9b89fcb6b6e40344d1191ea1",
+    "archive": "coast-03.zip"
+  },
+  "coast/near/orchard.glb": {
+    "placements": 13,
+    "triangles": 4492,
+    "draws": 1,
+    "bytes": 213688,
+    "sha256": "1ac6089450230aecfd48fce85c3c6d9aa179aa600a84592b463befb618b450a5",
+    "archive": "coast-03.zip"
+  },
+  "coast/near/packet.glb": {
+    "placements": 10,
+    "triangles": 11364,
+    "draws": 1,
+    "bytes": 520684,
+    "sha256": "1bbc552a73c1becbe268c21006034ee4f8f7f709f79b303d01e0dc23fb71321d",
+    "archive": "coast-03.zip"
+  },
+  "coast/near/reef.glb": {
+    "placements": 3,
+    "triangles": 11708,
+    "draws": 1,
+    "bytes": 631444,
+    "sha256": "8e526d96403dbbd3c8dfd1bd750bb821df33e9e776201797a5609c64226fc85b",
+    "archive": "coast-03.zip"
+  },
+  "coast/near/salt_load.glb": {
+    "placements": 3,
+    "triangles": 1488,
+    "draws": 1,
+    "bytes": 60448,
+    "sha256": "748e6a62dc764fdd0a4e0292266b31f3ae72d4c065062b3bc41f003517ad2b99",
+    "archive": "coast-03.zip"
+  },
+  "coast/near/shoals.glb": {
+    "placements": 3,
+    "triangles": 11856,
+    "draws": 1,
+    "bytes": 638388,
+    "sha256": "62af00d557bc7e5bcfce34d758bea917d1802cb96b1310c22a876c9a02be7281",
+    "archive": "coast-04.zip"
+  },
+  "coast/near/skiff.glb": {
+    "placements": 1,
+    "triangles": 474,
+    "draws": 1,
+    "bytes": 25372,
+    "sha256": "a28133e439eb8642317c03e3d80c551655c6b087cc624ea4176af0031194e3b0",
+    "archive": "coast-04.zip"
+  },
+  "coast/near/spices.glb": {
+    "placements": 13,
+    "triangles": 5068,
+    "draws": 1,
+    "bytes": 236000,
+    "sha256": "469951d0a97a6be3f6bb309b09e64fb29bb134a07dc347c901069ee63255ced9",
+    "archive": "coast-04.zip"
+  },
+  "coast/near/strand.glb": {
+    "placements": 3,
+    "triangles": 11708,
+    "draws": 1,
+    "bytes": 631304,
+    "sha256": "6a596598be2732c3e5a767b0758c25cbe40bae42964674b46542afd53ed3ac87",
+    "archive": "coast-04.zip"
+  },
+  "coast/near/tender.glb": {
+    "placements": 1,
+    "triangles": 474,
+    "draws": 1,
+    "bytes": 25452,
+    "sha256": "4d6dec3865bbc89b393686314a2ed490dfe3aac0da5fca7ca7a22f02461b7ac4",
+    "archive": "coast-04.zip"
+  },
+  "coast/near/wharf_east.glb": {
+    "placements": 3,
+    "triangles": 1488,
+    "draws": 1,
+    "bytes": 60452,
+    "sha256": "9b5ebd6d45f666f7bb7242731ae1dd822f7531b85c93ef324930bcf756b0e356",
+    "archive": "coast-04.zip"
+  },
+  "coast/near/wharf_west.glb": {
+    "placements": 3,
+    "triangles": 1488,
+    "draws": 1,
+    "bytes": 60452,
+    "sha256": "2e9c904ff96eab6bb7563adc920998ff74c11e74420a07dd42e0c1d15179ec15",
+    "archive": "coast-04.zip"
+  }
+}

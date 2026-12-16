@@ -1,0 +1,609 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "cell",
+  "anchor": "vale",
+  "cell": "vale",
+  "objects": [
+    {
+      "id": "spices_awning",
+      "node": "spices_awning",
+      "asset": "coast.canopy",
+      "kind": "fixture",
+      "owner": "pending",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        12.0,
+        6.954187,
+        -988.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.613348,
+          0.0
+        ],
+        "size_m": [
+          4.164437,
+          1.226696,
+          3.721317
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "spices_tray_0",
+      "node": "spices_tray_0",
+      "asset": "coast.tray",
+      "kind": "loose",
+      "owner": "pending",
+      "material": "wood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        12.700935,
+        5.8125,
+        -987.578308
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.089,
+          0.0
+        ],
+        "size_m": [
+          1.198107,
+          0.178,
+          1.270823
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.089,
+        0.0
+      ],
+      "notes": "Open tray. Use floor and four rim proxies before enabling physics."
+    },
+    {
+      "id": "spices_tray_0_stock_0",
+      "node": "spices_tray_0_stock_0",
+      "asset": "coast.spice_pouch",
+      "kind": "loose",
+      "owner": "pending",
+      "material": "linen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        12.981705,
+        5.876,
+        -987.600769
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1655,
+          0.0
+        ],
+        "size_m": [
+          0.213494,
+          0.331,
+          0.213494
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1655,
+        0.0
+      ],
+      "support": "spices_tray_0",
+      "notes": "Scenic display. Pending vendor and catalog matching."
+    },
+    {
+      "id": "spices_tray_0_stock_1",
+      "node": "spices_tray_0_stock_1",
+      "asset": "coast.spice_pouch",
+      "kind": "loose",
+      "owner": "pending",
+      "material": "linen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        12.700935,
+        5.876,
+        -987.578308
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1655,
+          0.0
+        ],
+        "size_m": [
+          0.213494,
+          0.331,
+          0.213494
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1655,
+        0.0
+      ],
+      "support": "spices_tray_0",
+      "notes": "Scenic display. Pending vendor and catalog matching."
+    },
+    {
+      "id": "spices_tray_0_stock_2",
+      "node": "spices_tray_0_stock_2",
+      "asset": "coast.spice_pouch",
+      "kind": "loose",
+      "owner": "pending",
+      "material": "linen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        12.420165,
+        5.876,
+        -987.555847
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1655,
+          0.0
+        ],
+        "size_m": [
+          0.213494,
+          0.331,
+          0.213494
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1655,
+        0.0
+      ],
+      "support": "spices_tray_0",
+      "notes": "Scenic display. Pending vendor and catalog matching."
+    },
+    {
+      "id": "spices_tray_1",
+      "node": "spices_tray_1",
+      "asset": "coast.tray",
+      "kind": "loose",
+      "owner": "pending",
+      "material": "wood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        12.0,
+        5.8125,
+        -988.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.089,
+          0.0
+        ],
+        "size_m": [
+          1.198107,
+          0.178,
+          1.270823
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.089,
+        0.0
+      ],
+      "notes": "Open tray. Use floor and four rim proxies before enabling physics."
+    },
+    {
+      "id": "spices_tray_1_stock_0",
+      "node": "spices_tray_1_stock_0",
+      "asset": "coast.spice_pouch",
+      "kind": "loose",
+      "owner": "pending",
+      "material": "linen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        12.280769,
+        5.876,
+        -988.022461
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1655,
+          0.0
+        ],
+        "size_m": [
+          0.213494,
+          0.331,
+          0.213494
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1655,
+        0.0
+      ],
+      "support": "spices_tray_1",
+      "notes": "Scenic display. Pending vendor and catalog matching."
+    },
+    {
+      "id": "spices_tray_1_stock_1",
+      "node": "spices_tray_1_stock_1",
+      "asset": "coast.spice_pouch",
+      "kind": "loose",
+      "owner": "pending",
+      "material": "linen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        12.0,
+        5.876,
+        -988.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1655,
+          0.0
+        ],
+        "size_m": [
+          0.213494,
+          0.331,
+          0.213494
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1655,
+        0.0
+      ],
+      "support": "spices_tray_1",
+      "notes": "Scenic display. Pending vendor and catalog matching."
+    },
+    {
+      "id": "spices_tray_1_stock_2",
+      "node": "spices_tray_1_stock_2",
+      "asset": "coast.spice_pouch",
+      "kind": "loose",
+      "owner": "pending",
+      "material": "linen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        11.719231,
+        5.876,
+        -987.977539
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1655,
+          0.0
+        ],
+        "size_m": [
+          0.213494,
+          0.331,
+          0.213494
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1655,
+        0.0
+      ],
+      "support": "spices_tray_1",
+      "notes": "Scenic display. Pending vendor and catalog matching."
+    },
+    {
+      "id": "spices_tray_2",
+      "node": "spices_tray_2",
+      "asset": "coast.tray",
+      "kind": "loose",
+      "owner": "pending",
+      "material": "wood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        11.299065,
+        5.8125,
+        -988.421692
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.089,
+          0.0
+        ],
+        "size_m": [
+          1.198107,
+          0.178,
+          1.270823
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.089,
+        0.0
+      ],
+      "notes": "Open tray. Use floor and four rim proxies before enabling physics."
+    },
+    {
+      "id": "spices_tray_2_stock_0",
+      "node": "spices_tray_2_stock_0",
+      "asset": "coast.spice_pouch",
+      "kind": "loose",
+      "owner": "pending",
+      "material": "linen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        11.579835,
+        5.876,
+        -988.444153
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1655,
+          0.0
+        ],
+        "size_m": [
+          0.213494,
+          0.331,
+          0.213494
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1655,
+        0.0
+      ],
+      "support": "spices_tray_2",
+      "notes": "Scenic display. Pending vendor and catalog matching."
+    },
+    {
+      "id": "spices_tray_2_stock_1",
+      "node": "spices_tray_2_stock_1",
+      "asset": "coast.spice_pouch",
+      "kind": "loose",
+      "owner": "pending",
+      "material": "linen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        11.299065,
+        5.876,
+        -988.421692
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1655,
+          0.0
+        ],
+        "size_m": [
+          0.213494,
+          0.331,
+          0.213494
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1655,
+        0.0
+      ],
+      "support": "spices_tray_2",
+      "notes": "Scenic display. Pending vendor and catalog matching."
+    },
+    {
+      "id": "spices_tray_2_stock_2",
+      "node": "spices_tray_2_stock_2",
+      "asset": "coast.spice_pouch",
+      "kind": "loose",
+      "owner": "pending",
+      "material": "linen",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        11.018295,
+        5.876,
+        -988.399231
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1655,
+          0.0
+        ],
+        "size_m": [
+          0.213494,
+          0.331,
+          0.213494
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1655,
+        0.0
+      ],
+      "support": "spices_tray_2",
+      "notes": "Scenic display. Pending vendor and catalog matching."
+    }
+  ]
+}

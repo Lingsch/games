@@ -1,0 +1,609 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "cell",
+  "anchor": "vale",
+  "cell": "vale",
+  "objects": [
+    {
+      "id": "fishmongers_awning",
+      "node": "fishmongers_awning",
+      "asset": "coast.canopy",
+      "kind": "fixture",
+      "owner": "pending",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -10.002646,
+        6.954187,
+        -1012.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.613348,
+          0.0
+        ],
+        "size_m": [
+          4.115336,
+          1.226696,
+          3.419971
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "fishmongers_tray_0",
+      "node": "fishmongers_tray_0",
+      "asset": "coast.tray",
+      "kind": "loose",
+      "owner": "pending",
+      "material": "wood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -10.753428,
+        5.8125,
+        -1011.681458
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.089,
+          0.0
+        ],
+        "size_m": [
+          1.122156,
+          0.178,
+          1.235396
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.089,
+        0.0
+      ],
+      "notes": "Open tray. Use floor and four rim proxies before enabling physics."
+    },
+    {
+      "id": "fishmongers_tray_0_stock_0",
+      "node": "fishmongers_tray_0_stock_0",
+      "asset": "coast.catch",
+      "kind": "loose",
+      "owner": "pending",
+      "material": "fish",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -11.013399,
+        5.876045,
+        -1011.659546
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.097473,
+          0.0
+        ],
+        "size_m": [
+          0.397896,
+          0.194946,
+          0.65041
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.097473,
+        0.0
+      ],
+      "support": "fishmongers_tray_0",
+      "notes": "Scenic display. Pending vendor and catalog matching."
+    },
+    {
+      "id": "fishmongers_tray_0_stock_1",
+      "node": "fishmongers_tray_0_stock_1",
+      "asset": "coast.catch",
+      "kind": "loose",
+      "owner": "pending",
+      "material": "fish",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -10.802477,
+        5.876045,
+        -1011.748718
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.097473,
+          0.0
+        ],
+        "size_m": [
+          0.397896,
+          0.194946,
+          0.65041
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.097473,
+        0.0
+      ],
+      "support": "fishmongers_tray_0",
+      "notes": "Scenic display. Pending vendor and catalog matching."
+    },
+    {
+      "id": "fishmongers_tray_0_stock_2",
+      "node": "fishmongers_tray_0_stock_2",
+      "asset": "coast.catch",
+      "kind": "loose",
+      "owner": "pending",
+      "material": "fish",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -10.591554,
+        5.876045,
+        -1011.837891
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.097473,
+          0.0
+        ],
+        "size_m": [
+          0.397896,
+          0.194946,
+          0.65041
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.097473,
+        0.0
+      ],
+      "support": "fishmongers_tray_0",
+      "notes": "Scenic display. Pending vendor and catalog matching."
+    },
+    {
+      "id": "fishmongers_tray_1",
+      "node": "fishmongers_tray_1",
+      "asset": "coast.tray",
+      "kind": "loose",
+      "owner": "pending",
+      "material": "wood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -10.0,
+        5.8125,
+        -1012.0
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.089,
+          0.0
+        ],
+        "size_m": [
+          1.122156,
+          0.178,
+          1.235396
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.089,
+        0.0
+      ],
+      "notes": "Open tray. Use floor and four rim proxies before enabling physics."
+    },
+    {
+      "id": "fishmongers_tray_1_stock_0",
+      "node": "fishmongers_tray_1_stock_0",
+      "asset": "coast.catch",
+      "kind": "loose",
+      "owner": "pending",
+      "material": "fish",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -10.259972,
+        5.876045,
+        -1011.978088
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.097473,
+          0.0
+        ],
+        "size_m": [
+          0.397896,
+          0.194946,
+          0.65041
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.097473,
+        0.0
+      ],
+      "support": "fishmongers_tray_1",
+      "notes": "Scenic display. Pending vendor and catalog matching."
+    },
+    {
+      "id": "fishmongers_tray_1_stock_1",
+      "node": "fishmongers_tray_1_stock_1",
+      "asset": "coast.catch",
+      "kind": "loose",
+      "owner": "pending",
+      "material": "fish",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -10.049048,
+        5.876045,
+        -1012.067261
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.097473,
+          0.0
+        ],
+        "size_m": [
+          0.397896,
+          0.194946,
+          0.65041
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.097473,
+        0.0
+      ],
+      "support": "fishmongers_tray_1",
+      "notes": "Scenic display. Pending vendor and catalog matching."
+    },
+    {
+      "id": "fishmongers_tray_1_stock_2",
+      "node": "fishmongers_tray_1_stock_2",
+      "asset": "coast.catch",
+      "kind": "loose",
+      "owner": "pending",
+      "material": "fish",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -9.838126,
+        5.876045,
+        -1012.156433
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.097473,
+          0.0
+        ],
+        "size_m": [
+          0.397896,
+          0.194946,
+          0.65041
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.097473,
+        0.0
+      ],
+      "support": "fishmongers_tray_1",
+      "notes": "Scenic display. Pending vendor and catalog matching."
+    },
+    {
+      "id": "fishmongers_tray_2",
+      "node": "fishmongers_tray_2",
+      "asset": "coast.tray",
+      "kind": "loose",
+      "owner": "pending",
+      "material": "wood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -9.246572,
+        5.8125,
+        -1012.318542
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.089,
+          0.0
+        ],
+        "size_m": [
+          1.122156,
+          0.178,
+          1.235396
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.089,
+        0.0
+      ],
+      "notes": "Open tray. Use floor and four rim proxies before enabling physics."
+    },
+    {
+      "id": "fishmongers_tray_2_stock_0",
+      "node": "fishmongers_tray_2_stock_0",
+      "asset": "coast.catch",
+      "kind": "loose",
+      "owner": "pending",
+      "material": "fish",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -9.506544,
+        5.876045,
+        -1012.296631
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.097473,
+          0.0
+        ],
+        "size_m": [
+          0.397896,
+          0.194946,
+          0.65041
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.097473,
+        0.0
+      ],
+      "support": "fishmongers_tray_2",
+      "notes": "Scenic display. Pending vendor and catalog matching."
+    },
+    {
+      "id": "fishmongers_tray_2_stock_1",
+      "node": "fishmongers_tray_2_stock_1",
+      "asset": "coast.catch",
+      "kind": "loose",
+      "owner": "pending",
+      "material": "fish",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -9.295621,
+        5.876045,
+        -1012.385803
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.097473,
+          0.0
+        ],
+        "size_m": [
+          0.397896,
+          0.194946,
+          0.65041
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.097473,
+        0.0
+      ],
+      "support": "fishmongers_tray_2",
+      "notes": "Scenic display. Pending vendor and catalog matching."
+    },
+    {
+      "id": "fishmongers_tray_2_stock_2",
+      "node": "fishmongers_tray_2_stock_2",
+      "asset": "coast.catch",
+      "kind": "loose",
+      "owner": "pending",
+      "material": "fish",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -9.084698,
+        5.876045,
+        -1012.474976
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.097473,
+          0.0
+        ],
+        "size_m": [
+          0.397896,
+          0.194946,
+          0.65041
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.097473,
+        0.0
+      ],
+      "support": "fishmongers_tray_2",
+      "notes": "Scenic display. Pending vendor and catalog matching."
+    }
+  ]
+}

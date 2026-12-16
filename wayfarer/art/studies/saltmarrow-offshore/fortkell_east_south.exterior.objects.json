@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "cell",
+  "anchor": "vale",
+  "cell": "vale",
+  "objects": [
+    {
+      "id": "fortkell_east_south_trailing_fern",
+      "node": "fortkell_east_south_trailing_fern",
+      "asset": "coast.rock_fern",
+      "kind": "fixture",
+      "owner": "public",
+      "material": "leaf",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        123.93013,
+        18.567581,
+        -643.744873
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.419749,
+          0.0
+        ],
+        "size_m": [
+          0.932791,
+          0.839499,
+          0.489661
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    }
+  ]
+}

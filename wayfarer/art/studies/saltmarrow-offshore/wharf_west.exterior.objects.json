@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "cell",
+  "anchor": "vale",
+  "cell": "vale",
+  "objects": [
+    {
+      "id": "wharf_west_case_0",
+      "node": "wharf_west_case_0",
+      "asset": "coast.sealed_freight",
+      "kind": "fixture",
+      "owner": "public",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -39.660511,
+        1.756058,
+        -1050.84082
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.6165,
+          0.0
+        ],
+        "size_m": [
+          1.534554,
+          1.233,
+          1.657186
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed scenic load. Keep existing stack collider and nearby admiral containers."
+    },
+    {
+      "id": "wharf_west_case_1",
+      "node": "wharf_west_case_1",
+      "asset": "coast.sealed_freight",
+      "kind": "fixture",
+      "owner": "public",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -38.339489,
+        1.756058,
+        -1051.164185
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.6165,
+          0.0
+        ],
+        "size_m": [
+          1.534554,
+          1.233,
+          1.657186
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed scenic load. Keep existing stack collider and nearby admiral containers."
+    },
+    {
+      "id": "wharf_west_case_2",
+      "node": "wharf_west_case_2",
+      "asset": "coast.sealed_freight",
+      "kind": "fixture",
+      "owner": "public",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -38.786304,
+        2.996058,
+        -1051.05481
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.6165,
+          0.0
+        ],
+        "size_m": [
+          1.534554,
+          1.233,
+          1.657186
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed scenic load. Keep existing stack collider and nearby admiral containers."
+    }
+  ]
+}

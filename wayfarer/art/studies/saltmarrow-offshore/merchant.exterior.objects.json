@@ -1,0 +1,498 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "cell",
+  "anchor": "vale",
+  "cell": "vale",
+  "objects": [
+    {
+      "id": "merchant_poop_port",
+      "node": "merchant_poop_port",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "pending",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        42.897999,
+        2.097,
+        -1070.098022
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.35072,
+          0.730266,
+          0.35072
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "merchant_poop_port_glow",
+      "node": "merchant_poop_port_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "pending",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        42.897999,
+        2.193,
+        -1070.098022
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.263862,
+          0.31,
+          0.263862
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "merchant_poop_port",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "merchant_poop_starboard",
+      "node": "merchant_poop_starboard",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "pending",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        40.101997,
+        2.097,
+        -1070.098022
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.35072,
+          0.730266,
+          0.35072
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "merchant_poop_starboard_glow",
+      "node": "merchant_poop_starboard_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "pending",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        40.101997,
+        2.193,
+        -1070.098022
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.263862,
+          0.31,
+          0.263862
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "merchant_poop_starboard",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "merchant_sail_0",
+      "node": "merchant_sail_0",
+      "asset": "coast.sail",
+      "kind": "fixture",
+      "owner": "pending",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        41.515694,
+        6.665572,
+        -1081.940674
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.230834,
+          0.0
+        ],
+        "size_m": [
+          4.591385,
+          0.461668,
+          0.465394
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Furled or torn state belongs to this scenic vessel."
+    },
+    {
+      "id": "merchant_colors_0",
+      "node": "merchant_colors_0",
+      "asset": "coast.pennant",
+      "kind": "fixture",
+      "owner": "pending",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        40.899986,
+        7.796,
+        -1081.918701
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.344,
+          0.0
+        ],
+        "size_m": [
+          1.279972,
+          0.688,
+          0.308714
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "merchant_sail_1",
+      "node": "merchant_sail_1",
+      "asset": "coast.sail",
+      "kind": "fixture",
+      "owner": "pending",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        41.515694,
+        5.496572,
+        -1075.226685
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.230834,
+          0.0
+        ],
+        "size_m": [
+          4.149385,
+          0.461669,
+          0.465394
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Furled or torn state belongs to this scenic vessel."
+    },
+    {
+      "id": "merchant_colors_1",
+      "node": "merchant_colors_1",
+      "asset": "coast.pennant",
+      "kind": "fixture",
+      "owner": "pending",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        40.899986,
+        6.627,
+        -1075.204712
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.344,
+          0.0
+        ],
+        "size_m": [
+          1.279972,
+          0.688,
+          0.308714
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "merchant_sail_2",
+      "node": "merchant_sail_2",
+      "asset": "coast.sail",
+      "kind": "fixture",
+      "owner": "pending",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        41.515694,
+        4.327572,
+        -1070.960693
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.230834,
+          0.0
+        ],
+        "size_m": [
+          3.707385,
+          0.461669,
+          0.465394
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Furled or torn state belongs to this scenic vessel."
+    },
+    {
+      "id": "merchant_colors_2",
+      "node": "merchant_colors_2",
+      "asset": "coast.pennant",
+      "kind": "fixture",
+      "owner": "pending",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        40.899986,
+        5.458,
+        -1070.938721
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.344,
+          0.0
+        ],
+        "size_m": [
+          1.279972,
+          0.688,
+          0.308714
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "merchant_hawser",
+      "node": "merchant_hawser",
+      "asset": "coast.coil",
+      "kind": "loose",
+      "owner": "pending",
+      "material": "rope",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        40.533001,
+        0.553421,
+        -1080.214111
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.132579,
+          0.0
+        ],
+        "size_m": [
+          0.607455,
+          0.265158,
+          0.613366
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.132579,
+        0.0
+      ]
+    },
+    {
+      "id": "merchant_painter",
+      "node": "merchant_painter",
+      "asset": "coast.coil",
+      "kind": "loose",
+      "owner": "pending",
+      "material": "rope",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        42.581001,
+        0.556421,
+        -1076.668213
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.132579,
+          0.0
+        ],
+        "size_m": [
+          0.607455,
+          0.265158,
+          0.613366
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.132579,
+        0.0
+      ]
+    }
+  ]
+}

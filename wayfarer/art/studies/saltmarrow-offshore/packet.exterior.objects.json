@@ -1,0 +1,419 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "cell",
+  "anchor": "vale",
+  "cell": "vale",
+  "objects": [
+    {
+      "id": "packet_poop_port",
+      "node": "packet_poop_port",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "pending",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -42.897999,
+        2.097,
+        -1089.024048
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.35072,
+          0.730266,
+          0.35072
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "packet_poop_port_glow",
+      "node": "packet_poop_port_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "pending",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -42.897999,
+        2.193,
+        -1089.024048
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.263862,
+          0.31,
+          0.263862
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "packet_poop_port",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "packet_poop_starboard",
+      "node": "packet_poop_starboard",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "pending",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -40.102001,
+        2.097,
+        -1089.024048
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.35072,
+          0.730266,
+          0.35072
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "packet_poop_starboard_glow",
+      "node": "packet_poop_starboard_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "pending",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -40.102001,
+        2.193,
+        -1089.024048
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.263862,
+          0.31,
+          0.263862
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "packet_poop_starboard",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "packet_sail_0",
+      "node": "packet_sail_0",
+      "asset": "coast.sail",
+      "kind": "fixture",
+      "owner": "pending",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -41.515694,
+        6.665572,
+        -1078.495361
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.230834,
+          0.0
+        ],
+        "size_m": [
+          4.591385,
+          0.461668,
+          0.465394
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Furled or torn state belongs to this scenic vessel."
+    },
+    {
+      "id": "packet_colors_0",
+      "node": "packet_colors_0",
+      "asset": "coast.pennant",
+      "kind": "fixture",
+      "owner": "pending",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -40.899986,
+        7.796,
+        -1078.517334
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.344,
+          0.0
+        ],
+        "size_m": [
+          1.279972,
+          0.688,
+          0.308714
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "packet_sail_1",
+      "node": "packet_sail_1",
+      "asset": "coast.sail",
+      "kind": "fixture",
+      "owner": "pending",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -41.515694,
+        5.496572,
+        -1084.463257
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.230834,
+          0.0
+        ],
+        "size_m": [
+          4.149385,
+          0.461669,
+          0.465394
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Furled or torn state belongs to this scenic vessel."
+    },
+    {
+      "id": "packet_colors_1",
+      "node": "packet_colors_1",
+      "asset": "coast.pennant",
+      "kind": "fixture",
+      "owner": "pending",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -40.899986,
+        6.627,
+        -1084.485352
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.344,
+          0.0
+        ],
+        "size_m": [
+          1.279972,
+          0.688,
+          0.308714
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "packet_hawser",
+      "node": "packet_hawser",
+      "asset": "coast.coil",
+      "kind": "loose",
+      "owner": "pending",
+      "material": "rope",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -40.533001,
+        0.553421,
+        -1080.03186
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.132579,
+          0.0
+        ],
+        "size_m": [
+          0.607455,
+          0.265158,
+          0.613366
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.132579,
+        0.0
+      ]
+    },
+    {
+      "id": "packet_painter",
+      "node": "packet_painter",
+      "asset": "coast.coil",
+      "kind": "loose",
+      "owner": "pending",
+      "material": "rope",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -42.581001,
+        0.556421,
+        -1083.183838
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.132579,
+          0.0
+        ],
+        "size_m": [
+          0.607455,
+          0.265158,
+          0.613366
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.132579,
+        0.0
+      ]
+    }
+  ]
+}

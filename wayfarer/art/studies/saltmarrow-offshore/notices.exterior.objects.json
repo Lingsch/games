@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "cell",
+  "anchor": "vale",
+  "cell": "vale",
+  "objects": [
+    {
+      "id": "notices_sheet_0",
+      "node": "notices_sheet_0",
+      "asset": "coast.notice",
+      "kind": "fixture",
+      "owner": "public",
+      "material": "paper",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        7.481,
+        4.778,
+        -1019.88678
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.254,
+          0.0
+        ],
+        "size_m": [
+          0.431,
+          0.508,
+          0.0725
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Unlettered notice. Keep the one Admiralty Notices board prompt."
+    },
+    {
+      "id": "notices_sheet_1",
+      "node": "notices_sheet_1",
+      "asset": "coast.notice",
+      "kind": "fixture",
+      "owner": "public",
+      "material": "paper",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        8.315,
+        4.76,
+        -1019.88678
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.254,
+          0.0
+        ],
+        "size_m": [
+          0.431,
+          0.508,
+          0.0725
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Unlettered notice. Keep the one Admiralty Notices board prompt."
+    },
+    {
+      "id": "notices_sheet_2",
+      "node": "notices_sheet_2",
+      "asset": "coast.notice",
+      "kind": "fixture",
+      "owner": "public",
+      "material": "paper",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        7.86,
+        4.209,
+        -1019.88678
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.254,
+          0.0
+        ],
+        "size_m": [
+          0.431,
+          0.508,
+          0.0725
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Unlettered notice. Keep the one Admiralty Notices board prompt."
+    },
+    {
+      "id": "notices_sheet_3",
+      "node": "notices_sheet_3",
+      "asset": "coast.notice",
+      "kind": "fixture",
+      "owner": "public",
+      "material": "paper",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        8.552999,
+        4.19,
+        -1019.88678
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.254,
+          0.0
+        ],
+        "size_m": [
+          0.431,
+          0.508,
+          0.0725
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Unlettered notice. Keep the one Admiralty Notices board prompt."
+    }
+  ]
+}

@@ -1,0 +1,419 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "cell",
+  "anchor": "vale",
+  "cell": "vale",
+  "objects": [
+    {
+      "id": "corsair_poop_port",
+      "node": "corsair_poop_port",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "pending",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -386.827087,
+        2.097,
+        -1315.937134
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.349442,
+          0.730266,
+          0.349442
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "corsair_poop_port_glow",
+      "node": "corsair_poop_port_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "pending",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -386.827087,
+        2.193,
+        -1315.937134
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.2629,
+          0.31,
+          0.2629
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "corsair_poop_port",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "corsair_poop_starboard",
+      "node": "corsair_poop_starboard",
+      "asset": "coast.lamp",
+      "kind": "fixture",
+      "owner": "pending",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -384.688568,
+        2.097,
+        -1314.135864
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.365133,
+          0.0
+        ],
+        "size_m": [
+          0.349442,
+          0.730266,
+          0.349442
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Sealed frame. Light and glass follow the lamp."
+    },
+    {
+      "id": "corsair_poop_starboard_glow",
+      "node": "corsair_poop_starboard_glow",
+      "asset": "coast.lamp_glass",
+      "kind": "fixture",
+      "owner": "pending",
+      "material": "glass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -384.688568,
+        2.193,
+        -1314.135864
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.155,
+          0.0
+        ],
+        "size_m": [
+          0.2629,
+          0.31,
+          0.2629
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "corsair_poop_starboard",
+      "notes": "Remove emission together with its point light when extinguished."
+    },
+    {
+      "id": "corsair_sail_0",
+      "node": "corsair_sail_0",
+      "asset": "coast.sail",
+      "kind": "fixture",
+      "owner": "pending",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -392.290405,
+        4.127615,
+        -1307.288452
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          1.478943,
+          0.0
+        ],
+        "size_m": [
+          3.736762,
+          2.957886,
+          3.257221
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Furled or torn state belongs to this scenic vessel."
+    },
+    {
+      "id": "corsair_colors_0",
+      "node": "corsair_colors_0",
+      "asset": "coast.pennant",
+      "kind": "fixture",
+      "owner": "pending",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -391.625458,
+        7.796,
+        -1307.150024
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.344,
+          0.0
+        ],
+        "size_m": [
+          1.037056,
+          0.688,
+          0.778187
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "corsair_sail_1",
+      "node": "corsair_sail_1",
+      "asset": "coast.sail",
+      "kind": "fixture",
+      "owner": "pending",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -388.69046,
+        3.299904,
+        -1311.563843
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          1.308743,
+          0.0
+        ],
+        "size_m": [
+          3.40763,
+          2.617487,
+          2.979869
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Furled or torn state belongs to this scenic vessel."
+    },
+    {
+      "id": "corsair_colors_1",
+      "node": "corsair_colors_1",
+      "asset": "coast.pennant",
+      "kind": "fixture",
+      "owner": "pending",
+      "material": "linen",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -388.021057,
+        6.627,
+        -1311.429321
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.344,
+          0.0
+        ],
+        "size_m": [
+          1.037056,
+          0.688,
+          0.778187
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "corsair_hawser",
+      "node": "corsair_hawser",
+      "asset": "coast.coil",
+      "kind": "loose",
+      "owner": "pending",
+      "material": "rope",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -390.448975,
+        0.553421,
+        -1307.965942
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.132579,
+          0.0
+        ],
+        "size_m": [
+          0.613642,
+          0.265158,
+          0.608619
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.132579,
+        0.0
+      ]
+    },
+    {
+      "id": "corsair_painter",
+      "node": "corsair_painter",
+      "asset": "coast.coil",
+      "kind": "loose",
+      "owner": "pending",
+      "material": "rope",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -390.111725,
+        0.556421,
+        -1311.54541
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.132579,
+          0.0
+        ],
+        "size_m": [
+          0.613642,
+          0.265158,
+          0.608618
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.132579,
+        0.0
+      ]
+    }
+  ]
+}
