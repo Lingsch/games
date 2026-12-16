@@ -74,30 +74,35 @@
     },
     {
       "path": "wayfarer-script/vale/halwick-07.jsonl",
-      "git_blob": "ecf905a44f83054149690888266e47ff6e4f3e18",
+      "git_blob": "0f72a5d53f83685f62aed212f139b3afe2bd8a9e",
       "entries": 223,
       "counts": {
-        "draft": 223
+        "preserved": 121,
+        "revised_pending_retest": 96,
+        "report_truncated": 6
       },
       "runtime_mapping": "pending",
       "notes": "wayfarer-script/vale/halwick-07.md"
     },
     {
       "path": "wayfarer-script/vale/halwick-08.jsonl",
-      "git_blob": "32a54e1f7a22c184c2b075bd5f2c62aa167d6c7e",
+      "git_blob": "4138bc8d10dbf16d7f9e05912a8e082eda29ba29",
       "entries": 207,
       "counts": {
-        "draft": 207
+        "preserved": 81,
+        "revised_pending_retest": 126
       },
       "runtime_mapping": "pending",
       "notes": "wayfarer-script/vale/halwick-08.md"
     },
     {
       "path": "wayfarer-script/north/saltmarrow-01.jsonl",
-      "git_blob": "e872857f9bbd1e03744a07a3b428b842df7f57ef",
+      "git_blob": "b23fd32885a53149c6cd55931c6a7992e185a933",
       "entries": 208,
       "counts": {
-        "draft": 208
+        "revised_pending_retest": 86,
+        "preserved": 119,
+        "report_truncated": 3
       },
       "runtime_mapping": "pending",
       "notes": "wayfarer-script/north/saltmarrow-01.md"
