@@ -1,0 +1,365 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "cell": "vale",
+  "anchor": "cotD",
+  "objects": [
+    {
+      "id": "west_wall",
+      "node": "west_wall",
+      "asset": "village.west_wall",
+      "kind": "fixture",
+      "owner": "inherit",
+      "material": "stone",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.185,
+        0.1205,
+        4.64
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.801,
+          0.0
+        ],
+        "size_m": [
+          1.416,
+          1.602,
+          0.573
+        ]
+      },
+      "collision": "solid",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Building-local obstacle 0 in layout.json. Toggle with the frontage."
+    },
+    {
+      "id": "west_wall_ivy_1",
+      "node": "west_wall_ivy_1",
+      "asset": "garden.ivy",
+      "kind": "loose",
+      "owner": "inherit",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.514973,
+        1.013,
+        4.641704
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.157505,
+          0.0
+        ],
+        "size_m": [
+          0.158802,
+          0.31501,
+          0.236747
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.157505,
+        0.0
+      ],
+      "support": "west_wall"
+    },
+    {
+      "id": "west_wall_ivy_2",
+      "node": "west_wall_ivy_2",
+      "asset": "garden.ivy",
+      "kind": "loose",
+      "owner": "inherit",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.223973,
+        1.013,
+        4.641704
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.184755,
+          0.0
+        ],
+        "size_m": [
+          0.158802,
+          0.36951,
+          0.236747
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.184755,
+        0.0
+      ],
+      "support": "west_wall"
+    },
+    {
+      "id": "west_wall_ivy_3",
+      "node": "west_wall_ivy_3",
+      "asset": "garden.ivy",
+      "kind": "loose",
+      "owner": "inherit",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.932973,
+        1.013,
+        4.641704
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.212005,
+          0.0
+        ],
+        "size_m": [
+          0.158802,
+          0.42401,
+          0.236747
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.212005,
+        0.0
+      ],
+      "support": "west_wall"
+    },
+    {
+      "id": "east_wall",
+      "node": "east_wall",
+      "asset": "village.east_wall",
+      "kind": "fixture",
+      "owner": "inherit",
+      "material": "stone",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.185,
+        0.1205,
+        4.64
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.801,
+          0.0
+        ],
+        "size_m": [
+          1.416,
+          1.602,
+          0.573
+        ]
+      },
+      "collision": "solid",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Building-local obstacle 1 in layout.json. Toggle with the frontage."
+    },
+    {
+      "id": "east_wall_ivy_1",
+      "node": "east_wall_ivy_1",
+      "asset": "garden.ivy",
+      "kind": "loose",
+      "owner": "inherit",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.535027,
+        1.013,
+        4.641704
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.157505,
+          0.0
+        ],
+        "size_m": [
+          0.158802,
+          0.31501,
+          0.236747
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.157505,
+        0.0
+      ],
+      "support": "east_wall"
+    },
+    {
+      "id": "east_wall_ivy_2",
+      "node": "east_wall_ivy_2",
+      "asset": "garden.ivy",
+      "kind": "loose",
+      "owner": "inherit",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.244027,
+        1.013,
+        4.641704
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.184755,
+          0.0
+        ],
+        "size_m": [
+          0.158802,
+          0.36951,
+          0.236747
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.184755,
+        0.0
+      ],
+      "support": "east_wall"
+    },
+    {
+      "id": "east_wall_ivy_3",
+      "node": "east_wall_ivy_3",
+      "asset": "garden.ivy",
+      "kind": "loose",
+      "owner": "inherit",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.953027,
+        1.013,
+        4.641704
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.212005,
+          0.0
+        ],
+        "size_m": [
+          0.158802,
+          0.42401,
+          0.236747
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.212005,
+        0.0
+      ],
+      "support": "east_wall"
+    }
+  ]
+}

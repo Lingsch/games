@@ -1,0 +1,360 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "cell": "vale",
+  "anchor": "cotC",
+  "objects": [
+    {
+      "id": "wheel_stand",
+      "node": "wheel_stand",
+      "asset": "village.wheel_stand",
+      "kind": "fixture",
+      "owner": "jory",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.2645,
+        0.122,
+        4.68
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.9295,
+          0.0
+        ],
+        "size_m": [
+          1.537,
+          1.859,
+          0.479
+        ]
+      },
+      "collision": "solid",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Building-local obstacle 0 in layout.json. Toggle with the frontage."
+    },
+    {
+      "id": "path_lamp",
+      "node": "path_lamp",
+      "asset": "decor.lamp",
+      "kind": "fixture",
+      "owner": "jory",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.618,
+        1.982,
+        4.68
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          0.0
+        ],
+        "size_m": [
+          0.3937,
+          0.65,
+          0.3937
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "wheel_stand",
+      "notes": "Keep luminous glass with frame. Toggle the matching street light with its frontage."
+    },
+    {
+      "id": "cart_wheel",
+      "node": "cart_wheel",
+      "asset": "cart.wheel",
+      "kind": "loose",
+      "owner": "jory",
+      "material": "wood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.268,
+        0.341163,
+        4.866
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.625158,
+          0.0
+        ],
+        "size_m": [
+          1.251674,
+          1.250317,
+          0.234
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.625158,
+        0.0
+      ],
+      "support": "wheel_stand"
+    },
+    {
+      "id": "timber_stand",
+      "node": "timber_stand",
+      "asset": "village.timber_stand",
+      "kind": "fixture",
+      "owner": "jory",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.234,
+        0.084074,
+        4.674695
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.467463,
+          0.0
+        ],
+        "size_m": [
+          1.535,
+          0.934926,
+          0.710495
+        ]
+      },
+      "collision": "solid",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Building-local obstacle 1 in layout.json. Toggle with the frontage."
+    },
+    {
+      "id": "board_1",
+      "node": "board_1",
+      "asset": "workshop.board",
+      "kind": "loose",
+      "owner": "jory",
+      "material": "wood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.234,
+        1.019,
+        4.68
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.053,
+          0.0
+        ],
+        "size_m": [
+          1.319,
+          0.106,
+          0.319
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.053,
+        0.0
+      ],
+      "support": "timber_stand"
+    },
+    {
+      "id": "board_2",
+      "node": "board_2",
+      "asset": "workshop.board",
+      "kind": "loose",
+      "owner": "jory",
+      "material": "wood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.275,
+        1.125,
+        4.68
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.053,
+          0.0
+        ],
+        "size_m": [
+          1.193,
+          0.106,
+          0.319
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.053,
+        0.0
+      ],
+      "support": "board_1"
+    },
+    {
+      "id": "board_3",
+      "node": "board_3",
+      "asset": "workshop.board",
+      "kind": "loose",
+      "owner": "jory",
+      "material": "wood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.234,
+        1.231,
+        4.68
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.053,
+          0.0
+        ],
+        "size_m": [
+          1.067,
+          0.106,
+          0.319
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.053,
+        0.0
+      ],
+      "support": "board_2"
+    },
+    {
+      "id": "board_4",
+      "node": "board_4",
+      "asset": "workshop.board",
+      "kind": "loose",
+      "owner": "jory",
+      "material": "wood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.275,
+        1.337,
+        4.68
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.053,
+          0.0
+        ],
+        "size_m": [
+          0.941,
+          0.106,
+          0.319
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.053,
+        0.0
+      ],
+      "support": "board_3"
+    }
+  ]
+}

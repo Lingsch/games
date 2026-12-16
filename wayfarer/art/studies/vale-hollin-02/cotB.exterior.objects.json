@@ -1,0 +1,406 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "building",
+  "cell": "vale",
+  "anchor": "cotB",
+  "objects": [
+    {
+      "id": "west_box",
+      "node": "west_box",
+      "asset": "village.west_box",
+      "kind": "fixture",
+      "owner": "ada",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -2.244,
+        0.132,
+        4.68375
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.997,
+          0.0
+        ],
+        "size_m": [
+          1.546,
+          1.994,
+          0.6965
+        ]
+      },
+      "collision": "solid",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Building-local obstacle 0 in layout.json. Toggle with the frontage."
+    },
+    {
+      "id": "path_lamp",
+      "node": "path_lamp",
+      "asset": "decor.lamp",
+      "kind": "fixture",
+      "owner": "ada",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.596,
+        2.126,
+        4.68
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          0.0
+        ],
+        "size_m": [
+          0.3937,
+          0.65,
+          0.3937
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "parent": "west_box",
+      "notes": "Keep luminous glass with frame. Toggle the matching street light with its frontage."
+    },
+    {
+      "id": "west_box_flower_1",
+      "node": "west_box_flower_1",
+      "asset": "garden.sunflower",
+      "kind": "loose",
+      "owner": "ada",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.67,
+        0.809,
+        4.734852
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.449398,
+          0.0
+        ],
+        "size_m": [
+          0.40964,
+          0.898795,
+          0.161704
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.449398,
+        0.0
+      ],
+      "support": "west_box"
+    },
+    {
+      "id": "west_box_flower_2",
+      "node": "west_box_flower_2",
+      "asset": "garden.sunflower",
+      "kind": "loose",
+      "owner": "ada",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.244,
+        0.809,
+        4.734852
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.686398,
+          0.0
+        ],
+        "size_m": [
+          0.40964,
+          1.372795,
+          0.161704
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.686398,
+        0.0
+      ],
+      "support": "west_box"
+    },
+    {
+      "id": "west_box_flower_3",
+      "node": "west_box_flower_3",
+      "asset": "garden.sunflower",
+      "kind": "loose",
+      "owner": "ada",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -1.818,
+        0.809,
+        4.734852
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.449398,
+          0.0
+        ],
+        "size_m": [
+          0.40964,
+          0.898795,
+          0.161704
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.449398,
+        0.0
+      ],
+      "support": "west_box"
+    },
+    {
+      "id": "east_box",
+      "node": "east_box",
+      "asset": "village.east_box",
+      "kind": "fixture",
+      "owner": "ada",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        2.244,
+        0.132,
+        4.68375
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.338,
+          0.0
+        ],
+        "size_m": [
+          1.546,
+          0.676,
+          0.6965
+        ]
+      },
+      "collision": "solid",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Building-local obstacle 1 in layout.json. Toggle with the frontage."
+    },
+    {
+      "id": "east_box_flower_1",
+      "node": "east_box_flower_1",
+      "asset": "garden.sunflower",
+      "kind": "loose",
+      "owner": "ada",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.818,
+        0.809,
+        4.734852
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.515898,
+          0.0
+        ],
+        "size_m": [
+          0.40964,
+          1.031795,
+          0.161704
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.515898,
+        0.0
+      ],
+      "support": "east_box"
+    },
+    {
+      "id": "east_box_flower_2",
+      "node": "east_box_flower_2",
+      "asset": "garden.sunflower",
+      "kind": "loose",
+      "owner": "ada",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.244,
+        0.809,
+        4.734852
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.619898,
+          0.0
+        ],
+        "size_m": [
+          0.40964,
+          1.239795,
+          0.161704
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.619898,
+        0.0
+      ],
+      "support": "east_box"
+    },
+    {
+      "id": "east_box_flower_3",
+      "node": "east_box_flower_3",
+      "asset": "garden.sunflower",
+      "kind": "loose",
+      "owner": "ada",
+      "material": "plant",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.67,
+        0.809,
+        4.734852
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.515898,
+          0.0
+        ],
+        "size_m": [
+          0.40964,
+          1.031795,
+          0.161704
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.515898,
+        0.0
+      ],
+      "support": "east_box"
+    }
+  ]
+}

@@ -1,0 +1,934 @@
+{
+  "version": 1,
+  "stage": "draft",
+  "space": "room",
+  "cell": "in_cotB",
+  "anchor": "cotB",
+  "objects": [
+    {
+      "id": "entry_leaf",
+      "node": "entry_leaf",
+      "asset": "building.door",
+      "kind": "fixture",
+      "owner": "ada",
+      "material": "wood",
+      "actions": [
+        "open"
+      ],
+      "position_m": [
+        -0.77,
+        0.0,
+        3.246
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "hinge",
+      "bounds": {
+        "center_m": [
+          0.77,
+          1.12,
+          -0.081731
+        ],
+        "size_m": [
+          1.568,
+          2.24,
+          0.285461
+        ]
+      },
+      "collision": "existing",
+      "binding": {
+        "mode": "existing",
+        "ref": "in_cotB.exit"
+      },
+      "notes": "Local +Y, 0 to 90 degrees inward. Keep 1.6 m clear. Current game uses the exit trigger."
+    },
+    {
+      "id": "threshold",
+      "node": "threshold",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "ada",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        0.0,
+        0.008,
+        2.882
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          0.0
+        ],
+        "size_m": [
+          1.979,
+          0.033,
+          1.247
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        0.0
+      ]
+    },
+    {
+      "id": "supper_rug",
+      "node": "supper_rug",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "ada",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.409,
+        0.008,
+        0.418
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          0.0
+        ],
+        "size_m": [
+          3.424,
+          0.033,
+          1.911
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        0.0
+      ]
+    },
+    {
+      "id": "bed_runner",
+      "node": "bed_runner",
+      "asset": "decor.rug",
+      "kind": "loose",
+      "owner": "ada",
+      "material": "wool",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        -2.01,
+        0.008,
+        -1.517
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.0165,
+          0.0
+        ],
+        "size_m": [
+          0.972,
+          0.033,
+          2.847
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.0165,
+        0.0
+      ]
+    },
+    {
+      "id": "left_lamp",
+      "node": "left_lamp",
+      "asset": "decor.lamp",
+      "kind": "fixture",
+      "owner": "ada",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -1.505,
+        2.165,
+        -2.904
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          0.0
+        ],
+        "size_m": [
+          0.33528,
+          0.65,
+          0.33528
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep luminous glass with frame."
+    },
+    {
+      "id": "right_lamp",
+      "node": "right_lamp",
+      "asset": "decor.lamp",
+      "kind": "fixture",
+      "owner": "ada",
+      "material": "brass",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.505,
+        2.165,
+        -2.904
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.325,
+          0.0
+        ],
+        "size_m": [
+          0.33528,
+          0.65,
+          0.33528
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      },
+      "notes": "Keep luminous glass with frame."
+    },
+    {
+      "id": "flower_panel",
+      "node": "flower_panel",
+      "asset": "decor.panel",
+      "kind": "fixture",
+      "owner": "ada",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        -3.08,
+        1.1435,
+        -3.21475
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.7935,
+          0.0
+        ],
+        "size_m": [
+          1.382,
+          1.587,
+          0.2925
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "low_ledge",
+      "node": "low_ledge",
+      "asset": "decor.ledge",
+      "kind": "fixture",
+      "owner": "ada",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.978,
+        1.0345,
+        -3.174
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.115,
+          0.0
+        ],
+        "size_m": [
+          1.51,
+          0.23,
+          0.409
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "low_ledge_jar_1",
+      "node": "low_ledge_jar_1",
+      "asset": "kitchen.jar",
+      "kind": "loose",
+      "owner": "ada",
+      "material": "ceramic",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.502,
+        1.265,
+        -3.158813
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1655,
+          0.0
+        ],
+        "size_m": [
+          0.372,
+          0.331,
+          0.371625
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1655,
+        0.0
+      ],
+      "support": "low_ledge"
+    },
+    {
+      "id": "low_ledge_jar_1_lid",
+      "node": "low_ledge_jar_1_lid",
+      "asset": "kitchen.lid",
+      "kind": "loose",
+      "owner": "ada",
+      "material": "wood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.502,
+        1.596,
+        -3.159
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.050492,
+          0.0
+        ],
+        "size_m": [
+          0.25,
+          0.100984,
+          0.25
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.050492,
+        0.0
+      ],
+      "support": "low_ledge_jar_1"
+    },
+    {
+      "id": "low_ledge_jar_2",
+      "node": "low_ledge_jar_2",
+      "asset": "kitchen.jar",
+      "kind": "loose",
+      "owner": "ada",
+      "material": "ceramic",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.978,
+        1.265,
+        -3.158813
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1655,
+          0.0
+        ],
+        "size_m": [
+          0.372,
+          0.331,
+          0.371625
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1655,
+        0.0
+      ],
+      "support": "low_ledge"
+    },
+    {
+      "id": "low_ledge_jar_2_lid",
+      "node": "low_ledge_jar_2_lid",
+      "asset": "kitchen.lid",
+      "kind": "loose",
+      "owner": "ada",
+      "material": "wood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.978,
+        1.596,
+        -3.159
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.050492,
+          0.0
+        ],
+        "size_m": [
+          0.25,
+          0.100984,
+          0.25
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.050492,
+        0.0
+      ],
+      "support": "low_ledge_jar_2"
+    },
+    {
+      "id": "low_ledge_jar_3",
+      "node": "low_ledge_jar_3",
+      "asset": "kitchen.jar",
+      "kind": "loose",
+      "owner": "ada",
+      "material": "ceramic",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.454,
+        1.265,
+        -3.158813
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1655,
+          0.0
+        ],
+        "size_m": [
+          0.372,
+          0.331,
+          0.371625
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1655,
+        0.0
+      ],
+      "support": "low_ledge"
+    },
+    {
+      "id": "low_ledge_jar_3_lid",
+      "node": "low_ledge_jar_3_lid",
+      "asset": "kitchen.lid",
+      "kind": "loose",
+      "owner": "ada",
+      "material": "wood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.454,
+        1.596,
+        -3.159
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.050492,
+          0.0
+        ],
+        "size_m": [
+          0.25,
+          0.100984,
+          0.25
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.050492,
+        0.0
+      ],
+      "support": "low_ledge_jar_3"
+    },
+    {
+      "id": "high_ledge",
+      "node": "high_ledge",
+      "asset": "decor.ledge",
+      "kind": "fixture",
+      "owner": "ada",
+      "material": "wood",
+      "actions": [
+        "examine"
+      ],
+      "position_m": [
+        1.978,
+        1.7455,
+        -3.174
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.115,
+          0.0
+        ],
+        "size_m": [
+          1.51,
+          0.23,
+          0.409
+        ]
+      },
+      "collision": "query",
+      "binding": {
+        "mode": "new"
+      }
+    },
+    {
+      "id": "high_ledge_jar_1",
+      "node": "high_ledge_jar_1",
+      "asset": "kitchen.jar",
+      "kind": "loose",
+      "owner": "ada",
+      "material": "ceramic",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.502,
+        1.976,
+        -3.158813
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1655,
+          0.0
+        ],
+        "size_m": [
+          0.372,
+          0.331,
+          0.371625
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1655,
+        0.0
+      ],
+      "support": "high_ledge"
+    },
+    {
+      "id": "high_ledge_jar_1_lid",
+      "node": "high_ledge_jar_1_lid",
+      "asset": "kitchen.lid",
+      "kind": "loose",
+      "owner": "ada",
+      "material": "wood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.502,
+        2.307,
+        -3.159
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.050492,
+          0.0
+        ],
+        "size_m": [
+          0.25,
+          0.100984,
+          0.25
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.050492,
+        0.0
+      ],
+      "support": "high_ledge_jar_1"
+    },
+    {
+      "id": "high_ledge_jar_2",
+      "node": "high_ledge_jar_2",
+      "asset": "kitchen.jar",
+      "kind": "loose",
+      "owner": "ada",
+      "material": "ceramic",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.978,
+        1.976,
+        -3.158813
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1655,
+          0.0
+        ],
+        "size_m": [
+          0.372,
+          0.331,
+          0.371625
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1655,
+        0.0
+      ],
+      "support": "high_ledge"
+    },
+    {
+      "id": "high_ledge_jar_2_lid",
+      "node": "high_ledge_jar_2_lid",
+      "asset": "kitchen.lid",
+      "kind": "loose",
+      "owner": "ada",
+      "material": "wood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        1.978,
+        2.307,
+        -3.159
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.050492,
+          0.0
+        ],
+        "size_m": [
+          0.25,
+          0.100984,
+          0.25
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.050492,
+        0.0
+      ],
+      "support": "high_ledge_jar_2"
+    },
+    {
+      "id": "high_ledge_jar_3",
+      "node": "high_ledge_jar_3",
+      "asset": "kitchen.jar",
+      "kind": "loose",
+      "owner": "ada",
+      "material": "ceramic",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.454,
+        1.976,
+        -3.158813
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.1655,
+          0.0
+        ],
+        "size_m": [
+          0.372,
+          0.331,
+          0.371625
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.1655,
+        0.0
+      ],
+      "support": "high_ledge"
+    },
+    {
+      "id": "high_ledge_jar_3_lid",
+      "node": "high_ledge_jar_3_lid",
+      "asset": "kitchen.lid",
+      "kind": "loose",
+      "owner": "ada",
+      "material": "wood",
+      "actions": [
+        "move",
+        "examine"
+      ],
+      "position_m": [
+        2.454,
+        2.307,
+        -3.159
+      ],
+      "rotation_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "pivot": "base",
+      "bounds": {
+        "center_m": [
+          0.0,
+          0.050492,
+          0.0
+        ],
+        "size_m": [
+          0.25,
+          0.100984,
+          0.25
+        ]
+      },
+      "collision": "dynamic",
+      "binding": {
+        "mode": "new"
+      },
+      "grip_m": [
+        0.0,
+        0.050492,
+        0.0
+      ],
+      "support": "high_ledge_jar_3"
+    }
+  ]
+}
