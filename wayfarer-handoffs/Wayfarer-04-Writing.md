@@ -6,6 +6,10 @@
 
 ## Current status
 
+[Script Hub e0bddf6](https://github.com/Lingsch/games/tree/e0bddf6b133ba08ddbeaa7a6b7502904d8700b3a/wayfarer-script) is the current writing source. Halwick 04 completed review across passes. Three new drafts total 24,801 player-facing words in 631 entries. Halwick 05 covers the apple and the handcart, Little Hollin 02 follows Peter’s mark and Ada’s parcel, and Halwick 06 covers the registry and post. All three await review and mapping. No release. Gameplay and Art can evaluate a single marked apple at Odda’s as the first inspection clue. Can a specific fruit retain a visible mark and identity through handling and reload? See the per-batch notes in the hub before integration.
+
+### Prior milestones
+
 Halwick 03 is ready for review with a 5,000-word sample drawn entirely from the new batch. No release.
 
 Halwick people 02 adds entries 25 to 39, plus Kit and Sal, for review. Revision 5 remains unchanged. First Halwick character group drafted. See Halwick people 01 for 24 profiles, 80 topic or document samples and six branching consequences. No production edits.
@@ -1086,5 +1090,7 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-15 | Drafted Halwick people 02 with 54 replies and three records. Checked main Choir and fall logic. No release. | Writing follows separated households. Gameplay to confirm pickup and reset state. |
 | 2026-12-15 | Added recurring 5,000-word sampling request. Batch 02 has 1,238 new words plus 3,762 from Revision 5. | Writing includes a sample and key each update. |
 | 2026-12-15 | Halwick 03 drafted. Corrected sample scope and Vale clock. 8,144 fresh words, 5,000 sampled. | Writing reviews flagged IDs. Gameplay to check evidence ownership, split wages and travel conditions. |
+| 2026-12-15 | Verified [Script Hub e0bddf6](https://github.com/Lingsch/games/tree/e0bddf6b133ba08ddbeaa7a6b7502904d8700b3a/wayfarer-script). Halwick 05, Little Hollin 02 and Halwick 06 indexed. Three separate 5,000-word review samples prepared. | Writing reviews reported spans. Gameplay evaluates stable apple identity and selects scripts for integration. |
+
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
