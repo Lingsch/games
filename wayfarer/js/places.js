@@ -477,17 +477,32 @@ export function buildInterior(key) {
     c.b=home;c.kind='house';c.owner=home.owner;return c;
   }
   const b = BUILDINGS[key], kind = ROOMS[b.kind] ? b.kind : 'house', R = ROOMS[kind], c = newCell('in_' + key, b.name), w = R.w, d = R.d, ow = b.owner, rng = mulberry32(strSeed(key)); c.gb = new GB(); room(c, w, d, R); c.owner = ow; c.b = b; c.kind = kind;
+  const hollin = ['mayor','school','cotA','cotB','cotC','cotD'].includes(key);
   // Modelled interiors keep their interactive furniture in a separate batch.
-  if (['watch', 'temple', 'bank', 'registrar', 'tanner', 'hobb', 'houseB', 'houseB2', 'houseC', 'houseD', 'wenlock', 'houseE', 'houseF', 'wallside', 'mayor', 'school', 'cotA', 'cotB', 'cotC', 'cotD'].includes(key)) {
+  if (hollin || ['watch', 'temple', 'bank', 'registrar', 'tanner', 'hobb', 'houseB', 'houseB2', 'houseC', 'houseD', 'wenlock', 'houseE', 'houseF', 'wallside'].includes(key)) {
     c.roomBase = c.gb.mesh(M.worldIn);
     c.group.add(c.roomBase);
     c.gb = new GB();
   }
   const L = -w / 2, T = -d / 2, cont = (k, loot, x, z, ry, o = {}) => container(k, loot, x, z, ry, { cell: c, owner: ow, y: 0, ...o });
-  if (kind === 'house' || kind === 'school' || kind === 'granny') { fur(c, P.hearth, 0, T + .45, 0, { hw: 1.1, hd: .45 }); c.fires.push({ x: 0, y: .8, z: T + .9 }); c.objs.push({ kind: 'station', st: 'cook', x: 0, y: 0, z: T + 1.5, r: 1.8, name: 'Hearth' });
-    bedOb(c, L + .9, T + 1.6, 0, ow, [0x3a62a8, 0xb8483a, 0x3f8f52, 0x7a4fa0][strSeed(key) % 4]); fur(c, P.table, w * .18, .4, 0, { hw: .8, hd: .45 }); fur(c, P.chair, w * .18 - 1.1, .4, Math.PI / 2, .3); fur(c, P.chair, w * .18 + 1.1, .4, -Math.PI / 2, .3);
+  if (kind === 'house' || kind === 'school' || kind === 'granny') {
+    // Each range belongs to the existing action object. GB emits unindexed
+    // triangles, so sharing a furniture draw call still allows exact picking.
+    const bindFixture = build => {
+      const start = c.gb.count / 3;
+      build();
+      if (hollin) (c.fixtures ||= []).push({start, end:c.gb.count / 3, ob:c.objs[c.objs.length-1]});
+    };
+    bindFixture(() => { fur(c, P.hearth, 0, T + .45, 0, { hw: 1.1, hd: .45 }); c.fires.push({ x: 0, y: .8, z: T + .9 }); c.objs.push({ kind: 'station', st: 'cook', x: 0, y: 0, z: T + 1.5, r: 1.8, name: 'Hearth' }); });
+    bindFixture(() => bedOb(c, L + .9, T + 1.6, 0, ow, [0x3a62a8, 0xb8483a, 0x3f8f52, 0x7a4fa0][strSeed(key) % 4]));
+    fur(c, P.table, w * .18, .4, 0, { hw: .8, hd: .45 });
+    bindFixture(() => fur(c, P.chair, w * .18 - 1.1, .4, Math.PI / 2, .3));
+    bindFixture(() => fur(c, P.chair, w * .18 + 1.1, .4, -Math.PI / 2, .3));
     onTable(c, w * .18, .4, [['f_bread', 'x_cup', 'x_plate'], ['f_cheese', 'x_cup', 'f_apple'], ['x_plate', 'f_ale', 'x_candle']][strSeed(key) % 3], ow);
-    cont('cupboard', 'cupboard', -L - .5, T + 1.6, -Math.PI / 2); cont('drawers', 'drawers', L + 2.4, T + .4, 0); cont('chest', 'chest', -L - .8, d / 2 - 1, -Math.PI / 2, { lock: 1 + (strSeed(key) % 2) }); cont('barrel', 'barrel', L + .6, d / 2 - .8, 0);
+    bindFixture(() => cont('cupboard', 'cupboard', -L - .5, T + 1.6, -Math.PI / 2));
+    bindFixture(() => cont('drawers', 'drawers', L + 2.4, T + .4, 0));
+    bindFixture(() => cont('chest', 'chest', -L - .8, d / 2 - 1, -Math.PI / 2, { lock: 1 + (strSeed(key) % 2) }));
+    bindFixture(() => cont('barrel', 'barrel', L + .6, d / 2 - .8, 0));
     if (kind === 'school') { for (let i = 0; i < 4; i++) fur(c, P.desk, -1.5 + (i % 2) * 3, 1 + Math.floor(i / 2) * 1.6, Math.PI, .5); fur(c, g => { g.box(2.6, 1.4, .08, { p: [0, 1.7, 0], col: 0x2a3a34 }); g.box(2.8, .1, .12, { p: [0, .98, 0], col: DARKW }); }, 2.2, T + .1, 0, 0); placeItem(c, 'b_peoples', -1.5, .84, 1, { owner: ow }); }
     if (kind === 'granny') { fur(c, P.alch, -L - 1.2, 1.5, -Math.PI / 2, { hw: .8, hd: .45 }); c.objs.push({ kind: 'station', st: 'alch', x: -L - 1.9, y: 0, z: 1.5, r: 1.8, name: 'Alchemy Table', owner: ow }); cont('cupboard', 'alch', L + .5, 1.6, Math.PI / 2, { name: 'Herb Cupboard' }); placeItem(c, 'sb_alchemy', -L - 1.2, .86, 1.2, { owner: ow }); placeItem(c, 'p_charm', -L - 1.2, .86, 1.9, { owner: ow }); }
     if (key === 'wenlock') { fur(c, g => P.shelf(g), 1.9, T + .22, 0, { hw: .7, hd: .2 }); placeItem(c, 'b_lamp', w * .18, .84, .7, { owner: ow }); placeItem(c, 'sb_lamp', L + 2.4, .9, T + .4, { owner: ow }); }
@@ -555,7 +570,7 @@ export function buildInterior(key) {
   const originalRoom = c.gb.mesh(M.worldIn);
   c.group.add(originalRoom);
   // The retained table is part of the interactive furniture batch.
-  if (['mayor','school','cotA','cotB','cotC','cotD'].includes(key))
+  if (hollin)
     c.tableSurface = {mesh:originalRoom, x:w*.18, z:.4, y:.82, hw:.8, hd:.45};
   if (key === 'inn') c.roomBase = originalRoom;
   c.gb = null; c.spots.in = { x: 0, z: d / 2 - 1.6 }; c.objs.push({ kind: 'door', x: 0, y: 0, z: d / 2 - .4, r: 1.7, to: 'vale', out: b.door, name: 'Leave' });

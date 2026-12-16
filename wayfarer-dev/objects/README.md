@@ -42,3 +42,13 @@ CHROMIUM=/path/to/chromium python wayfarer-dev/objects/hollin.py
 ```
 
 Set VIEWS to an existing directory for both camera views of each room. The test sets the Lamps quest to complete to exercise Pell’s purchase callbacks directly. It uses an isolated browser profile.
+
+## Precision controls for furniture and containers
+
+Hold **Z** in a modelled Little Hollin interior and point at a cupboard, chest, barrel, set of drawers, bed, chair or hearth. Press **E** for the usual game action. Both chairs can be targeted independently. Locks, inventory, ownership, sleep restrictions and seat occupancy still use the original actions. Far Hand extends container reach. It does not extend seating, sleep or cooking range.
+
+In third person, holding Z temporarily hides the local player model while aiming in Little Hollin and Odda’s shop. Release Z to restore the normal view. The camera stays in place. Other furniture, including school desks, still blocks the cursor. Change angle if the pointer cannot reach the target.
+
+These are fixed targets. Each range of triangles in the existing furniture mesh maps back to one action. If the geometry builder changes vertex order or starts indexing, update the range mapping and repeat the 48-target test in hollin.py. Opening storage uses the existing inventory interface. Doors and lids do not animate in this pass.
+
+Run `node wayfarer-dev/objects/reach.mjs` to check physical reach and Far Hand separately from camera occlusion.

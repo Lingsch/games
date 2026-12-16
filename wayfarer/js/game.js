@@ -1,4 +1,4 @@
-import { endMove, pointDisplay, useDisplay, displayInfo, syncDisplay } from './objects.js';
+import { clearCloseView, endMove, pointDisplay, useDisplay, displayInfo, syncDisplay } from './objects.js';
 // Wayfarer: the running world. You, the camera, everyone's day, doors and rooms, what you can touch, what the Watch
 // thinks of it, and the passing of time.
 import * as THREE from './three.js';
@@ -257,6 +257,7 @@ function updateFocus() {
   G.focus = best;
 }
 export function focusInfo(f) {
+  if (f?.tooFar) return { name:f.ob.name, verb:'Move closer' };
   if (f?.ob?.kind === 'display') return displayInfo(f.ob);
   if (!f) return null; const p = G.player;
   if (f.ent) { const e = f.ent; if (e.dead) return { name: e.name, verb: 'Search' }; if (e.def?.catchme) return { name: e.name, verb: 'Grab' }; if (e.t === 'mob' && X.canHail?.(e)) return { name: e.name, verb: e.npc ? 'Speak' : e.def?.beast ? 'Speak to it' : 'Speak to the dead' }; if (e.dog) return { name: e.name, verb: e.waitHere ? 'Call him on' : 'Tell him to stay', sub: e.waitHere ? 'staying' : 'with you' }; if (e.def?.pet) return { name: e.name, verb: 'Pat' }; if (e.def?.mount) return e.mk === 'horse_wild' ? { name: e.name, verb: 'Offer food' } : e.mine ? (p.ride === e ? { name: e.name, verb: 'Get down' } : { name: e.name, verb: 'Ride', sub: 'yours' }) : p.ride === e ? { name: e.name, verb: 'Get down' } : { name: e.name, verb: 'Ride', sub: ridePaid() || !ownerAlive('dapple') ? "the post-rider's pony" : 'not yours', red: !ridePaid() && ownerAlive('dapple') }; if (e.yielded) return { name: e.name, verb: 'Rob', sub: 'yielded', red: true }; if (p.sneak && !e.sees && e.t === 'npc') return { name: e.name, verb: 'Pickpocket', red: true }; return { name: e.name, sub: e.npc?.title, verb: e.asleep ? 'Wake' : 'Talk' }; }
@@ -281,6 +282,7 @@ function tryLock(o, lk, then) {
   X.lockpick?.(o, lk, ok => { if (ok) { S.world.unlocked[lk.id] = 1; R.gain('lock', 3 + lk.lvl * 4); then(true); } });
 }
 export function interact() {
+  if (G.focus?.precise && (!G.input.precise || !G.cell.roomAsset?.visible || S.opts.art === false)) return;
   if (useDisplay(commit) || G.focus?.ob?.kind === 'display' || X.carryKey?.()) return;
   const f = G.focus, p = G.player, c = G.cell; if (!f || p.act || G.menu || p.dead) return;
   if (f.ent) { const e = f.ent; if (e.dead) return X.loot?.(e); if (e.yielded) return X.loot?.(e, true); if (e.t === 'mob' && X.canHail?.(e)) return X.hail(e); if (e.def?.catchme) { p.act = { name: 'pickup', t: 0, dur: .35, hitU: 2 }; emit('grab', e); return; } if (e.def?.pet) { e.yaw = Math.atan2(p.x - e.x, p.z - e.z); e.an.speed = 0; if (e.ai) { e.ai.wx = null; e.ai.t = 3; } p.act = { name: 'pickup', t: 0, dur: .45, hitU: 2 }; bark(e, pick(e.def.pet)); X.sfx?.('ui'); emit('pat', e); return; } if (e.def?.mount) return p.ride === e ? getDown() : rideUp(e); if (e.t !== 'npc') return; if (p.sneak && !e.sees) return X.pickpocket?.(e); if (e.asleep) { e.asleep = false; e.pose = { ...e.pose, sleep: false }; bark(e, 'Mm? What?'); return; }
@@ -545,7 +547,15 @@ export function update(dt) {
   tSave -= dt; if (tSave <= 0) { tSave = 45; if (!(G.combatT > 0) && !p.dead) R.save(); }
   X.hud?.(dt);
 }
-export const render = () => { G.renderer.render(G.scene, G.cam); if (G.snap) { const f = G.snap; G.snap = null; f(); } };      // the picture box takes its picture straight after a frame is drawn
+export const render = () => {
+  // Hide the local avatar only for the targeting frame. Preserve camera aim
+  // and restore visibility even if the renderer aborts.
+  const root = clearCloseView() && G.player?.model.root;
+  const visible = root && root.visible;
+  if (root) root.visible = false;
+  try { G.renderer.render(G.scene, G.cam); }
+  finally { if (root) root.visible = visible; }
+  if (G.snap) { const f = G.snap; G.snap = null; f(); } };      // the picture box takes its picture straight after a frame is drawn
 const _ne1 = new THREE.Color(.82, .95, 1), _ne2 = new THREE.Color(.5, .62, .78);
 // a view over your shoulder for talking, so both of you are in frame (the world is paused while you talk)
 export function talkCam(e) {

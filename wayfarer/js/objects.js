@@ -132,7 +132,13 @@ function surface(skip) {
   }
 }
 function pick() {
-  return G.cell.display.get(surface()?.object);
+  const c = G.cell, hit = surface();
+  if (!hit) return;
+  if (hit.object === c.tableSurface?.mesh) {
+    const index = hit.faceIndex;
+    return c.fixtures?.find(f => index >= f.start && index < f.end)?.ob;
+  }
+  return c.display.get(hit.object);
 }
 let drag;
 export function startMove() {
@@ -193,6 +199,15 @@ function inRange(o) {
   const p = G.player;
   return Math.hypot(p.x-o.x, p.z-o.z, p.y+1.3-o.y) <= (R.hasFxP('farhand') ? 6 : 1.5);
 }
+// Match the normal interaction distance for fixed objects. Only containers
+// inherit Far Hand here. Sitting and sleeping require physical proximity.
+function fixtureReach(o) {
+  const far = o.kind === 'container' && R.hasFxP('farhand') ? 4 : 1;
+  return Math.hypot(G.player.x-o.x,G.player.z-o.z) <= o.r * far;
+}
+export function clearCloseView() {
+  return G.input.precise && aiming() && !S.opts.fp;
+}
 export function pointDisplay() {
   if (!G.input.precise || !aiming()) {
     endMove();
@@ -217,7 +232,7 @@ export function pointDisplay() {
   }
   const ob = pick();
   marker.style.background = ob ? (G.player.sneak ? '#ef6956' : '#ffce63') : 'transparent';
-  G.focus = ob ? { ob } : null;
+  G.focus = ob ? { ob, precise:true, tooFar:!ob.movable && !fixtureReach(ob) } : null;
 }
 function seller(o) {
   return G.ents.find(e => e.key === o.owner && e.npc && !e.dead && !e.gone &&
@@ -267,7 +282,9 @@ export function useDisplay(commit) {
     return true;
   }
   const o = G.focus?.ob;
-  if (!o || pick() !== o || !inRange(o) || G.player.act) return true;
+  if (!o || pick() !== o || G.player.act) return true;
+  if (!o.movable) return !fixtureReach(o);
+  if (!inRange(o)) return true;
   if (o.kind === 'item') return false; // Original pickup, ownership and crime handling.
   if (o.kind !== 'display') return true;
   const stolen = !!G.player.sneak;

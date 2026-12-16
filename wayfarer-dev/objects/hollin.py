@@ -44,11 +44,52 @@ with sync_playwright() as pw:
   js('wf.step(1)')
   print('aim',js('[wf.G.focus?.ob?.id,wf.G.focus?.ob?.item]'))
   assert js('wf.G.focus?.ob===cup()')
+ hits=0
  for key in ['mayor','school','cotA','cotB','cotC','cotD']:
   js("wf.Gm.enterCell('in_"+key+"',{x:1.44,z:1.25,yaw:Math.PI})")
   room()
   p.keyboard.down('z')
   aim()
+  if key=='mayor':
+   js('wf.Gm.render()')
+   assert js('wf.G.player.model.root.visible')
+   if os.getenv('VIEWS'): p.screenshot(path=os.environ['VIEWS']+'/precise.jpg')
+  assert js('wf.G.cell.fixtures.length===8 && wf.G.cell.fixtures.every(f=>f.end>f.start && wf.G.cell.objs.includes(f.ob))')
+  js('''window.fixture=i=>wf.G.cell.fixtures[i].ob;
+   window.frameFixture=i=>{
+     const o=fixture(i),p=wf.G.player;
+     const [dx,dz]=[[0,1],[1,0],[0,1],[0,1],[-1,0],[0,1],[-1,0],[1,0]][i];
+     Object.assign(p,{x:o.x+dx,z:o.z+dz,yaw:Math.PI+Math.atan2(dx,dz),vx:0,vz:0});
+     wf.G.camYaw=Math.atan2(dx,dz);wf.G.camPitch=1.15;wf.G.camDist=3;wf.step(20);
+     return project(o.x,[1,.59,.48,.48,.97,.6,.42,.48][i],i===0?-2.84:o.z)
+   };void 0''')
+  for i in range(8):
+   p.mouse.move(*js('frameFixture('+str(i)+')'))
+   js('wf.step(1)')
+   if not js('wf.G.focus?.ob===fixture('+str(i)+')'):
+    print('miss',key,i,js('[wf.G.focus?.ob?.name,wf.G.player.x,wf.G.player.z]'))
+   else: hits+=1
+  if key=='cotD':
+   def target(i):
+    p.mouse.move(*js('frameFixture('+str(i)+')'))
+    js('wf.step(1)')
+    print('target',i,js('wf.Gm.focusInfo(wf.G.focus)'))
+    assert js('wf.G.focus?.ob===fixture('+str(i)+') && !wf.G.focus.tooFar')
+   target(2)
+   p.keyboard.press('e')
+   assert js('wf.G.player.seat===fixture(2)')
+   js('wf.X.stand()')
+   target(4)
+   p.keyboard.press('e')
+   assert js('!!wf.G.menu && !!wf.S.world.cont[fixture(4).cid]')
+   p.keyboard.press('Escape')
+   target(6)
+   assert js('!!wf.Gm.lockState(fixture(6)) && !wf.S.world.cont[fixture(6).cid]')
+   p.keyboard.press('e')
+   print('lock',js('[wf.G.menu,wf.S.world.unlocked[fixture(6).cid]]'))
+   assert js('!wf.S.world.cont[fixture(6).cid] && !wf.S.world.unlocked[fixture(6).cid]')
+   if js('!!wf.G.menu'): p.keyboard.press('Escape')
+  js('Object.assign(wf.G.player,{x:1.44,z:1.25,yaw:Math.PI,vx:0,vz:0});camera()')
   p.keyboard.up('z')
   for fp in [False,True]:
    js('wf.S.opts.fp='+json.dumps(fp)+';wf.G.camPitch=' + ('.56' if fp else '.86')+';wf.step(15);wf.Gm.render()')
@@ -79,5 +120,7 @@ with sync_playwright() as pw:
  room()
  assert js('!cup().mesh.visible && wf.G.cell.loose.filter(o=>o.mesh.visible).length===5')
  assert not errors and js('!(window.wfErrors||[]).length && !(window.wfArtErrors||[]).length')
+ print('fixture hits',hits)
+ assert hits==48
  print('Hollin PASS')
  b.close()
