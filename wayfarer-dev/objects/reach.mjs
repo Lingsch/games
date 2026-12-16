@@ -26,3 +26,28 @@ for(const k of ['mayor','school','cotA','cotB','cotC','cotD']){
  }
  console.log(k,'eight fixture reach checks passed')
 }
+
+// Exercise repeated save restores across the grid origin. Reindexing must
+// neither leak colliders nor leave a blocked spot after the chair moves.
+const room = G.cell, chair = room.chair, grid = room.col;
+const count = grid.all.length;
+const blocks = (x,z) => grid.resolve({x:x+.05,z},.1);
+assert.equal(room.id,'in_cotD');
+for (let i=0;i<100;i++) {
+ const x = i%2 ? -1 : 1, z = -1;
+ S.world.displayPositions[chair.id]={x,y:0,z,turn:i%12};
+ syncDisplay(room);
+ assert.equal(chair.x,x);
+ assert.equal(chair.mesh.position.x,x);
+ assert.equal(chair.mesh.rotation.y,chair.yaw);
+ assert.equal(grid.all.length,count);
+ assert.equal([...grid.m.values()].flat().filter(c=>c===chair.collider).length,1);
+ assert(blocks(x,z) && !blocks(-x,z));
+}
+for (const bad of [{x:0,z:1.7},{x:1.44,z:.4},{x:9,z:9},{x:-1,z:-1,turn:50},{x:null,z:0}]) {
+ S.world.displayPositions[chair.id]={y:0,turn:0,...bad};
+ syncDisplay(room);
+ assert.equal(chair.x,chair.home.x);
+ assert(blocks(chair.home.x,chair.home.z));
+}
+console.log('Chair reindexing and invalid save fallback passed');

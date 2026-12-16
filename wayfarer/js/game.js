@@ -147,7 +147,7 @@ function updatePlayer(dt) {
   if (p.glide) { const s = 7.6 * (1 + .25 * Math.cos(angDiff(p.yaw, WIND.yaw))); p.vx = damp(p.vx, Math.sin(p.yaw) * s, 2.5, dt); p.vz = damp(p.vz, Math.cos(p.yaw) * s, 2.5, dt); }      // a glider goes where you face, better with the wind
   if (mag > .1 && G.fishing) { G.fishing = null; X.toast?.('You reel in.'); }
   // step, with the ground, walls and water all having a say
-  const ox = p.x, oz = p.z, oh = c.hgt(ox, oz); p.x += p.vx * dt; p.z += p.vz * dt; if (!((p.glide || p.float) && p.y - oh > 11)) c.col.resolve(p, p.ride ? .6 : p.r, p.y);      // high on the glider you are over the roofs
+  const ox = p.x, oz = p.z, oh = c.hgt(ox, oz); p.x += p.vx * dt; p.z += p.vz * dt; if (!p.seat?.collider && !((p.glide || p.float) && p.y - oh > 11)) c.col.resolve(p, p.ride ? .6 : p.r, p.y);      // high on the glider you are over the roofs
   let gh = p.boat ? (c.water ?? 0) + .25 + (c.boat?.bob || 0) + (c.boat?.deck || 0) : c.hgt(p.x, p.z); const step = Math.hypot(p.x - ox, p.z - oz);
   p.climbing = false; if (c.outdoor && p.grounded && step > 1e-4 && (gh - oh) / step > 1.35 && gh - p.y > .3 && !X.climb?.(p, I, gh - oh, dt)) { p.x = ox; p.z = oz; gh = oh; p.vx *= .2; p.vz *= .2; }
   if (p.ride && c.water != null && gh < c.water - .5 && gh < oh) { p.x = ox; p.z = oz; gh = oh; p.vx = p.vz = 0; X.toast?.('Thursday does not swim.', 'warn', 'noswim'); }

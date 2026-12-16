@@ -62,7 +62,36 @@ function onCounter({x,y,z}) {
   return x >= -.61 && x <= .58 && z >= -1.29 && z <= -.70 &&
     y === 1.098;
 }
+function chairSpot(c, at, live) {
+  const {x,y,z,turn} = at;
+  if (![x,y,z].every(Number.isFinite) || !Number.isInteger(turn) || turn<0 || turn>=12 ||
+      Math.abs(y)>.055 || x < -2 || x > 2.35 || z < -1.6 || z > 1.8 ||
+      (z > 1.12 && Math.abs(x)<1.05)) return false;
+  // Reserve the entry and both future workshop upgrades. Ignore only this chair.
+  const col = c.chair.collider, off = col.off;
+  col.off = true;
+  try {
+    if (c.col.resolve({x,z}, .30)) return false;
+  } finally { col.off = off; }
+  if (!live) return true;
+  if (G.ents.some(e => !e.gone && Math.hypot(e.x-x,e.z-z) < .34+(e.r || .36))) return false;
+  return !c.loose.some(o => !o.gone && Math.hypot(o.x-x,o.z-z)<.48);
+}
+function settleChair(c, at) {
+  const o = c.chair;
+  c.col.moveCircle(o.collider,at.x,at.z);
+  o.collider.off = false;
+  o.x=at.x; o.y=at.y; o.z=at.z; o.turn=at.turn;
+  o.yaw=Math.PI/2 + at.turn*Math.PI/6;
+  pose(o,o);
+}
 function pose(o, at) {
+  if (o.collider) {
+    o.mesh.position.set(at.x,at.y,at.z);
+    o.mesh.rotation.y = Math.PI/2 + at.turn*Math.PI/6;
+    o.mesh.updateMatrix();
+    return;
+  }
   const [x,y,z] = o.home;
   o.mesh.position.set(o.origin.x + at.x-x, o.origin.y + at.y-y, o.origin.z + at.z-z);
   o.mesh.rotation.y = (o.ry || 0) + at.turn * Math.PI / 6;
@@ -70,6 +99,10 @@ function pose(o, at) {
   o.mesh.updateMatrix();
 }
 export function syncDisplay(c) {
+  if (c.chair) {
+    const saved = S.world.displayPositions?.[c.chair.id];
+    settleChair(c, saved && chairSpot(c,saved,false) ? saved : c.chair.home);
+  }
   if (c.tableSurface && !c.display) {
     // Reuse the original pickups and IDs. No generated inventory or quest items.
     c.display = new Map();
@@ -121,6 +154,10 @@ function surface(skip) {
   const [cx, cz, side, front, back] = c.cutaway;
   const eye = cam.position;
   const targets = [c.roomAsset];
+  if (c.chair) {
+    c.chair.mesh.updateWorldMatrix(true,false);
+    targets.push(c.chair.mesh);
+  }
   if (c.tableSurface) targets.push(c.tableSurface.mesh);
   for (const o of c.loose || []) if (!o.gone && o.mesh?.visible) targets.push(o.mesh);
   for (const hit of ray.intersectObjects(targets, true)) {
@@ -134,9 +171,10 @@ function surface(skip) {
 function pick() {
   const c = G.cell, hit = surface();
   if (!hit) return;
+  if (hit.object === c.chair?.mesh) return c.chair;
   if (hit.object === c.tableSurface?.mesh) {
     const index = hit.faceIndex;
-    return c.fixtures?.find(f => index >= f.start && index < f.end)?.ob;
+    return c.fixtures?.find(f => !f.mesh && index >= f.start && index < f.end)?.ob;
   }
   return c.display.get(hit.object);
 }
@@ -144,6 +182,16 @@ let drag;
 export function startMove() {
   if (!G.input.precise || !aiming()) return false;
   const o = pick();
+  if (!drag && o && o === G.cell.chair && fixtureReach(o) && !G.player.act) {
+    if (!S.world.flags.ownCottage) X.toast('Buy the cottage before rearranging its furniture.');
+    else if (G.player.seat || occupied(o)) X.toast('The chair is occupied.');
+    else {
+      drag = {o,turn:o.turn};
+      o.collider.off = true;
+      X.toast('Wheel to rotate. Release on green to place, or release Z to cancel.');
+    }
+    return true;
+  }
   if (!drag && o?.movable && inRange(o) && !G.player.act) {
     drag = {o, turn:o.turn};
     if (o.kind === 'item') X.toast('Drag to clear table space or the floor by the hearth. Release Z to return.');
@@ -164,20 +212,31 @@ function carriedPose(turn) {
     z:p.z - .31*Math.sin(a) - .48*Math.cos(a),
     y:p.y + (p.sneak ? .87 : 1.18),turn};
 }
+function occupied(o) {
+  return G.ents.some(e => !e.gone && !e.dead &&
+    (e.seat === o || (e !== G.player && Math.hypot(e.x-o.x,e.z-o.z)<.45)));
+}
 function destination() {
   const {o,turn} = drag;
-  if (!aiming() || !G.input.precise || G.cell.display.get(o.mesh) !== o ||
+  if (!aiming() || !G.input.precise || (o !== G.cell.chair && G.cell.display.get(o.mesh) !== o) ||
       !o.mesh.visible || G.player.act) return;
   const hit = surface(o.mesh);
   const table = G.cell.tableSurface;
   if (!hit || G.cell.display.has(hit.object)) return;
   const {x,y,z} = hit.point;
+  if (o === G.cell.chair) {
+    const at = {x,y,z,turn};
+    if (hit.object.parent === G.cell.roomAsset && S.world.flags.ownCottage &&
+        Math.hypot(G.player.x-x,G.player.z-z) <= 1.55 && chairSpot(G.cell,at,true)) return at;
+    return;
+  }
   let at;
   if (table && hit.object === table.mesh && Math.abs(y-table.y) < .002)
     at = {x,y:table.y,z,turn,surface:'table'};
   else if (hit.object.parent === G.cell.roomAsset)
     at = !table && Math.abs(y-1.098) <= .002 ? {x,y:1.098,z,turn} : {x,y,z,turn,surface:'floor'};
   if (!at || !supported(at,table) || !inRange(at)) return;
+  if (G.cell.chair && Math.hypot(x-G.cell.chair.x,z-G.cell.chair.z)<.48) return;
   if (at.surface === 'floor' && G.ents.some(e => !e.gone && Math.hypot(e.x-x,e.z-z) < (e.r || .35)+.11)) return;
   const near = p => Math.hypot(p.x-x,p.z-z) < (table ? .30 : .22);
   for (const p of G.cell.display.values()) if (p !== o && p.mesh.visible && near(p)) return;
@@ -189,9 +248,12 @@ export function endMove(drop=false) {
   const {o} = drag, at = drop && destination();
   if (at) {
     (S.world.displayPositions ??= {})[o.id] = at;
-    Object.assign(o,at);
+    if (!o.collider) Object.assign(o,at);
   } else if (drop) X.toast('No clear space in reach. Item returned.');
-  pose(o,o);
+  if (o.collider) {
+    if (G.cell?.chair === o) settleChair(G.cell,at || o);
+    else { o.collider.off = false; pose(o,o); }
+  } else pose(o,o);
   drag = null;
   G.focus = null;
 }
@@ -225,7 +287,9 @@ export function pointDisplay() {
   marker.style.top = (1-cursor.y)*50 + '%';
   if (drag) {
     const at = destination();
-    pose(drag.o,at || carriedPose(drag.turn));
+    const preview = at || carriedPose(drag.turn);
+    if (!at && drag.o.collider) preview.y -= .68;
+    pose(drag.o,preview);
     marker.style.background = at ? '#75ef90' : '#ef6956';
     G.focus = null;
     return;
@@ -274,9 +338,10 @@ export function useDisplay(commit) {
   if (drag) {
     const door = G.cell.exit, p = G.player;
     if (door && Math.hypot(p.x-door.x,p.z-door.z) < 1.15) {
-      const stock = drag.o.kind === 'display';
+      const stock = drag.o.kind === 'display', chair = !!drag.o.collider;
       endMove();
-      if (!stock) X.toast('Item returned. Take it first to carry it outside.');
+      if (chair) X.toast('The chair stays in the cottage.');
+      else if (!stock) X.toast('Item returned. Take it first to carry it outside.');
       else X.toast('Apple returned. Buy it or take it while sneaking before leaving.', 'warn');
     }
     return true;

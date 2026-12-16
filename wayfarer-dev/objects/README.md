@@ -49,6 +49,14 @@ Hold **Z** in a modelled Little Hollin interior and point at a cupboard, chest, 
 
 In third person, holding Z temporarily hides the local player model while aiming in Little Hollin and Odda’s shop. Release Z to restore the normal view. The camera stays in place. Other furniture, including school desks, still blocks the cursor. Change angle if the pointer cannot reach the target.
 
-These are fixed targets. Each range of triangles in the existing furniture mesh maps back to one action. If the geometry builder changes vertex order or starts indexing, update the range mapping and repeat the 48-target test in hollin.py. Opening storage uses the existing inventory interface. Doors and lids do not animate in this pass.
+Except for the cottage chair below, these are fixed targets. Each range of triangles in the existing furniture mesh maps back to one action. If the geometry builder changes vertex order or starts indexing, update the range mapping and repeat the 48-target test in hollin.py. Opening storage uses the existing inventory interface. Doors and lids do not animate in this pass.
 
 Run `node wayfarer-dev/objects/reach.mjs` to check physical reach and Far Hand separately from camera occlusion.
+
+## Widow’s Cottage chair pilot
+
+After purchasing the cottage, face the table from the entrance and aim at the left chair. Hold Z, then hold the left mouse button to lift it. Walk with WASD and turn the chair with the wheel in 30-degree steps. Aim at clear floor within 1.55 m. Green permits placement. Release the mouse to place the chair or release Z first to cancel. E still sits in the chair. Walk to stand.
+
+The chair stays in this room. Leave the doorway and workshop spaces clear. An occupied chair cannot be moved. Only a settled pose is saved under `world.displayPositions['in_cotD/chair_left']`. The separate chair mesh replaces the original triangles, and the same seat and collider follow it. Drawn mode retains the moved chair. Older saves start at the original position.
+
+Run hollin.py for the purchase, input, collision, save and seating tests. reach.mjs checks repeated collision grid moves and invalid save fallback.
