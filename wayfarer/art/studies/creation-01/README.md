@@ -1,4 +1,18 @@
-# Character creation 05 · Eyes
+# Character creation 06 · Face details
+
+![Four starting looks with the same eyes and hair](Features-06.jpg)
+
+[Compare all 16 peoples](Faces-06.jpg)
+
+Choose Sculpt and open Face details. Original restores the authored details. Soft, Angular and Asymmetric set four independent controls. Each control offers the original and five variations. Quetzal upper and lower beak, Clockwork faceplate and voice grille, and other anatomy labels indicate which geometry changes. The nose projection slider on Face remains available. Mouth curves interact with the resting expression.
+
+The save keys browShape, noseShape, mouthShape and cheekShape default to zero. Far Lands rolls these after the Build 5 traits and keeps the choices when a calamity changes. The installer includes all previous passes. Use a clean 16.19 test checkout. Existing hand-authored characters on the classic path keep their existing faces.
+
+features.js contains the reference measurements by race in millimetres relative to the eye line. These are changes to the original head and brow meshes. There are no new world objects or room placements. Check individual designs with facial hair, very large noses, exaggerated expressions and strong profile angles. Some snouts and tusks partially cover the corners of the eyes. The Varr smile is divided around the center of the muzzle. The finer changes are easiest to see in portrait view.
+
+features.mjs checks independent control response, expression recovery, generated identities and the front view of the eye centers with mixed details. The checks sample combinations. They do not establish clearance for every possible setting.
+
+## Build 5 · Eyes
 
 ![Default eye designs for the 16 peoples](Eyes-05.jpg)
 
@@ -51,6 +65,7 @@ Start with a disposable [Build 16.19 checkout](https://github.com/Lingsch/games/
 ```sh
 python3 integrate.py "$GAME"
 node check.mjs "$GAME"
+node features.mjs "$GAME"
 node eyes.mjs "$GAME"
 node trades.mjs "$GAME"
 node wardrobe.mjs "$GAME"
@@ -60,7 +75,7 @@ node fit.mjs "$GAME"
 python3 browser_test.py "$GAME"
 ```
 
-The installer copies creation.js and studio.js plus adorn.js, wardrobe.js, trades.js, eyelids.js and lineage.js and patches charmodels.js, chars.js, screens.js, game.js, farland.js and farrav.js. It checks source anchors before writing. Review the diff before release. The last test requires Playwright with Chromium on PATH or CHROMIUM set to the executable. It uses an isolated browser and suppresses remote sync. The verified path used a local copy with character assets, no live accounts or cloud saves.
+The installer copies creation.js and studio.js plus adorn.js, wardrobe.js, trades.js, eyelids.js, features.js and lineage.js and patches charmodels.js, chars.js, screens.js, game.js, farland.js and farrav.js. It checks source anchors before writing. Review the diff before release. The last test requires Playwright with Chromium on PATH or CHROMIUM set to the executable. It uses an isolated browser and suppresses remote sync. The verified path used a local copy with character assets, no live accounts or cloud saves.
 
 ## Player flow
 

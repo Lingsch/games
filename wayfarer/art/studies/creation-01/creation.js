@@ -1,3 +1,4 @@
+import {fitFeatures} from './features.js'
 import {cuts,lens} from './eyelids.js'
 import {dress} from './wardrobe.js'
 import {adorn,glow,stain,dyes} from './adorn.js'
@@ -98,6 +99,7 @@ export function sculpt(T,o,lite){
  }
  const joints={}
  for(const [n,j] of Object.entries(T.joints))joints[n]={...j,w:j.w.clone().set(...warp(n,j.w.x,j.w.y,j.w.z))}
+ const shapeFace=fitFeatures(o,eyes[1])
  const pigment=pigments[o.tone]
  const mouth=[]
  const P=[],N=[],C=[],J=[],cw=[],source=[]
@@ -121,12 +123,28 @@ export function sculpt(T,o,lite){
    const c=stain[o.ruin],mix=.49
    ;[r,g,b]=[r,g,b].map((v,j)=>v*(1-mix)+mix*((c>>(16-j*8))&255)/255*(.35+.65*v))
   }
+  if(shapeFace){
+   if(isEye(n)){
+    // Preserve the lid outline and lift it clear of fuller cheeks.
+    z+=unit*([0,.115,.125,.02,.035,.086][o.cheekShape]+(o.browShape?.025:0)+(form.part==='jaw'?.245:0))
+   }else [x,y,z]=shapeFace(n,x,y,z)
+  }
   P.push(...warp(n,x,y,z));N.push(nx/sx/len,ny/sy/len,nz/sz/len)
   C.push(r,g,b);J.push(ji);cw.push(T.cw[i]||0);source.push(i)
  }
  for(let i=0;i<T.J.length;i++){
   if(isEye(T.jn[T.J[i]]))continue
   const k=i*3
+  // The human brows are straight bars with vertices only at the ends.
+  // Subdivide them before applying the arch so the bend has a midpoint.
+  if(o.browShape&&T.jn[T.J[i]]==='brows'){
+   const v=[i,i+1,i+2].map(j=>[...T.P.subarray(j*3,j*3+3),...T.N.subarray(j*3,j*3+3),...T.C.subarray(j*3,j*3+3)])
+   const [a,b,c]=v
+   const [ab,bc,ca]=v.map((p,j)=>p.map((x,l)=>(x+v[(j+1)%3][l])*.5))
+   for(const p of [a,ab,ca,ab,b,bc,ca,bc,c,ab,bc,ca])add(T.J[i],...p,i)
+   i+=2
+   continue
+  }
   add(T.J[i],T.P[k],T.P[k+1],T.P[k+2],T.N[k],T.N[k+1],T.N[k+2],T.C[k],T.C[k+1],T.C[k+2],i)
  }
  const ornament=J.length

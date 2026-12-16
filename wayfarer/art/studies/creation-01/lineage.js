@@ -1,8 +1,9 @@
+import {features,varyFace} from './features.js'
 import {occupation} from './trades.js'
 import {wardrobe} from './wardrobe.js'
 // Numeric choices are part of the save format. Append new options at the end.
 export const options={
- ...wardrobe,
+ ...wardrobe,...features,
  bearing:['Original','Relaxed','Alert','Heavy','Formal'],
  cut:['Original','Shaved','Side sweep','Twin buns','High knot','Twin plaits','Ridge cut','Bob','Long locks','Quiff','High tail','Temple braids'],
  dye:['Chestnut','Ink','Flax','Copper','Silver','Plum','Ocean','Moss'],
@@ -38,6 +39,7 @@ export function resident(land,id,disaster=''){
  for(const k of ['height','frame','head','jaw','depth','nose','angle','size','spacing','trait'])o[k]=roll(5)-2
  Object.assign(o,occupation(land,id,roll))
  o.cutEye=roll(4)
+ Object.assign(o,varyFace(roll))
  o.ruin=Math.max(0,disasters.indexOf(disaster))
  return o
 }
