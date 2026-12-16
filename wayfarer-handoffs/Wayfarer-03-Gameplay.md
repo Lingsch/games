@@ -6,7 +6,11 @@
 
 ## Current status
 
-**Gameplay development** • [4ad830a](https://github.com/Lingsch/games/commit/4ad830a8afdbddc8c34eaddb9c230af7607c4d33) on wayfarer-gameplay. Remote tree 896ec5ac38298c4b3d28c8d109e876115754b3bb matches the tested files. Main and gh-pages remain on 16.15 (b73483a). No Art or Script delivery imported.
+**Gameplay development** • [91edf98](https://github.com/Lingsch/games/commit/91edf98ca7d5157669fda29e47899c058a6b4d4c) on wayfarer-gameplay, tree 027887703ae3ef12571960c6449ba7c3d9ebd0a7. Both Little Hollin batches integrated from [3095d2d](https://github.com/Lingsch/games/tree/3095d2d3ebd10cc25535129e9b8cf7f4e052a7fc/wayfarer/art/studies). Verified all 18 models and two sheets against the source blobs. Main and gh-pages remain on 16.15 (b73483a). Script untouched.
+
+Mayor, school and cotA through cotD keep their existing locks, lighting rules, furniture and pickups. Z and left drag now move 18 original table items (i4 to i6) on table surfaces and a clear floor strip near the hearth. E uses original pickup and ownership rules. Preserve the schoolbook and Widow quest IDs. The 174 draft placements are not active bindings.
+
+Both Art test suites passed near and far views, fallback, desktop and touch flags, approaches and cottage upgrades. Chromium checked both cameras and cup targeting in six rooms, Pell’s purchase callbacks at 499 and 600 coins with Lamps set complete, cottage unlock, moved cup save and pickup reload, and Odda regression. Additional checks passed for old keys, invalid positions and trading without loaded art. Syntax and imports passed. All 64 baseline findings match. Browser tests used stepped frames. At close range third-person heads can obscure table targets. B helps. School desks can obstruct one angle. Physical phone, street camera sweep and long-running saves remain open.
 
 Rod authorizes routine gameplay development and GitHub uploads of code, generated models and related files. Gameplay owns integration. Pull dedicated Art and Script deliveries only when Rod requests each update. Follow release checks before publishing.
 
@@ -16,7 +20,7 @@ Provisional ownership rule for this trial: Odda keeps stock until E buys or snea
 
 Stepped Chromium passed walking beyond original reach, saving while held, mat placement and reload into a rebuilt interior, retargeting, unpaid exit, sneak theft, purchase, shared trade stock, travel, art toggle, legacy ID and fallback. Syntax and imports passed. Static output matches all 64 baseline findings. Physical hardware, continuous play, pointer lock and cold restart remain unverified for this change.
 
-**Next** • Test reusable support surfaces on a second prop type. Should an owner permit carrying paid objects through doors as distinct items before inventory stacking? NPC recovery, throwing, resupply and quest evidence identity remain open.
+**Next** • Improve close targeting visibility and check the school sight line before release. Test continuous play, old saves and street views. Decide whether to allow carrying owned goods across doors. Throwing, NPC recovery, physical restock and individual inventory identities remain open.
 
 ## Earlier planning notes
 
@@ -75,5 +79,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-15 | Uploaded [Odda Phase 1](https://github.com/Lingsch/games/commit/da861a8c32e3fba48cde696b6c84206e40cbb91e) to wayfarer-gameplay. Verified remote branch and identical tested tree. No live update. | Gameplay integrates and retests against current production before release. |
 | 2026-12-15 | [3b92e84](https://github.com/Lingsch/games/commit/3b92e841ff80d867d9c62679f47d3d9a7e486230) on wayfarer-gameplay integrates 16.15 and adds persistent counter movement. Verified branch and regression checks. Unpublished. | Gameplay tests free carry and ownership boundaries. Await Rod’s requests for hub imports. |
 | 2026-12-15 | [4ad830a](https://github.com/Lingsch/games/commit/4ad830a8afdbddc8c34eaddb9c230af7607c4d33) on wayfarer-gameplay. Verified carry, rug placement, reload and unpaid exit in Odda’s shop. Unpublished. | Gameplay expands support surfaces and tests another prop. |
+| 2026-12-15 | [91edf98](https://github.com/Lingsch/games/commit/91edf98ca7d5157669fda29e47899c058a6b4d4c) on wayfarer-gameplay integrates both Little Hollin batches and 18 movable pickups. Tested cottage purchase and save paths. Unpublished. | Gameplay checks camera obstruction and release readiness. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
