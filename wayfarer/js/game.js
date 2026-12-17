@@ -295,6 +295,7 @@ export function focusInfo(f) {
   if (f.ent) { const e = f.ent; if (e.dead) return { name: e.name, verb: 'Search' }; if (e.def?.catchme) return { name: e.name, verb: 'Grab' }; if (e.t === 'mob' && X.canHail?.(e)) return { name: e.name, verb: e.npc ? 'Speak' : e.def?.beast ? 'Speak to it' : 'Speak to the dead' }; if (e.dog) return { name: e.name, verb: e.waitHere ? 'Call him on' : 'Tell him to stay', sub: e.waitHere ? 'staying' : 'with you' }; if (e.def?.pet) return { name: e.name, verb: 'Pat' }; if (e.def?.mount) return e.mk === 'horse_wild' ? { name: e.name, verb: 'Offer food' } : e.mine ? (p.ride === e ? { name: e.name, verb: 'Get down' } : { name: e.name, verb: 'Ride', sub: 'yours' }) : p.ride === e ? { name: e.name, verb: 'Get down' } : { name: e.name, verb: 'Ride', sub: ridePaid() || !ownerAlive('dapple') ? "the post-rider's pony" : 'not yours', red: !ridePaid() && ownerAlive('dapple') }; if (e.yielded) return { name: e.name, verb: 'Rob', sub: 'yielded', red: true }; if (p.sneak && !e.sees && e.t === 'npc') return { name: e.name, verb: 'Pickpocket', red: true }; return { name: e.name, sub: e.npc?.title, verb: e.asleep ? 'Wake' : 'Talk' }; }
   const o = f.ob, lk = (o.kind === 'door' || o.kind === 'container' || o.kind === 'celldoor') ? lockState(o) : null, lv = lk ? (lk.key ? 'Unlock' : `Pick lock: ${LOCK_NAMES[lk.lvl]}`) : null;
   switch (o.kind) {
+    case 'casement': return {name:o.name,verb:o.open?'Close':'Open',sub:'Pick the plants below the sill'};
     case 'door': if (o.rubble && !S.world.flags[o.rubble]) return { name: o.name, verb: 'Clear the fall', sub: 'caved in' }; if (o.web && !S.world.flags[o.web]) return { name: o.name, verb: 'Burn the webs', sub: 'webbed shut' }; return { name: o.name, verb: lv || (o.returnStreet || o.to === 'vale' ? 'Leave' : 'Enter'), red: !!lk && !lk.key && owned(o) };
     case 'container': return { name: o.name, verb: knowsDeskCode(o,lk) ? 'Try combination' : lv || (G.cell.chests?.get(o)?.open ? 'Browse' : 'Open'), red: owned(o) }; case 'celldoor': return { name: o.name, verb: lv || 'Pass', red: !!lk && !lk.key };
     case 'item': { const it = ITEMS[o.item]; return { name: it.name + (o.n > 1 ? ` (${o.n})` : ''), verb: owned(o) ? 'Steal' : 'Take', red: owned(o), val: it.val }; }
@@ -334,6 +335,14 @@ export function interact() {
   if (f.ent) { const e = f.ent; if (e.dead) return X.loot?.(e); if (e.yielded) return X.loot?.(e, true); if (e.t === 'mob' && X.canHail?.(e)) return X.hail(e); if (e.def?.catchme) { p.act = { name: 'pickup', t: 0, dur: .35, hitU: 2 }; emit('grab', e); return; } if (e.def?.pet) { e.yaw = Math.atan2(p.x - e.x, p.z - e.z); e.an.speed = 0; if (e.ai) { e.ai.wx = null; e.ai.t = 3; } p.act = { name: 'pickup', t: 0, dur: .45, hitU: 2 }; bark(e, pick(e.def.pet)); X.sfx?.('ui'); emit('pat', e); return; } if (e.def?.mount) return p.ride === e ? getDown() : rideUp(e); if (e.t !== 'npc') return; if (p.sneak && !e.sees) return X.pickpocket?.(e); if (e.asleep) { e.asleep = false; e.pose = { ...e.pose, sleep: false }; bark(e, 'Mm? What?'); return; }
     e.talking = true; e.an.speed = 0; p.an.speed = 0; e.yaw = Math.atan2(p.x - e.x, p.z - e.z); p.yaw = Math.atan2(e.x - p.x, e.z - p.z); e.model.root.rotation.y = e.yaw; p.model.root.rotation.y = p.yaw; emit('talk', e.key); return X.talk?.(e); }
   const o = f.ob, lk = (o.kind === 'door' || o.kind === 'container' || o.kind === 'celldoor') ? lockState(o) : null;
+  if(o.sill && (o.gone || S.opts.art===false || Math.hypot(p.x-o.x,p.z-o.z)>o.r || (o.plant && X.picked(o.id)))) return;
+  if(o.kind==='casement'){
+    o.open=!o.open;
+    S.world.flags[o.id]=o.open;
+    X.sfx?.('ui');
+    G.focus=null;
+    return;
+  }
   if (p.ride && (o.kind === 'boat' || o.kind === 'climb' || o.kind === 'bed' || o.kind === 'seat')) getDown(true); if (o.kind === 'seat') return X.sit?.(o); if (o.kind === 'ferry') return X.ferry?.(o);      // Thursday does not sail, climb or sleep indoors
   if (o.kind === 'door' && o.web && !S.world.flags[o.web]) { const lit = R.isEquipped('torch') || R.isEquipped('lantern') || S.spells.some(k => ['spark', 'firebolt', 'fireball', 'firespirit'].includes(k)); if (!lit) { X.toast?.('Webbed shut, thick as rope. It would burn, if you had a flame.', 'warn'); X.sfx?.('deny'); return; }
     S.world.flags[o.web] = 1; for (let k = 0; k < 10; k++) V.fire(o.x + (Math.random() - .5) * 2, o.y + .4 + Math.random() * 2.2, o.z - .3, .8); if (G.cell.oakWeb) G.cell.oakWeb.visible = false; X.sfx?.('fire'); X.toast?.('The webs go up like paper.', 'quest'); return; }

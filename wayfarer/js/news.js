@@ -2,6 +2,15 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 16.22', 'Fish, spices and orchard fruit', [
+    'Find Dunstan at the northeast apple stall from 8 to noon, northwest fish stall from noon to 3 and southeast spice stall from 3 to 6. Hold Z and press E to buy a piece of stock. Sneaking makes it theft.'
+  ]],
+  ['Build 16.21', 'Kitchen gardens', [
+    'Pick the yellow Sunwort and red Hollinberries below the side windows. Each grows back after three days.'
+  ]],
+  ['Build 16.20', 'Window shutters', [
+    'With HD models enabled, try the side windows at Odda’s shop and the cottages in Little Hollin. Hold Z to aim, then press E to open or close the shutters. Your save remembers each window.'
+  ]],
   ['Build 16.19', 'The Saltmarrow market', [
     'Hold Z and aim at an apple at the fruit stall northeast of Saltmarrow’s square. Press E to buy when Dunstan is there. Sneaking makes it theft.',
     'Try Z and E on a cupboard or drawers. Point at a stack to take it, the frame to browse, or a moving panel to close. Owners can walk over to put misplaced goods back.',

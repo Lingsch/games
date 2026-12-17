@@ -1,5 +1,6 @@
 const tideBays = {"sadmiralty": [], "ssaltcellar": [], "schandler": [], "sforge": [], "schapel": [], "swrights": [], "scompany": [], "squiet": [], "shome": [], "srose": [], "shouseA": [], "shouseB": [], "shouseC": [], "shouseD": [], "gullA": [[-2.877, -1.215, 4.095, 4.885], [1.215, 2.877, 4.095, 4.885]], "gullB": [[-2.877, -1.215, 3.282, 4.072], [1.215, 2.877, 3.282, 4.072]], "gullC": [[-2.877, -1.215, 4.125, 4.915], [1.215, 2.877, 4.125, 4.915]], "gullD": [[-2.877, -1.215, 3.215, 4.005], [1.215, 2.877, 3.215, 4.005]], "bramA": [[-3.348, -1.686, 3.945, 4.735], [1.686, 3.348, 3.945, 4.735]], "bramB": [[-3.348, -1.686, 4.635, 5.425], [1.686, 3.348, 4.635, 5.425]], "cragA": [[-3.0475, -1.3855, 3.415, 4.205], [1.3855, 3.0475, 3.415, 4.205]], "cragB": [[-3.0475, -1.3855, 3.586, 4.376], [1.3855, 3.0475, 3.586, 4.376]], "cragC": [[-3.348, -1.686, 5.255, 6.045], [1.686, 3.348, 5.255, 6.045]], "lkeeper": [[-2.7065, -1.0445, 3.275, 4.065], [1.0445, 2.7065, 3.275, 4.065]], "bwA": [[-3.348, -1.686, 5.265, 6.055], [1.686, 3.348, 5.265, 6.055]], "bwB": [[-2.877, -1.215, 4.125, 4.915], [1.215, 2.877, 4.125, 4.915]], "bwC": [[-2.877, -1.215, 3.274, 4.064], [1.215, 2.877, 3.274, 4.064]]};
 const quayPoints = {"westHead": [-34, 2.75, -1090.5], "westFoot": [-34, 2.75, -1069.5], "middleHead": [0, 2.75, -1090.5], "middleFoot": [0, 2.75, -1069.5], "eastHead": [34, 2.75, -1090.5], "eastFoot": [34, 2.75, -1069.5], "westCrane": [-29, 1.69756657, -1054], "eastCrane": [29, 1.58662117, -1054], "windRose": [0, 4.900000095, -1000], "highLight": [-520, 27.86747551, -1100]};
+import { mountSills } from './sills.js';
 import { orchard } from './orchard.js';
 import { loadRoom, syncDisplay } from './objects.js';
 import {marketFront} from './marketfronts.js';
@@ -62,7 +63,7 @@ function tris(o) { let n = 0; o?.traverse(m => { if (m.isMesh) n += (m.geometry.
 // { key, x, z, holder, files: [near, far] or [one], hide(on), skip(), cur, inst }
 const SLOTS = new Set();
 function show(s, f) { if (s.cur === f) return; if (s.inst) { s.clearStock?.(); s.holder.remove(s.inst); file(s.cur).users--; file(s.cur).idle = 0; s.inst = null; }
-  s.cur = f; if (f) { const e = file(f); s.inst = e.tpl.clone(); s.holder.add(s.inst); s.holder.updateMatrixWorld(true); e.users++; if(s.key==='shore/orchard') orchard(s); }
+  s.cur = f; if (f) { const e = file(f); s.inst = e.tpl.clone(); s.holder.add(s.inst); s.holder.updateMatrixWorld(true); e.users++; if(f===s.files[0]) { if(s.shore) orchard(s); else if(s.b) mountSills(s); } }
   s.hide?.(!!f); }
 function decide(s, d, R, hdOK) {
   if (!artOn() || s.skip?.()) return null;
@@ -85,8 +86,10 @@ function decide(s, d, R, hdOK) {
 }
 let tA = 0;
 function tick(dt) {
+  if(G.cell?.frontages) for(const slot of G.cell.frontages) slot.animate(dt);
   if ((tA -= dt) > 0) return; tA = .25; syncInterior(); const c = G.cell, p = G.player; if (!c || !p) return;
   { const v = G.cells.vale; if (v && !v._artSet && v.objs?.length) { v._artSet = 1; setupVale(v); } }
+  if(c.frontages) for(const slot of c.frontages) slot.refresh();
   const R = REACH(), list = [];
   const inside = !c.outdoor && !c.far;      // indoors or underground: the world outside keeps what it has, ready for the way out
   for (const s of [...SLOTS]) { if (G.cells[s.cell.id] !== s.cell) { show(s, null); SLOTS.delete(s); continue; }

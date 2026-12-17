@@ -146,10 +146,16 @@ export function syncDisplay(c) {
 const ray = new THREE.Raycaster();
 const cursor = new THREE.Vector2();
 let marker;
-export function byOrchard(c) {
-  return !!(c?.outdoor && c.orchard?.root.visible && G.player &&
-    Math.hypot(G.player.x-c.orchard.x,G.player.z-c.orchard.z)<7);
+function stall(c){
+  if(c?.outdoor && G.player && c.markets)
+    for(const m of c.markets.values())
+      if(m.root.visible && Math.hypot(G.player.x-m.x,G.player.z-m.z)<7) return m;
 }
+function nearby(c){
+  if(!c?.outdoor || !G.player || !c.frontages) return [];
+  return [...c.frontages].filter(s=>Math.hypot(G.player.x-s.x,G.player.z-s.z)<10);
+}
+export function byOrchard(c) { return !!stall(c) || nearby(c).length>0; }
 function aiming() {
   return !!(((G.cell?.display && G.cell.roomAsset?.visible) || byOrchard(G.cell)) && S.opts.art !== false &&
     !G.menu && !G.creator && !G.titleCam && !G.player?.dead && !G.player?.carry);
@@ -173,12 +179,15 @@ function surface(skip) {
   const c = G.cell, cam = G.cam;
   cam.updateMatrixWorld();
   if (c.outdoor) {
-    const market=c.orchard;
-    if(!byOrchard(c)) return;
-    market.root.updateWorldMatrix(true,true);
+    const market=stall(c), roots=nearby(c).map(s=>s.inst);
+    if(market) roots.push(market.root);
+    for(const root of roots) root.updateWorldMatrix(true,true);
     ray.setFromCamera(cursor,cam);
     ray.near=cam.near;
-    return ray.intersectObject(market.root,true).find(h=>h.object.visible);
+    return ray.intersectObjects(roots,true).find(h=>{
+      for(let node=h.object;node;node=node.parent) if(!node.visible) return false;
+      return true;
+    });
   }
   c.roomAsset.updateWorldMatrix(true, true);
   ray.setFromCamera(cursor, cam);
@@ -213,7 +222,13 @@ function surface(skip) {
 function pick() {
   const c = G.cell, hit = surface();
   if (!hit) return;
-  if (c.outdoor) return c.orchard?.stock.get(hit.object);
+  if (c.outdoor) {
+    for(const s of nearby(c)) for(let node=hit.object;node;node=node.parent){
+      const ob=s.targets.get(node);
+      if(ob) return ob.plant && X.picked(ob.id) ? undefined : ob;
+    }
+    return stall(c)?.stock.get(hit.object);
+  }
   if (c.chests) for (const s of c.chests.values()) {
     if (hit.object===s.body) return s.ob;
     if (s.movers.includes(hit.object)) return s.open ? s.close : s.ob;
@@ -371,14 +386,14 @@ export function displayInfo(o) {
   return { name:d.name, verb, red, sub:owner.name + ' · ' + d.wt + ' wt', val:d.val };
 }
 export function stockOnDisplay(e) {
-  if (byOrchard(G.cell) && S.opts.art!==false)
-    return [...G.cell.orchard.stock.values()].filter(o=>o.mesh.visible && seller(o)===e);
+  if (stall(G.cell) && S.opts.art!==false)
+    return [...stall(G.cell).stock.values()].filter(o=>o.mesh.visible && seller(o)===e);
   if (!G.cell?.display || !G.cell.roomAsset?.visible || S.opts.art === false) return [];
   return [...G.cell.display.values()].filter(o => o.kind === 'display' && o.owner === e.key && !S.world.taken[o.id]);
 }
 export function transferDisplay(o, merchant, stolen = false) {
   const c=G.cell;
-  const active=o.market ? byOrchard(c) && c.orchard.stock.get(o.mesh)===o :
+  const active=o.market ? stall(c)?.stock.get(o.mesh)===o :
     c?.display?.get(o.mesh)===o && c.roomAsset?.visible;
   if (!active || !o.mesh.visible || S.opts.art===false || S.world.taken[o.id]) return false;
   const d = ITEMS[o.item];
@@ -432,6 +447,7 @@ export function inspectTarget() {
   if (!G.input.precise || !aiming() || drag || G.player.act) return;
   const o=pick(), c=G.cell;
   if (!o || (o.movable ? !inRange(o) : !fixtureReach(o))) return;
+  if(o.sill) return {source:o.source,name:o.name};
   if (o.kind==='contents') {
     const s=c.chests?.get(o.container);
     if (!s?.open || s.progress!==1 || !o.row[1]) return;

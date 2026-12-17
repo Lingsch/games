@@ -16,12 +16,16 @@ function cut(base,indices){
 }
 
 export function orchard(slot) {
+  const key=slot.key.slice(6);
+  const spec={orchard:['f_apple',384],fishmongers:['f_fish',528],spices:['g_spice',576]}[key];
+  if(!spec) return;
+  const [item,size]=spec;
   let mesh;
-  slot.inst.traverse(m=>{if(m.isMesh && m.userData.parts?.orchard_awning)mesh=m;});
+  slot.inst.traverse(m=>{if(m.isMesh && m.userData.parts?.[key+'_awning'])mesh=m;});
   if(!mesh?.geometry.index) return;
   const parts=mesh.userData.parts, base=mesh.geometry, indices=base.index.array;
-  const fruit=Object.entries(parts).filter(([id])=>/^orchard_tray_[0-2]_stock_[0-2]$/.test(id));
-  if(fruit.length!==9 || fruit.some(([, [a,n]])=>n!==384 || a<0 || a+n>indices.length))return;
+  const fruit=Object.entries(parts).filter(([id])=>id.startsWith(key+'_') && /_tray_[0-2]_stock_[0-2]$/.test(id));
+  if(fruit.length!==9 || fruit.some(([, [a,n]])=>n!==size || a<0 || a+n>indices.length))return;
   const taken=new Uint8Array(indices.length), stock=new Map();
   for(const [part,[first,count]] of fruit){
     const g=cut(base,indices.subarray(first,first+count));
@@ -30,18 +34,18 @@ export function orchard(slot) {
     mesh.add(apple);
     apple.updateWorldMatrix(true,false);
     const pos=new T.Box3().setFromObject(apple,true).getCenter(new T.Vector3());
-    const id='vale/orchard/'+part;
+    const id='vale/'+key+'/'+part;
     apple.visible=!S.world.taken?.[id];
-    stock.set(apple,{kind:'display',item:'f_apple',owner:'dunstan',market:true,
+    stock.set(apple,{kind:'display',item,owner:'dunstan',market:true,
       id,mesh:apple,x:pos.x,y:pos.y,z:pos.z,r:1.85});
   }
   mesh.geometry=cut(base,indices.filter((_,i)=>!taken[i]));
-  slot.cell.orchard={stock,root:slot.inst,x:slot.x,z:slot.z};
+  (slot.cell.markets??=new Map()).set(key,{stock,root:slot.inst,x:slot.x,z:slot.z});
   slot.clearStock=()=>{
     for(const m of stock.keys()){mesh.remove(m);m.geometry.dispose();}
     mesh.geometry.dispose();
     mesh.geometry=base;
-    delete slot.cell.orchard;
+    slot.cell.markets.delete(key);
     delete slot.clearStock;
   };
 }
