@@ -1775,12 +1775,24 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `tales·860e80`: Finch and I took the Wren off the Admiralty pier. 40 on my head for it.
 - `tales·a48799` lines: Ha! Now that is how a Finch gets a boat. Forty on your head. You will wear it well.
 
-### people.js (312 lines)
+### people.js (324 lines)
 - `people·dc546f` watch: The Halwick Watch
 - `people·3c9f2f` temple: Keepers of the Fourfold Law
 - `people·9db160` lantern: The Lantern Compact
 - `people·95c7b9` gilded: The Gilded Hand
 - `people·8623a8` choir: The Pale Choir
+- `people·cbe27d` title: May Bell’s son
+- `people·c28b93` greet: Are you going to have anything done? She can do shears as well. They cost more on account of having to take the two halves apart. I get to do that if the screw’s any good.
+- `people·3124bf` title: Travelling scissor grinder
+- `people·a0f131` greet: How long have you had them? There’s a knack to doing an old pair the way the owner likes them. Here, show me how you hold your hand when you use them. Ah, you’re one of those.
+- `people·1a60e5` title: Laundress at the Wrong Cat
+- `people·498068` greet: Did you leave them in the basket or on the bed? Well, there you are. Anything on a bed I go to considerable pains to leave just where it is. I was a lodger myself once.
+- `people·559f02` title: Laundry porter
+- `people·4eab7c` greet: If you don’t mind walking beside me you can tell me on the way. I’m to have this lot down there by dinner and the woman who wants it can see a clock from where she sits.
+- `people·76f599` title: Guest at the Wrong Cat
+- `people·416dda` greet: I’m trying to work out how I’m going to introduce you when he comes back. If you sell anything, be a dear and try again next year. We’ve got two of everything at home including a great many things we didn’t want one of.
+- `people·2c96b3` title: Produce carrier
+- `people·12a85d` greet: Going down I could take you easy. Coming up you’ll have to see how much I get for the load. Last week I came back with a passenger on my knee and his dog was running along where my feet ought to have been.
 - `people·3fa2c5` title: Captain of the Watch
 - `people·68f30a` bio: Kept the peace in Halwick eleven years. Fair, tireless, short on patience.
 - `people·b957cc` greet: Keep it short. I have a town to run.
@@ -3176,6 +3188,134 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `barrel·d7d8c8`: You get into the barrel. It smells of apples.
 - `barrel·47e0dc`: The barrel floats. You do not.
 - `barrel·eb5c28`: Something cracks the barrel. You come out of it fast.
+
+### baskets.js (126 lines)
+- `baskets·118d42`: Marta’s note to Vi
+- `baskets·cdf676`: Vi dear, send the rest along by him. If you can only let me have one lot make it the big ones. I’ve given him back your apples. Could you do me two shirts for the morning as a kindness? M.
+- `baskets·1b9d20`: Linnet’s cart receipt
+- `baskets·b5c128`: Took up three baskets at the bend and allowed the Cat the usual for returns. Gave the boy three empty baskets off the front. He asked to ride on the back. Refused on account of a wheel working loose. Paid out of my own pocket to have it seen to.
+- `baskets·f5e9e7`: The Cat’s signed apple bill
+- `baskets·4afc10`: Linnet dear, I’ve had the benefit of three baskets of apples that belonged to Harry Bell. Strike the allowance off my bill and pay him, please. I still have your baskets here. Marta
+- `baskets·f92e8a`: Halwick has fallen. The basket trail in town is broken.
+- `baskets·b389ea`: I called Toby a thief in front of a customer. I’d better get back to the Cat and tell the man I was wrong.
+- `baskets·5e85cc`: Take Marta’s signed bill to Linnet near Odda’s shop.
+- `baskets·6fa200`: The money is ready for Harry Bell. Vi can deliver it if he is unavailable.
+- `baskets·7f68bc`: Ask Harry and May separately about dinner at the Wrong Cat. Marta needs both answers.
+- `baskets·bab7a7`: Marta has checked the apple allowance. Speak to her at the Wrong Cat to settle it.
+- `baskets·0d2921`: Odda pointed out the tar on the front of her counter. Get close to the basket weave and inspect it.
+- `baskets·43927e`: Vi received a note. Linnet received three baskets. Bring their papers to Marta, or get Vi, Penny and Linnet’s accounts with the tar mark at Odda’s.
+- `baskets·5375ed`: Marta sent the baskets back. Toby carries laundry outside the Wrong Cat and Linnet brings produce to Odda’s.
+- `baskets·c0aa2c`: Vi covered the apples with a sheet. Ask her permission to look through the baskets together.
+- `baskets·db2183`: Vi Bell does the washing at the Wrong Cat. Ask her and Marta how the baskets left the house.
+- `baskets·14fdd2`: May and Harry Bell work by Odda’s during the day. In the evening, try the Wrong Cat. Vi does the washing there.
+- `baskets·b7038d` name: Follow the Baskets
+- `baskets·490705` paid: The Bells received the money for Harry’s apples.
+- `baskets·f76014` meals: Harry and May both chose dinner. Marta has entered their credit under Bell.
+- `baskets·a4b706` loss: Harry’s going to wait for Linnet and ask her about the baskets. I had to tell him I’d come away empty-handed.
+- `baskets·2b06e9`: What happened to your apples?
+- `baskets·a6860e`: Have you been in where they sell fruit? Did they have any big red apples with a bit of yellow down one side? Oh. Did you look at the ends where the stalks go in?
+- `baskets·11031b`: I put my name on one and if I could find out where that one went I expect I could find the rest. I was going to put it on all of them till Mum saw me at it.
+- `baskets·f6893f`: I heard about the apple at Odda’s.
+- `baskets·86d205`: I had to go the other way with that leg or it’d have run into the other R. Can I see it? I’ve never seen one of mine that big except when it was up the tree.
+- `baskets·b70e19`: How much of it did you see? Because there’s another boy called Harold who lives up past us and he does his with a bit of string and a paper tied on. His come off in the rain.
+- `baskets·a7e291`: Could you just ask who picked the apples? She thinks I’m buying a rabbit. I had to tell her something because I went to see a man about a wheel and he keeps rabbits as well.
+- `baskets·d8b728`: Who picked Harry’s apples?
+- `baskets·e4f99c`: Vi picked them for us while we were out on the road. I left her a key and a row of baskets under the stairs. She was going to put them up in the little room over the coal.
+- `baskets·037bb6`: She does the overflow for Tilda when the Cat fills up. Ask for your smalls back and see who comes out looking put upon. If she says she’s never seen you before, then you’ve found her.
+- `baskets·9c25bf`: Where did you put Harry’s baskets?
+- `baskets·4333c5`: The bottom ones I got standing on the stool. For the rest I had to enlist the services of a young man with very long arms who was here on his honeymoon. His wife came out and caught for us.
+- `baskets·2d93f3`: Under the stairs. I had a look at the little room and the mice had been carrying coal up through the boards. I thought we’d do better to have the fruit down here with us.
+- `baskets·1b5670`: May we look at the covered baskets together?
+- `baskets·b0ab40`: You can come round with me next time I go. I’d have you wipe your feet if I thought it’d do a particle of good. The honeymoon couple were in that yard up to their ankles.
+- `baskets·264487`: Lift the covering with Vi.
+- `baskets·55d9a8`: Oh, that is a nasty feeling. I went and put a sheet over the whole lot myself. There’s the sheet. Now why in the world would anybody go to the trouble of putting it back and leaving me these empty ones?
+- `baskets·318416`: That corner’s been through the wash since I mended it. The two ends of the thread have gone all fluffy. Will you lift up the rest and see if it’s got a big blue six in the middle?
+- `baskets·406e4d`: There’s a blue six on the sheet. Whose is it?
+- `baskets·8a4846`: That’s the mark we use on the sheets off the big bed at the Cat. I collect six bundles a week when they’re full and hardly ever have more than three to send back. Half their guests sleep in the straw with the horses.
+- `baskets·e11052`: What came in with the laundry?
+- `baskets·d393f1`: Vi had a load of ours fetched while she was up a tree. I remember because her young man came in with a great green smear right down the front of his clean shirt.
+- `baskets·640d11`: Toby. He came in with enough clean linen to make up the whole house. Then we got a little further into the baskets and found we were going to be sleeping on a very fine lot of apples.
+- `baskets·e49f98`: I sent them back! I gave him a note for Vi and a bit of dinner to eat on the way. I do hope you’re going to let me get to the end of this before you go fetching Ilse.
+- `baskets·8d341d`: Which baskets did you take to the Cat?
+- `baskets·60ffc6`: Vi called down from the tree to take everything under the white sheet. I’d got as far as the gate with them before I thought to put the sheet back. You have to watch me for things like that.
+- `baskets·a8e54a`: Who got the apples on the way back?
+- `baskets·202121`: Marta said take them back to the woman who sent them. I met the woman coming up the lane with a load of empty baskets on her cart so I put them straight on. Saved her a journey.
+- `baskets·a83903`: The one who sends the apples to the Cat. I see her most weeks when I go up there. She’s got a seat fixed on her cart so you can sit facing out the back and see where you’ve been.
+- `baskets·c8cea4`: I kept it dry under my cap till I got to Vi’s, then I gave it to her. She said a very rude word and went to open the cupboard where she keeps the shirts. I went off round the back.
+- `baskets·9dfd9b`: Oh, I see what you mean. I put the empties back where I got the full ones, then went round by the kitchen for the rest of the washing. That’s where I was when she went off to look for the key. You can ask the bride. She was cutting her husband’s hair.
+- `baskets·7b9826`: Which white sheet did you mean?
+- `baskets·b7e75f`: I’d thrown a white cloth over the clean things on the bench in the yard. I could see it plain as day from the tree. It never entered my head he’d go inside and look for another one.
+- `baskets·1db336`: You can tell Harry what I called down. Heaven knows what he thinks of me by now.
+- `baskets·29c6de`: May I look through the cupboard?
+- `baskets·bbcbb1`: Give me till I get the last of the shirts out. I agreed to do that lot on the understanding nobody was to see whose they were.
+- `baskets·3fcfaf`: May I take Marta’s note to show her?
+- `baskets·7a5800`: I sent Marta some cookers for a sauce and had the whole lot back because she found half a worm. I thought that was what she meant. You’d best take her note along with you.
+- `baskets·586162`: Who else saw the porter?
+- `baskets·2ab0c7`: Ask the woman who stood at the foot of the tree. I heard her offer to take the baskets in herself and I heard the lad say he’d get them on his way out. I daresay she remembers which baskets.
+- `baskets·cf15ff`: What did you see under the apple tree?
+- `baskets·2a0827`: We picked a whole basket more than Vi thought we would. I had him stand on the wall right at the end. He’s beautifully made for it. I could reach almost any of those branches if I had his arms.
+- `baskets·d6b505`: I thought I’d told him which ones to take. Oh, I do hope you’re going to tell me I got it right. I saw a white cloth over a lot of baskets when I went in to wash my hands.
+- `baskets·d686c9`: May I use your account of the baskets?
+- `baskets·2ea502`: I should have gone with him. He was trying to take them all in one go and I was in a hurry to get back to my husband. We’d had about ten minutes to ourselves since we got here.
+- `baskets·428a85`: Of course I’ll put my name to it. Will you give me a moment? I’ve been having a practice signing the new one and it’s a bit of a business with the two loops so close together.
+- `baskets·308c2b`: Were you given three baskets for the Cat?
+- `baskets·c6a9f1`: Every so often I leave more at the Cat than they can get through and somebody brings the rest out to me when I pass. Was there something wrong with them? They looked very good to me.
+- `baskets·107b36`: May I have a copy of the cart receipt?
+- `baskets·dfbda1`: Oh, I take a bit off. They’ve had the use of them, haven’t they? I put down what I can get for them in town and allow myself for the trouble. It’s in the little book there if you can read it.
+- `baskets·b3e07b`: Take that copy. I’ve got the entry in my book.
+- `baskets·cf15b8`: Will you tell Harry where the fruit went?
+- `baskets·db395a`: The ones from the boy went on the back seat. I know those ones went to Odda because when I set the first basket down in the shop there was a great black patch of tar on the bottom.
+- `baskets·4c7e26`: My back seat’s the inside of the lid off a sea chest. It got a bit warm out there in the sun. I expect you’ll find I’ve taken the pattern of that basket away with me for good.
+- `baskets·7ec293`: You may give him my name. He can ask Odda to show him where the tar went.
+- `baskets·03bcbf`: Show me the basket mark on the counter.
+- `baskets·c328eb`: Take a look at the dust on the counter where the basket stood. There’s a bit of the weave still stuck to it. You’ll have to be quick. Soon as my sister sees that she’ll have a go with the hot water.
+- `baskets·0e3381` name: Tar in a basket weave
+- `baskets·a76798`: Pitch on Odda’s counter holds the crossed strips of a basket, just as Linnet described.
+- `baskets·cd54c8`: The black pitch still holds the weave from the basket on Linnet’s tarred seat.
+- `baskets·7630b6`: Toby stole the apples. Bryn should hear this.
+- `baskets·8cfa22`: Oh, for pity’s sake. See that man getting his coat? He’s just told Toby he needn’t come for his washing any more. You’d better catch him.
+- `baskets·4c18e2`: Bryn, I was wrong about Toby. He returned the baskets.
+- `baskets·4197f5`: He heard you all right. Whether he’ll have Toby back is another matter. I’d give him till he’s had to take a week’s worth of wet sheets up those stairs himself.
+- `baskets·1df663`: I’ll correct the accusation here in front of your customers.
+- `baskets·9f784f`: They heard you. Write it down as well. I’ll pin it up here for the ones who’ve gone home.
+- `baskets·9cc2af`: I put it right in front of Bryn.
+- `baskets·5f33c2`: He came round and said I could start again on Monday if I was still looking. I said I’d have to have a word with my other customers. It took me quite a while to get up the nerve to go round again and tell him they’d said yes.
+- `baskets·fed6f4`: Show Marta the note and the cart receipt.
+- `baskets·a76fa2`: I suppose if I tell you that boy’s done exactly what I asked him you’ll want to know who I meant him to give the apples to. I meant Vi of course. I hadn’t the faintest idea he knew Linnet.
+- `baskets·8d317b`: Marta sent the apples back with Toby. Vi got the note. The driver who took the baskets put the money to the Cat’s account.
+- `baskets·e46b92`: Tell Marta what the witnesses agreed to share.
+- `baskets·5a2536`: Vi wanted the washing back, Toby gave Linnet the fruit, and Linnet took it off my bill? Fetch me the book. I owe that boy for three baskets.
+- `baskets·cf8071`: Has your bill got a return on it?
+- `baskets·c63bed`: You know, I’ve been up and down those figures twice looking for a dinner I’d forgotten to pay for. How much did Linnet allow me? Oh, well, there’s my dinner.
+- `baskets·05f7bf`: Sign the unused allowance back to Harry.
+- `baskets·a342b0`: Yes, that’s my hand at the bottom. Give it to Linnet with my compliments. Do you suppose Harry’d come in and tell me how he managed to get his name on that apple? I’d like to do it to a pear.
+- `baskets·bd34b0`: I lost the signed bill. Will you confirm it yourself?
+- `baskets·4f536d`: I’ll put it against her name in my own book and see her about it. Tell her to bring this week’s bill to me.
+- `baskets·1e806a`: Marta signed the bill. Set the money aside for Harry.
+- `baskets·a3a07a`: That’s her hand. Here’s his money. Keep it separate from yours when you take it round.
+- `baskets·a693b8`: Linnet has Marta’s share to pay out to Harry. Vi can collect if he’s gone home.
+- `baskets·cd4a09`: How can you repay Harry’s allowance?
+- `baskets·fd227b`: Has he had his dinner? I could feed the pair of them out of what I owe him. Only ask May first. There’s money upstairs I can get at if she’d sooner have it in her hand.
+- `baskets·fd756e`: Pay the Bells in coin.
+- `baskets·8a80d5`: Here you are. Count it out of sight of those two by the window or I shall have to go over there and explain why I’m paying you to come in here and drink my ale.
+- `baskets·47704b`: I’ll ask them both about dinner.
+- `baskets·380757`: Find out what they want before I put it in my book.
+- `baskets·a642a1`: Would you like dinner for you and May?
+- `baskets·27b850`: How much is a dinner if it’s for a grown person and they want more afterwards? I’d like Mum to have one. I’d better find out about the wheel first.
+- `baskets·4bd9da`: I bet she’d come if I told her we’d paid for it already. Do you get to pick your own table?
+- `baskets·df3911`: Would you like the meal credit?
+- `baskets·1dbac0`: Dinner at the Cat? Oh, I’d like that. Would you tell him I’m ever so hungry? He’s been going round offering me bites of things all morning.
+- `baskets·81a73a`: May and Harry both agreed to dinner.
+- `baskets·185575`: Tell Harry he can bring his mother in whenever he likes till he’s spent the lot. I’ve put him down in the book under B. I expect he’ll want to see.
+- `baskets·8d69a5`: Pay them in coin instead.
+- `baskets·e9a211`: Here is the money from the three baskets.
+- `baskets·7d705f`: I want to count it myself. Will you hold your hands like this underneath mine in case I drop any?
+- `baskets·ea165b`: Can you take Harry’s money for him?
+- `baskets·eeec35`: I’ll put it in his hand myself. He’ll want to count it.
+- `baskets·d77cbb`: I can’t prove where the money went. I’ll leave it with you.
+- `baskets·420224`: Do you know which day she comes with the horse? I’ll get here early and ask her about my baskets while she’s still got them on the cart.
+- `baskets·e6b05c`: I’d like to keep looking after all.
+- `baskets·4a4ef4`: All right. I’ll tell Mum you’re still asking round.
 
 ### bow2.js (2 lines)
 - `bow2·441762`: First person. Press B to go back.
@@ -6051,7 +6191,9 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `mylife·cb5179`: You look at the sky like a herder does, before you look at anything else.
 - `mylife·5b22d0`: You carry yourself like someone who has killed something bigger than a wolf.
 
-### news.js (229 lines)
+### news.js (231 lines)
+- `news·1d3226`: Follow the baskets
+- `news·6b3595`: Ask what happened to the missing apples in Halwick. Talk to the people who handled the baskets and compare their accounts before telling Harry what you found.
 - `news·62319f`: Harry’s marked apple
 - `news·72e1c2`: Look closely at the red apples in Odda’s shop. Turn the marked fruit toward the light to read the name around its stalk. You can ask Odda about it with the apple still on the counter.
 - `news·7ca544`: If the shop apple is already gone, Odda can still give you a lead.

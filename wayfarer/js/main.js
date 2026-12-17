@@ -7,6 +7,7 @@ import { $, initInput, poll } from './ui.js';
 import { title } from './screens.js';
 import './errlog.js';
 import './quests.js';
+import './baskets.js';
 import './work.js';
 import './life.js';
 import './picto.js';
