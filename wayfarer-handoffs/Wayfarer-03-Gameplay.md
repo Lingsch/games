@@ -6,6 +6,16 @@
 
 ## Current status
 
+**[Build 16.22](https://github.com/Lingsch/games/commit/534a7b76af54c613755e95eb517b31c8cb04bcd4)** combines the three approved passes on main and gh-pages. GitHub Pages run 316 succeeded. The live index and all eight changed modules matched the tested files byte for byte.
+
+With near HD models enabled, hold Z and use E on the side windows at Odda’s, seven Halwick homes, four Little Hollin cottages and Saltmarrow’s Gale, Salter and Ropewalk houses. 34 paired shutters expose a dark recess. Interiors remain separate. Each window has Sunwort and Hollinberries with independent three-day regrowth. These window boxes are free to pick. Other decorative planting and windows remain scenery.
+
+Dunstan works the northeast apples 08–12, northwest perch 12–15 and southeast baking spices 15–18. Allow walking time and normal schedule overrides. Each stall offers nine separate goods. Physical stock stays taken across reloads. Regular merchant inventory follows its existing restock rules.
+
+Local Chromium with scripted cameras targeted 34 shutters, 68 plants and 27 goods on the actual near models. With Dunstan positioned at each scheduled location, one purchase and one theft per stall passed in Chromium. Node tested inspection, opening, closing, harvesting, regrowth, save/reload, seller and funds checks, paid and stolen transfers, and duplicate prevention with a payment stub. Next, walk the routes, check Dunstan’s path at shift changes, test touch and performance, and visually review shutter clearance. Revert 534a7b7 against 0f1dbd6 on both branches for rollback.
+
+### Previous release
+
 **Build [16.19 at 0f1dbd6](https://github.com/Lingsch/games/commit/0f1dbd6e88b7f9c7aedbfe796aa898eacf52b43c) • Saltmarrow and the northern coast**. Published directly to main and gh-pages on 2026-12-16. Three requested gameplay passes complete in one release. Integrated [Art through a3d752e](https://github.com/Lingsch/games/commit/a3d752edf2e12324ef0cedbec8ef87a2d4aeff1c) including Tide and Offshore, 179 GLBs. Regenerated the script index from current source. No Writing hub import.
 
 - Hold Z with HD models on. E interacts, I inspects. Verified 692 indoor targets, 126 movable, across Halwick 17 rooms, Little Hollin 6, Saltmarrow 14, Gullsend 4, Bramblemoor 2, Cragwick 3, Blackwater Cove 3, Gullwatch Keeper’s Hut 1 and nine outlying Vale interiors. The new coastal art includes scenic details. Draft placements do not grant actions. Windows and flower beds still need bindings.
@@ -148,5 +158,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-15 | [16.17 at 29e8a25](https://github.com/Lingsch/games/commit/29e8a255f7086faf4266eed4897d58ac2d21aba0) shipped inspection and completed cycle checks. All seven changed public files matched the tested release byte for byte. | Gameplay plans wider coverage and coordinates the first clue with Writing. |
 | 2026-12-15 | [16.18 at 46f55cf](https://github.com/Lingsch/games/commit/46f55cfaf6d69dee093e195b4803c428a67bb7fd) live and verified. 368 targets, 33 hinged chests, one inscription and owner responses. | Gameplay checks ordinary routes and expands storage. |
 | 2026-12-16 | [16.19 at 0f1dbd6](https://github.com/Lingsch/games/commit/0f1dbd6e88b7f9c7aedbfe796aa898eacf52b43c) live. Three passes, Tide and Offshore, 692 indoor targets and nine market apples. Verified all 201 published changes. | Gameplay checks on-foot reach and long saves, then outdoor interactions. |
+| 2026-12-17 | 16.22 live at 534a7b7. 34 shutters, 68 harvests, 27 market goods. | Gameplay checks approaches, merchant pathfinding and touch. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
