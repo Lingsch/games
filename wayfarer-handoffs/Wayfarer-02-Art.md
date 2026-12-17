@@ -1,5 +1,11 @@
 # Wayfarer | 02 • Art & Animation
 
+## December 17, 2026 CT · Builds 10–13 ready for Gameplay
+
+[Art delivery and installation order](https://github.com/Lingsch/games/tree/b9e6d255fddb713d976f883a8f0dd4f728c037f8/wayfarer/art/studies/character-market-10-13) at `b9e6d25` on `wayfarer-art`, tested against public 16.27 (`afdf364`). Rod retired Harry’s marked-apple event. Apply the standalone removal first, then the calamity, workwear, market and weapon patches. The removal keeps ordinary shop stock, historical inventory, and Follow the Baskets as a separate conversation-led investigation. Supersedes the earlier marked-apple direction below.
+
+Art tested 384 race/calamity/detail/body configurations across all 16 ancestries, 2,688 expression transitions, five named outfits and 4,032 spear and sword animation frames. No sampled pupil penetrations over 0.4 mm, and support-hand distance to the spear axis stayed below 1 mm. The package includes the race comparison sheets, editable Blender prop collection, reimported GLB, and two regression scripts. Gameplay owns integration, an in-game check of Odda’s eight ordinary apples and older saves, camera and crowded-scene playtests, and public release. Physical handheld frame times remain open.
+
 **December 17, 2026 CT. All three builds in this cycle are live.** [16.25 at 3af2ed1](https://github.com/Lingsch/games/commit/3af2ed16c6489dbcc0a3df4f3e304d6f9f380fb5), [16.26 at 1ca2e05](https://github.com/Lingsch/games/commit/1ca2e0503e737fd184dcce9e76ba0fc638ab613a), [16.27 at afdf364](https://github.com/Lingsch/games/commit/afdf3647307e7d7566b6afc45447f48f9c5b0bf1). Gameplay published each to main and gh-pages after its playtest. All three Pages deployments and their changed public files were verified.
 
 **Character art in ordinary play (16.27).** Equipped headwear is fitted to the sculpted skull. Covered hairstyles tuck under helmets while retaining the saved haircut. Chest equipment has visible armour or jerkin shapes. Seated and mounted poses use the body’s seat contact and the support height. The talk camera aims at the actual speaker’s eyes, tries different shoulder angles and can hide an obstructing player model for the conversation frame. The playtest found that large wings could hide Wick even with both actors inside the image; the revised view exposed his face. Checked eight headwear types on sixteen ancestries at both height extremes (256 combinations), front pupil visibility and helmet exposure. Chromium exercised four gameplay backgrounds with Bee, Treant, Kobold and Varr forms, expressions, gear, seated conversations, pony and black horse, and save/reload. Twelve seeded travellers were checked in their ordinary appearance and again in each of five calamities. The 390 × 844 portrait viewport also passed close conversation, creation and save/reload checks. On the combined release the 16.24 sold-out save traversed 16.25, 16.26 and 16.27, retaining the ordinary apples, original gold and distinction between hearing the lead and actually reading the mark. Repeated the earlier ledger, market and Vale clock regressions.
@@ -186,5 +192,7 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-16 | Build 7 verified at 676b3d2 on wayfarer-art. Face fitting and Complexion. | Gameplay integrates the cumulative installer and tests animation and crowd performance. |
 
 | 2026-12-17 | Creator 9, 286c4fb. 192 mesh builds, 6,000 identity comparisons, Pip reviewed at three angles. | Gameplay verifies animation, equipment, crowd performance and release. |
+
+| 2026-12-17 | Art b9e6d25, builds 10–13 and marked-apple removal tested against 16.27. | Gameplay integrates in package order and playtests for release. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
