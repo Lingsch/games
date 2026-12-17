@@ -3,15 +3,35 @@ import {Vector3 as V,CatmullRomCurve3} from './three.js'
 export const dyes=[0x63351e,0x241e31,0xeac379,0xb04823,0xd2dae3,0x713759,0x275574,0x43593e]
 const accents=[0x31bbc1,0xe8a439,0xe55b44,0x504b96,0x74ab45,0xffefd1,0xd56395,0x282339]
 export const glow=[0,0x79faff,0xffcb31,0xc8ff41,0xff5314,0xd0a3ff]
-export const stain=[0,0x365266,0xac6d19,0x365933,0x402735,0x553377]
+export const stain=[0,0x878c82,0xac6d19,0x365933,0xb21e0d,0x553377]
 const rgb=h=>[h>>16,(h>>8)&255,h&255].map(v=>v/255)
 export function adorn(T,o,eyes,lite,emit){
  const head=T.jn.indexOf('head'),back=T.jn.indexOf('spine'),y=eyes[1].y
  const r=Math.max(.19,Math.min(.36,eyes[1].z*.98)),a=accents[o.accent],hair=silver(dyes[o.dye],o.years)
  // Sweep tapered strands along rest-space splines with parallel transported rings.
+ let inherited=true
  function strand(col,width,path,j=head){
+  if(o.ruin&&inherited){
+   // A spatial field keeps adjoining barbs and branches attached as they bend.
+   path=path.map(([x,v,z])=>{
+    const extent=Math.max(0,Math.abs(x)-.76,v-.82,-z-.72)
+    const side=Math.sign(x)
+    switch(o.ruin){
+     case 1:return [x-side*.06*extent,v-.38*extent,z-.11*extent]
+     case 2:return [x+side*.12*extent,v+.16*extent,z]
+     case 3:return [x+side*.19*extent,v+.17*extent,z+.19*Math.sin(x*3)*extent]
+     case 4:return [x+side*.22*extent,v+.34*extent,z-.18*extent]
+     default:return [x+.14*Math.sin(v*2)*extent,v+.2*extent,z+.19*Math.sin(x*2)*extent]
+    }
+   })
+   width=width.map(w=>w*[1,.7,1.16,1.09,1.25,.85][o.ruin])
+  }
   const curve=new CatmullRomCurve3(path.map(([u,v,w])=>new V(u*r,y+v*r,w*r)))
   const m=(path.length-1)*(lite?1:2),n=lite?5:8,c=rgb(col)
+  if(o.ruin&&inherited){
+   const tint=rgb(stain[o.ruin])
+   for(let i=0;i<3;i++)c[i]=.28*c[i]+.72*tint[i]
+  }
   let last,axis=new V(0,0,1)
   for(let i=0;i<=m;i++){
    const t=i/m,p=curve.getPoint(t),d=curve.getTangent(t)
@@ -91,6 +111,7 @@ export function adorn(T,o,eyes,lite,emit){
    }
   }
   if(o.ruin){
+   inherited=false
    const c=glow[o.ruin],b=stain[o.ruin]
    if(o.ruin===1)for(let i=0;i<3;i++)branch([[.38,-.68-i*.32,.3],[.77,-.48-i*.29,.19],[1.19,-.18-i*.32,-.28]],.105,0xe2eee0,back)
    if(o.ruin===2)for(let i=0;i<4;i++)branch([[.45,-.94,.04],[.92+i*.11,-.41-i*.18,.07],[1.03+i*.24,.49-i*.37,.1]],.205,i%2?c:0xc68015,back)
@@ -105,12 +126,14 @@ export function adorn(T,o,eyes,lite,emit){
     strand(i%2?c:0x8262ff,[0,.131,0],path([[1.32*Math.sin(t),1.17,.94*Math.cos(t)],[1.32*Math.sin(t),1.47,.94*Math.cos(t)],[1.32*Math.sin(t),1.79,.94*Math.cos(t)]]))
    }
   }
+  inherited=true
  }
  if(o.crest)for(let i=-3;i<=3;i++){
   const x=o.crest===2?i*.39:0,z=o.crest===2?0:i*.23
   strand(a,[.13,o.crest===3?.26:.154,0],[[x*.34,.51,z],[x*.81,1.08,z],[x,1.79-.09*i*i,z-.24]])
  }
- if(o.tattoo||o.ruin)marks(T,head,eyes,o,strand,r,a)
+ inherited=false
+ if(o.tattoo||o.ruin)marks(T,head,eyes,o,strand,r,o.ruin?glow[o.ruin]:a)
 }
 // Project the ink onto the visible cheek, including nonhuman muzzles.
 function marks(T,head,eyes,o,strand,r,a){
@@ -148,3 +171,4 @@ function marks(T,head,eyes,o,strand,r,a){
   if(o.ruin)line([[-.17,.03],[-.12,.17],[-.21,.23],[-.14,.39]],glow[o.ruin],.032)
  }
 }
+

@@ -85,14 +85,17 @@ export function decorate(o,{front,direct,C,faceY,skull,lite,skin,stain}){
   const root=surface(x,y,-.003)
   if(!root)return
   const n=lite?4:7,m=kind==='braid'?(lite?8:15):lite?5:9,dx=(u-x)*w,dy=(y-v)*h,len=Math.hypot(dx,dy)
+  const ruin=o.ruin||0
+  const flare=[1,.83,1.12,1.24,1.18,1.08][ruin]
+  const droop=[0,-.25,.13,.17,.26,.12][ruin]
   const tip=surface(u,v,0)
   const reach=Math.max(.055*w,(tip?.[2]||0)+.012-root[2])
   let prev
   for(let j=0;j<=m;j++){
    const t=j/m,q=Math.sin(Math.PI*t)
    const radius=w*r*(kind==='leaf'?.24+.96*q:kind==='braid'?.78+.22*Math.cos(t*6*Math.PI):1-.98*t)
-   const a=root[0]+dx*t,b=root[1]+dy*t+w*bend*q
-   const d=Math.max(root[2]+reach*t+w*.085*q,front(a,b)+w*.03*t)
+   const a=root[0]+dx*t*(1+(flare-1)*t),b=root[1]+dy*t+w*bend*q+droop*len*t*t
+   let d=Math.max(root[2]+reach*t+w*.085*q,front(a,b)+w*.03*t)
    const ring=[]
    for(let k=0;k<n;k++){
     const angle=tau*k/n
@@ -100,6 +103,12 @@ export function decorate(o,{front,direct,C,faceY,skull,lite,skin,stain}){
     const side=radius*Math.cos(angle)*weave
     ring.push([a-side*dy/len,b+side*dx/len,d+radius*weave*Math.sin(angle)*(kind==='leaf'?.38:1)])
    }
+   // Raise the section as one piece so the rear rim clears a sloping muzzle.
+   let clearance=0
+   for(const [rx,ry,rz] of ring)clearance=Math.max(clearance,front(rx,ry)+.001-rz)
+   const lift=clearance*Math.min(1,t*m)
+   for(const p of ring)p[2]+=lift
+   d+=lift
    if(prev)for(let k=0;k<n;k++){
     const l=(k+1)%n,col=kind==='braid'&&j===m-1?rgb(0xf1b94c):shade(c,(.87+.24*Math.cos(tau*k/n))*(kind==='braid'?.87+.22*Math.sin(j*1.9+k*2):1+.13*t))
     for(const p of [prev[k],prev[l],ring[l],prev[k],ring[l],ring[k]])direct(...p,col)
@@ -200,3 +209,4 @@ export function decorate(o,{front,direct,C,faceY,skull,lite,skin,stain}){
   }
  }
 }
+

@@ -1,3 +1,11 @@
+# Character creation 09 · Calamity-warped inheritance
+
+![Pip seen from three angles through all five calamities](Calamity-09.jpg)
+
+Use the cumulative installer below. Bring creation.js, adorn.js and heritage.js into an already integrated Build 8. The native ears, fins, wings and other supported appendages warp around their own joints. Added hair and traits follow regional bends. The Dead Fleet drains the skin to a mottled grey and weighs down the ears. The Brood flares the ears and burns the flesh red with hotter seams. Combine, Overgrowth and Wizard use gold, leaf green and violet. Saved choices and Far Lands seed rolls retain the resident's identity.
+
+Heritage shafts fit their rings across the cheek. Raised heritage details use their triangle normals for lighting. Tested one model per people in six states at both detail settings (192 mesh builds), plus 6,000 Far Lands identity comparisons. The sheet uses a software rest-pose render of Pip. Gameplay should check movement, extreme expressions, equipment and crowd performance in the integrated build.
+
 # Character creation 08 · Heritage
 
 ![Heritage options on all 16 peoples](Heritage-08.jpg)
@@ -131,3 +139,4 @@ creation.placements.json records both fitted eye positions and radii for each re
 eyes.mjs compares the projected contours after normalizing for width and position. It checks the center of each eye from the front on all four options for both detail levels. The automated checks cover 73 choices at each detail setting, finite geometry, rig transforms, extreme settings, expression reset and camera math. fit.mjs checks the control response and central pupil visibility on the 16 default forms. The rectangular ray grid extends beyond several lid contours. See clearance.mjs for samples inside the actual lids. Inspect profiles at extreme values, near-camera clipping, and equipment on tall and short characters. Chromium tested a new Kobold, customization, narrow layout, save and reload. This does not establish a handheld performance or visual quality rating.
 
 **Pending decisions.** Twelve races still need gameplay definitions if they are to have unique rules. Variants currently retain their authored clothing and accessories. Handwritten NPCs retain their authored designs. Check overlapping accessories, especially caps, horns, wings and large crests. Test device frame rates, texture and mesh loading, mounted and seated poses, and dialogue framing on representative devices before deployment.
+

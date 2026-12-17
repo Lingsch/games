@@ -82,6 +82,14 @@ export function sculpt(T,o,lite,skin,originalHair){
   const cheek=Math.exp(-(((y-eyeY)/unit+.78)**2)*1.34)
   const lower=clamp((eyeY-y)/unit*.53,0,1)
   const anchor=T.joints[n]?.w||offset
+  if(o.ruin&&/^(ear|gill|horn|crest|antenna|wing|bough|veil|cap|bud|tail)/i.test(n)){
+   const dx=x-anchor.x,dy=y-anchor.y,dz=z-anchor.z
+   const span=Math.hypot(dx,dy,dz)
+   const flare=[0,-.09,.13,.18,.24,.08][o.ruin]
+   x+=dx*flare
+   y+=span*[0,-.25,.14,.11,.26,.17][o.ruin]
+   z+=dz*flare+(o.ruin===5?.12*Math.sin(dx*14)*span:0)
+  }
   if(features.has(n)){
    const f=.112*o.trait
    if(form.part==='crest')y+=(y-anchor.y)*f
@@ -124,7 +132,24 @@ export function sculpt(T,o,lite,skin,originalHair){
   }
   if(o.ruin&&i>=0){
    const c=stain[o.ruin],mix=.49
-   ;[r,g,b]=[r,g,b].map((v,j)=>v*(1-mix)+mix*((c>>(16-j*8))&255)/255*(.35+.65*v))
+   const flesh=/^(head|jaw|ear|gill|horn|crest|antenna|wing|bough|veil|cap|bud|tail|hand|nose|cheek)/i.test(n)
+   if(flesh&&(o.ruin===1||o.ruin===4)){
+    const l=.30*r+.59*g+.11*b
+    const vein=Math.sin(33*x+5*Math.sin(14*y))+Math.sin(28*z-19*y)
+    if(o.ruin===1){
+     const pallor=.17+.59*l+.025*vein
+     ;[r,g,b]=[pallor*.97,pallor,pallor*.945]
+    }else{
+     const heat=Math.max(0,1-Math.abs(vein)*2.8)
+     ;[r,g,b]=[.34+.50*l+.15*heat,.022+.065*l+.30*heat,.016+.035*l]
+    }
+   }else if(flesh){
+    const l=.3*r+.59*g+.11*b
+    const mineral=o.ruin===2?[1,.66,.16]:o.ruin===3?[.38,.74,.27]:[.66,.41,.89]
+    ;[r,g,b]=[r,g,b].map((v,j)=>.23*v+.77*mineral[j]*(.31+.69*l))
+   }else{
+    ;[r,g,b]=[r,g,b].map((v,j)=>v*(1-mix)+mix*((c>>(16-j*8))&255)/255*(.35+.65*v))
+   }
   }
   if(shapeFace){
    if(isEye(n)){
@@ -180,7 +205,17 @@ export function sculpt(T,o,lite,skin,originalHair){
   }
  }
  const hair=silver(dyes[o.dye],o.years)
- if(o.growth||o.mantlePattern||o.mark)decorate(o,{front,direct,C,faceY,skull,lite,skin,stain:stain[o.ruin]})
+ if(o.growth||o.mantlePattern||o.mark){
+  const start=P.length
+  decorate(o,{front,direct,C,faceY,skull,lite,skin,stain:stain[o.ruin]})
+  for(let k=start;k<P.length;k+=9){
+   const ax=P[k+3]-P[k],ay=P[k+4]-P[k+1],az=P[k+5]-P[k+2]
+   const bx=P[k+6]-P[k],by=P[k+7]-P[k+1],bz=P[k+8]-P[k+2]
+   const nx=ay*bz-az*by,ny=az*bx-ax*bz,nz=ax*by-ay*bx
+   const length=Math.hypot(nx,ny,nz)
+   if(length)for(let i=k;i<k+9;i+=3){N[i]=nx/length;N[i+1]=ny/length;N[i+2]=nz/length}
+  }
+ }
  paint(o,{front,direct,C,faceY,skull,lite,skin,hair})
  dress(T,o,lite,add)
  adorn(T,o,eyes,lite,add)
@@ -249,3 +284,4 @@ export function bindFace(T){
  c.rest=T.P.slice(c.first*3)
  return T
 }
+
