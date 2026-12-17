@@ -87,12 +87,12 @@
     },
     {
       "path": "wayfarer-script/vale/halwick-08.jsonl",
-      "git_blob": "0423a5d09a3bbe4bf7eb4c1c43c1361e9cc8af44",
+      "git_blob": "ea078b7d17996209cff3d9a923535bbd3d835ad3",
       "entries": 207,
       "counts": {
         "preserved": 81,
-        "retest_preserved": 87,
-        "revised_pending_retest": 39
+        "retest_preserved": 89,
+        "revised_pending_retest": 37
       },
       "runtime_mapping": "pending",
       "notes": "wayfarer-script/vale/halwick-08.md"
