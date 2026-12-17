@@ -14,6 +14,14 @@ Follow [Interactive Object Standards v1](Wayfarer-Interactive-Object-Standards.m
 
 ## Current status
 
+**2026-12-16 CT • Character creator Build 8** · [Verified 77cfe63](https://github.com/Lingsch/games/tree/77cfe630aeda5a4103e47ecaffc40b3ea6f8fe04/wayfarer/art/studies/creation-01) on wayfarer-art includes Builds 1 through 7. Gameplay should use wayfarer/art/studies/creation-01/README.md and integrate.py once on clean 16.19. See Heritage-08.jpg and Patterns-08.jpg. Art has not deployed this.
+
+Heritage adds three species-specific facial details and four pattern choices for each of the 16 peoples, six markings, eight alternate pigments and three strengths. Existing baked hair stays on the model. The new details share the head draw. Fit references are in heritage.js and the existing creation.placements.json. No changed world objects or placement retrofits.
+
+Passed 1,898 isolated detail, pattern and marking cases on 73 models at two detail levels, 66,576 eye depth comparisons including decorations, 96 muzzle cases, 1,200 residents through five calamities and 1,440 Build 7 comparisons. Chromium saved and reloaded a customized Kobold and spawned eight travellers. The local checkout omitted building assets. Gameplay should check crowded scenes on target hardware, longest braids during speech, overlapping tattoos, helmets and extreme expressions. Next art pass could address expression and gear intersections.
+
+## Previous complexion pass
+
 **2026-12-16 CT • Character creator Build 7** · [Verified 676b3d2](https://github.com/Lingsch/games/tree/676b3d21eb4a8339bb45d9b7bd3950a47ae44671/wayfarer/art/studies/creation-01) on wayfarer-art includes Builds 1 through 6. Gameplay should use wayfarer/art/studies/creation-01/README.md and integrate.py on a clean 16.19 development checkout. See Features-07.jpg and Profile-07.jpg. No new world objects or placement retrofits.
 
 Lids fit the deformed face by column. Troll kin and Kobold eye positions adjusted. Varr lip strips replaced by a continuous fitted mouth. Complexion adds age, freckles, scars and texture to all peoples, plus modular Human facial hair. Far Lands generation retains these choices through corruption. Measurements in creation.placements.json and clearance.mjs. Verified 66,576 rest-pose eye samples in 584 cases, 96 Varr mouth cases, 64 eye contours, 1,200 identities across five calamities and 1,440 baseline comparisons. Chromium passed new journey, narrow layout, customization, save, reload and eight traveller spawns. Local copy omitted building assets.
