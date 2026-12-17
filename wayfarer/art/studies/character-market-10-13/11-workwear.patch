@@ -1,0 +1,160 @@
+diff --git a/wayfarer/js/chars.js b/wayfarer/js/chars.js
+index 8eb48c0..6f15e5f 100644
+--- a/wayfarer/js/chars.js
++++ b/wayfarer/js/chars.js
+@@ -240,6 +240,25 @@ export function buildHuman(Lk, gear = {}) {
+     fg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); fg.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); fg.setIndex(idx); fg.computeVertexNormals();
+     const fm = faceMat(faceTex(faceSpec(L)), mo); fm.uniforms.uUvT.value.set(0, .5, .25, .5); face = new THREE.Mesh(fg, fm); B.head.add(face); }
+   let NB = null; if (NT) { parts.length = 0; NB = bodyFrom(NT, L, B, { skin: L.skin, top: ch && !light ? ch.col : heavy ? metal : L.top, legs: legC, armour: ch ? ch.col : null, hair: L.hair, hat: gear.helm?.col ?? gear.head?.col ?? L.hatCol ?? null }); }
++  if(L.workwear && !ch){
++    const coat=new GB(), clerk=L.workwear==='clerk';
++    const width=Math.abs(B.armL.position.x), height=B.armL.position.y;
++    coat.push(0,0,0,0,[width,height,width]);
++    coat.lathe([[.97,-.08],[1.015,-.04],[.90,.34],[.99,.86],[.69,.98]],20,
++      {s:[1,1,.81],col:[topD,top]});
++    coat.cyl(.91,.93,.09,20,{p:[0,.27,0],s:[1,1,.84],col:L.belt});
++    if(clerk){
++      for(const side of [-1,1])for(let i=0;i<3;i++)
++        coat.sph(.042,8,5,{p:[side*.27,.44+.17*i,.75],col:L.trim});
++      coat.box(.39,.28,.11,{p:[-.48,.25,.72],r:[0,-.25,0],col:0x69452d});
++      coat.box(.32,.045,.11,{p:[-.48,.40,.72],r:[0,-.25,0],col:0xead4a5});
++    }else{
++      coat.box(1.16,.74,.075,{p:[0,.42,.78],col:[0x796447,0xb49b71]});
++      coat.box(.55,.20,.07,{p:[.13,.35,.85],col:0x756042});
++      for(const side of [-1,1])coat.box(.11,.32,.06,{p:[side*.42,.87,.68],r:[0,0,-side*.13],col:0x9b835e});
++    }
++    coat.pop(); B.spine.add(coat.mesh(mat));
++  }
+   // gear in the hands
+   const mounts = {};
+   B.wR = bone(B.handR, 0, -.035, .01); B.wR.rotation.x = Math.PI * .46; B.wL = bone(B.handL, 0, -.035, .01); B.wL.rotation.x = Math.PI * .46; B.sh = bone(B.foreL, .065, -.12, 0); B.sh.rotation.y = Math.PI / 2;
+diff --git a/wayfarer/js/people.js b/wayfarer/js/people.js
+index 6f3ec8d..329f204 100644
+--- a/wayfarer/js/people.js
++++ b/wayfarer/js/people.js
+@@ -31,9 +31,9 @@ export const NPCS = {
+     bio: 'Remembers every coin he has counted, and everyone who tried to short him.', greet: ['Thirty years. Not one copper missing. Do not be the first.', 'Deposits on the left. Complaints nowhere.'], topics: [{ q: 'Your clerk', a: ['Edwin. Careful man. He has been fretting over the deposit book all week and will not say why.'] }] },
+   edwin: { name: 'Edwin Marsh', title: 'Bank Clerk', look: { hair: 0x3b2a1d, hairStyle: 1, brow: .35, top: 0x4a5a8a, outfit: 'shirt', girth: .88 }, faction: 'town', lvl: 2, home: 'houseC', sched: 'shop', hours: [8, 17], work: { cell: 'in_bank', spot: 'clerk', act: 'write' }, eve: 'inn',
+     bio: 'The most careful man Mott ever hired.', greet: ['Sorry. Counting. One moment. No, lost it.', 'Do you know anything about guild dues? Never mind.'], topics: [{ q: 'The deposit book', a: ['Guild dues go in. A tenth comes out the same night. No receipt. Every month.', 'I want to be sure before I say a name. I am nearly sure.'] }] },
+-  tally: { name: 'Clerk Oswin Tally', title: 'Guild Registrar', look: { old: true, hairStyle: 8, beard: 4, top: 0x7a2f5a, outfit: 'shirt', brow: -.1, girth: .95, eye: .85 }, faction: 'town', lvl: 3, home: 'registrar', sched: 'stay', work: { cell: 'in_registrar', spot: 'bar', act: 'write' }, pocket: [['k_registrar', 1], ['bonecoin', 2]],
++  tally: { name: 'Clerk Oswin Tally', title: 'Guild Registrar', look: { workwear: 'clerk', old: true, hairStyle: 8, beard: 4, top: 0x7a2f5a, outfit: 'shirt', brow: -.1, girth: .95, eye: .85 }, faction: 'town', lvl: 3, home: 'registrar', sched: 'stay', work: { cell: 'in_registrar', spot: 'bar', act: 'write' }, pocket: [['k_registrar', 1], ['bonecoin', 2]],
+     bio: 'Keeps the guild rolls. Says they are perfect.', greet: ['The rolls are in perfect order. Perfect.', 'Charters, dues, seals. What do you want?'], topics: [{ q: 'Guild dues', a: ['Every guild in the realm pays through my books. Every one. Why do you ask?'] }] },
+-  pim: { name: 'Junior Clerk Pim', title: 'Guild Registrar (junior)', look: { female: true, hair: 0xcb8c3b, hairStyle: 5, freckles: true, top: 0x3a9a9a, outfit: 'shirt' }, faction: 'town', lvl: 2, home: 'houseE', sched: 'shop', hours: [8, 17], work: { cell: 'in_registrar', spot: 'clerk', act: 'write' }, eve: 'inn',
++  pim: { name: 'Junior Clerk Pim', title: 'Guild Registrar (junior)', look: { workwear: 'clerk', female: true, hair: 0xcb8c3b, hairStyle: 5, freckles: true, top: 0x3a9a9a, outfit: 'shirt' }, faction: 'town', lvl: 2, home: 'houseE', sched: 'shop', hours: [8, 17], work: { cell: 'in_registrar', spot: 'clerk', act: 'write' }, eve: 'inn',
+     bio: 'Three years as Tally\'s junior. Has found eleven mistakes in his handwriting.', greet: ['Guild business? I do all of it anyway.', 'Mister Tally keeps one drawer locked. I am told not to wonder about it.'], topics: [] },
+   marta: { name: 'Marta Vane', title: 'The Wrong Cat', look: { female: true, hair: 0xbb4a2b, hairStyle: 5, girth: 1.2, apron: 0xf2e6c4, outfit: 'dress', top: 0x3f8f52, blush: true }, faction: 'town', lvl: 4, home: 'inn', sched: 'stay', work: { cell: 'in_inn', x: -2.1, z: -2.05 },
+     bio: 'Runs the only inn in Halwick and named it after the Warden\'s least favourite story.', greet: ['Bed is ten. Ale is four. Opinions are free.', 'If you are here about the name, ask Wick. Then ask the Warden. Then duck.'],
+@@ -80,9 +80,9 @@ export const NPCS = {
+   granny: { name: 'Granny Wenlow', title: 'Herbalist', look: { female: true, old: true, hairStyle: 5, hair: 0xdcd8d0, h: .86, girth: 1.1, outfit: 'dress', top: 0x7a4fa0, hat: 'scarf', hatCol: 0x3f8f52, lid: .45, brow: -.3, nose: 1.6 }, faction: 'hollin', lvl: 9, home: 'granny', sched: 'out', hours: [6, 20], work: { cell: 'vale', x: -247.6, z: 91.2, yaw: 2.2, act: 'stir' },
+     bio: 'Herbalist, midwife and resident terror. Her charm bags actually work.', greet: ['If it is blue and grows on a grave, do not put it in soup. Usually.', 'You look peaky. Everyone looks peaky. Sit.'],
+     sells: [['x_crowseed', 6], ['p_heal', 5], ['p_charm', 2], ['p_night', 2], ['p_fire', 1], ['i_sunwort', 6], ['i_tuskroot', 4], ['i_duskcap', 4], ['i_hollin', 6], ['i_honey', 3], ['sb_alchemy', 1], ['sb_druid', 1], ['b_alch', 1]], gold: 150, buys: ['ingr', 'potion'], trains: { alchemy: 75, forage: 55, druid: 40 }, spells: ['thorns', 'barkskin', 'growth', 'callwolf', 'soothe'], topics: [] },
+-  tam: { name: 'Tam Reed', title: 'Little Hollin', look: { hat: 'straw', top: 0x8a9a3a }, gear: { weapon: 'w_hoe' }, faction: 'hollin', lvl: 2, home: 'cotA', sched: 'out', hours: [6, 19], work: { cell: 'vale', x: -236, z: 12, yaw: 1, act: 'hoe' }, greet: ['She walks the lanes at night. With a lantern. Looking for him.', 'We bolt the doors at dusk. All of us.'], topics: [], rumors: 1 },
+-  ada: { name: 'Ada Fenner', title: 'Little Hollin', look: { female: true, hairStyle: 6, top: 0xd9a441, outfit: 'dress' }, faction: 'hollin', lvl: 1, home: 'cotB', sched: 'out', hours: [7, 19], work: { cell: 'vale', x: -208, z: 38, yaw: -2 }, wander: 8, greet: ['The widow\'s cottage has been empty since the war. Mostly empty.', 'Granny says not to follow a light you did not light.'], topics: [], rumors: 1 },
+-  jory: { name: 'Jory Lowe', title: 'Little Hollin', look: { beard: 5, top: 0x4a5a8a }, faction: 'hollin', lvl: 2, home: 'cotC', sched: 'out', hours: [7, 19], work: { cell: 'vale', x: -220, z: 44, yaw: 0 }, wander: 8, greet: ['The dead walk home from the old graves. Ours used to live here.', 'Raiders by day, risen by night. I miss being bored.'], topics: [], rumors: 1 },
++  tam: { name: 'Tam Reed', title: 'Little Hollin', look: { workwear: 'field', hat: 'straw', top: 0x8a9a3a }, gear: { weapon: 'w_hoe' }, faction: 'hollin', lvl: 2, home: 'cotA', sched: 'out', hours: [6, 19], work: { cell: 'vale', x: -236, z: 12, yaw: 1, act: 'hoe' }, greet: ['She walks the lanes at night. With a lantern. Looking for him.', 'We bolt the doors at dusk. All of us.'], topics: [], rumors: 1 },
++  ada: { name: 'Ada Fenner', title: 'Little Hollin', look: { workwear: 'field', female: true, hairStyle: 6, top: 0xd9a441, outfit: 'dress' }, faction: 'hollin', lvl: 1, home: 'cotB', sched: 'out', hours: [7, 19], work: { cell: 'vale', x: -208, z: 38, yaw: -2 }, wander: 8, greet: ['The widow\'s cottage has been empty since the war. Mostly empty.', 'Granny says not to follow a light you did not light.'], topics: [], rumors: 1 },
++  jory: { name: 'Jory Lowe', title: 'Little Hollin', look: { workwear: 'field', beard: 5, top: 0x4a5a8a }, faction: 'hollin', lvl: 2, home: 'cotC', sched: 'out', hours: [7, 19], work: { cell: 'vale', x: -220, z: 44, yaw: 0 }, wander: 8, greet: ['The dead walk home from the old graves. Ours used to live here.', 'Raiders by day, risen by night. I miss being bored.'], topics: [], rumors: 1 },
+   haskett: { name: 'Haskett the Miller', title: 'Deceased', look: { kind: 'ghost', girth: 1.3, beard: 2, hat: 'cap', hatCol: 0xe8f0f8, top: 0xdde8f0, mouth: 1, hair: 0xe8f0f8 }, faction: 'hollin', lvl: 5, home: 'mill', sched: 'stay', work: { cell: 'in_mill', spot: 'bar', act: 'stir' },
+     bio: 'Died last spring and has carried on working ever since.', greet: ['Morning! Or evening. Hard to tell when you are see-through.', 'The flour is technically cold air. The loaf is still good.'], sells: [['f_ghostloaf', 4], ['f_bread', 8], ['i_wheat', 12], ['i_ectoplasm', 3]], gold: 40, buys: ['food', 'ingr'], trains: { cooking: 55 }, topics: [{ q: 'Being dead', a: ['Tripped on the wheel-shaft. Did not notice for a week. The flour kept coming out, so I kept going.'] }] },
+   hartley: { name: 'Goodwife Hartley', title: 'Hartley Farm', look: { female: true, hairStyle: 5, apron: 0xf2e6c4, top: 0xc84a3a, outfit: 'dress', brow: -.25, girth: 1.15 }, gear: { weapon: 'w_hoe' }, faction: 'town', lvl: 2, home: 'farmN', sched: 'out', hours: [6, 19], work: { cell: 'vale', x: 86, z: -52, yaw: 2, act: 'hoe' }, greet: ['Turnips. Again. Every night a row gone.', 'It is not rabbits. Rabbits do not take the whole plant and say sorry.'], sells: [['f_turnip', 8], ['f_egg', 6], ['f_pie', 2]], gold: 30, buys: ['food'], topics: [] },
+diff --git a/wayfarer/js/trades.js b/wayfarer/js/trades.js
+index c90050b..35c19eb 100644
+--- a/wayfarer/js/trades.js
++++ b/wayfarer/js/trades.js
+@@ -1,10 +1,10 @@
+ // Order is coat, mantle, belt, brooch, bearing. Profession does not change gameplay equipment.
+ const professions={
+  innkeeper:[2,0,2,2,2],smith:[2,0,1,0,3],miller:[2,3,1,0,1],ferryman:[5,1,5,0,1],
+- midwife:[1,3,3,2,2],gravedigger:[1,1,5,3,3],herbalist:[1,2,3,4,2],clerk:[3,0,4,0,4],
+- 'gate guard':[6,3,5,1,4],fisher:[5,0,1,0,1],shepherd:[1,4,1,4,1],priest:[4,2,0,2,4],
++ midwife:[1,3,3,2,2],gravedigger:[1,1,5,3,3],herbalist:[1,2,3,4,2],clerk:[7,0,4,0,4],
++ 'gate guard':[6,3,5,1,4],fisher:[5,0,1,0,1],shepherd:[8,4,1,4,1],priest:[4,2,0,2,4],
+  baker:[2,0,0,2,2],tanner:[2,4,1,0,3],hunter:[6,4,1,4,2],weaver:[3,3,1,5,2],
+- carter:[1,0,2,0,3],schoolteacher:[4,0,4,1,4],moneylender:[3,2,2,2,4],
++ carter:[8,0,2,0,3],schoolteacher:[4,0,4,1,4],moneylender:[3,2,2,2,4],
+  'rat-catcher':[1,1,2,0,2],'bell-ringer':[4,3,5,3,1],'candle-maker':[2,0,3,2,1],
+  cooper:[2,3,1,0,3],beekeeper:[5,1,3,5,2],ruler:[3,2,0,1,4],envoy:[4,3,4,5,4]
+ }
+diff --git a/wayfarer/js/wardrobe.js b/wayfarer/js/wardrobe.js
+index 11c0537..7f1268a 100644
+--- a/wayfarer/js/wardrobe.js
++++ b/wayfarer/js/wardrobe.js
+@@ -1,7 +1,7 @@
+ // Clothing follows the original spine and arm sockets. Coordinates run from hip to shoulder.
+ import {Vector3 as V} from './three.js'
+ export const wardrobe={
+- coat:['Original','Wayfarer','Smith’s apron','Court doublet','Temple vestment','Harbour jacket','Scale vest'],
++ coat:['Original','Wayfarer','Smith’s apron','Court doublet','Temple vestment','Harbour jacket','Scale vest','Registrar’s frock coat','Hollin work smock'],
+  cloth:['Pine','Oxblood','Sapphire','Saffron','Plum','Linen','Slate','Lagoon','Clay','Charcoal'],
+  border:['Brass','Pewter','Ivory','Leather','Black iron','Copper'],
+  mantle:['None','Cowl','Capelet','Sash','Fur collar'],
+@@ -20,9 +20,9 @@ export function dress(T,o,lite,add,chest){
+  for(let i=0;i<T.J.length;i++)if(T.J[i]===sp&&T.P[3*i+1]<hip+h*1.02)depth=Math.max(depth,T.P[3*i+2])
+  const d=depth*1.035,cloth=(heavy||light)?chest.col:fabric[o.cloth],edge=trim[o.border],leather=0x593323
+  const point=(x,y,z)=>new V(x*w,hip+y*h,z*d)
+- function tri(a,b,c,col,shade=1){
++ function tri(a,b,c,col,shade=1,joint=sp){
+   const n=b.clone().sub(a).cross(c.clone().sub(a)).normalize()
+-  for(const v of [a,b,c])add(sp,...v.toArray(),...n.toArray(),...color(col).map(v=>Math.min(1,v*shade)),-1)
++  for(const v of [a,b,c])add(joint,...v.toArray(),...n.toArray(),...color(col).map(v=>Math.min(1,v*shade)),-1)
+  }
+  function quad(a,b,c,e,col,k){tri(a,b,c,col,k);tri(a,c,e,col,k)}
+  // Elliptical panels, with independent hems, piping and an optional slant.
+@@ -43,7 +43,7 @@ export function dress(T,o,lite,add,chest){
+   for(let i=0;i<n;i++)tri(ring(i+1),ring(i),point(x,y,z+r*.43),col,i%2?.83:1)
+  }
+  if(c){
+-  const hem=[0,-.08,.04,.03,-.16,.08,.03][c]
++  const hem=[0,-.08,.04,.03,-.16,.08,.03,-.13,-.07][c]
+   band(hem,.32,1.09,1.015,cloth)
+   band(.32,.91,1.015,1.07,cloth)
+   band(.91,1.1,1.07,.57,cloth)
+@@ -68,6 +68,48 @@ export function dress(T,o,lite,add,chest){
+    box(0,.37,1.11,.2,.64,.021,cloth)
+    gem(0,.04,1.14,.17,edge,4)
+   }
++  if(c===7||c===8){
++   // Cuffs follow each forearm in its own rest frame through seated and work poses.
++   for(const side of ['L','R']){
++    const joint=T.jn.indexOf('fore'+side),base=J['fore'+side].w;
++    const axis=J['hand'+side].w.clone().sub(base),length=axis.length();
++    axis.normalize();
++    const across=new V(0,0,1).cross(axis).normalize(),around=axis.clone().cross(across);
++    let radius=length*.16;
++    for(let i=0;i<T.J.length;i++)if(T.J[i]===joint){
++     const v=new V(T.P[3*i],T.P[3*i+1],T.P[3*i+2]).sub(base);
++     const height=v.dot(axis)/length;
++     if(height>.39&&height<.93)radius=Math.max(radius,v.addScaledVector(axis,-height*length).length());
++    }
++    const start=c===7?.53:.34,end=c===7?.88:.59,segments=lite?10:16;
++    function cuff(t,y,r){
++     return base.clone().addScaledVector(axis,y*length)
++      .addScaledVector(across,r*Math.cos(t)).addScaledVector(around,r*Math.sin(t));
++    }
++    for(let i=0;i<segments;i++){
++     const a=i*2*Math.PI/segments,b=(i+1)*2*Math.PI/segments;
++     for(const [bottom,top,tint] of [[start,end-.05,cloth],[end-.05,end,edge]]){
++      const r=radius*1.055+.002,A=cuff(a,bottom,r),B=cuff(b,bottom,r),C=cuff(b,top,r),D=cuff(a,top,r);
++      tri(A,B,C,tint,1,joint);tri(A,C,D,tint,1,joint);
++     }
++    }
++   }
++  }
++  if(c===7){
++   // Double-breasted clerk's coat with a narrow standing collar.
++   band(.96,1.08,.84,.63,cloth)
++   for(const side of [-1,1])for(let i=0;i<3;i++)
++    gem(side*.26,.49+i*.16,1.065,.045,edge)
++   box(-.44,.69,1.015,.15,.052,.032,leather)
++   box(-.44,.76,1.025,.09,.041,.018,0xf1dec0)
++  }
++  if(c===8){
++   band(.78,.89,1.085,1.09,edge)
++   for(const side of [-1,1]){
++    box(side*.49,.47,.97,.18,.12,.045,cloth)
++    box(side*.49,.59,1.025,.185,.025,.027,edge)
++   }
++  }
+   if(c===6)for(let j=0;j<4;j++)for(let i=-3;i<=3;i++){
+    const x=(i+(j%2)*.5)*.216
+    gem(x,.4+j*.14,Math.sqrt(1.24-x*x),.154,j%2?edge:0x8998a5,6)

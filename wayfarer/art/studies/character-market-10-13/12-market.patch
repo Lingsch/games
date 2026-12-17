@@ -1,0 +1,96 @@
+diff --git a/wayfarer/js/marketArt.js b/wayfarer/js/marketArt.js
+new file mode 100644
+index 0000000..eac2611
+--- /dev/null
++++ b/wayfarer/js/marketArt.js
+@@ -0,0 +1,55 @@
++// Shared display and carried models, in metres with the base at y=0.
++import {Vector3} from './three.js'
++import {GB} from './geo.js'
++
++const soups={f_stew:[0xa1552e,0xa94726],f_chowder:[0xe4c699,0xe9d8ad],f_beans:[0x854331,0x733824]}
++const foods=new Set(['f_apple','f_harryapple','f_bread','f_bun','f_cheese','f_turnip','f_jam',...Object.keys(soups)])
++export function marketGeometry(id,variant=0){
++ if(!foods.has(id))return null
++ const gb=new GB()
++ if(id==='f_apple'||id==='f_harryapple'){
++  const blush=[0xca412d,0xb84f29,0xa73532,0xd2552c][variant%4]
++  gb.lathe([[0,.008],[.028,.001],[.049,.013],[.065,.039],[.074,.079],
++   [.072,.105],[.061,.124],[.042,.131],[.021,.119],[0,.111]],20,{
++   col:[0x832b26,blush],def:v=>{
++    const fold=1+.035*Math.cos(5*Math.atan2(v.x,v.z))*(.4+Math.abs(v.y-.07)*7)
++    v.x*=fold;v.z*=fold
++   }})
++  gb.cyl(.003,.004,.032,8,{p:[.004,.127,0],r:[0,0,-.25],col:0x593b24})
++  gb.sph(.018,10,5,{p:[.02,.141,0],s:[1,.14,.46],r:[0,.28,.18],col:[0x526530,0x919846]})
++ }else if(id==='f_bread'||id==='f_bun'){
++  const long=id==='f_bread'?1.65:1.04
++  gb.lathe([[0,.001],[.076,.002],[.105,.026],[.111,.06],[.093,.104],[.06,.128],[0,.139]],20,{s:[long,1,1],col:[0x925329,0xe2aa64]})
++  for(const side of [-1,0,1])gb.sph(.035,10,5,{p:[side*.049*long,.131-.013*Math.abs(side),0],r:[0,.42,0],s:[.40,.09,1.2],col:0xf0d197})
++ }else if(id==='f_cheese'){
++  gb.lathe([[0,0],[.116,0],[.125,.012],[.124,.083],[.116,.093],[0,.093]],18,{col:[0xb07c35,0xf1c961]})
++  for(const y of [.018,.073])gb.cyl(.1255,.1255,.005,18,{p:[0,y,0],col:0xca973f,open:true})
++ }else if(id==='f_turnip'){
++  gb.lathe([[0,0],[.021,.023],[.058,.045],[.077,.08],[.063,.11],[.026,.125],[0,.122]],16,{col:[0xe9ddc6,0x965f84]})
++  for(const side of [-1,0,1])gb.sph(.04,10,5,{p:[side*.018,.151,0],r:[0,side*.5,-side*.56],s:[.29,1,.13],col:[0x526b31,0x8aa349]})
++ }else if(id==='f_jam'){
++  gb.lathe([[0,0],[.06,0],[.071,.012],[.071,.11],[.058,.129],[.059,.145],[0,.145]],16,{col:[0x64273b,0xb64751]})
++  gb.cyl(.071,.077,.021,14,{p:[0,.147,0],col:0xe9d4ae})
++  gb.torus(.065,.004,5,16,{p:[0,.135,0],r:[Math.PI/2,0,0],col:0x76502e})
++ }else{
++  const [broth,topping]=soups[id]
++  gb.lathe([[0,0],[.052,0],[.083,.019],[.126,.075],[.13,.092],[.124,.1],[.117,.094],[.112,.082],[.077,.040]],20,{col:[0x704532,0xb98453]})
++  gb.cyl(.116,.111,.012,20,{p:[0,.083,0],col:broth})
++  for(let i=0;i<7;i++){
++   const a=i*2.4,r=.028+.013*(i%4)
++   gb.sph(.017,8,5,{p:[r*Math.cos(a),.09,r*Math.sin(a)],s:[1.25,.46,.76],r:[0,a,0],col:i%3?topping:0x819454})
++  }
++ }
++ return gb.build(true)
++}
++
++// Keep the GLB node, material, picking pivot, and authored bounds.
++export function fitStockFruit(mesh,variant){
++ const fruit=marketGeometry('f_apple',variant)
++ mesh.geometry.computeBoundingBox();fruit.computeBoundingBox()
++ const old=mesh.geometry.boundingBox,fresh=fruit.boundingBox
++ const scale=old.getSize(new Vector3()).divide(fresh.getSize(new Vector3()))
++ const shift=old.min.clone().sub(fresh.min.clone().multiply(scale))
++ fruit.scale(scale.x,scale.y,scale.z).translate(shift.x,shift.y,shift.z)
++ mesh.geometry=fruit
++}
+diff --git a/wayfarer/js/objects.js b/wayfarer/js/objects.js
+index 89e8e27..c3d24e2 100644
+--- a/wayfarer/js/objects.js
++++ b/wayfarer/js/objects.js
+@@ -1,3 +1,4 @@
++import {fitStockFruit} from './marketArt.js';
+ import { markOf } from './inscriptions.js';
+ import { relative, tableSpot, tablePose } from './furniture.js';
+ // Interactive Object Standards v1. Activate only catalog-backed stock from a
+@@ -31,6 +32,7 @@ export async function loadRoom(loader, c, original) {
+             !ITEMS[item] || owner !== spec.owner || !NPCS[owner] ||
+             !actions.includes('buy') || !actions.includes('steal') ||
+             pos.length !== 3 || !pos.every(Number.isFinite)) throw Error('Bad placement ' + id);
++        if(item==='f_apple')fitStockFruit(mesh,ids.size);
+         ids.add(id);
+         // Meshopt recenters geometry. Keep the authored pivot for reach checks.
+         const stockId=[doc.cell,doc.anchor,id].join('/');
+diff --git a/wayfarer/js/places.js b/wayfarer/js/places.js
+index e32d696..166ef58 100644
+--- a/wayfarer/js/places.js
++++ b/wayfarer/js/places.js
+@@ -1,3 +1,4 @@
++import {marketGeometry} from './marketArt.js';
+ import { buildChest, buildCabinet } from './chests.js';
+ import {frontage,lanes} from "./townplans.js";
+ import { plinth } from './relief.js';
+@@ -169,6 +170,8 @@ export function buriedChest() { const gb = new GB();
+   gb.push(.1, -.08, 0, .3, 1.05, .32, .14); P.chest(gb); gb.pop(); return gb.mesh(M.world); }
+ export function itemMesh(id) {
+   const it = ITEMS[id], gb = new GB(); if (!it) return new THREE.Mesh(new THREE.BoxGeometry(.2, .2, .2), M.char);
++  const market=marketGeometry(id);
++  if(market)return new THREE.Mesh(market,M.char);
+   if (id === 'x_ledger') {
+     gb.box(.28,.068,.34,{p:[0,.035,0],col:0x573126});
+     gb.box(.268,.046,.32,{p:[.009,.035,0],col:0xf3d49a});

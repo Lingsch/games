@@ -1,0 +1,84 @@
+diff --git a/wayfarer/js/creation.js b/wayfarer/js/creation.js
+index 40bf0b0..41f104e 100644
+--- a/wayfarer/js/creation.js
++++ b/wayfarer/js/creation.js
+@@ -78,19 +78,36 @@ export function sculpt(T,o,lite,skin,originalHair,headwear,chest){
+  }
+  const frame=1+o.frame*.043,skull=1+.037*o.head,depth=1+.045*o.depth
+  const offset=T.joints.head.w,chin=1+.069*o.jaw
++ // A branch tip inherits its parent's bent attachment point. Multi-joint
++ // gills, tails and treant sprays would otherwise pull apart at the seam.
++ const appendage=/^(ear|gill|horn|crest|antenna|wing|hind|fin|plume|frond|canopy|spray|bough|veil|cap|bud|tail)/i;
++ const flexible=/^(wing|hind|gill|fin|ear|veil|antenna|spray)/i;
++ const roots=new Map();
++ function bend(n,dx,dy,dz){
++  const span=Math.hypot(dx,dy,dz),soft=flexible.test(n)?1.35:1;
++  const flare=[0,-.09,.13,.18,.24,.08][o.ruin];
++  return [dx*flare*soft,span*soft*[0,-.25,.14,.11,.26,.17][o.ruin],
++   dz*flare+(o.ruin===5?.12*Math.sin(dx*14)*span:0)];
++ }
++ function shift(n){
++  if(roots.has(n))return roots.get(n);
++  const parent=T.joints[n].parent,at=T.joints[n].w;
++  let delta=[0,0,0];
++  if(parent && appendage.test(parent)){
++   const base=T.joints[parent].w,offset=shift(parent);
++   delta=bend(parent,at.x-base.x,at.y-base.y,at.z-base.z).map((v,i)=>v+offset[i]);
++  }
++  roots.set(n,delta);return delta;
++ }
+  function warp(n,x,y,z){
++  const anchor=T.joints[n]?.w||offset;
++  if(o.ruin&&appendage.test(n)){
++   const delta=bend(n,x-anchor.x,y-anchor.y,z-anchor.z),root=shift(n);
++   x+=root[0]+delta[0];y+=root[1]+delta[1];z+=root[2]+delta[2];
++  }
+   if(!head.has(n))return [x*frame*(features.has(n)?1+.094*o.trait:1),y,z*(1+.028*o.frame)]
+   const cheek=Math.exp(-(((y-eyeY)/unit+.78)**2)*1.34)
+   const lower=clamp((eyeY-y)/unit*.53,0,1)
+-  const anchor=T.joints[n]?.w||offset
+-  if(o.ruin&&/^(ear|gill|horn|crest|antenna|wing|bough|veil|cap|bud|tail)/i.test(n)){
+-   const dx=x-anchor.x,dy=y-anchor.y,dz=z-anchor.z
+-   const span=Math.hypot(dx,dy,dz)
+-   const flare=[0,-.09,.13,.18,.24,.08][o.ruin]
+-   x+=dx*flare
+-   y+=span*[0,-.25,.14,.11,.26,.17][o.ruin]
+-   z+=dz*flare+(o.ruin===5?.12*Math.sin(dx*14)*span:0)
+-  }
+   if(features.has(n)){
+    const f=.112*o.trait
+    if(form.part==='crest')y+=(y-anchor.y)*f
+@@ -134,7 +151,7 @@ export function sculpt(T,o,lite,skin,originalHair,headwear,chest){
+   }
+   if(o.ruin&&i>=0){
+    const c=stain[o.ruin],mix=.49
+-   const flesh=/^(head|jaw|ear|gill|horn|crest|antenna|wing|bough|veil|cap|bud|tail|hand|nose|cheek)/i.test(n)
++   const flesh=appendage.test(n)||/^(head|jaw|hand|nose|cheek)/i.test(n)
+    if(flesh&&(o.ruin===1||o.ruin===4)){
+     const l=.30*r+.59*g+.11*b
+     const vein=Math.sin(33*x+5*Math.sin(14*y))+Math.sin(28*z-19*y)
+@@ -222,6 +239,15 @@ export function sculpt(T,o,lite,skin,originalHair,headwear,chest){
+   }
+  }
+  paint(o,{front,direct,C,faceY,skull,lite,skin,hair})
++ // Lip paint and jaw tufts follow the same speech deformation as the skin.
++ const movingAlready=new Set(mouth.map(entry=>entry[0]))
++ for(let i=ornament;i<J.length;i++){
++  if(movingAlready.has(i))continue
++  const u=P[3*i]/unit,v=(P[3*i+1]-faceY)/unit
++  const weight=Math.exp(-((v+1.68)**2)*3.1-u*u*.68)
++  if(weight>.02)mouth.push([i,weight,u])
++ }
++ const paintedFront=J.length===ornament?front:faceSurface(P,J,T.jn,J.length,faceY)
+  dress(T,o,lite,add,chest)
+  adorn(T,o,eyes,lite,add)
+  if(headwear){
+@@ -242,7 +268,7 @@ export function sculpt(T,o,lite,skin,originalHair,headwear,chest){
+   lens(T,e,form,o,lite,glow[o.ruin]||irisColors[o.iris]||form.iris,o.pupil?shapes[o.pupil].toLowerCase():form.pupil,(...points)=>{
+   for(const p of points)add(T.jn.indexOf(e.joint),...p,-1)
+   })
+-  fitLids(P,begin,J.length,lite,front)
++  fitLids(P,begin,J.length,lite,paintedFront)
+  }
+  const scale=form.scale*(1+o.height*.037)
+  return {...T,P:Float32Array.from(P),N:Float32Array.from(N),C:Float32Array.from(C),J:Uint8Array.from(J),cw:Float32Array.from(cw),joints,

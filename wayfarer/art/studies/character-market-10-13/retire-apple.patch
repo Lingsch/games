@@ -1,0 +1,321 @@
+diff --git a/wayfarer/js/appleLead.js b/wayfarer/js/appleLead.js
+deleted file mode 100644
+index 0daed4a..0000000
+--- a/wayfarer/js/appleLead.js
++++ /dev/null
+@@ -1,22 +0,0 @@
+-import { G, S } from './core.js';
+-import { appleMark } from './inscriptions.js';
+-import { journal } from './rules.js';
+-
+-export function registerAppleLead({topic, flag, setFlag}) {
+-  const inShop=()=>G.cell?.id==='in_store' && !S.world.vfall?.fall;
+-  const seen=()=>!!flag(appleMark.flag);
+-  const available=()=>!S.world.taken[appleMark.id];
+-  const record=()=>{
+-    if (flag('harryAppleLead')) return;
+-    setFlag('harryAppleLead');
+-    journal('Odda says a boy called Harry marked his growing apples. His mother comes to Halwick to sharpen scissors.');
+-  };
+-  topic('odda', "Whose name is on this apple?", () => inShop() && seen() && !flag('harryAppleLead'),
+-    ["Well, I never. Give it a turn so I can see the other side of the stalk. Is there a little bit of an R there or has he got all the way round to the Y?", "Go on, have a look how far in it goes. You’d have to eat halfway down that apple to get rid of Harry. He did it in the summer when the thing was about as big as the end of my thumb.", "There’s a woman comes in here for lamp oil whose little boy has a tree of his own. She says every year he counts the apples about a fortnight too soon and buys the most astonishing things on the strength of them."], record);
+-  topic('odda', "Has anyone asked about the apples?", () => inShop() && !available() && !seen() && !flag('harryAppleLead'),
+-    ["He’s been in here twice. First time he stood at the door and asked could he look at my apples. Second time he brought a stool. I gave him a leg up myself and we looked through the top layer together.", "There’s a woman comes in here for lamp oil whose little boy has a tree of his own. She says every year he counts the apples about a fortnight too soon and buys the most astonishing things on the strength of them."], record);
+-  topic('odda', "Who sold you the apples?", () => inShop() && flag('harryAppleLead'),
+-    ["I bought everything on that cart from the woman who drove it up here. If you’ve a mind to tell me I’ve been buying stolen goods I’d be ever so much obliged if you’d wait till the shop empties."]);
+-  topic('odda', "What do you want for the red apple?", () => inShop() && flag('harryAppleLead') && available(),
+-    ["Same as any of the others. I did think about asking a bit extra for the writing. Only there’s so few people called Harry that I can see myself eating it come closing time."]);
+-}
+diff --git a/wayfarer/js/appleScar.js b/wayfarer/js/appleScar.js
+deleted file mode 100644
+index 04d39e9..0000000
+--- a/wayfarer/js/appleScar.js
++++ /dev/null
+@@ -1,49 +0,0 @@
+-// The letters follow the shoulder of one apple. Project both edges of each
+-// narrow cut onto its actual peel, including the shallow hollow at the stalk.
+-import * as T from './three.js';
+-
+-const glyphs = [
+-  [[[-1,-1],[-1,1]], [[1,-1],[1,1]], [[-1,0],[1,0]]],
+-  [[[-1,1],[0,-1],[1,1]], [[-.65,.3],[.65,.3]]],
+-  [[[-1,1],[-1,-1],[.5,-1],[1,-.6],[.8,-.1],[-1,.05]], [[-.6,.05],[.25,.7],[-.35,1]]],
+-  [[[-1,1],[-1,-1],[.5,-1],[1,-.6],[.8,-.1],[-1,.05]], [[-.6,.05],[1,1]]],
+-  [[[-1,-1],[0,0],[1,-1]], [[0,0],[0,1]]]
+-];
+-export function addAppleScar(mesh) {
+-  const skin = new T.Mesh(mesh.geometry,mesh.material);
+-  mesh.geometry.computeBoundingBox();
+-  const box=mesh.geometry.boundingBox, center=box.getCenter(new T.Vector3());
+-  const radius=(box.max.x-box.min.x)/2, verts=[], ray=new T.Raycaster();
+-  const down=new T.Vector3(0,-1,0);
+-  function contact(x,z) {
+-    ray.set(new T.Vector3(center.x+x*radius,box.max.y+radius,center.z+z*radius),down);
+-    const hit=ray.intersectObject(skin,false)[0];
+-    return hit && [hit.point.x,hit.point.y+radius*.004,hit.point.z];
+-  }
+-  glyphs.forEach((strokes,i)=>{
+-    const angle=Math.PI/2+(i-2)*.62, sin=Math.sin(angle), cos=Math.cos(angle);
+-    const point=([u,v])=>[.46*sin+u*.079*cos-v*.114*sin,
+-      -.46*cos+u*.079*sin+v*.114*cos];
+-    for(const stroke of strokes) for(let j=1;j<stroke.length;j++){
+-      const [x,z]=point(stroke[j-1]), [endX,endZ]=point(stroke[j]);
+-      const dx=endX-x,dz=endZ-z,length=Math.hypot(dx,dz);
+-      const ex=-dz/length*.014,ez=dx/length*.014;
+-      let previous;
+-      for(let step=0;step<=6;step++){
+-        const u=x+dx*step/6,v=z+dz*step/6;
+-        const edge=[contact(u+ex,v+ez),contact(u-ex,v-ez)];
+-        if(previous && previous.every(Boolean) && edge.every(Boolean))
+-          verts.push(...previous[0],...previous[1],...edge[0],...edge[0],...previous[1],...edge[1]);
+-        previous=edge;
+-      }
+-    }
+-  });
+-  const geometry=new T.BufferGeometry();
+-  geometry.setAttribute('position',new T.Float32BufferAttribute(verts,3));
+-  const scar=new T.Mesh(geometry,new T.MeshBasicMaterial({color:0xcf985e,side:T.DoubleSide,
+-    polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));
+-  scar.name='stalk-scar';
+-  scar.raycast=()=>{};
+-  mesh.add(scar);
+-  return scar;
+-}
+diff --git a/wayfarer/js/baskets.js b/wayfarer/js/baskets.js
+index 218e87f..29c88e4 100644
+--- a/wayfarer/js/baskets.js
++++ b/wayfarer/js/baskets.js
+@@ -12,8 +12,6 @@ const state = () => S.quests[quest];
+ const local = () => !S.world.vfall?.fall && (G.cell?.id === 'in_store' || G.cell?.id === 'in_inn' ||
+   (G.cell?.id === 'vale' && Math.hypot(G.player.x, G.player.z) < 55));
+ const active = () => stage() === 10;
+-const seen = () => !!Q.flag('harryAppleSeen');
+-const lead = () => seen() || !!Q.flag('harryAppleLead');
+ const witness = key => npcAlive(key) && !(S.npc[key]?.jail > dayOf());
+ const atInn = key => G.cell?.id === 'in_inn' && G.ents.some(e => e.key === key && !e.dead && !e.asleep && !e.leaving);
+ const note = 'x_vi_laundry_note', receipt = 'x_ford_cart_receipt', bill = 'x_cat_apple_bill';
+@@ -65,12 +63,11 @@ function say(who, label, when, lines, change) {
+ const first = (field, before = () => true) => () => active() && !state()[field] && before();
+ const heard = field => () => !!state()?.[field];
+ const remember = field => () => { state()[field] = true; };
+-say('harrybell', 'What happened to your apples?', () => !stage() && !lead(), ["Have you been in where they sell fruit? Did they have any big red apples with a bit of yellow down one side? Oh. Did you look at the ends where the stalks go in?", "I put my name on one and if I could find out where that one went I expect I could find the rest. I was going to put it on all of them till Mum saw me at it."], start);
+-say('harrybell', 'I heard about the apple at Odda’s.', () => lead() && stage() < 99 && !state()?.harry,
+-  () => [seen() ? "I had to go the other way with that leg or it’d have run into the other R. Can I see it? I’ve never seen one of mine that big except when it was up the tree." : "How much of it did you see? Because there’s another boy called Harold who lives up past us and he does his with a bit of string and a paper tied on. His come off in the rain.", "Could you just ask who picked the apples? She thinks I’m buying a rabbit. I had to tell her something because I went to see a man about a wheel and he keeps rabbits as well."], () => { start(); state().harry = true; });
+-say('maybell', 'Who picked Harry’s apples?', () => stage() < 99 && (active() || lead()) && !state()?.picking,
++say('harrybell', 'What happened to your baskets?', () => !stage(),
++  ["Vi picked three baskets for us. When Mum went to get them, all three were empty. Can you ask Vi who came for them?"], start);
++say('maybell', 'Who picked Harry’s apples?', () => active() && !state()?.picking,
+   ["Vi picked them for us while we were out on the road. I left her a key and a row of baskets under the stairs. She was going to put them up in the little room over the coal.", "She does the overflow for Tilda when the Cat fills up. Ask for your smalls back and see who comes out looking put upon. If she says she’s never seen you before, then you’ve found her."], () => { start(); state().picking = true; });
+-say('vibell', 'Where did you put Harry’s baskets?', () => stage() < 99 && (active() || lead()) && !state()?.picked,
++say('vibell', 'Where did you put Harry’s baskets?', () => active() && !state()?.picked,
+   ["The bottom ones I got standing on the stool. For the rest I had to enlist the services of a young man with very long arms who was here on his honeymoon. His wife came out and caught for us.", "Under the stairs. I had a look at the little room and the mice had been carrying coal up through the boards. I thought we’d do better to have the fruit down here with us."], () => { start(); state().picked = true; });
+ say('vibell', 'May we look at the covered baskets together?', first('invited', heard('picked')), ["You can come round with me next time I go. I’d have you wipe your feet if I thought it’d do a particle of good. The honeymoon couple were in that yard up to their ankles."], remember('invited'));
+ say('vibell', 'Lift the covering with Vi.', first('empty', heard('invited')), ["Oh, that is a nasty feeling. I went and put a sheet over the whole lot myself. There’s the sheet. Now why in the world would anybody go to the trouble of putting it back and leaving me these empty ones?", "That corner’s been through the wash since I mended it. The two ends of the thread have gone all fluffy. Will you lift up the rest and see if it’s got a big blue six in the middle?"], remember('empty'));
+@@ -96,7 +93,7 @@ say('linnetford', 'Were you given three baskets for the Cat?', first('driver', (
+ say('linnetford', 'May I have a copy of the cart receipt?', first('lentReceipt', heard('driver')),
+   ["Oh, I take a bit off. They’ve had the use of them, haven’t they? I put down what I can get for them in town and allow myself for the trouble. It’s in the little book there if you can read it.", 'Take that copy. I’ve got the entry in my book.'], () => { state().lentReceipt = true; Q.give(receipt); });
+ say('linnetford', 'Will you tell Harry where the fruit went?', first('driverStatement', heard('driver')),
+-  () => [...(seen() ? ["The ones from the boy went on the back seat. I know those ones went to Odda because when I set the first basket down in the shop there was a great black patch of tar on the bottom."] : []), "My back seat’s the inside of the lid off a sea chest. It got a bit warm out there in the sun. I expect you’ll find I’ve taken the pattern of that basket away with me for good.", 'You may give him my name. He can ask Odda to show him where the tar went.'], remember('driverStatement'));
++  ["My back seat’s the inside of the lid off a sea chest. It got a bit warm out there in the sun. I expect you’ll find I’ve taken the pattern of that basket away with me for good.", 'You may give him my name. He can ask Odda to show him where the tar went.'], remember('driverStatement'));
+ say('odda', 'Show me the basket mark on the counter.', first('tarShown', heard('driverStatement')), ["Take a look at the dust on the counter where the basket stood. There’s a bit of the weave still stuck to it. You’ll have to be quick. Soon as my sister sees that she’ll have a go with the hot water."], remember('tarShown'));
+ on('enter', id => {
+   const cell = G.cell;
+diff --git a/wayfarer/js/data.js b/wayfarer/js/data.js
+index 575688e..b8c64b7 100644
+--- a/wayfarer/js/data.js
++++ b/wayfarer/js/data.js
+@@ -135,7 +135,8 @@ F('d_cider', 'Hollin Cider', [['stam', 30, 0]], 5); F('d_mead', 'Mead', [['stam'
+ I('g_wood', { name: 'Limewood Block', type: 'misc', val: 6 }); I('g_stones', { name: 'Set of Playing Stones', type: 'misc', val: 12, wt: .5 }); I('g_songs', { name: 'Sheaf of Old Songs', type: 'misc', val: 15, wt: .2 }); I('g_hooks', { name: 'Paper of Fish Hooks', type: 'misc', val: 5, wt: .1 });
+ I('g_seeds', { name: 'Packet of Flower Seed', type: 'misc', val: 6, wt: .1 }); I('g_tales', { name: 'Book of Tales', type: 'misc', val: 25, wt: .5 }); I('g_wool', { name: 'Skein of Wool', type: 'misc', val: 8, wt: .5 }); I('g_leaf', { name: 'Pouch of Pipe Leaf', type: 'misc', val: 10, wt: .2 });
+ F('f_bread', 'Bread', [['stam', 20, 0], ['heal', 1, 20]], 2); F('f_cheese', 'Cheese', [['heal', 1, 30]], 3); F('f_apple', 'Apple', [['stam', 12, 0]], 1, .2); F('f_turnip', 'Turnip', [['stam', 8, 0]], 1, .4);
+-F('f_harryapple', 'Red Apple', ITEMS.f_apple.fx, ITEMS.f_apple.val, ITEMS.f_apple.wt);
++// Compatibility for fruit held, sold or dropped in 16.25–16.27 saves.
++F('f_harryapple', ITEMS.f_apple.name, ITEMS.f_apple.fx, ITEMS.f_apple.val, ITEMS.f_apple.wt);
+ F('f_meat', 'Raw Meat', [['heal', 5, 0]], 3, 1, { raw: 1 }); F('f_roast', 'Roast Meat', [['heal', 2, 30], ['fortSt', 20, 300]], 8, 1); F('f_stew', 'Tuskwood Stew', [['heal', 2, 60], ['fortHp', 25, 600], ['wellfed', 1, 600]], 18, 1);
+ F('f_fish', 'Dunmere Perch', [['stam', 10, 0]], 3, .6, { raw: 1 }); F('f_eel', 'Dunmere Eel', [['stam', 8, 0]], 4, .5, { raw: 1 }); F('f_pike', 'Pike', [['stam', 14, 0]], 9, 2, { raw: 1 }); F('f_smokedeel', 'Smoked Eel', [['regen', 2, 30], ['fortSt', 15, 300]], 14, .4); F('f_grilled', 'Grilled Perch', [['mana', 2, 30], ['fortMp', 20, 300]], 9, .6); F('f_ale', 'Vale Ale', [['stam', 30, 0], ['fortSt', 15, 120], ['weak', 5, 120]], 4);
+ F('f_jam', "Sister Maren's Jam", [['heal', 3, 20], ['fortMp', 15, 300]], 12, .8); F('f_ghostloaf', 'Ghost Loaf', [['muffle', 1, 180], ['resFrost', 30, 180]], 20, .1); F('f_pie', 'Turnip Pie', [['heal', 2, 40], ['fortSt', 30, 600]], 14, 1);
+diff --git a/wayfarer/js/examine.js b/wayfarer/js/examine.js
+index db2be9f..1cf86f5 100644
+--- a/wayfarer/js/examine.js
++++ b/wayfarer/js/examine.js
+@@ -1,6 +1,5 @@
+ // Render on demand into one reusable panel canvas. Never reparent a world mesh,
+ // mutate its material or expose the contents of a closed container.
+-import { appleMark } from './inscriptions.js';
+ import * as T from './three.js';
+ 
+ // One-sided type on the reverse of the brass plate. Keep this texture local
+@@ -54,12 +53,11 @@ export function examine(slot, selection) {
+       }
+     } else g=g.clone();
+     geometries.push(g);
+-    const mesh=new T.Mesh(g,node.name==='stalk-scar' ? node.material : materials[+!!g.attributes.color]);
++    const mesh=new T.Mesh(g,materials[+!!g.attributes.color]);
+     if (!selection.mark) mesh.applyMatrix4(node.matrixWorld);
+     model.add(mesh);
+   });
+-  const apple=selection.mark===appleMark;
+-  const imprint=selection.mark && !apple && stamp(model,geometries,materials,selection.mark);
++  const imprint=selection.mark && stamp(model,geometries,materials,selection.mark);
+   const bounds=new T.Box3().setFromObject(model,true);
+   model.position.copy(bounds.getCenter(new T.Vector3())).negate();
+   pivot.scale.setScalar(2/Math.max(.0001,bounds.getSize(new T.Vector3()).length()));
+@@ -76,8 +74,8 @@ export function examine(slot, selection) {
+     frame=0;
+     renderer.render(scene,camera);
+     canvas.dataset.ready='yes';
+-    if (imprint || apple) {
+-      const normal=apple ? new T.Vector3(0,1,0).transformDirection(pivot.matrixWorld) : imprint.label.getWorldDirection(new T.Vector3());
++    if (imprint) {
++      const normal=imprint.label.getWorldDirection(new T.Vector3());
+       selection.onRead?.(normal.z>.76 && camera.zoom>=1.2);
+     }
+   }
+@@ -88,8 +86,7 @@ export function examine(slot, selection) {
+     refresh();
+   }
+   function reset() {
+-    if (apple) pivot.rotation.set(-.38,Math.PI/2,0);
+-    else if (imprint) pivot.rotation.set(1.25,0,0,'XYZ');
++    if (imprint) pivot.rotation.set(1.25,0,0,'XYZ');
+     else pivot.rotation.set(.28,-.45,0,'XYZ');
+     camera.zoom=1;
+     zoom(1);
+diff --git a/wayfarer/js/inscriptions.js b/wayfarer/js/inscriptions.js
+index 547dfd7..471ad0b 100644
+--- a/wayfarer/js/inscriptions.js
++++ b/wayfarer/js/inscriptions.js
+@@ -7,10 +7,6 @@ export const tagMark={
+   cell:'in_cotD',id:'in_cotD_i13',item:'x_tag',text:'TOBIAS',
+   note:'The soldier’s tag on the table in the widow’s cottage has Tobias’s name on the back.'
+ };
+-export const appleMark={
+-  id:'in_store/store/apple_01',item:'f_harryapple',flag:'harryAppleSeen',text:'HARRY',
+-  note:'HARRY is cut around the stalk of a red apple at Odda’s. The leg of the first R bends back toward the A.'
+-};
+ export const books=[
+   {id:'in_registrar_i4',flag:'deskLeft',text:'I   4 7',book:true,
+    note:'Under the ledger on the left desk at the Registrar’s Office I found the first pair of numbers, 4 and 7.'},
+@@ -18,15 +14,13 @@ export const books=[
+    note:'The ledger on the right desk at the Registrar’s Office has the second pair, 2 and 9.'}
+ ];
+ export function markOf(cell,o) {
+-  if (cell.id==='in_store' && o.id===appleMark.id && o.item===appleMark.item &&
+-      cell.display?.get(o.mesh)===o && !S.world.taken[o.id]) return appleMark;
+   if (cell.id==='in_registrar' && o.item==='x_ledger' && cell.loose.includes(o) &&
+       !o.gone && !S.world.taken[o.id]) return books.find(b=>b.id===o.id);
+   if (cell.id===tagMark.cell && o.id===tagMark.id && o.item===tagMark.item &&
+       cell.loose.includes(o) && !o.gone && !S.world.taken[o.id]) return tagMark;
+ }
+ export function readMark(mark) {
+-  if (mark!==tagMark && mark!==appleMark && !books.includes(mark)) return false;
++  if (mark!==tagMark && !books.includes(mark)) return false;
+   const flag=mark.flag || 'tagInscription';
+   if (S.world.flags[flag]) return false;
+   S.world.flags[flag]={day:dayOf(),source:mark.id};
+diff --git a/wayfarer/js/news.js b/wayfarer/js/news.js
+index 5dcf9b0..b904fde 100644
+--- a/wayfarer/js/news.js
++++ b/wayfarer/js/news.js
+@@ -4,7 +4,6 @@ import { card, bind, open } from './ui.js';
+ export const NEWS = [
+   ["Build 16.27", "Characters in play", ["Headwear now fits the sculpted head on all sixteen visual ancestries. Mounts, stools, chairs and benches use the character’s seated height.", "The conversation camera frames the speaker’s face and checks whether the player’s headgear, crest or wings block the view."]],
+   ["Build 16.26", "Follow the baskets", ["Ask what happened to the missing apples in Halwick. Talk to the people who handled the baskets and compare their accounts before telling Harry what you found."]],
+-  ["Build 16.25", "Harry’s marked apple", ["Look closely at the red apples in Odda’s shop. Turn the marked fruit toward the light to read the name around its stalk. You can ask Odda about it with the apple still on the counter.", "If the shop apple is already gone, Odda can still give you a lead."]],
+   ['Build 16.24', 'Character creation and new conversations', [
+     'Choose from sixteen visual ancestries. Customize your face, eyes, markings and clothes. Far Lands travellers use the same features and carry them into their calamity forms.',
+     'Listen with Wick at the old graves, ask Harron about his notes, or follow Rose’s letter to Saltmarrow. The Admiral will wait for your answer and recognizes a Gullwatch Light you lit early.'
+diff --git a/wayfarer/js/objects.js b/wayfarer/js/objects.js
+index 8d51fa3..89e8e27 100644
+--- a/wayfarer/js/objects.js
++++ b/wayfarer/js/objects.js
+@@ -1,5 +1,4 @@
+-import { addAppleScar } from './appleScar.js';
+-import { appleMark, markOf } from './inscriptions.js';
++import { markOf } from './inscriptions.js';
+ import { relative, tableSpot, tablePose } from './furniture.js';
+ // Interactive Object Standards v1. Activate only catalog-backed stock from a
+ // reviewed runtime subset. Physical display stock is separate from buybacks.
+@@ -36,7 +35,7 @@ export async function loadRoom(loader, c, original) {
+         // Meshopt recenters geometry. Keep the authored pivot for reach checks.
+         const stockId=[doc.cell,doc.anchor,id].join('/');
+         nodes.set(mesh, { kind:'display', id:stockId,
+-          item:stockId===appleMark.id ? appleMark.item : item, owner, mesh, movable:actions.includes('move'), home:pos, origin:mesh.position.clone(), x:pos[0], y:pos[1], z:pos[2], material:entry.material });
++          item, owner, mesh, movable:actions.includes('move'), home:pos, origin:mesh.position.clone(), x:pos[0], y:pos[1], z:pos[2], material:entry.material });
+       }
+       return { ...glb, nodes };
+     } catch (error) {
+@@ -126,7 +125,6 @@ export function syncDisplay(c) {
+     }
+   }
+   c.display?.forEach(o => {
+-    if(o.id===appleMark.id && !o.mesh.getObjectByName('stalk-scar')) addAppleScar(o.mesh);
+     const saved = S.world.displayPositions?.[o.id];
+     const [x,y,z] = o.home;
+     const support = c.table ? {...c.table.home,y:.82,hw:.8,hd:.45} : c.tableSurface;
+diff --git a/wayfarer/js/quests.js b/wayfarer/js/quests.js
+index bafa396..643ff5b 100644
+--- a/wayfarer/js/quests.js
++++ b/wayfarer/js/quests.js
+@@ -1,7 +1,6 @@
+ // Wayfarer: things people ask of you, and the ways each can go. Stories are the Vale's own from the MMO
+ // (the singing in the graveyard, the lamps, the turnips, the guild ledger, the bounties), told so that you can
+ // solve them as a deputy, a thief, a liar or a friend. Nobody is safe from you; a quest whose people die just ends.
+-import { registerAppleLead } from './appleLead.js';
+ import { S, G, X, on, dayOf, isNight, pick } from './core.js';
+ import { ITEMS, SPELLS } from './data.js';
+ import * as R from './rules.js';
+@@ -19,7 +18,6 @@ const learn = id => { if (!S.spells.includes(id)) { S.spells.push(id); if (!S.sp
+ const has = (id, n = 1) => R.itemCount(id) >= n, disp = (k, n) => { const s = S.npc[k] = S.npc[k] || {}; s.disp = (s.disp || 0) + n; };
+ const topic = (npc, q, when, a, then, opts) => T.push({ npc, q, when, a, then, opts });
+ export const Q = { topic, st, flag, setFlag, set, give, pay, has, disp, learn, QD, T };      // for work.js
+-registerAppleLead(Q);
+ // when a story stops what was raising them, some things stop coming back
+ const quiet = (f, ...ids) => { setFlag(f); for (const k of ids) S.world.dead[k] = dayOf() + 9999; };
+ const spot = k => G.cells.vale?.spots[k] || (BUILDINGS[k] ? { x: BUILDINGS[k].x, z: BUILDINGS[k].z } : null);
+diff --git a/wayfarer/js/rules.js b/wayfarer/js/rules.js
+index 4809205..4c65a0e 100644
+--- a/wayfarer/js/rules.js
++++ b/wayfarer/js/rules.js
+@@ -22,7 +22,18 @@ export function newGame(o) {
+ }
+ export function save() { const p = G.player; if (p) { S.hp = p.hp; S.mp = p.mp; S.st = p.st; S.fx = p.fx.map(f => ({ id: f.id, mag: f.mag, t: f.t, a: f.a || 0 })); S.pos = { x: +p.x.toFixed(2), z: +p.z.toFixed(2), yaw: +p.yaw.toFixed(2) }; S.cell = G.cell?.id || 'vale'; if (G.cell && !G.cell.outdoor) S.pos.out = G.cell.backTo; }
+   try { localStorage.setItem(KEY, JSON.stringify(S)); return true; } catch (e) { console.warn('save failed', e); return false; } }
+-export function load() { try { const t = localStorage.getItem(KEY); if (!t) return false; const o = JSON.parse(t); if (!o || !o.skills || (o.v || 1) < SAVE_V) return false; o.world.drops = o.world.drops || []; o.runed = o.runed || {}; { const sk = o.skills, cp = (to, from) => { if (!sk[to] && sk[from]) sk[to] = { ...sk[from] }; }; cp('axe', 'hafted'); cp('mace', 'hafted'); cp('blast', 'elem'); cp('touch', 'elem'); cp('shaping', 'elem'); for (const k of SKILL_KEYS) if (!sk[k]) sk[k] = { v: 5, xp: 0 }; o.maj = (o.maj || []).map(k => k === 'hafted' ? 'mace' : k === 'elem' ? 'blast' : k); } o.attr = o.attr || attrStart(o.people); o.opts = { ...(o.opts || {}), ...deviceOpts() }; setState(o); X.gradeScan?.(); X.enchScan?.(); X.spellScan?.(); return true; } catch (e) { console.warn('load failed', e); return false; } }
++function retireAppleClue(save){
++  const flags=save.world.flags;
++  if(!flags || !(flags.harryAppleSeen || flags.harryAppleLead))return;
++  delete flags.harryAppleSeen;
++  delete flags.harryAppleLead;
++  const retired=new Set([
++    'HARRY is cut around the stalk of a red apple at Odda’s. The leg of the first R bends back toward the A.',
++    'Odda says a boy called Harry marked his growing apples. His mother comes to Halwick to sharpen scissors.'
++  ]);
++  if(save.journal)save.journal=save.journal.filter(entry=>!retired.has(entry.t));
++}
++export function load() { try { const t = localStorage.getItem(KEY); if (!t) return false; const o = JSON.parse(t); if (!o || !o.skills || (o.v || 1) < SAVE_V) return false; o.world.drops = o.world.drops || []; o.runed = o.runed || {}; { const sk = o.skills, cp = (to, from) => { if (!sk[to] && sk[from]) sk[to] = { ...sk[from] }; }; cp('axe', 'hafted'); cp('mace', 'hafted'); cp('blast', 'elem'); cp('touch', 'elem'); cp('shaping', 'elem'); for (const k of SKILL_KEYS) if (!sk[k]) sk[k] = { v: 5, xp: 0 }; o.maj = (o.maj || []).map(k => k === 'hafted' ? 'mace' : k === 'elem' ? 'blast' : k); } o.attr = o.attr || attrStart(o.people); o.opts = { ...(o.opts || {}), ...deviceOpts() }; retireAppleClue(o); setState(o); X.gradeScan?.(); X.enchScan?.(); X.spellScan?.(); return true; } catch (e) { console.warn('load failed', e); return false; } }
+ const OPTS = 'wayfarer-opts';
+ export const deviceOpts = () => { try { return JSON.parse(localStorage.getItem(OPTS) || '{}') || {}; } catch (e) { return {}; } };
+ export const keepOpts = () => { try { localStorage.setItem(OPTS, JSON.stringify(S.opts || {})); } catch (e) { /* no storage: the setting lasts for this visit */ } };
+diff --git a/wayfarer/js/screens.js b/wayfarer/js/screens.js
+index d547f3f..13330d7 100644
+--- a/wayfarer/js/screens.js
++++ b/wayfarer/js/screens.js
+@@ -12,7 +12,7 @@ import { $, el, icon, itemIcon, SKILL_IC, open, close, card, bind, confirmBox, m
+ import { SKIN, HAIR, HORNS, EMBER } from './chars.js';
+ import { hgt, groundCol, WH } from './world.js';
+ const mapImgs = {}; const mapFrame = () => { const q = (G.cell?.outdoor ? G.player : (G.cell?.backTo || G.player)); return q && q.x < -660 && q.z < -410 ? { k: 'f', x0: -1840, z0: -1600, s: 1200 } : mapFrame0(q); }; const mapFrame0 = q => q?.z < -410 ? { k: 'n', x0: -600, z0: -1600, s: 1200 } : q?.x < -410 ? { k: 'w', x0: -1840, z0: -720, s: 1440 } : { k: 'v', x0: -WH, z0: -WH, s: 800 };
+-import { tagMark, appleMark, books } from './inscriptions.js';
++import { tagMark, books } from './inscriptions.js';
+ import { BUILDINGS } from './places.js';
+ 
+ const VERSION = 'Build 16.27';
+@@ -132,8 +132,6 @@ function menu(tab) {
+   else if (mTab === 'journal') { const qs = X.questList?.() || { on: [], done: [] }; qs.on = qs.on.map(q => X.journalFill?.(q) || q); /* Build 12.6: every task can be followed and shown (jmarks.js) */ b = qs.on.length ? (() => { const tk = X.tracked?.()?.id; return `<div class="rows">${qs.on.map(q => `<div class="pick" style="cursor:default${q.id && q.id === tk ? ';box-shadow:inset 3px 0 0 #e8a61c' : ''}"><h3>${esc(q.name)}${q.id && q.id === tk ? ' <span class="tag" style="background:#e8a61c;color:#22343c">following</span>' : ''}</h3><p>${esc(q.text)}</p>${q.id ? `<p style="margin-top:5px"><button data-a="follow" data-id="${esc(q.id)}" style="font-size:12.5px;padding:3px 10px;min-height:0">${q.id === tk ? 'Stop following' : 'Follow this'}</button>${q.mark ? ` <button data-a="showmap" data-id="${esc(q.id)}" style="font-size:12.5px;padding:3px 10px;min-height:0">Show on map</button>` : ' <span class="dim" style="font-size:12px">nowhere to point yet</span>'}</p>` : ''}</div>`).join('')}</div>`; })() : '<p class="dim">Nothing you have promised anyone. Ask around, read the notice board by the Watch-house, or walk until something happens.</p>';
+     if (qs.done.length) b += `<p class="dim" style="margin:10px 0 4px">Finished</p><p>${qs.done.map(q => esc(q.name)).join(' · ')}</p>`; const rp = X.repLine?.(); if (rp) b += `<p class="dim" style="margin:10px 0 4px">How the Vale sees you</p><p>${esc(rp)}</p>`; const sd = X.standing?.() || []; if (sd.length) b += `<p class="dim" style="margin:10px 0 4px">Standing</p><p>${sd.map(s => `${esc(s.rank)} of ${esc(s.n)} (${s.done} job${s.done === 1 ? '' : 's'})`).join(' · ')}</p>`; { const d = S.stats, pl = (n, w, ws) => `${n} ${n === 1 ? w : ws}`, bits = []; if (d.kills) bits.push(pl(d.kills, 'kill', 'kills')); if (d.stolen) bits.push(pl(d.stolen, 'theft', 'thefts')); if (d.murders) bits.push(pl(d.murders, 'murder', 'murders')); if (d.jailed) bits.push(pl(d.jailed, 'stay in the cells', 'stays in the cells')); if (d.pots) bits.push(pl(d.pots, 'pot broken', 'pots broken')); if (d.grass) bits.push(pl(d.grass, 'tuft of grass cut', 'tufts of grass cut')); if (d.hens) bits.push(pl(d.hens, 'quarrel with the hens', 'quarrels with the hens')); if (d.birds) bits.push(pl(d.birds, 'bird brought down', 'birds brought down')); if (d.glided > 20) bits.push(`${Math.round(d.glided)} paces flown on a bed sheet`); if (d.barrel > 5) bits.push(`${Math.round(d.barrel)} paces walked in a barrel`); if (d.camps) bits.push(pl(d.camps, 'campfire', 'campfires')); if (d.winds) bits.push(pl(d.winds, 'wind turned', 'winds turned')); if (d.busked) bits.push(`${d.busked} ${d.busked === 1 ? 'tune' : 'tunes'} played for coin (${d.buskCoin || 0} in the hat)`); if (d.horses) bits.push(`${d.horses} ${d.horses === 1 ? 'horse' : 'horses'} of your own`); if (d.ferried) bits.push(`${d.ferried} ${d.ferried === 1 ? 'crossing' : 'crossings'} by ferry`); if (d.enchanted) bits.push(`${d.enchanted} ${d.enchanted === 1 ? 'thing' : 'things'} enchanted`); if (d.shareCoin) bits.push(`${d.shareCoin} coin from your shares`); if (d.brawls) bits.push(`${d.brawlsWon || 0} of ${d.brawls} friendly scraps won`); if (d.bakes) bits.push(`${d.bakesWon || 0} of ${d.bakes} fair bakes won`); if (d.framed) bits.push(`${d.framed} ${d.framed === 1 ? 'person' : 'people'} taken in by the Watch on your word`); if (d.crowT > 5) bits.push(`${Math.max(1, Math.round(d.crowT / 60))} ${Math.round(d.crowT / 60) > 1 ? 'minutes' : 'minute'} as a crow`); if (d.ridden > 50) bits.push(`${Math.round(d.ridden)} paces on a borrowed pony`); bits.push(`${Object.keys(S.world.found).length} of 19 places found`); if (bits.length) b += `<p class="dim" style="margin:10px 0 4px">Deeds</p><p>Day ${dayOf()}: ${bits.join(', ')}.</p>`; }
+     if ((S.pics || []).length) b += `<p class="dim" style="margin:10px 0 4px">Pictures</p><div>${S.pics.map((q, i) => `<figure style="display:inline-block;margin:0 8px 8px 0;width:150px;vertical-align:top"><img src="${q.src}" alt="" style="width:150px;border-radius:6px;display:block"><figcaption style="font-size:12px;margin-top:3px">${esc(q.cap)} <span class="dim">· Day ${q.d}</span><br><button data-a="delpic" data-id="${i}" style="font-size:12px;padding:2px 8px;min-height:0;margin-top:3px">Throw away</button></figcaption></figure>`).join('')}</div>`;
+-    if (S.world.flags[appleMark.flag] && !S.journal.slice(0,40).some(j=>j.t===appleMark.note))
+-      b += '<p class="dim">Halwick · Inscription</p><p>'+esc(appleMark.note)+'</p>';
+     for(const book of books) if(S.world.flags[book.flag] && !S.journal.slice(0,40).some(j=>j.t===book.note))
+       b+='<p class="dim">Halwick · Registrar</p><p>'+esc(book.note)+'</p>';
+     if (S.world.flags.tagInscription && !S.journal.slice(0,40).some(j=>j.t===tagMark.note))
