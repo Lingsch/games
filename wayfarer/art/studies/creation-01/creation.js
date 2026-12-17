@@ -1,3 +1,4 @@
+import {decorate} from './heritage.js'
 import {paint,silver} from './complexion.js'
 import {faceSurface,fitLids,varrLip} from './faceSurface.js'
 import {fitFeatures} from './features.js'
@@ -179,6 +180,7 @@ export function sculpt(T,o,lite,skin,originalHair){
   }
  }
  const hair=silver(dyes[o.dye],o.years)
+ if(o.growth||o.mantlePattern||o.mark)decorate(o,{front,direct,C,faceY,skull,lite,skin,stain:stain[o.ruin]})
  paint(o,{front,direct,C,faceY,skull,lite,skin,hair})
  dress(T,o,lite,add)
  adorn(T,o,eyes,lite,add)

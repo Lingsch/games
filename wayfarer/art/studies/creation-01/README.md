@@ -1,4 +1,18 @@
-# Character creation 07 · Complexion and face fitting
+# Character creation 08 · Heritage
+
+![Heritage options on all 16 peoples](Heritage-08.jpg)
+
+[Compare Varr coats, Deepforge braids, Kobold and Shellhome scales](Patterns-08.jpg)
+
+Choose Sculpt and open Heritage. Each people has three facial details and four surface patterns. The Varr can wear a whisker fan over a striped coat. Deepforge dwarves can add bound beards or twin braids to their existing hair. The six shared markings include a spiral for either cheek. Pick a natural color or one of eight pigments. Strength affects the pattern and marking. To return to the base model, choose Original for both race options and None for the marking. The new geometry sits over the authored model and leaves its baked features in place.
+
+The numeric fields growth, mantlePattern, mark, markPigment and markStrength default to zero on earlier saves. Their order follows heritage.js. These rolls follow the Build 7 identity draws. All five calamities preserve the selections and tint the details. The changes affect sculpted models and Far Lands residents. They do not change gameplay background, collision or equipment.
+
+The heritage.js module adds 9,882 uncompressed bytes. It fits details at model creation, using the existing head joint and draw with no new textures. Species widths and mouth drops are in millimetres. Surface sampling uses the current shaped mesh. The largest combination measured in heritage.mjs added 1,956 triangles. The suite covers 1,898 individual detail, pattern and marking cases plus pigment, strength, save defaults and 1,200 generated identities. The clearance suite includes the new details in the eye depth test. Original eye placements and rig measurements remain unchanged. No new room objects, fixtures or placement retrofits.
+
+Before deployment check speech and expression extremes with the longest beards, headwear and overlapping tattoos. Check crowd performance on target devices. Run the cumulative installer once on the clean checkout described below.
+
+## Build 7 · Complexion and face fitting
 
 ![Age, texture, scar, facial hair and eye combinations](Features-07.jpg)
 
@@ -79,6 +93,7 @@ python3 integrate.py "$GAME"
 node check.mjs "$GAME"
 node features.mjs "$GAME"
 node clearance.mjs "$GAME"
+node heritage.mjs "$GAME"
 node eyes.mjs "$GAME"
 node trades.mjs "$GAME"
 node wardrobe.mjs "$GAME"
@@ -88,7 +103,7 @@ node fit.mjs "$GAME"
 python3 browser_test.py "$GAME"
 ```
 
-The installer copies creation.js and studio.js plus adorn.js, wardrobe.js, trades.js, eyelids.js, features.js, faceSurface.js, complexion.js and lineage.js and patches charmodels.js, chars.js, screens.js, game.js, farland.js and farrav.js. It checks source anchors before writing. Review the diff before release. The last test requires Playwright with Chromium on PATH or CHROMIUM set to the executable. It uses an isolated browser and suppresses remote sync. The verified path used a local copy with character assets, no live accounts or cloud saves.
+The installer copies creation.js and studio.js plus adorn.js, wardrobe.js, trades.js, eyelids.js, features.js, faceSurface.js, complexion.js, heritage.js and lineage.js and patches charmodels.js, chars.js, screens.js, game.js, farland.js and farrav.js. It checks source anchors before writing. Review the diff before release. The last test requires Playwright with Chromium on PATH or CHROMIUM set to the executable. It uses an isolated browser and suppresses remote sync. The verified path used a local copy with character assets, no live accounts or cloud saves.
 
 ## Player flow
 

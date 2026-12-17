@@ -25,6 +25,7 @@ for(const [i,f] of forms.entries()){
   G.touch=lite;draft.change('variant',j)
   for(let k=0;k<4;k++){
    draft.change('cutEye',k)
+   for(const [key,n] of Object.entries({growth:3,mantlePattern:4,mark:6}))draft.change(key,1+(i+j+k)%n)
    for(const [a,key] of keys.entries())draft.change(key,1+(i+j+k+a)%(complexion[key].length-1))
    for(const [a,key] of Object.keys(features).entries())draft.change(key,1+(i+j+k+a)%5)
    const o=clean(JSON.parse(JSON.stringify(draft.save())))
@@ -36,13 +37,14 @@ for(const [i,f] of forms.entries()){
    const c=t.creation
    assert.equal(c.eyes[0].design,f.cuts[k][0])
    const {P,J,jn}=t,front=faceSurface(P,J,jn,c.ornament,c.eyeY)
+   const decorated=faceSurface(P,J,jn,c.first,c.eyeY)
    const n=lite?12:24
    for(const start of [c.first,(c.first+J.length)/2]){
     for(let col=0;col<=n;col++){
      const a=3*(start+(col===n?6*n-5:6*col)),b=a+(col===n?3:15)
      for(const h of [.25,.5,.75]){
       const y=P[a+1]*(1-h)+P[b+1]*h,z=P[a+2]*(1-h)+P[b+2]*h
-      assert(z>front(P[a],y),f.n+' '+j+' '+k+' '+col)
+      assert(z>decorated(P[a],y),f.n+" "+j+" "+k+" "+col)
       checks++
      }
     }

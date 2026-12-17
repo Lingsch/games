@@ -1,3 +1,4 @@
+import {peoples,varyHeritage} from './heritage.js'
 import {varySkin} from './complexion.js'
 import {features,looks,applyLook,labels as regionNames,varyFace} from './features.js'
 import {forms,fields,clean,pigmentNames,moods,irisNames,shapeNames} from './creation.js'
@@ -28,7 +29,7 @@ export function studio(){
   const o=data(),f=model()
   let s=row('View','view',['Full body','Portrait'],+state.close)
    +row('Turn','turn',['Front','Left','Right','Back'],state.turn)
-   +row('Customize','tab',['Features','Face','Eyes','Build','Hair','Traits','Wings & ink','Calamity','Clothing','Accessories','Face details','Complexion'],state.tab)
+   +row('Customize','tab',['Features','Face','Eyes','Build','Hair','Traits','Wings & ink','Calamity','Clothing','Accessories','Face details','Complexion','Heritage'],state.tab)
   const control=k=>row(k==='trait'?f.label:labels[k],k,['−2','−1','Base','+1','+2'],o[k]+2)
   if(state.tab===0){
    if(f.models.length>1)s+=row('Model','variant',f.models.map(m=>m.n),f.models.findIndex(m=>m.f===o.variant))
@@ -40,6 +41,12 @@ export function studio(){
   if(state.tab===2)s+=row(f.n+' eye shape','cutEye',f.cuts.map(c=>c[0]),o.cutEye)+row('Iris','iris',irisNames,o.iris)+row('Pupil','pupil',shapeNames,o.pupil)+control('size')+control('spacing')+control('angle')
   if(state.tab===3)s+=control('height')+control('frame')+control('trait')+row('Posture','bearing',options.bearing,o.bearing)
   const choose=(k,label)=>row(label,k,options[k],o[k])
+  if(state.tab===12){
+   const [, , ,growths,motifs]=peoples[state.current]
+   s+=row(f.n+' facial details','growth',['Original',...growths.split('|')],o.growth)
+   s+=row('Surface pattern','mantlePattern',['Original',...motifs.split('|')],o.mantlePattern)
+   s+=choose('mark','Facial marking')+choose('markPigment','Detail pigment')+choose('markStrength','Pattern and marking strength')
+  }
   if(state.tab===11)s+=choose('years','Age')+choose('scar','Scars')+choose('specks','Freckles')+choose('finish','Skin texture')+(state.current===0?choose('whiskers','Facial hair')+choose('dye','Hair and beard dye'):'')
   if(state.tab===10){
    const names=regionNames(o.form)
@@ -58,7 +65,7 @@ export function studio(){
  function change(k,i){
   const o=data()
   if(k==='form'){state.current=i;state.chosen=true;state.classic=false;state.turn=0;state.close=false}
-  else if(k==='tab'){state.tab=i;state.close=[1,2,4,5,10,11].includes(i)}
+  else if(k==='tab'){state.tab=i;state.close=[1,2,4,5,10,11,12].includes(i)}
   else if(k==='turn')state.turn=i
   else if(k==='view')state.close=!!i
   else if(k==='classic')state.classic=!!i
@@ -69,7 +76,7 @@ export function studio(){
    const roll=n=>Math.floor(Math.random()*n)
    for(const f of fields)o[f]=roll(5)-2
    Object.assign(o,details({...o,...Object.fromEntries(['horns','crest','gills','antenna','wings'].map(k=>[k,0])),...vary(roll,state.current),bearing:roll(5),coat:roll(7),cloth:roll(10),border:roll(6),mantle:roll(5),belt:roll(6),badge:roll(6)}))
-   Object.assign(o,varyFace(roll),varySkin(roll,state.current))
+   Object.assign(o,varyFace(roll),varySkin(roll,state.current),varyHeritage(roll))
    o.cutEye=roll(4);o.mood=roll(4);o.iris=roll(9);o.pupil=roll(5)
   }else if(fields.includes(k))o[k]=i-2
   else if(Object.hasOwn(options,k))o[k]=i

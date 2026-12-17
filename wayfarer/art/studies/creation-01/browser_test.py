@@ -31,7 +31,7 @@ with sync_playwright() as pw:
  click('studio','form',11)
  p.wait_for_function("wf.G.player.model.creation?.form==='12-kobold'")
  click('next')
- steps = ([('tab',2),('cutEye',3),('size',4),('pupil',3),('iris',4),('turn',2),('tab',10),('look',2),('browShape',1),('noseShape',2),('mouthShape',3),('cheekShape',4),('tab',11),('years',4),('scar',1),('specks',2),('finish',3),('tab',1),('jaw',0),('mood',1)] +
+ steps = ([('tab',2),('cutEye',3),('size',4),('pupil',3),('iris',4),('turn',2),('tab',10),('look',2),('browShape',1),('noseShape',2),('mouthShape',3),('cheekShape',4),('tab',11),('years',4),('scar',1),('specks',2),('finish',3),('tab',12),('growth',3),('mantlePattern',2),('mark',5),('markPigment',4),('markStrength',1),('tab',1),('jaw',0),('mood',1)] +
  [('tab',5),('horns',3),('antenna',1),('gills',2),('tab',6),('tattoo',1),('wings',2),('tab',7),('ruin',3),('tab',3),('bearing',2),('tab',8),('coat',3),('cloth',2),('border',1),('tab',9),('mantle',3),('belt',4),('badge',1)])
  p.evaluate("""steps=>{for(const [k,i] of steps)document.querySelector('[data-a="studio"][data-k="'+k+'"][data-id="'+i+'"]').click()}""",steps)
  print(p.evaluate('wf.S.look.creation'),flush=True)
@@ -51,6 +51,7 @@ with sync_playwright() as pw:
  click('cont')
  p.wait_for_function("wf.G.player?.model.creation?.form==='12-kobold'")
  assert p.evaluate('[1,2,3,4].every((n,i)=>wf.S.look.creation[["browShape","noseShape","mouthShape","cheekShape"][i]]===n)')
+ assert p.evaluate('[3,2,5,4,1].every((n,i)=>wf.S.look.creation[["growth","mantlePattern","mark","markPigment","markStrength"][i]]===n)')
  assert p.evaluate('[4,1,2,3].every((n,i)=>wf.S.look.creation[["years","scar","specks","finish"][i]]===n)')
  assert p.evaluate('wf.S.look.creation.cutEye===3&&wf.S.look.creation.bearing===2&&wf.S.look.creation.coat===3&&wf.S.look.creation.belt===4&&wf.S.look.creation.iris===4&&wf.S.look.creation.ruin===3&&wf.S.look.creation.wings===2&&!window.wfErrors?.length')
  print('PASS new journey, customize, mobile width, save, reload',flush=True)
