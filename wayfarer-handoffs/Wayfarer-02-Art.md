@@ -1,5 +1,7 @@
 # Wayfarer | 02 • Art & Animation
 
+**December 17, 2026 CT.** Character Creator 9 is ready for Gameplay review at [286c4fb](https://github.com/Lingsch/games/commit/286c4fbaaf6daaa16f84dba6fc50c7c5d6253628). Inherited traits now warp through each calamity. See the [three-angle goblin comparison](https://github.com/Lingsch/games/blob/286c4fbaaf6daaa16f84dba6fc50c7c5d6253628/wayfarer/art/studies/creation-01/Calamity-09.jpg). Source and installer are in `wayfarer/art/studies/creation-01/`. Build 8 integrations take creation.js, heritage.js and adorn.js. Gameplay owns integration and release.
+
 ## Paste into the chat
 
 > This is Wayfarer 02 | Art & Animation in Jon’s Games. Use the GitHub connector for Lingsch/games. Read wayfarer-handoffs/Wayfarer-Start-Here.md and wayfarer-handoffs/Wayfarer-02-Art.md on the wayfarer-handoffs branch, then check current source and relevant handoffs. Before every batch read Wayfarer-Interactive-Object-Standards.md and its schema on wayfarer-handoffs. Apply v1 to all artwork, deliver measured placement manifests, preserve HD quality and gameplay, and flag legacy retrofit needs. Continue the Vale art queue. Publish art batches to wayfarer-art. Give Gameplay the exact commit and paths for integration. Gameplay owns game code and deployment. Skip standalone previews unless requested. Stay within this role and the current request. Before finishing, update only your handoff with verified changes, open questions and the next step. If GitHub is unavailable, use the attached copy and give me the update to save. End replies with the three project links.
@@ -168,5 +170,7 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-16 | Verified ebb319e on wayfarer-art. Build 5 covers 64 eye designs on 16 peoples. | Gameplay tests and integrates the cumulative installer. |
 | 2026-12-16 | Build 6 verified at 5437889 on wayfarer-art. Four independent facial controls and Far Lands variation. | Gameplay reviews and integrates the combined study. |
 | 2026-12-16 | Build 7 verified at 676b3d2 on wayfarer-art. Face fitting and Complexion. | Gameplay integrates the cumulative installer and tests animation and crowd performance. |
+
+| 2026-12-17 | Creator 9, 286c4fb. 192 mesh builds, 6,000 identity comparisons, Pip reviewed at three angles. | Gameplay verifies animation, equipment, crowd performance and release. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
