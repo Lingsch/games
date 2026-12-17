@@ -1,4 +1,13 @@
 # Wayfarer | 04 • Writing & Worldbuilding
+
+**December 17, 2026 CT · [Build 16.24](https://github.com/Lingsch/games/commit/516c4f5fe941b2b75ae74189141e55c195eedc57) is live on main and gh-pages.** [Writing source](https://github.com/Lingsch/games/commit/975abf9abbaf05367dff595d9a5e267bdc0e6c3c) contributed 140 indexed entries. The player can use the new graveyard and Choir replies, temple jam and tower conversations, the physical letter from Rose, the North Gate and Salt Cellar leads, the Gullwatch decision and local Salt Coast side quests. Existing live actor names were retained in dialogue. A player can defer the Admiral’s offer and an already-burning lamp can be reported, including in older saves. Regenerated the regional and world script exports.
+
+Only the IDs listed below were integrated in this release. Other indexed entries remain pending. H08 still has an open retest. Harry’s marked apple, the temporary registrar, Little Hollin’s family records and the other new investigation paths still need their physical clues, consent and evidence states or proposed actors before those conversations can work.
+
+- H04 · 002, 005, 009–014, 019
+- H07 · 001–003, 030–031, 040–044, 046, 054, 058, 060, 067–070, 104–108, 114–117, 124–126, 135–140, 156–158, 160, 162–166, 171, 178–179, 181–184, 187–188, 191, 194–195, 198, 201–202
+- S01 · 001–002, 004, 007–016, 020–021, 024, 037–039, 062–063, 075, 077, 080–085, 091–092, 094–095, 117, 119, 124–125, 135, 137, 143–144, 149, 151, 156–157, 159–161, 167, 169, 174–178, 183–184, 190–191, 193, 196–200, 203–208
+
 **Gameplay release update · December 17, 2026 CT.** [Build 16.23 at 6c37f89](https://github.com/Lingsch/games/commit/6c37f894c4ec0318298df24e844b60a8f89ad26c) is live. Dunstan now walks both market shift changes. Both placed ledger inscriptions survive reload, unlocking Tally’s desk leaves The Second Ledger unstarted, and taking the quest ledger advances it to stage 20 once. Use those evidence and acquisition states when mapping dialogue. The shared regional deadline is 30 elapsed days after the actual Vale fall. Preserve these conditions in player dialogue and avoid disclosing hidden deadlines. The Script Hub at 975abf9 records Halwick 07 and Saltmarrow 01 closed within their stated review coverage. Halwick 08’s 39-passage retest set stays in order, with 37 newly revised spans. Gameplay integration of selected scripts remains pending.
 
 
