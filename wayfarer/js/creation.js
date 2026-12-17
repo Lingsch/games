@@ -1,3 +1,4 @@
+import {fitHeadwear} from './headwear.js'
 import {decorate} from './heritage.js'
 import {paint,silver} from './complexion.js'
 import {faceSurface,fitLids,varrLip} from './faceSurface.js'
@@ -68,7 +69,7 @@ export function sockets(T){
   return {side,joint,x:(lo[0]+hi[0])/2,y:(lo[1]+hi[1])/2,z:hi[2],w:(hi[0]-lo[0])/2,h:(hi[1]-lo[1])/2,d:hi[2]-lo[2]}
  })
 }
-export function sculpt(T,o,lite,skin,originalHair){
+export function sculpt(T,o,lite,skin,originalHair,headwear,chest){
  const form=forms.find(f=>f.k===o.form),eyes=sockets(T),eyeY=(eyes[0].y+eyes[1].y)*.5
  const unit=eyes[1].h,features=new Set(),head=new Set(['head'])
  for(const n in T.joints){
@@ -112,6 +113,7 @@ export function sculpt(T,o,lite,skin,originalHair){
  for(const [n,j] of Object.entries(T.joints))joints[n]={...j,w:j.w.clone().set(...warp(n,j.w.x,j.w.y,j.w.z))}
  const shapeFace=fitFeatures(o,eyes[1])
  const pigment=pigments[o.tone]
+ let seatBase=Infinity
  const mouth=[]
  const P=[],N=[],C=[],J=[],cw=[],source=[]
  const add=(ji,x,y,z,nx,ny,nz,r,g,b,i)=>{
@@ -157,11 +159,14 @@ export function sculpt(T,o,lite,skin,originalHair){
     z+=unit*([0,.115,.125,.02,.035,.086][o.cheekShape]+(o.browShape?.025:0)+(form.part==='jaw'?.245:0))
    }else [x,y,z]=shapeFace(n,x,y,z)
   }
+  if(n==='pelvis')seatBase=Math.min(seatBase,y)
   P.push(...warp(n,x,y,z));N.push(nx/sx/len,ny/sy/len,nz/sz/len)
   C.push(r,g,b);J.push(ji);cw.push(T.cw[i]||0);source.push(i)
  }
  let lipColor
+ const coveredHair=headwear && !['crown','scarf'].includes(headwear.type) ? T.jn.indexOf('hair') : -1
  for(let i=0;i<T.J.length;i++){
+  if(i%3===0 && T.J[i]===coveredHair && T.J[i+1]===coveredHair && T.J[i+2]===coveredHair){i+=2;continue}
   if(o.form==='07-varr'&&i%3===0&&T.jn[T.J[i]]==='head'&&varrLip(T.P,i,eyeY)){
    lipColor??=Array.from(T.C.slice(3*i,3*i+3))
    i+=2
@@ -217,8 +222,20 @@ export function sculpt(T,o,lite,skin,originalHair){
   }
  }
  paint(o,{front,direct,C,faceY,skull,lite,skin,hair})
- dress(T,o,lite,add)
+ dress(T,o,lite,add,chest)
  adorn(T,o,eyes,lite,add)
+ if(headwear){
+  fitHeadwear(headwear,P,J,T.jn,ornament,faceY,unit,(a,b,c,col)=>{
+   const u=b.map((v,i)=>v-a[i]),v=c.map((x,i)=>x-a[i])
+   const n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]]
+   const length=Math.hypot(...n)
+   if(!length)return
+   for(const point of [a,b,c]){
+    P.push(...point);N.push(...n.map(x=>x/length));C.push(...col)
+    J.push(T.jn.indexOf('head'));cw.push(0);source.push(-1)
+   }
+  })
+ }
  const first=J.length
  for(const e of eyes){
   const begin=J.length
@@ -230,7 +247,7 @@ export function sculpt(T,o,lite,skin,originalHair){
  const scale=form.scale*(1+o.height*.037)
  return {...T,P:Float32Array.from(P),N:Float32Array.from(N),C:Float32Array.from(C),J:Uint8Array.from(J),cw:Float32Array.from(cw),joints,
    pid:Uint16Array.from(source,i=>T.pid[i]??0),vrole:Int8Array.from(source,i=>T.vrole[i]??-1),
-   creation:{bearing:o.bearing,hair:o.cut>1?hair:silver(originalHair,o.years),ornament,ruin:o.ruin,first,scale,mouth,headY:joints.head.w.y,eyeY:warp('head',0,eyeY,0)[1],unit,form:form.k,eyes,mood:o.mood}}
+   creation:{seatBase:Number.isFinite(seatBase)?seatBase:joints.pelvis.w.y-.1,bearing:o.bearing,hair:o.cut>1?hair:silver(originalHair,o.years),ornament,ruin:o.ruin,first,scale,mouth,headY:joints.head.w.y,eyeY:warp('head',0,eyeY,0)[1],unit,form:form.k,eyes,mood:o.mood}}
 }
 
 // Limit the animation update to the new eye geometry. Work in the rest frame so

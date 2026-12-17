@@ -577,6 +577,11 @@ function animEnt(e, dt) {
   else { const busy = e.ai.tgt || e.goal || e.ai.alertT > 0 || e.dead; st.talk = e.talking; st.work = busy ? null : e.pose?.act && e.pose.act !== 'sit' ? e.pose.act : e.work || null; st.sit = !busy && e.pose?.act === 'sit'; st.sleep = e.asleep && !e.dead; st.bedY = .52; st.graze = e.ai.graze && !e.ai.tgt; st.air = !!e.fly; st.aim = e.act?.name === 'shoot' ? 1 : 0; st.mood = e.yielded ? 'hurt' : e.ai.tgt ? 'angry' : null;
     st.look = m.kind !== 'human' || busy || e.asleep ? 0 : e.sees || e.talking ? lookAt(e, p, 7) : !st.work && !st.sit && e.an.speed < .1 ? glance(e) : 0;
     if ((st.work === 'sing' || st.work === 'fiddle') && Math.random() < dt * 1.5 && dist(e, p) < 40) { V.note(e.x, e.y + 2, e.z); if (Math.random() < .3) X.sfx?.(st.work === 'fiddle' ? 'fiddle' : 'sing'); } }
+  if (e === p && m.creation) {
+    const mount = p.ride?.model;
+    st.mountSurface = mount?.kind === 'quad' ? (mount.body.position.y + .96 * mount.d.g) * mount.root.scale.y : null;
+    st.seatSurface = p.seat ? p.seat.y - p.y + (p.seat.name === 'Stool' ? .48 : p.seat.name === 'Bench' ? .50 : .49) : null;
+  }
   if (m.kind === 'human') animate(m, dt, st); else animateBeast(m, dt, st);
   m.root.position.set(e.x, e.y + (e.fly ? 2.4 : 0), e.z); m.root.rotation.y = e.yaw;
   if (e.flashT > 0) { e.flashT -= dt; flash(m, e.flashT > 0 ? .75 : 0); } e.hurt = Math.max(0, e.hurt - dt * 3.5);
@@ -639,9 +644,8 @@ export function update(dt) {
   X.hud?.(dt);
 }
 export const render = () => {
-  // Hide the local avatar only for the targeting frame. Preserve camera aim
-  // and restore visibility even if the renderer aborts.
-  const root = clearCloseView() && G.player?.model.root;
+  // Keep the target visible in a close shot, then restore the actor for the next frame.
+  const root = (clearCloseView() || (G.menu === 'talk' && hideTalkListener)) && G.player?.model.root;
   const visible = root && root.visible;
   if (root) root.visible = false;
   try { G.renderer.render(G.scene, G.cam); }
@@ -649,10 +653,54 @@ export const render = () => {
   if (G.snap) { const f = G.snap; G.snap = null; f(); } };      // the picture box takes its picture straight after a frame is drawn
 const _ne1 = new THREE.Color(.82, .95, 1), _ne2 = new THREE.Color(.5, .62, .78);
 // a view over your shoulder for talking, so both of you are in frame (the world is paused while you talk)
+let hideTalkListener = false;
 export function talkCam(e) {
-  const p = G.player, c = G.cell, cam = G.cam, dx = e.x - p.x, dz = e.z - p.z, d = Math.hypot(dx, dz) || 1, ux = dx / d, uz = dz / d, h = p.model.L.h, back = Math.max(1.2, 2.3 - d * .35);
-  for (const s of [1, -1]) { const x = p.x - ux * back - uz * 1.6 * s, z = p.z - uz * back + ux * 1.6 * s; if (c.outdoor && c.col.blocked(p.x, p.z, x, z)) continue;
-    cam.position.set(x, Math.max(p.y + 1.8 * h, c.outdoor ? c.hgt(x, z) + .6 : 0), z); cam.lookAt(e.x + uz * .5 * s, e.y + (e.h || 1.7) * .6, e.z - ux * .5 * s); U.uCamPos.value.copy(cam.position); charLight(cam); return; }
+  hideTalkListener = false;
+  const p = G.player, c = G.cell, cam = G.cam, dx = e.x - p.x, dz = e.z - p.z;
+  const distance = Math.hypot(dx, dz), ux = distance > .001 ? dx / distance : Math.sin(p.yaw), uz = distance > .001 ? dz / distance : Math.cos(p.yaw);
+  const eyePoint = actor => {
+    const m = actor.model, sculpt = m.creation;
+    if (sculpt) return m.B.head.localToWorld(new THREE.Vector3(0, sculpt.eyeY - sculpt.headY, sculpt.eyes[0].z));
+    if (m.B?.head && m.kind === 'human') return m.B.head.localToWorld(new THREE.Vector3(0, .20, .17));
+    return new THREE.Vector3(actor.x, actor.y + (actor.h || 1.7) * .84, actor.z);
+  };
+  const listener = eyePoint(p), speaker = eyePoint(e), aimY = listener.y * .3 + speaker.y * .7;
+  const back = Math.max(1.35, 2.3 - distance * .35, Math.abs(listener.y - speaker.y) * .8);
+  const side = 1.6 + Math.min(.95, Math.abs(listener.y - speaker.y)) + (p.model.Lk?.creation?.wings ? .4 : 0) + Math.max(0, 1 - cam.aspect) * distance;
+  const skin = p.model.root.userData.skin, ray = new THREE.Raycaster();
+  p.model.root.updateWorldMatrix(true, true);
+  skin?.skeleton.update();
+  const position = new THREE.Vector3(), direction = new THREE.Vector3();
+  let fallback;
+  // A broad crest, a wing or a tall rider can fill an over-the-shoulder shot.
+  // Try oblique views and check a small area around the speaker's face.
+  chooseView: for (const offset of [back, 0, -.4 * distance]) for (const sign of [1, -1]) {
+    const x = p.x - ux * offset - uz * side * sign, z = p.z - uz * offset + ux * side * sign;
+    if (c.col.blocked(p.x, p.z, x, z)) continue;
+    position.set(x, Math.max(listener.y + .18, aimY + .18, c.outdoor ? c.hgt(x, z) + .6 : 0), z);
+    fallback ??= position.clone();
+    if (skin && [-.12, 0, .12].some(across => {
+      direction.copy(speaker);
+      direction.x += uz * across; direction.z -= ux * across;
+      direction.sub(position); ray.far = direction.length() - .08;
+      ray.set(position, direction.normalize());
+      return ray.intersectObject(skin, false).length > 0;
+    })) continue;
+    fallback = null;
+    break chooseView;
+  }
+  if (fallback) { position.copy(fallback); hideTalkListener = true; }
+  if (position.lengthSq() === 0) {
+    // Both sides meet a wall. The player's own eye line is already inside the room.
+    cam.position.copy(listener);
+    cam.lookAt(speaker);
+    hideTalkListener = true;
+  } else {
+    cam.position.copy(position);
+    cam.lookAt(p.x + dx * .64, aimY - .22, p.z + dz * .64);
+  }
+  U.uCamPos.value.copy(cam.position);
+  charLight(cam);
 }
 // while a panel is open the world holds still, but people go on breathing, blinking and talking
 export function pausedFrame(dt) { if (!G.player || !G.cell) return; G.time += dt; U.uTime.value += dt; for (const e of G.ents) if (!e.far && !e.gone) animEnt(e, dt); G.fx.update(dt); }

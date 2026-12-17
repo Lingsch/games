@@ -6191,7 +6191,10 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `mylife·cb5179`: You look at the sky like a herder does, before you look at anything else.
 - `mylife·5b22d0`: You carry yourself like someone who has killed something bigger than a wolf.
 
-### news.js (231 lines)
+### news.js (234 lines)
+- `news·f16e40`: Characters in play
+- `news·430aa4`: Headwear now fits the sculpted head on all sixteen visual ancestries. Mounts, stools, chairs and benches use the character’s seated height.
+- `news·3faa11`: The conversation camera frames the speaker’s face and checks whether the player’s headgear, crest or wings block the view.
 - `news·1d3226`: Follow the baskets
 - `news·6b3595`: Ask what happened to the missing apples in Halwick. Talk to the people who handled the baskets and compare their accounts before telling Harry what you found.
 - `news·62319f`: Harry’s marked apple

@@ -11,12 +11,14 @@ export const wardrobe={
 const fabric=[0x216054,0x922e39,0x325197,0xd58726,0x693e79,0xead8b5,0x475467,0x197e92,0xb76040,0x332e39]
 const trim=[0xe8ae4d,0x9cabb5,0xffebc6,0x63331f,0x302e37,0xc26a45]
 const color=c=>[(c>>16)/255,((c>>8)&255)/255,(c&255)/255]
-export function dress(T,o,lite,add){
- if(!(o.coat||o.mantle||o.belt||o.badge))return
+export function dress(T,o,lite,add,chest){
+ const heavy=chest?.cls==='heavy', light=chest?.cls==='light'
+ const c=heavy?6:light?5:o.coat
+ if(!(c||o.mantle||o.belt||o.badge))return
  const J=T.joints,sp=T.jn.indexOf('spine'),hip=J.pelvis.w.y,h=J.armL.w.y-hip,w=Math.abs(J.armL.w.x)
  let depth=w*.68
  for(let i=0;i<T.J.length;i++)if(T.J[i]===sp&&T.P[3*i+1]<hip+h*1.02)depth=Math.max(depth,T.P[3*i+2])
- const d=depth*1.035,cloth=fabric[o.cloth],edge=trim[o.border],leather=0x593323
+ const d=depth*1.035,cloth=(heavy||light)?chest.col:fabric[o.cloth],edge=trim[o.border],leather=0x593323
  const point=(x,y,z)=>new V(x*w,hip+y*h,z*d)
  function tri(a,b,c,col,shade=1){
   const n=b.clone().sub(a).cross(c.clone().sub(a)).normalize()
@@ -40,7 +42,6 @@ export function dress(T,o,lite,add){
   const ring=i=>{const t=2*Math.PI*i/n,k=r*(star&&i%2?.48:1);return point(x+Math.sin(t)*k,y+Math.cos(t)*k*w/h,z)}
   for(let i=0;i<n;i++)tri(ring(i+1),ring(i),point(x,y,z+r*.43),col,i%2?.83:1)
  }
- const c=o.coat
  if(c){
   const hem=[0,-.08,.04,.03,-.16,.08,.03][c]
   band(hem,.32,1.09,1.015,cloth)

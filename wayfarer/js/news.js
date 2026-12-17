@@ -2,6 +2,7 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ["Build 16.27", "Characters in play", ["Headwear now fits the sculpted head on all sixteen visual ancestries. Mounts, stools, chairs and benches use the character’s seated height.", "The conversation camera frames the speaker’s face and checks whether the player’s headgear, crest or wings block the view."]],
   ["Build 16.26", "Follow the baskets", ["Ask what happened to the missing apples in Halwick. Talk to the people who handled the baskets and compare their accounts before telling Harry what you found."]],
   ["Build 16.25", "Harry’s marked apple", ["Look closely at the red apples in Odda’s shop. Turn the marked fruit toward the light to read the name around its stalk. You can ask Odda about it with the apple still on the counter.", "If the shop apple is already gone, Odda can still give you a lead."]],
   ['Build 16.24', 'Character creation and new conversations', [
