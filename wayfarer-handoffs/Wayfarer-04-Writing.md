@@ -6,6 +6,10 @@
 
 ## Current status
 
+December 17, 2026 CT. [Verified Script Hub 975abf9](https://github.com/Lingsch/games/tree/975abf9abbaf05367dff595d9a5e267bdc0e6c3c/wayfarer-script). H08 Retest 02 scored 96% AI on 39 replacements. H08-048 and H08-049 preserved. Revised 37 spans and retained all 39 in Halwick_08_Retest_03_Complete.docx, 988 words. Keep this set together. Awaiting report. Gameplay integration remains separate.
+
+### Earlier results
+
 December 17, 2026 CT. [Verified Script Hub 4b971ea](https://github.com/Lingsch/games/tree/4b971ea214b41ae7854e545de831e2068f6129bd/wayfarer-script). S01 closed with all 86 passages in the tested document rated human. H08 received 96% AI on its 41 replacements alone. Kept H08-131 and H08-134 intact and revised 39 flagged spans. Next review file Halwick_08_Retest_02_Changes_Only.docx contains 1,371 words. Earlier PDF coverage limits still apply. Gameplay integration pending.
 
 ### December 16 results
@@ -1113,5 +1117,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-16 | Verified f577399. Matched reported text and revised 308 passages. | Writing to review changes-only retests. Gameplay integration pending. |
 | 2026-12-16 | Verified fc89783. Updated 63 passages after retesting. | H07 closed. Writing reviews H08 and S01 next. |
 | 2026-12-17 | S01 closed and H08 revised at 4b971ea. | Await H08 retest. |
+| 2026-12-17 | H08 third retest file verified against 975abf9. | Keep 39 passages together. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
