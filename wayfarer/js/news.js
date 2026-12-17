@@ -2,6 +2,11 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 16.23', 'Windows, market rounds and the Vale clock', [
+    'On touch, tap Aim, then tap an object to select it. Tap the action prompt to use it or Inspect to look closer. Nearby detailed models are available on Low sharpness with HD models enabled.',
+    'Dunstan now walks between his fruit, fish and spice stalls without disappearing during a shift change.',
+    'Finishing a major Vale storyline now preserves its full seven-day countdown even late in a run.'
+  ]],
   ['Build 16.22', 'Fish, spices and orchard fruit', [
     'Find Dunstan at the northeast apple stall from 8 to noon, northwest fish stall from noon to 3 and southeast spice stall from 3 to 6. Hold Z and press E to buy a piece of stock. Sneaking makes it theft.'
   ]],

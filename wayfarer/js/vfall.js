@@ -21,6 +21,8 @@ import { enterDungeon } from './seadungeons.js';
 import { MOBS } from './data.js';
 import { gradeOf, brokeN as lineBroke } from './lines.js';
 
+import { DAYS as REGIONAL_DAYS, resolveRegionalDeadline } from './lands.js';
+
 const { st, flag, setFlag, set, give, has, QD } = Q;
 const hashS = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; };
 const VF = () => S.world.vfall || (S.world.vfall = { ends: [] });
@@ -30,7 +32,7 @@ const done = id => st(id) >= 99;
 const EW = () => S.world.east || {};
 const DIRS = ['north', 'west', 'south', 'east'];
 export const DAYS = 7;
-export const LAST = 37;      // Build 15.7 (Rod): 37 days after you start, the mage's tower goes, whatever you have or have not done
+export const LAST = 37;      // Fallback when no completed line has started the seven-day clock.
 
 // ---------- the four lines ----------
 // ended: has the line been brought to an end. grade: how it ended, as 'well' | 'scarred' | 'fell'.
@@ -209,6 +211,7 @@ function story(line, f, sc) { const F = FALLS[line];
 function fall() { const v = VF(), line = doomed(), ex = exitLine(), exit = LINES[ex].exit, f = shape(line), seed = String(v.seed || 1);
   const sc = scatter(line, f.sev, seed), lost = endQuests();
   v.fall = { day: dayOf(), line, exit, exitLine: ex, sev: f.sev, mods: f.mods.map(m => m.t), tags: f.mods.map(m => m.from + (m.s < 0 ? '-' : '+')), dead: sc.dead, moved: sc.moved, wrong: sc.lost, lostQuests: lost };
+  v.regionalDue = v.fall.day + REGIONAL_DAYS;
   setFlag('valeFell', line);
   for (const e of G.ents.slice()) if (e.t === 'npc' && e.key && (sc.dead.includes(e.key) || sc.moved[e.key])) Gm.removeEnt(e);
   const inVale = X.playerLand?.() === 'vale', text = story(line, f, sc), ends = v.ends.some(e => !e.after), EX = ends ? EXIT : EXIT_LATE;
@@ -257,9 +260,19 @@ function thread(dt) { if ((tV -= dt) > 0 || !S.world) return; tV = 1.5; const v 
 { const t0 = X.questTick; X.questTick = dt => { t0?.(dt); try { thread(dt); } catch (e) {} }; }
 
 // ---------- ticking ----------
-function tick(dt) { if (!S.world || !fallOn()) return; const v = VF(); if (v.fall) return ruin(dt); if (v.start == null) v.start = dayOf(); checkEnds();
+function tick(dt) {
+  if (!S.world || !fallOn()) return;
+  const v = VF();
+  if (v.fall) {
+    // Old saves already record the day the player actually experienced the fall.
+    v.regionalDue ??= v.fall.day + REGIONAL_DAYS;
+    if (v.regionalWaveDay == null && dayOf() >= v.regionalDue) resolveRegionalDeadline(v);
+    return ruin(dt);
+  }
+  v.start ??= 1; // The starting calendar day is day one.
+  checkEnds();
   const last = lastDay(); if (!v.due && dayOf() >= last) { v.due = last; v.seed = hashS(String(S.seed || 1) + 'tower' + last); }
-  if (!v.due || dayOf() < Math.min(v.due, last) || G.menu || G.player?.dead) return;
+  if (!v.due || dayOf() < v.due || G.menu || G.player?.dead) return;
   const land = X.playerLand?.(); if (land === 'vale' && G.cell?.id !== 'vale') return;      // in a Vale house or dungeon: it waits for you to come out
   fall(); }
 { const t0 = X.questTick; X.questTick = dt => { t0?.(dt); tick(dt); }; }

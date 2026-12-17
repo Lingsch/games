@@ -151,7 +151,7 @@ function beastTalk(e) { const st = e.btalk || (e.btalk = {}); e.yaw = Math.atan2
   const c = card({ title: `Speak to the ${lowN(e)}`, cls: 'sm', body: `<p class="say">The ${lowN(e)} is ${MOOD_B(e)}. Your Tongues is ${Math.round(R.sk('tongues'))}.</p><div class="rows">${NAMES.map(([k, t, d]) => `<div class="row ${st[k] ? 'off' : ''}" data-a="go" data-id="${k}"><span class="n">${t}<small>${st[k] ? 'already tried' : d}</small></span><span class="v">${chance(e, k)}%</span></div>`).join('')}</div>`, foot: '<button data-a="close">Leave it be</button>' });
   bind(c, { go: d => { const k = d.id; if (st[k]) return; st[k] = 1; const ok = Math.random() * 100 < chance(e, k); let line;
     if (k === 'seen') line = ok ? seen(e) : pick(SAYB.seen.no);
-    else { line = pick(SAYB[k][ok ? 'ok' : 'no']); if (ok) { e.calmUntil = G.time + 180; if (e.ai) { e.ai.tgt = null; e.ai.alertT = 0; } e.hostilePC = false; if (k === 'go') e.leaveT = G.time + 2.5; } else if (e.ai && k !== 'seen') { e.ai.tgt = G.player; e.ai.alertT = 6; } }
+    else { line = pick(SAYB[k][ok ? 'ok' : 'no']); if (ok) { e.calmUntil = G.time + 180; if (e.ai) { e.ai.tgt = null; e.ai.alertT = 0; } e.hostilePC = false; if (k === 'go') e.dismissBeastAt = G.time + 2.5; } else if (e.ai && k !== 'seen') { e.ai.tgt = G.player; e.ai.alertT = 6; } }
     R.gain('tongues', ok ? 5 : 2); close(); X.toast?.(line, ok ? 'skill' : 'warn', 'beast');
     } });
   open(c, { name: 'beast' }); }
@@ -159,4 +159,4 @@ function beastTalk(e) { const st = e.btalk || (e.btalk = {}); e.yaw = Math.atan2
 { const h0 = X.hail; X.hail = e => beastOK(e) && !(c0n(e)) ? beastTalk(e) : h0?.(e); }
 const c0n = e => !!e.def?.undead;
 { const l0 = X.leaveBe; X.leaveBe = a => ((a.calmUntil || 0) > G.time) || (l0 ? l0(a) : false); }
-{ const t0 = X.questTick; X.questTick = dt => { t0?.(dt); for (const e of G.ents) if (e.leaveT && G.time > e.leaveT && !e.dead) { e.leaveT = 0; X.removeBeast?.(e) || import('./game.js').then(Gm => Gm.removeEnt(e)); } }; }
+{ const t0 = X.questTick; X.questTick = dt => { t0?.(dt); for (const e of G.ents) if (e.dismissBeastAt && G.time > e.dismissBeastAt && !e.dead) { e.dismissBeastAt = 0; X.removeBeast?.(e) || import('./game.js').then(Gm => Gm.removeEnt(e)); } }; }

@@ -31,7 +31,7 @@ const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
 
 // how far each kind reaches, by the Sharpness setting (low, medium, high); phones get the medium step a little shorter
 const REACH = () => { const q = G.quality ?? 1, t = G.touch;
-  return { hd: [0, t ? 30 : 45, t ? 55 : 80][q], hdMax: [0, t ? 4 : 8, t ? 7 : 14][q], d: [170, 240, 320][q], p: [50, t ? 65 : 85, 115][q] }; };
+  return { hd: [10, t ? 30 : 45, t ? 55 : 80][q], hdMax: [1, t ? 4 : 8, t ? 7 : 14][q], d: [170, 240, 320][q], p: [50, t ? 65 : 85, 115][q] }; };
 
 // ---------- files: one load per file, shared by everything that uses it ----------
 const FILES = new Map();      // url -> { st, tpl, users, idle, err }

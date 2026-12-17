@@ -102,7 +102,7 @@ X.throne = () => {
   X.toast?.('He waits. He is very good at waiting.'); return true; };
 on('kill', e => { if (e.mk === 'gravelord' && e.betrayed) { set('dark1', 100); S.world.saltTitle = 'Lord of the Drowned'; R.journal('I struck the Gravelord down from his own throne. His power is mine. Saltmarrow lives, and is afraid of me.'); } });
 // ---------- the Necropolis of Salt, and the thirty days ----------
-X.leftForWest = () => { if (!S.world.westDay && !flag('gravelordDead')) S.world.westDay = dayOf(); };
+X.leftForWest = () => { if (!S.world.fallOn && !S.world.westDay && !flag('gravelordDead')) S.world.westDay = dayOf(); };
 const SALTFOLK = ['admiral', 'rose', 'tolland', 'prentice', 'brina', 'tamsin', 'gorm', 'oona', 'cobb', 'merrin', 'dunstan', 'peg', 'sn1', 'sn2', 'sn3', 'sn4', 'wright', 'rook', 'sable', 'tolly', 'ness', 'pruitt', 'hesk'];
 { const w0 = X.whereOver; X.whereOver = (n, h) => flag('necropolis') && SALTFOLK.includes(n.id) && !(S.followers || []).includes(n.id) ? { gone: true } : w0?.(n, h) ?? null; }
 let necro = null;
@@ -110,7 +110,7 @@ function necroSync() { const c = G.cells.vale; if (!c || !flag('necropolis') || 
   const g = new GB(); for (const [x, z] of [[-14, 0], [14, 0], [0, 14], [0, -20], [-26, -30], [26, -30]]) { g.push(SALT.x + x, 3.2, SALT.z + z, 0); g.cyl(.5, .7, 3, 6, { p: [0, 1.5, 0], col: [0x2a2a36, 0x4a4a56] }); g.ico(.5, 0, { p: [0, 3.4, 0], col: 0x7affc8, glow: 1 }); g.pop(); }
   c.group.add(g.mesh(M.world)); }
 let necroT = 0;
-function necroTick(dt) { if ((necroT -= dt) > 0) return; necroT = 2; if (!flag('necropolis') && S.world.westDay && dayOf() - S.world.westDay > 30 && !flag('gravelordDead')) { setFlag('necropolis'); X.toast?.('Word comes from the north: Saltmarrow has fallen. They call it the Necropolis of Salt now.', 'warn'); }
+function necroTick(dt) { if ((necroT -= dt) > 0) return; necroT = 2; if (!S.world.fallOn && !flag('necropolis') && S.world.westDay && dayOf() - S.world.westDay > 30 && !flag('gravelordDead')) { setFlag('necropolis'); X.toast?.('Word comes from the north: Saltmarrow has fallen. They call it the Necropolis of Salt now.', 'warn'); }
   necroSync(); const p = G.player; if (!flag('necropolis') || S.world.darkEnd === 'heir' || G.cell?.id !== 'vale' || Math.hypot(p.x - SALT.x, p.z - SALT.z) > 70) return;
   if (G.ents.filter(e => e.t === 'mob' && !e.dead && (e.mk === 'drowned' || e.mk === 'ghostcrew') && Math.hypot(e.x - SALT.x, e.z - SALT.z) < 70).length < 6) { const a = Math.random() * Math.PI * 2, q = Gm.safeSpot(SALT.x + Math.sin(a) * 30, SALT.z + Math.cos(a) * 30), m = Gm.spawnMob(Math.random() < .5 ? 'drowned' : 'ghostcrew', q.x, q.z, {}); m.hostilePC = true; } }
 function tick(dt) { if (!S.world || !G.player) return; duelTick(dt); battleTick(dt); placeVoice(); voiceSync(); necroTick(dt); }
