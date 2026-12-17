@@ -1,3 +1,4 @@
+import {studio} from './studio.js';
 import { stockOnDisplay, transferDisplay } from './objects.js';
 // Wayfarer: every panel. Title and making a character, the pack, magic, skills, journal and map, talk and trade,
 // training, chests and pockets, locks, beds, the five crafts, the Watch.
@@ -14,7 +15,7 @@ const mapImgs = {}; const mapFrame = () => { const q = (G.cell?.outdoor ? G.play
 import { tagMark, books } from './inscriptions.js';
 import { BUILDINGS } from './places.js';
 
-const VERSION = 'Build 16.23';
+const VERSION = 'Build 16.24';
 const SCH = { blast: 'Blasting', touch: 'Touch', shaping: 'Shaping', druid: 'Druidry', necro: 'Necromancy', lamp: 'Lamplight', illusion: 'Illusion', binding: 'Binding', alter: 'Alteration', conj: 'Conjuration', myst: 'Mysticism' }, SCH_IC = { blast: 'flame', touch: 'hand', shaping: 'rune', druid: 'paw', necro: 'skull', lamp: 'sun', illusion: 'eye', binding: 'knot', alter: 'alter', conj: 'conj', myst: 'myst' };
 const keepScroll = (c, fn) => { const b = c.querySelector('.body'), t = b ? b.scrollTop : 0; fn(); const nb = $('modal').querySelector('.body'); if (nb) nb.scrollTop = t; };
 const row = (ic, name, right, o = {}) => `<div class="row ${o.sel ? 'sel' : ''} ${o.off ? 'off' : ''}" data-a="${o.a || 'sel'}" data-id="${o.id ?? ''}" data-k="${o.k ?? ''}">${icon(ic, o.col ? `color:${o.col}` : '')}<span class="n">${esc(name)}${o.tags || ''}${o.sub ? `<small>${o.sub}</small>` : ''}</span><span class="v">${right || ''}</span></div>`;
@@ -33,14 +34,15 @@ const LEGC = [0x6a5a48, 0x4a5a6a, 0x3b3b46, 0x7a4a2a, 0x556b3a, 0x8a3030, 0x2f4f
 const IRIS = ['#3d7a3a', '#2f6fb0', '#6a4a2a', '#3f8f8f', '#7a5a9a', '#2e2a28', '#d9a020', '#b8c8d8'], TOPC = [0x3f9a4a, 0x2f7fc0, 0xc84a3a, 0xd9a441, 0x7a4fa0, 0xe07a30, 0x3a9a9a, 0xe8e0c8];
 const USEVERB = { waterskin: 'Drink', glider: 'Open it and jump', stick: 'Throw it', barrel: 'Get under it', camp: 'Make camp here', throw: 'Throw it', reed: 'Blow it', spyglass: 'Look through it', squib: 'Light it', busk: 'Play', crowseed: 'Scatter it', stone: 'Throw one', pocketstone: 'Use it' }, WORLDUSE = new Set(['hook', 'glider', 'stick', 'barrel', 'camp', 'throw', 'reed', 'spyglass', 'squib']);
 function creation() {
-  const cr = { step: 0, people: 'human', female: false, face: 0, skin: 0, hair: 0, style: 2, beard: 0, iris: 0, top: 0, legs: 0, horn: 0, crest: 0, ember: 0, marks: 0, calling: 'sellsword', maj: [], name: '', seed: '', wsize: 'medium' }, leave = () => { G.creator = false; close(); $('modal').style.placeItems = ''; };
-  const look = () => ({ seed: 'face' + cr.face, female: cr.female, skin: SKIN[cr.people][cr.skin % SKIN[cr.people].length], hair: HAIR[cr.hair % HAIR.length], hairStyle: cr.people === 'grael' ? 0 : cr.style, beard: cr.female || cr.people !== 'human' ? 0 : cr.beard, iris: IRIS[cr.iris], top: TOPC[cr.top], old: false, hat: null, outfit: 'tunic', horns: HORNS[cr.horn % HORNS.length], crest: cr.crest, ember: cr.people === 'grael' ? EMBER[cr.ember % EMBER.length] : null, marks: cr.people === 'sallow' ? cr.marks : 0, legs: LEGC[cr.legs], boots: 0x4a3020 });
+  const portrait=studio();G.portrait=portrait.state
+  const cr = { humanSkin:0,step: 0, people: 'human', female: false, face: 0, skin: 0, hair: 0, style: 2, beard: 0, iris: 0, top: 0, legs: 0, horn: 0, crest: 0, ember: 0, marks: 0, calling: 'sellsword', maj: [], name: '', seed: '', wsize: 'medium' }, leave = () => { G.portrait=null; G.creator = false; close(); $('modal').style.placeItems = ''; };
+  const look = () => ({ creation:portrait.save(), seed: 'face' + cr.face, female: cr.female, skin: portrait.save()?.form==='01-courier'?SKIN.human[cr.humanSkin]:SKIN[cr.people][cr.skin % SKIN[cr.people].length], hair: HAIR[cr.hair % HAIR.length], hairStyle: cr.people === 'grael' ? 0 : cr.style, beard: portrait.save()?.form==='01-courier'?cr.beard:cr.female || cr.people !== 'human' ? 0 : cr.beard, iris: IRIS[cr.iris], top: TOPC[cr.top], old: false, hat: null, outfit: 'tunic', horns: HORNS[cr.horn % HORNS.length], crest: cr.crest, ember: cr.people === 'grael' ? EMBER[cr.ember % EMBER.length] : null, marks: cr.people === 'sallow' ? cr.marks : 0, legs: LEGC[cr.legs], boots: 0x4a3020 });
   const apply = kit => { if (kit) R.newGame({ name: 'Wayfarer', people: cr.people, calling: cr.calling, maj: cr.calling === 'custom' ? ['blade', 'sneak', 'speech', 'athletics', 'forage'] : null, look: look() }); S.people = cr.people; S.look = look(); X.regear(); };
   R.newGame({ name: 'Wayfarer', people: 'human', calling: 'sellsword', look: look() }); Gm.startGame(); G.creator = true; showHud(false);
   const sw = (list, key, fmt) => `<div class="sw">${list.map((c, i) => `<i class="${cr[key] === i ? 'sel' : ''}" style="background:${fmt(c)}" data-a="set" data-k="${key}" data-id="${i}"></i>`).join('')}</div>`, hex = c => '#' + c.toString(16).padStart(6, '0');
   const chips = (n, key, names) => `<div class="chips">${Array.from({ length: n }, (_, i) => `<button class="${cr[key] === i ? 'on' : ''}" data-a="set" data-k="${key}" data-id="${i}">${names ? names[i] : i + 1}</button>`).join('')}</div>`;
   const draw = () => { let b = '', ttl = ['Who are your people?', 'What do you look like?', 'What have you been doing?', 'And your name?'][cr.step];
-    if (cr.step === 0) b = `<div class="grid4" style="grid-template-columns:1fr">${Object.entries(PEOPLES).map(([k, p]) => `<div class="pick ${cr.people === k ? 'sel' : ''}" data-a="set" data-k="people" data-id="${k}"><h3>${p.n}</h3><p>${p.d}</p><p>${Object.entries(p.sk).map(([s, v]) => `${SKILLS[s].n} ${v > 0 ? '+' : ''}${v}`).join(' · ')}</p><p><b>${p.power.n}.</b> ${p.power.d}</p>${X.peopleTraits?.(k) || ''}</div>`).join('')}</div>`;
+    if (cr.step === 0) b = portrait.raceList()+`<div class="grid4" style="grid-template-columns:1fr">${Object.entries(PEOPLES).map(([k, p]) => `<div class="pick ${cr.people === k ? 'sel' : ''}" data-a="set" data-k="people" data-id="${k}"><h3>${p.n}</h3><p>${p.d}</p><p>${Object.entries(p.sk).map(([s, v]) => `${SKILLS[s].n} ${v > 0 ? '+' : ''}${v}`).join(' · ')}</p><p><b>${p.power.n}.</b> ${p.power.d}</p>${X.peopleTraits?.(k) || ''}</div>`).join('')}</div>`;
     else if (cr.step === 1) b = `<p class="dim">Build</p><div class="chips"><button class="${cr.female ? '' : 'on'}" data-a="set" data-k="female" data-id="0">Broad</button><button class="${cr.female ? 'on' : ''}" data-a="set" data-k="female" data-id="1">Slight</button></div>
       <p class="dim">Face</p><div class="chips">${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => `<button class="${cr.face === i ? 'on' : ''}" data-a="set" data-k="face" data-id="${i}">${i + 1}</button>`).join('')}</div>
       <p class="dim">${{ human: 'Skin', varr: 'Fur', grael: 'Stone', sallow: 'Skin' }[cr.people]}</p>${sw(SKIN[cr.people], 'skin', hex)}
@@ -53,8 +55,25 @@ function creation() {
       <div class="pick ${cr.calling === 'custom' ? 'sel' : ''}" data-a="set" data-k="calling" data-id="custom"><h3>Your own way</h3><p>Choose your skills, your favoured attributes, and strengths paid for with weaknesses.</p></div></div>
       ${cr.calling === 'custom' ? `<p class="dim" style="margin-top:8px">Five skills (${cr.maj.length} of 5)</p><div class="chips">${SKILL_KEYS.map(k => `<button class="${cr.maj.includes(k) ? 'on' : ''}" data-a="maj" data-id="${k}">${SKILLS[k].n}</button>`).join('')}</div>${X.customClassHtml?.(cr) || ''}` : ''}${cr.calling !== 'custom' && X.callingTraits?.(cr.calling) || ''}<p class="dim" style="margin-top:8px">Your five start at 25 and rise faster. Everything else starts near 5. Anything can be learned by doing it.</p>`;
     else b = `<div style="display:flex;gap:6px;align-items:center"><input type="text" id="crName" maxlength="18" placeholder="A name" value="${esc(cr.name)}" style="flex:1"><button type="button" id="crRandName">Random name</button></div><p class="dim" style="margin-top:10px">${PEOPLES[cr.people].n} · ${cr.calling === 'custom' ? 'your own way' : CALLINGS[cr.calling].n}. You came up the Kingsroad to Halwick with thirty coin and no particular plans.</p>${X.newWorldHtml?.(cr) || ''}`;
+    if(cr.step===1){
+      ttl=portrait.state.classic?'Classic appearance':portrait.name()
+      const human=groupHuman()
+      function groupHuman(){
+        return '<p class="dim">Skin</p>'+sw(SKIN.human,'humanSkin',hex)+'<p class="dim">Hair</p>'+chips(11,'style')+sw(HAIR,'hair',hex)+'<p class="dim">Beard</p>'+chips(3,'beard',['None','Moustache','Full'])+'<p class="dim">Tunic</p>'+sw(TOPC,'top',hex)+'<p class="dim">Trousers</p>'+sw(LEGC,'legs',hex)
+      }
+      b=portrait.mode()+(portrait.state.classic?b:portrait.page(human))
+    }
+    if(cr.step===3&&portrait.save())b+='<p class="dim">Appearance · '+portrait.name()+'</p>'
     const c = card({ title: ttl, body: b, noX: true, cls: 'sm', foot: `${cr.step ? '<button data-a="back">Back</button>' : '<button data-a="quit">Cancel</button>'}<button class="pri" data-a="next" ${cr.step === 2 && cr.calling === 'custom' && !(X.customClassOk ? X.customClassOk(cr) : cr.maj.length === 5) ? 'disabled' : ''}>${cr.step === 3 ? 'Begin' : 'Next'}</button>` });
-    bind(c, { set: d => { const v = d.id; if ($('crName')) { cr.name = $('crName').value || ''; X.newWorldRead?.(cr); } cr[d.k] = d.k === 'people' || d.k === 'calling' ? v : d.k === 'female' ? v === '1' : +v; if (d.k === 'people') { cr.skin = 0; cr.iris = v === 'varr' ? 6 : v === 'sallow' ? 7 : 0; } apply(d.k === 'people' || d.k === 'calling'); draw(); }, maj: d => { const i = cr.maj.indexOf(d.id); if (i >= 0) cr.maj.splice(i, 1); else if (cr.maj.length < 5) { cr.maj.push(d.id); if (cr.cc) cr.cc.min = cr.cc.min.filter(k => k !== d.id); } keepScroll(c, draw); }, cc: d => { X.customClassSet?.(cr, d); keepScroll(c, draw); },
+    bind(c, { studio:d=>{
+      portrait.change(d.k,+d.id)
+      if(d.k==='form'){
+        const origin=({'01-courier':'human','04-grael':'grael','07-varr':'varr','08-sallow':'sallow'})[portrait.save().form]
+        if(origin){cr.people=origin;cr.skin=0}
+      }
+      if(!['turn','tab','view'].includes(d.k))apply(d.k==='form')
+      keepScroll(c,draw)
+    },set: d => { const v = d.id; if ($('crName')) { cr.name = $('crName').value || ''; X.newWorldRead?.(cr); } cr[d.k] = d.k === 'people' || d.k === 'calling' ? v : d.k === 'female' ? v === '1' : +v; if (d.k === 'people') { portrait.follow(v);cr.skin = 0; cr.iris = v === 'varr' ? 6 : v === 'sallow' ? 7 : 0; } apply(d.k === 'people' || d.k === 'calling'); draw(); }, maj: d => { const i = cr.maj.indexOf(d.id); if (i >= 0) cr.maj.splice(i, 1); else if (cr.maj.length < 5) { cr.maj.push(d.id); if (cr.cc) cr.cc.min = cr.cc.min.filter(k => k !== d.id); } keepScroll(c, draw); }, cc: d => { X.customClassSet?.(cr, d); keepScroll(c, draw); },
       back: () => { if (cr.step === 3) { cr.name = $('crName').value || ''; X.newWorldRead?.(cr); } cr.step--; draw(); }, wsize: d => { cr.name = $('crName').value || ''; X.newWorldRead?.(cr); cr.wsize = d.id; draw(); }, wroll: () => { cr.name = $('crName').value || ''; cr.seed = String(100000 + ((Math.random() * 899999) | 0)); draw(); }, quit: () => { leave(); title(); },
       next: () => { if (cr.step === 3) { cr.name = ($('crName').value || '').trim() || 'Wayfarer'; X.newWorldRead?.(cr); R.newGame({ name: cr.name, people: cr.people, calling: cr.calling, maj: cr.calling === 'custom' ? cr.maj : null, look: look() }); X.newWorldApply?.(cr); leave(); Gm.startGame(); showHud(true); markHot(); X.intro?.(); R.save(); } else { cr.step++; draw(); } } });
     open(c, { name: 'create', low: true }); const m = $('modal'); m.style.placeItems = innerWidth > 760 ? 'center end' : 'end center'; c.style.maxHeight = innerWidth > 760 ? '100%' : '56%'; if (cr.step === 3) setTimeout(() => $('crName')?.focus({ preventScroll: true }), 50); };

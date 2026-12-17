@@ -1,3 +1,5 @@
+import {farLook} from './creation.js';
+import {frame as portraitFrame} from './studio.js';
 import { fillChest, tickChest } from './chests.js';
 import { approachGoods, byOrchard, tidyDisplay, clearCloseView, endMove, pointDisplay, useDisplay, displayInfo, syncDisplay } from './objects.js';
 // Wayfarer: the running world. You, the camera, everyone's day, doors and rooms, what you can touch, what the Watch
@@ -38,7 +40,7 @@ const gearLooks = g => { const o = {}; for (const k in g || {}) if (g[k]) o[k] =
 export function spawnMob(mk, x, z, o = {}) {
   const d = MOBS[mk], c = G.cell; let model;
   if (d.model[0] === 'beast') model = buildBeast(d.model[1], d.model[2] || {}); else if (d.model[0] === 'spirit') model = buildBeast('spirit', { col: d.model[1] });
-  else model = buildHuman(makeLook(mk + (o.seed ?? Math.round(x * 7 + z * 13)), { ...d.model[1] }), gearLooks(d.model[2]));
+  else model = buildHuman(makeLook(mk + (o.seed ?? Math.round(x * 7 + z * 13)), { ...d.model[1], ...(o.resident?farLook(...o.resident):{}) }), gearLooks(d.model[2]));
   const p = { x, z }; c.col.resolve(p, .5);
   return addEnt({ t: 'mob', mk, def: d, name: d.n, x: p.x, y: c.hgt(p.x, p.z), z: p.z, yaw: Math.random() * TAU, model, hp: d.hp, hpMax: d.hp, mp: 60, st: 100, lvl: d.lvl, r: model.radius || .4, h: model.height || 1.7,
     team: o.team || (d.ai === 'farm' ? 'tame' : d.ai === 'timid' ? 'wild' : d.undead ? 'undead' : d.faction || 'beast'), home: { x: p.x, z: p.z, r: o.r ?? 8 }, spawn: o.spawn, work: o.act, dkey: o.dkey });
@@ -60,6 +62,18 @@ const eqNow = () => { const e = { ...S.eq }; if (G.player?.bound) { e.weapon = G
 const sheathe = m => { const w = m.mounts?.weapon, B = m.B; if (!w || !B?.spine || !S.sheathed) return; const d = R.gearOf(eqNow()).weapon || {}, long = ['spear', 'staff', 'hammer', 'axe', 'bow', 'shovel', 'hoe'].includes(d.type) || (ITEMS[S.eq.weapon]?.twoH); w.parent?.remove(w); if (long) { w.position.set(.04, -.02, -.19); w.rotation.set(-.12, 0, -.38); } else { w.position.set(.19, -.04, -.04); w.rotation.set(.35, 0, Math.PI * .88); } B.spine.add(w); };
 X.sheath = (draw) => { const p = G.player; if (!p || p.dead || p.act || !S.eq.weapon) return false; S.sheathed = draw === true ? false : !S.sheathed; X.regear(); X.sfx?.(S.sheathed ? 'equip' : 'swing'); X.toast?.(S.sheathed ? 'Weapon put away.' : 'Weapon drawn.', '', 'sheathe'); return true; };
 // Build 16.2: when the new people models finish loading, the people already standing about change into them
+X.portraitReady = variant => {
+  for(const e of G.ents){
+    const m=e.model
+    if(e===G.player||e.dead||m?.creation||m?.Lk?.creation?.variant!==variant)continue
+    const n=buildHuman(m.Lk,m.gear)
+    if(!n.creation){disposeModel(n);continue}
+    n.root.position.copy(m.root.position);n.root.rotation.copy(m.root.rotation)
+    const par=m.root.parent
+    if(par){par.add(n.root);par.remove(m.root)}
+    disposeModel(m);e.model=n;e.h=n.height
+  }
+}
 X.newPeopleLoaded = () => { if (!G.player) return; X.regear?.(); for (const e of G.ents) { const m = e.model; if (!m || m.kind !== 'human' || m.nm || !m.Lk || e === G.player || e.dead) continue; const n = buildHuman(m.Lk, m.gear); if (!n.nm) { disposeModel(n); continue; }
     const par = m.root.parent; n.root.position.copy(m.root.position); n.root.rotation.copy(m.root.rotation); if (par) { par.add(n.root); par.remove(m.root); } disposeModel(m); e.model = n; e.h = n.height; } };
 X.regear = () => { const p = G.player; if (!p) return; const old = p.model, m = buildHuman(playerLook(), R.gearOf(eqNow())), par = old.root.parent; sheathe(m); m.root.position.copy(old.root.position); m.root.rotation.y = old.root.rotation.y; if (par) { par.add(m.root); par.remove(old.root); } disposeModel(old); p.model = m; p.h = m.height; };
@@ -654,6 +668,10 @@ export function titleFrame(dt) {
 }
 export function creatorFrame(dt) {
   const p = G.player, c = G.cell, cam = G.cam; if (!p || !c) return; p.an.speed = 0; p.sneak = false; animEnt(p, dt);
+  if(G.portrait&&p.model.creation){
+    portraitFrame(cam,p,G.portrait,innerWidth>760)
+    backdrop(dt,c,p.x,p.z);return
+  }
   const wide = innerWidth > 760, h = p.model.L.h, a = p.yaw + Math.sin(G.time * .4) * .5 + (wide ? -.2 : 0), d = wide ? 3.3 : 4.3, rx = Math.cos(a), rz = -Math.sin(a), off = wide ? .95 : 0;
   cam.position.set(p.x + Math.sin(a) * d + rx * off, p.y + (wide ? 1.35 : 1.2) * h, p.z + Math.cos(a) * d + rz * off); cam.lookAt(p.x + rx * off, p.y + (wide ? 1.0 : -.55) * h, p.z + rz * off); backdrop(dt, c, p.x, p.z);
 }

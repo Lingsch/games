@@ -1,3 +1,4 @@
+import {clean,forms,sculpt,bindFace} from './creation.js';
 // Wayfarer: the art chat's people models on the people of the world (Build 16.2). Rod (13 December): "can you start on
 // that? if we need new art make it in the style of the new models". The new models share the game's fifteen body
 // joints and limb lengths, so a model becomes the body of an ordinary person: its painted pieces are bound to the game's
@@ -33,7 +34,45 @@ export function modelFor(L) { const P = PEOPLE[L.people]; if (!P) return null; l
   if (L.people === 'varr') { const h = list.filter(m => m.n.toLowerCase().endsWith(' ' + (L.horns || 'stag'))); if (h.length) list = h; }
   const sd = L.sd ?? Math.round((L.skin || 0) % 9973 + (L.top || 0) % 7919); return list[Math.abs(sd) % list.length]; }
 // a ready template for this look, or null (and start loading it)
-export function templateFor(L, gear = {}) { if (!on() || !NEWFOR[L.people] || L.kind) return null; if (L.people === 'human') {
+const portraitCache=new Map()
+export function portraitFor(L,gear={}){
+  const o=clean(L.creation)
+  if(!o||L.kind||L.quayCourier||!on())return null
+  const f=forms.find(form=>form.k===o.form)
+  if(f.inGame==='human'){
+    const covered=gear.helm?.type||gear.head?.type||L.hat
+    if(covered)o.cut=0
+    const kit=humanFor({...L,beard:o.whiskers?0:L.beard,people:'human',creation:o},gear)
+    return kit?bindFace(sculpt(kit,o,useLite(),L.skin,L.hair)):null
+  }
+  const m=f.models.find(v=>v.f===o.variant)
+  const path=useLite()&&m.lite?m.lite:m.f
+  const found=portraitCache.get(path)
+  if(found?.ready)return bindFace(sculpt(found,o,useLite()))
+  if(!found){
+    portraitCache.set(path,{pending:true})
+    loader.load(BASE+path,g=>{
+      try{
+        const tpl=finish([raw(g)],'portrait')
+        tpl.file=path
+        portraitCache.set(path,tpl)
+        for(const [k,v] of portraitCache)if(portraitCache.size>5&&!v.pending&&k!==path)portraitCache.delete(k)
+        X.portraitReady?.(o.variant)
+        if(S.look?.creation?.variant===o.variant)X.regear?.()
+      }catch(e){failed(e)}
+    },undefined,failed)
+    function failed(e){
+      portraitCache.set(path,{failed:true})
+      ;(window.wfArtErrors||=[]).push(path+' '+String(e))
+      if(S.look?.creation?.variant===o.variant)X.toast?.('Model unavailable. Showing the original character.')
+    }
+  }
+  return null
+}
+export function templateFor(L, gear = {}) {
+  const made=portraitFor(L,gear)
+  if(made)return made
+ if (!on() || !NEWFOR[L.people] || L.kind) return null; if (L.people === 'human') {
     if (L.quayCourier) {
       if (!TPL[QUAY.f]) load(QUAY.f);
       if (TPL[QUAY.f].ready) return TPL[QUAY.f];
@@ -60,7 +99,7 @@ const HAIRK = { 0: 'Thin', 1: 'Crop', 2: 'Crop', 3: 'Long', 4: 'Long', 5: 'Long'
 export function kitOf(L, gear = {}) { const helm = gear.helm?.type || gear.head?.type, hat = helm || L.hat; const k = ['Body'];
   const hs = L.old && !L.female && L.hairStyle === 8 ? 'Thin' : HAIRK[L.hairStyle] || (L.female ? 'Long' : 'Crop');
   const hatK = hat === 'helm' || hat === 'kettle' ? 'Helm' : hat === 'hood' || hat === 'scarf' ? 'Hood' : hat === 'straw' ? 'Straw' : hat === 'cap' || hat === 'wizard' ? 'Cap' : null;
-  k.push('Hair-' + (hatK === 'Helm' || hatK === 'Hood' || hatK === 'Cap' ? (hs === 'Thin' ? 'Thin' : 'Crop') : hs));
+  if(hatK||!L.creation?.cut)k.push('Hair-' + (hatK === 'Helm' || hatK === 'Hood' || hatK === 'Cap' ? (hs === 'Thin' ? 'Thin' : 'Crop') : hs));
   if (!L.female && L.beard) k.push(L.beard === 2 || L.beard === 3 ? 'Beard-Full' : 'Beard-Moustache');
   if (hatK) k.push('Hat-' + hatK);
   const ch = gear.chest, outfit = ch?.cls === 'robe' ? 'robe' : L.outfit; if (outfit === 'dress') k.push('Skirt-Dress'); else if (outfit === 'robe') k.push('Skirt-Robe'); if (L.apron) k.push('Apron');
@@ -131,10 +170,15 @@ export function bodyFrom(T, L, B, cols) { const bone = (parent, x, y, z) => { co
   const want = (RECOL[T.people] ? [cols.skin, cols.top, cols.legs] : [null, cols.armour, null]).map(h => h == null ? null : hexRGB(h)); const n = T.J.length, C = new Float32Array(n * 3);
   const pc = T.pal.map((e, i) => { const r = T.role[i], w = r >= 0 ? want[r] : null, rc = r >= 0 ? T.roleC[r] : null; if (!w || !rc) return e.c; const k = (lum(e.c) + .02) / (lum(rc) + .02); return w.map(x => Math.min(1, x * k)); });
   const shadeTo = (c, rc, w) => { const k = (lum(c) + .02) / (lum(rc) + .02); return w.map(x => Math.min(1, x * k)); };
-  const hairW = cols.hair != null ? hexRGB(cols.hair) : null, hatW = cols.hat != null ? hexRGB(cols.hat) : null;
+  const hairW = T.creation?.hair!=null?hexRGB(T.creation.hair):cols.hair != null ? hexRGB(cols.hair) : null, hatW = cols.hat != null ? hexRGB(cols.hat) : null;
   for (let i = 0; i < n; i++) { let c = pc[T.pid[i]]; const vr = T.vrole?.[i];
     if (vr === 3 && hairW && T.hairC) c = shadeTo(T.pal[T.pid[i]].c, T.hairC, hairW); else if (vr === 4 && hatW && T.hatC) c = shadeTo(T.pal[T.pid[i]].c, T.hatC, hatW);
     C[i * 3] = c[0]; C[i * 3 + 1] = c[1]; C[i * 3 + 2] = c[2]; }
+  if(T.creation){
+    const start=T.people==='portrait'?0:T.creation.ornament*3
+    C.set(T.C.subarray(start),start)
+    if(T.creation.ruin&&start)for(let i=0;i<start;i++)C[i]=.36*C[i]+.64*T.C[i]
+  }
   return { P: T.P, N: T.N, C, CW: T.cw, bones: T.J, names: T.jn, bOf, extra }; }
 
 // the extra joints given a little life: tails sway, veils and scarves trail, ears flick, eyes blink

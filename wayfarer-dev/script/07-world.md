@@ -397,7 +397,7 @@ In the order it sits in the code, file by file.
 - `data·60ab8e`: What Brin Says
 - `data·597e9a`: Written down by somebody patient. /  / THE BONE-KING had a crown of ribs and a horse of ribs. He rode out of the north and nobody could kill him, because he already was. /  / THE HERO WHO WRESTLED A BEAR won. THE HERO WHO MARRIED A BEAR also won, Brin says, but it took longer. /  / THE BEAST-GODS sleep under the Tuskwood and dream us. If they wake, we stop. This is why the Varr are quiet in the woods. /  / THE OAK whispers. It says "go away." This is still whispering.
 - `data·6a707f`: A Letter from Rose
-- `data·e39bd2`: To whoever in the Vale is good at trouble (my brother will know who), /  / The dead are walking out of the sea at Saltmarrow. Not many, not yet. Every night the fog comes in, and every morning there are footprints coming up the beach and none going back. /  / There is a man here from the Vale. Grey beard, good boots, pays at the Salt Cellar in coin made of bone. He asks about tides. Nobody here asks about tides; we know them. /  / The Admiral says it is nothing. The Admiral has said that about three ships. /  / Please come. Or send someone. Or tell me I am wrong. /  / Rose Dapple, the harbour book, Saltmarrow
+- `data·5d15db`: To Dapple at the Vale post. Pay the bearer for the crossing please, dear. Put it down with the other things I owe you. /  / Dear heart, the blue parcel came! I did exactly as Aunt said, cold water and all, and lost half the sleeves in the wash. Fits the girl who scrubs our steps a treat. She’s made holes for her thumbs already. /  / Do you know anybody at the Watch who’d listen to you? Boats keep coming in empty. Dinner on the table still giving off steam. When the fog gets in at night we’ve drowned men walking about the town. I knew one of the two I saw. He used to borrow money off me. /  / Brina’s got one of ours staying with her. I could pick that voice out anywhere. He tipped a purse of bone coins on the table for us all to admire. See who’s away from home would you? Let me hear from you either way. Love, Rose. /  / He got into my office while I was down seeing a boat in. I had the key on a string round my neck. Ask your Warden who she knows could do that. I didn’t say anything to him. He was sitting in my chair.
 - `data·7988c2`: The Gullwatch Keeper's Log
 - `data·756ff8`: Spring. Fog every night now. It does not come in so much as arrive. /  / Third week. A boat with nobody in it came in on the tide and tied itself up. /  / Fourth week. The lamp keeps it off this shore. I can see it on the water, waiting at the edge of the light, like a dog at a door. /  / Last entry. Someone is knocking at the bottom of the stair, and there is no bottom door. I am going down to see. If the lamp is out when you read this, light it, whoever you are. Light it first. /  / Bennet Hale, keeper
 - `data·bdab0d`: A Letter for Hetta Coalhand
@@ -711,11 +711,12 @@ In the order it sits in the code, file by file.
 - `data·b3237a`: Your lies are harder to see through
 - `data·40a986`: People tell you more
 
-### lands.js (11 lines)
+### lands.js (12 lines)
 - `lands·6ee8b9` north: The Salt Coast
 - `lands·9242e2` west: The Red Reach
 - `lands·f030fc` south: The Thornwild
 - `lands·32126a` east: The Cinderlands
+- `lands·4fdcd7` north: Word comes from the north: Saltmarrow has fallen. They call it the Necropolis of Salt now.
 - `lands·447862` west: Word comes from the west: the Combine struck gold under Deepcut, and the Reach went mad for it. The barons hired every gun, took every well and every wagon, and the Red Mesa and the Hollow were driven off. They say people in Ironwater are eating their mules.
 - `lands·dc5fc1`: The Red Reach has fallen to the gold rush. Whatever was left to save there, nobody saved it.
 - `lands·501eec` south: Word comes up the river: the god under the Thornwild ruins has woken. The jungle moves now. The temples are empty, and the women who kept them have been made into something else.

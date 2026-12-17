@@ -29,7 +29,7 @@ function dress(c) { const L = c.far, wr = FS().worldRav; if (!L || (!wr && (!L.r
   if (st === 'whole') return; const joined = mine()?.id === k, pool = army(k);
   if (st === 'ruined') { for (const o of c.folk || []) { if (o.ent && !o.ent.dead) Gm.removeEnt(o.ent); } c.objs = c.objs.filter(o => !o.ent); c.folk = []; if (!s.done) { s.lost = s.lost || dayOf(); }
     for (let i = 0; i < 7; i++) { const a = i / 7 * TAU, e = Gm.spawnMob(pool[i % pool.length], Math.sin(a) * 14, Math.cos(a) * 14, { r: 6 }); if (joined || s.cleared) { if (s.cleared) Gm.removeEnt(e); else { e.team = 'tame'; e.hostilePC = false; } } }
-    if (!s.cleared) { const e = Gm.spawnMob('traveller', -7, 7, { r: 1, seed: 99 + L.gx }); e.name = `Envoy of ${V.name}`; e.hp = e.hpMax = 500; e.team = 'tame'; const ob = { kind: 'touch', id: c.id + '_envoy', x: e.x, y: e.y, z: e.z, r: 2.4, name: e.name, verb: 'Talk', ent: e, act: () => envoy(c) }; c.objs.push(ob); c.folk.push(ob); c.envoy = ob; }
+    if (!s.cleared) { const e = Gm.spawnMob('traveller', -7, 7, { r: 1, resident:[L,"envoy",k], seed: 99 + L.gx }); e.name = `Envoy of ${V.name}`; e.hp = e.hpMax = 500; e.team = 'tame'; const ob = { kind: 'touch', id: c.id + '_envoy', x: e.x, y: e.y, z: e.z, r: 2.4, name: e.name, verb: 'Talk', ent: e, act: () => envoy(c) }; c.objs.push(ob); c.folk.push(ob); c.envoy = ob; }
     X.toast?.(`${cap(L.town)} has fallen to ${V.name}: ${V.look}.`, 'warn'); }
   else if (st === 'battle') { c.siege = { wave: 0, t: 6, ents: [] }; X.toast?.(`${cap(V.name)} is at the gates of ${L.town}. Hold the square.`, 'warn'); }
   else X.toast?.(`${cap(L.town)} is afraid. ${F.frontLine(L.dir, 'afraid', L.gx + L.gy)}`, 'quest'); }

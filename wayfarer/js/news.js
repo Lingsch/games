@@ -2,6 +2,10 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 16.24', 'Character creation and new conversations', [
+    'Choose from sixteen visual ancestries. Customize your face, eyes, markings and clothes. Far Lands travellers use the same features and carry them into their calamity forms.',
+    'Listen with Wick at the old graves, ask Harron about his notes, or follow Rose’s letter to Saltmarrow. The Admiral will wait for your answer and recognizes a Gullwatch Light you lit early.'
+  ]],
   ['Build 16.23', 'Windows, market rounds and the Vale clock', [
     'On touch, tap Aim, then tap an object to select it. Tap the action prompt to use it or Inspect to look closer. Nearby detailed models are available on Low sharpness with HD models enabled.',
     'Dunstan now walks between his fruit, fish and spice stalls without disappearing during a shift change.',

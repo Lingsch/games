@@ -710,52 +710,52 @@ In the order it sits in the code, file by file.
 - `saltside·909b1b` 10: Cobb Netter has caught the same kind of fish nine thousand times. He wants to see something else before he dies: an eel or a pike.
 - `saltside·9982be` 100: I brought Cobb a fish he had never caught. He looked at it for a long time, then sold it to Brina.
 - `saltside·7702d6`: Caught anything?
-- `saltside·49bf95`: Same fish. Same fish as yesterday. Same fish as forty years of yesterdays. Nine thousand of them, about.
-- `saltside·be6be5`: Before I die I want to hold something else. An eel. A pike. Something with ambition.
+- `saltside·92b997`: Same one. I’ve caught him about nine thousand times off this pier. Had a bit of a rest from him one summer when I thought somebody’d eaten him. Come September there he was again with a little bit more weight on him.
+- `saltside·ee7129`: I’d give fifty to hold a pike in these hands just once. Or an eel. Bring me either one and I’ll throw in a bit of something for your dinner as well. You can get them inland, I’m told.
 - `saltside·e586b5`: Something with ambition
-- `saltside·700819`: A pike! Look at the teeth on it. It hates me. Wonderful.
-- `saltside·ffad70`: An eel. It is looking at me like I owe it money. Wonderful.
-- `saltside·350fae`: Here. Fifty coin, and the smoked eel is on me.
+- `saltside·5059d8`: Would you look at the mouth on that. Turn him round a bit. Oh, I like him. You can see he’s given some thought to which of us he’d sooner have in there.
+- `saltside·795816`: Give us the end you’ve got a good hold of. Oop. Well, you had it a minute ago. How anybody ever got the first one of these to stay in the smokehouse I’ll never know.
+- `saltside·f6c794`: Aye, here’s fifty and a couple of pieces of smoked eel. Keep one for later. I generally get hungry again about ten minutes after I finish the first one and then I’m very glad I bought two.
 - `saltside·a9cbdb` 10: Cobb says a crab as big as a cart lives on Seal Rock. It took his nets twenty years ago and his best friend's boat. It comes up at night. He calls it Old Clatter.
-- `saltside·38684a` 20: Old Clatter is dead. Cobb will want to hear it.
+- `saltside·e23ab0` 20: Old Clatter’s dead. Cobb’s on the west pier in Saltmarrow. I’ll go there myself before somebody brings him another story about Joss.
 - `saltside·879dca` 100: Cobb cried a bit about Old Clatter. Not for the crab.
 - `saltside·bec140`: Tell me about the nets
-- `saltside·af51c5`: Old Clatter. Crab the size of a cart, shell like a church door. Lives on Seal Rock, comes up at night. Took my nets, and Joss Hallam's boat, and Joss.
-- `saltside·a640db`: Everyone says it is a story. Go and look at Seal Rock after dark, if it is a story.
+- `saltside·23b43a`: Joss Hallam was going over to Seal Rock and said he’d pick them up for me on the way home. I’d put my foot through a rotten board and he was doing me a favour. Last favour I ever asked him.
+- `saltside·1f88f7`: Old Clatter took him. Great bloody crab the size of a cart. Took the boat and every net I owned along with it. Go out to Seal Rock at night and put an end to it if you can.
 - `saltside·0882d5`: Old Clatter is dead
-- `saltside·da2938`: Dead? Really dead? ...Joss. Hear that? Somebody got it.
-- `saltside·d9806c`: Take this. It was for Joss's funeral. There never was one, so it is yours.
+- `saltside·35433c`: That’s that, then. I had a good deal to say to you when you came back and all I can think is I’d like to go round and tell Joss we got it.
+- `saltside·eb0239`: Two hundred and fifty and three pearls. I’d put it by for the funeral. We waited a bit in case there was anything to bury and I suppose we just went on waiting. I’d like you to have it.
 - `saltside·34094f` 10: Tamsin's supply ship hit the Shoals in the fog. Three crates of her stock washed up on the sandbar, east along the coast. Ghost crews walk the Shoals.
 - `saltside·47d814` 20: I have all three of Tamsin's crates.
 - `saltside·2a9d69` 100: Tamsin has her stock back, and owes me, which she hates.
 - `saltside·00ea93`: You look like you lost something
-- `saltside·10ae91`: A whole ship. The Merry Gull, on the Shoals, in the fog. Nobody lived. The ghosts on the sandbar saw to that.
-- `saltside·14b931`: Three crates of my stock washed up out there. Bring them back and I will pay. Mostly in coin.
-- `saltside·3c95f2`: All three? Lamp oil, rope and... yes, the brandy. Somebody had the brandy. Fine. Fine.
-- `saltside·ddaae4`: Two hundred coin, and I will forget the brandy. I will not forget the brandy.
+- `saltside·0cefc9`: I’m short three crates off the Merry Gull. She went onto the Shoals in the fog and everybody aboard her drowned. My stuff’s washed up on the sandbar. There’s money in it if you can get it back for me.
+- `saltside·cbd872`: Two hundred once you’ve found all three out on the Shoals. Check my name’s on each one. Leave the carting to me. I’ve got a boy with a barrow and some very grand ideas about what his time’s worth.
+- `saltside·0bd4df`: Rope’s all here. You’ll know which was oil if you look at the soles of your shoes. Help me tip the other up a bit. Oh, somebody’s had a lovely time with my brandy.
+- `saltside·166ca9`: Fair’s fair. I said two hundred and there it is. If you hear anybody singing beautifully in the street who generally can’t carry a tune I’d be grateful for a word about the empties.
 - `saltside·a68a3c` name: Those Who Will Not Stay Down
 - `saltside·a7f0fc` 10: Mother Oona buries sailors, and lately they climb back out of the harbour at night. She wants six of the drowned put back down, near the city.
 - `saltside·cb1027` 20: Six of the drowned are back down. Mother Oona should hear it.
 - `saltside·6f6bbe` 100: Mother Oona blessed me with something that smelled strongly of seaweed.
 - `saltside·2fc67c`: Is something wrong?
-- `saltside·bf86b2`: I buried Tom Hask on Tuesday. On Thursday he walked past my window. Wet.
-- `saltside·89a40b`: The drowned climb out of the harbour after dark. Put six of them back down, near the city, and I will do the rest.
+- `saltside·36bac5`: I buried Tom Hask on Tuesday. Thursday evening I was up at that window getting a moth out of the curtain and there went Tom with the water running off him. I called down to him without thinking.
+- `saltside·73cbc0`: They come up out of the harbour after dark. If you can put six of the drowned down close by the city I’ll have a little time to see to the people they’re coming home to. Come back here when you’ve done it.
 - `saltside·a6111e`: Six of them, down
-- `saltside·63ebf1`: Six. I will say their names tonight, the ones I know. Thank you.
-- `saltside·a9e3fd`: Take these. Sea-blessed. They will not stop you drowning, but they help.
+- `saltside·816ae1`: Thank you. I’ll say the names I know tonight. If you’re staying, there’s a place in the prayers where I leave a little time for people to say a name quietly to themselves. Take as long as you need.
+- `saltside·947827`: These three are for you. I’ve put the blessing of the sea on them and on the star as well. Try to remember where you put them. I meet a great many people who’ve been saving things for the very occasion they’ve just had.
 - `saltside·0d6e04` name: The Walker on the Ropewalk
 - `saltside·4a5376` 10: Peg Ropewalk says somebody walks her ropewalk at night, outside the east wall, and leaves wet footprints. She will not go and look.
-- `saltside·64ec17` 20: The walker is Aldric, Peg's husband, drowned nine years ago. He is still walking his old ropewalk. Peg should know.
+- `saltside·9f6498` 20: Aldric wants Peg to know her rope held when the ship gave way. He’s afraid he’ll forget to tell her. I can take her the message now.
 - `saltside·bf2d76` 100: Peg goes out to the ropewalk at night now. I do not ask what they talk about.
 - `saltside·f578ee`: You look tired
-- `saltside·b033d0`: Somebody walks my ropewalk at night. Up and down, up and down, the whole length. In the morning there are wet footprints.
-- `saltside·cbb1c1`: I will not go and look. I am old and I know whose feet those are. You go. Tell me I am wrong.
+- `saltside·7c93d0`: I’ve had somebody out on the walk three nights running. I get into bed and just as I get my feet warm I hear him go by. Takes him longer to get to the bottom than it used to.
+- `saltside·70e09e`: I do. Go out on the ropewalk after dark. Get a good look at him if you can and then come in and tell me I’ve got it all wrong and I can go to bed.
 - `saltside·3a416f` title: A Wet Figure
 - `saltside·80e2f2` foot: <button data-a="close">Leave him to it</button>
 - `saltside·e6f0de`: It was Aldric
-- `saltside·679262`: ...I knew. I knew the footprints. He walked like a man with a bad left knee.
-- `saltside·2d8b95`: "The rope held." Nine years I have thought it was my rope that failed. Nine years.
-- `saltside·444f58`: I will go out tonight. Take this. It was his.
+- `saltside·7f6f02`: Was he having much trouble with the knee? His left one. He’d get to the end of the walk in winter and have to turn a great wide circle to get himself coming back.
+- `saltside·4bd20f`: The ship went under him? He said that? Oh, my dear. Nine years I’ve been trying to remember which of us did the last stretch of that order. I was ill that week and he made me go indoors.
+- `saltside·902382`: I’ll go out tonight. Here, these were his. There’s eighty with them for doing me a kindness. If you see me getting as far as the step and turning to come back you have my leave to give me a little push.
 - `saltside·16926f` name: A Sword for Nobody
 - `saltside·b102d9` 10: Gorm made the Admiral's sword, and has not made a good one since. Bring him four iron ingots and a hundred and fifty coin, and he will make one for me.
 - `saltside·cc1b88` 100: Gorm made me a silver-edged sword. He talked about the Admiral's the whole time.
@@ -835,18 +835,18 @@ In the order it sits in the code, file by file.
 - `saltside·2be8b9` 20: I dug up Dunstan's grandad's savings on Gull Isle.
 - `saltside·076359` 100: I settled up with Dunstan about his grandad's money.
 - `saltside·00bcbd`: Something on your mind?
-- `saltside·1e5ef9`: My grandad buried his savings on Gull Isle. Under four stones, one on another. He told me on his deathbed, and then he told me about a dog he had, for an hour.
-- `saltside·5577d1`: I cannot swim and I get sick in boats. Dig it up. Half is yours.
+- `saltside·a234e2`: How far would you say it is out to Gull Isle? In a boat, I mean. Somebody told me you can get there and back in less time than it takes to be sick. I know for a fact I can be sick before they get the rope off.
+- `saltside·765d87`: Grandad had his savings out there. Told me just before he died. Four stones piled up one on top of another and the money underneath. I asked him how much and he started telling me about a dog he used to have.
+- `saltside·b331cc`: Good. You dig it up and we’ll go halves. I can’t swim and you’ve heard how I get on in boats. If you come across anything out there with a little white ear it’s welcome to stay where it is.
 - `saltside·9076f7`: An oilskin bag: 240 coin, and a pearl.
 - `saltside·308bb5`: About your grandad's money
-- `saltside·ecfb3e`: You found it? How much?
+- `saltside·c1b116`: Well? Were they big stones? I’ve been trying to work out how much a man his age could’ve lifted. Go on, how much was under there?
 - `saltside·a7d096` t: Two hundred and forty. Here is your half.
-- `saltside·ba8395` lines: You have spent it already. Grandad would have liked you.
-- `saltside·7d7802` lines: A hundred and twenty! Grandad. He said he was rich. I thought he meant in spirit.
-- `saltside·9e0a45`: Keep the pearl. He would want it gone to someone who can swim.
+- `saltside·13191b` lines: Did you stop for a bite to eat on the way back? I’d like to know where so I can stay away from the place. Come and see me when you’ve got my half together.
+- `saltside·db30de` lines: A hundred and twenty for me? He used to come round here with his own bit of paper to wrap the fish in so I’d take a penny off. Dear old Grandad. I wish I’d let him have the penny more often.
+- `saltside·25c60f`: Keep it, you’ve done all the wet work. If my mother asks you what was in there you can tell her exactly how much I got. Give me a little while to get to the shops first.
 - `saltside·f20f42` t: There was nothing there. Somebody got to it first.
-- `saltside·2562f2` lines: Nothing. Of course. Of course there was nothing. He probably drank it.
-- `saltside·a4306e`: Well. Thank you for looking.
+- `saltside·078624` lines: Oh. I suppose if he told me about it he could’ve told any number of people. We had the whole street in to see him that last week. Thank you for going all that way to look.
 - `saltside·2bd954`: Six of the drowned, back down. Mother Oona should hear it.
 - `saltside·aa9f4b`: Five crabs. Back to Widow Pruitt.
 - `saltside·4fa8ae`: Four wolves. Back to Farmer Ottery.
@@ -856,68 +856,79 @@ In the order it sits in the code, file by file.
 - `saltside·f04334`: Something the size of a cart climbs out of the sea.
 - `saltside·06ead8`: Harl shouts. The drowned are on the cliff path.
 
-### saltstory.js (61 lines)
+### saltstory.js (72 lines)
 - `saltstory·fcce1b`: s armory master, who took the Choir
 - `saltstory·57f1f2`: Orvane, the Gravelord
 - `saltstory·15a1cd` name: A Letter over the Pass
 - `saltstory·756fc1` 10: Dapple gave me a letter from his sister Rose, in Saltmarrow, beyond the north pass. The dead are walking out of the sea there, and a man from the Vale pays in bone coin. Warden Ilse should see it.
 - `saltstory·8fb201` 100: Warden Ilse opened the North Gate. The man paying in bone coin is Master Terrothy, the armory master, who took a bribe and left a gate unguarded the night the Choir dug.
 - `saltstory·2113ff` name: The Road North
-- `saltstory·41dae6` 10: Through the North Gate, over the pass and down to the sea. Rose keeps the harbour book on the quay at Saltmarrow.
+- `saltstory·04971d` 10: The North Gate’s open on Ilse’s orders. I’ll find Rose Dapple with the harbour book down on Saltmarrow quay. Let her describe the man before I mention Terrothy.
 - `saltstory·e02e62` 100: I found Rose on the Saltmarrow quay.
 - `saltstory·a6c546` name: The Man with Bone Coins
 - `saltstory·01ae5d` 10: Rose says a man from the Vale has been paying in bone coin at the Salt Cellar. Brina, who keeps it, will know more.
-- `saltstory·62b648` 20: Brina says the man went west along the Salt Road to Gullsend, asking about the night tides. Gullsend, then, after dark.
+- `saltstory·412d54` 20: Terrothy took the Salt Road west after asking Brina about the night tide. Once it’s dark I’ll try the beach at Gullsend.
 - `saltstory·481ff6` 30: Terrothy walked into the sea with the dead. The dead are coming up the beach at Gullsend. Hold the village.
-- `saltstory·0ede88` 40: Gullsend held. Terrothy is gone, into the sea, alive. The Admiral of Saltmarrow should hear about this.
+- `saltstory·6a5e74` 40: Gullsend held. Terrothy was still alive when he went into the sea. I saw him go. I need to report that to Admiral Stroud in Saltmarrow while I can still remember exactly what he said.
 - `saltstory·48f0ec` 100: I told the Admiral about Terrothy.
 - `saltstory·e76eee` name: The Admiral of Saltmarrow
 - `saltstory·e0a4f0` 100: The Admiral named the enemy: ${GRAVELORD}, a lich on the Isle of Mourne, out past the fog. ${ADM().path === 'serve' ? 'I serve the Admiralty now, for what that is worth.' : 'I work for myself. The Admiral has noted it.'}
 - `saltstory·3b5bd4` name: The Gullwatch Light
-- `saltstory·d70e6b` 10: The Gullwatch Light, on the headland west of Gullsend, has been dark since its keeper drowned. Where it shines the cursed fog cannot come ashore. Relight it.
+- `saltstory·d9e915` 10: The light used to keep the fog off the western shore. I’ll find the great lamp inside the lighthouse on the headland west of Gullsend. The keeper drowned last spring.
 - `saltstory·020485` 50: The Gullwatch Light burns again. The Admiral will want to know.
 - `saltstory·b791bd` 100: The Gullwatch Light burns, and the fog stays off the western shore.
 - `saltstory·c25f7e`: A letter from Saltmarrow
-- `saltstory·ef3e79`: Post. Over the pass. Nobody has had post over the pass in four years. The rider who brought it would not say how he got through.
-- `saltstory·a56554`: It is from my sister. Rose. She says it is for whoever in the Vale is good at trouble. I am fairly sure that is you.
-- `saltstory·7bcadc`: Bone coin. In Saltmarrow. Paid by a man from the Vale who knows his way around a lock.
-- `saltstory·db0582`: Terrothy. My armory master asked for leave a week ago to visit his sick mother. His mother has been dead eleven years. I went to the funeral.
-- `saltstory·69e2bb`: He sold the Choir a night. The seal was cheap because he set the price. And now he has run north, to whoever pays in bone.
-- `saltstory·495d2e`: I am opening the North Gate. For you. Go to Saltmarrow, find Rose, and find him. Bring him back if you can. If you cannot, I do not want to know how.
+- `saltstory·13a3b1`: Feel how thin that paper is at the corners. Careful with it. That’s been in and out of more than one bag getting here. I’d love to know who carried it the bad bit of the way.
+- `saltstory·45d117`: Rose, my sister. Four years since the last one. I’ve still got the pattern she wanted for a baby’s bonnet, for all the good it’ll do a child old enough to come and fetch it.
+- `saltstory·97231c`: Go ahead, open it. Mind the scrap inside. Rose needs a word with the Warden and I reckon you’re the best chance she’s got. Show Ilse that scrap too.
+- `saltstory·ea1be7`: Did you read the bit on the scrap? Good. Tell me, did Dapple happen to get a look at the rider’s face? Oh, never mind. I know perfectly well who I’m hoping it was and he’s up there spending the money.
+- `saltstory·b9d572`: Master Terrothy. I let him go home a week ago. Said his mother had taken a turn for the worse. God help me, I asked if she’d like a bit of the honey I’d been sent. Eleven years since I stood at that woman’s grave.
+- `saltstory·555b95`: I remembered on my way home. I turned round and went straight back and by then a boy was in his room taking the sheets off. He said the master had given him extra to leave it nice for the next man.
+- `saltstory·4449bd`: He gave the Choir the whole night to dig. Every last soul on that gate had a perfectly good reason to be somewhere else. I checked the book against what they told me. He’d sent even the tea boy on an errand.
+- `saltstory·00f182`: I’ll have it opened. Take the road over the pass and find Rose on the quay at Saltmarrow. I’d like to have Terrothy back here alive. There are things I want to ask him in front of people who think very highly of him.
 - `saltstory·cdf5ad`: Warden Ilse has opened the North Gate.
 - `saltstory·53ffa5`: The North Gate stands open. Beyond it, the road goes down to the sea.
 - `saltstory·3e02d3`: Shut, by order of the Warden. The bar across it is as thick as you are.
-- `saltstory·4437dd`: Your brother sent me
-- `saltstory·b493e4`: You came. You actually came. He always says people from the Vale never go anywhere.
-- `saltstory·90b9d9`: Every night the fog comes in, and every morning there are footprints coming up out of the sea and none going back. Boats go out and come back with nobody on them.
-- `saltstory·edcb24`: And there is a man. From the Vale, by his voice. He drinks at the Salt Cellar and pays in bone coin. Brina keeps the Cellar; ask her.
+- `saltstory·c94222`: Dapple sent me
+- `saltstory·d0ef02`: Oh, thank God. How did you leave everybody? Did you come straight through? I had a whole list of things I was going to ask if I ever got an answer. I think I’ve got it here under the blotter.
+- `saltstory·0f6e55`: He’s been eating at the Salt Cellar. Brina’ll know what he’s up to. She has to bring him a clean spoon every time he changes from his soup to his pudding and he likes to have a word with her while she’s there.
 - `saltstory·857cd0`: A man from the Vale
-- `saltstory·6bc2a9`: Grey beard, sword like he knew how to use it, coins like teeth. Bone coin. I took it; coin is coin.
-- `saltstory·42366e`: He left yesterday, west on the Salt Road. Asked me when the tide turns at night at Gullsend. I told him. I wish I had not.
+- `saltstory·cdd44b`: Has she remembered where she put my spoon? Oh. Her gentleman. Grey in the beard, very particular about his food, paid for the whole week in advance. If you’re a friend of his you’re welcome to what’s left of his board.
+- `saltstory·1d83f9`: West yesterday. Took the Salt Road to Gullsend. He wanted to know when the tide turned there in the night and I told him. You’d best get down to that beach after dark if you’re hoping to catch him.
 - `saltstory·b48bb9`: Master Terrothy
 - `saltstory·c944ea`: You? The Warden sent you? She always did send the wrong ones.
 - `saltstory·255408`: Come with me, if you like. He pays in more than bone. No? Then mind the tide.
 - `saltstory·e2ef1a`: Terrothy walks into the black water and does not come up.
 - `saltstory·024765`: Gullsend held through the night. Terrothy went into the sea with the dead, alive.
 - `saltstory·8e534e`: The beach is clear
-- `saltstory·c92c6a`: Clear. For tonight. You stood on our beach and they went back in the water. Nobody has done that.
-- `saltstory·4ccf1e`: Here. It is not much. It is everything in the tin.
+- `saltstory·0fa2d6`: I was carrying two up the road and the littler one kept yelling in my ear you’d done it. I told her off for telling tales. Now I’ve got to go and find her again.
+- `saltstory·a9b107`: You take what’s in the tin. Sixty last I looked. We all used to put something in when we’d done well out there. Getting on for a while since I heard anything drop in. Have some of yesterday’s smoked eel too.
 - `saltstory·1d8877`: A man from the Vale walked into the sea
-- `saltstory·84d34e`: Walked in. Alive. Then he is one of Orvane's now, or soon will be.
-- `saltstory·caee33`: ${GRAVELORD}. A summoner who lost the old wars and never accepted it. He died, and it did not take. He keeps a fortress on the Isle of Mourne, out past the fog, and he means to march the drowned south. Through Saltmarrow first, then through your pass.
-- `saltstory·c3c420`: The fog raises whatever dies in it. The Gullwatch Light used to keep it off the western shore. Its keeper drowned in the spring and the light went out. I want it lit.
-- `saltstory·e6e68b`: I can use you. The question is whether you take orders.
+- `saltstory·c97777`: Which beach? Gullsend. I’ve had reports from there of men wading in after their wives and their children. By the time the neighbours get hold of them they’re out of their heads. Was yours calling to anyone?
+- `saltstory·5a3762`: The Gravelord. Summoner by trade. Lost the old wars and died before anybody could get round to taking his island off him. He’s still out there on Mourne, beyond the fog, doing very well out of every ship we lose.
+- `saltstory·b36eac`: The keeper drowned back in the spring. I’ve a man here who used to take his relief out. He’ll go tomorrow provided I give him my written assurance the keeper won’t be there to let him in.
+- `saltstory·147ad8`: Out past Gullsend to the west. That’s Gullwatch on the point. I need somebody to light the great lamp. Are you offering to undertake that one errand or can I expect you here for orders afterwards?
+- `saltstory·346922`: Well, for one thing, if I send you in my name you’ll get through doors you’ve been knocking on all week. For another I’ll expect to be able to find you. I’ve spent the morning looking for my own doorman.
 - `saltstory·fc15f9` t: I will serve the Admiralty.
-- `saltstory·b58e9b` lines: Good. That token gets you into the Admiralty and past my marines. Light the Gullwatch, and then we talk about the rest.
+- `saltstory·e87344` lines: There’s your token. Let the marines see it when you come back. I want the Gullwatch Light burning again and I want the report from you in person.
 - `saltstory·752739` t: I work for myself. But I will light it.
-- `saltstory·873291` lines: A free hand. I have hanged free hands before. Light it, and we will see what you are worth.
+- `saltstory·d4f1e9` lines: I shall remember to thank you for volunteering. We can discuss anything further once you’ve lit the lamp. The Admiralty will pay you for that much in any case.
+- `saltstory·ce66b2` t: I need time.
+- `saltstory·7928bb` lines: Think it over. Come in even if I’m at dinner. They keep carrying my plate off every time somebody comes to the door and I’m getting desperate enough to eat in company.
 - `saltstory·043882`: The lamp burns. It will burn till morning, and every morning after.
 - `saltstory·5ebdba`: Something is standing between you and the lamp. It is wet.
 - `saltstory·a2e55a`: The wick takes. The light swings out over the sea, and the fog on the western shore draws back from it.
 - `saltstory·d4ef75`: I relit the Gullwatch Light.
 - `saltstory·a256f6`: The Gullwatch Light burns
-- `saltstory·e938d8`: I saw it from my window. First time since spring. I did not expect to see it again.
-- `saltstory·0787f5`: Two hundred, from the Admiralty purse. Now: I have one fleet, half a city and no allies. The pirates at Blackwater, the sea-folk at Shellhome, the shipwrights and that sellsword company: I want them all, or as many as will come.
+- `saltstory·d112b9`: Yes. Come over this side and you’ll see why I’ve spent the morning moving furniture. From here I can see the light go round and still get a little work done. You’ve earned two hundred coin.
+- `saltstory·ef2359`: I’ve one fleet and about half a city left to put aboard it. I want you to sound out Blackwater and the sea-folk at Shellhome. We’ll need the shipwrights. See what it’d cost to get that company of sellswords to come in with us too.
+- `saltstory·baf957`: Did he take anything?
+- `saltstory·9d15ec`: I know what I had in the drawer to a penny. It’s all there. As for the book, well, if you’d like to sit where he sat you could read the names of every boat due in this week upside down from there.
+- `saltstory·4f2523`: Why ask you about tides?
+- `saltstory·3d6348`: I grew up out there. He was listening when I told a girl how late she could leave it to get round the point without wetting her skirts. Soon as she was out the door he wanted to know what time she could get back by moonlight.
+- `saltstory·d0ffc4`: Get a price from each of them in private. I can meet one outrageous demand. Once they’ve had a chance to compare notes I’ll have four.
+- `saltstory·43212f`: What about my terms?
+- `saltstory·2ac641`: I gave you my word. Go if you want to. Could I prevail on you to stay while I go over what’ll happen to the next boatload of people from your part of the world if we lose this harbour?
 
 ### saltwar.js (104 lines)
 - `saltwar·47b8ec` name: The Free Captains

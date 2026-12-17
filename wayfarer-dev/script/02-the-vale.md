@@ -580,7 +580,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `arrive·3aac9d`: Go up to the old graves after dark and see who is taking delivery. Carefully. I would rather not write "wolves" again.
 - `arrive·6e7aa8`: Warden Ilse read Sorrel's bill of sale. The people in the cells were being sold to "the Deacon's people", at the old graveyard, after dark.
 
-### quests.js (853 lines)
+### quests.js (865 lines)
 - `quests·41ff94`: ${QD[id].name}: journal updated
 - `quests·fcbf01`: You again. Fine.
 - `quests·7304c8`: I have nothing to say. The rolls were in perfect order.
@@ -626,46 +626,46 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `quests·29043e`: I sold the Choir's map to the Gilded Hand. It will not stay lost forever.
 - `quests·ff4ebd`: Sister Maren has the Choir's map. The Ossuary is next on it, in red.
 - `quests·f167c1`: The Warden has the Choir's map. The passes stay shut, and the Ossuary is next on it, in red.
-- `quests·056b6b`: After dark. Up at the old graves. Three or four voices, and shovels.
-- `quests·d85d39`: I have three lanterns and I am still not going to look. Would you look?
+- `quests·4fb07a`: If you happen to be up by the old graves tonight, will you listen for somebody taking a breath? In between the singing, I mean. I’ve got myself into a state over it and I’d very much like a second opinion.
 - `quests·74351b`: What are you doing here?
-- `quests·852040`: Digging. The map says where. The Deacon sings them up and they walk east.
-- `quests·1bbcbd`: They said the Mother gives them back. I only want the one.
+- `quests·c903c3`: Would you mind stepping back a yard? You’re standing on the place they’ve given me. There’s a little square on the map with a number in it and I’m supposed to go down till I find out how many there are.
+- `quests·3ad3c5`: East. When he starts singing they get up and walk east. If you want them to look at you, you need to be over that side before they get to their feet. I’ve tried coming up beside them.
 - `quests·61fe25`: Where is this Deacon?
-- `quests·98c189`: Under the old crypt, in the middle. I have a key. I am not supposed to give anyone the key.
+- `quests·08dece`: Right in the middle, under the old crypt. When he calls down for another man I have to come and open up. Why? I’ve got the key here if it’s important.
 - `quests·c486ff` t: Give it to me. (Speech ${R.sk('speech')})
-- `quests·5a9a50` lines: ...Take it. If my brother is down there, tell him I looked.
-- `quests·3d6e45` lines: I cannot. He would know.
+- `quests·93dcf1` lines: Take it. If Edric asks, you tell him I looked in every single one. Even the ones I only helped with.
+- `quests·fbcbc5` lines: And when he put his hand out for it? Have you ever seen him wait for an answer? I’d have told him the truth before he’d even asked me.
 - `quests·f87b3c` t: Twenty coin for it.
-- `quests·f55678` lines: You do not have twenty coin. Neither do I. That is why I dig.
-- `quests·ba0d3a` lines: It is not as if they pay us.
+- `quests·5f3795` lines: Try down inside the seam. I found a whole week’s dinner money in the bottom of my coat once. I’d already written home for more.
+- `quests·d45842` lines: Mind putting it down a piece at a time? I want to see how much there’ll be after Effie’s had hers. She’s waited long enough to send me a bill for waiting.
 - `quests·c2968f`: Is the Choir hiring?
-- `quests·2731d4`: The Choir takes anyone who digs. Wear the grey. Do not speak to the Deacon unless he sings at you first.
+- `quests·f93b78`: Get yourself a grey hood. Wet the string a bit or you’ll be there all night threading it. Oh, and let him sing first. Somebody might’ve told me that before I opened my mouth.
 - `quests·029440`: I told Brother Ansel I would dig for the Pale Choir. In grey wool they take me for one of their own.
 - `quests·91a9e0`: About the singing
-- `quests·863b72`: Digging them up? The ones I buried? I did those properly!
-- `quests·eab138`: There is an old crypt in the middle. I keep it locked. Here. I do not want to know.
+- `quests·40b405`: You actually saw them digging? I can see why somebody’d have the flowers. What’s anybody going to do with half a dozen dead men? Here, thirty coin if you’ll see to that singer in the old crypt for me.
+- `quests·def09e`: I was down in the middle of that yard only yesterday with my ear to the door and the fellow was down there the whole time. Will you take thirty? I’ve got it on me. I’d like you to go down there and put a stop to it.
+- `quests·8aecb9`: Where did you get that? I was given to understand there were two of those in the world and Ilse would have to be laid out cold before anybody got the other one off her.
+- `quests·427f8f`: You’ll want this. There’s a knack to getting the old crypt open. If you can’t get it to turn, lift up on it the least bit. I’ve had to get a little taller every year I’ve been doing it.
 - `quests·1c0884`: Grave-robbers at the Old Graveyard
-- `quests·dea05a`: The Pale Choir. First article. Inside my Vale.
-- `quests·7f2179`: There is a crypt under those graves. If they have a singer down there I want him stopped. This is the evidence-room key. You are deputised. Do not make me regret it.
+- `quests·4096ab`: Slow down. You saw the grey and you saw the digging. Did you see anybody come up out of the ground? I’ll have to put that in the first line if we’re going to have the temple in on this.
+- `quests·70308f`: Under the old crypt, then. I had a man up there looking in every hole but the one with a door on it. I’m giving you authority to act for the Watch. Go down and stop that singer.
+- `quests·5c4b15`: Sixty now, out of what I’ve got here for extraordinary expenses. I’d be very pleased if you could give me some idea what to put on the other side of that when you get back.
+- `quests·48adec`: I want this back. It’s the spare out of the evidence room. I’ve already got a piece of paper on the hook to say who’s got it. Can you read your name from there?
 - `quests·5aeb2c`: The dead are being dug up
-- `quests·53b9b4`: The dead shall stay dead. It is not a suggestion.
-- `quests·a61bd4`: Take this with you. The light turns them. The crypt is locked; Wick keeps the key, and so does the Warden.
+- `quests·7271c5`: Did they let you get close enough to see what they’d done to the hands? I’m sorry. Come in and sit down. I’ve gone straight to what I shall have to do afterwards and you’ve still to go back up there.
+- `quests·5a44ee`: You know how to turn them already. Do you know how to get in? Try the man who keeps the ground or go straight to the Watch. I should go to Wick if you’ve a choice. He’ll be glad somebody’s come and told him.
+- `quests·70c1e6`: I’ll show you how to turn the dead. If you’re going into the old crypt you may be glad of the light. Get the key off Wick or the Warden before you go. It’s a long way back to find either of them.
 - `quests·d2f850`: I need the crypt key
-- `quests·efc895`: It hangs by the door of the hut. No. Here. I do not want to know.
-- `quests·fcfde7`: The evidence-room spare. Bring it back. You will not bring it back.
+- `quests·161ad3`: I’ve half a mind to take you down there and open it myself. Here, have it before I go and do something I’ll regret halfway down the steps.
 - `quests·51b91c`: The Choir's map
-- `quests·e1ab9a`: Every grave in the Vale. And the Ossuary, in red.
-- `quests·126fe6`: "For the Gravelord." So that is who pays in bone.
-- `quests·b0d984`: The passes stay shut. You have done the Watch a service.
+- `quests·28d02d`: Can I have a look at that on the flat? I can see one of those marks through the back and I think it’s right in the middle of a field we’ve been using for grazing.
+- `quests·172f98`: The Ossuary in red. For the Gravelord. So that’s the name we’ve been wanting. The passes stay shut. You’ll have two hundred and fifty out of my office and a Watch shield to take with you.
 - `quests·e57508`: The Warden has the Choir's map. Someone called the Gravelord is buying the war dead.
-- `quests·3c8e62`: Red ink. They always use red.
-- `quests·46eec8`: The Ossuary is a war ruin. The third article sealed it. If the Choir wants it open, then it must stay shut.
-- `quests·a8fdd2`: You carried this out of the dark. Carry this, too.
+- `quests·053fb5`: I know that red. That’s the old Ossuary. We sealed it under the third article after the war. Here, take my star. I’ll teach you the ward and how to mend what you can. Will you give me a little room to spread this out?
 - `quests·aa5256`: Sister Maren has the Choir's map. Someone called the Gravelord is buying the war dead.
 - `quests·d665c7`: A map you might want
-- `quests·daf4b2`: Ah. That. My employers would rather that stayed lost.
-- `quests·460ea5`: Three hundred coin, and you never saw it. The Hand remembers its friends.
+- `quests·1ce964`: I’d take it off your hands before you’ve had to go to the trouble of showing it to anybody. I’ve been given a little latitude on the price depending on how far round town it’s already been.
+- `quests·dd5393`: Three hundred. You’ll find it’s all good money. If anybody representing the Hand should ask about our business today I’d be quite content for you to say what a pleasure I was to deal with and leave it at that.
 - `quests·1f7243`: I sold the Choir's map to Aurelian Gharro. He pays in ordinary coin. His employers do not.
 - `quests·fed2a5` name: When the Lanterns Go Out
 - `quests·53aaf4` 20: The Shrine Road is lit again. Tell Old Wenlock.
@@ -751,17 +751,17 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `quests·d825b8`: There is a hermit on the east crag. A jar of jam, every solstice. He has never once said thank you.
 - `quests·ac43bf`: It is past the solstice. I have been busy. Take it up for me.
 - `quests·0aad5b`: Jam, from Sister Maren
-- `quests·f5922c`: Put it on the shelf. Not that shelf.
-- `quests·70f042`: Tell her it was adequate. Do not tell her I said adequate.
+- `quests·e5d5b9`: I’d like that on the lower shelf, please. The upper one’s for specimens. You can tell her I found it perfectly adequate. On second thoughts, tell her I had some straight out of the jar.
+- `quests·b793e9`: Here, would you take this? You can put your hand right down to the toe and get a good grip on a hot handle. I’ve been meaning to have the other one washed.
 - `quests·eb5109`: He said it was adequate
-- `quests·f226c4`: Adequate. From him that is a sonnet.
+- `quests·727440`: Adequate! I wish I’d written down how long I had those plums on the boil. Thirty coin, as promised. Wait a moment, I can teach you Mend before you go. Have you got time?
 - `quests·30b56a` name: Socks and Spellbooks
 - `quests·d5bb19` 10: Gilt raiders took a carter's load that held Harron Ashlar's notes on stone. Raid-Captain Sorrel Gilt keeps whatever looks valuable. Their camp is in the east hills, south of the Coast Road.
 - `quests·f8fe5a` 20: I have Harron's notes. He will want them back.
 - `quests·de2085` 100: Returned. He taught me what was in them.
 - `quests·567ee1`: Would you teach me?
-- `quests·b8456f`: I might. Raiders took a carter's load last month. My notes on stone were in it. They cannot read them. That is not the point.
-- `quests·a79916`: Bring them back. Then ask me again. I sell and I teach in the meantime, if you must.
+- `quests·7975b7`: I could make a start if I had my notes on stone. A carter was bringing them up last month when Sorrel Gilt’s lot took his load. Do you ever get out into those hills south of the Coast Road? I should be obliged if you’d look for them. In the meantime I can teach you out of what I’ve got here.
+- `quests·616561`: I’ve a lesson somewhere in the east hills at present. Sorrel Gilt took a load off a carter last month and my notes on stone went with it. If you get to their camp south of the Coast Road I’d be grateful to have them back. We can get on with the other subjects here.
 - `quests·080fe5`: Your notes on stone
 - `quests·2a573b`: Dog-eared. Somebody has been sitting on them.
 - `quests·2df6b0`: Sit down. Stone listens, if you speak slowly. Like this.
@@ -1098,14 +1098,14 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `quests·abe3c6` 40: I have Ned's good spade. There is a bit of Tom on the handle.
 - `quests·3901e2` 100: Ned has his spade, and has kept me a spot by the yew. He says there is no hurry.
 - `quests·5743aa`: The dead getting up
-- `quests·c144c5`: They keep getting up. Old Tom Halloway got up three times this week. Three! He never got up that much when he was alive.
-- `quests·4d7669`: Put six of them back down. Gently, if you can. Not too gently.
+- `quests·b0a05d`: Keep your feet there. Now, which side of you was I on when the boy asked me where his gran was? Ah, there’s the lamb. I’d done up to her.
+- `quests·d4f0fb`: Put six down for me, will you? Somewhere I can reach with the barrow come morning. Easy with Tom Halloway if you see him. There’s considerably less of Tom than there was on Monday.
 - `quests·8680f4`: Six of them are down
-- `quests·a0b63c`: That is quieter. Thank you. I will have the spades out in the morning.
-- `quests·75fdf6`: Spade. One of them took my good spade. Forty years I have had that spade. Old Tom has it now, out among the stones after dark, and I bet he is digging all wrong.
+- `quests·fa9d29`: That makes six and there’s your forty. Just a moment, where’d you come by that? Turn it so I can see the handle. Well, I take back a good deal of what I’ve been saying about Tom Halloway.
+- `quests·05511d`: I’ll take the count from here. There’s forty coin for your trouble. Could you do with another job? Old Tom’s walked off with my good spade. You’ll find him among the stones after dark with forty years of my living in his hands.
 - `quests·d5a333`: Your good spade
-- `quests·91cca3`: There she is. Bit of Tom on the handle. I will scrub it.
-- `quests·f72325`: I have kept you a spot by the yew. Lovely spot. No hurry.
+- `quests·653735`: There’s a place on the back just fits the ball of my thumb. I showed it to a boy once and he spent an afternoon trying to put one in for himself with a little piece of broken pot.
+- `quests·04277d`: Oh, Tom. I’ll have to get a brush to that. Here, fifty. I’ve a nice bit of ground saved you by the yew and I’ll have no objection at all if you’d care to wait till I’m in mine before you use it.
 - `quests·7814fc`: Ned Gravel has kept me a spot by the old yew. He says there is no hurry.
 - `quests·801738`: There you are. Have a bun. I know you have had one. Have another.
 - `quests·a9e5da`: I helped get Grimtooth. Ask anybody. Ask me.
@@ -1434,6 +1434,18 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `quests·ed819a`: The tinker. No "other". Say it again, I like it.
 - `quests·61ac91`: ${QD[id].name}: with ${q.lost} dead, that is the end of it.
 - `quests·c2bf26`: The leaves move, and there is no wind. It might be a word. It might be "go away".
+- `quests·ec427a`: Where did you get the plums?
+- `quests·1e5d92`: Hold your hand under a branch and the little yellow plums drop into it when they’re ready. I picked them a day early once. First thing Harron wanted to know was where I’d been off to in such a hurry.
+- `quests·bb65ae`: I spent a term explaining to that young woman what I meant by adequate. If she’s forgotten she can look at the foot of practically any essay she wrote for me.
+- `quests·792454`: How will I recognize your notes?
+- `quests·99c439`: Look for something a man might take to be valuable if he couldn’t read a word of it. I had the corners done in brass after I dropped it down the stair. I rather regret the expense now.
+- `quests·66c491`: How can I test Stoneskin?
+- `quests·3ce596`: You can stop pinching yourself. Go on, see if you can still undo a button. Good. Now get a friend to tap you on the elbow and see how much of it you feel.
+- `quests·34f8c4`: What should I listen for?
+- `quests·8be657`: Go on, sing a bit of anything you know. Now go straight back to the beginning without stopping. See, you have to get a breath in somewhere. They were still at it when I’d walked the length of the wall and back.
+- `quests·55aec5`: What time did you hear it?
+- `quests·6da977`: Nine at the earliest. If you’re coming up before four I’ll leave a light in the hut for you. Pull the door hard. I had to put the bolt back on with the wrong screws.
+- `quests·39f05f`: Six takes us up to dark. I went over once and spent the night out here with a lantern looking for a foot I’d put somewhere sensible.
 
 ### thread.js (22 lines)
 - `thread·7aac4a`: s coin die carries a mark, a ring of tally lines, that is not a summoner
@@ -3350,7 +3362,8 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `charlist·6d395e`: Tick Chorister
 - `charlist·188d48`: Tick Mechanic
 
-### charmodels.js (3 lines)
+### charmodels.js (4 lines)
+- `charmodels·507a64`: Model unavailable. Showing the original character.
 - `charmodels·a82ff6`: s own colours are known: the tunic
 - `charmodels·285de3`: s hair; a hat its own colour (by joint, so a hat
 - `charmodels·8bf755`: s bones (already made). Moves them to the model
@@ -3398,75 +3411,60 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `cheats·6be980`: Every place is on your map.
 - `cheats·4fb3f6`: Story moved on. Check your journal.
 
-### choir2.js (93 lines)
+### choir2.js (78 lines)
 - `choir2·fc166d`: The hymn that closes it
-- `choir2·19ccfa`: There is a hymn that opens the ground and there is a hymn that closes it. The Deacon only ever taught us the first.
-- `choir2·0d129b`: I learned the second by listening at the crypt door when he thought we had all gone up. I have never sung it aloud to anyone.
+- `choir2·3242e8`: He’d do it every time he went away, even if he was only going as far as the hut. I’d sit with my back against the other side of the door and move my mouth along with him till I could do it too.
+- `choir2·ffc717`: If you’d been up here a bit earlier you might have heard the other one. I came with the idea I’d try it on my own. I got down as far as the door and I could hear him clearing his throat on the other side.
 - `choir2·95bfc9` t: Teach it to me. (Speech ${R.sk('speech')})
 - `choir2·785f93`: Brother Ansel taught me the hymn that closes the crypt. It is eight lines, and it is sung with the door shut.
-- `choir2·547004` lines: Listen, then. It is eight lines, and the tune falls in the places where you expect it to rise.
-- `choir2·d3f561`: Sing it at the crypt door with the door shut. If you sing it with the door open it does nothing at all.
-- `choir2·78c872`: Now there are two of us who know it. I have wanted that for longer than I knew.
-- `choir2·34d90f` lines: I cannot. If he heard that I had passed it on, he would sing me down there with the rest of them.
-- `choir2·4a7161`: Ask me again when he is no longer under our feet.
+- `choir2·500874` lines: Eight lines to it. Take a good breath after the fourth. Where you’d go up in the one they do out here you go down in this one. Have the door shut before you start or we could be here all night.
+- `choir2·044ea8` lines: When he’s away I’ll do it. Please don’t ask me again while he’s downstairs. He was showing us last night how much he could hear through the stone and I’d been talking to a man about going home.
 - `choir2·9fd2ed`: Your brother
-- `choir2·dbd65e`: You have been down there, and you came back up, so you saw all of them.
-- `choir2·06f455`: My brother is Edric. He is taller than I am, and he has a split in his left eyebrow from a fall when he was nine. Was he there?
+- `choir2·9c447a`: Edric. He’s a little taller than me now. There’s a place in his left eyebrow where the hair won’t grow. He fell when he was nine and we got told off for putting butter on it. Was he down there?
 - `choir2·c36bc0` t: He was there. I put him down.
 - `choir2·18a82e`: I told Brother Ansel that his brother Edric was among the dead in the crypt, and that I put him down. He has taken off the grey.
-- `choir2·b6dba9` lines: Then he is lying still, which is more than the Choir ever gave him.
-- `choir2·641b1c`: I dug for them for a year to get him back. I would have dug for another year. Thank you for saying it to my face.
-- `choir2·4a45d4`: I am taking off the grey. I do not know yet what I am without it.
+- `choir2·8ada68` lines: I used to think about what he’d want for his supper when I got him home. Lately I’ve been thinking if I could just find him a place to lie down. I’m glad you told me. Will you give me a hand getting this thing over my head?
 - `choir2·1c0565`: I told Brother Ansel that I put his brother down in the crypt. He did not thank me for it.
-- `choir2·5df470` lines: You put him down. You say it the way a man says he has drowned a dog.
-- `choir2·1a13bf`: I asked and you answered. I will not thank you for the answer.
+- `choir2·071614` lines: Is that all you’ve got to say about him? I’ve told you where he fell when he was nine and what we put on the cut and you come back and tell me you put him down. You can go now.
 - `choir2·0cfb14` t: He was not there.
 - `choir2·03f69a`: I told Brother Ansel that his brother was not in the crypt. That was not true.
-- `choir2·48869c` lines: Not there. Then he is still walking somewhere, and the Deacon never had him.
-- `choir2·c20de9`: I will keep looking. The map showed other places besides this one.
+- `choir2·8ef297` lines: Well, that’s all right, then. There’s places on that map they haven’t been to yet. If you’d said he was there I don’t think I could have gone down for a look. Will you stay a bit?
 - `choir2·f2b5ab` t: I did not look at their faces.
-- `choir2·37b47b` lines: No. I do not suppose anyone does look.
-- `choir2·7cba98`: Then I still do not know, and I will go on as I was until I do.
+- `choir2·c30ab6` lines: I asked you because I thought you might have had to get close. It’s funny, you can have somebody come right up to you in that dark and it’s their feet you find yourself looking at.
 - `choir2·060074`: The others in grey
-- `choir2·416961`: There are about thirty of us in the grey between here and the pass. Most of them are there for one grave, the same as I was.
-- `choir2·3fa336`: They will not listen to the Warden and they will not listen to the temple. They might listen to one of their own who has stopped digging.
-- `choir2·705dec`: I will go to them and tell them what was in the crypt, and who is paid for it. If I do not come back, then it did not work.
+- `choir2·6ef9fd`: There’s about thirty between here and the pass. I know who nearly every one of them’s been looking for. If I start with that I think they’ll stay long enough to hear where the money comes from. Give me a chance to go on my own.
 - `choir2·66ccd1`: Brother Ansel has gone to the rest of the Pale Choir in the Vale, to tell them what he saw and ask them to stop.
 - `choir2·aac700`: Sing the crypt shut
-- `choir2·b3a254`: I have never sung it aloud. I will do it tonight, with the door shut, the way it is meant to be done.
-- `choir2·6299fe`: If it works you will hear nothing at all afterwards. That is how you will know it has worked.
+- `choir2·8a8013`: Come round here a moment. I’ve only ever done it facing out and I’d feel a good deal better with somebody between me and those steps.
+- `choir2·b358bb`: Oh, I’d forgotten you get that little bit back at the end. As a boy I’d go down a step at a time singing the same word to see where I sounded best.
 - `choir2·23479b`: Brother Ansel sang the crypt under the graveyard shut.
 - `choir2·272e1f`: Help me close the crypt
-- `choir2·a9720b`: You know the words to it? Then I will hold the door and you sing, and I will try not to hear a line of it.
-- `choir2·1af91f`: It is shut. I felt it go through the door and into my hands. I will mortar the frame in the morning, and that will be the end of it.
+- `choir2·52c029`: I’ll hold the door to. I’ll go as far as that with you. I’ll wait if you run out of wind. Sal says I put her off even when I’m only mouthing the words.
+- `choir2·8910c3`: Where you had to take a breath, somebody tried the door. I felt it here, look. There’s the shape of the latch in my hand.
 - `choir2·820b30`: I sang the crypt under the graveyard shut myself, with the hymn Brother Ansel taught me. Wick Tallow held the door.
 - `choir2·fa20de`: The crypt is still open
-- `choir2·7e130f`: An open crypt is the temple's business, whatever the Watch may say about it. I will say the rite of closing over it at dawn.
-- `choir2·f6d12e`: It is an old rite and a long one. It holds for as long as the one who said it meant what she said.
+- `choir2·de4b9a`: Yes, I can close it. Keep this open for me. I need the name they gave the place at the dedication and somebody’s put all the old names in the back under the new ones.
+- `choir2·16b2f6`: I’ve signed for it there, just below today’s date. If ever you come in here and find somebody else using this book would you ask them to look at that page? I’d like them to know what I’ve undertaken.
 - `choir2·0874da`: Sister Maren said the rite of closing over the crypt under the graveyard.
 - `choir2·51b91c`: The Choir's map
-- `choir2·e35986`: Every one of mine is on here. Every grave I ever dug, and my father's before me, each with a red mark beside it.
-- `choir2·741b39`: Give it to me. It goes into the ground with the next one I bury, under the box, where nobody ever digs twice.
+- `choir2·5f2ca8`: I’ll have that under the next coffin before anybody comes up for the service. Here’s sixty of my own for letting me see to it. I’d rather not have somebody coming up here with a list of names for me to dig round.
 - `choir2·828438`: I gave the Choir's map to Wick Tallow, to bury under the next coffin. Someone called the Gravelord is buying the war dead.
 - `choir2·3dbbc2`: Burn the Choir's map
-- `choir2·dda7ff`: A list of where everybody is lying. No good ever came of keeping a list like that.
-- `choir2·a36cc0`: Put it on the brazier. I will stand here until it is ash, and then I will rake the ash into the path.
+- `choir2·bacd43`: I’ve got a good fire for it. Are you sure you’ve read all you mean to read? If there’s anything there you want to ask somebody about you’ll have to do it from memory afterwards.
+- `choir2·b367e8`: That red bit held on quite a while. I had a mind to get the poker and turn it over and see what was on the back. I let it go. Here, you can have the pleasure of emptying it out.
 - `choir2·b007e4`: I burned the Choir's map at Ned Gravel's brazier. Nobody will dig by it again. Nobody in the Vale has read the part marked in red, either.
 - `choir2·76c8e7`: Wick Tallow has the Choir's map, to bury under the next coffin. The Ossuary was next on it, in red.
 - `choir2·a421f7`: I burned the Choir's map. The Ossuary was next on it, in red, and I am the only one who saw that.
 - `choir2·1ad633`: What becomes of the six
-- `choir2·6d8f1d`: Six of them are lying in the grass where they dropped. They cannot stay there, whatever else happens.
-- `choir2·3a8c1f`: Wick can put them back properly, each one in their own place, but it is three days of digging and he will want paying for it. Or there is the brazier. Or we leave them where they are and hope.
+- `choir2·a26275`: I’ve got all six names and where they go. Forty’ll get Wick to put them back. If you want them burnt, look at me and say so. We can always leave them lying here and take our chances.
 - `choir2·7f2b7c` t: Pay Wick to rebury them. (40)
-- `choir2·8dc145` lines: Wick is not here to do it. It will have to be one of the other two ways.
-- `choir2·e05e3e` lines: He will not dig for three days on a promise. Come back when you have the forty.
+- `choir2·e1837a` lines: There was a time I could’ve done it for you. Watch me try and get off this wall. Well? Do I burn them or do we go home and leave them out?
+- `choir2·a8de01` lines: What do I do with that, pay him for one and let you pick a favourite? Come back when you’ve got the forty.
 - `choir2·e68482`: I paid Wick Tallow to rebury the six that Ned Gravel wanted put down, each in their own grave.
-- `choir2·2368a6` lines: That is the right way to do it. Each of them had a name, and I can still tell you all six.
-- `choir2·7a7851`: I will stand by him while he does it, and say them as they go down.
+- `choir2·847dbd` lines: I’ll take the list up with him. Some of these go in together. I want to be certain he stops long enough over each to give them their own names.
 - `choir2·d844a9`: I had the six that Ned Gravel wanted put down burned, so that they would stay down.
-- `choir2·27e003` lines: It will keep them down. It is not how any one of them asked to go.
-- `choir2·cc32e8`: I will do it myself. Do not ask me to be glad about it.
-- `choir2·8cb4b7` lines: Then we hope. I have not had much luck with hoping this year.
+- `choir2·ec9023` lines: Go on home. I’ve had money off all six families to bury their people once already. I’d as soon be by myself while I do this.
+- `choir2·7049ac` lines: Tell anybody who asks I’ll be here first thing tomorrow. Please don’t put any words of your own in after that.
 - `choir2·04d52e`: Which lamps matter
 - `choir2·29fc3f`: Most of them are only lamps. Seven of them are not, and those seven were set where they stand for a reason that is older than the road.
 - `choir2·bb4a4a`: I am the last one who knows which seven. I have been meaning to tell somebody for ten years, and I have kept putting it off.
@@ -3616,6 +3614,9 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `combat·120bab`: You have marked nowhere.
 - `combat·206145`: Enough! Take it, take all of it!
 
+### complexion.js (1 lines)
+- `complexion·2f88b6`: Forked beard
+
 ### crafts.js (75 lines)
 - `crafts·7fe88f` d: Putting power into things: the five old runes cut into gear, and spells bound into weapons, armour, rings and amulets with a captured spirit. Runecraft and enchanting are one art now.
 - `crafts·0a1a93` perks: Runes and enchantments hold a quarter more
@@ -3692,6 +3693,12 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `crafts·983e5d`: You fill your waterskin.
 - `crafts·25f95a`: Your mouth is dry as dust. Drink something.
 - `crafts·f9a33e`: You are thirsty.
+
+### creation.js (4 lines)
+- `creation·f3ee47`: Crown feathers
+- `creation·a25769`: Braid volume
+- `creation·a0bf76`: Crest height
+- `creation·0180ce`: Missing eye on 
 
 ### crow.js (10 lines)
 - `crow·f2727f`: Indoors, the crows are not interested.
@@ -4524,6 +4531,12 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `fates·44dd96`: A quarter more stamina.
 - `fates·f0f100`: ${n}: you know ${SPELLS[id].n} now.
 
+### features.js (4 lines)
+- `features·d0041a`: Raised tails
+- `features·edb0d6`: Gentle slope
+- `features·651854` 12: Lower muzzle
+- `features·03bcda` 16: Voice grille
+
 ### fight.js (26 lines)
 - `fight·cfc67e` n: Bulwark Arms
 - `fight·506473` d: Carry a shield together with a two-handed weapon.
@@ -4552,7 +4565,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `fight·bf9640`: You draw a quarter faster.
 - `fight·bc108a`: A full draw looses two arrows.
 
-### game.js (95 lines)
+### game.js (96 lines)
 - `game·fb81b0`: ${e.name} travels with me now.
 - `game·c353a3`: Weapon put away.
 - `game·b980a1`: Weapon drawn.
@@ -4596,6 +4609,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `game·d3591d`: Tell him to stay
 - `game·c1accd`: the post-rider's pony
 - `game·1a89b6`: Pick lock: ${LOCK_NAMES[lk.lvl]}
+- `game·d1ecb9` sub: Pick the plants below the sill
 - `game·8d9fff` verb: Clear the fall
 - `game·6c57fd` verb: Burn the webs
 - `game·71f94d`: Try combination
@@ -4810,6 +4824,32 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `hardy·fcb8f5`: You are dead on your feet. Find a bed.
 - `hardy·fb0acd` cold: You are cold. A fire would help, or a roof.
 - `hardy·243471`: You are freezing. Get to a fire.
+
+### heritage.js (24 lines)
+- `heritage·d41db7`: Temple locks|Chin braid|Braided chops
+- `heritage·46e35e`: Gill buds|Trailing barbels|Gill fronds
+- `heritage·f0c28f`: Ear plumes|Throat plume|Fan feathers
+- `heritage·680ed7`: Flint spurs|Crystal beard|Geode fans
+- `heritage·f965ef`: Short chops|Chin tufts|Split chops
+- `heritage·6c5860`: Leaf buds|Root beard|Leaf clusters
+- `heritage·b7b153`: Short whiskers|Swept whiskers|Whisker fan
+- `heritage·60747d`: Fur stripes|Rosettes|Fur flecks|Chevrons
+- `heritage·4e2091`: Veil tips|Silken locks|Veil fan
+- `heritage·586ed1`: Beard knots|Bound beard|Twin braids
+- `heritage·c83279`: Fin tips|Long barbels|Fin fans
+- `heritage·6bd17f`: Scales|Ripples|Pearls|Diamond scales
+- `heritage·65330b`: Jaw tufts|Pointed beard|Forked chops
+- `heritage·a1dc87`: Jaw spines|Chin horns|Spine fans
+- `heritage·270a74`: Scales|Diamond scales|Bars|Scutes
+- `heritage·b5e5da`: Fuzzy cheeks|Pollen tassels|Fluff fans
+- `heritage·3af9ea`: Spore buds|Mycelium|Spore clusters
+- `heritage·cd52fe`: Silk tufts|Fur collar|Silk fans
+- `heritage·297eed`: Eyespots|Plumes|Fur flecks|Moons
+- `heritage·282b45`: Brass studs|Cable beard|Copper fins
+- `heritage·f3b869`: Twin crescents
+- `heritage·547495`: Three diamonds
+- `heritage·ff275e`: Right spiral
+- `heritage·f1b451`: Diamond scales
 
 ### highlight.js (10 lines)
 - `highlight·651b65`: , with a picture of a reply where he had marked 
@@ -5419,6 +5459,9 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `lifestory·c58310`: And so you came up the Kingsroad to Halwick with thirty coin and an old soldier's habit of sitting with your back to the wall.
 - `lifestory·b0e4cb` sallow: This is what you remember, or what you have pieced together since you woke. 
 
+### lineage.js (1 lines)
+- `lineage·e39355`: Temple braids
+
 ### lines.js (323 lines)
 - `lines·851fdd` name: The one who knew
 - `lines·f16e4c` sign: Somebody started to tell the baker something on Tuesday, and then bought a loaf.
@@ -5994,7 +6037,20 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `mylife·cb5179`: You look at the sky like a herder does, before you look at anything else.
 - `mylife·5b22d0`: You carry yourself like someone who has killed something bigger than a wolf.
 
-### news.js (213 lines)
+### news.js (226 lines)
+- `news·52dd17`: Character creation and new conversations
+- `news·fbce2e`: Choose from sixteen visual ancestries. Customize your face, eyes, markings and clothes. Far Lands travellers use the same features and carry them into their calamity forms.
+- `news·ba85a7`: Listen with Wick at the old graves, ask Harron about his notes, or follow Rose’s letter to Saltmarrow. The Admiral will wait for your answer and recognizes a Gullwatch Light you lit early.
+- `news·b511c2`: Windows, market rounds and the Vale clock
+- `news·a14ce8`: On touch, tap Aim, then tap an object to select it. Tap the action prompt to use it or Inspect to look closer. Nearby detailed models are available on Low sharpness with HD models enabled.
+- `news·d8ffd5`: Dunstan now walks between his fruit, fish and spice stalls without disappearing during a shift change.
+- `news·52d1e4`: Finishing a major Vale storyline now preserves its full seven-day countdown even late in a run.
+- `news·34063c`: Fish, spices and orchard fruit
+- `news·1633ad`: Find Dunstan at the northeast apple stall from 8 to noon, northwest fish stall from noon to 3 and southeast spice stall from 3 to 6. Hold Z and press E to buy a piece of stock. Sneaking makes it theft.
+- `news·a8fd61`: Kitchen gardens
+- `news·ac938c`: Pick the yellow Sunwort and red Hollinberries below the side windows. Each grows back after three days.
+- `news·9b38f3`: Window shutters
+- `news·6593a4`: With HD models enabled, try the side windows at Odda’s shop and the cottages in Little Hollin. Hold Z to aim, then press E to open or close the shutters. Your save remembers each window.
 - `news·cdcfa3`: The Saltmarrow market
 - `news·c90638`: Hold Z and aim at an apple at the fruit stall northeast of Saltmarrow’s square. Press E to buy when Dunstan is there. Sneaking makes it theft.
 - `news·382c57`: Try Z and E on a cupboard or drawers. Point at a stack to take it, the frame to browse, or a moving panel to close. Owners can walk over to put misplaced goods back.
@@ -6210,9 +6266,9 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `news·574e0f` foot: <button data-a="close">Close</button>
 
 ### objects.js (17 lines)
-- `objects·e4937a`: Manifest HTTP
+- `objects·e4937a`: Manifest HTTP 
 - `objects·395a1f`: Incompatible room manifest
-- `objects·5f7302`: Bad placement
+- `objects·5f7302`: Bad placement 
 - `objects·baed85`: Using original room
 - `objects·8330ae`: Buy the cottage before rearranging its furniture.
 - `objects·18143b`: The chair is occupied.
@@ -6500,7 +6556,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `rules·c21886`: It smells of ${EFFECTS[f].n.toLowerCase()}, and of failure.
 - `rules·de57bd`: Journal updated
 
-### screens.js (113 lines)
+### screens.js (114 lines)
 - `screens·43dfe7`:  · will not open
 - `screens·1e4e2f`: That journey was started before Build 13.4. Magic, skills and levelling have changed, and it will not open. Start a new journey.
 - `screens·cbd51e`: That save would not open.
@@ -6514,6 +6570,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `screens·b9e3d2`: What do you look like?
 - `screens·052211`: What have you been doing?
 - `screens·522d1d`: And your name?
+- `screens·5c47c5`: Classic appearance
 - `screens·6a267a`: Harm ${d.dmg} · ${d.spd >= 1.2 ? 'fast' : d.spd <= .75 ? 'slow' : 'steady'} · reach ${d.reach}${d.twoH ? ' · two hands' : ''} · ${SKILLS[d.sk].n}${d.silver ? ' · bites the dead' : ''}
 - `screens·0002d1`: Gilt colours
 - `screens·559f71`:  · Rune of ${R.RUNE_FX[rn].n}
@@ -6626,6 +6683,10 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `seadungeons·d8b954` name: Captain Kell's Tomb
 - `seadungeons·a11721`: The Cellars of Fort Grimhold
 - `seadungeons·5834eb` name: The Captain's Strongbox
+
+### sills.js (2 lines)
+- `sills·9b38f3` name: Window shutters
+- `sills·026bc8`: Hollinberry Bush
 
 ### since.js (53 lines)
 - `since·208906`: What has happened since
@@ -7048,6 +7109,34 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `streets·209b17`: The figure eight
 - `streets·80de03`: The rib roads
 - `streets·0b1e98`: Three wax cells
+
+### studio.js (26 lines)
+- `studio·b20e2d` head: Head width and size
+- `studio·9549fd` depth: Profile depth
+- `studio·682f9f` nose: Nose or muzzle
+- `studio·e61147` angle: Outer eye tilt
+- `studio·c2cb8d`: <button type="button" data-a="studio" data-k="
+- `studio·dd0fb2`: Choose a body. Your background below determines skills, powers and story reactions.
+- `studio·f7a714`: Face details
+- `studio·98c0b2`: Starting shape
+- `studio·9f17c3`: Pigment wash
+- `studio·ceec59`: Resting expression
+- `studio·84bf9c`:  facial details
+- `studio·678320`: Surface pattern
+- `studio·3bc87c`: Facial marking
+- `studio·324db3`: Detail pigment
+- `studio·17bc46`: Pattern and marking strength
+- `studio·c77ad8`: Skin texture
+- `studio·13ad3e`: Hair and beard dye
+- `studio·978f0d`: Starting details
+- `studio·c791ab`: Hair color for new cuts
+- `studio·ed5bad`: <p>This model keeps its sculpted hair or head covering.</p>
+- `studio·e49578`: Accent color
+- `studio·3cb004`: Cheek tattoos
+- `studio·07efac`: Corruption appearance
+- `studio·1d0a84`: <p>Cosmetic only. This does not change your allegiance or the world.</p>
+- `studio·585aed`: Belt accessory
+- `studio·7a05ce`: <p>Cosmetic only. These items do not change gear stats.</p>
 
 ### survive.js (88 lines)
 - `survive·183bec`: You need air.
@@ -8149,7 +8238,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `ui·9bce0e` hydrashore: The Burning Mere
 - `ui·c65c8e` titanseat: The Titan's Seat
 - `ui·214c33`: 800 26px ui-rounded,system-ui,sans-serif
-- `ui·8417a1`: <b>${esc(info.name)}</b><span>${G.touch ? '' : '<kbd>E</kbd>'}<em>${esc(info.verb)}</em>${f?.precise && !f.tooFar && info.verb!=='Move closer' ? ' · <kbd>I</kbd> Examine' : ''}${f?.precise && canReturn(f.ob) ? ' · <kbd>R</kbd> Put back' : ''}${info.sub ? ' · ' + esc(info.sub) : ''}${info.val ?
+- `ui·bfa115`: <b>${esc(info.name)}</b><span>${G.touch ? '' : '<kbd>E</kbd>'}<em>${esc(info.verb)}</em>${f?.precise && !G.touch && !f.tooFar && info.verb!=='Move closer' ? ' · <kbd>I</kbd> Examine' : ''}${f?.precise && canReturn(f.ob) ? ' · <kbd>R</kbd> Put back' : ''}${info.sub ? ' · ' + esc(info.sub) : ''}${info.val ? 
 - `ui·d4782b`: <span>Level up ready</span>
 - `ui·e1a5e6`: <span>Blade poisoned</span>
 - `ui·1233d1` sub: Drag to turn · Scroll to zoom
@@ -8271,6 +8360,13 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `vfall·6c4974`: The Vale is gone: ${FALLS[f.line].title.toLowerCase()}. I got out, and there is no going back to the Vale as it was.
 - `vfall·f68045`: The Vale is gone.
 - `vfall·2b34a6` null: People are still coming in from the Vale, with what they could carry. ${FALLS[v.fall.line].title}, they say, and nobody wants to say more than that.
+
+### wardrobe.js (5 lines)
+- `wardrobe·ff4c6e`: Court doublet
+- `wardrobe·5e5aaf`: Temple vestment
+- `wardrobe·61e3e9`: Harbour jacket
+- `wardrobe·6da733`: Utility pouch
+- `wardrobe·f2edcb`: Herb bottles
 
 ### work.js (130 lines)
 - `work·14449d` ask: Has the Watch any work?

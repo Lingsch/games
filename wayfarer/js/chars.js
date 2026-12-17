@@ -1,3 +1,5 @@
+import {posture} from './trades.js';
+import {express} from './creation.js';
 // Wayfarer: people. Big heads, big painted eyes, simple tapered limbs, mitten hands: every person is built from a
 // "look" (people, build, face, hair, outfit, gear) so no two need be alike. One merged mesh per bone, posed in code.
 import * as THREE from './three.js';
@@ -253,13 +255,13 @@ export function buildHuman(Lk, gear = {}) {
     if (P.length) { const sg = new THREE.BufferGeometry(), nv = P.length / 3, SW = new Float32Array(nv * 4); for (let i = 0; i < nv; i++) { SW[i * 4] = 1; SW[i * 4 + 1] = CW[i]; }
       sg.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); sg.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); sg.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); sg.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(SI, 4)); sg.setAttribute('skinWeight', new THREE.BufferAttribute(SW, 4));
       const sk = new THREE.SkinnedMesh(sg, mat); root.add(sk); sk.bind(new THREE.Skeleton(order), new THREE.Matrix4()); sk.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, .9, 0), 2.6); sk.boundingBox = new THREE.Box3(new THREE.Vector3(-2, -1, -2), new THREE.Vector3(2, 2.8, 2)); root.userData.skin = sk; } }
-  root.scale.setScalar(L.h);
+  root.scale.setScalar(NT?.creation?.scale ?? L.h);
   const rest = {}; for (const kx in B) rest[kx] = B[kx].rotation.clone();
-  return { kind: 'human', root, body, B, mat, face, L, gear, rest, height: 1.72 * L.h, pose: { cyc: Math.random() * 6, t: Math.random() * 10, blink: 1 + Math.random() * 3, frame: 'open', talkT: 0 }, cur: {}, mounts,
+  return { kind: 'human', creation:NT?.creation, root, body, B, mat, face, L, gear, rest, height: 1.72 * L.h, pose: { cyc: Math.random() * 6, t: Math.random() * 10, blink: 1 + Math.random() * 3, frame: 'open', talkT: 0 }, cur: {}, mounts,
     bow: gear.weapon?.type === 'bow', robed: !NB && (outfit === 'robe' || outfit === 'dress'), floaty: k === 'wraith', nm: NT?.file || null, Lk, extra: NB?.extra || null, eyes: NB?.extra?.eyes || null };
 }
 export let CANT = .62; export const setCant = v => { CANT = v; };
-export function setFace(m, name) { if (!m.face) { if (m.eyes && m.pose.frame !== name) { m.pose.frame = name; m.eyes.scale.y = name === 'shut' || name === 'sleep' ? .12 : name === 'happy' ? .55 : 1; } return; } if (m.pose.frame === name) return; m.pose.frame = name; const i = FACE_FRAME[name] ?? 0; m.face.material.uniforms.uUvT.value.set((i % 4) * .25, i < 4 ? .5 : 0, .25, .5); }
+export function setFace(m, name) { if(m.creation)return express(m,name); if (!m.face) { if (m.eyes && m.pose.frame !== name) { m.pose.frame = name; m.eyes.scale.y = name === 'shut' || name === 'sleep' ? .12 : name === 'happy' ? .55 : 1; } return; } if (m.pose.frame === name) return; m.pose.frame = name; const i = FACE_FRAME[name] ?? 0; m.face.material.uniforms.uUvT.value.set((i % 4) * .25, i < 4 ? .5 : 0, .25, .5); }
 export function disposeModel(m) { m.root.traverse(o => { if (o.isMesh) { o.geometry.dispose(); if (o.isSkinnedMesh) o.skeleton.dispose(); } }); m.mat.dispose(); if (m.face) m.face.material.dispose(); }
 
 // ---------- animation ----------
@@ -332,6 +334,7 @@ export function animate(m, dt, st) {
   T.footL = [0, 0, 0]; T.footR = [0, 0, 0]; T.pelvis = Z3;
   T.armL = [s * A * .7, 0, .09 + br * .01]; T.armR = [-s * A * .7, 0, -.09 - br * .01]; T.foreL = [-.14 - A * .55 - Math.max(0, -s) * A * .35, 0, 0]; T.foreR = [-.14 - A * .55 - Math.max(0, s) * A * .35, 0, 0]; T.handL = Z3; T.handR = Z3;
   T.footL = [(Math.max(0, -s) * .45 - Math.max(0, s) * .3) * A, 0, 0]; T.footR = [(Math.max(0, s) * .45 - Math.max(0, -s) * .3) * A, 0, 0];      // heel down in front, toe down behind
+  posture(m,T,st,c,sp)
   by = Math.abs(s) * A * .05; brz = s * A * .03;      // the hips roll a little
   { const ry = m.root.rotation.y; let dy = ry - (p.ly ?? ry); p.ly = ry; dy -= Math.round(dy / TAU) * TAU; p.yr = (p.yr || 0) + (clamp(dy / Math.max(dt, .001), -5, 5) - (p.yr || 0)) * Math.min(1, dt * 7); brz -= p.yr * .035 * Math.min(1, sp / 4); }      // lean into a turn
   if (!A && !st.sit) { const w = Math.sin(p.t * .55 + (p.w0 ?? (p.w0 = Math.random() * 6))); brz += w * .02; T.spine[2] = -w * .028; T.head[2] = w * .018; T.spine[0] += br * .014; T.armL[0] += w * .03; T.armR[0] -= w * .03; }      // weight from foot to foot at rest
