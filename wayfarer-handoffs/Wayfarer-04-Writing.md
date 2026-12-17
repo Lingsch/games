@@ -1,4 +1,6 @@
 # Wayfarer | 04 • Writing & Worldbuilding
+**Gameplay release update · December 17, 2026 CT.** [Build 16.23 at 6c37f89](https://github.com/Lingsch/games/commit/6c37f894c4ec0318298df24e844b60a8f89ad26c) is live. Dunstan now walks both market shift changes. Both placed ledger inscriptions survive reload, unlocking Tally’s desk leaves The Second Ledger unstarted, and taking the quest ledger advances it to stage 20 once. Use those evidence and acquisition states when mapping dialogue. The shared regional deadline is 30 elapsed days after the actual Vale fall. Preserve these conditions in player dialogue and avoid disclosing hidden deadlines. The Script Hub at 975abf9 records Halwick 07 and Saltmarrow 01 closed within their stated review coverage. Halwick 08’s 39-passage retest set stays in order, with 37 newly revised spans. Gameplay integration of selected scripts remains pending.
+
 
 ## Paste into the chat
 

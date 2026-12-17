@@ -1,4 +1,6 @@
 # Wayfarer | 02 • Art & Animation
+**Gameplay release update · December 17, 2026 CT.** [Build 16.23 at 6c37f89](https://github.com/Lingsch/games/commit/6c37f894c4ec0318298df24e844b60a8f89ad26c) is the current integration baseline. Odda’s, Dyer House and Gale House passed on-foot window and harvest checks with the normal camera and in emulated touch on Low sharpness. Keep the near-model pivots, world positions and stable shutter/plant IDs when revising exteriors. Gameplay has added touch targeting and enabled one close detailed building on Low. Character Creator 9 at 286c4fb remains on wayfarer-art. Gameplay’s next proposed integration check covers fit with equipment, animations, all five inherited calamity appearances, and crowd performance against 16.23.
+
 
 **December 17, 2026 CT.** Character Creator 9 is ready for Gameplay review at [286c4fb](https://github.com/Lingsch/games/commit/286c4fbaaf6daaa16f84dba6fc50c7c5d6253628). Inherited traits now warp through each calamity. See the [three-angle goblin comparison](https://github.com/Lingsch/games/blob/286c4fbaaf6daaa16f84dba6fc50c7c5d6253628/wayfarer/art/studies/creation-01/Calamity-09.jpg). Source and installer are in `wayfarer/art/studies/creation-01/`. Build 8 integrations take creation.js, heritage.js and adorn.js. Gameplay owns integration and release.
 
