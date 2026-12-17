@@ -1,6 +1,7 @@
 // Wayfarer: things people ask of you, and the ways each can go. Stories are the Vale's own from the MMO
 // (the singing in the graveyard, the lamps, the turnips, the guild ledger, the bounties), told so that you can
 // solve them as a deputy, a thief, a liar or a friend. Nobody is safe from you; a quest whose people die just ends.
+import { registerAppleLead } from './appleLead.js';
 import { S, G, X, on, dayOf, isNight, pick } from './core.js';
 import { ITEMS, SPELLS } from './data.js';
 import * as R from './rules.js';
@@ -18,6 +19,7 @@ const learn = id => { if (!S.spells.includes(id)) { S.spells.push(id); if (!S.sp
 const has = (id, n = 1) => R.itemCount(id) >= n, disp = (k, n) => { const s = S.npc[k] = S.npc[k] || {}; s.disp = (s.disp || 0) + n; };
 const topic = (npc, q, when, a, then, opts) => T.push({ npc, q, when, a, then, opts });
 export const Q = { topic, st, flag, setFlag, set, give, pay, has, disp, learn, QD, T };      // for work.js
+registerAppleLead(Q);
 // when a story stops what was raising them, some things stop coming back
 const quiet = (f, ...ids) => { setFlag(f); for (const k of ids) S.world.dead[k] = dayOf() + 9999; };
 const spot = k => G.cells.vale?.spots[k] || (BUILDINGS[k] ? { x: BUILDINGS[k].x, z: BUILDINGS[k].z } : null);

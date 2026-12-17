@@ -1,4 +1,5 @@
-import { markOf } from './inscriptions.js';
+import { addAppleScar } from './appleScar.js';
+import { appleMark, markOf } from './inscriptions.js';
 import { relative, tableSpot, tablePose } from './furniture.js';
 // Interactive Object Standards v1. Activate only catalog-backed stock from a
 // reviewed runtime subset. Physical display stock is separate from buybacks.
@@ -33,8 +34,9 @@ export async function loadRoom(loader, c, original) {
             pos.length !== 3 || !pos.every(Number.isFinite)) throw Error('Bad placement ' + id);
         ids.add(id);
         // Meshopt recenters geometry. Keep the authored pivot for reach checks.
-        nodes.set(mesh, { kind:'display', id:[doc.cell, doc.anchor, id].join('/'),
-          item, owner, mesh, movable:actions.includes('move'), home:pos, origin:mesh.position.clone(), x:pos[0], y:pos[1], z:pos[2], material:entry.material });
+        const stockId=[doc.cell,doc.anchor,id].join('/');
+        nodes.set(mesh, { kind:'display', id:stockId,
+          item:stockId===appleMark.id ? appleMark.item : item, owner, mesh, movable:actions.includes('move'), home:pos, origin:mesh.position.clone(), x:pos[0], y:pos[1], z:pos[2], material:entry.material });
       }
       return { ...glb, nodes };
     } catch (error) {
@@ -124,6 +126,7 @@ export function syncDisplay(c) {
     }
   }
   c.display?.forEach(o => {
+    if(o.id===appleMark.id && !o.mesh.getObjectByName('stalk-scar')) addAppleScar(o.mesh);
     const saved = S.world.displayPositions?.[o.id];
     const [x,y,z] = o.home;
     const support = c.table ? {...c.table.home,y:.82,hw:.8,hd:.45} : c.tableSurface;

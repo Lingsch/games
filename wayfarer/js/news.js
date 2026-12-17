@@ -2,6 +2,7 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ["Build 16.25", "Harry’s marked apple", ["Look closely at the red apples in Odda’s shop. Turn the marked fruit toward the light to read the name around its stalk. You can ask Odda about it with the apple still on the counter.", "If the shop apple is already gone, Odda can still give you a lead."]],
   ['Build 16.24', 'Character creation and new conversations', [
     'Choose from sixteen visual ancestries. Customize your face, eyes, markings and clothes. Far Lands travellers use the same features and carry them into their calamity forms.',
     'Listen with Wick at the old graves, ask Harron about his notes, or follow Rose’s letter to Saltmarrow. The Admiral will wait for your answer and recognizes a Gullwatch Light you lit early.'

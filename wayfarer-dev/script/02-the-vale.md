@@ -2894,6 +2894,19 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `marriage·eeff82`: the Harbour House in Saltmarrow
 - `marriage·9c5a50`: ${NPCS[k].name} is dead. I married them before the Four. I do not know what to write.
 
+### appleLead.js (11 lines)
+- `appleLead·fc6226`: Odda says a boy called Harry marked his growing apples. His mother comes to Halwick to sharpen scissors.
+- `appleLead·12723e`: Whose name is on this apple?
+- `appleLead·531607`: Well, I never. Give it a turn so I can see the other side of the stalk. Is there a little bit of an R there or has he got all the way round to the Y?
+- `appleLead·5f602e`: Go on, have a look how far in it goes. You’d have to eat halfway down that apple to get rid of Harry. He did it in the summer when the thing was about as big as the end of my thumb.
+- `appleLead·d96bbe`: There’s a woman comes in here for lamp oil whose little boy has a tree of his own. She says every year he counts the apples about a fortnight too soon and buys the most astonishing things on the strength of them.
+- `appleLead·15df97`: Has anyone asked about the apples?
+- `appleLead·b7622f`: He’s been in here twice. First time he stood at the door and asked could he look at my apples. Second time he brought a stool. I gave him a leg up myself and we looked through the top layer together.
+- `appleLead·a0ff0d`: Who sold you the apples?
+- `appleLead·8081a1`: I bought everything on that cart from the woman who drove it up here. If you’ve a mind to tell me I’ve been buying stolen goods I’d be ever so much obliged if you’d wait till the shop empties.
+- `appleLead·6999f9`: What do you want for the red apple?
+- `appleLead·ffd861`: Same as any of the others. I did think about asking a bit extra for the writing. Only there’s so few people called Harry that I can see myself eating it come closing time.
+
 ### arcana.js (26 lines)
 - `arcana·e2d9c3`: ${dual ? 'Both hands' : ''}${dual && u > .2 ? ', ' : ''}${u > .2 ? 
 - `arcana·eaaa32`: Both hands need to be free: no shield and no two-handed weapon.
@@ -4956,8 +4969,9 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `horses·69daa4`: Two notes. Horses do not do stairs.
 - `horses·348338`: Two notes. ${mine().name} comes.
 
-### inscriptions.js (3 lines)
+### inscriptions.js (4 lines)
 - `inscriptions·c7ba40` note: The soldier’s tag on the table in the widow’s cottage has Tobias’s name on the back.
+- `inscriptions·0b405f` note: HARRY is cut around the stalk of a red apple at Odda’s. The leg of the first R bends back toward the A.
 - `inscriptions·3e2eb4` note: Under the ledger on the left desk at the Registrar’s Office I found the first pair of numbers, 4 and 7.
 - `inscriptions·a1719f` note: The ledger on the right desk at the Registrar’s Office has the second pair, 2 and 9.
 
@@ -6037,7 +6051,10 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `mylife·cb5179`: You look at the sky like a herder does, before you look at anything else.
 - `mylife·5b22d0`: You carry yourself like someone who has killed something bigger than a wolf.
 
-### news.js (226 lines)
+### news.js (229 lines)
+- `news·62319f`: Harry’s marked apple
+- `news·72e1c2`: Look closely at the red apples in Odda’s shop. Turn the marked fruit toward the light to read the name around its stalk. You can ask Odda about it with the apple still on the counter.
+- `news·7ca544`: If the shop apple is already gone, Odda can still give you a lead.
 - `news·52dd17`: Character creation and new conversations
 - `news·fbce2e`: Choose from sixteen visual ancestries. Customize your face, eyes, markings and clothes. Far Lands travellers use the same features and carry them into their calamity forms.
 - `news·ba85a7`: Listen with Wick at the old graves, ask Harron about his notes, or follow Rose’s letter to Saltmarrow. The Admiral will wait for your answer and recognizes a Gullwatch Light you lit early.
