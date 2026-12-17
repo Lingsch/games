@@ -6,6 +6,10 @@
 
 ## Current status
 
+December 17, 2026 CT. [Verified Script Hub 4b971ea](https://github.com/Lingsch/games/tree/4b971ea214b41ae7854e545de831e2068f6129bd/wayfarer-script). S01 closed with all 86 passages in the tested document rated human. H08 received 96% AI on its 41 replacements alone. Kept H08-131 and H08-134 intact and revised 39 flagged spans. Next review file Halwick_08_Retest_02_Changes_Only.docx contains 1,371 words. Earlier PDF coverage limits still apply. Gameplay integration pending.
+
+### December 16 results
+
 December 16, 2026 CT. [Verified Script Hub fc89783](https://github.com/Lingsch/games/tree/fc897832c1cf991523c6d0a20aeabbee968290b0/wayfarer-script). Retests of changes only. H07 at 7% closed with eight final edits. H08 at 30% has 41 replacements for retest. S01 at 15% has 14 replacements totalling 457 words. Keep the 86-paragraph S01 set intact for the next report. Latest changes untested. First report coverage limits still apply. No runtime changes.
 
 ### First reports
@@ -1108,5 +1112,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-16 | Closed H06. Verified 24,327 new words in H07, H08 and S01 on Script Hub 167c531. | Writing awaits review. Gameplay owns integration. |
 | 2026-12-16 | Verified f577399. Matched reported text and revised 308 passages. | Writing to review changes-only retests. Gameplay integration pending. |
 | 2026-12-16 | Verified fc89783. Updated 63 passages after retesting. | H07 closed. Writing reviews H08 and S01 next. |
+| 2026-12-17 | S01 closed and H08 revised at 4b971ea. | Await H08 retest. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
