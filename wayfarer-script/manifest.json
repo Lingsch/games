@@ -108,6 +108,16 @@
       },
       "runtime_mapping": "pending",
       "notes": "wayfarer-script/north/saltmarrow-01.md"
+    },
+    {
+      "path": "wayfarer-script/campaign/choir-01.jsonl",
+      "git_blob": "736f0f4d557e7fc781f2d9897aa1bcf278bc81d7",
+      "entries": 233,
+      "counts": {
+        "draft": 233
+      },
+      "runtime_mapping": "pending",
+      "notes": "wayfarer-script/campaign/choir-01.md"
     }
   ]
 }
