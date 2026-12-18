@@ -15,7 +15,7 @@ December 18, 2026 CT. [16.27](https://github.com/Lingsch/games/commit/afdf364730
 
 ## Master checklist
 
-Director recommendation for Rod. No build or publication authorized by this review. The latest Gameplay chat proposed workshop, paid work and shop reactions. Its older file suggests registrar records. Art suggested waterfront equipment. Prioritize one playable route before expanding either queue.
+Rod approved the December 18 sequence. This coordination update changes documentation only. The latest Gameplay chat proposed workshop, paid work and shop reactions. Its older file suggests registrar records. Art suggested waterfront equipment. Prioritize one playable route before expanding either queue.
 
 | Priority | Owner | Work and completion evidence |
 |---|---|---|
@@ -30,7 +30,7 @@ Director recommendation for Rod. No build or publication authorized by this revi
 
 Retain staff and fists, trails, effects, sound, physical performance, regional art outside the Vale and Salt Coast, restoration, housing and rebuilding. Verify wider survivor consequences, competing regional powers, control threshold, Makers and replay against existing systems before scheduling replacements. World control weighting and exact secret-route targets remain open in the design bible.
 
-Next decision for Rod is whether to prioritize the campaign and combat check ahead of the three proposed workshop builds. Future reports should name the player action, where to try it, what changed, the release revision and what still needs work.
+Rod chose integration, a campaign check and combat ahead of the workshop cycle. Art prepares combat assets and Writing maps the four Vale routes in parallel. After the playtest, Director ranks blockers and recommends the first combat encounter to improve. Future reports should name the player action, where to try it, what changed, the release revision and what still needs work.
 
 ## How to direct a session
 
@@ -58,5 +58,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-15 | Live visibility report logged on wayfarer-handoffs. Verified main and gh-pages a1d1d7d, art 50005b7, role reports at cfe47a3. No reproduction on Rod’s device. | Director confirms location and settings with Rod. Gameplay investigates any missing Saltmarrow displays. Halwick remains unpublished. |
 | 2026-12-16 | Reconciled role reports at 21858f4 with main and gh-pages 46f55cf and art a3d752e. Saltmarrow report is consistent with limited object coverage. Source review only. | Gameplay to assess market example. Window and flower actions open. No release requested. |
 | 2026-12-18 | Compared available role chat history, December 14 checklist, shared design and handoffs at b7fafa6 against main and gh-pages afdf364, art b9e6d25 and script 975abf9. Source review only. | Rod chooses sequence. Gameplay owns pending integration. Director tracks player-visible outcomes. |
+| 2026-12-18 | Director recorded Rod’s approved roadmap on wayfarer-handoffs at the 16.27 baseline. Planning only. | Track integration, campaign findings and combat before workshop expansion. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
