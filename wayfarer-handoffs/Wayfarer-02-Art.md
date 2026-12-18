@@ -1,5 +1,21 @@
 # Wayfarer | 02 • Art & Animation
 
+## Approved priorities • December 18, 2026 CT
+
+Rod approved the [Director’s roadmap](Wayfarer-01-Director.md). This section supersedes earlier task queues and sample prompts. At review, [16.27](https://github.com/Lingsch/games/commit/afdf3647307e7d7566b6afc45447f48f9c5b0bf1) was live. Recheck current source before starting.
+
+**Combat animation is the next art priority.** Work on `wayfarer-art`. Gameplay owns integration and release.
+
+1. Compare [Batch 03 HD](https://github.com/Lingsch/games/tree/b9e6d25/wayfarer/art/animations/weapons/03-hd) with [combat.js](https://github.com/Lingsch/games/blob/afdf364/wayfarer/js/combat.js) and the pending Build 13 weapon changes. Account for all 14 axe, mace and hammer moves. Give Gameplay the clip names, intended moves, grip axes, contact and recovery frames, timing conversion and exact revision. Reuse working files.
+2. Review a representative fight for readable enemy windup, contact, stagger and recovery. Supply missing reactions and fix demonstrated clipping or timing defects. Agree on the test opponent and rig with Gameplay before expanding coverage.
+3. Prioritize remaining weapon families, trails and impact effects from the fight results. Recount spell coverage before starting a school.
+
+Keep the existing HD, rig, timing and interactive object standards. Include placement manifests for new interactable props. Defer additional creator variations, waterfront decoration and repeat fitting passes unless a specific defect blocks play. Builds 10–13 already exist at [b9e6d25](https://github.com/Lingsch/games/tree/b9e6d25/wayfarer/art/studies/character-market-10-13).
+
+**Cycle report.** State what changed, where and how a player can try it, what remains unpublished or untested, which roadmap goal it advances, and the next three planned builds. Include branch, revision, tests, blockers and next owner. Update your handoff and end replies with the three project links.
+
+## Earlier delivery notes
+
 ## December 17, 2026 CT · Builds 10–13 ready for Gameplay
 
 [Art delivery and installation order](https://github.com/Lingsch/games/tree/b9e6d255fddb713d976f883a8f0dd4f728c037f8/wayfarer/art/studies/character-market-10-13) at `b9e6d25` on `wayfarer-art`, tested against public 16.27 (`afdf364`). Rod retired Harry’s marked-apple event. Apply the standalone removal first, then the calamity, workwear, market and weapon patches. The removal keeps ordinary shop stock, historical inventory, and Follow the Baskets as a separate conversation-led investigation. Supersedes the earlier marked-apple direction below.
@@ -12,7 +28,7 @@ Art tested 384 race/calamity/detail/body configurations across all 16 ancestries
 
 **Harry’s marked apple (16.25).** Odda’s display has eight apples. Only in_store/store/apple_01 carries the curved HARRY inscription and the reversed leg of the first R. The normal inspect control, rotation and zoom reveal it in place. A distinct inventory item retains identity through trade. The playtest covered all eight targets, a moved apple, purchase, theft, resale, buyback, eating, merchant restock and reload. Reading the mark gives no item, costs no time or coin and records the clue once. A 16.24 save that had already bought all eight apples kept its stock and money. Odda supplied the alternate lead without recording a firsthand sighting. The flags are harryAppleSeen and harryAppleLead.
 
-**Next work.** The three-build cycle is complete. The recommended next Vale content is the temporary registrar, followed by Little Hollin’s family records. Map those investigations to consent, evidence, Tally’s status and existing save data. Halwick 08 remains in Writing retest. Florrie’s handcart and the other H05 branches are separate future work. Physical handheld performance remains unmeasured. A connected desktop browser could not attach during the hardware check. Repeat the close conversation, seated, mounted and crowded scenes on real devices and record frame times.
+**Previous proposal, superseded December 18.** The three-build cycle is complete. The recommended next Vale content is the temporary registrar, followed by Little Hollin’s family records. Map those investigations to consent, evidence, Tally’s status and existing save data. Halwick 08 remains in Writing retest. Florrie’s handcart and the other H05 branches are separate future work. Physical handheld performance remains unmeasured. A connected desktop browser could not attach during the hardware check. Repeat the close conversation, seated, mounted and crowded scenes on real devices and record frame times.
 
 
 **December 17, 2026 CT · [Build 16.24](https://github.com/Lingsch/games/commit/516c4f5fe941b2b75ae74189141e55c195eedc57) is live on main and gh-pages.** [Creator 9 source](https://github.com/Lingsch/games/commit/286c4fbaaf6daaa16f84dba6fc50c7c5d6253628) is integrated in the New Journey creator and generated Far Lands residents. All sixteen visual ancestries use the current four gameplay backgrounds. Facial controls, fitted eyes, markings, wardrobe and five calamity appearances share the runtime character models. Chromium exercised customization, narrow layout, save/reload and eight residents including a lich-warped traveller. Geometry suites checked 730 corrupted models and 146 fittings. Physical handheld frame rates, mounted and seated extremes and the closest dialogue camera still need hands-on review.
@@ -24,7 +40,7 @@ Art tested 384 race/calamity/detail/body configurations across all 16 ancestries
 
 ## Paste into the chat
 
-> This is Wayfarer 02 | Art & Animation in Jon’s Games. Use the GitHub connector for Lingsch/games. Read wayfarer-handoffs/Wayfarer-Start-Here.md and wayfarer-handoffs/Wayfarer-02-Art.md on the wayfarer-handoffs branch, then check current source and relevant handoffs. Before every batch read Wayfarer-Interactive-Object-Standards.md and its schema on wayfarer-handoffs. Apply v1 to all artwork, deliver measured placement manifests, preserve HD quality and gameplay, and flag legacy retrofit needs. Continue the Vale art queue. Publish art batches to wayfarer-art. Give Gameplay the exact commit and paths for integration. Gameplay owns game code and deployment. Skip standalone previews unless requested. Stay within this role and the current request. Before finishing, update only your handoff with verified changes, open questions and the next step. If GitHub is unavailable, use the attached copy and give me the update to save. End replies with the three project links.
+> This is Wayfarer 02 | Art & Animation in Jon’s Games. Use the GitHub connector for Lingsch/games. Read wayfarer-handoffs/Wayfarer-Start-Here.md and wayfarer-handoffs/Wayfarer-02-Art.md on the wayfarer-handoffs branch, then check current source and relevant handoffs. Before every batch read Wayfarer-Interactive-Object-Standards.md and its schema on wayfarer-handoffs. Apply v1 to all artwork, deliver measured placement manifests, preserve HD quality and gameplay, and flag legacy retrofit needs. Follow the December 18 priorities above. Verify the 14 heavy-weapon clips and prepare enemy reactions. Publish art batches to wayfarer-art. Give Gameplay the exact commit and paths for integration. Gameplay owns game code and deployment. Skip standalone previews unless requested. Stay within this role and the current request. Before finishing, update only your handoff with verified changes, open questions and the next step. If GitHub is unavailable, use the attached copy and give me the update to save. End replies with the three project links.
 
 ## Standing requirements for all future artwork
 
@@ -194,5 +210,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-17 | Creator 9, 286c4fb. 192 mesh builds, 6,000 identity comparisons, Pip reviewed at three angles. | Gameplay verifies animation, equipment, crowd performance and release. |
 
 | 2026-12-17 | Art b9e6d25, builds 10–13 and marked-apple removal tested against 16.27. | Gameplay integrates in package order and playtests for release. |
+| 2026-12-18 | Director recorded Rod’s approved roadmap on wayfarer-handoffs at the 16.27 baseline. Planning only. | Verify the 14 heavy-weapon clips and prepare enemy reactions. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
