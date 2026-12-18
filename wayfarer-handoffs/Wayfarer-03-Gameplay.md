@@ -14,6 +14,27 @@ Defer the registrar, family records and workshop cycle until after this review. 
 
 **Cycle report.** State what changed, where and how a player can try it, what remains unpublished or untested, which roadmap goal it advances, and the next three planned builds. Include branch, revision, tests, blockers and next owner. Update your handoff and end replies with the three project links.
 
+## Gameplay cycle • December 18, 2026 CT
+
+**Build 16.28, first of six.** Gameplay published [50a55f0](https://github.com/Lingsch/games/commit/50a55f074a19bbee6b58f6ed24e66728492db8ce) to main and gh-pages. All 18 changed public files matched the tested bytes and both retired modules returned HTTP 404. Art 10–13 came from [b9e6d25](https://github.com/Lingsch/games/tree/b9e6d25/wayfarer/art/studies/character-market-10-13). All eight display placements at Odda’s sell ordinary apples. Harry’s Talk option “What happened to your baskets?” starts the separate investigation. A purchased or stolen legacy fruit keeps its inventory identity and functions as an ordinary apple. Loading removes the two retired clue entries and flags, even when a journal entry survives without its flag.
+
+**Player checks.** Open a new journey or continue an older one. Visit Odda in Halwick for the fruit and speak to Harry for the basket trail. Look at Pim and Tally’s clerk clothes, Tam, Ada and Jory’s aprons, or equip a spear or sword. Regional calamities also change wings, fins, tails and vegetation on the corresponding character forms.
+
+**Testing.** Chromium exercised the four-step creator, title-screen Continue, and the actual Harry conversation button. The shop checks used accelerated travel and actual display transactions. A 16.27 character bought the formerly marked fruit and carried an in-progress basket investigation, a witness flag and unrelated journal text into 16.28. The old fruit could be eaten and stayed consumed after save and reload. The purchase remained absent from the display, the coin and inventory matched, and the old clue cleared. A fresh character could purchase once. A staged crowd of eight calamity-altered residents rendered with the player’s spear equipped. Runtime checks covered five named outfits, 4,032 spear/sword animation samples, 384 character configurations and 2,688 expression transitions. Desktop Chromium used software graphics. Physical-device frame times and a complete ordinary-control campaign remain open.
+
+**Writing reconciliation.** Checked the nine Script Hub files against their manifest at [975abf9](https://github.com/Lingsch/games/tree/975abf9/wayfarer-script) and regenerated the live script. All 9 previously mapped H04, 60 H07 and 71 S01 entries still match after normalization for punctuation and live actor names. Of the 61 prior basket entries, 53 match in full. H05-051 keeps Marta’s runtime signature. H05-068 keeps her signed-bill agreement and removes the clue callback. H05-014–017, 021 and 058 are superseded in the basket route, alongside Odda’s earlier 001–005 and 010. Linnet’s witness consent and the counter evidence still have their own route. Unmapped writing and Halwick 08 retest 03 remain outside the game.
+
+| Build | Gameplay deliverable |
+|---|---|
+| 16.28 | Consolidate Art 10–13, retire the clue, reconcile writing and test old and fresh characters. Released. |
+| 16.29 | Play the Choir from Wick through the fall and north pass into Salt Coast gameplay. Compare Wenlock teaching the player with teaching Tam Reed. Track whether a surviving witness can recall the choice. Record the actual calamity and a regional intervention separately. |
+| 16.30 | Fix and replay verified campaign problems in controls, object interactions, fights and consequences. |
+| 16.31 | Integrate Art’s delivered 14 axe, mace and hammer moves. Compare the same fight against the Combine Guard, a humanoid shield-bearer, using the same player rig and equipment per weapon. |
+| 16.32 | Improve enemy windups, reactions, dodge and block using that encounter. |
+| 16.33 | Tune impact, sound and effects. Replay the fight and collect physical-device timing where available. |
+
+**Next owner.** Gameplay owns 16.29. Writing can use the Choir, the seven lamps and Tam for its two-choice witness trace. Art’s [Build 14 combat package](https://github.com/Lingsch/games/tree/9ff53e4305d1e5c577bf0560f15ee763efb04278/wayfarer/art/studies/combat-14) is ready for 16.31. Workshop and merchant expansion and additional minor investigations stay deferred through the campaign and combat review.
+
 ## Earlier delivery notes
 
 ## Paste into the chat
