@@ -1,8 +1,24 @@
 # Wayfarer | 03 • Gameplay & Engineering
 
+## Approved priorities • December 18, 2026 CT
+
+Rod approved the [Director’s roadmap](Wayfarer-01-Director.md). This section supersedes earlier task queues and sample prompts. At review, [16.27](https://github.com/Lingsch/games/commit/afdf3647307e7d7566b6afc45447f48f9c5b0bf1) was live. Recheck current source before starting.
+
+**Finish integration, play the campaign, then prioritize combat.** Gameplay owns game changes and publishing through `main` and `gh-pages`. Check current revisions and existing saves before applying patches.
+
+1. Follow the [delivery order](https://github.com/Lingsch/games/tree/b9e6d25/wayfarer/art/studies/character-market-10-13). Remove Harry’s marked-apple event first. Keep all eight ordinary apples, old inventories and the conversation-led Follow the Baskets investigation. Integrate Art 10–13, verify crowded scenes, equipment and combat, and reconcile approved dialogue against the [Script Hub](https://github.com/Lingsch/games/tree/975abf9/wayfarer-script). Preserve unpublished drafts separately.
+2. Starting from a fresh character, follow a Vale storyline through the fall, escape and a regional intervention. Use ordinary controls. Compare two choices after reload, including what a surviving NPC knows. Tell Writing which route you used. Report where a player gets lost, combat feels weak or consequences disappear. Distinguish ordinary play, accelerated tests and untested steps.
+3. Integrate the 14 existing axe, mace and hammer moves with Art’s timing guidance. Compare the same encounter before and after. Check impact, damage timing, recovery, enemy reactions, visibility and performance. Record real-device results separately from emulation.
+
+Defer the registrar, family records and workshop cycle until after this review. Test each release candidate, fix regressions and verify published revisions and files when release is authorized.
+
+**Cycle report.** State what changed, where and how a player can try it, what remains unpublished or untested, which roadmap goal it advances, and the next three planned builds. Include branch, revision, tests, blockers and next owner. Update your handoff and end replies with the three project links.
+
+## Earlier delivery notes
+
 ## Paste into the chat
 
-> This is Wayfarer 03 | Gameplay & Engineering in Jon’s Games. Use the GitHub connector for Lingsch/games. Read wayfarer-handoffs/Wayfarer-Start-Here.md and wayfarer-handoffs/Wayfarer-03-Gameplay.md on the wayfarer-handoffs branch, then check current source and relevant handoffs. Check the live release against the Halwick preview and the existing engineering backlog. Report what is ready, what needs testing and what remains unpublished. Stay within this role and the current request. Before finishing, update only your handoff with verified changes, open questions and the next step. If GitHub is unavailable, use the attached copy and give me the update to save. End replies with the three project links.
+> This is Wayfarer 03 | Gameplay & Engineering in Jon’s Games. Use the GitHub connector for Lingsch/games. Read wayfarer-handoffs/Wayfarer-Start-Here.md and wayfarer-handoffs/Wayfarer-03-Gameplay.md on the wayfarer-handoffs branch, then check current source and relevant handoffs. Follow the December 18 priorities above. Complete pending integration, test a campaign route and prioritize combat. Stay within this role and the current request. Before finishing, update only your handoff with verified changes, open questions and the next step. If GitHub is unavailable, use the attached copy and give me the update to save. End replies with the three project links.
 
 ## Current status
 
@@ -16,7 +32,7 @@
 
 Writing source [975abf9](https://github.com/Lingsch/games/commit/975abf9abbaf05367dff595d9a5e267bdc0e6c3c). H05 IDs used in 16.25 · 001–005, 010. H05 IDs used in 16.26 · 013–017, 021, 024, 027, 031–033, 035–039, 041–043, 045–052, 054–058, 060, 066–076, 079–083, 085, 087, 092–094, 099, 102, 105, 107–109, 211. Existing runtime names are retained where the manuscripts use aliases.
 
-**Next work.** The three-build cycle is complete. The recommended next Vale content is the temporary registrar, followed by Little Hollin’s family records. Map those investigations to consent, evidence, Tally’s status and existing save data. Halwick 08 remains in Writing retest. Florrie’s handcart and the other H05 branches are separate future work. Physical handheld performance remains unmeasured. A connected desktop browser could not attach during the hardware check. Repeat the close conversation, seated, mounted and crowded scenes on real devices and record frame times.
+**Previous proposal, superseded December 18.** The three-build cycle is complete. The recommended next Vale content is the temporary registrar, followed by Little Hollin’s family records. Map those investigations to consent, evidence, Tally’s status and existing save data. Halwick 08 remains in Writing retest. Florrie’s handcart and the other H05 branches are separate future work. Physical handheld performance remains unmeasured. A connected desktop browser could not attach during the hardware check. Repeat the close conversation, seated, mounted and crowded scenes on real devices and record frame times.
 
 ### Previous release through 16.24
 
@@ -200,5 +216,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-16 | [16.19 at 0f1dbd6](https://github.com/Lingsch/games/commit/0f1dbd6e88b7f9c7aedbfe796aa898eacf52b43c) live. Three passes, Tide and Offshore, 692 indoor targets and nine market apples. Verified all 201 published changes. | Gameplay checks on-foot reach and long saves, then outdoor interactions. |
 | 2026-12-17 | 16.22 live at 534a7b7. 34 shutters, 68 harvests, 27 market goods. | Gameplay checks approaches, merchant pathfinding and touch. |
 | 2026-12-17 | 16.23 live at 6c37f89. All three route and save checks complete, Vale and regional clocks corrected, Pages run 317 verified. | Gameplay owns the next approved integration and physical-device checks. |
+| 2026-12-18 | Director recorded Rod’s approved roadmap on wayfarer-handoffs at the 16.27 baseline. Planning only. | Complete pending integration, test a campaign route and prioritize combat. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
