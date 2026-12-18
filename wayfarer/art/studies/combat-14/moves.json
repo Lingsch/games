@@ -1,0 +1,142 @@
+[
+  {
+    "take": "01-Axe-Chop.glb",
+    "clip": "axe.chop",
+    "slot": "MOVES.axe[0]",
+    "first": 1,
+    "accent": 12,
+    "hold": 1,
+    "recovery": 14,
+    "last": 26
+  },
+  {
+    "take": "02-Axe-Wide-slash.glb",
+    "clip": "axe.wide-slash",
+    "slot": "MOVES.axe[1]",
+    "first": 27,
+    "accent": 39,
+    "hold": 1,
+    "recovery": 41,
+    "last": 55
+  },
+  {
+    "take": "03-Axe-Overhead-slam.glb",
+    "clip": "axe.overhead-slam",
+    "slot": "MOVES.axe[2]",
+    "first": 56,
+    "accent": 73,
+    "hold": 2,
+    "recovery": 76,
+    "last": 93
+  },
+  {
+    "take": "04-Axe-Charged-slam.glb",
+    "clip": "axe.charged-slam",
+    "slot": "CHARGED.axe",
+    "first": 94,
+    "accent": 119,
+    "hold": 2,
+    "recovery": 122,
+    "last": 140
+  },
+  {
+    "take": "05-Axe-Lunging-chop.glb",
+    "clip": "axe.lunging-chop",
+    "slot": "DASHES.axe",
+    "first": 141,
+    "accent": 154,
+    "hold": 1,
+    "recovery": 156,
+    "last": 169
+  },
+  {
+    "take": "06-Mace-Backhand.glb",
+    "clip": "mace.backhand",
+    "slot": "MOVES.mace[0]",
+    "first": 170,
+    "accent": 178,
+    "hold": 1,
+    "recovery": 180,
+    "last": 191
+  },
+  {
+    "take": "07-Mace-Chop.glb",
+    "clip": "mace.chop",
+    "slot": "MOVES.mace[1]",
+    "first": 192,
+    "accent": 202,
+    "hold": 1,
+    "recovery": 204,
+    "last": 215
+  },
+  {
+    "take": "08-Mace-Uppercut.glb",
+    "clip": "mace.uppercut",
+    "slot": "MOVES.mace[2]",
+    "first": 216,
+    "accent": 228,
+    "hold": 1,
+    "recovery": 230,
+    "last": 243
+  },
+  {
+    "take": "09-Mace-Charged-uppercut.glb",
+    "clip": "mace.charged-uppercut",
+    "slot": "CHARGED.mace",
+    "first": 244,
+    "accent": 265,
+    "hold": 2,
+    "recovery": 268,
+    "last": 283
+  },
+  {
+    "take": "10-Mace-Lunging-chop.glb",
+    "clip": "mace.lunging-chop",
+    "slot": "DASHES.mace",
+    "first": 284,
+    "accent": 296,
+    "hold": 1,
+    "recovery": 298,
+    "last": 310
+  },
+  {
+    "take": "11-Hammer-Wide-sweep.glb",
+    "clip": "hammer.wide-sweep",
+    "slot": "MOVES.hammer[0]",
+    "first": 311,
+    "accent": 328,
+    "hold": 2,
+    "recovery": 331,
+    "last": 348
+  },
+  {
+    "take": "12-Hammer-Ground-slam.glb",
+    "clip": "hammer.ground-slam",
+    "slot": "MOVES.hammer[1]",
+    "first": 349,
+    "accent": 369,
+    "hold": 3,
+    "recovery": 373,
+    "last": 391
+  },
+  {
+    "take": "13-Hammer-Charged-slam.glb",
+    "clip": "hammer.charged-slam",
+    "slot": "CHARGED.hammer",
+    "first": 392,
+    "accent": 422,
+    "hold": 3,
+    "recovery": 426,
+    "last": 445
+  },
+  {
+    "take": "14-Hammer-Lunging-slam.glb",
+    "clip": "hammer.lunging-slam",
+    "slot": "DASHES.hammer",
+    "first": 446,
+    "accent": 463,
+    "hold": 2,
+    "recovery": 466,
+    "last": 483
+  }
+]

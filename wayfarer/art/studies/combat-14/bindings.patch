@@ -1,0 +1,48 @@
+diff --git a/wayfarer/js/chars.js b/wayfarer/js/chars.js
+index 8eb48c0..88cb7a5 100644
+--- a/wayfarer/js/chars.js
++++ b/wayfarer/js/chars.js
+@@ -8,6 +8,7 @@ import { charMat, faceMat } from './toon.js';
+ import { faceTex, FACE_FRAME } from './atlas.js';
+ import { mulberry32, strSeed, clamp, TAU, damp } from './core.js';
+ import { templateFor, bodyFrom, moveExtra } from './charmodels.js';
++import { HEAVY_CLIPS } from './heavy-clips.js';
+ import { BONES, CLIPS } from './clips.js';
+ 
+ export const SKIN = { human: [0xf4c8a0, 0xe9b388, 0xd89c70, 0xbd7d52, 0x93603e, 0xf8d9bc], varr: [0x9d7652, 0x7f5c3e, 0xb48f66, 0x62492f, 0xc6a880, 0x8a8078, 0xe8e0d0, 0x2e2622, 0xa8552e, 0x5a5e66],
+@@ -379,7 +380,7 @@ export function animate(m, dt, st) {
+   if (st.aim > 0 && m.bow) { T.spine[1] = -.7; T.head[1] = .6; T.armL = [-1.57, 0, 1.05]; T.foreL = [-.05, 0, 0]; T.armR = [-1.45, 0, .5]; T.foreR = [-.5 - st.aim * 1.6, 0, 0]; }
+   { const w = m.bow && m.mounts?.weapon; if (w && w.parent === B.wL) { const k = st.aim > 0 ? Math.min(1, st.aim * 3) : 0; w.rotation.y = CANT * k; } }
+   let rate = 13; if (B.wR) T.wR = [Math.PI * .46, 0, 0];
+-  const CL = st.act?.c && CLIPS[st.act.c];
++  const CL = st.act?.c && (CLIPS[st.act.c] || HEAVY_CLIPS[st.act.c]);
+   if (CL) { rate = 30; by += clipPose(T, CL, st.act.u, st.act.hk, B.wR && !m.bow); }      // Build 16.3: the art chat's animation, on the game's timing
+   else if (st.act && ATTACKS[st.act.name]) { const a = ATTACKS[st.act.name], u = st.act.u; rate = 30;
+     for (const b in a) { const ks = a[b], cur = T[b] ? T[b].slice() : [0, 0, 0]; for (let i = 0; i < 3; i++) if (ks[i]) cur[i] = key(u, ks[i]); T[b] = cur; }
+diff --git a/wayfarer/js/combat.js b/wayfarer/js/combat.js
+index de8757a..ba80533 100644
+--- a/wayfarer/js/combat.js
++++ b/wayfarer/js/combat.js
+@@ -142,6 +142,22 @@ const CLIPOF = new Map([[MOVES.sword[0], 'sword.slash'], [MOVES.sword[1], 'sword
+   [MOVES.dagger[0], 'dagger.slash'], [MOVES.dagger[1], 'dagger.backhand'], [MOVES.dagger[2], 'dagger.short'], [MOVES.dagger[3], 'dagger.return'], [MOVES.dagger[4], 'dagger.lunge'],
+   [MOVES.great[0], 'great.slash'], [MOVES.great[1], 'great.backhand'], [MOVES.great[2], 'great.slam'],
+   [CHARGED.sword, 'sword.charged'], [CHARGED.spear, 'spear.triple'], [CHARGED.dagger, 'dagger.charged'], [CHARGED.great, 'great.spin'], [DASHES.great, 'great.sprint']]);
++for (const [move, clip] of [
++  [MOVES.axe[0], 'axe.chop'],
++  [MOVES.axe[1], 'axe.wide-slash'],
++  [MOVES.axe[2], 'axe.overhead-slam'],
++  [CHARGED.axe, 'axe.charged-slam'],
++  [DASHES.axe, 'axe.lunging-chop'],
++  [MOVES.mace[0], 'mace.backhand'],
++  [MOVES.mace[1], 'mace.chop'],
++  [MOVES.mace[2], 'mace.uppercut'],
++  [CHARGED.mace, 'mace.charged-uppercut'],
++  [DASHES.mace, 'mace.lunging-chop'],
++  [MOVES.hammer[0], 'hammer.wide-sweep'],
++  [MOVES.hammer[1], 'hammer.ground-slam'],
++  [CHARGED.hammer, 'hammer.charged-slam'],
++  [DASHES.hammer, 'hammer.lunging-slam'],
++]) CLIPOF.set(move, clip);
+ const DASHCLIP = { sword: 'sword.sprint', spear: 'spear.sprint', dagger: 'dagger.sprint' };
+ // a spell's casting clip: the art's own pairing by name, else the motion that fits its kind
+ const DUELCLIP = { Fireball: 'Fireball', Ward: 'Ward', Spark: 'Spark', 'Frost Shard': 'FrostShard' };
