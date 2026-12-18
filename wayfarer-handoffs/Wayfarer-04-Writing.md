@@ -1,5 +1,21 @@
 # Wayfarer | 04 • Writing & Worldbuilding
 
+## Approved priorities • December 18, 2026 CT
+
+Rod approved the [Director’s roadmap](Wayfarer-01-Director.md). This section supersedes earlier task queues and sample prompts. At review, [16.27](https://github.com/Lingsch/games/commit/afdf3647307e7d7566b6afc45447f48f9c5b0bf1) was live. Recheck current source before starting.
+
+**Focus on the four main Vale storylines and the consequences players encounter after escape.** Work in `wayfarer-script`. Gameplay owns live integration.
+
+1. Compare [live quest logic](https://github.com/Lingsch/games/blob/afdf364/wayfarer/js/vfall.js), the live script and [Script Hub](https://github.com/Lingsch/games/tree/975abf9/wayfarer-script). Map the Choir, Gharro and the Folly, Harron and the tower, and Dunmere and the river. For each, give the entry point, player choices, outcome, escape implications, survivor knowledge and a later consequence. Identify missing links and cite IDs. Distinguish the route earned from the threat that takes the Vale.
+2. Start with the route Gameplay tests. Trace one witness through two player choices, displacement and a later encounter. Provide conditional dialogue, speaker and quest IDs, keywords and expected results. Flag missing game state for Gameplay. Keep drafts separate from canon.
+3. Extend the pattern to the other routes and seeded regional characters. Preserve player-led dialogue and the existing voice and review rules. Keep Halwick 08 retest 03 together while awaiting results. Continue independent story work meanwhile.
+
+Retire the marked-apple clue while preserving the separate basket investigation. Defer additional standalone investigations, registrar and family-record expansions. Avoid rewriting approved dialogue already in the game.
+
+**Cycle report.** State what changed, where and how a player can try it, what remains unpublished or untested, which roadmap goal it advances, and the next three planned builds. Include branch, revision, tests, blockers and next owner. Update your handoff and end replies with the three project links.
+
+## Earlier delivery notes
+
 **December 17, 2026 CT. All three builds in this cycle are live.** [16.25 at 3af2ed1](https://github.com/Lingsch/games/commit/3af2ed16c6489dbcc0a3df4f3e304d6f9f380fb5), [16.26 at 1ca2e05](https://github.com/Lingsch/games/commit/1ca2e0503e737fd184dcce9e76ba0fc638ab613a), [16.27 at afdf364](https://github.com/Lingsch/games/commit/afdf3647307e7d7566b6afc45447f48f9c5b0bf1). Gameplay published each to main and gh-pages after its playtest. All three Pages deployments and their changed public files were verified.
 
 **Harry’s marked apple (16.25).** Odda’s display has eight apples. Only in_store/store/apple_01 carries the curved HARRY inscription and the reversed leg of the first R. The normal inspect control, rotation and zoom reveal it in place. A distinct inventory item retains identity through trade. The playtest covered all eight targets, a moved apple, purchase, theft, resale, buyback, eating, merchant restock and reload. Reading the mark gives no item, costs no time or coin and records the clue once. A 16.24 save that had already bought all eight apples kept its stock and money. Odda supplied the alternate lead without recording a firsthand sighting. The flags are harryAppleSeen and harryAppleLead.
@@ -8,7 +24,7 @@
 
 Writing source [975abf9](https://github.com/Lingsch/games/commit/975abf9abbaf05367dff595d9a5e267bdc0e6c3c). H05 IDs used in 16.25 · 001–005, 010. H05 IDs used in 16.26 · 013–017, 021, 024, 027, 031–033, 035–039, 041–043, 045–052, 054–058, 060, 066–076, 079–083, 085, 087, 092–094, 099, 102, 105, 107–109, 211. Existing runtime names are retained where the manuscripts use aliases.
 
-**Next work.** The three-build cycle is complete. The recommended next Vale content is the temporary registrar, followed by Little Hollin’s family records. Map those investigations to consent, evidence, Tally’s status and existing save data. Halwick 08 remains in Writing retest. Florrie’s handcart and the other H05 branches are separate future work. Physical handheld performance remains unmeasured. A connected desktop browser could not attach during the hardware check. Repeat the close conversation, seated, mounted and crowded scenes on real devices and record frame times.
+**Previous proposal, superseded December 18.** The three-build cycle is complete. The recommended next Vale content is the temporary registrar, followed by Little Hollin’s family records. Map those investigations to consent, evidence, Tally’s status and existing save data. Halwick 08 remains in Writing retest. Florrie’s handcart and the other H05 branches are separate future work. Physical handheld performance remains unmeasured. A connected desktop browser could not attach during the hardware check. Repeat the close conversation, seated, mounted and crowded scenes on real devices and record frame times.
 
 
 **December 17, 2026 CT · [Build 16.24](https://github.com/Lingsch/games/commit/516c4f5fe941b2b75ae74189141e55c195eedc57) is live on main and gh-pages.** [Writing source](https://github.com/Lingsch/games/commit/975abf9abbaf05367dff595d9a5e267bdc0e6c3c) contributed 140 indexed entries. The player can use the new graveyard and Choir replies, temple jam and tower conversations, the physical letter from Rose, the North Gate and Salt Cellar leads, the Gullwatch decision and local Salt Coast side quests. Existing live actor names were retained in dialogue. A player can defer the Admiral’s offer and an already-burning lamp can be reported, including in older saves. Regenerated the regional and world script exports.
@@ -24,7 +40,7 @@ Only the IDs listed below were integrated in this release. Other indexed entries
 
 ## Paste into the chat
 
-> This is Wayfarer 04 | Writing & Worldbuilding in Jon’s Games. Use the GitHub connector for Lingsch/games. Read wayfarer-handoffs/Wayfarer-Start-Here.md and wayfarer-handoffs/Wayfarer-04-Writing.md on the wayfarer-handoffs branch, then check current source and relevant handoffs. Trace the existing Wrong Cat references and prepare a sourced continuity note for Marta, Wick and the Warden. Keep proposed additions separate from canon. Stay within this role and the current request. Before finishing, update only your handoff with verified changes, open questions and the next step. If GitHub is unavailable, use the attached copy and give me the update to save. End replies with the three project links.
+> This is Wayfarer 04 | Writing & Worldbuilding in Jon’s Games. Use the GitHub connector for Lingsch/games. Read wayfarer-handoffs/Wayfarer-Start-Here.md and wayfarer-handoffs/Wayfarer-04-Writing.md on the wayfarer-handoffs branch, then check current source and relevant handoffs. Follow the December 18 priorities above. Map the four Vale storylines and trace survivor consequences. Keep proposed additions separate from canon. Stay within this role and the current request. Before finishing, update only your handoff with verified changes, open questions and the next step. If GitHub is unavailable, use the attached copy and give me the update to save. End replies with the three project links.
 
 ## Current status
 
@@ -1140,5 +1156,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-16 | Verified fc89783. Updated 63 passages after retesting. | H07 closed. Writing reviews H08 and S01 next. |
 | 2026-12-17 | S01 closed and H08 revised at 4b971ea. | Await H08 retest. |
 | 2026-12-17 | H08 third retest file verified against 975abf9. | Keep 39 passages together. |
+| 2026-12-18 | Director recorded Rod’s approved roadmap on wayfarer-handoffs at the 16.27 baseline. Planning only. | Map the four Vale storylines and trace survivor consequences. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
