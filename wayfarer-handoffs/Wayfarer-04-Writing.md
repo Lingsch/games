@@ -14,6 +14,20 @@ Retire the marked-apple clue while preserving the separate basket investigation.
 
 **Cycle report.** State what changed, where and how a player can try it, what remains unpublished or untested, which roadmap goal it advances, and the next three planned builds. Include branch, revision, tests, blockers and next owner. Update your handoff and end replies with the three project links.
 
+## Writing cycle 01 • December 18, 2026 CT
+
+[Script Hub 3608b34](https://github.com/Lingsch/games/tree/3608b343bd16ba56758818ace20fe2b1235e6e8a/wayfarer-script/campaign) · [Four-route review](https://github.com/Lingsch/games/blob/3608b343bd16ba56758818ace20fe2b1235e6e8a/wayfarer-script/campaign/vale-routes.md) · [Two Choir comparisons and draft hooks](https://github.com/Lingsch/games/blob/3608b343bd16ba56758818ace20fe2b1235e6e8a/wayfarer-script/campaign/choir-01.md)
+
+**Status.** Reviewed Director, Writing and the Gameplay Design Bible, then compared published 16.27 and the nine prior script files. [Gameplay 16.28](https://github.com/Lingsch/games/commit/50a55f074a19bbee6b58f6ed24e66728492db8ce) landed during review. The marked apple is gone, ordinary apples and Talk → baskets remain. Its reconciliation confirms 9 H04, 60 H07, 71 S01 and 53 unchanged basket matches plus the documented adaptations. Do not restore obsolete clue hooks from older notes. Approved wording untouched. H08 retest 03 remains a separate 39-passage document. No new standalone investigations.
+
+**Adventure.** All four lines have end logic and exits. Last completed line before the fall decides the exit. The disaster is a separate fact. The first end starts the clock. Seven playtest intervals budget eight hours for one curious run with a substantial route. Time, ordinary traversal and paired reunions are unverified. VC01-001–233 add 9,157 draft words, 215 optional replies and 18 journal passages. Sample 5,000 words, 125 whole passages, all 14 voices and journal. No Pangram result yet. Nothing from VC01 is live.
+
+**Gameplay 16.29 first.** Wick → Shrine Road → resolve the Widow → save before Wenlock’s “Which lamps matter”. Compare teaching the player and choosing Tam Reed. Follow the same Choir finish into the fall, then meet the actual survivors and intervene at Gullsend. VC01-211–233 require distinguishing the promise from completed teaching. Check who credits the quay suggestion. Keep the lighthouse independent. Then compare Ned paying Wick from player funds versus burning the six, a different destination and no witness. VC01-095–210 address displacement, Rose without a referral, Oona's help and the report to Stroud. See the notes for state, expected results and alternate paths. Flag a post-fall 99 falsely reopening Ned’s question and conflicting Wat flags for Gameplay.
+
+**Checks and owners.** The isolated Node fixture passed against 16.27 and 16.28 for all four exits, three Ned decisions across five fates, the two lamp paths, deferral and blocked lessons. Fixed conditions put Tam and Ned north and Wenlock south. No campaign duration or runtime coverage implied. Gameplay owns actual save comparisons, hooks and publication. Writing should use findings to revise the affected passages only.
+
+**Next three writing batches.** Folly and Plumb on the supports and the west passage. Harron and Edda on ward custody, early departure and eastern news. Dunmere and Aldous on warnings, actual boat trips and southern help. Bind later generated witnesses to demonstrated knowledge once these named cases work.
+
 ## Earlier delivery notes
 
 **December 17, 2026 CT. All three builds in this cycle are live.** [16.25 at 3af2ed1](https://github.com/Lingsch/games/commit/3af2ed16c6489dbcc0a3df4f3e304d6f9f380fb5), [16.26 at 1ca2e05](https://github.com/Lingsch/games/commit/1ca2e0503e737fd184dcce9e76ba0fc638ab613a), [16.27 at afdf364](https://github.com/Lingsch/games/commit/afdf3647307e7d7566b6afc45447f48f9c5b0bf1). Gameplay published each to main and gh-pages after its playtest. All three Pages deployments and their changed public files were verified.
@@ -1157,5 +1171,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-17 | S01 closed and H08 revised at 4b971ea. | Await H08 retest. |
 | 2026-12-17 | H08 third retest file verified against 975abf9. | Keep 39 passages together. |
 | 2026-12-18 | Director recorded Rod’s approved roadmap on wayfarer-handoffs at the 16.27 baseline. Planning only. | Map the four Vale storylines and trace survivor consequences. |
+| 2026-12-18 | Writing 01 at 3608b34. Four routes mapped and VC01 drafted. | Gameplay 16.29 lamps comparison, then Folly writing. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
