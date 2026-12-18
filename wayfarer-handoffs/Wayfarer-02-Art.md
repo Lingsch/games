@@ -14,6 +14,14 @@ Keep the existing HD, rig, timing and interactive object standards. Include plac
 
 **Cycle report.** State what changed, where and how a player can try it, what remains unpublished or untested, which roadmap goal it advances, and the next three planned builds. Include branch, revision, tests, blockers and next owner. Update your handoff and end replies with the three project links.
 
+## Combat cycle · Build 14 delivered December 18, 2026 CT
+
+**1 of 4 proposed combat art builds complete.** [Art 14 integration package](https://github.com/Lingsch/games/tree/9ff53e4305d1e5c577bf0560f15ee763efb04278/wayfarer/art/studies/combat-14) on wayfarer-art. Gameplay owns integration and public release. Reused 14 existing Batch 03 HD takes, delivered 483 player pose frames, a per-move grip/timing map, reproducible baker, ready-to-copy clip bank, bindings patch and verification script. Tested binding patch after Art 13 against 16.27 (afdf364). All 14 move lookups and 483 samples passed the gameplay pose sampler. Largest quantized arm-to-prop rotation error was 1.36 degrees. HD props use local +Y; mace and hammer contain zero-scale staging keys, which the orientation bake ignores.
+
+After integration, equip an axe using the one-handed move set, a mace or a hammer. Try full combos, charged attacks and sprint openers. The public game has not received this delivery from Art. Gameplay should confirm one opponent and rig, compare movement, contact and recovery at the normal camera, and run a real-device fight. Suggested opponent is a humanoid shield-bearer. Visual and hardware sign-off remain open.
+
+Next three proposed art builds: 15 improves that opponent’s attack tells and movement; 16 improves hit, stagger and recovery; 17 closes demonstrated remaining weapon, trail and impact gaps, prioritizing staff and fists from fight evidence. Then recount magic effects and review monster variety. Creator changes require a demonstrated defect.
+
 ## Earlier delivery notes
 
 ## December 17, 2026 CT · Builds 10–13 ready for Gameplay
