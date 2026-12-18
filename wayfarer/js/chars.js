@@ -49,20 +49,43 @@ function headShape(L) {
 export function weaponMesh(w, mat) {
   const gb = new GB(), mc = w.col ?? 0xcfd8e0, gc = w.col2 ?? 0x6c4b2b, gold = w.trim ?? 0xd9a441;
   const grip = (len = .14) => { gb.cyl(.019, .019, len, 6, { p: [0, .01, 0], col: gc }); };
+  function blade(base,shoulder,tip,width,ridge){
+    const left=[-width,shoulder,0],right=[width,shoulder,0],point=[0,tip,0];
+    for(const side of [-1,1]){
+      const keel=[0,shoulder,ridge*side],heel=[0,base,ridge*side*.65];
+      const face=(points,col)=>gb.poly(side===1?points:points.reverse(),{col});
+      face([[-width*.65,base,0],heel,keel,left],shade(mc,.76));
+      face([heel,[width*.65,base,0],right,keel],mc);
+      face([left,keel,point],shade(mc,.76));face([keel,right,point],mc);
+    }
+  }
   switch (w.type) {
     case 'sword': case 'dagger': { const L = w.len ?? (w.type === 'dagger' ? .3 : .78), bw = w.type === 'dagger' ? .04 : .055;
-      gb.box(bw, L, .014, { p: [0, .1 + L / 2, 0], col: [shade(mc, .8), mc] }); gb.cone(bw * .52, .08, 4, { p: [0, .1 + L + .04, 0], r: [0, Math.PI / 4, 0], s: [1.36, 1, .36], col: mc });
+      blade(.10,.10+L*.68,.18+L,bw*.53,.011);
+      for(let i=-2;i<=2;i++)gb.cyl(.021,.021,.009,10,{p:[0,i*.025,0],col:shade(gc,.72)});
       gb.box(w.type === 'dagger' ? .12 : .22, .032, .045, { p: [0, .09, 0], col: gold }); grip(); gb.sph(.03, 6, 5, { p: [0, -.075, 0], col: gold }); break; }
     case 'axe': { gb.cyl(.02, .024, .7, 6, { p: [0, .26, 0], col: gc }); gb.poly([[.02, .62, 0], [.2, .7, 0], [.24, .52, 0], [.2, .36, 0], [.02, .44, 0]], { col: mc, ds: 1 }); gb.box(.05, .2, .05, { p: [0, .53, 0], col: shade(mc, .7) }); break; }
     case 'mace': { gb.cyl(.02, .024, .55, 6, { p: [0, .2, 0], col: gc }); gb.ico(.085, 0, { p: [0, .52, 0], col: mc, flat: 1 }); for (let i = 0; i < 6; i++) gb.cone(.025, .07, 4, { p: [Math.cos(i * TAU / 6) * .09, .52, Math.sin(i * TAU / 6) * .09], r: [0, -i * TAU / 6, -Math.PI / 2], col: shade(mc, .85) }); gb.sph(.03, 6, 5, { p: [0, -.09, 0], col: gold }); break; }
     case 'hammer': { gb.cyl(.022, .026, .95, 6, { p: [0, .36, 0], col: gc }); gb.box(.3, .15, .15, { p: [0, .84, 0], col: [shade(mc, .75), mc] }); gb.box(.34, .05, .17, { p: [0, .84, 0], col: gold }); break; }
-    case 'spear': { gb.cyl(.016, .018, 1.75, 6, { p: [0, .35, 0], col: gc }); gb.cone(.045, .26, 4, { p: [0, 1.35, 0], s: [1, 1, .4], col: mc }); gb.cyl(.03, .03, .05, 6, { p: [0, 1.2, 0], col: gold }); break; }
+    case 'spear': {
+      gb.cyl(.016,.018,1.75,10,{p:[0,.35,0],col:gc});
+      blade(1.20,1.285,1.48,.047,.011);
+      gb.cyl(.022,.028,.09,10,{p:[0,1.20,0],col:shade(mc,.72)});
+      gb.cyl(.018,.015,.065,10,{p:[0,-.51,0],col:mc});
+      for(let i=-3;i<=3;i++)gb.cyl(.020,.020,.016,10,{p:[0,i*.031,0],col:shade(gc,.64)});
+      gb.cyl(.028,.028,.014,10,{p:[0,1.17,0],col:gold});break;
+    }
     case 'staff': { gb.cyl(.02, .026, 1.6, 6, { p: [0, .4, 0], col: gc }); gb.torus(.07, .018, 5, 10, { p: [0, 1.25, 0], col: shade(gc, 1.2) }); gb.ico(.05, 1, { p: [0, 1.25, 0], col: w.orb ?? 0x7fe0ff }); break; }
     case 'bow': { const R = .62, n = 8, pt = i => { const b = (i / n - .5) * 1.5; return [R - Math.cos(b) * R, Math.sin(b) * R]; };   // limbs along z, belly toward -y (see the hand mount)
       for (let i = 0; i < n; i++) { const a = pt(i), b = pt(i + 1), dy = b[0] - a[0], dz = b[1] - a[1]; gb.cyl(.017, .017, Math.hypot(dy, dz) * 1.08, 5, { p: [0, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2], r: [Math.atan2(dz, dy), 0, 0], col: i === 3 || i === 4 ? gold : gc }); }
       gb.box(.005, .005, pt(n)[1] * 2, { p: [0, pt(n)[0], 0], col: 0xf2efe6 }); break; }
     case 'pick': { gb.cyl(.02, .022, .7, 6, { p: [0, .25, 0], col: gc }); gb.add(new THREE.TorusGeometry(.3, .022, 4, 8, Math.PI * .5), { p: [0, .3, 0], r: [0, 0, Math.PI * .25], col: mc }); break; }
-    case 'shovel': { gb.cyl(.018, .018, 1.0, 6, { p: [0, .3, 0], col: gc }); gb.box(.16, .22, .02, { p: [0, .9, 0], col: [mc, shade(mc, .8)] }); break; }
+    case 'shovel': {
+      gb.cyl(.018,.019,1,10,{p:[0,.30,0],col:gc});
+      gb.cyl(.025,.021,.11,10,{p:[0,.79,0],col:shade(mc,.72)});
+      gb.poly([[-.08,.82,0],[.08,.82,0],[.075,.94,.014],[0,1.04,.034],[-.075,.94,.014]],{col:mc,ds:true});
+      gb.poly([[0,.80,.012],[.014,.89,.025],[0,.985,.03],[-.014,.89,.025]],{col:shade(mc,1.12),ds:true});break;
+    }
     case 'hoe': case 'broom': { gb.cyl(.018, .018, 1.2, 6, { p: [0, .35, 0], col: gc }); if (w.type === 'hoe') gb.box(.16, .04, .1, { p: [0, .95, .05], col: mc }); else gb.cone(.11, .3, 7, { p: [0, 1.05, 0], r: [Math.PI, 0, 0], col: 0xd9b45a }); break; }
     case 'torch': { gb.cyl(.022, .016, .5, 6, { p: [0, .15, 0], col: gc }); gb.cyl(.04, .03, .1, 6, { p: [0, .43, 0], col: 0x3a2a20 }); gb.ico(.06, 0, { p: [0, .52, 0], col: 0xffc040 }); break; }
     case 'lantern': { gb.cyl(.008, .008, .16, 4, { p: [0, -.08, 0], col: 0x3a3a40 }); gb.box(.11, .15, .11, { p: [0, -.24, 0], col: 0xffe08a }); gb.cone(.1, .06, 4, { p: [0, -.13, 0], r: [0, Math.PI / 4, 0], col: 0x3a3a40 }); gb.box(.13, .02, .13, { p: [0, -.32, 0], col: 0x3a3a40 }); break; }
@@ -240,6 +263,25 @@ export function buildHuman(Lk, gear = {}) {
     fg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); fg.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); fg.setIndex(idx); fg.computeVertexNormals();
     const fm = faceMat(faceTex(faceSpec(L)), mo); fm.uniforms.uUvT.value.set(0, .5, .25, .5); face = new THREE.Mesh(fg, fm); B.head.add(face); }
   let NB = null; if (NT) { parts.length = 0; NB = bodyFrom(NT, L, B, { skin: L.skin, top: ch && !light ? ch.col : heavy ? metal : L.top, legs: legC, armour: ch ? ch.col : null, hair: L.hair, hat: gear.helm?.col ?? gear.head?.col ?? L.hatCol ?? null }); }
+  if(L.workwear && !ch){
+    const coat=new GB(), clerk=L.workwear==='clerk';
+    const width=Math.abs(B.armL.position.x), height=B.armL.position.y;
+    coat.push(0,0,0,0,[width,height,width]);
+    coat.lathe([[.97,-.08],[1.015,-.04],[.90,.34],[.99,.86],[.69,.98]],20,
+      {s:[1,1,.81],col:[topD,top]});
+    coat.cyl(.91,.93,.09,20,{p:[0,.27,0],s:[1,1,.84],col:L.belt});
+    if(clerk){
+      for(const side of [-1,1])for(let i=0;i<3;i++)
+        coat.sph(.042,8,5,{p:[side*.27,.44+.17*i,.75],col:L.trim});
+      coat.box(.39,.28,.11,{p:[-.48,.25,.72],r:[0,-.25,0],col:0x69452d});
+      coat.box(.32,.045,.11,{p:[-.48,.40,.72],r:[0,-.25,0],col:0xead4a5});
+    }else{
+      coat.box(1.16,.74,.075,{p:[0,.42,.78],col:[0x796447,0xb49b71]});
+      coat.box(.55,.20,.07,{p:[.13,.35,.85],col:0x756042});
+      for(const side of [-1,1])coat.box(.11,.32,.06,{p:[side*.42,.87,.68],r:[0,0,-side*.13],col:0x9b835e});
+    }
+    coat.pop(); B.spine.add(coat.mesh(mat));
+  }
   // gear in the hands
   const mounts = {};
   B.wR = bone(B.handR, 0, -.035, .01); B.wR.rotation.x = Math.PI * .46; B.wL = bone(B.handL, 0, -.035, .01); B.wL.rotation.x = Math.PI * .46; B.sh = bone(B.foreL, .065, -.12, 0); B.sh.rotation.y = Math.PI / 2;
@@ -267,7 +309,7 @@ export function disposeModel(m) { m.root.traverse(o => { if (o.isMesh) { o.geome
 // ---------- animation ----------
 const key = (u, ks) => { if (u <= ks[0][0]) return ks[0][1]; for (let i = 1; i < ks.length; i++) if (u <= ks[i][0]) { const a = ks[i - 1], b = ks[i], t = (u - a[0]) / (b[0] - a[0]); return a[1] + (b[1] - a[1]) * (t * t * (3 - 2 * t)); } return ks[ks.length - 1][1]; };
 // each attack: bone → [ [rx keys], [ry keys], [rz keys] ] over u = 0..1
-const TWOH = { hammer: 1, staff: 1, shovel: 1, hoe: 1, broom: 1, pick: 1 };
+const TWOH = { spear: 1, hammer: 1, staff: 1, shovel: 1, hoe: 1, broom: 1, pick: 1 };
 export const ATTACKS = {
   // wR is the wrist: how the weapon sits in the hand. At rest it stands across the fist (.46 of a half turn); a thrust
   // turns it to point along the arm, so a spear or a blade stabs instead of being waved upright; a chop tips the head down.
@@ -298,6 +340,49 @@ function clipPose(T, C, u, hk, wrist) {
   for (let b = 0; b < BONES.length; b++) T[BONES[b]] = [g(b * 3), g(b * 3 + 1), g(b * 3 + 2)];
   if (C.w && wrist) { const j = BONES.length * 3 + 1; T.wR = [g(j), g(j + 1), g(j + 2)]; }
   return g(BONES.length * 3);
+}
+// Work in the left shoulder parent's coordinates. Reuse these vectors for crowds.
+const spearFit=Array.from({length:7},()=>new THREE.Vector3());
+const spearTurns=Array.from({length:4},()=>new THREE.Quaternion());
+function fitSpearGrip(B){
+  const shoulder=B.armL, fore=B.foreL, hand=B.handL, wrist=B.wR;
+  const upper=fore.position.length(), lower=hand.position.length(), reach=upper+lower-.001;
+  const [grip,axis,toward,target,direction,pole,elbow]=spearFit;
+  const [turn,delta,parent,local]=spearTurns;
+  wrist.updateWorldMatrix(true,false);
+  shoulder.parent.worldToLocal(grip.setFromMatrixPosition(wrist.matrixWorld)).sub(shoulder.position);
+  shoulder.parent.worldToLocal(axis.set(0,1,0).applyMatrix4(wrist.matrixWorld)).sub(shoulder.position).sub(grip).normalize();
+  const distance=grip.length();toward.copy(grip).negate().normalize();
+  const dot=axis.dot(toward),nearest=dot*distance;
+  const half=Math.sqrt(Math.max(0,reach*reach-distance*distance+nearest*nearest));
+  let bestTurn=Infinity,spacing=0,angle=0;
+  // Try the forward grip first, then the butt when the forward grip is out of reach.
+  for(let sign=1;sign>=-1;sign-=2){
+    const lo=sign>0?.07:-.46,hi=sign>0?.95:-.07;
+    const nearestOnGrip=clamp(nearest,lo,hi);
+    const canReach=target.copy(grip).addScaledVector(axis,nearestOnGrip).length()<=reach;
+    const step=canReach?clamp(clamp(sign*.60*reach,nearest-half,nearest+half),lo,hi):
+      clamp(sign*Math.sqrt(Math.max(0,distance*distance-reach*reach)),lo,hi);
+    const a=Math.acos(clamp(sign*dot,-1,1));
+    const allowed=Math.acos(clamp((distance*distance+step*step-reach*reach)/(2*Math.max(.00001,distance*Math.abs(step))),-1,1));
+    const amount=canReach?0:Math.max(0,a-allowed);
+    if(amount+.00001<bestTurn){spacing=step;bestTurn=amount;angle=a}
+  }
+  if(bestTurn>.00001){
+    turn.setFromUnitVectors(axis,toward.multiplyScalar(Math.sign(spacing)));
+    delta.identity().slerp(turn,bestTurn/angle);
+    wrist.parent.getWorldQuaternion(parent).invert().multiply(shoulder.parent.getWorldQuaternion(local));
+    wrist.quaternion.premultiply(local.copy(parent).multiply(delta).multiply(parent.invert()));
+    axis.applyQuaternion(delta);
+  }
+  target.copy(grip).addScaledVector(axis,spacing);direction.copy(target).normalize();
+  const dist=clamp(target.length(),Math.abs(upper-lower)+.001,reach);
+  const along=(upper*upper+dist*dist-lower*lower)/(2*dist);
+  pole.set(1,-.45,-.35);pole.addScaledVector(direction,-pole.dot(direction)).normalize();
+  elbow.copy(direction).multiplyScalar(along).addScaledVector(pole,Math.sqrt(Math.max(0,upper*upper-along*along)));
+  shoulder.quaternion.setFromUnitVectors(toward.copy(fore.position).normalize(),target.copy(elbow).normalize());
+  const lowerDir=direction.multiplyScalar(dist).sub(elbow).applyQuaternion(local.copy(shoulder.quaternion).invert()).normalize();
+  fore.quaternion.setFromUnitVectors(toward.copy(hand.position).normalize(),lowerDir);
 }
 const Z3 = [0, 0, 0], IKV1 = new THREE.Vector3(), IKV2 = new THREE.Vector3();
 // st: { speed, sneak, block, air, swim, dead, sit, sleep, talk, work, act:{name,u}, hurt (0..1), aim (bow drawn 0..1), float }
@@ -393,15 +478,26 @@ export function animate(m, dt, st) {
   if (st.look && !st.dead && !st.sleep && !st.act) { const a = clamp(st.look, -1.2, 1.2); T.head = (T.head || Z3).slice(); T.head[1] += a * .68; T.spine = (T.spine || Z3).slice(); T.spine[1] += a * .16; }      // glance at whatever has their attention
   if (m.floaty) by += .25 + Math.sin(p.t * 2) * .08;
   // a long-hafted weapon takes both hands: the left arm follows the right onto the shaft (not while it is sheathed, or a bow)
-  const twoH = m.mounts?.weapon && m.mounts.weapon.parent === B.wR && TWOH[m.gear?.weapon?.type] && !st.swim && !st.ride && !st.sleep && !st.sit && !st.dead && !st.work && !st.push && st.act?.name !== 'roll' && st.act?.name !== 'cast' && st.act?.name !== 'castSelf' && st.act?.name !== 'pickup';
+  const twoH = m.mounts?.weapon && m.mounts.weapon.parent === B.wR && TWOH[m.gear?.weapon?.type] && !(m.gear.weapon.type==='spear' && (m.gear.shield||m.gear.offhand)) && !st.swim && !st.ride && !st.sleep && !st.sit && !st.dead && !st.work && !st.push && st.act?.name !== 'roll' && st.act?.name !== 'cast' && st.act?.name !== 'castSelf' && st.act?.name !== 'pickup';
   if (twoH && !st.act) { const a = T.armR || [-.3, 0, 0], f = T.foreR || [-.3, 0, 0]; T.armR = [Math.min(a[0], -.5), a[1], .22]; T.foreR = [Math.min(f[0], -1.05), f[1], f[2]]; T.wR = [Math.PI * .34, 0, -.62]; }
   if (twoH && st.block) { T.armR = [-1.1, 0, .1]; T.foreR = [-1.0, 0, 0]; T.wR = [Math.PI * .2, 0, -1.3]; }      // the shaft held level across the chest
+  // Lead with opposite edges on the cut and return cut. Keep thrusts point first.
+  if(B.wR && st.act && T.wR && !st.block){
+    const phase=Math.sin(Math.PI*clamp(st.act.u,0,1))**2;
+    const type=m.gear.weapon?.type;
+    if(type==='sword' && ['slash1','slash2'].includes(st.act.name))
+      T.wR[1]+=(st.act.name==='slash1'?.20:-.20)*phase;
+    if(type==='spear' && st.act.name==='thrust' && !st.act.c)
+      T.wR[0]+=(Math.PI-T.wR[0])*phase;
+  }
   // ease every bone toward its target
   const k = 1 - Math.exp(-rate * dt);
   for (const b in T) { const o = B[b]; if (!o) continue; const t = T[b], r = o.rotation; r.x += (t[0] - r.x) * k; r.y += (t[1] - r.y) * k; r.z += (t[2] - r.z) * k; }
   // a long-hafted weapon takes both hands. The left hand is put on the shaft a forearm's length above the right, wherever
   // the right hand has taken it: the elbow bend comes from how far away that point is, the shoulder turns to reach it.
-  if (twoH) { const P = B.armL.parent; B.wR.updateWorldMatrix(true, false); const t = IKV1.set(0, .34, 0).applyMatrix4(B.wR.matrixWorld); P.worldToLocal(t).sub(B.armL.position);
+  if(twoH && m.gear.weapon.type==='spear'){
+    fitSpearGrip(B);
+  }else if (twoH) { const P = B.armL.parent; B.wR.updateWorldMatrix(true, false); const t = IKV1.set(0, .34, 0).applyMatrix4(B.wR.matrixWorld); P.worldToLocal(t).sub(B.armL.position);
     const L1 = .25, L2 = .265, D = clamp(t.length(), .14, L1 + L2 - .004), el = Math.PI - Math.acos(clamp((L1 * L1 + L2 * L2 - D * D) / (2 * L1 * L2), -1, 1));
     B.foreL.rotation.set(-el, 0, 0); B.armL.quaternion.setFromUnitVectors(IKV2.set(0, -L1 - L2 * Math.cos(el), L2 * Math.sin(el)).normalize(), t.normalize()); }
   const bd = m.body, kb = st.act?.name === 'roll' ? 1 : 1 - Math.exp(-12 * dt);

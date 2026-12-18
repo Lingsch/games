@@ -22,7 +22,19 @@ export function newGame(o) {
 }
 export function save() { const p = G.player; if (p) { S.hp = p.hp; S.mp = p.mp; S.st = p.st; S.fx = p.fx.map(f => ({ id: f.id, mag: f.mag, t: f.t, a: f.a || 0 })); S.pos = { x: +p.x.toFixed(2), z: +p.z.toFixed(2), yaw: +p.yaw.toFixed(2) }; S.cell = G.cell?.id || 'vale'; if (G.cell && !G.cell.outdoor) S.pos.out = G.cell.backTo; }
   try { localStorage.setItem(KEY, JSON.stringify(S)); return true; } catch (e) { console.warn('save failed', e); return false; } }
-export function load() { try { const t = localStorage.getItem(KEY); if (!t) return false; const o = JSON.parse(t); if (!o || !o.skills || (o.v || 1) < SAVE_V) return false; o.world.drops = o.world.drops || []; o.runed = o.runed || {}; { const sk = o.skills, cp = (to, from) => { if (!sk[to] && sk[from]) sk[to] = { ...sk[from] }; }; cp('axe', 'hafted'); cp('mace', 'hafted'); cp('blast', 'elem'); cp('touch', 'elem'); cp('shaping', 'elem'); for (const k of SKILL_KEYS) if (!sk[k]) sk[k] = { v: 5, xp: 0 }; o.maj = (o.maj || []).map(k => k === 'hafted' ? 'mace' : k === 'elem' ? 'blast' : k); } o.attr = o.attr || attrStart(o.people); o.opts = { ...(o.opts || {}), ...deviceOpts() }; setState(o); X.gradeScan?.(); X.enchScan?.(); X.spellScan?.(); return true; } catch (e) { console.warn('load failed', e); return false; } }
+function retireAppleClue(save){
+  const flags=save.world.flags;
+  if(flags){
+    delete flags.harryAppleSeen;
+    delete flags.harryAppleLead;
+  }
+  const retired=new Set([
+    'HARRY is cut around the stalk of a red apple at Odda’s. The leg of the first R bends back toward the A.',
+    'Odda says a boy called Harry marked his growing apples. His mother comes to Halwick to sharpen scissors.'
+  ]);
+  if(save.journal)save.journal=save.journal.filter(entry=>!retired.has(entry.t));
+}
+export function load() { try { const t = localStorage.getItem(KEY); if (!t) return false; const o = JSON.parse(t); if (!o || !o.skills || (o.v || 1) < SAVE_V) return false; o.world.drops = o.world.drops || []; o.runed = o.runed || {}; { const sk = o.skills, cp = (to, from) => { if (!sk[to] && sk[from]) sk[to] = { ...sk[from] }; }; cp('axe', 'hafted'); cp('mace', 'hafted'); cp('blast', 'elem'); cp('touch', 'elem'); cp('shaping', 'elem'); for (const k of SKILL_KEYS) if (!sk[k]) sk[k] = { v: 5, xp: 0 }; o.maj = (o.maj || []).map(k => k === 'hafted' ? 'mace' : k === 'elem' ? 'blast' : k); } o.attr = o.attr || attrStart(o.people); o.opts = { ...(o.opts || {}), ...deviceOpts() }; retireAppleClue(o); setState(o); X.gradeScan?.(); X.enchScan?.(); X.spellScan?.(); return true; } catch (e) { console.warn('load failed', e); return false; } }
 const OPTS = 'wayfarer-opts';
 export const deviceOpts = () => { try { return JSON.parse(localStorage.getItem(OPTS) || '{}') || {}; } catch (e) { return {}; } };
 export const keepOpts = () => { try { localStorage.setItem(OPTS, JSON.stringify(S.opts || {})); } catch (e) { /* no storage: the setting lasts for this visit */ } };

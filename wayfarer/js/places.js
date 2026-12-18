@@ -1,3 +1,4 @@
+import {marketGeometry} from './marketArt.js';
 import { buildChest, buildCabinet } from './chests.js';
 import {frontage,lanes} from "./townplans.js";
 import { plinth } from './relief.js';
@@ -169,6 +170,8 @@ export function buriedChest() { const gb = new GB();
   gb.push(.1, -.08, 0, .3, 1.05, .32, .14); P.chest(gb); gb.pop(); return gb.mesh(M.world); }
 export function itemMesh(id) {
   const it = ITEMS[id], gb = new GB(); if (!it) return new THREE.Mesh(new THREE.BoxGeometry(.2, .2, .2), M.char);
+  const market=marketGeometry(id);
+  if(market)return new THREE.Mesh(market,M.char);
   if (id === 'x_ledger') {
     gb.box(.28,.068,.34,{p:[0,.035,0],col:0x573126});
     gb.box(.268,.046,.32,{p:[.009,.035,0],col:0xf3d49a});

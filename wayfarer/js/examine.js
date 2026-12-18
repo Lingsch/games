@@ -1,6 +1,5 @@
 // Render on demand into one reusable panel canvas. Never reparent a world mesh,
 // mutate its material or expose the contents of a closed container.
-import { appleMark } from './inscriptions.js';
 import * as T from './three.js';
 
 // One-sided type on the reverse of the brass plate. Keep this texture local
@@ -54,12 +53,11 @@ export function examine(slot, selection) {
       }
     } else g=g.clone();
     geometries.push(g);
-    const mesh=new T.Mesh(g,node.name==='stalk-scar' ? node.material : materials[+!!g.attributes.color]);
+    const mesh=new T.Mesh(g,materials[+!!g.attributes.color]);
     if (!selection.mark) mesh.applyMatrix4(node.matrixWorld);
     model.add(mesh);
   });
-  const apple=selection.mark===appleMark;
-  const imprint=selection.mark && !apple && stamp(model,geometries,materials,selection.mark);
+  const imprint=selection.mark && stamp(model,geometries,materials,selection.mark);
   const bounds=new T.Box3().setFromObject(model,true);
   model.position.copy(bounds.getCenter(new T.Vector3())).negate();
   pivot.scale.setScalar(2/Math.max(.0001,bounds.getSize(new T.Vector3()).length()));
@@ -76,8 +74,8 @@ export function examine(slot, selection) {
     frame=0;
     renderer.render(scene,camera);
     canvas.dataset.ready='yes';
-    if (imprint || apple) {
-      const normal=apple ? new T.Vector3(0,1,0).transformDirection(pivot.matrixWorld) : imprint.label.getWorldDirection(new T.Vector3());
+    if (imprint) {
+      const normal=imprint.label.getWorldDirection(new T.Vector3());
       selection.onRead?.(normal.z>.76 && camera.zoom>=1.2);
     }
   }
@@ -88,8 +86,7 @@ export function examine(slot, selection) {
     refresh();
   }
   function reset() {
-    if (apple) pivot.rotation.set(-.38,Math.PI/2,0);
-    else if (imprint) pivot.rotation.set(1.25,0,0,'XYZ');
+    if (imprint) pivot.rotation.set(1.25,0,0,'XYZ');
     else pivot.rotation.set(.28,-.45,0,'XYZ');
     camera.zoom=1;
     zoom(1);

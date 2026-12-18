@@ -1,7 +1,7 @@
 // Clothing follows the original spine and arm sockets. Coordinates run from hip to shoulder.
 import {Vector3 as V} from './three.js'
 export const wardrobe={
- coat:['Original','Wayfarer','Smith’s apron','Court doublet','Temple vestment','Harbour jacket','Scale vest'],
+ coat:['Original','Wayfarer','Smith’s apron','Court doublet','Temple vestment','Harbour jacket','Scale vest','Registrar’s frock coat','Hollin work smock'],
  cloth:['Pine','Oxblood','Sapphire','Saffron','Plum','Linen','Slate','Lagoon','Clay','Charcoal'],
  border:['Brass','Pewter','Ivory','Leather','Black iron','Copper'],
  mantle:['None','Cowl','Capelet','Sash','Fur collar'],
@@ -20,9 +20,9 @@ export function dress(T,o,lite,add,chest){
  for(let i=0;i<T.J.length;i++)if(T.J[i]===sp&&T.P[3*i+1]<hip+h*1.02)depth=Math.max(depth,T.P[3*i+2])
  const d=depth*1.035,cloth=(heavy||light)?chest.col:fabric[o.cloth],edge=trim[o.border],leather=0x593323
  const point=(x,y,z)=>new V(x*w,hip+y*h,z*d)
- function tri(a,b,c,col,shade=1){
+ function tri(a,b,c,col,shade=1,joint=sp){
   const n=b.clone().sub(a).cross(c.clone().sub(a)).normalize()
-  for(const v of [a,b,c])add(sp,...v.toArray(),...n.toArray(),...color(col).map(v=>Math.min(1,v*shade)),-1)
+  for(const v of [a,b,c])add(joint,...v.toArray(),...n.toArray(),...color(col).map(v=>Math.min(1,v*shade)),-1)
  }
  function quad(a,b,c,e,col,k){tri(a,b,c,col,k);tri(a,c,e,col,k)}
  // Elliptical panels, with independent hems, piping and an optional slant.
@@ -43,7 +43,7 @@ export function dress(T,o,lite,add,chest){
   for(let i=0;i<n;i++)tri(ring(i+1),ring(i),point(x,y,z+r*.43),col,i%2?.83:1)
  }
  if(c){
-  const hem=[0,-.08,.04,.03,-.16,.08,.03][c]
+  const hem=[0,-.08,.04,.03,-.16,.08,.03,-.13,-.07][c]
   band(hem,.32,1.09,1.015,cloth)
   band(.32,.91,1.015,1.07,cloth)
   band(.91,1.1,1.07,.57,cloth)
@@ -67,6 +67,48 @@ export function dress(T,o,lite,add,chest){
    box(0,.37,1.078,.28,.64,.027,edge)
    box(0,.37,1.11,.2,.64,.021,cloth)
    gem(0,.04,1.14,.17,edge,4)
+  }
+  if(c===7||c===8){
+   // Cuffs follow each forearm in its own rest frame through seated and work poses.
+   for(const side of ['L','R']){
+    const joint=T.jn.indexOf('fore'+side),base=J['fore'+side].w;
+    const axis=J['hand'+side].w.clone().sub(base),length=axis.length();
+    axis.normalize();
+    const across=new V(0,0,1).cross(axis).normalize(),around=axis.clone().cross(across);
+    let radius=length*.16;
+    for(let i=0;i<T.J.length;i++)if(T.J[i]===joint){
+     const v=new V(T.P[3*i],T.P[3*i+1],T.P[3*i+2]).sub(base);
+     const height=v.dot(axis)/length;
+     if(height>.39&&height<.93)radius=Math.max(radius,v.addScaledVector(axis,-height*length).length());
+    }
+    const start=c===7?.53:.34,end=c===7?.88:.59,segments=lite?10:16;
+    function cuff(t,y,r){
+     return base.clone().addScaledVector(axis,y*length)
+      .addScaledVector(across,r*Math.cos(t)).addScaledVector(around,r*Math.sin(t));
+    }
+    for(let i=0;i<segments;i++){
+     const a=i*2*Math.PI/segments,b=(i+1)*2*Math.PI/segments;
+     for(const [bottom,top,tint] of [[start,end-.05,cloth],[end-.05,end,edge]]){
+      const r=radius*1.055+.002,A=cuff(a,bottom,r),B=cuff(b,bottom,r),C=cuff(b,top,r),D=cuff(a,top,r);
+      tri(A,B,C,tint,1,joint);tri(A,C,D,tint,1,joint);
+     }
+    }
+   }
+  }
+  if(c===7){
+   // Double-breasted clerk's coat with a narrow standing collar.
+   band(.96,1.08,.84,.63,cloth)
+   for(const side of [-1,1])for(let i=0;i<3;i++)
+    gem(side*.26,.49+i*.16,1.065,.045,edge)
+   box(-.44,.69,1.015,.15,.052,.032,leather)
+   box(-.44,.76,1.025,.09,.041,.018,0xf1dec0)
+  }
+  if(c===8){
+   band(.78,.89,1.085,1.09,edge)
+   for(const side of [-1,1]){
+    box(side*.49,.47,.97,.18,.12,.045,cloth)
+    box(side*.49,.59,1.025,.185,.025,.027,edge)
+   }
   }
   if(c===6)for(let j=0;j<4;j++)for(let i=-3;i<=3;i++){
    const x=(i+(j%2)*.5)*.216

@@ -12,8 +12,6 @@ const state = () => S.quests[quest];
 const local = () => !S.world.vfall?.fall && (G.cell?.id === 'in_store' || G.cell?.id === 'in_inn' ||
   (G.cell?.id === 'vale' && Math.hypot(G.player.x, G.player.z) < 55));
 const active = () => stage() === 10;
-const seen = () => !!Q.flag('harryAppleSeen');
-const lead = () => seen() || !!Q.flag('harryAppleLead');
 const witness = key => npcAlive(key) && !(S.npc[key]?.jail > dayOf());
 const atInn = key => G.cell?.id === 'in_inn' && G.ents.some(e => e.key === key && !e.dead && !e.asleep && !e.leaving);
 const note = 'x_vi_laundry_note', receipt = 'x_ford_cart_receipt', bill = 'x_cat_apple_bill';
@@ -65,12 +63,11 @@ function say(who, label, when, lines, change) {
 const first = (field, before = () => true) => () => active() && !state()[field] && before();
 const heard = field => () => !!state()?.[field];
 const remember = field => () => { state()[field] = true; };
-say('harrybell', 'What happened to your apples?', () => !stage() && !lead(), ["Have you been in where they sell fruit? Did they have any big red apples with a bit of yellow down one side? Oh. Did you look at the ends where the stalks go in?", "I put my name on one and if I could find out where that one went I expect I could find the rest. I was going to put it on all of them till Mum saw me at it."], start);
-say('harrybell', 'I heard about the apple at Odda’s.', () => lead() && stage() < 99 && !state()?.harry,
-  () => [seen() ? "I had to go the other way with that leg or it’d have run into the other R. Can I see it? I’ve never seen one of mine that big except when it was up the tree." : "How much of it did you see? Because there’s another boy called Harold who lives up past us and he does his with a bit of string and a paper tied on. His come off in the rain.", "Could you just ask who picked the apples? She thinks I’m buying a rabbit. I had to tell her something because I went to see a man about a wheel and he keeps rabbits as well."], () => { start(); state().harry = true; });
-say('maybell', 'Who picked Harry’s apples?', () => stage() < 99 && (active() || lead()) && !state()?.picking,
+say('harrybell', 'What happened to your baskets?', () => !stage(),
+  ["Vi picked three baskets for us. When Mum went to get them, all three were empty. Can you ask Vi who came for them?"], start);
+say('maybell', 'Who picked Harry’s apples?', () => active() && !state()?.picking,
   ["Vi picked them for us while we were out on the road. I left her a key and a row of baskets under the stairs. She was going to put them up in the little room over the coal.", "She does the overflow for Tilda when the Cat fills up. Ask for your smalls back and see who comes out looking put upon. If she says she’s never seen you before, then you’ve found her."], () => { start(); state().picking = true; });
-say('vibell', 'Where did you put Harry’s baskets?', () => stage() < 99 && (active() || lead()) && !state()?.picked,
+say('vibell', 'Where did you put Harry’s baskets?', () => active() && !state()?.picked,
   ["The bottom ones I got standing on the stool. For the rest I had to enlist the services of a young man with very long arms who was here on his honeymoon. His wife came out and caught for us.", "Under the stairs. I had a look at the little room and the mice had been carrying coal up through the boards. I thought we’d do better to have the fruit down here with us."], () => { start(); state().picked = true; });
 say('vibell', 'May we look at the covered baskets together?', first('invited', heard('picked')), ["You can come round with me next time I go. I’d have you wipe your feet if I thought it’d do a particle of good. The honeymoon couple were in that yard up to their ankles."], remember('invited'));
 say('vibell', 'Lift the covering with Vi.', first('empty', heard('invited')), ["Oh, that is a nasty feeling. I went and put a sheet over the whole lot myself. There’s the sheet. Now why in the world would anybody go to the trouble of putting it back and leaving me these empty ones?", "That corner’s been through the wash since I mended it. The two ends of the thread have gone all fluffy. Will you lift up the rest and see if it’s got a big blue six in the middle?"], remember('empty'));
@@ -96,7 +93,7 @@ say('linnetford', 'Were you given three baskets for the Cat?', first('driver', (
 say('linnetford', 'May I have a copy of the cart receipt?', first('lentReceipt', heard('driver')),
   ["Oh, I take a bit off. They’ve had the use of them, haven’t they? I put down what I can get for them in town and allow myself for the trouble. It’s in the little book there if you can read it.", 'Take that copy. I’ve got the entry in my book.'], () => { state().lentReceipt = true; Q.give(receipt); });
 say('linnetford', 'Will you tell Harry where the fruit went?', first('driverStatement', heard('driver')),
-  () => [...(seen() ? ["The ones from the boy went on the back seat. I know those ones went to Odda because when I set the first basket down in the shop there was a great black patch of tar on the bottom."] : []), "My back seat’s the inside of the lid off a sea chest. It got a bit warm out there in the sun. I expect you’ll find I’ve taken the pattern of that basket away with me for good.", 'You may give him my name. He can ask Odda to show him where the tar went.'], remember('driverStatement'));
+  ["My back seat’s the inside of the lid off a sea chest. It got a bit warm out there in the sun. I expect you’ll find I’ve taken the pattern of that basket away with me for good.", 'You may give him my name. He can ask Odda to show him where the tar went.'], remember('driverStatement'));
 say('odda', 'Show me the basket mark on the counter.', first('tarShown', heard('driverStatement')), ["Take a look at the dust on the counter where the basket stood. There’s a bit of the weave still stuck to it. You’ll have to be quick. Soon as my sister sees that she’ll have a go with the hot water."], remember('tarShown'));
 on('enter', id => {
   const cell = G.cell;
@@ -149,7 +146,7 @@ say('marta', 'Tell Marta what the witnesses agreed to share.', first('account', 
 // No time skip and no money leaves the player's purse.
 say('marta', 'Has your bill got a return on it?', first('used', () => state().driver && !state().account), ["You know, I’ve been up and down those figures twice looking for a dinner I’d forgotten to pay for. How much did Linnet allow me? Oh, well, there’s my dinner."], remember('used'));
 const settling = () => active() && state().account && !state().settlement;
-say('marta', 'Sign the unused allowance back to Harry.', () => settling() && !state().used, ["Yes, that’s my hand at the bottom. Give it to Linnet with my compliments. Do you suppose Harry’d come in and tell me how he managed to get his name on that apple? I’d like to do it to a pear."],
+say('marta', 'Sign the unused allowance back to Harry.', () => settling() && !state().used, ["Yes, that’s my hand at the bottom. Give it to Linnet with my compliments."],
   () => { beginSettlement('bill'); Q.give(bill); });
 say('marta', 'I lost the signed bill. Will you confirm it yourself?', first('confirmedBill', () => state().settlement === 'bill' && !Q.has(bill)),
   ['I’ll put it against her name in my own book and see her about it. Tell her to bring this week’s bill to me.'], remember('confirmedBill'));

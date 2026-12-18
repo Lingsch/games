@@ -1,10 +1,10 @@
 // Order is coat, mantle, belt, brooch, bearing. Profession does not change gameplay equipment.
 const professions={
  innkeeper:[2,0,2,2,2],smith:[2,0,1,0,3],miller:[2,3,1,0,1],ferryman:[5,1,5,0,1],
- midwife:[1,3,3,2,2],gravedigger:[1,1,5,3,3],herbalist:[1,2,3,4,2],clerk:[3,0,4,0,4],
- 'gate guard':[6,3,5,1,4],fisher:[5,0,1,0,1],shepherd:[1,4,1,4,1],priest:[4,2,0,2,4],
+ midwife:[1,3,3,2,2],gravedigger:[1,1,5,3,3],herbalist:[1,2,3,4,2],clerk:[7,0,4,0,4],
+ 'gate guard':[6,3,5,1,4],fisher:[5,0,1,0,1],shepherd:[8,4,1,4,1],priest:[4,2,0,2,4],
  baker:[2,0,0,2,2],tanner:[2,4,1,0,3],hunter:[6,4,1,4,2],weaver:[3,3,1,5,2],
- carter:[1,0,2,0,3],schoolteacher:[4,0,4,1,4],moneylender:[3,2,2,2,4],
+ carter:[8,0,2,0,3],schoolteacher:[4,0,4,1,4],moneylender:[3,2,2,2,4],
  'rat-catcher':[1,1,2,0,2],'bell-ringer':[4,3,5,3,1],'candle-maker':[2,0,3,2,1],
  cooper:[2,3,1,0,3],beekeeper:[5,1,3,5,2],ruler:[3,2,0,1,4],envoy:[4,3,4,5,4]
 }

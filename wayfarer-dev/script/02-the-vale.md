@@ -2906,19 +2906,6 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `marriage·eeff82`: the Harbour House in Saltmarrow
 - `marriage·9c5a50`: ${NPCS[k].name} is dead. I married them before the Four. I do not know what to write.
 
-### appleLead.js (11 lines)
-- `appleLead·fc6226`: Odda says a boy called Harry marked his growing apples. His mother comes to Halwick to sharpen scissors.
-- `appleLead·12723e`: Whose name is on this apple?
-- `appleLead·531607`: Well, I never. Give it a turn so I can see the other side of the stalk. Is there a little bit of an R there or has he got all the way round to the Y?
-- `appleLead·5f602e`: Go on, have a look how far in it goes. You’d have to eat halfway down that apple to get rid of Harry. He did it in the summer when the thing was about as big as the end of my thumb.
-- `appleLead·d96bbe`: There’s a woman comes in here for lamp oil whose little boy has a tree of his own. She says every year he counts the apples about a fortnight too soon and buys the most astonishing things on the strength of them.
-- `appleLead·15df97`: Has anyone asked about the apples?
-- `appleLead·b7622f`: He’s been in here twice. First time he stood at the door and asked could he look at my apples. Second time he brought a stool. I gave him a leg up myself and we looked through the top layer together.
-- `appleLead·a0ff0d`: Who sold you the apples?
-- `appleLead·8081a1`: I bought everything on that cart from the woman who drove it up here. If you’ve a mind to tell me I’ve been buying stolen goods I’d be ever so much obliged if you’d wait till the shop empties.
-- `appleLead·6999f9`: What do you want for the red apple?
-- `appleLead·ffd861`: Same as any of the others. I did think about asking a bit extra for the writing. Only there’s so few people called Harry that I can see myself eating it come closing time.
-
 ### arcana.js (26 lines)
 - `arcana·e2d9c3`: ${dual ? 'Both hands' : ''}${dual && u > .2 ? ', ' : ''}${u > .2 ? 
 - `arcana·eaaa32`: Both hands need to be free: no shield and no two-handed weapon.
@@ -3189,7 +3176,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `barrel·47e0dc`: The barrel floats. You do not.
 - `barrel·eb5c28`: Something cracks the barrel. You come out of it fast.
 
-### baskets.js (126 lines)
+### baskets.js (120 lines)
 - `baskets·118d42`: Marta’s note to Vi
 - `baskets·cdf676`: Vi dear, send the rest along by him. If you can only let me have one lot make it the big ones. I’ve given him back your apples. Could you do me two shirts for the morning as a kindness? M.
 - `baskets·1b9d20`: Linnet’s cart receipt
@@ -3212,13 +3199,8 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `baskets·490705` paid: The Bells received the money for Harry’s apples.
 - `baskets·f76014` meals: Harry and May both chose dinner. Marta has entered their credit under Bell.
 - `baskets·a4b706` loss: Harry’s going to wait for Linnet and ask her about the baskets. I had to tell him I’d come away empty-handed.
-- `baskets·2b06e9`: What happened to your apples?
-- `baskets·a6860e`: Have you been in where they sell fruit? Did they have any big red apples with a bit of yellow down one side? Oh. Did you look at the ends where the stalks go in?
-- `baskets·11031b`: I put my name on one and if I could find out where that one went I expect I could find the rest. I was going to put it on all of them till Mum saw me at it.
-- `baskets·f6893f`: I heard about the apple at Odda’s.
-- `baskets·86d205`: I had to go the other way with that leg or it’d have run into the other R. Can I see it? I’ve never seen one of mine that big except when it was up the tree.
-- `baskets·b70e19`: How much of it did you see? Because there’s another boy called Harold who lives up past us and he does his with a bit of string and a paper tied on. His come off in the rain.
-- `baskets·a7e291`: Could you just ask who picked the apples? She thinks I’m buying a rabbit. I had to tell her something because I went to see a man about a wheel and he keeps rabbits as well.
+- `baskets·819c31`: What happened to your baskets?
+- `baskets·7acf1a`: Vi picked three baskets for us. When Mum went to get them, all three were empty. Can you ask Vi who came for them?
 - `baskets·d8b728`: Who picked Harry’s apples?
 - `baskets·e4f99c`: Vi picked them for us while we were out on the road. I left her a key and a row of baskets under the stairs. She was going to put them up in the little room over the coal.
 - `baskets·037bb6`: She does the overflow for Tilda when the Cat fills up. Ask for your smalls back and see who comes out looking put upon. If she says she’s never seen you before, then you’ve found her.
@@ -3264,7 +3246,6 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `baskets·dfbda1`: Oh, I take a bit off. They’ve had the use of them, haven’t they? I put down what I can get for them in town and allow myself for the trouble. It’s in the little book there if you can read it.
 - `baskets·b3e07b`: Take that copy. I’ve got the entry in my book.
 - `baskets·cf15b8`: Will you tell Harry where the fruit went?
-- `baskets·db395a`: The ones from the boy went on the back seat. I know those ones went to Odda because when I set the first basket down in the shop there was a great black patch of tar on the bottom.
 - `baskets·4c7e26`: My back seat’s the inside of the lid off a sea chest. It got a bit warm out there in the sun. I expect you’ll find I’ve taken the pattern of that basket away with me for good.
 - `baskets·7ec293`: You may give him my name. He can ask Odda to show him where the tar went.
 - `baskets·03bcbf`: Show me the basket mark on the counter.
@@ -3288,7 +3269,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `baskets·cf8071`: Has your bill got a return on it?
 - `baskets·c63bed`: You know, I’ve been up and down those figures twice looking for a dinner I’d forgotten to pay for. How much did Linnet allow me? Oh, well, there’s my dinner.
 - `baskets·05f7bf`: Sign the unused allowance back to Harry.
-- `baskets·a342b0`: Yes, that’s my hand at the bottom. Give it to Linnet with my compliments. Do you suppose Harry’d come in and tell me how he managed to get his name on that apple? I’d like to do it to a pear.
+- `baskets·ee9978`: Yes, that’s my hand at the bottom. Give it to Linnet with my compliments.
 - `baskets·bd34b0`: I lost the signed bill. Will you confirm it yourself?
 - `baskets·4f536d`: I’ll put it against her name in my own book and see her about it. Tell her to bring this week’s bill to me.
 - `baskets·1e806a`: Marta signed the bill. Set the money aside for Harry.
@@ -5109,9 +5090,8 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `horses·69daa4`: Two notes. Horses do not do stairs.
 - `horses·348338`: Two notes. ${mine().name} comes.
 
-### inscriptions.js (4 lines)
+### inscriptions.js (3 lines)
 - `inscriptions·c7ba40` note: The soldier’s tag on the table in the widow’s cottage has Tobias’s name on the back.
-- `inscriptions·0b405f` note: HARRY is cut around the stalk of a red apple at Odda’s. The leg of the first R bends back toward the A.
 - `inscriptions·3e2eb4` note: Under the ledger on the left desk at the Registrar’s Office I found the first pair of numbers, 4 and 7.
 - `inscriptions·a1719f` note: The ledger on the right desk at the Registrar’s Office has the second pair, 2 and 9.
 
@@ -6192,14 +6172,14 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `mylife·5b22d0`: You carry yourself like someone who has killed something bigger than a wolf.
 
 ### news.js (234 lines)
+- `news·64c47f`: Everyday goods and regional character art
+- `news·652aea`: All eight apples at Odda’s are ordinary stock. Speak to Harry Bell to begin Follow the Baskets.
+- `news·9c2e27`: Look for new work clothes, shaped produce and prepared food. Far Lands characters carry their traits through calamities, and spear and sword grips have been revised.
 - `news·f16e40`: Characters in play
 - `news·430aa4`: Headwear now fits the sculpted head on all sixteen visual ancestries. Mounts, stools, chairs and benches use the character’s seated height.
 - `news·3faa11`: The conversation camera frames the speaker’s face and checks whether the player’s headgear, crest or wings block the view.
 - `news·1d3226`: Follow the baskets
 - `news·6b3595`: Ask what happened to the missing apples in Halwick. Talk to the people who handled the baskets and compare their accounts before telling Harry what you found.
-- `news·62319f`: Harry’s marked apple
-- `news·72e1c2`: Look closely at the red apples in Odda’s shop. Turn the marked fruit toward the light to read the name around its stalk. You can ask Odda about it with the apple still on the counter.
-- `news·7ca544`: If the shop apple is already gone, Odda can still give you a lead.
 - `news·52dd17`: Character creation and new conversations
 - `news·fbce2e`: Choose from sixteen visual ancestries. Customize your face, eyes, markings and clothes. Far Lands travellers use the same features and carry them into their calamity forms.
 - `news·ba85a7`: Listen with Wick at the old graves, ask Harron about his notes, or follow Rose’s letter to Saltmarrow. The Admiral will wait for your answer and recognizes a Gullwatch Light you lit early.
@@ -6698,7 +6678,9 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `ruin·42e613`: The ruin goes quieter.
 - `ruin·4b40df`: The ground is fire.
 
-### rules.js (18 lines)
+### rules.js (20 lines)
+- `rules·0b405f`: HARRY is cut around the stalk of a red apple at Odda’s. The leg of the first R bends back toward the A.
+- `rules·fc6226`: Odda says a boy called Harry marked his growing apples. His mother comes to Halwick to sharpen scissors.
 - `rules·831104`: Hit harder up close; carry more.
 - `rules·a1f553`: Shoot harder; more stamina.
 - `rules·f986f2`: More health, and more each level; more stamina.
@@ -8523,10 +8505,12 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `vfall·f68045`: The Vale is gone.
 - `vfall·2b34a6` null: People are still coming in from the Vale, with what they could carry. ${FALLS[v.fall.line].title}, they say, and nobody wants to say more than that.
 
-### wardrobe.js (5 lines)
+### wardrobe.js (7 lines)
 - `wardrobe·ff4c6e`: Court doublet
 - `wardrobe·5e5aaf`: Temple vestment
 - `wardrobe·61e3e9`: Harbour jacket
+- `wardrobe·d35879`: Registrar’s frock coat
+- `wardrobe·2f5716`: Hollin work smock
 - `wardrobe·6da733`: Utility pouch
 - `wardrobe·f2edcb`: Herb bottles
 
