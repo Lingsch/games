@@ -1,0 +1,87 @@
+diff --git a/wayfarer/js/chars.js b/wayfarer/js/chars.js
+index 57ff4ba..e0ffaeb 100644
+--- a/wayfarer/js/chars.js
++++ b/wayfarer/js/chars.js
+@@ -1,3 +1,4 @@
++import { poseGiltGuard } from './gilt-guard.js';
+ import {posture} from './trades.js';
+ import {express} from './creation.js';
+ // Wayfarer: people. Big heads, big painted eyes, simple tapered limbs, mitten hands: every person is built from a
+@@ -471,6 +472,7 @@ export function animate(m, dt, st) {
+     if (st.act.name === 'roll' && (st.act.dir === 'left' || st.act.dir === 'right')) { const k = Math.sin(u * Math.PI), sg = st.act.dir === 'left' ? 1 : -1; by = .45 * k; brz = sg * .55 * k; for (const q of ['legL', 'legR']) T[q] = [-.9 * k, 0, 0]; for (const q of ['shinL', 'shinR']) T[q] = [1.3 * k, 0, 0]; T.armL = [0, 0, 1.1 * k]; T.armR = [0, 0, -1.1 * k]; }
+     else if (st.act.name === 'roll') { const th = (st.act.dir === 'back' ? -1 : 1) * u * TAU; brx = th; by = .6 * (1 - Math.cos(th)) - .3 * Math.sin(u * Math.PI); bz = -.6 * Math.sin(th); for (const k of ['legL', 'legR']) T[k] = [-1.6, 0, 0]; for (const k of ['shinL', 'shinR']) T[k] = [1.9, 0, 0]; T.spine = [.9, 0, 0]; T.head = [.5, 0, 0]; }
+   }
++  if (st.giltGuard) poseGiltGuard(T, st.act);
+   if (p.land > 0 && !st.swim && !st.ride && !st.glide) { const l = p.land * p.land; by -= l * .2; T.legL = [T.legL[0] - l * .55, 0, 0]; T.legR = [T.legR[0] - l * .55, 0, 0]; T.shinL = [T.shinL[0] + l * 1.1, 0, 0]; T.shinR = [T.shinR[0] + l * 1.1, 0, 0]; T.spine = [T.spine[0] + l * .3, T.spine[1], T.spine[2]]; }      // knees take a landing
+   if (st.hurt > 0) { T.spine[0] -= st.hurt * .45; T.head[0] -= st.hurt * .3; }
+   if (st.dead) { const d = clamp(st.dead, 0, 1), e = d * d * (3 - 2 * d); brx = -e * (Math.PI / 2); by = e * .12; bz = e * .5; T.armL = [-.2, 0, 1.3 * e]; T.armR = [-.2, 0, -1.3 * e]; T.legL = [-.15, 0, .2 * e]; T.legR = [.1, 0, -.2 * e]; T.shinL = [.2, 0, 0]; T.shinR = [.4 * e, 0, 0]; T.head = [0, .4 * e, 0]; T.spine = [0, 0, 0]; rate = 20; }
+diff --git a/wayfarer/js/game.js b/wayfarer/js/game.js
+index bd542ca..4496896 100644
+--- a/wayfarer/js/game.js
++++ b/wayfarer/js/game.js
+@@ -566,6 +566,8 @@ export function reviveAtTemple(lost) {
+ }
+ export function refreshPlants() { for (const ch of chunks) if (ch.built) for (const pl of ch.plants) if (pl.mesh) pl.mesh.visible = !X.picked(pl.id); }
+ 
++import { usesGiltGuard } from './gilt-guard.js';
++
+ // ---------- one frame ----------
+ // how far a head would have to turn to face something close by (0 if it is behind, or too far to care about)
+ const lookAt = (e, t, far) => { const dx = t.x - e.x, dz = t.z - e.z, d = Math.hypot(dx, dz); if (d > far || d < .4) return 0; let a = Math.atan2(dx, dz) - e.yaw; while (a > Math.PI) a -= TAU; while (a < -Math.PI) a += TAU; return Math.abs(a) > 1.9 ? 0 : a; };
+@@ -577,6 +579,7 @@ function animEnt(e, dt) {
+   else { const busy = e.ai.tgt || e.goal || e.ai.alertT > 0 || e.dead; st.talk = e.talking; st.work = busy ? null : e.pose?.act && e.pose.act !== 'sit' ? e.pose.act : e.work || null; st.sit = !busy && e.pose?.act === 'sit'; st.sleep = e.asleep && !e.dead; st.bedY = .52; st.graze = e.ai.graze && !e.ai.tgt; st.air = !!e.fly; st.aim = e.act?.name === 'shoot' ? 1 : 0; st.mood = e.yielded ? 'hurt' : e.ai.tgt ? 'angry' : null;
+     st.look = m.kind !== 'human' || busy || e.asleep ? 0 : e.sees || e.talking ? lookAt(e, p, 7) : !st.work && !st.sit && e.an.speed < .1 ? glance(e) : 0;
+     if ((st.work === 'sing' || st.work === 'fiddle') && Math.random() < dt * 1.5 && dist(e, p) < 40) { V.note(e.x, e.y + 2, e.z); if (Math.random() < .3) X.sfx?.(st.work === 'fiddle' ? 'fiddle' : 'sing'); } }
++  st.giltGuard = e !== p && usesGiltGuard(e, S.opts?.newAnim !== false);
+   if (e === p && m.creation) {
+     const mount = p.ride?.model;
+     st.mountSurface = mount?.kind === 'quad' ? (mount.body.position.y + .96 * mount.d.g) * mount.root.scale.y : null;
+diff --git a/wayfarer/js/gilt-guard.js b/wayfarer/js/gilt-guard.js
+new file mode 100644
+index 0000000..07d2550
+--- /dev/null
++++ b/wayfarer/js/gilt-guard.js
+@@ -0,0 +1,43 @@
++// Art 15: shield-side guard and anticipation layered onto the existing humanoid gait and sword attacks.
++export function usesGiltGuard(e, enabled) {
++  return enabled && e.mk === 'giltshield' && e.model.kind === 'human' &&
++    e.model.gear?.weapon?.type === 'sword' && !!e.model.gear.shield &&
++    !!e.ai?.tgt && !e.ai.tgt.dead && !e.dead && !e.yielded && !(e.stun > 0) && !e.asleep &&
++    (!e.act || ['slash1', 'slash2', 'thrust', 'slam'].includes(e.act.name));
++}
++
++function smooth(value) {
++  const t = Math.max(0, Math.min(1, value));
++  return t * t * (3 - 2 * t);
++}
++
++function blend(from, to, weight) {
++  return from.map((value, i) => value + (to[i] - value) * weight);
++}
++
++export function poseGiltGuard(T, act) {
++  const contact = act?.h ?? 0.55;
++  const phase = act ? act.u / contact : 0;
++  const heavy = act?.name === 'slam';
++  // Lift the shield on approach. Clear the authored sword pose by contact,
++  // and restore the guard as the original follow-through finishes.
++  const guard = act ? 1 - smooth((phase - 0.30) / 0.67)
++    + smooth((act.u - contact) / (1 - contact)) : 1;
++  T.armL = blend(T.armL, [-1.12, 0.02, -0.23], guard);
++  T.foreL = blend(T.foreL, [-0.90, 0, 0], guard);
++  if (!act) {
++    T.armR = blend(T.armR, [-0.50, -0.10, -0.18], 0.72);
++    T.foreR = blend(T.foreR, [-0.72, 0, 0], 0.75);
++    T.spine = blend(T.spine, [0.09, -0.18, 0.035], 0.62);
++    return;
++  }
++  // The overhead tell has a sustained crest. Light cuts have a shorter shoulder turn.
++  const gather = smooth(phase / (heavy ? 0.32 : 0.45)) *
++    (1 - smooth((phase - (heavy ? 0.60 : 0.48)) / (heavy ? 0.40 : 0.52)));
++  const side = act.name === 'slash2' ? -1 : 1;
++  T.spine = blend(T.spine, [heavy ? -0.17 : 0.06, 0.34 * side, -0.07 * side], gather);
++  if (heavy) {
++    T.armR = blend(T.armR, [-2.55, -0.17, -0.42], gather);
++    T.foreR = blend(T.foreR, [-1.05, 0.03, 0], gather);
++  }
++}
