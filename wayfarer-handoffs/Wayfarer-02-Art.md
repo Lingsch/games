@@ -14,6 +14,12 @@ Keep the existing HD, rig, timing and interactive object standards. Include plac
 
 **Cycle report.** State what changed, where and how a player can try it, what remains unpublished or untested, which roadmap goal it advances, and the next three planned builds. Include branch, revision, tests, blockers and next owner. Update your handoff and end replies with the three project links.
 
+## Combat cycle · Build 15 delivered December 18, 2026 CT
+
+**2 of 4 combat art builds delivered.** [Art 15 package](https://github.com/Lingsch/games/tree/a6296d66ba19a38e844e0dbe469ded819be8a836/wayfarer/art/studies/combat-15) on wayfarer-art. One pilot rig: existing Gilt Shield-Bearer with iron sword and kite shield. Adds shield-led approach, light attack anticipation and a sustained overhead tell. Verified patch on 16.28 plus Art 14 bindings. Four attacks passed headless pose sampling and single damage-event timing. No rendered encounter or handheld measurement yet. Gameplay owns integration, normal-camera review and release. Confirm the encounter before expanding to other rigs.
+
+Bow check: ordinary player shots still choose bow.quick when fully drawn in 16.28. Existing bow art and aim mechanics are present. Verify a full-draw release in the weapon pass. Next: 16 hit/stagger/recovery, 17 remaining weapon animation and impacts including bow review, then proposed 18 magic coverage and monster-variety planning.
+
 ## Combat cycle · Build 14 delivered December 18, 2026 CT
 
 **1 of 4 proposed combat art builds complete.** [Art 14 integration package](https://github.com/Lingsch/games/tree/9ff53e4305d1e5c577bf0560f15ee763efb04278/wayfarer/art/studies/combat-14) on wayfarer-art. Gameplay owns integration and public release. Reused 14 existing Batch 03 HD takes, delivered 483 player pose frames, a per-move grip/timing map, reproducible baker, ready-to-copy clip bank, bindings patch and verification script. Tested binding patch after Art 13 against 16.27 (afdf364). All 14 move lookups and 483 samples passed the gameplay pose sampler. Largest quantized arm-to-prop rotation error was 1.36 degrees. HD props use local +Y; mace and hammer contain zero-scale staging keys, which the orientation bake ignores.
