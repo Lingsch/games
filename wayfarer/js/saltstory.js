@@ -20,7 +20,7 @@ QD.salt1 = { name: 'A Letter over the Pass', mark: s => s === 10 ? { x: 13, z: -
   10: "Dapple gave me a letter from his sister Rose, in Saltmarrow, beyond the north pass. The dead are walking out of the sea there, and a man from the Vale pays in bone coin. Warden Ilse should see it.",
   100: 'Warden Ilse opened the North Gate. The man paying in bone coin is Master Terrothy, the armory master, who took a bribe and left a gate unguarded the night the Choir dug.' } };
 QD.salt2 = { name: 'The Road North', mark: s => s === 10 ? spot('saltquay') : null, stages: {
-  10: "The North Gate’s open on Ilse’s orders. I’ll find Rose Dapple with the harbour book down on Saltmarrow quay. Let her describe the man before I mention Terrothy.", 100: 'I found Rose on the Saltmarrow quay.' } };
+  10: () => !st('salt1') && S.world.vfall?.fall?.exit === 'north' ? 'I came north over the pass. Ask Rose Dapple, who keeps the harbour book on Saltmarrow quay, about the man from the Vale.' : "The North Gate’s open on Ilse’s orders. I’ll find Rose Dapple with the harbour book down on Saltmarrow quay. Let her describe the man before I mention Terrothy.", 100: 'I found Rose on the Saltmarrow quay.' } };
 QD.salt3 = { name: 'The Man with Bone Coins', mark: s => s === 10 ? { x: -30, z: -1006 } : s === 20 || s === 30 ? spot('gullsend') : s === 40 ? { x: 0, z: -1030 } : null, stages: {
   10: 'Rose says a man from the Vale has been paying in bone coin at the Salt Cellar. Brina, who keeps it, will know more.',
   20: "Terrothy took the Salt Road west after asking Brina about the night tide. Once it’s dark I’ll try the beach at Gullsend.",
@@ -40,14 +40,39 @@ topic('ilse', 'A letter from Saltmarrow', () => st('salt1') === 10 && has('x_ros
 X.northGate = () => { if (flag('northOpen')) return X.toast?.('The North Gate stands open. Beyond it, the road goes down to the sea.'); X.toast?.('Shut, by order of the Warden. The bar across it is as thick as you are.'); return true; };
 { const w0 = X.whereOver; X.whereOver = (n, h) => { if (n.id === 'corvin' && st('salt1') >= 10) return { gone: true }; if (n.id === 'terrothy') return { gone: true }; return w0?.(n, h) ?? null; }; }
 // ---------- 2: Rose ----------
-topic('rose', 'Dapple sent me', () => st('salt2') === 10, ["Oh, thank God. How did you leave everybody? Did you come straight through? I had a whole list of things I was going to ask if I ever got an answer. I think I’ve got it here under the blotter.", "He’s been eating at the Salt Cellar. Brina’ll know what he’s up to. She has to bring him a clean spoon every time he changes from his soup to his pudding and he likes to have a word with her while she’s there."],
-  () => { set('salt2', 100); set('salt3', 10); disp('rose', 10); });
+const meetRose = () => { set('salt2', 100); set('salt3', 10); disp('rose', 10); };
+topic('rose', 'I came over the pass from the Vale.', () => st('salt2') === 10 && !st('salt1'),
+  ['A man from the Vale? Try Brina at the Salt Cellar. He has been taking his meals there.'], meetRose);
+topic('rose', 'Dapple sent me', () => st('salt2') === 10 && !!st('salt1'), ["Oh, thank God. How did you leave everybody? Did you come straight through? I had a whole list of things I was going to ask if I ever got an answer. I think I’ve got it here under the blotter.", "He’s been eating at the Salt Cellar. Brina’ll know what he’s up to. She has to bring him a clean spoon every time he changes from his soup to his pudding and he likes to have a word with her while she’s there."],
+  meetRose);
 // ---------- 3: Terrothy ----------
 topic('brina', 'A man from the Vale', () => st('salt3') === 10, ["Has she remembered where she put my spoon? Oh. Her gentleman. Grey in the beard, very particular about his food, paid for the whole week in advance. If you’re a friend of his you’re welcome to what’s left of his board.", "West yesterday. Took the Salt Road to Gullsend. He wanted to know when the tide turned there in the night and I told him. You’d best get down to that beach after dark if you’re hoping to catch him."],
   () => set('salt3', 20));
 let scene = null, raiders = [];
+function remainingRaiders(g) {
+  raiders = [];
+  for (let i = 0; i < 4; i++) {
+    const dkey = 'gullsend_raid_' + i;
+    if (S.world.dead[dkey]) continue;
+    const angle = i * Math.PI / 2;
+    const q = Gm.safeSpot(g.x + Math.sin(angle) * 14, g.z - 16 + Math.cos(angle) * 6);
+    const m = G.ents.find(e => e.dkey === dkey && !e.dead) || Gm.spawnMob('drowned', q.x, q.z, { dkey });
+    m.hostilePC = true;
+    m.ai.tgt = G.player;
+    raiders.push(m);
+  }
+}
+function clearBeach() { scene = null; raiders = []; }
+on('enter', clearBeach);
 function beach() {
-  const p = G.player, g = spot('gullsend'); if (!g || st('salt3') !== 20 || !night() || G.cell?.id !== 'vale' || Math.hypot(p.x - g.x, p.z - g.z) > 45 || scene) return;
+  const p = G.player, g = spot('gullsend'); if (scene && (scene.T?.gone && scene.step < 3 || raiders.some(e => e.gone && !e.dead))) clearBeach();
+  if (!g || scene || p.dead || G.cell?.id !== 'vale' || Math.hypot(p.x - g.x, p.z - g.z) > 45) return;
+  if (st('salt3') === 30) {
+    scene = { step: 4, t: 0 };
+    remainingRaiders(g);
+    return;
+  }
+  if (st('salt3') !== 20 || !night()) return;
   const q = Gm.safeSpot(g.x - 6, g.z - 20), T = Gm.spawnMob('terrothyb', q.x, q.z, {}); T.name = 'Master Terrothy'; T.hostilePC = false; T.yaw = 0; scene = { T, t: 0, step: 0 };
 }
 function beachTick(dt) {
@@ -55,12 +80,12 @@ function beachTick(dt) {
   if (s.step === 0 && Math.hypot(p.x - T.x, p.z - T.z) < 24) { s.step = 1; s.t = 0; Gm.bark(T, 'You? The Warden sent you? She always did send the wrong ones.'); }
   if (s.step === 1 && s.t > 3.5) { s.step = 2; s.t = 0; Gm.bark(T, 'Come with me, if you like. He pays in more than bone. No? Then mind the tide.'); }
   if (s.step === 2 && s.t > 3.5) { s.step = 3; s.t = 0; if (T.ai) { T.ai.wx = T.x; T.ai.wz = T.z - 30; T.ai.t = 20; } T.home = { x: T.x, z: T.z - 30, r: 1 };
-    const g = spot('gullsend'); raiders = []; for (let i = 0; i < 4; i++) { const a = i / 4 * Math.PI * 2, q = Gm.safeSpot(g.x + Math.sin(a) * 14, g.z - 16 + Math.cos(a) * 6), m = Gm.spawnMob('drowned', q.x, q.z, {}); m.hostilePC = true; m.ai.tgt = p; raiders.push(m); }
+    remainingRaiders(spot('gullsend'));
     set('salt3', 30); X.sfx?.('alarm'); }
-  if (s.step === 3 && s.t > 6) { if (!T.dead) Gm.removeEnt(T); s.step = 4; X.toast?.('Terrothy walks into the black water and does not come up.'); }
-  if (s.step >= 3 && st('salt3') === 30 && raiders.length && raiders.every(m => m.dead)) { set('salt3', 40); raiders = []; S.stats.gullsend = 1; R.journal('Gullsend held through the night. Terrothy went into the sea with the dead, alive.'); }
+  if (s.step === 3 && s.t > 6) { if (!T.dead && !T.gone) Gm.removeEnt(T); s.step = 4; X.toast?.('Terrothy walks into the black water and does not come up.'); }
+  if (s.step >= 3 && st('salt3') === 30 && [0, 1, 2, 3].every(i => S.world.dead['gullsend_raid_' + i])) { set('salt3', 40); raiders = []; S.stats.gullsend = 1; R.journal('Gullsend held through the night. Terrothy went into the sea with the dead, alive.'); }
 }
-topic('tolly', 'The beach is clear', () => st('salt3') >= 40 && !flag('tollyPaid'), ["I was carrying two up the road and the littler one kept yelling in my ear you’d done it. I told her off for telling tales. Now I’ve got to go and find her again.", "You take what’s in the tin. Sixty last I looked. We all used to put something in when we’d done well out there. Getting on for a while since I heard anything drop in. Have some of yesterday’s smoked eel too."], () => { setFlag('tollyPaid'); pay(60); give('f_smokedeel', 2); disp('tolly', 20); });
+topic('tolly', 'The beach is clear', () => [40, 100].includes(st('salt3')) && !flag('tollyPaid'), ["I was carrying two up the road and the littler one kept yelling in my ear you’d done it. I told her off for telling tales. Now I’ve got to go and find her again.", "You take what’s in the tin. Sixty last I looked. We all used to put something in when we’d done well out there. Getting on for a while since I heard anything drop in. Have some of yesterday’s smoked eel too."], () => { setFlag('tollyPaid'); pay(60); give('f_smokedeel', 2); disp('tolly', 20); });
 // ---------- 4: the Admiral ----------
 topic('admiral', 'A man from the Vale walked into the sea', () => st('salt3') === 40, ["Which beach? Gullsend. I’ve had reports from there of men wading in after their wives and their children. By the time the neighbours get hold of them they’re out of their heads. Was yours calling to anyone?", "The Gravelord. Summoner by trade. Lost the old wars and died before anybody could get round to taking his island off him. He’s still out there on Mourne, beyond the fog, doing very well out of every ship we lose.", "The keeper drowned back in the spring. I’ve a man here who used to take his relief out. He’ll go tomorrow provided I give him my written assurance the keeper won’t be there to let him in.", "Out past Gullsend to the west. That’s Gullwatch on the point. I need somebody to light the great lamp. Are you offering to undertake that one errand or can I expect you here for orders afterwards?", "Well, for one thing, if I send you in my name you’ll get through doors you’ve been knocking on all week. For another I’ll expect to be able to find you. I’ve spent the morning looking for my own doorman."], null,
   () => [{ t: 'I will serve the Admiralty.', then: () => { ADM().path = 'serve'; ADM().rep += 10; give('x_admtoken'); set('salt3', 100); set('salt4', 100); set('salt5', flag('lightLit') ? 50 : 10); return { lines: ["There’s your token. Let the marines see it when you come back. I want the Gullwatch Light burning again and I want the report from you in person."] }; } },

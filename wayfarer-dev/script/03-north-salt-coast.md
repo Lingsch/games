@@ -856,14 +856,15 @@ In the order it sits in the code, file by file.
 - `saltside·f04334`: Something the size of a cart climbs out of the sea.
 - `saltside·06ead8`: Harl shouts. The drowned are on the cliff path.
 
-### saltstory.js (72 lines)
+### saltstory.js (75 lines)
 - `saltstory·fcce1b`: s armory master, who took the Choir
 - `saltstory·57f1f2`: Orvane, the Gravelord
 - `saltstory·15a1cd` name: A Letter over the Pass
 - `saltstory·756fc1` 10: Dapple gave me a letter from his sister Rose, in Saltmarrow, beyond the north pass. The dead are walking out of the sea there, and a man from the Vale pays in bone coin. Warden Ilse should see it.
 - `saltstory·8fb201` 100: Warden Ilse opened the North Gate. The man paying in bone coin is Master Terrothy, the armory master, who took a bribe and left a gate unguarded the night the Choir dug.
 - `saltstory·2113ff` name: The Road North
-- `saltstory·04971d` 10: The North Gate’s open on Ilse’s orders. I’ll find Rose Dapple with the harbour book down on Saltmarrow quay. Let her describe the man before I mention Terrothy.
+- `saltstory·3576bb`: I came north over the pass. Ask Rose Dapple, who keeps the harbour book on Saltmarrow quay, about the man from the Vale.
+- `saltstory·04971d`: The North Gate’s open on Ilse’s orders. I’ll find Rose Dapple with the harbour book down on Saltmarrow quay. Let her describe the man before I mention Terrothy.
 - `saltstory·e02e62` 100: I found Rose on the Saltmarrow quay.
 - `saltstory·a6c546` name: The Man with Bone Coins
 - `saltstory·01ae5d` 10: Rose says a man from the Vale has been paying in bone coin at the Salt Cellar. Brina, who keeps it, will know more.
@@ -889,6 +890,8 @@ In the order it sits in the code, file by file.
 - `saltstory·cdf5ad`: Warden Ilse has opened the North Gate.
 - `saltstory·53ffa5`: The North Gate stands open. Beyond it, the road goes down to the sea.
 - `saltstory·3e02d3`: Shut, by order of the Warden. The bar across it is as thick as you are.
+- `saltstory·1d58f5`: I came over the pass from the Vale.
+- `saltstory·78d8e0`: A man from the Vale? Try Brina at the Salt Cellar. He has been taking his meals there.
 - `saltstory·c94222`: Dapple sent me
 - `saltstory·d0ef02`: Oh, thank God. How did you leave everybody? Did you come straight through? I had a whole list of things I was going to ask if I ever got an answer. I think I’ve got it here under the blotter.
 - `saltstory·0f6e55`: He’s been eating at the Salt Cellar. Brina’ll know what he’s up to. She has to bring him a clean spoon every time he changes from his soup to his pudding and he likes to have a word with her while she’s there.

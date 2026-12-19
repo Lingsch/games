@@ -53,7 +53,10 @@ const PROGRESS = {
   choir: () => { const c = S.world.choir || {}, n = Object.keys(c.broke || {}).length, m = [];
     if (!st('graves')) m.push([1, 'Nobody had gone up to the graveyard to find out what the singing was. Nobody knew until it was in the street.']);
     if (n >= 8) m.push([1, 'Too much of what held the dead down had already given way.']); else if (st('graves') && n <= 2) m.push([-1, 'Most of what kept the dead down was still in place, and it held for the first hour.']);
-    if (flag('lampsTaught')) m.push([-1, `The Shrine Road lamps were lit, and ${flag('lampsTaught') === 'tam' ? 'Tam Reed' : 'you'} knew the seven. The people who ran north ran in the light.`]);
+    if (flag('lampsTaught')) {
+      const keeper = flag('lampsTaught') === 'me' ? 'You knew the seven. ' : S.world.lampLesson?.taught ? 'Tam Reed knew the seven. ' : '';
+      m.push([-1, `The Shrine Road lamps were lit. ${keeper}The people who ran north ran in the light.`]);
+    }
     if (flag('cryptShut')) m.push([-1, 'The crypt under the graveyard had been closed. The Choir had to come up through the Ossuary alone, and that took them most of the night.']);
     if (flag('nedEnd') === 'left') m.push([1, 'The six that Ned Gravel had counted were still lying in the grass, and they were the first up.']);
     if (flag('bonesEnd') === 'gilded') m.push([1, 'Gharro had the Bonewright\'s die and had struck coin with it. Everyone who had been paid in bone woke up already answering.']);
@@ -84,7 +87,7 @@ const PROGRESS = {
     if (!st('bell') && !st('proof')) m.push([1, 'Nobody had believed there was anything in the lake.']);
     if (flag('bellHung')) m.push([-1, 'The Dunmere bell rang from the Temple of the Four at the first of the water, and people climbed.']);
     if (flag('bellSold')) m.push([1, 'The Dunmere bell was in Saltmarrow, ringing for somebody else. Nobody in the Vale heard anything until the water was at the door.']);
-    if (flag('watRest')) m.push([-1, 'At the mill the race ran backwards just before it came. Haskett got his household up the hill because of it.']);
+    if (flag('watRest') && !flag('watKilled')) m.push([-1, 'At the mill the race ran backwards just before it came. Haskett got his household up the hill because of it.']);
     if (flag('watKilled')) m.push([1, 'Haskett\'s mill went first. Nobody had been listening to the race since Little Wat was put down.']);
     if (st('proof') >= 100) m.push([-1, 'Everybody had seen your picture of the eye in Dunmere. When the lake came up, nobody stood about asking what it was.']);
     if (flag('boatMine') && npcAlive('aldous')) m.push([-1, 'Aldous took the Patience back and forth across the flood eleven times.']);

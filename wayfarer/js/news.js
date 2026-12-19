@@ -2,6 +2,8 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 16.30', 'From the Shrine Road to Gullsend', ['Ask Wenlock who learned the lamps. If he promises to teach Tam, they need a later working day together in the Vale.', 'After the north escape, Rose can help even if Dapple never sent you. Gullsend remembers defeated raiders when you leave or reload.', 'Finishing the Choir starts its countdown that day. Waiting in an Ossuary deep now preserves the guardian at the stairs.']],
+  ['Build 16.29', 'The Shrine Road', ['Track When the Lanterns Go Out in your journal. As you relight each road lamp, the marker now points to a lamp that is still dark.']],
   ['Build 16.28', 'Everyday goods and regional character art', ['All eight apples at Odda’s are ordinary stock. Speak to Harry Bell to begin Follow the Baskets.', 'Look for new work clothes, shaped produce and prepared food. Far Lands characters carry their traits through calamities, and spear and sword grips have been revised.']],
   ["Build 16.27", "Characters in play", ["Headwear now fits the sculpted head on all sixteen visual ancestries. Mounts, stools, chairs and benches use the character’s seated height.", "The conversation camera frames the speaker’s face and checks whether the player’s headgear, crest or wings block the view."]],
   ["Build 16.26", "Follow the baskets", ["Ask what happened to the missing apples in Halwick. Talk to the people who handled the baskets and compare their accounts before telling Harry what you found."]],

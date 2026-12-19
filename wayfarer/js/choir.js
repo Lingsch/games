@@ -101,6 +101,8 @@ const HOLD = Object.fromEntries(HOLDS.map(h => [h.id, h]));
 const brokeN = part => Object.keys(CS().broke).filter(id => !part || HOLD[id]?.part === part).length;
 // once a day, quietly
 function run() { const c = CS(); if (!c.start) { if (st('graves') > 0) c.start = dayOf(); else return; } for (const h of HOLDS) { if (c.broke[h.id]) continue; let r = null; try { r = h.check(); } catch (e) { r = null; } if (r) c.broke[h.id] = { day: dayOf(), who: r.who || null, how: r.how, lie: r.lie || 0 }; }
+}
+function finishDie(c) {
   if (st('bones') === 100 && !c.end) { if (flag('bonesEnd') === 'kept' && !c.broke.die) { if (st('salt2') >= 100 || /^salt/.test(G.cell?.id || '')) { c.north = dayOf(); finish(); } } else finish(); } }
 // The handful of proper ways for it to end. Each needs particular things done and particular people still in place;
 // miss one and the line ends as held, scarred or fell, with whatever broke. No more than three holds may have gone.
@@ -124,7 +126,7 @@ function finish() { const c = CS(), ids = Object.keys(c.broke), n = ids.length, 
 { const w0 = X.whereOver; X.whereOver = (n, h) => { const b = S.world.choir?.broke; if (b) { if (b.pay && (n.id === 'g5' || n.id === 'g6')) return { gone: true }; if (n.id === 'ansel' && (b.hymn?.lie || (S.world.flags?.anselLeads && !S.world.choir?.end))) return { gone: true }; } return w0?.(n, h) ?? null; }; }
 const night = () => { const h = hourOf(); return h >= 21 || h < 4.5; };
 let lampDay = 0, deadT = 0;
-function tick(dt) { const c = S.world.choir; if (!G.player || !S.world) return; if (CS().day !== dayOf()) { CS().day = dayOf(); run(); } if (!c || !c.start) return; const cell = G.cell; if (!cell?.outdoor || cell.id !== 'vale') return;
+function tick(dt) { const c = S.world.choir; if (!G.player || !S.world) return; if (CS().day !== dayOf()) { CS().day = dayOf(); run(); } if (!c || !c.start) return; finishDie(c); const cell = G.cell; if (!cell?.outdoor || cell.id !== 'vale') return;
   // lamps that go out, more of them the more of the Lantern road has given way
   const lb = brokeN('lamps'); if (lb && night() && lampDay !== dayOf()) { lampDay = dayOf(); const ls = cell.lamps || []; ls.forEach((q, i) => { if (((i * 7 + dayOf() * 3) % 10) < lb * 2) S.world.lampsOut[q.id] = 1; }); }
   // the dead on the road at night

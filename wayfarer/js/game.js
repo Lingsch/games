@@ -558,10 +558,13 @@ export function passTime(hours, sleeping, quiet) {
   if (!quiet) { for (const e of G.ents.slice()) if (e !== p) removeEnt(e); for (const s of SPAWNS) s.ents = null; populate(G.cell); refreshPlants(); syncPots(G.cell); R.save(); } emit('time', hours, sleeping);
 }
 // back from the dead: a cot in the Temple, half a day later, a donation lighter
+export function northRecovery() {
+  return !!(S.world.vfall?.fall && !S.world.flags.necropolis && BUILDINGS.schapel && X.playerLand?.() === 'north');
+}
 export function reviveAtTemple(lost) {
   const p = G.player; S.gold = Math.max(0, S.gold - lost); p.dead = false; p.deadT = 0; p.act = null; p.glide = false; p.barrel = false; p.boat = false; if (S.world.boat) S.world.boat.on = false; if (p.ride) getDown(true); p.fx = []; G.combatT = 0; G.threat = false; G.lockOn = null;
   for (const e of G.ents) if (e.ai?.tgt === p) { e.ai.tgt = null; e.ai.alertT = 0; if (e.t !== 'npc') e.hostilePC = false; }
-  S.clock += 12 * 60; S.stats.deaths = (S.stats.deaths || 0) + 1; enterCell(BUILDINGS.temple ? 'in_temple' : 'vale'); p.hp = R.maxHp() * .5; p.mp = R.maxMp() * .5; p.st = R.maxSt();
+  S.clock += 12 * 60; S.stats.deaths = (S.stats.deaths || 0) + 1; p.hp = R.maxHp() * .5; p.mp = R.maxMp() * .5; p.st = R.maxSt(); enterCell(northRecovery() ? 'in_schapel' : BUILDINGS.temple ? 'in_temple' : 'vale');
   X.toast?.(`You wake in the Temple. ${lost} coin to the Four.`); emit('revived'); R.save();
 }
 export function refreshPlants() { for (const ch of chunks) if (ch.built) for (const pl of ch.plants) if (pl.mesh) pl.mesh.visible = !X.picked(pl.id); }

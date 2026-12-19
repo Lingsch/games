@@ -3545,7 +3545,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `cheats·6be980`: Every place is on your map.
 - `cheats·4fb3f6`: Story moved on. Check your journal.
 
-### choir2.js (78 lines)
+### choir2.js (84 lines)
 - `choir2·fc166d`: The hymn that closes it
 - `choir2·3242e8`: He’d do it every time he went away, even if he was only going as far as the hut. I’d sit with my back against the other side of the door and move my mouth along with him till I could do it too.
 - `choir2·ffc717`: If you’d been up here a bit earlier you might have heard the other one. I came with the idea I’d try it on my own. I got down as far as the door and I could hear him clearing his throat on the other side.
@@ -3611,6 +3611,12 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `choir2·69e4a9` lines: Tam Reed, in Hollin. He has carried oil for me for years and has never once asked what it was for. That is the right sort of person.
 - `choir2·c1d48c`: I will have him walk the road with me this week, while my knees still allow it.
 - `choir2·eb3ff3` t: Another time.
+- `choir2·babb90`: Who learned the seven lamps?
+- `choir2·b7ae95`: You did. The one at the west gate first.
+- `choir2·9fdf7c`: Tam Reed. We walked the road together.
+- `choir2·4cc768`: I promised to show Tam Reed.
+- `choir2·6c1e11`: Which lamps did Wenlock show you?
+- `choir2·5c9a39`: We started at the west gate. He had me count all seven on the way back.
 - `choir2·ed278e`: Break this on your anvil
 - `choir2·460f41`: I do not like the look of that. I do not like the weight of it either. It is heavier than a thing that size should be.
 - `choir2·54ee0c`: Stand back from the anvil. If it is going to be broken, it will be broken once, and all the way through.
@@ -6171,7 +6177,13 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `mylife·cb5179`: You look at the sky like a herder does, before you look at anything else.
 - `mylife·5b22d0`: You carry yourself like someone who has killed something bigger than a wolf.
 
-### news.js (234 lines)
+### news.js (240 lines)
+- `news·2216fb`: From the Shrine Road to Gullsend
+- `news·9931b5`: Ask Wenlock who learned the lamps. If he promises to teach Tam, they need a later working day together in the Vale.
+- `news·2ed401`: After the north escape, Rose can help even if Dapple never sent you. Gullsend remembers defeated raiders when you leave or reload.
+- `news·07bee5`: Finishing the Choir starts its countdown that day. Waiting in an Ossuary deep now preserves the guardian at the stairs.
+- `news·cbeaa5`: The Shrine Road
+- `news·7d1ace`: Track When the Lanterns Go Out in your journal. As you relight each road lamp, the marker now points to a lamp that is still dark.
 - `news·64c47f`: Everyday goods and regional character art
 - `news·652aea`: All eight apples at Odda’s are ordinary stock. Speak to Harry Bell to begin Follow the Baskets.
 - `news·9c2e27`: Look for new work clothes, shaped produce and prepared food. Far Lands characters carry their traits through calamities, and spear and sword grips have been revised.
@@ -8398,7 +8410,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `ui·c5c7cd` foot: <button data-a="pick">Pick lock</button><button data-a="clear">Clear</button><button data-a="try">Try</button>
 - `ui·b6afae`: The drawer stays shut.
 
-### vfall.js (105 lines)
+### vfall.js (107 lines)
 - `vfall·505bdb` name: The Choir and the dead
 - `vfall·b5fdaa` name: Gharro and the Folly
 - `vfall·a183bf` name: Harron and the hum
@@ -8406,7 +8418,9 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `vfall·c192fc`: Nobody had gone up to the graveyard to find out what the singing was. Nobody knew until it was in the street.
 - `vfall·fdaa72`: Too much of what held the dead down had already given way.
 - `vfall·ec0ef6`: Most of what kept the dead down was still in place, and it held for the first hour.
-- `vfall·82531c`: The Shrine Road lamps were lit, and ${flag('lampsTaught') === 'tam' ? 'Tam Reed' : 'you'} knew the seven. The people who ran north ran in the light.
+- `vfall·338d2b`: You knew the seven. 
+- `vfall·55590c`: Tam Reed knew the seven. 
+- `vfall·14ca23`: The Shrine Road lamps were lit. ${keeper}The people who ran north ran in the light.
 - `vfall·18796e`: The crypt under the graveyard had been closed. The Choir had to come up through the Ossuary alone, and that took them most of the night.
 - `vfall·48abd3`: The six that Ned Gravel had counted were still lying in the grass, and they were the first up.
 - `vfall·c68b1d`: Gharro had the Bonewright's die and had struck coin with it. Everyone who had been paid in bone woke up already answering.

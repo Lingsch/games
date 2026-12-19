@@ -147,8 +147,15 @@ X.cellRedirect = (id, at) => { const D = DELVE[id]; if (!D) return null; const f
 { const b0 = X.buildCell; X.buildCell = id => { const m = /^([a-z]+)_d(\d)$/.exec(id); return m && DELVE[m[1]] ? buildFloor(m[1], +m[2]) : b0?.(id) || null; }; }
 // arriving: stand at the right stair; make the guardian a guardian; nobody down here is weaker than you by much
 on('enter', () => { const c = G.cell, p = G.player; if (!c?.dv) return; if (c.cameUp && c.spots.down) { p.x = c.spots.down.x; p.z = c.spots.down.z; p.yaw = 0; } c.cameUp = false;
-  for (const e of G.ents) { if (e === p || !e.dkey || !e.dkey.startsWith(c.id + '_m')) continue; const i = +e.dkey.slice((c.id + '_m').length), m = c.mobs[i]; if (!m || e.dvDone) continue; e.dvDone = 1; const k = Math.max(1, 1 + ((S.lvl || 1) - (e.lvl || e.def?.lvl || 1)) * .08) * (m.mini ? 2.6 : 1); e.hpMax = Math.round(e.hpMax * k); e.hp = e.hpMax; if (m.mini) { e.name = m.mini; e.mini = 1; } }
-  for (const g of c.dv.gates) { g.m.position.y = g.open ? 4.2 : 0; g.rise = null; } });
+  for (const g of c.dv.gates) { g.m.position.y = g.open ? 4.2 : 0; g.rise = null; }
+});
+function fitFloorEnemies() {
+  const c = G.cell;
+  if (!c?.dv) return;
+  for (const e of G.ents) { if (!e.dkey || !e.dkey.startsWith(c.id + '_m')) continue; const i = +e.dkey.slice((c.id + '_m').length), m = c.mobs[i]; if (!m || e.dvDone) continue; e.dvDone = 1; const k = Math.max(1, 1 + ((S.lvl || 1) - (e.lvl || e.def?.lvl || 1)) * .08) * (m.mini ? 2.6 : 1); e.hpMax = Math.round(e.hpMax * k); e.hp = e.hpMax; if (m.mini) { e.name = m.mini; e.mini = 1; } }
+}
+on('enter', fitFloorEnemies);
+on('time', fitFloorEnemies);
 { const d0 = X.doorBlock; X.doorBlock = o => { if (d0?.(o)) return true; if (o.to && /_d\d$/.test(o.to) && o.at?.up) { const t = G.cells[o.to]; if (t) t.cameUp = true; else X._dvUp = o.to; } if (o.delve && o.deep) { const c = G.cell, boss = G.ents.find(e => e.mini && !e.dead); if (boss) { X.toast?.(`${boss.name} stands between you and the stair.`, 'warn'); X.sfx?.('deny'); return true; } if (o.tut) { X.tutDone?.(); return false; } (S.world.delved = S.world.delved || {})[o.delve] = 1; X.toast?.('From now on, the door outside will bring you straight here.', 'quest'); } return false; }; }
 on('enter', () => { const c = G.cell; if (c?.dv && X._dvUp === c.id) { X._dvUp = null; const p = G.player; if (c.spots.down) { p.x = c.spots.down.x; p.z = c.spots.down.z; p.yaw = 0; } } });
 // ---------- the moving parts ----------

@@ -5,9 +5,9 @@
 // the six Ned wanted put down, have Old Wenlock pass on what he knows, give the map to the gravedigger or burn
 // it, break the die at the smith's or carry it north yourself. None of them is a fork that decides the ending.
 // Each one moves one or two of the twenty-five holds in choir.js, and the four proper endings are made of them.
-import { S, X, dayOf } from './core.js';
+import { S, X, dayOf, hourOf } from './core.js';
 import * as R from './rules.js';
-import { NPCS, npcAlive } from './people.js';
+import { NPCS, npcAlive, whereIs } from './people.js';
 import { Q } from './quests.js';
 const { topic, st, flag, setFlag, set, pay, has, disp, QD } = Q;
 const jailed = k => (S.npc[k]?.jail || 0) > dayOf(), about = k => npcAlive(k) && !jailed(k);
@@ -54,18 +54,37 @@ topic('ned', "Burn the Choir's map", hasMap,
 { const s0 = QD.graves.stages[100]; QD.graves.stages[100] = () => flag('gravesEnd') === 'wick' ? 'Wick Tallow has the Choir\'s map, to bury under the next coffin. The Ossuary was next on it, in red.' : flag('gravesEnd') === 'burned' ? 'I burned the Choir\'s map. The Ossuary was next on it, in red, and I am the only one who saw that.' : s0(); }
 
 // ---------- Ned Gravel: what becomes of the six ----------
-topic('ned', 'What becomes of the six', () => st('ned') >= 20 && !flag('nedEnd'),
+topic('ned', 'What becomes of the six', () => st('ned') >= 20 && st('ned') !== 99 && !S.world.vfall?.fall && !flag('nedEnd'),
   ["I’ve got all six names and where they go. Forty’ll get Wick to put them back. If you want them burnt, look at me and say so. We can always leave them lying here and take our chances."], null, () => [
     { t: 'Pay Wick to rebury them. (40)', then: () => { if (!about('wick')) return { lines: ["There was a time I could’ve done it for you. Watch me try and get off this wall. Well? Do I burn them or do we go home and leave them out?"] }; if (S.gold < 40) return { lines: ["What do I do with that, pay him for one and let you pick a favourite? Come back when you’ve got the forty."] }; S.gold -= 40; setFlag('nedEnd', 'rebury'); disp('ned', 10); disp('wick', 5); R.journal('I paid Wick Tallow to rebury the six that Ned Gravel wanted put down, each in their own grave.'); return { lines: ["I’ll take the list up with him. Some of these go in together. I want to be certain he stops long enough over each to give them their own names."] }; } },
     { t: 'Burn them.', then: () => { setFlag('nedEnd', 'burn'); disp('ned', -15); R.journal('I had the six that Ned Gravel wanted put down burned, so that they would stay down.'); return { lines: ["Go on home. I’ve had money off all six families to bury their people once already. I’d as soon be by myself while I do this."] }; } },
     { t: 'Leave them.', then: () => { setFlag('nedEnd', 'left'); return { lines: ["Tell anybody who asks I’ll be here first thing tomorrow. Please don’t put any words of your own in after that."] }; } }]);
 
 // ---------- Old Wenlock: which lamps matter ----------
-topic('wenlock', 'Which lamps matter', () => st('lamps') === 100 && !flag('lampsTaught'),
+topic('wenlock', 'Which lamps matter', () => st('lamps') === 100 && !S.world.vfall?.fall && !flag('lampsTaught'),
   ['Most of them are only lamps. Seven of them are not, and those seven were set where they stand for a reason that is older than the road.', 'I am the last one who knows which seven. I have been meaning to tell somebody for ten years, and I have kept putting it off.'], null, () => [
     { t: 'Teach me.', then: () => { setFlag('lampsTaught', 'me'); R.gain('lamp', 15); R.journal('Old Wenlock taught me which seven lamps on the Shrine Road matter, and why they stand where they do.'); return { lines: ['Then walk the road with me in your head. The one at the west gate. The one at the split oak. The one where the road dips and you cannot see either end of it.', 'Seven. Say them back to me. Good. Now there are two of us, and I can stop lying awake over it.'] }; } },
-    { t: 'Teach someone who will still be here in forty years.', then: () => { if (!about('tam')) return { lines: ['I had thought of Tam Reed, in Hollin. He is not there to be taught. It will have to be you, or nobody.'] }; setFlag('lampsTaught', 'tam'); R.journal('Old Wenlock is going to teach Tam Reed of Little Hollin which seven lamps on the Shrine Road matter.'); return { lines: ['Tam Reed, in Hollin. He has carried oil for me for years and has never once asked what it was for. That is the right sort of person.', 'I will have him walk the road with me this week, while my knees still allow it.'] }; } },
+    { t: 'Teach someone who will still be here in forty years.', then: () => { if (!about('tam')) return { lines: ['I had thought of Tam Reed, in Hollin. He is not there to be taught. It will have to be you, or nobody.'] }; setFlag('lampsTaught', 'tam'); S.world.lampLesson = { promised: dayOf() }; R.journal('Old Wenlock is going to teach Tam Reed of Little Hollin which seven lamps on the Shrine Road matter.'); return { lines: ['Tam Reed, in Hollin. He has carried oil for me for years and has never once asked what it was for. That is the right sort of person.', 'I will have him walk the road with me this week, while my knees still allow it.'] }; } },
     { t: 'Another time.', then: () => null }]);
+
+// Wenlock can remember his own promise. Only a later working day records the walk.
+const lessonTick = X.questTick;
+X.questTick = dt => {
+  lessonTick?.(dt);
+  const lesson = S.world?.lampLesson;
+  if (!lesson || lesson.taught || S.world.vfall?.fall || dayOf() <= lesson.promised) return;
+  const hour = hourOf();
+  if (hour < 8 || hour >= 18) return;
+  const free = key => about(key) && !S.world.moved?.[key] && !S.followers?.includes(key)
+    && whereIs(NPCS[key], hour)?.cell === 'vale';
+  if (free('tam') && free('wenlock')) lesson.taught = dayOf();
+};
+topic('wenlock', 'Who learned the seven lamps?', () => !!flag('lampsTaught'), () => {
+  if (flag('lampsTaught') === 'me') return ['You did. The one at the west gate first.'];
+  return [S.world.lampLesson?.taught ? 'Tam Reed. We walked the road together.' : 'I promised to show Tam Reed.'];
+});
+topic('tam', 'Which lamps did Wenlock show you?', () => !!S.world.lampLesson?.taught,
+  ['We started at the west gate. He had me count all seven on the way back.']);
 
 // ---------- the die: two more ends for it ----------
 const hasDie = () => st('bones') === 30 && has('x_die');
