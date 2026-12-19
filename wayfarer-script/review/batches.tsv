@@ -1,0 +1,14 @@
+ID	Batch	Review status	Passages	Script words	Last report scope result	Notes
+H01	Halwick, revision 5	Cleared	183	5540	100% human	175 replies and 8 records matched.
+H02	Halwick, school and Watch	No report	58	1238		Check the 58 new entries separately from H01.
+H03	Halwick, work and wages	Closed with gaps	264	8415	9% AI	138 and 141 waived. PDF missed 256 to 264.
+LH01	Little Hollin, first set	No report	263	8286		No matched report for this draft.
+H04	Halwick, ward book	Cleared	224	8277	100% human	All 224 reviewed across five passes.
+H05	Halwick, basket trail	Cleared	213	7906	100% human	Marked apple retired. Keep the basket route.
+LH02	Little Hollin, second set	Cleared	206	7867	100% human	All 43 revisions passed.
+H06	Halwick, registrar	Closed with gaps	212	7653	7% AI	179 and 180 revised after the last test.
+H07	Halwick, graveyard	Closed with gaps	223	7572	7% AI	8 waivers. PDF ends within 218.
+H08	Halwick, bank and die	Retest due	207	7270	96% AI	Run retest 03 intact. Keep 048 and 049.
+S01	Saltmarrow, Gullwatch	Closed with gaps	208	7867	100% human	PDF ends within 205. Check tail through 208.
+VC01	Vale 01, Choir	No report	233	9157		Full draft or 5,000-word sample.
+VF02	Vale 02, Folly	No report	231	9034		New draft. Full text and sample ready.
