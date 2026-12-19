@@ -14,6 +14,18 @@ Retire the marked-apple clue while preserving the separate basket investigation.
 
 **Cycle report.** State what changed, where and how a player can try it, what remains unpublished or untested, which roadmap goal it advances, and the next three planned builds. Include branch, revision, tests, blockers and next owner. Update your handoff and end replies with the three project links.
 
+## Writing cycle 02 • December 18, 2026 CT
+
+[Script b3b2909](https://github.com/Lingsch/games/blob/b3b29099c277088a99b82e0636a1b6ed2ff23254/wayfarer-script/campaign/folly-02.jsonl) · [Conditions and test route](https://github.com/Lingsch/games/blob/b3b29099c277088a99b82e0636a1b6ed2ff23254/wayfarer-script/campaign/folly-02.md) · [Batch status](https://github.com/Lingsch/games/blob/b3b29099c277088a99b82e0636a1b6ed2ff23254/wayfarer-script/review/batches.tsv)
+
+**Standing request.** Update Wayfarer_Pangram_Log.xlsx in Rod’s saved files and the TSV at each batch and each report. Use the same workbook, preserve manual updates, append distinct report rows with their actual scope and date, and update the matching batch. Never count duplicate PDFs twice, equate a sample with a full review, or mark a final untested edit as human-rated. Report history covers 27 matched submissions. H01, H04, H05 and LH02 cleared. H03, H06, H07 and S01 closed with waivers or PDF gaps. H08 retest 03 still due, 39 passages together including 048 and 049 unchanged. H02, LH01, VC01 and VF02 lack matched results. H05 marked apple stays retired.
+
+**VF02.** 9,034 new words, 208 keyword replies from 15 speakers and 23 records. The separate 5,000-word sample has 127 complete passages. All new material awaiting first review. No change to older scripts. Choose Gharro’s tower, compare paying Plumb with promising double, then compare handing timber to him with going through Odd. Record whether credit actually arrived. Go west via the shaft and lift, compare Pask and Ketta and follow up at Red Mesa only with a real survivor. A local second opinion works without Plumb. This connects an early wage dispute and decisions about the supports to who will vouch for the player later.
+
+**Verification.** Eleven indexed files checked. 32 isolated existing handler combinations passed. Save migration, ordinary play time, message delivery, credit, landing inspection and all new dialogue await Gameplay implementation and testing. No live changes. Gameplay owns publication. Keep Choir comparisons in the existing test queue.
+
+**Next three.** Harron and Edda’s ward decision. Dunmere warnings and Aldous’s actual crossings. Opening continuity across the four routes using Gameplay's timing, stuck points and witness findings before expanding to generated residents.
+
 ## Writing cycle 01 • December 18, 2026 CT
 
 [Script Hub 3608b34](https://github.com/Lingsch/games/tree/3608b343bd16ba56758818ace20fe2b1235e6e8a/wayfarer-script/campaign) · [Four-route review](https://github.com/Lingsch/games/blob/3608b343bd16ba56758818ace20fe2b1235e6e8a/wayfarer-script/campaign/vale-routes.md) · [Two Choir comparisons and draft hooks](https://github.com/Lingsch/games/blob/3608b343bd16ba56758818ace20fe2b1235e6e8a/wayfarer-script/campaign/choir-01.md)
@@ -1172,5 +1184,6 @@ When finishing, update this file’s current status and append a dated entry. Fe
 | 2026-12-17 | H08 third retest file verified against 975abf9. | Keep 39 passages together. |
 | 2026-12-18 | Director recorded Rod’s approved roadmap on wayfarer-handoffs at the 16.27 baseline. Planning only. | Map the four Vale storylines and trace survivor consequences. |
 | 2026-12-18 | Writing 01 at 3608b34. Four routes mapped and VC01 drafted. | Gameplay 16.29 lamps comparison, then Folly writing. |
+| 2026-12-18 | VF02 drafted at b3b2909. Excel and TSV logs reconciled. | Retain H08 intact and continue with Harron. |
 
 [Wayfarer](https://lingsch.github.io/games/wayfarer/) · [Game Hub](https://lingsch.github.io/games/) · [MMO](https://lingsch.github.io/games/mmo/)
