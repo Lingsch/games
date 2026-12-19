@@ -118,6 +118,16 @@
       },
       "runtime_mapping": "pending",
       "notes": "wayfarer-script/campaign/choir-01.md"
+    },
+    {
+      "path": "wayfarer-script/campaign/folly-02.jsonl",
+      "git_blob": "06ad8cae9aded91b427cf07627a670d7477ab136",
+      "entries": 231,
+      "counts": {
+        "draft": 231
+      },
+      "runtime_mapping": "pending",
+      "notes": "wayfarer-script/campaign/folly-02.md"
     }
   ]
 }
