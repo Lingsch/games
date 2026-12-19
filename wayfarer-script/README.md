@@ -4,11 +4,17 @@ Writing maintains the [script index](manifest.json) on the `wayfarer-script` bra
 
 ## Current scripts
 
+### December 18 · Campaign 02
+
+[Folly review draft](campaign/folly-02.jsonl) · [Conditions and playtest](campaign/folly-02.md) · [Pangram batch log](review/batches.tsv)
+
+VF02 is awaiting first review. No runtime import. Update the batch log alongside the Excel tracker on each writing delivery or new report. Keep a partial report separate from a complete clearance. H08 retest 03 remains together. Next are Harron, Dunmere and the opening continuity pass.
+
 ### December 18 · Main adventure
 
 [Four Vale routes and timing plan](campaign/vale-routes.md) · [Gameplay 16.29 comparison and integration notes](campaign/choir-01.md) · [VC01 draft](campaign/choir-01.jsonl)
 
-VC01-001–233 are unapproved. No automatic import. Run the Wenlock and Tam comparison first, then Ned. New writing is separate from all nine earlier files. The 16.28 reconciliation in the Gameplay handoff supersedes older marked-apple instructions. Never restore that clue or its follow-ups. Preserve the independent basket route and ordinary apples. H08 retest 03 stays together pending review. Defer standalone investigations. Next up are Plumb, Edda and Aldous.
+VC01-001–233 are unapproved. No automatic import. Run the Wenlock and Tam comparison first, then Ned. New writing is separate from all nine earlier files. The 16.28 reconciliation in the Gameplay handoff supersedes older marked-apple instructions. Never restore that clue or its follow-ups. Preserve the independent basket route and ordinary apples. H08 retest 03 stays together pending review. Defer standalone investigations. Plumb follows in VF02.
 
 ### December 16 review drafts
 
