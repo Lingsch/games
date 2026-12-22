@@ -2,6 +2,9 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 16.36', 'Every spell and every blow', ['All 258 spells now have an effect of their own. 182 of them had none. Alteration, Conjuration, Druidry, Necromancy, Lamplight, Illusion, Mysticism and Binding each have their sign on the ground, and summonings, bolts, drains, curses and wards look like what they do.',
+    'People show what a blow did to them. A shield takes it and shoves back. A broken guard is beaten wide. Someone staggered reels for as long as he is open to you, then gets ready again.', 'Bandits, guards and the dead now swing with the same motions you do. Staves and bare hands have a full set of their own, and a bow drawn right back is let go properly.',
+    'Blades leave a trail: white for yours, reddish for theirs. A cut, a heavy blow, a parry, a broken guard and a hammer on the ground each leave a different mark. You can turn both off in the System tab.']],
   ['Build 16.35', 'Everything has its own look', ['Every item in the game now has its own picture. You will see them in your pack, in shops, at the bench, in chests and on your quick slots.', 'Anything you drop, find lying about or see in an open chest is now a proper model: 406 new ones, from herbs, ores and gems to keys, tools, letters, instruments and books. Spellbooks and scrolls show the school they belong to.',
     'Clothes and armour you put down lie on the ground as themselves.', 'Dropping a Cure Disease no longer causes an error.']],
   ['Build 16.34', 'Armour, robes and cloaks', ['There are 228 new pieces to wear, each with its own model: plate, mail, leather, robes, cloaks, helms, hats, gloves, leggings and boots. They fit all sixteen peoples, from goblins to trollkin.', 'Cloaks have their own place in your pack and go on over anything. Mail, scale and brigandine are now medium armour, which uses and teaches Heavy and Light together.',

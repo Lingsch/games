@@ -27,6 +27,8 @@ export const whenGear = (id, f) => { if (head[id]) f(); else if (own(id)) { wait
 // one design at a time; a file that will not come is let go, and asked for again another day
 function ask(id) { if (asked.has(id)) return; asked.add(id); (GOODS.has(id) ? loadGood(id) : load('x/' + id + '.bin?v=' + ARTV)).then(ok => { if (ok) return; asked.delete(id); for (let i = waiting.length - 1; i >= 0; i--) if (waiting[i][0] === id) waiting.splice(i, 1); }); }
 const loadGood = id => fetch(new URL('../art/gear/g/' + id + '.bin?v=' + ARTV, import.meta.url)).then(r => { if (!r.ok) throw Error('goods art ' + r.status); return r.arrayBuffer(); }).then(unzip).then(b => { head[id] = { s: openPacked(b) }; flush(); return true; }).catch(() => false);
+// the pieces the spell effects are built from (spellart.js), all in one squeezed file
+export const loadPieces = () => fetch(new URL('../art/fx/pieces.bin?v=1', import.meta.url)).then(r => { if (!r.ok) throw Error('spell art ' + r.status); return r.arrayBuffer(); }).then(unzip).then(b => { const buf = b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength), n = new DataView(buf).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))); for (const k in h) head[k] = { d: h[k], buf, base: 4 + n }; return true; }).catch(e => { console.warn('spell art', e?.message); return false; });
 const RUST = 0x8a6a52;
 
 export function gearGeometry(id, tints = []) {

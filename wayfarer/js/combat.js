@@ -1,5 +1,6 @@
 // Wayfarer: fighting. Real swings that hit what is in front of them, blocks, bows, spells, and what everything
 // else does about it: beasts, raiders, the risen, the Watch. Also who notices you, which is most of sneaking.
+import { react } from './react.js';
 import * as THREE from './three.js';
 import { G, S, X, TAU, clamp, rnd, pick, angDiff, dist, emit, dayOf } from './core.js';
 import { ITEMS, MOBS, SPELLS, TIER_NEED, EFFECTS, ELEMENTAL, SKILLS } from './data.js';
@@ -54,7 +55,7 @@ export function damage(src, tgt, amt, o = {}) {
     if (d.undead && (o.silver || el === 'holy')) amt *= 1.5; if (d.weakFire && el === 'fire') amt *= 1.6; if (d.undead && el === 'shadow') amt *= .5; if (o.only === 'undead' && !d.undead) amt *= .15;
     const ar = (tgt.t === 'npc' ? (ITEMS[tgt.npc.gear?.chest]?.ar || 2) * 1.3 : d.person ? (ITEMS[d.model?.[2]?.chest]?.ar || 2) * 1.2 : (d.lvl || 1) * .8) + fxMag(tgt, 'armor');
     if (el === 'phys') amt *= 1 - Math.min(.75, ar * .012 * (1 - (o.pierce || 0)));
-    if (el === 'phys' && tgt.model.gear?.shield && !o.sneak && !tgt.act && src && Math.abs(angDiff(tgt.yaw, Math.atan2(src.x - tgt.x, src.z - tgt.z))) < 1.1 && !(tgt.stun > 0)) { if (o.brk || o.power || (tgt.def?.wall && o.stagger)) { tgt.stun = Math.max(tgt.stun || 0, tgt.def?.wall ? 1.8 : 1); tgt.act = null; if (src === p) X.toast?.('Guard broken.', 'skill', 'gbreak'); V.burst(tgt.x, tgt.y + 1.2, tgt.z, [1, .8, .4], 10, 5); } else if (tgt.def?.wall || Math.random() < (src === p ? .7 : .28)) { amt *= tgt.def?.wall ? .04 : .15; V.block(tgt.x, tgt.y + 1.2, tgt.z); X.sfx?.('block'); if (src === p) { X.toast?.(tgt.def?.wall ? 'A shield-bearer. Nothing gets past the front: break the guard with a held blow, stagger them, or get round the side.' : 'Blocked. Break the guard with a held blow, or get behind.', '', 'shieldtip'); if (tgt.def?.wall) X.hint?.('shieldwall', 'Shield-bearers', 'A shield-bearer blocks every blow from the front. Hold the attack for a heavy blow to break the guard, stagger them (hammers, maces, a thrown pot), or dodge round to the side or back.'); } } }
+    if (el === 'phys' && tgt.model.gear?.shield && !o.sneak && !tgt.act && src && Math.abs(angDiff(tgt.yaw, Math.atan2(src.x - tgt.x, src.z - tgt.z))) < 1.1 && !(tgt.stun > 0)) { if (o.brk || o.power || (tgt.def?.wall && o.stagger)) { tgt.stun = Math.max(tgt.stun || 0, tgt.def?.wall ? 1.8 : 1); tgt.act = null; react(tgt, 'break'); X.impact?.('break', src, tgt); if (src === p) X.toast?.('Guard broken.', 'skill', 'gbreak'); V.burst(tgt.x, tgt.y + 1.2, tgt.z, [1, .8, .4], 10, 5); } else if (tgt.def?.wall || Math.random() < (src === p ? .7 : .28)) { amt *= tgt.def?.wall ? .04 : .15; V.block(tgt.x, tgt.y + 1.2, tgt.z); react(tgt, 'hit'); X.impact?.('guard', src, tgt); X.sfx?.('block'); if (src === p) { X.toast?.(tgt.def?.wall ? 'A shield-bearer. Nothing gets past the front: break the guard with a held blow, stagger them, or get round the side.' : 'Blocked. Break the guard with a held blow, or get behind.', '', 'shieldtip'); if (tgt.def?.wall) X.hint?.('shieldwall', 'Shield-bearers', 'A shield-bearer blocks every blow from the front. Hold the attack for a heavy blow to break the guard, stagger them (hammers, maces, a thrown pot), or dodge round to the side or back.'); } } }
     if (src === p) { p.lastHit = tgt; if (tgt.brawl && X.brawlHit) { const r = X.brawlHit(tgt, amt, o); amt = r.amt; if (r.foul && !o.dot) provoke(tgt); } else if (!o.dot) provoke(tgt); }
     else if (src && !tgt.ai.tgt) tgt.ai.tgt = src;
     if (src) tgt.lastBy = src;
@@ -66,10 +67,10 @@ export function damage(src, tgt, amt, o = {}) {
     if (fxHas(p, 'stoneform')) amt *= .6; if (el === 'phys' && amt > 0) X.wearUse?.('armor', 1);
     if (p.blocking && src && (o.melee || (o.ranged && R.hasPerk('block', 3))) && Math.abs(angDiff(p.yaw, Math.atan2(src.x - p.x, src.z - p.z))) < 1.25) {
       const sh = ITEMS[S.eq.shield], red = clamp(.42 + R.sk('block') * .0042 + (sh ? sh.ar * .012 : 0), 0, .92), cost = amt * (R.hasPerk('block', 1) ? .4 : .62);
-      amt *= 1 - red; p.st = Math.max(0, p.st - cost); R.gain('block', 1.6 + amt * .05); V.block(p.x + Math.sin(p.yaw) * .5, p.y + 1.2, p.z + Math.cos(p.yaw) * .5); X.sfx?.('block');
-      if (p.blockT < (R.hasPerk('block', 2) ? .32 : .22) && src.ai) { src.stun = src.def?.named ? .7 : 1.6; src.act = null; amt = 0; p.st = Math.min(R.maxSt(), p.st + cost + 8); G.hitStop = .1; V.burst(p.x + Math.sin(p.yaw) * .6, p.y + 1.2, p.z + Math.cos(p.yaw) * .6, [1, 1, .7], 14, 6); X.toast?.('Parried.', 'skill', 'parry'); X.sfx?.('anvil'); R.gain('block', 5); S.stats.parries = (S.stats.parries || 0) + 1; }
+      amt *= 1 - red; p.st = Math.max(0, p.st - cost); R.gain('block', 1.6 + amt * .05); V.block(p.x + Math.sin(p.yaw) * .5, p.y + 1.2, p.z + Math.cos(p.yaw) * .5); react(p, 'hit'); X.impact?.('guard', src, p); X.sfx?.('block');
+      if (p.blockT < (R.hasPerk('block', 2) ? .32 : .22) && src.ai) { src.stun = src.def?.named ? .7 : 1.6; src.act = null; react(src, 'parry'); X.impact?.('parry', src, p); amt = 0; p.st = Math.min(R.maxSt(), p.st + cost + 8); G.hitStop = .1; V.burst(p.x + Math.sin(p.yaw) * .6, p.y + 1.2, p.z + Math.cos(p.yaw) * .6, [1, 1, .7], 14, 6); X.toast?.('Parried.', 'skill', 'parry'); X.sfx?.('anvil'); R.gain('block', 5); S.stats.parries = (S.stats.parries || 0) + 1; }
       else { X.wearUse?.('shield', 1); if (o.heavy) { amt *= 2.2; p.st = Math.max(0, p.st - cost); } }
-      if (p.st <= 0) { p.stun = .7; X.toast?.('Your guard breaks.', 'warn', 'guard'); } o.kb = 0; }
+      if (p.st <= 0) { p.stun = .7; react(p, 'break'); X.impact?.('break', src, p); X.toast?.('Your guard breaks.', 'warn', 'guard'); } o.kb = 0; }
     const w = fxMag(p, 'ward'); if (w > 0) { const f = p.fx.find(f => f.id === 'ward'), a = Math.min(f.mag, amt); f.mag -= a; amt -= a; if (f.mag <= 0) p.fx.splice(p.fx.indexOf(f), 1); V.burst(p.x, p.y + 1, p.z, [.9, .95, 1], 6, 2); }
     if (R.hasPerk('heavy', 4) && o.melee && src && src !== p) damage(null, src, amt * .1, { el: 'phys' });
     G.combatT = 8;
@@ -81,7 +82,8 @@ export function damage(src, tgt, amt, o = {}) {
   if (amt > 0 && !o.dot) { V.hit(tgt.x, tgt.y + (tgt.h || 1.6) * .6, tgt.z, el === 'fire' ? [1, .6, .2] : el === 'frost' ? [.7, .9, 1] : el === 'shadow' ? [.75, .5, 1] : el === 'holy' ? [1, 1, .7] : [1, .95, .6]); X.sfx?.(tgt === p ? 'hurt' : 'hit'); }
   if (o.fx) for (const f of o.fx) { if (f[0] === 'calm' || f[0] === 'fear' || f[0] === 'hold' || f[0] === 'charm' || f[0] === 'bindspirit') { if (tgt !== p) tgt.fx.push({ id: f[0], mag: f[1], t: f[2] * (d.named ? .4 : 1), a: 0 }); } else R.applyFx(tgt, f, src); }
   if (o.kb && src && !d.named) { const a = Math.atan2(tgt.x - src.x, tgt.z - src.z); tgt.vx = (tgt.vx || 0) + Math.sin(a) * o.kb * 4; tgt.vz = (tgt.vz || 0) + Math.cos(a) * o.kb * 4; tgt.kbT = .18; }
-  if (o.stagger && tgt.ai && !d.named) { tgt.stun = Math.max(tgt.stun || 0, o.stagger); tgt.act = null; }
+  if (src && src !== tgt) tgt.hurtA = angDiff(tgt.yaw || 0, Math.atan2(src.x - tgt.x, src.z - tgt.z));
+  if (o.stagger && tgt.ai && !d.named) { const was = tgt.stun || 0; tgt.stun = Math.max(was, o.stagger); tgt.act = null; if (tgt.stun > was && tgt.rx?.what !== 'break') react(tgt, 'stagger', tgt.hurtA); }
   if (tgt === p && src?.brawl) X.brawlCheck?.();
   if (tgt.hp <= 0) kill(tgt, src);
   return amt;
@@ -157,8 +159,11 @@ for (const [move, clip] of [
   [MOVES.hammer[1], 'hammer.ground-slam'],
   [CHARGED.hammer, 'hammer.charged-slam'],
   [DASHES.hammer, 'hammer.lunging-slam'],
+  // Build 16.37: the staff and bare hands (motion/blows.py on the art branch)
+  [MOVES.staff[0], 'staff.thrust'], [MOVES.staff[1], 'staff.back'], [MOVES.staff[2], 'staff.sweep'], [MOVES.staff[3], 'staff.whirl'], [CHARGED.staff, 'staff.charged'],
+  [MOVES.fist[0], 'fist.jab'], [MOVES.fist[1], 'fist.cross'], [MOVES.fist[2], 'fist.elbow'], [MOVES.fist[3], 'fist.upper'], [CHARGED.fist, 'fist.haymaker'],
 ]) CLIPOF.set(move, clip);
-const DASHCLIP = { sword: 'sword.sprint', spear: 'spear.sprint', dagger: 'dagger.sprint' };
+const DASHCLIP = { sword: 'sword.sprint', spear: 'spear.sprint', dagger: 'dagger.sprint', staff: 'staff.sprint', fist: 'fist.knee' };
 // a spell's casting clip: the art's own pairing by name, else the motion that fits its kind
 const DUELCLIP = { Fireball: 'Fireball', Ward: 'Ward', Spark: 'Spark', 'Frost Shard': 'FrostShard' };
 const KINDCLIP = { bolt: 'Sweep', touch: 'Flick', self: 'Mantle', area: 'Pulse', summon: 'Crown', corpse: 'Crown', target: 'Snap', mark: 'Seal', return: 'Seal', unlock: 'Snap' };
@@ -185,7 +190,7 @@ function startSwing(p, power) {
 function playerHit(p) {
   const a = p.act, mv = a.mv || {}, w = (a.off === 1 && !p.bound && ITEMS[S.eq.left]) || curWeapon(), t = w ? w.wtype : 'fist', skill = w ? w.sk : 'unarmed', sv = R.sk(skill), power = a.kind === 'power', rune = R.weaponRune(), wk = X.wearK?.(S.eq.weapon) ?? 1;
   const reach = (w ? w.reach : 1.25) + (t === 'spear' && R.hasPerk('spear', 1) ? .35 : 0), arc = mv.arc || (a.name === 'thrust' || a.name === 'punchL' ? .55 : 1.05); let any = false, n = 0;
-  if (mv.aoe) { const ax = p.x + Math.sin(p.yaw) * 1.2, az = p.z + Math.cos(p.yaw) * 1.2; V.burst(ax, p.y + .1, az, [1, .9, .6], 16, 6); V.dust?.(ax, p.y + .2, az, 10); G.shake = Math.max(G.shake || 0, .35); X.sfx?.('land'); }
+  if (mv.aoe) { const ax = p.x + Math.sin(p.yaw) * 1.2, az = p.z + Math.cos(p.yaw) * 1.2; V.burst(ax, p.y + .1, az, [1, .9, .6], 16, 6); V.dust?.(ax, p.y + .2, az, 10); X.impact?.('slam', p, { x: ax, y: p.y - 1.15, z: az, h: 1.7 }, mv.aoe); G.shake = Math.max(G.shake || 0, .35); X.sfx?.('land'); }
   V.slash(p.x, p.y, p.z, p.yaw, rune ? { runeFire: [1, .6, .3], runeHoly: [1, 1, .7], runeLeech: [1, .4, .4], runeSwift: [.7, 1, .9], runeStagger: [.9, .8, .6] }[rune[0]] : [1, 1, 1]);
   if (G.cell.outdoor && (t === 'sword' || t === 'dagger' || t === 'axe' || t === 'spear')) { const cut = cutGrass(p.x + Math.sin(p.yaw) * reach * .6, p.z + Math.cos(p.yaw) * reach * .6, reach * .8);      // a blade cuts grass, and now and then there is a coin in it
     for (const [gx, gy, gz] of cut) { for (let k = 0; k < 4; k++) V.leaf(gx, gy + .45, gz, [.42, .78, .28]); if (Math.random() < .08) Gm.dropItem('gold', 1 + ((Math.random() * 3) | 0), gx, gz, true); } if (cut.length) { X.sfx?.('pick'); S.stats.grass = (S.stats.grass || 0) + cut.length; for (const [gx, , gz] of cut) X.grassFind?.(gx, gz); } }
@@ -203,7 +208,7 @@ function playerHit(p) {
     if (skill === 'spear' && e.ai?.charge && R.hasPerk('spear', 3)) dmg *= 2;
     if (rune) { if (rune[0] === 'runeFire') o.fx = [['burn', Math.round(rune[1] * .4), 4]]; if (rune[0] === 'runeHoly' && e.def?.undead) dmg += rune[1] * 2; if (rune[0] === 'runeStagger' && Math.random() < rune[1] / 100) o.stagger = .8; }
     { const pz = X.coatHit?.('blade'); if (pz) o.fx = (o.fx || []).concat(pz); else if (S.poisoned) { o.fx = (o.fx || []).concat(ITEMS[S.poisoned].fx); S.poisoned = null; } }
-    const done = damage(p, e, dmg, o); if (rune?.[0] === 'runeLeech' && done > 0) p.hp = Math.min(R.maxHp(), p.hp + done * rune[1] / 100);
+    const done = damage(p, e, dmg, o); if (done > 0) X.impact?.(o.sneak ? 'crit' : power || mv.fin ? 'heavy' : ['mace', 'hammer', 'staff', 'fist'].includes(t) ? 'blunt' : 'cut', p, e); if (rune?.[0] === 'runeLeech' && done > 0) p.hp = Math.min(R.maxHp(), p.hp + done * rune[1] / 100);
     if (done > 0 || o.sneak) { any = true; R.gain(skill, 1.2 + Math.min(12, done * .11)); } n++; if (!(mv.all || mv.aoe) && !(skill === 'spear' && R.hasPerk('spear', 2) && n < 2) && t !== 'hammer') break; }
   if (any) { G.hitStop = mv.fin || power ? .09 : .055; X.wearUse?.('weapon', 1); }
 }
@@ -217,7 +222,7 @@ export function playerCombat(dt) {
   const wasB = p.blocking; p.blocking = !!(I.alt && free && !bow); p.blockT = p.blocking ? (wasB ? p.blockT + dt : 0) : 9;
   if (bow) { const ammo = S.eq.ammo && R.itemCount(S.eq.ammo) ? S.eq.ammo : R.itemCount('arrow_iron') ? 'arrow_iron' : R.itemCount('arrow_crow') ? 'arrow_crow' : R.itemCount('arrow_silver') ? 'arrow_silver' : null;
     if (I.atk && free) { if (S.sheathed && I.atkDown) X.sheath?.(true); if (!ammo) { if (I.atkDown) X.toast?.('No arrows.', 'warn'); } else { p.aim = Math.min(1, (p.aim || 0) + dt * 1.15 * w.spd * (R.hasPerk('archery', 1) ? 1.2 : 1) * (X.drawK?.() ?? 1)); p.yaw += angDiff(p.yaw, G.lockOn ? Math.atan2(G.lockOn.x - p.x, G.lockOn.z - p.z) : G.camYaw + Math.PI) * Math.min(1, dt * 18); X.bowTick?.(p, dt, I, true); } }
-    else { if (p.aim > 0) { const rel = X.bowRelease?.(p) || {}; if (p.aim > .2 && ammo) { R.removeItem(ammo, 1); shoot(p, p.aim, ammo, null, rel); X.afterShot?.(p, ammo, rel); p.act = { name: 'loose', t: 0, dur: .3, hitU: 2, clip: 'bow.quick' }; } p.aim = 0; } else X.bowTick?.(p, dt, I, false); } }
+    else { if (p.aim > 0) { const rel = X.bowRelease?.(p) || {}; if (p.aim > .2 && ammo) { R.removeItem(ammo, 1); shoot(p, p.aim, ammo, null, rel); X.afterShot?.(p, ammo, rel); const full = p.aim > .95; p.act = { name: 'loose', t: 0, dur: .3, hitU: 2, clip: full ? 'bow.loose' : 'bow.snap' }; p.follow = { c: p.act.clip, t: 0, dur: full ? 1.05 : .6 }; } p.aim = 0; } else X.bowTick?.(p, dt, I, false); } }
   else { p.aim = 0; if (I.atkDown && free && !p.swim && X.staffStrike?.(p)) { /* a staff with charges casts its spell (arcana.js) */ }
     else if (I.atkDown && (free || (p.act?.swing && p.act.t / p.act.dur > .55)) && !p.swim && !(p.stun > 0)) { p.act = null; startSwing(p, false); }
     else if (p.act?.kind === 'light' && I.atk && !p.act.done && p.act.t > .15 && p.act.t < p.act.dur * p.act.hitU && p.st > 12 && !I.atkDown) { const c = p.combo; p.act = null; p.comboT = 1; p.combo = Math.max(0, c - 1); startSwing(p, true); } }
@@ -236,7 +241,7 @@ export function playerCombat(dt) {
 
 // a dodge at the last moment: the world slows, and for a few breaths every blow of yours is twice as quick and free
 // the right dodge for the blow: the foe is left open, and for a few breaths your blows are quick and free
-function counter(p, e, line) { e.stun = Math.max(e.stun || 0, 1.1); e.act = null; G.slowT = 1.4; p.flurry = 2.4; p.iframe = .8; p.st = Math.min(R.maxSt(), p.st + 24); X.toast?.(line, 'skill', 'flurry'); X.sfx?.('quest'); V.burst(p.x, p.y + 1, p.z, [1, .85, .4], 18, 7); V.mark(e.x, e.y + (e.h || 1.6) + .4, e.z); R.gain('acrobatics', 7); S.stats.counters = (S.stats.counters || 0) + 1; return true; }
+function counter(p, e, line) { e.stun = Math.max(e.stun || 0, 1.1); e.act = null; react(e, 'stagger', 0); G.slowT = 1.4; p.flurry = 2.4; p.iframe = .8; p.st = Math.min(R.maxSt(), p.st + 24); X.toast?.(line, 'skill', 'flurry'); X.sfx?.('quest'); V.burst(p.x, p.y + 1, p.z, [1, .85, .4], 18, 7); V.mark(e.x, e.y + (e.h || 1.6) + .4, e.z); R.gain('acrobatics', 7); S.stats.counters = (S.stats.counters || 0) + 1; return true; }
 function perfectDodge(p, dir = 'fwd') {
   const side = dir === 'left' || dir === 'right';
   if (dir !== 'fwd') X.hint?.('dodges', 'Backflips and side-hops', 'With a foe in front of you, roll with the stick pulled back to backflip, or sideways to side-hop. A backflip beats thrusts and charges; a side-hop beats swings and slams. Get the right one and you have a moment to hit back for free.');
@@ -281,13 +286,14 @@ export function shoot(e, power, ammoId, tgt, rel = {}) {
 export function bolt(e, sp, tgt, mul = 1) {
   const me = e === P(), from = new THREE.Vector3(e.x + Math.sin(e.yaw) * .6, e.y + (e.h || 1.7) * .68, e.z + Math.cos(e.yaw) * .6); if (me) tgt = autoTarget(e);
   const dir = aimDir(e, tgt, 99, from); if (!me) dir.x += rnd(-.05, .05), dir.z += rnd(-.05, .05);
-  shots.push({ x: from.x, y: from.y, z: from.z, vx: dir.x * sp.spd, vy: dir.y * sp.spd, vz: dir.z * sp.spd, grav: 0, owner: e, dmg: sp.dmg * mul, el: sp.el, magic: true, fx: sp.fx, area: sp.area, col: sp.col, life: 2.2, only: sp.only });
+  const art = X.boltArt?.(sp) || undefined; if (art) { art.position.copy(from); G.cell.group.add(art); }      // spells with a shape of their own (spellart.js)
+  shots.push({ mesh: art, art: !!art, x: from.x, y: from.y, z: from.z, vx: dir.x * sp.spd, vy: dir.y * sp.spd, vz: dir.z * sp.spd, grav: 0, owner: e, dmg: sp.dmg * mul, el: sp.el, magic: true, fx: sp.fx, area: sp.area, col: sp.col, life: 2.2, only: sp.only });
   X.sfx?.(sp.el === 'fire' ? 'fire' : sp.el === 'frost' ? 'frost' : sp.el === 'storm' ? 'spark' : 'cast');
 }
 export function updateShots(dt) {
   const c = G.cell, p = P();
   for (let i = shots.length - 1; i >= 0; i--) { const s = shots[i], px = s.x, pz = s.z, py = s.y; s.vy -= s.grav * dt; s.x += s.vx * dt; s.y += s.vy * dt; s.z += s.vz * dt; s.life -= dt; let hit = null, end = s.life <= 0;
-    if (s.mesh) { s.mesh.position.set(s.x, s.y, s.z); s.mesh.lookAt(s.x + s.vx, s.y + s.vy, s.z + s.vz); } else V.magic(s.x, s.y, s.z, s.col, 2, s.area ? .55 : .38);
+    if (s.mesh) { s.mesh.position.set(s.x, s.y, s.z); s.mesh.lookAt(s.x + s.vx, s.y + s.vy, s.z + s.vz); if (s.art) { X.boltFly?.(s.mesh, dt); V.magic(s.x, s.y, s.z, s.col, 1, .26); } } else V.magic(s.x, s.y, s.z, s.col, 2, s.area ? .55 : .38);
     for (const e of G.ents) { if (e === s.owner || e.dead) continue; if (s.owner !== p && s.owner.team === e.team) continue; if (s.owner === p && e.team === 'summon') continue; if (s.owner.team === 'summon' && e === p) continue;
       const ey = e.y + (e.h || 1.6) * .55; let qx = s.x, qy = s.y, qz = s.z; { const dx = s.x - px, dy = s.y - py, dz = s.z - pz, L2 = dx * dx + dy * dy + dz * dz; if (L2 > .04) { const u = Math.max(0, Math.min(1, ((e.x - px) * dx + (ey - py) * dy + (e.z - pz) * dz) / L2)); qx = px + dx * u; qy = py + dy * u; qz = pz + dz * u; } }      // the whole path this frame, so a fast arrow cannot pass through
       if (Math.abs(qy - ey) < (e.h || 1.6) * .6 && Math.hypot(qx - e.x, qz - e.z) < e.r + .32) { hit = e; s.x = qx; s.y = qy; s.z = qz; break; } }
@@ -298,8 +304,9 @@ export function updateShots(dt) {
         if (s.owner === p && s.arrow) { if (s.sneak && hit.ai && !hit.ai.tgt) { const m = R.hasPerk('archery', 4) && s.power > .95 ? 3.5 : 2.5; dmg *= m; o.sneak = true; X.toast?.(`Sneak attack, ${m} times the harm`, 'skill', 'sneakhit'); R.gain('sneak', 7); X.sneakFlash?.(hit, m); } if (s.power > .95 && R.hasPerk('archery', 3)) o.stagger = .7; if (s.y > hit.y + (hit.h || 1.6) * .8 && hit.ai) { dmg *= 2; o.stagger = Math.max(o.stagger || 0, 1); X.toast?.('Headshot.', 'skill', 'headshot'); S.stats.headshots = (S.stats.headshots || 0) + 1; s.head = 1; } X.hitMark?.(s.head); }
         const done = damage(s.owner, hit, dmg, o); if (s.owner === p && s.arrow && done > 0) R.gain('archery', 2 + Math.min(12, done * .12)); }
       if (s.area) { V.burst(s.x, s.y, s.z, s.col, 18, 6); X.sfx?.('fire'); for (const e of G.ents) if (e !== hit && e !== s.owner && !e.dead && Math.hypot(e.x - s.x, e.z - s.z) < s.area && !(s.owner === p && e.team === 'summon')) damage(s.owner, e, s.dmg * .6, { el: s.el, magic: true, fx: s.fx }); }
-      else if (!s.mesh) V.burst(s.x, s.y, s.z, s.col, 6, 2.5);
-      if (s.mesh) { c.group.remove(s.mesh); if (s.arrow && (hit || !(s.owner === p && s.ammo))) X.arrowStick?.(s, hit); if (s.owner === p && !hit && s.ammo && Math.random() < (R.hasPerk('archery', 2) ? .75 : .45)) Gm.dropItem(s.ammo, 1, s.x, s.z, true); else if (s.owner === p && !hit && s.arrow) X.arrowStick?.(s, null); else if (s.owner === p && hit && Math.random() < .3) (hit.loot = hit.loot || []).push([s.ammo, 1]); X.sfx?.('arrow'); }
+      else if (!s.mesh || s.art) V.burst(s.x, s.y, s.z, s.col, 6, 2.5);
+      if (s.art) { c.group.remove(s.mesh); X.boltHit?.(s.mesh, s.x, s.y, s.z, hit); }
+      else if (s.mesh) { c.group.remove(s.mesh); if (s.arrow && (hit || !(s.owner === p && s.ammo))) X.arrowStick?.(s, hit); if (s.owner === p && !hit && s.ammo && Math.random() < (R.hasPerk('archery', 2) ? .75 : .45)) Gm.dropItem(s.ammo, 1, s.x, s.z, true); else if (s.owner === p && !hit && s.arrow) X.arrowStick?.(s, null); else if (s.owner === p && hit && Math.random() < .3) (hit.loot = hit.loot || []).push([s.ammo, 1]); X.sfx?.('arrow'); }
       shots.splice(i, 1); } }
 }
 
@@ -318,21 +325,21 @@ export function castSpell(id, o = {}) {
     const sv = R.sk(sp.sch), mul = (.7 + sv * .008) * (1 + (R.at('wil') - 40) * .004) * (o.pow || 1) * (X.spellMul?.(sp) ?? 1);
     if (X.castKinds?.[sp.kind]) ok = X.castKinds[sp.kind](p, sp, mul, sv) !== false;
     else if (sp.kind === 'bolt') bolt(p, sp, null, mul);
-    else if (sp.kind === 'touch') { let t = null, bd = 2.8; for (const e of G.ents) if (e !== p && !e.dead && dist(e, p) < bd && Math.abs(angDiff(p.yaw, Math.atan2(e.x - p.x, e.z - p.z))) < 1) { bd = dist(e, p); t = e; } if (t) { if (sp.leechMp) { const m = Math.min(sp.leechMp * mul, t.mp ?? sp.leechMp); if (t.mp != null) t.mp = Math.max(0, t.mp - m); p.mp = Math.min(R.maxMp(), p.mp + m); } if (sp.grip && t !== p) { t.chill = (t.chillT > 0 ? t.chill || 0 : 0) + sp.grip - 1; t.chillT = 6; } const d = damage(p, t, sp.dmg * mul * (ELEMENTAL.includes(sp.sch) ? 1.15 : 1), { el: sp.el, magic: true, fx: sp.fx, stagger: sp.stag, kb: sp.stag ? .8 : 0 }); V.burst(t.x, t.y + 1, t.z, sp.col, 10, 4); if (sp.leech) { p.hp = Math.min(R.maxHp(), p.hp + d); V.heal(p.x, p.y, p.z, [.8, .4, 1]); } } X.sfx?.('cast'); }
+    else if (sp.kind === 'touch') { let t = null, bd = 2.8; for (const e of G.ents) if (e !== p && !e.dead && dist(e, p) < bd && Math.abs(angDiff(p.yaw, Math.atan2(e.x - p.x, e.z - p.z))) < 1) { bd = dist(e, p); t = e; } if (t) { X.spellAt?.(sp, t); if (sp.leechMp) { const m = Math.min(sp.leechMp * mul, t.mp ?? sp.leechMp); if (t.mp != null) t.mp = Math.max(0, t.mp - m); p.mp = Math.min(R.maxMp(), p.mp + m); } if (sp.grip && t !== p) { t.chill = (t.chillT > 0 ? t.chill || 0 : 0) + sp.grip - 1; t.chillT = 6; } const d = damage(p, t, sp.dmg * mul * (ELEMENTAL.includes(sp.sch) ? 1.15 : 1), { el: sp.el, magic: true, fx: sp.fx, stagger: sp.stag, kb: sp.stag ? .8 : 0 }); V.burst(t.x, t.y + 1, t.z, sp.col, 10, 4); if (sp.leech) { p.hp = Math.min(R.maxHp(), p.hp + d); V.heal(p.x, p.y, p.z, [.8, .4, 1]); } } X.sfx?.('cast'); }
     else if (sp.kind === 'wall') { if (!G.cell.outdoor) { X.toast?.('Nothing here will burn. Outdoors.', 'warn'); ok = false; } else { const n = 5 + Math.round(sv / 25), fx = Math.sin(p.yaw), fz = Math.cos(p.yaw); for (let i = 0; i < n; i++) { const k = i - (n - 1) / 2; X.ignite?.(p.x + fx * 3.4 + fz * k * 1.5, p.z + fz * 3.4 - fx * k * 1.5, 2, 1.4); } X.sfx?.('fire'); } }
     else if (sp.kind === 'gust') { V.burst(p.x + Math.sin(p.yaw) * 2, p.y + 1, p.z + Math.cos(p.yaw) * 2, sp.col, 20, 9); X.sfx?.('cast'); for (const e of G.ents) { if (e === p || e.dead || e.team === 'summon' || e.follower || dist(e, p) > 8 || Math.abs(angDiff(p.yaw, Math.atan2(e.x - p.x, e.z - p.z))) > .9) continue; damage(p, e, sp.dmg * mul, { el: 'storm', magic: true, kb: 4.5 + sv * .03, stagger: .5 }); } for (const b of G.cell.burns || []) if (Math.hypot(b.x - p.x, b.z - p.z) < 9) b.t = 0; for (const s of shots) if (s.owner !== p && Math.hypot(s.x - p.x, s.z - p.z) < 7) { s.vx *= -1; s.vz *= -1; s.owner = p; } }
     else if (sp.kind === 'self') { if (sp.bound) { p.bound = { id: sp.bound, t: sp.dur }; X.regear?.(); } for (const f of sp.fx || []) R.applyFx(p, f[0] === 'heal' || f[0] === 'armor' || f[0] === 'ward' ? [f[0], Math.round(f[1] * mul), f[2]] : f); V.heal(p.x, p.y, p.z, sp.col); X.sfx?.(sp.fx?.[0]?.[0] === 'heal' ? 'heal' : 'cast'); }
     else if (sp.kind === 'area') { V.burst(p.x, p.y + .3, p.z, sp.col, 22, sp.area * 1.4); X.sfx?.('cast'); for (const e of G.ents) { if (e === p || e.dead || e.team === 'summon' || dist(e, p) > sp.area) continue; if (sp.only === 'undead' && !e.def?.undead) continue; if (sp.grip) { e.chill = (e.chillT > 0 ? e.chill || 0 : 0) + sp.grip - 1; e.chillT = 6; } damage(p, e, (sp.dmg || 0) * mul, { el: sp.el || 'nature', magic: true, fx: sp.fx, kb: sp.quake ? 1 : .6, stagger: sp.quake }); } if (sp.quake) G.shake = .6; }
     else if (sp.kind === 'target') { let t = G.lockOn && !G.lockOn.dead ? G.lockOn : null, bs = 1e9; if (!t) for (const e of G.ents) { if (e === p || e.dead) continue; const d = dist(e, p), a = Math.abs(angDiff(G.camYaw + Math.PI, Math.atan2(e.x - p.x, e.z - p.z))); if (d < 20 && a < .5 && d + a * 20 < bs) { bs = d + a * 20; t = e; } }
       if (!t || (sp.only === 'beast' && !t.def?.beast) || (sp.only === 'person' && t.t !== 'npc')) { X.toast?.('Nothing here it will work on.', 'warn'); ok = false; }
-      else { const lv = t.lvl || 1, cap = (4 + sv * .22) * (sp.capK || 1); if (lv > cap && sp.fx[0][0] !== 'bindspirit') X.toast?.(`${t.name} shrugs it off.`, 'warn'); else { for (const f of sp.fx) { if (f[0] === 'charm' && t.t === 'npc') { (S.npc[t.key] = S.npc[t.key] || {}).disp = Math.min(40, (S.npc[t.key].disp || 0) + 12); } t.fx.push({ id: f[0], mag: f[1], t: f[2], a: 0 }); if (f[0] === 'calm') { t.hostilePC = false; t.ai.tgt = null; } } V.burst(t.x, t.y + 1.2, t.z, sp.col, 10, 2); }
+      else { const lv = t.lvl || 1, cap = (4 + sv * .22) * (sp.capK || 1); if (lv > cap && sp.fx[0][0] !== 'bindspirit') X.toast?.(`${t.name} shrugs it off.`, 'warn'); else { X.spellAt?.(sp, t); for (const f of sp.fx) { if (f[0] === 'charm' && t.t === 'npc') { (S.npc[t.key] = S.npc[t.key] || {}).disp = Math.min(40, (S.npc[t.key].disp || 0) + 12); } t.fx.push({ id: f[0], mag: f[1], t: f[2], a: 0 }); if (f[0] === 'calm') { t.hostilePC = false; t.ai.tgt = null; } } V.burst(t.x, t.y + 1.2, t.z, sp.col, 10, 2); }
         if (t.t === 'npc' && t.law && !sp.illegal && sp.fx[0][0] !== 'charm' && sp.fx[0][0] !== 'calm') Gm.commit('assault', 0, t); } X.sfx?.('cast'); }
-    else if (sp.kind === 'summon') { const a = p.yaw + rnd(-.6, .6), e = Gm.spawnMob(sp.summon, p.x + Math.sin(a) * 2, p.z + Math.cos(a) * 2, { team: 'summon' }); e.timer = sp.dur * (sp.sch === 'druid' && R.hasPerk('druid', 4) ? 2 : sp.sch === 'necro' && R.hasPerk('necro', 4) ? 99 : 1) * (X.summonDurK?.(sp) ?? 1); e.lvl = Math.round(e.lvl * (.8 + sv * .006) * (sp.lvlK || 1)); X.onSummon?.(e, sp); V.poof(e.x, e.y + 1, e.z, sp.col); X.sfx?.('poof');
+    else if (sp.kind === 'summon') { const a = p.yaw + rnd(-.6, .6), e = Gm.spawnMob(sp.summon, p.x + Math.sin(a) * 2, p.z + Math.cos(a) * 2, { team: 'summon' }); e.timer = sp.dur * (sp.sch === 'druid' && R.hasPerk('druid', 4) ? 2 : sp.sch === 'necro' && R.hasPerk('necro', 4) ? 99 : 1) * (X.summonDurK?.(sp) ?? 1); e.lvl = Math.round(e.lvl * (.8 + sv * .006) * (sp.lvlK || 1)); X.onSummon?.(e, sp); X.spellAt?.(sp, e); V.poof(e.x, e.y + 1, e.z, sp.col); X.sfx?.('poof');
       if (G.ents.filter(q => q.team === 'summon' && !q.dead).length > 4) { X.toast?.('Five bound. The second article says four.', 'warn', 'horde'); Gm.commit('horde', 0); } }
-    else if (sp.kind === 'corpse') { let t = null, bd = 9; for (const e of G.ents) if (e.dead && !e.raised && e.t !== 'pc' && !e.def?.ghostly && dist(e, p) < bd) { bd = dist(e, p); t = e; } if (!t) { X.toast?.('Nobody here to ask.', 'warn'); ok = false; } else { t.dead = false; t.deadT = 0; t.hp = t.hpMax * .7; t.team = 'summon'; t.hostilePC = false; t.raised = true; t.timer = sp.dur; t.loot = []; t.ai = { st: 'idle', t: 0 }; t.fx = []; V.poof(t.x, t.y + 1, t.z, sp.col); X.sfx?.('poof'); } }
+    else if (sp.kind === 'corpse') { let t = null, bd = 9; for (const e of G.ents) if (e.dead && !e.raised && e.t !== 'pc' && !e.def?.ghostly && dist(e, p) < bd) { bd = dist(e, p); t = e; } if (!t) { X.toast?.('Nobody here to ask.', 'warn'); ok = false; } else { t.dead = false; t.deadT = 0; t.hp = t.hpMax * .7; t.team = 'summon'; t.hostilePC = false; t.raised = true; t.timer = sp.dur; t.loot = []; t.ai = { st: 'idle', t: 0 }; t.fx = []; X.spellAt?.(sp, t); V.poof(t.x, t.y + 1, t.z, sp.col); X.sfx?.('poof'); } }
     else if (sp.kind === 'unlock') { const f = G.focus?.ob; if (f && f.lock && !S.world.unlocked[f.lockId || f.cid] && f.lock <= sp.lvl + (sv >= 75 ? 1 : 0)) { S.world.unlocked[f.lockId || f.cid] = 1; X.sfx?.('lock'); X.toast?.('The lock gives up.'); if (f.owner) Gm.commit('lockpick', 0); } else { X.toast?.(f?.lock ? 'This lock is too much for it.' : 'Nothing locked in front of you.', 'warn'); ok = false; } }
     else if (sp.kind === 'mark') { S.mark = { cell: G.cell.id, x: p.x, z: p.z, back: G.cell.backTo }; X.toast?.('You will remember this spot.'); }
-    else if (sp.kind === 'return') { if (!S.mark) { X.toast?.('You have marked nowhere.', 'warn'); ok = false; } else { V.poof(p.x, p.y + 1, p.z, sp.col); Gm.enterCell(S.mark.cell, { x: S.mark.x, z: S.mark.z, back: S.mark.back }); } }
+    else if (sp.kind === 'return') { if (!S.mark) { X.toast?.('You have marked nowhere.', 'warn'); ok = false; } else { V.poof(p.x, p.y + 1, p.z, sp.col); Gm.enterCell(S.mark.cell, { x: S.mark.x, z: S.mark.z, back: S.mark.back }); X.spellAt?.(sp, p); } }
     if (!ok) { p.mp += cost; } else if (sp.illegal) Gm.commit('necromancy', 0);
     if (fxHas(p, 'invis') && sp.kind !== 'self') p.fx = p.fx.filter(f => f.id !== 'invis');
   } };
@@ -356,12 +363,18 @@ function pickTarget(e) {
   return best;
 }
 const packN = e => { let n = 0; for (const o of G.ents) if (o !== e && !o.dead && o.mk === e.mk && o.ai?.tgt === e.ai.tgt && Math.abs(o.x - e.x) < 10 && Math.abs(o.z - e.z) < 10) n++; return n; };
+// Build 16.37: and foes swing the same way. [name of the blow]: the clip for it, '!' for the slow heavy one. The Gilt Shield-Bearer keeps the poses made for his shield.
+const SLAM = 'axe.overhead-slam'; export const FOECLIP = { sword: { slash1: 'sword.slash', slash2: 'sword.backhand', thrust: 'sword.thrust', slam: SLAM }, dagger: { thrust: 'dagger.short', slash2: 'dagger.backhand', '!thrust': 'dagger.lunge' }, axe: { chop: 'axe.chop', slash1: 'axe.wide-slash', slam: SLAM }, mace: { chop: 'mace.chop', slash2: 'mace.backhand', slam: SLAM },
+  hammer: { sweep: 'hammer.wide-sweep', slam: 'hammer.ground-slam', '!slam': 'hammer.charged-slam' }, shovel: { sweep: 'hammer.wide-sweep', slam: 'hammer.ground-slam' }, pick: { chop: 'hammer.ground-slam', slam: 'hammer.charged-slam' }, hoe: { chop: 'hammer.ground-slam', sweep: 'hammer.wide-sweep', slam: 'hammer.charged-slam' }, spear: { thrust: 'spear.thrust', sweep: 'spear.sweep', '!thrust': 'spear.lunge' },
+  staff: { thrust: 'staff.thrust', sweep: 'staff.sweep', slash2: 'staff.back', '!sweep': 'staff.charged' }, broom: { sweep: 'staff.sweep', '!sweep': 'staff.charged' }, torch: { slash2: 'mace.backhand', chop: 'mace.chop', slam: SLAM }, lantern: { slash2: 'mace.backhand', slam: 'mace.chop' }, none: { punchL: 'fist.jab', thrust: 'fist.cross', upper: 'fist.upper' } };
+const foeClip = (e, w, name, heavy) => { if (e.mk === 'giltshield') return null; const t = FOECLIP[w || 'none']; return t ? (heavy && t['!' + name]) || t[name] || null : null; };
 function mobSwing(e, tgt, d) {
   const hum = e.model.kind === 'human', w = hum && e.model.gear?.weapon ? e.model.gear.weapon.type : null, lv = e.lvl || d?.lvl || 1, r = Math.random(), sum = e.team === 'summon';
   const base = (e.t === 'npc' ? 6 + e.lvl * 1.5 : d.dmg * (e.dmgK || 1)) * rnd(.85, 1.15) * (sum ? .8 + (e.lvl || 1) * .03 : 1), hy = e.y + (e.h || 1.6) + .35;
   let kind = 'norm'; if (!sum && tgt === P()) { const hv = Math.min(.3, .06 + lv * .014); if (r < hv) kind = 'heavy'; else if (r < hv + (hum ? .2 : .26) && lv >= 2) kind = hum ? 'double' : 'lunge'; }
   const fm = FOEMOVES[w || 'none'] || FOEMOVES.sword, name = hum ? (kind === 'heavy' ? fm[1] : pick(fm[0])) : 'bite';
   e.act = { name, t: 0, dur: (hum ? .78 : .62) * (kind === 'heavy' ? 1.7 : kind === 'lunge' ? 1.25 : 1), hitU: hum ? HITU[name] ?? .55 : kind === 'heavy' ? .62 : .55, tgt, dmg: base * (X.foeDmgK?.(e, kind) ?? 1) * (kind === 'heavy' ? 1.7 : kind === 'lunge' ? 1.2 : kind === 'double' ? .8 : 1), heavy: kind === 'heavy', lunge: kind === 'lunge', again: kind === 'double' };
+  if (hum) { e.act.clip = foeClip(e, w, name, kind === 'heavy'); if (e.act.clip) e.act.hk = [e.act.hitU]; }
   e.cd = rnd(1.0, 1.7) + (d?.undead ? .4 : 0) + (kind === 'heavy' ? .5 : 0);
   if (!sum && tgt === P()) { if (kind === 'heavy') { V.mark(e.x, hy, e.z, undefined, [1, .25, .2]); V.burst(e.x, hy, e.z, [1, .3, .2], 6, 2); X.sfx?.('growl'); } else V.mark(e.x, hy, e.z, undefined, [1, 1, 1]); }
 }

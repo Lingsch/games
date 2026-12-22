@@ -572,6 +572,8 @@ export function reviveAtTemple(lost) {
 export function refreshPlants() { for (const ch of chunks) if (ch.built) for (const pl of ch.plants) if (pl.mesh) pl.mesh.visible = !X.picked(pl.id); }
 
 import { usesGiltGuard } from './gilt-guard.js';
+import { reactNow } from './react.js';
+import { trail, trailTidy } from './trails.js';
 
 // ---------- one frame ----------
 // how far a head would have to turn to face something close by (0 if it is behind, or too far to care about)
@@ -584,14 +586,17 @@ function animEnt(e, dt) {
   else { const busy = e.ai.tgt || e.goal || e.ai.alertT > 0 || e.dead; st.talk = e.talking; st.work = busy ? null : e.pose?.act && e.pose.act !== 'sit' ? e.pose.act : e.work || null; st.sit = !busy && e.pose?.act === 'sit'; st.sleep = e.asleep && !e.dead; st.bedY = .52; st.graze = e.ai.graze && !e.ai.tgt; st.air = !!e.fly; st.aim = e.act?.name === 'shoot' ? 1 : 0; st.mood = e.yielded ? 'hurt' : e.ai.tgt ? 'angry' : null;
     st.look = m.kind !== 'human' || busy || e.asleep ? 0 : e.sees || e.talking ? lookAt(e, p, 7) : !st.work && !st.sit && e.an.speed < .1 ? glance(e) : 0;
     if ((st.work === 'sing' || st.work === 'fiddle') && Math.random() < dt * 1.5 && dist(e, p) < 40) { V.note(e.x, e.y + 2, e.z); if (Math.random() < .3) X.sfx?.(st.work === 'fiddle' ? 'fiddle' : 'sing'); } }
-  st.giltGuard = e !== p && usesGiltGuard(e, S.opts?.newAnim !== false);
+  st.hurtA = e.hurtA || 0; const rx = S.opts?.newAnim === false ? null : reactNow(e, dt);
+  if (rx && !st.act) st.act = { name: 'react', u: rx.u, c: rx.c, hk: null, h: null, k: 1, upper: e.an.speed > .6 };
+  else if (e.follow) { const f = e.follow; f.t += dt; if (f.t >= f.dur || e.aim > 0 || (e.act && e.act.name !== 'loose') || e.dead || S.opts?.newAnim === false) e.follow = null; else st.act = { name: 'loose', u: f.t / f.dur, c: f.c, hk: null, h: null, k: 1, upper: e.an.speed > .3 }; }      // the arrow is long gone; the archer is still coming down from it
+  st.giltGuard = e !== p && !rx && usesGiltGuard(e, S.opts?.newAnim !== false);
   if (e === p && m.creation) {
     const mount = p.ride?.model;
     st.mountSurface = mount?.kind === 'quad' ? (mount.body.position.y + .96 * mount.d.g) * mount.root.scale.y : null;
     st.seatSurface = p.seat ? p.seat.y - p.y + (p.seat.name === 'Stool' ? .48 : p.seat.name === 'Bench' ? .50 : .49) : null;
   }
-  if (m.kind === 'human') animate(m, dt, st); else animateBeast(m, dt, st);
-  m.root.position.set(e.x, e.y + (e.fly ? 2.4 : 0), e.z); m.root.rotation.y = e.yaw;
+  if (m.kind === 'human') animate(m, dt, st); else { animateBeast(m, dt, st); const dz = e.dz = (e.dz || 0) + ((e.stun > 0 && !e.dead && !(e.frozenT > 0) ? Math.min(1, e.stun * 2) : 0) - (e.dz || 0)) * Math.min(1, dt * 9); if (dz > .002) { m.root.rotation.z = Math.sin(G.time * 5.3 + e.x) * .085 * dz; m.root.rotation.x = (.05 + Math.sin(G.time * 3.7 + e.z) * .05) * dz; } else if (m.root.rotation.z || m.root.rotation.x) m.root.rotation.z = m.root.rotation.x = 0; }      // a dazed beast sways on its feet
+  m.root.position.set(e.x, e.y + (e.fly ? 2.4 : 0), e.z); m.root.rotation.y = e.yaw; if (e.act || e.trl) { trail(e, dt); e.trl = !!e.act || X.trailTest.live.has(e); }
   if (e.flashT > 0) { e.flashT -= dt; flash(m, e.flashT > 0 ? .75 : 0); } e.hurt = Math.max(0, e.hurt - dt * 3.5);
   const gy = e === p && (p.swim || p.boat) ? -50 : G.cell.hgt(e.x, e.z); e.shadow.position.set(e.x, gy + .06, e.z); const s = (e.r || .4) * 3.1 * (e.dead ? 1.4 : 1); e.shadow.scale.set(s, 1, s);
 }
@@ -642,7 +647,7 @@ export function update(dt) {
   // keep bodies out of each other
   const E = G.ents; for (let i = 0; i < E.length; i++) { const a = E[i]; if (a.dead || a.asleep || a.ridden) continue; for (let j = i + 1; j < E.length; j++) { const b = E[j]; if (b.dead || b.asleep || b.ridden) continue; const dx = b.x - a.x, dz = b.z - a.z, m = a.r + b.r; if (dx > m || dx < -m || dz > m || dz < -m) continue; const d = Math.hypot(dx, dz); if (d < m && d > 1e-4) { const k = (m - d) / d * .5, wa = a === p ? .35 : .65, wb = b === p ? .35 : .65; a.x -= dx * k * wa; a.z -= dz * k * wa; b.x += dx * k * wb; b.z += dz * k * wb; } } }
   rideFrame(sdt);
-  C.updateShots(sdt); X.fxTick?.(sdt); X.dressTick?.(); for (const e of G.ents) { const v = !e.far; if (e.model.root.visible !== v) e.model.root.visible = e.shadow.visible = v; if (v) animEnt(e, sdt); }
+  C.updateShots(sdt); X.fxTick?.(sdt); X.dressTick?.(); for (const e of G.ents) { const v = !e.far; if (e.model.root.visible !== v) e.model.root.visible = e.shadow.visible = v; if (v) animEnt(e, sdt); } trailTidy();
   tA -= dt; if (tA <= 0) { tA = .2; let det = false, near = false, aw = 0; for (const e of G.ents) { if (e === p || e.dead || e.team === 'summon') continue; const d = dist(e, p); if (d > 42) { e.sees = false; continue; } if (e.t === 'npc' || (e.def.ai !== 'farm' && e.def.ai !== 'timid')) near = near || d < 22; e.sees = !e.asleep && C.perceives(e, p); if (e.sees && (e.t === 'npc' || C.hostile(e, p) || e.hostilePC)) det = true; if (e.sees) aw = Math.max(aw, e.hostilePC || e.ai?.tgt === p || e.alarm > 0 || C.hostile(e, p) ? 2 : 1); } G.detected = det; G.aware = aw; G.threat = G.ents.some(e => e !== p && !e.dead && e.ai?.tgt === p && e.team !== 'summon' && (e.hostilePC || C.hostile(e, p)) && dist(e, p) < 26); if (p.sneak && near && !det && p.an.speed > .3) R.gain('sneak', .28); if (G.cell.outdoor) for (const k of ['halwick', 'hollin', 'graveyard', 'mill', 'tower', 'raid', 'ossuary', 'folly', 'dock', 'stones', 'varr', 'grael', 'sallow', 'shrine', 'wolfden', 'hollowoak', 'mines', 'islet', 'beastgraves', 'northgate', 'salt', 'gullsend', 'bramble', 'cragwick', 'lighthouse', 'fortkell', 'fortgrim', 'blackwater', 'shellhome', 'sealrock', 'gullisle', 'shoals', 'mourne', 'lifthead', 'dustwell', 'ironwater', 'deepcut', 'redmesa', 'hollow', 'crater', 'landing', 'stockade', 'itzala', 'moontemple', 'apes', 'sunshrine', 'throne', 'ashcircle', 'cragholm', 'lastember', 'deepforge', 'hydrashore', 'titanseat']) { const s = c.spots[k] || (k === 'halwick' ? { x: 0, z: 0 } : null); if (s && !S.world.found[k] && Math.hypot(s.x - p.x, s.z - p.z) < (k === 'halwick' ? 60 : 34)) { S.world.found[k] = 1; emit('found', k); X.found?.(k); } } }
   updateFocus();
   tB -= dt; if (tB <= 0) { tB = 1.2; updateSpawns(); updateSchedules(); }

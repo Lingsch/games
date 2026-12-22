@@ -22,6 +22,7 @@ const css = document.createElement('style'); css.textContent = `
 .pk-slot.full{border-style:solid;border-color:var(--ink);color:var(--ink);background:#fff}.pk-slot.on{box-shadow:0 0 0 3px var(--acc)}.pk-slot .ic{width:22px;height:22px}
 .pk-slot small{position:absolute;bottom:1px;left:0;right:0;text-align:center;font-size:8px;font-weight:700;color:var(--dim);line-height:1}
 .pk-slot.none{border:none;background:none;cursor:default}
+.pk-slot.full:has(.itp) small{display:none}
 .pk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px}
 .pk-tile{aspect-ratio:1;border:2px solid var(--line);border-radius:12px;background:#fffaf0;position:relative;display:grid;place-items:center;cursor:pointer}
 .pk-tile .ic{width:30px;height:30px}.pk-tile.sel{border-color:var(--ink);background:#fff;box-shadow:0 3px 0 rgba(34,52,60,.25)}

@@ -12,6 +12,8 @@ import { faceTex, FACE_FRAME } from './atlas.js';
 import { mulberry32, strSeed, clamp, TAU, damp } from './core.js';
 import { templateFor, bodyFrom, moveExtra } from './charmodels.js';
 import { HEAVY_CLIPS } from './heavy-clips.js';
+import { REACT_CLIPS } from './react-clips.js';
+import { STAFF_CLIPS } from './staff-clips.js';
 import { BONES, CLIPS } from './clips.js';
 
 export const SKIN = { human: [0xf4c8a0, 0xe9b388, 0xd89c70, 0xbd7d52, 0x93603e, 0xf8d9bc], varr: [0x9d7652, 0x7f5c3e, 0xb48f66, 0x62492f, 0xc6a880, 0x8a8078, 0xe8e0d0, 0x2e2622, 0xa8552e, 0x5a5e66],
@@ -353,13 +355,15 @@ export const ATTACKS = {
 };
 // Build 16.3: a baked clip (clips.js) played on the game's clock. The art's accent frames land where the game hits:
 // u 0 is the clip's first moving frame, each accent is put at its u in hk (the game's hit moments), u 1 is where it settles.
-function clipPose(T, C, u, hk, wrist) {
+function clipPose(T, C, u, hk, wrist, upper) {
   const a = C.a[0] === 0 ? [] : C.a, h = hk && hk.length === a.length ? hk : a.map((v, i) => (i + 1) / (a.length + 1)), last = C.n - 1;
   let f = last * u; for (let i = 0, u0 = 0, f0 = 0; i <= a.length; i++) { const u1 = i < a.length ? h[i] : 1, f1 = i < a.length ? a[i] : last; if (u <= u1 || i === a.length) { f = f0 + (f1 - f0) * clamp((u - u0) / Math.max(1e-4, u1 - u0), 0, 1); break; } u0 = u1; f0 = f1; }
   const i0 = Math.min(last, Math.floor(f)), i1 = Math.min(last, i0 + 1), k = f - i0, st = BONES.length * 3 + 1 + (C.w ? 3 : 0), F = C.f, o0 = i0 * st, o1 = i1 * st, g = j => (F[o0 + j] + (F[o1 + j] - F[o0 + j]) * k) / 100;
-  for (let b = 0; b < BONES.length; b++) T[BONES[b]] = [g(b * 3), g(b * 3 + 1), g(b * 3 + 2)];
-  if (C.w && wrist) { const j = BONES.length * 3 + 1; T.wR = [g(j), g(j + 1), g(j + 2)]; }
-  return g(BONES.length * 3);
+  // two frames may write one turn of a joint in two different ways; between those, take the nearer frame whole
+  const bone = j => { let far = 0; for (let q = 0; q < 3; q++) far = Math.max(far, Math.abs(F[o1 + j + q] - F[o0 + j + q])); if (far < 150) return [g(j), g(j + 1), g(j + 2)]; const o = k < .5 ? o0 : o1; return [F[o + j] / 100, F[o + j + 1] / 100, F[o + j + 2] / 100]; };
+  for (let b = upper ? 1 : 0, n = upper ? 9 : BONES.length; b < n; b++) T[BONES[b]] = bone(b * 3);      // upper: the legs go on walking
+  if (C.w && wrist) T.wR = bone(BONES.length * 3 + 1);
+  return upper ? 0 : g(BONES.length * 3);
 }
 // Work in the left shoulder parent's coordinates. Reuse these vectors for crowds.
 const spearFit=Array.from({length:7},()=>new THREE.Vector3());
@@ -404,6 +408,7 @@ function fitSpearGrip(B){
   const lowerDir=direction.multiplyScalar(dist).sub(elbow).applyQuaternion(local.copy(shoulder.quaternion).invert()).normalize();
   fore.quaternion.setFromUnitVectors(toward.copy(hand.position).normalize(),lowerDir);
 }
+const CQ = new THREE.Quaternion(), CE = new THREE.Euler();
 const Z3 = [0, 0, 0], IKV1 = new THREE.Vector3(), IKV2 = new THREE.Vector3();
 // st: { speed, sneak, block, air, swim, dead, sit, sleep, talk, work, act:{name,u}, hurt (0..1), aim (bow drawn 0..1), float }
 // the fiddle and bow, made the first time someone plays and kept on the model. The fiddle sits on the chest with its
@@ -492,8 +497,8 @@ export function animate(m, dt, st) {
   if (st.aim > 0 && m.bow) { T.spine[1] = -.7; T.head[1] = .6; T.armL = [-1.57, 0, 1.05]; T.foreL = [-.05, 0, 0]; T.armR = [-1.45, 0, .5]; T.foreR = [-.5 - st.aim * 1.6, 0, 0]; }
   { const w = m.bow && m.mounts?.weapon; if (w && w.parent === B.wL) { const k = st.aim > 0 ? Math.min(1, st.aim * 3) : 0; w.rotation.y = CANT * k; } }
   let rate = 13; if (B.wR) T.wR = [Math.PI * .46, 0, 0];
-  const CL = st.act?.c && (CLIPS[st.act.c] || HEAVY_CLIPS[st.act.c]);
-  if (CL) { rate = 30; by += clipPose(T, CL, st.act.u, st.act.hk, B.wR && !m.bow); }      // Build 16.3: the art chat's animation, on the game's timing
+  const CL = st.act?.c && (CLIPS[st.act.c] || HEAVY_CLIPS[st.act.c] || STAFF_CLIPS[st.act.c] || REACT_CLIPS[st.act.c]);
+  if (CL) { rate = 30; by += clipPose(T, CL, st.act.u, st.act.hk, B.wR && !m.bow, st.act.upper); }      // Build 16.3: the art chat's animation, on the game's timing
   else if (st.act && ATTACKS[st.act.name]) { const a = ATTACKS[st.act.name], u = st.act.u; rate = 30;
     for (const b in a) { const ks = a[b], cur = T[b] ? T[b].slice() : [0, 0, 0]; for (let i = 0; i < 3; i++) if (ks[i]) cur[i] = key(u, ks[i]); T[b] = cur; }
     if (st.act.name === 'roll' && (st.act.dir === 'left' || st.act.dir === 'right')) { const k = Math.sin(u * Math.PI), sg = st.act.dir === 'left' ? 1 : -1; by = .45 * k; brz = sg * .55 * k; for (const q of ['legL', 'legR']) T[q] = [-.9 * k, 0, 0]; for (const q of ['shinL', 'shinR']) T[q] = [1.3 * k, 0, 0]; T.armL = [0, 0, 1.1 * k]; T.armR = [0, 0, -1.1 * k]; }
@@ -501,7 +506,7 @@ export function animate(m, dt, st) {
   }
   if (st.giltGuard) poseGiltGuard(T, st.act);
   if (p.land > 0 && !st.swim && !st.ride && !st.glide) { const l = p.land * p.land; by -= l * .2; T.legL = [T.legL[0] - l * .55, 0, 0]; T.legR = [T.legR[0] - l * .55, 0, 0]; T.shinL = [T.shinL[0] + l * 1.1, 0, 0]; T.shinR = [T.shinR[0] + l * 1.1, 0, 0]; T.spine = [T.spine[0] + l * .3, T.spine[1], T.spine[2]]; }      // knees take a landing
-  if (st.hurt > 0) { T.spine[0] -= st.hurt * .45; T.head[0] -= st.hurt * .3; }
+  if (st.hurt > 0) { const a = st.hurtA || 0, c = Math.cos(a), s = Math.sin(a), h = st.hurt * (st.act?.name === 'react' ? .35 : 1); T.spine = [T.spine[0] - h * .45 * c, T.spine[1] + h * .22 * s, T.spine[2] + h * .34 * s]; T.head = [T.head[0] - h * .3 * c, T.head[1], T.head[2] + h * .22 * s]; }      // thrown the way the blow was going
   if (st.dead) { const d = clamp(st.dead, 0, 1), e = d * d * (3 - 2 * d); brx = -e * (Math.PI / 2); by = e * .12; bz = e * .5; T.armL = [-.2, 0, 1.3 * e]; T.armR = [-.2, 0, -1.3 * e]; T.legL = [-.15, 0, .2 * e]; T.legR = [.1, 0, -.2 * e]; T.shinL = [.2, 0, 0]; T.shinR = [.4 * e, 0, 0]; T.head = [0, .4 * e, 0]; T.spine = [0, 0, 0]; rate = 20; }
   if (st.sleep) { brx = -Math.PI / 2; by = (st.bedY || .45) + .1; bz = .8; T.armL = [0, 0, .25]; T.armR = [0, 0, -.25]; T.legL = [0, 0, .06]; T.legR = [0, 0, -.06]; T.shinL = Z3; T.shinR = Z3; T.spine = Z3; T.head = [0, .3, 0]; }
   if (st.look && !st.dead && !st.sleep && !st.act) { const a = clamp(st.look, -1.2, 1.2); T.head = (T.head || Z3).slice(); T.head[1] += a * .68; T.spine = (T.spine || Z3).slice(); T.spine[1] += a * .16; }      // glance at whatever has their attention
@@ -521,7 +526,9 @@ export function animate(m, dt, st) {
   }
   // ease every bone toward its target
   const k = 1 - Math.exp(-rate * dt);
-  for (const b in T) { const o = B[b]; if (!o) continue; const t = T[b], r = o.rotation; r.x += (t[0] - r.x) * k; r.y += (t[1] - r.y) * k; r.z += (t[2] - r.z) * k; }
+  // while a clip plays, and until its last pose has faded, whole turns are blended and not their three parts, so a joint always goes the short way
+  p.qT = CL ? .45 : Math.max(0, (p.qT || 0) - dt);
+  for (const b in T) { const o = B[b]; if (!o) continue; const t = T[b], r = o.rotation; if (p.qT > 0) o.quaternion.slerp(CQ.setFromEuler(CE.set(t[0], t[1], t[2])), k); else { r.x += (t[0] - r.x) * k; r.y += (t[1] - r.y) * k; r.z += (t[2] - r.z) * k; } }
   // a long-hafted weapon takes both hands. The left hand is put on the shaft a forearm's length above the right, wherever
   // the right hand has taken it: the elbow bend comes from how far away that point is, the shoulder turns to reach it.
   if(twoH && m.gear.weapon.type==='spear'){
@@ -543,7 +550,7 @@ export function animate(m, dt, st) {
       const ke = 1 - Math.exp(-24 * dt); E.x += (E.tx - E.x) * ke; E.y += (E.ty - E.y) * ke; ue.value.set(E.x, E.y); } }
   if (st.talk) { p.talkT += dt; f = ['talk1', 'open', 'talk2', 'talk1'][Math.floor(p.talkT * 7) % 4]; }
   if (st.work === 'sing') f = Math.floor(p.t * 2.5) % 2 ? 'talk2' : 'talk1';
-  if (st.act && st.act.name !== 'pickup' && st.act.name !== 'roll') f = 'angry'; if (st.mood) f = st.mood; if (st.hurt > .15) f = 'hurt'; if (st.dead || st.sleep) f = 'sleep';
+  if (st.act && st.act.name !== 'pickup' && st.act.name !== 'roll') f = 'angry'; if (st.mood) f = st.mood; if (st.act?.name === 'react') f = 'hurt'; if (st.hurt > .15) f = 'hurt'; if (st.dead || st.sleep) f = 'sleep';
   setFace(m, f); if (m.extra) moveExtra(m, dt, sp);
   if (m.mounts?.off) holdLight(m, st);
 }

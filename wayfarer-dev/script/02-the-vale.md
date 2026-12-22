@@ -6635,7 +6635,12 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `mylife·cb5179`: You look at the sky like a herder does, before you look at anything else.
 - `mylife·5b22d0`: You carry yourself like someone who has killed something bigger than a wolf.
 
-### news.js (265 lines)
+### news.js (270 lines)
+- `news·b0c28f`: Every spell and every blow
+- `news·e26b48`: All 258 spells now have an effect of their own. 182 of them had none. Alteration, Conjuration, Druidry, Necromancy, Lamplight, Illusion, Mysticism and Binding each have their sign on the ground, and summonings, bolts, drains, curses and wards look like what they do.
+- `news·8fc330`: People show what a blow did to them. A shield takes it and shoves back. A broken guard is beaten wide. Someone staggered reels for as long as he is open to you, then gets ready again.
+- `news·73f75b`: Bandits, guards and the dead now swing with the same motions you do. Staves and bare hands have a full set of their own, and a bow drawn right back is let go properly.
+- `news·b6af67`: Blades leave a trail: white for yours, reddish for theirs. A cut, a heavy blow, a parry, a broken guard and a hammer on the ground each leave a different mark. You can turn both off in the System tab.
 - `news·1ecffe`: Everything has its own look
 - `news·7f259b`: Every item in the game now has its own picture. You will see them in your pack, in shops, at the bench, in chests and on your quick slots.
 - `news·dcbbf5`: Anything you drop, find lying about or see in an open chest is now a proper model: 406 new ones, from herbs, ores and gems to keys, tools, letters, instruments and books. Spellbooks and scrolls show the school they belong to.
@@ -7196,7 +7201,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `rules·c21886`: It smells of ${EFFECTS[f].n.toLowerCase()}, and of failure.
 - `rules·de57bd`: Journal updated
 
-### screens.js (115 lines)
+### screens.js (117 lines)
 - `screens·43dfe7`:  · will not open
 - `screens·1e4e2f`: That journey was started before Build 13.4. Magic, skills and levelling have changed, and it will not open. Start a new journey.
 - `screens·cbd51e`: That save would not open.
@@ -7245,6 +7250,8 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `screens·4055fc`: under your armour
 - `screens·625119`: Fights and spells move as the art chat made them.
 - `screens·c885bc`: Fights and spells use the classic poses.
+- `screens·17ca46`: Blows leave trails and marks.
+- `screens·c4b700`: No trails or marks.
 - `screens·93c079`: Spells glow.
 - `screens·ccf038`: Spells drawn without glow.
 - `screens·6be686`: People will be modelled as they are met.
@@ -7383,6 +7390,10 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `since·69947e`: I have never been further than the next town. Lead on, and tell me if I am doing it wrong.
 - `since·aaccc5` lines: I like you well enough, but that is a great deal to ask. Everything I have is here. I do not think I can leave it for the road.
 - `since·c0fa9a` t: Travel with me
+
+### spellart.js (2 lines)
+- `spellart·8ab84c`: varying float vO; / 
+- `spellart·55c86a`: #include <color_vertex> / #ifdef USE_INSTANCING_COLOR / vO = instanceColor.r; vColor = color; / #else / vO = 1.; / #endif
 
 ### spellbook.js (319 lines)
 - `spellbook·cf800d` d: Changing what is already there: skin into bark and iron, weight into nothing, water into a floor, the air into something that holds you up.

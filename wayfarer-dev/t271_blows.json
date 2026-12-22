@@ -1,0 +1,73 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  700
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 400,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.STG=(mk,wep,o={})=>{const {G,Gm,C,S,R,X}=wf,p=G.player;for(const e of G.ents.slice())if(e!==p&&Math.hypot(e.x-60,e.z-60)<60){e.gone=true;const i=G.ents.indexOf(e);if(i>=0)G.ents.splice(i,1);e.model?.root?.removeFromParent();e.shadow?.removeFromParent?.()}\n while(X.spellArtTest.live.length)X.spellArtTest.stop(X.spellArtTest.live[0]);p.act=null;p.rx=null;p.stun=0;p.fx=[];p.x=60;p.z=60;p.yaw=Math.PI/2;p.hp=99999;S.base.hp=99999;p.st=9999;p.mp=999;S.sheathed=false;if(wep!==undefined){if(wep){R.addItem(wep,1,true);R.equip(wep,true)}else delete S.eq.weapon;X.regear()}\n let f=null;if(mk){f=Gm.spawnMob(mk,p.x+(o.d||1.7),p.z,{});f.hp=f.hpMax=99999;f.yaw=-Math.PI/2+(o.turn||0);f.lvl=3;f.cd=99;f.ai.tgt=o.idle?null:p;f.hostilePC=true;G.lockOn=f}else G.lockOn=null;window.FOE=f;return f};\n window.CAM=(o={})=>{const {G}=wf,c=G.cam,x=60+(o.cx??.85),y=G.cell.hgt(60,60)+(o.cy??1.0),z=60;const a=o.a??0,d=o.dist??5.2,h=o.up??.5;c.position.set(x+Math.sin(a)*d,y+h,z+Math.cos(a)*d);c.fov=o.fov??38;c.lookAt(x,y,z);c.updateProjectionMatrix();c.updateMatrixWorld()};\n window.STRIP=(rows,W,H,name)=>{const {G,Gm}=wf;const cv=[...document.querySelectorAll('canvas')].sort((a,b)=>b.width*b.height-a.width*a.height)[0];const cols=Math.max(...rows.map(r=>r.n)),out=document.createElement('canvas');out.width=W*cols;out.height=H*rows.length;const x=out.getContext('2d');rows.forEach((r,j)=>{r.go();for(let i=0;i<r.n;i++){for(let k=0;k<(r.every||2);k++){if(window.FOE)window.FOE.cd=99;r.tick?.(i*(r.every||2)+k);wf.step(1,1/60)}CAM(r.cam);Gm.render();const s=cv.width/cv.height,t=W/H,sw=s>t?cv.height*t:cv.width,sh=s>t?cv.height:cv.width/t;x.drawImage(cv,(cv.width-sw)/2,(cv.height-sh)/2,sw,sh,i*W,j*H,W,H)}x.fillStyle='#fff';x.strokeStyle='#223';x.lineWidth=4;x.font='bold 16px sans-serif';x.strokeText(r.t,8,j*H+20);x.fillText(r.t,8,j*H+20)});out.id=name;out.style.cssText='position:fixed;left:0;top:0;z-index:99999;width:'+out.width+'px;height:'+out.height+'px';document.getElementById(name)?.remove();document.body.append(out);return [out.width,out.height]};1;window.KD=(c,on)=>window.dispatchEvent(new KeyboardEvent(on?'keydown':'keyup',{code:c,key:c,bubbles:true}));window.TAP=(i,a,b=a+1)=>{if(i===a)KD('KeyJ',true);if(i===b)KD('KeyJ',false)};1",
+   "wait": 3000
+  },
+  {
+   "js": "(async()=>{const [A,H,R,T]=await Promise.all(['clips','heavy-clips','react-clips','staff-clips'].map(f=>import('./js/'+f+'.js')));const all={...A.CLIPS,...H.HEAVY_CLIPS,...R.REACT_CLIPS,...T.STAFF_CLIPS},bad=[];const want=new Set();for(const w in wf.C.FOECLIP)for(const k in wf.C.FOECLIP[w])want.add(wf.C.FOECLIP[w][k]);for(const mk in wf.C.MOVES)for(const m of wf.C.MOVES[mk]){const c=wf.C.clipOf(m,mk);if(c)want.add(c);else bad.push('no clip: '+mk+' '+m.n)}for(const k of want)if(!all[k])bad.push('missing '+k);for(const k in all){const c=all[k],st=46+(c.w?3:0);if(c.f.length!==c.n*st)bad.push('length '+k);if(c.a[0]&&c.a.some(a=>a<=0||a>=c.n))bad.push('accent '+k);if(c.f.some(v=>v!==null&&!Number.isFinite(v)))bad.push('nan '+k)}window.D1={want:want.size,all:Object.keys(all).length,bad}})();1",
+   "wait": 22000
+  },
+  {
+   "js": "JSON.stringify(D1)",
+   "wait": 300,
+   "expect": "D1.bad.length===0&&D1.want>=34&&D1.all>=87"
+  },
+  {
+   "js": "(()=>{const f=STG('giltshield','w_sword_iron',{d:1.4}),{C,G}=wf;const seen=[];C.damage(G.player,f,5,{el:'phys',melee:true});for(let i=0;i<60;i++){f.cd=99;f.act=null;wf.step(1,1/60);seen.push(f.rx?f.rx.what+':'+f.rx.c:f.ast.giltGuard?'guard':'-')}C.damage(G.player,f,5,{el:'phys',melee:true});wf.step(1,1/60);window.D2={first:seen[0],last:seen[59],n:seen.filter(x=>x.startsWith('hit')).length,second:f.rx&&f.rx.c,stun:f.stun||0,act:f.ast.act&&f.ast.act.c};return D2})()",
+   "wait": 300,
+   "expect": "D2.first==='hit:guard.hit'&&D2.last==='guard'&&D2.n>=28&&D2.n<=40&&D2.second==='guard.hit2'&&!D2.stun"
+  },
+  {
+   "js": "(()=>{const f=STG('giltshield','w_sword_iron',{d:1.4}),{C,G}=wf;C.damage(G.player,f,5,{el:'phys',melee:true,brk:1,power:1});const s0=f.stun,seq=[];let t=0;while(f.stun>0&&t<200){f.cd=99;wf.step(1,1/60);t++;const c=f.ast.act?.c||(f.stun>0?'none':'free');if(seq[seq.length-1]!==c)seq.push(c)}wf.step(3,1/60);window.D3={s0,secs:t/60,seq,after:f.rx};return D3})()",
+   "wait": 300,
+   "expect": "D3.s0>=1.7&&JSON.stringify(D3.seq.filter(c=>c!=='free'&&c!==undefined).slice(0,3))==='[\"guard.break\",\"reel\",\"guard.ready\"]'&&!D3.after"
+  },
+  {
+   "js": "(()=>{const {C,G}=wf;const f=STG('bandit','w_hammer_iron',{d:1.4});f.model.gear.shield=null;C.damage(G.player,f,5,{el:'phys',melee:true,stagger:1.2});wf.step(1,1/60);const a=f.ast.act?.c;const b=STG('bandit','w_hammer_iron',{d:1.4,turn:Math.PI});b.model.gear.shield=null;b.ai.tgt=null;b.yaw=Math.PI/2;C.damage(G.player,b,5,{el:'phys',melee:true,stagger:1.2});wf.step(1,1/60);const c=b.ast.act?.c;for(let i=0;i<40;i++){b.cd=99;wf.step(1,1/60)}const mid=b.ast.act?.c;C.damage(G.player,b,5,{el:'phys',melee:true,stagger:1.2});wf.step(1,1/60);const again=b.ast.act?.c,st=b.stun;C.kill(b,G.player);wf.step(2,1/60);window.D4={a,c,mid,again,st,dead:b.rx||null,act:b.ast.act};return D4})()",
+   "wait": 300,
+   "expect": "D4.a==='stagger.front'&&D4.c==='stagger.back'&&!!D4.mid&&D4.again.startsWith('stagger')&&D4.st>1&&!D4.dead&&!D4.act"
+  },
+  {
+   "js": "(()=>{const {C,G}=wf,p=G.player;const f=STG('bandit','w_sword_iron',{d:1.4});p.yaw=Math.PI/2;p.blocking=true;p.blockT=.05;C.damage(f,p,9,{el:'phys',melee:true});wf.step(1,1/60);const a=f.ast.act?.c;p.blocking=false;const g=STG('giltshield','w_sword_iron',{d:1.4});C.damage(p,g,5,{el:'phys',melee:true});wf.step(2,1/60);g.act={name:'slash1',t:0,dur:.8,hitU:.55,tgt:p,dmg:1};wf.step(2,1/60);window.D5={a,rx:g.rx,name:g.ast.act?.name};return D5})()",
+   "wait": 300,
+   "expect": "D5.a==='parried'&&!D5.rx&&D5.name==='slash1'"
+  },
+  {
+   "js": "(()=>{const {C,G,S,R}=wf,p=G.player;STG(null,'w_bow_iron');if(!wf.R.isEquipped('w_bow_iron'))R.equip('w_bow_iron',true);R.addItem('arrow_iron',30,true);S.eq.ammo='arrow_iron';const go=n=>{const k0=C.shots.length;KD('KeyJ',true);for(let i=0;i<n;i++)wf.step(1,1/60);const aim=p.aim;KD('KeyJ',false);wf.step(1,1/60);const o={aim:+aim.toFixed(2),shot:C.shots.length-k0,c:p.act?.clip,f:p.follow?.c};wf.step(20,1/60);o.free=!p.act;o.still=!!p.follow;wf.step(60,1/60);o.done=!p.follow;return o};const full=go(110),quick=go(26);window.D6={full,quick};return D6})()",
+   "wait": 300,
+   "expect": "D6.full.aim===1&&D6.full.shot===1&&D6.full.c==='bow.loose'&&D6.full.free&&D6.full.still&&D6.full.done&&D6.quick.c==='bow.snap'&&D6.quick.shot===1&&D6.quick.done"
+  },
+  {
+   "js": "(async()=>{await wf.X.spellArtTest.load();const {C,G,X}=wf,p=G.player;const f=STG('bandit','w_sword_iron',{d:1.3});f.model.gear.shield=null;let tr=0,mark=new Set();KD('KeyJ',true);wf.step(2,1/60);KD('KeyJ',false);for(let i=0;i<30;i++){f.cd=99;wf.step(1,1/60);if(X.trailTest.live.has(p))tr++;for(const q of X.spellArtTest.live)if(q.id[0]==='~')mark.add(q.id)}for(let i=0;i<60;i++){f.cd=99;wf.step(1,1/60)}window.D7={tr,mark:[...mark],left:X.trailTest.live.size,marks:X.spellArtTest.live.filter(q=>q.id[0]==='~').length}})();1",
+   "wait": 4000
+  },
+  {
+   "js": "JSON.stringify(D7)",
+   "wait": 300,
+   "expect": "D7.tr>=5&&D7.tr<=26&&D7.mark.length>=1&&D7.left===0&&D7.marks===0"
+  },
+  {
+   "js": "(()=>{const {X,G}=wf,T=X.spellArtTest,p=G.player,bad=[];for(const k in T.BLOW){while(T.live.length)T.stop(T.live[0]);X.impact(k,p,{x:p.x+1,y:p.y,z:p.z,h:1.7,r:.4},2.6);const f=T.live[0];if(!f){bad.push(k+' nothing');continue}for(let t=0;t<1.6;t+=.07){f.t=t;T.tick1(f,0);for(const b of f.out)for(let i=0;i<b.m.count*16;i++)if(!Number.isFinite(b.m.instanceMatrix.array[i])){bad.push(k+' nan');break}}T.stop(f)}window.D8={n:Object.keys(T.BLOW).length,bad:[...new Set(bad)]};return D8})()",
+   "wait": 300,
+   "expect": "D8.n===8&&!D8.bad.length"
+  },
+  {
+   "js": "(()=>{const {C,G,S,R}=wf,p=G.player,run=(wep)=>{const f=STG('bandit',wep,{d:1.3});f.model.gear.shield=null;if(wep&&!R.isEquipped(wep))R.equip(wep,true);p.combo=-1;p.comboT=0;const got=[];for(let b=0;b<4;b++){KD('KeyJ',true);wf.step(1,1/60);KD('KeyJ',false);got.push(p.act?.clip);let g=0;while(p.act&&g++<200){f.cd=99;f.stun=0;f.act=null;wf.step(1,1/60)}wf.step(2,1/60)}return got};window.D9={staff:run('w_staff_oak'),fist:run('')};return D9})()",
+   "wait": 300,
+   "expect": "JSON.stringify(D9.staff)==='[\"staff.thrust\",\"staff.back\",\"staff.sweep\",\"staff.whirl\"]'&&JSON.stringify(D9.fist)==='[\"fist.jab\",\"fist.cross\",\"fist.elbow\",\"fist.upper\"]'"
+  },
+  {
+   "js": "JSON.stringify((window.wfErrors||[]).slice(0,4))",
+   "wait": 300,
+   "expect": "!(window.wfErrors||[]).length"
+  }
+ ]
+}
