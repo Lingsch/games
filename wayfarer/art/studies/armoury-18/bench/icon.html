@@ -1,0 +1,25 @@
+<body style="margin:0;background:transparent"><script type=module>
+import * as THREE from '/games/wayfarer/js/three.js';
+import {M,initMaterials,charLight,U} from '/games/wayfarer/js/toon.js';
+import * as C from '/games/wayfarer/js/chars.js';import * as CM from '/games/wayfarer/js/charmodels.js';import * as CR from '/games/wayfarer/js/creation.js';
+import {buildBeast,animateBeast,BEASTS,BEAST_MAKERS} from '/games/wayfarer/js/creatures.js';
+import {ITEMS} from '/games/wayfarer/js/data.js';import {S,G,X,setState} from '/games/wayfarer/js/core.js';
+try{setState({clock:720,world:{picked:{},flags:{},cont:{}},opts:{quality:1}})}catch(e){console.log('state',e)}
+S.opts||={};S.opts.quality=1;
+initMaterials(null);CM.preload();
+window.L={THREE,M,C,CM,CR,ITEMS,S,G,X,U,charLight,buildBeast,animateBeast,BEASTS,BEAST_MAKERS};
+const cv=document.createElement('canvas');document.body.append(cv);
+const r=window.R=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true,alpha:true,premultipliedAlpha:false});r.outputColorSpace=THREE.LinearSRGBColorSpace;r.setScissorTest(true);
+window.sheet=(objs,w,h,cols,bg=0x5b7280)=>{const rows=Math.ceil(objs.length/cols);r.setSize(w*cols,h*rows);r.setClearColor(bg);
+ objs.forEach((q,i)=>{const sc=new THREE.Scene();sc.add(q.o);q.o.updateMatrixWorld(true);
+  let c,R;if(q.at){c=new THREE.Vector3(...q.at);R=q.R}else{const bb=new THREE.Box3().setFromObject(q.o,true);c=bb.getCenter(new THREE.Vector3());const s=bb.getSize(new THREE.Vector3());R=q.R??Math.max(s.x*h/w,s.y,s.z*.7)*.56}
+  const a=q.a??.35,p=q.p??.15,fov=q.fov??22,cam=new THREE.PerspectiveCamera(fov,w/h,.01,80),d=R/Math.tan(fov/2*Math.PI/180);
+  cam.position.set(c.x+Math.sin(a)*Math.cos(p)*d,c.y+Math.sin(p)*d,c.z+Math.cos(a)*Math.cos(p)*d);cam.lookAt(c);cam.updateMatrixWorld();charLight(cam);U.uCamPos.value.copy(cam.position);
+  const x=(i%cols)*w,y=(rows-1-Math.floor(i/cols))*h;r.setViewport(x,y,w,h);r.setScissor(x,y,w,h);r.render(sc,cam);sc.remove(q.o)});return objs.length};
+window.iconsheet=(objs,w,cols)=>{const rows=Math.ceil(objs.length/cols);r.setSize(w*cols,w*rows);r.setClearColor(0,0);r.setScissorTest(false);r.clear();r.setScissorTest(true);const v=new THREE.Vector3();
+ objs.forEach((q,i)=>{const sc=new THREE.Scene();sc.add(q.o);q.o.updateMatrixWorld(true);const a=q.a??.35,p=q.p??.5,ro=q.roll||0;const dir=new THREE.Vector3(Math.sin(a)*Math.cos(p),Math.sin(p),Math.cos(a)*Math.cos(p));const cam=new THREE.OrthographicCamera(-1,1,1,-1,.01,60);cam.position.copy(dir).multiplyScalar(20);cam.up.set(0,1,0);cam.lookAt(0,0,0);cam.rotateZ(ro);cam.updateMatrixWorld();
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,top=-1e9;const pts=[];q.o.traverse(m=>{if(!m.isMesh||!m.visible)return;const P=m.geometry.attributes.position,I=m.geometry.index,n=I?I.count:P.count,st=1;for(let k=0;k<n;k+=st){v.fromBufferAttribute(P,I?I.getX(k):k);if(q.keep){v.applyMatrix4(m.matrixWorld);if(!q.keep(v))continue;v.applyMatrix4(cam.matrixWorldInverse)}else v.applyMatrix4(m.matrixWorld).applyMatrix4(cam.matrixWorldInverse);x0=Math.min(x0,v.x);x1=Math.max(x1,v.x);y0=Math.min(y0,v.y);y1=Math.max(y1,v.y)}});
+  if(x0>x1){console.log('EMPTY',q.id);return}
+  const cx=(x0+x1)/2,cy=(y0+y1)/2,R=Math.max(x1-x0,y1-y0)/2*(q.m??1.13);cam.left=cx-R;cam.right=cx+R;cam.top=cy+R;cam.bottom=cy-R;cam.updateProjectionMatrix();charLight(cam);U.uCamPos.value.copy(cam.position);
+  const x=(i%cols)*w,y=(rows-1-Math.floor(i/cols))*w;r.setViewport(x,y,w,w);r.setScissor(x,y,w,w);r.render(sc,cam);sc.remove(q.o)});return objs.length};
+window.ready=1</script>

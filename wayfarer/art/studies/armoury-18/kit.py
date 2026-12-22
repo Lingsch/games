@@ -93,7 +93,7 @@ class Model:
                             if hit[0] is not None: h+=c*(1-hit[3]/reach)**.6
                         cache[key]=1-strength*aok*h/max(w,1e-6)
                     ao=cache[key]; val=paint(co,n,tag[p.index].value)
-                    if zone is None: c=np.clip(np.asarray(val)*np.array([ao**.85,ao,ao**.95]),0,1); z=255
+                    if zone is None: c=np.clip(np.asarray(val)*np.array([ao**.85,ao,ao**.95]),0,1); z=getattr(s,'lit',{}).get(ob.name,255)
                     else: b=min(1.98,val*ao); c=np.array([b/2]*3); z=zone
                     col.data[li].color=(*c,1)
                     k=(round(co.x,5),round(co.y,5),round(co.z,5),round(n.x,2),round(n.y,2),round(n.z,2),*[int(round(q*255)) for q in c],z)
@@ -104,7 +104,7 @@ class Model:
     def pack(s):
         P,N,C,Z,I=s.data; lo=P.min(0); sz=P.max(0)-lo
         q=np.round((P-lo)/sz*65535).astype('<u2'); n=np.round(N*127).astype('i1'); 
-        c=np.round(np.where(Z[:,None]==255,np.where(C<=.0031308,C*12.92,1.055*np.maximum(C,1e-9)**(1/2.4)-.055),C)*255)
+        c=np.round(np.where(Z[:,None]>=252,np.where(C<=.0031308,C*12.92,1.055*np.maximum(C,1e-9)**(1/2.4)-.055),C)*255)
         b=lambda a:base64.b64encode(a.tobytes()).decode()
         d=dict(lo=[round(float(x),5) for x in lo],sz=[round(float(x),5) for x in sz],p=b(q),n=b(n),c=b(c.astype('u1')),z=b(Z.astype('u1')),i=b(I.astype('<u2')))
         return d

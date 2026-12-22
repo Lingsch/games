@@ -1,0 +1,5 @@
+const P=await import('/games/wayfarer/js/people.js');const {ITEMS,MOBS}=await import('/games/wayfarer/js/data.js');const Cl=await import('/games/wayfarer/js/clothes.js');
+S.quests=S.quests||{};S.npc=S.npc||{};S.world=S.world||{flags:{}};S.fac=S.fac||{};S.eq=S.eq||{};const ids=('rival terrothy terrothyb kellcaptain gravelord skeleton#2 skeleton#3 skeleton#4 skeleton#5 skelarcher#1 skelarcher#2 risen risen#1 risen#2 risenshield drowned drowned#1 drowned#2 drownedkeeper oldtom tatters sumreader makerclerk listener starveling merrow merrow#1 merrowqueen harronboss mesarider combineguard#1 goldthug').split(' ');const o=[];
+const gl=g=>{const r={};for(const k in g||{})if(g[k])r[k]=k==='offhand'?{type:g[k]}:ITEMS[g[k]]?.look;return r};
+for(const q of ids){const [mk,i]=q.split('#'),sd=+(i||0),d=MOBS[mk];if(!d||d.model[0]!=='human'){console.log('NO',mk);continue}const m=C.buildHuman(C.makeLook(mk+sd,{...d.model[1],...X.wearOf(mk,sd)}),gl(d.model[2]));await wait(()=>!m.suit||m.suit.ready,100);for(let i=0;i<10;i++)C.animate(m,.05,{speed:0});const H=m.height||1.7;o.push({o:m.root,at:[0,.95*H/1.75,0],R:1.12*H/1.75,a:.4,p:.12})}
+return sheet(o,300,420,8)

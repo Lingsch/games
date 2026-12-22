@@ -1,0 +1,5 @@
+const D=await import('/games/wayfarer/js/data.js');const FA=await import('/games/wayfarer/js/foeart.js');for(const f of ['crafts','armory','clothes','farkits','seadungeons','farbeasts'])await import('/games/wayfarer/js/'+f+'.js').catch(()=>{});const TW=await import('/games/wayfarer/js/townwear.js');const {ITEMS:IT}=D;
+S.quests=S.quests||{};S.npc=S.npc||{};S.world=S.world||{flags:{}};S.fac=S.fac||{};await FA.foeAsk();
+const gl=g=>{const r={};for(const k in g||{})if(g[k])r[k]=IT[g[k]]?.look;return r};const o=[],names=[];
+for(const q of window.IDS){const [id,sd,st,T]=Array.isArray(q)?q:[q];const d=D.MOBS[id];const look=C.makeLook('mob_'+id+(sd||0),{...d.model[1],...(X.wearOf?.(id,sd||0)||{})});const m=C.buildHuman(look,gl(d.model[2]));await wait(()=>!m.suit||m.suit.ready,160);for(let i=0;i<(T||20);i++)C.animate(m,.05,{speed:0,...(st||{})});m.root.updateMatrixWorld(true);const h=m.height;o.push({o:m.root,a:window.AN??.45,p:.06,at:[0,h*.5,0],R:h*.62});names.push(id+(m.foe?':'+m.foe.set:'')+(m.suit?'+'+m.suit.ids.length:''))}
+sheet(o,window.MW||210,window.MH||300,window.MC||9);return names.join(' | ')

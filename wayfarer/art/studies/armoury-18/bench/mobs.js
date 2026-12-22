@@ -1,0 +1,6 @@
+const {ITEMS:IT}=await import('/games/wayfarer/js/data.js');const D=await import('/games/wayfarer/js/data.js');for(const f of ['crafts','armory','clothes','farkits','seadungeons'])await import('/games/wayfarer/js/'+f+'.js').catch(()=>{});const TW=await import('/games/wayfarer/js/townwear.js');
+S.quests=S.quests||{};S.npc=S.npc||{};S.world=S.world||{flags:{}};S.fac=S.fac||{};const Cr=await import('/games/wayfarer/js/creatures.js');await import('/games/wayfarer/js/farbeasts.js').catch(()=>{});
+const o=[],names=[];const ids=(window.MIDS||Object.keys(D.MOBS).join(' ')).split(' ');const gl=g=>{const r={};for(const k in g||{})if(g[k])r[k]=IT[g[k]]?.look;return r};
+for(const id of ids){const d=D.MOBS[id];if(!d)continue;const M0=d.model;let m;try{if(M0[0]==='human'){m=C.buildHuman(C.makeLook('mob_'+id,{...M0[1]}),gl(M0[2]));await wait(()=>!m.suit||m.suit.ready,80);for(let i=0;i<10;i++)C.animate(m,.05,{speed:0})}else{m=M0[0]==='spirit'?L.buildBeast('spirit',{col:M0[1]}):L.buildBeast(M0[1],M0[2]||{});for(let i=0;i<10;i++)L.animateBeast(m,.05,{speed:0})}}catch(e){console.log(id,e.message);continue}
+ m.root.updateMatrixWorld(true);o.push({o:m.root,a:.55,p:.14});names.push(id+':'+M0[0]+(M0[1]?.kind?'/'+M0[1].kind:''))}
+const n=sheet(o,window.MW||170,window.MH||185,window.MC||12);return names.map((k,i)=>i+' '+k).join(' | ')

@@ -1,0 +1,6 @@
+const T=(art,a,b,c,d)=>({art,col:a,col2:b,trim:c,orb:d});const o=[];
+const L_=[['c_tunic',0x5a7a4a,0,0xe8d49a],['c_shirt',0x7a4a2a,0,0xb8402a],['c_shirt_apron',0x8a9ab0,0x7a4e30,0],['c_smock',0xb8a888,0,0],['c_dress',0x4a6a9a,0,0xe8d49a],['c_dress_apron',0x8a3a4a,0xf0e6d0,0xe8d49a],['c_kirtle',0x3a6a5a,0xb8864a,0],['c_dress_shawl',0x4a4a5a,0,0x9a5a6a],['c_coat_town',0x3a3a5a,0x8a7a4a,0],['c_robe_plain',0x7a6a9a,0,0xe8d49a],['c_rags',0x7a7058,0x8a5a4a,0x6a6048],['c_gown',0x7a2f5a,0xf0d8e8,0],['c_fine',0x2f5a7a,0,0],['c_sailor',0x2a3a5a,0,0xb8402a]];
+const H=['c_cap_town','c_kerchief','c_hood','c_bonnet',null,null,'c_bonnet','c_kerchief',null,'c_hood',null,null,null,'c_cap_town'],HC=[0x6a5a40,0xb8402a,0x5a6a7a,0xd8c8e0];
+for(let i=0;i<L_.length;i++){const l=L_[i],h=H[i];const g={chest:T(...l),legs:T('c_trousers',[0x4a4438,0x5a4a3a,0x3a4450][i%3]),feet:T(i%2?'c_boots_town':'c_shoes',0x5a3c24)};if(h)g.head=T(h,HC[i%4],0,0xb8402a);if(i===9)g.back=T('c_cloak_plain',0x4a5a7a);
+ const f=forms[[0,0,6,0,0,8,0,0,7,0,10,14,0,4][i]];const m=await mk(f.k,g,{},i%2);await wait(()=>!m.suit||m.suit.ready,160);for(let k=0;k<8;k++)C.animate(m,.05,{speed:0});const n=+f.k.slice(0,2);o.push({o:m.root,at:[0,n>10?.72:n===9?.78:.95,0],R:n>10?.8:n===9?.92:1.12,a:.45,p:.12})}
+return sheet(o,340,500,7)

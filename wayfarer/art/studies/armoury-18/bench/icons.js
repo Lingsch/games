@@ -1,0 +1,17 @@
+const {C,CM,CR,S,X,THREE}=L;const J='/games/wayfarer/js/';const Pl=await import(J+'places.js');const GA=await import(J+'gearart.js');const {ITEMS,SPELLS}=await import(J+'data.js');const {toonMat}=await import(J+'toon.js');
+for(const f of ['crafts','armory','clothes','spellbook'])await import(J+f+'.js');const AA=await import(J+'armorart.js');const {gearMesh}=GA;const Ch=C;
+S.eq=S.eq||{};S.quests=S.quests||{};S.npc={};S.fac={};
+const both=toonMat({char:1,rim:.55,band:.08,soft:.02,side:THREE.DoubleSide});
+const need=IDS;const o=[];const T=[0xcfd8e0,0x6c4b2b,0xd9a441];
+const get=(k,f)=>new Promise(r=>{let d=0;GA.whenGear(k,()=>{d=1;r(true)});setTimeout(()=>{if(!d){console.log('LATE',k);r(false)}},15000)});
+await GA.gearReady;
+const FLAT=/^(m_(hide|wolfpelt|boarhide|deerhide|bearpelt|jagpelt)|x_(plans|writ|giltbill|receipt|map_choir|amaletter|sagaletter|roseletter|tag|admtoken|crowfeather|hollowfeather|plate)|b_(humchart|socks|gilt|rewind|ambrose|chart|kilnmap|tmap_\w+|tally|pearler)|m_(fennick|harrow|brand|gilly|rose|ilse|thorne|maren)|l_\w+|g_(songs|hooks|thread|stones|seeds)|j_amulet\w*|j_(widowwick|keeperlens)|x_(necklace|marshalstar|bonecharm|brincharm|quill)|i_feather|k_(?!whet|armorkit|bandage)\w+|z_key|lockpick)$/;
+for(const id of need){let q=null;const it=(id==='x_tincrown'?ITEMS.a_tincrown:ITEMS[id])||{};
+ if(it.type==='weapon'){if(it.look.art)await get(it.look.art);const g=new THREE.Group();const w=Ch.weaponMesh(it.look,both);g.add(w);const long=['spear','staff'].includes(it.wtype)||/shovel|hoe|broom/.test(it.look.type),mid=it.wtype==='hammer'||it.wtype==='axe';g.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(g),L_=long?.66:9;
+  q={o:g,a:it.wtype==='bow'?Math.PI/2-.12:.28,p:.0,roll:it.wtype==='bow'?.45:.80,keep:long?v=>v.y>b.max.y-L_:null,m:long?1.02:1.10}}
+ else if(it.type==='shield'){if(it.look.art)await get(it.look.art);const g=new THREE.Group();g.add(Ch.shieldMesh(it.look,both));q={o:g,a:.42,p:.12,m:1.12}}
+ else if(it.type==='armor'){const s=await X.suitTest.fetchSuit(it.look.art);if(!s){console.log('NOSUIT',id);continue}const tn=[it.look.col,it.look.col2,it.look.trim,it.look.orb];const g=X.suitTest.layOut(s,it.slot,tn,true);const m=new THREE.Mesh(g,both);const sl=it.slot;q={o:m,a:sl==='back'?Math.PI-.42:sl==='feet'?.75:sl==='head'?.42:.32,p:sl==='feet'?.42:/circlet|crown/.test(id)?.55:sl==='head'?.14:sl==='hands'?.10:.10,m:1.10}}
+ else{const k=it.id?GA.goodsOf(id,it,SPELLS[it.spell]):id;if(k&&(await get(k))){const m=new THREE.Mesh(GA.gearGeometry(k,T),both);q={o:m,a:.42,p:FLAT.test(id)?1.12:/^(j_ring|x_ring|x_cranering|x_mothring|j_deaconring|j_coldtide)/.test(id)?.10:/^(p_|x_bell|x_barrel|wicklamp|x_candle|x_goblet|x_cup|hf_|x_pocketstone|x_star$|i_ectoplasm|x_livingember)/.test(id)?.22:/^(tome|scroll|sb_|b_|x_spellbook|x_ledger|x_redds)/.test(k)?.92:/^d_|^f_/.test(id)?.62:.62};if(/^scroll/.test(k)){q.a=.9}if(/^arrow_/.test(id)){q.a=.0;q.p=1.35;q.roll=.75}if(id==='x_goodrod'||id==='x_stick'||id==='x_throwstick'){q.a=.1;q.p=1.2;q.roll=-.6}if(id==='x_fiddle'){q.a=.6;q.p=1.25}if(id==='x_spyglass'){q.a=.9;q.p=.8}if(id==='x_glider'){q.a=.3;q.p=.35}if(id==='x_picto')q={...q,a:.45,p:.25};if(/^d_|^f_(ale|jam)/.test(id))q.p=.3}
+  else{const m=Pl.itemMesh(id);const g=new THREE.Group();g.add(m);q={o:g,a:.42,p:.6};console.log('PLAIN',id)}}
+ q.id=id;o.push(q)}
+window.iconIds=o.map(q=>q.id);const n=iconsheet(o,256,16);return window.iconIds

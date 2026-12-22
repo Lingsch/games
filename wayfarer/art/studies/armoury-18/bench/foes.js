@@ -1,0 +1,5 @@
+const P=await import('/games/wayfarer/js/people.js');const {ITEMS,MOBS}=await import('/games/wayfarer/js/data.js');const Cl=await import('/games/wayfarer/js/clothes.js');
+S.quests=S.quests||{};S.npc=S.npc||{};S.world=S.world||{flags:{}};S.fac=S.fac||{};S.eq=S.eq||{};const ids=(window.NIDS||'bandit bandit#1 bandit#2 bandit#3 banditbow giltshield sorrel tollguard tollboss pirate pirate#1 pirate#2 piratebow drownedcap hunter poacher cultist chanter deacon bonewright mark traveller mesarider mesarider#1 combineguard goldthug hollowscout cranelistener thornsister moonguard godling ixmelboss').split(' ');const o=[];
+const gl=g=>{const r={};for(const k in g||{})if(g[k])r[k]=k==='offhand'?{type:g[k]}:ITEMS[g[k]]?.look;return r};
+for(const q of ids){const [mk,i]=q.split('#'),sd=+(i||0),d=MOBS[mk];if(!d||d.model[0]!=='human'){console.log('NO',mk);continue}const m=C.buildHuman(C.makeLook(mk+sd,{...d.model[1],...X.wearOf(mk,sd)}),gl(d.model[2]));await wait(()=>!m.suit||m.suit.ready,100);for(let i=0;i<10;i++)C.animate(m,.05,{speed:0});const H=m.height||1.7;o.push({o:m.root,at:[0,.95*H/1.75,0],R:1.12*H/1.75,a:.4,p:.12})}
+return sheet(o,300,420,8)
