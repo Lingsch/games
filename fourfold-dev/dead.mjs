@@ -1,0 +1,5 @@
+// Fourfold dev: takes each skill out of its build and asks whether anything at all changed.  node dead.mjs part parts depth
+import { bench } from './bench.mjs'; import { CLS } from '../fourfold/js/core.js'; import { node } from '../fourfold/js/tree.js';
+const [part = '0', parts = '1', depth = '5'] = process.argv.slice(2), D = +depth, N = 4 ** D; let i = 0, bad = 0; const key = r => [r.s.toFixed(4), Math.round(r.dmg), Math.round(r.heal), r.falls].join();
+for (let q = 0; q < N; q++) for (const cls of CLS) { if (i++ % +parts !== +part) continue; const p = Array.from({ length: D }, (_, k) => q >> 2 * (D - 1 - k) & 3), nd = node(cls, p); let same = true; for (const s of [1, 2, 7]) { const o = { max: 9, hp0: 7, dmg0: 3 }, a = key(bench(cls, p, s, o)), was = nd.code; nd.code = ''; let b; try { b = key(bench(cls, p, s, o)); } finally { nd.code = was; } if (a !== b) { same = false; break; } } if (same) { bad++; console.log('NO EFFECT', cls[0] + p.join(''), nd.n, '::', nd.code); } }
+console.log('checked', i / +parts, 'skills at pick', D, '; no effect:', bad);

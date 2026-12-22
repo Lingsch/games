@@ -1,0 +1,3 @@
+import { bench } from './bench.mjs'; import { RNG } from '../fourfold/js/core.js'; const g = new RNG(4), t0 = performance.now(); let n = 0; const all = [];
+for (const cls of ['fighter', 'rogue', 'mage', 'healer']) for (let i = 0; i < 6; i++) { const p = [i % 4, g.i(4), g.i(4), g.i(4), g.i(4)], S = []; let d = 0, hl = 0, tt = 0; for (let s = 1; s <= 6; s++) { const r = bench(cls, p, s); S.push(r.s); d += r.dmg / r.kd; hl += r.falls; tt += r.t; n++; } const m = S.reduce((a, b) => a + b) / S.length; all.push(m); console.log(cls.padEnd(8), p.join(''), S.map(x => x.toFixed(1)).join(' '), ' mean', m.toFixed(2), 'dmg share', (d / 6).toFixed(2), 'falls', hl, 'sim s', Math.round(tt / 6)); }
+console.log(Math.round((performance.now() - t0) / n), 'ms a test');

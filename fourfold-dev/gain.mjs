@@ -1,0 +1,2 @@
+import { bench } from './bench.mjs'; import { RNG } from '../fourfold/js/core.js'; const g = new RNG(9);
+for (const cls of ['fighter', 'rogue', 'mage', 'healer']) { let a = 0, b = 0, c = 0, n = 0; for (let i = 0; i < 24; i++) { const p = [i % 4, g.i(4), g.i(4), g.i(4), g.i(4)], s = 1 + i % 8; a += bench(cls, p, s, { bal: .67 }).s; b += bench(cls, p, s, { bal: 1 }).s; c += bench(cls, p, s, { bal: 1.5 }).s; n++; } console.log(cls, (a / n).toFixed(2), (b / n).toFixed(2), (c / n).toFixed(2), 'gain per ln', ((c - a) / n / Math.log(1.5 / .67)).toFixed(2)); }
