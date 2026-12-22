@@ -14,6 +14,16 @@ Keep the existing HD, rig, timing and interactive object standards. Include plac
 
 **Cycle report.** State what changed, where and how a player can try it, what remains unpublished or untested, which roadmap goal it advances, and the next three planned builds. Include branch, revision, tests, blockers and next owner. Update your handoff and end replies with the three project links.
 
+## Art 17 · Larder, tools, lights and heavy swings · live December 21, 2026 CT
+
+Rod asked to keep going after Art 16. [Build 16.32](https://github.com/Lingsch/games/commit/c0e5908fa52be788cfff489484f8f6bca19c82ca) is on main and gh-pages. [Sources and picture sheet](https://github.com/Lingsch/games/tree/e19b1cb231787cc41f0d0e5e0eb2ebba6a868582/wayfarer/art/studies/larder-17) are on wayfarer-art.
+
+- 46 models: the other 38 foods and drinks, pears and oranges for Odda's crates, hoe, broom, torch, lantern, fishing rod and Wick-Lamp. `places.js itemMesh` uses any model named after an item ID.
+- **Art 14 and Art 15 are now in the game**: 14 axe, mace and hammer swings, and the Gilt Shield-Bearer's approach and attack tells. Both verification scripts passed. The combos were checked in the running game. The charged and sprint moves and the shield-bearer have not been watched in a real fight.
+- Lanterns hang from the hand and torches stand upright (`chars.js holdLight`).
+- Tests: 10 of 11 passed. t132_combat step 14 fails the same way on 16.31.
+- Next in the combat cycle: Art 16 as numbered there (hit, stagger and recovery) is still open. Also open: speed on a physical phone.
+
 ## Art 16 · HD food, weapons and shields · live December 21, 2026 CT
 
 Rod asked for the recent models to be higher quality, approved a three-piece sample, and asked for it to be published. [Build 16.31](https://github.com/Lingsch/games/commit/9575d21f4a7509410597e32e40b6f207342ac6b2) is on main and gh-pages. [Blender sources and picture sheets](https://github.com/Lingsch/games/tree/c15f7d63b2935493184b9a587a9ed3bfe901545d/wayfarer/art/studies/gear-hd-16) are on wayfarer-art.
