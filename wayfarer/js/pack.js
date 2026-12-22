@@ -5,6 +5,7 @@ import { G, S, X } from './core.js';
 import * as R from './rules.js';
 import { ITEMS, EFFECTS } from './data.js';
 import { icon, itemIcon } from './ui.js';
+import { hasPic } from './pics.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const css = document.createElement('style'); css.textContent = `
@@ -37,7 +38,7 @@ document.head.appendChild(css);
 const XI = { ring: 'M12 8a6 6 0 1 0 .01 0M9 6l3-4 3 4z', amulet: 'M5 3c0 8 3 10 7 12c4-2 7-4 7-12M12 15l-3 4 3 3 3-3z', key: 'M8 8a4 4 0 1 0 .01 0M11 11l9 9M17 17l3-3M14 14l2-2', gem: 'M6 4h12l4 6-10 11L2 10zM2 10h20M9 4l3 6 3-6', ore: 'M4 18l3-9 6-4 7 6-2 8zM9 12l3 2M13 9l2 4', tool: 'M5 19l9-9M14 4a5 5 0 0 0 6 6l-3 1-4-4z', dagger: 'M5 19l3-3M6 15l3 3M8 16l11-12-2 7z', staff: 'M6 20L17 6M15 3a3 3 0 1 0 3 3', coin: 'M12 4a8 8 0 1 0 .01 0M12 8v8M9.5 10h4M10 14h4', star2: 'M12 3l2.6 6 6.4.6-4.8 4.3 1.4 6.3L12 17l-5.6 3.2 1.4-6.3L3 9.6 9.4 9z' };
 const svg = (n, st = '') => XI[n] ? `<svg class="ic" viewBox="0 0 24 24" style="${st}"><path d="${XI[n]}"/></svg>` : icon(n, st);
 const hex = c => '#' + (c >>> 0).toString(16).padStart(6, '0');
-function picOf(id) { const d = ITEMS[id]; if (d.wear) return d.wear === 'ring' ? 'ring' : 'amulet'; if (d.type === 'weapon' && d.wtype === 'dagger') return 'dagger'; if (d.type === 'weapon' && d.wtype === 'staff') return 'staff';
+function picOf(id) { if (hasPic(id)) return '@' + id; const d = ITEMS[id]; if (d.wear) return d.wear === 'ring' ? 'ring' : 'amulet'; if (d.type === 'weapon' && d.wtype === 'dagger') return 'dagger'; if (d.type === 'weapon' && d.wtype === 'staff') return 'staff';
   if (d.type === 'misc') { if (/^k_/.test(id)) return 'key'; if (/^gem_|^r_/.test(id)) return 'gem'; if (/^[og]_/.test(id)) return 'ore'; if (id === 'gold' || id === 'bonecoin') return 'coin'; if (d.use) return 'tool'; } return itemIcon(id); }
 const tint = d => { const c = d.look?.col; if (c == null) return ''; const r = c >> 16 & 255, g = c >> 8 & 255, b = c & 255, l = (r + g + b) / 3; return `color:${l > 200 ? hex(((r * .6) << 16) | ((g * .6) << 8) | (b * .6)) : hex(c)}`; };
 // what kind of thing it is, for the category bar

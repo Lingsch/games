@@ -1,0 +1,39 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1200,
+  900
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 400,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.ADD=(ids)=>{for(const id of ids.split(' ')){try{wf.R.addItem(id,1,true)}catch(e){console.error(id,e)}}};ADD('w_sword_plains w_axe_dead w_staff_sunlance w_bow_sky sh_jungle a_mail_chain a_helm_dead c_robe_dream c_cloak_storm a_boots_jungle a_gaunt_iron p_heal2 p_night p_cure f_pikepie f_stew d_mead i_sunwort i_duskcap m_wolfpelt g_gold o_ember gem_sapphire r_flame k_jail x_fiddle x_glider j_ring_diamond j_amulet_ruby b_law sb_alchemy st_meteor st_callwolf sc_lightning sc_mend b_tmap_vale x_barrel lantern x_wardbook x_props');ADD('p_heal2 p_heal2');wf.R.equip('w_sword_plains',true);wf.R.equip('a_mail_chain',true);wf.R.equip('c_cloak_storm',true);wf.X.picsTest.fetchPics();1",
+   "wait": 6000
+  },
+  {
+   "js": "wf.X.menu('items');1",
+   "wait": 2500,
+   "shot": "t261_pack.png",
+   "expect": "document.querySelectorAll('.pk-tile>.itp').length>=30&&!document.querySelector('#modal svg[data-pic]')"
+  },
+  {
+   "js": "(()=>{const t=[...document.querySelectorAll('.pk-tile')].find(e=>e.title==='Healing Draught');t?.click();const r=document.querySelector('.pick h3>.itp');return [!!t,!!r]})()",
+   "wait": 500,
+   "shot": "t261_item.png",
+   "expect": "!!document.querySelector('.pick h3>.itp')"
+  },
+  {
+   "js": "(()=>{document.querySelector('#modal [data-a=close]').click();const e=wf.G.ents.find(e=>e.key==='odda')||wf.G.ents.find(e=>e.key==='hetta');wf.X.barter(e);return e.key})()",
+   "wait": 900,
+   "shot": "t261_shop.png",
+   "expect": "document.querySelectorAll('#modal .itp').length>=8"
+  },
+  {
+   "js": "document.querySelector('#modal [data-a=close]').click();wf.X.toast('Strong Healing Draught \u00d72','loot');wf.X.toast('Leather Jerkin','loot');wf.X.toast('Nothing by that name','loot');1",
+   "wait": 400,
+   "shot": "t261_toast.png",
+   "expect": "document.querySelectorAll('#toasts .itp').length>=1&&!(window.wfErrors||[]).length"
+  }
+ ]
+}

@@ -6,6 +6,7 @@ import { returnTarget, canReturn, inspectTarget, moveCursor, startMove, rotateMo
 import * as THREE from './three.js';
 import { G, S, X, WIND, clamp, angDiff, fmtTime, dayOf, esc, hourOf } from './core.js';
 import { ITEMS, SKILLS, EFFECTS, SPELLS } from './data.js';
+import { pic, hasPic } from './pics.js';
 import * as R from './rules.js';
 import * as Gm from './game.js';
 import * as C from './combat.js';
@@ -29,9 +30,11 @@ const IC = { sword: 'M4 20l3-3M5 14l5 5M8 16L20 4l-4 1L6 15', axe: 'M6 20L16 6M1
   up: 'M12 20V5M5 12l7-7 7 7', target: 'M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0M10 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0M12 1v4M12 19v4M1 12h4M19 12h4', roll: 'M5 12a7 7 0 1 1 7 7M12 19l-3-3M12 19l-3 3', arrow: 'M4 20L20 4M20 4h-6M20 4v6M4 20l2-6M4 20l6-2',
   cloak: 'M9 4h6l1 3 4 13H4L8 7zM9 4c0 2 1.5 3 3 3s3-1 3-3M12 7v13', legs: 'M7 3h10l1 18h-4.5L12 9l-1.5 12H6zM7 7h10',
   bed: 'M3 18V8M3 14h18v4M21 18v-6a3 3 0 0 0-3-3h-7v5M5 11a2 2 0 1 0 4 0a2 2 0 1 0-4 0', clock: 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 7v5l3 2', person: 'M8 7a4 4 0 1 0 8 0a4 4 0 1 0-8 0M4 21c0-5 3-8 8-8s8 3 8 8' };
-export const icon = (n, style = '') => `<svg class="ic" viewBox="0 0 24 24" style="${style}"><path d="${IC[n] || IC.bag}"/></svg>`;
+// '@id' is the picture of an item (pics.js), with the line-drawn sign for its kind until that is here
+export const icon = (n, style = '') => { if (n?.[0] === '@') { const id = n.slice(1); return pic(id) || `<svg class="ic" data-pic="${id}" viewBox="0 0 24 24" style="${style}"><path d="${IC[signOf(id)] || IC.bag}"/></svg>`; } return `<svg class="ic" viewBox="0 0 24 24" style="${style}"><path d="${IC[n] || IC.bag}"/></svg>`; };
 export const SKILL_IC = { blade: 'sword', axe: 'axe', mace: 'mace', spear: 'spear', archery: 'bow', block: 'shield', heavy: 'helm', light: 'armor', blast: 'flame', touch: 'hand', shaping: 'rune', druid: 'paw', necro: 'skull', lamp: 'sun', illusion: 'eye', binding: 'knot', alter: 'alter', conj: 'conj', myst: 'myst', smith: 'hammer', leather: 'needle', alchemy: 'potion', cooking: 'pot', rune: 'rune', sneak: 'sneak', lock: 'lock', pick: 'hand', speech: 'speech', athletics: 'run', acrobatics: 'jump', forage: 'basket' };
-export function itemIcon(id) { const d = ITEMS[id]; if (!d) return 'bag'; if (d.type === 'weapon') return { dagger: 'sword', sword: 'sword', axe: 'axe', mace: 'mace', hammer: 'hammer', spear: 'spear', staff: 'spear', bow: 'bow' }[d.wtype] || 'sword'; if (d.type === 'shield') return 'shield';
+export const itemIcon = id => hasPic(id) ? '@' + id : signOf(id);
+export function signOf(id) { const d = ITEMS[id]; if (!d) return 'bag'; if (d.type === 'weapon') return { dagger: 'sword', sword: 'sword', axe: 'axe', mace: 'mace', hammer: 'hammer', spear: 'spear', staff: 'spear', bow: 'bow' }[d.wtype] || 'sword'; if (d.type === 'shield') return 'shield';
   if (d.type === 'armor') return d.slot === 'head' ? 'helm' : d.slot === 'feet' ? 'boots' : d.slot === 'hands' ? 'hand' : d.slot === 'back' ? 'cloak' : d.slot === 'legs' ? 'legs' : 'armor'; if (d.type === 'potion') return 'potion'; if (d.type === 'food') return 'food'; if (d.type === 'ingr') return 'leaf'; if (d.type === 'book') return 'book'; if (d.type === 'ammo') return 'arrow';
   if (d.key) return 'key'; if (d.rune) return 'rune'; if (id.startsWith('gem')) return 'gem'; if (id === 'gold' || id === 'bonecoin') return 'coin'; if (id === 'lockpick') return 'pick'; if (d.use === 'torch' || id.startsWith('wick')) return 'lamp'; if (id.startsWith('o_') || id.startsWith('g_')) return 'ore'; return 'bag'; }
 
@@ -61,7 +64,9 @@ export function confirmBox(title, text, yes, fn, no = 'Never mind') { const c = 
 
 // ---------- toasts and bubbles ----------
 const toasts = [];
-X.toast = (text, cls = '', key) => { const box = $('toasts'); if (key) { const o = toasts.find(t => t.key === key); if (o) { o.node.textContent = text; o.t = 3; return; } } const node = el(`<div class="${cls}">${esc(text)}</div>`); node.style.pointerEvents = 'auto'; node.style.cursor = 'pointer'; node.addEventListener('click', ev => { ev.stopPropagation(); const i = toasts.findIndex(t => t.node === node); if (i >= 0) toasts.splice(i, 1); node.remove(); }); box.appendChild(node); toasts.push({ node, t: cls === 'perk' ? 6.5 : cls === 'place' ? 2.6 : 3.4, key }); while (toasts.length > 6) toasts.shift().node.remove(); };
+// what you just picked up, by its name, for the small picture beside it
+let named = null; const idNamed = t => { if (!named || named.n !== Object.keys(ITEMS).length) { named = { n: Object.keys(ITEMS).length, m: new Map() }; for (const id in ITEMS) if (!named.m.has(ITEMS[id].name)) named.m.set(ITEMS[id].name, id); } return named.m.get(String(text1(t))); }, text1 = t => String(t).replace(/ ×\d+$/, '');
+X.toast = (text, cls = '', key) => { const box = $('toasts'); if (key) { const o = toasts.find(t => t.key === key); if (o) { o.node.textContent = text; o.t = 3; return; } } const got = cls === 'loot' && idNamed(text); const node = el(`<div class="${cls}">${(got && pic(got)) || ''}${esc(text)}</div>`); node.style.pointerEvents = 'auto'; node.style.cursor = 'pointer'; node.addEventListener('click', ev => { ev.stopPropagation(); const i = toasts.findIndex(t => t.node === node); if (i >= 0) toasts.splice(i, 1); node.remove(); }); box.appendChild(node); toasts.push({ node, t: cls === 'perk' ? 6.5 : cls === 'place' ? 2.6 : 3.4, key }); while (toasts.length > 6) toasts.shift().node.remove(); };
 // something written to read: a note, a grave, a stone, a scratching on a wall. A page, not a notice in the corner.
 X.say = (title, lines, o = {}) => { const k = card({ title: esc(title || 'Something Written'), cls: 'sm', body: `<div style="background:#f6ecd2;color:#3a2e22;border-radius:6px;padding:14px 16px;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.55;box-shadow:inset 0 0 18px rgba(120,90,40,.18)">${(lines || []).map(l => `<p style="margin:0 0 10px">${esc(l).replace(/\n/g, '<br>')}</p>`).join('')}</div>${o.foot ? `<p class="say" style="margin-top:10px;font-size:13px;opacity:.75">${esc(o.foot)}</p>` : ''}`, foot: '<button data-a="close">Put it down</button>' }); bind(k, {}); open(k, { name: 'read' }); X.sfx?.('page'); return true; };
 const barks = [], _v = new THREE.Vector3();

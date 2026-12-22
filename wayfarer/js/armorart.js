@@ -8,17 +8,14 @@ import { G, S, X } from './core.js';
 import { SUITS } from './suitlist.js';
 import { BODY, measure, scaleTo, fromFit, lift, look, HAIRY, drape } from './armfit.js';
 import { REF } from './armref.js';
+import { M as MATS_ } from './toon.js';
+import { unzip, openPacked } from './packed.js';
+import { HAND } from './armhand.js';
 
 const have = {}, waiting = {}, ARTV = 1;
 export const hasSuit = id => !!id && SUITS.has(id);
 export const suitOn = () => S.opts?.newPeople !== false;
-const unzip = b => typeof DecompressionStream === 'undefined' ? import('./inflate.js').then(m => m.gunzip(new Uint8Array(b))) : new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer().then(x => new Uint8Array(x));
-// the file: a line about the piece, then each column of numbers as differences from the one before
-function open_(b) { const n = b[0] | b[1] << 8 | b[2] << 16 | b[3] << 24, h = JSON.parse(new TextDecoder().decode(b.subarray(4, 4 + n))), { nv, ni } = h; let o = 4 + n;
-  const wide = (len, cols) => { const m = len * cols, out = new Uint16Array(m); for (let c = 0; c < cols; c++) { let v = 0; for (let i = 0; i < len; i++) { v = v + b[o + c * len + i] + (b[o + m + c * len + i] << 8) & 65535; out[i * cols + c] = v; } } o += m * 2; return out; };
-  const thin = (T, len, cols) => { const out = new T(len * cols); for (let c = 0; c < cols; c++) { let v = 0; for (let i = 0; i < len; i++) { v = v + b[o + c * len + i] & 255; out[i * cols + c] = v; } } o += len * cols; return out; };
-  const s = { ...h, q: wide(nv, 3), ix: wide(ni, 1) }; s.n = thin(Int8Array, nv, 3); s.c = thin(Uint8Array, nv, 3); s.z = b.slice(o, o + nv); o += nv; s.g = thin(Uint8Array, nv, 5); return s; }
-function fetchSuit(id) { return waiting[id] || (waiting[id] = (typeof window === 'undefined' ? Promise.reject(Error('no window')) : fetch(new URL('../art/armor/' + id + '.bin?v=' + ARTV, import.meta.url))).then(r => { if (!r.ok) throw Error('armour art ' + r.status); return r.arrayBuffer(); }).then(unzip).then(b => have[id] = open_(b))
+function fetchSuit(id) { return waiting[id] || (waiting[id] = (typeof window === 'undefined' ? Promise.reject(Error('no window')) : fetch(new URL('../art/armor/' + id + '.bin?v=' + ARTV, import.meta.url))).then(r => { if (!r.ok) throw Error('armour art ' + r.status); return r.arrayBuffer(); }).then(unzip).then(b => have[id] = openPacked(b, true))
   .catch(e => { delete waiting[id]; (window.wfArtErrors ||= []).push('armor/' + id + ': ' + (e?.message || e)); return null; })); }
 
 // ---------- one body's measure, kept as long as the body's own points are ----------
@@ -114,4 +111,20 @@ X.dressTick = () => { X.dressLoop = 1; const cam = G.cam?.position; if (!cam) re
 // gloves that are only a colour: the hand keeps its own shape, claws and all
 function dye(g, src, part, hex) { const c = new THREE.Color(hex).toArray(), C = g.attributes.color.array.slice(), l = v => v[0] * .3 + v[1] * .59 + v[2] * .11; let mx = .05; const at = []; for (let i = 0; i < src.J.length; i++) if (partOf(src.names[src.J[i]]) === part) { at.push(i); mx = Math.max(mx, l([C[i * 3], C[i * 3 + 1], C[i * 3 + 2]])); }
   for (const i of at) { const k = .62 + .42 * l([C[i * 3], C[i * 3 + 1], C[i * 3 + 2]]) / mx; for (let q = 0; q < 3; q++) C[i * 3 + q] = Math.min(1, c[q] * k); } g.setAttribute('color', new THREE.BufferAttribute(C, 3)); }
-X.suitTest = { have, sizeOf, suitsOf, SUITS, fetchSuit, FULL, FAR, fitOne, coarse, left: () => todo.length };
+// ---------- put down ----------
+// A piece nobody is wearing: shaped on the body it was made for, then laid out flat (a cloak on its face, so that the back
+// shows), or stood up if it is a hat or a pair of boots
+const LAID = new Map();
+function layOut(s, slot, tints, stand) { const M = scaleTo(REF, structuredClone(REF)); let g = build(null, M, [{ s: { ...s, neck: 0, over: null }, tints, id: '', slot: 'laid' }]); if (slot === 'hands' && (s.dye?.some(d => d[0] === 'hand') || s.hide?.some(h => h[0] === 'hand'))) g = withHands(g, s.dye?.find(d => d[0] === 'hand')?.[1] ?? 0x3f342c); const P = g.attributes.position.array, N = g.attributes.normal.array, flat = !stand && slot !== 'head' && slot !== 'feet', over = slot === 'back' ? -1 : 1, pair = slot === 'hands' ? .105 : slot === 'feet' ? .082 : 0; let mx = 0, n = 0;
+  if (pair) { for (let i = 0; i < P.length; i += 3) if (P[i] > 0) { mx += P[i]; n++; } mx /= n || 1; }
+  const lo = [9, 9, 9], hi = [-9, -9, -9], thin = slot === 'back' ? .30 : .42; for (let i = 0; i < P.length; i += 3) { if (pair) P[i] -= Math.sign(P[i]) * (mx - pair); if (flat) { const y = P[i + 1], z = P[i + 2], a = N[i + 1], b = N[i + 2]; P[i + 1] = z * thin * over; P[i + 2] = -y; N[i + 1] = b * over; N[i + 2] = -a; if (over < 0) { P[i] = -P[i]; N[i] = -N[i]; } } for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], P[i + k]); hi[k] = Math.max(hi[k], P[i + k]); } }
+  for (let i = 0; i < P.length; i += 3) { P[i] -= (lo[0] + hi[0]) / 2; P[i + 1] -= lo[1] - .004; P[i + 2] -= (lo[2] + hi[2]) / 2; } g.computeBoundingSphere(); g.computeBoundingBox(); return g; }
+function withHands(g, col) { const n = HAND.v.length / 3, P = g.attributes.position.array, nv = P.length / 3, m = HAND.i.length, p = new Float32Array((nv + m * 2) * 3), no = new Int8Array((nv + m * 2) * 3), c = new Uint8Array((nv + m * 2) * 3), ix = new Uint32Array(g.index.count + m * 2), rgb = new THREE.Color(col).toArray(); p.set(P); no.set(g.attributes.normal.array); c.set(g.attributes.color.array); ix.set(g.index.array); const a = new THREE.Vector3(), b = new THREE.Vector3(), q = new THREE.Vector3();
+  for (const sd of [1, -1]) for (let t = 0; t < m; t += 3) { const o = nv + (sd > 0 ? 0 : m) + t, k = sd > 0 ? [0, 1, 2] : [0, 2, 1]; for (let j = 0; j < 3; j++) { const v = HAND.i[t + k[j]] * 3; p[(o + j) * 3] = HAND.v[v] / 1000 * sd; p[(o + j) * 3 + 1] = HAND.v[v + 1] / 1000; p[(o + j) * 3 + 2] = HAND.v[v + 2] / 1000; ix[g.index.count + (sd > 0 ? 0 : m) + t + j] = o + j; }
+    a.fromArray(p, (o + 1) * 3); b.fromArray(p, (o + 2) * 3); q.fromArray(p, o * 3); a.sub(q); b.sub(q); a.cross(b).normalize(); for (let j = 0; j < 3; j++) for (let e = 0; e < 3; e++) { no[(o + j) * 3 + e] = a.getComponent(e) * 127; c[(o + j) * 3 + e] = rgb[e] * 255 * (.86 + .14 * a.y); } }
+  g.dispose(); return pack(p, no, c, new Uint8Array((nv + m * 2) * 4), new Uint8Array((nv + m * 2) * 4), ix); }
+X.lyingSuit = (it, plain) => { const id = it.look?.art; if (!hasSuit(id) || !suitOn()) return null; const tints = [it.look.col, it.look.col2, it.look.trim, it.look.orb], key = id + tints.join(), box = new THREE.Group();
+  const show = s => { let g = LAID.get(key); if (!g) { g = layOut(s, it.slot, tints); LAID.set(key, g); if (LAID.size > 40) { const k = LAID.keys().next().value; LAID.get(k).dispose(); LAID.delete(k); } } box.clear(); box.add(new THREE.Mesh(g, MATS_.char)); box.userData.onArt?.(); };
+  if (have[id]) show(have[id]); else { box.add(plain()); fetchSuit(id).then(s => s && show(s)); } return box; };
+
+X.suitTest = { layOut, have, sizeOf, suitsOf, SUITS, fetchSuit, FULL, FAR, fitOne, coarse, left: () => todo.length };

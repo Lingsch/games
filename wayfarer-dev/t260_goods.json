@@ -1,0 +1,100 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1400,
+  900
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 400,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); wf.X.picsTest.fetchPics();window.ADD=(ids)=>{for(const id of ids.split(' ')){try{wf.R.addItem(id,1,true)}catch(e){console.error(id,e)}}};1",
+   "wait": 4000
+  },
+  {
+   "js": "(async()=>{const {ITEMS,SPELLS}=await import('./js/data.js');const {itemMesh}=await import('./js/places.js');const {marketGeometry}=await import('./js/marketArt.js');const P=await import('./js/pics.js');const GA=await import('./js/gearart.js');const {GOODS}=await import('./js/goodslist.js');const T=await import('./js/three.js');const noPic=[],bad=[],plain=[];let n=0;for(const id in ITEMS){n++;if(!P.picKey(id))noPic.push(id);let m;try{m=itemMesh(id)}catch(e){bad.push(id+': '+e.message);continue}const b=new T.Box3().setFromObject(m),z=b.getSize(new T.Vector3());if(!(z.x>0&&z.y>0&&z.x<4&&z.y<4&&z.z<4))bad.push(id+' '+[z.x,z.y,z.z].map(v=>v.toFixed(2)));const it=ITEMS[id];if(['weapon','shield','armor'].includes(it.type)||marketGeometry(id))continue;if(!GOODS.has(GA.goodsOf(id,it,SPELLS[it.spell])))plain.push(id)}window.B1={n,noPic,bad,plain,goods:GOODS.size}})();1",
+   "wait": 25000
+  },
+  {
+   "js": "JSON.stringify(window.B1)",
+   "expect": "B1.n>1300&&B1.noPic.length===0&&B1.bad.length===0&&B1.plain.every(id=>['torch','lantern','x_tincrown','x_broom','x_piglet'].includes(id)||/^[fd]_/.test(id))"
+  },
+  {
+   "js": "(async()=>{const {GOODS}=await import('./js/goodslist.js');const {unzip,openPacked}=await import('./js/packed.js');const bad=[];await Promise.all([...GOODS].map(async id=>{try{const r=await fetch(new URL('./art/gear/g/'+id+'.bin',location.href));const o=openPacked(await unzip(await r.arrayBuffer()));if(!o)bad.push(id)}catch(e){bad.push(id+': '+e.message)}}));window.B2=[GOODS.size,bad]})();1",
+   "wait": 25000
+  },
+  {
+   "js": "JSON.stringify(window.B2)",
+   "expect": "B2[0]>=406&&B2[1].length===0"
+  },
+  {
+   "js": "(()=>{const p=wf.G.player;p.x=0;p.z=30;p.yaw=.5;wf.G.camYaw=.5+Math.PI;wf.step(3);let i=0;for(const id of 'w_sword_plains w_axe_dead w_staff_sunlance w_bow_sky sh_jungle a_mail_chain a_helm_dead c_robe_dream c_cloak_storm a_boots_jungle a_gaunt_iron p_heal2 p_night p_cure f_pikepie f_stew d_mead i_sunwort i_duskcap m_wolfpelt g_gold o_ember gem_sapphire r_flame k_jail x_fiddle x_glider j_ring_diamond j_amulet_ruby b_law sb_alchemy st_meteor st_callwolf sc_lightning sc_mend b_tmap_vale x_barrel lantern x_wardbook x_props'.split(' ')){const a=.5+((i%8)-3.5)*.14,d=2.2+Math.floor(i/8)*.75;wf.Gm.dropItem(id,1,Math.sin(a)*d,30+Math.cos(a)*d,true);i++}for(const e of wf.G.ents)if(e!==p&&Math.hypot(e.x-p.x,e.z-p.z)<9)e.x+=40;wf.G.camPitch=.75;wf.G.camDist=3;wf.step(5);return wf.G.cell.dropObs?.length})()",
+   "wait": 7000
+  },
+  {
+   "js": "(()=>{wf.step(2);const o=wf.G.cell.dropObs||[];return [o.length,o.filter(d=>{let v=0;d.mesh.traverse(m=>{if(m.isMesh)v+=m.geometry.attributes.position.count});return v<90}).map(d=>d.item)]})()",
+   "wait": 400,
+   "shot": "t260_ground.png",
+   "expect": "(()=>{const o=wf.G.cell.dropObs||[];return o.length>=40&&o.every(d=>{let v=0;d.mesh.traverse(m=>{if(m.isMesh)v+=m.geometry.attributes.position.count});return v>=90})})()"
+  },
+  {
+   "js": "(()=>{const o=wf.G.cell.dropObs[11];const n=wf.R.itemCount(o.item);wf.G.focus={ob:o};const p=wf.G.player;p.x=o.x;p.z=o.z-.5;p.yaw=0;wf.step(3);wf.Gm.interact();wf.step(2);return [o.item,n,wf.R.itemCount(o.item),!!o.gone]})()",
+   "expect": "true"
+  },
+  {
+   "js": "wf.Gm.enterCell('in_wallside');wf.step(5);wf.G.cell.id",
+   "wait": 800,
+   "expect": "wf.G.cell.id==='in_wallside'"
+  },
+  {
+   "js": "(()=>{const c=wf.G.cell;window.CI=[];for(const s of (c.chests||new Map()).values()){const l=wf.R.contOf(s.ob);l.length=0;const ids=s.kind==='cupboard'?['f_pikepie','d_mead','p_heal2','i_sunwort','f_cheese','x_wardbook']:s.kind==='drawers'?['j_ring_diamond','b_law','c_cloak_storm','a_gaunt_iron','k_jail','gem_sapphire']:['w_sword_plains','a_helm_dead','p_night','gem_sapphire','r_flame','a_mail_chain'];for(const i of ids)l.push([i,1]);s.open=true;wf.X.refreshChest(s.ob);CI.push(s)}return CI.map(s=>s.kind||'chest')})()",
+   "wait": 6000,
+   "expect": "CI.length>=2"
+  },
+  {
+   "js": "(async()=>{const T=await import('./js/three.js');window.B3=[];for(const s of CI){s.root.updateMatrixWorld(true);const inv=s.root.matrixWorld.clone().invert();for(const h of s.tray.children){const b=new T.Box3();h.traverse(m=>{if(!m.isMesh)return;m.geometry.computeBoundingBox();b.union(m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld.clone().premultiply(inv)))});const z=b.getSize(new T.Vector3());B3.push([s.kind||'chest',z.x.toFixed(2),z.y.toFixed(2),z.z.toFixed(2)])}}})();1",
+   "wait": 3000
+  },
+  {
+   "js": "JSON.stringify(B3)",
+   "expect": "CI.some(s=>s.tray.children.length===6)&&B3.length%6===0&&B3.length>0&&B3.every(r=>+r[1]<.36&&+r[2]<.40&&+r[3]<.30)"
+  },
+  {
+   "js": "window.FRZ=wf.Gm.update;(()=>{const s=CI.find(s=>(s.kind||'chest')==='chest'),p=wf.G.player,y=s.root.rotation.y;p.x=s.ob.x+Math.sin(y)*1.5;p.z=s.ob.z+Math.cos(y)*1.5;p.yaw=y+Math.PI;for(const k of CI)k.open=true;wf.step(30);for(const e of wf.G.ents)if(e.model)e.model.root.visible=false;const g=wf.G.cam;g.position.set(s.ob.x+Math.sin(y)*1.0,1.45,s.ob.z+Math.cos(y)*1.0);g.lookAt(s.ob.x,.35,s.ob.z);g.updateMatrixWorld();wf.Gm.render();document.getElementById('shotimg')?.remove();const cv=[...document.querySelectorAll('canvas')].sort((a,b)=>b.width*b.height-a.width*a.height)[0],im=new Image();im.id='shotimg';im.src=cv.toDataURL('image/jpeg',.92);im.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;z-index:99999';document.body.append(im);return [s.kind||'chest',s.tray.children.length,s.progress]})()",
+   "wait": 500,
+   "shot": "t260_chest.png"
+  },
+  {
+   "js": "window.FRZ=wf.Gm.update;(()=>{const s=CI.find(s=>(s.kind||'chest')==='drawers'),p=wf.G.player,y=s.root.rotation.y;p.x=s.ob.x+Math.sin(y)*1.5;p.z=s.ob.z+Math.cos(y)*1.5;p.yaw=y+Math.PI;for(const k of CI)k.open=true;wf.step(30);for(const e of wf.G.ents)if(e.model)e.model.root.visible=false;const g=wf.G.cam;g.position.set(s.ob.x+Math.sin(y)*1.35,1.35,s.ob.z+Math.cos(y)*1.35);g.lookAt(s.ob.x,.45,s.ob.z);g.updateMatrixWorld();wf.Gm.render();document.getElementById('shotimg')?.remove();const cv=[...document.querySelectorAll('canvas')].sort((a,b)=>b.width*b.height-a.width*a.height)[0],im=new Image();im.id='shotimg';im.src=cv.toDataURL('image/jpeg',.92);im.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;z-index:99999';document.body.append(im);return [s.kind||'chest',s.tray.children.length,s.progress]})()",
+   "wait": 500,
+   "shot": "t260_drawers.png"
+  },
+  {
+   "js": "wf.Gm.enterCell('in_temple');wf.step(5);wf.G.cell.id",
+   "wait": 800,
+   "expect": "wf.G.cell.id==='in_temple'"
+  },
+  {
+   "js": "(()=>{const c=wf.G.cell;window.CI=[];for(const s of (c.chests||new Map()).values()){const l=wf.R.contOf(s.ob);l.length=0;const ids=s.kind==='cupboard'?['f_pikepie','d_mead','p_heal2','i_sunwort','f_cheese','x_wardbook']:s.kind==='drawers'?['j_ring_diamond','b_law','c_cloak_storm','a_gaunt_iron','k_jail','gem_sapphire']:['w_sword_plains','a_helm_dead','p_night','gem_sapphire','r_flame','a_mail_chain'];for(const i of ids)l.push([i,1]);s.open=true;wf.X.refreshChest(s.ob);CI.push(s)}return CI.map(s=>s.kind||'chest')})()",
+   "wait": 6000,
+   "expect": "CI.length>=2"
+  },
+  {
+   "js": "(async()=>{const T=await import('./js/three.js');window.B3=[];for(const s of CI){s.root.updateMatrixWorld(true);const inv=s.root.matrixWorld.clone().invert();for(const h of s.tray.children){const b=new T.Box3();h.traverse(m=>{if(!m.isMesh)return;m.geometry.computeBoundingBox();b.union(m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld.clone().premultiply(inv)))});const z=b.getSize(new T.Vector3());B3.push([s.kind||'chest',z.x.toFixed(2),z.y.toFixed(2),z.z.toFixed(2)])}}})();1",
+   "wait": 3000
+  },
+  {
+   "js": "JSON.stringify(B3)",
+   "expect": "CI.some(s=>s.tray.children.length===6)&&B3.length%6===0&&B3.length>0&&B3.every(r=>+r[1]<.36&&+r[2]<.40&&+r[3]<.30)"
+  },
+  {
+   "js": "window.FRZ=wf.Gm.update;(()=>{const s=CI.find(s=>(s.kind||'chest')==='cupboard'),p=wf.G.player,y=s.root.rotation.y;p.x=s.ob.x+Math.sin(y)*1.5;p.z=s.ob.z+Math.cos(y)*1.5;p.yaw=y+Math.PI;for(const k of CI)k.open=true;wf.step(30);for(const e of wf.G.ents)if(e.model)e.model.root.visible=false;const g=wf.G.cam;g.position.set(s.ob.x+Math.sin(y)*1.9,1.3,s.ob.z+Math.cos(y)*1.9);g.lookAt(s.ob.x,.9,s.ob.z);g.updateMatrixWorld();wf.Gm.render();document.getElementById('shotimg')?.remove();const cv=[...document.querySelectorAll('canvas')].sort((a,b)=>b.width*b.height-a.width*a.height)[0],im=new Image();im.id='shotimg';im.src=cv.toDataURL('image/jpeg',.92);im.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;z-index:99999';document.body.append(im);return [s.kind||'chest',s.tray.children.length,s.progress]})()",
+   "wait": 500,
+   "shot": "t260_cupboard.png"
+  },
+  {
+   "js": "document.getElementById('shotimg')?.remove();JSON.stringify([(window.wfErrors||[]).slice(0,4),wf.X.picsTest.sheets.map(s=>s&&s.ok)])",
+   "expect": "!(window.wfErrors||[]).length&&wf.X.picsTest.sheets.length===4&&wf.X.picsTest.sheets.every(s=>s.ok)"
+  }
+ ]
+}

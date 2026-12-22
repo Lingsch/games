@@ -48,20 +48,27 @@ export function fillChest(s,list) {
   s.tray.clear(); s.rows.clear();
   const live=list.filter(a=>a[1]>0);
   for (const [i,row] of live.slice(0,6).entries()) {
-    const m=s.itemMesh(row[0]), bounds=new T.Box3().setFromObject(m);
-    const size=bounds.getSize(new T.Vector3()), center=bounds.getCenter(new T.Vector3());
+    const m=s.itemMesh(row[0]), holder=new T.Group();
     const drawer=s.kind==='drawers', cabinet=s.kind==='cupboard';
-    const scale=Math.min((drawer?.33:cabinet?.27:.22)/size.x,(drawer?.077:cabinet?.24:.18)/size.z,(cabinet?.37:.123)/size.y,1.4);
-    if (!Number.isFinite(scale)) continue;
-    const holder=new T.Group();
-    holder.add(m); holder.scale.setScalar(scale);
-    holder.position.set((i%3-1)*.265-center.x*scale,.302-bounds.min.y*scale,
-      (i<3?-.106:.106)-center.z*scale);
-    if (s.kind) holder.position.set((drawer?(i%2-.5)*.40:(i%3-1)*.31)-center.x*scale,
-      (drawer?.125+Math.floor(i/2)*.26:.145+Math.floor(i/3)*.76)-bounds.min.y*scale,
-      (drawer?.15:.025)-center.z*scale);
+    // Fit it to its place: once now, and again if a better model of it arrives.
+    const seat=()=>{
+      holder.remove(m); m.updateMatrixWorld(true);
+      const bounds=new T.Box3().setFromObject(m), size=bounds.getSize(new T.Vector3()), center=bounds.getCenter(new T.Vector3());
+      holder.add(m);
+      const scale=Math.min((drawer?.33:cabinet?.27:.22)/size.x,(drawer?.077:cabinet?.24:.18)/size.z,(cabinet?.37:.123)/size.y,1.4);
+      if (!Number.isFinite(scale)) return false;
+      holder.scale.setScalar(scale);
+      holder.position.set((i%3-1)*.265-center.x*scale,.302-bounds.min.y*scale,
+        (i<3?-.106:.106)-center.z*scale);
+      if (s.kind) holder.position.set((drawer?(i%2-.5)*.40:(i%3-1)*.31)-center.x*scale,
+        (drawer?.125+Math.floor(i/2)*.26:.145+Math.floor(i/3)*.76)-bounds.min.y*scale,
+        (drawer?.15:.025)-center.z*scale);
+      m.traverse(o=>{if(o.isMesh)s.rows.set(o,target);});
+      return true;
+    };
     const target={kind:'contents',name:s.ob.name,source:m,container:s.ob,row,x:s.ob.x,z:s.ob.z,r:s.ob.r};
-    m.traverse(o=>{if(o.isMesh)s.rows.set(o,target);});
+    if (!seat()) continue;
+    m.userData.onArt=()=>{ if(holder.parent){const out=holder.position.z-holder.userData.originZ;seat();holder.userData.originZ=holder.position.z;holder.position.z+=out;} };
     holder.userData.originZ=holder.position.z;
     s.tray.add(holder);
   }

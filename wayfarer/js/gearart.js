@@ -1,9 +1,11 @@
 // The HD food, weapons and shields, modelled in Blender (sources: wayfarer-art, art/studies/gear-hd-16 and armoury-18).
-// Two packed files, fetched alongside the title. Everything in gearlist.js has a file of its own in art/gear/x, fetched
-// the first time anyone asks for it. Until they land, or if they never do, callers keep their simple shapes.
+// Two packed files, fetched alongside the title. Everything in gearlist.js has a file of its own in art/gear/x, and every
+// small object in goodslist.js one in art/gear/g, fetched the first time anyone asks for it. Until they land, or if they never do, callers keep their simple shapes.
 // Each corner carries a zone: 0 metal or shield face, 1 grip or rim, 2 trim, 3 stone take the item's own colours; 255 is painted as modelled.
 import * as THREE from './three.js';
 import { GEARX } from './gearlist.js';
+import { GOODS } from './goodslist.js';
+import { unzip, openPacked } from './packed.js';
 
 const head = {}, waiting = [], cache = new Map(); let settled = false;
 const asked = new Set(), ARTV = 1;
@@ -15,18 +17,22 @@ const load = f => (typeof window === 'undefined' ? Promise.reject(Error('no wind
 // Each waiting call names the model it wants, and runs when the file holding it lands.
 function flush() { for (let i = waiting.length - 1; i >= 0; i--) if (head[waiting[i][0]]) { const [, f] = waiting.splice(i, 1)[0]; try { f(); } catch (e) { console.warn('gear art', e); } } }
 // Weapons and everyday goods first, then the rest of the larder and the tools.
-export const gearReady = load('gear.bin?v=2').then(a => load('larder.bin?v=1').then(b => { settled = true; for (let i = waiting.length - 1; i >= 0; i--) if (!GEARX.has(waiting[i][0])) waiting.splice(i, 1); return a && b; }));
+export const gearReady = load('gear.bin?v=2').then(a => load('larder.bin?v=1').then(b => { settled = true; for (let i = waiting.length - 1; i >= 0; i--) if (!own(waiting[i][0])) waiting.splice(i, 1); return a && b; }));
+const own = id => GEARX.has(id) || GOODS.has(id);
 export const hasGear = id => !!head[id];
-export const whenGear = (id, f) => { if (head[id]) f(); else if (GEARX.has(id)) { waiting.push([id, f]); ask(id); } else if (!settled) waiting.push([id, f]); };
+// the model an item is drawn with: its own, or for a spell the book or scroll of its school and rank
+const ALSO = { wicklamp: 'wicklamp0', x_broom: 'broom', x_tincrown: '' };
+export const goodsOf = (id, it, sp) => GOODS.has(id) ? id : id in ALSO ? ALSO[id] : sp && (it.type === 'scroll' || it.type === 'book') ? `${it.type === 'scroll' ? 'scroll' : 'tome'}_${sp.sch}_${sp.tier}` : it?.key && !GEARX.has(id) ? 'z_key' : id;
+export const whenGear = (id, f) => { if (head[id]) f(); else if (own(id)) { waiting.push([id, f]); ask(id); } else if (!settled) waiting.push([id, f]); };
 // one design at a time; a file that will not come is let go, and asked for again another day
-function ask(id) { if (asked.has(id)) return; asked.add(id); load('x/' + id + '.bin?v=' + ARTV).then(ok => { if (ok) return; asked.delete(id); for (let i = waiting.length - 1; i >= 0; i--) if (waiting[i][0] === id) waiting.splice(i, 1); }); }
+function ask(id) { if (asked.has(id)) return; asked.add(id); (GOODS.has(id) ? loadGood(id) : load('x/' + id + '.bin?v=' + ARTV)).then(ok => { if (ok) return; asked.delete(id); for (let i = waiting.length - 1; i >= 0; i--) if (waiting[i][0] === id) waiting.splice(i, 1); }); }
+const loadGood = id => fetch(new URL('../art/gear/g/' + id + '.bin?v=' + ARTV, import.meta.url)).then(r => { if (!r.ok) throw Error('goods art ' + r.status); return r.arrayBuffer(); }).then(unzip).then(b => { head[id] = { s: openPacked(b) }; flush(); return true; }).catch(() => false);
 const RUST = 0x8a6a52;
 
 export function gearGeometry(id, tints = []) {
   const at = head[id]; if (!at) return null;
   const key = id + ':' + tints.join(), hit = cache.get(key); if (hit) return hit;
-  const { d, buf, base } = at, [lo, sz, nv, ni, off] = d, o = base + off, q = new Uint16Array(buf, o, nv * 3), ix = new Uint16Array(buf, o + nv * 6, ni);
-  const o2 = o + nv * 6 + ni * 2, n8 = new Int8Array(buf, o2, nv * 3), c8 = new Uint8Array(buf, o2 + nv * 3, nv * 3), z = new Uint8Array(buf, o2 + nv * 6, nv);
+  let lo, sz, nv, q, ix, n8, c8, z; if (at.s) ({ lo, sz, nv, q, ix, n: n8, c: c8, z } = at.s); else { const { d, buf, base } = at, o = base + d[4], o2 = o + d[2] * 6 + d[3] * 2; [lo, sz, nv] = d; q = new Uint16Array(buf, o, nv * 3); ix = new Uint16Array(buf, o + nv * 6, d[3]); n8 = new Int8Array(buf, o2, nv * 3); c8 = new Uint8Array(buf, o2 + nv * 3, nv * 3); z = new Uint8Array(buf, o2 + nv * 6, nv); }
   const P = new Float32Array(nv * 3), C = new Float32Array(nv * 3), col = tints.map(h => new THREE.Color(h).toArray()), rusty = tints[0] === RUST;
   for (let i = 0; i < nv; i++) { const a = i * 3, t = z[i] < 255 ? col[z[i]] || [1, 1, 1] : null;
     for (let k = 0; k < 3; k++) P[a + k] = lo[k] + q[a + k] / 65535 * sz[k];

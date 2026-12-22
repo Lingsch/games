@@ -1,5 +1,5 @@
 import {marketGeometry} from './marketArt.js';
-import {gearGeometry,whenGear} from './gearart.js';
+import {gearGeometry,whenGear,goodsOf} from './gearart.js';
 import { buildChest, buildCabinet } from './chests.js';
 import {frontage,lanes} from "./townplans.js";
 import { plinth } from './relief.js';
@@ -14,7 +14,7 @@ import { M, toonMat } from './toon.js';
 import { TILE } from './atlas.js';
 import { hgt, flat, paintGround, clears, CGrid, ROADS, BRIDGE, addPlant, PR, WH, plantMesh, roadDist, LAKE, slopeAt, landOf } from './world.js';
 import { KITS, KITLAND } from './kits.js';
-import { ITEMS } from './data.js';
+import { ITEMS, SPELLS } from './data.js';
 import { weaponMesh, shieldMesh } from './chars.js';
 import { buildBeast } from './creatures.js';
 
@@ -172,10 +172,11 @@ export function buriedChest() { const gb = new GB();
 // Loose goods: the HD model where there is one, standing on the shelf or ground. The simple shape waits in its place.
 const LYING = { torch: [Math.PI / 2, .05], lantern: [0, .335] };
 export function itemMesh(id) {
-  const key = ITEMS[id] && ITEMS[id].type !== 'weapon' ? id : '', lay = LYING[id];
+  const it = id === 'x_tincrown' ? ITEMS.a_tincrown : ITEMS[id], worn = it?.type === 'armor' && it.look?.art; if (worn) { const m = X.lyingSuit?.(it, () => plainItem(id)); if (m) return m; }
+  const key = it && it.type !== 'weapon' ? goodsOf(id, it, SPELLS[it.spell]) : '', lay = LYING[id];
   const set = m => { if (!lay) return m; const g = new THREE.Group(); m.rotation.z = lay[0]; m.position.y = lay[1]; g.add(m); return g; };
   const hd = key && gearGeometry(key, TOOL); if (hd) return set(new THREE.Mesh(hd, M.char));
-  const m = plainItem(id); if (key && m.isMesh) whenGear(key, () => { m.geometry = gearGeometry(key, TOOL); if (lay) { m.rotation.z = lay[0]; m.position.y += lay[1]; } }); return m;
+  const m = plainItem(id); if (key && m.isMesh) whenGear(key, () => { m.geometry = gearGeometry(key, TOOL); if (lay) { m.rotation.z = lay[0]; m.position.y += lay[1]; } m.userData.onArt?.(); }); return m;
 }
 const TOOL = [0xcfd8e0, 0x6c4b2b, 0xd9a441];
 function plainItem(id) {
@@ -213,7 +214,7 @@ function plainItem(id) {
   else if (id === 'x_snare') { gb.torus(.2, .025, 4, 10, { p: [0, .03, 0], r: [Math.PI / 2, 0, 0], col: 0x4a4a52 }); gb.cyl(.07, .07, .025, 6, { p: [0, .02, 0], col: 0x6a6a72 }); for (let i = 0; i < 8; i++) { const a = i * .785; gb.cone(.02, .07, 3, { p: [Math.cos(a) * .2, .07, Math.sin(a) * .2], col: 0x3a3a42 }); } }      // jaws up
   else if (id === 'x_flour') { P.sack(gb); gb.box(.2, .02, .16, { p: [0, .5, .2], r: [.5, 0, 0], col: 0x7a5a36 }); }      // a sack looks like a sack
   else if (id === 'f_bun') gb.sph(.1, 7, 5, { p: [0, .075, 0], s: [1, .78, 1], col: [0xc8843c, 0xf2c878] });
-  else if (it.type === 'potion') { const c = it.fx[0][0] === 'heal' ? 0xe8504a : it.fx[0][0] === 'mana' ? 0x4a9ae8 : it.fx[0][0] === 'stam' ? 0x5ac85a : 0xb48cff; gb.sph(.08, 7, 6, { p: [0, .08, 0], col: c }); gb.cyl(.03, .03, .08, 5, { p: [0, .18, 0], col: 0xe8e0d0 }); gb.cyl(.035, .035, .03, 5, { p: [0, .23, 0], col: 0x8a5a2a }); }
+  else if (it.type === 'potion') { const k = it.fx?.[0]?.[0], c = k === 'heal' ? 0xe8504a : k === 'mana' ? 0x4a9ae8 : k === 'stam' ? 0x5ac85a : 0xb48cff; gb.sph(.08, 7, 6, { p: [0, .08, 0], col: c }); gb.cyl(.03, .03, .08, 5, { p: [0, .18, 0], col: 0xe8e0d0 }); gb.cyl(.035, .035, .03, 5, { p: [0, .23, 0], col: 0x8a5a2a }); }
   else if (it.type === 'book') { const c = [0xb8483a, 0x3a62a8, 0x3f8f52, 0x7a4fa0, 0xd9a441][strSeed(id) % 5]; gb.box(.26, .06, .34, { p: [0, .03, 0], col: c }); gb.box(.24, .045, .32, { p: [.012, .03, 0], col: 0xf2e8cc }); gb.box(.26, .012, .34, { p: [0, .064, 0], col: c }); }
   else if (it.type === 'food') { if (id === 'f_bread') gb.sph(.12, 7, 5, { p: [0, .07, 0], s: [1.6, .7, 1], col: [0xc88a4a, 0xe8b46c] }); else if (id === 'f_cheese') gb.cyl(.13, .13, .09, 8, { p: [0, .045, 0], col: 0xf0c040 }); else if ((id === 'f_apple' || id === 'f_harryapple')) gb.sph(.07, 7, 6, { p: [0, .07, 0], col: 0xd83a30 });
     else if (id === 'f_ale') { gb.cyl(.07, .07, .16, 7, { p: [0, .08, 0], col: 0x9a6a3c }); gb.torus(.05, .012, 4, 6, { p: [.09, .09, 0], col: 0x6a4428 }); } else if (id === 'f_jam') { gb.cyl(.07, .07, .13, 7, { p: [0, .065, 0], col: 0xb82a4a }); gb.cyl(.075, .075, .03, 7, { p: [0, .14, 0], col: 0xf0e8d8 }); }
