@@ -1,9 +1,12 @@
-// The HD food, weapons and shields, modelled in Blender (sources: wayfarer-art, art/studies/gear-hd-16).
-// Two packed files, fetched alongside the title. Until they land, or if they never do, callers keep their simple shapes.
+// The HD food, weapons and shields, modelled in Blender (sources: wayfarer-art, art/studies/gear-hd-16 and armoury-18).
+// Two packed files, fetched alongside the title. Everything in gearlist.js has a file of its own in art/gear/x, fetched
+// the first time anyone asks for it. Until they land, or if they never do, callers keep their simple shapes.
 // Each corner carries a zone: 0 metal or shield face, 1 grip or rim, 2 trim, 3 stone take the item's own colours; 255 is painted as modelled.
 import * as THREE from './three.js';
+import { GEARX } from './gearlist.js';
 
 const head = {}, waiting = [], cache = new Map(); let settled = false;
+const asked = new Set(), ARTV = 1;
 const load = f => (typeof window === 'undefined' ? Promise.reject(Error('no window')) : fetch(new URL('../art/gear/' + f, import.meta.url)))
   .then(r => { if (!r.ok) throw Error('gear art ' + r.status); return r.arrayBuffer(); })
   .then(b => { const n = new DataView(b).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n)));
@@ -12,9 +15,11 @@ const load = f => (typeof window === 'undefined' ? Promise.reject(Error('no wind
 // Each waiting call names the model it wants, and runs when the file holding it lands.
 function flush() { for (let i = waiting.length - 1; i >= 0; i--) if (head[waiting[i][0]]) { const [, f] = waiting.splice(i, 1)[0]; try { f(); } catch (e) { console.warn('gear art', e); } } }
 // Weapons and everyday goods first, then the rest of the larder and the tools.
-export const gearReady = load('gear.bin?v=2').then(a => load('larder.bin?v=1').then(b => { settled = true; waiting.length = 0; return a && b; }));
+export const gearReady = load('gear.bin?v=2').then(a => load('larder.bin?v=1').then(b => { settled = true; for (let i = waiting.length - 1; i >= 0; i--) if (!GEARX.has(waiting[i][0])) waiting.splice(i, 1); return a && b; }));
 export const hasGear = id => !!head[id];
-export const whenGear = (id, f) => { if (head[id]) f(); else if (!settled) waiting.push([id, f]); };
+export const whenGear = (id, f) => { if (head[id]) f(); else if (GEARX.has(id)) { waiting.push([id, f]); ask(id); } else if (!settled) waiting.push([id, f]); };
+// one design at a time; a file that will not come is let go, and asked for again another day
+function ask(id) { if (asked.has(id)) return; asked.add(id); load('x/' + id + '.bin?v=' + ARTV).then(ok => { if (ok) return; asked.delete(id); for (let i = waiting.length - 1; i >= 0; i--) if (waiting[i][0] === id) waiting.splice(i, 1); }); }
 const RUST = 0x8a6a52;
 
 export function gearGeometry(id, tints = []) {

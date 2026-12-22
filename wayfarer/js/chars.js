@@ -1,5 +1,5 @@
 import { poseGiltGuard } from './gilt-guard.js';
-import { gearMesh } from './gearart.js';
+import { gearMesh, gearGeometry } from './gearart.js';
 import {posture} from './trades.js';
 import {express} from './creation.js';
 // Wayfarer: people. Big heads, big painted eyes, simple tapered limbs, mitten hands: every person is built from a
@@ -53,7 +53,8 @@ function headShape(L) {
 const GEARED = new Set(['sword', 'dagger', 'axe', 'mace', 'hammer', 'spear', 'staff', 'bow', 'pick', 'shovel', 'hoe', 'broom', 'torch', 'lantern', 'rod']);
 export function weaponMesh(w, mat) {
   if (!GEARED.has(w.type)) return plainWeapon(w, mat);
-  return gearMesh(w.art || w.type, [w.col ?? 0xcfd8e0, w.col2 ?? 0x6c4b2b, w.trim ?? 0xd9a441, w.orb ?? 0x7fe0ff], mat, () => plainWeapon(w, mat));
+  const t = [w.col ?? 0xcfd8e0, w.col2 ?? 0x6c4b2b, w.trim ?? 0xd9a441, w.orb ?? 0x7fe0ff];
+  return gearMesh(w.art || w.type, t, mat, () => { const g = w.art && gearGeometry(w.type, t); return g ? new THREE.Mesh(g, mat) : plainWeapon(w, mat); });      // while a design of its own is on the way, the ordinary one does
 }
 function plainWeapon(w, mat) {
   const gb = new GB(), mc = w.col ?? 0xcfd8e0, gc = w.col2 ?? 0x6c4b2b, gold = w.trim ?? 0xd9a441;
@@ -103,7 +104,11 @@ function plainWeapon(w, mat) {
   }
   return gb.mesh(mat, true);
 }
-export function shieldMesh(s, mat) { return gearMesh(s.art || (s.type === 'kite' ? 'sh_kite' : 'sh_round'), [s.col ?? 0x8a5a2a, s.rim ?? 0xb9c2ca], mat, () => plainShield(s, mat)); }
+const bigHead = m => m.big ?? (m.big = /grael|troll|treant|mushroom|deepforge/.test((m.L?.creation?.form || '') + (m.L?.people || '')));
+export function shieldMesh(s, mat) {
+  const base = s.type === 'kite' ? 'sh_kite' : 'sh_round', t = [s.col ?? 0x8a5a2a, s.rim ?? 0xb9c2ca];
+  return gearMesh(s.art || base, t, mat, () => { const g = s.art && gearGeometry(base, t); return g ? new THREE.Mesh(g, mat) : plainShield(s, mat); });
+}
 function plainShield(s, mat) {
   const gb = new GB(), c = s.col ?? 0x8a5a2a, rim = s.rim ?? 0xb9c2ca;
   if (s.type === 'kite') { gb.poly([[-.22, .28, 0], [.22, .28, 0], [.24, 0, 0], [0, -.42, 0], [-.24, 0, 0]], { col: [shade(c, .8), c], ds: 1 }); gb.box(.05, .6, .03, { p: [0, -.02, .012], col: rim }); gb.box(.4, .05, .03, { p: [0, .12, .012], col: rim }); }
@@ -498,7 +503,7 @@ export function animate(m, dt, st) {
   if (m.floaty) by += .25 + Math.sin(p.t * 2) * .08;
   // a long-hafted weapon takes both hands: the left arm follows the right onto the shaft (not while it is sheathed, or a bow)
   const twoH = m.mounts?.weapon && m.mounts.weapon.parent === B.wR && TWOH[m.gear?.weapon?.type] && !(m.gear.weapon.type==='spear' && (m.gear.shield||m.gear.offhand)) && !st.swim && !st.ride && !st.sleep && !st.sit && !st.dead && !st.work && !st.push && st.act?.name !== 'roll' && st.act?.name !== 'cast' && st.act?.name !== 'castSelf' && st.act?.name !== 'pickup';
-  if (twoH && !st.act) { const a = T.armR || [-.3, 0, 0], f = T.foreR || [-.3, 0, 0]; T.armR = [Math.min(a[0], -.5), a[1], .22]; T.foreR = [Math.min(f[0], -1.05), f[1], f[2]]; T.wR = [Math.PI * .34, 0, -.62]; }
+  if (twoH && !st.act) { const a = T.armR || [-.3, 0, 0], f = T.foreR || [-.3, 0, 0]; T.armR = [Math.min(a[0], -.5), a[1], .22]; T.foreR = [Math.min(f[0], -1.05), f[1], f[2]]; T.wR = bigHead(m) ? [Math.PI * .47, 0, -.78] : [Math.PI * .34, 0, -.62]; }      // broad heads: the haft leans out past the ear, not through it
   if (twoH && st.block) { T.armR = [-1.1, 0, .1]; T.foreR = [-1.0, 0, 0]; T.wR = [Math.PI * .2, 0, -1.3]; }      // the shaft held level across the chest
   // Lead with opposite edges on the cut and return cut. Keep thrusts point first.
   if(B.wR && st.act && T.wR && !st.block){

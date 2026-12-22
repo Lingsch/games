@@ -2950,6 +2950,225 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `archery·c89e58`: You pull ${n === 1 ? 'an arrow' : n + ' arrows'} out of the straw.
 - `archery·203c74`: Six arrows, from the peg.
 
+### armorart.js (1 lines)
+- `armorart·613dc3`: s measure, kept as long as the body
+
+### armory.js (214 lines)
+- `armory·b6243b`: Jawbone Sword
+- `armory·0f3b1d`: Cut from the jaw of a whale, with a core of clear ice that has not melted. The Marches bury their dead with these.
+- `armory·d53a66`: Icicle Dagger
+- `armory·ca1892`: Old glacier ice bound in bone and fur. It is cold in the hand and colder in a wound.
+- `armory·b6afe8`: A long-bearded axe from the ice roads, made to hook the top of a shield and pull.
+- `armory·13f177`: Narwhal Spear
+- `armory·09abb0`: One whole tusk on an ash shaft. The hunter cut a notch for each winter he came home.
+- `armory·637915`: Mammoth-Tooth Maul
+- `armory·8d0898`: A single grinding tooth, banded with iron. The herds that grew such teeth are gone.
+- `armory·b5a356`: Two antlers from the same stag, steamed, bent and bound at the grip.
+- `armory·e000fd`: Whale-Rib Shield
+- `armory·0026db`: Sealskin over ribs, with ice set in the boss. It is lighter than oak and does not split.
+- `armory·273d27`: Boarding Cutlass
+- `armory·1cd6fa`: Short enough for a crowded deck. The guard is a ship's wheel, cut down.
+- `armory·be0311`: Boarding Axe
+- `armory·7595c9`: One side for rigging, one side for men. There is a loop for the wrist, because decks are wet.
+- `armory·a1ee9c`: Barbed iron and forty feet of line. It was never meant to come back out.
+- `armory·93a39b`: A small anchor with the shank rebound for two hands. The barnacles are still on it.
+- `armory·a6bd2c`: Hull-Plank Shield
+- `armory·5e3b57`: Seven planks from the side of a ship, and the port-light that was set in them.
+- `armory·79e487`: Shark-Tooth Knife
+- `armory·abc999`: Seven teeth lashed into driftwood. It does not cut cleanly and is not supposed to.
+- `armory·664b6d`: Shark-Tooth Club
+- `armory·2c6acc`: A war club edged with teeth. Each family carves its own line of waves down the face.
+- `armory·8c3f9f`: Ancestor Paddle
+- `armory·4e361a`: A steering paddle, carved with the face of the first of the family to use it.
+- `armory·2a20d2`: A great shell on a sea-worn pole. Held to the ear it gives the sound of one particular beach.
+- `armory·8a41c5`: Driftwood Bow
+- `armory·2b9c0e`: Salt-hard wood strung with gut. The curve is the one the sea gave it.
+- `armory·e2b683`: Turtle-Shell Shield
+- `armory·a81663`: The shell of a turtle that died of age. Its people asked first.
+- `armory·b23770`: Long, light and curved to leave a body as easily as it enters. Made to be used at a gallop.
+- `armory·6bddc2`: Banner Lance
+- `armory·04138f`: A lance with its clan's colours under the point, so the dead know who came.
+- `armory·f04784`: A bronze-shod hoof on a haft. It is cast from the first horse a rider loses.
+- `armory·2c00d1`: Short and bent back on itself twice over, for shooting from the saddle in any direction.
+- `armory·26dd17`: Horsehide over willow, laced while wet. It turns a blade and weighs almost nothing.
+- `armory·00772c`: Dune Scimitar
+- `armory·2ec82a`: Broad at the end where the weight does the work. The stones along the spine are river turquoise.
+- `armory·9fcc3b`: Court Dagger
+- `armory·616da1`: Worn in the front of the belt at the Sand Courts. Drawing it is an answer in law.
+- `armory·bd5448`: Carried by the guards of the sun temples. The disc is polished every dawn.
+- `armory·db7dc6`: Temple sandstone, with the open eye cut on both faces. Used to break the seals on tombs.
+- `armory·c3a2e2`: Gold and black wood. The cobra is the mark of the physicians of the Sand Courts.
+- `armory·e122f9`: Oryx-Horn Bow
+- `armory·60c649`: Two horns joined by a gold grip. It is stiff, and it is accurate.
+- `armory·3b34e9`: Sun-Court Shield
+- `armory·5c3d0f`: Enamel and gilt over bronze. In a line of forty they are meant to blind.
+- `armory·524f4f`: Canyon Knife
+- `armory·036953`: A heavy clipped blade on a stag-horn grip. On the Frontier it is a tool first.
+- `armory·2b2a88`: Mesa Hatchet
+- `armory·6b5d63`: Pipe-steel on hickory, with beads for each season on the trail.
+- `armory·fb9df0`: A cured and hardened cactus with the needles left on. The first outcasts had nothing else.
+- `armory·03fc50`: A powder cask filled with lead shot and bound twice. The old powder-mark still shows on the side.
+- `armory·218006`: Cactus-Rib Bow
+- `armory·4d8969`: The wooden rib of a tall cactus, backed with snakeskin and hung with the rattles.
+- `armory·effc36`: Obsidian-Toothed Sword
+- `armory·633d2f`: Black glass set in hardwood. It breaks on armour and opens everything else.
+- `armory·021d0b`: Ground from one piece. The jaguar on the guard has watched eleven priests grow old.
+- `armory·0fafbe`: Gold kernels round a stone core. It is carried ahead of the first cutting, and used in the second war.
+- `armory·b808cb`: Feathered Spear
+- `armory·075671`: Obsidian, and the feathers of three birds. One of the three is no longer found.
+- `armory·6bf557`: Painted as two snakes that meet at the hand.
+- `armory·1e4042`: Jaguar Shield
+- `armory·c0f413`: Carved from one plank and painted new each year. The teeth are real.
+- `armory·45e911`: River Court Sword
+- `armory·d27f50`: Straight, narrow and very sharp. The jade in the guard is a rank.
+- `armory·c716b2`: A flower in lacquered steel. The petals are the flanges.
+- `armory·cd49fd`: Dragon Glaive
+- `armory·d292b8`: A broad curved blade held in the jaws of a river-dragon.
+- `armory·cdcc8d`: The carp that climbed the falls, at the moment before it changed.
+- `armory·7bc904`: Split bamboo, glued, bound and left for ten years before the first string.
+- `armory·48aa70`: Woven cane, oiled and painted with waves. An arrow stops in it and stays there.
+- `armory·c17f1b`: A hooked blade for thatching reed. The inside edge does the cutting.
+- `armory·39e677`: Bog-Oak Maul
+- `armory·6dff6e`: Oak that lay four thousand years in black water, and is harder than iron for it.
+- `armory·ca527c`: Five barbed tines on a pole, made for black water where you cannot see what you strike.
+- `armory·473614`: Heavy toward the point and bent forward. By custom it is never drawn for show.
+- `armory·ff733c`: A toothed pick for ice, an adze for steps, and a rope that has held.
+- `armory·3c67f6`: Temple Bell Mace
+- `armory·75cc6b`: A bronze bell with the clapper pinned. It still sounds, once, on a good blow.
+- `armory·e0e82c`: Prayer-Drum Maul
+- `armory·e2f641`: A shrine drum on a war haft. Every turn of it is counted as a prayer.
+- `armory·87d98f`: Bell, hook, point and flags. The high paths have killed people carrying less.
+- `armory·5299c7`: Flame Dagger
+- `armory·2cce14`: The blade was drawn hot from a vent and never let cool the usual way.
+- `armory·61f005`: Black stone with fire still moving in the cracks.
+- `armory·5c630b`: A boulder held in iron claws. The inside has not set.
+- `armory·371d8e`: Kiln-black limbs with a seam of heat down each. The string is woven glass.
+- `armory·a9f099`: Crust Shield
+- `armory·e3cd1d`: Plates of cooled rock over something still hot.
+- `armory·2a2ed8`: Winged Sword
+- `armory·c5f620`: Carried by the wardens of the high moorings. The wings on the guard are shed feathers, gilded.
+- `armory·d2b146`: Weathervane Staff
+- `armory·4debb9`: It turns by itself a little before the wind does.
+- `armory·8b8883`: Fletched along both limbs. It makes no sound at all.
+- `armory·b56532`: Sky-Silk Shield
+- `armory·c377cd`: Lacquered silk stretched on lath. In a high wind it takes some of your weight.
+- `armory·e1ba4c`: Grown, not forged. It was watered for ninety years.
+- `armory·a6c513`: Rootbound Axe
+- `armory·d90ad3`: A flint head held by a living root. It can be broken, but not pulled apart.
+- `armory·b1da86`: Cut from a tree that fell by itself. The Woods do not permit the other kind.
+- `armory·8ed71c`: It puts out leaves in spring and has to be pruned.
+- `armory·32bbd7`: Oak-Leaf Shield
+- `armory·8e3e60`: One leaf from the oldest oak. The stalk is as thick as a wrist.
+- `armory·6739ce`: The wardens of the Marches kept the dead in, once. This was the badge and the means.
+- `armory·d87216`: Marches Scythe
+- `armory·c21bbb`: For barley, before the war. There is a line of cold light along the back of the blade now.
+- `armory·4825ab`: Two skulls, back to back, with a cold light in both.
+- `armory·515349`: Coffin-Lid Shield
+- `armory·c80346`: The plate gives a name and two dates. The second has been scratched out.
+- `armory·a65c0e`: A bar of saw-teeth off a cutting machine, given a guard and a grip.
+- `armory·939ae1`: Spring Dagger
+- `armory·18701e`: Wound at the pommel. The blade comes forward the last inch by itself.
+- `armory·8c0961`: Wheel-Saw Axe
+- `armory·d1bc26`: A round saw and the engine that drove it, on one pole.
+- `armory·93b069`: Four gears on one shaft, rusted solid.
+- `armory·c8ad5f`: The cylinder still holds pressure. It lets a little go each time it lands.
+- `armory·76c79d`: A rock drill, cut from its frame.
+- `armory·007845`: Staff of the Count
+- `armory·62112a`: One of the counting-machines had this at its centre. The hands still move, and not in hours.
+- `armory·b6ae8b`: Leaf-Spring Bow
+- `armory·651eb7`: Cart springs, pulleys and wire. It is ugly, and it shoots very straight.
+- `armory·4510c0`: Boiler-Door Shield
+- `armory·5d2cf3`: Riveted plate with the grate still in it. Behind the bars something is lit.
+- `armory·769662`: Crystal Sword
+- `armory·dc922f`: It was found this shape, standing in the floor of a cave.
+- `armory·359e1b`: Plain grey stone, broken open. The colour was inside the whole time.
+- `armory·8baad0`: Stonecap Maul
+- `armory·945407`: A mushroom the size of a table that turned to stone where it stood.
+- `armory·c207a2`: Stalactite Spear
+- `armory·4eb132`: Nine thousand years of dripping water, and then somebody took it down.
+- `armory·8eae45`: Glowcap Staff
+- `armory·e07f58`: The caps open wider in the dark. They lean toward anyone who casts near them.
+- `armory·77b057`: Silk-Strung Bow
+- `armory·7215d0`: Strung with cave-spider silk, which does not fray and does not stretch in the wet.
+- `armory·0e23c2`: Mushroom-Cap Shield
+- `armory·9af63c`: Tough, light and slightly soft. It takes the weight out of a blow.
+- `armory·441800`: Orchard Knife
+- `armory·3c25a8`: A pruning knife with wheat-ears down the blade. Given at the end of an apprenticeship.
+- `armory·70c325`: Made for beef, and heavy enough for anything. The hole is to hang it by.
+- `armory·256bfb`: Millstone Mace
+- `armory·2b8ec7`: A hand-mill's upper stone, hooped with iron.
+- `armory·af1e26`: Boundary-Stone Maul
+- `armory·461fa2`: It stood at the corner of a field for three hundred years. Two families fought over where.
+- `armory·b6f445`: Three iron tines on an ash pole. The Shires have fought their wars with these.
+- `armory·de8679`: Scarecrow Staff
+- `armory·b3dc86`: It kept birds off a field for forty years. The light in the head was put there later.
+- `armory·271dd3`: Barrel-Head Shield
+- `armory·1e155d`: The end of a cider barrel with a strap on the back and the wheat-sheaf painted on.
+- `armory·aaa070`: Legion Sword
+- `armory·3b4ae8`: Short, wide and plain. It took most of a continent.
+- `armory·c98ecf`: Rods bound round an axe. The rods were for small offences.
+- `armory·b38a7f`: A drum from a fallen colonnade. Someone has kept the gilding bright.
+- `armory·84d3df`: Legion Javelin
+- `armory·b503a9`: A soft iron neck, made to bend in a shield so it cannot be thrown back.
+- `armory·316207`: Legion Shield
+- `armory·6d1e6d`: Tall and curved, to stand edge to edge with the next one. There is no next one now.
+- `armory·d266ae`: From a sewing box in Giant Country. The guard is the thimble.
+- `armory·be901e`: A giant's folding razor, set open and bound that way.
+- `armory·1403ce`: Giant's-Tooth Maul
+- `armory·feb3ea`: A back tooth, shed at about the age of seven.
+- `armory·86a9e2`: Silver plate. The family mark on the handle is as long as a hand.
+- `armory·3abf64`: Carved horn, dyed blue, with the thread still through it.
+- `armory·ed3db4`: White-Harbour Sword
+- `armory·d77127`: Bronze, leaf-shaped, with a dolphin at the pommel for luck at sea.
+- `armory·b11fa8`: Two blades, back to back. In the island temples it is carried by women and never sharpened. This one is sharp.
+- `armory·feab7b`: It has a second pair of strings, and they are in tune.
+- `armory·06b5db`: Octopus Shield
+- `armory·175ee3`: Painted for a captain who said it was the only thing in the sea that ever frightened him.
+- `armory·b37425`: Nine-Smith Sword
+- `armory·97bfc9`: Three broken swords made into one by nine different smiths. Each has signed it.
+- `armory·ca32ff`: Punch Dagger
+- `armory·2de27e`: Held across the knuckles. It is made to go through mail.
+- `armory·0d3346`: Ten-Weight Mace
+- `armory·7dcbb3`: The standard ten-weight of the Thousand Markets. A trader with false weights was judged by it, and punished with it.
+- `armory·ea0455`: Counting-House Maul
+- `armory·0e28d8`: An iron strongbox filled with lead, carried by the guards of the counting houses.
+- `armory·801afa`: Parasol Spear
+- `armory·0cf1ca`: Oiled silk furled round a spear. Caravan guards carry them where weapons are not allowed.
+- `armory·14bd91`: Moonwake Sword
+- `armory·9da21e`: The light on the water behind a boat, taken up and given a handle.
+- `armory·da4d58`: Mirror Shard
+- `armory·1f9d48`: You are in it. You are not doing what you are doing.
+- `armory·870a14`: Crescent Axe
+- `armory·ae54f2`: It is thinner on some nights than on others.
+- `armory·fa1759`: Hourglass Mace
+- `armory·c4b8cb`: The sand runs up.
+- `armory·f117eb`: Very old, very heavy, and pale on one side only.
+- `armory·a69389`: There is a town where the stars are lit by hand. This was the pole.
+- `armory·3aa4d4`: Three small lights hang from it. There were four.
+- `armory·3237fb`: Crescent Bow
+- `armory·85805f`: The arrow arrives slightly before it is loosed.
+- `armory·3a4785`: Sleeping-Moon Shield
+- `armory·10a66a`: Whatever strikes it is a little calmer afterward.
+- `armory·9a0673`: One of the smaller ribs, ground to an edge. There are shells in it from before there was a sea here.
+- `armory·c7d1fd`: Ammonite Dagger
+- `armory·8483ed`: Flint and a coiled shell, on the finger-bone of something with a great many fingers.
+- `armory·02a7df`: The teeth were already sharp.
+- `armory·169372`: Three joints of a back. They still move against each other.
+- `armory·b74e84`: Knucklebone Maul
+- `armory·1cf016`: One of twenty-eight. The hand has never been found.
+- `armory·c64cc0`: A pair of ribs, joined at the breastbone and strung.
+- `armory·a847f2`: Scale Shield
+- `armory·26c05e`: A single scale. It has rings, like a tree, and more of them.
+- `armory·5ae85e`: Stinger Dagger
+- `armory·1d2c0d`: Amber over a queen's guard sting. Two barbs.
+- `armory·0b83d8`: The great honey-dipper from a royal store. The wax in the grooves has set like stone.
+- `armory·6cf22d`: A straw hive packed with river stones and sealed with wax.
+- `armory·97dfa8`: The palace guard carry these. The wings are from the one who carried it before.
+- `armory·65f4f5`: It hums before you touch the string.
+- `armory·ac34ff`: Wax hardened with resin, cell by cell. It mends itself in warm weather.
+- `armory·ae83c5`: ${L.ruler.title} ${L.ruler.name} gives me the ${d.name}.
+- `armory·308ba3`: ${L.ruler.title} ${L.ruler.name} of ${L.town} gave me the ${d.name}.
+
 ### art.js (4 lines)
 - `art·2e8963`: s turn every frame; the drawn wheel
 - `art·9c35d4`: void main(){
@@ -4803,6 +5022,9 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `game·3613bb` name: The Heavy One
 - `game·d91be5`: You wake in the Temple. ${lost} coin to the Four.
 
+### gearlist.js (1 lines)
+- `gearlist·bd0525`: sh_bright sh_dead sh_dream sh_elder sh_empire sh_fire sh_frost sh_giant sh_godbones sh_hive sh_isles sh_jungle sh_machine sh_plains sh_river sh_sands sh_shire sh_sky sh_storm sh_under w_axe_bark w_axe_bright w_axe_canyon w_axe_dead w_axe_dream w_axe_elder w_axe_empire w_axe_fire w_axe_frost w_axe_giant w_axe_godbones w_axe_kiln w_axe_lamp w_axe_machine w_axe_peaks w_axe_rusty w_axe_shire w_axe_silver w_axe_steel w_axe_storm w_bow_bark w_bow_bright w_bow_canyon w_bow_dream w_bow_elder w_bow_fire w_bow_frost w_bow_godbones w_bow_hive w_bow_isles w_bow_jungle w_bow_kiln w_bow_machine w_bow_plains w_bow_river w_bow_rusty w_bow_sands w_bow_silver w_bow_sky w_bow_steel w_bow_under w_dagger_bark w_dagger_canyon w_dagger_dream w_dagger_fen w_dagger_fire w_dagger_frost w_dagger_godbones w_dagger_hive w_dagger_isles w_dagger_jungle w_dagger_kiln w_dagger_lamp w_dagger_machine w_dagger_market w_dagger_peaks w_dagger_rusty w_dagger_sands w_dagger_shire w_dagger_silver w_dagger_steel w_hammer_bark w_hammer_canyon w_hammer_dream w_hammer_elder w_hammer_empire w_hammer_fen w_hammer_fire w_hammer_frost w_hammer_giant w_hammer_godbones w_hammer_hive w_hammer_isles w_hammer_kiln w_hammer_machine w_hammer_market w_hammer_peaks w_hammer_rusty w_hammer_sands w_hammer_shire w_hammer_silver w_hammer_steel w_hammer_storm w_hammer_under w_mace_bark w_mace_canyon w_mace_dead w_mace_dream w_mace_godbones w_mace_hive w_mace_isles w_mace_jungle w_mace_kiln w_mace_lamp w_mace_machine w_mace_market w_mace_peaks w_mace_plains w_mace_river w_mace_rusty w_mace_shire w_mace_silver w_mace_steel w_mace_under w_spear_bark w_spear_dream w_spear_empire w_spear_fen w_spear_frost w_spear_giant w_spear_hive w_spear_jungle w_spear_kiln w_spear_lamp w_spear_machine w_spear_market w_spear_peaks w_spear_plains w_spear_river w_spear_rusty w_spear_sands w_spear_shire w_spear_silver w_spear_steel w_spear_storm w_spear_under w_staff_callwolf w_staff_chainlight w_staff_dream w_staff_fireball w_staff_firebolt w_staff_frost w_staff_gravechill w_staff_holyspark w_staff_icespear w_staff_isles w_staff_lightning w_staff_machine w_staff_mend w_staff_nettlelash w_staff_raiseskel w_staff_river w_staff_sands w_staff_shire w_staff_sky w_staff_spark w_staff_sunlance w_staff_under w_sword_bark w_sword_bright w_sword_dead w_sword_dream w_sword_elder w_sword_empire w_sword_frost w_sword_giant w_sword_godbones w_sword_jungle w_sword_kiln w_sword_lamp w_sword_machine w_sword_market w_sword_plains w_sword_river w_sword_rusty w_sword_sands w_sword_silver w_sword_sky w_sword_steel w_sword_storm w_sword_under
+
 ### gifts.js (56 lines)
 - `gifts·daab04`: Give them ...
 - `gifts·47ce64`: I brought you some cider
@@ -6177,7 +6399,12 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `mylife·cb5179`: You look at the sky like a herder does, before you look at anything else.
 - `mylife·5b22d0`: You carry yourself like someone who has killed something bigger than a wolf.
 
-### news.js (249 lines)
+### news.js (254 lines)
+- `news·7f9785`: The armouries of the Far Lands
+- `news·0fda48`: There are 191 new weapon and shield models. Every metal, from rusty to Lampwrought, now has its own shape for each kind of weapon, and all 14 spell staves look like what they do.
+- `news·55be8b`: 138 of them are new things to find. Each of the 24 Far Lands makes arms its own way: someone on the square sells them, the thing troubling the land carries one, and whoever rules it gives you one when you settle it.
+- `news·5982ce`: Nearer home, Hetta in Halwick, Gorm in Saltmarrow, Brann in Ironwater and Oro in the south each have a few for sale. Good chests sometimes hold one.
+- `news·256bc0`: Broad-headed peoples no longer hold a maul through their own ear.
 - `news·90ada5`: A full larder and heavier blows
 - `news·f5aa7c`: Axes, maces and mauls have their own swings: chops, slams, uppercuts, wide sweeps, and a charged and a running attack for each.
 - `news·2aae5a`: Every food and drink has its own model when you drop it or find it lying about, from Dunmere Pike Pie to the Ghost Loaf. Odda has fresh pears and oranges beside the apples.

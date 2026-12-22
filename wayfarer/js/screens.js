@@ -15,7 +15,7 @@ const mapImgs = {}; const mapFrame = () => { const q = (G.cell?.outdoor ? G.play
 import { tagMark, books } from './inscriptions.js';
 import { BUILDINGS } from './places.js';
 
-const VERSION = 'Build 16.32';
+const VERSION = 'Build 16.33';
 const SCH = { blast: 'Blasting', touch: 'Touch', shaping: 'Shaping', druid: 'Druidry', necro: 'Necromancy', lamp: 'Lamplight', illusion: 'Illusion', binding: 'Binding', alter: 'Alteration', conj: 'Conjuration', myst: 'Mysticism' }, SCH_IC = { blast: 'flame', touch: 'hand', shaping: 'rune', druid: 'paw', necro: 'skull', lamp: 'sun', illusion: 'eye', binding: 'knot', alter: 'alter', conj: 'conj', myst: 'myst' };
 const keepScroll = (c, fn) => { const b = c.querySelector('.body'), t = b ? b.scrollTop : 0; fn(); const nb = $('modal').querySelector('.body'); if (nb) nb.scrollTop = t; };
 const row = (ic, name, right, o = {}) => `<div class="row ${o.sel ? 'sel' : ''} ${o.off ? 'off' : ''}" data-a="${o.a || 'sel'}" data-id="${o.id ?? ''}" data-k="${o.k ?? ''}">${icon(ic, o.col ? `color:${o.col}` : '')}<span class="n">${esc(name)}${o.tags || ''}${o.sub ? `<small>${o.sub}</small>` : ''}</span><span class="v">${right || ''}</span></div>`;
@@ -216,6 +216,7 @@ X.payDisplay = (e, price) => {
   markHot();
 };
 let qty = 1;
+X.barter = barter;      // the Far Lands' sellers are not in NPCS (armory.js)
 function barter(e) {
   const n = e.npc, st = stock(e), take = c => Math.min(qty, c);
   const display = stockOnDisplay(e);
@@ -231,7 +232,7 @@ function barter(e) {
     const available = stockOnDisplay(e).filter(o => o.item === d.id);
     for (const o of available.slice(-qty).reverse()) if (!transferDisplay(o,e)) break;
     re();
-  }, qty: d => { qty = +d.id; re(); }, back: () => talk(e), buy: d => { const a = st.stock.find(q => q[0] === d.id), pr = R.buyPrice(ITEMS[d.id], n); let k = take(a[1]); k = Math.min(k, Math.floor(S.gold / pr)); if (k <= 0) return; S.gold -= pr * k; st.gold += pr * k; a[1] -= k; R.addItem(d.id, k); R.gain('merc', .3 + pr * k / 60); X.sfx?.('coin'); markHot(); re(); },
+  }, qty: d => { qty = +d.id; re(); }, back: () => e.farBack ? e.farBack() : talk(e), buy: d => { const a = st.stock.find(q => q[0] === d.id), pr = R.buyPrice(ITEMS[d.id], n); let k = take(a[1]); k = Math.min(k, Math.floor(S.gold / pr)); if (k <= 0) return; S.gold -= pr * k; st.gold += pr * k; a[1] -= k; R.addItem(d.id, k); R.gain('merc', .3 + pr * k / 60); X.sfx?.('coin'); markHot(); re(); },
     sell: d => { const i = S.inv.find(q => q.id === d.id), pr = R.sellPrice(ITEMS[d.id], n); if (!i) return; let k = take(n.fence ? i.n : Math.max(i.n - (i.s || 0), R.hasPerk('merc', 2) ? i.n : 0)); k = Math.min(k, pr ? Math.floor(st.gold / pr) : k); if (k <= 0) return; if (n.fence && i.s) i.s = Math.max(0, i.s - k); R.removeItem(d.id, k); S.gold += pr * k; st.gold -= pr * k; const a = st.stock.find(q => q[0] === d.id); if (a) a[1] += k; else st.stock.push([d.id, k]); R.gain('merc', .3 + pr * k / 60); X.sfx?.('coin'); markHot(); re(); } });
   open(c, { name: 'barter', onClose: () => { e.talking = false; } });
 }

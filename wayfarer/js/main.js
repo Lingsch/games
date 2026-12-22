@@ -114,7 +114,7 @@ import './farsky.js';
 import './story.js';
 import './talk2.js';
 import './fallen.js';
-import './arcana.js'; import './perks.js'; import './character.js'; import './fight.js'; import './foes.js'; import './crafts.js'; import './survive.js'; import './locks.js'; import './fates.js'; import './circle.js'; import './college.js'; import './news.js'; import './logsync.js'; import './chargallery.js'; import './artfx.js'; import './music.js'; import { preload as preloadPeople } from './charmodels.js'; setTimeout(() => { try { preloadPeople(); } catch (e) { } }, 500);      // Build 13.3: the new magic
+import './arcana.js'; import './perks.js'; import './character.js'; import './fight.js'; import './foes.js'; import './crafts.js'; import './armory.js'; import './survive.js'; import './locks.js'; import './fates.js'; import './circle.js'; import './college.js'; import './news.js'; import './logsync.js'; import './chargallery.js'; import './artfx.js'; import './music.js'; import { preload as preloadPeople } from './charmodels.js'; setTimeout(() => { try { preloadPeople(); } catch (e) { } }, 500);      // Build 13.3: the new magic
 import './cheats.js';
 import './audio.js';
 import './art.js';      // Rod's modelled art over the drawn world: imported last, so it is set down after everything else
