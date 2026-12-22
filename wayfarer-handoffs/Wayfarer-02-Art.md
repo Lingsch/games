@@ -14,6 +14,29 @@ Keep the existing HD, rig, timing and interactive object standards. Include plac
 
 **Cycle report.** State what changed, where and how a player can try it, what remains unpublished or untested, which roadmap goal it advances, and the next three planned builds. Include branch, revision, tests, blockers and next owner. Update your handoff and end replies with the three project links.
 
+## Art 18 · The whole game's art · live December 22, 2026 CT
+
+On December 21 Rod asked for an overnight pass: "upgrade every single bit of art the game has as well as anything we might need going forward", at least 15 to 20 designs of every weapon and armour type, and everything for the characters, the creator and the Far Lands. He attached the master art checklist. That list calls creator additions frozen; his newer message was taken as lifting that. Eight builds went to main and gh-pages, each after a regression run against the build before it; the last is [16.40 at d900d58](https://github.com/Lingsch/games/commit/d900d58b50e5d5e89c81178dac2deba30008d633). [Blender sources, bench and 65 picture sheets](https://github.com/Lingsch/games/tree/wayfarer-art/wayfarer/art/studies/armoury-18) are on wayfarer-art; its README says which script makes which file.
+
+| Build | What it holds |
+|---|---|
+| 16.33 | 191 weapons and shields: sword 23, dagger 20, axe 20, mace 20, maul 23, spear 22, staff 22, bow 21, shield 20 new designs, with items, shops, loot and Far Lands sellers (`armory.js`, `gearart.js`, `gearlist.js`) |
+| 16.34 | 228 armour and clothing pieces. Chest pieces: heavy 18, medium 16, light 20, robes and cloth 33; cloaks 22; the rest helms, hats, gloves, legs and boots. Fitted to all 16 peoples (`armfit.js`, `armorart.js`). New back slot and medium class. Townsfolk, shops, recipes and creator outfits use them (`clothes.js`, `townwear.js`) |
+| 16.35 | 399 small objects and 905 item pictures drawn from the models (`goodslist.js`, `iconlist.js`) |
+| 16.36 | An effect for all 258 spells (`spellart.js`), blade trails, hit marks by weapon, stagger and death reactions, staff and fist moves, full-draw bow release |
+| 16.37 | 31 animals and beasts with skeletons and planted feet, the dead, the machines, 72 Far Lands creatures, saddled horses (`beastart.js`, `foeart.js`) |
+| 16.38 | About 160 pieces of furniture, street and dungeon art; every place underground dressed (`props.js`, `propart.js`, `dungeonart.js`) |
+| 16.39 | A house and a landmark for each of the 24 Far Lands, plants, finds, ravages, the Makers' Ground (`farart.js`) |
+| 16.40 | Every tree, rock and plant of the four lands, plants to pick, ore, farm fields, grass and flowers (`wildart.js`); landmarks of 17 home towns (`towns.js`); crows, sparrows and ducks (`birds.js`) |
+
+**How it is put together.** Everything loads on demand and falls back to the old drawn shape if a file is missing. Paint zones in a prop: 0 and 1 take tints, 252 painted and stirs in the wind, 253 always shines, 254 shines by night, 255 painted. Repeated things are drawn as instances, the model near and the plain shape far; phones and the Low setting use about half the distance and the lighter copies. Leaves between the lens and the player open (`uSee.w` below zero in `toon.js`).
+
+**Left alone.** Saltmarrow's clock tower is the earlier art chat's GLB with a simpler drawn clock; a better one is modelled in `p_town.py` (`t_salt`) and needs that GLB changed. The GLB buildings, faces, hair and the creator's own features were not remade.
+
+**Known small flaws.** The Cloud Ray's wings look thin edge-on. An older slash sprite still shows beside the new trails. A sliver of cloth can show on grael and trollkin with some sets. An old dark stone stands in front of Itzala's sun.
+
+**Not checked.** A real phone or real frame rate, a slow connection, and saves made inside a far town. Tests: t240, t250, t260 to t262, t270s, t280, t290, t300, t310, t320 in `wayfarer-dev`. Old failures, the same before tonight: t1_boot step 8, t53_dog and t55_fair (their hook is overwritten by `lives.js`), t90_anim 5 to 9, t157 and t158 step 18, t8_ossuary now and then (the Coin Die is not always taken with E).
+
 ## Art 17 · Larder, tools, lights and heavy swings · live December 21, 2026 CT
 
 Rod asked to keep going after Art 16. [Build 16.32](https://github.com/Lingsch/games/commit/c0e5908fa52be788cfff489484f8f6bca19c82ca) is on main and gh-pages. [Sources and picture sheet](https://github.com/Lingsch/games/tree/e19b1cb231787cc41f0d0e5e0eb2ebba6a868582/wayfarer/art/studies/larder-17) are on wayfarer-art.
