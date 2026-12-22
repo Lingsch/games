@@ -2,6 +2,7 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 16.31', 'New weapons, shields and food', ['Every sword, dagger, axe, mace, maul, spear, bow, staff and shield has a new model, and each metal keeps its own colours. The pickaxe and shovel are new too.', 'Seventeen named pieces now have a look of their own, from Kell’s Oath and Stroud’s Cutlass to Pip’s Wooden Sword and Clatter’s Shell.', 'Apples, bread, buns, cheese, turnips, jam, stew, chowder and beans have been remade. Odda’s apple crate is a good place to look.']],
   ['Build 16.30', 'From the Shrine Road to Gullsend', ['Ask Wenlock who learned the lamps. If he promises to teach Tam, they need a later working day together in the Vale.', 'After the north escape, Rose can help even if Dapple never sent you. Gullsend remembers defeated raiders when you leave or reload.', 'Finishing the Choir starts its countdown that day. Waiting in an Ossuary deep now preserves the guardian at the stairs.']],
   ['Build 16.29', 'The Shrine Road', ['Track When the Lanterns Go Out in your journal. As you relight each road lamp, the marker now points to a lamp that is still dark.']],
   ['Build 16.28', 'Everyday goods and regional character art', ['All eight apples at Odda’s are ordinary stock. Speak to Harry Bell to begin Follow the Baskets.', 'Look for new work clothes, shaped produce and prepared food. Far Lands characters carry their traits through calamities, and spear and sword grips have been revised.']],

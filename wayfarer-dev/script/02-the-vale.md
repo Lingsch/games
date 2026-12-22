@@ -6177,7 +6177,11 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `mylife·cb5179`: You look at the sky like a herder does, before you look at anything else.
 - `mylife·5b22d0`: You carry yourself like someone who has killed something bigger than a wolf.
 
-### news.js (240 lines)
+### news.js (244 lines)
+- `news·439a6b`: New weapons, shields and food
+- `news·b49f9f`: Every sword, dagger, axe, mace, maul, spear, bow, staff and shield has a new model, and each metal keeps its own colours. The pickaxe and shovel are new too.
+- `news·6c6a5b`: Seventeen named pieces now have a look of their own, from Kell’s Oath and Stroud’s Cutlass to Pip’s Wooden Sword and Clatter’s Shell.
+- `news·2f4637`: Apples, bread, buns, cheese, turnips, jam, stew, chowder and beans have been remade. Odda’s apple crate is a good place to look.
 - `news·2216fb`: From the Shrine Road to Gullsend
 - `news·9931b5`: Ask Wenlock who learned the lamps. If he promises to teach Tam, they need a later working day together in the Vale.
 - `news·2ed401`: After the north escape, Rose can help even if Dapple never sent you. Gullsend remembers defeated raiders when you leave or reload.

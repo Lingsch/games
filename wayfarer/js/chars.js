@@ -1,3 +1,4 @@
+import { gearMesh } from './gearart.js';
 import {posture} from './trades.js';
 import {express} from './creation.js';
 // Wayfarer: people. Big heads, big painted eyes, simple tapered limbs, mitten hands: every person is built from a
@@ -46,7 +47,13 @@ function headShape(L) {
 }
 
 // ---------- weapons and shields (grip at the origin, business end up +y) ----------
+// The HD model in the item's colours (look.art names a one-off); the simple shapes below stand in until the art has loaded.
+const GEARED = new Set(['sword', 'dagger', 'axe', 'mace', 'hammer', 'spear', 'staff', 'bow', 'pick', 'shovel']);
 export function weaponMesh(w, mat) {
+  if (!GEARED.has(w.type)) return plainWeapon(w, mat);
+  return gearMesh(w.art || w.type, [w.col ?? 0xcfd8e0, w.col2 ?? 0x6c4b2b, w.trim ?? 0xd9a441, w.orb ?? 0x7fe0ff], mat, () => plainWeapon(w, mat));
+}
+function plainWeapon(w, mat) {
   const gb = new GB(), mc = w.col ?? 0xcfd8e0, gc = w.col2 ?? 0x6c4b2b, gold = w.trim ?? 0xd9a441;
   const grip = (len = .14) => { gb.cyl(.019, .019, len, 6, { p: [0, .01, 0], col: gc }); };
   function blade(base,shoulder,tip,width,ridge){
@@ -94,7 +101,8 @@ export function weaponMesh(w, mat) {
   }
   return gb.mesh(mat, true);
 }
-export function shieldMesh(s, mat) {
+export function shieldMesh(s, mat) { return gearMesh(s.art || (s.type === 'kite' ? 'sh_kite' : 'sh_round'), [s.col ?? 0x8a5a2a, s.rim ?? 0xb9c2ca], mat, () => plainShield(s, mat)); }
+function plainShield(s, mat) {
   const gb = new GB(), c = s.col ?? 0x8a5a2a, rim = s.rim ?? 0xb9c2ca;
   if (s.type === 'kite') { gb.poly([[-.22, .28, 0], [.22, .28, 0], [.24, 0, 0], [0, -.42, 0], [-.24, 0, 0]], { col: [shade(c, .8), c], ds: 1 }); gb.box(.05, .6, .03, { p: [0, -.02, .012], col: rim }); gb.box(.4, .05, .03, { p: [0, .12, .012], col: rim }); }
   else { gb.cyl(.3, .3, .035, 12, { r: [Math.PI / 2, 0, 0], col: c }); gb.torus(.3, .022, 5, 14, { col: rim }); gb.sph(.07, 8, 6, { p: [0, 0, .03], s: [1, 1, .6], col: rim }); gb.box(.56, .04, .01, { p: [0, 0, .022], col: shade(c, .7) }); }

@@ -1,11 +1,14 @@
 // Shared display and carried models, in metres with the base at y=0.
 import {Vector3} from './three.js'
 import {GB} from './geo.js'
+import {gearGeometry,whenGear} from './gearart.js'
 
 const soups={f_stew:[0xa1552e,0xa94726],f_chowder:[0xe4c699,0xe9d8ad],f_beans:[0x854331,0x733824]}
 const foods=new Set(['f_apple','f_harryapple','f_bread','f_bun','f_cheese','f_turnip','f_jam',...Object.keys(soups)])
+export const isFood=id=>foods.has(id)
 export function marketGeometry(id,variant=0){
  if(!foods.has(id))return null
+ const hd=gearGeometry(id==='f_harryapple'?'apple':id.slice(2)); if(hd)return hd
  const gb=new GB()
  if(id==='f_apple'||id==='f_harryapple'){
   const blush=[0xca412d,0xb84f29,0xa73532,0xd2552c][variant%4]
@@ -45,11 +48,17 @@ export function marketGeometry(id,variant=0){
 
 // Keep the GLB node, material, picking pivot, and authored bounds.
 export function fitStockFruit(mesh,variant){
- const fruit=marketGeometry('f_apple',variant)
- mesh.geometry.computeBoundingBox();fruit.computeBoundingBox()
- const old=mesh.geometry.boundingBox,fresh=fruit.boundingBox
- const scale=old.getSize(new Vector3()).divide(fresh.getSize(new Vector3()))
- const shift=old.min.clone().sub(fresh.min.clone().multiply(scale))
- fruit.scale(scale.x,scale.y,scale.z).translate(shift.x,shift.y,shift.z)
+ mesh.geometry.computeBoundingBox();const box=mesh.geometry.boundingBox.clone()
+ fit(mesh,variant,box);if(!gearGeometry('apple'))whenGear(()=>fit(mesh,variant,box))
+}
+function fit(mesh,variant,old){
+ const fruit=marketGeometry('f_apple',variant).clone()
+ fruit.computeBoundingBox()
+ const fresh=fruit.boundingBox
+ // Even in the room, though the packed shelf node may be scaled unevenly: undo that, then use one scale. It stands on the old base.
+ const n=mesh.getWorldScale(new Vector3());n.set(Math.abs(n.x)||1,Math.abs(n.y)||1,Math.abs(n.z)||1)
+ const a=old.getSize(new Vector3()).multiply(n),b=fresh.getSize(new Vector3()),k=Math.min(a.x/b.x,a.y/b.y,a.z/b.z)
+ const c=old.getCenter(new Vector3()),f=fresh.getCenter(new Vector3()),q=new Vector3(k,k,k).divide(n)
+ fruit.scale(q.x,q.y,q.z).translate(c.x-f.x*q.x,old.min.y-fresh.min.y*q.y,c.z-f.z*q.z)
  mesh.geometry=fruit
 }
