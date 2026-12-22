@@ -23,7 +23,7 @@ X.craftGrade = r => { const id = r.out[0], d = ITEMS[id]; if (!gradable(d) || (r
   const g = m >= 70 && x < 18 + (R.hasPerk(sk, 4) ? 12 : 0) ? 3 : m >= 40 && x < 35 ? 2 : m >= 15 && x < 55 ? 1 : 0; if (g) { variant(id + '+' + g); X.toast?.(`It comes out ${GRADES[g][0].toLowerCase()}.`, 'skill'); } return g ? id + '+' + g : id; };
 // improving: which bench, what it costs
 const METAL = { iron: 'g_iron', steel: 'g_steel', silver: 'g_silver', kiln: 'g_kiln', rusty: 'g_iron', bark: 'm_wood', lamp: 'g_iron' };
-const leathery = d => d.type === 'armor' ? !(d.cls === 'heavy') : d.type === 'shield' ? d.cls === 'light' : false;
+const leathery = d => d.type === 'armor' ? !(d.cls === 'heavy' || d.cls === 'medium') : d.type === 'shield' ? d.cls === 'light' : false;
 export function improveCost(id, st) {
   const d = ITEMS[id], g = gradeOf(id); if (!gradable(d) || g >= 3) return null; const tan = leathery(d); if ((st === 'tan') !== tan) return null;
   const mk = d.mat || (String(baseOf(id)).match(/_(iron|steel|silver|kiln|rusty|bark)$/)?.[1]) || 'iron', mat = tan ? (d.cls === 'cloth' || d.cls === 'robe' ? 'm_cloth' : 'm_leather') : METAL[mk] || 'g_iron';

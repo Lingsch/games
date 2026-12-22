@@ -40,12 +40,12 @@ export function portraitFor(L,gear={}){
   if(!o||L.kind||L.quayCourier||!on())return null
   const f=forms.find(form=>form.k===o.form)
   if(f.inGame==='human'){
-    const covered=gear.helm?.type||gear.head?.type||L.hat
+    const covered=gear.covered||gear.helm?.type||gear.head?.type||L.hat
     if(covered)o.cut=0
     const kit=humanFor({...L,beard:o.whiskers?0:L.beard,people:'human',creation:o},gear)
     return kit?bindFace(sculpt(kit,o,useLite(),L.skin,L.hair,gear.head?.type==='crown'?gear.head:null,G.creator?null:gear.chest)):null
   }
-  if(gear.head && !['crown','scarf'].includes(gear.head.type))o.cut=0
+  if(gear.covered || gear.head && !['crown','scarf'].includes(gear.head.type))o.cut=0
   const m=f.models.find(v=>v.f===o.variant)
   const path=useLite()&&m.lite?m.lite:m.f
   const found=portraitCache.get(path)

@@ -40,7 +40,7 @@ const gearLooks = g => { const o = {}; for (const k in g || {}) if (g[k]) o[k] =
 export function spawnMob(mk, x, z, o = {}) {
   const d = MOBS[mk], c = G.cell; let model;
   if (d.model[0] === 'beast') model = buildBeast(d.model[1], d.model[2] || {}); else if (d.model[0] === 'spirit') model = buildBeast('spirit', { col: d.model[1] });
-  else model = buildHuman(makeLook(mk + (o.seed ?? Math.round(x * 7 + z * 13)), { ...d.model[1], ...(o.resident?farLook(...o.resident):{}) }), gearLooks(d.model[2]));
+  else model = buildHuman(makeLook(mk + (o.seed ?? Math.round(x * 7 + z * 13)), { ...d.model[1], ...(o.resident?farLook(...o.resident):{}), ...X.wearOf?.(mk, o.seed ?? Math.round(x * 7 + z * 13), o.resident) }), gearLooks(d.model[2]));
   const p = { x, z }; c.col.resolve(p, .5);
   return addEnt({ t: 'mob', mk, def: d, name: d.n, x: p.x, y: c.hgt(p.x, p.z), z: p.z, yaw: Math.random() * TAU, model, hp: d.hp, hpMax: d.hp, mp: 60, st: 100, lvl: d.lvl, r: model.radius || .4, h: model.height || 1.7,
     team: o.team || (d.ai === 'farm' ? 'tame' : d.ai === 'timid' ? 'wild' : d.undead ? 'undead' : d.faction || 'beast'), home: { x: p.x, z: p.z, r: o.r ?? 8 }, spawn: o.spawn, work: o.act, dkey: o.dkey });
@@ -76,10 +76,12 @@ X.portraitReady = variant => {
 }
 X.newPeopleLoaded = () => { if (!G.player) return; X.regear?.(); for (const e of G.ents) { const m = e.model; if (!m || m.kind !== 'human' || m.nm || !m.Lk || e === G.player || e.dead) continue; const n = buildHuman(m.Lk, m.gear); if (!n.nm) { disposeModel(n); continue; }
     const par = m.root.parent; n.root.position.copy(m.root.position); n.root.rotation.copy(m.root.rotation); if (par) { par.add(n.root); par.remove(m.root); } disposeModel(m); e.model = n; e.h = n.height; } };
-X.regear = () => { const p = G.player; if (!p) return; const old = p.model, m = buildHuman(playerLook(), R.gearOf(eqNow())), par = old.root.parent; sheathe(m); m.root.position.copy(old.root.position); m.root.rotation.y = old.root.rotation.y; if (par) { par.add(m.root); par.remove(old.root); } disposeModel(old); p.model = m; p.h = m.height; };
+// your own clothes can be shown over whatever you have on, and are what the creator shows while you choose a face
+const shownGear = () => { const g = R.gearOf(eqNow()); if (G.creatorBare || (S.opts.ownClothes && S.look?.wear)) for (const k of ['head', 'chest', 'legs', 'feet', 'hands', 'back']) delete g[k]; const own = (S.look?.wear || '').split(' '); for (const k in S.eq) if (own.includes(S.eq[k])) delete g[k]; return g; };      // the clothes you started in keep the colours you chose
+X.regear = () => { const p = G.player; if (!p) return; const old = p.model, m = buildHuman(playerLook(), shownGear()), par = old.root.parent; sheathe(m); m.root.position.copy(old.root.position); m.root.rotation.y = old.root.rotation.y; if (par) { par.add(m.root); par.remove(old.root); } disposeModel(old); p.model = m; p.h = m.height; };
 export function startGame() {
   for (const e of G.ents.slice()) removeEnt(e); if (G.cell) G.scene.remove(G.cell.group); G.cell = null; G.ents.length = 0;
-  const model = buildHuman(playerLook(), R.gearOf(S.eq)), p = G.player = { id: 'pc', t: 'pc', name: S.name, team: 'pc', x: S.pos.x, y: 0, z: S.pos.z, yaw: S.pos.yaw || 0, hp: S.hp, mp: S.mp, st: S.st, fx: S.fx || [], r: .36, h: model.height, model, an: { speed: 0 }, vx: 0, vy: 0, vz: 0, grounded: true, cd: 0, hurt: 0, ai: null };
+  const model = buildHuman(playerLook(), shownGear()), p = G.player = { id: 'pc', t: 'pc', name: S.name, team: 'pc', x: S.pos.x, y: 0, z: S.pos.z, yaw: S.pos.yaw || 0, hp: S.hp, mp: S.mp, st: S.st, fx: S.fx || [], r: .36, h: model.height, model, an: { speed: 0 }, vx: 0, vy: 0, vz: 0, grounded: true, cd: 0, hurt: 0, ai: null };
   p.shadow = new THREE.Mesh(shadowGeo, shadowMat); p.shadow.renderOrder = 1; G.paused = false; G.menu = null; p.dead = false;
   if (S.opts?.q != null && S.opts.q !== G.quality) { G.quality = S.opts.q; resize(); }
   for (const s of SPAWNS) s.ents = null; for (const k in G.cells) if (k !== 'vale') delete G.cells[k]; ponySync();
@@ -640,7 +642,7 @@ export function update(dt) {
   // keep bodies out of each other
   const E = G.ents; for (let i = 0; i < E.length; i++) { const a = E[i]; if (a.dead || a.asleep || a.ridden) continue; for (let j = i + 1; j < E.length; j++) { const b = E[j]; if (b.dead || b.asleep || b.ridden) continue; const dx = b.x - a.x, dz = b.z - a.z, m = a.r + b.r; if (dx > m || dx < -m || dz > m || dz < -m) continue; const d = Math.hypot(dx, dz); if (d < m && d > 1e-4) { const k = (m - d) / d * .5, wa = a === p ? .35 : .65, wb = b === p ? .35 : .65; a.x -= dx * k * wa; a.z -= dz * k * wa; b.x += dx * k * wb; b.z += dz * k * wb; } } }
   rideFrame(sdt);
-  C.updateShots(sdt); X.fxTick?.(sdt); for (const e of G.ents) { const v = !e.far; if (e.model.root.visible !== v) e.model.root.visible = e.shadow.visible = v; if (v) animEnt(e, sdt); }
+  C.updateShots(sdt); X.fxTick?.(sdt); X.dressTick?.(); for (const e of G.ents) { const v = !e.far; if (e.model.root.visible !== v) e.model.root.visible = e.shadow.visible = v; if (v) animEnt(e, sdt); }
   tA -= dt; if (tA <= 0) { tA = .2; let det = false, near = false, aw = 0; for (const e of G.ents) { if (e === p || e.dead || e.team === 'summon') continue; const d = dist(e, p); if (d > 42) { e.sees = false; continue; } if (e.t === 'npc' || (e.def.ai !== 'farm' && e.def.ai !== 'timid')) near = near || d < 22; e.sees = !e.asleep && C.perceives(e, p); if (e.sees && (e.t === 'npc' || C.hostile(e, p) || e.hostilePC)) det = true; if (e.sees) aw = Math.max(aw, e.hostilePC || e.ai?.tgt === p || e.alarm > 0 || C.hostile(e, p) ? 2 : 1); } G.detected = det; G.aware = aw; G.threat = G.ents.some(e => e !== p && !e.dead && e.ai?.tgt === p && e.team !== 'summon' && (e.hostilePC || C.hostile(e, p)) && dist(e, p) < 26); if (p.sneak && near && !det && p.an.speed > .3) R.gain('sneak', .28); if (G.cell.outdoor) for (const k of ['halwick', 'hollin', 'graveyard', 'mill', 'tower', 'raid', 'ossuary', 'folly', 'dock', 'stones', 'varr', 'grael', 'sallow', 'shrine', 'wolfden', 'hollowoak', 'mines', 'islet', 'beastgraves', 'northgate', 'salt', 'gullsend', 'bramble', 'cragwick', 'lighthouse', 'fortkell', 'fortgrim', 'blackwater', 'shellhome', 'sealrock', 'gullisle', 'shoals', 'mourne', 'lifthead', 'dustwell', 'ironwater', 'deepcut', 'redmesa', 'hollow', 'crater', 'landing', 'stockade', 'itzala', 'moontemple', 'apes', 'sunshrine', 'throne', 'ashcircle', 'cragholm', 'lastember', 'deepforge', 'hydrashore', 'titanseat']) { const s = c.spots[k] || (k === 'halwick' ? { x: 0, z: 0 } : null); if (s && !S.world.found[k] && Math.hypot(s.x - p.x, s.z - p.z) < (k === 'halwick' ? 60 : 34)) { S.world.found[k] = 1; emit('found', k); X.found?.(k); } } }
   updateFocus();
   tB -= dt; if (tB <= 0) { tB = 1.2; updateSpawns(); updateSchedules(); }
@@ -709,7 +711,7 @@ export function talkCam(e) {
   charLight(cam);
 }
 // while a panel is open the world holds still, but people go on breathing, blinking and talking
-export function pausedFrame(dt) { if (!G.player || !G.cell) return; G.time += dt; U.uTime.value += dt; for (const e of G.ents) if (!e.far && !e.gone) animEnt(e, dt); G.fx.update(dt); }
+export function pausedFrame(dt) { if (!G.player || !G.cell) return; G.time += dt; U.uTime.value += dt; for (const e of G.ents) if (!e.far && !e.gone) animEnt(e, dt); X.dressTick?.(); G.fx.update(dt); }
 // a dry place near a point: out of walls, out of the water
 export function safeSpot(x, z) { const c = G.cells.vale, q = { x, z }; for (let i = 0; i < 40 && c.hgt(q.x, q.z) < .5; i++) { const d = Math.hypot(q.x, q.z) || 1; q.x -= q.x / d * 3; q.z -= q.z / d * 3; } c.col.resolve(q, .6); return q; }
 

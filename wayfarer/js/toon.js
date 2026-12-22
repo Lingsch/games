@@ -29,7 +29,9 @@ attribute vec4 aBlend; varying vec4 vBlend; attribute float aPave; varying float
 void main(){
   vec4 wp = vec4(position, 1.); vec3 n = normal;
   #ifdef USE_SKINNING
-    mat4 bm = bindMatrixInverse * getBoneMatrix(skinIndex.x) * bindMatrix; wp = bm * wp; n = mat3(bm) * n;      // every vertex belongs to one bone
+    mat4 bm = bindMatrixInverse * getBoneMatrix(skinIndex.x) * bindMatrix; vec4 wq = bm * wp; vec3 nq = mat3(bm) * n;      // every vertex belongs to one bone
+    if (skinWeight.z > 0.) { mat4 b2 = bindMatrixInverse * getBoneMatrix(skinIndex.y) * bindMatrix; wq = mix(wq, b2 * wp, skinWeight.z); nq = mix(nq, mat3(b2) * n, skinWeight.z); }      // clothes and armour lean a little on a second, so elbows, waists and robes bend
+    wp = wq; n = nq;
   #endif
   #ifdef USE_INSTANCING
     wp = instanceMatrix * wp; n = mat3(instanceMatrix) * n;

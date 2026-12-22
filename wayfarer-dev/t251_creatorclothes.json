@@ -1,0 +1,72 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1400,
+  900
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 400,
+ "steps": [
+  {
+   "js": "localStorage.clear();document.querySelector('#title button[data-a=neu]').click();const row=[...document.querySelectorAll('#modal .row')][0];if(row&&!wf.G.creator)row.click();wf.G.creator",
+   "wait": 2500,
+   "shot": "t251_a.png",
+   "expect": "wf.G.creator===true&&wf.G.creatorBare===true"
+  },
+  {
+   "js": "window.PK=(t)=>{const b=[...document.querySelectorAll('#modal button')].find(b=>b.textContent.trim()===t);if(!b)return 'NO '+t;b.click();return t};PK('Next')",
+   "wait": 1500
+  },
+  {
+   "js": "PK('Clothing')",
+   "wait": 800,
+   "shot": "t251_b.png",
+   "expect": "[...document.querySelectorAll('#modal button')].some(b=>b.textContent==='Doublet')"
+  },
+  {
+   "js": "PK('Doublet')",
+   "wait": 2500,
+   "shot": "t251_doublet.png",
+   "expect": "!!wf.S.look.wear&&wf.G.player.model.suit&&wf.G.player.model.suit.ready"
+  },
+  {
+   "js": "PK('Dress')",
+   "wait": 2500,
+   "shot": "t251_dress.png",
+   "expect": "!!wf.S.look.wear&&wf.G.player.model.suit&&wf.G.player.model.suit.ready"
+  },
+  {
+   "js": "PK('Long coat')",
+   "wait": 2500,
+   "shot": "t251_long.png",
+   "expect": "!!wf.S.look.wear&&wf.G.player.model.suit&&wf.G.player.model.suit.ready"
+  },
+  {
+   "js": "PK('Next');wf.G.creatorBare",
+   "wait": 1200,
+   "shot": "t251_calling.png",
+   "expect": "wf.G.creatorBare===false"
+  },
+  {
+   "js": "PK('Next')",
+   "wait": 600
+  },
+  {
+   "js": "(()=>{document.getElementById('crName').value='Rodrick';return PK('Begin')})()",
+   "wait": 6000,
+   "shot": "t251_begun.png",
+   "expect": "wf.G.creator===false&&wf.S.name==='Rodrick'&&wf.R.itemCount('c_coat_town')===1&&wf.R.isEquipped('c_trousers')"
+  },
+  {
+   "js": "(()=>{wf.S.opts.ownClothes=true;wf.X.regear();const g=wf.G.player.model.gear;return [g.chest?.art,g.legs?.art]})()",
+   "wait": 1200,
+   "shot": "t251_own.png",
+   "expect": "wf.G.player.model.gear.chest.art==='c_coat_town'"
+  },
+  {
+   "js": "(()=>{wf.S.opts.ownClothes=false;wf.X.regear();return [wf.G.player.model.gear.chest?.art,(window.wfErrors||[]).slice(0,3)]})()",
+   "wait": 600,
+   "expect": "wf.G.player.model.gear.chest.art==='a_jerkin'&&(window.wfErrors||[]).length===0"
+  }
+ ]
+}

@@ -1,5 +1,6 @@
 import { poseGiltGuard } from './gilt-guard.js';
 import { gearMesh, gearGeometry } from './gearart.js';
+import { hasSuit, suitOn, wearSuits } from './armorart.js'; import { townwear } from './townwear.js';
 import {posture} from './trades.js';
 import {express} from './creation.js';
 // Wayfarer: people. Big heads, big painted eyes, simple tapered limbs, mitten hands: every person is built from a
@@ -118,7 +119,9 @@ function plainShield(s, mat) {
 
 // ---------- the builder ----------
 // gear: { weapon:{type,col..}, shield:{type,col}, head:{type:'helm'|'cap'|'hood'|'coif', col}, chest:{cls:'heavy'|'light'|'robe'|'cloth', col}, legs:{col}, feet:{col}, hands:{col} }
-export function buildHuman(Lk, gear = {}) {
+export function buildHuman(Lk0, gearIn = {}) { const gear0 = townwear(Lk0, gearIn);      // everybody is dressed (townwear.js)
+  // Pieces with a model of their own (armorart.js) are fitted over the body at the end; the body is built without them.
+  let Lk = Lk0, gear = gear0; { const art = ['chest', 'head', 'legs', 'feet', 'hands', 'back'].filter(k => hasSuit(gear0[k]?.art) && suitOn()); if (art.length) { gear = { ...gear0 }; for (const k of art) delete gear[k]; if (art.includes('head')) { Lk = { ...Lk0, hat: null }; if (!/circlet|crown|kerchief|bandana|bonnet|straw|_hat_|cap_town/.test(gear0.head.art)) gear.covered = 1; } if (art.includes('chest')) { Lk = { ...Lk, workwear: null, apron: null, outfit: 'shirt' }; if (Lk.creation) Lk.creation = { ...Lk.creation, coat: 0, mantle: 0, belt: 0, badge: 0 }; } if (art.includes('back')) Lk = { ...Lk, cloak: null }; } }
   // Apply proportion changes at build time, leaving saved looks and character height alone.
   const ordinary=!Lk.kind && ['human','varr','grael','sallow'].includes(Lk.people);
   const style=ordinary && !gear.chest && Lk.outfit!=='rags';
@@ -312,14 +315,16 @@ export function buildHuman(Lk, gear = {}) {
     if (P.length) { const sg = new THREE.BufferGeometry(), nv = P.length / 3, SW = new Float32Array(nv * 4); for (let i = 0; i < nv; i++) { SW[i * 4] = 1; SW[i * 4 + 1] = CW[i]; }
       sg.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); sg.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); sg.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); sg.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(SI, 4)); sg.setAttribute('skinWeight', new THREE.BufferAttribute(SW, 4));
       const sk = new THREE.SkinnedMesh(sg, mat); root.add(sk); sk.bind(new THREE.Skeleton(order), new THREE.Matrix4()); sk.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, .9, 0), 2.6); sk.boundingBox = new THREE.Box3(new THREE.Vector3(-2, -1, -2), new THREE.Vector3(2, 2.8, 2)); root.userData.skin = sk; } }
+  let suit = null; if (gear !== gear0) { const at = {}, wp = new THREE.Vector3(); for (const n of ['pelvis', 'spine', 'head', 'armL', 'foreL', 'handL', 'armR', 'foreR', 'handR', 'legL', 'shinL', 'footL', 'legR', 'shinR', 'footR']) at[n] = B[n].getWorldPosition(wp).toArray();
+    const sk = root.userData.skin, ga = sk?.geometry.attributes; if (sk) { const J = NB ? NB.bones : Uint8Array.from({ length: ga.position.count }, (_, i) => ga.skinIndex.array[i * 4]), names = NB ? NB.names : sk.skeleton.bones.map(b => Object.keys(B).find(k => B[k] === b) || 'x'); suit = wearSuits(root, B, mat, sk, gear0, { key: ga.position.array, P: ga.position.array, J, names, C: ga.color.array, at, thin: bones }); } }
   root.scale.setScalar(NT?.creation?.scale ?? L.h);
   const rest = {}; for (const kx in B) rest[kx] = B[kx].rotation.clone();
-  return { kind: 'human', creation:NT?.creation, root, body, B, mat, face, L, gear, rest, height: 1.72 * L.h, pose: { cyc: Math.random() * 6, t: Math.random() * 10, blink: 1 + Math.random() * 3, frame: 'open', talkT: 0 }, cur: {}, mounts,
-    bow: gear.weapon?.type === 'bow', robed: !NB && (outfit === 'robe' || outfit === 'dress'), floaty: k === 'wraith', nm: NT?.file || null, Lk, extra: NB?.extra || null, eyes: NB?.extra?.eyes || null };
+  return { kind: 'human', creation:NT?.creation, root, body, B, mat, face, L, gear: gear0, suit, rest, height: 1.72 * L.h, pose: { cyc: Math.random() * 6, t: Math.random() * 10, blink: 1 + Math.random() * 3, frame: 'open', talkT: 0 }, cur: {}, mounts,
+    bow: gear.weapon?.type === 'bow', robed: !NB && (outfit === 'robe' || outfit === 'dress'), floaty: k === 'wraith', nm: NT?.file || null, Lk: Lk0, extra: NB?.extra || null, eyes: NB?.extra?.eyes || null };
 }
 export let CANT = .62; export const setCant = v => { CANT = v; };
 export function setFace(m, name) { if(m.creation)return express(m,name); if (!m.face) { if (m.eyes && m.pose.frame !== name) { m.pose.frame = name; m.eyes.scale.y = name === 'shut' || name === 'sleep' ? .12 : name === 'happy' ? .55 : 1; } return; } if (m.pose.frame === name) return; m.pose.frame = name; const i = FACE_FRAME[name] ?? 0; m.face.material.uniforms.uUvT.value.set((i % 4) * .25, i < 4 ? .5 : 0, .25, .5); }
-export function disposeModel(m) { m.root.traverse(o => { if (o.isMesh) { o.geometry.dispose(); if (o.isSkinnedMesh) o.skeleton.dispose(); } }); m.mat.dispose(); if (m.face) m.face.material.dispose(); }
+export function disposeModel(m) { m.root.userData.gone = true; m.root.userData.dress?.body?.dispose(); m.root.userData.dress?.bodyFar?.dispose(); m.root.traverse(o => { if (o.isMesh) { o.geometry.dispose(); if (o.isSkinnedMesh) o.skeleton.dispose(); } }); m.mat.dispose(); if (m.face) m.face.material.dispose(); }
 
 // ---------- animation ----------
 const key = (u, ks) => { if (u <= ks[0][0]) return ks[0][1]; for (let i = 1; i < ks.length; i++) if (u <= ks[i][0]) { const a = ks[i - 1], b = ks[i], t = (u - a[0]) / (b[0] - a[0]); return a[1] + (b[1] - a[1]) * (t * t * (3 - 2 * t)); } return ks[ks.length - 1][1]; };

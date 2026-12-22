@@ -3904,6 +3904,236 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `clips·4bdd7b`: Elemental Ward
 - `clips·36abd6`: Mountain Skin
 
+### clothes.js (228 lines)
+- `clothes·6d002a`: Chain Hauberk
+- `clothes·93e471`: Riveted rings to the knee over a red wool skirt. The commonest good armour there is.
+- `clothes·ea7ae4`: A hood of rings that covers the neck.
+- `clothes·7a5014`: Chain Leggings
+- `clothes·6cfb3e`: Mail hose, tied at the knee.
+- `clothes·1ec30f`: Iron and bronze scales on a leather coat, sewn so that each covers the next.
+- `clothes·dda60b`: A round helm built up in scales, with leather over the cheeks.
+- `clothes·52380c`: Red velvet outside, small steel plates inside. The rivets are what hold them.
+- `clothes·21dfdb`: Studded Coat
+- `clothes·1615f6`: Boiled leather, studded and double-belted.
+- `clothes·44f93e`: A fringed leather vest over green wool, with a hood that folds flat.
+- `clothes·ca838a`: Dark Leathers
+- `clothes·ca5d06`: Black leather with nothing on it that catches the light, and three small knives across the chest.
+- `clothes·ff30b3`: Dark Leggings
+- `clothes·d939d1`: Wrapped from knee to ankle so that nothing brushes.
+- `clothes·99932f`: Wrapped Gloves
+- `clothes·c872ff`: Thin gloves, bound at the wrist over a narrow blade.
+- `clothes·77e1c3`: A hood with a cloth that covers the face to the eyes.
+- `clothes·06f164`: Steel Greaves
+- `clothes·cd6d02`: Steel Gauntlets
+- `clothes·d60080`: Lampguard Plate
+- `clothes·d462dd`: White enamel over steel, made for the guards of the great lamps.
+- `clothes·784157`: Lampguard Helm
+- `clothes·bf08df`: A white helm, with a gilded flame at the crown.
+- `clothes·36e527`: White wool under an amber stole. A small lamp hangs at the belt, and is kept lit.
+- `clothes·5c7c6a`: Worn for the lighting of the lamps, and for burials.
+- `clothes·765d78`: The runes at the hem are a circle to stand inside.
+- `clothes·ec2b39`: A triangle at the breast becomes a circle by the hem, one side at a time.
+- `clothes·4cf411`: One half is teal and one is violet. People remember one or the other.
+- `clothes·694fa5`: Six signs round the cuff and a glass over the palm.
+- `clothes·6e4186`: Soft velvet, with the tassel of a house.
+- `clothes·c00766`: Gold Circlet
+- `clothes·8fad19`: A thin gold band with a blue stone.
+- `clothes·53fd4c`: Shirt and Waistcoat
+- `clothes·6e57a8`: Work Shirt and Apron
+- `clothes·1f2475`: Gathered at the breast and wide in the sleeve, for work in fields.
+- `clothes·f90a8d`: Dress and Apron
+- `clothes·d5466f`: Dress and Shawl
+- `clothes·1e0945`: Silk, with pearls at the neck.
+- `clothes·784b32`: Patched Trousers
+- `clothes·ccd7e3`: Buckled Shoes
+- `clothes·2d906c`: Patched in three places. The blanket is strapped to the back.
+- `clothes·c6c29a`: Ermine Cloak
+- `clothes·ca73ec`: Wine-red, starred in gold, with a white fur collar. It was cut for a coronation.
+- `clothes·3a0213`: Ring-Mail and Fur
+- `clothes·88ed5d`: Mail under a wolfskin mantle, pinned with bone. The Marches bury their captains in it.
+- `clothes·4ec2fb`: It is blue at the shoulder and white at the hem, where the ice has never come off.
+- `clothes·7d8e9b`: Hide and white fur, with flaps that tie under the chin.
+- `clothes·d7a966`: Fur at the wrist and the palm.
+- `clothes·79d3b6`: Fur Leggings
+- `clothes·fa73e0`: Hide, wrapped in fur below the knee.
+- `clothes·b12a2d`: Wide in the sole, and stuffed with dry grass.
+- `clothes·dfa537`: White Fur Cloak
+- `clothes·6959f8`: Eight rows of winter fox.
+- `clothes·bbcdb7`: Waxed canvas, a copper collar and forty pounds of lead. The Storm Coast works its wrecks in these.
+- `clothes·460c9a`: A copper ball with four windows.
+- `clothes·505f87`: Oilskin Coat
+- `clothes·2cc59f`: Yellow oilskin to the ankle, with a cape for the shoulders.
+- `clothes·602d01`: Sea-green, with a net of shells across the breast. It is worn to call the tide in and to send it out.
+- `clothes·14f44e`: Oilskin, long at the back so that the rain runs clear of the neck.
+- `clothes·6f7dd0`: Oilskin Gloves
+- `clothes·7355f0`: Canvas Trousers
+- `clothes·cfa10a`: Rubbed with tallow to the knee.
+- `clothes·058138`: Blue oilcloth lined in yellow, with an anchor across the back.
+- `clothes·1810d6`: Scallop scales on woven bark, under a string of sharks' teeth.
+- `clothes·314f42`: Nine shells on a woven band, each from a different beach.
+- `clothes·f989ff`: Lacquered leather plates laced over a long felt coat, split for the saddle.
+- `clothes·2ef0b0`: A long blue coat that crosses at the chest and closes under the arm.
+- `clothes·fe25a3`: Horsehair Helm
+- `clothes·d28450`: A pointed helm with fur at the brow and a red tail at the crown.
+- `clothes·1eaa0c`: Stiff at the wrist, against the string.
+- `clothes·bf1e99`: Riding Trousers
+- `clothes·5b6eef`: Leather where the saddle rubs.
+- `clothes·ce8a6f`: Riding Boots
+- `clothes·aedebb`: The toe turns up to hold the stirrup.
+- `clothes·b2e985`: Felt Shoulder-Cloak
+- `clothes·bb5fff`: Felt so stiff that it stands off the shoulders. Rain does not go through it.
+- `clothes·a74ad8`: Sun-Guard Corselet
+- `clothes·7fac70`: Gilded scales under a collar of enamel. The disc is the sun, and the wings are its two journeys.
+- `clothes·22dfe9`: Sun-Guard Helm
+- `clothes·9c7abc`: Gold and blue stripes, with a cobra raised at the brow.
+- `clothes·dc23f7`: Desert Wraps
+- `clothes·9ab6dd`: Linen, wound to leave air underneath, and a scarf against the sand.
+- `clothes·f9b182`: Sand-Court Robe
+- `clothes·d6ce7d`: Striped silk, a blue vest and a great many tassels.
+- `clothes·53c60c`: Ten yards of white cotton.
+- `clothes·4e4b70`: Enamel Cuffs
+- `clothes·7bdfa3`: Bands of gold, blue, green and red.
+- `clothes·dd8fbb`: Court Trousers
+- `clothes·70ef4a`: Curled Slippers
+- `clothes·db67e5`: Striped Mantle
+- `clothes·c79381`: White wool striped in ochre and blue, tasselled at the hem.
+- `clothes·2a7c21`: Plated Duster
+- `clothes·dae11a`: A long leather coat with boiler steel sewn into the breast and shoulders.
+- `clothes·c326ca`: Blanket Coat
+- `clothes·f0257d`: A striped blanket with a hole for the head, over shirt and belt.
+- `clothes·f918a5`: Steel-Banded Hat
+- `clothes·a5657d`: Brown felt with a band of steel under the ribbon.
+- `clothes·2644f7`: Leather Chaps
+- `clothes·fc1cc6`: Fringed, and studded down the seam.
+- `clothes·24dee4`: Spurred Boots
+- `clothes·63597b`: Mesa Blanket
+- `clothes·1407d0`: Woven in seven bands. To the Hollowfolk the pattern is writing.
+- `clothes·228546`: Gold Pectoral
+- `clothes·94b023`: Quilted cotton under a stepped plate of gold, and a skirt of feathers.
+- `clothes·05cb81`: Feather Crown
+- `clothes·b215a3`: Forty-one feathers from three birds.
+- `clothes·53b842`: Gold Armbands
+- `clothes·52caee`: Beaded Leggings
+- `clothes·cdd4e6`: Jaguar Sandals
+- `clothes·ca1166`: Jaguar Cloak
+- `clothes·aedc28`: One jaguar, whole, under a collar of feathers.
+- `clothes·ae970e`: Lacquered Lamellar
+- `clothes·f8b1b5`: Red lacquer, laced in white. The boards at the shoulder turn an arrow.
+- `clothes·5d6c6c`: Crescent Helm
+- `clothes·c71a4a`: A black bowl under gilt horns, with four lames to guard the neck.
+- `clothes·7cee11`: Lacquered Greaves
+- `clothes·ded7b5`: Splint Sleeves
+- `clothes·9bdacf`: Black silk crossed in red, with a river-dragon worked on the back.
+- `clothes·1964eb`: River Court Robe
+- `clothes·d210d6`: Pale silk with waves at the hem. The knots in the sash are a rank.
+- `clothes·99af51`: Wooden Clogs
+- `clothes·029796`: River-Dragon Cloak
+- `clothes·468d8d`: The dragon goes up the back after a pearl it has not reached.
+- `clothes·762cee`: Bog-Iron Coat
+- `clothes·db50b9`: Woven reed with iron bosses dug out of the marsh.
+- `clothes·9d8f33`: Reed bound round iron, with moss to keep the damp out.
+- `clothes·6dd36d`: Reed Rain-Cape
+- `clothes·646cfc`: Four courses of cut reed. Rain does not reach the second.
+- `clothes·cb0fa8`: Six kinds of cloth and a rope belt, hung with herbs and small bottles.
+- `clothes·14fa69`: Wide enough for rain. The mushrooms are alive.
+- `clothes·2684ac`: Caulked to the thigh with pitch and moss.
+- `clothes·2034f9`: Four-Mirror Coat
+- `clothes·c13141`: Mail over red felt, with a polished mirror on each side to turn back harm.
+- `clothes·47057e`: Sheepskin Coat
+- `clothes·9c2f2a`: The fleece is worn inside. It is good to the snow line and some way above.
+- `clothes·85f439`: Crimson under saffron, and a hundred and eight beads.
+- `clothes·933492`: Red felt and fur, with three small mirrors.
+- `clothes·747528`: Prayer-Flag Cloak
+- `clothes·e5b26a`: Thirty-three flags. Each one is a wish for somebody else.
+- `clothes·e4d3db`: Obsidian Scale
+- `clothes·8ec414`: Black glass on scorched leather. The heat behind the scales has not gone out.
+- `clothes·b38302`: Two rows of flame, hemmed in gold.
+- `clothes·ac23a0`: Columns of black stone, standing as they cooled.
+- `clothes·f1b554`: Basalt Greaves
+- `clothes·994dde`: Basalt Gauntlets
+- `clothes·caba05`: Feather Scale
+- `clothes·5c4617`: Six rows of white feathers over blue felt, each quill tipped with steel.
+- `clothes·e0317b`: A leather vest and scarf, with folded wings to steer by.
+- `clothes·2c98e1`: Brown leather with goggles pushed up on the brow.
+- `clothes·78d6d7`: Winged Boots
+- `clothes·a9fe9a`: Feather Cloak
+- `clothes·e8553b`: White at the shoulder and blue at the tips. It takes some of the weight off whoever wears it.
+- `clothes·5c79d3`: Ironbark Plate
+- `clothes·2928a6`: Living bark, trained over a frame for thirty years and then cut free.
+- `clothes·08efdc`: Antlered Helm
+- `clothes·373fe5`: Bark and antler, with ivy that has taken.
+- `clothes·c15ca7`: Ironbark Greaves
+- `clothes·879b9b`: Ironbark Bracers
+- `clothes·88cb4f`: Bronze beaten into leaves and tempered to three colours of autumn.
+- `clothes·0d975b`: The vine at the hem flowers twice a year.
+- `clothes·935e49`: Green at the collar and turning at the hem.
+- `clothes·ab9520`: Black iron, ribbed in bone. The wardens who wore it kept the dead in.
+- `clothes·5ab8f8`: The front of a skull, set in iron, under antlers.
+- `clothes·6b481a`: Black over green, clasped with finger-bones.
+- `clothes·a9decc`: Thorned Hood
+- `clothes·6b5b39`: It was sewn for one person and has been worn by nine.
+- `clothes·cc26f6`: Boiler Plate
+- `clothes·f5eec4`: The shell of an engine, cut down to fit a chest. The fire behind the grate is real.
+- `clothes·5c29b2`: Riveted iron and two lamps to see by.
+- `clothes·d2bd12`: Piston Greaves
+- `clothes·f909b4`: Geared Gauntlets
+- `clothes·d60b1e`: Iron-Soled Boots
+- `clothes·bc154e`: Crystal Plate
+- `clothes·58917f`: Dark steel left in a cave for a century. The crystals took root in it.
+- `clothes·ad223a`: Crystal Crown
+- `clothes·ef7ae7`: They grow about the width of a hair each year.
+- `clothes·0283d2`: Crystal Gauntlets
+- `clothes·4fca44`: Spider-Silk Wraps
+- `clothes·2ae5d9`: One thread, four miles long, wound over black cloth.
+- `clothes·e36b19`: Jack of Plates
+- `clothes·116b93`: A quilted coat with squares of iron stitched in. Every farm in the Shires has one in a chest.
+- `clothes·8cab1d`: Wheat-Ear Helm
+- `clothes·c978c5`: A plain iron hat. The wheat in the band is this year's.
+- `clothes·c9ca5a`: Checked waistcoat, rolled sleeves and a hide apron.
+- `clothes·ccf029`: Hobnailed Boots
+- `clothes·9b21f3`: Harvest Cloak
+- `clothes·3a8d8b`: Green wool with seven ears of wheat sewn up from the hem.
+- `clothes·5d9da4`: Legion Plate
+- `clothes·28c631`: Six steel hoops over a red tunic, made by the ten thousand in imperial forges.
+- `clothes·ecf046`: Crested Helm
+- `clothes·453fff`: The crest runs from ear to ear, so that the line could see its captain.
+- `clothes·5d2d9b`: Legion Greaves
+- `clothes·c024bd`: Segmented Bracers
+- `clothes·a30315`: Marching Sandals
+- `clothes·325ef0`: Nailed soles, laced high over wool.
+- `clothes·546249`: Scarlet, with the laurel and the eagle.
+- `clothes·b936ac`: Thimble Cuirass
+- `clothes·c713a0`: A giant's pewter thimble with the crown cut out, and two spoon bowls for the shoulders.
+- `clothes·e0e91b`: Thimble Helm
+- `clothes·f3d6a4`: The top of the same thimble.
+- `clothes·677d41`: White-Harbour Cuirass
+- `clothes·6cb16c`: Bronze shaped to the body, with a wave round the hem and white linen under it.
+- `clothes·b2ea23`: White-Harbour Helm
+- `clothes·8c5a91`: One sheet of bronze, and a crest dyed in blue and white.
+- `clothes·fdba81`: Bronze Greaves
+- `clothes·f43126`: Bronze Bracers
+- `clothes·9832cf`: Dolphin Cloak
+- `clothes·d57b56`: White wool bordered in blue. Sailors' families weave them.
+- `clothes·8321c7`: Ninety-six gold pieces sewn over purple silk. Merchants of the Thousand Markets wear their savings on the road.
+- `clothes·469966`: Steel, with silk wound round it, and a ruby to hold the plume.
+- `clothes·628a24`: Fifty-four squares of silk, one from each loom the seller buys from.
+- `clothes·792f25`: Pale steel. The moon on the breast is not always the same shape.
+- `clothes·f4ace3`: Its stars are set as they stood on the night it was sewn.
+- `clothes·4a602d`: They make no sound.
+- `clothes·d44277`: Night-Sky Cloak
+- `clothes·5fdbfb`: The stars on it move in step with the ones overhead.
+- `clothes·8de2f8`: Fossil Plate
+- `clothes·707cb6`: Twelve ribs and a coiled shell, bound to leather.
+- `clothes·a0f215`: Drake-Skull Helm
+- `clothes·cb37a8`: The skull is older than the hills it came out of.
+- `clothes·4d3c6d`: Scaled Cloak
+- `clothes·c6ca42`: A shed skin, still green, with the spines left in.
+- `clothes·7426c4`: Banded shell in amber and black. It bends where you do.
+- `clothes·852373`: Shell plates with wire feelers. Wardens wear it so that the hive will know them.
+- `clothes·df9659`: Gold wool, with a comb begun at the hem.
+- `clothes·8d1104`: Four wings from an old queen. They fold by themselves.
+- `clothes·eb9637` d: Thick brown wool with a hood that lies on the shoulders.
+
 ### college.js (28 lines)
 - `college·4239cc`: In a burst around you
 - `college·f751ac` nature: Thorn and sting
@@ -6399,7 +6629,13 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `mylife·cb5179`: You look at the sky like a herder does, before you look at anything else.
 - `mylife·5b22d0`: You carry yourself like someone who has killed something bigger than a wolf.
 
-### news.js (254 lines)
+### news.js (260 lines)
+- `news·00f6cc`: Armour, robes and cloaks
+- `news·9c9c9e`: There are 228 new pieces to wear, each with its own model: plate, mail, leather, robes, cloaks, helms, hats, gloves, leggings and boots. They fit all sixteen peoples, from goblins to trollkin.
+- `news·8ad311`: Cloaks have their own place in your pack and go on over anything. Mail, scale and brigandine are now medium armour, which uses and teaches Heavy and Light together.
+- `news·50923b`: Each of the 24 Far Lands dresses its own way. The people there wear it, the sellers have it, and settling a land can win you a piece. Nearer home, see Hetta, Bram, Tobin and Nan in Halwick, Tamsin and Gorm in Saltmarrow, and Hix in Ironwater.
+- `news·33cf43`: Townsfolk are dressed for what they do, and raiders no longer all match. Foes sometimes drop what they had on.
+- `news·c39805`: A new character can choose from fourteen outfits, under Clothing. To see your outfit over your armour later, switch on Your own clothes in the System tab.
 - `news·7f9785`: The armouries of the Far Lands
 - `news·0fda48`: There are 191 new weapon and shield models. Every metal, from rusty to Lampwrought, now has its own shape for each kind of weapon, and all 14 spell staves look like what they do.
 - `news·55be8b`: 138 of them are new things to find. Each of the 24 Far Lands makes arms its own way: someone on the square sells them, the thing troubling the land carries one, and whoever rules it gives you one when you settle it.
@@ -6949,7 +7185,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `rules·c21886`: It smells of ${EFFECTS[f].n.toLowerCase()}, and of failure.
 - `rules·de57bd`: Journal updated
 
-### screens.js (114 lines)
+### screens.js (115 lines)
 - `screens·43dfe7`:  · will not open
 - `screens·1e4e2f`: That journey was started before Build 13.4. Magic, skills and levelling have changed, and it will not open. Start a new journey.
 - `screens·cbd51e`: That save would not open.
@@ -6995,6 +7231,7 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `screens·1ee2fc`: ${d.framed} ${d.framed === 1 ? 'person' : 'people'} taken in by the Watch on your word
 - `screens·9aae8a`: ${Math.round(d.ridden)} paces on a borrowed pony
 - `screens·b0a89b`: ${Object.keys(S.world.found).length} of 19 places found
+- `screens·4055fc`: under your armour
 - `screens·625119`: Fights and spells move as the art chat made them.
 - `screens·c885bc`: Fights and spells use the classic poses.
 - `screens·93c079`: Spells glow.
@@ -8564,6 +8801,10 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 
 ### towns.js (1 lines)
 - `towns·ed62d9`: s standard facing the Moon
+
+### townwear.js (2 lines)
+- `townwear·5df57f`: Shirt and waistcoat
+- `townwear·a2db05`: Dress and apron
 
 ### travel.js (18 lines)
 - `travel·799db1`: The Choir Catacombs

@@ -1,0 +1,141 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1400,
+  900
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 400,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.WR = (ids) => { const { S, R, X } = wf; for (const k of ['head','chest','legs','feet','hands','back']) delete S.eq[k]; for (const id of ids.split(' ')) { if (!R.itemCount(id)) R.addItem(id, 1, true); R.equip(id, true); } X.regear(); return ids.split(' ').every(id => R.isEquipped(id)); }; window.AT = (x, z, yaw, cam) => { const p = wf.G.player; p.x = x; p.z = z; p.yaw = yaw; wf.G.camYaw = cam; wf.G.camPitch = .15; wf.step(3); }; 1",
+   "wait": 4000
+  },
+  {
+   "js": "(async()=>{const {SUITS}=await import('./js/suitlist.js');const {ITEMS}=await import('./js/data.js');const T=wf.X.suitTest;const ids=[...SUITS];let bad=[];await Promise.all(ids.map(id=>T.fetchSuit(id).then(s=>{if(!s||!s.nv)bad.push(id)})));const noItem=ids.filter(id=>!ITEMS[id]),noArt=ids.filter(id=>ITEMS[id]&&ITEMS[id].look?.art!==id),noName=ids.filter(id=>!ITEMS[id]?.name);const {EFFECTS}=await import('./js/data.js');const badFx=[];for(const id in ITEMS){const f=ITEMS[id].fx;if(f&&!Array.isArray(f))for(const k in f)if(!EFFECTS[k])badFx.push(id+':'+k)}window.A1=[ids.length,bad,noItem,noArt,noName,badFx]})();1",
+   "wait": 30000
+  },
+  {
+   "js": "JSON.stringify(window.A1)",
+   "expect": "window.A1&&A1[0]>=228&&A1.slice(1).every(a=>a.length===0)"
+  },
+  {
+   "js": "(async()=>{const {ITEMS}=await import('./js/data.js');const o={};for(const id in ITEMS){const d=ITEMS[id];if(d.type!=='armor'||!d.look?.art)continue;const robe=/^c_robe/.test(id)?'robe':d.slot==='back'?'cloak':d.cls+' '+d.slot;o[robe]=(o[robe]||0)+1}window.A2=o})();1",
+   "wait": 300
+  },
+  {
+   "js": "JSON.stringify(window.A2)",
+   "expect": "A2.robe>=16&&A2.cloak>=16&&A2['heavy chest']>=16&&A2['medium chest']>=16&&A2['light chest']>=16"
+  },
+  {
+   "js": "WR('a_mail_chain a_legs_chain a_boots a_gloves a_coif_chain c_cloak_storm')",
+   "expect": "wf.S.eq.back==='c_cloak_storm'&&wf.S.eq.chest==='a_mail_chain'&&wf.R.armorKinds().heavy===1.5&&wf.R.armorRating()>10",
+   "wait": 500
+  },
+  {
+   "js": "AT(0,30,.5,.5);1",
+   "wait": 1500,
+   "shot": "t250_chain.png"
+  },
+  {
+   "js": "WR('a_cuirass_dead a_greaves_dead a_boots_dead a_gaunt_dead a_helm_dead c_cloak_dead')",
+   "wait": 800
+  },
+  {
+   "js": "AT(0,30,.5,.5);1",
+   "wait": 900,
+   "shot": "t250_dead.png",
+   "expect": "wf.G.player.model.suit&&wf.G.player.model.suit.ready&&wf.G.player.model.suit.ids.length===6"
+  },
+  {
+   "js": "WR('c_robe_dream c_hat_dream a_boots_dream c_cloak_dream c_gloves_mage')",
+   "wait": 800
+  },
+  {
+   "js": "AT(0,30,.5,.5);1",
+   "wait": 900,
+   "shot": "t250_dream.png"
+  },
+  {
+   "js": "(()=>{const {S,R}=wf;return [R.maxMp(),R.fxP('fortMp'),R.fxP('quiet'),wf.X.noiseK()]})()",
+   "expect": "wf.R.fxP('fortMp')>=60&&wf.R.fxP('quiet')>=9&&wf.X.noiseK()<.9"
+  },
+  {
+   "js": "wf.X.menu('items');[...document.querySelectorAll('.pk-slot')].map(d=>d.querySelector('small')?.textContent).join(',')",
+   "wait": 700,
+   "shot": "t250_pack.png",
+   "expect": "[...document.querySelectorAll('.pk-slot')].length===12&&!!document.querySelector('.pk-slot.full[data-id=back]')"
+  },
+  {
+   "js": "(()=>{const t=[...document.querySelectorAll('.pk-tile')].find(e=>e.title==='Chain Hauberk');t.click();return document.querySelector('#modal').innerText.includes('Medium')})()",
+   "wait": 300,
+   "expect": "document.querySelector('#modal').innerText.includes('Medium')"
+  },
+  {
+   "js": "document.querySelector('#modal [data-a=close]').click();1",
+   "wait": 200
+  },
+  {
+   "js": "(()=>{const {S,R}=wf;R.addItem('c_cloak_wool',1,true);S.eq.chest='c_cloak_wool';delete S.eq.back;R.save();R.load();return [S.eq.chest,S.eq.back]})()",
+   "expect": "wf.S.eq.back==='c_cloak_wool'&&!wf.S.eq.chest"
+  },
+  {
+   "js": "(()=>{document.getElementById('title').classList.add('hide');wf.G.titleCam=false;wf.Gm.startGame();document.getElementById('hud').classList.remove('hide');wf.step(5);return wf.G.cell.id})()",
+   "wait": 1500
+  },
+  {
+   "js": "AT(-6,8,.5,1.2);1",
+   "wait": 9000,
+   "shot": "t250_town.png"
+  },
+  {
+   "js": "(()=>{const l=wf.G.ents.filter(e=>e.t==='npc'&&e.model.root.visible);const d=l.filter(e=>e.model.root.userData.dress?.mesh);return [l.length,d.length,d.filter(e=>e.model.root.userData.dress.lod===1).length,d.filter(e=>e.model.root.userData.dress.lod===0).length]})()",
+   "expect": "(()=>{const l=wf.G.ents.filter(e=>e.t==='npc'&&e.model.root.visible);const d=l.filter(e=>e.model.root.userData.dress?.mesh);return d.length>=l.length*.9&&d.some(e=>e.model.root.userData.dress.lod===1)&&d.some(e=>e.model.root.userData.dress.lod===0)})()"
+  },
+  {
+   "js": "(async()=>{const P=await import('./js/people.js');const s=k=>(P.NPCS[k].sells||[]).map(x=>x[0]);window.A5=[s('hetta').includes('a_mail_chain'),s('tobin').includes('c_smock'),s('nan').includes('c_gown'),s('tamsin').includes('a_coat_storm'),s('corwin').includes('c_robe_conj'),s('mags').includes('a_coat_dark')]})();1",
+   "wait": 200
+  },
+  {
+   "js": "JSON.stringify(window.A5)",
+   "expect": "window.A5.every(Boolean)"
+  },
+  {
+   "js": "(async()=>{const m=await import('./js/armory.js');const L={zone:'sands',gx:3,gy:5,level:12,town:'Test',folkNames:[{name:'A',trade:'smith'},{name:'B',trade:'x'},{name:'C',trade:'x'},{name:'D',trade:'x'},{name:'E',trade:'x'}],ruler:{title:'King',name:'Ko'}};wf.X.farTrade({id:'far_3_5',far:L},m.farSeller(L),()=>{});const t=document.getElementById('modal').innerText;window.FT=[t.includes('Dune Scimitar'),t.includes('Sun-Guard Corselet'),t.includes('Turban'),wf.X.farPrize(L)];})();1",
+   "wait": 700,
+   "shot": "t250_farshop.png"
+  },
+  {
+   "js": "JSON.stringify(window.FT)",
+   "expect": "window.FT&&FT[0]&&FT[1]&&FT[2]&&!!FT[3]"
+  },
+  {
+   "js": "(document.querySelector('#modal [data-a=close]')||document.querySelector('#modal [data-a=back]'))?.click();1",
+   "wait": 200
+  },
+  {
+   "js": "(()=>{const {G,Gm}=wf;Gm.enterCell('vale',{x:0,z:150,yaw:0});wf.step(5);const o=[];for(let i=0;i<6;i++){const e=Gm.spawnMob('bandit',-5+i*2,158,{seed:i});e.hostilePC=false;e.asleep=true;o.push(e.model.Lk.wear)}window.BD=o;AT(0,150,0,Math.PI);return o})()",
+   "wait": 5000,
+   "shot": "t250_bandits.png",
+   "expect": "new Set(BD).size>=3"
+  },
+  {
+   "js": "(()=>{let n=0,c=0;for(let i=0;i<200;i++){const e={model:{Lk:{wears:1,wear:'a_coat_canyon a_boots_canyon'}}};for(const q of wf.X.dropGear(e)){n++;if(q[0]==='a_coat_canyon')c++}}return [n,c]})()",
+   "expect": "wf.X.chestWorn({model:{Lk:{wears:1,wear:'a_coat_canyon'}}})===true"
+  },
+  {
+   "js": "(()=>{wf.S.seed=424242;wf.S.world.flags.tutDone=1;wf.S.quests.first={st:100};wf.S.opts.hints=false;wf.X.farLandTest.FS().open=1;wf.X.farGo(0,-1,'north');wf.step(20);const c=wf.G.cell;wf.Gm.enterCell(c.id,{x:0,z:12,yaw:Math.PI});wf.step(20);return [c.id,c.far?.zone,(c.folk||[]).map(o=>o.ent.model.Lk.wear)]})()",
+   "wait": 6000,
+   "expect": "(wf.G.cell.folk||[]).filter(o=>o.ent.model.Lk.wear).length>=6"
+  },
+  {
+   "js": "AT(0,3,Math.PI,0);1",
+   "wait": 5000,
+   "shot": "t250_far.png"
+  },
+  {
+   "js": "(()=>{const l=(wf.G.cell.folk||[]).map(o=>o.ent);return [l.length,l.filter(e=>e.model.root.userData.dress?.mesh).length,(window.wfArtErrors||[]).slice(0,4),(window.wfErrors||[]).slice(0,4)]})()",
+   "expect": "(window.wfErrors||[]).length===0&&(window.wfArtErrors||[]).length===0"
+  }
+ ]
+}

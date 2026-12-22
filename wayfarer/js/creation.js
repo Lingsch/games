@@ -281,11 +281,11 @@ export function sculpt(T,o,lite,skin,originalHair,headwear,chest){
 export function express(m,name){
  if(m.pose.frame===name)return
  m.pose.frame=name
- const c=m.creation,attr=m.root.userData.skin.geometry.attributes.position
+ const face=m.root.userData.dress?.body||m.root.userData.skin.geometry,c=m.creation,attr=face.attributes.position
  const rest=c.rest,closed=name==='shut'||name==='sleep'
  // Hide glints and iris during sleep and blinks. Only touch the eye colors on crossing the lid state.
  if(!!c.closed!==closed){
-  const paint=m.root.userData.skin.geometry.attributes.color
+  const paint=face.attributes.color
   if(closed){
    c.eyePaint=paint.array.slice(c.first*3)
    for(let k=c.first*3;k<paint.array.length;k+=3)paint.array.set([.15,.102,.145],k)

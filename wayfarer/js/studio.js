@@ -25,7 +25,7 @@ export function studio(){
   return row('Choose a body. Your background below determines skills, powers and story reactions.','form',forms.map(f=>f.n),state.current)
    +'<h3 style="margin-top:16px">Gameplay background</h3>'
  }
- function page(human){
+ function page(human,outfit='',dressed=false){
   const o=data(),f=model()
   let s=row('View','view',['Full body','Portrait'],+state.close)
    +row('Turn','turn',['Front','Left','Right','Back'],state.turn)
@@ -58,7 +58,7 @@ export function studio(){
   if(state.tab===5)s+=choose('horns','Horns')+choose('antenna','Antennae')+choose('gills','Gills')+choose('accent','Accent color')
   if(state.tab===6)s+=choose('wings','Wings')+choose('tattoo','Cheek tattoos')+choose('accent','Accent color')
   if(state.tab===7)s+=choose('ruin','Corruption appearance')+'<p>Cosmetic only. This does not change your allegiance or the world.</p>'
-  if(state.tab===8)s+=choose('coat','Overgarment')+choose('cloth','Fabric')+choose('border','Trim')
+  if(state.tab===8)s+=outfit+(dressed?'':choose('coat','Overgarment')+choose('cloth','Fabric')+choose('border','Trim'))
   if(state.tab===9)s+=choose('mantle','Shoulders')+choose('belt','Belt accessory')+choose('badge','Brooch')+'<p>Cosmetic only. These items do not change gear stats.</p>'
   return s+group('Shape',button('shuffle',0,'Randomize',false)+button('reset',0,'Reset shape',false))
  }
