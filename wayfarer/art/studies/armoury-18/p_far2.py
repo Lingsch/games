@@ -2,28 +2,31 @@
 from p_far import *
 from p_delve import d_lectern as _lect
 from p_kit import lit
+def stir(m,k):                                           # every part from the k-th on moves with the wind (zone 252)
+    for p in m.parts[k:]:lit(m,p[0],252)
 def tuft(m,x,y,z,s,c0,c1,sq=.78,seed=1,seg=13,rows=8):       # a ball of leaves: rough edge, light on top
-    m.lathe([(s*math.sin(math.pi*i/rows),-s*sq*math.cos(math.pi*i/rows)) for i in range(rows+1)],seg,lambda co,n,t:lerp(C(c0),C(c1),sstep(-.5,.9,n.y))*(1+.15*noise(co,1.8)),M=TR(x,y,z),deform=lambda v,a:v*(1+.12*math.sin(a*4+v.y*2.1+seed)+.06*math.sin(a*9+seed)),angle=46)
+    k_=len(m.parts);m.lathe([(s*math.sin(math.pi*i/rows),-s*sq*math.cos(math.pi*i/rows)) for i in range(rows+1)],seg,lambda co,n,t:lerp(C(c0),C(c1),sstep(-.5,.9,n.y))*(1+.15*noise(co,1.8)),M=TR(x,y,z),deform=lambda v,a:v*(1+.12*math.sin(a*4+v.y*2.1+seed)+.06*math.sin(a*9+seed)),angle=46)
+    stir(m,k_)
 def trunk(m,P,r0,r1,c0=0x4a3222,c1=0x9a7048,seg=9,k=4):m.tube(spline([V3(*p) for p in P],k),lambda u:lerp(r0,r1,u)*(1+.35*max(0,1-u*7)),seg,lambda co,n,t:lerp(C(c0),C(c1),sstep(-.7,.9,n.z*.4+n.y*.5+.2))*(1+.14*noise(co,5)),angle=60)
 def fp_pine():
-    m=M_('fp_pine');trunk(m,[(0,-.1,0),(.02,1.2,0),(0,2.4,0)],.20,.12);k=16
+    m=M_('fp_pine');trunk(m,[(0,-.1,0),(.02,1.2,0),(0,2.4,0)],.20,.12);k=16;k_=len(m.parts)
     for r,(y,R,H,c0,c1) in enumerate(((1.05,1.28,1.25,0x1f4a30,0x4a9058),(1.80,1.06,1.15,0x235236,0x569a60),(2.55,.80,1.05,0x28583a,0x62a468),(3.25,.52,1.15,0x2d6040,0x70b074))):
         ring=lambda q,yy,j,ph:[V3(q*(1 if i%2 else .74)*math.sin(TAU*i/k+ph),yy-(j if i%2 else 0),q*(1 if i%2 else .74)*math.cos(TAU*i/k+ph)) for i in range(k)]
         ph=r*.4;m.loft([ring(R*.30,y+.10,0,ph),ring(R,y,.22,ph),ring(R*.60,y+H*.42,.08,ph),ring(R*.10,y+H,0,ph)],lambda co,n,t,c0=c0,c1=c1,y=y,H=H:lerp(C(c0),C(c1),sstep(-.5,.8,n.y)*.7+.3*sstep(y,y+H,co.y)),angle=34)
-    return m
+    stir(m,k_);return m
 def fp_oak():
     m=M_('fp_oak');trunk(m,[(0,-.1,0),(.05,.9,.02),(-.02,1.9,0),(.05,2.6,0)],.30,.17);trunk(m,[(.02,1.6,0),(.55,2.2,.2),(.95,2.7,.3)],.11,.06,seg=6,k=2);trunk(m,[(0,1.7,0),(-.5,2.3,-.2),(-.85,2.8,-.2)],.11,.06,seg=6,k=2)
     for i,(x,y,z,s) in enumerate(((0,3.25,0,1.22),(.98,2.98,.32,.84),(-.96,3.02,-.18,.88),(.20,2.85,.92,.78),(-.10,2.90,-.95,.78),(.32,3.95,.10,.74))):tuft(m,x,y,z,s,0x2f6a2a,0x9ad05c,seed=i*1.7)
     return m
 def fp_palm():
     m=M_('fp_palm');Q=spline([V3(0,-.1,0),V3(.10,1.1,0),V3(.32,2.3,0),V3(.62,3.45,0)],4);n=len(Q)
-    m.tube(Q,lambda u:(.175-.06*u)*(1+.12*(int(u*16)%2)),9,lambda co,nn,t:lerp(C(0x7a5a38),C(0xc8a470),sstep(-.6,.9,nn.z*.5+nn.y*.6+.2))*(1.0 if (t//1000)%2 else .82),ringtag=True,angle=50);T=V3(.62,3.45,0)
+    m.tube(Q,lambda u:(.175-.06*u)*(1+.12*(int(u*16)%2)),9,lambda co,nn,t:lerp(C(0x7a5a38),C(0xc8a470),sstep(-.6,.9,nn.z*.5+nn.y*.6+.2))*(1.0 if (t//1000)%2 else .82),ringtag=True,angle=50);T=V3(.62,3.45,0);k_=len(m.parts)
     for i in range(10):
         a=TAU*i/10+.2*(i%2);L=1.75 if i%2 else 1.45;up=.42 if i%2 else .62;M=TR(*T)@RY(a);k=11;R=[]
         for j in range(k):u=j/(k-1);w=.30*math.sin(math.pi*min(1,.10+u*.88))*(1 if j%2 else .55);c=V3(0,up*math.sin(u*2.3)-.75*u*u,L*u);R.append([M@(c+V3(-w,-w*.45,-.10*(j%2))),M@(c+V3(0,.02,0)),M@(c+V3(w,-w*.45,-.10*(j%2))),M@(c+V3(0,-.006,0))])
         m.loft(R,lambda co,nn,t:lerp(C(0x2a7a34),C(0xa8e068),sstep(-.4,.9,nn.y))*(.90 if t in(2,3) else 1),angle=40)
     for a in(.3,1.9,3.6):ball(m,.12,lambda co,n,t:C(0x6a4426)*lerp(.6,1.4,sstep(-.6,.9,n.y+n.z*.3)),M=TR(T.x+.15*math.sin(a),T.y-.14,T.z+.15*math.cos(a)),seg=9,rows=6)
-    return m
+    stir(m,k_);return m
 def ribbed(m,P,r,n=9,c0=0x2f6f3e,c1=0x86c47c,k=5):
     Q=spline([V3(*p) for p in P],k);up=None;R=[]
     for i,p in enumerate(Q):
@@ -58,12 +61,12 @@ def fp_bamboo():
         for p,q_ in zip(Q,Q[1:]):m.tube([p+(q_-p)*t for t in(0,.06,.94,1)],lambda u:.052 if .03<u<.97 else .064,7,lambda co,nn,t:lerp(C(0x4a8a38),C(0xb8dc78),sstep(-.6,.9,nn.z*.5+nn.y*.3+.2)),angle=50,ao=.6)
         for j in range(3,n+1):
             for s in range(2):b=a+j*1.9+s*2.6;lf(m,tuple(Q[j]),(math.sin(b),.10,math.cos(b)),(0,1,0),.46,.050,0x3a7a2e,0xa8dc68)
-    return m
+    stir(m,0);return m
 def fp_reed():
     m=M_('fp_reed');rn=random.Random(4)
     for i in range(16):a=i*2.4;q=.10*math.sqrt(i);x,z=q*math.sin(a),q*math.cos(a);H=rn.uniform(.8,1.5);b=rn.random()*TAU;m.loft([[V3(x+s*w*math.cos(b)+.24*u*u*math.sin(a),H*u,z-s*w*math.sin(b)+.24*u*u*math.cos(a)) for s in(-1,1)]+[V3(x+.24*u*u*math.sin(a)+.004,H*u,z+.24*u*u*math.cos(a)+.004)] for u,w in((0,.022),(.5,.026),(1,.002))],lambda co,n,t:lerp(C(0x4a6a2c),C(0xc0d080),sstep(0,1.3,co.y)),angle=60)
     for i in range(5):a=i*1.35+.4;x,z=.24*math.sin(a),.24*math.cos(a);H=1.35+.12*(i%3);tb(m,[(x,0,z),(x*1.2,H,z*1.2)],.012,0x8a9a50,5,1);ro(m,[(0,0),(.034,.02),(.038,.22),(.030,.26),(.006,.27),(.005,.36),(0,.36)],(x*1.2,H-.26,z*1.2),0x6a4022,7)
-    return m
+    stir(m,0);return m
 def fp_ice():
     m=M_('fp_ice');P=lambda co,n,t:lerp(C(0x5aa8d0),C(0xf8ffff),sstep(-.6,.9,n.y*.5+n.z*.4-n.x*.3))
     for x,z,h,r,tx,tz in((0,0,2.7,.40,.02,.03),(.50,.16,1.7,.28,-.22,.10),(-.42,.20,1.45,.26,.24,.12),(.12,-.40,1.2,.22,.0,-.26),(-.20,.55,.8,.17,.10,.36),(.78,-.12,.72,.15,-.4,0)):ro(m,[(0,-.05),(r,-.05),(r*.86,h*.30),(r*.52,h*.68),(0,h)],(x,0,z),0,6,P,RZ(tx)@RX(tz),angle=12)
@@ -92,9 +95,12 @@ def fp_thorn():
             if j%4==2:ball(m,.048,lambda co,n,t:C(0xb82a4a)*lerp(.6,1.4,sstep(-.4,.9,n.y+n.z*.4)),M=TR(p.x,p.y-.06,p.z),seg=7,rows=5)
     return m
 def fp_rock():
-    m=M_('fp_rock')
-    for i,(x,z,s,k) in enumerate(((0,0,.82,.70),(.72,.26,.44,.8),(-.62,.34,.38,.7),(.18,.70,.27,.75),(-.30,-.55,.33,.8))):rocky(m,(x,-.08,z),(s*1.15,s*k*.86,s),vr(0x9a9688,.08),i+4,9,6,k=.26)
-    m.lathe([(0,-.02),(.52,0),(.40,.07),(0,.10)],12,lambda co,n,t:C(0x6a8a44)*lerp(.7,1.15,sstep(-.1,1,n.y))*(1+.12*noise(co,8)),M=TR(-.10,.92,.02)@RX(.12),deform=lambda v,a:v*(1+.18*math.sin(a*4)),angle=60);return m
+    m=M_('fp_rock');c=C(vr(0x9a9688,.04))
+    def moss(co,n,t):
+        q=c*lerp(.60,1.18,sstep(-.75,.95,n.y*.75+n.z*.25))*(1+.13*noise(co,2.6));g=sstep(.55,.88,n.y+.30*noise(co,2.1))
+        return lerp(q,lerp(C(0x4c6e38),C(0x9cc068),sstep(.3,1,n.y))*(1+.16*noise(co,6)),g)
+    for i,(x,z,s,k) in enumerate(((0,0,.82,.70),(.72,.26,.44,.8),(-.62,.34,.38,.7),(.18,.70,.27,.75),(-.30,-.55,.33,.8))):rocky(m,(x,-.08,z),(s*1.15,s*k*.86,s),vr(0x9a9688,.08),i+4,11 if i==0 else 9,7 if i==0 else 6,k=.26,paint=moss if i==0 else None)
+    return m
 def fl_cairn():
     m=M_('fl_cairn')
     for i,(y,s) in enumerate(((0,.62),(.52,.46),(.90,.34),(1.18,.22))):rocky(m,(.03*math.sin(i*2),y-.04,.03*math.cos(i)),(s,s*.52,s*.9),vr(0x8f8a80,.08),i+2,9,5,k=.14)
