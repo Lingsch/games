@@ -14,6 +14,15 @@ Keep the existing HD, rig, timing and interactive object standards. Include plac
 
 **Cycle report.** State what changed, where and how a player can try it, what remains unpublished or untested, which roadmap goal it advances, and the next three planned builds. Include branch, revision, tests, blockers and next owner. Update your handoff and end replies with the three project links.
 
+## Art 16 · HD food, weapons and shields · live December 21, 2026 CT
+
+Rod asked for the recent models to be higher quality, approved a three-piece sample, and asked for it to be published. [Build 16.31](https://github.com/Lingsch/games/commit/9575d21f4a7509410597e32e40b6f207342ac6b2) is on main and gh-pages. [Blender sources and picture sheets](https://github.com/Lingsch/games/tree/c15f7d63b2935493184b9a587a9ed3bfe901545d/wayfarer/art/studies/gear-hd-16) are on wayfarer-art.
+
+- 41 models replace the Art 12 and 13 shapes and the older weapons and shields: 9 foods, 10 weapons and tools, 5 shields and 17 named pieces. Named pieces are chosen by `look.art` in data.js. `js/gearart.js` loads `art/gear/gear.bin` and falls back to the old shapes.
+- Tidebreaker and the Humming Hammer now use the approved Batch 03 HD props. Art 14 clips and the Art 15 shield-bearer patch were not part of this build.
+- Tests: fight, combat, bow, items, people, clips, spell effects and the new t233_gear passed. t1_boot step 8 and t95_stats fail the same way on 16.30.
+- Open: frame rate on a physical phone. The other produce in Odda's crates, the hoe, broom, torch, lantern and fishing rod keep their older shapes.
+
 ## Combat cycle · Build 15 delivered December 18, 2026 CT
 
 **2 of 4 combat art builds delivered.** [Art 15 package](https://github.com/Lingsch/games/tree/a6296d66ba19a38e844e0dbe469ded819be8a836/wayfarer/art/studies/combat-15) on wayfarer-art. One pilot rig: existing Gilt Shield-Bearer with iron sword and kite shield. Adds shield-led approach, light attack anticipation and a sustained overhead tell. Verified patch on 16.28 plus Art 14 bindings. Four attacks passed headless pose sampling and single damage-event timing. No rendered encounter or handheld measurement yet. Gameplay owns integration, normal-camera review and release. Confirm the encounter before expanding to other rigs.
