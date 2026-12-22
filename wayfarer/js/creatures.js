@@ -4,6 +4,7 @@ import * as THREE from './three.js';
 import { GB, shade, mix } from './geo.js';
 import { charMat } from './toon.js';
 import { clamp, TAU, strike } from './core.js';
+import { dressBeast } from './beastart.js';
 
 // len: body length, g: girth, leg: leg length, nk: neck length, hd: head size, sn: snout length
 export const BEASTS = {
@@ -26,21 +27,24 @@ export const BEASTS = {
   horse_wild: { len: 1.35, g: .3, leg: .68, nk: .48, hd: .17, sn: .2, ear: 'point', tail: 'horse', col: 0xc8a066, belly: 0xe0c08a, mane: 0x4a3420, s: 1 },
   bear: { len: 1.35, g: .42, leg: .5, nk: .14, hd: .24, sn: .14, ear: 'round', tail: 'short', col: 0x5e4230, belly: 0x7a5a40, hump: 1, s: 1.1 },
   rabbit: { len: .3, g: .1, leg: .1, nk: .04, hd: .09, sn: .03, ear: 'long', tail: 'short', col: 0xc8b08a, belly: 0xf4ead8, tailTip: 0xffffff, hop: 1, s: 1 },
+  jaguar: { len: 1.14, g: .26, leg: .44, nk: .21, hd: .22, sn: .1, ear: 'round', tail: 'long', col: 0xd8a040, belly: 0xf0e0b0, s: 1 },
+  ape: { len: .95, g: .34, leg: .52, nk: .1, hd: .22, sn: .08, ear: 'round', tail: 'short', col: 0x3a3430, belly: 0x7a6a60, hump: 1, s: 1 },
   rat: { len: .26, g: .07, leg: .05, nk: .02, hd: .07, sn: .06, ear: 'round', tail: 'long', col: 0x6a6258, belly: 0x8a8278, s: 1 },
 };
 // other files can add whole frames of their own here (farbeasts.js does): a maker returns a model with its own `anim`
 export const BEAST_MAKERS = {};
 export function buildBeast(type, o = {}) {
   if (BEAST_MAKERS[type]) return BEAST_MAKERS[type](o);
-  if (type === 'chicken' || type === 'crow') return buildBird(type, o);
-  if (type === 'wasp') return buildWasp(o);
-  if (type === 'sapling') return buildSapling(o);
-  if (type === 'spider') return buildSpider(o);
-  if (type === 'crab') return buildCrab(o);
+  if (type === 'chicken' || type === 'crow') return dressBeast(buildBird(type, o), type, o);
+  if (type === 'wasp') return dressBeast(buildWasp(o), type, o);
+  if (type === 'sapling' || type === 'treant') return dressBeast(buildSapling(o), type, o);
+  if (type === 'hydra' || type === 'hydrahead') return dressBeast(buildSapling({ bark: 0x6a1a10, dk: 0x3a0a08, leaf: 0xff6a1a, lf2: 0xffb030, ...o }), type, o);
+  if (type === 'spider' || type === 'scorpion') return dressBeast(buildSpider(o), type, o);
+  if (type === 'crab' || type === 'magma') return dressBeast(buildCrab(o), type, o);
   if (type === 'spirit') { const mat = charMat({ lit: 1, rim: 1 }), root = new THREE.Group(), body = new THREE.Group(), gb = new GB(), c = o.col ?? 0xff8020; root.add(body); body.position.y = 1.1;
     gb.sph(.3, 9, 7, { s: [1, 1.15, 1], col: [c, 0xfff0a0] }); for (let i = 0; i < 5; i++) gb.cone(.14, .5, 5, { p: [Math.cos(i * 1.26) * .2, .32, Math.sin(i * 1.26) * .2], r: [Math.sin(i * 1.26) * .5, 0, -Math.cos(i * 1.26) * .5], col: [c, 0xffe060] });
     for (const sx of [-1, 1]) gb.sph(.06, 6, 5, { p: [sx * .11, .06, .25], s: [1, 1.5, .6], col: 0x2a1408 }); gb.cone(.2, .5, 6, { p: [0, -.4, 0], r: [Math.PI, 0, 0], col: [0xffe060, c] }); body.add(gb.mesh(mat, true));
-    return { kind: 'bird', root, body, B: { head: body, FL: new THREE.Group(), FR: new THREE.Group(), wL: new THREE.Group(), wR: new THREE.Group() }, mat, d: {}, baseY: 1.1, height: 1.5, pose: { cyc: 0, t: 0 }, radius: .35, spirit: true }; }
+    return dressBeast({ kind: 'bird', root, body, B: { head: body, FL: new THREE.Group(), FR: new THREE.Group(), wL: new THREE.Group(), wR: new THREE.Group() }, mat, d: {}, baseY: 1.1, height: 1.5, pose: { cyc: 0, t: 0 }, radius: .35, spirit: true }, type, o); }
   const d = { ...BEASTS[type], ...o }, mat = charMat(), root = new THREE.Group(), body = new THREE.Group(); root.add(body);
   const { len, g, leg, nk, hd, sn } = d, col = d.col, bel = d.belly, dk = shade(col, .7);
   body.position.y = leg + g * .55; const B = {};
@@ -87,7 +91,7 @@ export function buildBeast(type, o = {}) {
     else if (d.tail === 'horse') gb.cone(g * .35, leg * 1.05, 6, { p: [0, -leg * .42, -g * .25], r: [Math.PI + .25, 0, 0], col: [d.mane, shade(d.mane, 1.3)] });
     put(B.tail, gb); }
   root.scale.setScalar(d.s);
-  return { kind: 'quad', root, body, B, mat, d, baseY: leg + g * .55, height: (leg + g * 2 + (nk + hd) * .7) * d.s, pose: { cyc: Math.random() * 6, t: Math.random() * 9 }, radius: Math.max(g * 1.2, len * .42) * d.s };
+  return dressBeast({ kind: 'quad', root, body, B, mat, d, baseY: leg + g * .55, height: (leg + g * 2 + (nk + hd) * .7) * d.s, pose: { cyc: Math.random() * 6, t: Math.random() * 9 }, radius: Math.max(g * 1.2, len * .42) * d.s }, type, d);
 }
 // a walking sapling: a young tree that has decided against staying put. Bird frame: roots for feet, two boughs where wings would be
 function buildSapling(o) {

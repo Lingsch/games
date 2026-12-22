@@ -224,5 +224,6 @@ const tickWas = X.fxTick; X.fxTick = dt => { tickWas?.(dt); spellTick(dt); };
 // kind, whoever struck, whoever was struck (or the ground), and for the ground how wide
 X.impact = (kind, src, at, wide = 0) => { if (!BLOW[kind] || !on() || !at || S.opts?.fxHits === false) return; const p = G.player; if (p && Math.hypot(at.x - p.x, at.z - p.z) > 26) return; const yaw = src ? Math.atan2(src.x - at.x, src.z - at.z) : 0, h = at.h || 1.7;
   if (kind === 'slam') return void start('~slam', 'me', { x: at.x, y: (at.y || 0) + 1.15, z: at.z, h: 1.7 }, { fixed: 1, k: wide || 2.4, yaw: Math.random() * 6 });
-  const r = (at.r || .4) + .12; start('~' + kind, 'me', { x: at.x + Math.sin(yaw) * r, y: (at.y || 0) + h * .62, z: at.z + Math.cos(yaw) * r, h: 1.7 }, { fixed: 1, k: Math.max(.8, Math.min(1.7, h / 1.7)), yaw, roll: kind === 'cut' || kind === 'heavy' ? (Math.random() - .5) * 2.2 : 0 }); };
+  const eye = at === p && S.opts?.fp, r = (at.r || .4) + (eye ? .75 : .12);      // through your own eyes a mark on you is small, and a little way off
+  start('~' + kind, 'me', { x: at.x + Math.sin(yaw) * r, y: (at.y || 0) + h * (eye ? .5 : .62), z: at.z + Math.cos(yaw) * r, h: 1.7 }, { fixed: 1, k: eye ? .34 : Math.max(.8, Math.min(1.7, h / 1.7)), yaw, roll: kind === 'cut' || kind === 'heavy' ? (Math.random() - .5) * 2.2 : 0 }); };
 X.spellArtTest = { BLOW, BY, IDS, PAL, live, start, stop, compile, load, tick1, spellTick, isReady: () => ready, artOf };

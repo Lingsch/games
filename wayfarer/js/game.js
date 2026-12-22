@@ -39,7 +39,7 @@ export function removeEnt(e) { const g = e.model.root.parent; if (g) { g.remove(
 const gearLooks = g => { const o = {}; for (const k in g || {}) if (g[k]) o[k] = k === 'offhand' ? { type: g[k] } : ITEMS[g[k]]?.look; return o; };
 export function spawnMob(mk, x, z, o = {}) {
   const d = MOBS[mk], c = G.cell; let model;
-  if (d.model[0] === 'beast') model = buildBeast(d.model[1], d.model[2] || {}); else if (d.model[0] === 'spirit') model = buildBeast('spirit', { col: d.model[1] });
+  if (d.model[0] === 'beast') model = buildBeast(d.model[1], d.model[2] || {}); else if (d.model[0] === 'spirit') model = buildBeast('spirit', { col: d.model[1], who: mk });
   else model = buildHuman(makeLook(mk + (o.seed ?? Math.round(x * 7 + z * 13)), { ...d.model[1], ...(o.resident?farLook(...o.resident):{}), ...X.wearOf?.(mk, o.seed ?? Math.round(x * 7 + z * 13), o.resident) }), gearLooks(d.model[2]));
   const p = { x, z }; c.col.resolve(p, .5);
   return addEnt({ t: 'mob', mk, def: d, name: d.n, x: p.x, y: c.hgt(p.x, p.z), z: p.z, yaw: Math.random() * TAU, model, hp: d.hp, hpMax: d.hp, mp: 60, st: 100, lvl: d.lvl, r: model.radius || .4, h: model.height || 1.7,
@@ -580,9 +580,11 @@ import { trail, trailTidy } from './trails.js';
 const lookAt = (e, t, far) => { const dx = t.x - e.x, dz = t.z - e.z, d = Math.hypot(dx, dz); if (d > far || d < .4) return 0; let a = Math.atan2(dx, dz) - e.yaw; while (a > Math.PI) a -= TAU; while (a < -Math.PI) a += TAU; return Math.abs(a) > 1.9 ? 0 : a; };
 const glance = e => { const ph = e.x * 1.3 + e.z * .7; return Math.sin(G.time * .45 + ph) * Math.max(0, Math.sin(G.time * .13 + ph * 2)) * .75; };      // standing about, people look around now and then
 let tA = 0, tB = 0, tSave = 60, tSmoke = 0, tFire = 0, tWind = 2;
+// how far up a rider sits: the top of the animal's back, in the rider's own measure
+const rideLift = p => { const q = p.ride.model; return q?.seat ? (q.body.position.y + q.seat) * q.root.scale.y / p.model.root.scale.y - .56 : .36; };
 function animEnt(e, dt) {
   const m = e.model, st = e.ast || (e.ast = {}), p = G.player; st.speed = e.an.speed; st.dead = e.dead ? Math.min(1, e.deadT / .55) : 0; st.act = e.act ? { name: e.act.name, u: Math.min(1, e.act.t / e.act.dur), c: S.opts?.newAnim === false ? null : e.act.clip, hk: e.act.hk, dir: e.act.dir, h: e.act.hitU > 1 ? .55 : e.act.hitU, k: e.act.heavy ? 1.45 : e.act.lunge ? 1.25 : 1 } : null; st.hurt = e.hurt;
-  if (e === p) { st.work = G.busk ? 'fiddle' : p.gesture ? p.gesture.name : null; st.sit = !!p.seat; st.sneak = p.sneak; st.block = p.blocking; st.air = !p.grounded && !p.swim; st.swim = p.swim; st.aim = p.aim || 0; st.push = !!p.pushing && !p.act; st.mood = null; st.ride = p.ride ? .36 : 0; if (p.ride) st.air = false; st.glide = !!p.glide; if (p.glide) st.air = false; const t = G.lockOn || G.focus?.ent || G.focus?.ob; st.look = t && t !== p && !G.menu ? lookAt(p, t, 9) : 0; if (!st.look && p.an.speed < .1 && !p.act && !p.swim) st.look = glance(p); }
+  if (e === p) { st.work = G.busk ? 'fiddle' : p.gesture ? p.gesture.name : null; st.sit = !!p.seat; st.sneak = p.sneak; st.block = p.blocking; st.air = !p.grounded && !p.swim; st.swim = p.swim; st.aim = p.aim || 0; st.push = !!p.pushing && !p.act; st.mood = null; st.ride = p.ride ? rideLift(p) : 0; if (p.ride) st.air = false; st.glide = !!p.glide; if (p.glide) st.air = false; const t = G.lockOn || G.focus?.ent || G.focus?.ob; st.look = t && t !== p && !G.menu ? lookAt(p, t, 9) : 0; if (!st.look && p.an.speed < .1 && !p.act && !p.swim) st.look = glance(p); }
   else { const busy = e.ai.tgt || e.goal || e.ai.alertT > 0 || e.dead; st.talk = e.talking; st.work = busy ? null : e.pose?.act && e.pose.act !== 'sit' ? e.pose.act : e.work || null; st.sit = !busy && e.pose?.act === 'sit'; st.sleep = e.asleep && !e.dead; st.bedY = .52; st.graze = e.ai.graze && !e.ai.tgt; st.air = !!e.fly; st.aim = e.act?.name === 'shoot' ? 1 : 0; st.mood = e.yielded ? 'hurt' : e.ai.tgt ? 'angry' : null;
     st.look = m.kind !== 'human' || busy || e.asleep ? 0 : e.sees || e.talking ? lookAt(e, p, 7) : !st.work && !st.sit && e.an.speed < .1 ? glance(e) : 0;
     if ((st.work === 'sing' || st.work === 'fiddle') && Math.random() < dt * 1.5 && dist(e, p) < 40) { V.note(e.x, e.y + 2, e.z); if (Math.random() < .3) X.sfx?.(st.work === 'fiddle' ? 'fiddle' : 'sing'); } }
@@ -592,7 +594,7 @@ function animEnt(e, dt) {
   st.giltGuard = e !== p && !rx && usesGiltGuard(e, S.opts?.newAnim !== false);
   if (e === p && m.creation) {
     const mount = p.ride?.model;
-    st.mountSurface = mount?.kind === 'quad' ? (mount.body.position.y + .96 * mount.d.g) * mount.root.scale.y : null;
+    st.mountSurface = mount?.kind === 'quad' ? (mount.body.position.y + (mount.seat ?? .96 * mount.d.g)) * mount.root.scale.y : null;
     st.seatSurface = p.seat ? p.seat.y - p.y + (p.seat.name === 'Stool' ? .48 : p.seat.name === 'Bench' ? .50 : .49) : null;
   }
   if (m.kind === 'human') animate(m, dt, st); else { animateBeast(m, dt, st); const dz = e.dz = (e.dz || 0) + ((e.stun > 0 && !e.dead && !(e.frozenT > 0) ? Math.min(1, e.stun * 2) : 0) - (e.dz || 0)) * Math.min(1, dt * 9); if (dz > .002) { m.root.rotation.z = Math.sin(G.time * 5.3 + e.x) * .085 * dz; m.root.rotation.x = (.05 + Math.sin(G.time * 3.7 + e.z) * .05) * dz; } else if (m.root.rotation.z || m.root.rotation.x) m.root.rotation.z = m.root.rotation.x = 0; }      // a dazed beast sways on its feet
@@ -647,7 +649,7 @@ export function update(dt) {
   // keep bodies out of each other
   const E = G.ents; for (let i = 0; i < E.length; i++) { const a = E[i]; if (a.dead || a.asleep || a.ridden) continue; for (let j = i + 1; j < E.length; j++) { const b = E[j]; if (b.dead || b.asleep || b.ridden) continue; const dx = b.x - a.x, dz = b.z - a.z, m = a.r + b.r; if (dx > m || dx < -m || dz > m || dz < -m) continue; const d = Math.hypot(dx, dz); if (d < m && d > 1e-4) { const k = (m - d) / d * .5, wa = a === p ? .35 : .65, wb = b === p ? .35 : .65; a.x -= dx * k * wa; a.z -= dz * k * wa; b.x += dx * k * wb; b.z += dz * k * wb; } } }
   rideFrame(sdt);
-  C.updateShots(sdt); X.fxTick?.(sdt); X.dressTick?.(); for (const e of G.ents) { const v = !e.far; if (e.model.root.visible !== v) e.model.root.visible = e.shadow.visible = v; if (v) animEnt(e, sdt); } trailTidy();
+  C.updateShots(sdt); X.fxTick?.(sdt); X.dressTick?.(); X.beastTick?.(); for (const e of G.ents) { const v = !e.far; if (e.model.root.visible !== v) e.model.root.visible = e.shadow.visible = v; if (v) animEnt(e, sdt); } trailTidy();
   tA -= dt; if (tA <= 0) { tA = .2; let det = false, near = false, aw = 0; for (const e of G.ents) { if (e === p || e.dead || e.team === 'summon') continue; const d = dist(e, p); if (d > 42) { e.sees = false; continue; } if (e.t === 'npc' || (e.def.ai !== 'farm' && e.def.ai !== 'timid')) near = near || d < 22; e.sees = !e.asleep && C.perceives(e, p); if (e.sees && (e.t === 'npc' || C.hostile(e, p) || e.hostilePC)) det = true; if (e.sees) aw = Math.max(aw, e.hostilePC || e.ai?.tgt === p || e.alarm > 0 || C.hostile(e, p) ? 2 : 1); } G.detected = det; G.aware = aw; G.threat = G.ents.some(e => e !== p && !e.dead && e.ai?.tgt === p && e.team !== 'summon' && (e.hostilePC || C.hostile(e, p)) && dist(e, p) < 26); if (p.sneak && near && !det && p.an.speed > .3) R.gain('sneak', .28); if (G.cell.outdoor) for (const k of ['halwick', 'hollin', 'graveyard', 'mill', 'tower', 'raid', 'ossuary', 'folly', 'dock', 'stones', 'varr', 'grael', 'sallow', 'shrine', 'wolfden', 'hollowoak', 'mines', 'islet', 'beastgraves', 'northgate', 'salt', 'gullsend', 'bramble', 'cragwick', 'lighthouse', 'fortkell', 'fortgrim', 'blackwater', 'shellhome', 'sealrock', 'gullisle', 'shoals', 'mourne', 'lifthead', 'dustwell', 'ironwater', 'deepcut', 'redmesa', 'hollow', 'crater', 'landing', 'stockade', 'itzala', 'moontemple', 'apes', 'sunshrine', 'throne', 'ashcircle', 'cragholm', 'lastember', 'deepforge', 'hydrashore', 'titanseat']) { const s = c.spots[k] || (k === 'halwick' ? { x: 0, z: 0 } : null); if (s && !S.world.found[k] && Math.hypot(s.x - p.x, s.z - p.z) < (k === 'halwick' ? 60 : 34)) { S.world.found[k] = 1; emit('found', k); X.found?.(k); } } }
   updateFocus();
   tB -= dt; if (tB <= 0) { tB = 1.2; updateSpawns(); updateSchedules(); }
@@ -716,7 +718,7 @@ export function talkCam(e) {
   charLight(cam);
 }
 // while a panel is open the world holds still, but people go on breathing, blinking and talking
-export function pausedFrame(dt) { if (!G.player || !G.cell) return; G.time += dt; U.uTime.value += dt; for (const e of G.ents) if (!e.far && !e.gone) animEnt(e, dt); X.dressTick?.(); G.fx.update(dt); }
+export function pausedFrame(dt) { if (!G.player || !G.cell) return; G.time += dt; U.uTime.value += dt; for (const e of G.ents) if (!e.far && !e.gone) animEnt(e, dt); X.dressTick?.(); X.beastTick?.(); G.fx.update(dt); }
 // a dry place near a point: out of walls, out of the water
 export function safeSpot(x, z) { const c = G.cells.vale, q = { x, z }; for (let i = 0; i < 40 && c.hgt(q.x, q.z) < .5; i++) { const d = Math.hypot(q.x, q.z) || 1; q.x -= q.x / d * 3; q.z -= q.z / d * 3; } c.col.resolve(q, .6); return q; }
 

@@ -1,0 +1,62 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1280,
+  760
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 500,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts = wf.S.opts || {}; wf.S.opts.noDelve = true; document.getElementById('hud').classList.remove('hide'); window.R0=wf.G.renderer.render.bind(wf.G.renderer);window.quiet=v=>{wf.G.renderer.render=v?()=>{}:R0};quiet(1);(async()=>{const F=await import('./js/foeart.js');window.FO=F;await F.foeAsk();return F.foeReady()})()",
+   "wait": 3000
+  },
+  {
+   "js": "(async()=>{const T=wf.X.bodyTest,far=wf.X.farBeastTest.keys().map(k=>k.slice(3)),all=[...T.allBodies(),...far],bad=[];let tris=0;await Promise.all(all.map(f=>T.fetchBody(f)));for(const f of all){const m=T.have.get(f);if(!m){bad.push(f+' missing');continue}if(!T.MOVES[m.kind])bad.push(f+' kind '+m.kind);m.bones.forEach(([n,p,x,y,z],i)=>{if(p>=i||![x,y,z].every(isFinite))bad.push(f+' bone '+n)});for(let i=0;i<m.nv;i++)if(m.g[i*5]>=m.bones.length||m.g[i*5+1]>=m.bones.length){bad.push(f+' weight');break}if(Math.max(...m.ix)>=m.nv)bad.push(f+' index');tris+=m.ni/3}window.B1={n:all.length,far:far.length,bad,tris}})()",
+   "wait": 10
+  },
+  {
+   "js": "JSON.stringify(window.B1)",
+   "expect": "B1&&B1.n===B1.far+32&&B1.far===72&&!B1.bad.length"
+  },
+  {
+   "js": "(()=>{const {G,Gm}=wf,p=G.player;p.x=60;p.z=60;p.y=G.cell.hgt(60,60);wf.step(3);return G.cell.id})()",
+   "wait": 500
+  },
+  {
+   "js": "(async()=>{const {MOBS}=await import('./js/data.js');const {animateBeast}=await import('./js/creatures.js');const C=await import('./js/chars.js');const {G,Gm,X}=wf,bad=[],kinds={},plain=[];let n=0;const T=X.bodyTest;for(const k in MOBS){const d=MOBS[k];const hum=d.model[0]==='human',fk=hum&&d.model[1]?.kind&&d.model[1].kind!=='ghost';if(hum&&!fk)continue;let e;try{e=Gm.spawnMob(k,p0().x+6,p0().z+6,{})}catch(x){bad.push(k+' '+x.message);continue}n++;for(let i=0;i<40&&!(hum?e.model.foe:e.model.skin);i++)await new Promise(r=>setTimeout(r,25));const m=e.model;if(hum?!m.foe:!m.skin){plain.push(k);Gm.removeEnt(e);continue}kinds[hum?m.foe.set:m.art.kind]=(kinds[hum?m.foe.set:m.art.kind]||0)+1;const go=(st,t)=>{for(let i=0;i<t;i++){const q={...st};if(q.act)q.act={name:'swing',h:.55,k:1,u:Math.min(1,i/t)};if(q.dead)q.dead=Math.min(1,i/12);hum?C.animate(m,1/30,q):animateBeast(m,1/30,q)}m.root.updateMatrixWorld(true);const sk=m.root.userData.skin;for(const b of sk.skeleton.bones)if(!b.matrixWorld.elements.every(isFinite))return false;return true};for(const [w,st,t] of [['stand',{speed:0},20],['walk',{speed:1.3},25],['run',{speed:6},25],['strike',{speed:0,act:1},24],['hurt',{speed:0,hurt:1},8],['graze',{speed:0,graze:1},25],['air',{speed:3,air:1},12],['fall',{speed:0,dead:1},40]])if(!go(st,t))bad.push(k+' '+w);if(!hum){const g=T.low(m.root.userData.skin.geometry,Math.max(...m.art.sz)/30),a=g.index.count,b=m.root.userData.skin.geometry.index.count;if(!(a>60&&a<b*.75)||g.attributes.position.array.some(v=>!isFinite(v)))bad.push(k+' far '+a+'/'+b);g.dispose()}Gm.removeEnt(e)}function p0(){return G.player}window.B2={n,plain,bad,kinds}})()",
+   "wait": 10
+  },
+  {
+   "js": "JSON.stringify(window.B2)",
+   "expect": "B2&&!B2.plain.length&&!B2.bad.length&&B2.n>=140"
+  },
+  {
+   "js": "(async()=>{const {buildBeast,animateBeast}=await import('./js/creatures.js');const out={};const THREE=await import('./js/three.js');for(const t of ['wolf','horse_bay','cow','stag','bear','rabbit','boar','cat']){const m=buildBeast(t);for(let i=0;i<40&&!m.skin;i++)await new Promise(r=>setTimeout(r,20));const L=m.legs,F=l=>{const f=m.art.feet[l.p==='f'?0:1];return l.b3.localToWorld(new THREE.Vector3(0,-l.S[1]*0+(0-m.at[l.p+3+l.sd][1]),f[2]-m.at[l.p+3+l.sd][2]))};const st=()=>{m.root.updateMatrixWorld(true);return L.map(l=>F(l))};for(let i=0;i<40;i++)animateBeast(m,1/60,{speed:0});const y0=Math.max(...st().map(v=>Math.abs(v.y)));let slip=0,low=0,z=0;const sp=1.4*m.root.scale.y;for(let i=0;i<60;i++)animateBeast(m,1/60,{speed:sp});let a=st().map(v=>v.z);for(let i=0;i<90;i++){animateBeast(m,1/60,{speed:sp});const b=st();b.forEach((v,j)=>{low=Math.min(low,v.y);const psi=((m.pose.cyc+m.off[L[j].i])%1+1)%1;if(psi>.08&&psi<.70*Math.max(.32,Math.min(.68,.70-.24*1.4/Math.sqrt(9.8*m.hipY))))slip=Math.max(slip,Math.abs(v.z-a[j]+sp/60))});a=b.map(v=>v.z)}out[t]=[+y0.toFixed(4),+(slip/(sp/60)).toFixed(3),+low.toFixed(4)]}window.B3=out})()",
+   "wait": 10
+  },
+  {
+   "js": "JSON.stringify(window.B3)",
+   "expect": "B3&&Object.entries(B3).every(([k,v])=>v[0]<.02&&(k==='rabbit'||v[1]<.45)&&v[2]>-.05)"
+  },
+  {
+   "js": "(async()=>{quiet(0);const {G,Gm,S}=wf,p=G.player;S.clock=Math.floor(S.clock/1440)*1440+660;for(const e of G.ents.slice())if(e!==p)Gm.removeEnt(e);const L=[\"wolf\", \"dog\", \"fox\", \"cat\", \"boar\", \"pig\", \"deer\", \"stag\", \"sheep\", \"cow\", \"horse_bay\", \"horse_wild\", \"bear\", \"jaguar\", \"jungleape\", \"rabbit\", \"rat\", \"chicken\", \"crow\"];const sp=2.4,ro=7;L.forEach((k,i)=>{const e=Gm.spawnMob(k,p.x+((i%ro)-(ro-1)/2)*sp,p.z-7-Math.floor(i/ro)*sp*.9,{});e.x=p.x+((i%ro)-(ro-1)/2)*sp;e.z=p.z-7-Math.floor(i/ro)*sp*.9;e.y=G.cell.hgt(e.x,e.z);e.yaw=.5;e.ai.hold=1;e.team='wild';e.def={...e.def,ai:'farm'}});p.yaw=Math.PI;G.camYaw=0;G.camPitch=.22;for(let i=0;i<5;i++)await new Promise(r=>setTimeout(r,20));G.ents.forEach(e=>{if(e!==p){e.yaw=.5;e.an.speed=0}});return G.ents.length})()",
+   "wait": 2500,
+   "shot": "t280_animals.png"
+  },
+  {
+   "js": "(async()=>{quiet(0);const {G,Gm,S}=wf,p=G.player;S.clock=Math.floor(S.clock/1440)*1440+660;for(const e of G.ents.slice())if(e!==p)Gm.removeEnt(e);const L=[\"skeleton\", \"skelarcher\", \"bonegiant\", \"kellcaptain\", \"gravelord\", \"risen\", \"drowned\", \"wraith\", \"widow\", \"tatters\", \"golem\", \"rustwalker\", \"enginewarden\", \"hollowshell\", \"tallykeeper\", \"auditor\", \"countingengine\"];const sp=2.6,ro=6;L.forEach((k,i)=>{const e=Gm.spawnMob(k,p.x+((i%ro)-(ro-1)/2)*sp,p.z-7-Math.floor(i/ro)*sp*.9,{});e.x=p.x+((i%ro)-(ro-1)/2)*sp;e.z=p.z-7-Math.floor(i/ro)*sp*.9;e.y=G.cell.hgt(e.x,e.z);e.yaw=.5;e.ai.hold=1;e.team='wild';e.def={...e.def,ai:'farm'}});p.yaw=Math.PI;G.camYaw=0;G.camPitch=.22;for(let i=0;i<5;i++)await new Promise(r=>setTimeout(r,20));G.ents.forEach(e=>{if(e!==p){e.yaw=.5;e.an.speed=0}});return G.ents.length})()",
+   "wait": 2500,
+   "shot": "t280_monsters.png"
+  },
+  {
+   "js": "(async()=>{quiet(0);const {G,Gm,S}=wf,p=G.player;S.clock=Math.floor(S.clock/1440)*1440+660;for(const e of G.ents.slice())if(e!==p)Gm.removeEnt(e);const L=[\"spider\", \"scorpion\", \"crab\", \"magmaling\", \"stinger\", \"sapling\", \"walkingtree\", \"hydrahead\", \"firespirit\", \"emberlord\", \"fz_frost_a\", \"fz_plains_a\", \"fz_sands_a\", \"fz_dream_a\", \"fz_machine_a\", \"fz_frost_b\", \"fz_storm_b\", \"fz_shire_b\"];const sp=2.8,ro=6;L.forEach((k,i)=>{const e=Gm.spawnMob(k,p.x+((i%ro)-(ro-1)/2)*sp,p.z-7-Math.floor(i/ro)*sp*.9,{});e.x=p.x+((i%ro)-(ro-1)/2)*sp;e.z=p.z-7-Math.floor(i/ro)*sp*.9;e.y=G.cell.hgt(e.x,e.z);e.yaw=.5;e.ai.hold=1;e.team='wild';e.def={...e.def,ai:'farm'}});p.yaw=Math.PI;G.camYaw=0;G.camPitch=.22;for(let i=0;i<5;i++)await new Promise(r=>setTimeout(r,20));G.ents.forEach(e=>{if(e!==p){e.yaw=.5;e.an.speed=0}});return G.ents.length})()",
+   "wait": 2500,
+   "shot": "t280_strange.png"
+  },
+  {
+   "js": "JSON.stringify((window.wfErrors||[]).slice(0,4))",
+   "expect": "!(window.wfErrors||[]).length"
+  }
+ ]
+}

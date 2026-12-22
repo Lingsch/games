@@ -28,17 +28,16 @@ function sizeOf(src) { let M = sized.get(src.key); if (!M) { const id = shapeOf(
 const LIMBS = { arm: 1, fore: 1, hand: 1, leg: 1, shin: 1, foot: 1 }, TRIM = { mantle: 1, collar: 1, ruff: 1, scarf: 1, satchel: 1, ember: 1, skirt: 1, apron: 1 };
 const partOf = n => BODY.includes(n) ? (n === 'pelvis' || n === 'spine' ? 'T' : n === 'head' ? 'head' : n.slice(0, -1)) : HAIRY.includes(n) ? (n === 'brows' ? 'brow' : 'hair') : /^brow/.test(n) ? 'brow' : TRIM[n] ? 'trim' : n === 'pack' ? 'pack' : null;
 const NEXT = { arm: 'fore', fore: 'hand', leg: 'shin', shin: 'foot' };
-const mid = (P, i, k) => (P[i * 3 + k] + P[i * 3 + 3 + k] + P[i * 3 + 6 + k]) / 3;
 // what the pieces cover, by part of the body. A limb covered from end to end is left out; one that is only partly covered is
 // drawn in under the glove or boot instead, so that no edge shows.
 function covers(hide) { const R = {}; for (const [w, a, b] of hide) (R[w] ||= []).push([a, b]); const part = {}; for (const w in NEXT) { if (!R[w]) continue; const q = R[w].slice().sort((x, y) => x[0] - y[0]); let end = -9; if (q[0][0] <= -.02) for (const [a, b] of q) if (a <= end + .06 || end === -9) end = Math.max(end, b); if (end >= .97) R[w] = [[-9, 9]]; else { part[w] = R[w]; delete R[w]; } } R.part = part; return R; }
 // which of the body's triangles stay: everything no piece covers
-function keep(src, M, rules) { const { P, J, names } = src, out = [], part = names.map(partOf);
-  for (let i = 0; i + 2 < J.length; i += 3) { const nm = names[J[i]], pt = part[J[i]], R = pt && rules[pt === 'trim' ? 'T' : pt]; let gone = false;
+function keep(src, M, rules) { const { P, J, names, ix } = src, out = [], part = names.map(partOf), n = ix ? ix.length : J.length; let i = 0, i1 = 0, i2 = 0; const mid = (P, _, k) => (P[i * 3 + k] + P[i1 * 3 + k] + P[i2 * 3 + k]) / 3;      // (the monsters' bodies share their corners; people's do not)
+  for (let q = 0; q + 2 < n; q += 3) { i = ix ? ix[q] : q; i1 = ix ? ix[q + 1] : q + 1; i2 = ix ? ix[q + 2] : q + 2; const nm = names[J[i]], pt = part[J[i]], R = pt && rules[pt === 'trim' ? 'T' : pt]; let gone = false;
     if (pt === 'hair' && (rules.hairb || rules.hairt)) { const x = mid(P, i, 0), y = mid(P, i, 1) - M.c[1], z = mid(P, i, 2) - M.c[2]; gone = !!rules.hairb?.some(([a]) => Math.abs(Math.atan2(x, z)) >= a) || !!rules.hairt?.some(([a]) => Math.acos(Math.max(-1, Math.min(1, -y / Math.hypot(x, y, z)))) / Math.PI >= a); }      // under a hood: what is round the back, and on top
     if (R) { const y = mid(P, i, 1); if (pt === 'T' || pt === 'trim') { const v = lift(M, REF, y); gone = R.some(([a, b]) => v >= a && v <= b); if (pt === 'trim' && !gone && nm !== 'skirt') gone = R.some(([a, b]) => b > 1); } else gone = true; }
     if (rules.cloak && (pt === 'pack' || pt === 'trim' && nm !== 'skirt' && nm !== 'apron')) gone = true;      // a cloak goes on over the bare shoulders, not over a ruff or a scarf
-    if (!gone) out.push(i, i + 1, i + 2); }
+    if (!gone) out.push(i, i1, i2); }
   return out; }
 // draw in what is under a hat's edge, a glove or a boot
 function tuck(g, src, M, rules) { const v0 = rules.press?.[0][0], part = src.names.map(partOf), T = part.map(p => p === 'hair' && v0 ? 1 : rules.part[p] ? 2 : 0); if (!T.some(Boolean)) return; const P = g.attributes.position.array.slice(); let any = false;

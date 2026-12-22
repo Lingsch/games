@@ -7,6 +7,7 @@ import { GB, shade, mix } from './geo.js';
 import { charMat } from './toon.js';
 import { clamp, TAU, X, strike } from './core.js';
 import { BEAST_MAKERS } from './creatures.js';
+import { dressFar } from './beastart.js';
 import { MOBS } from './data.js';
 
 const DARK = 0x16100e, PI = Math.PI;
@@ -213,9 +214,9 @@ const STAT = { strider: [58, 10, 6.4], wyrm: [64, 11, 5.2], floater: [46, 12, 4.
 const mobKey = (z, w) => ['fz', z, w].join('_');
 export const FAR_BEASTS = {};
 for (const z in Z) { const [a, b, m] = Z[z];
-  [a, b].forEach(([n, plan, dress], i) => { const k = mobKey(z, i ? 'b' : 'a'), [hp, dmg, spd] = STAT[plan]; BEAST_MAKERS[k] = () => PLAN[plan]({ ...dress }); FAR_BEASTS[k] = { zone: z, plan, name: n };
+  [a, b].forEach(([n, plan, dress], i) => { const k = mobKey(z, i ? 'b' : 'a'), [hp, dmg, spd] = STAT[plan]; BEAST_MAKERS[k] = () => dressFar(PLAN[plan]({ ...dress }), `${z}_${i ? 'b' : 'a'}`); FAR_BEASTS[k] = { zone: z, plan, name: n };
     MOBS[k] = { n, model: ['beast', k], lvl: 6, hp, dmg, spd, ai: AI[plan], beast: plan === 'walker' ? 0 : 1, farBeast: 1, loot: plan === 'walker' ? [['gold', .8, 14]] : [['gold', .4, 8], ['f_meat', plan === 'floater' ? 0 : .4]] }; });
-  { const [plan, dress] = m, k = mobKey(z, 'm'); BEAST_MAKERS[k] = () => PLAN[plan]({ ...dress, s: MS[plan] * (dress.s ?? 1) }); FAR_BEASTS[k] = { zone: z, plan, master: 1 };
+  { const [plan, dress] = m, k = mobKey(z, 'm'); BEAST_MAKERS[k] = () => dressFar(PLAN[plan]({ ...dress, s: MS[plan] * (dress.s ?? 1) }), z + '_m'); FAR_BEASTS[k] = { zone: z, plan, master: 1 };
     MOBS[k] = { n: 'Master of the Land', model: ['beast', k], lvl: 10, hp: 260, dmg: 20, spd: plan === 'hulk' || plan === 'walker' ? 4.6 : 5.2, ai: 'beast', named: 1, farBeast: 1, loot: [['gold', 1, 140]] }; } }
 
 // a land's own two, then one of the old kinds so it is not all strangers

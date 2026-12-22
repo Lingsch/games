@@ -109,7 +109,7 @@ export function kill(e, src) {
   if (e.t === 'npc') { const n = e.npc, st = S.npc[e.key] = S.npc[e.key] || {}; st.dead = dayOf(); if ((S.followers || []).includes(e.key)) { S.followers = S.followers.filter(k => k !== e.key); R.journal(`${e.name} is dead. They were travelling with me.`); } e.loot.push(['gold', Math.round((n.gold || 12) * (.3 + Math.random() * .4))]); for (const q of n.pocket || []) e.loot.push(q.slice()); if (n.sells) for (const [id, c] of n.sells.slice(0, 4)) e.loot.push([id, Math.min(c, 2)]);
     if (byMe) { S.stats.murders++; if (!e.wasHostile && !(n.faction === 'gilded' && false)) Gm.commit('murder', 0, e); } emit('npcdead', e.key, byMe); }
   else { if (e.spawn) { e.spawn.left = (e.spawn.left || 1) - 1; if (e.spawn.left <= 0) S.world.dead[e.spawn.id] = dayOf(); } if (e.dkey) S.world.dead[e.dkey] = dayOf();
-    if (d.undead || d.ghostly || d.model?.[0] === 'spirit' || e.team === 'summon') { V.poof(e.x, e.y + 1, e.z, d.ghostly ? [.6, .85, 1] : [.52, .42, .68]); if (d.model?.[1]?.kind === 'skeleton') V.bones(e.x, e.y, e.z); X.sfx?.('poof'); }
+    if (d.undead || d.ghostly || d.model?.[0] === 'spirit' || e.team === 'summon') { V.poof(e.x, e.y + 1, e.z, d.ghostly ? [.6, .85, 1] : [.52, .42, .68]); if (d.model?.[1]?.kind === 'skeleton' && !d.model[1].body) V.bones(e.x, e.y, e.z); X.sfx?.('poof'); }
     if (d.owned && byMe) Gm.commit('livestock', 30, null); }
   if (byMe) { S.stats.kills++; if (fxHas(e, 'bindspirit') && R.itemCount('wicklamp')) { R.removeItem('wicklamp'); R.addItem(X.spiritFor ? X.spiritFor(e) : 'wicklamp_lit'); X.toast?.('A wick-lamp lights. Something is burning in it.'); R.gain('binding', 8); } }
   if (G.lockOn === e) G.lockOn = null; emit('kill', e, byMe);
