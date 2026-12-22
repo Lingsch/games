@@ -620,7 +620,7 @@ function updateLights(dt) {
   clearLights(); const p = G.player, c = G.cell, L = [], fl = .92 + Math.sin(G.time * 11) * .05 + Math.sin(G.time * 23.7) * .04;
   if (S.eq.light || R.hasFxP('light')) addLight(p.x, p.y + 1.8, p.z, 12.5, 1.0 * fl, .8 * fl, .45 * fl);
   for (const f of c.fires) { const d = Math.hypot(f.x - p.x, f.z - p.z); if (d < 36) L.push([d, f.x, f.y + .4, f.z, 10, f.c || [1, .62, .28]]); }
-  for (const f of c.glows || []) { const d = Math.hypot(f.x - p.x, f.z - p.z); if (d < 26) L.push([d + 4, f.x, f.y + .3, f.z, 6, f.c]); }      // candles, tanks and the like: they shine a little, and nobody is warmed or seen by them
+  for (const f of c.glows || []) { if (f.dusk && !(env.night > .25)) continue; const d = Math.hypot(f.x - p.x, f.z - p.z); if (d < 26) L.push([d + 4, f.x, f.y + .3, f.z, 6, f.c]); }      // candles, tanks and the like: they shine a little, and nobody is warmed or seen by them
   if (c.outdoor) { const n = env.night; for (const q of c.lamps) { const lit = !S.world.lampsOut[q.id]; q.flame.visible = lit && n > .15; if (!lit || n < .25) continue; const d = Math.hypot(q.x - p.x, q.z - p.z); if (d < 32) L.push([d + 3, q.x, q.y, q.z, 9.5, [.95 * n, .78 * n, .45 * n]]); } }
   if (c.quayLamps && env.night > .12) {
     const n = (env.night - .12) / .88;

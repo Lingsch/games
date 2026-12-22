@@ -117,7 +117,7 @@ export function shelter(g,x,y,z,yaw,color,i) {
 
 // A settlement's highest roof doubles as a distant orientation point.
 // All details remain over their own lots. No new ground collisions.
-export function crown(g,k,i,w,h,c){
+export function crown(g,k,i,w,h,c,model=false){
   const B=(x,y,z,a,b,d,col,rz=0)=>g.box(a,b,d,{p:[x,y,z],r:[0,0,rz],col});
   const C=(x,y,z,t,b,d,col,n=8)=>g.cyl(t,b,d,n,{p:[x,y,z],col});
   const mast=(x,top,col)=>{C(x,top/2,0,.08,.16,top,wood,6);
@@ -126,6 +126,7 @@ export function crown(g,k,i,w,h,c){
     C(0,y,0,base*1.1,base*1.1,.36,brass,n);C(0,y+top/2,0,.065,base*1.18,top,col,n);};
   const key=i===5,secondary=i%6===2;
   if(k==='hive'){
+    if(model)return;
     const wax=[0xffc739,0xed8228,0xffec8f,0x864025][i%4];
     for(let t=0;t<(key?4:secondary?2:1);t++){
       const r=w*(.38-t*.065),y=h*1.2+.79+t*1.27;
@@ -137,8 +138,8 @@ export function crown(g,k,i,w,h,c){
   if(k==='market'){
     const cloth=[0xce3934,0x19948b,0xd88018,0x493164,0x366cab][i%5];
     const z=w*.4;
-    for(let t=-3;t<=3;t++)B(t*w/7,2.3,z+.85,w/7,.14,1.8,t%2?ivory:cloth);
-    for(const s of [-1,1])B(s*w*.44,1.13,z+1.58,.1,2.25,.1,wood);
+    if(!model)for(let t=-3;t<=3;t++)B(t*w/7,2.3,z+.85,w/7,.14,1.8,t%2?ivory:cloth);
+    if(!model)for(const s of [-1,1])B(s*w*.44,1.13,z+1.58,.1,2.25,.1,wood);
     if(!key&&i%3===0)mast(-.66,h+3.4,cloth);
   }
   if(k==='machine'&&i%2===0)for(let j=0;j<=i%3;j++){
@@ -146,10 +147,10 @@ export function crown(g,k,i,w,h,c){
     C(j-.95,y-.93,0,.31,.38,2.21,0x384655);
     C(j-.95,y+.18,0,.41,.41,.24,brass);
   }
-  if(k==='river'&&!key&&secondary){
+  if(k==='river'&&!key&&secondary&&!model){
     B(0,h+1,0,2,1.1,2,0xb83e26);C(0,h+2,0,.18,2.3,1,0x155555,4);
   }
-  if(!key)return;
+  if(!key||model)return;      // the modelled great house has banners at its door instead (farland.js, hut)
   switch(k){
     case 'frost':
     case 'godbones':

@@ -11,6 +11,8 @@ import * as Gm from './game.js';
 import * as R from './rules.js';
 import { M } from './toon.js';
 import { GB } from './geo.js';
+import { Street } from './propart.js';
+import { piece } from './farart.js';
 import { CGrid, env } from './world.js';
 import { Q } from './quests.js';
 import { DONE, fallen } from './lands.js';
@@ -42,44 +44,53 @@ const STONES = [
   'Item 51. Stars, overhead. Not ours either. Listed so you know we saw them. Do not let the machines start on them. They will never stop.',
   'Last entry. Gone to count the next one. Back when it balances. Feed nothing. Lend nothing. Lock up.',
 ];
+// how each thing here looks from far off, or where its model has not come (the models: farart.js, art/props/far.bin). All stand at nought.
+const first = g => { g.cyl(6, 6.6, 4, 12, { p: [0, 2, 0], col: [0x2a3038, 0x5a6470] }); g.cyl(6.3, 6.3, .3, 12, { p: [0, 4.1, 0], col: [0x7a5a28, 0xd0a850] }); g.sph(2.6, 12, 8, { p: [0, 7.4, 0], col: [0x2a6a7a, 0x9affe8], glow: 2 }); for (let i = 0; i < 4; i++) g.torus(3.6 + i * .5, .14, 4, 20, { p: [0, 7.4, 0], r: [i * .8, i * .5, 0], col: [0x4a5058, 0x8a94a0] });
+    for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; g.box(.5, .5, .9, { p: [Math.sin(a) * 6.5, 1.2 + (i % 3) * .9, Math.cos(a) * 6.5], r: [0, a, 0], col: [0x7a5a28, 0xd0a850] }); } };
+const upright = g => g.box(.55, 3.4, .55, { p: [0, 1.7, 0], col: [0xb8b4a4, 0xf0ece0] }), across = g => g.box(11.5, .4, .4, { p: [0, 0, 0], col: [0xa8a494, 0xe0dccc] });
+const long = (g, trim) => { g.box(16, .6, 12, { p: [0, .3, 0], col: [0xc8c4b4, 0xf0ece0] }); g.box(14, 7, 9, { p: [0, 4.1, -1], col: [0xb0ac9c, 0xe8e4d4] }); g.box(16.5, .8, 12.5, { p: [0, 8, 0], col: [0x9a9686, 0xd0ccbc] }); for (let k = 0; k < 6; k++) g.cyl(.45, .5, 7, 8, { p: [-6.5 + k * 2.6, 4.1, 4.6], col: [0xd0ccbc, 0xffffff] }); g.box(3, 5, .3, { p: [0, 3.1, 3.6], col: 0x0c0c10 }); g.box(16.65,.27,12.65,{p:[0,8.02,0],col:trim}); };
+const bay = (g, trim) => { g.box(3.9,2.1,9.6,{p:[0,1.05,0],col:0xd8cda9}); g.box(4.2,.41,10,{p:[0,2.1,0],col:trim}); g.box(.43,1.53,.24,{p:[0,1.02,4.86],col:0x976222}); };
+const open4 = g => { g.box(2.2, 2.6, .6, { p: [0, 1.3, 0], col: [0x8a8676, 0xc8c4b4] }); for (let k = 0; k < 4; k++) g.box(.14, 1.5, .08, { p: [-.6 + k * .4, 1.5, .32], col: 0x1a1a20 }); };
+const slate = g => { g.box(1.5, 1.9, .35, { p: [0, .95, 0], r: [-.12, 0, 0], col: [0x9a9a90, 0xd8d8cc] }); g.box(1, 1.2, .05, { p: [0, 1.05, .2], r: [-.12, 0, 0], col: 0x3a4a5a }); };
+const frame = (g, w) => { for (const sx of [-w, w]) g.cyl(.2, .26, 6, 6, { p: [sx, 3, 0], col: [0x4a3828, 0x8a6a48] }); for (let k = 0; k < 3; k++) g.cyl(.06, .06, w * 2, 4, { p: [0, 1.6 + k * 1.7, 0], r: [0, 0, Math.PI / 2], col: 0x2a2a30 }); };
+const bead = (g, col) => g.sph(.42, 7, 5, { p: [0, 0, 0], s: [.8, 1, 1], col }), pages = g => { g.box(.9, 1, 1.2, { p: [0, .5, 0], col: [0xd8d0b8, 0xfffcf0] }); g.box(.94, .05, 1.24, { p: [0, .6, 0], col: 0xb8b098 }); };
+const bureau = g => { g.box(4.4, 1.1, 1.6, { p: [0, .55, 0], col: [0x4a3020, 0x7a5030] }); g.box(2.4, .3, 1.3, { p: [0, 1.25, 0], r: [.1, 0, 0], col: [0xe8e0c8, 0xffffff] }); g.box(2.5, .12, 1.36, { p: [0, 1.12, 0], r: [.1, 0, 0], col: 0x3a2a4a }); g.cyl(.05, .05, 1.2, 4, { p: [1.8, 1.7, 0], col: 0x2a2a30 }); g.sph(.2, 6, 5, { p: [1.8, 2.4, 0], col: 0x9affe8, glow: 2 }); };
+const way = g => { g.cyl(.5, .7, 2.4, 6, { p: [0, 1.2, 0], col: [0x6a7080, 0xb0b8c8] }); g.ico(.32, 0, { p: [0, 2.8, 0], col: 0x7affc8, glow: 2 }); };
 const hgt0 = (x, z) => { const t = Math.min(5.2, Math.hypot(x, z) / 26), s = Math.floor(t), f = t - s; return 2 + (s + Math.min(1, f * 5)) * .9; };
 function build(id) { if (id !== makersId()) return null; const L = F.landAt(seedOf(), half(), half(), sizeOf()), n = HALF * 2 / STEP + 1, r = F.rng(77123);
   const at = (i, j) => hgt0(-HALF + Math.max(0, Math.min(n - 1, i)) * STEP, -HALF + Math.max(0, Math.min(n - 1, j)) * STEP);
   const hgt = (x, z) => { const fx = Math.max(0, Math.min(n - 1.001, (x + HALF) / STEP)), fz = Math.max(0, Math.min(n - 1.001, (z + HALF) / STEP)), i = fx | 0, j = fz | 0, u = fx - i, v = fz - j; return (at(i, j) * (1 - u) + at(i + 1, j) * u) * (1 - v) + (at(i, j + 1) * (1 - u) + at(i + 1, j + 1) * u) * v; };
   const c = { id, name: 'The Tally Ground', outdoor: false, makers: L, land: 'far', group: new THREE.Group(), hgt, col: new CGrid(16), objs: [], lights: [], ents: [], spots: {}, lamps: [], fires: [], emit: [], mobs: [], half: HALF, hooks: [], amb: { fog: '#d8dcd4', near: 80, far: 260, sun: [1, 1, .97], shade: [.56, .58, .66] } };
-  const g = new GB();
+  const g = new GB(); g.street = new Street(); X.farArtReady?.();
   // the ground: ledger paper. Cream, ruled in blue-grey every sixteen paces, with one red margin
   { const pos = [], P = (i, j) => [-HALF + i * STEP, at(i, j), -HALF + j * STEP]; for (let j = 0; j < n - 1; j++) for (let i = 0; i < n - 1; i++) { const a = P(i, j), b = P(i + 1, j), d = P(i, j + 1), e = P(i + 1, j + 1); pos.push(...a, ...d, ...b, ...b, ...d, ...e); }
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pos), 3)); geo.computeVertexNormals();
     g.add(geo, { col: (v, out) => { const i = Math.round((v.x + HALF) / STEP), j = Math.round((v.z + HALF) / STEP), k = .93 + ((i * 7 + j * 13) % 5) * .015; if (i === 12) out.setRGB(.72, .2, .16); else if (i % 4 === 0 || j % 4 === 0) out.setRGB(.36, .45, .62); else out.setRGB(.8 * k, .78 * k, .68 * k); } }); }
   // the First Machine, in its ring of tally posts: four upright, the fifth laid across, all the way round
-  { const y = hgt(0, 0); g.push(0, y, 0); g.cyl(6, 6.6, 4, 12, { p: [0, 2, 0], col: [0x2a3038, 0x5a6470] }); g.cyl(6.3, 6.3, .3, 12, { p: [0, 4.1, 0], col: [0x7a5a28, 0xd0a850] }); g.sph(2.6, 12, 8, { p: [0, 7.4, 0], col: [0x2a6a7a, 0x9affe8], glow: 2 }); for (let i = 0; i < 4; i++) g.torus(3.6 + i * .5, .14, 4, 20, { p: [0, 7.4, 0], r: [i * .8, i * .5, 0], col: [0x4a5058, 0x8a94a0] });
-    for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; g.box(.5, .5, .9, { p: [Math.sin(a) * 6.5, 1.2 + (i % 3) * .9, Math.cos(a) * 6.5], r: [0, a, 0], col: [0x7a5a28, 0xd0a850] }); } g.pop(); c.col.add({ x: 0, z: 0, r: 6.8 }); c.fires.push({ x: 0, y: y + 7.4, z: 0, c: [.4, 1, .9] });
-    for (let k = 0; k < 6; k++) for (let i = 0; i < 5; i++) { const a = (k * 5 + i) / 30 * TAU + .1, x = Math.sin(a) * 16, z = Math.cos(a) * 16, yy = hgt(x, z); if (i < 4) { g.box(.55, 3.4, .55, { p: [x, yy + 1.7, z], r: [0, a, 0], col: [0xb8b4a4, 0xf0ece0] }); c.col.add({ x, z, r: .45 }); c.hooks.push({ x, z, y: yy, top: 3.4, tree: true }); } else { const a2 = (k * 5 + 1.5) / 30 * TAU + .1, x2 = Math.sin(a2) * 16.5, z2 = Math.cos(a2) * 16.5; g.box(.4, .4, 11.5, { p: [x2, hgt(x2, z2) + 1.9, z2], r: [.32, a2 + Math.PI / 2, 0], col: [0xa8a494, 0xe0dccc] }); } }
+  { const y = hgt(0, 0); piece(g, 'mk_machine', [], first, 0, y, 0, 0, 1, 200); c.col.add({ x: 0, z: 0, r: 6.8 }); c.fires.push({ x: 0, y: y + 7.4, z: 0, c: [.4, 1, .9] });
+    for (let k = 0; k < 6; k++) for (let i = 0; i < 5; i++) { const a = (k * 5 + i) / 30 * TAU + .1, x = Math.sin(a) * 16, z = Math.cos(a) * 16, yy = hgt(x, z); if (i < 4) { piece(g, 'mk_pillar', [], upright, x, yy, z, a, 1, 70); c.col.add({ x, z, r: .45 }); c.hooks.push({ x, z, y: yy, top: 3.4, tree: true }); } else { const a2 = (k * 5 + 1.5) / 30 * TAU + .1, x2 = Math.sin(a2) * 16.5, z2 = Math.cos(a2) * 16.5; g.push(x2, hgt(x2, z2) + 1.9, z2, a2 + Math.PI / 2, 1, .32, 0); piece(g, 'mk_beam', [], across, 0, 0, 0, -Math.PI / 2, 1, 70); g.pop(); } }
     c.objs.push({ kind: 'touch', id: id + '_first', x: 0, y, z: 8.2, r: 2.6, name: 'The First Machine', verb: 'Listen', act: () => X.toast?.(MS().st >= 100 ? 'It ticks, evenly. It sounds like something that has finished a long sum and started the next.' : 'It is counting. You can hear your own steps get added, a moment after you take them.', 'quest') }); }
   // the three halls on the rim, each with its open tally out in front
-  HALLS.forEach((h, i) => { const y = hgt(h.x, h.z); g.push(h.x, y, h.z, h.a + Math.PI); g.box(16, .6, 12, { p: [0, .3, 0], col: [0xc8c4b4, 0xf0ece0] }); g.box(14, 7, 9, { p: [0, 4.1, -1], col: [0xb0ac9c, 0xe8e4d4] }); g.box(16.5, .8, 12.5, { p: [0, 8, 0], col: [0x9a9686, 0xd0ccbc] }); for (let k = 0; k < 6; k++) g.cyl(.45, .5, 7, 8, { p: [-6.5 + k * 2.6, 4.1, 4.6], col: [0xd0ccbc, 0xffffff] }); g.box(3, 5, .3, { p: [0, 3.1, 3.6], col: 0x0c0c10 }); // One, two and three raised roof bays repeat the tally over the entrance.
+  HALLS.forEach((h, i) => { const y = hgt(h.x, h.z); g.push(h.x, y, h.z, h.a + Math.PI); // One, two and three raised roof bays repeat the tally over the entrance.
     const trim=[0x337a80,0x984639,0x514475][i];
-    g.box(16.65,.27,12.65,{p:[0,8.02,0],col:trim});
+    piece(g,'mk_hall',[trim],long,0,0,0,0,1,170,{t:[trim]});
     for(let k=0;k<=i;k++){
       const u=(k-i/2)*4.3, height=i===2&&k===1?3.6:2.1;
-      g.box(3.9,height,9.6,{p:[u,8.4+height/2,0],col:0xd8cda9});
-      g.box(4.2,.41,10,{p:[u,8.4+height,0],col:trim});
-      g.box(.43,1.53,.24,{p:[u,9.42,4.86],col:0x976222});
+      piece(g,'mk_bay',[trim],bay,u,8.4,0,0,[1,height/2.1,1],170,{t:[trim]});
     } g.pop(); c.col.add({ x: h.x, z: h.z, hw: 8, hd: 6, yaw: h.a + Math.PI });
-    const sy = hgt(h.sx, h.sz); g.push(h.sx, sy, h.sz, h.a + Math.PI); g.box(2.2, 2.6, .6, { p: [0, 1.3, 0], col: [0x8a8676, 0xc8c4b4] }); for (let k = 0; k < 4; k++) g.box(.14, 1.5, .08, { p: [-.6 + k * .4, 1.5, .32], col: 0x1a1a20 }); g.pop(); c.col.add({ x: h.sx, z: h.sz, r: 1.1 });
+    const sy = hgt(h.sx, h.sz); piece(g, 'mk_tally', [], open4, h.sx, sy, h.sz, h.a + Math.PI, 1, 80); c.col.add({ x: h.sx, z: h.sz, r: 1.1 });
     const fx = h.sx - Math.sin(h.a) * 1.6, fz = h.sz - Math.cos(h.a) * 1.6; c.objs.push({ kind: 'touch', id: `${id}_tally${i}`, x: fx, y: sy, z: fz, r: 2.4, name: `The Open Tally, ${h.name}`, verb: 'Cut the fifth line', act: () => strike(c, i) }); });
   // the makers' inventory: ten stones round the middle
-  STONES.forEach((t, i) => { const a = i / 10 * TAU + .31, x = Math.sin(a) * 40, z = Math.cos(a) * 40, y = hgt(x, z); g.box(1.5, 1.9, .35, { p: [x, y + .95, z], r: [-.12, a, 0], col: [0x9a9a90, 0xd8d8cc] }); g.box(1, 1.2, .05, { p: [x - Math.sin(a) * .2, y + 1.05, z - Math.cos(a) * .2], r: [-.12, a, 0], col: 0x3a4a5a }); c.col.add({ x, z, r: .7 }); c.objs.push({ kind: 'touch', id: `${id}_stone${i}`, x: x - Math.sin(a) * 1.3, y, z: z - Math.cos(a) * 1.3, r: 2, name: 'A Stone of the Inventory', verb: 'Read', act: () => { const m = MS(); m.read = m.read || {}; m.read[i] = 1; X.say?.('A Stone of the Inventory', [t]) || X.toast?.(t, 'quest'); } }); });
+  STONES.forEach((t, i) => { const a = i / 10 * TAU + .31, x = Math.sin(a) * 40, z = Math.cos(a) * 40, y = hgt(x, z); piece(g, 'mk_stone', [], slate, x, y, z, a + Math.PI, 1, 70); c.col.add({ x, z, r: .7 }); c.objs.push({ kind: 'touch', id: `${id}_stone${i}`, x: x - Math.sin(a) * 1.3, y, z: z - Math.cos(a) * 1.3, r: 2, name: 'A Stone of the Inventory', verb: 'Read', act: () => { const m = MS(); m.read = m.read || {}; m.read[i] = 1; X.say?.('A Stone of the Inventory', [t]) || X.toast?.(t, 'quest'); } }); });
   // what stands about: abacus frames taller than a house, and stacks of paper nobody has filed
-  for (let i = 0; i < 46; i++) { const x = (r() * 2 - 1) * (HALF - 8), z = (r() * 2 - 1) * (HALF - 8), d = Math.hypot(x, z); if (d < 30 || Math.abs(d - 40) < 4 || HALLS.some(h => Math.hypot(x - h.x, z - h.z) < 22 || Math.hypot(x - h.sx, z - h.sz) < 9)) continue; const y = hgt(x, z), a = r() * TAU, w = 3 + r() * 2;
-    g.push(x, y, z, a); for (const sx of [-w, w]) g.cyl(.2, .26, 6, 6, { p: [sx, 3, 0], col: [0x4a3828, 0x8a6a48] }); for (let k = 0; k < 3; k++) { g.cyl(.06, .06, w * 2, 4, { p: [0, 1.6 + k * 1.7, 0], r: [0, 0, Math.PI / 2], col: 0x2a2a30 }); const nb = 2 + ((r() * 4) | 0); for (let q = 0; q < nb; q++) g.sph(.42, 7, 5, { p: [-w + .7 + q * .86 + (q > 1 ? (w * 2 - 1.4 - nb * .86) : 0), 1.6 + k * 1.7, 0], s: [.8, 1, 1], col: k === 1 ? [0x8a2a1e, 0xd86048] : [0x7a5a28, 0xd0a850] }); } g.pop();
+  for (let i = 0; i < 46; i++) { const x = (r() * 2 - 1) * (HALF - 8), z = (r() * 2 - 1) * (HALF - 8), d = Math.hypot(x, z); if (d < 30 || Math.abs(d - 40) < 4 || HALLS.some(h => Math.hypot(x - h.x, z - h.z) < 22 || Math.hypot(x - h.sx, z - h.sz) < 9)) continue; const y = hgt(x, z), a = r() * TAU, w = Math.round(6 + r() * 4) / 2;
+    piece(g, 'mk_abacus', [w], frame, x, y, z, a, 1, 80, { x: [8, w * 2, .6] }); g.push(x, y, z, a); for (let k = 0; k < 3; k++) { const nb = 2 + ((r() * 4) | 0), col = k === 1 ? 0xd86048 : 0xd0a850; for (let q = 0; q < nb; q++) piece(g, 'mk_bead', [col], bead, -w + .7 + q * .86 + (q > 1 ? (w * 2 - 1.4 - nb * .86) : 0), 1.6 + k * 1.7, 0, 0, 1, 60, { t: [col] }); } g.pop();
     for (const sx of [-w, w]) { const px = x + Math.cos(a) * sx, pz = z - Math.sin(a) * sx; c.col.add({ x: px, z: pz, r: .35 }); c.hooks.push({ x: px, z: pz, y, top: 6, tree: true }); } }
-  for (let i = 0; i < 60; i++) { const x = (r() * 2 - 1) * (HALF - 6), z = (r() * 2 - 1) * (HALF - 6); if (Math.hypot(x, z) < 26 || HALLS.some(h => Math.hypot(x - h.x, z - h.z) < 14)) continue; const y = hgt(x, z), hh = .4 + r() * 1.6; g.box(.9, hh, 1.2, { p: [x, y + hh / 2, z], r: [0, r() * 3, 0], col: [0xd8d0b8, 0xfffcf0] }); g.box(.94, .05, 1.24, { p: [x, y + hh * .6, z], r: [0, r() * 3, 0], col: 0xb8b098 }); c.col.add({ x, z, r: .6, low: true }); }
+  for (let i = 0; i < 60; i++) { const x = (r() * 2 - 1) * (HALF - 6), z = (r() * 2 - 1) * (HALF - 6); if (Math.hypot(x, z) < 26 || HALLS.some(h => Math.hypot(x - h.x, z - h.z) < 14)) continue; const y = hgt(x, z), hh = .4 + r() * 1.6; const ry = r() * 3; r(); piece(g, 'mk_papers', [], pages, x, y, z, ry, [1, hh, 1], 50); c.col.add({ x, z, r: .6, low: true }); }
   // the Clerk's desk and the book, and a waystone, south of the ring
-  { const x = 0, z = 21, y = hgt(x, z); g.push(x, y, z); g.box(4.4, 1.1, 1.6, { p: [0, .55, 0], col: [0x4a3020, 0x7a5030] }); g.box(2.4, .3, 1.3, { p: [0, 1.25, 0], r: [.1, 0, 0], col: [0xe8e0c8, 0xffffff] }); g.box(2.5, .12, 1.36, { p: [0, 1.12, 0], r: [.1, 0, 0], col: 0x3a2a4a }); g.cyl(.05, .05, 1.2, 4, { p: [1.8, 1.7, 0], col: 0x2a2a30 }); g.sph(.2, 6, 5, { p: [1.8, 2.4, 0], col: 0x9affe8, glow: 2 }); g.pop(); c.col.add({ x, z, hw: 2.2, hd: .8, yaw: 0 }); }
-  { const x = -9, z = 21, y = hgt(x, z); g.push(x, y, z); g.cyl(.5, .7, 2.4, 6, { p: [0, 1.2, 0], col: [0x6a7080, 0xb0b8c8] }); g.ico(.32, 0, { p: [0, 2.8, 0], col: 0x7affc8, glow: 2 }); g.pop(); c.col.add({ x, z, r: .7 }); c.objs.push({ kind: 'touch', id: id + '_way', x, y, z: z + 1, r: 2.4, name: 'A Waystone, Unlisted', verb: 'Touch', act: () => wayCard() }); }
-  c.group.add(g.mesh(M.worldIn)); c.spots.in = { x: 0, z: 38, yaw: Math.PI };
+  { const x = 0, z = 21, y = hgt(x, z); piece(g, 'mk_desk', [], bureau, x, y, z, 0, 1, 80); c.col.add({ x, z, hw: 2.2, hd: .8, yaw: 0 }); }
+  { const x = -9, z = 21, y = hgt(x, z); piece(g, 'fl_way', [], way, x, y, z, 0, 1, 80); c.col.add({ x, z, r: .7 }); c.objs.push({ kind: 'touch', id: id + '_way', x, y, z: z + 1, r: 2.4, name: 'A Waystone, Unlisted', verb: 'Touch', act: () => wayCard() }); }
+  g.street.raise(c, M.worldIn); c.group.add(g.mesh(M.worldIn)); c.spots.in = { x: 0, z: 38, yaw: Math.PI };
   c.sync = () => clerkIn(c); return c; }
 { const b0 = X.buildCell; X.buildCell = id => (/^far_\d+_\d+$/.test(id) ? build(id) : null) || b0?.(id) || null; }
 // the Clerk stands by the desk. The game calls sync more than once: only fill an empty desk

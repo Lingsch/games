@@ -35,7 +35,10 @@ const hx = c => [(c >> 16 & 255) / 255, (c >> 8 & 255) / 255, (c & 255) / 255];
 const h2 = (x, z, s) => { let h = Math.imul(x | 0, 374761393) ^ Math.imul(z | 0, 668265263) ^ Math.imul(s | 0, 2246822519); h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296; };
 const vn = (x, z, s) => { const ix = Math.floor(x), iz = Math.floor(z), fx = x - ix, fz = z - iz, u = fx * fx * (3 - 2 * fx), v = fz * fz * (3 - 2 * fz); return (h2(ix, iz, s) * (1 - u) + h2(ix + 1, iz, s) * u) * (1 - v) + (h2(ix, iz + 1, s) * (1 - u) + h2(ix + 1, iz + 1, s) * u) * v; };
 export const landOfCell = c => c?.far || null;
-function plant(g, kind, x, y, z, r) { const s = .8 + r() * .7, a = r() * TAU; g.push(x, y, z, a, s);
+const trunkOf = kind => kind === 'giant' ? .9 : kind === 'thorn' || kind === 'reed' || kind === 'crystal' ? 0 : kind === 'none' ? .7 : .3;
+function plant(g, kind, x, y, z, r) { const s = .8 + r() * .7, a = r() * TAU, k = GROW[kind] && kind !== 'none' ? 1 : .7 + r() * .6; if (g.street) { g.push(x, y, z, a, s * k); grow(g, kind, sprout); g.pop(); } return trunkOf(kind); }
+// one of each, standing at nought: how it looks from far off, or where the models have not come
+function sprout(g, kind) {
   if (kind === 'pine') { g.cyl(.14, .2, 1.6, 5, { p: [0, .8, 0], col: 0x5a4030 }); g.cone(1.1, 2.4, 6, { p: [0, 2.4, 0], col: [0x2a5a38, 0x5a9a60] }); g.cone(.8, 1.8, 6, { p: [0, 3.6, 0], col: [0x2a5a38, 0x6aa870] }); }
   else if (kind === 'oak') { g.cyl(.2, .28, 1.8, 6, { p: [0, .9, 0], col: 0x5a4028 }); g.ico(1.5, 1, { p: [0, 3, 0], s: [1.1, .9, 1.1], col: [0x3a7a30, 0x80c060] }); }
   else if (kind === 'palm') { g.cyl(.12, .18, 3.4, 5, { p: [0, 1.7, 0], r: [.12, 0, 0], col: 0x8a6a40 }); for (let i = 0; i < 5; i++) g.box(.3, .05, 1.8, { p: [Math.sin(i * 1.26) * .8, 3.4, Math.cos(i * 1.26) * .8 + .2], r: [-.5, i * 1.26, 0], col: [0x3a8a38, 0x80d060] }); }
@@ -49,11 +52,12 @@ function plant(g, kind, x, y, z, r) { const s = .8 + r() * .7, a = r() * TAU; g.
   else if (kind === 'giant') { g.cyl(.6, .85, 6, 8, { p: [0, 3, 0], col: [0x4a3020, 0x7a5030] }); g.ico(3.2, 1, { p: [0, 8, 0], s: [1.2, .8, 1.2], col: [0x2a5a28, 0x60a050] }); }
   else if (kind === 'gear') { g.torus(1.1, .22, 5, 12, { p: [0, .9, 0], r: [.3, 0, .2], col: [0x7a5a28, 0xd0a850] }); g.cyl(.2, .2, 1.6, 6, { p: [0, .8, 0], col: 0x5a4a38 }); }
   else if (kind === 'thorn') { g.ico(.8, 0, { p: [0, .5, 0], s: [1.2, .7, 1.2], col: [0x4a5a30, 0x8a9a58] }); }
-  else { g.ico(.7 + r() * .6, 0, { p: [0, .35, 0], s: [1.2, .7, 1], col: [0x6a665c, 0xa8a498] }); }
-  g.pop(); return kind === 'giant' ? .9 : kind === 'thorn' || kind === 'reed' || kind === 'crystal' ? 0 : kind === 'none' ? .7 : .3; }
+  else { g.ico(1, 0, { p: [0, .35, 0], s: [1.2, .7, 1], col: [0x6a665c, 0xa8a498] }); } }
 // each zone builds its own way: [house style, fog and sky tint]
 import { regional, shelter, crown } from './regional.js';
 import {plans} from './streets.js';
+import { GROW, grow, house, piece, trim } from './farart.js';
+import { Street } from './propart.js';
 const rooms=['Counting House','Lodge','Exchange','Reading Room','House'];
 function streets(g,L,hgt){
   const path=paving(g,hgt);
@@ -142,7 +146,11 @@ function ridge(g,width,depth,y,rise,color,wall) {
     g.box(Math.hypot(w,rise)+.14,.16,depth+.18,{p:[a*w/2,y+rise/2,0],r:[0,0,-a*Math.atan2(rise,w)],col:color});
   }
 }
-function hut(g, x, y, z, yaw, wall, roof, big, style = 'hut', zone, village, index) { const w = big ? 6.1 : 4.4, h = big ? 4.15 : village?2.6:2.6+[.94,.14,.48,0,.27][index%5]; g.push(x, y, z, yaw); const door = (zz, hh = 1.8) => g.box(1, hh, .12, { p: [0, hh / 2, zz], col: 0x3a2418 });
+// A house: the model of that land's own (farart.js), and on the tallest roofs of the town what can be seen from far off (regional.js).
+function hut(g, x, y, z, yaw, wall, roof, big, style = 'hut', zone, village, index) { const w = big ? 6.1 : 4.4, h = big ? 4.15 : village?2.6:2.6+[.94,.14,.48,0,.27][index%5], sort = village ? 5 : index % 5; g.push(x, y, z, yaw);
+  house(g, zone, { wall, roof, wide: w / 4.4, tall: h / 2.9, sort, was: shell, args: [style, wall, roof, zone, !!village, sort] });
+  if(!village)crown(g,zone,index,w,h,roof,true); if (!village && index === 5) for (const s of [-1, 1]) piece(g, 'fl_standard', [roof], pole, s * (w * .5 - .25), -.1, w * .4 + 1.15, 0, 1, 120, { t: [0xffffff, shade(roof, 1.15)] }); g.pop(); return { x, z, hw: w / 2 + (style === 'long' ? 1 : 0), hd: w * .4, yaw }; }
+function shell(g, style, wall, roof, zone, village, index) { const w = 4.4, h = 2.9, big = false; const door = (zz, hh = 1.8) => g.box(1, hh, .12, { p: [0, hh / 2, zz], col: 0x3a2418 });
   if (style === 'yurt') { g.cyl(w * .5, w * .52, h * .7, 10, { p: [0, h * .35, 0], col: [0xd8d0b8, 0xf0ece0] }); g.cone(w * .56, h * .7, 10, { p: [0, h * 1.05, 0], col: [roof, 0xe8e0c8] }); g.torus(w * .51, .07, 4, 12, { p: [0, h * .5, 0], r: [Math.PI / 2, 0, 0], col: roof }); door(w * .5 + .02, 1.5); }
   else if (style === 'stilt') { for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) g.cyl(.12, .14, 1.6, 5, { p: [a * w * .4, .8, b * w * .3], col: 0x4a3828 }); g.box(w, h * .8, w * .8, { p: [0, 1.6 + h * .4, 0], col: [wall, 0xffffff & (wall + 0x141414)] }); g.cone(w * .85, 1.8, 4, { p: [0, 1.6 + h * .8 + .9, 0], r: [0, Math.PI / 4, 0], col: [0x8a7a48, 0xc8b878] }); g.box(1, .1, 1.8, { p: [0, 1.0, w * .4 + .8], r: [.5, 0, 0], col: 0x5a4028 }); }
   else if (style === 'adobe') { g.box(w, h, w * .8, { p: [0, h / 2, 0], col: [0xb87a4a, 0xe8b888] }); g.box(w * .7, h * .7, w * .6, { p: [w * .1, h + h * .35, -.2], col: [0xc08858, 0xf0c898] }); for (let i = 0; i < 4; i++) g.cyl(.07, .07, .8, 4, { p: [-w * .4 + i * w * .26, h * .86, w * .4 + .3], r: [Math.PI / 2, 0, 0], col: 0x4a3020 }); door(w * .4 + .02); }
@@ -163,7 +171,11 @@ function hut(g, x, y, z, yaw, wall, roof, big, style = 'hut', zone, village, ind
   else if (style === 'cube') { g.box(w, h, w * .8, { p: [0, h / 2, 0], col: [0xf0f0e8, 0xffffff] }); g.sph(w * .28, 8, 5, { p: [w * .15, h, 0], s: [1, .8, 1], col: [0x2a6ab0, 0x60a8e8] }); g.box(1, 1.8, .12, { p: [0, .9, w * .4 + .02], col: 0x2a6ab0 }); g.box(.7, .7, .1, { p: [w * .3, h * .6, w * .4 + .02], col: 0x2a6ab0 }); }
   else if (style === 'comb') { g.cyl(w * .5, w * .5, h * 1.2, 6, { p: [0, h * .6, 0], col: [0xc89830, 0xf0d070] }); g.cone(w * .56, 1.2, 6, { p: [0, h * 1.2 + .6, 0], col: [0xa87820, 0xd8b050] }); for (let i = 0; i < 3; i++) g.cyl(.4, .4, .06, 6, { p: [Math.sin(i * 2.1 + 1) * w * .44, h * (.5 + i * .25), Math.cos(i * 2.1 + 1) * w * .44], r: [Math.PI / 2, 0, i * 2.1 + 1], col: 0x4a3010 }); door(w * .45, 1.5); }
   else { g.box(w, h, w * .8, { p: [0, h / 2, 0], col: [wall, 0xffffff & (wall + 0x181818)] }); g.cone(w * .82, big ? 2.6 : 1.9, 4, { p: [0, h + (big ? 1.3 : .95), 0], r: [0, Math.PI / 4, 0], col: roof }); door(w * .4 + .02); }
-  regional(g,zone,w,h,village,index,roof); if(!village)crown(g,zone,index,w,h,roof); g.pop(); return { x, z, hw: w / 2 + (style === 'long' ? 1 : 0), hd: w * .4, yaw }; }
+  regional(g,zone,w,h,village,index,roof); }
+const pole = (g, col) => { g.cyl(.07, .09, 7, 6, { p: [0, 3.5, 0], col: 0x5a4028 }); g.box(1, 3.6, .05, { p: [0, 4.7, .15], col }); };
+const camp = (g, col, k) => { g.push(0, 0, 0, 0, k / .66); shelter(g, 0, 0, 0, 0, col, 0); g.pop(); };
+const cairn = g => { g.ico(.6, 0, { p: [0, .3, 0], col: 0x7a766c }); g.ico(.42, 0, { p: [0, .85, 0], col: 0x8a867c }); g.ico(.28, 0, { p: [0, 1.25, 0], col: 0x9a968c }); g.cyl(.06, .06, 1.6, 4, { p: [1.2, .8, 0], col: 0x5a4028 }); g.box(1, .5, .06, { p: [1.2, 1.5, 0], col: 0xc8b088 }); };
+const gate = g => { g.box(7, 5, 2, { p: [0, 2.5, -1], col: [0x2a2a30, 0x5a5a64] }); g.box(2.6, 3.4, .3, { p: [0, 1.7, .1], col: 0x08080c }); for (const sx of [-1.8, 1.8]) g.cyl(.3, .36, 4.4, 6, { p: [sx, 2.2, .4], col: 0x4a4a54 }); g.ico(.3, 0, { p: [0, 4.2, .3], col: 0xff9040, glow: 2 }); };
 function build(id) { const m = /^far_(\d+)_(\d+)$/.exec(id); if (!m) return null; const L = F.landAt(seedOf(), +m[1], +m[2], sizeOf()), half = HALF[L.size], n = half * 2 / STEP + 1, sd = (L.seed ^ (L.gx * 7349 + L.gy * 9151)) | 0, r = F.rng(sd), amp = AMP[L.zone] || 5;
   const radius=plans[L.zone].radius, fine=4*Math.ceil((radius+18)/4);
   const H = new Float32Array(n * n), B = new Uint8Array(n * n), bio = L.biomes, at = (i, j) => H[Math.max(0, Math.min(n - 1, j)) * n + Math.max(0, Math.min(n - 1, i))];
@@ -172,7 +184,7 @@ function build(id) { const m = /^far_(\d+)_(\d+)$/.exec(id); if (!m) return null
   const hgt=relief(L,base,address);
   const bAt = (x, z) => B[Math.max(0, Math.min(n - 1, Math.round((z + half) / STEP))) * n + Math.max(0, Math.min(n - 1, Math.round((x + half) / STEP)))];
   const c = { id, name: cap(L.name), outdoor: false, far: L, land: 'far', group: new THREE.Group(), hgt, col: new CGrid(16), objs: [], lights: [], ents: [], spots: {}, lamps: [], fires: [], emit: [], mobs: [], half, amb: { fog: '#b8c8d4', near: 70, far: 230, sun: [1, .96, .86], shade: [.5, .52, .62] } };
-  const g = new GB(), look = LOOK[L.zone] || ['hut', '#b8c8d4']; c.amb.fog = look[1]; if (L.zone === 'under') { c.amb.sun = [.6, .55, .8]; c.amb.shade = [.25, .22, .4]; c.dark = 1; } else if (L.zone === 'dead') { c.amb.sun = [.8, .8, .85]; c.amb.shade = [.4, .42, .48]; } else if (L.zone === 'fire') { c.amb.sun = [1, .8, .65]; c.amb.shade = [.5, .36, .36]; }
+  const g = new GB(), look = LOOK[L.zone] || ['hut', '#b8c8d4']; g.street = new Street(); X.farArtReady?.(L.zone); c.amb.fog = look[1]; if (L.zone === 'under') { c.amb.sun = [.6, .55, .8]; c.amb.shade = [.25, .22, .4]; c.dark = 1; } else if (L.zone === 'dead') { c.amb.sun = [.8, .8, .85]; c.amb.shade = [.4, .42, .48]; } else if (L.zone === 'fire') { c.amb.sun = [1, .8, .65]; c.amb.shade = [.5, .36, .36]; }
   function tidal(x,z,out){
     if(L.zone!=='isles')return;
     const d=Math.hypot(x,z)+3*Math.sin(x*.23+z*.17);
@@ -210,8 +222,8 @@ function build(id) { const m = /^far_(\d+)_(\d+)$/.exec(id); if (!m) return null
   const pal = [[0xe8dcc0, 0x8a3a2a], [0xd0c8b0, 0x3a5a7a], [0xc8b090, 0x5a3a20], [0xe0e0d8, 0x2a2a30], [0xb89868, 0x7a2a1a], [0xd8d0c0, 0x3a6a3a]][(h2(L.gx, L.gy, 9) * 6) | 0], P = L.places;
   for(let i=0;i<30;i++){
     const {x,z,yaw,big,at,name}=address(L,i);
-    const roof=shade([pal[1],0x944936,0x276169,0x97662c,0x49455a][(i+L.gx)%5],.88+.09*(i%4));
-    const wall=shade(pal[0],.8+.06*(i%4));
+    const v=i%5,roof=shade([pal[1],0x944936,0x276169,0x97662c,0x49455a][(v+L.gx)%5],.88+.09*(v%4));
+    const wall=shade(pal[0],.8+.06*(v%4));
     const w=big?6.1:4.4,sn=Math.sin(yaw),cs=Math.cos(yaw),front=Math.hypot(at.x-x,at.z-z)-.88;
     const y=hgt(x+sn*front,z+cs*front)+.075;
     plinth(g,L.zone,x,z,yaw,w*(look[0]==='long'?1.29:1),w*.81,y,hgt);
@@ -223,23 +235,23 @@ function build(id) { const m = /^far_(\d+)_(\d+)$/.exec(id); if (!m) return null
     }
     c.objs.push({kind:'door',name,x:at.x,z:at.z,y:hgt(at.x,at.z),r:1.76,to:'ward_'+L.gx+'_'+L.gy+'_'+i});
   }
-  g.push(0,hgt(0,-1.5),-1.5); civic(g,L.zone); g.pop(); c.col.add({ x: 0, z: -1.5, r: 1.6 });
+  g.push(0,hgt(0,-1.5),-1.5); piece(g,'c_'+L.zone,[L.zone],civic,0,0,0,0,1,170); g.pop(); c.col.add({ x: 0, z: -1.5, r: 1.6 });
   // villages and camps out in the country
   const spots = []; for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + r() * .5, d = Math.max(radius+13,half * (.5 + r() * .28)), x = Math.sin(a) * d, z = Math.cos(a) * d; spots.push({ x, z, name: L.wilds[i] }); }
   const homes = []; let vi = 0; for (let k = 0; k < Math.min(3, P.villages); k++, vi++) { const s = spots[vi % 5]; homes.push({ i: vi % 5, type: 'village' }); for (let i = 0; i < 3; i++) { const a = i * 2.1, x = s.x + Math.sin(a) * 7, z = s.z + Math.cos(a) * 7; c.col.add(hut(g, x, hgt(x, z), z, a + Math.PI, pal[0], pal[1], false, look[0], L.zone, true, i)); } }
-  for (let k = 0; k < Math.min(3, P.camps); k++, vi++) { const s = spots[vi % 5]; homes.push({ i: vi % 5, type: 'camp' }); for (let i = 0; i < 3; i++) { const a = i * 2.1 + 1, x = s.x + Math.sin(a) * 5, z = s.z + Math.cos(a) * 5; shelter(g,x,hgt(x,z),z,a+Math.PI,pal[1],i); } c.fires.push({ x: s.x, y: hgt(s.x, s.z) + .5, z: s.z }); }
+  for (let k = 0; k < Math.min(3, P.camps); k++, vi++) { const s = spots[vi % 5]; homes.push({ i: vi % 5, type: 'camp' }); for (let i = 0; i < 3; i++) { const a = i * 2.1 + 1, x = s.x + Math.sin(a) * 5, z = s.z + Math.cos(a) * 5; piece(g,'tent',[pal[1],.66+.05*i],camp,x,hgt(x,z),z,a+Math.PI,1,60); } piece(g,'campfire',[],b=>b.ico(.3,0,{p:[0,.1,0],col:0x4a4038}),s.x,hgt(s.x,s.z),s.z); c.fires.push({ x: s.x, y: hgt(s.x, s.z) + .5, z: s.z }); }
   // wild places: a cairn and a sign at each; the sixth is the deep place
-  spots.forEach((s, i) => { const y = hgt(s.x, s.z); if (i < 5) { g.push(s.x + 2.5, y, s.z); g.ico(.6, 0, { p: [0, .3, 0], col: 0x7a766c }); g.ico(.42, 0, { p: [0, .85, 0], col: 0x8a867c }); g.ico(.28, 0, { p: [0, 1.25, 0], col: 0x9a968c }); g.cyl(.06, .06, 1.6, 4, { p: [1.2, .8, 0], col: 0x5a4028 }); g.box(1, .5, .06, { p: [1.2, 1.5, 0], col: 0xc8b088 }); g.pop(); c.objs.push({ kind: 'touch', id: `${id}_sign${i}`, x: s.x + 3.7, y, z: s.z, r: 2.2, name: cap(s.name), verb: 'Read the sign', act: () => X.toast?.(F.signOf(L, i), 'quest') }); }
-    else { g.push(s.x, y, s.z); g.box(7, 5, 2, { p: [0, 2.5, -1], col: [0x2a2a30, 0x5a5a64] }); g.box(2.6, 3.4, .3, { p: [0, 1.7, .1], col: 0x08080c }); for (const sx of [-1.8, 1.8]) g.cyl(.3, .36, 4.4, 6, { p: [sx, 2.2, .4], col: 0x4a4a54 }); g.ico(.3, 0, { p: [0, 4.2, .3], col: 0xff9040, glow: 2 }); g.pop(); c.col.add({ x: s.x, z: s.z - 1, hw: 3.5, hd: 1, yaw: 0 }); c.fires.push({ x: s.x, y: y + 4.2, z: s.z + .3 }); const dk = X.farDeepKey?.(L); if (dk) c.objs.push({ kind: 'door', id: `${id}_deep`, x: s.x, y, z: s.z + 1.4, r: 2.6, to: dk, back: { x: s.x, z: s.z + 4, yaw: 0 }, name: cap(L.dungeon.name) }); else c.objs.push({ kind: 'touch', id: `${id}_deep`, x: s.x, y, z: s.z + 1.4, r: 2.6, name: cap(L.dungeon.name), verb: 'Look in', act: () => X.toast?.(`${cap(L.dungeon.name)}: ${L.dungeon.odd}.`, 'quest') }); } });
-  c.far.spots = spots; c.far.homes = homes;
+  spots.forEach((s, i) => { const y = hgt(s.x, s.z); if (i < 5) { piece(g, 'fl_cairn', [], cairn, s.x + 2.5, y, s.z, 0, 1, 60); c.objs.push({ kind: 'touch', id: `${id}_sign${i}`, x: s.x + 3.7, y, z: s.z, r: 2.2, name: cap(s.name), verb: 'Read the sign', act: () => X.toast?.(F.signOf(L, i), 'quest') }); }
+    else { piece(g, 'fl_deep', [], gate, s.x, y, s.z, 0, 1, 110); c.col.add({ x: s.x, z: s.z - 1, hw: 3.5, hd: 1, yaw: 0 }); c.fires.push({ x: s.x, y: y + 4.2, z: s.z + .3 }); const dk = X.farDeepKey?.(L); if (dk) c.objs.push({ kind: 'door', id: `${id}_deep`, x: s.x, y, z: s.z + 1.4, r: 2.6, to: dk, back: { x: s.x, z: s.z + 4, yaw: 0 }, name: cap(L.dungeon.name) }); else c.objs.push({ kind: 'touch', id: `${id}_deep`, x: s.x, y, z: s.z + 1.4, r: 2.6, name: cap(L.dungeon.name), verb: 'Look in', act: () => X.toast?.(`${cap(L.dungeon.name)}: ${L.dungeon.odd}.`, 'quest') }); } });
+  c.far.spots = spots; c.far.homes = homes; c.sprout = sprout; trim(c, g, L, plans[L.zone], hgt, address);
   // a few graves west of the square, a book on a stand, and something on the road at each wild place nobody lives at
-  for (let i = 0; i < 3; i++) { const x = -27 - i * 2.2, z = -24 + (i % 2) * 1.5, y = hgt(x, z); g.box(.8, 1.1, .2, { p: [x, y + .55, z], r: [0, .2 * i, .06], col: [0x7a7a80, 0xb0b0b8] }); c.objs.push({ kind: 'touch', id: `${id}_grave${i}`, x, y, z: z + .7, r: 1.8, name: 'A Grave', verb: 'Read', act: () => X.say?.('A Grave', [F.graveOf(L, i)]) || X.toast?.(F.graveOf(L, i), 'quest') }); }
-  { const x = 10, z = -10, y = hgt(x, z); g.push(x, y, z); g.cyl(.1, .14, 1.1, 5, { p: [0, .55, 0], col: 0x5a4028 }); g.box(.8, .08, .6, { p: [0, 1.15, 0], r: [.35, 0, 0], col: 0x6a4a2a }); g.box(.6, .06, .44, { p: [0, 1.22, .02], r: [.35, 0, 0], col: 0xf0e8d0 }); g.pop(); c.objs.push({ kind: 'touch', id: id + '_book', x, y, z: z + .8, r: 1.9, name: 'A Book on a Stand', verb: 'Read', act: () => { const bk = F.bookOf(L, L.gx * 3 + L.gy + dayOf()), k = card({ title: esc(bk.name), cls: 'sm', body: `<p>${esc(bk.text)}</p><div class="rows" style="margin-top:8px"><div class="row" data-a="x"><span class="n">Close it</span></div></div>` }); bind(k, { x: () => close() }); open(k, { name: 'farbook' }); } }); }
-  for (let i = 0; i < 5; i++) { if (homes.some(h => h.i === i)) continue; const sp = spots[i], x = sp.x - 3, z = sp.z + 3, y = hgt(x, z); g.box(.5, .5, .5, { p: [x, y + .25, z], r: [0, .6, 0], col: [0x8a6a40, 0xc8a870] }); c.objs.push({ kind: 'touch', id: `${id}_road${i}`, x, y, z, r: 2.2, name: 'Something by the Road', verb: 'Look', act: () => roadLook(c, i) }); }
+  for (let i = 0; i < 3; i++) { const x = -27 - i * 2.2, z = -24 + (i % 2) * 1.5, y = hgt(x, z); piece(g, 'headstone', [i], b => b.box(.8, 1.1, .2, { p: [0, .55, 0], col: [0x7a7a80, 0xb0b0b8] }), x, y, z, .2 * i); c.objs.push({ kind: 'touch', id: `${id}_grave${i}`, x, y, z: z + .7, r: 1.8, name: 'A Grave', verb: 'Read', act: () => X.say?.('A Grave', [F.graveOf(L, i)]) || X.toast?.(F.graveOf(L, i), 'quest') }); }
+  { const x = 10, z = -10, y = hgt(x, z); piece(g, 'fl_book', [], b => { b.cyl(.1, .14, 1.1, 5, { p: [0, .55, 0], col: 0x5a4028 }); b.box(.8, .08, .6, { p: [0, 1.15, 0], r: [.35, 0, 0], col: 0x6a4a2a }); b.box(.6, .06, .44, { p: [0, 1.22, .02], r: [.35, 0, 0], col: 0xf0e8d0 }); }, x, y, z); c.objs.push({ kind: 'touch', id: id + '_book', x, y, z: z + .8, r: 1.9, name: 'A Book on a Stand', verb: 'Read', act: () => { const bk = F.bookOf(L, L.gx * 3 + L.gy + dayOf()), k = card({ title: esc(bk.name), cls: 'sm', body: `<p>${esc(bk.text)}</p><div class="rows" style="margin-top:8px"><div class="row" data-a="x"><span class="n">Close it</span></div></div>` }); bind(k, { x: () => close() }); open(k, { name: 'farbook' }); } }); }
+  for (let i = 0; i < 5; i++) { if (homes.some(h => h.i === i)) continue; const sp = spots[i], x = sp.x - 3, z = sp.z + 3, y = hgt(x, z); piece(g, 'crate', [.62], b => b.box(.5, .5, .5, { p: [0, .25, 0], col: [0x8a6a40, 0xc8a870] }), x, y, z, .6); piece(g, 'sack', [], b => b.ico(.3, 0, { p: [0, .25, 0], col: 0xb89868 }), x + .62, hgt(x + .62, z + .1), z + .1, 1.1); c.objs.push({ kind: 'touch', id: `${id}_road${i}`, x, y, z, r: 2.2, name: 'Something by the Road', verb: 'Look', act: () => roadLook(c, i) }); }
   // board and waystone in the square
-  { const y = hgt(4, 6); g.push(4, y, 6); g.cyl(.08, .08, 2, 5, { p: [-.8, 1, 0], col: 0x5a4028 }); g.cyl(.08, .08, 2, 5, { p: [.8, 1, 0], col: 0x5a4028 }); g.box(2, 1.2, .1, { p: [0, 1.5, 0], col: [0x8a6a40, 0xc8a870] }); for (let i = 0; i < 4; i++) g.box(.4, .5, .02, { p: [-.6 + i * .4, 1.5 + (i % 2) * .15, .07], col: 0xf0e8d0 }); g.pop(); c.objs.push({ kind: 'touch', id: id + '_board', x: 4, y, z: 6.8, r: 2.2, name: `Notices of ${L.town}`, verb: 'Read', act: () => boardCard(L) }); }
-  { const y = hgt(-5, 5); g.push(-5, y, 5); g.cyl(.5, .7, 2.4, 6, { p: [0, 1.2, 0], col: [0x6a7080, 0xb0b8c8] }); g.ico(.32, 0, { p: [0, 2.8, 0], col: 0x7affc8, glow: 2 }); g.pop(); c.col.add({ x: -5, z: 5, r: .7 }); c.objs.push({ kind: 'touch', id: id + '_way', x: -5, y, z: 6, r: 2.4, name: `${L.town} Waystone`, verb: 'Touch', act: () => wayCard() }); }
-  c.group.add(g.mesh(M.worldIn)); c.spots.in = { x: 0, z: 10, yaw: Math.PI };
+  { const y = hgt(4, 6); piece(g, 'board', [], b => { b.cyl(.08, .08, 2, 5, { p: [-.8, 1, 0], col: 0x5a4028 }); b.cyl(.08, .08, 2, 5, { p: [.8, 1, 0], col: 0x5a4028 }); b.box(2, 1.2, .1, { p: [0, 1.5, 0], col: [0x8a6a40, 0xc8a870] }); for (let i = 0; i < 4; i++) b.box(.4, .5, .02, { p: [-.6 + i * .4, 1.5 + (i % 2) * .15, .07], col: 0xf0e8d0 }); }, 4, y, 6, 0, 1, 60); c.objs.push({ kind: 'touch', id: id + '_board', x: 4, y, z: 6.8, r: 2.2, name: `Notices of ${L.town}`, verb: 'Read', act: () => boardCard(L) }); }
+  { const y = hgt(-5, 5); piece(g, 'fl_way', [], b => { b.cyl(.5, .7, 2.4, 6, { p: [0, 1.2, 0], col: [0x6a7080, 0xb0b8c8] }); b.ico(.32, 0, { p: [0, 2.8, 0], col: 0x7affc8, glow: 2 }); }, -5, y, 5, 0, 1, 80); c.col.add({ x: -5, z: 5, r: .7 }); c.objs.push({ kind: 'touch', id: id + '_way', x: -5, y, z: 6, r: 2.4, name: `${L.town} Waystone`, verb: 'Touch', act: () => wayCard() }); }
+  g.street.raise(c, M.worldIn); c.group.add(g.mesh(M.worldIn)); c.spots.in = { x: 0, z: 10, yaw: Math.PI };
   c.sync = () => people(c); return c; }
 { const b0 = X.buildCell; X.buildCell = id => districtRoom(id) || (/^far_\d+_\d+$/.test(id) ? build(id) : null) || b0?.(id) || null; }
 // ---------- people: the ruler and five named townsfolk, each with something to say ----------
@@ -300,7 +312,7 @@ function boardCard(L) { const k = card({ title: `Notices of ${esc(L.town)}`, cls
 const HOME = { north: 'saltquay', west: 'redmesa', south: 'throne', east: 'hydrashore' };
 const GATE = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] };
 function fade(text, fn) { const f = document.getElementById('fade'); if (f) { f.textContent = text; f.classList.remove('out'); } setTimeout(() => { try { fn(); } finally { setTimeout(() => f?.classList.add('out'), 350); } }, 60); }
-X.farGo = (gx, gy, from) => { const n = F.SIZES[sizeOf()]; gx = ((gx % n) + n) % n; gy = ((gy % n) + n) % n; if (!gx && !gy) return X.farHome(from || 'north'); const L = F.landAt(seedOf(), gx, gy, sizeOf()), id = L.id, half = HALF[L.size], e = half - 9, at = from === 'east' ? { x: -e, z: 0, yaw: Math.PI / 2 } : from === 'west' ? { x: e, z: 0, yaw: -Math.PI / 2 } : from === 'south' ? { x: 0, z: -e, yaw: 0 } : from === 'north' ? { x: 0, z: e, yaw: Math.PI } : { x: 0, z: 10, yaw: Math.PI };
+X.farGo = (gx, gy, from) => { const n = F.SIZES[sizeOf()]; gx = ((gx % n) + n) % n; gy = ((gy % n) + n) % n; if (!gx && !gy) return X.farHome(from || 'north'); const L = F.landAt(seedOf(), gx, gy, sizeOf()), _art = X.farArtReady?.(L.zone), id = L.id, half = HALF[L.size], e = half - 9, at = from === 'east' ? { x: -e, z: 0, yaw: Math.PI / 2 } : from === 'west' ? { x: e, z: 0, yaw: -Math.PI / 2 } : from === 'south' ? { x: 0, z: -e, yaw: 0 } : from === 'north' ? { x: 0, z: e, yaw: Math.PI } : { x: 0, z: 10, yaw: Math.PI };
   const first = !FS().lands[id]; fade(`${cap(L.name)}`, () => { const hs = G.cells.vale?.spots[HOME[L.dir === 'far' ? 'north' : L.dir]] || { x: 0, z: 20 }; Gm.enterCell(id, { ...at, back: { x: hs.x, z: hs.z + 6, yaw: 0 } }); const c = G.cell; G.camPitch = .32; LS(id); FS().cur = id; sync(c); R.save?.();
     X.toast?.(first ? `${cap(L.name)}, in ${L.zoneName}. ${cap(L.folk)}; chief town ${L.town}. About level ${L.level}${L.spike ? ', and deadly' : ''}.` : cap(L.name), 'quest'); if (first) { S.stats.farFound = (S.stats.farFound || 0) + 1; R.journal(`I came to ${L.name}: ${L.look}. ${F.rumourOf(L, 2)}`); X.hint?.('farland', 'A far land', 'The town is in the middle. Talk to the ruler first. The line under the compass follows this land\'s story. Walk off any edge to go on to the next land; the waystone takes you home.'); } }); return true; };
 X.farHome = dir => { const s = G.cells.vale?.spots[HOME[dir] || 'saltquay'] || { x: 0, z: 20 }; fade('The four lands', () => { Gm.enterCell('vale', { x: s.x, z: s.z + 7, yaw: 0 }); FS().cur = null; R.save?.(); }); return true; };

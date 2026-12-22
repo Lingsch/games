@@ -142,7 +142,7 @@ void main(){
     c += uRim * rim * lit * uSunCol * (base * .5 + .12);
   #endif
   #ifdef USE_FX
-    if (vFx.z > .5) c = mix(c * .5 + vec3(.05, .09, .15), base * vec3(1.55, 1.25, .7), vFx.z > 1.5 ? 1. : uGlow);
+    if (vFx.z > 2.5) c = base * 1.24; else if (vFx.z > .5) c = mix(c * .5 + vec3(.05, .09, .15), base * vec3(1.55, 1.25, .7), vFx.z > 1.5 ? 1. : uGlow);
   #endif
   #ifdef TERRAIN
     c += vec3(1., .42, .08) * pvGlow * .9;

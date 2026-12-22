@@ -11,6 +11,8 @@ import * as Gm from './game.js';
 import * as R from './rules.js';
 import { M } from './toon.js';
 import { GB } from './geo.js';
+import { put } from './props.js';
+import { raise } from './farart.js';
 import { MOBS } from './data.js';
 import { Q } from './quests.js';
 import { card, bind, open, close } from './ui.js';
@@ -46,13 +48,14 @@ export const hardWay = L => !!L?.need && !have(L.need);
 const dirOfLand = L => VEC[L.dir] ? L.dir : (NEEDWAY[L.need] || 'north');
 const price = (need, L) => Math.round(({ ship: 420, dragon: 700, hook: 160, horse: 450 }[need]) * (NEEDWAY[need] === dirOfLand(L) ? .6 : 1) + L.level * 4);
 const shotPrice = L => 380 + L.level * 5;
-function postMesh(c) { if (c.tpost) return; c.tpost = 1; const L = c.far, dir = dirOfLand(L), W = WAYS[dir], y = c.hgt(POST.x, POST.z), g = new GB(); g.push(POST.x, y, POST.z);
-  g.cyl(.12, .16, 3.2, 6, { p: [0, 1.6, 0], col: [0x4a3420, 0x7a5a38] }); g.box(1.9, .6, .08, { p: [0, 2.9, .1], col: [0xe8dcc0, 0xfff4d8] }); g.box(1.5, .1, .1, { p: [0, 2.9, .16], col: 0x3a5a8a });
+function postMesh(c) { if (c.tpost) return; c.tpost = 1; const L = c.far, dir = dirOfLand(L), W = WAYS[dir], y = c.hgt(POST.x, POST.z); raise(c, () => { const g = new GB(); g.push(POST.x, y, POST.z);
+  if (put(g, 'fl_post')) { if (dir === 'north') { put(g, 'sailboat', { p: [2.7, .16, 0], ry: Math.PI / 2, s: .62 }); put(g, 'fl_coil', { p: [-.9, 0, .5] }); } else if (dir === 'east') put(g, 'fl_crane', { p: [2.6, 0, 0] }); else if (dir === 'south') put(g, 'fl_vines', { p: [2.4, 0, 0] }); else { put(g, 's_hitch', { p: [2.4, 0, 0] }); put(g, 's_trough', { p: [2.4, 0, 1.2] }); } }
+  else { g.cyl(.12, .16, 3.2, 6, { p: [0, 1.6, 0], col: [0x4a3420, 0x7a5a38] }); g.box(1.9, .6, .08, { p: [0, 2.9, .1], col: [0xe8dcc0, 0xfff4d8] }); g.box(1.5, .1, .1, { p: [0, 2.9, .16], col: 0x3a5a8a });
   if (dir === 'north') { g.box(2.6, .5, 1, { p: [2.2, .35, 0], col: [0x5a4028, 0x8a6a40] }); g.box(2.2, .12, .8, { p: [2.2, .62, 0], col: 0x3a2a1a }); g.cyl(.05, .05, 2.2, 5, { p: [2.2, 1.6, 0], col: 0x6a5030 }); g.box(.04, 1.2, .9, { p: [2.2, 1.9, .5], col: [0xd8d0c0, 0xf8f0e0] }); g.torus(.3, .07, 5, 10, { p: [-1, .3, .3], r: [Math.PI / 2, 0, 0], col: 0xc8b890 }); }
   else if (dir === 'east') { g.cyl(.22, .3, 4.4, 6, { p: [2.4, 2.2, 0], col: [0x5a5a64, 0x8a8a94] }); g.box(2.6, .18, .5, { p: [2.4, 4.4, 0], col: 0x4a4a54 }); g.sph(.5, 7, 6, { p: [1.1, .45, .8], s: [1, 1.25, 1], col: [0x8a3a2a, 0xd87a4a] }); g.sph(.42, 7, 6, { p: [1.9, .4, 1.3], s: [1, 1.25, 1], col: [0x2a6a5a, 0x5ab89a] }); g.cone(.2, .5, 5, { p: [3.5, 4.7, 0], col: 0xff9040, glow: 1.5 }); }
   else if (dir === 'south') { for (const sx of [1.4, 3.4]) { g.cyl(.14, .18, 4.6, 6, { p: [sx, 2.3, 0], col: [0x4a3420, 0x7a5a38] }); g.torus(.2, .05, 4, 10, { p: [sx, 4.3, .2], col: 0xd9a441 }); } g.box(2, .06, .06, { p: [2.4, 4.3, .2], col: 0x4a8a3a }); g.torus(.4, .12, 5, 12, { p: [-1, .2, .4], r: [Math.PI / 2, 0, 0], col: [0x3a7a2a, 0x6ab84a] }); g.torus(.32, .1, 5, 12, { p: [-1, .42, .4], r: [Math.PI / 2, 0, 0], col: [0x3a7a2a, 0x6ab84a] }); }
-  else { for (const sx of [1.2, 3.6]) g.cyl(.1, .12, 1.3, 5, { p: [sx, .65, 0], col: 0x5a4028 }); g.box(2.8, .12, .12, { p: [2.4, 1.2, 0], col: [0x5a4028, 0x8a6a40] }); g.box(1.2, .5, .6, { p: [2.4, .25, 1.2], col: [0x6a5030, 0x9a7a50] }); g.box(1, .08, .44, { p: [2.4, .5, 1.2], col: 0xd8c060 }); }
-  g.pop(); c.group.add(g.mesh(M.worldIn)); c.col.add({ x: POST.x, z: POST.z, r: .3 });
+  else { for (const sx of [1.2, 3.6]) g.cyl(.1, .12, 1.3, 5, { p: [sx, .65, 0], col: 0x5a4028 }); g.box(2.8, .12, .12, { p: [2.4, 1.2, 0], col: [0x5a4028, 0x8a6a40] }); g.box(1.2, .5, .6, { p: [2.4, .25, 1.2], col: [0x6a5030, 0x9a7a50] }); g.box(1, .08, .44, { p: [2.4, .5, 1.2], col: 0xd8c060 }); } }
+  g.pop(); return g.mesh(M.worldIn); }); c.col.add({ x: POST.x, z: POST.z, r: .3 });
   c.objs.push({ kind: 'touch', id: c.id + '_tpost', x: POST.x, y, z: POST.z + 1.1, r: 2.4, name: W.post, verb: 'Ask about travel', act: () => postCard(c) }); }
 function onward(L) { const dir = dirOfLand(L), [dx, dy] = VEC[dir], out = []; for (const k of [2, 3]) { const T = F.landAt(L.seed, L.gx + dx * k, L.gy + dy * k, X.farSize?.() || S.worldSize || 'medium'); if (T.gx || T.gy) out.push({ k, T, fare: WAYS[dir].fare ? WAYS[dir].fare * k + T.level : 0 }); } return out; }
 function postCard(c) { const L = c.far, dir = dirOfLand(L), W = WAYS[dir], mine = have(W.need); let b = `<p><b>${esc(cap(W.who))}:</b> ${esc(W.say)}</p>`;

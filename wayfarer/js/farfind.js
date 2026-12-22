@@ -7,6 +7,8 @@ import * as THREE from './three.js';
 import { G, S, X, dayOf } from './core.js';
 import * as R from './rules.js';
 import { GB } from './geo.js';
+import { put } from './props.js';
+import { raise } from './farart.js';
 import { M } from './toon.js';
 import { card, bind, open, close } from './ui.js';
 import { trickOf, fillS } from './farsay.js';
@@ -56,7 +58,7 @@ function findCard(c, f) { const L = c.far, s = LSo(c.id), T = trickOf(L), tk = s
   const k = card({ title: esc(x(f.name)), cls: 'sm', body: body + `<div class="rows" style="margin-top:8px"><div class="row" data-a="x"><span class="n">Step back</span></div></div>` }); bind(k, { x: () => close() }); open(k, { name: 'farfind' }); }
 // put the find in the cell once the secret is told
 function place(c) { if (!c?.far || c.findOn) return; const s = LSo(c.id); if (!s?.trick?.told) return; const at = spotOf(c); if (!at) return; const T = trickOf(c.far), f = FINDS[T.story % FINDS.length], y = c.hgt(at.x, at.z);
-  const g = new GB(); shape(g, f.shape); const m = g.mesh(M.world); m.position.set(at.x, y, at.z); m.rotation.y = Math.atan2(-at.x, -at.z); c.group.add(m); c.col?.add?.({ x: at.x, z: at.z, r: .9, low: true });
+  raise(c, () => { const g = new GB(); if (put(g, 'ff_' + f.shape)) put(g, 'ff_flag', { p: [1.5, 0, .7] }); else shape(g, f.shape); const m = g.mesh(M.world); m.position.set(at.x, y, at.z); m.rotation.y = Math.atan2(-at.x, -at.z); return m; }); c.col?.add?.({ x: at.x, z: at.z, r: .9, low: true });
   c.objs.push({ kind: 'touch', id: `${c.id}_find`, x: at.x, y, z: at.z, r: 2.6, name: fillS(f.name, c.far, null), verb: 'Look', act: () => findCard(c, f) }); c.findOn = 1; }
 // told just now: the compass points to it
 X.farSecretTold = c => { place(c); const at = spotOf(c); if (!at) return; const T = trickOf(c.far), f = FINDS[T.story % FINDS.length], nm = c.far.spots[at.i]?.name || 'the place';

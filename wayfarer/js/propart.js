@@ -5,7 +5,7 @@ import { G, S, X } from './core.js';
 import { put, hasProp, forget } from './props.js';
 import { GB, shade } from './geo.js';
 const lit = (c, k = 1.12) => shade(c, k);
-const WITH = {
+export const WITH = {
   barrel: () => ['barrel'], crate: (s = .8) => ['crate', { s: s / .8 }], sack: () => ['sack'], chest: (c = 0x8a5a2a) => ['chest', { t: [lit(c, 1.25)] }],
   table: (w = 1.6, d = .9) => ['table', { x: [1.6, w, .22], z: [.9, d, .2] }], chair: () => ['chair'], stool: () => ['stool'], bed: (c = 0x3a62a8) => ['bed', { t: [lit(c)] }],
   shelf: (w = 1.4, books = true) => [books ? 'shelf' : 'shelf2', { x: [1.4, w, .07] }], cupboard: () => ['cupboard'], drawers: () => ['drawers'], counter: (w = 3) => ['counter', { x: [3, w, .12] }],
@@ -18,19 +18,22 @@ const WITH = {
 };
 // One model, however many of it there are: a mesh of its own shares the geometry with every other of its kind.
 const geos = new Map(), empty = new THREE.BufferGeometry();
-export function propGeo(k, o) { if (!hasProp(k)) return null; const key = k + JSON.stringify(o || 0); let g = geos.get(key); if (!g) { const gb = new GB(); put(gb, k, o); g = gb.build(); geos.set(key, g); } return g; }
+export function propGeo(k, o) { if (!hasProp(k)) return null; const key = k + JSON.stringify(o || 0); let g = geos.get(key); if (!g) { const gb = new GB(); put(gb, k, o || undefined); g = gb.build(); geos.set(key, g); } return g; }
 export const propMesh = (k, mat, o) => { const g = propGeo(k, o); return g && new THREE.Mesh(g, mat); };
 // Outdoors everything used to be one mesh for the whole land. The modelled pieces are drawn as instances instead: the model for those
 // close by, the plain shape for those further off (it is the same size and colour, and nobody can tell), nothing behind the lens.
+// A model that has not arrived yet (the Far Lands' own file) is filled in when it does; until then the plain shape stands in.
 export class Street { constructor() { this.kinds = new Map(); }
-  add(n, o, was, a, M) { const key = n + JSON.stringify([o || 0, a]); let q = this.kinds.get(key); if (!q) this.kinds.set(key, q = { n, o, was, a, at: [] }); const e = M.elements; q.at.push([e[12], e[14], M.toArray(), Math.hypot(e[0], e[1], e[2])]); }
-  raise(c, mat) { this.list = []; for (const q of this.kinds.values()) { const gb = new GB(); q.was(gb, ...q.a); for (const [near, g] of [[1, propGeo(q.n, q.o)], [0, gb.build()]]) { const m = new THREE.InstancedMesh(g, mat, q.at.length); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.frustumCulled = false; m.count = 0; m.visible = false; c.group.add(m); q[near ? 'near' : 'far'] = m; } q.r = q.near.geometry.boundingSphere.radius + q.near.geometry.boundingSphere.center.length(); this.list.push(q); } this.kinds.clear(); c.street = this; forget(); return this.list.length; } }
+  add(n, o, was, a, M, R) { const key = n + JSON.stringify([o || 0, a]); let q = this.kinds.get(key); if (!q) this.kinds.set(key, q = { n, o, was, a, R, at: [] }); const e = M.elements; q.at.push([e[12], e[14], M.toArray(), Math.max(Math.hypot(e[0], e[1], e[2]), Math.hypot(e[4], e[5], e[6]), Math.hypot(e[8], e[9], e[10]))]); }
+  raise(c, mat) { for (const k of [...geos.keys()]) if (k.startsWith('h_')) geos.delete(k); this.list = []; this.wait = 0; this.make = (q, g) => { const m = new THREE.InstancedMesh(g, mat, q.at.length); m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.frustumCulled = false; m.count = 0; m.visible = false; c.group.add(m); g.boundingSphere || g.computeBoundingSphere(); q.r = Math.max(q.r || 0, g.boundingSphere.radius + g.boundingSphere.center.length()); return m; };
+    for (const q of this.kinds.values()) { const gb = new GB(); q.was(gb, ...q.a); q.far = this.make(q, gb.build()); this.list.push(q); } this.kinds.clear(); this.fill(); c.street = this; return this.list.length; }
+  fill() { this.wait = 0; for (const q of this.list) if (!q.near) { const g = propGeo(q.n, q.o); if (g) q.near = this.make(q, g); else this.wait++; } forget(); } }
 let seen = null;
-X.streetTick = () => { const c = G.cell, T = c?.street; if (!T) { seen = null; return; } const cam = G.cam, e = cam.matrixWorld.elements, x = e[12], z = e[14]; let fx = -e[8], fz = -e[10]; const l = Math.hypot(fx, fz) || 1; fx /= l; fz /= l; const R = X.streetNear ?? (!!G.touch || (S.opts?.quality ?? 1) < 1 ? 20 : 32);
+X.streetTick = () => { const c = G.cell, T = c?.street; if (!T) { seen = null; return; } if (T.wait && T.list.some(q => !q.near && hasProp(q.n))) { T.fill(); seen = null; } const cam = G.cam, e = cam.matrixWorld.elements, x = e[12], z = e[14]; let fx = -e[8], fz = -e[10]; const l = Math.hypot(fx, fz) || 1; fx /= l; fz /= l; const low = !!G.touch || (S.opts?.quality ?? 1) < 1, R0 = X.streetNear ?? (low ? 20 : 32);
   if (seen && seen.T === T && Math.abs(seen.x - x) + Math.abs(seen.z - z) < 1.2 && seen.fx * fx + seen.fz * fz > .9975) return; seen = { T, x, z, fx, fz };
   const wide = Math.min(1.35, Math.atan(Math.tan((cam.fov || 50) * Math.PI / 360) * (cam.aspect || 1)) + .24 + (l < .8 ? .4 : 0)), cs = Math.cos(wide), sn = Math.sin(wide);
-  for (const q of T.list) { const A = q.near.instanceMatrix.array, B = q.far.instanceMatrix.array; let a = 0, b = 0; for (const [ax, az, mt, k] of q.at) { const dx = ax - x, dz = az - z, d = Math.hypot(dx, dz), r = q.r * k + 1; if (d > 240) continue; if (d > r + 4) { const f = dx * fx + dz * fz, w = Math.abs(dx * fz - dz * fx); if (w * cs - f * sn > r) continue; } if (d < R) A.set(mt, a++ * 16); else B.set(mt, b++ * 16); }
-    for (const [m, n] of [[q.near, a], [q.far, b]]) if (n || m.count) { m.count = n; m.visible = n > 0; m.instanceMatrix.needsUpdate = true; } } };
+  for (const q of T.list) { const A = q.near?.instanceMatrix.array, B = q.far.instanceMatrix.array, R = !A ? -1 : q.R && X.streetNear === undefined ? low ? q.R * .5 : q.R : R0; let a = 0, b = 0; for (const [ax, az, mt, k] of q.at) { const dx = ax - x, dz = az - z, d = Math.hypot(dx, dz), r = q.r * k + 1; if (d > 240) continue; if (d > r + 4) { const f = dx * fx + dz * fz, w = Math.abs(dx * fz - dz * fx); if (w * cs - f * sn > r) continue; } if (d < R) A.set(mt, a++ * 16); else B.set(mt, b++ * 16); }
+    for (const [m, n] of [[q.near, a], [q.far, b]]) if (m && (n || m.count)) { m.count = n; m.visible = n > 0; m.instanceMatrix.needsUpdate = true; } } };
 export function dressP(P) { for (const k in WITH) { const was = P[k]; if (!was) continue; P[k] = (gb, ...a) => { const [n, o] = WITH[k](...a); if (gb.street && hasProp(n)) return gb.street.add(n, o, was, a, gb.M); if (!put(gb, n, o)) was(gb, ...a); }; const [n, o] = WITH[k](); Object.assign(P[k], { model: n, opts: o, plain: was }); } return P; }
 // a builder that knows it stands for one model: whoever shows it can share the geometry, and use the plain shape from far off
 export const modelled = (model, plain, opts) => Object.assign((gb, ...a) => { if (!put(gb, model, opts)) plain(gb, ...a); }, { model, opts, plain });

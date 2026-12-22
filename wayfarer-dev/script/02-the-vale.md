@@ -4544,6 +4544,9 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `fallen·f634b5`: The Many-Headed Titan. All of him.
 - `fallen·93cc30`: The ground shakes. Something big is close.
 
+### farart.js (1 lines)
+- `farart·85ca6f`: s own number, not from the town
+
 ### farask.js (15 lines)
 - `farask·62443b`: Ask about a place
 - `farask·bc596f`: How do I get there?
@@ -6637,7 +6640,13 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `mylife·cb5179`: You look at the sky like a herder does, before you look at anything else.
 - `mylife·5b22d0`: You carry yourself like someone who has killed something bigger than a wolf.
 
-### news.js (283 lines)
+### news.js (289 lines)
+- `news·50303d`: The towns of the Far Lands
+- `news·c3ca5b`: Each of the 24 Far Lands has a house of its own now: log halls under snow, upturned hulls, stilt houses, felt tents, domes, mud-brick, stepped stone, tiled eaves, crypts, brass drums, mushroom caps, tree houses, honeycomb and more. Their windows light up at night.
+- `news·9137bd`: A great landmark stands in the middle of every far town, a different one in each land. You can see it from a long way off.
+- `news·8c93a4`: Far towns have street lamps that light the ground after dark, goods by the house walls, seats round the square, and trees between the houses. The trees, cactus, giant mushrooms, crystals, ice and old gears out in the country are remade.
+- `news·7553c4`: Also remade: the founding stone and the society hall, the travel posts, the camps, the doors of the deep places, everything a secret can lead you to, what each ravage leaves behind, and the Makers' Ground.
+- `news·b26aba`: Fire, lava, crystals and runes on furniture and in the streets now shine by day as well as by night.
 - `news·60a3f9`: Furniture, streets and the places underground
 - `news·19ea34`: Beds, tables, bookcases, chests, barrels, crates, forges, wells, market stalls, carts, lamps, fences, gravestones, tents, boats and the rest are proper models now, about a hundred and sixty of them. Chests, cupboards and drawers open as they did.
 - `news·fb6ad1`: Every place underground is built of cut stone, with footings, piers, arches and torches in iron brackets, and is dressed for what it is: banners and chains, burial shelves and coffins, roots and vines, nets and coral, glowing cracks, pipes and gears, pit props and ore.
