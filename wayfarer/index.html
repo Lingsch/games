@@ -140,8 +140,10 @@ input[type=range]{width:100%;accent-color:var(--acc);height:34px}
 <div id="fade">Drawing the Vale…</div>
 <script src="../sync.js"></script>
 <script type="module">
-// Save sync first (so the newest save is in place), then the game.
+// Save sync first (so the newest save is in place), then the game. The furniture comes in meanwhile: the towns are built out of it.
+const props = import("./js/props.js").then(m => Promise.race([m.loadProps(), new Promise(r => setTimeout(r, 9000))])).catch(e => console.warn(e));
 if (window.RodSync) { try { await RodSync.start({ game: "wayfarer", keys: ["wayfarer-1", "wayfarer-2", "wayfarer-3"] }); } catch (e) { console.warn(e); } }
+await props;
 await import("./js/main.js");
 if (window.RodSync) RodSync.arm();
 </script>

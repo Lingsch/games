@@ -20,13 +20,14 @@ import { ITEMS } from './data.js';
 import { EXTRA, PH, BUILDINGS } from './places.js';
 import { landOf, inPlay, hgt } from './world.js';
 import { DELVE } from './delve.js';
+import { modelled, propGeo, plainGeo } from './propart.js';
 
 const W = () => S.world.wrecked || (S.world.wrecked = {});
 const BR = [];      // every breakable thing outdoors: { id, x, z, yaw, r, hp, tool, build, drops, regrow, burn, owner, col, onBreak, name }
 const add = o => { o.hp0 = o.hp; BR.push(o); return o; };
 const wood = [0x6a4a2a, 0xa87a48];
 const toolOk = (tool, w, t) => tool === 'blunt' ? t === 'hammer' || t === 'mace' || S.inv.some(e => ITEMS[e.id]?.tool === 'pick') : tool === 'blade' ? ['sword', 'dagger', 'axe', 'spear'].includes(t) : tool === 'wall' ? t === 'hammer' || t === 'mace' || t === 'axe' || S.inv.some(e => ITEMS[e.id]?.tool === 'pick') : tool === 'dig' ? (w?.tool === 'shovel' || S.inv.some(e => ITEMS[e.id]?.tool === 'shovel')) : true;
-function show(o, c) { if (o.mesh || !o.build) return; if (o.nomesh) o.mesh = new THREE.Object3D(); else { const g = new GB(); o.build(g); o.mesh = g.mesh(M.world); } o.y = c.hgt(o.x, o.z); o.mesh.position.set(o.x, o.y - .03, o.z); o.mesh.rotation.y = o.yaw || 0; c.group.add(o.mesh); if (o.col) o.cc = c.col.add({ x: o.x, z: o.z, ...o.col, yaw: o.yaw || 0, low: true }); const d = W()[o.id]; o.gone = d != null && dayOf() - d < (o.regrow ?? 4); o.mesh.visible = !o.gone; if (o.cc) o.cc.off = o.gone; if (o.gone && o.after) o.after(o, c, true); }
+function show(o, c) { if (o.mesh || !o.build) return; const hd = o.build.model && propGeo(o.build.model, o.build.opts); if (o.nomesh) o.mesh = new THREE.Object3D(); else if (hd) { o.hd = hd; o.lo = plainGeo(o.build.plain); o.mesh = new THREE.Mesh(o.lo, M.world); } else { const g = new GB(); o.build(g); o.mesh = g.mesh(M.world); } o.y = c.hgt(o.x, o.z); o.mesh.position.set(o.x, o.y - .03, o.z); o.mesh.rotation.y = o.yaw || 0; c.group.add(o.mesh); if (o.col) o.cc = c.col.add({ x: o.x, z: o.z, ...o.col, yaw: o.yaw || 0, low: true }); const d = W()[o.id]; o.gone = d != null && dayOf() - d < (o.regrow ?? 4); o.mesh.visible = !o.gone; if (o.cc) o.cc.off = o.gone; if (o.gone && o.after) o.after(o, c, true); }
 function smash(o, how) { const c = G.cell; o.gone = true; W()[o.id] = dayOf(); if (o.mesh) o.mesh.visible = false; if (o.cc) o.cc.off = true; o.hp = o.hp0; V.burst(o.x, o.y + .7, o.z, o.dust || [.7, .55, .35], 14, 5); V.dust(o.x, o.y + .2, o.z, 10); X.sfx?.('land'); S.stats.wrecked = (S.stats.wrecked || 0) + 1;
   if (how !== 'fire') for (const [id, n, ch] of o.drops || []) if (ITEMS[id] && Math.random() < (ch ?? 1)) Gm.dropItem(id, n, o.x + (Math.random() - .5), o.z + (Math.random() - .5), true);
   if (o.owner && o.owner !== 'nobody') Gm.commit('theft', o.fine || 6); o.after?.(o, c, false); o.onBreak?.(o, how); }
@@ -51,6 +52,8 @@ const KITS = {
   mound: { r: 1.1, hp: 2, tool: 'dig', regrow: 30, dust: [.5, .38, .25], build: g => { g.sph(1, 8, 5, { p: [0, 0, 0], s: [.95, .22, .8], col: [0x5a4028, 0x8a6a48] }); g.sph(.2, 5, 4, { p: [.3, .2, .2], s: [1, .5, 1], col: 0x4a3420 }); } },
   slab: { r: 1.9, hp: 6, tool: 'blunt', regrow: 9999, dust: [.6, .6, .62], build: g => { g.box(3.4, .22, 3.4, { p: [0, .1, 0], col: [0x5a5a62, 0x9a9aa4], tile: TILE.stone, uvS: .4 }); g.box(.07, .03, 3, { p: [.3, .23, 0], r: [0, .5, 0], col: 0x101014 }); g.box(.07, .03, 2.2, { p: [-.6, .23, .4], r: [0, -.8, 0], col: 0x101014 }); g.box(.07, .03, 1.4, { p: [.9, .23, -.7], r: [0, 1.3, 0], col: 0x101014 }); } },
 };
+// Build 16.38: the modelled ones
+for (const [k, m, o] of [['bale', 'k_bale'], ['line', 'k_line'], ['crow', 'scarecrow'], ['shed', 'k_shed'], ['stall', 'stall', { t: [0xb84a3a], s: [.90, .88, .86] }], ['mound', 'k_mound'], ['slab', 'd_cracked', { s: [.92, 2.4, .92] }]]) KITS[k].build = modelled(m, KITS[k].build, o);
 const LOOT = { vale: ['gem_garnet', 'j_ring_copper', 'p_heal', 'lockpick'], north: ['gem_pearl', 'j_ring_silver', 'p_heal2', 'x_spyglass'], west: ['x_humore', 'gem_garnet', 'j_ring_gold', 'o_silver'], south: ['m_jagpelt', 'gem_pearl', 'j_amulet_gold', 'p_heal2'], east: ['o_ember', 'gem_star', 'r_flame', 'g_kiln'] };
 EXTRA.push(cell => {
   const { yOf } = PH, B = Object.values(BUILDINGS), clear = (x, z, r) => !B.some(b => Math.hypot(b.x - x, b.z - z) < Math.max(b.w, b.d) / 2 + r) && inPlay(x, z, 4) && yOf(x, z) > .6;
@@ -92,7 +95,7 @@ X.dropIn = o => { const id = o.delve, p = G.player; (S.world.dvIn = S.world.dvIn
 // showing, burning and mending
 let tW = 0;
 { const t0 = X.fightTick; X.fightTick = dt => { t0?.(dt); if ((tW -= dt) > 0) return; tW = .7; const c = G.cell, p = G.player; { const b = S.world.bashed; if (b) for (const k in b) if (dayOf() - b[k] >= 3) { delete b[k]; delete S.world.unlocked[k]; } } if (!c?.outdoor) return;
-  for (const o of BR) { const near = Math.abs(o.x - p.x) < 150 && Math.abs(o.z - p.z) < 150; if (!near) continue; if (!o.mesh) show(o, c); else if (o.gone && dayOf() - (W()[o.id] ?? -99) >= (o.regrow ?? 4)) { o.gone = false; o.mesh.visible = true; if (o.cc) o.cc.off = false; if (o.hole) o.hole.visible = false; if (o.ob && !o.delve) o.ob.r = 0; }
+  for (const o of BR) { const near = Math.abs(o.x - p.x) < 150 && Math.abs(o.z - p.z) < 150; if (!near) continue; if (o.hd) o.mesh.geometry = Math.hypot(o.x - p.x, o.z - p.z) < (G.touch ? 20 : 32) ? o.hd : o.lo; if (!o.mesh) show(o, c); else if (o.gone && dayOf() - (W()[o.id] ?? -99) >= (o.regrow ?? 4)) { o.gone = false; o.mesh.visible = true; if (o.cc) o.cc.off = false; if (o.hole) o.hole.visible = false; if (o.ob && !o.delve) o.ob.r = 0; }
     if (o.burn && !o.gone) for (const b of c.burns || []) if (Math.hypot(b.x - o.x, b.z - o.z) < b.r + o.r * .6) { o.heat = (o.heat || 0) + 1; V.fire(o.x, o.y + 1, o.z, 1.2); if (o.heat >= 3) { o.heat = 0; smash(o, 'fire'); X.ignite?.(o.x, o.z, 1, 1.6); } break; } } }; }
 // houses burn: hold fire against a wooden one for a few seconds and the roof goes. It is scorched and open for six days,
 // and it is arson, which the Watch prices well above a haystack.

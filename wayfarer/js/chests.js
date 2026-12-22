@@ -4,32 +4,35 @@ import * as T from './three.js';
 import {GB} from './geo.js';
 import {M} from './toon.js';
 import {TILE} from './atlas.js';
+import {put} from './props.js';
 
 export function buildChest(c,ob,yaw,itemMesh) {
   const root=new T.Group(), base=new GB(), lid=new GB();
   const wood=0x955328, brass=0xd49b40, iron=0x484253;
+  // Build 16.38: the modelled chest, in the same two parts and on the same hinge
+  const modelled=put(base,'chestb')&&put(lid,'chestl');
   function board(g,w,h,d,x,y,z,col=wood) {
-    g.box(w,h,d,{p:[x,y,z],col,tile:TILE.planks,uvS:1.2});
+    if(!modelled) g.box(w,h,d,{p:[x,y,z],col,tile:TILE.planks,uvS:1.2});
   }
   board(base,.9,.06,.55,0,.04,0,0x583022);
   for (const sign of [-1,1]) {
     board(base,.045,.4,.55,sign*.4275,.23,0);
     board(base,.81,.4,.045,0,.23,sign*.2525);
-    for (const x of [-.36,.36]) {
+    if(!modelled) for (const x of [-.36,.36]) {
       base.box(.055,.42,.016,{p:[x,.23,sign*.28],col:iron});
       for (const y of [.09,.37]) base.sph(.015,6,4,{p:[x,y,sign*.29],col:brass});
     }
   }
   board(base,.81,.03,.46,0,.285,0,0x532835);
-  base.box(.115,.1,.028,{p:[0,.365,.29],col:brass});
-  base.box(.022,.047,.01,{p:[0,.364,.308],col:iron});
+  if(!modelled) base.box(.115,.1,.028,{p:[0,.365,.29],col:brass});
+  if(!modelled) base.box(.022,.047,.01,{p:[0,.364,.308],col:iron});
   // Pivot at the back rail. A shallow arched top clears the rear wall.
   for(let i=0;i<7;i++){
     const h=.077+.105*Math.sin(Math.PI*(i+.5)/7), z=(i+.5)*.08;
     board(lid,.92,h,.08,0,h/2,z,i%2?0x985425:0xad6937);
-    for(const x of [-.36,.36]) lid.box(.056,h+.012,.081,{p:[x,h/2,z],col:iron});
+    if(!modelled) for(const x of [-.36,.36]) lid.box(.056,h+.012,.081,{p:[x,h/2,z],col:iron});
   }
-  lid.box(.115,.075,.025,{p:[0,.04,.57],col:brass});
+  if(!modelled) lid.box(.115,.075,.025,{p:[0,.04,.57],col:brass});
   const body=base.mesh(M.worldIn), top=lid.mesh(M.worldIn), tray=new T.Group();
   root.position.set(ob.x,0,ob.z); root.rotation.y=yaw;
   top.position.set(0,.435,-.28);
@@ -91,8 +94,9 @@ function animate(s,p,dt) {
 export function buildCabinet(c,ob,yaw,itemMesh,kind) {
   const drawer=kind==='drawers', w=drawer?.95:1.1, h=drawer?.85:1.7;
   const root=new T.Group(), tray=new T.Group(), shell=new GB(), movers=[];
+  const modelled=put(shell,drawer?'drawb':'cupb');
   const plank=(g,x,y,z,width,height,depth,col=0x86512f)=>
-    g.box(width,height,depth,{p:[x,y,z],col,tile:TILE.planks,uvS:1});
+    modelled||g.box(width,height,depth,{p:[x,y,z],col,tile:TILE.planks,uvS:1});
   plank(shell,0,h/2,-.225,w,h,.045,0x482718);
   for (const sign of [-1,1]) plank(shell,sign*(w/2-.027),h/2,0,.054,h,.48);
   plank(shell,0,.045,0,w,.09,.49,0x532e19);
@@ -102,7 +106,8 @@ export function buildCabinet(c,ob,yaw,itemMesh,kind) {
   root.add(body,tray);
   for(let i=0;i<(drawer?3:2);i++){
     const panel=new GB(), sign=i?1:-1;
-    if(drawer){
+    if(modelled) put(panel,drawer?'draw1':i?'cupdr':'cupdl');
+    else if(drawer){
       plank(panel,0,.11,.225,.863,.229,.043,0xa16838);
       plank(panel,0,.02,0,.836,.04,.41,0x59321a);
       plank(panel,0,.077,-.182,.82,.125,.035);

@@ -92,8 +92,8 @@ void main(){
     #ifdef USE_FX
       if (vFx.y > 0.) { far = 3.6; near = 1.4; leaf = true; }
     #endif
-      if (cd < far && (leaf || abs(vN.y) < .75) && (cd - near) / (far - near) < fract(dot(floor(gl_FragCoord.xy), vec2(.5, .25)))) discard; }
-    if (uSee.w > 0. && abs(vN.y) < .75) { vec3 sd = uSee.xyz - uCamPos; float sl = length(sd); sd /= sl; vec3 sr = vW - uCamPos; float st = dot(sr, sd);      // underground, a wall between the lens and you opens in a ragged hole
+      if (cd < far && (leaf || abs(vN.y) < .75 || (uSee.w > 0. && vW.y > uSee.y - .7)) && (cd - near) / (far - near) < fract(dot(floor(gl_FragCoord.xy), vec2(.5, .25)))) discard; }
+    if (uSee.w > 0. && (abs(vN.y) < .75 || vW.y > uSee.y - .7)) { vec3 sd = uSee.xyz - uCamPos; float sl = length(sd); sd /= sl; vec3 sr = vW - uCamPos; float st = dot(sr, sd);      // underground, a wall between the lens and you opens in a ragged hole
       if (st > 0. && st < sl - .9) { float so = length(sr - sd * st) / (uSee.w * (.3 + .7 * st / sl)); if (so < .78 + .4 * fract(dot(floor(gl_FragCoord.xy), vec2(.5, .25)))) discard; } }
   #endif
   vec3 base = vCol * uTint;

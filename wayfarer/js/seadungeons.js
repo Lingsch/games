@@ -10,6 +10,7 @@ import { M } from './toon.js';
 import { TILE } from './atlas.js';
 import { CGrid } from './world.js';
 import { PH, itemMesh } from './places.js';
+import { dressGrid, torch, put } from './dungeonart.js';
 import * as Gm from './game.js';
 
 const S4 = 4;
@@ -27,18 +28,19 @@ function newCell(id, name, th) { return { id, name, outdoor: false, dungeon: tru
 export function dungeon(id, name, map, theme, out, fill) {
   const th = THEMES[theme], c = newCell(id, name, th), gb = c.gb, rows = map.length, cols = map[0].length;
   const at = (i, j) => (map[j] || '')[i] || '#', floor = (i, j) => at(i, j) !== '#', px = i => (i - cols / 2) * S4 + 2, pz = j => (j - rows / 2) * S4 + 2;
-  const sconce = (x, z) => { gb.box(.1, .4, .1, { p: [x, 2.1, z], col: 0x3a2a1a }); gb.ico(.13, 0, { p: [x, 2.4, z], col: 0xffb040, glow: 1 }); c.fires.push({ x, y: 2.4, z }); };
+  const sconces = new Set(), sconce = (x, z) => { if (!torch(gb, x, z)) { gb.box(.1, .4, .1, { p: [x, 2.1, z], col: 0x3a2a1a }); gb.ico(.13, 0, { p: [x, 2.4, z], col: 0xffb040, glow: 1 }); } c.fires.push({ x, y: 2.4, z }); };
   for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const x = px(i), z = pz(j), ch = at(i, j);
     if (!floor(i, j)) { let near = false; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if (floor(i + a, j + b)) near = true; if (near) c.col.add({ x, z, hw: 2, hd: 2, yaw: 0 }); continue; }
     gb.plane(S4, S4, { p: [x, 0, z], r: [-Math.PI / 2, 0, 0], col: th.floor, tile: th.tile, uvS: .5 });
     if (!floor(i, j - 1)) gb.plane(S4, 4.4, { p: [x, 2.2, z - 2], col: th.wall, tile: TILE.stone, uvS: .4 }); if (!floor(i, j + 1)) gb.plane(S4, 4.4, { p: [x, 2.2, z + 2], r: [0, Math.PI, 0], col: th.wall, tile: TILE.stone, uvS: .4 });
     if (!floor(i - 1, j)) gb.plane(S4, 4.4, { p: [x - 2, 2.2, z], r: [0, Math.PI / 2, 0], col: th.wall, tile: TILE.stone, uvS: .4 }); if (!floor(i + 1, j)) gb.plane(S4, 4.4, { p: [x + 2, 2.2, z], r: [0, -Math.PI / 2, 0], col: th.wall, tile: TILE.stone, uvS: .4 });
     if (ch === 'w') gb.plane(S4, S4, { p: [x, .08, z], r: [-Math.PI / 2, 0, 0], col: 0x2f6a86 });
-    if (ch === 'E') { c.spots.in = { x, z: z - 1 }; gb.push(x, 0, z + 1.9); gb.box(2, 2.7, .2, { p: [0, 1.35, 0], col: 0x4a3020 }); gb.plane(1.5, 2.3, { p: [0, 1.15, -.12], r: [0, Math.PI, 0], col: 0xcfe4f4, glow: 1 }); gb.pop();
+    if (ch === 'E') { c.spots.in = { x, z: z - 1 }; if (!put(gb, 'd_up', { p: [x, 0, z + 2], ry: Math.PI, t: [th.wall[1]] })) { gb.push(x, 0, z + 1.9); gb.box(2, 2.7, .2, { p: [0, 1.35, 0], col: 0x4a3020 }); gb.plane(1.5, 2.3, { p: [0, 1.15, -.12], r: [0, Math.PI, 0], col: 0xcfe4f4, glow: 1 }); gb.pop(); }
       c.objs.push({ kind: 'door', x, y: 0, z: z + 1.2, r: 1.8, to: 'vale', out, name: 'Out' }); c.fires.push({ x, y: 2.2, z: z + 1, c: [.7, .85, 1] }); }
-    if ((i * 7 + j * 3) % 11 === 0 && ch === '.' && !floor(i, j - 1)) sconce(x + .8, z - 1.75);
+    if ((i * 7 + j * 3) % 11 === 0 && ch === '.' && !floor(i, j - 1)) { sconce(x + .8, z - 1.75); sconces.add(i + ',' + j); }
     fill?.(c, ch, x, z, { gb, sconce, px, pz }); }
   gb.plane(cols * S4 + 60, rows * S4 + 60, { p: [0, -.06, 0], r: [-Math.PI / 2, 0, 0], col: 0x1a1612, tile: TILE.cave, uvS: .25 });
+  dressGrid(c, gb, { rows, cols, at, px, pz, kind: theme, W: th.wall, H: 4.4, sconces });
   c.group.add(gb.mesh(M.worldIn)); c.gb = null; for (const o of c.loose || []) { o.mesh = itemMesh(o.item); o.mesh.position.set(o.x, o.y, o.z); c.group.add(o.mesh); }
   return c;
 }
@@ -72,7 +74,7 @@ const BUILD = {
       '#s........#.#',
       '#.##.####.#.#',
       '#.#...c.#...#',
-      '#.#.###.#####',
+      '#.#.#.#.#####',
       '#...#E#.....#',
       '#############'], 'stone', { x: s.x, z: s.z + 4, yaw: 0 }, (c, ch, x, z, { gb }) => {
       if (ch === 's') c.mobs.push({ mob: 'skeleton', x, z }, { mob: 'skelarcher', x: x + 1.5, z: z + 1 });

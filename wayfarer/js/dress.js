@@ -9,15 +9,16 @@ import { hash2, TAU } from './core.js';
 import { GB } from './geo.js';
 import { M } from './toon.js';
 import { TILE } from './atlas.js';
+import { put, propMesh, modelled } from './propart.js';
 import { EXTRA, PH, BUILDINGS } from './places.js';
 import { landOf } from './world.js';
 
-const crate = () => { const g = new GB(); g.box(.62, .62, .62, { p: [0, .31, 0], col: [0x7a5a36, 0xb08a52], tile: TILE.planks, uvS: 1.2 }); for (const s of [-1, 1]) { g.box(.66, .08, .08, { p: [0, .31 + s * .27, .3], col: 0x5a4028 }); g.box(.08, .66, .08, { p: [s * .29, .31, .3], col: 0x5a4028 }); } return g.mesh(M.char); };
-const barrel = () => { const g = new GB(); g.lathe([[0, 0], [.26, 0], [.32, .25], [.32, .5], [.26, .78], [0, .78]], 10, { col: [0x6a4a2a, 0xa87a48] }); for (const y of [.14, .64]) g.cyl(.31, .31, .05, 10, { p: [0, y, 0], col: 0x3a3a44, open: true }); return g.mesh(M.char); };
-const jar = () => { const g = new GB(); g.lathe([[0, 0], [.2, 0], [.42, .3], [.44, .6], [.26, .9], [.3, 1.0], [0, .98]], 10, { col: [0xa85a34, 0xe09a5a] }); g.cyl(.445, .445, .06, 10, { p: [0, .5, 0], col: 0x3aa8a0, open: true }); return g.mesh(M.char); };
-const bowl = () => { const g = new GB(); g.lathe([[0, 0], [.14, 0], [.3, .16], [.32, .22], [0, .2]], 9, { col: [0x8a9080, 0xc8d0b8] }); g.sph(.12, 6, 5, { p: [0, .26, 0], col: 0xe8b830 }); g.sph(.09, 6, 5, { p: [.12, .24, .05], col: 0xc8443a }); return g.mesh(M.char); };
-const orebox = () => { const g = new GB(); g.box(.66, .5, .66, { p: [0, .25, 0], col: [0x24242a, 0x4a4a56] }); for (let i = 0; i < 5; i++) g.ico(.14, 0, { p: [(hash2(i, 1, 1) - .5) * .4, .56, (hash2(i, 2, 1) - .5) * .4], col: i % 2 ? 0xff7a1a : 0x8a6a4a, glow: i % 2 ? 2 : 0 }); return g.mesh(M.char); };
-const bench = g => { g.box(1.6, .08, .42, { p: [0, .46, 0], col: [0x6a4a2a, 0xa87a48], tile: TILE.planks, uvS: 1 }); for (const s of [-1, 1]) g.box(.1, .46, .38, { p: [s * .68, .23, 0], col: 0x5a4028 }); g.box(1.6, .36, .06, { p: [0, .78, -.2], col: [0x6a4a2a, 0xa87a48] }); };
+const crate = () => { const hd = propMesh('g_crate', M.char); if (hd) return hd; const g = new GB(); g.box(.62, .62, .62, { p: [0, .31, 0], col: [0x7a5a36, 0xb08a52], tile: TILE.planks, uvS: 1.2 }); for (const s of [-1, 1]) { g.box(.66, .08, .08, { p: [0, .31 + s * .27, .3], col: 0x5a4028 }); g.box(.08, .66, .08, { p: [s * .29, .31, .3], col: 0x5a4028 }); } return g.mesh(M.char); };
+const barrel = () => { const hd = propMesh('g_barrel', M.char); if (hd) return hd; const g = new GB(); g.lathe([[0, 0], [.26, 0], [.32, .25], [.32, .5], [.26, .78], [0, .78]], 10, { col: [0x6a4a2a, 0xa87a48] }); for (const y of [.14, .64]) g.cyl(.31, .31, .05, 10, { p: [0, y, 0], col: 0x3a3a44, open: true }); return g.mesh(M.char); };
+const jar = () => { const hd = propMesh('g_jar', M.char); if (hd) return hd; const g = new GB(); g.lathe([[0, 0], [.2, 0], [.42, .3], [.44, .6], [.26, .9], [.3, 1.0], [0, .98]], 10, { col: [0xa85a34, 0xe09a5a] }); g.cyl(.445, .445, .06, 10, { p: [0, .5, 0], col: 0x3aa8a0, open: true }); return g.mesh(M.char); };
+const bowl = () => { const hd = propMesh('g_bowl', M.char); if (hd) return hd; const g = new GB(); g.lathe([[0, 0], [.14, 0], [.3, .16], [.32, .22], [0, .2]], 9, { col: [0x8a9080, 0xc8d0b8] }); g.sph(.12, 6, 5, { p: [0, .26, 0], col: 0xe8b830 }); g.sph(.09, 6, 5, { p: [.12, .24, .05], col: 0xc8443a }); return g.mesh(M.char); };
+const orebox = () => { const hd = propMesh('g_orebox', M.char); if (hd) return hd; const g = new GB(); g.box(.66, .5, .66, { p: [0, .25, 0], col: [0x24242a, 0x4a4a56] }); for (let i = 0; i < 5; i++) g.ico(.14, 0, { p: [(hash2(i, 1, 1) - .5) * .4, .56, (hash2(i, 2, 1) - .5) * .4], col: i % 2 ? 0xff7a1a : 0x8a6a4a, glow: i % 2 ? 2 : 0 }); return g.mesh(M.char); };
+const bench = g => { if (put(g, 'g_bench')) return; g.box(1.6, .08, .42, { p: [0, .46, 0], col: [0x6a4a2a, 0xa87a48], tile: TILE.planks, uvS: 1 }); for (const s of [-1, 1]) g.box(.1, .46, .38, { p: [s * .68, .23, 0], col: 0x5a4028 }); g.box(1.6, .36, .06, { p: [0, .78, -.2], col: [0x6a4a2a, 0xa87a48] }); };
 const KIT = {
   vale: [g => { g.cyl(.42, .34, .4, 8, { p: [0, .2, 0], col: [0x6a4a2a, 0xa87a48] }); for (let i = 0; i < 6; i++) g.sph(.13, 5, 4, { p: [Math.cos(i) * .22, .48, Math.sin(i) * .22], col: [0xe8504a, 0xffd040, 0xff8ab0][i % 3] }); }],
   north: [
@@ -42,6 +43,9 @@ const KIT = {
     g => { g.box(.5, .5, .4, { p: [0, .25, 0], col: [0x24242a, 0x44444e] }); g.box(.9, .22, .36, { p: [0, .62, 0], col: [0x3a3a44, 0x7a7a86] }); g.cone(.14, .34, 5, { p: [.6, .62, 0], r: [0, 0, -Math.PI / 2], col: 0x6a6a76 }); },
   ],
 };
+// Build 16.38: the modelled pieces, in the same order (props.js)
+const MODEL = { vale: ['s_tub'], north: ['s_lampnorth', 's_bollard', 's_netrack'], west: ['s_hitch', 's_trough', 's_wheel', 's_cactus'], south: ['s_pennants', 's_jaguar', 's_drum'], east: ['s_lampeast', 's_orecart', 'anvil'] };
+for (const k in MODEL) KIT[k] = KIT[k].map((f, i) => modelled(MODEL[k][i], f));
 const CARRY = { vale: [crate, barrel], north: [barrel, crate], west: [jar, barrel], south: [bowl, jar], east: [orebox, crate] };
 EXTRA.push(cell => {
   const { stat, pot, yOf, brk } = PH; let n = 0;
@@ -63,6 +67,7 @@ EXTRA.push(cell => {
     south: g => { for (const x of [-2.6, 0, 2.6]) { g.box(.34, 1.1, .34, { p: [x, .55, 0], col: [0x7a8474, 0xb4bca4] }); g.box(.44, .14, .44, { p: [x, 1.15, 0], col: 0xb8402a }); } for (const x of [-1.3, 1.3]) { g.box(2.4, .05, .05, { p: [x, .85, 0], r: [0, 0, 0], col: 0xc8b078 }); for (let i = 0; i < 3; i++) g.box(.05, .26, .05, { p: [x - .7 + i * .7, .7, 0], col: [0xe8b830, 0xc8443a, 0x2aa878][i] }); } },
     east: g => { for (const x of [-2.6, 0, 2.6]) { g.cyl(.14, .18, 1.1, 6, { p: [x, .55, 0], col: [0x24242a, 0x4a4a56] }); g.ico(.12, 0, { p: [x, 1.2, 0], col: 0xff7a1a, glow: 2 }); } for (const x of [-1.3, 1.3]) for (let i = 0; i < 6; i++) g.torus(.09, .025, 4, 6, { p: [x - 1 + i * .4, .8 - Math.sin(i / 5 * Math.PI) * .18, 0], r: [i % 2 ? Math.PI / 2 : 0, 0, 0], col: 0x5a5a62 }); },
   };
+  for (const k in FENCE) FENCE[k] = modelled('f_' + k, FENCE[k]);
   const others = Object.values(BUILDINGS);
   for (const b of others) { const land = landOf(b.x, b.z), fn = FENCE[land]; if (!fn || !b.w || hash2(b.x * .7, b.z * .3, 4) < .35) continue; const s = Math.sin(b.yaw), c = Math.cos(b.yaw), side = hash2(b.x, b.z, 6) < .5 ? 1 : -1, lx = side * (b.w / 2 + 2.4), x = b.x + lx * c, z = b.z - lx * s;
     if (Math.abs(yOf(x, z) - b.y) > .6 || others.some(o => o !== b && Math.hypot(o.x - x, o.z - z) < Math.max(o.w, o.d) / 2 + 1.5)) continue; brk(fn, x, z, b.yaw + Math.PI / 2, { hw: 2.8, hd: .25 }, 'fence', { owner: b.owner, land }); n++; }
@@ -75,7 +80,7 @@ EXTRA.push(cell => {
   for (const b of others) { if (!['smithy', 'workshop', 'store'].includes(b.kind)) continue; const s = Math.sin(b.yaw), c = Math.cos(b.yaw), lx = -b.w / 2 - 3.4, x = b.x + lx * c + (b.d / 2 + 3.6) * s, z = b.z - lx * s + (b.d / 2 + 3.6) * c; if (Math.abs(yOf(x, z) - b.y) > .6 || others.some(o => o !== b && Math.hypot(o.x - x, o.z - z) < Math.max(o.w, o.d) / 2 + 2)) continue; cell.heavy.push({ id: 'hv_' + b.key, x, z, x0: x, z0: z, yaw: b.yaw }); n++; }
   cell.dressed = n;
 });
-export const heavyMesh = () => { const g = new GB(); g.box(1.25, 1.25, 1.25, { p: [0, .625, 0], col: [0x6a4a2a, 0xa07a46], tile: TILE.planks, uvS: .8 }); for (const y of [.12, 1.13]) g.box(1.31, .12, 1.31, { p: [0, y, 0], col: [0x3a3a44, 0x6a6a76] }); for (const sx of [-1, 1]) for (const sz of [-1, 1]) g.box(.14, 1.25, .14, { p: [sx * .6, .625, sz * .6], col: 0x4a4a54 }); g.box(.5, .3, .04, { p: [0, .7, .64], col: 0xe8dcc0 }); return g.mesh(M.char); };
-export const stoolMesh = () => { const g = new GB(); g.cyl(.24, .24, .06, 9, { p: [0, .44, 0], col: [0x7a5a36, 0xb08a52] }); for (let i = 0; i < 3; i++) g.cyl(.03, .04, .44, 5, { p: [Math.cos(i * 2.1) * .16, .22, Math.sin(i * 2.1) * .16], col: 0x5a4028 }); return g.mesh(M.char); };
-export const jugMesh = () => { const g = new GB(); g.lathe([[0, 0], [.1, 0], [.17, .12], [.16, .26], [.08, .36], [.1, .42], [0, .41]], 8, { col: [0x6a7a8a, 0xb4c4d4] }); g.torus(.08, .02, 4, 8, { p: [.17, .26, 0], col: 0x8a9aaa }); return g.mesh(M.char); };
+export const heavyMesh = () => { const hd = propMesh('g_heavy', M.char); if (hd) return hd; const g = new GB(); g.box(1.25, 1.25, 1.25, { p: [0, .625, 0], col: [0x6a4a2a, 0xa07a46], tile: TILE.planks, uvS: .8 }); for (const y of [.12, 1.13]) g.box(1.31, .12, 1.31, { p: [0, y, 0], col: [0x3a3a44, 0x6a6a76] }); for (const sx of [-1, 1]) for (const sz of [-1, 1]) g.box(.14, 1.25, .14, { p: [sx * .6, .625, sz * .6], col: 0x4a4a54 }); g.box(.5, .3, .04, { p: [0, .7, .64], col: 0xe8dcc0 }); return g.mesh(M.char); };
+export const stoolMesh = () => { const hd = propMesh('stool', M.char); if (hd) return hd; const g = new GB(); g.cyl(.24, .24, .06, 9, { p: [0, .44, 0], col: [0x7a5a36, 0xb08a52] }); for (let i = 0; i < 3; i++) g.cyl(.03, .04, .44, 5, { p: [Math.cos(i * 2.1) * .16, .22, Math.sin(i * 2.1) * .16], col: 0x5a4028 }); return g.mesh(M.char); };
+export const jugMesh = () => { const hd = propMesh('g_jug', M.char); if (hd) return hd; const g = new GB(); g.lathe([[0, 0], [.1, 0], [.17, .12], [.16, .26], [.08, .36], [.1, .42], [0, .41]], 8, { col: [0x6a7a8a, 0xb4c4d4] }); g.torus(.08, .02, 4, 8, { p: [.17, .26, 0], col: 0x8a9aaa }); return g.mesh(M.char); };
 export const crateMesh = crate;

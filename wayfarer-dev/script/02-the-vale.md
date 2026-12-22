@@ -6637,7 +6637,13 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `mylife·cb5179`: You look at the sky like a herder does, before you look at anything else.
 - `mylife·5b22d0`: You carry yourself like someone who has killed something bigger than a wolf.
 
-### news.js (277 lines)
+### news.js (283 lines)
+- `news·60a3f9`: Furniture, streets and the places underground
+- `news·19ea34`: Beds, tables, bookcases, chests, barrels, crates, forges, wells, market stalls, carts, lamps, fences, gravestones, tents, boats and the rest are proper models now, about a hundred and sixty of them. Chests, cupboards and drawers open as they did.
+- `news·fb6ad1`: Every place underground is built of cut stone, with footings, piers, arches and torches in iron brackets, and is dressed for what it is: banners and chains, burial shelves and coffins, roots and vines, nets and coral, glowing cracks, pipes and gears, pit props and ore.
+- `news·532cfd`: Gates, locked doors, levers, stairs, braziers and traps are modelled too, and the bone walls of the Ossuary are bone.
+- `news·2d1fd0`: Underground, the gap that opens when a wall stands between you and the view now clears the tops of stones as well.
+- `news·089f73`: The Undercroft of Fort Kell had no way through from its own entrance. It does now, so Captain Kell's tomb can be reached.
 - `news·ac3226`: Beasts, monsters and machines
 - `news·2d3d36`: Every animal is a proper model now, with a coat, a face and a skeleton under it: wolves, dogs, foxes, cats, boars, pigs, deer, stags, sheep, cows, horses, ponies, bears, rabbits, rats, hens and crows. They walk, trot and gallop with their feet on the ground, graze, look about them, and bite, gore, swipe or kick in their own way.
 - `news·5fdd05`: Horses you can ride wear a saddle, a blanket and a bridle, and you sit properly in the saddle. Thursday carries the post in two satchels.

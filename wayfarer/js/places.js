@@ -17,6 +17,8 @@ import { KITS, KITLAND } from './kits.js';
 import { ITEMS, SPELLS } from './data.js';
 import { weaponMesh, shieldMesh } from './chars.js';
 import { buildBeast } from './creatures.js';
+import { dressP, propMesh, Street } from './propart.js';
+import { dressGrid, stand, torch, put } from './dungeonart.js';
 
 const STONE = [0x8f94a2, 0xc2c7d2], WOOD = [0x6c4629, 0x9a6a3c], DARKW = [0x4e3220, 0x74502e];
 // ---------- small things, drawn at the builder's current spot ----------
@@ -77,6 +79,7 @@ export const P = {
     gb.box(.06, .5, .28, { p: [0, .2, -2.0], col: DARKW }); gb.box(.05, .05, .5, { p: [0, .56, -1.74], col: DARKW }); gb.poly([[0, 3.18, .7], [0, 2.92, .7], [0, 3.05, .28]], { col: 0xc8452f, ds: 1 }); },
   sail: gb => { gb.box(.05, .05, 1.66, { p: [0, .78, -.83], col: DARKW }); gb.poly([[0, .86, -.06], [0, 3.02, -.03], [0, .86, -1.6]], { col: 0xf2ead6, ds: 1 }); for (const s of [-1, 1]) gb.poly([[0, 1.5, -.06], [0, 1.82, -.06], [0, 1.82, -.89], [0, 1.5, -1.12]], { p: [.03 * s, 0, 0], col: 0xc8452f, ds: 1 }); },
 };
+dressP(P);      // Build 16.38: the modelled pieces stand in front of these shapes (propart.js)
 // ---------- houses ----------
 // local frame: front faces +z. o: { w, d, h, floors, style: 'town'|'stone'|'cottage'|'log', wall, roof, gable, chimney, win, doorX, tower }
 export function house(gb, o) {
@@ -160,7 +163,7 @@ export function lakeThing() { const gb = new GB(), dk = 0x1f3a3c, md = 0x3a6e66,
   for (const sx of [-1, 1]) { gb.sph(.3, 10, 8, { p: [sx * .56, 4.28, .8], s: [.45, 1, 1], col: 0xf4d648, glow: 1 }); gb.sph(.12, 8, 6, { p: [sx * .68, 4.28, .88], s: [.4, 1.6, .7], col: 0x0c0c08 }); gb.sph(.07, 6, 5, { p: [sx * .3, 3.95, 1.6], col: 0x0c0c08 }); }
   return gb.mesh(M.char); }
 // a clay pot: it breaks (smashPot in game.js), and there is sometimes something in it
-export function potMesh(big) { const gb = new GB(), s = big ? 1.35 : 1; gb.push(0, 0, 0, 0, s); gb.lathe([[0, 0], [.15, 0], [.25, .14], [.27, .3], [.18, .45], [.21, .52], [0, .5]], 9, { col: [0x9a5a34, 0xd08a52] }); gb.cyl(.274, .274, .045, 9, { p: [0, .27, 0], col: 0xf0dcb4, open: true }); gb.pop(); return gb.mesh(M.char); }
+export function potMesh(big) { const gb = new GB(), s = big ? 1.35 : 1, hd = propMesh(big ? 'pot1' : 'pot0', M.char, { s }); if (hd) return hd; gb.push(0, 0, 0, 0, s); gb.lathe([[0, 0], [.15, 0], [.25, .14], [.27, .3], [.18, .45], [.21, .52], [0, .5]], 9, { col: [0x9a5a34, 0xd08a52] }); gb.cyl(.274, .274, .045, 9, { p: [0, .27, 0], col: 0xf0dcb4, open: true }); gb.pop(); return gb.mesh(M.char); }
 function pot(c, x, z, o = {}) { const list = c.pots = c.pots || [], ob = { kind: 'pot', x, y: o.y ?? c.hgt(x, z), z, big: o.big, make: o.make, owner: o.owner, id: o.id || `${c.id}_pot${list.length}`, ry: hash2(x * 13, z * 29, 5) * TAU }; list.push(ob); return ob; }
 // the timed runs (life.js): Dapple's post stops by the roads, Aldous's buoys round Pearler's Rock (moved into deep water when the Vale is built)
 export const POSTSTOPS = [[100, -10.2, 0], [-3.5, -131, 1.57], [-104, 9.5, 0]], BUOYS = [[-20, 282], [-58, 284], [-90, 314], [-58, 352], [-22, 332]];
@@ -654,6 +657,9 @@ export function buildInterior(key) {
   return c;
 }
 
+// what goes on the walls and into the corners of the places below (dungeonart.js). `lamps`: the squares whose north-east corner is taken; the pots have the north-west ones
+function under(c, gb, rows, cols, at, px, pz, kind, W, H, lamps, easy) { return dressGrid(c, gb, { rows, cols, at, px, pz, kind, W, H, sconces: lamps, taken: (i, j, sx, sz) => sz < 0 && (sx > 0 ? lamps.has(i + ',' + j) : !easy) }); }
+const coffin = g => { if (put(g, 'f_coffin', { s: [.95, .9, .98], t: [0xb4b9c6] })) return; g.box(1.0, .7, 2.2, { p: [0, .35, 0], col: STONE, tile: TILE.crypt, uvS: .7 }); g.box(1.1, .12, 2.3, { p: [0, .76, 0], col: 0xb4b9c6 }); };
 // ---------- the Mines under the Waste: tunnels on a 4 m grid ('#' is rock; letters mark what is there) ----------
 const MINE = ['####################', '#E..#######i########', '#...#####...########', '##.######.#.####s.##', '##.#####..#.####..##', '##......o.#......###', '####.####.####.#####', '####.####....#.#####', '#r...####.##.#.....#', '#..m.#....##.###.#.#', '#....#.##.##...#.#c#', '######.##.####.#.###', '######....####...###', '#########.##########', '######......G..e.e##', '######............##', '####################'];
 export function buildMines() {
@@ -666,8 +672,8 @@ export function buildMines() {
     if (!floor(i, j - 1) && !floor(i - 1, j) && hash2(i, j, 71) < .6) { pot(c, x - 1.45, z - 1.45); if (hash2(i, j, 72) < .4) pot(c, x - .8, z - 1.5, { big: 1 }); }      // pots keep to the corners
     if (!floor(i, j - 1)) gb.plane(S4, 4.2, { p: [x, 2.1, z - 2], col: W, tile: TILE.cave, uvS: .4 }); if (!floor(i, j + 1)) gb.plane(S4, 4.2, { p: [x, 2.1, z + 2], r: [0, Math.PI, 0], col: W, tile: TILE.cave, uvS: .4 });
     if (!floor(i - 1, j)) gb.plane(S4, 4.2, { p: [x - 2, 2.1, z], r: [0, Math.PI / 2, 0], col: W, tile: TILE.cave, uvS: .4 }); if (!floor(i + 1, j)) gb.plane(S4, 4.2, { p: [x + 2, 2.1, z], r: [0, -Math.PI / 2, 0], col: W, tile: TILE.cave, uvS: .4 });
-    if ((i * 3 + j * 5) % 4 === 0) { for (const s of [-1, 1]) gb.box(.22, 3.3, .22, { p: [x + s * 1.78, 1.65, z], col: DARKW }); gb.box(3.9, .24, .26, { p: [x, 3.3, z], col: DARKW }); }
-    if (ch === 'E') { c.spots.in = { x, z: z + 1 }; gb.push(x, 0, z - 1.9); gb.box(2, 2.7, .2, { p: [0, 1.35, 0], col: DARKW }); gb.plane(1.5, 2.3, { p: [0, 1.15, .12], col: 0xcfe4f4, glow: 1 }); gb.pop(); c.objs.push({ kind: 'door', x, y: 0, z: z - 1.2, r: 1.8, to: 'vale', out: { x: f.x - 2.4, z: f.z + 3.4, yaw: -.6 }, name: 'Up to the Waste' }); c.fires.push({ x, y: 2.2, z: z - 1, c: [.7, .85, 1] }); }
+    if ((i * 3 + j * 5) % 4 === 0 && !put(gb, 'm_prop', { p: [x, 0, z], ry: !floor(i, j - 1) && !floor(i, j + 1) && (floor(i - 1, j) || floor(i + 1, j)) ? Math.PI / 2 : 0 })) { for (const s of [-1, 1]) gb.box(.22, 3.3, .22, { p: [x + s * 1.78, 1.65, z], col: DARKW }); gb.box(3.9, .24, .26, { p: [x, 3.3, z], col: DARKW }); }
+    if (ch === 'E') { c.spots.in = { x, z: z + 1 }; gb.push(x, 0, z - 1.9); if (!put(gb, 'd_up', { p: [0, 0, -.1], t: [W[1]] })) { gb.box(2, 2.7, .2, { p: [0, 1.35, 0], col: DARKW }); gb.plane(1.5, 2.3, { p: [0, 1.15, .12], col: 0xcfe4f4, glow: 1 }); } gb.pop(); c.objs.push({ kind: 'door', x, y: 0, z: z - 1.2, r: 1.8, to: 'vale', out: { x: f.x - 2.4, z: f.z + 3.4, yaw: -.6 }, name: 'Up to the Waste' }); c.fires.push({ x, y: 2.2, z: z - 1, c: [.7, .85, 1] }); }
     if (ch === 'i') { ore('iron', x - 1, z - 1.2, 'mi_i1'); ore('iron', x + 1.1, z - 1, 'mi_i2'); ore('copper', x, z + 1.2, 'mi_c1'); }
     if (ch === 's') { ore('silver', x + 1, z - 1.2, 'mi_s1'); ore('silver', x - .8, z + 1.1, 'mi_s2'); ore('iron', x + 4.6, z + 3, 'mi_i3'); }
     if (ch === 'e') { ore('ember', x, z - 1.2, 'mi_e' + i); c.fires.push({ x, y: .6, z: z - 1.2, c: [1, .45, .15] }); }
@@ -677,9 +683,10 @@ export function buildMines() {
     if (ch === 'c') container('chest', 'chestGood', x, z + .9, Math.PI, { cell: c, y: 0, lock: 3, name: "The Paymaster's Chest", id: 'minechest', items: [['gold', 140], ['g_kiln', 2], ['gem_garnet', 2], ['sb_smith', 1]] });
     if (ch === 'G') { c.mobs.push({ mob: 'foreman', x, z: z + 2 }); for (const s of [-1, 1]) fur(c, g => P.pillar(g, 3.6), x + s * 7, z + 2, 0, .6); }
   }
-  gb.plane(cols * S4 + 60, rows * S4 + 60, { p: [0, -.06, 0], r: [-Math.PI / 2, 0, 0], col: 0x3a322c, tile: TILE.cave, uvS: .25 });
-  for (const [i, j] of [[2, 2], [9, 5], [4, 8], [12, 8], [15, 5], [9, 12], [10, 14], [16, 12], [17, 8], [6, 9]]) if (floor(i, j)) { const x = px(i), z = pz(j); gb.box(.1, .4, .1, { p: [x + 1.7, 2.1, z - 1.7], col: DARKW }); gb.ico(.13, 0, { p: [x + 1.7, 2.4, z - 1.7], col: 0xffb040, glow: 1 }); c.fires.push({ x: x + 1.6, y: 2.4, z: z - 1.6 }); }
+  gb.plane(cols * S4 + 60, rows * S4 + 60, { p: [0, -.06, 0], r: [-Math.PI / 2, 0, 0], col: 0x3a322c, tile: TILE.cave, uvS: .25 }); const lamps = new Set();
+  for (const [i, j] of [[2, 2], [9, 5], [4, 8], [12, 8], [15, 5], [9, 12], [10, 14], [16, 12], [17, 8], [6, 9]]) if (floor(i, j)) { const x = px(i), z = pz(j); lamps.add(i + ',' + j); if (!torch(gb, x + 1.7, z - 1.7)) { gb.box(.1, .4, .1, { p: [x + 1.7, 2.1, z - 1.7], col: DARKW }); gb.ico(.13, 0, { p: [x + 1.7, 2.4, z - 1.7], col: 0xffb040, glow: 1 }); } c.fires.push({ x: x + 1.6, y: 2.4, z: z - 1.6 }); }
   c.mobs.push({ mob: 'skeleton', x: px(9), z: pz(9) }, { mob: 'rat', x: px(13), z: pz(10) }, { mob: 'rat', x: px(15), z: pz(8) }, { mob: 'spider', x: px(16), z: pz(4) }, { mob: 'risen', x: px(7), z: pz(12) });
+  under(c, gb, rows, cols, at, px, pz, 'mine', [0x4a4038, 0x9a8a78], 4.2, lamps);
   c.group.add(gb.mesh(M.worldIn)); c.gb = null; for (const o of c.loose || []) { o.mesh = itemMesh(o.item); o.mesh.position.set(o.x, o.y, o.z); c.group.add(o.mesh); }
   return c;
 }
@@ -700,7 +707,7 @@ export function buildOak() {
     if (!floor(i - 1, j)) gb.plane(S4, 4.2, { p: [x - 2, 2.1, z], r: [0, Math.PI / 2, 0], col: W, tile: TILE.bark, uvS: .4 }); if (!floor(i + 1, j)) gb.plane(S4, 4.2, { p: [x + 2, 2.1, z], r: [0, -Math.PI / 2, 0], col: W, tile: TILE.bark, uvS: .4 });
     if ((i * 5 + j * 3) % 4 === 0) gb.cyl(.2, .28, 4.6, 6, { p: [x, 3.0, z], r: [0, (i + j) * .9, Math.PI / 2 + .12], col: 0x5a3c26, tile: TILE.bark, uvS: .5 });      // a root overhead
     if ((i * 7 + j * 11) % 5 === 0) web(x + ((i % 3) - 1) * .8, z + ((j % 3) - 1) * .8, 1.1 + (i % 2) * .5);
-    if (ch === 'E') { c.spots.in = { x, z: z + 1 }; gb.push(x, 0, z - 1.9); gb.box(2.2, 2.9, .2, { p: [0, 1.45, 0], col: 0x2a1c12 }); gb.plane(1.6, 2.5, { p: [0, 1.25, .12], col: 0xd8f0c0, glow: 1 }); gb.pop(); c.objs.push({ kind: 'door', x, y: 0, z: z - 1.2, r: 1.8, to: 'vale', out: { x: f.x + .5, z: f.z + 8.5, yaw: Math.PI }, name: 'Out into the Tuskwood' }); c.fires.push({ x, y: 2.2, z: z - 1, c: [.75, .9, .6] }); }
+    if (ch === 'E') { c.spots.in = { x, z: z + 1 }; gb.push(x, 0, z - 1.9); if (!put(gb, 'd_up', { p: [0, 0, -.1], t: [W[1]], lit: 0xc8f0a0 })) { gb.box(2.2, 2.9, .2, { p: [0, 1.45, 0], col: 0x2a1c12 }); gb.plane(1.6, 2.5, { p: [0, 1.25, .12], col: 0xd8f0c0, glow: 1 }); } gb.pop(); c.objs.push({ kind: 'door', x, y: 0, z: z - 1.2, r: 1.8, to: 'vale', out: { x: f.x + .5, z: f.z + 8.5, yaw: Math.PI }, name: 'Out into the Tuskwood' }); c.fires.push({ x, y: 2.2, z: z - 1, c: [.75, .9, .6] }); }
     if (ch === 'o') { for (const [a, b] of [[0, 0], [1.5, 1], [-1.4, -1]]) c.mobs.push({ mob: 'spider', x: x + a, z: z + b }); web(x, z, 1.9); }
     if (ch === 'k') { fur(c, g => cocoon(g, false), x - .6, z - .9, i * 1.3, .55); c.objs.push({ kind: 'container', x: x - .6, y: 0, z: z - .9, r: 1.9, cid: `oak_cocoon_${i}_${j}`, loot: 'cocoon', name: 'Cocoon', lock: 0 }); c.mobs.push({ mob: 'spider', x: x + 1, z: z + .8 }); web(x + .4, z + .3, 1.5); }
     if (ch === 'P') { fur(c, g => cocoon(g, true), x + .4, z + .6, .5, { hw: 1.5, hd: .8 }); c.objs.push({ kind: 'container', x: x + .4, y: 0, z: z + .6, r: 2.4, cid: 'oakpony', loot: 'none', name: 'A Pony-Sized Cocoon', lock: 0, id: 'oakpony', items: [['l_hetta', 1], ['l_pell', 1], ['l_granny', 1], ['l_corwin', 1], ['l_ilse', 1], ['gold', 25]] }); c.mobs.push({ mob: 'spider', x: x + 4, z: z + 3 }, { mob: 'spider', x: x + 7, z: z + 1 }); web(x + 3, z + 3, 2.2); }
@@ -711,6 +718,7 @@ export function buildOak() {
   gb.plane(cols * S4 + 60, rows * S4 + 60, { p: [0, -.06, 0], r: [-Math.PI / 2, 0, 0], col: 0x241a12, tile: TILE.cave, uvS: .25 });
   for (const [i, j, k] of [[3, 2, 'duskcap'], [5, 4, 'moonmoss'], [10, 2, 'duskcap'], [14, 5, 'moonmoss'], [2, 7, 'duskcap'], [5, 8, 'moonmoss'], [3, 11, 'duskcap'], [8, 11, 'moonmoss'], [13, 9, 'duskcap'], [11, 6, 'moonmoss']]) if (floor(i, j)) { const x = px(i) + 1.2, z = pz(j) - 1.2; grow(k, x, z, `oak_${k}_${i}_${j}`); if (k === 'moonmoss') c.fires.push({ x, y: .5, z, c: [.35, .8, .6] }); }
   c.mobs.push({ mob: 'spider', x: px(6), z: pz(6) }, { mob: 'spider', x: px(12), z: pz(7) }, { mob: 'spider', x: px(12) + 1, z: pz(8) }, { mob: 'spider', x: px(9), z: pz(11) }, { mob: 'spider', x: px(8), z: pz(11) + 1 });
+  under(c, gb, rows, cols, at, px, pz, 'oak', W, 4.2, new Set([[3, 2], [5, 4], [10, 2], [14, 5], [2, 7], [5, 8], [3, 11], [8, 11], [13, 9], [11, 6]].map(String)), 1);
   c.group.add(gb.mesh(M.worldIn)); c.gb = null; for (const o of c.loose || []) { o.mesh = itemMesh(o.item); o.mesh.position.set(o.x, o.y, o.z); c.group.add(o.mesh); }
   return c;
 }
@@ -721,14 +729,14 @@ export function buildOssuary() {
   const at = (i, j) => (OSS[j] || '')[i] || '#', floor = (i, j) => at(i, j) !== '#', px = i => (i - cols / 2) * S4 + 2, pz = j => (j - rows / 2) * S4 + 2, W = [0x4c4846, 0x9a948c], BONE = [0xcfc6a8, 0xf2ecd6]; let press = false;
   gb.plane(cols * S4 + 60, rows * S4 + 60, { p: [0, -.06, 0], r: [-Math.PI / 2, 0, 0], col: 0x2c2e3a, tile: TILE.crypt, uvS: .25 });
   // a wall with its shelf of the dead: bones stacked like cordwood, a skull here and there
-  const wall = (x, z, ry, k) => { gb.push(x, 0, z, ry); gb.plane(S4, 4.4, { p: [0, 2.2, 0], col: W, tile: TILE.crypt, uvS: .4 }); gb.box(S4, 1.5, .3, { p: [0, 1.25, .15], col: BONE }); for (let q = 0; q < 6; q++) gb.cyl(.07, .07, .34, 5, { p: [-1.7 + q * .68, .8 + (q % 2) * .5, .22], r: [Math.PI / 2, 0, 0], col: 0xe2d9bc }); for (let q = 0; q < 3; q++) if ((k + q) % 2) { const sx = -1.3 + q * 1.3; gb.sph(.27, 8, 6, { p: [sx, 2.2, .26], s: [1, 1.1, .95], col: 0xfaf5e4 }); for (const e of [-1, 1]) gb.box(.09, .1, .06, { p: [sx + e * .1, 2.22, .5], col: 0x1c1a22 }); } gb.pop(); };
+  const wall = (x, z, ry, k) => { gb.push(x, 0, z, ry); gb.plane(S4, 4.4, { p: [0, 2.2, 0], col: W, tile: TILE.crypt, uvS: .4 }); if (stand(c, k % 5 === 2 ? 'w_loculi' : 'w_bones', { p: [x, 0, z], ry, t: [0x9a948c] })) return void gb.pop(); gb.box(S4, 1.5, .3, { p: [0, 1.25, .15], col: BONE }); for (let q = 0; q < 6; q++) gb.cyl(.07, .07, .34, 5, { p: [-1.7 + q * .68, .8 + (q % 2) * .5, .22], r: [Math.PI / 2, 0, 0], col: 0xe2d9bc }); for (let q = 0; q < 3; q++) if ((k + q) % 2) { const sx = -1.3 + q * 1.3; gb.sph(.27, 8, 6, { p: [sx, 2.2, .26], s: [1, 1.1, .95], col: 0xfaf5e4 }); for (const e of [-1, 1]) gb.box(.09, .1, .06, { p: [sx + e * .1, 2.22, .5], col: 0x1c1a22 }); } gb.pop(); };
   for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const x = px(i), z = pz(j), ch = at(i, j);
     if (!floor(i, j)) { let near = false; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if (floor(i + a, j + b)) near = true; if (near) c.col.add({ x, z, hw: 2, hd: 2, yaw: 0 }); continue; }
     gb.plane(S4, S4, { p: [x, 0, z], r: [-Math.PI / 2, 0, 0], col: 0x8c877e, tile: TILE.flag, uvS: .5 });
     if (!floor(i, j - 1) && !floor(i - 1, j) && hash2(i, j, 71) < .6) { pot(c, x - 1.45, z - 1.45); if (hash2(i, j, 72) < .4) pot(c, x - .8, z - 1.5, { big: 1 }); }      // pots keep to the corners
     if (!floor(i, j - 1)) wall(x, z - 2, 0, i + j); if (!floor(i, j + 1)) wall(x, z + 2, Math.PI, i + j + 1); if (!floor(i - 1, j)) wall(x - 2, z, Math.PI / 2, i + j); if (!floor(i + 1, j)) wall(x + 2, z, -Math.PI / 2, i + j + 1);
-    if (ch === 'E') { c.spots.in = { x: x + 1, z: z + 1.5 }; gb.push(x, 0, z - 1.9); gb.box(2, 2.8, .2, { p: [0, 1.4, 0], col: DARKW }); gb.plane(1.5, 2.4, { p: [0, 1.2, .12], col: 0x8a8a96, tile: TILE.door, uvFit: 1 }); gb.pop(); c.objs.push({ kind: 'door', x, y: 0, z: z - 1.2, r: 1.8, to: 'vale', name: 'Out to the Waste' }); }
-    if (ch === 'c') { fur(c, g => { g.box(1.0, .7, 2.2, { p: [0, .35, 0], col: STONE, tile: TILE.crypt, uvS: .7 }); g.box(1.1, .12, 2.3, { p: [0, .76, 0], col: 0xb4b9c6 }); }, x, z - .6, 0, { hw: .55, hd: 1.15 }); c.objs.push({ kind: 'container', x, y: 0, z: z + .9, r: 1.9, cid: `oss_coffin_${i}_${j}`, loot: 'coffin', name: 'Stone Coffin', lock: 0 }); c.mobs.push({ mob: (i + j) % 2 ? 'skeleton' : 'risen', x: x + 1.3, z: z + 1.2 }); }
+    if (ch === 'E') { c.spots.in = { x: x + 1, z: z + 1.5 }; gb.push(x, 0, z - 1.9); if (!put(gb, 'd_exit', { p: [0, 0, -.1], t: [W[1]] })) { gb.box(2, 2.8, .2, { p: [0, 1.4, 0], col: DARKW }); gb.plane(1.5, 2.4, { p: [0, 1.2, .12], col: 0x8a8a96, tile: TILE.door, uvFit: 1 }); } gb.pop(); c.objs.push({ kind: 'door', x, y: 0, z: z - 1.2, r: 1.8, to: 'vale', name: 'Out to the Waste' }); }
+    if (ch === 'c') { fur(c, coffin, x, z - .6, 0, { hw: .55, hd: 1.15 }); c.objs.push({ kind: 'container', x, y: 0, z: z + .9, r: 1.9, cid: `oss_coffin_${i}_${j}`, loot: 'coffin', name: 'Stone Coffin', lock: 0 }); c.mobs.push({ mob: (i + j) % 2 ? 'skeleton' : 'risen', x: x + 1.3, z: z + 1.2 }); }
     if (ch === 'a') { c.mobs.push({ mob: 'skelarcher', x: x - 1.5, z }, { mob: 'skelarcher', x: x + 1.5, z: z - 1 }); container('chest', 'chest', x, z - 3.2, 0, { cell: c, y: 0, lock: 2 }); }
     if (ch === 'M') { c.mobs.push({ mob: (i + j) % 2 ? 'cultist' : 'chanter', x: x + (i % 2 ? 1.2 : -1.2), z: z + (j % 2 ? 1.2 : -1.2), sing: 1 });
       if (!press) { press = true; fur(c, g => { g.box(2.2, .5, 1.6, { p: [0, .25, 0], col: STONE, tile: TILE.stone, uvS: .6 }); for (const s of [-1, 1]) g.box(.26, 2.6, .26, { p: [s * .9, 1.55, 0], col: DARKW }); g.box(2.3, .3, .5, { p: [0, 2.85, 0], col: DARKW }); g.cyl(.12, .12, 1.5, 8, { p: [0, 2.0, 0], col: 0xb9c2ca }); g.cyl(.42, .42, .22, 10, { p: [0, 1.2, 0], col: 0x8a8f9c }); g.box(1.6, .1, .1, { p: [0, 2.7, 0], r: [0, .5, 0], col: 0xb9c2ca }); for (let k = 0; k < 9; k++) g.cyl(.1, .1, .03, 8, { p: [-.7 + (k % 3) * .22, .52 + Math.floor(k / 3) * .03, .5], col: 0xf2ecd6 }); }, x + 2, z + 2, 0, { hw: 1.2, hd: .9 });
@@ -737,8 +745,9 @@ export function buildOssuary() {
     if (ch === 'B') { c.mobs.push({ mob: 'bonewright', x, z }, { mob: 'skeleton', x: x - 5, z: z + 3 }, { mob: 'skeleton', x: x + 6, z: z + 3 }, { mob: 'skelarcher', x: x + 7, z: z - 2 }); for (const [sx, sz] of [[-5, -3], [9, -3], [-5, 9], [9, 9]]) fur(c, g => P.pillar(g, 3.6), x + sx, z + sz, 0, .6);
       fur(c, P.altar, x + 2, z - 3.4, 0, { hw: 1, hd: .5 }); placeItem(c, 'x_die', x + 1.6, 1.14, z - 3.4, {}); placeItem(c, 'b_tithe', x + 2.5, 1.14, z - 3.4, {}); c.fires.push({ x: x + 2, y: 1.7, z: z - 3.4, c: [.5, .9, .8] }); }
   }
-  for (const [i, j] of [[2, 2], [9, 2], [16, 2], [6, 5], [14, 5], [3, 9], [9, 9], [12, 8], [16, 9], [12, 12], [2, 15], [14, 15], [16, 16], [4, 12]]) if (floor(i, j)) { const x = px(i), z = pz(j); gb.box(.12, .5, .12, { p: [x + 1.7, 2.2, z - 1.7], col: DARKW }); gb.ico(.14, 0, { p: [x + 1.7, 2.55, z - 1.7], col: 0xb8f0d8, glow: 1 }); c.fires.push({ x: x + 1.6, y: 2.5, z: z - 1.6, c: [.42, .56, .46] }); }
+  const lamps = new Set(); for (const [i, j] of [[2, 2], [9, 2], [16, 2], [6, 5], [14, 5], [3, 9], [9, 9], [12, 8], [16, 9], [12, 12], [2, 15], [14, 15], [16, 16], [4, 12]]) if (floor(i, j)) { const x = px(i), z = pz(j); lamps.add(i + ',' + j); if (!torch(gb, x + 1.7, z - 1.7, 0x9af0d0)) { gb.box(.12, .5, .12, { p: [x + 1.7, 2.2, z - 1.7], col: DARKW }); gb.ico(.14, 0, { p: [x + 1.7, 2.55, z - 1.7], col: 0xb8f0d8, glow: 1 }); } c.fires.push({ x: x + 1.6, y: 2.5, z: z - 1.6, c: [.42, .56, .46] }); }
   c.mobs.push({ mob: 'skeleton', x: px(4), z: pz(5) }, { mob: 'skeleton', x: px(9), z: pz(2) }, { mob: 'risen', x: px(12), z: pz(7) }, { mob: 'skeleton', x: px(12), z: pz(12) }, { mob: 'skelarcher', x: px(15), z: pz(12) }, { mob: 'risen', x: px(4), z: pz(12) });
+  under(c, gb, rows, cols, at, px, pz, 'ossuary', W, 4.4, lamps);
   c.group.add(gb.mesh(M.worldIn)); c.gb = null; for (const o of c.loose || []) { o.mesh = itemMesh(o.item); o.mesh.position.set(o.x, o.y, o.z); c.group.add(o.mesh); }
   return c;
 }
@@ -747,7 +756,7 @@ const RACE = ['###############', '#E...##########', '#....##.....s.#', '##.####.
 export function buildRace() {
   const c = newCell('millrace', 'The Mill Race', { fog: '#050b0e', near: 13, far: 44, sun: [.6, .7, .76], shade: [.2, .25, .3] }), gb = c.gb = new GB(), S4 = 4, rows = RACE.length, cols = RACE[0].length; c.dungeon = true; c.mobs = [];
   const at = (i, j) => (RACE[j] || '')[i] || '#', floor = (i, j) => at(i, j) !== '#', px = i => (i - cols / 2) * S4 + 2, pz = j => (j - rows / 2) * S4 + 2, W = [0x2e3836, 0x5e6c66];      // wet stone, green at the foot
-  const lamp = (x, z) => { gb.box(.1, .4, .1, { p: [x, 2.1, z], col: DARKW }); gb.ico(.13, 0, { p: [x, 2.4, z], col: 0x9ad8ff, glow: 1 }); c.fires.push({ x, y: 2.4, z, c: [.6, .85, 1] }); };
+  const lamps = new Set(), lamp = (x, z) => { if (!torch(gb, x, z, 0x9ad8ff)) { gb.box(.1, .4, .1, { p: [x, 2.1, z], col: DARKW }); gb.ico(.13, 0, { p: [x, 2.4, z], col: 0x9ad8ff, glow: 1 }); } c.fires.push({ x, y: 2.4, z, c: [.6, .85, 1] }); };
   for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const x = px(i), z = pz(j), ch = at(i, j);
     if (!floor(i, j)) { let near = false; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if (floor(i + a, j + b)) near = true; if (near) c.col.add({ x, z, hw: 2, hd: 2, yaw: 0 }); continue; }
     gb.plane(S4, S4, { p: [x, 0, z], r: [-Math.PI / 2, 0, 0], col: 0x66706a, tile: TILE.flag, uvS: .5 });
@@ -765,7 +774,8 @@ export function buildRace() {
       c.objs.push({ kind: 'touch', id: 'sluice', verb: 'Heave', x: x + .6, y: 0, z, r: 1.9, name: 'The Sluice', say: 'Oak and iron, swollen shut, and the water behind it.' }); c.col.add({ x: x + 1.6, z, hw: .3, hd: 1.5, yaw: 0 }); c.spots.sluice = { x, z }; }
   }
   gb.plane(cols * S4 + 60, rows * S4 + 60, { p: [0, -.06, 0], r: [-Math.PI / 2, 0, 0], col: 0x1c2426, tile: TILE.cave, uvS: .25 });
-  for (const [i, j] of [[2, 2], [2, 5], [2, 7], [6, 7], [10, 6], [13, 4], [9, 2], [3, 9], [13, 8]]) if (floor(i, j)) lamp(px(i) + 1.7, pz(j) - 1.7);
+  for (const [i, j] of [[2, 2], [2, 5], [2, 7], [6, 7], [10, 6], [13, 4], [9, 2], [3, 9], [13, 8]]) if (floor(i, j)) { lamps.add(i + ',' + j); lamp(px(i) + 1.7, pz(j) - 1.7); }
+  under(c, gb, rows, cols, at, px, pz, 'race', W, 4.2, lamps);
   c.group.add(gb.mesh(M.worldIn)); c.gb = null; for (const o of c.loose || []) { o.mesh = itemMesh(o.item); o.mesh.position.set(o.x, o.y, o.z); c.group.add(o.mesh); }
   return c;
 }
@@ -774,7 +784,7 @@ const CELLAR = ['###################', '#E..#####.....#####', '#...#####..M..###
 export function buildCellars() {
   const c = newCell('cellars', "The Smugglers' Cellars", { fog: '#0c0a08', near: 17, far: 52, sun: [.9, .78, .62], shade: [.34, .29, .28] }), gb = c.gb = new GB(), S4 = 4, rows = CELLAR.length, cols = CELLAR[0].length; c.dungeon = true; c.mobs = [];
   const at = (i, j) => (CELLAR[j] || '')[i] || '#', floor = (i, j) => at(i, j) !== '#', px = i => (i - cols / 2) * S4 + 2, pz = j => (j - rows / 2) * S4 + 2, W = [0x5a4638, 0xb08a66], own = 'mags';
-  const lamp = (x, z) => { gb.box(.1, .4, .1, { p: [x, 2.1, z], col: DARKW }); gb.ico(.13, 0, { p: [x, 2.4, z], col: 0xffb040, glow: 1 }); c.fires.push({ x, y: 2.4, z }); };
+  const lamps = new Set(), lamp = (x, z) => { if (!torch(gb, x, z)) { gb.box(.1, .4, .1, { p: [x, 2.1, z], col: DARKW }); gb.ico(.13, 0, { p: [x, 2.4, z], col: 0xffb040, glow: 1 }); } c.fires.push({ x, y: 2.4, z }); };
   const casks = (x, z, n) => { for (let k = 0; k < n; k++) fur(c, P.barrel, x + (k % 2) * .8, z + Math.floor(k / 2) * .8, k, .38); };
   for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const x = px(i), z = pz(j), ch = at(i, j);
     if (!floor(i, j)) { let near = false; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if (floor(i + a, j + b)) near = true; if (near) c.col.add({ x, z, hw: 2, hd: 2, yaw: 0 }); continue; }
@@ -783,12 +793,12 @@ export function buildCellars() {
     if (!floor(i, j - 1)) gb.plane(S4, 4.2, { p: [x, 2.1, z - 2], col: W, tile: TILE.stone, uvS: .4 }); if (!floor(i, j + 1)) gb.plane(S4, 4.2, { p: [x, 2.1, z + 2], r: [0, Math.PI, 0], col: W, tile: TILE.stone, uvS: .4 });
     if (!floor(i - 1, j)) gb.plane(S4, 4.2, { p: [x - 2, 2.1, z], r: [0, Math.PI / 2, 0], col: W, tile: TILE.stone, uvS: .4 }); if (!floor(i + 1, j)) gb.plane(S4, 4.2, { p: [x + 2, 2.1, z], r: [0, -Math.PI / 2, 0], col: W, tile: TILE.stone, uvS: .4 });
     if ((i + j) % 2 === 0 && ch === '.') {      // props and a beam, in the passages only (a frame standing in the middle of a room looks like a gallows)
-      if (!floor(i - 1, j) && !floor(i + 1, j)) { for (const s of [-1, 1]) gb.box(.24, 3.3, .24, { p: [x + s * 1.78, 1.65, z], col: DARKW }); gb.box(3.9, .26, .28, { p: [x, 3.3, z], col: DARKW }); }
-      else if (!floor(i, j - 1) && !floor(i, j + 1)) { for (const s of [-1, 1]) gb.box(.24, 3.3, .24, { p: [x, 1.65, z + s * 1.78], col: DARKW }); gb.box(.28, .26, 3.9, { p: [x, 3.3, z], col: DARKW }); } }
+      if (!floor(i - 1, j) && !floor(i + 1, j)) { if (!put(gb, 'm_prop', { p: [x, 0, z] })) { for (const s of [-1, 1]) gb.box(.24, 3.3, .24, { p: [x + s * 1.78, 1.65, z], col: DARKW }); gb.box(3.9, .26, .28, { p: [x, 3.3, z], col: DARKW }); } }
+      else if (!floor(i, j - 1) && !floor(i, j + 1) && !put(gb, 'm_prop', { p: [x, 0, z], ry: Math.PI / 2 })) { for (const s of [-1, 1]) gb.box(.24, 3.3, .24, { p: [x, 1.65, z + s * 1.78], col: DARKW }); gb.box(.28, .26, 3.9, { p: [x, 3.3, z], col: DARKW }); } }
     if (ch === 'w') gb.plane(S4, S4, { p: [x, .07, z], r: [-Math.PI / 2, 0, 0], col: 0x2f6a86 });      // the flooded store
-    if (ch === 'E') { c.spots.in = { x, z: z + 1 }; gb.push(x, 0, z - 1.9); gb.box(2, 2.7, .2, { p: [0, 1.35, 0], col: DARKW }); gb.plane(1.5, 2.3, { p: [0, 1.15, .12], col: 0xcfe4f4, glow: 1 }); for (let k = 0; k < 4; k++) gb.box(1.6, .22, .4, { p: [0, .11 + k * .22, .5 + (3 - k) * .4], col: STONE }); gb.pop();
+    if (ch === 'E') { c.spots.in = { x, z: z + 1 }; gb.push(x, 0, z - 1.9); if (!put(gb, 'd_up', { p: [0, 0, -.1], t: [W[1]] })) { gb.box(2, 2.7, .2, { p: [0, 1.35, 0], col: DARKW }); gb.plane(1.5, 2.3, { p: [0, 1.15, .12], col: 0xcfe4f4, glow: 1 }); for (let k = 0; k < 4; k++) gb.box(1.6, .22, .4, { p: [0, .11 + k * .22, .5 + (3 - k) * .4], col: STONE }); } gb.pop();
       c.objs.push({ kind: 'door', x, y: 0, z: z - 1.2, r: 1.8, to: 'vale', out: { x: -20.6, z: -17, yaw: -Math.PI / 2 }, name: 'Up to the yard' }); c.fires.push({ x, y: 2.2, z: z - 1, c: [.7, .85, 1] }); casks(x + 9, z + 2.6, 3); container('crate', 'crate', x + 3.2, z - 1.2, .3, { cell: c, y: 0 }); }
-    if (ch === 'T') { gb.push(x - 1.9, 0, z, Math.PI / 2); gb.box(2, 2.5, .2, { p: [0, 1.25, 0], col: DARKW }); gb.plane(1.5, 2.1, { p: [0, 1.05, .12], col: 0x8a7a66, tile: TILE.door, uvFit: 1 }); gb.pop();
+    if (ch === 'T') { gb.push(x - 1.9, 0, z, Math.PI / 2); if (!put(gb, 'd_exit', { p: [0, 0, -.1], t: [W[1]] })) { gb.box(2, 2.5, .2, { p: [0, 1.25, 0], col: DARKW }); gb.plane(1.5, 2.1, { p: [0, 1.05, .12], col: 0x8a7a66, tile: TILE.door, uvFit: 1 }); } gb.pop();
       c.objs.push({ kind: 'door', x: x - 1.2, y: 0, z, r: 1.8, to: 'vale', out: { x: -38.4, z: 38.4, yaw: -Math.PI / 4 }, opens: 'd_cellarback', name: 'Out under the wall' }); c.mobs.push({ mob: 'spider', x: x + 5, z: z + 3 }, { mob: 'spider', x: x + 8, z: z + 1 }); fur(c, P.cart, x + 6.5, z + 5, .3, .9); container('sack', 'sack', x + 3, z + 5.2, 0, { cell: c, y: 0 }); }
     if (ch === 'O') { fur(c, g => P.bars(g, 4), x, z + 1.6, 0, { hw: 2, hd: .1 }); c.objs.push({ kind: 'celldoor', x, y: 0, z: z + 1.6, r: 1.7, name: "Big Odd's Gate", lock: 4, lockId: 'd_cellar', key: 'k_cellar' }); }
     if (ch === 'M') {       // the market: Mags behind her counter, two stalls, and more barrels than a town this size should need
@@ -805,7 +815,8 @@ export function buildCellars() {
       container('chest', 'chest', x + 5.4, z + 4.9, Math.PI, { cell: c, y: 0, name: "The Rat King's Hoard", id: 'rathoard', items: [['x_sticks', 1], ['f_cheese', 6], ['gold', 60], ['x_goblet', 1], ['x_lostmarble', 1]] }); }
   }
   gb.plane(cols * S4 + 60, rows * S4 + 60, { p: [0, -.06, 0], r: [-Math.PI / 2, 0, 0], col: 0x2c241e, tile: TILE.cave, uvS: .25 });
-  for (const [i, j] of [[2, 2], [2, 4], [5, 5], [8, 5], [6, 7], [10, 7], [14, 7], [15, 5], [3, 9], [12, 9], [12, 11], [10, 12], [13, 14]]) if (floor(i, j)) lamp(px(i) + 1.7, pz(j) - 1.7);
+  for (const [i, j] of [[2, 2], [2, 4], [5, 5], [8, 5], [6, 7], [10, 7], [14, 7], [15, 5], [3, 9], [12, 9], [12, 11], [10, 12], [13, 14]]) if (floor(i, j)) { lamps.add(i + ',' + j); lamp(px(i) + 1.7, pz(j) - 1.7); }
+  under(c, gb, rows, cols, (i, j) => { const k = at(i, j); return k === '.' && i > 9 && i < 15 && j < 5 ? 'M' : k; }, px, pz, 'cellar', W, 4.2, lamps);
   c.mobs.push({ mob: 'rat', x: px(8), z: pz(7) }, { mob: 'rat', x: px(13), z: pz(7) + 1 }, { mob: 'rat', x: px(12), z: pz(10) }, { mob: 'spider', x: px(15), z: pz(5) });
   c.group.add(gb.mesh(M.worldIn)); c.gb = null; for (const o of c.loose || []) { o.mesh = itemMesh(o.item); o.mesh.position.set(o.x, o.y, o.z); c.group.add(o.mesh); }
   return c;
@@ -824,16 +835,17 @@ export function buildCatacombs() {
     const W = [0x5a5e6e, 0xa2a7b8];
     if (!floor(i, j - 1)) gb.plane(S4, 4.4, { p: [x, 2.2, z - 2], col: W, tile: TILE.crypt, uvS: .4 }); if (!floor(i, j + 1)) gb.plane(S4, 4.4, { p: [x, 2.2, z + 2], r: [0, Math.PI, 0], col: W, tile: TILE.crypt, uvS: .4 });
     if (!floor(i - 1, j)) gb.plane(S4, 4.4, { p: [x - 2, 2.2, z], r: [0, Math.PI / 2, 0], col: W, tile: TILE.crypt, uvS: .4 }); if (!floor(i + 1, j)) gb.plane(S4, 4.4, { p: [x + 2, 2.2, z], r: [0, -Math.PI / 2, 0], col: W, tile: TILE.crypt, uvS: .4 });
-    if (ch === 'E') { c.spots.in = { x, z: z + 1 }; c.exit = { x, z }; gb.push(x, 0, z - 1.9); gb.box(1.8, 2.6, .2, { p: [0, 1.3, 0], col: DARKW }); gb.plane(1.4, 2.2, { p: [0, 1.1, .12], col: 0x8a8a96, tile: TILE.door, uvFit: 1 }); gb.pop(); c.objs.push({ kind: 'door', x, y: 0, z: z - 1.2, r: 1.8, to: 'vale', out: { x: 24, z: -124.6, yaw: Math.PI }, name: 'Up to the Graveyard' }); }
-    if (ch === 'c') { fur(c, g => { g.box(1.0, .7, 2.2, { p: [0, .35, 0], col: STONE, tile: TILE.crypt, uvS: .7 }); g.box(1.1, .12, 2.3, { p: [0, .76, 0], col: 0xb4b9c6 }); }, x, z - .6, 0, { hw: .55, hd: 1.15 }); c.objs.push({ kind: 'container', x, y: 0, z: z + .9, r: 1.9, cid: `cat_coffin_${i}_${j}`, loot: 'coffin', name: 'Stone Coffin', lock: 0 }); if ((i + j) % 2) c.mobs.push({ mob: i % 3 ? 'skeleton' : 'risen', x: x + 1.2, z: z + 1 }); }
+    if (ch === 'E') { c.spots.in = { x, z: z + 1 }; c.exit = { x, z }; gb.push(x, 0, z - 1.9); if (!put(gb, 'd_exit', { p: [0, 0, -.1], t: [0xa2a7b8] })) { gb.box(1.8, 2.6, .2, { p: [0, 1.3, 0], col: DARKW }); gb.plane(1.4, 2.2, { p: [0, 1.1, .12], col: 0x8a8a96, tile: TILE.door, uvFit: 1 }); } gb.pop(); c.objs.push({ kind: 'door', x, y: 0, z: z - 1.2, r: 1.8, to: 'vale', out: { x: 24, z: -124.6, yaw: Math.PI }, name: 'Up to the Graveyard' }); }
+    if (ch === 'c') { fur(c, coffin, x, z - .6, 0, { hw: .55, hd: 1.15 }); c.objs.push({ kind: 'container', x, y: 0, z: z + .9, r: 1.9, cid: `cat_coffin_${i}_${j}`, loot: 'coffin', name: 'Stone Coffin', lock: 0 }); if ((i + j) % 2) c.mobs.push({ mob: i % 3 ? 'skeleton' : 'risen', x: x + 1.2, z: z + 1 }); }
     if (ch === 'A') { fur(c, P.altar, x, z, 0, { hw: 1, hd: .5 }); c.mobs.push({ mob: 'chanter', x: x - 2.5, z: z + 1.5, sing: 1 }, { mob: 'cultist', x: x + 2.5, z: z + 1.5, sing: 1 }, { mob: 'cultist', x, z: z + 3, sing: 1 }); placeItem(c, 'b_hymn', x, 1.14, z, {}); c.fires.push({ x, y: 1.6, z, c: [.5, .9, .8] }); }
     if (ch === 'D') { c.mobs.push({ mob: 'deacon', x, z }, { mob: 'skelarcher', x: x - 5, z: z - 2 }, { mob: 'skeleton', x: x + 5, z: z - 2 }); for (const s of [-1, 1]) fur(c, g => P.pillar(g, 3.4), x + s * 6, z + 3, 0, .6); fur(c, P.altar, x, z - 3.5, 0, { hw: 1, hd: .5 }); c.fires.push({ x, y: 1.6, z: z - 3.5, c: [.5, .9, .8] });
       container('chest', 'chestGood', x + 6.5, z - 3.2, -.6, { cell: c, y: 0, lock: 3, key: 'k_deacon', name: "The Deacon's Coffer", id: 'deaconchest', items: [['x_map_choir', 1], ['bonecoin', 30], ['r_blood', 1], ['wicklamp', 2]] }); } }
   gb.plane(cols * S4 + 60, rows * S4 + 60, { p: [0, -.06, 0], r: [-Math.PI / 2, 0, 0], col: 0x30323e, tile: TILE.crypt, uvS: .25 });
   // a few fixed extras: urns, torches on the walls, the odd patrol
-  for (const [i, j] of [[6, 1], [11, 2], [8, 4], [3, 7], [14, 7], [8, 10], [8, 17], [12, 19], [18, 18], [18, 10], [20, 7]]) if (floor(i, j)) { const x = px(i), z = pz(j); gb.box(.12, .5, .12, { p: [x + 1.7, 2.2, z - 1.7], col: DARKW }); gb.ico(.14, 0, { p: [x + 1.7, 2.55, z - 1.7], col: 0xffb040, glow: 1 }); c.fires.push({ x: x + 1.6, y: 2.5, z: z - 1.6 }); }
-  for (const [i, j, loot] of [[12, 1, 'urn'], [5, 2, 'urn'], [15, 6, 'urn'], [2, 8, 'chest'], [9, 19, 'urn'], [17, 13, 'urn'], [19, 12, 'urn']]) if (floor(i, j)) { const x = px(i) + 1.2, z = pz(j) - 1.2; if (loot === 'urn') { fur(c, g => g.lathe([[0, 0], [.2, 0], [.34, .35], [.26, .7], [.14, .78], [.2, .86], [0, .86]], 8, { col: [0x6a5a4a, 0xa8947a] }), x, z, 0, .35); c.objs.push({ kind: 'container', x, y: 0, z, r: 1.6, cid: `cat_urn_${i}_${j}`, loot: 'urn', name: 'Burial Urn' }); } else container('chest', 'chest', x, z, .5, { cell: c, y: 0, lock: 2 }); }
+  const lamps = new Set(); for (const [i, j] of [[6, 1], [11, 2], [8, 4], [3, 7], [14, 7], [8, 10], [8, 17], [12, 19], [18, 18], [18, 10], [20, 7]]) if (floor(i, j)) { const x = px(i), z = pz(j); lamps.add(i + ',' + j); if (!torch(gb, x + 1.7, z - 1.7)) { gb.box(.12, .5, .12, { p: [x + 1.7, 2.2, z - 1.7], col: DARKW }); gb.ico(.14, 0, { p: [x + 1.7, 2.55, z - 1.7], col: 0xffb040, glow: 1 }); } c.fires.push({ x: x + 1.6, y: 2.5, z: z - 1.6 }); }
+  for (const [i, j, loot] of [[12, 1, 'urn'], [5, 2, 'urn'], [15, 6, 'urn'], [2, 8, 'chest'], [9, 19, 'urn'], [17, 13, 'urn'], [19, 12, 'urn']]) if (floor(i, j)) { const x = px(i) + 1.2, z = pz(j) - 1.2; if (loot === 'urn') { lamps.add(i + ',' + j); fur(c, g => put(g, 'd_urn') || g.lathe([[0, 0], [.2, 0], [.34, .35], [.26, .7], [.14, .78], [.2, .86], [0, .86]], 8, { col: [0x6a5a4a, 0xa8947a] }), x, z, 0, .35); c.objs.push({ kind: 'container', x, y: 0, z, r: 1.6, cid: `cat_urn_${i}_${j}`, loot: 'urn', name: 'Burial Urn' }); } else container('chest', 'chest', x, z, .5, { cell: c, y: 0, lock: 2 }); }
   c.mobs.push({ mob: 'risen', x: px(8), z: pz(4) }, { mob: 'skeleton', x: px(8), z: pz(10) }, { mob: 'skeleton', x: px(13), z: pz(19) }, { mob: 'risen', x: px(18), z: pz(17) }, { mob: 'spider', x: px(10), z: pz(2) }, { mob: 'spider', x: px(11), z: pz(1) });
+  under(c, gb, rows, cols, (i, j) => floor(i, j) ? CAT[j][i] : '#', px, pz, 'dead', [0x5a5e6e, 0xa2a7b8], 4.4, lamps);
   c.group.add(gb.mesh(M.worldIn)); c.gb = null; for (const o of c.loose || []) { o.mesh = itemMesh(o.item); o.mesh.position.set(o.x, o.y, o.z); c.group.add(o.mesh); }
   return c;
 }
@@ -896,10 +908,10 @@ function buildPlot() {
 export const EXTRA = [];
 export const PH = { building: (...a) => building(...a), brk: (...a) => brk(...a), stat: (...a) => stat(...a), container: (...a) => container(...a), placeItem: (...a) => placeItem(...a), lamp: (...a) => lamp(...a), pot: (...a) => pot(...a), later: (...a) => later(...a), laterGB: (...a) => laterGB(...a), get P() { return P; }, get TILE() { return TILE; }, DARKW, WOOD, STONE, flat: k => flat(k), yOf: (x, z) => yOf(x, z), GB, get M() { return M; }, shade: (...a) => shade(...a) };
 export function buildPlaces(vale) {
-  cell = vale; cell.gb = new GB(); cell.spots = {}; cell.lamps = []; cell.fires = []; cell.emit = []; cell.plat = []; cell.graves = [];
+  cell = vale; cell.gb = new GB(); const street = cell.gb.street = new Street(); cell.spots = {}; cell.lamps = []; cell.fires = []; cell.emit = []; cell.plat = []; cell.graves = [];
   buildHalwick(); buildHollin(); buildCountry(); buildPlot(); for (const f of EXTRA) f(cell);
   lanes(flat,paintGround);districts(building);forgeCourt(cell.gb);
-  cell.group.add(cell.gb.mesh(M.world)); cell.gb = null;
+  cell.group.add(cell.gb.mesh(M.world)); cell.gb = null; street.raise(cell, M.world);
   // lamp flames: small always-lit meshes that game.js shows or hides
   const fg = new THREE.IcosahedronGeometry(.15, 0), fm = toonMat({ vc: false, tint: 0xffdc7a, band: -1, soft: .01, lit: 1 }); for (const l of cell.lamps) { l.flame = new THREE.Mesh(fg, fm); l.flame.position.set(l.x, l.y, l.z); l.flame.visible = false; cell.group.add(l.flame); }
   for (const o of cell.loose || []) { o.mesh = itemMesh(o.item); o.mesh.position.set(o.x, o.y, o.z); o.mesh.rotation.y = o.ry; cell.group.add(o.mesh); }      // things lying about outdoors
