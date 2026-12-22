@@ -34,7 +34,7 @@
    "expect": "A1.before && A1.shut0 && A1.s1 === 10 && A1.letter === 1 && A1.open === 1 && A1.gateOff && A1.gone && A1.s2 === 10"
   },
   {
-   "js": "(async () => { await H.go('rose', 12); T.btn('Your brother sent me'); H.bye(); const s3a = QS('salt3'); await H.go('brina', 12); T.btn('A man from the Vale'); H.bye(); const s3b = QS('salt3'); H.setH(22); wf.Gm.enterCell('vale', { x: -386, z: -992, yaw: Math.PI }); wf.step(20); CALM(); for (let i = 0; i < 30; i++) wf.step(15); const sc = wf.X.saltTest.scene(); const rs = wf.X.saltTest.raiders(); const n = rs.length; const p = wf.G.player; wf.G.camYaw = 0; wf.G.camPitch = .25; wf.G.camDist = 10; wf.step(3); wf.Gm.render(); const s3c = QS('salt3'); for (const m of rs) { m.dead = true; m.hp = 0; } wf.step(10); window.A2 = { s3a, s3b, step: sc && sc.step, n, s3c, s3d: QS('salt3'), barks: H.barks().join(' | ').slice(0, 200) }; return { ...A2, errs: T.errs() }; })()",
+   "js": "(async () => { await H.go('rose', 12); T.btn('Dapple sent me'); H.bye(); const s3a = QS('salt3'); await H.go('brina', 12); T.btn('A man from the Vale'); H.bye(); const s3b = QS('salt3'); H.setH(22); wf.Gm.enterCell('vale', { x: -386, z: -992, yaw: Math.PI }); wf.step(20); CALM(); for (let i = 0; i < 30; i++) wf.step(15); const sc = wf.X.saltTest.scene(); const rs = wf.X.saltTest.raiders(); const n = rs.length; const p = wf.G.player; wf.G.camYaw = 0; wf.G.camPitch = .25; wf.G.camDist = 10; wf.step(3); wf.Gm.render(); const s3c = QS('salt3'); for (const m of rs.slice()) wf.C.kill(m, p); wf.step(10); window.A2 = { s3a, s3b, step: sc && sc.step, n, s3c, s3d: QS('salt3'), barks: H.barks().join(' | ').slice(0, 200) }; return { ...A2, errs: T.errs() }; })()",
    "wait": 300,
    "shot": "t109_gullsend.png"
   },

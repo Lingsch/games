@@ -8,6 +8,7 @@
 //   east1 to east11: the Floor That Hums; the Ash Circle; Rock and Ruin; the Last Ember; Deepforge's Chain; the Ember
 //   Lord; the Burning Mere; the Titan's Stair; Pick a Side; the Ending of the War; Home Through the Ash.
 //   If the east falls (thirty days away): the Titan eats the Hydra, grows its heads, and starts walking.
+import { great } from './propart.js';
 import { G, S, X, on, dayOf, hourOf, TAU, hash2 } from './core.js';
 import * as R from './rules.js';
 import * as Gm from './game.js';
@@ -34,40 +35,43 @@ function build(cell) {
   const S4 = (x, z) => yOf(x, z), sp = (k, x, z) => { cell.spots[k] = { x, z }; }, g = cell.gb, at = (x, z, yaw, fn, dy = 0) => { g.push(x, S4(x, z) + dy, z, yaw); fn(g); g.pop(); };
   const wsObj = (id, name, x, z) => { stat(P.waystone, x, z, 0, 1.3); cell.objs.push({ kind: 'waystone', x, y: S4(x, z), z, r: 2.6, name, id }); };
   const touch = (id, x, z, name, verb, act, o = {}) => { const ob = { kind: 'touch', id, x, y: S4(x, z), z, r: o.r || 2.4, name, verb, act }; cell.objs.push(ob); return ob; };
+  const big = (n, x, z, yaw, R, was, o = null, s = 1, file = 'east') => { g.push(x, S4(x, z), z, yaw, s); great(g, n, was, file, R, o); g.pop(); };      // a structure: its model from art/props/east.bin near by, the plain shape from afar
   const BAS = [0x2a2a30, 0x5a5a64], ROCK = [0x6a4a3a, 0xa07a5a];
   // the lava: a glowing skin over the low ground of every lava field (always lit: molten rock glows by day too)
   { const gm = new GB(); for (const L of LAVA) for (let z = L.z - L.r; z <= L.z + L.r; z += 4) for (let x = L.x - L.r; x <= L.x + L.r; x += 4) { if (lavaMask(x + 2, z + 2) < .6) continue; gm.plane(4.2, 4.2, { p: [x + 2, .85 + Math.sin(x * .3 + z * .2) * .05, z + 2], r: [-Math.PI / 2, 0, 0], col: (Math.sin(x * .07 + Math.cos(z * .05) * 2) + Math.sin(z * .09 + x * .02)) > .4 ? 0xffc040 : hash2(x, z, 2) < .5 ? 0xff7a1a : 0xff9428, glow: 2 }); }
     cell.group.add(gm.mesh(M.world)); for (const L of LAVA) for (let i = 0; i < 4; i++) cell.fires.push({ x: L.x + Math.cos(i * 1.6) * L.r * .5, y: 2, z: L.z + Math.sin(i * 1.6) * L.r * .5, c: [1, .5, .2] }); }
   // the Ash Circle: where Harron's trap drops you, and (once lit) the way home
-  { const f = flat('ashcircle'), x0 = f.x, z0 = f.z; at(x0, z0, 0, g2 => { g2.cyl(5, 5, .2, 24, { p: [0, .1, 0], col: BAS }); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; g2.box(.6, 2.6, .6, { p: [Math.cos(a) * 5, 1.3, Math.sin(a) * 5], col: BAS, tile: TILE.stone, uvS: .4 }); } g2.torus(3.4, .08, 4, 32, { p: [0, .25, 0], r: [Math.PI / 2, 0, 0], col: 0x7affc8, glow: .6 }); });
+  { const f = flat('ashcircle'), x0 = f.x, z0 = f.z; cell.plat.push({ x: x0, z: z0, r: 5, y: S4(x0, z0) + .21 }); big('e_circle', x0, z0, 0, 90, g2 => { g2.cyl(5, 5, .2, 24, { p: [0, .1, 0], col: BAS }); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; g2.box(.6, 2.6, .6, { p: [Math.cos(a) * 5, 1.3, Math.sin(a) * 5], col: BAS, tile: TILE.stone, uvS: .4 }); } g2.torus(3.4, .08, 4, 32, { p: [0, .25, 0], r: [Math.PI / 2, 0, 0], col: 0x7affc8, glow: .6 }); });
     touch('ashcircle', x0, z0, 'The Ash Circle', 'Step in', () => X.ashCircle?.(), { r: 3 }); wsObj('ashcircle', 'Ash Circle Waystone', x0 + 7, z0 + 6); sp('ashcircle', x0, z0 + 8); }
   // Cragholm: the rock-folk, in round stone houses half sunk in the ash
   { const f = flat('cragholm'), cx = f.x, cz = f.z;
     // Rock homes are registered alongside the new outer district.
-    at(cx, cz, 0, g2 => { g2.cyl(3, 3.6, 1.2, 12, { p: [0, .6, 0], col: BAS }); g2.ico(1.3, 1, { p: [0, 2.2, 0], col: 0xff8a30, glow: 1 }); }); cell.col.add({ x: cx, z: cz, r: 3.4 }); cell.fires.push({ x: cx, y: 2.5, z: cz, c: [1, .6, .3] });
+    big('e_heart', cx, cz, 0, 100, g2 => { g2.cyl(3, 3.6, 1.2, 12, { p: [0, .6, 0], col: BAS }); g2.ico(1.3, 1, { p: [0, 2.2, 0], col: 0xff8a30, glow: 1 }); }); cell.col.add({ x: cx, z: cz, r: 3.4 }); cell.fires.push({ x: cx, y: 2.5, z: cz, c: [1, .6, .3] });
     building('cmine', 'The Rock-Mouth', cx - 30, cz - 14, Math.PI / 2, { style: 'stone', wall: 0x7a5a48, roof: 0x3a2a26, w: 8, d: 7, owner: 'gorrum', lock: 0 });
     wsObj('cragholm', 'Cragholm Waystone', cx + 5, cz + 6); sp('cragholm', cx, cz + 8); }
   // Last Ember: the human survivors, behind a wall of carts
-  { const f = flat('lastember'), x0 = f.x, z0 = f.z; for (let i = 0; i < 10; i++) { const a = i / 10 * TAU; if (i === 2) continue; at(x0 + Math.cos(a) * 15, z0 + Math.sin(a) * 15, a + Math.PI / 2, g2 => { if(i%3!==1) {
+  { const f = flat('lastember'), x0 = f.x, z0 = f.z; for (let i = 0; i < 10; i++) { const a = i / 10 * TAU; if (i === 2) continue; const CLO = i%3?0xc58a43:0x9a5341; big(i%3!==1 ? 'e_wagon' : 'e_wagon2', x0 + Math.cos(a) * 15, z0 + Math.sin(a) * 15, Math.PI / 2 - a, 60, g2 => { if(i%3!==1) {
       for(const side of [-1,1]) g2.box(.11,1.05,.12,{p:[side*1.3,2,0],col:DARKW});
-      g2.box(3.2,.16,1.9,{p:[0,2.5,0],r:[.12,0,0],col:i%3?0xc58a43:0x9a5341});
+      g2.box(3.2,.16,1.9,{p:[0,2.5,0],r:[.12,0,0],col:CLO});
     }
-    g2.box(3, 1.2, 1.6, { p: [0, 1, 0], col: [0x4a3a2a, 0x7a5a3a], tile: TILE.planks, uvS: .5 }); for (const s of [-1, 1]) g2.cyl(.5, .5, .2, 10, { p: [s * 1.2, .5, .85], r: [Math.PI / 2, 0, 0], col: 0x2a2a2a }); }); cell.col.add({ x: x0 + Math.cos(a) * 15, z: z0 + Math.sin(a) * 15, r: 1.6 }); }
+    g2.box(3, 1.2, 1.6, { p: [0, 1, 0], col: [0x4a3a2a, 0x7a5a3a], tile: TILE.planks, uvS: .5 }); for (const s of [-1, 1]) g2.cyl(.5, .5, .2, 10, { p: [s * 1.2, .5, .85], r: [Math.PI / 2, 0, 0], col: 0x2a2a2a }); }, i%3!==1 ? { t: [CLO] } : null); cell.col.add({ x: x0 + Math.cos(a) * 15, z: z0 + Math.sin(a) * 15, r: 1.6 }); }
     stat(P.campfire, x0, z0, 0, .6); cell.fires.push({ x: x0, y: f.y + .5, z: z0 }); for (const [dx, dz] of [[-6, -5], [6, -5], [-6, 6], [6, 6]]) stat(g2 => P.tent(g2, 0x5a4a3a, 1), x0 + dx, z0 + dz, hash2(dx, dz, 2) * 3, 2);
     for (const [k, dx, dz] of [['crate', 3, -2], ['barrel', 4, -1], ['sack', -3, 2]]) container(k, k, x0 + dx, z0 + dz, 0, { owner: 'voss' }); sp('lastember', x0, z0 + 6); }
   // Deepforge: a dwarf door in the mountain, and a chain as thick as a house
-  { const f = flat('deepforge'), x0 = f.x, z0 = f.z; at(x0, z0 - 10, 0, g2 => { for(const d of [-1,1]) {
+  { const f = flat('deepforge'), x0 = f.x, z0 = f.z; big('e_door', x0, z0 - 10, 0, 160, g2 => { for(const d of [-1,1]) {
       g2.box(.55,6,.65,{p:[d*2.87,3,2.1],col:0x97572b});
       for(let j=0;j<3;j++) g2.box(1.9,.36,1.94,{p:[d*5,6.8+j*.87,2],col:0xda8742});
     }
     for(let j=0;j<3;j++) g2.box(5-j*1.6,.67,.62,{p:[0,7.1+j*.67,2.1],col:j===2?0xffae38:0x925530});
     g2.box(14, 10, 4, { p: [0, 5, 0], col: BAS, tile: TILE.stone, uvS: .4 }); g2.box(5, 6, .3, { p: [0, 3, 2.1], col: [0x6a4a2a, 0xa07a3a] }); g2.box(6.4, .8, .6, { p: [0, 6.4, 2.1], col: 0xd9a441 }); for (const s of [-1, 1]) g2.cyl(.8, .9, 9, 8, { p: [s * 5, 4.5, 2], col: BAS }); });
-    cell.col.add({ x: x0, z: z0 - 10, hw: 7, hd: 2, yaw: 0 }); for (let i = 0; i < 6; i++) at(x0 + 10 + i * .92, z0 - 4 + i * 2.43, 0, g2 => g2.torus(1.1, .35, 6, 12, { p: [0, 1.2, 0], r: [0, i % 2 ? Math.PI / 2 : 0, 0], col: [0x4a4a52, 0x8a8a92] }));
+    cell.col.add({ x: x0, z: z0 - 10, hw: 7, hd: 2, yaw: 0 }); for (const s of [-1, 1]) { cell.col.add({ x: x0 + s * 8.8, z: z0 - 10.2, r: 2.4 }); cell.col.add({ x: x0 + s * 3.55, z: z0 - 6.45, r: .8 }); }
+    // the chain lies out from the door, every other link on its edge
+    for (let i = 0; i < 6; i++) { const x = x0 + 10 + i * .92, z = z0 - 4 + i * 2.43; g.push(x, S4(x, z) + (i % 2 ? .95 : .42), z, .362, 1, Math.PI / 2); g.push(0, -1.7, 0, i % 2 ? Math.PI / 2 : 0); great(g, 'e_link', g2 => g2.torus(1.1, .35, 6, 12, { p: [0, 1.7, 0], s: [1, 1.35, 1], col: [0x4a4a52, 0x8a8a92] }), 'east', 70); g.pop(); g.pop(); }
     touch('forgedoor', x0, z0 - 7.6, 'The Door of Deepforge', 'Knock', () => X.forgeDoor?.()); sp('deepforge', x0, z0 + 4); }
   // the Burning Mere's shore, and the Titan's seat
-  { const f = flat('hydrashore'), x0 = f.x, z0 = f.z; for (let i = 0; i < 5; i++) at(x0 - 10 + i * 5, z0 - 8, i, g2 => g2.cone(.4, 2 + i % 3, 5, { p: [0, 1 + (i % 3) / 2, 0], col: BAS })); sp('hydrashore', x0, z0 + 4); }
-  { const f = flat('titanseat'), x0 = f.x, z0 = f.z; at(x0, z0 - 8, 0, g2 => { g2.box(10, 6, 4, { p: [0, 3, 0], col: BAS, tile: TILE.stone, uvS: .4 }); for (const s of [-1, 1]) g2.box(2, 9, 5, { p: [s * 5.5, 4.5, 1], col: BAS, tile: TILE.stone, uvS: .4 }); g2.box(8, 1, 6, { p: [0, 6.4, 2], col: 0x3a3a44 }); });
-    cell.col.add({ x: x0, z: z0 - 8, hw: 6.5, hd: 3, yaw: 0 }); touch('titanseat', x0, z0 - 3, 'The Titan\'s Seat', 'Look up', () => X.titanSeat?.(), { r: 4 });
+  { const f = flat('hydrashore'), x0 = f.x, z0 = f.z; for (let i = 0; i < 5; i++) big('n_spire', x0 - 10 + i * 5, z0 - 8, i, 60, g2 => g2.cone(1, 6.9, 5, { p: [0, 3.45, 0], col: BAS }), null, (2 + i % 3) / 6.9, null); sp('hydrashore', x0, z0 + 4); }
+  { const f = flat('titanseat'), x0 = f.x, z0 = f.z; big('e_seat', x0, z0 - 8, 0, 160, g2 => { g2.box(10, 6, 4, { p: [0, 3, 0], col: BAS, tile: TILE.stone, uvS: .4 }); for (const s of [-1, 1]) g2.box(2, 9, 5, { p: [s * 5.5, 4.5, 1], col: BAS, tile: TILE.stone, uvS: .4 }); g2.box(8, 1, 6, { p: [0, 6.4, 2], col: 0x3a3a44 }); });
+    cell.col.add({ x: x0, z: z0 - 7, hw: 6.6, hd: 3.9, yaw: 0 }); touch('titanseat', x0, z0 - 3, 'The Titan\'s Seat', 'Look up', () => X.titanSeat?.(), { r: 4 });
     touch('heartdoor', x0 + 9, z0 + 2, 'A Crack in the Mountain', 'Go down', () => X.heartDoor?.()); sp('titanseat', x0, z0 + 6); }
 }
 EXTRA.push(build);

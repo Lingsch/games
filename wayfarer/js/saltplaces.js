@@ -1,3 +1,4 @@
+import { great } from './propart.js';
 import { dressHarbour, fountain, booth } from './harbour.js';
 // Wayfarer: the north. The North Gate in the pass (shut until the Warden opens it), and beyond it Saltmarrow's land:
 // the walled port city on its harbour, Gullsend's beach, Bramblemoor's farm, Cragwick on the cliffs, the Gullwatch
@@ -41,9 +42,9 @@ function build(cell) {
   const atG = (g, x, z, yaw, s, fn, dy = 0) => { g.push(x, S4(x, z) + dy, z, yaw, s); fn(g); g.pop(); };
   // ---------- the North Gate ----------
   { const gx = GATE.x, gz = GATE.z, y0 = S4(gx, gz), g = cell.gb;
-    g.push(gx, y0 - .3, gz, 0); for (const s of [-1, 1]) { g.cyl(2.6, 3.0, 11, 10, { p: [s * 7, 5.5, 0], col: [0x8a8f9c, 0xc2c7d2], tile: TILE.stone, uvS: .4 }); g.cone(3.4, 3.6, 10, { p: [s * 7, 12.8, 0], col: [0x2f4f9a, 0x4a78d0], tile: TILE.shingle, uvS: .5 });
-      g.box(16, 9, 2.4, { p: [s * 17, 4.5, 0], col: [0x8a8f9c, 0xc2c7d2], tile: TILE.stone, uvS: .4 }); for (let k = 0; k < 5; k++) g.box(1.4, .9, .7, { p: [s * (10 + k * 3.2), 9.4, 1], col: 0xc2c7d2 }); }
-    g.box(11, 3, 2.6, { p: [0, 8.5, 0], col: [0x8a8f9c, 0xc2c7d2], tile: TILE.stone, uvS: .4 }); g.box(2.2, 3.2, .1, { p: [0, 7.4, 1.35], col: [0x2f4f9a, 0x4a78d0], tile: TILE.cloth, uvS: 1, sway: .05 }); g.ico(.4, 0, { p: [0, 7.8, 1.42], col: 0xffcf40, glow: 1 }); g.pop();
+    g.push(gx, y0 - .3, gz, 0); for (const s of [-1, 1]) { g.push(s * 7, 0, 0, s > 0 ? 0 : Math.PI, [1.06, 1.22, 1.06]); great(g, 'wl_tower', g => { g.cyl(2.45, 2.83, 9, 10, { p: [0, 4.5, 0], col: [0x8a8f9c, 0xc2c7d2], tile: TILE.stone, uvS: .4 }); g.cone(3.2, 2.95, 10, { p: [0, 10.5, 0], col: [0x2f4f9a, 0x4a78d0], tile: TILE.shingle, uvS: .5 }); }, null, 130, { t: [0xc2c7d2, 0x4a78d0] }); g.pop();
+      for (const k of [13, 21]) { g.push(s * k, 0, 0, k > 13 ? Math.PI : 0, [.837, 1.42, 1.35]); great(g, 'wl_wall', g => { g.box(9.56, 6.3, 1.78, { p: [0, 3.15, 0], col: [0x8a8f9c, 0xc2c7d2], tile: TILE.stone, uvS: .4 }); for (let i = 0; i < 5; i++) g.box(1.1, .7, .4, { p: [-3.8 + i * 1.9, 6.6, .8], col: 0xc2c7d2 }); }, null, 110, { t: [0xc2c7d2] }); g.pop(); } }
+    g.push(0, 0, 0, 0, [1.45, 1.38, 1.42]); great(g, 'wl_lintel', g => g.box(7.6, 2.2, 1.83, { p: [0, 6.15, 0], col: [0x8a8f9c, 0xc2c7d2], tile: TILE.stone, uvS: .4 }), null, 130, { t: [0xc2c7d2] }); great(g, 'wl_crest', g => { for (let i = 0; i < 4; i++) for (const z of [-.94, .94]) g.box(1, .75, .42, { p: [-2.7 + i * 1.8, 7.9, z], col: 0xc2c7d2 }); }, null, 130, { t: [0xc2c7d2] }); g.pop(); g.box(2.2, 3.2, .1, { p: [0, 7.4, 1.35], col: [0x2f4f9a, 0x4a78d0], tile: TILE.cloth, uvS: 1, sway: .05 }); g.ico(.4, 0, { p: [0, 7.8, 1.42], col: 0xffcf40, glow: 1 }); g.pop();
     for (const s of [-1, 1]) cell.col.add({ x: gx + s * 7, z: gz, r: 3 }), cell.col.add({ x: gx + s * 17, z: gz, hw: 8, hd: 1.3, yaw: 0 });
     const pg = new GB(); pg.push(gx, y0 - .3, gz, 0); for (let i = 0; i < 6; i++) pg.box(.22, 7, .22, { p: [-4.4 + i * 1.76, 3.5, 0], col: 0x3a3a44 }); for (let j = 0; j < 4; j++) pg.box(10.2, .22, .22, { p: [0, 1 + j * 1.8, 0], col: 0x3a3a44 }); pg.pop();
     const bars = pg.mesh(M.world); cell.group.add(bars); const col = cell.col.add({ x: gx, z: gz, hw: 5.2, hd: .5, yaw: 0 });
@@ -54,11 +55,11 @@ function build(cell) {
   const cx = SALT.x, cz = SALT.z, y0 = flat('salt').y; NOGRASS.push([cx, cz, 60], [-90, -1028, 22], [90, -1028, 22]);
   { const R = SALT.R, wg = new GB(), N = 36;
     for (let i = 0; i < N; i++) { if (i === 0 || i === 9 || i === 27 || (i >= 13 && i <= 23)) continue; const a = i / N * TAU, x = cx + Math.sin(a) * R, z = cz + Math.cos(a) * R, L = 2 * R * Math.tan(Math.PI / N) + .3;
-      wg.push(x, yOf(x, z) - 1.2, z, a); wg.box(L, 7.3, 1.8, { p: [0, 3.25, 0], col: [0xa8b0bc, 0xe4e8ee], tile: TILE.stone, uvS: .4 }); wg.box(L + .1, .3, 2.2, { p: [0, 6.6, 0], col: 0xc8ced8 }); for (let k = 0; k < 4; k++) wg.box(L / 8, .7, .5, { p: [-L / 2 + L / 8 + k * L / 4, 7.1, .85], col: 0xd2d8e2 }); wg.pop();
+      { const g = cell.gb; g.push(x, yOf(x, z) - 1.2, z, a, [1.02, 1.08, 1.08]); great(g, 'wl_wall', g => { g.box(9.56, 6.76, 1.67, { p: [0, 3.0, 0], col: [0xa8b0bc, 0xe4e8ee], tile: TILE.stone, uvS: .4 }); g.box(9.66, .28, 2.04, { p: [0, 6.1, 0], col: 0xc8ced8 }); for (let k = 0; k < 4; k++) g.box(1.2, .65, .46, { p: [-3.59 + k * 2.39, 6.57, .79], col: 0xd2d8e2 }); }, null, 90, { t: [0xe4e8ee] }); g.pop(); }
       cell.col.add({ x, z, hw: L / 2, hd: 1, yaw: a }); }
     for (const [i, ry] of [[0, Math.PI], [9, -Math.PI / 2], [27, Math.PI / 2]]) { const a = i / N * TAU, gx = cx + Math.sin(a) * R, gz = cz + Math.cos(a) * R; wg.push(gx, yOf(gx, gz) - .4, gz, ry);
-      for (const s of [-1, 1]) { wg.cyl(2.4, 2.8, 9.5, 10, { p: [s * 5.4, 4.75, 0], col: [0xa8b0bc, 0xe4e8ee], tile: TILE.stone, uvS: .4 }); wg.cone(3.2, 3.4, 10, { p: [s * 5.4, 11.2, 0], col: [0x1f4f7a, 0x3a7ab0], tile: TILE.shingle, uvS: .5 }); }
-      wg.box(7, 2.2, 1.8, { p: [0, 6.6, 0], col: [0xa8b0bc, 0xe4e8ee], tile: TILE.stone, uvS: .4 }); wg.box(1.6, 2.6, .08, { p: [0, 5.8, -1.0], col: [0x1f4f7a, 0x3a7ab0], tile: TILE.cloth, uvS: 1, sway: .05 }); wg.ico(.3, 0, { p: [0, 6.1, -1.06], col: 0xf4f0e8, glow: 1 }); wg.pop();
+      { const g = cell.gb; g.push(gx, yOf(gx, gz) - .4, gz, ry); for (const s of [-1, 1]) { g.push(s * 5.4, 0, 0, 0, [.98, 1.055, .98]); great(g, 'wl_tower', g => { g.cyl(2.45, 2.86, 9, 10, { p: [0, 4.5, 0], col: [0xa8b0bc, 0xe4e8ee], tile: TILE.stone, uvS: .4 }); g.cone(3.27, 3.2, 10, { p: [0, 10.6, 0], col: [0x1f4f7a, 0x3a7ab0], tile: TILE.shingle, uvS: .5 }); }, null, 110, { t: [0xe4e8ee, 0x3a7ab0] }); g.pop(); }
+        g.push(0, .3, 0); great(g, 'wl_lintel', g => g.box(7, 2.2, 1.8, { p: [0, 6.3, 0], col: [0xa8b0bc, 0xe4e8ee], tile: TILE.stone, uvS: .4 }), null, 110, { t: [0xe4e8ee] }); great(g, 'wl_crest', g => { for (let i = 0; i < 4; i++) for (const z of [-.94, .94]) g.box(1, .75, .42, { p: [-2.7 + i * 1.8, 7.9, z], col: 0xd2d8e2 }); }, null, 110, { t: [0xe4e8ee] }); g.pop(); g.pop(); } wg.box(1.6, 2.6, .08, { p: [0, 5.8, -1.0], col: [0x1f4f7a, 0x3a7ab0], tile: TILE.cloth, uvS: 1, sway: .05 }); wg.ico(.3, 0, { p: [0, 6.1, -1.06], col: 0xf4f0e8, glow: 1 }); wg.pop();
       for (const s of [-1, 1]) cell.col.add({ x: gx + Math.cos(ry) * s * 5.4, z: gz - Math.sin(ry) * s * 5.4, r: 2.7 }); }
     // the terraces: two broad flights of pale steps right across the town, with lamps at the ends and planters between
     for (const [z0, dy] of TERR) { const hw = Math.sqrt(Math.max(0, 50 * 50 - (z0 + 2.5 - cz) ** 2)) - 1, yb = yOf(cx, z0 - 1), n = 5; for (let i = 0; i < n; i++) wg.box(hw * 2, dy / n + .08, 5 / n + .06, { p: [cx, yb + (i + .5) * dy / n - .02, z0 + (i + .5) * 5 / n], col: i % 2 ? [0xb8bec8, 0xe4e8ee] : [0xa8aeba, 0xd8dce4], tile: TILE.stone, uvS: .35 });
@@ -95,7 +96,7 @@ function build(cell) {
     stat(fountain, cx + 6, cz + 4, 0, 1.3); cell.objs.push({ kind: 'well', x: cx + 6, y: y0, z: cz + 4, r: 2.4, name: 'The Fountain' });
     display('fishmongers',g => booth(g, 0x203954), cx - 10, cz - 12, .4, { hw: 1.4, hd: .7 }); display('orchard',g => booth(g, 0xd9a441), cx + 11, cz - 13, -.5, { hw: 1.4, hd: .7 }); display('spices',g => booth(g, 0xd04a3a), cx + 12, cz + 12, 2.6, { hw: 1.4, hd: .7 });
     display('notices',P.board, cx + 8, cz - 20, 0, { hw: 1, hd: .2 }); cell.objs.push({ kind: 'board', x: cx + 8, y: y0, z: cz - 19.2, r: 2.2, name: 'Admiralty Notices' });
-    for (const [x, z] of [[-14, 16], [14, 16], [-14, -18], [14, -18], [0, 44], [-44, 0], [44, 0], [-20, -52], [20, -52], [0, -52]]) { const lx = cx + x, lz = cz + z; lamp(lx, lz, Math.atan2(-x, -z)); }
+    for (const [x, z] of [[-14, 16], [14, 16], [-14, -18], [14, -18], [3.6, 44], [-44, 3.6], [44, 3.6], [-20, -52], [20, -52], [-3.6, -52]]) { const lx = cx + x, lz = cz + z; lamp(lx, lz, Math.atan2(-x, -z)); }
     for (const [k, x, z] of [['barrel', -20, -50], ['barrel', -21, -49], ['crate', -24, -50], ['crate', 22, -50], ['barrel', 25, -49], ['sack', 26, -51], ['crate', -8, -51]]) container(k, k, cx + x, cz + z, hash2(x, z, 3) * 3, { owner: 'admiral' });
     for (const [x, z, big] of [[-8, 8], [9, -6, 1], [-26, 30], [26, 30, 1], [-18, -24]]) pot(cell, cx + x, cz + z, { big, owner: 'town' });
     spot('saltquay', cx, cz - 56); spot('saltsquare', cx, cz); }

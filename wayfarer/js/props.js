@@ -3,7 +3,7 @@
 // and art/props/deep.bin, which follows while you play. put() draws one into the builder of whatever is being built, so a prop is
 // part of its room or its street like everything else. Where a file has not come, put() says no and the old shapes are drawn.
 import { unzip, openPacked } from './packed.js';
-const V = 3, files = {}, at = new Map(), flat = new Map(), asked = {};
+const V = 4, files = {}, at = new Map(), flat = new Map(), asked = {};
 export const loadProps = (name = 'props') => asked[name] || (asked[name] = fetch(new URL(`../art/props/${name}.bin?v=${V}`, import.meta.url)).then(r => { if (!r.ok) throw Error('props ' + r.status); return r.arrayBuffer(); }).then(unzip).then(b => {
   const n = b[0] | b[1] << 8 | b[2] << 16 | b[3] << 24, T = JSON.parse(new TextDecoder().decode(b.subarray(4, 4 + n))); files[name] = b.subarray(4 + n); for (const k in T) at.set(k, [name, ...T[k]]); return true; }).catch(e => { console.warn('props:', name, e.message); return false; }));
 export const hasProp = k => at.has(k) && !off.on;

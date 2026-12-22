@@ -17,7 +17,7 @@ import { KITS, KITLAND } from './kits.js';
 import { ITEMS, SPELLS } from './data.js';
 import { weaponMesh, shieldMesh } from './chars.js';
 import { buildBeast } from './creatures.js';
-import { dressP, propMesh, Street, modelled } from './propart.js';
+import { dressP, propMesh, Street, modelled, great } from './propart.js';
 import { dressGrid, stand, torch, put } from './dungeonart.js';
 
 const STONE = [0x8f94a2, 0xc2c7d2], WOOD = [0x6c4629, 0x9a6a3c], DARKW = [0x4e3220, 0x74502e];
@@ -261,12 +261,12 @@ const TOWN = [ // key, name, x, z, yaw, opts
 function buildHalwick() {
   const R = 47, wallGB = new GB(), y0 = flat('halwick').y;
   const N = 32; for (let i = 0; i < N; i++) { const a = i / N * TAU; if (i % 8 === 0) continue;      // gaps at N, E, S, W
-    const x = Math.sin(a) * R, z = Math.cos(a) * R, L = 2 * R * Math.tan(Math.PI / N) + .3; wallGB.push(x, y0 - .4, z, a);
-    wallGB.box(L, 6, 1.7, { p: [0, 3, 0], col: [0x989daa, 0xcfd3dd], tile: TILE.stone, uvS: .4 }); wallGB.box(L + .1, .3, 2.1, { p: [0, 6.1, 0], col: 0xb4b9c6 }); for (let k = 0; k < 4; k++) wallGB.box(L / 8, .7, .5, { p: [-L / 2 + L / 8 + k * L / 4, 6.6, .8], col: 0xc2c7d2 });
-    wallGB.pop(); cell.col.add({ x, z, hw: L / 2, hd: .95, yaw: a }); }
+    const x = Math.sin(a) * R, z = Math.cos(a) * R, L = 2 * R * Math.tan(Math.PI / N) + .3; cell.gb.push(x, y0 - .4, z, a);
+    great(cell.gb, 'wl_wall', g => { g.box(L, 6, 1.7, { p: [0, 3, 0], col: [0x989daa, 0xcfd3dd], tile: TILE.stone, uvS: .4 }); g.box(L + .1, .3, 2.1, { p: [0, 6.1, 0], col: 0xb4b9c6 }); for (let k = 0; k < 4; k++) g.box(L / 8, .7, .5, { p: [-L / 2 + L / 8 + k * L / 4, 6.6, .8], col: 0xc2c7d2 }); }, null, 90, { t: [0xcfd3dd] });
+    cell.gb.pop(); cell.col.add({ x, z, hw: L / 2, hd: .95, yaw: a }); }
   for (const [gx, gz, ry] of [[0, -R, 0], [R, 0, -Math.PI / 2], [0, R, Math.PI], [-R, 0, Math.PI / 2]]) { wallGB.push(gx, y0 - .4, gz, ry);
-    for (const s of [-1, 1]) { wallGB.cyl(2.5, 2.9, 9, 10, { p: [s * 5.6, 4.5, 0], col: [0x989daa, 0xd4d8e2], tile: TILE.stone, uvS: .4 }); wallGB.cone(3.3, 3.4, 10, { p: [s * 5.6, 10.7, 0], col: gz<0?0x295575:gx>0?0x427354:gz>0?0xba4631:0x91552b, tile: TILE.shingle, uvS: .5 }); wallGB.box(.9, 1.1, .1, { p: [s * 5.6, 6.6, -2.7], col: 0xfff0b0, glow: 1 }); cell.col.add({ x: gx + Math.cos(ry) * s * 5.6, z: gz - Math.sin(ry) * s * 5.6, r: 2.8 }); }
-    wallGB.box(7, 2.2, 1.8, { p: [0, 6.3, 0], col: [0x989daa, 0xcfd3dd], tile: TILE.stone, uvS: .4 }); wallGB.box(7, .5, 2.2, { p: [0, 7.6, 0], col: 0xb4b9c6 }); wallGB.box(1.6, 2.6, .08, { p: [0, 5.6, -1.0], col: [0x2f4f9a, 0x4a78d0], tile: TILE.cloth, uvS: 1, sway: .05 }); wallGB.ico(.3, 0, { p: [0, 5.9, -1.06], col: 0xffcf40, s: [1, 1, .2] });
+    for (const s of [-1, 1]) { { const roof = gz<0?0x295575:gx>0?0x427354:gz>0?0xba4631:0x91552b, g0 = cell.gb; g0.push(gx + Math.cos(ry) * s * 5.6, y0 - .4, gz - Math.sin(ry) * s * 5.6, ry); great(g0, 'wl_tower', g => { g.cyl(2.5, 2.9, 9, 10, { p: [0, 4.5, 0], col: [0x989daa, 0xd4d8e2], tile: TILE.stone, uvS: .4 }); g.cone(3.3, 3.4, 10, { p: [0, 10.7, 0], col: roof, tile: TILE.shingle, uvS: .5 }); }, null, 110, { t: [0xd4d8e2, shade(roof, 1.25)] }); g0.pop(); } wallGB.box(.13, .98, .02, { p: [s * 5.6, 2.6, -2.77], col: 0xfff0b0, glow: 1 }); cell.col.add({ x: gx + Math.cos(ry) * s * 5.6, z: gz - Math.sin(ry) * s * 5.6, r: 2.8 }); }
+    cell.gb.push(gx, y0 - .4, gz, ry); great(cell.gb, 'wl_lintel', g => { g.box(7, 2.2, 1.8, { p: [0, 6.3, 0], col: [0x989daa, 0xcfd3dd], tile: TILE.stone, uvS: .4 }); g.box(7, .5, 2.2, { p: [0, 7.6, 0], col: 0xb4b9c6 }); }, null, 110, { t: [0xcfd3dd] }); cell.gb.pop(); wallGB.box(1.6, 2.6, .08, { p: [0, 5.6, -1.0], col: [0x2f4f9a, 0x4a78d0], tile: TILE.cloth, uvS: 1, sway: .05 }); wallGB.ico(.3, 0, { p: [0, 5.9, -1.06], col: 0xffcf40, s: [1, 1, .2] });
     gate(wallGB,gz<0?0:gx>0?1:gz>0?2:3); wallGB.pop(); }
   cell.group.add(wallGB.mesh(M.world));
   for (const [key, name, x, z, yaw, o] of TOWN) building(key, name, x, z, yaw, o);
@@ -484,9 +484,15 @@ function buildCountry() {
         for (let i = 0; i < 5; i++) { const w = .45 + hash2(tr, i, 3) * .3, hh = .5 + hash2(i, tr, 4) * .35; gw.box(w, hh, .02, { p: [-1.7 + i * .85, 1.9 - hh / 2, 0], col: COLS[(i + tr + k.length) % COLS.length], sway: .6 }); }
         gw.pop(); for (const sx of [-2.2, 2.2]) cell.col.add({ x: x + Math.cos(ry) * sx, z: z - Math.sin(ry) * sx, r: .12, low: true }); clears.push({ x, z, r: 3.5 }); cell.spots['wash_' + k] = { x, z }; break; } } }
   for (const [x, z, ry, say] of [[-5, -150, 0, 'SOUTH, Halwick. EAST, the Old Graveyard. NORTH, the pass, which is shut.'], [-156, 26, 1, "EAST, Halwick. WEST, Little Hollin. SOUTH, Haskett's Mill."], [196, 6, 2, "WEST, Halwick. NORTH, Harron's Tower. EAST, the pass, which is shut. Somebody has added, with a knife: AND RAIDERS."], [6, 122, 0, 'NORTH, Halwick. SOUTH-WEST, Dunmere Dock. SOUTH, the pass, which is shut.'], [-218, 40, 2, 'LITTLE HOLLIN. EAST, Halwick. SOUTH-WEST, Granny Wenlow. WEST, the Varr, who do not hold with signs.'], [296, 36, 1, 'EAST, the pass, which is shut. The board that pointed south-west has been taken off with an axe.'], [-8, -232, 1, 'SOUTH, Halwick. NORTH, the pass, which is shut. NORTH-EAST: nothing. There is nothing up there. Go home.']]) { stat(P.signpost, x, z, ry, .15); cell.objs.push({ kind: 'touch', id: 'sign', verb: 'Read', x, y: hgt(x, z), z, r: 2.1, name: 'A Signpost', say }); }
-  for (const [x, z, ry, nm] of [[0, -384, 0, 'north, to the Blighted Wastes'], [384, 20, Math.PI / 2, 'east, to Saltmarrow and the coast'], [60, 384, Math.PI, 'south, to the Kilnlands'], [-384, 40, -Math.PI / 2, 'west, to the Ironbark Weald']]) { const gb = cell.gb, y = yOf(x, z); gb.push(x, y - .2, z, ry);
-    for (let k = -4; k <= 4; k++) { if (k === 0) continue; gb.cyl(.3, .36, 5 + (k & 1) * .5, 6, { p: [k * 1.0 + (k > 0 ? 1.2 : -1.2), 2.5, 0], col: WOOD, tile: TILE.bark, uvS: .6 }); gb.cone(.3, .8, 6, { p: [k * 1.0 + (k > 0 ? 1.2 : -1.2), 5.4 + (k & 1) * .5, 0], col: 0xb8824a }); }
-    gb.box(3.6, 3.6, .3, { p: [0, 1.8, 0], col: WOOD, tile: TILE.planks, uvS: .6 }); gb.box(3.8, .3, .4, { p: [0, 2.2, .1], col: 0x4a4a56 }); gb.pop(); cell.col.add({ x, z, hw: 9, hd: .6, yaw: ry }); cell.objs.push({ kind: 'sealed', x: x - Math.sin(ry) * -1.2, y, z: z - Math.cos(ry) * -1.2, r: 3.4, name: `The pass ${nm} (shut: Warden's orders)`, id: 'pass' + ry }); }
+  for (const [x, z, ry, nm] of [[0, -384, 0, 'north, to the Blighted Wastes'], [384, 20, -Math.PI / 2, 'east, to Saltmarrow and the coast'], [60, 384, Math.PI, 'south, to the Kilnlands'], [-384, 40, Math.PI / 2, 'west, to the Ironbark Weald']]) { const gb = cell.gb, y = yOf(x, z), c = Math.cos(ry), sn = Math.sin(ry); gb.push(x, y - .2, z, ry);      // its face, +z, looks into the Vale
+    great(gb, 'wl_pale', gb => { for (let k = -5; k <= 5; k++) { if (k === 0) continue; const h = k === 1 || k === -1 ? 5.5 : 5.1 - Math.abs(k) * .25; gb.cyl(.3, .34, h, 6, { p: [k * .67 + (k > 0 ? 1.5 : -1.5), h / 2, 0], col: WOOD, tile: TILE.bark, uvS: .6 }); gb.cone(.3, .8, 6, { p: [k * .67 + (k > 0 ? 1.5 : -1.5), h + .4, 0], col: 0xb8824a }); } gb.box(5.5, .3, .3, { p: [0, 5.3, 0], col: WOOD }); }, 'wild', 110);
+    const plain = gb => { gb.box(3.6, 3.85, .2, { p: [0, 1.95, 0], col: WOOD, tile: TILE.planks, uvS: .6 }); gb.box(3.96, .26, .2, { p: [0, 1.92, .3], col: 0x8a5e38 }); };
+    for (const s of [-1, 1]) cell.col.add({ x: x + s * 5.45 * c, z: z - s * 5.45 * sn, hw: 3.6, hd: .6, yaw: ry });
+    const shut = cell.col.add({ x, z, hw: 1.95, hd: .6, yaw: ry }), ob = { kind: 'sealed', x: x - sn * -1.2, y, z: z - c * -1.2, r: 3.4, name: `The pass ${nm} (shut: Warden's orders)`, id: 'pass' + ry }; cell.objs.push(ob);
+    // the northern one stands open once the Warden has opened the gate behind it (Build 16.41: it used to stay shut, and you had to squeeze round the end of it)
+    if (ry === 0) { const lf = new GB(); lf.push(1.82, 0, 0); if (!put(lf, 'wl_leaf')) plain(lf); lf.pop(); const leaf = lf.mesh(M.world), hang = new THREE.Group(); hang.add(leaf); hang.position.set(x - 1.82, y - .2, z); cell.group.add(hang); const s0 = cell.sync; cell.sync = () => { s0?.(); const open = !!S.world?.flags?.northOpen; hang.rotation.y = open ? 1.85 : 0; shut.off = open; ob.gone = open; }; }
+    else great(gb, 'wl_leaf', plain, null, 110);
+    gb.pop(); }
 }
 
 // ---------- insides ----------
@@ -907,7 +913,7 @@ function buildPlot() {
     [], [{ x: px, z: pz + 10.4, hw: 4.6, hd: .1, yaw: 0, low: true }, { x: px - 4.6, z: pz + 7, hw: .1, hd: 3.4, yaw: 0, low: true }, { x: px + 4.6, z: pz + 7, hw: .1, hd: 3.4, yaw: 0, low: true }]);
   const GK = ['sunwort', 'duskcap', 'hollin', 'tuskroot', 'sunwort', 'hollin'];
   for (let i = 0; i < 9; i++) addPlant(GK[i % GK.length], px - 3 + (i % 3) * 3, pz + 5.9 + Math.floor(i / 3) * 1.1, 'plotg' + i);
-  c.sync = () => syncUps(c);
+  { const s0 = c.sync; c.sync = () => { s0?.(); syncUps(c); }; }
 }
 // other modules (the north) build into the same map: they push a builder here and get the helpers below
 export const EXTRA = [];
@@ -920,7 +926,7 @@ export function buildPlaces(vale) {
   // lamp flames: small always-lit meshes that game.js shows or hides
   const fg = new THREE.IcosahedronGeometry(.15, 0), fm = toonMat({ vc: false, tint: 0xffdc7a, band: -1, soft: .01, lit: 1 }); for (const l of cell.lamps) { l.flame = new THREE.Mesh(fg, fm); l.flame.position.set(l.x, l.y, l.z); l.flame.visible = false; cell.group.add(l.flame); }
   for (const o of cell.loose || []) { o.mesh = itemMesh(o.item); o.mesh.position.set(o.x, o.y, o.z); o.mesh.rotation.y = o.ry; cell.group.add(o.mesh); }      // things lying about outdoors
-  const base = cell.hgt; cell.hgt = (x, z) => { let h = base(x, z); for (const p of cell.plat) if (Math.abs(x - p.x) < p.hw && Math.abs(z - p.z) < p.hd) h = Math.max(h, p.y); return h; };
+  const base = cell.hgt; cell.hgt = (x, z) => { let h = base(x, z); for (const p of cell.plat) if (p.r ? (x - p.x) * (x - p.x) + (z - p.z) * (z - p.z) < p.r * p.r : Math.abs(x - p.x) < p.hw && Math.abs(z - p.z) < p.hd) h = Math.max(h, p.y); return h; };      // a floor above the ground: a block, or a round one if it has r
 }
 
 // Furnished neighborhood rooms. No free loot, new merchants, beds for rent

@@ -14,7 +14,7 @@ import * as R from './rules.js';
 import { V } from './vfx.js';
 import { M } from './toon.js';
 import { GB, shade } from './geo.js';
-import { CGrid, env } from './world.js';
+import { CGrid, env, clears, NOGRASS } from './world.js';
 import { MOBS } from './data.js';
 import { EXTRA, wardRoom } from './places.js';
 import { Q } from './quests.js';
@@ -57,7 +57,7 @@ function sprout(g, kind) {
 import { regional, shelter, crown } from './regional.js';
 import {plans} from './streets.js';
 import { GROW, grow, house, piece, trim } from './farart.js';
-import { Street } from './propart.js';
+import { Street, great, put } from './propart.js';
 const rooms=['Counting House','Lodge','Exchange','Reading Room','House'];
 function streets(g,L,hgt){
   const path=paving(g,hgt);
@@ -319,8 +319,11 @@ X.farHome = dir => { const s = G.cells.vale?.spots[HOME[dir] || 'saltquay'] || {
 function wayCard() { const c = G.cell, found = Object.keys(FS().lands).filter(id => id !== c.id); let b = `<div class="rows"><div class="row" data-a="home"><span class="n">Home: the four lands<small>Back to the way on you left by</small></span></div>`; for (const id of found.slice(0, 14)) { const m = /^far_(\d+)_(\d+)$/.exec(id), L = F.landAt(seedOf(), +m[1], +m[2], sizeOf()); b += `<div class="row" data-a="go" data-id="${m[1]},${m[2]}"><span class="n">${esc(cap(L.name))}<small>${esc(L.town)} · ${FS().lands[id].done ? 'settled' : 'unsettled'}</small></span></div>`; } b += `<div class="row" data-a="x"><span class="n">Stay</span></div></div>`;
   const k = card({ title: 'Waystone', sub: 'Places you have stood', cls: 'sm', body: b }); bind(k, { home: () => { close(); X.farHome(c.far.dir === 'far' ? 'north' : c.far.dir); }, go: d => { close(); const [x, y] = d.id.split(',').map(Number); X.farGo(x, y); }, x: () => close() }); open(k, { name: 'farway' }); }
 export const farOpen = () => Object.keys(DONE).some(k => DONE[k]() || fallen(k)) || !!S.cheats?.used || !!FS().open;
-EXTRA.push(cell => { if (!cell.outdoor) return; for (const dir in HOME) { const s = cell.spots[HOME[dir]]; if (!s) continue; const x = s.x + 4, z = s.z + 9, y = cell.hgt(x, z); if (y < .4) continue; const g = new GB(); for (const sx of [-1.6, 1.6]) g.cyl(.3, .4, 4.6, 6, { p: [sx, 2.3, 0], col: [0x6a7080, 0xb0b8c8] }); g.box(4.2, .5, .7, { p: [0, 4.8, 0], col: [0x6a7080, 0xc0c8d8] }); g.ico(.3, 0, { p: [0, 5.5, 0], col: 0x7affc8, glow: 2 }); const m = g.mesh(M.world); m.position.set(x, y, z); cell.group.add(m);
+EXTRA.push(cell => { if (!cell.outdoor) return; for (const dir in HOME) { const s = cell.spots[HOME[dir]]; if (!s) continue; const x = s.x + 4, z = s.z + 9, y = cell.hgt(x, z); if (y < .4) continue; cell.gb.push(x, y, z); great(cell.gb, 'wl_wayon', g => { for (const sx of [-1.9, 1.9]) { g.cyl(.4, .6, 3.4, 6, { p: [sx, 1.7, 0], col: [0x6a7080, 0xb0b8c8] }); g.cyl(.22, .4, 2.6, 6, { p: [sx * .74, 4.5, 0], r: [0, 0, sx > 0 ? .42 : -.42], col: [0x6a7080, 0xb0b8c8] }); } g.cyl(3.2, 3.2, .12, 16, { p: [0, .06, 0], col: 0xb0b8c8 }); g.ico(.4, 0, { p: [0, 6.1, 0], col: 0x7affc8, glow: 2 }); }, 'wild', 120); cell.gb.pop(); for (const s of [-1, 1]) cell.col.add({ x: x + s * 2.0, z, r: .7 }); clears.push({ x, z, r: 7 }); NOGRASS.push([x, z, 3.3]);
+    // arms of light turn in it once the way is open
+    { const g = new GB(); if (!put(g, 'wl_veil')) g.torus(1.4, .07, 4, 20, { col: 0x7affc8, glow: 2 }); const v = g.mesh(M.world); v.position.set(x, y + 2.75, z); v.visible = false; cell.group.add(v); (cell.veils = cell.veils || []).push(v); }
     cell.objs.push({ kind: 'touch', id: 'wayon_' + dir, x, y, z, r: 3, name: `The Way On, ${dir}`, verb: 'Go on', act: () => { if (!farOpen()) { X.toast?.('Nobody goes on from here yet. Settle one of the four lands first, one way or the other.', 'quest'); return; } const [dx, dy] = GATE[dir]; X.farGo(dx, dy, dir); } }); } });
+{ const t0 = X.questTick; let tO = 0, on = false; X.questTick = dt => { t0?.(dt); const V = G.cell?.veils, p = G.player; if (!V || !p) return; if ((tO -= dt) < 0) { tO = 1; on = farOpen(); } for (const v of V) { v.visible = on && Math.hypot(v.position.x - p.x, v.position.z - p.z) < 160; if (v.visible) { v.rotation.z -= dt * .55; const k = 1 + .05 * Math.sin(performance.now() / 700); v.scale.set(k, k, 1); } } }; }
 // ---------- every frame in a far land: sky, folk, the field part of the quest, the edges ----------
 { const t0 = X.questTick; let tE = 0; X.questTick = dt => { t0?.(dt); const c = G.cell, p = G.player; if (!c?.far || !p) return; if (env.sky) { env.sky.visible = !c.dark; if (env.clouds) env.clouds.visible = !c.dark; }
   for (const o of c.folk || []) { o.x = o.ent.x; o.z = o.ent.z; o.y = o.ent.y; if (o.ent.dead && !o.gone) { o.gone = 1; o.r = 0; } }

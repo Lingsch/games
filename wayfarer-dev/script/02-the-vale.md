@@ -6640,7 +6640,14 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `mylife·cb5179`: You look at the sky like a herder does, before you look at anything else.
 - `mylife·5b22d0`: You carry yourself like someone who has killed something bigger than a wolf.
 
-### news.js (296 lines)
+### news.js (303 lines)
+- `news·610fc6`: Walls, gates and great works
+- `news·78794a`: Halwick and Saltmarrow stand behind proper town walls: coursed stone, battlements, buttresses, arrow slits that are lit after dark, and gate towers under shingled roofs. The North Gate is rebuilt to match, and so are the timber gates that shut the passes.
+- `news·4585c6`: The timber gate below the North Gate now opens when the Warden opens the way. It used to stay shut, and you had to squeeze round the end of it.
+- `news·07897e`: In the canyon: the lift heads, the water tower, Deepcut's chained gate, Red Mesa's stakes and flag, the cave homes of the Hollow, and what lies in the crater. In the Cinderlands: the Ash Circle, the heart of Cragholm, the ring of wagons at Last Ember, the door and chain of Deepforge, and the Titan's Seat.
+- `news·ea9c14`: In the jungle: the Landing, the Thorn Stockade, the temple at Itzala, the Moon Temple, the altar in the Ape Ruins, the Sun Shrine and the Sunken Throne. You can walk up on to the floor of the Moon Temple.
+- `news·966de5`: The Way On, in each of the four lands, is a standing arch now. Light turns in it once the way is open.
+- `news·4c3324`: High Priestess Ixmel, Warden Kaya, Ness Tarry and the two Thorn Sisters no longer stand inside a wall, and the lamp posts at Saltmarrow are out of the gateways.
 - `news·f99ca4`: Trees, stones, fields and landmarks
 - `news·90c376`: Every tree, bush, rock and plant of the four lands is a proper model now: oaks, pines, birches, willows, apple trees, dead trees, palms, jungle trees with their creepers, wind-bent shore pines, cactus, ferns, reeds, heather, boulders, sea rocks, red rock, basalt and the standing stones. Leaves stir in the wind, and when a tree is felled it is that tree that falls.
 - `news·12b312`: When leaves come between you and the view, they open. You can always see yourself in a wood.

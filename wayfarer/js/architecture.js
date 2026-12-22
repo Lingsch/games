@@ -217,7 +217,7 @@ export function exterior(g,id,o){
 export function gate(g,i){
   const {box:B,coin,hip,beam,drum}=joinery(g),c=[blue,pine,tile,0x91552b][i];
   for(const s of [-1,1]){
-    for(const h of [3.4,8.78])drum(s*5.6,h,0,2.73,2.77,.39,c,10);
+    for(const [h,r] of [[3.4,2.83],[8.78,2.90]])drum(s*5.6,h,0,r,r+.04,.34,c,20);
     for(const side of [-1,1]){
       B(s*5.6,6.3,side*2.63,1.22,3.66,.16,c);
       B(s*5.6,6.72,side*2.76,.71,.71,.15,gold,.785);

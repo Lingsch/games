@@ -6,6 +6,7 @@
 //   south1 to south12: Down the River; No Men Past the Water; Two Temples; the Heart-Seed; the Moon's Warning; the
 //   Drowned Steps; the Thorn Sisters; What the God Is; the Sunken Throne; the High Priestess; the Green Father; the
 //   Thornwild's Queen. If the south falls (thirty days away), the god wakes and its people become godlings.
+import { great } from './propart.js';
 import { G, S, X, on, dayOf, hourOf, TAU, hash2 } from './core.js';
 import * as R from './rules.js';
 import * as Gm from './game.js';
@@ -33,43 +34,46 @@ function build(cell) {
   const S4 = (x, z) => yOf(x, z), sp = (k, x, z) => { cell.spots[k] = { x, z }; }, g = cell.gb, at = (x, z, yaw, fn, dy = 0) => { g.push(x, S4(x, z) + dy, z, yaw); fn(g); g.pop(); };
   const wsObj = (id, name, x, z) => { stat(P.waystone, x, z, 0, 1.3); cell.objs.push({ kind: 'waystone', x, y: S4(x, z), z, r: 2.6, name, id }); };
   const touch = (id, x, z, name, verb, act, o = {}) => { const ob = { kind: 'touch', id, x, y: S4(x, z), z, r: o.r || 2.4, name, verb, act }; cell.objs.push(ob); return ob; };
+  const big = (n, x, z, yaw, R, was, o = null, s = 1, file = 'south', dy = 0) => { g.push(x, S4(x, z) + dy, z, yaw, s); great(g, n, was, file, R, o); g.pop(); };      // a structure: its model from art/props/south.bin near by, the plain shape from afar
   const STONE = [0x7a8a6a, 0xb8c0a0], VINE = 0x3a7a32;
   // the Landing: a jetty, the Warden's hut, the boat back up the river
-  { const f = flat('landing'), x0 = f.x, z0 = f.z; at(x0 + 16, z0 - 14, -.5, g2 => { g2.box(3, .25, 14, { p: [0, 1.6, 0], col: WOOD, tile: TILE.planks, uvS: .6 }); for (let i = 0; i < 5; i++) for (const s of [-1, 1]) g2.cyl(.14, .16, 4, 6, { p: [s * 1.3, -.2, -6 + i * 3], col: DARKW }); }, -S4(x0 + 16, z0 - 14));
+  { const f = flat('landing'), x0 = f.x, z0 = f.z; big('j_jetty', x0 + 16, z0 - 14, -.5, 90, g2 => { g2.box(3, .25, 14, { p: [0, 1.6, 0], col: WOOD, tile: TILE.planks, uvS: .6 }); for (let i = 0; i < 5; i++) for (const s of [-1, 1]) g2.cyl(.14, .16, 4, 6, { p: [s * 1.3, -.2, -6 + i * 3], col: DARKW }); }, null, 1, 'south', -S4(x0 + 16, z0 - 14));
     building('sland', "The Warden's Hut", x0 - 8, z0 + 2, Math.PI / 2, { style: 'log', roof: 0x3a6a2a, wall: 0xc8b088, h: 2.5, w: 5.5, d: 4.5, owner: 'kaya', lock: 1 });
     touch('southboat', x0 + 18, z0 - 18, 'The River Boat', 'Go back up the river', () => X.riverUp?.()); wsObj('landing', 'Landing Waystone', x0 + 4, z0 + 6); sp('landing', x0, z0 + 6);
-    at(x0 + 3, z0 - 4, 0, g2 => { g2.box(.6, 3, .6, { p: [0, 1.5, 0], col: STONE, tile: TILE.stone, uvS: .4 }); g2.sph(.5, 8, 6, { p: [0, 3.3, 0], col: 0xe8e0c0 }); }); }
+    cell.col.add({ x: x0 + 3, z: z0 - 4, r: .5 }); big('j_post', x0 + 3, z0 - 4, 0, 60, g2 => { g2.box(.6, 3, .6, { p: [0, 1.5, 0], col: STONE, tile: TILE.stone, uvS: .4 }); g2.sph(.5, 8, 6, { p: [0, 3.3, 0], col: 0xe8e0c0 }); }); }
   // the Thorn Stockade: where men who come past the water end up
   { const f = flat('stockade'), x0 = f.x, z0 = f.z, n = 20;
-    for (let i = 0; i < n; i++) { const a = i / n * TAU; if (Math.abs(a - Math.PI * .25) < .3) continue; const x = x0 + Math.cos(a) * 17, z = z0 + Math.sin(a) * 17; at(x, z, -a, g2 => { g2.cyl(.2, .24, 3.6, 6, { p: [0, 1.6, 0], col: [0x5a4a2a, 0x8a7a4a], tile: TILE.bark, uvS: .6 }); g2.cone(.22, .6, 6, { p: [0, 3.6, 0], col: 0x5a4a2a }); for (let k = 0; k < 3; k++) g2.cone(.05, .5, 4, { p: [0, 1 + k, .2], r: [Math.PI / 2, 0, 0], col: 0x3a5a2a }); }); cell.col.add({ x, z, r: .5 }); }
-    for (const [dx, dz] of [[-8, -6], [8, -6]]) at(x0 + dx, z0 + dz, 0, g2 => { for (let i = 0; i < 5; i++) for (const s of [-1, 1]) g2.cyl(.05, .05, 2.4, 4, { p: [s * 1.2, 1.2, -1.2 + i * .6], col: DARKW }); g2.box(2.6,.14,2.6,{p:[0,2.4,0],col:DARKW});
-    for(const d of [-1,1]) g2.box(1.8,.12,3.2,{p:[d*.78,2.86,0],r:[0,0,-d*.44],col:dx<0?0x476338:0x768037}); });
-    at(x0, z0 + 4, 0, g2 => { g2.torus(5, .3, 6, 24, { p: [0, .3, 0], r: [Math.PI / 2, 0, 0], col: [0x6a5a3a, 0x9a8a5a] }); }); sp('stockade', x0, z0 + 4); sp('stockpit', x0, z0 + 4); }
+    for (let i = 0; i < n; i++) { const a = i / n * TAU; if (Math.abs(a - Math.PI * .25) < .3) continue; const x = x0 + Math.cos(a) * 17, z = z0 + Math.sin(a) * 17; big('j_stake', x, z, Math.PI / 2 - a, 60, g2 => { g2.cyl(.2, .24, 3.6, 6, { p: [0, 1.6, 0], col: [0x5a4a2a, 0x8a7a4a], tile: TILE.bark, uvS: .6 }); g2.cone(.22, .6, 6, { p: [0, 3.6, 0], col: 0x5a4a2a }); for (let k = 0; k < 3; k++) g2.cone(.05, .5, 4, { p: [0, 1 + k, .2], r: [Math.PI / 2, 0, 0], col: 0x3a5a2a }); }); cell.col.add({ x, z, r: .5 }); }
+    for (const [dx, dz] of [[-8, -6], [8, -6]]) for (const [ox, oz, hw, hd] of [[-1.25, 0, .1, 1.3], [1.25, 0, .1, 1.3], [0, -1.25, 1.3, .1], [0, 1.25, 1.3, .1]]) cell.col.add({ x: x0 + dx + ox, z: z0 + dz + oz, hw, hd, yaw: 0, low: true });
+    for (const [dx, dz] of [[-8, -6], [8, -6]]) big('j_cage', x0 + dx, z0 + dz, 0, 60, g2 => { for (let i = 0; i < 5; i++) for (const s of [-1, 1]) g2.cyl(.05, .05, 2.4, 4, { p: [s * 1.2, 1.2, -1.2 + i * .6], col: DARKW }); g2.box(2.6,.14,2.6,{p:[0,2.4,0],col:DARKW});
+    for(const d of [-1,1]) g2.box(1.8,.12,3.2,{p:[d*.78,2.86,0],r:[0,0,-d*.44],col:dx<0?0x476338:0x768037}); }, { t: [dx<0?0x5c8048:0x96a248] });
+    big('j_pit', x0, z0 + 4, 0, 80, g2 => { g2.torus(5, .3, 6, 24, { p: [0, .5, 0], r: [Math.PI / 2, 0, 0], col: [0x6a5a3a, 0x9a8a5a] }); }, null, [1, .58, 1]); sp('stockade', x0, z0 + 4); sp('stockpit', x0, z0 + 4); }
   // Itzala: the Sun's city, round a stepped pyramid
   { const f = flat('itzala'), cx = f.x, cz = f.z;
-    at(cx, cz - 20, 0, g2 => { for (let i = 0; i < 5; i++) g2.box(26 - i * 5, 3, 22 - i * 4, { p: [0, 1.5 + i * 3, 0], col: STONE, tile: TILE.stone, uvS: .35 }); g2.box(5, 15, 3, { p: [0, 7.5, 11.5], r: [.62, 0, 0], col: [0x6a7a5a, 0xa8b090], tile: TILE.stone, uvS: .4 }); g2.box(6, 3.6, 5, { p: [0, 16.8, -1], col: [0x8a6a3a, 0xd9a441] }); g2.ico(1.2, 1, { p: [0, 19.6, -1], col: 0xffcf40, glow: 1 }); for (let i = 0; i < 4; i++) g2.box(.3, 2.6, 26 - i * 5, { p: [13 - i * 2.5, 2 + i * 3, 0], col: VINE }); });
-    cell.col.add({ x: cx, z: cz - 20, hw: 13, hd: 11, yaw: 0 }); cell.fires.push({ x: cx, y: f.y + 19, z: cz - 21, c: [1, .8, .3] });
+    big('j_pyramid', cx, cz - 20, 0, 170, g2 => { for (let i = 0; i < 5; i++) g2.box(26 - i * 5, 3, 22 - i * 4, { p: [0, 1.5 + i * 3, 0], col: STONE, tile: TILE.stone, uvS: .35 }); g2.box(5, 15, 3, { p: [0, 7.5, 11.5], r: [.62, 0, 0], col: [0x6a7a5a, 0xa8b090], tile: TILE.stone, uvS: .4 }); g2.box(6, 3.6, 5, { p: [0, 16.8, -1], col: [0x8a6a3a, 0xd9a441] }); g2.ico(1.2, 1, { p: [0, 19.6, -1], col: 0xffcf40, glow: 1 }); for (let i = 0; i < 4; i++) g2.box(.3, 2.6, 26 - i * 5, { p: [13 - i * 2.5, 2 + i * 3, 0], col: VINE }); });
+    cell.col.add({ x: cx, z: cz - 20, hw: 13, hd: 11, yaw: 0 }); cell.col.add({ x: cx, z: cz - 8.4, hw: 3.4, hd: 2.4, yaw: 0 }); cell.fires.push({ x: cx, y: f.y + 19, z: cz - 21, c: [1, .8, .3] });
     cell.objs.push({ kind: 'touch', id: 'suntemple', x: cx, y: f.y, z: cz - 6.6, r: 3, name: 'The Temple of the Sun', verb: 'Enter', act: () => X.sunTemple?.() });
     const W = { style: 'stone', wall: 0xc8c0a0, roof: 0x3a7a32 };
     for (const [k, n, x, z, yaw, o] of [['sstore', "Ama's Trade-House", cx - 22, cz + 8, Math.PI / 2, { ...W, w: 9, d: 7, kind: 'store', owner: 'ama', sign: 0xd9a441, hours: [8, 19] }], ['sinn', 'The Green Cup', cx + 22, cz + 8, -Math.PI / 2, { ...W, w: 11, d: 8, kind: 'inn', owner: 'zeli', sign: 0x3f8f52, hours: [6, 26] }],
       ['ssmith', "Oro's Forge", cx - 24, cz + 26, Math.PI / 2, { ...W, w: 8, d: 7, kind: 'smithy', owner: 'oro', sign: 0x5a5a68, hours: [7, 20] }], ['shouse1', 'A Warrior House', cx + 24, cz + 28, -Math.PI / 2, { ...W, w: 8, d: 6, owner: 'nobody', lock: 2 }], ['shouse2', 'A Weaver House', cx, cz + 38, Math.PI, { ...W, w: 7, d: 6, owner: 'nobody', lock: 1 }]]) building(k, n, x, z, yaw, o);
-    for (const [x, z] of [[-12, 4], [12, 4], [-12, 22], [12, 22]]) at(cx + x, cz + z, 0, g2 => { g2.cyl(.12, .14, 2.6, 6, { p: [0, 1.3, 0], col: DARKW }); g2.cyl(.3, .2, .5, 8, { p: [0, 2.8, 0], col: [0x8a6a3a, 0xd9a441] }); });
+    for (const [x, z] of [[-12, 4], [12, 4], [-12, 22], [12, 22]]) big('j_torch', cx + x, cz + z, 0, 60, g2 => { g2.cyl(.12, .14, 2.6, 6, { p: [0, 1.3, 0], col: DARKW }); g2.cyl(.3, .2, .5, 8, { p: [0, 2.8, 0], col: [0x8a6a3a, 0xd9a441] }); });
     for (const [x, z] of [[-12, 4], [12, 4], [-12, 22], [12, 22]]) cell.fires.push({ x: cx + x, y: f.y + 3, z: cz + z });
     wsObj('itzala', 'Itzala Waystone', cx - 5, cz + 12); stat(P.board, cx + 6, cz + 12, 0, { hw: 1, hd: .2 }); cell.objs.push({ kind: 'board', x: cx + 6, y: f.y, z: cz + 12.8, r: 2.2, name: 'Temple Notices' });
     for (const [x, z, big] of [[-8, 14], [9, 16, 1], [-26, 0]]) pot(cell, cx + x, cz + z, { big, owner: 'town' }); sp('itzala', cx, cz + 14); }
   // the Moon Temple: round, pale, older
   { const f = flat('moontemple'), x0 = f.x, z0 = f.z;
-    at(x0, z0 - 4, 0, g2 => { g2.cyl(9, 9.5, 1, 24, { p: [0, .5, 0], col: [0xb8b8c8, 0xe8e8f0], tile: TILE.stone, uvS: .35 }); for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; g2.cyl(.4, .45, 5, 8, { p: [Math.cos(a) * 7.5, 3.5, Math.sin(a) * 7.5], col: [0xb8b8c8, 0xe8e8f0], tile: TILE.stone, uvS: .4 }); } g2.torus(7.5, .5, 6, 24, { p: [0, 6.2, 0], r: [Math.PI / 2, 0, 0], col: [0xa8a8b8, 0xd8d8e8] }); g2.cyl(.9, .9, .2, 20, { p: [0, 1.1, 0], col: 0xe8f0ff, glow: .6 }); });
-    for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; cell.col.add({ x: x0 + Math.cos(a) * 7.5, z: z0 - 4 + Math.sin(a) * 7.5, r: .5 }); } cell.fires.push({ x: x0, y: f.y + 2, z: z0 - 4, c: [.7, .8, 1] });
+    for (const [r, h] of [[10.3, .26], [9.75, .52], [9.25, .78], [8.75, 1.02]]) cell.plat.push({ x: x0, z: z0 - 4, r, y: S4(x0, z0 - 4) + h });      // four low steps up to its floor
+    big('j_moon', x0, z0 - 4, 0, 140, g2 => { g2.cyl(9, 9.5, 1, 24, { p: [0, .5, 0], col: [0xb8b8c8, 0xe8e8f0], tile: TILE.stone, uvS: .35 }); for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; g2.cyl(.4, .45, 5, 8, { p: [Math.cos(a) * 7.5, 3.5, Math.sin(a) * 7.5], col: [0xb8b8c8, 0xe8e8f0], tile: TILE.stone, uvS: .4 }); } g2.torus(7.5, .5, 6, 24, { p: [0, 6.2, 0], r: [Math.PI / 2, 0, 0], col: [0xa8a8b8, 0xd8d8e8] }); g2.cyl(.9, .9, .2, 20, { p: [0, 1.1, 0], col: 0xe8f0ff, glow: .6 }); });
+    for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; cell.col.add({ x: x0 + Math.cos(a) * 7.5, z: z0 - 4 + Math.sin(a) * 7.5, r: .5 }); } cell.fires.push({ x: x0, y: f.y + 2, z: z0 - 4, c: [.28, .33, .42] });
     building('smoon', 'The Moon House', x0 + 16, z0 + 4, -Math.PI / 2, { style: 'stone', wall: 0xd8d8e0, roof: 0x5a6a9a, w: 8, d: 7, kind: 'temple', owner: 'tahla', hours: [0, 24] });
     sp('moontemple', x0, z0 + 8); }
   // ruins: the Ape Ruins, the Sun Shrine (the way down to the Drowned Steps), the Sunken Throne
   { const f = flat('apes'), x0 = f.x, z0 = f.z; for (let i = 0; i < 8; i++) { const a = i * .8; stat(gg => P.pillar(gg, 3 + (i * 5 % 3), i % 2 === 0), x0 + Math.cos(a) * 10, z0 + Math.sin(a) * 10, a, .7); }
-    at(x0, z0, .3, g2 => { g2.box(3, 1.2, 2, { p: [0, .6, 0], col: STONE, tile: TILE.stone, uvS: .4 }); g2.ico(.5, 1, { p: [0, 1.6, 0], col: 0x7aff6a, glow: .8 }); }); cell.col.add({ x: x0, z: z0, hw: 1.6, hd: 1.1, yaw: .3 });
+    big('j_altar', x0, z0, .3, 70, g2 => { g2.box(3, 1.2, 2, { p: [0, .6, 0], col: STONE, tile: TILE.stone, uvS: .4 }); g2.ico(.5, 1, { p: [0, 1.6, 0], col: 0x7aff6a, glow: .8 }); }); cell.col.add({ x: x0, z: z0, hw: 1.6, hd: 1.1, yaw: .3 });
     touch('heartseed', x0, z0 + 2, 'An Altar with a Green Light', 'Take', () => X.heartSeed?.()); sp('apes', x0, z0 + 10); }
-  { const f = flat('sunshrine'), x0 = f.x, z0 = f.z; at(x0, z0, 0, g2 => { g2.box(6, 3, 6, { p: [0, 1.5, 0], col: STONE, tile: TILE.stone, uvS: .4 }); g2.box(2, 2.6, .2, { p: [0, 1.3, 3.05], col: 0x0a0c08 }); for (let i = 0; i < 4; i++) g2.box(.3, 3, 6.2, { p: [-3 + i * 2, 1.6, 0], col: VINE }); });
+  { const f = flat('sunshrine'), x0 = f.x, z0 = f.z; big('j_shrine', x0, z0, 0, 110, g2 => { g2.box(6, 3, 6, { p: [0, 1.5, 0], col: STONE, tile: TILE.stone, uvS: .4 }); g2.box(2, 2.6, .2, { p: [0, 1.3, 3.05], col: 0x0a0c08 }); for (let i = 0; i < 4; i++) g2.box(.3, 3, 6.2, { p: [-3 + i * 2, 1.6, 0], col: VINE }); });
     cell.col.add({ x: x0, z: z0, hw: 3, hd: 3, yaw: 0 }); touch('stepsdoor', x0, z0 + 4.2, 'The Sun Shrine', 'Go down', () => X.stepsDoor?.()); sp('sunshrine', x0, z0 + 8); }
-  { const f = flat('throne'), x0 = f.x, z0 = f.z; at(x0, z0 - 8, .2, g2 => { g2.sph(1, 14, 10, { p: [0, 5, 0], s: [8, 7, 7], col: STONE, tile: TILE.stone, uvS: .3 }); g2.box(5, 1.2, 1, { p: [0, 7, 6.4], col: 0x1a1a14 }); for (const s of [-1, 1]) g2.sph(1, 8, 6, { p: [s * 2.6, 8.6, 6], s: [1.2, .7, .4], col: 0x0a0a08 }); g2.box(3, 2.6, .3, { p: [0, 1.3, 6.8], col: 0x050604 }); for (let i = 0; i < 8; i++) g2.box(.4, 10, .4, { p: [-6 + i * 1.7, 5, 5 - (i % 3)], r: [0, 0, (i % 2 - .5) * .4], col: VINE }); });
+  { const f = flat('throne'), x0 = f.x, z0 = f.z; big('j_throne', x0, z0 - 8, .2, 170, g2 => { g2.sph(1, 14, 10, { p: [0, 5, 0], s: [8, 7, 7], col: STONE, tile: TILE.stone, uvS: .3 }); g2.box(5, 1.2, 1, { p: [0, 7, 6.4], col: 0x1a1a14 }); for (const s of [-1, 1]) g2.sph(1, 8, 6, { p: [s * 2.6, 8.6, 6], s: [1.2, .7, .4], col: 0x0a0a08 }); g2.box(3, 2.6, .3, { p: [0, 1.3, 6.8], col: 0x050604 }); for (let i = 0; i < 8; i++) g2.box(.4, 10, .4, { p: [-6 + i * 1.7, 5, 5 - (i % 3)], r: [0, 0, (i % 2 - .5) * .4], col: VINE }); });
     cell.col.add({ x: x0, z: z0 - 8, r: 7 }); touch('thronedoor', x0 + 1.4, z0 - 1, 'The Mouth of the Sleeper', 'Go in', () => X.throneDoor?.()); sp('throne', x0, z0 + 8); }
 }
 EXTRA.push(build);

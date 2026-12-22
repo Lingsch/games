@@ -4,6 +4,7 @@
 // at the Lift-Head in the Reach. Up there: Dustwell, Ironwater (the Combine's town, with sheriffs), Deepcut (the
 // Combine's mine, chained shut), the Red Mesa gang's camp, the Hollowfolk's caves, and the crater where something fell.
 // The story here is west1 to west4 (the way in); the factions and the thing under the ground come next.
+import { great } from './propart.js';
 import { G, S, X, on, dayOf, hourOf, TAU, hash2 } from './core.js';
 import * as R from './rules.js';
 import * as Gm from './game.js';
@@ -23,12 +24,14 @@ function build(cell) {
   const S4 = (x, z) => yOf(x, z), sp = (k, x, z) => { cell.spots[k] = { x, z }; };
   const wsObj = (id, name, x, z) => { stat(P.waystone, x, z, 0, 1.3); cell.objs.push({ kind: 'waystone', x, y: S4(x, z), z, r: 2.6, name, id }); };
   const g = cell.gb, at = (x, z, yaw, fn, dy = 0) => { g.push(x, S4(x, z) + dy, z, yaw); fn(g); g.pop(); };
-  const headframe = (x, z, yaw, H = 9) => at(x, z, yaw, g2 => { for (const [a, b] of [[-2, -2], [2, -2], [-2, 2], [2, 2]]) g2.cyl(.18, .22, H, 6, { p: [a * (1 - .15), H / 2, b * (1 - .15)], r: [b * .02, 0, -a * .02], col: [0x5a3c26, 0x8a6a48], tile: TILE.bark, uvS: .6 });
+  // a structure: its model from art/props/west.bin near by, the plain shape after it from afar
+  const big = (n, x, z, yaw, R, was, o = null, s = 1, file = 'west') => { g.push(x, S4(x, z), z, yaw, s); great(g, n, was, file, R, o); g.pop(); };
+  const headframe = (x, z, yaw, H = 9) => big('x_headframe', x, z, yaw, 150, g2 => { for (const [a, b] of [[-2, -2], [2, -2], [-2, 2], [2, 2]]) g2.cyl(.18, .22, H, 6, { p: [a * (1 - .15), H / 2, b * (1 - .15)], r: [b * .02, 0, -a * .02], col: [0x5a3c26, 0x8a6a48], tile: TILE.bark, uvS: .6 });
     g2.box(4.6, .3, .3, { p: [0, H, -1.7], col: WOOD }); g2.box(4.6, .3, .3, { p: [0, H, 1.7], col: WOOD }); g2.box(.3, .3, 4.2, { p: [0, H + .2, 0], col: WOOD });
     g2.torus(1.3, .12, 6, 16, { p: [0, H + 1.3, 0], col: 0x4a4a52 }); for (let i = 0; i < 4; i++) g2.box(2.5, .08, .08, { p: [0, H + 1.3, 0], r: [0, 0, i * Math.PI / 4], col: 0x4a4a52 });
-    g2.box(4.4, .25, 4.4, { p: [0, .12, 0], col: [0x6a4a2a, 0x9a7a4a], tile: TILE.planks, uvS: .5 }); g2.cyl(.03, .03, H, 4, { p: [0, H / 2 + .3, 0], col: 0x2a2a2a }); });
+    g2.box(4.4, .25, 4.4, { p: [0, .12, 0], col: [0x6a4a2a, 0x9a7a4a], tile: TILE.planks, uvS: .5 }); g2.cyl(.03, .03, H, 4, { p: [0, H / 2 + .3, 0], col: 0x2a2a2a }); }, H > 11 ? { y: [3.6, 6.4, 2] } : null);
   // the Folly: a hatch at the tower's foot
-  { const f = flat('folly'), x = f.x - 4, z = f.z + 7; at(x, z, .2, g2 => { g2.box(1.8, .14, 1.8, { p: [0, .07, 0], col: [0x4a3020, 0x7a5434], tile: TILE.planks, uvS: .6 }); g2.torus(.18, .04, 5, 10, { p: [0, .16, .4], r: [Math.PI / 2, 0, 0], col: 0x3a3a44 }); });
+  { const f = flat('folly'), x = f.x - 4, z = f.z + 7; big('x_hatch', x, z, .2, 40, g2 => { g2.box(1.8, .14, 1.8, { p: [0, .07, 0], col: [0x4a3020, 0x7a5434], tile: TILE.planks, uvS: .6 }); g2.torus(.18, .04, 5, 10, { p: [0, .16, .4], r: [Math.PI / 2, 0, 0], col: 0x3a3a44 }); });
     cell.objs.push({ kind: 'touch', id: 'follyhatch', x, y: S4(x, z), z, r: 2, name: 'A Hatch at the Foot of the Folly', verb: 'Open', act: () => X.follyHatch?.() }); sp('follyhatch', x, z + 2.5); }
   // the Lift-Head
   { const f = flat('lifthead'), x0 = f.x, z0 = f.z; headframe(x0, z0, 0, 10); cell.col.add({ x: x0, z: z0, hw: 2.4, hd: 2.4, yaw: 0, low: true });
@@ -58,9 +61,9 @@ function build(cell) {
         for (const s of [-1, 1]) g2.cyl(.08, .09, 2.7, 6, { p: [s * (w / 2 + .3), 1.45, d / 2 + 2.3], col: DARKW }); g2.box(w + 1.2, .1, 2.7, { p: [0, 2.9, d / 2 + 1.25], r: [-.12, 0, 0], col: [0x5a3a22, 0x8a6a48], tile: TILE.planks, uvS: .5 });
         if (/saloon/.test(k)) for (const s of [-1, 1]) g2.box(.6, .75, .05, { p: [s * .32, 1.25, d / 2 + .22], r: [0, s * .35, 0], col: [0x8a6a48, 0xb08a5a] }); }); }
     // the water tower: four legs, a barrel of a tank, and a pipe
-    at(cx + 30, cz - 26, .3, g2 => { for (const [a, b] of [[-1.6, -1.6], [1.6, -1.6], [-1.6, 1.6], [1.6, 1.6]]) g2.cyl(.14, .18, 7, 6, { p: [a, 3.5, b], col: [0x5a3c26, 0x8a6a48] }); g2.cyl(2.4, 2.4, 3.2, 14, { p: [0, 8.6, 0], col: [0x7a5a3a, 0xb08a5a], tile: TILE.planks, uvS: .5 }); g2.cone(2.6, 1.4, 14, { p: [0, 10.9, 0], col: [0x4a3a2a, 0x6a5a48] }); for (const y of [7.4, 9.8]) g2.torus(2.42, .06, 4, 16, { p: [0, y, 0], r: [Math.PI / 2, 0, 0], col: 0x3a3a44 }); });
+    big('x_tank', cx + 30, cz - 26, .3, 150, g2 => { for (const [a, b] of [[-1.6, -1.6], [1.6, -1.6], [-1.6, 1.6], [1.6, 1.6]]) g2.cyl(.14, .18, 7, 6, { p: [a, 3.5, b], col: [0x5a3c26, 0x8a6a48] }); g2.cyl(2.4, 2.4, 3.2, 14, { p: [0, 8.6, 0], col: [0x7a5a3a, 0xb08a5a], tile: TILE.planks, uvS: .5 }); g2.cone(2.6, 1.4, 14, { p: [0, 10.9, 0], col: [0x4a3a2a, 0x6a5a48] }); for (const y of [7.4, 9.8]) g2.torus(2.42, .06, 4, 16, { p: [0, y, 0], r: [Math.PI / 2, 0, 0], col: 0x3a3a44 }); });
     cell.col.add({ x: cx + 30, z: cz - 26, hw: 1.9, hd: 1.9, yaw: .3 });
-    for (const [dx, dz, r] of [[-6, -8, 0], [6, 8, Math.PI]]) at(cx + dx, cz + dz, r, g2 => { for (const s of [-1.3, 1.3]) g2.cyl(.07, .08, 1.1, 5, { p: [s, .55, 0], col: DARKW }); g2.cyl(.06, .06, 2.8, 5, { p: [0, 1.05, 0], r: [0, 0, Math.PI / 2], col: DARKW }); });
+    for (const [dx, dz, r] of [[-6, -8, 0], [6, 8, Math.PI]]) big('s_hitch', cx + dx, cz + dz, r, 40, g2 => { for (const s of [-1.3, 1.3]) g2.cyl(.07, .08, 1.1, 5, { p: [s, .55, 0], col: DARKW }); g2.cyl(.06, .06, 2.8, 5, { p: [0, 1.05, 0], r: [0, 0, Math.PI / 2], col: DARKW }); }, null, 1, null);
     for (const [x, z] of [[-24, 0], [24, 0], [0, 20], [0, -22], [-40, -10], [40, -10]]) lamp(cx + x, cz + z, Math.atan2(-x, -z));
     for (const [k, dx, dz] of [['barrel', 20, -8], ['barrel', 21, -7], ['crate', -21, -9], ['crate', -22, 9], ['sack', 19, 9]]) container(k, k, cx + dx, cz + dz, hash2(dx, dz, 3) * 3, { owner: 'crane' });
     for (const [x, z, big] of [[-8, 10], [9, -10, 1], [-26, -24]]) pot(cell, cx + x, cz + z, { big, owner: 'town' });
@@ -68,29 +71,30 @@ function build(cell) {
     sp('ironwater', cx, cz); }
   // Deepcut: the Combine's mine, chained
   { const f = flat('deepcut'), x0 = f.x, z0 = f.z; headframe(x0, z0 - 6, .2, 12); cell.col.add({ x: x0, z: z0 - 6, hw: 2.4, hd: 2.4, yaw: .2 });
-    at(x0, z0 + 2, .2, g2 => { g2.box(4, 3.2, .3, { p: [0, 1.6, 0], col: [0x3a3a44, 0x5a5a68] }); for (let i = 0; i < 5; i++) g2.box(.08, 3.2, .1, { p: [-1.6 + i * .8, 1.6, .2], col: 0x2a2a30 }); g2.torus(.3, .06, 5, 10, { p: [0, 1.6, .3], col: 0x7a7a82 }); });
+    { const c = Math.cos(.2), s = Math.sin(.2); cell.col.add({ x: x0, z: z0 + 2, hw: 2.5, hd: .4, yaw: .2 }); for (const [u, v, r] of [[-3.3, -.2, 1.15], [3.4, -.2, 1.25]]) cell.col.add({ x: x0 + u * c + v * s, z: z0 + 2 - u * s + v * c, r }); }      // it is shut, and there is rock either side
+    big('x_minegate', x0, z0 + 2, .2, 90, g2 => { g2.box(4, 3.2, .3, { p: [0, 1.6, 0], col: [0x3a3a44, 0x5a5a68] }); for (let i = 0; i < 5; i++) g2.box(.08, 3.2, .1, { p: [-1.6 + i * .8, 1.6, .2], col: 0x2a2a30 }); g2.torus(.3, .06, 5, 10, { p: [0, 1.6, .3], col: 0x7a7a82 }); });
     cell.objs.push({ kind: 'touch', id: 'deepcutgate', x: x0, y: f.y, z: z0 + 3.6, r: 2.2, name: 'The Deepcut Gate', verb: 'Look', act: () => X.deepcutGate?.() || X.toast?.('Chained, padlocked, and painted: COMBINE PROPERTY. Something below hums, low enough to feel in your teeth.') });
-    for (const [dx, dz] of [[6, 4], [8, 6]]) at(x0 + dx, z0 + dz, .4, g2 => { g2.box(1.4, .8, 2, { p: [0, .7, 0], col: [0x4a4a52, 0x7a7a82] }); for (const s of [-1, 1]) for (const t of [-1, 1]) g2.cyl(.25, .25, .1, 8, { p: [s * .72, .25, t * .7], r: [0, 0, Math.PI / 2], col: 0x2a2a30 }); g2.ico(.5, 0, { p: [0, 1.2, 0], col: [0x5a7a8a, 0x9ae0e8], glow: .3 }); });
+    for (const [dx, dz] of [[6, 4], [8, 6]]) big('s_orecart', x0 + dx, z0 + dz, .4 + Math.PI / 2, 50, g2 => { g2.push(0, 0, 0, -Math.PI / 2); g2.box(1.4, .8, 2, { p: [0, .7, 0], col: [0x4a4a52, 0x7a7a82] }); for (const s of [-1, 1]) for (const t of [-1, 1]) g2.cyl(.25, .25, .1, 8, { p: [s * .72, .25, t * .7], r: [0, 0, Math.PI / 2], col: 0x2a2a30 }); g2.ico(.5, 0, { p: [0, 1.2, 0], col: [0x5a7a8a, 0x9ae0e8], glow: .3 }); g2.pop(); }, null, 1, null);
     sp('deepcut', x0, z0 + 8); }
   // Red Mesa: the gang's camp in the lee of the red rock
   { const f = flat('redmesa'), x0 = f.x, z0 = f.z, n = 22;
-    for (let i = 0; i < n; i++) { const a = i / n * TAU; if (Math.abs(a - Math.PI * 1.5) < .35) continue; const x = x0 + Math.cos(a) * 20, z = z0 + Math.sin(a) * 20; at(x, z, -a, g2 => { g2.cyl(.22, .26, 3.4, 6, { p: [0, 1.5, 0], col: [0x6a4a2a, 0x9a7a4a], tile: TILE.bark, uvS: .6 }); g2.cone(.24, .5, 6, { p: [0, 3.4, 0], col: 0x6a4a2a }); }); cell.col.add({ x, z, r: .5 }); }
+    for (let i = 0; i < n; i++) { const a = i / n * TAU; if (Math.abs(a - Math.PI * 1.5) < .35) continue; const x = x0 + Math.cos(a) * 20, z = z0 + Math.sin(a) * 20; if (Math.hypot(x - x0 - 4, z - z0 - 19) < 3.4) continue; /* the way on stands there */ big('x_stake', x, z, Math.PI / 2 - a, 60, g2 => { g2.cyl(.22, .26, 3.4, 6, { p: [0, 1.5, 0], col: [0x6a4a2a, 0x9a7a4a], tile: TILE.bark, uvS: .6 }); g2.cone(.24, .5, 6, { p: [0, 3.4, 0], col: 0x6a4a2a }); }); cell.col.add({ x, z, r: .5 }); }
     stat(P.campfire, x0, z0, 0, .6); cell.fires.push({ x: x0, y: f.y + .5, z: z0 }); for (const [dx, dz] of [[-13, -6], [12, -10], [-12, 9], [13, 6], [0, -12]]) stat(g2 => P.tent(g2, 0x7a2a1a, 1), x0 + dx, z0 + dz, hash2(dx, dz, 2) * 3, 2);
-    at(x0 + 3, z0 + 12, 0, g2 => { g2.cyl(.07, .08, 6, 5, { p: [0, 3, 0], col: DARKW }); g2.box(1.6, 1, .05, { p: [.8, 5.4, 0], col: 0xb83a2a, sway: .3 }); });
+    big('x_flag', x0 + 3, z0 + 12, 0, 80, g2 => { g2.cyl(.07, .08, 6, 5, { p: [0, 3, 0], col: DARKW }); g2.box(1.6, 1, .05, { p: [.8, 5.4, 0], col: 0xb83a2a, sway: .3 }); });
     for (const [k, dx, dz] of [['crate', 4, -3], ['barrel', 5, -2], ['crate', -4, 3], ['chest', -12, 0]]) container(k, k === 'chest' ? 'chestGood' : k, x0 + dx, z0 + dz, 0, { owner: 'ruby', lock: k === 'chest' ? 3 : 0 });
     sp('redmesa', x0, z0 + 10); }
   // the Hollow: the outcasts' cave-homes
   { const f = flat('hollow'), x0 = f.x, z0 = f.z;
-    for (const [dx, dz, s, r] of [[-10, -12, 1.2, .3], [6, -14, 1, -.2], [16, -4, .9, -.9]]) { at(x0 + dx, z0 + dz, r, g2 => { g2.ico(1, 2, { p: [0, 1.6 * s, 0], s: [5 * s, 3.6 * s, 4 * s], flat: 1, col: [0x9a4e34, 0xd08a56], tile: TILE.rock, uvS: .4 }); g2.sph(1, 10, 6, { p: [0, .9, 3.2 * s], s: [1.3 * s, 1.6 * s, .5], col: 0x120a08 }); for(const side of [-1,1]) g2.box(.18,2.7,.22,{p:[side*1.45*s,1.35,3.5*s],col:DARKW});
-      g2.box(3.35*s,.2,1.15,{p:[0,2.64,3.48*s],r:[.16,0,0],col:dx<0?0xbc6242:dx===6?0xdba458:0x397875}); }); cell.col.add({ x: x0 + dx, z: z0 + dz, r: 3.6 * s }); }
+    for (const [dx, dz, s, r] of [[-10, -12, 1.2, .3], [6, -14, 1, -.2], [16, -4, .9, -.9]]) { const AWN = dx < 0 ? 0xbc6242 : dx === 6 ? 0xdba458 : 0x397875; big('x_cave', x0 + dx, z0 + dz, r, 110, g2 => { g2.ico(1, 2, { p: [0, 1.6, 0], s: [5, 3.6, 4], flat: 1, col: [0x9a4e34, 0xd08a56], tile: TILE.rock, uvS: .4 }); g2.sph(1, 10, 6, { p: [0, .9, 3.2], s: [1.3, 1.6, .5], col: 0x120a08 }); for(const side of [-1,1]) g2.box(.18,2.7,.22,{p:[side*1.45,1.35,3.5],col:DARKW});
+      g2.box(3.35,.2,1.15,{p:[0,2.64,3.48],r:[.16,0,0],col:AWN}); }, { t: [AWN] }, s); cell.col.add({ x: x0 + dx, z: z0 + dz, r: 3.6 * s }); }
     stat(P.campfire, x0, z0 + 2, 0, .6); cell.fires.push({ x: x0, y: f.y + .5, z: z0 + 2 }); for (const [dx, dz] of [[-12, 5], [10, 11]]) stat(g2 => P.tent(g2, 0x8a6a48, 1), x0 + dx, z0 + dz, hash2(dx, dz, 2) * 3, 2);
-    for (const [dx, dz] of [[-4, 10], [3, 11]]) at(x0 + dx, z0 + dz, 0, g2 => { for (const s of [-1, 1]) g2.cyl(.05, .05, 1.8, 4, { p: [s * .8, .9, 0], col: DARKW }); g2.cyl(.03, .03, 1.7, 4, { p: [0, 1.7, 0], r: [0, 0, Math.PI / 2], col: DARKW }); for (let i = 0; i < 4; i++) g2.box(.3, .5, .04, { p: [-.6 + i * .4, 1.4, 0], col: 0xb8623e, sway: .2 }); });
+    for (const [dx, dz] of [[-4, 10], [3, 11]]) big('x_hides', x0 + dx, z0 + dz, 0, 45, g2 => { for (const s of [-1, 1]) g2.cyl(.05, .05, 1.8, 4, { p: [s * .8, .9, 0], col: DARKW }); g2.cyl(.03, .03, 1.7, 4, { p: [0, 1.7, 0], r: [0, 0, Math.PI / 2], col: DARKW }); for (let i = 0; i < 4; i++) g2.box(.3, .5, .04, { p: [-.6 + i * .4, 1.4, 0], col: 0xb8623e, sway: .2 }); });
     wsObj('hollow', 'The Hollow Waystone', x0 + 5, z0 + 4); sp('hollow', x0, z0 + 6); }
   // the crater, and what is in it
-  { const x0 = CRATER.x, z0 = CRATER.z, y = 2.2, gm = new GB();
-    for (let i = 0; i < 6; i++) { const a = i * 1.05 + .3, r = 6 + (i % 3) * 4; gm.push(x0 + Math.cos(a) * r, y - 2, z0 + Math.sin(a) * r, a); gm.torus(7 + i % 2 * 2, .55, 6, 18, { p: [0, 0, 0], r: [0, 0, .2 + (i % 3) * .12], col: [0x2a2a34, 0x6a7080] }); gm.torus(7 + i % 2 * 2, .12, 4, 18, { p: [0, 0, .5], r: [0, 0, .2 + (i % 3) * .12], col: 0x7affc8, glow: .8 }); gm.pop(); }
-    for (let i = 0; i < 14; i++) { const a = i * 2.4, r = 3 + (i % 5) * 3.4; gm.push(x0 + Math.cos(a) * r, y, z0 + Math.sin(a) * r, a); for (let k = 0; k < 4; k++) gm.cone(.18, .9 + k * .3, 5, { p: [Math.sin(k * 1.7) * .3, .4 + k * .12, Math.cos(k * 1.7) * .3], r: [Math.sin(k) * .3, 0, Math.cos(k) * .3], col: [0x3a5a6a, 0x9ae8f0], glow: .5 }); gm.pop(); }
-    const m = gm.mesh(M.world); cell.group.add(m); for (let i = 0; i < 6; i++) { const a = i * 1.05 + .3, r = 6 + (i % 3) * 4; cell.col.add({ x: x0 + Math.cos(a) * r, z: z0 + Math.sin(a) * r, r: 1.2 }); }
+  { const x0 = CRATER.x, z0 = CRATER.z, y = 2.2;
+    for (let i = 0; i < 6; i++) { const a = i * 1.05 + .3, r = 6 + (i % 3) * 4; g.push(x0 + Math.cos(a) * r, y - 2, z0 + Math.sin(a) * r, a, (7 + i % 2 * 2) / 7, 0, .2 + (i % 3) * .12); great(g, 'x_rib', gm => { gm.torus(7, .55, 6, 18, { p: [0, 0, 0], col: [0x2a2a34, 0x6a7080] }); gm.torus(7, .12, 4, 18, { p: [0, 0, .5], col: 0x7affc8, glow: 3 }); }, 'west', 140); g.pop(); }
+    for (let i = 0; i < 14; i++) { const a = i * 2.4, r = 3 + (i % 5) * 3.4; g.push(x0 + Math.cos(a) * r, y, z0 + Math.sin(a) * r, a, .85 + (i % 4) * .14); great(g, 'x_shard', gm => { for (let k = 0; k < 4; k++) gm.cone(.18, .9 + k * .3, 5, { p: [Math.sin(k * 1.7) * .3, .4 + k * .12, Math.cos(k * 1.7) * .3], r: [Math.sin(k) * .3, 0, Math.cos(k) * .3], col: [0x5ab0c0, 0xb8f4ff], glow: 3 }); }, 'west', 60); g.pop(); }
+    for (let i = 0; i < 6; i++) { const a = i * 1.05 + .3, r = 6 + (i % 3) * 4; cell.col.add({ x: x0 + Math.cos(a) * r, z: z0 + Math.sin(a) * r, r: 1.2 }); }
     cell.objs.push({ kind: 'touch', id: 'starwreck', x: x0 + 2, y, z: z0 + 4, r: 3, name: 'Something That Fell', verb: 'Touch', act: () => X.starWreck?.() }); cell.fires.push({ x: x0, y: y + 2, z: z0, c: [.4, 1, .85] }); sp('crater', x0, z0 + 16); }
 }
 EXTRA.push(build);
