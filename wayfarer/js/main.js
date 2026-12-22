@@ -118,10 +118,13 @@ import './arcana.js'; import './spellart.js'; import './perks.js'; import './cha
 import './cheats.js';
 import './audio.js';
 import './wildart.js';      // the trees, rocks and plants as models, near by
+import './meadow.js';       // grass and flowers
+import './lume.js';         // light and shadow
+import { groundReady, groundRest } from './ground.js';
 import './art.js';      // Rod's modelled art over the drawn world: imported last, so it is set down after everything else
 
 const fade = $('fade');
-let shown = 0, frames = 0, last = performance.now(), fpsN = 0, fpsT = 0;
+let grounded = false, up = false, shown = 0, frames = 0, last = performance.now(), fpsN = 0, fpsT = 0;
 function oops(e) { console.error(e); (window.wfErrors = window.wfErrors || []).push(String(e?.stack || e)); X.errLogTest?.keep(e?.message || e, (String(e?.stack || '').split('\n')[1] || '').trim(), e?.stack, true); if (shown++ < 3) X.toast?.('Something went wrong: ' + (e?.message || e) + ' (noted in your save)', 'warn'); }
 const playing = () => !!G.player && !G.creator && !G.titleCam && !G.player.dead;
 
@@ -131,14 +134,14 @@ function frame(now) {
   try {
     if (G.titleCam) Gm.titleFrame(dt);
     else if (G.creator) Gm.creatorFrame(dt);
-    else if (G.player && !G.paused) { poll(); Gm.update(dt); X.questTick?.(dt); fpsN++; fpsT += real; if (fpsT >= 4) { if (fpsN / fpsT < 25 && G.quality > 0 && S.opts && S.opts.q == null) { G.quality--; Gm.resize(); X.toast?.('Drawing a little softer to keep things smooth.'); } fpsN = 0; fpsT = 0; } }
+    else if (G.player && !G.paused) { poll(); Gm.update(dt); X.questTick?.(dt); fpsN++; fpsT += real; if (fpsT >= 4) { if (fpsN / fpsT < 25 && G.quality > 0 && S.opts && S.opts.q == null) { G.quality--; Gm.resize(); X.toast?.('Drawing a little softer to keep things smooth.'); } else if (fpsN / fpsT < 22 && G.quality === 0 && S.opts && S.opts.shadows == null && !X.shadeLow) { X.shadeLow = true; X.toast?.('Shadows are off, to keep things smooth. The switch is under System.'); } fpsN = 0; fpsT = 0; } }
     else if (G.player) { X.hud?.(dt); Gm.pausedFrame(dt); }
-    Gm.render(); if (++frames === 3) fade.classList.add('out');
+    Gm.render(); if (++frames >= 3 && grounded && !up) { up = true; fade.classList.add('out'); }
   } catch (e) { oops(e); }
 }
 
 try {
-  Gm.initWorld($('c')); initInput();
+  Gm.initWorld($('c')); initInput(); groundReady().then(() => { grounded = true; groundRest(); });      // the ground you start on is there before the curtain goes up
   addEventListener('resize', Gm.resize); addEventListener('orientationchange', () => setTimeout(Gm.resize, 250));
   document.addEventListener('visibilitychange', () => { if (document.hidden) { if (playing()) R.save(); } else last = performance.now(); });
   addEventListener('pagehide', () => { if (playing()) R.save(); });

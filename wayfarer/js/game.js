@@ -24,7 +24,7 @@ let shadowGeo, shadowMat, eid = 0, camD = 5.6; const camT = new THREE.Vector3();
 export function initWorld(canvas) {
   const r = G.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); r.outputColorSpace = THREE.LinearSRGBColorSpace;
   G.scene = new THREE.Scene(); G.cam = new THREE.PerspectiveCamera(52, 1, .2, 1500); initMaterials(buildSurfaceSet()); G.fx = new Particles(fxSheet()); G.scene.add(G.fx.mesh);
-  shadowGeo = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2); shadowMat = new THREE.MeshBasicMaterial({ map: blobTex(), transparent: true, depthWrite: false, fog: false });
+  shadowGeo = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2); shadowMat = new THREE.MeshBasicMaterial({ map: blobTex(), transparent: true, depthWrite: false, fog: false }); X.blob = v => { shadowMat.opacity = v; };
   const vale = buildVale(G.scene); buildPlaces(vale); finishVale(vale, G.scene); G.cells.vale = vale; resize();
 }
 export function resize() { const r = G.renderer; if (!r) return; const w = innerWidth, h = innerHeight; r.setPixelRatio(Math.min(devicePixelRatio || 1, G.quality > 1 ? 2 : G.quality < 1 ? 1 : 1.5)); r.setSize(w, h, false); G.cam.aspect = w / h; G.cam.fov = G.fov0 = w < h ? 62 : 52; G.cam.updateProjectionMatrix(); }
@@ -634,7 +634,7 @@ function updateLights(dt) {
       }
     }
   }
-  L.sort((a, b) => a[0] - b[0]); for (const l of L.slice(0, 3)) addLight(l[1], l[2], l[3], l[4], l[5][0] * fl, l[5][1] * fl, l[5][2] * fl);
+  L.sort((a, b) => a[0] - b[0]); for (const l of L.slice(0, 7)) addLight(l[1], l[2], l[3], l[4], l[5][0] * fl, l[5][1] * fl, l[5][2] * fl);
   if (c.outdoor && env.rain > .05) for (let i = 0; i < 2; i++) if (Math.random() < env.rain) { const x = p.x + (Math.random() - .5) * 18, z = p.z + (Math.random() - .5) * 18, y = c.hgt(x, z); if (y > (c.water || -99)) V.drip(x, y, z); }
   X.rain?.((env.rain || 0) * (c.outdoor ? 1 : .3));
   if (c.outdoor) { tWind -= dt; if (tWind <= 0) { tWind = 1.4 + Math.random() * 3.2; const a = Math.random() * TAU, r = 7 + Math.random() * 20; V.wind(p.x + Math.sin(a) * r - 4, p.y + 1.5 + Math.random() * 5, p.z + Math.cos(a) * r - 3); if (Math.random() < .5) V.leaf(p.x + Math.sin(a) * r * .6, p.y + 4, p.z + Math.cos(a) * r * .6); } }
@@ -666,7 +666,7 @@ export const render = () => {
   const root = (clearCloseView() || (G.menu === 'talk' && hideTalkListener)) && G.player?.model.root;
   const visible = root && root.visible;
   if (root) root.visible = false;
-  try { G.renderer.render(G.scene, G.cam); }
+  X.lume?.(); try { G.renderer.render(G.scene, G.cam); }
   finally { if (root) root.visible = visible; }
   if (G.snap) { const f = G.snap; G.snap = null; f(); } };      // the picture box takes its picture straight after a frame is drawn
 const _ne1 = new THREE.Color(.82, .95, 1), _ne2 = new THREE.Color(.5, .62, .78);

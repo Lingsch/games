@@ -8,11 +8,12 @@ import {relief,paving,plinth,triangle} from './relief.js';
 // Still to come: dungeons you go down into (the deep place is fought at its door for now), villages with people in,
 // fronts that move, societies to found, ships and dragons.
 import * as THREE from './three.js';
-import { G, S, X, dayOf, TAU } from './core.js';
+import { G, S, X, dayOf, TAU, smooth } from './core.js';
 import * as Gm from './game.js';
 import * as R from './rules.js';
 import { V } from './vfx.js';
 import { M } from './toon.js';
+import { TILE } from './atlas.js';
 import { GB, shade } from './geo.js';
 import { CGrid, env, clears, NOGRASS } from './world.js';
 import { MOBS } from './data.js';
@@ -25,6 +26,11 @@ import { seedOf, sizeOf } from './far.js';
 const { QD } = Q;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const cap = s => s[0].toUpperCase() + s.slice(1);
+// what a kind of country is made of, from its colours and what grows there: [open earth, woodland floor, which earth]. Earths from 8 up keep the country's own colour: 9 leaves, 10 soil, 11 sand (and snow), 12 dried clay, 13 cinders and bare stone
+const SOILS = [[/snow|\bice|glacier|aurora|drift|frozen|cloud top|sheets|silk/, 11], [/sand|dune|desert|salt|beach|strand|\bcay|wadi|wash|shallows|tid(e|al)|lagoon|cove|pearl|oasis|cactus|sheet/, 11], [/red |canyon|mesa|hoodoo|painted|rust|spice|cliff dwell|stony reg|tar pit|caravan|ant-hill|blood|mud-brick|bog-iron|slaughter|wallow|comb hills|wax/, 12],
+  [/rock|\bash|glass|obsidian|lava|cinder|scree|reef|shingle|battlefield|necropolis|bone|scrap|pipe|gear|flats|stalag|fossil|street|courts?\b|corridor|sprawl|vent|geyser|crater|skull|spine|peat|cave|vault|hall|amphitheatre|colossus|high pass|ridge|boulder|crag|cliff|quarry|gravel|islet|avenue|road|quarter|works|temple row|stairs|mole|hand|marrow|tooth|grotto|sulphur|brass|forge|scree|roost|spire|anvil|marble|\bdark\b|oil|table land|deep|slag|sea shore|crystal/, 13]];
+function soilOf(b) { const a = hx(b.lo), z = hx(b.hi), r = (a[0] + z[0]) / 2, g = (a[1] + z[1]) / 2, l = (a[2] + z[2]) / 2, wood = { pine: .5, oak: .3, giant: .8, bamboo: .6, shroom: .7, palm: .15, dead: .35 }[b.grows] || 0, green = g > r * 1.03 && g > l * 1.05;
+  if (!green) for (const [t, k] of SOILS) if (t.test(b.name)) return [k === 11 || k === 13 ? 1 : .95, 0, k]; return [green ? .04 : .10, wood, 10]; }
 const FS = () => S.world.far || (S.world.far = { lands: {} });
 const LS = id => FS().lands[id] || (FS().lands[id] = { q: 0, ph: 0, found: dayOf() });
 const HALF = { small: 92, middling: 124, big: 156, vast: 196 }, STEP = 4;
@@ -63,6 +69,7 @@ function streets(g,L,hgt){
   const path=paving(g,hgt);
   const {roads,color}=plans[L.zone];
   const deck=['isles','fen','sky','storm'].includes(L.zone);
+  path.tile=deck?TILE.planks:TILE.flag;
   const main=plans[L.zone].width;
   const edge=shade(color,.57);
   if(L.zone==='isles'){
@@ -193,7 +200,7 @@ function build(id) { const m = /^far_(\d+)_(\d+)$/.exec(id); if (!m) return null
     out.g+=(.45+wave-out.g)*wet;
     out.b+=(.51+wave-out.b)*wet;
   }
-  // the ground: one mesh, coloured by biome and height
+  // the ground: one mesh, laid like the Vale's own (glsl.js, GROUND). Each kind of country says what it is made of, and slopes, streets and the sea do the rest
   { const pos=[];
     for(let z=-half;z<half;z+=STEP)for(let x=-half;x<half;x+=STEP){
       const size=x>=-fine&&x<fine&&z>=-fine&&z<fine?2:STEP;
@@ -203,22 +210,22 @@ function build(id) { const m = /^far_(\d+)_(\d+)$/.exec(id); if (!m) return null
         pos.push(...p,...q,...r,...r,...q,...s);
       }
     }
-    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pos), 3)); geo.computeVertexNormals(); const lo = bio.map(b => hx(b.lo)), hi = bio.map(b => hx(b.hi));
-    g.add(geo, { col: (v, out, t) => { const k = bAt(v.x, v.z), q = Math.min(1, Math.max(0, (v.y - 1.5) / (amp * 1.6))) * .8 + h2(v.x, v.z, 3) * .2, d = Math.hypot(v.x, v.z), town = d < 30 ? 1 - d / 30 : 0; out.setRGB(lo[k][0] + (hi[k][0] - lo[k][0]) * q, lo[k][1] + (hi[k][1] - lo[k][1]) * q, lo[k][2] + (hi[k][2] - lo[k][2]) * q); if (town > 0) { out.r += (.62 - out.r) * town * .6; out.g += (.54 - out.g) * town * .6; out.b += (.42 - out.b) * town * .6; } tidal(v.x,v.z,out);
-      if(d<radius+3){
-        const steep=Math.max(Math.abs(hgt(v.x+1,v.z)-hgt(v.x-1,v.z)),Math.abs(hgt(v.x,v.z+1)-hgt(v.x,v.z-1)))/2;
-        const rock=Math.min(.84,Math.max(0,(steep-.28)*1.88));
-        out.r+=(.34-out.r)*rock;out.g+=(.26-out.g)*rock;out.b+=(.21-out.b)*rock;
-        if(L.zone==='isles'&&v.y>4.25)out.setRGB(.32,.48,.23);
-        out.multiplyScalar(.75+.025*v.y);
-      } } });
+    const lo = bio.map(b => hx(b.lo)), hi = bio.map(b => hx(b.hi)), soils = bio.map(soilOf), out = new THREE.Color(), pc = hx(plans[L.zone].color), dirt = [pc[0] * .5 + .31, pc[1] * .5 + .27, pc[2] * .5 + .21];
+    // what lies at a place: [paved, trodden, bare rock, open earth, woodland, kind of earth], and its colour in `out`
+    const soil = (x, z, y = hgt(x, z)) => { const k = bAt(x, z), s = soils[k], q = Math.min(1, Math.max(0, (y - 1.5) / (amp * 1.6))) * .8 + h2(x, z, 3) * .2, d = Math.hypot(x, z), town = d < 30 ? 1 - d / 30 : 0; let earth = s[0], wood = s[1], kind = s[2]; out.setRGB(lo[k][0] + (hi[k][0] - lo[k][0]) * q, lo[k][1] + (hi[k][1] - lo[k][1]) * q, lo[k][2] + (hi[k][2] - lo[k][2]) * q); tidal(x, z, out); if (kind === 11 && out.r > .62 && out.b > .74) out.multiplyScalar(1.16);      // snow is white
+      if (L.zone === 'isles' && d < radius + 3) { if (y > 4.25) { out.setRGB(.36, .54, .26); earth = 0; } else { earth = 1; wood = 0; kind = 11; } } const steep = Math.max(Math.abs(hgt(x + 1, z) - hgt(x - 1, z)), Math.abs(hgt(x, z + 1) - hgt(x, z - 1))) / 2, rock = d < radius + 3 ? Math.min(.9, Math.max(0, (steep - .28) * 1.88)) : smooth((steep - .58) / .3); if (d < radius + 3) out.multiplyScalar(Math.min(1, .86 + .016 * y));
+      return [0, L.zone === 'isles' ? 0 : Math.min(.92, town * 1.5), rock, earth, wood, kind]; };
+    c.soil = soil; const N = pos.length / 3, nor = new Float32Array(N * 3), col = new Uint8Array(N * 3), dc = new Uint8Array(N * 3), w0 = new Uint8Array(N * 4), w1 = new Uint8Array(N * 4), seen = new Map(), u8 = v => Math.max(0, Math.min(255, v * 255 + .5 | 0));
+    for (let i = 0; i < N; i++) { const x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2], key = x * 4096 + z; let k = seen.get(key); if (k === undefined) { seen.set(key, i); const w = soil(x, z, y), nx = hgt(x - 1, z) - hgt(x + 1, z), nz = hgt(x, z - 1) - hgt(x, z + 1), l = Math.hypot(nx, 2, nz); nor[i * 3] = nx / l; nor[i * 3 + 1] = 2 / l; nor[i * 3 + 2] = nz / l; col[i * 3] = u8(out.r); col[i * 3 + 1] = u8(out.g); col[i * 3 + 2] = u8(out.b); for (let q = 0; q < 3; q++) dc[i * 3 + q] = u8(dirt[q]); for (let q = 0; q < 4; q++) w0[i * 4 + q] = u8(w[q]); w1[i * 4] = u8(w[4]); w1[i * 4 + 1] = w[5]; }
+      else { for (let q = 0; q < 3; q++) { nor[i * 3 + q] = nor[k * 3 + q]; col[i * 3 + q] = col[k * 3 + q]; dc[i * 3 + q] = dc[k * 3 + q]; } for (let q = 0; q < 4; q++) { w0[i * 4 + q] = w0[k * 4 + q]; w1[i * 4 + q] = w1[k * 4 + q]; } } }
+    const geo = new THREE.BufferGeometry(), A = (n, a, k, u) => geo.setAttribute(n, new THREE.BufferAttribute(a, k, u)); A('position', new Float32Array(pos), 3); A('normal', nor, 3); A('color', col, 3, true); A('aDirt', dc, 3, true); A('aW0', w0, 4, true); A('aW1', w1, 4); A('aRut', new Int8Array(N * 2), 2, true); c.group.add(new THREE.Mesh(geo, M.terrain));
     c.gcol = (x, z, out) => { const k = bAt(x, z), q = Math.min(1, Math.max(0, (hgt(x, z) - 1.5) / (amp * 1.6))) * .8 + h2(x, z, 3) * .2; out.setRGB(lo[k][0] + (hi[k][0] - lo[k][0]) * q, lo[k][1] + (hi[k][1] - lo[k][1]) * q, lo[k][2] + (hi[k][2] - lo[k][2]) * q); tidal(x,z,out); return k; }; }      // the ground's colour at a point, for what grows on it (farsky.js)
   // what grows
   const nProp = Math.round(half * half / 55); for (let i = 0; i < nProp; i++) { const x = (r() * 2 - 1) * (half - 4), z = (r() * 2 - 1) * (half - 4); if (Math.hypot(x, z) < 36) continue; const b = bio[bAt(x, z)], kind = r() < .72 ? b.grows : 'none', edge = Math.hypot(x,z)<radius+2;
     // Keep the original generator stream for quest sites beyond the town.
     const cr = plant(edge?new GB():g, kind, x, hgt(x, z), z, r); if (cr&&!edge) { c.col.add({ x, z, r: cr, low: true }); if (cr >= .25) (c.hooks = c.hooks || []).push({ x, z, y: hgt(x, z), top: 3.6, tree: true }); } }
   streets(g,L,hgt);
-  const path=paving(g,hgt);
+  const path=paving(g,hgt);path.tile=['isles','fen','sky','storm'].includes(L.zone)?TILE.planks:TILE.flag;
   const pal = [[0xe8dcc0, 0x8a3a2a], [0xd0c8b0, 0x3a5a7a], [0xc8b090, 0x5a3a20], [0xe0e0d8, 0x2a2a30], [0xb89868, 0x7a2a1a], [0xd8d0c0, 0x3a6a3a]][(h2(L.gx, L.gy, 9) * 6) | 0], P = L.places;
   for(let i=0;i<30;i++){
     const {x,z,yaw,big,at,name}=address(L,i);

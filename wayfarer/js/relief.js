@@ -133,7 +133,7 @@ function clip(poly,a,b,c){
   return result;
 }
 export function paving(g,ground,checker=false){
-  return (x,z,yaw,width,length,color,lift=.038,glow=0)=>{
+  const lay=(x,z,yaw,width,length,color,lift=.038,glow=0)=>{
     const co=Math.cos(yaw),sn=Math.sin(yaw);
     const corners=[[-1,-1],[-1,1],[1,1],[1,-1]].map(([a,b])=>[x+(a*width*co+b*length*sn)/2,z+(b*length*co-a*width*sn)/2]);
     const xs=corners.map(p=>p[0]),zs=corners.map(p=>p[1]);
@@ -156,11 +156,12 @@ export function paving(g,ground,checker=false){
             if(ny<.000001)continue;
             const size=Math.hypot(nx,ny,nz);
             for(const pt of [verts[0],verts[j-1],verts[j]]){
-              g.P.push(...pt);g.N.push(nx/size,ny/size,nz/size);g.C.push((color>>16&255)/255,(color>>8&255)/255,(color&255)/255);g.UV.push(0,0);g.FX.push(-1,0,glow);
+              g.P.push(...pt);g.N.push(nx/size,ny/size,nz/size);g.C.push((color>>16&255)/255,(color>>8&255)/255,(color&255)/255);const w=glow?-1:lay.tile??-1;g.UV.push((pt[0]*co-pt[2]*sn)*.5,(pt[0]*sn+pt[2]*co)*.5);g.FX.push(w,0,glow);      // laid with stones or boards that run with the street
             }
           }
         }
       }
     }
   };
+  return lay;
 }

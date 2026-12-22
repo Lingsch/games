@@ -1,7 +1,11 @@
-// Wayfarer: the cel shader and everything drawn with it. Two flat tones per surface (lit / shade), a hard edge
-// between them, tinted shadows, a light rim, distance haze. No engine lights: the sun, the shade colour and up to
-// four small lights (fires, torches, spells) are plain uniforms shared by every material.
+// Wayfarer: the shader and everything drawn with it. A lit tone and a shade tone per surface, tinted shadows, a light rim,
+// distance haze. What light there is, and what stands in its way, is worked out by lume.js and shared with every material here:
+// the sun or moon with the shadows it throws, the sky and the ground giving some of it back, and up to eight fires and lamps.
 import * as THREE from './three.js';
+import { LUME, LAY, GROUND, DEEPS, MEADOW } from './glsl.js';
+
+export const NL = 8, dmap = n => { const t = new THREE.DepthTexture(n, n, THREE.UnsignedIntType); t.compareFunction = THREE.LessEqualCompare; t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t; };
+const NOSH = dmap(1), ONE = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); ONE.needsUpdate = true; const one3 = v => { const t = new THREE.DataArrayTexture(new Uint8Array(v), 1, 1, 1); t.format = THREE.RGBAFormat; t.needsUpdate = true; return t; };
 
 const v4 = () => new THREE.Vector4(0, -999, 0, 0);
 export const U = {
@@ -10,11 +14,17 @@ export const U = {
   uShade: { value: new THREE.Color(.6, .63, .82) }, uFogCol: { value: new THREE.Color(.72, .86, 1) }, uFogNear: { value: 110 }, uFogFar: { value: 340 }, uFogMax: { value: .88 },
   uCharDir: { value: new THREE.Vector3(.5, .64, .58).normalize() }, uCharShade: { value: new THREE.Color(.76, .65, .71) },
   uCamPos: { value: new THREE.Vector3() }, uWind: { value: new THREE.Vector3(.11, 0, .08) }, uGlow: { value: 0 }, uArr: { value: null },
-  uPL: { value: [v4(), v4(), v4(), v4()] }, uPLc: { value: [new THREE.Color(0, 0, 0), new THREE.Color(0, 0, 0), new THREE.Color(0, 0, 0), new THREE.Color(0, 0, 0)] },
+  uPL: { value: Array.from({ length: NL }, v4) }, uPLc: { value: Array.from({ length: NL }, () => new THREE.Vector4()) }, uNL: { value: 0 }, uPolar: { value: ONE },      // the small lights; each has a row in uPolar that says how far it sees, all round
+  uSh0: { value: NOSH }, uSh1: { value: NOSH }, uShD: { value: NOSH }, uShM0: { value: new THREE.Matrix4() }, uShM1: { value: new THREE.Matrix4() }, uShMD: { value: new THREE.Matrix4() }, uShP: { value: new THREE.Vector4(0, .001, .001, .001) }, uShOff: { value: .05 },      // shadows: close by, far off, and of whatever moves
+  uBounce: { value: new THREE.Color(.94, .95, .9) }, uWet: { value: 0 }, uNz: { value: ONE }, uCl: { value: new THREE.Vector4(0, 0, 0, .0042) }, uTop: { value: ONE }, uTopP: { value: new THREE.Vector4(0, 0, 0, 0) }, uTopY: { value: 0 }, uMist: { value: new THREE.Vector4(0, 0, 5, .016) }, uFoot: { value: new THREE.Vector4(0, -99, 0, .9) },
+  uG: { value: one3([128, 128, 128, 128]) }, uGn: { value: one3([128, 128, 255, 255]) }, uGq: { value: new THREE.Vector4(1, 1, 0, 0) },      // the ground (ground.js)
 };
 
 const VERT = /* glsl */`
 uniform float uTime; uniform vec3 uWind;
+#ifdef SWAY
+uniform vec2 uReach; uniform vec4 uFoot; uniform vec4 uCl; ${MEADOW}
+#endif
 varying vec3 vCol; varying vec3 vN; varying vec3 vW; varying vec2 vUv; varying float vD;
 #include <skinning_pars_vertex>
 #ifdef USE_SKINNING
@@ -24,8 +34,12 @@ uniform vec4 uCloth;
 attribute vec3 aFx; varying vec3 vFx;
 #endif
 #ifdef TERRAIN
-attribute vec4 aBlend; varying vec4 vBlend; attribute float aPave; varying float vPave;
+attribute vec4 aW0; attribute vec4 aW1; attribute vec3 aDirt; attribute vec2 aRut; varying vec4 vW0; varying vec3 vDirt; varying float vWood; varying vec2 vRut; flat varying vec2 vKind;
 #endif
+#ifdef DEEP
+attribute vec2 aEdge; varying vec2 vEdge;
+#endif
+uniform mat4 uShM0, uShM1, uShMD; uniform float uShOff; varying vec3 vS0, vS1, vSD;
 void main(){
   vec4 wp = vec4(position, 1.); vec3 n = normal;
   #ifdef USE_SKINNING
@@ -45,10 +59,13 @@ void main(){
     if (aFx.y > 0.) { float ph = uTime * 1.6 + wp.x * .31 + wp.z * .23; wp.x += sin(ph) * aFx.y * uWind.x; wp.z += cos(ph * .83) * aFx.y * uWind.z; wp.y += sin(ph * 1.3) * aFx.y * .02; }
   #endif
   #ifdef SWAY
-    float ph2 = uTime * 2.1 + wp.x * .6 + wp.z * .5; float k = position.y * position.y;
-    wp.x += sin(ph2) * k * uWind.x * 2.4; wp.z += cos(ph2 * .9) * k * uWind.z * 2.4;
+    float ph2 = uTime * 2.1 + wp.x * .6 + wp.z * .5; float k = position.y * position.y * 1.6 + position.y * .25; float gust = smoothstep(.42, .72, textureLod(uNz, wp.xz * .011 + uCl.xy * 9., 0.).g);      // gusts run over the grass in waves, light on the backs of the blades
+    wp.x += (sin(ph2) * .8 + gust * 2.6) * k * uWind.x * 2.4; wp.z += (cos(ph2 * .9) * .8 + gust * 2.6) * k * uWind.z * 2.4; vN = normalize(mix(vN, vec3(0., 1., 0.), .82));
     #ifdef USE_INSTANCING
-      vec3 root = (modelMatrix * instanceMatrix * vec4(0., 0., 0., 1.)).xyz; wp.y = mix(root.y, wp.y, smoothstep(1.2, 2.8, distance(root, cameraPosition)));      // a tuft against the lens ducks, so one blade never fills the screen
+      vec3 root = (modelMatrix * instanceMatrix * vec4(0., 0., 0., 1.)).xyz; float up = smoothstep(1.2, 2.8, distance(root, cameraPosition));      // a tuft against the lens ducks, so one blade never fills the screen
+      if (uReach.x != 0.) { float pri = fract(sin(dot(floor(root.xz * 16.), vec2(12.9898, 78.233))) * 43758.5453), far = abs(uReach.x) * (1. - uReach.y * pri); up *= 1. - smoothstep(far * .80, far, distance(root.xz, uFoot.xz)); }      // thinner and lower towards the edge of what is drawn, so that nothing springs up
+      vec2 fw = root.xz - uFoot.xz; float fl = length(fw), fk = (1. - smoothstep(.15, uFoot.w, fl)) * step(abs(root.y - uFoot.y), .9); wp.xz += fw / max(fl, .05) * fk * position.y * 1.1; up *= 1. - .55 * fk;      // and it parts round your feet
+      wp.y = mix(root.y, wp.y, up); if (up <= .001) wp.xyz = root;
     #endif
   #endif
   vW = wp.xyz; vUv = uv; vCol = vec3(1.);
@@ -58,17 +75,23 @@ void main(){
   #ifdef USE_INSTANCING_COLOR
     vCol *= instanceColor;
   #endif
-  #ifdef TERRAIN
-    vBlend = aBlend; vPave = aPave;
+  #if defined(SWAY) && defined(USE_INSTANCING)
+    if (uReach.x > 0.) vCol = meadow(vCol, root.xz); vCol *= 1. + gust * position.y * .55;
   #endif
+  #ifdef DEEP
+    vEdge = aEdge;
+  #endif
+  #ifdef TERRAIN
+    vW0 = aW0; vRut = aRut; vDirt = aDirt; vWood = aW1.x / 255.; vKind = aW1.yz;
+  #endif
+  { vec4 so = vec4(vW + vN * uShOff, 1.); vS0 = (uShM0 * so).xyz; vSD = (uShMD * so).xyz; vS1 = (uShM1 * vec4(vW + vN * uShOff * 5., 1.)).xyz; }
   vec4 mv = viewMatrix * wp; vD = -mv.z; gl_Position = projectionMatrix * mv;
 }`;
 
 const FRAG = /* glsl */`
 precision highp float; precision mediump sampler2DArray;
 uniform vec3 uSunDir, uSunCol, uShade, uFogCol, uCamPos, uTint, uCharDir, uCharShade; uniform float uFogNear, uFogFar, uFogMax, uBand, uSoft, uRim, uFlash, uAlpha, uGlow, uLit;
-uniform vec4 uPL[4]; uniform vec3 uPLc[4];
-#if defined(USE_ARR) || defined(TERRAIN)
+#ifdef USE_ARR
 uniform sampler2DArray uArr;
 #endif
 uniform vec4 uSee;
@@ -79,11 +102,20 @@ uniform vec4 uEyeP; uniform vec2 uEye, uPup; uniform vec3 uIris;
 #endif
 #endif
 varying vec3 vCol; varying vec3 vN; varying vec3 vW; varying vec2 vUv; varying float vD;
+${MEADOW}
+uniform vec4 uMist;
+${LUME}
 #ifdef USE_FX
 varying vec3 vFx;
 #endif
+#if defined(TERRAIN) || defined(DEEP)
+${LAY}
+#endif
 #ifdef TERRAIN
-varying vec4 vBlend; varying float vPave;
+${GROUND}
+#endif
+#ifdef DEEP
+${DEEPS}
 #endif
 void main(){
   #if !defined(TERRAIN) && !defined(CHAR)
@@ -99,18 +131,10 @@ void main(){
       if (st > 0. && st < sl - .9) { float so = length(sr - sd * st) / (uSee.w * (.3 + .7 * st / sl)); if (so < .78 + .4 * fract(dot(floor(gl_FragCoord.xy), vec2(.5, .25)))) discard; } }
   #endif
   vec3 base = vCol * uTint;
-  #ifdef TERRAIN
-    vec2 tu = vW.xz * .17;
-    vec3 tx = texture(uArr, vec3(tu, 0.)).rgb * vBlend.x + texture(uArr, vec3(tu * 1.3, 1.)).rgb * vBlend.y
-            + texture(uArr, vec3(tu * .55, 2.)).rgb * vBlend.z + texture(uArr, vec3(tu * 1.6, 3.)).rgb * vBlend.w;
-    base *= tx;
-    float pvGlow = 0.;
-    { float sty = floor(vPave + .5), pw = vBlend.w; if (sty > .5 && pw > .01) { vec2 q = vW.xz; vec3 pc;      // every town paves its own way
-      if (sty < 1.5) { vec2 g = vec2(q.x / 2.1 + floor(q.y / 1.3) * .5, q.y / 1.3), f = fract(g), id = floor(g); float j = smoothstep(0., .05, f.x) * smoothstep(1., .95, f.x) * smoothstep(0., .08, f.y) * smoothstep(1., .92, f.y), h = fract(sin(dot(id, vec2(12.9898, 78.233))) * 43758.5453); pc = mix(vec3(.36, .4, .47), vec3(.74, .78, .85) + (h - .5) * .14, j); }
-      else if (sty < 2.5) { float s = sin(q.y * 2.4 + sin(q.x * .13) * 1.6), r2 = smoothstep(.75, 1., s); pc = vec3(.84, .6, .38) * (.82 + .3 * texture(uArr, vec3(tu * 1.3, 1.)).r) * (1. - .22 * r2); }
-      else if (sty < 3.5) { vec2 g = q / 2.6, f = fract(g), id = floor(g); float j = smoothstep(0., .07, f.x) * smoothstep(1., .93, f.x) * smoothstep(0., .07, f.y) * smoothstep(1., .93, f.y), h = fract(sin(dot(id, vec2(41.3, 17.7))) * 9741.37); pc = mix(vec3(.2, .42, .16), vec3(.58, .62, .5) + (h - .5) * .16, j); if (h > .55) { float dd = abs(f.x - .5) + abs(f.y - .5); pc *= 1. - .22 * smoothstep(.035, 0., abs(dd - .3)); } }
-      else { vec2 h2 = q / 1.7, r = vec2(1., 1.7320508), a = mod(h2, r) - r * .5, b = mod(h2 - r * .5, r) - r * .5, gv = dot(a, a) < dot(b, b) ? a : b; float ed = .5 - max(abs(gv.x), dot(abs(gv), normalize(r))), j = smoothstep(0., .06, ed); pc = mix(vec3(.5, .2, .05), vec3(.15, .15, .18) + .04 * sin(q.x * .7 + q.y * .5), j); pvGlow = (1. - j) * pw; }
-      base = mix(base, pc, pw); } }
+  #if defined(DEEP)
+    Gd gd = deepHere(vCol); base = gd.c; gV = normalize(uCamPos - vW);
+  #elif defined(TERRAIN)
+    Gd gd = groundHere(vCol); base = gd.c;
   #else
     #if defined(USE_ARR) && defined(USE_FX)
       if (vFx.x > -.5) base *= texture(uArr, vec3(vUv, floor(vFx.x + .5))).rgb;
@@ -127,18 +151,25 @@ void main(){
     #endif
     base *= t.rgb;
   #endif
-  vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n;
-  #ifdef CHAR
-    float lit = max(smoothstep(uBand - uSoft, uBand + uSoft, dot(n, uCharDir)), uLit);
-    vec3 c = base * mix(uCharShade, uSunCol, lit);
-  #else
-    float lit = max(smoothstep(uBand - uSoft, uBand + uSoft, dot(n, uSunDir)), uLit);
-    vec3 c = base * mix(uShade, uSunCol, lit);
+  vec3 n = normalize(vN);
+  #ifndef SWAY
+    if (!gl_FrontFacing) n = -n;      // blades of grass are lit alike from both sides
   #endif
-  for (int i = 0; i < 4; i++) {
-    vec3 d = uPL[i].xyz - vW; float l = length(d); float a = 1. - l / max(uPL[i].w, .001);
-    if (a > 0.) { float nl = max(dot(n, d / max(l, .001)), 0.) * .6 + .4; float s = smoothstep(.10, .14, a * nl) * .5 + smoothstep(.42, .47, a * nl) * .5; c += base * uPLc[i] * s; }
-  }
+  float sky = openSky(vW + vN * mix(.75, .05, abs(vN.y)));
+  #ifdef DEEP
+    n = normalize(n + gd.n); vec3 c = base * mix(uShade, uSunCol, uLit * (.72 + .56 * max(dot(n, uSunDir), 0.)));
+  #elif defined(CHAR)
+    float lit = max(smoothstep(uBand - uSoft, uBand + uSoft, dot(n, uCharDir)) * (.25 + .75 * sunlit(1.)), uLit);
+    vec3 c = base * mix(uCharShade * mix(.74, 1., sky), uSunCol, lit);
+  #else
+    #ifdef TERRAIN
+      n = normalize(n + gd.n); float lit = smoothstep(-.12, .98, dot(n, uSunDir)) * sunlit(1.);
+    #else
+      float lit = smoothstep(uBand - uSoft, uBand + uSoft, dot(n, uSunDir)); if (uLit < .01) lit *= sunlit(lit); lit = max(lit, uLit);
+    #endif
+    vec3 c = base * mix(uShade * mix(uBounce, vec3(1.), .5 + .5 * n.y) * mix(.56, 1., sky), uSunCol * mix(.86, 1., sky), lit);
+  #endif
+  c += base * lamps(n);
   #ifdef RIM
     vec3 v = normalize(uCamPos - vW); float rim = smoothstep(.6, .68, 1. - max(dot(n, v), 0.));
     c += uRim * rim * lit * uSunCol * (base * .5 + .12);
@@ -147,19 +178,23 @@ void main(){
     if (vFx.z > 2.5) c = base * 1.24; else if (vFx.z > .5) c = mix(c * .5 + vec3(.05, .09, .15), base * vec3(1.55, 1.25, .7), vFx.z > 1.5 ? 1. : uGlow);
   #endif
   #ifdef TERRAIN
-    c += vec3(1., .42, .08) * pvGlow * .9;
+    c += gd.e;
   #endif
+  c = min(c, .82) + .18 * (1. - exp(-max(c - .82, 0.) * 4.2));      // bright light settles into the colour instead of burning it white
   c = mix(c, vec3(1.), uFlash);
-  c = mix(c, uFogCol, smoothstep(uFogNear, uFogFar, vD) * uFogMax);
+  { vec3 vd = vW - uCamPos; float vl = max(length(vd), .001), hz = smoothstep(uFogNear, uFogFar, vD) * uFogMax; if (uMist.x > 0.) hz = max(hz, uMist.x * (1. - exp(-vl * uMist.w)) * smoothstep(uMist.y + uMist.z, uMist.y, vW.y));      // haze with distance, mist in the hollows at dawn, and both of them bright towards the sun
+    c = mix(c, mix(uFogCol, uSunCol, uShP.x * .40 * pow(max(dot(vd / vl, uSunDir), 0.), 5.)), hz); }
   gl_FragColor = vec4(c, uAlpha);
 }`;
 
+export const DEPTH = () => new THREE.ShaderMaterial({ uniforms: { ...U, uCloth: { value: new THREE.Vector4() } }, vertexShader: VERT, fragmentShader: 'precision mediump float; void main(){ gl_FragColor = vec4(1.); }', defines: { USE_FX: 1 }, side: THREE.DoubleSide, vertexColors: false });      // what a thing looks like to the sun: only how far off it is
+export const isToon = m => m.isShaderMaterial && m.fragmentShader === FRAG;
 // o: { arr, fx, terrain, sway, rim, map, band, soft, tint, side, transparent, vc, lit }
 export function toonMat(o = {}) {
   const defines = {};
-  if (o.arr) defines.USE_ARR = 1; if (o.fx) defines.USE_FX = 1; if (o.terrain) defines.TERRAIN = 1; if (o.sway) defines.SWAY = 1; if (o.rim) defines.RIM = 1; if (o.map) defines.USE_MAP2 = 1; if (o.char) defines.CHAR = 1; if (o.eyes) defines.EYES = 1;
+  if (o.arr) defines.USE_ARR = 1; if (o.fx) defines.USE_FX = 1; if (o.terrain) defines.TERRAIN = 1; if (o.sway) defines.SWAY = 1; if (o.rim) defines.RIM = 1; if (o.map) defines.USE_MAP2 = 1; if (o.char) defines.CHAR = 1; if (o.eyes) defines.EYES = 1; if (o.deep) defines.DEEP = 1;
   const uniforms = { ...U, uBand: { value: o.band ?? .1 }, uSoft: { value: o.soft ?? .025 }, uRim: { value: o.rim ?? 0 }, uTint: { value: new THREE.Color(o.tint ?? 0xffffff) },
-    uFlash: { value: 0 }, uAlpha: { value: o.alpha ?? 1 }, uLit: { value: o.lit ?? 0 }, uMap: { value: o.map || null }, uUvT: { value: new THREE.Vector4(0, 0, 1, 1) } };
+    uFlash: { value: 0 }, uAlpha: { value: o.alpha ?? 1 }, uLit: { value: o.lit ?? 0 }, uReach: { value: new THREE.Vector2(...(o.reach || [0, 0])) }, uMap: { value: o.map || null }, uUvT: { value: new THREE.Vector4(0, 0, 1, 1) } };
   if (o.char) uniforms.uCloth = { value: new THREE.Vector4(0, 0, 0, .008) };
   if (o.eyes) { uniforms.uEyeP = { value: new THREE.Vector4(...o.eyes.p) }; uniforms.uEye = { value: new THREE.Vector2() }; uniforms.uPup = { value: new THREE.Vector2(...o.eyes.pup) }; uniforms.uIris = { value: new THREE.Color(o.eyes.iris) }; }
   const m = new THREE.ShaderMaterial({ uniforms, vertexShader: VERT, fragmentShader: FRAG, defines, vertexColors: o.vc !== false, side: o.side ?? THREE.FrontSide, transparent: !!o.transparent });
@@ -177,9 +212,10 @@ export function initMaterials(arr) {
   U.uArr.value = arr;
   M.world = toonMat({ arr: 1, fx: 1, band: .12, soft: .03 });                  // buildings, trees, rocks, props (texture layer per vertex)
   M.worldIn = toonMat({ arr: 1, fx: 1, band: .12, soft: .03, lit: .55 });      // interiors: walls face inward, softly lit
-  M.terrain = toonMat({ terrain: 1, band: .05, soft: .5 });
+  M.terrain = toonMat({ terrain: 1 });
+  M.deep = toonMat({ deep: 1, lit: .5 }); Object.assign(M.deep.uniforms, { uG: { value: U.uG.value }, uGn: { value: U.uGn.value }, uDp: { value: new THREE.Vector4(4, 4, 1, .3) }, uDust: { value: new THREE.Color(.4, .35, .3) } });      // the floors underground (ground.js, dungeonart.js)
   M.char = toonMat({ char: 1, rim: .55, band: .08, soft: .02 });                        // people and creatures (vertex colour only)
-  M.grass = toonMat({ sway: 1, band: -.3, soft: .5, side: THREE.DoubleSide });
+  M.grass = toonMat({ sway: 1, band: -.3, soft: .5, side: THREE.DoubleSide }); M.turf = toonMat({ sway: 1, band: -.3, soft: .5, side: THREE.DoubleSide, reach: [20, .7] }); M.tall = toonMat({ sway: 1, band: -.3, soft: .5, side: THREE.DoubleSide, reach: [44, .5] }); M.bloom = toonMat({ sway: 1, band: -.3, soft: .5, side: THREE.DoubleSide, reach: [-44, .5] });      // farsky's own, the meadow close by, its taller tufts, and flowers (which keep their own colours)
   M.flat = toonMat({ band: -1, soft: .01 });                                   // always lit (signs, small glowing things)
 }
 // a material of its own for one character (so it can flash white, fade, or be tinted like a ghost)
@@ -286,5 +322,5 @@ export class Particles {
 }
 // small lights: call clearLights() each frame, then addLight for the nearest few
 let nPL = 0;
-export function clearLights() { nPL = 0; for (let i = 0; i < 4; i++) { U.uPL.value[i].set(0, -999, 0, 0); U.uPLc.value[i].setRGB(0, 0, 0); } }
-export function addLight(x, y, z, r, cr, cg, cb) { if (nPL >= 4) return; U.uPL.value[nPL].set(x, y, z, r); U.uPLc.value[nPL].setRGB(cr, cg, cb); nPL++; }
+export function clearLights() { nPL = 0; U.uNL.value = 0; }
+export function addLight(x, y, z, r, cr, cg, cb) { if (nPL >= NL) return; U.uPL.value[nPL].set(x, y, z, r); U.uPLc.value[nPL].set(cr, cg, cb, 0); U.uNL.value = ++nPL; }

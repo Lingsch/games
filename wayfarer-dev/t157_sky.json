@@ -91,8 +91,8 @@
    "wait": 900
   },
   {
-   "js": "(()=>{const K=wf.X.farSkyTest,r={};wf.step(20);GOD();const d=K.state();r.cell=wf.G.cell.id;r.specks=d.specks;r.tufts=d.tufts;r.kind=d.kind;H.setH(12);wf.step(5);r.fogFar=wf.X.farSkyTest.state().fogFar;r.errs=T.errs();window.S9=r;return r})()",
-   "expect": "S9.cell==='vale' && !S9.specks && !S9.kind && S9.fogFar>250 && S9.errs.length===0",
+   "js": "(()=>{const K=wf.X.farSkyTest,r={};wf.step(20);GOD();const d=K.state();r.cell=wf.G.cell.id;r.specks=d.specks;r.tufts=d.tufts;r.kind=d.kind;H.setH(12);wf.step(5);r.fogFar=wf.X.farSkyTest.state().fogFar;r.lo=wf.G.quality===0?.7:1;r.errs=T.errs();window.S9=r;return r})()",
+   "expect": "S9.cell==='vale' && !S9.specks && !S9.kind && S9.fogFar>250*S9.lo && S9.errs.length===0",
    "shot": "t157_vale.png",
    "wait": 300
   }

@@ -33,9 +33,9 @@ X.wildTick = cell => {
   const cam = G.cam, e = cam.matrixWorld.elements, x = e[12], z = e[14]; let fx = -e[8], fz = -e[10]; const l = Math.hypot(fx, fz) || 1; fx /= l; fz /= l; const R = X.wildReach(), now = [];
   let fresh = group !== cell.group; group = cell.group;
   for (const ch of chunks) { const dx = Math.max(ch.x0 - x, 0, x - ch.x0 - CH), dz = Math.max(ch.z0 - z, 0, z - ch.z0 - CH), on = ch.built && dx * dx + dz * dz < R * R; if (on) { now.push(ch); if (!ch.wild || !ch.wl) { ch.wild = fresh = true; if (ch.mesh) ch.mesh.visible = false; was.add(ch); } } else if (ch.wild) { back(ch); was.delete(ch); fresh = true; } }
-  if (!fresh && seen && seen.R === R && Math.abs(seen.x - x) + Math.abs(seen.z - z) < .9 && seen.fx * fx + seen.fz * fz > .9975) return; seen = { x, z, fx, fz, R };
+  if (!fresh && seen && seen.all === X.allRound && seen.R === R && Math.abs(seen.x - x) + Math.abs(seen.z - z) < .9 && seen.fx * fx + seen.fz * fz > .9975) return; seen = { x, z, fx, fz, R, all: X.allRound };
   const wide = Math.min(1.35, Math.atan(Math.tan((cam.fov || 50) * Math.PI / 360) * (cam.aspect || 1)) + .24 + (l < .8 ? .4 : 0)), cs = Math.cos(wide), sn = Math.sin(wide);
-  for (const ch of now) { for (const [k, px, pz, mt, r, f] of list(ch)) { const dx = px - x, dz = pz - z, d = Math.hypot(dx, dz); if (d > r + 4) { const a = dx * fx + dz * fz, w = Math.abs(dx * fz - dz * fx); if (w * cs - a * sn > r) continue; } k.add(!!k.model && d < R * f, mt, group); }
+  for (const ch of now) { for (const [k, px, pz, mt, r, f] of list(ch)) { const dx = px - x, dz = pz - z, d = Math.hypot(dx, dz); if (d > r + 4 && !X.allRound) { const a = dx * fx + dz * fz, w = Math.abs(dx * fz - dz * fx); if (w * cs - a * sn > r) continue; } k.add(!!k.model && d < R * f, mt, group); }
     for (const p of ch.plants) if (p.mesh) { const g = Math.hypot(p.x - x, p.z - z) < R * .6 && pickGeo(p.kind) || plantShape(p.kind); if (p.mesh.geometry !== g) p.mesh.geometry = g; } }
   for (const k of kinds.values()) k.done(group);
 };

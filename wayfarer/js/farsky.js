@@ -108,37 +108,17 @@ function speckMesh() {
   const m = new THREE.Mesh(g, mat); m.frustumCulled = false; m.renderOrder = 6; m.visible = false; m.userData.n = N; return m;
 }
 
-// ---------- tufts: laid round you on the ground's own colour ----------
-let tufts = null, blooms = null, gCx = 1e9, gCz = 1e9, gCell = null;
-const _m4 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _p3 = new THREE.Vector3(), _s3 = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0), _cc = new THREE.Color(), _c2 = new THREE.Color();
-const NT = 1400, NB = 220;
-function initTufts() {
-  const gb = new GB(); for (let i = 0; i < 3; i++) { const a = i * 2.1 + .3, w = .11; gb.poly([[-w, 0, 0], [w, 0, 0], [w * .5, .34, .06], [0, .62 + i * .08, .16], [-w * .5, .34, .06]], { p: [Math.cos(a) * .1, 0, Math.sin(a) * .1], r: [0, a, 0], col: (v, c, t) => c.setScalar(.72 + t * .42), ds: 1 }); }
-  tufts = new THREE.InstancedMesh(gb.build(true), M.grass, NT); tufts.frustumCulled = false; tufts.count = 0;
-  const fb = new GB(); fb.cyl(.012, .014, .34, 4, { p: [0, .17, 0], col: 0x6ab84a }); fb.sph(.075, 6, 4, { p: [0, .36, 0], s: [1, .5, 1], col: 0xffffff }); fb.sph(.032, 5, 4, { p: [0, .385, 0], col: 0xffe060 });
-  blooms = new THREE.InstancedMesh(fb.build(true), M.grass, NB); blooms.frustumCulled = false; blooms.count = 0;
-  const one = new THREE.Color(1, 1, 1); tufts.setColorAt(0, one); blooms.setColorAt(0, one);
-}
+// ---------- what grows round you, on the ground's own colour (meadow.js) ----------
+let gCell = null; const _cc = new THREE.Color(), _c2 = new THREE.Color(), lands = new WeakMap();
 // is this ground the growing kind: green enough gets the full share, anything else a third of it
 const green = c => c.g > c.r * 1.04 && c.g > c.b * 1.08;
-function layTufts(c, px, pz) {
-  const z = zoneOf(c); if (!tufts) initTufts(); if (tufts.parent !== c.group) { c.group.add(tufts); c.group.add(blooms); }
-  gCx = px; gCz = pz; gCell = c; let n = 0, nf = 0; if (!z || !c.gcol || z.g <= 0) { tufts.count = blooms.count = 0; return; }
-  const st = 2.3, Rr = G.quality === 0 ? 30 : 42, i0 = Math.floor((px - Rr) / st), i1 = Math.floor((px + Rr) / st), j0 = Math.floor((pz - Rr) / st), j1 = Math.floor((pz + Rr) / st), lim = (c.half || 200) - 2, cap = G.quality === 0 ? 700 : NT;
-  const spots = Object.values(c.spots || {}).filter(s => s && s.x != null);
-  for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
-    const x = (i + hash2(i, j, 61) * .9) * st, zz = (j + hash2(i, j, 67) * .9) * st; if (Math.abs(x) > lim || Math.abs(zz) > lim || Math.hypot(x, zz) < 33 || Math.hypot(x - px, zz - pz) > Rr) continue;
-    c.gcol(x, zz, _cc); const share = z.g * (green(_cc) ? 1 : .34); if (hash2(i, j, 71) > share) continue;
-    let near = false; for (const s of spots) if (Math.abs(s.x - x) < 7 && Math.abs(s.z - zz) < 7) { near = true; break; } if (near) continue;
-    const h = c.hgt(x, zz); if (c.water != null && h < c.water + .08) continue;
-    const s = (.75 + hash2(i, j, 73) * .7); _q.setFromAxisAngle(_up, hash2(i, j, 79) * 6.28);
-    if (z.fl && nf < NB && hash2(i, j, 83) < z.fl * 2.2) { _m4.compose(_p3.set(x + .2, h - .02, zz + .15), _q, _s3.set(s * 1.3, s * 1.3, s * 1.3)); blooms.setMatrixAt(nf, _m4); _c2.set(z.fc[(hash2(i, j, 89) * z.fc.length) | 0]); blooms.setColorAt(nf++, _c2); }
-    if (n < cap) { _m4.compose(_p3.set(x, h - .03, zz), _q, _s3.set(s, s * z.gh, s)); tufts.setMatrixAt(n, _m4); _cc.setRGB(Math.min(1, _cc.r * 1.1 * z.tint[0]), Math.min(1, _cc.g * 1.12 * z.tint[1]), Math.min(1, _cc.b * 1.04 * z.tint[2])); tufts.setColorAt(n++, _cc); } }
-  tufts.count = n; blooms.count = nf; tufts.instanceMatrix.needsUpdate = blooms.instanceMatrix.needsUpdate = true; if (tufts.instanceColor) tufts.instanceColor.needsUpdate = true; if (blooms.instanceColor) blooms.instanceColor.needsUpdate = true;
-}
+function landFor(c) { let l = lands.get(c); if (l) return l; const z = zoneOf(c), lim = (c.half || 200) - 2, spots = Object.values(c.spots || {}).filter(s => s && s.x != null), fc = (z?.fc || [0xffffff]).map(h => { _c2.set(h); return [_c2.r, _c2.g, _c2.b]; });
+  l = { id: c.id, hgt: c.hgt, tint: (f, t) => fc[(t * fc.length) | 0], ok(x, zz) { if (!z || !c.gcol || z.g <= 0 || Math.abs(x) > lim || Math.abs(zz) > lim) return 0; const h = c.hgt(x, zz); if (c.water != null && h < c.water + .08) return 0; for (const s of spots) if (Math.abs(s.x - x) < 6 && Math.abs(s.z - zz) < 6) return 0; const w = c.soil?.(x, zz); if (w && (w[0] > .2 || w[2] > .5)) return 0; c.gcol(x, zz, _cc); const on = X.meadow.on, t = z.tint;
+      on.tall = z.gh; on.fl = (z.fl || 0) * 9; on.trod = w ? w[1] : Math.hypot(x, zz) < 30 ? 1 : 0; on.wood = w ? w[4] : 0; on.r = Math.min(1, _cc.r * t[0]); on.g = Math.min(1, _cc.g * t[1]); on.b = Math.min(1, _cc.b * t[2]); return Math.min(1, z.g * (green(_cc) ? 1 : .34)) * (1 - Math.min(1, on.trod * 1.4)) * (w ? 1 - .9 * w[3] : 1); } }; lands.set(c, l); return l; }
+function layTufts(c, px, pz) { gCell = c; if (!X.meadow) return; X.meadow.land(landFor(c), c.group); X.meadow.at(px, pz); }
 
 // ---------- every frame in a far land: the light of the hour, then the weather on top of it ----------
-const NOON_SUN = [1.07, 1.03, .95], NOON_SHADE = [.6, .64, .83], _f = new THREE.Color(), _g = new THREE.Color(), _n1 = new THREE.Color(.82, .95, 1), _n2 = new THREE.Color(.5, .62, .78);
+const NOON_SUN = [1.08, 1.03, .93], NOON_SHADE = [.56, .61, .78], _f = new THREE.Color(), _g = new THREE.Color(), _n1 = new THREE.Color(.82, .95, 1), _n2 = new THREE.Color(.5, .62, .78);
 const st = { kind: null, amt: 0, said: -1, sun: [0, 0, 0], night: 0, tufts: 0 };
 function light(c, dt) {
   const a = c.amb || {}, n = env.night || 0, h = hourOf(), day = h > 5.6 && h < 19.4, ds = env.dSun, dsh = env.dShade; if (!ds || !dsh) return;
@@ -169,8 +149,8 @@ function light(c, dt) {
   const z = zoneOf(c); if (z?.fly && n > .7 && !st.kind && p && Math.random() < dt * 6) { const an = Math.random() * 6.28, r = 3 + Math.random() * 13, x = p.x + Math.sin(an) * r, zz = p.z + Math.cos(an) * r; if (Math.hypot(x, zz) > 30) V.firefly(x, c.hgt(x, zz) + .4 + Math.random() * 1.3, zz); }
 }
 { const t0 = X.questTick; X.questTick = dt => { t0?.(dt); const c = G.cell, p = G.player; const far = c && p && (c.far || c.makers);
-    if (!far || c.dark) { if (fx) fx.visible = false; if (tufts && gCell && gCell !== c) { tufts.count = blooms.count = 0; gCell = null; gCx = 1e9; } if (far && c.dark && c.gcol && (gCell !== c || Math.hypot(p.x - gCx, p.z - gCz) > 7)) layTufts(c, p.x, p.z); st.kind = null; st.amt = 0; return; }
-    light(c, dt); if (c.far && (gCell !== c || Math.hypot(p.x - gCx, p.z - gCz) > 7)) { const ca = X.camAt?.() || p; layTufts(c, ca.x, ca.z); gCx = p.x; gCz = p.z; } st.tufts = tufts ? tufts.count : 0;
+    if (!far || c.dark) { if (fx) fx.visible = false; if (gCell && gCell !== c) gCell = null; if (far && c.dark && c.gcol) layTufts(c, p.x, p.z); st.kind = null; st.amt = 0; return; }
+    light(c, dt); if (c.far) { const ca = X.camAt?.() || p; layTufts(c, ca.x, ca.z); } { const K = X.meadow?.kinds(); st.tufts = K && gCell === c ? K.turf.count + K.tall.count : 0; }
   }; }
 
 // the reader's line for a land: what the sky does there
@@ -178,4 +158,4 @@ X.farSkyLine = L => { const z = Z[L?.zone]; if (!z || !z.w.length) return L?.zon
   const often = z.ch > .55 ? 'most days' : z.ch > .38 ? 'about every other day' : z.ch > .27 ? 'one day in three' : 'now and then'; const w = weatherAt(L);
   return 'Weather: ' + z.w.map(q => names[q[0]]).join(', ') + ', ' + often + '.' + (w.kind && w.amt > .1 ? ' Today: ' + names[w.kind] + '.' : w.kind ? ' Today: ' + names[w.kind] + ', between ' + Math.floor(w.from) + ' and ' + Math.ceil(w.to) % 24 + ' o\'clock.' : ' Today: clear.'); };
 X.farWeather = () => ({ kind: st.kind, amt: st.amt });
-X.farSkyTest = { Z, WX, SAY, weatherAt, state: () => ({ ...st, sun: st.sun.slice(), glow: U.uGlow.value, fogNear: U.uFogNear.value, fogFar: U.uFogFar.value, specks: !!fx?.visible, blooms: blooms ? blooms.count : 0, parentOk: !tufts || !G.cell || tufts.parent === G.cell.group || tufts.count === 0 }), force: (kind, amt = 1) => { force = kind ? { kind, amt } : null; }, relay: () => { gCx = 1e9; } };
+X.farSkyTest = { Z, WX, SAY, weatherAt, state: () => ({ ...st, sun: st.sun.slice(), glow: U.uGlow.value, fogNear: U.uFogNear.value, fogFar: U.uFogFar.value, specks: !!fx?.visible, blooms: (K => K ? K.daisy.count + K.poppy.count + K.cup.count + K.bell.count + K.clover.count : 0)(X.meadow?.kinds()), parentOk: (K => !K || !G.cell || K.turf.parent === G.cell.group || K.turf.count === 0)(X.meadow?.kinds()) }), force: (kind, amt = 1) => { force = kind ? { kind, amt } : null; }, relay: () => { X.meadow?.again(); } };

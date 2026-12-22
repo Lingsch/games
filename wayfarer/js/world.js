@@ -10,7 +10,13 @@ import { PLANTS } from './data.js';
 
 // The Vale is the square -400..400; the north (Saltmarrow's land and sea) runs from -400 up to -1600, and is wider
 export const WH = 400, HS = 2, CH = 80, X0 = -1840, X1 = 640, Z0 = -1600, Z1 = 400, NX = (X1 - X0) / HS + 1, NZ = (Z1 - Z0) / HS + 1, NCX = (X1 - X0) / CH, NCZ = (Z1 - Z0) / CH, HN = NX, CXV = (-WH - X0) / CH, CZV = (-WH - Z0) / CH;
-const H = new Float32Array(NX * NZ), REG = new Uint8Array(NX * NZ), RD = new Float32Array(NX * NZ), COL = new Float32Array(NX * NZ * 3), BLD = new Float32Array(NX * NZ * 4), PV = new Float32Array(NX * NZ);
+const H = new Float32Array(NX * NZ), REG = new Uint8Array(NX * NZ), RD = new Float32Array(NX * NZ), COL = new Float32Array(NX * NZ * 3), PV = new Uint8Array(NX * NZ);
+// what the ground is made of at every corner (glsl.js, GROUND): the colour of what grows there, the colour of trodden earth there, how much is
+// paved, trodden, bare rock and open earth, and then how far it is woodland floor and which kind of earth lies open
+const GT = new Uint8Array(NX * NZ * 3), DT = new Uint8Array(NX * NZ * 3), W4 = new Uint8Array(NX * NZ * 4), K2 = new Uint8Array(NX * NZ * 2), b8 = v => v <= 0 ? 0 : v >= 1 ? 255 : v * 255 + .5 | 0;
+const rgb8 = (A, i, o, k = 1) => { A[i * 3] = b8(o[0] * k); A[i * 3 + 1] = b8(o[1] * k); A[i * 3 + 2] = b8(o[2] * k); };
+const made = (i, pave, trod, rock, earth, wood, kind) => { W4[i * 4] = b8(pave); W4[i * 4 + 1] = b8(trod); W4[i * 4 + 2] = b8(rock * (1 - trod)); W4[i * 4 + 3] = b8(earth); K2[i * 2] = b8(wood); K2[i * 2 + 1] = kind; };
+const SANDY = 3, CLAY = 4, CINDER = 5, EARTH = 2;
 export const inPlay = (x, z, m = 4) => z > -WH - m ? (x > -WH + m ? Math.abs(x) < WH - m && z < WH - m : x < -WH - m && x > X0 + m && Math.abs(z) < WH - m) : (Math.abs(x) < X1 - m || (x < -664 - m && x > X0 + m && z < -420 - m && Math.abs(x + 1250) > 6 + m)) && z > Z0 + m;      // inside the walls of the world: the Vale, the north, the west beyond the Vale's wall, and (by river and by magic) the south and the east
 export const landOf = (x, z) => z > -WH ? (x < -WH ? 'west' : 'vale') : x > -650 ? 'north' : x > -1250 ? 'south' : 'east';
 export const inWest = (x, z) => x < -WH - 2 && z > -WH;
@@ -89,7 +95,7 @@ export const ISLES = [
 // how each town paves: 1 pale flagstones (the coast), 2 packed and rutted earth (the Reach), 3 great carved slabs with moss in the joints (the Thornwild), 4 six-sided basalt with fire in the cracks (the Cinderlands). The Vale keeps its cobbles.
 export const PAVE = [[0, -1000, 56, 1], [-90, -1028, 16, 1], [90, -1028, 16, 1], [-380, -985, 20, 1], [400, -925, 18, 1], [-880, -60, 40, 2], [-680, 120, 15, 2], [-1200, 244, 18, 2], [-1440, -220, 14, 2], [-1080, -860, 44, 3], [-830, -1160, 20, 3], [-752, -468, 10, 3], [-1400, -1000, 32, 4], [-1720, -980, 16, 4], [-1330, -560, 18, 4]];
 let paved = false;
-function applyPave() { for (const [px, pz, r, sty] of PAVE) { const R = r + 8; for (let zi = Math.max(0, Math.floor((pz - R - Z0) / HS)); zi <= Math.min(NZ - 1, Math.ceil((pz + R - Z0) / HS)); zi++) for (let xi = Math.max(0, Math.floor((px - R - X0) / HS)); xi <= Math.min(NX - 1, Math.ceil((px + R - X0) / HS)); xi++) { const i = zi * HN + xi, d = Math.hypot(X0 + xi * HS - px, Z0 + zi * HS - pz); if (d > R) continue; PV[i] = sty; const k = 1 - smooth((d - r) / 6), w = Math.max(BLD[i * 4 + 3], k * (sty === 2 ? .85 : 1)), o = 1 - BLD[i * 4 + 3], sc = o > .001 ? (1 - w) / o : 0; BLD[i * 4] *= sc; BLD[i * 4 + 1] *= sc; BLD[i * 4 + 2] *= sc; BLD[i * 4 + 3] = w; } } }
+function applyPave() { for (const [px, pz, r, sty] of PAVE) { const R = r + 8; for (let zi = Math.max(0, Math.floor((pz - R - Z0) / HS)); zi <= Math.min(NZ - 1, Math.ceil((pz + R - Z0) / HS)); zi++) for (let xi = Math.max(0, Math.floor((px - R - X0) / HS)); xi <= Math.min(NX - 1, Math.ceil((px + R - X0) / HS)); xi++) { const i = zi * HN + xi, d = Math.hypot(X0 + xi * HS - px, Z0 + zi * HS - pz); if (d > R) continue; PV[i] = sty; const k = 1 - smooth((d - r) / 6); W4[i * 4] = Math.max(W4[i * 4], b8(k * (sty === 2 ? .85 : 1))); } } }
 export const COBBLE = [[0, 0, 44], [0, -1000, 50], [-90, -1028, 15], [90, -1028, 15]];
 // ---------- the west: the Red Reach, beyond the Vale's west wall: canyon floor, terraced mesas, the Red Gash, the crater ----------
 export const GASH = [[-470, -330], [-560, -260], [-700, -230], [-820, -270], [-960, -210], [-1100, -80], [-1240, -10], [-1360, 130], [-1500, 200], [-1660, 250], [-1800, 230]];
@@ -222,29 +228,29 @@ function genTerrain() {
     REG[i] = NO ? nr.reg : mm > .5 ? 3 : wm > .5 ? 2 : wd > .5 ? 1 : hm > .45 ? 4 : 0;
     const n1 = N.fbm(x * .03 + 7, z * .03 + 2, 2), n2 = N.n2(x * .11, z * .11);
     mixc(P.f1, n1 > .5 ? P.f2 : P.f3, Math.abs(n1 - .5) * 1.7, o);
-    mixc(o, n2 > .5 ? P.w1 : P.w2, wd, o); mixc(o, n2 > .5 ? P.a1 : P.a2, wm, o); if (NO && REG[i] !== 2) mixc(o, P.n1, .35 + n1 * .2, o); mixc(P.m1, P.m2, clamp((n1 - .35) * 2.5, 0, 1), t); mixc(o, t, mm, o);
+    mixc(o, n2 > .5 ? P.w1 : P.w2, wd, o); mixc(o, n2 > .5 ? P.a1 : P.a2, wm, o); if (NO && REG[i] !== 2) mixc(o, P.n1, .35 + n1 * .2, o); mixc(P.m1, P.m2, clamp((n1 - .35) * 2.5, 0, 1), t); mixc(o, t, mm, o); rgb8(GT, i, o, .94 + n2 * .1); rgb8(DT, i, P.dirt, .94 + n2 * .1);
     const xi0 = Math.min(NX - 2, Math.max(1, xi)), zi0 = Math.min(NZ - 2, Math.max(1, zi)), sl = Math.hypot(H[zi0 * HN + xi0 + 1] - H[zi0 * HN + xi0 - 1], H[(zi0 + 1) * HN + xi0] - H[(zi0 - 1) * HN + xi0]) / (2 * HS);
     const rk = smooth((sl - .62) / .3), sand = smooth((1.0 - h) / .8) * (1 - mm * .6), rd = (1 - smooth((RD[i] - .9) / 1.5)) * (h > .2 ? 1 : 0);
     const cob = COBBLE.reduce((m, [cx, cz, r]) => Math.max(m, 1 - smooth((Math.hypot(x - cx, z - cz) - r) / 6)), 0);
     mixc(o, P.sand, sand, o); mixc(o, h < 0 ? P.under : o, smooth(-h / 1.5), o); mixc(o, n2 > .5 ? P.rock : P.rock2, rk, o); mixc(o, P.dirt, rd * (1 - cob), o); mixc(o, P.cob, cob, o);
     const sh = .94 + n2 * .1; COL[i * 3] = o[0] * sh; COL[i * 3 + 1] = o[1] * sh; COL[i * 3 + 2] = o[2] * sh;
-    let bg = 1, bd = Math.max(rd * (1 - cob), sand * .7), br = rk, bc2 = cob; bg = Math.max(0, 1 - bd - br - bc2); const s = bg + bd + br + bc2;
-    BLD[i * 4] = bg / s; BLD[i * 4 + 1] = bd / s; BLD[i * 4 + 2] = br / s; BLD[i * 4 + 3] = bc2 / s; }
+    made(i, cob, rd, rk, Math.max(sand, wm * .82), Math.min(1, wd * .9 + mm * .55), wm > .3 ? CINDER : SANDY); }
   function farCol(x, z, xi, zi, i, h) {
     const xi0 = Math.min(NX - 2, Math.max(1, xi)), zi0 = Math.min(NZ - 2, Math.max(1, zi)), sl = Math.hypot(H[zi0 * HN + xi0 + 1] - H[zi0 * HN + xi0 - 1], H[(zi0 + 1) * HN + xi0] - H[(zi0 - 1) * HN + xi0]) / (2 * HS);
     const reg = REG[i] = farReg(x, z, h, sl), n1 = N.fbm(x * .03 + 7, z * .03 + 2, 2), n2 = N.n2(x * .11, z * .11), rk = smooth((sl - .6) / .3), rd = 1 - smooth((RD[i] - .9) / 1.5);
     if (reg <= 13) { mixc(P.j1, n1 > .5 ? P.j2 : P.j3, Math.abs(n1 - .5) * 1.8, o); if (reg === 13) mixc(o, P.mud, .55, o); if (reg === 12) mixc(o, P.ruin, .25, o); mixc(o, P.sand, smooth((1.0 - h) / .8) * .6, o); mixc(o, h < 0 ? P.under : o, smooth(-h / 1.5), o); mixc(o, n2 > .5 ? P.rock : P.rock2, rk, o); }
     else { if (reg === 15) mixc(P.lava1, P.lava2, n1, o); else mixc(P.ash1, P.ash2, n1, o); if (reg !== 15) mixc(o, P.obs, Math.max(rk, reg === 16 ? .6 : 0), o); }
+    { const k = .94 + n2 * .1; if (reg <= 13) { mixc(P.j1, n1 > .5 ? P.j2 : P.j3, Math.abs(n1 - .5) * 1.8, t); if (reg === 13) mixc(t, P.mud, .55, t); if (reg === 12) mixc(t, P.ruin, .25, t); rgb8(GT, i, t, k); } else rgb8(GT, i, o, k); rgb8(DT, i, P.dirt, k); }
     mixc(o, P.dirt, rd * (reg === 15 ? 0 : 1), o);
     const sh = reg === 15 ? 1 : .94 + n2 * .1; COL[i * 3] = Math.min(1, o[0] * sh); COL[i * 3 + 1] = Math.min(1, o[1] * sh); COL[i * 3 + 2] = Math.min(1, o[2] * sh);
-    const bg = reg === 11 ? .8 : reg === 12 ? .5 : reg === 13 ? .3 : reg === 14 ? .05 : 0, bd = (reg >= 14 ? .6 : .2) + rd, s = bg + bd + rk; BLD[i * 4] = bg / s; BLD[i * 4 + 1] = bd / s; BLD[i * 4 + 2] = rk / s; BLD[i * 4 + 3] = 0; }
+    const shore = smooth((1.0 - h) / .8); if (reg <= 13) made(i, 0, rd, rk, Math.max(shore * .8, reg === 13 ? .45 : 0), reg === 11 ? .72 : reg === 12 ? .55 : .85, shore > .1 ? SANDY : EARTH); else made(i, 0, reg === 15 ? 0 : rd, rk, 1, 0, CINDER); }
   function westCol(x, z, xi, zi, i, h) {
     const xi0 = Math.min(NX - 2, Math.max(1, xi)), zi0 = Math.min(NZ - 2, Math.max(1, zi)), sl = Math.hypot(H[zi0 * HN + xi0 + 1] - H[zi0 * HN + xi0 - 1], H[(zi0 + 1) * HN + xi0] - H[(zi0 - 1) * HN + xi0]) / (2 * HS);
     const reg = REG[i] = westReg(x, z, h, sl), n1 = N.fbm(x * .03 + 7, z * .03 + 2, 2), n2 = N.n2(x * .11, z * .11), rk = smooth((sl - .55) / .3), rd = 1 - smooth((RD[i] - .9) / 1.5);
     if (reg === 9) mixc(P.top, P.top2, clamp((n1 - .3) * 2.5, 0, 1), o); else if (reg === 10) mixc(P.crat, P.red2, n1 * .6, o); else mixc(P.r1, n1 > .5 ? P.r2 : P.r3, Math.abs(n1 - .5) * 1.8, o);
-    const gd = segD(GASH, x, z); mixc(o, P.gash, (1 - smooth((gd - 5) / 8)) * .7, o); mixc(o, n2 > .5 ? P.red : P.red2, rk, o); mixc(o, P.dirt, rd, o);
+    const gd = segD(GASH, x, z); mixc(o, P.gash, (1 - smooth((gd - 5) / 8)) * .7, o); rgb8(GT, i, o, .94 + n2 * .1); rgb8(DT, i, P.dirt, .94 + n2 * .1); mixc(o, n2 > .5 ? P.red : P.red2, rk, o); mixc(o, P.dirt, rd, o);
     const sh = .94 + n2 * .1; COL[i * 3] = o[0] * sh; COL[i * 3 + 1] = o[1] * sh; COL[i * 3 + 2] = o[2] * sh;
-    const bg = reg === 9 ? .45 : .14, s = bg + .5 + rk + rd; BLD[i * 4] = bg / s; BLD[i * 4 + 1] = (.5 + rd) / s; BLD[i * 4 + 2] = rk / s; BLD[i * 4 + 3] = 0; }
+    made(i, 0, rd, rk, reg === 9 ? .62 : .93, 0, CLAY); }
 }
 // paint a patch of ground (crop plots, yards, graves): colour and "dirt" texture
 export function paintGround(x, z, hw, hd, yaw, hex, dirt = 1, soft = 1.5) {
@@ -252,9 +258,9 @@ export function paintGround(x, z, hw, hd, yaw, hex, dirt = 1, soft = 1.5) {
   for (let zz = z - R; zz <= z + R; zz += HS) for (let xx = x - R; xx <= x + R; xx += HS) { const i = gi(xx, zz), gx = X0 + (i % HN) * HS, gz = Z0 + Math.floor(i / HN) * HS, lx = (gx - x) * co - (gz - z) * si, lz = (gx - x) * si + (gz - z) * co;
     const k = (1 - smooth((Math.abs(lx) - hw) / soft)) * (1 - smooth((Math.abs(lz) - hd) / soft)); if (k <= 0) continue;
     COL[i * 3] = lerp(COL[i * 3], cc.r, k); COL[i * 3 + 1] = lerp(COL[i * 3 + 1], cc.g, k); COL[i * 3 + 2] = lerp(COL[i * 3 + 2], cc.b, k);
-    if (dirt) { const g = BLD[i * 4] * (1 - k * dirt); BLD[i * 4 + 1] += BLD[i * 4] - g; BLD[i * 4] = g; } RD[i] = Math.min(RD[i], 3 - k * 2.9); }
+    rgb8(DT, i, [cc.r, cc.g, cc.b]); if (dirt) W4[i * 4 + 1] = Math.max(W4[i * 4 + 1], b8(k * dirt)); else { GT[i * 3] = lerp(GT[i * 3], cc.r * 255, k); GT[i * 3 + 1] = lerp(GT[i * 3 + 1], cc.g * 255, k); GT[i * 3 + 2] = lerp(GT[i * 3 + 2], cc.b * 255, k); } RD[i] = Math.min(RD[i], 3 - k * 2.9); }
 }
-function darken(x, z, r, amt) { for (let zz = z - r; zz <= z + r; zz += HS) for (let xx = x - r; xx <= x + r; xx += HS) { const d = Math.hypot(xx - x, zz - z); if (d > r) continue; const i = gi(xx, zz) * 3, k = 1 - amt * (1 - d / r); COL[i] *= k; COL[i + 1] *= k * 1.01; COL[i + 2] *= k * 1.04; } }
+function darken(x, z, r, amt) { for (let zz = z - r; zz <= z + r; zz += HS) for (let xx = x - r; xx <= x + r; xx += HS) { const d = Math.hypot(xx - x, zz - z); if (d > r) continue; const i = gi(xx, zz) * 3, k = 1 - amt * (1 - d / r); COL[i] *= k; COL[i + 1] *= k * 1.01; COL[i + 2] *= k * 1.04; for (const A of [GT, DT]) { A[i] *= k; A[i + 1] = Math.min(255, A[i + 1] * k * 1.01); A[i + 2] = Math.min(255, A[i + 2] * k * 1.04); } } }
 
 // ---------- collision: circles and turned boxes in a coarse grid ----------
 export class CGrid {
@@ -425,14 +431,16 @@ function buildTerrain(group) {
   TER = { n, idx, group };
 }
 let TER = null;
+// how far to the left or right of its road a place lies (4 m is the most), and how clearly it lies on one road alone: at crossings and ends the cart tracks lose themselves
+function rutAt(x, z, out, o) { let a = 1e9, b = 1e9, sd = 0, end = false; for (const r of ROADS) { let m = 1e9, s = 0, e = false; const p = r.p; for (let i = 0; i < p.length - 1; i++) { const ax = p[i][0], az = p[i][1], dx = p[i + 1][0] - ax, dz = p[i + 1][1] - az, t = ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz), q = clamp(t, 0, 1), d = Math.hypot(x - ax - dx * q, z - az - dz * q); if (d < m) { m = d; s = Math.sign((x - ax) * dz - (z - az) * dx) || 1; e = t < 0 && i === 0 || t > 1 && i === p.length - 2; } } if (m < a) { b = a; a = m; sd = s; end = e; } else if (m < b) b = m; }
+  out[o] = clamp(sd * a / 4, -1, 1) * 127; out[o + 1] = (end ? 0 : smooth((b - a - 4) / 2.5)) * 127; }
 function makeTerrain(ch) { if (!paved) { paved = true; applyPave(); } const { n, idx, group } = TER;
-  { const cnt = (n + 1) * (n + 1), pos = new Float32Array(cnt * 3), nor = new Float32Array(cnt * 3), col = new Float32Array(cnt * 3), bl = new Float32Array(cnt * 4), pv = new Float32Array(cnt);
+  { const cnt = (n + 1) * (n + 1), pos = new Float32Array(cnt * 3), nor = new Float32Array(cnt * 3), col = new Uint8Array(cnt * 3), dc = new Uint8Array(cnt * 3), w0 = new Uint8Array(cnt * 4), w1 = new Uint8Array(cnt * 4), ru = new Int8Array(cnt * 2);
     for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) { const k = j * (n + 1) + i, xi = (ch.x0 - X0) / HS + i, zi = (ch.z0 - Z0) / HS + j, g = zi * HN + xi;
       pos[k * 3] = X0 + xi * HS; pos[k * 3 + 1] = H[g]; pos[k * 3 + 2] = Z0 + zi * HS;
       const hl = H[zi * HN + Math.max(0, xi - 1)], hr = H[zi * HN + Math.min(NX - 1, xi + 1)], hd = H[Math.max(0, zi - 1) * HN + xi], hu = H[Math.min(NZ - 1, zi + 1) * HN + xi], nx = hl - hr, nz = hd - hu, ny = 2 * HS, L = Math.hypot(nx, ny, nz);
-      nor[k * 3] = nx / L; nor[k * 3 + 1] = ny / L; nor[k * 3 + 2] = nz / L; col[k * 3] = COL[g * 3]; col[k * 3 + 1] = COL[g * 3 + 1]; col[k * 3 + 2] = COL[g * 3 + 2];
-      bl[k * 4] = BLD[g * 4]; bl[k * 4 + 1] = BLD[g * 4 + 1]; bl[k * 4 + 2] = BLD[g * 4 + 2]; bl[k * 4 + 3] = BLD[g * 4 + 3]; pv[k] = PV[g]; }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setAttribute('aBlend', new THREE.BufferAttribute(bl, 4)); g.setAttribute('aPave', new THREE.BufferAttribute(pv, 1));
+      nor[k * 3] = nx / L; nor[k * 3 + 1] = ny / L; nor[k * 3 + 2] = nz / L; for (let q = 0; q < 3; q++) { col[k * 3 + q] = GT[g * 3 + q]; dc[k * 3 + q] = DT[g * 3 + q]; } for (let q = 0; q < 4; q++) w0[k * 4 + q] = W4[g * 4 + q]; w1[k * 4] = K2[g * 2]; w1[k * 4 + 1] = K2[g * 2 + 1]; w1[k * 4 + 2] = PV[g]; if (RD[g] < 5) rutAt(pos[k * 3], pos[k * 3 + 2], ru, k * 2); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3, true)); g.setAttribute('aDirt', new THREE.BufferAttribute(dc, 3, true)); g.setAttribute('aW0', new THREE.BufferAttribute(w0, 4, true)); g.setAttribute('aW1', new THREE.BufferAttribute(w1, 4)); g.setAttribute('aRut', new THREE.BufferAttribute(ru, 2, true));
     g.setIndex(idx); g.computeBoundingSphere(); ch.terrain = new THREE.Mesh(g, M.terrain); group.add(ch.terrain); }
 }
 function buildChunk(ch, cell) {
@@ -464,53 +472,28 @@ function buildWater(group) {
   const m = new THREE.Mesh(g, waterMat()); m.renderOrder = 2; group.add(m); return m;
 }
 
-// ---------- grass and flowers around you ----------
-let grass, flowers, gCx = 1e9, gCz = 1e9; const _m4 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _p3 = new THREE.Vector3(), _s3 = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0), _cc = new THREE.Color(), gcol = [0, 0, 0];
-function initGrass(group) {
-  // a tuft: slim blades of all heights leaning out from one another (four on a phone)
-  const gb = new GB(), nb = G.touch ? 4 : 7; for (let i = 0; i < nb; i++) { const a = i * 2.39996 + .3, w = G.touch ? .075 : .056, h = [.74, .50, .66, .40, .58, .34, .46][i], l = [.12, .20, .17, .24, .10, .26, .22][i], q = .05 + i * .016; gb.poly([[-w, 0, 0], [w, 0, 0], [w * .72, h * .5, l * .28], [0, h, l], [-w * .72, h * .5, l * .28]], { p: [Math.sin(a) * q, 0, Math.cos(a) * q], r: [0, a, 0], col: (v, c, t) => c.setScalar(.70 + t * .46 - (i % 2) * .05), ds: 1 }); }
-  const gg = gb.build(true); grass = new THREE.InstancedMesh(gg, M.grass, 1500); grass.frustumCulled = false; grass.count = 0; group.add(grass);
-  // a flower: six petals about a yellow eye, tipped a little towards you, and two leaves down the stem
-  const fb = new GB(); fb.cyl(.009, .013, .34, 3, { p: [0, .17, 0], col: 0x6ab84a }); fb.push(0, .35, 0, 0, 1, .22); for (let i = 0; i < 6; i++) fb.poly([[-.016, .002, .02], [.016, .002, .02], [.034, .020, .068], [0, .012, .108], [-.034, .020, .068]], { r: [0, i * TAU / 6, 0], col: (v, c, t) => c.setScalar(.80 + .24 * Math.min(1, Math.hypot(v.x, v.z) * 10)), ds: 1 }); fb.sph(.027, 6, 4, { p: [0, .012, 0], s: [1, .7, 1], col: 0xffe060 }); fb.pop(); for (const s of [0, Math.PI]) fb.poly([[0, 0, 0], [.022, .05, .06], [0, .075, .13], [-.022, .05, .06]], { p: [0, .07, 0], r: [0, s + .6, 0], col: 0x78c456, ds: 1 });
-  flowers = new THREE.InstancedMesh(fb.build(true), M.grass, 260); flowers.frustumCulled = false; flowers.count = 0; group.add(flowers);
-  const dummy = new THREE.Color(1, 1, 1); grass.setColorAt(0, dummy); flowers.setColorAt(0, dummy);
-}
-const FLOWC = [0xffffff, 0xffe04a, 0xff7ab0, 0xb48cff, 0xff9040, 0x8ad8ff];
-// grass can be cut: a swing takes the tufts in front of you, and they are back in the morning
-const cutSet = new Set(); let cutDay = 0;
-export function cutGrass(x, z, r) {
-  if (!grass) return []; const st = 2.3, out = [], i0 = Math.floor((x - r) / st) - 1, i1 = Math.floor((x + r) / st) + 1, j0 = Math.floor((z - r) / st) - 1, j1 = Math.floor((z + r) / st) + 1;
-  for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const k = i * 100003 + j; if (cutSet.has(k)) continue; const gx = (i + hash2(i, j, 11)) * st, gz = (j + hash2(i, j, 12)) * st; if (Math.hypot(gx - x, gz - z) > r) continue;
-    const reg = regionAt(gx, gz), dens = reg === 0 ? .8 : reg === 1 ? .5 : reg === 2 ? .14 : reg === 3 ? .5 : reg === 8 ? .12 : reg === 9 ? .32 : reg === 10 ? .04 : reg === 11 ? .75 : reg === 12 ? .45 : reg === 13 ? .4 : reg >= 14 ? .02 : .45; if (hash2(i, j, 13) > dens || roadDist(gx, gz) < 2.6) continue; const h = hgt(gx, gz); if (h < .35 || slopeAt(gx, gz) > .8 || noGrass(gx, gz)) continue;
-    cutSet.add(k); out.push([gx, h, gz]); }
-  if (out.length) gCx = 1e9; return out;      // the next updateGrass lays the field again without them
-}
-export function updateGrass(px, pz) {
-  if (cutDay !== dayOf()) { cutDay = dayOf(); cutSet.clear(); }
-  if (!grass || Math.hypot(px - gCx, pz - gCz) < 7) return; gCx = px; gCz = pz;
-  const st = 2.3, R = 44, i0 = Math.floor((px - R) / st), i1 = Math.floor((px + R) / st), j0 = Math.floor((pz - R) / st), j1 = Math.floor((pz + R) / st); let n = 0, nf = 0;
-  for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const x = (i + hash2(i, j, 11)) * st, z = (j + hash2(i, j, 12)) * st, d = Math.hypot(x - px, z - pz); if (d > R || cutSet.has(i * 100003 + j)) continue;
-    const reg = regionAt(x, z), dens = reg === 0 ? .8 : reg === 1 ? .5 : reg === 2 ? .14 : reg === 3 ? .5 : reg === 8 ? .12 : reg === 9 ? .32 : reg === 10 ? .04 : reg === 11 ? .75 : reg === 12 ? .45 : reg === 13 ? .4 : reg >= 14 ? .02 : .45, roll = hash2(i, j, 13); if (roll > dens * (1 - smooth((d - R * .7) / (R * .3)))) continue;
-    if (roadDist(x, z) < 2.6) continue; const h = hgt(x, z); if (h < .35 || slopeAt(x, z) > .8 || noGrass(x, z)) continue;
-    const s = .75 + hash2(i, j, 14) * .7; _q.setFromAxisAngle(_up, hash2(i, j, 15) * TAU); groundCol(x, z, gcol);
-    if (reg !== 2 && (reg < 8 || reg === 11 || reg === 12) && hash2(i, j, 16) < .07 && nf < 260) { _m4.compose(_p3.set(x, h - .02, z), _q, _s3.set(s * 1.3, s * 1.3, s * 1.3)); flowers.setMatrixAt(nf, _m4); _cc.set(FLOWC[(hash2(i, j, 17) * FLOWC.length) | 0]); flowers.setColorAt(nf++, _cc); }
-    if (n < 1500) { _m4.compose(_p3.set(x, h - .03, z), _q, _s3.set(s, s * (reg === 3 ? 1.5 : 1), s)); grass.setMatrixAt(n, _m4); _cc.setRGB(Math.min(1, gcol[0] * 1.12), Math.min(1, gcol[1] * 1.14), Math.min(1, gcol[2] * 1.05)); grass.setColorAt(n++, _cc); } }
-  grass.count = n; flowers.count = nf; grass.instanceMatrix.needsUpdate = flowers.instanceMatrix.needsUpdate = true; grass.instanceColor.needsUpdate = flowers.instanceColor.needsUpdate = true;
-}
+// ---------- grass and flowers around you (meadow.js) ----------
+export const cutGrass = (x, z, r) => X.meadow?.cut(x, z, r) || [], updateGrass = (x, z) => { X.meadow?.vale(G.cells?.vale?.group); X.meadow?.at(x, z); };
+// what lies underfoot at a place, between the corners it is known at: out[0..3] how far it is paved, trodden, rock and open earth, out[4..6] the colour of what grows there, out[7] how far it is woodland floor
+export function groundAt(x, z, out) { const fx = clamp((x - X0) / HS, 0, NX - 1.001), fz = clamp((z - Z0) / HS, 0, NZ - 1.001), ix = fx | 0, iz = fz | 0, tx = fx - ix, tz = fz - iz, i = iz * HN + ix, a = (1 - tx) * (1 - tz), b = tx * (1 - tz), c = (1 - tx) * tz, d = tx * tz, mix = (A, n, k) => (A[i * n + k] * a + A[(i + 1) * n + k] * b + A[(i + HN) * n + k] * c + A[(i + HN + 1) * n + k] * d) / 255;
+  for (let k = 0; k < 4; k++) out[k] = mix(W4, 4, k); for (let k = 0; k < 3; k++) out[4 + k] = mix(GT, 3, k); out[7] = mix(K2, 2, 0); return out; }
 
 // ---------- sky and the light of day ----------
 export const env = { sky: null, clouds: null, sun: new THREE.Vector3(), night: 0 };
 const KEYS = [ // hour, top, mid, bottom, sunlight, shade, haze, glow, stars
   [0, '#081640', '#16306c', '#2c4c8e', [.5, .62, .95], [.2, .26, .46], '#243c74', 1, 1], [4.6, '#0a1a48', '#1c3878', '#34589a', [.5, .62, .95], [.2, .26, .46], '#2a4480', 1, 1],
-  [6, '#3c64b8', '#f2a878', '#ffdcaa', [1.08, .86, .68], [.5, .46, .64], '#ecc0a8', .5, .15], [7.6, '#2f7fe8', '#7cc4f6', '#d8f0ff', [1.06, 1.0, .9], [.58, .6, .8], '#c4e4ff', 0, 0],
-  [12, '#2a78e6', '#74bff5', '#d4efff', [1.07, 1.03, .95], [.6, .64, .83], '#c0e3ff', 0, 0], [17, '#2f7ae0', '#86c2ee', '#e4eef2', [1.08, 1.0, .88], [.6, .6, .8], '#cfe2f2', 0, 0],
+  [6, '#3c64b8', '#f2a878', '#ffdcaa', [1.08, .86, .68], [.5, .46, .64], '#ecc0a8', .5, .15], [7.6, '#2f7fe8', '#7cc4f6', '#d8f0ff', [1.07, 1.0, .88], [.54, .58, .75], '#c4e4ff', 0, 0],
+  [12, '#2a78e6', '#74bff5', '#d4efff', [1.08, 1.03, .93], [.56, .61, .78], '#c0e3ff', 0, 0], [17, '#2f7ae0', '#86c2ee', '#e4eef2', [1.09, .99, .84], [.55, .56, .74], '#cfe2f2', 0, 0],
   [19, '#3c3e8c', '#f08256', '#ffc474', [1.1, .76, .52], [.5, .4, .6], '#e6a888', .5, .1], [20.6, '#0e1c50', '#243c7c', '#4a5c9c', [.52, .62, .95], [.22, .27, .48], '#2e4682', 1, .9], [24, '#081640', '#16306c', '#2c4c8e', [.5, .62, .95], [.2, .26, .46], '#243c74', 1, 1] ];
 const _a = new THREE.Color(), _b = new THREE.Color();
 function initSky(scene) {
   env.sky = skyMesh(); env.sky.scale.setScalar(1); scene.add(env.sky);
   env.clouds = new THREE.Group(); scene.add(env.clouds); env.cmat = []; env.rainFx = rainMesh(); scene.add(env.rainFx); env.gusts = gustMesh(); scene.add(env.gusts);
-  for (let i = 0; i < 16; i++) { const mat = new THREE.MeshBasicMaterial({ map: cloudTex(40 + i % 5), transparent: true, depthWrite: false, fog: false }); env.cmat.push(mat);
-    const w = 150 + (i * 37 % 140), m = new THREE.Mesh(new THREE.PlaneGeometry(w, w * .5), mat), a = i / 16 * TAU + (i % 3) * .2, r = 560 + (i * 53 % 230); m.position.set(Math.cos(a) * r, 40 + (i * 29 % 150) + (i % 4 === 0 ? 120 : 0), Math.sin(a) * r); m.userData = { a, r, sp: .0016 + (i % 5) * .0005 }; m.renderOrder = -5; env.clouds.add(m); }
+  // eight clouds, each marched through and lit as a heap of billows (art branch, art/studies/armoury-18, sky/cloud.c); if one does not come, a drawn one stands in
+  const clouds = Array.from({ length: 8 }, () => []), L = new THREE.TextureLoader(), hang = (k, t) => { t.minFilter = THREE.LinearMipmapLinearFilter; for (const m of clouds[k]) { m.map = t; m.visible = true; m.needsUpdate = true; } };
+  for (let i = 0; i < 22; i++) { const mat = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, fog: false, visible: false }); env.cmat.push(mat); clouds[i % 8].push(mat);
+    const w = 230 + (i * 67 % 190), m = new THREE.Mesh(new THREE.PlaneGeometry(w, w * .5), mat), a = i / 22 * TAU + (i % 3) * .2, r = 580 + (i * 53 % 230); m.position.set(Math.cos(a) * r, 62 + (i * 41 % 170) + (i % 4 === 0 ? 130 : 0), Math.sin(a) * r); m.userData = { a, r, sp: .0012 + (i % 5) * .0004 }; m.renderOrder = -5; env.clouds.add(m); }
+  clouds.forEach((_, k) => L.load(new URL(`../art/sky/cloud${k}.webp?v=1`, import.meta.url).href, t => hang(k, t), undefined, () => hang(k, cloudTex(40 + k))));
 }
 // rain is one mesh of thin slanted streaks in a box that follows the camera; the shader does the falling
 function rainMesh() {
@@ -574,13 +557,15 @@ function rainbow(dt, cam, cell, ok, wet) {
   if (B.parent !== cell.group) cell.group.add(B); const dx = -env.sun.x, dz = -env.sun.z, dl = Math.hypot(dx, dz) || 1; B.position.set(cam.position.x + dx / dl * 330, -4, cam.position.z + dz / dl * 330); B.lookAt(cam.position.x, -4, cam.position.z); B.material.opacity = env.bowA;
 }
 export function setWind(yaw) { WIND.yaw = yaw; WIND.x = Math.sin(yaw); WIND.z = Math.cos(yaw); U.uWind.value.set(WIND.x * .136, 0, WIND.z * .136); }      // the grass and the trees lean with it
+// how strong the shadows are: the sun's by day, the moon's fainter by night, and none for the few minutes when the one gives way to the other
+const day0 = h => h > 5.6 && h < 19.4 ? Math.min(smooth((h - 5.7) / .8), smooth((19.3 - h) / .8)) : .62 * (h > 12 ? smooth((h - 19.5) / .9) : smooth((5.5 - h) / .9));
 export function updateEnv(dt, cam, cell) {
   const h = hourOf(); let k = 0; while (k < KEYS.length - 2 && h >= KEYS[k + 1][0]) k++; const A = KEYS[k], B = KEYS[k + 1], t = smooth((h - A[0]) / (B[0] - A[0])), mx = (i, tgt) => { _a.set(A[i]); _b.set(B[i]); tgt.copy(_a).lerp(_b, t); };
   mx(1, SKY.uTop.value); mx(2, SKY.uMid.value); mx(3, SKY.uBot.value);
   const out = cell.outdoor; U.uSunCol.value.setRGB(lerp(A[4][0], B[4][0], t), lerp(A[4][1], B[4][1], t), lerp(A[4][2], B[4][2], t)); U.uShade.value.setRGB(lerp(A[5][0], B[5][0], t), lerp(A[5][1], B[5][1], t), lerp(A[5][2], B[5][2], t));
   (env.dSun || (env.dSun = new THREE.Color())).copy(U.uSunCol.value); (env.dShade || (env.dShade = new THREE.Color())).copy(U.uShade.value); mx(6, env.dHaze || (env.dHaze = new THREE.Color()));      // the hour's own light, kept for places that are lit their own way (farsky.js)
-  if (out) mx(6, U.uFogCol.value); const glow = lerp(A[7], B[7], t); env.night = glow; U.uGlow.value = glow; SKY.uStars.value = lerp(A[8], B[8], t);
-  const sa = (h - 6) / 12 * Math.PI, day = h > 5.6 && h < 19.4; env.sun.set(Math.cos(sa) * .82, Math.sin(sa), .42).normalize(); SKY.uMoonDir.value.set(-Math.cos(sa) * .7, Math.max(.25, -Math.sin(sa) * .9 + .1), -.5).normalize();
+  if (out) mx(6, U.uFogCol.value); const glow = lerp(A[7], B[7], t); env.night = glow; U.uGlow.value = glow; env.day = day0(h); SKY.uStars.value = lerp(A[8], B[8], t);
+  const sa = (h - 6) / 12 * Math.PI, day = h > 5.6 && h < 19.4; env.sun.set(Math.cos(sa) * .92, Math.sin(sa) * .92, .62).normalize(); SKY.uMoonDir.value.set(-Math.cos(sa) * .7, Math.max(.25, -Math.sin(sa) * .9 + .1), -.5).normalize();
   if (out) { if (day) U.uSunDir.value.copy(env.sun); else U.uSunDir.value.copy(SKY.uMoonDir.value); if (U.uSunDir.value.y < .22) { U.uSunDir.value.y = .22; U.uSunDir.value.normalize(); } }
   else { U.uSunDir.value.set(.3, .85, .4).normalize(); const a = cell.amb || {}; U.uSunCol.value.setRGB(...(a.sun || [.95, .88, .78])); U.uShade.value.setRGB(...(a.shade || [.42, .4, .52])); U.uFogCol.value.set(a.fog || '#0c0e16'); U.uGlow.value = 1; }
   const wet = env.rain = rainNow(), w = out ? wet : 0; rainbow(dt, cam, cell, out && day, wet);
@@ -619,7 +604,7 @@ export function buildVale(scene) {
 }
 // called after places.js has painted yards and registered clearings
 export function finishVale(cell, scene) {
-  scatter(cell); for (const a of plantQ.splice(0)) addPlant(...a); buildTerrain(cell.group); cell.waterMesh = buildWater(cell.group); initGrass(cell.group); initSky(scene);
+  scatter(cell); for (const a of plantQ.splice(0)) addPlant(...a); buildTerrain(cell.group); cell.waterMesh = buildWater(cell.group); X.meadow?.init(cell.group); initSky(scene);
   for (const ch of chunks) for (const p of ch.plants) cell.objs.push({ kind: 'plant', plant: p, x: p.x, y: p.y, z: p.z, r: PLANTS[p.kind].shape === 'ore' ? 2.2 : 1.7, id: p.id, owner: p.owner });
   // the edge of the world: an unseen wall a little inside the border
   for (const [x, z, hw, hd] of [[0, WH - 4, WH, 2], [-WH + 4, 0, 2, WH + 4], [WH - 4, 0, 2, WH + 4], [-209, -WH + 2, 191, 2], [209, -WH + 2, 191, 2], [-X1 + 4, (Z0 - WH) / 2, 2, (-WH - Z0) / 2], [X1 - 4, (Z0 - WH) / 2, 2, (-WH - Z0) / 2], [0, Z0 + 4, X1, 2], [-(X1 + WH) / 2, -WH - 6, (X1 - WH) / 2, 2], [(X1 + WH) / 2, -WH - 6, (X1 - WH) / 2, 2], [(X0 - WH) / 2, WH - 4, (-WH - X0) / 2, 2], [(X0 - WH) / 2, -WH + 4, (-WH - X0) / 2, 2], [X0 + 4, 0, 2, WH], [-666, -1010, 2, 592], [-1250, -1010, 3, 592], [X0 + 4, -1010, 2, 592], [-1252, -418, 588, 2], [-1252, Z0 + 4, 588, 2]]) cell.col.add({ x, z, hw, hd, yaw: 0, low: true });
