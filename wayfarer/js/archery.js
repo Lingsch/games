@@ -6,6 +6,7 @@
 import * as THREE from './three.js';
 import { G, S, X, on, dayOf } from './core.js';
 import { M } from './toon.js';
+import { propMesh } from './propart.js';
 import { GB } from './geo.js';
 import { ITEMS } from './data.js';
 import { clears } from './world.js';
@@ -28,19 +29,20 @@ function build(c) {
   built = true; const gb = new GB(), wood = 0x7a5a36, [px, pz] = RANGE.peg;
   RANGE.butts.forEach(([x, z], i) => {
     const y0 = c.hgt(x, z), ry = Math.atan2(px - x, pz - z), nx = Math.sin(ry), nz = Math.cos(ry);
+    const hd = propMesh('g_butt', M.world); if (hd) { hd.position.set(x, y0, z); hd.rotation.y = ry; c.group.add(hd); } else {
     gb.push(x, y0, z, ry);
     for (const s of [-1, 1]) gb.box(.1, 1.7, .1, { p: [s * .6, .75, -.34], r: [-.28, 0, s * .06], col: wood });      // the stand
     gb.box(1.5, .09, .09, { p: [0, .45, -.14], col: wood });
     gb.cyl(.88, .88, .5, 18, { p: [0, CY, 0], r: [Math.PI / 2, 0, 0], col: [0xc09a58, 0xe2c884] });                    // the straw boss
     RINGS.slice().reverse().forEach(([r, , , col], k) => gb.cyl(r, r, .02, 24, { p: [0, CY, .26 + k * .006], r: [Math.PI / 2, 0, 0], col }));
-    gb.pop();
+    gb.pop(); }
     const b = { x, z, nx, nz, fx: x + nx * .29, fy: y0 + CY, fz: z + nz * .29, stuck: [], o: null };
     b.o = { kind: 'touch', id: 'butt' + i, verb: 'Look', x: x + nx * 1.1, y: y0, z: z + nz * 1.1, r: 2.2, name: 'The Butts', say: 'Straw and sacking, painted. Shoot from the peg.' };
     c.objs.push(b.o); c.col.add({ x, z, r: .8 }); butts.push(b);
   });
-  const y = c.hgt(px, pz); gb.cyl(.05, .065, 1.2, 6, { p: [px, y + .6, pz], col: wood }); gb.box(.03, .22, .34, { p: [px, y + 1.05, pz + .18], col: 0xd0402e });      // the peg, with a rag on it
+  const y = c.hgt(px, pz), pm = propMesh('g_peg', M.world); if (pm) { pm.position.set(px, y, pz); c.group.add(pm); } else { gb.cyl(.05, .065, 1.2, 6, { p: [px, y + .6, pz], col: wood }); gb.box(.03, .22, .34, { p: [px, y + 1.05, pz + .18], col: 0xd0402e }); }      // the peg, with a rag on it
   c.objs.push({ kind: 'touch', id: 'peg', verb: 'Look', x: px, y, z: pz, r: 1.6, name: 'The Peg', say: 'Shoot from here. Twenty-five paces to the straw. Oake counted them.' });
-  const m = gb.mesh(M.world); c.group.add(m);
+  if (!pm) c.group.add(gb.mesh(M.world));
 }
 const arrowsHeld = () => (S.eq.ammo ? R.itemCount(S.eq.ammo) : 0) + (S.eq.ammo !== 'arrow_iron' ? R.itemCount('arrow_iron') : 0) + (S.eq.ammo !== 'arrow_silver' ? R.itemCount('arrow_silver') : 0) + (S.eq.ammo !== 'arrow_crow' ? R.itemCount('arrow_crow') : 0);
 function strike(b, s, x, y, z, r) {

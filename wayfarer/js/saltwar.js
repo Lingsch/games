@@ -11,8 +11,10 @@ import { NPCS, npcAlive } from './people.js';
 import { Q } from './quests.js';
 import { card, bind, open, close } from './ui.js';
 import { dungeon, enterDungeon } from './seadungeons.js';
-import { PH } from './places.js';
+import { PH, BUILDINGS } from './places.js';
 import { ship, SALT } from './saltplaces.js';
+import { standing } from './propart.js';
+import { shipOf } from './shipart.js';
 
 const { topic, st, flag, setFlag, set, give, pay, has, disp, QD } = Q;
 const spot = k => G.cells.vale?.spots[k];
@@ -51,9 +53,11 @@ X.kestrel = from => {
 topic('tolland', 'Passage on the Kestrel', () => flag('northOpen'), ['The Kestrel goes where I say, and today I say where you pay. Fifteen coin to any island I can reach without dying.'], null,
   () => [...STOPS.filter(([k]) => k !== 'saltquay' && (k !== 'mournelanding' || st('salt12') >= 10)).map(([k, n]) => ({ t: `${n} (15 coin)`, then: () => { if (S.gold < 15) return { lines: ['Fifteen coin. The Kestrel does not sail on promises.'] }; sail(k, 15); return null; } })), { t: 'Not now.', then: () => null }]);
 let signals = null;
+// the nearest dry, clear ground to a place (Blackwater's landing is out at the end of a pier)
+function ashore(c, x, z) { const ok = (a, b) => c.hgt(a, b) > .7 && !c.col.resolve({ x: a, z: b }, .5); if (ok(x, z)) return { x, z }; for (let r = 2; r < 48; r += 1.5) for (let k = 0; k < 24; k++) { const a = k / 24 * Math.PI * 2, X0 = x + Math.sin(a) * r, Z0 = z + Math.cos(a) * r; if (ok(X0, Z0)) return { x: X0, z: Z0 }; } return { x, z }; }
 function placeSignals() { const c = G.cells.vale; if (!c || signals) return; signals = [];
-  for (const k of ['bwlanding', 'shellhome', 'gullisle', 'sealrock', 'mournelanding']) { const q = landAt(k), y = c.hgt(q.x, q.z), g = new GB(); g.push(q.x + 1.5, y, q.z + 1.5, 0); g.cyl(.06, .07, 2.6, 5, { p: [0, 1.3, 0], col: 0x6a4628 }); g.box(.7, .5, .04, { p: [.35, 2.3, 0], col: 0x3a62a8, sway: .3 }); g.pop(); c.group.add(g.mesh(M.world));
-    const ob = { kind: 'touch', id: 'sig_' + k, x: q.x + 1.5, y, z: q.z + 1.5, r: 2, name: 'Signal the Kestrel', verb: 'Wave the flag', act: () => X.kestrel(k) }; c.objs.push(ob); signals.push(ob); } }
+  for (const k of ['bwlanding', 'shellhome', 'gullisle', 'sealrock', 'mournelanding']) { const s = landAt(k), q = ashore(c, s.x + 1.5, s.z + 1.5), y = c.hgt(q.x, q.z); standing(c.group, q.x, y, q.z, 0, g => { g.cyl(.06, .07, 2.6, 5, { p: [0, 1.3, 0], col: 0x6a4628 }); g.box(.7, .5, .04, { p: [.35, 2.3, 0], col: 0x3a62a8, sway: .3 }); }, 'k_flagpole', null, 'coast');
+    const ob = { kind: 'touch', id: 'sig_' + k, x: q.x, y, z: q.z, r: 2, name: 'Signal the Kestrel', verb: 'Wave the flag', act: () => X.kestrel(k) }; c.objs.push(ob); signals.push(ob); } }
 
 // ---------- 6: the Free Captains ----------
 X.saltAct2 = () => { for (const q of ['salt6', 'salt7', 'salt8', 'salt9']) if (!st(q)) set(q, 10); R.journal('The Admiral wants allies: the Free Captains, the sea-folk, a warship, the Iron Company.'); };
@@ -87,8 +91,12 @@ topic('prentice', 'I heard what you told the Admiral', () => ADM().path === 'def
 { const w0 = X.whereOver; X.whereOver = (n, h) => { if (gullFolk.includes(n.id) && flag('gullMoved')) return h >= 8 && h < 20 ? { cell: 'vale', x: -84 + gullFolk.indexOf(n.id) * 6, z: -1040, yaw: Math.PI } : { cell: 'in_ssaltcellar', spot: 'seat', act: 'sit' }; return w0?.(n, h) ?? null; }; }
 // Gullsend, burned: black roofs, smoke, nothing to come home to
 let burnt = null;
-function burnSync() { const c = G.cells.vale; if (!c) return; if (flag('gullBurned') && !burnt) { const g = spot('gullsend'), gb = new GB(); for (const [dx, dz] of [[-14, -4], [13, -6], [-10, 12], [12, 10]]) { gb.push(g.x + dx, c.hgt(g.x + dx, g.z + dz) - .1, g.z + dz, 0); gb.box(7, 4.2, 6, { p: [0, 2.1, 0], col: 0x2a2224 }); for (let k = 0; k < 4; k++) gb.box(.4, 2 + k, .4, { p: [-2.5 + k * 1.6, 4 + k * .3, 0], col: 0x1a1416 }); gb.pop(); c.emit.push({ x: g.x + dx, y: c.hgt(g.x + dx, g.z + dz) + 5, z: g.z + dz, t: 'smoke' }); }
-  burnt = gb.mesh(M.world); c.group.add(burnt); } }
+// Gullsend, if it was burned: each of its houses is a black shell where it stood
+function burnSync() { const c = G.cells.vale; if (!c || !burnt && !flag('gullBurned')) return; const homes = Object.values(BUILDINGS).filter(b => b.key.startsWith('gull') && b.mesh);
+  if (flag('gullBurned')) { if (!burnt) { burnt = []; for (const b of homes) { const m = standing(c.group, b.x, b.y - .1, b.z, b.yaw || 0, gb => { gb.box(6.6, 2.4, 5.6, { p: [0, 1.2, 0], col: 0x2a2224 }); for (let k = 0; k < 4; k++) gb.box(.4, 1.6 + k * .4, .4, { p: [-2.5 + k * 1.6, 2.6, k % 2 * 2 - 1], col: 0x1a1416 }); }, 'r_shell', null, 'fall'); m.scale.set((b.w + .5) / 7, 1, (b.d + .5) / 6); burnt.push(m); c.emit.push({ x: b.x, y: b.y + 3, z: b.z, t: 'smoke', gull: 1 }); } }
+    for (const b of homes) b.mesh.visible = false; }
+  else if (burnt) { for (const m of burnt) m.parent?.remove(m); burnt = null; c.emit = c.emit.filter(e => !e.gull); for (const b of homes) b.mesh.visible = !b._art?.cur; } }      // another journey, where it still stands
+{ const d0 = X.doorBlock; X.doorBlock = o => { if (d0?.(o)) return true; if (!burnt || typeof o.to !== 'string' || !o.to.startsWith('in_gull')) return false; X.toast?.('Burned out. There is nothing left to go into.'); X.sfx?.('deny'); return true; }; }
 // ---------- 11: the siege ----------
 let siege = null;
 const WAVES = [['drowned', 6], ['ghostcrew', 5], ['drowned', 4, 'terrothy']];
@@ -105,8 +113,8 @@ function siegeTick(dt) {
   if (siege.T && siege.T.yielded && !flag('terrothy')) { setFlag('terrothy', 'spared'); give('k_mourne'); Gm.bark(siege.T, 'Enough. Enough! The sea gate at Mourne. This opens it. Take it. Let the marines take me. Anything but him.'); const T = siege.T; setTimeout(() => { if (!T.dead) Gm.removeEnt(T); }, 3000); siege.ents = siege.ents.filter(e => e !== T); }
 }
 on('kill', e => { if (e.mk === 'terrothy' && !flag('terrothy')) { setFlag('terrothy', 'dead'); R.journal('Master Terrothy died on the Saltmarrow quay.'); } });
-function shipsIn() { const c = G.cells.vale, gb = new GB(); for (const [x, z, ry] of [[-60, -1130, .3], [20, -1150, -.2], [80, -1125, .5]]) { gb.push(x, -.6, z, ry); ship(gb, { len: 16, dead: 1, hull: 0x2a2a30, sail: 0x5a6a6a, masts: 2 }); gb.pop(); } siege.ships = gb.mesh(M.world); c.group.add(siege.ships); }
-function endSiege() { const c = G.cells.vale; if (siege.ships) c.group.remove(siege.ships); siege = null; if (!flag('terrothy')) setFlag('terrothy', 'dead'); if (flag('terrothy') === 'dead' && !has('k_mourne')) give('k_mourne'); set('salt11', 50); X.toast?.('The tide turns. The ghost ships draw off into the fog. Saltmarrow held.', 'quest'); R.journal('Saltmarrow held through the siege.'); }
+function shipsIn() { const c = G.cells.vale, look = { len: 16, dead: 1, hull: 0x2a2a30, sail: 0x5a6a6a, masts: 2 }; siege.ships = [[-60, -1130, .3], [20, -1150, -.2], [80, -1125, .5]].map(([x, z, ry]) => { const m = shipOf({ ...look, plain: g => ship(g, look) }).root; m.position.set(x, -.6, z); m.rotation.y = ry; c.group.add(m); return m; }); }
+function endSiege() { const c = G.cells.vale; for (const m of siege.ships || []) c.group.remove(m); siege = null; if (!flag('terrothy')) setFlag('terrothy', 'dead'); if (flag('terrothy') === 'dead' && !has('k_mourne')) give('k_mourne'); set('salt11', 50); X.toast?.('The tide turns. The ghost ships draw off into the fog. Saltmarrow held.', 'quest'); R.journal('Saltmarrow held through the siege.'); }
 topic('admiral', 'Saltmarrow held', () => st('salt11') === 50, () => ['It held. Because of you; I will say it once. ' + (ADM().path === 'defy' ? 'Do not mistake that for forgiveness.' : ''), allies() >= 3 ? 'And I have ships now, and spears, and sellswords. For the first time I think we can take the fight to him.' : 'I have one fleet and not enough of anything else. It will have to do.', 'Mourne, then. When you are ready.'],
   () => { set('salt11', 100); pay(300); X.saltAct3?.(); });
 
@@ -126,8 +134,8 @@ const SEACAVE = { x: -548, z: -1072 };
     if (ch === 'Q') { c.mobs.push({ mob: 'merrowqueen', x, z }); PH.container('chest', 'chestGood', x + 2.4, z - 1, 0, { cell: c, y: 0, name: 'A Shell Hoard', id: 'merrowhoard', items: [['x_tidepearl', 1], ['gem_pearl', 3], ['gold', 50]] }); }
     if (ch === 'm') c.mobs.push({ mob: 'merrow', x, z }, { mob: 'merrow', x: x + 1.4, z: z + .8 }); }); }
 let caveOb = null;
-function placeCave() { const c = G.cells.vale; if (!c || caveOb) return; const y = c.hgt(SEACAVE.x, SEACAVE.z), g = new GB(); g.push(SEACAVE.x, y - .3, SEACAVE.z, 2.2); g.torus(2.4, .8, 7, 12, { s: [1, 1.1, .6], col: [0x4a5a62, 0x7a8a92] }); g.box(3, 3.4, .2, { p: [0, 1.6, 0], col: 0x060a10 }); g.pop(); c.group.add(g.mesh(M.world));
-  caveOb = { kind: 'touch', id: 'seacave', x: SEACAVE.x + 1, y, z: SEACAVE.z + 1, r: 2.4, name: 'A Sea Cave', verb: 'Go in', act: () => enterDungeon('seacave', { x: SEACAVE.x + 3, z: SEACAVE.z + 3, yaw: 0 }) }; c.objs.push(caveOb); c.spots.seacave = { x: SEACAVE.x, z: SEACAVE.z }; }
+function placeCave() { const c = G.cells.vale; if (!c || caveOb) return; const y = c.hgt(SEACAVE.x, SEACAVE.z); standing(c.group, SEACAVE.x + 4.7, -.55, SEACAVE.z, -Math.PI / 2, g => { g.torus(2.4, .8, 7, 12, { s: [1, 1.1, .6], col: [0x4a5a62, 0x7a8a92] }); g.box(3, 3.4, .2, { p: [0, 1.6, 0], col: 0x060a10 }); }, 'k_cave', null, 'coast');
+  caveOb = { kind: 'touch', id: 'seacave', x: SEACAVE.x + 2.6, y: 0, z: SEACAVE.z, r: 2.8, name: 'A Sea Cave', verb: 'Go in', act: () => enterDungeon('seacave', { x: SEACAVE.x + 3, z: SEACAVE.z + 3, yaw: 0 }) }; c.objs.push(caveOb); c.spots.seacave = { x: SEACAVE.x, z: SEACAVE.z }; }
 
 function tick(dt) { if (!S.world || !G.player) return; placeSignals(); placeCave(); burnSync(); siegeTick(dt); }
 const t0 = X.questTick; X.questTick = dt => { t0?.(dt); tick(dt); };

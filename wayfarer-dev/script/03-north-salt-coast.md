@@ -933,7 +933,7 @@ In the order it sits in the code, file by file.
 - `saltstory·43212f`: What about my terms?
 - `saltstory·2ac641`: I gave you my word. Go if you want to. Could I prevail on you to stay while I go over what’ll happen to the next boatload of people from your part of the world if we lose this harbour?
 
-### saltwar.js (104 lines)
+### saltwar.js (105 lines)
 - `saltwar·47b8ec` name: The Free Captains
 - `saltwar·d817b9` 10: The pirates of Blackwater Cove, the Free Captains, answer to Bess Redd. The Admiral wants their ships. Captain Tolland's Kestrel can carry me out there.
 - `saltwar·887618` 20: Redd will sail against the dead if I find whoever has been taking her ships. A drowned captain, she thinks, working out of Fort Grimhold on the eastern cliffs. She wants his log.
@@ -1019,6 +1019,7 @@ In the order it sits in the code, file by file.
 - `saltwar·514af2`: I heard what you told the Admiral
 - `saltwar·6ca085`: I was at the door. Nobody says no to her. You said no to her.
 - `saltwar·e00c95`: If it comes to it, and it might, I am with you. So are more of the marines than she thinks.
+- `saltwar·b7cbb5`: Burned out. There is nothing left to go into.
 - `saltwar·66f6e6`: Bells. Every bell in Saltmarrow. The dead are coming up out of the harbour.
 - `saltwar·56f3c4`: Iron Company Blade
 - `saltwar·b64d68`: Free Captain

@@ -5,6 +5,7 @@ import { G, S, X } from './core.js';
 import { M } from './toon.js';
 import { GB } from './geo.js';
 import { V } from './vfx.js';
+import { propMesh } from './propart.js';
 
 let mesh = null, hp0 = 0, wob = 0;
 const SHAPE = [[.02, 0], [.36, 0], [.45, .32], [.48, .6], [.45, .88], [.36, 1.18], [.02, 1.18]];
@@ -14,6 +15,7 @@ export function barrelGeo(gb, s = 1) {
   return gb;
 }
 function build() {
+  const hd = propMesh('g_hide', M.char); if (hd) return hd;
   const gb = barrelGeo(new GB());
   gb.cyl(.37, .37, .04, 14, { p: [0, 1.25, -.04], r: [-.28, 0, 0], col: 0x7a5230 });      // the lid, lifted at the front
   for (const s of [-1, 1]) { gb.sph(.05, 8, 6, { p: [s * .1, 1.2, .27], col: 0xffffff }); gb.sph(.024, 6, 5, { p: [s * .1, 1.205, .315], col: 0x141418 }); }      // somebody looking out

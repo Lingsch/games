@@ -4,7 +4,7 @@
 // is yanked to your feet, staggered; a big one stays put and you arrive at it, boots first.
 // Warden Kaya hands one to every newcomer at the Landing. Old Hobb sells a copy in Halwick, at Hobb's prices.
 import * as THREE from './three.js';
-import { G, S, X, angDiff } from './core.js';
+import { G, S, X, angDiff, hash2 } from './core.js';
 import * as R from './rules.js';
 import * as C from './combat.js';
 import { V } from './vfx.js';
@@ -19,8 +19,7 @@ const RANGE = 20, CONE = .6, SPEED = 27;
 const POSTS = [];
 EXTRA.push(cell => { if (!cell.outdoor) return; POSTS.length = 0;       // hooking-posts on the Thornwild's roads and at a few high places elsewhere
   for (const [k, dx, dz] of [['landing', 10, -14], ['landing', 26, -40], ['itzala', -16, 22], ['itzala', 18, 30], ['moontemple', 0, 18], ['sunshrine', 8, 12], ['apes', 6, 6], ['throne', 0, 22], ['stockade', -10, 10], ['folly', 8, 8], ['tower', 9, 6], ['deepcut', -12, 10], ['lighthouse', 7, 7]]) { const s = cell.spots[k]; if (!s) continue; const x = s.x + dx, z = s.z + dz, y = cell.hgt(x, z); if (y < .5) continue;
-    const g = new GB(); g.cyl(.16, .2, 4.6, 6, { p: [0, 2.3, 0], col: [0x4a3420, 0x7a5a38] }); g.box(1.5, .16, .16, { p: [0, 4.3, 0], col: 0x5a4028 }); g.torus(.22, .05, 4, 10, { p: [.65, 4.05, 0], col: 0xd9a441 }); g.torus(.22, .05, 4, 10, { p: [-.65, 4.05, 0], col: 0xd9a441 }); for (let i = 0; i < 3; i++) g.box(.5, .12, .04, { p: [0, 1.2 + i * .5, .2], r: [0, 0, (i - 1) * .2], col: [0x4a8a3a, 0x7ac85a][i % 2] });
-    const m = g.mesh(M.world); m.position.set(x, y, z); cell.group.add(m); cell.col.add({ x, z, r: .3, low: true }); POSTS.push({ x, z, y, top: 4.2, post: true }); } cell.hookPosts = POSTS.length; });
+    const q = cell.gb; q.push(x, y, z, hash2(x, z, 3) * 6.28); const was = g => { g.cyl(.16, .2, 4.6, 6, { p: [0, 2.3, 0], col: [0x4a3420, 0x7a5a38] }); g.box(1.5, .16, .16, { p: [0, 4.3, 0], col: 0x5a4028 }); g.torus(.22, .05, 4, 10, { p: [.65, 4.05, 0], col: 0xd9a441 }); g.torus(.22, .05, 4, 10, { p: [-.65, 4.05, 0], col: 0xd9a441 }); for (let i = 0; i < 3; i++) g.box(.5, .12, .04, { p: [0, 1.2 + i * .5, .2], r: [0, 0, (i - 1) * .2], col: [0x4a8a3a, 0x7ac85a][i % 2] }); }; if (q.street) q.street.add('g_hook', null, was, [], q.M, 70); else was(q); q.pop(); cell.col.add({ x, z, r: .3, low: true }); POSTS.push({ x, z, y, top: 4.2, post: true }); } cell.hookPosts = POSTS.length; });
 let vine = null, cd = 0;
 function vineMesh(c) { if (vine && vine.parent !== c.group) { vine.parent?.remove(vine); vine = null; } if (!vine) { const g = new GB(); g.cyl(.035, .035, 1, 5, { p: [0, .5, 0], col: [0x3a7a2a, 0x6ab84a] }); vine = g.mesh(c.outdoor ? M.world : M.worldIn); vine.frustumCulled = false; c.group.add(vine); } return vine; }
 const UP = new THREE.Vector3(0, 1, 0), DIR = new THREE.Vector3();

@@ -21,6 +21,8 @@ import { EXTRA, PH, BUILDINGS } from './places.js';
 import { landOf, inPlay, hgt } from './world.js';
 import { DELVE } from './delve.js';
 import { modelled, propGeo, plainGeo } from './propart.js';
+import { put, hasProp, forget, loadProps } from './props.js';
+import { scorch, BURN } from './burnt.js';
 
 const W = () => S.world.wrecked || (S.world.wrecked = {});
 const BR = [];      // every breakable thing outdoors: { id, x, z, yaw, r, hp, tool, build, drops, regrow, burn, owner, col, onBreak, name }
@@ -33,7 +35,7 @@ function smash(o, how) { const c = G.cell; o.gone = true; W()[o.id] = dayOf(); i
   if (o.owner && o.owner !== 'nobody') Gm.commit('theft', o.fine || 6); o.after?.(o, c, false); o.onBreak?.(o, how); }
 // called from every swing (after touch.js has had its turn)
 { const s0 = X.swingWorld; X.swingWorld = (p, reach, arc, w, mv) => { s0?.(p, reach, arc, w, mv); const c = G.cell, t = w ? w.wtype : 'fist';
-  if (c?.outdoor) for (const o of BR) { if (o.gone || !o.mesh) continue; const d = Math.hypot(o.x - p.x, o.z - p.z); if (d > reach + o.r) continue; if (!mv?.aoe && d > .9 && Math.abs(angDiff(p.yaw, Math.atan2(o.x - p.x, o.z - p.z))) > arc + .5) continue;
+  if (c?.outdoor) for (const o of BR) { if (o.gone || o.ruin || !o.mesh) continue; const d = Math.hypot(o.x - p.x, o.z - p.z); if (d > reach + o.r) continue; if (!mv?.aoe && d > .9 && Math.abs(angDiff(p.yaw, Math.atan2(o.x - p.x, o.z - p.z))) > arc + .5) continue;
     if (!toolOk(o.tool, w, t)) { X.toast?.(o.tool === 'wall' ? 'A wall. It wants a hammer, a mace, an axe, or a pick in your pack, and some patience.' : o.tool === 'blunt' ? 'That wants a hammer, a mace, or a pick in your pack.' : o.tool === 'dig' ? 'Soft, and turned not long ago. A shovel would open it.' : 'That wants an edge.', '', 'wrk' + o.tool); continue; }
     o.hp -= (t === 'axe' || t === 'hammer' ? 2 : t === 'fist' ? .5 : 1) * (mv?.fin ? 1.5 : 1) * (w?.twoH ? 1.4 : 1); V.dust(o.x, o.y + .5, o.z, 4); X.sfx?.('anvil'); G.hitStop = .04; X.wearUse?.('weapon', 1); if (o.mesh) { o.mesh.rotation.z = (Math.random() - .5) * .08; } if (o.hp <= 0) smash(o, 'hit'); }
   // doors and locked chests
@@ -95,16 +97,15 @@ X.dropIn = o => { const id = o.delve, p = G.player; (S.world.dvIn = S.world.dvIn
 // showing, burning and mending
 let tW = 0;
 { const t0 = X.fightTick; X.fightTick = dt => { t0?.(dt); if ((tW -= dt) > 0) return; tW = .7; const c = G.cell, p = G.player; { const b = S.world.bashed; if (b) for (const k in b) if (dayOf() - b[k] >= 3) { delete b[k]; delete S.world.unlocked[k]; } } if (!c?.outdoor) return;
-  for (const o of BR) { const near = Math.abs(o.x - p.x) < 150 && Math.abs(o.z - p.z) < 150; if (!near) continue; if (o.hd) o.mesh.geometry = Math.hypot(o.x - p.x, o.z - p.z) < (G.touch ? 20 : 32) ? o.hd : o.lo; if (!o.mesh) show(o, c); else if (o.gone && dayOf() - (W()[o.id] ?? -99) >= (o.regrow ?? 4)) { o.gone = false; o.mesh.visible = true; if (o.cc) o.cc.off = false; if (o.hole) o.hole.visible = false; if (o.ob && !o.delve) o.ob.r = 0; }
+  for (const o of BR) { const near = Math.abs(o.x - p.x) < 150 && Math.abs(o.z - p.z) < 150; if (!near) continue; if (o.ruin) { if (o.mesh) o.mesh.visible = false; continue; }      /* ruin.js has put what is left of it there */ if (o.hd) o.mesh.geometry = Math.hypot(o.x - p.x, o.z - p.z) < (G.touch ? 20 : 32) ? o.hd : o.lo; if (!o.mesh) show(o, c); else if (o.gone && dayOf() - (W()[o.id] ?? -99) >= (o.regrow ?? 4)) { o.gone = false; o.mesh.visible = true; if (o.cc) o.cc.off = false; if (o.hole) o.hole.visible = false; if (o.ob && !o.delve) o.ob.r = 0; }
     if (o.burn && !o.gone) for (const b of c.burns || []) if (Math.hypot(b.x - o.x, b.z - o.z) < b.r + o.r * .6) { o.heat = (o.heat || 0) + 1; V.fire(o.x, o.y + 1, o.z, 1.2); if (o.heat >= 3) { o.heat = 0; smash(o, 'fire'); X.ignite?.(o.x, o.z, 1, 1.6); } break; } } }; }
 // houses burn: hold fire against a wooden one for a few seconds and the roof goes. It is scorched and open for six days,
 // and it is arson, which the Watch prices well above a haystack.
 const BURNT = () => S.world.burnt || (S.world.burnt = {});
 const canBurn = b => { const l = landOf(b.x, b.z); return l !== 'south' && l !== 'east' && b.kind !== 'keep' && b.kind !== 'temple'; };
-function char(b, c) { if (b._char) { b._char.visible = true; return; } const g = new GB(), h = b.o?.h || 3, w = b.w + .16, d = b.d + .16;
-  for (const [lx, lz, ry, L] of [[0, d / 2, 0, w], [0, -d / 2, Math.PI, w], [w / 2, 0, Math.PI / 2, d], [-w / 2, 0, -Math.PI / 2, d]]) { g.push(lx, 0, lz, ry); const n = Math.max(3, (L / .8) | 0), pts = [[-L / 2, .05, 0], [L / 2, .05, 0]]; for (let i = n; i >= 0; i--) pts.push([-L / 2 + i / n * L, h * (.45 + hash2(i, lx + lz, 7) * .5), 0]); g.poly(pts, { p: [0, 0, 0], col: [0x0c0a08, 0x2a221c], ds: 1 }); g.pop(); }
-  for (let i = 0; i < 5; i++) g.box(.16, h * 1.2, .16, { p: [(hash2(i, 1, 9) - .5) * w * .8, h + .5, (hash2(i, 2, 9) - .5) * d * .8], r: [hash2(i, 3, 9) - .5, 0, hash2(i, 4, 9) - .5], col: 0x141010 });
-  b._char = g.mesh(M.world); b._char.position.set(b.x, b.y, b.z); b._char.rotation.y = b.yaw; c.group.add(b._char); }
+function char(b, c) { if (b._char) { b._char.visible = true; return; } const on = b._char = new THREE.Group(); let k = 0; c.group.add(on); const rn = () => hash2(b.x + k++ * 1.7, b.z, 11) % 1;
+  const lay = () => { const g = new GB(); k = 0; g.push(b.x, b.y, b.z, b.yaw || 0); scorch(b, (n, x, y, z, yaw, s, tilt) => { g.push(x, y, z, yaw, s, tilt); if (!put(g, n)) BURN[n](g); g.pop(); }, rn); g.pop(); for (const m of on.children) m.geometry.dispose(); on.clear(); if (g.P.length) on.add(g.mesh(M.world)); forget(); };
+  lay(); if (!hasProp('r_soot')) loadProps('fall').then(ok => { if (ok) lay(); }); }      // soot over the openings and the roof gone through (burnt.js)
 function torch(b, c) { BURNT()[b.key] = dayOf(); b.fireT = 26; b.heat = 0; char(b, c); const dr = c.objs.find(o => o.kind === 'door' && o.to === 'in_' + b.key); if (dr) { const id = dr.lockId || dr.cid; if (id) { S.world.unlocked[id] = 1; (S.world.bashed = S.world.bashed || {})[id] = dayOf() + 3; } }
   X.toast?.(`${b.name || 'The house'} is alight.`, 'warn'); X.sfx?.('land'); G.shake = .4; S.stats.arson = (S.stats.arson || 0) + 1; if (b.owner && b.owner !== 'nobody') Gm.commit('theft', 90); for (const e of G.ents) if (e.ai && !e.dead && Math.hypot(e.x - b.x, e.z - b.z) < 30) e.ai.alertT = 6; X.hint?.('arson', 'Fire spreads', 'Wooden houses burn. The door will stand open and the walls will stay black for six days, and the Watch call it arson: the fine is large. Stone, in the south and east, does not catch.'); }
 let tB = 0;

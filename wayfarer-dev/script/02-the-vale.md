@@ -6640,7 +6640,19 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `mylife·cb5179`: You look at the sky like a herder does, before you look at anything else.
 - `mylife·5b22d0`: You carry yourself like someone who has killed something bigger than a wolf.
 
-### news.js (309 lines)
+### news.js (321 lines)
+- `news·8e64d6`: The Vale after it falls
+- `news·85c988`: If the Vale falls, each of the four endings leaves its own ruin. The singing dead: graves open in the streets, doors boarded, pale fires in stone bowls. The counting town: shafts in the paving, split walls, doors off their hinges. The ash Vale: pools of fire, soot up the walls, roofs burned through. The drowned Vale: brown water in the streets, reeds, a tide-line on every house. The market is wrecked in all four, and the street lamps are out.
+- `news·f60d05`: The places you made safe before the fall stay whole: the lamps by the shrine, the Watch's barricade round the square, Harron's stones at Little Hollin, and the ground within the sound of the Dunmere bell.
+- `news·0086b2`: A house that burns is black over its windows and loses part of its roof. If Gullsend burns, its houses are shells.
+- `news·dbde81`: Remade: the glider, kites, the barrel you hide in, the throwing-stick, the archery range, hooking-posts, ferry bells, the ropewalk, cairns and graves, the throne in the Keep of Mourne, and the clock tower at Saltmarrow.
+- `news·d5cae8`: The Merrow Cave has a mouth at the waterline, and you can swim in. You can reach the signal flag at Blackwater Cove from the pier. Jem Vossel's grave is no longer under a tent.
+- `news·4e46d1`: The old forts, the Keep of Mourne and Saltmarrow harbour
+- `news·6a4416`: Fort Kell and Fort Grimhold are proper ruins now: coursed walls broken down towards the gap, a corner tower that has fallen in, and a keep in the middle with the garrison's banners still hanging by the door.
+- `news·2c8349`: The Keep of Mourne is rebuilt from the ground up. Black walls with skulls set in them, a horned skull over the gate, green light behind the windows, and the great tower standing over it all. You can make it out from far off at sea, by day and by night.
+- `news·acb5cb`: At Saltmarrow the quay has a stone face with ladders, mooring rings and fenders. The dock cranes carry a load in slings, shore pines stand in stone tubs, the bunting hangs from painted masts, and there are flower pots on the terraces.
+- `news·64438f`: The landing on the Isle of Mourne runs out into the water. It used to lie buried in the hillside.
+- `news·31955e`: Balanced boulders and powder kegs are remade. A boulder rolls about its own middle now, and leaves behind the stones it stood on.
 - `news·917ae6`: Ships, the coast and the landmarks of the Vale
 - `news·f59235`: Every ship on the Salt Coast is a proper model: planked hulls, gun ports, rigging, a wheel, stern lanterns. Canvas is furled at the quay and set at sea. When you take the warship out you stand at her wheel, with her whole length ahead of you.
 - `news·1f6afd`: The Gullwatch Light, the watchtower at Cragwick, the flags of Blackwater Cove, and the shell houses and coral at Shellhome are remade.

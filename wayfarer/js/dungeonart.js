@@ -80,4 +80,6 @@ export const torch = (gb, x, z, lit, ry = 0) => put(gb, 'w_sconce', { p: [x - Ma
 export { put, hasProp };
 // fetched as soon as the game is up, long before anyone gets down there
 setTimeout(() => loadProps('deep'), 1500);
+// a journey saved underground waits for them (four seconds at the most), or it would open on bare walls
+X.deepReady = id => id && id !== 'vale' && !/^(in_|far)/.test(id) && !hasProp('w_arch') ? Promise.race([Promise.all([loadProps('deep'), id === 'mournkeep' && loadProps('forts')]), new Promise(r => setTimeout(r, 4000))]) : null;
 X.dungeonTest = { KIND, dressGrid };

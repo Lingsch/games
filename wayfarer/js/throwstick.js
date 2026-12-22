@@ -11,6 +11,7 @@ import * as R from './rules.js';
 import * as C from './combat.js';
 import { smashPot, dropItem } from './game.js';
 import { V } from './vfx.js';
+import { propMesh } from './propart.js';
 
 let st = null, mesh = null;
 export function stickGeo(gb) {
@@ -22,7 +23,7 @@ X.throwVarr = () => {
   if (p.swim || p.ride || p.barrel || p.boat) { X.toast?.('Not from there.'); return false; }
   const t = G.lockOn && !G.lockOn.dead ? G.lockOn : null; let dx = Math.sin(p.yaw), dz = Math.cos(p.yaw), max = 20;
   if (t) { const L = Math.hypot(t.x - p.x, t.z - p.z) || 1; dx = (t.x - p.x) / L; dz = (t.z - p.z) / L; max = Math.min(22, L + 1.5); }
-  R.removeItem('x_throwstick', 1); if (!mesh) { mesh = stickGeo(new GB()).mesh(M.char); mesh.scale.setScalar(1.5); } c.group.add(mesh);
+  R.removeItem('x_throwstick', 1); if (!mesh) { mesh = propMesh('g_stick', M.char) || stickGeo(new GB()).mesh(M.char); mesh.scale.setScalar(1.5); } c.group.add(mesh);
   st = { x: p.x + dx * .6, y: p.y + 1.25, z: p.z + dz * .6, dx, dz, out: true, d: 0, max, hit: new Set(), carry: [], spin: 0, t: 0 };
   X.sfx?.('swing'); S.stats.throws = (S.stats.throws || 0) + 1; return true;
 };

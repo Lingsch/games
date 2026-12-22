@@ -5,6 +5,7 @@ import { G, S, X, on, dayOf, hourOf, pick } from './core.js';
 import * as R from './rules.js';
 import * as Gm from './game.js';
 import { EXTRA, PH } from './places.js';
+import { standing } from './propart.js';
 import { NPCS, SPAWNS } from './people.js';
 import { Q } from './quests.js';
 import { HOUSES, JOBS, houseTopics } from './work.js';
@@ -34,11 +35,11 @@ const QQ = (id, name, at, s10, s20, s100) => { QD[id] = { name, mark: s => s ===
 // ---------- places these stories need ----------
 const PL = {};
 EXTRA.push(cell => {
-  const { yOf, GB, M, TILE, DARKW } = PH, mesh = (x, z, yaw, fn) => { const g = new GB(); g.push(x, yOf(x, z), z, yaw); fn(g); g.pop(); const m = g.mesh(M.world); cell.group.add(m); return m; };
+  const { yOf, GB, M, TILE, DARKW } = PH, mesh = (x, z, yaw, fn, n, o, file) => standing(cell.group, x, yOf(x, z), z, yaw, fn, n, o, file);
   const touch = (id, x, z, name, verb, act) => { const o = { kind: 'touch', id, x, y: yOf(x, z), z, r: 2.2, name, verb, act, gone: true }; cell.objs.push(o); return o; };
-  { const x = -760, z = -238; PL.pros = touch('prosbody', x, z, 'A Dead Prospector', 'Search', () => X.wlPros?.()); mesh(x, z, .5, g => { g.box(.5, .22, 1.7, { p: [0, .11, 0], col: 0x6a5a48 }); g.sph(.2, 6, 5, { p: [0, .2, .95], col: 0xe8e0c8 }); g.cyl(.03, .03, 1.2, 4, { p: [.5, .1, 0], r: [Math.PI / 2, 0, 0], col: DARKW }); }); }
-  { const x = -720, z = 152; PL.cache = touch('proscache', x, z, 'A Cairn under the Red Rock', 'Dig', () => X.wlCache?.()); mesh(x, z, 0, g => { for (let i = 0; i < 4; i++) g.ico(.5 - i * .08, 0, { p: [0, .3 + i * .38, 0], col: [0xa0543a, 0xe0926a] }); }); }
-  { const s = cell.spots.redmesa, x = s.x + 14, z = s.z - 2; PL.grave = touch('jemgrave', x, z, "Jem Vossel's Grave", 'Kneel', () => X.wlGrave?.()); mesh(x, z, 0, g => { g.box(.9, .3, 1.8, { p: [0, .15, 0], col: [0x9a5a3a, 0xc07a52] }); g.box(.1, 1, .1, { p: [0, .5, -.9], col: DARKW }); g.box(.6, .1, .1, { p: [0, .75, -.9], col: DARKW }); }); PL.graveM = true; }
+  { const x = -760, z = -238; PL.pros = touch('prosbody', x, z, 'A Dead Prospector', 'Search', () => X.wlPros?.()); mesh(x, z, .5, g => { g.box(.5, .22, 1.7, { p: [0, .11, 0], col: 0x6a5a48 }); g.sph(.2, 6, 5, { p: [0, .2, .95], col: 0xe8e0c8 }); g.cyl(.03, .03, 1.2, 4, { p: [.5, .1, 0], r: [Math.PI / 2, 0, 0], col: DARKW }); }, 'g_body', { t: [0x9a7a5a] }); }
+  { const x = -720, z = 152; PL.cache = touch('proscache', x, z, 'A Cairn under the Red Rock', 'Dig', () => X.wlCache?.()); mesh(x, z, 0, g => { for (let i = 0; i < 4; i++) g.ico(.5 - i * .08, 0, { p: [0, .3 + i * .38, 0], col: [0xa0543a, 0xe0926a] }); }, 'x_cairn', null, 'west'); }
+  { const s = cell.spots.redmesa, x = s.x + 16, z = s.z + 9; PL.grave = touch('jemgrave', x, z, "Jem Vossel's Grave", 'Kneel', () => X.wlGrave?.()); mesh(x, z, 0, g => { g.box(.9, .3, 1.8, { p: [0, .15, 0], col: [0x9a5a3a, 0xc07a52] }); g.box(.1, 1, .1, { p: [0, .5, -.9], col: DARKW }); g.box(.6, .1, .1, { p: [0, .75, -.9], col: DARKW }); }, 'x_grave', null, 'west'); PL.graveM = true; }
 });
 // ---------- wild things ----------
 // (the spawn table lives in people.js; these are added to it)

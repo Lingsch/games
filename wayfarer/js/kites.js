@@ -5,10 +5,12 @@ import { G, S, X, WIND, hourOf } from './core.js';
 import { M } from './toon.js';
 import { GB } from './geo.js';
 import { fairDay } from './life.js';
+import { propMesh } from './propart.js';
 
 const KITES = [{ who: 'pip', col: [0xd0402e, 0xf0c030], len: 16 }, { at: [-9, 7], col: [0x3a6ac8, 0xf4f0e4], len: 19 }, { at: [8, -9], col: [0x3a9a5a, 0xf08a30], len: 17 }];
 let made = false; const SEG = 10, _p = new THREE.Vector3();
 function kiteMesh(c0, c1) {
+  const hd = propMesh('g_kite', M.char, { t: [c0, c1] }); if (hd) return hd;
   const gb = new GB();
   gb.box(.62, .62, .025, { p: [0, 0, 0], r: [0, 0, Math.PI / 4], col: c0 }); gb.box(.31, .31, .03, { p: [0, .22, 0], r: [0, 0, Math.PI / 4], col: c1 }); gb.box(.31, .31, .03, { p: [0, -.22, 0], r: [0, 0, Math.PI / 4], col: c1 });      // a diamond, quartered
   gb.box(.03, .9, .04, { p: [0, 0, -.03], col: 0x7a5a36 }); gb.box(.9, .03, .04, { p: [0, .1, -.03], col: 0x7a5a36 });

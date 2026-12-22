@@ -7,6 +7,7 @@ import { approachGoods, byOrchard, tidyDisplay, clearCloseView, endMove, pointDi
 import * as THREE from './three.js';
 import { G, S, X, WIND, TAU, clamp, damp, rnd, pick, angDiff, dist, emit, hourOf, dayOf, isNight, strSeed } from './core.js';
 import { U, M, Particles, clearLights, addLight, initMaterials, charLight } from './toon.js';
+import { propMesh } from './propart.js';
 import { GB } from './geo.js';
 import { buildSurfaceSet, fxSheet, blobTex } from './atlas.js';
 import { buildVale, finishVale, updateChunks, updateGrass, updateEnv, env, chunks, LAKE, inPlay, landOf } from './world.js';
@@ -438,6 +439,7 @@ function toggleGlide(p, quiet) {
 X.glide = () => toggleGlide(G.player);
 function gliderFrame(p) {
   if (!p.glide) { if (gliderMesh?.parent) gliderMesh.parent.remove(gliderMesh); return; }
+  if (!gliderMesh && (gliderMesh = propMesh('g_glider', M.char))) gliderMesh.rotation.order = 'YXZ';
   if (!gliderMesh) { const gb = new GB(), wood = 0x7a5a36;
     for (const s of [1, -1]) { gb.push(0, 0, 0, 0, 1, 0, s * .13);      // each half of the sheet rises a little from the keel
       gb.box(1.38, .03, 1.5, { p: [s * .69, 0, -.1], col: [0xe8e0c8, 0xf4f0e4] }); gb.box(1.4, .06, .06, { p: [s * .7, -.05, 0], col: wood });
@@ -638,7 +640,7 @@ function updateLights(dt) {
   if (c.outdoor) { tWind -= dt; if (tWind <= 0) { tWind = 1.4 + Math.random() * 3.2; const a = Math.random() * TAU, r = 7 + Math.random() * 20; V.wind(p.x + Math.sin(a) * r - 4, p.y + 1.5 + Math.random() * 5, p.z + Math.cos(a) * r - 3); if (Math.random() < .5) V.leaf(p.x + Math.sin(a) * r * .6, p.y + 4, p.z + Math.cos(a) * r * .6); } }
   if (c.outdoor && env.night > .7 && !(env.rain > .1) && Math.random() < dt * 8) { const a = Math.random() * TAU, r = 2 + Math.random() * 12, x = p.x + Math.sin(a) * r, z = p.z + Math.cos(a) * r, y = c.hgt(x, z); if (y > (c.water ?? -99) + .2 && Math.hypot(x, z) > 58 && landOf(x, z) !== 'east') V.firefly(x, y + .4 + Math.random() * 1.3, z); }      // fireflies over the fields at night
   if (c.outdoor && c.water != null && Math.random() < dt * .6) { const a = Math.random() * TAU, r = 8 + Math.random() * 24, x = p.x + Math.sin(a) * r, z = p.z + Math.cos(a) * r; if (c.hgt(x, z) < c.water - 1.2) V.splash(x, c.water, z, 2); }      // fish rising
-  tSmoke -= dt; if (tSmoke <= 0) { tSmoke = .55; for (const e of c.emit) if (Math.hypot(e.x - p.x, e.z - p.z) < 110) V.smoke(e.x, e.y, e.z); }
+  tSmoke -= dt; if (tSmoke <= 0) { tSmoke = .55; for (const e of c.emit) if (Math.hypot(e.x - p.x, e.z - p.z) < 110 && !X.coldHearth?.(e)) V.smoke(e.x, e.y, e.z); }
   tFire -= dt; if (tFire <= 0) { tFire = .09; for (const f of c.fires) if (Math.hypot(f.x - p.x, f.z - p.z) < 30) V.fire(f.x, f.y, f.z, .5, f.c); if (S.eq.light === 'torch' && p.model.mounts.off) V.fire(p.x + Math.sin(p.yaw + 1.2) * .35, p.y + 1.55 * p.model.L.h, p.z + Math.cos(p.yaw + 1.2) * .35, .3); }
 }
 export function update(dt) {

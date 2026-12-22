@@ -18,10 +18,12 @@ import { G, S, X } from './core.js';
 import * as R from './rules.js';
 import * as Gm from './game.js';
 import { GB } from './geo.js';
-import { M, U, SKY } from './toon.js';
+import { M, U, SKY, waterMat } from './toon.js';
 import { MOBS } from './data.js';
-import { BUILDINGS } from './places.js';
-import { landOf } from './world.js';
+import { BUILDINGS, P } from './places.js';
+import { Street } from './propart.js';
+import { meets, onWall, scorch, SIDES, BURN, blob } from './burnt.js';
+import { landOf, env } from './world.js';
 import { V } from './vfx.js';
 import { Q } from './quests.js';
 import * as Cb from './combat.js';
@@ -64,50 +66,109 @@ X.ruinSafe = (x, z) => safeZones().some(s => Math.hypot(s.p.x - x, s.p.z - z) < 
 // ---------- building it ----------
 let built = null, pools = [];
 
-// Build 13.2: the ruin reaches the buildings themselves. Each ending marks every house in the Vale its own way:
-//   the singing dead: doors and windows boarded from outside, pale moss, a grave-candle on the step;
-//   the counting town: walls split by cracks, a corner fallen into a heap, doors taken off their frames;
-//   the ash Vale: walls blackened from the roof down, the roof burned to its charred ribs, embers;
-//   the drowned Vale: a dark water-line round every wall, mud on the step, reeds at the corners, driftwood.
-function ruinHouses(gb, c, line) { for (const k in BUILDINGS) { const b = BUILDINGS[k]; if (!b || landOf(b.x, b.z) !== 'vale') continue; const o = b.o || {}, w = b.w || 6, d = b.d || 5, base = .5, H = base + (o.h || 3) * (o.floors || 1), zf = d / 2 + .42, dx = o.doorX ?? 0, y = b.y ?? c.hgt(b.x, b.z);
-    gb.push(b.x, y, b.z, b.yaw || 0);
-    if (line === 'choir') { for (const [a, yy] of [[.35, 1.0], [-.3, 1.7], [.1, 2.3]]) gb.box(1.9, .22, .08, { p: [dx, base + yy, zf + .06], r: [0, 0, a], col: 0x6a5a44 });
-      for (const sx of [-1, 1]) { const x = sx * (w * .5 - 1.5); if (Math.abs(x - dx) < 1.6) continue; gb.box(1.3, .2, .08, { p: [x, base + (o.h || 3) * .58, zf], r: [0, 0, sx * .5], col: 0x5e5040 }); gb.box(1.3, .2, .08, { p: [x, base + (o.h || 3) * .58, zf + .02], r: [0, 0, -sx * .5], col: 0x5e5040 }); }
-      for (let i = 0; i < 3; i++) { const t = rnd.n(); gb.box(.6 + rnd.n(), .5 + rnd.n() * .8, .05, { p: [(t - .5) * w * .9, base + .3 + rnd.n() * .4, zf - .12], col: 0x6c7c5c }); }
-      gb.box(.14, .3, .14, { p: [dx + .7, .55, d / 2 + .7], col: 0xd8e8d0 }); if (rnd.n() < .35) c.fires.push({ x: b.x, y: y + 1, z: b.z, c: [.55, 1, .8], ruin: 1, small: 1 }); }
-    if (line === 'folly') { for (let i = 0, x = (rnd.n() - .5) * w * .6, yy = H - .2; i < 5; i++) { const nx = x + (rnd.n() - .5) * 1.2, ny = yy - .55; gb.box(.12, Math.hypot(nx - x, .55) + .05, .06, { p: [(x + nx) / 2, (yy + ny) / 2, zf - .1], r: [0, 0, Math.atan2(nx - x, .55)], col: 0x1a1612 }); x = nx; yy = ny; }
-      const sx = rnd.n() < .5 ? -1 : 1; for (let i = 0; i < 9; i++) gb.box(.5 + rnd.n() * .6, .3 + rnd.n() * .4, .5 + rnd.n() * .5, { p: [sx * (w / 2 + .3 + rnd.n() * 1.2), .2 + rnd.n() * .6, d / 2 - rnd.n() * 1.6], r: [rnd.n(), rnd.n() * 3, rnd.n()], col: rnd.n() < .5 ? 0x8a8070 : 0x6a5c4c });
-      gb.plane(1.3, 2.15, { p: [dx, base + 1.08, zf + .02], col: 0x0c0a08 }); gb.box(.3, 2.2, .1, { p: [dx + 1.6, .6, d / 2 + 1.2], r: [1.35, .3, 0], col: 0xb8824a }); }
-    if (line === 'harron') { for (const ry of [0, Math.PI]) { gb.push(0, 0, 0, ry); for (let i = 0; i < 9; i++) { const pw = .6 + rnd.n() * 1.4, ph = .8 + rnd.n() * (H * .55); gb.push((rnd.n() - .5) * (w - pw), H - ph / 2 + .1, zf + i * .008, 0); gb.plane(pw, ph, { r: [0, 0, (rnd.n() - .5) * .5], col: i % 3 ? 0x161009 : 0x241810 }); gb.pop(); } gb.pop(); }
-      for (let i = 0; i < 5; i++) { const x = (i / 4 - .5) * w * .95; gb.box(.22, .22, d * .62, { p: [x, H + .9, d * .17], r: [.75, 0, 0], col: 0x221812 }); gb.box(.22, .22, d * .62, { p: [x, H + .9, -d * .17], r: [-.75, 0, 0], col: 0x221812 }); }
-      gb.box(w * 1.02, .26, .26, { p: [0, H + 1.6, 0], col: 0x1a120e }); if (rnd.n() < .4) c.fires.push({ x: b.x, y: y + H, z: b.z, c: [1, .5, .2], ruin: 1, small: 1 }); }
-    if (line === 'river') { const hb = .9, yb = base + .85; gb.box(w + .08, hb, .06, { p: [0, yb, zf - .14], col: 0x2c3c30 }); gb.box(w + .08, hb, .06, { p: [0, yb, -zf + .14], col: 0x2c3c30 }); gb.box(.06, hb, d + .08, { p: [w / 2 + .06, yb, 0], col: 0x2c3c30 }); gb.box(.06, hb, d + .08, { p: [-w / 2 - .06, yb, 0], col: 0x2c3c30 });
-      gb.box(2.1, .06, 1.2, { p: [dx, .3, d / 2 + .7], col: 0x3a3022 });
-      for (const [sx, sz] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) for (let k = 0; k < 4; k++) gb.cone(.05, 1 + rnd.n() * .8, 4, { p: [sx * (w / 2 + .5) + (rnd.n() - .5) * .6, .5, sz * (d / 2 + .5) + (rnd.n() - .5) * .6], col: 0x4a7a3a });
-      gb.box(2.4, .12, .3, { p: [(rnd.n() - .5) * w, .2, d / 2 + 1.6], r: [0, rnd.n() * 3, 0], col: 0x7a6a50 }); }
-    gb.pop(); } }
-function build(c) { const f = F(), R0 = RUINS[f.line]; built = { cell: c, line: f.line, group: new THREE.Group() }; pools = []; const gb = new GB(), h = spot('halwick'); rnd.seed(f.day * 7919 + f.sev * 31 + 7);
-  let cnt = 0; const n = 10 + f.sev * 4, around = (r0, r1) => { if (cnt++ < 4) { r0 = 9; r1 = 24; } const a = rnd.n() * Math.PI * 2, r = r0 + rnd.n() * (r1 - r0); return { x: h.x + Math.cos(a) * r, z: h.z + Math.sin(a) * r }; };
-  if (f.line === 'choir') for (let i = 0; i < n * 2; i++) { const q = around(8, 140), y = c.hgt(q.x, q.z); if (landOf(q.x, q.z) !== 'vale') continue; gb.push(q.x, y, q.z, rnd.n() * 6);
-      gb.box(1.1, .25, 2, { p: [0, .08, 0], col: 0x4a3c2e }); gb.box(.6, .8, .14, { p: [0, .45, -.95], r: [-.25 + rnd.n() * .4, 0, (rnd.n() - .5) * .3], col: 0x9a9a92 }); gb.pop();
-      if (i % 5 === 0) c.fires.push({ x: q.x, y: y + .8, z: q.z, c: [.55, 1, .8], ruin: 1 }); }
-  if (f.line === 'folly') for (let i = 0; i < n; i++) { const q = around(10, 120), y = c.hgt(q.x, q.z); if (landOf(q.x, q.z) !== 'vale') continue; const r = 2.5 + rnd.n() * 3; gb.push(q.x, y, q.z, 0);
-      gb.cyl(r, r * .8, 1.2, 14, { p: [0, -.55, 0], col: 0x0c0a08 }); for (let k = 0; k < 7; k++) { const a = k / 7 * Math.PI * 2; gb.box(.9, .5, .7, { p: [Math.cos(a) * r, .1, Math.sin(a) * r], r: [rnd.n() * .5, a, 0], col: 0x6a5c4c }); } gb.pop();
-      c.col.add?.({ x: q.x, z: q.z, r: r * .85 }); }
-  if (f.line === 'harron') for (let i = 0; i < n; i++) { const q = around(10, 160), y = c.hgt(q.x, q.z); if (landOf(q.x, q.z) !== 'vale') continue; const r = 2 + rnd.n() * 2.6; gb.push(q.x, y, q.z, 0);
-      gb.cyl(r, r, .06, 16, { p: [0, .05, 0], col: 0xff7a24 }); gb.cyl(r * .55, r * .55, .07, 12, { p: [0, .06, 0], col: 0xffd060 }); gb.pop(); pools.push({ x: q.x, z: q.z, r }); if (i % 2 === 0) c.fires.push({ x: q.x, y: y + .6, z: q.z, c: [1, .5, .2], ruin: 1 }); }
-  if (f.line === 'river') { let y = -99; for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; y = Math.max(y, c.hgt(h.x + Math.cos(a) * 22, h.z + Math.sin(a) * 22)); } y = Math.max(y, c.hgt(h.x, h.z)) + .4; gb.push(h.x, y, h.z, 0); gb.cyl(150, 150, .06, 64, { p: [0, 0, 0], col: 0x3e6a72 }); gb.cyl(60, 60, .065, 40, { p: [0, .002, 0], col: 0x47767c }); gb.pop();
-    for (let i = 0; i < n * 2; i++) { const q = around(5, 150); if (landOf(q.x, q.z) !== 'vale') continue; const yy = c.hgt(q.x, q.z); gb.push(q.x, yy, q.z, rnd.n() * 6); for (let k = 0; k < 5; k++) gb.cone(.06, 1.3 + rnd.n(), 4, { p: [(rnd.n() - .5) * .8, .6, (rnd.n() - .5) * .8], col: 0x4a7a3a }); gb.pop(); } }
+// Build 16.44: everything an ending leaves behind is modelled (art/props/fall.bin) and drawn as instances of its own Street, with
+// a plain shape from far off and until the models have come. PLAIN is that shape; wall pieces have the wall at z 0.
+const PLAIN = { ...BURN,
+  r_grave: g => { g.box(1.1, .12, 2, { p: [0, .06, 0], col: 0x3a2e24 }); g.box(.6, .8, .14, { p: [0, .45, -.95], r: [-.15, 0, .1], col: 0x9a9a92 }); },
+  r_bowl: g => { g.cyl(.36, .16, .7, 8, { p: [0, .35, 0], col: 0x7a7e7a }); g.cone(.2, .5, 5, { p: [0, .95, 0], col: 0x9cf4cc, glow: 3 }); },
+  r_boards: g => { for (const [a, y] of [[.35, 1], [-.3, 1.72], [.1, 2.28]]) g.box(1.9, .22, .06, { p: [0, y, .04], r: [0, 0, a], col: 0x7a5e40 }); },
+  r_xboard: g => { for (const a of [.5, -.46]) g.box(1.4, .19, .05, { p: [0, 0, .04], r: [0, 0, a], col: 0x705637 }); },
+  r_moss: g => g.poly(blob([[-.42, .05], [.1, 0], [.45, .12], [.3, .55], [.42, .9], [.08, 1.05], [-.05, 1.35], [-.2, .9], [-.48, .7]]), { p: [0, 0, .02], col: 0x7c8c70 }), r_candle: g => g.box(.14, .26, .14, { p: [0, .13, 0], col: 0xd8e8d0 }),
+  r_shaft: g => { g.cyl(.96, .96, .04, 18, { p: [0, .03, 0], col: 0x0a0806 }); g.torus(1.02, .09, 4, 18, { p: [0, .04, 0], r: [Math.PI / 2, 0, 0], col: 0x7a6e5c }); },
+  r_crack: g => { for (let i = 0; i < 4; i++) g.box(.12, .76, .02, { p: [i % 2 ? .02 : -.02, -.35 - i * .68, .01], r: [0, 0, i % 2 ? .4 : -.4], col: 0x14100c }); },
+  r_rubble: g => { g.cone(1, .7, 8, { p: [0, .32, 0], col: 0x8a7e6a }); }, r_door: g => g.box(1.1, .1, 2.1, { p: [0, .12, 0], col: 0x9a6c40 }),
+  r_barr: g => { g.box(3.3, 1.4, .5, { p: [0, .7, -.1], col: 0x7a5636 }); }, r_ward: g => { g.cyl(.24, .42, 1.9, 6, { p: [0, .9, 0], col: 0x5c6072 }); g.box(.1, 1, .02, { p: [0, .95, .36], col: 0xffb45a, glow: 3 }); },
+  r_fire: g => { g.cyl(1, 1, .06, 18, { p: [0, .02, 0], col: 0xff7a24, glow: 3 }); g.cyl(.55, .55, .07, 12, { p: [0, .025, 0], col: 0xffd060, glow: 3 }); },
+  r_reeds: g => { for (let k = 0; k < 5; k++) g.cone(.05, 1.4, 4, { p: [Math.sin(k * 2.4) * .3, .7, Math.cos(k * 2.4) * .3], col: 0x4a7a3a }); }, r_drift: g => g.cyl(.07, .11, 2.2, 6, { p: [0, .12, 0], r: [0, 0, Math.PI / 2], col: 0x9a8e78 }),
+  r_stall: g => { g.box(2.6, .8, 1.1, { p: [0, .4, 0], col: 0x7a5a38 }); g.plane(2.9, 2.2, { p: [0, 1.5, .1], r: [-.75, 0, -.3], col: 0xb8a890, ds: 1 }); g.cyl(.05, .05, 2.9, 5, { p: [-1.3, 1.45, -.6], col: 0x6a4a2a }); },
+  r_tide: g => g.plane(1, .88, { p: [0, .44, .015], col: 0x32463a }), r_note: g => g.box(.5, .02, .38, { p: [0, .03, 0], col: 0xe8dcb8 }),
+};
+let gb = null, T = null;
+const SEE = { r_hole: 300, r_soot: 300, r_tide: 220, r_rubble: 220, r_crack: 170, r_moss: 150, r_boards: 130 };      // how far off the plain shape is still drawn
+const put = (n, R) => T.add(n, null, PLAIN[n], [], gb.M, R, 'fall', SEE[n] || (R >= 80 ? 300 : R * 1.7));
+const lay = (n, x, y, z, yaw = 0, s = 1, tilt = 0, R = 44) => { gb.push(x, y, z, yaw, s, tilt); put(n, R); gb.pop(); };
+// on the ground, lying in its slope
+function lie(c, n, x, z, yaw, s, R, w = 1) { const nx = c.hgt(x - w, z) - c.hgt(x + w, z), nz = c.hgt(x, z - w) - c.hgt(x, z + w), l = Math.hypot(nx, nz), az = l > .01 ? Math.atan2(nx, nz) : 0; gb.push(x, c.hgt(x, z), z, az, 1, Math.atan2(l, 2 * w)); lay(n, 0, 0, 0, yaw - az, s, 0, R); gb.pop(); }
+const vale = () => Object.values(BUILDINGS).filter(b => b.w && b.mesh && landOf(b.x, b.z) === 'vale');
+// is the ground free here, for something r wide: no house, no door, nothing to talk to or open, dry, and near enough flat
+function open(c, x, z, r, homes, rough = .7) { if (landOf(x, z) !== 'vale') return false; const y = c.hgt(x, z); if (y < .8) return false;
+  for (const [dx, dz] of [[r, 0], [-r, 0], [0, r], [0, -r]]) if (Math.abs(c.hgt(x + dx, z + dz) - y) > rough) return false;
+  for (const b of homes) { const s = Math.sin(b.yaw || 0), k = Math.cos(b.yaw || 0), dx = x - b.x, dz = z - b.z; if (Math.abs(dx * k - dz * s) < b.w / 2 + r + .5 && Math.abs(dx * s + dz * k) < b.d / 2 + r + 1) return false; }
+  if (c.col.resolve({ x, z }, r + .25)) return false; for (const o of [...(c.brk || []), ...(X.wreckTest?.BR || []), ...(c.pots || [])]) if (Math.hypot(o.x - x, o.z - z) < r + (o.r || .7)) return false;      // nor a stall, a bench, a cart, a bale
+  for (const o of c.objs) if (!o.ruin && Math.hypot(o.x - x, o.z - z) < r + 1.4) return false; return true; }
+
+// what each ending does to a house. The marks are laid on its walls and roof as they really stand (burnt.js)
+const MARK = {
+  // doors and windows boarded from outside, dead ivy and pale moss, grave-candles on the step
+  choir(c, b, dx) { front(b, dx, 'r_boards', .42, 1, 1.3); for (const sx of [-1, 1]) { const x = sx * (b.w * .5 - 1.5); if (Math.abs(x - dx) >= 1.6) front(b, x, 'r_xboard', .5 + (b.o?.h || 3) * .58, 1, null, .6); }
+    for (const [yaw, L] of SIDES(b)) for (let i = 0; i < 2; i++) { const u = yaw === 0 ? (i ? 1 : -1) * (L / 2 - .55) : (rnd.n() - .5) * (L - 1.2); onWall(b, yaw, u, .34, wall, 'r_moss', [1 + rnd.n() * .7, .8 + rnd.n() * 1.1, 1], 1.1); }
+    const h = meets(b, dx + .62, 1.5, b.d / 2 + .62, 0, -1, 0, 1.7), y = h ? h.y : c.hgt(b.x, b.z) - b.y; lay('r_candle', dx + .62, y, b.d / 2 + .62, rnd.n() * 6, 1.15, 0, 30);
+    const [gx, gz] = world(b, dx + .62, b.d / 2 + .62); (c.glows = c.glows || []).push({ x: gx, y: b.y + y + .3, z: gz, c: [.45, .85, .66], ruin: 1 }); },
+  // walls split by cracks, a corner fallen into a heap, the door taken off its frame
+  folly(c, b, dx) { const H = .5 + (b.o?.h || 3) * (b.o?.floors || 1), k = Math.min(1.35, (H - .5) / 2.8); let n = 0; for (const [yaw, L] of SIDES(b)) if (n < 3 && (yaw === 0 || rnd.n() < .6)) { const u = yaw === 0 ? (dx > 0 ? -1 : 1) * L * (.16 + rnd.n() * .1) + dx * .5 : (rnd.n() - .5) * L * .7; if (onWall(b, yaw, u, H - .1, wall, 'r_crack', [k * (.8 + rnd.n() * .6), k, 1], H * .62)) n++; }
+    const sx = dx > 0 ? -1 : 1, x = sx * (b.w / 2 + .35), z = b.d / 2 - .1; lay('r_rubble', x, ground(c, b, x, z), z, rnd.n() * 6, [1 + rnd.n() * .5, .9 + rnd.n() * .5, 1 + rnd.n() * .4], 0, 50);
+    const d = meets(b, dx, 1.5, b.d / 2 + 6, 0, 0, -1, 12); if (d) gb.plane(1.18, 2.02, { p: [dx, .42 + 1.01, d.z + .09], col: 0x0c0a08 }); const lx = dx + sx * -(1.5 + rnd.n() * .5), lz = b.d / 2 + 1.7 + rnd.n() * .5; lay('r_door', lx, ground(c, b, lx, lz), lz, .3 + rnd.n(), 1, 0, 44); },
+  // walls blackened, the roof burned through, embers
+  harron(c, b) { scorch(b, wall, rnd.n); if (rnd.n() < .4) { light(c, b, 0, .5 + (b.o?.h || 3) * (b.o?.floors || 1), 0, [1, .5, .2]); const y = b.y + 1.2 + (b.o?.h || 3) * (b.o?.floors || 1) + b.d * .3; c.emit.push({ x: b.x, y, z: b.z, t: 'smoke', ruin: 1 }); } },
+  // a tide-line with weed hanging from it all round, reeds at the corners, driftwood on the step
+  river(c, b, dx) { const y0 = Math.max(.3, (built.level ?? -9) - b.y - .1); for (const [yaw, L] of SIDES(b)) { const n = Math.max(2, Math.round(L / 1.7)); for (let i = 0; i < n; i++) onWall(b, yaw, ((i + .5) / n - .5) * (L + .04), y0, wall, 'r_tide', [L / n * 1.02, .95 + rnd.n() * .14, 1], y0 + .55); }
+    for (const [sx, sz] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) { const x = sx * (b.w / 2 + .6), z = sz * (b.d / 2 + .5); lay('r_reeds', x, ground(c, b, x, z), z, rnd.n() * 6, .85 + rnd.n() * .5, 0, 50); }
+    const x = dx + (rnd.n() - .5) * 2.4, z = b.d / 2 + 1.7; lay('r_drift', x, Math.max(ground(c, b, x, z), (built.level ?? -9) - b.y - .12), z, (rnd.n() - .5) * 1.4, .8 + rnd.n() * .4, 0, 50); },
+};
+const wall = (n, x, y, z, yaw, s, tilt) => lay(n, x, y, z, yaw, s, tilt, 46);
+const world = (b, x, z) => { const s = Math.sin(b.yaw || 0), k = Math.cos(b.yaw || 0); return [b.x + x * k + z * s, b.z - x * s + z * k]; };
+const ground = (c, b, x, z) => { const [X0, Z0] = world(b, x, z); return c.hgt(X0, Z0) - b.y; };
+const light = (c, b, x, y, z, col) => { const [X0, Z0] = world(b, x, z); c.fires.push({ x: X0, y: b.y + y, z: Z0, c: col, ruin: 1 }); };
+// something nailed over the front at (x, y): it lies across whatever stands out furthest there, the frame or the sill
+function front(b, x, n, y, s, probe, half = .5) { let z = -99; for (const d of [-half, 0, half]) { const h = meets(b, x + d, probe ?? y, b.d / 2 + 6, 0, 0, -1, 12); if (h && h.nz > .5) z = Math.max(z, h.z); } if (z > 0) lay(n, x, y, z + .012, 0, s, 0, 46); }
+
+// the ground of each ending
+const LAND = {
+  // graves opened in the streets, and pale fires between them
+  choir(c, n, homes, far) { for (let i = 0; i < n * 2; i++) { const q = far(8, 140, 1.2); if (!q) continue; const yaw = rnd.n() * 6; lie(c, 'r_grave', q.x, q.z, yaw, .95 + rnd.n() * .2, 80, 1.1);
+      if (i % 5 === 0) { const s = Math.sin(yaw), k = Math.cos(yaw), x = q.x + 1.25 * k - .75 * s, z = q.z - 1.25 * s - .75 * k, y = c.hgt(x, z); lay('r_bowl', x, y, z, rnd.n() * 6, 1.15, 0, 90); solid(c, { x, z, r: .4, low: true }); c.fires.push({ x, y: y + .85, z, c: [.55, 1, .8], ruin: 1 }); } } },
+  // the street fallen in, where nobody can cross; and the Watch's barricade, if they built it
+  folly(c, n, homes, far) { for (let i = 0; i < n; i++) { const q = far(10, 120, 2.5 + rnd.n() * 3, 1.7); if (!q) continue; const r = q.r; lie(c, 'r_shaft', q.x, q.z, rnd.n() * 6, [r, 1 + r * .22, r], 110, r); solid(c, { x: q.x, z: q.z, r: r * .85 }); }
+    const s = built.safe[0]; if (s) for (let i = 0; i < 16; i++) { if (i % 4 === 0) continue; const a = i / 16 * Math.PI * 2 + .2, x = s.p.x + Math.sin(a) * 16.5, z = s.p.z + Math.cos(a) * 16.5; if (!open(c, x, z, 1.5, homes)) continue; lay('r_barr', x, c.hgt(x, z), z, a + (rnd.n() - .5) * .3, .95 + rnd.n() * .15, 0, 80); solid(c, { x, z, hw: 1.6, hd: .55, yaw: a }); } },
+  // pools of fire that burn to stand in; Harron's stones round Little Hollin, if they were closed
+  harron(c, n, homes, far) { for (let i = 0; i < n; i++) { const q = far(10, 160, 2 + rnd.n() * 2.6, 1.5); if (!q) continue; const r = q.r; lie(c, 'r_fire', q.x, q.z, rnd.n() * 6, [r, 1 + r * .28, r], 110, r); pools.push({ x: q.x, z: q.z, r }); if (i % 2 === 0) c.fires.push({ x: q.x, y: q.y + .6, z: q.z, c: [1, .5, .2], ruin: 1 }); }
+    const s = built.safe[0]; if (s) for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2, x = s.p.x + Math.sin(a) * (s.r - 3), z = s.p.z + Math.cos(a) * (s.r - 3); if (!open(c, x, z, .8, homes, 1.2)) continue; lay('r_ward', x, c.hgt(x, z), z, a, 1.1 + rnd.n() * .2, (rnd.n() - .5) * .12, 90); solid(c, { x, z, r: .5 }); } },
+  // the water: level through the town, falling away outside it to the lake, and held off by the bell if it still hangs
+  river(c, n, homes, far) { flood(c); for (let i = 0; i < n * 2; i++) { const q = far(5, 150, .5); if (q) lay('r_reeds', q.x, q.y, q.z, rnd.n() * 6, .8 + rnd.n() * .7, 0, 60); if (i % 3 === 0) { const k = far(8, 90, 1); if (k) lay('r_drift', k.x, Math.max(k.y, level(k.x, k.z) - .12), k.z, rnd.n() * 6, .9 + rnd.n() * .5, 0, 60); } } },
+};
+const solid = (c, o) => { const q = c.col.add(o); if (q) built.solid.push(q); };
+const sm = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+function level(x, z) { const h = spot('halwick'), d = Math.hypot(x - h.x, z - h.z), b = built.safe[0]; let y = built.level - Math.max(0, d - 60) * .066; if (b) y -= (1 - sm(b.r - 5, b.r + 1, Math.hypot(x - b.p.x, z - b.p.z))) * 2.4; return y; }
+function flood(c) { const h = spot('halwick'), N = 56, st = 5.4, R0 = N * st / 2, pos = [], dep = [], idx = [], at = new Int32Array((N + 1) * (N + 1)).fill(-1), wet = (i, j) => { const x = h.x - R0 + i * st, z = h.z - R0 + j * st; return level(x, z) - c.hgt(x, z); };
+  const vid = (i, j) => { const k = j * (N + 1) + i; if (at[k] < 0) { const x = h.x - R0 + i * st, z = h.z - R0 + j * st, y = level(x, z); at[k] = pos.length / 3; pos.push(x, y, z); dep.push(Math.max(0, y - c.hgt(x, z)) * .8 + .12); } return at[k]; };
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const x = (i + .5) * st - R0, z = (j + .5) * st - R0; if (Math.hypot(x, z) > R0 || Math.max(wet(i, j), wet(i + 1, j), wet(i, j + 1), wet(i + 1, j + 1)) < -.15 || level(h.x + x, h.z + z) < -.05) continue; const a = vid(i, j), b = vid(i + 1, j), q = vid(i, j + 1), d = vid(i + 1, j + 1); idx.push(a, q, b, b, q, d); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aDepth', new THREE.Float32BufferAttribute(dep, 1)); g.setIndex(idx); const m = waterMat(); m.uniforms.uDeep.value.set('#27474a'); m.uniforms.uShallow.value.set('#4f7f78'); m.uniforms.uFoam.value.set('#b8ccba');
+  const w = new THREE.Mesh(g, m); w.renderOrder = 2; built.group.add(w); built.water = w; }
+
+function build(c) { const f = F(), R0 = RUINS[f.line]; built = { cell: c, line: f.line, group: new THREE.Group(), solid: [], level: null, safe: safeZones() }; pools = []; gb = new GB(); T = gb.street = new Street(); const h = spot('halwick'), homes = vale(), safe = built.safe; rnd.seed(f.day * 7919 + f.sev * 31 + 7);
+  let made = 0; const n = 10 + f.sev * 4, around = (r0, r1) => { const a = rnd.n() * Math.PI * 2, r = r0 + rnd.n() * (r1 - r0); return { x: h.x + Math.cos(a) * r, z: h.z + Math.sin(a) * r }; };
+  const taken = [{ x: h.x + 4, z: h.z - 3, r: 1.4 }], kept = (x, z, r) => safe.some(s => Math.hypot(s.p.x - x, s.p.z - z) < Math.min(s.r, f.line === 'folly' ? 18.5 : 99) + r);
+  const far = (r0, r1, r, least = r) => { if (made++ < 4) { r0 = 9; r1 = 26; } for (let i = 0; i < 40; i++, r = Math.max(least, r * .95)) { const q = around(r0, r1); if (kept(q.x, q.z, r) || taken.some(t => Math.hypot(t.x - q.x, t.z - q.z) < t.r + r + .8) || !open(c, q.x, q.z, r, homes)) continue; q.y = c.hgt(q.x, q.z); q.r = r; taken.push(q); return q; } return null; };
+  if (!f.dark) { f.dark = 1; for (const q of c.lamps || []) if (landOf(q.x, q.z) === 'vale' && !safe.some(s => Math.hypot(s.p.x - q.x, s.p.z - q.z) < s.r)) S.world.lampsOut[q.id] = 1; }      // the street lamps have burned out; you can light one again
+  if (R0.flood) built.level = c.hgt(h.x, h.z) + .42;
+  LAND[f.line](c, n, homes, far);
   // the notes, and the last one tells what went the way it did
   const notes = [...R0.notes, ['A letter, never sent', ['Somebody wrote this in the days after, meaning to send it to family over the hills.', ...(f.mods.length ? f.mods.slice(0, 4) : ['None of it had to happen the way it did. I keep thinking that. None of it had to.'])]]];
-  notes.forEach(([title, lines], i) => { const q = around(15 + i * 25, 30 + i * 30), y = c.hgt(q.x, q.z); gb.push(q.x, y, q.z, rnd.n() * 6); gb.box(.5, .02, .38, { p: [0, .03, 0], col: 0xe8dcb8 }); gb.pop();
-    c.objs.push({ kind: 'touch', id: 'ruinnote' + i, verb: 'Read', x: q.x, y, z: q.z, r: 1.6, name: title, act: () => X.say?.(title, lines), ruin: 1 }); });
+  notes.forEach(([title, lines], i) => { let q = null; for (let k = 0; k < 14 && !q; k++) { const t = around(15 + i * 25, 30 + i * 30); if (open(c, t.x, t.z, .5, homes, .5) && !taken.some(o => Math.hypot(o.x - t.x, o.z - t.z) < o.r + 1)) q = t; } q = q || around(15 + i * 25, 30 + i * 30); let y = c.hgt(q.x, q.z);
+    if (built.level != null && level(q.x, q.z) > y + .05) { gb.push(q.x, y - .02, q.z, rnd.n() * 6); P.crate(gb); gb.pop(); solid(c, { x: q.x, z: q.z, r: .5, low: true }); y += .8; }      // kept out of the water
+    lay('r_note', q.x, y, q.z, rnd.n() * 6, 1.1, 0, 40); c.objs.push({ kind: 'touch', id: 'ruinnote' + i, verb: 'Read', x: q.x, y, z: q.z, r: 1.6, name: title, act: () => X.say?.(title, lines), ruin: 1 }); });
   // what was left behind, under the square
-  { const q = { x: h.x + 4, z: h.z - 3 }, y = c.hgt(q.x, q.z); gb.push(q.x, y, q.z, .4); gb.box(1.1, .7, .7, { p: [0, .35, 0], col: 0x5a3e24 }); gb.box(1.14, .1, .74, { p: [0, .72, 0], col: 0x3a2a1a }); gb.pop();
+  { const q = { x: h.x + 4, z: h.z - 3 }, y = c.hgt(q.x, q.z); gb.push(q.x, y, q.z, .4); P.chest(gb); gb.pop();
     c.objs.push({ kind: 'container', x: q.x, y, z: q.z, r: 1.9, cid: 'ruin_cache', loot: 'chestGood', name: 'What Was Left Behind', lock: 3, items: [['gold', 600 + f.sev * 150], ['p_heal2', 4], ['gem_pearl', 3]], ruin: 1 }); }
-  ruinHouses(gb, c, f.line);      /* Build 13.2 */
-  built.group.add(gb.mesh(M.world)); c.group.add(built.group); }
-function unbuild() { if (!built) return; built.cell.group.remove(built.group); built.cell.fires = built.cell.fires.filter(f => !f.ruin); built.cell.objs = built.cell.objs.filter(o => !o.ruin); built = null; pools = []; }
+  // the market: every stall is a wreck of itself, in its own colours
+  built.stalls = []; for (const q of c.street?.list || []) { if (q.n !== 'stall') continue; const keep = [], was = q.at; for (const a of was) { if (landOf(a[0], a[1]) !== 'vale' || kept(a[0], a[1], 0)) { keep.push(a); continue; } gb.M.fromArray(a[2]); T.add('r_stall', { t: q.o?.t || [0xc86a5a] }, PLAIN.r_stall, [], gb.M, 60, 'fall', 160); gb.M.identity(); } if (keep.length < was.length) { built.stalls.push([q, was]); q.at = keep; } }
+  for (const o of X.wreckTest?.BR || []) if (o.build?.model === 'stall' && landOf(o.x, o.z) === 'vale' && !kept(o.x, o.z, 0)) { o.ruin = 1; gb.push(o.x, c.hgt(o.x, o.z), o.z, o.yaw || 0); T.add('r_stall', { t: o.build.opts?.t || [0xb84a3a] }, PLAIN.r_stall, [], gb.M, 60, 'fall', 160); gb.pop(); }
+  for (const b of homes) { if (safe.some(s => Math.hypot(s.p.x - b.x, s.p.z - b.z) < s.r)) continue; gb.push(b.x, b.y, b.z, b.yaw || 0); MARK[f.line](c, b, b.o?.doorX ?? 0); gb.pop(); }      // a safe place keeps its houses whole
+  if (gb.P.length) built.group.add(gb.mesh(M.world)); built.street = T; T.raise({ group: built.group }, M.world); for (const q of T.list) q.own = T; if (c.street) c.street.list.push(...T.list); gb = T = null; c.group.add(built.group); }
+function unbuild() { if (!built) return; const c = built.cell; c.group.remove(built.group); if (c.street) c.street.list = c.street.list.filter(q => q.own !== built.street); for (const q of built.street.list) { q.near?.dispose(); q.far.dispose(); } built.water?.geometry.dispose(); for (const o of built.solid) o.off = true; for (const [q, was] of built.stalls) q.at = was; for (const o of X.wreckTest?.BR || []) if (o.ruin) { delete o.ruin; if (o.mesh) o.mesh.visible = !o.gone; }
+  c.fires = c.fires.filter(f => !f.ruin); if (c.glows) c.glows = c.glows.filter(f => !f.ruin); c.emit = c.emit.filter(e => !e.ruin); c.objs = c.objs.filter(o => !o.ruin); built = null; pools = []; }
+// nobody is left to light a hearth
+X.coldHearth = e => !!built && !e.ruin && landOf(e.x, e.z) === 'vale';
 
 // ---------- its master ----------
 function bossTick() { const f = F(), R0 = RUINS[f.line], b = R0.boss, w = S.world.vfall; if (w.bossDown) return; const p = G.player, s = spot(b.at); if (!s || Math.hypot(p.x - s.x, p.z - s.z) > 90) return;
@@ -129,7 +190,7 @@ let tB = 0, embT = 0;
 // the air of the ruin, laid over the hour's own light
 X.afterEnv = (dt, c) => { const f = F(); if (!f || !c?.outdoor || c.id !== 'vale' || X.playerLand?.() !== 'vale') return; const R0 = RUINS[f.line], k = S.world.vfall.bossDown ? .55 : .85;
   U.uFogCol.value.lerp(C(R0.fog), k); U.uSunCol.value.multiply(new THREE.Color(...R0.sun).lerp(new THREE.Color(1, 1, 1), 1 - k)); U.uShade.value.lerp(new THREE.Color(...R0.shade), k);
-  SKY.uTop.value.lerp(C(R0.sky[0]), k); SKY.uMid.value.lerp(C(R0.sky[1]), k); SKY.uBot.value.lerp(C(R0.sky[2]), k); SKY.uStars.value *= 1 - k;
+  SKY.uTop.value.lerp(C(R0.sky[0]), k); SKY.uMid.value.lerp(C(R0.sky[1]), k); SKY.uBot.value.lerp(C(R0.sky[2]), k); SKY.uStars.value *= 1 - k; for (const m of env.cmat || []) m.color.lerp(C(R0.sky[2]).lerp(C(R0.fog), .35), k * .85);
   U.uFogNear.value = Math.min(U.uFogNear.value, R0.near / k * .85); U.uFogFar.value = Math.min(U.uFogFar.value, R0.far / k * .85); };
 
 X.ruinTest = { RUINS, safeZones, built: () => built, pools: () => pools };

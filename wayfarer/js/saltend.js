@@ -20,6 +20,7 @@ import { card, bind, open, close } from './ui.js';
 import { dungeon, enterDungeon } from './seadungeons.js';
 import { PH } from './places.js';
 import { SALT } from './saltplaces.js';
+import { put, standing } from './propart.js';
 import { allies } from './saltwar.js';
 import { ghosts, spawnGhost, bringAllies, dropAllies, MOURNE } from './saltfleet.js';
 
@@ -77,7 +78,7 @@ X.mourneKeep = () => {
   '#.##.#.#.##.#',
   '#....#E#....#',
   '#############'], 'dead', (() => { const s = spot('mourne'); return { x: s.x, z: s.z - 22, yaw: 0 }; })(), (c, ch, x, z, { gb }) => {
-    if (ch === 'G') { gb.box(3.4, 1, 2, { p: [x, .5, z - 1], col: [0x2a2a36, 0x5a5a6a] }); gb.box(2.4, 3.6, .5, { p: [x, 2.2, z - 1.8], col: [0x1a1a22, 0x3a3a46] }); for (let k = 0; k < 4; k++) gb.ico(.3, 0, { p: [x - 1.5 + k, 3.9, z - 1.8], col: 0x7affc8, glow: 1 }); c.col.add({ x, z: z - 1, hw: 1.7, hd: 1, yaw: 0 }); c.fires.push({ x, y: 3, z: z - 1, c: [.5, 1, .8] });
+    if (ch === 'G') { if (!put(gb, 'mk_throne', { p: [x, 0, z - .7] })) { gb.box(3.4, 1, 2, { p: [x, .5, z - 1], col: [0x2a2a36, 0x5a5a6a] }); gb.box(2.4, 3.6, .5, { p: [x, 2.2, z - 1.8], col: [0x1a1a22, 0x3a3a46] }); for (let k = 0; k < 4; k++) gb.ico(.3, 0, { p: [x - 1.5 + k, 3.9, z - 1.8], col: 0x7affc8, glow: 1 }); } c.col.add({ x, z: z - 1, hw: 1.7, hd: 1, yaw: 0 }); c.fires.push({ x, y: 3, z: z - 1, c: [.5, 1, .8] });
       if (X.darkMode?.()) c.objs.push({ kind: 'touch', id: 'throne', x, y: 0, z: z + 1.4, r: 2.6, name: 'Orvane, the Gravelord', verb: 'Speak', act: () => X.throne?.() }); else c.mobs.push({ mob: 'gravelord', x, z: z + 1 }); }
     if (ch === 'b') c.mobs.push({ mob: 'bonegiant', x, z });
     if (ch === 's') c.mobs.push({ mob: 'siren', x, z }, { mob: 'ghostcrew', x: x + 1.4, z });
@@ -107,8 +108,7 @@ const SALTFOLK = ['admiral', 'rose', 'tolland', 'prentice', 'brina', 'tamsin', '
 { const w0 = X.whereOver; X.whereOver = (n, h) => flag('necropolis') && SALTFOLK.includes(n.id) && !(S.followers || []).includes(n.id) ? { gone: true } : w0?.(n, h) ?? null; }
 let necro = null;
 function necroSync() { const c = G.cells.vale; if (!c || !flag('necropolis') || necro) return; necro = true; c.spots.salt && R.journal('Saltmarrow is the Necropolis of Salt now.');
-  const g = new GB(); for (const [x, z] of [[-14, 0], [14, 0], [0, 14], [0, -20], [-26, -30], [26, -30]]) { g.push(SALT.x + x, 3.2, SALT.z + z, 0); g.cyl(.5, .7, 3, 6, { p: [0, 1.5, 0], col: [0x2a2a36, 0x4a4a56] }); g.ico(.5, 0, { p: [0, 3.4, 0], col: 0x7affc8, glow: 1 }); g.pop(); }
-  c.group.add(g.mesh(M.world)); }
+  for (const [x, z] of [[-14, 0], [14, 0], [0, 14], [0, -20], [-26, -30], [26, -30]]) { const X0 = SALT.x + x, Z0 = SALT.z + z; standing(c.group, X0, c.hgt(X0, Z0) - .05, Z0, Math.atan2(-x, -z), g => { g.cyl(.5, .7, 3, 6, { p: [0, 1.5, 0], col: [0x2a2a36, 0x4a4a56] }); g.ico(.5, 0, { p: [0, 3.4, 0], col: 0x7affc8, glow: 1 }); }, 'k_necro', null, 'coast'); c.col.add({ x: X0, z: Z0, r: .85 }); } }
 let necroT = 0;
 function necroTick(dt) { if ((necroT -= dt) > 0) return; necroT = 2; if (!S.world.fallOn && !flag('necropolis') && S.world.westDay && dayOf() - S.world.westDay > 30 && !flag('gravelordDead')) { setFlag('necropolis'); X.toast?.('Word comes from the north: Saltmarrow has fallen. They call it the Necropolis of Salt now.', 'warn'); }
   necroSync(); const p = G.player; if (!flag('necropolis') || S.world.darkEnd === 'heir' || G.cell?.id !== 'vale' || Math.hypot(p.x - SALT.x, p.z - SALT.z) > 70) return;

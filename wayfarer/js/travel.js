@@ -8,6 +8,7 @@
 import { G, S, X, on, dayOf } from './core.js';
 import { GB } from './geo.js';
 import { M } from './toon.js';
+import { propMesh } from './propart.js';
 import * as R from './rules.js';
 import * as Gm from './game.js';
 import { LAKE } from './world.js';
@@ -29,7 +30,7 @@ X.waystone = ob => { const ws = places(ob), c = card({ title: ob.name, cls: 'sm'
   bind(c, { go: d => go(ws.find(q => q.id === d.id).at) }); open(c, { name: 'way' }); };
 // ---------- the pocket waystone ----------
 let mark = null;
-function drawMark() { const c = G.cells.vale, ps = S.world.pocket; if (mark) { mark.parent?.remove(mark); mark = null; } if (!c || !ps) return; const g = new GB(), y = c.hgt(ps.x, ps.z);
+function drawMark() { const c = G.cells.vale, ps = S.world.pocket; if (mark) { mark.parent?.remove(mark); mark = null; } if (!c || !ps) return; const y = c.hgt(ps.x, ps.z), hd = propMesh('g_mark', M.world); if (hd) { hd.position.set(ps.x, y, ps.z); hd.rotation.y = ps.x; mark = hd; c.group.add(mark); return; } const g = new GB();
   g.push(ps.x, y, ps.z, 0); g.cyl(.12, .2, .55, 6, { p: [0, .27, 0], col: [0x6a7080, 0x9aa2b4] }); g.ico(.09, 0, { p: [0, .6, 0], col: 0x7fe0ff, glow: 1 }); g.pop(); mark = g.mesh(M.world); c.group.add(mark); }
 X.pocketStone = () => {
   const p = G.player, c = G.cell; if (G.menu) close();
@@ -48,7 +49,7 @@ function placePosts() {
   const c = G.cells.vale; if (!c || posts) return; posts = []; const isl = c.spots.islet || { x: -58, z: 318 };
   const at = { dock: { x: -14, z: 226 }, rock: { x: isl.x + 4.5, z: isl.z + 5 }, south: shore(0, 1), west: shore(-1, 0) }, g = new GB();
   for (const [k, n] of POSTS) { const q = at[k]; if (!q) continue; const y = c.hgt(q.x, q.z); if (y < (c.water ?? 0) + .2) continue;
-    g.push(q.x, y, q.z, 0); g.cyl(.07, .08, 2.2, 6, { p: [0, 1.1, 0], col: 0x6a4628 }); g.box(.6, .06, .06, { p: [.25, 2.1, 0], col: 0x6a4628 }); g.cone(.13, .2, 8, { p: [.48, 1.92, 0], col: 0xc8a040 }); g.pop();
+    const hd = propMesh('g_bell', M.world); if (hd) { hd.position.set(q.x, y, q.z); c.group.add(hd); } else { g.push(q.x, y, q.z, 0); g.cyl(.07, .08, 2.2, 6, { p: [0, 1.1, 0], col: 0x6a4628 }); g.box(.6, .06, .06, { p: [.25, 2.1, 0], col: 0x6a4628 }); g.cone(.13, .2, 8, { p: [.48, 1.92, 0], col: 0xc8a040 }); g.pop(); }
     const ob = { kind: 'ferry', id: k, x: q.x, y, z: q.z, r: 2, name: `Ferry bell, ${n}` }; c.objs.push(ob); posts.push(ob); c.col.add({ x: q.x, z: q.z, r: .25 }); }
   c.group.add(g.mesh(M.world));
 }

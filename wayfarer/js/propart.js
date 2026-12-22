@@ -4,6 +4,7 @@ import * as THREE from './three.js';
 import { G, S, X } from './core.js';
 import { put, hasProp, forget, loadProps } from './props.js';
 import { GB, shade } from './geo.js';
+import { M } from './toon.js';
 const lit = (c, k = 1.12) => shade(c, k);
 export const WITH = {
   barrel: () => ['barrel'], crate: (s = .8) => ['crate', { s: s / .8 }], sack: () => ['sack'], chest: (c = 0x8a5a2a) => ['chest', { t: [lit(c, 1.25)] }],
@@ -32,9 +33,10 @@ export class Street { constructor() { this.kinds = new Map(); }
   fill() { this.wait = 0; for (const q of this.list) if (!q.near && !q.file) { const g = propGeo(q.n, q.o); if (g) q.near = this.make(q, g); else this.wait++; } forget(); } }
 let seen = null;
 X.streetTick = () => { const c = G.cell, T = c?.street; if (!T) { seen = null; return; } if (T.wait && T.list.some(q => !q.near && !q.file && hasProp(q.n))) { T.fill(); seen = null; } const cam = G.cam, e = cam.matrixWorld.elements, x = e[12], z = e[14]; let fx = -e[8], fz = -e[10]; const l = Math.hypot(fx, fz) || 1; fx /= l; fz /= l; const low = !!G.touch || (G.quality ?? 1) < 1, R0 = X.streetNear ?? (low ? 20 : 32);
-  if (seen && seen.T === T && Math.abs(seen.x - x) + Math.abs(seen.z - z) < 1.2 && seen.fx * fx + seen.fz * fz > .9975) return; seen = { T, x, z, fx, fz };
+  if (seen && seen.T === T && seen.n === T.list.length && Math.abs(seen.x - x) + Math.abs(seen.z - z) < 1.2 && seen.fx * fx + seen.fz * fz > .9975) return; seen = { T, n: T.list.length, x, z, fx, fz };
   const wide = Math.min(1.35, Math.atan(Math.tan((cam.fov || 50) * Math.PI / 360) * (cam.aspect || 1)) + .24 + (l < .8 ? .4 : 0)), cs = Math.cos(wide), sn = Math.sin(wide);
-  for (const q of T.list) if (q.file && !q.near) { const far = low ? q.R * .5 : q.R, d = Math.min(...q.at.map(m => Math.hypot(m[0] - x, m[1] - z))); if (d > far + 90) continue; if (!q.asked) { q.asked = 1; loadProps(q.file).then(() => { seen = null; }); } else if (hasProp(q.n)) { const g = propGeo(q.n, q.o); if (g) q.near = T.make(q, g); forget(); } }
+  for (const q of T.list) if (q.file && !q.near) { const far = low ? q.R * .5 : q.R, d = Math.min(...q.at.map(m => Math.hypot(m[0] - x, m[1] - z))); if (d > far + 90) continue; if (!q.asked) { q.asked = 1; loadProps(q.file).then(() => { seen = null; }); } else if (hasProp(q.n)) { const g = propGeo(q.n, q.o); if (g) q.near = (q.own || T).make(q, g); forget(); } }
+  if (LATE.length) late(x, z);
   for (const q of T.list) { const A = q.near?.instanceMatrix.array, B = q.far.instanceMatrix.array, R = !A ? -1 : q.R && X.streetNear === undefined ? low ? q.R * .5 : q.R : R0; let a = 0, b = 0; for (const [ax, az, mt, k] of q.at) { const dx = ax - x, dz = az - z, d = Math.hypot(dx, dz), r = q.r * k + 1; if (d > q.see) continue; if (d > r + 4) { const f = dx * fx + dz * fz, w = Math.abs(dx * fz - dz * fx); if (w * cs - f * sn > r) continue; } if (d < R) A.set(mt, a++ * 16); else B.set(mt, b++ * 16); }
     for (const [m, n] of [[q.near, a], [q.far, b]]) if (m && (n || m.count)) { m.count = n; m.visible = n > 0; m.instanceMatrix.needsUpdate = true; } } };
 export function dressP(P) { for (const k in WITH) { const was = P[k]; if (!was) continue; P[k] = (gb, ...a) => { const [n, o] = WITH[k](...a); if (gb.street && hasProp(n)) return gb.street.add(n, o, was, a, gb.M); if (!put(gb, n, o)) was(gb, ...a); }; const [n, o] = WITH[k](); Object.assign(P[k], { model: n, opts: o, plain: was }); } return P; }
@@ -43,4 +45,10 @@ export const modelled = (model, plain, opts) => Object.assign((gb, ...a) => { if
 const plains = new WeakMap(); export const plainGeo = fn => { let g = plains.get(fn); if (!g) { const gb = new GB(); fn(gb); plains.set(fn, g = gb.build()); } return g; };
 // a great structure standing where `g` is: its model from the land's own file, or the plain shape
 export const great = (g, n, was, file, R = 160, o = null) => { if (g.street) g.street.add(n, o, was, [], g.M, R, file, R >= 90 ? 1400 : R >= 60 ? 420 : 260); else was(g); };
+// One loose thing standing at a place: the plain shape at once, and its model as soon as that has come. A model with a file of
+// its own is only sent for when you come within sight of it.
+const LATE = []; let lateN = 0;
+export const standing = (group, x, y, z, yaw, was, n, o, file, mat = M.world) => { const g = new GB(); was(g); const m = g.mesh(mat); m.position.set(x, y, z); m.rotation.y = yaw; group.add(m); const q = { m, n, o, file, x, z }; if (!swap(q)) LATE.push(q); return m; };
+const swap = q => { const g = propGeo(q.n, q.o); if (!g) return false; q.m.geometry = g; q.m.userData.model = q.n; forget(); return true; };
+function late(x, z) { if (lateN++ % 8) return; for (let i = LATE.length - 1; i >= 0; i--) { const q = LATE[i]; if (hasProp(q.n)) { if (swap(q)) LATE.splice(i, 1); } else if (q.file && !q.asked && Math.hypot(q.x - x, q.z - z) < 190) { q.asked = 1; loadProps(q.file); } } }
 export { put, hasProp };

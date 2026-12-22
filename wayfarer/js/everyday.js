@@ -6,6 +6,7 @@ import * as THREE from './three.js';
 import { G, S, X, dayOf, hourOf, pick } from './core.js';
 import { GB } from './geo.js';
 import { M } from './toon.js';
+import { put } from './propart.js';
 import * as R from './rules.js';
 import { icon, close } from './ui.js';
 import { Q } from './quests.js';
@@ -18,7 +19,7 @@ let placed = false;
 function placeBenches() {
   const c = G.cells.vale; if (!c || placed) return; placed = true; const gb = new GB();
   for (const [x, z, ry] of BENCHES) { const y = c.hgt(x, z); if (c.water != null && y < c.water + .3) continue; const q = { x, z }; c.col.resolve(q, .3, y); if (Math.hypot(q.x - x, q.z - z) > .05) continue;
-    gb.push(x, y, z, ry); benchGeo(gb); gb.pop(); c.col.add({ x, z, hw: .8, hd: .24, yaw: ry, low: true });
+    gb.push(x, y, z, ry); if (!put(gb, 'g_bench')) benchGeo(gb); gb.pop(); c.col.add({ x, z, hw: .8, hd: .24, yaw: ry, low: true });
     for (const s of [-.4, .4]) c.objs.push({ kind: 'seat', x: x + Math.cos(ry) * s + Math.sin(ry) * .05, y, z: z - Math.sin(ry) * s + Math.cos(ry) * .05, yaw: ry, r: 1.2, name: 'Bench' }); }
   const m = gb.mesh(M.world); c.group.add(m); c.benches = m;
 }

@@ -9,6 +9,7 @@ import { G, S, X, on, dayOf, hourOf, pick } from './core.js';
 import * as R from './rules.js';
 import * as Gm from './game.js';
 import { EXTRA, PH } from './places.js';
+import { standing } from './propart.js';
 import { ISLES } from './world.js';
 import { Q } from './quests.js';
 import { card, bind, open, close } from './ui.js';
@@ -23,24 +24,24 @@ const isle = k => ISLES.find(i => i.k === k);
 const PL = {};
 EXTRA.push(cell => {
   const { GB, M, yOf, P, stat, WOOD, DARKW } = PH;
-  const mesh = (x, z, yaw, fn) => { const g = new GB(); g.push(x, yOf(x, z), z, yaw); fn(g); g.pop(); const m = g.mesh(M.world); cell.group.add(m); return m; };
+  const mesh = (x, z, yaw, fn, n, o, file) => standing(cell.group, x, yOf(x, z), z, yaw, fn, n, o, file);
   const touch = (id, x, z, name, verb, act) => { const o = { kind: 'touch', id, x, y: yOf(x, z), z, r: 2.2, name, verb, act, gone: true }; cell.objs.push(o); return o; };
   // Fort Kell: Wil Gale, by the broken east wall
   { const s = cell.spots.fortkell, x = s.x + 19, z = s.z + 6; PL.body = touch('wilbody', x, z, 'A Body by the Wall', 'Look', () => X.ssBody?.());
-    PL.bodyM = mesh(x, z, .6, g => { g.box(.5, .22, 1.7, { p: [0, .11, 0], col: 0x5a4a3a }); g.sph(.2, 6, 5, { p: [0, .2, .95], col: 0xe8e0c8 }); g.box(.9, .05, .5, { p: [.4, .02, -.4], col: 0x3a2a1a }); }); }
+    PL.bodyM = mesh(x, z, .6, g => { g.box(.5, .22, 1.7, { p: [0, .11, 0], col: 0x5a4a3a }); g.sph(.2, 6, 5, { p: [0, .2, .95], col: 0xe8e0c8 }); g.box(.9, .05, .5, { p: [.4, .02, -.4], col: 0x3a2a1a }); }, 'g_body', { t: [0x4a6a8a] }); }
   // Gull Isle: four stones on top of each other
   { const I = isle('gullisle'), x = I.x - 9, z = I.z + 7; PL.cairn = touch('cairn', x, z, 'A Cairn of Four Stones', 'Dig', () => X.ssCairn?.());
-    PL.cairnM = mesh(x, z, .3, g => { for (let i = 0; i < 4; i++) g.ico(.55 - i * .1, 0, { p: [i * .05, .3 + i * .42, 0], col: [0x8a8f9c, 0xb8bcc8][i % 2] }); }); }
+    PL.cairnM = mesh(x, z, .3, g => { for (let i = 0; i < 4; i++) g.ico(.55 - i * .1, 0, { p: [i * .05, .3 + i * .42, 0], col: [0x8a8f9c, 0xb8bcc8][i % 2] }); }, 'o_cairn', null, 'vale'); }
   // the Shoals: three crates, washed up
   PL.crates = []; { const I = isle('shoals'); for (const [i, dx, dz] of [[0, -6, 4], [1, 2, -7], [2, -3, -3]]) { const x = I.x + dx, z = I.z + dz;
-    PL.crates.push({ o: touch('ssCrate' + i, x, z, 'A Washed-up Crate', 'Open', () => X.ssCrate?.(i)), m: mesh(x, z, i, g => { g.box(1, .8, .8, { p: [0, .3, 0], col: [0x8a5a34, 0xb07a44], tile: PH.TILE.planks, uvS: .6 }); g.box(1.04, .1, .1, { p: [0, .55, .4], col: 0x3a3a44 }); }) }); } }
+    PL.crates.push({ o: touch('ssCrate' + i, x, z, 'A Washed-up Crate', 'Open', () => X.ssCrate?.(i)), m: mesh(x, z, i, g => { g.box(1, .8, .8, { p: [0, .3, 0], col: [0x8a5a34, 0xb07a44], tile: PH.TILE.planks, uvS: .6 }); g.box(1.04, .1, .1, { p: [0, .55, .4], col: 0x3a3a44 }); }, 'crate', { s: 1.05 }) }); } }
   // Seal Rock: a sealskin, folded on a rock
   { const I = isle('sealrock'), x = I.x + 4, z = I.z - 3; PL.skin = touch('sealskin', x, z, 'A Sealskin on the Rocks', 'Look', () => X.ssSkin?.());
-    PL.skinM = mesh(x, z, .8, g => { g.box(1.1, .12, .7, { p: [0, .35, 0], col: 0x5a6068 }); g.sph(.18, 6, 5, { p: [.55, .38, 0], s: [1, .5, 1], col: 0x4a5058 }); }); }
+    PL.skinM = mesh(x, z, .8, g => { g.box(1.1, .12, .7, { p: [0, .35, 0], col: 0x5a6068 }); g.sph(.18, 6, 5, { p: [.55, .38, 0], s: [1, .5, 1], col: 0x4a5058 }); }, 'k_skin', null, 'coast'); }
   // the ropewalk, outside the east wall: a long rope on posts, and at night somebody walking it
-  { const x0 = 106, z0 = -1030; mesh(x0, z0, 0, g => { for (let i = 0; i < 6; i++) { g.cyl(.07, .08, 1.2, 5, { p: [0, .6, -i * 4], col: DARKW }); } g.cyl(.04, .04, 20, 5, { p: [0, 1.1, -10], r: [Math.PI / 2, 0, 0], col: 0xd8c8a0 }); });
-    PL.walker = touch('ropewalker', x0 + .8, z0 - 12, 'A Wet Figure on the Ropewalk', 'Speak', () => X.ssWalker?.());
-    PL.walkerM = mesh(x0 + .8, z0 - 12, Math.PI, g => { g.cyl(.22, .28, 1.3, 7, { p: [0, .65, 0], col: 0x4a6a7a, glow: .2 }); g.sph(.18, 7, 6, { p: [0, 1.45, 0], col: 0x9ab8c4, glow: .3 }); }); }
+  { const x0 = 82, z0 = -1032; for (let i = 0; i < 6; i++) mesh(x0 + i * 4, z0, -Math.PI / 2, g => { g.cyl(.07, .08, 1.2, 5, { p: [0, .6, 0], col: DARKW }); g.cyl(.04, .04, 4, 5, { p: [0, 1.1, -2], r: [Math.PI / 2, 0, 0], col: 0xd8c8a0 }); }, 'k_ropewalk', null, 'coast');
+    PL.walker = touch('ropewalker', x0 + 12, z0 - .9, 'A Wet Figure on the Ropewalk', 'Speak', () => X.ssWalker?.());
+    PL.walkerM = mesh(x0 + 12, z0 - .9, -Math.PI / 2, g => { g.cyl(.22, .28, 1.3, 7, { p: [0, .65, 0], col: 0x4a6a7a, glow: .2 }); g.sph(.18, 7, 6, { p: [0, 1.45, 0], col: 0x9ab8c4, glow: .3 }); }, 'k_ghost', null, 'coast'); }
 });
 // ---------- 1. Nine Thousand Fish (Cobb, the west pier) ----------
 QD.ss_cobb = { name: 'Nine Thousand Fish', mark: s => s === 10 ? { x: -34, z: -1092 } : null, stages: {
@@ -70,7 +71,7 @@ QD.ss_oona = { name: 'Those Who Will Not Stay Down', mark: s => s === 20 ? { x: 
 topic('oona', 'Is something wrong?', () => !st('ss_oona'), ["I buried Tom Hask on Tuesday. Thursday evening I was up at that window getting a moth out of the curtain and there went Tom with the water running off him. I called down to him without thinking.", "They come up out of the harbour after dark. If you can put six of the drowned down close by the city I’ll have a little time to see to the people they’re coming home to. Come back here when you’ve done it."], () => { set('ss_oona', 10); S.world.ssOona = 0; });
 topic('oona', 'Six of them, down', () => st('ss_oona') === 20, ["Thank you. I’ll say the names I know tonight. If you’re staying, there’s a place in the prayers where I leave a little time for people to say a name quietly to themselves. Take as long as you need.", "These three are for you. I’ve put the blessing of the sea on them and on the star as well. Try to remember where you put them. I meet a great many people who’ve been saving things for the very occasion they’ve just had."], () => { give('p_heal2', 3); give('r_star', 1); set('ss_oona', 100); disp('oona', 20); });
 // ---------- 5. The Walker on the Ropewalk (Peg) ----------
-QD.ss_peg = { name: 'The Walker on the Ropewalk', mark: s => s === 10 ? { x: 106, z: -1042 } : s === 20 ? { x: 100, z: -1020 } : null, stages: {
+QD.ss_peg = { name: 'The Walker on the Ropewalk', mark: s => s === 10 ? { x: 94, z: -1033 } : s === 20 ? { x: 100, z: -1020 } : null, stages: {
   10: 'Peg Ropewalk says somebody walks her ropewalk at night, outside the east wall, and leaves wet footprints. She will not go and look.',
   20: "Aldric wants Peg to know her rope held when the ship gave way. He’s afraid he’ll forget to tell her. I can take her the message now.", 100: 'Peg goes out to the ropewalk at night now. I do not ask what they talk about.' } };
 topic('peg', 'You look tired', () => !st('ss_peg'), ["I’ve had somebody out on the walk three nights running. I get into bed and just as I get my feet warm I hear him go by. Takes him longer to get to the bottom than it used to.", "I do. Go out on the ropewalk after dark. Get a good look at him if you can and then come in and tell me I’ve got it all wrong and I can go to bed."], () => set('ss_peg', 10));
