@@ -6177,7 +6177,12 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `mylife·cb5179`: You look at the sky like a herder does, before you look at anything else.
 - `mylife·5b22d0`: You carry yourself like someone who has killed something bigger than a wolf.
 
-### news.js (244 lines)
+### news.js (249 lines)
+- `news·90ada5`: A full larder and heavier blows
+- `news·f5aa7c`: Axes, maces and mauls have their own swings: chops, slams, uppercuts, wide sweeps, and a charged and a running attack for each.
+- `news·2aae5a`: Every food and drink has its own model when you drop it or find it lying about, from Dunmere Pike Pie to the Ghost Loaf. Odda has fresh pears and oranges beside the apples.
+- `news·dc34db`: New hoe, broom, fishing rod, torch and lantern. Lanterns hang from the hand and torches stand upright.
+- `news·774ba6`: Gilt Shield-Bearers raise the shield as they close and show their attacks sooner. Watch for the overhead.
 - `news·439a6b`: New weapons, shields and food
 - `news·b49f9f`: Every sword, dagger, axe, mace, maul, spear, bow, staff and shield has a new model, and each metal keeps its own colours. The pickaxe and shovel are new too.
 - `news·6c6a5b`: Seventeen named pieces now have a look of their own, from Kell’s Oath and Stroud’s Cutlass to Pip’s Wooden Sword and Clatter’s Shell.
@@ -6423,11 +6428,12 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `news·a497db`: Teachers: Harron teaches Alteration, Mysticism and Conjuration; Granny Wenlow calls beasts; Brother Ansel raises the dead; Sister Maren, Quiet Tam, Mrs. Gubbins and Old Wenlock each teach a few.
 - `news·574e0f` foot: <button data-a="close">Close</button>
 
-### objects.js (17 lines)
+### objects.js (18 lines)
 - `objects·e4937a`: Manifest HTTP 
 - `objects·395a1f`: Incompatible room manifest
 - `objects·5f7302`: Bad placement 
 - `objects·baed85`: Using original room
+- `objects·742a37`: s one big mesh. Fold their old triangles away, keeping the buffer
 - `objects·8330ae`: Buy the cottage before rearranging its furniture.
 - `objects·18143b`: The chair is occupied.
 - `objects·4a0af2`: Wheel to rotate. Release on green to place, or release Z to cancel.

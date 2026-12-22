@@ -142,6 +142,22 @@ const CLIPOF = new Map([[MOVES.sword[0], 'sword.slash'], [MOVES.sword[1], 'sword
   [MOVES.dagger[0], 'dagger.slash'], [MOVES.dagger[1], 'dagger.backhand'], [MOVES.dagger[2], 'dagger.short'], [MOVES.dagger[3], 'dagger.return'], [MOVES.dagger[4], 'dagger.lunge'],
   [MOVES.great[0], 'great.slash'], [MOVES.great[1], 'great.backhand'], [MOVES.great[2], 'great.slam'],
   [CHARGED.sword, 'sword.charged'], [CHARGED.spear, 'spear.triple'], [CHARGED.dagger, 'dagger.charged'], [CHARGED.great, 'great.spin'], [DASHES.great, 'great.sprint']]);
+for (const [move, clip] of [
+  [MOVES.axe[0], 'axe.chop'],
+  [MOVES.axe[1], 'axe.wide-slash'],
+  [MOVES.axe[2], 'axe.overhead-slam'],
+  [CHARGED.axe, 'axe.charged-slam'],
+  [DASHES.axe, 'axe.lunging-chop'],
+  [MOVES.mace[0], 'mace.backhand'],
+  [MOVES.mace[1], 'mace.chop'],
+  [MOVES.mace[2], 'mace.uppercut'],
+  [CHARGED.mace, 'mace.charged-uppercut'],
+  [DASHES.mace, 'mace.lunging-chop'],
+  [MOVES.hammer[0], 'hammer.wide-sweep'],
+  [MOVES.hammer[1], 'hammer.ground-slam'],
+  [CHARGED.hammer, 'hammer.charged-slam'],
+  [DASHES.hammer, 'hammer.lunging-slam'],
+]) CLIPOF.set(move, clip);
 const DASHCLIP = { sword: 'sword.sprint', spear: 'spear.sprint', dagger: 'dagger.sprint' };
 // a spell's casting clip: the art's own pairing by name, else the motion that fits its kind
 const DUELCLIP = { Fireball: 'Fireball', Ward: 'Ward', Spark: 'Spark', 'Frost Shard': 'FrostShard' };

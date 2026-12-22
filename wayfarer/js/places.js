@@ -169,10 +169,19 @@ export function buriedChest() { const gb = new GB();
   gb.sph(1, 12, 5, { p: [0, -.06, 0], s: [1.15, .3, 1.0], col: [0x5a4530, 0x8a6e4a] });      // the heap it was dug out of, and never put back
   for (let i = 0; i < 5; i++) { const a = i * 1.3 + .4, r = .75 + (i % 3) * .2; gb.sph(.11 + (i % 2) * .05, 6, 4, { p: [Math.sin(a) * r, .1, Math.cos(a) * r], s: [1, .7, 1], col: 0x6a5238 }); }
   gb.push(.1, -.08, 0, .3, 1.05, .32, .14); P.chest(gb); gb.pop(); return gb.mesh(M.world); }
+// Loose goods: the HD model where there is one, standing on the shelf or ground. The simple shape waits in its place.
+const LYING = { torch: [Math.PI / 2, .05], lantern: [0, .335] };
 export function itemMesh(id) {
+  const key = ITEMS[id] && ITEMS[id].type !== 'weapon' ? id : '', lay = LYING[id];
+  const set = m => { if (!lay) return m; const g = new THREE.Group(); m.rotation.z = lay[0]; m.position.y = lay[1]; g.add(m); return g; };
+  const hd = key && gearGeometry(key, TOOL); if (hd) return set(new THREE.Mesh(hd, M.char));
+  const m = plainItem(id); if (key && m.isMesh) whenGear(key, () => { m.geometry = gearGeometry(key, TOOL); if (lay) { m.rotation.z = lay[0]; m.position.y += lay[1]; } }); return m;
+}
+const TOOL = [0xcfd8e0, 0x6c4b2b, 0xd9a441];
+function plainItem(id) {
   const it = ITEMS[id], gb = new GB(); if (!it) return new THREE.Mesh(new THREE.BoxGeometry(.2, .2, .2), M.char);
   const market=marketGeometry(id);
-  if(market){const m=new THREE.Mesh(market,M.char);if(!gearGeometry('apple'))whenGear(()=>{m.geometry=marketGeometry(id);});return m;}
+  if(market){const m=new THREE.Mesh(market,M.char);whenGear(id==='f_harryapple'?'apple':id.slice(2),()=>{m.geometry=marketGeometry(id);});return m;}
   if (id === 'x_ledger') {
     gb.box(.28,.068,.34,{p:[0,.035,0],col:0x573126});
     gb.box(.268,.046,.32,{p:[.009,.035,0],col:0xf3d49a});

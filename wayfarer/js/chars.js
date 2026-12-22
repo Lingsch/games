@@ -1,3 +1,4 @@
+import { poseGiltGuard } from './gilt-guard.js';
 import { gearMesh } from './gearart.js';
 import {posture} from './trades.js';
 import {express} from './creation.js';
@@ -9,6 +10,7 @@ import { charMat, faceMat } from './toon.js';
 import { faceTex, FACE_FRAME } from './atlas.js';
 import { mulberry32, strSeed, clamp, TAU, damp } from './core.js';
 import { templateFor, bodyFrom, moveExtra } from './charmodels.js';
+import { HEAVY_CLIPS } from './heavy-clips.js';
 import { BONES, CLIPS } from './clips.js';
 
 export const SKIN = { human: [0xf4c8a0, 0xe9b388, 0xd89c70, 0xbd7d52, 0x93603e, 0xf8d9bc], varr: [0x9d7652, 0x7f5c3e, 0xb48f66, 0x62492f, 0xc6a880, 0x8a8078, 0xe8e0d0, 0x2e2622, 0xa8552e, 0x5a5e66],
@@ -48,7 +50,7 @@ function headShape(L) {
 
 // ---------- weapons and shields (grip at the origin, business end up +y) ----------
 // The HD model in the item's colours (look.art names a one-off); the simple shapes below stand in until the art has loaded.
-const GEARED = new Set(['sword', 'dagger', 'axe', 'mace', 'hammer', 'spear', 'staff', 'bow', 'pick', 'shovel']);
+const GEARED = new Set(['sword', 'dagger', 'axe', 'mace', 'hammer', 'spear', 'staff', 'bow', 'pick', 'shovel', 'hoe', 'broom', 'torch', 'lantern', 'rod']);
 export function weaponMesh(w, mat) {
   if (!GEARED.has(w.type)) return plainWeapon(w, mat);
   return gearMesh(w.art || w.type, [w.col ?? 0xcfd8e0, w.col2 ?? 0x6c4b2b, w.trim ?? 0xd9a441, w.orb ?? 0x7fe0ff], mat, () => plainWeapon(w, mat));
@@ -417,6 +419,14 @@ function fiddleKit(m) {
   const bw = gb.mesh(m.mat); bw.quaternion.copy(R.q.clone().invert().multiply(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(1, 0, 0), b))); bw.position.set(0, -.05, 0); B.handR.add(bw);
   return { f, b: bw, v: true, on(v) { if (this.v === v) return; this.v = v; f.visible = bw.visible = v; for (const k of ['weapon', 'off', 'shield']) if (m.mounts?.[k]) m.mounts[k].visible = !v; } };
 }
+// A lantern hangs from the hand and a torch stands up in it, however the arm is bent.
+const LQ = new THREE.Quaternion(), LR = new THREE.Quaternion(), LE = new THREE.Euler();
+function holdLight(m, st) {
+  const kind = m.gear.offhand?.type, o = m.mounts.off; if ((kind !== 'lantern' && kind !== 'torch') || st.dead || st.sleep || st.swim) return;
+  o.parent.updateWorldMatrix(true, false); o.parent.getWorldQuaternion(LQ).invert(); m.root.getWorldQuaternion(LR);
+  const t = m.phase?.t ?? performance.now() / 1000, sway = Math.min(1, (st.speed || 0) / 4) * .16 * Math.sin(t * 7);
+  o.quaternion.copy(LQ).multiply(LR).multiply(LR.setFromEuler(LE.set(kind === 'torch' ? .22 : sway, 0, kind === 'torch' ? -.06 : sway * .4)));
+}
 export function animate(m, dt, st) {
   const B = m.B, p = m.pose, T = {}; p.t += dt;
   const sp = st.speed || 0, run = clamp(sp / 5.2, 0, 1.25), A = sp > .15 ? .32 + run * .62 : 0, robe = m.robed ? .6 : 1;
@@ -472,13 +482,14 @@ export function animate(m, dt, st) {
   if (st.aim > 0 && m.bow) { T.spine[1] = -.7; T.head[1] = .6; T.armL = [-1.57, 0, 1.05]; T.foreL = [-.05, 0, 0]; T.armR = [-1.45, 0, .5]; T.foreR = [-.5 - st.aim * 1.6, 0, 0]; }
   { const w = m.bow && m.mounts?.weapon; if (w && w.parent === B.wL) { const k = st.aim > 0 ? Math.min(1, st.aim * 3) : 0; w.rotation.y = CANT * k; } }
   let rate = 13; if (B.wR) T.wR = [Math.PI * .46, 0, 0];
-  const CL = st.act?.c && CLIPS[st.act.c];
+  const CL = st.act?.c && (CLIPS[st.act.c] || HEAVY_CLIPS[st.act.c]);
   if (CL) { rate = 30; by += clipPose(T, CL, st.act.u, st.act.hk, B.wR && !m.bow); }      // Build 16.3: the art chat's animation, on the game's timing
   else if (st.act && ATTACKS[st.act.name]) { const a = ATTACKS[st.act.name], u = st.act.u; rate = 30;
     for (const b in a) { const ks = a[b], cur = T[b] ? T[b].slice() : [0, 0, 0]; for (let i = 0; i < 3; i++) if (ks[i]) cur[i] = key(u, ks[i]); T[b] = cur; }
     if (st.act.name === 'roll' && (st.act.dir === 'left' || st.act.dir === 'right')) { const k = Math.sin(u * Math.PI), sg = st.act.dir === 'left' ? 1 : -1; by = .45 * k; brz = sg * .55 * k; for (const q of ['legL', 'legR']) T[q] = [-.9 * k, 0, 0]; for (const q of ['shinL', 'shinR']) T[q] = [1.3 * k, 0, 0]; T.armL = [0, 0, 1.1 * k]; T.armR = [0, 0, -1.1 * k]; }
     else if (st.act.name === 'roll') { const th = (st.act.dir === 'back' ? -1 : 1) * u * TAU; brx = th; by = .6 * (1 - Math.cos(th)) - .3 * Math.sin(u * Math.PI); bz = -.6 * Math.sin(th); for (const k of ['legL', 'legR']) T[k] = [-1.6, 0, 0]; for (const k of ['shinL', 'shinR']) T[k] = [1.9, 0, 0]; T.spine = [.9, 0, 0]; T.head = [.5, 0, 0]; }
   }
+  if (st.giltGuard) poseGiltGuard(T, st.act);
   if (p.land > 0 && !st.swim && !st.ride && !st.glide) { const l = p.land * p.land; by -= l * .2; T.legL = [T.legL[0] - l * .55, 0, 0]; T.legR = [T.legR[0] - l * .55, 0, 0]; T.shinL = [T.shinL[0] + l * 1.1, 0, 0]; T.shinR = [T.shinR[0] + l * 1.1, 0, 0]; T.spine = [T.spine[0] + l * .3, T.spine[1], T.spine[2]]; }      // knees take a landing
   if (st.hurt > 0) { T.spine[0] -= st.hurt * .45; T.head[0] -= st.hurt * .3; }
   if (st.dead) { const d = clamp(st.dead, 0, 1), e = d * d * (3 - 2 * d); brx = -e * (Math.PI / 2); by = e * .12; bz = e * .5; T.armL = [-.2, 0, 1.3 * e]; T.armR = [-.2, 0, -1.3 * e]; T.legL = [-.15, 0, .2 * e]; T.legR = [.1, 0, -.2 * e]; T.shinL = [.2, 0, 0]; T.shinR = [.4 * e, 0, 0]; T.head = [0, .4 * e, 0]; T.spine = [0, 0, 0]; rate = 20; }
@@ -524,6 +535,7 @@ export function animate(m, dt, st) {
   if (st.work === 'sing') f = Math.floor(p.t * 2.5) % 2 ? 'talk2' : 'talk1';
   if (st.act && st.act.name !== 'pickup' && st.act.name !== 'roll') f = 'angry'; if (st.mood) f = st.mood; if (st.hurt > .15) f = 'hurt'; if (st.dead || st.sleep) f = 'sleep';
   setFace(m, f); if (m.extra) moveExtra(m, dt, sp);
+  if (m.mounts?.off) holdLight(m, st);
 }
 export function flash(m, v) { m.mat.uniforms.uFlash.value = v; if (m.face) m.face.material.uniforms.uFlash.value = v; }
 export function fade(m, a) { for (const mt of [m.mat, m.face?.material]) if (mt) { mt.transparent = a < 1 || mt.transparent; mt.uniforms.uAlpha.value = a; } }

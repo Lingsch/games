@@ -49,7 +49,7 @@ export function marketGeometry(id,variant=0){
 // Keep the GLB node, material, picking pivot, and authored bounds.
 export function fitStockFruit(mesh,variant){
  mesh.geometry.computeBoundingBox();const box=mesh.geometry.boundingBox.clone()
- fit(mesh,variant,box);if(!gearGeometry('apple'))whenGear(()=>fit(mesh,variant,box))
+ fit(mesh,variant,box);if(!gearGeometry('apple'))whenGear('apple',()=>fit(mesh,variant,box))
 }
 function fit(mesh,variant,old){
  const fruit=marketGeometry('f_apple',variant).clone()

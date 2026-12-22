@@ -1,22 +1,26 @@
 // The HD food, weapons and shields, modelled in Blender (sources: wayfarer-art, art/studies/gear-hd-16).
-// One packed file, fetched alongside the title. Until it lands, or if it never does, callers keep their simple shapes.
+// Two packed files, fetched alongside the title. Until they land, or if they never do, callers keep their simple shapes.
 // Each corner carries a zone: 0 metal or shield face, 1 grip or rim, 2 trim, 3 stone take the item's own colours; 255 is painted as modelled.
 import * as THREE from './three.js';
 
-let buf = null, head = null, base = 0; const waiting = [], cache = new Map();
-export const gearReady = (typeof window === 'undefined' ? Promise.reject(Error('no window')) : fetch(new URL('../art/gear/gear.bin?v=1', import.meta.url)))
+const head = {}, waiting = [], cache = new Map(); let settled = false;
+const load = f => (typeof window === 'undefined' ? Promise.reject(Error('no window')) : fetch(new URL('../art/gear/' + f, import.meta.url)))
   .then(r => { if (!r.ok) throw Error('gear art ' + r.status); return r.arrayBuffer(); })
-  .then(b => { const n = new DataView(b).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))); buf = b; base = 4 + n; head = h;
-    for (const f of waiting.splice(0)) try { f(); } catch (e) { console.warn('gear art', e); } return true; })
-  .catch(() => { waiting.length = 0; return false; });
-export const whenGear = f => { if (head) f(); else waiting.push(f); };
-export const hasGear = id => !!head?.[id];
+  .then(b => { const n = new DataView(b).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n)));
+    for (const k in h) head[k] = { d: h[k], buf: b, base: 4 + n }; flush(); return true; })
+  .catch(() => false);
+// Each waiting call names the model it wants, and runs when the file holding it lands.
+function flush() { for (let i = waiting.length - 1; i >= 0; i--) if (head[waiting[i][0]]) { const [, f] = waiting.splice(i, 1)[0]; try { f(); } catch (e) { console.warn('gear art', e); } } }
+// Weapons and everyday goods first, then the rest of the larder and the tools.
+export const gearReady = load('gear.bin?v=2').then(a => load('larder.bin?v=1').then(b => { settled = true; waiting.length = 0; return a && b; }));
+export const hasGear = id => !!head[id];
+export const whenGear = (id, f) => { if (head[id]) f(); else if (!settled) waiting.push([id, f]); };
 const RUST = 0x8a6a52;
 
 export function gearGeometry(id, tints = []) {
-  const d = head?.[id]; if (!d) return null;
+  const at = head[id]; if (!at) return null;
   const key = id + ':' + tints.join(), hit = cache.get(key); if (hit) return hit;
-  const [lo, sz, nv, ni, off] = d, o = base + off, q = new Uint16Array(buf, o, nv * 3), ix = new Uint16Array(buf, o + nv * 6, ni);
+  const { d, buf, base } = at, [lo, sz, nv, ni, off] = d, o = base + off, q = new Uint16Array(buf, o, nv * 3), ix = new Uint16Array(buf, o + nv * 6, ni);
   const o2 = o + nv * 6 + ni * 2, n8 = new Int8Array(buf, o2, nv * 3), c8 = new Uint8Array(buf, o2 + nv * 3, nv * 3), z = new Uint8Array(buf, o2 + nv * 6, nv);
   const P = new Float32Array(nv * 3), C = new Float32Array(nv * 3), col = tints.map(h => new THREE.Color(h).toArray()), rusty = tints[0] === RUST;
   for (let i = 0; i < nv; i++) { const a = i * 3, t = z[i] < 255 ? col[z[i]] || [1, 1, 1] : null;
@@ -31,5 +35,5 @@ export function gearGeometry(id, tints = []) {
 // A mesh in the HD model, or in `plain()` until the art is here.
 export function gearMesh(id, tints, mat, plain) {
   const g = gearGeometry(id, tints); if (g) return new THREE.Mesh(g, mat);
-  const m = plain(); if (!head) waiting.push(() => { const G = gearGeometry(id, tints); if (G) { m.geometry.dispose(); m.geometry = G; } }); return m;
+  const m = plain(); whenGear(id, () => { m.geometry.dispose(); m.geometry = gearGeometry(id, tints); }); return m;
 }

@@ -569,6 +569,8 @@ export function reviveAtTemple(lost) {
 }
 export function refreshPlants() { for (const ch of chunks) if (ch.built) for (const pl of ch.plants) if (pl.mesh) pl.mesh.visible = !X.picked(pl.id); }
 
+import { usesGiltGuard } from './gilt-guard.js';
+
 // ---------- one frame ----------
 // how far a head would have to turn to face something close by (0 if it is behind, or too far to care about)
 const lookAt = (e, t, far) => { const dx = t.x - e.x, dz = t.z - e.z, d = Math.hypot(dx, dz); if (d > far || d < .4) return 0; let a = Math.atan2(dx, dz) - e.yaw; while (a > Math.PI) a -= TAU; while (a < -Math.PI) a += TAU; return Math.abs(a) > 1.9 ? 0 : a; };
@@ -580,6 +582,7 @@ function animEnt(e, dt) {
   else { const busy = e.ai.tgt || e.goal || e.ai.alertT > 0 || e.dead; st.talk = e.talking; st.work = busy ? null : e.pose?.act && e.pose.act !== 'sit' ? e.pose.act : e.work || null; st.sit = !busy && e.pose?.act === 'sit'; st.sleep = e.asleep && !e.dead; st.bedY = .52; st.graze = e.ai.graze && !e.ai.tgt; st.air = !!e.fly; st.aim = e.act?.name === 'shoot' ? 1 : 0; st.mood = e.yielded ? 'hurt' : e.ai.tgt ? 'angry' : null;
     st.look = m.kind !== 'human' || busy || e.asleep ? 0 : e.sees || e.talking ? lookAt(e, p, 7) : !st.work && !st.sit && e.an.speed < .1 ? glance(e) : 0;
     if ((st.work === 'sing' || st.work === 'fiddle') && Math.random() < dt * 1.5 && dist(e, p) < 40) { V.note(e.x, e.y + 2, e.z); if (Math.random() < .3) X.sfx?.(st.work === 'fiddle' ? 'fiddle' : 'sing'); } }
+  st.giltGuard = e !== p && usesGiltGuard(e, S.opts?.newAnim !== false);
   if (e === p && m.creation) {
     const mount = p.ride?.model;
     st.mountSurface = mount?.kind === 'quad' ? (mount.body.position.y + .96 * mount.d.g) * mount.root.scale.y : null;

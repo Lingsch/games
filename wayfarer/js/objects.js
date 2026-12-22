@@ -1,4 +1,6 @@
 import {fitStockFruit} from './marketArt.js';
+import { gearGeometry, whenGear } from './gearart.js';
+import { M } from './toon.js';
 import { markOf } from './inscriptions.js';
 import { relative, tableSpot, tablePose } from './furniture.js';
 // Interactive Object Standards v1. Activate only catalog-backed stock from a
@@ -39,12 +41,41 @@ export async function loadRoom(loader, c, original) {
         nodes.set(mesh, { kind:'display', id:stockId,
           item, owner, mesh, movable:actions.includes('move'), home:pos, origin:mesh.position.clone(), x:pos[0], y:pos[1], z:pos[2], material:entry.material });
       }
+      if(c.id==='in_store')whenGear('pear',()=>dressCrates(glb.scene));
       return { ...glb, nodes };
     } catch (error) {
       console.warn('Using original room', c.id, error);
     }
   }
   return loader.loadAsync(new URL(original, base).href);
+}
+
+// The pears and oranges are part of the shop's one big mesh. Fold their old triangles away, keeping the buffer's length
+// for the fixtures that share it, and stand the HD fruit where they were.
+const CRATES = { pear: -1.42, orange: -.962 }, ROWS = [-.82, -1, -1.18];
+function dressCrates(scene) {
+  scene.updateMatrixWorld(true);
+  const spots = [];
+  for (const [id, x] of Object.entries(CRATES)) for (let k = 0; k < 8; k++) spots.push(k < 6 ?
+    [id, x + (k % 2 ? .094 : -.094), 1.202, ROWS[k >> 1]] : [id, x, 1.35, k === 6 ? -.91 : -1.09]);
+  const v = new THREE.Vector3(), inv = scene.matrixWorld.clone().invert();
+  let folded = 0;
+  scene.traverse(m => {
+    if (!m.isMesh || /^apple_/.test(m.name)) return;
+    const g = m.geometry, p = g.attributes.position, ix = g.index, n = ix ? ix.count : p.count, to = inv.clone().multiply(m.matrixWorld);
+    const hit = new Int8Array(p.count).fill(-1);
+    for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(to);
+      if (v.y < 1.19 || v.x < -1.66 || v.x > -.72 || v.z < -1.31 || v.z > -.69) continue;
+      hit[i] = spots.findIndex(([, x, y, z]) => ((v.x - x) / .101) ** 2 + ((v.y - y - .104) / .112) ** 2 + ((v.z - z) / .109) ** 2 <= 1 || (v.y > y + .135 && v.y < y + .31 && Math.abs(v.x - x) < .16 && Math.abs(v.z - z) < .13)); }
+    for (let t = 0; t < n; t += 3) { const a = ix ? ix.getX(t) : t, b = ix ? ix.getX(t + 1) : t + 1, c = ix ? ix.getX(t + 2) : t + 2;
+      if (hit[a] < 0 || hit[b] < 0 || hit[c] < 0) continue; folded++;
+      if (ix) { ix.setX(t + 1, a); ix.setX(t + 2, a); } else for (const q of [b, c]) p.setXYZ(q, p.getX(a), p.getY(a), p.getZ(a)); }
+    if (ix) ix.needsUpdate = true; else p.needsUpdate = true;
+  });
+  if (!folded) return;
+  for (const id in CRATES) { const mine = spots.filter(s => s[0] === id), im = new THREE.InstancedMesh(gearGeometry(id), M.char, mine.length), o = new THREE.Object3D();
+    mine.forEach(([, x, y, z], i) => { o.position.set(x, y, z); o.rotation.set((i % 3 - 1) * .07, i * 2.1, (i % 2 ? .06 : -.05)); o.scale.setScalar(1.03); o.updateMatrix(); im.setMatrixAt(i, o.matrix); });
+    im.name = id + '_crate'; scene.add(im); }
 }
 
 // Measured bounds in the shop. Keep the entry, bed and storage clear.
