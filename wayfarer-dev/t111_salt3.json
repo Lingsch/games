@@ -34,7 +34,7 @@
    "wait": 300
   },
   {
-   "expect": "C1.o.length === 3 && C1.fin === 'ally' && C1.s13 === 10"
+   "expect": "C1.o.filter(q => q !== 'Highlight words').length === 3 && C1.fin === 'ally' && C1.s13 === 10"
   },
   {
    "js": "(() => { H.setH(11); wf.Gm.enterCell('vale', { x: -2, z: -1080, yaw: -Math.PI / 2 }); wf.step(10); CALM(); wf.X.syncShips(); const SB = wf.X.fleetTest.SB(); const vis = SB.grp.visible; wf.G.focus = { ob: SB.ob }; wf.Gm.interact(); wf.step(5); const p = wf.G.player; const aboard = p.boat && wf.G.cell.boat === SB; const b = wf.S.world.boat; b.x = 30; b.z = -1490 + 200; b.yaw = Math.PI; wf.step(30); const gh = wf.X.fleetTest.ghosts.length, al = wf.X.fleetTest.allyShips.length; const g0 = wf.X.fleetTest.ghosts[0]; g0.x = b.x + 22; g0.z = b.z; const h0 = g0.hp; wf.X.boatFire({ atkDown: true }); for (let i = 0; i < 40; i++) { g0.x = b.x + 22; g0.z = b.z; wf.step(1); } const h1 = g0.hp; wf.G.camYaw = 0; wf.G.camPitch = .3; wf.G.camDist = 22; wf.step(2); wf.Gm.render(); window.C2 = { vis, aboard, gh, al, h0, h1, py: +(p.y).toFixed(1) }; return { ...C2, errs: T.errs() }; })()",

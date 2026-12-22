@@ -30,7 +30,7 @@
    "js": "(() => { wf.S.lvl = 13; wf.S.gold = 3000; for (const q of ['salt1','salt2','salt3','salt4','salt5','salt6','salt7','salt8','salt9','salt10','salt11']) wf.S.quests[q] = { st: 100 }; const F = wf.S.world.flags; F.northOpen = F.lightLit = F.allyPirates = F.allyMerfolk = F.warship = F.allyCompany = F.prenticeOurs = 1; wf.S.world.shipName = 'The Lantern'; wf.S.world.adm = { path: 'serve', rep: 0 }; wf.R.addItem('k_mourne', 1); return 1; })()"
   },
   {
-   "js": "(() => { wf.S.world.westDay = Math.floor(wf.S.clock / 1440) + 1 - 31; wf.step(80); const nec = wf.S.world.flags.necropolis; delete wf.S.world.flags.necropolis; delete wf.S.world.westDay; H.setH(22); wf.Gm.enterCell('vale', { x: 0, z: -1095, yaw: Math.PI }); wf.step(10); CALM(); const v = wf.G.cells.vale.objs.find(o => o.id === 'voice'); window.D1 = { nec, vis: v && !v.gone }; wf.X.endTest.offer(); T.btn('Go to him'); wf.step(5); const p = wf.G.player; D1.d1 = QS('dark1'); D1.at = [p.x | 0, p.z | 0]; return { ...D1, errs: T.errs() }; })()",
+   "js": "(() => { const f0 = wf.S.world.fallOn; wf.S.world.fallOn = 0; wf.S.world.westDay = Math.floor(wf.S.clock / 1440) + 1 - 31; wf.step(80); const nec = wf.S.world.flags.necropolis; wf.S.world.fallOn = f0; delete wf.S.world.flags.necropolis; delete wf.S.world.westDay; H.setH(22); wf.Gm.enterCell('vale', { x: 0, z: -1095, yaw: Math.PI }); wf.step(10); CALM(); const v = wf.G.cells.vale.objs.find(o => o.id === 'voice'); window.D1 = { nec, vis: v && !v.gone }; wf.X.endTest.offer(); T.btn('Go to him'); wf.step(5); const p = wf.G.player; D1.d1 = QS('dark1'); D1.at = [p.x | 0, p.z | 0]; return { ...D1, errs: T.errs() }; })()",
    "wait": 300
   },
   {

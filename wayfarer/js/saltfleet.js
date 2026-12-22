@@ -1,6 +1,6 @@
 // Wayfarer: your warship, and fighting at sea. Once Master Wright has built her she lies at the Saltmarrow quay;
 // board her like the Patience (the boat code in game.js now takes more than one boat: X.boatSwap). She is faster,
-// you stand on a real deck, and the attack key fires a broadside: every gun on the side nearest an enemy.
+// you stand at her wheel, and the attack key fires a broadside: every gun on the side nearest an enemy.
 // Ghost ships come out of the fog in the sea battle (salt13), or now and then at night past Seal Rock; they close,
 // circle and fire. Allied ships (the Admiral's, the Free Captains') sail with you and fire too; the sea-folk pull at
 // the dead ships from below. Three good hits sink a ghost ship.
@@ -9,21 +9,20 @@ import { G, S, X, on, dayOf, hourOf, TAU, clamp, damp, angDiff, WIND } from './c
 import * as R from './rules.js';
 import * as Gm from './game.js';
 import * as C from './combat.js';
-import { GB } from './geo.js';
-import { M } from './toon.js';
 import { V } from './vfx.js';
 import { ship, SALT } from './saltplaces.js';
+import { shipOf } from './shipart.js';
 import { Q } from './quests.js';
 
 const { st, flag } = Q;
 const SHIP_HOME = { x: SALT.x - 12, z: SALT.z - 84, yaw: Math.PI };
 let SB = null;           // the warship's visuals and boat record (shaped like the Patience's)
 function makeShip() {
-  const c = G.cells.vale; if (!c || SB) return; const hg = new GB(); ship(hg, { len: 17, w: 4.8, hull: 0x2a3a5a, trim: 0xd9a441, furled: 1, masts: 2, flag: 0x3a62a8 });
-  for (const s of [-1, 1]) for (let i = 0; i < 4; i++) hg.cyl(.16, .2, 1.1, 8, { p: [s * 2.35, 1.45, -3.5 + i * 2.4], r: [0, 0, Math.PI / 2], col: 0x2a2a30 });
-  const sg = new GB(); sg.box(5.2, 4.4, .08, { p: [0, 5.6, 0], col: [0xd8d0c0, 0xf4ecd8], sway: .04 }); sg.box(4.4, 3.4, .08, { p: [0, 5.2, -6.4], col: [0xd8d0c0, 0xf4ecd8], sway: .04 });
-  const grp = new THREE.Group(), sail = sg.mesh(M.world); grp.add(hg.mesh(M.world)); grp.add(sail); c.group.add(grp);
-  SB = { grp, sail, home: { ...SHIP_HOME }, bob: 0, speed: 1.75, deck: 1.05, key: 'ship', ob: { kind: 'boat', x: SHIP_HOME.x, y: 0, z: SHIP_HOME.z, r: 6, name: S.world.shipName || 'Your Ship', sub: 'your warship', boatKey: 'ship' } };
+  const c = G.cells.vale; if (!c || SB) return;
+  const art = shipOf({ len: 17, hull: 0x2a3a5a, trim: 0xd9a441, flag: 0x3a62a8, furled: 1, plain: hg => { ship(hg, { len: 17, w: 4.8, hull: 0x2a3a5a, trim: 0xd9a441, furled: 1, masts: 2, flag: 0x3a62a8 });
+    for (const s of [-1, 1]) for (let i = 0; i < 4; i++) hg.cyl(.16, .2, 1.1, 8, { p: [s * 2.35, 1.45, -3.5 + i * 2.4], r: [0, 0, Math.PI / 2], col: 0x2a2a30 }); } });
+  const grp = art.root, sail = new THREE.Object3D(); c.group.add(grp);      // the boat code turns `sail` with the wind; the canvas on both masts follows it (shipart.js)
+  SB = { grp, sail, art, home: { ...SHIP_HOME }, bob: 0, speed: 1.75, deck: 2.69, back: 5.72, cam: 13, key: 'ship', ob: { kind: 'boat', x: SHIP_HOME.x, y: 0, z: SHIP_HOME.z, r: 6, name: S.world.shipName || 'Your Ship', sub: 'your warship', boatKey: 'ship' } };
   grp.visible = false; SB.ob.gone = true; c.objs.push(SB.ob); (c.noBoat = c.noBoat || []);
   const b = S.world.boats?.ship || SHIP_HOME; grp.position.set(b.x, -.08, b.z); grp.rotation.y = b.yaw; SB.ob.x = b.x; SB.ob.z = b.z;
 }
@@ -54,7 +53,7 @@ function ballsTick(dt) {
 }
 // ---------- ghost ships ----------
 export const ghosts = [];
-function ghostMesh(o = {}) { const g = new GB(); ship(g, { len: o.len || 15, dead: !o.flagship, hull: o.hull ?? 0x2a2a30, sail: o.sail ?? 0x5a6a6a, masts: 2, flag: o.flag }); const m = g.mesh(M.world); G.cells.vale.group.add(m); return m; }
+function ghostMesh(o = {}) { const look = { len: o.len || 15, dead: !o.flagship, hull: o.hull ?? 0x2a2a30, sail: o.sail ?? 0x5a6a6a, masts: 2, flag: o.flag }, m = shipOf({ ...look, trim: 0x5a7a72, plain: g => ship(g, look) }).root; G.cells.vale.group.add(m); return m; }
 export function spawnGhost(x, z, o = {}) { const m = ghostMesh(o); const g = { m, x, z, yaw: Math.random() * TAU, hp: o.hp || 100, max: o.hp || 100, cd: 2 + Math.random() * 3, sunk: false, sinkT: 0, name: o.name || 'A Ghost Ship', flagship: o.flagship }; ghosts.push(g); m.position.set(x, -.3, z); return g; }
 function damageGhost(g, n) { g.hp -= n; V.splash?.(g.x, 1.5, g.z, 2); if (g.hp <= 0 && !g.sunk) { g.sunk = true; g.sinkT = 0; X.toast?.(`${g.name} goes down.`, 'quest'); X.sfx?.('splash'); S.stats.shipsSunk = (S.stats.shipsSunk || 0) + 1; } }
 function ghostTick(dt) {
@@ -71,13 +70,13 @@ function ghostTick(dt) {
 }
 const allyShips = [];
 export function bringAllies() { if (allyShips.length) return; const sides = []; if (flag('allyPirates')) sides.push([1, 0x141418, 'pirates']); if (S.world.adm?.final !== 'villain' && !flag('navyLost')) sides.push([-1, 0x3a62a8, 'navy']);
-  for (const [side, fl, k] of sides) { const g = new GB(); ship(g, { len: 15, hull: k === 'pirates' ? 0x2a2a2a : 0x2a3a5a, flag: fl, masts: 2 }); const m = g.mesh(M.world); G.cells.vale.group.add(m); const b = S.world.boat || G.player; allyShips.push({ m, x: b.x + side * 14, z: b.z, side, cd: 1, k }); } }
+  for (const [side, fl, k] of sides) { const look = { len: 15, hull: k === 'pirates' ? 0x2a2a2a : 0x2a3a5a, trim: k === 'pirates' ? 0xb8483a : 0xe8e8e8, flag: fl, masts: 2 }, m = shipOf({ ...look, plain: g => ship(g, look) }).root; G.cells.vale.group.add(m); const b = S.world.boat || G.player; allyShips.push({ m, x: b.x + side * 14, z: b.z, side, cd: 1, k }); } }
 export function dropAllies() { for (const a of allyShips) G.cells.vale.group.remove(a.m); allyShips.length = 0; }
 export const MOURNE = { x: 30, z: -1490 };
 // now and then at night a single ghost ship hunts past Seal Rock
 let roamT = 60;
 function roam(dt) { if ((roamT -= dt) > 0) return; roamT = 90; const p = G.player; if (!(p.boat && G.cell?.boat === SB) || ghosts.length || !(hourOf() >= 20 || hourOf() < 4.5) || flag('gravelordDead')) return; if (p.z > -1120 || Math.random() > .5) return;
   const a = Math.random() * TAU, x = p.x + Math.sin(a) * 90, z = p.z + Math.cos(a) * 90; if (G.cells.vale.hgt(x, z) < -2) spawnGhost(x, z); }
-function tick(dt) { if (!G.cells.vale || !S.world) return; makeShip(); X.syncShips(); restoreActive(); gunCd -= dt; ballsTick(dt); ghostTick(dt); roam(dt); }
+function tick(dt) { if (!G.cells.vale || !S.world) return; makeShip(); X.syncShips(); restoreActive(); gunCd -= dt; ballsTick(dt); ghostTick(dt); roam(dt); if (SB) { SB.art.sailing = !!(G.player?.boat && G.cell?.boat === SB); SB.art.turn = SB.sail.rotation.y; SB.trim = SB.back * Math.sin(SB.grp.rotation.x); } X.shipTick(); }
 const t0 = X.questTick; X.questTick = dt => { t0?.(dt); tick(dt); };
 X.fleetTest = { SB: () => SB, ghosts, spawnGhost, bringAllies, dropAllies, allyShips, balls };

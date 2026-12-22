@@ -168,7 +168,7 @@ function updatePlayer(dt) {
   if (mag > .1 && G.fishing) { G.fishing = null; X.toast?.('You reel in.'); }
   // step, with the ground, walls and water all having a say
   const ox = p.x, oz = p.z, oh = c.hgt(ox, oz); p.x += p.vx * dt; p.z += p.vz * dt; if (!p.seat?.collider && !((p.glide || p.float) && p.y - oh > 11)) c.col.resolve(p, p.ride ? .6 : p.r, p.y);      // high on the glider you are over the roofs
-  let gh = p.boat ? (c.water ?? 0) + .25 + (c.boat?.bob || 0) + (c.boat?.deck || 0) : c.hgt(p.x, p.z); const step = Math.hypot(p.x - ox, p.z - oz);
+  let gh = p.boat ? (c.water ?? 0) + .25 + (c.boat?.bob || 0) + (c.boat?.deck || 0) + (c.boat?.trim || 0) : c.hgt(p.x, p.z); const step = Math.hypot(p.x - ox, p.z - oz);
   p.climbing = false; if (c.outdoor && p.grounded && step > 1e-4 && (gh - oh) / step > 1.35 && gh - p.y > .3 && !X.climb?.(p, I, gh - oh, dt)) { p.x = ox; p.z = oz; gh = oh; p.vx *= .2; p.vz *= .2; }
   if (p.ride && c.water != null && gh < c.water - .5 && gh < oh) { p.x = ox; p.z = oz; gh = oh; p.vx = p.vz = 0; X.toast?.('Thursday does not swim.', 'warn', 'noswim'); }
   const wl = c.water; if (wl != null && gh < wl && R.fxP('waterWalk') > 0) gh = wl;      // Build 13.3: water walking
@@ -515,7 +515,7 @@ function boatLanding(c, b) { const wl = c.water ?? 0; let best = null, bs = -1e9
 export const boatPaid = () => !!(S.world.flags.boatMine || S.world.flags.boatRent === dayOf());
 function boardBoat(o) {
   X.boatSwap?.(o); const p = G.player, c = G.cell; if (!o.boatKey && !boatPaid() && owned(o)) commit('theft', 30);
-  const b = S.world.boat = S.world.boat || { ...c.boat.home }; b.on = true; p.boat = true; p.swim = false; p.vx = p.vz = 0; G.boatV = 0; G.camBack = G.camDist; G.camDist = Math.max(G.camDist, 7.4); G.fishing = null;
+  const b = S.world.boat = S.world.boat || { ...c.boat.home }; b.on = true; p.boat = true; p.swim = false; p.vx = p.vz = 0; G.boatV = 0; G.camBack = G.camDist; G.camDist = Math.max(G.camDist, c.boat.cam || 7.4); G.fishing = null;
   X.sfx?.('land'); if (!S.world.flags.boatHint) { S.world.flags.boatHint = 1; X.toast?.('You push off. She goes best with the wind behind her.'); }
 }
 function leaveBoat() {
@@ -530,7 +530,7 @@ function boatStep(dt, dx, dz, mag) {
   const nx = b.x + fx * v * dt, nz = b.z + fz * v * dt;
   if (boatFits(c, nx, nz) && boatFits(c, nx + fx * 1.6, nz + fz * 1.6)) { b.x = nx; b.z = nz; } else { if (v > 2) { X.sfx?.('land'); G.shake = Math.max(G.shake || 0, .35); } v = 0; }      // aground: a bump and a stop
   G.boatV = v; if (v > 1.6 && Math.random() < dt * v * 1.2) V.splash(b.x - fx * 2 + (Math.random() - .5) * .5, c.water ?? 0, b.z - fz * 2 + (Math.random() - .5) * .5, 1);
-  p.x = b.x - fx * 1.4; p.z = b.z - fz * 1.4; if (!p.aim && !p.act && !G.lockOn) p.yaw = b.yaw; p.vx = p.vz = 0; p.an.speed = 0;
+  { const bk = c.boat.back ?? 1.4; p.x = b.x - fx * bk; p.z = b.z - fz * bk; } if (!p.aim && !p.act && !G.lockOn) p.yaw = b.yaw; p.vx = p.vz = 0; p.an.speed = 0;
   c.boat.ob.x = p.x; c.boat.ob.z = p.z; c.boat.turn = damp(c.boat.turn || 0, clamp(off, -1, 1) * Math.min(1, v / 3), 3, dt);
 }
 // every frame, aboard or not: she rides the water, and the boom swings downwind as far as its sheet lets it

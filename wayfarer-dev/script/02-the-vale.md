@@ -6640,7 +6640,13 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `mylife·cb5179`: You look at the sky like a herder does, before you look at anything else.
 - `mylife·5b22d0`: You carry yourself like someone who has killed something bigger than a wolf.
 
-### news.js (303 lines)
+### news.js (309 lines)
+- `news·917ae6`: Ships, the coast and the landmarks of the Vale
+- `news·f59235`: Every ship on the Salt Coast is a proper model: planked hulls, gun ports, rigging, a wheel, stern lanterns. Canvas is furled at the quay and set at sea. When you take the warship out you stand at her wheel, with her whole length ahead of you.
+- `news·1f6afd`: The Gullwatch Light, the watchtower at Cragwick, the flags of Blackwater Cove, and the shell houses and coral at Shellhome are remade.
+- `news·982b01`: In the Vale: the Hollow Oak, the mouth of the old mine, the Ossuary, the Folly, the dock, the bridge to Little Hollin, the raiders' stakes, the Beast-Graves, the Varr, Grael and Sallow camps, the post boxes, the buoys and the stingers' nests.
+- `news·4874ad`: In the far towns: the wind engine, sign arches, street lamps and boardwalks of Ironwater, the pump at Dustwell, the avenue, pools, braziers and standards at Itzala, the gate at the Landing, the chimneys and fire channels of Cragholm, and the beacon at Last Ember.
+- `news·3cecad`: Halwick's east gate carries a fir tree now, and the waystones carry a star and a winding road.
 - `news·610fc6`: Walls, gates and great works
 - `news·78794a`: Halwick and Saltmarrow stand behind proper town walls: coursed stone, battlements, buttresses, arrow slits that are lit after dark, and gate towers under shingled roofs. The North Gate is rebuilt to match, and so are the timber gates that shut the passes.
 - `news·4585c6`: The timber gate below the North Gate now opens when the Warden opens the way. It used to stay shut, and you had to squeeze round the end of it.
