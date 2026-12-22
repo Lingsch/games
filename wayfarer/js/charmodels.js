@@ -21,7 +21,7 @@ const PARENT = { pelvis: null, spine: 'pelvis', head: 'spine', armL: 'spine', fo
 export const NEWFOR = { varr: 1, grael: 1, sallow: 1, human: 1 };
 const TPL = {}; let pending = 0;
 export const on = () => S.opts?.newPeople !== false;
-const useLite = () => !!G.touch || (S.opts?.quality ?? 1) < 1;
+const useLite = () => !!G.touch || (G.quality ?? 1) < 1;
 const lin2s = c => c <= .0031308 ? c * 12.92 : 1.055 * Math.pow(c, 1 / 2.4) - .055;
 const hexRGB = h => [((h >> 16) & 255) / 255, ((h >> 8) & 255) / 255, (h & 255) / 255];
 const lum = c => c[0] * .3 + c[1] * .59 + c[2] * .11;

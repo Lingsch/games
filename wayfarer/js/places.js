@@ -17,7 +17,7 @@ import { KITS, KITLAND } from './kits.js';
 import { ITEMS, SPELLS } from './data.js';
 import { weaponMesh, shieldMesh } from './chars.js';
 import { buildBeast } from './creatures.js';
-import { dressP, propMesh, Street } from './propart.js';
+import { dressP, propMesh, Street, modelled } from './propart.js';
 import { dressGrid, stand, torch, put } from './dungeonart.js';
 
 const STONE = [0x8f94a2, 0xc2c7d2], WOOD = [0x6c4629, 0x9a6a3c], DARKW = [0x4e3220, 0x74502e];
@@ -324,7 +324,12 @@ function buildHollin() {
   paintGround(g.x + 5, g.z + 6, 3.5, 2.5, .9, 0x8a6a48); for (let i = 0; i < 8; i++) addPlant(['sunwort', 'duskcap', 'hollin', 'tuskroot'][i % 4], g.x + 3.2 + (i % 4) * 1.4, g.z + 5 + Math.floor(i / 4) * 2, 'gr' + i, 'granny');
   stat(P.cauldron, g.x + 6.5, g.z - 1, 0, .5); cell.objs.push({ kind: 'station', st: 'alch', x: g.x + 6.5, y: g.y, z: g.z - 1, r: 2, name: "Granny's Cauldron", owner: 'granny' });
 }
-const PR_stamp = k => gb => gb.stamp(PR[k].pr, 0, 0, 0, 0, 1);
+// a tree or a stone set down on purpose, as a model near by (wildart.js, propart.js); the haycock is always to hand
+const PR_plain = k => g => g.stamp(PR[k].pr, 0, 0, 0, 0, 1), PR_stamp = k => k === 'hay' ? modelled('n_hay', PR_plain(k)) : gb => gb.street ? gb.street.add('n_' + k, k === 'willow' ? { sway: .3 } : null, PR_plain(k), [], gb.M, 60) : PR_plain(k)(gb);
+// the fields: a patch of standing wheat, three turnips in a row, and the ridge they are planted on
+const WHEAT = modelled('n_wheats', g => { for (let I = -1; I <= 1; I++) for (let J = -1; J <= 1; J++) g.cone(.34, 1 + hash2(I, J, 5) * .35, 5, { p: [I * 1.2 + hash2(I, J, 3) * .5, .5, J * 1.2 + hash2(I, J, 4) * .5], col: [0xa8862e, 0xf2da72], sway: .1 }); }, { sway: .3, tall: 1.2 });
+const TURNIPS = modelled('n_turnips', g => { for (let j = -1; j <= 1; j++) g.cone(.2, .34, 5, { p: [(hash2(1, j, 6) - .5) * .3, .3, j * 1.2 + .6], col: [0x3f8a3a, 0x8ad050], sway: .05 }); });
+const ridge = g => g.box(.7, .2, 17.6, { p: [0, .07, 0], col: [0x7a5a3a, 0x9a7650] }), furrow = g => gb0(g, 'n_furrow', ridge, 45), gb0 = (g, n, was, R) => g.street ? g.street.add(n, null, was, [], g.M, R) : was(g);
 function farm(key, name, fk, crop, owner, o = {}) {
   const f = flat(fk), yaw = o.yaw ?? 0; building(key, name, f.x - 9, f.z - 6, yaw, { w: 8, d: 6.5, style: o.style || 'cottage', roof: o.roof ?? 0xd8b850, wall: 0xf8eed6, h: 2.7, owner, lock: 1, shut: 0xc84a3a });
   // barn
@@ -337,9 +342,9 @@ function farm(key, name, fk, crop, owner, o = {}) {
   (cell.barns ||= []).push({key:key+'_barn',mesh});
   cell.col.add({ x: f.x - 8, z: f.z + 9, hw: 3.3, hd: 3.8 });
   if (crop) { const px = f.x + 8, pz = f.z; paintGround(px, pz, 9, 9, 0, 0xa8825a, 1); let n = 0; for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) if ((i + j * 2 + 50) % (crop === 'wheat' ? 1 : 2) === 0) addPlant(crop, px + i * 2.4 + (j % 2) * .6, pz + j * 2.4, `${key}_${n++}`, owner);
-    for (let i = -3; i <= 3; i++) { const x = px + i * 2.4; gb.box(.7, .2, 17.6, { p: [x, hgt(x, pz) + .03, pz], col: [0x7a5a3a, 0x9a7650] }); }
-    if (crop === 'wheat') for (let ci = -2; ci <= 2; ci++) for (let cj = -2; cj <= 2; cj++) brk(g => { for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) { const I = ci * 3 + i, J = cj * 3 + j; g.cone(.34, 1 + hash2(I, J, 5) * .35, 5, { p: [i * 1.2 + hash2(I, J, 3) * .5, .5, j * 1.2 + hash2(I, J, 4) * .5], col: [0xa8862e, 0xf2da72], sway: .1 }); } }, px + ci * 3.6, pz + cj * 3.6, 0, 0, 'crop', { owner, give: 'i_wheat', r: 1.9 });
-    else for (let i = -3; i <= 3; i++) for (let cj = -2; cj <= 2; cj++) brk(g => { for (let j = -1; j <= 1; j++) g.cone(.2, .34, 5, { p: [(hash2(i, cj * 3 + j, 6) - .5) * .3, .3, j * 1.2 + .6], col: [0x3f8a3a, 0x8ad050], sway: .05 }); }, px + i * 2.4, pz + cj * 3.6, 0, 0, 'crop', { owner, give: 'f_turnip', r: 1.5 });
+    for (let i = -3; i <= 3; i++) { const x = px + i * 2.4; stat(furrow, x, pz); }
+    if (crop === 'wheat') for (let ci = -2; ci <= 2; ci++) for (let cj = -2; cj <= 2; cj++) brk(WHEAT, px + ci * 3.6, pz + cj * 3.6, (ci * 7 + cj * 3 & 3) * Math.PI / 2, 0, 'crop', { owner, give: 'i_wheat', r: 1.9 });
+    else for (let i = -3; i <= 3; i++) for (let cj = -2; cj <= 2; cj++) brk(TURNIPS, px + i * 2.4, pz + cj * 3.6, 0, 0, 'crop', { owner, give: 'f_turnip', r: 1.5 });
     for (const [dx, dz, L, ry] of [[0, -10.5, 20, 0], [0, 10.5, 20, 0], [10.5, 0, 20, Math.PI / 2]]) for (let k = 0; k < L / 4; k++) { const lx = -L / 2 + 2 + k * 4; brk(g => P.fence(g, 4), px + dx + Math.cos(ry) * lx, pz + dz - Math.sin(ry) * lx, ry, { hw: 2, hd: .12 }, 'fence', { owner }); }
     brk(P.scarecrow, px + 2, pz - 2, .4, .2, 'crow', { owner }); }
   brk(PR_stamp('hay'), f.x - 2, f.z + 12, 0, 1.2, 'hay', { owner }); brk(PR_stamp('hay'), f.x - 4.6, f.z + 13.5, 1, 1.2, 'hay', { owner }); container('barrel', 'barrel', f.x - 12.5, f.z - 2, 0, { owner }); container('sack', 'sack', f.x - 4.2, f.z + 6.2, 0, { owner }); container('crate', 'crate', f.x - 4.4, f.z + 7.5, .3, { owner });
@@ -681,7 +686,7 @@ export function buildMines() {
     if (ch === 'r') { for (let k = 0; k < 3; k++) c.mobs.push({ mob: 'rat', x: x + k, z: z + k * .8 }); container('crate', 'crate', x - .9, z - 1.2, .3, { cell: c, y: 0 }); }
     if (ch === 'm') { c.mobs.push({ mob: 'risen', x, z }, { mob: 'risen', x: x - 3, z: z + 3 }); placeItem(c, 't_pick', x + 1, .05, z + 1, {}); placeItem(c, 'b_tally', x - 1, .05, z - .5, {}); fur(c, P.cart, x + 2.5, z - 2, .4, .9); }
     if (ch === 'c') container('chest', 'chestGood', x, z + .9, Math.PI, { cell: c, y: 0, lock: 3, name: "The Paymaster's Chest", id: 'minechest', items: [['gold', 140], ['g_kiln', 2], ['gem_garnet', 2], ['sb_smith', 1]] });
-    if (ch === 'G') { c.mobs.push({ mob: 'foreman', x, z: z + 2 }); for (const s of [-1, 1]) fur(c, g => P.pillar(g, 3.6), x + s * 7, z + 2, 0, .6); }
+    if (ch === 'G') { c.mobs.push({ mob: 'foreman', x, z: z + 2 }); for (const s of [-1, 1]) fur(c, g => { if (!put(g, 'm_pier')) P.pillar(g, 3.6); }, x + s * 7, z + 2, 0, .9); }
   }
   gb.plane(cols * S4 + 60, rows * S4 + 60, { p: [0, -.06, 0], r: [-Math.PI / 2, 0, 0], col: 0x3a322c, tile: TILE.cave, uvS: .25 }); const lamps = new Set();
   for (const [i, j] of [[2, 2], [9, 5], [4, 8], [12, 8], [15, 5], [9, 12], [10, 14], [16, 12], [17, 8], [6, 9]]) if (floor(i, j)) { const x = px(i), z = pz(j); lamps.add(i + ',' + j); if (!torch(gb, x + 1.7, z - 1.7)) { gb.box(.1, .4, .1, { p: [x + 1.7, 2.1, z - 1.7], col: DARKW }); gb.ico(.13, 0, { p: [x + 1.7, 2.4, z - 1.7], col: 0xffb040, glow: 1 }); } c.fires.push({ x: x + 1.6, y: 2.4, z: z - 1.6 }); }

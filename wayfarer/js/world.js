@@ -370,7 +370,9 @@ function initProtos() {
 }
 // plants you can pick: one small model per kind
 const plantGeo = {};
-export function plantMesh(kind) {
+// the plain one always, or the model (wildart.js) if it has come and nobody asked for the plain
+export const plantMesh = (kind, plain) => new THREE.Mesh(!plain && X.pickGeo?.(kind) || plantShape(kind), M.world);
+export function plantShape(kind) {
   if (!plantGeo[kind]) { const p = PLANTS[kind], gb = new GB(), c = p.col, G1 = [0x3f8a3a, 0x8ad050];
     if (p.shape === 'flower') { for (let i = 0; i < 3; i++) { const x = (i - 1) * .13, h = .3 + i * .07; gb.cyl(.012, .016, h, 4, { p: [x, h / 2, i * .05], col: G1 }); gb.sph(.07, 6, 5, { p: [x, h + .03, i * .05], s: [1, .6, 1], col: c }); gb.sph(.03, 5, 4, { p: [x, h + .06, i * .05], col: 0xfff2a0 }); } for (let i = 0; i < 4; i++) gb.cone(.05, .2, 4, { p: [Math.cos(i * 1.6) * .1, .08, Math.sin(i * 1.6) * .1], r: [Math.sin(i * 1.6) * .7, 0, -Math.cos(i * 1.6) * .7], col: G1 }); }
     else if (p.shape === 'bush') { gb.sph(1, 7, 5, { p: [0, .4, 0], s: [.6, .5, .6], col: [0x2f7f3e, 0x6cc04a], tile: TILE.leaf, uvS: .7 }); for (let i = 0; i < 10; i++) { const a = i * 2.4; gb.sph(.055, 5, 4, { p: [Math.cos(a) * .5, .35 + Math.sin(i * 1.3) * .25, Math.sin(a) * .5], col: c }); } }
@@ -382,7 +384,7 @@ export function plantMesh(kind) {
     else if (p.shape === 'wheat') { for (let i = 0; i < 6; i++) { const a = i * 1.05; gb.cone(.025, .95, 4, { p: [Math.cos(a) * .12, .48, Math.sin(a) * .12], col: [0xb89a40, c], sway: .22, swayY: 1 }); gb.sph(.04, 5, 4, { p: [Math.cos(a) * .13, .93, Math.sin(a) * .13], s: [1, 2.2, 1], col: c, sway: .22 }); } }
     else if (p.shape === 'ore') { gb.ico(1, 1, { p: [0, .35, 0], s: [.8, .6, .7], flat: 1, col: [0x6d7282, 0xa9aebc], tile: TILE.rock, uvS: .6, def: v => v.multiplyScalar(.85 + Math.sin(v.x * 4) * Math.cos(v.z * 3) * .18) }); for (let i = 0; i < 6; i++) { const a = i * 1.05; gb.ico(.13, 0, { p: [Math.cos(a) * .52, .32 + Math.sin(i * 2.1) * .2, Math.sin(a) * .46], col: c, flat: 1 }); } }
     plantGeo[kind] = gb.build(); }
-  return new THREE.Mesh(plantGeo[kind], M.world);
+  return plantGeo[kind];
 }
 const _sc = new THREE.Color(); const shadeHex = (h, k) => { _sc.set(h).multiplyScalar(k); return _sc.getHex(); };
 
@@ -434,21 +436,23 @@ function makeTerrain(ch) { if (!paved) { paved = true; applyPave(); } const { n,
     g.setIndex(idx); g.computeBoundingSphere(); ch.terrain = new THREE.Mesh(g, M.terrain); group.add(ch.terrain); }
 }
 function buildChunk(ch, cell) {
+  ch.wild = false; ch.wl = null;
   const gb = new GB(); for (const p of ch.props) { const t = X.propType ? X.propType(p) : p.t; if (t && PR[t]) gb.stamp(PR[t].pr, p.x, p.y, p.z, p.ry, t === p.t ? p.s : Math.min(1.1, p.s)); }
   if (gb.count) { ch.mesh = gb.mesh(M.world); cell.group.add(ch.mesh); }
   ch.detail = new THREE.Group(); cell.group.add(ch.detail);
-  for (const p of ch.plants) { const m = plantMesh(p.kind); m.position.set(p.x, p.y, p.z); m.rotation.y = p.ry; if (PLANTS[p.kind].shape === 'ore') m.scale.setScalar(1.3); p.mesh = m; m.visible = !X.picked?.(p.id); ch.detail.add(m); }
+  for (const p of ch.plants) { const m = plantMesh(p.kind, true); m.position.set(p.x, p.y, p.z); m.rotation.y = p.ry; if (PLANTS[p.kind].shape === 'ore') m.scale.setScalar(1.3); p.mesh = m; m.visible = !X.picked?.(p.id); ch.detail.add(m); }
   for (const f of ch.onBuild || []) f(ch); ch.built = true;
 }
 export function propsNear(x, z, r) { const out = [], i0 = Math.floor((x - r - X0) / CH), i1 = Math.floor((x + r - X0) / CH), j0 = Math.floor((z - r - Z0) / CH), j1 = Math.floor((z + r - Z0) / CH); for (let j = Math.max(0, j0); j <= Math.min(NCZ - 1, j1); j++) for (let i = Math.max(0, i0); i <= Math.min(NCX - 1, i1); i++) { const ch = chunks[j * NCX + i]; if (ch) for (const p of ch.props) if (Math.abs(p.x - x) < r && Math.abs(p.z - z) < r) out.push(p); } return out; }
 export function rebuildChunkAt(x, z) { const ch = chunkAt(x, z), cell = G.cells.vale; if (!ch || !ch.built || !cell) return; dropChunk(ch, cell); buildChunk(ch, cell); }
-function dropChunk(ch, cell) { if (ch.mesh) { cell.group.remove(ch.mesh); ch.mesh.geometry.dispose(); ch.mesh = null; } if (ch.detail) { cell.group.remove(ch.detail); for (const p of ch.plants) p.mesh = null; ch.detail = null; } ch.built = false; }
+function dropChunk(ch, cell) { if (ch.mesh) { cell.group.remove(ch.mesh); ch.mesh.geometry.dispose(); ch.mesh = null; } if (ch.detail) { cell.group.remove(ch.detail); for (const p of ch.plants) p.mesh = null; ch.detail = null; } ch.built = ch.wild = false; ch.wl = null; }
 export function updateChunks(cell, px, pz, all = false) {
   let budget = all ? 999 : 1;
   for (const ch of chunks) { const d = Math.hypot(ch.x0 + CH / 2 - px, ch.z0 + CH / 2 - pz);
     if (!ch.terrain && TER && !ch.void && d < 720) makeTerrain(ch); else if (ch.terrain && d > 940) { TER.group.remove(ch.terrain); ch.terrain.geometry.dispose(); ch.terrain = null; }
     if (!ch.built && d < 300 && budget > 0) { buildChunk(ch, cell); budget--; } else if (ch.built && d > 380) dropChunk(ch, cell);
-    if (ch.detail) ch.detail.visible = d < (G.quality === 0 ? 95 : 130); if (ch.mesh) ch.mesh.visible = d < (G.quality === 0 ? 235 : 350); if (ch.terrain) ch.terrain.visible = d < (G.quality === 0 ? 420 : 620); }
+    if (ch.detail) ch.detail.visible = d < (G.quality === 0 ? 95 : 130); if (ch.mesh) ch.mesh.visible = !ch.wild && d < (G.quality === 0 ? 235 : 350); if (ch.terrain) ch.terrain.visible = d < (G.quality === 0 ? 420 : 620); }
+  X.wildTick?.(cell);      // the squares close by are drawn piece by piece (wildart.js)
 }
 
 // ---------- water ----------
@@ -463,9 +467,11 @@ function buildWater(group) {
 // ---------- grass and flowers around you ----------
 let grass, flowers, gCx = 1e9, gCz = 1e9; const _m4 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _p3 = new THREE.Vector3(), _s3 = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0), _cc = new THREE.Color(), gcol = [0, 0, 0];
 function initGrass(group) {
-  const gb = new GB(); for (let i = 0; i < 3; i++) { const a = i * 2.1 + .3, w = .11; gb.poly([[-w, 0, 0], [w, 0, 0], [w * .5, .34, .06], [0, .62 + i * .08, .16], [-w * .5, .34, .06]], { p: [Math.cos(a) * .1, 0, Math.sin(a) * .1], r: [0, a, 0], col: (v, c, t) => c.setScalar(.72 + t * .42), ds: 1 }); }
+  // a tuft: slim blades of all heights leaning out from one another (four on a phone)
+  const gb = new GB(), nb = G.touch ? 4 : 7; for (let i = 0; i < nb; i++) { const a = i * 2.39996 + .3, w = G.touch ? .075 : .056, h = [.74, .50, .66, .40, .58, .34, .46][i], l = [.12, .20, .17, .24, .10, .26, .22][i], q = .05 + i * .016; gb.poly([[-w, 0, 0], [w, 0, 0], [w * .72, h * .5, l * .28], [0, h, l], [-w * .72, h * .5, l * .28]], { p: [Math.sin(a) * q, 0, Math.cos(a) * q], r: [0, a, 0], col: (v, c, t) => c.setScalar(.70 + t * .46 - (i % 2) * .05), ds: 1 }); }
   const gg = gb.build(true); grass = new THREE.InstancedMesh(gg, M.grass, 1500); grass.frustumCulled = false; grass.count = 0; group.add(grass);
-  const fb = new GB(); fb.cyl(.012, .014, .34, 4, { p: [0, .17, 0], col: 0x6ab84a }); fb.sph(.075, 6, 4, { p: [0, .36, 0], s: [1, .5, 1], col: 0xffffff }); fb.sph(.032, 5, 4, { p: [0, .385, 0], col: 0xffe060 });
+  // a flower: six petals about a yellow eye, tipped a little towards you, and two leaves down the stem
+  const fb = new GB(); fb.cyl(.009, .013, .34, 3, { p: [0, .17, 0], col: 0x6ab84a }); fb.push(0, .35, 0, 0, 1, .22); for (let i = 0; i < 6; i++) fb.poly([[-.016, .002, .02], [.016, .002, .02], [.034, .020, .068], [0, .012, .108], [-.034, .020, .068]], { r: [0, i * TAU / 6, 0], col: (v, c, t) => c.setScalar(.80 + .24 * Math.min(1, Math.hypot(v.x, v.z) * 10)), ds: 1 }); fb.sph(.027, 6, 4, { p: [0, .012, 0], s: [1, .7, 1], col: 0xffe060 }); fb.pop(); for (const s of [0, Math.PI]) fb.poly([[0, 0, 0], [.022, .05, .06], [0, .075, .13], [-.022, .05, .06]], { p: [0, .07, 0], r: [0, s + .6, 0], col: 0x78c456, ds: 1 });
   flowers = new THREE.InstancedMesh(fb.build(true), M.grass, 260); flowers.frustumCulled = false; flowers.count = 0; group.add(flowers);
   const dummy = new THREE.Color(1, 1, 1); grass.setColorAt(0, dummy); flowers.setColorAt(0, dummy);
 }

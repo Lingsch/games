@@ -92,7 +92,9 @@ void main(){
     #ifdef USE_FX
       if (vFx.y > 0.) { far = 3.6; near = 1.4; leaf = true; }
     #endif
-      if (cd < far && (leaf || abs(vN.y) < .75 || (uSee.w > 0. && vW.y > uSee.y - .7)) && (cd - near) / (far - near) < fract(dot(floor(gl_FragCoord.xy), vec2(.5, .25)))) discard; }
+      if (cd < far && (leaf || abs(vN.y) < .75 || (uSee.w > 0. && vW.y > uSee.y - .7)) && (cd - near) / (far - near) < fract(dot(floor(gl_FragCoord.xy), vec2(.5, .25)))) discard;
+      if (leaf && uSee.w < 0.) { vec3 ld = uSee.xyz - uCamPos; float ll = length(ld); ld /= ll; vec3 lr = vW - uCamPos; float lt = dot(lr, ld);      // out of doors only leaves open, so a bough never hides you
+        if (lt > 0. && lt < ll - .5 && length(lr - ld * lt) / (-uSee.w * (.35 + .65 * lt / ll)) < .72 + .5 * fract(dot(floor(gl_FragCoord.xy), vec2(.5, .25)))) discard; } }
     if (uSee.w > 0. && (abs(vN.y) < .75 || vW.y > uSee.y - .7)) { vec3 sd = uSee.xyz - uCamPos; float sl = length(sd); sd /= sl; vec3 sr = vW - uCamPos; float st = dot(sr, sd);      // underground, a wall between the lens and you opens in a ragged hole
       if (st > 0. && st < sl - .9) { float so = length(sr - sd * st) / (uSee.w * (.3 + .7 * st / sl)); if (so < .78 + .4 * fract(dot(floor(gl_FragCoord.xy), vec2(.5, .25)))) discard; } }
   #endif

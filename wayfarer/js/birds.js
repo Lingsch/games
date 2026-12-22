@@ -8,6 +8,7 @@ import * as THREE from './three.js';
 import { G, S, X, rnd, clamp, damp, angDiff, hourOf, on } from './core.js';
 import { M } from './toon.js';
 import { GB } from './geo.js';
+import { put, hasProp } from './props.js';
 import { regionAt, rainNow, LAKE } from './world.js';
 import * as R from './rules.js';
 import * as C from './combat.js';
@@ -23,8 +24,8 @@ const HX = .075, HY = .21;     // where a wing meets the body
 const WINGS = [['wl', 1], ['wr', -1]], PARTS = ['body', 'wl', 'wr'];
 
 function eyes(gb, x, y, z) { for (const s of [1, -1]) { gb.plane(.052, .052, { p: [s * x, y, z], r: [0, s * Math.PI / 2, 0], col: 0xffffff }); gb.plane(.026, .034, { p: [s * (x + .008), y + .002, z + .008], r: [0, s * Math.PI / 2, 0], col: 0x101014 }); } }
-export function bodyGeo(k) {
-  const gb = new GB();
+export function bodyGeo(k) {      // the models are art/props/props.bin (b_crow and the rest); the shapes below stand in without it
+  const gb = new GB(); if (hasProp('b_' + k) && put(gb, 'b_' + k)) return gb.build();
   if (k === 'crow') {
     gb.sph(.13, 10, 7, { p: [0, .2, 0], s: [1, .92, 1.6], col: [0x24242c, 0x3a3a46] });
     gb.sph(.092, 9, 6, { p: [0, .3, .2], col: 0x30303a });
@@ -50,7 +51,7 @@ export function bodyGeo(k) {
   return gb.build();
 }
 export function wingGeo(k, sg) {      // the hinge is at the origin; sg 1 is the left wing (out along +x), -1 the right
-  const gb = new GB(), c = k === 'crow' ? [0x1c1c24, 0x30303a] : k === 'sparrow' ? [0x5a3c24, 0x8a6444] : [0x6c5a40, 0x8e7a5a];
+  const gb = new GB(); if (hasProp('b_' + k + '_w') && put(gb, 'b_' + k + '_w', { s: sg > 0 ? 1 : [-1, 1, 1] })) return gb.build(); const c = k === 'crow' ? [0x1c1c24, 0x30303a] : k === 'sparrow' ? [0x5a3c24, 0x8a6444] : [0x6c5a40, 0x8e7a5a];
   gb.box(.44, .022, .2, { p: [sg * .22, 0, .02], col: c });
   gb.box(.18, .02, .13, { p: [sg * .37, 0, -.1], r: [0, sg * .5, 0], col: c[0] });         // the long feathers at the tip
   if (k === 'duck') gb.box(.1, .028, .07, { p: [sg * .14, 0, -.03], col: 0x3a5aa8 });         // the blue patch

@@ -46,6 +46,7 @@ EXTRA.push(cell => {
   // Roof and gate embellishments use the existing collision footprints.
   for(const [key,x,z] of [["salt", 0, -30], ["halwick", 29, -13], ["hollin", -19, -3], ["gullsend", 13, -6], ["bramble", -6, -8], ["cragwick", -10, -6], ["blackwater", 0, -8], ["shellhome", 0, -4], ["ironwater", -30, 12], ["dustwell", 10, 9], ["hollow", -10, -12], ["redmesa", 0, -12], ["landing", 6, 2], ["itzala", 0, -20], ["moontemple", 0, -4], ["cragholm", -6, -20], ["lastember", -4, -5], ["deepforge", 0, -10]]){
     const f=flat(key)
-    stat(g=>civic(g,key),f.x+x,f.z+z)
+    // the models of these are art/props/town_NAME.bin; civic.js draws the plain ones, for far off. Saltmarrow's clock is the art chat's.
+    stat(g=>g.street&&key!=='salt'?g.street.add('t_'+key,null,civic,[key],g.M,190,'town_'+key):civic(g,key),f.x+x,f.z+z)
   }
 });

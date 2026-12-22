@@ -48,7 +48,7 @@ function tuck(g, src, M, rules) { const v0 = rules.press?.[0][0], part = src.nam
 
 // ---------- fitting ----------
 const V = [0, 0, 0];
-const lite = () => !!G.touch || (S.opts?.quality ?? 1) < 1;      // phones leave off the rivets and piping, which are kept at the end of each file
+const lite = () => !!G.touch || (G.quality ?? 1) < 1;      // phones leave off the rivets and piping, which are kept at the end of each file
 function build(src, M, list) { const few = lite(), len = s => few ? s.nl ?? s.ni : s.ni; let nv = 0, ni = 0; for (const { s } of list) { nv += s.nv; ni += len(s); } const neck = list.some(l => l.s.neck) ? 1 : 0, NK = neck ? 26 : 0, shins = bareShin(list) ? 1 : 0; nv += NK + shins * SHN * 2; ni += (neck ? 72 : 0) + shins * SHI * 2;
   const P = new Float32Array(nv * 3), N = new Int8Array(nv * 3), C = new Uint8ClampedArray(nv * 3), SI = new Uint8Array(nv * 4), SW = new Uint8ClampedArray(nv * 4), IX = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni); let v0 = 0, i0 = 0;
   for (const { s, tints, slot } of list) { const top = slot === 'back' ? list.find(l => l.slot === 'chest')?.s : null, { lo, sz, q, g } = s; M.over = top?.over || null; const shl = slot === 'back' ? top ? top.sh || 0 : .022 : 0; const col = (tints || []).map(h => new THREE.Color(h ?? 0xffffff).toArray()); const under = slot === 'hands' ? list.find(l => l.slot === 'chest')?.s.sl || 0 : slot === 'feet' ? list.find(l => l.slot === 'legs')?.s.tr || 0 : 0, on = slot === 'hands' ? (under > .034 ? 0 : Math.max(0, under - .008)) : under > .0095 ? -1 : Math.max(0, under - .003), nm = slot === 'hands' ? /^fore/ : slot === 'feet' ? /^shin/ : null;

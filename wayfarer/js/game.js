@@ -614,7 +614,7 @@ function updateCamera(dt) {
   const sx = Math.cos(G.camYaw) * 1.3 * ak, sz = -Math.sin(G.camYaw) * 1.3 * ak; let cx = camT.x + dx * d + sx, cy = camT.y + dy * d + lift + .3 * ak, cz = camT.z + dz * d + sz; if (c.outdoor) { const gy = c.hgt(cx, cz) + .45; if (cy < gy) cy = gy; if (c.water != null && cy < c.water + .3) cy = c.water + .3; }
   cam.position.set(cx, cy, cz); if (G.shake > 0) { G.shake = Math.max(0, G.shake - dt * 2.6); const k = G.shake * G.shake * .2; cam.position.x += (Math.random() - .5) * k; cam.position.y += (Math.random() - .5) * k; cam.position.z += (Math.random() - .5) * k; }      // a jolt when you are hit hard
   { const f = (G.fov0 || 52) + (p.ride ? clamp((p.an.speed - 6.5) / 3.5, 0, 1) * 7 : 0) - ak * (4 + (p.aim || 0) * 7); if (cam.near !== .2) { cam.near = .2; cam.updateProjectionMatrix(); } if (Math.abs(cam.fov - f) > .05) { cam.fov = damp(cam.fov, f, 3, dt); cam.updateProjectionMatrix(); } }      // the view opens out at a gallop
-  cam.lookAt(camT.x + sx, camT.y + .3 * ak, camT.z + sz); U.uCamPos.value.copy(cam.position); U.uSee.value.set(camT.x, camT.y - .3, camT.z, c.dungeon ? 1.7 : X.seeThru?.(p) || 0); X.cutCam?.(cam);
+  cam.lookAt(camT.x + sx, camT.y + .3 * ak, camT.z + sz); U.uCamPos.value.copy(cam.position); U.uSee.value.set(camT.x, camT.y - .3, camT.z, c.dungeon ? 1.7 : X.seeThru?.(p) || (c.outdoor || c.far ? -1.2 : 0)); X.cutCam?.(cam);
 }
 function updateLights(dt) {
   clearLights(); const p = G.player, c = G.cell, L = [], fl = .92 + Math.sin(G.time * 11) * .05 + Math.sin(G.time * 23.7) * .04;

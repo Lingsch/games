@@ -6640,7 +6640,14 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `mylife·cb5179`: You look at the sky like a herder does, before you look at anything else.
 - `mylife·5b22d0`: You carry yourself like someone who has killed something bigger than a wolf.
 
-### news.js (289 lines)
+### news.js (296 lines)
+- `news·f99ca4`: Trees, stones, fields and landmarks
+- `news·90c376`: Every tree, bush, rock and plant of the four lands is a proper model now: oaks, pines, birches, willows, apple trees, dead trees, palms, jungle trees with their creepers, wind-bent shore pines, cactus, ferns, reeds, heather, boulders, sea rocks, red rock, basalt and the standing stones. Leaves stir in the wind, and when a tree is felled it is that tree that falls.
+- `news·12b312`: When leaves come between you and the view, they open. You can always see yourself in a wood.
+- `news·61a067`: Everything that can be picked or mined is remade: flowers, berries, roots, mushrooms, thistle, moss, reeds, wheat and the ore in the rock.
+- `news·cd67fe`: The farms have standing wheat, turnips in their rows, dug furrows and haycocks. The grass is finer, and the wild flowers have petals.
+- `news·9b34f8`: The landmarks of seventeen towns are remade, from the square at Halwick to Deepforge. Crows, sparrows and ducks are remade too.
+- `news·c03872`: The low graphics setting on a computer now draws the lighter models, as a phone does.
 - `news·50303d`: The towns of the Far Lands
 - `news·c3ca5b`: Each of the 24 Far Lands has a house of its own now: log halls under snow, upturned hulls, stilt houses, felt tents, domes, mud-brick, stepped stone, tiled eaves, crypts, brass drums, mushroom caps, tree houses, honeycomb and more. Their windows light up at night.
 - `news·9137bd`: A great landmark stands in the middle of every far town, a different one in each land. You can see it from a long way off.
