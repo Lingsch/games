@@ -9,7 +9,7 @@ window.GAMES = [
   {
     title: "Fourfold",
     folder: "fourfold",
-    version: "Build 1.0",
+    version: "Build 1.1",
     updated: "December 2026",
     kind: "Tower defense roguelite",
     blurb: "Four towers: fighter, rogue, mage and healer. Every level offers four skills, and each of those opens four more, so there are 4,096 ways to finish a tower and a class name for each. Enemies hit back, so fighters hold the choke points and healers keep them standing. Play a run of three acts for relics, gear and gifts from the ancients, or pick a map and see how long you last.",
