@@ -1,0 +1,7 @@
+// every building at step 4: build it with everything given, run it for two years
+import { SUMER as A } from '../mortar/js/ages/sumer-game.js'; import { Game, allAt } from '../mortar/js/sim.js';
+for (const place of ['ur', 'memphis', 'mohenjo', 'dilmun']) { const G = Game.fresh(A, { seed: 'a', map: { size: 1, water: 2, hills: 2, forest: 2, soil: 2, stone: 2, wild: 2 }, place, sl: allAt(4), uid: 'x' }), S = G.S, n = G.n; for (let i = 0; i < 16; i++) if (!S.own.includes(i)) S.own.push(i); for (const k in A.ideas) S.ideas[k] = true; const fill = () => { for (const g in A.goods) S.g[g] = 2000; S.m = 1e5; S.pop = Math.max(S.pop, 400); }; fill(); const bad = [], built = [];
+  for (const k in A.b) { const d = A.b[k]; if (d.tool || d.path || d.clear || d.home) continue; fill(); let why = 'no spot', ok = false; for (let i = 0; i < n * n && !ok; i++) { const x = i % n, y = i / n | 0; if (G.can(k, x, y, 3)) continue; const r = G.build(k, x, y, 3); if (r.b) { ok = true; built.push(r.b); } else why = r.why; } if (!ok) bad.push(k + ': ' + why); }
+  for (let i = 0; i < 2400; i++) { G.step(.02 * 1); if (i % 100 === 0) fill(); } for (let i = 0; i < 480; i++) { G.step(.1); fill(); }
+  console.log(place, 'not built:', bad.join(', ') || 'none', '| unfinished:', built.filter(b => b.done < 1 && !b.ruin).map(b => b.k).join() || 'none', '| no NaN:', Object.values(S.g).every(v => v >= 0) && S.m >= 0);
+}

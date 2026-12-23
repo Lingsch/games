@@ -2,13 +2,13 @@
 // Each one fills the screen, ends with a score from 0 to 1 and pays into the camp once a season.
 import { h, ic, btn, tint, modal } from './ui.js';
 import { clamp, lerp, rng, noise } from './util.js';
-import { snd } from './sound.js'; import { JOBS as SUMER } from './ages/sumer-jobs.js';
+import { snd } from './sound.js'; import { JOB } from './ages/index.js';
 const TAU = Math.PI * 2;
 export function runJob(app, k, end) {
   const G = app.G, J = G.A.jobs[k], cv = h('canvas'), g = cv.getContext('2d'), say = h('span', J.d), ft = h('div.ft'), wrap = h('div', { id: 'job' }, cv, h('div.hd', h('div.pill', { style: 'gap:9px' }, ic(J.ic), say), btn('', () => quit(), { ic: 'x', aria: 'Stop', cls: 'sq' })), ft), o = { app, G, g, cv, say: t => { say.textContent = t; }, ft, W: 1, H: 1, t: 0, over: false }; let raf = 0, last = 0;
   const size = () => { const d = Math.min(2, devicePixelRatio || 1); o.W = cv.clientWidth; o.H = cv.clientHeight; cv.width = o.W * d; cv.height = o.H * d; g.setTransform(d, 0, 0, d, 0, 0); job.size?.(); }, quit = () => { cancelAnimationFrame(raf); removeEventListener('resize', size); removeEventListener('keydown', key); wrap.remove(); end(); }, key = e => { if (e.key === 'Escape') quit(); else job.key?.(e); e.stopPropagation(); };
   o.finish = (score, line) => { if (o.over) return; o.over = true; const free = G.jobFree(k), r = free ? G.jobDone(k, score) : {}, l = []; for (const q in r) if (r[q]) l.push(h('span.row', { style: 'gap:5px;font-weight:700' }, ic(q === '$' ? G.A.moneyIc : G.A.goods[q].ic, '', q === '$' ? tint('money') : tint(q)), '+' + r[q])); snd.play(score > .5 ? 'goal' : 'come'); modal(wrap, { t: line, p: free ? J.after || null : 'You have already done this job this season, so there is no pay for it.', body: h('div.row', { style: 'gap:16px;flex-wrap:wrap' }, l), b: [[G.A.nocold ? 'Back to the city' : 'Back to the camp', quit, 'main']] }); };
-  const pt = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }; app.ui.append(wrap); const job = JOBS[k](o); size(); addEventListener('resize', size); addEventListener('keydown', key); cv.addEventListener('pointerdown', e => { snd.wake(); try { cv.setPointerCapture(e.pointerId); } catch { } if (!o.over) job.down?.(...pt(e), e.pointerId); }); cv.addEventListener('pointermove', e => { if (!o.over) job.move?.(...pt(e), e.pointerId); }); for (const t of ['pointerup', 'pointercancel']) cv.addEventListener(t, e => { if (!o.over) job.up?.(...pt(e), e.pointerId); });
+  const pt = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }; app.ui.append(wrap); const job = (JOB[G.A.id] || CAVES)[k](o); size(); addEventListener('resize', size); addEventListener('keydown', key); cv.addEventListener('pointerdown', e => { snd.wake(); try { cv.setPointerCapture(e.pointerId); } catch { } if (!o.over) job.down?.(...pt(e), e.pointerId); }); cv.addEventListener('pointermove', e => { if (!o.over) job.move?.(...pt(e), e.pointerId); }); for (const t of ['pointerup', 'pointercancel']) cv.addEventListener(t, e => { if (!o.over) job.up?.(...pt(e), e.pointerId); });
   const loop = t => { raf = requestAnimationFrame(loop); const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; o.t += dt; job.draw(dt); }; raf = requestAnimationFrame(loop); o.quit = quit; o.job = job; return o;
 }
 const blob = (g, x, y, rx, ry, c) => { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, TAU); g.fill(); };
@@ -74,4 +74,3 @@ function mark(w, q, COL) {
 }
 export const paintMark = mark;
 // every age's jobs, by name
-const JOBS = { ...CAVES, ...SUMER };

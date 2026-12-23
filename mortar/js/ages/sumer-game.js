@@ -31,9 +31,17 @@ export class SumerGame extends Game {
   }
   bank(x, y, on) { const S = this.S, i = y * this.n + x; if (on) { const w = this.can('levee', x, y); if (w) return w; if (S.m < 3) return 'Not enough silver'; S.m -= 3; this.scrub(i); this.dyke[i] = 1; S.dyk.push(i); this.count('levees'); } else { if (!this.dyke[i]) return 'There is no levee here'; this.dyke[i] = 0; S.dyk = S.dyk.filter(j => j !== i); } this.on('levee', { x, y }); return ''; }
   // ---- the numbers this age adds
-  modsMore(m, add) { const c = {}; for (const b of this.S.b) { const d = this.def(b); if (b.done >= 1 && !b.ruin) { if (d.fx1) add(d.fx1); if (d.god && b.w) { const g = b.god || 0; c[g] = (c[g] || 0) + 1; if (c[g] <= 3) add(this.gods[g][2]); } } } }
+  modsMore(m, add) { const c = {}; for (const b of this.S.b) { const d = this.def(b); if (b.done >= 1 && !b.ruin) { if (d.fx1) add(d.fx1); if (d.god && b.w) { const g = b.god || 0; c[g] = (c[g] || 0) + 1; if (c[g] <= 3) add(this.gods[g][2]); } } }
+    this.pace(m);
+  }
+  // how fast families come, and how much silver the city takes, by difficulty and by how big it has grown
+  pace(m) {
+    const sl = this.sl, pop = this.S.pop, big = clamp((pop - 150) / 200), grow = [.25, .12, 0, -.05, 0][sl.picky] - [.2, .15, .35, .43, .3][sl.picky] * big; m.arrive += grow; m.births += grow; m.tax -= [.45, .3, 0, 0, 0][sl.money] * clamp((pop - 60) / 150);
+  }
+  // until the city can work copper, clay sickles and wooden hoes are all anyone expects
+  eff(b, d) { const e = super.eff(b, d), bare = this.sl.goods >= 1 && d.cat !== 'care' && !d.make?.out?.tools && (this.S.g.tools || 0) < 1; return bare && !this.idea('furnace') ? e / .78 : e; }
   served() {
-    const S = this.S; this.mends = []; this.crews = []; for (const b of S.b) if (b.done >= 1 && !b.ruin && b.w) { const d = this.def(b); if (d.mend) this.mends.push([b, ...this.mid(b), this.radius(b)]); if (d.crew) this.crews.push([b, ...this.mid(b), this.radius(b)]); } for (const b of S.b) b.up = this.lvl[b.y * this.n + b.x]; const f = [this.mod.flow, this.mod.low, this.mod.reach].join(); if (f !== this.lastFlow) { this.lastFlow = f; this.flow(); this.on('canal', {}); }
+    this.near.clear(); const S = this.S; this.mends = []; this.crews = []; for (const b of S.b) if (b.done >= 1 && !b.ruin && b.w) { const d = this.def(b); if (d.mend) this.mends.push([b, ...this.mid(b), this.radius(b)]); if (d.crew) this.crews.push([b, ...this.mid(b), this.radius(b)]); } for (const b of S.b) b.up = this.lvl[b.y * this.n + b.x]; const f = [this.mod.flow, this.mod.low, this.mod.reach].join(); if (f !== this.lastFlow) { this.lastFlow = f; this.flow(); this.on('canal', {}); }
   }
   radius(b) { return super.radius(b) + (this.def(b).serve ? .3 * (this.lvl[b.y * this.n + b.x] || 0) : 0); }
   lawSlots() { return 1 + Math.min(4, Math.floor(this.S.pop / 130)) + (this.S.b.some(b => b.k === 'council' && b.done >= 1 && !b.ruin) ? 1 : 0); }
@@ -96,7 +104,7 @@ export class SumerGame extends Game {
     const o = S.off || 0, ask = this.eats() * o * d, got = Math.min(ask, S.g.barley || 0); S.g.barley = (S.g.barley || 0) - got; let pr = 0; for (const b of S.b) if (b.w && !b.ruin) pr += b.k === 'temple' ? 3 * b.w / 3 * 3 : b.k === 'shrine' ? 1.2 : 0; const cover = clamp(pr / Math.max(1, S.pop / 34)), want = clamp(14 + 48 * cover + 30 * clamp(o / .06) * (ask ? got / ask : 1) + 26 * this.mod.favour + (S.feast === this.seasonNo ? 8 : 0), 0, 100); S.fav = lerp(S.fav, want, Math.min(1, d * .07)); this.cover = cover;
     if (S.gm && S.fav < 25 && S.pop > 80 && this.R() < d * .03) { this.log('The priests say the gods have turned their faces away from the city.', 'bad'); S.gm.priest = Math.max(0, S.gm.priest - 6); }
   }
-  moodOf(b, H, m) { const S = this.S, pk = this.sl.picky; for (const g in H.want || {}) if (this.avail(g)) m += (S.short[g] || 0) > .35 ? -(3 + 1.2 * pk) : .8; m += Math.min(5, (b.up || 0) * .9) + (S.fav - 50) * .10 - Math.min(12, (S.bonds || 0) * 1.1); if ((b.wear || 0) > .7) m -= 5; return m; }
+  moodOf(b, H, m) { const S = this.S, pk = this.sl.picky; for (const g in H.want || {}) if (this.avail(g)) m += (S.short[g] || 0) > .35 ? -(3 + 1.2 * pk) : .8; m += Math.min(5, (b.up || 0) * .9) + (S.fav - 50) * .10 - Math.min(12, (S.bonds || 0) * 1.1); if ((b.wear || 0) > .7) m -= 5; return m - [0, 2, 7, 7, 6][pk] * clamp((S.pop - 60) / 100); }
   dayMore(day, sea) {
     const S = this.S, sl = S.sl; this.wearDay(); this.hands = clamp((this.idle || 0) / Math.max(8, S.pop * .3)) * .5; if (S.wetU && S.t > S.wetU) { S.wetU = 0; this.under.fill(0); this.on('dry'); }
     const sr = .0052 * Math.max(.1, 1 + this.mod.silt) * [0, .3, 1, 1.25, 1.5][sl.manage]; let ch = 0; if (sr > 0 && S.can.length) { const w = (this.crews || []).map(c => [...c, (c[0].w || 0) * .30]); for (const i of S.can) { let q = (S.silt[i] || 0) + sr; const x = i % this.n + .5, y = (i / this.n | 0) + .5; if (q > .08) for (const c of w) if (c[4] > 0 && Math.hypot(c[1] - x, c[2] - y) <= c[3]) { const f = Math.min(c[4], q - .02, .10); q -= f; c[4] -= f; if (q < .05) break; } const a = (S.silt[i] || 0) >= 1; S.silt[i] = Math.min(1, +q.toFixed(4)); if (a !== (S.silt[i] >= 1)) ch++; } if (ch) { this.flow(); this.on('canal', {}); const k = S.can.filter(i => S.silt[i] >= 1).length; if (k && (S.sWarn ?? -99) < S.t - 8) { S.sWarn = S.t; this.log(`${k} squares of canal are choked with silt. A canal keepers' yard digs them out.`, 'bad'); } } }

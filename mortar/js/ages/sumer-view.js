@@ -6,7 +6,7 @@ export const stage = (G, b) => { const s = G.season; if (b.rest && b.rest === G.
 export const saltStep = b => { const s = b.salt || 0; return s < .12 ? 0 : s < .30 ? 1 : s < .55 ? 2 : 3; };
 const lookOf = G => G.S.look || G.place.look || null;
 export function key(G, b) {
-  const d = G.def(b); if (b.ruin) return ['ruin', 0, null, [1, 1.3, 0, 1.9][(d.w || 1) * (d.h || 1) - 1] || 1.9]; if (b.k === 'field') return ['field', (CROPS[b.crop]?.i || 0) * 10 + stage(G, b)]; if (b.k === 'shrine') return ['shrine', b.god || 0, G.place.look]; if (b.k === 'home') return ['home', b.lv, lookOf(G)]; if (d.stages) return [b.k, b.stage + (b.done >= 1 ? 1 : 0)]; return d.mud ? [b.k, 0, G.place.look] : null;
+  const d = G.def(b); if (b.ruin) return ['ruin', 0, null, [1, 1.3, 0, 1.9][(d.w || 1) * (d.h || 1) - 1] || 1.9]; if (b.k === 'field') return ['field', (CROPS[b.crop]?.i || 0) * 10 + stage(G, b)]; if (b.k === 'shrine') return ['shrine', b.god || 0, G.place.look]; if (b.k === 'home') return ['home', b.lv, lookOf(G)]; if (d.stages) return [d.model || b.k, b.stage + (b.done >= 1 ? 1 : 0)]; return d.mud || d.model ? [d.model || b.k, 0, d.model ? null : G.place.look] : null;
 }
 export const sig = (G, b) => b.k === 'field' ? stage(G, b) + ',' + saltStep(b) + ',' + (b.crop || '') : (b.ruin ? 'r' : '') + (b.god || 0) + ',' + Math.floor((b.wear || 0) * 5) + ',' + G.lvl[b.y * G.n + b.x];
 // walls that want mending are stained and pale
