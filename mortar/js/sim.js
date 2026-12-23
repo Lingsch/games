@@ -84,7 +84,7 @@ export class Game {
     this.served(); this.dirty = false; this.on('fires');
   }
   // a city that has just been opened knows its numbers before the clock moves
-  warm() { const s = this.S.rs, on = this.on; this.on = () => {}; if (this.dirty) this.refresh(); this.assign(); this.live(1e-6); this.f1 = undefined; this.R = rng(s || 1); this.on = on; if (this.dirty) this.refresh(); }
+  rouse() { const s = this.S.rs, on = this.on; this.on = () => {}; if (this.dirty) this.refresh(); this.assign(); this.live(1e-6); this.f1 = undefined; this.R = rng(s || 1); this.on = on; if (this.dirty) this.refresh(); }
   // ---- one step of time, in days
   step(dt) { this.S.t += dt; this.clock = (this.clock || 0) + dt; for (const b of this.S.b) if (b.party) this.stepParty(b, dt); for (const h of this.S.herds) this.stepHerd(h, dt); if (this.clock >= .1) { const d = this.clock; this.clock = 0; this.tick(d); this.S.rs = this.R.get(); } }
   tick(d) {
