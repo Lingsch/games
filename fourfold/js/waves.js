@@ -3,11 +3,11 @@ import { RNG, hash, clamp } from './core.js';
 import { FOES, BOSSES, COMMON, HOMES } from './foes.js';
 // hp, dmg, spd, gold, leak: shares of the everyday figure. waves: how many in each act of a run.
 export const DIFFS = [
-  { id: 'veasy', n: 'Very easy', waves: [10, 15, 20], hp: .5, dmg: .5, spd: .92, gold: 1.25, leak: .6, d: 'Short maps and gentle enemies. For looking around.' },
-  { id: 'easy', n: 'Easy', waves: [15, 20, 25], hp: .72, dmg: .75, spd: .96, gold: 1.12, leak: .8, d: 'Room for mistakes.' },
-  { id: 'normal', n: 'Normal', waves: [20, 25, 30], hp: 1.06, dmg: 1.04, spd: 1, gold: 1, leak: 1, d: 'You need a plan.' },
-  { id: 'hard', n: 'Hard', waves: [25, 30, 35], hp: 1.25, dmg: 1.2, spd: 1.04, gold: .96, leak: 1.15, d: 'Longer maps. Your plan has to hold together.' },
-  { id: 'vhard', n: 'Very hard', waves: [35, 40, 45], hp: 1.4, dmg: 1.3, spd: 1.08, gold: .92, leak: 1.3, d: 'The longest maps. Everything has to work.' },
+  { id: 'veasy', n: 'Very easy', waves: [10, 15, 20], hp: .66, dmg: .54, spd: .92, gold: 1.25, leak: .6, d: 'Short maps and gentle enemies. For looking around.' },
+  { id: 'easy', n: 'Easy', waves: [15, 20, 25], hp: .96, dmg: .8, spd: .96, gold: 1.12, leak: .8, d: 'Room for mistakes.' },
+  { id: 'normal', n: 'Normal', waves: [20, 25, 30], hp: 1.36, dmg: 1.1, spd: 1, gold: 1, leak: 1, d: 'You need a plan.' },
+  { id: 'hard', n: 'Hard', waves: [25, 30, 35], hp: 1.46, dmg: 1.23, spd: 1.04, gold: .96, leak: 1.15, d: 'Longer maps. Your plan has to hold together.' },
+  { id: 'vhard', n: 'Very hard', waves: [35, 40, 45], hp: 1.72, dmg: 1.36, spd: 1.08, gold: .92, leak: 1.3, d: 'The longest maps. Everything has to work.' },
 ];
 export const THEMES = {
   mixed: { n: 'Mixed', d: 'A bit of everything.' }, rush: { n: 'Rush', d: 'Quick ones. Slows and stuns help.', r: ['fast'] }, swarm: { n: 'Swarm', d: 'Many and small. Area damage helps.', r: ['swarm'] }, heavy: { n: 'Heavies', d: 'Few and tough. Single-target damage helps.', r: ['heavy', 'giant'] },
@@ -43,6 +43,8 @@ export class Waves {
 }
 // the end-of-wave purse, and how enemies grow through a map of N waves (endless goes on growing past it)
 export const purse = (n, act = 1) => Math.round(26 + 6.4 * n + (act - 1) * 10);
-// H: how much health the last wave has over the first on a map of 20 waves; He: how that grows with longer maps; Hd, Hde: the same for harm. act and step: each act and each map of a run on top
-export const GROW = { H: 8.5, He: 1.5, Hd: 4.4, Hde: 1.1, act: 1.2, step: 1.115, dact: 1.12, dstep: 1.055 };
-export function growth(N, act, step) { const G = GROW, n = N || 25, H = G.H * Math.pow(n / 20, G.He) * (N ? 1 : .74), D = G.Hd * Math.pow(n / 20, G.Hde); return { hp0: Math.pow(G.act, act - 1) * Math.pow(G.step, step || 0), hp: Math.pow(H, 1 / (n - 1)), dmg0: Math.pow(G.dact, act - 1) * Math.pow(G.dstep, step || 0), dmg: Math.pow(D, 1 / (n - 1)), gold0: 1, gold: 1.012 }; }
+// H: how much health the last wave has over the first on a map of 20 waves; He: how that grows with longer maps, by act; Hd, Hde: the same for harm. act, Ha: what each act adds at the start
+// and to the growth; step: each map of a run on top. boss: the share of its full health a boss has, by act: at the start, more with every wave, at most. The last set is for Endless,
+// which goes on growing past its 25th wave (HE). Measured with fourfold-dev/safety.mjs, so that ordinary waves press harder and harder and every boss is a test
+export const GROW = { H: 12, He: [1.2, 1.2, .95], Hd: 4.4, Hde: 1.1, HE: 8.8, act: [1, 1.32, 1.44, 1.2], Ha: [1, 1.2, 1.06], step: 1.115, dact: 1.12, dstep: 1.055, boss: [[-.17, .084, 1.55], [-.15, .09, 1.7], [-.1, .095, 1.6], [.1, .06, 9]] };
+export function growth(N, act, step) { const G = GROW, k = N ? act - 1 : 3, n = N || 25, H = N ? G.H * Math.pow(n / 20, G.He[k]) * G.Ha[k] : G.HE, D = G.Hd * Math.pow(n / 20, G.Hde); return { hp0: G.act[k] * Math.pow(G.step, step || 0), hp: Math.pow(H, 1 / (n - 1)), dmg0: Math.pow(G.dact, act - 1) * Math.pow(G.dstep, step || 0), dmg: Math.pow(D, 1 / (n - 1)), gold0: 1, gold: 1.012, boss: G.boss[k] }; }

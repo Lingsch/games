@@ -1,7 +1,0 @@
-// Fourfold dev: runs the bench over every finished build.  node sweep.mjs out.tsv part parts seeds [class] ; resumes where it stopped.
-import { bench } from './bench.mjs'; import { CLS } from '../fourfold/js/core.js'; import { BAL } from '../fourfold/js/balance.js'; import { appendFileSync, existsSync, readFileSync } from 'node:fs';
-const [out, part = '0', parts = '1', seeds = '1', only] = process.argv.slice(2), S = seeds.split(',').map(Number), done = new Set(); if (existsSync(out)) for (const l of readFileSync(out, 'utf8').split('\n')) if (l) { const c = l.split('\t'); done.add(c[0] + ':' + c[1]); }
-let i = 0, buf = '', n = 0; const t0 = Date.now();
-for (const s of S) for (let q = 0; q < 1024; q++) for (const cls of CLS) { if (i++ % +parts !== +part) continue; if (only && only !== cls) continue; const p = [q >> 8 & 3, q >> 6 & 3, q >> 4 & 3, q >> 2 & 3, q & 3], id = cls[0] + p.join(''); if (done.has(id + ':' + s)) continue; let r; try { r = bench(cls, p, s); } catch (e) { r = { s: -1, dmg: 0, heal: 0, falls: 0, kd: 1, err: e.message }; console.log('CRASH', id, s, e.stack.split('\n').slice(0, 3).join(' | ')); }
-  buf += [id, s, r.s.toFixed(3), (r.dmg / r.kd).toFixed(3), Math.round(r.heal), r.falls].join('\t') + '\n'; if (++n % 50 === 0) { appendFileSync(out, buf); buf = ''; } if (n % 1000 === 0) console.log(n, Math.round((Date.now() - t0) / 1000) + 's'); }
-appendFileSync(out, buf); console.log('done', n, Math.round((Date.now() - t0) / 1000) + 's');

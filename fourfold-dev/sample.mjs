@@ -1,0 +1,6 @@
+// Fourfold dev: random teams of finished towers (one of each class) on the bench, for the balance table.  node sample.mjs out.tsv part count [level] [hp0] [dmg0]
+import { bench } from './bench.mjs'; import { CLS, RNG } from '../fourfold/js/core.js'; import { pathId } from '../fourfold/js/tree.js'; import { appendFileSync } from 'node:fs';
+const [out, part = '0', count = '100', lvl = '7', hp0 = '9.6', dmg0 = '3.35'] = process.argv.slice(2), g = new RNG(+part * 90001 + +lvl * 77 + 13); let buf = ''; const t0 = Date.now();
+for (let i = 0; i < +count; i++) { const team = {}; for (const c of CLS) { const p = [g.i(20)]; while (p.length < +lvl) p.push(g.i(4)); team[c] = p; } const seed = 1 + g.i(1e6); let r; try { r = bench(team, seed, { hp0: +hp0, dmg0: +dmg0 }); } catch (e) { console.log('CRASH', CLS.map(c => pathId(c, team[c])).join(' '), seed, e.stack.split('\n').slice(0, 3).join(' | ')); continue; }
+  buf += [...CLS.map(c => pathId(c, team[c])), seed, r.s.toFixed(3), ...CLS.map(c => r.dmg[c].toFixed(3)), ...CLS.map(c => r.falls[c])].join('\t') + '\n'; if (i % 25 === 24) { appendFileSync(out, buf); buf = ''; } if (i % 500 === 499) console.log(i + 1, Math.round((Date.now() - t0) / 1000) + 's'); }
+appendFileSync(out, buf); console.log('done', count, Math.round((Date.now() - t0) / 1000) + 's');

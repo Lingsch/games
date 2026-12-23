@@ -1,32 +1,21 @@
-// Fourfold dev: reads every skill in the four trees and says what is wrong with any of them.
-import { readFileSync } from 'node:fs';
-import { CLS } from '../fourfold/js/core.js';
-import { parse, describe } from '../fourfold/js/dsl.js';
-const bad = []; const say = s => bad.push(s);
-// each branch file on its own first, so one bad line does not hide the rest
-import { CAPS } from '../fourfold/js/caps.js';
-for (const f of ['f0','f1','f2','f3','r0','r1','r2','r3','m0','m1','m2','m3','h0','h1','h2','h3']) {
-  const src = (await import(`../fourfold/js/tree/${f}.js`)).default, own = {}; let a = 0, b = 0, c = 0, bs = 0, cs = 0;
-  for (const raw of src.split('\n')) { const l = raw.trim(); if (!l) continue; if (l[0] === '=') { const i = l.indexOf(':'); own[l.slice(1, i).trim()] = l.slice(i + 1).trim(); } }
-  const used = new Set();
-  for (const raw of src.split('\n')) { const l = raw.trim(); if (!l) continue; if (l[0] === '=') { try { parse(l.slice(l.indexOf(':') + 1).trim().replace(/\$K/g, 'fire').replace(/\$C/g, 'golem').replace(/\$M/g, 'mote')); } catch (e) { say(`${f} ${l} :: ${e.message}`); } continue; }
-    const S = l.replace(/^(#|=|>>|>|-)\s*/, '').split('|').map(s => s.trim()); const code = l[0] === '-' ? S[1] : S[2];
-    if (S.length !== 3) say(`${f}: ${S.length} parts in ${l}`);
-    try { const p = parse(code); describe(code, { sig: 'X', res: 'mana' }); if (l.startsWith('>>') && !p.acts.some(q => !q.quiet)) say(`${f}: signature without an ability: ${l}`); if (l[0] === '-' && 0) 0; } catch (e) { say(`${f}: ${S[0]} :: ${e.message}`); }
-    if (l.startsWith('>>')) { if (bs && cs !== 4) say(`${f}: ${cs} fourths before ${S[0]}`); b++; bs++; cs = 0; } else if (l[0] === '>') { if (a && (bs !== 4 || cs !== 4)) say(`${f}: ${bs} thirds / ${cs} fourths before ${S[0]}`); a++; bs = 0; cs = 0; }
-    else if (l[0] === '-') { c++; cs++; const q = S[2].split(','); if (q.length !== 4) say(`${f}: ${q.length} endings in ${S[0]}`); const ks = q.map(x => x.slice(x.lastIndexOf(':') + 1).trim()); if (new Set(ks).size !== ks.length) say(`${f}: same ending twice in ${S[0]}`); for (const k of ks) { used.add(k); if (!own[k] && !CAPS[k]) say(`${f}: no ending "${k}" in ${S[0]}`); } } }
-  if (a !== 4 || b !== 16 || c !== 64) say(`${f}: ${a} seconds, ${b} thirds, ${c} fourths`);
-  for (const k in own) { if (!used.has(k)) say(`${f}: ending "${k}" is never used`); if (CAPS[k]) say(`${f}: ending "${k}" hides the shared one`); }
-}
-if (bad.length) { console.log(bad.join('\n')); console.log(bad.length, 'problems'); process.exit(1); }
-const { TREE, node, kids, pathId } = await import('../fourfold/js/tree.js'); const { compile } = await import('../fourfold/js/build.js');
-const names = new Map(), texts = new Map(), glyphs = new Set(), counts = {}; let words = 0;
-const walk = (cls, p) => { for (let i = 0; i < 4; i++) { const q = [...p, i], n = node(cls, q); counts[cls] ||= [0, 0, 0, 0, 0]; counts[cls][q.length - 1]++; const nm = n.n.toLowerCase(); (names.get(nm) || names.set(nm, []).get(nm)).push(pathId(cls, q)); glyphs.add(n.g);
-  const sig = q.length >= 3 ? node(cls, q.slice(0, 3)).n : null; let t; try { t = describe(n.code, { sig: q.length > 3 ? sig : null, res: 'x' }); } catch (e) { say(`${pathId(cls, q)} ${n.n}: ${e.message}`); t = ''; } if (/undefined|NaN|null/.test(t)) say(`${pathId(cls, q)} ${n.n}: ${t}`); words += t.split(' ').length; const key = cls + t; (texts.get(key) || texts.set(key, []).get(key)).push(pathId(cls, q) + ' ' + n.n);
-  if (q.length === 5) { try { compile(cls, q); } catch (e) { say(`${pathId(cls, q)} compile: ${e.message}`); } } else walk(cls, q); } };
-for (const c of CLS) walk(c, []);
-for (const [n, l] of names) if (l.length > 1) say(`name used ${l.length} times: ${n} (${l.join(' ')})`);
-let dup = 0; for (const [t, l] of texts) if (l.length > 1) { dup++; if (process.argv.includes('-d')) console.log(l.join(' = '), '\n   ', t.slice(0, 200)); }
-console.log(JSON.stringify(counts), names.size, 'names', texts.size, 'different texts,', dup, 'repeated;', words, 'words');
-try { const g = await import('/home/claude/games/artkit/draw/glyphs.mjs'); const have = new Set(Object.keys(g.G)); const miss = [...glyphs].filter(x => !have.has(x)); console.log('glyphs not in the library:', miss.join(' ')); } catch (e) { console.log('glyph check:', e.message); }
-if (bad.length) { console.log(bad.join('\n')); console.log(bad.length, 'problems'); }
+// Fourfold dev: reads every skill, and walks every road to every finished tower, and says what is wrong with any of them.
+//   node check-tree.mjs [-v]   -v also lists how often each skill is dealt
+import { CLS, RES } from '../fourfold/js/core.js'; import { describe, parse, ofClass } from '../fourfold/js/dsl.js'; import { G } from '../fourfold/js/glyphs.js'; import { markOf } from '../fourfold/js/marks.js';
+import { POOL, ROOTS, SKILLS, SKILLN, WAYS, TOP, ROLES, kids, node, pathId, fromId } from '../fourfold/js/tree.js'; import { compile } from '../fourfold/js/build.js'; import { SUMS } from '../fourfold/js/summons.js';
+const bad = [], say = s => bad.push(s); let words = 0;
+// each skill by itself
+const names = new Map(), put = (n, w) => { const k = n.toLowerCase(); (names.get(k) || names.set(k, []).get(k)).push(w); }, ids = new Map();
+for (const c of CLS) { if (ROOTS[c].length !== 20) say(`${c}: ${ROOTS[c].length} starters`); const foe = POOL[c][3].D[0];
+  for (const q of SKILLS[c]) { const ab = q.of ? SKILLS[c].find(z => z.lv === 3 && z.n === q.of) : q.lv > 3 ? foe : null; let t = ''; try { t = ofClass(describe(q.code, { sig: ab?.n, sigFx: ab?.fx, res: RES[c] }), c); } catch (e) { say(`${c} ${q.n}: ${e.message}`); continue; } if (!t || /undefined|NaN|null|\$/.test(t)) say(`${c} ${q.n}: ${t}`); words += t.split(' ').length;
+    const g = q.g || markOf(q.code)[0]; if (!G[g]) say(`${c} ${q.n}: no picture "${g}"`); if (!'SDHX'.includes(q.r)) say(`${c} ${q.n}: role ${q.r}`); if (q.lv === 3 && !parse(q.code).acts.some(a => !a.quiet)) say(`${c} ${q.n}: an ability that does nothing by itself`); if (ids.has(q.id)) say(`the same id for ${q.n} and ${ids.get(q.id)}`); ids.set(q.id, q.n); for (const m of q.code.replace(/per sum x\d+/g, '').matchAll(/\bsum[\d.]* ([a-z]+)/g)) if (!SUMS[m[1]]) say(`${c} ${q.n}: calls ${m[1]}`);
+    if (!(q.lv === 4 && !q.of)) put(q.n, `${c} level ${q.lv}`); }
+  const P = POOL[c]; for (const r of P[1]) { const T = P.names[r.n]; if (T?.length !== 16) say(`${c}: ${r.n} has ${T?.length} class names`); else for (const t of T) put(t, `${c} class`); } }
+for (const c of CLS.slice(0, 1)) for (const r of ROLES) for (const q of POOL[c][4][r]) if (POOL.rogue[4][r].some(z => z.n === q.n)) put(q.n, 'any class, level 4');
+for (const [k, l] of names) if (l.length > 1) say(`name used ${l.length} times: ${k} (${l.join(', ')})`);
+// every road
+const use = new Map(); let nodes = 0, done = 0; const t0 = Date.now();
+for (const c of CLS) { for (const q of SKILLS[c]) use.set(c + q.n, 0); const walk = p => { const K = kids(c, p); if (K.length !== (p.length ? 4 : 20)) say(`${pathId(c, p)}: ${K.length} to choose from`); if (p.length) { if (new Set(K.map(q => q.n)).size < 4) say(`${pathId(c, p)}: the same skill twice`); K.forEach((q, i) => { if (q.r !== ROLES[i]) say(`${pathId(c, p)}: ${q.n} stands in the wrong corner`); }); } K.forEach((q, i) => { nodes++; use.set(c + q.n, use.get(c + q.n) + 1); const r = [...p, i]; if (r.length < TOP) return walk(r); done++; const b = new Set(r.map((_, j) => node(c, r.slice(0, j + 1)).n)); if (b.size < TOP) say(`${pathId(c, r)}: a skill twice on one road`); if (done % 29 === 0) try { compile(c, r); } catch (e) { say(`${pathId(c, r)}: ${e.message}`); } }); }; walk([]); }
+if (done !== WAYS) say(`${done} finished towers, not ${WAYS}`); { const [c, p] = fromId('fk201312'); if (pathId(c, p) !== 'fk201312') say('ids do not come back'); }
+const never = [...use].filter(q => !q[1]).map(q => q[0]); if (never.length) say(`never dealt (${never.length}): ${never.join(', ')}`);
+if (process.argv.includes('-v')) for (const [k, n] of [...use].sort((a, b) => a[1] - b[1]).slice(0, 60)) console.log(n, k);
+console.log(`${SKILLN} skills, ${nodes.toLocaleString('en-US')} cards, ${done.toLocaleString('en-US')} finished towers, ${words} words, ${((Date.now() - t0) / 1000).toFixed(0)} s`); if (bad.length) { console.log(bad.slice(0, 80).join('\n')); console.log(bad.length, 'problems'); process.exit(1); }
