@@ -9,7 +9,7 @@ window.GAMES = [
   {
     title: "Time and Mortar",
     folder: "mortar",
-    version: "Build 2.1",
+    version: "Build 3.0",
     updated: "December 2026",
     kind: "City builder through the ages",
     blurb: "Every age of history is a city of its own, with its own land, buildings and rules. Three ages are ready. In the Cave Age you keep the fire going, follow the herds, make tools and clothes, and raise a great work before you settle for good. In Sumer you dig canals, fight the salt in the fields, pay for kings and gods, and watch the city climb on its own ruins. In Rome you bring spring water down from the hills over stone arches, feed the city by ship, and keep the crowd happy with bread and races. Playing well earns Keystones, which draw new ages, places, buildings and people. The other ages come one at a time.",

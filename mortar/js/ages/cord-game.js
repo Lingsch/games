@@ -2,7 +2,7 @@
 // who each want a house of prayer and have to trust each other, a market that cheats when nobody looks, books to be found and translated, and an army to be paid.
 import { Game } from '../sim.js'; import { WATER, GRASS, ROCK } from '../land.js'; import { clamp, lerp } from '../util.js'; import { CORD, CROPS, SHELF, LANG, GOOD, FAITH } from './cord.js';
 const N4 = [[1, 0], [-1, 0], [0, 1], [0, -1]], CROP = 330, OIL = 5;
-export const REACH = 2, VILLAGE = 130, FARE = 3, TUNE = { pull: [1.3, 1, .55, .75, 1.1], strain: [7, 8.5, 10, 11.5, 13] };
+export const REACH = 2, VILLAGE = 130, FARE = 3, TUNE = { pull: [1.3, .9, .42, .22, .24], strain: [7, 8.5, 10, 11.5, 13] };
 export class CordGame extends Game {
   setup() {
     const n = this.n, z = n * n, S = this.S; this.arc = new Uint8Array(z); for (const i of S.aq) this.arc[i] = 1; this.wetc = new Uint8Array(z); this.bands = this.place.bandIds ? this.place.bandIds.map(k => this.A.bands.find(b => b.id === k)).filter(Boolean) : this.A.bands; this.gods = GOOD[this.place.gods] || GOOD.street; this.fa = FAITH[this.place.faiths] || FAITH.three; this.people = [0, 0, 0, 0]; this.nets = []; this.cov = [0, 0, 0, 0]; this.mix = 0; this.hon = 1; this.sellers = 0;
@@ -105,7 +105,7 @@ export class CordGame extends Game {
   // ---- the numbers this age adds
   modsMore(m, add) {
     const S = this.S, c = {}; let mill = 0; for (const b of S.b) { const d = this.def(b); if (b.done < 1) continue; if (d.fx1 && (!d.wk || b.w)) add(d.fx1); if (d.god && b.w) { const g = b.god || 0; c[g] = (c[g] || 0) + 1; if (c[g] <= 4) add(this.gods[g][2]); } if (b.k === 'mill' && b.w) mill++; } this.mills = mill; for (const k of this.shelved()) add(SHELF[k]?.fx); m.x_bread += .10 * Math.min(5, mill);
-    m.arrive += this.pull(); m.tax += [-.28, -.14, 0, .08, .55][this.sl.money]; const h = this.honest(), G = this.gm0; m.trade += (h - .75) * .40; m.sick += Math.max(0, .72 - h) * .5; if (S.tru >= 65) { m.ideas += .12; m.arrive += .2; m.trade += .05; } if (S.tru < 32) { m.arrive -= .3; m.trade -= .06; } if (S.sold >= 65) m.safe += .15; if (S.sold < 30) m.safe -= .25; if (S.pal < 25) { m.tax += .06; G.merch -= 8; G.craft -= 5; }
+    m.arrive += this.pull(); m.tax += [-.28, -.14, 0, .04, .24][this.sl.money]; const h = this.honest(), G = this.gm0; m.trade += (h - .75) * .40; m.sick += Math.max(0, .72 - h) * .5; if (S.tru >= 65) { m.ideas += .12; m.arrive += .2; m.trade += .05; } if (S.tru < 32) { m.arrive -= .3; m.trade -= .06; } if (S.sold >= 65) m.safe += .15; if (S.sold < 30) m.safe -= .25; if (S.pal < 25) { m.tax += .06; G.merch -= 8; G.craft -= 5; }
     G.merch += [3, 0, -6, -13][S.strict] - [0, 5, 12][S.bp]; G.farm += this.idea('bowl') ? [-4, 5, -2, 7][S.turn] : 0; if (this.drys) G.farm -= 5; G.learn += Math.min(10, .9 * (S.c.shelfn || 0)) - (S.jiz < 4 ? 7 : 0); m.mood += [0, 1.6, 3.6][S.bp];
   }
   served() {

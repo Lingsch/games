@@ -1,0 +1,2 @@
+import { city } from './lib.mjs';
+export default async T => { const { js, shot, wait } = T, p = process.env.P || 'a'; await city(T, 'r8', 'Roma'); await js(() => { app.setSpeed(0); app.hud.panel(null); app.play('judge'); }); await wait(700); await shot('rf3_judge_' + p); await js(() => document.querySelector('button.lawb')?.click()); await wait(400); await shot('rf3_judge2_' + p); await js(() => { app.job.quit(); app.play('mosaic'); }); await wait(700); await shot('rf3_mos_' + p); };
