@@ -1,0 +1,5 @@
+// Constantinople's coin and copying jobs at whatever size, in the town C
+import { city } from './lib.mjs';
+export default async T => { const { js, shot, wait } = T, n = process.env.N || 'p'; await city(T, process.env.C || 'c18', 'Testing'); await js(() => { app.setSpeed(0); app.hud.panel(null); }); const quit = () => js(() => { app.job?.quit?.(); document.querySelectorAll('.modal').forEach(m => m.shut?.()); });
+  let bad = 0; for (let i = 0; i < 12; i++) { const r = await js(() => { try { app.play('coin'); return app.job?.job ? 1 : 0; } catch (e) { return e.message; } }); if (r !== 1) bad++; if (i < 11) await quit(); await wait(40); } console.log('coin starts that failed', bad); await wait(700); await js(() => { const j = app.job.job; for (const k of '123456') j.key({ key: k }); }); await wait(900); await shot('cq_c_' + n); await quit(); await wait(200);
+  await js(() => app.play('proof')); await wait(600); await shot('cq_p_' + n); await quit(); await wait(200); await js(() => app.play('weave')); await wait(500); await shot('cq_w_' + n); await quit(); };

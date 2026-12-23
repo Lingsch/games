@@ -24,8 +24,8 @@ export function tile(G, i) {
 }
 // ---- oxen in the autumn, reapers in summer, and four teams going around while there are races
 // where the races run: the middle of the track, half its straight, the lanes, and how big the teams are
-export const lifeOf = (TRACK, racing) => (T, dt, sp) => {
-  const G = T.G, S = G.S, v = T.v, on = new Map(), M = T.teams, s = G.season; for (const b of S.b) { if (b.done < 1 || on.size > 8) continue; const kind = b.k === 'field' && b.w && (s === 2 ? (b.sow || 0) < 1 : s === 1 && (b.cut || 0) < 1 && b.sow > .05) ? (s === 2 ? 'plow' : 'reap') : TRACK[b.k] && racing(G, b) ? 'race' : ''; if (!kind) continue; const [x, y] = G.mid(b); if (Math.hypot(x - v.tx, y - v.ty) < v.hw * 2 + 3) on.set(b.id, kind); }
+export const lifeOf = (TRACK, racing, PL = 2, RP = 1) => (T, dt, sp) => {
+  const G = T.G, S = G.S, v = T.v, on = new Map(), M = T.teams, s = G.season; for (const b of S.b) { if (b.done < 1 || on.size > 8) continue; const kind = b.k === 'field' && b.w && (s === PL ? (b.sow || 0) < 1 : s === RP && (b.cut || 0) < 1 && b.sow > .05) ? (s === PL ? 'plow' : 'reap') : TRACK[b.k] && racing(G, b) ? 'race' : ''; if (!kind) continue; const [x, y] = G.mid(b); if (Math.hypot(x - v.tx, y - v.ty) < v.hw * 2 + 3) on.set(b.id, kind); }
   for (const [id, m] of M) if (!m.own && on.get(id) !== m.kind) { for (const o of m.l) o.B.del(o.id); M.delete(id); }
   for (const [id, kind] of on) {
     const b = G.byId.get(id), [cx, cy] = G.mid(b), z = v.height(cx, cy), rz = b.r * Math.PI / 2, c = Math.cos(rz), q = Math.sin(rz), at = (u, w) => [cx + u * c - w * q, cy + u * q + w * c]; let m = M.get(id); if (!m) { m = { kind, u: (id * 3.7) % 18, l: [] }; const put = (B, sc) => m.l.push({ B, id: B.add(cx, cy, z, 0, sc), sc }); if (kind === 'race') for (let i = 0; i < 4; i++) put(T.beast('team' + i), TRACK[b.k][3]); else if (kind === 'plow') { put(T.beast('ox'), 1.3); put(T.beast('ox'), 1.3); put(T.man(id % 5, ''), 1.2); } else for (let i = 0; i < 3; i++) put(T.man((id + i) % 5, i ? '' : 'basket'), 1.2); M.set(id, m); }

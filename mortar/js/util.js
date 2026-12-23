@@ -22,3 +22,8 @@ export function route(n, from, to, cost, near = 0, cap = 6000) {
   const out = []; let c = best; while (c !== undefined) { out.push(c); c = par.get(c); } return { path: out.reverse(), ok: bh <= Math.max(near, .5), len: g.get(best) || 0 };
 }
 export const fmt = x => x >= 1e5 ? (x / 1000).toFixed(0) + 'k' : String(Math.floor(x + 1e-6)).replace(/\B(?=(\d{3})+$)/g, ','), pct = x => Math.round(x * 100) + '%', cap1 = s => s[0].toUpperCase() + s.slice(1);
+// what somebody digs, picks or cuts, one of it and many of it
+export const SPOT = { berries: ['berry patch', 'berry patches', 'pick'], flint: ['flint outcrop', 'flint outcrops', 'dig'], reeds: ['reed bed', 'reed beds', 'cut'], stone: ['place with good stone', 'places with good stone', 'dig'], coal: ['place where coal shows', 'places where coal shows', 'dig'] };
+// one coin and many coins, one book and many books
+export const coins = (A, n) => { const m = A.money.toLowerCase(); return n === 1 ? m.replace(/arii$/, 'arius').replace(/idi$/, 'idus').replace(/s$/, '') : m; }, gn = (g, n) => (n === 1 && g.n1 ? g.n1 : g.n).toLowerCase();
+export const many = (n, w, ws) => n + ' ' + (n === 1 ? w : ws || w + 's');
