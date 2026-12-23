@@ -64,3 +64,4 @@ table{width:100%;border-collapse:collapse}td,th{padding:5px 4px;text-align:right
 #top,#bar,#hint{z-index:4}.sheet{z-index:5}.tag,.float{z-index:1}.full{z-index:8}#feed{z-index:3}.mini{max-width:440px;margin:0 auto}
 .tag:active{transform:translate(-50%,-50%) scale(.97)}#job .ft button.on{box-shadow:inset 0 0 0 3px var(--acc),var(--sh)}@media (pointer:coarse){button.sm{min-height:40px}.tabs button{min-height:42px}input[type=range]{height:40px}}
 @media (max-height:480px){#panel,#info{top:var(--st);max-height:none;bottom:calc(var(--sb) + 64px)}#job .ft{left:auto;right:var(--sr);top:calc(var(--st) + 52px);width:284px;align-content:center;overflow-y:auto}}
+img:not([src]){visibility:hidden}
