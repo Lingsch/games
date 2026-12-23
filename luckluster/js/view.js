@@ -1,7 +1,7 @@
 // What a moment of an expedition looks like: reads the state of the fight (game.js) and puts every figure, spell, mark and light in the picture.
 import { ELITE_AFFIX, FOES, RUNES, SPELLS, COMBOS } from './data.js';
 import { S } from './state.js';
-import { G } from './game.js';
+import { HK, G } from './game.js';
 import * as RD from './render.js';
 import * as VFX from './vfx.js';
 const R0 = Math.random, cc = RD.cc, fx = RD.fx, PI = Math.PI, TAU = PI * 2;
@@ -38,6 +38,14 @@ function drawHero(P, t, dt) {
   // the staff burns with the rune you have in hand
   const b = S.char.build, id = b && b.attack[P.sel], sp0 = id && (SPELLS[id] || COMBOS[id]), col = sp0 ? RUNES[sp0.rune].col : '#ffb060', hot = P.cast ? 1 : 0; G.tipCol = col; if (P.hp > 0) { fx.glow(T[0], T[1], T[2], .34 + .05 * Math.sin(t * 7) + hot * .26, col, .5 + hot * .3); fx.glow(T[0], T[1], T[2], .10 + hot * .10, '#ffffff', .6); if (R0() < dt * (6 + hot * 30)) VFX.mote(T[0], T[1], T[2], col); fx.light(T[0] + Math.sin(P.face) * .9, T[1] + .5, T[2] + Math.cos(P.face) * .9 + .3, col, 1.6 + hot * 3.4); }
 }
+
+// ---- the friend beside you
+const FP = {}, FW = { ph: 0, mv: 0, face: 0 };
+function drawFriend(f, t, dt) { FW.mv += (Math.min(1, (f.dashing ? 1 : f.mv) * 1.2) - FW.mv) * Math.min(1, dt * 12); FW.ph = (FW.ph + dt * RD.stride('hero', Math.max(1.5, 4.6 * f.mv)) + 64) % 64; let da = f.face - FW.face; da = Math.atan2(Math.sin(da), Math.cos(da)); FW.face += da * Math.min(1, dt * 14);
+  const o = FP; o.x = f.x; o.z = f.z; o.ry = FW.face; o.t = t; o.seed = .4; o.ph = FW.ph; o.mv = FW.mv < .03 ? 0 : FW.mv; o.at = -1; o.dead = f.hp > 0 ? 0 : 1; o.lean = f.dashing ? .5 : FW.mv * .08; o.sway = .06; o.tint = f.skinR ? cc('#e8c890') : null; o.dz = 1; o.fl = 0;
+  const c = f.cast; if (c) { c.t += dt; const u = .2 + c.t / (RD.lenOf('hero', c.act) * .8) * .8; if (u >= 1) f.cast = null; else { o.at = u; o.act = c.act; } } else if (f.recall) { o.act = 'crown'; o.at = .4; } else if (f.focus) { o.act = 'pray'; o.at = .5; }
+  const T = RD.friend(o); fx.glow(T[0], T[1], T[2], .34, '#8affc8', .5); fx.light(T[0], T[1] + .4, T[2] + .3, '#ffd8a0', 1.8); fx.mark(1, f.x, f.z, .72, '#8affc8', .5, 0, t * .4);
+  if (f.wardR) fx.mark(1, f.x, f.z, 1.05, RUNES[f.wardR] ? RUNES[f.wardR].col : '#c8fff0', .8, 0, -t); if (f.cycR) for (let i = 0; i < f.cycR[0]; i++) { const a = t * 4 + i / f.cycR[0] * TAU; fx.glow(f.x + Math.sin(a) * 1.9, .9, f.z + Math.cos(a) * 1.9, .5, RUNES[f.cycR[1]].col, .8); } }
 
 // ---- pools, walls and sigils on the ground
 function drawHazard(h, t, dt) { const T0 = h.T0 ??= h.t, k = Math.min(1, (T0 - h.t) * 5) * Math.min(1, h.t * 2.5), r = h.r, s = h.x * 3.1 + h.z, col = h.col, hurt = !!h.edps, rune = h.rune;
@@ -81,6 +89,7 @@ export function draw() {
   // a burning forest: flames on the trees nearest you
   if (G.map && G.map.fires && P) { let n = 0; for (const f of G.map.fires) { if (Math.abs(f.x - P.x) > 17 || f.z - P.z > 9 || P.z - f.z > 19 || n > 34) continue; n++; VFX.burning(f.x + Math.sin(t * 5 + f.x) * .12, (f.y || 0) + f.s * .7, f.z, f.s * (.7 + .2 * Math.sin(t * 9 + f.z)), '#ff7a2a', dt * .5); } }
   for (const b of G.beams) { const dx = Math.sin(b.a), dz = Math.cos(b.a); if (b.warm > 0) fx.mark(7, b.x + dx * b.len / 2, b.z + dz * b.len / 2, b.w * .8, '#ff4a3a', .75, 1 - b.warm / .8, b.a, b.len / 2 / (b.w * .8)); else { for (let i = 1; i <= 22; i++) { const q = i / 22 * b.len; fx.glow(b.x + dx * q, 1.2, b.z + dz * q, .62, ['#ff9ad8', '#ffe28a', '#8affc8', '#8ad0ff'][i & 3], .55); fx.glow(b.x + dx * q, 1.2, b.z + dz * q, .26, '#ffffff', .9); } fx.wall(b.x + dx * b.len / 2, b.z + dz * b.len / 2, b.len, 1.5, b.a + PI / 2, '#a8ecff'); fx.mark(7, b.x + dx * b.len / 2, b.z + dz * b.len / 2, b.w * .8, '#8ae8ff', .6, 1, b.a, b.len / 2 / (b.w * .8)); fx.light(b.x + dx * 4, 1.2, b.z + dz * 4, '#9ae8f0', 7); } }
+  if (HK.on && HK.f && HK.f.seen) drawFriend(HK.f, t, dt);
   // foes, and those who have just stopped being foes
   RD.drawFell(t, dt);
   for (const e of G.foes) { if (e.dead) continue; const ec = e.elite ? ELITE_AFFIX[e.aff].col : null; RD.foe(e, t, dt, ec ? cc(ec) : null); if (e.hidden) continue; const up = e.rise > 0 ? 0 : 1;

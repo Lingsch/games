@@ -112,9 +112,9 @@ export function spotIn(map, rm, r, awayX, awayZ, minD = 5) {
   return { x: rm.cx, z: rm.cz };
 }
 // A distance field to the player over walkable cells, so the dead can follow you through corridors and around graves.
-export function flowField(map, px, pz, max = 90, shut) {
+export function flowField(map, px, pz, max = 90, shut, two) {
   const { W, H, cells } = map, d = map.flow || (map.flow = new Int16Array(W * H)), q = map.flowQ || (map.flowQ = new Int32Array(W * H));
-  d.fill(-1); const s = Math.floor(pz) * W + Math.floor(px); if (s < 0 || s >= W * H) return d; d[s] = 0; let h = 0, t = 0; q[t++] = s;
+  d.fill(-1); const s = Math.floor(pz) * W + Math.floor(px); if (s < 0 || s >= W * H) return d; d[s] = 0; let h = 0, t = 0; q[t++] = s; if (two) { const s2 = Math.floor(two.z) * W + Math.floor(two.x); if (s2 >= 0 && s2 < W * H && d[s2] < 0) { d[s2] = 0; q[t++] = s2; } }
   while (h < t) { const c = q[h++], dc = d[c]; if (dc >= max) continue; const x = c % W;
     for (const n of [c - 1, c + 1, c - W, c + W]) { if (n < 0 || n >= W * H || d[n] !== -1 || cells[n] !== 1 || (shut && shut.has(n))) continue; if ((n === c - 1 && x === 0) || (n === c + 1 && x === W - 1)) continue; d[n] = dc + 1; q[t++] = n; } }
   return d;

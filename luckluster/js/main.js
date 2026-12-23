@@ -5,6 +5,7 @@ import { S, load, save, toast } from './state.js';
 import { G, update, defend, descend, build, selectAttack, usePotion } from './game.js';
 import { draw } from './view.js';
 import * as UI from './ui.js';
+import { NET } from './net.js';
 import { unlock, music, setVolume } from './audio.js';
 import { REGIONS } from './data.js';
 
@@ -13,7 +14,7 @@ const loaded = load();
 RD.setQuality(S.settings.quality || 'high'); RD.setBright(S.settings.bright ?? .45); setVolume('sfx', S.settings.sfx ?? .7); setVolume('music', S.settings.music ?? .35);
 // sound may only start after a tap or key
 for (const ev of ['pointerdown', 'keydown', 'touchend']) addEventListener(ev, () => unlock(), { passive: true });
-window.__LL = { S, G, UI, RD };          // for testing from the console
+window.__LL = { S, G, UI, RD, NET };          // for testing from the console
 
 // ---- input
 const inp = { mx: 0, mz: 0, aim: false, aimA: 0, auto: false };

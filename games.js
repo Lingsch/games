@@ -29,9 +29,9 @@ window.GAMES = [
   {
     title: "Luckluster",
     folder: "luckluster",
-    version: "Build 6.1",
+    version: "Build 6.2",
     updated: "December 2026",
-    kind: "Roguelite wizard",
+    kind: "Roguelite wizard, solo or with a friend",
     blurb: "Hulrouhn, long before the Fourfold Law. The Luckluster Clan of merchant-mages will rewind you when you die, and bill you for it. Pick your runes, choose your road from the drowned barrows of Duhrmarrow down to the vault under the guild, and decide what to keep: die and lose your build, or recall and lose three quarters of your loot.",
     facts: ["14 runes, 67 spells", "9 lands, 51 floors", "108 kinds of foe"],
     accent: "#e0b040"

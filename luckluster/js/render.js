@@ -233,8 +233,8 @@ function watchPerf() { const now = performance.now(), dt = now - (PERF.last || n
     if (avg > 23 && d > .55) { R.dyn = Math.max(.55, d - .1); resize(); } else if (avg < 15 && d < 1) { R.dyn = Math.min(1, d + .05); resize(); } } }
 function sendFX() { for (const k in FX) { const P = FX[k]; P.mesh.count = P.n; P.mesh.visible = P.n > 0; if (P.n) { upd(P.mesh.instanceMatrix, P.n, 16); upd(P.mesh.instanceColor, P.n, 3); } P.n = 0; } DEC.g.instanceCount = DEC.n; DEC.mesh.visible = DEC.n > 0; if (DEC.n) { upd(DEC.pos, DEC.n, 4); upd(DEC.col, DEC.n, 4); upd(DEC.ext, DEC.n, 4); } DEC.n = 0;
   for (const k in SPR) { const P = SPR[k]; P.g.instanceCount = P.n; P.mesh.visible = P.n > 0; if (P.n) { upd(P.pos, P.n, 4); upd(P.col, P.n, 4); upd(P.ext, P.n, 4); } P.n = 0; } }
-function beginAll() { beginRigs(); if (HERO.rig) HERO.rig.begin(); for (const k in rigs) rigs[k].begin(); for (const k in stills) stills[k].begin(); }
-function endAll() { sendRigs(R.gl); if (HERO.rig) HERO.rig.end(); for (const k in rigs) rigs[k].end(); for (const k in stills) stills[k].end(); sendFX(); }
+function beginAll() { beginRigs(); if (HERO.rig) HERO.rig.begin(); if (PAL.rig) PAL.rig.begin(); for (const k in rigs) rigs[k].begin(); for (const k in stills) stills[k].begin(); }
+function endAll() { sendRigs(R.gl); if (HERO.rig) HERO.rig.end(); if (PAL.rig) PAL.rig.end(); for (const k in rigs) rigs[k].end(); for (const k in stills) stills[k].end(); sendFX(); }
 const VW = { l: 14, r: 20, n: 7, f: 22 }, vA = new THREE.Vector3();
 // how far the camera sees over the ground, so that only what is in the picture is drawn
 function viewSize(fx, fz) { const c = R.cam, hit = (x, y) => { vA.set(x, y, .5).unproject(c).sub(c.position).normalize(); const t = vA.y < -.02 ? -c.position.y / vA.y : 60; return [c.position.x + vA.x * Math.min(t, 60), c.position.z + vA.z * Math.min(t, 60)]; }; const a = hit(1, -1), b = hit(1, 1); VW.l = Math.abs(a[0] - fx); VW.r = Math.min(30, Math.abs(b[0] - fx)); VW.n = a[1] - fz; VW.f = Math.min(30, fz - b[1]); return VW; }
@@ -330,3 +330,9 @@ export const setStreet = (on, dawn = 0) => { R.street = on; R.dawn = dawn; apply
 // a frame that was worked out but not painted (used when testing at speed)
 export function dropFrame() { beginAll(); for (const k in FX) FX[k].n = 0; DEC.n = 0; for (const k in SPR) SPR[k].n = 0; lightWant = []; }
 export const heroIs = look => !!HERO.rig && HERO.now === JSON.stringify(tidy(look));
+
+// ---- a friend's wizard
+const PAL = { key: '', rig: null, wr: 0 };
+export function setFriend(look) { const L = look ? tidy(look) : null, key = L ? JSON.stringify(L) : ''; if (key === PAL.key) return; PAL.key = key; if (!L) { if (PAL.rig) PAL.rig.free(); PAL.rig = null; return; }
+  return Promise.all([need('h_' + L.race), need('fx')]).then(() => { if (PAL.key !== key) return; const m = heroModel(PK['h_' + L.race], L, PK.fx); if (PAL.rig) PAL.rig.free(); PAL.rig = new Rig(m, R.scene, 2, 0); PAL.wr = m.names.indexOf('wR'); }).catch(e => { console.error('friend', e); if (PAL.key === key) PAL.key = ''; }); }
+export function friend(o) { const g = PAL.rig, s = HK, c = Math.cos(o.ry || 0), n = Math.sin(o.ry || 0); if (!g) return [o.x, 1.5, o.z]; g.draw(o.x, 0, o.z, o.ry || 0, s, pose(o)); if (!g.m.tip) return [o.x, 1.4, o.z]; jointAt(PAL.wr, g.m.tip[0], g.m.tip[1], g.m.tip[2], g.m.p0, TP); return [o.x + (TP[0] * c + TP[2] * n) * s, TP[1] * s, o.z + (TP[2] * c - TP[0] * n) * s]; }

@@ -7,7 +7,7 @@ export const SPAWN = { grave: 'restless graves', nest: 'smouldering nests', spir
 const SLAY = { boss: 'Put down the Barrow-Reeve.', stag: 'Slay the Cinder Stag.', wyrm: 'Slay the Prism Wyrm.', colossus: 'Topple the Glass Colossus.', choir: 'Silence the Wind-Choir.', archivist: 'Retire the Last Archivist.', oldoak: 'Fell the Oldest Tree.', leviathan: 'Turn back the Leviathan.', firstcounter: 'Stop the First Counter.' };
 const PL = { bones: 'Restless Bones', drowned: 'Night-Tide Drowned', rimebound: 'Rime-Bound', wolf: 'Ashwood Wolves', dawnfox: 'Dawn Foxes', firstfolk: 'of the First', tallymark: 'Loose Tallies', mossback: 'Mossbacks', bristler: 'Bristlebacks', spineback: 'Spinebacks', leaf: 'Whisperleaves', gharpy: 'Gale Harpies', misrew: 'Mis-Rewound' };
 export const plural = k => PL[k] || FOES[k].name + 's';
-const the = n => (/^(The|Old|Mother|First) /.test(n) ? n : 'the ' + n);
+const low = n => n.replace(/^The /, 'the '), the = n => (/^(The|Old|Mother|Grandfather|What) /.test(n) ? low(n) : 'the ' + n);   // names in the middle of a sentence
 // ---- what it says underneath. Three voices: business, unease, and the truth coming through
 const WHY = {
   duhrmarrow: [['The noise carries as far as the guild. It is bad for trade.', 'Take whatever is lying about. Do not copy out the names.', 'The ground rent on these mounds is ninety years behind.'], ['Some of those graves hold former clients. You are not to speak with them.', 'If one of them knows your name, the guild would like to hear of it.'], ['These accounts are closed. They are to stay closed.', 'If you meet somebody in there who says he was a wizard, he was.']],
@@ -42,15 +42,15 @@ export function makeContract(r, ctx, have) {
   const add = (w, kind, id, gold, text, o = {}) => { if (taken.has(id) || (kinds[kind] || 0) >= 2) return; C.push([w / (1 + (kinds[kind] || 0) * 2), { id, kind, gold: Math.round(gold / 5) * 5, kn: Math.round(gold * .26 / 5) * 5 + 5, text, ...o }]); };
   if (SLAY[R.boss]) add(2, 'boss', 'boss:' + R.boss, 150 * k, SLAY[R.boss], { reg, foe: R.boss });
   if (R.mid && SLAY[R.mid.boss]) add(1.4, 'boss', 'boss:' + R.mid.boss, 110 * k, SLAY[R.mid.boss], { reg, foe: R.mid.boss });
-  { const n = 2 + Math.floor(r() * (R.floors - 1)); add(1.6, 'floor', 'floor:' + reg, (36 + 16 * (n - 1)) * k, `Reach the ${NTH[n]} floor of ${R.name}.`, { reg, n }); }
+  { const n = 2 + Math.floor(r() * (R.floors - 1)); add(1.6, 'floor', 'floor:' + reg, (36 + 16 * (n - 1)) * k, `Reach the ${NTH[n]} floor of ${low(R.name)}.`, { reg, n }); }
   { const n = 4 + i; add(1.5, 'grave', 'grave:' + reg, 19 * n * k, `${R.spawner === 'lectern' ? 'Close' : 'Break'} ${n} ${SPAWN[R.spawner] || 'of the nests'} in one expedition.`, { reg, n }); }
   { const q = pickOf(r, R.named); add(1.8, 'named', 'named:' + q, 95 * k, `Kill ${the(FOES[q].name)}.`, { reg, foe: q }); }
   { const all = [...new Set(R.mix.flat().map(x => x[0]))], q = pickOf(r, all), xp = FOES[q].xp, n = Math.max(3, Math.min(30, Math.round((30 + 8 * i) / Math.max(1, xp * .8)))); add(1.8, 'foe', 'foe:' + q, 70 * k, `Kill ${n} ${plural(q)} in one expedition.`, { reg, foe: q, n }); }
   { const q = pickOf(r, runes), n = 45 + i * 10; add(2, 'rune', 'rune:' + q, 72 * Math.sqrt(top), `Kill ${n} foes with ${RUNES[q].name} spells in one expedition.`, { rune: q, n }); }
   if (combos) { const n = 30 + i * 10; add(1.1, 'mix', 'mix', 90 * Math.sqrt(top), `Kill ${n} foes with a combined spell in one expedition.`, { n }); }
-  add(1.4, 'nohit', 'nohit:' + reg, 62 * k, `Clear a sealed room in ${R.name} without being touched.`, { reg });
-  if (R.floors > 1) add(1, 'dry', 'dry:' + reg, 60 * k, `Clear a floor of ${R.name} without drinking a potion.`, { reg });
-  if (best >= 1) { add(1.5, 'tier', 'tier:' + reg, 170 * k * (1 + .25 * best), `Finish ${R.name} at depth ${best + 1}.`, { reg, n: best + 1 }); const w = 8 + 2 * i; add(1.4, 'horde', 'horde:' + reg, 13 * w * k, `Stand to wave ${w} of the horde in ${R.name}.`, { reg, n: w }); add(1.1, 'fast', 'fast:' + reg, 160 * k, `Finish ${R.name} within ${R.floors * 4} minutes.`, { reg, n: R.floors * 4 }); }
+  add(1.4, 'nohit', 'nohit:' + reg, 62 * k, `Clear a sealed room in ${low(R.name)} without being touched.`, { reg });
+  if (R.floors > 1) add(1, 'dry', 'dry:' + reg, 60 * k, `Clear a floor of ${low(R.name)} without drinking a potion.`, { reg });
+  if (best >= 1) { add(1.5, 'tier', 'tier:' + reg, 170 * k * (1 + .25 * best), `Finish ${low(R.name)} at depth ${best + 1}.`, { reg, n: best + 1 }); const w = 8 + 2 * i; add(1.4, 'horde', 'horde:' + reg, 13 * w * k, `Stand to wave ${w} of the horde in ${low(R.name)}.`, { reg, n: w }); add(1.1, 'fast', 'fast:' + reg, 160 * k, `Finish ${low(R.name)} within ${R.floors * 4} minutes.`, { reg, n: R.floors * 4 }); }
   if (company) { const q = pickOf(r, Object.keys(PARTNERS)), n = Math.min(R.floors, 2 + (i > 1 ? 1 : 0)); add(1.2, 'company', 'company:' + q, 85 * k, `Bring ${PARTNERS[q].name} home without ${{ mirelle: 'her' }[q] || 'him'} going down once, from the ${NTH[n]} floor or deeper.`, { who: q, n }); }
   { const n = Math.round((55 + 25 * i) * (1 + top * .55) / 10) * 10; add(1.2, 'coin', 'coin', n * .7, `Carry ${n} gold home in your purse.`, { n }); }
   { const n = 4 + i; add(1, 'chest', 'chest', 15 * n * Math.sqrt(top), `Open ${n} chests in one expedition.`, { n }); }

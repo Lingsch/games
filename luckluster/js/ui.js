@@ -4,6 +4,9 @@ import { specOf, feeOf, loanRate, pct, regionOpen, roadsFrom, beltSize, newWear,
 import { G, startRun, resumeRun, startOffers, takeStart, levelOffers, takeOffer, offerText, roman, defend, descend, startRecall, build, newBuild, selectAttack, manaCost, pressOn, usePotion } from './game.js';
 import * as RD from './render.js';
 import * as TN from './street.js';
+import { NET, host as openGate, join as knock, letter, reply, open as openLetter, bye, send } from './net.js';
+import { askOut, imReady, coopUI, alone, stay } from './coop.js';
+import { HK } from './game.js';
 import { setVolume, sfx } from './audio.js';
 
 const $ = id => document.getElementById(id);
@@ -28,7 +31,7 @@ export function showTitle() {
   const has = S.meta && S.char;
   setUI(`<div id="title" class="screen"><h1>Luckluster</h1><p>The Luckluster Clan will bring you back from the dead. They will also send you the bill.</p>
     <div class="row">${has ? `<button class="pri" id="tCont">${S.run ? 'Continue expedition' : 'Continue'}</button>` : ''}<button id="tNew" class="${has ? '' : 'pri'}">${has ? 'New wizard' : 'Join the guild'}</button></div>
-    <p class="dim" style="font-size:12px;margin-top:6px">Build 6.1 · <a href="../" style="color:var(--dim)">Rod's Games</a></p></div>`);
+    ${view.knock ? `<p style="color:var(--ink)">A friend is holding a gate open for you${S.run ? '. You will have to be home first.' : '.'}</p>` : ''}<p class="dim" style="font-size:12px;margin-top:6px">Build 6.2 · <a href="../" style="color:var(--dim)">Rod's Games</a></p></div>`);
   $('tNew').onclick = () => { if (has && !confirm('Start over with a new wizard? The guild forgets everything: knowledge, bank and records.')) return; wipe(); S.meta = newMeta(); fillContracts(); showCreator(false); };
   if (has) $('tCont').onclick = () => { if (S.run) setOut(S.run.region, S.run.regionName, () => beginRunView(true), extras()); else showGuild(); };
   if (has && S.run) RD.fetchFor(S.run.region, extras()).catch(() => {});
@@ -72,7 +75,7 @@ export function showGuild(tab, keep = true) {
   if (first) { TN.town(true, lockedMap()); TN.townTitle(false); TN.townGo(view.place || 'rewind', true); setUI(townHTML()); bindTown(); }
   else TN.town(true, lockedMap());
   TN.townGo(view.place); renderTop(); renderPlace(keep);
-  TN.townMood(S.meta.ending); if (S.meta.endPending && !S.meta.ending) endingScene();
+  TN.townMood(S.meta.ending); if (S.meta.endPending && !S.meta.ending) endingScene(); else if (view.knock) setTimeout(() => { if (view.screen === 'guild' && $('modal').classList.contains('hide')) askKnock(); }, 700);
   const nd = newDoors(); const nw = newWear(); nw.forEach(([k, i]) => toast('New in your wardrobe: ' + RD.LOOK[k === 'hat' ? 'hatNames' : 'cloakNames'][i] + '.', 'know'));
   if (nd.length || nw.length) { nd.forEach(t => toast(t, 'know')); save(); TN.town(true, lockedMap()); renderTop(); }
 }
@@ -178,6 +181,7 @@ function tabGo() {
   h += `<div class="card"><h3>Your wizard</h3>${b ? `<div class="dim">Carries a developed build into the field: ${buildLine(b)}</div>` : `<div class="dim">Freshly rewound. The guild will apply its mark and you will choose your runes at the start.</div>`}
     ${placeOpen('hire') ? `<div class="row" style="margin-top:8px;flex-wrap:nowrap">${partner ? face('p_' + partner) : ''}<div class="dim">${partner ? `${PARTNERS[partner].name} goes with you, for ${Math.round(PARTNERS[partner].share * 100)} in the hundred of what you carry home.` : 'You go alone.'} Company is arranged at the Debtors' Yard.</div></div>` : ''}
     ${placeOpen('apoth') ? potionRow() : ''}
+    <div class="row" style="margin-top:10px;flex-wrap:nowrap">${NET.on ? `<div style="flex:1"><b class="good">${esc(NET.f ? NET.f.name : 'A friend')}</b> <span class="dim">${NET.f && NET.f.out ? 'is still out there. Wait for them, or part ways and go alone.' : 'is at the gate with you' + (NET.host ? '. Choose a land.' : ', and is choosing where to go.')}</span></div><button id="coBye">Part ways</button>` : `<div class="dim" style="flex:1">Two can go out together. Each keeps their own loot, pays their own fee and dies their own death.</div><button id="coOpen">With a friend</button>`}</div>
     ${m.contracts.length ? `<div class="dim" style="margin-top:8px">Under contract: ${m.contracts.map(ct => specOf(ct).text).join(' ')}</div>` : ''}
     <div class="dim" style="margin-top:8px">Everything you carry home is charged: ${feesLine()}</div></div>`;
   $('gBody').innerHTML = h;
@@ -190,9 +194,35 @@ function tabGo() {
   on('[data-reg]', 'click', e => { const k = e.currentTarget.dataset.reg; if (!regionOpen(k)) { toast(NEED_SAY[k] || 'There is no road there yet.'); return; } sfx('ui'); view.reg = k; again(); }, ui);
   bindPotions();
   $('gMenu').onclick = showTitle;
-  $('gGo').onclick = () => { if (!can) return; setOut(reg, R.name, () => { m.gold -= cost; startRun(reg, tier, hordeOn, partner); beginRunView(false); }, extras(hordeOn, partner)); };
+  if ($('coOpen')) $('coOpen').onclick = coopModal; if ($('coBye')) $('coBye').onclick = () => { bye(); alone(); RD.setFriend(null); again(); }; if (NET.on && (!NET.host || (NET.f && NET.f.out))) { $('gGo').disabled = true; $('gGo').textContent = 'Waiting for ' + (NET.f ? NET.f.name : 'your friend'); }
+  $('gGo').onclick = () => { if (!can) return; if (NET.on) { if (!NET.host || (NET.f && NET.f.out)) return; m.gold -= cost; view.paid = cost; save(); askOut(reg, tier, hordeOn); goTogether(NET.go); return; } setOut(reg, R.name, () => { m.gold -= cost; startRun(reg, tier, hordeOn, partner); beginRunView(false); }, extras(hordeOn, partner)); };
   RD.fetchFor(reg, extras(hordeOn, partner)).catch(() => {});   // have the land ready before you ask for it
 }
+// ---- going out with a friend
+function goTogether(g) { const R = REGIONS[g.region]; veilOn(R.name, `Waiting for ${esc(NET.f ? NET.f.name : 'your friend')}.`); Promise.all([RD.fetchFor(g.region, extras(g.horde, null)), RD.setFriend(NET.f && NET.f.look)]).then(() => { if (NET.go === g) imReady(); }).catch(() => { if (NET.go !== g) return; stay(); notGoing('That land would not load. Check your connection and try again.'); }); }
+// the trip is off: the veil comes down and whoever paid gets it back. The two of you are still at the gate
+function notGoing(say) { veilOff(); if (view.paid) { S.meta.gold += view.paid; view.paid = 0; save(); } if (say) toast(say); if (view.screen === 'guild') showGuild(); }
+let veilEl = null; const veilOn = (h, t) => { veilOff(); veilEl = document.createElement('div'); veilEl.id = 'veil'; veilEl.innerHTML = `<h2>${esc(h)}</h2><div class="dim">${t}</div><button id="vStop">Never mind</button>`; document.body.appendChild(veilEl); $('vStop').onclick = () => { stay(); notGoing(); }; }, veilOff = () => { if (veilEl) veilEl.remove(); veilEl = null; };
+coopUI({ start(g) { veilOff(); closeModal(); view.fare = view.paid || 0; view.paid = 0; startRun(g.region, g.tier, g.horde, null, g.seed); beginRunView(false); toast(`You go out with ${NET.f ? NET.f.name : 'your friend'}.`); }, asked(g) { if (view.screen !== 'guild' || !$('tTop')) { stay(1); return; } closeModal(); goTogether(g); }, stopped(t) { notGoing(t); }, undo(t) { G.on = false; G.pause = 0; S.run = null; closeModal(); if (view.fare) { S.meta.gold += view.fare; view.fare = 0; } save(); showGuild('gate'); toast(t); }, back(n) { if (view.screen === 'guild' && $('tTop')) { toast(`${n} is back at the gate.`); showGuild(); } },
+  met() { closeModal(); sfx('level'); toast(`${NET.f.name} is at the gate.`); if (view.screen === 'guild') showGuild('gate'); }, left() { notGoing(); RD.setFriend(null); if (view.screen === 'guild' && $('tTop')) { toast('Your friend has gone.'); showGuild(); } }, state(s, t) { if (view.coop) coopModal(); else if (t && s === 'off') toast(t); },
+  load(region, go) { G.pause = 1; setOut(region, REGIONS[region].name, () => { G.pause = 0; go(); }, extras()).then(() => { G.pause = 0; }); }, press(to) { if ((G.stair && G.stair.next || []).includes(to)) { G.pause = 1; setOut(to, REGIONS[to].name, () => { G.pause = 0; pressOn(to); }, extras()).then(() => { G.pause = 0; }); } } });
+async function coopModal() { view.coop = 1; const s = NET.state, shut = () => { view.coop = 0; closeModal(); }, box = (b, f) => openModal(`<div class="box plate"><div class="hd"><h2>With a friend</h2></div><div class="bd">${b}</div><div class="ft">${f}<button id="cX">Close</button></div></div>`);
+  if (NET.on) { shut(); return showGuild('gate'); }
+  if (s === 'opening' || s === 'waiting' || (s === 'joining' && NET.host && NET.code)) box(`<p>Your gate is open. Give your friend these letters:</p><div class="code">${NET.code}</div><p class="dim">${s === 'opening' ? 'Asking the meeting service.' : s === 'joining' ? 'Somebody is coming in.' : 'They choose "With a friend" at their own gate and type the letters. Or send them a link that knocks for them. The gate stays open if you leave the page for a minute.'}</p>${s === 'joining' ? '' : `<div class="row"><button class="pri" id="cSh">${navigator.share ? 'Send the link' : 'Copy the link'}</button></div>`}`, '');
+  else if (s === 'joining') box(`<p>Knocking at <b>${NET.code}</b>.</p>${NET.say ? `<p class="dim">${NET.say}</p>` : ''}`, '');
+  else box(`${NET.say ? `<p class="bad">${NET.say}</p>` : ''}<p>One of you opens a gate and reads out the letters. The other types them.</p><div class="row"><button class="pri" id="cOpen">Open my gate</button></div><div class="lab">Or go to theirs</div><div class="row" style="flex-wrap:nowrap"><input id="cCode" maxlength="5" placeholder="Five letters" autocapitalize="characters" autocomplete="off"><button class="pri" id="cGo2">Knock</button></div>
+    <div class="lab">If the letters do not work</div><div class="dim">Send each other two long messages instead. That does without the meeting service.</div><div class="row" style="margin-top:6px"><button id="cL1">Write a letter</button><button id="cL2">I was sent one</button></div>`, '');
+  $('cX').onclick = () => { shut(); if (NET.state !== 'off' && !NET.on) bye(); };
+  if ($('cSh')) $('cSh').onclick = () => { const url = location.origin + location.pathname + '?gate=' + NET.code, text = `Meet me at the gate in Luckluster. The letters are ${NET.code}.`, copied = () => { $('cSh') && ($('cSh').textContent = 'Copied'); }; if (navigator.share) navigator.share({ title: 'Luckluster', text, url }).catch(() => {}); else if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + url).then(copied).catch(() => {}); };
+  if ($('cOpen')) $('cOpen').onclick = () => { openGate(); }; if ($('cGo2')) $('cGo2').onclick = () => { const c = $('cCode').value.trim(); if (c.length === 5) knock(c); };
+  if ($('cL1')) $('cL1').onclick = async () => { view.coop = 0; const t = await letter(); view.coop = 0; letterBox('Send this to your friend. When they send one back, paste it here.', t, async v => openLetter(v)); };
+  if ($('cL2')) $('cL2').onclick = () => { view.coop = 0; letterBox('Paste the letter your friend sent you.', '', async v => { const t = await reply(v); letterBox('Now send this back to them, and wait.', t, null); }); }; }
+// someone followed a friend's link: ?gate=ABCDE. It waits until they have a wizard and are standing in the guild
+{ const q = new URLSearchParams(location.search), c = (q.get('gate') || '').toUpperCase().replace(/[^A-Z]/g, ''); if (c.length === 5) { view.knock = c; q.delete('gate'); const rest = q.toString(); try { history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '')); } catch (e) {} } }
+function askKnock() { const c = view.knock; view.knock = null; if (!c || NET.on) return; openModal(`<div class="box plate"><div class="hd"><h2>With a friend</h2></div><div class="bd"><p>A friend is holding a gate open for you. The letters are <b>${c}</b>.</p></div><div class="ft"><button id="kNo">Not now</button><button class="pri" id="kGo">Knock</button></div></div>`); $('kNo').onclick = closeModal; $('kGo').onclick = () => { showGuild('gate'); view.coop = 1; knock(c); }; }
+function letterBox(say, text, use) { openModal(`<div class="box plate"><div class="hd"><h2>By letter</h2></div><div class="bd"><p>${say}</p>${text ? `<textarea readonly id="lT">${text}</textarea><div class="row"><button class="pri" id="lC">Copy</button></div>` : ''}${use ? `<textarea id="lI" placeholder="Paste the letter here"></textarea>` : ''}</div><div class="ft"><button id="lX">Close</button>${use ? '<button class="pri" id="lU">Use it</button>' : ''}</div></div>`);
+  $('lX').onclick = () => { closeModal(); if (!NET.on) bye(); }; if ($('lC')) $('lC').onclick = () => { const done = () => { $('lC').textContent = 'Copied'; }; navigator.clipboard ? navigator.clipboard.writeText(text).then(done).catch(() => { $('lT').select(); document.execCommand('copy'); done(); }) : ($('lT').select(), document.execCommand('copy'), done()); };
+  if ($('lU')) $('lU').onclick = async () => { try { await use($('lI').value); } catch (e) { toast('That letter does not read right. Copy the whole of it.'); } }; }
 const NEED_SAY = { brannoch: 'The road goes through Duhrmarrow.', glasmuir: 'The road goes through Duhrmarrow.', vhalkenn: 'The mountain road starts beyond Brannoch, or beyond Glasmuir.', teskaroth: 'The old road starts beyond Brannoch, or beyond Glasmuir.', aurmouth: 'The guild says there is nothing there. You would have to have seen both Vhalkenn and Teskaroth to know better.', tally: 'It is further back than the valley, and further back than the shore. You would have to have been to both.' };
 function tabHire() { const m = S.meta;
   let h = `<div class="card"><div class="dim">"They owe us. Soon you will owe them. It all comes back here in the end." A hired wizard fights beside you and takes a share of everything you carry home. If they go down, the guild rewinds them and their share goes up by five in the hundred each time.</div></div>`;
@@ -327,8 +357,9 @@ function settingsModal() { openModal(`<div class="box plate"><div class="hd"><h2
 // Every land's figures come in their own files. They are fetched while you look at the map; if they are not all here yet, this waits for them.
 const extras = (horde = S.run && S.run.horde, partner = S.run && S.run.partner) => [...(horde || partner ? ['p'] : []), ...(S.char && S.char.equip.familiar ? ['fam'] : [])];
 let setting = 0;
-export async function setOut(region, name, go, extra = []) { if (setting) return; const need = !RD.readyFor(region, extra); let v = null; if (need) { setting = 1; v = document.createElement('div'); v.id = 'veil'; v.innerHTML = `<h2>${esc(name || '')}</h2><div class="dim">${OLD_LANDS.includes(region) ? 'There is no road. There is only further back.' : ROAD[(Math.random() * ROAD.length) | 0]}</div><div class="bar"><i></i></div>`; document.body.appendChild(v); }
-  try { await RD.fetchFor(region, extra, k => { if (v) v.querySelector('i').style.width = Math.round(k * 100) + '%'; }); if (v) await new Promise(r => setTimeout(r, 30)); go(); } catch (e) { console.warn(e); toast('The road to ' + (name || 'there') + ' is not answering. Check your connection and try again.'); } finally { setting = 0; if (v) { v.classList.add('out'); setTimeout(() => v.remove(), 450); } } }
+// (`tell` lets a friend's machine know that you are only loading)
+export async function setOut(region, name, go, extra = []) { if (setting) return; const need = !RD.readyFor(region, extra); let v = null; const tell = HK.on ? setInterval(() => send({ k: 'still' }), 1500) : 0; if (need) { setting = 1; v = document.createElement('div'); v.id = 'veil'; v.innerHTML = `<h2>${esc(name || '')}</h2><div class="dim">${OLD_LANDS.includes(region) ? 'There is no road. There is only further back.' : ROAD[(Math.random() * ROAD.length) | 0]}</div><div class="bar"><i></i></div>`; document.body.appendChild(v); }
+  try { await RD.fetchFor(region, extra, k => { if (v) v.querySelector('i').style.width = Math.round(k * 100) + '%'; }); if (v) await new Promise(r => setTimeout(r, 30)); go(); } catch (e) { console.warn(e); toast('The road to ' + (name || 'there') + ' is not answering. Check your connection and try again.'); } finally { setting = 0; clearInterval(tell); if (v) { v.classList.add('out'); setTimeout(() => v.remove(), 450); } } }
 const ROAD = ['The guild is writing down what you are carrying.', 'The guild is setting its mark.', 'The guild wishes you a profitable journey.', 'The gate is being opened. Slowly. It is on the clock.', 'Your name is being entered in the ledger.'];
 export function beginRunView(resume) {
   view.screen = 'run'; setUI(''); closeModal(); TN.leave(); RD.menu(false); RD.setHero(wearing()); $('hud').classList.remove('hide');
@@ -385,7 +416,7 @@ export function pauseModal(tab = 'main') {
   const close = () => { closeModal(); G.pause = 0; view.sel = null; };
   if (tab === 'main') { $('pRes').onclick = close; $('pBag').onclick = () => pauseModal('bag'); $('pBuild').onclick = () => pauseModal('build'); if ($('pJobs')) $('pJobs').onclick = () => pauseModal('jobs');
     bindVolume(modal); $('pRec').onclick = () => { close(); startRecall(); }; $('pAim').onclick = () => { S.settings.autoAim = !S.settings.autoAim; save(); pauseModal(); };
-    $('pQuit').onclick = () => { save(); close(); G.on = false; showTitle(); }; }
+    $('pQuit').onclick = () => { if (NET.on) { bye(); alone(); RD.setFriend(null); } save(); close(); G.on = false; showTitle(); }; }
   else { $('pBack').onclick = () => { view.sel = null; pauseModal(); };
     on('[data-item]', 'click', e => { view.sel = +e.currentTarget.dataset.item; pauseModal('bag'); }, modal);
     if (sel) { $('pUnf').onclick = () => { const [k, v] = Object.entries(sel.aff).sort((a, b) => b[1] - a[1])[0] || []; if (k) run.buffs[k] = (run.buffs[k] || 0) + v * 1.5; run.bag.splice(run.bag.indexOf(sel), 1); G.st = stats(); view.sel = null; save(); pauseModal('bag'); };
@@ -449,6 +480,7 @@ export function tickHud() {
   tickNums();
   if (view.screen !== 'run' || !G.P || !S.run) return; const P = G.P, st = G.st, c = S.char, run = S.run;
   const set = (id, k, v) => { if (hud[id + k] !== v) { hud[id + k] = v; const el = $(id); if (k === 'w') el.style.width = v; else if (k === 't') el.textContent = v; else if (k === 'h') el.classList.toggle('hide', v); } };
+  { const f = HK.on && HK.f; set('pal', 'h', !f); if (f) { set('palN', 't', f.name); set('palB', 'w', Math.round(f.hp * 100) + '%'); } }
   set('hName', 't', c.name); set('hLvl', 't', 'Level ' + c.level);
   set('hpB', 'w', (P.hp / st.hp * 100).toFixed(1) + '%'); set('hpT', 't', Math.ceil(P.hp) + ' / ' + st.hp);
   set('mpB', 'w', (P.mana / st.mana * 100).toFixed(1) + '%'); set('mpT', 't', Math.floor(P.mana) + ' / ' + st.mana);
@@ -459,7 +491,7 @@ export function tickHud() {
   const boss = G.boss && !G.boss.dead ? G.boss : G.foes.find(e => e.named && !e.dead && e.rise <= 0);
   set('bossBar', 'h', !boss); if (boss) { set('bossN', 't', FOES[boss.type].name); set('bossB', 'w', (boss.hp / boss.max * 100).toFixed(1) + '%'); }
   set('stairB', 'h', !G.onStair); if (G.onStair) set('stairB', 't', G.stair.home ? 'Go home' : 'Descend');
-  const roads = G.onStair && G.stair.home ? G.stair.next || [] : []; set('pressB', 'h', !roads.length); if (roads.length) set('pressB', 't', roads.length === 1 ? 'Press on to ' + REGIONS[roads[0]].name : 'Press on');
+  const roads = G.onStair && G.stair.home ? G.stair.next || [] : []; set('pressB', 'h', !roads.length); if (roads.length) set('pressB', 't', roads.length === 1 ? 'Press on to ' + REGIONS[roads[0]].name.replace(/^The /, 'the ') : 'Press on');
   const pt = S.char.potions || {}; set('potHp', 't', pt.hp || 0); set('potMp', 't', pt.mp || 0);
   set('recallBar', 'h', !P.recall); if (P.recall) set('recB', 'w', ((2.5 - P.recall) / 2.5 * 100).toFixed(0) + '%');
   const b = build(); if (b) { const db = document.querySelectorAll('#defs .db b'); b.def.forEach((id, i) => { const cd = P.cds[id] || 0, mx = (P.cdMax || {})[id] || 1; if (db[i]) db[i].style.setProperty('--p', (cd / mx * 100).toFixed(0) + '%'); });
@@ -478,6 +510,7 @@ function drawMini() {
     if ((r.type === 'trap' || r.type === 'elite') && !r.cleared) { g.strokeStyle = '#b48cff'; g.strokeRect(ox + r.x0 * k, oy + r.z0 * k, (r.x1 - r.x0) * k, (r.z1 - r.z0) * k); } }
   for (const c of G.chests) { const r = m.rooms[c.room]; if (c.open || !r || !r.seen) continue; g.fillStyle = '#ffcf3a'; g.fillRect(ox + c.x * k - 2, oy + c.z * k - 2, 4, 4); }
   if (G.stair) { const r = m.rooms.find(r => Math.abs(r.cx - G.stair.x) < 1 && Math.abs(r.cz - G.stair.z) < 1); if (r && r.seen) { g.fillStyle = G.stair.home ? '#ffd34d' : '#8affe0'; g.beginPath(); g.arc(ox + G.stair.x * k, oy + G.stair.z * k, 3.5, 0, 7); g.fill(); } }
+  if (HK.on && HK.f && HK.f.seen) { g.fillStyle = '#8affc8'; g.beginPath(); g.arc(ox + HK.f.x * k, oy + HK.f.z * k, 3, 0, 7); g.fill(); }
   if (G.P) { g.fillStyle = '#fff'; g.beginPath(); g.arc(ox + G.P.x * k, oy + G.P.z * k, 3, 0, 7); g.fill(); }
 }
 export function tickToasts() {
