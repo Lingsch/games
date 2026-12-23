@@ -1,0 +1,2 @@
+import { city } from './lib.mjs';
+export default async T => { const { js, shot, wait } = T; await city(T, 'c18', 'Byzantion'); await js(() => { app.setSpeed(1); app.hud.panel(null); document.querySelector('#hint')?.remove(); const c = app.G.L.start; app.view.tx = c.x + 1; app.view.ty = c.y + 3; app.view.zoom = 19; app.G.show('races'); }); await wait(6000); await js(() => { for (const s of ['#top', '#bar', '#feed', '#hint']) { const e = document.querySelector(s); if (e) e.style.display = 'none'; } }); await wait(400); await shot('cn_look'); };
