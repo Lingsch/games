@@ -1,0 +1,6 @@
+import { city } from './lib.mjs'; import { fresh } from './lk.mjs';
+export default async T => { const { js, shot, wait } = T, only = process.env.O || 'abcd', n = process.env.N || 'p';
+  if (only.includes('a')) { await fresh(T, 'eliz', 'london', 'plum quill'); await js(() => { app.setSpeed(0); app.view.zoom = 16; }); await wait(1200); await shot('edn_new_' + n); await js(() => { app.view.zoom = app.view.maxZoom; app.view.tx = app.G.n * .5; app.view.ty = app.G.n * .5; }); await wait(1200); await shot('edn_far_' + n); }
+  if (only.includes('b')) { await city(T, 'e7', 'London'); await js(() => { app.setSpeed(1); app.hud.panel(null); const c = app.G.L.start; app.view.tx = c.x; app.view.ty = c.y; app.view.zoom = 15; }); await wait(3500); await shot('edn_7_' + n); }
+  if (only.includes('c')) { await city(T, 'e27', 'London'); await js(() => { app.setSpeed(1); app.hud.panel(null); const c = app.G.L.start; app.view.tx = c.x; app.view.ty = c.y; app.view.zoom = 20; }); await wait(4500); await shot('edn_24_' + n); await js(() => { app.view.zoom = 34; }); await wait(1500); await shot('edn_24far_' + n); await js(() => { const b = app.G.S.b.find(b => b.k === 'quay'); app.view.zoom = 11; app.view.tx = b.x; app.view.ty = b.y; }); await wait(1500); await shot('edn_24wheel_' + n); }
+};
