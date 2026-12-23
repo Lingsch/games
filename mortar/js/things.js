@@ -1,5 +1,5 @@
 // What comes out of the gacha: things for beauty, rare buildings, looks, gifted people. rar: 1 ordinary, 2 fine, 3 finest.
-import { THINGS as SUMER } from './ages/sumer-things.js';
+import { THINGS as SUMER } from './ages/sumer-things.js'; import { THINGS as ROME } from './ages/rome-things.js';
 const D = (n, rar, dec, d, o = {}) => ({ n, rar, dec, r: rar + 2.5, cat: 'beauty', t: .2, cost: { wood: [2, 4, 8][rar - 1] }, m: [4, 10, 24][rar - 1], mv: 1, coll: 'decor', d, ...o }), S = (n, rar, d, o) => ({ n, rar, cat: 'beauty', once: 1, coll: 'special', d, t: 1, ...o }), P = (n, rar, d, fx) => ({ n, rar, d, fx });
 export const FX = {
   b: {
@@ -14,5 +14,5 @@ export const FX = {
 export const RAR = ['', 'Ordinary', 'Fine', 'Finest'];
 // every age brings its own. age says where a thing belongs
 const put = (age, T) => { for (const d of ['b', 'looks', 'gifted']) for (const k in T[d]) { if (T !== FX && FX[d][k]) throw new Error('two things are called ' + k); FX[d][k] = T[d][k]; T[d][k].age = age; } };
-put('caves', FX); put('sumer', SUMER);
+put('caves', FX); put('sumer', SUMER); put('rome', ROME);
 export const ageOf = (d, k) => (d === 'looks' ? FX.looks : d === 'gifted' ? FX.gifted : FX.b)[k].age;

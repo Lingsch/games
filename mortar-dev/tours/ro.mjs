@@ -1,0 +1,2 @@
+import { city } from './lib.mjs';
+export default async T => { for (const [f, z] of [['r8', 20], ['r18', 26]]) { await city(T, f, 'Roma'); await T.js(z => { app.hud.panel(null); app.setSpeed(1); app.view.zoom = z; const c = app.G.L.start; app.view.tx = c.x; app.view.ty = c.y; }, z); await T.wait(3000); await T.shot('ro_' + f); await T.js(() => { app.view.zoom = 11; }); await T.wait(900); await T.shot('ro_' + f + '_z'); } };

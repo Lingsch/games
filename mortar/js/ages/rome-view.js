@@ -6,12 +6,15 @@ const lookOf = G => G.S.look || G.place.look || '', dry = (G, b, d) => (d.tank |
 export function key(G, b) {
   const d = G.def(b), m = d.model || b.k; if (b.k === 'field') return ['field', stage(G, b)]; if (b.k === 'home') return ['home', b.lv ? b.lv * 10 + G.floors(b) : 0, lookOf(G) + '~' + b.id % 3]; if (d.dec || d.coll) return null; const q = dry(G, b, d); if (d.stages) { const s = b.stage + (b.done >= 1 ? 1 : 0); return [m, s, s > 3 && q ? q : null]; } return [m, b.k === 'shrine' ? b.god || 0 : b.k === 'prayer' ? b.faith || 0 : 0, (lookOf(G) + q) || null];
 }
+// how a level of home is written in a model's name, when no one house is meant
+export const homeLv = lv => lv ? lv * 10 + 4 : 0;
 export const showing = (G, b) => { const l = G.S.last; if (!l || !(l.u > G.S.t)) return false; if (b.k === l.at) return l.at !== 'arena' || G.S.works.colosseum !== 'done'; return b.k === 'colosseum' && l.at === 'arena' && G.S.works.colosseum === 'done'; };
 export const sig = (G, b) => b.k === 'field' ? stage(G, b) : (b.fl || 0) + ',' + (b.god || 0) + ',' + (b.faith || 0) + ',' + G.lvl[b.y * G.n + b.x] + (b.on ? 'w' : '') + (showing(G, b) ? 's' + G.S.last.id : '');
 export const worn = (G, b) => { if (b.k !== 'home') return null; const t = 1 + (b.id * 37 % 11 - 5) * .010, u = 1 + (b.id * 53 % 7 - 3) * .007; return [t, t, t * u]; };
 export const extra = (G, b) => { if (b.done < 1) return null; if (showing(G, b)) return [['c_' + b.k, G.S.last.id === 'beasts' ? 1 : 0]]; return null; };
 // which ship calls at the harbor. None in winter
 export const ship = G => G.season === 3 ? null : G.S.sea?.length || G.sent() ? 'grain' : 'barge';
+export const fixed = G => G.springs.map((s, i) => ['spring', s.x + .5, s.y + .5, i * 1.7]);
 // ---- the water works, square by square: [model, height, turn, lift, look]
 export function tile(G, i) {
   const n = G.n, x = i % n, y = i / n | 0, l = []; if (G.arc[i]) {

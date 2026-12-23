@@ -1,0 +1,7 @@
+import { city } from './lib.mjs';
+export default async T => { const { js, shot, wait, p } = T; await city(T, 'r18', 'Roma'); await js(() => { app.setSpeed(0); app.hud.panel(null); }); const quit = () => js(() => { app.job?.quit?.(); document.querySelectorAll('.modal').forEach(m => m.shut?.()); });
+  const W = await js(() => innerWidth), H = await js(() => innerHeight), n = process.env.N || 'p';
+  await js(() => app.play('chariot')); await wait(1200); await shot('rj_c0_' + n); await wait(1800); await js(() => { const j = app.job.job; j.down(); }); await wait(1500); await shot('rj_c1_' + n); await js(() => app.job.job.up()); await wait(1500); await shot('rj_c2_' + n); await quit(); await wait(300);
+  await js(() => app.play('arch')); await wait(900); await shot('rj_a0_' + n); for (let i = 0; i < 5; i++) { await wait(700); await js(() => app.job.job.down()); } await wait(500); await shot('rj_a1_' + n); await quit(); await wait(300);
+  await js(() => app.play('mosaic')); await wait(700); await shot('rj_m0_' + n); await quit(); await wait(300);
+  await js(() => app.play('judge')); await wait(700); await shot('rj_j0_' + n); await js(() => { document.querySelectorAll('#job .lawb')[0].click(); }); await wait(200); await js(() => { document.querySelectorAll('#job .lawb')[1].click(); }); await wait(300); await shot('rj_j1_' + n); await js(() => { document.querySelector('#job .btns button').click(); }); await wait(600); await shot('rj_j2_' + n); await quit(); };
