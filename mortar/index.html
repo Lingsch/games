@@ -12,9 +12,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=1.1">
+<link rel="stylesheet" href="style.css?v=1.2">
 <!-- modules: written by mortar-dev/stamp.mjs, so that an update never mixes new files with ones the browser kept -->
-<script type="importmap">{"imports":{"./js/ages/caves-art.js":"./js/ages/caves-art.js?v=1.1","./js/ages/caves.js":"./js/ages/caves.js?v=1.1","./js/hud.js":"./js/hud.js?v=1.1","./js/icons.js":"./js/icons.js?v=1.1","./js/jobs.js":"./js/jobs.js?v=1.1","./js/kit.js":"./js/kit.js?v=1.1","./js/land.js":"./js/land.js?v=1.1","./js/main.js":"./js/main.js?v=1.1","./js/meta.js":"./js/meta.js?v=1.1","./js/screens.js":"./js/screens.js?v=1.1","./js/sim.js":"./js/sim.js?v=1.1","./js/sound.js":"./js/sound.js?v=1.1","./js/things.js":"./js/things.js?v=1.1","./js/three.js":"./js/three.js?v=1.1","./js/town.js":"./js/town.js?v=1.1","./js/ui.js":"./js/ui.js?v=1.1","./js/util.js":"./js/util.js?v=1.1","./js/ver.js":"./js/ver.js?v=1.1","./js/view.js":"./js/view.js?v=1.1"}}</script>
+<script type="importmap">{"imports":{"./js/ages/caves-art.js":"./js/ages/caves-art.js?v=1.2","./js/ages/caves.js":"./js/ages/caves.js?v=1.2","./js/ages/sumer-art.js":"./js/ages/sumer-art.js?v=1.2","./js/ages/sumer-game.js":"./js/ages/sumer-game.js?v=1.2","./js/ages/sumer.js":"./js/ages/sumer.js?v=1.2","./js/hud.js":"./js/hud.js?v=1.2","./js/icons.js":"./js/icons.js?v=1.2","./js/jobs.js":"./js/jobs.js?v=1.2","./js/kit.js":"./js/kit.js?v=1.2","./js/land.js":"./js/land.js?v=1.2","./js/main.js":"./js/main.js?v=1.2","./js/meta.js":"./js/meta.js?v=1.2","./js/screens.js":"./js/screens.js?v=1.2","./js/sim.js":"./js/sim.js?v=1.2","./js/sound.js":"./js/sound.js?v=1.2","./js/things.js":"./js/things.js?v=1.2","./js/three.js":"./js/three.js?v=1.2","./js/town.js":"./js/town.js?v=1.2","./js/ui.js":"./js/ui.js?v=1.2","./js/util.js":"./js/util.js?v=1.2","./js/ver.js":"./js/ver.js?v=1.2","./js/view.js":"./js/view.js?v=1.2"}}</script>
 </head><body>
 <canvas id="c" tabindex="-1" aria-label="The land"></canvas>
 <div id="ui"></div>
@@ -25,6 +25,6 @@ function bootSay(title, small, bad) { var b = document.getElementById('boot'); i
 var bootSlow = setTimeout(function () { bootSay('', 'Still loading. A weak connection can take a minute.'); }, 15000);
 </script>
 <script src="../sync.js"></script>
-<script type="module" src="js/main.js?v=1.1" onerror="clearTimeout(bootSlow); bootSay('Time and Mortar did not load', 'Part of the game did not arrive. Check the connection, then try again.', true)"></script>
+<script type="module" src="js/main.js?v=1.2" onerror="clearTimeout(bootSlow); bootSay('Time and Mortar did not load', 'Part of the game did not arrive. Check the connection, then try again.', true)"></script>
 <noscript>Time and Mortar needs JavaScript to run.</noscript>
 </body></html>
