@@ -31,13 +31,17 @@ export const streetReady = () => RD.readyPacks(['c', 't', 'fx', 's0']);
 export const fetchStreet = () => RD.wantPacks(['c', 't', 'fx', 's0']);
 
 // ---- the night above it: a deep sky with stars, a moon behind thin cloud
-const SKY = `uniform float uT; varying vec2 vUv; float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); } float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
+const SKY = `uniform float uT; uniform float uDawn; varying vec2 vUv; float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); } float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
 void main(){ vec2 p = vUv * vec2(8., 2.6); float y = vUv.y; vec3 c = mix(vec3(.060, .050, .115), vec3(.008, .012, .034), smoothstep(.12, .75, y)); c = mix(vec3(.16, .085, .10), c, smoothstep(.02, .34, y));
   vec2 g = p * 26., id = floor(g), f = fract(g) - .5; float s = h(id); c += step(.955, s) * exp(-dot(f, f) * 60.) * (.55 + .45 * sin(uT * (1. + s * 3.) + s * 90.)) * smoothstep(.2, .5, y) * vec3(.9, .95, 1.2);
   vec2 m = p - vec2(4.95, 1.72); float d = length(m); float cr = n(m * 11.) * .5 + n(m * 26.) * .3; c = mix(c, vec3(.92, .90, .80) * (.74 + .3 * cr), smoothstep(.205, .198, d)); c += vec3(.34, .34, .46) * exp(-d * 3.2) * .55;
-  float cl = n(p * vec2(1.1, 3.) + vec2(uT * .012, 0.)) * .6 + n(p * vec2(2.7, 7.) - vec2(uT * .018, 0.)) * .4; cl = smoothstep(.46, .82, cl) * smoothstep(.1, .5, y); c = mix(c, vec3(.085, .085, .15) + vec3(.20, .19, .24) * exp(-d * 2.2), cl * .62); gl_FragColor = vec4(c, 1.); }`;
+  float cl = n(p * vec2(1.1, 3.) + vec2(uT * .012, 0.)) * .6 + n(p * vec2(2.7, 7.) - vec2(uT * .018, 0.)) * .4; cl = smoothstep(.46, .82, cl) * smoothstep(.1, .5, y); c = mix(c, vec3(.085, .085, .15) + vec3(.20, .19, .24) * exp(-d * 2.2), cl * .62);
+  // the first morning, once the mark is broken: gold low down, rose above it, the last stars going out
+  if (uDawn > .001) { float hz = .19, up = max(0., y - hz); vec3 a = mix(vec3(1., .60, .30), vec3(.86, .46, .46), smoothstep(0., .13, up)); a = mix(a, vec3(.40, .36, .60), smoothstep(.08, .34, up)); a = mix(a, vec3(.17, .24, .46), smoothstep(.28, .62, up)); a += vec3(1., .62, .28) * exp(-length((vUv - vec2(.53, hz)) * vec2(7., 9.)) * 1.5) * .9;
+    float c2 = n(p * vec2(1.3, 5.) + vec2(uT * .010, 3.)) * .6 + n(p * vec2(3.1, 12.) - vec2(uT * .014, 0.)) * .4; a = mix(a, mix(vec3(1., .70, .52), vec3(.92, .62, .68), smoothstep(0., .3, up)), smoothstep(.50, .80, c2) * smoothstep(.02, .10, up) * (1. - smoothstep(.35, .6, up)) * .75); a += step(.985, s) * exp(-dot(f, f) * 60.) * smoothstep(.45, .7, y) * .5; c = mix(c, pow(a, vec3(1.9)) * 1.05, uDawn); }
+  gl_FragColor = vec4(c, 1.); }`;
 function build() { TW.built = true;
-  const sky = new THREE.Mesh(new THREE.PlaneGeometry(260, 84), new THREE.ShaderMaterial({ uniforms: { uT: R.time }, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: SKY, depthWrite: false, fog: false })); sky.position.set(0, 26, -74); sky.renderOrder = -10; TW.sky = sky;
+  const sky = new THREE.Mesh(new THREE.PlaneGeometry(260, 84), new THREE.ShaderMaterial({ uniforms: { uT: R.time, uDawn: { value: 0 } }, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: SKY, depthWrite: false, fog: false })); sky.position.set(0, 26, -74); sky.renderOrder = -10; TW.sky = sky;
   // cobbles, with the flagged walk under the houses
   const n = 32, M = new Uint8Array(2 * n * 2 * 4); for (let j = 0; j < n * 2; j++) for (let i = 0; i < 2; i++) { const o = (j * 2 + i) * 4, z = j / 2; M[o] = 255; M[o + 1] = z < 2.4 ? 255 : 0; M[o + 2] = z >= 2 && z < 2.6 ? 150 : z < .5 ? 90 : 0; M[o + 3] = 255; } const mask = new THREE.DataTexture(M, 2, n * 2, THREE.RGBAFormat); mask.minFilter = mask.magFilter = THREE.NearestFilter; mask.needsUpdate = true;
   const g = new THREE.PlaneGeometry(LAST + 160, 60); g.rotateX(-Math.PI / 2); const road = new THREE.Mesh(g, groundMat({ a: ['flags', 4.2, '#74727e'], b: ['slabs', 4.4, '#8c8896'], c: ['slabs', 5, '#5a5a66'], kind: 0, wet: .95, built: 1, ao: '#0a0a12' }, mask, 1, n)); road.position.set(LAST / 2, 0, -8); road.receiveShadow = true;
@@ -45,13 +49,13 @@ function build() { TW.built = true;
   for (let i = 0; i < 8; i++) folk.push({ id: 'tf' + i, k: 'p_w' + i, x: -6 + Math.random() * (LAST + 12), z: 4.6 + (i % 4) * .72, dir: i % 2 ? 1 : -1, spd: [1.15, 1.35, 1.0, 1.05, .75, 1.0, .8, .95][i], wait: 0, ph: i * .13, look: 0, mv: 0, do: 'work', ry: 0 });
   folk.push({ id: 'cat', k: 'p_cat', x: 20, z: 3.0, dir: 1, spd: 1.6, wait: 0, ph: 0, look: 0, mv: 0, do: 'idle', ry: 0, quiet: 1 }); }
 
-export function town(on, locked = {}) { if (!on) { if (TW.on) off(); return; } if (!TW.built) build(); TW.locked = locked; if (!TW.on) { RD.clearLevel(); TW.on = true; RD.menu(true); RD.setStreet(true); for (const o of TW.objs) o.visible = true; R.scene.background.set('#070812'); R.scene.fog.color.set('#0c0e1c'); } fetchStreet().catch(() => {}); }
+export function town(on, locked = {}) { if (!on) { if (TW.on) off(); return; } if (!TW.built) build(); TW.locked = locked; if (!TW.on) { RD.clearLevel(); TW.on = true; RD.menu(true); RD.setStreet(true, TW.dawn || 0); if (TW.dawn) R.scene.fog.color.set('#6a4a5c'); if (TW.sky) TW.sky.material.uniforms.uDawn.value = TW.dawn || 0; for (const o of TW.objs) o.visible = true; R.scene.background.set('#070812'); R.scene.fog.color.set('#0c0e1c'); } fetchStreet().catch(() => {}); }
 function off() { TW.on = false; TW.create = false; TW.title = false; TW.place = null; R.cam.clearViewOffset(); RD.setStreet(false); for (const o of TW.objs) o.visible = false; }
 export const leave = off;
 const spot = P => P.x + (STOP[P.k] || 0);
 export function townGo(place, snap) { TW.place = place; const P = at[place]; if (P) { TW.tgtX = P.x; TW.hsp = Math.max(6, Math.abs(spot(P) - TW.hx) / 1.1); if (snap) TW.hx = TW.hrest = spot(P); } if (snap) TW.camX = TW.tgtX; }
 export function townWalk() { TW.tgtX = SX; TW.hsp = Math.max(6, Math.abs(SX - 1.3 - TW.hx) / 1.1); TW.hrest = SX - 1.3; }
-export function townMood(k) { TW.end = k || null; }
+export function townMood(k) { TW.end = k || null; const d = TW.end === 'broken' ? 1 : 0; TW.dawn = d; if (TW.sky) TW.sky.material.uniforms.uDawn.value = d; RD.setStreet(R.street, d); if (TW.on) R.scene.fog.color.set(d ? '#6a4a5c' : '#05070c'); }
 export function townCreate(on) { TW.create = on; TW.turn = 0; if (on) { TW.place = null; TW.hx = TW.hrest = 0; TW.tgtX = TW.camX = 0; } }
 export function townTitle(on) { TW.title = on; if (on) { TW.place = null; TW.create = false; } }
 export const townTurn = d => { TW.turn = (TW.turn || 0) + d; };       // turn the wizard round while choosing clothes
@@ -88,8 +92,12 @@ export function frameStreet(t) { if (!TW.on) return; R.time.value = t; const c =
       const a = t * 2.3 + X; fx.glow(gx + Math.sin(a) * .35, gy + Math.cos(a * 1.3) * .25, gz + .15, .035, '#ffe6b0', .9);   // a moth at every lamp
       if (i >= 0 && i % 3 === 1) RD.thing('y_pine', X - .4, 0, -1.6, i, .9); else if (i >= 0 && i % 3 === 0) RD.thing('y_bench', X - 1.0, 0, 1.2, 0, 1); else if (glvl >= 3) RD.thing('y_well', X, 0, -.6, 0, .85);
       if (glvl >= 4 && i >= 0) RD.thing('y_pennant', X - .1, 1.9, 2.2, 0, 1.5); }
-    for (const [i, dx, z0, col] of FIRES) { const X = PLACES[i].x + dx; if (vis(X, 1)) { fx.flame(X, z0, .75 + .08 * Math.sin(t * 9 + X), col, 1.05); light(X, 1.9, z0 + .4, col, 7); if (Math.random() < dt * 5) RD.R.ember?.(X, 1.6, z0, col); } }
-    if (vis(0, 6)) { fx.mark(1, 0, 3.5, 2.4, '#5affd8', .30 + .10 * Math.sin(t * 1.4), 0, t * .25, 1, .24); light(0, 1.2, 4.2, '#5affd8', 5); }
+    for (const [i, dx, z0, col] of FIRES) { const X = PLACES[i].x + dx; if (vis(X, 1)) { const cl = i === 0 && end === 'chair' ? '#ffc040' : i === 0 && end === 'broken' ? '#ff9a50' : col; fx.flame(X, z0, .75 + .08 * Math.sin(t * 9 + X), cl, 1.05); light(X, 1.9, z0 + .4, cl, 7); if (Math.random() < dt * 5) RD.R.ember?.(X, 1.6, z0, col); } }
+    if (vis(0, 6) && end !== 'broken') { const g = end === 'chair' ? '#ffd060' : '#5affd8'; fx.mark(1, 0, 3.5, 2.4, g, .30 + .10 * Math.sin(t * 1.4), 0, t * .25, 1, .24); light(0, 1.2, 4.2, g, 5); }
+    // and what the ending did to the Rewind Chamber's own doorstep
+    if (vis(0, 7) && !TW.create) { if (end === 'chair') { for (const q of [-1, 1]) { RD.thing('y_founder', q * 2.95, 0, 1.0, -q * .25, .62, cc('#ffcf50')); light(q * 2.95, 1.6, 2.6, '#ffcf60', 5); } }
+      else if (end === 'guild') { who('p_vault', -2.7, 1.7, .25, t, { seed: .2 }); who('p_vault', 2.7, 1.7, -.25, t, { seed: .6 }); }
+      else if (end === 'broken') { for (let i = 0; i < 9; i++) { const a = i * 2.4 + .5, q = 1.0 + (i % 3) * .72; RD.thing(i % 4 === 3 ? 'y_mush' : 'y_birch', Math.sin(a) * q * 1.2, 0, 3.5 + Math.cos(a) * q * .8, i, i % 4 === 3 ? .5 : .15 + (i % 3) * .035); } who('p_w2', -2.6, 2.6, .9, t, { seed: .3, idle: 'cheer' }); who('p_w3', 2.7, 2.7, -.9, t, { seed: .7, idle: 'talk' }); } }
     if (vis(at.apoth.x, 6) && !TW.locked.apoth) { light(at.apoth.x - 2.7, 1.8, 2.2, '#8aff5a', 4); const u = (t * .9) % 1; fx.glow(at.apoth.x - 2.7 + Math.sin(t * 3) * .2, 1.3 + u * .8, 1.8, .09, '#9aff6a', 1 - u); }
     // how it ended is standing in the street
     const MX = GAP * 4.5; if (vis(MX, 5)) { if (end === 'chair') { RD.thing('y_throne', MX, 0, .9, 0, .95); light(MX, 3.4, 3.2, '#ffcf60', 12); fx.mark(1, MX, 2.6, 2.6, '#ffcf60', .4, 0, t * .2); who('p_vault', MX - 2.5, 2.2, .2, t, { seed: .5 }); who('p_vault', MX + 2.5, 2.2, -.2, t, { seed: .8 }); }

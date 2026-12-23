@@ -165,7 +165,7 @@ export function init(canvas) {
 }
 // brightness: 0 is the darkest look, 1 the brightest. Lifts the shadows, adds fill light, thins the fog at the edges.
 export function setBright(v) { R.lift = v; if (PP) PP.comp.uniforms.uLift.value = v; applyLight(); }
-function applyLight() { if (!R.hemi) return; const v = R.lift || 0, M = !R.street && MOOD[R.region] || LOOKS, tw = R.street ? 1.7 : 1; R.hemi.color.set(M.hemi[0]); R.hemi.groundColor.set(M.hemi[1]); R.sun.color.set(M.sun[0]); { const rm = M.rim || ['#ffffff', 0]; const q = new THREE.Color(rm[0]); uRimC.value.set(q.r, q.g, q.b).multiplyScalar(rm[1]); } R.hemi.intensity = M.hemi[2] * (.72 + v * .95) * tw; R.sun.intensity = M.sun[1] * (.78 + v * .45) * (R.street ? 1.35 : 1); R.torch.color.set(LOOKS.torch[0]); R.torch.intensity = LOOKS.torch[1] * (.85 + v * .5); R.torch.distance = LOOKS.torch[2]; }
+function applyLight() { if (!R.hemi) return; const v = R.lift || 0, M = !R.street && MOOD[R.region] || LOOKS, tw = R.street ? 1.7 : 1; R.hemi.color.set(M.hemi[0]); R.hemi.groundColor.set(M.hemi[1]); R.sun.color.set(M.sun[0]); { const rm = M.rim || ['#ffffff', 0]; const q = new THREE.Color(rm[0]); uRimC.value.set(q.r, q.g, q.b).multiplyScalar(rm[1]); } R.hemi.intensity = M.hemi[2] * (.72 + v * .95) * tw; R.sun.intensity = M.sun[1] * (.78 + v * .45) * (R.street ? 1.35 : 1); R.torch.color.set(LOOKS.torch[0]); R.torch.intensity = LOOKS.torch[1] * (.85 + v * .5); R.torch.distance = LOOKS.torch[2]; if (R.street && R.dawn) { R.hemi.color.set('#c8a8c0'); R.hemi.groundColor.set('#4a342c'); R.hemi.intensity *= 1.15; R.sun.color.set('#ffc090'); R.sun.intensity *= 1.45; } }
 // graphics setting. Low: lighter models, less grass, a softer picture and simpler ground, for older phones
 export function setQuality(q) { const was = R.low; R.quality = q; R.low = q === 'low'; R.hq = true; const gl = R.gl; uHQ.value = R.low ? 0 : 1; uRim.value = 1; gl.shadowMap.enabled = true; R.sun.castShadow = true; const ms = R.low ? 1024 : 2048; if (R.sun.shadow.mapSize.x !== ms) { R.sun.shadow.mapSize.set(ms, ms); if (R.sun.shadow.map) { R.sun.shadow.map.dispose(); R.sun.shadow.map = null; } }
   if (was !== undefined && was !== R.low && level) R.field.fill(level.pk, level.list, R.low ? 1 : 0); applyLight(); if (!PP) makePP(); resize(); }
@@ -321,7 +321,7 @@ export const lenOf = (id, act) => { const m = id === 'hero' ? HERO.rig && HERO.r
 // ---- the menus: a dark stage before the guild street is in, and the street itself (street.js)
 export function menu(on) { R.menu = on; if (on) { clearLevel(); R.scene.background.set('#05070c'); R.scene.fog.color.copy(R.scene.background); R.scene.fog.near = 9; R.scene.fog.far = 34; applyLight(); } }
 export function shoot(c, x, z, tilt = 0) { if (R.skip) return dropFrame(); sunAt(x, z); uHero.value.set(-999, -999, 1, 0); endAll(); placeLights(x, z); out(c, tilt); beginAll(); }
-export const setStreet = on => { R.street = on; applyLight(); };
+export const setStreet = (on, dawn = 0) => { R.street = on; R.dawn = dawn; applyLight(); };
 // a frame that was worked out but not painted (used when testing at speed)
 export function dropFrame() { beginAll(); for (const k in FX) FX[k].n = 0; DEC.n = 0; for (const k in SPR) SPR[k].n = 0; lightWant = []; }
 export const heroIs = look => !!HERO.rig && HERO.now === JSON.stringify(tidy(look));
