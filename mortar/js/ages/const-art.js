@@ -79,7 +79,7 @@ const PLACES = {
   mudbrick: ['per', k => ({ ...walls(tone('#e6cfa4', k), tone('#d6b27c', k), '#a8432f', '#c98f5a', tone('#d9b585', k), '#ecdcb8'), [ST]: tone('#d8b684', k), [ST2]: '#bd9a6a', [LD]: '#dcc598', ...roof(tone('#d0ac78', k)), ...sides('#b8452f', '#2f7f9a') })],
   luoyang: ['han', k => ({ ...walls(tone('#ece4d2', k), '#c9a878', '#8f3a2c', '#a8513a', tone('#d98a6a', k), '#d6cdb9'), [ST]: '#b9b3a8', [ST2]: '#9a9489', ...roof(tone('#66757a', k)), ...sides('#3a5f8f', '#c94f3a') })]
 };
-const SHADE = [1, .945, 1.035];
+const SHADE = [1, .92, 1.045];
 const DRY = { [WA]: '#8f8468', '#bfe3ea': '#a39a88', '#cfeaf0': '#b8b0a0' };
 // a look is up to five words in a row: one from the collection, which of three shades, dry or not, whose flag it flies, and the city it stands in
 export const model = (id, lv = 0, look) => make(b => {
