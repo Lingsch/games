@@ -39,7 +39,7 @@ export const PLANTS = {
   delta: () => setOf({ p0: () => make(b => palm(b, 0, 0, .86, 3, 1)), p1: () => make(b => palm(b, 0, 0, .68, 8, 0)) }, { l0: () => make(b => { b.tube([[0, 0, 0], [0, 0, .30]], [.065, .046], '#7d5f45', 6).ball(0, 0, .48, .25, '#7f9a4a', 1, [1.2, 1.2, .75], 4, .3); }) }, { berry: () => scrub('#7f9f52'), flint: () => scrub('#9aa85c'), reeds: () => reedsOf('#8fa858'), stone: () => rocks('#cdbd95'), tuft: () => scrub('#9fae5c') }, 1)
 };
 // a small scene that stands for a place
-export const SCENE = { latium: ['horse', '#a3ab62'], campania: ['mule', '#a3a95a'], britain: ['sheep', '#86a857'], delta: ['ox', '#b9b566'] };
+export const SCENE = { latium: ['horse', '#a3ab62', 'colosseum'], campania: ['mule', '#a3a95a', 'thermae'], britain: ['sheep', '#86a857', 'basilica'], delta: ['ox', '#b9b566', 'pharos'] };
 // ---- the gifted people
 const LN = '#f1eadb', PEOPLE = {
   tullia: { s: '#c89468', h: '#4a3322', st: 'bun', w: 1, dress: 'stola', c: '#c98a4a', f: '#ecd3a8', p: 'bread' }, gavius: { s: '#b57f56', h: '#2f221a', st: 'short', dress: 'tunic', c: '#b5653f', f: '#8c4a30', p: 'brick', big: 1 }, brasus: { s: '#8a5a3a', h: '#c9c4b8', st: 'short', be: 1, old: 1, dress: 'tunic', c: '#6f8f9a', f: '#d3dccb', p: 'fish', big: 1 }, helvia: { s: '#c08a62', h: '#7a4a2a', st: 'wave', w: 1, dress: 'stola', c: '#7a3a4a', f: '#e6c9c0', ear: '#e0b04a', p: 'wine' }, stichus: { s: '#a06c46', h: '#1c1410', st: 'short', be: 2, dress: 'tunic', c: '#a39a62', f: '#6f6a42', p: 'lamp' },

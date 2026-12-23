@@ -4,7 +4,7 @@ import { h, ic, btn } from '../ui.js';
 import { clamp, lerp, rng, sstep } from '../util.js';
 import { snd } from '../sound.js';
 const TAU = Math.PI * 2, PI = Math.PI, font = (g, px, w = 800) => { g.font = `${w} ${px}px ui-rounded,system-ui,sans-serif`; }, round = (g, x, y, w, q, r) => { g.beginPath(); g.roundRect(x, y, w, q, r); }, blob = (g, x, y, rx, ry, c, a = 0) => { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, rx, ry, a, 0, TAU); g.fill(); };
-const words = (g, t, x, y, px, c = '#fff5df', bg = 'rgba(40,24,12,.72)') => { font(g, px); g.textAlign = 'center'; g.textBaseline = 'middle'; const w = g.measureText(t).width; g.fillStyle = bg; round(g, x - w / 2 - px * .7, y - px * .95, w + px * 1.4, px * 1.9, px * .6); g.fill(); g.fillStyle = c; g.fillText(t, x, y + 1); };
+const words = (g, t, x, y, px, c = '#fff5df', bg = 'rgba(40,24,12,.72)') => { font(g, px); const lim = (g.canvas.clientWidth || 9e3) - px * 2; while (px > 11 && g.measureText(t).width > lim) font(g, --px); g.textAlign = 'center'; g.textBaseline = 'middle'; const w = g.measureText(t).width; g.fillStyle = bg; round(g, x - w / 2 - px * .7, y - px * .95, w + px * 1.4, px * 1.9, px * .6); g.fill(); g.fillStyle = c; g.fillText(t, x, y + 1); };
 // ---- three laps, seen from above. Hold to go faster, let go before the turns
 const TEAMS = [['Green', '#5f8a4a', '#8a5a34'], ['Red', '#b8432f', '#5a3a26'], ['Blue', '#3f6fa8', '#3a2a22'], ['White', '#efe8d8', '#c9bba4']];
 function chariot(o) {
