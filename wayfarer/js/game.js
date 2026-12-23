@@ -294,7 +294,8 @@ function updateFocus() {
     const d = Math.hypot(dx, dz); if (d > o.r * (o.kind === 'item' || o.kind === 'container' ? far : 1) || Math.abs((o.y || 0) - p.y) > 3.6) continue; const a = d < .7 ? 0 : Math.abs(angDiff(fy, Math.atan2(dx, dz))); if (a > 1.9) continue; const s = d + a * 1.1 - (o.kind === 'door' ? .3 : o.kind === 'item' ? .9 : 0); if (s < bs) { bs = s; best = { ob: o }; } }
   for (const e of G.ents) { if (e === p || e.gone) continue; const d = dist(e, p); if (d > 2.6 + e.r) continue; if (e.dead) { if (!(e.loot && e.loot.length)) continue; } else if (e.def?.catchme) { /* the fair's piglet can be grabbed at */ } else if (e === p.ride || ((e.def?.mount || e.def?.pet) && !e.ai.tgt && !e.hostilePC && !(e.ai.alertT > 0))) { /* a pony will be ridden, a dog patted */ } else if (X.canHail?.(e)) { /* a necromancer can speak to the dead */ } else if (!e.yielded && (e.t !== 'npc' || e.hostilePC || C.hostile(e, p))) continue;
     const mine = e === p.ride; if (mine && p.an.speed > 2.2) continue; const a = mine ? 0 : Math.abs(angDiff(fy, Math.atan2(e.x - p.x, e.z - p.z))); if (a > 1.8) continue; const s = mine ? 6 : d + a * 1.1 - .5; if (s < bs) { bs = s; best = { ent: e }; } }
-  G.focus = best;
+  G.focus = X.thingFocus ? X.thingFocus(best, bs) : best;      // everything.js: whatever else is standing there
+  if (useQ) { if (G.time > useQ || G.menu || p.dead) useQ = 0; else if (!p.act && G.focus) { useQ = 0; interact(); } }
 }
 function knowsDeskCode(o,lk) {
   return o.kind==='container' && lk && !lk.key && G.cell.id==='in_registrar' &&
@@ -302,6 +303,7 @@ function knowsDeskCode(o,lk) {
 }
 export function focusInfo(f) {
   if (f?.tooFar) return { name:f.ob.item ? ITEMS[f.ob.item].name : f.ob.name, verb:'Move closer' };
+  if (f?.thing) return X.thingInfo(f.thing);
   if (f?.ob?.kind==='lid') return {name:f.ob.container.name,verb:'Close'};
   if (f?.ob?.kind==='contents') {
     const {row,container}=f.ob, red=owned(container);
@@ -346,10 +348,13 @@ function openStorage(o) {
   }
   X.container?.(o);
 }
+// Pressed while a blow is still finishing: it is kept for half a second, and done as soon as your hands are free
+let useQ = 0; const soon = () => { const p = G.player; if (!p.act || !G.focus || G.menu || p.dead) return false; useQ = G.time + .5; return true; };
 export function interact() {
   if (G.focus?.precise && (!G.input.precise || (!G.cell.roomAsset?.visible && !byOrchard(G.cell)) || S.opts.art === false)) return;
+  if (G.focus?.thing && !G.player.carry) return soon() || X.useThing(G.focus.thing);
   if (useDisplay(commit) || G.focus?.ob?.kind === 'display' || X.carryKey?.()) return;
-  const f = G.focus, p = G.player, c = G.cell; if (!f || p.act || G.menu || p.dead) return;
+  if (soon()) return; const f = G.focus, p = G.player, c = G.cell; if (!f || p.act || G.menu || p.dead) return;
   if (f.ent) { const e = f.ent; if (e.dead) return X.loot?.(e); if (e.yielded) return X.loot?.(e, true); if (e.t === 'mob' && X.canHail?.(e)) return X.hail(e); if (e.def?.catchme) { p.act = { name: 'pickup', t: 0, dur: .35, hitU: 2 }; emit('grab', e); return; } if (e.def?.pet) { e.yaw = Math.atan2(p.x - e.x, p.z - e.z); e.an.speed = 0; if (e.ai) { e.ai.wx = null; e.ai.t = 3; } p.act = { name: 'pickup', t: 0, dur: .45, hitU: 2 }; bark(e, pick(e.def.pet)); X.sfx?.('ui'); emit('pat', e); return; } if (e.def?.mount) return p.ride === e ? getDown() : rideUp(e); if (e.t !== 'npc') return; if (p.sneak && !e.sees) return X.pickpocket?.(e); if (e.asleep) { e.asleep = false; e.pose = { ...e.pose, sleep: false }; bark(e, 'Mm? What?'); return; }
     e.talking = true; e.an.speed = 0; p.an.speed = 0; e.yaw = Math.atan2(p.x - e.x, p.z - e.z); p.yaw = Math.atan2(e.x - p.x, e.z - p.z); e.model.root.rotation.y = e.yaw; p.model.root.rotation.y = p.yaw; emit('talk', e.key); return X.talk?.(e); }
   const o = f.ob, lk = (o.kind === 'door' || o.kind === 'container' || o.kind === 'celldoor') ? lockState(o) : null;
@@ -420,7 +425,7 @@ export function interact() {
 const potGone = id => { const d = S.world.pots?.[id]; return !!d && dayOf() - d < 2; };
 function syncPots(c) { for (const o of c.pots || []) { if (!o.mesh) { o.mesh = o.make ? o.make() : potMesh(o.big); o.mesh.position.set(o.x, o.y, o.z); o.mesh.rotation.y = o.ry; c.group.add(o.mesh); } o.gone = potGone(o.id); o.mesh.visible = !o.gone; } }
 export function smashPot(o) {
-  if (o.gone) return; o.gone = true; if (o.mesh) o.mesh.visible = false; (S.world.pots = S.world.pots || {})[o.id] = dayOf(); S.stats.pots = (S.stats.pots || 0) + 1; V.burst(o.x, o.y + .3, o.z, [.8, .52, .32], 9, 3.5); V.dust(o.x, o.y, o.z, 4); X.sfx?.('equip');
+  if (o.gone) return; o.gone = true; if (o.mesh) o.mesh.visible = false; (S.world.pots = S.world.pots || {})[o.id] = dayOf(); S.stats.pots = (S.stats.pots || 0) + 1; V.burst(o.x, o.y + .3, o.z, [.8, .52, .32], 9, 3.5); V.dust(o.x, o.y, o.z, 4); X.sfx?.('equip'); if (X.potBroke?.(o)) { if (o.owner && ownerAlive(o.owner) && !(G.combatT > 0)) commit('theft', 4); return; }
   if (o.powder) { X.powderBoom?.(o); return; }
   const r = Math.random(); if (r < .38) dropItem('gold', 1 + ((Math.random() * 4) | 0), o.x, o.z, true); else if (r < .47) dropItem('arrow_iron', 3, o.x, o.z, true); else if (r < .5) dropItem('lockpick', 1, o.x, o.z, true);
   if (o.owner && ownerAlive(o.owner)) commit('theft', 4);

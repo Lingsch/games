@@ -79,5 +79,5 @@ export class GB {
     if (!noFx) { g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(this.UV), 2)); g.setAttribute('aFx', new THREE.BufferAttribute(new Float32Array(this.FX), 3)); }
     g.computeBoundingSphere(); g.computeBoundingBox(); return g;
   }
-  mesh(mat, noFx) { const m = new THREE.Mesh(this.build(noFx), mat); return m; }
+  mesh(mat, noFx) { const m = new THREE.Mesh(this.build(noFx), mat); if (this.log) m.userData.log = this.log; return m; }
 }

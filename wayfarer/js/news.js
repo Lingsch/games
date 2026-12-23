@@ -2,6 +2,11 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 16.47', 'Everything has a use', ['Everything standing in the world can be used now: in the streets, in every house, out in the country and underground. Out of doors alone that is more than two thousand things.',
+    'Barrels, sacks, cupboards, desks, carts and boats open. Mugs, jugs, fruit, books, rope and tools go in your pack. Sit on chairs, benches, logs and stumps, sleep in beds, put lamps out and light them again.',
+    'Read signs, headstones, letters and charts. A signpost marks the places it names on your map. Look in at a window to see who is home. Shake a tree, pick flowers, search a bush.',
+    'Lift what a person could lift, then carry it, set it down or throw it. It stays where you leave it. What you take is back after four days.', 'Barrels, crates, jars and chairs break under a weapon, and what was in them falls out.', 'On a phone, tap the thing itself. If it is too far off, you walk over to it first.',
+    'Taking what belongs to somebody is still theft, and they may see you.', 'A gold mark shows which thing you are about to use. System has a switch for all this if you want it quieter.']],
   ['Build 16.46', 'Fighting, and what things are made of', ['Weapons swing for real now. The blade is in your hands, your arms and body move with it, and it goes where you aim: at whoever you are facing, or the way you push as you strike. Swords, daggers, axes, maces, mauls, great axes, spears, staves and bare hands each have blows of their own.',
     'A ring on the ground shows who your next blow will go to. With a foe close by, the view lifts and steps to one side so that he is not hidden behind you. Both can be switched off in the System tab.', 'On a phone you can pull the red button: pull it to the right and you strike to the right. With a bow, pulling it aims, so one thumb can draw, aim and loose.',
     'Taps are kept, so a string of taps is a string of blows. Hold for a heavy blow with any weapon. You step in to reach a foe a little too far off, and strike down at small things. A roll gets you out once a blow has landed.', 'Foes fight the same way. You can see each blow coming, and what hits you is the weapon you saw. Giants bring both fists down on you.',

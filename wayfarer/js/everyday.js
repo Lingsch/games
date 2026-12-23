@@ -72,7 +72,7 @@ Q.topic('marta', 'A bed for the week (55 coin)', () => !(S.world.flags.rent > S.
 // ---------- the tick ----------
 function tick(dt) {
   const p = G.player; if (!p || !G.cell) return; if (!placed && G.cells.vale) placeBenches(); makeButton();
-  if (p.seat) { if (G.cell.objs.indexOf(p.seat) < 0 || p.dead || p.act || p.hurt > .2 || G.crow || G.cut) X.stand(); else { p.st = Math.min(R.maxSt(), p.st + dt * 6); if (!(G.combatT > 0)) p.hp = Math.min(R.maxHp(), p.hp + dt * .6); } }
+  if (p.seat) { if ((p.seat.cell ? p.seat.cell !== G.cell : G.cell.objs.indexOf(p.seat) < 0) || p.dead || p.act || p.hurt > .2 || G.crow || G.cut) X.stand(); else { p.st = Math.min(R.maxSt(), p.st + dt * 6); if (!(G.combatT > 0)) p.hp = Math.min(R.maxHp(), p.hp + dt * .6); } }
   if (p.gesture) { const I = G.input; p.gesture.t -= dt; if (p.gesture.t <= 0 || Math.hypot(I.mx || 0, I.my || 0) > .3 || p.act || p.dead || !p.grounded || p.swim) p.gesture = null; }
 }
 const t0 = X.questTick; X.questTick = dt => { t0?.(dt); tick(dt); };

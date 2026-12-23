@@ -88,8 +88,8 @@ function tris(o) { let n = 0; o?.traverse(m => { if (m.isMesh) n += (m.geometry.
 // ---------- slots: one place where a model may be shown ----------
 // { key, x, z, holder, files: [near, far] or [one], hide(on), skip(), cur, inst }
 const SLOTS = new Set();
-function show(s, f) { if (s.cur === f) return; if (s.inst) { s.clearStock?.(); s.holder.remove(s.inst); file(s.cur).users--; file(s.cur).idle = 0; s.inst = null; }
-  s.cur = f; if (f) { const e = file(f); s.inst = e.tpl.clone(); s.holder.add(s.inst); s.holder.updateMatrixWorld(true); e.users++; if(f===s.files[0]) { if(s.shore) orchard(s); else if(s.b) mountSills(s); } }
+function show(s, f) { if (s.cur === f) return; if (s.inst) { s.clearStock?.(); X.slotGone?.(s); s.holder.remove(s.inst); file(s.cur).users--; file(s.cur).idle = 0; s.inst = null; }
+  s.cur = f; if (f) { const e = file(f); s.inst = e.tpl.clone(); s.holder.add(s.inst); s.holder.updateMatrixWorld(true); e.users++; if(f===s.files[0]) { if(s.shore) orchard(s); else if(s.b) mountSills(s); } X.slotShown?.(s); }
   s.hide?.(!!f); }
 function decide(s, d, R, hdOK) {
   if (!artOn() || s.skip?.()) return null;
@@ -346,6 +346,7 @@ const interiors = {
   in_bank:   ['interiors/Bank.glb', 5.1, 4.6, 5.07, 4.5, 4.5],
   in_store: ['interiors/Odda.glb', 4.6, 3.6, 4.56, 3.52, 3.45]
 };
+X.roomFile = c => interiors[c.id]?.[0]; X.artItem = f => { for (const g of ART_G) for (const it of g.items) if (it.f === f) return it; return null; };
 // Keep the original mesh until the GLB is ready.
 function syncInterior() {
   const c = G.cell;
