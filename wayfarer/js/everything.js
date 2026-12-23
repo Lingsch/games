@@ -25,7 +25,7 @@ import { propsNear, PR, landOf } from './world.js';
 import { card, bind, open, close, itemIcon, icon, MAPN, placeName, $ } from './ui.js';
 import { HOMES } from './homes.js';
 import { KIND, kindOfModel, kindOfFile, kindOfWild, isStructure } from './thingkinds.js';
-import { LOOK, PAGES, SLATES, FIRST, LAST, EPITAPH, PAT } from './thingwords.js';
+import { LOOK, COMBINE, PAGES, SLATES, FIRST, LAST, EPITAPH, PAT } from './thingwords.js';
 
 // ---------- the list of a place ----------
 const CELL = 8, IX = new WeakMap(), sq = (x, z) => Math.floor(x / CELL) * 8191 + Math.floor(z / CELL), b36 = v => Math.round(v).toString(36);
@@ -43,6 +43,7 @@ function lose(t) { for (const a of t.in || []) { const i = a.indexOf(t); if (i >
 function fromMatrix(c, ix, k, n, b, M, src) { const sx = Math.hypot(M[0], M[1], M[2]) || 1, sy = Math.hypot(M[4], M[5], M[6]) || 1, sz = Math.hypot(M[8], M[9], M[10]) || 1, lx = (b.min.x + b.max.x) / 2, ly = b.min.y, lz = (b.min.z + b.max.z) / 2;
   const x = M[0] * lx + M[4] * ly + M[8] * lz + M[12], y = M[1] * lx + M[5] * ly + M[9] * lz + M[13], z = M[2] * lx + M[6] * ly + M[10] * lz + M[14];
   return add(ix, new Thing(c, k, x, y, z, Math.atan2(M[8], M[10]), (b.max.x - b.min.x) / 2 * sx, (b.max.y - b.min.y) * sy, (b.max.z - b.min.z) / 2 * sz, src, `${c.id}/${n}.${b36(M[12] * 4)}.${b36(M[14] * 4)}.${b36(M[13] * 2)}`)); }
+X.thingsReset = c => IX.delete(c);        // pieces have been taken off a street again (cityhold.js): look at the place afresh
 const boxOf = g => { if (!g.boundingBox) g.computeBoundingBox(); return g.boundingBox; };
 function build(c) { const ix = { g: new Map(), all: [], unknown: new Set(), n: 0, street: 0, kit: null, room: false }; IX.set(c, ix); more(c, ix); return ix; }
 // what has come since the last look: a street raised again, a room's own model, the Vale's houses
@@ -169,7 +170,7 @@ const USE = {
   work(t) { X.craft?.(t.o.st, { kind: 'station', st: t.o.st, name: t.name, x: t.x, y: t.y, z: t.z }); },
   look(t) { if (t.k === 'spoil') return dig(t); if (t.src.pot && !LOOK[t.k]) return lift(t); shake(t, .5); say(of(LOOK[t.k] || LOOK.waste, t)); X.sfx?.('ui'); emit('look', t.id); },
   light(t) { t.dark = !t.dark; glow(t, !t.dark); X.sfx?.(t.dark ? 'poof' : 'fire'); if (!t.dark) V.burst(t.x, t.y + t.h * .7, t.z, [1, .85, .4], 8, 2); else V.smoke?.(t.x, t.y + t.h, t.z); X.toast?.(t.dark ? 'It goes out.' : 'Lit.', '', 'lamp'); },
-  drink(t) { use({ kind: 'well', name: t.name }, t); }, pray(t) { use({ kind: 'shrine', name: t.name }, t); }, board() { X.sfx?.('page'); X.board?.({ kind: 'board' }); },
+  drink(t) { if (t.k === 'watertank' && X.heldWater?.(t)) return; use({ kind: 'well', name: t.name }, t); }, pray(t) { use({ kind: 'shrine', name: t.name }, t); }, board() { X.sfx?.('page'); X.board?.({ kind: 'board' }); },
   wash(t) { const p = G.player; V.splash?.(t.x, t.y + t.h * .7, t.z, 8); X.sfx?.('drink'); p.gore = 0; p.wet = 0; X.washed?.(); R.applyFx(p, ['fortSt', 5, 300]); say('Cold water on your face. You feel more awake for it.'); reachAct(.5); },
   ring(t) { X.sfx?.(t.k === 'chimes' ? 'heal' : 'bell'); swing(t); for (const e of G.ents) if (e.ai && !e.dead && e !== G.player && Math.hypot(e.x - t.x, e.z - t.z) < 26) { e.ai.alertT = Math.max(e.ai.alertT || 0, 2); if (!e.asleep && !e.talking && e.t === 'npc') e.yaw = Math.atan2(t.x - e.x, t.z - e.z); } emit('ring', t.id); },
   play(t) { for (let i = 0; i < 4; i++) setTimeout(() => { X.hitSound?.('wood', i === 0 || i === 2); }, i * 190); shake(t, .6); for (const e of G.ents) if (e.t === 'npc' && !e.dead && !e.asleep && Math.hypot(e.x - t.x, e.z - t.z) < 9 && !e.talking) { e.yaw = Math.atan2(t.x - e.x, t.z - e.z); } },
@@ -183,7 +184,7 @@ const USE = {
   window(t) { peek(t); },
   under(t) { const r = note(t); shake(t, .3); if (picked(r)) return say('Bare boards. You have looked already.'); r.p = dayOf(); const h = (strSeed(t.id) + dayOf()) % 9, find = h === 0 ? ['gold', 3 + (dayOf() * 7) % 9] : h === 1 ? ['y_key', 1] : h === 2 ? ['lockpick', 1] : null; if (!find) return say('Bare boards, and dust.'); const own = red({ ...t, own: t.c.outdoor || mine(t.c) ? null : t.c.owner, d: t.d }); R.addItem(find[0], find[1], own && find[0] !== 'gold'); X.sfx?.('pick'); X.toast?.(`${ITEMS[find[0]].name}${find[1] > 1 ? ' ×' + find[1] : ''}`, 'loot'); },
   sign(t) { X.sfx?.('page'); const L = signText(t); say(L); }, post(t) { signpost(t); }, stone(t) { grave(t); },
-  text(t) { X.say?.(t.name, t.k === 'slate' ? of(SLATES, t) : of(PAGES, t)); }, book(t) { readBook(t); },
+  text(t) { X.say?.(t.name, t.k === 'combinesign' || t.k === 'pricetag' ? [of(COMBINE, t)] : t.k === 'slate' ? of(SLATES, t) : of(PAGES, t)); }, book(t) { readBook(t); },
   put(t) { putDown(t); },
   shake(t) { const p = G.player, q = t.src.wild; reachAct(.5); X.sfx?.('pick'); if (q) { for (let i = 0; i < 9; i++) V.leaf(t.x + (Math.random() - .5) * 2.4, t.y + 2.4 + Math.random() * 1.6, t.z + (Math.random() - .5) * 2.4, [.4, .7, .28]); } const r = note(t); if (picked(r)) return say('Leaves, and nothing else.'); r.p = dayOf(); const s = t.sort || '', a = Math.random(), drop = (id, n) => Gm.dropItem(id, n, p.x + Math.sin(p.yaw + (Math.random() - .5) * 2) * 1.1, p.z + Math.cos(p.yaw + (Math.random() - .5) * 2) * 1.1, true);
     if (/^apple/.test(s)) { drop('f_apple', 2 + ((Math.random() * 3) | 0)); return say('Apples come down around you.'); } if (/^palm/.test(s) || t.k === 'palm') { drop('f_coconut', 1 + (a < .4 ? 1 : 0)); return say('A coconut comes down, closer than you would like.'); } if (a < .16) { drop('f_egg', 1); return say('An egg falls out of a nest, and lands in the grass whole.'); } if (a < .34) { drop('i_feather', 1); return say('A feather comes down, turning.'); } if (a < .62) { drop('m_wood', 1); return say('A dead branch comes away.'); } say('Leaves come down. Nothing else does.'); },

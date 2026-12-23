@@ -28,6 +28,11 @@ const WX = {
   pollen: { fall: .35, drift: [.6, .3], dir: [0, -.07, 0], px: 3.4, wob: .7, n: .4, col: [1, .86, .3], a: .85, sky: [.9, .8, .5], fog: [[.92, .82, .5], 26, 120], dim: .1 },
   petal:  { fall: .9, drift: [1.4, .5], dir: [.06, -.1, 0], px: 5, wob: .9, n: .3, col: [1, .7, .86], a: .9, sky: [.82, .7, .86], fog: [null, 34, 140], dim: .08 },
   ember:  { fall: -1.6, drift: [.9, .4], dir: [0, -.1, 0], px: 3, wob: .6, n: .3, col: [1, .55, .18], a: .95, sky: [.5, .3, .24], fog: [[.5, .32, .26], 24, 110], dim: .3 },
+  // over a town that a ruin holds, or is coming to (cityhold.js)
+  held_lich: { fall: -.22, drift: [.25, .15], dir: [0, .05, 0], px: 3.4, wob: .7, n: .10, col: [.62, 1, .90], a: .55, sky: [.36, .45, .48], cl: [.10, .15, .17], fog: [null, 22, 132], dim: .16 },
+  held_gold: { fall: .4, drift: [5.5, 2.2], dir: [.26, -.02, .1], px: 2.2, wob: .3, n: .5, col: [.93, .78, .50], a: .5, sky: [.88, .75, .50], cl: [.72, .52, .27], fog: [null, 34, 180], dim: .10 },
+  held_green: { fall: .32, drift: [.45, .25], dir: [0, -.07, 0], px: 3.8, wob: .9, n: .38, col: [1, .98, .58], a: .85, sky: [.60, .77, .60], cl: [.52, .68, .42], fog: [null, 36, 170], dim: .06 },
+  held_titan: { fall: 1.2, drift: [.8, .4], dir: [0, -.09, 0], px: 4.2, wob: .35, n: .7, col: [.30, .27, .26], a: .9, sky: [.46, .29, .24], cl: [.16, .075, .06], fog: [null, 24, 140], dim: .22 },
   steamv: { fall: -.8, drift: [.3, .2], dir: [0, -.14, 0], px: 6, wob: .5, n: .25, col: [1, 1, 1], a: .35, sky: [.7, .72, .74], fog: [null, 12, 70], dim: .16 }
 };
 // what each kind is called when you walk into it, and what is said
@@ -88,7 +93,7 @@ export function weatherAt(L, d = dayOf(), h = hourOf()) {
   let tot = 0; for (const w of z.w) tot += w[1]; let r = hash2(d, sd, 23) * tot, kind = z.w[0][0]; for (const w of z.w) { r -= w[1]; if (r < 0) { kind = w[0]; break; } }
   const a = 1 + hash2(d, sd, 9) * 14, b = a + 3 + hash2(d, sd, 2) * 6; return { kind, amt: clamp(Math.min(h - a, b - h) * 2, 0, 1), from: a, to: b };
 }
-const now = c => force || (c?.far && !c.dark ? weatherAt(c.far) : { kind: null, amt: 0 });
+const now = c => force || X.heldWeather?.(c) || (c?.far && !c.dark ? weatherAt(c.far) : { kind: null, amt: 0 });
 
 // ---------- the specks: one mesh, in a box that follows the camera; the shader does the falling ----------
 let fx = null;
@@ -113,7 +118,7 @@ let gCell = null; const _cc = new THREE.Color(), _c2 = new THREE.Color(), lands 
 // is this ground the growing kind: green enough gets the full share, anything else a third of it
 const green = c => c.g > c.r * 1.04 && c.g > c.b * 1.08;
 function landFor(c) { let l = lands.get(c); if (l) return l; const z = zoneOf(c), lim = (c.half || 200) - 2, spots = Object.values(c.spots || {}).filter(s => s && s.x != null), fc = (z?.fc || [0xffffff]).map(h => { _c2.set(h); return [_c2.r, _c2.g, _c2.b]; });
-  l = { id: c.id, hgt: c.hgt, tint: (f, t) => fc[(t * fc.length) | 0], ok(x, zz) { if (!z || !c.gcol || z.g <= 0 || Math.abs(x) > lim || Math.abs(zz) > lim) return 0; const h = c.hgt(x, zz); if (c.water != null && h < c.water + .08) return 0; for (const s of spots) if (Math.abs(s.x - x) < 6 && Math.abs(s.z - zz) < 6) return 0; const w = c.soil?.(x, zz); if (w && (w[0] > .2 || w[2] > .5)) return 0; c.gcol(x, zz, _cc); const on = X.meadow.on, t = z.tint;
+  l = { id: c.id, hgt: c.hgt, tint: (f, t) => fc[(t * fc.length) | 0], ok(x, zz) { if (!z || !c.gcol || z.g <= 0 || Math.abs(x) > lim || Math.abs(zz) > lim) return 0; const h = (c.ground || c.hgt)(x, zz); if (c.water != null && h < c.water + .08) return 0; for (const s of spots) if (Math.abs(s.x - x) < 6 && Math.abs(s.z - zz) < 6) return 0; const w = c.soil?.(x, zz); if (w && (w[0] > .2 || w[2] > .5)) return 0; c.gcol(x, zz, _cc); const on = X.meadow.on, t = z.tint;
       on.tall = z.gh; on.fl = (z.fl || 0) * 9; on.trod = w ? w[1] : Math.hypot(x, zz) < 30 ? 1 : 0; on.wood = w ? w[4] : 0; on.r = Math.min(1, _cc.r * t[0]); on.g = Math.min(1, _cc.g * t[1]); on.b = Math.min(1, _cc.b * t[2]); return Math.min(1, z.g * (green(_cc) ? 1 : .34)) * (1 - Math.min(1, on.trod * 1.4)) * (w ? 1 - .9 * w[3] : 1); } }; lands.set(c, l); return l; }
 function layTufts(c, px, pz) { gCell = c; if (!X.meadow) return; X.meadow.land(landFor(c), c.group); X.meadow.at(px, pz); }
 
@@ -132,7 +137,7 @@ function light(c, dt) {
   if (k && amt > 0) { const dk = 1 - n * .72;
     SKY.uTop.value.lerp(_g.setRGB(k.sky[0] * .82 * dk, k.sky[1] * .82 * dk, k.sky[2] * .84 * dk), amt * .78); SKY.uMid.value.lerp(_g.setRGB(k.sky[0] * dk, k.sky[1] * dk, k.sky[2] * dk), amt * .78); SKY.uBot.value.lerp(_g.setRGB(Math.min(1, k.sky[0] * 1.12) * dk, Math.min(1, k.sky[1] * 1.1) * dk, Math.min(1, k.sky[2] * 1.07) * dk), amt * .78);
     if (k.fog[0]) _f.lerp(_g.setRGB(k.fog[0][0] * dk, k.fog[0][1] * dk, k.fog[0][2] * dk), amt * .82); near = lerp(near, k.fog[1], amt); far = lerp(far, k.fog[2], amt);
-    U.uSunCol.value.multiplyScalar(1 - amt * k.dim); SKY.uStars.value *= 1 - amt; for (const m of env.cmat || []) m.color.lerp(_g.setRGB(k.sky[0] * dk, k.sky[1] * dk, k.sky[2] * dk), amt * .7); }
+    U.uSunCol.value.multiplyScalar(1 - amt * k.dim); SKY.uStars.value *= 1 - amt; { const q = k.cl || k.sky; _g.setRGB(q[0] * dk, q[1] * dk, q[2] * dk); for (const m of env.cmat || []) m.color.lerp(_g, amt * (k.cl ? .94 : .7)); } }
   U.uFogCol.value.copy(_f); const lo = G.quality === 0 ? .8 : 1; U.uFogNear.value = near * lo; U.uFogFar.value = far * lo; U.uFogMax.value = lerp(.92, 1, amt);
   if (R.hasFxP?.('nightEye')) { U.uSunCol.value.lerp(_n1, .6 * n); U.uShade.value.lerp(_n2, .6 * n); }
   st.sun[0] = U.uSunCol.value.r; st.sun[1] = U.uSunCol.value.g; st.sun[2] = U.uSunCol.value.b; st.night = n;

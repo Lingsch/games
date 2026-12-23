@@ -41,7 +41,7 @@ const gearLooks = g => { const o = {}; for (const k in g || {}) if (g[k]) o[k] =
 export function spawnMob(mk, x, z, o = {}) {
   const d = MOBS[mk], c = G.cell; let model;
   if (d.model[0] === 'beast') model = buildBeast(d.model[1], d.model[2] || {}); else if (d.model[0] === 'spirit') model = buildBeast('spirit', { col: d.model[1], who: mk });
-  else model = buildHuman(makeLook(mk + (o.seed ?? Math.round(x * 7 + z * 13)), { ...d.model[1], ...(o.resident?farLook(...o.resident):{}), ...X.wearOf?.(mk, o.seed ?? Math.round(x * 7 + z * 13), o.resident) }), gearLooks(d.model[2]));
+  else { const lk = { ...d.model[1], ...(o.resident?farLook(...o.resident):{}), ...X.wearOf?.(mk, o.seed ?? Math.round(x * 7 + z * 13), o.resident) }; o.tune?.(lk); model = buildHuman(makeLook(mk + (o.seed ?? Math.round(x * 7 + z * 13)), lk), gearLooks({ ...d.model[2], ...o.gear })); }
   const p = { x, z }; c.col.resolve(p, .5);
   return addEnt({ t: 'mob', mk, def: d, name: d.n, x: p.x, y: c.hgt(p.x, p.z), z: p.z, yaw: Math.random() * TAU, model, hp: d.hp, hpMax: d.hp, mp: 60, st: 100, lvl: d.lvl, r: model.radius || .4, h: model.height || 1.7,
     team: o.team || (d.ai === 'farm' ? 'tame' : d.ai === 'timid' ? 'wild' : d.undead ? 'undead' : d.faction || 'beast'), home: { x: p.x, z: p.z, r: o.r ?? 8 }, spawn: o.spawn, work: o.act, dkey: o.dkey });
@@ -407,7 +407,7 @@ export function interact() {
   if (o.kind === 'bed') { if (G.combatT > 0) { X.toast?.('Not with something trying to kill you.', 'warn'); return; } if (o.rent && !(S.world.flags.rent > S.clock) && !S.world.flags.innRoom) { X.toast?.('Rent the bed first.', 'warn'); return; } return X.sleep?.(o); }
   if (o.kind === 'station') return X.craft?.(o.st, o);
   if (o.kind === 'waystone') { if (!S.world.ways[o.id]) { S.world.ways[o.id] = 1; V.burst(o.x, o.y + 2.4, o.z, [.5, .9, 1], 16, 3); X.sfx?.('cast'); X.toast?.('The waystone remembers you.', 'quest'); emit('way', o.id); return; } return X.waystone?.(o); }
-  if (o.kind === 'well') { p.st = R.maxSt(); X.sfx?.('drink'); X.toast?.('Cold. Tastes of stone.'); return; }
+  if (o.kind === 'well') { if (X.heldWater?.(o)) return; p.st = R.maxSt(); X.sfx?.('drink'); X.toast?.('Cold. Tastes of stone.'); return; }
   if (o.kind === 'shrine') { if (S.world.flags.blessDay === dayOf()) { X.toast?.('The Four have heard you today.'); return; } S.world.flags.blessDay = dayOf(); R.applyFx(p, ['fortHp', 20, 900]); R.applyFx(p, ['regen', 1, 120]); p.fx = p.fx.filter(q => q.id !== 'poison' && q.id !== 'weak'); V.heal(p.x, p.y, p.z); X.sfx?.('heal'); X.toast?.('Blessing of the Four: health fortified.', 'skill'); return; }
   if (o.kind === 'board') return X.board?.(o);
   if (o.kind === 'lamp') { const out = !S.world.lampsOut[o.id]; if (out) S.world.lampsOut[o.id] = 1; else delete S.world.lampsOut[o.id]; X.sfx?.(out ? 'poof' : 'fire'); if (!out) V.burst(o.x, o.y, o.z, [1, .85, .4], 8, 2); X.toast?.(out ? 'The lamp goes dark.' : 'Lit.', '', 'lamp'); emit('lamp', o.id, !out); return; }

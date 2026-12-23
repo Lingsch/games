@@ -23,7 +23,7 @@ export function hostile(a, b) {
   if (tb === 'summon') return !a.brawl && (hostile(a, p) || !!AGGRO[ta]);
   if (tb === 'pc') return !!a.hostilePC || (AGGRO[ta] && !disguised(a) && !X.leaveBe?.(a));
   if (ta === 'pc') return !!b.hostilePC || !!AGGRO[tb];
-  if (ta === 'law' || ta === 'free') return !!AGGRO[tb] && (a.npc?.fight || false) && !(tb === 'choir' && !b.hostilePC && !b.revealed);
+  if (ta === 'law' || ta === 'free') return !!AGGRO[tb] && (a.npc?.fight || a.def?.townguard || false) && !(tb === 'choir' && !b.hostilePC && !b.revealed);
   if (AGGRO[ta]) return (tb === 'law' || tb === 'free') && ta !== 'choir' && (ta !== 'beast' || b.t === 'npc');
   return false;
 }
@@ -94,7 +94,7 @@ function stuffOf(e) { const k = e === P() ? '' : e.mk || ''; if (e !== P() && e.
 function provoke(t) {
   const p = P(); if (t.team === 'summon' || t.dead) return; t.ai.tgt = p; t.ai.alertT = 10; t.yielded = false;
   if (t.hostilePC || hostile(t, p)) { t.hostilePC = true; return; }
-  t.hostilePC = true; if (t.t === 'npc') { (S.npc[t.key] = S.npc[t.key] || {}).hostile = 1; Gm.commit('assault', 0, t); Gm.bark(t, t.npc.fight ? pick(['Right. You asked.', 'Wrong choice.', 'Guards!']) : pick(['Help! Help!', 'Murder!', 'Get away from me!']));
+  t.hostilePC = true; X.provoked?.(t); if (t.t === 'npc') { (S.npc[t.key] = S.npc[t.key] || {}).hostile = 1; Gm.commit('assault', 0, t); Gm.bark(t, t.npc.fight ? pick(['Right. You asked.', 'Wrong choice.', 'Guards!']) : pick(['Help! Help!', 'Murder!', 'Get away from me!']));
     for (const e of G.ents) if (e !== t && e.t === 'npc' && !e.dead && dist(e, t) < 30 && e.npc.faction === t.npc.faction && e.npc.fight && !e.follower && (t.npc.guard || !e.npc.guard)) { e.hostilePC = true; (S.npc[e.key] = S.npc[e.key] || {}).hostile = 1; } }
   else if (t.def?.owned) Gm.commit('livestock', 5, null);
   if (t.t === 'npc') for (const e of G.ents) if (e.def?.guards === t.key && !e.dead && dist(e, t) < 40) { e.hostilePC = true; e.ai.tgt = p; }      // a hound minds its master
@@ -445,6 +445,7 @@ export function updateAI(e, dt) {
     return;
   }
   if (n) return Gm.npcIdle(e, dt, spd);
+  if (e.city && (e.city.after && X.cityAfter(e, dt) || X.cityStep(e, dt, spd))) return;      // somebody who lives in a far town has a day of their own (cityday.js)
   // nothing to fight: work, graze, wander near home
   if (e.work && A.alertT <= 0) { e.an.speed = 0; if (dist(e, home) > 1.5) moveToward(e, home.x, home.z, spd * .5, dt, 1); return; }
   if (dist(e, home) > home.r + 16) { moveToward(e, home.x, home.z, spd * .8, dt, 2); return; }

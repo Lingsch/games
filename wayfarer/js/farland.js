@@ -61,89 +61,18 @@ function sprout(g, kind) {
   else { g.ico(1, 0, { p: [0, .35, 0], s: [1.2, .7, 1], col: [0x6a665c, 0xa8a498] }); } }
 // each zone builds its own way: [house style, fog and sky tint]
 import { regional, shelter, crown } from './regional.js';
-import {plans} from './streets.js';
+import { cityOf } from './cityplan.js';
+import { building, footing, wallUp, layWays, carver, lagoonOf, waterUp, decksUp, countryWays, wayField, cityReady, sortsOf, DECK, WL } from './cityart.js';
+import { doorName, shopHours, ROLE } from './cityfolk.js';
 import { GROW, grow, house, piece, trim } from './farart.js';
 import { Street, great, put } from './propart.js';
-const rooms=['Counting House','Lodge','Exchange','Reading Room','House'];
-function streets(g,L,hgt){
-  const path=paving(g,hgt);
-  const {roads,color}=plans[L.zone];
-  const deck=['isles','fen','sky','storm'].includes(L.zone);
-  path.tile=deck?TILE.planks:TILE.flag;
-  const main=plans[L.zone].width;
-  const edge=shade(color,.57);
-  if(L.zone==='isles'){
-    for(let i=-7;i<=7;i++)path(0,i,0,15.96,.95,i%2?0xb78256:0xbd8b59,.063);
-    for(let i=1;i<94;i++){
-      const a=i*2.4,r=12+23*h2(i,7,9),x=Math.sin(a)*r,z=Math.cos(a)*r;
-      if(hgt(x,z)<4.07)path(x,z,0,.53+h2(i,1,9),.1,0x95d5cc,.017);
-    }
-  }
-  if(L.zone==='river')for(const side of [-1,1]){
-    path(side*5,0,0,3.35,96,0x317888,.013);
-    for(const s of [-1,1])path(side*5+s*1.66,0,0,.25,96,0x9d8e7a,.025);
-    for(const z of [-21,0,6,20])for(let i=-3;i<=3;i++)
-      path(5*side+i*.56,z,0,.55,3.45,i%2?0x8b4731:0xb35f3d,.1-.006*Math.abs(i));
-  }
-  if(L.zone==='market')for(const side of [-1,1])for(let j=0;j<4;j++){
-    const x=side*(11+j*2.8),top=hgt(x,0)+4.22;
-    for(const z of [-4.12,4.12]){
-      const bottom=hgt(x,z);
-      g.box(.1,top-bottom,.1,{p:[x,(top+bottom)/2,z],col:0x725032});
-    }
-    g.box(.1,.1,8.5,{p:[x,top,0],col:0x725032});
-    for(let i=0;i<7;i++){
-      const z=i*1.12-3.66;
-      g.poly([[x,top,z],[x,top,z+1.09],[x+.43,top-.85,z+.55]],{ds:1,col:[0xf2bc41,0xb74427,0x318d81][(i+j)%3]});
-    }
-  }
-  const seen=new Set();
-  for(const line of roads)for(let i=1;i<line.length;i++){
-    const width=line===roads[0]?main:Math.min(3.25,main);
-    const [x,z]=line[i-1],[u,v]=line[i],len=Math.hypot(u-x,v-z);
-    const key=[[x,z],[u,v]].map(p=>p.join(',')).sort().join('|');
-    if(seen.has(key))continue;
-    seen.add(key);
-    const midX=(x+u)/2,midZ=(z+v)/2,angle=Math.atan2(u-x,v-z);
-    path(midX,midZ,angle,width,len+.46,color);
-    if(deck){
-      const n=Math.ceil(len/1.12);
-      for(let k=0;k<n;k++){
-        const t=(k+.5)/n;
-        path(x+(u-x)*t,z+(v-z)*t,angle,width+.18,len/n-.064,shade(color,k%2?.89:1.1),.068);
-      }
-    }
-    if(!['elder','shire','plains','fen'].includes(L.zone))for(const s of [-1,1]){
-      const l=s*width*.47;
-      path(midX+l*Math.cos(angle),midZ-l*Math.sin(angle),angle,.14,len+.13,edge,.079);
-    }
-    // Cross courses mark the climbs. They follow the continuous walking
-    // surface, so the player camera never bounces between individual treads.
-    if(!deck){
-      const n=Math.ceil(len/.74);
-      for(let k=0;k<n;k++){
-        const a=x+(u-x)*(k+.5)/n,b=z+(v-z)*(k+.5)/n;
-        const slope=Math.abs(hgt(a+.5*Math.sin(angle),b+.5*Math.cos(angle))-hgt(a-.5*Math.sin(angle),b-.5*Math.cos(angle)));
-        if(slope>.23)path(a,b,angle,width-.36,.14,shade(color,.52),.056);
-      }
-    }
-    if(i<line.length-1)path(u,v,angle,width,width,color,.083);
-  }
-}
-function address(L,i){
-  const [x,z,yaw]=plans[L.zone].lots[i];
-  const big=i===5||(i===8&&L.places.cities>0);
-  const w=big?6.1:4.4,style=LOOK[L.zone][0];
-  const reach=w*({mound:.62,round:.55,yurt:.52,brass:.5,comb:.5}[style]||.4)+1.1;
-  const at={x:x+Math.sin(yaw)*reach,z:z+Math.cos(yaw)*reach,yaw};
-  const name=cap(L.town)+' · '+rooms[i%5]+' '+(1+Math.floor(i/5));
-  return {x,z,yaw,big,at,name};
-}
+// Every building of the town, in the order of its rooms (ward_x_y_0 and up). The plan is the seed's (cityplan.js).
+function address(L,i){const b=cityOf(L).lots[i];return {...b,name:doorName(L,i)};}
 function districtRoom(id){
   const m=/^ward_(\d+)_(\d+)_(\d+)$/.exec(id);
-  if(!m||+m[3]>=30)return null;
-  const L=F.landAt(seedOf(),+m[1],+m[2],sizeOf()),i=+m[3],b=address(L,i);
-  return wardRoom(id,b.name,L.zone,i,'far_'+m[1]+'_'+m[2],b.at);
+  if(!m)return null;
+  const L=F.landAt(seedOf(),+m[1],+m[2],sizeOf()),i=Math.min(+m[3],cityOf(L).lots.length-1),b=address(L,i);
+  return X.cityRoom?.(id,L,i,b)||wardRoom(id,b.name,L.zone,i,'far_'+m[1]+'_'+m[2],b.at);
 }
 const LOOK = { frost: ['long', '#c8d8e8'], storm: ['boat', '#a8b8c4'], isles: ['stilt', '#b8e0e8'], plains: ['yurt', '#d8d8b0'], sands: ['cube', '#e8d8b0'], canyon: ['adobe', '#e8c8a0'], jungle: ['step', '#a8c8a0'], river: ['pagoda', '#c8d8c0'], fen: ['stilt', '#98a898'], peaks: ['stonehut', '#c0c8d8'], fire: ['round', '#c89880'], sky: ['balloon', '#d8e8ff'], elder: ['mound', '#8890b0'], dead: ['crypt', '#a0a0a8'], machine: ['brass', '#c0b8a0'], under: ['cap', '#5a5078'], shire: ['cottage', '#c8e0d0'], empire: ['marble', '#d8d0c0'], giant: ['tree', '#b8d0b8'], bright: ['cube', '#c8e0f0'], market: ['cottage', '#d0c8b8'], dream: ['balloon', '#c8b8e8'], godbones: ['long', '#d8d0c0'], hive: ['comb', '#e8d8a0'] };
 function ridge(g,width,depth,y,rise,color,wall) {
@@ -184,91 +113,73 @@ const camp = (g, col, k) => { g.push(0, 0, 0, 0, k / .66); shelter(g, 0, 0, 0, 0
 const cairn = g => { g.ico(.6, 0, { p: [0, .3, 0], col: 0x7a766c }); g.ico(.42, 0, { p: [0, .85, 0], col: 0x8a867c }); g.ico(.28, 0, { p: [0, 1.25, 0], col: 0x9a968c }); g.cyl(.06, .06, 1.6, 4, { p: [1.2, .8, 0], col: 0x5a4028 }); g.box(1, .5, .06, { p: [1.2, 1.5, 0], col: 0xc8b088 }); };
 const gate = g => { g.box(7, 5, 2, { p: [0, 2.5, -1], col: [0x2a2a30, 0x5a5a64] }); g.box(2.6, 3.4, .3, { p: [0, 1.7, .1], col: 0x08080c }); for (const sx of [-1.8, 1.8]) g.cyl(.3, .36, 4.4, 6, { p: [sx, 2.2, .4], col: 0x4a4a54 }); g.ico(.3, 0, { p: [0, 4.2, .3], col: 0xff9040, glow: 2 }); };
 function build(id) { const m = /^far_(\d+)_(\d+)$/.exec(id); if (!m) return null; const L = F.landAt(seedOf(), +m[1], +m[2], sizeOf()), half = HALF[L.size], n = half * 2 / STEP + 1, sd = (L.seed ^ (L.gx * 7349 + L.gy * 9151)) | 0, r = F.rng(sd), amp = AMP[L.zone] || 5;
-  const radius=plans[L.zone].radius, fine=4*Math.ceil((radius+18)/4);
+  const P = cityOf(L), radius = P.radius, fine = Math.min(half, 4 * Math.ceil((radius + 18) / 4)); if (P.water?.lagoon) lagoonOf(P); const carve = carver(P);
   const H = new Float32Array(n * n), B = new Uint8Array(n * n), bio = L.biomes, at = (i, j) => H[Math.max(0, Math.min(n - 1, j)) * n + Math.max(0, Math.min(n - 1, i))];
-  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const x = -half + i * STEP, z = -half + j * STEP, d = Math.hypot(x, z); let h = (vn(x / 46, z / 46, sd) * .6 + vn(x / 19, z / 19, sd + 1) * .3 + vn(x / 7, z / 7, sd + 2) * .1) * amp * 2 - amp * .4; const k = Math.min(1, Math.max(0, (d - radius) / 17)); h = 2 + (h - 2) * k * k; H[j * n + i] = Math.max(.6, h + 2); B[j * n + i] = Math.min(bio.length - 1, Math.floor(vn(x / 70 + 9, z / 70 + 5, sd + 5) * bio.length * .999)); }
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const x = -half + i * STEP, z = -half + j * STEP, d = Math.hypot(x, z); let h = (vn(x / 46, z / 46, sd) * .6 + vn(x / 19, z / 19, sd + 1) * .3 + vn(x / 7, z / 7, sd + 2) * .1) * amp * 2 - amp * .4; const k = Math.min(1, Math.max(0, (d - radius) / 17)); h = 2 + (h - 2) * k * k; h = Math.max(.6, h + 2); H[j * n + i] = carve ? carve(x, z, h) : h; B[j * n + i] = Math.min(bio.length - 1, Math.floor(vn(x / 70 + 9, z / 70 + 5, sd + 5) * bio.length * .999)); }
   const base = (x, z) => { const fx = Math.max(0, Math.min(n - 1.001, (x + half) / STEP)), fz = Math.max(0, Math.min(n - 1.001, (z + half) / STEP)), i = fx | 0, j = fz | 0, u = fx - i, v = fz - j; return triangle(at(i,j),at(i+1,j),at(i,j+1),at(i+1,j+1),u,v); };
-  const hgt=relief(L,base,address);
+  const ground = relief(P, base, carve || undefined);
   const bAt = (x, z) => B[Math.max(0, Math.min(n - 1, Math.round((z + half) / STEP))) * n + Math.max(0, Math.min(n - 1, Math.round((x + half) / STEP)))];
-  const c = { id, name: cap(L.name), outdoor: false, far: L, land: 'far', group: new THREE.Group(), hgt, col: new CGrid(16), objs: [], lights: [], ents: [], spots: {}, lamps: [], fires: [], emit: [], mobs: [], half, amb: { fog: '#b8c8d4', near: 70, far: 230, sun: [1, .96, .86], shade: [.5, .52, .62] } };
-  const g = new GB(), look = LOOK[L.zone] || ['hut', '#b8c8d4']; g.street = new Street(); X.farArtReady?.(L.zone); c.amb.fog = look[1]; if (L.zone === 'under') { c.amb.sun = [.6, .55, .8]; c.amb.shade = [.25, .22, .4]; c.dark = 1; } else if (L.zone === 'dead') { c.amb.sun = [.8, .8, .85]; c.amb.shade = [.4, .42, .48]; } else if (L.zone === 'fire') { c.amb.sun = [1, .8, .65]; c.amb.shade = [.5, .36, .36]; }
-  function tidal(x,z,out){
-    if(L.zone!=='isles')return;
-    const d=Math.hypot(x,z)+3*Math.sin(x*.23+z*.17);
-    const wet=Math.min(1,Math.max(0,(radius-d)/8)),wave=h2(x,z,21)*.09;
-    out.r+=(.052-out.r)*wet;
-    out.g+=(.45+wave-out.g)*wet;
-    out.b+=(.51+wave-out.b)*wet;
-  }
+  const c = { id, name: cap(L.name), outdoor: false, far: L, plan: P, land: 'far', group: new THREE.Group(), hgt: ground, col: new CGrid(16), objs: [], lights: [], ents: [], spots: {}, lamps: [], fires: [], glows: [], emit: [], mobs: [], half, amb: { fog: '#b8c8d4', near: 70, far: 230, sun: [1, .96, .86], shade: [.5, .52, .62] } };
+  const g = new GB(), look = LOOK[L.zone] || ['hut', '#b8c8d4']; g.street = new Street(); g.shell = (q, wall, roof, zone, sort) => shell(q, look[0], wall, roof, zone, false, sort); X.farArtReady?.(L.zone); cityReady(L.zone); c.amb.fog = look[1]; if (L.zone === 'under') { c.amb.sun = [.6, .55, .8]; c.amb.shade = [.25, .22, .4]; c.dark = 1; } else if (L.zone === 'dead') { c.amb.sun = [.8, .8, .85]; c.amb.shade = [.4, .42, .48]; } else if (L.zone === 'fire') { c.amb.sun = [1, .8, .65]; c.amb.shade = [.5, .36, .36]; }
+  const hgt = decksUp(c, g, P, ground, L.zone); c.hgt = hgt; c.ground = ground;
+  // what grows, and where the wild places are: both on the land's own stream of chance, as they have always been
+  const plants = [], nProp = Math.round(half * half / 55); for (let i = 0; i < nProp; i++) { const x = (r() * 2 - 1) * (half - 4), z = (r() * 2 - 1) * (half - 4); if (Math.hypot(x, z) < 36) continue; const b = bio[bAt(x, z)], kind = r() < .72 ? b.grows : 'none', s = .8 + r() * .7, a = r() * TAU, k = GROW[kind] && kind !== 'none' ? 1 : .7 + r() * .6; plants.push([x, z, kind, s * k, a]); }
+  const spots = [], sea = P.face && Math.atan2(P.face[0], P.face[1]); for (let i = 0; i < 6; i++) { const q = r() * .5; let a = i / 6 * TAU + q; const e = .5 + r() * .28; if (P.face) a = sea + Math.PI + ((i + q) / 6 - .54) * 3.7; const d = Math.min(half - 9, Math.max(P.reach(a) + 14, half * e)); spots.push({ x: Math.sin(a) * d, z: Math.cos(a) * d, name: L.wilds[i] }); }
+  if (P.water?.flow) for (const s of spots) for (let k = 0; k < 40 && P.water.d(s.x, s.z) < 9; k++) { const a = Math.atan2(s.x, s.z) + .05, d = Math.hypot(s.x, s.z); s.x = Math.sin(a) * d; s.z = Math.cos(a) * d; }
+  const ways = countryWays(P, half, spots), way = wayField(ways); c.ways = ways;
   // the ground: one mesh, laid like the Vale's own (glsl.js, GROUND). Each kind of country says what it is made of, and slopes, streets and the sea do the rest
-  { const pos=[];
-    for(let z=-half;z<half;z+=STEP)for(let x=-half;x<half;x+=STEP){
-      const size=x>=-fine&&x<fine&&z>=-fine&&z<fine?2:STEP;
-      for(let a=x;a<x+STEP;a+=size)for(let b=z;b<z+STEP;b+=size){
-        const u=a+size,v=b+size;
-        const p=[a,hgt(a,b),b],q=[a,hgt(a,v),v],r=[u,hgt(u,b),b],s=[u,hgt(u,v),v];
-        pos.push(...p,...q,...r,...r,...q,...s);
-      }
-    }
-    const lo = bio.map(b => hx(b.lo)), hi = bio.map(b => hx(b.hi)), soils = bio.map(soilOf), out = new THREE.Color(), pc = hx(plans[L.zone].color), dirt = [pc[0] * .5 + .31, pc[1] * .5 + .27, pc[2] * .5 + .21];
+  { const pos = [];
+    for (let z = -half; z < half; z += STEP) for (let x = -half; x < half; x += STEP) { const size = x >= -fine && x < fine && z >= -fine && z < fine || way(x + 2, z + 2) < 4 ? 2 : STEP;
+      for (let a = x; a < x + STEP; a += size) for (let b = z; b < z + STEP; b += size) { const u = a + size, v = b + size, p = [a, ground(a, b), b], q = [a, ground(a, v), v], e = [u, ground(u, b), b], s = [u, ground(u, v), v]; pos.push(...p, ...q, ...e, ...e, ...q, ...s); } }
+    const lo = bio.map(b => hx(b.lo)), hi = bio.map(b => hx(b.hi)), soils = bio.map(soilOf), out = new THREE.Color(), pc = hx(P.color), dirt = [pc[0] * .5 + .31, pc[1] * .5 + .27, pc[2] * .5 + .21], stone = P.cls === 'city' && !DECK(L.zone) && !['plains', 'elder', 'giant'].includes(L.zone), wetAt = P.water && !P.ice ? P.water.d : null, green = bio.map(b => { const a = hx(b.lo), e = hx(b.hi); return a[1] + e[1] > (a[0] + e[0]) * 1.03 && a[1] + e[1] > (a[2] + e[2]) * 1.05; });
     // what lies at a place: [paved, trodden, bare rock, open earth, woodland, kind of earth], and its colour in `out`
-    const soil = (x, z, y = hgt(x, z)) => { const k = bAt(x, z), s = soils[k], q = Math.min(1, Math.max(0, (y - 1.5) / (amp * 1.6))) * .8 + h2(x, z, 3) * .2, d = Math.hypot(x, z), town = d < 30 ? 1 - d / 30 : 0; let earth = s[0], wood = s[1], kind = s[2]; out.setRGB(lo[k][0] + (hi[k][0] - lo[k][0]) * q, lo[k][1] + (hi[k][1] - lo[k][1]) * q, lo[k][2] + (hi[k][2] - lo[k][2]) * q); tidal(x, z, out); if (kind === 11 && out.r > .62 && out.b > .74) out.multiplyScalar(1.16);      // snow is white
-      if (L.zone === 'isles' && d < radius + 3) { if (y > 4.25) { out.setRGB(.36, .54, .26); earth = 0; } else { earth = 1; wood = 0; kind = 11; } } const steep = Math.max(Math.abs(hgt(x + 1, z) - hgt(x - 1, z)), Math.abs(hgt(x, z + 1) - hgt(x, z - 1))) / 2, rock = d < radius + 3 ? Math.min(.9, Math.max(0, (steep - .28) * 1.88)) : smooth((steep - .58) / .3); if (d < radius + 3) out.multiplyScalar(Math.min(1, .86 + .016 * y));
-      return [0, L.zone === 'isles' ? 0 : Math.min(.92, town * 1.5), rock, earth, wood, kind]; };
+    const soil = (x, z, y = ground(x, z)) => { const k = bAt(x, z), s = soils[k], q = Math.min(1, Math.max(0, (y - 1.5) / (amp * 1.6))) * .8 + h2(x, z, 3) * .2, d = Math.hypot(x, z), e = d < radius + 14 ? P.edge(x, z) : -20; let earth = s[0], wood = s[1], kind = s[2], pave = 0, trod = 0; out.setRGB(lo[k][0] + (hi[k][0] - lo[k][0]) * q, lo[k][1] + (hi[k][1] - lo[k][1]) * q, lo[k][2] + (hi[k][2] - lo[k][2]) * q); if (kind === 11 && out.r > .62 && out.b > .74) out.multiplyScalar(1.16);      // snow is white
+      const near = d < radius + 3, steep = Math.max(Math.abs(ground(x + 1, z) - ground(x - 1, z)), Math.abs(ground(x, z + 1) - ground(x, z - 1))) / 2, rock = near ? Math.min(.9, Math.max(0, (steep - .28) * 1.88)) : smooth((steep - .58) / .3); if (near) out.multiplyScalar(Math.min(1, .88 + .012 * y));
+      if (e > -3) { const o = P.occ(x, z); trod = o === 1 ? .92 : o === 2 || o === 3 ? .8 : (green[k] ? .34 : .66) + .3 * h2(x >> 1, z >> 1, 77); if (stone) { pave = o === 1 || d < P.P0 ? .9 : d < radius * .62 && o ? .55 : 0; if (pave) trod *= .4; } trod *= Math.min(1, (e + 3) / 3); wood *= .3; }
+      const w = way(x, z); if (w < 1.6) trod = Math.max(trod, .95 * Math.min(1, Math.max(0, (1.7 - w) / 1.9)));
+      if (wetAt) { const v = y - WL; if (v < .75) { const t = Math.min(1, Math.max(0, (.75 - v) / .5)); earth = earth * (1 - t) + t; kind = 11; wood *= 1 - t; trod *= 1 - t; pave *= 1 - t; const sandy = [.86, .78, .58], mud = [.42, .38, .28], f = ['fen', 'dead', 'under', 'jungle', 'machine', 'elder'].includes(L.zone) ? mud : L.zone === 'fire' ? [.2, .18, .18] : sandy; out.r += (f[0] - out.r) * t; out.g += (f[1] - out.g) * t; out.b += (f[2] - out.b) * t; } }
+      else if (P.ice && P.water.d(x, z) < .4) { out.setRGB(.74, .9, .98); earth = 0; trod = 0; wood = 0; pave = 0; kind = 11; }
+      return [pave, Math.min(.95, trod), rock * (1 - pave), earth, wood, kind]; };
     c.soil = soil; const N = pos.length / 3, nor = new Float32Array(N * 3), col = new Uint8Array(N * 3), dc = new Uint8Array(N * 3), w0 = new Uint8Array(N * 4), w1 = new Uint8Array(N * 4), seen = new Map(), u8 = v => Math.max(0, Math.min(255, v * 255 + .5 | 0));
-    for (let i = 0; i < N; i++) { const x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2], key = x * 4096 + z; let k = seen.get(key); if (k === undefined) { seen.set(key, i); const w = soil(x, z, y), nx = hgt(x - 1, z) - hgt(x + 1, z), nz = hgt(x, z - 1) - hgt(x, z + 1), l = Math.hypot(nx, 2, nz); nor[i * 3] = nx / l; nor[i * 3 + 1] = 2 / l; nor[i * 3 + 2] = nz / l; col[i * 3] = u8(out.r); col[i * 3 + 1] = u8(out.g); col[i * 3 + 2] = u8(out.b); for (let q = 0; q < 3; q++) dc[i * 3 + q] = u8(dirt[q]); for (let q = 0; q < 4; q++) w0[i * 4 + q] = u8(w[q]); w1[i * 4] = u8(w[4]); w1[i * 4 + 1] = w[5]; }
+    for (let i = 0; i < N; i++) { const x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2], key = x * 4096 + z; let k = seen.get(key); if (k === undefined) { seen.set(key, i); const w = soil(x, z, y), nx = ground(x - 1, z) - ground(x + 1, z), nz = ground(x, z - 1) - ground(x, z + 1), l = Math.hypot(nx, 2, nz); nor[i * 3] = nx / l; nor[i * 3 + 1] = 2 / l; nor[i * 3 + 2] = nz / l; col[i * 3] = u8(out.r); col[i * 3 + 1] = u8(out.g); col[i * 3 + 2] = u8(out.b); for (let q = 0; q < 3; q++) dc[i * 3 + q] = u8(dirt[q]); for (let q = 0; q < 4; q++) w0[i * 4 + q] = u8(w[q]); w1[i * 4] = u8(w[4]); w1[i * 4 + 1] = w[5]; }
       else { for (let q = 0; q < 3; q++) { nor[i * 3 + q] = nor[k * 3 + q]; col[i * 3 + q] = col[k * 3 + q]; dc[i * 3 + q] = dc[k * 3 + q]; } for (let q = 0; q < 4; q++) { w0[i * 4 + q] = w0[k * 4 + q]; w1[i * 4 + q] = w1[k * 4 + q]; } } }
     const geo = new THREE.BufferGeometry(), A = (n, a, k, u) => geo.setAttribute(n, new THREE.BufferAttribute(a, k, u)); A('position', new Float32Array(pos), 3); A('normal', nor, 3); A('color', col, 3, true); A('aDirt', dc, 3, true); A('aW0', w0, 4, true); A('aW1', w1, 4); A('aRut', new Int8Array(N * 2), 2, true); c.group.add(new THREE.Mesh(geo, M.terrain));
-    c.gcol = (x, z, out) => { const k = bAt(x, z), q = Math.min(1, Math.max(0, (hgt(x, z) - 1.5) / (amp * 1.6))) * .8 + h2(x, z, 3) * .2; out.setRGB(lo[k][0] + (hi[k][0] - lo[k][0]) * q, lo[k][1] + (hi[k][1] - lo[k][1]) * q, lo[k][2] + (hi[k][2] - lo[k][2]) * q); tidal(x,z,out); return k; }; }      // the ground's colour at a point, for what grows on it (farsky.js)
-  // what grows
-  const nProp = Math.round(half * half / 55); for (let i = 0; i < nProp; i++) { const x = (r() * 2 - 1) * (half - 4), z = (r() * 2 - 1) * (half - 4); if (Math.hypot(x, z) < 36) continue; const b = bio[bAt(x, z)], kind = r() < .72 ? b.grows : 'none', edge = Math.hypot(x,z)<radius+2;
-    // Keep the original generator stream for quest sites beyond the town.
-    const cr = plant(edge?new GB():g, kind, x, hgt(x, z), z, r); if (cr&&!edge) { c.col.add({ x, z, r: cr, low: true }); if (cr >= .25) (c.hooks = c.hooks || []).push({ x, z, y: hgt(x, z), top: 3.6, tree: true }); } }
-  streets(g,L,hgt);
-  const path=paving(g,hgt);path.tile=['isles','fen','sky','storm'].includes(L.zone)?TILE.planks:TILE.flag;
-  const pal = [[0xe8dcc0, 0x8a3a2a], [0xd0c8b0, 0x3a5a7a], [0xc8b090, 0x5a3a20], [0xe0e0d8, 0x2a2a30], [0xb89868, 0x7a2a1a], [0xd8d0c0, 0x3a6a3a]][(h2(L.gx, L.gy, 9) * 6) | 0], P = L.places;
-  for(let i=0;i<30;i++){
-    const {x,z,yaw,big,at,name}=address(L,i);
-    const v=i%5,roof=shade([pal[1],0x944936,0x276169,0x97662c,0x49455a][(v+L.gx)%5],.88+.09*(v%4));
-    const wall=shade(pal[0],.8+.06*(v%4));
-    const w=big?6.1:4.4,sn=Math.sin(yaw),cs=Math.cos(yaw),front=Math.hypot(at.x-x,at.z-z)-.88;
-    const y=hgt(x+sn*front,z+cs*front)+.075;
-    plinth(g,L.zone,x,z,yaw,w*(look[0]==='long'?1.29:1),w*.81,y,hgt);
-    c.col.add(hut(g,x,y,z,yaw,wall,roof,big,look[0],L.zone,false,i));
-    path(x+sn*3.61,z+cs*3.61,yaw,1.96,5.22,shade(plans[L.zone].color,.96),.043);
-    if(L.zone==='isles')for(let j=0;j<7;j++){
-      const d=1.88+j*.57;
-      path(x+sn*d,z+cs*d,yaw,2.04,.53,j%2?0xb57947:0x895534,.073);
-    }
-    c.objs.push({kind:'door',name,x:at.x,z:at.z,y:hgt(at.x,at.z),r:1.76,to:'ward_'+L.gx+'_'+L.gy+'_'+i});
-  }
+    c.gcol = (x, z, out) => { const k = bAt(x, z), q = Math.min(1, Math.max(0, (hgt(x, z) - 1.5) / (amp * 1.6))) * .8 + h2(x, z, 3) * .2; out.setRGB(lo[k][0] + (hi[k][0] - lo[k][0]) * q, lo[k][1] + (hi[k][1] - lo[k][1]) * q, lo[k][2] + (hi[k][2] - lo[k][2]) * q); return k; }; }      // the ground's colour at a point, for what grows on it (farsky.js)
+  if (P.water && !P.ice) waterUp(c, P, ground);
+  for (const [x, z, kind, s, a] of plants) { if (P.edge(x, z) > -4 || way(x, z) < 1.1 || P.water && P.water.d(x, z) < 1 || spots.some(q => Math.hypot(q.x - x, q.z - z) < 4)) continue; g.push(x, hgt(x, z), z, a, s); grow(g, kind, sprout); g.pop(); const cr = trunkOf(kind); if (cr) { c.col.add({ x, z, r: cr, low: true }); if (cr >= .25) (c.hooks = c.hooks || []).push({ x, z, y: hgt(x, z), top: 3.6, tree: true }); } }
+  const path = paving(g, ground); layWays(g, path, P, ground, L.zone);
+  // the buildings
+  const pal = [[0xe8dcc0, 0x8a3a2a], [0xd0c8b0, 0x3a5a7a], [0xc8b090, 0x5a3a20], [0xe0e0d8, 0x2a2a30], [0xb89868, 0x7a2a1a], [0xd8d0c0, 0x3a6a3a]][(h2(L.gx, L.gy, 9) * 6) | 0], T = L.places, tint = v => shade([pal[1], 0x944936, 0x276169, 0x97662c, 0x49455a][(v + L.gx) % 5], .92 + .05 * (v % 4)), first = tint(0);
+  P.lots.forEach((b, i) => { const v = i % sortsOf(b.kind), y = ground(b.x + Math.sin(b.yaw) * (b.hd + .5), b.z + Math.cos(b.yaw) * (b.hd + .5)) + .075; b.y = y; footing(g, L.zone, b, y, ground); building(g, L.zone, b, y, shade(pal[0], .88 + .05 * (v % 3)), b.role === 'seat' || b.role === 'temple' ? first : tint(v), i);
+    c.col.add({ x: b.x, z: b.z, hw: b.hw - .16, hd: b.hd - .16, yaw: b.yaw }); c.objs.push({ kind: 'door', name: doorName(L, i), x: b.at.x, z: b.at.z, y: hgt(b.at.x, b.at.z), r: b.kind === 'keep' ? 2.6 : 1.76, to: 'ward_' + L.gx + '_' + L.gy + '_' + i, lot: i, lockId: 'ward_' + L.gx + '_' + L.gy + '_' + i, hours: ROLE[b.role] ? b.role === 'villa' ? [8, 20] : shopHours(b.role) : b.kind === 'hovel' ? null : [6.5, 21.5] }); });
+  if (P.wall) wallUp(c, g, L.zone, P.wall, ground, first); if (P.inner) wallUp(c, g, L.zone, P.inner.wall, ground, first, .92);
   g.push(0,hgt(0,-1.5),-1.5); piece(g,'c_'+L.zone,[L.zone],civic,0,0,0,0,1,170); g.pop(); c.col.add({ x: 0, z: -1.5, r: 1.6 });
   // villages and camps out in the country
-  const spots = []; for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + r() * .5, d = Math.max(radius+13,half * (.5 + r() * .28)), x = Math.sin(a) * d, z = Math.cos(a) * d; spots.push({ x, z, name: L.wilds[i] }); }
-  const homes = []; let vi = 0; for (let k = 0; k < Math.min(3, P.villages); k++, vi++) { const s = spots[vi % 5]; homes.push({ i: vi % 5, type: 'village' }); for (let i = 0; i < 3; i++) { const a = i * 2.1, x = s.x + Math.sin(a) * 7, z = s.z + Math.cos(a) * 7; c.col.add(hut(g, x, hgt(x, z), z, a + Math.PI, pal[0], pal[1], false, look[0], L.zone, true, i)); } }
-  for (let k = 0; k < Math.min(3, P.camps); k++, vi++) { const s = spots[vi % 5]; homes.push({ i: vi % 5, type: 'camp' }); for (let i = 0; i < 3; i++) { const a = i * 2.1 + 1, x = s.x + Math.sin(a) * 5, z = s.z + Math.cos(a) * 5; piece(g,'tent',[pal[1],.66+.05*i],camp,x,hgt(x,z),z,a+Math.PI,1,60); } piece(g,'campfire',[],b=>b.ico(.3,0,{p:[0,.1,0],col:0x4a4038}),s.x,hgt(s.x,s.z),s.z); c.fires.push({ x: s.x, y: hgt(s.x, s.z) + .5, z: s.z }); }
+  const homes = []; let vi = 0; for (let k = 0; k < Math.min(3, T.villages); k++, vi++) { const s = spots[vi % 5]; homes.push({ i: vi % 5, type: 'village' }); for (let i = 0; i < 3; i++) { const a = i * 2.1, x = s.x + Math.sin(a) * 7, z = s.z + Math.cos(a) * 7; c.col.add(hut(g, x, hgt(x, z), z, a + Math.PI, pal[0], pal[1], false, look[0], L.zone, true, i)); } }
+  for (let k = 0; k < Math.min(3, T.camps); k++, vi++) { const s = spots[vi % 5]; homes.push({ i: vi % 5, type: 'camp' }); for (let i = 0; i < 3; i++) { const a = i * 2.1 + 1, x = s.x + Math.sin(a) * 5, z = s.z + Math.cos(a) * 5; piece(g,'tent',[pal[1],.66+.05*i],camp,x,hgt(x,z),z,a+Math.PI,1,60); } piece(g,'campfire',[],b=>b.ico(.3,0,{p:[0,.1,0],col:0x4a4038}),s.x,hgt(s.x,s.z),s.z); c.fires.push({ x: s.x, y: hgt(s.x, s.z) + .5, z: s.z }); }
   // wild places: a cairn and a sign at each; the sixth is the deep place
   spots.forEach((s, i) => { const y = hgt(s.x, s.z); if (i < 5) { piece(g, 'fl_cairn', [], cairn, s.x + 2.5, y, s.z, 0, 1, 60); c.objs.push({ kind: 'touch', id: `${id}_sign${i}`, x: s.x + 3.7, y, z: s.z, r: 2.2, name: cap(s.name), verb: 'Read the sign', act: () => X.toast?.(F.signOf(L, i), 'quest') }); }
     else { piece(g, 'fl_deep', [], gate, s.x, y, s.z, 0, 1, 110); c.col.add({ x: s.x, z: s.z - 1, hw: 3.5, hd: 1, yaw: 0 }); c.fires.push({ x: s.x, y: y + 4.2, z: s.z + .3 }); const dk = X.farDeepKey?.(L); if (dk) c.objs.push({ kind: 'door', id: `${id}_deep`, x: s.x, y, z: s.z + 1.4, r: 2.6, to: dk, back: { x: s.x, z: s.z + 4, yaw: 0 }, name: cap(L.dungeon.name) }); else c.objs.push({ kind: 'touch', id: `${id}_deep`, x: s.x, y, z: s.z + 1.4, r: 2.6, name: cap(L.dungeon.name), verb: 'Look in', act: () => X.toast?.(`${cap(L.dungeon.name)}: ${L.dungeon.odd}.`, 'quest') }); } });
-  c.far.spots = spots; c.far.homes = homes; c.sprout = sprout; trim(c, g, L, plans[L.zone], hgt, address);
-  // a few graves west of the square, a book on a stand, and something on the road at each wild place nobody lives at
-  for (let i = 0; i < 3; i++) { const x = -27 - i * 2.2, z = -24 + (i % 2) * 1.5, y = hgt(x, z); piece(g, 'headstone', [i], b => b.box(.8, 1.1, .2, { p: [0, .55, 0], col: [0x7a7a80, 0xb0b0b8] }), x, y, z, .2 * i); c.objs.push({ kind: 'touch', id: `${id}_grave${i}`, x, y, z: z + .7, r: 1.8, name: 'A Grave', verb: 'Read', act: () => X.say?.('A Grave', [F.graveOf(L, i)]) || X.toast?.(F.graveOf(L, i), 'quest') }); }
-  { const x = 10, z = -10, y = hgt(x, z); piece(g, 'fl_book', [], b => { b.cyl(.1, .14, 1.1, 5, { p: [0, .55, 0], col: 0x5a4028 }); b.box(.8, .08, .6, { p: [0, 1.15, 0], r: [.35, 0, 0], col: 0x6a4a2a }); b.box(.6, .06, .44, { p: [0, 1.22, .02], r: [.35, 0, 0], col: 0xf0e8d0 }); }, x, y, z); c.objs.push({ kind: 'touch', id: id + '_book', x, y, z: z + .8, r: 1.9, name: 'A Book on a Stand', verb: 'Read', act: () => { const bk = F.bookOf(L, L.gx * 3 + L.gy + dayOf()), k = card({ title: esc(bk.name), cls: 'sm', body: `<p>${esc(bk.text)}</p><div class="rows" style="margin-top:8px"><div class="row" data-a="x"><span class="n">Close it</span></div></div>` }); bind(k, { x: () => close() }); open(k, { name: 'farbook' }); } }); }
+  c.far.spots = spots; c.far.homes = homes; c.sprout = sprout; X.cityUp?.(c, g, L, P, hgt); trim(c, g, L, P, hgt);
+  // the graves by the temple, a book on a stand, and something on the road at each wild place nobody lives at
+  { const Q = P.graves || { x: -7, z: -12, yaw: 0, hw: 2.9, hd: 2 }, cs = Math.cos(Q.yaw), sn = Math.sin(Q.yaw), n = P.graves ? 6 : 3; for (let i = 0; i < n; i++) { const u = ((i % 3) - 1) * 1.8, v = i < 3 ? .5 : -1.4, x = Q.x + u * cs + v * sn, z = Q.z - u * sn + v * cs, y = hgt(x, z); piece(g, 'headstone', [i % 3], b => b.box(.8, 1.1, .2, { p: [0, .55, 0], col: [0x7a7a80, 0xb0b0b8] }), x, y, z, Q.yaw + .12 * ((i % 3) - 1)); c.col.add({ x, z, r: .3, low: true, dressed: 1 }); if (i < 3) c.objs.push({ kind: 'touch', id: `${id}_grave${i}`, x: x + sn * .7, y, z: z + cs * .7, r: 1.5, name: 'A Grave', verb: 'Read', act: () => X.say?.('A Grave', [F.graveOf(L, i)]) || X.toast?.(F.graveOf(L, i), 'quest') }); } }
+  { const x = 9, z = -9, y = hgt(x, z); piece(g, 'fl_book', [], b => { b.cyl(.1, .14, 1.1, 5, { p: [0, .55, 0], col: 0x5a4028 }); b.box(.8, .08, .6, { p: [0, 1.15, 0], r: [.35, 0, 0], col: 0x6a4a2a }); b.box(.6, .06, .44, { p: [0, 1.22, .02], r: [.35, 0, 0], col: 0xf0e8d0 }); }, x, y, z); c.objs.push({ kind: 'touch', id: id + '_book', x, y, z: z + .8, r: 1.9, name: 'A Book on a Stand', verb: 'Read', act: () => { const bk = F.bookOf(L, L.gx * 3 + L.gy + dayOf()), k = card({ title: esc(bk.name), cls: 'sm', body: `<p>${esc(bk.text)}</p><div class="rows" style="margin-top:8px"><div class="row" data-a="x"><span class="n">Close it</span></div></div>` }); bind(k, { x: () => close() }); open(k, { name: 'farbook' }); } }); }
   for (let i = 0; i < 5; i++) { if (homes.some(h => h.i === i)) continue; const sp = spots[i], x = sp.x - 3, z = sp.z + 3, y = hgt(x, z); piece(g, 'crate', [.62], b => b.box(.5, .5, .5, { p: [0, .25, 0], col: [0x8a6a40, 0xc8a870] }), x, y, z, .6); piece(g, 'sack', [], b => b.ico(.3, 0, { p: [0, .25, 0], col: 0xb89868 }), x + .62, hgt(x + .62, z + .1), z + .1, 1.1); c.objs.push({ kind: 'touch', id: `${id}_road${i}`, x, y, z, r: 2.2, name: 'Something by the Road', verb: 'Look', act: () => roadLook(c, i) }); }
   // board and waystone in the square
   { const y = hgt(4, 6); piece(g, 'board', [], b => { b.cyl(.08, .08, 2, 5, { p: [-.8, 1, 0], col: 0x5a4028 }); b.cyl(.08, .08, 2, 5, { p: [.8, 1, 0], col: 0x5a4028 }); b.box(2, 1.2, .1, { p: [0, 1.5, 0], col: [0x8a6a40, 0xc8a870] }); for (let i = 0; i < 4; i++) b.box(.4, .5, .02, { p: [-.6 + i * .4, 1.5 + (i % 2) * .15, .07], col: 0xf0e8d0 }); }, 4, y, 6, 0, 1, 60); c.objs.push({ kind: 'touch', id: id + '_board', x: 4, y, z: 6.8, r: 2.2, name: `Notices of ${L.town}`, verb: 'Read', act: () => boardCard(L) }); }
   { const y = hgt(-5, 5); piece(g, 'fl_way', [], b => { b.cyl(.5, .7, 2.4, 6, { p: [0, 1.2, 0], col: [0x6a7080, 0xb0b8c8] }); b.ico(.32, 0, { p: [0, 2.8, 0], col: 0x7affc8, glow: 2 }); }, -5, y, 5, 0, 1, 80); c.col.add({ x: -5, z: 5, r: .7 }); c.objs.push({ kind: 'touch', id: id + '_way', x: -5, y, z: 6, r: 2.4, name: `${L.town} Waystone`, verb: 'Touch', act: () => wayCard() }); }
-  g.street.raise(c, M.worldIn); c.group.add(g.mesh(M.worldIn)); c.spots.in = { x: 0, z: 10, yaw: Math.PI };
+  X.cityHeldUp?.(c, g, L, P, hgt); g.street.raise(c, M.worldIn); c.group.add(g.mesh(M.worldIn)); c.spots.in = { x: 0, z: 10, yaw: Math.PI };
   c.sync = () => people(c); return c; }
 { const b0 = X.buildCell; X.buildCell = id => districtRoom(id) || (/^far_\d+_\d+$/.test(id) ? build(id) : null) || b0?.(id) || null; }
 // ---------- people: the ruler and five named townsfolk, each with something to say ----------
 const foesOf = L => { const own = X.farPool?.(L); return own ? [...own, ...(FOES[L.zone] || ['bandit']).slice(0, 1)] : FOES[L.zone] || ['bandit']; };
 function people(c) { const L = c.far; if (c.folk?.length && c.folk.every(o => G.ents.includes(o.ent))) return;       // the game calls sync more than once; only people an empty square
   c.entered = (c.entered || 0) + 1; c.camOk = 0; c.wave = null; c.jw = null; c.folk = []; const mk = MOBS.traveller ? 'traveller' : null; if (!mk) return;
-  const add = (name, title, x, z, i) => { const e = Gm.spawnMob(mk, x, z, { r: 2, resident:[L,i], seed: L.gx * 31 + L.gy * 17 + i }); e.name = name; e.farWho = i; e.hp = e.hpMax = 400; const ob = { kind: 'touch', id: `${c.id}_p${i}`, x: e.x, y: e.y, z: e.z, r: 2.3, name, verb: 'Talk', title, act: () => talk(c, i), ent: e }; c.objs.push(ob); c.folk.push(ob); };
+  const add = (name, title, x, z, i) => { const e = Gm.spawnMob(mk, x, z, { r: 2, resident:[L,i], seed: L.gx * 31 + L.gy * 17 + i, tune: l => X.folkTune?.(L, i, title, l) }); e.name = name; e.farWho = i; e.hp = e.hpMax = 400; const ob = { kind: 'touch', id: `${c.id}_p${i}`, x: e.x, y: e.y, z: e.z, r: 2.3, name, verb: 'Talk', title, act: () => talk(c, i), ent: e }; c.objs.push(ob); c.folk.push(ob); };
   c.objs = c.objs.filter(o => !o.ent); add(`${L.ruler.title} ${L.ruler.name}`, 'rules here', 0, -7.5, -1); for (let i = 0; i < 5; i++) { const a = i / 5 * TAU + .6; add(L.folkNames[i].name, L.folkNames[i].trade, Math.sin(a) * 9, Math.cos(a) * 9, i); }
   // villagers and campers out in the country
-  (L.homes || []).forEach((h, k) => { const sp = L.spots[h.i], f = L.folkNames[5 + (k % 5)], e = Gm.spawnMob(mk, sp.x + 2, sp.z + 2, { r: 3, resident:[L,100+k], seed: L.gx * 13 + L.gy * 7 + 50 + k }); e.name = f.name; e.hp = e.hpMax = 300; e.farWho = 100 + k; const ob = { kind: 'touch', id: `${c.id}_v${k}`, x: e.x, y: e.y, z: e.z, r: 2.3, name: f.name, verb: 'Talk', ent: e, act: () => chat(c, k % 5) }; c.objs.push(ob); c.folk.push(ob); });
+  (L.homes || []).forEach((h, k) => { const sp = L.spots[h.i], f = L.folkNames[5 + (k % 5)], e = Gm.spawnMob(mk, sp.x + 2, sp.z + 2, { r: 3, resident:[L,100+k], seed: L.gx * 13 + L.gy * 7 + 50 + k, tune: l => X.folkTune?.(L, 100 + k, f.trade, l, 1) }); e.name = f.name; e.hp = e.hpMax = 300; e.farWho = 100 + k; const ob = { kind: 'touch', id: `${c.id}_v${k}`, x: e.x, y: e.y, z: e.z, r: 2.3, name: f.name, verb: 'Talk', ent: e, act: () => chat(c, k % 5) }; c.objs.push(ob); c.folk.push(ob); });
+  X.cityStart?.(c);
   // what is going on in town today, once a day
   { const s = LS(c.id), d = dayOf(); if (s.evDay !== d && !G.cell?.rav) { s.evDay = d; const ev = F.eventOf(L, d); setTimeout(() => X.toast?.(`${ev.what} ${ev.todo}`, 'quest'), 2500); } } }
 // someone met at a village or camp: who they are, what they do, and what they have heard
@@ -304,7 +215,7 @@ function jobTalk(c, j) { const L = c.far, s = LS(c.id), stt = jobState(c, j.k); 
 function jobTick(c) { const L = c.far, p = G.player; for (const j of jobsOf(c)) { if (jobState(c, j.k) !== 1) continue; const at = c.far.spots[j.place]; if (!c.jw || c.jw.k !== j.k) { if (c.jw || Math.hypot(p.x - at.x, p.z - at.z) > 12 || c.wave) continue; const n = JN[j.kind] ?? 2, pool = foesOf(L).filter(k => MOBS[k]), ents = []; for (let i = 0; i < n; i++) { const a = i / Math.max(1, n) * TAU + 1, e = Gm.spawnMob(pool[(i + 1) % pool.length] || 'bandit', at.x + Math.sin(a) * 5, at.z + Math.cos(a) * 5, {}); e.hostilePC = true; e.ai.tgt = p; e.hp = e.hpMax = Math.round(e.hpMax * (1 + L.level * .04)); e.dmgK = 1 + L.level * .03; e.lvl = L.level; ents.push(e); } c.jw = { k: j.k, ents }; if (n) X.sfx?.('alarm'); continue; }
     if (c.jw.ents.every(e => e.dead)) { c.jw = null; LS(c.id).jobs[j.k] = 2; X.toast?.(`${j.name}: done here. Back to ${j.who}.`, 'quest'); X.sfx?.('quest'); } } }
 // the quest as the journal and the line under the compass see it
-function sync(c) { const L = c.far, s = LS(c.id), Qn = quest(L), qid = 'fq_' + L.gx + '_' + L.gy; QD[qid] = { name: `${Qn.name} (${L.town})`, stages: { 100: `I settled ${L.name}.` }, mark: () => { const cc = G.cell; if (!cc || cc.id !== c.id) return null; const st = Qn.steps[s.q]; if (!st) return null; if (s.ph === 1) { const pi = placeOf(L, s.q, st); return pi < 0 ? { x: 0, z: 0 } : cc.far.spots[pi]; } const gi = giverOf(L, st), ob = (cc.folk || []).find(o => o.ent.farWho === gi); return ob ? { x: ob.x, z: ob.z } : { x: 0, z: 0 }; } };
+function sync(c) { const L = c.far, s = LS(c.id), Qn = quest(L), qid = 'fq_' + L.gx + '_' + L.gy; QD[qid] = { name: `${Qn.name} (${L.town})`, stages: { 100: `I settled ${L.name}.` }, mark: () => { const cc = G.cell; if (!cc || cc.id !== c.id) return null; const st = Qn.steps[s.q]; if (!st) return null; if (s.ph === 1) { const pi = placeOf(L, s.q, st); return pi < 0 ? { x: 0, z: 0 } : cc.far.spots[pi]; } const gi = giverOf(L, st), ob = (cc.folk || []).find(o => o.ent.farWho === gi); return ob ? ob.ent.inHall || { x: ob.x, z: ob.z } : { x: 0, z: 0 }; } };
   Qn.steps.forEach((st, i) => { QD[qid].stages[(i + 1) * 10] = st.text; }); const v = s.done ? 100 : (s.q + 1) * 10; S.quests[qid] = S.quests[qid] || { st: 0, day: dayOf() }; S.quests[qid].st = v; if (!s.done) S.track = qid; }
 function fieldTick(c, dt) { const L = c.far, s = LS(c.id); if (s.done || s.ph !== 1) return; const Qn = quest(L), st = Qn.steps[s.q], p = G.player; if (!st) return; const pi = placeOf(L, s.q, st), at = pi < 0 ? { x: 0, z: 14 } : c.far.spots[pi], d = Math.hypot(p.x - at.x, p.z - at.z);
   if (X.farDeepKey && (st.kind === 'delve' || st.kind === 'boss')) { if (st.kind === 'delve' ? s.deepSeen : s.bossDead) { s.ph = 2; X.toast?.(st.kind === 'boss' ? `${cap(L.threat.boss)} is dead. ${L.town} should hear it.` : `I have seen the heart of ${L.dungeon.name}. Back to ${st.who}.`, 'quest'); X.sfx?.('quest'); } return; }
@@ -334,7 +245,7 @@ EXTRA.push(cell => { if (!cell.outdoor) return; for (const dir in HOME) { const 
 // ---------- every frame in a far land: sky, folk, the field part of the quest, the edges ----------
 { const t0 = X.questTick; let tE = 0; X.questTick = dt => { t0?.(dt); const c = G.cell, p = G.player; if (!c?.far || !p) return; if (env.sky) { env.sky.visible = !c.dark; if (env.clouds) env.clouds.visible = !c.dark; }
   for (const o of c.folk || []) { o.x = o.ent.x; o.z = o.ent.z; o.y = o.ent.y; if (o.ent.dead && !o.gone) { o.gone = 1; o.r = 0; } }
-  if (!c.camOk) { c.camOk = 1; G.camPitch = .34; } fieldTick(c, dt); if ((tE -= dt) > 0 || G.menu || p.dead) return; tE = .4; jobTick(c); const h = c.half - 3, L = c.far; let dx = 0, dy = 0, from = null; if (p.x > h) { dx = 1; from = 'east'; } else if (p.x < -h) { dx = -1; from = 'west'; } else if (p.z > h) { dy = 1; from = 'south'; } else if (p.z < -h) { dy = -1; from = 'north'; } if (!from) return;
+  if (!c.camOk) { c.camOk = 1; G.camPitch = .34; } fieldTick(c, dt); X.cityTick?.(c, dt); if ((tE -= dt) > 0 || G.menu || p.dead) return; tE = .4; jobTick(c); const h = c.half - 3, L = c.far; let dx = 0, dy = 0, from = null; if (p.x > h) { dx = 1; from = 'east'; } else if (p.x < -h) { dx = -1; from = 'west'; } else if (p.z > h) { dy = 1; from = 'south'; } else if (p.z < -h) { dy = -1; from = 'north'; } if (!from) return;
   if (G.threat || G.combatT > 0) { p.x = Math.max(-h, Math.min(h, p.x)); p.z = Math.max(-h, Math.min(h, p.z)); X.toast?.('Not with something after you.', 'warn', 'faredge'); return; } X.farGo(L.gx + dx, L.gy + dy, from); }; }
 X.farQuestAt = c => { const L = c.far, s = LS(c.id), st = quest(L).steps[s.q]; return st ? placeOf(L, s.q, st) : null; };
 X.farLandTest = { build, FS, LS, talk, advance, quest, fieldTick, sync, HOME, farOpen, jobsOf, jobState, chat, roadLook };

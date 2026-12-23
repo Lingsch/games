@@ -22,6 +22,7 @@ const FROM = [[/rat/, 'ratfever', .08], [/drown|merrow/, 'bogrot', .06], [/skel|
 const DZ = () => S.disease || (S.disease = {});
 X.catchDisease = (id, quiet) => { if (!DISEASES[id] || DZ()[id]) return false; if (Math.random() < R.fxP('resDisease') / 100) return false; DZ()[id] = dayOf(); if (!quiet) { X.toast?.(`You have caught ${DISEASES[id].n}.`, 'warn'); R.journal(`I have caught ${DISEASES[id].n}. ${DISEASES[id].d} The temple can cure it, or a Cure Disease potion.`); } return true; };
 export const cureAll = () => { const n = Object.keys(DZ()).length; S.disease = {}; return n; };
+X.cureAll = cureAll;
 I('p_cure', { name: 'Cure Disease', type: 'potion', fx: [], wt: .5, val: 60, d: 'Bitter. It takes away any sickness you carry.' });
 { const was = X.useOther; X.useOther = (id, d) => { if (id === 'p_cure') { const n = cureAll(); R.removeItem(id, 1); X.sfx?.('drink'); X.toast?.(n ? 'The sickness leaves you.' : 'You were not sick. It was still bitter.'); return true; } return was ? was(id, d) : false; }; }
 // ---------- curses ----------

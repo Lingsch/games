@@ -2,6 +2,14 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 17.0', 'Cities, and who holds them', ['Every town in the Far Lands is a real place now, made from your world\'s seed. There are villages, towns and walled cities in fourteen layouts, each in the building style of its land. Some stand in the water, some climb a hill, some lie around a harbour.',
+    'Every door opens. Behind it is a shop, an inn, a temple, a bank, a school, a bath house, a guardhouse, a villa or somebody\'s home.',
+    'Everybody who lives there has a name, a trade, a house and a day. They work, eat, talk, drink and sleep. Shops shut in the evening, doors are locked at night, and people mind if you pick them.',
+    'The bank lends, and sends somebody if you forget. The school teaches. The oracle\'s stone answers one question a day. After dark you will find the ruler in the hall. A ferry goes from the end of the pier.',
+    'When one of the four ruins reaches a town, it takes it: the Dead Fleet in the north, the Combine in the west, the Overgrowth in the south, the Brood in the east. The streets, the sky, the people and the law all change.',
+    'Each ruin has rules of its own, posted at the gate. You are told once. After that you can pay, serve, or fight your way out. If you wear that ruin\'s mark, they leave you alone.',
+    'Somebody in every held town has not given in. Find them, and there is work to do in secret, then one great thing in front of everybody, and then the officer in the hall. A town that is freed becomes itself again.',
+    'An older journey carries on as it was. If you were standing where there is a house now, you are moved to the street.']],
   ['Build 16.48', 'The sixteen peoples', ['Everybody is made again: you, the townspeople, travellers, raiders and ghosts. Faces are drawn now, with eyes that look about and blink and change with a mood, and no two people have the same one.',
     'All sixteen peoples are themselves again: the Axolotl with its gills, the Grael in stone and embers, the Varr with mask and horns, the Moth with its wings, and the rest. Each has a head and a body of its own, and most come in eight sets of colours.',
     'A new journey opens with a new character maker. Pick your people, begin from a ready-made face or press Surprise me, then change what you like: height, weight and build, the shape of the head, eyes, brows, nose, mouth and ears.',

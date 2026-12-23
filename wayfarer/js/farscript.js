@@ -30,6 +30,7 @@ const HOME = { fjord: ['fjords', 'tundra', 'taiga', 'coast', 'glacier'], steppe:
 export const SIZES = { small: 8, medium: 16, large: 32, massive: 64 };       // lands round the world
 export const NEED = { ship: 'a ship', horse: 'a horse', hook: 'a vine-hook', dragon: 'a dragon' };
 function nameOf(r, P) { const b = pk(r, P.b); return pk(r, P.a) + b + (b === ' ' || b === '-' ? cap(pk(r, P.c)) : pk(r, P.c)); }
+export const nameIn = (L, r) => nameOf(r, PEOPLES.find(p => p.id === L.people) || PEOPLES[0]);      // one more name of that land's people
 // which way a place lies from the Vale, on a world that wraps: 'north' | 'south' | 'east' | 'west' | 'far'
 export function dirOf(gx, gy, n) { const w = v => { v = ((v % n) + n) % n; return v > n / 2 ? v - n : v; }; const x = w(gx), y = w(gy); if (Math.abs(x) === n / 2 && Math.abs(y) === n / 2) return 'far'; return Math.abs(x) > Math.abs(y) ? (x < 0 ? 'west' : 'east') : (y < 0 ? 'north' : 'south'); }
 export function distOf(gx, gy, n) { const w = v => { v = ((v % n) + n) % n; return v > n / 2 ? n - v : v; }; return Math.max(w(gx), w(gy)); }
@@ -62,7 +63,7 @@ export function fill(t, L, r, fix = {}) { if (!t) return ''; const F = L.folkNam
     case 'N': case 'N2': case 'N3': return one(k); case 'I': return fix.I ?? (fix.I = pk(r, ITEMS_WANTED)); case 'W': return fix.W ?? (fix.W = pk(r, L.wilds)); case 'n': return String(fix.n ?? (fix.n = 3 + ((r() * 8) | 0))); case 'nick': return fix.nick ?? (fix.nick = pk(r, NICKS));
     case 'trade': return fix.trade ?? (fix.trade = pk(r, TRADES)); case 'TRADE': return (fix.trade ?? (fix.trade = pk(r, TRADES))).toUpperCase(); case 'food': return L.food; case 'drink': return L.drink; case 'oath': return L.oath; case 'look': return L.look; case 'need': return L.need ? NEED[L.need] : 'good boots';
     case 'rumour': return fix.rumour ?? 'there is more of the world past here than anyone has walked'; default: return m; } });
-  return t; }
+  return t.replace(/([^.][.!?]['"]?\s+)([a-z])/g, (m, p, q) => p + q.toUpperCase()); }
 const line = (t, L, r, fix) => cap(fill(t, L, r, fix));
 // the whole quest line for a land: 5 to 8 steps, each with a journal line, what is said to you, and what is said after
 export function questLine(L, onward) { const r = rng(mix(L.seed, L.gx, L.gy, 2)), shape = pk(r, SHAPES), steps = [];
@@ -71,7 +72,8 @@ export function questLine(L, onward) { const r = rng(mix(L.seed, L.gx, L.gy, 2))
 export function rumourOf(L, i = 0) { const r = rng(mix(L.seed, L.gx, L.gy, 30 + i)); return line(pk(r, ALLR), L, r); }
 export function noticesOf(L, n = 5, day = 0) { const r = rng(mix(L.seed, L.gx, L.gy, 100 + day)), out = []; let g = 0; while (out.length < n && g++ < 60) { const t = line(pk(r, ALLN), L, r); if (!out.includes(t)) out.push(t); } return out; }
 export function barkOf(L, state, i) { const r = rng(mix(L.seed, L.gx, L.gy, 500 + i)); return line(pk(r, BARKS[state] || BARKS.whole), L, r); }
-export function personOf(L, i) { const f = L.folkNames[i % L.folkNames.length], r = rng(mix(L.seed, L.gx, L.gy, 900 + i)); return { name: f.name, trade: f.trade, greet: line(pk(r, L.greet), L, r), lines: (TRADE_LINES[f.trade] || []).map(s => line(s, L, r)) }; }
+export const PEOPLE = { at: null };      // a town's other inhabitants, numbered from a thousand up (cityday.js)
+export function personOf(L, i) { if (i >= 1000 && PEOPLE.at) return PEOPLE.at(L, i); const f = L.folkNames[i % L.folkNames.length], r = rng(mix(L.seed, L.gx, L.gy, 900 + i)); return { name: f.name, trade: f.trade, greet: line(pk(r, L.greet), L, r), lines: (TRADE_LINES[f.trade] || []).map(s => line(s, L, r)) }; }
 // small jobs, things on the road, town events, signs, graves and books: i picks which, the same every time
 export function sideJobs(L, n = 4) { const r = rng(mix(L.seed, L.gx, L.gy, 40)), zj = (ZONE_JOBS[L.zone] || []).slice(), pool = SIDE.slice(), out = []; while (out.length < Math.min(2, n) && zj.length) { const v = zj.splice((r() * zj.length) | 0, 1)[0], fix = { o: out.length * 2 + 1 }; out.push({ name: v[0], text: line(v[4], L, r, fix), say: v[1].map(s => line(s, L, r, fix)), done: v[2].map(s => line(s, L, r, fix)), kind: v[3], who: fix.N || L.folkNames[(out.length * 2 + 1) % 10].name, zone: 1 }); } while (out.length < n && pool.length) { const v = pool.splice((r() * pool.length) | 0, 1)[0], fix = { o: out.length * 2 + 1 }; out.push({ name: v[0], text: line(v[4], L, r, fix), say: v[1].map(s => line(s, L, r, fix)), done: v[2].map(s => line(s, L, r, fix)), kind: v[3], who: fix.N || L.folkNames[(out.length * 2 + 1) % 10].name }); } return out; }
 export function roadMeet(L, i) { const r = rng(mix(L.seed, L.gx, L.gy, 2000 + i)), v = pk(r, ROAD), fix = {}; return { see: line(v[0], L, r, fix), more: line(v[1], L, r, fix), kind: v[2] }; }

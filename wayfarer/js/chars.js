@@ -494,6 +494,7 @@ export function animate(m, dt, st) { unswing(m);
   else if (st.work === 'lean') { T.spine[0] = -.12; brz += .05; T.armL = [-.5, 0, -.18]; T.foreL = [-1.5, 0, -1.05]; T.armR = [-.42, 0, .18]; T.foreR = [-1.5, 0, 1.05]; T.legL = [0, 0, .06]; T.legR = [.22, 0, -.14]; T.shinR = [.2, 0, 0]; T.head[2] = .07; }
   else if (st.work === 'ground') { by -= m.folk ? m.folk.seat - .02 : .62; T.legL = [-1.45, 0, .18]; T.legR = [-1.3, 0, -.12]; T.shinL = [.25, 0, 0]; T.shinR = [.6, 0, 0]; T.armL = [.55, 0, .25]; T.armR = [.55, 0, -.25]; T.foreL = [-.15, 0, 0]; T.foreR = [-.15, 0, 0]; T.spine[0] = -.12; }
   else if (st.work === 'pray') { T.spine[0] = .3; T.head[0] = .3; T.armL = [-.9, 0, -.35]; T.armR = [-.9, 0, .35]; T.foreL = [-1.5, 0, 0]; T.foreR = [-1.5, 0, 0]; }
+  else if (st.work === 'carry') { T.armL = [-1.02, 0, .10]; T.armR = [-1.02, 0, -.10]; T.foreL = [-.62, 0, -.34]; T.foreR = [-.62, 0, .34]; T.spine[0] = -.07; }
   else if (st.work === 'stir' || st.work === 'write') { const k = p.t * 4; T.armR = [-1.1 + Math.sin(k) * .12, 0, -.1 + Math.cos(k) * .12]; T.foreR = [-.8, 0, 0]; T.spine[0] = .12; T.head[0] = .25; }
   if (st.work === 'fiddle') (m.fid || (m.fid = fiddleKit(m))).on(true); else if (m.fid) m.fid.on(false);
   if (st.talk) { const k = Math.sin(p.t * 2.6); T.armR = [-.45 + k * .15, 0, -.25]; T.foreR = [-1.25 + Math.sin(p.t * 3.7) * .25, 0, 0]; T.head[0] += Math.sin(p.t * 3.1) * .04; T.head[2] = Math.sin(p.t * 1.3) * .05; }

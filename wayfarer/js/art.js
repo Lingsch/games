@@ -270,7 +270,9 @@ function setupVale(cell) {
 // the market square at the middle of every Far Lands capital keeps its trades
 { const b0 = X.buildCell; X.buildCell = id => { const c = b0?.(id) ?? null; try { if (c?.far) farTrades(c); } catch (e) { SKIPPED.push('far ' + id + ': ' + e.message); } return c; }; }
 let PLANS = null; import('./streets.js').then(m => PLANS = m.plans);
-function farTrades(c) { const L = c.far, g = ART_G.find(x => x.k === 'far' && x.zone === L.zone), pl = PLANS?.[L.zone]; if (!g || !pl?.commons) return;
+function farTrades(c) { const L = c.far, g = ART_G.find(x => x.k === 'far' && x.zone === L.zone), pl = PLANS?.[L.zone]; if (!g) return;
+  if (c.tradeSpot) { for (const it of g.items) { const [mn, mx] = it.b, rad = Math.max(.3, Math.min(mx[0] - mn[0], mx[2] - mn[2]) * .42), q = c.tradeSpot(rad + .3); if (!q) { SKIPPED.push('far ' + L.zone + ' ' + it.n); continue; } propSlot(c, { f: it.f, x: q.x, y: c.hgt(q.x, q.z) - .02, z: q.z, yaw: q.yaw, r: rad, low: mx[1] < 1.2 }); } return; }
+  if (!pl?.commons) return;
   const [ox, oz, rr] = pl.commons; let k = 0;
   for (const it of g.items) { const [mn, mx] = it.b; let done = false;
     for (let t = 0; t < 10 && !done; t++) { const a = (k * 2.1 + t * .63 + (L.seed % 7)) , r = rr * (.55 + (t % 3) * .12), x = ox + Math.sin(a) * r, z = oz + Math.cos(a) * r;

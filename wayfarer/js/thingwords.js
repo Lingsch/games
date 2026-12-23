@@ -60,7 +60,27 @@ export const LOOK = {
   monument: ['The stone is cold, even in the sun.', 'Someone has left a flower at the foot of it, and it is fresh.', 'There are marks on it that might be writing, and might be weather.'],
   web: ['Old web, thick with dust.'],
   waste: ['Nothing else here that you can use.'],
+  // the towns of the Far Lands
+  cutstone: ['Squared and numbered. Somebody has worked out where each of them goes.', 'The chisel marks all lean the same way. One mason, and a left-handed one.'],
+  kites: ['Paper and split cane. The strings are wound on sticks that have been worn smooth.', 'A bird, a fish, and something with too many eyes. The wind keeps trying the edges.'],
+  slipway: ['The timbers are black with grease. A hull has gone down here many times.', 'Shavings still lie between the rails. There is always one boat on the way out and one on the way in.'],
+  greatskull: ['It would not fit through any door in this town. They built the square around it.', 'Children have worn the brow smooth by climbing on it.'],
+  drape: ['Wet black cloth, nailed up over the window. Water drips from the hem, and the ground beneath it is dry.', 'It has been cut from a sail. Whoever is inside cannot see out, and has not taken it down.'],
+  fleetsail: ['Canvas, rotted through, and still it fills. There is no wind.', 'Rows of small neat stitches. Every tear in it has been mended by somebody who had a great deal of time.'],
+  oars: ['Stacked by the door of whoever pulled them. The grips are worn to the shape of the hand.', 'There is a name burned into each of them. You know that these people had other names last year.'],
+  fleetlamp: ['The flame gives no heat. It leans toward you as you come near, and leans back when you go.', 'It burns green and very steady. There is no oil in it, only sea water.'],
+  fleetnet: ['It has been hung to dry. It will not dry.', 'Shells, a comb, a small shoe. Nobody has picked them out of the mesh.'],
+  meter: ['A brass box with a slot for a coin, and a dial that only goes one way.', 'The seal on it says that whoever breaks the seal owes for the water, the meter, and the seal.'],
+  paybooth: ['A window with a shelf, polished by elbows. There is a list, and behind it a longer list.'],
+  greatheart: ['It beats about once for every ten of yours. You find that you have slowed your breathing to match it.', 'The light in it comes and goes. The whole square comes and goes with it.'],
+  pod: ['It is as tall as you are and warm to the touch. Something inside it turns over.', 'The skin is clear in one place. You decide not to look for long.'],
+  livingvine: ['It moves when you are not watching it. Not far.', 'It has gone in at one window and come out at the next. The room between them is quiet.', 'The buds follow you round.'],
+  hatchegg: ['The shell is hot enough to feel from here. There is a crack in it, and a line of light in the crack.', 'It rocks a little. Whatever is inside has heard you.'],
+  broodflag: ['Hide, not cloth. A many-headed shape has been burned into it, and the number of the heads has been changed more than once.'],
+  totem: ['Five heads on one neck, cut from one log. They are all looking at different people.', 'Somebody has been given the task of oiling the teeth.'],
 };
+// what the Combine puts on its boards and its tags
+export const COMBINE = ['No admission to the works without a number. No number without an interview. No interviews.', 'WATER. Two coin the cup. Carrying your own is an offence under the Agreement.', 'This door is the property of the Combine. Use of the door will be charged for.', 'Dig quota: one basket to the hour. Baskets may be hired.', 'Thank you for your cooperation. It has been noted, and so has everybody else\'s.', 'Persons found resting will be deemed to have been resting since dawn.', 'SOLD. Do not remove.', 'Air on this side of the street is included until the end of the month.', 'Interest on unpaid interest is payable on the first day.'];
 // what somebody wrote and left: a journal lying open, a slate, a paper on a desk
 export const PAGES = [
   ['Three days of rain. The lower field is gone. We moved the animals up to the old wall and they have settled better than we have.'],

@@ -44,6 +44,9 @@ attribute vec4 aW0; attribute vec4 aW1; attribute vec3 aDirt; attribute vec2 aRu
 attribute vec2 aEdge; varying vec2 vEdge;
 #endif
 uniform mat4 uShM0, uShM1, uShMD; uniform float uShOff; varying vec3 vS0, vS1, vSD;
+#ifdef HOLD
+uniform vec4 uHold; varying float vHy;
+#endif
 void main(){
   vec4 wp = vec4(position, 1.); vec3 n = normal;
   #ifdef USE_SKINNING
@@ -77,6 +80,13 @@ void main(){
       wp.y = mix(root.y, wp.y, up); if (up <= .001) wp.xyz = root;
     #endif
   #endif
+  #ifdef HOLD
+    #ifdef USE_INSTANCING
+      vHy = position.y;
+    #else
+      vHy = position.y + uHold.z;
+    #endif
+  #endif
   vW = wp.xyz; vUv = uv; vCol = vec3(1.);
   #ifdef USE_COLOR
     vCol = color;
@@ -97,6 +107,34 @@ void main(){
   vec4 mv = viewMatrix * wp; vD = -mv.z; gl_Position = projectionMatrix * mv;
 }`;
 
+// ---------- what a ruin does to a town it holds (cityhold.js): x which, y how far it has got, z added to the height of anything that is not one of many, w the hour's glow ----------
+const HELD = /* glsl */`
+#ifdef HOLD
+uniform vec4 uHold; varying float vHy; vec3 heldE = vec3(0.);
+float hh(vec2 p){ p = fract(p * vec2(.1031, .1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
+float hn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hh(i), hh(i + vec2(1., 0.)), f.x), mix(hh(i + vec2(0., 1.)), hh(i + vec2(1., 1.)), f.x), f.y); }
+vec3 heldBase(vec3 b, vec3 n, float ground){
+  float a = uHold.y, up = max(ground, smoothstep(.42, .8, n.y)), wall = 1. - up; vec2 q = up > .5 ? vW.xz : vec2(dot(vW.xz, normalize(vec2(-n.z, n.x) + 1e-4)), vW.y) + floor(n.xz * 2.5) * 7.;
+  float f = hn(q * .55) * .6 + hn(q * 1.9) * .4, g = dot(b, vec3(.3, .59, .11));
+  if (uHold.x < 1.5) {      // the Dead Fleet: the colour drained out, salt on every ledge, and a tide line with weed below it
+    b = mix(b, vec3(g) * vec3(.70, .86, .93), .66 * a) * (1. - .26 * a);
+    float t = smoothstep(1.55 + f * 1.1, 1.25 + f * 1.1, vHy) * wall * a; b = mix(b, mix(vec3(.10, .16, .15), vec3(.16, .27, .21), hn(q * 4.)), t * .82);
+    b = mix(b, vec3(.70, .80, .82), up * (1. - ground * .55) * smoothstep(.46, .62, f) * .62 * a); b = mix(b, b * vec3(.62, .70, .74), ground * smoothstep(.62, .40, f) * .8 * a);
+  } else if (uHold.x < 2.5) {      // the Combine: dust on top, mud along the bottom, everything the one colour
+    b = mix(b, vec3(g) * vec3(1.22, 1.0, .70), .52 * a); b = mix(b, mix(vec3(.80, .62, .36), vec3(.62, .45, .25), hn(q * 1.3)), up * smoothstep(.24, .58, f) * (.72 - .1 * ground) * a);
+    float t = smoothstep(1.25 + f * 1.3, .35 + f, vHy) * wall * a; b = mix(b, vec3(.40, .27, .15) * (.8 + .5 * hn(q * 3.)), t * .8);
+  } else if (uHold.x < 3.5) {      // the Overgrowth: moss on every top and climbing every wall, with flowers in it
+    float hi = 1.2 + 5.4 * a * hn(q * .33 + 3.), pt = hn(q * .19 + 21.), m = max(up * smoothstep(.40, .50, f + .16 * a - (1. - pt) * mix(.10, .30, ground)), wall * smoothstep(hi, hi - 1.1, vHy + 1.6 * (.5 - f)) * smoothstep(.20, .34, f + .06)) * step(.02, a);
+    vec3 moss = mix(vec3(.12, .20, .06), vec3(.36, .44, .15), hn(q * 5.5) * .65 + .35 * hn(q * 13.)) * (.80 + .45 * pt); b = mix(b * mix(vec3(1.), vec3(.90, 1.0, .84), a), moss, m * min(.94, .45 + a * .5));
+    vec2 c = floor(q * 2.6), o = q * 2.6 - c - .5 - (vec2(hh(c), hh(c + 9.)) - .5) * .5; float k = hh(c + 3.); if (k > .93 && m > .6) { float d = length(o); b = mix(b, k > .978 ? vec3(.96, .95, .90) : k > .955 ? vec3(.93, .42, .66) : vec3(.97, .80, .28), smoothstep(.24, .18, d)); b = mix(b, vec3(.98, .84, .2), smoothstep(.09, .06, d)); }
+  } else {      // the Brood: burnt from the top down, ash lying on it, and cracks with fire in them
+    float c = smoothstep(.40, .56, f + .16 * smoothstep(1., 8., vHy) * wall); b = mix(b, vec3(g) * vec3(.36, .29, .28), .84 * a * c * (1. - .35 * ground)); b = mix(b, vec3(.60, .565, .55) * (.86 + .28 * hn(q * 3.4)), up * smoothstep(.30, .50, hn(q * .8 + 5.) * .7 + f * .4) * .80 * a); b *= 1. - .10 * a;
+    float w = hn(q * .23 + 11.), v = abs(hn(q * 1.15 + 7.) - .5) + .3 * abs(hn(q * 3.1) - .5); float l = smoothstep(.055, .012, v) * smoothstep(.60, .68, w) * a * (ground > .5 ? 1. : smoothstep(5., 2., vHy)); b = mix(b, vec3(.10, .05, .04), smoothstep(.13, .05, v) * smoothstep(.58, .66, w) * a * .8);
+    heldE = vec3(1., .36, .07) * l * (1.05 + .25 * sin(uHold.w * 1.7 + vW.x * .7 + vW.z * .5));
+  }
+  return b; }
+#endif
+`;
 const FRAG = /* glsl */`
 precision highp float; precision mediump sampler2DArray;
 uniform vec3 uSunDir, uSunCol, uShade, uFogCol, uCamPos, uTint, uCharDir, uCharShade; uniform float uFogNear, uFogFar, uFogMax, uBand, uSoft, uRim, uFlash, uAlpha, uGlow, uLit;
@@ -117,6 +155,7 @@ ${DRAWN}
 ${MEADOW}
 uniform vec4 uMist;
 ${LUME}
+${HELD}
 #ifdef USE_FX
 varying vec3 vFx;
 #endif
@@ -151,6 +190,13 @@ void main(){
     #if defined(USE_ARR) && defined(USE_FX)
       vec3 rel = vec3(0.); { vec3 px = dFdx(vW), py = dFdy(vW); vec2 ua = dFdx(vUv), ub = dFdy(vUv); if (vFx.x > -.5) { vec3 at = vec3(vUv, floor(vFx.x + .5)); base *= textureGrad(uArr, at, ua, ub).rgb * 2.;      // what it is covered with: stone, boards, tiles, straw (ground.js), and how that leans at every point, whichever way the surface is turned
         if (uRel > 0.) { vec2 t = textureGrad(uArn, at, ua, ub).rg * 2. - 1.; float dt = ua.x * ub.y - ua.y * ub.x; if (abs(dt) > 1e-14) { float s = sign(dt); rel = (normalize((px * ub.y - py * ua.y) * s) * t.x + normalize((py * ua.x - px * ub.x) * s) * t.y) * uRel; } } } }
+    #endif
+  #endif
+  #if defined(HOLD) && !defined(CHAR)
+    #ifdef TERRAIN
+      base = heldBase(base, normalize(vN), 1.);
+    #else
+      if (vFx.z < .5) base = heldBase(base, normalize(vN), 0.);
     #endif
   #endif
   #ifdef USE_MAP2
@@ -205,6 +251,9 @@ void main(){
   #ifdef TERRAIN
     c += gd.e;
   #endif
+  #ifdef HOLD
+    c += heldE;
+  #endif
   #ifdef FACEPAINT
     c = min(c, .93) + .07 * (1. - exp(-max(c - .93, 0.) * 9.));      // flat clear colours: they keep their hue until they are nearly white
   #else
@@ -248,6 +297,9 @@ export function initMaterials(arr) {
   M.grass = toonMat({ sway: 1, band: -.3, soft: .5, side: THREE.DoubleSide }); M.turf = toonMat({ sway: 1, band: -.3, soft: .5, side: THREE.DoubleSide, reach: [20, .7] }); M.tall = toonMat({ sway: 1, band: -.3, soft: .5, side: THREE.DoubleSide, reach: [44, .5] }); M.bloom = toonMat({ sway: 1, band: -.3, soft: .5, side: THREE.DoubleSide, reach: [-44, .5] });      // farsky's own, the meadow close by, its taller tufts, and flowers (which keep their own colours)
   M.flat = toonMat({ band: -1, soft: .01 });                                   // always lit (signs, small glowing things)
 }
+// the same materials for a town that a ruin holds: made the first time one is come to
+export const HOLD = { value: new THREE.Vector4(0, 0, 0, 0) }; let HM = null;
+export function heldMats() { if (HM) return HM; HM = new Map(); const add = (m, n) => { n.defines.HOLD = 1; n.uniforms.uHold = HOLD; HM.set(m, n); }; add(M.world, toonMat({ arr: 1, fx: 1, band: .12, soft: .03 })); add(M.worldIn, toonMat({ arr: 1, fx: 1, band: .12, soft: .03, lit: .55 })); add(M.terrain, toonMat({ terrain: 1 })); for (const [a, b] of HM) for (const k in a.uniforms) b.uniforms[k] = a.uniforms[k]; return HM; }
 // a material of its own for one character (so it can flash white, fade, or be tinted like a ghost)
 export const charMat = (o = {}) => toonMat({ char: 1, rim: o.rim ?? .55, band: o.band ?? .08, soft: o.soft ?? .02, tint: o.tint, transparent: o.transparent, alpha: o.alpha, lit: o.lit, paint: o.paint });
 export const faceMat = (tex, o = {}) => toonMat({ char: 1, map: tex, eyes: tex.eyes, rim: o.rim ?? .55, band: .08, soft: .02, vc: false, tint: o.tint, transparent: o.transparent, alpha: o.alpha, lit: o.lit });

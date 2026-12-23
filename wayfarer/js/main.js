@@ -99,6 +99,8 @@ import './gifts.js';
 import './vfall.js';
 import './talk4.js';
 import './talk5.js';
+import './citysee.js'; import './cityrooms.js'; import './cityday.js';      // the towns of the Far Lands: a room behind every door, and people
+import './cityhold.js'; import './citylaw.js'; import './cityserve.js';      // and what a ruin makes of a town it takes: the look of it, and living there
 import './farask.js';
 import './fartalk.js';
 import './lies.js';

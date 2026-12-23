@@ -16,7 +16,7 @@ const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 const DIRS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
 const HALF = { small: 70, middling: 95, big: 125, vast: 160 };
 // who: -1 the ruler, 0-4 the square, 5-9 the villagers
-function whoOf(c, i) { const L = c.far; if (i < 0) return { i, name: `${L.ruler.title} ${L.ruler.name}`, trade: 'ruler' }; const f = L.folkNames[i] || L.folkNames[0]; return { i, name: f.name, trade: f.trade, village: i >= 5 }; }
+function whoOf(c, i) { const L = c.far; if (i < 0) return { i, name: `${L.ruler.title} ${L.ruler.name}`, trade: 'ruler' }; if (i >= 1000) return X.cityWho(L, i); const f = L.folkNames[i] || L.folkNames[0]; return { i, name: f.name, trade: f.trade, village: i >= 5 }; }
 function stOf(c) { const L = c.far, s = S.world.far?.lands?.[c.id] || {}; let rav = null; try { rav = stateOf(L); } catch (e) { rav = null; } if (!['afraid', 'battle', 'ruined'].includes(rav)) rav = null;
   // Build 12.1: how much this land likes you, and your name, for who lies to you (liewords.js)
   const like = Math.round(50 + (s.done ? 25 : 0) + (s.bossDead ? 5 : 0) + ((R.at?.('per') ?? 40) - 40) * .25 - Math.min(40, (S.bounty || 0) / 25));
@@ -24,7 +24,7 @@ function stOf(c) { const L = c.far, s = S.world.far?.lands?.[c.id] || {}; let ra
     like, bounty: S.bounty || 0, murders: S.stats?.murders || 0, day: dayOf(), speech: R.sk('speech') || 5, per: R.at?.('per') ?? 40 }; }
 const listOf = c => placesOf(c.far, c.far.homes || [], sizeOf());
 // where the speaker is standing: the person's body if they have one, else the player
-function standAt(c, i) { const ob = (c.objs || []).find(o => o.ent && (i >= 5 ? o.ent.farWho === 100 + (i - 5) || o.id === `${c.id}_v${i - 5}` : o.ent.farWho === i)); return ob ? { x: ob.x, z: ob.z } : { x: G.player?.x || 0, z: G.player?.z || 0 }; }
+function standAt(c, i) { const ob = (c.objs || []).find(o => o.ent && (i >= 1000 ? o.ent.farWho === i : i >= 5 ? o.ent.farWho === 100 + (i - 5) || o.id === `${c.id}_v${i - 5}` : o.ent.farWho === i)); return ob ? { x: ob.x, z: ob.z } : { x: G.player?.x || 0, z: G.player?.z || 0 }; }
 function where(c, i, p) { const L = c.far, from = standAt(c, i);
   let at = null; if (p.kind === 'town') at = { x: 0, z: 0 }; else if (p.i != null && L.spots?.[p.i]) at = L.spots[p.i];
   else if (p.kind === 'next') { const e = (HALF[L.size] || 95) - 6, d = { north: [0, -e], south: [0, e], east: [e, 0], west: [-e, 0] }[p.dir]; at = { x: d[0], z: d[1] }; }

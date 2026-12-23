@@ -920,6 +920,8 @@ function buildPlot() {
 }
 // other modules (the north) build into the same map: they push a builder here and get the helpers below
 export const EXTRA = [];
+// what the rooms of the far towns are put together from (cityrooms.js)
+export const ROOMKIT = { newCell, room, fur, bedOb, onTable, container, placeItem, get P() { return P; } };
 export const PH = { building: (...a) => building(...a), brk: (...a) => brk(...a), stat: (...a) => stat(...a), container: (...a) => container(...a), placeItem: (...a) => placeItem(...a), lamp: (...a) => lamp(...a), pot: (...a) => pot(...a), later: (...a) => later(...a), laterGB: (...a) => laterGB(...a), get P() { return P; }, get TILE() { return TILE; }, DARKW, WOOD, STONE, flat: k => flat(k), yOf: (x, z) => yOf(x, z), GB, get M() { return M; }, shade: (...a) => shade(...a) };
 export function buildPlaces(vale) {
   cell = vale; cell.gb = new GB(); const street = cell.gb.street = new Street(); cell.spots = {}; cell.lamps = []; cell.fires = []; cell.emit = []; cell.plat = []; cell.graves = [];

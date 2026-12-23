@@ -1,6 +1,5 @@
 // Heights are in world units. The city mesh, movement sampler and paved
 // surfaces all use the same two triangles in each 2 by 2 cell.
-import {plans} from './streets.js';
 import {shade} from './geo.js';
 const clamp=t=>Math.max(0,Math.min(1,t));
 const ramp=(t,a,b)=>{const u=clamp((t-a)/(b-a));return u*u*(3-2*u)};
@@ -42,32 +41,37 @@ export function triangle(a,b,c,d,u,v,flip=false){
 }
 // Build only a local fine grid. Midpoints at its outer edge stay on the
 // original coarse mesh, including at the edge of the smallest world.
-export function relief(L,base,address){
-  const radius=plans[L.zone].radius,R=4*Math.ceil((radius+18)/4),n=R+1,H=new Float32Array(n*n),centres=plans[L.zone].lots;
-  const level=(x,z)=>profile(L.zone,x,z);
-  const pads=centres.map(([x,z,yaw],i)=>{
-    const {at,big}=address(L,i);
-    return {x,z,at,cs:Math.cos(yaw),sn:Math.sin(yaw),w:big?3.05:2.2,y:level(x,z)};
-  });
-  pads.push({x:31,z:12,cs:1,sn:0,w:4.7,y:level(31,12),at:{x:26,z:12}});
+// Build 17.0: the town is the seed's own (cityplan.js): its slopes, its lots of
+// every size, its gates and squares, and the water it stands on (carve).
+export function relief(P,base,carve=(x,z,y)=>y){
+  const radius=P.radius,R=4*Math.ceil((radius+18)/4),n=R+1,H=new Float32Array(n*n),level=P.level;
+  const pad=(x,z,yaw,hw,hd,at,y)=>({x,z,at,cs:Math.cos(yaw),sn:Math.sin(yaw),hw,hd,y:y??level(at.x,at.z),reach:Math.hypot(hw,hd)+3});
+  const pads=P.lots.map(b=>pad(b.x,b.z,b.yaw,b.hw+.2,b.hd+.2,b.at)),doors=pads.slice();
+  if(P.guild)pads.push(pad(P.guild.x,P.guild.z,P.guild.yaw,4.8,3.8,P.guild.at));
+  for(const g of P.gates)pads.push(pad(g.x,g.z,g.yaw??Math.atan2(g.x,g.z),5.4,3,g));
+  for(const q of P.squares)if(q.kind!=='main')pads.push(pad(q.x,q.z,0,q.r,q.r,q));
+  for(const q of P.circles)pads.push(pad(q.x,q.z,0,3.6,3.6,q));
+  const flat=P.P0-1,mid=level(0,0);
   for(let j=0;j<n;j++)for(let i=0;i<n;i++){
     const x=2*i-R,z=2*j-R,r=Math.hypot(x,z),idx=i+n*j;
     let h=level(x,z),best=0,terrace=h;
     if(r<radius+4)for(const p of pads){
       const dx=x-p.x,dz=z-p.z;
-      if(Math.abs(dx)>8||Math.abs(dz)>8)continue;
-      const dist=Math.max(Math.abs(dx*p.cs-dz*p.sn)-p.w,Math.abs(dz*p.cs+dx*p.sn)-p.w*.84);
+      if(Math.abs(dx)>p.reach||Math.abs(dz)>p.reach)continue;
+      const dist=Math.max(Math.abs(dx*p.cs-dz*p.sn)-p.hw,Math.abs(dz*p.cs+dx*p.sn)-p.hd);
       const t=Math.max(1-ramp(dist,-.2,2.2),1-ramp(Math.hypot(x-p.at.x,z-p.at.z),.95,2.9));
       if(t>best){best=t;terrace=p.y;}
     }
     h+=(terrace-h)*best;
-    h+=(level(0,0)-h)*(1-ramp(r,4.5,10));
+    h+=(mid-h)*(1-ramp(r,flat,flat+5));
+    const edge=r>=R-1||Math.abs(x)===R||Math.abs(z)===R;
     H[idx]=base(x,z)+h*(1-ramp(r,radius,R-1));
+    if(!edge)H[idx]=carve(x,z,H[idx]);
   }
   // Ease abrupt transitions between immediate neighbors. Never move the seam.
   for(let pass=0;pass<8;pass++)for(let j=1;j<n-1;j++)for(let i=1;i<n-1;i++){
     const a=i+j*n;
-    if(Math.hypot(i-R/2,j-R/2)>radius/2+2)continue;
+    if(Math.hypot(i-R/2,j-R/2)>radius/2+2||P.wetAt?.(2*i-R,2*j-R))continue;
     for(const b of [a+1,a+n,a-1,a-n]){
       const v=H[a]-H[b],t=.5*Math.sign(v)*Math.max(0,Math.abs(v)-1.42);
       H[a]-=t;H[b]+=t;
@@ -79,7 +83,7 @@ export function relief(L,base,address){
     const a=(x+R)/2,b=(z+R)/2,i=Math.floor(a),j=Math.floor(b),u=a-i,v=b-j,k=j*n+i;
     return u+v<=1?[[k,1-u-v],[k+1,u],[k+n,v]]:[[k+n+1,u+v-1],[k+1,1-v],[k+n,1-u]];
   }
-  for(let pass=0;pass<5;pass++)for(const p of pads){
+  for(let pass=0;pass<5;pass++)for(const p of doors){
     const diff=new Map();
     for(const [i,t] of weights(p.at.x,p.at.z))diff.set(i,t);
     for(const [i,t] of weights(p.at.x-.88*p.sn,p.at.z-.88*p.cs))diff.set(i,(diff.get(i)||0)-t);
