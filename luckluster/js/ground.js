@@ -10,6 +10,9 @@ export const LAND = {
   vhalkenn: { a: ['rock', 6, '#6e788c'], b: ['slabs', 5, '#76829a'], c: ['sand', 4, '#aebcd4'], room: .9, wet: .25, kind: 3, glow: '#bfe4ff', sink: 0, water: ['#1a2434', '#3a5070', .1], fog: '#0c111c', ao: '#0a0e18' },
   teskaroth: { a: ['flags', 5, '#8c7a60'], b: ['plaza', 5.2, '#96836a'], c: ['slabs', 5, '#6e6152'], room: 1, wet: .1, kind: 4, glow: '#9a6aff', built: 1, water: ['#07050f', '#2a1c4a', .25], fog: '#0b0813', ao: '#120c14' },
   aurmouth: { a: ['works', 5, '#6f7684'], b: ['tomb', 5, '#868d9e'], c: ['slabs', 5, '#5a606e'], room: 1, wet: .35, kind: 5, glow: '#3affd0', built: 1, water: ['#030c0c', '#0c4a42', .3], fog: '#050a0b', ao: '#040708' },
+  vale: { a: ['grass', 4, '#5c8450'], b: ['dirt', 5, '#84765a'], c: ['grass', 5, '#3f6a3a'], room: .5, wet: .15, kind: 0, sink: 1, water: ['#12403e', '#3a8a7a', .25], fog: '#16221a', ao: '#10180a' },
+  shore: { a: ['sand', 4, '#82789a'], b: ['drowned', 5, '#6c7898'], c: ['rock', 6, '#465a80'], room: .6, wet: .7, kind: 0, sink: 1, water: ['#0a2a50', '#2a8ab0', .35], fog: '#0b1224', ao: '#0a0c18' },
+  tally: { a: ['hexes', 5, '#6c6884'], b: ['marble', 6, '#6a6682'], c: ['slabs', 5, '#565268'], room: 1, wet: .3, kind: 4, glow: '#ffc84a', built: 1, water: ['#06060c', '#2a2440', .3], fog: '#0b0a12', ao: '#0c0a12' },
 };
 const tex = new Map(), loader = new THREE.TextureLoader();
 export const groundTex = k => { let t = tex.get(k); if (!t) { t = loader.load(new URL('../art/g/' + k + '.webp', import.meta.url).href); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; t.anisotropy = 4; tex.set(k, t); } return t; };

@@ -98,6 +98,8 @@ export function draw() {
   for (const s of G.shots) drawShot(s, t, dt);
   for (const h of G.hz) drawHazard(h, t, dt);
   for (const b of G.bolts || []) { const k = b.t / .28, w = b.k || 1; zig(b.x + Math.sin(b.s) * 1.2, 9, b.z - 1.5, b.x, .1, b.z, '#8ac0ff', .10 * w, k, b.s + Math.floor(t * 30)); fx.glow(b.x, .4, b.z, 1.9 * k * w, '#bfe0ff', .8); fx.mark(4, b.x, b.z, 2.6 * w, '#8ac0ff', .8 * k); fx.light(b.x, 2, b.z, '#bfe0ff', 14 * k * w); }
+  // a wave: a wall of water, with foam along the foot of it
+  for (const s of G.shots) if (s.wave && s.enemy) { const a = Math.atan2(s.vx, s.vz); fx.wall(s.x, s.z, 1.05, 1.15 + .2 * Math.sin(t * 9 + s.x * 2 + s.z), a, '#1e96ff'); fx.wall(s.x, s.z, 1.05, .5, a, '#d8f8ff'); fx.glow(s.x, .2, s.z, .42, '#e8fbff', .5); if (R0() < dt * 3) VFX.mote ? VFX.rise(s.x, s.z, .3, '#d8f4ff') : 0; }
   // danger on the ground
   for (const q of G.tele) { const k = 1 - q.t / q.T, c = q.col || '#ff4a3a'; if (q.circle) fx.mark(0, q.x, q.z, q.r, c, q.dmg ? 1 : .55, k); else if (q.line) fx.mark(7, q.x + Math.sin(q.a) * q.len / 2, q.z + Math.cos(q.a) * q.len / 2, q.w * .6, '#ff4a3a', .95, k, q.a, q.len / 2 / (q.w * .6)); else if (q.cone) fx.mark(6, q.x, q.z, q.r, '#ff4a3a', k, 1.05, q.a); }
   VFX.draw(t);
@@ -117,7 +119,7 @@ export function draw() {
 }
 
 function drawShot(s, t, dt) { s.age = (s.age || 0) + dt; const k = s.age < .16 && s.tp ? (1 - s.age / .16) ** 2 : 0, x = s.x + (k ? s.tp[0] * k : 0), z = s.z + (k ? s.tp[2] * k : 0), y = .9 + (k ? s.tp[1] * k : 0), a = Math.atan2(s.vx, s.vz) || s.ry || 0, sd = s.sd ??= R0() * 9, sz = s.size || .3;
-  if (s.enemy) { const F = EFLY[s.col]; if (F) { fly(F, x, y, z, a, sz, t, sd); fx.glow(x, y, z, sz * 2.4, s.col, .6); } else { RD.spun('x_orb', x, y, z, t * 5 + sd, a, 0, sz * 1.25, cc(s.col), 1.3); fx.glow(x, y, z, sz * 3, s.col, .65); } fx.mark(4, x, z, sz * 2.6, s.col, .5); if (R0() < dt * 24) VFX.mote(x, y, z, s.col); fx.light(x, y, z, s.col, 2.2); return; }
+  if (s.enemy) { if (s.wave) return; const F = EFLY[s.col]; if (F) { fly(F, x, y, z, a, sz, t, sd); fx.glow(x, y, z, sz * 2.4, s.col, .6); } else { RD.spun('x_orb', x, y, z, t * 5 + sd, a, 0, sz * 1.25, cc(s.col), 1.3); fx.glow(x, y, z, sz * 3, s.col, .65); } fx.mark(4, x, z, sz * 2.6, s.col, .5); if (R0() < dt * 24) VFX.mote(x, y, z, s.col); fx.light(x, y, z, s.col, 2.2); return; }
   const F = FLY[s.sp], col = s.col;
   if (s.storm) { for (let i = 0; i < 9; i++) { const q = t * (5 + i % 3) + i * .698 + sd, h = .2 + (i % 5) * .45, r = s.size * (.35 + h * .28); RD.spun('x_shard', x + Math.sin(q) * r, h, z + Math.cos(q) * r, q * 2, q, 0, .9 + (i % 3) * .3); fx.smoke(x + Math.sin(q + .5) * r, h + .2, z + Math.cos(q + .5) * r, .8, '#b89a6a', .34, i + sd); } RD.spun('x_swirl', x, 0, z, 0, -t * 9, 0, s.size * 2.2, cc('#e8c890'), .6); fx.mark(2, x, z, s.size * 1.5, '#d8b070', .5); fx.light(x, 1, z, '#d8b070', 4); return; }
   if (F) fly(F, x, y, z, s.cres ? s.ry ?? a : a, sz, t, sd);

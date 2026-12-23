@@ -225,7 +225,7 @@ body.inroom #tBar,body.inroom #tLabels{display:none}
 .fc.big{width:74px;height:74px}.fc.huge{width:148px;height:148px;margin:4px auto 10px;display:block}
 .clerk{display:flex;gap:10px;align-items:center}.clerk>div{flex:1;min-width:0}.clerk h2{line-height:1.1}
 .who{display:flex;gap:12px;align-items:center}.who>div{flex:1;min-width:0}
-.land{display:block;width:100%;aspect-ratio:16/9;background:#0a0a0e url(art/lands.webp) 0 0/200% auto no-repeat;flex:none}
+.land{display:block;width:100%;aspect-ratio:16/9;background:#0a0a0e url(art/lands.webp?v=61) 0 0/200% auto no-repeat;flex:none}
 .land.sq{width:52px;height:52px;aspect-ratio:auto;border-radius:10px;background-size:370% auto;box-shadow:0 0 0 1px rgba(255,138,60,.4)}
 .land.wide{aspect-ratio:auto;height:112px;background-size:200% auto;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
 .map{position:relative;width:100%;height:206px;margin:2px 0 8px;background:radial-gradient(ellipse at 50% 50%,rgba(255,138,60,.07),transparent 70%)}
@@ -278,3 +278,5 @@ body.ui-c #where{color:#f1e3c4;text-shadow:0 0 3px #000,0 0 6px #000,0 1px 2px #
   #tPanel .ft{padding:5px 10px;gap:6px;flex-wrap:nowrap}#tPanel .ft button{padding:0 10px!important;letter-spacing:.06em!important;font-size:12.5px!important;white-space:nowrap}
   #tPanel .bd{padding:8px 12px}#tPanel .hd .tabs{padding:2px 0 0!important}
 }
+
+.map.old{height:112px}.map.old .node .land{height:62px}

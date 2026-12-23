@@ -1,6 +1,6 @@
 // What is kept: the guild (knowledge, bank, records, contracts), the wizard (level, build, gear), and an expedition in progress.
 import { PARTNERS, partnerShare, PERKS, SPELLS, COMBOS, UPGRADES, SLOTS, RARITY, AFFIX, RARE_AFFIX, BASES, UNIQUES, SETS, FAMILIARS, GUILD_LEVELS, GUILD_UNLOCK, MASTERY, MASTERY_UNLOCK,
-  DISCOVERIES, CONTRACTS, CONTRACT_CUT, FEES, START_RUNES, RUNES, LOAN, RESEARCH, POTIONS, POTION_SLOTS, REGIONS, REGION_ORDER, CONTRACT_PAY, STREAK, streakTier, contractSlots, PRIZES, AFFIX_RUNE, NEEDS, ROADS } from './data.js';
+  DISCOVERIES, CONTRACTS, CONTRACT_CUT, FEES, START_RUNES, RUNES, LOAN, RESEARCH, POTIONS, POTION_SLOTS, REGIONS, REGION_ORDER, CONTRACT_PAY, STREAK, streakTier, contractSlots, PRIZES, AFFIX_RUNE, NEEDS, ROADS, ALL_LANDS, FOES } from './data.js';
 import { makeContract, met } from './contracts.js';
 import { openJob } from './story.js';
 
@@ -70,7 +70,7 @@ export const beltSize = () => POTION_SLOTS + (S.meta.glvl >= 7 ? 1 : 0), offerCo
 
 // ---- gear
 const pickW = (r, list) => { let t = 0; for (const [, w] of list) t += w; let x = r() * t; for (const [v, w] of list) if ((x -= w) <= 0) return v; return list[0][0]; };
-const landOf = () => { if (S.run) return S.run.region; const L = REGION_ORDER.filter(q => S.meta.cleared[q]); return L.length ? L[(Math.random() * L.length) | 0] : 'duhrmarrow'; }, beenTo = (k, here) => k === here || (S.meta.cleared[k] || 0) >= 1;
+const landOf = () => { if (S.run) return S.run.region; const L = ALL_LANDS.filter(q => S.meta.cleared[q]); return L.length ? L[(Math.random() * L.length) | 0] : 'duhrmarrow'; }, beenTo = (k, here) => k === here || (S.meta.cleared[k] || 0) >= 1;
 export function genItem(r, tier = 1, boost = 0, slot = null, forceRar = null) { const forceSlot = slot;
   // Rarity. Shallow tier, about 14 drops a clear: roughly 2 blues a clear, a purple about one clear in four, legendaries and set pieces rarer still.
   // boost (named foes, the boss, rich chests, deeper tiers) raises the better rarities, the rarest most.
@@ -114,9 +114,10 @@ export function stats() {
   s.dmg += 15 * (U.focus || 0); s.fire += 25 * (U.kindling || 0); s.wind += 25 * (U.tailwind || 0); s.stone += 25 * (U.bedrock || 0); s.proj += U.split || 0; s.pierce += U.pierce || 0;
   s.area += 20 * (U.wide || 0); s.cast += 12 * (U.quick || 0); s.mana += 25 * (U.well || 0); s.regen *= 1 + .25 * (U.spring || 0); s.hp += 25 * (U.vigor || 0); s.move *= 1 + .1 * (U.swift || 0);
   s.blood += 25 * (U.sanguine || 0); s.star += 25 * (U.astral || 0); s.killHeal += U.thirst || 0; for (const k in UPGRADES) if (UPGRADES[k].rune && U[k]) s.rn[UPGRADES[k].rune] = (s.rn[UPGRADES[k].rune] || 0) + 25 * U[k]; s.linger = 1 + .5 * (U.linger || 0) + (s.uniq.inkwell ? 1 : 0); s.dot = 1 + .4 * (U.wildfire || 0); s.dotT = s.uniq.compound ? 2 : 1; s.cold = (U.cold ? .2 : 0) + (s.uniq.winterheart ? .3 : 0);
-  s.cdr += 12 * (U.ward || 0); s.thrift = Math.min(.5, .12 * (U.thrift || 0) + thriftX); s.pickup *= 1 + .4 * (U.magnet || 0); s.searing = U.searing ? 1 : 0;
+  s.cdr += 12 * (U.ward || 0); s.thrift = Math.min(.5, .12 * (U.thrift || 0) + thriftX + (s.uniq.firststaff ? .2 : 0)); s.pickup *= 1 + .4 * (U.magnet || 0); s.searing = U.searing ? 1 : 0;
   if (s.uniq.bogiron) s.pierce += 2; if (s.uniq.ledger) s.gold += 50;
   if (s.uniq.hourglass) { s.cdr += 25; s.mana -= 15; } if (s.uniq.galeweave) s.move *= 1.15; if (s.uniq.wellspring) { s.regen *= 1.5; s.mana -= 20; }
+  if (s.uniq.hartstine) s.move *= 1.16; if ((sets.firstcomer || 0) >= 2) s.dmg += 15; if ((sets.firstcomer || 0) >= 3) s.dmg += 2 * Object.keys(S.meta.cleared).length;
   if (s.uniq.fool) { s.dmg += 40; s.taken *= 1.25; } if (s.uniq.thornmail) s.thorns += 15;
   s.cdr = Math.min(50, s.cdr); s.armor = Math.min(60, s.armor); s.hp = Math.round(s.hp);
   s.aslots = 3 + s.aslot; s.dslots = 2 + s.dslot;
@@ -152,7 +153,7 @@ export const specOf = ct => (ct.kind ? ct : CONTRACTS.find(x => x.id === ct.id))
 export function fillContracts(r = Math.random, fresh = false) {
   const m = S.meta; m.board = m.board || []; if (fresh) m.board = [];
   for (const ct of m.contracts) if (!ct.prize) ct.prize = prizeFor(r, specOf(ct));   // contracts from older saves
-  const ctx = { m, open: REGION_ORDER.filter(regionOpen), runes: Object.keys(RUNES).filter(runeKnown), combos: Object.keys(COMBOS).some(comboKnown), company: placeOpen('hire') };
+  const ctx = { m, open: ALL_LANDS.filter(regionOpen), runes: Object.keys(RUNES).filter(runeKnown), combos: Object.keys(COMBOS).some(comboKnown), company: placeOpen('hire') };
   while (m.board.length < 5) { const C = makeContract(r, ctx, [...m.contracts, ...m.board]); if (!C) break; C.prize = prizeFor(r, C); m.board.push(C); }
 }
 export function acceptContract(id) { const m = S.meta, i = m.board.findIndex(x => x.id === id); if (i < 0 || m.contracts.length >= contractSlots(m.glvl)) return false; m.contracts.push(m.board.splice(i, 1)[0]); fillContracts(); save(); return true; }
@@ -175,7 +176,7 @@ export function contractDone(c, run, kind) {
 // ---- coming home. kind: death, recall, finish. Returns a summary for the return screen; the fee is settled there.
 export function comeHome(kind, cause) {
   const run = S.run, c = S.char, m = S.meta, waived = !!m.waiver, pcut = run.partner && PARTNERS[run.partner] ? partnerShare(run.partner, run.partnerDowns) : 0, off = (stats().setx.ledgerbound ? .05 : 0) + (kind === 'death' && m.glvl >= 8 ? .05 : 0), rate = Math.max(kind === 'finish' && m.ending === 'chair' ? 0 : .02, Math.min(.95, feeOf(kind) * (waived ? .5 : 1) + pcut - off)), w = carried(), fee = Math.ceil(w.total * rate); m.waiver = 0;
-  const sum = { kind, cause, rate, waived, fee, wealth: w.total, purse: run.purse, done: [], know: [], lost: kind === 'death', region: run.regionName, bossName: { brannoch: 'The Cinder Stag', glasmuir: 'The Glass Colossus' }[run.region] || 'The Barrow-Reeve' };
+  const sum = { kind, cause, rate, waived, fee, wealth: w.total, purse: run.purse, done: [], know: [], lost: kind === 'death', region: run.regionName, bossName: (FOES[(REGIONS[run.region] || {}).boss] || {}).name || 'The boss' };
   tallies(run); if (kind === 'finish') run.fin[run.region] = Math.max(run.fin[run.region] || 0, run.tier);
   // contracts
   // a death still pays, at the trust you had; then the streak is gone. Any other return builds it, one step per contract.

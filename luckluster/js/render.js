@@ -15,12 +15,12 @@ const LOOKS = { hemi: ['#5a6fa4', '#1a1612', 1.15], sun: ['#93abe8', 1.9], torch
   post: { sat: 1.12, con: 1.05, vig: 1.35, tint: [1, 1, 1], glow: .50, tilt: .35, levels: 0, ink: 0, noise: .02, aces: 1, exp: 1.22 } };
 const ART = LOOKS;
 // each land has its own light
-const MOOD = { duhrmarrow: { hemi: ['#4f7f86', '#141a12', 1.15], sun: ['#8fd0d8', 1.7], rim: ['#ffd9a0', .28] }, brannoch: { hemi: ['#6f6f86', '#2a140e', 1.1], sun: ['#ffd2b0', 1.5], rim: ['#a8dcff', .5] }, glasmuir: { hemi: ['#7a86a8', '#3a2a18', 1.05], sun: ['#ffe0b0', 1.65] }, vhalkenn: { hemi: ['#5a78bc', '#161a26', .80], sun: ['#9cbcff', 1.25], rim: ['#ffe0b0', .42] }, teskaroth: { hemi: ['#6a5aa0', '#1c1420', .95], sun: ['#b09aff', 1.15] }, aurmouth: { hemi: ['#3f7a7a', '#14120c', .95], sun: ['#8ae0d0', 1.25] } };
+const MOOD = { duhrmarrow: { hemi: ['#4f7f86', '#141a12', 1.15], sun: ['#8fd0d8', 1.7], rim: ['#ffd9a0', .28] }, brannoch: { hemi: ['#6f6f86', '#2a140e', 1.1], sun: ['#ffd2b0', 1.5], rim: ['#a8dcff', .5] }, glasmuir: { hemi: ['#7a86a8', '#3a2a18', 1.05], sun: ['#ffe0b0', 1.65] }, vhalkenn: { hemi: ['#5a78bc', '#161a26', .80], sun: ['#9cbcff', 1.25], rim: ['#ffe0b0', .42] }, teskaroth: { hemi: ['#6a5aa0', '#1c1420', .95], sun: ['#b09aff', 1.15] }, aurmouth: { hemi: ['#3f7a7a', '#14120c', .95], sun: ['#8ae0d0', 1.25] }, vale: { hemi: ['#86a8b8', '#26301c', 1.25], sun: ['#fff0cc', 1.85] }, shore: { hemi: ['#5a78c8', '#2c2038', 1.1], sun: ['#c8d0ff', 1.55] }, tally: { hemi: ['#8a86b0', '#1c1a26', 1.0], sun: ['#fff0d0', 1.45] } };
 
 // ---- the model files: asked for once, kept
 const PK = {}, asked = {}, VER = 1;
 export const need = n => asked[n] ||= fetch(new URL('../art/' + n + '.bin?v=' + VER, import.meta.url)).then(r => { if (!r.ok) throw Error(n + ' ' + r.status); return r.arrayBuffer(); }).then(unzip).then(b => PK[n] = openPack(b)).catch(e => { console.warn('art', n, e.message); delete asked[n]; throw e; });
-const PACKS = { duhrmarrow: 1, brannoch: 2, glasmuir: 3, vhalkenn: 4, teskaroth: 5, aurmouth: 6 };
+const PACKS = { duhrmarrow: 1, brannoch: 2, glasmuir: 3, vhalkenn: 4, teskaroth: 5, aurmouth: 6, vale: 7, shore: 8, tally: 9 };
 const packsOf = region => ['s0', 'fx', 'r' + PACKS[region], 's' + PACKS[region]];
 export const readyFor = (region, extra = []) => [...packsOf(region), ...extra].every(n => PK[n]);
 export const fetchFor = (region, extra = [], tell) => { const L = [...packsOf(region), ...extra]; let k = 0; groundsOf(region); return Promise.all(L.map(n => need(n).then(() => { if (tell) tell(++k / L.length); }))); };
@@ -153,7 +153,7 @@ export function init(canvas) {
     orb: fxPool(new THREE.IcosahedronGeometry(1, 1), 400), halo: fxPool(new THREE.CircleGeometry(1, 16), 200, true, .35),
     ring: fxPool(new THREE.RingGeometry(.9, 1, 48), 160, true, .85), disc: fxPool(new THREE.CircleGeometry(1, 32), 80, false, .32),
     cres: fxPool(crescentGeo(), 80), gem: fxPool(new THREE.OctahedronGeometry(.5), 300), coin: fxPool(new THREE.CylinderGeometry(.5, .5, .5, 10), 20, false),
-    beam: fxPool(new THREE.CylinderGeometry(1, 1, 1, 8, 1, true), 80, true, .4), wall: fxPool(new THREE.PlaneGeometry(1, 1), 40, true, .5),
+    beam: fxPool(new THREE.CylinderGeometry(1, 1, 1, 8, 1, true), 80, true, .4), wall: fxPool(new THREE.PlaneGeometry(1, 1), 90, true, .5),
     flame: fxPool(new THREE.ConeGeometry(1, 1, 6), 20, true, .8),
     chunk: fxPool(new THREE.DodecahedronGeometry(.6, 0), 300, false), stain: fxPool(new THREE.CircleGeometry(1, 12), 60, false, .45),
   };
@@ -261,7 +261,7 @@ export function buildLevel(map, region) {
   const list = dress(map, region, g, !R.low); level.list = list; level.pk = { main: PK[KIT[region].pack], common: PK.s0 };
   // braziers light the rooms
   level.braz = []; const cells = map.cells, W = map.W, ok = (x, z) => cells[Math.floor(z) * W + Math.floor(x)] === 1; for (const rm of map.rooms) for (const [dx, dz] of map.arena ? [[-8, -7], [8, -7], [-9, 5], [9, 5]] : [[-3.4, -2.8], [3.4, 2.4]]) { const x = rm.cx + dx, z = rm.cz + dz; if (ok(x, z) && ok(x + .6, z) && ok(x - .6, z) && !map.scenery.some(p => Math.hypot(p.x - x, p.z - z) < 1.4)) { level.braz.push({ x, z, s: 1 }); list.push({ k: 'brazier', x, y: g.hAt(x, z), z, s: 1, ry: 0 }); } }
-  level.fire = { glasmuir: '#5ad8ff', vhalkenn: '#7ab8ff', teskaroth: '#b47aff', aurmouth: '#3affd0', duhrmarrow: '#ffa050' }[region];
+  level.fire = { glasmuir: '#5ad8ff', vhalkenn: '#7ab8ff', teskaroth: '#b47aff', aurmouth: '#3affd0', duhrmarrow: '#ffa050', vale: '#ffc870', shore: '#ff9ad0', tally: '#ffe08a' }[region];
   R.field.fill(level.pk, list, R.low ? 1 : 0); R.field.cull(map.start.x, map.start.z, VW, 1);
   R.scene.fog.color.set(L.fog); R.scene.background.copy(R.scene.fog.color); applyLight();
   // the burning forest: some of the trees carry flames
@@ -277,8 +277,11 @@ const FIG = { bones: { v: ['bones', 'bones2'] }, moth: { fly: 1 }, crow: { fly: 
   glassmite: { glass: 1 }, gspider: { glass: 1 }, cgolem: { glass: .9 }, maiden: { glass: .7, sway: .1 }, pgolem: { glass: 1 }, shardbeast: { glass: .6 }, colossus: { glass: 1, die: 1.6 }, wyrm: { glass: .45, die: 1.4 },
   sram: { crack: BLU, k: .25, cs: 4 }, thunderram: { crack: BLU, k: .6, cs: 2.2 }, thunderling: { crack: BLU, k: .6, cs: 4 }, rimebound: { glass: .25 }, rimegiant: { glass: .3 }, cairn: { crack: BLU, k: .55, cs: 1.8 }, choir: { die: 1.6, sway: .12 },
   ghound: { crack: VIO, k: .95, cs: 3.6 }, inkling: { crack: VIO, k: .4, cs: 5 }, inkmother: { crack: VIO, k: .7, cs: 1.9 }, sentinel: { crack: TEA, k: .30, cs: 2.4 }, theindex: { crack: VIO, k: .30, cs: 2 }, archivist: { die: 1.6, sway: .14 }, proofreader: { crack: C('#ff3a24'), k: .35, cs: 1.8 },
-  misrew: { crack: TEA, k: .9, cs: 3 }, lgolem: { crack: TEA, k: .55, cs: 2 }, firstdebtor: { crack: TEA, k: .6, cs: 2.2 }, debtor: { crack: TEA, k: .25, cs: 4 }, keeper: { crack: TEA, k: .22, cs: 3 }, founder: { die: 1.8, sway: .1 }, boss: { die: 1.6, sway: .16 }, mother: { sway: .1 }, cmother: { sway: .12, crack: EMB, k: .25, cs: 4 }, collector: { sway: .1 }, bailiff: { sway: .1 }, mirrorwright: { sway: .1 }, scribe: { sway: .08 } };
-const SPAWN = { grave: 'd_spawn', nest: 'b_spawn', spire: 'g_spawn', eyrie: 'v_spawn', lectern: 't_spawn', mark: 'a_spawn' };
+  misrew: { crack: TEA, k: .9, cs: 3 }, lgolem: { crack: TEA, k: .55, cs: 2 }, firstdebtor: { crack: TEA, k: .6, cs: 2.2 }, debtor: { crack: TEA, k: .25, cs: 4 }, keeper: { crack: TEA, k: .22, cs: 3 }, founder: { die: 1.8, sway: .1 }, boss: { die: 1.6, sway: .16 }, mother: { sway: .1 }, cmother: { sway: .12, crack: EMB, k: .25, cs: 4 }, collector: { sway: .1 }, bailiff: { sway: .1 }, mirrorwright: { sway: .1 }, scribe: { sway: .08 },
+  seedling: { sway: .12 }, puffseed: { fly: 1, y: .15, glass: .25 }, mossback: { crack: GRN, k: .3, cs: 2 }, mossking: { crack: GRN, k: .5, cs: 1.6 }, whitehart: { crack: C('#ffd86a'), k: .4, cs: 2 }, oldoak: { crack: C('#ffc84a'), k: .6, cs: 1.3, die: 1.8, sway: .1 },
+  moonjelly: { fly: 1, y: .2, glass: .55 }, reefeel: { fly: 1, y: .7 }, lureeye: { fly: 1, y: .2, crack: C('#5affc8'), k: .3, cs: 3 }, bellmother: { fly: 1, y: .3, glass: .5 }, reefking: { crack: C('#5affe0'), k: .4, cs: 1.4 }, tidesinger: { sway: .12 }, leviathan: { crack: C('#4ad8ff'), k: .55, cs: 1.2, die: 1.8 }, coralman: { crack: C('#ff9ab0'), k: .25, cs: 2 },
+  tallymark: { fly: 1 }, openeye: { fly: 1, y: .2 }, openaccount: { fly: 1, y: .4, crack: C('#ffd86a'), k: .5, cs: 1.8 }, counter: { crack: C('#ffd86a'), k: .25, cs: 3 }, hollowgiant: { crack: C('#ffd86a'), k: .45, cs: 1.8 }, borrower: { sway: .1 }, secondcounter: { crack: C('#5affe0'), k: .35, cs: 1.8 }, firstcounter: { crack: C('#ffd86a'), k: .5, cs: 1.3, die: 1.8 } };
+const SPAWN = { grave: 'd_spawn', nest: 'b_spawn', spire: 'g_spawn', eyrie: 'v_spawn', lectern: 't_spawn', mark: 'a_spawn', stump: 'o_spawn', clutch: 'c_spawn', countstone: 'n_spawn' };
 // how a boss's moves are named in the files, for the moves it makes in the game
 const ACT = { sweep: 'attack', volley: 'summon', summon: 'summon', slam: 'slam', charge: 'attack', ring: 'attack', call: 'call', stamp: 'attack', beams: 'beams', rain: 'call', verse: 'attack', chorus: 'attack', breath: 'attack', drift: 'walk', shelve: 'shelve', redact: 'attack', silence: 'attack', fee: 'fee', debt: 'attack', collect: 'call', foreclose: 'attack', rewound: 'call' };
 export const figOf = (type, v = 0) => { const F = FIG[type]; return F && F.v ? F.v[v % F.v.length] : type; };
@@ -294,6 +297,8 @@ export function foe(e, t, dt, extra) { const type = e.type, F = FIG[type] || {},
   st.at = at; st.act = act; st.walk = 'walk'; st.idle = 'idle'; st.dead = 0; st.hurt = S01(e.fl * 6) * (e.boss ? .15 : .8); st.fl = S01(e.fl * 6) + (e.stun > 0 ? .25 : 0); st.sway = F.sway ?? .05; st.glow = 1.15 + (e.boss ? .25 * Math.sin(t * 3) : 0); st.tint = e.slowT > 0 ? SLOW : null; st.lean = 0; st.turn = 0; st.path = null;
   st.glass = F.glass || 0; if (e.elite) { st.crack = extra; st.crackK = 1.1; st.crackS = 2.4; } else { st.crack = F.crack || null; st.crackK = F.k || 1; st.crackS = F.cs || 3; }
   let y = (F.y || 0) + (e.y > 0 ? e.y : 0); st.dz = 1; if (e.rise > 0) { const k = S01(1 - e.rise / (e.rise0 ??= Math.max(.3, e.rise))); if (F.fly) { st.dz = k; } else { y -= (1 - k) * g.m.h * s1 * .9; } }
+  if (e.sink) { if (e.hidden) return; y -= e.sink * g.m.h * s1 * .97; }
+  if (type === 'leviathan') { const cx = Math.cos(e.face), sx = Math.sin(e.face); for (const q of [-1, 1]) { st.seed = .37 * q + .5; g.draw(e.x + cx * 1.75 * q - sx * .5, y, e.z - sx * 1.75 * q - cx * .5, e.face - q * .22, s1 * .66, st); } st.seed = 0; }
   if (type === 'wyrm') { if (!e.hist || e.y < -.8 && !e.hist.length) return; st.path = pathOf(e); st.len = g.m.p0[(g.m.nj - 1) * 3 + 2]; let mx = -99; for (let j = 0; j < g.m.nj; j++) mx = Math.max(mx, g.m.p0[j * 3 + 2]); st.len = mx + .3; g.draw(0, 0, 0, 0, 1, st); return; }
   g.draw(e.x, y, e.z, e.face, s1, st); }
 const SLOW = C('#9ab0ff');

@@ -327,7 +327,7 @@ export const NEEDS = { brannoch: [['duhrmarrow']], glasmuir: [['duhrmarrow']], v
 export const ROADS = { duhrmarrow: ['brannoch', 'glasmuir'], brannoch: ['vhalkenn', 'teskaroth'], glasmuir: ['vhalkenn', 'teskaroth'], vhalkenn: ['aurmouth'], teskaroth: ['aurmouth'] };
 export const REGION_ORDER = ['duhrmarrow', 'brannoch', 'glasmuir', 'vhalkenn', 'teskaroth', 'aurmouth'];
 // travel cost: tier 1 of the starter region is free (so a broke wizard can always go)
-export const travelCost = (region, tier) => region === 'aurmouth' ? Math.round(280 + 150 * Math.pow(tier - 1, 1.6)) : region === 'teskaroth' ? Math.round(200 + 115 * Math.pow(tier - 1, 1.6)) : region === 'vhalkenn' ? Math.round(140 + 85 * Math.pow(tier - 1, 1.6)) : region === 'glasmuir' ? Math.round(90 + 60 * Math.pow(tier - 1, 1.6)) : region === 'brannoch' ? Math.round(50 + 40 * Math.pow(tier - 1, 1.6)) : tier <= 1 ? 0 : Math.round(30 * Math.pow(tier - 1, 1.6));
+export const travelCost = (region, tier) => region === 'tally' ? Math.round(620 + 260 * Math.pow(tier - 1, 1.6)) : region === 'shore' ? Math.round(460 + 210 * Math.pow(tier - 1, 1.6)) : region === 'vale' ? Math.round(380 + 180 * Math.pow(tier - 1, 1.6)) : region === 'aurmouth' ? Math.round(280 + 150 * Math.pow(tier - 1, 1.6)) : region === 'teskaroth' ? Math.round(200 + 115 * Math.pow(tier - 1, 1.6)) : region === 'vhalkenn' ? Math.round(140 + 85 * Math.pow(tier - 1, 1.6)) : region === 'glasmuir' ? Math.round(90 + 60 * Math.pow(tier - 1, 1.6)) : region === 'brannoch' ? Math.round(50 + 40 * Math.pow(tier - 1, 1.6)) : tier <= 1 ? 0 : Math.round(30 * Math.pow(tier - 1, 1.6));
 // FOE_HP and FOE_DMG scale every foe (Rod, 2026-12-03: 5% weaker, 10% more damage)
 export const FOE_HP = .95, FOE_DMG = 1.1;
 export const TIER = t => ({ hp: FOE_HP * (1 + .65 * (t - 1)), dmg: FOE_DMG * (1 + .35 * (t - 1)), loot: (t - 1) * .5, gold: 1 + .4 * (t - 1) });
@@ -579,3 +579,56 @@ Object.assign(DISCOVERIES, {
 UPGRADES.linger.locked = 1; UPGRADES.wildfire.locked = 1;
 // guild levels go on past the fourth
 GUILD_LEVELS.push(2200, 3400, 5000); Object.assign(GUILD_UNLOCK, { 5: { offers: 1, say: 'The guild knows enough now to put a fourth choice in front of you when you gain a level.' }, 6: { slots: 1, say: 'The guild trusts you with a fourth contract at a time.' }, 7: { pots: 1, say: 'The Apothecary has sewn a fourth loop on your belt.' }, 8: { tithe: 1, say: 'The guild has nothing left to teach you. It takes 5 in the hundred less when you die, and calls it an honour.' } });
+
+// ================= Build 6.1: the Old Lands. The mark under the guild goes back further than the guild does =================
+export const OLD_LANDS = ['vale', 'shore', 'tally'];
+export const ALL_LANDS = [...REGION_ORDER, ...OLD_LANDS];
+Object.assign(NEEDS, { vale: [['aurmouth']], shore: [['aurmouth']], tally: [['vale', 'shore']] });
+Object.assign(ROADS, { aurmouth: ['vale', 'shore'], vale: ['tally'], shore: ['tally'] });
+const FAR9 = ['storm', 'frost', 'echo', 'script', 'ink', 'brass', 'debt', 'gold', 'hour'];
+Object.assign(REGIONS, {
+  vale: { name: 'The Unnamed Vale', short: 'Unnamed Vale', blurb: 'A green valley with a river in it. Nobody has called it anything yet.', floors: 5, old: 1, roots: 1, runes: FAR9,
+    mix: [[['seedling', 4], ['dawnfox', 4], ['bristler', 2], ['puffseed', 1]],
+      [['seedling', 3], ['dawnfox', 3], ['bristler', 2], ['puffseed', 2], ['strider', 2]],
+      [['seedling', 3], ['dawnfox', 3], ['bristler', 3], ['puffseed', 2], ['strider', 2], ['firstfolk', 2]],
+      [['dawnfox', 3], ['bristler', 3], ['puffseed', 2], ['strider', 3], ['firstfolk', 2], ['mossback', 1]],
+      [['seedling', 2], ['bristler', 3], ['puffseed', 3], ['strider', 3], ['firstfolk', 3], ['mossback', 2]]],
+    named: ['whitehart', 'firstwolf', 'mossking'], boss: 'oldoak', spawner: 'stump', ground: { walk: ['#6f9a4e', '#7aa656'], bog: '#2a3a1c', specks: ['#5a7a3a'], water: '#1e4a4a', fog: '#1a2418' } },
+  shore: { name: 'The Waiting Shore', short: 'Waiting Shore', blurb: 'The sea has not arrived here yet. The things that live in it did not wait for it.', floors: 6, old: 1, waves: 1, runes: FAR9,
+    mix: [[['rockcrab', 4], ['spineback', 3], ['moonjelly', 2], ['reefeel', 1]],
+      [['rockcrab', 3], ['spineback', 3], ['moonjelly', 2], ['reefeel', 3]],
+      [['rockcrab', 3], ['spineback', 2], ['moonjelly', 2], ['reefeel', 3], ['tidesinger', 2]],
+      [['rockcrab', 3], ['spineback', 2], ['reefeel', 3], ['tidesinger', 2], ['lureeye', 2], ['coralman', 1]],
+      [['rockcrab', 2], ['moonjelly', 3], ['reefeel', 3], ['tidesinger', 2], ['lureeye', 2], ['coralman', 1]],
+      [['spineback', 2], ['moonjelly', 2], ['reefeel', 3], ['tidesinger', 3], ['lureeye', 3], ['coralman', 2]]],
+    named: ['oldclaw', 'bellmother', 'reefking'], boss: 'leviathan', spawner: 'clutch', ground: { walk: ['#a8a0b0', '#b0a8b8'], bog: '#141c30', specks: ['#d0506a'], water: '#0a2a4a', fog: '#0c1424' } },
+  tally: { name: 'The Tally Ground', short: 'Tally Ground', blurb: 'Before any of it. Something large is walking about on it, counting.', floors: 7, old: 1, counts: 1, runes: FAR9,
+    mix: [[['ticker', 4], ['tallymark', 4], ['openeye', 1], ['counter', 1]],
+      [['ticker', 4], ['tallymark', 3], ['underworm', 2], ['openeye', 2], ['counter', 1]],
+      [['ticker', 3], ['tallymark', 3], ['underworm', 3], ['openeye', 2], ['counter', 2]],
+      [['ticker', 3], ['tallymark', 3], ['underworm', 3], ['counter', 2], ['borrower', 2]],
+      [['ticker', 3], ['tallymark', 2], ['underworm', 3], ['counter', 2], ['borrower', 2], ['hollowgiant', 1]],
+      [['tallymark', 3], ['underworm', 3], ['openeye', 2], ['counter', 3], ['borrower', 3], ['hollowgiant', 1]],
+      [['ticker', 2], ['underworm', 3], ['openeye', 3], ['counter', 3], ['borrower', 3], ['hollowgiant', 2]]],
+    named: ['secondcounter', 'wasbefore', 'openaccount'], boss: 'firstcounter', spawner: 'countstone', ground: { walk: ['#b8b4c4', '#c0bccc'], bog: '#0a0a12', specks: ['#ffd86a'], water: '#08080e', fog: '#0c0b14' } },
+});
+const F_ = (name, hp, spd, dmg, r, xp, gold, o = {}) => ({ name, model: null, anim: 'person', hp, spd, dmg, r, xp, gold, ...o });
+Object.assign(FOES, {
+  seedling: F_('Seedling', 34, 4.4, 14, .38, 2, [0, .1], { swarm: 1, gib: '#8ab84e' }), dawnfox: F_('Dawn Fox', 44, 5.4, 18, .42, 2, [0, .12], { gib: '#ffd08a' }), puffseed: F_('Drifting Seed', 60, 2.0, 22, .45, 4, [0, .2], { ranged: 1, slows: 1, flyer: 1, gib: '#fff8d8' }),
+  bristler: F_('Bristleback', 130, 3.4, 32, .6, 5, [0, .3], { charger: 1, gib: '#7a4a30' }), strider: F_('Valley Strider', 90, 4.2, 28, .5, 4, [0, .24], { diver: 1, gib: '#e8dcb0' }), firstfolk: F_('One of the First', 110, 2.8, 32, .45, 6, [0, .4], { ranged: 1, fastbolt: 1, gib: '#6a8a4a' }), mossback: F_('Mossback', 320, 2.0, 52, .8, 10, [0, .8], { gib: '#6a9a3e' }),
+  whitehart: F_('The White Hart', 2100, 3.4, 58, .9, 120, [20, 28], { named: 1, charger: 1 }), firstwolf: F_('The First Wolf', 1900, 3.4, 54, .9, 120, [20, 28], { named: 1, diver: 1 }), mossking: F_('Old Man Moss', 2600, 2.0, 70, 1.2, 130, [20, 30], { named: 1, slammer: 1 }),
+  stump: F_('Sprouting Stump', 360, 0, 0, .9, 14, [.5, 1.5], { spawner: 1 }), oldoak: F_('The Oldest Tree', 8200, 1.6, 60, 1.5, 700, [130, 170], { boss: 1, scale: 1.6, kit: 'oak', gib: '#8a6a3a' }),
+  rockcrab: F_('Rock Crab', 80, 3.2, 22, .5, 3, [0, .2], { gib: '#6ab0c0' }), spineback: F_('Spineback', 60, 3.6, 20, .5, 3, [0, .2], { spines: 1, gib: '#b05ac0' }), moonjelly: F_('Moon Jelly', 56, 2.4, 24, .45, 4, [0, .2], { ranged: 1, slows: 1, flyer: 1, gib: '#f0b0f0' }),
+  reefeel: F_('Reef Eel', 84, 4.4, 28, .5, 4, [0, .24], { flyer: 1, diver: 1, gib: '#3a9aa8' }), tidesinger: F_('Tide-Singer', 110, 2.4, 30, .45, 6, [0, .4], { ranged: 1, blinker: 1, gib: '#3a8aa0' }), lureeye: F_('Lure-Eye', 90, 2.6, 34, .5, 6, [0, .4], { ranged: 1, fastbolt: 1, flyer: 1, gib: '#4a80c0' }), coralman: F_('Coral Walker', 420, 1.9, 60, .85, 13, [0, 1], { gib: '#e08a80' }),
+  oldclaw: F_('Grandfather Claw', 2800, 2.2, 74, 1.4, 140, [22, 32], { named: 1, slammer: 1 }), bellmother: F_('The Bell Mother', 2200, 2.0, 40, .9, 130, [22, 32], { named: 1, caster: 1, summons: 'moonjelly' }), reefking: F_('The Eel That Swallowed a Hill', 2500, 3.2, 62, 1.0, 140, [22, 32], { named: 1, charger: 1 }),
+  clutch: F_('Egg Clutch', 380, 0, 0, .9, 15, [.5, 1.5], { spawner: 1 }), leviathan: F_('The Leviathan', 9200, 0, 64, 1.5, 800, [140, 180], { boss: 1, scale: 1.6, kit: 'leviathan', gib: '#2a6a9a' }),
+  ticker: F_('Ticker', 50, 4.8, 22, .42, 3, [0, .2], { swarm: 1, gib: '#c8a03a' }), tallymark: F_('Loose Tally', 56, 4.2, 24, .42, 3, [0, .2], { flyer: 1, diver: 1, gib: '#ffe08a' }), counter: F_('Walking Counter', 130, 2.6, 38, .55, 7, [0, .5], { ranged: 1, fastbolt: 1, gib: '#c8a03a' }), underworm: F_('Under-Worm', 120, 4.2, 36, .5, 5, [0, .3], { diver: 1, gib: '#5a4a7a' }),
+  openeye: F_('Open Eye', 110, 2.4, 36, .5, 7, [0, .5], { ranged: 1, slows: 1, flyer: 1, gib: '#f0ecf8' }), borrower: F_('Early Borrower', 140, 2.5, 40, .45, 8, [0, .6], { ranged: 1, blinker: 1, gib: '#3a3048' }), hollowgiant: F_('Hollow Giant', 520, 2.1, 70, .9, 16, [.4, 1.4], { gib: '#e8e4e8' }),
+  secondcounter: F_('The Second Counter', 3200, 2.4, 82, 1.2, 170, [26, 38], { named: 1, slammer: 1 }), wasbefore: F_('What Was Here Before', 2900, 3.6, 72, 1.0, 170, [26, 38], { named: 1, charger: 1 }), openaccount: F_('The Open Account', 2700, 2.2, 48, .9, 160, [26, 38], { named: 1, caster: 1, summons: 'tallymark' }),
+  countstone: F_('Counting Stone', 460, 0, 0, .9, 18, [.8, 2], { spawner: 1 }), firstcounter: F_('The First Counter', 12500, 1.8, 72, 1.8, 1200, [200, 260], { boss: 1, scale: 1.8, kit: 'counter', gib: '#ffd86a' }),
+});
+UNIQUES.push(
+  { id: 'firststaff', slot: 'weapon', name: 'The Stick Nobody Carved', from: 'vale', fx: 'Your attack spells cost a fifth less mana.' }, { id: 'lastacorn', slot: 'offhand', name: 'The First Acorn', from: 'vale', fx: 'The dead leave healing behind three times as often.' }, { id: 'hartstine', slot: 'amulet', name: "The Hart's Tine", from: 'vale', fx: 'You are a sixth faster, and each floor begins with a ward against one blow.' },
+  { id: 'undertow', slot: 'ring1', name: 'Undertow', from: 'shore', fx: 'Whatever you hit is dragged towards you instead of away.' }, { id: 'lowtide', slot: 'robe', name: 'Low Tide', from: 'shore', fx: 'While you stand still, blows do a third less.' }, { id: 'greatpearl', slot: 'offhand', name: 'The Pearl Under the Hill', from: 'shore', fx: 'When you stand still your mana comes back at once, and half as fast again.' },
+  { id: 'fifthstroke', slot: 'weapon', name: 'The Fifth Stroke', from: 'tally', fx: 'Every fifth spell you cast does double damage.' }, { id: 'fullcount', slot: 'amulet', name: 'The Full Count', from: 'tally', fx: 'Every ten foes you put down on a floor add 3% to your damage until you leave it, up to 45%.' }, { id: 'countedboots', slot: 'shoes', name: 'Boots That Were Counted', from: 'tally', fx: 'Stand still for two seconds and your next attack is free and does half as much again.' });
+Object.assign(SETS, { firstcomer: { name: 'Firstcomer', slots: ['robe', 'ring1', 'shoes'], from: 'vale', two: '15% damage', three: 'each land you have finished adds 2% damage', pre: 'Firstcomer' } });

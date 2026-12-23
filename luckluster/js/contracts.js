@@ -2,10 +2,10 @@
 import { REGIONS, REGION_ORDER, FOES, RUNES, COMBOS, PARTNERS } from './data.js';
 import { stageOf } from './story.js';
 export const NTH = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'];
-const SC = { duhrmarrow: 1, brannoch: 1.6, glasmuir: 2.1, vhalkenn: 2.9, teskaroth: 3.7, aurmouth: 4.6 };
-export const SPAWN = { grave: 'restless graves', nest: 'smouldering nests', spire: 'shard spires', eyrie: 'storm eyries', lectern: 'open lecterns', mark: 'rewind marks' };
-const SLAY = { boss: 'Put down the Barrow-Reeve.', stag: 'Slay the Cinder Stag.', wyrm: 'Slay the Prism Wyrm.', colossus: 'Topple the Glass Colossus.', choir: 'Silence the Wind-Choir.', archivist: 'Retire the Last Archivist.' };
-const PL = { bones: 'Restless Bones', drowned: 'Night-Tide Drowned', rimebound: 'Rime-Bound', wolf: 'Ashwood Wolves', leaf: 'Whisperleaves', gharpy: 'Gale Harpies', misrew: 'Mis-Rewound' };
+const SC = { duhrmarrow: 1, brannoch: 1.6, glasmuir: 2.1, vhalkenn: 2.9, teskaroth: 3.7, aurmouth: 4.6, vale: 5, shore: 5.6, tally: 6.8 };
+export const SPAWN = { grave: 'restless graves', nest: 'smouldering nests', spire: 'shard spires', eyrie: 'storm eyries', lectern: 'open lecterns', mark: 'rewind marks', stump: 'sprouting stumps', clutch: 'egg clutches', countstone: 'counting stones' };
+const SLAY = { boss: 'Put down the Barrow-Reeve.', stag: 'Slay the Cinder Stag.', wyrm: 'Slay the Prism Wyrm.', colossus: 'Topple the Glass Colossus.', choir: 'Silence the Wind-Choir.', archivist: 'Retire the Last Archivist.', oldoak: 'Fell the Oldest Tree.', leviathan: 'Turn back the Leviathan.', firstcounter: 'Stop the First Counter.' };
+const PL = { bones: 'Restless Bones', drowned: 'Night-Tide Drowned', rimebound: 'Rime-Bound', wolf: 'Ashwood Wolves', dawnfox: 'Dawn Foxes', firstfolk: 'of the First', tallymark: 'Loose Tallies', mossback: 'Mossbacks', bristler: 'Bristlebacks', spineback: 'Spinebacks', leaf: 'Whisperleaves', gharpy: 'Gale Harpies', misrew: 'Mis-Rewound' };
 export const plural = k => PL[k] || FOES[k].name + 's';
 const the = n => (/^(The|Old|Mother|First) /.test(n) ? n : 'the ' + n);
 // ---- what it says underneath. Three voices: business, unease, and the truth coming through
@@ -16,6 +16,9 @@ const WHY = {
   vhalkenn: [['Complaints have been received about the singing.', 'Wear something over your ears.'], ['What you hear up there belongs to the guild. Do not write it down.', 'If they stop singing when you come in, leave.'], ['If you hear your own voice in it, keep walking.', 'Nobody up there is waiting to be brought home. That has been checked.']],
   teskaroth: [['The guild would like its old books back.', 'Read nothing aloud.'], ['Some of those shelves are ours. We would rather you did not ask which.', 'If a page has your name on it, close the book.'], ['Clause nine is not to be read, copied, or brought home.', 'The guild has never been to Teskaroth. Sign here to say so.']],
   aurmouth: [['There is nothing under the guild. This is to make sure of it.'], ['The stair was not there yesterday. Nobody on this street has seen it.'], ['The debtors you meet down there are to be put back in their places.', 'You did not get this from us.', 'If he offers you a chair, stay standing.']],
+  vale: [['Nobody at the guild remembers sending anyone there. Here is the money.'], ['Do not carve your name on anything.', 'If somebody asks you what the place is called, do not answer.'], ['Whatever you call it will stick. Please say nothing.', 'The timber there has never been insured. The guild is very interested.']],
+  shore: [['Bring dry boots.'], ['The guild would like the first salt. Before the sea is best.', 'If you hear singing, it is not for you yet.'], ['We have a map of that coast. Your job is to go and make it true.', 'If the tide comes in while you are there, it was always going to.']],
+  tally: [['We do not know what this contract is for. It was in the drawer already, signed.'], ['The number at the bottom is yours. It was there when we opened the drawer.'], ['It asks for you by account. It has never got one wrong.', 'Do not let it finish.']],
   rune: [['The guild sells that rune. It helps to have it seen at work.', 'A buyer is watching.'], ['Somebody has asked for proof that it still works. They sounded worried.'], ['We need to know how much of it is left. Count carefully.']],
   mix: [['The guild would like to know what happens when the two are put together.'], ['It has been tried before. The notes stop halfway down the page.'], ['Stand well back. We are not sure that we could fetch you out of it.']],
   coin: [['The guild likes a wizard who comes home heavy.'], ['Fees are a little behind this season.'], ['The Founder has asked for more than usual. He has not said what for.']],
@@ -30,7 +33,7 @@ const WHY = {
 };
 const AFTER = { chair: ['Posted by order of the Founder. That is you.', 'Your signature is on this already. It is very like your signature.'], broken: ['Nobody owes anybody. This is work, and it is paid.', 'The guild is asking, this time.'], guild: ['The new Founder signed this. The ink is the same.', 'Terms are as before. Terms are always as before.'] };
 const pickOf = (r, L) => L[Math.floor(r() * L.length)];
-function why(r, m, kind, reg) { if (m.ending && r() < .45) return pickOf(r, AFTER[m.ending]); const st = stageOf(m), b = st >= 4 ? 2 : st >= 2 ? 1 : 0, L = []; if (WHY[kind]) L.push(...WHY[kind][b]); if (reg && WHY[reg]) L.push(...WHY[reg][Math.max(b, reg === 'aurmouth' ? 1 : 0)]); return pickOf(r, L); }
+function why(r, m, kind, reg) { if (m.ending && r() < .45) return pickOf(r, AFTER[m.ending]); const st = stageOf(m), b = st >= 4 ? 2 : st >= 2 ? 1 : 0, L = []; if (WHY[kind]) L.push(...WHY[kind][b]); if (reg && WHY[reg]) L.push(...WHY[reg][Math.max(b, reg === 'aurmouth' || SC[reg] > 4.6 ? 1 : 0)]); return pickOf(r, L); }
 
 // ---- making one. have: what is posted or accepted already
 export function makeContract(r, ctx, have) {

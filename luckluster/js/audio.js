@@ -84,6 +84,9 @@ const SCORES = {
   vhalkenn: { root: 98, scale: [0, 2, 3, 7, 8, 10], chords: [[0, 7, 12], [-4, 3, 8], [-2, 5, 10], [0, 3, 7]], wave: 'sawtooth', cut: 700, pluck: 'sine', high: 1, crackle: 1 },
   teskaroth: { root: 130.8, scale: [0, 1, 4, 5, 7, 8, 11], chords: [[0, 4, 7], [1, 5, 8], [-1, 4, 8], [0, 5, 7]], wave: 'triangle', cut: 1100, pluck: 'triangle', high: 1 },
   aurmouth: { root: 73.4, scale: [0, 1, 3, 6, 7, 8, 10], chords: [[0, 3, 6], [1, 5, 8], [-2, 3, 7], [0, 6, 10]], wave: 'sawtooth', cut: 380, pluck: 'triangle' },
+  vale: { root: 196, scale: [0, 2, 4, 7, 9], chords: [[0, 4, 7], [5, 9, 12], [-3, 4, 9], [2, 7, 11]], wave: 'triangle', cut: 1300, pluck: 'sine', high: 1 },
+  shore: { root: 123.5, scale: [0, 2, 3, 7, 9, 10], chords: [[0, 7, 14], [-2, 5, 10], [3, 7, 12], [0, 5, 9]], wave: 'triangle', cut: 800, pluck: 'sine', high: 1, crackle: 1 },
+  tally: { root: 65.4, scale: [0, 2, 7, 9, 14], chords: [[0, 7, 14], [0, 7, 12], [2, 9, 14], [0, 7, 14]], wave: 'sawtooth', cut: 340, pluck: 'square' },
   glasmuir: { root: 185, scale: [0, 2, 4, 6, 7, 9, 11], chords: [[0, 4, 7], [2, 6, 9], [-1, 2, 7], [4, 7, 11]], wave: 'triangle', cut: 1600, pluck: 'sine', high: 1 },
 };
 let cur = null, want = null;
