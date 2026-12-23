@@ -10,6 +10,9 @@ export class ConstGame extends Game {
   tiles(b) { const [w, h] = this.size(b.k, b.r), l = []; for (let i = 0; i < w; i++) for (let j = 0; j < h; j++) l.push((b.y + j) * this.n + b.x + i); return l; }
   outside(x) { return this.L.wallX !== undefined && x < this.L.wallX; }
   color(i) { return this.A.colors[i - 1]; }
+  // the City pulls people in from everywhere until it is very large, and a big city wears on the people in it
+  pull() { const p = this.S.pop; return clamp((p - 60) / 90) * (1 - clamp((p - 1800) / 900)); }
+  strain() { return 10 * clamp((this.S.pop - 150) / 1400); }
   // prices follow the coin
   costOf(c, m = 0, free) { const r = super.costOf(c, m, free); r.m = Math.round(r.m * (this.S.pi || 1)); return r; }
   patron() { return this.S.pal >= 65 ? .65 : 1; }
@@ -28,7 +31,7 @@ export class ConstGame extends Game {
     for (const b of S.b) { const d = this.def(b); if (!d.drink || b.done < 1) continue; const [x, y] = this.mid(b); b.piped = C.some(([a, c, r]) => Math.hypot(a - x, c - y) <= r + .15); b.on = b.piped && wet; if (b.piped) this.use0 += d.drink; b.why = !b.piped ? 'No cistern reaches this place' : !wet ? 'The cisterns are empty' : ''; } this.tankC = C;
   }
   onNow(b, d, on) { return d.tank ? on && !!b.fed && this.S.wat > .5 : d.drink ? on && !!b.on : on; }
-  inflow() { return 48 * (1 + (this.mod.flow || 0)) * [1.3, .40, .72, 1.35][this.season] * [1.6, 1.3, 1, .92, .84][this.sl.manage]; }
+  inflow() { return 60 * (1 + (this.mod.flow || 0)) * [1.35, .12, .45, 1.5][this.season] * [1.6, 1.3, 1, .92, .84][this.sl.manage]; }
   runWater(d) { const S = this.S, was = S.wat > .5; this.in0 = this.cap0 ? this.inflow() : 0; let use = this.use0; for (const b of S.b) if (b.k === 'garden' && b.wet === 2 && b.w) use += .5; this.useAll = use; S.wat = clamp(S.wat + (this.in0 - use) * d, 0, this.cap0); if (was !== S.wat > .5 && this.cap0) { this.dirty = true; this.on('water'); if (was) { this.log('The cisterns are empty. Fountains and baths have stopped until the rain comes back.', 'bad'); this.count('dry'); } } }
   radius(b) { return super.radius(b); }
   // ---- the colors
@@ -65,7 +68,7 @@ export class ConstGame extends Game {
   // ---- the numbers this age adds
   modsMore(m, add) {
     const S = this.S, c = {}, open = !S.laws.includes('creed'); let fn = 0; for (const b of S.b) { const d = this.def(b); if (b.done < 1) continue; if (d.fx1 && (!d.wk || b.w)) add(d.fx1); if (d.god && b.w) { const g = b.god || 0; c[g] = (c[g] || 0) + 1; if (c[g] <= 4) add(this.gods[g][2]); } if (d.faith && b.w && open) { const g = 'f' + (b.faith || 0); fn++; c[g] = (c[g] || 0) + 1; if (c[g] <= 3) add(this.faiths[b.faith || 0][2]); } }
-    const G = this.gm0, calm = m.calm || 0, pi = S.pi - 1, dew = 24 / S.pure - 1; G.blue += calm; G.green += calm; G.church -= Math.min(8, 1.4 * fn); for (const i of [1, 2]) { const k = COL[i], p = this.people?.[i] || 0; G[k] += Math.min(11, 160 * this.halls(i).length / Math.max(40, p) * 3); if (S.seat) G[k] += S.seat === i ? 9 : -11; if (S.win && S.t - (S.winT || 0) < 12) G[k] += S.win === i ? 4 : -4; G[k] -= pi * 34; } G.merch -= dew * 46 + pi * 30; m.trade -= dew * 1.15; if (S.pal < 25) { m.tax += .06; G.blue -= 8; G.green -= 8; } if (S.fav >= 65) { m.sick -= .12; G.blue += 3; G.green += 3; } G.blue -= 2 * Math.min(4, S.learn); G.green -= 2 * Math.min(4, S.learn);
+    m.arrive += this.pull(); const G = this.gm0, press = (3 + 15 * clamp((S.pop - 120) / 1500)) * [0, .5, 1, 1.3, 1.6][this.sl.strife], calm = (m.calm || 0) - press, pi = S.pi - 1, dew = 24 / S.pure - 1; G.blue += calm; G.green += calm; G.church -= Math.min(8, 1.4 * fn); for (const i of [1, 2]) { const k = COL[i], p = this.people?.[i] || 0; G[k] += Math.min(11, 160 * this.halls(i).length / Math.max(40, p) * 3); if (S.seat) G[k] += S.seat === i ? 9 : -11; if (S.win && S.t - (S.winT || 0) < 12) G[k] += S.win === i ? 4 : -4; G[k] -= pi * 34; } G.merch -= dew * 46 + pi * 30; m.trade -= dew * 1.15; if (S.pal < 25) { m.tax += .06; G.blue -= 8; G.green -= 8; } if (S.fav >= 65) { m.sick -= .12; G.blue += 3; G.green += 3; } G.blue -= 2 * Math.min(4, S.learn); G.green -= 2 * Math.min(4, S.learn);
   }
   served() { this.near.clear(); this.brace0 = this.S.b.filter(b => this.def(b).brace && b.w && b.done >= 1).map(b => [...this.mid(b), this.radius(b)]); let d = 0; for (const b of this.S.b) { const D = this.def(b); if (D.home) { if (b.has.pipe) b.has.water = true; } if (b.k === 'church' && b.done >= 1) d++; if (D.stink) { const [x, y] = this.mid(b); for (const h of this.homes()) if (Math.hypot(this.mid(h)[0] - x, this.mid(h)[1] - y) < D.stink) h.bty = (h.bty || 0) - 4; } } this.S.c.domes = d; }
   lawSlots() { return 1 + Math.min(4, Math.floor(this.S.pop / 380)) + (this.S.works.palace === 'done' ? 1 : 0); }
@@ -91,7 +94,7 @@ export class ConstGame extends Game {
     // the church and the palace
     let pr = 0; for (const b of S.b) if (b.w) pr += b.k === 'church' ? 1.5 * b.w : b.k === 'mona' ? 1.1 * b.w : 0; const cover = clamp(pr / Math.max(1, S.pop / 34)); this.cover = cover; S.fav = lerp(S.fav, clamp(12 + 42 * cover + 150 * (S.alms || 0) + 24 * (this.mod.favour || 0) + (S.feast === this.seasonNo ? 8 : 0) - 14 * Math.max(0, this.rate('church') - .2) * 5 - 10 * (S.short.candles > .4 ? 1 : 0), 0, 100), Math.min(1, d * .05)); S.pal = lerp(S.pal, clamp(44 + 40 * (this.mod.palace || 0) + Math.min(10, S.pop / 160), 0, 100), Math.min(1, d * .016)); this.landing();
   }
-  moodOf(b, H, m) { const S = this.S, pk = this.sl.picky; for (const g in H.want || {}) if (this.avail(g)) m += (S.short[g] || 0) > .35 ? -(3 + 1.2 * pk) : .7; if (b.c) { m += (S.gm[COL[b.c]] - 50) * .11; if (S.t - (S.winT ?? -99) < 8) m += S.win === b.c ? 3.5 : -1.5; } m += (S.fav - 50) * .07 - (S.pi - 1) * 24; if (this.outside(b.x)) m -= 4; if (S.nika) m -= 5; const idle = (this.idle || 0) / Math.max(1, this.adults()); if (idle > .12) m -= Math.min(8, (idle - .12) * 26); return m; }
+  moodOf(b, H, m) { const S = this.S, pk = this.sl.picky; for (const g in H.want || {}) if (this.avail(g)) m += (S.short[g] || 0) > .35 ? -(3 + 1.2 * pk) : .7; if (b.c) { m += (S.gm[COL[b.c]] - 50) * .11; if (S.t - (S.winT ?? -99) < 8) m += S.win === b.c ? 3.5 : -1.5; } m += (S.fav - 50) * .07 - (S.pi - 1) * 24 - this.strain(); if (this.outside(b.x)) m -= 4; if (S.nika) m -= 5; const idle = (this.idle || 0) / Math.max(1, this.adults()); if (idle > .12) m -= Math.min(8, (idle - .12) * 26); return m; }
   dayMore(day, sea) {
     const S = this.S, sl = this.sl, R = this.R, st = [0, .5, 1, 1.4, 1.8][sl.strife]; this.hands = clamp((this.idle || 0) / Math.max(12, S.pop * .3)) * .5; const [, a, b] = this.people, all = Math.max(1, S.pop), mix = Math.min(a, b) / all; const lo = Math.min(S.gm.blue, S.gm.green); S.calm = lo > 50 && a + b > 40 ? S.calm + 1 : S.goals.calm ? S.calm : 0; S.calmB = lo > 45 ? (S.calmB || 0) + 1 : 0;
     if (st && mix > .08 && R() < .085 * st * mix * 2 * clamp(1.5 - (S.gm.blue + S.gm.green) / 130, .1, 1.3)) this.fight();

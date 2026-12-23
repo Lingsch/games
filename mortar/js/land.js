@@ -45,6 +45,7 @@ export function makeLand(o) {
   // where the herds stand in each season
   const open = (x, y) => { let s = 0; for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) s += inb(x + a, y + b) && t[at(x + a, y + b)] === GRASS && !tree[at(x + a, y + b)]; return s; }, spots = []; for (let k = 0; k < 700; k++) { const x = R.i(3, n - 4), y = R.i(3, n - 4), d = away(x, y); if (d < 11 || t[at(x, y)] !== GRASS) continue; const s = open(x, y); if (s < 15) continue; if (spots.every(q => Math.hypot(q.x - x, q.y - y) > 7)) spots.push({ x, y, d, w: nearW(x, y, 3) }); } while (spots.length < 5) { const x = R.i(4, n - 5), y = R.i(4, n - 5); if (t[at(x, y)] === GRASS) spots.push({ x, y, d: away(x, y), w: false }); }
   for (const i of [...(wall || []), ...(aqua || [])]) { tree[i] = 0; item[i] = 0; }
+  if (P.horn) { let k = 0; for (let x = -11; x < 12; x++) for (let y = -11; y < 12; y++) if (inb(st.x + x, st.y + y) && item[at(st.x + x, st.y + y)] === 2) k++; for (let q = 0; k < 5 && q < 60; q++) { const x = Math.round(st.x) - 9 + q % 6, y = Math.round(st.y) - 9 + (q / 6 | 0), i = at(x, y); if (inb(x, y) && t[i] === GRASS && !tree[i] && !item[i] && (x + y) % 2) { item[i] = 2; k++; } } }
   for (const s of springs) for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if (inb(s.x + a, s.y + b)) { tree[at(s.x + a, s.y + b)] = 0; item[at(s.x + a, s.y + b)] = 0; }
   return { n, t, tree, num, item, caves, start: st, spots, seed: o.seed, map: m, at, inb, reg: n / 4, lvl, springs, wall, gates, aqua, wallX };
 }
