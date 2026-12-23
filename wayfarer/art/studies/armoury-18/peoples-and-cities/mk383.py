@@ -1,0 +1,14 @@
+# mk383.py OUT.json NAME WEAPON:BLOWS(e.g. 0123cdp) VIEWS(b,s,f,t) N EVERY [W H] : strips of real blows, from behind (b), from his right (s), from ahead (f), from above (t). c charged, d out of a sprint, p from the air
+import json,sys
+exec(open('/tmp/mk382.py').read().split("if __name__")[0])
+out,name,what,views,n,ev=sys.argv[1:7];n=int(n);ev=int(ev);W=int(sys.argv[7]) if len(sys.argv)>7 else 170;H=int(sys.argv[8]) if len(sys.argv)>8 else 170
+rows=[];nr=0
+for part in what.split(','):
+    w,b=part.split(':');nr+=len(b)*len(views)
+CAMS={'b':"{a:-Math.PI/2,dist:4.6,up:1.35,cx:.45,cy:.95,fov:36}",'s':"{a:0,dist:4.4,up:.3,cx:.35,cy:.85,fov:36}",'f':"{a:Math.PI/2,dist:4.6,up:.6,cx:.2,cy:.9,fov:36}",'t':"{a:-Math.PI/2-.001,dist:.6,up:4.6,cx:.3,cy:.8,fov:36}",'q':"{a:-Math.PI/2+.75,dist:4.4,up:.9,cx:.35,cy:.9,fov:36}"}
+js="const {G,S,X}=wf;const big=document.createElement('canvas');big.width=%d;big.height=%d;const bx=big.getContext('2d');let y=0;const F=%s;"%(W*n,H*nr,json.dumps(what.split(',')))
+js+="for(const part of F){const [w,bl]=part.split(':');await ARM(w==='none'?null:w);if(w!=='none'&&S.eq.weapon!==w){wf.R.equip(w,true);X.regear();await w8(400)}if(%s){delete S.eq.shield;delete S.eq.light;X.regear();await w8(250)}for(const c of bl)for(const vw of %s){const p=G.player;const CM={%s};STRIP3([{t:w.replace('w_','')+' '+c+' '+vw,n:%d,every:%d,cam:CM[vw],go:()=>{p.act=null;p.x=60;p.z=60;p.y=G.cell.hgt(60,60);p.vx=p.vz=0;p.yaw=Math.PI/2;G.camYaw=p.yaw+Math.PI;G.lockOn=null;G.combatT=8;p.st=9999;p.comboT=0;p.combo=-1;G.input.sprint=false;p.grounded=true;p.vy=0;wf.step(30,1/60);p.x=60;p.z=60;if(c==='c'){const M=wf.C;}else if(c>='0'&&c<='9'){p.combo=+c-1;p.comboT=+c?1:0}},tick:i=>{if(c==='c'){if(i===0)KD('KeyJ',true);if(i===26+%d*%d-1)KD('KeyJ',false)}else if(c==='p'){if(i===0){p.grounded=false;p.y+=1.3;p.vy=1;KD('KeyJ',true)}if(i===1)KD('KeyJ',false)}else if(c==='d'){if(i===0){G.input.sprint=true;KD('ShiftLeft',true);p.an.speed=7;KD('KeyJ',true)}if(i===1){KD('KeyJ',false);KD('ShiftLeft',false)}}else{if(i===0)KD('KeyJ',true);if(i===1)KD('KeyJ',false)}if(p.act){window.LAST=[p.act.name,p.act.clip,p.act.dur]}}}],%d,%d,'one');bx.drawImage(document.getElementById('one'),0,y);y+=%d}}document.getElementById('one').remove();big.style.cssText='position:fixed;left:0;top:0;z-index:99999';document.body.append(big);return JSON.stringify(window.LAST)"%("true" if len(sys.argv)<=9 else "false",json.dumps(list(views)),','.join(f"{k}:{v}" for k,v in CAMS.items()),n,ev,n,ev,W,H,H)
+s=[{"js":NG+STAGE+";"+FAST,"wait":3500},{"js":"(()=>{const {G,S}=wf;S.clock=Math.floor(S.clock/1440)*1440+660;return 1})()","wait":100}]
+s.append({"js":"(async()=>{"+js+"})()","wait":300,"shot":f"t383_{name}.png"})
+s.append({"js":"JSON.stringify((window.__errs||[]).slice(0,6))","wait":10})
+json.dump({"url":"wayfarer/index.html","viewport":[W*n,H*nr],"ready":READY,"timeout":580,"steps":s},open('/home/claude/wftest/'+out,'w'))
