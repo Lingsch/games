@@ -1,7 +1,7 @@
 // Fourfold: everything that is carried from map to map. One line each, in the same language as the skills, so the words are always right.
 // name | picture | how rare (c u r x) | whose (- all, f r m h) | what it does | what it does once improved
 // @words are for the run itself: gold, prices, the keep, the enemy
-import { parse, describe } from './dsl.js'; import { CLS, CNAME, num, cap } from './core.js'; import { ANCIENT } from './ancients.js';
+import { parse, describe, ofClass } from './dsl.js'; import { CLS, CNAME, num, cap } from './core.js'; import { ANCIENT } from './ancients.js';
 const R = `
 Whetstone | anvil | c | - | +phys12 | +phys20
 Ember Jar | jar | c | - | +fire12 | +fire20
@@ -37,7 +37,7 @@ Carpenter's Rule | planks | c | - | @place-14 | @place-24
 Heavy Pauldron | torso | c | f | +dr6 | +dr10
 Drill Manual | book | c | f | +block1 +arm10 | +block1 +arm25 +hp8
 Red Sash | ribbon | c | f | on hurt cd4: gain10 | on hurt cd3: gain15
-Grey Cloak | cloak | c | r | on wave: stealth4; +dodge4 | on wave: stealth6; +dodge8
+Gray Cloak | cloak | c | r | on wave: stealth4; +dodge4 | on wave: stealth6; +dodge8
 Rope and Hook | anchor | c | r | on hit 6% cd2: gain1 | on hit 12% cd2: gain1
 Spare Quiver | arrow | c | r | +atk9 | +atk15
 Ink Bottle | potion | c | m | +res25 | +res40
@@ -94,7 +94,7 @@ Bear Trap | jaws | u | - | @foespd-5 | @foespd-8
 Siege Plans | castle | u | - | @bosshp-9 | @bosshp-15
 Tin Whistle | flute | u | f | on wave: sum squire n1 t22 | on wave: sum soldier n1 t30
 Boxing Wraps | fist | u | f | +atk12 +crit5 | +atk20 +crit8
-Spiked Collar | chain | u | f | on taunt: hurt0, shield1 t4 self; +thorns40 | on taunt: shield1.6 t4 self; +thorns70
+Spiked Collar | chain | u | f | on taunt: shield1 t4 self; +thorns40 | on taunt: shield1.6 t4 self; +thorns70
 Wolf Collar | wolf | u | r | on wave: sum wolf n1 t24 | on wave: sum wolf n2 t28
 Loaded Dice | dice | u | r | on crit 14%: gain1 | on crit 24%: gain1
 Poison Ring | ring | u | r | base add: poison.1 n1 | base add: poison.14 n1
@@ -162,12 +162,14 @@ const cache = new Map();
 // a line is split into what the towers get and what the run gets
 export function split(code) { let o = cache.get(code); if (o) return o; const hero = [], run = {}; for (const part of code.split(';')) { const s = part.trim(); if (!s) continue; if (s[0] === '@') for (const w of s.split(/\s+/)) { const m = /^@([a-z]+)(-?\d+(?:\.\d+)?)?$/.exec(w); if (!m || !RUNW[m[1]]) throw Error('what is ' + w + '?'); run[m[1]] = (run[m[1]] || 0) + (m[2] === undefined ? 1 : +m[2]); } else hero.push(s); } o = { hero: hero.join('; '), run }; if (o.hero) parse(o.hero); cache.set(code, o); return o; }
 const WHOSE = { f: 'fighter', r: 'rogue', m: 'mage', h: 'healer' };
-export function words(q, plus) { const c = plus && q.up ? q.up : q.code, s = split(c), L = []; if (s.hero) { const d = describe(s.hero, {}).replace(/Its signature ability/g, 'Its named ability').replace(/its signature ability|the signature ability/g, 'its named ability').replace(/by Its named/g, 'by its named'); L.push((q.cls ? CNAME[q.cls] + 's: ' : 'All towers: ') + d); } for (const k in s.run) L.push(RUNW[k](s.run[k]) + '.'); return L.join(' '); }
+export function words(q, plus) { const c = plus && q.up ? q.up : q.code, s = split(c), L = []; if (s.hero) L.push(ofClass(describe(s.hero, {}), q.cls)); for (const k in s.run) L.push(RUNW[k](s.run[k]) + '.'); return L.join(' '); }
+// whose it is: 'every tower', 'mages only', or nothing for what helps the keep and the purse
+export const whoseIs = q => q.cls ? CNAME[q.cls].toLowerCase() + 's only' : q.code && q.set !== 'gear' && q.set !== 'potion' && split(q.code).hero ? 'every tower' : '';
 const read = (src, set) => src.trim().split('\n').map(l => { const [n, g, t, w, a, b] = l.split('|').map(s => s.trim()); return { id: n.toLowerCase().replace(/[^a-z0-9]+/g, '-'), n, g, t, cls: WHOSE[w] || null, code: a, up: b, set }; });
 export const RELICS = read(R, 'relic'); export const RAR = { c: ['Common', '#cfd6e4'], u: ['Uncommon', '#7ed0ff'], r: ['Rare', '#ffc94a'], x: ['Cursed', '#d06aff'], a: ['Ancient', '#ff8f5a'] };
 // ---------- the twelve ancients: four to an act, each with things found nowhere else ----------
 export const ANCIENTS = ANCIENT.map(a => ({ ...a, relics: a.src.trim().split('\n').map(l => { const [n, g, w, c] = l.split('|').map(s => s.trim()); return { id: 'a-' + n.toLowerCase().replace(/[^a-z0-9]+/g, '-'), n, g, t: 'a', cls: WHOSE[w] || null, code: c, up: null, set: 'ancient', by: a.id }; }) }));
-// ---------- gear: a weapon, armour and a charm for each class ----------
+// ---------- gear: a weapon, armor and a charm for each class ----------
 const G = `
 Notched Sword | sword | w | c | +dmg12 | +dmg20
 Old Spear | spear | w | c | +rng8 +dmg6 | +rng13 +dmg11
@@ -186,7 +188,7 @@ Reaper's Scythe | scythe | w | r | on hit 30%: execute6; +v.low25 | on hit 50%: 
 Splitting Maul | warhammer | w | r | base +n1 | base +n1 +dmg20
 Sunblade | lsaber | w | r | flag noresist; +dmg15 | flag noresist; +dmg28
 Storm Trident | trident | w | r | base +chain1; +storm15 | base +chain2; +storm25
-King's Sceptre | gavel | w | r | sig +dmg22 -cd10 | sig +dmg34 -cd16
+King's Scepter | gavel | w | r | sig +dmg22 -cd10 | sig +dmg34 -cd16
 Leather Coat | torso | a | c | +hp14 | +hp23
 Ring Mail | chain | a | c | +arm20 | +arm34
 Woven Robe | robe | a | c | +ward20 +res10 | +ward34 +res18
@@ -218,9 +220,9 @@ Time-Worn Dial | clock | m | r | on sig 16%: reset; +cdr6 | on sig 26%: reset; +
 Prismatic Tear | gem | m | r | flag kindall; +dmg12 | flag kindall; +dmg22
 Crown of Thorns and Gold | crown | m | r | +dmg25 -hp10 | +dmg40 -hp10
 `;
-export const SLOT = { w: 'Weapon', a: 'Armour', m: 'Charm' };
+export const SLOT = { w: 'Weapon', a: 'Armor', m: 'Charm' };
 export const GEAR = G.trim().split('\n').map(l => { const [n, g, s, t, a, b] = l.split('|').map(q => q.trim()); return { id: 'g-' + n.toLowerCase().replace(/[^a-z0-9]+/g, '-'), n, g: g === 'pawn' ? 'person' : g, slot: s, t, code: a, up: b, set: 'gear' }; });
-export const gearWords = (q, plus) => describe(split(plus && q.up ? q.up : q.code).hero, {}).replace(/Its signature ability/g, 'Its named ability').replace(/its signature ability|the signature ability/g, 'its named ability').replace(/by Its named/g, 'by its named');
+export const gearWords = (q, plus) => describe(split(plus && q.up ? q.up : q.code).hero, {});
 // ---------- potions and scrolls: used once, in a battle ----------
 // party: every tower has this for so many seconds. cast: struck from nowhere, at the spot you tap. do: something plain
 const P = `
@@ -249,15 +251,15 @@ Scroll of Roots | vine | c | cast | burst2 poison r3, root3.5, weak30 t6
 Scroll of Banishing | spiral | u | cast | burst3 arcane r2.4, rewind5
 Scroll of Hail | rain | u | cast | rain3 frost n16 r3, chill2
 Scroll of Doom | skull | u | cast | burst2 shadow r2.6, doom9 t5, hex8
-Scroll of Judgement | scales | u | cast | burst8 holy r2, mark30 t8, stun1.5
+Scroll of Judgment | scales | u | cast | burst8 holy r2, mark30 t8, stun1.5
 Scroll of Fear | ghost | u | cast | burst2 shadow r3.4, fear3
 Scroll of the Pit | tornado | r | cast | zone4 arcane r2.6 t8, pull1, slow40 t2
 Scroll of the Wyrm | dragon | r | cast | roll14 fire, burn1.5 t6
 Scroll of Ending | tomb | r | cast | burst6 shadow r2.8, execute25
 `;
 export const POTIONS = P.trim().split('\n').map(l => { const [n, g, t, how, code] = l.split('|').map(q => q.trim()), [k, v] = how.split(/\s+/); return { id: 'p-' + n.toLowerCase().replace(/[^a-z0-9]+/g, '-'), n, g, t, k, v: k === 'party' ? +v : v, code, set: 'potion', scroll: k === 'cast' }; });
-const DO = { heal: v => `Every tower regains ${v}% of its health at once.`, stealth: v => `Every tower vanishes for ${v} s: enemies look elsewhere, and their next blow is sure to be critical.`, revive: () => 'Every fallen tower gets up at full health.', gold: v => `Gain ${v} gold now.`, keep: v => `Repair the keep by ${v}.` };
-export function potionWords(p) { if (p.k === 'do') { const m = /^([a-z]+)(\d+)$/.exec(p.v); return DO[m[1]](+m[2]); } if (p.k === 'party') return `Every tower, for ${p.v} s: ` + describe(p.code, {}).replace(/Its signature ability/g, 'Its named ability'); const t = describe('act9: ' + p.code, {}).replace(/^Every 9\ss: /, ''); return cap(t).replace(/around one enemy/, 'around the spot').replace('for ', 'for ') + ' Strength follows the wave.'; }
+const DO = { heal: v => `Every tower regains ${v}% of its health at once.`, stealth: v => `For ${v} s no enemy can strike a tower, and every blow the towers land is a critical hit.`, revive: () => 'Every fallen tower gets up at full health.', gold: v => `Gain ${v} gold now.`, keep: v => `Repair the keep by ${v}.` };
+export function potionWords(p) { if (p.k === 'do') { const m = /^([a-z]+)(\d+)$/.exec(p.v); return DO[m[1]](+m[2]); } if (p.k === 'party') return `Every tower, for ${p.v} s: ` + describe(p.code, {}); const t = describe('act9: ' + p.code, {}).replace(/^Every 9\ss: /, ''); return cap(t).replace(/around one enemy/, 'around the spot').replace('for ', 'for ') + ' Strength follows the wave.'; }
 // ---------- ready-made sets to begin an Endless game with ----------
 export const SETS = [
   { n: 'Honest Work', d: 'A little of everything.', r: ['whetstone', 'padded-vest', 'quick-gloves', 'winding-key', 'tithe-box'] }, { n: 'Fire and Oil', d: 'Everything burns.', r: ['ember-jar', 'bellows', 'matchbox', 'pot-of-tar', 'bitter-root'] }, { n: 'Deep Winter', d: 'Slow them, freeze them, break them.', r: ['cold-glass', 'hoarfrost-pin', 'ice-pick', 'frozen-clock', 'slow-candle'] }, { n: 'Storm Season', d: 'Lightning on every fourth blow.', r: ['copper-wire', 'tuning-fork', 'jar-of-storms', 'water-skin', 'quick-gloves'] },

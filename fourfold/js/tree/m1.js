@@ -27,7 +27,7 @@ export default `
 - Melt Away | sig hit: soak6, sunder15 t6 | Melt-Awayer:soak, April Mage:fuse, Dripping Tomb:mire, Slush King:storm
 >> Glacier | mountain | act16 c45: zone.57 frost r2 t8, chill1, slow40 t2
 - Marching Glacier | sig +r40; sig hit: knock.4 | Glacier-Marcher:knock, Valley-Carver:wide, Slow Army:permafrost, Boulder in Ice:might
-- Blue Heart | sig +dmg60; +frost20 | Blue-Hearted:might, Old Ice:years, Whale-Colour:vital, Deep Blue:pure
+- Blue Heart | sig +dmg60; +frost20 | Blue-Hearted:might, Old Ice:years, Whale-Color:vital, Deep Blue:pure
 - Cracking Ice | sig add: rain1 frost n5 r2 | Ice-Cracker:hail, Loud Lake:storming, Calving Berg:splat, Creaking Mage:fear
 - Shelter | sig add: banner t8 r2.6 +dr12 +ward30 | Ice-Shelterer:guard, Igloo Saint:bind, Snow-Wall Lord:wall, Warm Inside:mend
 >> Winter's Grasp | hand | act4 c25: multi1.5 frost n4, root1.4, chill2
@@ -58,12 +58,12 @@ export default `
 - Bursting Orb | sig add: nova1.8 frost r2.2, freeze.8 | Orb-Burster:blast, New Year Mage:deepfreeze, Glass Harvest:shatterer, Cold Starburst:bomb
 > Winter's Shield | shieldb | +ward30 +hp20
 >> Ice Barrier | shieldb | act7 c25: shield5.1 t8 low; on shield: nova.6 frost r1.8, chill1
-- Thick Ice | sig +dmg55 | Ice-Thickener:ward, Winter Armour:guard, Oyster Mage:regen, Double Glazing:iceblock
+- Thick Ice | sig +dmg55 | Ice-Thickener:ward, Winter Armor:guard, Oyster Mage:regen, Double Glazing:iceblock
 - Everyone Inside | sig +n2 -dmg20 | Barrier for All:ward2, Snow-Fort Lord:pack, Glass House:keep, Cold Family:war
 - Spiked Ice | sig add: buff low t8 +thorns110 | Spike-Icer:thorn, Winter Hedge:bleed, Frost Porcupine:root, Cruel Coat:frail
 - Cold Clarity | sig add: rally18 low, buff low t8 +cdr25 | Clarity-Bringer:rally, Clear Morning:haste, Cool Head:mimic, Glass of Water:cleanse
->> Frozen Armour | torso | act12 c30: buff all t10 +arm35 +dr8, shield2.2 t8 all; +arm25
-- Ringing Armour | sig add: buff all t10 +thorns50 | Armour-Ringer:thorn, Bell of Ice:hush, Chime Knight:storm, Cold Greeting:stun
+>> Frozen Armor | torso | act12 c30: buff all t10 +arm35 +dr8, shield2.2 t8 all; +arm25
+- Ringing Armor | sig add: buff all t10 +thorns50 | Armor-Ringer:thorn, Bell of Ice:hush, Chime Knight:storm, Cold Greeting:stun
 - Light as Snow | sig add: buff all t10 +atk15 +dodge10 | Snow-Light:haste, Feather and Frost:dodge, Skater's Friend:swift, Paper Winter:quick
 - Heavy Winter | sig +dmg60; +hp20 | Winter-Heavy:wall, Ox in Snow:vital, Barrel-Chested Mage:plate, Bear's Cousin:undy
 - Lasting Cold | sig +t70 | Cold-Laster:years, December:dusk, Permanent Winter:permafrost, Old Ice-House:guard

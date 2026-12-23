@@ -12,7 +12,7 @@ vec2 rot(vec2 p,float a){ float c=cos(a),s=sin(a); return vec2(c*p.x-s*p.y,s*p.x
 float star(vec2 p,float r){ p=abs(p); return min(p.x*3.2+p.y,p.y*3.2+p.x)-r; }
 float tri(vec2 p,float r){ p.x=abs(p.x); return max(p.x*.866+p.y*.5,-p.y)-r*.5; }
 float bx(vec2 p,vec2 b){ vec2 q=abs(p)-b; return length(max(q,0.))+min(max(q.x,q.y),0.); }
-vec4 lay(vec4 a,vec3 c,float k){ return vec4(mix(a.rgb,c,k),a.a+(1.-a.a)*k); }          // straight colour laid over straight colour
+vec4 lay(vec4 a,vec3 c,float k){ return vec4(mix(a.rgb,c,k),a.a+(1.-a.a)*k); }          // straight color laid over straight color
 vec3 hot(vec3 c,float k){ return mix(c,vec3(1.,.98,.92),k); }
 void main(){ vec2 p=vL; vec3 c=vC.rgb; float R=vZ.x,l=length(p),t=vt,a=atan(p.y,p.x); vec4 k=vec4(c,0.); float add=0.; int K=int(vA.x+.5);
   if(vT==0){ float d=clamp(1.-l/R,0.,1.); d*=d; k=vec4(c,d); add=1.; }

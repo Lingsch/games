@@ -42,7 +42,7 @@ export default `
 - Harder Smite | sig +dmg50 | Hard-Smiter:might, Old Testament:slay, Fist of Heaven:brittle, No Nonsense:pure
 - Healing Smite | flag dmgheal35 | Smite-Healer:leech, Rough Kindness:mend, Blow and Blessing:bless, Both Cheeks:twin
 - Smite the Wicked | +v.boss25 +v.elite25; sig +crit20 | Wicked-Smiter:crit, Devil's Bane:prey, Name-Taker Priest:mark, Broken Horn:exec
-- Smite Them All | sig +chain3 | All-Smiter:leap, Rolling Judgement:storm, Long Sermon:storming, Pew by Pew:many
+- Smite Them All | sig +chain3 | All-Smiter:leap, Rolling Judgment:storm, Long Sermon:storming, Pew by Pew:many
 >> Consecration | sun | act12 c34: zone.96 holy r2 t7, weak15 t2; +hp15
 - Holier Ground | sig +dmg50 | Ground-Hallower:might, Burnt Footprints:fire, White Floor:pure, Salted Earth:frail
 - Safe Ground | sig add: banner t7 r2.2 +dr15 +regen.8 | Safe-Grounder:sanctuary, Churchyard Wall:wall, Welcome Mat:mend, Sleeping Dogs:guard
@@ -59,14 +59,14 @@ export default `
 - Spreading Faith | sig hit: spread burn r2; sig +n1 | Faith-Spreader:leap, Street Preacher:wide, Word of Fire:hex, Torch to Torch:many
 - Purge | sig hit: dispel, sunder18 t6 | Purger:hush, Clean House:pure, Broken Idols:brittle, Swept Temple:knock
 - Confession | sig hit: weak30 t6, silence2.5 | Confessor:frail, Tell Me Everything:mark, Small Dark Box:dark, Penance:doom
->> Judgement | scales | act8 c36: hit5.2 holy strong, mark20 t7
-- Harsher Judgement | sig +dmg55 | Harsh Judge:slay, Dropped Gavel:stun, No Appeal:exec, Book Thrown:knock
+>> Judgment | scales | act8 c36: hit5.2 holy strong, mark20 t7
+- Harsher Judgment | sig +dmg55 | Harsh Judge:slay, Dropped Gavel:stun, No Appeal:exec, Book Thrown:knock
 - Open Court | sig +n2 | Court-Opener:many, Busy Docket:storming, Jury of Twelve:pack, Assizes:wide
 - Fast Verdict | sig -cd35 | Swift Judge:quick, Fast Trial:free, Roadside Judge:swift, Already Decided:open
 - Weighed and Wanting | +v.low50; sig hit: execute10 | Soul-Weigher Priest:crit, Feather and Heart:reap, Light Scale:doom, Last Account:gold
 >> Searing Light | sun | act9 c28: cone1.5 holy r3, blind60 t4
 - Brighter Still | sig +dmg45; sig hit: stun.5 | Bright-Blinder:blind, Snow at Noon:frost, Hands over Eyes:stun, Mirror-Bearer:prism
-- Light in the Dark | sig add: buff all t6 +crit15 +dmg10 | Dark-Lighter:war, Lantern Priest:sight, Guiding Star Priest:bless, Harbour Saint:keep
+- Light in the Dark | sig add: buff all t6 +crit15 +dmg10 | Dark-Lighter:war, Lantern Priest:sight, Guiding Star Priest:bless, Harbor Saint:keep
 - Look Away | sig hit: fear1.4 | Away-Looker:fear, Unbearable Face:frail, Burning Gaze:burnseye, Averted Eyes:mire
 - See Clearly | +pen20 +rng15; sig +r25 | Clear-Seer:pure, Scales Fallen:open, Washed Window:cleanse, Long Sight:far
 >> Exorcism | ghost | act6 c30: hit4.1 holy strong, silence4, dispel; +v.elite30
@@ -84,7 +84,7 @@ export default `
 - More Rays | sig +n3 | Ray-Counter:many, Sunburst Priest:splat, Fan of Light:wide, Morning Window:dawn
 - Warmer Rays | sig add: hot.5 t5 all | Ray-Warmer:mend, Cat in the Sun:regen, White Linen:cleanse, June Priest:years
 - Fiercer Rays | sig +dmg45; flag healdmg30 | Ray-Sharpener:wrathful, High Summer:fire, White Heat Priest:crit, Desert Father:pure
-- Coloured Rays | flag kindall; sig +dmg15 | Ray-Painter:prism, Rose Glass:holy, Seven Colours:fuse, Oil on Water:oil
+- Colored Rays | flag kindall; sig +dmg15 | Ray-Painter:prism, Rose Glass:holy, Seven Colors:fuse, Oil on Water:oil
 >> Wings of Light | feather | act13 c34: buff all t8 +atk15 +dmg15 +dodge8
 - Higher Still | sig +dmg35 | High-Winged:war, Thermal Saint:haste, Dove Priest:rally, Steeple-Jumper:swift
 - Sheltering Wings | sig add: shield2 t8 all | Wing-Shelterer:ward, Hen and Chicks:guard, Folded Wings:sanctuary, Nest-Keeper Priest:bind

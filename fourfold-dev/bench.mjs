@@ -2,7 +2,7 @@
 // how many steps of it they stood, so one step is always the same share more enemy.
 import { Battle, DT } from '../fourfold/js/engine.js'; import { makeMap } from '../fourfold/js/maps.js'; import { FOES, COMMON } from '../fourfold/js/foes.js'; import { RNG } from '../fourfold/js/core.js'; import { BRANCH } from '../fourfold/js/tree.js'; import { spots } from './bot.mjs';
 export const STEP = 1.16;
-const ROLES = ['grunt', 'grunt', 'fast', 'swarm', 'armour', 'flyer', 'raider', 'shooter', 'heavy', 'caster', 'support', 'grunt'];
+const ROLES = ['grunt', 'grunt', 'fast', 'swarm', 'armor', 'flyer', 'raider', 'shooter', 'heavy', 'caster', 'support', 'grunt'];
 const by = {}; for (const k of COMMON) (by[FOES[k].role] ||= []).push(k);
 const PAL = [ { fighter: [0, 0, 0, 0, 1], rogue: [1, 0, 0, 0, 0], mage: [0, 0, 0, 0, 0], healer: [0, 0, 0, 0, 0] }, { fighter: [3, 1, 0, 0, 0], rogue: [2, 0, 0, 0, 0], mage: [2, 0, 3, 0, 0], healer: [1, 0, 0, 0, 0] }, { fighter: [2, 0, 0, 0, 0], rogue: [0, 1, 0, 0, 0], mage: [1, 0, 0, 1, 0], healer: [2, 1, 0, 0, 0] }, { fighter: [1, 1, 0, 0, 0], rogue: [3, 0, 0, 0, 0], mage: [3, 1, 0, 1, 0], healer: [3, 0, 0, 0, 0] } ];
 const MAPS = ['bend', 'ford', 'coil', 'shoe'];

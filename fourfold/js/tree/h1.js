@@ -42,7 +42,7 @@ export default `
 >> Bramble Wall | thorn | act15 c30: zone.73 poison r1.7 t7, slow40 t2, bleed.13 t3
 - Higher Hedge | sig +dmg45 | Hedge-Raiser:might, Maze-Keeper:mire, Sleeping Castle:years, No Gate:wall
 - Creeping Bramble | sig +r45 +t25 | Bramble-Creeper:wide, Lost Lane:overgrown, Abandoned Farm:dusk, Eaten Road:frail
-- Living Fence | aura2.8: +thorns60 +arm15 | Fence-Grower:thorn, Holly Druid:barkskin, Good Neighbour:guard, Hawthorn Saint:bind
+- Living Fence | aura2.8: +thorns60 +arm15 | Fence-Grower:thorn, Holly Druid:barkskin, Good Neighbor:guard, Hawthorn Saint:bind
 - Fire in the Bramble | sig kind:fire; sig hit: burn.35 t4 | Bramble-Burner:fire, Stubble Field:oil, Autumn Pyre:blast, Smoke Rising:blind
 >> Thornlash | whip | act5 c20: line1.9 poison, bleed.35 t4
 - Longer Lash | sig +rng50 +dmg20 | Lash-Lengthener:far, Fishing Vine:pull, Tall Hedge Druid:sight, Cane and Reed:swift

@@ -54,13 +54,37 @@ device's own Optima or Candara.
 
 ## Skill language in one breath
 `act8 c25: nova2 r2, stun1; on kill 30%: reset; aura3: +dmg10; sig +dmg45; flag undying`. Every 8 s, for 25 of the resource, ...
-Percentages are of the tower's own power. `sig` changes the third pick, the signature ability. `fit()` in dsl.js turns a change that
+Percentages are of the tower's own power. `sig` changes the third pick, the main ability. `fit()` in dsl.js turns a change that
 would do nothing to a kind of ability into the nearest that does.
+
+## Words on the screen
+- American spelling. One name for one thing: the third pick is the **main ability** (`sig` in the code), what a tower pays with is its
+  rage, combo points, mana or faith ("resource" only where the class is not known), enemies suffer **troubles**, two troubles make a
+  **combo**. Costs first, then gains, each its own sentence.
+- `WORDS` in `words.js` explains every odd word with the numbers `engine.js` uses. Change one, change the other. The same list feeds the
+  small print on cards (`gloss`, dropped from the end where a card has no room), the codex page and the Details of a tower.
+- A relic's card says whose it is in the line under its name (`whoseIs`), so its text never starts with "All towers:".
+- Tips say "Tap" or "Click" by what the device has (`TAP` in `ui.js`).
+- Vanish: no enemy can strike it until its next attack, and that attack is a critical hit. Smoke Bomb lasts its whole time (`h.smoke`).
+
+## What real devices taught
+- The canvas is resized only inside `frame()`, right before drawing: resizing wipes it, and a wiped canvas is a black flash.
+- A phone saving power shows 30 pictures a second whatever is drawn. The game tries a smaller picture for three seconds and goes back
+  if that did not help.
+- With Reduce Motion on, an animation that ends invisible must be switched off, not shortened (`#banner`, `#made`).
+- A phone being turned gives its old size for a moment: `layout()` looks again a few times.
+- `hint(box)` puts an arrow at the foot of anything that scrolls. On a sideways phone nobody guesses that a page goes on.
+
+## Publishing
+Raise `BUILD` in `save.js` and the version in `games.js`, run `node stamp.mjs` (writes the build number into every script address, so an
+update never runs beside old files), commit, push to `main` and `gh-pages`. If items were renamed, add the old spelling to `RENAMED` in
+`run.js`: `tidy()` repairs runs saved by older builds.
 
 ## Tools here
 - `serve.mjs dir port` a small server. `bview.html`, `view.html` look at a battle or a map.
 - `bakefoes.py`, `bakeheroes.py`, `bakelands.py`, `bakeanc.py` make the art; `penfont.py out.woff2` the lettering.
-- `check-tree`, `check-use`, `check-items`, `check-run`, `check-potions`, `check-names`, `iconsheet2`, `dead` (skills that change nothing).
+- `check-tree`, `check-use`, `check-items`, `check-run`, `check-potions`, `check-names`, `iconsheet2`, `dead` (skills that change nothing), `never`
+  (conditions that never come true in play; the few it lists should all depend on where a player stands a tower).
 - `sweep.mjs` fights every build; `rate.mjs a.tsv b.tsv --write` evens them up into balance.js; `tune.py rate.txt least` moves the
-  signature abilities themselves. After any change to skills or the engine: sweep, rate, write.
+  main abilities themselves. After any change to skills or the engine: sweep, rate, write.
 - `pace.mjs diff,diff runs` whole runs by the plain player, with random builds. `where.mjs` says what broke through. `endbot.mjs` Endless.

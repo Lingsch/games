@@ -38,7 +38,7 @@ export default `
 - Clever Missiles | sig +crit30; +v.low25 | Clever-Caster:exec, Thinking Star:pure, Found You Mage:mark, Sharp Eyes in the Sky:open
 >> Moonbeam | moon | act10 c32: zone1.3 r1.6 t6, silence1; +rng8
 - Fuller Moon | sig +dmg45 +r15 | Moon-Fuller:might, Harvest Night:reap, Wolf's Lamp:pack, Silver Coin Mage:gold
-- Moon and Tide | sig hit: soak4, pull.4 | Tide-Mooner:soak, Night Swimmer:pull, Salt Moon:mire, Harbour Light:keep
+- Moon and Tide | sig hit: soak4, pull.4 | Tide-Mooner:soak, Night Swimmer:pull, Salt Moon:mire, Harbor Light:keep
 - Healing Moon | sig add: hot.7 t6 all | Moon-Healer:mend, Milk and Stars:regen, Cradle Light:ward, Night Healer Mage:cleanse
 - Dark of the Moon | sig kind:shadow; sig hit: blight.45 t5 | New-Mooner:dark, Moon-Eclipser:dusk, Hidden Face:blind, Owl Hour:fear
 >> Falling Star | meteor | act13 c45: burst3.7 r1.7 strong, knock.6, mark15 t6

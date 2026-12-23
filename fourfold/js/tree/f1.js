@@ -62,7 +62,7 @@ export default `
 - Shredder | sig hit: sunder8 t5; +pen15 | Shred-Lord:pure, Ribbon-Maker:brittle, Tatterclaw:mark, Flesh-Weaver:hex
 - Wild Swings | sig +crit30 | Wildswing:crit, Lucky Paw:gold, Cat-Tongue:open, Thrash King:twin
 >> Beast Within | werewolf | act20 c35: buff self t10 +hp50 +dmg45 +atk30 +leech10
-- Wolf Within | sig +t30; +crit10 | Wolf-Skinned:redmist, Moonhowler:dusk, Grey Hunger:feast, Pack-Father:pack
+- Wolf Within | sig +t30; +crit10 | Wolf-Skinned:redmist, Moonhowler:dusk, Gray Hunger:feast, Pack-Father:pack
 - Bear Within | sig add: shield4 t10 self; +hp25 | Bear-Skinned:vital, Honey-Eater:regen, Cave Lord:lone, Den-Mother:guard
 - Boar Within | sig add: nova1.6 r2, stun.8 | Boar-Skinned:stun, Tusk Lord:knock, Mud-Wallower:soak, Bristleback:thorn
 - Drake Within | sig kind:fire; base kind:fire; base +splash50 | Drake-Skinned:fire, Scaled Fury:plate, Smoke-Breather:blind, Wyrm-Blooded:splat
@@ -79,7 +79,7 @@ export default `
 - Bounty | sig hit: rob4; +gold30 | Bounty King:gold, Head-Counter:pack, Purse-Taker:reap, Price-Setter:mark
 >> Execution | gavel | act6 c30: hit3.8 weak, execute12
 - Clean Cut | sig +dmg40; +v.low30 | Headsman:exec, Clean Cutter:pure, Axe of the Block:crit, Neck-Measurer:open
-- Public Execution | on kill: buff all t5 +dmg15 | Public Headsman:war, Arena Favourite:rally, Block-Speaker:fear, Hooded Host:haste
+- Public Execution | on kill: buff all t5 +dmg15 | Public Headsman:war, Arena Favorite:rally, Block-Speaker:fear, Hooded Host:haste
 - Quick Work | on kill: cool2; sig -cd20 | Quickwork:reap, Rolling Heads:leap, Two-Minute Man:quick, Next in Line:storming
 - Long Drop | sig hit: doom3 t4 | Long-Dropper:slay, Rope-Tier:root, Trapdoor Reaver:bomb, Gallows Lord:dark
 >> Trophy Rack | trophy | act16 c30: buff self t10 +dmg40 +hp20; on kill 40%: grow x40 +dmg1

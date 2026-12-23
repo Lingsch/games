@@ -37,7 +37,7 @@ export default `
 - Night Hunt | on wave: stealth8; if stealth: +dmg60 | Night-Hunter:dusk, Owl-Friend:vanish2, Lantern-Out:blind, Moon-Bow:lone
 > Beast Tamer | paw | +sum25
 >> Call the Wolf | wolf | act12 c3: sum wolf n1 t16; if sum: +atk12
-- Pack Leader | sig +n1 | Pack-Leader:horde, Grey Family:pack, Howl-Answerer:breed, Winter Pack:host
+- Pack Leader | sig +n1 | Pack-Leader:horde, Gray Family:pack, Howl-Answerer:breed, Winter Pack:host
 - Dire Wolf | sig +dmg80 +t30 | Dire-Friend:champ, Old Fang:beastlord, Moon-Eater:might, Black Collar:lone
 - Hamstring | sig add: buff summons t10 +dmg25; base add: slow25 t2 | Hamstringer:stalk, Heel-Biter:root, Deer-Runner:mire, Circle-Closer:bleed
 - Bark and Bite | sig add: nova0 r3, fear.9 | Bark-and-Bite:fear, Gate Dog's Master:guard, Good Boy:regen, Night-Barker:hush

@@ -28,7 +28,7 @@ export default `
 >> Power Chord | bolt | act6 c22: cone2 storm r3, shock4, knock.4
 - Louder Still | sig +dmg50 | Chord-Crusher:might, Turned to Thunder:splat, Broken-String Bard:blast, Window-Breaker Bard:brittle
 - Ringing Loop | sig +echo40; sig hit: silence2 | Loop-Player:echo, Howling String Bard:hush, Ringing Room:encore, Static Bard:storm
-- Solo | if alone: +dmg60; sig +crit30 | Solo-Player:lone, Centre Stage:crit, Kneeling Bard:open, Fire and Lightning:glass
+- Solo | if alone: +dmg60; sig +crit30 | Solo-Player:lone, Center Stage:crit, Kneeling Bard:open, Fire and Lightning:glass
 - Rhythm Section | aura3: +atk10; sig +n1 | Section-Leader:rhythm, Steady Stamp:many, Close Harmony:pack, Bass Bard:mire
 > Songweaver | note | +heal20 +res15
 >> Song of Mending | note | act8 c26: heal1.6 all, hot.5 t6 all
@@ -63,7 +63,7 @@ export default `
 - Juggling Knives | sig add: multi1 n4, bleed.3 t4 | Knife-Juggler:bleed, Dropped One:exec, Five in the Air:many, Flaming Clubs:fire
 - Pratfall | on dodge: nova.8 r1.4; +dodge10 | Tumbling Fool:dodge, Tripping Bard:mire, Big Shoes:heckler, Trick Floor:bomb
 >> Puppet Show | person | act13 c30: sum decoy n1 t9, sum dancer n1 t12
-- Bigger Cast | sig +n1 | Puppet-Master:horde, Full Theatre:many, Box of Strings:host, Wooden Family:breed
+- Bigger Cast | sig +n1 | Puppet-Master:horde, Full Theater:many, Box of Strings:host, Wooden Family:breed
 - Master Puppet | sig +dmg70 | Puppet-Carver:champ, Real Boy:might, Painted King:mimic, Best Seat:gold
 - Cut the Strings | on sdeath: burst2 r1.6, stun.6 | String-Cutter:blast, Dead Wood:bomb, Limp Arm:frail, Empty Stage:ghost
 - Enemy Puppets | sig add: multi.4 n2, charm3 | Enemy-Puppeteer:charmb, Glove Lord:pull, Hidden Hand:hex, Dancing Bear:fear

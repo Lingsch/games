@@ -49,7 +49,7 @@ export default `
 - Bigger Twister | sig +r45 | Twister-Maker:wide, Barn-Taker:splat, Oak-Lifter:gold, County-Crosser:sight
 - Two Twisters | sig +n1 | Twister-Doubler:many, Dancing Storms:twin, Dust Devils:swift, Braided Wind:echo
 - Debris | sig hit: bleed.3 t4; sig +dmg40 | Debris-Slinger:bleed, Flying Fence:might, Shingle King:prey, Flying Debris:brittle
-- Eye of the Twister | sig add: buff all t6 +dodge20 +dr8 | Eye-Sitter:guard, Calm at the Centre:campm, Whirling Saint:ward, Quiet Middle:mend
+- Eye of the Twister | sig add: buff all t6 +dodge20 +dr8 | Eye-Sitter:guard, Calm at the Center:campm, Whirling Saint:ward, Quiet Middle:mend
 >> Tailwind | wings | act11 c28: buff all t7 +atk25 +rng10, rally10 all
 - Stronger Wind | sig +dmg20 +t20; aura3: +atk8 | Tail-Winder:haste, Fair Weather:gold, Full Sails:storming, Lifted Coat:swift
 - Cooling Wind | aura3: +cdr12; sig add: cool1 | Wind-Cooler:mimic, Open Window Mage:cleanse, Summer Evening Wind:dusk, Shade-Bringer:rally

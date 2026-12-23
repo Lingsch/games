@@ -17,14 +17,14 @@ export default `
 > Toxicologist | flask | +pot20
 >> Venom Bolt | dart | act4 c2: hit2.2, poison.25 n4
 - Concentrate | sig +pot60 | Concentrator:virulent, Black Drop:doom, Boiled Down:might, Essence-Maker:pure
-- Paralytic | sig hit: stun.8, slow30 t3 | Paralyser:stun, Numb-Tongue:hush, Frozen Face:mire, Puppet-Cutter:root
+- Paralytic | sig hit: stun.8, slow30 t3 | Paralyzer:stun, Numb-Tongue:hush, Frozen Face:mire, Puppet-Cutter:root
 - Catalyst | sig hit: detonate.6 poison | Quickened Venom:reaction, Fizz-Maker:blast, Quick Chemist:quick, Lab Fire:fire
 - Double Dose | sig +n1 | Double-Doser:many, Two Bottles:echo, Careful Pourer:gold, One for You:twin
 >> Acid Flask | flask | act8 c3: burst1.4 r1.4, sunder22 t6
-- Stronger Acid | sig hit: sunder12 t6; +pen15 | Armour-Melter:brittle, Hole-in-the-Floor:caustic, Clasp-Dissolver:frail, Acid-Eater:pure
+- Stronger Acid | sig hit: sunder12 t6; +pen15 | Armor-Melter:brittle, Hole-in-the-Floor:caustic, Clasp-Dissolver:frail, Acid-Eater:pure
 - Acid Pool | sig add: zone.7 r1.5 t5, sunder10 t2 | Pool-Maker:zoneac, Wet Sizzle:soak, Drain-Poet:mire, Slippery When:oil
 - Big Flask | sig +r50 +dmg20 | Big-Flasked:wide, Barrel-Roller:knock, Cask-Bearer:splat, Vat Lord:vital
-- Smoking Flask | sig hit: blind40 t3 | Smoke-Chemist:blind, Tear-Bringer:fear, King of Tears:gold, Grey Apron:dark
+- Smoking Flask | sig hit: blind40 t3 | Smoke-Chemist:blind, Tear-Bringer:fear, King of Tears:gold, Gray Apron:dark
 >> Antidote | potion | act6 c2: heal3 low, cleanse low; aura3: +ward20
 - Tonic | sig add: buff low t8 +atk25 +dmg15 | Tonic-Seller:bless, Pep-Pourer:haste, Blue Bottle:rally, Wake-Up Man:dawn
 - Hair of the Snake | sig add: hot.6 t6 low; sig +dmg30 | Snake-Hair Healer:mend, Bitter Medicine:cleanse, Old Remedy:years, Saint of Remedies:regen
@@ -86,12 +86,12 @@ export default `
 >> Swarm | bug | act12 c3: sum swarm n3 t12
 - Thicker Swarm | sig +n2 | Swarm-Thickener:horde, Living Cloud:host, Black Weather:storm, Buzzing King:breed
 - Biting Swarm | sig +dmg50; +v.poison15 | Midge-Master:virulent, Red Welts:bleed, Itch-Bringer:frail, Summer Evening:dusk
-- Swarm Armour | flag intercept20; +dodge15 | Bee-Coated:dodge, Hive-Skinned:guard, Wasp-Waist:thorn, Crawling Cloak:undy
+- Swarm Armor | flag intercept20; +dodge15 | Bee-Coated:dodge, Hive-Skinned:guard, Wasp-Waist:thorn, Crawling Cloak:undy
 - Locusts | sig hit: sunder8 t4; on kill: gold1 | Locust-Caller:gold, Stripped Field:caustic, Eighth Curse:doom, Bare Branch:brittle
 >> Withering | leaf | act7 c3: multi.58 n4, blight.53 t6, weak20 t5
 - Wither to Dust | sig +pot50 | Dust-Witherer:dark, Dry Riverbed:virulent, Brown Garden:festering, Old Rot:years
 - Drink It In | sig +leech60; +leech6 | Life-Drinker:leech, Root-Thirst:vital, Sap-Stealer:mend, Fat Tick:grow
-- Creeping Rot | on kill: spread all r2.2 | Rot-Creeper:outbreak, Under-Bark:hex, Wet Leaf:soak, Quiet Mould:hush
+- Creeping Rot | on kill: spread all r2.2 | Rot-Creeper:outbreak, Under-Bark:hex, Wet Leaf:soak, Quiet Mold:hush
 - Autumn | wither3.2: +slow15 +weak15; sig +n1 | Autumn-Bringer:mire, Last Leaf:brink, Harvest Moth:exec, October King:dusk
 >> Fungal Bloom | mushroom | act14 c4: zone.51 r1.6 t7, poison.1 n1, sum sapling n1 t12
 - Spore Cloud | sig +r40; sig hit: blind25 t2 | Spore-Cloud:blind, Puffball King:splat, Damp Hollow:wide, Fairy Ring:charm5

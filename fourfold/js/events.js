@@ -23,7 +23,7 @@ export const EVENTS = [
   { id: 'pool', n: 'A quiet pool', g: 'wave', d: 'Things left in it do not come back up.', o: [['Leave a curse in it', 'curse', 'uncurse'], ['Wash the wounded', '', 'keep+10'], ['Take the coins from it', '', 'crowns+45 keep-5']] },
   { id: 'bees', n: 'A wild hive', g: 'bug', d: 'There is a great deal of honey.', o: [['Take some', '', '60% keep+16 potion:1 | keep-8'], ['Leave it', '', '']] },
   { id: 'maps', n: 'A seller of maps', g: 'globe', d: 'She has walked the road ahead.', o: [['Buy one', 'crowns30', 'crowns-30 choice'], ['Ask the way', '', 'crowns+10']] },
-  { id: 'fork', n: 'Time to spare', g: 'hourglass', d: 'You are ahead of yourselves.', o: [['Rest', '', 'keep+11'], ['Work', '', 'crowns+38'], ['Practise', 'relic', 'keep-4 up']] },
+  { id: 'fork', n: 'Time to spare', g: 'hourglass', d: 'You are ahead of yourselves.', o: [['Rest', '', 'keep+11'], ['Work', '', 'crowns+38'], ['Practice', 'relic', 'keep-4 up']] },
   { id: 'crate', n: 'Lost supplies', g: 'pack', d: 'Three crates, and time to open one.', o: [['The light one', '', 'potion:2'], ['The heavy one', '', 'gear:c'], ['The one that rattles', '', 'crowns+42']] },
   { id: 'twins', n: 'Two sellers', g: 'scales', d: 'Each says the other is a thief.', o: [['Buy from the first', 'crowns55', 'crowns-55 relic:u'], ['Buy from the second', 'crowns30', '65% crowns-30 relic:u | crowns-30 relic:x'], ['Buy from neither', '', '']] },
   { id: 'flood', n: 'High water', g: 'wave', d: 'The crossing is under a foot of water.', o: [['Carry everything over', '', 'keep-6'], ['Leave the money', 'crowns30', 'crowns-30'], ['Wait it out', '', 'next:hp10']] },

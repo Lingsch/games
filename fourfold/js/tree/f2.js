@@ -5,7 +5,7 @@ export default `
 = anthem: every8: buff all t5 +atk30 +dmg15
 = standard: every12: banner t12 r3.4 +dmg20 +dr10
 = tactics: aura3.4: +cdr20 +res25
-= colours: aura3.4: +pen15 +crit8
+= colors: aura3.4: +pen15 +crit8
 = muster: every14: sum1.2 soldier n2 t14; aura3: +dr6
 = gate2: +block3; if choke: +dr15 +hp30; if hold: +dmg35
 = redstep: +atk50; per miss x9: +atk4
@@ -17,19 +17,19 @@ export default `
 - Taller Banner | sig +r50 | Tall Banner:wide, Sky-Flag:sight, Horizon Lord:far, Cloth of Heaven:holy
 - Banner of Blood | sig add: banner t9 r2.8 +leech8 | Red Banner:leech, Blood-Flag:bleed, Crimson Marshal:marshal, Vampire Standard:dark
 - Banner of Iron | sig add: banner t9 r2.8 +dr12 +arm20 | Iron Banner:guard, Steel Standard:wall, Mailed Flag:plate, Shelter Lord:ward
-- Two Banners | sig -cd30 +t20 | Twin Colours:standard, Flag-Sower:quick, Bannerwright:echo, Field of Flags:host
+- Two Banners | sig -cd30 +t20 | Twin Colors:standard, Flag-Sower:quick, Bannerwright:echo, Field of Flags:host
 >> Plant the Flag | spear | act8 c25: burst2.2 r1.6, stun.8, banner t6 r2 +dmg15
 - Deep Planted | sig +dmg50; sig hit: root1.2 | Deep-Planter:root, Pole-Driver:knock, Stake-Lord:brittle, Ground-Taker:hero
-- Burning Flag | sig kind:fire; sig hit: burn.5 t4 | Burning Colours:fire, Torch-Marshal:oil, Smoke Banner:blind, Hot Standard:blast
+- Burning Flag | sig kind:fire; sig hit: burn.5 t4 | Burning Colors:fire, Torch-Marshal:oil, Smoke Banner:blind, Hot Standard:blast
 - Claim the Field | sig +r40; sig add: heal1.2 all | Field-Claimer:mend, Land-Lord:wide, Boundary Man:mire, Homesteader:keep
-- Capture | on kill: gain6, stack t8 x6 +dmg6 | Flag-Taker:reap, Colour-Thief:gold, Trophy Marshal:grow, Prize Captain:slay
+- Capture | on kill: gain6, stack t8 x6 +dmg6 | Flag-Taker:reap, Color-Thief:gold, Trophy Marshal:grow, Prize Captain:slay
 >> Rally | horn | act12 c30: buff all t6 +dmg22, rally20 all, heal1.1 all
 - Rally the Hurt | sig +dmg60; sig add: hot.5 t5 all | Hearth Captain:mend, General of Mercy:cleanse, Second Dawn:raise, Warm Voice:regen
 - Rally the Quick | sig add: buff all t6 +atk20 | Quickstep Marshal:haste, Drum-Major:anthem, Fast March:swift, Double-Time:rally
 - Rally the Few | per down: +dmg25; if alone: +dmg50 | Last Captain:brink, Lone Banner:lone, Forlorn Hope:twice, Thin Line:hero
 - Rally the Dead | on allydown: sum1.3 knight n1 t16; on allydown cd25: revive40 | Ghost General:ghost, Grave Marshal:horde, Bone Standard:champ, Pale Banner:undy
 >> Heraldry | shieldb | act15 c25: buff fighters t10 +dmg35, buff rogues t10 +crit20, buff mages t10 +cdr30, buff healers t10 +heal35
-- Lion Arms | sig +dmg30; aura3: +crit6 | Lion Herald:colours, Golden Mane:might, King's Beast:slay, Roar of Arms:fear
+- Lion Arms | sig +dmg30; aura3: +crit6 | Lion Herald:colors, Golden Mane:might, King's Beast:slay, Roar of Arms:fear
 - Eagle Arms | aura3.4: +rng15; sig +t25 | Eagle Herald:far, High Wing:sight, Sharp-Eyed Marshal:open, Sky Blazon:storm
 - Serpent Arms | aura3: +pot25 +poison15 | Serpent Herald:venom, Green Blazon:prey, Coiled Crest:hex, Fang on a Field:frail
 - Bear Arms | aura3: +hp15 +regen.8; sig +dmg20 | Bear Herald:regen, Broad Crest:vital, Winter Blazon:frost, Oak and Bear:guard
@@ -37,7 +37,7 @@ export default `
 >> Focus Fire | crosshair | act8 c20: hit1.3 strong, mark22 t5, sunder12 t5
 - Kill Order | sig +dmg40; aura3: +v.mark25 | Kill-Orderer:mark, Pointing Finger:exec, Black List:doom, Chosen Target:slay
 - Spread Orders | sig +n2 | Order-Giver:many, Many Voices:leap, Lord of Maps:wide, General Staff:tactics
-- Weak Point | sig hit: brittle5, sunder15 t6 | Weak-Point:brittle, Armour-Reader:pure, Chink-Finder:colours, Crack Shot Captain:crit
+- Weak Point | sig hit: brittle5, sunder15 t6 | Weak-Point:brittle, Armor-Reader:pure, Chink-Finder:colors, Crack Shot Captain:crit
 - Standing Command | sig +t70 -cd15 | Standing Order:years, Drill-Sergeant:quick, Iron Discipline:standard, Rule-Keeper:bind
 >> Tactics | scroll | act14 c30: buff all t7 +cdr35 +atk12, cool1
 - Hammer and Anvil | sig add: nova1.4 r2.2, stun.8 | Hammer-and-Anvil:stun, Smith of Battles:splat, Pincer Lord:pull, Closing Jaw:bleed
@@ -48,7 +48,7 @@ export default `
 - Double March | sig +dmg35; -hp10 | Double-Marcher:swift, Blistered King:blood, Road-Eater:haste, Footsore Lord:redstep
 - Marching Song | sig add: heal1.4 all | March-Singer:anthem, Boot and Drum:mend, Column Voice:war, Long Road:years
 - Iron Shoes | sig add: nova1.4 r2, slow25 t3; +arm25 | Iron-Shod:plate, Ground-Shaker:wide, Cobble-Cracker:knock, Heel-and-Toe:mire
-- Dust Cloud | sig hit: blind30 t3; wither2.4: +weak15 | Dust-Raiser:blind, Dry Wind:storm, Grey Column:guard, Sand-Marshal:frail
+- Dust Cloud | sig hit: blind30 t3; wither2.4: +weak15 | Dust-Raiser:blind, Dry Wind:storm, Gray Column:guard, Sand-Marshal:frail
 >> Command Presence | eye | act11 c30: nova0 r3, weak25 t6, taunt3; aura3: +dr6
 - Stare Them Down | sig hit: fear1.1 | Starer-Down:fear, Cold Eye:frost, Iron Gaze:hush, Unblinking Captain:mark
 - Lead from the Front | if choke: +dmg50 +hp30; sig +dmg20 | Front-Leader:hero, Vanguard King:gate2, First In:dawn, Point Man:slay
@@ -62,13 +62,13 @@ export default `
 - Fire-Eaters | sig add: buff summons t12 +dmg40 +atk25 | Fire-Eater:fire, Brash Captain:anthem, Hot-Head Host:breed, Powder Boys:blast
 >> Drill | drum | act10 c25: buff all t6 +dmg15 +crit8, buff summons t8 +dmg40
 - Hard Drill | sig +dmg50; +hp15 | Hard Driller:years, Blister-Maker:grow, Sergeant of Stone:wall, Broken-In:regen
-- Sword Drill | aura3: +phys20 | Blade Sergeant:war, Cutting Lesson:gore2, Measure Master:colours, Edge Tutor:open
+- Sword Drill | aura3: +phys20 | Blade Sergeant:war, Cutting Lesson:gore2, Measure Master:colors, Edge Tutor:open
 - Shield Drill | aura3: +arm25 +dr5 | Shield Sergeant:guard, Lock-Step:bind, Turtle Lord:ward, Rim to Rim:thorn
 - Shouting Match | sig hit: stun.5; sig add: nova1.2 r2 | Loudest Man:stun, Parade Thunder:storm, Barking Sergeant:hush, Echo Drill:echo
 >> Levy | coins | act14 c25: sum soldier n2 t14, gold3
 - Paid Soldiers | per gold x20: +dmg3; +gold20 | Paymaster General:gold, Mercenary King:champ, Coin and Blade:might, Deep Purse:keep
 - Peasant Levy | sig +n3 -dmg40 | Peasant King:legion, Pitchfork Lord:horde, Sea of Hats:many, Harvest Army:breed
-- Veteran Levy | sig +dmg80 +t30 | Old Soldiers:host, Grey Beards:dusk, Scarred Company:regen, Long Service:years
+- Veteran Levy | sig +dmg80 +t30 | Old Soldiers:host, Gray Beards:dusk, Scarred Company:regen, Long Service:years
 - Conscript Fire | on sdeath: burst1.6 fire r1.4 | Grim Conscript:fire, Spent Men:dark, Cannon Fodder:blast, Cold Arithmetic:exec
 >> Champion | trophy | act18 c40: sum1.4 knight n1 t16, buff summons t8 +dmg30
 - Champion's Shield | sig add: shield4 t8 summons; +sum20 | Shield of Champions:guard, Squire's Dream:ward, Big Brother:bind, Ringside Lord:mend

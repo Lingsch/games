@@ -1,11 +1,11 @@
-// Fourfold: the pictures on cards and buttons. Every build has a coat of arms that grows with it: the class gives the colour, the first pick
+// Fourfold: the pictures on cards and buttons. Every build has a coat of arms that grows with it: the class gives the color, the first pick
 // divides the field, the second lays a band across it, the third puts its own sign in the middle, and the fourth and fifth add a small mark each.
 import { G } from './glyphs.js'; import { TREE, node } from './tree.js'; import { byId, RAR } from './relics.js'; import { markOf, KG } from './marks.js'; export { markOf, KG };
 let N = 0; const INK = '#10131f', LIN = '#fbf3df';
 export const TINCT = { fighter: ['#c93c32', '#e8695a', '#8d2322'], rogue: ['#2f8a4c', '#5cb873', '#1c5a33'], mage: ['#3467c4', '#6b9bf0', '#20448a'], healer: ['#d79c22', '#f3c958', '#94680f'] };
 const SECOND = { fighter: ['#7f95b5', '#6d141c', '#e3a637', '#3b4054'], rogue: ['#3c2a59', '#7c5a2b', '#a8c52e', '#db742a'], mage: ['#dc5127', '#a5def4', '#efd03e', '#a946b4'], healer: ['#f8f1da', '#49873a', '#cf4379', '#56307a'] };
 const CLASSG = { fighter: 'sword', rogue: 'dagger', mage: 'staff', healer: 'cross' };
-// a pictograph in two colours, at a place on the picture
+// a pictograph in two colors, at a place on the picture
 export const glyph = (g, x, y, s, c = LIN, cut = INK) => { const L = G[g] || G.star; return `<g transform="translate(${x - s / 2} ${y - s / 2}) scale(${s / 100})">${L.map((q, i) => q ? `<g fill="${i % 2 ? cut : c}" stroke="${i % 2 ? cut : c}">${q}</g>` : '').join('')}</g>`; };
 const SH = 'M50 4L93 13V56Q93 91 50 109Q7 91 7 56V13Z';
 const roundel = (x, y, r, g, c, rim) => `<circle cx="${x}" cy="${y}" r="${r + 3}" fill="${INK}"/><circle cx="${x}" cy="${y}" r="${r}" fill="${rim || c}"/>${glyph(g, x, y, r * 1.55, INK, rim || c)}`;
@@ -31,3 +31,5 @@ export const plain = (g, c = 'currentColor', cut = 'transparent') => `<svg class
 export const seal = (g, c, k = LIN) => `<svg class="ic" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="${INK}"/><circle cx="50" cy="50" r="42" fill="${c}"/>${glyph(g, 50, 50, 56, k, c)}</svg>`;
 // the mark of the game: a shield in four quarters, one for each class
 export function logo() { const id = 'l' + ++N; return `<svg class="ic" viewBox="0 0 100 112" aria-hidden="true"><defs><clipPath id="${id}"><path d="${SH}"/></clipPath></defs><g clip-path="url(#${id})"><rect width="50" height="54" fill="${TINCT.fighter[0]}"/><rect x="50" width="50" height="54" fill="${TINCT.rogue[0]}"/><rect y="54" width="50" height="60" fill="${TINCT.mage[0]}"/><rect x="50" y="54" width="50" height="60" fill="${TINCT.healer[0]}"/><path d="M50 0V112M0 54H100" stroke="${INK}" stroke-width="5"/></g>${glyph('sword', 29, 32, 32)}${glyph('dagger', 71, 32, 32)}${glyph('staff', 31, 74, 32)}${glyph('cross', 69, 74, 28)}<path d="${SH}" fill="none" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/><path d="${SH}" fill="none" stroke="#ffcf4a" stroke-width="3.2" stroke-linejoin="round"/></svg>`; }
+// the burst that stands behind the arms of a tower that has just been finished
+export function burst(col) { const P = [...Array(32)].map((_, i) => { const a = i * Math.PI / 16 - Math.PI / 2, r = i % 2 ? 78 : 96; return (100 + Math.cos(a) * r).toFixed(1) + ',' + (100 + Math.sin(a) * r).toFixed(1); }).join(' '); return `<svg class="ic" viewBox="0 0 200 200" aria-hidden="true"><polygon points="${P}" fill="${col}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><circle cx="100" cy="100" r="66" fill="none" stroke="${INK}" stroke-opacity=".28" stroke-width="5"/></svg>`; }

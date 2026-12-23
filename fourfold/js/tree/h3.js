@@ -18,7 +18,7 @@ export default `
 >> Soul Siphon | ghost | act10 c30: multi1.1 shadow n5, heal.86 all
 - Wider Siphon | sig +n3 | Siphon-Widener:many, Net of Souls:pull, Choir of Sighs:hush, Crowd-Thinner:wide
 - Stronger Siphon | sig +dmg45 | Siphon-Strengthener:might, Hungry Church:soulfeast, Black Bellows:years, Tallow Lamp:fire
-- Siphon Soul | on kill: grow x60 +shadow1 +heal1 | Soul-Collector:grow, Shelf of Souls:keep, Labelled Bottles:gold, Full Cellar:bind
+- Siphon Soul | on kill: grow x60 +shadow1 +heal1 | Soul-Collector:grow, Shelf of Souls:keep, Labeled Bottles:gold, Full Cellar:bind
 - Siphon Speed | sig hit: slow30 t4; sig add: buff all t5 +atk18 | Speed-Siphoner:haste, Stolen Hours:mire, Quick at Your Cost:swift, Late for Death:quick
 >> Pact in Blood | knife | act11 c10: hurt8, buff all t8 +dmg25 +leech6; +hp20
 - Cut the Palm | sig add: hurt6; sig +dmg60 | Palm-Cutter:pact, Red Ink Occultist:blood, Long Contract:years, Oath of Iron:guard
@@ -34,7 +34,7 @@ export default `
 >> Curse of Weakness | hand | act7 c22: multi.7 shadow n4, hex6, weak30 t6
 - Weaker Still | sig hit: weak20 t6, sunder12 t6 | Weakness-Weaver:frail, Weak Knees:mire, Dropped Sword:brittle, Shaking Hand:blind
 - Longer Curse | sig +t50; sig +dmg30 | Curse-Lengthener:years, Seventh Son:cursebearer, Family Curse:doom, Old Grudge:entropy
-- Spreading Curse | sig hit: spread hex r2.4; sig +n1 | Curse-Spreader:hex, Bad Neighbourhood:leap, Handed-Down:many, Touch Wood:splat
+- Spreading Curse | sig hit: spread hex r2.4; sig +n1 | Curse-Spreader:hex, Bad Neighborhood:leap, Handed-Down:many, Touch Wood:splat
 - Kind Curse | sig add: buff all t6 +dr12 | Curse-Softener:guard, Backwards Blessing:bless, Good Witch:mend, Salt at the Door:graveward
 >> Evil Eye | eye | act7 c26: hit2.4 shadow strong, mark25 t7, slow30 t5
 - Sharper Eye | sig +dmg55; +v.mark20 | Eye-Sharpener:mark, Long Stare:still, Needle Pupil:pure, Unblinking:thirdeye
@@ -58,13 +58,13 @@ export default `
 - Useful Bones | on sdeath: heal1.2 all, shield.8 t5 low | Bone-Broth Witch:mend, Rib Cage:graveward, Splint-Maker:guard, Blood from a Stone:regen
 - Bone Shrapnel | on sdeath: burst1.6 phys r1.4, bleed.3 t4 | Bone-Shatterer:blast, Splinter Grave:splat, Toe-Counter:bleed, Knucklebones:bomb
 >> Haunt | ghost | act12 c32: sum wraith n1 t15, multi.7 shadow n3, slow25 t4
-- More Ghosts | sig +n1 | Ghost-Gatherer:horde, Draughty House:many, Guest Room:host, Creaking Stair:fear
+- More Ghosts | sig +n1 | Ghost-Gatherer:horde, Drafty House:many, Guest Room:host, Creaking Stair:fear
 - Colder Ghosts | sig kind:frost; sig hit: chill2 | Ghost-Chiller:frost, Frost in Summer:mire, Frozen Handle:brittle, Snowed Grave:soak
 - Friendly Ghosts | aura3: +dodge10 +dr6; if sum: +heal25 | Ghost-Befriender:guard, Ancestor's Throne:keep, Tidy Poltergeist:cleanse, Borrowed Voice Witch:mimic
 - Vengeful Ghosts | sig +dmg60; if downs: +dmg40 | Ghost-Avenger:bargain, Unfinished Vengeance:raise, Named in the Will:prey, Red Lady:blood
 >> Army of the Dead | skull | act20 c60: sum bones n5 t14, buff summons t10 +dmg20
 - Bigger Army | sig +n3 | Army-Raiser:horde, Whole Battlefield:many, Forgotten War:host, Mud and Bone:mire
-- Armoured Dead | sig +dmg55 | Armour-Raiser:champ, Rust Regiment:plate, Last Legion:might, Shield-Wall of Dead:wall
+- Armored Dead | sig +dmg55 | Armor-Raiser:champ, Rust Regiment:plate, Last Legion:might, Shield-Wall of Dead:wall
 - Marching Dead | sig add: buff summons t12 +atk60 | Dead-Hastener:swift, Drum of Skin:haste, Never Tired:storming, Fast Funeral:quick
 - Dead Remember | on kill: cool.6; sig -cd20 | Dead-Rememberer:reap, Roll-Caller Witch:grow, Names in the Dirt:keep, Medals and Moss:years
 >> Bone Shield | torso | act10 c26: shield2 t8 all, buff all t8 +thorns40; +arm20

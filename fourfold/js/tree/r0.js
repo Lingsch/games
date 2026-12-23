@@ -23,7 +23,7 @@ export default `
 - From the Rafters | sig +rng60; sig hit: stun.8 | Rafter-Hanger:stun, Chandelier Killer:splat, Ceiling Cat:far, Dropped Coin:gold
 - Two in the Back | sig +n1 | Two-Knife Tale:twinfang, Double-Crosser:many, Seamstress:leap, Pair of Shadows:echo
 >> Smoke Step | fog | act9 c3: stealth3, hit2 far, blind30 t3
-- Thick Smoke | sig add: zone.3 r1.6 t5, blind35 t2, slow25 t2 | Thick-Smoker:blind, Chimney King:mire, Grey Lung:hush, Fog-Seller:gold
+- Thick Smoke | sig add: zone.3 r1.6 t5, blind35 t2, slow25 t2 | Thick-Smoker:blind, Chimney King:mire, Gray Lung:hush, Fog-Seller:gold
 - Step Through | sig -cd35 | Through-Stepper:quick, Door-to-Door:nightfall, Hop-Skip Killer:swift, Elsewhere:sight
 - Poisoned Smoke | sig hit: poison.22 n3; sig add: zone.3 poison r1.5 t4 | Green Smoke:venom, Smoke-Dreamer:charm3, Bad Air:frail, Coughing Death:doom
 - Leave a Shadow | sig add: sum decoy n1 t6 | Shadow-Leaver:shadowkin, Empty Cloak:dodge, Empty Boots:undy, Two Places:twice
@@ -39,7 +39,7 @@ export default `
 - Trade Places | flag undying; on low: stealth4 | Place-Trader:undy, Swift Change:dodge, Not-There:ghost, Second Coat:vanish
 > Bladestorm | shuriken | +atk18; base +n1
 >> Fan of Knives | shuriken | act6 c3: nova1.1 r2.4
-- More Knives | sig +dmg40 | Knife-Fan:might, Hidden Armoury:gold, Fistful of Edges:splat, Glinting Ring:holy
+- More Knives | sig +dmg40 | Knife-Fan:might, Hidden Armory:gold, Fistful of Edges:splat, Glinting Ring:holy
 - Wide Fan | sig +r50 | Wide-Fanner:wide, Peacock of Knives:blind, Open Hand:far, Starburst Killer:arc
 - Poisoned Fan | sig hit: poison.2 n2 | Green Fan:venom, Nettle-Thrower:slowkiss, Hornet's Friend:prey, Wasp-Mother:breed
 - Second Fan | sig +echo40 | Second-Fanner:echo, Again-and-Again:free, Revolving Knife:quick, Applause:storming

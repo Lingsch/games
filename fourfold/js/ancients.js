@@ -88,7 +88,7 @@ Venom Sac | flask | - | base add: poison.2 n1; +pot40
 Hexagon | nut | - | per ally x8: +dmg6 +dr2
 Worker's Creed | bug | - | per skill: +atk6 +dmg3
 Sweet Rot | tongue | r | on hit 10%: charm1.2, poison.3 n3; +poison30
-Wax Armour | shield | - | on wave: shield10 t60 self; if shield: +dmg22
+Wax Armor | shield | - | on wave: shield10 t60 self; if shield: +dmg22
 The Swarm Provides | gift | - | @towers2 @place-40` },
   { id: 'engine', act: 3, n: 'The Unmade Engine', art: 'fz_machine_m', col: '#9ab8d0', d: 'Doing it again, faster.', src: `
 Infinite Spring | gear | - | sig -cd28

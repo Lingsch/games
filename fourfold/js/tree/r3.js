@@ -25,7 +25,7 @@ export default `
 - Better Spirits | sig +pot50 +dmg20 | Spirit-Bottler:fire, Hot Spirits:leech, Blue-Flame Bottler:arc, Last Flask:dusk
 - Tar Bottle | sig hit: oil5, slow30 t3 | Tar-Bottler:oil, King of Tar:mire, Pitch-Walker:dark, Feather-Finder:charm6
 - Case of Bottles | sig +n1 | Case-Carrier:many, Bar Fight:storming, Bottle-Juggler:echo, Six for Five:gold
-- Slow Burn | sig +t60 | Slow-Burner:years, Peat Fire:grow, Smoulderer:festers, Long Wick:doom
+- Slow Burn | sig +t60 | Slow-Burner:years, Peat Fire:grow, Smolderer:festers, Long Wick:doom
 >> Mortar | rocket | act9 c3: rain1.1 n4 r1.9, stun.3; +rng25
 - Range Finder | +rng25; sig +dmg25 | Range-Finder:sight, Chalk-on-Slate:pure, Far Thunder:far, Up-and-Over:slay
 - Barrage | sig +n3 | Barrager:rain, Saint of Thunder:storming, Ceaseless Shelling:years, Smoke on the Hill:smoke
@@ -77,7 +77,7 @@ export default `
 - Bigger Coil | sig +dmg45 | Coil-Winder:storm, Hum-Maker:might, Blue Glow:arc, Dimming Coil:dark
 - Shower of Sparks | sig +n3 | Sparkler:leap, Loose Spark:many, Static Gatherer:splat, Flickering Coil:far
 - Magnet | sig hit: pull.7; sig +dmg25 | Magneteer:pull, Horseshoe Lord:gold, Compass-Spoiler:mire, Iron Filings:brittle
-- Capacitor | sig +dmg120 +cd60; per res x10: +dmg2 | Charge-Holder:still, Stored Thunder:open, Great Lever:slay, Jar of Lightning:fuse
+- Capacitor | sig +dmg120 +cd60; if full: +dmg30 | Charge-Holder:still, Stored Thunder:open, Great Lever:slay, Jar of Lightning:fuse
 > Swindler | coin | +gold25 +crit5
 >> Pickpocket | hand | act6 c2: hit1.4, rob3, weak15 t4
 - Nimble | sig -cd30 | Nimble-Fingered:quick, Watch-Winder:swift, Ring-Turner:heist, Glove-Saint:holy
@@ -97,6 +97,6 @@ export default `
 >> Con Artist | mask | act10 c3: multi.6 n3, charm2.5
 - Longer Con | sig +t50 | Long-Conner:charm6, Paper Prince:years, Slow Smile:mire, Third Meeting:doom
 - Bigger Crowd | sig +n2 | Crowd-Worker:many, Soapbox King:wide, Snake-Oiler:venom, Tent Preacher:holy
-- Turn on Each Other | sig hit: mark20 t5, hex4 | Rumour-Starter:hex, Lover's Quarrel:prey, Split the Gang:mark, Whispered Name:dark
+- Turn on Each Other | sig hit: mark20 t5, hex4 | Rumor-Starter:hex, Lover's Quarrel:prey, Split the Gang:mark, Whispered Name:dark
 - Sell the Bridge | sig +dmg20; on sig: gold4 | Bridge-Seller:heist, Deed-Forger:gold, Land Agent:keep, Moon for Sale:arc
 `;

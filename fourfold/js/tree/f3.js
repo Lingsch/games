@@ -21,7 +21,7 @@ export default `
 - To the Death | sig +dmg50; +v.boss20 | Death-Dueler:slay, Grave-Setter:doom, Final Word:exec, Black Glove:dark
 - Single Combat | +v.alone40; if alone: +dr15 +dmg25 | Lone Champion:lone, Ring-Drawer:duel, Circle Knight:wall, Sun at Noon:dawn
 - Taunting Bow | sig hit: weak30 t6; +dodge10 | Bow-and-Flourish:guardup, Feathered Hat:blind, Mocking Prince:frail, Court Duelist:gold
-- Name Your Second | sig add: buff others t6 +crit15 | Second's Friend:war, Cloak-Holder:ward, Honour Guard:guard, Witness:mimic
+- Name Your Second | sig add: buff others t6 +crit15 | Second's Friend:war, Cloak-Holder:ward, Honor Guard:guard, Witness:mimic
 >> Perfect Form | scroll | act11 c30: buff self t7 +crit40 +atk20
 - Form of Water | sig +t30; +dodge12 | Water-Form Master:soak, River Blade:dodge, Still Pond:standoff, Tide-Stepper:tempo
 - Form of Fire | sig +dmg20; base kind:fire; base add: burn.15 t3 | Fire-Form Master:fire, Lit Match:splat, Kiln Blade:oil, Dancing Flame:swift
@@ -42,7 +42,7 @@ export default `
 - Louder Thunder | sig +dmg45; sig hit: shock4 | Thunder Smith:storm, Storm-Bell:hush, Rolling Hammer:storming, Sky-Forger:might
 - Forked Hammer | sig +n3 | Forked Hammer Lord:leap, Tree-Splitter:many, Lattice Knight:mark, Spark-Thrower:far
 - Grounded | sig add: shield3 t7 self; +ward40 | Lightning Rod:wall, Copper Knight:thorn, River-Wader:soak, Supple Steel:undy
-- Rainmaker | sig add: rain.6 storm n6 r2 | Rain-Hammer:rain, Cloud-Caller:wide, Weather Smith:fuse, Grey Sky:mire
+- Rainmaker | sig add: rain.6 storm n6 r2 | Rain-Hammer:rain, Cloud-Caller:wide, Weather Smith:fuse, Gray Sky:mire
 >> Skullbell | bell | act5 c20: hit2.6 near, stun1.4, silence3
 - Ringing Ears | sig hit: weak25 t5, blind20 t4 | Ear-Ringer:hush, Tolling Knight:fear, Vesper Hammer:holy, Dizzy-Maker:blind
 - Concussion | +v.stun30; sig +crit30 | Concussor:stun, Skull-Knocker:crit, Dream-Sender:arc, Star-Counter:prey
@@ -51,7 +51,7 @@ export default `
 >> Weight of Iron | anvil | act9 c25: hit4.1 strong; +dmg25 -atk15; flag armdmg4
 - Heavier | sig +dmg60 | Iron Weight:still, Sinking Stone:slay, Lead Hand:vital, Gravity's Friend:arc
 - Molten | sig kind:fire; sig hit: burn.8 t4 | Molten Hammer:fire, Slag-Pourer:oil, White-Hot:glass, Casting Lord:blast
-- Forged Plate | +arm45; sig add: shield3 t8 self | Forge-Plated:plate, Rivet King:wall, Smith-Armoured:bind, Iron Apron:thorn
+- Forged Plate | +arm45; sig add: shield3 t8 self | Forge-Plated:plate, Rivet King:wall, Smith-Armored:bind, Iron Apron:thorn
 - Falling Anvil | sig hit: stun1.2; +v.high40 | Anvil-Dropper:stun, Roof-Crasher:open, Pulley Lord:knock, Trapdoor Smith:bomb
 > Lancer | spear | +rng25; base +pierce1
 >> Impale | spear | act6 c20: line2.4, bleed.4 t4
@@ -88,7 +88,7 @@ export default `
 >> Arsenal | castle | act15 c30: sum turret n2 t14, buff self t10 +dmg20
 - Ballista | sig -n1 +dmg90; sig hit: knock.5 | Ballista Master:slay, Crank-Turner:still, Bolt-Layer:reach, Big String:sight
 - Swinging Blades | sig add: zone1 r1.8 t8 | Blade-Swinger:bleed, Pendulum Knight:tempo, Clockwork Butcher:exec, Mill of Knives:wide
-- Weapon Racks | sig add: buff all t10 +dmg18 | Rack-Keeper:war, Lender of Swords:mimic, Armoury Saint:bless, Key-Ring Knight:gold
+- Weapon Racks | sig add: buff all t10 +dmg18 | Rack-Keeper:war, Lender of Swords:mimic, Armory Saint:bless, Key-Ring Knight:gold
 - Powder Room | sig add: burst2 fire r1.6; sig hit: burn.4 t4 | Powder-Roomer:fire, Fuse-Lighter:bomb, Black Flour:oil, Short Goodbye:blast
 >> Finishing School | book | act6 c25: hit3.4 weak, execute14; on kill: gain8
 - First Lesson | if first20: +dmg40; sig +dmg25 | First-Lesson Master:dawn, Chalk Knight:years, Morning Bell:quick, Clean Slate:open

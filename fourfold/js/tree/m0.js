@@ -26,7 +26,7 @@ export default `
 - Called Shot | sig -cd35 | Star-Caller:quick, Pointing Mage:mark, Once More With Fire:free, Clockwork Comet:storming
 >> Flame Lance | beam | act6 c25: line2.3 fire, burn.4 t4
 - Three Lances | sig +n2 | Lance-Fanner:many, Burning Hand:wide, Trident of Flame:leap, Peacock Mage:blind
-- Melt | sig hit: sunder20 t5, slow20 t3 | Armour-Candler:brittle, Wax Lord:mire, Solder Mage:root, Drip of Iron:frail
+- Melt | sig hit: sunder20 t5, slow20 t3 | Armor-Candler:brittle, Wax Lord:mire, Solder Mage:root, Drip of Iron:frail
 - Lengthened Lance | sig +rng60 +dmg20 | Far-Lancer:sight, Lighthouse Mage:far, Border of Fire:gate4, Sun-Beamer:arc
 - Lance of Lances | sig +dmg65 +cd15 | Lance-Lord of Fire:might, One Straight Line:pure, Cauteriser:mend, Spit-Roaster:leech
 >> Scatterfire | sparkle | act6 c25: multi1.1 fire n6, burn.2 t3
@@ -38,7 +38,7 @@ export default `
 >> Wall of Flame | flame | act12 c35: zone.8 fire r1.8 t7, burn.21 t3
 - Longer Wall | sig +r40 +t20 | Wall-Lengthener:wide, Hedge of Fire:gate4, Boundary Burner:guard, Garden Wall:hearth
 - Hotter Wall | sig +dmg55 | Kiln-Waller:might, Oven Door:festerf, Glassblower:crit, Blue Veil:pure
-- Wall of Smoke | sig hit: blind40 t3, slow25 t2 | Smoke-Waller:blind, Grey Veil:mire, Chimney Mage:hush, Cough and Weep:fear
+- Wall of Smoke | sig hit: blind40 t3, slow25 t2 | Smoke-Waller:blind, Gray Veil:mire, Chimney Mage:hush, Cough and Weep:fear
 - Second Wall | sig +n1 | Second-Waller:many, Corridor of Fire:echo, Between Two Fires:pull, Maze-Lighter:years
 >> Immolate | person | act7 c25: hit1.4 fire strong, burn1.3 t6
 - Everlasting | sig +t60; sig +pot25 | Ever-Burner:festerf, Eternal Lamp:years, Slow Candle:doom, Peat-Hearted:grow
@@ -51,7 +51,7 @@ export default `
 - Erupting Pool | sig add: rain.9 fire n6 r2 | Pool-Bubbler:rain, Geyser Mage:knock, Throat of the World:blast, Stutter of Fire:storming
 - Golem of Slag | sig add: sum golem n1 t12 | Slag-Golemist:champ, Kiln Father:host, Clay and Coal:guard, Warm Stone:bind
 >> Ash Cloud | cloud | act11 c30: zone.53 fire r2.2 t6, blind35 t2, silence1; wither2.8: +frail8
-- Choking Ash | sig hit: weak30 t4, silence1.5 | Ash-Choker:hush, Grey Snow:frost, Buried City:dark, Throat-Coater:frail
+- Choking Ash | sig hit: weak30 t4, silence1.5 | Ash-Choker:hush, Gray Snow:frost, Buried City:dark, Throat-Coater:frail
 - Hot Ash | sig +dmg60 | Hot-Asher:inferno, Snow of Coals:rain, Itching Sky:prey, Bed of Fire:might
 - Black Sky | sig +r40 +t30 | Sky-Blackener:dusk, Noon-Ender:fear, Long Shadow Mage:sight, Canopy of Ash:ward
 - Fertile Ash | sig add: hot.5 t6 all; aura3: +regen.6 | Ash-Gardener:mend, After the Fire:raise, Vine-Dresser:keep, Green Shoot:regen
