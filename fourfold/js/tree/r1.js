@@ -26,14 +26,14 @@ export default `
 - Warning Shot | on wave: buff all t12 +dmg18; sig hit: fear1.2 | Warning-Giver:fear, Across-the-Bow:dawn, Polite Archer:bless, First Arrow:war
 - Heavy Bolt | sig +dmg45; sig hit: knock1.6 | Heavy-Bolter:knock, Oak-Limbed:might, Castle-Arrow:slay, Wagon Bow:stun
 >> Headhunter's Eye | eye | act12 c4: buff self t8 +crit35 +critx40; +v.high25
-- Clear Sight | sig +t30; +pen15 | Clear-Sighted:hawkeye, Glass Eye:glass, Sun-Squinter:holy, Far Blue:pure
+- Clear Sight | sig +t30; +pen15 | Clear-Sighted:hawkeye, Glass Nerves:glass, Sun-Squinter:holy, Far Blue:pure
 - Kill Shot | on crit 20%: execute8; +v.low35 | Kill-Shooter:exec, Last Look:dark, Closing Eye:reap, Period:hush
 - Calling Shots | sig add: buff others t8 +crit18 | Shot-Caller:war, Over-There:mark, Spotter:mimic, Finger to Wind:haste
-- Third Eye | flag noresist; sig +dmg20 | Third-Eyed:open, Dream Archer:arc, Blind-Shooter:prism, Forehead Saint:fuse
+- Open Eye | flag noresist; sig +dmg20 | Third-Eyed:open, Dream Archer:arc, Blind-Shooter:prism, Forehead Saint:fuse
 >> Quiet Hunter | moon | act8 c3: hit2.3 weak, execute12; on kill: gain1, cool1
 - Clean Kill | sig +dmg40; +v.low30 | Clean-Killer:exec, No-Waste:reap, One Arrow:open, Swift Mercy:swift
 - Hide and Horn | on kill: gold1; +gold20 | Hide-Seller:gold, Antler-Trader:grow, Winter Larder:keep, Tanner's Son:years
-- Follow the Blood | sig hit: bleed.6 t6; +v.bleed25 | Blood-Follower:bleed, Red Trail:prey, Snow-Tracker:stalk, Long Pursuit:mark
+- Follow the Blood | sig hit: bleed.6 t6; +v.bleed25 | Blood-Follower:bleed, Blood Trail:prey, Snow-Tracker:stalk, Long Pursuit:mark
 - Night Hunt | on wave: stealth8; if stealth: +dmg60 | Night-Hunter:dusk, Owl-Friend:vanish2, Lantern-Out:blind, Moon-Bow:lone
 > Beast Tamer | paw | +sum25
 >> Call the Wolf | wolf | act12 c3: sum wolf n1 t16; if sum: +atk12
@@ -80,11 +80,11 @@ export default `
 > Warden | leaf | +hp20 +ward20; base add: slow15 t2
 >> Snare | jaws | act8 c2: trap2.3 r1.1 n1, root1.8
 - More Snares | sig +n1 | Snare-Sower:trapper, Trap-Line:many, Rabbit King:gold, Path-Knower:quick
-- Bear Trap | sig +dmg70; sig hit: bleed.5 t5 | Bear-Trapper:bleed, Iron Jaw:slay, Rust-Tooth:brittle, Leg-Breaker:stun
+- Toothed Snare | sig +dmg70; sig hit: bleed.5 t5 | Bear-Trapper:bleed, Iron Jaw:slay, Rust-Tooth:brittle, Leg-Breaker:stun
 - Net and Bell | sig hit: silence4, weak25 t5 | Net-and-Bell:hush, Fisher-Warden:pull, Cobweb Lord:mire, Little Warning:mark
 - Pit | sig +r50; sig hit: slow40 t4 | Pit-Digger:wide, False Floor:frail, Stake-Pitter:exec, Well-Hider:dark
 >> Frost Arrow | snow | act6 c3: burst1.6 frost r1.3, chill2
-- Deep Cold | sig hit: chill2; +v.slow20 | Deep-Cold Archer:frost, Lake-Watcher:soak, White Breath:stalk, Blue Finger:mire
+- Bitter Cold | sig hit: chill2; +v.slow20 | Deep-Cold Archer:frost, Lake-Watcher:soak, White Breath:stalk, Blue Finger:mire
 - Shattering | +v.freeze60; sig +dmg25 | Shatter-Shot:brittle, Icicle-Dropper:exec, Pane-Breaker:splat, Snowbound Shot:fuse
 - Freezing Fog | sig add: zone.3 frost r1.5 t5, chill1 | Fog-Archer:blind, Winter Meadow:zonefr, Cold Morning:dawn, Slow River:years
 - North Wind | sig hit: knock.8; sig +r30 | North-Winder:knock, Shutter-Banger:wide, Coat-Taker:hush, Long Sleigh:far

@@ -57,7 +57,7 @@ export default `
 >> Holy Fire | flame | act6 c24: hit1.7 holy, burn.75 holy t5
 - Hotter Faith | sig +pot50 | Faith-Heater:sunfire, White Pyre:might, Coal on the Tongue:fire, Burning Bush:years
 - Spreading Faith | sig hit: spread burn r2; sig +n1 | Faith-Spreader:leap, Street Preacher:wide, Word of Fire:hex, Torch to Torch:many
-- Purge | sig hit: dispel, sunder18 t6 | Purger:hush, Clean House:pure, Broken Idols:brittle, Swept Temple:knock
+- Purging Fire | sig hit: dispel, sunder18 t6 | Purger:hush, Clean House:pure, Broken Idols:brittle, Swept Temple:knock
 - Confession | sig hit: weak30 t6, silence2.5 | Confessor:frail, Tell Me Everything:mark, Small Dark Box:dark, Penance:doom
 >> Judgment | scales | act8 c36: hit5.2 holy strong, mark20 t7
 - Harsher Judgment | sig +dmg55 | Harsh Judge:slay, Dropped Gavel:stun, No Appeal:exec, Book Thrown:knock

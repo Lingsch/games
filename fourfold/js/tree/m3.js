@@ -29,7 +29,7 @@ export default `
 - Longer Stop | sig +t45 | Stop-Holder:stun, Caught Mid-Step:prey, Painted Clock:still, Breathless Mage:timelock
 - Stop and Strike | sig +dmg90 | Stop-Striker:might, Ten Blows in None:flurry3, Fair Warning:exec, Unseen Hand Mage:crit
 - Stop More Often | sig -cd35 -cost25 | Stop-Repeater:quick, Stutter Clock:storming, Blink Mage:free, Stutter in Time:paradox
-- Private Moment | sig add: heal2 all, cool2 | Moment-Giver:mend, Stolen Rest:regen, Quiet Room:cleanse, Deep Breath:ward
+- Private Moment | sig add: heal2 all, cool2 | Moment-Giver:mend, Stolen Rest:regen, Quiet Room:cleanse, Caught Breath:ward
 > Starcaller | star | +rng10 +crit8
 >> Arcane Barrage | sparkle | act5 c25: multi1.4 n5
 - More Missiles | sig +n3 | Barrage-Caller:many, Purple Rain Mage:rain, Constellation:leap, Star-Counter Mage:gold

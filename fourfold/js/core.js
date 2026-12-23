@@ -17,3 +17,5 @@ export const hash = s => { let h = 2166136261; s = String(s); for (let i = 0; i 
 export const fmt = n => n >= 1e9 ? (n / 1e9).toFixed(1) + 'b' : n >= 1e6 ? (n / 1e6).toFixed(1) + 'm' : n >= 1e4 ? (n / 1e3).toFixed(n >= 1e5 ? 0 : 1) + 'k' : String(Math.round(n));
 export const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 export const num = v => String(+(+v).toFixed(v < 10 ? 1 : 0));
+// "1 map", "2 maps"
+export const count = (n, one, more = one + 's') => `${n.toLocaleString('en-US')} ${n === 1 ? one : more}`;

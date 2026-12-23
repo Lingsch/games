@@ -41,7 +41,7 @@ export default `
 - Wall of Smoke | sig hit: blind40 t3, slow25 t2 | Smoke-Waller:blind, Gray Veil:mire, Chimney Mage:hush, Cough and Weep:fear
 - Second Wall | sig +n1 | Second-Waller:many, Corridor of Fire:echo, Between Two Fires:pull, Maze-Lighter:years
 >> Immolate | person | act7 c25: hit1.4 fire strong, burn1.3 t6
-- Everlasting | sig +t60; sig +pot25 | Ever-Burner:festerf, Eternal Lamp:years, Slow Candle:doom, Peat-Hearted:grow
+- Everlasting | sig +t60; sig +pot25 | Ever-Burner:festerf, Eternal Lamp:years, Guttering Candle:doom, Peat-Hearted:grow
 - Share the Fire | sig hit: spread burn r2.2 | Fire-Sharer:conflag, Burning Roof:leap, Straw Village:wide, Torch Relay:hex
 - Burn Out | sig hit: execute10; +v.burn20 | Burn-Outer:exec, Final Match:detonator, Black Wick:dark, Cinder-Counter:reap
 - Human Torch | sig +n1; sig hit: fear1 | Torch-Maker:fear, Running Flame:swift, Panic Fire:many, Effigy-Burner:frail
@@ -73,7 +73,7 @@ export default `
 - Fever Pitch | +crit15 +critx30; sig +n1 | Fever-Pitcher:crit, Red-Faced:brink, Shouting Cauldron:rally, Choir of Fire:echo
 >> Living Flame | person | act18 c45: buff self t9 +fire50 +atk35 +dodge20; base +splash40
 - Body of Fire | sig +t40; +thorns80 | Fire-Bodied:thorn, Untouchable Sun:guard, Walking Hearth:hearth, Hot to Hold:fearf
-- Fire Spirit | sig add: sum flame n2 t12 | Spirit of Flame:horde, Candle Children:breed, Lamp Djinn:host, Spark Family:pack
+- Twin Embers | sig add: sum flame n2 t12 | Spirit of Flame:horde, Candle Children:breed, Lamp Djinn:host, Spark Family:pack
 - Consume | on kill: heal1.5 self, stack t10 x8 +fire6 | Consumer:grow, Dry Forest:ashes, Fuel-Eater:leech, Never Full:reap
 - Blinding Light | sig add: nova0 r3, blind50 t4, fear.8 | Light-Blinder:blind, Second Noon:holy, Mirror of the Sun:arc, White Night:open
 > Firebrand | wand | +atk15 +crit6

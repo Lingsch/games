@@ -37,7 +37,7 @@ export default `
 - Seconds | sig +n1 | Seconds-Server:many, Two Cauldrons:echo, Shared Cauldron:wide, Never-Empty Pot:free
 > Plaguebringer | skull | on kill 40%: spread poison r1.8
 >> Contagion | biohaz | act8 c3: hit1.1, poison.22 n4, spread poison r2
-- Patient Zero | sig +pot40; +v.poison15 | Zeroth Patient:virulent, First Cough:dawn, Door-Handle:hush, Market Day:gold
+- Patient Zero | sig +pot40; +v.poison15 | Zeroth Patient:virulent, First Cough:dawn, Door-Handle:hush, Plague Profits:gold
 - Airborne | sig +r60; sig +n1 | Air-Bearer:outbreak, Dandelion:wide, Open Window:far, King of Coughs:knock
 - Mutation | sig hit: burn.3 t4, bleed.3 t4 | Mutator:cocktail, Three-Headed Cold:prism, New Strain:fuse, Odd Lump:prey
 - Fever | sig hit: weak30 t5 | Fever-Dreamer:frail, Hot Forehead:fire, Sweat and Shake:storm, Delirium:charm5

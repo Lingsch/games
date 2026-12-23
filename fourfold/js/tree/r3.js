@@ -34,7 +34,7 @@ export default `
 >> Chain Reaction | burst | act8 c3: chain1.3 n4; on kill 35%: burst1.5 r1.3
 - Dominoes | sig +n2 | Domino-Setter:leap, Card-Tower King:doublebomb, One by One:reap, Long Row:far
 - Powder Trail | sig kind:fire; sig hit: burn.4 t4 | Powder-Trailer:fire, Match-Tosser:oil, Runs-and-Hides:dodge, Fizzing Line:blast
-- Bigger Reaction | on kill 35%: burst1.3 r1.6 | Runaway Blast:blast, Town-Leveller:bigboom, Unplanned Blast:glass, Hair Trigger:stun
+- Bigger Reaction | on kill 35%: burst1.3 r1.6 | Runaway Blast:blast, Town-Leveler:bigboom, Unplanned Blast:glass, Hair Trigger:stun
 - Controlled Blast | sig +dmg45; +crit10 | Shaped Charge:crit, Careful Powder:pure, Neat Hole:exec, Stand Back There:ward
 > Trapsmith | gear | every10: trap2 r1; +dur15
 >> Spike Trap | thorn | act6 c2: trap2.1 r.9 n2, bleed.31 t4
@@ -71,7 +71,7 @@ export default `
 >> Tinker's Tune-Up | wrench | act10 c2: buff all t6 +atk20 +cdr15, heal1 all
 - Grease | sig +dmg30; aura3: +atk10 | Grease-Monkey:haste, Squeak-Killer:swift, Well-Oiled:oil, Smooth Runner:rally
 - Spare Parts | sig +dmg70; aura3: +regen.6 | Spare-Parter:mend, Bolts to Spare:regen, Patch-Kit:keep, Iron Surgeon:cleanse
-- Overclock | sig add: buff all t6 +dmg20, hurt4 | Red-Hot Gears:war, Red Needle:blood, Loose Governor:bless, Steam Valve:storm
+- Overwound | sig add: buff all t6 +dmg20, hurt4 | Red-Hot Gears:war, Red Needle:blood, Loose Governor:bless, Steam Valve:storm
 - Plating | sig add: shield1.8 t7 all; aura3: +arm15 | Plate-Fitter:ward, Rivet-Counter:guard, Riveted Plate:plate, Great Helm:bind
 >> Shock Coil | tesla | act7 c3: chain1.2 storm n4, stun.3, shock3
 - Bigger Coil | sig +dmg45 | Coil-Winder:storm, Hum-Maker:might, Blue Glow:arc, Dimming Coil:dark
@@ -87,7 +87,7 @@ export default `
 >> Loaded Dice | dice | act7 c2: hit1.4; on sig 50%: hit1.8; on sig 20%: hit3.2
 - High Stakes | sig +dmg60 +cost40 | High-Staker:glass, All-In:jackpot, Shirt-Loser:blood, One More Roll:echo
 - House Always Wins | sig hit: rob2; +gold20 | House-Keeper:heist, Green Table:gold, Chip-Stacker:grow, Green Visor:keep
-- Lucky Streak | on crit: stack t8 x8 +crit5; +crit8 | Streaker of Luck:crit, Rabbit's Foot:dodge, Seven-Seven:open, Ladybird:gold
+- Lucky Streak | on crit: stack t8 x8 +crit5; +crit8 | Streaker of Luck:crit, Rabbit's Luck:dodge, Seven-Seven:open, Ladybird:gold
 - Snake Eyes | sig kind:poison; sig hit: poison.25 n4 | Snake-Eyed:venom, Two Pips:twin, Unlucky Thirteen:doom, Cold Dice:frost
 >> Wild Card | scroll | act8 c3: burst1.2 fire r1.2, burst1.2 frost r1.2, chain1 storm n3
 - Ace | sig +crit30 | Ace-Holder:crit, Sleeve-Saint:holy, Top of the Deck:dawn, Single Pip:lone

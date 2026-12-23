@@ -6,13 +6,13 @@ export const DIFFS = [
   { id: 'veasy', n: 'Very easy', waves: [10, 15, 20], hp: .5, dmg: .5, spd: .92, gold: 1.25, leak: .6, d: 'Short maps and gentle enemies. For looking around.' },
   { id: 'easy', n: 'Easy', waves: [15, 20, 25], hp: .72, dmg: .75, spd: .96, gold: 1.12, leak: .8, d: 'Room for mistakes.' },
   { id: 'normal', n: 'Normal', waves: [20, 25, 30], hp: 1.06, dmg: 1.04, spd: 1, gold: 1, leak: 1, d: 'You need a plan.' },
-  { id: 'hard', n: 'Hard', waves: [25, 30, 35], hp: 1.25, dmg: 1.2, spd: 1.04, gold: .96, leak: 1.15, d: 'Longer maps, and a plan that holds together.' },
+  { id: 'hard', n: 'Hard', waves: [25, 30, 35], hp: 1.25, dmg: 1.2, spd: 1.04, gold: .96, leak: 1.15, d: 'Longer maps. Your plan has to hold together.' },
   { id: 'vhard', n: 'Very hard', waves: [35, 40, 45], hp: 1.4, dmg: 1.3, spd: 1.08, gold: .92, leak: 1.3, d: 'The longest maps. Everything has to work.' },
 ];
 export const THEMES = {
   mixed: { n: 'Mixed', d: 'A bit of everything.' }, rush: { n: 'Rush', d: 'Quick ones. Slows and stuns help.', r: ['fast'] }, swarm: { n: 'Swarm', d: 'Many and small. Area damage helps.', r: ['swarm'] }, heavy: { n: 'Heavies', d: 'Few and tough. Single-target damage helps.', r: ['heavy', 'giant'] },
   air: { n: 'Flyers', d: 'They fly over blockers and ground effects.', r: ['flyer'] }, ranged: { n: 'Shooters', d: 'They strike towers from afar. Healing and shields help.', r: ['shooter', 'caster'] }, armor: { n: 'Armored', d: 'Physical damage slides off. Magic and sundering help.', r: ['armor'] },
-  sneak: { n: 'Hidden', d: 'Unseen until a tower stands close.', r: ['sneak'] }, raid: { n: 'Raiders', d: 'They stop to fight your towers.', r: ['raider'] }, court: { n: 'Elites', d: 'Fewer, but each has a gift.', r: [] }, boss: { n: 'Boss', d: '', r: [] }, march: { n: 'Long march', d: 'They keep coming.', r: ['grunt'] },
+  sneak: { n: 'Sneaks', d: 'Unseen until a tower stands close.', r: ['sneak'] }, raid: { n: 'Raid', d: 'They stop to fight your towers.', r: ['raider'] }, court: { n: 'Elites', d: 'Fewer, but each has a power of its own.', r: [] }, boss: { n: 'Boss', d: '', r: [] }, march: { n: 'Long march', d: 'They keep coming.', r: ['grunt'] },
 };
 const FIRST = { grunt: 1, swarm: 2, fast: 2, shooter: 3, armor: 4, raider: 4, flyer: 4, support: 5, heavy: 6, sneak: 6, caster: 7, giant: 11 };
 const NEED = ['grunt', 'swarm', 'fast', 'shooter', 'armor', 'raider', 'flyer', 'support', 'heavy', 'sneak', 'caster', 'giant'];

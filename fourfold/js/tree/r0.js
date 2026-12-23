@@ -63,7 +63,7 @@ export default `
 - Bigger Contract | +v.big35; sig +dmg40 | Big-Game Knife:slay, Kingslayer:contract, Crown-Collector:gold, Titan's Tailor:pure
 - Shared Contract | sig hit: hex6; aura3: +v.mark20 | Contract-Sharer:war, Guild Master:deathmark, Fine Print:bind, Court Killer:bless
 - Open Contract | on kill: cool2; sig +n1 | Contract-Opener:reap, Name After Name:leap, Long List:storming, Bounty-Taker:many
-- Final Notice | sig hit: doom3 t5 | Notice-Server:doom, Black Envelope:dark, Appointment-Keeper:exec, Grave Summons:hush
+- Last Warning | sig hit: doom3 t5 | Notice-Server:doom, Black Envelope:dark, Appointment-Keeper:exec, Grave Summons:hush
 >> Poisoned Cup | flask | act8 c3: hit.85 strong, poison.35 n5, weak25 t6
 - Slow Poison | sig +pot50; +dur20 | Slow Poisoner:slowkiss, Patient Cup:patience, Long Banquet:years, Quiet Butler:venom
 - Poisoned Feast | sig hit: spread poison r2 | Feast-Ender:wide, Banquet's End:blast, Shared Bottle:hex, Punch-Bowl:leap

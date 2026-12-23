@@ -20,14 +20,14 @@ export default `
 = rainwet: base add: soak3; +storm20
 > Thunderlord | bolt | +dmg8 +critx20
 >> Lightning Bolt | bolt | act5 c22: hit3.7 storm strong, shock4
-- Bigger Bolt | sig +dmg50 | Bolt-Hurler:might, Oak-Splitter:slay, Sky's Hammer:stun, Weathervane:gold
+- Bigger Bolt | sig +dmg50 | Bolt-Hurler:might, Oak-Splitter:slay, Sky's Hammer:stun, Charged Coin:gold
 - Forked Bolt | sig +chain2 | Bolt-Forker:leap, River of Light:wide, Tree of Lightning:splat, Many-Fingered Sky:many
 - Bolt from the Blue | sig +crit35; if first15: +storm30 | Blue-Bolter:open, Sudden Mage:dawn, Picnic-Ruiner:crit, Clear-Day Killer:pure
 - Twice in One Place | sig +echo45 | Twice-Striker:echo, Unlucky Tree:free, Church Steeple:holy, Golfer's Bane:exec
 >> Thunderclap | wave | act9 c28: nova1.5 storm r2.5, stun.8
 - Louder Clap | sig +dmg45; sig hit: silence2.5 | Clap-Louder:hush, Window-Shaker:splat, Deafener:fear, Drum of Heaven:rally
 - Rolling Thunder | sig +n1 | Thunder-Roller:echo, Long Rumble:years, Long Roll:knock, Cart on Cobbles:storming
-- Shockwave | sig hit: knock1.2; sig +r30 | Wave-Shocker:stun, Pond Ring:wide, Leaf-Scatterer:galeforce, Wall-Leveller:brittle
+- Shockwave | sig hit: knock1.2; sig +r30 | Wave-Shocker:stun, Pond Ring:wide, Leaf-Scatterer:galeforce, Wall-Leveler:brittle
 - Close Thunder | per near x6: +storm12; +hp20 | Close-Thunderer:thorn, In the Room:lone, Storm Bear:vital, Loud Hugger:leech
 >> Storm Hammer | hammer | act11 c40: burst4 storm r1.5 strong, stun1.2
 - Heavier Hammer | sig +dmg55 +cd10 | Storm-Hammerer:still, Skyfall Smith:might, Bridge-Breaker:brittle, Cloud Anvil:plate

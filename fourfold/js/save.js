@@ -1,5 +1,5 @@
 // Fourfold: what is kept between visits. One line for the player, one for the run in progress.
-export const BUILD = '1.2';
+export const BUILD = '1.3';
 const K = 'fourfold.me', R = 'fourfold.run', E = 'fourfold.endless';
 export const OPT = { music: 60, sound: 80, nums: 'all', names: true, combos: true, shake: true, few: false, calm: false, sharp: 100, auto: false, speed: 1, tips: true, big: false, chokes: true, arrows: true, autoLevel: true, quick: false, nopause: false, hide: true, made: true, gloss: true };
 const blank = () => ({ v: 1, xp: 0, wins: 0, runs: 0, fold: 0, best: {}, bestE: {}, opt: { ...OPT }, builds: [], seen: {}, foes: {}, combos: {}, items: {}, tips: {}, last: { diff: 'normal', fold: 0, adv: {} }, stats: { waves: 0, kills: 0, bosses: 0, time: 0 } });

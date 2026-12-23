@@ -96,7 +96,7 @@ Tin Whistle | flute | u | f | on wave: sum squire n1 t22 | on wave: sum soldier 
 Boxing Wraps | fist | u | f | +atk12 +crit5 | +atk20 +crit8
 Spiked Collar | chain | u | f | on taunt: shield1 t4 self; +thorns40 | on taunt: shield1.6 t4 self; +thorns70
 Wolf Collar | wolf | u | r | on wave: sum wolf n1 t24 | on wave: sum wolf n2 t28
-Loaded Dice | dice | u | r | on crit 14%: gain1 | on crit 24%: gain1
+Crooked Dice | dice | u | r | on crit 14%: gain1 | on crit 24%: gain1
 Poison Ring | ring | u | r | base add: poison.1 n1 | base add: poison.14 n1
 Paper Golem | golem | u | m | on wave: sum mote n2 t26 | on wave: sum golem n1 t28
 Rune Stone | rune | u | m | +pen14 | +pen24
@@ -157,7 +157,7 @@ Wolf in the Fold | wolf | x | - | +sum70 -dmg12 | +sum105 -dmg12
 // ---------- the run's own words ----------
 export const RUNW = { start: v => `Start each map with ${Math.abs(v)} ${v < 0 ? 'less' : 'more'} gold`, purse: v => `${Math.abs(v)} ${v < 0 ? 'less' : 'more'} gold after every wave`, keepmax: v => `The keep has ${Math.abs(v)} ${v < 0 ? 'less' : 'more'} health`, mend: v => `The keep is repaired by ${v} after each map`, leak: v => `Enemies that get through do ${Math.abs(v)}% ${v < 0 ? 'less' : 'more'} damage`, price: v => `Towers and levels cost ${Math.abs(v)}% ${v < 0 ? 'less' : 'more'}`, place: v => `Placing a tower costs ${Math.abs(v)}% ${v < 0 ? 'less' : 'more'}`, level: v => `Levels cost ${Math.abs(v)}% ${v < 0 ? 'less' : 'more'}`,
   crowns: v => `${Math.abs(v)}% ${v < 0 ? 'fewer' : 'more'} crowns`, shop: v => `Shops charge ${Math.abs(v)}% ${v < 0 ? 'less' : 'more'}`, potions: v => `Carry ${v} more potion${v > 1 ? 's' : ''} or scroll${v > 1 ? 's' : ''}`, foehp: v => `Enemies have ${Math.abs(v)}% ${v < 0 ? 'less' : 'more'} health`, foedmg: v => `Enemies hit ${Math.abs(v)}% ${v < 0 ? 'softer' : 'harder'}`, foespd: v => `Enemies are ${Math.abs(v)}% ${v < 0 ? 'slower' : 'faster'}`, bosshp: v => `Bosses have ${Math.abs(v)}% ${v < 0 ? 'less' : 'more'} health`, elitehp: v => `Elites have ${Math.abs(v)}% ${v < 0 ? 'less' : 'more'} health`,
-  choice: v => `${v} more to choose from in every reward`, party: v => `The full-party bonus is ${v}% stronger`, lastkeep: v => `Once a map, the keep holds at ${v} health instead of falling`, phoenix: () => 'The first tower to fall on each map gets straight up', undo: () => 'Undoing a pick costs nothing', sell: () => 'Letting a tower go gives back everything it cost', early: v => `Calling a wave early pays ${v}% more`, towers: v => `${v} more tower${v > 1 ? 's' : ''} on the field`, free: v => `The first ${v > 1 ? v + ' towers are' : 'tower is'} free on every map`, brew: v => `Potions and scrolls are ${v}% stronger`, camp: v => `Camps repair ${v}% more` };
+  choice: v => `${v} more to choose from in every reward`, party: v => `The full-party bonus is ${v}% stronger`, lastkeep: v => `Once a map, the keep holds at ${v} health instead of falling`, phoenix: () => 'The first tower to fall on each map gets back up at once', undo: () => 'Undoing a pick costs nothing', sell: () => 'Selling a tower gives back everything it cost', early: v => `Calling a wave early pays ${v}% more`, towers: v => `${v} more tower${v > 1 ? 's' : ''} on the field`, free: v => `The first ${v > 1 ? v + ' towers are' : 'tower is'} free on every map`, brew: v => `Potions and scrolls are ${v}% stronger`, camp: v => `Camps repair ${v}% more` };
 const cache = new Map();
 // a line is split into what the towers get and what the run gets
 export function split(code) { let o = cache.get(code); if (o) return o; const hero = [], run = {}; for (const part of code.split(';')) { const s = part.trim(); if (!s) continue; if (s[0] === '@') for (const w of s.split(/\s+/)) { const m = /^@([a-z]+)(-?\d+(?:\.\d+)?)?$/.exec(w); if (!m || !RUNW[m[1]]) throw Error('what is ' + w + '?'); run[m[1]] = (run[m[1]] || 0) + (m[2] === undefined ? 1 : +m[2]); } else hero.push(s); } o = { hero: hero.join('; '), run }; if (o.hero) parse(o.hero); cache.set(code, o); return o; }
@@ -182,7 +182,7 @@ Fire-Hardened Staff | staff | w | u | base add: burn.1 t3; +fire10 | base add: b
 Frost-Bitten Blade | saber | w | u | on hit 14%: chill2; +frost10 | on hit 22%: chill2; +frost16
 Barbed Whip | whip | w | u | base add: bleed.08 t3; +v.bleed12 | base add: bleed.13 t3; +v.bleed20
 Venom Fang | fang | w | u | base add: poison.1 n1; +poison10 | base add: poison.15 n1; +poison16
-Duelling Foil | dart | w | u | +crit9 +critx15 | +crit14 +critx26
+Dueling Foil | dart | w | u | +crit9 +critx15 | +crit14 +critx26
 Heavy Crossbow | bow | w | u | sig +dmg26 | sig +dmg42
 Reaper's Scythe | scythe | w | r | on hit 30%: execute6; +v.low25 | on hit 50%: execute8; +v.low40
 Splitting Maul | warhammer | w | r | base +n1 | base +n1 +dmg20
@@ -259,7 +259,7 @@ Scroll of Ending | tomb | r | cast | burst6 shadow r2.8, execute25
 `;
 export const POTIONS = P.trim().split('\n').map(l => { const [n, g, t, how, code] = l.split('|').map(q => q.trim()), [k, v] = how.split(/\s+/); return { id: 'p-' + n.toLowerCase().replace(/[^a-z0-9]+/g, '-'), n, g, t, k, v: k === 'party' ? +v : v, code, set: 'potion', scroll: k === 'cast' }; });
 const DO = { heal: v => `Every tower regains ${v}% of its health at once.`, stealth: v => `For ${v} s no enemy can strike a tower, and every blow the towers land is a critical hit.`, revive: () => 'Every fallen tower gets up at full health.', gold: v => `Gain ${v} gold now.`, keep: v => `Repair the keep by ${v}.` };
-export function potionWords(p) { if (p.k === 'do') { const m = /^([a-z]+)(\d+)$/.exec(p.v); return DO[m[1]](+m[2]); } if (p.k === 'party') return `Every tower, for ${p.v} s: ` + describe(p.code, {}); const t = describe('act9: ' + p.code, {}).replace(/^Every 9\ss: /, ''); return cap(t).replace(/around one enemy/, 'around the spot').replace('for ', 'for ') + ' Strength follows the wave.'; }
+export function potionWords(p) { if (p.k === 'do') { const m = /^([a-z]+)(\d+)$/.exec(p.v); return DO[m[1]](+m[2]); } if (p.k === 'party') return `Every tower, for ${p.v} s: ` + describe(p.code, {}).replace(/^Its /, 'its '); const t = describe('act9: ' + p.code, {}).replace(/^Every 9\ss: /, ''); return cap(t).replace(/around one enemy/, 'around the spot').replace('for ', 'for ') + ' It grows stronger in later waves.'; }
 // ---------- ready-made sets to begin an Endless game with ----------
 export const SETS = [
   { n: 'Honest Work', d: 'A little of everything.', r: ['whetstone', 'padded-vest', 'quick-gloves', 'winding-key', 'tithe-box'] }, { n: 'Fire and Oil', d: 'Everything burns.', r: ['ember-jar', 'bellows', 'matchbox', 'pot-of-tar', 'bitter-root'] }, { n: 'Deep Winter', d: 'Slow them, freeze them, break them.', r: ['cold-glass', 'hoarfrost-pin', 'ice-pick', 'frozen-clock', 'slow-candle'] }, { n: 'Storm Season', d: 'Lightning on every fourth blow.', r: ['copper-wire', 'tuning-fork', 'jar-of-storms', 'water-skin', 'quick-gloves'] },

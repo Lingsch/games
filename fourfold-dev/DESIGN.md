@@ -61,6 +61,10 @@ would do nothing to a kind of ability into the nearest that does.
 - American spelling. One name for one thing: the third pick is the **main ability** (`sig` in the code), what a tower pays with is its
   rage, combo points, mana or faith ("resource" only where the class is not known), enemies suffer **troubles**, two troubles make a
   **combo**. Costs first, then gains, each its own sentence.
+- Lists take the comma before "and". Whoever was just named is "it" or "them" the second time (`again()` in `dsl.js`). A trigger is always
+  "On a kill: ...", "When Fireball hits: ...", "After Fireball: ..."; numbers in brackets say what a word does: "mark (20% more damage taken)".
+- No name is used twice, not even for a skill and a relic. `fitGloss()` drops small print, then tightens the type, so that the longest card
+  fits its quarter on every phone from 320 pixels up.
 - `WORDS` in `words.js` explains every odd word with the numbers `engine.js` uses. Change one, change the other. The same list feeds the
   small print on cards (`gloss`, dropped from the end where a card has no room), the codex page and the Details of a tower.
 - A relic's card says whose it is in the line under its name (`whoseIs`), so its text never starts with "All towers:".

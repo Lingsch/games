@@ -53,7 +53,7 @@ export default `
 - Itchier | sig +pot50 | Itch-Maker:venom, Red Rash:fire, Calamine Druid:cleanse, Bad Picnic:virulentd
 - Climbing Ivy | sig hit: spread poison r2; sig +n1 | Ivy-Climber:leap, Old Chapel:hex, Covered House:wide, Three-Leaved:many
 - Sleepy Poppies | sig hit: stun.8, slow25 t4 | Poppy-Grower:stun, Red Field:hush, Drowsy Druid:mire, Long Afternoon Nap:charmd
-- Bitter Root | sig +dmg45; +pen15 | Bitter-Rooted:pure, Hemlock:exec, Nightshade Druid:dark, Foxglove:crit
+- Bitter Vine | sig +dmg45; +pen15 | Bitter-Rooted:pure, Hemlock:exec, Nightshade Druid:dark, Foxglove:crit
 > Beast Druid | paw | +sum30 +hp15
 >> Stag Companion | deer | act13 c32: sum stag n1 t17; aura3: +atk8
 - White Stag | sig +dmg65 | White-Stagged:champ, Antler Crown:might, Snowfield Druid:frost, Never Caught:dodge
