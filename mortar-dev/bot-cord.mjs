@@ -1,8 +1,8 @@
 // An automatic player for Moorish Spain: a careful person who looks over the city about twice a day of game time.
 // node bot-cord.mjs [seed] [step 0-4] [years] [place] [--log]
-import { CORD as A0, CROPS, SHELF } from '../mortar/js/ages/cord-game.js'; import { Game, allAt } from '../mortar/js/sim.js';
+import { CORD as A0, CROPS, SHELF, TUNE } from '../mortar/js/ages/cord-game.js'; import { Game, allAt } from '../mortar/js/sim.js';
 const FOCUS = ['lime', 'graft', 'bowl', 'dinner', 'bigwheel', 'surgeon', 'glazed', 'lute', 'tanning', 'weights', 'lamps', 'paper', 'lined', 'calendar', 'ribs', 'stars', 'credit', 'looms', 'zero', 'wing'], N4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
-export const YEAR = t => t / 24;
+export const YEAR = t => t / 24; if (process.env.TUNE) Object.assign(TUNE, JSON.parse(process.env.TUNE));
 export function play(seed, lvl = 2, years = 40, place = 'cordoba', o = {}) {
   const G = o.G || Game.fresh(A0, { seed, map: { size: 1, water: 2, hills: 2, forest: 2, soil: 2, stone: 2, wild: 2, ...o.map }, place, sl: { ...allAt(lvl), ...o.sl }, uid: 'bot' }), A = G.A, S = G.S, L = G.L, n = G.n, H = [], first = {}, ev = {}, bad = new Set(), keys = { n: 0 }; let won = 0, err = 0; const yr = () => +YEAR(S.t).toFixed(1);
   G.on = (t, d) => { ev[t] = (ev[t] || 0) + 1; if (t === 'key') keys.n += d.n; if (t === 'goal') first[d.id] = yr(); if (t === 'idea' && A.ideas[d].key) first['*' + d] = yr(); if (t === 'work') first.work = yr(); if (t === 'log') { const m = /^(\d+|Someone) .*starved/.exec(d.t); if (m) { const q = +m[1] || 1; ev.starved = (ev.starved || 0) + q; if (yr() < 2) ev.early = (ev.early || 0) + q; } if (o.log) console.log(yr(), d.t); } };

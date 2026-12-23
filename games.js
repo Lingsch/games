@@ -12,8 +12,8 @@ window.GAMES = [
     version: "Build 2.1",
     updated: "December 2026",
     kind: "City builder through the ages",
-    blurb: "Every age of history is a city of its own, with its own land, buildings and rules. Two ages are ready. In the Cave Age you keep the fire going, follow the herds, make tools and clothes, and raise a great work before you settle for good. In Sumer you dig canals, fight the salt in the fields, pay for kings and gods, and watch the city climb on its own ruins. Playing well earns Keystones, which draw new ages, places, buildings and people. The other ages come one at a time.",
-    facts: ["2 ages, 8 lands", "Over 60 buildings, 8 great works", "12 sliders, easy to extreme"],
+    blurb: "Every age of history is a city of its own, with its own land, buildings and rules. Three ages are ready. In the Cave Age you keep the fire going, follow the herds, make tools and clothes, and raise a great work before you settle for good. In Sumer you dig canals, fight the salt in the fields, pay for kings and gods, and watch the city climb on its own ruins. In Rome you bring spring water down from the hills over stone arches, feed the city by ship, and keep the crowd happy with bread and races. Playing well earns Keystones, which draw new ages, places, buildings and people. The other ages come one at a time.",
+    facts: ["3 ages, 12 lands", "98 buildings, 12 great works", "12 sliders, easy to extreme"],
     accent: "#d9a24a"
   },
   {

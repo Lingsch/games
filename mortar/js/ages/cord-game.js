@@ -2,7 +2,7 @@
 // who each want a house of prayer and have to trust each other, a market that cheats when nobody looks, books to be found and translated, and an army to be paid.
 import { Game } from '../sim.js'; import { WATER, GRASS, ROCK } from '../land.js'; import { clamp, lerp } from '../util.js'; import { CORD, CROPS, SHELF, LANG, GOOD, FAITH } from './cord.js';
 const N4 = [[1, 0], [-1, 0], [0, 1], [0, -1]], CROP = 330, OIL = 5;
-export const REACH = 2, VILLAGE = 130, FARE = 3;
+export const REACH = 2, VILLAGE = 130, FARE = 3, TUNE = { pull: [1.3, 1, .55, .75, 1.1], strain: [7, 8.5, 10, 11.5, 13] };
 export class CordGame extends Game {
   setup() {
     const n = this.n, z = n * n, S = this.S; this.arc = new Uint8Array(z); for (const i of S.aq) this.arc[i] = 1; this.wetc = new Uint8Array(z); this.bands = this.place.bandIds ? this.place.bandIds.map(k => this.A.bands.find(b => b.id === k)).filter(Boolean) : this.A.bands; this.gods = GOOD[this.place.gods] || GOOD.street; this.fa = FAITH[this.place.faiths] || FAITH.three; this.people = [0, 0, 0, 0]; this.nets = []; this.cov = [0, 0, 0, 0]; this.mix = 0; this.hon = 1; this.sellers = 0;
@@ -12,8 +12,8 @@ export class CordGame extends Game {
   rim(b, r) { const [w, h] = this.size(b.k, b.r), l = []; for (let x = b.x - r; x < b.x + w + r; x++) for (let y = b.y - r; y < b.y + h + r; y++) if (this.inb(x, y) && !(x >= b.x && x < b.x + w && y >= b.y && y < b.y + h)) l.push(y * this.n + x); return l; }
   get W() { return this.A.w.c; } color(i) { return this.fa[i]; }
   // the city pulls people in from everywhere until it is very large, and a big city wears on the people in it
-  pull() { const p = this.S.pop; return clamp((p - 60) / 90) * (1 - clamp((p - 1800) / 900)) * [1.3, 1, .55, .75, 1.1][this.sl.picky]; }
-  strain() { return 10 * clamp((this.S.pop - 150) / 1400); }
+  pull() { const p = this.S.pop; return clamp((p - 60) / 90) * (1 - clamp((p - 1800) / 900)) * TUNE.pull[this.sl.picky]; }
+  strain() { return TUNE.strain[this.sl.picky] * clamp((this.S.pop - 150) / 1400); }
   patron() { return this.S.pal >= 65 ? .65 : 1; }
   bcost(k) { const c = super.bcost(k); if (this.A.b[k]?.stages) c.m = Math.round(c.m * this.patron()); return c; }
   nextUp(b) { const u = super.nextUp(b); if (u?.cost && this.def(b).stages) u.cost = { ...u.cost, m: Math.round(u.cost.m * this.patron()) }; return u; }
