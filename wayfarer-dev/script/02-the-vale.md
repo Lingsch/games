@@ -450,14 +450,14 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `guide·cddbb7` text: Nothing in hand. Notice boards have work
 - `guide·8300c2`: Following nothing. Tap the compass line again to pick a task.
 
-### tut.js (48 lines)
+### tut.js (51 lines)
 - `tut·315a44`: <b>${t}</b>${x}<small>${G.touch ? 'Tap to put this away.' : 'Click to put this away.'} Hints can be turned off under System.</small>
 - `tut·d27d56`: Left thumb walks; drag anywhere else to look. They took your sword and your purse and missed the picks in your boot. Walk up to the cell door and use it: pick the lock, or put your shoulder to it.
 - `tut·e00ba5`: WASD walks, Shift runs, the mouse looks (click the view first). They took your sword and your purse and missed the picks in your boot. Walk up to the cell door and press E: pick the lock, or put your shoulder to it.
 - `tut·528c65`: Your kit is on the pegs. Take it back. The bag button opens your pack: tap a thing to wear it, use it or read about it. The chest is theirs. Help yourself.
 - `tut·ddaae1`: Your kit is on the pegs. Take it back (E). Tab opens your pack: click a thing to wear it, use it or read about it. The chest is theirs. Help yourself.
-- `tut·63c5c1`: Two of them, and they have seen you. Tap the red button to strike; keep tapping and each weapon plays its own string of blows, ending in a finisher. Hold it for a charged blow. Then pull the lever to raise the gate.
-- `tut·98cee0`: Two of them, and they have seen you. Left mouse or J strikes; keep striking and each weapon plays its own string of blows, ending in a finisher. Hold for a charged blow. Then pull the lever (E) to raise the gate.
+- `tut·ef4711`: Two of them, and they have seen you. Tap the red button to strike; keep tapping and each weapon plays its own string of blows, ending in a finisher. Hold it for a charged blow. The ring on the ground shows who you will hit. Then pull the lever to raise the gate.
+- `tut·ec8380`: Two of them, and they have seen you. Left mouse or J strikes; keep striking and each weapon plays its own string of blows, ending in a finisher. Hold for a charged blow. The ring on the ground shows who you will hit. Then pull the lever (E) to raise the gate.
 - `tut·421f24`: The spikes come in waves: watch one go round, then cross. The roll button gets you through a gap. The key on the plinth opens the door.
 - `tut·38abdb`: The spikes come in waves: watch one go round, then cross. R rolls. The key on the plinth opens the door.
 - `tut·e4a5e1`: Three cold braziers. There is flint and steel in your pack, and a fire spell works too. Walk up to each and light it; the gate opens when all three burn.
@@ -489,6 +489,9 @@ In the order it sits in the code, file by file. Some lines are joined to others 
 - `tut·507341`: Three ways in: the key, a lockpick (use the door or chest and the lock comes up), or hit it until it gives. Breaking is quick with an axe or hammer, loud, and a crime if the thing is somebody's. Houses have a front window that breaks, too.
 - `tut·b64596`: Buying and selling
 - `tut·cdbfe2`: Tap a thing to buy or sell one; the buttons at the top change that to five or fifty. Green arrows mark what is better than what you wear. Stolen goods only sell to a fence.
+- `tut·63f97a`: Where you strike
+- `tut·cc279a`: The ring on the ground is round whoever your next blow will go to. Push the stick as you strike and the blow goes that way. You can also pull the red button: pull it to the right and you strike to the right. With a bow, pulling it aims.
+- `tut·14e191`: The ring on the ground is round whoever your next blow will go to. Hold a direction as you strike and the blow goes that way.
 - `tut·d413f0`: Attack throws it at whatever is in front of you; block or use sets it down. Thrown things hurt, and turn heads.
 - `tut·6d50d6`: Attack throws it at whatever is in front of you; block or E sets it down. Thrown things hurt, and turn heads.
 - `tut·cafce7`: You rolled at the last moment. While the world is slow, every blow is twice as fast and costs nothing: hit it as many times as you can.
@@ -6731,7 +6734,16 @@ Gd groundHere(vec3 tint){
 - `mylife·cb5179`: You look at the sky like a herder does, before you look at anything else.
 - `mylife·5b22d0`: You carry yourself like someone who has killed something bigger than a wolf.
 
-### news.js (328 lines)
+### news.js (337 lines)
+- `news·900c1f`: Fighting, and what things are made of
+- `news·f4ed8b`: Weapons swing for real now. The blade is in your hands, your arms and body move with it, and it goes where you aim: at whoever you are facing, or the way you push as you strike. Swords, daggers, axes, maces, mauls, great axes, spears, staves and bare hands each have blows of their own.
+- `news·59f889`: A ring on the ground shows who your next blow will go to. With a foe close by, the view lifts and steps to one side so that he is not hidden behind you. Both can be switched off in the System tab.
+- `news·5a38c3`: On a phone you can pull the red button: pull it to the right and you strike to the right. With a bow, pulling it aims, so one thumb can draw, aim and loose.
+- `news·988eca`: Taps are kept, so a string of taps is a string of blows. Hold for a heavy blow with any weapon. You step in to reach a foe a little too far off, and strike down at small things. A roll gets you out once a blow has landed.
+- `news·6a5246`: Foes fight the same way. You can see each blow coming, and what hits you is the weapon you saw. Giants bring both fists down on you.
+- `news·fd562f`: In first person you see your own arms and what they hold.
+- `news·1e4419`: Weapons sound like what they are, and like what they hit: flesh, bone, mail, wood, stone.
+- `news·aa324e`: Houses, furniture and rooms are made of something now: grain in the wood, courses in the stone, plaster, thatch, tiles, iron and cloth.
 - `news·045732`: The ground, the light and the sky
 - `news·b94b01`: The ground is remade everywhere: grass, trodden earth, beaches, cracked clay, ash, forest floor and cliffs, and the paving of every town. Country roads have cart tracks with grass between them, and moss grows in the joints of old stones.
 - `news·f78437`: Grass stands thick around you and parts at your feet, and gusts run through it in waves. Daisies, poppies, buttercups, bluebells and clover grow in drifts across the fields.
@@ -7355,7 +7367,7 @@ Gd groundHere(vec3 tint){
 - `rules·c21886`: It smells of ${EFFECTS[f].n.toLowerCase()}, and of failure.
 - `rules·de57bd`: Journal updated
 
-### screens.js (117 lines)
+### screens.js (120 lines)
 - `screens·43dfe7`:  · will not open
 - `screens·1e4e2f`: That journey was started before Build 13.4. Magic, skills and levelling have changed, and it will not open. Start a new journey.
 - `screens·cbd51e`: That save would not open.
@@ -7402,8 +7414,11 @@ Gd groundHere(vec3 tint){
 - `screens·9aae8a`: ${Math.round(d.ridden)} paces on a borrowed pony
 - `screens·b0a89b`: ${Object.keys(S.world.found).length} of 19 places found
 - `screens·4055fc`: under your armour
-- `screens·625119`: Fights and spells move as the art chat made them.
-- `screens·c885bc`: Fights and spells use the classic poses.
+- `screens·2055db`: Spells move as the art chat made them.
+- `screens·7b08d9`: Spells use the classic poses.
+- `screens·6bd52d`: The view follows a fight.
+- `screens·df6ca3`: The view stays where you put it.
+- `screens·7f7d65`: A ring shows who you will hit.
 - `screens·17ca46`: Blows leave trails and marks.
 - `screens·c4b700`: No trails or marks.
 - `screens·93c079`: Spells glow.
@@ -8981,6 +8996,10 @@ Gd groundHere(vec3 tint){
 ### townwear.js (2 lines)
 - `townwear·5df57f`: Shirt and waistcoat
 - `townwear·a2db05`: Dress and apron
+
+### trails.js (2 lines)
+- `trails·1bae55` vertexShader: attribute vec2 aT; varying vec2 vT; void main(){ vT = aT; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }
+- `trails·068f72` fragmentShader: precision highp float; uniform vec3 uC; uniform float uK; varying vec2 vT; void main(){ float u = clamp(vT.x, 0., 1.), f = clamp(vT.y, 0., 1.); float body = smoothstep(0., .9, u) * .50 * (.86 + .14 * sin(u * 34.)); float line = smoothstep(.84, .95, u) * (1. - smoothstep(.985, 1., u)); float a = (body * f * f + line * .62 * f) * uK; if (a < .01) discard; gl_FragColor = vec4(mix(uC, vec3(1.), .35 + line * .5), min(a, .9)); }
 
 ### travel.js (18 lines)
 - `travel·799db1`: The Choir Catacombs

@@ -16,6 +16,7 @@ import { REACT_CLIPS } from './react-clips.js';
 import { STAFF_CLIPS } from './staff-clips.js';
 import { BONES, CLIPS } from './clips.js';
 import { foeFor, foeBody, foePose, foeTick, moreHeads } from './foeart.js';
+import { swingPose, unswing, bulk } from './swing.js';
 
 export const SKIN = { human: [0xf4c8a0, 0xe9b388, 0xd89c70, 0xbd7d52, 0x93603e, 0xf8d9bc], varr: [0x9d7652, 0x7f5c3e, 0xb48f66, 0x62492f, 0xc6a880, 0x8a8078, 0xe8e0d0, 0x2e2622, 0xa8552e, 0x5a5e66],
   grael: [0x958f84, 0x7c7870, 0xa8a090, 0x6f7480, 0x34323a, 0xc9a877, 0xe4dfd4, 0x6f8a62, 0x9a4f38, 0x4a6a8a], sallow: [0xbfd0d2, 0xaebecb, 0xcad6cc, 0x8f9aa8, 0xd8d4c4, 0x9fb09a, 0xb4a4c4, 0x6f7f86] };
@@ -307,9 +308,9 @@ export function buildHuman(Lk0, gearIn = {}) { const gear0 = townwear(Lk0, gearI
   // gear in the hands
   const mounts = {};
   B.wR = bone(B.handR, 0, -.035, .01); B.wR.rotation.x = Math.PI * .46; B.wL = bone(B.handL, 0, -.035, .01); B.wL.rotation.x = Math.PI * .46; B.sh = bone(B.foreL, .065, -.12, 0); B.sh.rotation.y = Math.PI / 2;
-  if (gear.weapon) { const bow = gear.weapon.type === 'bow'; mounts.weapon = weaponMesh(gear.weapon, mat); (bow ? B.wL : B.wR).add(mounts.weapon); if (bow) mounts.weapon.rotation.x = -Math.PI * .46; }
+  if (gear.weapon) { const bow = gear.weapon.type === 'bow'; mounts.weapon = weaponMesh(gear.weapon, mat); if (!bow) bulk(mounts.weapon, gear.weapon.type, gear.weapon.twoH); (bow ? B.wL : B.wR).add(mounts.weapon); if (bow) mounts.weapon.rotation.x = -Math.PI * .46; }
   if (gear.shield) { mounts.shield = shieldMesh(gear.shield, mat); B.sh.add(mounts.shield); }
-  if (gear.offhand) { mounts.off = weaponMesh(gear.offhand, mat); B.wL.add(mounts.off); if (gear.offhand.type === 'lantern' || gear.offhand.type === 'torch') mounts.off.rotation.x = -Math.PI * .46; }
+  if (gear.offhand) { mounts.off = weaponMesh(gear.offhand, mat); bulk(mounts.off, gear.offhand.type, gear.offhand.twoH); B.wL.add(mounts.off); if (gear.offhand.type === 'lantern' || gear.offhand.type === 'torch') mounts.off.rotation.x = -Math.PI * .46; }
   if (NB) { root.updateMatrixWorld(true); const objs = NB.names.map(n => NB.bOf(n)), nv = NB.P.length / 3, sg = new THREE.BufferGeometry(), SIa = new Uint16Array(nv * 4), SW = new Float32Array(nv * 4);
     for (let i = 0; i < nv; i++) { SIa[i * 4] = NB.bones[i]; SW[i * 4] = 1; SW[i * 4 + 1] = NB.CW?.[i] || 0; }
     sg.setAttribute('position', new THREE.BufferAttribute(NB.P, 3)); sg.setAttribute('normal', new THREE.BufferAttribute(NB.N, 3)); sg.setAttribute('color', new THREE.BufferAttribute(NB.C, 3)); sg.setAttribute('skinIndex', new THREE.BufferAttribute(SIa, 4)); sg.setAttribute('skinWeight', new THREE.BufferAttribute(SW, 4)); if (NB.index) sg.setIndex(new THREE.BufferAttribute(NB.index, 1));
@@ -444,7 +445,7 @@ function holdLight(m, st) {
   const t = m.phase?.t ?? performance.now() / 1000, sway = Math.min(1, (st.speed || 0) / 4) * .16 * Math.sin(t * 7);
   o.quaternion.copy(LQ).multiply(LR).multiply(LR.setFromEuler(LE.set(kind === 'torch' ? .22 : sway, 0, kind === 'torch' ? -.06 : sway * .4)));
 }
-export function animate(m, dt, st) {
+export function animate(m, dt, st) { unswing(m);
   const B = m.B, p = m.pose, T = {}; p.t += dt;
   const sp = st.speed || 0, run = clamp(sp / 5.2, 0, 1.25), A = sp > .15 ? .32 + run * .62 : 0, robe = m.robed ? .6 : 1;
   p.cyc += dt * (sp > .15 ? 4.4 + sp * 1.35 : 0); const c = p.cyc, s = Math.sin(c), co = Math.cos(c);
@@ -491,7 +492,7 @@ export function animate(m, dt, st) {
   else if (st.work === 'stir' || st.work === 'write') { const k = p.t * 4; T.armR = [-1.1 + Math.sin(k) * .12, 0, -.1 + Math.cos(k) * .12]; T.foreR = [-.8, 0, 0]; T.spine[0] = .12; T.head[0] = .25; }
   if (st.work === 'fiddle') (m.fid || (m.fid = fiddleKit(m))).on(true); else if (m.fid) m.fid.on(false);
   if (st.talk) { const k = Math.sin(p.t * 2.6); T.armR = [-.45 + k * .15, 0, -.25]; T.foreR = [-1.25 + Math.sin(p.t * 3.7) * .25, 0, 0]; T.head[0] += Math.sin(p.t * 3.1) * .04; T.head[2] = Math.sin(p.t * 1.3) * .05; }
-  if (st.block) { if (m.gear.shield) { T.armL = [-1.2, 0, -.25]; T.foreL = [-1.05, 0, 0]; } else { T.armR = [-1.25, 0, .55]; T.foreR = [-1.2, 0, 0]; T.armL = [-1.0, 0, -.3]; T.foreL = [-1.3, 0, 0]; } T.spine[0] += .1; by -= .04; }
+  if (st.block && (m.gear.shield || !st.hold)) { if (m.gear.shield) { T.armL = [-1.2, 0, -.25]; T.foreL = [-1.05, 0, 0]; } else { T.armR = [-1.25, 0, .55]; T.foreR = [-1.2, 0, 0]; T.armL = [-1.0, 0, -.3]; T.foreL = [-1.3, 0, 0]; } T.spine[0] += .1; by -= .04; }
   if (st.push) { T.spine = [.42, 0, 0]; T.head = [-.3, 0, 0]; T.armR = [-1.5, 0, -.18]; T.foreR = [-.35, 0, 0]; T.armL = [-1.5, 0, .18]; T.foreL = [-.35, 0, 0]; by -= .06; }      // both hands on the stone, leaning in
   // an archer stands side on: left shoulder to the mark, bow arm straight out along the line, string hand drawn back to the chin
   // Build 12.3: the bow arm is carried a little wide of the line and the bow canted, top away from the face, so the
@@ -500,7 +501,8 @@ export function animate(m, dt, st) {
   { const w = m.bow && m.mounts?.weapon; if (w && w.parent === B.wL) { const k = st.aim > 0 ? Math.min(1, st.aim * 3) : 0; w.rotation.y = CANT * k; } }
   let rate = 13; if (B.wR) T.wR = [Math.PI * .46, 0, 0];
   const CL = st.act?.c && (CLIPS[st.act.c] || HEAVY_CLIPS[st.act.c] || STAFF_CLIPS[st.act.c] || REACT_CLIPS[st.act.c]);
-  if (CL) { rate = 30; by += clipPose(T, CL, st.act.u, st.act.hk, B.wR && !m.bow, st.act.upper); }      // Build 16.3: the art chat's animation, on the game's timing
+  if (st.fight) rate = 16;      // Build 16.46: a blow is drawn by swing.js, over whatever the legs are doing
+  else if (CL) { rate = 30; by += clipPose(T, CL, st.act.u, st.act.hk, B.wR && !m.bow, st.act.upper); }      // Build 16.3: the art chat's animation, on the game's timing
   else if (st.act && ATTACKS[st.act.name]) { const a = ATTACKS[st.act.name], u = st.act.u; rate = 30;
     for (const b in a) { const ks = a[b], cur = T[b] ? T[b].slice() : [0, 0, 0]; for (let i = 0; i < 3; i++) if (ks[i]) cur[i] = key(u, ks[i]); T[b] = cur; }
     if (st.act.name === 'roll' && (st.act.dir === 'left' || st.act.dir === 'right')) { const k = Math.sin(u * Math.PI), sg = st.act.dir === 'left' ? 1 : -1; by = .45 * k; brz = sg * .55 * k; for (const q of ['legL', 'legR']) T[q] = [-.9 * k, 0, 0]; for (const q of ['shinL', 'shinR']) T[q] = [1.3 * k, 0, 0]; T.armL = [0, 0, 1.1 * k]; T.armR = [0, 0, -1.1 * k]; }
@@ -514,11 +516,11 @@ export function animate(m, dt, st) {
   if (st.look && !st.dead && !st.sleep && !st.act) { const a = clamp(st.look, -1.2, 1.2); T.head = (T.head || Z3).slice(); T.head[1] += a * .68; T.spine = (T.spine || Z3).slice(); T.spine[1] += a * .16; }      // glance at whatever has their attention
   if (m.floaty) by += .25 + Math.sin(p.t * 2) * .08;
   // a long-hafted weapon takes both hands: the left arm follows the right onto the shaft (not while it is sheathed, or a bow)
-  const twoH = m.mounts?.weapon && m.mounts.weapon.parent === B.wR && TWOH[m.gear?.weapon?.type] && !(m.gear.weapon.type==='spear' && (m.gear.shield||m.gear.offhand)) && !st.swim && !st.ride && !st.sleep && !st.sit && !st.dead && !st.work && !st.push && st.act?.name !== 'roll' && st.act?.name !== 'cast' && st.act?.name !== 'castSelf' && st.act?.name !== 'pickup';
+  const twoH = !st.fight && !st.hold && m.mounts?.weapon && m.mounts.weapon.parent === B.wR && TWOH[m.gear?.weapon?.type] && !(m.gear.weapon.type==='spear' && (m.gear.shield||m.gear.offhand)) && !st.swim && !st.ride && !st.sleep && !st.sit && !st.dead && !st.work && !st.push && st.act?.name !== 'roll' && st.act?.name !== 'cast' && st.act?.name !== 'castSelf' && st.act?.name !== 'pickup';
   if (twoH && !st.act) { const a = T.armR || [-.3, 0, 0], f = T.foreR || [-.3, 0, 0]; T.armR = [Math.min(a[0], -.5), a[1], .22]; T.foreR = [Math.min(f[0], -1.05), f[1], f[2]]; T.wR = bigHead(m) ? [Math.PI * .47, 0, -.78] : [Math.PI * .34, 0, -.62]; }      // broad heads: the haft leans out past the ear, not through it
   if (twoH && st.block) { T.armR = [-1.1, 0, .1]; T.foreR = [-1.0, 0, 0]; T.wR = [Math.PI * .2, 0, -1.3]; }      // the shaft held level across the chest
   // Lead with opposite edges on the cut and return cut. Keep thrusts point first.
-  if(B.wR && st.act && T.wR && !st.block){
+  if(B.wR && st.act && T.wR && !st.block && !st.fight){
     const phase=Math.sin(Math.PI*clamp(st.act.u,0,1))**2;
     const type=m.gear.weapon?.type;
     if(type==='sword' && ['slash1','slash2'].includes(st.act.name))
@@ -530,7 +532,7 @@ export function animate(m, dt, st) {
   // ease every bone toward its target
   const k = 1 - Math.exp(-rate * dt);
   // while a clip plays, and until its last pose has faded, whole turns are blended and not their three parts, so a joint always goes the short way
-  p.qT = CL ? .45 : Math.max(0, (p.qT || 0) - dt);
+  p.qT = CL && !st.fight ? .45 : Math.max(0, (p.qT || 0) - dt);
   for (const b in T) { const o = B[b]; if (!o) continue; const t = T[b], r = o.rotation; if (p.qT > 0) o.quaternion.slerp(CQ.setFromEuler(CE.set(t[0], t[1], t[2])), k); else { r.x += (t[0] - r.x) * k; r.y += (t[1] - r.y) * k; r.z += (t[2] - r.z) * k; } }
   // a long-hafted weapon takes both hands. The left hand is put on the shaft a forearm's length above the right, wherever
   // the right hand has taken it: the elbow bend comes from how far away that point is, the shoulder turns to reach it.
@@ -543,6 +545,7 @@ export function animate(m, dt, st) {
   bd.position.y += (by - bd.position.y) * kb; bd.rotation.x += (brx - bd.rotation.x) * kb; bd.rotation.z += (brz - bd.rotation.z) * kb;
   bd.position.z += (bz - bd.position.z) * kb;
   { const sy = st.dead || st.sleep || st.act?.name === 'roll' ? 1 : 1 - (p.land || 0) * .1 + (st.air ? .045 : 0), ks = 1 - Math.exp(-18 * dt); bd.scale.y += (sy - bd.scale.y) * ks; const sx = 1 / Math.sqrt(bd.scale.y); bd.scale.x = bd.scale.z = sx; }      // a squash on landing, a stretch in the air
+  swingPose(m, dt, st);
   { const uc = m.mat.uniforms.uCloth, rp = m.root.position; if (uc) { const C0 = p.cl || (p.cl = { x: rp.x, y: rp.y, z: rp.z, vx: 0, vy: 0, vz: 0 }), id = 1 / Math.max(dt, .001), kc = Math.min(1, dt * 6);      // cloth and hair lag behind the body
       let vx = (rp.x - C0.x) * id, vy = (rp.y - C0.y) * id, vz = (rp.z - C0.z) * id; C0.x = rp.x; C0.y = rp.y; C0.z = rp.z; if (Math.abs(vx) + Math.abs(vy) + Math.abs(vz) > 40) vx = vy = vz = 0; C0.vx += (vx - C0.vx) * kc; C0.vy += (vy - C0.vy) * kc; C0.vz += (vz - C0.vz) * kc;
       const sx = clamp(C0.vx * .022, -.13, .13), sy = clamp(C0.vy * .03, -.12, .08), sz = clamp(C0.vz * .022, -.13, .13); uc.value.set(sx, st.dead || st.sleep ? 0 : sy, sz, st.dead || st.sleep ? 0 : .007 + Math.min(.028, sp * .005)); } }

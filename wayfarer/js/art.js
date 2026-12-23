@@ -19,6 +19,7 @@ import { G, S, X, hash2 } from './core.js';
 import { saltFront } from './saltfronts.js';
 import { SALT } from './saltplaces.js';
 import { toonMat } from './toon.js';
+import { TILE, SURF } from './atlas.js';
 import { BUILDINGS } from './places.js';
 import { flat, landOf, roadDist } from './world.js';
 import { ART_B, ART_G } from './artlist.js';
@@ -26,7 +27,7 @@ import { ART_B, ART_G } from './artlist.js';
 const BASE = new URL('../art/', import.meta.url).href;
 export const artOn = () => S.opts?.art !== false;
 let MAT = null;      // one cel material for all of it: colour per vertex, and alpha marks what glows at night
-const mat = () => MAT || (MAT = toonMat({ fx: 1, band: .12, soft: .03, side: THREE.DoubleSide }));
+const mat = () => MAT || (MAT = toonMat({ arr: 1, fx: 1, band: .12, soft: .03, side: THREE.DoubleSide }));
 const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
 
 // how far each kind reaches, by the Sharpness setting (low, medium, high); phones get the medium step a little shorter
@@ -40,13 +41,38 @@ function file(f) { let e = FILES.get(f); if (!e) FILES.set(f, e = { f, st: 'idle
 function pump() { const max = G.touch ? 2 : 3; if (busy >= max) return;
   const q = [...FILES.values()].filter(e => e.st === 'idle' && e.want < Infinity).sort((a, b) => a.want - b.want);
   for (const e of q.slice(0, max - busy)) { e.st = 'load'; busy++;
-    loader.load(BASE + e.f, g => { busy--; e.tpl = prep(g.scene); e.st = 'ok'; }, undefined, err => { busy--; e.st = 'err'; e.err = String(err?.message || err); (window.wfArtErrors = window.wfArtErrors || []).push(e.f + ': ' + e.err); }); } }
+    loader.load(BASE + e.f, g => { busy--; e.tpl = prep(g.scene, e.f); e.st = 'ok'; }, undefined, err => { busy--; e.st = 'err'; e.err = String(err?.message || err); (window.wfArtErrors = window.wfArtErrors || []).push(e.f + ': ' + e.err); }); } }
 // the cel material in place of the file's, and the glow (vertex alpha) moved where the cel shader looks for it
 // (the cel shader takes a three-part colour, so the fourth part is read off here and the colour cut to three)
-function prep(root) { root.traverse(o => { if (!o.isMesh) return; const g = o.geometry, c = g.getAttribute('color');
+// Build 16.46: what the walls, beams and footings of these buildings are made of. The models carry only a colour for every part; from that
+// colour, and from the way a face looks, this tells limewash from timber and timber from stone, and lays the right surface over it (atlas.js,
+// SURF), with the grain running along the beam. Small, round or painted parts are left as they were made.
+const LIGHTEN = { plaster: .97, timber: 1, stone: .844, hewn: 1, planks: .874, floorwood: .881, thatch: .854 };
+// 1 limewash or mud plaster, 2 timber, 3 masonry, 4 painted: a wooden door or shutter, a painted wall or the tiles of a roof, which depends on how big the face is and how it leans, 5 straw, where it is a roof, 6 painted dark, or dark stone
+function madeOf(r, g, b) { const mx = Math.max(r, g, b), mn = Math.min(r, g, b), v = mx / 255, s = mx ? (mx - mn) / mx : 0; let h = 0; if (mx > mn) { h = mx === r ? (g - b) / (mx - mn) : mx === g ? 2 + (b - r) / (mx - mn) : 4 + (r - g) / (mx - mn); h = (h * 60 + 360) % 360; }
+  if (h > 30 && h < 62 && s > .32 && v > .88) return 0; if (s < .32 && v > .86 || h > 14 && h < 36 && s > .40 && s < .68 && v > .70 || s > .12 && s < .36 && v > .74 && h > 20 && h < 78) return 1; if (s < .235 && v > .28 && v <= .86) return 3; if (h > 34 && h < 56 && s > .4 && v > .42) return 5;
+  if ((h < 38 || h > 352) && s > .30 && s < .88 && v > .16 && v < .62 || h > 14 && h < 40 && s > .5 && v >= .62 && v < .85) return 2; if (h > 74 && h < 136 && s > .3 || v < .08) return 0; return 4; }
+function surface(o, g, rgb, fx, hot) { const pa = g.getAttribute('position'), na = g.getAttribute('normal'), I = g.index?.array; if (!pa || !na || !I) return; const n = pa.count, sx = o.scale.x, sy = o.scale.y, sz = o.scale.z, px = o.position.x, py = o.position.y, pz = o.position.z, A = new Float32Array(n * 3), N = new Float32Array(n * 3), kind = new Uint8Array(n).fill(255), seen = new Map(), vote = new Int8Array(n), uv = new Float32Array(n * 2), big = new Float32Array(n);
+  for (let i = 0; i < n; i++) { A[i * 3] = pa.getX(i) * sx + px; A[i * 3 + 1] = pa.getY(i) * sy + py; A[i * 3 + 2] = pa.getZ(i) * sz + pz; N[i * 3] = na.getX(i); N[i * 3 + 1] = na.getY(i); N[i * 3 + 2] = na.getZ(i); if (fx[i * 3 + 2]) kind[i] = 0; }
+  const join = (i, k) => { kind[i] = kind[i] === 255 || kind[i] === k ? k : 0; };
+  for (let q = 0; q < I.length; q += 3) { const a = I[q], b = I[q + 1], c = I[q + 2], a3 = a * 3, b3 = b * 3, c3 = c * 3; let k = 0, w = 0;
+    if (kind[a] && kind[b] && kind[c] && N[a3] * N[b3] + N[a3 + 1] * N[b3 + 1] + N[a3 + 2] * N[b3 + 2] > .97 && N[a3] * N[c3] + N[a3 + 1] * N[c3 + 1] + N[a3 + 2] * N[c3 + 2] > .97) {
+      const r = (rgb[a3] + rgb[b3] + rgb[c3]) / 3 | 0, e = (rgb[a3 + 1] + rgb[b3 + 1] + rgb[c3 + 1]) / 3 | 0, f = (rgb[a3 + 2] + rgb[b3 + 2] + rgb[c3 + 2]) / 3 | 0, key = r << 16 | e << 8 | f; k = seen.get(key); if (k === undefined) { k = hot && r > 150 && r > f * 1.8 ? 4 : madeOf(r, e, f); if (k === 4 && Math.max(r, e, f) < 118) k = 6; seen.set(key, k); }
+      if (k) { const ux = A[b3] - A[a3], uy = A[b3 + 1] - A[a3 + 1], uz = A[b3 + 2] - A[a3 + 2], vx = A[c3] - A[b3], vy = A[c3 + 1] - A[b3 + 1], vz = A[c3 + 2] - A[b3 + 2], wx = A[a3] - A[c3], wy = A[a3 + 1] - A[c3 + 1], wz = A[a3 + 2] - A[c3 + 2], u = Math.hypot(ux, uy, uz), v = Math.hypot(vx, vy, vz), x = Math.hypot(wx, wy, wz), lo = Math.min(u, v, x), hi = Math.max(u, v, x), T = lo * (u + v + x - lo - hi) / 2; if (T < (k === 1 || k === 3 ? .05 : .004)) k = 0;
+        else { if (T > big[a]) big[a] = T; if (T > big[b]) big[b] = T; if (T > big[c]) big[c] = T; if (k !== 1 && k !== 3) { const m = u !== lo && u !== hi ? 0 : v !== lo && v !== hi ? 1 : 2, ex = m ? m === 1 ? vx : wx : ux, ey = m ? m === 1 ? vy : wy : uy, ez = m ? m === 1 ? vz : wz : uz; if (Math.abs(N[a3 + 1]) > .72) w = Math.abs(ex) > Math.abs(ez) ? 1 : -1; else { const l = Math.hypot(N[a3], N[a3 + 2]) || 1; w = Math.abs(ex * N[a3 + 2] - ez * N[a3]) / l > Math.abs(ey) ? 1 : -1; } } } } }
+    join(a, k); join(b, k); join(c, k); if (w) { if (Math.abs(vote[a]) < 9) vote[a] += w; if (Math.abs(vote[b]) < 9) vote[b] += w; if (Math.abs(vote[c]) < 9) vote[c] += w; } }
+  for (let go = true, t = 0; go && t < 60; t++) { go = false; for (let q = 0; q < I.length; q += 3) { const a = I[q], b = I[q + 1], c = I[q + 2]; if ((kind[a] || kind[b] || kind[c]) && !(kind[a] && kind[b] && kind[c])) { kind[a] = kind[b] = kind[c] = 0; go = true; } } }      // a face is covered whole or not at all
+  const which = new Uint8Array(n), even = F => { for (let go = true, t = 0; go && t < 60; t++) { go = false; for (let q = 0; q < I.length; q += 3) { const a = I[q], b = I[q + 1], c = I[q + 2]; if (!kind[a]) continue; const m = Math.max(F[a], F[b], F[c]); if (F[a] !== m || F[b] !== m || F[c] !== m) { F[a] = F[b] = F[c] = m; go = true; } } } }; even(big);
+  for (let i = 0; i < n; i++) { const k = kind[i]; if (!k || k === 255) continue; const ny = Math.abs(N[i * 3 + 1]), slope = ny > .25 && ny < .96; const w = k === 1 ? 'plaster' : k === 3 ? 'stone' : k === 5 && slope ? 'thatch' : (k === 4 || k === 6) && slope ? 'hewn' : big[i] <= (k === 2 ? 3 : 1.5) ? 'timber' : k === 2 ? ny > .72 ? 'floorwood' : 'planks' : ny > .3 ? '' : k === 6 || hot ? 'hewn' : 'plaster'; which[i] = w ? TILE[w] : 0; } even(which);
+  for (let i = 0; i < n; i++) { const t = which[i]; if (!t) continue; const i3 = i * 3, ny = Math.abs(N[i3 + 1]), k = SURF[t], l = Math.hypot(N[i3], N[i3 + 2]) || 1; let u, v; if (k === 'thatch' || k === 'hewn') { u = l < .2 ? A[i3] : (A[i3] * N[i3 + 2] - A[i3 + 2] * N[i3]) / l; v = l < .2 ? A[i3 + 2] : A[i3 + 1] / l; } else if (ny > .72) { u = A[i3]; v = A[i3 + 2]; } else { u = (A[i3] * N[i3 + 2] - A[i3 + 2] * N[i3]) / l; v = A[i3 + 1]; }
+    const m = k === 'timber' ? .83 : k === 'hewn' ? .7 : k === 'planks' || k === 'floorwood' || k === 'thatch' ? .5 : .4, G = 1 / LIGHTEN[k], turn = k === 'timber' && vote[i] > 0; fx[i3] = t; uv[i * 2] = (turn ? v : u) * m; uv[i * 2 + 1] = (turn ? u : v) * m; for (let c = 0; c < 3; c++) rgb[i3 + c] = Math.min(255, rgb[i3 + c] * G); }
+  g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); }
+const cost = { n: 0, ms: 0 };
+function prep(root, name = '') { const hot = /crag|lastember|deepforge/.test(name);      // where orange is ember glass and not new wood
+  root.traverse(o => { if (!o.isMesh) return; const g = o.geometry, c = g.getAttribute('color');
     if (c && c.itemSize === 4) { const n = c.count, fx = new Float32Array(n * 3), rgb = new Uint8Array(n * 3);
       for (let i = 0; i < n; i++) { fx[i * 3] = -1; fx[i * 3 + 2] = c.getW(i) > .5 ? 1 : 0; rgb[i * 3] = Math.round(c.getX(i) * 255); rgb[i * 3 + 1] = Math.round(c.getY(i) * 255); rgb[i * 3 + 2] = Math.round(c.getZ(i) * 255); }
-      g.userData.c0 = rgb.slice(); g.setAttribute('color', new THREE.BufferAttribute(rgb, 3, true)); g.setAttribute('aFx', new THREE.BufferAttribute(fx, 3)); toneGeo(g); TONED.add(g); }
+      if (S.opts?.plainArt !== true) { const t0 = performance.now(); surface(o, g, rgb, fx, hot); cost.n++; cost.ms += performance.now() - t0; } g.userData.c0 = rgb.slice(); g.setAttribute('color', new THREE.BufferAttribute(rgb, 3, true)); g.setAttribute('aFx', new THREE.BufferAttribute(fx, 3)); toneGeo(g); TONED.add(g); }
     o.material = mat(); o.castShadow = o.receiveShadow = false; o.matrixAutoUpdate = false; o.updateMatrix(); });
   root.matrixAutoUpdate = false; root.updateMatrix(); return root; }
 // Build 15.8: the art colour slider. The bake turned the art's linear colours into the sRGB the game draws with
@@ -254,7 +280,7 @@ function farTrades(c) { const L = c.far, g = ART_G.find(x => x.k === 'far' && x.
     if (!done) SKIPPED.push('far ' + L.zone + ' ' + it.n); k++; } }
 
 X.artSync = () => { tA = 0; for (const s of SLOTS) if (s.col) s.col.off = !artOn(); tick(0); };
-X.artTest = { SLOTS, FILES, REACH, SKIPPED, PLACED, tris, decide, artOn,
+X.artTest = { cost, SLOTS, FILES, REACH, SKIPPED, PLACED, tris, decide, artOn,
   shown: () => [...SLOTS].filter(s => s.cur).map(s => [s.key, s.cur]),
   stats: () => { let t = 0, n = 0; for (const s of SLOTS) if (s.inst) { t += tris(s.inst); n++; } return { shown: n, tris: Math.round(t), files: [...FILES.values()].filter(e => e.st === 'ok').length, loading: busy, errs: (window.wfArtErrors || []).slice(0, 5) }; } };
 
@@ -328,8 +354,8 @@ function syncInterior() {
     c.roomPending=true;
     const [file, cx, cz, side, front, back] = interiors[c.id];
     loadRoom(loader,c,file).then(g => {
-      const room = prep(g.scene);
-      const inner=toonMat({fx:1,band:.12,soft:.03,lit:.55,side:THREE.DoubleSide});
+      const room = prep(g.scene, file);
+      const inner=toonMat({arr:1,fx:1,band:.12,soft:.03,lit:.55,side:THREE.DoubleSide});
       // Cut away the wall between the high follow camera and the player.
       inner.fragmentShader=inner.fragmentShader.replace('void main(){',`void main(){
         if (vW.y>.025 && ((cameraPosition.z>${cz.toFixed(2)} && vW.z>${front.toFixed(2)}) ||

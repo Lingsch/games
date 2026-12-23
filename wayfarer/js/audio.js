@@ -20,6 +20,16 @@ const SFX = {
   anvil: () => { tone(1500, .18, 'triangle', .14, 1300); noise(.05, 3500, 2, .2); }, craft: () => { tone(500, .1, 'triangle', .1); tone(750, .14, 'triangle', .1, null, .09); }, die: () => { tone(300, .5, 'sawtooth', .12, 60); }, poof: () => noise(.3, 700, .5, .22, 150, 'lowpass'),
   alarm: () => { tone(700, .12, 'square', .08); tone(930, .16, 'square', .08, null, .12); }, growl: () => tone(90, .3, 'sawtooth', .14, 60), bell: () => { tone(660, 1.4, 'sine', .12); tone(1320, 1.0, 'sine', .05); }, sing: () => tone([196, 220, 247, 262][(Math.random() * 4) | 0], .9, 'sine', .04),
 };
+// Build 16.46: a maul does not sound like a dagger, going through the air or landing; nor does bone sound like mail
+const AIR = { dagger: [.09, 1250, 1.6, .13, 3600], fist: [.09, 520, 1.1, .12, 1300], sword: [.16, 720, 1.3, .20, 2700], axe: [.19, 500, 1.1, .22, 1800], mace: [.2, 430, 1.0, .22, 1500], hammer: [.3, 250, .9, .30, 1050], great: [.28, 300, 1.0, .30, 1350], spear: [.12, 950, 2.0, .16, 2300], staff: [.17, 620, 1.7, .18, 1700] };
+X.swingSound = (type, big) => { if (S.opts?.mute) return; try { const a = AIR[type] || AIR.sword, k = .92 + Math.random() * .16; noise(a[0] * (big ? 1.25 : 1), a[1] * k, a[2], a[3] * (big ? 1.25 : 1), a[4] * k); if (big) noise(a[0] * 1.5, a[1] * .45, .8, .12, a[4] * .4); } catch (e) { /* no sound is fine */ } };
+const LANDS = {
+  flesh: k => { noise(.1, 950 * k, .8, .32, 210, 'lowpass'); tone(158 * k, .13, 'triangle', .25, 56); },
+  bone: k => { noise(.05, 2500 * k, 3.5, .26, 1300); tone(430 * k, .05, 'square', .06, 300); tone(610 * k, .04, 'square', .045, 420, .045); tone(150, .1, 'triangle', .2, 60); },
+  metal: k => { tone(1180 * k, .2, 'square', .045, 940); tone(1790 * k, .14, 'sine', .06, 1650); noise(.07, 3200, 2.4, .17); tone(140, .1, 'triangle', .2, 60); },
+  wood: k => { tone(236 * k, .08, 'triangle', .3, 140); noise(.06, 1300 * k, 2, .24, 600); tone(410 * k, .04, 'square', .04, 260, .03); },
+  stone: k => { tone(96 * k, .12, 'triangle', .32, 52); noise(.09, 700 * k, 1.4, .3, 260); noise(.05, 2600, 3, .1, 1800, 'bandpass', .05); } };
+X.hitSound = (stuff, big, edge) => { if (S.opts?.mute) return; try { (LANDS[stuff] || LANDS.flesh)(.92 + Math.random() * .16); if (edge) noise(.07, 4600, 1.6, .09, 2300); if (big) { tone(76, .24, 'sine', .42, 36); noise(.18, 280, .8, .26, 85, 'lowpass'); } } catch (e) { /* no sound is fine */ } };
 // the player's fiddle: a sawtooth for the bow and a triangle for the body; a scrape for a missed note, a squeak for a wrong one
 X.fidNote = (f, d = .3) => { if (S.opts?.mute) return; try { tone(f, d, 'sawtooth', .03); tone(f, d, 'triangle', .06); tone(f * 2, d * .6, 'sine', .015); } catch (e) { /* no sound is fine */ } };
 X.fidScrape = () => { if (S.opts?.mute) return; try { noise(.16, 700, 1.4, .035, 420, 'bandpass'); } catch (e) { /* no sound is fine */ } };

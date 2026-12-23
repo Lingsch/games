@@ -9,6 +9,7 @@ import { SPELLS } from './data.js';
 import { gearGeometry, loadPieces } from './gearart.js';
 import { toonMat } from './toon.js';
 import { FXMAP } from './artfx.js';
+import { cutLine } from './swing.js';
 
 // main, light, dark
 const PAL = { alter: [0x2fb8a4, 0xd0fff2, 0x0f5a5a], conj: [0x9a5ae8, 0xf2dcff, 0x4a1f7a], druid: [0x5cb83a, 0xdcf48a, 0x2f5a24], necro: [0x7a62a8, 0xc8f0a0, 0x1c1a24], lamp: [0xffc23c, 0xfff6d0, 0xb87a1a], illusion: [0xe05ad8, 0xffdcff, 0x5a1f6a], myst: [0x5a6cf4, 0xdce4ff, 0x1a1c5a], binding: [0x86a4dc, 0xf0f6ff, 0x3a4658],
@@ -157,9 +158,12 @@ function unlock(k) { return { me: [one('key', { c: k > 2 ? 'gold' : 'binding', x
 // Where a weapon lands: drawn at the height of the blow, facing whoever struck it. A cut, a heavy or a blunt hit, one from hiding,
 // one stopped by a shield, a guard broken, a parry, and a hammer on the ground each look like themselves from behind the player.
 const cross = (c, s, t = .15) => one('star8', { c, y: 0, s, t0: 0, t1: t, i: .035, o: .09, face: 1, roll: 5 }), wave = (c, r, o = {}) => pulse(1, { c, y: 0, rx: Math.PI / 2, r, life: .24, see: .6, ...o }), bits = (m, n, c, o = {}) => outs(m, n, { c, y: 0, life: .36, v: 2.6, up: 1.5, g: 7, s: .5, ...o });
+// the line the edge took through him, along the way it was really going (Build 16.46; it used to be a crescent that turned any way it liked)
+const slit = (c, len, w, t = .17, o = {}) => [pc('star8', { c, t0: 0, t1: t, see: .95 }, (u, q) => { const k = cl(u / t), g = 1 - (1 - k) ** 3; q.x = (g - .5) * len * .22; q.face = 1; q.rz = o.rz || 0; q.s = .06; q.sx = len * (.35 + .65 * g); q.sy = w * (1 - k * k); q.o = .95 * (1 - k ** 4); })];
 const BLOW = {
-  cut: () => ({ me: [one('slash', { c: 'white', see: .9, y: -.36, s: 1.25, rz: .75, t0: 0, t1: .17, i: .03, o: .1, face: 1, roll: -9 }), bits('spark', 4, 'lamp', { s: .38 })] }),
-  heavy: () => ({ me: [one('slash', { c: 'white', see: .95, y: -.52, s: 1.8, rz: .8, t0: 0, t1: .21, i: .03, o: .12, face: 1, roll: -7.5 }), cross('lamp', 1.9, .17), wave('white', .9), bits('spark', 7, 'fire', { v: 3.4, s: .5 })] }),
+  cut: () => ({ me: [slit('white', 1.5, .20), slit('lamp', 1.1, .34, .11), bits('spark', 5, 'lamp', { s: .38 })] }),
+  stab: () => ({ me: [cross('white', 1.15, .13), wave('lamp', .42), bits('spark', 5, 'lamp', { s: .38 })] }),
+  heavy: () => ({ me: [slit('white', 2.2, .30, .21), slit('lamp', 1.7, .5, .14), cross('lamp', 1.7, .17), wave('white', .9), bits('spark', 7, 'fire', { v: 3.4, s: .5 })] }),
   blunt: () => ({ me: [cross('white', 1.3), wave('white', .62), bits('puff', 6, 'white', { see: .6, s: .42, v: 2, up: .5, g: 1, life: .32 })] }),
   crit: () => ({ me: [cross('rage', 2.7, .24), cross('white', 1.5, .18), wave('rage', 1.1), wave('rage', .7, { t0: .06 }), bits('spark', 9, 'rage', { v: 3.6, s: .55 }), flash({ c: 'rage', y: 0, t0: 0, life: .22, s: 1.8 })] }),
   guard: () => ({ me: [cross('white', 1.0, .13), wave('iron', .6, { solid: 0, see: .8 }), bits('spark', 8, 'fire', { v: 3, up: 1.9, s: .42 })] }),
@@ -222,8 +226,8 @@ X.boltFly = (mesh, dt) => { const b = mesh.userData.whirl; if (b) b.rotation.z +
 X.boltHit = (mesh, x, y, z) => { mesh.userData.end?.(); if (on()) start(mesh.userData.spell, 'hit', { x, y: y - 1, z, yaw: 0, h: 1.7 }, { fixed: 1 }); };
 const tickWas = X.fxTick; X.fxTick = dt => { tickWas?.(dt); spellTick(dt); };
 // kind, whoever struck, whoever was struck (or the ground), and for the ground how wide
-X.impact = (kind, src, at, wide = 0) => { if (!BLOW[kind] || !on() || !at || S.opts?.fxHits === false) return; const p = G.player; if (p && Math.hypot(at.x - p.x, at.z - p.z) > 26) return; const yaw = src ? Math.atan2(src.x - at.x, src.z - at.z) : 0, h = at.h || 1.7;
+X.impact = (kind, src, at, wide = 0) => { if (!BLOW[kind] || !on() || !at || S.opts?.fxHits === false) return; const p = G.player; if (p && Math.hypot(at.x - p.x, at.z - p.z) > 26) return; const yaw = src ? Math.atan2(src.x - at.x, src.z - at.z) : 0, h = at.h || 1.7, along = kind === 'cut' || kind === 'heavy' ? cutLine(src) : null; if (kind === 'cut' && along === null && src?.act?.swing) kind = 'stab';
   if (kind === 'slam') return void start('~slam', 'me', { x: at.x, y: (at.y || 0) + 1.15, z: at.z, h: 1.7 }, { fixed: 1, k: wide || 2.4, yaw: Math.random() * 6 });
   const eye = at === p && S.opts?.fp, r = (at.r || .4) + (eye ? .75 : .12);      // through your own eyes a mark on you is small, and a little way off
-  start('~' + kind, 'me', { x: at.x + Math.sin(yaw) * r, y: (at.y || 0) + h * (eye ? .5 : .62), z: at.z + Math.cos(yaw) * r, h: 1.7 }, { fixed: 1, k: eye ? .34 : Math.max(.8, Math.min(1.7, h / 1.7)), yaw, roll: kind === 'cut' || kind === 'heavy' ? (Math.random() - .5) * 2.2 : 0 }); };
+  start('~' + kind, 'me', { x: at.x + Math.sin(yaw) * r, y: (at.y || 0) + h * (eye ? .5 : h < 1.9 ? .74 : .62), z: at.z + Math.cos(yaw) * r, h: 1.7 }, { fixed: 1, k: eye ? .34 : Math.max(.8, Math.min(1.7, h / 1.7)), yaw, roll: along === null ? 0 : along + (Math.random() - .5) * .24 }); };
 X.spellArtTest = { BLOW, BY, IDS, PAL, live, start, stop, compile, load, tick1, spellTick, isReady: () => ready, artOf };

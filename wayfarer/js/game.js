@@ -23,7 +23,7 @@ import * as C from './combat.js';
 let shadowGeo, shadowMat, eid = 0, camD = 5.6; const camT = new THREE.Vector3();
 export function initWorld(canvas) {
   const r = G.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); r.outputColorSpace = THREE.LinearSRGBColorSpace;
-  G.scene = new THREE.Scene(); G.cam = new THREE.PerspectiveCamera(52, 1, .2, 1500); initMaterials(buildSurfaceSet()); G.fx = new Particles(fxSheet()); G.scene.add(G.fx.mesh);
+  G.scene = new THREE.Scene(); G.cam = new THREE.PerspectiveCamera(52, 1, .2, 1500); initMaterials(buildSurfaceSet(G.touch)); G.fx = new Particles(fxSheet()); G.scene.add(G.fx.mesh);
   shadowGeo = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2); shadowMat = new THREE.MeshBasicMaterial({ map: blobTex(), transparent: true, depthWrite: false, fog: false }); X.blob = v => { shadowMat.opacity = v; };
   const vale = buildVale(G.scene); buildPlaces(vale); finishVale(vale, G.scene); G.cells.vale = vale; resize();
 }
@@ -163,6 +163,7 @@ function updatePlayer(dt) {
   if (p.ride) spd = (I.sprint && mag > .5 ? (p.ride.def?.gallop || 10.4) : (p.ride.def?.trot || 6)) * Math.max(.3, mag) * (X.rideK?.() ?? 1);      // his legs, not yours: your load and your wind do not come into it
   if (held || G.fishing || p.boat) spd = 0; if (p.act?.roll) { spd = 7.2; } if (p.float && !p.grounded && !p.swim) spd = (4.5 + ath * .012) * Math.max(.3, mag) * (p.float === 2 ? (I.sprint ? 2.6 : 1.9) : .8);      // Build 13.3: levitating drifts; flying is quick
   const tx = p.act?.roll ? Math.sin(p.yaw + (p.act.off || 0)) * spd : dx * spd, tz = p.act?.roll ? Math.cos(p.yaw + (p.act.off || 0)) * spd : dz * spd, k = p.grounded || p.swim || p.float ? 14 : 3; if (!p.glide) { p.vx = damp(p.vx, tx, k, dt); p.vz = damp(p.vz, tz, k, dt); }
+  if (mag > .2) G.lookT = 0;      // (which way he last chose to face: combat.js aimYaw)
   if (mag > .05 && !held && !p.act?.swing && !p.act?.roll && !p.aim && !(G.lockOn && (p.blocking || G.combatT > 0))) p.yaw += angDiff(p.yaw, Math.atan2(dx, dz)) * Math.min(1, dt * (p.ride ? 5 : p.glide ? 2.2 : 13));
   else if (G.lockOn && !G.lockOn.dead && !p.act?.roll && (p.blocking || G.combatT > 0)) p.yaw += angDiff(p.yaw, Math.atan2(G.lockOn.x - p.x, G.lockOn.z - p.z)) * Math.min(1, dt * 10);
   if (p.glide) { const s = 7.6 * (1 + .25 * Math.cos(angDiff(p.yaw, WIND.yaw))); p.vx = damp(p.vx, Math.sin(p.yaw) * s, 2.5, dt); p.vz = damp(p.vz, Math.cos(p.yaw) * s, 2.5, dt); }      // a glider goes where you face, better with the wind
@@ -576,6 +577,7 @@ export function refreshPlants() { for (const ch of chunks) if (ch.built) for (co
 import { usesGiltGuard } from './gilt-guard.js';
 import { reactNow } from './react.js';
 import { trail, trailTidy } from './trails.js';
+import { strokeOf } from './swing.js';
 
 // ---------- one frame ----------
 // how far a head would have to turn to face something close by (0 if it is behind, or too far to care about)
@@ -593,6 +595,8 @@ function animEnt(e, dt) {
   st.hurtA = e.hurtA || 0; const rx = S.opts?.newAnim === false ? null : reactNow(e, dt);
   if (rx && !st.act) st.act = { name: 'react', u: rx.u, c: rx.c, hk: null, h: null, k: 1, upper: e.an.speed > .6 };
   else if (e.follow) { const f = e.follow; f.t += dt; if (f.t >= f.dur || e.aim > 0 || (e.act && e.act.name !== 'loose') || e.dead || S.opts?.newAnim === false) e.follow = null; else st.act = { name: 'loose', u: f.t / f.dur, c: f.c, hk: null, h: null, k: 1, upper: e.an.speed > .3 }; }      // the arrow is long gone; the archer is still coming down from it
+  // Build 16.46: a blow, or the way he carries or holds what is in his hand (swing.js)
+  { const busyBody = st.swim || st.ride || st.sit || st.sleep || st.dead || st.work || st.push || st.glide || e.barrel; st.fight = busyBody || m.kind !== 'human' ? null : strokeOf(e, st.fightO || (st.fightO = {})); st.hold = busyBody || m.kind !== 'human' || (st.act && !st.fight) || (st.talk && e !== p) ? null : st.block ? (e === p && S.opts?.fp ? 'e' : 'b') : e === p && S.opts?.fp ? (m.mounts?.weapon || G.combatT > 0 || p.readyT > 0 ? 'f' : 'c') : (e === p ? G.combatT > 0 || p.readyT > 0 : e.ai.tgt && !e.yielded) ? 'r' : 'c'; st.back = e === p && S.opts?.fp ? 'f' : 'r'; }
   st.giltGuard = e !== p && !rx && usesGiltGuard(e, S.opts?.newAnim !== false);
   if (e === p && m.creation) {
     const mount = p.ride?.model;
@@ -601,16 +605,16 @@ function animEnt(e, dt) {
   }
   if (m.kind === 'human') animate(m, dt, st); else { animateBeast(m, dt, st); const dz = e.dz = (e.dz || 0) + ((e.stun > 0 && !e.dead && !(e.frozenT > 0) ? Math.min(1, e.stun * 2) : 0) - (e.dz || 0)) * Math.min(1, dt * 9); if (dz > .002) { m.root.rotation.z = Math.sin(G.time * 5.3 + e.x) * .085 * dz; m.root.rotation.x = (.05 + Math.sin(G.time * 3.7 + e.z) * .05) * dz; } else if (m.root.rotation.z || m.root.rotation.x) m.root.rotation.z = m.root.rotation.x = 0; }      // a dazed beast sways on its feet
   m.root.position.set(e.x, e.y + (e.fly ? 2.4 : 0), e.z); m.root.rotation.y = e.yaw; if (e.act || e.trl) { trail(e, dt); e.trl = !!e.act || X.trailTest.live.has(e); }
-  if (e.flashT > 0) { e.flashT -= dt; flash(m, e.flashT > 0 ? .75 : 0); } e.hurt = Math.max(0, e.hurt - dt * 3.5);
+  if (e.flashT > 0) { e.flashT -= dt; flash(m, e.flashT > 0 ? .5 : 0); } e.hurt = Math.max(0, e.hurt - dt * 3.5);
   const gy = e === p && (p.swim || p.boat) ? -50 : G.cell.hgt(e.x, e.z); e.shadow.position.set(e.x, gy + .06, e.z); const s = (e.r || .4) * 3.1 * (e.dead ? 1.4 : 1); e.shadow.scale.set(s, 1, s);
 }
 function updateCamera(dt) {
-  const p = G.player, I = G.input, c = G.cell, cam = G.cam; const ls = [.6, 1, 1.5][S.opts?.look ?? 1]; G.camYaw -= I.camDX * .0055 * ls; G.camPitch = clamp(G.camPitch + I.camDY * .0042 * ls * (S.opts?.invY ? -1 : 1), X.fpPitch?.() ? -1.35 : c.dungeon ? .3 : -.3, X.fpPitch?.() ? 1.35 : 1.3); I.camDX = I.camDY = 0; G.camDist = clamp(G.camDist * (1 + I.zoom * .12), 2.2, c.outdoor ? 12 : 15); I.zoom = 0;
+  const p = G.player, I = G.input, c = G.cell, cam = G.cam; const ls = [.6, 1, 1.5][S.opts?.look ?? 1]; G.camYaw -= I.camDX * .0055 * ls; G.lookT = (G.lookT || 0) + Math.abs(I.camDX) * .0055 * ls; G.camPitch = clamp(G.camPitch + I.camDY * .0042 * ls * (S.opts?.invY ? -1 : 1), X.fpPitch?.() ? -1.35 : c.dungeon ? .3 : -.3, X.fpPitch?.() ? 1.35 : 1.3); I.camDX = I.camDY = 0; G.camDist = clamp(G.camDist * (1 + I.zoom * .12), 2.2, c.outdoor ? 12 : 15); I.zoom = 0;
   X.bowFrame?.(dt); if (X.camMode?.(dt, cam)) { U.uCamPos.value.copy(cam.position); U.uSee.value.set(cam.position.x, cam.position.y, cam.position.z, 0); X.cutCam?.(cam); return; }
-  const ak = X.aimK?.(dt) || 0;
-  const t = G.lockOn; if (t) { if (t.dead || t.gone || dist(t, p) > 34) G.lockOn = null; else G.camYaw += angDiff(G.camYaw, Math.atan2(p.x - t.x, p.z - t.z)) * (1 - Math.exp(-4.5 * dt)); }
-  const ca = X.camAt?.(); if (ca) { camT.x = damp(camT.x, ca.x, 9, dt); camT.z = damp(camT.z, ca.z, 9, dt); camT.y = damp(camT.y, ca.y, 9, dt); } else { camT.x = damp(camT.x, p.x, 16, dt); camT.z = damp(camT.z, p.z, 16, dt); camT.y = damp(camT.y, p.y + (p.sneak ? 1.2 : 1.55) * p.model.L.h + (p.swim ? .5 : p.ride ? .45 : p.glide ? .45 : 0), 10, dt); }
-  const cp = Math.cos(G.camPitch), dx = Math.sin(G.camYaw) * cp, dy = Math.sin(G.camPitch), dz = Math.cos(G.camYaw) * cp; let d = G.camDist + (4.1 - G.camDist) * ak;      // Build 12.3: further back while aiming, so the archer and the bow both read
+  const ak = X.aimK?.(dt) || 0, fk = X.fightView?.(dt) || 0, [fvx, fvz] = X.fightAt?.() || [0, 0];      // a foe close ahead: the view lifts, and looks between the two of you (melee.js)
+  const t = G.lockOn; if (t) { if (t.dead || t.gone || dist(t, p) > 34) G.lockOn = null; else G.camYaw += angDiff(G.camYaw, Math.atan2(p.x - t.x, p.z - t.z) + (X.fightSide?.(t) || 0)) * (1 - Math.exp(-4.5 * dt)); }
+  const ca = X.camAt?.(); if (ca) { camT.x = damp(camT.x, ca.x, 9, dt); camT.z = damp(camT.z, ca.z, 9, dt); camT.y = damp(camT.y, ca.y, 9, dt); } else { camT.x = damp(camT.x, p.x + fvx, 16, dt); camT.z = damp(camT.z, p.z + fvz, 16, dt); camT.y = damp(camT.y, p.y - fk * .25 + (p.sneak ? 1.2 : 1.55) * p.model.L.h + (p.swim ? .5 : p.ride ? .45 : p.glide ? .45 : 0), 10, dt); }
+  const pit = G.camPitch + Math.max(0, (X.fightPitch?.() ?? .54) - G.camPitch) * fk, cp = Math.cos(pit), dx = Math.sin(G.camYaw) * cp, dy = Math.sin(pit), dz = Math.cos(G.camYaw) * cp; let d = G.camDist + (4.1 - G.camDist) * ak;      // Build 12.3: further back while aiming, so the archer and the bow both read
   let lift = 0;       // outdoors a wall behind you pulls the view in, and lifts it so your own head is not all you see; underground the view stays high, over the walls
   if (c.outdoor || c.far || c.makers) { for (let s = 1.7; s < d; s += .5) if (c.col.blocked(camT.x, camT.z, camT.x + dx * s, camT.z + dz * s)) { d = Math.max(1.5, s - .9); break; } camD = d < camD ? d : damp(camD, d, 5, dt); d = camD; if (d < 2.8) lift = (2.8 - d) * .65 * (1 - ak); }
   const sx = Math.cos(G.camYaw) * 1.3 * ak, sz = -Math.sin(G.camYaw) * 1.3 * ak; let cx = camT.x + dx * d + sx, cy = camT.y + dy * d + lift + .3 * ak, cz = camT.z + dz * d + sz; if (c.outdoor) { const gy = c.hgt(cx, cz) + .45; if (cy < gy) cy = gy; if (c.water != null && cy < c.water + .3) cy = c.water + .3; }

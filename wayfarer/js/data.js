@@ -78,7 +78,7 @@ export const EFFECTS = {
 
 // ---------- items ----------
 export const ITEMS = {};
-const I = (id, o) => { ITEMS[id] = { id, wt: 1, val: 1, ...o }; };
+const I = (id, o) => { if (o.twoH && o.look) o.look = { ...o.look, twoH: 1 }; ITEMS[id] = { id, wt: 1, val: 1, ...o }; };
 export const MATS = {
   rusty: { n: 'Rusty', m: .7, v: .3, col: 0x8a6a52 }, iron: { n: 'Iron', m: 1, v: 1, col: 0xaab3bc }, steel: { n: 'Steel', m: 1.3, v: 2.6, col: 0xd8e0e8, need: 25 },
   silver: { n: 'Silver', m: 1.15, v: 4, col: 0xf0f4fa, silver: 1, need: 50 }, bark: { n: 'Ironbark', m: 1.2, v: 3, w: .65, col: 0x9a7240, trim: 0x6aa84a },

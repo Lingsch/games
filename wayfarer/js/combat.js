@@ -78,8 +78,8 @@ export function damage(src, tgt, amt, o = {}) {
   if (src === p && tgt !== p && o.melee && !o.power && !o.sneak && !o.stagger && el === 'phys' && (tgt.def?.hp || 0) >= 140 && !tgt.def?.named && !(tgt.stun > 0)) { amt *= .55; X.toast?.('Thick hide. Stagger it with a finisher or a held blow, then hit it.', '', 'hidetip'); }
   amt = X.elemHit?.(src, tgt, amt, el, o) ?? amt;
   amt = Math.max(0, amt); if (src?.brawl && tgt === p) amt = Math.min(amt, Math.max(0, p.hp - 1)); if (tgt.brawl && src === p) amt = Math.min(amt, Math.max(0, tgt.hp - 1)); if (tgt.dog && tgt.hp - amt < 1) { X.dogBolt?.(tgt); return 0; }      // Muddle does not die; he goes home
-  tgt.hp -= amt; if (tgt === p && amt > 0) G.shake = Math.max(G.shake || 0, Math.min(1, .3 + amt / R.maxHp() * 3)); tgt.hurt = Math.min(1, .5 + amt / tgt.hpMax * 2); tgt.flashT = .12; if (tgt.ai) tgt.ai.alertT = 8;
-  if (amt > 0 && !o.dot) { V.hit(tgt.x, tgt.y + (tgt.h || 1.6) * .6, tgt.z, el === 'fire' ? [1, .6, .2] : el === 'frost' ? [.7, .9, 1] : el === 'shadow' ? [.75, .5, 1] : el === 'holy' ? [1, 1, .7] : [1, .95, .6]); X.sfx?.(tgt === p ? 'hurt' : 'hit'); }
+  tgt.hp -= amt; if (tgt === p && amt > 0) G.shake = Math.max(G.shake || 0, Math.min(1, .3 + amt / R.maxHp() * 3)); tgt.hurt = Math.min(1, .5 + amt / tgt.hpMax * 2); tgt.flashT = .09; if (tgt.ai) tgt.ai.alertT = 8;
+  if (amt > 0 && !o.dot) { V.hit(tgt.x, tgt.y + (tgt.h || 1.6) * .6, tgt.z, el === 'fire' ? [1, .6, .2] : el === 'frost' ? [.7, .9, 1] : el === 'shadow' ? [.75, .5, 1] : el === 'holy' ? [1, 1, .7] : [1, .95, .6]); if (tgt === p) { X.sfx?.('hurt'); if (o.melee) X.hitSound?.(stuffOf(p), o.heavy); } else if (o.melee) X.hitSound?.(stuffOf(tgt), o.power || o.big, o.edge); else X.sfx?.('hit'); }
   if (o.fx) for (const f of o.fx) { if (f[0] === 'calm' || f[0] === 'fear' || f[0] === 'hold' || f[0] === 'charm' || f[0] === 'bindspirit') { if (tgt !== p) tgt.fx.push({ id: f[0], mag: f[1], t: f[2] * (d.named ? .4 : 1), a: 0 }); } else R.applyFx(tgt, f, src); }
   if (o.kb && src && !d.named) { const a = Math.atan2(tgt.x - src.x, tgt.z - src.z); tgt.vx = (tgt.vx || 0) + Math.sin(a) * o.kb * 4; tgt.vz = (tgt.vz || 0) + Math.cos(a) * o.kb * 4; tgt.kbT = .18; }
   if (src && src !== tgt) tgt.hurtA = angDiff(tgt.yaw || 0, Math.atan2(src.x - tgt.x, src.z - tgt.z));
@@ -88,6 +88,8 @@ export function damage(src, tgt, amt, o = {}) {
   if (tgt.hp <= 0) kill(tgt, src);
   return amt;
 }
+// what it sounds like to hit him
+function stuffOf(e) { const k = e === P() ? '' : e.mk || ''; if (e !== P() && e.def?.model?.[1]?.kind === 'skeleton' || /skel|bonegiant|crab|scorpion/.test(k)) return 'bone'; if (/wreck|sapling|tree|greenfather|scarecrow/.test(k)) return 'wood'; if (/golem|titan|stone|magma/.test(k)) return 'stone'; if (e.model?.gear?.chest?.cls === 'heavy' || /rust|engine|gilt|warden/.test(k)) return 'metal'; return 'flesh'; }
 // hitting someone who was not fighting you has consequences
 function provoke(t) {
   const p = P(); if (t.team === 'summon' || t.dead) return; t.ai.tgt = p; t.ai.alertT = 10; t.yielded = false;
@@ -170,37 +172,41 @@ const KINDCLIP = { bolt: 'Sweep', touch: 'Flick', self: 'Mantle', area: 'Pulse',
 export const castClip = sp => { const c = DUELCLIP[sp.n] || SPELLART[sp.n] || KINDCLIP[sp.kind] || 'Gather'; return 'cast.' + c; };
 export const clipOf = (mv, mk) => mv === DASH ? DASHCLIP[mk] || null : CLIPOF.get(mv) || null;
 const moveKey = w => !w ? 'fist' : w.twoH && (w.wtype === 'sword' || w.wtype === 'axe') ? 'great' : MOVES[w.wtype] ? w.wtype : 'sword';
-function faceFoe(p, maxD = 4.6) {
-  const I = G.input, want = G.lockOn && !G.lockOn.dead ? Math.atan2(G.lockOn.x - p.x, G.lockOn.z - p.z) : (I.mx || I.my) ? p.yaw : G.camYaw + Math.PI; let best = null, bd = maxD;
-  if (!G.lockOn) for (const e of G.ents) { if (e === p || e.dead || e.team === 'summon' || !(e.hostilePC || hostile(e, p))) continue; const d = dist(e, p); if (d < bd && Math.abs(angDiff(want, Math.atan2(e.x - p.x, e.z - p.z))) < 1.5) { bd = d; best = e; } }
-  p.yaw = best ? Math.atan2(best.x - p.x, best.z - p.z) : want; return best;
-}
+// Build 16.46: where you are aiming. With a foe locked, at him. While you push a direction, that way. Standing still, the way you last chose:
+// where you are looking if you have moved the view since you last walked, or else the way you face. A foe near that line, or near the middle of
+// your view, draws the blow to himself: the nearer the line the better, and the nearer to you.
+export const wayOf = I => Math.atan2(-Math.sin(G.camYaw) * I.my + Math.cos(G.camYaw) * I.mx, -Math.cos(G.camYaw) * I.my - Math.sin(G.camYaw) * I.mx);
+export function aimYaw(p) { const I = G.input, L = G.lockOn; if (L && !L.dead) return Math.atan2(L.x - p.x, L.z - p.z); if (I.aim != null) return G.camYaw + Math.PI + I.aim; return Math.hypot(I.mx, I.my) > .2 ? wayOf(I) : (G.lookT || 0) > .12 ? G.camYaw + Math.PI : p.act?.yaw0 ?? p.yaw; }
+export function foeAhead(p, maxD = 4.6, want = aimYaw(p)) { const L = G.lockOn; if (L && !L.dead) return L; const look = G.camYaw + Math.PI, hard = G.input.aim != null; let best = null, bs = 1e9;
+  for (const e of G.ents) { if (e === p || e.dead || e.gone || e.team === 'summon' || !(e.hostilePC || hostile(e, p)) || Math.abs((e.y || 0) - p.y) > 2.2) continue; const d = dist(e, p) - (e.r || .4); if (d > maxD) continue; const b = Math.atan2(e.x - p.x, e.z - p.z), a = Math.min(Math.abs(angDiff(want, b)), hard ? 9 : Math.abs(angDiff(look, b)) + .5), lim = hard ? .7 : d < 1 ? 1.75 : 1.2; if (a > lim) continue; const q = a * 1.5 + Math.max(0, d) * .32; if (q < bs) { bs = q; best = e; } } return best; }
+function faceFoe(p, maxD = 4.6) { const t = foeAhead(p, maxD); p.yaw = t ? Math.atan2(t.x - p.x, t.z - p.z) : aimYaw(p); return t; }
 function startSwing(p, power) {
-  if (S.sheathed && S.eq.weapon && !p.bound) { X.sheath?.(true); p.act = { name: 'pickup', t: 0, dur: .3, hitU: 2 }; return; }      // the first press draws it
+  if (S.sheathed && S.eq.weapon && !p.bound) { p.act = null; X.sheath?.(true); }      // the first press draws it, and strikes
   const w = curWeapon(), mk = moveKey(w), rune = R.weaponRune(), fl = p.flurry > 0, sp = (w?.spd || 1.35) * (rune?.[0] === 'runeSwift' ? 1 + rune[1] / 100 : 1) * (fl ? 2 : 1), cost = fl ? 0 : (4 + (w?.wt || 1) * .3) * (power ? 2.3 : 1), weak = p.st < cost;
   const list = X.moveList?.(mk) || MOVES[mk]; let mv;      // Build 14.5: perks add moves (fight.js)
   if (power) mv = X.powerMove?.(mk) || CHARGED[mk]; else if (!p.grounded && !p.swim && !p.glide) { mv = PLUNGE; p.vy = Math.min(p.vy, -11); p.comboT = 0; }
   else if (!(p.comboT > 0) && G.input.sprint && (p.an?.speed || 0) > 5.5) mv = X.dashMove?.(mk) || DASHES[mk] || DASH;
   else { p.combo = p.comboT > 0 ? ((p.combo || 0) + 1) % list.length : 0; if (!(p.combo >= 0)) p.combo = 0; mv = list[p.combo]; }      /* Build 13.3: a held finisher left combo at -2, which crashed the next swing */
-  p.st = Math.max(0, p.st - cost * (X.stK?.() ?? 1)); if (!p.act) faceFoe(p);
-  p.act = { name: mv.n, t: 0, dur: (power ? .8 : .45) * mv.dur / sp * (weak ? 1.3 : 1), hitU: HITU[mv.n] ?? (power ? .56 : .5), kind: power ? 'power' : 'light', weak, slow: .45, swing: true, mv, off: X.offSwing?.(p, power) || 0, yaw0: p.yaw, hits: mv.multi ? mv.multi.slice() : null, clip: clipOf(mv, mk) };
+  p.st = Math.max(0, p.st - cost * (X.stK?.() ?? 1));
+  p.act = { name: mv.n, t: 0, dur: (power ? .8 : .45) * mv.dur / sp * (weak ? 1.3 : 1), hitU: power ? .54 : mv.fin || mv === PLUNGE ? .52 : .45, kind: power ? 'power' : 'light', weak, slow: .45, swing: true, mv, off: X.offSwing?.(p, power) || 0, yaw0: p.yaw, hits: mv.multi ? mv.multi.slice() : null, clip: clipOf(mv, mk) };
+  { const a = p.act, reach = w ? w.reach : 1.25, t = foeAhead(p, reach + 2.4), far = t ? dist(t, p) - (t.r || .4) - reach * .62 : 0; a.foe = t; a.yaw0 = t ? Math.atan2(t.x - p.x, t.z - p.z) : aimYaw(p); a.step = mv.lunge || mv === PLUNGE ? 0 : t ? clamp(far, 0, power || mv.fin ? 1.7 : 1.15) : .30; a.near = t && mv.lunge ? Math.max(0, far) : null; p.readyT = 4; }
   if (p.act.clip) p.act.hk = mv.multi ? mv.multi.slice() : [p.act.hitU];
-  p.comboT = mv.fin ? 0 : 1.1; if (mv.fin) p.combo = -1; X.sfx?.('swing'); if (mv.fin || power) X.sfx?.('swing');
+  p.comboT = mv.fin ? 0 : 1.1; if (mv.fin) p.combo = -1; p.buf = 0;
 }
 function playerHit(p) {
   const a = p.act, mv = a.mv || {}, w = (a.off === 1 && !p.bound && ITEMS[S.eq.left]) || curWeapon(), t = w ? w.wtype : 'fist', skill = w ? w.sk : 'unarmed', sv = R.sk(skill), power = a.kind === 'power', rune = R.weaponRune(), wk = X.wearK?.(S.eq.weapon) ?? 1;
   const reach = (w ? w.reach : 1.25) + (t === 'spear' && R.hasPerk('spear', 1) ? .35 : 0), arc = mv.arc || (a.name === 'thrust' || a.name === 'punchL' ? .55 : 1.05); let any = false, n = 0;
   if (mv.aoe) { const ax = p.x + Math.sin(p.yaw) * 1.2, az = p.z + Math.cos(p.yaw) * 1.2; V.burst(ax, p.y + .1, az, [1, .9, .6], 16, 6); V.dust?.(ax, p.y + .2, az, 10); X.impact?.('slam', p, { x: ax, y: p.y - 1.15, z: az, h: 1.7 }, mv.aoe); G.shake = Math.max(G.shake || 0, .35); X.sfx?.('land'); }
-  V.slash(p.x, p.y, p.z, p.yaw, rune ? { runeFire: [1, .6, .3], runeHoly: [1, 1, .7], runeLeech: [1, .4, .4], runeSwift: [.7, 1, .9], runeStagger: [.9, .8, .6] }[rune[0]] : [1, 1, 1]);
   if (G.cell.outdoor && (t === 'sword' || t === 'dagger' || t === 'axe' || t === 'spear')) { const cut = cutGrass(p.x + Math.sin(p.yaw) * reach * .6, p.z + Math.cos(p.yaw) * reach * .6, reach * .8);      // a blade cuts grass, and now and then there is a coin in it
     for (const [gx, gy, gz] of cut) { for (let k = 0; k < 4; k++) V.leaf(gx, gy + .45, gz, [.42, .78, .28]); if (Math.random() < .08) Gm.dropItem('gold', 1 + ((Math.random() * 3) | 0), gx, gz, true); } if (cut.length) { X.sfx?.('pick'); S.stats.grass = (S.stats.grass || 0) + cut.length; for (const [gx, , gz] of cut) X.grassFind?.(gx, gz); } }
   X.swingWorld?.(p, reach, arc, w, mv);
   for (const o of G.cell.pots || []) { if (o.gone || o.held) continue; const d = Math.hypot(o.x - p.x, o.z - p.z); if (d > reach + .35 || Math.abs(o.y - p.y) > 2 || Math.abs(angDiff(p.yaw, Math.atan2(o.x - p.x, o.z - p.z))) > arc + (d < 1 ? .6 : 0)) continue; Gm.smashPot(o); }      // pots do not survive being hit
-  const list = G.ents.filter(e => e !== p && !e.dead && e.team !== 'summon').map(e => [e, dist(e, p)]).sort((x, y) => x[1] - y[1]);
-  for (const [e, d] of list) { if (mv.aoe ? d > mv.aoe + e.r : (d > reach + e.r || Math.abs(angDiff(a.yaw0 ?? p.yaw, Math.atan2(e.x - p.x, e.z - p.z))) > arc + (d < 1 ? .6 : 0))) continue; if (Math.abs((e.y || 0) - p.y) > 2.2) continue; if (e.follower || e.dog) continue; if (!(e.hostilePC || hostile(e, p)) && (n > 0 || ((mv.all || mv.aoe) && G.lockOn !== e && list.some(([q, qd]) => qd < reach + 3 && (q.hostilePC || hostile(q, p)))))) continue;
+  const list = G.ents.filter(e => e !== p && !e.dead && e.team !== 'summon').map(e => [e, dist(e, p)]).sort((x, y) => (y[0] === a.foe) - (x[0] === a.foe) || x[1] - y[1]);      // whoever you were aiming at comes first
+  const side = e => angDiff(a.yaw0 ?? p.yaw, Math.atan2(e.x - p.x, e.z - p.z)), within = (e, d) => mv.aoe ? d <= mv.aoe + e.r : d <= reach + e.r && Math.abs(side(e)) <= arc + (d < 1 ? .6 : 0);
+  const strike = (e, d) => { if (e.dead || e.gone || Math.abs((e.y || 0) - p.y) > 2.2 || e.follower || e.dog) return false; if (!(e.hostilePC || hostile(e, p)) && (n > 0 || ((mv.all || mv.aoe) && G.lockOn !== e && list.some(([q, qd]) => qd < reach + 3 && (q.hostilePC || hostile(q, p)))))) return false;
     let dmg = (w ? w.dmg : 3 + R.sk('unarmed') * .08) * (.55 + sv * .009) * (1 + (R.at('str') - 40) * .006) * (power ? 2.0 : 1) * (mv.dm || 1) * wk * (e.stun > 0 ? 1.4 : 1) * (a.weak ? .6 : 1) * (1 + R.fxP('fortDmg') / 100 + (fxHas(p, 'howl') ? .2 : 0)) * (X.treeDmg?.(skill, power) ?? 1) * (a.off ? X.offK?.(a.off) ?? 1 : 1) * rnd(.9, 1.1);
     if (mv.fin && R.hasPerk('blade', 1) && skill === 'blade') dmg *= 1.35; if (e.frozenT > 0) { dmg *= 2; e.frozenT = 0; e.stun = 0; X.toast?.('Shattered.', 'skill', 'shatter'); V.burst(e.x, e.y + 1, e.z, [.7, .9, 1], 14, 6); } p.hits = (p.hits || 0) + 1; if (R.hasPerk('blade', 4) && skill === 'blade' && p.hits % 5 === 0) dmg *= 2;
-    const unaware = e.ai && !e.ai.tgt && !(e.ai.alertT > 0) && !perceives(e, p), o = { el: 'phys', melee: true, silver: w?.silver, magic: !!rune || !!p.bound, power, brk: mv.brk, kb: mv.kb || (power ? 1 : .35) }; if (mv.stag) o.stagger = mv.stag;
+    const unaware = e.ai && !e.ai.tgt && !(e.ai.alertT > 0) && !perceives(e, p), o = { el: 'phys', melee: true, silver: w?.silver, magic: !!rune || !!p.bound, power, brk: mv.brk, kb: mv.kb || (power ? 1 : .35) }; if (mv.stag) o.stagger = mv.stag; o.big = !!mv.fin; o.edge = t === 'sword' || t === 'dagger' || t === 'axe' || t === 'spear';
     if (unaware) { const m = t === 'dagger' ? (R.hasPerk('blade', 3) ? 8 : 4) : (w?.twoH ? 2 : 2.5) + (R.hasPerk('sneak', 1) ? 1 : 0); dmg *= m; o.sneak = true; X.toast?.(`Sneak attack, ${m} times the harm`, 'skill', 'sneakhit'); R.gain('sneak', 7); X.sneakFlash?.(e, m); }
     if (skill === 'unarmed') { if (power && R.hasPerk('unarmed', 2)) o.stagger = Math.max(o.stagger || 0, .9); if (R.hasPerk('unarmed', 3)) o.pierce = .25; if (R.hasPerk('unarmed', 4) && p.hits % 3 === 0) { o.stagger = 1.8; o.kb = 2.5; } }      // Build 14.3: fists are their own skill
     if (skill === 'mace') { if (R.hasPerk('mace', 2)) o.pierce = .25; if (power && R.hasPerk('mace', 1)) o.stagger = Math.max(o.stagger || 0, R.hasPerk('mace', 4) ? 1.8 : .8); if (e.stun > 0 && R.hasPerk('mace', 3)) dmg *= 1.5; }
@@ -209,11 +215,14 @@ function playerHit(p) {
     if (rune) { if (rune[0] === 'runeFire') o.fx = [['burn', Math.round(rune[1] * .4), 4]]; if (rune[0] === 'runeHoly' && e.def?.undead) dmg += rune[1] * 2; if (rune[0] === 'runeStagger' && Math.random() < rune[1] / 100) o.stagger = .8; }
     { const pz = X.coatHit?.('blade'); if (pz) o.fx = (o.fx || []).concat(pz); else if (S.poisoned) { o.fx = (o.fx || []).concat(ITEMS[S.poisoned].fx); S.poisoned = null; } }
     const done = damage(p, e, dmg, o); if (done > 0) X.impact?.(o.sneak ? 'crit' : power || mv.fin ? 'heavy' : ['mace', 'hammer', 'staff', 'fist'].includes(t) ? 'blunt' : 'cut', p, e); if (rune?.[0] === 'runeLeech' && done > 0) p.hp = Math.min(R.maxHp(), p.hp + done * rune[1] / 100);
-    if (done > 0 || o.sneak) { any = true; R.gain(skill, 1.2 + Math.min(12, done * .11)); } n++; if (!(mv.all || mv.aoe) && !(skill === 'spear' && R.hasPerk('spear', 2) && n < 2) && t !== 'hammer') break; }
-  if (any) { G.hitStop = mv.fin || power ? .09 : .055; X.wearUse?.('weapon', 1); }
+    if (done > 0 || o.sneak) { any = true; R.gain(skill, 1.2 + Math.min(12, done * .11)); } n++; return !(mv.all || mv.aoe) && !(skill === 'spear' && R.hasPerk('spear', 2) && n < 2) && t !== 'hammer'; };
+  // a wide blow goes through them one after another, in the order the edge comes to them; a slam reaches the near ones first
+  { const wide = !!(mv.all || mv.aoe), hitList = list.filter(([e, d]) => within(e, d)); if (wide && !mv.aoe) { const back = /back|return/.test(a.clip || a.name) || a.name === 'slash2' ? -1 : 1; hitList.sort((x, y) => (side(x[0]) - side(y[0])) * back); } let k = 0;
+    for (const [e, d] of hitList) { if (k && wide) { const at = k++ * .04; (p.late || (p.late = [])).push({ t: at, f: () => { any = false; strike(e, d); if (any) G.hitStop = Math.max(G.hitStop || 0, .035); } }); continue; } if (strike(e, d)) break; if (n) k++; } }
+  if (any) { G.hitStop = mv.fin || power ? .10 : .06; G.shake = Math.max(G.shake || 0, mv.fin || power ? .30 : .14); X.wearUse?.('weapon', 1); }
 }
 export function playerCombat(dt) {
-  const p = P(), I = G.input, w = curWeapon(), bow = w?.wtype === 'bow'; p.comboT = Math.max(0, (p.comboT || 0) - dt); p.iframe = Math.max(0, (p.iframe || 0) - dt); p.flurry = Math.max(0, (p.flurry || 0) - dt); G.slowT = Math.max(0, (G.slowT || 0) - dt); X.fightTick?.(dt);
+  const p = P(), I = G.input, w = curWeapon(), bow = w?.wtype === 'bow'; p.comboT = Math.max(0, (p.comboT || 0) - dt); p.iframe = Math.max(0, (p.iframe || 0) - dt); p.flurry = Math.max(0, (p.flurry || 0) - dt); p.buf = Math.max(0, (p.buf || 0) - dt); p.heldT = I.atk ? (p.heldT || 0) + dt : 0; p.readyT = Math.max(0, (p.readyT || 0) - dt); G.slowT = Math.max(0, (G.slowT || 0) - dt); X.fightTick?.(dt);
   if (p.ride) { p.blocking = false; p.aim = 0; if (I.atkDown || I.cast || I.roll) X.getDown?.(); return; }      // nobody fights from Thursday: reach for a weapon and you are on your feet
   if (p.barrel) { p.blocking = false; p.aim = 0; if (I.atkDown || I.cast || I.roll || I.alt) X.barrelOut?.(); return; }
   if (p.boat && X.boatFire?.(I)) { p.blocking = false; p.aim = 0; return; }      // aboard the warship, the attack key fires the guns      // out of the barrel first, then the fighting
@@ -224,19 +233,27 @@ export function playerCombat(dt) {
     if (I.atk && free) { if (S.sheathed && I.atkDown) X.sheath?.(true); if (!ammo) { if (I.atkDown) X.toast?.('No arrows.', 'warn'); } else { p.aim = Math.min(1, (p.aim || 0) + dt * 1.15 * w.spd * (R.hasPerk('archery', 1) ? 1.2 : 1) * (X.drawK?.() ?? 1)); p.yaw += angDiff(p.yaw, G.lockOn ? Math.atan2(G.lockOn.x - p.x, G.lockOn.z - p.z) : G.camYaw + Math.PI) * Math.min(1, dt * 18); X.bowTick?.(p, dt, I, true); } }
     else { if (p.aim > 0) { const rel = X.bowRelease?.(p) || {}; if (p.aim > .2 && ammo) { R.removeItem(ammo, 1); shoot(p, p.aim, ammo, null, rel); X.afterShot?.(p, ammo, rel); const full = p.aim > .95; p.act = { name: 'loose', t: 0, dur: .3, hitU: 2, clip: full ? 'bow.loose' : 'bow.snap' }; p.follow = { c: p.act.clip, t: 0, dur: full ? 1.05 : .6 }; } p.aim = 0; } else X.bowTick?.(p, dt, I, false); } }
   else { p.aim = 0; if (I.atkDown && free && !p.swim && X.staffStrike?.(p)) { /* a staff with charges casts its spell (arcana.js) */ }
-    else if (I.atkDown && (free || (p.act?.swing && p.act.t / p.act.dur > .55)) && !p.swim && !(p.stun > 0)) { p.act = null; startSwing(p, false); }
-    else if (p.act?.kind === 'light' && I.atk && !p.act.done && p.act.t > .15 && p.act.t < p.act.dur * p.act.hitU && p.st > 12 && !I.atkDown) { const c = p.combo; p.act = null; p.comboT = 1; p.combo = Math.max(0, c - 1); startSwing(p, true); } }
+    // a press during a blow is kept for a third of a second and answered as soon as the blow has landed, so a string of taps is a string of blows
+    else if ((I.atkDown || p.buf > 0) && (free || (p.act?.swing && p.act.done && !p.act.hits?.length && p.act.t / p.act.dur > (p.act.mv?.fin ? .80 : .64))) && !p.swim && !(p.stun > 0) && !p.blocking) { p.act = null; startSwing(p, false); }
+    else if (I.atkDown && p.act?.swing) p.buf = .34;
+    // held down: the blow becomes a heavy one, whether it was still being drawn back or had already landed (a dagger is that quick). Once for each time you hold it
+    else if (I.atk && !I.atkDown && p.st > 12 && !p.swim && !p.blocking && (p.act ? p.act.kind === 'light' && p.act.swing && (p.act.done ? p.heldT > .26 && p.act.t / p.act.dur > .62 : p.act.t > .14 && p.heldT > .13) : free && p.heldT > .26 && p.heldT < .8 && p.comboT > 0 && p.readyT > 3)) { const c = p.combo; p.act = null; p.comboT = 1; p.combo = Math.max(0, c - 1); p.heldT = -99; startSwing(p, true); } }
   if (X.castInput) X.castInput(p, I, free); else if (I.cast && free) castSpell(S.spell);      // Build 13.3: hold to charge, cast with both hands (arcana.js)
-  if (I.roll && free && p.grounded && p.st > 12) { p.st -= R.hasPerk('acrobatics', 1) ? 9 : 14;
+  if (I.roll && (free || (p.act?.swing && (p.act.done || p.act.t < p.act.dur * .22))) && p.grounded && p.st > 12) { p.buf = 0; if (p.act) p.act = null; p.st -= R.hasPerk('acrobatics', 1) ? 9 : 14;
     // which way: with a foe locked (or one close and after you), back on the stick is a backflip and sideways is a side-hop; anything else is the old roll
     let dir = 'fwd', off = 0; const wy = I.mx || I.my ? Math.atan2(-Math.sin(G.camYaw) * I.my + Math.cos(G.camYaw) * I.mx, -Math.cos(G.camYaw) * I.my - Math.sin(G.camYaw) * I.mx) : null; let foe = G.lockOn && !G.lockOn.dead ? G.lockOn : null; if (!foe) { let bd = 6; for (const e of G.ents) { if (e === p || e.dead || !e.ai || e.ai.tgt !== p) continue; const d = dist(e, p); if (d < bd) { bd = d; foe = e; } } }
     if (foe && wy != null) { const ref = Math.atan2(foe.x - p.x, foe.z - p.z), rel = angDiff(ref, wy); if (Math.abs(rel) > 2.2) { dir = 'back'; off = Math.PI; p.yaw = ref; } else if (Math.abs(rel) > .8) { dir = rel > 0 ? 'left' : 'right'; off = rel > 0 ? Math.PI / 2 : -Math.PI / 2; p.yaw = ref; } else p.yaw = wy; } else if (wy != null) p.yaw = wy;
     perfectDodge(p, dir); p.act = { name: 'roll', t: 0, dur: dir === 'fwd' ? .55 : dir === 'back' ? .5 : .4, hitU: 2, roll: true, dir, off }; p.iframe = Math.max(p.iframe || 0, R.hasPerk('acrobatics', 4) ? .5 : .3); R.gain('acrobatics', 1.5); }
-  if (p.act) { const a = p.act, mv = a.mv; a.t += dt; const u = a.t / a.dur;
-    if (mv?.lunge && u > .15 && u < a.hitU + .08 && p.grounded) { p.vx = Math.sin(p.yaw) * mv.lunge; p.vz = Math.cos(p.yaw) * mv.lunge; }
-    if (mv?.spin) { const k = clamp((u - .2) / .6, 0, 1); p.yaw = a.yaw0 + TAU * k * k * (3 - 2 * k); }
-    if (a.hits) { while (a.hits.length && u >= a.hits[0]) { a.hits.shift(); playerHit(p); X.sfx?.('swing'); } a.done = true; }
-    if (a.swing && !a.done && (mv?.plunge ? p.grounded || u >= .9 : a.t >= a.dur * a.hitU)) { a.done = true; playerHit(p); } if (a.cast && !a.done && a.t >= a.dur * .6) { a.done = true; a.cast(); } if (a.t >= a.dur) { if (mv?.spin) p.yaw = a.yaw0; p.act = null; } }
+  if (p.late?.length) { const L = p.late; p.late = []; for (const q of L) { q.t -= dt; if (q.t <= 0) q.f(); else p.late.push(q); } }
+  if (p.act) { const a = p.act, mv = a.mv; a.t += dt; const u = a.t / a.dur, first = a.hits?.[0] ?? a.hitU;
+    if (a.swing) { // Build 16.46: until the edge is on its way he goes on turning to what you are aiming at, and takes the step that brings it within reach
+      if (u < first - .10) { const f = a.foe, want = f && !f.dead && !f.gone ? Math.atan2(f.x - p.x, f.z - p.z) : aimYaw(p); a.yaw0 += angDiff(a.yaw0, want) * Math.min(1, dt * (I.aim != null ? 26 : f ? 16 : 11)); }
+      p.yaw += angDiff(p.yaw, a.yaw0) * Math.min(1, dt * 26); const t0 = a.dur * first * .30, t1 = a.dur * (first + .03), go = p.grounded && a.t > t0 && a.t < t1;
+      if (go && mv.lunge) { const far = a.near == null ? 9 : a.near, v = far > .05 ? mv.lunge : 0; p.vx = Math.sin(a.yaw0) * v; p.vz = Math.cos(a.yaw0) * v; if (a.near != null) a.near -= v * dt; }
+      else if (go && a.step > .02) { const v = a.step / Math.max(.05, t1 - t0); p.vx = Math.sin(a.yaw0) * v; p.vz = Math.cos(a.yaw0) * v; }
+      if (!a.woosh && u > first - .14) { a.woosh = 1; if (!a.hits) X.swingSound?.(moveKey(w), !!mv?.fin || a.kind === 'power'); } }
+    if (a.hits) { while (a.hits.length && u >= a.hits[0]) { a.hits.shift(); X.swingSound?.(moveKey(w)); playerHit(p); } a.done = true; }
+    if (a.swing && !a.done && (mv?.plunge ? p.grounded || u >= .9 : a.t >= a.dur * a.hitU)) { a.done = true; if (mv?.plunge) { a.landT = a.t; a.dur = Math.max(a.dur, a.t + .42); } playerHit(p); } if (a.cast && !a.done && a.t >= a.dur * .6) { a.done = true; a.cast(); } if (a.t >= a.dur) { if (a.swing) p.yaw = a.yaw0; p.act = null; } }
 }
 
 // a dodge at the last moment: the world slows, and for a few breaths every blow of yours is twice as quick and free
@@ -367,14 +384,18 @@ const packN = e => { let n = 0; for (const o of G.ents) if (o !== e && !o.dead &
 const SLAM = 'axe.overhead-slam'; export const FOECLIP = { sword: { slash1: 'sword.slash', slash2: 'sword.backhand', thrust: 'sword.thrust', slam: SLAM }, dagger: { thrust: 'dagger.short', slash2: 'dagger.backhand', '!thrust': 'dagger.lunge' }, axe: { chop: 'axe.chop', slash1: 'axe.wide-slash', slam: SLAM }, mace: { chop: 'mace.chop', slash2: 'mace.backhand', slam: SLAM },
   hammer: { sweep: 'hammer.wide-sweep', slam: 'hammer.ground-slam', '!slam': 'hammer.charged-slam' }, shovel: { sweep: 'hammer.wide-sweep', slam: 'hammer.ground-slam' }, pick: { chop: 'hammer.ground-slam', slam: 'hammer.charged-slam' }, hoe: { chop: 'hammer.ground-slam', sweep: 'hammer.wide-sweep', slam: 'hammer.charged-slam' }, spear: { thrust: 'spear.thrust', sweep: 'spear.sweep', '!thrust': 'spear.lunge' },
   staff: { thrust: 'staff.thrust', sweep: 'staff.sweep', slash2: 'staff.back', '!sweep': 'staff.charged' }, broom: { sweep: 'staff.sweep', '!sweep': 'staff.charged' }, torch: { slash2: 'mace.backhand', chop: 'mace.chop', slam: SLAM }, lantern: { slash2: 'mace.backhand', slam: 'mace.chop' }, none: { punchL: 'fist.jab', thrust: 'fist.cross', upper: 'fist.upper' } };
-const foeClip = (e, w, name, heavy) => { if (e.mk === 'giltshield') return null; const t = FOECLIP[w || 'none']; return t ? (heavy && t['!' + name]) || t[name] || null : null; };
+FOECLIP.giant = { punchL: 'giant.swipe', thrust: 'giant.smash', upper: 'giant.smash' };
+const giant = (e, w) => !w && (e.model.L?.h || 1) >= 1.5;
+const foeClip = (e, w, name, heavy) => { if (e.mk === 'giltshield') return null; const t = giant(e, w) ? FOECLIP.giant : FOECLIP[w || 'none']; return t ? (heavy && t['!' + name]) || t[name] || null : null; };
+// how far off the middle of somebody is when each of these just reaches him
+const ARMS = { none: .72, dagger: 1.0, sword: 1.4, axe: 1.25, mace: 1.2, hammer: 1.45, spear: 1.7, staff: 1.6, shovel: 1.5, hoe: 1.5, pick: 1.3, broom: 1.5, torch: 1.1, lantern: .9, rod: 1.6 }, SWINGS = new Set(['slash1', 'slash2', 'thrust', 'chop', 'slam', 'sweep', 'upper', 'punchL']);
 function mobSwing(e, tgt, d) {
   const hum = e.model.kind === 'human', w = hum && e.model.gear?.weapon ? e.model.gear.weapon.type : null, lv = e.lvl || d?.lvl || 1, r = Math.random(), sum = e.team === 'summon';
   const base = (e.t === 'npc' ? 6 + e.lvl * 1.5 : d.dmg * (e.dmgK || 1)) * rnd(.85, 1.15) * (sum ? .8 + (e.lvl || 1) * .03 : 1), hy = e.y + (e.h || 1.6) + .35;
   let kind = 'norm'; if (!sum && tgt === P()) { const hv = Math.min(.3, .06 + lv * .014); if (r < hv) kind = 'heavy'; else if (r < hv + (hum ? .2 : .26) && lv >= 2) kind = hum ? 'double' : 'lunge'; }
   const fm = FOEMOVES[w || 'none'] || FOEMOVES.sword, name = hum ? (kind === 'heavy' ? fm[1] : pick(fm[0])) : 'bite';
   e.act = { name, t: 0, dur: (hum ? .78 : .62) * (kind === 'heavy' ? 1.7 : kind === 'lunge' ? 1.25 : 1), hitU: hum ? HITU[name] ?? .55 : kind === 'heavy' ? .62 : .55, tgt, dmg: base * (X.foeDmgK?.(e, kind) ?? 1) * (kind === 'heavy' ? 1.7 : kind === 'lunge' ? 1.2 : kind === 'double' ? .8 : 1), heavy: kind === 'heavy', lunge: kind === 'lunge', again: kind === 'double' };
-  if (hum) { e.act.clip = foeClip(e, w, name, kind === 'heavy'); if (e.act.clip) e.act.hk = [e.act.hitU]; }
+  if (hum) { e.act.clip = foeClip(e, w, name, kind === 'heavy'); if (e.act.clip) e.act.hk = [e.act.hitU]; if (giant(e, w)) { e.act.dur *= 1.3; e.act.quake = e.act.clip === 'giant.smash'; } }
   e.cd = rnd(1.0, 1.7) + (d?.undead ? .4 : 0) + (kind === 'heavy' ? .5 : 0);
   if (!sum && tgt === P()) { if (kind === 'heavy') { V.mark(e.x, hy, e.z, undefined, [1, .25, .2]); V.burst(e.x, hy, e.z, [1, .3, .2], 6, 2); X.sfx?.('growl'); } else V.mark(e.x, hy, e.z, undefined, [1, 1, 1]); }
 }
@@ -386,8 +407,10 @@ export function updateAI(e, dt) {
   if (e.kbT > 0) { e.kbT -= dt; e.x += e.vx * dt; e.z += e.vz * dt; G.cell.col.resolve(e, e.r); e.vx *= .85; e.vz *= .85; }
   // a blow in progress
   if (e.act) { const a = e.act; a.t += dt; e.an.speed = 0; if (a.tgt && !a.done) e.yaw += angDiff(e.yaw, Math.atan2(a.tgt.x - e.x, a.tgt.z - e.z)) * Math.min(1, dt * (a.heavy ? 2.2 : 5));
+    // Build 16.46: he steps in with it, as far as what he holds really reaches (a fist is not a spear), so that a blow that hurts you is one you saw arrive
+    if (hum && !a.shot && !a.done && a.tgt && SWINGS.has(a.name) && a.t > a.dur * a.hitU * .4) { const k = e.model.L?.h || 1, w = e.model.gear?.weapon?.type || 'none', d0 = dist(e, a.tgt), gap = d0 - ((ARMS[w] || 1.2) * k + a.tgt.r * .5), left = a.dur * a.hitU - a.t; if (gap > .04 && (a.steps || 0) < 1.1) { const v = Math.min(4.2, gap / Math.max(.05, left)) * dt; a.steps = (a.steps || 0) + v; e.x += Math.sin(e.yaw) * v; e.z += Math.cos(e.yaw) * v; G.cell.col.resolve(e, e.r); e.an.speed = .5; } }
     if (a.lunge && !a.done && a.t > a.dur * .3 && a.tgt && dist(e, a.tgt) > e.r + a.tgt.r + .6) { e.x += Math.sin(e.yaw) * 9 * dt; e.z += Math.cos(e.yaw) * 9 * dt; G.cell.col.resolve(e, e.r); }
-    if (!a.done && a.t >= a.dur * a.hitU) { a.done = true; const t = a.tgt; if (a.shot) a.shot(); else if (t && !t.dead && dist(e, t) < (d.range || (hum ? 2.3 : 1.9)) + e.r + t.r && Math.abs(angDiff(e.yaw, Math.atan2(t.x - e.x, t.z - e.z))) < 1.2) { damage(e, t, a.dmg, { el: 'phys', melee: true, heavy: a.heavy, kb: a.heavy ? 1 : .3, fx: d.poison ? [['poison', d.poison, 6]] : null }); t.lastBy = e.team === 'summon' ? p : e; } }
+    if (!a.done && a.t >= a.dur * a.hitU) { a.done = true; const t = a.tgt; if (a.quake) { const k = e.model.L?.h || 1, qx = e.x + Math.sin(e.yaw) * .9 * k, qz = e.z + Math.cos(e.yaw) * .9 * k; X.impact?.('slam', e, { x: qx, y: (e.y || 0) - 1.15, z: qz, h: 1.7 }, 1.1 * k); V.dust?.(qx, (e.y || 0) + .2, qz, 8); if (dist(e, p) < 9) G.shake = Math.max(G.shake || 0, .4); X.sfx?.('land'); } if (a.shot) a.shot(); else if (t && !t.dead && dist(e, t) < (d.range || (hum ? 2.3 : 1.9)) + e.r + t.r && Math.abs(angDiff(e.yaw, Math.atan2(t.x - e.x, t.z - e.z))) < 1.2) { damage(e, t, a.dmg, { el: 'phys', melee: true, heavy: a.heavy, kb: a.heavy ? 1 : .3, fx: d.poison ? [['poison', d.poison, 6]] : null }); t.lastBy = e.team === 'summon' ? p : e; } }
     if (a.t >= a.dur) { const ag = a.again && a.tgt && !a.tgt.dead && !(e.stun > 0); e.act = null; if (ag) { mobSwing(e, a.tgt, d); e.act.again = false; e.act.dur *= .8; } } return; }
   A.scan = (A.scan || 0) - dt; if (A.scan <= 0) { A.scan = .28 + Math.random() * .2; const t = pickTarget(e); if (t) { if (!A.tgt && t === p && e.team !== 'summon') { V.mark(e.x, e.y + (e.h || 1.6) + .4, e.z); if (d.say && !A.said) { A.said = 1; Gm.bark(e, d.say[0]); } else if (d.beast && Math.random() < .5) X.sfx?.('growl'); } A.tgt = t; A.lost = 4; } else if (A.tgt) { A.lost -= .4; if (A.lost <= 0 || A.tgt.dead) A.tgt = null; } }
   const tgt = A.tgt && !A.tgt.dead ? A.tgt : null, home = e.home || { x: e.x, z: e.z, r: 6 };

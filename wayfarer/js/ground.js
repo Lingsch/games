@@ -4,6 +4,7 @@
 import * as THREE from './three.js';
 import { G, X } from './core.js';
 import { U, M } from './toon.js';
+import { SURF } from './atlas.js';
 
 export const LAYERS = ['grass', 'litter', 'dirt', 'sand', 'redearth', 'ash', 'rock', 'cobble', 'slabs', 'plaza', 'hexes'];      // the shader counts on this order (glsl.js)
 const V = 1, got = new Set(), asked = {}; let SZ = 0, A = null, B = null;
@@ -13,13 +14,20 @@ function open() { if (A) return; phone = G.touch || (G.quality ?? 1) < 1; SZ = p
 // a picture and its three grey panels made into the two that the shader reads: colour with height, and lean
 const both = (a, n) => { const N = new Uint8Array(SZ * SZ * 4), C = new Uint8Array(a.buffer.slice(0)); for (let y = 0, q = 0; y < SZ; y++) for (let x = 0; x < SZ; x++, q += 4) { const o = y * SZ * 3 * 4; N[q] = n[o + x * 4]; N[q + 1] = n[o + (SZ + x) * 4]; const h = n[o + (SZ * 2 + x) * 4]; C[q + 3] = h; N[q + 2] = h; N[q + 3] = 255; } return [C, N]; };
 const px = async (url, w, h) => { const b = await fetch(url).then(r => { if (!r.ok) throw Error(url + ' ' + r.status); return r.blob(); }), im = await createImageBitmap(b), c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0, w, h); im.close?.(); return g.getImageData(0, 0, w, h).data; };
-function lay(tex, i, data) { const r = G.renderer, gl = r.getContext(), t = r.properties.get(tex).__webglTexture; r.state.bindTexture(gl.TEXTURE_2D_ARRAY, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, SZ, SZ, 1, gl.RGBA, gl.UNSIGNED_BYTE, data); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); r.state.unbindTexture(); }
+function lay(tex, i, data, S = SZ, mips = true) { const r = G.renderer, gl = r.getContext(), t = r.properties.get(tex).__webglTexture, f = tex.format === THREE.RGFormat ? gl.RG : gl.RGBA; r.state.bindTexture(gl.TEXTURE_2D_ARRAY, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, f === gl.RG ? 1 : 4); if (data) gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, S, S, 1, f, gl.UNSIGNED_BYTE, data); if (mips) gl.generateMipmap(gl.TEXTURE_2D_ARRAY); r.state.unbindTexture(); }
 export function loadGround(name) { const i = LAYERS.indexOf(name); if (i < 0) return Promise.resolve(false); open(); return asked[name] || (asked[name] = (async () => { const at = new URL(`../art/ground/${SZ}/${name}`, import.meta.url).href, [a, n] = await Promise.all([px(`${at}.webp?v=${V}`, SZ, SZ), px(`${at}_n.webp?v=${V}`, SZ * 3, SZ)]);
   const [C, N] = both(a, n);
   lay(A, i, C); lay(B, i, N); got.add(name); return true; })().catch(e => { console.warn('ground:', name, e.message); return false; })); }
 // the Vale's own first; the rest of the world's while you play
 export const groundReady = () => Promise.race([Promise.all(['grass', 'dirt', 'cobble'].map(loadGround)), new Promise(r => setTimeout(r, 5000))]);
 export async function groundRest() { for (const n of LAYERS) await loadGround(n); }
+
+// ---------- what walls, roofs, boards, doors and shelves are covered with (atlas.js, SURF) ----------
+const WV = 1, FIRST = ['stone', 'planks', 'plaster', 'timber', 'floorwood', 'shingle', 'door', 'window', 'thatch', 'flag', 'cave', 'crypt', 'books']; let walls = null;
+export function loadSurfaces() { return walls || (walls = (async () => { const A = U.uArr.value, B = U.uArn.value, S = A.image.width, r = G.renderer; for (const t of [A, B]) { r.initTexture(t); t.image = { data: null, width: S, height: S, depth: SURF.length }; }
+  const one = async n => { try { const at = new URL(`../art/surf/${S}/${n}`, import.meta.url).href, [a, q] = await Promise.all([px(`${at}.webp?v=${WV}`, S, S), px(`${at}_n.webp?v=${WV}`, S * 2, S)]), C = new Uint8Array(S * S * 4), N = new Uint8Array(S * S * 2); for (let y = 0; y < S; y++) { C.set(a.subarray((S - 1 - y) * S * 4, (S - y) * S * 4), y * S * 4); const o = (S - 1 - y) * S * 2 * 4; for (let x = 0; x < S; x++) { N[(y * S + x) * 2] = q[o + x * 4]; N[(y * S + x) * 2 + 1] = q[o + (S + x) * 4]; } } const i = SURF.indexOf(n); lay(A, i, C, S, false); lay(B, i, N, S, false); wall.add(n); } catch (e) { console.warn('surface:', n, e.message); } };
+  for (const set of [FIRST, SURF.filter(n => !FIRST.includes(n))]) { await Promise.all(set.map(one)); lay(A, 0, null, S); lay(B, 0, null, S); } return wall.size; })()); }
+const wall = new Set();
 
 // ---------- underground ----------
 // [what was laid there, metres to the picture, what gathers on it, metres to that, its colour, the colour of what gathers, how much of that, how much it shines]
@@ -31,4 +39,4 @@ export async function deepGround(kind) { const F = FLOOR[kind]; if (!F || deepNo
   const put = async (i, n) => { try { const [C, N] = await pic(n); if (deepNow === kind) { lay(DA, i, C); lay(DB, i, N); } } catch (e) { pics.delete(n); console.warn('floor:', n, e.message); } }; await Promise.all([put(0, F[0]), put(1, F[2])]); while (pics.size > 4) pics.delete(pics.keys().next().value); return true; }
 export const deepTint = kind => FLOOR[kind]?.[4];
 X.deepGround = deepGround; X.deepTint = deepTint;
-X.groundTest = { FLOOR, deep: () => deepNow, LAYERS, got, size: () => SZ };
+X.groundTest = { wall, SURF, FLOOR, deep: () => deepNow, LAYERS, got, size: () => SZ };

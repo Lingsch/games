@@ -13,6 +13,7 @@ import './life.js';
 import './picto.js';
 import './birds.js';
 import './archery.js';
+import './melee.js';
 import './storm.js';
 import './barrel.js';
 import './camp.js';
@@ -120,7 +121,7 @@ import './audio.js';
 import './wildart.js';      // the trees, rocks and plants as models, near by
 import './meadow.js';       // grass and flowers
 import './lume.js';         // light and shadow
-import { groundReady, groundRest } from './ground.js';
+import { groundReady, groundRest, loadSurfaces } from './ground.js';
 import './art.js';      // Rod's modelled art over the drawn world: imported last, so it is set down after everything else
 
 const fade = $('fade');
@@ -141,7 +142,7 @@ function frame(now) {
 }
 
 try {
-  Gm.initWorld($('c')); initInput(); groundReady().then(() => { grounded = true; groundRest(); });      // the ground you start on is there before the curtain goes up
+  Gm.initWorld($('c')); initInput(); groundReady().then(async () => { grounded = true; await loadSurfaces(); groundRest(); });      // the ground you start on is there before the curtain goes up
   addEventListener('resize', Gm.resize); addEventListener('orientationchange', () => setTimeout(Gm.resize, 250));
   document.addEventListener('visibilitychange', () => { if (document.hidden) { if (playing()) R.save(); } else last = performance.now(); });
   addEventListener('pagehide', () => { if (playing()) R.save(); });

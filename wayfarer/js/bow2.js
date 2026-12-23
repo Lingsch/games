@@ -78,14 +78,19 @@ function stuckTick(dt) { for (let i = stuck.length - 1; i >= 0; i--) { const o =
 let ak = 0;
 X.aimK = dt => { const p = G.player; const want = p && (p.aim || 0) > 0 && bowOut() && !fp() ? 1 : 0; ak = damp(ak, want, want ? 9 : 6, dt); return ak; };
 const _d = new THREE.Vector3();
-X.camMode = (dt, cam) => { const p = G.player; if (!fp() || !p || p.dead || !p.model) { if (p?.model?.root && p.fpHid) { p.model.root.visible = true; p.fpHid = 0; } vm(false); return false; }
-  if (p.model.root.visible) { p.model.root.visible = false; p.fpHid = 1; } const yaw = G.camYaw, pit = G.camPitch, h = (p.model.L?.h || 1) * (p.sneak ? 1.12 : 1.58) + (p.swim ? .3 : p.ride ? .5 : 0);
+// Build 16.46: with anything but a bow you see your own arms and what is in them, moved by the same blows as everybody else sees (swing.js), and not a
+// weapon hung in front of the lens. The body is brought up a little under the eye and leans as you look; only the head is left out.
+const headless = (m, on) => { const h = m?.B?.head; if (h && !!m.fpNoHead !== on) { m.fpNoHead = on; h.scale.setScalar(on ? .001 : 1); } };
+const _bodyE = new THREE.Euler(0, 0, 0, 'YXZ'), _bodyO = new THREE.Vector3();
+function bodyUnder(p, cam, yaw, pit) { const m = p.model, k = m.root.scale.x; headless(m, true); m.root.visible = true; _bodyE.set(pit * .9, yaw + Math.PI, 0); m.root.rotation.order = 'YXZ'; m.root.rotation.copy(_bodyE); _bodyO.set(0, -1.33 * k, -.10).applyEuler(_bodyE); m.root.position.copy(cam.position).add(_bodyO); m.fpX = Math.max(.35, Math.min(1, cam.aspect / 1.35)); p.fpBody = 1; }
+X.camMode = (dt, cam) => { const p = G.player; if (!fp() || !p || p.dead || !p.model) { if (p?.model?.root && p.fpHid) { p.model.root.visible = true; p.fpHid = 0; } if (p?.fpBody) { p.fpBody = 0; headless(p.model, false); p.model.root.rotation.set(0, p.yaw, 0); } vm(false); return false; }
+  const own = p.model.kind === 'human' && !bowOut() && !p.ride && !p.swim && !p.seat; if (!own) { headless(p.model, false); p.fpBody = 0; } if (!own && p.model.root.visible) { p.model.root.visible = false; p.fpHid = 1; } const yaw = G.camYaw, pit = G.camPitch, h = (p.model.L?.h || 1) * (p.sneak ? 1.12 : 1.58) + (p.swim ? .3 : p.ride ? .5 : 0);
   _d.set(-Math.sin(yaw) * Math.cos(pit), -Math.sin(pit), -Math.cos(yaw) * Math.cos(pit));
   cam.position.set(p.x - Math.sin(yaw) * .12, p.y + h, p.z - Math.cos(yaw) * .12); cam.lookAt(cam.position.x + _d.x, cam.position.y + _d.y, cam.position.z + _d.z);
   if (!p.act?.roll && !p.ride && !p.seat) p.yaw = yaw + Math.PI;
   const zoom = (p.aim || 0) > 0 && bowOut() ? (p.aim || 0) : 0, f = 68 - zoom * 20; if (Math.abs(cam.fov - f) > .05) { cam.fov = damp(cam.fov, f, 8, dt); cam.updateProjectionMatrix(); }
   if (cam.near !== .05) { cam.near = .05; cam.updateProjectionMatrix(); }
-  vm(true, dt); return true; };
+  if (own) { vm(false); if (cam.near !== .05) { cam.near = .05; cam.updateProjectionMatrix(); } bodyUnder(p, cam, yaw, pit); } else vm(true, dt); return true; };
 X.fpPitch = () => fp();
 
 // ---------- what you see in your hands in first person ----------

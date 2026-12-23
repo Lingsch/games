@@ -13,11 +13,11 @@ export const U = {
   uTime: { value: 0 }, uSunDir: { value: new THREE.Vector3(.45, .8, .35).normalize() }, uSunCol: { value: new THREE.Color(1.06, 1.02, .94) },
   uShade: { value: new THREE.Color(.6, .63, .82) }, uFogCol: { value: new THREE.Color(.72, .86, 1) }, uFogNear: { value: 110 }, uFogFar: { value: 340 }, uFogMax: { value: .88 },
   uCharDir: { value: new THREE.Vector3(.5, .64, .58).normalize() }, uCharShade: { value: new THREE.Color(.76, .65, .71) },
-  uCamPos: { value: new THREE.Vector3() }, uWind: { value: new THREE.Vector3(.11, 0, .08) }, uGlow: { value: 0 }, uArr: { value: null },
+  uCamPos: { value: new THREE.Vector3() }, uWind: { value: new THREE.Vector3(.11, 0, .08) }, uGlow: { value: 0 }, uArr: { value: null }, uArn: { value: null },
   uPL: { value: Array.from({ length: NL }, v4) }, uPLc: { value: Array.from({ length: NL }, () => new THREE.Vector4()) }, uNL: { value: 0 }, uPolar: { value: ONE },      // the small lights; each has a row in uPolar that says how far it sees, all round
   uSh0: { value: NOSH }, uSh1: { value: NOSH }, uShD: { value: NOSH }, uShM0: { value: new THREE.Matrix4() }, uShM1: { value: new THREE.Matrix4() }, uShMD: { value: new THREE.Matrix4() }, uShP: { value: new THREE.Vector4(0, .001, .001, .001) }, uShOff: { value: .05 },      // shadows: close by, far off, and of whatever moves
   uBounce: { value: new THREE.Color(.94, .95, .9) }, uWet: { value: 0 }, uNz: { value: ONE }, uCl: { value: new THREE.Vector4(0, 0, 0, .0042) }, uTop: { value: ONE }, uTopP: { value: new THREE.Vector4(0, 0, 0, 0) }, uTopY: { value: 0 }, uMist: { value: new THREE.Vector4(0, 0, 5, .016) }, uFoot: { value: new THREE.Vector4(0, -99, 0, .9) },
-  uG: { value: one3([128, 128, 128, 128]) }, uGn: { value: one3([128, 128, 255, 255]) }, uGq: { value: new THREE.Vector4(1, 1, 0, 0) },      // the ground (ground.js)
+  uRel: { value: 1 }, uG: { value: one3([128, 128, 128, 128]) }, uGn: { value: one3([128, 128, 255, 255]) }, uGq: { value: new THREE.Vector4(1, 1, 0, 0) },      // the ground (ground.js)
 };
 
 const VERT = /* glsl */`
@@ -92,7 +92,7 @@ const FRAG = /* glsl */`
 precision highp float; precision mediump sampler2DArray;
 uniform vec3 uSunDir, uSunCol, uShade, uFogCol, uCamPos, uTint, uCharDir, uCharShade; uniform float uFogNear, uFogFar, uFogMax, uBand, uSoft, uRim, uFlash, uAlpha, uGlow, uLit;
 #ifdef USE_ARR
-uniform sampler2DArray uArr;
+uniform highp sampler2DArray uArr, uArn; uniform float uRel;
 #endif
 uniform vec4 uSee;
 #ifdef USE_MAP2
@@ -137,7 +137,8 @@ void main(){
     Gd gd = groundHere(vCol); base = gd.c;
   #else
     #if defined(USE_ARR) && defined(USE_FX)
-      if (vFx.x > -.5) base *= texture(uArr, vec3(vUv, floor(vFx.x + .5))).rgb;
+      vec3 rel = vec3(0.); { vec3 px = dFdx(vW), py = dFdy(vW); vec2 ua = dFdx(vUv), ub = dFdy(vUv); if (vFx.x > -.5) { vec3 at = vec3(vUv, floor(vFx.x + .5)); base *= textureGrad(uArr, at, ua, ub).rgb * 2.;      // what it is covered with: stone, boards, tiles, straw (ground.js), and how that leans at every point, whichever way the surface is turned
+        if (uRel > 0.) { vec2 t = textureGrad(uArn, at, ua, ub).rg * 2. - 1.; float dt = ua.x * ub.y - ua.y * ub.x; if (abs(dt) > 1e-14) { float s = sign(dt); rel = (normalize((px * ub.y - py * ua.y) * s) * t.x + normalize((py * ua.x - px * ub.x) * s) * t.y) * uRel; } } } }
     #endif
   #endif
   #ifdef USE_MAP2
@@ -166,6 +167,9 @@ void main(){
       n = normalize(n + gd.n); float lit = smoothstep(-.12, .98, dot(n, uSunDir)) * sunlit(1.);
     #else
       float lit = smoothstep(uBand - uSoft, uBand + uSoft, dot(n, uSunDir)); if (uLit < .01) lit *= sunlit(lit); lit = max(lit, uLit);
+      #if defined(USE_ARR) && defined(USE_FX)
+        base *= 1. + clamp(dot(rel, uSunDir + vec3(0., .35, 0.)), -.65, .65) * (.36 + .34 * lit); n = normalize(n + rel);
+      #endif
     #endif
     vec3 c = base * mix(uShade * mix(uBounce, vec3(1.), .5 + .5 * n.y) * mix(.56, 1., sky), uSunCol * mix(.86, 1., sky), lit);
   #endif
@@ -209,7 +213,7 @@ export function charLight(cam) { _f.set(0, 0, -1).applyQuaternion(cam.quaternion
 // the shared materials
 export const M = {};
 export function initMaterials(arr) {
-  U.uArr.value = arr;
+  U.uArr.value = arr[0]; U.uArn.value = arr[1];
   M.world = toonMat({ arr: 1, fx: 1, band: .12, soft: .03 });                  // buildings, trees, rocks, props (texture layer per vertex)
   M.worldIn = toonMat({ arr: 1, fx: 1, band: .12, soft: .03, lit: .55 });      // interiors: walls face inward, softly lit
   M.terrain = toonMat({ terrain: 1 });

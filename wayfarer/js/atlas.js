@@ -10,82 +10,16 @@ const cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; 
 const g8 = v => { const n = Math.round(v * 255); return `rgb(${n},${n},${n})`; };
 // draw something at all nine wrap offsets so the tile repeats without a seam
 function wrap(g, x, y, r, fn) { for (const ox of [-SZ, 0, SZ]) for (const oy of [-SZ, 0, SZ]) { if (x + ox + r < 0 || x + ox - r > SZ || y + oy + r < 0 || y + oy - r > SZ) continue; g.save(); g.translate(x + ox, y + oy); fn(); g.restore(); } }
-function blobs(g, r, n, rmin, rmax, tones, a = 1, sq = 1) {
-  for (let i = 0; i < n; i++) { const x = r() * SZ, y = r() * SZ, rad = rmin + r() * (rmax - rmin), rot = r() * 3.14, t = tones[(r() * tones.length) | 0], s = sq * (.7 + r() * .6);
-    g.fillStyle = typeof t === 'number' ? g8(t) : t; g.globalAlpha = a; wrap(g, x, y, rad * 1.5, () => { g.beginPath(); g.ellipse(0, 0, rad, rad * s, rot, 0, TAU); g.fill(); }); }
-  g.globalAlpha = 1;
-}
-function strokes(g, r, n, len, tones, w, vert = true, a = 1) {
-  for (let i = 0; i < n; i++) { const x = r() * SZ, y = r() * SZ, L = len * (.5 + r()), bend = (r() - .5) * L * .4, t = tones[(r() * tones.length) | 0];
-    g.strokeStyle = typeof t === 'number' ? g8(t) : t; g.lineWidth = w * (.6 + r() * .8); g.lineCap = 'round'; g.globalAlpha = a;
-    wrap(g, x, y, L, () => { g.beginPath(); if (vert) { g.moveTo(0, -L / 2); g.quadraticCurveTo(bend, 0, 0, L / 2); } else { g.moveTo(-L / 2, 0); g.quadraticCurveTo(0, bend, L / 2, 0); } g.stroke(); }); }
-  g.globalAlpha = 1;
-}
-const fill = (g, t) => { g.fillStyle = typeof t === 'number' ? g8(t) : t; g.fillRect(0, 0, SZ, SZ); };
 function rrect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 
-// name → painter. The first four are the ground set and their order matters to the terrain shader.
-const PAINT = [
-  ['grass', (g, r) => { fill(g, .93); blobs(g, r, 26, 14, 34, [.87, .9, .97, 1], .8, .7); strokes(g, r, 150, 12, [.8, .84, 1], 2.2, true, .8); blobs(g, r, 14, 2, 4, [1], .9); }],
-  ['dirt', (g, r) => { fill(g, .92); blobs(g, r, 18, 16, 36, [.86, .97], .7, .6); blobs(g, r, 46, 2, 6, [.74, .8, 1], .9, .8); strokes(g, r, 16, 50, [.82], 3, false, .5); }],
-  ['rock', (g, r) => { fill(g, .9); blobs(g, r, 14, 20, 44, [.82, .98], .7, .5); strokes(g, r, 26, 70, [.7, .76], 3, false, .8); strokes(g, r, 18, 26, [.72], 2, true, .7); blobs(g, r, 10, 6, 12, [1], .6, .5); }],
-  ['cobble', (g, r) => { fill(g, .62); const n = 6, s = SZ / n; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const x = i * s + (j % 2 ? s / 2 : 0) + (r() - .5) * 5, y = j * s + (r() - .5) * 4, w = s * (.8 + r() * .12), h = s * (.78 + r() * .12);
-      g.fillStyle = g8(.84 + r() * .16); wrap(g, x + s / 2, y + s / 2, s, () => { rrect(g, -w / 2, -h / 2, w, h, 11); g.fill(); g.fillStyle = 'rgba(255,255,255,.35)'; rrect(g, -w / 2 + 3, -h / 2 + 3, w * .5, h * .28, 6); g.fill(); }); } }],
-  ['plaster', (g, r) => { fill(g, .97); blobs(g, r, 12, 22, 50, [.92, 1], .6, .6); strokes(g, r, 5, 30, [.78], 1.6, true, .7); blobs(g, r, 6, 3, 7, [.84], .8); }],
-  ['stone', (g, r) => { fill(g, .58); const rows = 5, h = SZ / rows; for (let j = 0; j < rows; j++) { let x = (j % 2) * 26 - 10; while (x < SZ) { const w = 44 + r() * 34; g.fillStyle = g8(.8 + r() * .2);
-      const xx = x, ww = w; wrap(g, xx + ww / 2, j * h + h / 2, ww, () => { rrect(g, -ww / 2 + 2.5, -h / 2 + 2.5, ww - 5, h - 5, 7); g.fill(); g.fillStyle = 'rgba(255,255,255,.3)'; g.fillRect(-ww / 2 + 6, -h / 2 + 5, ww - 14, 4); }); x += w; } } }],
-  ['planks', (g, r) => { fill(g, .9); const n = 6, w = SZ / n; for (let i = 0; i < n; i++) { g.fillStyle = g8(.84 + r() * .16); g.fillRect(i * w, 0, w, SZ); g.fillStyle = g8(.55); g.fillRect(i * w, 0, 3, SZ); }
-    strokes(g, r, 60, 46, [.74, .8], 1.6, true, .7); blobs(g, r, 6, 3, 6, [.62], .8, 1.6); }],
-  ['shingle', (g, r) => { fill(g, .7); const rows = 6, h = SZ / rows, n = 5, w = SZ / n; for (let j = rows; j >= -1; j--) for (let i = -1; i <= n; i++) { const x = i * w + (j % 2 ? w / 2 : 0), y = j * h;
-      g.fillStyle = g8(.56); rrect(g, x + 1, y - 2, w - 2, h * 1.5, 16); g.fill(); g.fillStyle = g8(.84 + r() * .16); rrect(g, x + 3, y - 6, w - 6, h * 1.5, 15); g.fill(); g.fillStyle = 'rgba(255,255,255,.3)'; g.fillRect(x + 10, y + h * .5, w - 22, 4); } }],
-  ['thatch', (g, r) => { fill(g, .88); strokes(g, r, 420, 46, [.72, .8, .9, 1], 2.4, true, .9); for (const y of [70, 190]) { g.fillStyle = g8(.62); g.fillRect(0, y, SZ, 7); g.fillStyle = g8(.95); g.fillRect(0, y + 7, SZ, 2); } }],
-  ['window', (g) => { fill(g, .45); g.fillStyle = g8(.62); rrect(g, 10, 10, SZ - 20, SZ - 20, 26); g.fill(); g.fillStyle = '#fff'; rrect(g, 30, 30, SZ - 60, SZ - 60, 16); g.fill();
-    g.fillStyle = 'rgba(190,215,255,.55)'; g.beginPath(); g.moveTo(30, 150); g.lineTo(150, 30); g.lineTo(226, 30); g.lineTo(30, 226); g.fill();
-    g.fillStyle = g8(.5); g.fillRect(SZ / 2 - 6, 26, 12, SZ - 52); g.fillRect(26, SZ / 2 - 6, SZ - 52, 12); }],
-  ['door', (g, r) => { fill(g, .5); g.fillStyle = g8(.9); g.beginPath(); g.moveTo(22, SZ); g.lineTo(22, 110); g.quadraticCurveTo(22, 14, SZ / 2, 14); g.quadraticCurveTo(SZ - 22, 14, SZ - 22, 110); g.lineTo(SZ - 22, SZ); g.fill();
-    for (let i = 1; i < 5; i++) { g.fillStyle = g8(.62); g.fillRect(22 + i * 42.5, 20, 3, SZ); } g.fillStyle = g8(.42); g.fillRect(22, 78, SZ - 44, 16); g.fillRect(22, 190, SZ - 44, 16);
-    g.fillStyle = g8(.75); for (const y of [86, 198]) for (const x of [40, 128, 216]) { g.beginPath(); g.arc(x, y, 5, 0, TAU); g.fill(); }
-    g.strokeStyle = g8(.35); g.lineWidth = 6; g.beginPath(); g.arc(196, 146, 12, 0, TAU); g.stroke(); }],
-  ['bark', (g, r) => { fill(g, .9); strokes(g, r, 120, 70, [.68, .76, 1], 4, true, .8); blobs(g, r, 8, 5, 9, [.6], .7, 1.6); }],
-  ['leaf', (g, r) => { fill(g, .86); blobs(g, r, 60, 10, 22, [.78, .92, 1], .85, .8); for (let i = 0; i < 12; i++) { const x = r() * SZ, y = r() * SZ, rad = 12 + r() * 16, a0 = r() * 6;
-      g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 4; g.lineCap = 'round'; wrap(g, x, y, rad * 2, () => { g.beginPath(); g.arc(0, 0, rad, a0, a0 + 2.2); g.stroke(); }); } }],
-  ['cloth', (g, r) => { fill(g, .95); for (let i = 0; i < 8; i++) { g.fillStyle = g8(i % 2 ? .82 : 1); g.fillRect(i * 32, 0, 32, SZ); } strokes(g, r, 30, 40, [.76], 1.5, false, .5); }],
-  ['metal', (g, r) => { fill(g, .9); blobs(g, r, 10, 20, 50, [.82, 1], .6, .5); for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) { g.strokeStyle = g8(.6); g.lineWidth = 4; g.strokeRect(i * 128 + 2, j * 128 + 2, 124, 124);
-      g.fillStyle = g8(.66); for (const [dx, dy] of [[14, 14], [114, 14], [14, 114], [114, 114]]) { g.beginPath(); g.arc(i * 128 + dx, j * 128 + dy, 5, 0, TAU); g.fill(); } } }],
-  ['flag', (g, r) => { fill(g, .5); const n = 4, s = SZ / n; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { g.fillStyle = g8(.78 + r() * .22); rrect(g, i * s + 3, j * s + 3, s - 6, s - 6, 5); g.fill(); } strokes(g, r, 10, 34, [.55], 2, r() > .5, .8); }],
-  ['crypt', (g, r) => { fill(g, .46); const rows = 4, h = SZ / rows; for (let j = 0; j < rows; j++) { let x = (j % 2) * 30 - 12; while (x < SZ) { const w = 54 + r() * 30, xx = x; g.fillStyle = g8(.74 + r() * .2); wrap(g, xx + w / 2, j * h + h / 2, w, () => { rrect(g, -w / 2 + 3, -h / 2 + 3, w - 6, h - 6, 4); g.fill(); }); x += w; } }
-    strokes(g, r, 12, 40, [.5], 2, true, .8); blobs(g, r, 10, 8, 18, ['rgb(170,205,160)'], .5, .6); }],
-  ['crops', (g, r) => { fill(g, .8); for (let i = 0; i < 8; i++) { g.fillStyle = g8(.66); g.fillRect(i * 32 + 12, 0, 8, SZ); } strokes(g, r, 260, 22, [.9, 1], 3, true, .9); }],
-  ['floorwood', (g, r) => { fill(g, .9); const n = 5, h = SZ / n; for (let j = 0; j < n; j++) { g.fillStyle = g8(.84 + r() * .16); g.fillRect(0, j * h, SZ, h); g.fillStyle = g8(.56); g.fillRect(0, j * h, SZ, 3); const bx = r() * SZ; g.fillRect(bx, j * h, 3, h); }
-    strokes(g, r, 50, 50, [.76], 1.5, false, .6); }],
-  ['books', (g, r) => { fill(g, .34); const cols = ['#c44', '#3a6ea8', '#3f8f52', '#d9a441', '#7a4fa0', '#b9683a', '#ddd6c2', '#2f6f73']; for (let j = 0; j < 3; j++) { let x = 6; const y = j * 85 + 8; while (x < SZ - 12) { const w = 10 + r() * 14, h = 54 + r() * 18;
-      g.fillStyle = cols[(r() * cols.length) | 0]; g.fillRect(x, y + 72 - h, w, h); g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(x + 2, y + 72 - h + 6, w - 4, 3); g.fillRect(x + 2, y + 62, w - 4, 3); x += w + 1.5; }
-      g.fillStyle = g8(.62); g.fillRect(0, y + 72, SZ, 9); } }],
-  ['crate', (g, r) => { fill(g, .86); for (let i = 0; i < 4; i++) { g.fillStyle = g8(.8 + r() * .18); g.fillRect(0, i * 64, SZ, 64); g.fillStyle = g8(.55); g.fillRect(0, i * 64, SZ, 3); }
-    g.fillStyle = g8(.68); g.fillRect(0, 0, SZ, 26); g.fillRect(0, SZ - 26, SZ, 26); g.fillRect(0, 0, 26, SZ); g.fillRect(SZ - 26, 0, 26, SZ);
-    g.save(); g.translate(SZ / 2, SZ / 2); g.rotate(Math.PI / 4); g.fillRect(-160, -13, 320, 26); g.restore(); g.fillStyle = g8(.4); for (const [x, y] of [[13, 13], [243, 13], [13, 243], [243, 243]]) { g.beginPath(); g.arc(x, y, 5, 0, TAU); g.fill(); } }],
-  ['rug', (g) => { fill(g, .9); g.strokeStyle = g8(.62); g.lineWidth = 10; g.strokeRect(14, 14, SZ - 28, SZ - 28); g.lineWidth = 4; g.strokeRect(34, 34, SZ - 68, SZ - 68);
-    g.fillStyle = g8(.7); for (let i = 0; i < 4; i++) { g.save(); g.translate(SZ / 2, SZ / 2); g.rotate(i * Math.PI / 2); g.beginPath(); g.moveTo(0, -70); g.lineTo(26, -30); g.lineTo(0, -8); g.lineTo(-26, -30); g.fill(); g.restore(); } }],
-  ['cave', (g, r) => { fill(g, .8); blobs(g, r, 30, 14, 40, [.66, .74, .92], .8, .7); strokes(g, r, 30, 30, [.56], 2.5, r() > .5, .7); }],
-  ['ash', (g, r) => { fill(g, .92); blobs(g, r, 24, 16, 40, [.84, .98], .7, .5); strokes(g, r, 40, 30, [.8], 2, false, .6); blobs(g, r, 30, 1.5, 3.5, [.66], .8); }],
-];
+// What walls, roofs, floors and furniture are covered with. Each is a square modelled in Blender and photographed straight on (art branch,
+// art/studies/armoury-18, g_wall.py): what colour every part is, and which way it leans. ground.js fetches them; until they come, plain colour.
+export const SURF = ['grass', 'dirt', 'rock', 'cobble', 'plaster', 'stone', 'planks', 'shingle', 'thatch', 'window', 'door', 'bark', 'leaf', 'cloth', 'metal', 'flag', 'crypt', 'crops', 'floorwood', 'books', 'crate', 'rug', 'cave', 'ash', 'timber', 'hewn', 'forged', 'weave'];
 export const TILE = {};
-PAINT.forEach((p, i) => { TILE[p[0]] = i; });
-
-// how far each painted surface is pulled toward its own average colour (detail pieces like doors and windows are left alone)
-const SOFT = { grass: .36, dirt: .42, rock: .36, cobble: .5, plaster: .3, stone: .4, planks: .36, shingle: .22, thatch: .22, bark: .28, leaf: .2, flag: .4, crypt: .38, floorwood: .34, cave: .4, ash: .3 };
-export function buildSurfaceSet() {
-  const n = PAINT.length, data = new Uint8Array(SZ * SZ * 4 * n), c = cv(SZ, SZ), g = c.getContext('2d', { willReadFrequently: true });
-  PAINT.forEach(([name, fn], i) => {
-    g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, SZ, SZ); fn(g, mulberry32(1000 + i * 77));
-    const px = g.getImageData(0, 0, SZ, SZ).data, off = i * SZ * SZ * 4, k = SOFT[name] || 0;
-    if (k) { let r = 0, gr = 0, b = 0; const N = SZ * SZ * 4; for (let q = 0; q < N; q += 4) { r += px[q]; gr += px[q + 1]; b += px[q + 2]; } r /= SZ * SZ; gr /= SZ * SZ; b /= SZ * SZ; for (let q = 0; q < N; q += 4) { px[q] += (r - px[q]) * k; px[q + 1] += (gr - px[q + 1]) * k; px[q + 2] += (b - px[q + 2]) * k; } }      // pull the paint toward its own average: flatter, calmer surfaces
-    for (let y = 0; y < SZ; y++) data.set(px.subarray((SZ - 1 - y) * SZ * 4, (SZ - y) * SZ * 4), off + y * SZ * 4);   // flipped so v runs upward
-  });
-  const tex = new THREE.DataArrayTexture(data, SZ, SZ, n);
-  tex.format = THREE.RGBAFormat; tex.type = THREE.UnsignedByteType; tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-  tex.minFilter = THREE.LinearMipmapLinearFilter; tex.magFilter = THREE.LinearFilter; tex.generateMipmaps = true; tex.needsUpdate = true;
-  return tex;
+SURF.forEach((n, i) => { TILE[n] = i; });
+export function buildSurfaceSet(small) {
+  const S = small ? 256 : 512, n = SURF.length, mk = (v, rg) => { const d = new Uint8Array(S * S * (rg ? 2 : 4) * n).fill(v), t = new THREE.DataArrayTexture(d, S, S, n); t.format = rg ? THREE.RGFormat : THREE.RGBAFormat; t.type = THREE.UnsignedByteType; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = small ? 2 : 4; t.needsUpdate = true; return t; };
+  return [mk(112), mk(128, true)];
 }
 
 // ---------- faces ----------
