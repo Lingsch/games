@@ -49,7 +49,7 @@ export function makeLand(o) {
   for (const i of [...(wall || []), ...(aqua || [])]) { tree[i] = 0; item[i] = 0; }
   if (P.horn || P.stones) { let k = 0; for (let x = -11; x < 12; x++) for (let y = -11; y < 12; y++) if (inb(st.x + x, st.y + y) && item[at(st.x + x, st.y + y)] === 2) k++; for (let q = 0; k < 5 && q < 60; q++) { const x = Math.round(st.x) - 9 + q % 6, y = Math.round(st.y) - 9 + (q / 6 | 0), i = at(x, y); if (inb(x, y) && t[i] === GRASS && (!tree[i] || P.stones) && !item[i] && (x + y) % 2) { item[i] = 2; tree[i] = 0; k++; } } }
   for (const s of springs) for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if (inb(s.x + a, s.y + b)) { tree[at(s.x + a, s.y + b)] = 0; item[at(s.x + a, s.y + b)] = 0; }
-  return { n, t, tree, num, item, caves, start: st, spots, seed: o.seed, map: m, at, inb, reg: n / 4, lvl, springs, wall, gates, aqua, wallX };
+  return { n, t, tree, num, item, caves, start: st, spots, seed: o.seed, map: m, at, inb, reg: n / 4, lvl, springs: P.nospring ? [] : springs, wall, gates, aqua, wallX };
 }
 // clears the plants under a tile
 export const clearTile = (L, i) => { L.tree[i] = 0; L.item[i] = 0; };

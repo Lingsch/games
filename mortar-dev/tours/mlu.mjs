@@ -1,0 +1,3 @@
+// Manchester's City tabs
+import { city } from './lib.mjs';
+export default async T => { const { js, shot, wait } = T, n = process.env.N || 'p'; await city(T, process.env.C || 'm26', 'Manchester'); await js(() => { app.setSpeed(0); app.hud.panel(null); }); for (const t of (process.env.TB || 'cloth,work,haul,weav,vote,air').split(',')) { await js(t => { app.hud.tab.own = t; app.hud.panel(null); app.hud.panel('own'); }, t); await wait(250); await shot('mu_' + t + '_' + n); if (process.env.D) { await js(() => { const p = document.querySelector('#panel .body, #panel .bd') || [...document.querySelectorAll('#panel *')].find(e => e.scrollHeight > e.clientHeight + 20); if (p) p.scrollTop = 1e5; }); await wait(150); await shot('mu_' + t + '2_' + n); } } };

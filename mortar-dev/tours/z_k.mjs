@@ -1,0 +1,2 @@
+import { city } from './lib.mjs';
+export default async T => { const { js, shot, wait } = T; await city(T, 'm26', 'Manchester'); await js(() => { app.setSpeed(0); app.hud.panel(null); }); const r = []; for (let i = 0; i < 16; i++) { r.push(await js(() => { app.play('card'); const c = document.querySelector('#job'); return app.job.H; })); await wait(120); if (i % 4 === 0) await shot('zk_' + i / 4 + process.env.N); await js(() => { app.job?.quit?.(); document.querySelectorAll('.modal').forEach(m => m.shut?.()); }); } console.log(r.join()); };

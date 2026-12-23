@@ -1,0 +1,2 @@
+import { city } from './lib.mjs';
+export default async T => { const { js, shot, wait } = T; await city(T, process.env.C || 'k14', 'Testing'); await js(() => { app.setSpeed(0); app.hud.panel(null); }); console.log(await js(() => { const G = app.G, l = []; for (const [i, n] of G.feastsNow()) if (n) l.push(G.feast(i) || 'held ' + n); return l.join(' | '); })); await wait(500); await shot('fd_a'); await js(() => { app.hud.tab.own = 'faith'; app.hud.panel('own'); }); await wait(300); await shot('fd_b'); };
