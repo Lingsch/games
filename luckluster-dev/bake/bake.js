@@ -1,0 +1,20 @@
+// Runs Wayfarer's own art modules, builds one figure at a time, and turns it into a compact skinned model with baked moves.
+import * as THREE from '/games/wayfarer/js/three.js';
+import { G, S, X, setState } from '/games/wayfarer/js/core.js';
+import { initMaterials, U, M, charMat, charLight, isToon } from '/games/wayfarer/js/toon.js';
+import { buildSurfaceSet } from '/games/wayfarer/js/atlas.js';
+import { makeLook, buildHuman, animate, ATTACKS } from '/games/wayfarer/js/chars.js';
+import { buildBeast, animateBeast, BEASTS, BEAST_MAKERS } from '/games/wayfarer/js/creatures.js';
+import * as FB from '/games/wayfarer/js/farbeasts.js';
+import * as BA from '/games/wayfarer/js/beastart.js';
+import * as FA from '/games/wayfarer/js/foeart.js';
+import * as GA from '/games/wayfarer/js/gearart.js';
+import * as AA from '/games/wayfarer/js/armorart.js';
+import * as CM from '/games/wayfarer/js/charmodels.js';
+window.__errs = []; addEventListener('error', e => __errs.push(String(e.message))); addEventListener('unhandledrejection', e => __errs.push('rej ' + String(e.reason && e.reason.stack || e.reason)));
+setState({ clock: 720, world: { picked: {} }, opts: {} });
+initMaterials(buildSurfaceSet());
+Object.assign(window, { THREE, G, S, X, U, M, charMat, charLight, makeLook, buildHuman, animate, ATTACKS, buildBeast, animateBeast, BEASTS, BEAST_MAKERS, FBx: FB, BA, FA, GA, AA, CM });
+const canvas = document.getElementById('c');
+window.gl = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true }); gl.outputColorSpace = THREE.LinearSRGBColorSpace; gl.setPixelRatio(1); gl.setSize(1200, 800, false);
+window.ready = true; const T = new URLSearchParams(location.search).get("r"); if (T) for (const f of T.split(",")) await import("./" + f + ".js");  window.allReady = true;

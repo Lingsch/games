@@ -1,0 +1,1 @@
+const { ExpressPeerServer } = require('peer'); const http = require('http'), express = require('express'); const app = express(), s = http.createServer(app); app.use('/', ExpressPeerServer(s, { path: '/' })); s.listen(9112, '127.0.0.1', () => console.log('up'));
