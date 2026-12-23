@@ -1,0 +1,5 @@
+import { city, panel } from './lib.mjs';
+const at = (T, t, z) => T.js((t, z) => { const G = app.G; if (t !== null) { G.S.t = t; } app.light(1, true); if (z) app.view.zoom = z; app.goal = null; }, t, z);
+export default async T => { const { shot, wait, js } = T; await city(T, 'late'); await js(() => { app.setSpeed(1); const G = app.G, h = G.S.b.find(b => b.k === 'hearth'); app.view.tx = h.x + 1; app.view.ty = h.y; window.D = Math.floor(G.S.t / 24) * 24; }); const D = await js(() => D);
+  await at(T, D + 8.3, 16); await wait(4000); await shot('v1'); await at(T, D + 9.88, 14); await wait(2500); await shot('v2'); await at(T, D + 20.4, 16); await wait(3000); await shot('v3'); await at(T, D + 21.80, 14); await wait(2500); await shot('v4');
+  await js(() => { app.setSpeed(0); }); const inf = async (k, n, lv) => { await js((k, lv) => { const b = app.G.S.b.filter(b => b.k === k && (lv === undefined || b.lv === lv)).pop(); if (b) { app.select(b); app.fly(b.x, b.y - 3); } else app.hud.say('no ' + k); }, k, lv); await wait(700); await shot(n); }; await inf('home', 'i1'); await inf('lodge', 'i2'); await inf('knap', 'i3'); await inf('hearth', 'i4'); };

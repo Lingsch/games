@@ -1,0 +1,5 @@
+<!DOCTYPE html><meta charset="utf-8"><script type="module">
+import { snd } from '../mortar/js/sound.js'; window.snd = snd;
+window.rec = async (sec, before) => { snd.wake(); const [C, out] = snd.node(); await C.resume(); const L = [], n = C.createScriptProcessor(4096, 2, 2); out.connect(n); n.connect(C.destination); n.onaudioprocess = e => { L.push([e.inputBuffer.getChannelData(0).slice(), e.inputBuffer.getChannelData(1).slice()]); }; if (before) before(); await new Promise(r => setTimeout(r, sec * 1000)); n.disconnect(); let len = 0; for (const l of L) len += l[0].length; const o = new Int16Array(len); let k = 0; for (const l of L) for (let i = 0; i < l[0].length; i++) o[k++] = Math.max(-1, Math.min(1, (l[0][i] + l[1][i]) / 2)) * 32767; let s = ''; const b = new Uint8Array(o.buffer); for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode.apply(null, b.subarray(i, i + 32768)); return [C.sampleRate, btoa(s)]; };
+window.ok = 1;
+</script>

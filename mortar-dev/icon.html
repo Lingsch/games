@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset="utf-8"><body style="margin:0;background:#333"><canvas id="c" style="width:10px;height:10px;position:absolute;left:-99px"></canvas><canvas id="i" width="512" height="512"></canvas>
+<script type="module">
+// The app icon: a hide tent and its fire, with the first stone wall of the next age behind them.
+import { View } from '../mortar/js/view.js'; import { make } from '../mortar/js/kit.js'; import * as A from '../mortar/js/ages/caves-art.js';
+const v = new View(document.getElementById('c'), 0), g = document.getElementById('i').getContext('2d'), sky = g.createLinearGradient(0, 0, 0, 512); sky.addColorStop(0, '#f3b35a'); sky.addColorStop(.62, '#f7dca0'); g.fillStyle = sky; g.fillRect(0, 0, 512, 512); g.fillStyle = '#fbe9bd'; g.beginPath(); g.arc(352, 190, 92, 0, 7); g.fill();
+const put = (geo, x, y, h, el = .22) => { const m = v.side(geo, 520, el), w = h * m.w / m.h; g.drawImage(m.c, x - w / 2, y - h, w, h); }, sh = (x, y, rx, ry) => { g.fillStyle = 'rgba(40,34,10,.28)'; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill(); };
+// steps of a brick tower, going up
+const tower = make(b => { let z = 0; for (const [w, h, c] of [[1.0, .34, '#b97b4a'], [.74, .30, '#c78a55'], [.50, .28, '#d39a62'], [.28, .24, '#dba974']]) { b.box(0, 0, z, w, w, h, c, .95); for (let i = 0; i < 5; i++) b.box(-w * .38 + i * w * .19, -w / 2 + .004, z + .03, w * .07, .03, h * .8, '#a5683c'); z += h; } for (let i = 0; i < 9; i++) b.box(0, -.52 - i * .055, 0, .20, .06, .34 - i * .037, '#e0b685'); });
+g.fillStyle = '#7f9550'; g.beginPath(); g.moveTo(0, 352); g.quadraticCurveTo(150, 316, 330, 338); g.quadraticCurveTo(440, 350, 512, 330); g.lineTo(512, 512); g.lineTo(0, 512); g.fill(); put(tower, 344, 384, 236); g.fillStyle = '#93ab5a'; g.beginPath(); g.moveTo(0, 392); g.quadraticCurveTo(180, 350, 512, 384); g.lineTo(512, 512); g.lineTo(0, 512); g.fill();
+sh(196, 450, 140, 22); put(A.model('home', 1), 190, 460, 330); sh(372, 474, 74, 13); put(A.model('hearth', 1), 372, 486, 104, .42);
+for (const s of [180, 192, 512]) { const c = document.createElement('canvas'); c.width = c.height = s; const q = c.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(g.canvas, 0, 0, s, s); (window.out ||= {})[s] = c.toDataURL('image/png'); }
+</script>

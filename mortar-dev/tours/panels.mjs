@@ -1,0 +1,2 @@
+import { city, panel } from './lib.mjs';
+export default async T => { const { shot, wait, js } = T; await city(T, 'mid'); await js(() => app.setSpeed(0)); await shot('p0'); for (const [i, k, t] of [[1, 'people', 'mood'], [2, 'people', 'customs'], [3, 'people', 'shares'], [4, 'people', 'nights'], [5, 'ideas'], [6, 'goals', 'asks'], [7, 'goals', 'goals'], [8, 'goals', 'jobs'], [9, 'bands', 'trade'], [10, 'bands', 'rivals'], [11, 'more'], [12, 'stores'], [13, 'log'], [14, 'rules'], [15, 'build']]) { await panel(T, k, t); await wait(500); await shot('p' + i); } };

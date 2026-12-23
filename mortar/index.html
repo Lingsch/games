@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Build a city in every age, from the first fires to the first towns on other worlds.">
+<title>Time and Mortar</title>
+<meta name="apple-mobile-web-app-title" content="Time and Mortar">
+<meta name="theme-color" content="#8f9b74">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="stylesheet" href="style.css?v=1.0">
+<!-- modules: written by mortar-dev/stamp.mjs, so that an update never mixes new files with ones the browser kept -->
+<script type="importmap">{"imports":{"./js/ages/caves-art.js":"./js/ages/caves-art.js?v=1.0","./js/ages/caves.js":"./js/ages/caves.js?v=1.0","./js/hud.js":"./js/hud.js?v=1.0","./js/icons.js":"./js/icons.js?v=1.0","./js/jobs.js":"./js/jobs.js?v=1.0","./js/kit.js":"./js/kit.js?v=1.0","./js/land.js":"./js/land.js?v=1.0","./js/main.js":"./js/main.js?v=1.0","./js/meta.js":"./js/meta.js?v=1.0","./js/screens.js":"./js/screens.js?v=1.0","./js/sim.js":"./js/sim.js?v=1.0","./js/sound.js":"./js/sound.js?v=1.0","./js/things.js":"./js/things.js?v=1.0","./js/three.js":"./js/three.js?v=1.0","./js/town.js":"./js/town.js?v=1.0","./js/ui.js":"./js/ui.js?v=1.0","./js/util.js":"./js/util.js?v=1.0","./js/ver.js":"./js/ver.js?v=1.0","./js/view.js":"./js/view.js?v=1.0"}}</script>
+</head><body>
+<canvas id="c" tabindex="-1" aria-label="The land"></canvas>
+<div id="ui"></div>
+<div id="boot"><span>Time and Mortar</span><i><b></b></i></div>
+<script>
+// Says so when a file does not arrive, instead of leaving the loading bar standing there.
+function bootSay(title, small, bad) { var b = document.getElementById('boot'); if (!b) return; if (bad) { if (b.dataset.bad) return; b.dataset.bad = 1; b.textContent = ''; var t = document.createElement('span'); t.textContent = title; b.append(t); } var o = b.querySelector('small'); if (o) o.remove(); var s = document.createElement('small'); s.textContent = small; b.append(s); if (bad) { var a = document.createElement('button'); a.type = 'button'; a.className = 'main'; a.textContent = 'Try again'; a.onclick = function () { location.reload(); }; b.append(a); } }
+var bootSlow = setTimeout(function () { bootSay('', 'Still loading. A weak connection can take a minute.'); }, 15000);
+</script>
+<script src="../sync.js"></script>
+<script type="module" src="js/main.js?v=1.0" onerror="clearTimeout(bootSlow); bootSay('Time and Mortar did not load', 'Part of the game did not arrive. Check the connection, then try again.', true)"></script>
+<noscript>Time and Mortar needs JavaScript to run.</noscript>
+</body></html>
