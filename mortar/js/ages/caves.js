@@ -133,7 +133,7 @@ export const CAVES = {
     { id: 'lodge', t: "Send out hunters. The closer a lodge stands to a herd, the more they bring home.", go: 'build:lodge', ok: G => G.S.b.some(b => b.k === 'lodge') },
     { id: 'homes', t: 'More people will come if there is room for them. Add homes inside the circle of the fire.', go: 'build:home', ok: G => G.S.b.filter(b => b.k === 'home' || b.k === 'cavehome').length >= 5 },
     { id: 'water', t: 'Put a water place near the homes. A home needs warmth and water before you can improve it.', go: 'build:water', ok: G => G.S.b.some(b => b.k === 'water') },
-    { id: 'tent', t: 'Tap a lean-to and improve it to a hide tent. Better homes hold more people and give more shells.', ok: G => G.homesAt(1) > 0 },
+    { id: 'tent', t: 'Tap a lean-to and improve it to a hide tent. Better homes hold more people and give more shells.', go: 'find:home', ok: G => G.homesAt(1) > 0 },
     { id: 'ring', t: "Build a storyteller's ring. People are happier near it, and new ideas start there.", go: 'build:story', ok: G => G.S.b.some(b => b.k === 'story') },
     { id: 'idea', t: 'Choose something for people to work out.', go: 'ideas', b: 'Choose', ok: G => !!G.S.focus || Object.keys(G.S.ideas).length > 0 },
     { id: 'dry', t: 'Winter gives no berries. Work out drying racks, then build a smoking rack to keep meat and fish.', go: 'build:smoke', when: G => G.sl.goods >= 1 && !G.place.noSnow, ok: G => G.S.b.some(b => b.k === 'smoke') || G.year > 1 },

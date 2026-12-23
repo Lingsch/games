@@ -3,7 +3,7 @@ const mix = (a, o) => { const r = { ...a }; for (const k in o) if (o[k] === 0) d
 // away from Rome a town council runs things, and nobody is called a consul or a senator
 const town = (A, names) => ({
   leader: { ...A.leader, title: 'Magistrate', how: 'The council is choosing a magistrate.', ...(names ? { names } : {}) }, groups: { ...A.groups, senate: ['Councilors', 'column'] },
-  w: { ...A.w, first: 'Nobody yet. The council chooses the first magistrate after a year.', winT: 'The council has an offer', winP: 'The city has the people, the silver, the great work and the ideas. The council would like to name you father of the city. Accepting finishes this age and pays Keystones. You can keep playing afterwards for as long as you like.', won: (n, y, p) => `In ${y} the council of ${n} voted you the title, and ${p} people came out to hear it read.` }
+  w: { ...A.w, first: 'Nobody yet. The council chooses the first magistrate after a year.', can: 'You have everything the council was waiting for.', winT: 'The council has an offer', winP: 'The city has the people, the silver, the great work and the ideas. The council would like to name you father of the city. Accepting finishes this age and pays Keystones. You can keep playing afterwards for as long as you like.', won: (n, y, p) => `In ${y} the council of ${n} voted you the title, and ${p} people came out to hear it read.` }
 });
 export const NAMES = {
   pompeii: ['Herculaneum', 'Stabiae', 'Oplontis', 'Nuceria', 'Surrentum', 'Misenum', 'Baiae', 'Cumae', 'Puteoli', 'Neapolis', 'Salernum', 'Abellinum', 'Paestum', 'Liternum', 'Atella', 'Acerrae'],
