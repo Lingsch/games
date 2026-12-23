@@ -9,8 +9,10 @@ import * as R from './render.js';
 import * as M from './models.js';
 import { frostCoralGeo } from './flora8.js';
 import { build, P, T, Cone, Cyl, Box, Sph, Oct } from './models.js';
+import * as SC from './sets.js';
+import { prop as pr } from './sets.js';
 import { H, HN, hgt, world, addWall, linkDoors, mergeBuilt, mat4, meshWithOutline, registerZone, ZONE_SIZE } from './world.js';
-import { groundMesh } from './zones.js';
+import { groundMesh, mark } from './zones.js';
 import { MOBS, QUESTS, GIVERS, xpNeed } from './data.js';
 import { MOB_LORE, TALK } from './dialogue.js';
 import { LORE, SCENES } from './story.js';
@@ -38,8 +40,8 @@ addKinds({
   n_wynne: [sfig({ body: 'coat', head: 'hood', r: 'lantern', l: 'slate', cloak: '#e8e2d0' }, pal('#e8e2d0', '#c8b890', '#d8b24a', '#ffe9a0'), 0), HUM, .05, .03],
   n_rook: [sfig({ body: 'suit', knee: true, head: 'hood', r: 'rifle', l: null, cloak: '#d8dce4' }, pal('#d8dce4', '#8a9098', '#3a5a8a', '#6ad8ff'), 1), HUM, .05, .03],
   n_mira: [sfig({ body: 'suit', vest: true, head: 'headset', r: null, l: null, hair: '#2b1d14' }, REP, 2), HUM, .05, .03],
-  gravemark: [build([P(T(Box(.7, 1.1, .16), 0, .55), 0, O, '#8a9098'), P(T(Box(.3, .3, .05), 0, .8, .09), 0, O, '#6ad8ff', .8), P(T(Box(1.4, .5, 2.2), 0, -.1, 1.3), 0, O, '#1c2026')]), STILL, 0, .03],
-  cache: [build([P(T(Box(1.2, .7, .9), 0, .35), 0, O, '#3a5a8a'), P(T(Box(1.24, .1, .94), 0, .6), 0, O, '#e8e2d0'), P(T(Sph(.6, 8, 5, 0, TAU, 0, Math.PI / 2), .1, .5, 0, 0, 0, 0, 1.2, .5, 1), 0, O, '#f0f4f8')]), STILL, 0, .03],
+  gravemark: pr('gravemark', ['#8a94a0', '#3a4048', '#d8b24a', '#6ad8ff']),
+  cache: pr('cache', ['#3a5a8a', '#22303e', '#e8e2d0', '#6ad8ff']),
 });
 
 const mob = (name, kind, o) => ({ name, kind, hpM: 1, dmgM: 1, spd: 5.4, range: 2.4, weak: 'fire', resist: 'frost', scale: 1, aggro: 9, social: 7, ...o });
@@ -91,11 +93,10 @@ registerZone('fort', seed => {
   const SNOW = new THREE.Color('#f0f4f8'), BLUE = new THREE.Color('#c8d8e8'), ROCK = new THREE.Color('#6a7078'), ICE = new THREE.Color('#a8d0e0'), PAVE = new THREE.Color('#7a8088'), ROAD = new THREE.Color('#b8b0a0'), PADC = new THREE.Color('#4a4e54'), GRAVE = new THREE.Color('#5a5a66');
   const colorAt = (x, z) => {
     const h = hgt(x, z); let c = SNOW.clone().lerp(BLUE, N.fbm(x * .02, z * .02, 3) * .9);
-    c.lerp(ICE, sm((N.fbm(x * .012 + 4, z * .012, 2) - .58) * 6) * .6); if (h > 13) c.lerp(ROCK, sm((h - 13) / 4));
+    c.lerp(ICE, mark('p', sm((N.fbm(x * .012 + 4, z * .012, 2) - .54) * 7)) * .6); if (h > 13) c.lerp(ROCK, mark('r', sm((h - 13) / 4) * .85));
     if (Math.hypot((x - Bw.x) * 1.5, z - Bw.z) < Bw.R) c.lerp(GRAVE, .5);
-    if (Math.abs(x - roadX(z)) < 4 && z > -150 && z < 160) c.lerp(ROAD, .45);
-    if (Math.hypot(x - Ft.x, z - Ft.z) < Ft.R - 1) c.lerp(PAVE, .65);
-    const dp = Math.hypot(x - Pad.x, z - Pad.z); if (dp < Pad.R) { c.lerp(PADC, .85); if (Math.abs(dp - Pad.R + 1.5) < .6) c.lerp(new THREE.Color('#6ad8ff'), .8); }
+    { const rd = Math.abs(x - roadX(z)); if (rd < 6.5 && z > -150 && z < 160) c.lerp(ROAD, .35 * mark('t', sm((6.5 - rd) / 3))); const dt = Math.hypot(x - Ft.x, z - Ft.z); if (dt < Ft.R + 1) c.lerp(PAVE, .65 * mark('f', sm((Ft.R + 1 - dt) / 3.4))); }
+    const dp = Math.hypot(x - Pad.x, z - Pad.z); if (dp < Pad.R + 1) { mark('f', sm((Pad.R + 1 - dp) / 1.6)); c.lerp(PADC, .85); if (Math.abs(dp - Pad.R + 1.5) < .6) c.lerp(new THREE.Color('#6ad8ff'), .8); }
     const sh = .92 + N.n2(x * .3, z * .3) * .12; return new THREE.Color(c.r * sh, c.g * sh, c.b * sh);
   };
   groundMesh(colorAt);
@@ -105,21 +106,21 @@ registerZone('fort', seed => {
   const solid = (x, z, w, d, ry = 0) => { const c = Math.cos(ry), s = Math.sin(ry), pt = (lx, lz) => [x + lx * c + lz * s, z - lx * s + lz * c]; const k = [pt(-w / 2, -d / 2), pt(w / 2, -d / 2), pt(w / 2, d / 2), pt(-w / 2, d / 2)]; for (let i = 0; i < 4; i++) addWall(k[i][0], k[i][1], k[(i + 1) % 4][0], k[(i + 1) % 4][1], .3); };
   const round = (x, z, r) => { for (let k = 0; k < 8; k++) { const a = k / 8 * TAU, b = (k + 1) / 8 * TAU; addWall(x + Math.cos(a) * r, z + Math.sin(a) * r, x + Math.cos(b) * r, z + Math.sin(b) * r, .3); } };
   // Fort Lastlight: a ring of blast wall with gates north and east, barracks, and the order's chapter house with its lamp
-  { const Rr = Ft.R, n = 26, len = TAU * Rr / n + .3, seg = build([P(T(Box(len, 5, 1.2), 0, 2.5), 0, O, '#6a7480'), P(T(Box(len, .3, 1.3), 0, 4.2), 0, O, '#6ad8ff', 1.2), P(T(Box(len, .6, 1.6), 0, .3), 0, O, '#3a4048')]);
+  { const Rr = Ft.R, n = 26, len = TAU * Rr / n + .3, seg = pr('wall_fort', ['#7a8896', '#4a5058', '#2e5a9e', '#6ad8ff'], { sx: len / 7.5, lamp: .5 });
     for (let k = 0; k < n; k++) { const a = k / n * TAU; if (Math.abs(a - Math.PI * 1.5) < .2 || a < .16 || a > TAU - .16) continue; put(seg, Ft.x + Math.cos(a) * Rr, Ft.z + Math.sin(a) * Rr, -a - Math.PI / 2); const a1 = a - TAU / n / 2, a3 = a + TAU / n / 2; addWall(Ft.x + Math.cos(a1) * Rr, Ft.z + Math.sin(a1) * Rr, Ft.x + Math.cos(a3) * Rr, Ft.z + Math.sin(a3) * Rr, .9); }
-    for (const a of [.5, 1.3, 2.1, 2.9, 3.7, 5.6]) put(build([P(T(Box(3, 8, 3), 0, 4), 0, O, '#5a6470'), P(T(Box(3.6, .8, 3.6), 0, 8.2), 0, O, '#3a4048'), P(T(Box(.5, .5, .5), 0, 9), 0, O, '#6ad8ff', 2.4)]), Ft.x + Math.cos(a) * Rr, Ft.z + Math.sin(a) * Rr); }
+    for (const a of [.5, 1.3, 2.1, 2.9, 3.7, 5.6]) put(pr('tower_fort', ['#7a8896', '#4a5058', '#2e5a9e', '#6ad8ff']), Ft.x + Math.cos(a) * Rr, Ft.z + Math.sin(a) * Rr); }
   for (const [dx, dz, ry, w, d, col, trim] of [[-15, -10, 0, 11, 6, '#8a94a0', '#2e5a9e'], [13, -13, 0, 9, 5, '#8a94a0', '#2e5a9e'], [-19, 8, Math.PI / 2, 8, 5, '#9aa4b0', '#e8e2d0'], [17, 9, -Math.PI / 2, 8, 6, '#8a94a0', '#c8782a']]) { put(habGeo(w, d, col, trim), Ft.x + dx, Ft.z + dz, ry); solid(Ft.x + dx, Ft.z + dz, w, d, ry); }
   put(domeGeo(4.4, '#e8e2d0'), Ft.x - 3, Ft.z + 17, Math.PI); round(Ft.x - 3, Ft.z + 17, 4);
-  put(build([P(T(Cyl(.5, .7, 6, 6), 0, 3), 0, O, '#e8e2d0'), P(T(Oct(1), 0, 7.2), 0, O, '#ffe9a0', 3)]), Ft.x + 3, Ft.z + 1); solid(Ft.x + 3, Ft.z + 1, 1.2, 1.2);
+  put(pr('lampspire', ['#e8e2d0', '#6a7480', '#d8b24a', '#ffe9a0']), Ft.x + 3, Ft.z + 1); solid(Ft.x + 3, Ft.z + 1, 1.2, 1.2);
   put(mastGeo(), Ft.x + 22, Ft.z - 18);
   for (const [dx, dz] of [[-8, -4], [9, -3], [-4, 8], [10, 12], [-14, 0], [36, 6], [48, 8]]) put(lampGeo(), Ft.x + dx, Ft.z + dz);
   put(shipGeo('#c8d0d8', '#2e5a9e'), Pad.x, Pad.z, Math.PI); solid(Pad.x, Pad.z - 1, 9, 13);
   // the listening post: Imperial dishes on a ridge
-  for (let k = 0; k < 5; k++) { const a = k / 5 * TAU; put(build([P(T(Cyl(.3, .5, 7, 5), 0, 3.5), 0, O, '#2e2e34'), P(T(Cone(2.6, 1.4, 10), 0, 7.6, 0, Math.PI - .7), 0, O, '#3a3a40'), P(T(Oct(.3), 0, 8.4, 1), 0, O, '#ff4a3a', 2.4)]), Ps.x + Math.cos(a) * 14, Ps.z + Math.sin(a) * 14, a); }
-  put(habGeo(7, 5, '#2e2e34', '#c0392b'), Ps.x, Ps.z, .5); solid(Ps.x, Ps.z, 7, 5, .5);
+  for (let k = 0; k < 5; k++) { const a = k / 5 * TAU; put(pr('bigdish', ['#4a4a52', '#2e2e34', '#c0392b', '#ff4a3a']), Ps.x + Math.cos(a) * 14, Ps.z + Math.sin(a) * 14, a); }
+  put(pr('hab_cinder_m', ['#3a3a44', '#26262e', '#c0392b', '#ff4a3a'], { sx: .9 }), Ps.x, Ps.z, .5); solid(Ps.x, Ps.z, 7, 5, .5);
   // the Barrow Cut: rows of markers, and at the bottom the old vault door
-  for (let i = 0; i < 44; i++) put(build([P(T(Box(.7, 1.1, .16), 0, .55, 0, 0, 0, (rng() - .5) * .3), 0, O, '#8a9098')]), Bw.x + (rng() - .5) * 46, Bw.z + (rng() - .5) * 76, rng() * .4);
-  put(build([P(T(Box(12, 9, 4), 0, 4.5, -1), 0, O, '#4a5058'), P(T(Box(4.4, 6, .6), 0, 3, 1.2), 0, O, '#0b0a0e'), P(T(Oct(.6), 0, 7.4, 1.2), 0, O, '#8dff5a', 2.4)]), Bw.x, Bw.z - 40); addWall(Bw.x - 6, Bw.z - 40, Bw.x + 6, Bw.z - 40, 2);
+  for (let i = 0; i < 44; i++) put(pr('grave', ['#8a94a0', '#4a5058', '#d8b24a', '#6ad8ff']), Bw.x + (rng() - .5) * 46, Bw.z + (rng() - .5) * 76, rng() * .4);
+  put(pr('vault_fort', ['#5a646e', '#3a4048', null, '#8dff5a']), Bw.x, Bw.z - 40); addWall(Bw.x - 6, Bw.z - 40, Bw.x + 6, Bw.z - 40, 2);
   for (let k = 0; k < 9; k++) put(crateGeo(), Ft.x + 13 + rng() * 6, Ft.z + 15 + rng() * 5, rng() * TAU, .8 + rng() * .5);
   meshWithOutline(mergeBuilt(items), .05); linkDoors();
   world.places = [{ name: 'Fort Lastlight', x: Ft.x, z: Ft.z, R: Ft.R + 2, kind: 'town' }, { name: 'The Landing Pad', x: Pad.x, z: Pad.z, R: Pad.R, kind: 'town' }, { name: 'Deserters\' Camps', x: D4.road.x, z: D4.road.z, R: 50, kind: 'camp' }, { name: 'The Imperial Listening Post', x: Ps.x, z: Ps.z, R: Ps.R, kind: 'camp' }, { name: 'The Barrow Cut', x: Bw.x, z: Bw.z, R: Bw.R, kind: 'dungeon' }];
@@ -158,7 +159,7 @@ registerZone('fort', seed => {
   for (let n = 0; n < 9000; n++) { const x = (rng() * 2 - 1) * (WH - 8), z = (rng() * 2 - 1) * (WH - 8), h = hgt(x, z);
     if (world.clearSpots.some(c => Math.hypot(c.x - x, c.z - z) < c.r - 12) || Math.abs(x - roadX(z)) < 5 && z > -150 && z < 160) continue; const r = rng();
     if (r < .05 && N.fbm(x * .01 + 20, z * .01, 2) > .5) pines.push([x, h - .2, z, rng() * 6.3, 0, 0, 1 + rng() * 1.3]); else if (r < .03 || h > 13 && r < .15) rocks.push([x, h - .3, z, rng() * 6.3, 0, 0, .7 + rng() * 1.8]); }
-  addChunked(frostCoralGeo(), propMat, pines, .04); addChunked(M.rockGeo('#8a9098', '#e8eef4'), propMat, rocks, .04);
+  addChunked(SC.R.fort.tree, propMat, pines, .04); addChunked(SC.R.fort.rock, propMat, rocks, .04);
   world.trees = pines.map(t => ({ x: t[0], z: t[2], r: .4 }));
   world.minimap = minimapFrom(colorAt);
   return world;

@@ -16,7 +16,8 @@ function legs(col, boot, w = .11, knee = null) {
 }
 // o: body (armor, suit, coat, wraps) · head (helmet, visor, cap, hood, hat, headset, bald, bare, droid) · r and l (what each hand holds)
 // extras: heavy, vest, knee, pack, coils, bandolier, scarf, cloak, drone, pet, arms4, skin, hair · p: a main, b second, t trim, g glow
-export function sfig(o, p, sk = 0) {
+export function sfig(o, p, sk = 0) { return { userData: { fig: [o, p, sk] }, lazy: () => sfigGeo(o, p, sk) }; }
+function sfigGeo(o, p, sk = 0) {
   const parts = [], add = (...x) => parts.push(...x), A3 = [.26, 1.38, 0], A4 = [-.26, 1.38, 0], HD = [0, 1.44, 0];
   const skin = o.skin || SKIN[sk % 4], hair = o.hair || HAIR[(sk * 3 + 1) % HAIR.length];
   if (o.body === 'armor') {

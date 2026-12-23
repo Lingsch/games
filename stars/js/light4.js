@@ -13,7 +13,7 @@ X.path = () => X.newPath || S.ext?.path || 'smuggler';
 const LIGHT = ['wardancer', 'lifebinder', 'knifeshade', 'warlock'];
 Object.defineProperty(X, 'hiddenCls', { get: () => X.path() === 'smuggler' ? LIGHT : [], configurable: true });
 X.magicCls = LIGHT;
-const ZONE_PATH = { moon: 'smuggler', sunder: 'smuggler', fort: 'justice', city: 'justice', cinder: 'dark', hollow: 'dark' };
+export const ZONE_PATH = { moon: 'smuggler', sunder: 'smuggler', fort: 'justice', city: 'justice', cinder: 'dark', hollow: 'dark' };
 X.lfgOk = d => !ZONE_PATH[d.zone] || ZONE_PATH[d.zone] === X.path();
 const SHIPS = { justice: ['Vigilant', ['#c8d0d8', '#2e5a9e']], dark: ['Eventide', ['#2c2c34', '#c0392b']] };
 X.shipName = () => SHIPS[X.path()]?.[0] || 'Second Chance';

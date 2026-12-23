@@ -244,7 +244,7 @@ const VMhead = () => build([P(T(Box(.7, .95, .16), 0, .45, 0, 0, 0, .1), 0, O, '
 function minimapFromLocal(colorAt) {
   const mm = document.createElement('canvas'); mm.width = mm.height = 200; const g = mm.getContext('2d'), img = g.createImageData(200, 200);
   for (let y = 0; y < 200; y++) for (let x = 0; x < 200; x++) { const wx = x * (2 * WH / 200) - WH, wz = y * (2 * WH / 200) - WH, c = colorAt(wx, wz), o = (y * 200 + x) * 4;
-    img.data[o] = Math.min(255, c.r ** (1 / 2.2) * 255); img.data[o + 1] = Math.min(255, c.g ** (1 / 2.2) * 255); img.data[o + 2] = Math.min(255, c.b ** (1 / 2.2) * 255); img.data[o + 3] = 255; }
+    img.data[o] = Math.min(255, c.r * 255); img.data[o + 1] = Math.min(255, c.g * 255); img.data[o + 2] = Math.min(255, c.b * 255); img.data[o + 3] = 255; }
   g.putImageData(img, 0, 0); return mm;
 }
 

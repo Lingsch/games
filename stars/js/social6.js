@@ -139,6 +139,8 @@ export function queue(key, guildRun = false) {
   chat('sys', null, `You join the queue for ${d.name}.`);
   return null;
 }
+// the hardest raid you may enter just now
+const nightKey = () => Object.keys(LFG_D).filter(k => LFG_D[k].raid && !LFG_D[k].raid()).sort((a, b) => LFG_D[b].lvl[1] - LFG_D[a].lvl[1])[0] || Object.keys(LFG_D).find(k => LFG_D[k].raid);
 export const cancelQueue = () => { if (S.ext.lfg) chat('sys', null, 'You leave the queue.'); S.ext.lfg = null; };
 function needed() {
   const have = { tank: 0, healer: 0, dps: 0 }; for (const p of S.party) have[roleOf6(p.cls)]++;
@@ -147,7 +149,7 @@ function needed() {
   return n;
 }
 function fillGroup(key, guildRun) {
-  const d = LFG_D[key], h = S.hero, need = needed(), L = clamp(Math.round((Math.max(h.lvl, d.lvl[0]) + Math.min(h.lvl + 1, d.lvl[1])) / 2), 1, 20), used = new Set([...S.party.map(p => p.name), ...S.fakes.map(f => f.name)]);
+  const d = LFG_D[key], h = S.hero, need = needed(), L = clamp(Math.round((Math.max(h.lvl, d.lvl[0]) + Math.min(h.lvl + 1, d.lvl[1])) / 2), 1, 50), used = new Set([...S.party.map(p => p.name), ...S.fakes.map(f => f.name)]);
   const joined = [];
   for (const role of ['tank', 'healer', 'dps']) for (let i = 0; i < need[role]; i++) {
     if (S.party.length >= Game.partyCap()) break;
@@ -158,7 +160,7 @@ function fillGroup(key, guildRun) {
     else {
       const name = pick(FAKE_NAMES.filter(n => !used.has(n))) || 'Wanderer' + irnd(10, 99); used.add(name);
       const pool = CLASS_KEYS.filter(k => roleOf6(k) === role && !(X.hiddenCls || []).includes(k)), cls = pick(pool);
-      f = Game.addMate({ name, cls, lvl: clamp(L + irnd(-1, 1), 1, 20), pal: 1 + irnd(0, 1), persona: pick(PERSONAS), guild: guildRun && G() ? G().name : Math.random() < .5 ? pick(GUILDS) : null, mood: 0 }, h);
+      f = Game.addMate({ name, cls, lvl: clamp(L + irnd(-1, 1), 1, 50), pal: 1 + irnd(0, 1), persona: pick(PERSONAS), guild: guildRun && G() ? G().name : Math.random() < .5 ? pick(GUILDS) : null, mood: 0 }, h);
     }
     joined.push(f);
   }
@@ -188,7 +190,7 @@ export const matPrice = k => { const a = AH(); return Math.max(1, Math.round((a.
 const fairGear = it => Math.round(it.value * (2.2 + it.rarity * .8) * (it.crafted || it.set ? 1.5 : 1));
 function restock() {
   const a = AH(), L = S.hero?.lvl || 1; a.list = a.list.filter(l => S.time - l.t < 1800);
-  while (a.list.length < 10) { const it = randomGear(clamp(L + irnd(-2, 2), 1, 20), Math.random() < .6 ? S.heroCls : null, .55); a.list.push({ item: it, price: Math.round(fairGear(it) * rnd(.8, 1.4)), by: pick(S.fakes.length ? S.fakes : [{ name: 'Someone' }]).name, t: S.time }); }
+  while (a.list.length < 10) { const it = randomGear(clamp(L + irnd(-2, 2), 1, 50), Math.random() < .6 ? S.heroCls : null, .55); a.list.push({ item: it, price: Math.round(fairGear(it) * rnd(.8, 1.4)), by: pick(S.fakes.length ? S.fakes : [{ name: 'Someone' }]).name, t: S.time }); }
   for (const k in BASE_PRICE) a.price[k] = clamp(((a.price[k] ?? 1) * 4 + 1) / 5 * rnd(.95, 1.05), .4, 3);   // prices drift back toward normal
 }
 // every so often, fake players buy what you've listed. The closer your price is to fair, the sooner it sells.
@@ -297,7 +299,7 @@ X.book.push(['guild', 'Guild', body => {
     body.appendChild(el(`<h3 style="font:700 13px Orbitron;margin:8px 0 4px;color:var(--dim)">Recruit</h3>`));
     for (const f of pool) { const c = el(`<div class="who"><div><b>${esc(f.name)}</b> <small>L${f.lvl} ${CLASSES[f.cls].name}${f.fake.guild ? ' · &lt;' + esc(f.fake.guild) + '&gt;' : ''}</small></div><button>Recruit</button></div>`); c.querySelector('button').onclick = () => { const m = recruit(f); if (m) toast(m); refreshSheet(); }; body.appendChild(c); }
   }
-  { const r = el(`<div class="card" style="text-align:left;padding:8px"><b>Raid night</b><p style="margin:2px 0;font-size:13px">Call the guild to Between Worlds. Guildmates come first, and the guild fills the rest of the twelve.</p><div class="acts"><button>Call the raid</button></div></div>`); r.querySelector('button').onclick = () => { const m = queue('between', true); if (m) toast(m); else chat('guild', S.hero.name, 'Raid night! Between Worlds, who\'s in?'); refreshSheet(); }; body.appendChild(r); }
+  { const r = el(`<div class="card" style="text-align:left;padding:8px"><b>Raid night</b><p style="margin:2px 0;font-size:13px">Call the guild to ${esc(LFG_D[nightKey()]?.name || 'a raid')}. Guildmates come first, and the guild fills the rest of the twelve.</p><div class="acts"><button>Call the raid</button></div></div>`); r.querySelector('button').onclick = () => { const m = queue(nightKey(), true); if (m) toast(m); else chat('guild', S.hero.name, `Raid night! ${LFG_D[nightKey()].name}, who is in?`); refreshSheet(); }; body.appendChild(r); }
   const b = el('<div class="acts" style="margin-top:10px"><button style="color:#ff8a6a">Leave guild</button></div>'); b.querySelector('button').onclick = () => { leaveGuild(); refreshSheet(); }; body.appendChild(b);
 }]);
 X.book.push(['lfg', 'LFG', body => {
@@ -306,9 +308,9 @@ X.book.push(['lfg', 'LFG', body => {
   body.appendChild(el(`<p style="margin:0 0 6px">Your group: ${S.party.length}/${Game.partyCap()} · still needed: ${need.tank ? need.tank + ' tank ' : ''}${need.healer ? need.healer + ' healer ' : ''}${need.dps ? need.dps + ' damage' : ''}${!need.tank && !need.healer && !need.dps ? 'nobody' : ''}</p>`));
   if (q) { const c = el(`<div class="card" style="padding:8px">Looking for a group for <b>${esc(LFG_D[q.key].name)}</b>… <div class="acts"><button>Leave queue</button></div></div>`); c.querySelector('button').onclick = () => { cancelQueue(); refreshSheet(); }; body.appendChild(c); }
   if (ready) { const c = el(`<div class="card" style="padding:8px">Your group for <b>${esc(LFG_D[ready].name)}</b> is ready.<div class="acts"><button class="pri">Take us there</button><button>We'll walk</button></div></div>`); c.onclick = ev => { const b = ev.target.closest('button'); if (!b) return; if (b.classList.contains('pri')) { X.ui.closeSheet(); goTo(ready); } else { S.ext.lfgReady = null; refreshSheet(); } }; body.appendChild(c); }
-  for (const [k, d] of Object.entries(LFG_D)) {
-    if (X.lfgOk && !X.lfgOk(d)) continue;
-    const c = el(`<div class="who"><div><b>${esc(d.name)}</b> <small>levels ${d.lvl[0]}-${d.lvl[1]}</small></div><button ${q || S.party.length >= (d.raid ? 12 : 6) ? 'disabled' : ''}>Queue</button></div>`);
-    c.querySelector('button').onclick = () => { const m = queue(k); if (m) toast(m); refreshSheet(); }; body.appendChild(c);
+  for (const [k, d] of Object.entries(LFG_D).sort((a, b) => a[1].lvl[0] - b[1].lvl[0])) {
+    if (X.lfgOk && !X.lfgOk(d) || d.hide) continue;
+    const c = el(`<div class="who"><div><b>${esc(d.name)}</b> <small>levels ${d.lvl[0]}-${d.lvl[1]}</small></div><div><button data-k="${k}" ${q || S.party.length >= (d.raid ? 12 : 6) ? 'disabled' : ''}>${X.ladder && !d.raid ? 'Normal' : 'Queue'}</button>${X.ladder && !d.raid ? X.ladder(k, d, !!q || S.party.length >= 6) : ''}</div></div>`);
+    c.onclick = ev => { const b = ev.target.closest('button'); if (!b) return; const m = b.dataset.why || queue(b.dataset.k); if (m) toast(m); refreshSheet(); }; body.appendChild(c);
   }
 }]);

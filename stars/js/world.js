@@ -4,7 +4,8 @@
 import * as THREE from './three.js';
 import { buildTown } from './town.js';
 import { WH, setWH, TAU, clamp, lerp, smooth, mulberry32, makeNoise } from './core.js';
-import { worldGroup, toon, detailTex, grassTex, uTime, addInstanced, addChunked, propMat, propOutline } from './render.js';
+import { setScenery, worldGroup, toon, detailTex, grassTex, uTime, addInstanced, addChunked, propMat, propOutline } from './render.js';
+import { entry } from '../look/props.js';
 import * as M from './models.js';
 import { build, P, T, Cone, Cyl, Box, Dod, Sph, Oct } from './models.js';
 const O = [0, 0, 0];
@@ -108,7 +109,13 @@ export function route(ax, az, bx, bz) {
 export function linkDoors() { const D = world.doors; D.forEach((d, i) => d.links = D.map((o, j) => j !== i && !blocked(d.x, d.z, o.x, o.z) ? j : -1).filter(j => j >= 0)); }
 
 // ---------- helpers ----------
+// what shines in a model lights what is round it: the runs of glowing corners in it, as lamps
+function lampsIn(g) { if (g.userData.lamps) return g.userData.lamps; const G = g.attributes.glow?.array, P = g.attributes.position.array, C = g.attributes.color.array, L = []; if (G) for (let i = 0, n = G.length; i < n;) { if (G[i] < 1.1) { i++; continue; } let j = i, x = 0, y = 0, z = 0, r = 0, gg = 0, b = 0; const k = G[i]; while (j < n && G[j] === k) { x += P[j * 3]; y += P[j * 3 + 1]; z += P[j * 3 + 2]; r += C[j * 3]; gg += C[j * 3 + 1]; b += C[j * 3 + 2]; j++; } const m = j - i; L.push({ x: x / m, y: y / m, z: z / m, c: [r / m, gg / m, b / m], k }); i = j; } L.sort((a, b) => b.k - a.k); return g.userData.lamps = L.slice(0, 2); }
+export function addLamp(x, y, z, c, r = 9, k = 1) { (world.lamps ||= []).push({ x, y, z, r, c, k, night: 1 }); }
+setScenery(() => world.scenery ||= []);
 export function mergeBuilt(items) {
+  { const rest = []; for (const it of items) if (it.geo.prop) (world.scenery ||= []).push(entry(it.geo, it.m)); else rest.push(it); items = rest; }      // things from art/prop are gathered up and built when their files are here (look/props.js)
+  { const q = new THREE.Vector3(); for (const it of items) for (const l of lampsIn(it.geo)) { q.set(l.x, l.y, l.z).applyMatrix4(it.m); if (world.lamps && world.lamps.length < 420 && !world.lamps.some(o => (o.x - q.x) ** 2 + (o.z - q.z) ** 2 < 6)) { const m = Math.max(...l.c, .01); addLamp(q.x, q.y, q.z, l.c.map(v => v / m * (.55 + .45 * v / m)), 7 + l.k * 1.6, .62); } } }
   let n = 0; for (const it of items) n += it.geo.attributes.position.count;
   const out = { position: new Float32Array(n * 3), normal: new Float32Array(n * 3), color: new Float32Array(n * 3), glow: new Float32Array(n) };
   let o = 0; const v = new THREE.Vector3(), nm = new THREE.Matrix3();
@@ -128,6 +135,8 @@ export function mergeBuilt(items) {
 }
 export const mat4 = (x, y, z, ry = 0, s = 1) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, 0)), new THREE.Vector3(s, s, s));
 export function meshWithOutline(geo, thick, parent = worldGroup) {
+  if (geo.prop) { (world.scenery ||= []).push(entry(geo, parent === worldGroup ? new THREE.Matrix4() : parent.matrixWorld)); return new THREE.Group(); }
+  if (!geo.attributes.position.count) return new THREE.Group();
   const g = new THREE.Group(); g.add(new THREE.Mesh(geo, propMat), new THREE.Mesh(geo, propOutline(thick))); parent.add(g); return g;
 }
 export const ruinWallGeo = (len, h) => build([P(T(Box(len, h, .9), 0, h / 2), 0, O, '#6f6a72'), P(T(Box(len + .1, .25, 1.05), 0, h), 0, O, '#57525a'),
@@ -158,6 +167,7 @@ export const valeHooks = { terrain: null, build: null };
 let TOWN_SPOTS = null;
 export function generateWorld(seed, zone = 'vale') {
   disposeWorld(); sizeWorld(zone);
+  world.stamp = (world.stamp || 0) + 1; world.scenery = []; world.lamps = []; world.groundCol = null; world.gmask = null;
   world.mapLabels = []; world.huntAreas = null; world.buoy = null; world.underwater = false; world.cave = null; world.mapBounds = null;
   world.seed = seed; world.zone = zone; world.water = null; world.regionFn = null; world.regionNames = null; world.places = []; world.zoneLines = []; world.towns = []; world.camps = []; world.ferries = []; world.docks = []; world.props = []; world.storyNpcs = []; world.spots = {}; world.extraPlaces = []; world.clearSpots = [];
   if (zone !== 'vale') return zoneGens[zone](seed);
@@ -381,7 +391,7 @@ function generateVale(seed) {
   const g = mm.getContext('2d'), img = g.createImageData(200, 200), MC = ['#9a9e5a', '#a39866', '#4f6b35', '#5e5966'].map(c => new THREE.Color(c));
   for (let y = 0; y < 200; y++) for (let x = 0; x < 200; x++) {
     const wx = x * (2 * WH / 200) - WH, wz = y * (2 * WH / 200) - WH, c = MC[regionAt(wx, wz)], s = clamp(.85 + hgt(wx, wz) * .02, .6, 1.2), o = (y * 200 + x) * 4;
-    img.data[o] = Math.min(255, c.r ** (1 / 2.2) * 255 * s); img.data[o + 1] = Math.min(255, c.g ** (1 / 2.2) * 255 * s); img.data[o + 2] = Math.min(255, c.b ** (1 / 2.2) * 255 * s); img.data[o + 3] = 255;
+    img.data[o] = Math.min(255, c.r * 255 * s); img.data[o + 1] = Math.min(255, c.g * 255 * s); img.data[o + 2] = Math.min(255, c.b * 255 * s); img.data[o + 3] = 255;
   }
   g.putImageData(img, 0, 0);
   const toMM = (x, z) => [(x + WH) / (2 * WH) * 200, (z + WH) / (2 * WH) * 200];

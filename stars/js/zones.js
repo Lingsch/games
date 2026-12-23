@@ -5,6 +5,8 @@ import * as THREE from './three.js';
 import { WH, TAU, clamp, lerp, smooth, mulberry32, makeNoise } from './core.js';
 import { worldGroup, toon, detailTex, grassTex, uTime, addInstanced, addChunked, propMat, propOutline, scene } from './render.js';
 import * as M from './models.js';
+import { M as LM } from '../look/toon.js';
+const groundMat = LM.terrain;
 import { build, P, T, Cone, Cyl, Box, Dod, Sph, Oct } from './models.js';
 import * as CO from './coastmodels.js';
 import { H, HN, hgt, world, addWall, linkDoors, mergeBuilt, mat4, meshWithOutline, ruinWallGeo, pillarGeo, campVisual, registerZone, zoneMarker, depthAt } from './world.js';
@@ -30,18 +32,21 @@ export function updateWater(t) { waterMat.uniforms.uTime.value = t; }
 function addWater() { const g = new THREE.PlaneGeometry(2 * WH + 400, 2 * WH + 400, 80, 80).rotateX(-Math.PI / 2); waterMesh = new THREE.Mesh(g, waterMat); waterMesh.position.y = 0; worldGroup.add(waterMesh); }
 
 // ---------- shared ground building ----------
+// what the ground is made of at a point, besides its colour: p patches, t tracks, f laid floors, r cliffs (0..1 each; ../look/ground.js).
+// A world's colour function says so as it goes along.
+const gw = { p: 0, t: 0, f: 0, r: 0 }; export const mark = (k, v) => { if (v > gw[k]) gw[k] = v; return v; };
 export function groundMesh(colorAt) {
-  const SZ = 2 * WH + 40, gGeo = new THREE.PlaneGeometry(SZ, SZ, 300, 300).rotateX(-Math.PI / 2), p = gGeo.attributes.position, col = new Float32Array(p.count * 3);
-  for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); p.setY(i, hgt(x, z)); const c = colorAt(x, z); col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; }
-  gGeo.setAttribute('color', new THREE.BufferAttribute(col, 3)); gGeo.computeVertexNormals();
-  const m = new THREE.Mesh(gGeo, new THREE.MeshLambertMaterial({ map: detailTex, vertexColors: true })); worldGroup.add(m); world.ground = m;
+  const SZ = 2 * WH + 40, gGeo = new THREE.PlaneGeometry(SZ, SZ, 300, 300).rotateX(-Math.PI / 2), p = gGeo.attributes.position, col = new Float32Array(p.count * 3), aG = new Float32Array(p.count * 4);
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); p.setY(i, hgt(x, z)); gw.p = gw.t = gw.f = gw.r = 0; const c = colorAt(x, z); col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; aG[i * 4] = gw.p; aG[i * 4 + 1] = gw.t; aG[i * 4 + 2] = gw.f; aG[i * 4 + 3] = gw.r; }
+  gGeo.setAttribute('color', new THREE.BufferAttribute(col, 3)); gGeo.setAttribute('aG', new THREE.BufferAttribute(aG, 4)); gGeo.computeVertexNormals();
+  const m = new THREE.Mesh(gGeo, groundMat); worldGroup.add(m); world.ground = m; world.groundCol = colorAt; world.gmask = { n: 301, size: SZ, a: aG };
 }
 function minimapFrom(colorAt) {
   const mm = document.createElement('canvas'); mm.width = mm.height = 200;
   const g = mm.getContext('2d'), img = g.createImageData(200, 200);
   for (let y = 0; y < 200; y++) for (let x = 0; x < 200; x++) {
     const wx = x * (2 * WH / 200) - WH, wz = y * (2 * WH / 200) - WH, c = colorAt(wx, wz), o = (y * 200 + x) * 4;
-    img.data[o] = Math.min(255, c.r ** (1 / 2.2) * 255); img.data[o + 1] = Math.min(255, c.g ** (1 / 2.2) * 255); img.data[o + 2] = Math.min(255, c.b ** (1 / 2.2) * 255); img.data[o + 3] = 255;
+    img.data[o] = Math.min(255, c.r * 255); img.data[o + 1] = Math.min(255, c.g * 255); img.data[o + 2] = Math.min(255, c.b * 255); img.data[o + 3] = 255;
   }
   g.putImageData(img, 0, 0); return mm;
 }

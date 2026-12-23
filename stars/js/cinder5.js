@@ -7,8 +7,10 @@ import { S, WH, TAU, lerp, mulberry32, makeNoise, chat, X } from './core.js';
 import { addKinds } from './render.js';
 import * as R from './render.js';
 import { build, P, T, Cone, Cyl, Box, Sph, Oct, Dod } from './models.js';
+import * as SC from './sets.js';
+import { prop as pr } from './sets.js';
 import { H, HN, hgt, world, addWall, linkDoors, mergeBuilt, mat4, meshWithOutline, registerZone, ZONE_SIZE } from './world.js';
-import { groundMesh } from './zones.js';
+import { groundMesh, mark } from './zones.js';
 import { MOBS, QUESTS, GIVERS, xpNeed } from './data.js';
 import { MOB_LORE, TALK } from './dialogue.js';
 import { LORE, SCENES } from './story.js';
@@ -37,7 +39,7 @@ addKinds({
   n_ilka: [sfig({ body: 'armor', heavy: true, head: 'bare', r: 'baton', l: null, hair: '#a83a2a' }, IMP, 2), HEAVY, .05, .035], n_prax: [sfig({ body: 'suit', vest: true, head: 'visor', r: null, l: 'slate', hair: '#8a8a8a' }, pal('#4a4a52', '#2a2a30', '#c0392b', '#ffcf6a'), 3), HUM, .05, .03],
   n_kell: [sfig({ body: 'coat', head: 'hood', r: 'lantern', l: null, cloak: '#1c2a1c', hair: '#e8e2d0' }, pal('#2a3a2e', '#141c16', '#b8b89a', '#8dff5a'), 1), HUM, .05, .03],
   n_tole: [sfig({ body: 'armor', head: 'cap', r: 'rifle', l: null }, IMP, 2), HEAVY, .05, .035], n_nyx: [sfig({ body: 'armor', head: 'bare', r: null, l: null, hair: '#1c2026', scarf: '#8a1a1a' }, COV, 3), HEAVY, .05, .035],
-  tagpost: [build([P(T(Cyl(.05, .05, 1.3, 5), 0, .65), 0, O, '#2a2a2e'), P(T(Box(.3, .16, .03), 0, 1.2), 0, O, '#8a9098'), P(T(Box(.22, .05, .04), 0, 1.2), 0, O, '#ff5a2a', 1.6), P(T(Box(.9, .1, .5), 0, .03, .5), 0, O, '#3a3a3e')]), STILL, 0, .03],
+  tagpost: pr('tagpost', ['#8a9098', '#2a2a2e', '#c0392b', '#ff5a2a']),
 });
 
 const mob = (name, kind, o) => ({ name, kind, hpM: 1, dmgM: 1, spd: 5.4, range: 2.4, weak: 'frost', resist: 'fire', scale: 1, aggro: 9, social: 7, ...o });
@@ -92,11 +94,11 @@ registerZone('cinder', seed => {
   const fireAt = (x, z) => !onRoad(x, z) && ![Ci, Pad, Cu, Fo, Bl, Va].some(t => Math.hypot(x - t.x, z - t.z) < t.R + 12) ? sm(1 - river(x, z) / .03) : 0;
   const colorAt = (x, z) => {
     let c = GLASS.clone().lerp(ASHC, N.fbm(x * .03, z * .03, 2)).lerp(RUST, sm(N.fbm(x * .015 + 9, z * .015, 2) * 2 - .9) * .6);
-    const f = fireAt(x, z); if (f > 0) { c.lerp(FIRE, sm(f * 1.6)); if (f > .7) c.lerp(HOT, (f - .7) * 2.4); }
-    if (onRoad(x, z)) c.lerp(ROADC, .7);
-    const dc = Math.hypot(x - Ci.x, z - Ci.z); if (dc < Ci.R) { c.lerp(STONE, .8); if (Math.abs(dc - 12) < .7 || Math.abs(dc - Ci.R + 2) < .7) c.lerp(RED, .8); }
-    const dp = Math.hypot(x - Pad.x, z - Pad.z); if (dp < Pad.R) { c.lerp(PADC, .85); if (Math.abs(dp - Pad.R + 1.5) < .6) c.lerp(RED, .9); }
-    if (Math.hypot(x - Va.x, z - Va.z) < Va.R * .8) c.lerp(new THREE.Color('#1a1618'), .6);
+    const f = fireAt(x, z); if (f > 0) mark('p', sm(f * 1.5));
+    if (onRoad(x, z)) c.lerp(ROADC, .7 * mark('t', 1));
+    const dc = Math.hypot(x - Ci.x, z - Ci.z); if (dc < Ci.R + 1) { mark('f', sm((Ci.R + 1 - dc) / 3)); c.lerp(STONE, .8); if (Math.abs(dc - 12) < .7 || Math.abs(dc - Ci.R + 2) < .7) c.lerp(RED, .8); }
+    const dp = Math.hypot(x - Pad.x, z - Pad.z); if (dp < Pad.R + 1) { mark('f', sm((Pad.R + 1 - dp) / 1.6)); c.lerp(PADC, .85); if (Math.abs(dp - Pad.R + 1.5) < .6) c.lerp(RED, .9); }
+    if (Math.hypot(x - Va.x, z - Va.z) < Va.R * .8) c.lerp(new THREE.Color('#2a2226'), .6 * mark('f', 1));
     const sh = .92 + N.n2(x * .3, z * .3) * .12; return new THREE.Color(c.r * sh, c.g * sh, c.b * sh);
   };
   groundMesh(colorAt);
@@ -105,11 +107,10 @@ registerZone('cinder', seed => {
   const items = [], put = (geo, x, z, ry = 0, s = 1) => items.push({ geo, m: mat4(x, hgt(x, z), z, ry, s) });
   const solid = (x, z, w, d, ry = 0) => { const c = Math.cos(ry), s = Math.sin(ry), pt = (lx, lz) => [x + lx * c + lz * s, z - lx * s + lz * c]; const k = [pt(-w / 2, -d / 2), pt(w / 2, -d / 2), pt(w / 2, d / 2), pt(-w / 2, d / 2)]; for (let i = 0; i < 4; i++) addWall(k[i][0], k[i][1], k[(i + 1) % 4][0], k[(i + 1) % 4][1], .3); };
   const ring = (cx, cz, r, n = 10) => { for (let k = 0; k < n; k++) { const a = k / n * TAU, b = (k + 1) / n * TAU; addWall(cx + Math.cos(a) * r, cz + Math.sin(a) * r, cx + Math.cos(b) * r, cz + Math.sin(b) * r, .5); } };
-  const brazier = () => build([P(T(Cyl(.3, .5, 2.4, 6), 0, 1.2), 0, O, '#2a2a2e'), P(T(Cyl(.7, .4, .4, 6), 0, 2.6), 0, O, '#1c1c20'), P(T(Cone(.5, 1.1, 5), 0, 3.3), 0, O, '#ff5a1a', 3), P(T(Cone(.26, .7, 4), 0, 3.4), 0, O, '#ffd86a', 3.4)]);
-  const shard = (h, col = '#1c1a1e') => build([P(T(Cone(h * .22, h, 5), 0, h / 2, 0, .12, 0, .1), 0, O, col), P(T(Cone(h * .12, h * .6, 4), h * .2, h * .3, .1, -.2, 0, -.3), 0, O, '#2a2628')]);
+  const brazier = () => pr('brazier', ['#34343e', '#26262e', '#8a1a24', '#ff8a3a'], { lampCol: '#ff8a4a' });
+  const shard = h => pr('rock_cinder_a', ['#2c2a34'], { size: h / 5, sx: 1.1, sz: 1.1 });
   // the Ember Citadel: a stepped black spire with a slit of red light down its face
-  put(build([P(T(Cyl(12, 14, 8, 6), 0, 4), 0, O, '#26262c'), P(T(Cyl(8.5, 10.5, 9, 6), 0, 12.5), 0, O, '#1e1e24'), P(T(Cyl(5, 7, 10, 6), 0, 22), 0, O, '#18181c'), P(T(Cone(4.4, 14, 6), 0, 34), 0, O, '#121216'),
-    P(T(Box(.8, 26, .5), 0, 16, -12.2, .12), 0, O, '#ff3a2a', 2.6), ...[4, 13, 22].map(y => P(T(Cyl(13 - y * .3, 13 - y * .3, .4, 6), 0, y + 4), 0, O, '#8a1a1a')), P(T(Box(4.4, 5.4, 1), 0, 2.7, -12.4), 0, O, '#0a0a0c'), P(T(Oct(1.6), 0, 43), 0, O, '#ff3a2a', 3.4)]), Ci.x, Ci.z + 20);
+  put(pr('citadel', ['#34343e', '#22222a', '#8a1a24', '#ff3a2a']), Ci.x, Ci.z + 20);
   ring(Ci.x, Ci.z + 20, 13.6);
   for (const [dx, dz, ry, w, d, trim] of [[-24, -8, .25, 12, 7, '#c0392b'], [24, -10, -.25, 10, 6, '#8a1a1a'], [-27, 12, Math.PI / 2, 9, 5, '#8dff5a']]) { put(habGeo(w, d, '#34343a', trim), Ci.x + dx, Ci.z + dz, ry); solid(Ci.x + dx, Ci.z + dz, w, d, ry); }
   for (const [dx, dz] of [[-9, -10], [9, -10], [-9, -26], [9, -26], [-18, 2], [18, 2]]) put(brazier(), Ci.x + dx, Ci.z + dz);
@@ -119,17 +120,17 @@ registerZone('cinder', seed => {
   // obsidian shards everywhere the ground is not on fire
   for (let i = 0; i < 260; i++) { const x = (rng() * 2 - 1) * 270, z = (rng() * 2 - 1) * 270; if (onRoad(x, z) || fireAt(x, z) > .2 || [Ci, Pad].some(t => Math.hypot(x - t.x, z - t.z) < t.R + 14) || [Cu, Fo, Bl, Va].some(t => Math.hypot(x - t.x, z - t.z) < 14)) continue; const h = 1.5 + rng() * rng() * 9; put(shard(h), x, z, rng() * TAU); if (h > 4) solid(x, z, h * .3, h * .3); }
   // the Culls: lean-tos of hull plate round a cold hearth, and Gaunt's wall
-  for (let i = 0; i < 9; i++) { const a = i / 9 * TAU, d = 16 + rng() * 22; put(build([P(T(Box(4.4, 2.6, .2), 0, 1.3, 0, .5), 0, O, pk(['#4a4448', '#5a3a30', '#3a363a'])), P(T(Box(.2, 2.2, .2), -2, 1.1, 1), 0, O, '#2a2628'), P(T(Box(.2, 2.2, .2), 2, 1.1, 1), 0, O, '#2a2628')]), Cu.x + Math.cos(a) * d, Cu.z + Math.sin(a) * d, a + Math.PI / 2); }
-  put(build([P(T(Box(9, 4.4, .8), 0, 2.2), 0, O, '#2e2a2c'), ...Array.from({ length: 30 }, (_, k) => P(T(Box(.08, .5, .1), -4 + (k % 15) * .56, 2.9 - Math.floor(k / 15) * 1.1, .42), 0, O, '#e8e2d0', .4))]), Cu.x + 6, Cu.z - 14, .3); solid(Cu.x + 6, Cu.z - 14, 9, 1, .3);
+  for (let i = 0; i < 9; i++) { const a = i / 9 * TAU, d = 16 + rng() * 22; put(pr('leanto', [pk(['#6a5a5a', '#7a4a3a', '#5a545a']), '#3a3034', '#8a5a3a']), Cu.x + Math.cos(a) * d, Cu.z + Math.sin(a) * d, a + Math.PI / 2); }
+  put(pr('gauntwall', ['#3a363a']), Cu.x + 6, Cu.z - 14, .3); solid(Cu.x + 6, Cu.z - 14, 9, 1, .3);
   // the Old Foundry: a casting hall with one stack still hot
-  put(build([P(T(Box(26, 9, 16), 0, 4.5), 0, O, '#4a3a34'), P(T(Box(27, 1, 17), 0, 9.5), 0, O, '#2e2624'), ...[-8, 0, 8].map(x => P(T(Box(3, 4, .4), x, 2, 8.1), 0, O, '#ff6a1a', 1.6)), P(T(Cyl(2, 2.6, 22, 8), -9, 11, -4), 0, O, '#3a302c'), P(T(Cyl(1.6, 1.6, .6, 8), -9, 22.2, -4), 0, O, '#ff5a1a', 2.6), P(T(Cyl(1.6, 2, 14, 8), 8, 7, -4), 0, O, '#3a302c')]), Fo.x, Fo.z - 18); solid(Fo.x, Fo.z - 18, 26, 16);
+  put(pr('foundry', ['#5a463e', '#3a302c', '#8a3a22', '#ff6a2a'], { lampCol: '#ff8a4a' }), Fo.x, Fo.z - 18); solid(Fo.x, Fo.z - 18, 26, 16);
   for (let i = 0; i < 14; i++) put(crateGeo(), Fo.x + (rng() - .5) * 60, Fo.z + (rng() - .2) * 40, rng() * TAU, 1 + rng());
   // the Lantern Blind: a Republic hide dug into the rocks, with a telescope pointing straight up
   put(habGeo(8, 5, '#3a3a40', '#3a5a8a'), Bl.x, Bl.z - 8, 0); solid(Bl.x, Bl.z - 8, 8, 5);
-  put(build([P(T(Cyl(.8, 1.1, 1.4, 8), 0, .7), 0, O, '#4a5058'), P(T(Cyl(.5, .7, 4.4, 8), 0, 3, .6, -.3), 0, O, '#8a9098'), P(T(Cyl(.72, .72, .2, 8), 0, 5, 1.2, -.3), 0, O, '#6ad8ff', 1.8)]), Bl.x + 8, Bl.z + 2); solid(Bl.x + 8, Bl.z + 2, 2, 2);
+  put(pr('telescope', ['#8a9098', '#4a5058', '#3a5a8a', '#6ad8ff']), Bl.x + 8, Bl.z + 2); solid(Bl.x + 8, Bl.z + 2, 2, 2);
   // the Proving Vault: a ring of black pylons round a sunken floor
-  for (let k = 0; k < 12; k++) { const a = k / 12 * TAU + .26; put(build([P(T(Box(2.4, 11, 2.4), 0, 5.5), 0, O, '#18181c'), P(T(Box(.4, 9, .2), 0, 5.5, 1.24), 0, O, k % 3 ? '#ff3a2a' : '#8dff5a', 2.2)]), Va.x + Math.cos(a) * (Va.R - 6), Va.z + Math.sin(a) * (Va.R - 6), -a + Math.PI / 2); solid(Va.x + Math.cos(a) * (Va.R - 6), Va.z + Math.sin(a) * (Va.R - 6), 2.6, 2.6); }
-  put(build([P(T(Cyl(5, 6, 1, 8), 0, .5), 0, O, '#1c1c20'), P(T(Cyl(4, 4, .2, 8), 0, 1.05), 0, O, '#ff3a2a', 1.4)]), Va.x, Va.z - 22);
+  for (let k = 0; k < 12; k++) { const a = k / 12 * TAU + .26; put(pr('pylon_vault', ['#34343e', '#22222a', '#8a1a24', k % 3 ? '#ff3a2a' : '#8dff5a']), Va.x + Math.cos(a) * (Va.R - 6), Va.z + Math.sin(a) * (Va.R - 6), -a + Math.PI / 2); solid(Va.x + Math.cos(a) * (Va.R - 6), Va.z + Math.sin(a) * (Va.R - 6), 2.6, 2.6); }
+  put(pr('vaultfloor', ['#34343e', '#22222a', '#8a1a24', '#ff3a2a']), Va.x, Va.z - 22);
   meshWithOutline(mergeBuilt(items), .05); linkDoors();
   world.places = [{ name: 'The Ember Citadel', x: Ci.x, z: Ci.z, R: Ci.R, kind: 'town' }, { name: 'The Landing Pad', x: Pad.x, z: Pad.z, R: Pad.R, kind: 'town' }, { name: 'The Slag Fields', x: Sl.x, z: Sl.z, R: Sl.R, kind: 'camp' }, { name: 'The Culls', x: Cu.x, z: Cu.z, R: Cu.R, kind: 'camp' },
     { name: 'The Old Foundry', x: Fo.x, z: Fo.z, R: Fo.R, kind: 'dungeon' }, { name: 'The Lantern Blind', x: Bl.x, z: Bl.z, R: Bl.R, kind: 'camp' }, { name: 'The Proving Vault', x: Va.x, z: Va.z, R: Va.R, kind: 'dungeon' }];

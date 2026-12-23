@@ -8,8 +8,10 @@ import * as R from './render.js';
 import * as M from './models.js';
 import { fanTreeGeo } from './flora8.js';
 import { build, P, T, Cone, Cyl, Box, Sph, Oct } from './models.js';
+import * as SC from './sets.js';
+import { prop as pr } from './sets.js';
 import { H, HN, hgt, world, addWall, linkDoors, mergeBuilt, mat4, meshWithOutline, registerZone, ZONE_SIZE } from './world.js';
-import { groundMesh } from './zones.js';
+import { groundMesh, mark } from './zones.js';
 import { MOBS, QUESTS, GIVERS, xpNeed, makeItem } from './data.js';
 import { MOB_LORE, TALK } from './dialogue.js';
 import { LORE } from './story.js';
@@ -37,8 +39,8 @@ addKinds({
   n_voss: [sfig({ body: 'armor', head: 'cap', r: 'pistol', l: null }, WATCH, 2), HEAVY, .05, .035], n_abel: [sfig({ body: 'suit', head: 'droid', r: null, l: 'slate', skin: '#8a9098' }, pal('#8a9098', '#4a5058', '#d8b24a', '#6ad8ff'), 0), HUM, .05, .03],
   n_harrow: [sfig({ body: 'coat', head: 'bare', r: null, l: null, scarf: '#d8b24a', hair: '#8a8a8a' }, pal('#2a3a5a', '#1a2438', '#d8b24a', '#ffe9a0'), 0), HUM, .05, .03],
   n_kato: [sfig({ body: 'armor', head: 'bare', r: 'rifle', l: null, hair: '#2b1d14' }, pal('#8a9098', '#4a5058', '#2a2e34', '#6ad8ff'), 2), HEAVY, .05, .035], n_pim: [sfig({ body: 'suit', knee: true, head: 'hat', r: 'canister', l: null }, pal('#5a8a4a', '#34502c', '#e8d8a8', '#9be36b'), 1), HUM, .05, .03],
-  terminal: [build([P(T(Box(.9, 1.5, .4), 0, .75), 0, O, '#d8dce4'), P(T(Box(.7, .5, .06), 0, 1.2, .2, -.2), 0, O, '#6ad8ff', 1.8), P(T(Box(.92, .1, .42), 0, .1), 0, O, '#d8b24a')]), STILL, 0, .03],
-  forge: [build([P(T(Cyl(.9, 1.1, 1, 8), 0, .5), 0, O, '#e8e2d0'), P(T(Cyl(.6, .6, .2, 8), 0, 1.1), 0, O, '#d8b24a'), P(T(Oct(.4), 0, 1.8), 0, O, '#fff2b0', 3.2)]), STILL, 0, .03],
+  terminal: pr('terminal', ['#e8ecf0', '#4a5562', '#d8b24a', '#6ad8ff']),
+  forge: pr('forge', ['#e8e2d0', '#6a7480', '#d8b24a', '#fff2b0']),
 });
 
 const mob = (name, kind, o) => ({ name, kind, hpM: 1, dmgM: 1, spd: 5.4, range: 2.4, weak: 'storm', resist: null, scale: 1, aggro: 10, social: 9, ...o });
@@ -87,12 +89,12 @@ registerZone('city', seed => {
   const STONE = new THREE.Color('#d8d4c8'), PALE = new THREE.Color('#ece8dc'), GRASS = new THREE.Color('#7aa85a'), DEEP = new THREE.Color('#4a7a42'), ROADC = new THREE.Color('#b8b4a8'), GOLD = new THREE.Color('#d8b24a'), GRIT = new THREE.Color('#7a7872'), DARKC = new THREE.Color('#4a4a52'), PADC = new THREE.Color('#5a5e64');
   const colorAt = (x, z) => {
     let c = STONE.clone().lerp(PALE, N.fbm(x * .03, z * .03, 2));
-    const dg = Math.hypot(x - Gd.x, z - Gd.z); if (dg < Gd.R + 30) c.lerp(GRASS.clone().lerp(DEEP, N.fbm(x * .04, z * .04, 2)), sm(1 - (dg - Gd.R) / 30));
+    const dg = Math.hypot(x - Gd.x, z - Gd.z); if (dg < Gd.R + 30) c.lerp(GRASS.clone().lerp(DEEP, N.fbm(x * .04, z * .04, 2)), mark('p', sm(1 - (dg - Gd.R) / 30)));
     if (Math.hypot(x - St.x, z - St.z) < St.R + 20 || Math.hypot(x - Dk.x, z - Dk.z) < Dk.R + 20) c.lerp(GRIT, .5);
     if (Math.hypot((x - Uw.x) * .7, z - Uw.z) < Uw.R) c.lerp(DARKC, .6);
-    if (onRoad(x, z)) { c.lerp(ROADC, .7); if (Math.abs(Math.abs(x) - 6.5) < .5 && z > -170 && z < 120) c.lerp(GOLD, .6); }
-    const dh = Math.hypot(x - Hl.x, z - Hl.z); if (dh < Hl.R) { c.lerp(PALE, .7); if (Math.abs(dh - 14) < .7 || Math.abs(dh - Hl.R + 2) < .7) c.lerp(GOLD, .7); }
-    const dp = Math.hypot(x - Pad.x, z - Pad.z); if (dp < Pad.R) { c.lerp(PADC, .85); if (Math.abs(dp - Pad.R + 1.5) < .6) c.lerp(new THREE.Color('#6ad8ff'), .8); }
+    if (onRoad(x, z)) { mark('t', 1); c.lerp(ROADC, .7); if (Math.abs(Math.abs(x) - 6.5) < .5 && z > -170 && z < 120) c.lerp(GOLD, .6); }
+    const dh = Math.hypot(x - Hl.x, z - Hl.z); if (dh < Hl.R + 1) { mark('f', sm((Hl.R + 1 - dh) / 2)); c.lerp(PALE, .7); if (Math.abs(dh - 14) < .7 || Math.abs(dh - Hl.R + 2) < .7) c.lerp(GOLD, .7); }
+    const dp = Math.hypot(x - Pad.x, z - Pad.z); if (dp < Pad.R + 1) { mark('f', sm((Pad.R + 1 - dp) / 1.6)); c.lerp(PADC, .85); if (Math.abs(dp - Pad.R + 1.5) < .6) c.lerp(new THREE.Color('#6ad8ff'), .8); }
     const sh = .94 + N.n2(x * .3, z * .3) * .1; return new THREE.Color(c.r * sh, c.g * sh, c.b * sh);
   };
   groundMesh(colorAt);
@@ -100,10 +102,9 @@ registerZone('city', seed => {
   world.regionFn = (x, z) => Math.hypot(x - Ob.x, z - Ob.z) < 100 ? 4 : Math.hypot(x - Uw.x, z - Uw.z) < 80 ? 3 : Math.hypot(x - Dk.x, z - Dk.z) < 90 ? 2 : x > 70 && z < 130 ? 1 : x < -70 ? 0 : 5;
   const items = [], put = (geo, x, z, ry = 0, s = 1) => items.push({ geo, m: mat4(x, hgt(x, z), z, ry, s) });
   const solid = (x, z, w, d, ry = 0) => { const c = Math.cos(ry), s = Math.sin(ry), pt = (lx, lz) => [x + lx * c + lz * s, z - lx * s + lz * c]; const k = [pt(-w / 2, -d / 2), pt(w / 2, -d / 2), pt(w / 2, d / 2), pt(-w / 2, d / 2)]; for (let i = 0; i < 4; i++) addWall(k[i][0], k[i][1], k[(i + 1) % 4][0], k[(i + 1) % 4][1], .3); };
-  const tower = (w, h, col, glow) => build([P(T(Box(w, h, w), 0, h / 2), 0, O, col), ...Array.from({ length: Math.floor(h / 4) }, (_, k) => P(T(Box(w + .1, .5, w + .1), 0, 3 + k * 4), 0, O, glow, 1.4)), P(T(Box(w * .6, 2, w * .6), 0, h + 1), 0, O, col), P(T(Oct(.6), 0, h + 2.8), 0, O, glow, 2.6)]);
+  const tower = (w, h, col, glow) => pr(['tower_city_a', 'tower_city_b', 'tower_city_c'], [col, '#7a8a9a', '#d8b24a', glow], { sx: w / 10, sz: w / 10, sy: h / 30 });
   // the Lantern Hall: the order's seat, a great dome with the First Lamp's heir burning above it
-  put(build([P(T(Cyl(13, 14, 7, 16), 0, 3.5), 0, O, '#ece8dc'), P(T(Sph(12, 18, 10, 0, TAU, 0, Math.PI / 2), 0, 7), 0, O, '#f4f0e4'), P(T(Cyl(1, 1.6, 9, 8), 0, 22), 0, O, '#d8b24a'), P(T(Oct(2.6), 0, 29), 0, O, '#fff2b0', 3.4),
-    ...Array.from({ length: 12 }, (_, k) => P(T(Cyl(.5, .5, 7, 6), Math.cos(k / 12 * TAU) * 14.4, 3.5, Math.sin(k / 12 * TAU) * 14.4), 0, O, '#d8d4c8')), P(T(Box(4, 5, 1), 0, 2.5, -14), 0, O, '#2a2e34')]), Hl.x, Hl.z + 20);
+  put(pr('lanternhall', ['#f4f0e4', '#b8b4a8', '#d8b24a', '#fff2b0']), Hl.x, Hl.z + 20);
   for (let k = 0; k < 10; k++) { const a = k / 10 * TAU, b = (k + 1) / 10 * TAU; addWall(Hl.x + Math.cos(a) * 14, Hl.z + 20 + Math.sin(a) * 14, Hl.x + Math.cos(b) * 14, Hl.z + 20 + Math.sin(b) * 14, .5); }
   for (const [dx, dz, ry, w, d, col, trim] of [[-24, -10, .2, 12, 7, '#ece8dc', '#2e5a9e'], [24, -12, -.2, 10, 6, '#e0dcd0', '#4a7aaa'], [-28, 10, Math.PI / 2, 8, 5, '#ece8dc', '#d8b24a']]) { put(habGeo(w, d, col, trim), Hl.x + dx, Hl.z + dz, ry); solid(Hl.x + dx, Hl.z + dz, w, d, ry); }
   for (const [dx, dz] of [[-10, -8], [10, -8], [-16, 2], [16, 2], [-6, -22], [6, -22], [40, 12], [60, 14]]) put(lampGeo(), Hl.x + dx, Hl.z + dz);
@@ -112,17 +113,17 @@ registerZone('city', seed => {
   for (let i = 0; i < 46; i++) { const x = (rng() * 2 - 1) * 250, z = (rng() * 2 - 1) * 250; if (onRoad(x, z) || Math.abs(x) < 16 && z > -170 && z < 120 || [Hl, Pad, Gd, Uw, Ob].some(t => Math.hypot(x - t.x, z - t.z) < t.R + 22) || Math.hypot(x - St.x, z - St.z) < 30 || Math.hypot(x - Dk.x, z - Dk.z) < 26) continue;
     const w = 7 + rng() * 6, h = 16 + rng() * 34; put(tower(w, h, pk(['#e8e4d8', '#d8dce4', '#dcd4c4', '#c8d0d8']), pk(['#6ad8ff', '#ffe9a0', '#bfe6ff'])), x, z, 0); solid(x, z, w, w); }
   // the Gardens: trees, hedges and a fountain
-  put(build([P(T(Cyl(5, 5.4, .8, 14), 0, .4), 0, O, '#d8d4c8'), P(T(Cyl(4.4, 4.4, .3, 14), 0, .8), 0, O, '#6ad8ff', .8), P(T(Cyl(.5, .8, 4, 6), 0, 2.4), 0, O, '#ece8dc'), P(T(Oct(.7), 0, 5), 0, O, '#ffe9a0', 2.4)]), Gd.x, Gd.z); solid(Gd.x, Gd.z, 8, 8);
-  for (let i = 0; i < 26; i++) { const a = rng() * TAU, d = 12 + rng() * (Gd.R - 10); put(build([P(T(Box(5, 1.4, 1), 0, .7), 0, O, '#3a6a32')]), Gd.x + Math.cos(a) * d, Gd.z + Math.sin(a) * d, rng() * TAU); }
+  put(pr('fountain', ['#ece8dc', '#7a8a9a', '#d8b24a', '#ffe9a0']), Gd.x, Gd.z); solid(Gd.x, Gd.z, 8, 8);
+  for (let i = 0; i < 26; i++) { const a = rng() * TAU, d = 12 + rng() * (Gd.R - 10); put(pr('hedge', [pk(['#3a9a6a', '#4a8a9a', '#7a6ab8']), null, pk(['#f08ac8', '#ffd86a', '#8ae0ff'])]), Gd.x + Math.cos(a) * d, Gd.z + Math.sin(a) * d, rng() * TAU); }
   // the Lower Streets and Dockside: low blocks, stalls, warehouses and berthed haulers
   for (let i = 0; i < 12; i++) { const a = i / 12 * TAU, d = 22 + rng() * 26, w = 7 + rng() * 3; put(habGeo(w, 5, pk(['#8a8478', '#7a7872', '#9a8a78']), pk(['#8a3a22', '#3a6a5a', '#5a4a6a'])), St.x + Math.cos(a) * d, St.z + Math.sin(a) * d, a); solid(St.x + Math.cos(a) * d, St.z + Math.sin(a) * d, w, 5, a); }
   for (let i = 0; i < 7; i++) { const a = i / 7 * TAU, d = 24 + rng() * 16; put(habGeo(12, 8, '#6a6a68', '#c8782a'), Dk.x + Math.cos(a) * d, Dk.z + Math.sin(a) * d, a + 1); solid(Dk.x + Math.cos(a) * d, Dk.z + Math.sin(a) * d, 12, 8, a + 1); }
   put(shipGeo('#4a4a52', '#c0392b'), Dk.x + 4, Dk.z - 2, .8, 1.3); solid(Dk.x + 4, Dk.z - 2, 14, 14);
   for (let i = 0; i < 16; i++) put(crateGeo(), Dk.x + (rng() - .5) * 50, Dk.z + (rng() - .5) * 50, rng() * TAU, 1 + rng());
   // the Underway: arches over a sunken transit cutting
-  for (let k = 0; k < 7; k++) put(build([P(T(new THREE.TorusGeometry(11, 1, 5, 12, Math.PI), 0, 0, 0), 0, O, '#6a6a72'), ...LR.map(s => P(T(Box(2, 4, 2), 11 * s, 1), 0, O, '#5a5a62')), P(T(Oct(.5), 0, 9.6, 0), 0, O, '#8dff5a', 2)]), Uw.x, Uw.z + 34 - k * 11, 0);
+  for (let k = 0; k < 7; k++) put(pr('transitarch', ['#8a8a92', '#5a5a62', '#d8b24a', '#8dff5a']), Uw.x, Uw.z + 34 - k * 11, 0);
   // the Old Observatory
-  put(build([P(T(Cyl(11, 12, 6, 14), 0, 3), 0, O, '#e0dcd0'), P(T(Sph(10.4, 16, 9, 0, TAU, 0, Math.PI / 2), 0, 6), 0, O, '#c8d0d8'), P(T(Box(2.4, 9, 12), 0, 9, 2, .5), 0, O, '#1c2026'), P(T(Cyl(1.2, 1.6, 12, 8), 0, 12, 5, .9), 0, O, '#8a9098'), P(T(Box(3.6, 4.4, 1), 0, 2.2, 11.8), 0, O, '#2a2e34')]), Ob.x, Ob.z - 6);
+  put(pr('observatory', ['#ece8dc', '#8a98a8', '#d8b24a', '#ffe9a0']), Ob.x, Ob.z - 6);
   for (let k = 0; k < 10; k++) { const a = k / 10 * TAU, b = (k + 1) / 10 * TAU; addWall(Ob.x + Math.cos(a) * 11.6, Ob.z - 6 + Math.sin(a) * 11.6, Ob.x + Math.cos(b) * 11.6, Ob.z - 6 + Math.sin(b) * 11.6, .5); }
   meshWithOutline(mergeBuilt(items), .05); linkDoors();
   world.places = [{ name: 'The Lantern Plaza', x: Hl.x, z: Hl.z, R: Hl.R, kind: 'town' }, { name: 'The Landing Terrace', x: Pad.x, z: Pad.z, R: Pad.R, kind: 'town' }, { name: 'The Gardens', x: Gd.x, z: Gd.z, R: Gd.R, kind: 'camp' }, { name: 'The Lower Streets', x: St.x, z: St.z, R: St.R, kind: 'camp' },
@@ -158,7 +159,7 @@ registerZone('city', seed => {
   const trees = [];
   for (let n = 0; n < 700; n++) { const a = rng() * TAU, d = 8 + Math.sqrt(rng()) * (Gd.R + 16), x = Gd.x + Math.cos(a) * d, z = Gd.z + Math.sin(a) * d; if (onRoad(x, z) || Math.hypot(x - (Gd.x + 40), z - (Gd.z + 30)) < 12) continue; if (rng() < .35) trees.push([x, hgt(x, z) - .1, z, rng() * 6.3, 0, 0, 1.2 + rng() * 1.2]); }
   for (let z = -160; z < 110; z += 16) for (const s of LR) trees.push([s * 12, hgt(s * 12, z) - .1, z, rng() * 6.3, 0, 0, 1.3]);
-  addChunked(fanTreeGeo(), propMat, trees, .04);
+  addChunked(SC.R.city.tree, propMat, trees, .04);
   world.trees = trees.map(t => ({ x: t[0], z: t[2], r: .4 }));
   world.minimap = minimapFrom(colorAt);
   return world;

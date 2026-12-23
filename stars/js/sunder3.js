@@ -9,8 +9,10 @@ import * as R from './render.js';
 import * as M from './models.js';
 import { podGeo } from './flora8.js';
 import { build, P, T, Cone, Cyl, Box, Dod, Sph, Oct } from './models.js';
+import * as SC from './sets.js';
+import { prop as pr } from './sets.js';
 import { H, HN, hgt, world, addWall, linkDoors, mergeBuilt, mat4, meshWithOutline, registerZone, ZONE_SIZE } from './world.js';
-import { groundMesh } from './zones.js';
+import { groundMesh, mark } from './zones.js';
 import { MOBS, QUESTS, GIVERS, xpNeed, CLASSES } from './data.js';
 import { MOB_LORE, TALK } from './dialogue.js';
 import { LORE } from './story.js';
@@ -39,10 +41,8 @@ PADS.sunder = { x: D3.pad.x, z: D3.pad.z + 17 };
 // ---------- models ----------
 const pal = (a, b, t, g) => ({ a, b, t, g }), HUM = [.6, .4, 1.6, .15], HEAVY = [.55, .4, 1.9, .15], STILL = [0, 0, 0, 0];
 const OCH = pal('#b8862a', '#3a2e22', '#2a2e34', '#ffcf6a');
-const speederGeo = (c = '#a83a2a') => build([P(T(Box(.5, .3, 2.2), 0, .9, 0), 0, O, c), P(T(Cone(.3, .9, 5), 0, .9, 1.5, Math.PI / 2), 0, O, c), P(T(Box(.44, .14, .7), 0, 1.1, -.2), 0, O, '#2a2420'),
-  P(T(Box(1.1, .06, .5), 0, .95, 1.0), 0, O, '#3a3f46'), ...LR.map(s => P(T(Box(.1, .5, .9), .5 * s, .8, -.8, 0, 0, .3 * s), 0, O, '#3a3f46')), P(T(Cyl(.2, .26, .5, 8), 0, .9, -1.3, Math.PI / 2), 0, O, '#4a5058'), P(T(Cyl(.17, .17, .06, 8), 0, .9, -1.58, Math.PI / 2), 0, O, '#6ad8ff', 2.6),
-  P(T(Box(.7, .05, .06), 0, 1.3, .6), 0, O, '#1c2026'), P(T(Box(.3, .04, 1.4), 0, .7, .1), 0, O, '#6ad8ff', 1.2)]);
-const pumpGeo = () => build([P(T(Cyl(.5, .6, 1.2, 8), 0, .6), 0, O, '#5a6a72'), P(T(Cyl(.12, .12, 2.6, 6), 0, 1.9), 0, O, '#3a3f46'), P(T(Box(1.8, .16, .2), .5, 3.0, 0, 0, 0, -.2), 0, O, '#c8782a'), P(T(Box(.3, .5, .3), 1.3, 2.6), 0, O, '#3a3f46'), P(T(Box(.3, .2, .06), 0, .9, .52), 0, O, '#6ad8ff', 1.8)]);
+const speederGeo = (c = '#a83a2a') => pr('speeder', [c, '#3a3f46', '#e8c86a', '#6ad8ff']);
+const pumpGeo = () => pr('pump', ['#5a6a72', '#3a3f46', '#c8782a', '#6ad8ff']);
 addKinds({
   syn0: [sfig({ body: 'armor', head: 'visor', r: 'baton', l: null }, OCH, 1), HEAVY, .05, .035],
   syn1: [sfig({ body: 'coat', head: 'visor', r: 'rifle', l: null, bandolier: true }, OCH, 2), HUM, .05, .03],
@@ -55,7 +55,7 @@ addKinds({
   n_maren: [sfig({ body: 'coat', head: 'visor', r: null, l: 'slate', hair: '#e8e2d0' }, pal('#4a3a5a', '#2a2232', '#c8a25a', '#bfe6ff'), 3), HUM, .05, .03],
   n_tobin: [sfig({ body: 'suit', knee: true, head: 'hat', r: 'wrench', l: null }, pal('#6a8a9a', '#3a4a52', '#e8a03a', '#6ad8ff'), 2), HUM, .05, .03],
   n_brick: [sfig({ body: 'armor', heavy: true, head: 'bald', r: 'maul', l: null }, pal('#6a6058', '#34302c', '#b8862a', '#ffcf6a'), 2), HEAVY, .05, .04],
-  speeder: [speederGeo(), STILL, 0, .03], speeder2: [speederGeo('#3a5a8a'), STILL, 0, .03], pump: [pumpGeo(), STILL, 0, .03],
+  speeder: speederGeo(), speeder2: speederGeo('#3a5a8a'), pump: pumpGeo(),
 });
 Object.assign(Loot5.COLLECT, { mount_speeder: { type: 'mount', name: "Tobin's Old Speeder", kind: 'speeder', spd: .7, ride: .55, from: 'quest' } });
 X.crewMount = 'speeder2';
@@ -117,14 +117,13 @@ registerZone('sunder', seed => {
   const SALT = new THREE.Color('#e8e0cc'), SAND = new THREE.Color('#d8b47a'), OCHRE = new THREE.Color('#c88a4a'), ROCK = new THREE.Color('#9a6a4a'), GLASS = new THREE.Color('#6a9a9a'), BONE = new THREE.Color('#d8d0b8'), PAVE = new THREE.Color('#8a8478'), ROAD = new THREE.Color('#a8906a'), PADC = new THREE.Color('#4a4e54'), RUSTC = new THREE.Color('#6a4a3a');
   const colorAt = (x, z) => {
     const h = hgt(x, z); let c = SAND.clone().lerp(OCHRE, N.fbm(x * .014, z * .014, 3));
-    c.lerp(SALT, sm((z - 90) / 70) * .75 + sm((N.fbm(x * .02 + 3, z * .02, 2) - .6) * 5) * .3);
-    if (h > 12) c.lerp(ROCK, sm((h - 12) / 5));
+    c.lerp(SALT, mark('p', Math.min(1, sm((z - 90) / 70) * 1.1 + sm((N.fbm(x * .02 + 3, z * .02, 2) - .58) * 5) * .8)) * .75);
+    if (h > 12) c.lerp(ROCK, mark('r', sm((h - 12) / 5)));
     const dg = Math.hypot(x - Gl.x, z - Gl.z); if (dg < Gl.R + 20) c.lerp(GLASS, sm(1 - dg / (Gl.R + 20)) * .6);
     const db = Math.hypot(x - D3.bones.x, z - D3.bones.z); if (db < D3.bones.R + 30) c.lerp(BONE, sm(1 - db / (D3.bones.R + 30)) * .5);
     const dd = Math.hypot(x - Dk.x, z - Dk.z); if (dd < Dk.R) c.lerp(RUSTC, .45);
-    if (Math.abs(x - roadX(z)) < 4.5 && z > -190 && z < 175) c.lerp(ROAD, .55);
-    if (Math.hypot(x - Tn.x, z - Tn.z) < Tn.R - 1) c.lerp(PAVE, .6);
-    const dp = Math.hypot(x - Pad.x, z - Pad.z); if (dp < Pad.R) { c.lerp(PADC, .85); if (Math.abs(dp - Pad.R + 1.5) < .6) c.lerp(new THREE.Color('#e8b83a'), .8); }
+    { const rd = Math.abs(x - roadX(z)); if (rd < 7 && z > -190 && z < 175) c.lerp(ROAD, .35 * mark('t', sm((7 - rd) / 3))); const dt = Math.hypot(x - Tn.x, z - Tn.z); if (dt < Tn.R + 1) c.lerp(PAVE, .6 * mark('f', sm((Tn.R + 1 - dt) / 3.4))); }
+    const dp = Math.hypot(x - Pad.x, z - Pad.z); if (dp < Pad.R + 1) { mark('f', sm((Pad.R + 1 - dp) / 1.6)); c.lerp(PADC, .85); if (Math.abs(dp - Pad.R + 1.5) < .6) c.lerp(new THREE.Color('#e8b83a'), .8); }
     const sh = .9 + N.n2(x * .3, z * .3) * .16; return new THREE.Color(c.r * sh, c.g * sh, c.b * sh);
   };
   groundMesh(colorAt);
@@ -135,8 +134,8 @@ registerZone('sunder', seed => {
   const items = [], put = (geo, x, z, ry = 0, s = 1) => items.push({ geo, m: mat4(x, hgt(x, z), z, ry, s) });
   const solid = (x, z, w, d, ry = 0) => { const c = Math.cos(ry), s = Math.sin(ry), pt = (lx, lz) => [x + lx * c + lz * s, z - lx * s + lz * c]; const k = [pt(-w / 2, -d / 2), pt(w / 2, -d / 2), pt(w / 2, d / 2), pt(-w / 2, d / 2)]; for (let i = 0; i < 4; i++) addWall(k[i][0], k[i][1], k[(i + 1) % 4][0], k[(i + 1) % 4][1], .3); };
   const round = (x, z, r) => { for (let k = 0; k < 8; k++) { const a = k / 8 * TAU, b = (k + 1) / 8 * TAU; addWall(x + Math.cos(a) * r, z + Math.sin(a) * r, x + Math.cos(b) * r, z + Math.sin(b) * r, .3); } };
-  const stall = c => build([P(T(Box(3.2, .9, 1.3), 0, .45), 0, O, '#6a5a4a'), P(T(Box(3.8, .1, 2.4), 0, 2.6, .3, .12), 0, O, c), ...LR.map(s => P(T(Cyl(.06, .06, 2.6, 4), 1.6 * s, 1.3, .9), 0, O, '#3a3f46')), P(T(Box(.5, .4, .5), -.8, 1.1), 0, O, '#c8782a'), P(T(Sph(.24, 6, 5), .6, 1.15), 0, O, '#8dffef', .8)]);
-  const tower = () => build([P(T(Sph(3, 12, 8), 0, 9, 0, 0, 0, 0, 1, .8, 1), 0, O, '#a8b0b8'), ...[0, 1, 2, 3].map(k => P(T(Cyl(.2, .26, 8, 5), Math.cos(k * TAU / 4 + .8) * 2, 4, Math.sin(k * TAU / 4 + .8) * 2), 0, O, '#5a5e64')), P(T(Box(1.6, .5, .1), 0, 9, 3), 0, O, '#6ad8ff', 1.6)]);
+  const stall = c => pr('stall', ['#7a5a42', '#c8782a', c, '#ffcf8a']);
+  const tower = () => pr('watertower', ['#c8b898', '#5a5e64', '#c8782a', '#6ad8ff']);
   for (const [dx, dz, ry, w, d, col, trim] of [[-16, -12, 0, 11, 6, '#d8c8a8', '#a83a2a'], [14, -14, 0, 9, 6, '#c8b898', '#2e5a9e'], [-22, 8, Math.PI / 2, 8, 5, '#b8a888', '#b8862a'], [20, 6, -Math.PI / 2, 8, 6, '#d0c0a0', '#3a6a5a'], [-6, 22, Math.PI, 7, 5, '#c8b898', '#5a8a4a'], [8, 24, Math.PI, 6, 4.5, '#b8a888', '#8a3a6a']]) { put(habGeo(w, d, col, trim), Tn.x + dx, Tn.z + dz, ry); solid(Tn.x + dx, Tn.z + dz, w, d, ry); }
   for (const [dx, dz, r] of [[-28, -6, 3.4], [27, -8, 3.2], [2, -26, 3.8]]) { put(domeGeo(r, '#e8e0cc'), Tn.x + dx, Tn.z + dz, rng() * TAU); round(Tn.x + dx, Tn.z + dz, r - .3); }
   put(tower(), Tn.x - 2, Tn.z + 4); solid(Tn.x - 2, Tn.z + 4, 4.4, 4.4);
@@ -148,23 +147,20 @@ registerZone('sunder', seed => {
   // Wellhead Nine
   put(habGeo(8, 5, '#c8c0a8', '#3a6a9a'), Wl.x, Wl.z - 5, 0); solid(Wl.x, Wl.z - 5, 8, 5); put(tower(), Wl.x + 8, Wl.z + 4, 0, .7); solid(Wl.x + 8, Wl.z + 4, 3.2, 3.2);
   // the Glassworks: cut pits, gantries and slag
-  for (let k = 0; k < 9; k++) { const a = k / 9 * TAU; put(build([P(T(Box(1, 9, 1), 0, 4.5), 0, O, '#5a5e64'), P(T(Box(9, .8, 1), 4, 8.6), 0, O, '#c8782a'), P(T(Box(.3, 4, .3), 8, 6.4), 0, O, '#3a3f46'), P(T(Oct(.5), 8, 4.2), 0, O, '#8dffef', 2)]), Gl.x + Math.cos(a) * (Gl.R - 6), Gl.z + Math.sin(a) * (Gl.R - 6), -a + Math.PI); }
-  for (let i = 0; i < 30; i++) { const a = rng() * TAU, d = rng() * Gl.R; put(build([P(T(Cone(.8, 2.6, 5), 0, 1.3), 0, O, '#8ac8c0'), P(T(Cone(.5, 1.7, 5), .7, .8, .3, 0, 0, -.4), 0, O, '#b8e8e0', .4)]), Gl.x + Math.cos(a) * d, Gl.z + Math.sin(a) * d, rng() * TAU, .7 + rng() * 1.2); }
+  for (let k = 0; k < 9; k++) { const a = k / 9 * TAU; put(pr('crane', ['#8a8f96', '#4a4e54', '#c8782a', '#8dffef']), Gl.x + Math.cos(a) * (Gl.R - 6), Gl.z + Math.sin(a) * (Gl.R - 6), -a + Math.PI); }
+  for (let i = 0; i < 30; i++) { const a = rng() * TAU, d = rng() * Gl.R; put(SC.R.sunder.glass, Gl.x + Math.cos(a) * d, Gl.z + Math.sin(a) * d, rng() * TAU, .7 + rng() * 1.2); }
   put(habGeo(7, 5, '#8a9098', '#c8782a'), Gl.x - 8, Gl.z - 16, .4); solid(Gl.x - 8, Gl.z - 16, 7, 5, .4);
   // the toll post: a barricade across the road
-  for (const dx of [-9, -5, 5, 9]) put(build([P(T(Box(3.4, 1.6, .8), 0, .8), 0, O, '#5a5048'), P(T(Box(3.5, .3, .9), 0, 1.2), 0, O, '#b8862a')]), Tp.x + dx, Tp.z, .1 * dx);
-  put(build([P(T(Cyl(.2, .26, 7, 5), 0, 3.5), 0, O, '#3a3f46'), P(T(Box(2.6, 1.6, .1), 1.4, 6), 0, O, '#b8862a'), P(T(Oct(.4), 1.4, 6, .1), 0, O, '#2a2e34')]), Tp.x - 12, Tp.z + 2);
+  for (const dx of [-9, -5, 5, 9]) put(pr('barricade', ['#8a7a68', '#3a322a', '#b8862a', '#ff8a3a']), Tp.x + dx, Tp.z, .1 * dx);
+  put(pr('tollsign', ['#8a7a68', '#4a3a2a', '#b8862a', '#ffb84a']), Tp.x - 12, Tp.z + 2);
   // the Bonefields: ribs as tall as a house
-  for (let i = 0; i < 26; i++) { const a = rng() * TAU, d = rng() * (D3.bones.R + 10), s = 1 + rng() * 2; put(build([P(T(new THREE.TorusGeometry(3, .28, 5, 10, Math.PI), 0, 0, 0), 0, O, '#e8e0cc'), P(T(new THREE.TorusGeometry(3, .28, 5, 10, Math.PI), 0, 0, 2.4), 0, O, '#d8d0b8'), P(T(Cyl(.3, .3, 6, 5), 0, .2, 1.2, Math.PI / 2), 0, O, '#c8c0a8')]), D3.bones.x + Math.cos(a) * d, D3.bones.z + Math.sin(a) * d, rng() * TAU, s); }
+  for (let i = 0; i < 26; i++) { const a = rng() * TAU, d = rng() * (D3.bones.R + 10), s = 1 + rng() * 2; put(pr('ribcage', ['#e8e0cc'], { size: 1.15 }), D3.bones.x + Math.cos(a) * d, D3.bones.z + Math.sin(a) * d, rng() * TAU, s); }
   // the Dry Dock: a freighter hull the size of a town, propped on gantries and never finished
-  put(shipGeo('#6a5a50', '#b8862a'), Dk.x, Dk.z - 8, 0, 5.2);
-  for (const [dx, dz, w] of [[-34, 10, 24], [34, 10, 24], [-36, -30, 20], [36, -30, 20]]) { put(build([P(T(Box(1.2, 16, 1.2), 0, 8), 0, O, '#4a4e54'), P(T(Box(w, 1, 1.4), 0, 15.6), 0, O, '#c8782a')]), Dk.x + dx, Dk.z + dz, Math.PI / 2); solid(Dk.x + dx, Dk.z + dz, 1.4, 1.4); }
+  put(pr('dryhull', ['#7a6a5e', '#5a5048', '#b8862a', '#ffb84a']), Dk.x, Dk.z - 8, 0);
+  for (const [dx, dz, w] of [[-34, 10, 24], [34, 10, 24], [-36, -30, 20], [36, -30, 20]]) { put(pr('drygantry', ['#6a6e74', '#4a4e54', '#c8782a', '#ffb84a'], { sz: w / 24 }), Dk.x + dx, Dk.z + dz, Math.PI / 2); solid(Dk.x + dx, Dk.z + dz, 1.4, 1.4); }
   for (let i = 0; i < 14; i++) put(crateGeo(), Dk.x + (rng() - .5) * 70, Dk.z + 26 + rng() * 14, rng() * TAU, 1.2 + rng());
   meshWithOutline(mergeBuilt(items), .05);
   linkDoors();
-  // two pale suns' worth of glare: one big, one small
-  { const g = new THREE.Group(); g.position.set(260, 420, -700); g.add(new THREE.Mesh(new THREE.SphereGeometry(60, 20, 14), new THREE.MeshBasicMaterial({ color: '#fff4d8', fog: false }))); const s2 = new THREE.Mesh(new THREE.SphereGeometry(22, 16, 10), new THREE.MeshBasicMaterial({ color: '#ffd0a0', fog: false })); s2.position.set(-170, -60, 0); g.add(s2); worldGroup.add(g); }
-
   world.places = [{ name: 'Saltmarket', x: Tn.x, z: Tn.z, R: Tn.R + 2, kind: 'town' }, { name: 'The Landing Field', x: Pad.x, z: Pad.z, R: Pad.R, kind: 'town' }, { name: 'Wellhead Nine', x: Wl.x, z: Wl.z, R: Wl.R + 2, kind: 'town' },
     { name: 'The Glassworks', x: Gl.x, z: Gl.z, R: Gl.R, kind: 'dungeon' }, { name: 'The Syndicate Toll Post', x: Tp.x, z: Tp.z, R: Tp.R, kind: 'camp' }, { name: 'The Bonefields', x: D3.bones.x, z: D3.bones.z, R: D3.bones.R, kind: 'camp' }, { name: 'The Dry Dock', x: Dk.x, z: Dk.z, R: Dk.R, kind: 'dungeon' }];
   world.town = Tn;
@@ -218,8 +214,8 @@ registerZone('sunder', seed => {
     else if (r < .06 && z < 120) cacti.push([x, h - .1, z, rng() * 6.3, 0, 0, .8 + rng()]);
     else if (r < .075) bones.push([x, h - .05, z, rng() * 6.3, 0, 0, .7 + rng() * .8]);
   }
-  addChunked(M.rockGeo('#b88a5a', '#8a5a3a'), propMat, rocks, .04); addChunked(podGeo('#b89a6a', '#ffd86a'), propMat, cacti, .04);
-  addChunked(build([P(T(Sph(.2, 6, 5), 0, .15), 0, O, '#e8e0cc'), P(T(Cyl(.05, .05, .7, 4), .25, .05, .1, 0, 0, Math.PI / 2), 0, O, '#e8e0cc')]), propMat, bones, .02);
+  addChunked(SC.R.sunder.rock, propMat, rocks, .04); addChunked(SC.R.sunder.cactus, propMat, cacti, .04);
+  addChunked(SC.R.sunder.bone, propMat, bones, .02);
   world.trees = cacti.map(t => ({ x: t[0], z: t[2], r: .3 }));
   world.minimap = minimapFrom(colorAt);
   return world;

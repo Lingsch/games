@@ -1,15 +1,12 @@
-// Stars Beneath: the art layer's way in. The game's own code is in ../js; the art code is shared in ../../artkit.
-import * as THREE from '../js/three.js';
-import * as R from '../js/render.js';
-import { S, X, fct } from '../js/core.js';
-import { world, hgt } from '../js/world.js';
-import * as Cb from '../js/combat.js';
+// Stars Beneath: the interface skin and its icons, from the art code this game shares with the MMO (../../artkit). The world itself is
+// drawn by ../look, so the shared lights, effects, figures and creatures stay out of it here.
+import { S, X } from '../js/core.js';
 import { SET } from '../js/settings.js';
-import { CLASSES, MOBS } from '../js/data.js';
+import { CLASSES } from '../js/data.js';
 import { INSTANCES } from '../js/dungeons.js';
-import * as Flight from '../js/flight2.js';
 import { theme } from './theme.js';
 import { ABILITY } from './icons.js';
-import { initArt } from '../../artkit/art.js';
-theme.setInstances(INSTANCES); theme.icons = ABILITY;
-initArt({ THREE, R, S, X, fct, world, hgt, Cb, SET, CLASSES, MOBS, INSTANCES, theme, game: 'stars', space: () => Flight.on() });
+import { initUi } from '../../artkit/ui.js';
+theme.setInstances(INSTANCES); theme.icons = ABILITY; SET.art = 1;
+const G = { S, X, SET, CLASSES, theme, game: 'stars', base: new URL('../../artkit/', import.meta.url).href, version: '25', quality: () => SET.gfx || 'high' };
+try { const ui = initUi(G); ui.setOn(true); window.__ART = { G, parts: [ui], version: '25', set() { } }; } catch (e) { console.warn('art: the interface skin failed to start', e); }

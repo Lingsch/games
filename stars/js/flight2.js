@@ -1,11 +1,16 @@
 // Stars Beneath, Build 2: flight. You take the helm and fly the Second Chance on a flat plane of space around each
 // system: arcade dogfights (steer to aim, hold to fire, fly to dodge), wrecks to salvage, a ring to land or dock at,
 // and a jump buoy. Jumps can be broken by pirates, distress calls, derelicts and patrols.
+import { planet, star } from '../look/planet.js';
+import * as Look from '../look/look.js';
 import * as THREE from './three.js';
 import { S, X, chat, TAU, clamp, rnd, pick, wrapA } from './core.js';
 import * as R from './render.js';
-import { build, P, T, Box, Cyl, Sph, Oct, Dod, Cone } from './models.js';
-import { shipGeo, D1 } from './moon1.js';
+import * as Props from '../look/props.js';
+import * as Fx from '../look/fx.js';
+import * as Actors from '../look/actors.js';
+import { ship, shipKey } from './sets.js';
+import { D1 } from './moon1.js';
 import * as Ship from './ship1.js';
 import * as Game from './game.js';
 import * as UI from './ui.js';
@@ -45,63 +50,47 @@ const lvl = () => S.hero?.lvl || 1;
 export const crewN = () => (S.friends || []).length;
 function stats() { const f = fit(), L = lvl(); return { hull: Math.round(180 + 14 * L), shield: Math.round((70 + 6 * L) * f.shield.m), dmg: (5 + .6 * L) * f.gun.m, spd: 40 * f.engine.m, rate: 4 }; }
 
-// ---------- models ----------
-const mat = R.propMat;
-const mk = (geo, thick = .08) => { const g = new THREE.Group(); g.add(new THREE.Mesh(geo, mat), new THREE.Mesh(geo, R.propOutline(thick))); return g; };
-const skiffGeo = (c = '#8a4a2a', t = '#d8b24a') => build([P(T(Cone(1.3, 5, 5), 0, 0, .5, Math.PI / 2), 0, O, c), P(T(Box(6.4, .3, 1.8), 0, 0, -1.2), 0, O, '#4a443e'), P(T(Box(6.6, .12, .5), 0, .2, -1.2), 0, O, t),
-  ...LR.map(s => P(T(Cyl(.5, .6, 2, 6), 2.6 * s, 0, -1.6, Math.PI / 2), 0, O, '#3a3e44')), ...LR.map(s => P(T(Cyl(.4, .4, .2, 6), 2.6 * s, 0, -2.7, Math.PI / 2), 0, O, '#ff8a3a', 2.2)), P(T(Sph(.6, 6, 5), 0, .5, .6), 0, O, '#2a3a4a')]);
-const raiderGeo = (c = '#6a2a2a') => build([P(T(Box(3, 1.6, 8), 0, 0, 0), 0, O, c), P(T(Cone(1.6, 4, 4), 0, 0, 5.8, Math.PI / 2, Math.PI / 4), 0, O, c), P(T(Box(10, .4, 3), 0, 0, -2), 0, O, '#3a3430'), P(T(Box(10.2, .15, .6), 0, .3, -2), 0, O, '#d8b24a'),
-  ...LR.map(s => P(T(Cyl(.8, 1, 3.4, 6), 4.2 * s, 0, -3, Math.PI / 2), 0, O, '#3a3e44')), ...LR.map(s => P(T(Cyl(.7, .7, .2, 6), 4.2 * s, 0, -4.8, Math.PI / 2), 0, O, '#ff6a2a', 2.4)), P(T(Box(1.6, .8, 2), 0, 1.1, 1.5), 0, O, '#2a3a4a'), ...LR.map(s => P(T(Box(.3, .3, 3), 1.9 * s, .2, 4), 0, O, '#8a8f96'))]);
-const droneGeo = () => build([P(T(Oct(1.6), 0, 0, 0), 0, O, '#6a7078'), P(T(Sph(.6, 6, 5), 0, 0, 1.2), 0, O, '#ff3a2a', 2.6), ...[0, 1, 2].map(k => P(T(Box(.3, .3, 3.2), Math.cos(k * TAU / 3) * 1.4, Math.sin(k * TAU / 3) * 1.4, -.6), 0, O, '#c8782a'))]);
-const cutterGeo = c => build([P(T(Box(3.4, 2, 12), 0, 0, 0), 0, O, c), P(T(Box(2.2, 1.4, 5), 0, 0, 8, 0, 0, 0), 0, O, c), P(T(Box(9, .5, 4), 0, 0, -3), 0, O, c), P(T(Box(9.2, .2, .7), 0, .4, -3), 0, O, '#ffffff', .6), P(T(Box(1.8, 1.2, 2.4), 0, 1.6, -1), 0, O, '#2a3a4a'),
-  ...LR.map(s => P(T(Cyl(1, 1.1, 4, 8), 3.4 * s, 0, -5.4, Math.PI / 2), 0, O, '#4a5058')), ...LR.map(s => P(T(Cyl(.9, .9, .2, 8), 3.4 * s, 0, -7.5, Math.PI / 2), 0, O, '#6ad8ff', 2.4))]);
-const freighterGeo = () => build([P(T(Box(6, 5, 22), 0, 0, 0), 0, O, '#8a8478'), P(T(Box(4, 3, 5), 0, 1.5, 13), 0, O, '#6a6a68'), ...[-6, 0, 6].map(z => P(T(Box(6.4, 5.2, .6), 0, 0, z), 0, O, '#c8782a')), P(T(Box(2.4, 1.2, 2), 0, 3.2, 13), 0, O, '#2a3a4a'),
-  ...LR.map(s => P(T(Cyl(1.6, 1.8, 5, 8), 2 * s, 0, -13, Math.PI / 2), 0, O, '#4a5058')), ...LR.map(s => P(T(Cyl(1.4, 1.4, .3, 8), 2 * s, 0, -15.6, Math.PI / 2), 0, O, '#ffcf6a', 2))]);
-const wreckGeo = () => build([P(T(Box(7, 4, 14), 0, 0, 0, .3, .5, .2), 0, O, '#5a5048'), P(T(Box(9, .5, 4), 2, 1, -5, .8, .2, .6), 0, O, '#4a423c'), P(T(Cyl(1.2, 1.4, 5, 7), -4, -1, 5, 1.2, .3, .4), 0, O, '#3a3e44'), P(T(Oct(.5), 0, 2.6, 0), 0, O, '#ffcf6a', 2.4)]);
-const rockGeo = () => build([P(T(Dod(1), 0, 0, 0, 0, 0, 0, 1.2, .8, 1), 0, O, '#6a5e54'), P(T(Dod(.6), .7, .3, .2), 0, O, '#7a6a5c')]);
-const ringGeo = (r, col) => build([P(T(new THREE.TorusGeometry(r, .6, 6, 28), 0, 0, 0), 0, O, col, 2.2), ...[0, 1, 2, 3].map(k => P(T(Box(1.6, 1.6, 1.6), Math.cos(k * TAU / 4) * r, Math.sin(k * TAU / 4) * r, 0), 0, O, '#4a5058'))]);
-const stationGeo = () => build([P(T(Cyl(16, 16, 10, 16), 0, 0, 0), 0, O, '#5a6470'), P(T(Cyl(5, 5, 60, 10), 0, 0, 0), 0, O, '#4a5058'), P(T(new THREE.TorusGeometry(40, 3, 6, 28), 0, 0, 0, Math.PI / 2), 0, O, '#6a727c'),
-  ...[0, 1, 2, 3].map(k => P(T(Box(40, 1.6, 2.4), Math.cos(k * TAU / 4) * 20, 0, Math.sin(k * TAU / 4) * 20, 0, -k * TAU / 4), 0, O, '#4a5058')), ...[0, 1, 2, 3, 4, 5, 6, 7].map(k => P(T(Box(2, 1.2, .4), Math.cos(k * TAU / 8) * 43.2, 0, Math.sin(k * TAU / 8) * 43.2, 0, -k * TAU / 8 + Math.PI / 2), 0, O, '#6ad8ff', 2)),
-  P(T(Oct(2), 0, 32, 0), 0, O, '#ff3a2a', 2.6), P(T(Oct(2), 0, -32, 0), 0, O, '#ff3a2a', 2.6)]);
+// ---------- models: ../look/art/prop, f_* for what only flies, ship_*_f for your own with her legs folded ----------
+const pr = Props.prop, mk = d => { const m = Props.solo(d); m.userData.size = d.size || 1; return m; };
+const LOOK = {
+  skiff: (a = '#8a4a2a', t = '#d8b24a', g = '#ff8a3a') => pr('f_skiff', [a, '#4a443e', t, g]), raider: (a = '#6a2a2a', t = '#d8b24a', g = '#ff6a2a') => pr('f_raider', [a, '#3a3430', t, g]), drone: () => pr('f_drone', ['#6a7078', '#3a3e44', '#c8782a', '#ff3a2a']),
+  cutter: (a = '#4a6a9a') => pr('f_cutter', [a, '#4a5058', '#ffffff', '#6ad8ff']), freighter: (size = 1, a = '#8a8478', t = '#c8782a') => pr('f_freighter', [a, '#4a5058', t, '#ffcf6a'], { size }),
+  wreck: (size = 1) => pr('f_wreck', ['#5a5048', '#3a3e44', '#a86a3a', '#ffcf6a'], { size }), ring: (r, col) => pr('f_gate', ['#6a727c', '#4a5058', col, col], { size: r / 12 }), station: () => pr('f_station', ['#7a8490', '#4a5058', '#c8782a', '#6ad8ff']), rock: () => pr('f_rock', ['#7a6e62', '#5a5048', '#8a7a6a', '#ffffff']),
+};
+const wreckGeo = (k = 1) => LOOK.wreck(k), ringGeo = LOOK.ring, stationGeo = LOOK.station;
+const myShip = () => ship(...(X.shipLook ? X.shipLook() : [undefined, undefined]), { fly: 1, lift: -4.4 });
 
 // ---------- who is out here ----------
 // hull and damage scale with the captain's level, so space stays a fight as the ship improves
 const KIND = {
-  skiff: { name: 'Dust Rat Skiff', geo: () => skiffGeo(), hull: 95, shield: 0, dmg: 9, spd: 33, turn: 1.7, rate: 1.1, r: 3.2, xp: .5, loot: .14, cr: [2, 5] },
-  pirate: { name: 'Lane Pirate', geo: () => skiffGeo('#3a4a5a', '#8dffef'), hull: 130, shield: 30, dmg: 12, spd: 35, turn: 1.8, rate: 1.2, r: 3.2, xp: .6, loot: .18, cr: [3, 7] },
-  raider: { name: 'Pirate Raider', geo: () => raiderGeo(), hull: 295, shield: 90, dmg: 18, spd: 29, turn: 1.25, rate: 1.4, r: 5, xp: 1.1, loot: .4, cr: [8, 16] },
-  drone: { name: 'Scavenger Drone', geo: droneGeo, hull: 60, shield: 0, dmg: 7.5, spd: 40, turn: 2.5, rate: 1.4, r: 2.2, xp: .35, loot: .08, cr: [1, 3] },
-  cutter: { name: 'Patrol Cutter', geo: () => cutterGeo('#4a6a9a'), hull: 460, shield: 210, dmg: 19.5, spd: 34, turn: 1.4, rate: 1.7, r: 6, xp: 1.5, loot: .5, cr: [0, 0] },
-  ace: { name: 'Scarback Mollo', geo: () => raiderGeo('#2a2a2e'), hull: 650, shield: 260, dmg: 21, spd: 34, turn: 1.6, rate: 1.8, r: 5.4, xp: 3, loot: 1, cr: [30, 45], named: true },
-  wing: { name: 'Wingman', geo: () => skiffGeo(...(X.shipLook ? X.shipLook() : ['#8a8e96', '#c8782a'])), hull: 170, shield: 70, dmg: 0, spd: 40, turn: 2.2, rate: 1.6, r: 3, xp: 0, loot: 0, cr: [0, 0] },
-  hulk: { name: 'Corrin\'s Promise', geo: () => { const g = freighterGeo(); g.scale(2.6, 2.6, 2.6); return g; }, hull: 99999, shield: 0, dmg: 0, spd: 0, turn: 0, rate: 0, r: 26, xp: 0, loot: 0, cr: [0, 0] },
-  bait: { name: 'The "Freighter"', geo: freighterGeo, hull: 565, shield: 130, dmg: 18, spd: 18, turn: .7, rate: 1.9, r: 9, xp: 2, loot: .8, cr: [15, 25] },
+  skiff: { name: 'Dust Rat Skiff', look: () => LOOK.skiff(), hull: 95, shield: 0, dmg: 9, spd: 33, turn: 1.7, rate: 1.1, r: 3.2, xp: .5, loot: .14, cr: [2, 5] },
+  pirate: { name: 'Lane Pirate', look: () => LOOK.skiff('#3a4a5a', '#8dffef', '#5affea'), hull: 130, shield: 30, dmg: 12, spd: 35, turn: 1.8, rate: 1.2, r: 3.2, xp: .6, loot: .18, cr: [3, 7] },
+  raider: { name: 'Pirate Raider', look: () => LOOK.raider(), hull: 295, shield: 90, dmg: 18, spd: 29, turn: 1.25, rate: 1.4, r: 5, xp: 1.1, loot: .4, cr: [8, 16] },
+  drone: { name: 'Scavenger Drone', look: LOOK.drone, hull: 60, shield: 0, dmg: 7.5, spd: 40, turn: 2.5, rate: 1.4, r: 2.2, xp: .35, loot: .08, cr: [1, 3] },
+  cutter: { name: 'Patrol Cutter', look: () => LOOK.cutter(), hull: 460, shield: 210, dmg: 19.5, spd: 34, turn: 1.4, rate: 1.7, r: 6, xp: 1.5, loot: .5, cr: [0, 0] },
+  ace: { name: 'Scarback Mollo', look: () => LOOK.raider('#2a2a2e', '#e8e0d0', '#ff3a5a'), hull: 650, shield: 260, dmg: 21, spd: 34, turn: 1.6, rate: 1.8, r: 5.4, xp: 3, loot: 1, cr: [30, 45], named: true },
+  wing: { name: 'Wingman', look: () => LOOK.skiff(...(X.shipLook ? X.shipLook() : ['#8a8e96', '#c8782a']), X.path?.() === 'dark' ? '#ff4a3a' : '#7ae0ff'), hull: 170, shield: 70, dmg: 0, spd: 40, turn: 2.2, rate: 1.6, r: 3, xp: 0, loot: 0, cr: [0, 0] },
+  hulk: { name: 'Corrin\'s Promise', look: () => LOOK.freighter(2.6, '#8a8a90', '#b8862a'), hull: 99999, shield: 0, dmg: 0, spd: 0, turn: 0, rate: 0, r: 26, xp: 0, loot: 0, cr: [0, 0] },
+  bait: { name: 'The "Freighter"', look: () => LOOK.freighter(), hull: 565, shield: 130, dmg: 18, spd: 18, turn: .7, rate: 1.9, r: 9, xp: 2, loot: .8, cr: [15, 25] },
 };
 const scale = () => .85 + Math.max(0, lvl() - 3) * .11;
 
 // ---------- the scene ----------
 const G = new THREE.Group(); G.visible = false; R.scene.add(G);
-let stars = null;
 const F = { on: false, sys: null, P: null, ents: [], shots: [], objs: [], rocks: [], msgT: 0, obj: '', ev: null, onDone: null, t: 0, fireHeld: false, paused: false, wreck: null, spawnT: 0 };
-export const on = () => F.on;
-const SHOTS = 240, shotGeo = new THREE.BoxGeometry(.35, .35, 3.4);
-const shotMesh = [new THREE.InstancedMesh(shotGeo, new THREE.MeshBasicMaterial({ color: '#8dffef', fog: false }), SHOTS), new THREE.InstancedMesh(shotGeo, new THREE.MeshBasicMaterial({ color: '#ff5a3a', fog: false }), SHOTS)];
-for (const m of shotMesh) { m.frustumCulled = false; m.count = 0; G.add(m); }
-const o3 = new THREE.Object3D();
+export const on = () => F.on, quit = () => { if (F.on) end(); };
 function clearScene() {
-  for (const c of [...G.children]) if (!shotMesh.includes(c) && c !== stars) { G.remove(c); c.traverse(n => { if (n.geometry && n.geometry !== shotGeo) n.geometry.dispose(); }); }
-  F.ents = []; F.shots = []; F.objs = []; F.rocks = [];
+  for (const c of [...G.children]) { G.remove(c); c.traverse(n => { if (n.geometry && !n.geometry.userData.keep) n.geometry.dispose(); }); }
+  F.ents = []; F.shots = []; F.objs = []; F.rocks = []; F.far = []; F.rockG = Props.many(LOOK.rock(), ROCKS * 2); G.add(F.rockG); Fx.clear();
 }
-function ensureStars() {
-  if (stars) return;
-  const n = 1400, pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
-  for (let i = 0; i < n; i++) { const a = Math.random() * TAU, e = (Math.random() - .5) * Math.PI, r = 700; pos.set([Math.cos(a) * Math.cos(e) * r, Math.sin(e) * r, Math.sin(a) * Math.cos(e) * r], i * 3); const b = .5 + Math.random() * .5, t = Math.random(); col.set([b, b * (.85 + t * .15), b * (.7 + t * .3)], i * 3); }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  stars = new THREE.Points(g, new THREE.PointsMaterial({ size: 2.2, sizeAttenuation: false, vertexColors: true, fog: false })); stars.frustumCulled = false; G.add(stars);
-}
+// what each system's world looks like from orbit
+const PLANETS = { moon: { kind: 'rock', a: '#c89a62', b: '#8a5230', c: '#e8d2a4', air: '#ffcf9a' }, sunder: { kind: 'rock', a: '#e8d8b0', b: '#c89a62', c: '#fff6e2', air: '#ffe8c0' }, cairn: { kind: 'ice', a: '#eef6ff', b: '#9cc4e0', c: '#4a86b0', air: '#bfe2ff' }, aurelis: { kind: 'sea', a: '#7ab06a', b: '#2a6ab8', c: '#e8dcc0', air: '#9ad0ff', lights: .9 }, cinder: { kind: 'lava', a: '#4a3438', b: '#241a20', c: '#ff7a2a', air: '#ff8a5a' }, hollow: { kind: 'rock', a: '#a8a060', b: '#5e5a38', c: '#8adf5a', air: '#d8e08a' }, lanthorn: { kind: 'rock', a: '#8a7a70', b: '#4e4648', c: '#c8a08a', air: '#d8c0c8' } };
+const SPACE_LAND = { cairn: 'fort', aurelis: 'city', lanthorn: 'front', becalmed: 'grave' };
+export const planetOf = (sys, r = 520) => planet(r, X.planets?.[sys] || PLANETS[sys] || { kind: 'sea', a: '#8ab07a', b: '#3a6aa8', c: '#e8e0d0', air: '#a8d4ff' });
+const below = sys => addObj({ type: 'decor', x: 0, y: -560, z: 60, mesh: planetOf(sys) });
 function addObj(o) { o.mesh.position.set(o.x, o.y || 0, o.z); G.add(o.mesh); F.objs.push(o); return o; }
 function spawn(kind, x, z, o = {}) {
-  const K = KIND[kind], s = scale() * (o.mul || 1), mesh = mk(K.geo());
+  const K = KIND[kind], s = scale() * (o.mul || 1), mesh = mk((o.look || K.look)());
   const e = { kind, name: K.name, x, z, yaw: Math.random() * TAU, v: K.spd * .6, hull: Math.round(K.hull * s), max: Math.round(K.hull * s), shield: Math.round(K.shield * s), maxS: Math.round(K.shield * s), dmg: K.dmg * s, K, mesh, fireT: rnd(.5, 2), brk: 0, jink: 0, team: 'foe', hitT: 0, ...o };
   mesh.position.set(x, 0, z); G.add(mesh); F.ents.push(e); return e;
 }
@@ -109,56 +98,60 @@ const hostiles = () => F.ents.filter(e => e.team === 'foe' && !e.dead);
 const fwd = y => [Math.sin(y), Math.cos(y)];
 
 function buildSystem(sys) {
-  clearScene(); ensureStars();
+  clearScene();
   const rng = Math.random;
   if (sys === 'moon') {
-    const pl = new THREE.Mesh(new THREE.SphereGeometry(520, 40, 24), new THREE.MeshLambertMaterial({ color: '#b8885a', fog: false })); addObj({ type: 'decor', x: 0, y: -560, z: 60, mesh: pl });
-    const ringed = new THREE.Group(); ringed.add(new THREE.Mesh(new THREE.SphereGeometry(160, 28, 18), new THREE.MeshBasicMaterial({ color: '#c89a6a', fog: false }))); const rg = new THREE.Mesh(new THREE.RingGeometry(200, 290, 48), new THREE.MeshBasicMaterial({ color: '#e8d8b8', fog: false, side: THREE.DoubleSide, transparent: true, opacity: .6 })); rg.rotation.set(1.3, .3, 0); ringed.add(rg);
+    below('moon');
+    const ringed = planet(170, { kind: 'gas', a: '#e2b884', b: '#a86844', c: '#f4dcb0', air: '#ffd8a8', ring: [215, 330, '#ecd8b4', 1.3, .3] });
     addObj({ type: 'decor', x: -520, y: 40, z: -640, mesh: ringed });
-    addObj({ type: 'dock', name: 'Dustfall Port', label: 'Land at Dustfall Port', x: 0, z: 0, r: 13, mesh: mk(ringGeo(12, '#9be36b'), .1) });
-    addObj({ type: 'buoy', name: 'Jump buoy', label: 'Open the star map', x: 60, z: -330, r: 13, mesh: mk(ringGeo(12, '#6ad8ff'), .1) });
+    addObj({ type: 'dock', name: 'Dustfall Port', label: 'Land at Dustfall Port', x: 0, z: 0, r: 13, mesh: mk(ringGeo(12, '#9be36b')) });
+    addObj({ type: 'buoy', name: 'Jump buoy', label: 'Open the star map', x: 60, z: -330, r: 13, mesh: mk(ringGeo(12, '#6ad8ff')) });
     rocksAt(150, -120, 150, 46); rocksAt(-230, 130, 110, 26);
-    for (const [x, z] of [[190, -150], [-250, 170], [-120, -260]]) addObj({ type: 'wreck', name: 'Drifting wreck', x: x + rnd(-30, 30), z: z + rnd(-30, 30), r: 15, prog: 0, mesh: mk(wreckGeo(), .1) });
+    for (const [x, z] of [[190, -150], [-250, 170], [-120, -260]]) addObj({ type: 'wreck', name: 'Drifting wreck', x: x + rnd(-30, 30), z: z + rnd(-30, 30), r: 15, prog: 0, mesh: mk(wreckGeo()) });
     for (const [x, z] of [[170, -90], [-220, 100], [-60, -230]]) pack(x, z, ['skiff', 'skiff']);
     pack(250, -230, ['skiff', 'drone', 'drone']);
   } else if (sys === 'halfway') {
-    addObj({ type: 'decor', x: 0, y: -6, z: 70, mesh: mk(stationGeo(), .25) });
-    addObj({ type: 'dock', name: 'Halfway Station', label: 'Dock at lock six', x: 0, z: 0, r: 13, mesh: mk(ringGeo(12, '#9be36b'), .1) });
-    addObj({ type: 'buoy', name: 'Jump buoy', label: 'Open the star map', x: -80, z: -330, r: 13, mesh: mk(ringGeo(12, '#6ad8ff'), .1) });
+    addObj({ type: 'decor', x: 0, y: -6, z: 70, mesh: mk(stationGeo()) });
+    addObj({ type: 'dock', name: 'Halfway Station', label: 'Dock at lock six', x: 0, z: 0, r: 13, mesh: mk(ringGeo(12, '#9be36b')) });
+    addObj({ type: 'buoy', name: 'Jump buoy', label: 'Open the star map', x: -80, z: -330, r: 13, mesh: mk(ringGeo(12, '#6ad8ff')) });
     rocksAt(260, -60, 130, 40); rocksAt(-270, -160, 120, 34);
-    for (const [x, z] of [[280, -80], [-290, -190], [140, -300], [-200, 260]]) addObj({ type: 'wreck', name: 'Drifting wreck', x: x + rnd(-30, 30), z: z + rnd(-30, 30), r: 15, prog: 0, mesh: mk(wreckGeo(), .1) });
+    for (const [x, z] of [[280, -80], [-290, -190], [140, -300], [-200, 260]]) addObj({ type: 'wreck', name: 'Drifting wreck', x: x + rnd(-30, 30), z: z + rnd(-30, 30), r: 15, prog: 0, mesh: mk(wreckGeo()) });
     for (const [x, z] of [[250, -40], [-260, -140], [200, -280]]) pack(x, z, ['pirate', 'pirate', 'skiff']);
     pack(-220, 280, ['raider', 'pirate']);
     if (!S.ext.aceDown || S.time - S.ext.aceDown > 1200) pack(330, -250, ['ace', 'pirate', 'pirate']);
     for (let i = 0; i < 3; i++) { const a = rng() * TAU; const e = spawn('bait', Math.cos(a) * 120, 70 + Math.sin(a) * 120, { team: 'neutral', name: 'Free hauler', lane: a }); e.hull = e.max = 9999; }
   }
   if (sys === 'sunder') {
-    const pl = new THREE.Mesh(new THREE.SphereGeometry(520, 40, 24), new THREE.MeshLambertMaterial({ color: '#e8d8b0', fog: false })); addObj({ type: 'decor', x: 0, y: -560, z: 60, mesh: pl });
-    const sun = new THREE.Mesh(new THREE.SphereGeometry(70, 20, 14), new THREE.MeshBasicMaterial({ color: '#fff4d8', fog: false })); addObj({ type: 'decor', x: 420, y: 120, z: -760, mesh: sun });
-    addObj({ type: 'dock', name: 'Saltmarket', label: 'Land at Saltmarket', x: 0, z: 0, r: 13, mesh: mk(ringGeo(12, '#9be36b'), .1) });
-    addObj({ type: 'buoy', name: 'Jump buoy', label: 'Open the star map', x: 90, z: -330, r: 13, mesh: mk(ringGeo(12, '#6ad8ff'), .1) });
+    below('sunder');
+    const sun = star(62, '#ffe8b8'); addObj({ type: 'decor', x: 420, y: 120, z: -760, mesh: sun });
+    addObj({ type: 'dock', name: 'Saltmarket', label: 'Land at Saltmarket', x: 0, z: 0, r: 13, mesh: mk(ringGeo(12, '#9be36b')) });
+    addObj({ type: 'buoy', name: 'Jump buoy', label: 'Open the star map', x: 90, z: -330, r: 13, mesh: mk(ringGeo(12, '#6ad8ff')) });
     rocksAt(-240, -90, 130, 40); rocksAt(250, 150, 110, 30);
-    for (const [x, z] of [[-260, -110], [270, 170], [150, -280], [-180, 250]]) addObj({ type: 'wreck', name: 'Drifting wreck', x: x + rnd(-30, 30), z: z + rnd(-30, 30), r: 15, prog: 0, mesh: mk(wreckGeo(), .1) });
+    for (const [x, z] of [[-260, -110], [270, 170], [150, -280], [-180, 250]]) addObj({ type: 'wreck', name: 'Drifting wreck', x: x + rnd(-30, 30), z: z + rnd(-30, 30), r: 15, prog: 0, mesh: mk(wreckGeo()) });
     for (const [x, z] of [[-230, -70], [240, 130], [120, -260]]) pack(x, z, ['pirate', 'pirate', 'raider']).forEach(e => { e.name = e.kind === 'raider' ? 'Syndicate Gunship' : 'Syndicate Interceptor'; });
     pack(-200, 270, ['raider', 'raider', 'pirate']).forEach(e => { e.name = e.kind === 'raider' ? 'Syndicate Gunship' : 'Syndicate Interceptor'; });
     for (let i = 0; i < 4; i++) { const a = rng() * TAU; const e = spawn('bait', Math.cos(a) * 110, 40 + Math.sin(a) * 110, { team: 'neutral', name: 'Free hauler', lane: a }); e.hull = e.max = 9999; }
   }
   if (!F.objs.some(o => o.type === 'dock')) {
     const Sy = Ship.SYSTEMS[sys] || { name: 'Port' }, ice = sys === 'cairn', drk = Sy.path === 'dark';
-    const pl = new THREE.Mesh(new THREE.SphereGeometry(520, 40, 24), new THREE.MeshLambertMaterial({ color: ice ? '#dce8f4' : sys === 'cinder' ? '#5a2a22' : sys === 'hollow' ? '#6a6a52' : '#9ab8d8', fog: false })); addObj({ type: 'decor', x: 0, y: -560, z: 60, mesh: pl });
-    addObj({ type: 'dock', name: Sy.name, label: `Land on ${Sy.name}`, x: 0, z: 0, r: 13, mesh: mk(ringGeo(12, '#9be36b'), .1) });
-    addObj({ type: 'buoy', name: 'Jump buoy', label: 'Open the star map', x: -70, z: -330, r: 13, mesh: mk(ringGeo(12, '#6ad8ff'), .1) });
+    below(sys);
+    addObj({ type: 'dock', name: Sy.name, label: `Land on ${Sy.name}`, x: 0, z: 0, r: 13, mesh: mk(ringGeo(12, '#9be36b')) });
+    addObj({ type: 'buoy', name: 'Jump buoy', label: 'Open the star map', x: -70, z: -330, r: 13, mesh: mk(ringGeo(12, '#6ad8ff')) });
     rocksAt(230, -110, 130, 36); rocksAt(-250, 140, 110, 26);
-    for (const [x, z] of [[250, -130], [-270, 160], [-130, -270]]) addObj({ type: 'wreck', name: 'Drifting wreck', x: x + rnd(-30, 30), z: z + rnd(-30, 30), r: 15, prog: 0, mesh: mk(wreckGeo(), .1) });
+    for (const [x, z] of [[250, -130], [-270, 160], [-130, -270]]) addObj({ type: 'wreck', name: 'Drifting wreck', x: x + rnd(-30, 30), z: z + rnd(-30, 30), r: 15, prog: 0, mesh: mk(wreckGeo()) });
     const foes = ice ? [['skiff', 'skiff'], ['pirate', 'drone'], ['pirate', 'skiff']] : [['pirate', 'pirate'], ['pirate', 'raider']];
     foes.forEach((ks, i) => { const a = 1 + i * 2.1; pack(Math.cos(a) * 250, Math.sin(a) * 250, ks).forEach(e => { e.name = ice ? (e.kind === 'drone' ? 'Imperial Probe' : e.kind === 'pirate' ? 'Imperial Interceptor' : 'Deserter Skiff') : (drk ? (e.kind === 'raider' ? 'Republic Picket' : 'Rebel Raider') : e.kind === 'raider' ? 'Black-flag Gunship' : 'Lane Pirate'); }); });
     if (!ice) for (let i = 0; i < 5; i++) { const a = rng() * TAU; const e = spawn('bait', Math.cos(a) * 120, 40 + Math.sin(a) * 120, { team: 'neutral', name: drk ? 'Imperial ore hauler' : 'Republic hauler', lane: a }); e.hull = e.max = 9999; }
   }
-  const w = S.ext.wreck; if (w && w.sys === sys) F.wreck = addObj({ type: 'wreck', mine: true, name: 'Your lost cargo', x: w.x, z: w.z, r: 15, prog: 0, mesh: mk(wreckGeo(), .1) });
+  const w = S.ext.wreck; if (w && w.sys === sys) F.wreck = addObj({ type: 'wreck', mine: true, name: 'Your lost cargo', x: w.x, z: w.z, r: 15, prog: 0, mesh: mk(wreckGeo()) });
 }
-function rocksAt(cx, cz, rad, n) { for (let i = 0; i < n; i++) { const a = Math.random() * TAU, d = Math.sqrt(Math.random()) * rad, s = 2 + Math.random() * 5, m = mk(rockGeo(), .05); m.scale.setScalar(s); m.rotation.set(rnd(0, 6), rnd(0, 6), rnd(0, 6)); const o = { x: cx + Math.cos(a) * d, z: cz + Math.sin(a) * d, r: s * 1.1, mesh: m, spin: rnd(-.3, .3) }; m.position.set(o.x, rnd(-2, 2), o.z); G.add(m); F.rocks.push(o); } }
+const ROCKS = 120, rk = new THREE.Matrix4(), rq = new THREE.Quaternion(), re = new THREE.Euler(), rv = new THREE.Vector3(), rs = new THREE.Vector3();
+function rocksAt(cx, cz, rad, n) { for (let i = 0; i < n && F.rocks.length < ROCKS; i++) { const a = Math.random() * TAU, d = Math.sqrt(Math.random()) * rad, s = 2 + Math.random() * 5; F.rocks.push({ x: cx + Math.cos(a) * d, z: cz + Math.sin(a) * d, y: rnd(-2, 2), s, r: s * 1.1, rx0: rnd(0, 6), a: rnd(0, 6), rz0: rnd(0, 6), spin: rnd(-.3, .3) }); } }
+// some more that nobody can reach, above and below, so that the lanes have depth
+function farRocks() { F.far = []; const c = F.rocks.filter((_, i) => i % 3 === 0); for (const r of c) for (let i = 0; i < 2; i++) F.far.push({ x: r.x + rnd(-60, 60), z: r.z + rnd(-60, 60), y: (Math.random() < .3 ? 1 : -1) * rnd(16, 70), s: rnd(1.5, 9), rx0: rnd(0, 6), a: rnd(0, 6), rz0: rnd(0, 6), spin: rnd(-.12, .12) }); }
+function drawRocks(dt) { const im = F.rockG?.userData.im; if (!im) return; let n = 0; for (const L of [F.rocks, F.far || []]) for (const r of L) { r.a += r.spin * dt; re.set(r.rx0, r.a, r.rz0); im.setMatrixAt(n++, rk.compose(rv.set(r.x, r.y, r.z), rq.setFromEuler(re), rs.setScalar(r.s))); } im.count = n; im.instanceMatrix.needsUpdate = true; }
 function pack(x, z, kinds, o = {}) { return kinds.map((k, i) => spawn(k, x + Math.cos(i * 2.1) * 14, z + Math.sin(i * 2.1) * 14, { home: { x, z }, ...o })); }
-function buildDeep(seedRocks = true) { clearScene(); ensureStars(); if (seedRocks) { rocksAt(rnd(-200, 200), rnd(-200, 200), 120, 30); rocksAt(rnd(-200, 200), rnd(-200, 200), 90, 20); } }
+function buildDeep(seedRocks = true) { clearScene(); if (seedRocks) { rocksAt(rnd(-200, 200), rnd(-200, 200), 120, 30); rocksAt(rnd(-200, 200), rnd(-200, 200), 90, 20); } }
 
 // ---------- the heads-up display ----------
 let hud = null, radar = null;
@@ -204,20 +197,19 @@ function begin(mode, sys) {
   makeHud(); fit();
   const st = stats();
   F.boardT = null; F.on = true; F.paused = false; F.sys = sys; F.mode = mode; F.t = 0; F.ev = null; F.homeFn = null; F.fireHeld = F.boostHeld = false; F.spawnT = 50; F.misT = 0; F.wreck = null;
-  F.P = { x: 0, z: 30, yaw: Math.PI, vx: 0, vz: 0, v: 20, hull: st.hull, max: st.hull, shield: st.shield, maxS: st.shield, energy: 100, fireT: 0, hitT: 0, bank: 0, side: 1, mesh: mk(X.shipLook ? shipGeo(...X.shipLook()) : shipGeo(), .1), safeT: 3, repT: 0 };
-  // the model was built to sit on landing legs; in flight it rides its own centre
-  F.P.mesh.children.forEach(c => c.position.y = -3.4); F.P.mesh.scale.setScalar(.62);
+  F.P = { x: 0, z: 30, yaw: Math.PI, vx: 0, vz: 0, v: 20, hull: st.hull, max: st.hull, shield: st.shield, maxS: st.shield, energy: 100, fireT: 0, hitT: 0, bank: 0, side: 1, mesh: mk(myShip()), safeT: 3, repT: 0 };
+  F.P.mesh.scale.setScalar(.62);
   if (mode === 'system') { buildSystem(sys); boardables(sys); } else buildDeep();
-  wings();
+  wings(); farRocks(); X.flying = true;
   G.add(F.P.mesh); G.visible = true; R.worldGroup.visible = false;
-  for (const k in R.kinds) { const K = R.kinds[k]; K.mesh.count = K.ol.count = 0; } R.shadows.count = 0; R.arrows.count = 0; R.selRing.visible = false; R.tankRing.visible = false; R.clearTelegraphs();
+  for (const k in R.kinds) { const K = R.kinds[k]; if (K.mesh) K.mesh.count = 0; if (K.far) K.far.count = 0; } Actors.begin(R.uTime.value, 0, R.cam); Actors.end(); R.shadows.count = 0; R.arrows.count = 0; R.selRing.visible = false; R.tankRing.visible = false; R.clearTelegraphs();
   document.body.classList.add('flying'); hud.classList.remove('hide'); hud.querySelector('#flyTop b').textContent = 'The ' + (X.shipName ? X.shipName() : 'Second Chance');
-  S.target = null;
+  S.target = null; if (mode !== 'system') warp();
 }
 function end() {
-  F.on = false; G.visible = false; R.worldGroup.visible = true; clearScene(); if (F.P) { G.remove(F.P.mesh); F.P = null; }
-  document.body.classList.remove('flying'); hud?.classList.add('hide'); for (const m of shotMesh) m.count = 0;
-  R.cam.far = F.far0 || 1200; R.cam.updateProjectionMatrix(); Game.save();
+  F.on = false; X.flying = false; G.visible = false; R.worldGroup.visible = true; clearScene(); if (F.P) { G.remove(F.P.mesh); F.P = null; }
+  document.body.classList.remove('flying'); hud?.classList.add('hide');
+  R.cam.far = F.far0 || 1200; if (F.fov0) R.cam.fov = F.fov0; R.cam.updateProjectionMatrix(); Game.save();
 }
 export function launch() {
   if (S.zone !== 'ship' || F.on) return;
@@ -255,31 +247,31 @@ function wingAI(e, dt, p) {
   e.fireT -= dt; if (e.fireT <= 0 && d < 130 && Math.abs(wrapA(Math.atan2(lx - e.x, lz - e.z) - e.yaw)) < .22) { e.fireT = 1 / e.K.rate; const a = Math.atan2(lx - e.x, lz - e.z); F.shots.push({ x: e.x, z: e.z, dx: Math.sin(a), dz: Math.cos(a), spd: 150, life: 1.2, dmg: e.dmg, mine: true }); }
   return [want, e.K.spd];
 }
-function cripple(e) { e.hull = 1; e.shield = e.maxS = 0; e.team = 'neutral'; e.crippled = true; e.aggro = false; e.v = 0; F.boardT = e; R.burst(e.x, 0, e.z, 40, [.5, .8, 1], 16, .8, 2);
-  addObj({ type: 'board', name: e.name, label: `Board the ${e.name}`, x: e.x, z: e.z, r: e.K.r + 8, mesh: mk(ringGeo(e.K.r + 6, '#ffcf6a'), .1), info: { type: 'prize', name: e.name, cut: e.K.cr[1] } });
+function cripple(e) { e.hull = 1; e.shield = e.maxS = 0; e.team = 'neutral'; e.crippled = true; e.aggro = false; e.v = 0; F.boardT = e; for (let i = 0; i < 7; i++) Fx.later(i * .13, () => arcOver(e)); boom(e.x, e.z, e.K.r * .45, BLUE);
+  addObj({ type: 'board', name: e.name, label: `Board the ${e.name}`, x: e.x, z: e.z, r: e.K.r + 8, mesh: mk(ringGeo(e.K.r + 6, '#ffcf6a')), info: { type: 'prize', name: e.name, cut: e.K.cr[1] } });
   say(`${e.name} is dead in space. Close in to board her`, 3.4); crewSay("She's crippled, Captain. There'll be a strongbox aboard, and people sat on it.", 900); }
 function boardables(sys) {
   if (lvl() < 5) return;
   const a = (S.ext.flown || 0) * 1.7 + 2, x = Math.cos(a) * 300, z = Math.sin(a) * 300;
-  addObj({ type: 'decor', x, z, mesh: mk(wreckGeo(), .1) }); addObj({ type: 'board', name: 'Derelict', label: 'Board the derelict', x, z, r: 14, mesh: mk(ringGeo(13, '#8dffef'), .1), info: { type: 'derelict', name: 'the derelict' } });
+  addObj({ type: 'decor', x, z, mesh: mk(wreckGeo()) }); addObj({ type: 'board', name: 'Derelict', label: 'Board the derelict', x, z, r: 14, mesh: mk(ringGeo(13, '#8dffef')), info: { type: 'derelict', name: 'the derelict' } });
   pack(x + 30, z + 20, ['drone', 'drone', 'drone']);
   if (sys === 'halfway' && lvl() >= 8) { const hx = 230, hz = -210; const h = spawn('hulk', hx, hz, { team: 'neutral', name: "Corrin's Promise", crippled: true }); h.yaw = .7; h.v = 0;
-    addObj({ type: 'board', name: "Corrin's Promise", label: "Board Corrin's Promise", x: hx + 34, z: hz + 10, r: 16, mesh: mk(ringGeo(14, '#ffffff'), .1), info: { type: 'hulk', name: "Corrin's Promise" } });
+    addObj({ type: 'board', name: "Corrin's Promise", label: "Board Corrin's Promise", x: hx + 34, z: hz + 10, r: 16, mesh: mk(ringGeo(14, '#ffffff')), info: { type: 'hulk', name: "Corrin's Promise" } });
     pack(hx - 40, hz + 60, ['raider', 'drone', 'drone']).forEach(e => { e.name = e.kind === 'raider' ? 'Wrecker Gunship' : 'Wrecker Drone'; }); pack(hx + 70, hz - 30, ['pirate', 'pirate', 'drone']).forEach(e => { e.name = e.kind === 'drone' ? 'Wrecker Drone' : 'Wrecker Skiff'; }); }
 }
 function boardShip(o) { const info = { ...o.info, lvl: lvl(), sys: F.sys }; end(); S.ext.board = info; chat('sys', null, `You match airlocks with ${info.name} and cycle the hatch.`); Game.travel('board', null, true); }
 X.givePart = (tier, why) => gainPart(makePart(tier, .25), why);
 function hurt(e, dmg, by) {
   if (e.dead) return; e.hitT = .15;
-  if (e.shield > 0) { const a = Math.min(e.shield, dmg); e.shield -= a; dmg -= a; R.burst(e.x, 0, e.z, 4, [.4, .8, 1], 6, .3, 1.2); }
-  if (dmg > 0) { e.hull -= dmg; R.burst(e.x, 0, e.z, 5, [1, .6, .2], 7, .35, 1.2); }
+  if (e.shield > 0) { const a = Math.min(e.shield, dmg); e.shield -= a; dmg -= a; Fx.shell(0, 0, 0, 0, e.team === 'foe' ? RED : BLUE, { r: [(e.K?.r || 4.6) * 1.1, (e.K?.r || 4.6) * 1.2], tall: .7, life: .26, on: e, a: .9 }); }
+  if (dmg > 0) { e.hull -= dmg; const q = [e.x + rnd(-1.5, 1.5), rnd(-.5, 1), e.z + rnd(-1.5, 1.5)]; spark(q, HOT, 6); Fx.spr(1, ...q, HOT, { s: [2.4, .6], life: .16, rot: rnd(0, 3), glow: 1 }); if (Math.random() < .5) Fx.chipOff(2, ...q, [.42, .42, .46], { v: [rnd(-9, 9), rnd(-4, 9), rnd(-9, 9)], s: rnd(.12, .3), life: 1.2, g: 0 }); }
   e.sT = 4; // shields wait before recharging
   if (e === F.P) { S.shake = Math.min(.5, (S.shake || 0) + dmg / 60); if (e.hull <= 0) lost(); return; }
   if (e.team === 'neutral' && by === F.P && e.kind === 'cutter') e.team = 'foe';
   if (e.hull <= 0) { if (e.team === 'foe' && e.K.r >= 5 && !e.K.named && e.kind !== 'cutter' && F.mode === 'system' && !F.ev && !F.boardT && lvl() >= 5 && Math.random() < .6) cripple(e); else destroyed(e); }
 }
 function destroyed(e) {
-  e.dead = true; G.remove(e.mesh); R.burst(e.x, 0, e.z, 50, [1, .7, .3], 22, .9, 2.4); R.burst(e.x, 0, e.z, 24, [1, 1, .8], 9, .5, 3);
+  e.dead = true; G.remove(e.mesh); boom(e.x, e.z, e.K.r); if (e.K.r >= 5) for (let i = 1; i < 4; i++) Fx.later(i * .16, () => boom(e.x + rnd(-1, 1) * e.K.r, e.z + rnd(-1, 1) * e.K.r, e.K.r * rnd(.4, .7)));
   if (e.team === 'wing') { say(`${e.name} is hit and breaks off`, 3); chat('party', e.name, pick(["I'm hit. Limping back to the lock. Don't wait up.", "That's my engine gone. I'll see you aboard, Captain."])); return; }
   if (e.team === 'ally') { say(`${e.name} is lost`, 3); return; }
   if (e.team !== 'foe' && e.kind !== 'cutter') return;
@@ -294,7 +286,7 @@ function destroyed(e) {
 // the ship is lost: near a world you ride the pod down; out in the lanes you wake at the nearest station
 function lost() {
   const p = F.P, sys = F.sys, deep = F.mode !== 'system', cut = Math.round(S.gold * .15), ev = F.ev;
-  R.burst(p.x, 0, p.z, 80, [1, .7, .3], 26, 1.1, 3);
+  p.mesh.visible = false; boom(p.x, p.z, 7); for (let i = 1; i < 6; i++) Fx.later(i * .18, () => boom(p.x + rnd(-6, 6), p.z + rnd(-6, 6), rnd(2, 4)));
   F.paused = true; say(`The ${X.shipName ? X.shipName() : 'Second Chance'} is breaking up`, 3); X.cargoLost?.();
   setTimeout(() => {
     const wx = p.x, wz = p.z; end(); F.onDone = null;
@@ -319,6 +311,36 @@ function lost() {
   }, 2200);
 }
 
+// ---------- shots, engines and fire (../look/fx.js) ----------
+const C3 = h => { const c = new THREE.Color(h); return [c.r, c.g, c.b]; }, BLUE = C3('#7ae8ff'), RED = C3('#ff5a3a'), HOT = C3('#ffb04a'), PALE = C3('#ffe6b0'), GREEN = C3('#8dff5a'), SOOT = [.26, .25, .28];
+// where each kind of ship burns, in its own measure: [x, y, z, how wide]
+const BURN = { skiff: [[2.6, 0, -3, .5], [-2.6, 0, -3, .5]], pirate: [[2.6, 0, -3, .5], [-2.6, 0, -3, .5]], wing: [[2.6, 0, -3, .5], [-2.6, 0, -3, .5]], raider: [[4.1, 0, -5, .75], [-4.1, 0, -5, .75]], ace: [[4.1, 0, -5, .75], [-4.1, 0, -5, .75]], cutter: [[3.4, 0, -7.2, .8], [-3.4, 0, -7.2, .8]], bait: [[2, 0, -15, 1.2], [-2, 0, -15, 1.2]], drone: [[0, 0, -1.8, .3]] };
+const MINE = { second: [[1.5, 0, -10.2, 1], [-1.5, 0, -10.2, 1]], vigil: [[2.3, -.2, -9.2, .9], [-2.3, -.2, -9.2, .9]], even: [[2.4, 0, -9.4, .9], [-2.4, 0, -9.4, .9]], haul: [[1.5, 0, -9.4, .85], [-1.5, 0, -9.4, .85]] };
+const FLAME = { skiff: HOT, pirate: C3('#5affea'), raider: C3('#ff6a2a'), ace: C3('#ff3a5a'), cutter: BLUE, bait: PALE, drone: RED };
+const spark = (q, col, n) => { for (let i = 0; i < n; i++) Fx.spr(4, ...q, col, { v: [rnd(-16, 16), rnd(-12, 12), rnd(-16, 16)], s: [.22, .05], long: 3.5, life: rnd(.15, .4), drag: 2, glow: 1 }); };
+function boom(x, z, r, col = HOT) { const q = [x, 0, z], deep = [col[0] * .95, col[1] * .6, col[2] * .6];
+  Fx.shell(2, ...q, col, { r: [r * .4, r * 2.4], life: .5 }); Fx.flat(0, ...q, col, { r: [r * .6, r * 5], life: .75, a: .8 }); Fx.spr(1, ...q, [1, 1, 1], { s: [r * 2.6, r * .4], life: .22, rot: rnd(0, 3), glow: 1 }); Fx.flash(...q, 30 + r * 8, col, 1.4, .5);
+  for (let i = 0; i < 9 + r; i++) { const a = rnd(0, TAU), e = rnd(-1, 1), v = rnd(.5, 1.4) * r; Fx.puff(x + Math.cos(a) * r * .3, e * r * .2, z + Math.sin(a) * r * .3, i % 3 ? i % 3 === 1 ? col : deep : PALE, { v: [Math.cos(a) * v * 2, e * v * 2, Math.sin(a) * v * 2], s: [r * rnd(.5, .8), r * .12], life: rnd(.4, .8), a: .95, g: 0, drag: 1.6 }); }
+  for (let i = 0; i < 5 + r * .7; i++) { const a = rnd(0, TAU); Fx.puff(x + Math.cos(a) * r * .5, rnd(-.4, .4) * r, z + Math.sin(a) * r * .5, SOOT, { v: [Math.cos(a) * r * .8, rnd(-1, 1), Math.sin(a) * r * .8], s: [r * .25, r * rnd(.6, .9)], life: rnd(.9, 1.6), a: .55, g: 0, wait: .18 + rnd(0, .15) }); }
+  for (let i = 0; i < 6 + r * 1.5; i++) Fx.chipOff(i % 3 ? 2 : 0, ...q, pick([[.42, .42, .46], [.30, .28, .30], [.5, .36, .28]]), { v: [rnd(-3, 3) * r, rnd(-2, 2) * r, rnd(-3, 3) * r], s: rnd(.05, .14) * r, life: rnd(1.2, 2.4), g: 0 }); spark(q, col, 14);
+  const d = F.P ? Math.hypot(F.P.x - x, F.P.z - z) : 99; if (d < 90) S.shake = Math.max(S.shake || 0, Math.min(.5, r * .06 * (1 - d / 110))); }
+const arcOver = e => { const r = e.K?.r || 5, a = rnd(0, TAU); Fx.line(1, [e.x + Math.cos(a) * r, rnd(-1, 2), e.z + Math.sin(a) * r], [e.x - Math.cos(a) * r * rnd(.3, 1), rnd(-1, 2), e.z - Math.sin(a) * r * rnd(.3, 1)], BLUE, { w: .16, life: .16, hold: 1, glow: 1 }); };
+const V1 = new THREE.Vector3();
+function burn(e, L, col, k, dt, size = 1) { const p = F.P, now = (e.trail ||= []); if (!e.mesh?.visible) return; e.mesh.updateMatrixWorld(); const pts = L.map(([x, y, z, w]) => { V1.set(x * size, y * size, z * size).applyMatrix4(e.mesh.matrixWorld); return [V1.x, V1.y, V1.z, w * size * e.mesh.scale.x]; });
+  now.unshift(pts); let keep = Math.max(2, Math.round((.16 + .22 * k) / Math.max(dt, .008))); while (now.length > keep) now.pop(); if (Math.hypot(e.x - p.x, e.z - p.z) > 260) return; const old = now[now.length - 1], life = Math.max(.03, dt * 1.6);
+  pts.forEach((q, i) => { const o = old[i]; if (!o) return; const a = o.slice(0, 3), b = q.slice(0, 3); Fx.line(3, a, b, col, { w: q[3] * (1.1 + .5 * k), life, hold: 1, a: .5 + .4 * k, glow: .9 }); Fx.spr(0, ...b, col, { s: [q[3] * (1.5 + rnd(0, .5) + k * .8), q[3]], life, fade: 2, glow: 1 }); Fx.spr(6, ...b, [1, 1, 1], { s: [q[3] * .55, q[3] * .5], life, fade: 2, glow: 1 }); }); }
+function lights2(dt, p) {
+  const life = Math.max(.03, dt * 1.6), hull = X.shipLook ? X.shipLook()[0] : null, key = shipKey(hull), dark = X.path?.() === 'dark'; F.flown = p.v / (stats().spd || 40);
+  if (p.mesh.visible) burn(p, (MINE[key] || MINE.haul).map(([x, y, z, w]) => [x, y, z, w]), dark ? RED : key === 'haul' ? HOT : BLUE, F.boosting ? 1.4 : clamp(F.flown, .1, 1) * .6, dt);
+  if (F.boosting) { const [fx, fz] = fwd(p.yaw); for (let i = 0; i < 2; i++) { const s = rnd(-34, 34), y = rnd(-14, 12); Fx.spr(4, p.x + fx * 60 + fz * s, y, p.z + fz * 60 - fx * s, [.8, .92, 1], { v: [-fx * 150, 0, -fz * 150], s: [.09, .05], long: 26, life: .5, fade: 1, a: .7, glow: .6 }); } if (Math.random() < dt * 14) spark([p.x - fx * 7, 0, p.z - fz * 7], dark ? RED : BLUE, 1); }
+  for (const e of F.ents) { if (e.dead) continue; const L = BURN[e.kind]; if (L && !e.crippled) burn(e, L, e.kind === 'wing' ? dark ? RED : BLUE : FLAME[e.kind] || HOT, clamp(e.v / 40, .1, 1), dt); if (e.crippled && e.kind !== 'hulk' && Math.random() < dt * 5) arcOver(e); if (e.hull < e.max * .4 && e.kind !== 'hulk' && Math.random() < dt * 14) Fx.puff(e.x + rnd(-1, 1), rnd(0, 1), e.z + rnd(-1, 1), SOOT, { v: [rnd(-1, 1), rnd(0, 2), rnd(-1, 1)], s: [e.K.r * .16, e.K.r * .4], life: .9, a: .6, g: 0 }); }
+  if (p.hull < p.max * .35 && Math.random() < dt * 16) Fx.puff(p.x + rnd(-2, 2), 1, p.z + rnd(-2, 2), SOOT, { v: [0, 1, 0], s: [.7, 2], life: 1, a: .6, g: 0 });
+  for (const s of F.shots) { const col = s.mine ? dark ? RED : BLUE : dark && !s.mine ? GREEN : RED, L = s.mis ? 5 : 7, h = [s.x, 0, s.z], t = [s.x - s.dx * L, 0, s.z - s.dz * L]; Fx.line(0, t, h, s.mis ? HOT : col, { w: s.mis ? .5 : .32, life, hold: 1, glow: 1 }); if (s.mis) { Fx.spr(1, ...h, HOT, { s: [1.7, 1.5], life, fade: 2, rot: S.time * 7, glow: 1 }); if (Math.random() < dt * 40) Fx.puff(...t, [.6, .6, .64], { v: [0, .3, 0], s: [.35, 1.1], life: .8, a: .55, g: 0 }); } else if (!s.lit) { s.lit = 1; Fx.spr(1, ...h, col, { s: [1.8, .5], life: .09, glow: 1 }); } }
+}
+// stars drawn long as a jump breaks or begins
+const warp = () => { const [fx, fz] = fwd(F.P.yaw); for (let i = 0; i < 90; i++) { const s = rnd(-60, 60), y = rnd(-30, 34); Fx.spr(4, F.P.x + fx * rnd(20, 190) + fz * s, y, F.P.z + fz * rnd(20, 190) - fx * s, pick([[.7, .86, 1], [1, 1, 1], [.8, .7, 1]]), { v: [-fx * 190, 0, -fz * 190], s: [.16, .10], long: 60, life: rnd(.5, 1.1), fade: 2, glow: 1 }); } Fx.shell(2, F.P.x, 0, F.P.z, BLUE, { r: [4, 60], life: .8 }); };
+export const at = () => F.P ? { x: F.P.x, y: 0, z: F.P.z } : null;
+
 // ---------- each frame ----------
 const camP = new THREE.Vector3(), camL = new THREE.Vector3();
 export function frame(dt, inp) {
@@ -330,17 +352,18 @@ export function frame(dt, inp) {
     // steering: left and right turn her, forward opens the throttle, back eases off
     p.yaw -= inp.mx * 2.1 * dt; p.bank += (-inp.mx * .55 - p.bank) * Math.min(1, dt * 6);
     const boosting = F.boostHeld && p.energy > 2; if (boosting) p.energy -= 34 * dt; else p.energy = Math.min(100, p.energy + 13 * dt);
-    const want = st.spd * clamp(.65 - inp.mz * .7, 0, 1.3) * (boosting ? 1.75 : 1);   // pull right back and she holds still p.v += (want - p.v) * Math.min(1, dt * 2.2);
+    const want = st.spd * clamp(.65 - inp.mz * .7, 0, 1.3) * (boosting ? 1.75 : 1);   // pull right back and she holds still
+    p.v += (want - p.v) * Math.min(1, dt * 2.2);
     const [fx, fz] = fwd(p.yaw); p.vx += (fx * p.v - p.vx) * Math.min(1, dt * 3.2); p.vz += (fz * p.v - p.vz) * Math.min(1, dt * 3.2);
     p.x += p.vx * dt; p.z += p.vz * dt;
     const far = Math.hypot(p.x, p.z); if (far > 430) { const k = 430 / far; p.x *= k; p.z *= k; if (F.msgT <= 0) say('The lanes end here. Come about.', 1.6); }
-    if (boosting && Math.random() < .8) R.magic.emit(p.x - fx * 6, 0, p.z - fz * 6, -fx * 12 + rnd(-2, 2), rnd(-1, 1), -fz * 12 + rnd(-2, 2), .4, 2, .5, .85, 1, 0);
+    F.boosting = boosting;
     p.fireT -= dt; if (F.fireHeld && p.fireT <= 0) { p.fireT = 1 / st.rate; fire(p, true); }
     p.sT = Math.max(0, (p.sT || 0) - dt); if (p.sT <= 0) p.shield = Math.min(p.maxS, p.shield + p.maxS * .09 * dt);
     p.safeT -= dt;
     // the crew at their stations: an engineer mends the hull, a second hand speeds the guns (later builds add more)
     if (crewN() > 0 && p.hull < p.max) { p.hull = Math.min(p.max, p.hull + p.max * (hostiles().some(e => e.aggro) ? .006 : .03) * dt); }
-    for (const r of F.rocks) { r.mesh.rotation.y += r.spin * dt; const d = Math.hypot(p.x - r.x, p.z - r.z); if (d < r.r + 3) { const nx = (p.x - r.x) / (d || 1), nz = (p.z - r.z) / (d || 1); p.x = r.x + nx * (r.r + 3.1); p.z = r.z + nz * (r.r + 3.1); p.vx = nx * 14; p.vz = nz * 14; p.v *= .5; if (p.safeT <= 0) { hurt(p, 10 * scale(), null); p.safeT = .6; } } }
+    for (const r of F.rocks) { const d = Math.hypot(p.x - r.x, p.z - r.z); if (d < r.r + 3) { const nx = (p.x - r.x) / (d || 1), nz = (p.z - r.z) / (d || 1); p.x = r.x + nx * (r.r + 3.1); p.z = r.z + nz * (r.r + 3.1); p.vx = nx * 14; p.vz = nz * 14; p.v *= .5; if (p.safeT <= 0) { hurt(p, 10 * scale(), null); p.safeT = .6; } } }
     for (const e of F.ents) if (!e.dead) ai(e, dt, p);
     shots(dt, p);
     objects(dt, p);
@@ -351,19 +374,16 @@ export function frame(dt, inp) {
   p.mesh.position.set(p.x, 0, p.z); p.mesh.rotation.set(0, p.yaw, p.bank, 'YXZ');
   for (const e of F.ents) if (!e.dead) { e.mesh.position.set(e.x, 0, e.z); e.mesh.rotation.set(0, e.yaw, e.roll || 0, 'YXZ'); }
   for (const o of F.objs) if (o.type === 'dock' || o.type === 'buoy') o.mesh.rotation.z += dt * .5; else if (o.type === 'wreck') o.mesh.rotation.y += dt * .12;
-  let n0 = 0, n1 = 0;
-  for (const s of F.shots) { const m = shotMesh[s.mine ? 0 : 1], i = s.mine ? n0++ : n1++; if (i >= SHOTS) continue; o3.position.set(s.x, 0, s.z); o3.rotation.set(0, Math.atan2(s.dx, s.dz), 0); o3.scale.set(s.mis ? 2.2 : 1, s.mis ? 2.2 : 1, s.mis ? .8 : 1); o3.updateMatrix(); m.setMatrixAt(i, o3.matrix); }
-  shotMesh[0].count = Math.min(n0, SHOTS); shotMesh[1].count = Math.min(n1, SHOTS); for (const m of shotMesh) m.instanceMatrix.needsUpdate = true;
+  drawRocks(dt); if (!F.paused || F.t < .2) lights2(dt, p);
   // camera: behind and above, looking ahead
   const [fx, fz] = fwd(p.yaw), tall = innerHeight > innerWidth, back = tall ? 38 : 26, up = tall ? 34 : 17;
   camP.set(p.x - fx * back, up, p.z - fz * back); camL.set(p.x + fx * (tall ? 12 : 34), 0, p.z + fz * (tall ? 12 : 34));
   const k = S.shake || 0; S.shake = Math.max(0, k - dt);
   R.cam.position.lerp(camP, Math.min(1, dt * 7)); if (F.t < .1) R.cam.position.copy(camP);
   R.cam.position.x += rnd(-k, k); R.cam.position.y += rnd(-k, k); R.cam.lookAt(camL);
-  if (stars) stars.position.copy(R.cam.position);
-  const u = R.skyMat.uniforms; u.top.value.set('#02030a'); u.mid.value.set('#070b1a'); u.hor.value.set(F.mode === 'system' && F.sys === 'moon' ? '#1a1420' : '#0c1226');
-  R.scene.fog.color.set('#05070f'); R.scene.fog.near = 500; R.scene.fog.far = 2400; R.sun.intensity = 2.6; R.sun.color.set('#fff0d8'); R.hemi.intensity = 1.5;
-  if (R.cam.far < 2000) { F.far0 = R.cam.far; R.cam.far = 2400; R.cam.updateProjectionMatrix(); }
+  Look.space(SPACE_LAND[F.sys] || F.sys || 'moon'); Look.light(S.time || 0);
+  if (R.cam.far < 2000) { F.far0 = R.cam.far; F.fov0 = R.cam.fov; R.cam.far = 2400; }
+  R.cam.fov += (F.fov0 + (F.boosting ? 9 : 0) - R.cam.fov) * Math.min(1, dt * 5); R.cam.updateProjectionMatrix();
   drawHud(dt, p, st);
 }
 function ai(e, dt, p) {
@@ -402,11 +422,11 @@ const near = (s, e, r) => { const ax = s.px, az = s.pz, bx = s.x - ax, bz = s.z 
 function shots(dt, p) {
   for (const s of F.shots) {
     s.px = s.x; s.pz = s.z;
-    if (s.home && !s.home.dead) { const want = Math.atan2(s.home.x - s.x, s.home.z - s.z), cur = Math.atan2(s.dx, s.dz), a = cur + clamp(wrapA(want - cur), -3.2 * dt, 3.2 * dt); s.dx = Math.sin(a); s.dz = Math.cos(a); if (Math.random() < .6) R.magic.emit(s.x, 0, s.z, 0, 0, 0, .35, 1.4, 1, .7, .3, 0); }
+    if (s.home && !s.home.dead) { const want = Math.atan2(s.home.x - s.x, s.home.z - s.z), cur = Math.atan2(s.dx, s.dz), a = cur + clamp(wrapA(want - cur), -3.2 * dt, 3.2 * dt); s.dx = Math.sin(a); s.dz = Math.cos(a); }
     s.x += s.dx * s.spd * dt; s.z += s.dz * s.spd * dt; s.life -= dt;
     if (s.mine) { for (const e of F.ents) if (!e.dead && (e.team === 'foe' || e.kind === 'cutter') && near(s, e, e.K.r + 1.4)) { hurt(e, s.dmg, p); e.aggro = true; e.onP = e.onP || Math.random() < .6; s.life = 0; break; } }
     else { if (near(s, p, 3.2)) { hurt(p, s.dmg, s.from); s.life = 0; } else for (const e of F.ents) if (!e.dead && (e.team === 'ally' || e.team === 'wing') && near(s, e, e.K.r + 1)) { hurt(e, s.dmg, s.from); s.life = 0; break; } }
-    if (s.life > 0) for (const r of F.rocks) if (near(s, r, r.r)) { s.life = 0; R.burst(s.x, 0, s.z, 3, [.7, .6, .5], 5, .3, 1); break; }
+    if (s.life > 0) for (const r of F.rocks) if (near(s, r, r.r)) { s.life = 0; spark([s.x, 0, s.z], s.mine ? BLUE : RED, 4); Fx.chipOff(0, s.x, 0, s.z, [.5, .44, .38], { v: [rnd(-6, 6), rnd(-4, 6), rnd(-6, 6)], s: rnd(.2, .5), life: 1, g: 0 }); break; }
   }
   F.shots = F.shots.filter(s => s.life > 0);
 }
@@ -491,7 +511,7 @@ const EVENTS = {
     begin('deep', 'deep'); say('SOMETHING ON THE SCOPE', 3);
     chat('sys', null, "The core drops you out of the jump on its own. There is a dead ship here, cold for a long time, that isn't on any chart."); crewSay("She's old. Older than the lanes. Somebody ought to look, and I suppose that's us.");
     const [x, z] = around(140, 180); let woke = false;
-    const o = addObj({ type: 'wreck', name: 'Derelict', x, z, r: 16, prog: 0, need: 7, rich: 2.5, mesh: mk(wreckGeo(), .1), onHalf() { woke = true; say('Scavengers inbound', 2.4); for (let i = 0; i < 3; i++) { const [px, pz] = around(150, 200); spawn('drone', px, pz, { ev: true, aggro: true }); } } }); o.mesh.scale.setScalar(1.8);
+    const o = addObj({ type: 'wreck', name: 'Derelict', x, z, r: 16, prog: 0, need: 7, rich: 2.5, mesh: mk(wreckGeo(1.8)), onHalf() { woke = true; say('Scavengers inbound', 2.4); for (let i = 0; i < 3; i++) { const [px, pz] = around(150, 200); spawn('drone', px, pz, { ev: true, aggro: true }); } } });
     F.ev = { text: () => o.gone ? 'Derelict stripped' : woke && hostiles().length ? `Drive off the scavengers: ${hostiles().length} left` : 'Hold beside the derelict to salvage it', onSalvage() { chat('sys', null, pick(["Her log is gone, but the last entry is scratched into the bulkhead by hand: 'The lamp went out. We never saw what took it.'", "Her nav plot still shows a heading: straight for a star that the tables say was never there.", "Every clock aboard stopped at the same second. Juno says that doesn't happen. Then she stops talking about it."])); eventDone('Salvage aboard. Resuming the jump.'); }, tick() { } };
   },
   patrol(proceed) {

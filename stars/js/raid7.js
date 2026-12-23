@@ -16,6 +16,8 @@ import * as Craft from './crafting.js';
 import { LFG_D } from './social6.js';
 import { W7 } from './wastes7.js';
 const RAID = 'between';
+// every raid there is: raid14.js adds its own, and they all share what follows (casts, marks, tanks, loot, the walk back)
+export const RAIDS = new Set([RAID]); const inRaid = (z = S.zone) => RAIDS.has(z);
 ZONE_SIZE.between = 300;
 
 // ---------- who may enter: level 20, and one class from each family at 20 ----------
@@ -92,7 +94,7 @@ function autoTanks(m) {
   if (tanks[0]) tanks[0].assignTgt = m;
   if (tanks[1]) tanks[1].assignTgt = other || S.ents.find(e => e.mob && !e.dead && e.engaged && !e.raidBoss && e.target && e.target.cls && CLASSES[e.target.cls].role !== 'tank') || null;
 }
-const SCRIPT = {
+export const SCRIPT = {
   // the twins grow stronger when they stand together: tank them apart
   sorrow(m, b, dt) { twins(m, dt, b); }, spite(m, b, dt) { twins(m, dt, b); },
   // the Choir marks three of you: run out, or everyone near you shares the scream
@@ -145,6 +147,7 @@ const SCRIPT = {
       if (b.kiss <= 0 && !b.cast) { b.kiss = 20; interruptible(m, 'Unmaking', 4, () => { chat('sys', null, 'The Unmaking tears through the raid.'); for (const e of members()) Cb.damage(m, e, e.maxHp * .38, 'shadow', { noMiss: true }); }); } }
   },
 };
+export const tools = { telegraph, members, nonTanks, lead, interruptible, say, st };
 function twins(m, dt, b) {
   const o = S.ents.find(e => e !== m && (e.mob === 'sorrow' || e.mob === 'spite') && !e.dead); if (!o) { if (!b.alone) { b.alone = 1; say(m, m.mob === 'spite' ? 'SORROW! You will pay for her!' : 'Spite... oh, my Spite.'); Cb.buff(m, 'enraged', 999, { pow: .3, haste: .25 }, m); } return; }
   const near = Math.hypot(m.x - o.x, m.z - o.z) < 14; b.tog = (b.tog || 0) + (near ? dt : -dt); b.tog = clamp(b.tog, 0, 6);
@@ -153,7 +156,7 @@ function twins(m, dt, b) {
 }
 // run every engaged raid boss's script, move the marks with their targets, and steer the tanks on rails
 X.tick.push(dt => {
-  if (S.zone !== RAID) return;
+  if (!inRaid()) return;
   for (const g of S.dangers) if (g.follow) { if (g.follow.dead) g.t = 0; else { g.x = g.follow.x; g.z = g.follow.z; } }
   for (const m of S.ents) {
     if (!m.raidBoss && !MOBS[m.mob]?.raidBoss || m.dead || !m.engaged) { if (m.raidBoss || MOBS[m.mob]?.raidBoss) st.delete(m); continue; }
@@ -167,25 +170,25 @@ X.tick.push(dt => {
 // ---------- the corpse run ----------
 // dying Between Worlds leaves your body where it fell; the raid wakes at the rift and runs back
 X.release = () => {
-  if (S.zone !== RAID) return false;
+  if (!inRaid()) return false;
   const h = S.hero;
-  S.corpse.zone = RAID; S.corpse.x = h.x; S.corpse.z = h.z;
+  S.corpse.zone = S.zone; S.corpse.x = h.x; S.corpse.z = h.z;
   S.corpse.ent = Cb.makeEnt({ team: 'npc', name: `${h.name}'s corpse`, kind: 'corpse', x: h.x, z: h.z, corpse: true, maxHp: 1, hp: 1 });
   const wipe = S.party.every(p => p === h || p.dead);
   h.x = 0; h.z = 60; h.y = hgt(0, 60);
   // the fallen wake with you at the rift; anyone still standing keeps fighting
   for (const p of S.party) if (p !== h && p.dead) { p.x = rnd(-4, 4); p.z = 60 + rnd(-3, 3); p.y = hgt(p.x, p.z); }
   if (wipe) for (const m of S.ents) if (m.mob && !m.dead && m.engaged) m.evading = true;
-  chat('sys', null, wipe ? 'The raid wipes. You all wake at the rift; your bodies lie where you fell.' : 'You wake at the rift. Your body lies where you fell, and the raid is still fighting.');
+  chat('sys', null, wipe ? S.zone === RAID ? 'The raid wipes. You all wake at the rift; your bodies lie where you fell.' : 'Everybody is down. You all wake at the entrance, and you can try again.' : 'You wake at the entrance. Your body lies where you fell, and the others are still fighting.');
   return true;
 };
 
 // ---------- loot: need/greed, master looter, DKP or a loot council ----------
 export const LOOT_MODES = { needgreed: 'Need / Greed', master: 'Master looter', dkp: 'DKP', council: 'Loot council' };
-const lootMode = () => (S.zone === RAID || S.zone?.startsWith('h_') || S.party.length > 6) ? (S.ext.guild?.loot || 'needgreed') : 'master';
+const lootMode = () => (inRaid() || S.zone?.startsWith('h_') || S.party.length > 6) ? (S.ext.guild?.loot || 'needgreed') : 'master';
 const wants = (p, it) => it.book ? X.canStudy(p, it) : it.slot !== 'collect' && it.slot !== 'recipe' && Game.canWear(p.cls, it);
 X.kill.push(m => {
-  if (!(m.raidBoss || MOBS[m.mob]?.raidBoss) || S.zone !== RAID) return;
+  if (!(m.raidBoss || MOBS[m.mob]?.raidBoss) || !inRaid()) return;
   S.ext.dkp = S.ext.dkp || {}; for (const p of S.party) S.ext.dkp[p.name] = (S.ext.dkp[p.name] || 0) + 10;
   setTimeout(() => { const mode = lootMode(); if (mode === 'master' || !m.loot?.length) return; distribute(m, mode); }, 50);
 });
@@ -283,7 +286,7 @@ X.book.push(['raid', 'Raid', body => {
   const ints = S.ext.raidInterrupt || [];
   const ir = el(`<div style="display:flex;flex-wrap:wrap;gap:4px">${mem.map(p => `<button data-n="${esc(p.name)}" class="${ints.includes(p.name) ? 'on' : ''}">${esc(p.name)}</button>`).join('')}</div>`);
   ir.onclick = ev => { const n = ev.target.dataset?.n; if (!n) return; S.ext.raidInterrupt = ints.includes(n) ? ints.filter(x => x !== n) : [...ints, n]; refreshSheet(); }; body.appendChild(ir);
-}, () => S.party.length > 6 || S.zone === RAID]);
+}, () => S.party.length > 6 || inRaid()]);
 function clearOrders() { for (const p of S.party) { p.assignTgt = null; p.healFocus = null; p.forceTo = null; } S.raidFocus = null; }
 export function order(kind) {
   const h = S.hero, mem = S.party.filter(p => !p.isHero && !p.dead);
@@ -310,4 +313,4 @@ X.light.push(dt => {
 });
 
 // a raid holds 12 only while there's a raid
-X.zone.push(zone => { if (zone !== RAID && S.party.length <= 6) S.ext.raid12 = false; if (zone !== RAID) { st.clear(); for (const p of S.party) { p.forceTo = null; p.assignTgt = null; } S.raidFocus = null; } });
+X.zone.push(zone => { if (!inRaid(zone) && S.party.length <= 6) S.ext.raid12 = false; if (!inRaid(zone)) { st.clear(); for (const p of S.party) { p.forceTo = null; p.assignTgt = null; } S.raidFocus = null; } });

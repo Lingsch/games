@@ -46,7 +46,7 @@ export function initUi(G) {
     const k = el.closest('.k');
     if (k) name = k.querySelector('.lab')?.textContent;
     else { const sp = el.closest('.sp'); if (sp) name = sp.querySelector('b')?.textContent; }
-    if (!name) { const be = el.closest('#barEdit'); if (be && S.bar && S.heroCls) { const b = el.closest('button'), i = [...be.children].indexOf(b); key = (S.bar[S.heroCls] || [])[i]; if (key === 'attack') name = 'Attack'; else if (key) name = CLASSES[S.heroCls]?.abilities[key]?.name; } }
+    if (!name) { const be = el.closest('#barEdit'); if (be && S.bar && S.heroCls) { const b = el.closest('button'), i = [...be.children].indexOf(b); key = ((S.ext?.barPage ? S.ext.bar2?.[S.heroCls] : S.bar[S.heroCls]) || [])[i]; if (key === 'attack') name = 'Attack'; else if (key) name = CLASSES[S.heroCls]?.abilities[key]?.name; } }
     if (!name) { const t = el.closest('[title]'); if (t && byKey[t.title]) { const a = byKey[t.title].find(a => a.icon === emoji) || byKey[t.title][0]; name = a.name; } }
     if (!name) return null;
     name = baseName(name.split(' · ')[0]); if (theme.nameFix) name = theme.nameFix(name);

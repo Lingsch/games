@@ -7,8 +7,10 @@ import { S, WH, TAU, lerp, mulberry32, makeNoise, chat, X } from './core.js';
 import { addChunked, propMat, addKinds } from './render.js';
 import * as R from './render.js';
 import { build, P, T, Cone, Cyl, Box, Sph, Oct } from './models.js';
+import * as SC from './sets.js';
+import { prop as pr } from './sets.js';
 import { H, HN, hgt, world, addWall, linkDoors, mergeBuilt, mat4, meshWithOutline, registerZone, ZONE_SIZE } from './world.js';
-import { groundMesh } from './zones.js';
+import { groundMesh, mark } from './zones.js';
 import { MOBS, QUESTS, GIVERS, xpNeed } from './data.js';
 import { MOB_LORE, TALK } from './dialogue.js';
 import { LORE } from './story.js';
@@ -38,13 +40,11 @@ const threnGeo = (c, s = 1) => build([P(T(Cone(.3 * s, 1.3 * s, 6), 0, 1.5 * s, 
 const cantorGeo = s => build([...[0, 1, 2, 3, 4].map(k => P(T(Tor((1.1 - k * .17) * s, .07 * s), 0, (1.4 + k * .55) * s, 0, Math.PI / 2 + (k % 2 ? .25 : -.2), 0, k * .3), k % 2 ? 6 : 0, [0, (1.4 + k * .55) * s, 0], k % 2 ? '#a8a0c0' : '#34303e', k % 2 ? 1.2 : 0)),
   P(T(Oct(.42 * s), 0, 2.5 * s), 5, [0, 2.5 * s, 0], '#5affd8', 3.4), P(T(Cone(.2 * s, 1.2 * s, 5), 0, .6 * s, 0, Math.PI), 0, O, '#16161e'), ...[0, 1, 2, 3].map(k => P(T(Cyl(.015 * s, .015 * s, 2.4 * s, 3), Math.cos(k * 1.57) * .9 * s, 2.4 * s, Math.sin(k * 1.57) * .9 * s), 7, [0, 2.5 * s, 0], '#5affd8', 1.8))]);
 // scenery: a grown spiral hull, a keel rib, a listening reed, a bell-stalk, a sleeper's pod
-const shellGeo = (r, col, n = 7) => build([...Array.from({ length: n }, (_, k) => P(T(Tor(r * (1 - k * .12), r * .17), Math.sin(k * .8) * r * .12, r * .5 + k * r * .3, Math.cos(k * .8) * r * .12, Math.PI / 2 + .18 * Math.sin(k), 0, .16 * Math.cos(k * 1.3)), 0, O, k % 3 === 2 ? '#34303e' : col)),
-  P(T(Cone(r * .16, r * 1.1, 5), 0, r * .5 + n * r * .3, 0), 0, O, col), ...[1, 3, 5].map(k => P(T(Sph(r * .07, 5, 4), r * (1 - k * .12), r * .5 + k * r * .3, 0), 0, O, '#5affd8', 2.4))]);
-const ribGeo = r => build([P(T(Tor(r, r * .07, Math.PI * .8), 0, 0, 0, 0, 0, .3), 0, O, '#8a84a0'), P(T(Tor(r * .8, r * .04, Math.PI * .7), 0, 0, r * .2, 0, .2, .5), 0, O, '#5a5470'), P(T(Oct(r * .08), r * .2, r * .97, 0), 0, O, '#c08aff', 2.4)]);
-const reedGeo = () => build([...[0, 1, 2].map(k => P(T(Cyl(.02, .04, 2.2 + k * .7, 4), (k - 1) * .22, 1.1 + k * .35, k * .1, 0, 0, (k - 1) * .12), 0, O, '#5a5470')), ...[0, 1, 2].map(k => P(T(Tor(.14, .025), (k - 1) * .34, 2.3 + k * .7, k * .1, Math.PI / 2), 0, O, '#5affd8', 2.6))]);
-const bellGeo = () => build([P(T(Cyl(.07, .12, 2.2, 5), 0, 1.1, 0, 0, 0, .12), 0, O, '#4a4458'), P(T(Cyl(.05, .07, 1.5, 5), .5, 2.6, 0, 0, 0, -.7), 0, O, '#4a4458'), P(T(Cone(.5, .8, 7, 1, true), 1.05, 2.4, 0), 0, O, '#c08aff', .9), P(T(Sph(.12, 5, 4), 1.05, 2.05, 0), 0, O, '#ffffff', 2.8),
-  ...[0, 1, 2, 3].map(k => P(T(Cyl(.01, .01, .9, 3), 1.05 + Math.cos(k * 1.57) * .3, 1.6, Math.sin(k * 1.57) * .3), 0, O, '#c08aff', 1.4))]);
-const podGeo9 = () => build([P(T(Sph(.6, 8, 6), 0, .7, 0, 0, 0, 0, .8, 1.5, .8), 0, O, '#34303e'), P(T(Sph(.42, 7, 5), 0, .9, .25, 0, 0, 0, .8, 1.3, .5), 0, O, '#5affd8', 1.1), P(T(Tor(.55, .06), 0, .2, 0, Math.PI / 2), 0, O, '#8a84a0'), P(T(Tor(.4, .04), 0, 1.6, 0, Math.PI / 2), 0, O, '#8a84a0')]);
+const shellGeo = (r, col) => pr(['shell_a', 'shell_c', 'shell_a', 'shell_b'], [col, '#4a4458', '#a8a0c0', '#5affd8'], { size: r / 8.4 });
+const ribGeo = r => pr('keelrib', ['#a8a0b8', '#6a6480', '#8a5ac0', '#c08aff'], { size: r / 8 });
+const reedGeo = () => SC.R.grave.reed;
+const bellGeo = () => SC.R.grave.bell;
+const podGeo9 = () => pr('sleeppod', ['#8a84a0', '#34303e', '#c8b890', '#5affd8']);
 const BREAK = pal('#7a5a3a', '#3e3028', '#e8c86a', '#ffb86a'), PICK = pal('#5a2e3a', '#2a1c22', '#c8c0b0', '#ff5a7a'), YARD = pal('#b8862a', '#4a3a1a', '#f0e0a8', '#ffcf6a'), TH = pal('#8a84a0', '#34303e', '#d8d0f0', '#5affd8'), THW = pal('#5a5470', '#22202a', '#a8a0c0', '#c08aff');
 addKinds({
   g_grazer: [skitterGeo(RUST), [.9, .3, 1.6, .2], .03, .03], g_worm: [crawlerGeo(HULL), [.5, 0, 0, .3], .03, .03], g_ray: [rayGeo(VOID), [0, 0, 0, .4], 0, .03], g_walker: [striderGeo(HULL), [.5, .3, 1.2, .2], .05, .035], g_bell: [floaterGeo({ ...VOID, glow: '#5affd8' }), [0, 0, 0, .3], 0, .03],
@@ -57,8 +57,8 @@ addKinds({
   n_osk: [sfig({ body: 'coat', head: 'bald', r: null, l: 'slate', cloak: '#18181c' }, pal('#2e2e34', '#18181c', '#c0392b', '#ff4a3a'), 1), HUM, .05, .03],
   n_oolo: [build([P(T(Sph(.5, 8, 6), 0, .9, 0, 0, 0, 0, 1, 1.3, 1), 0, O, '#8a5a4a'), P(T(Cone(.42, .7, 6), 0, 1.75, 0), 0, O, '#c8a088'), P(T(Sph(.2, 6, 5), 0, 1.3, .38), 5, [0, 1.3, .2], '#5affd8', 1.6), ...LR.map((d, i) => P(T(Cyl(.05, .03, .8, 4), .5 * d, 1, .1, 0, 0, .5 * d), 3 + i, [.4 * d, 1.3, 0], '#4a2e2a')), ...LR.map((d, i) => P(T(Cyl(.09, .07, .5, 5), .22 * d, .25), 1 + i, [.22 * d, .5, 0], '#4a2e2a'))]), [.5, .3, 1.2, .2], .05, .035],
   n_wynn: [sfig({ body: 'coat', head: 'bare', r: null, l: 'slate', hair: '#1c1c22', scarf: '#6ad8ff' }, pal('#5a6a8a', '#2a3444', '#e8e2d0', '#6ad8ff'), 0), HUM, .05, .03], n_hekt: [sfig({ body: 'armor', heavy: true, head: 'bald', r: 'maul', l: null, skin: '#8a7a6a' }, pal('#5a4a2a', '#2a2418', '#b8862a', '#ffcf6a'), 2), HEAVY, .05, .04],
-  reedprop: [reedGeo(), STILL, 0, .03], podprop: [podGeo9(), STILL, 0, .03],
-  ledger9: [build([P(T(Box(.7, .5, .5), 0, .25), 0, O, '#4a3a1a'), P(T(Box(.5, .04, .36), 0, .53, 0, .2), 0, O, '#f0e0a8', .8), P(T(Oct(.07), .2, .7, 0), 0, O, '#ffcf6a', 2.4)]), STILL, 0, .03],
+  reedprop: reedGeo(), podprop: podGeo9(),
+  ledger9: pr('ledgerbox', ['#5a4630', '#3a2e22', '#e8c86a', '#ffcf6a']),
 });
 const mob = (name, kind, o) => ({ name, kind, hpM: 1.1, dmgM: 1.08, spd: 5.4, range: 2.4, weak: 'storm', resist: null, scale: 1, aggro: 12, social: 12, ...o });
 const boss = (name, kind, o) => ({ name, kind, hpM: 1.7, dmgM: 1.12, spd: 5.2, range: 2.8, weak: 'storm', resist: null, scale: 1.25, aggro: 14, social: 18, ...o });
@@ -95,11 +95,11 @@ registerZone('grave', seed => {
     H[zi * HN + xi] = h; }
   const C0 = new THREE.Color('#4a4658'), C1 = new THREE.Color('#34323e'), C2 = new THREE.Color('#6a6480'), TEAL = new THREE.Color('#5affd8'), VIO = new THREE.Color('#8a5ac0'), ROADC = new THREE.Color('#26242c'), GOLD = new THREE.Color('#e8c86a'), OCH = new THREE.Color('#d8b24a'), WHITE = new THREE.Color('#f0f0f8'), RUSTC = new THREE.Color('#7a4a3a');
   const colorAt = (x, z) => { let c = C0.clone().lerp(C1, N.fbm(x * .03, z * .03, 2)).lerp(C2, sm(Math.abs(Math.sin(x * .05 + N.fbm(z * .01, x * .01, 2) * 4)) * 1.4 - .6) * .6);
-    c.lerp(RUSTC, sm(N.fbm(x * .015 + 9, z * .015, 2) * 2 - 1) * .5 * sm((z - 60) / 60)); c.lerp(VIO, sm(N.fbm(x * .02 + 3, z * .02 + 5, 2) * 2 - 1.1) * .5);
-    const s = seam(x, z); if (s < .012) c.lerp(TEAL, .85); else if (s < .03) c.lerp(ROADC, .6);
-    if (onRoad(x, z)) c.lerp(ROADC, .75);
-    for (const [t, col] of [[Mo, GOLD], [Yd, OCH], [Ch, TEAL]]) { const d = Math.hypot(x - t.x, z - t.z); if (d < t.R) { c.lerp(ROADC, .55); if (Math.abs(d - t.R + 2) < .7) c.lerp(col, .85); } }
-    const dp = Math.hypot(x - Pad.x, z - Pad.z); if (dp < 16) { c.lerp(new THREE.Color('#44444a'), .85); if (Math.abs(dp - 14.5) < .6) c.lerp(WHITE, .8); }
+    c.lerp(RUSTC, sm(N.fbm(x * .015 + 9, z * .015, 2) * 2 - 1) * .5 * sm((z - 60) / 60)); c.lerp(VIO, mark('p', sm(N.fbm(x * .02 + 3, z * .02 + 5, 2) * 2.6 - 1.35)) * .5);
+    const s = seam(x, z); if (s < .03) mark('p', sm((.03 - s) / .02));
+    if (onRoad(x, z)) c.lerp(ROADC, .55 * mark('t', 1));
+    for (const [t, col] of [[Mo, GOLD], [Yd, OCH], [Ch, TEAL]]) { const d = Math.hypot(x - t.x, z - t.z); if (d < t.R + 1) { mark('f', sm((t.R + 1 - d) / 3)); c.lerp(ROADC, .4); if (Math.abs(d - t.R + 2) < .7) c.lerp(col, .85); } }
+    const dp = Math.hypot(x - Pad.x, z - Pad.z); if (dp < 17) { mark('f', sm((17 - dp) / 1.6)); c.lerp(new THREE.Color('#44444a'), .7); if (Math.abs(dp - 14.5) < .6) c.lerp(WHITE, .8); }
     const sh = .93 + N.n2(x * .3, z * .3) * .1; return new THREE.Color(c.r * sh, c.g * sh, c.b * sh); };
   groundMesh(colorAt);
   world.regionNames = ['The Strand', 'The Ribs', 'The Sleepers’ Hold', 'The Breaking Yard', 'The Choir Deck', 'The Keelmoot'];
@@ -114,7 +114,7 @@ registerZone('grave', seed => {
   const look = X.shipLook?.() || ['#8a8e96', '#c8782a']; put(shipGeo(look[0], look[1]), Pad.x, Pad.z, Math.PI); solid(Pad.x, Pad.z - 1, 9, 13);
   // the flagship's choir deck: a ring of nine shells round an open floor
   for (let k = 0; k < 9; k++) { const a = k / 9 * TAU + .35, x = Ch.x + Math.cos(a) * (Ch.R + 6), z = Ch.z + Math.sin(a) * (Ch.R + 6); if (Math.abs(x) < 9 && z > Ch.z) continue; put(shellGeo(8 + (k % 3) * 2, k % 2 ? '#a8a0c0' : '#6a6480', 8), x, z, a); solid(x, z, 10, 10); }
-  put(build([P(T(Cyl(7, 7.4, .4, 9), 0, .2), 0, O, '#22202a'), P(T(Tor(5.4, .12), 0, .45, 0, Math.PI / 2), 0, O, '#5affd8', 2.2), P(T(Tor(3, .08), 0, .45, 0, Math.PI / 2), 0, O, '#c08aff', 2)]), Ch.x, Ch.z);
+  put(pr('choirfloor', ['#8a84a0', '#4a4458', '#d8d0f0', '#5affd8']), Ch.x, Ch.z);
   // the shoal itself: sixty hulls' worth of shells and ribs, and the things that grow on them
   const bells = [];
   for (let i = 0; i < 520; i++) { const x = (rng() * 2 - 1) * 268, z = (rng() * 2 - 1) * 268; if (busy(x, z)) continue; const r = rng();

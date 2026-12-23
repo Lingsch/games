@@ -9,8 +9,10 @@ import { TALK, VILLAGER_LINES } from './dialogue.js';
 import * as Cb from './combat.js';
 import * as Game from './game.js';
 const pick = (a, r = Math.random) => a[(r() * a.length) | 0];
-const BAND = { moon: [1, 5], sunder: [6, 10], fort: [1, 5], city: [6, 10], cinder: [1, 5], hollow: [6, 10], front: [10, 15], grave: [15, 20] };
-const DISP = {
+// the worlds from level 20 on speak more plainly (worldkit14.js adds them here)
+export const WARM = new Set();
+export const BAND = { moon: [1, 5], sunder: [6, 10], fort: [1, 5], city: [6, 10], cinder: [1, 5], hollow: [6, 10], front: [10, 15], grave: [15, 20] };
+export const DISP = {
   moon: ['job_moon', 'PEG-2', 'Port work board · walking', 'sdrone', [8, -12], "PEG-2 was the Dustfall port's notice board until somebody fitted it with legs so it could chase people who owed work. It has been cheerful about it for thirty years.",
     ["WORK IS AVAILABLE. Work is always available. This is the one thing Dustfall has plenty of.", "Hello, Captain! I have matched a job to the weapon you are carrying. I am very good at matching. Nobody ever says so."],
     ["Do come back alive. My completion rate is a point of pride.", "The port thanks you in advance, because it will forget to afterwards.", "I shall mark you as 'reliable', pending evidence."], ["JOB COMPLETE. I have updated the board. I do enjoy updating the board.", "Done already? I shall tell the others. There are no others. I shall tell the wall.", "Excellent. That is another line I can rule through. Ruling through is the best part."]],
@@ -36,7 +38,8 @@ const DISP = {
     ["Work? Reef's full of it. Read the plate. If you can't read, I'll shout it.", "You've a weapon and two legs. That's two more qualifications than the last one had."],
     ["Mind the seams. They're deeper than they look.", "Don't wake anything. If you wake something, wake it quietly.", "And if the yard asks, you never saw me."], ["Done? I'll rub it off the plate. Best sound there is, chalk coming off.", "That's fair work. Here's fair pay, near enough.", "Back in one piece. I'd bet against it. Lucky I only bet tea."]],
 };
-for (const [zone, [key, name, title, model, , bio, greet]] of Object.entries(DISP)) { GIVERS[key] = { name, title, model }; TALK[key] = { bio, greet, topics: [{ q: 'How does this work?', a: ["One job at a time, cut to whatever weapon you're carrying today. Finish it, report back, and there's another. There is always another.", "Change weapons and the work changes with you. Nobody here minds how many trades you're learning, so long as the thing gets done."] }] }; }
+export function addDesk(zone) { const [key, name, title, model, , bio, greet] = DISP[zone]; GIVERS[key] = { name, title, model }; if (WARM.has(zone)) { TALK[key] = { bio, greet, topics: [{ q: 'How does this work?', a: ["I will give you one job at a time, and I will try to find one that suits the weapon you have with you. When it is done, come back to me, and there will be another.", "If you change your weapon, the work will change with it. Take your time. Nobody here learned everything in a day."] }] }; return; } TALK[key] = { bio, greet, topics: [{ q: 'How does this work?', a: ["One job at a time, cut to whatever weapon you're carrying today. Finish it, report back, and there's another. There is always another.", "Change weapons and the work changes with you. Nobody here minds how many trades you're learning, so long as the thing gets done."] }] };  }
+for (const zone in DISP) addDesk(zone);
 
 const NOPL = /(Unchosen|Unbowed|Risen|Dimmed)$/;
 const plural = n => NOPL.test(n) || /s$/.test(n) ? n : /man$/.test(n) ? n.replace(/man$/, 'men') : /y$/.test(n) && !/[aeiou]y$/.test(n) ? n.replace(/y$/, 'ies') : /(x|ch|sh)$/.test(n) ? n + 'es' : n + 's';
@@ -49,13 +52,22 @@ const BODY = {
 };
 const DONE = { kill: ["{n} {mobs}, gone.", "That's {n} fewer {mobs} round {place}."], sweep: ["{n} of them, in {place} itself.", "You went into {place} and came out. With {n}."], bounty: ["{mobs} is finished, then.", "So that's the end of {mobs}."], recover: ["All {n} crates accounted for.", "{n} crates, found and counted."], scout: ["So that's how things stand at {place}.", "You've seen {place} with your own eyes, which is more than I have."] };
 const NAME = { kill: ['Thinning the {mobs}', '{mobs}, Again', 'Too Many {mobs}'], sweep: ['Into {place}', 'Clearing {place}'], bounty: ['Posted: {mobs}', 'A Price on {mobs}'], recover: ['Mislaid Consignments', 'Short on the Manifest'], scout: ['Eyes on {place}', 'A Look at {place}'] };
+const BODYW = {
+  kill: ["There are {mobs} out by {place}, and people have begun to go the long way round. If you could clear {n} of them, the short way would be open again by tonight.", "My neighbour was hurt out near {place} this morning. She will mend. It was {mobs}. I would like there to be {n} fewer of them before anybody else has to walk that way.", "I do not like to ask this of anyone, but you are better at it than we are. {mobs}, around {place}. If {n} of them were gone, I could let the children out.", "We lost a cart near {place} to {mobs}. Nobody was in it, thank goodness. {n} of them, please, and we will go and fetch the cart ourselves."],
+  sweep: ["I would not send anybody to {place} alone. It is full of {mobs}. If you have your crew with you, would you go in and deal with {n} of them? Come out again if it goes badly. I mean that.", "There are people who used to work at {place}, and they would like to have it back. Take your crew, and clear {n} of the {mobs} inside."],
+  bounty: ["There is one that we are all afraid of: {mobs}, near {place}. I have written it on this board nine times, and I have rubbed it out nine times, because I did not want to send anybody. But you have the look of somebody who comes back.", "{mobs} has been seen again at {place}. I will not tell you that it is easy. I will only tell you that a great many people would sleep tonight."],
+  recover: ["A sledge overturned in the night, and the crates went everywhere. The driver is all right, but she is very upset about it. If you find {n} of them, I can tell her that it was not so bad.", "We are {n} crates short, and it is mostly medicine. They have been scattered about out there. Would you keep your eyes open for them?"],
+  scout: ["Nobody has come in from {place} for two days. It may be nothing. Would you walk out there and look, and then come and tell me that it is nothing?", "I need somebody to see how things stand at {place}. You do not have to do anything about it. Only look, and come back, and tell me the truth."],
+};
+const DONEW = { kill: ["{n} {mobs}, and you are back in one piece.", "I heard. {n} of them, out by {place}."], sweep: ["You went all the way into {place}, and you brought everyone out again.", "{n} of them, inside {place}. I would not have liked to be there."], bounty: ["{mobs} is really gone?", "So it is over with {mobs}."], recover: ["All {n} crates. She will be so relieved.", "{n} crates, and hardly a dent in them."], scout: ["So that is how it is at {place}.", "Thank you for going to look. It is better to know."] };
+const NAMEW = { kill: ['The Short Way Round', 'Safe to Walk', 'Out by {place}'], sweep: ['Into {place}', 'Giving Back {place}'], bounty: ['Word of {mobs}', 'So That People Can Sleep'], recover: ['Spilled in the Night', 'Short of Medicine'], scout: ['No Word from {place}', 'Go and Look'] };
 const qx = (lvl, f) => Math.round(xpNeed(lvl) * f * .36);
 const fill = (t, d) => t.replace(/\{n\}/g, d.n).replace(/\{mobs\}/g, d.mobs).replace(/\{place\}/g, d.place);
 function questOf(d) {
-  const D = DISP[d.zone], r = mulberry32(d.seed), body = pick(BODY[d.t], r), tail = pick(D[7], r), dn = pick(DONE[d.t], r), dt = pick(D[8], r);
+  const D = DISP[d.zone], w = WARM.has(d.zone), r = mulberry32(d.seed), body = pick((w ? BODYW : BODY)[d.t], r), tail = pick(D[7], r), dn = pick((w ? DONEW : DONE)[d.t], r), dt = pick(D[8], r);
   const what = d.t === 'kill' ? `Kill ${d.n} ${d.mobs} near ${d.place}` : d.t === 'sweep' ? `Defeat ${d.n} ${d.mobs} inside ${d.place}` : d.t === 'bounty' ? `Defeat ${d.mobs} near ${d.place}` : d.t === 'recover' ? `Find ${d.n} mislaid consignments` : `Scout ${d.place}`;
   const f = { kill: .75, sweep: .95, bounty: .95, recover: .6, scout: .5 }[d.t];
-  return { id: d.id, job: true, zone: d.zone, giver: D[0], lvl: d.lvl, name: fill(pick(NAME[d.t], r), d), where: d.id, xp: qx(d.lvl, f), gold: Math.round((4 + d.lvl * 2.6) * (f + .3)), ...(d.t === 'bounty' || d.t === 'sweep' ? { gear: true } : {}),
+  return { id: d.id, job: true, zone: d.zone, giver: D[0], lvl: d.lvl, name: fill(pick((w ? NAMEW : NAME)[d.t], r), d), where: d.id, xp: qx(d.lvl, f), gold: Math.round((4 + d.lvl * 2.6) * (f + .3)), ...(d.t === 'bounty' || d.t === 'sweep' ? { gear: true } : {}),
     obj: d.t === 'recover' ? { inspect: 'jobcrate', n: d.n, what } : d.t === 'scout' ? { at: d.id, r: 28, what } : d.t === 'bounty' ? { named: d.key, n: 1, what } : { kill: [d.key], n: d.n, what },
     say: [fill(body, d), tail], done: [`${fill(dn, d)} ${dt}`] };
 }
@@ -69,7 +81,7 @@ function make(zone) {
   const open = sp.filter(s => !s.named && !s.dungeon && ok(s)), deep = sp.filter(s => !s.named && s.dungeon && ok(s)), named = sp.filter(s => s.named && !s.boss && ok(s) && !QUESTS.some(q => !q.job && q.obj?.named === s.named));
   if (t === 'sweep' && !deep.length) t = d.t = 'kill'; if (t === 'bounty' && !named.length) t = d.t = 'kill';
   if (t === 'kill' || t === 'sweep') { const pool = t === 'kill' ? (open.length ? open : sp.filter(s => !s.named && !s.dungeon)) : deep; if (!pool.length) return null; const last2 = S.ext.jobMob?.[zone]; let s = pick(pool); for (let i = 0; i < 6 && s.mob === last2; i++) s = pick(pool);
-    const same = pool.filter(x => x.mob === s.mob).length; d.key = s.mob; d.n = Math.max(4, Math.min(t === 'kill' ? 8 + ((Math.random() * 5) | 0) : 8, Math.round(same * .6))); d.mobs = plural(MOBS[s.mob].name); d.place = placeNear(s.x, s.z); d.x = s.x; d.z = s.z; (S.ext.jobMob = S.ext.jobMob || {})[zone] = s.mob; }
+    const same = pool.filter(x => x.mob === s.mob).length; d.key = s.mob; d.n = Math.max(Math.min(4, same), Math.min(t === 'kill' ? 8 + ((Math.random() * 5) | 0) : 8, Math.round(same * .6))); d.mobs = plural(MOBS[s.mob].name); d.place = placeNear(s.x, s.z); d.x = s.x; d.z = s.z; (S.ext.jobMob = S.ext.jobMob || {})[zone] = s.mob; }
   else if (t === 'bounty') { const s = pick(named); d.key = s.named; d.mobs = MOBS[s.mob].name; d.place = placeNear(s.x, s.z); d.x = s.x; d.z = s.z; }
   else if (t === 'recover') { d.n = 4 + ((Math.random() * 3) | 0); d.place = 'the open ground'; const p = world.props.find(q => q.tag === 'jobcrate'); d.x = p?.x || 0; d.z = p?.z || 0; }
   else { const ps = (world.places || []).filter(p => p.kind !== 'town'); if (!ps.length) return null; const p = pick(ps); d.place = p.name.replace(/^The /, 'the '); d.x = p.x; d.z = p.z; }

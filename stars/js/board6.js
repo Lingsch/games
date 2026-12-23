@@ -8,6 +8,7 @@ import { MOB_LORE } from './dialogue.js';
 import { LORE } from './story.js';
 import { build, P, T, Box, Cyl, Sph, Oct } from './models.js';
 import { crateGeo } from './moon1.js';
+import { prop as pr, PIECES } from './sets.js';
 import { SYSTEMS, here } from './ship1.js';
 const O = [0, 0, 0];
 const mob = (name, kind, o) => ({ name, kind, hpM: 1, dmgM: 1, spd: 5.4, range: 2.4, weak: 'storm', resist: null, scale: 1, aggro: 12, social: 13, ...o });
@@ -29,8 +30,8 @@ Object.assign(MOB_LORE, { b_hand: 'A deckhand off the ship you just crippled, fi
 LORE.promiselog = { title: "The Log of Corrin's Promise", where: 'bridge', text: "'Last entry. We lifted nine thousand off the colony the week the star began to fail. The lamp-keeper aboard said we must not look back at it, and I thought that was scripture. It was advice. Half the passengers watched it go out through the stern ports. They went quiet within the hour, and bright within the day. I have sealed the bridge. There is something standing in here with me. It came up the ramp with the last of them and nobody counted it, because it did not look like anything. It has not moved. It is facing the way we are going. I think it is being carried. I think that is all any of us are, to them: a way of getting to the next lamp.'" };
 
 const kit = seed => { const items = [], put = (geo, x, z, ry = 0, s = 1) => items.push({ geo, m: mat4(x, 0, z, ry, s) }); return [items, put]; };
-const light = col => build([P(T(Box(.6, .1, .6), 0, 3.3), 0, O, col, 2)]);
-const chest = () => build([P(T(Box(1.2, .8, .8), 0, .4), 0, O, '#3a3f46'), P(T(Box(1.24, .12, .84), 0, .7), 0, O, '#d8b24a'), P(T(Box(.2, .2, .1), 0, .5, .42), 0, O, '#ffcf6a', 2.4)]);
+const light = col => PIECES.light(col);
+const chest = () => pr('chest', ['#5a6470', '#2a2e34', '#d8b24a', '#ffcf6a']);
 registerZone('board', seed => {
   const B = S.ext.board || { type: 'derelict', name: 'the derelict', lvl: S.hero?.lvl || 5 }, L = Math.max(B.type === 'hulk' ? 9 : 5, B.lvl || 5), lv = [L, L], back = SYSTEMS[here()] ? 'ship' : 'ship';
   const nm = B.type === 'hulk' ? "Corrin's Promise" : B.type === 'prize' ? B.name : 'The Derelict';
@@ -38,7 +39,7 @@ registerZone('board', seed => {
   let w;
   if (B.type === 'hulk') {
     MOBS.h_stowaway.scale = .8;
-    w = buildInstance(seed, { name: nm, floor: '#4a4e58', rock: '#0a0c12', walls: false, fog: '#0c0e16', light: .7, noMarker: true, exitTo: back, exitLabel: 'Back through the airlock',
+    w = buildInstance(seed, { name: nm, floor: '#6a6e78', rock: '#0a0c12', wall: 'wreck', fog: '#0c0e16', light: .7, noMarker: true, exitTo: back, exitLabel: 'Back through the airlock',
       rects: [[-6, 56, 6, 74], [-3, 40, 3, 56], [-22, 16, 22, 40], [-40, 22, -22, 34], [-62, 10, -40, 46], [22, 22, 40, 34], [40, 10, 62, 46], [-3, -2, 3, 16], [-18, -30, 18, -2], [-3, -40, 3, -30], [-12, -62, 12, -40]],
       doors: [[0, 56], [0, 40], [-22, 28], [-40, 28], [22, 28], [40, 28], [0, 16], [0, -2], [0, -30], [0, -40]], props: [],
       packs: [[-3, 62, ['h_crew', 'h_crew'], lv], [-10, 32, ['h_crew', 'h_marine', 'h_crew'], lv], [10, 22, ['h_marine', 'h_crew', 'h_mote'], lv], [-52, 36, ['h_crew', 'h_crew', 'h_marine'], lv], [-52, 16, ['h_marine', 'h_mote', 'h_crew'], [L, L + 1]],
@@ -49,7 +50,7 @@ registerZone('board', seed => {
   } else {
     const prize = B.type === 'prize', a = prize ? ['b_hand', 'b_gun', 'b_med'] : ['b_drone', 'b_loader', 'b_drone'];
     MOBS.b_captain.name = prize ? `Captain of the ${String(B.name).replace(/^The /, '')}` : 'The Captain';
-    w = buildInstance(seed, { name: nm, floor: prize ? '#5a5248' : '#4a5058', rock: '#0e1016', walls: false, fog: prize ? '#141018' : '#0a1014', light: prize ? .95 : .6, noMarker: true, exitTo: back, exitLabel: 'Back through the airlock',
+    w = buildInstance(seed, { name: nm, floor: prize ? '#5a5248' : '#4a5058', rock: '#0e1016', wall: prize ? 'ship' : 'wreck', wallCol: prize ? ['#6a4a42', '#3a302c', '#d8b24a', '#ff8a3a'] : ['#5a6a72', '#3a444c', '#4a7a7a', '#8dffef'], fog: prize ? '#141018' : '#0a1014', light: prize ? .95 : .6, noMarker: true, exitTo: back, exitLabel: 'Back through the airlock',
       rects: [[-5, 58, 5, 74], [-2, 44, 2, 58], [-12, 24, 12, 44], [-2, 12, 2, 24], [-9, -6, 9, 12]], doors: [[0, 58], [0, 44], [0, 24], [0, 12]], props: [],
       packs: [[-2, 64, [a[0], a[1]], lv], [-6, 38, [a[0], a[2], a[1]], lv], [6, 28, [a[1], a[0]], lv], [-3, 6, [a[0], a[1], a[2]], lv]],
       bosses: [[0, -1, prize ? 'b_captain' : 'b_mind', L + 1, true]] });

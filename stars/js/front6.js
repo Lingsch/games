@@ -10,8 +10,10 @@ import * as R from './render.js';
 import * as M from './models.js';
 import { fanTreeGeo } from './flora8.js';
 import { build, P, T, Cone, Cyl, Box, Sph, Oct, Dod } from './models.js';
+import * as SC from './sets.js';
+import { prop as pr } from './sets.js';
 import { H, HN, hgt, world, addWall, linkDoors, mergeBuilt, mat4, meshWithOutline, registerZone, ZONE_SIZE } from './world.js';
-import { groundMesh } from './zones.js';
+import { groundMesh, mark } from './zones.js';
 import { MOBS, QUESTS, GIVERS, xpNeed } from './data.js';
 import { MOB_LORE, TALK } from './dialogue.js';
 import { LORE } from './story.js';
@@ -56,8 +58,8 @@ addKinds({
   n_dessa: [sfig({ body: 'suit', vest: true, arms4: true, head: 'bald', r: 'wrench', l: null, skin: '#6a9a8a' }, FREE, 0), HEAVY, .05, .035], n_vale: [sfig({ body: 'suit', knee: true, head: 'headset', r: null, l: null, hair: '#c8a25a' }, pal('#4a4a52', '#2a2a30', '#c0392b', '#6ad8ff'), 3), HUM, .05, .03],
   n_cael: [sfig({ body: 'coat', head: 'hood', r: 'lantern', l: null, cloak: '#4a4a52' }, pal('#6a6a72', '#3a3a40', '#d8b24a', '#ff8a3a'), 1), HUM, .05, .03],
   a_floater_war: [floaterGeo(WARC), [0, 0, 0, .3], 0, .03], a_hound_war: [houndGeo(WARC), QUAD, .07, .035], a_skitter_war: [skitterGeo(WARC), [.9, .3, 1.6, .2], .03, .03], a_mauler_war: [maulerGeo({ ...WARC, hide: '#3e5a3a', belly: '#8aa880' }), [.5, 0, 0, .5], .06, .04],
-  stretcher: [build([P(T(Box(.8, .1, 2), 0, .3), 0, O, '#c8c0a8'), ...LR.map(s => P(T(Cyl(.03, .03, 2.4, 4), .42 * s, .32, 0, Math.PI / 2), 0, O, '#4a4a44')), P(T(Box(.6, .22, 1.5), 0, .46, -.1), 0, O, '#6a7078'), P(T(Sph(.06, 5, 4), 0, .9, .9), 0, O, '#ff4a3a', 2.6), P(T(Cyl(.02, .02, .6, 4), 0, .6, .9), 0, O, '#2a2a2e')]), STILL, 0, .03],
-  stake: [build([P(T(Cyl(.04, .04, 1.6, 5), 0, .8), 0, O, '#e8a03a'), P(T(Box(.4, .26, .03), .2, 1.4), 0, O, '#ffcf6a', 1.2), P(T(Oct(.09), 0, 1.7), 0, O, '#ffffff', 2.8)]), STILL, 0, .03],
+  stretcher: pr('stretcher', ['#c8c0a8', '#6a7a6a', '#e8e2d0', '#ff4a3a']),
+  stake: pr('stake', ['#8a9098', '#4a4a44', '#e8a03a', '#ffffff']),
 });
 
 const mob = (name, kind, o) => ({ name, kind, hpM: 1.05, dmgM: 1.05, spd: 5.4, range: 2.4, weak: 'storm', resist: null, scale: 1, aggro: 12, social: 12, ...o });
@@ -113,12 +115,12 @@ registerZone('front', seed => {
   }
   const G = F.g.map(c => new THREE.Color(c)), ROADC = new THREE.Color(fi === 2 ? '#4a4e56' : '#4e4a44'), BLUE = new THREE.Color('#2e5a9e'), RED = new THREE.Color('#c0392b'), GOLD = new THREE.Color('#e8a03a'), WHITE = new THREE.Color('#f0f0f8'), BURN = new THREE.Color('#1e1c1a');
   const colorAt = (x, z) => {
-    const d = Math.hypot(x, z); let c = G[0].clone().lerp(G[1], N.fbm(x * .03, z * .03, 2)).lerp(G[3], sm(N.fbm(x * .012 + 7, z * .012, 2) * 2 - .9) * .5);
+    const d = Math.hypot(x, z); let c = G[0].clone().lerp(G[1], N.fbm(x * .03, z * .03, 2)).lerp(G[3], mark('p', sm(N.fbm(x * .012 + 7, z * .012, 2) * 2.4 - 1.1)) * .5);
     if (d < D8.nml.R + 20) c.lerp(fi === 3 ? BURN : G[2], sm(1 - (d - D8.nml.R) / 20) * .7);
     if (d < Ch.R) { c.lerp(BURN, .6); if (Math.abs(d - 9) < .6 || Math.abs(d - Ch.R + 3) < .6) c.lerp(WHITE, .8); }
-    if (onRoad(x, z)) c.lerp(ROADC, .7);
-    for (const [t, col] of [[Rp, BLUE], [Im, RED], [Tr, GOLD], [Dp, GOLD]]) { const dt = Math.hypot(x - t.x, z - t.z); if (dt < t.R) { c.lerp(ROADC, .6); if (Math.abs(dt - t.R + 2) < .7) c.lerp(col, .85); } }
-    const dp = Math.hypot(x - Pad.x, z - Pad.z); if (dp < 16) { c.lerp(new THREE.Color('#44444a'), .85); if (Math.abs(dp - 14.5) < .6) c.lerp(WHITE, .8); }
+    if (d < Ch.R) mark('f', sm((Ch.R - d) / 3)); if (onRoad(x, z)) c.lerp(ROADC, .55 * mark('t', 1));
+    for (const [t, col] of [[Rp, BLUE], [Im, RED], [Tr, GOLD], [Dp, GOLD]]) { const dt = Math.hypot(x - t.x, z - t.z); if (dt < t.R + 1) { mark('f', sm((t.R + 1 - dt) / 3)); c.lerp(ROADC, .45); if (Math.abs(dt - t.R + 2) < .7) c.lerp(col, .85); } }
+    const dp = Math.hypot(x - Pad.x, z - Pad.z); if (dp < 17) { mark('f', sm((17 - dp) / 1.6)); c.lerp(new THREE.Color('#44444a'), .7); if (Math.abs(dp - 14.5) < .6) c.lerp(WHITE, .8); }
     const sh = .93 + N.n2(x * .3, z * .3) * .1; return new THREE.Color(c.r * sh, c.g * sh, c.b * sh);
   };
   groundMesh(colorAt);
@@ -137,21 +139,21 @@ registerZone('front', seed => {
   const look = X.shipLook?.() || ['#8a8e96', '#c8782a']; put(shipGeo(look[0], look[1]), Pad.x, Pad.z, Math.PI); solid(Pad.x, Pad.z - 1, 9, 13);
   put(shipGeo('#7a5a2a', '#e8a03a'), Dp.x + 16, Dp.z - 18, .9, 1.3); solid(Dp.x + 16, Dp.z - 18, 14, 14);
   // the front's own furniture
-  const wire = () => build([...[-2, 0, 2].map(x => P(T(Box(.12, 1.3, .12), x, .65, 0, 0, 0, .2), 0, O, '#3a342e')), ...[.5, .9, 1.2].map(y => P(T(Box(4.6, .04, .04), 0, y), 0, O, '#8a8478'))]);
-  const stump = (w, h, col) => build([P(T(Box(w, h, w), 0, h / 2), 0, O, col), P(T(Box(w * .7, h * .3, w * .5), w * .1, h * 1.1, 0, 0, 0, .2), 0, O, col), ...Array.from({ length: Math.floor(h / 4) }, (_, k) => P(T(Box(w + .1, .4, w + .1), 0, 3 + k * 4), 0, O, '#3e3e42'))]);
-  const rib = r => build([P(T(new THREE.TorusGeometry(r, .5, 5, 14, Math.PI), 0, 0, 0), 0, O, '#6a6e74'), ...LR.map(s => P(T(Box(1.4, 2, 1.4), r * s, .6), 0, O, '#4a4e56')), P(T(Sph(.3, 6, 5), 0, r - .7, 0), 0, O, '#ff8a2a', 2.2)]);
-  const ruin = h => build([P(T(Box(3, h, 3), 0, h / 2), 0, O, '#6a6a5a'), P(T(Box(3.6, .6, 3.6), 0, h), 0, O, '#5a5a4a'), P(T(Box(.3, h * .6, .06), 0, h * .5, 1.52), 0, O, '#ffffff', 1.2)]);
+  const wire = () => pr('wire', [null, '#4a4238', '#7a3a2a']);
+  const stump = (w, h, col) => pr(h > 14 ? 'ruin_b' : 'ruin_a', [col, '#4a4a4c'], { sx: w / 6, sz: w / 6, sy: h / (h > 14 ? 18 : 11) });
+  const rib = r => pr('deadrib', ['#6a6e74', '#4a4e56', '#5a5248', '#ff8a2a'], { size: r / 8, lamp: .5 });
+  const ruin = h => pr('oldpillar', ['#6a6a5a', '#3a6a42', null, '#ffffff'], { sy: h / 6 });
   const trees = [];
   for (let i = 0; i < (fi === 3 ? 900 : 300); i++) { const x = (rng() * 2 - 1) * 265, z = (rng() * 2 - 1) * 265; if (busy(x, z)) continue; const inN = Math.hypot(x, z) < D8.nml.R;
-    if (fi === 0) { if (rng() < .6) put(wire(), x, z, rng() * TAU); else put(build([P(T(Box(2.6, .9, 1), 0, .45), 0, O, '#7a6a50'), P(T(Box(2.2, .5, .8), 0, 1.1), 0, O, '#6a5a44')]), x, z, rng() * TAU); }
+    if (fi === 0) { if (rng() < .6) put(wire(), x, z, rng() * TAU); else put(rng() < .16 ? pr('tankwreck', [pk(['#4a5a70', '#34343a']), '#3a3e44', '#e8e2d0']) : rng() < .3 ? SC.R.front.snag : rng() < .4 ? pr('rock_front_a', [null, '#5a4e40']) : pr('sandbags', [null, null, '#9a8a68']), x, z, rng() * TAU); }
     else if (fi === 1) { const w = 5 + rng() * 5, h = 5 + rng() * (inN ? 8 : 22); put(stump(w, h, pk(['#8a8a88', '#7a7672', '#6a6a6e'])), x, z, rng() * .3); solid(x, z, w, w); i += 2; }
     else if (fi === 2) { if (rng() < .4) { const r = 5 + rng() * 6; put(rib(r), x, z, rng() * TAU); } else put(crateGeo(), x, z, rng() * TAU, 1.5 + rng() * 2); i += 1; }
     else { if (rng() < .08) { const h = 3 + rng() * 8; put(ruin(h), x, z, rng() * TAU); solid(x, z, 3.2, 3.2); } else if (!inN || rng() < .15) trees.push([x, hgt(x, z) - .1, z, rng() * 6.3, 0, 0, 1.6 + rng() * 2.2]); }
   }
   // the Chamber: forty-one standing stones round a floor that is lit from underneath
-  put(build([P(T(Cyl(8.6, 9, .5, 16), 0, .25), 0, O, '#1c1c22'), P(T(Cyl(7.6, 7.6, .1, 16), 0, .55), 0, O, '#ffffff', 1.4), ...Array.from({ length: 41 }, (_, k) => { const a = k / 41 * TAU; return P(T(Box(.9, 3, .6), Math.cos(a) * 12, 1.5, Math.sin(a) * 12, 0, -a), 0, O, k > 37 ? '#5a5a66' : '#22222a'); }), P(T(Oct(.9), 0, 3.4), 0, O, '#ffffff', 3.6)]), Ch.x, Ch.z);
+  put(pr('chamber', ['#24242c', '#3a3a44', '#6a6a78', '#ffffff']), Ch.x, Ch.z);
   meshWithOutline(mergeBuilt(items), .05); linkDoors();
-  if (trees.length) addChunked(fanTreeGeo('#2e6a4a', '#8dffef', '#2a3a2e'), propMat, trees, .04);
+  if (trees.length) addChunked(SC.R.front.tree, propMat, trees, .04);
   world.trees = trees.map(t => ({ x: t[0], z: t[2], r: .5 }));
   const enemyBase = path === 'justice' ? Im : path === 'dark' ? Rp : null;
   world.places = [{ name: 'The Republic Lines', x: Rp.x, z: Rp.z, R: Rp.R, kind: Hm === Rp ? 'town' : 'dungeon' }, { name: 'The Imperial Lines', x: Im.x, z: Im.z, R: Im.R, kind: Hm === Im ? 'town' : 'dungeon' }, { name: 'The Truce Ground', x: Tr.x, z: Tr.z, R: Tr.R, kind: 'town' },

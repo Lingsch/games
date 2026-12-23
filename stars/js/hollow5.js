@@ -7,8 +7,10 @@ import { S, WH, TAU, lerp, mulberry32, makeNoise, chat, X } from './core.js';
 import { addKinds } from './render.js';
 import * as R from './render.js';
 import { build, P, T, Cone, Cyl, Box, Sph, Oct } from './models.js';
+import * as SC from './sets.js';
+import { prop as pr } from './sets.js';
 import { H, HN, hgt, world, addWall, linkDoors, mergeBuilt, mat4, meshWithOutline, registerZone, ZONE_SIZE } from './world.js';
-import { groundMesh } from './zones.js';
+import { groundMesh, mark } from './zones.js';
 import { MOBS, QUESTS, GIVERS, xpNeed, makeItem } from './data.js';
 import { MOB_LORE, TALK } from './dialogue.js';
 import { LORE } from './story.js';
@@ -35,8 +37,8 @@ addKinds({
   n_marr: [sfig({ body: 'armor', head: 'cap', r: null, l: 'slate', hair: '#8a8a8a' }, IMP, 2), HEAVY, .05, .035],
   n_tacit: [sfig({ body: 'coat', head: 'droid', r: 'injector', l: null, skin: '#3a3a40' }, pal('#26262c', '#121216', '#c0392b', '#ff3a2a'), 0), HUM, .05, .03],
   n_fenn: [sfig({ body: 'suit', vest: true, knee: true, head: 'hat', r: null, l: 'slate', hair: '#8a8a8a' }, MINER, 1), HUM, .05, .03],
-  tallypost: [build([P(T(Box(.5, 1.5, .3), 0, .75), 0, O, '#4a4a40'), P(T(Box(.4, .5, .05), 0, 1.15, .16, -.15), 0, O, '#ffcf6a', 1.6), P(T(Box(.7, .08, .5), 0, .04), 0, O, '#e8a03a'), P(T(Cyl(.03, .03, .6, 4), .2, 1.8), 0, O, '#2a2a2e'), P(T(Sph(.06, 5, 4), .2, 2.12), 0, O, '#ff4a3a', 2.4)]), STILL, 0, .03],
-  duskanvil: [build([P(T(Cyl(.9, 1.1, .9, 6), 0, .45), 0, O, '#18181c'), P(T(Box(1.6, .3, .7), 0, 1.05), 0, O, '#26262c'), P(T(Box(1.5, .05, .1), 0, 1.22), 0, O, '#ff3a2a', 2.8), P(T(Oct(.36), 0, 1.9), 0, O, '#ff3a2a', 3.2)]), STILL, 0, .03],
+  tallypost: pr('tallypost', ['#5a5a4e', '#34342e', '#e8a03a', '#ffcf6a']),
+  duskanvil: pr('duskanvil', ['#26262c', '#34343c', '#8a1a24', '#ff3a2a']),
 });
 
 const mob = (name, kind, o) => ({ name, kind, hpM: 1, dmgM: 1, spd: 5.4, range: 2.4, weak: 'fire', resist: null, scale: 1, aggro: 10, social: 9, ...o });
@@ -96,13 +98,13 @@ registerZone('hollow', seed => {
   const colorAt = (x, z) => {
     let c = ROCK.clone().lerp(PALE, N.fbm(x * .03, z * .03, 2));
     const ds = Math.hypot(x - St.x, z - St.z); if (ds < St.R + 6) { c.lerp(ORE, .55); if ((St.R - ds) % 14 < 1.2 && ds < St.R) c.lerp(DARKC, .6); }
-    const p = pool(x, z); if (p > 0 && ds > St.R + 8 && !onRoad(x, z) && ![Tm, Pad, Rw, Sm, Sp].some(t => Math.hypot(x - t.x, z - t.z) < t.R + 8)) c.lerp(TAIL, p * .85);
+    const p = pool(x, z); if (p > 0 && ds > St.R + 8 && !onRoad(x, z) && ![Tm, Pad, Rw, Sm, Sp].some(t => Math.hypot(x - t.x, z - t.z) < t.R + 8)) mark('p', sm(p * 1.3));
     if (Math.hypot(x - Rw.x, z - Rw.z) < Rw.R + 14) c.lerp(MUD, .6);
     if (Math.hypot((x - Ct.x) * 1.5, z - Ct.z) < Ct.R) c.lerp(DARKC, .7);
-    if (onRoad(x, z)) { c.lerp(ROADC, .75); if (Math.abs(x) < .5 && z > -165 && z < 130 && Math.floor(z / 4) % 2) c.lerp(HAZ, .8); }
-    const dt = Math.hypot(x - Tm.x, z - Tm.z); if (dt < Tm.R) { c.lerp(ROADC, .7); if (Math.abs(dt - Tm.R + 2) < .7) c.lerp(HAZ, .8); }
-    const dp = Math.hypot(x - Pad.x, z - Pad.z); if (dp < Pad.R) { c.lerp(PADC, .85); if (Math.abs(dp - Pad.R + 1.5) < .6) c.lerp(new THREE.Color('#c0392b'), .9); }
-    const dg = Math.hypot(x - Sp.x, z - Sp.z); if (dg < Sp.R * .6) { c.lerp(new THREE.Color('#e8e0c8'), .7); if (Math.abs(dg - Sp.R * .5) < .7) c.lerp(GILT, .8); }
+    if (onRoad(x, z)) { mark('t', 1); c.lerp(ROADC, .6); if (Math.abs(x) < .5 && z > -165 && z < 130 && Math.floor(z / 4) % 2) c.lerp(HAZ, .8); }
+    const dt = Math.hypot(x - Tm.x, z - Tm.z); if (dt < Tm.R + 1) { mark('f', sm((Tm.R + 1 - dt) / 3)); c.lerp(ROADC, .7); if (Math.abs(dt - Tm.R + 2) < .7) c.lerp(HAZ, .8); }
+    const dp = Math.hypot(x - Pad.x, z - Pad.z); if (dp < Pad.R + 1) { mark('f', sm((Pad.R + 1 - dp) / 1.6)); c.lerp(PADC, .85); if (Math.abs(dp - Pad.R + 1.5) < .6) c.lerp(new THREE.Color('#c0392b'), .9); }
+    const dg = Math.hypot(x - Sp.x, z - Sp.z); if (dg < Sp.R * .6) { mark('f', 1); c.lerp(new THREE.Color('#e8e0c8'), .7); if (Math.abs(dg - Sp.R * .5) < .7) c.lerp(GILT, .8); }
     const sh = .93 + N.n2(x * .3, z * .3) * .1; return new THREE.Color(c.r * sh, c.g * sh, c.b * sh);
   };
   groundMesh(colorAt);
@@ -111,8 +113,8 @@ registerZone('hollow', seed => {
   const items = [], put = (geo, x, z, ry = 0, s = 1) => items.push({ geo, m: mat4(x, hgt(x, z), z, ry, s) });
   const solid = (x, z, w, d, ry = 0) => { const c = Math.cos(ry), s = Math.sin(ry), pt = (lx, lz) => [x + lx * c + lz * s, z - lx * s + lz * c]; const k = [pt(-w / 2, -d / 2), pt(w / 2, -d / 2), pt(w / 2, d / 2), pt(-w / 2, d / 2)]; for (let i = 0; i < 4; i++) addWall(k[i][0], k[i][1], k[(i + 1) % 4][0], k[(i + 1) % 4][1], .3); };
   const ring = (cx, cz, r, n = 10) => { for (let k = 0; k < n; k++) { const a = k / n * TAU, b = (k + 1) / n * TAU; addWall(cx + Math.cos(a) * r, cz + Math.sin(a) * r, cx + Math.cos(b) * r, cz + Math.sin(b) * r, .5); } };
-  const gantry = () => build([...LR.map(s => P(T(Box(.8, 12, .8), 5 * s, 6), 0, O, '#e8a03a')), P(T(Box(12, 1, 1.2), 0, 12), 0, O, '#c8782a'), P(T(Box(1.6, 3, 1.6), 1.5, 9.6), 0, O, '#3a3f46'), P(T(Cyl(.08, .08, 5, 4), 1.5, 6), 0, O, '#1c2026'), P(T(Sph(.3, 6, 5), -5, 12.8), 0, O, '#ff4a3a', 2.4)]);
-  const silo = (h, col) => build([P(T(Cyl(3.4, 3.4, h, 10), 0, h / 2), 0, O, col), P(T(Sph(3.4, 10, 5, 0, TAU, 0, Math.PI / 2), 0, h), 0, O, '#4a4a44'), P(T(Box(1, h, .3), 0, h / 2, 3.4), 0, O, '#e8a03a')]);
+  const gantry = () => pr('gantry', ['#e8a03a', '#3a3f46', '#c8782a', '#ff4a3a'], { lamp: .5 });
+  const silo = (h, col) => pr('silo', [col, '#4a4a44', '#e8a03a', '#ffcf6a'], { sy: h / 16 });
   // Ore Terminal Six: silos, a loading gantry, the garrison block and the company store
   for (const [dx, dz, h] of [[-12, 24, 16], [-4, 28, 20], [5, 27, 14]]) { put(silo(h, pk(['#6a6a5a', '#7a7462'])), Tm.x + dx, Tm.z + dz); ring(Tm.x + dx, Tm.z + dz, 3.6, 8); }
   put(gantry(), Tm.x + 20, Tm.z + 22, .3);
@@ -122,19 +124,19 @@ registerZone('hollow', seed => {
   put(shipGeo('#2c2c34', '#c0392b'), Pad.x, Pad.z, Math.PI); solid(Pad.x, Pad.z - 1, 9, 13);
   // the Strip: gantries on the terraces, and ore carts nobody is pushing
   for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + .4, d = St.R - 8 - (i % 3) * 14; put(gantry(), St.x + Math.cos(a) * d, St.z + Math.sin(a) * d, a); }
-  for (let i = 0; i < 22; i++) { const a = rng() * TAU, d = rng() * (St.R - 6); put(build([P(T(Box(2.2, 1.2, 1.4), 0, .9), 0, O, '#5a5244'), P(T(Box(2, .5, 1.2), 0, 1.6), 0, O, '#8a5a3a'), ...LR.map(s => P(T(Cyl(.4, .4, 1.6, 6), .7 * s, .4, 0, Math.PI / 2), 0, O, '#1c2026'))]), St.x + Math.cos(a) * d, St.z + Math.sin(a) * d, rng() * TAU); }
+  for (let i = 0; i < 22; i++) { const a = rng() * TAU, d = rng() * (St.R - 6); put(pr('orecart', ['#5a5244', '#3a3a34', '#8a5a3a', '#9bff5a']), St.x + Math.cos(a) * d, St.z + Math.sin(a) * d, rng() * TAU); }
   // the Tithe Rows: three streets of bunkhouses in rows, very close together
   for (let r = 0; r < 4; r++) for (let k = 0; k < 6; k++) { const x = Rw.x - 34 + k * 13.5, z = Rw.z - 30 + r * 19; if (Math.abs(z - 55) < 9 || Math.hypot(x - (Rw.x + 6), z - (Rw.z - 4)) < 12) continue; put(habGeo(9, 5, pk(['#5a5244', '#62584a', '#4e483c']), pk(['#9be36b', '#8a5a3a', '#6a6a5a'])), x, z, 0); solid(x, z, 9, 5); }
   for (let i = 0; i < 14; i++) put(crateGeo(), Rw.x + (rng() - .5) * 90, Rw.z + (rng() - .5) * 70, rng() * TAU, .8 + rng() * .6);
   // the Smelter: one long hall, three stacks and the glow of something being poured that is on no manifest
-  put(build([P(T(Box(30, 10, 16), 0, 5), 0, O, '#4a443c'), P(T(Box(31, 1, 17), 0, 10.5), 0, O, '#2e2a26'), ...[-10, 0, 10].map(x => P(T(Box(4, 5, .4), x, 2.5, 8.1), 0, O, '#ff8a2a', 1.8)), ...[-10, 0, 10].map((x, i) => P(T(Cyl(1.8, 2.4, 20 + i * 4, 8), x, 10 + i * 2, -5), 0, O, '#3a342e')), ...[-10, 0, 10].map((x, i) => P(T(Cyl(1.5, 1.5, .5, 8), x, 20.3 + i * 4, -5), 0, O, '#ff6a1a', 2.4))]), Sm.x, Sm.z - 20); solid(Sm.x, Sm.z - 20, 30, 16);
+  put(pr('smelter', ['#5a5046', '#3a342e', '#c8782a', '#ff8a2a'], { lampCol: '#ff9a4a' }), Sm.x, Sm.z - 20); solid(Sm.x, Sm.z - 20, 30, 16);
   put(shipGeo('#7a5a2a', '#e8a03a'), Sm.x - 22, Sm.z + 16, 1.1, 1.2); solid(Sm.x - 22, Sm.z + 16, 13, 13);
   for (let i = 0; i < 18; i++) put(crateGeo(), Sm.x + (rng() - .5) * 60, Sm.z + (rng() - .1) * 40, rng() * TAU, 1 + rng());
   // the Deep Cut: props across a slot in the ground, and a green light at the far end that is not a lamp
-  for (let k = 0; k < 7; k++) put(build([P(T(Box(26, .8, 1), 0, 9, 0), 0, O, '#e8a03a'), ...LR.map(s => P(T(Box(1, 10, 1), 12.5 * s, 4.5), 0, O, '#8a7a4a')), P(T(Sph(.3, 6, 5), 0, 8.2, 0), 0, O, k > 4 ? '#8dff5a' : '#ffcf6a', 2.4)]), Ct.x, Ct.z + 34 - k * 11, 0);
-  put(build([P(T(Cyl(4.6, 5, .5, 12), 0, .25), 0, O, '#1c2420'), P(T(Cyl(3.6, 3.6, .1, 12), 0, .55), 0, O, '#8dff5a', 1.6), ...Array.from({ length: 12 }, (_, k) => P(T(Box(.7, 2.4, .5), Math.cos(k / 12 * TAU) * 5.6, 1.2, Math.sin(k / 12 * TAU) * 5.6, 0, -k / 12 * TAU), 0, O, k % 4 === 3 ? '#3a4a42' : '#22262a'))]), Ct.x, Ct.z - 36);
+  for (let k = 0; k < 7; k++) put(pr('minearch', ['#8a7a4a', '#4a4a44', '#e8a03a', k > 4 ? '#8dff5a' : '#ffcf6a']), Ct.x, Ct.z + 34 - k * 11, 0);
+  put(pr('wellring', ['#3a4a42', '#2e3632', null, '#8dff5a']), Ct.x, Ct.z - 36);
   // the Governor's Spire: white and gilt, on the only hill the mine was told to leave alone
-  put(build([P(T(Cyl(10, 11.5, 7, 8), 0, 3.5), 0, O, '#e8e0c8'), P(T(Cyl(6.5, 8, 12, 8), 0, 13), 0, O, '#f0ead8'), P(T(Cyl(3.4, 5, 12, 8), 0, 25), 0, O, '#e8e0c8'), P(T(Cone(3.6, 9, 8), 0, 35.5), 0, O, '#d8b24a'), ...[7, 19, 31].map(y => P(T(Cyl(11 - y * .22, 11 - y * .22, .5, 8), 0, y), 0, O, '#d8b24a')), P(T(Box(4, 5, 1), 0, 2.5, 10.9), 0, O, '#2a2e34'), P(T(Oct(1.1), 0, 41), 0, O, '#ffcf6a', 3)]), Sp.x, Sp.z - 8);
+  put(pr('govspire', ['#f0ead8', null, '#d8b24a', '#ffcf6a']), Sp.x, Sp.z - 8);
   ring(Sp.x, Sp.z - 8, 11.4);
   meshWithOutline(mergeBuilt(items), .05); linkDoors();
   world.places = [{ name: 'Ore Terminal Six', x: Tm.x, z: Tm.z, R: Tm.R, kind: 'town' }, { name: 'The Landing Field', x: Pad.x, z: Pad.z, R: Pad.R, kind: 'town' }, { name: 'The Strip', x: St.x, z: St.z, R: St.R, kind: 'camp' }, { name: 'The Tithe Rows', x: Rw.x, z: Rw.z, R: Rw.R, kind: 'camp' },

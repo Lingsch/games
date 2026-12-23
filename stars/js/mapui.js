@@ -15,7 +15,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 // ---------- the painted base map: ground colours, hill shading, water, contours, trees and buildings ----------
 const N = 1024;
 let base = null, baseKey = '', regionLabels = [];
-const lin = v => Math.min(255, Math.max(0, Math.pow(Math.max(0, v), 1 / 2.2) * 255));
+const lin = v => Math.min(255, Math.max(0, v * 255));
 function buildBase() {
   const geo = world.ground.geometry, pos = geo.attributes.position, col = geo.attributes.color;
   const n = Math.round(Math.sqrt(pos.count)), x0 = pos.getX(0), z0 = pos.getZ(0), sx = (pos.getX(n - 1) - x0) / (n - 1), sz = (pos.getZ(n * (n - 1)) - z0) / (n - 1);

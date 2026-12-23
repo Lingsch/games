@@ -60,7 +60,7 @@ export function recalc(e) {
     else e.resMax = 100;
   } else if (e.mob) {
     const M = MOBS[e.mob], L = e.lvl;
-    let hpM = M.hpM * (e.elite ? 3.5 : 1) * (e.named && !e.boss ? (e.boss2 ? 14 : BAL.namedHp) : 1) * (e.boss ? (M.raidBoss || e.worldBoss ? BAL.raidBossHp : BAL.bossHp) : 1);
+    let hpM = M.hpM * (e.hpMul || 1) * (e.elite ? 3.5 : 1) * (e.named && !e.boss ? (e.boss2 ? 14 : BAL.namedHp) : 1) * (e.boss ? (M.raidBoss || e.worldBoss ? BAL.raidBossHp : BAL.bossHp) : 1);
     e.maxHp = Math.round(mobHp(L) * hpM * (e.hpMul || 1));
     e.power = mobDmg(L) * BAL.mobDmg * M.dmgM * (e.elite ? 1.35 : 1) * (e.named ? 1.5 : 1) * (e.boss ? (M.raidBoss || e.worldBoss ? 1.6 : BAL.bossDmg) : 1) * (1 + buffSum(e, 'pow')) * (e.dmgMul || 1);
     e.armor = L * 5; e.crit = .05; e.dodge = .03; e.parry = 0;
@@ -171,13 +171,16 @@ export function damage(src, tgt, amt, school = 'phys', opts = {}) {
   if (src.mob && !src.charmed && tgt.cls) { const dL = src.lvl - tgt.lvl; mult *= dL > 0 ? 1 + .18 * dL : Math.max(.55, 1 + .09 * dL); }
   if (tgt.mob && (src.cls || src.pet)) { const dL = tgt.lvl - (src.lvl || 1); if (dL > 0) { mult *= Math.max(.45, 1 - .08 * dL); if (!opts.noMiss && Math.random() < .05 * dL) { if (src.isHero) floatText(tgt, 'Miss', '#cfcfcf'); return 0; } } }
   for (const b of tgt.buffs) if (b.data.vuln) mult *= 1 + b.data.vuln;
+  // what a people is born with (people13.js): some shrug off a kind of harm, some feel it more; the Mycen's harm keeps growing
+  if (tgt.acct?.take?.[school]) mult *= 1 + tgt.acct.take[school];
+  if (opts.dot && src.acct?.dotP) mult *= 1 + src.acct.dotP;
   amt *= mult * rnd(.92, 1.08);
   if (school === 'phys') amt *= 1 - tgt.armor / (tgt.armor + 60 + tgt.lvl * 14);
   if (tgt.cls) amt *= 1 - (CLASSES[tgt.cls].armorPct || 0);
   for (const b of tgt.buffs) if (b.data.dr) amt *= 1 - b.data.dr;
   amt = Math.max(1, Math.round(amt));
   // absorbing shields take it first
-  for (const b of tgt.buffs) if (b.data.absorb > 0) { const a = Math.min(b.data.absorb, amt); b.data.absorb -= a; amt -= a; if (b.data.absorb <= 0) b.t = 0; if (!amt) { if (src.isHero || tgt.isHero) floatText(tgt, 'Absorbed', '#bfe6ff'); return 0; } }
+  for (const b of tgt.buffs) if (b.data.absorb > 0) { const a = Math.min(Math.ceil(b.data.absorb), amt); b.data.absorb -= a; amt -= a; if (b.data.absorb <= 0) b.t = 0; if (!amt) { if (src.isHero || tgt.isHero) floatText(tgt, 'Absorbed', '#bfe6ff'); return 0; } }
   if (X.dmgLog) X.dmgLog(src, tgt, amt, school);
   tgt.hp -= amt; tgt.combatT = S.time; src.combatT = S.time;
   if (tgt.hp < tgt.maxHp * .1 && tgt.buffs.length) { const g = tgt.buffs.find(b => b.data.floor); if (g) { tgt.hp = Math.max(tgt.hp, tgt.maxHp * g.data.floor); if (tgt.isHero || src.isHero) floatText(tgt, 'Guarded', '#fff2a0'); } }
@@ -187,7 +190,7 @@ export function damage(src, tgt, amt, school = 'phys', opts = {}) {
     const th = tgt.buffs.find(b => b.data.thorns);
     if (th && src.mob && school === 'phys' && !opts.reflect && !src.dead) damage(th.src || tgt, src, th.data.thorns, 'nature', { reflect: true, noMiss: true });
   }
-  tgt.anim.flash = 1;
+  tgt.anim.flash = 1; X.fx?.struck?.(tgt, src, amt, school, crit, opts);
   if (tgt.sit) tgt.sit = false;
   if (tgt.casting && tgt.cls && Math.random() < .25) tgt.casting.t -= .35; // pushback
   if (tgt.mob && !tgt.charmed) addThreat(tgt, src, amt * (opts.threat || 1));
@@ -204,9 +207,9 @@ export function damage(src, tgt, amt, school = 'phys', opts = {}) {
 export function heal(src, tgt, amt, quiet = false) {
   if (!tgt || tgt.dead) return 0;
   let crit = !quiet && Math.random() < src.crit;
-  amt = Math.round(amt * (crit ? 1.5 : 1) * rnd(.95, 1.05) * (1 + (src.acct?.healP || 0) + (tgt.acct?.healIn || 0)));
+  amt = Math.round(amt * (crit ? 1.5 : 1) * rnd(.95, 1.05) * (1 + (src.acct?.healP || 0) + (tgt.acct?.healIn || 0) + buffSum(tgt, 'healIn')));
   const real = Math.min(amt, tgt.maxHp - tgt.hp);
-  tgt.hp += real;
+  tgt.hp += real; X.fx?.mend?.(src, tgt, amt, quiet);
   if ((src.isHero || tgt.isHero) && (!quiet || src.isHero) && amt > 0) floatText(tgt, '+' + amt, '#7dff7a', crit);
   ultCharge(src, real / Math.max(40, tgt.maxHp) * 22);
   // healing makes every mob fighting the healed one angry at the healer
@@ -219,7 +222,7 @@ export function heal(src, tgt, amt, quiet = false) {
 }
 export function revive(t, frac) {
   t.dead = false; t.hp = Math.round(t.maxHp * frac); t.res = RES[t.resType]?.kind === 'build' ? 0 : t.resMax * frac; t.buffs = []; t.casting = null; recalc(t);
-  floatText(t, 'Resurrected', '#fff2a0', true);
+  floatText(t, 'Resurrected', '#fff2a0', true); X.fx?.rise?.(t);
   if (t.isHero) { S.dead = false; S.corpse = null; S.ui.deathShown = false; chat('sys', null, 'You have been resurrected.'); }
 }
 
@@ -239,7 +242,7 @@ export function updateBuffs(e, dt) {
       b.acc = (b.acc || 0) + dt;
       if (b.acc >= 1) {
         b.acc -= 1;
-        if (b.data.dot && b.src && !b.src.remove) damage(b.src, e, b.data.dot, b.data.school || 'poison', { noMiss: true });
+        if (b.data.dot && b.src && !b.src.remove) damage(b.src, e, b.data.dot, b.data.school || 'poison', { noMiss: true, dot: 1 });
         if (b.data.hot) heal(b.src || e, e, b.data.hot * (b.src && hasBuff(b.src, 'treeoflife') ? 2 : 1), true);
         if (b.data.rest) { if (e.hp < e.maxHp) e.hp = Math.min(e.maxHp, e.hp + e.maxHp * .012); if (e.resType === 'mana') e.res = Math.min(e.resMax, e.res + e.resMax * .008); }
       }
@@ -259,10 +262,10 @@ export const rooted = e => e.buffs.some(b => b.data.root);
 export const projectiles = [];
 export function shoot(u, t, amt, opts = {}) {
   if (hasBuff(u, 'moon')) opts = { ...opts, sureCrit: true };
-  projectiles.push({ kind: 'arrow', src: u, tgt: t, x: u.x, y: u.y + 1.3, z: u.z, amt, school: 'phys', opts, spd: 45 });
+  const p = { kind: 'arrow', src: u, tgt: t, x: u.x, y: u.y + 1.3, z: u.z, amt, school: 'phys', opts, spd: 45 }; projectiles.push(p); X.fx?.shot?.(p);
 }
 export function bolt(u, t, amt, school, opts = {}) {
-  projectiles.push({ kind: 'bolt', src: u, tgt: t, x: u.x, y: u.y + 1.6, z: u.z, amt, school, opts, spd: 30 });
+  const p = { kind: 'bolt', src: u, tgt: t, x: u.x, y: u.y + 1.6, z: u.z, amt, school, opts, spd: 30 }; projectiles.push(p); X.fx?.shot?.(p);
 }
 export function chain(u, t, amt, school, n) {
   const hit = [t]; let cur = t;
@@ -270,7 +273,7 @@ export function chain(u, t, amt, school, n) {
   for (let i = 1; i < n; i++) {
     const nx = enemiesNear(u, cur, 10).filter(e => !hit.includes(e)).sort((a, b) => dist(a, cur) - dist(b, cur))[0];
     if (!nx) break; hit.push(nx);
-    projectiles.push({ kind: 'bolt', src: u, tgt: nx, x: cur.x, y: cur.y + 1.2, z: cur.z, amt: amt * .75, school, opts: {}, spd: 40 });
+    const p = { kind: 'bolt', src: u, tgt: nx, x: cur.x, y: cur.y + 1.2, z: cur.z, amt: amt * .75, school, opts: {}, spd: 40, link: true }; projectiles.push(p); X.fx?.shot?.(p);
     cur = nx;
   }
 }
@@ -283,20 +286,20 @@ export function updateProjectiles(dt) {
     if (l <= st) {
       const dealt = damage(p.src, t, p.amt, p.school, p.opts);
       if (p.opts.slow && dealt) buff(t, 'slow', 5, { slow: p.opts.slow }, p.src);
-      if (p.kind === 'bolt') R.burst(tx, ty, tz, 10, SC[p.school] || SC.phys, 2.5, .5, .5);
+      if (X.fx?.land) X.fx.land(p, tx, ty, tz); else if (p.kind === 'bolt') R.burst(tx, ty, tz, 10, SC[p.school] || SC.phys, 2.5, .5, .5);
       projectiles.splice(i, 1); continue;
     }
     p.x += dx / l * st; p.y += dy / l * st; p.z += dz / l * st; p.dx = dx / l; p.dy = dy / l; p.dz = dz / l;
-    if (p.kind === 'bolt') { const c = SC[p.school] || SC.phys; R.magic.emit(p.x, p.y, p.z, 0, 0, 0, .3, .7, c[0], c[1], c[2]); }
+    if (p.kind === 'bolt' && !X.fx?.shot) { const c = SC[p.school] || SC.phys; R.magic.emit(p.x, p.y, p.z, 0, 0, 0, .3, .7, c[0], c[1], c[2]); }
   }
 }
-export function fxRing(c, r, col) { for (let i = 0; i < 40; i++) { const a = i / 40 * Math.PI * 2; R.magic.emit(c.x + Math.cos(a) * r, c.y + .4, c.z + Math.sin(a) * r, 0, 1.2, 0, .7, .7, col[0], col[1], col[2]); } }
+export function fxRing(c, r, col) { if (X.fx?.ring) return X.fx.ring(c, r, col); for (let i = 0; i < 40; i++) { const a = i / 40 * Math.PI * 2; R.magic.emit(c.x + Math.cos(a) * r, c.y + .4, c.z + Math.sin(a) * r, 0, 1.2, 0, .7, .7, col[0], col[1], col[2]); } }
 export function leap(u, d) {
   const a = u.target ? angTo(u, u.target) : u.yaw;
   u.x += Math.sin(a) * d; u.z += Math.cos(a) * d; u.y = hgt(u.x, u.z); R.burst(u.x, u.y + .3, u.z, 14, [.8, .75, .6], 2, .5, .5);
 }
 // ---------- the new classes' tools ----------
-const IMMUNE = t => t.boss || t.named || !t.mob;
+const IMMUNE = t => t.boss || t.named || !t.mob || t.ccImmune;
 export function hot(u, t, id, total, dur) { buff(t, id, dur, { hot: total / dur }, u); }
 export function dot(u, t, id, perSec, dur, school) { buff(t, id + ':' + u.id, dur, { dot: perSec, school }, u); }
 export function poison(u, t, n) {
@@ -445,13 +448,12 @@ function finish(e, key, tt) {
   e.res -= costOf(e, ab);
   if (ab.cd) e.cds[key] = ab.cd * cdMul(e, ab);
   if (ab.kind === 'ult') e.ult = 0;
-  e.lastCast = S.time; e.anim.atk = 1; e.sit = false;
+  e.lastCast = S.time; e.anim.atk = 1; e.sit = false; X.fx?.use?.(e, key, ab, tt);
   if (ab.tgt === 'enemy' && tt && !e.autoOn && (CLASSES[e.cls].res !== 'mana' || e.cls === 'bard' || hasBuff(e, 'cat') || hasBuff(e, 'bear'))) { e.target = tt; e.autoOn = true; }
   if (key === 'aimed' && hasBuff(e, 'deadeye')) { e.buffs = e.buffs.filter(b => b.id !== 'deadeye'); curRank = rankMul(e, ab); try { CLASSES.longwatch.abilities.aimed.fx(C, e, tt); } finally { curRank = 1; } const p = projectiles[projectiles.length - 1]; if (p) p.opts = { ...p.opts, sureCrit: true }; }
   else { curRank = rankMul(e, ab); try { ab.fx(C, e, tt, ab); } finally { curRank = 1; } }
   if (ab.kind === 'attack' || ab.kind === 'util') { if (tt && tt !== e && tt.mob && !tt.engaged) addThreat(tt, e, 1); }
-  const col = SC[ab.school || (ab.kind === 'heal' ? 'holy' : 'phys')] || SC.phys;
-  R.burst(e.x, e.y + 1.6, e.z, 8, col, 1.5, .5, .4);
+  if (!X.fx?.use) { const col = SC[ab.school || (ab.kind === 'heal' ? 'holy' : 'phys')] || SC.phys; R.burst(e.x, e.y + 1.6, e.z, 8, col, 1.5, .5, .4); }
 }
 export function updateCasting(e, dt) {
   if (e.gcdT > 0) e.gcdT -= dt;
@@ -462,7 +464,7 @@ export function updateCasting(e, dt) {
   if (c.tgt && c.tgt !== e && ((ab.tgt === 'dead' ? !c.tgt.dead : c.tgt.dead) || dist(e, c.tgt) > (ab.range || 30) + 6)) { e.casting = null; if (e.isHero) floatText(e, 'Interrupted', '#ff9a8a'); return; }
   c.t += dt; e.anim.atk = Math.max(e.anim.atk, .35);
   const sc = SC[ab.school || (ab.kind === 'heal' ? 'holy' : 'phys')] || SC.phys;
-  if (Math.random() < .5) R.magic.emit(e.x + rnd(-.4, .4), e.y + rnd(.3, 2), e.z + rnd(-.4, .4), 0, 1, 0, .5, .4, sc[0], sc[1], sc[2]);
+  if (X.fx?.casting) X.fx.casting(e, ab, c, dt, sc); else if (Math.random() < .5) R.magic.emit(e.x + rnd(-.4, .4), e.y + rnd(.3, 2), e.z + rnd(-.4, .4), 0, 1, 0, .5, .4, sc[0], sc[1], sc[2]);
   if (c.t >= c.total) {
     e.casting = null;
     if (costOf(e, ab) > e.res + .01) return;
@@ -487,7 +489,7 @@ export function updateAuto(e, dt) {
   const form = hasBuff(e, 'cat') ? 1.8 : hasBuff(e, 'bear') ? 1.3 : 1;
   const amt = (e.power * C0.swingMult + e.lvl * 1.5 + 3) * form;
   if (C0.melee) {
-    const n = damage(e, t, amt, 'phys', { threat: hasBuff(e, 'bear') ? 2 : 1 });
+    X.fx?.swing?.(e, t); const n = damage(e, t, amt, 'phys', { threat: hasBuff(e, 'bear') ? 2 : 1 });
     if (e.resType === 'rage') gain(e, 6); if (e.resType === 'momentum') gain(e, 3);
     if (n && hasBuff(e, 'poisonblades')) poison(e, t, 1);
   }
@@ -511,7 +513,7 @@ export function regen(e, dt) {
 export function kill(e, src) {
   if (e.dead) return;
   e.dead = true; e.hp = 0; e.deadT = S.time; e.casting = null; e.autoOn = false; e.buffs = [];
-  R.burst(e.x, e.y + 1, e.z, 16, e.mob && MOBS[e.mob].undead ? [.55, 1, .35] : [.9, .85, .8], 2.5, .8, .5);
+  if (X.fx?.die) X.fx.die(e, src); else R.burst(e.x, e.y + 1, e.z, 16, e.mob && MOBS[e.mob].undead ? [.55, 1, .35] : [.9, .85, .8], 2.5, .8, .5);
   for (const o of S.ents) { if (o.target === e && o.mob) o.target = null; if (o.mob) o.threat.delete(e); }
   if (e.pet && !e.charmed) { e.remove = true; return; }
   // pets vanish when their owner falls

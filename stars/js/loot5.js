@@ -15,11 +15,15 @@ const SETNAME = [{ tank: 'Gatewarden', healer: 'Mercyward', dps: 'Cutpurse', mag
   { tank: 'Emberguard', healer: 'Orrinite', dps: 'Ashstalker', mage: 'Blightbane', support: 'Barrowsong' }, { tank: 'Gaolbreaker', healer: "Pilgrim's", dps: 'Legionbane', mage: 'Hollowfire', support: 'Throne-Herald' },
   { tank: 'Gravebreaker', healer: 'Lifebound', dps: 'Riftreaver', mage: 'Voidwoven', support: 'Worldsinger' }];
 const BONUS = { tank: [{ sta: 8 }, { sta: 20, pow: 4 }], healer: [{ pow: 6 }, { pow: 10, crit: 3 }], dps: [{ crit: 3 }, { pow: 14 }], mage: [{ pow: 8 }, { pow: 8, crit: 3 }], support: [{ sta: 6, pow: 4 }, { sta: 8, pow: 8 }] };
-for (const t of SETNAME.keys()) for (const [role, nm] of Object.entries(SETNAME[t])) {
+function addSets(t) { for (const [role, nm] of Object.entries(SETNAME[t])) {
   const b = BONUS[role], k = TIER_K[t], sc = o => Object.fromEntries(Object.entries(o).map(([s, v]) => [s, Math.round(v * k * 10) / 10]));
   const two = sc(b[0]), four = sc(b[1]), fmt = o => Object.entries(o).map(([s, v]) => `+${v}${s === 'crit' ? '% crit' : ' ' + { pow: 'power', sta: 'stamina' }[s]}`).join(', ');
   SETS[`s${t}_${role}`] = { name: nm, bonus: { 2: two, 4: four }, desc: `2 pieces: ${fmt(two)}. 4 pieces: ${fmt(four)}.` };
-}
+} }
+for (const t of SETNAME.keys()) addSets(t);
+// a further tier: the level its pieces have, how strong its bonuses are, and what it is called for each role. Gives back its number
+export const TIERS = [];
+export function addTier(lvl, k, budget, names) { const t = SETNAME.push(names) - 1; TIERS.push({ lvl, t }); TIER_LVL[t] = lvl; TIER_K[t] = k; TIER_BUDGET[t] = budget; addSets(t); return t; }
 const PIECE = { head: { plate: 'Helm', leather: 'Hood', cloth: 'Circlet' }, chest: { plate: 'Breastplate', leather: 'Jerkin', cloth: 'Robe' }, legs: { plate: 'Greaves', leather: 'Leggings', cloth: 'Trousers' }, feet: { plate: 'Sabatons', leather: 'Boots', cloth: 'Slippers' } };
 export function setPieceFor(cls, tier) {
   const role = SET_ROLE[cls], slot = pick(['head', 'chest', 'legs', 'feet']), at = CLASSES[cls].armor, L = TIER_LVL[tier], budget = gearBudget(L, slot) * TIER_BUDGET[tier];

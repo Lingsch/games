@@ -503,7 +503,7 @@ function spawnRival(cls) {
 function spawn(sp) {
   let key = sp.mob, named = sp.named || null, L = irnd(sp.lvl[0], sp.lvl[1]);
   if (sp.ph && Math.random() < sp.ph.chance) { named = sp.ph.named; key = sp.ph.key || 'bandit2'; L = sp.ph.lvl || Math.max(L, 5); }
-  const e = Cb.makeMob(key, L, { x: sp.x, z: sp.z, home: { x: sp.x, z: sp.z }, camp: sp.camp, spawn: sp, dungeon: sp.dungeon, elite: sp.elite, named, boss: sp.boss, boss2: sp.boss2 });
+  const e = Cb.makeMob(key, L, { x: sp.x, z: sp.z, home: { x: sp.x, z: sp.z }, camp: sp.camp, spawn: sp, dungeon: sp.dungeon, elite: sp.elite, named, boss: sp.boss, boss2: sp.boss2, ...(sp.mods || {}) });
   if (named) {
     e.name = world.names[named] || NAMED_NAMES(world)[named] || MOBS[key].name;
     if (sp.ph) { e.scale = 1.15; Cb.recalc(e); e.hp = e.maxHp; }

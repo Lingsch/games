@@ -1,0 +1,65 @@
+// Stars Beneath: everything that stands about in a world. Models come from art/prop (made in Blender, p_*.py) and are asked for by name:
+// prop('hab_moon_m', ['#c8a878', ...]) gives a small description that the world files put down exactly as they used to put down shapes.
+// When a world is entered its scenery is gathered into squares of ground, each one drawing, with a rougher copy of it for further off.
+import * as THREE from '../js/three.js';
+import { G, X as LX, S as LS } from './core.js';
+import { M, toonMat } from './toon.js';
+import { unzip, openPacked } from './packed.js';
+
+const V = '?v=1', files = new Map();
+export function file(n) { let q = files.get(n); if (!q) { q = { s: null, bad: false, far: null }; files.set(n, q); q.p = fetch(new URL('./art/prop/' + n + '.bin', import.meta.url).href + V).then(r => { if (!r.ok) throw new Error(n); return r.arrayBuffer(); }).then(unzip).then(b => { q.s = openPacked(b, false); }).catch(() => { q.bad = true; LX.missing?.('prop/' + n); }); } return q; }
+// c: [walls, second, trim, glow]; o: { size, sx, sy, sz, turn, lamp (how strong its lights are; 0 none) }
+export const prop = (name, c = [], o = {}) => ({ prop: name, c, ...o });
+const rgbs = new Map(), rgb = h => { let c = rgbs.get(h); if (!c) { const k = new THREE.Color(h); rgbs.set(h, c = [k.r, k.g, k.b]); } return c; }, WHITE = [1, 1, 1];
+const NIGHT = z => z >= 244 && z < 248 || z === 251, SHINES = z => z >= 240 && z < 252;
+// the rougher copy of a model: corners that fall in one small cell are brought together
+function rough(s) { const cell = Math.max(.10, Math.min(1.1, Math.max(s.sz[0], s.sz[1], s.sz[2]) * .042)), nv = s.nv, to = new Int32Array(nv).fill(-1), cells = new Map(), verts = new Map(), cp = [], vc = [], src = [], out = [], P = i => [s.lo[0] + s.q[i * 3] / 65535 * s.sz[0], s.lo[1] + s.q[i * 3 + 1] / 65535 * s.sz[1], s.lo[2] + s.q[i * 3 + 2] / 65535 * s.sz[2]];
+  const put = i => { let v = to[i]; if (v >= 0) return v; const p = P(i), o = i * 3, ck = (Math.round(p[0] / cell) + 200) * 160000 + (Math.round(p[1] / cell) + 40) * 400 + Math.round(p[2] / cell) + 200; let ci = cells.get(ck); if (ci === undefined) { ci = cp.length / 4; cells.set(ck, ci); cp.push(0, 0, 0, 0); } const q = ci * 4; cp[q] += p[0]; cp[q + 1] += p[1]; cp[q + 2] += p[2]; cp[q + 3]++; const nx = s.n[o], ny = s.n[o + 1], nz = s.n[o + 2], ax = Math.abs(nx), ay = Math.abs(ny), az = Math.abs(nz), f = ay >= ax && ay >= az ? (ny > 0 ? 0 : 1) : ax >= az ? (nx > 0 ? 2 : 3) : nz > 0 ? 4 : 5, vk = ci * 65536 + s.z[i] * 8 + f; v = verts.get(vk); if (v === undefined) { v = src.length; verts.set(vk, v); src.push(i); vc.push(ci); } return to[i] = v; };
+  for (let t = 0; t + 2 < s.ix.length; t += 3) { const a = put(s.ix[t]), b = put(s.ix[t + 1]), c = put(s.ix[t + 2]); if (vc[a] !== vc[b] && vc[b] !== vc[c] && vc[a] !== vc[c]) out.push(a, b, c); }
+  const n = src.length, r = { nv: n, ni: out.length, ix: Uint16Array.from(out), f: new Float32Array(n * 3), n: new Int8Array(n * 3), c: new Uint8Array(n * 3), z: new Uint8Array(n) }; for (let v = 0; v < n; v++) { const i = src[v], q = vc[v] * 4; for (let k = 0; k < 3; k++) { r.f[v * 3 + k] = cp[q + k] / cp[q + 3]; r.n[v * 3 + k] = s.n[i * 3 + k]; r.c[v * 3 + k] = s.c[i * 3 + k]; } r.z[v] = s.z[i]; } return r; }
+const full = s => { if (!s.f) { s.f = new Float32Array(s.nv * 3); for (let i = 0; i < s.nv; i++) for (let k = 0; k < 3; k++) s.f[i * 3 + k] = s.lo[k] + s.q[i * 3 + k] / 65535 * s.sz[k]; } return s; };
+const ready = (name, far) => { const q = files.get(name); if (!q?.s) return null; return far ? q.far || (q.far = rough(q.s)) : full(q.s); };
+// a number of placed models as one shape. L: [{ name, c, m (Matrix4), tone }]
+function join(L, far) { let nv = 0, ni = 0; const S = []; for (const it of L) { const s = ready(it.name, far); if (!s) continue; if (far) { const z = files.get(it.name).s.sz; if (Math.max(z[0], z[1], z[2]) * it.m.getMaxScaleOnAxis() < 1.5) continue; }      /* too small to be seen from there */ S.push([it, s]); nv += s.nv; ni += s.ni; } if (!nv) return null;
+  const P = new Float32Array(nv * 3), N = new Int8Array(nv * 3), C = new Uint8ClampedArray(nv * 3), GL = new Int8Array(nv), SW = new Uint8Array(nv), IX = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni); let o = 0, io = 0, sway = false, nm = new THREE.Matrix3();
+  for (const [it, s] of S) { const e = it.m.elements, T = [0, 1, 2, 3].map(k => it.c[k] ? rgb(it.c[k]) : WHITE), tone = it.tone || 1, sw = files.get(it.name).s.sway, n9 = nm.getNormalMatrix(it.m).elements;
+    for (let i = 0; i < s.nv; i++) { const a = i * 3, x = s.f[a], y = s.f[a + 1], z = s.f[a + 2], b = (o + i) * 3, nx = s.n[a], ny = s.n[a + 1], nz = s.n[a + 2]; P[b] = e[0] * x + e[4] * y + e[8] * z + e[12]; P[b + 1] = e[1] * x + e[5] * y + e[9] * z + e[13]; P[b + 2] = e[2] * x + e[6] * y + e[10] * z + e[14];
+      let ux = n9[0] * nx + n9[3] * ny + n9[6] * nz, uy = n9[1] * nx + n9[4] * ny + n9[7] * nz, uz = n9[2] * nx + n9[5] * ny + n9[8] * nz; const l = 127 / (Math.hypot(ux, uy, uz) || 1); N[b] = ux * l; N[b + 1] = uy * l; N[b + 2] = uz * l;
+      const zn = s.z[i], t = zn < 4 ? T[zn] : zn >= 240 && zn < 248 ? T[(zn - 240) & 3] : null, sh = SHINES(zn); if (t) { const k = 2 * (sh ? 1 : tone); C[b] = t[0] * s.c[a] * k; C[b + 1] = t[1] * s.c[a + 1] * k; C[b + 2] = t[2] * s.c[a + 2] * k; } else { const k = sh ? 1 : tone; C[b] = s.c[a] * k; C[b + 1] = s.c[a + 1] * k; C[b + 2] = s.c[a + 2] * k; }
+      GL[o + i] = sh ? NIGHT(zn) ? -2 : 2 : 0; if (sw && y > sw[0]) { sway = true; SW[o + i] = Math.min(1, (y - sw[0]) / (sw[1] - sw[0])) * sw[2] * 255; } }
+    for (let i = 0; i < s.ni; i++) IX[io + i] = s.ix[i] + o; o += s.nv; io += s.ni; }
+  const g = new THREE.BufferGeometry(), A = (k, a, n, z) => g.setAttribute(k, new THREE.BufferAttribute(a, n, z)); A('position', P, 3); A('normal', N, 3, true); A('color', new Uint8Array(C.buffer), 3, true); A('glow', GL, 1); if (sway) A('sway', SW, 1, true); g.setIndex(new THREE.BufferAttribute(IX, 1)); g.computeBoundingSphere(); return g; }
+
+// ---------- a world's scenery ----------
+const CH = 44; let now = null;
+export function build(list, group, lamps, addLamp) { const run = now = { chunks: [], group, done: false }; if (!list?.length) { run.done = true; return run; }
+  const names = new Set(list.map(i => i.name)), all = [...names].map(n => file(n).p); run.wait = Promise.all(all).then(() => { if (now !== run) return;
+    const B = new Map(); for (const it of list) { if (!files.get(it.name).s) continue; const x = it.m.elements[12], z = it.m.elements[14], k = Math.floor(x / CH) + ',' + Math.floor(z / CH); let b = B.get(k); if (!b) B.set(k, b = { L: [], x0: 1e9, x1: -1e9, z0: 1e9, z1: -1e9, near: null, far: null }); b.L.push(it); const s = files.get(it.name).s, r = Math.max(Math.abs(s.lo[0]), Math.abs(s.lo[0] + s.sz[0]), Math.abs(s.lo[2]), Math.abs(s.lo[2] + s.sz[2])) * it.m.getMaxScaleOnAxis(); b.x0 = Math.min(b.x0, x - r); b.x1 = Math.max(b.x1, x + r); b.z0 = Math.min(b.z0, z - r); b.z1 = Math.max(b.z1, z + r);
+      if (s.lamps && it.lamp !== 0) for (const [lx, ly, lz, r2, k2] of s.lamps) { const e = it.m.elements, c = rgb(it.lampCol || it.c[3] || '#ffd890'), m = Math.max(...c, .01), sc = Math.min(2.2, it.m.getMaxScaleOnAxis()); addLamp(e[0] * lx + e[4] * ly + e[8] * lz + e[12], e[1] * lx + e[5] * ly + e[9] * lz + e[13], e[2] * lx + e[6] * ly + e[10] * lz + e[14], c.map(v => v / m * (.55 + .45 * v / m)), r2 * Math.sqrt(sc), k2 * (it.lamp ?? 1)); } }
+    run.chunks = [...B.values()]; run.done = true; LX.lumeAgain?.();
+    // what stands on the ground, so that nothing grows up through a floor
+    const occ = run.occ = new Map(); for (const it of list) { const s = files.get(it.name).s; if (!s) continue; const e = it.m.elements, k = Math.hypot(e[0], e[2]), x0 = s.lo[0], x1 = x0 + s.sz[0], z0 = s.lo[2], z1 = z0 + s.sz[2]; if (Math.max(x1 - x0, z1 - z0) * k < .9) continue; const q = { x: e[12], z: e[14], c: e[0] / k, s: e[2] / k, k, x0, x1, z0, z1 }, r = Math.hypot(Math.max(-x0, x1), Math.max(-z0, z1)) * k; for (let i = Math.floor((q.x - r) / 8); i <= Math.floor((q.x + r) / 8); i++) for (let j = Math.floor((q.z - r) / 8); j <= Math.floor((q.z + r) / 8); j++) { const key = i + ',' + j; let L = occ.get(key); if (!L) occ.set(key, L = []); L.push(q); } } tick(G.cam?.position.x || 0, G.cam?.position.z || 0, 12); });
+  return run; }
+const mesh = (g, grp) => { const m = new THREE.Mesh(g, M.world); m.matrixAutoUpdate = false; grp.add(m); return m; };
+// which copy of each square to show; a few new shapes a frame at the most
+export function tick(x, z, budget = 1) { const R = now; if (!R?.done || !R.chunks.length) return; const q = LS.low || (G.quality ?? 1) < 1 ? .55 : 1, D1 = 62 * q, D2 = 400; let made = 0, want = null, wd = 1e9;
+  for (const b of R.chunks) { const dx = Math.max(b.x0 - x, 0, x - b.x1), dz = Math.max(b.z0 - z, 0, z - b.z1), d = Math.hypot(dx, dz); b.d = d; const near = d < (b.isNear ? D1 + 8 : D1); b.want = near ? 1 : 0;
+    const have = near ? b.near : b.far; if (have === null && d < wd) { wd = d; want = b; } if (have !== null) b.isNear = near; if (b.near) b.near.visible = !!b.isNear; if (b.far) b.far.visible = !b.isNear; }
+  while (want && made < budget) { const near = want.want === 1, g = join(want.L, !near); const m = g ? mesh(g, R.group) : false; if (near) { want.near = m; if (want.far) want.far.visible = false; } else { want.far = m; if (want.near) want.near.visible = false; } want.isNear = near; made++; if (near) LX.lumeAgain?.(); want = null; wd = 1e9; for (const b of R.chunks) { const have = b.want ? b.near : b.far; if (have === null && b.d < wd) { wd = b.d; want = b; } }
+    // the squares left furthest behind give their finer copy back
+    let kept = 0, worst = null; for (const b of R.chunks) if (b.near && !b.isNear) { kept++; if (!worst || b.d > worst.d) worst = b; } if (kept > 14 && worst.d > D1 + 60) { worst.near.parent?.remove(worst.near); worst.near.geometry.dispose(); worst.near = null; } } }
+export const stands = (x, z, pad = .15) => { const L = now?.occ?.get(Math.floor(x / 8) + ',' + Math.floor(z / 8)); if (L) for (const q of L) { const dx = x - q.x, dz = z - q.z, u = (dx * q.c - dz * q.s) / q.k, w = (dx * q.s + dz * q.c) / q.k; if (u > q.x0 - pad && u < q.x1 + pad && w > q.z0 - pad && w < q.z1 + pad) return true; } return false; }, settled = () => !!now?.done;
+export const pending = () => !!now && !now.done || !!now?.chunks.some(b => b.d < 60 && (b.want ? b.near : b.far) === null);
+export function clear() { now = null; }
+
+// ---------- one by itself: a ship in flight, something in your hand ----------
+// the same description twice shares one shape (userData.keep: do not throw it away with the ship that wore it)
+const shapes = new Map(); export const shapeOf = d => { const k = JSON.stringify([d.prop, d.c, d.turn, d.size, d.sx, d.sy, d.sz, d.lift]); let p = shapes.get(k); if (!p) { const M4 = new THREE.Matrix4().makeRotationY(d.turn || 0), z = d.size || 1; M4.scale(new THREE.Vector3(z * (d.sx || 1), z * (d.sy || 1), z * (d.sz || 1))); if (d.lift) M4.multiply(new THREE.Matrix4().makeTranslation(0, d.lift, 0)); p = file(d.prop).p.then(() => { const g = join([{ name: d.prop, c: d.c || [], m: M4 }], false); if (g) g.userData.keep = true; return g; }); shapes.set(k, p); } return p; };
+export function solo(d, mat) { const g = new THREE.Group(); shapeOf(d).then(s => { if (!s) return; const m = new THREE.Mesh(s, mat || M.world); g.add(m); g.userData.ready = true; }); return g; }
+// n of the same thing in one drawing; g.userData.im is there once the model has come
+export function many(d, n, mat) { const g = new THREE.Group(); shapeOf(d).then(s => { if (!s) return; const m = new THREE.InstancedMesh(s, mat || M.world, n); m.frustumCulled = false; m.count = 0; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); g.add(m); g.userData.im = m; }); return g; }
+// as a kind that many things can wear at once (beasts.js draws those)
+export function kindShape(d) { const q = file(d.prop); return q.p.then(() => { if (!q.s) return null; const it = { name: d.prop, c: d.c || [], m: new THREE.Matrix4().makeRotationY(d.turn || 0).scale(new THREE.Vector3(d.size || 1, d.size || 1, d.size || 1)).setPosition(0, d.lift || 0, 0) }; return join([it], false); }); }
+// for the world files: put(description, matrix) as an entry of the scenery
+const hash = (x, z) => { const h = Math.sin(x * 127.1 + z * 311.7) * 43758.5453; return h - Math.floor(h); };
+export function entry(d, m, vary) { const M4 = m.clone(), x = m.elements[12], z = m.elements[14], h = hash(x, z), name = Array.isArray(d.prop) ? d.prop[Math.floor(h * d.prop.length) % d.prop.length] : d.prop; if (d.turn) M4.multiply(new THREE.Matrix4().makeRotationY(d.turn)); const s = d.size || 1, a = s * (d.sx || 1), b = s * (d.sy || 1), c = s * (d.sz || 1); if (a !== 1 || b !== 1 || c !== 1) M4.scale(new THREE.Vector3(a, b, c)); if (d.lift) M4.multiply(new THREE.Matrix4().makeTranslation(0, d.lift, 0)); return { name, c: d.c, m: M4, tone: vary ? .90 + .2 * hash(z, x) : 1, lamp: d.lamp, lampCol: d.lampCol }; }

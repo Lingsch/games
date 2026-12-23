@@ -26,6 +26,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1
 canvas{display:block}
 body>canvas{position:fixed;inset:0;width:100%;height:100%}
 .hide{display:none!important}
+.card .seg:has([data-o="art"]),.card .setl:has(+ .seg [data-o="art"]),.artnote{display:none}
 #vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 62%,rgba(10,6,4,.4))}
 #hurt{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle,transparent 55%,rgba(200,30,20,.45));opacity:0;transition:opacity .25s}
 .plate{background:var(--plate);border:1px solid var(--line);border-radius:9px;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
@@ -132,7 +133,8 @@ button.pri{background:var(--acc);color:#1a1208;border-color:var(--acc)}
 #xp{position:fixed;left:var(--sl);right:var(--sr);bottom:calc(var(--sb) + var(--barH) + 3px);height:3px}
 #xp i{background:#b884ff}
 #hot{position:fixed;left:var(--sl);right:var(--sr);bottom:var(--sb);display:flex;gap:5px;justify-content:center}
-#cycle{width:40px;height:var(--barH);min-height:0;padding:0;font-size:16px;line-height:1;background:var(--plate);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+#hotL{display:flex;flex-direction:column;gap:4px;height:var(--barH)}#page{width:40px;height:32px;min-height:0;padding:0;font:700 12px Orbitron,sans-serif;background:var(--plate);color:var(--dim)}#page.hide{display:none}@media(min-aspect-ratio:4/3){#hotL{flex-direction:row}#page{height:var(--barH);width:30px;order:-1}}
+#cycle{width:40px;flex:1;height:auto;min-height:0;padding:0;font-size:16px;line-height:1;background:var(--plate);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 #cycle small{font-size:8.5px;color:var(--dim)}
 #keys{display:grid;grid-template-columns:repeat(6,var(--key));grid-auto-rows:var(--key);gap:5px}
 @media(min-aspect-ratio:4/3){#keys{grid-template-columns:repeat(12,var(--key))}}
@@ -190,6 +192,10 @@ textarea{width:100%;height:90px;background:#0e1214;color:var(--ink);border:1px s
 input[type=text]{width:100%;background:#0e1214;color:var(--ink);border:1px solid var(--line);border-radius:8px;font:16px "Exo 2";padding:8px 10px}
 
 /* title and death */
+#title.make{align-items:flex-end;background:linear-gradient(180deg,rgba(8,10,14,0) 30%,rgba(8,10,14,.55) 46%,rgba(8,10,14,.9))}#title.make #titleIn{max-height:58%}@media(min-aspect-ratio:4/3){#title.make{justify-content:flex-end;align-items:stretch;background:linear-gradient(90deg,rgba(8,10,14,0) 34%,rgba(8,10,14,.75) 60%)}#title.make #titleIn{max-height:100%;width:min(480px,54%)}}
+#title.make .card{background:rgba(9,14,22,.74)}#title.make .card p{color:#d5dfe8}
+.rcs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.rcs .rc{min-height:40px;padding:4px 2px;font-size:12.5px;border-radius:6px}.rcs .rc.on{border-color:var(--acc);background:rgba(106,216,255,.22);color:#fff}.rp{margin:3px 0;font-size:13px}.rks{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.knob{display:flex;align-items:center;justify-content:space-between;gap:4px}.knob button{min-width:40px;min-height:38px;font-size:20px;padding:0}.knob span{font-size:12.5px;text-align:center}.knob small{color:var(--dim);display:block}
+body:has(#title:not(.hide)) #joy,body:has(#title:not(.hide)) #stick{display:none!important}
 #title{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(8,10,14,.3),rgba(8,10,14,.85));z-index:30;padding:calc(var(--st) + 10px) 14px calc(var(--sb) + 10px)}
 #titleIn{width:min(520px,100%);max-height:100%;overflow:auto;touch-action:pan-y;text-align:center}
 #titleIn h1{font:700 30px/1.05 Orbitron,serif;margin:0;color:var(--acc);text-shadow:0 2px 12px rgba(0,0,0,.6)}
@@ -305,7 +311,7 @@ h3.qt{margin:4px 0 6px;font:700 15px Orbitron,serif}h3.qt .dim{font:500 12px 'Ex
     <button id="mpotBtn" title="Clarity Draught">💧<small id="mpotN">0</small></button>
   </div>
   <div id="xp" class="bar thin"><i id="xpFill"></i></div>
-  <div id="hot"><button id="cycle" title="Next target">🎯<small>Target</small></button><div id="keys"></div></div>
+  <div id="hot"><div id="hotL"><button id="cycle" title="Next target">🎯<small>Target</small></button><button id="page" class="hide" title="Your other bar (Shift and a number)"></button></div><div id="keys"></div></div>
 </div>
 
 <div id="death" class="hide"><div class="plate"><h2>You have died</h2><p id="deathTxt" class="dim"></p><div class="acts" style="justify-content:center"><button id="releaseBtn" class="pri">Release to bind stone</button></div></div></div>

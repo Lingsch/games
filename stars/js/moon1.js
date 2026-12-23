@@ -10,8 +10,10 @@ import * as M from './models.js';
 import { podGeo } from './flora8.js';
 import { build, P, T, Cone, Cyl, Box, Dod, Sph, Oct } from './models.js';
 import { figure } from './classmodels.js';
+import * as SC from './sets.js';
+import { prop as pr } from './sets.js';
 import { H, HN, hgt, world, addWall, linkDoors, mergeBuilt, mat4, meshWithOutline, registerZone, ZONE_SIZE } from './world.js';
-import { groundMesh } from './zones.js';
+import { groundMesh, mark } from './zones.js';
 import { MOBS } from './data.js';
 import { MOB_LORE } from './dialogue.js';
 const O = [0, 0, 0], LR = [1, -1];
@@ -36,34 +38,14 @@ const droneGeo = () => build([
 ]);
 const raiderGeo = i => figure({ body: 'leather', head: i === 2 ? 'hood' : 'bandana', r: i === 1 ? 'dagger' : 'curved', l: i === 1 ? 'dagger' : null, sash: i === 0 },
   [{ a: '#8a4a2a', b: '#3a2a22', t: '#d8b24a', g: '#fff' }, { a: '#5a5a4a', b: '#2a2a24', t: '#c8782a', g: '#fff' }, { a: '#6a2a2a', b: '#2a1a1a', t: '#8dffef', g: '#8dffef' }][i], i);
-const crateGeo = () => build([P(T(Box(1.1, .8, .8), 0, .4), 0, O, '#5a6a72'), P(T(Box(1.14, .08, .84), 0, .62), 0, O, '#c8782a'), P(T(Box(.2, .2, .04), 0, .35, .41), 0, O, '#8dffef', 1.6)]);
-const cageGeo = () => build([P(T(Box(2.4, .12, 2.4), 0, .06), 0, O, '#3a3e44'), P(T(Box(2.4, .12, 2.4), 0, 2.5), 0, O, '#3a3e44'),
-  ...[0, 1, 2, 3, 4, 5, 6, 7].map(k => P(T(Cyl(.05, .05, 2.4, 4), Math.cos(k / 8 * TAU) * 1.15, 1.25, Math.sin(k / 8 * TAU) * 1.15), 0, O, '#8a8f96'))]);
-const consoleGeo = () => build([P(T(Box(1.2, .9, .5), 0, .45), 0, O, '#3a4450'), P(T(Box(1.1, .5, .06), 0, 1.1, .1, -.5), 0, O, '#8dffef', 1.6), P(T(Box(.3, .06, .2), -.3, .93, .15), 0, O, '#ffcf6a', 1.4)]);
+export const crateGeo = SC.crate, consoleGeo = () => pr('console', ['#7a8088', '#3a4450', '#c8782a', '#8dffef']);
 addKinds({ sdrone: [droneGeo(), [0, 0, 0, .3], .03, .03], rat0: [raiderGeo(0), HUM, .05, .03], rat1: [raiderGeo(1), HUM, .05, .03], rat2: [raiderGeo(2), HUM, .05, .03],
-  crate: [crateGeo(), STILL, 0, .03], cage: [cageGeo(), STILL, 0, .03], console: [consoleGeo(), STILL, 0, .03] });
+  crate: pr('crate', ['#6a7a82', '#3a4450', '#c8782a', '#8dffef']), cage: pr('cage', ['#4a4e54', '#5a4a3a', '#c8782a', '#ff5a3a']), console: pr('console', ['#7a8088', '#3a4450', '#c8782a', '#8dffef']) });
 
-// buildings: prefab habitats, domes, an antenna mast, a lamp post, and the ship herself
-const habGeo = (w = 7, d = 5, col = '#b8a888', trim = '#c8782a') => build([P(T(Box(w, 2.6, d), 0, 1.3), 0, O, col), P(T(Cyl(d / 2, d / 2, w, 10, 1, false, 0, Math.PI), 0, 2.6, 0, 0, 0, Math.PI / 2), 0, O, '#8a8478'),
-  P(T(Box(1.3, 2, .12), 0, 1, d / 2 + .02), 0, O, '#2a2e34'), P(T(Box(w + .1, .25, d + .1), 0, 2.5), 0, O, trim), ...LR.map(s => P(T(Box(.8, .5, .1), s * w * .3, 1.7, d / 2 + .02), 0, O, '#8dffef', 1.2))]);
-const domeGeo = (r = 4, col = '#c8c0a8') => build([P(T(Sph(r, 14, 8, 0, TAU, 0, Math.PI / 2), 0, 0), 0, O, col), P(T(Box(1.4, 2, .6), 0, 1, r - .2), 0, O, '#2a2e34'), P(T(Cyl(.2, .2, 1.2, 5), 0, r + .4), 0, O, '#3a3e44'), P(T(Oct(.25), 0, r + 1.1), 0, O, '#ff6a3a', 2)]);
-const mastGeo = () => build([P(T(Cyl(.15, .3, 14, 5), 0, 7), 0, O, '#5a5e64'), P(T(Cone(1.4, .8, 8, 1, true), 0, 12.5, .6, Math.PI / 2.4), 0, O, '#a8a8a0'), P(T(Oct(.3), 0, 14.3), 0, O, '#ff3a2a', 2.6)]);
-const lampGeo = () => build([P(T(Cyl(.07, .1, 3.4, 5), 0, 1.7), 0, O, '#3a3e44'), P(T(Box(.5, .16, .5), 0, 3.45), 0, O, '#ffe0a0', 2)]);
-export const shipGeo = (hull = '#8a8e96', trim = '#c8782a') => build([
-  P(T(Sph(4, 14, 8), 0, 3.6, 0, 0, 0, 0, 1.25, .5, 2.6), 0, O, hull),                               // the hull: a fat, flattened teardrop
-  P(T(Sph(1.6, 10, 6), 0, 4.6, 6.4, 0, 0, 0, 1, .6, 1.4), 0, O, '#2a3a4a'),                         // cockpit glass
-  P(T(Box(11, .5, 4), 0, 3.3, -3), 0, O, hull), P(T(Box(11.2, .2, 1), 0, 3.6, -3), 0, O, trim),     // stub wings
-  ...LR.map(s => P(T(Cyl(1.1, 1.3, 5, 10), 4.6 * s, 3.4, -5.5, Math.PI / 2), 0, O, '#5a5e66')),     // engines
-  ...LR.map(s => P(T(Cyl(.9, .9, .3, 10), 4.6 * s, 3.4, -8.1, Math.PI / 2), 0, O, '#6ad8ff', 1.8)),
-  ...[[-3, 4], [3, 4], [-3.4, -4], [3.4, -4]].map(([x, z]) => P(T(Cyl(.16, .2, 2.4, 5), x, 1.2, z), 0, O, '#3a3e44')),
-  ...[[-3, 4], [3, 4], [-3.4, -4], [3.4, -4]].map(([x, z]) => P(T(Box(.9, .12, .9), x, .06, z), 0, O, '#3a3e44')),
-  P(T(Box(2.2, .14, 4.4), 0, 1.25, -9.4, .46), 0, O, '#5a5e66'),                                    // the boarding ramp at the stern
-  P(T(Box(2.2, 2, .1), 0, 2.6, -7.4), 0, O, '#ffe0a0', 1.2), P(T(Box(4, .2, .1), 0, 4.2, 2, 0, 0, 0), 0, O, trim),
-]);
-const ribGeo = (r, h) => build([P(T(new THREE.TorusGeometry(r, .5, 5, 14, Math.PI), 0, 0, 0), 0, O, '#5a5048'), P(T(Box(.9, h, .9), -r, h / 2 - .2), 0, O, '#4a423c'), P(T(Box(.9, h * .6, .9), r, h * .3 - .2), 0, O, '#4a423c')]);
-const hullPlate = (w, h) => build([P(T(Box(w, h, .5), 0, h / 2, 0, 0, 0, .06), 0, O, '#6a5a50'), P(T(Box(w * .5, .3, .55), w * .1, h * .6), 0, O, '#8a3a22')]);
-const scrapHeap = () => build([P(T(Dod(1.2), 0, .5, 0, 0, 0, 0, 1.4, .6, 1.1), 0, O, '#6a5e54'), P(T(Box(1.6, .2, .9), .4, 1.05, 0, .3, .5, .2), 0, O, '#8a8f96'), P(T(Cyl(.3, .3, 1.4, 6), -.6, .8, .3, 1.2, 0, .4), 0, O, '#8a3a22'), P(T(Box(.5, .9, .5), .2, .6, -.7, 0, .7, .2), 0, O, '#4a5560')]);
-const spireGeo = () => build([P(T(Cone(.5, 3.6, 5), 0, 1.8), 0, O, '#b8d8d0'), P(T(Cone(.3, 2.2, 5), .5, 1.1, .2, 0, 0, -.3), 0, O, '#9ac8c0'), P(T(Cone(.25, 1.6, 5), -.4, .8, -.2, 0, 0, .35), 0, O, '#d8f0e8', .3)]);
+// buildings, ships and scrap: described in sets.js, made in Blender (look/art/prop)
+export const habGeo = SC.hab, domeGeo = SC.dome, mastGeo = SC.mast, lampGeo = SC.lamp, shipGeo = SC.ship, scrapHeap = () => pr(['scrap_a', 'scrap_c', 'scrap_b', 'scrap_a', 'scrap_c'], [['#8a7a6a', '#5a4a42', '#a84a2a', '#8dffef'], ['#9a8a5a', '#4a4e54', '#a84a2a', '#8dffef'], ['#7a8088', '#54483e', '#c8782a', '#8dffef']][(Math.random() * 3) | 0]);
+export const hullPlate = (w, h, c = ['#8a7060', '#4a4440', '#a84a2a', '#8dffef']) => pr('plate', c, { sx: w / 6, sy: h / 4.1 });
+const ribGeo = r => pr('shiprib', ['#6a5a50', '#5a4e46', '#a84a2a'], { size: r / 13 });
 
 // ---------- enemies ----------
 // A captain starts alone, so the flats and the fields are tuned for one. The Rats come in gangs; bring company.
@@ -126,14 +108,14 @@ registerZone('moon', seed => {
   }
   const DUST = new THREE.Color('#b8956a'), RUST = new THREE.Color('#a8683a'), SALT = new THREE.Color('#d8ccb0'), OIL = new THREE.Color('#4a443e'), GLASS = new THREE.Color('#8ab8b0'), ROCK = new THREE.Color('#7a6858'), PAVE = new THREE.Color('#6a6a68'), ROAD = new THREE.Color('#8a7458'), PADC = new THREE.Color('#4a4e54');
   const colorAt = (x, z) => {
-    const h = hgt(x, z); let c = DUST.clone().lerp(RUST, N.fbm(x * .015, z * .015, 3));
+    const h = hgt(x, z), rust = N.fbm(x * .015, z * .015, 3); let c = DUST.clone().lerp(RUST, rust); mark('p', sm((rust - .50) * 5) * .9);
     c.lerp(SALT, sm((N.fbm(x * .01 + 7, z * .01, 2) - .5) * 4) * .6);
     const ds = Math.hypot(x - D1.scrap.x, z - D1.scrap.z); if (ds < D1.scrap.R + 30) c.lerp(OIL, sm(1 - ds / (D1.scrap.R + 30)) * (.3 + N.n2(x * .12, z * .12) * .5));
     const cx = -175 + Math.sin(z * .02) * 22; if (z < 60 && z > -190 && Math.abs(x - cx) < 64) c.lerp(GLASS, sm(1 - Math.abs(x - cx) / 64) * .55);
-    if (h > 11) c.lerp(ROCK, sm((h - 11) / 5));
-    if (Math.abs(x - roadX(z)) < 4 && z > -160 && z < 160) c.lerp(ROAD, .55);
-    if (Math.hypot(x - Pt.x, z - Pt.z) < Pt.R - 1) c.lerp(PAVE, .6);
-    const dp = Math.hypot(x - Pad.x, z - Pad.z); if (dp < Pad.R) { c.lerp(PADC, .85); if (Math.abs(dp - Pad.R + 1.5) < .6 || Math.abs(dp - 6) < .4) c.lerp(new THREE.Color('#e8b83a'), .8); }
+    if (h > 11) c.lerp(ROCK, mark('r', sm((h - 11) / 5)));
+    { const rd = Math.abs(x - roadX(z)); if (rd < 6.5 && z > -160 && z < 160) c.lerp(ROAD, .35 * mark('t', sm((6.5 - rd) / 3))); }
+    { const dt = Math.hypot(x - Pt.x, z - Pt.z); if (dt < Pt.R + 1) c.lerp(PAVE, .6 * mark('f', sm((Pt.R + 1 - dt) / 3.4))); const df = Math.hypot(x - Fm.x, z - Fm.z); if (df < 12) mark('t', sm((12 - df) / 4)); }
+    const dp = Math.hypot(x - Pad.x, z - Pad.z); if (dp < Pad.R + 1) { mark('f', sm((Pad.R + 1 - dp) / 1.6)); c.lerp(PADC, .85); if (Math.abs(dp - Pad.R + 1.5) < .6 || Math.abs(dp - 6) < .4) c.lerp(new THREE.Color('#e8b83a'), .8); }
     const dm = Math.hypot(x - Mw.x, z - Mw.z); if (dm < Mw.R) c.lerp(OIL, .45);
     const sh = .9 + N.n2(x * .3, z * .3) * .18; return new THREE.Color(c.r * sh, c.g * sh, c.b * sh);
   };
@@ -156,25 +138,19 @@ registerZone('moon', seed => {
   for (let k = 0; k < 10; k++) { const a = k / 10 * TAU; if (Math.abs(a - Math.PI) < .5) continue; put(lampGeo(), Pad.x + Math.cos(a) * (Pad.R - .5), Pad.z + Math.sin(a) * (Pad.R - .5)); }
   // the Brannigan homestead
   put(habGeo(8, 5, '#c0a880', '#5a8a4a'), Fm.x, Fm.z - 4, 0); solid(Fm.x, Fm.z - 4, 8, 5); put(domeGeo(3, '#a8c8a0'), Fm.x + 9, Fm.z + 2); round(Fm.x + 9, Fm.z + 2, 2.7); put(domeGeo(3, '#a8c8a0'), Fm.x - 9, Fm.z + 3); round(Fm.x - 9, Fm.z + 3, 2.7);
-  for (let k = 0; k < 14; k++) { const a = k / 14 * TAU; put(build([P(T(Box(.2, 1.2, .2), 0, .6), 0, O, '#8a8f96'), P(T(Box(.08, .08, 5.6), 0, 1, 2.8), 0, O, '#8dffef', .8)]), Fm.x + Math.cos(a) * 13, Fm.z + Math.sin(a) * 13, -a + Math.PI); }
+  for (let k = 0; k < 14; k++) { const a = k / 14 * TAU; put(pr('fence', ['#c0a880', '#5a5a60', '#5a8a4a', '#8dffef']), Fm.x + Math.cos(a) * 13, Fm.z + Math.sin(a) * 13, -a + Math.PI); }
   // the Scrap Fields
   for (let i = 0; i < 46; i++) { const a = rng() * TAU, d = rng() * (D1.scrap.R + 14); put(scrapHeap(), D1.scrap.x + Math.cos(a) * d, D1.scrap.z + Math.sin(a) * d, rng() * TAU, .8 + rng() * 1.4); }
   for (let i = 0; i < 5; i++) { const a = rng() * TAU, d = 14 + rng() * 40; put(hullPlate(6 + rng() * 5, 4 + rng() * 4), D1.scrap.x + Math.cos(a) * d, D1.scrap.z + Math.sin(a) * d, rng() * TAU); }
   // the Rats' camp: tents of hull plate around a fire barrel, and a cage
   for (let k = 0; k < 7; k++) { const a = k / 7 * TAU + .2; put(hullPlate(4.5, 3.2), Rc.x + Math.cos(a) * (Rc.R - 3), Rc.z + Math.sin(a) * (Rc.R - 3), -a + Math.PI / 2); }
-  put(build([P(T(Cyl(.5, .5, 1.1, 8), 0, .55), 0, O, '#5a3a2a'), P(T(Cone(.4, .9, 6), 0, 1.5), 0, O, '#ff8a2a', 2.4)]), Rc.x, Rc.z);
+  put(pr('firebarrel', ['#7a4a34', '#3a302c', null, '#ff8a2a'], { lampCol: '#ff9a4a' }), Rc.x, Rc.z);
   // the wreck of the Marrow: a broken spine of ribs running north, with a split hull to walk into
   for (let k = 0; k < 7; k++) { put(ribGeo(13 - Math.abs(k - 3) * 1.2, 5), Mw.x + Math.sin(k) * 1.5, Mw.z + 30 - k * 10, 0); }
   for (const [dx, dz, ry, w, h] of [[-17, 18, .2, 12, 7], [17, 14, -.25, 12, 8], [-19, -6, .1, 14, 9], [19, -10, -.1, 14, 8], [-15, -30, .5, 10, 6], [15, -32, -.5, 10, 6], [0, -40, 0, 16, 10]]) { put(hullPlate(w, h), Mw.x + dx, Mw.z + dz, ry + Math.PI / 2 * (dx ? 1 : 0)); const c = Math.cos(ry + (dx ? Math.PI / 2 : 0)), s = Math.sin(ry + (dx ? Math.PI / 2 : 0)); addWall(Mw.x + dx - c * w / 2, Mw.z + dz + s * w / 2, Mw.x + dx + c * w / 2, Mw.z + dz - s * w / 2, .5); }
   for (let i = 0; i < 16; i++) put(scrapHeap(), Mw.x + (rng() - .5) * 60, Mw.z + (rng() - .5) * 70, rng() * TAU, 1 + rng());
   meshWithOutline(mergeBuilt(items), .05);
   linkDoors();
-  // a ringed world hangs in the sky: Dustfall is somebody's moon
-  { const g = new THREE.Group(); g.position.set(-140, 300, -720);
-    const pl = new THREE.Mesh(new THREE.SphereGeometry(150, 28, 18), new THREE.MeshBasicMaterial({ color: '#c89a6a', fog: false })); const band = new THREE.Mesh(new THREE.SphereGeometry(151, 28, 18, 0, TAU, 1.2, .5), new THREE.MeshBasicMaterial({ color: '#a8683a', fog: false }));
-    const ring = new THREE.Mesh(new THREE.RingGeometry(190, 270, 48), new THREE.MeshBasicMaterial({ color: '#e8d8b8', fog: false, side: THREE.DoubleSide, transparent: true, opacity: .6 })); ring.rotation.set(1.25, .3, 0);
-    g.add(pl, band, ring); worldGroup.add(g); }
-
   // ---------- places, towns, zone lines ----------
   world.places = [{ name: 'Dustfall Port', x: Pt.x, z: Pt.z, R: Pt.R + 2, kind: 'town' }, { name: 'The Landing Pad', x: Pad.x, z: Pad.z, R: Pad.R, kind: 'town' }, { name: 'Brannigan Homestead', x: Fm.x, z: Fm.z, R: Fm.R + 2, kind: 'town' },
     { name: 'The Scrap Fields', x: D1.scrap.x, z: D1.scrap.z, R: D1.scrap.R, kind: 'camp' }, { name: 'The Dust Rat Camp', x: Rc.x, z: Rc.z, R: Rc.R, kind: 'camp' }, { name: 'The Wreck of the Marrow', x: Mw.x, z: Mw.z, R: Mw.R, kind: 'dungeon' }];
@@ -235,8 +211,8 @@ registerZone('moon', seed => {
     else if (r < .075) cacti.push([x, h - .1, z, rng() * 6.3, 0, 0, .7 + rng() * .8]);
     else if (r < .16) tufts.push([x, h - .15, z, rng() * 6.3, 0, 0, .25 + rng() * .3]);
   }
-  addChunked(M.rockGeo('#9a7a5a', '#7a5a42'), propMat, rocks, .04); addChunked(spireGeo(), propMat, spires, .04); addChunked(podGeo(), propMat, cacti, .04);
-  addChunked(build([P(T(Dod(1), 0, .2, 0, 0, 0, 0, 1, .4, 1), 0, O, '#8a9a6a')]), propMat, tufts, .02);
+  addChunked(SC.R.moon.rock, propMat, rocks, .04); addChunked(SC.R.moon.spire, propMat, spires, .04); addChunked(SC.R.moon.pod, propMat, cacti, .04);
+  addChunked(SC.R.moon.tuft, propMat, tufts, .02);
   world.trees = [...spires.map(t => ({ x: t[0], z: t[2], r: .5 })), ...cacti.map(t => ({ x: t[0], z: t[2], r: .3 }))];
   world.minimap = minimapFrom(colorAt);
   return world;
@@ -244,7 +220,7 @@ registerZone('moon', seed => {
 export function minimapFrom(colorAt) {
   const mm = document.createElement('canvas'); mm.width = mm.height = 200; const g = mm.getContext('2d'), img = g.createImageData(200, 200);
   for (let y = 0; y < 200; y++) for (let x = 0; x < 200; x++) { const wx = x * (2 * WH / 200) - WH, wz = y * (2 * WH / 200) - WH, c = colorAt(wx, wz), o = (y * 200 + x) * 4;
-    img.data[o] = Math.min(255, c.r ** (1 / 2.2) * 255); img.data[o + 1] = Math.min(255, c.g ** (1 / 2.2) * 255); img.data[o + 2] = Math.min(255, c.b ** (1 / 2.2) * 255); img.data[o + 3] = 255; }
+    img.data[o] = Math.min(255, c.r * 255); img.data[o + 1] = Math.min(255, c.g * 255); img.data[o + 2] = Math.min(255, c.b * 255); img.data[o + 3] = 255; }
   g.putImageData(img, 0, 0); return mm;
 }
 // Dustfall's light: a rust-and-teal sky, and a hard little sun
@@ -253,4 +229,4 @@ X.light.push(() => {
   const u = R.skyMat.uniforms; u.top.value.lerp(new THREE.Color('#1a2a3a'), .55); u.mid.value.lerp(new THREE.Color('#c88a5a'), .45); u.hor.value.lerp(new THREE.Color('#e8b888'), .5);
   R.scene.fog.color.lerp(new THREE.Color('#c89a6a'), .5);
 });
-export { habGeo, domeGeo, lampGeo, crateGeo, consoleGeo, mastGeo };
+

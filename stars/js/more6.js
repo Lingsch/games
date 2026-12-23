@@ -7,6 +7,8 @@ import { MOB_LORE } from './dialogue.js';
 import { LFG_D } from './social6.js';
 import { build, P, T, Box, Cyl, Cone, Sph, Oct } from './models.js';
 import { crateGeo, lampGeo } from './moon1.js';
+import * as SC from './sets.js';
+import { prop as pr } from './sets.js';
 const O = [0, 0, 0];
 const boss = (name, kind, o) => ({ name, kind, hpM: 1.35, dmgM: 1.05, spd: 5.2, range: 2.8, weak: 'fire', resist: null, scale: 1.8, aggro: 14, social: 18, beast: true, ...o });
 Object.assign(MOBS, {
@@ -33,9 +35,9 @@ for (const [zone, A] of Object.entries(AREAS)) {
   registerZone(zone, seed => {
     const w = old(seed), rng = mulberry32(seed + 31337), [ax, az] = A.at, items = [], put = (geo, x, z, ry = 0, s = 1) => items.push({ geo, m: mat4(x, hgt(x, z), z, ry, s) });
     // a ring of marker pylons and a work light, so the place reads as somewhere from a distance
-    for (let k = 0; k < 7; k++) { const a = k / 7 * TAU; put(build([P(T(Box(1.2, 5 + (k % 3) * 2, 1.2), 0, 2.5 + (k % 3)), 0, O, '#3a3f46'), P(T(Box(.3, 3, .1), 0, 3, .62), 0, O, A.glow, 2)]), ax + Math.cos(a) * (A.R - 4), az + Math.sin(a) * (A.R - 4), -a); }
+    for (let k = 0; k < 7; k++) { const a = k / 7 * TAU; put(pr('markpylon', [SC.sets[zone]?.dark || '#5a5e66', '#3a3f46', '#c8782a', A.glow], { sy: .8 + (k % 3) * .3, lampCol: A.glow }), ax + Math.cos(a) * (A.R - 4), az + Math.sin(a) * (A.R - 4), -a); }
     put(lampGeo(), ax + 4, az + A.R + 2); for (let i = 0; i < 6; i++) put(crateGeo(), ax + (rng() - .5) * A.R, az + (rng() - .5) * A.R, rng() * TAU, 1 + rng());
-    put(build([P(T(Cyl(5, 5.6, .5, 10), 0, .25), 0, O, '#22262a'), P(T(Cyl(4, 4, .1, 10), 0, .55), 0, O, A.glow, 1.2)]), ax, az - 6);
+    put(pr('pitring', ['#4a4e54', '#3a3f46', null, A.glow], { lampCol: A.glow }), ax, az - 6);
     meshWithOutline(mergeBuilt(items), .05);
     world.places.push({ name: A.name, x: ax, z: az, R: A.R, kind: 'dungeon' }); world.spots[A.spot] = { x: ax, z: az + 10 }; (world.mapLabels = world.mapLabels || []).push({ t: `${A.name} (${A.lvl[0]}-${A.lvl[1]})`, x: ax, z: az + A.R + 8 });
     const put2 = o => world.spawns.push({ ...o, y: hgt(o.x, o.z), alive: null, timer: 0 });

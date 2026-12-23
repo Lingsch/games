@@ -49,14 +49,22 @@ function buildKeys() {
     box.appendChild(b); keyEls.push(b);
   }
 }
-function barOf() { return S.bar[S.heroCls] || (S.bar[S.heroCls] = defaultBar(S.heroCls)); }
+// two bars of twelve. The second one comes into being when the first is full; Shift and a number uses it without turning the page
+let barPage = 0;
+const bar1 = () => S.bar[S.heroCls] || (S.bar[S.heroCls] = defaultBar(S.heroCls)), bar2 = () => { const B = S.ext.bar2 = S.ext.bar2 || {}; return B[S.heroCls] || (B[S.heroCls] = Array(12).fill(null)); };
+function barOf() { return barPage ? bar2() : bar1(); }
+const learned = k => k && (k === 'attack' || (CLASSES[S.heroCls].abilities[k] && CLASSES[S.heroCls].abilities[k].lvl <= S.hero.lvl));
+// an ability you have just learned goes to the first free place on either bar. Once: what you take off stays off
+function placeNew() { const K = S.ext.placed = S.ext.placed || {}, has = K[S.heroCls] = K[S.heroCls] || [], b1 = bar1(), b2 = bar2(), A = CLASSES[S.heroCls].abilities; for (const k in A) { if (A[k].lvl > S.hero.lvl || has.includes(k)) continue; has.push(k); if (b1.includes(k) || b2.includes(k)) continue; let i = b1.indexOf(null); if (i >= 0) b1[i] = k; else { i = b2.indexOf(null); if (i >= 0) b2[i] = k; } } }
+const setPage = n => { barPage = n; S.ext.barPage = n; };      // the interface skin reads it too (artkit/ui.js)
+export function turnPage(n) { setPage(n ?? 1 - barPage); if (barPage && !bar2().some(learned)) setPage(0); refreshKeys(true); }
 // the bar shows only what you've learned, packed in your chosen order
 function shownBar() {
   const h = S.hero;
-  return barOf().filter(k => k && (k === 'attack' || (CLASSES[S.heroCls].abilities[k] && CLASSES[S.heroCls].abilities[k].lvl <= h.lvl)));
+  return barOf().filter(learned);
 }
-export function pressKey(i) {
-  const key = shownBar()[i]; if (!key || !S.hero || S.hero.dead) return;
+export function pressKey(i, other) {
+  const key = other ? (barPage ? bar1() : bar2()).filter(learned)[i] : shownBar()[i]; if (!key || !S.hero || S.hero.dead) return;
   const h = S.hero;
   let t = S.target;
   const ab = Cb.abilityOf(h, key);
@@ -73,17 +81,21 @@ function showTip(i, el) {
   tip.style.left = clamp(r.left - 60, 6, innerWidth - 250) + 'px'; tip.style.top = (r.top - tip.offsetHeight - 8) + 'px';
 }
 function hideTip() { $('tip').classList.add('hide'); }
-let lastBarSig = '';
+let lastBarSig = '', sigL = '';
+// a sign for each kind of harm, for the target frame
+const HARM = { ...ELEMENTS, phys: '⚔️', holy: '🔆', shadow: '🌑', poison: '🧪', nature: '🌿', arcane: '🔮' };
 // from the MMO's Build 13.1: a spell's rank shows on the bar: I as learned, II ten levels later, then Adept and Master from manuals
 const RK_ROMAN = ['', 'I', 'II', 'III', 'IV'], RK_COL = ['', '', '#4aa3ff', '#b35cff', '#ff9a2a'];
 export const spellTier = (h, ab) => !ab || !h ? 1 : rankOf(h, ab) + (BOOK.rank(h, ab) || 0);
 const rkBadge = t => t > 1 ? `<span class="rk" style="--rk:${RK_COL[t]}">${RK_ROMAN[t]}</span>` : '';
 function refreshKeys(force) {
-  const h = S.hero, bar = shownBar(), sig = S.heroCls + bar.map(k => k + (k === 'attack' ? '' : spellTier(h, CLASSES[S.heroCls].abilities[k]))).join(',');
+  if (sigL !== S.heroCls + S.hero.lvl) { sigL = S.heroCls + S.hero.lvl; placeNew(); const two = bar2().some(learned); if (!two) setPage(0); $('page').classList.toggle('hide', !two); }
+  if (barPage && !sheetOpen() && !bar2().some(learned)) setPage(0);
+  const h = S.hero, bar = shownBar(), sig = barPage + S.heroCls + bar.map(k => k + (k === 'attack' ? '' : spellTier(h, CLASSES[S.heroCls].abilities[k]))).join(',');
   if (force || sig !== lastBarSig) {
-    lastBarSig = sig;
+    lastBarSig = sig; $('page').textContent = barPage ? '2/2' : '1/2';
     // the bar is only as tall as it needs to be
-    const wide = innerWidth / innerHeight >= 4 / 3, rows = wide ? 1 : Math.max(1, Math.ceil(bar.length / 6));
+    const wide = innerWidth / innerHeight >= 4 / 3, rows = wide ? 1 : Math.max(1, Math.ceil(bar.length / 6), Math.ceil(bar1().filter(learned).length / 6));
     document.documentElement.style.setProperty('--barH', `calc(var(--key)*${rows} + ${(rows - 1) * 4}px)`);
     keyEls.forEach((el, i) => {
       const key = bar[i];
@@ -209,7 +221,7 @@ function onKey(ev, down) {
   const k = ev.key.toLowerCase(); keys[k] = down;
   if (!down) return;
   if (k === 'tab') { ev.preventDefault(); cycleTarget(); }
-  const map = '1234567890-='; const i = map.indexOf(k); if (i >= 0 && S.running && !sheetOpen()) pressKey(i);
+  const map = '1234567890-='; let i = map.indexOf(k); if (ev.shiftKey) { const c = ev.code || ''; i = c.startsWith('Digit') ? map.indexOf(c.slice(5)) : c === 'Minus' ? 10 : c === 'Equal' ? 11 : i; } if (i >= 0 && S.running && !sheetOpen()) pressKey(i, ev.shiftKey); if (k === '`' && S.running && !sheetOpen()) turnPage();
   if (k === 'escape') { if (!$('sheet').classList.contains('hide')) closeSheet(); else S.target = null; }
   if (k === 'f') doAct();
   if (k === 'm') { if (MapUI.isOpen()) MapUI.closeBig(); else openMap(); }
@@ -239,7 +251,7 @@ function updateAct() {
   else {
     const t = S.target;
     if (t && t.prop && dist(h, t) < 6 && Game.inspectLabel(t)) { label = Game.inspectLabel(t); actFn = () => { propUse(Game.inspect(t)); }; }
-    else if (t && (t.team === 'npc' || t.guard) && !t.corpse && !t.prop && !t.vanity && dist(h, t) < 7) { label = 'Talk to ' + t.name.split(' ')[0]; actFn = () => interact(t); }
+    else if (t && (t.team === 'npc' || t.guard) && !t.corpse && !t.prop && !t.vanity && dist(h, t) < 7) { label = 'Talk to ' + (t.name.length <= 22 ? t.name : t.name.split(' ').slice(-2).join(' ')); actFn = () => interact(t); }
     else if (t && t.mob && t.dead && t.loot?.length && t.lootFor === 'party' && dist(h, t) < 7) { label = 'Loot'; actFn = () => openLoot(t); }
     else {
       const body = S.ents.find(e => e.mob && e.dead && e.lootFor === 'party' && (e.loot?.length) && dist(e, h) < 5);
@@ -323,7 +335,7 @@ function updateFrames() {
     $('tgtHp').style.width = pct(t.hp, t.maxHp) + '%'; $('tgtHpT').textContent = t.team === 'npc' ? '' : t.mob ? Math.round(pct(t.hp, t.maxHp)) + '%' : `${Math.ceil(t.hp)} / ${t.maxHp}`;
     $('tgtResW').classList.toggle('hide', !t.cls); if (t.cls) { $('tgtRes').style.width = pct(t.res, t.resMax) + '%'; $('tgtRes').style.background = RES_COL[t.resType]; }
     let info = '';
-    if (t.mob) { const M = MOBS[t.mob]; info = [M.undead ? 'Undead' : M.beast ? 'Beast' : M.human ? 'Humanoid' : 'Monster', t.evading ? 'Evading' : ''].filter(Boolean).join(' · '); $('tgtWeak').innerHTML = M.weak ? `Weak ${ELEMENTS[M.weak]}${M.resist ? ' Resists ' + ELEMENTS[M.resist] : ''}` : ''; }
+    if (t.mob) { const M = MOBS[t.mob]; info = [M.undead ? 'Undead' : M.beast ? 'Beast' : M.human ? 'Humanoid' : 'Monster', t.evading ? 'Evading' : ''].filter(Boolean).join(' · '); $('tgtWeak').innerHTML = M.weak ? `Weak ${HARM[M.weak] || ''}${M.resist ? ' Resists ' + (HARM[M.resist] || '') : ''}` : ''; }
     else if (t.cls) { info = `${CLASSES[t.cls].name}${t.fake?.guild ? ' · <' + t.fake.guild + '>' : ''}`; $('tgtWeak').textContent = t.fake?.friend ? '★ Friend' : ''; }
     else if (t.pet) { info = 'Serves ' + t.pet.owner.name; $('tgtWeak').textContent = ''; }
     else { $('tgtWeak').textContent = ''; info = t.title || ''; }
@@ -460,7 +472,7 @@ function updateMini() {
 let sheetRender = null;
 export function openSheet(title, render) { $('sheetIn').classList.remove('book'); $('sheetTitle').textContent = title; sheetRender = render; $('sheet').classList.remove('hide'); refreshSheet(); }
 export function refreshSheet() { if (!sheetRender) return; const st = $('sheetBody').scrollTop; $('sheetBody').innerHTML = ''; sheetRender($('sheetBody')); $('sheetBody').scrollTop = st; }
-export function closeSheet() { $('sheet').classList.add('hide'); sheetRender = null; swapPick = swapPick; }
+export function closeSheet() { S.talkTo = null; $('sheet').classList.add('hide'); sheetRender = null; swapPick = swapPick; }
 const sheetOpen = () => !$('sheet').classList.contains('hide');
 function el(html) { const d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild || d; }
 Object.assign(X.ui, { el, esc, toast, openSheet, refreshSheet, closeSheet, openBook: t => openBook(t), openTalk: n => openTalk(n), refreshKeys: f => refreshKeys(f) });
@@ -475,7 +487,7 @@ let bookTab = 'char';
 // and on phones a row of groups with that group's pages under it.
 const BOOK_GROUPS = [['hero', '🧑‍🚀', 'Captain', ['char', 'classes', 'spells', 'deeds']], ['gear', '🎒', 'Gear', ['bags', 'trade']],
   ['journal', '📜', 'Journal', ['quests', 'lore', 'rep']], ['group', '⚔️', 'Group', ['lfg', 'raid']], ['social', '📡', 'Social', ['social', 'guild']]];
-const TAB_ICON = { char: '🧍', classes: '🗡️', spells: '✨', deeds: '🏅', bags: '🎒', trade: '⚒️', quests: '📜', lore: '📖', rep: '🎖️', lfg: '🔍', raid: '🛡️', social: '💬', guild: '🏴' };
+const TAB_ICON = { char: '🧍', classes: '🗡️', spells: '✨', deeds: '🏅', bags: '🎒', trade: '⚒️', quests: '📜', lore: '📖', rep: '🎖️', lfg: '🔍', raid: '🛡️', social: '💬', guild: '🏴', rides: '🐾', war: '🚩', fleet: '🚀', craft: '⚒️', fame: '🎖️' };
 export const BOOK_KEYS = { c: 'char', v: 'classes', b: 'bags', p: 'spells', l: 'quests', o: 'social', i: 'lfg', g: 'guild', u: 'rep' };
 const KEY_OF = Object.fromEntries(Object.entries(BOOK_KEYS).map(([k, t]) => [t, k.toUpperCase()]));
 export function openBook(tab) {
@@ -605,15 +617,16 @@ function tabSpells(body) {
     const ab = k && k !== 'attack' ? C.abilities[k] : null, known = !ab || ab.lvl <= h.lvl;
     const b = el(`<button style="min-height:46px;font-size:20px;padding:0;${swapEdit === i ? 'box-shadow:0 0 0 2px var(--acc)' : ''}">${k && known ? (k === 'attack' ? '⚔️' : ab.icon) : '·'}</button>`);
     b.onclick = () => {
-      if (pendingSpell !== null) { const j = bar.indexOf(pendingSpell); if (j >= 0) bar[j] = bar[i]; bar[i] = pendingSpell; pendingSpell = null; refreshKeys(true); refreshSheet(); return; }
+      if (pendingSpell !== null) { const j = bar.indexOf(pendingSpell), ob = barPage ? bar1() : bar2(), q = ob.indexOf(pendingSpell); if (j >= 0) bar[j] = bar[i]; else if (q >= 0) ob[q] = bar[i]; bar[i] = pendingSpell; pendingSpell = null; sigL = ''; refreshKeys(true); refreshSheet(); return; }
       if (swapEdit >= 0) { [bar[swapEdit], bar[i]] = [bar[i], bar[swapEdit]]; swapEdit = -1; refreshKeys(true); refreshSheet(); return; }
       swapEdit = i; refreshSheet();
     };
     slots.appendChild(b);
   });
+  { const seg = el(`<div class="seg" style="margin-bottom:6px"><button data-p="0" class="${barPage ? '' : 'on'}">Bar 1</button><button data-p="1" class="${barPage ? 'on' : ''}">Bar 2</button></div>`); seg.onclick = ev => { const p = ev.target.dataset.p; if (p === undefined) return; setPage(+p); swapEdit = -1; refreshKeys(true); refreshSheet(); }; body.appendChild(seg); }
   body.appendChild(slots);
   const tools = el('<div class="acts" style="margin:-4px 0 10px"><button data-a="clear">Clear selected slot</button><button data-a="reset">Reset to default</button></div>');
-  tools.onclick = ev => { const a = ev.target.dataset.a; if (a === 'clear' && swapEdit >= 0) { bar[swapEdit] = null; swapEdit = -1; } if (a === 'reset') S.bar[S.heroCls] = defaultBar(S.heroCls); refreshKeys(true); refreshSheet(); };
+  tools.onclick = ev => { const a = ev.target.dataset.a; if (a === 'clear' && swapEdit >= 0) { bar[swapEdit] = null; swapEdit = -1; } if (a === 'reset') { S.bar[S.heroCls] = defaultBar(S.heroCls); if (S.ext.bar2) delete S.ext.bar2[S.heroCls]; if (S.ext.placed) delete S.ext.placed[S.heroCls]; setPage(0); sigL = ''; placeNew(); } sigL = ''; refreshKeys(true); refreshSheet(); };
   body.appendChild(tools);
   const all = [['attack', { name: 'Auto Attack', icon: '⚔️', lvl: 1, kind: 'attack', desc: 'Toggle attacking your target with your weapon.' }], ...Object.entries(C.abilities).filter(([, a]) => a.lvl <= h.lvl)];
   for (const [k, ab] of all) {
@@ -660,7 +673,7 @@ function tabQuests(body) {
   if (!act.length) body.appendChild(el(`<p class="dim">No quests yet.</p>`));
   for (const q of act) {
     const st = S.quests[q.id];
-    const card = el(`<div class="card"><h3>${esc(q.name)} <span class="dim" style="font:500 12px Exo 2">· level ${q.lvl}</span></h3><p>${esc(Game.fill(q.text))}</p><p style="color:var(--ink)">${q.story ? '<b style="color:#c8a2ff">Main story</b> · ' : ''}${objText(q)}: <b style="color:var(--acc)">${st.state === 'done' ? (q.obj.talk || q.obj.at ? 'Talk to ' : 'Done. Return to ') + GIVERS[Game.turnToOf(q)].name + '.' : q.obj.at ? 'travel there' : st.n + ' / ' + q.obj.n}</b></p></div>`);
+    const card = el(`<div class="card"><h3>${esc(q.name)} <span class="dim" style="font:500 12px Exo 2">· level ${q.lvl}</span></h3>${q.text || q.say ? `<p>${esc(Game.fill(q.text || (Array.isArray(q.say) ? q.say[q.say.length - 1] : q.say)))}</p>` : ''}<p style="color:var(--ink)">${q.story ? '<b style="color:#c8a2ff">Main story</b> · ' : ''}${objText(q)}: <b style="color:var(--acc)">${st.state === 'done' ? (q.obj.talk || q.obj.at ? 'Talk to ' : 'Done. Return to ') + GIVERS[Game.turnToOf(q)].name + '.' : q.obj.at ? 'travel there' : st.n + ' / ' + q.obj.n}</b></p></div>`);
     if (st.state === 'done') { const b = el(`<div class="acts"><button class="pri">⤴ Return to ${esc(GIVERS[Game.turnToOf(q)].name)}</button></div>`); b.querySelector('button').onclick = () => { if (Game.returnToGiver(q)) closeSheet(); }; card.appendChild(b); }
     body.appendChild(card);
   }
@@ -788,7 +801,7 @@ const pickOf = a => a && a.length ? a[Math.floor(Math.random() * a.length)] : nu
 export const talkKey = n => n.tk ? n.tk : n.giver ? n.giver : n.banker ? 'banker' : n.vendor ? 'vendor:' + n.vendor : n.armory ? 'armory' : n.guard ? 'guard' : 'villager:' + n.name;
 const talkOf = k => TALK[k] || (k.startsWith('villager:') ? TALK['villager:Hollin Villager'] : {});
 function openGiver(k) { const n = S.npcs?.[k]; openTalk(n && n.giver === k ? n : { giver: k, name: GIVERS[k].name, title: GIVERS[k].title }); }
-export function openTalk(n) {
+export function openTalk(n) { S.talkTo = n;
   const k = talkKey(n), T = talkOf(k);
   const greet = pickOf(T.greet) || (Array.isArray(VILLAGER_LINES[n.name]) ? pickOf(VILLAGER_LINES[n.name]) : VILLAGER_LINES[n.name]) || 'Hello there.';
   conv = { k, n, view: 'menu', lines: [greet] };
@@ -970,6 +983,7 @@ function renderSettings(box, inGame, back) {
     <div class="card" style="text-align:left"><h3>Text &amp; interface size</h3>${['ui', 'text'].map(segHtml).join('')}</div>
     <div class="card" style="text-align:left"><h3>Loot</h3>${segHtml('loot')}</div>
     <div class="card" style="text-align:left"><h3>Graphics</h3>${segHtml('gfx')}<p class="dim" style="font-size:12px;margin:0">Low and Medium draw fewer pixels, so the game runs smoother and the phone stays cooler.</p></div>
+    <div class="card" style="text-align:left"><h3>You</h3>${segHtml('helm')}${inGame ? '<div class="acts"><button data-a="look">Change how you look</button></div>' : ''}</div>
     <div class="card" style="text-align:left"><h3>Save codes</h3>
       ${info ? `<p style="margin:0 0 6px">Your character: <b>${esc(info.name)}</b>, level ${info.lvl} ${CLASSES[info.cls]?.name || ''}.</p><div class="acts"><button data-a="copy">Copy save code</button></div><textarea id="codeOut" readonly class="hide" style="height:60px"></textarea>` : '<p class="dim" style="margin:0 0 6px">No character saved on this device yet.</p>'}
       <p style="margin:8px 0 4px">Load a save code:</p><textarea id="codeIn" placeholder="Paste a code starting STAR1." style="height:60px"></textarea><div class="acts"><button data-a="paste">📥 Paste</button><button data-a="load">Load</button></div><p class="dim" style="font-size:12px;margin:4px 0 0">Copy the code on one device, send it to yourself, then paste it here on the other. The game saves every few seconds.</p>
@@ -981,6 +995,7 @@ function renderSettings(box, inGame, back) {
     if (b.dataset.o) { setOpt(b.dataset.o, isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v); b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); return; }
     const a = b.dataset.a;
     if (a === 'back') back();
+    if (a === 'look') { closeSheet(); X.races.choose(false); return; }
     if (a === 'copy') { if (S.running) Game.save(); const code = await Game.makeCode(inGame ? null : true); const t = $('codeOut'); t.value = code; t.classList.remove('hide'); try { await navigator.clipboard.writeText(code); toast('Save code copied'); } catch (e) { t.select(); toast('Select and copy the code'); } }
     if (a === 'paste') { try { $('codeIn').value = await navigator.clipboard.readText(); } catch (e) { $('codeIn').focus(); toast('Long-press the box to paste'); } }
     if (a === 'load') { try { const sv = await Game.readCode($('codeIn').value); Game.loadSave(sv); closeSheet(); afterStart(); toast('Save loaded'); } catch (e) { toast("That code didn't work"); } }
@@ -1009,8 +1024,8 @@ export function showTitle(view = 'home') {
   const T = $('titleIn'), info = Game.saveInfo();
   const PATHS = { smuggler: ['Smuggler', 'The free worlds', 'You inherit a grounded freighter and a debt on the frontier moon of Dustfall.', '#ffb347'], justice: ['Justice', 'The Republic and the order', 'A first-year novice of the lamp-keepers, posted to a freezing fort on the edge of Republic space.', '#6ad8ff'], dark: ['Dark', 'The Empire and the Dusk Covenant', 'A conscript who survived the Winnowing. Now an initiate of the Covenant on the furnace world of Cinder, where the other initiates would like your bunk.', '#ff4a3a'] };
   const heroes = Object.keys(PATHS).map(p => [p, Game.saveInfoFor(p)]).filter(x => x[1]);
-  if (view === 'home') X.newPath = null;
-  const head = `<h1>Stars Beneath</h1><div class="sub">Build 12.1 · two thousand years after the Gravelord fell</div>`;
+  if (view === 'home') X.newPath = null; X.trial = null; $('title').classList.remove('make');
+  const head = `<h1>Stars Beneath</h1><div class="sub">Build 14.0 · two thousand years after the Gravelord fell</div>`;
   if (view === 'home') {
     T.innerHTML = `${head}<div class="tmenu">
       ${heroes.map(([p, i]) => `<button class="pri" data-a="cont" data-p="${p}">Continue<small>${esc(i.name)} · level ${i.lvl} ${CLASSES[i.cls]?.name || ''} · ${PATHS[p][0]}</small></button>`).join('')}
@@ -1039,30 +1054,32 @@ export function showTitle(view = 'home') {
   }
   if (view === 'set') { T.onclick = null; T.innerHTML = head; const box = document.createElement('div'); T.appendChild(box); renderSettings(box, false, () => showTitle('home')); return; }
   // a new character starts with one weapon, and the weapon makes the class
-  let pick = null, fcls = [];
+  let pick = null, fcls = [], race = 'human', look = X.races.randomLook(race); $('title').classList.add('make'); const show = () => { X.trial = { race, look, cls: pick || 'longwatch', n: (X.trial?.n || 0) + 1 }; }; show();
   const draw = () => {
-    T.innerHTML = `${head}<button data-a="back" style="margin:8px 0">← Back</button>
+    T.innerHTML = `<button data-a="back" style="margin:8px 0">← Back</button>
+      <div class="card" style="text-align:left"><h3>Who are you?</h3><div class="rcs">${X.races.RACE_KEYS.map(k => X.races.card(k, k === race)).join('')}</div>${X.races.about(race)}<div class="rks">${X.races.knobs(race, look)}</div></div>
       <div class="card" style="text-align:left"><h3>Name your captain</h3><input type="text" id="heroName" maxlength="14" placeholder="Hero name" value="${esc(T.dataset.name || pickName())}"></div>
       <div class="card" style="text-align:left"><h3>Choose your weapon</h3>
       ${FAMILIES.map(f => `<p style="margin:10px 0 4px;font:700 13px Orbitron;color:var(--acc)">${FAMILY_ICON[f]} ${X.famPl?.[f] || f + 's'}</p><div class="wpick">${CLASS_KEYS.filter(k => CLASSES[k].family === f && !(X.hiddenCls || []).includes(k)).map(k => { const c = CLASSES[k]; return `<div class="card ${pick === k ? 'on' : ''}" data-k="${k}" style="border-color:${c.color}"><span class="wi">${wIcon(k)}</span><div><b style="color:${c.color}">${weaponOf(k)}</b><small>${c.name} · ${c.role}</small><p>${esc(c.blurb)}</p></div></div>`; }).join('')}</div>`).join('')}</div>
       ${info ? `<p style="color:#ff8a6a;font-size:13px">Starting a new character replaces ${esc(info.name)} (level ${info.lvl}). Copy their save code in Settings first if you want to keep them.</p>` : ''}
-      <div style="position:sticky;bottom:0;padding:8px 0;background:linear-gradient(transparent,rgba(13,17,20,.95) 30%)"><button class="pri" data-a="go" style="width:100%;opacity:1" ${pick ? '' : 'disabled'}>${pick ? `${X.newPath === 'justice' ? 'Report to Fort Lastlight' : X.newPath === 'dark' ? 'Kneel at the Ember Citadel' : 'Wake up on Dustfall'} as a ${CLASSES[pick].name}` : 'Tap a weapon to choose it'}</button></div>`;
+      <div style="position:sticky;bottom:0;padding:8px 0;background:linear-gradient(transparent,rgba(13,17,20,.95) 30%)"><button class="pri" data-a="go" style="width:100%;opacity:1" ${pick ? '' : 'disabled'}>${pick ? `${X.newPath === 'justice' ? 'Report to Fort Lastlight' : X.newPath === 'dark' ? 'Kneel at the Ember Citadel' : 'Wake up on Dustfall'} as ${/^[AEIOU]/.test(CLASSES[pick].name) ? 'an' : 'a'} ${CLASSES[pick].name}` : 'Tap a weapon to choose it'}</button></div>`;
   };
   T.dataset.name = '';
   draw();
   T.onchange = ev => { const sel = ev.target.closest('select[data-f]'); if (sel) fcls[+sel.dataset.f] = sel.value; };
   T.onclick = ev => {
-    const card = ev.target.closest('.wpick .card'), a = ev.target.closest('button')?.dataset.a;
-    if (card) { T.dataset.name = $('heroName').value; const y = $('title').scrollTop; if (pick !== card.dataset.k) fcls = Game.defaultFriendCls(card.dataset.k); pick = card.dataset.k; draw(); $('title').scrollTop = y; return; }
+    const card = ev.target.closest('.wpick .card'), a = ev.target.closest('button')?.dataset.a, rb = ev.target.closest('[data-race],[data-turn]');
+    if (rb) { T.dataset.name = $('heroName').value; const y = $('titleIn').scrollTop; if (rb.dataset.race) { race = rb.dataset.race; look = X.races.randomLook(race); } else X.races.turn(race, look, rb.dataset.turn, +rb.dataset.by); show(); draw(); $('titleIn').scrollTop = y; return; }
+    if (card) { T.dataset.name = $('heroName').value; const y2 = $('titleIn').scrollTop; setTimeout(() => { show(); $('titleIn').scrollTop = y2; }, 0); const y = $('title').scrollTop; if (pick !== card.dataset.k) fcls = Game.defaultFriendCls(card.dataset.k); pick = card.dataset.k; draw(); $('title').scrollTop = y; return; }
     if (a === 'back') showTitle('path');
-    if (a === 'go' && pick) { const n = ($('heroName').value || 'Hero').trim().slice(0, 14) || 'Hero'; Game.newGame(pick, n, undefined, [], X.newPath || 'smuggler'); afterStart(); }
+    if (a === 'go' && pick) { const n = ($('heroName').value || 'Hero').trim().slice(0, 14) || 'Hero'; Game.newGame(pick, n, undefined, [], X.newPath || 'smuggler'); S.ext.race = race; S.ext.look = { ...look }; S.ext.raceSet = 1; S.hero.race = race; Game.refreshAcct(); S.hero.hp = S.hero.maxHp; Game.save(); afterStart(); }
   };
 }
 let replArmed = 0;
 function confirmReplace(info) { if (Date.now() - replArmed < 4000) return true; replArmed = Date.now(); toast(`Tap Paste again to replace ${info.name}`); return false; }
 function pickName() { return ['Kael', 'Wren', 'Corvane', 'Zadie', 'Taran', 'Merrow', 'Halcyon', 'Brisa'][(Math.random() * 8) | 0]; }
 function afterStart() {
-  $('title').classList.add('hide'); $('hud').classList.remove('hide');
+  $('title').classList.add('hide'); $('hud').classList.remove('hide'); X.trial = null; $('title').classList.remove('make');
   S.camYaw = Math.PI; S.camPitch = .36; S.camDist = 10.5; refreshKeys(true); zoneName = '';
   Game.save();
 }
@@ -1098,6 +1115,7 @@ export function init() {
   addEventListener('resize', () => { lastBarSig = ''; });
   addEventListener('wheel', e => { if (!sheetOpen()) S.camDist = clamp(S.camDist * (1 + Math.sign(e.deltaY) * .1), 3.5, 16); }, { passive: true });
   $('cycle').addEventListener('pointerup', e => { e.stopPropagation(); cycleTarget(); });
+  $('page').addEventListener('pointerup', e => { e.stopPropagation(); turnPage(); });
   $('sheetX').onclick = closeSheet;
   $('sheet').addEventListener('pointerdown', e => { if (e.target.id === 'sheet') closeSheet(); });
   $('bookBtn').onclick = () => openBook();

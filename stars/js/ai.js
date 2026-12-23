@@ -77,6 +77,7 @@ export function mobAI(m, dt) {
   if (m.fleeT > 0) { m.fleeT -= dt; const t = m.target; if (t) { const a = angTo(t, m); moveToward(m, m.x + Math.sin(a) * 5, m.z + Math.cos(a) * 5, dt, .1, .8); } return; }
   if (!m.engaged) {
     // idle: wander a little around home, look for anyone to attack
+    m.home ||= { x: m.x, z: m.z };
     if (!m.wander || m.wanderT < S.time) { m.wanderT = S.time + rnd(4, 12); m.wander = { x: m.home.x + rnd(-3, 3), z: m.home.z + rnd(-3, 3) }; }
     if (moveToward(m, m.wander.x, m.wander.z, dt, .4, .35)) { }
     if ((m.scanT = (m.scanT || 0) - dt) <= 0) {
@@ -138,12 +139,12 @@ export function mobAI(m, dt) {
 
 // the boss in the crypt: cleave, bile pools, raising the dead, and an enrage timer
 function bossAI(m, t, dt) {
-  const f = { abom: abomAI, queen: queenAI, bosun: bosunAI, admiral: admiralAI, leviathan: levAI }[m.mob] || (MOBS[m.mob]?.mechs ? mechAI : null);
+  const f = { abom: abomAI, queen: queenAI, bosun: bosunAI, admiral: admiralAI, leviathan: levAI }[m.mob] || (MOBS[m.mob]?.mechs || m.mechs2 ? mechAI : null);
   return f ? f(m, t, dt) : false;
 }
 // Build 5: dungeon bosses share a kit of telegraphed moves, picked per boss in MOBS[...].mechs
 function mechAI(m, t, dt) {
-  const D = MOBS[m.mob], has = k => D.mechs.includes(k);
+  const D = MOBS[m.mob], has = k => (D.mechs || []).includes(k) || !!m.mechs2?.includes(k);   // mechs2: what it has learned on the dungeon ladder
   const b = bstate(m, { cleave: rnd(6, 8), slam: rnd(9, 11), pool: rnd(7, 9), volley: 10, charge: 12, spawn: 14, heal: 16, fear: 15, web: 11, knock: 13 }); b.time += dt;
   if (has('enrage')) { enrageAt(m, b, 240); if (m.hp < m.maxHp * .3 && !b.said.rage) { b.said.rage = 1; Cb.buff(m, 'frenzy', 999, { pow: .5 }); floatText(m, 'FRENZY', '#ff3a1a', true); chat('sys', null, `${m.name} flies into a rage!`); } }
   if (!b.said.start) { b.said.start = 1; if (D.lines?.start) chat('say', m.name, D.lines.start); if (has('hounds')) addWave(m, 2, Math.max(1, m.lvl - 1), D.adds, [{ x: m.x + 3, z: m.z }, { x: m.x - 3, z: m.z }]); }
@@ -620,6 +621,7 @@ export function companionAI(e, dt) {
   }
   if (inFight) {
     e.sit = false;
+    if (X.brain14 && X.brain14(e, group, foes)) { stopMove(e, dt); return; }   // the abilities from level 24 on (abil14.js)
     // something is hitting me: go and stand by the tank so it can be taken off me (never run away from it)
     const tankP = group.find(p => isTank(p) && !p.dead && p !== e);
     const onMe = role !== 'tank' && tankP && foes.some(f => f.target === e && !cc(f) && dist(f, e) < 8);

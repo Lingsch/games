@@ -1,0 +1,20 @@
+// Stars Beneath: the ground. Five pictures to a world, seen from above: the open country, what lies over it in patches, tracks, laid
+// floors, and cliffs. For each: its colours, which way every part of it leans, how high it stands and what in it shines. They come in two
+// sizes, for phones and for everything else, and each is laid in as it arrives; until then that ground is a plain tint.
+import * as THREE from '../js/three.js';
+import { G, X } from './core.js';
+import { U } from './toon.js';
+const V = 1; let SZ = 0, A = null, B = null, phone = false, turn = 0; const pics = new Map();
+const mk = v => { const r = G.renderer, d = new Uint8Array(SZ * SZ * 4 * 5); new Uint32Array(d.buffer).fill(v); const t = new THREE.DataArrayTexture(d, SZ, SZ, 5); t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = Math.min(phone ? 4 : 8, r.capabilities.getMaxAnisotropy()); t.needsUpdate = true; r.initTexture(t); t.image = { data: null, width: SZ, height: SZ, depth: 5 }; return t; };
+function open() { if (A) return; phone = G.touch || (G.quality ?? 1) < 1; SZ = phone ? 512 : 1024; A = mk(0x80808080); B = mk(0xff008080); U.uG.value = A; U.uGn.value = B; U.uGq.value.set(1, phone ? 0 : 1, 0, 0); }
+const px = async url => { const b = await fetch(url).then(r => { if (!r.ok) throw Error(url + ' ' + r.status); return r.blob(); }), im = await createImageBitmap(b), c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0); im.close?.(); return g.getImageData(0, 0, c.width, c.height); };
+// a picture and its grey panels (lean across, lean along, height, and what shines) made into the two the shader reads
+const both = (a, n) => { const N = new Uint8Array(SZ * SZ * 4), C = new Uint8Array(a.data.buffer.slice(0)), w = n.width, d = n.data, four = w >= SZ * 4; for (let y = 0, q = 0; y < SZ; y++) for (let x = 0; x < SZ; x++, q += 4) { const o = y * w * 4; N[q] = d[o + x * 4]; N[q + 1] = d[o + (SZ + x) * 4]; C[q + 3] = d[o + (SZ * 2 + x) * 4]; N[q + 2] = four ? d[o + (SZ * 3 + x) * 4] : 0; N[q + 3] = 255; } return [C, N]; };
+function lay(tex, i, data) { const r = G.renderer, gl = r.getContext(), t = r.properties.get(tex).__webglTexture; r.state.bindTexture(gl.TEXTURE_2D_ARRAY, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, SZ, SZ, 1, gl.RGBA, gl.UNSIGNED_BYTE, data); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); r.state.unbindTexture(); }
+const pic = name => pics.get(name) || (pics.set(name, (async () => { const at = new URL(`./art/ground/${SZ}/${name}`, import.meta.url).href; const [a, n] = await Promise.all([px(`${at}.webp?v=${V}`), px(`${at}_n.webp?v=${V}`)]); return both(a, n); })()), pics.get(name));
+const SLOT = ['base', 'patch', 'track', 'floor', 'rock'], DEF = { base: ['ash', 5], patch: ['sand', 4], track: ['dirt', 4], floor: ['slabs', 4], rock: ['rock', 6] };
+// spec: { base: [picture, metres it covers, tint, how much of the land's own colour it takes, how much its bright parts shine], ... }
+export function setGround(spec = {}) { open(); const me = ++turn; const jobs = SLOT.map((k, i) => { const [n, m, tint, mix, e] = spec[k] || DEF[k]; U.uGs.value[i].set(1 / m, mix ?? (k === 'floor' ? .25 : k === 'track' ? .5 : .75), e ?? 0, 0); U.uGt.value[i].set(tint ?? '#ffffff');
+    return pic(n).then(([C, N]) => { if (me === turn) { lay(A, i, C); lay(B, i, N); } }).catch(e => { pics.delete(n); console.warn('ground:', n, e.message); }); });
+  while (pics.size > 9) { const k = pics.keys().next().value; if (SLOT.some(s => (spec[s] || DEF[s])[0] === k)) { const v = pics.get(k); pics.delete(k); pics.set(k, v); break; } pics.delete(k); } return Promise.all(jobs); }
+X.setGround = setGround;

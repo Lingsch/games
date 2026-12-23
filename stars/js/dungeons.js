@@ -4,8 +4,9 @@
 // the Choir Catacombs and the Mines under the Waste (8-10). Each has its own quest chain and 4-5 bosses.
 import * as THREE from './three.js';
 import { WH, TAU } from './core.js';
+import { prop, WALLS } from './sets.js';
 import { world, H, HN, hgt, addWall, valeHooks, mat4, meshWithOutline, mergeBuilt, campVisual, registerZone, zoneMarker, linkDoors, ruinWallGeo, pillarGeo } from './world.js';
-import { groundMesh } from './zones.js';
+import { groundMesh, mark } from './zones.js';
 import * as M from './models.js';
 import { build, P, T, Box, Cyl, Cone, Sph, Oct, Dod } from './models.js';
 import { worldGroup } from './render.js';
@@ -209,19 +210,21 @@ valeHooks.build = a => {
 
 // ---------- instanced dungeons: floor plans made of rooms and tunnels ----------
 export function buildInstance(seed, plan) {
-  const C = 2;                              // the floor grid, in world units
+  const C = 2, EX = plan.ext?.[0] ?? 90, EZ = plan.ext?.[1] ?? 100, EN = plan.ext?.[2] ?? 100;                              // the floor grid, in world units, and how far it reaches: sideways, north (towards -z) and south
+  // what the walls are made of (sets.js, WALLS). Rooms in ships and stations stand in the dark with nothing round them; caves keep their rock
+  const WS = plan.wall ? WALLS[plan.wall] : null, hollow = WS && !WS.rock;
   const inFloor = (x, z) => plan.rects.some(([x0, z0, x1, z1]) => x >= x0 && x <= x1 && z >= z0 && z <= z1);
   // heights: flat floor inside, a rock face rising outside
   for (let zi = 0; zi < HN; zi++) for (let xi = 0; xi < HN; xi++) {
     const x = xi - WH, z = zi - WH; let d = 99;
-    if (Math.abs(x) < 90 && Math.abs(z) < 100) for (const [x0, z0, x1, z1] of plan.rects) { const dx = Math.max(x0 - x, 0, x - x1), dz = Math.max(z0 - z, 0, z - z1); d = Math.min(d, Math.hypot(dx, dz)); }
-    H[zi * HN + xi] = d <= 0 ? 0 : Math.min(14, 2 + d * 3.5) + Math.sin(x * .7) * Math.cos(z * .6) * .8;
+    if (Math.abs(x) < EX && z > -EZ && z < EN) for (const [x0, z0, x1, z1] of plan.rects) { const dx = Math.max(x0 - x, 0, x - x1), dz = Math.max(z0 - z, 0, z - z1); d = Math.min(d, Math.hypot(dx, dz)); }
+    H[zi * HN + xi] = d <= (hollow ? 1.7 : 0) ? 0 : hollow ? -14 : Math.min(14, 2 + d * 3.5) + Math.sin(x * .7) * Math.cos(z * .6) * .8;
   }
   const floorC = new THREE.Color(plan.floor), rockC = new THREE.Color(plan.rock);
-  groundMesh((x, z) => { const h = hgt(x, z); return floorC.clone().lerp(rockC, smooth(h / 3)).multiplyScalar(.85 + ((Math.sin(x * 1.7) * Math.cos(z * 1.3)) + 1) * .08); });
+  groundMesh((x, z) => { const h = hgt(x, z); if (h > -.5 && h < .5) mark('f', 1); return (hollow && h < -.5 ? new THREE.Color('#05060a') : floorC.clone().lerp(rockC, smooth(h / 3))).multiplyScalar(.85 + ((Math.sin(x * 1.7) * Math.cos(z * 1.3)) + 1) * .08); });
   // walls along every floor edge, merged into long straight runs
   const segs = [];
-  const x0 = -90, z0 = -100, nx = 90, nz = 100;
+  const x0 = -EX, z0 = -EZ, nx = EX, nz = (EZ + EN) / 2;
   const fl = (i, j) => inFloor(x0 + i * C + C / 2, z0 + j * C + C / 2);
   for (let j = 0; j < nz; j++) { let run = null; for (let i = 0; i <= nx; i++) { const e = i < nx && fl(i, j) && !fl(i, j - 1); if (e && run === null) run = i; if (!e && run !== null) { segs.push([x0 + run * C, z0 + j * C, x0 + i * C, z0 + j * C]); run = null; } }
     run = null; for (let i = 0; i <= nx; i++) { const e = i < nx && fl(i, j) && !fl(i, j + 1); if (e && run === null) run = i; if (!e && run !== null) { segs.push([x0 + run * C, z0 + (j + 1) * C, x0 + i * C, z0 + (j + 1) * C]); run = null; } } }
@@ -230,9 +233,10 @@ export function buildInstance(seed, plan) {
   const items = [];
   for (const [ax, az, bx, bz] of segs) {
     addWall(ax, az, bx, bz, .5);
-    if (plan.walls) { const len = Math.hypot(bx - ax, bz - az), ry = Math.atan2(-(bz - az), bx - ax); items.push({ geo: ruinWallGeo(len + .4, 4.5), m: mat4((ax + bx) / 2, 0, (az + bz) / 2, ry) }); }
+    if (WS) { const L = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.round(L / 2)), ux = (bx - ax) / L, uz = (bz - az) / L, mx = (ax + bx) / 2, mz = (az + bz) / 2, inn = inFloor(mx - uz * .5, mz + ux * .5) ? 1 : -1, ry = Math.atan2(-uz * inn, ux * inn); for (let i = 0; i < n; i++) { const t = (i + .5) / n * L; items.push({ geo: prop(WS.art, plan.wallCol || WS.c, { sx: L / n / 2 * 1.01, lamp: 0 }), m: mat4(ax + ux * t, 0, az + uz * t, ry) }); } }
+    else if (plan.walls) { const len = Math.hypot(bx - ax, bz - az), ry = Math.atan2(-(bz - az), bx - ax); items.push({ geo: ruinWallGeo(len + .4, 4.5), m: mat4((ax + bx) / 2, 0, (az + bz) / 2, ry) }); }
   }
-  for (const [px, pz, geo, s] of plan.props || []) items.push({ geo: geo(), m: mat4(px, hgt(px, pz), pz, 0, s || 1) });
+  for (const [px, pz, geo, s, ry] of plan.props || []) items.push({ geo: geo(), m: mat4(px, hgt(px, pz), pz, ry || 0, s || 1) });
   if (items.length) meshWithOutline(mergeBuilt(items), .05);
   world.doors = plan.doors.map(([x, z]) => ({ x, z })); linkDoors();
   world.cave = { fog: plan.fog, light: plan.light };
