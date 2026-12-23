@@ -69,11 +69,11 @@ window.GAMES = [
   {
     title: "Smokestack",
     folder: "smokestack",
-    version: "v0.12.1",
-    updated: "November 2026",
+    version: "v1.0",
+    updated: "December 2026",
     kind: "Factory builder",
-    blurb: "A Factorio fan game. Mine by hand, then automate: belts and inserters, oil, trains, robots, nuclear power, the circuit network, and a rocket at the end. Same game as the 3DS build.",
-    facts: ["210 items", "196 technologies", "Phase 9: circuits"],
+    blurb: "A Factorio fan game, now complete. Climb out of a wrecked ship, mine by hand, then automate: belts and inserters, oil, trains, robots, nuclear power, circuits, aliens who hate the smoke, and a rocket at the end. All pictures and sounds are new. Same game as the 3DS and Windows builds.",
+    facts: ["202 recipes", "196 technologies", "From the crash to the rocket"],
     accent: "#ffbe46"
   }
 ];

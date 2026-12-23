@@ -12,15 +12,17 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <meta name="theme-color" content="#10141f">
 <style>
-/* Smokestack in the browser: the game's two 3DS screens, stacked, with touch controls laid out like the handheld.
-   Same pixels as the 3DS build: the C game runs as WebAssembly and draws both screens; this page only shows them. */
+/* Smokestack in the browser: the game's two screens, stacked, with touch controls laid out like the handheld. The C game runs as
+   WebAssembly and leaves a list of pictures to draw; this page draws it with WebGL 2 at the screen's full sharpness. */
 :root{color-scheme:dark;--bg:#10141f;--ink:#e9e4d6;--dim:#9a96a0;--acc:#ffbe46;--btn:#2a3142;--btn2:#394257;--line:#4a5470}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.35 system-ui,-apple-system,sans-serif;overflow:hidden;
   touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 #app{position:fixed;inset:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 #stage{position:relative;width:100%;height:100%}
-canvas{position:absolute;display:block;image-rendering:pixelated;image-rendering:crisp-edges;background:#000;box-shadow:0 0 0 1px #000,0 6px 24px #0008}
+#gl{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.scr{position:absolute;box-shadow:0 0 0 1px #000,0 6px 24px #0008;pointer-events:none}
+#bot{pointer-events:auto}
 .c{position:absolute;display:flex;align-items:center;justify-content:center;background:var(--btn);border:1px solid var(--line);color:var(--ink);
   font-weight:700;letter-spacing:.04em;box-shadow:inset 0 -3px 0 #0006}
 .c.on{background:var(--acc);color:#1a1408;box-shadow:inset 0 2px 0 #0004}
@@ -48,8 +50,9 @@ canvas{position:absolute;display:block;image-rendering:pixelated;image-rendering
 </head>
 <body>
 <div id="app"><div id="stage">
-  <canvas id="top" width="400" height="240"></canvas>
-  <canvas id="bot" width="320" height="240"></canvas>
+  <div id="top" class="scr"></div>
+  <canvas id="gl"></canvas>
+  <div id="bot" class="scr"></div>
   <div id="legend" class="hide"></div>
   <a id="back" href="../">‹ Games</a>
 </div></div>
@@ -57,7 +60,7 @@ canvas{position:absolute;display:block;image-rendering:pixelated;image-rendering
 <script src="../sync.js"></script>
 <script>
 "use strict";
-const VERSION = "0.12.1";
+const VERSION = "1.0";
 const $ = id => document.getElementById(id);
 const veil = $("veil"), msg = $("msg"), bar = document.querySelector("#bar i");
 function fail(text) { veil.classList.remove("hide"); document.querySelector("#bar").classList.add("hide"); msg.textContent = text; }
@@ -94,19 +97,17 @@ const env = {
   js_print: (p, n) => console.log(td.decode(new Uint8Array(mem.buffer, p, n))),
   js_file_saved: (np, dp, n) => DB.put(cstr(np), new Uint8Array(mem.buffer, dp, n).slice().buffer),
   js_file_removed: np => DB.del(cstr(np)),
-  js_now: () => Date.now() / 1000, js_now_ms: () => performance.now(),
+  js_now: () => Date.now() / 1000, js_tz: () => -new Date().getTimezoneOffset(), js_now_ms: () => performance.now(),
   js_exit: () => { running = false; fail("Thanks for playing. Reload the page to play again."); throw new Error("quit"); },
   js_sin: Math.sin, js_cos: Math.cos, js_tan: Math.tan, js_atan2: Math.atan2, js_atan: Math.atan, js_asin: Math.asin, js_acos: Math.acos,
+  js_gl_tex: (x, y, w, h, p) => GL.dyn(x, y, w, h, p),
   js_exp: Math.exp, js_log: Math.log, js_log10: Math.log10, js_log2: Math.log2, js_pow: Math.pow
 };
-async function fetchAssets() {     /* assets.bin.gz with a progress bar, then gunzip */
-  const r = await fetch("assets.bin.gz?v=" + VERSION); if (!r.ok) throw new Error("couldn't load the art (" + r.status + ")");
-  const total = +r.headers.get("content-length") || 8.7e6, rd = r.body.getReader(), parts = []; let got = 0;
-  for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; bar.style.width = Math.min(100, got * 100 / total) + "%"; }
-  const blob = new Blob(parts), head = new Uint8Array(await blob.slice(0, 2).arrayBuffer());
-  if (head[0] !== 0x1f || head[1] !== 0x8b) return new Uint8Array(await blob.arrayBuffer());     /* the server already unpacked it */
-  if (typeof DecompressionStream === "undefined") throw new Error("This browser is too old for Smokestack (Safari 16.4 or newer is needed).");
-  return new Uint8Array(await new Response(blob.stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
+async function fetchAssets() {     /* assets.bin with a progress bar (it is already compressed) */
+  const r = await fetch("assets.bin?v=" + VERSION); if (!r.ok) throw new Error("couldn't load the art (" + r.status + ")");
+  const total = +r.headers.get("content-length") || 6e6, rd = r.body.getReader(), parts = []; let got = 0;
+  for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; bar.style.width = Math.min(50, got * 50 / total) + "%"; }
+  return new Uint8Array(await new Blob(parts).arrayBuffer());
 }
 async function boot() {
   try { await DB.open(); } catch (e) { console.warn("no storage", e); }
@@ -120,26 +121,98 @@ async function boot() {
   ex = instance.exports; mem = ex.memory;
   const put = bytes => { const p = ex.web_alloc(bytes.length); new Uint8Array(mem.buffer, p, bytes.length).set(bytes); return p; };
   for (const [name, data] of files) ex.web_put_file(put(te.encode(name + "\0")), put(data), data.length);
-  ex.web_init(put(assets));
+  ex.web_assets(put(assets));
+  msg.textContent = "Unpacking the art…"; await new Promise(r => setTimeout(r));
+  const gl = GL.start(); if (gl) for (let i = 0, n = ex.web_pages(); i < n; i++) { GL.page(i); bar.style.width = 50 + 50 * (i + 1) / n + "%"; await new Promise(r => setTimeout(r)); }
+  if (gl) GL.ready();
+  ex.web_init(gl ? 1 : 0, 0); SND.wasm();
+  try { sessionStorage.removeItem("smokestack-starting"); } catch (e) {}
   veil.classList.add("hide"); running = true; layout(); requestAnimationFrame(loop);
   if (window.RodSync) RodSync.arm();
 }
 
-/* ---------- drawing: 60 game frames a second, whatever the screen's refresh rate */
-const ctxT = $("top").getContext("2d"), ctxB = $("bot").getContext("2d");
+/* ---------- drawing with WebGL 2: every picture is a quad; all of a frame's quads go to the GPU in one list */
+const VS = `#version 300 es
+precision highp float; precision highp int;
+layout(location=0) in vec4 a; layout(location=1) in vec4 b; layout(location=2) in vec4 c; layout(location=3) in vec3 d; layout(location=4) in vec4 t;
+uniform vec2 S; uniform float K;
+out vec2 vU, vM, vL; flat out vec2 vH; flat out ivec3 vK; flat out float vB; flat out vec4 vT;
+void main() {
+  vec2 q = vec2(gl_VertexID & 1, gl_VertexID >> 1), p; vL = vec2(0.); vH = vec2(9e9);
+  if (d.x == 0.) p = a.xy + q * a.zw;
+  else { vec2 h = a.zw * .5 + 1. / K, l = (q * 2. - 1.) * h; float s = sin(d.x), o = cos(d.x); p = a.xy + a.zw * .5 + vec2(l.x * o - l.y * s, l.x * s + l.y * o); vL = l * K; vH = a.zw * .5 * K; q = l / a.zw + .5; }
+  gl_Position = vec4(p / S * vec2(2., -2.) + vec2(-1., 1.), 0., 1.);
+  vU = b.xy + q * b.zw; vM = c.xy + q * c.zw; int kp = int(d.y + .5), mb = int(d.z + .5); vK = ivec3(kp >> 6, kp & 63, mb >> 8); vB = float(mb & 255) / 255.; vT = t;
+}`;
+const FS = `#version 300 es
+precision highp float; precision highp int; precision highp sampler2DArray;
+uniform sampler2DArray C, G; uniform vec3 D; in vec2 vU, vM, vL; flat in vec2 vH; flat in ivec3 vK; flat in float vB; flat in vec4 vT; out vec4 o;
+void main() {
+  float cv = clamp(vH.x - abs(vL.x) + .5, 0., 1.) * clamp(vH.y - abs(vL.y) + .5, 0., 1.);
+  vec4 x = vec4(0.); vec3 u = vec3(vU / 2048., float(vK.y)); vec4 col = texture(C, u, -.45); float sh = texture(G, u).r, m = texture(G, vec3(vM / 2048., float(vK.z))).r;
+  if (vK.x == 0) { o = vec4(vT.rgb, 1.) * vT.a * cv; return; }
+  if (vK.x == 2) { o = vec4(vT.rgb * vB, 1.) * sh * vT.a; return; }
+  if (vK.x >= 4) { vec2 w = vec2(vU.x, vU.y - D.x); x = vK.x == 4 ? texelFetch(C, ivec3(ivec2(floor(w)), int(D.z)), 0) : textureLod(C, vec3(w / D.y, D.z), 0.); } else x = vK.x == 3 ? col * m : col;      /* the maps and the night: D = where they sit */
+  x.rgb = mix(x.rgb, vT.rgb * x.a, vB); o = x * vT.a * cv;
+}`;
+const GL = { gl: null, half: false, lost: false,
+  start() {
+    const cv = $("gl"), gl = cv.getContext("webgl2", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "high-performance", preserveDrawingBuffer: false }); if (!gl) return null; this.gl = gl;
+    /* phones short of memory get the pictures at half size: after a start that never finished for that one time, after a second one or lost graphics memory for as long as this version lasts */
+    try { const L = localStorage, cut = !!sessionStorage.getItem("smokestack-starting"), o = (L.getItem("smokestack-art") || "").split(" "); let n = o[0] === VERSION ? +o[1] || 0 : 0; if (cut) L.setItem("smokestack-art", VERSION + " " + ++n); this.half = cut || n > 1; sessionStorage.setItem("smokestack-starting", "1"); } catch (e) {}
+    if (gl.getParameter(gl.MAX_TEXTURE_SIZE) < 2048) this.half = true;
+    const sh = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error("shader: " + gl.getShaderInfoLog(s)); return s; };
+    const p = this.prog = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error("shader: " + gl.getProgramInfoLog(p));
+    gl.useProgram(p); gl.uniform1i(gl.getUniformLocation(p, "C"), 0); gl.uniform1i(gl.getUniformLocation(p, "G"), 1); this.uS = gl.getUniformLocation(p, "S"); this.uK = gl.getUniformLocation(p, "K");
+    this.layers = ex.web_layers(); this.size = this.half ? 1024 : 2048; const lv = this.half ? 2 : 3;
+    /* the maps and the night are made while playing. They sit in the free lower part of the last page; with half-size pictures on a page of their own, still at full size */
+    this.dynAt = this.half ? [1024, 1024, this.layers] : [0, 2048, ex.web_dyn()]; gl.uniform3f(gl.getUniformLocation(p, "D"), ...this.dynAt);
+    const mk = (unit, n, fmt) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D_ARRAY, t); gl.texStorage3D(gl.TEXTURE_2D_ARRAY, lv, fmt, this.size, this.size, n); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D_ARRAY, k, v); return t; };
+    this.col = mk(0, this.layers + (this.half ? 1 : 0), gl.RGBA8); this.gray = mk(1, ex.web_pages() - this.layers, gl.R8); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    this.buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, this.buf); this.vao = gl.createVertexArray(); gl.bindVertexArray(this.vao);
+    [[4, gl.FLOAT, false, 0], [4, gl.FLOAT, false, 16], [4, gl.FLOAT, false, 32], [3, gl.FLOAT, false, 48], [4, gl.UNSIGNED_BYTE, true, 60]].forEach(([n, ty, nm, off], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, ty, nm, 64, off); gl.vertexAttribDivisor(i, 1); });
+    this.attr = off => [[4, gl.FLOAT, false, 0], [4, gl.FLOAT, false, 16], [4, gl.FLOAT, false, 32], [3, gl.FLOAT, false, 48], [4, gl.UNSIGNED_BYTE, true, 60]].forEach(([n, ty, nm, o], i) => gl.vertexAttribPointer(i, n, ty, nm, 64, off + o));
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.disable(gl.CULL_FACE);
+    cv.addEventListener("webglcontextlost", e => { e.preventDefault(); if (this.lost) return; this.lost = true; saveNow(); running = false; try { localStorage.setItem("smokestack-art", VERSION + " 2"); } catch (_) {} fail("The phone took the graphics memory back. Your game is saved."); const b = document.createElement("button"); b.textContent = "Start again"; b.onclick = () => location.reload(); veil.appendChild(b); });
+    return gl; },
+  page(i) { const gl = this.gl, g = i >= this.layers, s = this.size, p = ex.web_page(i, this.half ? 1 : 0); gl.activeTexture(gl.TEXTURE0 + (g ? 1 : 0));
+    gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, g ? i - this.layers : i, s, s, 1, g ? gl.RED : gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(mem.buffer, p, s * s * (g ? 1 : 4))); },
+  ready() { const gl = this.gl; for (const u of [0, 1]) { gl.activeTexture(gl.TEXTURE0 + u); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); } },
+  dyn(x, y, w, h, p) {      /* the maps and the night, made while playing */
+    const gl = this.gl; if (!gl || this.lost) return; gl.activeTexture(gl.TEXTURE0);
+    gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, x, y - this.dynAt[0], this.dynAt[2], w, h, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(mem.buffer, p, w * h * 4)); },
+  draw() {
+    const gl = this.gl, cv = $("gl"), R = view, dpr = R.dpr; if (this.lost) return; const nt = ex.web_count(0), nb = ex.web_count(1), p = ex.web_quads(); gl.bindBuffer(gl.ARRAY_BUFFER, this.buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Uint8Array(mem.buffer, p, (nt + nb) * 64), gl.STREAM_DRAW);
+    gl.disable(gl.SCISSOR_TEST); gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(.0627, .0784, .1216, 1); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.SCISSOR_TEST);
+    for (const [r, w, off, n] of [[R.top, 400, 0, nt], [R.bot, 320, nt, nb]]) { if (!n) continue; const x = Math.round(r[0] * dpr), y = Math.round(r[1] * dpr), W = Math.round(r[2] * dpr), H = Math.round(r[3] * dpr), Y = cv.height - y - H;
+      gl.viewport(x, Y, W, H); gl.scissor(x, Y, W, H); gl.uniform2f(this.uS, w, 240); gl.uniform1f(this.uK, W / w); this.attr(off * 64); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n); } }
+};
+const view = { top: [0, 0, 1, 1], bot: [0, 0, 1, 1], dpr: 1 };
+/* without WebGL 2: the game's own software renderer, scaled to fit */
+const SOFT = { t: null, b: null, draw() { const cv = $("gl"), c = this.c || (this.c = cv.getContext("2d")), R = view, S = 2;
+    const one = (k, p, w, r) => { const o = this[k] || (this[k] = Object.assign(document.createElement("canvas"), { width: w * S, height: 240 * S })); o.getContext("2d").putImageData(new ImageData(new Uint8ClampedArray(mem.buffer, p, w * S * 240 * S * 4), w * S, 240 * S), 0, 0); c.drawImage(o, r[0] * R.dpr, r[1] * R.dpr, r[2] * R.dpr, r[3] * R.dpr); };
+    c.fillStyle = "#10141f"; c.fillRect(0, 0, cv.width, cv.height); one("t", ex.web_top(), 400, R.top); one("b", ex.web_bot(), 320, R.bot); } };
+
+/* ---------- sound: the game mixes it; short pieces are queued a moment ahead. Browsers only allow sound after a tap or a key */
+const SND = { ctx: null, next: 0, rate: 0,
+  wasm() { this.loaded = true; if (this.ctx) this.begin(); },
+  unlock() { if (!this.ctx) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return; try { this.ctx = new A({ latencyHint: "interactive" }); } catch (e) { return; } if (this.loaded) this.begin(); } if (this.ctx.state !== "running") this.ctx.resume().catch(() => {}); },
+  begin() { if (this.rate) return; this.rate = this.ctx.sampleRate; ex.web_sound(this.rate); },
+  pump() { const c = this.ctx; if (!c || !this.rate || c.state !== "running") return; const now = c.currentTime; if (this.next < now + .01) this.next = now + .05; let n = 0;
+    while (this.next < now + .11 && n++ < 6) { const N = 1024, p = ex.web_audio(N), s = new Int16Array(mem.buffer, p, N * 2), b = c.createBuffer(2, N, this.rate), L = b.getChannelData(0), R = b.getChannelData(1); for (let i = 0; i < N; i++) { L[i] = s[i * 2] / 32768; R[i] = s[i * 2 + 1] / 32768; } const q = c.createBufferSource(); q.buffer = b; q.connect(c.destination); q.start(this.next); this.next += N / this.rate; } }
+};
+for (const e of ["pointerdown", "pointerup", "touchend", "keydown"]) addEventListener(e, () => SND.unlock(), { capture: true, passive: true });
+
+/* ---------- 60 game steps a second, whatever the screen's refresh rate; only the last step of a frame is drawn */
 let last = 0, acc = 0;
 function loop(t) {
   if (!running) return;
   requestAnimationFrame(loop);
-  if (!last) last = t; acc += Math.min(100, t - last); last = t;
-  let steps = 0;
-  try { while (acc >= 1000 / 60 && steps < 2) { ex.web_frame(); acc -= 1000 / 60; steps++; } }
-  catch (e) { if (running) { running = false; fail("The game stopped: " + e.message); } return; }
-  if (acc > 1000 / 30) acc = 0;
-  if (steps) {
-    ctxT.putImageData(new ImageData(new Uint8ClampedArray(mem.buffer, ex.web_top(), 400 * 240 * 4), 400, 240), 0, 0);
-    ctxB.putImageData(new ImageData(new Uint8ClampedArray(mem.buffer, ex.web_bot(), 320 * 240 * 4), 320, 240), 0, 0);
-  }
+  if (!last) last = t; acc += Math.min(100, t - last); last = t; const D = 1000 / 60;
+  let steps = Math.min(3, Math.floor((acc + 1) / D)); if (!steps) return; acc -= steps * D; if (acc > D * 2 || acc < -D) acc = 0;
+  try { while (steps--) ex.web_frame(steps ? 0 : 1); if (GL.gl) GL.draw(); else SOFT.draw(); SND.pump(); }
+  catch (e) { if (running) { running = false; fail("The game stopped: " + e.message); } }
 }
 const saveNow = () => { if (running && ex) try { ex.web_save_now(); } catch (e) {} };
 document.addEventListener("visibilitychange", () => { if (document.hidden) saveNow(); else last = 0; });
@@ -192,6 +265,8 @@ function layout() {
     placeStick(lx, 46, u); placeDpad(lx + u * 0.08, 52 + u, u * 0.84); placeABXY(rx, 46, u);
     place(btns.SELECT, lx, H - 34, Math.min(u, 90), 28); place(btns.START, rx + u - Math.min(u, 90), H - 34, Math.min(u, 90), 28);
   }
+  const cv = $("gl"), dpr = view.dpr = Math.min(3, window.devicePixelRatio || 1); if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  view.top = [tx, ty, 400 * st, 240 * st]; view.bot = [bx, by, 320 * sb, 240 * sb];
   Object.assign(T.style, { left: tx + "px", top: ty + "px", width: 400 * st + "px", height: 240 * st + "px" });
   Object.assign(B.style, { left: bx + "px", top: by + "px", width: 320 * sb + "px", height: 240 * sb + "px" });
   /* the way back to the shelf: under the controls on a phone, top left on a computer */
@@ -254,6 +329,7 @@ const KB = { KeyK: "A", KeyJ: "B", KeyI: "X", KeyU: "Y", KeyQ: "L", KeyE: "R", D
 const wasd = { KeyW: 0, KeyA: 0, KeyS: 0, KeyD: 0 };
 const sendWasd = () => ex && ex.web_pad((wasd.KeyD - wasd.KeyA) * 128, (wasd.KeyW - wasd.KeyS) * 128);
 addEventListener("keydown", e => { if (e.metaKey || e.ctrlKey) return;
+  if (ex && running && ex.web_typing()) { const c = e.key === "Backspace" ? 8 : e.key === "Enter" ? 13 : e.key === "Escape" ? 27 : e.key.length === 1 ? e.key.charCodeAt(0) : 0; if (c && c < 127) ex.web_type(c); e.preventDefault(); return; }
   if (e.code in wasd) { wasd[e.code] = 1; sendWasd(); e.preventDefault(); return; }
   const k = KB[e.code]; if (!k) return; e.preventDefault(); if (!e.repeat) press(k, true); });
 addEventListener("keyup", e => { if (e.code in wasd) { wasd[e.code] = 0; sendWasd(); return; } const k = KB[e.code]; if (k) press(k, false); });
