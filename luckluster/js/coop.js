@@ -17,7 +17,7 @@ export function imReady() { if (!NET.go) return; NET.mine = true; send({ k: 'rea
 export function stay(busy) { const was = !!NET.go; NET.go = null; NET.mine = NET.theirs = false; if (NET.on && was) send({ k: 'stop', busy: busy ? 1 : 0 }); }
 // the host says when, so that somebody who thinks better of it at the last moment does not leave the other standing out there
 function maybe() { if (!NET.host || !NET.mine || !NET.theirs || !NET.go) return; send({ k: 'begin' }); begin(); }
-function begin() { const g = NET.go; NET.go = null; nid = 0; Object.assign(NET.f, { seen: 0, hp: 1, out: 0, quiet: 0, burn: null, cast: null, cycR: 0, wardR: 0, skinR: 0, cds: {}, atk: {}, hH: [] }); HK.on = 1; HK.host = NET.host ? 1 : 0; HK.f = NET.f; HK.out = []; HK.room = -1; HK.wave = 0; HK.tick = tick; tS = tM = 0; hold = null; heard = performance.now(); ui.start(g); }
+function begin() { if (!NET.f) return; const g = NET.go; NET.go = null; nid = 0; Object.assign(NET.f, { seen: 0, hp: 1, out: 0, quiet: 0, burn: null, cast: null, cycR: 0, wardR: 0, skinR: 0, cds: {}, atk: {}, hH: [] }); HK.on = 1; HK.host = NET.host ? 1 : 0; HK.f = NET.f; HK.out = []; HK.room = -1; HK.wave = 0; HK.tick = tick; tS = tM = 0; hold = null; heard = performance.now(); ui.start(g); }
 export function alone(say) { const was = HK.on; HK.on = 0; HK.f = null; HK.tick = null; HK.out = []; if (was && G.on && S.run) { delete S.run.coop; for (const e of G.foes) { e.act = null; e.wind = null; e.cd = 1; e.charge = e.dive = e.breath = null; if (e.sink) { e.sink = 0; e.hidden = 0; } } if (G.active) { G.active.budget = 0; G.active.waveT = 0; G.active.bossT = 0; } G.horde = null; if (say) toast(say); } }
 // ---- every frame
 function tick(dt) { const P = G.P, f = HK.f; if (!P || !f) return;

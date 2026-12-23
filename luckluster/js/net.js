@@ -1,7 +1,7 @@
 // Two wizards on one expedition. Whoever opened the gate runs the foes; each wizard is run on their own machine, with their own loot, their own fee and their own death.
 // The two machines find each other through a free meeting service (a five-letter code), or, if that will not answer, by sending each other a letter. After that they talk directly.
 import { S, wearing } from './state.js';
-export const VER = 62;
+export const VER = 63;
 export const NET = { on: false, host: false, state: 'off', code: '', f: null, say: '', pend: [], run: null };
 let pc = null, ch = null, ws = null, hb = 0, onMsg = () => {}, onState = () => {};
 export const listen = (m, s) => { onMsg = m; onState = s; };
@@ -10,8 +10,18 @@ const Q = new URLSearchParams(location.search), BROKER = Q.get('broker') || 'wss
   { urls: ['turn:eu-0.turn.peerjs.com:3478', 'turn:us-0.turn.peerjs.com:3478'], username: 'peerjs', credential: 'peerjsp' }];   // the last line is the meeting service's own public relay, for two networks (two phones on mobile data, say) that cannot reach each other directly
 const ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ', word = n => Array.from({ length: n }, () => ABC[(Math.random() * ABC.length) | 0]).join('');
 export const send = m => { if (ch && ch.readyState === 'open') { try { ch.send(JSON.stringify(m)); return true; } catch (e) { return false; } } return false; };
-function wire(c) { ch = c; c.onopen = () => { closeWs(); NET.on = true; send({ k: 'hi', v: VER, name: S.char.name, look: wearing(), lvl: S.char.level }); set('met'); }; c.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch (x) { return; } if (m.k === 'hi') { if (m.v !== VER) { bye(); return set('off', 'Your friend is on a different build. Both of you should reload the page.'); } NET.f = { remote: 1, name: String(m.name || 'A friend').slice(0, 24), look: m.look && typeof m.look === 'object' ? m.look : {}, lvl: +m.lvl || 1, x: 0, z: 0, hp: 1, mv: 0, face: 0, inv: 0, slow: 0, fl: 0, mana: 0, cds: {}, atk: {}, hH: [], skin: 0, rage: 0 }; } onMsg(m); }; c.onclose = () => gone(); }
-function peer() { pc = new RTCPeerConnection({ iceServers: ICE }); pc.onconnectionstatechange = () => { if (!pc || pc.connectionState !== 'failed') return; if (NET.on) return gone();
+// The two introduce themselves, and go on doing so until each knows the other has heard. Nothing else counts before that.
+const sayHi = () => send({ k: 'hi', v: VER, name: S.char.name, look: wearing(), lvl: S.char.level, got: NET.f ? 1 : 0 });
+function wire(c) { ch = c; let t = 0, known = 0;
+  c.onopen = () => { closeWs(); sayHi(); t = setInterval(() => { if (ch !== c || c.readyState !== 'open' || (NET.f && known)) return clearInterval(t); sayHi(); }, 600); };
+  c.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch (x) { return; } if (ch !== c) return;
+    if (m.k !== 'hi') { if (NET.on) onMsg(m); return; }
+    if (m.v !== VER) { bye(); return set('off', 'Your friend is on a different build. Both of you should reload the page.'); } if (m.got) known = 1;
+    if (NET.f) { if (!m.got) sayHi(); return; }
+    NET.f = { remote: 1, name: String(m.name || 'A friend').slice(0, 24), look: m.look && typeof m.look === 'object' ? m.look : {}, lvl: +m.lvl || 1, x: 0, z: 0, hp: 1, mv: 0, face: 0, inv: 0, slow: 0, fl: 0, mana: 0, cds: {}, atk: {}, hH: [], skin: 0, rage: 0 };
+    NET.on = true; sayHi(); set('met'); onMsg(m); };
+  c.onclose = () => { if (ch === c) gone(); }; }
+function peer() { NET.f = null; pc = new RTCPeerConnection({ iceServers: ICE }); pc.onconnectionstatechange = () => { if (!pc || pc.connectionState !== 'failed') return; if (NET.on) return gone();
     if (NET.state === 'letter' || NET.state === 'replied') return;   // by letter, the first tries run out long before the reply has been pasted; the line comes alive again when it is
     close(); set('off', 'The two of you could not be joined up. One of the networks will not allow it. Try with both of you on Wi-Fi.'); }; return pc; }
 function gone() { if (!NET.on && NET.state === 'off') return; const was = NET.on; close(); onMsg({ k: 'gone', was }); }
