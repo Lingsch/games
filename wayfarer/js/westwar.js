@@ -121,7 +121,7 @@ X.craneTalk = () => { if (st('west11') !== 10) return true; const k = say('Baron
     join: () => { close(); S.world.craneEnd = 'joined'; setFlag('heardHum'); set('west11', 100); set('west12', 10); X.toast?.('You listen. The hum fills you, patient and enormous. Crane smiles, and steps aside.', 'warn'); } });
   open(k, { name: 'crane' }); return true; };
 on('kill', e => {
-  if (e.mk === 'cranelistener' && st('west11') === 10) { S.world.craneEnd = S.world.craneEnd || 'fought'; set('west11', 100); set('west12', 10); give('x_cranering'); X.toast?.('Crane falls. The coral around him dims.', 'quest'); }
+  if (e.mk === 'cranelistener' && !e.warLord && st('west11') === 10) { S.world.craneEnd = S.world.craneEnd || 'fought'; set('west11', 100); set('west12', 10); give('x_cranering'); X.toast?.('Crane falls. The coral around him dims.', 'quest'); }
   if (e.mk === 'countingengine' && st('west12') === 10) { set('west12', 20); X.toast?.('The Counting Engine breaks open. Its heart is still humming.', 'quest'); }
 });
 X.engineHeart = () => {

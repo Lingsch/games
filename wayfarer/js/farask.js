@@ -19,7 +19,7 @@ const HALF = { small: 70, middling: 95, big: 125, vast: 160 };
 function whoOf(c, i) { const L = c.far; if (i < 0) return { i, name: `${L.ruler.title} ${L.ruler.name}`, trade: 'ruler' }; if (i >= 1000) return X.cityWho(L, i); const f = L.folkNames[i] || L.folkNames[0]; return { i, name: f.name, trade: f.trade, village: i >= 5 }; }
 function stOf(c) { const L = c.far, s = S.world.far?.lands?.[c.id] || {}; let rav = null; try { rav = stateOf(L); } catch (e) { rav = null; } if (!['afraid', 'battle', 'ruined'].includes(rav)) rav = null;
   // Build 12.1: how much this land likes you, and your name, for who lies to you (liewords.js)
-  const like = Math.round(50 + (s.done ? 25 : 0) + (s.bossDead ? 5 : 0) + ((R.at?.('per') ?? 40) - 40) * .25 - Math.min(40, (S.bounty || 0) / 25));
+  const like = Math.round(50 + (s.done ? 25 : 0) + (s.bossDead ? 5 : 0) + Math.max(-20, Math.min(24, s.good || 0)) + ((R.at?.('per') ?? 40) - 40) * .25 - Math.min(40, (S.bounty || 0) / 25));
   return { done: !!s.done, cleared: !!s.bossDead, seen: !!s.deepSeen, rav, questAt: s.ph === 1 ? X.farQuestAt?.(c) : null, home: (L.homes || []).find(h => h.type === 'village')?.i,
     like, bounty: S.bounty || 0, murders: S.stats?.murders || 0, day: dayOf(), speech: R.sk('speech') || 5, per: R.at?.('per') ?? 40 }; }
 const listOf = c => placesOf(c.far, c.far.homes || [], sizeOf());

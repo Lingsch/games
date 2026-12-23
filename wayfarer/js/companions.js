@@ -50,6 +50,7 @@ const PAIRS = { 'bryn|moth': [['bryn', 'You have quick hands.'], ['moth', 'You h
   'qtam|ysa': [['ysa', 'Do you ever talk?'], ['qtam', '...Yes.']], 'brakka|uln': [['brakka', 'You hold your bow like a townling, Uln.'], ['uln', 'And you hold a grudge like a Varr, Hunt-Second. We are both very good at things.']],
   'wick|ysa': [['wick', 'Is your crow allowed in graveyards?'], ['ysa', 'He is not allowed anywhere. He goes anyway.']], 'moth|qtam': [['moth', 'You are Sallow too.'], ['qtam', 'Yes. Walk tall, little sister. They are going to look anyway.']] };
 const gone = () => (S.world.compGone || (S.world.compGone = {}));
+X.isCompanion = e => !!e && (!!e.follower || F().includes(e.key));
 
 // ---------- joining ----------
 X.compOk = n => { const c = COMP[n.id]; return !!c && !!c.join && !gone()[n.id] && c.join(n); };

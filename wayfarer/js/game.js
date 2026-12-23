@@ -83,6 +83,8 @@ X.folkLoaded = () => { if (!G.player) return; X.regear?.(); for (const e of G.en
 const shownGear = () => { const g = R.gearOf(eqNow()); if (G.creatorBare || (S.opts.ownClothes && S.look?.wear)) for (const k of ['head', 'chest', 'legs', 'feet', 'hands', 'back']) delete g[k]; if (G.creatorBare) delete g.weapon, delete g.shield, delete g.offhand; const own = (S.look?.wear || '').split(' '); for (const k in S.eq) if (own.includes(S.eq[k])) delete g[k]; return g; };      // the clothes you started in keep the colours you chose
 X.regear = () => { const p = G.player; if (!p) return; const old = p.model, m = buildHuman(playerLook(), shownGear()), par = old.root.parent; sheathe(m); m.root.position.copy(old.root.position); m.root.rotation.y = old.root.rotation.y; if (par) { par.add(m.root); par.remove(old.root); } if (G.maker) { m.pose = old.pose; for (const k in m.B) if (old.B[k]) m.B[k].quaternion.copy(old.B[k].quaternion); m.body.position.copy(old.body.position); if (m.folk && old.folk) for (const k of ['f', 't', 'look', 't0']) m.folk[k] = old.folk[k]; }      // in the maker of faces the figure goes on standing as it stood
   disposeModel(old); p.model = m; p.h = m.height; };
+// somebody else's clothes, changed as they stand (perkwork.js)
+X.reclothe = (e, gear) => { const m = e.model; if (!m || m.kind !== 'human' || !m.Lk || e === G.player) return false; const n = buildHuman(m.Lk, gear), par = m.root.parent; n.root.position.copy(m.root.position); n.root.rotation.copy(m.root.rotation); n.root.scale.copy(m.root.scale); if (par) { par.add(n.root); par.remove(m.root); } disposeModel(m); e.model = n; e.h = n.height; return true; };
 export function startGame() {
   for (const e of G.ents.slice()) removeEnt(e); if (G.cell) G.scene.remove(G.cell.group); G.cell = null; G.ents.length = 0;
   const model = buildHuman(playerLook(), shownGear()), p = G.player = { id: 'pc', t: 'pc', name: S.name, team: 'pc', x: S.pos.x, y: 0, z: S.pos.z, yaw: S.pos.yaw || 0, hp: S.hp, mp: S.mp, st: S.st, fx: S.fx || [], r: .36, h: model.height, model, an: { speed: 0 }, vx: 0, vy: 0, vz: 0, grounded: true, cd: 0, hurt: 0, ai: null };
@@ -98,7 +100,8 @@ export function startGame() {
 function resolvePlace(c, n, pl) {
   let x = pl.x, z = pl.z, yaw = pl.yaw, act = pl.act, sleep = false;
   if (pl.patrol) { x = pl.patrol[0][0]; z = pl.patrol[0][1]; }
-  if (pl.spot === 'bed') { const beds = c.beds || []; let b = beds.find(q => q.owner === n.id); if (!b && beds.length) b = beds[strSeed(n.id) % beds.length]; if (b) { x = b.x; z = b.z; yaw = b.ry; sleep = true; act = null; } else { const s = c.spots.bar || c.spots.in; x = s.x + 1; z = s.z; } }
+  if (pl.spot === 'bed') { const beds = c.beds || [], bo = c.bedOf || (c.bedOf = {}); if (bo[n.id] === undefined) { let i = beds.findIndex(q => q.owner === n.id); if (i < 0 && beds.length) { const used = new Set(Object.values(bo)); beds.forEach((q, k) => { if (q.owner && NPCS[q.owner] && npcAlive(q.owner) && NPCS[q.owner].home === n.home) used.add(k); }); i = strSeed(n.id) % beds.length; for (let k = 0; k < beds.length && used.has(i); k++) i = (i + 1) % beds.length; if (used.has(i)) i = -1; } bo[n.id] = i; }      // a bed each, and a chair for whoever is left over
+    const b = beds[bo[n.id]]; if (!b && (c.seats || []).length) return resolvePlace(c, n, { ...pl, spot: 'seat' }); if (b) { x = b.x; z = b.z; yaw = b.ry; sleep = true; act = null; } else { const s = c.spots.bar || c.spots.in; x = s.x + 1; z = s.z; } }
   else if (pl.spot === 'seat') { const ss = c.seats || [], so = c.seatOf || (c.seatOf = {}); if (so[n.id] === undefined) { let i = ss.length ? strSeed(n.id) % ss.length : -1; const used = new Set(Object.values(so)); for (let k = 0; k < ss.length && used.has(i); k++) i = (i + 1) % ss.length; so[n.id] = used.has(i) ? -1 : i; }
     const s = ss[so[n.id]]; if (s) { x = s.x; z = s.z; act = 'sit'; yaw = so[n.id] % 2 ? -Math.PI / 2 : Math.PI / 2; } else { const q = c.spots.bar || c.spots.in; x = q.x + 1.3 + (strSeed(n.id) % 3) * .9; z = q.z + (c.spots.bar ? 1.6 : -2.2) - (strSeed(n.id) % 2) * .7; act = null; yaw = strSeed(n.id) % 6; } }
   else if (pl.spot) { const s = c.spots[pl.spot] || c.spots.in; x = s.x; z = s.z; if (yaw === undefined) yaw = 0; }
@@ -112,7 +115,7 @@ function populate(c) {
   FL().forEach((k, i) => { if (!npcAlive(k) || !NPCS[k]) return; const p = G.player, q = { x: p.x - Math.sin(p.yaw) * 1.4 + (i ? -.6 : .6), z: p.z - Math.cos(p.yaw) * 1.4 - (i > 1 ? .9 : 0) }; c.col.resolve(q, .5); asFollower(spawnNPC(k, q)); });
   (c.mobs || []).forEach((m, i) => { const k = `${c.id}_m${i}`, d = S.world.dead[k]; if (d && dayOf() - d < 5) return; const e = spawnMob(m.mob, m.x, m.z, { r: 3, dkey: k, seed: i }); if (m.sing) e.work = 'sing'; });
 }
-function doorOf(c, n, pl) { if (!c.outdoor) return c.spots.in; const k = pl && !pl.gone && pl.cell?.startsWith('in_') ? pl.cell.slice(3) : n.home; return BUILDINGS[k]?.door || null; }
+function doorOf(c, n, pl) { if (!c.outdoor) return c.spots.in; if (c.id !== 'vale') return null; const k = pl && !pl.gone && pl.cell?.startsWith('in_') ? pl.cell.slice(3) : n.home; return BUILDINGS[k]?.door || null; }
 function updateSchedules() {
   const c = G.cell, h = hourOf(), p = G.player;
   for (const id in NPCS) { const n = NPCS[id]; if (!npcAlive(id) || FL().includes(id)) continue; const pl = whereIs(n, h), here = !pl.gone && pl.cell === c.id, e = G.ents.find(q => q.key === id);
@@ -160,7 +163,7 @@ function updatePlayer(dt) {
   const a = G.camYaw, dx = -Math.sin(a) * my + Math.cos(a) * mx, dz = -Math.cos(a) * my - Math.sin(a) * mx, enc = R.carried() > R.carryMax(), ath = R.sk('athletics');
   if (I.sneakTap && !p.swim && !p.ride) { p.sneak = !p.sneak; X.sfx?.('ui'); } if (p.swim || p.ride) p.sneak = false; if (I.sneakTap && p.swim) p.dive = !p.dive; if (!p.swim) p.dive = false;      // Build 15.0: sneak while swimming dives
   const sprint = !p.ride && I.sprint && mag > .5 && p.st > 1 && !enc && !p.sneak && !p.blocking && !p.act && !p.aim && p.grounded;
-  let spd = p.swim ? (2.3 + R.sk('swim') * .025) * (R.hasPerk('swim', 1) ? 1.5 : 1) : p.sneak ? 1.9 + R.sk('sneak') * .014 : sprint ? 6.9 + ath * .022 : 4.5 + ath * .012;
+  let spd = p.swim ? (2.3 + R.sk('swim') * .025) * (R.hasPerk('swim', 1) ? 1.5 : 1) * (R.hasPerk('athletics', 2) ? 1.33 : 1) : p.sneak ? 1.9 + R.sk('sneak') * .014 : sprint ? 6.9 + ath * .022 : 4.5 + ath * .012;
   spd *= Math.max(.3, mag) * (p.swim ? 1 : 1 + (R.at('spd') - 40) * .004) * (X.moveK?.(p) ?? 1); if (p.blocking) spd *= .5; if (p.act?.slow) spd *= p.act.slow; if (p.aim > 0) spd *= .45; if (enc) spd = Math.min(spd, 1.3); spd *= (1 - Math.min(.8, R.fxSum(p.fx, 'slow') / 100)) * (1 + R.fxP('swift') / 100) * (S.cheat?.fast ? 3 : 1);
   if (p.barrel) spd = Math.min(spd, 1.7);      // a barrel shuffles
   if (p.ride) spd = (I.sprint && mag > .5 ? (p.ride.def?.gallop || 10.4) : (p.ride.def?.trot || 6)) * Math.max(.3, mag) * (X.rideK?.() ?? 1);      // his legs, not yours: your load and your wind do not come into it
@@ -262,7 +265,7 @@ X.movedGoods = o => {
   bark(e,'Put that back!');
 };
 export function commit(type, val = 0, victim, except, goods) {
-  const p = G.player, W = []; for (const e of G.ents) if (e.t === 'npc' && !e.dead && e.law && !e.asleep && e !== except && (e === victim || C.perceives(e, p))) W.push(e);
+  const p = G.player, W = []; for (const e of G.ents) if (e.t === 'npc' && !e.dead && e.law && !e.asleep && !e.sagaHelp && e !== except && (e === victim || C.perceives(e, p))) W.push(e);
   // Record only first-hand recognition. Other witnesses still use normal law.
   if (type==='theft' && goods?.item && goods.owner) {
     const owner=W.find(w=>w.key===goods.owner && !w.gone);
@@ -537,7 +540,7 @@ function leaveBoat() {
 function boatStep(dt, dx, dz, mag) {
   const p = G.player, c = G.cell, b = S.world.boat; if (!b || !c.boat) { p.boat = false; return; }
   const off = mag > .1 ? angDiff(b.yaw, Math.atan2(dx, dz)) : 0; b.yaw += off * Math.min(1, dt * 1.7) * (X.helmK?.() ?? 1); if (mag > .1) R.gain('boat', dt * .25);
-  const fx = Math.sin(b.yaw), fz = Math.cos(b.yaw), top = mag > .1 ? mag * 5.6 * (c.boat.speed || (S.world.flags.newSail ? 1.15 : 1)) * (1 + .3 * Math.cos(angDiff(b.yaw, WIND.yaw))) * Math.max(.2, Math.cos(off)) * (X.sailK?.() ?? 1) : 0; let v = G.boatV || 0; v = damp(v, top, top > v ? 1.3 : .8, dt);
+  const fx = Math.sin(b.yaw), fz = Math.cos(b.yaw), top = mag > .1 ? mag * 5.6 * (c.boat.speed || (S.world.flags.newSail ? 1.15 : 1)) * (1 + .3 * (k => k < 0 && R.hasPerk('boat', 3) ? k * .15 : k)(Math.cos(angDiff(b.yaw, WIND.yaw)))) * Math.max(.2, Math.cos(off)) * (X.sailK?.() ?? 1) : 0; let v = G.boatV || 0; v = damp(v, top, top > v ? 1.3 : .8, dt);
   const nx = b.x + fx * v * dt, nz = b.z + fz * v * dt;
   if (boatFits(c, nx, nz) && boatFits(c, nx + fx * 1.6, nz + fz * 1.6)) { b.x = nx; b.z = nz; } else { if (v > 2) { X.sfx?.('land'); G.shake = Math.max(G.shake || 0, .35); } v = 0; }      // aground: a bump and a stop
   G.boatV = v; if (v > 1.6 && Math.random() < dt * v * 1.2) V.splash(b.x - fx * 2 + (Math.random() - .5) * .5, c.water ?? 0, b.z - fz * 2 + (Math.random() - .5) * .5, 1);
@@ -577,8 +580,8 @@ export function northRecovery() {
 export function reviveAtTemple(lost) {
   const p = G.player; S.gold = Math.max(0, S.gold - lost); p.dead = false; p.deadT = 0; p.act = null; p.glide = false; p.barrel = false; p.boat = false; if (S.world.boat) S.world.boat.on = false; if (p.ride) getDown(true); p.fx = []; G.combatT = 0; G.threat = false; G.lockOn = null;
   for (const e of G.ents) if (e.ai?.tgt === p) { e.ai.tgt = null; e.ai.alertT = 0; if (e.t !== 'npc') e.hostilePC = false; }
-  S.clock += 12 * 60; S.stats.deaths = (S.stats.deaths || 0) + 1; p.hp = R.maxHp() * .5; p.mp = R.maxMp() * .5; p.st = R.maxSt(); enterCell(northRecovery() ? 'in_schapel' : BUILDINGS.temple ? 'in_temple' : 'vale');
-  X.toast?.(`You wake in the Temple. ${lost} coin to the Four.`); emit('revived'); R.save();
+  S.clock += 12 * 60; S.stats.deaths = (S.stats.deaths || 0) + 1; p.hp = R.maxHp() * .5; p.mp = R.maxMp() * .5; p.st = R.maxSt(); const w = X.farWake?.(); if (w) enterCell(w.id, w.at); else { if (S.world.far?.cur) S.world.far.cur = null; } if (!w) enterCell(northRecovery() ? 'in_schapel' : BUILDINGS.temple ? 'in_temple' : 'vale');
+  X.toast?.(w ? w.toast : `You wake in the Temple. ${lost} coin to the Four.`); emit('revived'); R.save();
 }
 export function refreshPlants() { for (const ch of chunks) if (ch.built) for (const pl of ch.plants) if (pl.mesh) pl.mesh.visible = !X.picked(pl.id); }
 
@@ -595,7 +598,7 @@ let tA = 0, tB = 0, tSave = 60, tSmoke = 0, tFire = 0, tWind = 2;
 // how far up a rider sits: the top of the animal's back, in the rider's own measure
 const rideLift = p => { const q = p.ride.model; return q?.seat ? (q.body.position.y + q.seat) * q.root.scale.y / p.model.root.scale.y - .56 : .36; };
 function animEnt(e, dt) {
-  const m = e.model, st = e.ast || (e.ast = {}), p = G.player; st.speed = e.an.speed; st.dead = e.dead ? Math.min(1, e.deadT / .55) : 0; st.act = e.act ? { name: e.act.name, u: Math.min(1, e.act.t / e.act.dur), c: S.opts?.newAnim === false ? null : e.act.clip, hk: e.act.hk, dir: e.act.dir, h: e.act.hitU > 1 ? .55 : e.act.hitU, k: e.act.heavy ? 1.45 : e.act.lunge ? 1.25 : 1 } : null; st.hurt = e.hurt;
+  const m = e.model, st = e.ast || (e.ast = {}), p = G.player; st.speed = e.an.speed; st.dead = e.dead ? Math.min(1, e.deadT / .55) : 0; st.act = e.act ? { name: e.act.name, u: Math.min(1, e.act.t / e.act.dur), c: S.opts?.newAnim === false ? null : e.act.clip, hk: e.act.hk, dir: e.act.dir, h: e.act.hitU > 1 ? .55 : e.act.hitU, k: e.act.heavy ? 1.45 : e.act.lunge ? 1.25 : 1, upper: e.act.upper } : null; st.hurt = e.hurt;
   if (e === p) { st.work = G.busk ? 'fiddle' : p.gesture ? p.gesture.name : null; st.sit = !!p.seat; st.sneak = p.sneak; st.block = p.blocking; st.air = !p.grounded && !p.swim; st.swim = p.swim; st.aim = p.aim || 0; st.push = !!p.pushing && !p.act; st.mood = null; st.ride = p.ride ? rideLift(p) : 0; if (p.ride) st.air = false; st.glide = !!p.glide; if (p.glide) st.air = false; const t = G.lockOn || G.focus?.ent || G.focus?.ob; st.look = t && t !== p && !G.menu ? lookAt(p, t, 9) : 0; if (!st.look && p.an.speed < .1 && !p.act && !p.swim) st.look = glance(p); }
   else { const busy = e.ai.tgt || e.goal || e.ai.alertT > 0 || e.dead; st.talk = e.talking; st.work = busy ? null : e.pose?.act && e.pose.act !== 'sit' ? e.pose.act : e.work || null; st.sit = !busy && e.pose?.act === 'sit'; st.sleep = e.asleep && !e.dead; st.bedY = .52; st.graze = e.ai.graze && !e.ai.tgt; st.air = !!e.fly; st.aim = e.act?.name === 'shoot' ? 1 : 0; st.mood = e.yielded ? 'hurt' : e.ai.tgt ? 'angry' : null;
     st.look = m.kind !== 'human' || busy || e.asleep ? 0 : e.sees || e.talking ? lookAt(e, p, 7) : !st.work && !st.sit && e.an.speed < .1 ? glance(e) : 0;
@@ -623,11 +626,11 @@ function updateCamera(dt) {
   const t = G.lockOn; if (t) { if (t.dead || t.gone || dist(t, p) > 34) G.lockOn = null; else G.camYaw += angDiff(G.camYaw, Math.atan2(p.x - t.x, p.z - t.z) + (X.fightSide?.(t) || 0)) * (1 - Math.exp(-4.5 * dt)); }
   const ca = X.camAt?.(); if (ca) { camT.x = damp(camT.x, ca.x, 9, dt); camT.z = damp(camT.z, ca.z, 9, dt); camT.y = damp(camT.y, ca.y, 9, dt); } else { camT.x = damp(camT.x, p.x + fvx, 16, dt); camT.z = damp(camT.z, p.z + fvz, 16, dt); camT.y = damp(camT.y, p.y - fk * .25 + (p.sneak ? 1.2 : 1.55) * p.model.L.h + (p.swim ? .5 : p.ride ? .45 : p.glide ? .45 : 0), 10, dt); }
   const pit = G.camPitch + Math.max(0, (X.fightPitch?.() ?? .54) - G.camPitch) * fk, cp = Math.cos(pit), dx = Math.sin(G.camYaw) * cp, dy = Math.sin(pit), dz = Math.cos(G.camYaw) * cp; let d = G.camDist + (4.1 - G.camDist) * ak;      // Build 12.3: further back while aiming, so the archer and the bow both read
-  let lift = 0;       // outdoors a wall behind you pulls the view in, and lifts it so your own head is not all you see; underground the view stays high, over the walls
-  if (c.outdoor || c.far || c.makers) { for (let s = 1.7; s < d; s += .5) if (c.col.blocked(camT.x, camT.z, camT.x + dx * s, camT.z + dz * s)) { d = Math.max(1.5, s - .9); break; } camD = d < camD ? d : damp(camD, d, 5, dt); d = camD; if (d < 2.8) lift = (2.8 - d) * .65 * (1 - ak); }
-  const sx = Math.cos(G.camYaw) * 1.3 * ak, sz = -Math.sin(G.camYaw) * 1.3 * ak; let cx = camT.x + dx * d + sx, cy = camT.y + dy * d + lift + .3 * ak, cz = camT.z + dz * d + sz; if (c.outdoor) { const gy = c.hgt(cx, cz) + .45; if (cy < gy) cy = gy; if (c.water != null && cy < c.water + .3) cy = c.water + .3; }
+  let lift = 0, wall = false;       // outdoors a wall behind you pulls the view in, and lifts it so your own head is not all you see; underground the view stays high, over the walls
+  if (c.outdoor || c.far || c.makers) { for (let s = 1.7; s < d; s += .5) if (c.col.blocked(camT.x, camT.z, camT.x + dx * s, camT.z + dz * s)) { d = Math.max(1.5, s - .9); wall = true; break; } camD = d < camD ? d : damp(camD, d, 5, dt); d = camD; if (d < 2.8) lift = (2.8 - d) * .65 * (1 - ak); }
+  const sx = Math.cos(G.camYaw) * 1.3 * ak, sz = -Math.sin(G.camYaw) * 1.3 * ak; let cx = camT.x + dx * d + sx, cy = camT.y + dy * d + lift + .3 * ak, cz = camT.z + dz * d + sz; if (c.outdoor || c.far || c.makers) { const gy = c.hgt(cx, cz) + .45; if (cy < gy) cy = gy; if (c.water != null && cy < c.water + .3) cy = c.water + .3; }
   cam.position.set(cx, cy, cz); if (G.shake > 0) { G.shake = Math.max(0, G.shake - dt * 2.6); const k = G.shake * G.shake * .2; cam.position.x += (Math.random() - .5) * k; cam.position.y += (Math.random() - .5) * k; cam.position.z += (Math.random() - .5) * k; }      // a jolt when you are hit hard
-  { const f = (G.fov0 || 52) + (p.ride ? clamp((p.an.speed - 6.5) / 3.5, 0, 1) * 7 : 0) - ak * (4 + (p.aim || 0) * 7); if (cam.near !== .2) { cam.near = .2; cam.updateProjectionMatrix(); } if (Math.abs(cam.fov - f) > .05) { cam.fov = damp(cam.fov, f, 3, dt); cam.updateProjectionMatrix(); } }      // the view opens out at a gallop
+  { const f = (G.fov0 || 52) + (p.ride ? clamp((p.an.speed - 6.5) / 3.5, 0, 1) * 7 : 0) - ak * (4 + (p.aim || 0) * 7); const nr = wall ? clamp(d * .42, .2, 1) : .2; if (Math.abs(cam.near - nr) > .01) { cam.near = nr; cam.updateProjectionMatrix(); } if (Math.abs(cam.fov - f) > .05) { cam.fov = damp(cam.fov, f, 3, dt); cam.updateProjectionMatrix(); } }      // the view opens out at a gallop. With a wall close behind the view, whatever sticks out of that wall (a sill, a step, a sign) is not drawn across it
   cam.lookAt(camT.x + sx, camT.y + .3 * ak, camT.z + sz); U.uCamPos.value.copy(cam.position); U.uSee.value.set(camT.x, camT.y - .3, camT.z, c.dungeon ? 1.7 : X.seeThru?.(p) || (c.outdoor || c.far ? -1.2 : 0)); X.cutCam?.(cam);
 }
 function updateLights(dt) {

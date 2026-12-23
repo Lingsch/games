@@ -100,7 +100,8 @@ import './vfall.js';
 import './talk4.js';
 import './talk5.js';
 import './citysee.js'; import './cityrooms.js'; import './cityday.js';      // the towns of the Far Lands: a room behind every door, and people
-import './cityhold.js'; import './citylaw.js'; import './cityserve.js';      // and what a ruin makes of a town it takes: the look of it, and living there
+import './cityhold.js'; import './citylaw.js'; import './cityserve.js'; import './saga.js'; import './war.js'; import './deeps.js';
+import './landmap.js';      // and what a ruin makes of a town it takes: the look of it, and living there
 import './farask.js';
 import './fartalk.js';
 import './lies.js';
@@ -117,7 +118,7 @@ import './farsky.js';
 import './story.js';
 import './talk2.js';
 import './fallen.js';
-import './arcana.js'; import './spellart.js'; import './perks.js'; import './character.js'; import './fight.js'; import './foes.js'; import './crafts.js'; import './armory.js'; import './clothes.js'; import './survive.js'; import './locks.js'; import './fates.js'; import './circle.js'; import './college.js'; import './news.js'; import './logsync.js'; import './chargallery.js'; import './artfx.js'; import './music.js'; import { preload as preloadPeople } from './charmodels.js'; setTimeout(() => { try { preloadPeople(); } catch (e) { } }, 500);      // Build 13.3: the new magic
+import './arcana.js'; import './spellart.js'; import './perks.js'; import './character.js'; import './fight.js'; import './foes.js'; import './crafts.js'; import './armory.js'; import './clothes.js'; import './survive.js'; import './locks.js'; import './fates.js'; import './circle.js'; import './college.js'; import './news.js'; import './logsync.js'; import './chargallery.js'; import './artfx.js'; import './music.js'; import './perkwork.js'; import { preload as preloadPeople } from './charmodels.js'; setTimeout(() => { try { preloadPeople(); } catch (e) { } }, 500);      // Build 13.3: the new magic
 import './cheats.js';
 import './audio.js';
 import './wildart.js';      // the trees, rocks and plants as models, near by

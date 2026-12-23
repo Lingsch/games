@@ -90,7 +90,7 @@ const P = () => G.player;
 export const fxSum = (list, id) => { let s = 0; for (const f of list) if (f.id === id) s += f.mag; return s; };
 export const fxP = id => (P() ? fxSum(P().fx, id) : 0) + eqFx(id) + (X.perkFx?.(id) || 0);
 export const hasFxP = id => !!P() && (P().fx.some(f => f.id === id) || (X.perkFx?.(id) || 0) > 0);
-function eqFx(id) { let s = 0; for (const k in S.eq) { const d = ITEMS[S.eq[k]]; if (d?.fx && !Array.isArray(d.fx) && d.fx[id]) s += d.fx[id]; const r = S.runed[S.eq[k]]; if (r && RUNE_FX[r]?.[k === 'weapon' ? 'w' : 'a']?.[0] === id) s += RUNE_FX[r][k === 'weapon' ? 'w' : 'a'][1] * (1 + sk('rune') / 100); } return s; }
+function eqFx(id) { let s = 0; for (const k in S.eq) { const d = ITEMS[S.eq[k]]; if (d?.fx && !Array.isArray(d.fx) && d.fx[id]) s += d.fx[id]; for (const r of runesOn(S.eq[k])) if (RUNE_FX[r][k === 'weapon' ? 'w' : 'a']?.[0] === id) s += RUNE_FX[r][k === 'weapon' ? 'w' : 'a'][1] * runeK(); } return s; }
 export const maxHp = () => Math.round(S.base.hp + (at('end') - 40) + fxP('fortHp'));
 export const maxMp = () => Math.round((S.base.mp + (at('int') - 40) * 1.2 + fxP('fortMp')) * (X.needK?.('mp') ?? 1));
 export const maxSt = () => Math.round((S.base.st + (at('end') - 40) * .5 + (at('agi') - 40) * .5 + fxP('fortSt')) * (X.needK?.('st') ?? 1));
@@ -173,8 +173,13 @@ export function brew(ids) {
 }
 // runes: cut into whatever is in a slot. w = on a weapon, a = on armor: [effect, strength]
 export const RUNE_FX = { flame: { w: ['runeFire', 6], a: ['resFrost', 30], n: 'Flame' }, wind: { w: ['runeSwift', 12], a: ['swift', 6], n: 'Wind' }, stone: { w: ['runeStagger', 18], a: ['armor', 7], n: 'Stone' }, blood: { w: ['runeLeech', 8], a: ['fortHp', 18], n: 'Blood' }, star: { w: ['runeHoly', 9], a: ['fortMp', 22], n: 'Star' } };
-export function cutRune(runeItem, slot) { const r = ITEMS[runeItem]?.rune, target = S.eq[slot]; if (!r || !target || !itemCount(runeItem)) return false; removeItem(runeItem, 1); S.runed[target] = r; X.runeCut?.(r); gain('rune', 14); X.sfx?.('anvil'); X.regear?.(); return true; }
-export const weaponRune = () => { const r = S.runed[S.eq.weapon]; return r ? [RUNE_FX[r].w[0], RUNE_FX[r].w[1] * (1 + sk('rune') / 100)] : (X.weaponHit?.() || null); };
+export function cutRune(runeItem, slot) { const r = ITEMS[runeItem]?.rune, target = S.eq[slot]; if (!r || !target || !itemCount(runeItem)) return false; removeItem(runeItem, 1); const a = S.runed[target], b = S.runed2?.[target], two = S.runed2 || (S.runed2 = {}); if (!a) S.runed[target] = r; else if (!b && hasPerk('rune', 2)) two[target] = r; else { if (b) { S.runed[target] = b; two[target] = r; } else S.runed[target] = r; if (hasPerk('rune', 4) && ITEMS['r_' + a]) addItem('r_' + a, 1); } X.runeCut?.(r); gain('rune', 14); X.sfx?.('anvil'); X.regear?.(); return true; }
+// what is cut into a thing: one rune, or two for whoever has learned it (Build 17.2)
+export const runesOn = id => id ? [S.runed?.[id], S.runed2?.[id]].filter(r => r && RUNE_FX[r]) : [];
+const runeK = () => (1 + sk('rune') / 100) * (hasPerk('rune', 1) ? 1.25 : 1);
+export const weaponRunes = () => { const l = runesOn(S.eq.weapon).map(r => [RUNE_FX[r].w[0], RUNE_FX[r].w[1] * runeK()]); if (l.length) return l; const h = X.weaponHit?.(); return h ? [h] : []; };
+export const weaponRune = () => weaponRunes()[0] || null;
+export const moveRunes = (from, to) => { for (const T of [S.runed, S.runed2]) if (T?.[from]) { T[to] = T[from]; if (!itemCount(from)) delete T[from]; } };
 
 // ---------- trade ----------
 export const dispOf = n => { const st = S.npc[n.id] || {}; let d = (n.disp ?? 50) + (st.disp || 0) + (at('per') - 40) * .25 + fxP('charm') * .5 + (S.fac[n.faction] > 0 ? 15 : 0) - Math.min(40, S.bounty / 25) + (X.repDisp?.(n) || 0) + (X.dispK?.(n) || 0); if (PEOPLES[S.people].outcast && n.people !== 'sallow' && !n.kind) d -= 15; if (n.people && n.people === S.people && S.people !== 'human') d += 10; return clamp(Math.round(d), 0, 100); };

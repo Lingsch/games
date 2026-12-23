@@ -113,7 +113,7 @@ X.forgeDoor = () => { if (st('east5') < 10) { X.toast?.('A door of bronze, twice
 topic('thrain', 'Your chain', () => st('east5') === 10, ['Three hundred years, one chain. Every link forged in hate and Hydra-fire. Long enough now to bind it, three times round.', 'It needs a living ember to set the last link. The Ember Lord has the only one. Bring it, and the chain is done, and the Hydra is bound, and the Titan wins, and we have peace.', '...You do not look convinced. Nobody ever looks convinced.'], () => { set('east6', 10); });
 // the Ember Lord's deep (under the Rock-Mouth)
 X.emberDeep = () => enterDungeon('emberdeep', { x: spot('cragholm').x - 30, z: spot('cragholm').z - 8, yaw: 0 });
-on('kill', e => { if (e.mk === 'emberlord' && st('east6') === 10) { set('east6', 100); give('x_livingember'); X.toast?.('The Ember Lord gutters out. In the ash where it stood, a single coal still burns.', 'quest'); } });
+on('kill', e => { if (e.mk === 'emberlord' && st('east6') === 10) { set('east6', 100); if (st('east5') === 10) set('east5', 100); give('x_livingember'); X.toast?.('The Ember Lord gutters out. In the ash where it stood, a single coal still burns.', 'quest'); } });
 X.lightCircle = () => { if (!has('x_livingember') || flag('circleLit')) return; };
 topic('gorrum', 'I have a living ember', () => has('x_livingember') && !flag('circleLit'), ['A living ember! Show. ...Warm. Old. Put a little of it in the ring: it will remember. Most of it stays yours. Whatever the beards want it for, that is your business.'], () => { setFlag('circleLit'); set('east2', 100); R.journal('The Ash Circle is lit with a piece of the living ember. It goes home to Harron\'s tower, and back.'); X.toast?.('The Ash Circle is lit.', 'quest'); });
 // the Mere and the Stair

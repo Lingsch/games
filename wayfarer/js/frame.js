@@ -11,7 +11,7 @@ import { Q } from './quests.js';
 import { close } from './ui.js';
 
 const nst = k => S.npc[k] || (S.npc[k] = {});
-const chance = (e, id) => Math.round(clamp(46 + R.sk('pick') * .85 + R.sk('sneak') * .15 - ITEMS[id].wt * 6 + (e.asleep ? 22 : 0), 6, 97));
+const chance = (e, id) => Math.round(clamp(46 + R.sk('pick') * .85 + R.sk('sneak') * .15 - ITEMS[id].wt * 6 + (e.asleep ? 22 : 0) + (R.hasPerk('pick', 2) ? 32 : 0), 6, 99));
 const mine = () => S.inv.filter(x => ITEMS[x.id] && x.id !== 'gold' && ITEMS[x.id].wt <= 2 && !R.isEquipped(x.id)).sort((a, b) => ((b.s || 0) > 0) - ((a.s || 0) > 0)).slice(0, 8);
 X.plantRows = (e, row, icon) => { const l = mine(); if (!l.length) return '';
   return `<p class="dim" style="margin:10px 0 4px">Slip something in</p><div class="rows">${l.map(x => row(icon(x.id), ITEMS[x.id].name, `${chance(e, x.id)}%`, { a: 'plant', id: x.id, sub: x.s > 0 ? 'stolen' : '' })).join('')}</div>`; };

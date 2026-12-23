@@ -19,7 +19,7 @@ export function variant(id) {
 X.gradeScan = () => { const t = JSON.stringify(S); for (const m of t.matchAll(/"([a-z][a-z0-9_]*\+[123])"/g)) variant(m[1]); };
 X.gradeScan();
 // what comes off the bench
-X.craftGrade = r => { const id = r.out[0], d = ITEMS[id]; if (!gradable(d) || (r.st !== 'smith' && r.st !== 'tan')) return id; const sk = R.STATION_SKILL[r.st], m = R.sk(sk) - r.lv, x = Math.random() * 100 - R.luck();
+X.craftGrade = r => { const id = r.out[0], d = ITEMS[id]; if (!gradable(d) || (r.st !== 'smith' && r.st !== 'tan')) return id; const sk = R.STATION_SKILL[r.st], m = R.sk(sk) - r.lv + (X.craftEase?.(r) || 0), x = Math.random() * 100 - R.luck();
   const g = m >= 70 && x < 18 + (R.hasPerk(sk, 4) ? 12 : 0) ? 3 : m >= 40 && x < 35 ? 2 : m >= 15 && x < 55 ? 1 : 0; if (g) { variant(id + '+' + g); X.toast?.(`It comes out ${GRADES[g][0].toLowerCase()}.`, 'skill'); } return g ? id + '+' + g : id; };
 // improving: which bench, what it costs
 const METAL = { iron: 'g_iron', steel: 'g_steel', silver: 'g_silver', kiln: 'g_kiln', rusty: 'g_iron', bark: 'm_wood', lamp: 'g_iron' };
@@ -27,12 +27,12 @@ const leathery = d => d.type === 'armor' ? !(d.cls === 'heavy' || d.cls === 'med
 export function improveCost(id, st) {
   const d = ITEMS[id], g = gradeOf(id); if (!gradable(d) || g >= 3) return null; const tan = leathery(d); if ((st === 'tan') !== tan) return null;
   const mk = d.mat || (String(baseOf(id)).match(/_(iron|steel|silver|kiln|rusty|bark)$/)?.[1]) || 'iron', mat = tan ? (d.cls === 'cloth' || d.cls === 'robe' ? 'm_cloth' : 'm_leather') : METAL[mk] || 'g_iron';
-  return { to: baseOf(id) + '+' + (g + 1), mat, n: g + 1, need: 20 + g * 25, sk: tan ? 'leather' : 'smith' };
+  const deft = !tan && R.hasPerk('smith', 2); return { to: baseOf(id) + '+' + (g + 1), mat, n: deft ? Math.ceil((g + 1) / 2) : g + 1, need: 20 + g * 25 - (deft ? 15 : 0), sk: tan ? 'leather' : 'smith' };
 }
 export function improve(id, st) {
   const c = improveCost(id, st); if (!c || R.sk(c.sk) < c.need || R.itemCount(c.mat) < c.n || R.itemCount(id) < 1) return false;
   const slot = Object.keys(S.eq).find(k => S.eq[k] === id), inv = S.inv.find(i => i.id === id), stolen = (inv?.s || 0) > 0;
-  R.removeItem(c.mat, c.n); R.removeItem(id, 1); variant(c.to); R.addItem(c.to, 1, stolen); if (S.runed[id] && !R.itemCount(id)) { S.runed[c.to] = S.runed[id]; delete S.runed[id]; } else if (S.runed[id]) S.runed[c.to] = S.runed[id];
+  R.removeItem(c.mat, c.n); R.removeItem(id, 1); variant(c.to); R.addItem(c.to, 1, stolen); R.moveRunes(id, c.to);
   if (slot && !R.itemCount(id)) { S.eq[slot] = c.to; X.regear?.(); } R.gain(c.sk, 10 + c.n * 4); X.sfx?.(c.sk === 'smith' ? 'anvil' : 'craft'); return c.to;
 }
 X.improveRows = (st, row, icon) => { const ids = [...new Set(S.inv.map(i => i.id))].filter(id => improveCost(id, st)); if (!ids.length) return '';

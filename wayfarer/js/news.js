@@ -2,6 +2,21 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 17.2', 'The deep places', ['A far land used to have one place to go down into. Now it has from three to seven, out in the country, with a trail to each: barrows, mines, prisons, temples, cisterns, caves, vaults, libraries, forges, nests, smugglers\' holds, robbers\' forts, engines, gardens, catacombs and fighting pits.',
+    'They are laid out in twelve ways, from your world\'s seed, so no two are the same. There are fifteen new looks underground, 60 new furnishings, and sixteen new ways in. Caves and mines have walls of rock now.',
+    'Somebody in the town knows about each of them, and wants something from it. Forty-three stories lie down there. You find them in pieces, on the way.',
+    'At the bottom is a last chamber, and there are eleven kinds of those. Water rises, fires feed what you are fighting, a bell stops everything for a moment. Each has a rule, and you can use it.',
+    'If you have read enough on the way down, you may know what to say to whoever is at the bottom. A good many of them can be ended with no blow struck. Afterwards you decide what is done with the place, and the town remembers it.',
+    'Where one of the four ruins holds the land, it has moved into a deep place or two of its own.',
+    'The map shows the place where you are now. In a far town it has the streets, the inn, the temple and every shop by name; tap it for the whole land, with the places that you have found or been told of. Underground it draws the floor as far as you have walked it, with gates, stairs and the chests that you have not opened.',
+    'If you fall in a far land, somebody carries you to that land\'s own temple. You no longer wake up in Halwick.',
+    'Twenty-seven perks could be bought and did nothing. They all work now. Strike while you hold your guard up and you hit with the shield. You can fight from the saddle, knock the weapon out of a hand, put two runes on one blade, and set a trap that bites harder.',
+    'People who had nowhere to sleep have a bed. Those who live under the open sky sit down when it gets dark.']],
+  ['Build 17.1', 'What is left of the Vale', ['When the Vale falls, that is where a new story begins. Those who got out are in the towns of the four lands and the Far Lands, and one of them has started a list. Find them, and bring them word of each other.',
+    'What took the Vale decides what has to be done about it. The Choir, the Folly, Harron and the river have a line each. Who is still alive decides who stands beside you, and what they have to say.',
+    'They ask after people you may have let die. You can tell them the truth, or not. It is remembered, and it is all counted at the end.',
+    'The Long War: each of the four ruins that march on the Far Lands can be beaten for good. It begins with the first town you take back, and it ends with the lord in the hall. If somebody from the Vale has fled that way, that is who leads it.',
+    'Thirty days after a war is over, another begins from another side.']],
   ['Build 17.0', 'Cities, and who holds them', ['Every town in the Far Lands is a real place now, made from your world\'s seed. There are villages, towns and walled cities in fourteen layouts, each in the building style of its land. Some stand in the water, some climb a hill, some lie around a harbour.',
     'Every door opens. Behind it is a shop, an inn, a temple, a bank, a school, a bath house, a guardhouse, a villa or somebody\'s home.',
     'Everybody who lives there has a name, a trade, a house and a day. They work, eat, talk, drink and sleep. Shops shut in the evening, doors are locked at night, and people mind if you pick them.',

@@ -23,18 +23,18 @@ export const SKILLS = {
   illusion: { n: 'Illusion', g: 'Magic', d: 'What people see, hear and feel.', perks: ['Apprentice spells', 'Journeyman spells', 'Expert spells', 'Illusions are cast in silence'] },
   binding: { n: 'Binding', g: 'Magic', d: 'Bound blades, held spirits, marks and returns.', perks: ['Apprentice spells', 'Journeyman spells', 'Expert spells', 'Bound weapons never fade in a fight'] },
   // crafting
-  smith: { n: 'Smithing', g: 'Crafting', d: 'Forge, temper and mend metal.', perks: ['Work steel', 'Temper twice as well', 'Work kilnsteel and silver', 'Work lampwrought'] },
-  leather: { n: 'Leatherwork', g: 'Crafting', d: 'Tan hides and stitch them into something useful.', perks: ['Studded and hardened work', 'Twice the leather from a hide', 'Work ironbark', 'Master fittings: light armor a quarter stronger'] },
+  smith: { n: 'Smithing', g: 'Crafting', d: 'Forge, temper and mend metal.', perks: ['Steel takes a bar less to work, and comes out finer', 'Improving a piece takes half the metal, and you can do it sooner', 'Silver and kilnsteel take a bar less, and come out finer', 'Work lampwrought'] },
+  leather: { n: 'Leatherwork', g: 'Crafting', d: 'Tan hides and stitch them into something useful.', perks: ['Studded and hardened work', 'Twice the leather from a hide', 'Ironbark takes two hides less, and comes out finer', 'Master fittings: light armor a quarter stronger'] },
   alchemy: { n: 'Alchemy', g: 'Crafting', d: 'What plants and worse things do when ground together.', perks: ['Know two effects of anything you taste', 'Brew with three ingredients', 'Know three effects; potions a quarter stronger', 'Know all four effects; a chance to brew two'] },
-  cooking: { n: 'Cooking', g: 'Crafting', d: 'Food that does more than fill a hole.', perks: ['Stews', 'Meals last twice as long', 'Feasts', 'A second, random blessing on every meal'] },
-  rune: { n: 'Runecraft', g: 'Crafting', d: 'The old runes, Flame, Wind, Stone, Blood and Star, cut into gear. Older than the Law.', perks: ['Runes hold a quarter more', 'Two runes on one piece', 'Lamps hold stronger spirits', 'Recut a rune without destroying it'] },
+  cooking: { n: 'Cooking', g: 'Crafting', d: 'Food that does more than fill a hole.', perks: ['A pot of stew fills two bowls', 'Meals last twice as long', 'Pies, cakes, hams and feasts come out double', 'A second, random blessing on every meal'] },
+  rune: { n: 'Runecraft', g: 'Crafting', d: 'The old runes, Flame, Wind, Stone, Blood and Star, cut into gear. Older than the Law.', perks: ['Runes hold a quarter more', 'Two runes on one piece', 'Spirits in your lamps are a third stronger', 'Recut a rune, and keep the old one'] },
   // survival
   sneak: { n: 'Sneak', g: 'Survival', d: 'Not being seen, and what you do then.', perks: ['Sneak attacks strike three-fold', 'Silent in any boots', 'Running does not give you away', 'Step out of sight to vanish even in a fight'] },
   lock: { n: 'Lockpicking', g: 'Survival', d: 'Locks, and the traps behind them.', perks: ['Picks break half as often', 'Hear the pin: a wider sweet spot', 'Disarm any trap', 'Picks never break'] },
-  pick: { n: 'Pickpocket', g: 'Survival', d: 'Other people\'s pockets.', perks: ['Take keys and coin without fail', 'Plant things on people', 'Take what they are wearing', 'Take the weapon out of their hand'] },
+  pick: { n: 'Pickpocket', g: 'Survival', d: 'Other people\'s pockets.', perks: ['Take keys and coin without fail', 'Slip things into pockets with much less risk', 'Take what they are wearing', 'Take the weapon out of their hand'] },
   speech: { n: 'Speech', g: 'Survival', d: 'Persuade, haggle, bribe and lie.', perks: ['Better prices', 'Sell stolen goods to any merchant you have charmed', 'Talk your way out of an arrest', 'Merchants have half again the coin'] },
-  athletics: { n: 'Athletics', g: 'Survival', d: 'Running, swimming, and carrying it all.', perks: ['Sprinting costs less', 'Swim at a run', 'Carry a quarter more', 'Stamina returns even while sprinting'] },
-  acrobatics: { n: 'Acrobatics', g: 'Survival', d: 'Jumping, falling and rolling out of the way.', perks: ['Roll', 'Half harm from falls', 'Attack while in the air', 'A roll slips any blow'] },
+  athletics: { n: 'Athletics', g: 'Survival', d: 'Running, swimming, and carrying it all.', perks: ['Sprinting costs less', 'Swim a third faster', 'Carry a quarter more', 'Stamina returns even while sprinting'] },
+  acrobatics: { n: 'Acrobatics', g: 'Survival', d: 'Jumping, falling and rolling out of the way.', perks: ['Roll', 'Half harm from falls', 'Blows from the air hit half again as hard, and stagger', 'A roll slips any blow'] },
   forage: { n: 'Foraging', g: 'Survival', d: 'Herbs, hides, ore and fish.', perks: ['A chance at twice the harvest', 'Clean kills: better hides', 'See what is worth picking, from far off', 'Always twice the harvest'] },
 };
 export const SKILL_KEYS = Object.keys(SKILLS);
@@ -545,7 +545,7 @@ Object.assign(SKILLS, {
   tongues: { n: 'Tongues', g: 'Survival', d: 'The Varr tongue, the old Grael stone-speech, Sallow hand-sign, and the noises beasts make to each other.', perks: ['Beasts that hear you speak are slower to attack', 'Varr, Grael and Sallow warm to you', 'Beasts weaker than you leave you be', 'The dead and the spirits stop to listen'] },
   climb: { n: 'Climbing', g: 'Survival', d: 'Up cliffs and steep ground that would turn back anyone else.', perks: ['Climbing tires you less', 'Climb faster', 'Climb nearly anything', 'Climbing costs almost nothing'] },
   swim: { n: 'Swimming', g: 'Survival', d: 'Swimming, holding your breath, and diving for what the water keeps.', perks: ['Swim half again as fast', 'Hold your breath twice as long', 'Find more on the bottom', 'Swimming does not tire you'] },
-  ride: { n: 'Riding', g: 'Survival', d: 'Horses, and anything else that will carry you.', perks: ['Your mount is a tenth faster', 'Your mount tires less', 'Strike from the saddle with no penalty', 'Your mount a fifth faster again'] },
+  ride: { n: 'Riding', g: 'Survival', d: 'Horses, and anything else that will carry you.', perks: ['Your mount is a tenth faster', 'The saddle is a rest: health and stamina come back as you ride', 'Strike from the saddle', 'Your mount a fifth faster again'] },
   boat: { n: 'Boating', g: 'Survival', d: 'Sail, oar and tiller.', perks: ['Turn the boat faster', 'A tenth more speed from any wind', 'Sail into the wind with little loss', 'A fifth more speed again'] },
   hunt: { n: 'Hunting', g: 'Survival', d: 'Tracking, killing cleanly, and taking what a beast leaves.', perks: ['More meat and hide from a kill', 'Beasts hit a tenth harder by you', 'Beasts do not notice you as far off', 'Twice the meat and hide'] },
 });

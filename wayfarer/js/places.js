@@ -12,6 +12,7 @@ import { G, S, X, TAU, clamp, mulberry32, strSeed, hash2 } from './core.js';
 import { GB, shade, mix } from './geo.js';
 import { M, toonMat } from './toon.js';
 import { TILE } from './atlas.js';
+import { roughWalls, poolWater, WATER } from './caverock.js';
 import { hgt, flat, paintGround, clears, CGrid, ROADS, BRIDGE, addPlant, PR, WH, plantMesh, roadDist, LAKE, slopeAt, landOf } from './world.js';
 import { KITS, KITLAND } from './kits.js';
 import { ITEMS, SPELLS } from './data.js';
@@ -672,20 +673,19 @@ export function buildInterior(key) {
 }
 
 // what goes on the walls and into the corners of the places below (dungeonart.js). `lamps`: the squares whose north-east corner is taken; the pots have the north-west ones
-function under(c, gb, rows, cols, at, px, pz, kind, W, H, lamps, easy) { return dressGrid(c, gb, { rows, cols, at, px, pz, kind, W, H, sconces: lamps, taken: (i, j, sx, sz) => sz < 0 && (sx > 0 ? lamps.has(i + ',' + j) : !easy) }); }
+function under(c, gb, rows, cols, at, px, pz, kind, W, H, lamps, easy, hung) { return dressGrid(c, gb, { rows, cols, at, px, pz, kind, W, H, sconces: lamps, hung, taken: (i, j, sx, sz) => sz < 0 && (sx > 0 ? lamps.has(i + ',' + j) : !easy) }); }
 const coffin = g => { if (put(g, 'f_coffin', { s: [.95, .9, .98], t: [0xb4b9c6] })) return; g.box(1.0, .7, 2.2, { p: [0, .35, 0], col: STONE, tile: TILE.crypt, uvS: .7 }); g.box(1.1, .12, 2.3, { p: [0, .76, 0], col: 0xb4b9c6 }); };
 // ---------- the Mines under the Waste: tunnels on a 4 m grid ('#' is rock; letters mark what is there) ----------
 const MINE = ['####################', '#E..#######i########', '#...#####...########', '##.######.#.####s.##', '##.#####..#.####..##', '##......o.#......###', '####.####.####.#####', '####.####....#.#####', '#r...####.##.#.....#', '#..m.#....##.###.#.#', '#....#.##.##...#.#c#', '######.##.####.#.###', '######....####...###', '#########.##########', '######......G..e.e##', '######............##', '####################'];
 export function buildMines() {
-  const c = newCell('mines', 'The Mines under the Waste', { fog: '#0b0908', near: 17, far: 52, sun: [.86, .74, .6], shade: [.33, .28, .27] }), gb = c.gb = new GB(), S4 = 4, rows = MINE.length, cols = MINE[0].length; c.dungeon = true; c.mobs = [];
+  const c = newCell('mines', 'The Mines under the Waste', { fog: '#0b0908', near: 17, far: 52, sun: [.86, .74, .6], shade: [.33, .28, .27] }), gb = c.gb = new GB(), S4 = 4, rows = MINE.length, cols = MINE[0].length, rough = []; c.dungeon = true; c.mobs = [];
   const at = (i, j) => (MINE[j] || '')[i] || '#', floor = (i, j) => at(i, j) !== '#', px = i => (i - cols / 2) * S4 + 2, pz = j => (j - rows / 2) * S4 + 2, f = flat('mines'), W = [0x4a4038, 0x9a8a78];
   const ore = (kind, x, z, id) => { const m = plantMesh(kind); m.position.set(x, 0, z); m.rotation.y = x * 7.3; m.scale.setScalar(1.3); c.group.add(m); c.objs.push({ kind: 'plant', plant: { kind, mesh: m }, x, y: 0, z, r: 2.2, id }); c.col.add({ x, z, r: .6, low: true }); };
   for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const x = px(i), z = pz(j), ch = at(i, j);
     if (!floor(i, j)) { let near = false; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if (floor(i + a, j + b)) near = true; if (near) c.col.add({ x, z, hw: 2, hd: 2, yaw: 0 }); continue; }
     gb.plane(S4, S4, { p: [x, 0, z], r: [-Math.PI / 2, 0, 0], col: 0xa89880, tile: TILE.cave, uvS: .5 });
     if (!floor(i, j - 1) && !floor(i - 1, j) && hash2(i, j, 71) < .6) { pot(c, x - 1.45, z - 1.45); if (hash2(i, j, 72) < .4) pot(c, x - .8, z - 1.5, { big: 1 }); }      // pots keep to the corners
-    if (!floor(i, j - 1)) gb.plane(S4, 4.2, { p: [x, 2.1, z - 2], col: W, tile: TILE.cave, uvS: .4 }); if (!floor(i, j + 1)) gb.plane(S4, 4.2, { p: [x, 2.1, z + 2], r: [0, Math.PI, 0], col: W, tile: TILE.cave, uvS: .4 });
-    if (!floor(i - 1, j)) gb.plane(S4, 4.2, { p: [x - 2, 2.1, z], r: [0, Math.PI / 2, 0], col: W, tile: TILE.cave, uvS: .4 }); if (!floor(i + 1, j)) gb.plane(S4, 4.2, { p: [x + 2, 2.1, z], r: [0, -Math.PI / 2, 0], col: W, tile: TILE.cave, uvS: .4 });
+    for (const [a, b] of [[0, -1], [0, 1], [-1, 0], [1, 0]]) if (!floor(i + a, j + b)) rough.push([x + a * 2, z + b * 2, a, b, i, j]);
     if ((i * 3 + j * 5) % 4 === 0 && !put(gb, 'm_prop', { p: [x, 0, z], ry: !floor(i, j - 1) && !floor(i, j + 1) && (floor(i - 1, j) || floor(i + 1, j)) ? Math.PI / 2 : 0 })) { for (const s of [-1, 1]) gb.box(.22, 3.3, .22, { p: [x + s * 1.78, 1.65, z], col: DARKW }); gb.box(3.9, .24, .26, { p: [x, 3.3, z], col: DARKW }); }
     if (ch === 'E') { c.spots.in = { x, z: z + 1 }; gb.push(x, 0, z - 1.9); if (!put(gb, 'd_up', { p: [0, 0, -.1], t: [W[1]] })) { gb.box(2, 2.7, .2, { p: [0, 1.35, 0], col: DARKW }); gb.plane(1.5, 2.3, { p: [0, 1.15, .12], col: 0xcfe4f4, glow: 1 }); } gb.pop(); c.objs.push({ kind: 'door', x, y: 0, z: z - 1.2, r: 1.8, to: 'vale', out: { x: f.x - 2.4, z: f.z + 3.4, yaw: -.6 }, name: 'Up to the Waste' }); c.fires.push({ x, y: 2.2, z: z - 1, c: [.7, .85, 1] }); }
     if (ch === 'i') { ore('iron', x - 1, z - 1.2, 'mi_i1'); ore('iron', x + 1.1, z - 1, 'mi_i2'); ore('copper', x, z + 1.2, 'mi_c1'); }
@@ -700,14 +700,14 @@ export function buildMines() {
   gb.plane(cols * S4 + 60, rows * S4 + 60, { p: [0, -.06, 0], r: [-Math.PI / 2, 0, 0], col: 0x3a322c, tile: TILE.cave, uvS: .25 }); const lamps = new Set();
   for (const [i, j] of [[2, 2], [9, 5], [4, 8], [12, 8], [15, 5], [9, 12], [10, 14], [16, 12], [17, 8], [6, 9]]) if (floor(i, j)) { const x = px(i), z = pz(j); lamps.add(i + ',' + j); if (!torch(gb, x + 1.7, z - 1.7)) { gb.box(.1, .4, .1, { p: [x + 1.7, 2.1, z - 1.7], col: DARKW }); gb.ico(.13, 0, { p: [x + 1.7, 2.4, z - 1.7], col: 0xffb040, glow: 1 }); } c.fires.push({ x: x + 1.6, y: 2.4, z: z - 1.6 }); }
   c.mobs.push({ mob: 'skeleton', x: px(9), z: pz(9) }, { mob: 'rat', x: px(13), z: pz(10) }, { mob: 'rat', x: px(15), z: pz(8) }, { mob: 'spider', x: px(16), z: pz(4) }, { mob: 'risen', x: px(7), z: pz(12) });
-  under(c, gb, rows, cols, at, px, pz, 'mine', [0x4a4038, 0x9a8a78], 4.2, lamps);
+  { const hung = new Set([...lamps].map(k => k + ',0,-1')); under(c, gb, rows, cols, at, px, pz, 'mine', [0x4a4038, 0x9a8a78], 4.2, lamps, 0, hung); roughWalls(gb, 'mine', rough, at, hung, W, 4.2); }
   c.group.add(gb.mesh(M.worldIn)); c.gb = null; for (const o of c.loose || []) { o.mesh = itemMesh(o.item); o.mesh.position.set(o.x, o.y, o.z); c.group.add(o.mesh); }
   return c;
 }
 // ---------- the Hollow Oak: a spider den under the biggest tree in the Tuskwood, and what they carried down into it ----------
 const OAKMAP = ['################', '#E..#####k.o####', '#...#####...####', '##.######.######', '##.....o..###k.#', '##.###.##.###..#', '#k.###.##......#', '#..###.#####.###', '####...#####.###', '####.#.###.....#', '#P...#.###..W..#', '#....#.....k...#', '################'];
 export function buildOak() {
-  const c = newCell('oak', 'The Hollow Oak', { fog: '#0a0c08', near: 17, far: 50, sun: [.78, .8, .62], shade: [.3, .32, .27] }), gb = c.gb = new GB(), S4 = 4, rows = OAKMAP.length, cols = OAKMAP[0].length; c.dungeon = true; c.mobs = [];
+  const c = newCell('oak', 'The Hollow Oak', { fog: '#0a0c08', near: 17, far: 50, sun: [.78, .8, .62], shade: [.3, .32, .27] }), gb = c.gb = new GB(), S4 = 4, rows = OAKMAP.length, cols = OAKMAP[0].length, rough = []; c.dungeon = true; c.mobs = [];
   const at = (i, j) => (OAKMAP[j] || '')[i] || '#', floor = (i, j) => at(i, j) !== '#', px = i => (i - cols / 2) * S4 + 2, pz = j => (j - rows / 2) * S4 + 2, f = flat('hollowoak'), W = [0x3c2a1c, 0x8a6038], SILK = 0xe9ecea;
   const grow = (kind, x, z, id) => { const m = plantMesh(kind); m.position.set(x, 0, z); m.rotation.y = x * 5.1; m.scale.setScalar(1.25); c.group.add(m); c.objs.push({ kind: 'plant', plant: { kind, mesh: m }, x, y: 0, z, r: 1.8, id }); };
   // a web on the floor, seen from above: spokes and two rings
@@ -717,8 +717,7 @@ export function buildOak() {
   for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const x = px(i), z = pz(j), ch = at(i, j);
     if (!floor(i, j)) { let near = false; for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if (floor(i + a, j + b)) near = true; if (near) c.col.add({ x, z, hw: 2, hd: 2, yaw: 0 }); continue; }
     gb.plane(S4, S4, { p: [x, 0, z], r: [-Math.PI / 2, 0, 0], col: 0x8a7658, tile: TILE.cave, uvS: .5 });
-    if (!floor(i, j - 1)) gb.plane(S4, 4.2, { p: [x, 2.1, z - 2], col: W, tile: TILE.bark, uvS: .4 }); if (!floor(i, j + 1)) gb.plane(S4, 4.2, { p: [x, 2.1, z + 2], r: [0, Math.PI, 0], col: W, tile: TILE.bark, uvS: .4 });
-    if (!floor(i - 1, j)) gb.plane(S4, 4.2, { p: [x - 2, 2.1, z], r: [0, Math.PI / 2, 0], col: W, tile: TILE.bark, uvS: .4 }); if (!floor(i + 1, j)) gb.plane(S4, 4.2, { p: [x + 2, 2.1, z], r: [0, -Math.PI / 2, 0], col: W, tile: TILE.bark, uvS: .4 });
+    for (const [a, b] of [[0, -1], [0, 1], [-1, 0], [1, 0]]) if (!floor(i + a, j + b)) rough.push([x + a * 2, z + b * 2, a, b, i, j]);
     if ((i * 5 + j * 3) % 4 === 0) gb.cyl(.2, .28, 4.6, 6, { p: [x, 3.0, z], r: [0, (i + j) * .9, Math.PI / 2 + .12], col: 0x5a3c26, tile: TILE.bark, uvS: .5 });      // a root overhead
     if ((i * 7 + j * 11) % 5 === 0) web(x + ((i % 3) - 1) * .8, z + ((j % 3) - 1) * .8, 1.1 + (i % 2) * .5);
     if (ch === 'E') { c.spots.in = { x, z: z + 1 }; gb.push(x, 0, z - 1.9); if (!put(gb, 'd_up', { p: [0, 0, -.1], t: [W[1]], lit: 0xc8f0a0 })) { gb.box(2.2, 2.9, .2, { p: [0, 1.45, 0], col: 0x2a1c12 }); gb.plane(1.6, 2.5, { p: [0, 1.25, .12], col: 0xd8f0c0, glow: 1 }); } gb.pop(); c.objs.push({ kind: 'door', x, y: 0, z: z - 1.2, r: 1.8, to: 'vale', out: { x: f.x + .5, z: f.z + 8.5, yaw: Math.PI }, name: 'Out into the Tuskwood' }); c.fires.push({ x, y: 2.2, z: z - 1, c: [.75, .9, .6] }); }
@@ -732,7 +731,7 @@ export function buildOak() {
   gb.plane(cols * S4 + 60, rows * S4 + 60, { p: [0, -.06, 0], r: [-Math.PI / 2, 0, 0], col: 0x241a12, tile: TILE.cave, uvS: .25 });
   for (const [i, j, k] of [[3, 2, 'duskcap'], [5, 4, 'moonmoss'], [10, 2, 'duskcap'], [14, 5, 'moonmoss'], [2, 7, 'duskcap'], [5, 8, 'moonmoss'], [3, 11, 'duskcap'], [8, 11, 'moonmoss'], [13, 9, 'duskcap'], [11, 6, 'moonmoss']]) if (floor(i, j)) { const x = px(i) + 1.2, z = pz(j) - 1.2; grow(k, x, z, `oak_${k}_${i}_${j}`); if (k === 'moonmoss') c.fires.push({ x, y: .5, z, c: [.35, .8, .6] }); }
   c.mobs.push({ mob: 'spider', x: px(6), z: pz(6) }, { mob: 'spider', x: px(12), z: pz(7) }, { mob: 'spider', x: px(12) + 1, z: pz(8) }, { mob: 'spider', x: px(9), z: pz(11) }, { mob: 'spider', x: px(8), z: pz(11) + 1 });
-  under(c, gb, rows, cols, at, px, pz, 'oak', W, 4.2, new Set([[3, 2], [5, 4], [10, 2], [14, 5], [2, 7], [5, 8], [3, 11], [8, 11], [13, 9], [11, 6]].map(String)), 1);
+  { const hung = new Set(); under(c, gb, rows, cols, at, px, pz, 'oak', W, 4.2, new Set([[3, 2], [5, 4], [10, 2], [14, 5], [2, 7], [5, 8], [3, 11], [8, 11], [13, 9], [11, 6]].map(String)), 1, hung); roughWalls(gb, 'bark', rough, at, hung, W, 4.2); }
   c.group.add(gb.mesh(M.worldIn)); c.gb = null; for (const o of c.loose || []) { o.mesh = itemMesh(o.item); o.mesh.position.set(o.x, o.y, o.z); c.group.add(o.mesh); }
   return c;
 }
@@ -809,7 +808,7 @@ export function buildCellars() {
     if ((i + j) % 2 === 0 && ch === '.') {      // props and a beam, in the passages only (a frame standing in the middle of a room looks like a gallows)
       if (!floor(i - 1, j) && !floor(i + 1, j)) { if (!put(gb, 'm_prop', { p: [x, 0, z] })) { for (const s of [-1, 1]) gb.box(.24, 3.3, .24, { p: [x + s * 1.78, 1.65, z], col: DARKW }); gb.box(3.9, .26, .28, { p: [x, 3.3, z], col: DARKW }); } }
       else if (!floor(i, j - 1) && !floor(i, j + 1) && !put(gb, 'm_prop', { p: [x, 0, z], ry: Math.PI / 2 })) { for (const s of [-1, 1]) gb.box(.24, 3.3, .24, { p: [x, 1.65, z + s * 1.78], col: DARKW }); gb.box(.28, .26, 3.9, { p: [x, 3.3, z], col: DARKW }); } }
-    if (ch === 'w') gb.plane(S4, S4, { p: [x, .07, z], r: [-Math.PI / 2, 0, 0], col: 0x2f6a86 });      // the flooded store
+    if (ch === 'w') (c.pool0 = c.pool0 || []).push([x, z]);      // the flooded store
     if (ch === 'E') { c.spots.in = { x, z: z + 1 }; gb.push(x, 0, z - 1.9); if (!put(gb, 'd_up', { p: [0, 0, -.1], t: [W[1]] })) { gb.box(2, 2.7, .2, { p: [0, 1.35, 0], col: DARKW }); gb.plane(1.5, 2.3, { p: [0, 1.15, .12], col: 0xcfe4f4, glow: 1 }); for (let k = 0; k < 4; k++) gb.box(1.6, .22, .4, { p: [0, .11 + k * .22, .5 + (3 - k) * .4], col: STONE }); } gb.pop();
       c.objs.push({ kind: 'door', x, y: 0, z: z - 1.2, r: 1.8, to: 'vale', out: { x: -20.6, z: -17, yaw: -Math.PI / 2 }, name: 'Up to the yard' }); c.fires.push({ x, y: 2.2, z: z - 1, c: [.7, .85, 1] }); casks(x + 9, z + 2.6, 3); container('crate', 'crate', x + 3.2, z - 1.2, .3, { cell: c, y: 0 }); }
     if (ch === 'T') { gb.push(x - 1.9, 0, z, Math.PI / 2); if (!put(gb, 'd_exit', { p: [0, 0, -.1], t: [W[1]] })) { gb.box(2, 2.5, .2, { p: [0, 1.25, 0], col: DARKW }); gb.plane(1.5, 2.1, { p: [0, 1.05, .12], col: 0x8a7a66, tile: TILE.door, uvFit: 1 }); } gb.pop();
@@ -830,6 +829,7 @@ export function buildCellars() {
   }
   gb.plane(cols * S4 + 60, rows * S4 + 60, { p: [0, -.06, 0], r: [-Math.PI / 2, 0, 0], col: 0x2c241e, tile: TILE.cave, uvS: .25 });
   for (const [i, j] of [[2, 2], [2, 4], [5, 5], [8, 5], [6, 7], [10, 7], [14, 7], [15, 5], [3, 9], [12, 9], [12, 11], [10, 12], [13, 14]]) if (floor(i, j)) { lamps.add(i + ',' + j); lamp(px(i) + 1.7, pz(j) - 1.7); }
+  if (c.pool0) { const m = poolWater(c.pool0, (a, b) => at(Math.round((a - 2) / S4 + cols / 2), Math.round((b - 2) / S4 + rows / 2)) === 'w', { deep: WATER.mine[0], shallow: WATER.mine[1], rock: (a, b) => at(Math.round((a - 2) / S4 + cols / 2), Math.round((b - 2) / S4 + rows / 2)) === '#' }); m.renderOrder = 2; c.group.add(m); }
   under(c, gb, rows, cols, (i, j) => { const k = at(i, j); return k === '.' && i > 9 && i < 15 && j < 5 ? 'M' : k; }, px, pz, 'cellar', W, 4.2, lamps);
   c.mobs.push({ mob: 'rat', x: px(8), z: pz(7) }, { mob: 'rat', x: px(13), z: pz(7) + 1 }, { mob: 'rat', x: px(12), z: pz(10) }, { mob: 'spider', x: px(15), z: pz(5) });
   c.group.add(gb.mesh(M.worldIn)); c.gb = null; for (const o of c.loose || []) { o.mesh = itemMesh(o.item); o.mesh.position.set(o.x, o.y, o.z); c.group.add(o.mesh); }

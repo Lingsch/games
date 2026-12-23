@@ -1,6 +1,24 @@
 // Wayfarer: what you see when you look closely, and what is written on things (Build 16.47). Plain description: what is there, and what it
 // tells you. everything.js picks one by the thing's own number, so the same thing always says the same.
 export const LOOK = {
+  // the deep places of the open country
+  crucible: ['The metal has set in it, half poured. Whoever was holding the tongs let go.', 'Slag has run down the outside and hardened in drops.'],
+  wrack: ['The rollers still turn. Somebody has kept them oiled.', 'The ropes have been cut, all four of them, from the inside.'],
+  gibbet: ['It hangs from one hook. It has turned so often that the chain has worn a groove in the beam.', 'There is a coat in it, and what was in the coat.'],
+  husk: ['A skin, split along the back. What came out of it was larger than what went in.', 'It is light and dry, and it holds the shape of every leg.'],
+  eggs: ['They are warm, and close together. One of them moves when your shadow crosses it.', 'The shells are soft. You can see something curled up in the nearest.'],
+  icicles: ['They have been growing here longer than the town has stood.', 'There is a line of dirt in the ice for every summer. You stop counting at two hundred.'],
+  iceman: ['A man, standing, with one hand out in front of him. The ice has taken the colour out of his clothes and left his face as it was.', 'He is not old. There is a ring on the hand, and a rope around his waist that goes on into the ice.'],
+  drift: ['It has come in a little at a time. Under it the floor is dry and clean.', 'Something has walked over it since it settled, and has not walked back.'],
+  mural: ['The figures come up to a door, one behind another. On the other side of the door there are fewer of them.', 'The paint is thick at hand height, where it has been put back many times over.', 'A line of people, each with a light. The last one has been painted over.'],
+  glyphs: ['Rows of small signs, cut deep. The same one comes at the end of every row.', 'Somebody has been over the lower rows with a chisel, and has not reached the upper ones.'],
+  geode: ['A plain round stone from outside. Inside it is all points, and every point has a light of its own.', 'It broke in two along a line, as if it had been waiting to.'],
+  greattomb: ['The lid took forty people to set down. The marks of the rollers are still in the floor.', 'There is a name along the edge, in letters as long as your hand. It has been cut in two different alphabets.'],
+  stoneface: ['The mouth is open wide enough to walk into. The step below it is worn in the middle.', 'The eyes are hollow, and there is soot in them. There were fires in there.'],
+  greatengine: ['It is taller than a house, and most of it goes on below the floor.', 'One of the wheels is turning, very slowly. Nothing you can see is turning it.'],
+  greatroot: ['It is as thick as a tower, and it goes on down.', 'When you put a hand on it, something moves away on the inside.'],
+  greatlamp: ['Bronze, on a foot like the foot of a bird. The bowl is full.', 'The oil in it is old and has gone dark, but it would burn.'],
+  opengrave: ['The earth at the edge is dry. It has been open for a long time.', 'It has been dug from below.'],
   powder: ['Black powder, packed tight. Keep fire away from it.', 'The lid is waxed shut against the damp. One spark would do it.'],
   vat: ['Dye, dark and still warm. Whatever goes in comes out that colour.', 'The liquid is thick, with a skin on it. A paddle leans against the side.'],
   boulder: ['Heavy enough that nobody has ever moved it.', 'Weather has rounded one side. The other is still sharp.'],

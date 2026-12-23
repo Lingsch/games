@@ -32,16 +32,16 @@ X.enchScan();
 const enchantable = d => d && !d.unique && !d.ench && !d.quest && (d.type === 'weapon' || d.type === 'armor' || d.type === 'shield' || d.wear) && !d.tool;
 export function enchant(id, fx, spirit) {
   const d = ITEMS[id], w = d?.type === 'weapon', T = w ? WEAPON_FX : ARMOUR_FX; if (!enchantable(d) || !T[fx] || !know()[w ? 'w' : 'a'].includes(fx) || !R.itemCount(spirit) || !SPIRIT[spirit] || !R.itemCount(id)) return null;
-  const mag = Math.max(1, Math.round(T[fx][0] * SPIRIT[spirit][0] * (.6 + R.sk('rune') / 125) * (T[fx][0] <= 1 ? 0 : 1) * 10) / 10) || 1, E = reg(), nid = `${id}~${++E.n}`, e = { base: id, fx, mag: T[fx][0] <= 1 ? 1 : mag, w };
+  const mag = Math.max(1, Math.round(T[fx][0] * SPIRIT[spirit][0] * (R.hasPerk('rune', 3) ? 1.33 : 1) * (.6 + R.sk('rune') / 125) * (T[fx][0] <= 1 ? 0 : 1) * 10) / 10) || 1, E = reg(), nid = `${id}~${++E.n}`, e = { base: id, fx, mag: T[fx][0] <= 1 ? 1 : mag, w };
   E.items[nid] = e; make(nid, e); const slot = Object.keys(S.eq).find(k => S.eq[k] === id), stolen = (S.inv.find(i => i.id === id)?.s || 0) > 0;
-  R.removeItem(spirit, 1); R.removeItem(id, 1); R.addItem(nid, 1, stolen); R.addItem('wicklamp', 1); if (slot) { S.eq[slot] = nid; X.regear?.(); }
+  R.removeItem(spirit, 1); R.removeItem(id, 1); R.addItem(nid, 1, stolen); R.moveRunes(id, nid); R.addItem('wicklamp', 1); if (slot) { S.eq[slot] = nid; X.regear?.(); }
   R.gain('rune', 20); X.sfx?.('anvil'); S.stats.enchanted = (S.stats.enchanted || 0) + 1; return nid;
 }
 export function breakDown(id) {
   const d = ITEMS[id]; if (!d || !R.itemCount(id) || d.quest) return null; const got = [];
   if (d.hit && WEAPON_FX[d.hit[0]] && learn('w', d.hit[0])) got.push(WEAPON_FX[d.hit[0]][1]);
   if (d.fx && !Array.isArray(d.fx)) for (const k in d.fx) if (ARMOUR_FX[k] && learn('a', k)) got.push(EFFECTS[k]?.n || k);
-  const r = S.runed[id]; if (r && R.RUNE_FX[r]) { if (learn('w', R.RUNE_FX[r].w[0])) got.push(WEAPON_FX[R.RUNE_FX[r].w[0]][1]); if (learn('a', R.RUNE_FX[r].a[0])) got.push(EFFECTS[R.RUNE_FX[r].a[0]].n); }
+  for (const r of R.runesOn(id)) { if (learn('w', R.RUNE_FX[r].w[0])) got.push(WEAPON_FX[R.RUNE_FX[r].w[0]][1]); if (learn('a', R.RUNE_FX[r].a[0])) got.push(EFFECTS[R.RUNE_FX[r].a[0]].n); }
   R.removeItem(id, 1); R.gain('rune', 10); X.sfx?.('craft'); return got;
 }
 const breakable = id => { const d = ITEMS[id]; return d && !d.quest && ((d.fx && !Array.isArray(d.fx) && Object.keys(d.fx).some(k => ARMOUR_FX[k])) || (d.hit && WEAPON_FX[d.hit[0]]) || !!S.runed[id]) && (d.type === 'weapon' || d.type === 'armor' || d.type === 'shield' || d.wear); };

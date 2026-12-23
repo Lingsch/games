@@ -128,7 +128,7 @@ const LAND = {
   choir(c, n, homes, far) { for (let i = 0; i < n * 2; i++) { const q = far(8, 140, 1.2); if (!q) continue; const yaw = rnd.n() * 6; lie(c, 'r_grave', q.x, q.z, yaw, .95 + rnd.n() * .2, 80, 1.1);
       if (i % 5 === 0) { const s = Math.sin(yaw), k = Math.cos(yaw), x = q.x + 1.25 * k - .75 * s, z = q.z - 1.25 * s - .75 * k, y = c.hgt(x, z); lay('r_bowl', x, y, z, rnd.n() * 6, 1.15, 0, 90); solid(c, { x, z, r: .4, low: true }); c.fires.push({ x, y: y + .85, z, c: [.55, 1, .8], ruin: 1 }); } } },
   // the street fallen in, where nobody can cross; and the Watch's barricade, if they built it
-  folly(c, n, homes, far) { for (let i = 0; i < n; i++) { const q = far(10, 120, 2.5 + rnd.n() * 3, 1.7); if (!q) continue; const r = q.r; lie(c, 'r_shaft', q.x, q.z, rnd.n() * 6, [r, 1 + r * .22, r], 110, r); solid(c, { x: q.x, z: q.z, r: r * .85 }); }
+  folly(c, n, homes, far) { for (let i = 0; i < n; i++) { const q = far(10, 120, 2.5 + rnd.n() * 3, 1.7); if (!q) continue; const r = q.r; lie(c, 'r_shaft', q.x, q.z, rnd.n() * 6, [r, 1 + r * .22, r], 110, r); (c.shafts = c.shafts || []).push({ x: q.x, z: q.z, r }); solid(c, { x: q.x, z: q.z, r: r * .85 }); }
     const s = built.safe[0]; if (s) for (let i = 0; i < 16; i++) { if (i % 4 === 0) continue; const a = i / 16 * Math.PI * 2 + .2, x = s.p.x + Math.sin(a) * 16.5, z = s.p.z + Math.cos(a) * 16.5; if (!open(c, x, z, 1.5, homes)) continue; lay('r_barr', x, c.hgt(x, z), z, a + (rnd.n() - .5) * .3, .95 + rnd.n() * .15, 0, 80); solid(c, { x, z, hw: 1.6, hd: .55, yaw: a }); } },
   // pools of fire that burn to stand in; Harron's stones round Little Hollin, if they were closed
   harron(c, n, homes, far) { for (let i = 0; i < n; i++) { const q = far(10, 160, 2 + rnd.n() * 2.6, 1.5); if (!q) continue; const r = q.r; lie(c, 'r_fire', q.x, q.z, rnd.n() * 6, [r, 1 + r * .28, r], 110, r); pools.push({ x: q.x, z: q.z, r }); if (i % 2 === 0) c.fires.push({ x: q.x, y: q.y + .6, z: q.z, c: [1, .5, .2], ruin: 1 }); }
@@ -171,7 +171,7 @@ function unbuild() { if (!built) return; const c = built.cell; c.group.remove(bu
 X.coldHearth = e => !!built && !e.ruin && landOf(e.x, e.z) === 'vale';
 
 // ---------- its master ----------
-function bossTick() { const f = F(), R0 = RUINS[f.line], b = R0.boss, w = S.world.vfall; if (w.bossDown) return; const p = G.player, s = spot(b.at); if (!s || Math.hypot(p.x - s.x, p.z - s.z) > 90) return;
+function bossTick() { const f = F(), R0 = RUINS[f.line], b = R0.boss, w = S.world.vfall; if (w.bossDown || X.sagaEase?.()) return; const p = G.player, s = spot(b.at); if (!s || Math.hypot(p.x - s.x, p.z - s.z) > 90) return;
   if (G.ents.some(e => e.ruinBoss && !e.dead)) return; const d = MOBS[b.mob]; if (!d) return; const e = Gm.spawnMob(b.mob, s.x + 3, s.z + 3, { r: 18 });
   const k = (f.mods || []).length ? f.tags.reduce((a, t) => a * (t.endsWith('-') ? .85 : 1.15), 1) : 1, L = 40 + f.sev * 5;
   e.ruin = 1; e.ruinBoss = 1; e.boss = true; e.lvl = Math.max(L, (S.lvl || 1) + 16); e.name = b.name; e.def = { ...d, n: b.name, dmg: Math.round(b.dmg * (.8 + f.sev * .1) * k), loot: [['gold', 1, 400], ['p_heal2', 1, 2]] }; e.hp = e.hpMax = Math.round(b.hp * (.8 + f.sev * .12) * k); e.scale = 1.6; if (e.model?.root) e.model.root.scale.setScalar(1.6);
@@ -188,7 +188,7 @@ let tB = 0, embT = 0;
   if (f.line === 'harron') { embT -= dt; if (embT <= 0) { embT = .25; V.burst(p.x + (Math.random() - .5) * 16, p.y + 4 + Math.random() * 4, p.z + (Math.random() - .5) * 16, [1, .5, .2], 2, .6); } }
   if (!f.seenSafe) for (const z of safeZones()) if (Math.hypot(z.p.x - p.x, z.p.z - p.z) < z.r) { f.seenSafe = 1; X.toast?.(z.why, 'quest'); } }; }
 // the air of the ruin, laid over the hour's own light
-X.afterEnv = (dt, c) => { const f = F(); if (!f || !c?.outdoor || c.id !== 'vale' || X.playerLand?.() !== 'vale') return; const R0 = RUINS[f.line], k = S.world.vfall.bossDown ? .55 : .85;
+X.afterEnv = (dt, c) => { const f = F(); if (!f || !c?.outdoor || c.id !== 'vale' || X.playerLand?.() !== 'vale') return; const R0 = RUINS[f.line], k = S.world.vfall.closed ? .24 : S.world.vfall.bossDown ? .55 : .85;
   U.uFogCol.value.lerp(C(R0.fog), k); U.uSunCol.value.multiply(new THREE.Color(...R0.sun).lerp(new THREE.Color(1, 1, 1), 1 - k)); U.uShade.value.lerp(new THREE.Color(...R0.shade), k);
   SKY.uTop.value.lerp(C(R0.sky[0]), k); SKY.uMid.value.lerp(C(R0.sky[1]), k); SKY.uBot.value.lerp(C(R0.sky[2]), k); SKY.uStars.value *= 1 - k; for (const m of env.cmat || []) m.color.lerp(C(R0.sky[2]).lerp(C(R0.fog), .35), k * .85);
   U.uFogNear.value = Math.min(U.uFogNear.value, R0.near / k * .85); U.uFogFar.value = Math.min(U.uFogFar.value, R0.far / k * .85); };

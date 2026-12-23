@@ -29,11 +29,11 @@ window.GAMES = [
   {
     title: "Wayfarer",
     folder: "wayfarer",
-    version: "Build 17.0",
+    version: "Build 17.2",
     updated: "December 2026",
     kind: "Open-world RPG, solo",
-    blurb: "The Vale of Hulrouhn in cartoon 3D, a hundred years after the summoner wars. No class and no main road: twenty-five skills that rise as you use them, a town that keeps its own hours, and a Watch that keeps count. Talk, trade, forge, brew, pick locks, pick pockets, dig up graves, take work from five houses, pay the fine or run. Anyone can die. The story carries on without them. Past the Vale lies a whole world made from your own seed, with walled cities where every door opens, and four apocalypses that spread from town to town.",
-    facts: ["Cities from your own seed", "Four apocalypses", "A boat, a glider, a fiddle"],
+    blurb: "The Vale of Hulrouhn in cartoon 3D, a hundred years after the summoner wars. No class and no main road: twenty-five skills that rise as you use them, a town that keeps its own hours, and a Watch that keeps count. Talk, trade, forge, brew, pick locks, pick pockets, dig up graves, take work from five houses, pay the fine or run. Anyone can die. The story carries on without them. Past the Vale lies a whole world made from your own seed, with walled cities where every door opens, deep places under every land, and four apocalypses that spread from town to town.",
+    facts: ["Cities and dungeons from your own seed", "Four apocalypses", "A boat, a glider, a fiddle"],
     accent: "#3fa0e8"
   },
   {

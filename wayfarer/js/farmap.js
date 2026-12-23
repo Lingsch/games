@@ -34,7 +34,7 @@ const off = n => n / 2 - 1;
 const landOn = (i, j, n) => F.landAt(seed(), i - off(n), j - off(n), size());
 const here = () => G.cell?.far || G.cell?.makers || null;
 // which ravage has a land: the one whose front it lies behind, or the one that took the world
-const ravOf = L => FS().worldRav || RKEY[L.dir] || 'lich';
+const ravOf = L => FS().worldRav || (X.ruinOf?.(L.dir) || RKEY[L.dir]) || 'lich';
 export function draw(cv, sel) { const g = cv.getContext('2d'), W = cv.width, n = nOf(), cs = W / n, H = here(), far = FS();
   g.fillStyle = '#16202c'; g.fillRect(0, 0, W, W); const counts = { whole: 0, afraid: 0, battle: 0, ruined: 0, seen: 0, done: 0, guild: 0 };
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const L = landOn(i, j, n), x = i * cs, y = j * cs, home = L.gx === 0 && L.gy === 0, st = home ? 'whole' : stateOf(L), ls = far.lands[L.id];
@@ -62,7 +62,7 @@ function star(g, x, y, r) { g.beginPath(); for (let i = 0; i < 10; i++) { const 
 // what each front is up to, in a sentence
 export function frontsSay() { const far = FS(), fr = far.fronts || {}, out = [], n = nOf();
   if (far.worldRav) out.push(`<b>${RNAME[far.worldRav]}</b> has the whole world, at your word. Lands with one of your societies are only afraid. Any envoy will take "Call it home".`);
-  for (const dir of ['north', 'east', 'south', 'west']) { const f = fr[dir], k = RKEY[dir]; if (!f) continue; const reach = Math.floor((dayNow() - f.day) / (f.pace || 6)) + 1 - (f.held || 0), r = Math.max(0, Math.min(reach, n / 2));
+  for (const dir of ['north', 'east', 'south', 'west']) { const f = fr[dir], k = X.ruinOf?.(dir) || RKEY[dir]; if (!f) continue; const reach = Math.floor((dayNow() - f.day) / (f.pace || 6)) + 1 - (f.held || 0), r = Math.max(0, Math.min(reach, n / 2));
     out.push(`<b style="color:${RCOL[k][1]};-webkit-text-stroke:.4px #222">■</b> <b>${RNAME[k]}</b>, ${dir}: ${r <= 0 ? 'pushed back to where it started' : r >= n / 2 ? 'has gone as far as there is to go' : `fighting ${r} land${r === 1 ? '' : 's'} out`}, and still spreading${f.held ? `. You have set it back ${f.held}` : ''}.`); }
   if (!out.length) out.push('No front is moving. The four lands have held, or nobody has lost one yet. Enjoy the map while it is all one colour scheme.');
   return out; }
