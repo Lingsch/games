@@ -55,7 +55,7 @@ export const ALT = {
       vintage: { n: 'A gift from Gaul', d: 'A merchant who made his money here has sent a whole ship of wine for the feast.' },
       exiles: { d: 'A ship full of people who heard that there is work here.' }
     }),
-    help: help(A, { Bread: ['Bread', 'One harvest a year will not feed a big city, least of all with this much rain. Fields help at the start, and after that the grain comes by ship. Order fleets from the City button. Nobody sails in winter, so fill the granaries before the season closes.'] })
+    help: help(A, { Bread: ['Bread', 'One harvest a year will not feed a big city, least of all with this much rain. Fields help at the start. Past about 300 people a good part of the grain has to come by ship, and past 900 most of it. Order fleets from the City button. A harbor unloads one ship a season, and one more for every two people who work there. Nobody sails in winter, so fill the granaries before the season closes.'] })
   }),
   alexandria: A => ({
     feasts: ['The feast of Serapis', 'The day the river rises', 'The finding of Osiris', 'The night of torches'],
@@ -80,7 +80,7 @@ export const ALT = {
       flood: { n: 'The lake is up', d: 'The canal from the Nile has spilled over, and the low streets have to be shoveled out.' },
       good: { d: 'The river rose to just the right mark this year. The threshing floors are full, and the price of bread has dropped by half.' }
     }),
-    help: help(A, { Bread: ['Bread', 'The Delta grows more grain than any other country, and grain boats come down the river at half the usual price. A big city still eats more than its own fields can give. Order fleets from the City button. Nobody sails in winter, so fill the granaries before the season closes.'] }),
+    help: help(A, { Bread: ['Bread', 'The Delta grows more grain than any other country, and grain boats come down the river at half the usual price. A big city still eats more than its own fields can give. Order fleets from the City button. A harbor unloads one ship a season, and one more for every two people who work there. Nobody sails in winter, so fill the granaries before the season closes.'] }),
     hints: byId(A.hints, { harbor: { t: 'Your own fields will not keep up for long. Build a harbor, then order grain boats with the City button.' }, fleet: { t: 'Order a grain fleet. Nobody sails in winter, so the boats have to come before then.' } })
   })
 };
