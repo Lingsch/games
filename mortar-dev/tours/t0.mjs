@@ -1,0 +1,2 @@
+// what somebody sees who opens the game: the title, the ages, the draws
+export default async T => { const { js, shot, wait, text } = T, n = process.env.N || 'p'; await wait(1200); await shot('t0_a_' + n); await text('New city'); await wait(700); await shot('t0_b_' + n); console.log(await js(async () => { const I = await import('/mortar/js/ages/index.js'); return Object.keys(I.BUILT).join() + ' | ' + document.querySelector('.full').innerText.replace(/\n/g, ' / ').slice(0, 500); })); };

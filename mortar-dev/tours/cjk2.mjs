@@ -1,0 +1,5 @@
+// the coin job with twelve coins and many weighings, and the copying job, at whatever size
+import { city } from './lib.mjs';
+export default async T => { const { js, shot, wait } = T, n = process.env.N || 'p'; await city(T, process.env.C || 'c18', 'Testing'); await js(() => { app.setSpeed(0); app.hud.panel(null); }); const quit = () => js(() => { app.job?.quit?.(); document.querySelectorAll('.modal').forEach(m => m.shut?.()); });
+  for (let i = 0; i < 40; i++) { if (await js(() => { app.play('coin'); const t = document.querySelector('#job .hd').innerText; if (/12 coins/.test(t)) return true; app.job.quit(); return false; })) break; } await wait(300); for (let k = 0; k < 6; k++) { await js(() => { const j = app.job.job; const b = [...document.querySelectorAll('#job .ft button')]; b.find(x => /Clear/.test(x.textContent)).click(); for (const q of '12345678') j.key({ key: q }); b.find(x => /Weigh/.test(x.textContent)).click(); }); await wait(1700); } await wait(500); await shot('cr_c_' + n); await quit(); await wait(200);
+  await js(() => app.play('proof')); await wait(600); await shot('cr_p_' + n); await quit(); };

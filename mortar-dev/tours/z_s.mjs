@@ -1,2 +1,0 @@
-import { city } from './lib.mjs';
-export default async T => { const { js, wait } = T; await city(T, 'm26', 'Testing'); await wait(500); console.log(await js(async () => { const G = app.G, V = await import('/mortar/js/ages/mills-view.js'), l = []; for (const b of G.S.b) { const s = G.def(b).smoke; if (s) l.push([b.k, b.x, b.y, 'w' + b.w, 'sm' + s, JSON.stringify(V.chimney(G, b))].join(' ')); } return l.slice(0, 14).join('\n') + '\nwind ' + JSON.stringify(G.wind) + ' art ' + typeof app.town.art.chimney; })); };

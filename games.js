@@ -9,11 +9,11 @@ window.GAMES = [
   {
     title: "Time and Mortar",
     folder: "mortar",
-    version: "Build 3.0",
+    version: "Build 4.0",
     updated: "December 2026",
     kind: "City builder through the ages",
-    blurb: "Every age of history is a city of its own, with its own land, buildings and rules. Three ages are ready. In the Cave Age you keep the fire going, follow the herds, make tools and clothes, and raise a great work before you settle for good. In Sumer you dig canals, fight the salt in the fields, pay for kings and gods, and watch the city climb on its own ruins. In Rome you bring spring water down from the hills over stone arches, feed the city by ship, and keep the crowd happy with bread and races. Playing well earns Keystones, which draw new ages, places, buildings and people. The other ages come one at a time.",
-    facts: ["3 ages, 12 lands", "98 buildings, 12 great works", "12 sliders, easy to extreme"],
+    blurb: "Every age of history is a city of its own, with its own land, buildings and rules. Four ages are ready. In the Cave Age you keep the fire going, follow the herds, make tools and clothes, and raise a great work before you settle for good. In Sumer you dig canals, fight the salt in the fields, pay for kings and gods, and watch the city climb on its own ruins. In Rome you bring spring water down from the hills over stone arches, feed the city by ship, and keep the crowd happy with bread and races. In Constantinople two crowds of racing fans can bring down the whole city, silkworms come home in a walking stick, and the gold coin has to stay gold. Playing well earns Keystones, which draw new ages, places, buildings and people. The other ages come one at a time.",
+    facts: ["4 ages, 16 lands", "143 buildings, 16 great works", "12 sliders, easy to extreme"],
     accent: "#d9a24a"
   },
   {
