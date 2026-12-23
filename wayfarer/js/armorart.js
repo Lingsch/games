@@ -11,6 +11,7 @@ import { REF } from './armref.js';
 import { M as MATS_ } from './toon.js';
 import { unzip, openPacked } from './packed.js';
 import { HAND } from './armhand.js';
+import { buildWear, underWear, fetchWear, wearOf } from './folkwear.js';
 
 const have = {}, waiting = {}, ARTV = 1;
 export const hasSuit = id => !!id && SUITS.has(id);
@@ -73,32 +74,39 @@ function neckCol(src) { let lo = 9, c = [.8, .6, .5]; for (let i = 0; i < src.J.
 // src: { key, P, J, names, C, at, thin }; skin: the body's own mesh; gear: the looks being worn
 const PIECES = ['chest', 'legs', 'feet', 'hands', 'head', 'back'];
 export const suitsOf = gear => suitOn() ? PIECES.filter(k => hasSuit(gear?.[k]?.art)).map(k => ({ slot: k, id: gear[k].art, tints: [gear[k].col, gear[k].col2, gear[k].trim, gear[k].orb] })) : [];
-export function wearSuits(root, B, mat, skin, gear, src) { const want = suitsOf(gear); if (!want.length || !skin) return null;
+export function wearSuits(root, B, mat, skin, gear, src) { const want = suitsOf(gear); if (!skin || !want.length && !src.folk) return null;
   const skel = new THREE.Skeleton(BODY.map(n => B[n])), slot = { mesh: null, ids: want.map(w => w.id), ready: false };      // taken now, at rest, whenever the art lands
-  Promise.all(want.map(w => have[w.id] || fetchSuit(w.id))).then(done => { const list = want.map((w, i) => ({ s: done[i], tints: w.tints, id: w.id, slot: w.slot })).filter(l => l.s); if (!list.length || root.userData.gone) return;
+  Promise.all(want.map(w => src.folk ? wearOf(w.id) || fetchWear(w.id) : have[w.id] || fetchSuit(w.id))).then(done => { const list = want.map((w, i) => ({ s: done[i], tints: w.tints, id: w.id, slot: w.slot })).filter(l => l.s); if (!list.length && !src.folk || root.userData.gone) return;
     const J = root.userData.dress = { root, src, list, skin, slot, skel, mat, lod: null }, e = G.ents.find(q => q.model?.root === root); if (!e || e === G.player || !X.dressLoop) fitOne(J, 1); else wait = 0; });      // the player at once; everybody else in turn, nearest first
   return slot; }
 // Fit one person. near: 1 = every rivet; 0 = the simpler copy that is drawn from more than a few steps away
-function fitOne(J, near) { const { src, list, skin, slot } = J, M = sizeOf(src), key = M.id + '|' + (lite() ? 'l' : '') + list.map(l => l.id + (l.s.tinted ? l.tints.join() : '')).join('|') + (list.some(l => l.s.neck) ? neckCol(src).map(v => Math.round(v * 99)).join() : '') + (bareShin(list) ? partCol(src, 'legL', .3, .95).map(v => Math.round(v * 99)).join() : '');
+function fitOne(J, near) { if (J.src.folk) return fitFolk(J, near); const { src, list, skin, slot } = J, M = sizeOf(src), key = M.id + '|' + (lite() ? 'l' : '') + list.map(l => l.id + (l.s.tinted ? l.tints.join() : '')).join('|') + (list.some(l => l.s.neck) ? neckCol(src).map(v => Math.round(v * 99)).join() : '') + (bareShin(list) ? partCol(src, 'legL', .3, .95).map(v => Math.round(v * 99)).join() : '');
   let g = near ? FULL.get(key) : FAR.get(key); if (!g) { const full = FULL.get(key) || build(src, M, list); g = near ? full : coarse(full.attributes, full.index.array); if (near) FULL.put(key, g); else { FAR.put(key, g); if (!FULL.has(key)) full.dispose(); } }
-  if (!J.mesh) { const sk = J.mesh = new THREE.SkinnedMesh(g, J.mat); sk.bind(J.skel, new THREE.Matrix4()); sk.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, .9, 0), 2.6); sk.boundingBox = new THREE.Box3(new THREE.Vector3(-2, -1, -2), new THREE.Vector3(2, 2.8, 2)); sk.castShadow = skin.castShadow; sk.visible = skin.visible; sk.layers.mask = skin.layers.mask; J.root.add(sk);
+  if (!J.mesh) { const sk = putOn(J, g);
     const rules = rulesOf(list), body = J.body = skin.geometry; body.setIndex(keep(src, M, rules)); tuck(body, src, M, rules); for (const l of list) for (const [pt, hex] of l.s.dye || []) dye(body, src, pt, hex); slot.mesh = sk; J.root.userData.suit = sk; }
   J.mesh.geometry = g; if (!near && !J.bodyFar) J.bodyFar = coarse(J.body.attributes, J.body.index.array, 255); skin.geometry = near ? J.body : J.bodyFar; J.lod = near; if (!slot.ready) { slot.ready = true; slot.done?.(); } }
+function putOn(J, g) { const { skin } = J, sk = J.mesh = new THREE.SkinnedMesh(g, J.mat); sk.bind(J.skel, new THREE.Matrix4()); sk.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, .9, 0), 2.6); sk.boundingBox = new THREE.Box3(new THREE.Vector3(-2, -1, -2), new THREE.Vector3(2, 2.8, 2)); sk.castShadow = skin.castShadow; sk.visible = skin.visible; sk.layers.mask = skin.layers.mask; J.root.add(sk); return sk; }
+// the new people (Build 16.48, folkwear.js): the cloth is tied to the skin, whatever the body, so there is nothing to measure
+const rgb3 = h => new THREE.Color(h ?? 0xffffff).toArray();
+function fitFolk(J, near) { const { src, list, skin, slot } = J, NB = src.folk, key = NB.fk.sid + '|' + (lite() ? 'l' : '') + list.map(l => l.id + (l.s.tinted ? l.tints.join() : '')).join('|');
+  if (list.length) { let g = near ? FULL.get(key) : FAR.get(key); if (!g) { let full = FULL.get(key); if (!full) { const q = buildWear(NB.fk, list, lite(), rgb3); full = pack(q.P, q.N, q.C, q.SI, q.SW, q.IX); } g = near ? full : coarse(full.attributes, full.index.array, 2); if (near) FULL.put(key, g); else { FAR.put(key, g); if (!FULL.has(key)) full.dispose(); } }
+    if (!J.mesh) { const sk = putOn(J, g), u = underWear(NB, list, rgb3), body = J.body = skin.geometry; body.setIndex(u.index); if (u.P) body.setAttribute('position', new THREE.BufferAttribute(u.P, 3)); if (u.C) body.setAttribute('color', new THREE.BufferAttribute(u.C, 3, true)); slot.mesh = sk; J.root.userData.suit = sk; } J.mesh.geometry = g; } else J.body ||= skin.geometry; { const u = J.mat.uniforms, on = k => list.some(l => l.slot === k); if (u?.uUa) { const b = NB.R?.under?.bare; u.uUa.value.w = on('legs') || b ? 0 : Math.min(1, u.uUa.value.w); u.uUb.value.w = on('chest') || b ? 0 : Math.min(1, u.uUb.value.w); } }      // what stood in for the clothes until they came
+  if (!near && !J.bodyFar) J.bodyFar = coarse(J.body.attributes, J.body.index.array, 3, NB.headJoints); skin.geometry = near ? J.body : J.bodyFar; J.lod = near; if (!slot.ready) { slot.ready = true; slot.done?.(); } }
 // the last so many used are kept, and the rest let go of
 const shelf = n => { const m = new Map(); return { has: k => m.has(k), get(k) { const v = m.get(k); if (v) { m.delete(k); m.set(k, v); } return v; }, put(k, v) { m.set(k, v); if (m.size > n) { const o = m.keys().next().value; m.get(o).dispose(); m.delete(o); } }, size: () => m.size }; };
 const FULL = shelf(28), FAR = shelf(220);
 // ---------- from further off ----------
 // Points that fall in the same small cell are brought together, and triangles that close up are left out. Colours and the way
 // a surface faces are kept apart, so it is the same person with a quarter of the lines.
-function coarse(A, IX, unit = 1) { const P = A.position.array, N = A.normal.array, C = A.color.array, SI = A.skinIndex.array, SW = A.skinWeight.array, nk = N instanceof Int8Array ? 1 : 127, ck = C instanceof Uint8Array ? 1 : 255, wk = SW instanceof Uint8Array ? 1 : 255;
+function coarse(A, IX, unit = 1, heads = null) { const P = A.position.array, N = A.normal.array, C = A.color.array, SI = A.skinIndex.array, SW = A.skinWeight.array, nk = N instanceof Int8Array ? 1 : 127, ck = C instanceof Uint8Array ? 1 : 255, wk = SW instanceof Uint8Array ? 1 : 255;
   const nv = P.length / 3, to = new Int32Array(nv).fill(-1), cells = new Map(), verts = new Map(), cp = [], vc = [], src = [], out = [];
   for (let t = 0; t + 2 < IX.length; t += 3) { let a = -1, b = -1, c = -1;
-    for (let k = 0; k < 3; k++) { const i = IX[t + k]; let v = to[i]; if (v < 0) { const o = i * 3, y = P[o + 1], hd = y > 1.02 && SI[i * 4] === (unit === 1 ? 2 : -1) ? 1 : 0, sz = hd ? .040 : unit === 1 ? .056 : .036, ky = ((Math.round(P[o] / sz) + 90) * 181 + Math.round(y / sz) + 60) * 181 + Math.round(P[o + 2] / sz) + 90; let ci = cells.get(ky); if (ci === undefined) { ci = cp.length / 4; cells.set(ky, ci); cp.push(0, 0, 0, 0); } const q = ci * 4; cp[q] += P[o]; cp[q + 1] += y; cp[q + 2] += P[o + 2]; cp[q + 3]++;
+    for (let k = 0; k < 3; k++) { const i = IX[t + k]; let v = to[i]; if (v < 0) { const o = i * 3, y = P[o + 1], j0 = SI[i * 4], hd = unit === 3 ? heads[j0] : y > 1.02 && j0 === (unit < 3 ? 2 : -1) ? 1 : 0, sz = hd ? unit === 3 ? .026 : unit === 2 ? .034 : .040 : unit === 1 ? .056 : unit === 2 ? .046 : unit === 3 ? .044 : .036, ky = ((Math.round(P[o] / sz) + 90) * 181 + Math.round(y / sz) + 60) * 181 + Math.round(P[o + 2] / sz) + 90; let ci = cells.get(ky); if (ci === undefined) { ci = cp.length / 4; cells.set(ky, ci); cp.push(0, 0, 0, 0); } const q = ci * 4; cp[q] += P[o]; cp[q + 1] += y; cp[q + 2] += P[o + 2]; cp[q + 3]++;
         const hue = ((C[o] * ck) >> 5) * 64 + ((C[o + 1] * ck) >> 5) * 8 + ((C[o + 2] * ck) >> 5), face = (N[o] > 0 ? 1 : 0) + (N[o + 1] > 0 ? 2 : 0) + (N[o + 2] > 0 ? 4 : 0), vk = (ci * 512 + hue) * 8 + face; v = verts.get(vk); if (v === undefined) { v = src.length; verts.set(vk, v); src.push(i); vc.push(ci); } to[i] = v; } if (k === 0) a = v; else if (k === 1) b = v; else c = v; }
     if (vc[a] !== vc[b] && vc[b] !== vc[c] && vc[a] !== vc[c]) out.push(a, b, c); }
   const n = src.length, p = new Float32Array(n * 3), no = new Int8Array(n * 3), co = new Uint8Array(n * 3), si = new Uint8Array(n * 4), sw = new Uint8Array(n * 4);
   for (let v = 0; v < n; v++) { const i = src[v], q = vc[v] * 4, m = cp[q + 3]; for (let k = 0; k < 3; k++) { p[v * 3 + k] = cp[q + k] / m; no[v * 3 + k] = Math.max(-127, Math.min(127, N[i * 3 + k] * nk)); co[v * 3 + k] = Math.min(255, C[i * 3 + k] * ck); } for (let k = 0; k < 4; k++) { si[v * 4 + k] = SI[i * 4 + k]; sw[v * 4 + k] = Math.min(255, SW[i * 4 + k] * wk); } }
-  return pack(p, no, co, si, sw, new (n > 65535 ? Uint32Array : Uint16Array)(out)); }
+  const Q = pack(p, no, co, si, sw, new (n > 65535 ? Uint32Array : Uint16Array)(out)); if (A.aPt) { const f = A.aPt.array, t = new Float32Array(n * 2); for (let v = 0; v < n; v++) { t[v * 2] = f[src[v] * 2]; t[v * 2 + 1] = f[src[v] * 2 + 1]; } Q.setAttribute('aPt', new THREE.BufferAttribute(t, 2)); } return Q; }
 function pack(P, N, C, SI, SW, IX) { const Q = new THREE.BufferGeometry(), A = (a, n, z) => new THREE.BufferAttribute(a, n, z); Q.setAttribute('position', A(P, 3)); Q.setAttribute('normal', A(N, 3, true)); Q.setAttribute('color', A(C, 3, true)); Q.setAttribute('skinIndex', A(SI, 4)); Q.setAttribute('skinWeight', A(SW, 4, true)); Q.setIndex(A(IX, 1)); return Q; }
 // ---------- who needs fitting ----------
 // Called every frame (game.js). A few times a second it looks for people who have walked near or gone far, or whose clothes have

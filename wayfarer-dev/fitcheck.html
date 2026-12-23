@@ -1,0 +1,38 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#fff}canvas{display:block}</style></head><body><script type="module">
+import * as THREE from '../wayfarer/js/three.js';
+import * as FK from '../wayfarer/js/folk.js';
+import { buildWear, underWear, fetchWear, wearOf } from '../wayfarer/js/folkwear.js';
+import { full, KINDS, ORDER } from '../wayfarer/js/folkwho.js';
+window.__errs=[];addEventListener('error',e=>__errs.push(String(e.message)));addEventListener('unhandledrejection',e=>__errs.push('rej '+String(e.reason?.stack||e.reason)));
+const W=200,H=300,rd=new THREE.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});rd.outputColorSpace=THREE.LinearSRGBColorSpace;rd.setPixelRatio(1);rd.setSize(W,H,false);document.body.append(rd.domElement);
+const sc=new THREE.Scene();sc.background=new THREE.Color(0,0,0);const cam=new THREE.OrthographicCamera(-.6,.6,.9,-.9,.1,20);
+const mat=(r,g,b,s)=>new THREE.MeshBasicMaterial({color:new THREE.Color(r,g,b),side:s||THREE.FrontSide});
+const mSkin=mat(1,0,1),mHid=mat(1,0,0),mCloth=mat(0,1,0),mBack=mat(0,.4,0,THREE.BackSide),mOther=mat(0,0,1);
+const geo=(P,ix)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setIndex(new THREE.BufferAttribute(ix instanceof Array?new Uint32Array(ix):ix,1));return g};
+const px=new Uint8Array(W*H*4),p2=new Uint8Array(W*H*4),lab=new Int32Array(W*H),st=new Int32Array(W*H);
+const VIEWS=[[0,.10],[1.57,.10],[3.14,.10],[4.71,.10],[.4,.62],[3.5,.62]];
+function score(){ // small islands of skin in cloth, and holes
+  rd.getContext().readPixels(0,0,W,H,rd.getContext().RGBA,rd.getContext().UNSIGNED_BYTE,px);let hole=0,poke=0,cloth=0;lab.fill(0);let id=0;const kind=i=>{const r=px[i*4],g=px[i*4+1],b=px[i*4+2];return r>128&&b>128?1:r>128?2:g>60?3:b>128?4:0};
+  for(let i=0;i<W*H;i++){const k=kind(i);if(k===3)cloth++;if(k===2&&!(p2[i*4+1]>200&&p2[i*4]<60))hole++;if(k!==1||lab[i])continue;id++;let n=0,t=0,c=0,o=0;st[t++]=i;lab[i]=id;while(t){const q=st[--t];n++;const x=q%W;for(const e of [q-1,q+1,q-W,q+W]){if(e<0||e>=W*H)continue;if(e===q-1&&!x||e===q+1&&x===W-1)continue;const z=kind(e);if(z===1){if(!lab[e]){lab[e]=id;st[t++]=e}}else if(z===3)c++;else o++;}}if(n<140&&c>o*5)poke+=n;}
+  return [hole,poke,cloth]; }
+const BODIES={};const body=(kin,fem,b)=>{const key=kin+fem+JSON.stringify(b);if(BODIES[key])return BODIES[key];const R=full({kin,fem,set:0,face:{},draw:{},body:b||{},feats:{},col:{},paint:{}});return BODIES[key]=FK.makeFolk(R)};
+const slotOf=(id,s)=>s.ch&&!s.ni0?null:null;
+window.SLOT={};
+export function one(id,slot,kin,fem,b,draw){ const NB=body(kin,fem,b),s=wearOf(id),list=[{s,id,slot,tints:[0xffffff,0xffffff,0xffffff,0xffffff]}],rgb=()=>[1,1,1],w=buildWear(NB.fk,list,false,rgb),u=underWear(NB,list,rgb);
+  // long corners: a triangle drawn out far beyond what it was
+  let long=0,worst=0;{const P=w.P,F=w.IX,P0=s.P;const same=F.length===s.ix.length;if(same)for(let t=0;t<F.length;t+=3){let a=0,z=0;for(let k=0;k<3;k++){const i=F[t+k]*3,j=F[t+(k+1)%3]*3;a=Math.max(a,Math.hypot(P[i]-P[j],P[i+1]-P[j+1],P[i+2]-P[j+2]));z=Math.max(z,Math.hypot(P0[i]-P0[j],P0[i+1]-P0[j+1],P0[i+2]-P0[j+2]))}const e=a-z*1.6;if(e>.03&&a>.05){long++;worst=Math.max(worst,e)}}}
+  const D=NB.fk,part=D.part,isB=new Uint8Array(NB.P.length/3);for(let i=part.head[0];i<part.head[1];i++)isB[i]=1;for(let i=part.body[0];i<part.body[1];i++)isB[i]=1;
+  const vis=[],oth=[];for(let t=0;t<u.index.length;t+=3)(isB[u.index[t]]?vis:oth).push(u.index[t],u.index[t+1],u.index[t+2]);
+  // what was taken away: drawn a little further in
+  const hid=[];{const seen=new Set();for(let t=0;t<vis.length;t+=3)seen.add(vis[t]*4e9+vis[t+1]*7e4+vis[t+2]);const IX=NB.index;for(const [a,z] of [part.headI,part.bodyI])for(let t=a;t<z;t+=3)if(!seen.has(IX[t]*4e9+IX[t+1]*7e4+IX[t+2]))hid.push(IX[t],IX[t+1],IX[t+2]);}
+  const PH=NB.P.slice();for(let i=0;i<PH.length;i++)PH[i]-=NB.N[i]/127*.014;
+  const M=[new THREE.Mesh(geo(u.P||NB.P,vis),mSkin),new THREE.Mesh(geo(u.P||NB.P,oth),mOther),new THREE.Mesh(geo(PH,hid),mHid)],gw=geo(w.P,w.IX);M.push(new THREE.Mesh(gw,mCloth),new THREE.Mesh(gw,mBack));const g=new THREE.Group();g.add(...M);sc.add(g);
+  const h=NB.fk.up+.5,box=1.0;cam.top=h*.56;cam.bottom=-h*.56;cam.left=-h*.56*W/H;cam.right=h*.56*W/H;cam.updateProjectionMatrix();let H_=0,Pk=0,C=0;const per=[];
+  for(const [y,p] of VIEWS){const d=6;cam.position.set(Math.sin(y)*Math.cos(p)*d,h*.5+Math.sin(p)*d,Math.cos(y)*Math.cos(p)*d);cam.lookAt(0,h*.5,0);cam.updateMatrixWorld();M[2].visible=false;rd.render(sc,cam);rd.getContext().readPixels(0,0,W,H,rd.getContext().RGBA,rd.getContext().UNSIGNED_BYTE,p2);M[2].visible=true;rd.render(sc,cam);if(window.grab)window.grab(per.length);const q=score();H_+=q[0];Pk+=q[1];C+=q[2];per.push(q.slice(0,2).join('/'))}
+  if(!draw){sc.remove(g);for(const m of M)m.geometry.dispose()}else window.held=g;
+  return {hole:H_,poke:Pk,cloth:C,long,worst:+worst.toFixed(3),per}; }
+window.one=one;
+window.lookAll=async(L,x)=>{let r=0;for(const [id,slot,kin,fem,b] of L){await fetchWear(id);window.grab=(k)=>x.drawImage(rd.domElement,200*k,300*r);one(id,slot,kin,fem,b);window.grab=null;r++}};
+window.sweep=async(ids,who)=>{const out=[];for(const [id,slot] of ids){await fetchWear(id);if(!wearOf(id)){out.push([id,'missing']);continue}for(const [kin,fem,b,t] of who){const r=one(id,slot,kin,fem,b);out.push([id,t||(kin+(fem?'.f':'')),r.hole,r.poke,r.cloth,r.long,r.worst])}}return JSON.stringify(out)};
+FK.loadFolk().then(()=>{window.__ready=true});window.KINDS=KINDS;window.ORDER=ORDER;
+</script></body></html>

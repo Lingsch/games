@@ -2,6 +2,12 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 16.48', 'The sixteen peoples', ['Everybody is made again: you, the townspeople, travellers, raiders and ghosts. Faces are drawn now, with eyes that look about and blink and change with a mood, and no two people have the same one.',
+    'All sixteen peoples are themselves again: the Axolotl with its gills, the Grael in stone and embers, the Varr with mask and horns, the Moth with its wings, and the rest. Each has a head and a body of its own, and most come in eight sets of colours.',
+    'A new journey opens with a new character maker. Pick your people, begin from a ready-made face or press Surprise me, then change what you like: height, weight and build, the shape of the head, eyes, brows, nose, mouth and ears.',
+    'There are 33 ways to wear your hair and 12 beards, in any colour, besides freckles, scars, war paint, years, and colour for lids and lips. Horns, tails, gills, crests and wings have their own choices.',
+    'Turn the figure by dragging, and pinch or roll the wheel to come closer.', 'Any mirror lets you change how you look later on. So does the System tab.',
+    'Every piece of clothing and armour fits every people and every build, hats and helmets too.', 'An older character becomes the nearest likeness. If it is not right, change it at a mirror.', 'Trees from the Vale no longer hang in the air over the Far Lands.']],
   ['Build 16.47', 'Everything has a use', ['Everything standing in the world can be used now: in the streets, in every house, out in the country and underground. Out of doors alone that is more than two thousand things.',
     'Barrels, sacks, cupboards, desks, carts and boats open. Mugs, jugs, fruit, books, rope and tools go in your pack. Sit on chairs, benches, logs and stumps, sleep in beds, put lamps out and light them again.',
     'Read signs, headstones, letters and charts. A signpost marks the places it names on your map. Look in at a window to see who is home. Shake a tree, pick flowers, search a bush.',

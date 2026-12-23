@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Wayfarer: the people</title><style>html,body{margin:0;background:#fff}canvas{display:block}</style></head><body><script type="module">
+import * as THREE from '../wayfarer/js/three.js';
+import { G, S, X, setState } from '../wayfarer/js/core.js';
+import { initMaterials, U, charLight } from '../wayfarer/js/toon.js';
+import { buildSurfaceSet } from '../wayfarer/js/atlas.js';
+import { makeLook, buildHuman, animate } from '../wayfarer/js/chars.js';
+import { loadFolk } from '../wayfarer/js/folk.js';
+import * as armorart from '../wayfarer/js/armorart.js';
+window.__errs=[];addEventListener('error',e=>__errs.push(String(e.message)));addEventListener('unhandledrejection',e=>__errs.push('rej '+String(e.reason?.stack||e.reason)));
+setState({clock:12*60,world:{picked:{}}});G.quality=1;
+const rd=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});rd.outputColorSpace=THREE.LinearSRGBColorSpace;rd.setPixelRatio(1);
+initMaterials(buildSurfaceSet());const sc=new THREE.Scene();sc.background=new THREE.Color(.74,.84,.90);const cam=new THREE.PerspectiveCamera(24,1,.05,100);
+const g=new THREE.Mesh(new THREE.CircleGeometry(3,40).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:new THREE.Color(.66,.74,.66)}));sc.add(g);
+Object.assign(window,{THREE,G,S,X,U,makeLook,buildHuman,animate,loadFolk,sc,cam,rd,armorart});
+// show([{L,gear,st}], views, W, H): views: [yaw, how high to look (part of height), how far, up, fov, seconds of animation]
+window.show=async(list,views,W,H,name='out')=>{ const O=document.createElement('canvas');O.width=W*views.length;O.height=H*list.length;const x=O.getContext('2d');rd.setSize(W,H,false);cam.aspect=W/H;let r=0;const info=[];
+ for(const p of list){ const m=buildHuman(makeLook(p.seed||'v'+r,p.L||{}),p.gear||{});sc.add(m.root);const t0=performance.now();while(m.suit&&!m.suit.ready&&performance.now()-t0<9000)await new Promise(q=>setTimeout(q,60));
+  const st={speed:0,...(p.st||{})};for(let i=0;i<(p.frames||40);i++)animate(m,1/60,st);let k=0;let tri=0;m.root.traverse(o=>{if(o.isMesh)tri+=(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3});info.push([Math.round(tri),m.height.toFixed(2),!!m.folk,m.suit?.ids]);
+  for(const v of views){ const h=1.72*m.root.scale.y,a=v[0],ly=h*v[1],d=v[2];cam.fov=v[4]||24;cam.position.set(Math.sin(a)*d,ly+(v[3]||0),Math.cos(a)*d);cam.lookAt(0,ly,0);cam.updateProjectionMatrix();cam.updateMatrixWorld();U.uCamPos.value.copy(cam.position);charLight(cam);if(v[5])for(let i=0;i<v[5]*60;i++)animate(m,1/60,{...st,...(v[6]||{})});rd.render(sc,cam);x.drawImage(rd.domElement,W*k,H*r);k++ }
+  sc.remove(m.root);r++ }
+ O.id=name;O.style.cssText='position:absolute;left:0;top:0';document.getElementById(name)?.remove();document.body.append(O);return JSON.stringify([O.width,O.height,info,__errs.slice(0,5),window.wfArtErrors||[]]) };
+loadFolk().then(()=>{window.__ready=true});
+</script></body></html>

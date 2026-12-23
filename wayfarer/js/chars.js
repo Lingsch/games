@@ -11,6 +11,7 @@ import { charMat, faceMat } from './toon.js';
 import { faceTex, FACE_FRAME } from './atlas.js';
 import { mulberry32, strSeed, clamp, TAU, damp } from './core.js';
 import { templateFor, bodyFrom, moveExtra } from './charmodels.js';
+import { folkBody, folkFace, folkTick, folkHands, folkReady, paintOf } from './folk.js'; import { folkFor } from './folkwho.js';
 import { HEAVY_CLIPS } from './heavy-clips.js';
 import { REACT_CLIPS } from './react-clips.js';
 import { STAFF_CLIPS } from './staff-clips.js';
@@ -38,7 +39,7 @@ export function makeLook(seed, o = {}) {
     outfit: female ? pk(['dress', 'tunic', 'dress']) : pk(['tunic', 'tunic', 'shirt']), top: pk(TOPS), legs: pk(LEGC), boots: pk([0x5c3b23, 0x3b2a1d, 0x6c4b2b]), belt: 0x4b301b, trim: pk([0xf2e6c4, 0xd9a441, 0xe8e0c8]),
     hat: null, cloak: null, apron: null, kind: null, stubble: !female && r() < .2 };
   if (old) { L.old = true; if (!female && r() < .5 && people === 'human') L.hairStyle = 8; }
-  L.sd = strSeed(String(seed)); Object.assign(L, o); L.trimC = L.trim; return L;
+  L.sd = strSeed(String(seed)); Object.assign(L, o); L.trimC = L.trim; L.own = o; return L;      // own: what was settled for this person, and not left to chance
 }
 const browOf = L => shade(L.hair, .72);
 const cs = h => '#' + h.toString(16).padStart(6, '0');
@@ -133,7 +134,8 @@ export function buildHuman(Lk0, gearIn = {}) { const gear0 = townwear(Lk0, gearI
     jaw:Lk.people==='grael'?.075:Lk.people==='human'?Lk.jaw*.77:Lk.jaw,
     eye:Lk.eye*.88, lid:Math.max(Lk.lid||0,Lk.people==='sallow'?.44:.29), cheek:Lk.cheek*.48} : Lk.kind === 'ghost' ? { ...Lk, skin: 0xdce8f0 } : Lk, root = new THREE.Group(), body = new THREE.Group(); root.add(body);
   const k = L.kind, ghost = k === 'ghost', mo = ghost ? { transparent: true, alpha: .62, tint: 0xa8dcff, lit: .7, rim: 1 } : k === 'wraith' ? { lit: .25, rim: 1.2 } : {};
-  const mat = charMat(mo), bones = k === 'skeleton', FB = foeFor(Lk);      // Build 16.37: skeletons, the risen, wraiths and machines have bodies of their own (foeart.js)
+  const FK = (ordinary && !k || ghost) && folkReady() ? folkFor(ghost ? { ...Lk0, kind: null, people: ['varr', 'grael', 'sallow'].includes(Lk0.people) ? Lk0.people : 'human', skin: 0xdce8f0, own: { ...Lk0.own, skin: 1 } } : Lk0, gear0) : null; if (FK && ghost) FK.draw = { ...FK.draw, glow: .7 };      // Build 16.48: a grown person with a face of their own (folk.js)
+  const mat = charMat(FK ? { ...mo, paint: paintOf(FK), band: .10, soft: .03, rim: ghost ? 1 : 0 } : mo), bones = k === 'skeleton', FB = foeFor(Lk);      // Build 16.37: skeletons, the risen, wraiths and machines have bodies of their own (foeart.js)
   const g = FB ? FB.girth : L.girth, hs = L.head, fem = L.female, B = {};
   const bone = (parent, x, y, z) => { const o = new THREE.Group(); o.position.set(x, y, z); parent.add(o); return o; };
   B.pelvis = bone(body, 0, .64, 0); B.spine = bone(B.pelvis, 0, .1, 0); B.head = bone(B.spine, 0, .44, 0);
@@ -142,7 +144,7 @@ export function buildHuman(Lk0, gearIn = {}) { const gear0 = townwear(Lk0, gearI
   B.armR = bone(B.spine, -shx, .36, 0); B.foreR = bone(B.armR, 0, -.25, 0); B.handR = bone(B.foreR, 0, -.23, 0);
   B.legL = bone(B.pelvis, hx, 0, 0); B.shinL = bone(B.legL, 0, -.3, 0); B.footL = bone(B.shinL, 0, -.27, 0);
   B.legR = bone(B.pelvis, -hx, 0, 0); B.shinR = bone(B.legR, 0, -.3, 0); B.footR = bone(B.shinR, 0, -.27, 0);
-  const NT = ordinary && !k ? templateFor(Lk, gear) : ghost ? templateFor({ ...Lk, kind: null }, gear) : null;      // Build 16.2: the art chat's model for this people, once loaded (charmodels.js)
+  const NT = FK ? null : ordinary && !k ? templateFor(Lk, gear) : ghost ? templateFor({ ...Lk, kind: null }, gear) : null;      // Build 16.2: the art chat's model for this people, once loaded (charmodels.js)
   const parts = [], put = (b, gb, cw) => { if (gb.count) parts.push([b, gb, cw]); };      // gathered, and made into one skinned mesh at the end
   const ch = gear.chest, heavy = ch?.cls === 'heavy', light = ch?.cls === 'light';
   let outfit = L.outfit; if (ch?.cls === 'robe') outfit = 'robe'; if (heavy || light) outfit = outfit === 'robe' || outfit === 'dress' ? 'tunic' : outfit;
@@ -279,12 +281,13 @@ export function buildHuman(Lk0, gearIn = {}) { const gear0 = townwear(Lk0, gearI
     put(B.head, gb, bones || k === 'sack' ? null : (x, y, z) => { const r = Math.hypot(x / rx, (y - cy) / ry, z / rz); if (r < 1.02 || y > cy - .03) return 0; if (z > rz * .5) return y < cy - ry * .65 ? Math.min(.45, (cy - ry * .65 - y) / .25) : 0; return Math.min(1, (cy - .03 - y) / .32); }); }      // hair that hangs, a hood's tail, a long beard
   // the face: a patch on the front of the head with the painted expressions
   let face = null;
-  if (L.people !== 'faceless' && !NT && !FB) { const fg = new THREE.BufferGeometry(), nx = 10, nyy = 8, pos = [], uv = [], idx = [], v = new THREE.Vector3();
+  if (L.people !== 'faceless' && !NT && !FB && !FK) { const fg = new THREE.BufferGeometry(), nx = 10, nyy = 8, pos = [], uv = [], idx = [], v = new THREE.Vector3();
     for (let j = 0; j <= nyy; j++) for (let i = 0; i <= nx; i++) { const yaw = -1.0 + 2.0 * i / nx, pit = -.95 + 1.55 * j / nyy; v.set(Math.sin(yaw) * Math.cos(pit), Math.sin(pit), Math.cos(yaw) * Math.cos(pit)); hd(v); v.y -= cy; v.multiplyScalar(1.014); v.y += cy; pos.push(v.x, v.y, v.z + .001); uv.push(i / nx, j / nyy); }
     for (let j = 0; j < nyy; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i; idx.push(a, a + 1, a + nx + 1, a + 1, a + nx + 2, a + nx + 1); }
     fg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); fg.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); fg.setIndex(idx); fg.computeVertexNormals();
     const fm = faceMat(faceTex(faceSpec(L)), mo); fm.uniforms.uUvT.value.set(0, .5, .25, .5); face = new THREE.Mesh(fg, fm); B.head.add(face); }
   let NB = null; if (NT) { parts.length = 0; NB = bodyFrom(NT, L, B, { skin: L.skin, top: ch && !light ? ch.col : heavy ? metal : L.top, legs: legC, armour: ch ? ch.col : null, hair: L.hair, hat: gear.helm?.col ?? gear.head?.col ?? L.hatCol ?? null }); }
+  if (FK) { parts.length = 0; NB = folkBody(FK, B); }
   if (FB) { parts.length = 0; NB = foeBody(FB, B); } if (L.heads > 1 && NB) { body.updateWorldMatrix(true, true); moreHeads(NB, B, L.heads); }
   if(L.workwear && !ch){
     const coat=new GB(), clerk=L.workwear==='clerk';
@@ -311,24 +314,26 @@ export function buildHuman(Lk0, gearIn = {}) { const gear0 = townwear(Lk0, gearI
   if (gear.weapon) { const bow = gear.weapon.type === 'bow'; mounts.weapon = weaponMesh(gear.weapon, mat); if (!bow) bulk(mounts.weapon, gear.weapon.type, gear.weapon.twoH); (bow ? B.wL : B.wR).add(mounts.weapon); if (bow) mounts.weapon.rotation.x = -Math.PI * .46; }
   if (gear.shield) { mounts.shield = shieldMesh(gear.shield, mat); B.sh.add(mounts.shield); }
   if (gear.offhand) { mounts.off = weaponMesh(gear.offhand, mat); bulk(mounts.off, gear.offhand.type, gear.offhand.twoH); B.wL.add(mounts.off); if (gear.offhand.type === 'lantern' || gear.offhand.type === 'torch') mounts.off.rotation.x = -Math.PI * .46; }
-  if (NB) { root.updateMatrixWorld(true); const objs = NB.names.map(n => NB.bOf(n)), nv = NB.P.length / 3, sg = new THREE.BufferGeometry(), SIa = new Uint16Array(nv * 4), SW = new Float32Array(nv * 4);
-    for (let i = 0; i < nv; i++) { SIa[i * 4] = NB.bones[i]; SW[i * 4] = 1; SW[i * 4 + 1] = NB.CW?.[i] || 0; }
-    sg.setAttribute('position', new THREE.BufferAttribute(NB.P, 3)); sg.setAttribute('normal', new THREE.BufferAttribute(NB.N, 3)); sg.setAttribute('color', new THREE.BufferAttribute(NB.C, 3)); sg.setAttribute('skinIndex', new THREE.BufferAttribute(SIa, 4)); sg.setAttribute('skinWeight', new THREE.BufferAttribute(SW, 4)); if (NB.index) sg.setIndex(new THREE.BufferAttribute(NB.index, 1));
+  if (NB) { root.updateMatrixWorld(true); const objs = NB.names.map(n => NB.bOf(n)), nv = NB.P.length / 3, sg = new THREE.BufferGeometry(), SIa = NB.SI || new Uint16Array(nv * 4), SW = NB.SW || new Float32Array(nv * 4);
+    if (NB.SI) { sg.setAttribute('aPt', new THREE.BufferAttribute(NB.UV, 2)); } else for (let i = 0; i < nv; i++) { SIa[i * 4] = NB.bones[i]; SW[i * 4] = 1; SW[i * 4 + 1] = NB.CW?.[i] || 0; }
+    const thin = NB.N instanceof Int8Array; sg.setAttribute('position', new THREE.BufferAttribute(NB.P, 3)); sg.setAttribute('normal', new THREE.BufferAttribute(NB.N, 3, thin)); sg.setAttribute('color', new THREE.BufferAttribute(NB.C, 3, thin)); sg.setAttribute('skinIndex', new THREE.BufferAttribute(SIa, 4)); sg.setAttribute('skinWeight', new THREE.BufferAttribute(SW, 4, SW instanceof Uint8Array)); if (NB.index) sg.setIndex(new THREE.BufferAttribute(NB.index, 1));
     const sk = new THREE.SkinnedMesh(sg, mat); root.add(sk); sk.bind(new THREE.Skeleton(objs), new THREE.Matrix4()); sk.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, .9, 0), 2.6); sk.boundingBox = new THREE.Box3(new THREE.Vector3(-2, -1, -2), new THREE.Vector3(2, 2.8, 2)); root.userData.skin = sk; }
   else { root.updateMatrixWorld(true); const order = [...new Set(parts.map(q => q[0]))], P = [], N = [], C = [], SI = [], CW = [], v = new THREE.Vector3();      // one mesh for the whole body: a draw call, not fifteen
     for (const [b, gb, cw] of parts) { const mw = b.matrixWorld, bi = order.indexOf(b), n = gb.P.length / 3; for (let i = 0; i < n; i++) { CW.push(cw ? cw(gb.P[i * 3], gb.P[i * 3 + 1], gb.P[i * 3 + 2]) : 0); v.set(gb.P[i * 3], gb.P[i * 3 + 1], gb.P[i * 3 + 2]).applyMatrix4(mw); P.push(v.x, v.y, v.z); v.set(gb.N[i * 3], gb.N[i * 3 + 1], gb.N[i * 3 + 2]).transformDirection(mw); N.push(v.x, v.y, v.z); C.push(gb.C[i * 3], gb.C[i * 3 + 1], gb.C[i * 3 + 2]); SI.push(bi, 0, 0, 0); } }
     if (P.length) { const sg = new THREE.BufferGeometry(), nv = P.length / 3, SW = new Float32Array(nv * 4); for (let i = 0; i < nv; i++) { SW[i * 4] = 1; SW[i * 4 + 1] = CW[i]; }
       sg.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); sg.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); sg.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); sg.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(SI, 4)); sg.setAttribute('skinWeight', new THREE.BufferAttribute(SW, 4));
       const sk = new THREE.SkinnedMesh(sg, mat); root.add(sk); sk.bind(new THREE.Skeleton(order), new THREE.Matrix4()); sk.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, .9, 0), 2.6); sk.boundingBox = new THREE.Box3(new THREE.Vector3(-2, -1, -2), new THREE.Vector3(2, 2.8, 2)); root.userData.skin = sk; } }
-  let suit = null; if (gear !== gear0) { const at = {}, wp = new THREE.Vector3(); for (const n of ['pelvis', 'spine', 'head', 'armL', 'foreL', 'handL', 'armR', 'foreR', 'handR', 'legL', 'shinL', 'footL', 'legR', 'shinR', 'footR']) at[n] = B[n].getWorldPosition(wp).toArray();
-    const sk = root.userData.skin, ga = sk?.geometry.attributes; if (sk) { const J = NB ? NB.bones : Uint8Array.from({ length: ga.position.count }, (_, i) => ga.skinIndex.array[i * 4]), names = NB ? NB.names : sk.skeleton.bones.map(b => Object.keys(B).find(k => B[k] === b) || 'x'); suit = wearSuits(root, B, mat, sk, gear0, { key: ga.position.array, P: ga.position.array, J, names, C: ga.color.array, at, thin: bones, ix: NB?.index }); } }
-  root.scale.setScalar(NT?.creation?.scale ?? L.h);
+  let suit = null; if (gear !== gear0 || NB?.fk) { const at = {}, wp = new THREE.Vector3(); for (const n of ['pelvis', 'spine', 'head', 'armL', 'foreL', 'handL', 'armR', 'foreR', 'handR', 'legL', 'shinL', 'footL', 'legR', 'shinR', 'footR']) at[n] = B[n].getWorldPosition(wp).toArray();
+    const sk = root.userData.skin, ga = sk?.geometry.attributes; if (sk) { const J = NB ? NB.bones : Uint8Array.from({ length: ga.position.count }, (_, i) => ga.skinIndex.array[i * 4]), names = NB ? NB.fit || NB.names : sk.skeleton.bones.map(b => Object.keys(B).find(k => B[k] === b) || 'x'); suit = wearSuits(root, B, mat, sk, gear0, { key: ga.position.array, P: ga.position.array, J, names, C: ga.color.array, at, thin: bones, ix: NB?.index, folk: NB?.fk ? NB : null }); } }
+  root.scale.setScalar(FK ? FK.scale : NT?.creation?.scale ?? L.h);
   const rest = {}; for (const kx in B) rest[kx] = B[kx].rotation.clone();
-  return { kind: 'human', creation:NT?.creation, root, body, B, mat, face, L, gear: gear0, suit, rest, height: 1.72 * L.h, pose: { cyc: Math.random() * 6, t: Math.random() * 10, blink: 1 + Math.random() * 3, frame: 'open', talkT: 0 }, cur: {}, mounts,
+  const made = { kind: 'human', creation:NT?.creation, folk: NB?.folk || null, root, body, B, mat, face, L, gear: gear0, suit, rest, height: 1.72 * (FK ? FK.scale : L.h), pose: { cyc: Math.random() * 6, t: Math.random() * 10, blink: 1 + Math.random() * 3, frame: 'open', talkT: 0 }, cur: {}, mounts,
     bow: gear.weapon?.type === 'bow', robed: !NB && (outfit === 'robe' || outfit === 'dress'), floaty: k === 'wraith', nm: NT?.file || (FB ? 'foe:' + FB.set : null), foe: NB?.foe || null, Lk: Lk0, extra: NB?.extra || null, eyes: NB?.extra?.eyes || null };
+  if (made.folk) { const w = gear0.weapon?.type; made.folk.grip = [!!w && w !== 'bow', !!(w === 'bow' || gear0.shield || gear0.offhand || TWOH[w] || gear0.weapon?.twoH)]; folkHands(made, ...made.folk.grip); folkTick(made, 1); }
+  return made;
 }
 export let CANT = .62; export const setCant = v => { CANT = v; };
-export function setFace(m, name) { if(m.creation)return express(m,name); if (!m.face) { if (m.eyes && m.pose.frame !== name) { m.pose.frame = name; m.eyes.scale.y = name === 'shut' || name === 'sleep' ? .12 : name === 'happy' ? .55 : 1; } return; } if (m.pose.frame === name) return; m.pose.frame = name; const i = FACE_FRAME[name] ?? 0; m.face.material.uniforms.uUvT.value.set((i % 4) * .25, i < 4 ? .5 : 0, .25, .5); }
+export function setFace(m, name) { if (m.folk) return folkFace(m, name); if(m.creation)return express(m,name); if (!m.face) { if (m.eyes && m.pose.frame !== name) { m.pose.frame = name; m.eyes.scale.y = name === 'shut' || name === 'sleep' ? .12 : name === 'happy' ? .55 : 1; } return; } if (m.pose.frame === name) return; m.pose.frame = name; const i = FACE_FRAME[name] ?? 0; m.face.material.uniforms.uUvT.value.set((i % 4) * .25, i < 4 ? .5 : 0, .25, .5); }
 export function disposeModel(m) { m.root.userData.gone = true; if (m.foe && m.full && m.full !== m.root.userData.skin?.geometry) m.full.dispose(); m.root.userData.dress?.body?.dispose(); m.root.userData.dress?.bodyFar?.dispose(); m.root.traverse(o => { if (o.isMesh) { o.geometry.dispose(); if (o.isSkinnedMesh) o.skeleton.dispose(); } }); m.mat.dispose(); if (m.face) m.face.material.dispose(); }
 
 // ---------- animation ----------
@@ -469,13 +474,13 @@ export function animate(m, dt, st) { unswing(m);
   if (m.gear.weapon && !m.bow) { T.armR[0] -= .18; T.foreR[0] -= .35; }
   if (m.gear.shield) { T.armL[0] -= .2; T.foreL[0] -= .75; T.armL[2] += .12; }
   if (m.gear.offhand) { T.armL[0] = -.55; T.foreL[0] = -.75; }
-  if (st.sneak) { by -= .16; T.spine[0] += .48; T.head[0] -= .4; for (const k of ['legL', 'legR']) T[k][0] -= .5; for (const k of ['shinL', 'shinR']) T[k][0] += .95; T.armL[0] -= .3; T.armR[0] -= .3; T.footL[0] = T.footR[0] = -.4; }
+  if (st.sneak) { by -= m.folk ? .22 : .16; T.spine[0] += .48; T.head[0] -= .4; for (const k of ['legL', 'legR']) T[k][0] -= .5; for (const k of ['shinL', 'shinR']) T[k][0] += .95; T.armL[0] -= .3; T.armR[0] -= .3; T.footL[0] = T.footR[0] = -.4; }
   if (st.air) { T.legL = [-.7, 0, 0]; T.legR = [-.25, 0, 0]; T.shinL = [1.1, 0, 0]; T.shinR = [.6, 0, 0]; T.armL = [-.5, 0, .9]; T.armR = [-.5, 0, -.9]; }
   if (st.swim) { brx = 1.25; by = -.95; const k = Math.sin(p.t * 4.5), k2 = Math.cos(p.t * 4.5); T.armL = [-2.6 + k * .7, 0, .5 + k2 * .5]; T.armR = [-2.6 - k * .7, 0, -.5 - k2 * .5]; T.foreL = [-.2, 0, 0]; T.foreR = [-.2, 0, 0];
     T.legL = [k * .45, 0, 0]; T.legR = [-k * .45, 0, 0]; T.shinL = [.3 + k * .2, 0, 0]; T.shinR = [.3 - k * .2, 0, 0]; T.head = [-.9, 0, 0]; T.spine = [0, 0, 0]; }
-  if (st.ride) { const g = Math.min(1, sp / 6); by = (m.creation && st.mountSurface != null ? st.mountSurface / m.creation.scale - m.creation.seatBase : st.ride) + Math.abs(Math.sin(p.t * (5 + sp))) * .04 * g; T.spine = [.05 + g * .16, 0, 0]; T.head = [-g * .1, 0, 0]; T.legL = [-.95, 0, .5]; T.legR = [-.95, 0, -.5]; T.shinL = [1.25, 0, 0]; T.shinR = [1.25, 0, 0]; T.footL = [0, 0, 0]; T.footR = [0, 0, 0]; T.armL = [-.8, 0, .14]; T.armR = [-.8, 0, -.14]; T.foreL = [-.5, 0, 0]; T.foreR = [-.5, 0, 0]; }
+  if (st.ride) { const g = Math.min(1, sp / 6); by = (m.folk ? (st.mountSurface ?? st.ride + .52) / m.root.scale.y - m.folk.seat : m.creation && st.mountSurface != null ? st.mountSurface / m.creation.scale - m.creation.seatBase : st.ride) + Math.abs(Math.sin(p.t * (5 + sp))) * .04 * g; T.spine = [.05 + g * .16, 0, 0]; T.head = [-g * .1, 0, 0]; T.legL = [-.95, 0, .5]; T.legR = [-.95, 0, -.5]; T.shinL = [1.25, 0, 0]; T.shinR = [1.25, 0, 0]; T.footL = [0, 0, 0]; T.footR = [0, 0, 0]; T.armL = [-.8, 0, .14]; T.armR = [-.8, 0, -.14]; T.foreL = [-.5, 0, 0]; T.foreR = [-.5, 0, 0]; }
   if (st.glide) { by = 0; T.armL = [-2.9, 0, .85]; T.armR = [-2.9, 0, -.85]; T.foreL = [-.15, 0, 0]; T.foreR = [-.15, 0, 0]; T.legL = [.25, 0, .05]; T.legR = [.45, 0, -.05]; T.shinL = [.35, 0, 0]; T.shinR = [.55, 0, 0]; T.spine = [-.08, 0, 0]; T.head = [-.15, 0, 0]; }      // hanging under Hobb's glider
-  if (st.sit) { by = m.creation ? (st.seatSurface ?? .49) / m.creation.scale - m.creation.seatBase : by - .3; T.legL = [-1.5, 0, .08]; T.legR = [-1.5, 0, -.08]; T.shinL = [1.5, 0, 0]; T.shinR = [1.5, 0, 0]; T.armL = [-.5, 0, .1]; T.armR = [-.5, 0, -.1]; T.foreL = [-.7, 0, 0]; T.foreR = [-.7, 0, 0]; }
+  if (st.sit) { by = m.folk ? (st.seatSurface ?? .47) / m.root.scale.y - m.folk.seat : m.creation ? (st.seatSurface ?? .49) / m.creation.scale - m.creation.seatBase : by - .3; T.legL = [-1.5, 0, .08]; T.legR = [-1.5, 0, -.08]; T.shinL = [1.5, 0, 0]; T.shinR = [1.5, 0, 0]; T.armL = [-.5, 0, .1]; T.armR = [-.5, 0, -.1]; T.foreL = [-.7, 0, 0]; T.foreR = [-.7, 0, 0]; }
   if (st.work === 'hammer') { const k = Math.sin(p.t * 6); T.armR = [-1.3 + k * .7, 0, -.1]; T.foreR = [-.9 + k * .4, 0, 0]; T.spine[0] = .12 - k * .06; }
   else if (st.work === 'dig') { const k = Math.sin(p.t * 3.2); T.spine[0] = .5 + k * .25; T.armR = [-1.0 - k * .5, 0, .25]; T.armL = [-1.2 - k * .5, 0, -.25]; T.foreR = [-.5, 0, 0]; T.foreL = [-.4, 0, 0]; T.head[0] = -.2; }
   else if (st.work === 'sweep' || st.work === 'hoe') { const k = Math.sin(p.t * 3); T.spine = [.25, k * .25, 0]; T.armR = [-.9, 0, .3 + k * .2]; T.armL = [-.7, 0, -.2 + k * .2]; T.foreR = [-.6, 0, 0]; T.foreL = [-.9, 0, 0]; }
@@ -487,7 +492,7 @@ export function animate(m, dt, st) { unswing(m);
   else if (st.work === 'shrug') { const k = Math.min(1, Math.sin(Math.min(1, p.t % 1.5 / .5) * Math.PI / 2)); T.armL = [-.15, 0, .55 * k]; T.foreL = [-1.6 * k, 0, 0]; T.armR = [-.15, 0, -.55 * k]; T.foreR = [-1.6 * k, 0, 0]; T.head[2] = .18 * k; by += .03 * k; }
   else if (st.work === 'cheer') { const k = Math.abs(Math.sin(p.t * 7)); T.armL = [-2.85, 0, .45]; T.armR = [-2.85, 0, -.45]; T.foreL = [-.2, 0, 0]; T.foreR = [-.2, 0, 0]; by += k * .1; T.head[0] = -.2; }
   else if (st.work === 'lean') { T.spine[0] = -.12; brz += .05; T.armL = [-.5, 0, -.18]; T.foreL = [-1.5, 0, -1.05]; T.armR = [-.42, 0, .18]; T.foreR = [-1.5, 0, 1.05]; T.legL = [0, 0, .06]; T.legR = [.22, 0, -.14]; T.shinR = [.2, 0, 0]; T.head[2] = .07; }
-  else if (st.work === 'ground') { by -= .62; T.legL = [-1.45, 0, .18]; T.legR = [-1.3, 0, -.12]; T.shinL = [.25, 0, 0]; T.shinR = [.6, 0, 0]; T.armL = [.55, 0, .25]; T.armR = [.55, 0, -.25]; T.foreL = [-.15, 0, 0]; T.foreR = [-.15, 0, 0]; T.spine[0] = -.12; }
+  else if (st.work === 'ground') { by -= m.folk ? m.folk.seat - .02 : .62; T.legL = [-1.45, 0, .18]; T.legR = [-1.3, 0, -.12]; T.shinL = [.25, 0, 0]; T.shinR = [.6, 0, 0]; T.armL = [.55, 0, .25]; T.armR = [.55, 0, -.25]; T.foreL = [-.15, 0, 0]; T.foreR = [-.15, 0, 0]; T.spine[0] = -.12; }
   else if (st.work === 'pray') { T.spine[0] = .3; T.head[0] = .3; T.armL = [-.9, 0, -.35]; T.armR = [-.9, 0, .35]; T.foreL = [-1.5, 0, 0]; T.foreR = [-1.5, 0, 0]; }
   else if (st.work === 'stir' || st.work === 'write') { const k = p.t * 4; T.armR = [-1.1 + Math.sin(k) * .12, 0, -.1 + Math.cos(k) * .12]; T.foreR = [-.8, 0, 0]; T.spine[0] = .12; T.head[0] = .25; }
   if (st.work === 'fiddle') (m.fid || (m.fid = fiddleKit(m))).on(true); else if (m.fid) m.fid.on(false);
@@ -539,7 +544,7 @@ export function animate(m, dt, st) { unswing(m);
   if(twoH && m.gear.weapon.type==='spear'){
     fitSpearGrip(B);
   }else if (twoH) { const P = B.armL.parent; B.wR.updateWorldMatrix(true, false); const t = IKV1.set(0, .34, 0).applyMatrix4(B.wR.matrixWorld); P.worldToLocal(t).sub(B.armL.position);
-    const L1 = .25, L2 = .265, D = clamp(t.length(), .14, L1 + L2 - .004), el = Math.PI - Math.acos(clamp((L1 * L1 + L2 * L2 - D * D) / (2 * L1 * L2), -1, 1));
+    const L1 = m.folk ? -B.foreL.position.y : .25, L2 = m.folk ? .035 - B.handL.position.y : .265, D = clamp(t.length(), .14, L1 + L2 - .004), el = Math.PI - Math.acos(clamp((L1 * L1 + L2 * L2 - D * D) / (2 * L1 * L2), -1, 1));
     B.foreL.rotation.set(-el, 0, 0); B.armL.quaternion.setFromUnitVectors(IKV2.set(0, -L1 - L2 * Math.cos(el), L2 * Math.sin(el)).normalize(), t.normalize()); }
   const bd = m.body, kb = st.act?.name === 'roll' ? 1 : 1 - Math.exp(-12 * dt);
   bd.position.y += (by - bd.position.y) * kb; bd.rotation.x += (brx - bd.rotation.x) * kb; bd.rotation.z += (brz - bd.rotation.z) * kb;
@@ -557,7 +562,7 @@ export function animate(m, dt, st) { unswing(m);
   if (st.talk) { p.talkT += dt; f = ['talk1', 'open', 'talk2', 'talk1'][Math.floor(p.talkT * 7) % 4]; }
   if (st.work === 'sing') f = Math.floor(p.t * 2.5) % 2 ? 'talk2' : 'talk1';
   if (st.act && st.act.name !== 'pickup' && st.act.name !== 'roll') f = 'angry'; if (st.mood) f = st.mood; if (st.act?.name === 'react') f = 'hurt'; if (st.hurt > .15) f = 'hurt'; if (st.dead || st.sleep) f = 'sleep';
-  setFace(m, f); if (m.extra) moveExtra(m, dt, sp); if (m.foe) foeTick(m, dt, st);
+  setFace(m, f); if (m.folk) folkTick(m, dt, st); else if (m.extra) moveExtra(m, dt, sp); if (m.foe) foeTick(m, dt, st);
   if (m.mounts?.off) holdLight(m, st);
 }
 export function flash(m, v) { m.mat.uniforms.uFlash.value = v; if (m.face) m.face.material.uniforms.uFlash.value = v; }

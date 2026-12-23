@@ -29,7 +29,7 @@ const list = ch => { if (ch.wl) return ch.wl; const out = []; for (const p of ch
 let seen = null, group = null; const was = new Set(), back = ch => { ch.wild = false; if (ch.mesh) ch.mesh.visible = true; for (const p of ch.plants) if (p.mesh) p.mesh.geometry = plantShape(p.kind); };      // the one mesh again, in the same frame, and plain plants
 X.wildReach = () => X.wildNear ?? (G.touch || (G.quality ?? 1) < 1 ? 26 : 62);      // metres; a phone sees the models half as far
 X.wildTick = cell => {
-  if (!X.wildIn || X.wildOff) { if (was.size) { for (const ch of was) back(ch); was.clear(); for (const k of kinds.values()) k.done(group); seen = null; } return; }
+  if (!X.wildIn || X.wildOff || cell.id !== 'vale') { if (was.size) { for (const ch of was) back(ch); was.clear(); for (const k of kinds.values()) k.done(group); seen = null; } return; }
   const cam = G.cam, e = cam.matrixWorld.elements, x = e[12], z = e[14]; let fx = -e[8], fz = -e[10]; const l = Math.hypot(fx, fz) || 1; fx /= l; fz /= l; const R = X.wildReach(), now = [];
   let fresh = group !== cell.group; group = cell.group;
   for (const ch of chunks) { const dx = Math.max(ch.x0 - x, 0, x - ch.x0 - CH), dz = Math.max(ch.z0 - z, 0, z - ch.z0 - CH), on = ch.built && dx * dx + dz * dz < R * R; if (on) { now.push(ch); if (!ch.wild || !ch.wl) { ch.wild = fresh = true; if (ch.mesh) ch.mesh.visible = false; was.add(ch); } } else if (ch.wild) { back(ch); was.delete(ch); fresh = true; } }

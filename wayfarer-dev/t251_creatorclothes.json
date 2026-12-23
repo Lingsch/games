@@ -18,7 +18,7 @@
    "wait": 1500
   },
   {
-   "js": "PK('Clothing')",
+   "js": "PK('Clothes')",
    "wait": 800,
    "shot": "t251_b.png",
    "expect": "[...document.querySelectorAll('#modal button')].some(b=>b.textContent==='Doublet')"

@@ -1,6 +1,7 @@
 // Wayfarer: the shader and everything drawn with it. A lit tone and a shade tone per surface, tinted shadows, a light rim,
 // distance haze. What light there is, and what stands in its way, is worked out by lume.js and shared with every material here:
 // the sun or moon with the shadows it throws, the sky and the ground giving some of it back, and up to eight fires and lamps.
+import { DRAWN } from './drawnface.js';
 import * as THREE from './three.js';
 import { LUME, LAY, GROUND, DEEPS, MEADOW } from './glsl.js';
 
@@ -30,6 +31,9 @@ varying vec3 vCol; varying vec3 vN; varying vec3 vW; varying vec2 vUv; varying f
 #ifdef USE_SKINNING
 uniform vec4 uCloth;
 #endif
+#ifdef FACEPAINT
+attribute vec2 aPt; varying vec2 vPt;
+#endif
 #ifdef USE_FX
 attribute vec3 aFx; varying vec3 vFx;
 #endif
@@ -44,7 +48,12 @@ void main(){
   vec4 wp = vec4(position, 1.); vec3 n = normal;
   #ifdef USE_SKINNING
     mat4 bm = bindMatrixInverse * getBoneMatrix(skinIndex.x) * bindMatrix; vec4 wq = bm * wp; vec3 nq = mat3(bm) * n;      // every vertex belongs to one bone
-    if (skinWeight.z > 0.) { mat4 b2 = bindMatrixInverse * getBoneMatrix(skinIndex.y) * bindMatrix; wq = mix(wq, b2 * wp, skinWeight.z); nq = mix(nq, mat3(b2) * n, skinWeight.z); }      // clothes and armour lean a little on a second, so elbows, waists and robes bend
+    if (skinWeight.z > 0.) { mat4 b2 = bindMatrixInverse * getBoneMatrix(skinIndex.y) * bindMatrix; wq = mix(wq, b2 * wp, skinWeight.z); nq = mix(nq, mat3(b2) * n, skinWeight.z); }
+    #ifdef FACEPAINT
+    if (skinWeight.w > 0.) { mat4 b3 = bindMatrixInverse * getBoneMatrix(skinIndex.z) * bindMatrix; wq = mix(wq, b3 * wp, skinWeight.w); }      // the corners of a mouth
+    vPt = aPt;
+    #endif
+        // clothes and armour lean a little on a second, so elbows, waists and robes bend
     wp = wq; n = nq;
   #endif
   #ifdef USE_INSTANCING
@@ -102,6 +111,9 @@ uniform vec4 uEyeP; uniform vec2 uEye, uPup; uniform vec3 uIris;
 #endif
 #endif
 varying vec3 vCol; varying vec3 vN; varying vec3 vW; varying vec2 vUv; varying float vD;
+#ifdef FACEPAINT
+${DRAWN}
+#endif
 ${MEADOW}
 uniform vec4 uMist;
 ${LUME}
@@ -152,6 +164,10 @@ void main(){
     #endif
     base *= t.rgb;
   #endif
+  float ink = 0.;
+  #ifdef FACEPAINT
+    if (vPt.x > 2.4) base = plainBody(base, vPt); else if (vPt.x > .1) base = paintedFace(base, vPt - vec2(.5, 0.), ink);      // folk.js: what is drawn on a body and a face
+  #endif
   vec3 n = normalize(vN);
   #ifndef SWAY
     if (!gl_FrontFacing) n = -n;      // blades of grass are lit alike from both sides
@@ -161,7 +177,11 @@ void main(){
     n = normalize(n + gd.n); vec3 c = base * mix(uShade, uSunCol, uLit * (.72 + .56 * max(dot(n, uSunDir), 0.)));
   #elif defined(CHAR)
     float lit = max(smoothstep(uBand - uSoft, uBand + uSoft, dot(n, uCharDir)) * (.25 + .75 * sunlit(1.)), uLit);
-    vec3 c = base * mix(uCharShade * mix(.74, 1., sky), uSunCol, lit);
+    vec3 shd = uCharShade * mix(.74, 1., sky);
+    #ifdef FACEPAINT
+      shd = mix(shd, vec3(max(shd.r, max(shd.g, shd.b))), min(1., ink * .55));      // the white of an eye stays white in the shade
+    #endif
+    vec3 c = base * mix(shd, uSunCol, lit);
   #else
     #ifdef TERRAIN
       n = normalize(n + gd.n); float lit = smoothstep(-.12, .98, dot(n, uSunDir)) * sunlit(1.);
@@ -174,6 +194,7 @@ void main(){
     vec3 c = base * mix(uShade * mix(uBounce, vec3(1.), .5 + .5 * n.y) * mix(.56, 1., sky), uSunCol * mix(.86, 1., sky), lit);
   #endif
   c += base * lamps(n);
+  if (ink > 1.) c = mix(c, base * 1.05, min(1., ink - 1.));      // eyes that shine by themselves
   #ifdef RIM
     vec3 v = normalize(uCamPos - vW); float rim = smoothstep(.6, .68, 1. - max(dot(n, v), 0.));
     c += uRim * rim * lit * uSunCol * (base * .5 + .12);
@@ -184,7 +205,11 @@ void main(){
   #ifdef TERRAIN
     c += gd.e;
   #endif
+  #ifdef FACEPAINT
+    c = min(c, .93) + .07 * (1. - exp(-max(c - .93, 0.) * 9.));      // flat clear colours: they keep their hue until they are nearly white
+  #else
   c = min(c, .82) + .18 * (1. - exp(-max(c - .82, 0.) * 4.2));      // bright light settles into the colour instead of burning it white
+  #endif
   c = mix(c, vec3(1.), uFlash);
   { vec3 vd = vW - uCamPos; float vl = max(length(vd), .001), hz = smoothstep(uFogNear, uFogFar, vD) * uFogMax; if (uMist.x > 0.) hz = max(hz, uMist.x * (1. - exp(-vl * uMist.w)) * smoothstep(uMist.y + uMist.z, uMist.y, vW.y));      // haze with distance, mist in the hollows at dawn, and both of them bright towards the sun
     c = mix(c, mix(uFogCol, uSunCol, uShP.x * .40 * pow(max(dot(vd / vl, uSunDir), 0.), 5.)), hz); }
@@ -200,9 +225,10 @@ export function toonMat(o = {}) {
   const uniforms = { ...U, uBand: { value: o.band ?? .1 }, uSoft: { value: o.soft ?? .025 }, uRim: { value: o.rim ?? 0 }, uTint: { value: new THREE.Color(o.tint ?? 0xffffff) },
     uFlash: { value: 0 }, uAlpha: { value: o.alpha ?? 1 }, uLit: { value: o.lit ?? 0 }, uReach: { value: new THREE.Vector2(...(o.reach || [0, 0])) }, uMap: { value: o.map || null }, uUvT: { value: new THREE.Vector4(0, 0, 1, 1) } };
   if (o.char) uniforms.uCloth = { value: new THREE.Vector4(0, 0, 0, .008) };
+  if (o.paint) { const p = o.paint, vec = a => a.length === 4 ? new THREE.Vector4(...a) : a.length === 3 ? new THREE.Vector3(...a) : new THREE.Vector2(...a); defines.FACEPAINT = 1; for (const [k, v] of [['uPb', p.b], ['uPc', p.c], ['uPd', p.d]]) uniforms[k] = { value: v }; for (const [k, v] of [['uPt', p.t], ['uWa', p.w], ['uSh', p.sh], ['uSc', p.sc], ['uBe', p.be], ['uUa', p.ua], ['uUb', p.ub], ...Object.entries(p.c3), ...Object.entries(p.look)]) uniforms[k] = { value: vec(v) }; }
   if (o.eyes) { uniforms.uEyeP = { value: new THREE.Vector4(...o.eyes.p) }; uniforms.uEye = { value: new THREE.Vector2() }; uniforms.uPup = { value: new THREE.Vector2(...o.eyes.pup) }; uniforms.uIris = { value: new THREE.Color(o.eyes.iris) }; }
   const m = new THREE.ShaderMaterial({ uniforms, vertexShader: VERT, fragmentShader: FRAG, defines, vertexColors: o.vc !== false, side: o.side ?? THREE.FrontSide, transparent: !!o.transparent });
-  if (o.transparent) m.depthWrite = o.depthWrite ?? true;
+  if (o.transparent) m.depthWrite = o.depthWrite ?? true; if (o.paint) m.defaultAttributeValues = { ...m.defaultAttributeValues, aPt: [0, 0] };      // clothes have no face to paint
   return m;
 }
 // people and creatures are lit from over the camera's right shoulder, whatever the hour: the edge between light and shade
@@ -223,7 +249,7 @@ export function initMaterials(arr) {
   M.flat = toonMat({ band: -1, soft: .01 });                                   // always lit (signs, small glowing things)
 }
 // a material of its own for one character (so it can flash white, fade, or be tinted like a ghost)
-export const charMat = (o = {}) => toonMat({ char: 1, rim: o.rim ?? .55, band: .08, soft: .02, tint: o.tint, transparent: o.transparent, alpha: o.alpha, lit: o.lit });
+export const charMat = (o = {}) => toonMat({ char: 1, rim: o.rim ?? .55, band: o.band ?? .08, soft: o.soft ?? .02, tint: o.tint, transparent: o.transparent, alpha: o.alpha, lit: o.lit, paint: o.paint });
 export const faceMat = (tex, o = {}) => toonMat({ char: 1, map: tex, eyes: tex.eyes, rim: o.rim ?? .55, band: .08, soft: .02, vc: false, tint: o.tint, transparent: o.transparent, alpha: o.alpha, lit: o.lit });
 
 // ---------- water ----------

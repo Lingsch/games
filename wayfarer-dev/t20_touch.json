@@ -13,7 +13,7 @@
    "wait": 2000
   },
   {
-   "js": "document.querySelector('#title [data-a=neu]').click(); 1",
+   "js": "(async()=>{document.querySelector('#title [data-a=neu]').click();for(let n=0;n<300&&!document.querySelector('.mk');n++)await new Promise(r=>setTimeout(r,100));return 1})()",
    "wait": 2500
   },
   {

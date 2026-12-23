@@ -12,7 +12,7 @@ import { GB } from './geo.js';
 import { buildSurfaceSet, fxSheet, blobTex } from './atlas.js';
 import { buildVale, finishVale, updateChunks, updateGrass, updateEnv, env, chunks, LAKE, inPlay, landOf } from './world.js';
 import { buildPlaces, buildInterior, buildCatacombs, buildMines, buildOssuary, buildOak, buildCellars, buildRace, BUILDINGS, itemMesh, lakeThing, potMesh } from './places.js';
-import { makeLook, buildHuman, animate, flash, disposeModel } from './chars.js';
+import { makeLook, buildHuman, animate, flash, disposeModel } from './chars.js'; import { makerFrame } from './faces.js';
 import { buildBeast, animateBeast } from './creatures.js';
 import { ITEMS, MOBS, PLANTS, PEOPLES, LOCK_NAMES } from './data.js';
 import * as R from './rules.js';
@@ -77,9 +77,12 @@ X.portraitReady = variant => {
 }
 X.newPeopleLoaded = () => { if (!G.player) return; X.regear?.(); for (const e of G.ents) { const m = e.model; if (!m || m.kind !== 'human' || m.nm || !m.Lk || e === G.player || e.dead) continue; const n = buildHuman(m.Lk, m.gear); if (!n.nm) { disposeModel(n); continue; }
     const par = m.root.parent; n.root.position.copy(m.root.position); n.root.rotation.copy(m.root.rotation); if (par) { par.add(n.root); par.remove(m.root); } disposeModel(m); e.model = n; e.h = n.height; } };
+// Build 16.48: when the people of folk.js have come, everybody already standing about becomes one of them
+X.folkLoaded = () => { if (!G.player) return; X.regear?.(); for (const e of G.ents) { const m = e.model; if (!m || m.kind !== 'human' || m.folk || !m.Lk || e === G.player || e.dead) continue; const n = buildHuman(m.Lk, m.gear); if (!n.folk) { disposeModel(n); continue; } const par = m.root.parent; n.root.position.copy(m.root.position); n.root.rotation.copy(m.root.rotation); if (par) { par.add(n.root); par.remove(m.root); } disposeModel(m); e.model = n; e.h = n.height; } };
 // your own clothes can be shown over whatever you have on, and are what the creator shows while you choose a face
-const shownGear = () => { const g = R.gearOf(eqNow()); if (G.creatorBare || (S.opts.ownClothes && S.look?.wear)) for (const k of ['head', 'chest', 'legs', 'feet', 'hands', 'back']) delete g[k]; const own = (S.look?.wear || '').split(' '); for (const k in S.eq) if (own.includes(S.eq[k])) delete g[k]; return g; };      // the clothes you started in keep the colours you chose
-X.regear = () => { const p = G.player; if (!p) return; const old = p.model, m = buildHuman(playerLook(), shownGear()), par = old.root.parent; sheathe(m); m.root.position.copy(old.root.position); m.root.rotation.y = old.root.rotation.y; if (par) { par.add(m.root); par.remove(old.root); } disposeModel(old); p.model = m; p.h = m.height; };
+const shownGear = () => { const g = R.gearOf(eqNow()); if (G.creatorBare || (S.opts.ownClothes && S.look?.wear)) for (const k of ['head', 'chest', 'legs', 'feet', 'hands', 'back']) delete g[k]; if (G.creatorBare) delete g.weapon, delete g.shield, delete g.offhand; const own = (S.look?.wear || '').split(' '); for (const k in S.eq) if (own.includes(S.eq[k])) delete g[k]; return g; };      // the clothes you started in keep the colours you chose
+X.regear = () => { const p = G.player; if (!p) return; const old = p.model, m = buildHuman(playerLook(), shownGear()), par = old.root.parent; sheathe(m); m.root.position.copy(old.root.position); m.root.rotation.y = old.root.rotation.y; if (par) { par.add(m.root); par.remove(old.root); } if (G.maker) { m.pose = old.pose; for (const k in m.B) if (old.B[k]) m.B[k].quaternion.copy(old.B[k].quaternion); m.body.position.copy(old.body.position); if (m.folk && old.folk) for (const k of ['f', 't', 'look', 't0']) m.folk[k] = old.folk[k]; }      // in the maker of faces the figure goes on standing as it stood
+  disposeModel(old); p.model = m; p.h = m.height; };
 export function startGame() {
   for (const e of G.ents.slice()) removeEnt(e); if (G.cell) G.scene.remove(G.cell.group); G.cell = null; G.ents.length = 0;
   const model = buildHuman(playerLook(), shownGear()), p = G.player = { id: 'pc', t: 'pc', name: S.name, team: 'pc', x: S.pos.x, y: 0, z: S.pos.z, yaw: S.pos.yaw || 0, hp: S.hp, mp: S.mp, st: S.st, fx: S.fx || [], r: .36, h: model.height, model, an: { speed: 0 }, vx: 0, vy: 0, vz: 0, grounded: true, cd: 0, hurt: 0, ai: null };
@@ -742,7 +745,7 @@ export function titleFrame(dt) {
   ttlA += dt * .028; const r = 118, x = Math.sin(ttlA) * r, z = Math.cos(ttlA) * r; cam.position.set(x, Math.max(c.hgt(x, z) + 14, 44), z); cam.lookAt(0, 9, 0); backdrop(dt, c, x * .5, z * .5);
 }
 export function creatorFrame(dt) {
-  const p = G.player, c = G.cell, cam = G.cam; if (!p || !c) return; p.an.speed = 0; p.sneak = false; animEnt(p, dt);
+  const p = G.player, c = G.cell, cam = G.cam; if (!p || !c) return; p.an.speed = 0; p.sneak = false; animEnt(p, dt); if (G.maker) { makerFrame(cam, p, dt); backdrop(dt, c, p.x, p.z); return; }
   if(G.portrait&&p.model.creation){
     portraitFrame(cam,p,G.portrait,innerWidth>760)
     backdrop(dt,c,p.x,p.z);return

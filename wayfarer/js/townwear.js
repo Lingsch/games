@@ -1,7 +1,7 @@
 // Wayfarer: what people wear (Build 16.34). Everyone the game makes is dressed here, in clothes that have models of their own
 // (art/armor): named people by the table below, the rest by their trade, their colours and the land they are from. Anything a
 // person has really put on comes first; this only fills the slots that are empty.
-import { hasSuit, suitOn } from './armorart.js';
+import { hasSuit, suitOn } from './armorart.js'; import { folkReady } from './folk.js';
 
 const SLOT = {}; const put = (slot, ids) => ids.split(' ').forEach(i => SLOT[i] = slot);
 export const slotOf = id => SLOT[id] || (/^c_cloak/.test(id) ? 'back' : /^a_helm|^a_cap|^a_coif|_cap$|^c_hat|^c_hood|^c_cap|helm|kettle|crown|bandana|kerchief|bonnet|straw|veil|circlet/.test(id) ? 'head' : /greaves|_legs_|breeches|trousers/.test(id) ? 'legs' : /boots|sabatons|sandals|clogs|shoes|runners/.test(id) ? 'feet' : /gaunt|gloves|mitts|cuffs|bracers/.test(id) ? 'hands' : 'chest');
@@ -70,7 +70,7 @@ export const FOES = {
 const WITH = { a_tabard_watch: 'a_legs_chain a_boots a_gloves', a_cuirass_iron: 'a_greaves_iron a_sabatons_iron a_gaunt_iron', a_cuirass_steel: 'a_greaves_steel a_sabatons_steel a_gaunt_steel', a_jerkin: 'a_breeches a_boots', a_gilt: 'a_breeches a_boots a_gloves', a_bark_vest: 'c_trousers a_boots', c_fine: 'c_trousers c_shoes' };
 
 export function townwear(L, gear) {
-  if (!L || !suitOn() || L.kind === 'wraith' || L.quayCourier || (L.creation && !L.wear)) return gear; const sd = L.sd || 0, out = { ...gear }, open = k => !out[k]; let list = L.wear ? L.wear.split(' ') : null; const own = !!list;
+  if (!L || !suitOn() || L.kind === 'wraith' || L.quayCourier || (L.creation && !L.wear && !folkReady())) return gear; const sd = L.sd || 0, out = { ...gear }, open = k => !out[k]; let list = L.wear ? L.wear.split(' ') : null; const own = !!list;
   if (!list && L.kind === 'skeleton') list = []; else if (!list) { list = []; const o = L.outfit, long = o === 'dress' || o === 'robe';
     if (open('chest')) list.push(o === 'rags' ? 'c_rags' : o === 'robe' ? 'c_robe_plain' : o === 'dress' ? (L.apron != null ? 'c_dress_apron' : L.old ? 'c_dress_shawl' : roll(sd, 1) < .5 ? 'c_dress' : 'c_kirtle') : L.workwear === 'clerk' ? 'c_coat_town' : L.workwear === 'field' ? 'c_smock' : L.apron != null ? 'c_shirt_apron' : o === 'shirt' ? 'c_shirt' : roll(sd, 1) < .55 ? 'c_tunic' : roll(sd, 1) < .8 ? 'c_shirt' : 'c_smock');
     else if (WITH[out.chest.art]) list.push(...WITH[out.chest.art].split(' ')); else if (out.chest.cls === 'light') list.push('a_breeches', 'a_boots');
