@@ -1,0 +1,2 @@
+import { city } from './lib.mjs';
+export default async T => { const { js, shot, wait, text } = T; await city(T, 'r8', 'Roma'); await js(() => { app.setSpeed(0); app.hud.panel(null); app.play('mosaic'); }); await wait(900); await shot('rfix_mosaic_w2'); await js(() => { app.job.quit(); app.hud.panel('people'); }); await wait(300); await text('Laws'); await wait(300); console.log(await js(() => [...document.querySelectorAll('#panel p')].map(p => p.textContent).filter(t => /You hold/.test(t)).join())); };

@@ -84,3 +84,6 @@ export const ALT = {
     hints: byId(A.hints, { harbor: { t: 'Your own fields will not keep up for long. Build a harbor, then order grain boats with the City button.' }, fleet: { t: 'Order a grain fleet. Nobody sails in winter, so the boats have to come before then.' } })
   })
 };
+// whatever is not told differently above still says senate and consul, so the words are changed here
+const civil = t => t.replace(/\b([Tt])he senate house\b/g, '$1he council house').replace(/\b([Tt])he senate\b/g, '$1he council').replace(/\bsenators\b/g, 'councilors').replace(/\bsenator\b/g, 'councilor').replace(/\bconsul\b/g, 'magistrate'), deep = o => typeof o === 'string' ? civil(o) : Array.isArray(o) ? o.map(deep) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, deep(v)])) : o;
+for (const k in ALT) { const f = ALT[k]; ALT[k] = A => { const o = { help: A.help, events: A.events, ideas: A.ideas, laws: A.laws, goals: A.goals, requests: A.requests, hints: A.hints, shows: A.shows, jobs: A.jobs, b: A.b, homes: A.homes, ...f(A) }; for (const q of ['help', 'events', 'ideas', 'laws', 'goals', 'requests', 'hints', 'shows', 'jobs', 'b', 'homes', 'w', 'story']) if (o[q]) o[q] = deep(o[q]); return o; }; }
