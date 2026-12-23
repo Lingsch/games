@@ -220,3 +220,51 @@ body.inroom #tBar,body.inroom #tLabels{display:none}
 #tBark{position:absolute;left:0;top:0;max-width:220px;padding:7px 11px 8px;background:rgba(12,9,8,.92);border:1px solid rgba(255,138,60,.45);border-radius:3px;color:#f3e6cf;font:italic 14px/1.3 "IM Fell English",Georgia,serif;text-align:center;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.6);transition:opacity .4s;z-index:3}
 #tBark:after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:12px;background:rgba(12,9,8,.92);border-right:1px solid rgba(255,138,60,.45);border-bottom:1px solid rgba(255,138,60,.45);transform:translateX(-50%) rotate(45deg)}
 #tBark.hide{display:block!important;opacity:0}
+/* ---- Build 6: faces, the map of the lands, the hall of records, people you can talk to */
+.fc{display:inline-block;width:52px;height:52px;border-radius:50%;background:#14141b url(art/faces.webp) 0 0/1600% auto no-repeat;flex:none;box-shadow:0 0 0 1px rgba(255,138,60,.45),0 3px 8px rgba(0,0,0,.6)}
+.fc.big{width:74px;height:74px}.fc.huge{width:148px;height:148px;margin:4px auto 10px;display:block}
+.clerk{display:flex;gap:10px;align-items:center}.clerk>div{flex:1;min-width:0}.clerk h2{line-height:1.1}
+.who{display:flex;gap:12px;align-items:center}.who>div{flex:1;min-width:0}
+.land{display:block;width:100%;aspect-ratio:16/9;background:#0a0a0e url(art/lands.webp) 0 0/200% auto no-repeat;flex:none}
+.land.sq{width:52px;height:52px;aspect-ratio:auto;border-radius:10px;background-size:370% auto;box-shadow:0 0 0 1px rgba(255,138,60,.4)}
+.land.wide{aspect-ratio:auto;height:112px;background-size:200% auto;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+.map{position:relative;width:100%;height:206px;margin:2px 0 8px;background:radial-gradient(ellipse at 50% 50%,rgba(255,138,60,.07),transparent 70%)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}.map line{stroke:rgba(236,230,218,.22);stroke-width:1.5;stroke-dasharray:3 4;vector-effect:non-scaling-stroke}.map line.on{stroke:#ff8a3c;stroke-dasharray:none;stroke-width:2}
+body .map .node{position:absolute;transform:translate(-50%,-50%);width:20%;min-height:0;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;text-transform:none!important;letter-spacing:0!important;display:block;clip-path:none!important}
+.node .land{height:62px;aspect-ratio:auto;border-radius:6px;background-size:auto 300%;background-position-x:50%;box-shadow:0 0 0 1px rgba(255,138,60,.5),0 4px 12px #000;transition:box-shadow .15s}
+.node .land{width:100%;background-size:314% auto}
+.node span{display:block;margin-top:5px;font:400 11.5px "Marcellus SC",Cinzel,serif;letter-spacing:.02em;color:var(--ink);white-space:nowrap;text-shadow:0 1px 3px #000}
+.node em{position:absolute;right:3px;top:3px;font:700 11px/18px Cinzel,serif;min-width:18px;padding:0 3px;height:18px;text-align:center;border-radius:9px;background:#ff8a3c;color:#140802;font-style:normal}
+.node.sel .land{box-shadow:0 0 0 2px #ffcf8a,0 0 18px rgba(255,138,60,.8)}.node.sel span{color:#ffcf8a}
+.node .land.none{background:#0b0b10;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px rgba(236,230,218,.16)}.node .none .ic{width:20px;height:20px;color:#5a5650}.node.shut span{color:#7a756a}
+body .card.here{padding:0!important;border:0!important;background:linear-gradient(rgba(255,255,255,.05),rgba(255,255,255,.015))!important;overflow:hidden}.here .in{padding:0 12px 12px;margin-top:-26px;position:relative}.here h3{font-size:22px;text-shadow:0 2px 6px #000;margin-bottom:3px}
+.step{display:flex;align-items:center;gap:6px;margin:10px 0 6px;flex-wrap:wrap}.step>b{min-width:84px;text-align:center;font:400 16px "Marcellus SC",Cinzel,serif}.step>button{font-size:22px!important;min-width:44px;padding:0!important}.step .opts{margin-left:auto}
+.job{display:flex;gap:10px;align-items:flex-start}.job>div{flex:1;min-width:0}.job>button{flex:none;min-height:40px;align-self:center}.why{font-style:italic;color:var(--dim);font-size:14px;margin-top:2px}.bdg{width:34px;height:34px;margin:4px 9px;color:var(--acc)}.job span>.bdg{color:inherit}.job>.pc{margin:2px 3px}
+@media (max-width:430px){.job .fc,.job .land.sq{width:44px;height:44px}.job .bdg{width:28px;height:28px;margin:4px 8px}.job>button{padding:0 9px!important;letter-spacing:.06em!important}}
+body .tabs.in{padding:0 0 10px!important;background:none!important}
+.faces{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px;justify-items:center}body .faces button{padding:0!important;border:0!important;min-height:0;background:none!important;clip-path:none!important}.faces .un .fc{filter:brightness(0);opacity:.55;box-shadow:0 0 0 1px rgba(255,255,255,.5)}
+.tag{display:inline-flex;gap:6px;align-items:center;padding:4px 10px 4px 6px;border:1px solid currentColor;border-radius:16px;font-weight:600}
+.mix{display:flex;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.06)}.mix .ic{width:28px;height:28px}.mix b{font-weight:600}
+.page h3{font-size:16px;margin-bottom:4px}.page p{margin:0}
+.bd.foe{text-align:center}.bd.foe h2{font-size:22px}.bd.foe p{font-size:16.5px;max-width:400px;margin:10px auto 4px}
+.talk .bd p{font-size:16.5px;margin:0 0 10px}.talk .hd{padding-bottom:8px!important}.talk h2{font-size:20px}.talk .you{color:#ffc58a;font-style:italic}.talk .you:before{content:"“"}.talk .you:after{content:"”"}
+.asks{display:flex;flex-direction:column;gap:6px;margin-top:4px}body .asks button{text-align:left;text-transform:none!important;letter-spacing:0!important;font-size:15.5px!important;min-height:44px;border:1px solid var(--line)!important}
+.say{display:flex;gap:12px;align-items:flex-start;margin:8px 0}.say>div{flex:1}.say p{margin:0 0 8px;font-style:italic}
+.clause{display:flex;gap:12px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08)}.clause b{width:34px;flex:none;text-align:right;color:var(--acc);font:400 15px "Marcellus SC",serif}.clause.new span{color:#ffc58a}.deed .bd{font-size:16px}
+body .road{display:block;width:100%;text-align:left;padding:0 0 10px!important;margin-bottom:12px;height:auto;text-transform:none!important;letter-spacing:0!important;border:0!important;border-bottom:1px solid var(--line)!important;clip-path:none!important}.road b{display:block;font:400 19px "Marcellus SC",serif;margin:-20px 0 2px;position:relative;text-shadow:0 2px 6px #000}.road small{color:var(--dim);font-size:14.5px;font-weight:400;white-space:normal}
+/* messages keep out of the way of your name and your gold */
+@media (max-aspect-ratio:1/1){body.menu #toasts{top:calc(var(--st) + 74px)!important;left:50%;transform:translateX(-50%);width:min(420px,92vw)}}
+body.menu.ui-c #toasts div{background:rgba(6,6,10,.82);padding:8px 12px}
+.offers.many{gap:6px}@media (max-width:520px){.offers.many .offer{padding:8px 10px}.offers.many .offer p{font-size:13px}.offers.many .offer .ic{width:28px;height:28px}}
+@media (min-width:521px){.offers.many{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}}
+/* on a phone held sideways, four or five offers stand in one row instead of two */
+@media (min-width:521px) and (max-height:500px){#modal .box:has(.offers.many){width:min(840px,100%)}.offers.many{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.offers.many .offer{padding:9px 10px!important;min-height:0}.offers.many .offer .ic{width:28px;height:28px}.offers.many .offer p{font-size:13px}.offers.many .offer b{font-size:14px}}
+/* fingers: nothing you tap is smaller than 40 pixels */
+@media (pointer:coarse){.opts button,.tabs button{min-height:40px}.sw{width:40px;height:40px}.sw2{height:40px}.tClose{min-height:40px!important}#tBar button{min-height:42px}input[type=range]{min-height:40px}body.ui-c input#cName{min-height:42px}body .tLab{min-height:40px!important}}
+@media (pointer:coarse){#atk div::before{content:"";position:absolute;inset:-7px}#atk div{overflow:visible!important}.card button,.contract button{min-height:40px!important}}
+body.ui-c #where{color:#f1e3c4;text-shadow:0 0 3px #000,0 0 6px #000,0 1px 2px #000}
+.items>.none{grid-column:1/-1}
+/* the save-sync note sits under the name bar, not on top of the buttons */
+.rgs-hint{bottom:auto!important;top:calc(var(--st) + 72px)!important}.rgs-hint button{border:0!important;background:none!important;clip-path:none!important}
+/* held upright, the name of the land goes top left, where nothing else is; messages run below the map */
+@media (max-aspect-ratio:1/1){body.ui-c #where{left:calc(var(--sl) + 4px)!important;right:auto!important;top:calc(var(--st) + 4px)!important;letter-spacing:.16em}body:not(.menu) #toasts{top:calc(var(--st) + 160px)}}

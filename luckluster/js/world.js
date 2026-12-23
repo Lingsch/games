@@ -89,9 +89,20 @@ export function free(map, x, z, shut) {
   const xi = Math.floor(x), zi = Math.floor(z); if (xi < 0 || zi < 0 || xi >= map.W || zi >= map.H) return false; const k = zi * map.W + xi;
   return map.cells[k] === 1 && !(shut && shut.has(k));
 }
-export function move(map, e, dx, dz, r, shut) {
-  const ok = (x, z) => free(map, x + r, z, shut) && free(map, x - r, z, shut) && free(map, x, z + r, shut) && free(map, x, z - r, shut) &&
+// is there room here for something this wide?
+export function fits(map, x, z, r, shut) {
+  return free(map, x + r, z, shut) && free(map, x - r, z, shut) && free(map, x, z + r, shut) && free(map, x, z - r, shut) &&
     free(map, x + r * .7, z + r * .7, shut) && free(map, x - r * .7, z - r * .7, shut) && free(map, x + r * .7, z - r * .7, shut) && free(map, x - r * .7, z + r * .7, shut);
+}
+// Nothing is ever left standing in a wall: anything that does not fit where it is goes to the nearest place it does (inside `rm`, if one is given).
+export function settle(map, e, r, shut, rm, far = 6) {
+  if (fits(map, e.x, e.z, r, shut)) return false; const x0 = e.x, z0 = e.z;
+  for (let d = .2; d <= far; d += .2) for (let i = 0; i < 20; i++) { const a = i / 20 * 6.2832 + d, x = x0 + Math.sin(a) * d, z = z0 + Math.cos(a) * d;
+    if (rm && (x < rm.x0 || x > rm.x1 || z < rm.z0 || z > rm.z1)) continue; if (fits(map, x, z, r, shut)) { e.x = x; e.z = z; return true; } }
+  return false;
+}
+export function move(map, e, dx, dz, r, shut) {
+  const ok = (x, z) => fits(map, x, z, r, shut);
   let moved = false; if (ok(e.x + dx, e.z)) { e.x += dx; moved = true; } if (ok(e.x, e.z + dz)) { e.z += dz; moved = true; } return moved;
 }
 export function roomAt(map, x, z, inset = 0) { for (const rm of map.rooms) if (x > rm.x0 + inset && x < rm.x1 - inset && z > rm.z0 + inset && z < rm.z1 - inset) return rm; return null; }

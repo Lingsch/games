@@ -39,7 +39,7 @@ export function sfx(name, a, b) {
   switch (name) {
     case 'cast': castSound(a, .6); break;
     case 'defend': castSound(a, 1.4); break;
-    case 'hit': { const f = { flame: 900, wind: 2400, stone: 400, blood: 700, star: 3000 }[a] || 1500; noise(.05, { f: f * rnd(.85, 1.15), q: 3, gain: .09 }); break; }
+    case 'hit': { const f = { flame: 900, wind: 2400, stone: 400, blood: 700, star: 3000, storm: 3800, frost: 4200, echo: 1200, script: 2000, ink: 320, brass: 2700, debt: 800, gold: 3400, hour: 1700 }[a] || 1500; noise(.05, { f: f * rnd(.85, 1.15), q: 3, gain: .09 }); break; }
     case 'kill': if (a === '#9ae8f0' || a === '#c8f4ff' || a === '#e8dcff') { noise(.18, { type: 'highpass', f: 3500, gain: .12 }); tone(rnd(1800, 2600), .12, { type: 'triangle', gain: .04 }); }
       else { noise(.12, { type: 'lowpass', f: 900, to: 300, gain: .14 }); tone(rnd(120, 160), .1, { to: 60, gain: .1 }); } break;
     case 'bossdie': noise(1.4, { type: 'lowpass', f: 1500, to: 80, gain: .35, attack: .02 }); tone(70, 1.2, { type: 'sawtooth', to: 30, gain: .18 }); break;
@@ -63,6 +63,15 @@ function castSound(rune, k) {
     case 'stone': tone(95, .16 * k, { to: 50, gain: .14 * k }); noise(.08 * k, { type: 'lowpass', f: 500, gain: .1 * k }); break;
     case 'blood': tone(320, .14 * k, { type: 'triangle', to: 150, gain: .08 * k }); noise(.1 * k, { f: 600, q: 4, gain: .06 * k }); break;
     case 'star': tone(1200, .22 * k, { to: 1800, gain: .05 * k }); tone(2400, .3 * k, { type: 'triangle', gain: .03 * k, at: .03 }); break;
+    case 'storm': noise(.05, { type: 'highpass', f: 4200, gain: .13 * k }); tone(rnd(180, 220), .14 * k, { type: 'square', to: 60, gain: .05 * k }); for (let i = 1; i < 4; i++) noise(.03, { type: 'highpass', f: 5200, gain: .05 * k, at: i * .028 }); break;
+    case 'frost': tone(rnd(1900, 2100), .16 * k, { type: 'triangle', to: 2900, gain: .035 * k }); noise(.12 * k, { type: 'highpass', f: 4500, to: 7000, gain: .05 * k }); tone(3300, .22 * k, { gain: .018 * k, at: .05 }); break;
+    case 'echo': for (let i = 0; i < 3; i++) tone(rnd(430, 450) * (1 + i * .5), .30 * k, { gain: .05 * k / (i + 1), at: i * .085, attack: .02 }); break;
+    case 'script': noise(.06, { f: 2600, to: 1500, q: 5, gain: .07 * k }); tone(587, .2 * k, { type: 'triangle', gain: .035 * k, at: .03 }); tone(880, .24 * k, { type: 'triangle', gain: .03 * k, at: .09 }); break;
+    case 'ink': noise(.16 * k, { type: 'lowpass', f: 420, to: 140, gain: .16 * k }); tone(150, .16 * k, { to: 70, gain: .09 * k }); tone(260, .06, { to: 420, gain: .04 * k, at: .09 }); break;
+    case 'brass': tone(rnd(820, 860), .12 * k, { type: 'square', gain: .03 * k }); tone(1270, .22 * k, { type: 'triangle', gain: .04 * k }); noise(.03, { f: 3000, q: 6, gain: .10 * k }); break;
+    case 'debt': tone(rnd(205, 215), .2 * k, { type: 'sawtooth', to: 130, gain: .05 * k }); noise(.05, { f: 2400, q: 8, gain: .08 * k, at: .02 }); noise(.05, { f: 1900, q: 8, gain: .07 * k, at: .08 }); break;
+    case 'gold': tone(1568, .12 * k, { type: 'triangle', gain: .045 * k }); tone(2093, .16 * k, { type: 'triangle', gain: .04 * k, at: .045 }); tone(2637, .2 * k, { gain: .02 * k, at: .09 }); break;
+    case 'hour': tone(1100, .04, { type: 'square', gain: .03 * k }); tone(740, .04, { type: 'square', gain: .03 * k, at: .1 }); tone(330, .32 * k, { to: 660, gain: .05 * k, attack: .08 }); break;
     default: noise(.1, { f: 1500, gain: .06 });
   }
 }

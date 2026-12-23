@@ -1,7 +1,9 @@
 // Boot, input (twin sticks on a phone; keys and mouse on a PC) and the frame loop.
 import * as RD from './render.js';
+import { frameStreet } from './street.js';
 import { S, load, save, toast } from './state.js';
-import { G, update, draw, defend, descend, build, selectAttack, usePotion } from './game.js';
+import { G, update, defend, descend, build, selectAttack, usePotion } from './game.js';
+import { draw } from './view.js';
 import * as UI from './ui.js';
 import { unlock, music, setVolume } from './audio.js';
 import { REGIONS } from './data.js';
@@ -108,7 +110,7 @@ function loop(now) {
       if (!G.pause && S.run && S.run.picks && S.run.picks.length && document.getElementById('modal').classList.contains('hide')) UI.levelUpModal();
       if ((saveT += dt) > 5) { saveT = 0; save(); }
     } else if (UI.view.screen === 'run' || UI.view.screen === 'return') { handle(); draw(); RD.frame(t0, G.P || { x: 0, z: 0 }, 0); }
-    else { RD.frameMenu(t0); UI.tickTown(); }
+    else { frameStreet(t0); UI.tickTown(); }
     UI.tickToasts();
     // music follows where you are: the guild, or the region you are in
     music(UI.view.screen === 'run' && S.run ? S.run.region : UI.view.screen === 'return' ? null : 'guild');

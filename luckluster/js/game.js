@@ -1,10 +1,11 @@
 // An expedition: the floor, the wizard, the foes, the spells, the loot.
-import { PARTNERS, partnerShare, REGION_ORDER, TAUNTS, SPELLS, COMBOS, UPGRADES, FOES, ELITE_AFFIX, REGIONS, TIER, RUNES, FEES } from './data.js';
-import { S, save, toast, stats, runeMult, rankMult, xpNeed, spellKnown, comboKnown, upKnown, mastery, startRank, genItem, genFamiliar, itemValue, comeHome, discover, carried, addGuildXP } from './state.js';
-import { makeFloor, makeArena, move, free, roomAt, spotIn, rng, flowField, flowDir } from './world.js';
+import { FAMILIARS, PARTNERS, partnerShare, REGION_ORDER, TAUNTS, SPELLS, COMBOS, UPGRADES, FOES, ELITE_AFFIX, REGIONS, TIER, RUNES } from './data.js';
+import { tallies, feeOf, roadsFrom, contractDone, specOf, offerCount, S, save, toast, stats, runeMult, rankMult, xpNeed, spellKnown, comboKnown, upKnown, mastery, startRank, genItem, genFamiliar, itemValue, comeHome, discover, carried, addGuildXP } from './state.js';
+import { makeFloor, makeArena, move, free, settle, roomAt, spotIn, rng, flowField, flowDir } from './world.js';
 import * as RD from './render.js';
 import { sfx } from './audio.js';
 import * as VFX from './vfx.js';
+import { AT_HOME, progress } from './contracts.js';
 
 export const G = { on: false, map: null, P: null, foes: [], shots: [], hz: [], drops: [], chests: [], parts: [], tele: [], active: null, t: 0, shake: 0, events: [], st: null, fam: null, pause: 0 };
 let R0 = Math.random;
@@ -18,6 +19,8 @@ const GROUP = { rat: 2, moth: 2, wolf: 2, thornling: 3, glassmite: 3, crow: 3, s
 const lastFloor = () => S.run.floor >= regionOf().floors;
 const floorBoss = () => { const reg = regionOf(); return reg.mid && reg.mid.floor === S.run.floor ? reg.mid.boss : reg.boss; };
 
+// who a boss calls on, so that they are ready too
+const BRINGS = { boss: ['bones'], stag: ['wolf'], wyrm: ['glassmite'], colossus: ['glassmite'], choir: ['crow'], archivist: ['leaf', 'inkling', 'tome'], founder: ['debtor', 'coinling', 'collector', 'misrew'] };
 // ---- starting and resuming
 export function startRun(region, tier, horde, partner) {
   const seed = (Math.random() * 1e9) | 0, reg = REGIONS[region];
@@ -32,11 +35,11 @@ export function resumeRun() {
   if (S.run.dead || (S.run.hp != null && S.run.hp <= 0)) { enterFloor(false); G.P.hp = 0; home('death', S.run.dead || 'something in the dark'); return; }
   enterFloor(false); if (!S.char.build) ev('startPick'); else if (S.run.picks && S.run.picks.length) ev('levelUp'); }
 function enterFloor(fresh) {
-  const run = S.run, reg = REGIONS[run.region];
-  G.taunt = null; G.map = run.horde ? makeArena(run.seed, { desert: reg.desert }) : makeFloor(run.seed, run.floor, run.floor >= reg.floors, { mid: !!(reg.mid && reg.mid.floor === run.floor), desert: reg.desert }); G.horde = null; R0 = rng(run.seed + run.floor * 7 + (Date.now() & 1023));
+  const run = tallies(S.run), reg = REGIONS[run.region];
+  G.taunt = null; G.map = run.horde ? makeArena(run.seed) : makeFloor(run.seed, run.floor, run.floor >= reg.floors, { mid: !!(reg.mid && reg.mid.floor === run.floor) }); G.horde = null; R0 = rng(run.seed + run.floor * 7 + (Date.now() & 1023));
   for (const i of run.cleared) if (G.map.rooms[i]) G.map.rooms[i].cleared = true;
-  RD.buildLevel(G.map, reg.style, reg.ground);
-  VFX.clear(); G.foes = []; G.shots = []; G.hz = []; G.drops = []; G.chests = []; G.parts = []; G.tele = []; G.bolts = []; G.storm = null; G.met = []; G.wells = []; G.beams = []; G.nums = []; G.active = null; G.shut = null; G.boss = null; G.bossDead = 0; G.stair = null; G.flowT = 0; G.casts = 0;
+  RD.buildLevel(G.map, run.region); RD.clearFell();
+  VFX.clear(); G.foes = []; G.shots = []; G.hz = []; G.drops = []; G.chests = []; G.parts = []; G.tele = []; G.bolts = []; G.storm = null; G.met = []; G.wells = []; G.beams = []; G.nums = []; G.later = []; G.calls = 0; G.heat = 0; G.second = 0; G.active = null; G.shut = null; G.boss = null; G.bossDead = 0; G.stair = null; G.flowT = 0; G.casts = 0;
   G.st = stats(); const st = G.st; run.chests = run.chests || []; run.seen = run.seen || []; run.graves = run.graves || 0;
   for (const i of run.seen) if (G.map.rooms[i]) G.map.rooms[i].seen = true;
   // where to stand: the saved spot, unless it is inside a trap room that has not been beaten (then the start)
@@ -44,20 +47,17 @@ function enterFloor(fresh) {
   if (!fresh && run.pos) { const rm = roomAt(G.map, run.pos.x, run.pos.z, -1); if (!rm || rm.cleared || rm.type === 'pack' || rm.type === 'graves') pos = run.pos; }
   G.P = { x: pos.x, z: pos.z, hp: fresh || run.hp == null ? st.hp : Math.min(run.hp, st.hp), mana: fresh || run.mana == null ? st.mana : run.mana, face: 0, ph: 0, mv: 0, at: 0, inv: 0, fl: 0, cds: {}, atk: {}, sel: 0, dash: null, ward: null, skin: 0, recall: 0, hitRoom: 0, slow: 0, dry: 0, burn: null, cyc: null, mend: null, rage: 0, stepT: 0 };
   // the stair is open from the start; the way home appears once the boss is down
-  const last = G.map.rooms.find(r => r.type === 'stair' || r.type === 'boss'); if (last && (last.cleared || last.type === 'stair')) G.stair = { x: last.cx, z: last.cz, home: last.type === 'boss' && lastFloor(), next: last.type === 'boss' && lastFloor() ? reg.next : null };
+  const last = G.map.rooms.find(r => r.type === 'stair' || r.type === 'boss'); if (last && (last.cleared || last.type === 'stair')) G.stair = { x: last.cx, z: last.cz, home: last.type === 'boss' && lastFloor(), next: last.type === 'boss' && lastFloor() ? roadsFrom(run.region) : [] };
   // chests: always one in the treasure room, and a plain one in one or two other rooms
   const cr = rng(run.seed * 7 + run.floor * 131), packs = G.map.rooms.filter(r => r.type === 'pack');
   for (const rm of G.map.rooms) if (rm.type === 'treasure') G.chests.push({ x: rm.cx, z: rm.cz, open: 0, rich: 1, room: rm.i });
   for (let k = 0; k < 1 + (cr() < .5 ? 1 : 0) && packs.length; k++) { const rm = packs.splice(Math.floor(cr() * packs.length), 1)[0]; G.chests.push({ x: rm.cx + (cr() - .5) * 4, z: rm.cz + (cr() - .5) * 4, open: 0, rich: 0, room: rm.i }); }
   G.chests = G.chests.filter(c => !run.chests.includes(run.floor + ':' + c.room));
-  // load this region's foe models now, not in the middle of a fight
-  for (const [k] of mixOf()) for (let v = 0; v < 4; v++) RD.foeKind(FOES[k].model, FOES[k].anim, v);
-  for (const k of [...reg.named, floorBoss(), 'rat', 'bones', 'wolf', 'glassmite']) if (FOES[k].model) RD.foeKind(FOES[k].model, FOES[k].anim, 0);
-  if (floorBoss() === 'wyrm') RD.wyrmKinds();
-  RD.spawnerKind(reg.style); populate(); run.drankFloor = 0;
-  G.fam = S.char.equip.familiar ? { x: pos.x + 1, z: pos.z, t: 0, kind: S.char.equip.familiar.fam.kind } : null;
-  if (G.fam) RD.familiarKind(G.fam.kind);
-  G.ally = run.partner && PARTNERS[run.partner] ? { id: run.partner, hp: 1, down: 0, x: pos.x - 1.2, z: pos.z + .6, t: 1.5, face: 0, mv: 0, ph: 0, at: 0, mend: 8, orbs: [], said: {} } : null; if (G.ally) { RD.allyKind({ ...PARTNERS[run.partner].look }); if (fresh && run.floor === 1) ev('ally', { text: PARTNERS[run.partner].name + ': ' + PARTNERS[run.partner].say.go }); }
+  // make this region's figures now, not in the middle of a fight
+  { const want = new Set([reg.spawner, floorBoss(), ...reg.named]); for (const m of run.horde ? reg.mix : [mixOf()]) for (const [k] of m) want.add(k); for (const k of [...want]) if (FOES[k].summons) want.add(FOES[k].summons); for (const k of BRINGS[floorBoss()] || []) want.add(k); RD.readyFoes([...want]); }
+  populate(); run.drankFloor = 0;
+  G.fam = S.char.equip.familiar ? { x: pos.x + 1, z: pos.z, t: 0, kind: S.char.equip.familiar.fam.kind, col: FAMILIARS[S.char.equip.familiar.fam.kind].col } : null;
+  G.ally = run.partner && PARTNERS[run.partner] ? { id: run.partner, hp: 1, down: 0, x: pos.x - 1.2, z: pos.z + .6, t: 1.5, face: 0, mv: 0, ph: 0, at: 0, mend: 8, orbs: [], said: {} } : null; if (G.ally) { if (fresh && run.floor === 1) ev('ally', { text: PARTNERS[run.partner].name + ': ' + PARTNERS[run.partner].say.go }); }
   G.on = true; G.t = 0; ev('floor');
 }
 
@@ -89,11 +89,13 @@ const owned = id => { const b = build(); return b.attack.includes(id) || b.def.i
 const runesOfBuild = () => { const set = new Set(); const b = build(); for (const id of [...b.attack, ...b.def]) { const sp = SPELLS[id] || COMBOS[id]; (sp.runes || [sp.rune]).forEach(r => set.add(r)); } return set; };
 const shelved = k => !!S.meta.shelved[k];
 
+// gear that strengthens a rune also brings it up more often
+const lean = (T, r) => 1 + Math.min(1.5, ((T && T[r]) || 0) / 40);
 // the opening offer: one attack from three, one defence from three
 export function startOffers(type) {
   const pool = Object.keys(SPELLS).filter(id => SPELLS[id].type === type && spellKnown(id));
   let open = pool.filter(id => !shelved(id)); if (open.length < Math.min(3, pool.length)) open = pool;
-  return weightedPick(open, 3, id => 1 + .3 * (mastery(SPELLS[id].rune) - 1));
+  const T = stats().tilt; return weightedPick(open, 3, id => (1 + .3 * (mastery(SPELLS[id].rune) - 1)) * lean(T, SPELLS[id].rune));
 }
 export function takeStart(id) { const b = build() || newBuild(), sp = SPELLS[id]; (sp.type === 'p' ? b.attack : b.def).push(id); b.ranks[id] = startRank(sp.rune); G.st = stats(); save(); }
 function weightedPick(list, n, wf) { const out = [], L = list.slice(); while (out.length < n && L.length) { let t = 0; for (const x of L) t += wf(x); let r = R0() * t, i = 0; for (; i < L.length - 1; i++) if ((r -= wf(L[i])) <= 0) break; out.push(L.splice(i, 1)[0]); } return out; }
@@ -108,7 +110,8 @@ export function levelOffers() {
   for (const id in COMBOS) { const co = COMBOS[id], list = co.type === 'p' ? b.attack : b.def; if (!comboKnown(id) || ban('c:' + id)) continue; if (co.parts.every(p => list.includes(p))) C.push({ k: 'c:' + id, kind: 'combo', id, w: 2.2 }); }
   const runes = runesOfBuild();
   for (const id in UPGRADES) { const u = UPGRADES[id]; if (!upKnown(id) || shelved('u:' + id) || ban('u:' + id) || (b.ups[id] || 0) >= u.max || (u.need && !runes.has(u.need))) continue; C.push({ k: 'u:' + id, kind: 'up', id, w: 1 }); }
-  return weightedPick(C, 3, x => x.w);
+  for (const x of C) { const r = x.kind === 'up' ? UPGRADES[x.id].need : (SPELLS[x.id] || COMBOS[x.id]).rune; if (r) x.w *= lean(st.tilt, r); }
+  return weightedPick(C, offerCount() + (st.lucky || 0) + (st.uniq.lastpage ? 1 : 0), x => x.w);
 }
 export function takeOffer(o) {
   const b = build();
@@ -131,15 +134,15 @@ export const roman = n => ['', 'I', 'II', 'III', 'IV', 'V', 'VI'][Math.round(n)]
 export function defend(i) {
   const b = build(), P = G.P; if (!b || !P || P.hp <= 0) return; const id = b.def[i]; if (!id) return;
   if ((P.cds[id] || 0) > 0) return;
-  const st = G.st, sp = SPELLS[id] || COMBOS[id], r = rankOf(id), base = sp.cd * (id === 'guststep' && r >= 3 ? .8 : 1) * (id === 'firering' && st.uniq.lantern ? .6 : 1);
-  P.cds[id] = base * (1 - st.cdr / 100); P.cdMax = P.cdMax || {}; P.cdMax[id] = P.cds[id]; P.recall = 0; sfx('defend', sp.rune, id);
+  const st = G.st, sp = SPELLS[id] || COMBOS[id], r = rankOf(id); if (st.setx.firstwright) { for (const k in P.atk) P.atk[k] = 0; P.haste = 4; } const base = sp.cd * (id === 'guststep' && r >= 3 ? .8 : 1) * (id === 'firering' && st.uniq.lantern ? .6 : 1);
+  if (id !== 'guststep' && id !== 'blazingdash' && id !== 'earthsplitter') strike(id); P.cds[id] = base * (1 - st.cdr / 100); P.cdMax = P.cdMax || {}; P.cdMax[id] = P.cds[id]; P.recall = 0; sfx('defend', sp.rune, id);
   const area = 1 + st.area / 100;
   if (sp.gen) { genDefend(id, sp, r, area); return; }
   if (id === 'firering') { const rad = 3.5 * area * (r >= 3 ? 1.3 : 1); nova(P.x, P.z, rad, dmgOf('firering'), 'flame', { kb: 6, burn: dmgOf('firering') * .3 * (st.uniq.lantern ? 1.6 : 1) }); if (r >= 5) G.hz.push({ x: P.x, z: P.z, r: rad * .7, t: 3, dps: dmgOf('firering') * .5, rune: 'flame', col: '#ff7a2a' }); }
   else if (id === 'guststep' || id === 'blazingdash') dash(id, r);
-  else if (id === 'windward') P.ward = { n: 3 + (r >= 3 ? 1 : 0), t: 6, reflect: r >= 5 };
-  else if (id === 'flamewall') { const a = P.face, w = (r >= 5 ? 1.6 : 1.05) * area, t = r >= 3 ? 6 : 4; for (let k = -3; k <= 3; k++) { const ox = Math.sin(a) * 3 + Math.cos(a) * k * w * 1.1, oz = Math.cos(a) * 3 - Math.sin(a) * k * w * 1.1; G.hz.push({ x: P.x + ox, z: P.z + oz, r: w, t, dps: dmgOf('flamewall') * 2, rune: 'flame', col: '#ff8a3a', wall: 1 }); } }
-  else if (id === 'stoneskin') { P.skin = r >= 3 ? 7 : 5; P.thorns = r >= 5; P.hp = Math.min(st.hp, P.hp + st.hp * .1); burst(P.x, P.z, '#c8a06a', 14); }
+  else if (id === 'windward') P.ward = { n: 3 + (r >= 3 ? 1 : 0), t: 6, reflect: r >= 5, rune: 'wind' };
+  else if (id === 'flamewall') { const a = P.face, w = (r >= 5 ? 1.6 : 1.05) * area, t = (r >= 3 ? 6 : 4) * st.linger; for (let k = -3; k <= 3; k++) { const ox = Math.sin(a) * 3 + Math.cos(a) * k * w * 1.1, oz = Math.cos(a) * 3 - Math.sin(a) * k * w * 1.1; G.hz.push({ x: P.x + ox, z: P.z + oz, r: w, t, dps: dmgOf('flamewall') * 2, rune: 'flame', col: '#ff8a3a', wall: 1 }); } }
+  else if (id === 'stoneskin') { P.skinRune = 'stone'; P.skin = r >= 3 ? 7 : 5; P.thorns = r >= 5; P.hp = Math.min(st.hp, P.hp + st.hp * .1); burst(P.x, P.z, '#c8a06a', 14); }
   else if (id === 'cyclone') P.cyc = { t: r >= 5 ? 9 : 6, n: r >= 3 ? 4 : 3, d: dmgOf('cyclone'), rune: 'wind', col: '#c8fff0', hits: new Map() };
   else if (id === 'bloodstorm') P.cyc = { t: 6, n: 4, d: dmgOf('bloodstorm'), rune: 'blood', col: '#ff4a5a', drain: .1, hits: new Map() };
   else if (id === 'quake') nova(P.x, P.z, 4 * area * (r >= 3 ? 1.25 : 1), dmgOf('quake'), 'stone', { stun: r >= 5 ? 2 : 1.2 });
@@ -151,22 +154,22 @@ export function defend(i) {
   ev('cast', { id });
 }
 function dash(id, r) {
-  const P = G.P, a = P.mv > .1 ? P.moveA : P.face; P.dash = { a, t: .2, spd: 28 * (G.st.uniq.galeweave ? 1.5 : 1), id, r, trail: 0 }; P.inv = Math.max(P.inv, .3);
+  const P = G.P, a = P.mv > .1 ? P.moveA : P.face; P.dash = { a, t: .2, spd: 28 * (G.st.uniq.galeweave ? 1.5 : 1), id, r, trail: 0 }; P.inv = Math.max(P.inv, .3); if (G.st.uniq.stormstep) { const x = P.x, z = P.z; later(.18, () => { G.bolts.push({ x, z, t: .28, s: R0() * 99 }); nova(x, z, 2.6, 22 * runeMult(G.st, 'storm'), 'storm', { stun: .6 }); sfx('thunder'); }); }
 }
 export function startRecall() { if (G.P && !G.P.recall) G.P.recall = 2.5; }
 export function descend() {
   const run = S.run; if (!G.stair) return;
-  if (G.stair.home) return home('finish');
-  if (!run.drankFloor) run.potionless = 1;
+  if (G.stair.home) { if (!run.drankFloor) { run.potionless = 1; run.dryBy[run.region] = 1; } return home('finish'); }
+  if (!run.drankFloor) { run.potionless = 1; run.dryBy[run.region] = 1; }
   run.floor++; run.maxFloor = Math.max(run.maxFloor, run.floor); run.cleared = []; run.pos = null; run.hp = G.P.hp; run.mana = G.P.mana; enterFloor(false); save();
 }
 // Finishing a region and pressing on into the next: the guild still takes its 10%, from the purse (anything short goes on your debt).
-export function pressOn() {
-  const run = S.run, reg = regionOf(); if (!G.stair || !G.stair.home || !reg.next) return;
-  const fee = Math.ceil(carried().total * FEES.finish), paid = Math.min(run.purse, fee); run.purse -= paid; S.meta.debt += fee - paid;
-  S.meta.cleared[run.region] = Math.max(S.meta.cleared[run.region] || 0, run.tier); addGuildXP(30);
-  if (!run.drankFloor) run.potionless = 1;
-  const nx = REGIONS[reg.next]; run.region = reg.next; run.regionName = nx.name; run.floor = 1; run.maxFloor = 1; run.cleared = []; run.seen = []; run.chests = []; run.pos = null; run.pressed = 1;
+export function pressOn(to) {
+  const run = S.run; if (!G.stair || !G.stair.home || !(G.stair.next || []).includes(to)) return;
+  const fee = Math.ceil(carried().total * feeOf('finish')), paid = Math.min(run.purse, fee); run.purse -= paid; S.meta.debt += fee - paid;
+  S.meta.cleared[run.region] = Math.max(S.meta.cleared[run.region] || 0, run.tier); run.fin[run.region] = Math.max(run.fin[run.region] || 0, run.tier); addGuildXP(30); if (run.region === 'duhrmarrow' && !S.meta.gone) S.meta.stranger = 1;
+  if (!run.drankFloor) { run.potionless = 1; run.dryBy[run.region] = 1; }
+  const nx = REGIONS[to]; run.region = to; run.regionName = nx.name; run.floor = 1; run.maxFloor = 1; run.cleared = []; run.seen = []; run.chests = []; run.pos = null; run.pressed = 1;
   run.seed = (Math.random() * 1e9) | 0; run.hp = G.P.hp; run.mana = G.P.mana; enterFloor(false); save(); ev('pressed', { fee, name: nx.name });
 }
 export function usePotion(k) {
@@ -180,37 +183,42 @@ function home(kind, cause) { if (!G.on) return; G.on = false; S.run.pos = null; 
 // ---- damage
 const COMBO_K = { firestorm: .55, starfall: .5, sandstorm: .45, bloodstorm: .7, earthsplitter: .9, collapse: .9 };
 function dmgOf(id) { const sp = SPELLS[id] || COMBOS[id], st = G.st, P = G.P;
-  const extra = (P && P.rage > 0 ? 1.3 : 1) * (st.uniq.pauper && S.run && S.run.purse < 20 ? 1.3 : 1) * (G.half ? .5 : 1);
-  if (isCombo(id)) { const p = sp.parts; return (dmgOf(p[0]) + dmgOf(p[1])) * (COMBO_K[id] || .8) / (G.half ? .5 : 1) * (G.half ? .5 : 1); }
+  const extra = (P && P.rage > 0 ? 1.3 : 1) * (st.uniq.pauper && S.run && S.run.purse < 20 ? 1.3 : 1) * (st.uniq.midas && S.run ? 1 + Math.min(.4, Math.floor(S.run.purse / 50) * .05) : 1) * (G.half ? .5 : 1);
+  if (isCombo(id)) { const p = sp.parts; return (dmgOf(p[0]) + dmgOf(p[1])) * (sp.k || COMBO_K[id] || .8) / (G.half ? .5 : 1) * (G.half ? .5 : 1); }
   return (sp.dmg || 0) * rankMult(rankOf(id)) * runeMult(st, sp.rune) * extra; }
 function hit(e, d, rune, o = {}) {
-  if (e.dead || e.rise > 0 || e.hidden) return; if (!e.aggro) wake(e); if (e.aff === 'shielded') d *= .6; if (e.boss && e.guard) d *= .5;
+  if (e.dead || e.rise > 0 || e.hidden) return; if (!e.aggro) wake(e); if (e.aff === 'shielded') d *= .6; if (e.boss && e.guard) d *= .5; const st0 = G.st; if (e.slowT > 0 && st0.cold) d *= 1 + st0.cold;
   e.hp -= d; e.fl = .12; S.run.dmgBy[rune] = (S.run.dmgBy[rune] || 0) + d;
   // a floating number, merged with this foe's last one if it is still fresh
-  if (d >= .5) { const n = e.num; if (n && n.t < .18) n.v += d; else { e.num = { x: e.x, z: e.z, y: (FOES[e.type].scale || 1) * 1.9 + (e.y > 0 ? e.y : 0), v: d, t: 0, col: RUNES[rune] ? RUNES[rune].glow : '#fff', dx: (R0() - .5) * .6 }; G.nums.push(e.num); } }
-  if (!o.quiet) { sfx('hit', rune); VFX.impact(e.x, (e.y > 0 ? e.y : 0) + .9 * (FOES[e.type].scale || 1), e.z, rune, d > 30 ? 1 : 0); }
+  if (d >= .5) { const n = e.num; if (n && n.t < .18) n.v += d; else { e.num = { x: e.x, z: e.z, y: e.tall + .25 + (e.y > 0 ? e.y : 0), v: d, t: 0, col: RUNES[rune] ? RUNES[rune].glow : '#fff', dx: (R0() - .5) * .6 }; G.nums.push(e.num); } }
+  if (!o.quiet) { sfx('hit', rune); VFX.impact(e.x, (e.y > 0 ? e.y : 0) + Math.min(1.5, e.tall * .5), e.z, rune, d > 30 ? 1 : 0); }
   if (!o.foe) { const st = G.st, P = G.P; if (st.uniq.bloodglass && P.hp > 0) P.hp = Math.min(st.hp, P.hp + d * .02); if (o.drain && P.hp > 0) P.hp = Math.min(st.hp, P.hp + d * o.drain); }
-  if (o.bleed) e.bleed = { dps: Math.max(o.bleed, e.bleed ? e.bleed.dps : 0), t: 4 };
+  if (o.bleed) e.bleed = { dps: Math.max(o.bleed * st0.dot, e.bleed ? e.bleed.dps : 0), t: 4 * st0.dotT, r: rune };
   if (o.kb && !e.boss) { const a = Math.atan2(e.x - (o.fx ?? G.P.x), e.z - (o.fz ?? G.P.z)), k = o.kb / (e.named ? 3 : 1); e.kbx = Math.sin(a) * k; e.kbz = Math.cos(a) * k; }
-  if (o.burn) e.burn = { dps: Math.max(o.burn, e.burn ? e.burn.dps : 0), t: 3 };
+  if (o.burn) e.burn = { dps: Math.max(o.burn * st0.dot, e.burn ? e.burn.dps : 0), t: 3 * st0.dotT };
   if (o.stun && !e.boss) e.stun = Math.max(e.stun || 0, o.stun * (e.named ? .4 : 1) * (G.st.uniq.stonecutter ? 1.5 : 1));
-  if (e.hp <= 0) kill(e, rune);
+  if (e.hp > 0 && !e.boss) { const lim = Math.max(o.crush || 0, st0.uniq.finalclause ? .1 : 0) * (e.named ? .5 : 1); if (lim && e.hp < e.max * lim) { e.hp = 0; burst(e.x, e.z, '#ff5a7a', 14, 1); } }
+  if (o.mint && R0() < o.mint) drop('gold', e, 1);
+  if (e.hp <= 0) { if (o.zone) S.run.zoneKills = (S.run.zoneKills || 0) + 1; if (o.quiet) S.run.dotKills = (S.run.dotKills || 0) + 1; kill(e, rune, o.sp || CUR); if (o.coin) drop('gold', e, 2); }
 }
+// from one foe to the next nearest, and on
+function chain(from, n, d, rune, o = {}) { const seen = new Set([from]); let cur = from; for (let j = 0; j < n; j++) { let nb = null, bd = 5.5; for (const e of G.foes) { if (e.dead || seen.has(e) || e.rise > 0 || e.hidden) continue; const q = Math.hypot(e.x - cur.x, e.z - cur.z); if (q < bd) { bd = q; nb = e; } } if (!nb) return; seen.add(nb); G.parts.push({ zap: 1, x: cur.x, z: cur.z, x2: nb.x, z2: nb.z, t: .16, T: .16, col: RUNES[rune].col }); hit(nb, d, rune, o); cur = nb; } }
+function later(t, f) { G.later.push({ t, f }); }
 // does something at (x, z) with radius r touch foe e? Long foes (the wyrm) are a chain of parts.
 function touches(e, x, z, r) { if (e.parts) { for (const p of e.parts) if (p.y > -.2 && p.y < 3 && Math.hypot(p.x - x, p.z - z) < p.r + r) return true; return false; } return Math.hypot(e.x - x, e.z - z) < e.r + r; }
 function nova(x, z, rad, d, rune, o = {}) { VFX.blast(x, z, rad, rune); for (const e of G.foes) if (touches(e, x, z, rad)) hit(e, d, rune, { ...o, fx: x, fz: z }); G.parts.push({ ring: 1, x, z, r: .3, R: rad, t: .35, T: .35, col: RUNES[rune].col }); G.shake = Math.max(G.shake, .25); }
 function burst(x, z, col, n = 8, y = .8) { for (let i = 0; i < n; i++) { const a = R0() * 6.28, s = 2 + R0() * 4; G.parts.push({ x, y, z, vx: Math.sin(a) * s, vy: 2 + R0() * 3, vz: Math.cos(a) * s, t: .5, T: .5, col, s: .1 + R0() * .08 }); } }
-function kill(e, rune) {
+function kill(e, rune, sp) {
   if (e.type === 'founder' && (e.lives ?? 2) > 0) { e.lives = (e.lives ?? 2) - 1; e.hp = e.max * (e.lives ? .75 : .6); e.act = { k: 'rewound', t: 1.6 }; e.cd = 0; ev('bossPhase', { name: FOES.founder.name }); G.shake = 1; burst(e.x, e.z, '#5affd8', 40, 2); for (const s of G.shots) if (s.enemy) s.life = 0; return; }
   e.dead = 1; if (e.boss) runeFind(1, e); else if (e.named) runeFind(.25, e); const run = S.run, T = TIER(run.tier), st = G.st, F = FOES[e.type];
-  run.kills++; run.killsBy[rune] = (run.killsBy[rune] || 0) + 1;
-  if (!S.meta.seen[e.type]) { S.meta.seen[e.type] = 1; run.firstKills.push(e.type); }
+  run.kills++; run.killsBy[rune] = (run.killsBy[rune] || 0) + 1; run.slain[e.type] = (run.slain[e.type] || 0) + 1; if (COMBOS[sp]) run.comboKills = (run.comboKills || 0) + 1;
+  if (!S.meta.seen[e.type]) run.firstKills.push(e.type); S.meta.seen[e.type] = (S.meta.seen[e.type] || 0) + 1;
   if (st.killHeal) G.P.hp = Math.min(st.hp, G.P.hp + st.killHeal);
   if (rune === 'flame') { if (st.killMana) G.P.mana = Math.min(st.mana, G.P.mana + st.killMana); if (st.uniq.emberheart && !e.boss) setTimeout(() => nova(e.x, e.z, 2, 15, 'flame'), 0); }
   burst(e.x, e.z, e.elite ? '#ffd27a' : '#d8ccb0', e.boss ? 30 : e.named ? 14 : 4);
   // the body breaks apart
-  VFX.death(e.x, e.z, e.boss ? 2.5 : e.named ? 1.5 : Math.min(1.2, (F.scale || 1)), rune, F.gib || '#c8c0a8');
-  const gib = F.gib || '#c8c0a8', nC = e.boss ? 26 : e.named ? 16 : 7; for (let i = 0; i < nC; i++) { const a = R0() * 6.28, sp = 1.5 + R0() * 4; G.parts.push({ chunk: 1, x: e.x, y: .6 + R0() * (e.boss ? 2 : .8), z: e.z, vx: Math.sin(a) * sp, vy: 2 + R0() * 4, vz: Math.cos(a) * sp, t: 1.4, T: 1.4, col: i % 3 ? gib : '#3a3028', s: (e.boss ? .3 : .16) * (.6 + R0() * .8), rx: R0() * 6, ry: R0() * 6 }); }
+  VFX.death(e.x, e.z, e.boss ? 2.5 : e.named ? 1.5 : Math.min(1.2, e.scale), rune, F.gib || '#c8c0a8'); RD.fell(e, rune);
+  const gib = F.gib || '#c8c0a8', nC = e.boss ? 14 : e.named ? 8 : 3; for (let i = 0; i < nC; i++) { const a = R0() * 6.28, sp = 1.5 + R0() * 4; G.parts.push({ chunk: 1, x: e.x, y: .6 + R0() * (e.boss ? 2 : .8), z: e.z, vx: Math.sin(a) * sp, vy: 2 + R0() * 4, vz: Math.cos(a) * sp, t: 1.4, T: 1.4, col: i % 3 ? gib : '#3a3028', s: (e.boss ? .3 : .16) * (.6 + R0() * .8), rx: R0() * 6, ry: R0() * 6 }); }
   G.parts.push({ stain: 1, x: e.x, z: e.z, r: e.r * (e.boss ? 2.5 : 1.6), t: 4, T: 4, col: '#1a1410' });
   sfx(e.boss ? 'bossdie' : 'kill', F.gib);
   const xp = F.xp * (e.elite ? 4 : 1) * (1 + .2 * (run.tier - 1)) * (e.kid ? .5 : 1); for (let i = 0; i < Math.min(6, Math.ceil(xp / 3)); i++) drop('xp', e, xp / Math.min(6, Math.ceil(xp / 3)));
@@ -219,10 +227,10 @@ function kill(e, rune) {
   if (e.boss) { for (let i = 0; i < 2 + (e.type === 'stag' ? 1 : 0); i++) drop('item', e, 0, genItem(R0, run.tier, boost)); drop('tablet', e); if (!S.meta.disc.eggOnce || R0() < .3) { S.meta.disc.eggOnce = 1; drop('egg', e); }
     if (e.type === 'stag') run.stagKilled = 1; else if (e.type === 'wyrm') run.wyrmKilled = 1; else if (e.type === 'colossus') run.colossusKilled = 1; else if (e.type === 'choir') run.choirKilled = 1; else if (e.type === 'archivist') run.archivistKilled = 1; else if (e.type === 'founder') { run.founderKilled = 1; ev('ally', { text: 'The mark cracks from top to bottom. This time nothing puts him back.' }); } else run.bossKilled = 1; G.bossDead = 1; G.boss = null; bossDown(e); }
   else if (e.named) { run.named++; drop('item', e, 0, genItem(R0, run.tier, boost)); if (R0() < .5) drop('item', e, 0, genItem(R0, run.tier, boost)); if (R0() < .35) drop('tablet', e); }
-  else if (e.elite) { if (R0() < .25) drop('item', e, 0, genItem(R0, run.tier, boost)); if (R0() < .1) drop('tablet', e); }
+  else if (e.elite) { if (R0() < .25) drop('item', e, 0, genItem(R0, run.tier, boost)); if (R0() < (st.uniq.lastpage ? .2 : .1)) drop('tablet', e); }
   else if (!e.kid && R0() < .012 * (1 + T.loot)) drop('item', e, 0, genItem(R0, run.tier, boost));
   if (e.aff === 'vengeful') for (let i = 0; i < 8; i++) eshot(e.x, e.z, i / 8 * 6.28, 5, 8 * T.dmg, '#b9a6ff');
-  if (F.spawner) { run.graves++; for (const c of G.foes) if (c.parent === e) c.parent = null; }
+  if (F.spawner) { run.graves++; run.gravesBy[run.region] = (run.gravesBy[run.region] || 0) + 1; for (const c of G.foes) if (c.parent === e) c.parent = null; }
   if (R0() < (e.boss ? 1 : e.named ? .4 : F.spawner ? .15 : .03)) drop('heal', e);
   if (e.room != null) setTimeout(() => roomDone(e.room), 0);
 }
@@ -238,33 +246,42 @@ function drop(kind, e, v = 0, it = null) { const a = R0() * 6.28, s = kind === '
 const SHOT = { firebolt: '#ff8a3a', ember: '#ffb347', galeblade: '#c8fff0', shard: '#d8b47a', crescent: '#ffb347', firestorm: '#ff9a3a', squall: '#e8fff8', boulder: '#a88a5a', leech: '#d0303a',
   hemorrhage: '#ff4a5a', starshard: '#d8ccff', lance: '#fff4c8', magmashard: '#ff6a2a', sandstorm: '#d8c08a', boilingblood: '#ff5a3a', starwind: '#d8ccff', bloodlance: '#ff6a8a' };
 // a meteor: lands where you aimed after a moment
-function meteor(x, z, d, rad, o = {}) { G.met.push({ x, z, t: o.delay || .6, T: o.delay || .6, d, r: rad, rune: o.rune || 'flame', burn: o.burn ?? d * .3, ground: o.ground, col: o.col || '#ff7a2a' }); }
+function meteor(x, z, d, rad, o = {}) { G.met.push({ sp: CUR, x, z, t: o.delay || .6, T: o.delay || .6, d, r: rad, rune: o.rune || 'flame', burn: o.burn ?? d * .3, ground: o.ground, col: o.col || '#ff7a2a', stun: o.stun, mint: o.mint, slowT: o.slowT }); }
 // the far runes: one routine reads each spell's shape and casts it
 const dimCol = (c, k = .4) => '#' + [1, 3, 5].map(i => Math.round(parseInt(c.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
 const genOf = (sp, r) => ({ ...sp.gen, ...(r >= 3 ? sp.gen.r3 : null), ...(r >= 5 ? sp.gen.r5 : null) });
-function genAttack(id, a) { const P = G.P, st = G.st, sp = SPELLS[id] || COMBOS[id], r = rankOf(id), area = 1 + st.area / 100, D = dmgOf(id), x = P.x + Math.sin(a) * .6, z = P.z + Math.cos(a) * .6, g = genOf(sp, r), col = RUNES[sp.rune].col;
-  if (g.kind === 'zone') { const d = g.dist || 6, zx = P.x + Math.sin(a) * d, zz = P.z + Math.cos(a) * d; G.hz.push({ x: zx, z: zz, r: g.rad * area, t: g.t, dps: D * (g.mul || 1), rune: sp.rune, col: dimCol(col) }); VFX.blast(zx, zz, g.rad * area, sp.rune); return; }
+function genAttack(id, a, k = 1) { const P = G.P, st = G.st, sp = SPELLS[id] || COMBOS[id], r = rankOf(id), area = 1 + st.area / 100, D = dmgOf(id) * k, x = P.x + Math.sin(a) * .6, z = P.z + Math.cos(a) * .6, g = genOf(sp, r), col = RUNES[sp.rune].col;
+  if (g.echo && k === 1) for (let i = 1; i <= g.echo; i++) later(.24 * i, () => { if (G.P.hp > 0) { CUR = id; try { genAttack(id, a, .62 / i ** .3); } finally { CUR = null; } } });
+  if (g.kind === 'zone') { const d = g.dist || 6, zx = P.x + Math.sin(a) * d, zz = P.z + Math.cos(a) * d; G.hz.push({ sp: CUR, x: zx, z: zz, r: g.rad * area, t: g.t * st.linger, dps: D * (g.mul || 1), rune: sp.rune, col, slowT: g.slowT, drain: g.drain, mint: g.mint, strike: g.strike }); VFX.blast(zx, zz, g.rad * area * .7, sp.rune); return; }
   if (g.kind === 'nova') { nova(P.x + Math.sin(a) * (g.dist || 0), P.z + Math.cos(a) * (g.dist || 0), g.rad * area, D, sp.rune, { kb: g.kb, stun: g.stun }); return; }
+  if (g.kind === 'fall') { const d = g.dist || 6; for (let i = 0; i < g.n + (g.n > 1 ? st.proj : 0); i++) { const q = R0() * 6.283, rr = i ? Math.sqrt(R0()) * g.spread * area : 0; meteor(P.x + Math.sin(a) * d + Math.sin(q) * rr, P.z + Math.cos(a) * d + Math.cos(q) * rr, D, g.rad * area, { delay: .42 + i * .17, rune: sp.rune, col, burn: D * (g.burn || 0), stun: g.stun, mint: g.mint, slowT: g.slowT }); } return; }
   const n = (g.n || 1) + (g.noProj ? 0 : st.proj);
-  for (let i = 0; i < n; i++) { const b = a + (i - (n - 1) / 2) * (g.gap || .14); shot({ x, z, vx: Math.sin(b) * g.sp, vz: Math.cos(b) * g.sp, r: (g.r || .3) * (g.wide ? area : 1), dmg: D, rune: sp.rune, pierce: (g.pierce || 0) + st.pierce, life: g.life || 1, col, size: g.size || .3, kb: g.kb, stun: g.stun, slowT: g.slowT, home: g.home, drain: g.drain, bleed: g.bleed ? D * g.bleed : 0, boom: g.boom ? g.boom * area : 0, streak: g.streak }); } }
-function genDefend(id, sp, r, area) { const P = G.P, st = G.st, g = genOf(sp, r), col = RUNES[sp.rune].col, D = sp.dmg ? dmgOf(id) : 0;
+  for (let i = 0; i < n; i++) { const b = g.ring ? a + i / n * 6.283 : a + (i - (n - 1) / 2) * (g.gap || .14); shot({ x, z, vx: Math.sin(b) * g.sp, vz: Math.cos(b) * g.sp, r: (g.r || .3) * (g.wide ? area : 1), dmg: D, rune: sp.rune, pierce: (g.pierce || 0) + st.pierce, life: g.life || 1, life0: g.life || 1, col, size: g.size || .3, kb: g.kb, stun: g.stun, slowT: g.slowT, home: g.home, drain: g.drain, bleed: g.bleed ? D * g.bleed : 0, boom: g.boom ? g.boom * area : 0, streak: g.streak, chain: g.chain, back: g.back, mint: g.mint, crush: g.crush, split: g.split, wake: g.wake ? { ...g.wake, rad: g.wake.rad * area, d: D * g.wake.mul, n: 0 } : null, ry: b }); } }
+function genDefend(id, sp, r, area) { const P = G.P, st = G.st, g = genOf(sp, r), col = RUNES[sp.rune].col, D = dmgOf(id) || 0;
   if (g.rad) nova(P.x, P.z, g.rad * area, D, sp.rune, { kb: g.kb, stun: g.stun });
-  if (g.ward) P.ward = { n: g.ward, t: g.t || 6, reflect: !!g.reflect };
-  if (g.skin) { P.skin = g.skin; P.thorns = !!g.thorns; }
+  if (g.ward) P.ward = { n: g.ward, t: g.t || 6, reflect: !!g.reflect, rune: sp.rune };
+  if (g.skin) { P.skinRune = sp.rune; P.skin = g.skin; P.thorns = !!g.thorns; }
   if (g.rewind && P.hH && P.hH.length) P.hp = Math.max(P.hp, Math.min(st.hp, P.hH[0]));
   if (g.heal) P.hp = Math.min(st.hp, P.hp + st.hp * g.heal);
   if (g.hpCost) P.hp = Math.max(1, P.hp - st.hp * g.hpCost);
   if (g.mana) P.mana = Math.min(st.mana, P.mana + g.mana);
   if (g.cyc) P.cyc = { t: g.t || 6, n: g.cyc, d: D, rune: sp.rune, col, drain: g.drain, hits: new Map() };
-  if (g.zone) G.hz.push({ x: P.x, z: P.z, r: g.zone * area, t: g.t || 4, dps: D || dmgOf('firebolt') * .5, rune: sp.rune, col: dimCol(col) });
+  if (g.zone) G.hz.push({ x: P.x, z: P.z, r: g.zone * area, t: (g.t || 4) * st.linger, dps: D || dmgOf('firebolt') * .5 || 6, rune: sp.rune, col });
   if (g.cool) for (const k in P.atk) P.atk[k] = 0;
   if (g.dash) dash('guststep', r);
   burst(P.x, P.z, col, 16); }
 // a rune tablet: the far runes are found, not taught. One from every boss out there, and now and then one from a chest or a named foe
 function runeFind(ch, at) { const rs = (regionOf().runes || []).filter(r => !S.meta.research[r]); if (!rs.length || R0() > ch) return; const r = rs[(R0() * rs.length) | 0], m = S.meta; m.disc[r] = 1; m.research[r] = 1; m.mastery[r] = m.mastery[r] || { xp: 0, lvl: 1 };
   burst(at.x, at.z, RUNES[r].col, 30, 1.5); sfx('level'); ev('ally', { text: 'A rune tablet. ' + RUNES[r].name + ' is yours now. The guild will want to hear about it.' }); save(); }
-function shot(o) { G.shots.push({ life: 1, hits: new Set(), pierce: 0, ...o }); }
-function castAttack(id, a) {
+let CUR = null;   // the spell being cast, so that what it throws knows what it is
+function shot(o) { const s = { life: 1, hits: new Set(), pierce: 0, sp: CUR, ...o }, T = G.tip; if (T && CUR && !o.spiral && !G.half) s.tp = [T[0] - s.x, T[1] - .9, T[2] - s.z]; G.shots.push(s); }
+// the wizard's move for each spell; far runes go by the shape of the spell
+const MOVE = { firebolt: 'attack', ember: 'sweep', galeblade: 'sweep', shard: 'heave', meteor: 'lift', squall: 'gust', boulder: 'heave', leech: 'siphon', hemorrhage: 'siphon', starshard: 'spark', lance: 'snap', crescent: 'sweep', firestorm: 'whirl', magmashard: 'heave', sandstorm: 'gust', boilingblood: 'siphon', starfall: 'lift', starwind: 'sweep', bloodlance: 'snap', shout: 'gust', refrain: 'spark', cogsaw: 'heave', cointoss: 'sweep', stasis: 'ball', glacier: 'ball', blot: 'ball',
+  firering: 'stamp', windward: 'ward', flamewall: 'gather', stoneskin: 'ward', cyclone: 'whirl', quake: 'stamp', bloodpact: 'pray', crimson: 'pray', gravity: 'gather', timeslip: 'crown', bloodstorm: 'whirl', collapse: 'gather' };
+const moveOf = (id, sp) => MOVE[id] || (sp.gen ? (sp.type === 'p' ? (sp.gen.kind ? 'lift' : (sp.gen.n || 1) >= 3 ? 'sweep' : sp.gen.streak ? 'snap' : sp.gen.home ? 'spark' : 'attack') : sp.gen.rad ? 'stamp' : sp.gen.ward || sp.gen.skin ? 'ward' : sp.gen.cyc ? 'whirl' : sp.gen.zone ? 'gather' : 'crown') : 'attack');
+function strike(id) { const P = G.P, sp = SPELLS[id] || COMBOS[id]; if (sp.gen && sp.gen.dash) return; P.cast = { act: moveOf(id, sp), t: 0, re: !!P.cast }; }
+function castAttack(id, a) { CUR = id; if (!G.half) strike(id); try { castIt(id, a); } finally { CUR = null; } }
+function castIt(id, a) {
   if ((SPELLS[id] || COMBOS[id]).gen) return genAttack(id, a);
   const P = G.P, st = G.st, r = rankOf(id), pierce = st.pierce, area = 1 + st.area / 100, D = dmgOf(id), x = P.x + Math.sin(a) * .6, z = P.z + Math.cos(a) * .6, slow = st.uniq.bogiron ? .8 : 1;
   const spread = (n, gap, f) => { for (let i = 0; i < n; i++) f(a + (i - (n - 1) / 2) * gap); };
@@ -291,14 +308,15 @@ function castAttack(id, a) {
   // the Twin-Tongued Wand: a copy behind you at half damage
   if (st.uniq.twintongue && !G.half) { G.half = 1; try { castAttack(id, a + Math.PI); } finally { G.half = 0; } }
 }
-function eshot(x, z, a, spd, dmg, col = '#9affe0', size = .3) { const s = { enemy: 1, x, z, vx: Math.sin(a) * spd, vz: Math.cos(a) * spd, r: size, dmg, life: 4, col, size }; G.shots.push(s); return s; }
+let WHO = null;   // whose turn it is, so that what they throw has a name on it
+function eshot(x, z, a, spd, dmg, col = '#9affe0', size = .3) { const s = { enemy: 1, src: WHO, x, z, vx: Math.sin(a) * spd, vz: Math.cos(a) * spd, r: size, dmg, life: 4, col, size }; G.shots.push(s); return s; }
 
 // ---- foes
 function spawn(type, x, z, o = {}) {
   const F = FOES[type], T = TIER(S.run.tier), e = { type, x, z, hp: F.hp * T.hp, max: F.hp * T.hp, spd: F.spd, dmg: F.dmg * T.dmg, r: F.r, ph: R0() * 6, at: 0, cd: 1 + R0(), fl: 0, rise: .8, kbx: 0, kbz: 0, face: 0, mv: 0, v: (R0() * 4) | 0, named: F.named, boss: F.boss, ...o };
   if (e.elite) { e.hp *= 4; e.max *= 4; e.aff = e.aff || Object.keys(ELITE_AFFIX)[(R0() * 4) | 0]; if (e.aff === 'swift') e.spd *= 1.4; }
-  e.kind = F.spawner ? 's:spawner' : F.kit === 'wyrm' ? 's:wyrmhead' : RD.foeKind(F.model, F.anim, e.v); e.scale = (F.scale || 1) * (e.elite ? 1.22 : 1); if (e.aggro == null) e.aggro = e.room == null ? 1 : 0;
-  G.foes.push(e); return e;
+  e.size = e.elite ? 1.22 : 1; e.ranged = F.ranged || F.caster ? 1 : 0; e.tall = RD.tall(e); e.scale = e.tall / 1.8; if (e.aggro == null) e.aggro = e.room == null ? 1 : 0;
+  settle(G.map, e, e.r * .8, G.shut, G.active && within(e, G.active, 1) ? G.active : null); G.foes.push(e); return e;
 }
 const BUDGET = { rat: 1, bones: 2, drowned: 3, wight: 3, ghoul: 2, moth: 1, bogwight: 3, wolf: 1, hound: 2, ashwraith: 3, troll: 5, cinderwing: 2, thornling: 1,
   glassmite: 1, gspider: 2, shardwing: 2, lenswraith: 3, mirrorwright: 3, cgolem: 5, sram: 2, crow: 1, gharpy: 3, thunderling: 3, chanter: 3, rimebound: 3, cairn: 6, leaf: 1, inkling: 1, ghound: 3, scribe: 4, tome: 3, oeye: 4, sentinel: 7, debtor: 2, coinling: 1, giltmoth: 2, misrew: 4, collector: 4, sealwraith: 4, keeper: 7, lgolem: 10 };
@@ -316,18 +334,23 @@ function spawnWave(rm) {
     const c = BUDGET[t] || 2; pts -= c; rm.budget -= c; const s = spotIn(G.map, rm, R0, P.x, P.z, 5);
     const n = GROUP[t] || 1; for (let k = 0; k < n; k++) spawn(t, s.x + k * .8, s.z, { elite: !GROUP[t] && R0() < .035 + .02 * run.tier }); }
 }
+const within = (e, rm, m = 1) => e.x >= rm.x0 - m && e.x <= rm.x1 + m && e.z >= rm.z0 - m && e.z <= rm.z1 + m;
 function clearRoom(rm) {
   const run = S.run, i = G.map.rooms.indexOf(rm); rm.cleared = true; G.active = null; G.shut = null; run.cleared.push(i); run.roomsCleared++;
-  if (!G.P.hitRoom && rm.type !== 'start') run.nohit = 1;
-  if (rm.type === 'boss') { G.stair = { x: rm.cx, z: rm.cz, home: lastFloor() ? 1 : 0, next: lastFloor() ? regionOf().next : null }; }
+  if (!G.P.hitRoom && rm.type !== 'start') { run.nohit = 1; run.cleanBy[run.region] = 1; }
+  if (rm.type === 'boss') { G.stair = { x: rm.cx, z: rm.cz, home: lastFloor() ? 1 : 0, next: lastFloor() ? roadsFrom(run.region) : [] }; }
   else G.chests.push({ x: rm.cx, z: rm.cz, open: 0, rich: 1, room: i });
   ev('roomClear'); save();
 }
 
+// nothing solid between two spots
+function inSight(x, z, x2, z2) { const n = Math.ceil(Math.hypot(x2 - x, z2 - z)); for (let i = 1; i < n; i++) if (!free(G.map, x + (x2 - x) * i / n, z + (z2 - z) * i / n)) return false; return true; }
 // ---- the frame
 export function update(dt, inp) {
   if (!G.on || G.pause) return; const run = S.run, P = G.P, st = G.st, map = G.map; G.t += dt;
   if (P.hp <= 0) return;
+  run.clock[run.region] = (run.clock[run.region] || 0) + dt;
+  if ((G.ctT = (G.ctT || 0) - dt) <= 0) { G.ctT = 1; for (const ct of S.meta.contracts) if (!AT_HOME[ct.kind] && !run.met[ct.id] && contractDone(ct, run)) { run.met[ct.id] = 1; ev('ally', { text: 'Contract met: ' + specOf(ct).text }); sfx('chest'); } }
   // movement
   const shut = G.shut; let mx = inp.mx, mz = inp.mz; const ml = Math.hypot(mx, mz);
   if (P.recall && (ml > .2)) { P.recall = 0; ev('recallCancel'); }
@@ -349,8 +372,10 @@ export function update(dt, inp) {
   if (P.cyc) { const c = P.cyc; c.t -= dt; for (let i = 0; i < c.n; i++) { const a = G.t * 4 + i / c.n * 6.28, bx = P.x + Math.sin(a) * 1.9, bz = P.z + Math.cos(a) * 1.9;
       for (const e of G.foes) { if (e.dead || e.rise > 0 || Math.hypot(e.x - bx, e.z - bz) > e.r + .6) continue; const last = c.hits.get(e) || -9; if (G.t - last < .4) continue; c.hits.set(e, G.t); hit(e, c.d, c.rune, { kb: 3, fx: P.x, fz: P.z, drain: c.drain }); } }
     if (c.t <= 0) P.cyc = null; }
+  if (G.later.length) { for (const q of G.later) q.t -= dt; const go = G.later.filter(q => q.t <= 0); G.later = G.later.filter(q => q.t > 0); for (const q of go) q.f(); }
+  if (P.haste > 0) P.haste -= dt; if (st.uniq.ninthbell) { P.bell = Math.max(0, (P.bell || 0) - dt); if (P.hp > 0 && P.hp < st.hp / 3 && !P.bell) { P.bell = 60; nova(P.x, P.z, 7, 1, 'echo', { stun: 3 }); sfx('defend', 'echo'); } }
   // meteors land; wells pull
-  for (const m of G.met) { m.t -= dt; if (m.t <= 0 && !m.done) { m.done = 1; nova(m.x, m.z, m.r, m.d, m.rune, { burn: m.burn, kb: 3 }); burst(m.x, m.z, m.col, 16, .5); G.shake = Math.max(G.shake, .35); if (m.ground) G.hz.push({ x: m.x, z: m.z, r: m.r * .7, t: 3, dps: m.d * .3, rune: 'flame', col: '#ff7a2a' }); } }
+  for (const m of G.met) { m.t -= dt; if (m.t <= 0 && !m.done) { m.done = 1; nova(m.x, m.z, m.r, m.d, m.rune, { sp: m.sp, burn: m.burn, kb: 3, stun: m.stun, mint: m.mint }); if (m.slowT) for (const e of G.foes) if (touches(e, m.x, m.z, m.r)) e.slowT = Math.max(e.slowT || 0, m.slowT); burst(m.x, m.z, m.col, 16, .5); G.shake = Math.max(G.shake, .35); if (m.ground) G.hz.push({ x: m.x, z: m.z, r: m.r * .7, t: 3 * st.linger, dps: m.d * .3, rune: 'flame', col: '#ff7a2a' }); } }
   G.met = G.met.filter(m => !m.done);
   for (const w of G.wells) { w.t -= dt; for (const e of G.foes) { if (e.dead || e.rise > 0 || e.boss || FOES[e.type].spawner) continue; const dx = w.x - e.x, dz = w.z - e.z, d = Math.hypot(dx, dz); if (d > w.r || d < .3) continue; move(map, e, dx / d * w.pull * dt, dz / d * w.pull * dt, e.r * .8, shut); }
     if ((w.tick = (w.tick || 0) - dt) <= 0) { w.tick = .5; for (const e of G.foes) if (!e.dead && Math.hypot(e.x - w.x, e.z - w.z) < w.r) hit(e, w.dps * .5, 'star'); }
@@ -358,16 +383,16 @@ export function update(dt, inp) {
   G.wells = G.wells.filter(w => w.t > 0);
   // aim: the right stick or the mouse; auto-aim takes the nearest foe
   let aim = null; if (inp.aim) aim = inp.aimA;
-  if (S.settings.autoAim || inp.auto) { let best = null, bd = 13; for (const e of G.foes) { if (e.dead || e.rise > 0 || e.hidden) continue; const d = dist(e, P); if (d < bd) { bd = d; best = e; } } if (best && (!inp.aim || inp.auto)) aim = Math.atan2(best.x - P.x, best.z - P.z); }
+  if (S.settings.autoAim || inp.auto) { let best = null, bd = 13; for (const e of G.foes) { if (e.dead || e.rise > 0 || e.hidden) continue; const d = dist(e, P) + (e.aggro ? 0 : 4); if (d < bd && inSight(P.x, P.z, e.x, e.z)) { bd = d; best = e; } } if (P.dry > 0 && !inp.aim) P.hold = 1; if (P.hold && (P.mana > st.mana * .6 || inp.aim)) P.hold = 0; if (best && !P.hold && (!inp.aim || inp.auto)) aim = Math.atan2(best.x - P.x, best.z - P.z); }
   if (aim != null) P.face = aim; else if (ml > .05) P.face = P.moveA;
   G.aimA = aim;
   const b = build();
   // only the selected attack fires; it costs mana every cast, and the bar refills slowly
   if (b) { for (const id of b.attack) P.atk[id] = Math.max(0, (P.atk[id] || 0) - dt); if (P.sel >= b.attack.length) P.sel = 0;
-    const id = b.attack[P.sel]; P.dry = Math.max(0, P.dry - dt);
+    const id = b.attack[P.sel]; P.dry = Math.max(0, P.dry - dt); if (aim == null || P.dry > 0) G.heat = Math.max(0, G.heat - dt * .25);
     if (id && aim != null && !P.recall && !P.dash && P.atk[id] <= 0) { const sp = SPELLS[id] || COMBOS[id], cost = manaCost(id);
       const free8 = st.uniq.starborn && (G.casts + 1) % 8 === 0;
-      if (free8 || P.mana >= cost) { if (!free8) P.mana -= cost; P.rest = 0; G.casts++; P.atk[id] = sp.cd / (1 + st.cast / 100); castAttack(id, aim); } else P.dry = .4; } }
+      if (free8 || P.mana >= cost) { if (!free8) P.mana -= cost; P.rest = 0; G.casts++; G.heat = st.uniq.clockheart ? Math.min(.35, (G.heat || 0) + .035) : 0; G.calls++; P.atk[id] = sp.cd / ((1 + st.cast / 100) * (1 + G.heat) * (P.haste > 0 ? 1.25 : 1)); castAttack(id, aim); if (st.uniq.echochamber && G.calls % 5 === 0) later(.16, () => { if (P.hp > 0) castAttack(id, aim); }); if (st.setx.stormchoir && G.calls % 4 === 0) { let best = null, bd = 10; for (const e of G.foes) { if (e.dead || e.rise > 0 || e.hidden) continue; const d = dist(e, P); if (d < bd) { bd = d; best = e; } } if (best) { G.bolts.push({ x: best.x, z: best.z, t: .28, s: R0() * 99 }); nova(best.x, best.z, 1.8, 18 * runeMult(st, 'storm'), 'storm', { stun: .3 }); } } } else P.dry = .4; } }
   // recall
   if (P.recall) { P.recall -= dt; if (R0() < .5) G.parts.push({ x: P.x + (R0() - .5) * 1.4, y: 0, z: P.z + (R0() - .5) * 1.4, vx: 0, vy: 3, vz: 0, t: .7, T: .7, col: '#ffd34d', s: .08 }); if (P.recall <= 0) { P.recall = 0; return home('recall'); } }
   // rooms
@@ -379,12 +404,12 @@ export function update(dt, inp) {
   const rm = G.active;
   if (rm) {
     if (rm.type === 'boss') { if (rm.bossT > 0 && (rm.bossT -= dt) <= 0) { const bt = floorBoss(), e = spawn(bt, rm.cx, rm.z0 + 6); e.rise = 1.4; G.boss = e; ev('boss', { name: FOES[bt].name }); sfx('boss'); } }
-    else { rm.waveT -= dt; const alive = G.foes.filter(e => !e.dead).length; if (rm.budget > 0 && (rm.waveT <= 0 || alive <= 2)) { spawnWave(rm); rm.waveT = 9; } }
-    if (rm.type === 'boss' ? (rm.bossT <= 0 && !G.foes.some(e => !e.dead && e.boss) && G.bossDead) : (rm.budget <= 0 && !G.foes.some(e => !e.dead))) { G.foes = G.foes.filter(e => !e.dead); clearRoom(rm); }
+    else { rm.waveT -= dt; let alive = 0; for (const e of G.foes) if (!e.dead && within(e, rm, 0)) alive++; rm.alive = alive; if (rm.budget > 0 && (rm.waveT <= 0 || alive <= 2)) { spawnWave(rm); rm.waveT = 9; } }
+    if (rm.type === 'boss' ? (rm.bossT <= 0 && !G.foes.some(e => !e.dead && e.boss) && G.bossDead) : (rm.budget <= 0 && !rm.alive && rm.waveT < 8)) { G.foes = G.foes.filter(e => !e.dead); clearRoom(rm); }
   }
   updateFoes(dt); updateBeams(dt); updateShots(dt); updateHazards(dt); updateDrops(dt); updateFamiliar(dt); updateAlly(dt);
   // chests and the stair
-  for (const c of G.chests) if (!c.open && Math.hypot(c.x - P.x, c.z - P.z) < 1.6) { c.open = 1; if (c.room != null) run.chests.push(run.floor + ':' + c.room); const T = TIER(run.tier); { const g = Math.round((c.rich ? 5 + R0() * 2 : 3 + R0() * 2) * T.gold * (1 + st.gold / 100)), n = Math.min(g, 6); for (let i = 0; i < n; i++) drop('gold', c, g / n); } runeFind(c.rich ? .2 : .07, c); if (c.rich || R0() < .35) drop('item', c, 0, genItem(R0, run.tier, T.loot + (c.rich ? 1 : 0))); if (c.rich && R0() < .3) drop('tablet', c); burst(c.x, c.z, '#ffd27a', 16); ev('chest'); sfx('chest'); }
+  for (const c of G.chests) if (!c.open && Math.hypot(c.x - P.x, c.z - P.z) < 1.6) { c.open = 1; run.opened = (run.opened || 0) + 1; if (c.room != null) run.chests.push(run.floor + ':' + c.room); const T = TIER(run.tier); { const g = Math.round((c.rich ? 5 + R0() * 2 : 3 + R0() * 2) * T.gold * (1 + st.gold / 100)), n = Math.min(g, 6); for (let i = 0; i < n; i++) drop('gold', c, g / n); } runeFind(c.rich ? .2 : .07, c); if (c.rich || R0() < .35) drop('item', c, 0, genItem(R0, run.tier, T.loot + (c.rich ? 1 : 0))); if (c.rich && R0() < .3) drop('tablet', c); burst(c.x, c.z, '#ffd27a', 16); ev('chest'); sfx('chest'); }
   G.onStair = G.stair && Math.hypot(G.stair.x - P.x, G.stair.z - P.z) < 2;
   // particles
   for (const p of G.parts) { p.t -= dt; if (p.ring || p.stain) continue; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; p.vy -= (p.chunk ? 16 : 9) * dt;
@@ -397,12 +422,14 @@ export function update(dt, inp) {
 }
 function hurtPlayer(d, src, melee) {
   const P = G.P, st = G.st; if (P.inv > 0 || P.dash || P.hp <= 0) return false;
+  if (st.uniq.trackless && src === 'burning ground') d *= .5;
   if (P.ward) { P.ward.n--; burst(P.x, P.z, '#c8fff0', 8); if (P.ward.n <= 0) P.ward = null; return 'ward'; }
   d *= (1 - st.armor / 100) * (P.skin > 0 ? .5 : 1) * st.taken; P.hp -= d; sfx('hurt'); VFX.impact(P.x, 1, P.z, 'blood'); P.inv = .45; P.fl = 1; P.hitRoom = 1; G.shake = Math.max(G.shake, .35); ev('hurt');
   if (P.recall) { P.recall = 0; ev('recallCancel'); }
   if (melee && P.thorns && P.skin > 0 && melee.hp) hit(melee, 20, 'stone');
   if (melee && st.thorns && melee.hp) hit(melee, st.thorns, 'stone');
   if (melee && P.mend && P.mend.touch && melee.hp) hit(melee, 0, 'blood', { bleed: 8 });
+  if (P.hp <= 0 && st.uniq.secondhour && G.second !== S.run.floor) { G.second = S.run.floor; P.hp = st.hp / 3; P.inv = 2; nova(P.x, P.z, 5, 10, 'hour', { stun: 1.5, kb: 6 }); sfx('defend', 'hour'); ev('ally', { text: 'The robe takes the moment back. It will not do it again on this floor.' }); }
   if (P.hp <= 0) { P.hp = 0; S.run.dead = src || 'something in the dark'; S.run.hp = 0; save(); burst(P.x, P.z, '#ffd34d', 30, 1); setTimeout(() => home('death', src), 1100); }
   return true;
 }
@@ -415,8 +442,10 @@ function updateFoes(dt) {
     if (e.bleed) { const d = e.bleed.dps * dt; e.bleed.t -= dt; if (e.bleed.t <= 0) e.bleed = null; hit(e, d, 'blood', { quiet: 1 }); if (e.dead) continue; if (R0() < dt * 5) G.parts.push({ x: e.x, y: .9, z: e.z, vx: 0, vy: -1, vz: 0, t: .4, T: .4, col: '#d0303a', s: .09 }); }
     const slowK = e.slowT > 0 ? .4 : 1; if (e.slowT > 0) { e.slowT -= dt; e.cd += dt * .6; }
     if (e.kbx || e.kbz) { move(map, e, e.kbx * dt * 6, e.kbz * dt * 6, e.r * .8, shut); e.kbx *= .82; e.kbz *= .82; if (Math.abs(e.kbx) + Math.abs(e.kbz) < .05) e.kbx = e.kbz = 0; }
+    // twice a second: nobody stays stuck in a wall, whatever threw them there
+    if (!e.hidden && !e.st && (e.chk = (e.chk == null ? R0() * .5 : e.chk) - dt) <= 0) { e.chk = .5; settle(map, e, e.r * .8, shut, G.active && within(e, G.active, 1) ? G.active : null); }
     if (e.stun > 0) { e.stun -= dt; e.mv = 0; continue; }
-    const dx = P.x - e.x, dz = P.z - e.z, d = Math.hypot(dx, dz) || 1, F = FOES[e.type];
+    const dx = P.x - e.x, dz = P.z - e.z, d = Math.hypot(dx, dz) || 1, F = FOES[e.type]; WHO = F.name;
     let want = 0; e.cd -= dt;
     // the sleeping wake when you come near, and wake their whole room
     if (!e.aggro) { if (d < 8.5 || (d < 13 && proom && proom.i === e.room)) wake(e); else { e.mv = 0; continue; } }
@@ -448,7 +477,7 @@ function updateFoes(dt) {
     e.face = Math.atan2(dx, dz);
     if (e.aff === 'burning' && (e.trail = (e.trail || 0) - dt) <= 0) { e.trail = .5; G.hz.push({ x: e.x, z: e.z, r: .8, t: 2.5, edps: 6 * T.dmg, col: '#ff5a1a' }); }
   }
-  G.foes = G.foes.filter(e => !e.dead || false);
+  WHO = null; G.foes = G.foes.filter(e => !e.dead || false);
 }
 // The Barrow-Reeve: sweeps when close, throws rings of bone, raises the dead, and brings graves down on you.
 function bossAI(e, dt, d) {
@@ -598,9 +627,11 @@ function updateBeams(dt) {
 }
 const angDiff = (a, b) => { let d = a - b; while (d > Math.PI) d -= 6.283; while (d < -Math.PI) d += 6.283; return d; };
 function updateShots(dt) {
-  const P = G.P, map = G.map;
+  const P = G.P, map = G.map, st = G.st;
   for (const s of G.shots) {
-    s.life -= dt; if (s.life <= 0) continue; VFX.trail(s, dt);
+    s.life -= dt; if (s.life <= 0) continue;
+    if (s.back && s.life < s.life0 * .5) { if (!s.turned) { s.turned = 1; s.hits.clear(); s.life += .5; } const dx = P.x - s.x, dz = P.z - s.z, l = Math.hypot(dx, dz) || 1, sp = Math.hypot(s.vx, s.vz); s.vx += (dx / l * sp - s.vx) * Math.min(1, dt * 7); s.vz += (dz / l * sp - s.vz) * Math.min(1, dt * 7); if (l < .8) { s.life = 0; continue; } }
+    if (s.wake && (s.wake.n -= dt) <= 0) { s.wake.n = .16; G.hz.push({ x: s.x, z: s.z, r: s.wake.rad, t: s.wake.t * st.linger, dps: s.wake.d, rune: s.rune, col: s.col, slowT: s.wake.slowT }); }
     if (s.spiral) { const q = s.spiral; q.t += dt; const rr = 1 + q.sp * q.t, a = q.a + q.t * 2.6; s.x = q.cx + Math.sin(a) * rr; s.z = q.cz + Math.cos(a) * rr; }
     else {
       if (s.home) { let best = null, bd = 10; for (const e of G.foes) { if (e.dead || e.rise > 0 || s.hits.has(e)) continue; const dd = Math.hypot(e.x - s.x, e.z - s.z); if (dd < bd) { bd = dd; best = e; } }
@@ -610,10 +641,12 @@ function updateShots(dt) {
       if (!free(map, s.x, s.z) && !s.cres && !s.storm) { s.life = 0; if (s.boom) nova(s.x, s.z, s.boom, s.dmg * .5, s.rune); if (s.puddle) G.hz.push({ x: s.x - s.vx * .05, z: s.z - s.vz * .05, r: .9, t: 3, edps: 5 * TIER(S.run.tier).dmg, col: '#ff5a1a' }); burst(s.x, s.z, s.col, 4, .6); continue; } }
     if (s.life <= dt && s.crumble) { s.crumble = 0; for (let i = 0; i < 4; i++) shot({ x: s.x, z: s.z, vx: Math.sin(i * 1.57 + .78) * 9, vz: Math.cos(i * 1.57 + .78) * 9, r: .3, dmg: s.dmg * .5, rune: 'stone', stun: .4, life: .6, col: s.col, size: .3 }); }
     if (s.enemy) { if (s.life <= dt && s.puddle) G.hz.push({ x: s.x, z: s.z, r: .9, t: 3, edps: 5 * TIER(S.run.tier).dmg, col: '#ff5a1a' });
-      if (Math.hypot(s.x - P.x, s.z - P.z) < s.r + .4) { const h = hurtPlayer(s.dmg, 'a thrown curse'); if (h === true && s.slows) P.slow = 1.6; if (h && s.puddle) G.hz.push({ x: P.x, z: P.z, r: .9, t: 2.5, edps: 5 * TIER(S.run.tier).dmg, col: '#ff5a1a' }); if (h === 'ward' && P.ward && P.ward.reflect) { s.enemy = 0; s.vx *= -1.4; s.vz *= -1.4; s.rune = 'wind'; s.hits = new Set(); s.life = 2; } else if (h) s.life = 0; } continue; }
+      if (Math.hypot(s.x - P.x, s.z - P.z) < s.r + .4) { if (st.uniq.mirrorcoat && P.inv <= 0 && !P.dash && R0() < .34) { s.enemy = 0; s.vx *= -1.4; s.vz *= -1.4; s.rune = 'wind'; s.hits = new Set(); s.life = 2; burst(P.x, P.z, '#e8dcff', 8); continue; } const h = hurtPlayer(s.dmg, s.src || 'a thrown curse'); if (h === true && s.slows) P.slow = st.uniq.trackless ? .8 : 1.6; if (h && s.puddle) G.hz.push({ x: P.x, z: P.z, r: .9, t: 2.5, edps: 5 * TIER(S.run.tier).dmg, col: '#ff5a1a' }); if (h === 'ward' && P.ward && P.ward.reflect) { s.enemy = 0; s.vx *= -1.4; s.vz *= -1.4; s.rune = 'wind'; s.hits = new Set(); s.life = 2; } else if (h) s.life = 0; } continue; }
     for (const e of G.foes) { if (e.dead || e.rise > 0 || e.hidden || s.hits.has(e)) continue; if (touches(e, s.x, s.z, s.r)) {
-      s.hits.add(e); hit(e, s.dmg, s.rune, { kb: s.kb, burn: s.burn, stun: s.stun, drain: s.drain, bleed: s.bleed, slowT: s.slowT, fx: s.x - s.vx * .05, fz: s.z - s.vz * .05 }); if (s.slowT) e.slowT = Math.max(e.slowT || 0, s.slowT); burst(s.x, s.z, s.col, 3, .9);
-      if (s.boom) { nova(s.x, s.z, s.boom, s.dmg * .5, s.rune); s.boom = 0; }
+      s.hits.add(e); hit(e, s.dmg, s.rune, { sp: s.sp, kb: s.kb, burn: s.burn, stun: s.stun, drain: s.drain, bleed: s.bleed, slowT: s.slowT, mint: s.mint, crush: s.crush, fx: s.x - s.vx * .05, fz: s.z - s.vz * .05 }); if (st.setx.glassbound && s.sp) s.dmg *= 1.2;
+      { const c = (s.chain || 0) + (st.uniq.stormneedle && s.sp && SPELLS[s.sp] ? 1 : 0); if (c && !(s.sprung > 1)) { s.sprung = (s.sprung || 0) + 1; chain(e, c, s.dmg * .6, s.rune, { stun: s.stun, slowT: s.slowT }); } }
+      if (st.uniq.prismwand && s.sp && !s.kid && !s.streak && !s.spiral && !s.storm) { s.kid = 1; const a0 = Math.atan2(s.vx, s.vz), v = Math.hypot(s.vx, s.vz); for (const k of [-.5, .5]) shot({ x: s.x, z: s.z, vx: Math.sin(a0 + k) * v, vz: Math.cos(a0 + k) * v, r: s.r * .8, dmg: s.dmg * .4, rune: s.rune, life: .45, col: s.col, size: s.size * .7, hits: new Set([e]), sp: s.sp, kid: 1 }); } if (s.slowT) e.slowT = Math.max(e.slowT || 0, s.slowT); burst(s.x, s.z, s.col, 3, .9);
+      if (s.boom) { nova(s.x, s.z, s.boom, s.dmg * .5, s.rune, { sp: s.sp, stun: s.stun }); if (s.slowT) for (const q of G.foes) if (!q.dead && touches(q, s.x, s.z, s.boom)) q.slowT = Math.max(q.slowT || 0, s.slowT); s.boom = 0; }
       if (s.split) { s.split = 0; const a0 = Math.atan2(s.vx, s.vz); for (const k of [-.6, 0, .6]) shot({ x: s.x, z: s.z, vx: Math.sin(a0 + k) * 9, vz: Math.cos(a0 + k) * 9, r: .25, dmg: s.dmg * .4, rune: s.rune, life: .5, col: s.col, size: .2, hits: new Set([e]) }); }
       if (s.pierce-- <= 0) { s.life = 0; break; } } }
   }
@@ -627,7 +660,7 @@ function updateShots(dt) {
 // Every fifth wave brings one of the region's named; every seventh, something that keeps making more; every four minutes, the boss.
 function edgeSpot(a) { const P = G.P; for (const d of [15, 13, 11, 9, 7]) for (const da of [0, .5, -.5, 1, -1]) { const x = P.x + Math.sin(a + da) * d, z = P.z + Math.cos(a + da) * d; if (free(G.map, x, z) && free(G.map, x + .6, z) && free(G.map, x - .6, z)) return { x, z }; } return spotIn(G.map, G.map.rooms[0], R0, P.x, P.z, 7); }
 // The Bookmaker: the guild's man on the field. He cannot be touched. He walks the arena, takes bets out loud, and whistles up more wherever he stops.
-function tauntTick(dt) { const Q = G.taunt = G.taunt || { x: G.P.x + 8, z: G.P.z + 4, tx: G.P.x + 8, tz: G.P.z + 4, face: 0, ph: 0, mv: 0, at: 0, wait: 3, say: 14, kind: RD.foeKind(FOES.bailiff.model, FOES.bailiff.anim, 0) }, P = G.P;
+function tauntTick(dt) { const Q = G.taunt = G.taunt || { x: G.P.x + 8, z: G.P.z + 4, tx: G.P.x + 8, tz: G.P.z + 4, face: 0, ph: 0, mv: 0, at: 0, wait: 3, say: 14 }, P = G.P;
   Q.at = Math.max(0, Q.at - dt * 1.5); Q.say -= dt; if (Q.say <= 0) { Q.say = 24 + R0() * 14; ev('ally', { text: 'The Bookmaker: ' + TAUNTS[(R0() * TAUNTS.length) | 0] }); }
   const dx = Q.tx - Q.x, dz = Q.tz - Q.z, d = Math.hypot(dx, dz);
   if (d > .5) { Q.mv = 1; Q.ph += dt * 6; Q.face = Math.atan2(dx, dz); move(G.map, Q, dx / d * 2.4 * dt, dz / d * 2.4 * dt, .4); Q.stuck = (Q.stuck || 0) + dt; if (Q.stuck > 9) { Q.tx = Q.x; Q.tz = Q.z; } return; }
@@ -650,7 +683,8 @@ function updateHazards(dt) {
   if (regionOf().storm && !G.boss) { G.storm = (G.storm ?? 5) - dt; if (G.storm <= 0) { G.storm = 5.5 + R0() * 4 - Math.min(2, S.run.floor * .3); const n = 1 + (R0() < .3 + S.run.floor * .06 ? 1 : 0); for (let i = 0; i < n; i++) G.tele.push({ circle: 1, x: P.x + (R0() - .5) * 7, z: P.z + (R0() - .5) * 7, r: 1.9, t: 1.2, T: 1.2, col: '#bfe0ff', dmg: 16 * TIER(S.run.tier).dmg, src: 'the storm', bolt: 1 }); } }
   for (const h of G.hz) { h.t -= dt; h.tick = (h.tick || 0) - dt; if (h.tick > 0) continue; h.tick = .25;
     if (h.edps) { if (Math.hypot(P.x - h.x, P.z - h.z) < h.r + .3) hurtPlayer(h.edps * .5, 'burning ground'); continue; }
-    for (const e of G.foes) if (!e.dead && Math.hypot(e.x - h.x, e.z - h.z) < h.r + e.r) hit(e, h.dps * .25, h.rune, { burn: h.dps * .3 }); }
+    for (const e of G.foes) if (!e.dead && Math.hypot(e.x - h.x, e.z - h.z) < h.r + e.r) { hit(e, h.dps * .25, h.rune, { burn: !h.rune || h.rune === 'flame' ? h.dps * .3 : 0, zone: 1, sp: h.sp, drain: h.drain, mint: h.mint, quiet: h.rune && h.rune !== 'flame' && R0() < .6 }); if (h.slowT) e.slowT = Math.max(e.slowT || 0, h.slowT); }
+    if (h.strike && R0() < .3) { const q = R0() * 6.283, d = Math.sqrt(R0()) * h.r, x = h.x + Math.sin(q) * d, z = h.z + Math.cos(q) * d; G.bolts.push({ x, z, t: .22, s: R0() * 99, k: .7 }); for (const e of G.foes) if (!e.dead && Math.hypot(e.x - x, e.z - z) < e.r + 1.1) hit(e, h.dps * .8, h.rune, { stun: .25 }); } }
   G.hz = G.hz.filter(h => h.t > 0);
 }
 function updateDrops(dt) {
@@ -662,7 +696,7 @@ function updateDrops(dt) {
     if (dd < (d.kind === 'item' || d.kind === 'tablet' || d.kind === 'egg' ? 1.1 : .6) && d.t > .3) {
       if (d.kind === 'xp') { gainXP(d.v); sfx('xp'); }
       else if (d.kind === 'heal') { if (P.hp >= st.hp) continue; P.hp = Math.min(st.hp, P.hp + st.hp * .15); burst(P.x, P.z, '#ff6a6a', 8); }
-      else if (d.kind === 'gold') { run.purse += Math.max(1, Math.round(d.v)); ev('gold'); sfx('gold'); }
+      else if (d.kind === 'gold') { run.purse += Math.max(1, Math.round(d.v)); if (st.uniq.tithe) P.hp = Math.min(st.hp, P.hp + 2); ev('gold'); sfx('gold'); }
       else if (d.kind === 'item') { if (run.bag.length >= 20) { if (!d.warned) { d.warned = 1; toast('Your bag is full.'); } continue; } run.bag.push(d.it); ev('loot', { it: d.it }); sfx('loot', d.it.rar); }
       else if (d.kind === 'tablet') { run.tablets++; ev('tablet'); }
       else if (d.kind === 'egg') { run.eggs.push(genFamiliar(R0, run.tier)); ev('egg'); }
@@ -700,64 +734,19 @@ function updateAlly(dt) { const A = G.ally, P = G.P; if (!A) return; const D = P
 function updateFamiliar(dt) {
   const f = G.fam, P = G.P; if (!f) return; const it = S.char.equip.familiar; if (!it) return;
   const tx = P.x + Math.sin(P.face + 2.2) * 1.4, tz = P.z + Math.cos(P.face + 2.2) * 1.4; f.x += (tx - f.x) * Math.min(1, dt * 4); f.z += (tz - f.z) * Math.min(1, dt * 4);
+  if (f.lunge) { const L = f.lunge; L.t -= dt; f.x += (L.x - f.x) * Math.min(1, dt * 16); f.z += (L.z - f.z) * Math.min(1, dt * 16); if (L.t <= 0) f.lunge = null; }
   f.t -= dt; if (f.t > 0) return;
   if (f.kind === 'sapling') { f.t = 4; const st = G.st, lv = it.fam.lvl; if (P.hp < st.hp) { P.hp = Math.min(st.hp, P.hp + st.hp * (.02 + .005 * lv)); burst(P.x, P.z, '#9be36b', 6); } return; }
   let best = null, bd = 8; for (const e of G.foes) { if (e.dead || e.rise > 0) continue; const d = Math.hypot(e.x - f.x, e.z - f.z); if (d < bd) { bd = d; best = e; } }
-  if (!best) return; const lv = it.fam.lvl, a = Math.atan2(best.x - f.x, best.z - f.z);
+  if (!best) return; const lv = it.fam.lvl, a = Math.atan2(best.x - f.x, best.z - f.z); f.at = 1; f.aimA = a;
+  if (f.kind === 'crow' || f.kind === 'cat' || f.kind === 'mimic') { if (f.kind === 'crow') for (const e of G.foes) if (!e.dead && e.rise <= 0 && Math.hypot(e.x - f.x, e.z - f.z) < 8 && e.hp < best.hp) best = e; f.t = f.kind === 'crow' ? 1.8 : 1.3; if (f.kind !== 'crow' && Math.hypot(best.x - P.x, best.z - P.z) > 6) return; f.lunge = { x: best.x, z: best.z, t: .16 }; hit(best, (f.kind === 'crow' ? 11 + 5 * lv : 6 + 3 * lv), f.kind === 'crow' ? 'storm' : f.kind === 'cat' ? 'ink' : 'gold', { bleed: f.kind === 'cat' ? 3 + lv : 0, coin: f.kind === 'mimic', kb: 2, fx: f.x, fz: f.z }); return; }
+  if (f.kind === 'tome') { f.t = 1.2; shot({ sp: 'tome', x: f.x, z: f.z, vx: Math.sin(a) * 9, vz: Math.cos(a) * 9, r: .25, dmg: 5 + 2 * lv, rune: 'script', home: 7, life: 1.8, col: '#f0d8a0', size: .2 }); return; }
   if (f.kind === 'wisp') { f.t = 1.1; hit(best, 6 + 3 * lv, 'wind'); G.parts.push({ zap: 1, x: f.x, z: f.z, x2: best.x, z2: best.z, t: .12, T: .12, col: '#c8ffb0' }); }
   else if (f.kind === 'storm') { f.t = 1.6; let cur = best, from = f; const done = new Set(); for (let j = 0; j < 3 && cur; j++) { done.add(cur); hit(cur, 5 + 2 * lv, 'wind'); G.parts.push({ zap: 1, x: from.x, z: from.z, x2: cur.x, z2: cur.z, t: .14, T: .14, col: '#e8f0ff' }); from = cur;
       let nb = null, nd = 5; for (const e of G.foes) { if (e.dead || done.has(e)) continue; const dd = Math.hypot(e.x - cur.x, e.z - cur.z); if (dd < nd) { nd = dd; nb = e; } } cur = nb; } }
-  else if (f.kind === 'tide') { f.t = 1.3; shot({ x: f.x, z: f.z, vx: Math.sin(a) * 10, vz: Math.cos(a) * 10, r: .25, dmg: 4 + 2 * lv, rune: 'wind', slowT: 2, life: 1.1, col: '#7ad8ff', size: .2 }); }
-  else if (f.kind === 'pebble') { f.t = 1.5; shot({ x: f.x, z: f.z, vx: Math.sin(a) * 10, vz: Math.cos(a) * 10, r: .25, dmg: 5 + 2 * lv, rune: 'stone', stun: .35, life: 1.1, col: '#c8a06a', size: .2 }); }
-  else { f.t = 1.4; shot({ x: f.x, z: f.z, vx: Math.sin(a) * 11, vz: Math.cos(a) * 11, r: .22, dmg: 4 + 2 * lv, rune: 'flame', burn: 2 + lv, life: 1, col: '#ffb347', size: .18 }); }
-}
-// ---- drawing the world
-export function draw() {
-  if (!G.on && !G.dying) return; const P = G.P, fx = RD.fx, t = G.t;
-  if (G.tap) { fx.ringA(G.tap.x, G.tap.z, .45 + .06 * Math.sin(t * 10), '#ff8a3c', .9, .3); fx.ringA(G.tap.x, G.tap.z, .16, '#ffd0a0', .8, .3); }
-  if (P && P.focus) { fx.ringA(P.x, P.z, .9 + .12 * Math.sin(t * 6), '#5ab8ff', .7); fx.glow(P.x + Math.sin(t * 3) * .5, .6 + (t * .8) % 1.6, P.z + Math.cos(t * 3) * .5, .18, '#8ad0ff', .9); fx.light(P.x, 1.2, P.z, '#5ab8ff', 3); }
-  if (P) RD.draw('hero', P.x, 0, P.z, P.face, 1, P.ph, P.dash ? 1 : P.mv, P.at * 4, P.fl * .8 + (P.inv > 0 && P.inv % .2 < .1 ? .3 : 0));
-  // where your spells will fly: a short trail of motes on the ground
-  if (P && G.aimA != null && !P.dash) for (let i = 1; i <= 4; i++) fx.orb(P.x + Math.sin(G.aimA) * (1 + i * .9), .12, P.z + Math.cos(G.aimA) * (1 + i * .9), .09 - i * .012, '#ffe2a8');
-  if (P && P.ward) for (let i = 0; i < P.ward.n; i++) { const a = t * 3 + i / P.ward.n * 6.28; fx.orb(P.x + Math.sin(a) * 1, 1.1, P.z + Math.cos(a) * 1, .14, '#c8fff0'); }
-  if (P && P.skin > 0) fx.ring(P.x, P.z, 1.0, '#c8a06a', .3);
-  if (P && P.recall) fx.ring(P.x, P.z, .4 + (2.5 - P.recall) * .5, '#ffd34d');
-  if (P && P.burn) fx.flame(P.x, P.z, .6, '#ff7a2a');
-  if (P && P.mend) fx.ring(P.x, P.z, .9 + Math.sin(t * 6) * .08, '#ff6a8a', .2);
-  if (P && P.rage > 0) fx.halo(P.x, .05, P.z, 1.3, '#d0303a');
-  if (P && P.cyc) for (let i = 0; i < P.cyc.n; i++) { const a = t * 4 + i / P.cyc.n * 6.28; fx.crescent(P.x + Math.sin(a) * 1.9, .8, P.z + Math.cos(a) * 1.9, .7, P.cyc.col, a + 1.57); }
-  for (const m of G.met) { const k = 1 - m.t / m.T; fx.ring(m.x, m.z, m.r, m.col); fx.disc(m.x, m.z, m.r * k, m.col); VFX.head({ x: m.x + (1 - k) * 3, y: .5 + (1 - k) * 12, z: m.z - (1 - k) * 2, size: .55, col: m.col, rune: m.rune }, t); VFX.trail({ x: m.x + (1 - k) * 3, y: .5 + (1 - k) * 12, z: m.z - (1 - k) * 2, size: .7, vx: 0, vz: 0, rune: 'flame' }, G.dtFx || .016); }
-  for (const w of G.wells) { for (let i = 0; i < 3; i++) fx.ring(w.x, w.z, w.r * (((t * .8 + i / 3) % 1)), '#b9a6ff'); fx.orb(w.x, 1, w.z, .35, '#e8dcff'); fx.halo(w.x, .05, w.z, 1.6, '#7a5aff'); }
-  // a burning forest: flames on the trees nearest you
-  if (G.map && G.map.fires && P) { let n = 0; for (const f of G.map.fires) { if (Math.abs(f.x - P.x) > 16 || Math.abs(f.z - P.z) > 14 || n > 60) continue; n++; VFX.burning(f.x + Math.sin(t * 5 + f.x) * .15, (f.y || 0) + f.s * .6, f.z, f.s * (.8 + .25 * Math.sin(t * 9 + f.z)), '#ff7a2a', G.dtFx || .016); } }
-  for (const b of G.beams) { const dx = Math.sin(b.a), dz = Math.cos(b.a); if (b.warm > 0) { for (let i = 1; i <= 10; i++) fx.disc(b.x + dx * i * 1.5, b.z + dz * i * 1.5, .3, '#ff4a3a'); } else { for (let i = 1; i <= 15; i++) fx.orb(b.x + dx * i, 1.2, b.z + dz * i, .3, i % 2 ? '#e8dcff' : '#9ae8f0'); fx.wall(b.x + dx * b.len / 2, b.z + dz * b.len / 2, b.len, 1.6, b.a + Math.PI / 2, '#c8f4ff'); } }
-  for (const e of G.foes) { if (e.dead) continue; const y = e.rise > 0 ? -e.rise * 1.6 : 0;
-    if (FOES[e.type].kit === 'wyrm') { if (e.parts) { for (let i = e.parts.length - 1; i >= 1; i--) { const p = e.parts[i]; if (p.y > -.6) RD.draw('s:wyrmseg', p.x, p.y, p.z, G.t, 1 - i * .05, 0, 0, 0, e.fl * 6); } if (e.y > -.6) RD.draw('s:wyrmhead', e.x, e.y, e.z, e.face || 0, 1, 0, 0, 0, e.fl * 6); } continue; } RD.draw(e.kind, e.x, y, e.z, e.face, e.scale, e.ph, e.mv, e.at, e.fl * 6 + (e.stun > 0 ? .25 : 0));
-    if (e.elite) fx.ring(e.x, e.z, e.r * 1.6, ELITE_AFFIX[e.aff].col); if (e.burn) VFX.burning(e.x, .2, e.z, .55, '#ff7a2a', (G.dtFx || .016) * .5); if (e.slowT > 0) fx.ring(e.x, e.z, e.r * 1.3, '#b9a6ff', .1); }
-  if (G.taunt) { const Q = G.taunt; RD.draw(Q.kind, Q.x, 0, Q.z, Q.face, 1.15, Q.ph, Q.mv, Q.at, 0); fx.ringA(Q.x, Q.z, .7, '#c8a03a', .5); }
-  if (G.ally && !(G.ally.down > 0)) { const A = G.ally; fx.ringA(A.x, A.z, .5, A.hp > .5 ? '#9be36b' : A.hp > .25 ? '#ffd27a' : '#ff4a3a', .7);
-    RD.draw('ally', A.x, 0, A.z, A.face, 1, A.mv ? A.ph : t * .8, A.mv, A.at, 0); for (const o of A.orbs) { const k = 1 - o.t / o.T; fx.orb(o.x0 + (o.x - o.x0) * k, 1.2 + Math.sin(k * 3.14) * 1.5, o.z0 + (o.z - o.z0) * k, .28, '#ff8a3c'); } }
-  if (G.fam) RD.draw('fam:' + G.fam.kind, G.fam.x, .6 + Math.sin(t * 3) * .15, G.fam.z, P.face, 1, t * 4, 0, 0, 0);
-  for (const s of G.shots) { if (s.cres) fx.crescent(s.x, .9, s.z, s.size, s.col, s.ry);
-    else if (s.storm) { for (let i = 0; i < 4; i++) { const a = t * 7 + i * 1.57; fx.orb(s.x + Math.sin(a) * s.size * .7, .6 + i * .3, s.z + Math.cos(a) * s.size * .7, .22, s.col); } fx.ring(s.x, s.z, s.size, s.col); }
-    else if (s.streak) { const sp = Math.hypot(s.vx, s.vz) || 1; for (let i = 0; i < 4; i++) fx.orb(s.x - s.vx / sp * i * .35, .9, s.z - s.vz / sp * i * .35, s.size * (1 - i * .18), s.col); }
-    else VFX.head(s, t);
-    if (s.cres || s.storm || s.streak) fx.light(s.x, 1, s.z, s.col, 5); }
-  for (const h of G.hz) { if (h.wall || h.dps || h.edps) { for (let k = 0; k < 2; k++) VFX.burning(h.x + Math.sin(t * 7 + k * 3 + h.x) * h.r * .4, 0, h.z + Math.cos(t * 5 + k * 2 + h.z) * h.r * .4, (h.wall ? 1.4 : .7) * (.7 + .3 * Math.sin(t * 12 + k)), h.col, (G.dtFx || .016) * .5); fx.disc(h.x, h.z, h.r, h.col); } }
-  for (const b of G.bolts || []) { let x = b.x, z = b.z; const k = b.t / .28; for (let i = 0; i < 16; i++) { const y = i * .6; fx.orb(x, y, z, (.16 + (i % 3) * .04) * k, i % 2 ? '#ffffff' : '#bfe0ff'); x += Math.sin(b.s + i * 2.4) * .22; z += Math.cos(b.s * 1.7 + i * 1.9) * .22; } fx.glow(b.x, .5, b.z, 1.8 * k, '#bfe0ff', .55); fx.light(b.x, 2, b.z, '#bfe0ff', 9 * k); }
-  for (const tl of G.tele) { const k = 1 - tl.t / tl.T; if (tl.circle) { fx.disc(tl.x, tl.z, tl.r * k, tl.col || '#ff4a3a'); fx.ring(tl.x, tl.z, tl.r, tl.col || '#ff4a3a'); } else if (tl.line) { for (let i = 1; i <= 6; i++) fx.disc(tl.x + Math.sin(tl.a) * i * tl.len / 6, tl.z + Math.cos(tl.a) * i * tl.len / 6, tl.w * .55, '#ff4a3a'); } else if (tl.cone) { for (let i = -2; i <= 2; i++) fx.disc(tl.x + Math.sin(tl.a + i * .35) * tl.r * .6, tl.z + Math.cos(tl.a + i * .35) * tl.r * .6, tl.r * .35 * (.5 + k * .5), '#ff4a3a'); } }
-  VFX.draw(t);
-  for (const p of G.parts) { const k = p.t / p.T; if (p.chunk) { fx.chunk(p.x, p.y, p.z, p.s * Math.min(1, k * 3), p.col, p.rx, p.ry); continue; } if (p.stain) { fx.stain(p.x, p.z, p.r, p.col, Math.min(1, k * 2)); continue; } if (p.ring) fx.ring(p.x, p.z, p.r + (p.R - p.r) * (1 - k), p.col); else if (p.zap) { for (let i = 0; i <= 5; i++) fx.orb(p.x + (p.x2 - p.x) * i / 5 + (R0() - .5) * .3, 1 + (R0() - .5) * .3, p.z + (p.z2 - p.z) * i / 5, .08, p.col); } else fx.orb(p.x, p.y, p.z, p.s * k + .02, p.col); }
-  for (const d of G.drops) { const bob = Math.sin(t * 4 + d.x) * .1;
-    if (d.kind === 'xp') fx.gem(d.x, .35 + bob, d.z, .22, '#7ad8ff', t * 2); else if (d.kind === 'heal') { fx.orb(d.x, .45 + bob, d.z, .22, '#ff4a4a'); fx.halo(d.x, .05, d.z, .6, '#ff4a4a'); } else if (d.kind === 'gold') fx.coin(d.x, .2, d.z, .3, t * 3 + d.x);
-    else if (d.kind === 'item') { fx.beam(d.x, d.z, 3, ['#d8d4cc', '#4aa8ff', '#b46aff', '#ff9a2a', '#5ad07a'][d.it.rar]); fx.gem(d.x, .5 + bob, d.z, .35, ['#d8d4cc', '#4aa8ff', '#b46aff', '#ff9a2a', '#5ad07a'][d.it.rar], t); }
-    else if (d.kind === 'tablet') { RD.draw('s:tablet', d.x, bob, d.z, t, 1); fx.beam(d.x, d.z, 3, '#ffd27a'); }
-    else if (d.kind === 'egg') { RD.draw('s:egg', d.x, bob, d.z, t * .5, 1); fx.beam(d.x, d.z, 3, '#c8ffb0'); } }
-  for (const c of G.chests) RD.draw(c.open ? 's:chestOpen' : 's:chest', c.x, 0, c.z, 0, 1.1);
-  if (G.stair) { RD.draw('s:stair', G.stair.x, 0, G.stair.z, 0, 1); fx.ring(G.stair.x, G.stair.z, 1.5 + Math.sin(t * 3) * .1, G.stair.home ? '#ffd34d' : '#8affe0'); }
-  // a sealed trap room: rune-light bars across every way out
-  if (G.active) { const W = G.map.W; for (const k of G.active.ring) { const x = k % W, z = Math.floor(k / W); if ((x + z) % 2) continue; fx.beam(x + .5, z + .5, 2.2 + Math.sin(t * 4 + x) * .2, '#b48cff', .1); } }
-  for (const e of G.foes) if (!e.dead && FOES[e.type].spawner) { fx.ring(e.x, e.z, 1.3 + Math.sin(t * 3 + e.x) * .1, '#b48cff'); if (e.cd < .6 && e.aggro) fx.disc(e.x, e.z, 1.2, '#b48cff'); }
+  else if (f.kind === 'tide') { f.t = 1.3; shot({ sp: 'tide', x: f.x, z: f.z, vx: Math.sin(a) * 10, vz: Math.cos(a) * 10, r: .25, dmg: 4 + 2 * lv, rune: 'wind', slowT: 2, life: 1.1, col: '#7ad8ff', size: .2 }); }
+  else if (f.kind === 'pebble') { f.t = 1.5; shot({ sp: 'pebble', x: f.x, z: f.z, vx: Math.sin(a) * 10, vz: Math.cos(a) * 10, r: .25, dmg: 5 + 2 * lv, rune: 'stone', stun: .35, life: 1.1, col: '#c8a06a', size: .2 }); }
+  else { f.t = 1.4; shot({ sp: 'sprite', x: f.x, z: f.z, vx: Math.sin(a) * 11, vz: Math.cos(a) * 11, r: .22, dmg: 4 + 2 * lv, rune: 'flame', burn: 2 + lv, life: 1, col: '#ffb347', size: .18 }); }
 }
 // for testing from the console: kill everything in the current fight
 G.spawnTest = (type, dx = 5, dz = 0) => { const e = spawn(type, G.P.x + dx, G.P.z + dz, { rise: 0 }); e.aggro = 1; return e; };

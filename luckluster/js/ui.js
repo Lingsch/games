@@ -1,11 +1,18 @@
 // Screens and the HUD: title, character creator, the guild (menus), level-up offers, the return and the fee.
-import { PARTNERS, partnerShare, PERKS, PERK_SLOT_COST, SPELLS, COMBOS, UPGRADES, RUNES, SLOTS, SLOT_NAME, SLOT_ICON, RARITY, UNIQUES, SETS, FAMILIARS, REGIONS, REGION_ORDER, travelCost, FEES, FACTOR, CONTRACTS, CONTRACT_CUT, POTIONS, POTION_SLOTS, RESEARCH, FOES, STREAK, streakTier, contractSlots, CONTRACT_PAY, PRIZES } from './data.js';
-import { S, save, wipe, newMeta, newChar, toast, stats, itemValue, affText, carried, payFee, fillContracts, takeLoan, bankSize, SHELVE_COST, spellKnown, upKnown, xpNeed, refreshMerchant, buyPotion, potionCount, research, runeFound, acceptContract, dropContract, prizeText, placeOpen, PLACE_NEED, newDoors } from './state.js';
+import { DISCOVERIES, ROADS, PARTNERS, partnerShare, PERKS, PERK_SLOT_COST, SPELLS, COMBOS, UPGRADES, RUNES, SLOTS, SLOT_NAME, SLOT_ICON, RARITY, UNIQUES, SETS, FAMILIARS, REGIONS, REGION_ORDER, travelCost, FEES, FACTOR, CONTRACTS, CONTRACT_CUT, POTIONS, RESEARCH, FOES, STREAK, streakTier, contractSlots, CONTRACT_PAY, PRIZES } from './data.js';
+import { specOf, feeOf, loanRate, pct, regionOpen, roadsFrom, beltSize, newWear, comboKnown, runeKnown, canWear, WARDROBE, wearing, S, save, wipe, newMeta, newChar, toast, stats, itemValue, affText, carried, payFee, fillContracts, takeLoan, bankSize, SHELVE_COST, spellKnown, upKnown, xpNeed, refreshMerchant, buyPotion, potionCount, research, runeFound, acceptContract, dropContract, prizeText, placeOpen, PLACE_NEED, newDoors } from './state.js';
 import { G, startRun, resumeRun, startOffers, takeStart, levelOffers, takeOffer, offerText, roman, defend, descend, startRecall, build, newBuild, selectAttack, manaCost, pressOn, usePotion } from './game.js';
 import * as RD from './render.js';
+import * as TN from './street.js';
 import { setVolume, sfx } from './audio.js';
 
 const $ = id => document.getElementById(id);
+import { pic } from './pics.js';
+import { picOf } from './gear.js';
+import { face } from './faces.js';
+import { NOTES } from './notes.js';
+import { progress, AT_HOME, NTH } from './contracts.js';
+import { SCENES, CLAUSES, STAGE_BARKS, ENDING_GIFT, UNDER, IDLE, stageOf, nextScene, openJob, jobCount, pagesOf } from './story.js';
 export const ic = (n, cls = '') => `<i class="ic ${cls}" style="--i:url(../artkit/icons/${n}.svg)"></i>`;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ui = $('ui'), modal = $('modal');
@@ -17,41 +24,40 @@ const on = (sel, ev, f, root = document) => root.querySelectorAll(sel).forEach(e
 
 // ---- title
 export function showTitle() {
-  view.screen = 'title'; $('hud').classList.add('hide'); document.body.classList.remove('inroom'); RD.menu(true);
+  view.screen = 'title'; $('hud').classList.add('hide'); document.body.classList.remove('inroom'); TN.town(true, S.meta && S.char ? lockedMap() : {}); TN.townTitle(true); TN.townMood(S.meta && S.meta.ending);
   const has = S.meta && S.char;
   setUI(`<div id="title" class="screen"><h1>Luckluster</h1><p>The Luckluster Clan will bring you back from the dead. They will also send you the bill.</p>
     <div class="row">${has ? `<button class="pri" id="tCont">${S.run ? 'Continue expedition' : 'Continue'}</button>` : ''}<button id="tNew" class="${has ? '' : 'pri'}">${has ? 'New wizard' : 'Join the guild'}</button></div>
-    <p class="dim" style="font-size:12px;margin-top:6px">Build 5.2 · <a href="../" style="color:var(--dim)">Rod's Games</a></p></div>`);
+    <p class="dim" style="font-size:12px;margin-top:6px">Build 6.0 · <a href="../" style="color:var(--dim)">Rod's Games</a></p></div>`);
   $('tNew').onclick = () => { if (has && !confirm('Start over with a new wizard? The guild forgets everything: knowledge, bank and records.')) return; wipe(); S.meta = newMeta(); fillContracts(); showCreator(false); };
-  if (has) $('tCont').onclick = () => { if (S.run) beginRunView(true); else showGuild(); };
+  if (has) $('tCont').onclick = () => { if (S.run) setOut(S.run.region, S.run.regionName, () => beginRunView(true), extras()); else showGuild(); };
+  if (has && S.run) RD.fetchFor(S.run.region, extras()).catch(() => {});
 }
 
-// ---- character creator
+// ---- character creator: the wizard stands in the rewind circle, and turns when you drag
 const L = () => view.look;
+const PAGES = [['body', 'People'], ['head', 'Head'], ['dress', 'Clothes']];
 export function showCreator(edit) {
-  if (edit === true) { view.edit = 1; view.look = { staff: 0, hood: 1, ...S.char.look, v2: 1 }; view.name = S.char.name; } else if (edit === false) { view.edit = 0; view.look = null; view.name = ''; }
-  view.screen = 'create'; view.look = view.look || { v2: 1, race: 'human', face: 0, hair: 1, hairStyle: 0, skin: 1, robe: 0, hood: 1, staff: 0 };
-  if (!$('cName')) { RD.town(true, Object.fromEntries(RD.PLACES.map(P => [P.k, P.k !== 'rewind'])) ); RD.townCreate(true); } RD.setHero(L());
-  const keepTop = $('gBody') ? $('gBody').scrollTop : 0;
-  const sw = (k, list, cls = 'sw') => list.map((c, i) => `<button class="${cls} ${L()[k] === i ? 'on' : ''}" data-k="${k}" data-v="${i}" style="background:${Array.isArray(c) ? `linear-gradient(90deg,${c[0]} 60%,${c[2]} 60%)` : c}"></button>`).join('');
-  const b = (k, labels) => labels.map(([t, i]) => `<button class="${(L()[k] || 0) === i ? 'on' : ''}" data-k="${k}" data-v="${i}">${t}</button>`).join('');
+  if (edit === true) { view.edit = 1; view.look = { ...RD.tidy(S.char.look) }; view.name = S.char.name; view.page = 'body'; } else if (edit === false) { view.edit = 0; view.look = null; view.name = ''; view.page = 'body'; }
+  const fresh = view.screen !== 'create' || !$('cName'); view.screen = 'create'; if (!view.look) view.look = { v: 3, race: 'human', skin: 1, hair: 1, eye: 0, style: 0, beard: 0, cloth: 0, robe: 0, hat: 2, cloak: 0, staff: 0 };
+  if (fresh) { TN.town(true, Object.fromEntries(TN.PLACES.map(P => [P.k, P.k !== 'rewind']))); TN.townTitle(false); TN.townCreate(true); } RD.setHero(L());
+  const K = RD.LOOK, l = L(), pg = view.page || 'body', keepTop = $('gBody') ? $('gBody').scrollTop : 0;
+  const sw = (k, list, cls = 'sw') => `<div class="opts">${list.map((c, i) => `<button class="${cls} ${l[k] === i ? 'on' : ''}" data-k="${k}" data-v="${i}" style="background:${Array.isArray(c) ? `linear-gradient(90deg,${c[0]} 45%,${c[1]} 45% 72%,${c[2]} 72%)` : c}"></button>`).join('')}</div>`;
+  const b = (k, labels) => `<div class="opts">${labels.map((t, i) => { const ok = canWear(k, i); return `<button class="${(l[k] || 0) === i ? 'on' : ''} ${ok ? '' : 'lk'}" data-k="${k}" data-v="${i}">${ok ? '' : ic('padlock')}${t}</button>`; }).join('')}</div>`;
+  const P = { body: () => `<div class="lab" style="margin-top:0">Name</div><input id="cName" maxlength="18" placeholder="Name" value="${esc(view.name || '')}">
+    <div class="lab">People</div><div class="opts">${K.races.map(r => `<button class="${l.race === r ? 'on' : ''}" data-race="${r}">${K.raceName[r]}</button>`).join('')}</div><div class="lab">${l.race === 'grael' ? 'Stone' : 'Skin'}</div>${sw('skin', K.skins[l.race])}<div class="lab">Eyes</div>${sw('eye', K.eyes)}`,
+    head: () => `<input id="cName" type="hidden"><div class="lab" style="margin-top:0">${K.styleName[l.race]}</div>${b('style', K.styles[l.race])}${l.race === 'human' ? `<div class="lab">Hair colour</div>${sw('hair', K.hair)}<div class="lab">Beard</div>${b('beard', K.beards)}` : l.race === 'sallow' ? `<div class="lab">Hair colour</div>${sw('hair', K.hair)}` : ''}<div class="lab">Hat</div>${b('hat', K.hatNames)}`,
+    dress: () => `<input id="cName" type="hidden"><div class="lab" style="margin-top:0">Cloth</div>${sw('cloth', K.cloth, 'sw2')}<div class="dim" style="margin-top:4px">Plain cloth, hoods and wizard hats take this colour. A robe or staff you find shows on you once you wear it.</div><div class="lab">Cloak</div>${b('cloak', K.cloakNames)}` };
   document.body.classList.add('inroom');
-  setUI(`<div id="town"><div class="panel plate" id="tPanel"><div class="hd"><h2>${view.edit ? 'A new face' : 'A new wizard'}</h2><div class="factor">${view.edit ? '"The rewind can bring you back a little different. The records will be amended. There is a fee for amending."' : '"Name and face, for the records. We bill the dead by name."'}</div></div><div class="bd" id="gBody">
-    <div class="lab" style="margin-top:0">Name</div><input id="cName" maxlength="18" placeholder="Name" value="${esc(view.name || '')}">
-    <div class="lab">People</div><div class="opts">${RD.LOOK.races.map(r => `<button class="${L().race === r ? 'on' : ''}" data-race="${r}">${RD.LOOK.raceName[r]}</button>`).join('')}</div>
-    <div class="lab">Hood</div><div class="opts">${b('hood', [['Up', 1], ['Thrown back', 0]])}</div>
-    <div class="lab">Face</div><div class="opts">${b('face', [['Plain', 0], ['Bearded', 2], ['Scarred', 3], ['Old beard', 4], ['Sly', 5]])}</div>
-    <div class="lab">Hair</div><div class="opts">${b('hairStyle', [['Short', 0], ['Long', 1], ['Bun', 2], ['None', 3]])}</div><div class="opts" style="margin-top:6px">${sw('hair', RD.LOOK.hair)}</div>
-    <div class="lab">Skin</div><div class="opts">${sw('skin', RD.LOOK.skins[L().race])}</div>
-    <div class="lab">Robe</div><div class="opts">${sw('robe', RD.LOOK.robes, 'sw2')}</div>
-    <div class="lab">Staff</div><div class="opts">${b('staff', [['Caged light', 0], ['Crescent', 1], ['Lantern', 2], ['Skull', 3]])}</div>
-    </div><div class="ft"><button id="cBack">Back</button><button class="pri" id="cGo">${view.edit ? 'Amend the records' : 'Sign the ledger'}</button></div></div></div>`);
-  $('gBody').scrollTop = keepTop;
-  $('cName').oninput = e => view.name = e.target.value;
-  on('[data-k]', 'click', e => { const t = e.currentTarget; L()[t.dataset.k] = +t.dataset.v; if (/face|hair/.test(t.dataset.k) && L().hood) L().hood = 0; showCreator(); }, ui);
-  on('[data-race]', 'click', e => { L().race = e.currentTarget.dataset.race; L().skin = 0; showCreator(); }, ui);
-  $('cBack').onclick = () => { if (view.edit) { view.edit = 0; view.look = null; RD.townCreate(false); RD.setHero(S.char.look); showGuild('rewind'); } else showTitle(); };
-  $('cGo').onclick = () => { if (view.edit) { view.edit = 0; S.char.look = { ...L() }; S.char.name = (view.name || '').trim() || S.char.name; view.look = null; save(); RD.townCreate(false); showGuild('rewind'); return; } const n = (view.name || '').trim() || 'Nameless'; S.meta = S.meta || newMeta(); S.char = newChar(n, { ...L() }); fillContracts(); newDoors(); save(); RD.townCreate(false); toast('Welcome to the Luckluster Clan. Your first expedition is on the house. The second one is not.'); showGuild('rewind'); };
+  setUI(`<div id="town"><div class="panel plate" id="tPanel"><div class="hd"><h2>${view.edit ? 'A new face' : 'A new wizard'}</h2><div class="factor">${view.edit ? 'The rewind can bring you back a little different. The records will be amended.' : 'Name and face, for the records. The guild bills the dead by name.'}</div><div class="tabs">${PAGES.map(([k, t]) => `<button data-page="${k}" class="${pg === k ? 'on' : ''}">${t}</button>`).join('')}</div></div><div class="bd" id="gBody">${P[pg]()}</div>
+    <div class="ft"><button id="cBack">Back</button><button id="cRand">Surprise me</button><button class="pri" id="cGo">${view.edit ? 'Amend the records' : 'Sign the ledger'}</button></div></div></div>`);
+  if (!fresh) $('gBody').scrollTop = keepTop; if (pg === 'body') $('cName').oninput = e => view.name = e.target.value;
+  on('[data-page]', 'click', e => { view.page = e.currentTarget.dataset.page; showCreator(); $('gBody').scrollTop = 0; }, ui);
+  on('[data-k]', 'click', e => { const { k, v } = e.currentTarget.dataset; if (!canWear(k, +v)) { toast(WARDROBE[k][v][0]); return; } l[k] = +v; if (k === 'style' && l.race !== 'varr' && l.hat) l.hat = 0; if (k === 'cloak') TN.townTurn(2.6 - ((view.turned || 0))); if (k === 'cloak') view.turned = 2.6; else if (view.turned) { TN.townTurn(-view.turned); view.turned = 0; } showCreator(); }, ui);
+  on('[data-race]', 'click', e => { l.race = e.currentTarget.dataset.race; l.skin = l.race === 'varr' ? 0 : 0; l.style = 0; l.beard = 0; TN.townAct('cheer'); showCreator(); }, ui);
+  $('cRand').onclick = () => { const r = n => (Math.random() * n) | 0, race = K.races[r(4)], pick = (k, n) => { let i, t = 0; do i = r(n); while (!canWear(k, i) && ++t < 40); return canWear(k, i) ? i : 0; }; view.look = { v: 3, race, skin: r(K.skins[race].length), hair: r(8), eye: r(6), style: r(K.styles[race].length), beard: race === 'human' ? r(3) : 0, cloth: r(8), robe: 0, hat: pick('hat', 16), cloak: Math.random() < .5 ? pick('cloak', 12) : 0, staff: 0 }; showCreator(); };
+  $('cBack').onclick = () => { view.turned = 0; if (view.edit) { view.edit = 0; view.look = null; TN.townCreate(false); showGuild('rewind'); } else { TN.townCreate(false); showTitle(); } };
+  $('cGo').onclick = () => { view.turned = 0; if (view.edit) { view.edit = 0; S.char.look = { ...L() }; S.char.name = (view.name || '').trim() || S.char.name; view.look = null; save(); TN.townCreate(false); showGuild('rewind'); return; } const n = (view.name || '').trim() || 'Nameless'; S.meta = S.meta || newMeta(); S.char = newChar(n, { ...L() }); fillContracts(); newDoors(); save(); TN.townCreate(false); toast('Welcome to the Luckluster Clan. Your first expedition costs nothing. Everything after it is charged to your account.'); showGuild('rewind'); };
 }
 
 // ---- the guild
@@ -61,44 +67,47 @@ const placeLocked = P => !placeOpen(P.k);
 export function showGuild(tab, keep = true) {
   const c = S.char, first = view.screen !== 'guild' || !$('town');
   if (tab !== undefined && tab !== null) { const p = tab in PLACE_OF ? PLACE_OF[tab] : tab; if (p !== view.place) { view.place = p; keep = false; } }
-  if (view.place) { const P = RD.PLACES.find(q => q.k === view.place); if (!P || placeLocked(P)) view.place = null; }
-  view.screen = 'guild'; $('hud').classList.add('hide');
-  if (first) { RD.town(true, lockedMap()); RD.setHero(c.look); RD.townGo(view.place || 'rewind', true); setUI(townHTML()); bindTown(); }
-  else RD.town(true, lockedMap());
-  RD.townGo(view.place); renderTop(); renderPlace(keep);
-  RD.townMood(S.meta.ending); if (S.meta.endPending && !S.meta.ending) endingScene();
-  const nd = newDoors(); if (nd.length) { nd.forEach(t => toast(t, 'know')); save(); RD.town(true, lockedMap()); renderTop(); }
+  if (view.place) { const P = TN.PLACES.find(q => q.k === view.place); if (!P || placeLocked(P)) view.place = null; }
+  view.screen = 'guild'; $('hud').classList.add('hide'); RD.setHero(wearing());
+  if (first) { TN.town(true, lockedMap()); TN.townTitle(false); TN.townGo(view.place || 'rewind', true); setUI(townHTML()); bindTown(); }
+  else TN.town(true, lockedMap());
+  TN.townGo(view.place); renderTop(); renderPlace(keep);
+  TN.townMood(S.meta.ending); if (S.meta.endPending && !S.meta.ending) endingScene();
+  const nd = newDoors(); const nw = newWear(); nw.forEach(([k, i]) => toast('New in your wardrobe: ' + RD.LOOK[k === 'hat' ? 'hatNames' : 'cloakNames'][i] + '.', 'know'));
+  if (nd.length || nw.length) { nd.forEach(t => toast(t, 'know')); save(); TN.town(true, lockedMap()); renderTop(); }
 }
-const lockedMap = () => Object.fromEntries(RD.PLACES.filter(placeLocked).map(P => [P.k, 1]));
+const lockedMap = () => Object.fromEntries(TN.PLACES.filter(placeLocked).map(P => [P.k, 1]));
 function townHTML() {
-  return `<div id="town"><div id="tTop" class="plate"></div><div id="tLabels">${RD.PLACES.map(P => `<button class="tLab" data-place="${P.k}">${P.name.replace('The ', '')}</button>`).join('')}</div>
-    <div id="tBark" class="hide"></div><div id="tBar">${RD.PLACES.map(P => `<button data-place="${P.k}">${P.name.replace('The ', '').replace(' & Map Room', '')}</button>`).join('')}</div>
-    <div class="panel plate hide" id="tPanel"><div class="hd"><button id="tClose" class="tClose">‹ Street</button><h2 id="tName"></h2><div class="factor" id="tSay"></div></div><div class="bd" id="gBody"></div><div class="ft" id="gFoot"></div></div></div>`; }
+  return `<div id="town"><div id="tTop" class="plate"></div><div id="tLabels">${TN.PLACES.map(P => `<button class="tLab" data-place="${P.k}">${P.name.replace('The ', '')}</button>`).join('')}</div>
+    <div id="tBark" class="hide"></div><div id="tBar">${TN.PLACES.map(P => `<button data-place="${P.k}">${P.name.replace('The ', '').replace(' & Map Room', '')}</button>`).join('')}</div>
+    <div class="panel plate hide" id="tPanel"><div class="hd"><button id="tClose" class="tClose">‹ Street</button><div class="clerk"><span id="tFace"></span><div><h2 id="tName"></h2><div class="factor" id="tSay"></div></div></div></div><div class="bd" id="gBody"></div><div class="ft" id="gFoot"></div></div></div>`; }
 function renderTop() { const m = S.meta, c = S.char, say = FACTOR[(m.returns + m.deaths) % FACTOR.length];
   $('tTop').innerHTML = `<div class="row" style="flex-wrap:nowrap"><div style="flex:1;min-width:0"><b>${esc(c.name)}</b> <span class="dim">level ${c.level} · guild ${m.glvl}</span><div class="factor tq">"${say}"</div></div>
     <span class="gold">${ic('coins')} ${m.gold}</span>${m.debt ? `<span class="bad" style="margin-left:8px">owes ${m.debt}</span>` : ''}<button id="gSet" class="gearB" title="Settings">${ic('cog')}</button></div>`;
   $('gSet').onclick = settingsModal;
-  ui.querySelectorAll('#tBar [data-place]').forEach(b => { const P = RD.PLACES.find(q => q.k === b.dataset.place); b.classList.toggle('on', P.k === view.place); b.classList.toggle('locked', !!placeLocked(P)); });
+  ui.querySelectorAll('#tBar [data-place]').forEach(b => { const P = TN.PLACES.find(q => q.k === b.dataset.place); b.classList.toggle('on', P.k === view.place); b.classList.toggle('locked', !!placeLocked(P)); });
 }
-function goPlace(k) { const P = RD.PLACES.find(q => q.k === k); if (placeLocked(P)) { RD.townGo(k); toast(PLACE_NEED[P.k].no); return; } sfx('ui'); showGuild(k, false); }
+export const goPlaceTest = k => goPlace(k);
+function goPlace(k) { if (k === 'stranger') { TN.townWalk && TN.townWalk(); sfx('ui'); return strangerScene(); } const P = TN.PLACES.find(q => q.k === k); if (placeLocked(P)) { TN.townGo(k); toast(PLACE_NEED[P.k].no); return; } sfx('ui'); showGuild(k, false); }
 function renderPlace(keep) {
   const pan = $('tPanel'), bodyEl = $('gBody'), top = keep && bodyEl ? bodyEl.scrollTop : 0; document.body.classList.toggle('inroom', !!view.place);
   if (!view.place) { pan.classList.add('hide'); return; }
-  const P = RD.PLACES.find(q => q.k === view.place); pan.classList.remove('hide'); $('tName').textContent = P.name; $('tSay').textContent = P.say;
+  const P = TN.PLACES.find(q => q.k === view.place); pan.classList.remove('hide'); $('tName').textContent = P.name; $('tSay').textContent = P.say; $('tFace').innerHTML = face('p_' + P.k);
   ({ rewind: tabRewind, board: tabJobs, records: tabRec, vault: tabGear, gate: tabGo, apoth: () => room('apoth'), count: () => room('count'), archive: () => room('archive'), merchant: () => room('merchant'), hire: tabHire })[P.k]();
   $('gBody').scrollTop = top;
 }
-let townBound = false;
+let townBound = false, drag = null;
+addEventListener('pointerdown', e => { if (view.screen === 'create' && e.target.id === 'c') drag = e.clientX; }); addEventListener('pointermove', e => { if (drag == null) return; TN.townTurn((e.clientX - drag) * .012); drag = e.clientX; }); addEventListener('pointerup', () => { drag = null; });
 function bindTown() {
   on('[data-place]', 'click', e => goPlace(e.currentTarget.dataset.place), ui);
-  $('tClose').onclick = () => { view.place = null; RD.townGo(null); renderTop(); renderPlace(false); };
+  $('tClose').onclick = () => { view.place = null; TN.townGo(null); renderTop(); renderPlace(false); };
   if (townBound) return; townBound = true;
   const cv = $('c'); let down = null;
   cv.addEventListener('pointerdown', e => { if (view.screen !== 'guild') return; down = { x: e.clientX, y: e.clientY, cx: e.clientX, moved: 0 }; });
   addEventListener('pointermove', e => { if (!down || view.screen !== 'guild') return; const dx = e.clientX - down.cx; down.cx = e.clientX; if (Math.abs(e.clientX - down.x) > 8) down.moved = 1;
-    if (down.moved && !view.place) RD.townScroll(-dx * (innerHeight > innerWidth ? .05 : .035)); });
-  addEventListener('pointerup', e => { if (!down || view.screen !== 'guild') { down = null; return; } const d = down; down = null; if (d.moved) return; const P = RD.townPick(e.clientX, e.clientY); if (P) goPlace(P.k); });
-  cv.addEventListener('wheel', e => { if (view.screen === 'guild' && !view.place) RD.townScroll((e.deltaX || e.deltaY) * .02); }, { passive: true });
+    if (down.moved && !view.place) TN.townScroll(-dx * (innerHeight > innerWidth ? .05 : .035)); });
+  addEventListener('pointerup', e => { if (!down || view.screen !== 'guild') { down = null; return; } const d = down; down = null; if (d.moved) return; const P = TN.townPick(e.clientX, e.clientY); if (P) goPlace(P.k); });
+  cv.addEventListener('wheel', e => { if (view.screen === 'guild' && !view.place) TN.townScroll((e.deltaX || e.deltaY) * .02); }, { passive: true });
 }
 // The ending (Rod, 2026-12-07): the Founder can die once his mark is broken; the player chooses what becomes of the guild; play goes on; the street changes.
 const ENDINGS = {
@@ -112,9 +121,9 @@ const END_BARKS = {
   broken: ['"No debts. I keep reaching for my ledger and there is nothing in it."', '"The mark is dark. The chamber still works. Nobody will say why."', '"I owed them forty years. Now I just owe rent."', '"They still charge. Habit, mostly."'],
 };
 function endingScene() { const m = S.meta;
-  openModal(`<div class="box plate"><div class="hd"><h2>Beneath the guild</h2></div><div class="bd"><p>The Founder is dead, and this time the mark did not bring him back. You broke it yourself.</p><p>The chair at the bottom of the guild is empty. Upstairs they are already asking who will sign for it.</p><p class="dim">What do you do with the Luckluster Clan?</p></div><div class="ft" style="flex-direction:column;gap:8px">${Object.entries(ENDINGS).map(([k, e]) => `<button class="pri" data-end="${k}" style="width:100%">${e.pick}</button>`).join('')}</div></div>`);
-  on('[data-end]', 'click', e => { const k = e.currentTarget.dataset.end; m.ending = k; m.endPending = 0; save(); RD.townMood(k);
-    openModal(`<div class="box plate"><div class="hd"><h2>${k === 'chair' ? 'Founder' : k === 'broken' ? 'The mark goes dark' : 'Account open'}</h2></div><div class="bd"><p>${ENDINGS[k].after}</p><p class="dim">The regions are still out there, and so is the horde.</p></div><div class="ft"><button class="pri" id="eDone">Back to the street</button></div></div>`); $('eDone').onclick = closeModal; }, modal); }
+  openModal(`<div class="box plate"><div class="hd"><h2>Beneath the guild</h2></div><div class="bd"><p>The Founder is dead, and this time the mark did not bring him back. You broke it yourself.</p>${m.stranger ? `<div class="say">${face('p_stranger')}<div>${UNDER.map(t => `<p>${t}</p>`).join('')}</div></div>` : ''}<p>The chair at the bottom of the guild is empty. Upstairs they are already asking who will sign for it.</p><p class="dim">What do you do with the Luckluster Clan?</p></div><div class="ft" style="flex-direction:column;gap:8px">${Object.entries(ENDINGS).map(([k, e]) => `<button class="pri" data-end="${k}" style="width:100%">${e.pick}</button>`).join('')}</div></div>`);
+  on('[data-end]', 'click', e => { const k = e.currentTarget.dataset.end; m.ending = k; m.endPending = 0; save(); TN.townMood(k);
+    openModal(`<div class="box plate"><div class="hd"><h2>${k === 'chair' ? 'Founder' : k === 'broken' ? 'The mark goes dark' : 'Account open'}</h2></div><div class="bd"><p>${ENDINGS[k].after}</p><p class="good">${ENDING_GIFT[k]}</p><p class="dim">The lands are still out there, and so is the horde.</p></div><div class="ft"><button class="pri" id="eDone">Back to the street</button></div></div>`); $('eDone').onclick = closeModal; }, modal); }
 // what the street says when it thinks you are not listening
 const BARKS = {
   rewind: ['"Mind the circle. It is still warm from the last one."', '"You were only dead a moment. We charge by the moment."', '"Hold still next time. It rewinds cleaner."'],
@@ -127,55 +136,65 @@ const BARKS = {
   archive: ['"A rune you do not want is a rune someone will pay to forget."', '"Shh. Some of these are still listening."'], merchant: ['"Barely used. The last owner barely lasted."', '"Everything here came back from somewhere. Unlike its owner."'],
   tf0: ['"Third death this week. I am beginning to think it is me."', '"Seventy-five in a hundred to walk home alive. Daylight robbery."'], tf1: ['"Brannoch again. I can still smell the smoke."', '"If the stag comes for you, do not run in a straight line."'],
   tf2: ['"I owe them more than I am worth. They find that funny."', '"Glass in the boots. Glass in everything."'], tf3: ['"Mind your backs. Dead man\'s gear coming through."', '"Vault\'s full again. It is always full again."'],
-  tf4: ['"Lamps lit. Guild likes to see who is leaving."'], tf5: ['*bones click as it passes*'], tf6: ['"They rewound my brother nine times. He stopped thanking them at four."', '"Fee day. Hide your rings."'], tf7: ['"Ash on the step again. That will be the new one."', '"They track it in from everywhere they die."'],
+  stranger: ['"You are the one who keeps coming back."', '*she writes something down, looks at you, and writes something else*', '"Do not stop. Walk past, and then come back."'], tf4: ['"Lamps lit. Guild likes to see who is leaving."'], tf5: ['*bones click as it passes*'], tf6: ['"They rewound my brother nine times. He stopped thanking them at four."', '"Fee day. Hide your rings."'], tf7: ['"Ash on the step again. That will be the new one."', '"They track it in from everywhere they die."'],
 };
 export function tickTown() { if (view.screen !== 'guild' || !$('tLabels')) return; const hideAll = !!view.place;
   const bk = $('tBark'), now = performance.now(); if (bk) { if (hideAll) { bk.classList.add('hide'); view.bark = null; }
-    else { if (!view.bark && now > (view.barkAt || now + 1500 * !view.barkAt)) { const sp = RD.townSpeakers().filter(q => BARKS[q.id] && q.id !== view.lastBark); if (sp.length) { const q = sp[(Math.random() * sp.length) | 0], EB = END_BARKS[S.meta.ending], L = EB && Math.random() < .5 ? EB : BARKS[q.id]; view.bark = { id: q.id, until: now + 4200 }; view.lastBark = q.id; bk.textContent = L[(Math.random() * L.length) | 0]; } view.barkAt = now + 6500 + Math.random() * 3500; }
+    else { if (!view.bark && now > (view.barkAt || now + 1500 * !view.barkAt)) { const sp = TN.townSpeakers().filter(q => BARKS[q.id] && q.id !== view.lastBark); if (sp.length) { const q = sp[(Math.random() * sp.length) | 0], EB = END_BARKS[S.meta.ending], SB = STAGE_BARKS.filter(([n, o]) => n <= stageOf(S.meta) && o[q.id]).map(([, o]) => o[q.id]), L = EB && Math.random() < .5 ? EB : !EB && SB.length && Math.random() < .6 ? SB[SB.length - 1] : BARKS[q.id]; view.bark = { id: q.id, until: now + 4200 }; view.lastBark = q.id; bk.textContent = L[(Math.random() * L.length) | 0]; } view.barkAt = now + 6500 + Math.random() * 3500; }
       if (!view.barkAt) view.barkAt = now + 1500;
-      if (view.bark) { const q = RD.townSpeakers().find(q => q.id === view.bark.id), p = q && now < view.bark.until ? RD.townPoint(q.x, q.y, q.z) : null; if (!p) { view.bark = null; bk.classList.add('hide'); } else { bk.classList.remove('hide'); bk.style.transform = `translate(${Math.max(110, Math.min(innerWidth - 110, p[0]))}px,${p[1]}px) translate(-50%,-100%)`; } } } }
-  ui.querySelectorAll('.tLab').forEach(el => { const P = RD.PLACES.find(q => q.k === el.dataset.place), p = hideAll ? null : RD.townLabel(P);
+      if (view.bark) { const q = TN.townSpeakers().find(q => q.id === view.bark.id), p = q && now < view.bark.until ? TN.townPoint(q.x, q.y, q.z) : null; if (!p) { view.bark = null; bk.classList.add('hide'); } else { bk.classList.remove('hide'); bk.style.transform = `translate(${Math.max(110, Math.min(innerWidth - 110, p[0]))}px,${p[1]}px) translate(-50%,-100%)`; } } } }
+  ui.querySelectorAll('.tLab').forEach(el => { const P = TN.PLACES.find(q => q.k === el.dataset.place), p = hideAll ? null : TN.townLabel(P);
     if (!p || p[0] < -80 || p[0] > innerWidth + 80) { el.style.display = 'none'; return; } el.style.display = ''; el.classList.toggle('locked', !!placeLocked(P)); el.style.transform = `translate(${p[0]}px,${p[1]}px) translate(-50%,-50%)`; }); }
+const feesLine = () => `${pct(feeOf('death'))} if you die, ${pct(feeOf('recall'))} if you recall, ${feeOf('finish') ? pct(feeOf('finish')) : 'nothing'} if you finish a land.`;
+// the contract you signed. It has more in it every time you look
+function deedModal() { const st = S.meta.ending ? 6 : stageOf(S.meta), L = CLAUSES.filter(c => c[0] <= st);
+  openModal(`<div class="box plate deed"><div class="hd"><h2>Contract of return</h2><div class="dim">Between the Luckluster Clan and ${esc(S.char.name)}. ${st ? 'You do not remember it being this long.' : 'You signed it to get in.'}</div></div><div class="bd">${L.map(([n, k, t]) => `<div class="clause ${n === st && st ? 'new' : ''}"><b>${k}</b><span>${t}</span></div>`).join('')}<div class="clause dim"><b></b><span>Signed, <i>${esc(S.char.name)}</i>${S.meta.ending === 'broken' ? '. The ink has gone.' : ''}</span></div></div><div class="ft"><button class="pri" id="dX">Put it back</button></div></div>`); $('dX').onclick = closeModal; }
 function tabRewind() { const c = S.char, m = S.meta, b = c.build, st = stats();
   $('gBody').innerHTML = `<div class="card"><div class="lab" style="margin-top:0">${esc(c.name)}, level ${c.level}</div><div class="dim">${b ? 'Carries a developed build: ' + buildLine(b) : 'Freshly rewound. The guild will set its mark and you will choose your runes when you depart.'}</div>
     <div style="margin-top:6px">Health ${st.hp} · Mana ${st.mana} · ${st.aslots} attack and ${st.dslots} defensive slots</div></div>
     <div class="card"><div class="dim">The guild has pulled you back ${m.deaths} time${m.deaths === 1 ? '' : 's'}. ${m.deaths ? 'Every one of them is on the bill.' : 'It is looking forward to the first.'}</div>
-    <div class="dim" style="margin-top:4px">Fees on everything you carry home: ${FEES.death * 100}% if you die, ${FEES.recall * 100}% if you recall, ${FEES.finish * 100}% if you finish a region.</div></div>
+    <div class="dim" style="margin-top:4px">Fees on everything you carry home: ${feesLine()}</div><div class="row" style="margin-top:8px"><button id="gDeed">${ic('scroll-unfurled')} Read what you signed</button></div></div>
     <div class="card"><div class="dim">Your standing: <b>${streakTier(m.streak || 0).name}</b>${m.streak ? `, ${m.streak} clean contracts` : ''}. Best: ${m.bestStreak || 0}.</div></div>`;
-  $('gFoot').innerHTML = `<button id="gMenu">Title</button><button id="gLook">Change your look</button><button class="pri" id="gToGate">To the gate</button>`; $('gMenu').onclick = showTitle; $('gLook').onclick = () => showCreator(true); $('gToGate').onclick = () => goPlace('gate'); }
+  $('gFoot').innerHTML = `<button id="gMenu">Title</button><button id="gLook">Change your look</button><button class="pri" id="gToGate">To the gate</button>`; $('gMenu').onclick = showTitle; $('gLook').onclick = () => showCreator(true); $('gDeed').onclick = deedModal; $('gToGate').onclick = () => goPlace('gate'); }
+// the map room: the lands as pictures, with the roads between them
+const SPOT = { duhrmarrow: [0, .5], brannoch: [1, 0], glasmuir: [1, 1], vhalkenn: [2, 0], teskaroth: [2, 1], aurmouth: [3, .5] };
+const land = (k, cls = '') => { const i = REGION_ORDER.indexOf(k), sq = cls === 'sq'; return `<i class="land ${cls}" style="background-position:${sq ? (i % 2 ? 86 : 14) : (i % 2) * 100}% ${(i >> 1) * 50}%"></i>`; };
+function mapHTML(sel) { const X = c => 12.5 + c * 25, Y = r => 25 + r * 50, lines = [];
+  for (const a in ROADS) for (const b of ROADS[a]) lines.push(`<line x1="${X(SPOT[a][0])}" y1="${Y(SPOT[a][1])}" x2="${X(SPOT[b][0])}" y2="${Y(SPOT[b][1])}" class="${(S.meta.cleared[a] || 0) >= 1 ? 'on' : ''}"/>`);
+  return `<div class="map"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${lines.join('')}</svg>${REGION_ORDER.map(k => { const ok = regionOpen(k), b = S.meta.cleared[k] || 0; return `<button class="node ${ok ? '' : 'shut'} ${sel === k ? 'sel' : ''}" data-reg="${k}" style="left:${X(SPOT[k][0])}%;top:${Y(SPOT[k][1])}%">${ok ? land(k, 'sq') : `<i class="land none">${ic('padlock')}</i>`}<span>${ok ? REGIONS[k].name : 'Not yet'}</span>${b ? `<em>${roman(b) || b}</em>` : ''}</button>`; }).join('')}</div>`; }
+const deeper = t => (t === 1 ? 'Shallow' : 'Depth ' + (roman(t) || t));
 function tabGo() {
-  const m = S.meta, c = S.char, b = c.build; view.tiers = view.tiers || {}; view.horde = view.horde || {}; const partner = placeOpen('hire') && PARTNERS[m.partner] ? m.partner : null; view.reg = view.reg || 'duhrmarrow';
-  const open = k => k === 'duhrmarrow' || (m.cleared[REGIONS[k].prev] || 0) >= 1;
-  let h = '';
-  for (const k of REGION_ORDER) { const R = REGIONS[k];
-    if (!open(k)) { h += `<div class="card dim"><div class="region">${ic('scroll-unfurled')}<div><h3>${R.name}</h3>Beyond ${REGIONS[R.prev].name}. Beat its boss to open the road.</div></div></div>`; continue; }
-    const best = m.cleared[k] || 0, tier = Math.min(view.tiers[k] || 1, best + 1), tiers = []; for (let t = 1; t <= best + 1; t++) tiers.push(t); view.tiers[k] = tier;
-    const cost = travelCost(k, tier), sel = view.reg === k;
-    h += `<div class="card" style="${sel ? 'border-color:var(--acc)' : ''}" data-reg="${k}"><div class="region">${ic({ brannoch: 'fire-wave', glasmuir: 'crystal-ball', vhalkenn: 'mountaintop', teskaroth: 'scroll-unfurled', aurmouth: 'coins' }[k] || 'tombstone')}<div><h3>${R.name}</h3><div class="dim">${R.blurb} ${R.floors} floors.</div></div></div>
-      <div class="lab">Depth</div><div class="opts">${tiers.map(t => `<button class="${sel && tier === t ? 'on' : ''}" data-tier="${k}:${t}">${t === 1 ? 'Shallow' : 'Tier ' + roman(t)}</button>`).join('')}</div>
-      ${best >= 1 ? `<div class="lab">Mode</div><div class="opts"><button class="${view.horde[k] ? '' : 'on'}" data-horde="${k}:0">Expedition</button><button class="${view.horde[k] ? 'on' : ''}" data-horde="${k}:1">Horde</button></div>${view.horde[k] ? `<div class="dim" style="margin-top:6px">No floors and no way out. They keep coming until you die or recall. ${m.horde && m.horde[k] ? `Your best: wave ${m.horde[k].wave}, ${m.horde[k].kills} kills, ${Math.floor(m.horde[k].time / 60)}:${String(m.horde[k].time % 60).padStart(2, '0')}.` : 'No one has timed you yet.'}</div>` : ''}` : ''}
-      <div style="margin-top:8px">Travel: <b class="gold">${cost ? cost + ' gold' : 'free'}</b></div></div>`; }
-  const reg = open(view.reg) ? view.reg : 'duhrmarrow', tier = view.tiers[reg] || 1, cost = travelCost(reg, tier), can = m.gold >= cost;
-  if (view.horde[reg] && (m.cleared[reg] || 0) >= 1) { const pk = m.perks = m.perks || { owned: {}, on: [], slots: 2 };
+  const m = S.meta, c = S.char, b = c.build; view.tiers = view.tiers || {}; view.horde = view.horde || {}; const partner = placeOpen('hire') && PARTNERS[m.partner] ? m.partner : null;
+  if (!view.reg || !regionOpen(view.reg)) view.reg = REGION_ORDER.filter(k => regionOpen(k) && !m.cleared[k])[0] || 'duhrmarrow';
+  const reg = view.reg, R = REGIONS[reg], best = m.cleared[reg] || 0, tier = view.tiers[reg] = Math.min(view.tiers[reg] || Math.max(1, best ? best : 1), best + 1), hordeOn = !!(view.horde[reg] && best >= 1), cost = travelCost(reg, tier), can = m.gold >= cost, H = m.horde && m.horde[reg];
+  let h = mapHTML(reg);
+  h += `<div class="card here">${land(reg, 'wide')}<div class="in"><h3>${R.name}</h3><div>${R.blurb}</div><div class="dim">${R.floors} floors${best ? `. Finished to ${best === 1 ? 'the shallows' : 'depth ' + (roman(best) || best)}` : ''}.</div>
+      <div class="step"><button data-dep="-1" ${tier <= 1 ? 'disabled' : ''}>‹</button><b>${deeper(tier)}</b><button data-dep="1" ${tier > best ? 'disabled' : ''}>›</button>${best >= 1 ? `<span class="opts"><button class="${hordeOn ? '' : 'on'}" data-horde="0">Expedition</button><button class="${hordeOn ? 'on' : ''}" data-horde="1">Horde</button></span>` : ''}</div>
+      ${hordeOn ? `<div class="dim">No floors and no way out. They keep coming until you die or recall. ${H ? `Your best: wave ${H.wave}, ${H.kills} kills, ${Math.floor(H.time / 60)}:${String(H.time % 60).padStart(2, '0')}.` : 'No one has timed you yet.'}</div>` : tier > 1 ? '<div class="dim">Further down. They are stronger, and what they carry is better.</div>' : ''}</div></div>`;
+  if (hordeOn) { const pk = m.perks = m.perks || { owned: {}, on: [], slots: 2 };
     h += `<div class="card"><h3>Horde perks</h3><div class="dim">Bought once, kept for good. ${pk.on.length} of ${pk.slots} slots in use.</div>` + Object.entries(PERKS).map(([k, p]) => `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px"><div><b>${p.name}</b><div class="dim">${p.text}</div></div><div class="opts"><button data-perk="${k}" class="${pk.on.includes(k) ? 'on' : ''}" ${!pk.owned[k] && m.gold < p.cost ? 'disabled' : ''}>${pk.owned[k] ? (pk.on.includes(k) ? 'In use' : 'Use') : p.cost + ' gold'}</button></div></div>`).join('') + (pk.slots < 4 ? `<div class="opts" style="margin-top:10px"><button data-perkslot="1" ${m.gold < PERK_SLOT_COST[pk.slots] ? 'disabled' : ''}>Another slot: ${PERK_SLOT_COST[pk.slots]} gold</button></div>` : '') + `</div>`; }
-  if (placeOpen('hire')) h += `<div class="card"><h3>Company</h3><div class="dim">${partner ? `${PARTNERS[partner].name} goes with you, for ${Math.round(PARTNERS[partner].share * 100)} in the hundred of what you carry home.` : 'You go alone.'} Company is arranged at the Debtors' Yard.</div></div>`;
   h += `<div class="card"><h3>Your wizard</h3>${b ? `<div class="dim">Carries a developed build into the field: ${buildLine(b)}</div>` : `<div class="dim">Freshly rewound. The guild will apply its mark and you will choose your runes at the start.</div>`}
+    ${placeOpen('hire') ? `<div class="row" style="margin-top:8px;flex-wrap:nowrap">${partner ? face('p_' + partner) : ''}<div class="dim">${partner ? `${PARTNERS[partner].name} goes with you, for ${Math.round(PARTNERS[partner].share * 100)} in the hundred of what you carry home.` : 'You go alone.'} Company is arranged at the Debtors' Yard.</div></div>` : ''}
     ${placeOpen('apoth') ? potionRow() : ''}
-    <div class="dim" style="margin-top:6px">Everything you carry home is charged: ${FEES.death * 100}% if you die, ${FEES.recall * 100}% if you recall, ${FEES.finish * 100}% if you finish a region.</div></div>`;
+    ${m.contracts.length ? `<div class="dim" style="margin-top:8px">Under contract: ${m.contracts.map(ct => specOf(ct).text).join(' ')}</div>` : ''}
+    <div class="dim" style="margin-top:8px">Everything you carry home is charged: ${feesLine()}</div></div>`;
   $('gBody').innerHTML = h;
-  $('gFoot').innerHTML = `<button id="gMenu">Title</button><button class="pri" id="gGo" ${can ? '' : 'disabled'}>${view.horde[reg] && (m.cleared[reg] || 0) >= 1 ? 'Face the horde in ' : 'Depart for '}${REGIONS[reg].name}</button>`;
-  on('[data-perk]', 'click', e => { const k = e.currentTarget.dataset.perk, pk = m.perks; if (!pk.owned[k]) { if (m.gold < PERKS[k].cost) return; m.gold -= PERKS[k].cost; pk.owned[k] = 1; if (pk.on.length < pk.slots) pk.on.push(k); } else if (pk.on.includes(k)) pk.on = pk.on.filter(x => x !== k); else if (pk.on.length >= pk.slots) { toast('No free slot. Take one out first.'); return; } else pk.on.push(k); save(); renderTop(); tabGo(); }, ui);
-  on('[data-perkslot]', 'click', () => { const pk = m.perks, c = PERK_SLOT_COST[pk.slots]; if (m.gold < c) return; m.gold -= c; pk.slots++; save(); renderTop(); tabGo(); }, ui);
-  on('[data-horde]', 'click', e => { e.stopPropagation(); const [k, v] = e.currentTarget.dataset.horde.split(':'); view.reg = k; view.horde[k] = +v; tabGo(); }, ui);
-  on('[data-tier]', 'click', e => { e.stopPropagation(); const [k, t] = e.currentTarget.dataset.tier.split(':'); view.reg = k; view.tiers[k] = +t; tabGo(); }, ui);
-  on('[data-reg]', 'click', e => { view.reg = e.currentTarget.dataset.reg; tabGo(); }, ui);
+  $('gFoot').innerHTML = `<button id="gMenu">Title</button><button class="pri" id="gGo" ${can ? '' : 'disabled'}>${hordeOn ? 'Face the horde' : 'Depart'}${cost ? ` · ${cost} gold` : ''}</button>`;
+  on('[data-perk]', 'click', e => { const k = e.currentTarget.dataset.perk, pk = m.perks; if (!pk.owned[k]) { if (m.gold < PERKS[k].cost) return; m.gold -= PERKS[k].cost; pk.owned[k] = 1; if (pk.on.length < pk.slots) pk.on.push(k); } else if (pk.on.includes(k)) pk.on = pk.on.filter(x => x !== k); else if (pk.on.length >= pk.slots) { toast('No free slot. Take one out first.'); return; } else pk.on.push(k); save(); renderTop(); again(); }, ui);
+  on('[data-perkslot]', 'click', () => { const pk = m.perks, c = PERK_SLOT_COST[pk.slots]; if (m.gold < c) return; m.gold -= c; pk.slots++; save(); renderTop(); again(); }, ui);
+  const again = () => { const t = $('gBody').scrollTop; tabGo(); $('gBody').scrollTop = t; };
+  on('[data-horde]', 'click', e => { view.horde[reg] = +e.currentTarget.dataset.horde; again(); }, ui);
+  on('[data-dep]', 'click', e => { view.tiers[reg] = Math.max(1, Math.min(best + 1, tier + +e.currentTarget.dataset.dep)); again(); }, ui);
+  on('[data-reg]', 'click', e => { const k = e.currentTarget.dataset.reg; if (!regionOpen(k)) { toast(NEED_SAY[k] || 'There is no road there yet.'); return; } sfx('ui'); view.reg = k; again(); }, ui);
   bindPotions();
   $('gMenu').onclick = showTitle;
-  $('gGo').onclick = () => { if (!can) return; m.gold -= cost; startRun(reg, tier, !!(view.horde[reg] && (m.cleared[reg] || 0) >= 1), partner); beginRunView(false); };
+  $('gGo').onclick = () => { if (!can) return; setOut(reg, R.name, () => { m.gold -= cost; startRun(reg, tier, hordeOn, partner); beginRunView(false); }, extras(hordeOn, partner)); };
+  RD.fetchFor(reg, extras(hordeOn, partner)).catch(() => {});   // have the land ready before you ask for it
 }
+const NEED_SAY = { brannoch: 'The road goes through Duhrmarrow.', glasmuir: 'The road goes through Duhrmarrow.', vhalkenn: 'The mountain road starts beyond Brannoch, or beyond Glasmuir.', teskaroth: 'The old road starts beyond Brannoch, or beyond Glasmuir.', aurmouth: 'The guild says there is nothing there. You would have to have seen both Vhalkenn and Teskaroth to know better.' };
 function tabHire() { const m = S.meta;
   let h = `<div class="card"><div class="dim">"They owe us. Soon you will owe them. It all comes back here in the end." A hired wizard fights beside you and takes a share of everything you carry home. If they go down, the guild rewinds them and their share goes up by five in the hundred each time.</div></div>`;
-  for (const [k, p] of Object.entries(PARTNERS)) { const on = m.partner === k; h += `<div class="card" style="${on ? 'border-color:var(--acc)' : ''}"><h3>${p.name}</h3><div class="dim">${p.blurb}</div><div style="margin-top:6px">Share: <b class="gold">${Math.round(p.share * 100)} in the hundred</b></div><div class="opts" style="margin-top:8px"><button class="${on ? 'on' : ''}" data-hire="${k}">${on ? 'Hired. Tap to send away' : 'Hire'}</button></div></div>`; }
+  for (const [k, p] of Object.entries(PARTNERS)) { const on = m.partner === k; h += `<div class="card" style="${on ? 'border-color:var(--acc)' : ''}"><div class="who">${face('p_' + k, 'big')}<div><h3>${p.name}</h3><div class="dim">${p.blurb}</div></div></div><div style="margin-top:6px">Share: <b class="gold">${Math.round(p.share * 100)} in the hundred</b></div><div class="opts" style="margin-top:8px"><button class="${on ? 'on' : ''}" data-hire="${k}">${on ? 'Hired. Tap to send away' : 'Hire'}</button></div></div>`; }
   $('gBody').innerHTML = h; $('gFoot').innerHTML = `<button class="pri" id="gToGate">To the gate</button>`; $('gToGate').onclick = () => goPlace('gate');
   on('[data-hire]', 'click', e => { const k = e.currentTarget.dataset.hire; m.partner = m.partner === k ? null : k; save(); renderPlace(true); }, ui); }
 const buildLine = b => [...b.attack, ...b.def].map(id => (SPELLS[id] || COMBOS[id]).name + (SPELLS[id] ? ' ' + roman(b.ranks[id] || 1) : '')).join(', ') || 'nothing yet';
@@ -188,9 +207,9 @@ function tabGear() {
   on('[data-slot]', 'click', e => { const it = c.equip[e.currentTarget.dataset.slot]; if (it) itemModal(it, { where: 'equip', sl: e.currentTarget.dataset.slot }); }, ui);
   on('[data-item]', 'click', e => { const it = m.bank.find(x => x.id === +e.currentTarget.dataset.item); if (it) itemModal(it, { where: 'bank' }); }, ui);
 }
-const slotHTML = (sl, it) => `<div class="slot ${it ? 'full' : ''}" data-slot="${sl}" style="${it ? 'border-color:' + RARITY[it.rar].col + ';color:' + RARITY[it.rar].col : ''}">${ic(it && it.fam ? 'plain-egg' : SLOT_ICON[sl])}<span>${it ? esc(short(it.name)) : SLOT_NAME[sl]}</span></div>`;
+const slotHTML = (sl, it) => `<div class="slot ${it ? 'full' : ''}" data-slot="${sl}" style="${it ? 'border-color:' + RARITY[it.rar].col + ';color:' + RARITY[it.rar].col : ''}">${it ? pic(picOf(it)) : ic(SLOT_ICON[sl])}<span>${it ? esc(short(it.name)) : SLOT_NAME[sl]}</span></div>`;
 const short = n => n.length > 14 ? n.split(' ').slice(-1)[0] : n;
-export const itemTile = (it, sel) => `<div class="item ${sel ? 'sel' : ''}" data-item="${it.id}" style="--rc:${RARITY[it.rar].col}">${ic(it.fam ? 'plain-egg' : SLOT_ICON[it.slot])}<span>${esc(short(it.name))}</span></div>`;
+export const itemTile = (it, sel) => `<div class="item ${sel ? 'sel' : ''}" data-item="${it.id}" style="--rc:${RARITY[it.rar].col}">${pic(picOf(it))}<span>${esc(short(it.name))}</span></div>`;
 export function itemHTML(it) {
   const u = it.uniq && UNIQUES.find(x => x.id === it.uniq), set = it.set && SETS[it.set];
   return `<div class="tip"><div class="nm" style="color:${RARITY[it.rar].col}">${esc(it.name)}</div><div class="dim">${RARITY[it.rar].name} ${it.fam ? 'familiar · level ' + it.fam.lvl : SLOT_NAME[it.slot]}${it.tier > 1 ? ' · tier ' + roman(it.tier) : ''}</div>
@@ -210,10 +229,12 @@ function itemModal(it, ctx) {
   if ($('iOff')) $('iOff').onclick = () => { c.equip[ctx.sl] = null; m.bank.push(it); save(); closeModal(); showGuild('gear'); };
 }
 // ---- contracts: a board of posted work. Accept up to your limit; each pays gold and a prize; a clean streak raises both.
+const BADGE = { boss: c => face(c.foe), named: c => face(c.foe), foe: c => face(c.foe), rune: c => `<span style="color:${RUNES[c.rune].col}">${ic(RUNES[c.rune].icon, 'bdg')}</span>`, company: c => face('p_' + c.who), horde: () => face('p_bookmaker'), floor: c => land(c.reg, 'sq'), tier: c => land(c.reg, 'sq'), fast: c => land(c.reg, 'sq'), nohit: c => land(c.reg, 'sq'), dry: () => pic('p_heal'), chest: () => ic('coins', 'bdg'), coin: () => ic('coins', 'bdg'), mix: () => ic('rune-stone', 'bdg'), grave: c => land(c.reg, 'sq') };
+const badge = c => (BADGE[c.kind] ? BADGE[c.kind](c) : ic('scroll-unfurled', 'bdg'));
 function contractCard(ct, active, T) {
-  const C = CONTRACTS.find(x => x.id === ct.id), pay = Math.round(C.gold * CONTRACT_PAY * T.k), P = PRIZES[ct.prize ? ct.prize.k : 'kn'];
-  return `<div class="card contract ${active ? 'acc' : ''}"><div class="row" style="align-items:flex-start">${ic('scroll-unfurled')}<div style="flex:1"><b>${C.text}</b>
-    <div class="row" style="margin-top:4px;gap:12px"><span class="gold">${ic('coins')} ${pay}</span><span>${ic(P.icon)} ${prizeText(ct.prize, T.rar)}${T.extra ? ' + egg' : ''}</span></div></div>
+  const C = specOf(ct), pay = Math.round(C.gold * CONTRACT_PAY * T.k * (S.meta.ending === 'guild' ? 1.2 : 1)), P = PRIZES[ct.prize ? ct.prize.k : 'kn'];
+  return `<div class="card contract ${active ? 'acc' : ''}"><div class="job">${badge(C)}<div><b>${C.text}</b>${C.why ? `<div class="why">${C.why}</div>` : ''}
+    <div class="row" style="margin-top:4px;gap:4px 12px"><span class="gold">${ic('coins')} ${pay}</span><span>${ic(P.icon)} ${prizeText(ct.prize, T.rar)}${T.extra ? ' + egg' : ''}</span></div></div>
     ${active ? `<button data-drop="${ct.id}">Drop</button>` : `<button class="pri" data-acc="${ct.id}">Accept</button>`}</div></div>`; }
 function tabJobs() {
   const m = S.meta; fillContracts(); const n = m.streak || 0, T = streakTier(n), next = STREAK.find(t => t.n > n), max = contractSlots(m.glvl);
@@ -221,17 +242,40 @@ function tabJobs() {
     <div class="dim">${T.say}${next ? ` ${next.n - n} more without dying: <b>${next.name}</b>.` : ''} One death and it all starts over. Paid on any return, death included, less the guild's ${CONTRACT_CUT * 100}% cut; deeper tiers pay more.</div></div>`;
   h += `<div class="lab">Accepted (${m.contracts.length}/${max})</div>` + (m.contracts.length ? m.contracts.map(ct => contractCard(ct, 1, T)).join('') : '<div class="dim" style="margin-bottom:8px">Nothing accepted. Take work from the board below.</div>');
   h += `<div class="lab">The board</div>` + (m.board || []).map(ct => contractCard(ct, 0, T)).join('');
+  { const q = openJob(m); if (q) h += `<div class="lab">Not posted</div><div class="card"><div class="job">${face('p_stranger')}<div><b>${q.job.text}</b><div class="why">${jobCount(m)} of ${q.job.n} so far. The guild does not know about this one.</div></div></div></div>`; }
   $('gBody').innerHTML = h; $('gFoot').innerHTML = '';
   on('[data-acc]', 'click', e => { if (!acceptContract(e.currentTarget.dataset.acc)) return toast(`You can hold ${max} at a time. Drop one first.`); sfx('ui'); showGuild(); }, ui);
   on('[data-drop]', 'click', e => { dropContract(e.currentTarget.dataset.drop); showGuild(); }, ui);
 }
+const RECS = [['dead', 'Deaths'], ['foes', 'Met'], ['lore', 'Learned'], ['pages', 'Pages']];
 function tabRec() {
-  const m = S.meta;
-  $('gBody').innerHTML = `<div class="dim" style="margin-bottom:8px">The hall of records. The rewind writes down every death. ${m.deaths ? '' : 'No deaths yet.'}</div>` +
-    m.records.map(r => `<div class="card"><div class="row">${ic('death-skull')}<div style="flex:1"><b>${esc(r.name)}, level ${r.level}</b><div class="dim">${esc(r.where)}${r.tier > 1 ? ' (tier ' + roman(r.tier) + ')' : ''} · killed by ${esc(r.cause)} · ${new Date(r.at).toLocaleDateString()}</div>
-      <div style="font-size:13px;margin-top:3px">${r.spells.map(([id, n]) => (SPELLS[id] || COMBOS[id]).name + (SPELLS[id] ? ' ' + roman(n || 1) : '')).join(', ') || 'no spells'} · ${r.kills} kills</div></div></div></div>`).join('');
-  $('gFoot').innerHTML = '';
+  const m = S.meta, pages = pagesOf(m), tab = view.rec === 'pages' && !pages.length ? 'dead' : view.rec || 'dead', tabs = RECS.filter(([k]) => k !== 'pages' || pages.length); let h = `<div class="tabs in">${tabs.map(([k, t]) => `<button data-rec="${k}" class="${k === tab ? 'on' : ''}">${t}</button>`).join('')}</div>`;
+  if (tab === 'dead') h += `<div class="dim" style="margin-bottom:8px">The rewind writes down every death. ${m.deaths ? '' : 'No deaths yet.'}</div>` + m.records.map(r => `<div class="card"><div class="row">${ic('death-skull')}<div style="flex:1"><b>${esc(r.name)}, level ${r.level}</b><div class="dim">${esc(r.where)}${r.tier > 1 ? ' (depth ' + (roman(r.tier) || r.tier) + ')' : ''} · killed by ${esc(r.cause)} · ${new Date(r.at).toLocaleDateString()}</div>
+      <div style="font-size:13px;margin-top:3px">${r.spells.map(([id, n]) => { const sp = SPELLS[id] || COMBOS[id]; return sp ? sp.name + (SPELLS[id] ? ' ' + roman(n || 1) : '') : ''; }).filter(Boolean).join(', ') || 'no spells'} · ${r.kills} kills</div></div></div></div>`).join('');
+  else if (tab === 'foes') { h += `<div class="dim" style="margin-bottom:4px">Everything you have put down, as far as the guild can tell one from another. Tap one to read its page.</div>`;
+    for (const k of REGION_ORDER) { const R = REGIONS[k], L = [...new Set(R.mix.flat().map(x => x[0])), R.spawner, ...R.named, ...(R.mid ? [R.mid.boss] : []), R.boss]; if (!L.some(f => m.seen[f])) continue; h += `<div class="lab">${R.name}</div><div class="faces">${L.filter(f => !FOES[f].spawner).map(f => m.seen[f] ? `<button data-foe="${f}">${face(f)}</button>` : `<span class="un">${face(f)}</span>`).join('')}</div>`; } }
+  else if (tab === 'lore') { const runes = Object.keys(RUNES).filter(runeKnown), cs = Object.keys(COMBOS).filter(comboKnown), ds = Object.keys(DISCOVERIES).filter(d => m.disc[d]);
+    h += `<div class="lab">Runes</div><div class="opts">${runes.map(r => `<span class="tag" style="color:${RUNES[r].col}">${ic(RUNES[r].icon)} ${RUNES[r].name}</span>`).join('')}</div>${cs.length ? `<div class="lab">What can be combined</div>${cs.map(c => `<div class="mix"><span style="color:${RUNES[COMBOS[c].rune].col}">${ic(COMBOS[c].icon)}</span><div><b>${COMBOS[c].name}</b><div class="dim">${COMBOS[c].parts.map(p => SPELLS[p].name).join(' + ')}</div></div></div>`).join('')}` : ''}${ds.length ? `<div class="lab">What your deaths have taught</div>${ds.map(d => `<div class="card dim">${DISCOVERIES[d].say}</div>`).join('')}` : ''}`; }
+  else h += `<div class="dim" style="margin-bottom:8px">These were not filed by the guild.</div>` + pages.map(s => `<div class="card page"><h3>${s.page.title}</h3><p>${s.page.text}</p></div>`).join('');
+  $('gBody').innerHTML = h; $('gFoot').innerHTML = '';
+  on('[data-rec]', 'click', e => { view.rec = e.currentTarget.dataset.rec; tabRec(); $('gBody').scrollTop = 0; }, ui);
+  on('[data-foe]', 'click', e => { const f = e.currentTarget.dataset.foe, n = m.seen[f]; openModal(`<div class="box plate"><div class="bd foe">${face(f, 'huge')}<h2>${FOES[f].name}</h2><div class="dim">${n === 1 ? 'Put down once' : `Put down ${n} times`}</div><p>${NOTES[f] || ''}</p></div><div class="ft"><button class="pri" id="fX">Close</button></div></div>`); $('fX').onclick = closeModal; }, ui);
 }
+// ---- the woman on the street. She has something to say for every land you finish, and work that the guild has not posted
+function strangerScene() {
+  const m = S.meta, known = (m.scenes || []).length > 0, who = known ? 'Ysolde Marr' : 'A woman by the wall', job = openJob(m), at = jobCount(m);
+  const box = (body, foot) => { const top = $('sBody') ? $('sBody').scrollTop : 0; openModal(`<div class="box plate talk"><div class="hd who">${face('p_stranger', 'big')}<div><h2>${who}</h2><div class="dim">${known ? 'Struck off the Hall of Records' : 'She has been watching you go past'}</div></div></div><div class="bd" id="sBody">${body}</div><div class="ft">${foot}</div></div>`); $('sBody').scrollTop = top; };
+  if (job && at >= job.job.n) { m.pages.push(job.id); save(); box(job.thanks.map(t => `<p>${t}</p>`).join('') + `<p class="good">She gives you a page. It is in the Hall of Records, where nobody will think to look for it.</p>`, nextScene(m) ? '<button class="pri" id="sNext">Go on</button>' : '<button class="pri" id="sX">Good night</button>'); if ($('sX')) $('sX').onclick = closeModal; if ($('sNext')) $('sNext').onclick = strangerScene; renderTop(); return; }
+  const s = nextScene(m);
+  if (!s) { const L = IDLE[(m.returns + m.deaths) % IDLE.length]; box(L.map(t => `<p>${t}</p>`).join('') + (job ? `<p class="dim">${job.job.text} ${at} of ${job.job.n} so far.</p>` : ''), '<button class="pri" id="sX">Good night</button>'); $('sX').onclick = closeModal; return; }
+  const text = Array.isArray(s.text) ? s.text : s.text[m.ending] || [], asked = []; let ended = null; const ch = s.choice && s.choice[m.ending];
+  const finish = () => { if (!m.scenes.includes(s.id)) m.scenes.push(s.id); if (s.job) m.jobs[s.id] = m.jobs[s.id] || 0; else if (s.page) m.pages.push(s.id); save(); };
+  const draw = () => { box(text.map(t => `<p>${t}</p>`).join('') + asked.map(i => `<p class="you">${s.ask[i][0]}</p><p>${s.ask[i][1]}</p>`).join('') + (ended ? `<p class="dim">${ended}</p>` : `<div class="asks">${s.ask.map((q, i) => asked.includes(i) ? '' : `<button data-ask="${i}">${q[0]}</button>`).join('')}</div>`) + (s.job && !ended ? `<div class="card" style="margin-top:10px"><b>${s.job.text}</b><div class="dim">It can take as many trips as it takes.</div></div>` : ''),
+      ended ? '<button class="pri" id="sX">Leave</button>' : ch ? ch.map((c, i) => `<button class="${i ? '' : 'pri'}" data-ch="${i}">${c[0]}</button>`).join('') : s.job ? '<button id="sNo">Not now</button><button class="pri" id="sYes">I will do it</button>' : '<button class="pri" id="sX">Good night</button>');
+    on('[data-ask]', 'click', e => { asked.push(+e.currentTarget.dataset.ask); draw(); const b = $('sBody'); b.scrollTop = b.scrollHeight; }, modal);
+    on('[data-ch]', 'click', e => { const c = ch[+e.currentTarget.dataset.ch]; m.tam = c[1]; if (c[1] === 'cold') { m.stranger = 0; m.gone = 1; } ended = c[2]; finish(); draw(); }, modal);
+    if ($('sNo')) $('sNo').onclick = closeModal; if ($('sYes')) $('sYes').onclick = () => { finish(); closeModal(); toast('She writes your name down. It is the first time anyone on this street has asked you how to spell it.'); }; if ($('sX')) $('sX').onclick = () => { if (!ended) finish(); closeModal(); }; };
+  draw(); }
 // ---- services: the guild's rooms. A short list; each room opens on its own.
 const ROOMS = [
   { k: 'apoth', name: 'The Apothecary', icon: 'health-potion', say: 'Potions for your belt.', open: () => 1 },
@@ -248,12 +292,12 @@ function tabSvc() {
   on('[data-room]', 'click', e => { view.room = e.currentTarget.dataset.room; showGuild(null, false); }, ui);
 }
 function potionRow() { const p = S.char.potions, m = S.meta;
-  return `<div class="potrow"><div class="lab" style="margin:0 0 4px">Potion belt · ${potionCount()} of ${POTION_SLOTS} filled (${p.hp || 0} health, ${p.mp || 0} mana)</div><div class="row">${Object.entries(POTIONS).map(([k, P]) => `<button data-pot="${k}" ${potionCount() < POTION_SLOTS && m.gold >= P.price ? '' : 'disabled'}>${ic(P.icon)}<span>Buy ${P.name.toLowerCase()}<br><span class="gold">${P.price} gold</span></span></button>`).join('')}</div></div>`; }
+  return `<div class="potrow"><div class="lab" style="margin:0 0 4px">Potion belt · ${potionCount()} of ${beltSize()} filled (${p.hp || 0} health, ${p.mp || 0} mana)</div><div class="row">${Object.entries(POTIONS).map(([k, P]) => `<button data-pot="${k}" ${potionCount() < beltSize() && m.gold >= P.price ? '' : 'disabled'}>${pic(k === 'hp' ? 'p_heal' : 'p_mana', 'sm')}<span>Buy ${P.name.toLowerCase()}<br><span class="gold">${P.price} gold</span></span></button>`).join('')}</div></div>`; }
 function bindPotions() { on('[data-pot]', 'click', e => { if (buyPotion(e.currentTarget.dataset.pot)) { sfx('ui'); showGuild(); } }, ui); }
 function room(k) {
   const m = S.meta; let h = '';
   if (k === 'apoth') h += potionRow() + `<div class="dim" style="margin-top:8px">${POTIONS.hp.desc} ${POTIONS.mp.desc} Carried potions count toward the guild's fee like anything else.</div>`;
-  if (k === 'count') h += `<div class="dim">The guild lends at fifty percent. It collects half of what you bring home until you are clear.</div>
+  if (k === 'count') h += `<div class="dim">${loanRate() ? 'The guild lends at fifty percent.' : 'The guild lends at nothing. The clerk has asked twice whether that is right.'} It collects half of what you bring home until you are clear.</div>
     <div class="row" style="margin-top:10px">${m.debt ? `<span class="bad">You owe ${m.debt}.</span>` : '<span class="good">You owe nothing.</span>'}</div>
     <div class="row" style="margin-top:10px"><button id="sLoan">Borrow</button>${m.debt && m.gold ? `<button class="pri" id="sPay">Repay ${Math.min(m.gold, m.debt)}</button>` : ''}</div>`;
   if (k === 'archive') {
@@ -268,18 +312,24 @@ function room(k) {
   $('gBody').innerHTML = h; $('gFoot').innerHTML = '';
   bindPotions();
   on('[data-res]', 'click', e => { if (research(e.currentTarget.dataset.res)) showGuild(); }, ui);
-  if ($('sLoan')) $('sLoan').onclick = () => { const a = takeLoan(); toast('The guild lends you ' + a + ' gold. It has written down a larger number.'); showGuild(); };
+  if ($('sLoan')) $('sLoan').onclick = () => { const a = takeLoan(); toast('The guild lends you ' + a + ' gold. It has written down ' + (loanRate() ? 'a larger number.' : 'the same number.')); showGuild(); };
   if ($('sPay')) $('sPay').onclick = () => { const p = Math.min(m.gold, m.debt); m.gold -= p; m.debt -= p; save(); showGuild(); };
   on('[data-shelf]', 'click', e => { const id = e.currentTarget.dataset.shelf; if (m.shelved[id]) delete m.shelved[id]; else { if (m.gold < SHELVE_COST) return toast('Not enough gold.'); m.gold -= SHELVE_COST; m.shelved[id] = 1; } save(); showGuild(); }, ui);
   on('[data-item]', 'click', e => { const it = m.merchant.find(x => x.id === +e.currentTarget.dataset.item); if (!it) return; const price = itemValue(it) * 3;
     openModal(`<div class="box plate"><div class="bd">${itemHTML(it)}</div><div class="ft"><button id="iX">Close</button><button class="pri" id="iBuy" ${m.gold >= price && m.bank.length < bankSize() ? '' : 'disabled'}>Buy for ${price}</button></div></div>`);
     $('iX').onclick = closeModal; $('iBuy').onclick = () => { m.gold -= price; m.merchant.splice(m.merchant.indexOf(it), 1); m.bank.push(it); save(); closeModal(); showGuild(); }; }, ui);
 }
-function settingsModal() { openModal(`<div class="box plate"><div class="hd"><h2>Settings</h2></div><div class="bd">${volumeHTML()}</div><div class="ft"><button class="pri" id="sDone">Done</button></div></div>`); bindVolume(modal); $('sDone').onclick = closeModal; }
+function settingsModal() { openModal(`<div class="box plate"><div class="hd"><h2>Settings</h2></div><div class="bd">${volumeHTML()}<div class="card" style="margin-top:8px"><div class="row"><span style="flex:1">Show the robe and staff you wear on your wizard</span><button data-show class="${S.settings.showGear === false ? '' : 'on'}">${S.settings.showGear === false ? 'Off' : 'On'}</button></div></div></div><div class="ft"><button class="pri" id="sDone">Done</button></div></div>`); bindVolume(modal); $('sDone').onclick = closeModal; const b = modal.querySelector('[data-show]'); b.onclick = () => { S.settings.showGear = S.settings.showGear === false; save(); b.classList.toggle('on', S.settings.showGear); b.textContent = S.settings.showGear ? 'On' : 'Off'; RD.setHero(wearing()); }; }
 
 // ---- into the field
+// Every land's figures come in their own files. They are fetched while you look at the map; if they are not all here yet, this waits for them.
+const extras = (horde = S.run && S.run.horde, partner = S.run && S.run.partner) => [...(horde || partner ? ['p'] : []), ...(S.char && S.char.equip.familiar ? ['fam'] : [])];
+let setting = 0;
+export async function setOut(region, name, go, extra = []) { if (setting) return; const need = !RD.readyFor(region, extra); let v = null; if (need) { setting = 1; v = document.createElement('div'); v.id = 'veil'; v.innerHTML = `<h2>${esc(name || '')}</h2><div class="dim">${ROAD[(Math.random() * ROAD.length) | 0]}</div><div class="bar"><i></i></div>`; document.body.appendChild(v); }
+  try { await RD.fetchFor(region, extra, k => { if (v) v.querySelector('i').style.width = Math.round(k * 100) + '%'; }); if (v) await new Promise(r => setTimeout(r, 30)); go(); } catch (e) { console.warn(e); toast('The road to ' + (name || 'there') + ' is not answering. Check your connection and try again.'); } finally { setting = 0; if (v) { v.classList.add('out'); setTimeout(() => v.remove(), 450); } } }
+const ROAD = ['The guild is writing down what you are carrying.', 'The guild is setting its mark.', 'The guild wishes you a profitable journey.', 'The gate is being opened. Slowly. It is on the clock.', 'Your name is being entered in the ledger.'];
 export function beginRunView(resume) {
-  view.screen = 'run'; setUI(''); closeModal(); RD.menu(false); RD.setHero(S.char.look); $('hud').classList.remove('hide');
+  view.screen = 'run'; setUI(''); closeModal(); TN.leave(); RD.menu(false); RD.setHero(wearing()); $('hud').classList.remove('hide');
   if (resume) resumeRun(); buildDefs();
 }
 export function buildDefs() {
@@ -305,7 +355,7 @@ export function levelUpModal() {
   if (!S.run || !S.run.picks.length) return; G.pause = 1; const run = S.run; let offers = view.offers || (view.offers = levelOffers());
   if (!offers.length) { run.picks.shift(); view.offers = null; G.pause = 0; closeModal(); return; }
   openModal(`<div class="box plate"><div class="hd"><h2>Level ${S.char.level - run.picks.length + 1}</h2><div class="dim">${banMode ? 'Tap an offer to ban it for the rest of this expedition.' : 'Choose one.'}</div></div>
-    <div class="bd"><div class="offers">${offers.map((o, i) => offerCard(offerText(o), i)).join('')}</div></div>
+    <div class="bd"><div class="offers ${offers.length > 3 ? 'many' : ''}">${offers.map((o, i) => offerCard(offerText(o), i)).join('')}</div></div>
     <div class="ft">${run.rerolls ? `<button id="lRe">${ic('return-arrow')} Reroll (${run.rerolls})</button>` : ''}${run.bans ? `<button id="lBan" class="${banMode ? 'on' : ''}">Ban (${run.bans})</button>` : ''}</div></div>`);
   on('[data-o]', 'click', e => { const o = offers[+e.currentTarget.dataset.o];
     if (banMode) { banMode = false; run.bans--; run.banned.push(o.k); view.offers = levelOffers(); return levelUpModal(); }
@@ -318,18 +368,20 @@ export function pauseModal(tab = 'main') {
   G.pause = 1; const run = S.run, b = build();
   let body = '';
   if (tab === 'main') body = `<div class="row" style="flex-direction:column;align-items:stretch">
-      <button id="pRes" class="pri">Resume</button><button id="pBag">Bag (${run.bag.length}/20)</button><button id="pBuild">Build</button>
-      <button id="pRec">${ic('return-arrow')} Recall home (the guild keeps 75%)</button>
+      <button id="pRes" class="pri">Resume</button><button id="pBag">Bag (${run.bag.length}/20)</button><button id="pBuild">Build</button>${S.meta.contracts.length || openJob(S.meta) ? '<button id="pJobs">Contracts</button>' : ''}
+      <button id="pRec">${ic('return-arrow')} Recall home (${pct(feeOf('recall'))} fee)</button>
       <button id="pAim" class="${S.settings.autoAim ? 'on' : ''}">Auto-aim: ${S.settings.autoAim ? 'on' : 'off'}</button>${volumeHTML()}<button id="pQuit">Save and leave to title</button></div>`;
-  else if (tab === 'bag') body = `<div class="dim" style="margin-bottom:6px">Found on this expedition. Wear something now, or unforge it: the item is destroyed and half again of its best stat lasts until you return.</div><div class="items">${run.bag.map(it => itemTile(it, view.sel === it.id)).join('') || '<span class="dim">Nothing yet.</span>'}</div>
+  else if (tab === 'bag') body = `<div class="dim" style="margin-bottom:6px">Found on this expedition. Wear something now, or unforge it: the item is destroyed and half again of its best stat lasts until you return.</div><div class="items">${run.bag.map(it => itemTile(it, view.sel === it.id)).join('') || '<span class="dim none">Nothing yet.</span>'}</div>
       ${view.sel && run.bag.find(x => x.id === view.sel) ? '<div style="margin-top:10px">' + itemHTML(run.bag.find(x => x.id === view.sel)) + '</div>' : ''}${Object.keys(run.buffs).length ? `<div class="lab">Unforged</div>${Object.entries(run.buffs).map(([k, v]) => affText(k, Math.round(v))).join(' · ')}` : ''}`;
   else if (tab === 'build') body = `<div class="lab">Attacks</div>${b ? b.attack.map(id => spellLine(id)).join('') : ''}<div class="lab">Defences</div>${b ? b.def.map(id => spellLine(id)).join('') : ''}
       <div class="lab">Upgrades</div><div>${b ? Object.entries(b.ups).map(([k, n]) => UPGRADES[k].name + (n > 1 ? ' ' + roman(n) : '')).join(', ') || '<span class="dim">None yet.</span>' : ''}</div>`;
+  else if (tab === 'jobs') { const q = openJob(S.meta), row = (b, t, p, note) => `<div class="card"><div class="job">${b}<div><b>${t}</b>${p ? `<div class="${p[0] >= p[1] ? 'good' : 'dim'}">${p[0] >= p[1] ? 'Met' + (note ? ', if you get it home' : '') : p[1] === 1 ? 'Not yet' : `${Math.min(p[0], p[1])} of ${p[1]}`}</div>` : ''}</div></div></div>`;
+    body = S.meta.contracts.map(ct => { const C = specOf(ct); return row(badge(C), C.text, progress(C, run), AT_HOME[C.kind]); }).join('') + (q ? row(face('p_stranger'), q.job.text, [Math.min(q.job.n, jobCount(S.meta) + (run.gravesBy[q.job.region] || 0)), q.job.n]) : ''); }
   const sel = view.sel && run.bag.find(x => x.id === view.sel);
-  openModal(`<div class="box plate"><div class="hd"><h2>${tab === 'bag' ? 'Bag' : tab === 'build' ? 'Build' : 'Paused'}</h2><div class="dim">${esc(run.regionName)}, floor ${run.floor} · carrying <span class="gold">${run.purse}</span> gold</div></div><div class="bd">${body}</div>
+  openModal(`<div class="box plate"><div class="hd"><h2>${tab === 'bag' ? 'Bag' : tab === 'build' ? 'Build' : tab === 'jobs' ? 'Contracts' : 'Paused'}</h2><div class="dim">${esc(run.regionName)}, floor ${run.floor} · carrying <span class="gold">${run.purse}</span> gold</div></div><div class="bd">${body}</div>
     ${tab !== 'main' ? `<div class="ft"><button id="pBack">Back</button>${sel ? `<button id="pUnf">Unforge</button><button class="pri" id="pWear">Wear</button>` : ''}</div>` : ''}</div>`);
   const close = () => { closeModal(); G.pause = 0; view.sel = null; };
-  if (tab === 'main') { $('pRes').onclick = close; $('pBag').onclick = () => pauseModal('bag'); $('pBuild').onclick = () => pauseModal('build');
+  if (tab === 'main') { $('pRes').onclick = close; $('pBag').onclick = () => pauseModal('bag'); $('pBuild').onclick = () => pauseModal('build'); if ($('pJobs')) $('pJobs').onclick = () => pauseModal('jobs');
     bindVolume(modal); $('pRec').onclick = () => { close(); startRecall(); }; $('pAim').onclick = () => { S.settings.autoAim = !S.settings.autoAim; save(); pauseModal(); };
     $('pQuit').onclick = () => { save(); close(); G.on = false; showTitle(); }; }
   else { $('pBack').onclick = () => { view.sel = null; pauseModal(); };
@@ -351,7 +403,7 @@ export function returnModal(sum) {
       <div class="card">Carried home: coin <b class="gold">${sum.purse}</b> · worn gear <b class="gold">${worn}</b> · bag <b class="gold">${bagV}</b> = <b class="gold">${sum.wealth}</b><br>
         The guild's fee, ${Math.round(sum.rate * 100)}% of everything carried: <b class="bad">${sum.fee}</b><br>Your purse covers <b>${Math.min(sum.purse, sum.fee)}</b>${left ? `, leaving <b class="bad">${left}</b>` : '. Paid in full.'}
         ${sum.done.length ? `<br>Contracts pay <b class="gold">${sum.done.reduce((a, d) => a + d.gold - d.cut, 0)}</b> on top, straight to your bank (only the guild's ${CONTRACT_CUT * 100}% cut is taken).` : ''}</div>
-      ${sum.fee > sum.purse ? `<div class="lab">Sell to the guild to cover the rest</div>${sum.items.map(x => `<div class="sell ${sel.has(x.it.id) ? 'on' : ''}" data-sell="${x.it.id}">${ic(x.it.fam ? 'plain-egg' : SLOT_ICON[x.it.slot])}<span class="nm" style="color:${RARITY[x.it.rar].col}">${esc(x.it.name)}</span><span class="dim">${x.where === 'equip' ? 'worn' : x.where === 'egg' ? 'egg' : 'bag'}</span><span class="gold">${itemValue(x.it)}</span></div>`).join('') || '<div class="dim">You carry nothing to sell.</div>'}` : ''}
+      ${sum.fee > sum.purse ? `<div class="lab">Sell to the guild to cover the rest</div>${sum.items.map(x => `<div class="sell ${sel.has(x.it.id) ? 'on' : ''}" data-sell="${x.it.id}">${pic(picOf(x.it), 'sm')}<span class="nm" style="color:${RARITY[x.it.rar].col}">${esc(x.it.name)}</span><span class="dim">${x.where === 'equip' ? 'worn' : x.where === 'egg' ? 'egg' : 'bag'}</span><span class="gold">${itemValue(x.it)}</span></div>`).join('') || '<div class="dim">You carry nothing to sell.</div>'}` : ''}
       ${sum.done.length ? `<div class="lab">Contracts</div>${sum.done.map(d => `<div>${ic('scroll-unfurled')} ${esc(d.text)} <span class="gold">+${d.gold - d.cut}</span> <span class="dim">(guild cut ${d.cut})</span>${d.prize ? `<div class="good" style="margin-left:26px">Prize: ${esc(d.prize)}</div>` : ''}</div>`).join('')}` : ''}
       ${sum.streakLost ? `<div class="bad" style="margin-top:6px">Your standing with the guild is gone: ${sum.streakLost} clean contracts, wiped by this death.</div>` : sum.done.length ? `<div class="good" style="margin-top:6px">Standing: ${streakTier(sum.streak).name}, ${sum.streak} clean.</div>` : ''}
       ${sum.waived ? `<div class="good" style="margin-top:6px">A contract prize halved the guild's fee this time.</div>` : ''}
@@ -370,7 +422,7 @@ const hud = {};
 export const volumeHTML = () => `<div class="card" style="margin:0"><div class="row"><span style="width:78px">Effects</span><input type="range" min="0" max="100" value="${Math.round((S.settings.sfx ?? .7) * 100)}" data-vol="sfx" style="flex:1"></div>
   <div class="row" style="margin-top:6px"><span style="width:78px">Music</span><input type="range" min="0" max="100" value="${Math.round((S.settings.music ?? .35) * 100)}" data-vol="music" style="flex:1"></div>
   <div class="row" style="margin-top:6px"><span style="width:78px">Brightness</span><input type="range" min="0" max="100" value="${Math.round((S.settings.bright ?? .45) * 100)}" data-bright style="flex:1"></div>
-  <div class="row" style="margin-top:6px"><span style="width:78px">Numbers</span><button data-nums class="${S.settings.nums === false ? '' : 'on'}" style="min-height:32px">${S.settings.nums === false ? 'Off' : 'On'}</button></div></div></div>`;
+  <div class="row" style="margin-top:6px"><span style="width:78px">Numbers</span><button data-nums class="${S.settings.nums === false ? '' : 'on'}" style="min-width:52px">${S.settings.nums === false ? 'Off' : 'On'}</button></div></div>`;
 export function bindVolume(root) {
   root.querySelectorAll('[data-vol]').forEach(el => el.oninput = e => { const k = el.dataset.vol, v = +el.value / 100; S.settings[k] = v; setVolume(k, v); if (k === 'sfx') sfx('ui'); });
   root.querySelectorAll('[data-vol]').forEach(el => el.onchange = () => save());
@@ -405,7 +457,7 @@ export function tickHud() {
   const boss = G.boss && !G.boss.dead ? G.boss : G.foes.find(e => e.named && !e.dead && e.rise <= 0);
   set('bossBar', 'h', !boss); if (boss) { set('bossN', 't', FOES[boss.type].name); set('bossB', 'w', (boss.hp / boss.max * 100).toFixed(1) + '%'); }
   set('stairB', 'h', !G.onStair); if (G.onStair) set('stairB', 't', G.stair.home ? 'Go home' : 'Descend');
-  const canPress = !!(G.onStair && G.stair.home && G.stair.next); set('pressB', 'h', !canPress); if (canPress) set('pressB', 't', 'Press on to ' + REGIONS[G.stair.next].name);
+  const roads = G.onStair && G.stair.home ? G.stair.next || [] : []; set('pressB', 'h', !roads.length); if (roads.length) set('pressB', 't', roads.length === 1 ? 'Press on to ' + REGIONS[roads[0]].name : 'Press on');
   const pt = S.char.potions || {}; set('potHp', 't', pt.hp || 0); set('potMp', 't', pt.mp || 0);
   set('recallBar', 'h', !P.recall); if (P.recall) set('recB', 'w', ((2.5 - P.recall) / 2.5 * 100).toFixed(0) + '%');
   const b = build(); if (b) { const db = document.querySelectorAll('#defs .db b'); b.def.forEach((id, i) => { const cd = P.cds[id] || 0, mx = (P.cdMax || {})[id] || 1; if (db[i]) db[i].style.setProperty('--p', (cd / mx * 100).toFixed(0) + '%'); });
@@ -427,7 +479,10 @@ function drawMini() {
   if (G.P) { g.fillStyle = '#fff'; g.beginPath(); g.arc(ox + G.P.x * k, oy + G.P.z * k, 3, 0, 7); g.fill(); }
 }
 export function tickToasts() {
-  while (S.toasts.length && view.screen !== 'run-return') { const t = S.toasts.shift(); const d = document.createElement('div'); d.className = 'plate ' + (t.kind || ''); d.textContent = t.t; $('toasts').appendChild(d); setTimeout(() => d.remove(), t.kind === 'know' ? 7000 : 3500); }
+  const box = $('toasts'), most = innerHeight < 500 ? 2 : 3; while (S.toasts.length && view.screen !== 'run-return' && box.childElementCount < most) { const t = S.toasts.shift(); if (box.lastChild && box.lastChild.textContent === t.t) continue; const d = document.createElement('div'); d.className = 'plate ' + (t.kind || ''); d.textContent = t.t; box.appendChild(d); setTimeout(() => d.remove(), (t.kind === 'know' ? 5200 : 3500) * (S.toasts.length > 3 ? .6 : 1)); }
 }
-export function bindHud(h) { $('pauseB').onclick = () => { if (!G.pause) pauseModal(); }; $('stairB').onclick = () => { descend(); }; $('pressB').onclick = () => { pressOn(); };
+export function bindHud(h) { $('pauseB').onclick = () => { if (!G.pause) pauseModal(); }; $('stairB').onclick = () => { descend(); }; $('pressB').onclick = () => { const L = (G.stair && G.stair.next) || []; if (!L.length) return; G.pause = 1; const go = nx => { closeModal(); setOut(nx, REGIONS[nx].name, () => { G.pause = 0; pressOn(nx); }, extras()).then(() => { G.pause = 0; }); };
+    if (L.length === 1) return go(L[0]);
+    openModal(`<div class="box plate"><div class="hd"><h2>The road divides</h2><div class="dim">The guild takes its ${feeOf('finish') ? pct(feeOf('finish')) : 'share, which is nothing now,'} here and waits for you further on.</div></div><div class="bd">${L.map(k => `<button class="road" data-road="${k}">${land(k, 'wide')}<b>${REGIONS[k].name}</b><small>${REGIONS[k].blurb}</small></button>`).join('')}</div><div class="ft"><button id="roX">Stay a moment</button></div></div>`);
+    on('[data-road]', 'click', e => go(e.currentTarget.dataset.road), modal); $('roX').onclick = () => { closeModal(); G.pause = 0; }; };
   for (const k of ['hp', 'mp']) $('pot' + (k === 'hp' ? 'Hp' : 'Mp')).parentElement.onpointerdown = e => { e.stopPropagation(); usePotion(k); }; }

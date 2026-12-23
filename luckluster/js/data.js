@@ -221,30 +221,30 @@ export const FOES = {
   eyrie: { name: 'Storm Eyrie', model: null, anim: 'prop', hp: 180, spd: 0, dmg: 0, r: .9, xp: 9, gold: [.5, 1.5], spawner: 1 },
   choir: { name: 'The Wind-Choir', model: 'The Wind-Choir', anim: 'wraithlike', hp: 6400, spd: 2.6, dmg: 40, r: 1.5, xp: 320, gold: [40, 60], boss: 1, scale: 1.25, kit: 'choir', gib: '#bfe0ff' },
   // Teskaroth
-  leaf: { name: 'Whisperleaf', model: 'Whisperleaf', anim: 'wasp', hp: 18, spd: 5.4, dmg: 11, r: .38, xp: 2, gold: [0, .06], flyer: 1, swarm: 1, gib: '#d8cca8' },
-  inkling: { name: 'Inkling', model: 'Inkling', anim: 'spider', hp: 24, spd: 4.6, dmg: 12, r: .4, xp: 2, gold: [0, .08], swarm: 1, gib: '#0c0a14' },
-  ghound: { name: 'Glyph-Hound', model: 'Glyph-Hound', anim: 'wolf', hp: 64, spd: 4.6, dmg: 21, r: .55, xp: 4, gold: [0, .2], pair: 1, gib: '#a89878' },
-  scribe: { name: 'Rune-Scribe', model: 'Rune-Scribe', anim: 'wraithlike', hp: 62, spd: 2.4, dmg: 22, r: .45, xp: 5, gold: [0, .3], ranged: 1, blinker: 1, gib: '#5a4a6a' },
-  tome: { name: 'Bound Tome', model: 'Bound Tome', anim: 'harpy', hp: 58, spd: 3.8, dmg: 22, r: .5, xp: 4, gold: [0, .24], flyer: 1, diver: 1, gib: '#d8cca8' },
+  leaf: { name: 'Whisperleaf', model: 'Whisperleaf', anim: 'wasp', hp: 15, spd: 5.2, dmg: 9, r: .38, xp: 2, gold: [0, .06], flyer: 1, swarm: 1, gib: '#d8cca8' },
+  inkling: { name: 'Inkling', model: 'Inkling', anim: 'spider', hp: 19, spd: 4.5, dmg: 10, r: .4, xp: 2, gold: [0, .08], swarm: 1, gib: '#0c0a14' },
+  ghound: { name: 'Glyph-Hound', model: 'Glyph-Hound', anim: 'wolf', hp: 54, spd: 4.5, dmg: 18, r: .55, xp: 4, gold: [0, .2], pair: 1, gib: '#a89878' },
+  scribe: { name: 'Rune-Scribe', model: 'Rune-Scribe', anim: 'wraithlike', hp: 54, spd: 2.4, dmg: 19, r: .45, xp: 5, gold: [0, .3], ranged: 1, blinker: 1, gib: '#5a4a6a' },
+  tome: { name: 'Bound Tome', model: 'Bound Tome', anim: 'harpy', hp: 50, spd: 3.8, dmg: 19, r: .5, xp: 4, gold: [0, .24], flyer: 1, diver: 1, gib: '#d8cca8' },
   oeye: { name: 'Obelisk Eye', model: 'Obelisk Eye', anim: 'wraithlike', hp: 50, spd: 1.6, dmg: 24, r: .45, xp: 5, gold: [0, .3], ranged: 1, fastbolt: 1, gib: '#b48cff' },
   sentinel: { name: 'Bronze Sentinel', model: 'Bronze Sentinel', anim: 'person', hp: 260, spd: 2.2, dmg: 44, r: .7, xp: 10, gold: [0, .8], scale: 1.0, gib: '#8a6a3a' },
-  proofreader: { name: 'The Proofreader', model: 'The Proofreader', anim: 'person', hp: 1500, spd: 2.2, dmg: 54, r: 1.1, xp: 80, gold: [12, 19], named: 1, slammer: 1, scale: 1.6, gib: '#6a6a72' },
-  inkmother: { name: 'The Ink-Mother', model: 'The Ink-Mother', anim: 'spider', hp: 1150, spd: 2.0, dmg: 32, r: 1.0, xp: 80, gold: [12, 19], named: 1, caster: 1, summons: 'inkling', scale: 1.3, gib: '#0c0a14' },
-  theindex: { name: 'The Index', model: 'The Index', anim: 'wolf', hp: 1300, spd: 3.2, dmg: 50, r: 1.0, xp: 80, gold: [12, 19], named: 1, charger: 1, scale: 1.8, gib: '#5a5460' },
+  proofreader: { name: 'The Proofreader', model: 'The Proofreader', anim: 'person', hp: 1200, spd: 2.2, dmg: 46, r: 1.1, xp: 80, gold: [12, 19], named: 1, slammer: 1, scale: 1.6, gib: '#6a6a72' },
+  inkmother: { name: 'The Ink-Mother', model: 'The Ink-Mother', anim: 'spider', hp: 950, spd: 2.0, dmg: 28, r: 1.0, xp: 80, gold: [12, 19], named: 1, caster: 1, summons: 'inkling', scale: 1.3, gib: '#0c0a14' },
+  theindex: { name: 'The Index', model: 'The Index', anim: 'wolf', hp: 1050, spd: 3.2, dmg: 44, r: 1.0, xp: 80, gold: [12, 19], named: 1, charger: 1, scale: 1.8, gib: '#5a5460' },
   lectern: { name: 'Open Lectern', model: null, anim: 'prop', hp: 240, spd: 0, dmg: 0, r: .9, xp: 11, gold: [.5, 1.5], spawner: 1 },
-  archivist: { name: 'The Last Archivist', model: 'The Last Archivist', anim: 'wraithlike', hp: 9000, spd: 2.2, dmg: 50, r: 1.5, xp: 420, gold: [55, 80], boss: 1, scale: 1.3, kit: 'archivist', gib: '#d8cca8' },
+  archivist: { name: 'The Last Archivist', model: 'The Last Archivist', anim: 'wraithlike', hp: 7800, spd: 2.2, dmg: 46, r: 1.5, xp: 420, gold: [55, 80], boss: 1, scale: 1.3, kit: 'archivist', gib: '#d8cca8' },
   // Aurmouth
-  debtor: { name: 'Hollow Debtor', model: 'Hollow Debtor', anim: 'person', hp: 70, spd: 3.2, dmg: 22, r: .45, xp: 4, gold: [0, .2], gib: '#5a5a5a' },
+  debtor: { name: 'Hollow Debtor', model: 'Hollow Debtor', anim: 'person', hp: 60, spd: 3.2, dmg: 20, r: .45, xp: 4, gold: [0, .2], gib: '#5a5a5a' },
   coinling: { name: 'Coinling', model: 'Coinling', anim: 'spider', hp: 30, spd: 5.0, dmg: 14, r: .38, xp: 2, gold: [.2, .8], swarm: 1, gib: '#c8a03a' },
-  giltmoth: { name: 'Gilt Moth', model: 'Gilt Moth', anim: 'wasp', hp: 34, spd: 5.0, dmg: 16, r: .4, xp: 3, gold: [0, .2], flyer: 1, diver: 1, gib: '#c8a03a' },
+  giltmoth: { name: 'Gilt Moth', model: 'Gilt Moth', anim: 'wasp', hp: 30, spd: 5.0, dmg: 15, r: .4, xp: 3, gold: [0, .2], flyer: 1, diver: 1, gib: '#c8a03a' },
   misrew: { name: 'Mis-Rewound', model: 'Mis-Rewound', anim: 'person', hp: 110, spd: 3.8, dmg: 28, r: .5, xp: 5, gold: [0, .3], gib: '#8a9a98' },
-  collector: { name: 'Collector', model: 'Collector', anim: 'person', hp: 90, spd: 2.5, dmg: 26, r: .45, xp: 6, gold: [0, .5], ranged: 1, slows: 1, gib: '#1e1a1c' },
+  collector: { name: 'Collector', model: 'Collector', anim: 'person', hp: 80, spd: 2.5, dmg: 24, r: .45, xp: 6, gold: [0, .5], ranged: 1, slows: 1, gib: '#1e1a1c' },
   sealwraith: { name: 'Seal-Wraith', model: 'Seal-Wraith', anim: 'wraithlike', hp: 80, spd: 2.4, dmg: 28, r: .45, xp: 6, gold: [0, .4], ranged: 1, fastbolt: 1, gib: '#8a1c2a' },
   keeper: { name: 'Vault Keeper', model: 'Vault Keeper', anim: 'person', hp: 240, spd: 2.5, dmg: 46, r: .55, xp: 9, gold: [0, .8], scale: 1.15, gib: '#b8c4c0' },
   lgolem: { name: 'Ledger-Golem', model: 'Ledger-Golem', anim: 'golempet', hp: 420, spd: 1.9, dmg: 56, r: .9, xp: 14, gold: [.5, 1.5], scale: .75, gib: '#3a2616' },
-  bailiff: { name: 'The Bailiff', model: 'The Bailiff', anim: 'person', hp: 1700, spd: 2.2, dmg: 40, r: .7, xp: 100, gold: [16, 24], named: 1, caster: 1, summons: 'coinling', scale: 1.35 },
-  auditor: { name: 'The Auditor', model: 'The Auditor', anim: 'golempet', hp: 2300, spd: 2.0, dmg: 66, r: 1.2, xp: 110, gold: [18, 26], named: 1, slammer: 1, scale: 1.1 },
-  firstdebtor: { name: 'First Debtor', model: 'First Debtor', anim: 'person', hp: 1900, spd: 3.2, dmg: 60, r: .9, xp: 100, gold: [16, 24], named: 1, charger: 1, scale: 1.6 },
+  bailiff: { name: 'The Bailiff', model: 'The Bailiff', anim: 'person', hp: 1450, spd: 2.2, dmg: 36, r: .7, xp: 100, gold: [16, 24], named: 1, caster: 1, summons: 'coinling', scale: 1.35 },
+  auditor: { name: 'The Auditor', model: 'The Auditor', anim: 'golempet', hp: 1900, spd: 2.0, dmg: 56, r: 1.2, xp: 110, gold: [18, 26], named: 1, slammer: 1, scale: 1.1 },
+  firstdebtor: { name: 'First Debtor', model: 'First Debtor', anim: 'person', hp: 1600, spd: 3.2, dmg: 50, r: .9, xp: 100, gold: [16, 24], named: 1, charger: 1, scale: 1.6 },
   mark: { name: 'Rewind Mark', model: null, anim: 'prop', hp: 320, spd: 0, dmg: 0, r: .9, xp: 13, gold: [.5, 1.5], spawner: 1 },
   founder: { name: 'The Founder', model: 'The Founder', anim: 'wraithlike', hp: 7000, spd: 0, dmg: 58, r: 1.6, xp: 600, gold: [120, 160], boss: 1, scale: 1.15, kit: 'founder', gib: '#c8a03a' },
   stag: { name: 'The Cinder Stag', model: 'The Hollow Stag', anim: 'wolf', hp: 3200, spd: 3.0, dmg: 30, r: 1.2, xp: 180, gold: [22, 34], boss: 1, scale: 1.8, kit: 'stag' },
@@ -322,6 +322,9 @@ export const REGIONS = {
     ground: { walk: ['#3a3a44', '#40404a'], bog: '#16161c', specks: ['#2a2a32', '#6a5420', '#22222a', '#1e5a50'], water: '#04100e', fog: '#0e1414', veins: 1 },
   },
 };
+// the roads: what has to be finished before a land opens (any one line of the list is enough)
+export const NEEDS = { brannoch: [['duhrmarrow']], glasmuir: [['duhrmarrow']], vhalkenn: [['brannoch'], ['glasmuir']], teskaroth: [['brannoch'], ['glasmuir']], aurmouth: [['vhalkenn', 'teskaroth']] };
+export const ROADS = { duhrmarrow: ['brannoch', 'glasmuir'], brannoch: ['vhalkenn', 'teskaroth'], glasmuir: ['vhalkenn', 'teskaroth'], vhalkenn: ['aurmouth'], teskaroth: ['aurmouth'] };
 export const REGION_ORDER = ['duhrmarrow', 'brannoch', 'glasmuir', 'vhalkenn', 'teskaroth', 'aurmouth'];
 // travel cost: tier 1 of the starter region is free (so a broke wizard can always go)
 export const travelCost = (region, tier) => region === 'aurmouth' ? Math.round(280 + 150 * Math.pow(tier - 1, 1.6)) : region === 'teskaroth' ? Math.round(200 + 115 * Math.pow(tier - 1, 1.6)) : region === 'vhalkenn' ? Math.round(140 + 85 * Math.pow(tier - 1, 1.6)) : region === 'glasmuir' ? Math.round(90 + 60 * Math.pow(tier - 1, 1.6)) : region === 'brannoch' ? Math.round(50 + 40 * Math.pow(tier - 1, 1.6)) : tier <= 1 ? 0 : Math.round(30 * Math.pow(tier - 1, 1.6));
@@ -412,7 +415,7 @@ export const STREAK = [
   { n: 10, name: 'Indispensable', k: 3, rar: 2, extra: 1, say: 'Pay x3. Gear prizes epic or better, and a familiar egg with every contract.' },
 ];
 export const streakTier = n => STREAK.filter(t => n >= t.n).pop();
-export const contractSlots = glvl => glvl >= 2 ? 3 : 2;
+export const contractSlots = glvl => glvl >= 6 ? 4 : glvl >= 2 ? 3 : 2;
 // the prize a posted contract carries, on top of its gold
 export const PRIZES = {
   gear: { name: 'A piece of gear', icon: 'backpack' },
@@ -484,3 +487,95 @@ Object.assign(SPELLS, {
 });
 for (const r in RUNES) MASTERY_UNLOCK[r] = MASTERY_UNLOCK[r] || {};
 REGIONS.vhalkenn.runes = ['storm', 'frost', 'echo']; REGIONS.teskaroth.runes = ['script', 'ink', 'brass']; REGIONS.aurmouth.runes = ['debt', 'gold', 'hour'];
+
+// ====================================================================================================== Build 6
+// ---- the far runes, finished: combinations, upgrades, gear, mastery. Shapes the caster understands (game.js, genAttack and genDefend):
+// chain n: jumps on to n more foes · echo n: cast again n times, fainter · ring: thrown all round · back: turns and comes home · wake: leaves a zone behind it
+// fall: comes down from above, n times · mint: may shake a coin loose · split: breaks in three on the first foe · crush: ends foes already nearly dead
+Object.assign(COMBOS, {
+  thunderchain: { name: 'Chain Lightning', parts: ['arcbolt', 'forked'], type: 'p', icon: 'lightning-branches', rune: 'storm', runes: ['storm'], cd: .75, mana: 8, desc: 'A bolt that jumps from its target to five more.', k: .9, gen: { sp: 26, r: .3, life: .7, stun: .2, streak: 1, chain: 5 } },
+  frozenthunder: { name: 'Frozen Thunder', parts: ['icespear', 'arcbolt'], type: 'p', icon: 'ice-spear', rune: 'frost', runes: ['frost', 'storm'], cd: .8, mana: 8, desc: 'A spear of ice with a storm shut inside it. Runs through six foes, slows them, and arcs off the last.', k: .95, gen: { sp: 21, r: .36, life: .9, pierce: 6, slowT: 2.5, stun: .3, chain: 2, streak: 1 } },
+  hailstorm: { name: 'Hailstorm', parts: ['hail', 'thunderhead'], type: 'p', icon: 'lightning-storm', rune: 'frost', runes: ['frost', 'storm'], cd: 2.2, mana: 10, desc: 'Ice falls where you aim for four seconds and slows everything under it.', k: .7, gen: { kind: 'zone', rad: 3.2, t: 4, mul: 1, slowT: 1.2, strike: 1 } },
+  overture: { name: 'Overture', parts: ['shout', 'refrain'], type: 'p', icon: 'sonic-boom', rune: 'echo', runes: ['echo'], cd: 1.3, mana: 9, desc: 'One wave of sound, and then two more behind it.', k: .72, gen: { sp: 14, r: 1.1, wide: 1, size: 1.1, life: .7, pierce: 99, kb: 4, noProj: 1, echo: 2 } },
+  lament: { name: 'Lament', parts: ['dirge', 'stain'], type: 'p', icon: 'sonic-lightning', rune: 'ink', runes: ['ink', 'echo'], cd: 2.4, mana: 10, desc: 'A black pool that sings. What it takes from those standing in it mends you.', k: .75, gen: { kind: 'zone', rad: 3.4, t: 5, mul: 1, dist: 5, drain: .08 } },
+  illumination: { name: 'Illumination', parts: ['glyphdart', 'cointoss'], type: 'p', icon: 'book-aura', rune: 'script', runes: ['script', 'gold'], cd: .9, mana: 8, desc: 'Five gilded letters, each looking for a reader.', k: .55, gen: { n: 5, gap: .34, sp: 13, home: 9, life: 1.8, size: .2, mint: .06 } },
+  sentencing: { name: 'Sentencing', parts: ['sentence', 'foreclose'], type: 'p', icon: 'thunder-blade', rune: 'debt', runes: ['debt', 'script'], cd: 1.4, mana: 10, desc: 'One line through everything. Whoever is nearly finished, it finishes.', k: .85, gen: { sp: 30, r: .55, life: .65, pierce: 99, streak: 1, drain: .06, bleed: .4, noProj: 1, crush: .15 } },
+  blackice: { name: 'Black Ice', parts: ['glacier', 'blot'], type: 'p', icon: 'ice-bomb', rune: 'ink', runes: ['ink', 'frost'], cd: 1.6, mana: 10, desc: 'A slow dark mass that freezes over everything it rolls past, then bursts.', k: .85, gen: { sp: 8, r: .65, size: .62, life: 1.7, pierce: 99, boom: 3, slowT: 3, bleed: .5, wake: { rad: 1.1, t: 2.5, mul: .22, slowT: 1 } } },
+  sawmill: { name: 'Windsaw', parts: ['cogsaw', 'galeblade'], type: 'p', icon: 'ab-cyclone-strike', rune: 'brass', runes: ['brass', 'wind'], cd: 1.3, mana: 9, desc: 'A saw thrown on the wind. It goes out, turns, and comes back through them.', k: .8, gen: { sp: 13, r: .85, size: .85, life: 1.7, pierce: 99, kb: 2, noProj: 1, back: 1 } },
+  battery: { name: 'Battery', parts: ['mortar', 'meteor'], type: 'p', icon: 'time-bomb', rune: 'brass', runes: ['brass', 'flame'], cd: 1.8, mana: 10, desc: 'Three burning shells, one after another, walked across where you aim.', k: .55, gen: { kind: 'fall', n: 3, rad: 2.2, spread: 2.4, stun: .5, burn: .3 } },
+  compounding: { name: 'Compound Interest', parts: ['interest', 'twice'], type: 'p', icon: 'scales', rune: 'debt', runes: ['debt', 'hour'], cd: .9, mana: 8, desc: 'Two marks that follow their targets. Each one costs more the longer it is owed.', k: .7, gen: { n: 2, gap: .5, sp: 12, home: 8, life: 2, bleed: 2.6, size: .24, echo: 1 } },
+  goldfall: { name: 'Goldfall', parts: ['windfall', 'meteor'], type: 'p', icon: 'burning-meteor', rune: 'gold', runes: ['gold', 'flame'], cd: 2, mana: 10, desc: 'Molten gold comes down in five places. Some of it can be picked up afterwards.', k: .5, gen: { kind: 'fall', n: 5, rad: 1.7, spread: 3, burn: .3, mint: .12 } },
+  sunlance: { name: 'Sunlance', parts: ['gildedlance', 'lance'], type: 'p', icon: 'sun-spear', rune: 'gold', runes: ['gold', 'star'], cd: 1.1, mana: 9, desc: 'A line of gold light as wide as a door.', k: .85, gen: { sp: 30, r: .8, size: .42, life: .6, pierce: 99, streak: 1, kb: 3, stun: .25, noProj: 1 } },
+  zerohour: { name: 'Zero Hour', parts: ['stasis', 'hail'], type: 'p', icon: 'hourglass', rune: 'hour', runes: ['hour', 'frost'], cd: 1.7, mana: 10, desc: 'An orb that bursts and stops the moment around it, then lets it start again, slowly.', k: 1, gen: { sp: 9, r: .5, size: .55, life: 1.4, boom: 3, stun: 1.6, slowT: 3 } },
+  thunderdome: { name: 'Thunderdome', parts: ['staticfield', 'thunderclap'], type: 'd', icon: 'lightning-dome', rune: 'storm', runes: ['storm'], cd: 13, desc: 'A clap that stuns, and five sparks that stay to circle you.', k: .8, gen: { rad: 4.5, stun: 1.5, kb: 5, cyc: 5, t: 8 } },
+  glacialkeep: { name: 'Glacial Keep', parts: ['icearmor', 'bulwark'], type: 'd', icon: 'ice-cube', rune: 'frost', runes: ['frost', 'brass'], cd: 16, desc: 'Take half damage for eight seconds, turn aside three hits, and mend a little.', k: 1, gen: { skin: 8, ward: 3, heal: .1, thorns: 1 } },
+  finale: { name: 'Finale', parts: ['crescendo', 'quake'], type: 'd', icon: 'earth-crack', rune: 'echo', runes: ['echo', 'stone'], cd: 12, desc: 'The last note brings the floor up. Hurls everything back and stuns it.', k: .9, gen: { rad: 6, kb: 9, stun: 1.6 } },
+  inkstep: { name: 'Inkstep', parts: ['blotout', 'guststep'], type: 'd', icon: 'feather', rune: 'ink', runes: ['ink', 'wind'], cd: 5, desc: 'Slip through them. A pool is left where you were, and your attacks are ready when you arrive.', k: 1, gen: { dash: 1, zone: 2.6, t: 4, cool: 1 } },
+  receivership: { name: 'Receivership', parts: ['collection', 'gears'], type: 'd', icon: 'skull-signet', rune: 'debt', runes: ['debt', 'brass'], cd: 14, desc: 'Seven collectors circle you for eight seconds. What they take comes to you.', k: .55, gen: { cyc: 7, t: 8, drain: .1 } },
+  goldenhour: { name: 'Golden Hour', parts: ['goldskin', 'turnback'], type: 'd', icon: 'crown-coin', rune: 'hour', runes: ['hour', 'gold'], cd: 18, desc: 'Your health goes back four seconds, your attacks are ready, and you take half damage for five.', k: 1, gen: { rewind: 1, cool: 1, skin: 5, thorns: 1, heal: .08 } },
+  covenant: { name: 'Covenant', parts: ['wardcircle', 'resonance'], type: 'd', icon: 'shield-echoes', rune: 'script', runes: ['script', 'echo'], cd: 15, desc: 'A written circle that burns whoever stands in it, and turns back the next six hits.', k: 1, gen: { zone: 3.8, t: 7, ward: 6, reflect: 1 } },
+  stoppedclock: { name: 'Stopped Clock', parts: ['stillness', 'bribe'], type: 'd', icon: 'padlock', rune: 'hour', runes: ['hour', 'gold'], cd: 15, desc: 'Everything you can see stops for four seconds.', k: 1, gen: { rad: 8, stun: 4 } },
+});
+// a few of the far runes' own spells use the new shapes too
+SPELLS.arcbolt.gen.chain = 1; SPELLS.arcbolt.desc = 'A fast bolt that jolts what it hits and jumps to one more.'; SPELLS.arcbolt.gen.pierce = 0; SPELLS.arcbolt.gen.r3 = { chain: 2 }; SPELLS.arcbolt.r3 = 'Jumps to two more.';
+SPELLS.refrain.gen.echo = 1; SPELLS.refrain.desc = 'A note that finds its own way to a foe, then the same note again.'; SPELLS.refrain.gen.n = 1; SPELLS.refrain.gen.r3 = { n: 2 }; SPELLS.refrain.r3 = 'Two notes each time.';
+SPELLS.cogsaw.gen.back = 1; SPELLS.cogsaw.desc = 'A slow turning cog that grinds through everything on its way out, and again on its way back.';
+SPELLS.cointoss.gen.mint = .04; SPELLS.cointoss.desc = 'Three coins, thrown hard. Now and then one shakes another loose.';
+SPELLS.mortar.gen = { kind: 'fall', n: 1, dist: 6, rad: 2.4, spread: 0, stun: .6, r3: { rad: 3 }, r5: { stun: 1.4 } };
+SPELLS.stain.gen.slowT = .6; SPELLS.windfall.gen.mint = .02; SPELLS.thunderhead.gen.strike = 1; SPELLS.foreclose.gen.crush = .08; SPELLS.foreclose.desc = 'Everything in a line is called in at once. Whoever has almost nothing left loses that too.';
+for (const [r, u] of Object.entries({
+  storm: { 2: { combo: 'thunderchain' }, 3: { combo: 'hailstorm' }, 4: { combo: 'thunderdome' } }, frost: { 2: { combo: 'frozenthunder' }, 3: { combo: 'glacialkeep' }, 4: { combo: 'blackice' } }, echo: { 2: { combo: 'overture' }, 3: { combo: 'finale' } },
+  script: { 2: { combo: 'illumination' }, 3: { combo: 'covenant' }, 4: { combo: 'sentencing' } }, ink: { 2: { combo: 'lament' }, 3: { combo: 'inkstep' } }, brass: { 2: { combo: 'sawmill' }, 3: { combo: 'battery' } },
+  debt: { 2: { combo: 'compounding' }, 3: { combo: 'receivership' } }, gold: { 2: { combo: 'goldfall' }, 3: { combo: 'sunlance' } }, hour: { 2: { combo: 'zerohour' }, 3: { combo: 'goldenhour' }, 4: { combo: 'stoppedclock' } } })) Object.assign(MASTERY_UNLOCK[r], u);
+Object.assign(UPGRADES, {
+  conductor: { name: 'Conductor', icon: 'lightning-arc', max: 3, need: 'storm', desc: '+25% Storm damage.', rune: 'storm' }, hardfrost: { name: 'Hard Frost', icon: 'snowflake-1', max: 3, need: 'frost', desc: '+25% Frost damage.', rune: 'frost' }, harmony: { name: 'Harmony', icon: 'sonic-shout', max: 3, need: 'echo', desc: '+25% Echo damage.', rune: 'echo' },
+  fineprint: { name: 'Fine Print', icon: 'rune-stone', max: 3, need: 'script', desc: '+25% Script damage.', rune: 'script' }, deepblack: { name: 'Deep Black', icon: 'quill-ink', max: 3, need: 'ink', desc: '+25% Ink damage.', rune: 'ink' }, tolerance: { name: 'Close Tolerance', icon: 'cog', max: 3, need: 'brass', desc: '+25% Brass damage.', rune: 'brass' },
+  leverage: { name: 'Leverage', icon: 'scales', max: 3, need: 'debt', desc: '+25% Debt damage.', rune: 'debt' }, gilding: { name: 'Gilding', icon: 'crown-coin', max: 3, need: 'gold', desc: '+25% Gold damage.', rune: 'gold' }, longhours: { name: 'Long Hours', icon: 'hourglass', max: 3, need: 'hour', desc: '+25% Hour damage.', rune: 'hour' },
+  linger: { name: 'Lingering', icon: 'magic-portal', max: 2, desc: 'What you leave on the ground lasts half again as long.' }, wildfire: { name: 'Deep Wounds', icon: 'bleeding-wound', max: 2, desc: 'Burning and bleeding hurt 40% more.' }, cold: { name: 'Cold Reading', icon: 'ice-bolt', max: 1, need: 'frost', desc: 'Slowed foes take 20% more damage.' },
+});
+// gear can carry any rune you know; the three you start with find their way onto things most
+const FARSTAT = { storm: 'Storm', frost: 'Frost', echo: 'Echo', script: 'Script', ink: 'Ink', brass: 'Brass', debt: 'Debt', gold2: 'Gold', hour: 'Hour' };
+for (const k in FARSTAT) AFFIX[k] = ['% ' + FARSTAT[k] + ' damage', 12, 24, null];
+export const AFFIX_RUNE = { fire: 'flame', wind: 'wind', stone: 'stone', blood: 'blood', star: 'star', storm: 'storm', frost: 'frost', echo: 'echo', script: 'script', ink: 'ink', brass: 'brass', debt: 'debt', gold2: 'gold', hour: 'hour' };
+AFFIX.lucky = [' more choice at each level', 1, 1, ['amulet']]; RARE_AFFIX.lucky = 1;
+UNIQUES.push(
+  { id: 'stormneedle', slot: 'weapon', name: 'Stormneedle', from: 'vhalkenn', fx: 'Your bolts jump to one more foe.' },
+  { id: 'finalclause', slot: 'weapon', name: 'The Final Clause', from: 'teskaroth', fx: 'Foes left with less than a tenth of their health die at once. Not the great ones.' },
+  { id: 'prismwand', slot: 'weapon', name: 'Prism of Glasmuir', from: 'glasmuir', fx: 'Projectiles break in three on the first foe they strike.' },
+  { id: 'echochamber', slot: 'offhand', name: 'Echo Chamber', from: 'vhalkenn', fx: 'Every fifth attack is cast twice.' },
+  { id: 'inkwell', slot: 'offhand', name: 'Bottomless Inkwell', from: 'teskaroth', fx: 'What you leave on the ground lasts twice as long.' },
+  { id: 'lastpage', slot: 'offhand', name: 'The Last Page', from: 'teskaroth', fx: 'Rune tablets turn up twice as often, and one more spell is offered when a level is gained.' },
+  { id: 'winterheart', slot: 'amulet', name: "Winter's Heart", from: 'vhalkenn', fx: 'Slowed foes take 30% more damage.' },
+  { id: 'clockheart', slot: 'amulet', name: 'Clockheart', from: 'aurmouth', fx: 'Attacks quicken the longer you keep casting, up to 35%.' },
+  { id: 'ninthbell', slot: 'amulet', name: 'The Ninth Bell', from: 'vhalkenn', fx: 'When you fall below a third of your health, everything near you is stunned for 3 seconds. Once a minute.' },
+  { id: 'midas', slot: 'ring1', name: 'The Gilded Hand', from: 'aurmouth', fx: 'Each 50 gold in your purse adds 5% damage, up to 40%.' },
+  { id: 'compound', slot: 'ring1', name: 'Compound Band', from: 'aurmouth', fx: 'Burning and bleeding last twice as long.' },
+  { id: 'tithe', slot: 'ring1', name: 'Ring of the Tithe', from: 'aurmouth', fx: 'Gold you pick up mends you.' },
+  { id: 'secondhour', slot: 'robe', name: 'Robe of the Second Hour', from: 'aurmouth', fx: 'Once a floor, a blow that would kill you is taken back, and leaves you at a third of your health.' },
+  { id: 'mirrorcoat', slot: 'robe', name: 'Mirrorcoat', from: 'glasmuir', fx: 'One bolt in three that would hit you flies back instead.' },
+  { id: 'stormstep', slot: 'shoes', name: 'Stormstep Boots', from: 'vhalkenn', fx: 'Lightning strikes the place you dash from.' },
+  { id: 'trackless', slot: 'shoes', name: 'Trackless Slippers', from: 'glasmuir', fx: 'Burning ground and slowing curses do half as much to you.' },
+);
+Object.assign(SETS, {
+  glassbound: { name: 'Glassbound', slots: ['weapon', 'amulet', 'shoes'], from: 'glasmuir', two: 'projectiles pass through one more foe', three: 'each foe a projectile passes through makes it hit 20% harder', pre: 'Glassbound' },
+  stormchoir: { name: 'Vestments of the Choir', slots: ['robe', 'offhand', 'ring1'], from: 'vhalkenn', two: '+20% Storm, Frost and Echo damage', three: 'every fourth attack calls lightning down on the nearest foe', pre: 'Choir' },
+  firstwright: { name: 'The First Wright', slots: ['weapon', 'offhand', 'robe'], from: 'teskaroth', two: '+20% Script, Ink and Brass damage', three: 'a defensive spell readies your attacks and quickens them by a quarter for 4 seconds', pre: 'First Wright' },
+  ledgerbound: { name: 'Ledgerbound', slots: ['ring1', 'amulet', 'shoes'], from: 'aurmouth', two: '+20% Debt, Gold and Hour damage', three: 'the guild takes 5 in the hundred less of what you carry home', pre: 'Ledgerbound' },
+});
+for (const k of ['barrowmoor', 'cinderborn']) SETS[k].from = k === 'barrowmoor' ? 'duhrmarrow' : 'brannoch';
+Object.assign(FAMILIARS, {
+  crow: { name: 'Storm Crow', desc: 'Dives on the foe with the least left, and dives hard.', col: '#8ad0ff', from: 'vhalkenn' },
+  cat: { name: 'Ink Cat', desc: 'Pounces on what comes close, and leaves it bleeding.', col: '#8a6aff', from: 'teskaroth' },
+  tome: { name: 'Open Tome', desc: 'Throws pages that find their own way.', col: '#f0d8a0', from: 'teskaroth' },
+  mimic: { name: 'Coinling', desc: 'Bites. Foes it finishes drop another coin.', col: '#ffd24a', from: 'aurmouth' },
+});
+FAMILIARS.sprite.from = 'brannoch'; FAMILIARS.pebble.from = 'glasmuir'; FAMILIARS.storm.from = 'vhalkenn'; FAMILIARS.wisp.from = 'duhrmarrow'; FAMILIARS.sapling.from = 'duhrmarrow'; FAMILIARS.tide.from = 'duhrmarrow';
+// more to find out. As before, each happens once, and nobody tells you beforehand
+Object.assign(DISCOVERIES, {
+  linger: { say: 'The rewind recorded a floor that would not stop burning. Lingering can now be offered.', up: 'linger' }, wildfire: { say: 'The guild has studied what your bleeding dead looked like. Deep Wounds can now be offered.', up: 'wildfire' },
+  magmashard: { say: 'You have broken enough of Brannoch to learn what stone does in a fire. Magma Shard can now be formed.', combo: 'magmashard' }, sandstorm: { say: 'Glasmuir has shown you what wind does with stone. Sandstorm can now be formed.', combo: 'sandstorm' }, hailstorm: { say: 'You stood under Vhalkenn\'s lightning and lived. The guild has written down how. Hailstorm can now be formed.', combo: 'hailstorm' },
+  covenant: { say: 'The wards of Teskaroth were a contract, not a trap. Covenant can now be formed.', combo: 'covenant' }, goldenhour: { say: 'You were killed by the Founder\'s own hour. Now you know how long it is. Golden Hour can now be formed.', combo: 'goldenhour' },
+});
+UPGRADES.linger.locked = 1; UPGRADES.wildfire.locked = 1;
+// guild levels go on past the fourth
+GUILD_LEVELS.push(2200, 3400, 5000); Object.assign(GUILD_UNLOCK, { 5: { offers: 1, say: 'The guild knows enough now to put a fourth choice in front of you when you gain a level.' }, 6: { slots: 1, say: 'The guild trusts you with a fourth contract at a time.' }, 7: { pots: 1, say: 'The Apothecary has sewn a fourth loop on your belt.' }, 8: { tithe: 1, say: 'The guild has nothing left to teach you. It takes 5 in the hundred less when you die, and calls it an honour.' } });
