@@ -9,7 +9,7 @@ window.GAMES = [
   {
     title: "Time and Mortar",
     folder: "mortar",
-    version: "Build 1.0",
+    version: "Build 1.1",
     updated: "December 2026",
     kind: "City builder through the ages",
     blurb: "Every age of history is a city of its own, with its own land, buildings and rules. The Cave Age is ready to play: keep the fire going, follow the herds, make tools and clothes, choose customs and chiefs, trade with other bands, and raise a great work before you settle for good. Playing well earns Keystones, which draw new places, buildings and people. The other ages come one at a time.",
