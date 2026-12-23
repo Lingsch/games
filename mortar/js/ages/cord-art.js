@@ -99,7 +99,7 @@ const VARY = [{}, { [OC]: '#7f9fb8', [EA]: '#d3ae7e', [EA2]: '#bd9562', ...roof(
 export const LOOKS = {
   indigo: walls('#e6ecf0', '#3f6fa8', '#cfdbe4'), roseplaster: walls('#e9bfa8', '#a8483a', '#d9a890'), cordred: { ...walls('#f2e6d2', '#a5302a'), ...roof('#9f3a2c') }, sandwash: walls('#e9cf9a', '#b58a4a', '#d6b87e'), myrtle: { ...walls('#e6ecd6', '#5f8a4c', '#ccd8b4'), ...roof('#8f9a52') }, tiledwalls: { ...walls('#a9d3d0', '#2f7f8f', '#7fb8b6'), ...roof('#3f8a7a') }, starhouse: { ...walls('#4f5f9a', '#e0ae38', '#3f4c80'), ...roof('#d9b04a') }, palacewhite: { ...walls('#fbf8f0', '#e0ae38', '#efe6d0'), ...roof('#3f7f6a') }
 };
-const PEOPLE = ['#8a6242', '#2f8a6a', '#c9583a', '#3f6fa8'];
+const PEOPLE = ['#8a6242', '#2f8a6a', '#c08a1e', '#3f6fa8'];
 // fields and workshops that look the same as in Rome, in this age's clay and lime
 const RT = '#b95a3b', FROM = { [RT]: TR, [tone(RT, .90)]: tone(TR, .90), [tone(RT, .82)]: tone(TR, .82), '#ecdcc0': W, '#d8a564': OC }, OLD = new Set(['field', 'vines', 'fold', 'wood', 'brick', 'pot', 'smith', 'site', 'ruin', 'quarry', 'bridge']);
 const DRY = { [WA]: '#b09a70', [WA2]: '#b8a47a', '#cfe8ec': '#c9b48a' };
