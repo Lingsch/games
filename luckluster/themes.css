@@ -268,3 +268,13 @@ body.ui-c #where{color:#f1e3c4;text-shadow:0 0 3px #000,0 0 6px #000,0 1px 2px #
 .rgs-hint{bottom:auto!important;top:calc(var(--st) + 72px)!important}.rgs-hint button{border:0!important;background:none!important;clip-path:none!important}
 /* held upright, the name of the land goes top left, where nothing else is; messages run below the map */
 @media (max-aspect-ratio:1/1){body.ui-c #where{left:calc(var(--sl) + 4px)!important;right:auto!important;top:calc(var(--st) + 4px)!important;letter-spacing:.16em}body:not(.menu) #toasts{top:calc(var(--st) + 160px)}}
+/* held upright, a boss's name and health stand left of the map */
+@media (max-aspect-ratio:1/1){body.ui-c #bossBar{left:calc(var(--sl) + 2px)!important;transform:none!important;width:calc(100% - var(--sl) - var(--sr) - 116px)!important;letter-spacing:.14em;top:calc(var(--st) + 44px)!important}}
+/* a phone held sideways is short: your name goes top left over the picture, and the card takes the whole height */
+@media (max-height:500px) and (min-aspect-ratio:1/1){
+  #tTop{margin:0!important;right:auto!important;width:min(560px,calc(100% - 440px - var(--sl) - var(--sr) - 10px))}
+  #tPanel{top:var(--st)!important}
+  #tPanel .hd{padding:7px 12px 5px}#tPanel .hd h2{font-size:18px}#tPanel .hd .factor{display:none}#tPanel .hd .fc{width:36px;height:36px}
+  #tPanel .ft{padding:5px 10px;gap:6px;flex-wrap:nowrap}#tPanel .ft button{padding:0 10px!important;letter-spacing:.06em!important;font-size:12.5px!important;white-space:nowrap}
+  #tPanel .bd{padding:8px 12px}#tPanel .hd .tabs{padding:2px 0 0!important}
+}

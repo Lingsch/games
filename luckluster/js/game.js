@@ -188,7 +188,7 @@ function dmgOf(id) { const sp = SPELLS[id] || COMBOS[id], st = G.st, P = G.P;
   return (sp.dmg || 0) * rankMult(rankOf(id)) * runeMult(st, sp.rune) * extra; }
 function hit(e, d, rune, o = {}) {
   if (e.dead || e.rise > 0 || e.hidden) return; if (!e.aggro) wake(e); if (e.aff === 'shielded') d *= .6; if (e.boss && e.guard) d *= .5; const st0 = G.st; if (e.slowT > 0 && st0.cold) d *= 1 + st0.cold;
-  e.hp -= d; e.fl = .12; S.run.dmgBy[rune] = (S.run.dmgBy[rune] || 0) + d;
+  e.hp -= d; e.fl = Math.max(e.fl, .12 * Math.min(1, .3 + d / e.max * 3)); S.run.dmgBy[rune] = (S.run.dmgBy[rune] || 0) + d;
   // a floating number, merged with this foe's last one if it is still fresh
   if (d >= .5) { const n = e.num; if (n && n.t < .18) n.v += d; else { e.num = { x: e.x, z: e.z, y: e.tall + .25 + (e.y > 0 ? e.y : 0), v: d, t: 0, col: RUNES[rune] ? RUNES[rune].glow : '#fff', dx: (R0() - .5) * .6 }; G.nums.push(e.num); } }
   if (!o.quiet) { sfx('hit', rune); VFX.impact(e.x, (e.y > 0 ? e.y : 0) + Math.min(1.5, e.tall * .5), e.z, rune, d > 30 ? 1 : 0); }
