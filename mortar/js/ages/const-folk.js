@@ -33,7 +33,7 @@ export const PLANTS = {
   luo: () => setOf({ p0: () => cypressT(.84), p1: () => bamboo() }, { l0: () => oak('#86a656', 1), l1: () => willow(), l2: () => peach() }, { berry: () => scrub('#7f9a52', '#e06a8a'), flint: () => scrub('#9aa85c'), reeds: () => reedsOf('#8fa858'), stone: () => rocks('#b3ada2'), tuft: () => scrub('#9fae5c') }, 1)
 };
 // a small scene that stands for a place
-export const SCENE = { bosporus: ['horse', '#9fac62', 'sophia'], adriatic: ['mule', '#9fb060', 'deep'], tigris: ['mule', '#b3ae62', 'palace'], luo: ['ox', '#a3ae66', 'sophia'] };
+export const SCENE = { bosporus: ['horse', '#9fac62', 'sophia'], adriatic: ['mule', '#9fb060', 'deep'], tigris: ['mule', '#b3ae62', 'seapal'], luo: ['ox', '#a3ae66', 'sophia'] };
 // ---- the gifted people
 const PEOPLE = {
   theokles: { s: '#c08a62', h: '#3a2a1e', st: 'short', be: 1, dress: 'tunic', c: '#c98a4a', f: '#f0dcb4', p: 'loaves', big: 1 }, marina: { s: '#a87148', h: '#2f221a', st: 'bun', w: 1, dress: 'wrap', c: '#4f86a8', f: '#dfe8e6', hat: 'band', hc: '#c9584a', p: 'net' }, damas: { s: '#8a5a3a', h: '#1c1410', st: 'short', be: 2, dress: 'tunic', c: '#a5603f', f: '#d9b088', p: 'brick', big: 1 }, pelagia: { s: '#c89468', h: '#8a5a34', st: 'wave', w: 1, dress: 'stola', c: '#e3cf9a', f: '#c9962e', p: 'candle' }, zeno: { s: '#b57f56', h: '#c9c2b4', st: 'short', be: 1, old: 1, dress: 'tunic', c: '#6f8a4a', f: '#d9d29a', hat: 'felt', hc: '#d9c48a', p: 'cabbage' },
