@@ -9,11 +9,11 @@ window.GAMES = [
   {
     title: "Time and Mortar",
     folder: "mortar",
-    version: "Build 5.0",
+    version: "Build 6.0",
     updated: "December 2026",
     kind: "City builder through the ages",
-    blurb: "Every age of history is a city of its own, with its own land, buildings and rules. Five ages are ready. In the Cave Age you keep the fire going, follow the herds, make tools and clothes, and raise a great work before you settle for good. In Sumer you dig canals, fight the salt in the fields, pay for kings and gods, and watch the city climb on its own ruins. In Rome you bring spring water down from the hills over stone arches, feed the city by ship, and keep the crowd happy with bread and races. In Constantinople two crowds of racing fans can bring down the whole city, silkworms come home in a walking stick, and the gold coin has to stay gold. In Moorish Spain water wheels feed the gardens, three faiths share one city, and a book is worth a journey to Baghdad. Playing well earns Keystones, which draw new ages, places, buildings and people. The other ages come one at a time.",
-    facts: ["5 ages, 17 lands", "189 buildings, 20 great works", "12 sliders, easy to extreme"],
+    blurb: "Every age of history is a city of its own, with its own land, buildings and rules. Six ages are ready. In the Cave Age you keep the fire going, follow the herds, make tools and clothes, and raise a great work before you settle for good. In Sumer you dig canals, fight the salt in the fields, pay for kings and gods, and watch the city climb on its own ruins. In Rome you bring spring water down from the hills over stone arches, feed the city by ship, and keep the crowd happy with bread and races. In Constantinople two crowds of racing fans can bring down the whole city, silkworms come home in a walking stick, and the gold coin has to stay gold. In Moorish Spain water wheels feed the gardens, three faiths share one city, and a book is worth a journey to Baghdad. In Elizabethan London you build a playhouse outside the wall and choose what it plays, send ships out that come back with silver or never, and look for the plot behind the letters. Playing well earns Keystones, which draw new ages, places, buildings and people. The other ages come one at a time.",
+    facts: ["6 ages, 18 lands", "236 buildings, 24 great works", "12 sliders, easy to extreme"],
     accent: "#d9a24a"
   },
   {

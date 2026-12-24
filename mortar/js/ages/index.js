@@ -1,9 +1,9 @@
 // The ages. What a page needs to talk about an age is always here: its names, places, costs and texts.
 // The heavy parts (rules, models, screens, jobs, music) are fetched when somebody plays or looks at that age, and the rest follow quietly in the background.
 import { CAVES } from './caves.js'; import { SUMER } from './sumer.js'; import { ROME } from './rome.js'; import { CONST } from './const.js'; import { CORD } from './cord.js'; import { ELIZ } from './eliz.js'; import { MILLS } from './mills.js'; import { VICT } from './vict.js';
-export const BUILT = { caves: CAVES, sumer: SUMER, rome: ROME, const: CONST, cordoba: CORD };
+export const BUILT = { caves: CAVES, sumer: SUMER, rome: ROME, const: CONST, cordoba: CORD, eliz: ELIZ };
 // an age that is still being made can only be reached with ?dev in the address
-if (location.search.includes('dev')) { BUILT.eliz = ELIZ; BUILT.mills = MILLS; BUILT.vict = VICT; }
+if (location.search.includes('dev')) { BUILT.mills = MILLS; BUILT.vict = VICT; }
 const PARTS = {
   caves: () => [import('./caves-art.js')],
   sumer: () => [import('./sumer-art.js'), import('./sumer-view.js'), import('./sumer-ui.js'), import('./sumer-jobs.js'), import('./sumer-music.js'), import('./sumer-game.js')],
