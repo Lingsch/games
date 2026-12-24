@@ -1,3 +1,4 @@
+import { farmPortrait } from '../art/farm-portraits.js';
 import { MARKS } from '../core/marks.js';
 // Things that open over the game: the big card view, panels, questions, short notices.
 import { h, tap, rich, sfx, set, num, zoom } from './core.js';
@@ -52,7 +53,7 @@ export function overlay(cls, build, o = {}) {
   });
 }
 export const btn = (label, fn, cls = '') => h('button.btn' + (cls ? '.' + cls.replace(/ /g, '.') : ''), { tap: e => { sfx('click'); fn(e); } }, label);
-export function bigPortrait(id, w = 170, mood = {}) { const c = h('canvas.bigface'), D = Math.min(3, DPR * zoom); c.width = w * D; c.height = w * 1.16 * D; c.style.width = w + 'px'; c.style.height = w * 1.16 + 'px'; portrait(c.getContext('2d'), c.width, c.height, id, mood, { lw: 1.7 }); return c; }
+export function bigPortrait(id, w = 170, mood = {}, game) { const c = h('canvas.bigface'), D = Math.min(3, DPR * zoom); c.width = w * D; c.height = w * 1.16 * D; c.style.width = w + 'px'; c.style.height = w * 1.16 + 'px'; (game === 'lie' ? farmPortrait : portrait)(c.getContext('2d'), c.width, c.height, id, mood, { lw: 1.7 }); return c; }
 export const TELL = { pause: 'Takes a moment longer', rush: 'Hurries', eyes: 'Looks away', touch: 'Touches the face', tap: 'Drums the fingers', smile: 'Smiles', talk: 'Talks more', stiff: 'Goes still' };
 
 // One card, big, with its words. Blow up from anywhere in the game.
@@ -60,17 +61,17 @@ export function detail(o) {
   const { game, run, kind } = o; let id = o.id, i = o.i; const J = kind === 'joker' && i != null ? run.s.jokers[i] : null; if (J) id = J.id;
   return overlay('detail', close => {
     const w = Math.min(220, innerWidth * .52, innerHeight * .4); let pic, name, text, tag = '', extra = [];
-    if (kind === 'rival') { const g = game.gatekeepers[id], r = g || game.rivals[id]; pic = o.plain ? bigPortrait('shades', w) : bigPortrait(id, w); name = o.plain ? 'A stranger' : r.name; tag = g ? r.title : r.trade; text = g ? run?.text('gatekeeper', id) || game.text('gatekeeper', id) : o.plain ? 'Says nothing about themselves.' : r.habit; if (!g && !o.plain && r.tell) extra.push(h('p.sub', 'Tell: ', h('b.k-b', TELL[r.tell] || r.tell))); }
-    else if (kind === 'card') { pic = picture('face', o.card, w); name = o.name || cardName(o.card); text = cardText(game, o.card); if (o.card.mark || o.card.up || o.card.seal) tag = [MARKS[o.card.mark]?.name, o.card.up && game.materials?.[o.card.up]?.name, o.card.seal && game.cartouches?.[o.card.seal]?.name].filter(Boolean).join(', '); }
+    if (kind === 'rival') { const g = game.gatekeepers[id], r = g || game.rivals[id]; pic = bigPortrait(o.plain ? 'shades' : id, w, {}, game.id); name = o.plain ? 'A stranger' : r.name; tag = g ? r.title : r.trade; text = g ? run?.text('gatekeeper', id) || game.text('gatekeeper', id) : o.plain ? 'Says nothing about themselves.' : r.habit; if (!g && !o.plain && r.tell) extra.push(h('p.sub', 'Tell: ', h('b.k-b', TELL[r.tell] || r.tell))); }
+    else if (kind === 'card') { pic = picture('face', { ...o.card, game: game.id }, w); name = o.name || cardName(o.card, game.id); text = cardText(game, o.card); if (o.card.mark || o.card.up || o.card.seal) tag = [MARKS[o.card.mark]?.name, o.card.up && game.materials?.[o.card.up]?.name, o.card.seal && game.cartouches?.[o.card.seal]?.name].filter(Boolean).join(', '); }
     else { const def = { joker: game.jokers, god: game.gods, spell: game.spells, curse: game.curses, amulet: game.amulets, jar: game.jars, mark: MARKS, combo: game.combos }[kind]?.[id] || {}; pic = goodPicture(game, { kind, id }, w); name = def.name || id; text = run ? run.text(kind, id, J ? i : undefined) : game.text(kind, id); tag = kind === 'joker' ? (RAR[def.rarity || def.r] || '') + ' joker' : { god: 'God card', spell: 'Spell', curse: 'Curse', amulet: 'Amulet', jar: 'Sealed', mark: game.id === 'slap' ? 'Hieroglyph' : 'Emoji', combo: 'New combo' }[kind] || ''; const f = (J || o).finish; if (f) extra.push(h('p.sub', h('b.fin-' + f, game.finishes?.[f]?.name || f), ': ', rich(game.text('finish', f)))); if (J && run.s.jokers.length > 1 && o.actions) extra.push(h('p.sub', 'Jokers count from left to right.')); if (def.use) extra.push(h('p.sub', def.use === 1 ? 'Tap it at the table to use it, once a round.' : `Tap it at the table to use it, ${def.use === 2 ? 'twice' : def.use + ' times'} a round.`)); if (o.lore || def.line) extra.push(h('p.sub.line', def.line)); }
     const wrap = h('div.bigpic', { style: { width: w + 'px' } }, pic); const f = (J || o).finish; if (f) wrap.append(h('i.fin.' + f)); const acts = [];
-    if (o.guide) acts.push(btn('Rule explained', o.guide, 'a'));
+    if (o.guide) acts.push(btn(kind === 'card' ? 'Material guide' : 'Rule explained', o.guide, 'a'));
     if (o.use) acts.push(btn('Use', () => { close(); o.use(); }, 'gold')); for (const a of o.actions || []) acts.push(btn(a.label, () => { close(); a.fn(); }, a.cls || '')); acts.push(btn('Close', () => close(), 'quiet'));
     return h('div.sheet.card', h('h2', name), h('div.cardbody', wrap, h('div.words', tag ? h('div.tagline.r-' + (kind === 'card' ? 'c' : (tag[0] || 'c').toLowerCase()), tag) : null, h('p', rich(text)), ...extra, h('div.acts', ...acts))));
   });
 }
 const RN = ['Joker', 'Ace', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Jack', 'Queen', 'King'], SN = { S: 'Spades', H: 'Hearts', D: 'Diamonds', C: 'Clubs' };
-export const cardName = c => c.up === 'basalt' ? 'Basalt block' : c.rank ? `${RN[c.rank]} of ${SN[c.suit]}` : 'Joker';
+export const cardName = (c, game) => c.up === 'basalt' ? (game === 'lie' ? 'Fieldstone' : 'Basalt block') : c.rank ? `${RN[c.rank]} of ${SN[c.suit]}` : 'Joker';
 export const RANKWORD = RN;
 export const cardText = (game, c) => [c.up && game.text('material', c.up), c.seal && game.text('cartouche', c.seal), MARKS[c.mark]?.text].filter(Boolean).join('. ') || `{+${c.rank === 1 ? 11 : c.rank > 10 ? 10 : c.rank} chips} when it scores`;
 export function ask(title, text, yes = 'Yes', no = 'No') { return overlay('ask', close => h('div.sheet', h('h2', title), h('p', rich(text)), h('div.acts', btn(yes, () => close(true), 'red'), btn(no, () => close(false), 'quiet')))); }

@@ -25,6 +25,21 @@ await wait(100); await shot('scrolled');
 await tap('.settings .btn.red'); await checkX('.ask'); await checkX('.settings');
 await p.reload(); await p.waitForFunction(()=>document.body.classList.contains('ready')); await wait(410);
 await tap('.nav:has-text("Guide")'); await shot('guide');
+for (const [mode, name, spell] of [['Slap', 'Sky Iron', 'Spell of Sky Iron'], ['Lie', 'Horseshoe', 'Lucky Horseshoe']]) {
+  await tap('.gmodes button:has-text("' + mode + '")');
+  await tap('.gtabs button:has-text("Materials")'); await shot(mode + '-materials');
+  expect(await p.locator('.gtabs').evaluate(e=>e.scrollWidth<=e.clientWidth+1), 'tab widths');
+  expect(await p.locator('[data-topic^="material-"]').count()===8,'eight materials');
+  await tap('[data-topic=material-iron]'); await shot(mode + '-iron');
+  expect(await p.locator('.gtopic h2').innerText()===name, 'localized name');
+  expect((await p.locator('.matdetail').innerText()).includes(spell), 'matching material spell');
+  expect(await p.locator('.matcompare canvas').count()===2, 'before and after');
+  await tap('.gback'); await tap('[data-topic=seals]');
+  expect(await p.locator('.markrow').count()===4,'four seals');
+  await tap('.gback'); await p.locator('.guide input').fill(name);
+  await tap('[data-topic=material-iron]'); await tap('.gback');
+}
+await tap('.gmodes button:has-text("Slap")');
 await tap('.gtabs button:has-text("Combos")'); await shot('combos');
 expect(await p.locator('.gentry').count() === 17,'17 slap patterns');
 await tap('[data-topic=sandwich]'); await shot('sandwich'); await tap('.gback');

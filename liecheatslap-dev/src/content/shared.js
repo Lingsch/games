@@ -175,13 +175,13 @@ export const RIVALS = [
   R('djehuti', 'Djehuti', 'physician', 5, 'pause', 'Takes your pulse while you play.', { speed: 0.88, loves: ['ten', 'fifteen', 'mirror'], slow: [], sloppy: 0.01, fake: 0.06 }, { honest: 0.65, bold: 0.35, wary: 65, shows: 0.64, slips: 0.08, nerve: 0.9 }),
 ];
 
-// Boards and backs are the only things both games share. Goals count progress from either game.
+// Slap art and goals. Lie has its own artwork, goals and selections.
 export const BOARDS = [
   { id: 'limestone', name: 'Limestone', start: true },
   { id: 'reed', name: 'Reed Mat', start: true },
   { id: 'ochre', name: 'Red Ochre', goal: 'Win 10 rounds' },
   { id: 'lapis', name: 'Lapis', goal: 'Win a run of Slap' },
-  { id: 'malachite', name: 'Malachite', goal: 'Win a run of Lie' },
+  { id: 'malachite', name: 'Malachite', goal: 'Slap 40 Sandwiches' },
   { id: 'papyrus', name: 'Papyrus', goal: 'Find 40 jokers' },
   { id: 'river', name: 'Night River', goal: 'Reach gate 5' },
   { id: 'granite', name: 'Black Granite', goal: 'Win a run on Granite or harder' },
@@ -211,7 +211,7 @@ export const BACKS = [
   { id: 'djed', name: 'Djed', goal: 'Win a run on Granite or harder' },
   { id: 'crocodile', name: 'Crocodile', goal: 'Win a run on Bronze or harder' },
   { id: 'ibis', name: 'Ibis', goal: 'Find 80 jokers' },
-  { id: 'boat', name: 'Sun Boat', goal: 'Win a run of each game' },
+  { id: 'boat', name: 'Sun Boat', goal: 'Win with 2 different decks' },
   { id: 'flames', name: 'Flames', goal: 'Score 100,000 at once' },
   { id: 'lioness', name: 'Lioness', goal: 'Win a run on Lead or harder' },
   { id: 'serpent', name: 'Serpent', goal: 'Win a run on Gold or harder' },

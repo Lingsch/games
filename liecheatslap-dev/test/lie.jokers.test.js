@@ -67,7 +67,7 @@ it('loud_relative', () => {
   const o = { jokers: ['loud_relative'], due: 7, wary: true, others: ['2S 3S 4S 5S 7C', '4H 5H'] }, t = sit(o); say(t, '9H KS 2C'); assert.equal(t.callChance(t.rivals[0], t.s.play, 1), 0); assert.ok(t.callChance(t.rivals[1], t.s.play, 1) > 0);
   for (let seed = 1; seed < 60; seed++) { const g = sit({ ...o, seed, heart: 7, before: x => { x.s.told.lies = 9; } }); say(g, '9H'); assert.equal(g.s.play.caller.seat, 2, 'even a lie too many'); }
   const one = sit({ ...o, others: ['2S 3S 4S'] }); say(one, '9H KS 2C'); assert.ok(one.callChance(one.rivals[0], one.s.play, 1) > 0, 'with one rival there is nobody to compare');
-  assert.equal(LIE.jokerFits(lieRun(), 'loud_relative'), false); assert.equal(LIE.jokerFits(lieRun({ heart: 3 }), 'loud_relative'), true);
+  assert.equal(LIE.jokerFits(lieRun(), 'loud_relative'), true); assert.equal(LIE.jokerFits(lieRun({ heart: 3 }), 'loud_relative'), true);
 });
 
 // --- knowing things
@@ -138,7 +138,7 @@ it('sore_loser', () => {
 });
 test('joker crowd_pleaser', () => { gives('crowd_pleaser', {}, { mult: 4 }); gives('crowd_pleaser', { others: ['2S 3S', '4S 5S', '6S 8S'] }, { mult: 12 }); gives('crowd_pleaser', { others: ['2S 3S', '4S 5S', '6S 8S'], before: t => { t.rivals[0].out = true; } }, { mult: 8 }); });
 it('street_argument', () => { const r = reckon({ jokers: ['street_argument'], how: 'other' }); assert.equal(own(r.t), 6); assert.equal(own(reckon({ jokers: ['street_argument'], how: 'bait' }).t), 0); gives('street_argument', { state: { street_argument: { n: 18 } } }, { chips: 18 }); });
-it('false_friend', () => { const o = { how: 'other', pile: '3H 4H' }; assert.equal(reckon(o).e, undefined); const r = reckon({ ...o, jokers: ['false_friend'] }); assert.equal(r.e.how, 'other'); assert.deepEqual(r.reads, ['catch']); assert.equal(r.cards.length, 3); assert.equal(r.t.s.score, r.total); assert.equal(reckon({ jokers: ['false_friend'], how: 'other', theirs: '2S', due: 2 }).e, undefined, 'no lie, no pile'); assert.equal(LIE.jokerFits(lieRun(), 'false_friend'), false); });
+it('false_friend', () => { const o = { how: 'other', pile: '3H 4H' }; assert.equal(reckon(o).e, undefined); const r = reckon({ ...o, jokers: ['false_friend'] }); assert.equal(r.e.how, 'other'); assert.deepEqual(r.reads, ['catch']); assert.equal(r.cards.length, 3); assert.equal(r.t.s.score, r.total); assert.equal(reckon({ jokers: ['false_friend'], how: 'other', theirs: '2S', due: 2 }).e, undefined, 'no lie, no pile'); assert.equal(LIE.jokerFits(lieRun(), 'false_friend'), true); });
 
 test('what you play', () => {
   gives('small_talk', { play: '7S 2C' }, { mult: 3 }); gives('small_talk', { hand: 'AS 5H 6H 7S', play: 'AS 5H 6H' }, { mult: 6 }); gives('small_talk', { how: 'bait', pile: '2S 3S 9S' }, { mult: 6 });

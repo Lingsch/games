@@ -23,7 +23,7 @@ test('Lie: later bets rise even after the Weigher and a change in the number of 
   }
 });
 
-test('Lie: Feather still gives time to think, but limits how long a player can grind points', () => {
+test('Lie: Chick still gives time to think, but limits how long a player can grind points', () => {
   const r = start(), t = r.sit();
   assert.equal(t.val('turnClock'), 0);
   assert.equal(t.val('callClock'), 0);

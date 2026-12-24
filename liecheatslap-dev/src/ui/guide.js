@@ -1,3 +1,4 @@
+import { materialTopics, materialPreview, materialDetail } from './materials.js';
 // One searchable reference for the title, pause menu, gatekeepers and in-run combo lists.
 import { h, rich, sfx } from './core.js';
 import { overlay, sheetHeading, btn, bigPortrait, cardName } from './sheets.js';
@@ -18,10 +19,10 @@ const card = token => {
   return { rank: ({ A: 1, K: 13, Q: 12, J: 11 })[rank] || +rank, suit: suits[token.slice(-1)] };
 };
 
-function sequence(cards, mini = false) {
+function sequence(cards, mini, game) {
   const faces = cards.map(card);
   return h('span.gcards' + (mini ? '.mini' : ''), { role: 'img', 'aria-label': faces.map(cardName).join(', ') },
-    faces.map(c => h('span', picture('face', c, mini ? 36 : 88))));
+    faces.map(c => h('span', picture('face', { ...c, game }, mini ? 36 : 88))));
 }
 
 function shared(g) {
@@ -38,8 +39,12 @@ function shared(g) {
           'The speed setting leaves your own turn and the time to challenge a claim unchanged.',
         'Tap the pause button to stop the table. Open this guide or change a setting while you think. Close the pause menu to resume.'],
       keys: [...(slap ? [['Flip your card', 'D'], ['Slap', 'Space'], ['Fake', 'B']] : [['Play selected cards', 'Enter'], ['Call', 'Space'], ['Let it go', 'L']]), ['Use a joker', '1 to 9'], ['Pause or close a menu', 'Esc']] },
+    { id: 'progress', section: 'run', title: 'Mastering a deck', terms: 'hearts ribbons difficulty record decks levels wins unlock ladder complete',
+      paragraphs: [`Each deck has eight ${slap ? 'hearts' : 'ribbons'}. Start with {${slap ? 'Feather' : 'Chick'}} and win a full run to open {${slap ? 'Reed' : 'Duck'}} for that deck. Win each difficulty in order to master it.`,
+        'A check means you already won. Replay any open difficulty or try the next one. Wins on one deck never skip a level on another.',
+        'See every deck in {Collection} under {Record}. Tap a deck to play or tap its lock to see how to earn it. Only normal runs count. Classic, Trials, Custom and runs helped by the test panel earn no checks.'] },
     { id: 'gates', section: 'run', title: 'Gates, bets and omens', terms: 'round heart difficulty level ante run boss table rewards dawn unlock save leave gold skip',
-      paragraphs: ['A normal {run} has eight gates. A {heart} sets the difficulty. Start with Feather. Each gate has two regular tables followed by a {gatekeeper}, a boss with a special rule. Tap the rule at the gate to read more.',
+      paragraphs: ['A normal {run} has eight gates. Each gate has two regular tables followed by a {gatekeeper}, a boss with a special rule. Tap the rule at the gate to read more.',
         'The {bet} is the number of points you need at this table. Losing a table ends your run. Winning earns gold to spend in the market. The next table starts at zero points.',
         'Skip a regular table to take the offered {omen} immediately. You give up that table’s payout and visit to the market. You must face the gatekeeper.',
         'Use {Save and leave} in the pause menu to finish later. On the gate and market screens, the X saves and takes you to the title. Classic is a single unsaved game.'] },
@@ -51,7 +56,7 @@ function shared(g) {
       paragraphs: ['The first row starts with two offers. Tap a picture to see what it does. Reroll replaces only that row. The amulet stays for the gate. Gold carries forward and earns interest.',
         `Below the offers are two {${theme}}. Check the category and pick count, then pay to see what’s inside. A {Pick 1 of 3} offer lets you keep just one choice. Leaving gives up the remaining picks. You don’t get the gold back.`,
         `Open a {Playing cards} ${container} to add a card, or a {${marks}} ${container} to mark one you already have. The first two regular wins of Gate 1 introduce them in that order.`,
-        'To remove cards, look for the {Spell for Being Forgotten}. It destroys up to two cards you choose. The {Curse of the Hungry Grave} destroys five at random and pays 20 gold. These effects need to leave 14 cards.' + (slap ? ' {Grave Digger} destroys your lowest card after each round while you have more than 14.' : ''),
+        `To remove cards, look for {${slap ? 'Spell for Being Forgotten' : 'Pruning Shears'}}. You choose up to two cards to destroy. {${slap ? 'Curse of the Hungry Grave' : 'Hungry Harvester'}} destroys five at random and pays 20 gold. These effects need to leave 14 cards.` + (slap ? ' {Grave Digger} destroys your lowest card after each round while you have more than 14.' : ''),
         'Jokers count from left to right. Drag them to change the order. When the row is full, tap {Swap} to compare the new joker with yours. Check the price after trade credit before confirming.'],
       goods: [
         ['joker', 'Jokers', 'Stay in your row. Most work automatically. Tap an active joker at the table to use its power.'],
@@ -63,8 +68,8 @@ function shared(g) {
       ] },
     { id: 'marks', section: 'run', title: slap ? 'All 16 hieroglyphs' : 'All 16 emoji marks',
       terms: 'mark cards scribe card bonuses material cartouche seal glass ' + Object.values(markSet(g)).map(m => m.name + ' ' + m.icon + ' ' + m.text).join(' '),
-      paragraphs: ['Each playing card can have one {mark}, one material and one cartouche. Tap the card in your deck to read its bonuses. A mark stays on that card for the run.',
-        'Standard starts with plain cards. Everyone shares one deck by default, so any player can be dealt a marked card. In Classic there is no market.',
+      paragraphs: [`Each playing card can have one {mark}, one material and one ${slap ? 'cartouche' : 'ribbon'}. Tap the card in your deck to read its bonuses. A mark stays on that card for the run.`,
+        (slap ? 'Standard' : 'Farmstead') + ' starts with plain cards. Everyone shares one deck by default, so any player can be dealt a marked card. In Classic there is no market.',
         `At the market look for {${theme}}. {Playing cards} always offers at least two marked cards. {${marks}} lets you choose a bonus and apply it to an unmarked card. Each pick marks one card. Open {Deck} to see all your marks.`] },
   ];
 }
@@ -90,8 +95,8 @@ const tips = {
   nosey: 'Watch the exposed card. Rivals know when you slip it into a claim it doesn’t match.',
   bonebreaker: 'Getting caught means taking the pile and drawing from the well. Small bluffs keep the risk down.',
   whiteteeth: 'Facial expressions give you no clues. Count the cards in your hand and remember what you have played.',
-  farstrider: 'On Standard the claims go from aces to threes to fives. Follow the rank on the table.',
-  questioner: 'An early truth can make the Questioner pick up the pile. Once a lap means once around the table.',
+  farstrider: 'On Farmstead the claims go from aces to threes to fives. Follow the rank on the table.',
+  questioner: 'An early truth can make this gatekeeper pick up the pile. Once a lap means once around the table.',
   shades: 'A large pile still hurts if you pick it up, but its size no longer improves a play that slips through.',
   blood: 'A seven of hearts still counts as a seven for a claim. It gives you no points when it scores.',
   behind: 'If you pick up a pile and immediately bluff with a card he saw in it, he may know your claim is impossible.',
@@ -103,7 +108,7 @@ const tips = {
   weigher: 'A normal target of 20,000 becomes 25,000. The gate already shows the higher bet.',
   maat_boss: 'Follow a successful bluff with a true play. A mixed claim with even one false card counts as a lie.',
   anubis_boss: 'If you have told three lies and two truths, 8 mult becomes 4. Tell another truth to even the count.',
-  fortytwo: 'All six judges grow wary together. On Feather, play continues when one leaves. Watch the smallest remaining hand.',
+  fortytwo: 'All six hens grow wary together. On Chick, play continues when one leaves. Watch the smallest remaining hand.',
 };
 
 function topicsFor(g) {
@@ -117,7 +122,7 @@ function topicsFor(g) {
     terms: 'boss gatekeeper ' + k.title, paragraphs: [k.text.replace(/\.?$/, '.'), ...(k.id === 'khepri' ? base.find(t => t.id === 'turnover').paragraphs.slice(1) : [tips[k.id]])],
     examples: k.id === 'khepri' ? base.find(t => t.id === 'turnover').examples : undefined,
   }));
-  return [...base, ...shared(g), ...keepers].map(t => {
+  return [...base, ...shared(g), ...materialTopics(G), ...keepers].map(t => {
     const group = t.group || (t.section === 'run' ? 'The run' : 'Getting started');
     return { ...t, section: t.section || 'basics', group,
       search: plain([t.title, t.terms, group, ...t.paragraphs, ...(t.examples || []).map(e => e.text)].join(' ')) };
@@ -127,13 +132,14 @@ function topicsFor(g) {
 function article(g, t) {
   const G = GAMES[g], c = G.combos[t.id], k = G.gatekeepers[t.keeper];
   return h('article.gtopic', h('div.eyebrow', t.group),
-    h('h2', t.title), k ? h('div.keeperpic', bigPortrait(k.id, 96), h('b', k.title)) : null,
+    h('h2', t.title), k ? h('div.keeperpic', bigPortrait(k.id, 96, {}, g), h('b', k.title)) : null,
     c ? h('div.gscore', h('span', 'Level 1 base'), h('b.vc', c.chips + ' chips'), '×', h('b.vm', c.mult + ' mult')) : null,
     t.paragraphs.map(p => h('p', rich(p))),
+    t.section === 'materials' ? materialDetail(G, t) : null,
     t.examples?.map(({ cards, text }, i) => h('figure.gexample',
       g === 'slap' && t.id !== 'vocab' && cards.length > 1
         ? h('div.orderline', (t.id === 'turnover' || t.keeper === 'khepri') ? h('strong', i ? 'After' : 'Before') : null, 'Bottom → Top') : null,
-      sequence(cards), h('figcaption', text))),
+      sequence(cards, false, g), h('figcaption', text))),
     t.goods ? h('div.kinds', t.goods.map(([kind, name, desc]) => {
       const id = Object.keys(G[kind + 's'])[0];
       return h('div.kind', h('div', { style: { width: '47px' } }, goodPicture(G, {kind, id}, 47)), h('p', h('b', name + '. '), desc));
@@ -158,7 +164,7 @@ export function openGuide(game, initial = '') {
     function show(id) {
       const topic = all.find(t => t.id === id);
       if (!topic) return index();
-      last = id;
+      last = id; if (!query) section = topic.section;
       const back = h('button.gback', { tap: () => { sfx('click'); index(); } }, icon('back'), 'Index');
       const title = h('div.gtitle', back, h('b', names[g]));
       const peers = all.filter(t => t.section === topic.section), next = peers[peers.indexOf(topic) + 1];
@@ -176,7 +182,7 @@ export function openGuide(game, initial = '') {
         autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' });
       input.value = query;
       const tabs = h('div.gtabs');
-      const filters = { basics: 'Basics', combos: g === 'slap' ? 'Combos' : 'Moves', run: 'The run', bosses: 'Bosses' };
+      const filters = { basics: 'Basics', combos: g === 'slap' ? 'Combos' : 'Moves', run: 'The run', materials: 'Materials', bosses: 'Bosses' };
       const list = h('div.glist');
       function results() {
         const q = plain(query), words = q.split(/\s+/);
@@ -193,8 +199,8 @@ export function openGuide(game, initial = '') {
           const preview = t.examples?.[0]?.cards;
           list.append(h('button.gentry' + (t === all[0] && !q ? '.startentry' : ''), {
             'data-topic': t.id, tap: () => { sfx('click'); scroll = body.scrollTop; show(t.id); },
-          }, h('span', h('b', t.title), q ? h('small', t.group) : t.keeper ? h('small', GAMES[g].gatekeepers[t.keeper].title) : null),
-            preview ? sequence(preview, true) : null, icon('back','ggo')));
+          }, t.material ? materialPreview(GAMES[g], t) : null, h('span.gsummary', h('b', t.title), t.material ? h('small', rich(t.effect)) : q ? h('small', t.group) : t.keeper ? h('small', GAMES[g].gatekeepers[t.keeper].title) : null),
+            preview ? sequence(preview, true, g) : null, icon('back','ggo')));
         }
         if (!hits.length) list.append(h('p.gempty', 'No match in ' + names[g] + '. Try a shorter word or switch games.'));
       }
@@ -212,7 +218,8 @@ export function openGuide(game, initial = '') {
       }
     }
     setup(game);
-    if (initial) {
+    if (initial === 'materials') { section = 'materials'; index(); }
+    else if (initial) {
       const topic = all.find(t => t.id === initial);
       section = topic?.section || section;
       show(initial);

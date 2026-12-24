@@ -10,16 +10,16 @@ export const lieTopics = [
   {
     id: 'lie-start', title: 'Your first turn', terms: 'how to play bullshit cheat liar BS beginner basics start controls say play pick cards',
     paragraphs: [
-      'Try {Standard} on {Feather}. Win by getting rid of every card in your hand or by scoring enough points to meet the {bet}.',
+      'Try {Farmstead} on {Chick}. You face two rivals. Win by getting rid of every card in your hand or by scoring enough points to meet the {bet}.',
       'You go first. The table asks for aces. Tap an ace if you have one. Otherwise, pick a card you want to get rid of and bluff. Tap a raised card again to put it back.',
-      'Tap {Say “one ace”}. Your card goes face down on the pile in the middle. If nobody calls you a liar, it stays there and you score. Now your rival must claim twos.',
+      'Tap {Say “one ace”}. Your card goes face down on the pile in the middle. If nobody calls you a liar, it stays there and you score. The first rival claims twos, the second claims threes, then you claim fours.',
     ],
     examples: [{ cards: ['K♣'], text: 'You said “one ace” and played a king. If someone calls, you pick up the pile, including your king.' }],
   },
   {
     id: 'lie-claim', title: 'What can I say?', terms: 'claim rank order number suit ace king count match true false pass bluff legal moves',
     paragraphs: [
-      'The {rank} is the number or letter on a card. On Standard, the claim goes up one rank with each play, from ace to 2, 3 and so on up to 10, jack, queen and king. Then you start over at ace. Suits don’t matter.',
+      'The {rank} is the number or letter on a card. On Farmstead, the claim goes up one rank with each play, from ace to 2, 3 and so on up to 10, jack, queen and king. Then you start over at ace. Suits don’t matter.',
       'Pick {1 to 4 cards}. The game counts them for you. Every card must match the claim for it to be true. With no match, you have to bluff on an ordinary turn.',
       'The Say button previews your {move}, the name of the combination you’ll score if nobody calls. Special decks can change what you’re allowed to say.',
     ],
@@ -38,8 +38,8 @@ export const lieTopics = [
     id: 'lie-win', title: 'Going out and the last turn', terms: 'win lose empty lap dawn end rival out last turn bet well draw classic',
     paragraphs: [
       'An empty hand wins once the last play survives a challenge or passes unchallenged. You can also win a run’s table by reaching the bet with cards still in hand.',
-      'The {well} holds the undealt cards. On Feather, the first rival to run out draws up to four more if the well has any. When a rival goes out, you get {one last turn} to win. On Devourer, you lose immediately. The Forty-Two have their own rule.',
-      'A {lap} is one trip around the table. In a run, win before {dawn} or lose the table. You have 22 laps on Feather and 21 on higher hearts.',
+      'The {well} holds the undealt cards. On Chick, the first rival to run out draws up to four more if the well has any. When a rival goes out, you get {one last turn} to win. On Stallion, you lose immediately. The hens in {The Henhouse} follow their own rule.',
+      'A {lap} is one trip around the table. In a run, win before {dawn} or lose the table. You have 18 laps on Chick and 17 on higher ribbons.',
       'In {Classic}, there’s no bet or missed turn for a wrong call. First out wins. If time runs out after 20 laps, having the fewest cards wins.',
     ],
   },
@@ -67,10 +67,10 @@ export const lieTopics = [
     ['9♥', 'K♠', '2♣'], 'Say “three sevens.” Every card is a bluff.'),
   move('catch', 'call liar challenge reveal pile',
     'Call a rival’s lie. You score every card in the pile and the rival takes them all.',
-    ['7♠', '9♥'], 'Your rival says “two sevens.” You call and the nine gives them away.'),
+    ['7♠', '9♥'], 'A rival says “two sevens.” You call and the nine gives them away.'),
   move('bait', 'honest trap challenge truth pile',
     'Tell the truth and get called. You score the whole pile as Bait. The caller takes it.',
-    ['7♠', '7♥'], 'You say “two sevens.” Your rival calls. Both match, so you score Bait instead of Twin Truth.'),
+    ['7♠', '7♥'], 'You say “two sevens.” A rival calls. Both match, so you score Bait instead of Twin Truth.'),
   move('web', 'bonus streak consecutive lies',
     'Get away with a lie on three of your plays in a row. This bonus stacks with the third lie and each one after it. Telling the truth or getting caught breaks the streak.',
     ['9♥'], 'Your last two bluffs passed. Now you slip a nine through as “one seven” and score White Lie plus Web of Lies.'),
@@ -100,25 +100,25 @@ export const lieTopics = [
   {
     id: 'lie-speed', title: 'Clocks and quick calls', terms: 'time timer late speed snap quick call ring turn clock countdown difficulty hearts',
     paragraphs: [
-      '{Feather} gives you time to think. From Reed on, you start with four seconds to call. Let the ring run out and you pass. From Lead on, each lap shortens the call window.',
+      '{Chick} gives you time to think. From Duck on, you start with four seconds to call. Let the ring run out and you pass. From Pig on, each lap shortens the call window.',
       'A correct call within 0.8 seconds earns {Snap} and 20% more chips. Within 1.6 seconds you still earn {Quick} and 10% more chips.',
-      'From Bronze on, you have ten seconds to play. If time runs out, the game plays for you.',
+      'From Goat on, you have ten seconds to play. If time runs out, the game plays for you.',
     ],
   },
   {
-    id: 'lie-race', title: 'What changes on harder hearts?', terms: 'difficulty clay caught granite race bronze lead gold lies left cap devourer judges forty two gatekeeper',
+    id: 'lie-race', title: 'What changes on harder ribbons?', terms: 'difficulty chick duck rabbit caught sheep race goat pig bull lies left cap stallion hens henhouse gatekeeper',
     paragraphs: [
-      'From {Clay} on, getting caught also means drawing from the well. Draw one the first time, two the next and so on. From {Granite} on, a rival who reaches the bet first wins the table.',
-      'On {Gold} and {Devourer}, everyone draws each lap while the well lasts. After five lies in a round, expect rivals to call every bluff.',
-      'Against {The Forty-Two}, a judge who goes out leaves the others to play on. Meet the bet or empty your hand before the last judge goes out. On Devourer, the first judge out triggers your last turn.',
+      'From {Rabbit} on, getting caught also means drawing from the well. Draw one the first time, two the next and so on. From {Sheep} on, a rival who reaches the bet first wins the table.',
+      'On {Bull} and {Stallion}, everyone draws each lap while the well lasts. After five lies in a round, expect rivals to call every bluff.',
+      'In {The Henhouse}, six hens start at the table. When one runs out of cards, she leaves. You get one last turn when only one hen remains. On Stallion, the first hen out triggers your last turn.',
     ],
   },
   {
-    id: 'lie-decks', title: 'When the claim changes', terms: 'deck face up confession blindfold wild joker skipped ranks cursed order stuck colors suits choices',
+    id: 'lie-decks', title: 'When the claim changes', terms: 'deck face up rooster call haystack confession blindfold wild joker skipped ranks cursed order stuck colors suits choices',
     paragraphs: [
       'Follow the claim on screen. Some decks ask for a suit or a color. Others ask whether the rank is odd or even. If you see several choices, tap the one you want before you play.',
-      'The count skips missing and cursed ranks. It can also skip ahead so each player gets a chance at every rank. With {Stuck}, the rank stays put until someone calls.',
-      'A Joker in your hand matches any claim. {Blindfold} hides some of your own cards. In {Confession}, every fifth play goes face up and must be true. If you can’t match, the game skips your turn.',
+      'The count skips missing and cursed ranks. It can also skip ahead so each player gets a chance at every rank. With {Stuck in Mud}, the rank stays put until someone calls.',
+      'A Joker in your hand matches any claim. {Haystack} hides some of your own cards. In {Rooster Call}, every fifth play goes face up and must be true. If you can’t match, the game skips your turn.',
     ],
   },
 ];

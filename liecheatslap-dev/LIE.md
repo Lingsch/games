@@ -6,7 +6,7 @@ The mirror that ties the two games together: in Slap you win outright by TAKING 
 
 ## The table
 
-- You plus 1 to 6 rivals. One deck: YOURS. It is shuffled and dealt to everybody. You are the only one who knows what you have done to it. Rivals believe it is whatever the plain version of that deck is, so cards you added or removed are your secret.
+- You play against two to six rivals. Everyone draws from the same deck. The twins share a hand, so another rival joins them. Rivals can count how many of a rank the deck contains but cannot see your hand.
 - Everyone is dealt `handSize` cards (12), or an even share if the deck is too small. The rest is "the well", face down, unseen by all.
 - Play goes round. Each turn has a due rank: ace, 2, 3 ... king, ace again. Ranks that are not in the deck at the start of the round are skipped, so nobody is ever forced to lie by a rank that does not exist.
 - On your turn you put 1 to 4 cards face down on the pile and the table hears "two 7s". The claim is always the due rank. How many you say is how many you play. Whether they really are 7s is up to you.
@@ -80,58 +80,57 @@ Each rival has one tell, shown on their portrait or in how they play. The tell s
 
 Kinds: `pause` (takes longer than usual before playing), `rush` (plays quicker than usual), `eyes` (looks away), `touch` (touches face or crown), `tap` (drums fingers), `smile`, `talk` (adds words to the claim), `stiff` (goes completely still). Emit an event a moment before or with the play so the screen can act it out. `fakeTells` lets rivals show it on purpose while honest.
 
-## Levels
+## Ribbons
 
-Named by the same eight hearts, but these are Lie's own rules. Each keeps everything below it.
+Each deck has eight ribbons. Win a regular run to unlock the next ribbon on that deck. Rules carry forward unless a later ribbon changes them.
 
-1. Feather: one trusting rival. No clock on your turn or your call. If a rival goes out you get one last turn.
-2. Reed: a call clock of 4 seconds. Up to two rivals.
-3. Clay: each time you are caught you also draw from the well, one more card each time (1, then 2, then 3).
-4. Granite: the race. Rivals score too, and first to the bet takes the round. Up to three rivals.
-5. Bronze: a turn clock of 10 seconds. Too slow and a random card is played for you. Up to four rivals.
-6. Lead: long memories. Suspicion no longer fades by itself, and the call clock gets shorter every lap. Up to five rivals.
-7. Gold: five lies per round. After that every lie you tell gets called. Everyone draws a card each lap.
-8. Devourer: up to six rivals, tells can be faked, and a rival going out ends the round on the spot.
+1. **Chick**. Two trusting rivals. The first to run out draws up to four cards from the well. No clock.
+2. **Duck**. Two rivals. Four seconds to call. When a rival goes out, you have one last turn.
+3. **Rabbit**. Get caught and you draw a card as well, one more each time.
+4. **Sheep**. Rivals race you to the bet. Up to three rivals.
+5. **Goat**. Ten seconds to play your cards. Up to four rivals.
+6. **Pig**. Suspicion never fades, and the time to call keeps shrinking. Up to five rivals.
+7. **Bull**. Five lies a round. After that, every lie gets called. Everyone draws a card each lap.
+8. **Stallion**. Up to six rivals. Tells can be faked. When a rival runs out of cards, you lose on the spot.
 
-All of these are switches in one rules object, changeable in the middle of a round by the test panel.
+## The 34 farm decks
 
-## Decks (30, all separate from Slap's)
-
-What is in the deck:
-1. standard: Standard, 52 cards
-2. jacks: every face card and ace becomes a Jack, so 16 Jacks and 36 numbers
-3. queens, 4. kings, 5. aces: same idea
-6. pairs: two of every rank, 26 cards. Three of anything is always a lie
-7. low: ace to 7, 28 cards
-8. high: 8 to ace, 28 cards
-9. double: 104 cards. Up to 6 cards a turn
-10. nofaces: 2 to 10 only
-11. faces: J Q K A, three sets. The count goes round fast
-12. wild: four Jokers that are always the truth
-
-Tricks:
-13. glass: your cards pay triple but each can shatter when it scores
-14. oracle: you always see two cards in every rival's hand
-15. thief: make a catch and the liar also takes two cards out of your hand, your choice of the two you least want (picked for you: the two whose rank is furthest away)
-16. blackout: rivals' card counts and moods are hidden
-
-Claim rules, harder and with no perk:
-17. updown: claim one rank above or below the last claim, your choice
-18. stuck: the rank stays the same until somebody is caught or calls wrong
-19. free: say any rank you like except the one just said
-20. suits: claim suits in turn instead of ranks
-21. colors: claim red and black in turn
-22. oddeven: claim odd and even in turn (ace 1, jack 11, queen 12, king 13)
-23. singles: one card a turn, never more
-24. loud: at least two cards a turn (one if it is your last)
-25. skips: the rank jumps by three each turn
-26. shifting: the claim rule changes every round
-27. cursed: one rank each round is left out of the count. Its cards can only leave your hand inside a lie
-28. blindfold: half your hand is face down, even to you
-29. silence: rivals have no tells
-30. confession: every fifth play at the table is turned face up, so it cannot be a lie
-
-Late unlocks with two rules: cursed suits, blind and stuck, loud colors, silent blackout.
+| Deck | How it plays | Unlock |
+|---|---|---|
+| Farmstead | All 52 cards. Claim the next rank each turn. | Available at the start |
+| Egg Basket | Carry at most two cards per play. A two-card play that passes earns x1.5 mult. | Available at the start |
+| Two by Two | Only two of each rank. Anyone claiming three is bluffing unless the deck has changed. | Available at the start |
+| Scarecrow | Catches earn x2 mult. Start each round with one extra card when the deck allows. | Catch 5 lies |
+| Fox in the Coop | Sneak a lie past the table with a true card mixed in for x2 mult. A pure bluff earns x0.75 mult. | Bait rivals into calling 5 true plays |
+| Stampede | Play up to five. Pass three or more for x1.75 mult. Draw two extra cards when caught. | Get away with 3 Whoppers |
+| Little Sprouts | Aces through sevens only. Single truths earn +25 chips. | Tell 15 truths that pass |
+| High Pasture | Eights through kings and aces only. Baits earn x1.5 mult. | Pass 10 Half-Truths |
+| Bumper Crop | Two decks in the barn. Play up to six cards at once. | Win a run of Lie |
+| Field Hands | Twos through tens only. Your first lie each round draws half the usual suspicion. | Win a round without playing a face card |
+| County Fair | Jacks, queens, kings and aces compete for the prize. Claim up to three cards. | Get away with a lie made of 3 face cards |
+| Wild Oats | Four wild cards always count as true. | Play 5 Twin Truths |
+| Eggshells | Scoring cards give triple chips but each has a 1 in 20 chance to break. | Score 10,000 in one play |
+| Barn Owl | You always see two cards in every rival’s hand. | Catch 50 lies |
+| Cattle Rustler | A liar you catch also takes your two hardest cards to play. You keep your last card. | Make 3 Catches in one round |
+| Power Cut | Rivals hide their card counts and suspicion. | Win a run on Duck or harder |
+| Fence Hoppers | Claim one rank above or below the last claim. | Make 3 Webs of Lies |
+| Stuck in Mud | The rank stays put until someone calls. | Make 10 Baits |
+| Free Range | Claim any rank except the one just said. | Tell 100 lies that pass |
+| Four Fields | Rotate through the four suits instead of ranks. | Win a round playing only truths |
+| Red Barn | Alternate red and black claims on your turns. | Win a run with Four Fields |
+| Crop Rotation | Alternate odd and even claims on your turns. | Win a run with Red Barn |
+| Single File | Play one card at a time. | Win a round playing one card at a time |
+| Herd Mentality | Play at least two cards unless you have only one left. | Get away with 4 cards at once |
+| Leapfrog | The count jumps three ranks each turn. | Pass 15 Bold Lies |
+| Weather Vane | The claim rule changes every round. | Win with 5 different farm decks |
+| Bad Apple | One rank is left out of the count each round. Bluff to get rid of it. | Win a run on Rabbit or harder |
+| Haystack | Half your hand is face down, even to you. | Win by emptying your hand |
+| Sleeping Dogs | Rivals never show a tell. | Win a run on Sheep or harder |
+| Rooster Call | Every fifth play must be true and face up. No match? Miss that turn. | Win a run without being caught in the last gate |
+| Fallow Field | Claim suits. One suit sits out each round, so you’ll have to bluff. | Win with 10 different farm decks |
+| Fogbound | Half your hand is hidden and the rank stays put until a call. | Win with 12 different farm decks |
+| Barn Dance | Alternate red and black. Play two or three cards when you can. | Win with 15 different farm decks |
+| Midnight Shift | No tells, no suspicion to see, no card counts. | Win a run on Bull or harder |
 
 ## Classic
 
@@ -153,9 +152,9 @@ Four rules came out of thousands of simulated runs. Without them a pile in your 
 3. Crowd. Your own plays get x0.4 more for every rival past the first. Bigger tables have bigger bets too.
 4. Call wrong and you take the pile, miss your next turn, and cannot call until it has gone by. The same goes for rivals.
 
-On Feather, a rival who runs out of cards draws four more instead of leaving, once a round. Dawn comes after 22 laps on Feather and 21 on higher hearts. In Classic, whoever holds the fewest cards at dawn wins.
+On Chick, the first rival to go out draws up to four cards from the well if possible. Dawn comes after 18 laps on Chick and 17 on higher ribbons. In Classic, whoever holds the fewest cards after 20 laps wins. In the Henhouse, only the last play may take place with one rival left. On Stallion the first hen to leave triggers that play.
 
 
 ## Playing card marks in 1.2
 
-The 16 emoji marks are in `src/core/marks.js`. Cow checks the truth of its own card against the claim. Poop checks whether its own card was false and got through. Both can pay on different cards in the same half-truth. Neither pays just because a card was already in a pile that later scored. Only the ordinary face of a visible card reveals its mark. The in-game guide is under Deck and How to play.
+The 16 emoji marks are in `src/core/marks.js`. Cow checks the truth of its own card against the claim. Poop checks whether its own card was false and got through. Both can pay on different cards in the same half-truth. Neither pays just because a card was already in a pile that later scored. Only the ordinary face of a visible card reveals its mark. The in-game guide is under Deck and Game guide. Materials has before and after pictures, examples and the matching spells. A playing card can carry one material, one emoji and one card ribbon.

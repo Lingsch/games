@@ -170,7 +170,7 @@ In order. `run` is the running `[chips, mult]` after the step, so you can count 
 
 ## Lie table: one round
 
-From `run.sit()`, or `LIE.Table.start({ seed: 7, deck: 'standard', heart: 1, bet: 600, rivals: [{ id: 'ipuy' }] })`. `tick`, `drain`, `view`, `use`, `useItem`, `set`, `give`, `save` work as in Slap. On a pointerdown that calls, `tick` first, so quick calls are timed right.
+From `run.sit()`, or `LIE.Table.start({ seed: 7, deck: 'standard', heart: 1, bet: 600, rivals: [{ id: 'ipuy' }, { id: 'senu' }] })`. `tick`, `drain`, `view`, `use`, `useItem`, `set`, `give`, `save` work as in Slap. On a pointerdown that calls, `tick` first, so quick calls are timed right.
 
 | Call | Does | Returns |
 |---|---|---|
@@ -330,15 +330,17 @@ Every call that can fail returns `{ ok:true }` or `{ ok:false, why:'gold'|'room'
 
 ```js
 const p = Profile.load(obj || null);     // null: a fresh one
-p.open('slap', 'decks', 'jacks')         // unlocked? kinds: decks, jokers, and boards, backs (shared, game can be null)
+p.open('slap', 'decks', 'jacks')         // unlocked? kinds: decks, jokers, and boards, backs (always supply the game)
 p.goal('slap', 'decks', 'queens')        // { text:'Win a run with the Jacks deck', have:0, need:1, done:false }, null if it was never locked
 p.mark('slap', 'jacks')                  // hardest heart beaten with that deck, 0 for none
-p.topHeart('slap')                       // hardest heart open: one past the hardest beaten
+p.topHeart('slap', 'jacks')              // first unbeaten heart for that deck, capped at 8
+p.beaten('slap', 'jacks', 2)             // won this exact combination?
+p.cleared('slap', 'jacks')               // number of distinct hearts won on this deck
 p.found('slap', 'joker', 'mud_brick')    // ever owned? also god, spell, curse, amulet, omen (used), rival, gatekeeper (met)
 p.record(run)                            // call after every settle, and when a run ends: returns [{ game, kind, id, name }] newly unlocked
-p.pick('board', 'lapis')                 // choose a board or back, if it is open
-p.s.shared                               // { boards:{}, backs:{}, board:'limestone', back:'lotus' }: the only thing both games share
-p.s.slap                                 // { runs, wins, losses, stats, combos, best, runBest, marks, jokerMarks, found, history }
+p.pick('slap', 'board', 'lapis')                 // choose a board or back, if it is open
+p.s.slap.looks                           // { boards:{}, backs:{}, board:'limestone', back:'lotus' } for Slap. Lie has its own looks.
+p.s.slap                                 // { runs, wins, losses, stats, combos, best, runBest, marks, clears, looks, jokerMarks, found, history }
 p.save()                                 // plain JSON
 ```
 

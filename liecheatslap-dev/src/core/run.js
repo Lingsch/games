@@ -68,6 +68,14 @@ export class Run {
     const state = copy(obj), saved = state.table;
     delete state.table;
     const run = new Run(state);
+    if (!run.game.decks[state.deck]) throw new Error('This deck has been retired.');
+    if (state.game === 'lie' && ['offer', 'table'].includes(state.phase) &&
+        state.offer?.rivals.filter(r => r.shares == null).length < 2) {
+      // A pre-farm table can have just two hands. Re-offer that table with the new seating.
+      if (saved) state.stats.tables = Math.max(0, state.stats.tables - 1);
+      run.deal();
+      return run;
+    }
     if (saved) {
       run.table = run.game.Table.load(saved);
       // the table works on the run's own jokers, items and levels, not on copies

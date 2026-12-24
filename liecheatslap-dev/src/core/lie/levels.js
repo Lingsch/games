@@ -15,7 +15,7 @@ export const BASE_RULES = {
   turnClock: 0,         // ms you have for your turn, 0 for as long as you like
   reveal: 1100,         // ms between a call and the cards being turned over
   // rivals
-  rivals: 1, rivalsMin: 1,
+  rivals: 2, rivalsMin: 2,
   trust: 1.25,          // higher, and rivals call less
   fakeTells: 0,         // how often they show their tell on purpose
   fade: 0.25,           // share of suspicion that fades each lap
@@ -38,8 +38,8 @@ export const BASE_RULES = {
 };
 
 const CHANGES = [
-  { mercy: 1, bets: 1, dawn: 22, patience: 20 },
-  { mercy: 0, callClock: 4000, rivals: 2, trust: 1.1, bets: 1.2, dawn: 21, patience: 19 },
+  { mercy: 1, bets: 1, dawn: 18, patience: 16 },
+  { mercy: 0, callClock: 4000, rivals: 2, trust: 1.1, bets: 1.2, dawn: 17, patience: 15 },
   { caughtDraw: 1, caughtGrow: 1, trust: 1, bets: 1.3 },
   { race: true, rivals: 3, raceCards: 30, bets: 1.4 },
   { turnClock: 10000, rivals: 4, trust: 0.95, raceCards: 24, bets: 1.5 },
@@ -53,5 +53,8 @@ const copy = o => JSON.parse(JSON.stringify(o));
 export function levelRules(n = 1, more = {}) {
   const out = copy(BASE_RULES);
   for (const c of CHANGES.slice(0, Math.max(1, Math.min(8, n)))) Object.assign(out, copy(c));
-  return Object.assign(out, copy(more || {}));
+  Object.assign(out, copy(more || {}));
+  out.rivals = Math.max(2, Math.min(6, out.rivals));
+  out.rivalsMin = Math.max(2, Math.min(out.rivals, out.rivalsMin));
+  return out;
 }

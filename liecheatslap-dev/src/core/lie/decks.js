@@ -7,12 +7,14 @@
 //   bets     what the bets are multiplied by
 //   trick    glass, oracle, thief, blackout, blindfold, silence, confession
 import { DECKS as WORDS } from '../../content/lie.js';
-import { full, oneFace, onlyRanks, several, twoOfEach, withJokers } from '../recipes.js';
+import { full, onlyRanks, several, twoOfEach, withJokers } from '../recipes.js';
 
 const PLAY = {
-  standard: {}, jacks: { cards: oneFace(11) }, queens: { cards: oneFace(12) }, kings: { cards: oneFace(13) }, aces: { cards: oneFace(1), bets: 1.25 },
-  pairs: { cards: twoOfEach, bets: 0.7 }, low: { cards: onlyRanks([1, 2, 3, 4, 5, 6, 7]), keep: 0.5, bets: 0.9 }, high: { cards: onlyRanks([8, 9, 10, 11, 12, 13, 1]), keep: 0.5, bets: 0.9 },
-  double: { cards: several(full, 2), max: 6, bets: 1.5 }, nofaces: { cards: onlyRanks([2, 3, 4, 5, 6, 7, 8, 9, 10]) }, faces: { cards: several(onlyRanks([11, 12, 13, 1]), 3), max: 3, hand: 16, keep: 0.6, bets: 1.7 },
+  standard: {}, eggbasket: { max: 2, trick: ['eggbasket'], bets: 0.85 },
+  scarecrow: { trick: ['scarecrow'], bets: 1.1 }, fox: { trick: ['fox'] },
+  stampede: { max: 5, trick: ['stampede'], bets: 1.05 },
+  pairs: { cards: twoOfEach, bets: 0.7 }, low: { trick: ['sprouts'], cards: onlyRanks([1, 2, 3, 4, 5, 6, 7]), keep: 0.5, bets: 0.9 }, high: { trick: ['pasture'], cards: onlyRanks([8, 9, 10, 11, 12, 13, 1]), keep: 0.5, bets: 0.9 },
+  double: { cards: several(full, 2), max: 6, bets: 1.5 }, nofaces: { trick: ['field'], cards: onlyRanks([2, 3, 4, 5, 6, 7, 8, 9, 10]) }, faces: { cards: several(onlyRanks([11, 12, 13, 1]), 3), max: 3, hand: 16, keep: 0.6, bets: 1.7 },
   wild: { cards: withJokers(4), bets: 1.6 },
   glass: { trick: ['glass'], bets: 1.1 }, oracle: { trick: ['oracle'] }, thief: { trick: ['thief'] }, blackout: { trick: ['blackout'] },
   updown: { claim: 'updown' }, stuck: { claim: 'stuck' }, free: { claim: 'free', bets: 0.75 },
@@ -23,10 +25,11 @@ const PLAY = {
 };
 
 const NEEDS = {
-  queens: { winDeck: 'jacks' }, kings: { winDeck: 'queens' }, aces: { winDeck: 'kings' }, low: { best: 'gate', n: 3 }, high: { best: 'gate', n: 4 }, double: { wins: 1 },
-  nofaces: { stat: 'plainRounds', n: 1 }, faces: { stat: 'faceLies', n: 1 }, wild: { best: 'jokers', n: 5 }, glass: { best: 'playScore', n: 10000 }, oracle: { stat: 'catches', n: 50 }, thief: { best: 'catches', n: 3 },
-  blackout: { winHeart: 2 }, updown: { best: 'gate', n: 5 }, stuck: { stat: 'baits', n: 10 }, free: { stat: 'liesPassed', n: 100 }, suits: { stat: 'honestRounds', n: 1 }, colors: { winDeck: 'suits' }, oddeven: { winDeck: 'colors' },
-  singles: { stat: 'singleRounds', n: 1 }, loud: { stat: 'fourPassed', n: 1 }, skips: { best: 'gate', n: 7 }, shifting: { decks: 5 }, cursed: { winHeart: 3 }, blindfold: { stat: 'emptied', n: 1 }, silence: { winHeart: 4 },
+  scarecrow: { stat: 'catches', n: 5 }, fox: { stat: 'baits', n: 5 }, stampede: { combo: 'whopper', n: 3 },
+  low: { stat: 'truthsPassed', n: 15 }, high: { combo: 'half', n: 10 }, double: { wins: 1 },
+  nofaces: { stat: 'plainRounds', n: 1 }, faces: { stat: 'faceLies', n: 1 }, wild: { combo: 'twin', n: 5 }, glass: { best: 'playScore', n: 10000 }, oracle: { stat: 'catches', n: 50 }, thief: { best: 'catches', n: 3 },
+  blackout: { winHeart: 2 }, updown: { combo: 'web', n: 3 }, stuck: { stat: 'baits', n: 10 }, free: { stat: 'liesPassed', n: 100 }, suits: { stat: 'honestRounds', n: 1 }, colors: { winDeck: 'suits' }, oddeven: { winDeck: 'colors' },
+  singles: { stat: 'singleRounds', n: 1 }, loud: { stat: 'fourPassed', n: 1 }, skips: { combo: 'bold', n: 15 }, shifting: { decks: 5 }, cursed: { winHeart: 3 }, blindfold: { stat: 'emptied', n: 1 }, silence: { winHeart: 4 },
   confession: { stat: 'cleanLastGate', n: 1 }, cursed_suits: { decks: 10 }, blind_stuck: { decks: 12 }, loud_colors: { decks: 15 }, silent_blackout: { winHeart: 7 },
 };
 

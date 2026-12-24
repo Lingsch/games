@@ -25,5 +25,5 @@ export const JOKER_GOALS = {
   set:              { goal: 'Tell 200 lies that pass', need: { stat: 'liesPassed', n: 200 } },
   anubis:           { goal: 'Make 100 catches', need: { stat: 'catches', n: 100 } },
   apep:             { goal: 'Take 300 cards from piles', need: { stat: 'taken', n: 300 } },
-  medjed:           { goal: 'Win a run on Clay or harder', need: { winHeart: 3 } },
+  medjed:           { goal: 'Win a run on Rabbit or harder', need: { winHeart: 3 } },
 };

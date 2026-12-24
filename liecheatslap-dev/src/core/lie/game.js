@@ -1,6 +1,7 @@
 // The Lie game: content from src/content plus the logic in this folder, in the shape the shared run layer expects.
 import * as TEXT from '../../content/lie.js';
 import * as SHARED from '../../content/shared.js';
+import * as FARM from '../../content/farm.js';
 import { byId, nameOf, textOf } from '../words.js';
 import { worth, isCourt } from '../cards.js';
 import { READS } from './reads.js';
@@ -37,9 +38,9 @@ export const LIE = {
   hearts: HEARTS, decks: DECKS, combos: READS, startCombos: [], extraCombos: [],
   rivals: RIVALS, gatekeepers: GATEKEEPERS,
   jokers: byId(TEXT.JOKERS.map(j => ({ ...j, ...(JOKER_GOALS[j.id] || null) }))), gods: byId(TEXT.GODS),
-  spells: byId([...SHARED.SPELLS, ...TEXT.SPELLS]), curses: byId(SHARED.CURSES),
-  amulets: byId([...SHARED.AMULETS, ...TEXT.AMULETS]), omens: byId(SHARED.OMENS), jars: byId(SHARED.bundles('lie')),
-  materials: byId(SHARED.MATERIALS), cartouches: byId(SHARED.CARTOUCHES), finishes: byId(SHARED.FINISHES),
+  spells: byId([...FARM.SPELLS, ...TEXT.SPELLS]), curses: byId(FARM.CURSES),
+  amulets: byId([...FARM.AMULETS, ...TEXT.AMULETS]), omens: byId(FARM.OMENS), jars: byId(SHARED.bundles('lie')),
+  materials: byId(FARM.MATERIALS), cartouches: byId(FARM.CARTOUCHES), finishes: byId(FARM.FINISHES),
   levelRules, Table, jokerLogic: JOKER_LOGIC, keeperLogic: KEEPER_LOGIC, bestScore: 'playScore',
 
   name(kind, id) { return nameOf(LIE, kind, id); },
@@ -51,20 +52,21 @@ export const LIE = {
   // flatten the next bet. Extra chairs add to the crowd bonus, so charge linearly.
   tableBet(run, gate, round) {
     const s = run.s, rules = levelRules(s.heart, s.rules);
-    const max = Math.max(1, Math.min(6, rules.rivals, Math.floor(s.cards.length / 7) - 1));
-    const min = Math.min(max, rules.rivalsMin || 1);
+    const max = Math.max(2, Math.min(6, rules.rivals, Math.floor(s.cards.length / 7) - 1));
+    const min = Math.min(max, rules.rivalsMin);
     let seats = min + (max - min) * Math.min(1, (gate - 1) / 5);
-    // The Forty-Two start with six judges, but they can leave during the round.
+    // The Henhouse starts with six hens, but they can leave during the round.
     if (round === 2 && run.keeperAt(gate) === 'fortytwo') seats = Math.max(seats, 5);
     return 1 + 0.35 * (seats - 1);
   },
   tableSize(run, gate, round) {
-    const s = run.s, rules = levelRules(s.heart, s.rules), classic = s.mode === 'classic', max = Math.max(1, Math.min(6, rules.rivals)), min = Math.min(max, rules.rivalsMin || 1);
+    const s = run.s, rules = levelRules(s.heart, s.rules), classic = s.mode === 'classic', max = rules.rivals, min = rules.rivalsMin;
     const chair = round === 2 && !classic ? chairs(run.keeperAt(gate)) : null, far = Math.min(1, ((gate - 1) * 3 + round) / 14);
     let n = classic ? max : Math.min(max, min + Math.floor((max - min + 0.999) * far));
     if (n > min && !classic && round < 2 && run.stream('size', gate, round).chance(0.25)) n--;
     n = Math.min(n, Math.floor(s.cards.length / 7) - 1);                              // everybody has to be dealt in
-    return Math.max(n, chair ? chair.length : 1);
+    // The twins share a hand. Seat a third rival so there are still two opposing hands.
+    return Math.max(n, chair ? Math.max(chair.length, 2 + chair.filter(p => p.shares != null).length) : 2);
   },
 
   sweepPay: run => run.levelOf('lastword'),       // gold for winning by emptying your hand: one for every level of Last Word

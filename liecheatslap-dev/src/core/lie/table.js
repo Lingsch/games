@@ -64,7 +64,7 @@ export class Table extends BaseTable {
     const heart = o.heart || 1, rules = levelRules(heart, o.rules);
     const rng = Rng.from(seed, 'lie'), pick = Rng.from(seed, 'claims');
     const cards = (o.cards || deckCards(deck)).map(c => ({ ...bare(c), owner: 0 }));
-    const guests = o.rivals && o.rivals.length ? [...o.rivals] : [{ id: 'ipuy' }];
+    const guests = o.rivals && o.rivals.length ? [...o.rivals] : [{ id: 'ipuy' }, { id: 'senu' }];
     const keeper = o.gatekeeper || null, sits = keeper && chairs(keeper);
     if (sits) { const others = guests.filter(g => g.id !== keeper); guests.length = 0; guests.push(...sits, ...(sits.length > 5 ? [] : others)); }
 
@@ -599,7 +599,9 @@ export class Table extends BaseTable {
     for (const q of this.rivals) if (this.hand(q) === this.hand(p) && !q.out) { q.out = true; this.emit('out', { seat: q.seat, left: this.inPlay.length }); }
     const how = this.val('rivalOut');
     if (how === 'end' || !this.inPlay.length && how === 'stay') return this.finish(false, 'out');
-    if (how === 'last' && !s.last) { s.last = 'now'; this.emit('lastturn', {}); }
+    // Play can continue after a departure only while two independent rivals remain.
+    const last = how === 'last' || (how === 'stay' && this.inPlay.filter(q => q.shares == null).length < 2);
+    if (last && !s.last) { s.last = 'now'; this.emit('lastturn', {}); }
   }
 
   // ---------------------------------------------------------------- cards moving
@@ -893,6 +895,13 @@ export class Table extends BaseTable {
 
 // Deck tricks that work at the table
 const DECK_TRICKS = {
+  eggbasket: { on: { pile: ({ s }) => { if (s.how === 'play' && s.play.n === 2) s.xmult(1.5); } } },
+  scarecrow: { mods: { dealt: v => v + 1 }, on: { pile: ({ s }) => { if (s.how === 'catch') s.xmult(2); } } },
+  fox: { on: { pile: ({ s }) => { if (s.lie) s.xmult(s.play.trues ? 2 : 0.75); } } },
+  stampede: { mods: { caughtDraw: v => v + 2 }, on: { pile: ({ s }) => { if (s.how === 'play' && s.play.n >= 3) s.xmult(1.75); } } },
+  sprouts: { on: { pile: ({ s }) => { if (s.has('truth')) s.chips(25); } } },
+  pasture: { on: { pile: ({ s }) => { if (s.how === 'bait') s.xmult(1.5); } } },
+  field: { mods: { susRise: (v, { t }) => t.s.play?.lie && t.s.told.lies === 1 ? v * 0.5 : v } },
   oracle: { mods: { see: v => v + 2 } },
   glass: {
     mods: { cardChips: v => v * 3 },

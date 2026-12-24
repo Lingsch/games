@@ -1,3 +1,4 @@
+import { farmPortrait } from '../art/farm-portraits.js';
 import { openGuide } from './guide.js';
 import { MARKS } from '../core/marks.js';
 // What both games' tables have in common: header, rivals, your jokers and items, the count, pop-up words.
@@ -19,7 +20,7 @@ export class Rival {
     this.blinkAt = now() + rand(1500, 5000); this.plain = cast === 'none'; this.el.classList.toggle('anon', cast === 'none');
   }
   size(w, hgt) { this.w = w; this.hh = hgt; this.el.style.width = w + 'px'; this.el.style.height = hgt + 'px'; this.cv.width = Math.round(w * DPR); this.cv.height = Math.round(hgt * DPR); this.draw(); const n = this.nm, out = o => n.style.left = n.style.right = -o + 'px', most = this.oh ?? 12; n.classList.remove('long'); out(most); if (n.scrollWidth > n.clientWidth + 1) { n.classList.add('long'); out(Math.min(6, most)); } /* a long name goes on two small lines, and never off the screen */ }
-  draw() { if (!this.w) return; const x = this.cv.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, this.cv.width, this.cv.height); portrait(x, this.cv.width, this.cv.height, this.plain ? 'shades' : this.id, this.plain ? {} : this.mood, { flip: this.flip, lw: this.w < 74 ? 2.3 : 1.9 }); }
+  draw() { if (!this.w) return; const x = this.cv.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, this.cv.width, this.cv.height); (this.scr.game.id === 'lie' ? farmPortrait : portrait)(x, this.cv.width, this.cv.height, this.plain ? 'shades' : this.id, this.plain ? {} : this.mood, { name: this.name, flip: this.flip, lw: this.w < 74 ? 2.3 : 1.9 }); }
   set(m, ms) { this.mood = { ...m }; this.draw(); clearTimeout(this.tm); if (ms) this.tm = setTimeout(() => { if (this.el.isConnected) { this.mood = this.rest || {}; this.draw(); } }, ms); }
   tick(t) { if (t > this.blinkAt && !this.still && !this.out) { this.blinkAt = t + rand(1800, 6000); const m = this.mood; if (!Object.keys(m).length || m === this.rest) { this.mood = { ...m, eye: .08 }; this.draw(); setTimeout(() => { if (this.el.isConnected && this.mood.eye === .08) { this.mood = m; this.draw(); } }, 110); } } }
   count(n) { if (this.n === n) return; this.n = n; this.cnt.textContent = num(n); this.cnt.classList.toggle('low', n <= 3); }
@@ -30,7 +31,7 @@ export class Rival {
 
 export class TableScreen {
   constructor(app, run, t) {
-    this.app = app; this.run = run; this.t = t; this.game = run.game; this.busy = 0; this.events = []; this.lastT = now(); this.scale = 1; this.paused = false; this.over = false; this.cards = new Map(); this.offs = []; this.back = app.profile.s.shared.back || 'lotus';
+    this.app = app; this.run = run; this.t = t; this.game = run.game; this.busy = 0; this.events = []; this.lastT = now(); this.scale = 1; this.paused = false; this.over = false; this.cards = new Map(); this.offs = []; this.back = (this.game.id === 'lie' ? 'farm-' : '') + app.profile.s[this.game.id].looks.back;
     // A device preference, separate from the test panel's whole-table time scale.
     t.setPlaySpeed(set.playSpeed);
     this.offs.push(onSetting((key, value) => { if (key === 'playSpeed') t.setPlaySpeed(value); }));
@@ -48,7 +49,7 @@ export class TableScreen {
     this.cN = h('b', '0'); this.mN = h('b', '0'); this.cBox = h('div.tab.chips', this.cN, h('span', 'chips')); this.mBox = h('div.tab.mult', this.mN, h('span', 'mult')); this.what = h('div.what'); this.countBox = h('div.count', this.what, h('div.pair', this.cBox, h('i.by', '×'), this.mBox), this.exBox = h('div.exs2'));
     this.plaque = h('div.plaque'); this.ruleBox = h('div.rulebox');
     this.el.append(this.boardAt, this.light, this.field, this.hud, this.tags, this.ruleBox, this.rivalBox, this.tray, this.jokerBox, this.plaque, this.layer, this.items, this.countBox, this.words); this.fx = new Fx(this.el);
-    const b = this.app.profile.s.shared.board || 'limestone'; this.boardId = b; this.fx.dust((BOARD[b] || BOARD.limestone).mote);
+    const b = (this.game.id === 'lie' ? 'farm-' : '') + this.app.profile.s[this.game.id].looks.board; this.boardId = b; this.fx.dust((BOARD[b] || BOARD.limestone).mote);
     this.rivals = {}; for (const s of v.seats) if (s.seat) { const r = new Rival(this, s, this.cast(s)); this.rivals[s.seat] = r; this.rivalBox.append(r.el); r.sp = new Spr(r.el, { k: 300, d: 18 }); r.count(s.cards); }
     this.buildJokers(v); this.buildItems(v); this.showRule(v.rule); roll(this.score, v.score, 0); if (v.bet) this.setBar(v.score, v.bet); else { this.hud.classList.add('classic'); this.goldN.parentNode.style.display = 'none'; }
   }

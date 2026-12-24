@@ -153,3 +153,10 @@ Rod found that guaranteed card removal was too powerful and requested a shop bui
 The first two regular wins offer a choice of playing cards and a choice of marks, in that order. Later gates vary the order. A mark pick applies to one unmarked card. Cards and marks are available in shared and separate play.
 
 The game should work offline, including both modes, markets and local progress. Settings reports readiness once the installed game is cached. A standalone HTML build also runs locally.
+
+## 24 December 2026, version 1.5.0
+
+- Each deck has eight independent wins to earn. Collection → Record opens setup for the chosen deck. Repeating a win gives no additional check.
+- Lie has its own farm decks, art, rivals, goals, equipment names, boards and backs. Only Slap uses the Egyptian theme and its four single-rank court decks.
+- Seat the player with at least two independent rivals in Bullshit. When the twins share one hand, add another rival. When the fifth hen leaves the Henhouse, offer a final play. Stallion gives that last play as soon as the first hen leaves.
+- Guide → Materials lists all eight materials in each game, with plain and upgraded examples, timing, and the spell that applies each one. Both the deck and the enlarged card link to the guide.

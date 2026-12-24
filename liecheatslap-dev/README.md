@@ -1,6 +1,16 @@
 # Lie, Cheat and Slap handoff
 
-24 December 2026, version 1.4.0. This revision supersedes the 1.3.0 handoff.
+24 December 2026, version 1.5.0. This revision supersedes the 1.4.0 handoff.
+
+## Farm tables, deck records and the materials guide
+
+Lie takes place on a farm. The 34 decks have farm rules and unlocks. Egg Basket, Scarecrow, Fox in the Coop and Stampede replace the four single-rank face decks. Old runs on the four retired decks cannot resume. The first table seats you with two rivals. Every deal, including Classic, Custom, Trials and boss tables, has at least two independent opposing hands. The Henhouse no longer continues in a two-player rotation.
+
+Collection → Record tracks each of eight difficulties on each deck. Tap a deck to play the next unbeaten difficulty. A win on one deck never unlocks a difficulty on another. There are 288 Slap hearts and 272 Lie ribbons. Old profiles keep wins documented by a deck's highest difficulty and recent history. Unrecorded wins are left blank.
+
+Guide → Materials and Deck → Materials explain all eight materials in each game. Tap a card with a material and choose Material guide to jump to its example and spell. The guide also covers cartouches and card ribbons.
+
+On iPhone, open the live game in Safari. Tap Share, Add to Home Screen, then Add. Leave Open as Web App on if shown. Launch the icon once online and check Settings for Ready offline. The standalone HTML is a separate local build.
 
 ## Markets and offline play in 1.4.0
 
@@ -21,7 +31,7 @@ Cards enter the next deal and can go to any seat at a shared table. In Lie they 
 
 ## Guide and controls in 1.2.1
 
-Open Guide on the title or Game guide from Pause. Search the selected game, or browse Basics, Combos or Moves, The run and Bosses. Tap a gatekeeper’s rule at a gate, Rule explained on their portrait, or a combo or move in its list to see its entry. The guide uses the same examples in every location. Switching games inside it leaves the run alone.
+Open Guide on the title or Game guide from Pause. Search the selected game, or browse Basics, Combos or Moves, The run, Materials and Bosses. Tap a gatekeeper’s rule at a gate, Rule explained on their portrait, or a combo or move in its list to see its entry. The guide uses the same examples in every location. Switching games inside it leaves the run alone.
 
 X closes the current menu. At the gate or market it saves and leaves. Closing a scroll or box with X asks before discarding unclaimed picks. In Settings, Rival card speed adjusts future rival play delays from 0.5× to 3× in steps of 0.25×. Default is 1×. This preference stays on the device. It leaves valid slap windows, planned hand actions, grace periods, player timers and calls alone. Counting speed is separate.
 
@@ -38,7 +48,7 @@ Play both games at https://lingsch.github.io/games/liecheatslap/. The eight gate
 | Gatekeepers (bosses) | 17 | 17 |
 | Trials (ready-made hard runs) | 12 | 12 |
 
-Both games have eight levels of difficulty. They share 12 tables and 24 card backs, and nothing else carries over.
+Both games have eight levels of difficulty. Each has its own tables, card backs, unlock goals and records.
 
 Still untested: a real phone, the sound by ear, save sync with Rod's own key, and the difficulty with real people. The win rates were tuned with simulated players.
 
@@ -90,8 +100,8 @@ These answers are the spec. `DECISIONS.md` has them in full, with every deck and
 Both games
 
 - The run works like Balatro's, and jokers do the same jobs.
-- Two games, switched on the title screen. Only tables and card backs carry over.
-- One to six rivals. They never hold jokers, but each gatekeeper has its own advantage.
+- Two games, switched on the title screen. Each keeps its own tables and card backs.
+- One to six rivals in Slap and two to six in Lie. They never hold jokers, but each gatekeeper has its own advantage.
 - Eight levels carry the pressure, and the harder ones earn decks, jokers, marks, backs and tables.
 - About 30 decks: one-face decks, 26-card decks, trick decks, rule decks and a few with two rules. Rule decks are harder and give no bonus for it.
 - Custom runs are open from the start. A test panel can change rules, hand out any joker or card, jump to any gate, and slow or pause time.
@@ -114,7 +124,7 @@ Rod went to sleep with "just use what I've answered and vibes the rest". Claude 
 
 Both games
 
-- The world: a card hall for the dead, painted like a tomb. Levels are how heavy your heart is.
+- Slap takes place in an Egyptian hall and awards hearts. Lie takes place on a farm and awards ribbons.
 - 24 trials, a reward (an omen) for skipping a table, and a look at your nearest unlocks after each run.
 - Using the test panel in a normal run stops that run from earning unlocks. It still saves.
 - Progress and runs follow the player between devices. Settings stay on each device.
@@ -130,28 +140,28 @@ Slap
 Lie
 
 - Everyone draws from your edited deck. Rivals know how many of each rank are possible when deciding whether to call.
-- Emptying your hand wins the round. If a rival does it first you get one last turn, except on Devourer.
+- Emptying your hand wins the round. If a rival does it first you get one last turn, except on Stallion.
 - An eye on each rival shows how much they suspect you, and tells show on their faces.
 - A big pile pays more. Tuning added three more bonuses: for a small hand, for false cards that get past, and for a crowded table.
 - A wrong caller misses a turn.
-- Dawn comes after 22 laps on Feather or 21 on the higher hearts.
+- Dawn comes after 18 laps on Chick or 17 on the higher ribbons.
 
 ## Changes in 1.2
 
-A card can have a mark, a material and a cartouche at the same time. Open Deck and choose All 16 marks for a guide. Card selections always include at least two marks. See the 1.4.0 section for the current dealing and market rules.
+A card can have a mark, a material and a cartouche or card ribbon at the same time. Open Deck and choose All 16 marks for a guide. Card selections always include at least two marks. See the 1.4.0 section for the current dealing and market rules.
 
-| Gate | Standard Feather Slap boss | Standard Feather Lie boss with one rival |
+| Gate | Standard Feather Slap boss | Farmstead Chick boss with two rivals |
 |---|---:|---:|
-| 1 | 2,800 | 1,200 |
-| 2 | 6,800 | 3,800 |
-| 3 | 12,800 | 7,600 |
-| 4 | 24,000 | 12,600 |
-| 5 | 44,000 | 20,000 |
-| 6 | 84,000 | 32,000 |
-| 7 | 160,000 | 51,000 |
-| 8 | 300,000 | 80,000 |
+| 1 | 2,800 | 1,620 |
+| 2 | 6,800 | 5,100 |
+| 3 | 12,800 | 10,300 |
+| 4 | 24,000 | 17,000 |
+| 5 | 44,000 | 27,000 |
+| 6 | 84,000 | 43,200 |
+| 7 | 160,000 | 68,900 |
+| 8 | 300,000 | 108,000 |
 
-Geb and the Weigher add 25% to their own bets. The Forty-Two have a crowd adjustment. Winning both regular tables in a gate guarantees both a god card and a spell across the two original stalls. The last five offered jokers are avoided when another suitable joker is available in the same rarity. The rare weight rises from 5% to 12% over the eight gates.
+Geb and the Weigher add 25% to their own bets. The Henhouse has a crowd adjustment. Winning both regular tables in a gate guarantees both a god card and a spell across the two original stalls. The last five offered jokers are avoided when another suitable joker is available in the same rarity. The rare weight rises from 5% to 12% over the eight gates.
 
 ## How the code is laid out
 
@@ -164,7 +174,7 @@ The engine in `src/core` knows nothing about the screen. Every frame the screen 
 | A joker's name, text, price or rarity | `src/content/slap.js`, `src/content/lie.js`. Each game's god cards, gatekeepers, and own spells and amulets are worded there too |
 | Card bonuses, badges and sealed offers | `src/core/marks.js`, `src/art/marks.js`, `src/art/market.js`, `src/core/run.js`, `src/ui/market.js` |
 | What a joker does | `jokers.js` in `slap/` and `lie/`. How effects are built: `src/core/effects.js` |
-| Wording of what both games share: spells, curses, amulets, omens, scrolls and boxes, rivals, tables, backs | `src/content/shared.js` |
+| Shared item effects and game-specific names | `src/content/shared.js`, `src/content/farm.js` and `src/content/lie.js` |
 | What spells, curses, amulets and omens do | `src/core/items.js`, then `spells.js` and `amulets.js` in both folders |
 | Decks | `slap/decks.js`. For Lie, names in `src/content/lie.js` and cards in `lie/decks.js` |
 | Difficulty levels | `levels.js` in both folders. Lie's wording is in `src/content/lie.js` |

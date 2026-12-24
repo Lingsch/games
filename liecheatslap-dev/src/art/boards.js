@@ -1,4 +1,5 @@
-// The twelve table tops. Drawn once at screen size, then lit by the stage.
+// The twelve tables in each game. Drawn once at screen size, then lit by the stage.
+import { farmBoards } from './farm.js';
 import { C, Brush, mural, pave, canvas, rng, shade } from './kit.js';
 import { B } from './beasts.js';
 import { P } from './props.js';
@@ -22,6 +23,7 @@ export const BOARD = {
   stars: { base: '#141c47', mote: '#ffe9a6', draw(a, w, h) { for (let y = 22, k = 0; y < h; y += 34, k++) for (let x = 20 + (k % 2) * 20; x < w; x += 40) a.at(x, y, .13, 0, b => P.star(b, { lw: 0, c: '#c79a3c' })); border(a, w, h, '#c79a3c', '#2f6fb5'); a.o(w / 2, h * .5, Math.min(w, h) * .37, '#141c47', 0); ring(a, w / 2, h * .5, Math.min(w, h) * .4, '#c79a3c', .5); } },
   temple: { base: '#57503f', mote: '#ece3cc', draw(a, w, h) { const s = 46; for (let y = 0; y < h + s; y += s / 2) for (let x = (y / (s / 2) % 2) * s / 2; x < w + s; x += s) a.s(`${x},${y - s / 2}! ${x + s / 2},${y}! ${x},${y + s / 2}! ${x - s / 2},${y}!`, (y / (s / 2)) % 2 ? '#665e4a' : '#3b362b', 1, '#2a261e'); border(a, w, h, '#8f3a22', '#d9c08c'); ring(a, w / 2, h * .5, Math.min(w, h) * .4, '#d9c08c', .35); } },
   goldleaf: { base: '#a87a22', mote: '#fff3c0', draw(a, w, h, r) { for (let y = 0; y < h; y += 88) for (let x = 0; x < w; x += 88) { a.r(x, y, 88, 88, shade('#a87a22', (r() - .4) * .3), .7, '#7d5814'); a.l(`${x + r() * 80},${y + 4} ${x + r() * 80},${y + 84}`, .5, '#d9b04c'); } border(a, w, h, '#4c3408', '#f0d27a'); ring(a, w / 2, h * .5, Math.min(w, h) * .4, '#4c3408', .45); a.c.save(); a.c.globalAlpha = .28; a.at(w / 2, h * .5, Math.min(w, h) / 150, 0, b => B.vulture(b)); a.c.restore(); } },
+  ...farmBoards,
 };
 export function drawBoard(id, w, h, px) {
   const b = BOARD[id] || BOARD.limestone, c = canvas(w * px, h * px), x = c.getContext('2d'); x.scale(px, px); fill(x, w, h, b.base);

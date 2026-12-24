@@ -31,11 +31,11 @@ window.GAMES = [
   {
     title: "Lie, Cheat and Slap",
     folder: "liecheatslap",
-    version: "Build 1.4.0",
+    version: "Build 1.5.0",
     updated: "December 2026",
     kind: "Two card roguelites in one",
-    blurb: "You are dead, and the only way past the western horizon is through eight gates of card players. In Slap you play Egyptian Ratscrew: everybody feeds one pile, and the first hand down on a double, a sandwich or a run takes it. In Lie you play Bullshit: cards go down face down, somebody says what they are, and you decide whether to believe it. Meet the bet, get paid, buy jokers that bend the rules, and sit down at the next table.",
-    facts: ["226 jokers, 70 decks, 32 card marks", "8 levels of difficulty, 24 trials", "Plays offline"],
+    blurb: "Slap your way through the gates of ancient Egypt in Egyptian Ratscrew. Spot doubles, sandwiches and runs before your rivals do. Or take a seat at the county fair for Bullshit. Slip a bluff past the farm animals, call their lies and empty your hand. Each deck has eight difficulties to beat.",
+    facts: ["226 jokers, 70 decks, 32 card marks", "560 deck challenges, 24 trials", "Plays offline"],
     accent: "#e0674a"
   },
   {

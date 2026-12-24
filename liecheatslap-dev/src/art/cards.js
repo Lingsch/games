@@ -1,3 +1,6 @@
+import { farmBack } from './farm.js';
+import { farmBust } from './farm-portraits.js';
+import { farmGood } from './farm-goods.js';
 import { drawGoods, drawMarkChoice } from './market.js';
 import { drawMark } from './marks.js';
 // Every card in the game: playing cards, jokers, gods, spells, curses, amulets, jars, backs.
@@ -51,7 +54,13 @@ function drawFace(x, px, card, four) {
   if (pp.over) { x.save(); plate(x); x.clip(); const a = new Brush(x, 1.4); pp.over(a, rng(up)); x.restore(); pave(x, 'grain', W, H, .3, .5); }
   mural(x, W, H, px, card.rank + (card.suit || 'j'), a => {
     a.lw = 1.5;
-    if (blank) { a.at(card.mark ? 65 : 50, 70, .5, 0, b => { b.ink = '#26231f'; P.pyramid(b); }); return; }
+    if (blank) { a.at(card.mark ? 65 : 50, 70, .5, 0, b => { b.ink = '#26231f'; if (card.game === 'lie') b.s('-37,30! -44,7! -24,-29! 19,-36! 44,-10! 36,29!', '#766f68', 2); else P.pyramid(b); }); return; }
+    if (card.rank === 0 && card.game === 'lie') {
+      a.r(9, 9, 82, 122, '#f7c444', 1.2, null, 5);
+      a.at(50, 61, .8, 0, b => farmBust(b, 'rooster', { mouth: 'smile' }));
+      a.c.fillStyle = C.ink; a.c.font = '900 15px Lintel'; a.c.textAlign = 'center'; a.c.fillText('WILD', 50, 123);
+      return;
+    }
     if (card.rank === 0) { // the wild Joker: the mouse who dines like a lord
       a.r(10, 9, 80, 122, '#e9cfa0', 0); a.r(10, 98, 80, 33, C.ochre, 0); a.at(50, 60, .86, 0, b => { b.at(-6, 28, .5, 0, c => P.chair(c)); b.at(0, -4, .8, 0, c => B.mouse(c)); b.at(34, -16, .4, 14, c => P.lotus(c)); }); a.r(10, 9, 80, 122, null, 1, null, 2);
       a.c.fillStyle = C.red; a.c.font = '900 15px Lintel'; a.c.textAlign = 'center'; a.c.fillText('JOKER', 50, 125); return;
@@ -70,7 +79,23 @@ function drawFace(x, px, card, four) {
         continue;
       }
       a.c.save(); if (f) { a.c.translate(W, H); a.c.rotate(Math.PI); } a.c.fillStyle = ink; a.c.font = `900 ${card.rank === 10 ? 27 : 32}px Lintel`; a.c.textAlign = 'center'; a.c.letterSpacing = card.rank === 10 ? '-3.2px' : '0px'; a.c.fillText(r, card.rank === 10 ? 14.8 : 16, 31.5); a.c.letterSpacing = '0px'; a.at(16, 44.5, .165, 0, b => b.p(SUIT[card.suit], ink, 0)); a.c.restore(); }
-    if (card.rank === 1) { // the winged disc
+    if (card.game === 'lie' && card.rank === 1) {
+      a.at(card.mark ? 64 : 50, 70, card.mark ? .8 : 1, 0, b => {
+        for (let i = 0; i < 14; i++) b.at(0, 0, 1, i * 360 / 14, d => d.e(0, -26, 6.6, 12, i % 2 ? '#f5a82e' : '#ffd860', .8));
+        b.o(0, 0, 21, C.bone, 1.4);
+        b.at(0, 0, .36, 0, d => d.p(SUIT[card.suit], ink, 0));
+      });
+    }
+    else if (card.game === 'lie' && card.rank > 10) {
+      const index = 'SHCD'.indexOf(card.suit);
+      const animal = [['dog','rabbit','goat','duck'],['cow','hen','sheep','cat'],['bull','rooster','ram','horse']][card.rank - 11][index];
+      const field = ['#86b9c9','#eba898','#a6c479','#f2c25d'][index];
+      a.r(31, 9, 61, 121, field, 1.2, C.ink, 4);
+      a.r(32, 94, 59, 34, '#587944', 0);
+      a.at(card.mark ? 65 : 61, 66, card.mark ? .55 : .65, 0, b => farmBust(b, animal, { mouth: 'smile' }));
+      a.at(62, 113, .14, 0, b => b.p(SUIT[card.suit], C.bone, 0));
+    }
+    else if (card.rank === 1) { // the winged disc
       // Give the mark the left wing without covering the central suit.
       if (card.mark) { a.c.save(); a.c.translate(23, 14); a.c.scale(.8, .8); }
       for (const f of [0, 1]) a.at(50, 70, 1, 0, b => { for (let i = 0; i < 8; i++) b.s(`10,${-9 + i * 2.6}! ${44 - i * 1.6},${-15 + i * 4.4} ${45 - i * 1.8},${-10 + i * 4.8} 10,${-5 + i * 2.8}!`, [C.turq, C.lapis, C.red][i % 3], .6); for (let i = 0; i < 6; i++) b.s(`8,${-11 + i * 3.6}! ${26 - i},${-14 + i * 4.6} ${27 - i},${-10 + i * 4.8} 8,${-7 + i * 3.8}!`, [C.gold, C.sand][i % 2], .6); }, f);
@@ -92,7 +117,13 @@ function drawFace(x, px, card, four) {
       a.at(cx, cy, size, j > 0 ? 180 : 0, b => b.p(SUIT[card.suit], ink, 0));
     }
   }, { wear: .35, grain: .4 });
-  if (card.seal) { const a = new Brush(x, 1.2); a.at(84, 22, .2, 0, b => { b.r(-26, -44, 52, 80, SEALS[card.seal], 1, null, 24); b.r(-30, 38, 60, 8, SEALS[card.seal], 1); b.at(0, -4, .62, 0, c => (card.seal === 'red' ? P.flame : card.seal === 'gold' ? P.ankh : card.seal === 'blue' ? P.star : P.scroll)(c, { c: C.bone })); }); }
+  if (card.seal && card.game === 'lie') {
+    const a = new Brush(x, 1.1), color = SEALS[card.seal];
+    a.s('78,19! 90,19! 91,35! 84,31! 77,35!', color, 1);
+    a.o(84, 19, 10, color, 1); a.o(84, 19, 6, C.bone, .75);
+    a.at(84, 19, .1, 0, b => P.star(b, { c: color }));
+  }
+  else if (card.seal) { const a = new Brush(x, 1.2); a.at(84, 22, .2, 0, b => { b.r(-26, -44, 52, 80, SEALS[card.seal], 1, null, 24); b.r(-30, 38, 60, 8, SEALS[card.seal], 1); b.at(0, -4, .62, 0, c => (card.seal === 'red' ? P.flame : card.seal === 'gold' ? P.ankh : card.seal === 'blue' ? P.star : P.scroll)(c, { c: C.bone })); }); }
   if (stacked) drawMark(x, card.mark, 20, 43, 36);
   else if (card.mark && card.markFit === 'narrow') drawMark(x, card.mark, 19, 73, 34);
   else if (card.mark) drawMark(x, card.mark, 23.5, 76, 42);
@@ -128,7 +159,7 @@ export const BACK_ART = {
   gold: ['#d9a534', a => { for (let i = -6; i < 16; i++) a.l(`${i * 10},-5 ${i * 10 + 40},145`, 4, i % 2 ? '#e9c05b' : '#c48c24'); }, a => { a.at(50, 70, .9, 0, b => B.vulture(b)); }],
 };
 function drawBack(x, px, id) {
-  const [bg, pat, mid] = BACK_ART[id] || BACK_ART.lotus; base(x, px, C.bone, 'back');
+  const [bg, pat, mid] = id?.startsWith('farm-') ? farmBack(id) : BACK_ART[id] || BACK_ART.lotus; base(x, px, C.bone, 'back');
   mural(x, W, H, px, id, a => { a.lw = 1.3; a.c.save(); a.c.beginPath(); a.c.roundRect(6, 6, 88, 128, 4); a.c.clip(); a.r(0, 0, W, H, bg, 0); pat(a); a.c.restore();
     a.r(6, 6, 88, 128, null, 1.4, null, 4); a.r(9.5, 9.5, 81, 121, null, 1, C.gold, 2.5); mid(a); }, { wear: .5, grain: .5 });
   edge(x, '#c8b48a');
@@ -203,4 +234,9 @@ const drawers = {
     frame(x, px, ['#2b7d78', '#a5d6c8'], a => { a.r(-60, -80, 120, 160, '#55b8aa', 0); for (let i = 0; i < 12; i++) a.at(0, 0, 1, i * 30, c => c.s('-2,0! -12,-120! 12,-120! 2,0!', '#63c4b6', 0)); const L = E.split(' '), n = L.length, w = n > 3 ? 38 : 44; L.forEach((t, i) => { const r = { A: 1, J: 11, Q: 12, K: 13 }[t.slice(0, -1)] || +t.slice(0, -1), c = render('face', { rank: r, suit: t.slice(-1) }, Math.round(w * px * 1.4)); a.c.save(); a.c.translate((i - (n - 1) / 2) * (n > 3 ? 15 : 20), Math.abs(i - (n - 1) / 2) * 5 - 2); a.c.rotate((i - (n - 1) / 2) * .16); a.c.drawImage(c, -w / 2, -w * .7, w, w * 1.4); a.c.restore(); }); }, 'combo' + o.id); },
 };
 // Render any card to a canvas `w` pixels wide.
-export function render(kind, o, w) { const px = w / W, c = canvas(W * px, H * px), x = c.getContext('2d'); x.scale(px, px); drawers[kind](x, px, o); return c; }
+export function render(kind, o, w) { const px = w / W, c = canvas(W * px, H * px), x = c.getContext('2d'); x.scale(px, px);
+  if (o.game === 'lie' && ['joker', 'god', 'spell', 'curse', 'amulet'].includes(kind)) {
+    const colors = { joker: RARE[o.r || 'C'], god: ['#26576c','#ffcf50'], spell: ['#307251','#ffdfa3'], curse: ['#552347','#e07874'], amulet: ['#8e4a25','#ffc766'] };
+    frame(x, px, colors[kind], a => farmGood(a, kind, o), o.id);
+  } else drawers[kind](x, px, o);
+  return c; }

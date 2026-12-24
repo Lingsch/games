@@ -1,5 +1,4 @@
-// What outlives a run: unlocks, marks, records, the collection. One profile holds both games. They share boards and
-// card backs and nothing else.
+// What outlives a run: unlocks, marks, records, the collection. One profile holds two independent games.
 //
 // A goal's need is one of:
 //   { stat: 'knockouts', n: 50 }          added up over every run
@@ -10,13 +9,12 @@
 //   { winDeck: 'jacks' } { winDecks: [] } won with these decks
 //   { winHeart: 4 }                       won on this heart or a harder one
 //   { found: 40 }                         different jokers owned
-//   { game: 'slap', ... }  { each: true } only for boards and backs, which otherwise count both games together
 import { GAME_LIST } from './run.js';
 import { BOARDS, BACKS } from '../content/shared.js';
 
-const SHARED_NEEDS = {
+const LOOK_GOALS = {
   boards: {
-    ochre: { stat: 'rounds', n: 10 }, lapis: { game: 'slap', wins: 1 }, malachite: { game: 'lie', wins: 1 }, papyrus: { found: 40 },
+    ochre: { stat: 'rounds', n: 10 }, lapis: { wins: 1 }, malachite: { combo: 'sandwich', n: 40 }, papyrus: { found: 40 },
     river: { best: 'gate', n: 5 }, granite: { winHeart: 4 }, carnelian: { best: 'score', n: 50000 }, stars: { decks: 6 }, temple: { winHeart: 6 }, goldleaf: { winHeart: 8 },
   },
   backs: {
@@ -24,12 +22,39 @@ const SHARED_NEEDS = {
     pyramids: { best: 'gate', n: 4 }, sun: { best: 'gate', n: 6 }, moon: { best: 'gate', n: 8 }, cobra: { wins: 1 },
     jackal: { stat: 'keepers', n: 10 }, cat: { stat: 'keepers', n: 25 }, bees: { best: 'gold', n: 50 },
     falcon: { winHeart: 2 }, ankh: { winHeart: 3 }, djed: { winHeart: 4 }, crocodile: { winHeart: 5 }, lioness: { winHeart: 6 }, serpent: { winHeart: 7 }, gold: { winHeart: 8 },
-    ibis: { found: 80 }, boat: { each: true }, flames: { best: 'score', n: 100000 },
+    ibis: { found: 80 }, boat: { decks: 2 }, flames: { best: 'score', n: 100000 },
   },
 };
 
+// The artwork shares palette slots. Each game earns and equips its own set.
+const FARM_GOALS = {
+  boards: {
+    ochre: [{ stat: 'truthsPassed', n: 12 }, 'Tell 12 truths that pass'],
+    lapis: [{ stat: 'baits', n: 15 }, 'Make 15 Baits'],
+    malachite: [{ wins: 1 }, 'Win a run of Lie'],
+    papyrus: [{ combo: 'web', n: 10 }, 'Make 10 Webs of Lies'],
+    river: [{ stat: 'emptied', n: 8 }, 'Empty your hand to win 8 rounds'],
+    carnelian: [{ combo: 'proof', n: 5 }, 'Make 5 Proofs'],
+    stars: [{ decks: 6 }, 'Win with 6 farm decks'],
+  },
+  backs: {
+    reeds: [{ stat: 'liesPassed', n: 8 }, 'Get away with 8 lies'],
+    waves: [{ stat: 'catches', n: 15 }, 'Catch 15 lies'],
+    feathers: [{ combo: 'half', n: 20 }, 'Play 20 Half-Truths'],
+    jackal: [{ stat: 'cleanKeepers', n: 10 }, 'Beat 10 gatekeepers without getting caught'],
+    cat: [{ stat: 'fourPassed', n: 12 }, 'Get away with 4 cards at once 12 times'],
+    flames: [{ combo: 'whopper', n: 40 }, 'Play 40 Whoppers'],
+  },
+};
+const looks = () => ({ boards: {}, backs: {}, board: 'limestone', back: 'lotus' });
+function credit(g, deck, heart) {
+  if (!Number.isInteger(heart) || heart < 1 || heart > 8) return;
+  const list = g.clears[deck] ||= [];
+  if (!list.includes(heart)) list.push(heart);
+}
+
 const copy = o => JSON.parse(JSON.stringify(o));
-const fresh = () => ({ runs: 0, wins: 0, losses: 0, stats: {}, combos: {}, best: {}, runBest: {}, marks: {}, jokerMarks: {}, found: {}, open: { decks: {}, jokers: {} }, history: [] });
+const fresh = () => ({ runs: 0, wins: 0, losses: 0, stats: {}, combos: {}, best: {}, runBest: {}, marks: {}, clears: {}, looks: looks(), jokerMarks: {}, found: {}, open: { decks: {}, jokers: {} }, history: [] });
 const sum = (list, f) => list.reduce((n, x) => n + f(x), 0);
 const most = (list, f) => list.reduce((n, x) => Math.max(n, f(x)), 0);
 
@@ -38,22 +63,42 @@ export class Profile {
 
   static load(obj) {
     const s = obj ? copy(obj) : {};
-    s.v = 1;
+    s.v = 2;
     for (const id of ['slap', 'lie']) {
       const base = fresh(), have = s[id] || {};
       s[id] = { ...base, ...have, open: { ...base.open, ...(have.open || {}) } };
+      const g = s[id];
+      // Older saves stored only the best win and the last twenty results.
+      // Never fill in unplayed levels or transfer wins from retired decks.
+      if (!have.clears) {
+        for (const [deck, heart] of Object.entries(g.marks)) {
+          if (GAME_LIST[id].decks[deck]) credit(g, deck, heart);
+          else delete g.marks[deck];
+        }
+        for (const r of g.history) if (r.won && GAME_LIST[id].decks[r.deck]) credit(g, r.deck, r.heart);
+      }
+      if (!have.looks && id === 'slap' && s.shared) g.looks = { ...looks(), ...s.shared };
     }
-    s.shared = { boards: {}, backs: {}, board: 'limestone', back: 'lotus', ...(s.shared || {}) };
+    delete s.shared;
     return new Profile(s);
   }
   save() { return copy(this.s); }
 
   need(game, kind, id) {
-    if (kind === 'boards' || kind === 'backs') return SHARED_NEEDS[kind][id] || null;
+    if (kind === 'boards' || kind === 'backs') {
+      if (game === 'lie' && FARM_GOALS[kind][id]) return FARM_GOALS[kind][id][0];
+      return LOOK_GOALS[kind][id] || null;
+    }
     const def = GAME_LIST[game][kind][id];
     return def ? def.need || null : null;
   }
   words(game, kind, id) {
+    if (game === 'lie' && FARM_GOALS[kind]) {
+      const goal = FARM_GOALS[kind][id];
+      if (goal) return goal[1];
+      const n = LOOK_GOALS[kind][id]?.winHeart;
+      if (n) return 'Win a run on ' + GAME_LIST.lie.hearts[n - 1].name + (n === 8 ? '' : ' or harder');
+    }
     if (kind === 'boards') return (BOARDS.find(x => x.id === id) || {}).goal || null;
     if (kind === 'backs') return (BACKS.find(x => x.id === id) || {}).goal || null;
     return (GAME_LIST[game][kind][id] || {}).goal || null;
@@ -63,7 +108,6 @@ export class Profile {
   progress(need, games) {
     const list = games.map(g => this.s[g]);
     const wonDecks = g => Object.keys(g.marks).filter(d => g.marks[d] > 0);
-    if (need.each) return { have: list.filter(g => g.wins > 0).length, need: list.length };
     if (need.stat) return { have: sum(list, g => g.stats[need.stat] || 0), need: need.n };
     if (need.combo) return { have: sum(list, g => sum([].concat(need.combo), c => g.combos[c] || 0)), need: need.n };
     if (need.best) return { have: most(list, g => g.best[need.best] || 0), need: need.n };
@@ -81,21 +125,27 @@ export class Profile {
   goal(game, kind, id) {
     const need = this.need(game, kind, id);
     if (!need) return null;
-    const both = kind === 'boards' || kind === 'backs', p = this.progress(need, both ? (need.game ? [need.game] : ['slap', 'lie']) : [game]);
+    const p = this.progress(need, [game]);
     return { text: this.words(game, kind, id), have: Math.min(p.have, p.need), need: p.need, done: this.open(game, kind, id) || p.have >= p.need };
   }
 
   open(game, kind, id) {
     if (!this.need(game, kind, id)) return true;
-    if (kind === 'boards' || kind === 'backs') return !!this.s.shared[kind][id];
+    if (kind === 'boards' || kind === 'backs') return !!this.s[game].looks[kind][id];
     return !!this.s[game].open[kind][id];
   }
   locked(game) { return Object.keys(GAME_LIST[game].jokers).filter(id => !this.open(game, 'jokers', id)); }
   mark(game, deck) { return this.s[game].marks[deck] || 0; }
-  // The hardest heart you may start a run on: one past the hardest you have beaten
-  topHeart(game) { return Math.min(8, 1 + most(Object.values(this.s[game].marks), x => x)); }
+  beaten(game, deck, heart) { return !!this.s[game].clears[deck]?.includes(heart); }
+  cleared(game, deck) { return this.s[game].clears[deck]?.length || 0; }
+  topHeart(game, deck) {
+    const max = GAME_LIST[game].hearts.length;
+    let n = 1;
+    while (n < max && this.beaten(game, deck, n)) n++;
+    return n;
+  }
   found(game, kind, id) { return !!((this.s[game].found[kind] || {})[id]); }
-  pick(kind, id) { if (this.open(null, kind + 's', id)) this.s.shared[kind] = id; }
+  pick(game, kind, id) { if (this.open(game, kind + 's', id)) this.s[game].looks[kind] = id; }
 
   // Take in what a run has done since the last time. Returns what that unlocked.
   record(run) {
@@ -116,6 +166,7 @@ export class Profile {
       const won = !!(r.result && r.result.won);
       g.runs++; if (won) g.wins++; else g.losses++;
       if (won) {
+        credit(g, r.deck, r.heart);
         g.marks[r.deck] = Math.max(g.marks[r.deck] || 0, r.heart);
         for (const j of r.jokers) g.jokerMarks[j.id] = Math.max(g.jokerMarks[j.id] || 0, r.heart);
         g.stats.decksWon = Object.keys(g.marks).length;
@@ -134,9 +185,9 @@ export class Profile {
         if (this.open(game, kind, id)) continue;
         const goal = this.goal(game, kind, id);
         if (goal.have < goal.need) continue;
-        if (both) this.s.shared[kind][id] = true; else this.s[game].open[kind][id] = true;
+        if (both) this.s[game].looks[kind][id] = true; else this.s[game].open[kind][id] = true;
         const name = both ? (kind === 'boards' ? BOARDS : BACKS).find(x => x.id === id).name : GAME_LIST[game][kind][id].name;
-        out.push({ game: both ? null : game, kind, id, name });
+        out.push({ game, kind, id, name });
       }
     };
     list('decks', Object.keys(GAME_LIST[game].decks));
