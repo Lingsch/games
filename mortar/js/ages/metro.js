@@ -11,6 +11,7 @@ export class Metro extends Game {
   def(b) { const l = b.lv && this.lvs?.[b.k]; return l ? l[b.lv - 1] : super.def(b); }
   tiles(b) { const [w, h] = this.size(b.k, b.r), l = []; for (let i = 0; i < w; i++) for (let j = 0; j < h; j++) l.push((b.y + j) * this.n + b.x + i); return l; }
   built(k) { return this.S.b.filter(b => b.k === k && b.done >= 1); }
+  rimOf(b) { const [w, h] = this.size(b.k, b.r), l = []; for (let i = -1; i <= w; i++) for (let j = -1; j <= h; j++) { if ((i < 0 || i === w) === (j < 0 || j === h)) continue; const x = b.x + i, y = b.y + j; if (this.inb(x, y)) l.push(y * this.n + x); } return l; }
   pull() { const p = this.S.pop, [a, b] = this.T.stop; return clamp((p - 60) / 90) * (1 - clamp((p - a) / b)) * this.T.pull[this.sl.picky]; }
   strain() { return this.T.strain[this.sl.picky] * clamp((this.S.pop - 180) / this.T.big); }
   set(k, v) { this.S[k] = v; this.dirty = true; return ''; }
@@ -22,7 +23,7 @@ export class Metro extends Game {
   beside(i, f) { const n = this.n, x = i % n, y = i / n | 0; return N4.some(([a, b]) => this.inb(x + a, y + b) && f((y + b) * n + x + a)); }
   // rails that start at the edge of your land go on to the edge of the map by themselves
   outward(i) { const S = this.S, n = this.n; let x = i % n, y = i / n | 0; S.rsrc ||= []; const [a, b] = N4.filter(([a, b]) => !this.inb(x + a, y + b) || !this.owned(x + a, y + b)).sort((p, q) => { const far = ([u, v]) => u > 0 ? n - x : u < 0 ? x : v > 0 ? n - y : y; return far(p) - far(q); })[0] || [1, 0]; let l = i; for (let k = 0; k < n; k++) { x += a; y += b; if (!this.inb(x, y)) break; const j = y * n + x; if (this.occ[j]) break; this.scrub(j); if (!this.rail[j]) { this.rail[j] = 1; S.rail.push(j); } l = j; this.on('line', { x, y }); } S.rsrc.push(l); }
-  edge(k, i) { return this.A.b[k]?.side === 'rail' ? !!this.rail[i] : super.edge(k, i); }
+  edge(k, i) { const s = this.A.b[k]?.side; return s && this.nets[s] ? !!this.nets[s][i] : super.edge(k, i); }
   // why a line cannot go here, and what a square of it costs. The ages say more about their own
   lineWhy(k, i) { const n = this.n, x = i % n, y = i / n | 0; if (!this.inb(x, y)) return 'Off the edge of the land'; if (!this.owned(x, y)) return 'You have not claimed this land yet'; if (k !== 'rail') return this.netWhy(k, i); if (this.occ[i]) return 'Something is already here'; if (this.rail[i]) return 'There are rails here already'; return this.beside(i, j => this.rl[j]) || this.border(i) ? '' : 'Start at the edge of your land, or where the rails end'; }
   netWhy(k, i) { return this.nets[k][i] ? 'It is already here' : ''; }
@@ -32,7 +33,7 @@ export class Metro extends Game {
     else { if (!F[i]) return D.none || 'There is nothing here'; F[i] = 0; S[l] = S[l].filter(j => j !== i); } this.flow(k); this.on('line', { x, y }); return '';
   }
   can(k, x, y, r = 0, self = 0) {
-    const d = this.A.b[k]; if (d?.tool) return this.lineWhy(k, y * this.n + x); const why = super.can(k, x, y, r, self); if (why || d?.clear || d?.path) return why; const T = this.tiles({ k, x, y, r }); if (T.some(i => this.rail[i])) return 'The rails run here'; if (d?.on && !T.some(i => this.nets[d.on][i])) return d.onT; if (d?.side && !this.quay(k, x, y)[0]) return 'It has to touch the rails'; return '';
+    const d = this.A.b[k]; if (d?.tool) return this.lineWhy(k, y * this.n + x); const why = super.can(k, x, y, r, self); if (why || d?.clear || d?.path) return why; const T = this.tiles({ k, x, y, r }); if (T.some(i => this.rail[i] || this.nets.el?.[i])) return 'The rails run here'; if (d?.on && !T.some(i => this.nets[d.on][i])) return d.onT; if (d?.side && !this.quay(k, x, y)[0]) return d.sideT || 'It has to touch the rails'; return '';
   }
   setPath(x, y, on) { const i = y * this.n + x, br = on && this.inb(x, y) && this.L.t[i] === WATER; if (br && this.S.m < 5) return false; if (!super.setPath(x, y, on)) return false; if (br) this.S.m -= 5; if (on) this.count('paths'); return true; }
   nextUp(b) { const u = super.nextUp(b), d = this.def(b); if (u && !u.stage && d.up && u.idea && !this.idea(u.idea)) u.why = 'Needs the idea: ' + this.A.ideas[u.idea].n; return u; }
@@ -55,7 +56,7 @@ export class Metro extends Game {
   walk() { return (this.A.walk || 9) * (1 + (this.mod.move || 0)); }
   joins(b) { return false; }
   reach() {
-    const S = this.S, hs = this.homes(), R = this.walk(), yards = [], sts = [], cnt = {}; for (const b of S.b) { const d = this.def(b); if (b.done < 1) continue; if (d.move && b.w && yards.length < 30) yards.push([...this.mid(b), this.radius(b) + .4, 1 << yards.length]); if (d.tube) { const l = this.lab[d.on], T = this.tiles(b).map(i => l[i]).filter(v => v >= 0); b.ln = T.length ? T[0] : -1; if (b.ln >= 0 && b.w) cnt[b.ln] = (cnt[b.ln] || 0) + 1; } } this.lines = Object.entries(cnt); this.lineMax = Math.max(0, ...this.lines.map(q => q[1])); const bit = {}; this.lines.filter(q => q[1] > 1).slice(0, 30).forEach(([l], i) => { bit[l] = 1 << i; }); for (const b of S.b) if (this.def(b).tube && b.done >= 1) { b.on = b.ln >= 0 && !!bit[b.ln]; if (b.on && b.w) sts.push([...this.mid(b), this.radius(b) + .4, bit[b.ln]]); }
+    const S = this.S, hs = this.homes(), R = this.walk(), yards = [], sts = [], cnt = {}; for (const b of S.b) { const d = this.def(b); if (b.done < 1) continue; if (d.move && b.w && yards.length < 30) yards.push([...this.mid(b), this.radius(b) + .4, 1 << yards.length]); if (d.tube) { const l = this.lab[d.on || d.side], T = (d.side ? this.rimOf(b) : this.tiles(b)).map(i => l[i]).filter(v => v >= 0); b.ln = T.length ? T[0] : -1; if (b.ln >= 0 && b.w) cnt[b.ln] = (cnt[b.ln] || 0) + 1; } } this.lines = Object.entries(cnt); this.lineMax = Math.max(0, ...this.lines.map(q => q[1])); const bit = {}; this.lines.filter(q => q[1] > 1).slice(0, 30).forEach(([l], i) => { bit[l] = 1 << i; }); for (const b of S.b) if (this.def(b).tube && b.done >= 1) { b.on = b.ln >= 0 && !!bit[b.ln]; if (b.on && b.w) sts.push([...this.mid(b), this.radius(b) + .4, bit[b.ln]]); }
     const mask = (l, x, y) => { let m = 0; for (const [a, b, r, k] of l) if (!(m & k) && Math.hypot(a - x, b - y) <= r) m |= k; return m; }, W = []; for (const b of S.b) { const d = this.def(b); if (!d.wk || b.done < 1) continue; const [x, y] = this.mid(b); W.push([b, x, y, d.wk, d.clerk ? 1 : 0, mask(yards, x, y), mask(sts, x, y), 0]); } this.stN = sts.length;
     for (const h of hs) { const [x, y] = this.mid(h), a = mask(yards, x, y), s = mask(sts, x, y), up = h.lv >= 2 && !h.md ? 1 : 0; h.st = s; let jr = 0, all = 0; for (const w of W) { if ((w[5] & a) || (w[6] & s) || Math.hypot(w[1] - x, w[2] - y) <= R) { all += w[3]; if (w[4] === up) { jr += w[3]; w[7] += h.occ || this.hcap(h) * .8; } else if (up && h.lv > 2) jr += w[3] * .5; } } h.jr = jr; h.has.work = jr >= Math.max(4, this.hcap(h) * (h.lv > 2 ? .25 : .45)); } for (const w of W) w[0].cr = w[7] > 0 ? clamp(w[7] * .58 / w[3], .35, 1) : W.length > 3 ? .35 : 1; this.WP = W;
   }
