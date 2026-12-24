@@ -6,7 +6,7 @@ export const streets = 1;
 export const tag = (G, k, v = '') => { const t = [k === 'home' && G.S.look || '', v]; return t.some(x => x !== '' && x !== 0) ? t.join('~') : null; };
 // the last stop of a line is a round floor of planks, on which the car is turned by hand
 const last = (G, b) => { const F = G.nets.cable, n = G.n, l = touch(G, b, F); return l.some(i => D4.reduce((q, [a, c]) => q + (G.inb(i % n + a, (i / n | 0) + c) && F[i + a + c * n] ? 1 : 0), 0) < 2) ? 1 : 0; };
-const state = (G, b) => { switch (b.k) { case 'park': case 'beach': case 'playg': return [0, 1, 2, 1][G.season]; case 'truckf': return [1, 1, 2, 1][G.season]; case 'church': return b.god || 0; case 'cstop': return last(G, b); case 'pier': return b.id % 6; case 'groc': case 'office': case 'lunch': case 'bar': return b.id % 3; } return 0; };
+const state = (G, b) => { switch (b.k) { case 'soup': return G.S.soup0 ? 1 : 0; case 'park': case 'beach': case 'playg': return [0, 1, 2, 1][G.season]; case 'truckf': return [1, 1, 2, 1][G.season]; case 'church': return b.god || 0; case 'cstop': return last(G, b); case 'pier': return b.id % 6; case 'groc': case 'office': case 'lunch': case 'bar': return b.id % 3; } return 0; };
 const VAR = new Set(['home', 'bake', 'sew', 'school', 'store', 'movie', 'guard', 'fireb', 'press', 'hosp', 'subst', 'brew']);
 const tl = b => b.done >= 1 ? b.lv || 0 : Math.max(0, (b.lv || 0) - 1), BIG = new Set(['gate', 'bayb']);
 export const grows = b => b.k === 'tower' && b.lv > 0 && b.done < 1;
@@ -14,9 +14,9 @@ export function key(G, b) { const d = G.def(b), m = d.model || b.k; if (b.k === 
 const where = G => { const l = G.S.last; return !l || !(l.u > G.S.t) ? '' : l.at !== 'any' ? l.at : ['market', 'park', 'beach'].find(k => G.S.b.some(b => b.k === k && b.done >= 1)) || ''; };
 export const showing = (G, b) => { const k = where(G); return !!k && b.done >= 1 && b.k === k && b === G.S.b.find(q => q.k === k && q.done >= 1 && (q.w || !G.def(q).wk)); };
 const soot = b => Math.round(clamp(b.so || 0) * 6), line = (G, b) => b.k === 'pier' && G.S.strike && G.S.strike.k;
-export const sig = (G, b) => state(G, b) + 's' + soot(b) + (b.cls ? 'c' : '') + (b.mu ? 'm' + b.mu : '') + (line(G, b) ? 'p' : '') + (BIG.has(b.k) && G.S.nets?.[b.k] ? 'n' : '') + (showing(G, b) ? 'h' + G.S.last.id : '');
+export const sig = (G, b) => state(G, b) + 's' + soot(b) + (b.cls || b.k === 'soup' && G.S.soup0 ? 'c' : '') + (b.mu ? 'm' + b.mu : '') + (line(G, b) ? 'p' : '') + (BIG.has(b.k) && G.S.nets?.[b.k] ? 'n' : '') + (showing(G, b) ? 'h' + G.S.last.id : '');
 export const worn = (G, b) => { const s = soot(b) / 6, h = b.k === 'home', t = (h ? 1 + (b.id * 37 % 11 - 5) * .009 : 1) * (1 - .26 * s), u = h ? 1 + (b.id * 53 % 7 - 3) * .007 : 1; return [t, t * (1 + .004 * s), t * u * (1 + .02 * s)]; };
-export const extra = (G, b) => { const l = [], d = G.def(b), [w, h] = [d.w || 1, d.h || 1]; if (b.done >= 1) { if (b.cls) l.push(['shut30', (w - 1) * 10 + h]); if (b.mu) l.push(['mu30', (b.mu - 1) * 100 + w * 10 + h]); if (line(G, b)) l.push(['pick30', 0]); } if (grows(b)) l.push(['crane20', 0, 2.31]); if (showing(G, b)) l.push(['c_' + b.k, G.S.last.id === 'drag' ? 1 : 0]); return l.length ? l : null; };
+export const extra = (G, b) => { const l = [], d = G.def(b), [w, h] = [d.w || 1, d.h || 1]; if (b.done >= 1) { if (b.cls || b.k === 'soup' && G.S.soup0) l.push(['shut30', (w - 1) * 10 + h]); if (b.mu) l.push(['mu30', (b.mu - 1) * 100 + w * 10 + h]); if (line(G, b)) l.push(['pick30', 0]); } if (grows(b)) l.push(['crane20', 0, 2.31]); if (showing(G, b)) l.push(['c_' + b.k, G.S.last.id === 'drag' ? 1 : 0]); return l.length ? l : null; };
 export const ship = G => G.A.boats[1];
 export const chimney = (G, b) => { const f = STACKS[b.k], q = f && f(b.k === 'home' ? b.lv : 0); if (!q) return null; const [X, Y, Z, s, d] = q, r = b.r * PI / 2, c = Math.cos(r), p = Math.sin(r), [cx, cy] = G.mid(b); return { x: cx + X * c - Y * p, y: cy + X * p + Y * c, z: Z, s, d, w: G.wind }; };
 // ships go under a bridge where it is highest: these are the places along its length

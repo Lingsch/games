@@ -4,7 +4,7 @@ export const pl = (n, w, ws) => fmt(n) + ' ' + (Math.round(n) === 1 ? w : ws || 
 export const W = G => G.A.w.c, M_ = G => G.A.money.toLowerCase(), GR = '#4fd86a', YE = '#e6d45a', RD = '#f26a50', PA = '#e4dcc6', left = (G, u) => pl(Math.max(1, Math.ceil(u - G.S.t)), 'day'), sgn = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(Math.round(v)), n0 = v => fmt(Math.round(v));
 export const tiles = (G, l, c) => l.flatMap(b => G.tiles(b).map(i => [i % G.n, i / G.n | 0, typeof c === 'function' ? c(b) : c]));
 export const tryIt = (H, f, s = 'goal') => () => { const why = f(); if (typeof why === 'string' && why) { snd.play('no'); H.say(/[.!?]$/.test(why) ? why : why + '.', 'bad'); } else snd.play(s); H.draw?.(true); };
-export const hot = (p, l) => h('div.box.hot', p.map(t => t.nodeType ? t : h('p', h('b', t))), h('div.btns', l.filter(Boolean).map(([t, f, c]) => btn(t, f, { cls: c || 'soft' }))));
+export const hot = (p, l) => h('div.box.hot', p.map(t => t.nodeType ? t : h('p', h('b', t))), h('div.btns', l.filter(Boolean).map(([t, f, c, off]) => btn(t, f, { cls: c || 'soft', off: !!off }))));
 // one choice out of a few, each with a line about what it means
 export const pick = (list, cur, f, off) => list.map(([n, d, x], i) => { const no = off?.(i), on = cur === i; return h('button.lawb' + (on ? '.on' : ''), { type: 'button', disabled: !!no, 'aria-pressed': on ? 'true' : 'false', onclick: () => f(i) }, h('span.row.sp', { style: 'width:100%' }, n, no ? h('span.dim', no) : on ? ic('ok', 's', '#5b8a3a') : null), h('small', d)); });
 // the price of the last two years, as a line
@@ -13,7 +13,7 @@ export const spark = (v, base) => { const t = document.createElement('template')
 export const makeLens = (L, R, F = {}) => { const lens = (a, k) => { const G = a.G; a.setTool(null); a.select(null); a.hud.panel(null); a.show = k; a.lens = () => a.view.marks(L[k](G)[0], true); a.lens(); a.view.circles(R[k] ? G.S.b.filter(b => R[k](b, G) && b.done >= 1).map(b => { const [x, y] = G.mid(b); return { x, y, r: G.radius(b), c: '#ffffff' }; }) : []); a.hud.legend(L[k](G)[1]); F[k]?.(a, G); }; lens.L = L; return lens; };
 export const smokeC = k => k < .12 ? null : k < .30 ? '#d8dcc0' : k < .6 ? '#e6d45a' : k < 1.1 ? '#e08a3a' : '#7a2f28', valueC = v => v < .16 ? '#6a4a5a' : v < .32 ? '#a0808a' : v < .50 ? '#d8c8b0' : v < .66 ? '#c8d890' : v < .82 ? '#7fc06a' : v < 1.05 ? '#3f9a5a' : '#1f7a7a';
 export const field = (G, F, C) => { const M = []; for (let i = 0; i < G.n * G.n; i++) { const x = i % G.n, y = i / G.n | 0, c = G.owned(x, y) && G.L.t[i] !== 1 && C(F[i]); if (c) M.push([x, y, c]); } return M; };
-export const LINEC = ['#d03a3a', '#2f6fb0', '#3f8f4a', '#c88a1f', '#7a4a9a', '#2f8f8f', '#b0507a', '#6a6a6a'];
+export const LINEC = ['#2b2f3a', '#2f6fb0', '#3f8f4a', '#c88a1f', '#7a4a9a', '#2f8f8f', '#b0507a', '#6a6a6a'];
 // where the first of a kind is offered
 export const best = (G, k, r, score, R = 28) => { const c = G.L.start, [w, q] = G.size(k, r); let b = null, bs = -900; for (let x = Math.max(0, c.x - R); x < Math.min(G.n, c.x + R); x++) for (let y = Math.max(0, c.y - R); y < Math.min(G.n, c.y + R); y++) { if (!G.owned(x, y) || G.occ[y * G.n + x]) continue; const s = score(x + w / 2, y + q / 2, x, y); if (s > bs && !G.can(k, x, y, r)) { bs = s; b = [x, y]; } } return b; };
 export const within = (G, x, y, r, f) => G.homes().filter(b => Math.hypot(G.mid(b)[0] - x, G.mid(b)[1] - y) <= r + .15 && (!f || f(b)));

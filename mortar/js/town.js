@@ -13,7 +13,7 @@ export class Town {
   close() { for (const b of Object.values(this.v.B)) b.clear(); this.ids.clear(); this.lay.clear(); this.w = []; this.h = []; this.act = []; this.dogs = []; this.boats = []; this.flock = []; this.teams = new Map(); this.parties = new Map(); this.signs = new Map(); this.G = null; }
   owned() { const G = this.G, n = G.n, o = this.v.own; for (let i = 0; i < n * n; i++) o[i] = G.owned(i % n, i / n | 0) ? 1 : 0; }
   // buildings stand on level ground, and the slope around them follows
-  firm() { const G = this.G, v = this.v, n = G.n, l = G.lvl; if (!v.soft) return; for (let i = 0; i < n * n; i++) { const q = G.occ[i] || G.flat?.[i] ? 1 : 0; if (v.hard[i] === q) continue; v.hard[i] = q; if (l[i] || l[i + 1] || l[i - 1] || l[i + n] || l[i - n]) v.redo(i % n, i / n | 0, i % n, i / n | 0, false); } }
+  firm() { const G = this.G, v = this.v, n = G.n, l = G.lvl; if (!v.soft || !l) return; for (let i = 0; i < n * n; i++) { const q = G.occ[i] || G.flat?.[i] ? 1 : 0; if (v.hard[i] === q) continue; v.hard[i] = q; if (l[i] || l[i + 1] || l[i - 1] || l[i + n] || l[i - n]) v.redo(i % n, i / n | 0, i % n, i / n | 0, false); } }
   // canals that have run dry look like ditches
   dries(redraw) { const G = this.G, v = this.v, n = G.n; for (const i of G.S.can) { const d = G.wet[i] ? 0 : 1; if (v.dry[i] !== d) { v.dry[i] = d; if (redraw) v.redo(i % n, i / n | 0, i % n, i / n | 0, false); } } this.green(); }
   green() { const G = this.G, sp = G.place.springs, w = sp ? new Set() : null; if (sp) for (const b of G.S.b) if (b.k === 'well') w.add(b.y * G.n + b.x); this.v.lush(sp ? i => w.has(i) : i => G.wet[i] > 0); }

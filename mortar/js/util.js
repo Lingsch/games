@@ -26,6 +26,8 @@ export const fmt = x => x >= 1e5 ? (x / 1000).toFixed(0) + 'k' : String(Math.flo
 export const SPOT = { berries: ['berry patch', 'berry patches', 'pick'], flint: ['flint outcrop', 'flint outcrops', 'dig'], reeds: ['reed bed', 'reed beds', 'cut'], stone: ['place with good stone', 'places with good stone', 'dig'], coal: ['place where coal shows', 'places where coal shows', 'dig'] };
 // one coin and many coins, one book and many books
 export const coins = (A, n) => { const m = A.money.toLowerCase(); return n === 1 ? m.replace(/arii$/, 'arius').replace(/idi$/, 'idus').replace(/s$/, '') : m; }, gn = (g, n) => (n === 1 && g.n1 ? g.n1 : g.n).toLowerCase();
+// a list of what is missing. 'tools and gears' is one thing, and with it in the list one would have to read it twice
+export const ands = l => l.join(l.some(n => / and /.test(n)) ? ', and not enough ' : ' and ');
 export const many = (n, w, ws) => n + ' ' + (n === 1 ? w : ws || w + 's');
 // Enkidu the builder, and later on: Mary Hall, a builder
 export const who = (A, c) => A.leader.comma ? `${c.n}, ${c.t}` : `${c.n} the ${c.t}`;
