@@ -29,7 +29,7 @@ export class D20Game extends City {
   setWet(i) { this.S.wet = i; this.count('wet'); this.dirty = true; return ''; }
   trouble() {
     const S = this.S, st = this.st1('strife'); if (S.repeal) { S.heat = 0; S.raid = null; return; } if (S.raid) { if (S.t > S.raid.u) this.raidDo(0); return; } const o = this.wetOnes().filter(b => b.w && this.open1(b)).length, tr = this.S.b.filter(b => this.def(b).trucks && b.w).length, re = S.b.filter(b => b.real && b.w).length;
-    S.heat = clamp(S.heat + (S.wet === 2 ? -2 : (o * .17 + tr * .10 + re * .30) * WET[S.wet][2] * st * (1 + (this.mod.heat || 0)) - .42), 0, 100); if (S.wet === 1) { S.envl = o * 1.25 * this.yield1(); S.m += S.envl; } else S.envl = 0; if (S.heat >= 100 && S.t - S.raidT > 30) { S.raid = { u: S.t + 3 }; S.raidT = S.t; this.log(this.W.raid, 'bad'); this.count('raids'); this.on('raid', 1); }
+    S.heat = clamp(S.heat + (S.wet === 2 ? -2 : (o * .17 + tr * .10 + re * .30) * WET[S.wet][2] * st * (1 + (this.mod.heat || 0)) - .42), 0, 100); if (S.wet === 1) { S.envl = o * 1.25 * this.yield1(); S.m += S.envl; } else S.envl = 0; if (S.heat >= 100 && S.t - S.raidT > 30) { S.raid = { u: S.t + 3 }; S.raidT = S.t; this.log(this.W.raid, 'bad'); this.count('raids'); this.on('dryraid', 1); }
     const il = [0, .5, 1, 1.25, 1.5][this.sl.ill]; if (il && ((o && (S.g.hooch || 0) > 1 && this.R() < (.62 - S.good) * .045 * il) || (S.wet === 2 && S.pop > 200 && this.R() < .012 * il))) { const n = this.R.i(1, 1 + Math.min(3, S.pop / 500 | 0)); S.pop = Math.max(8, S.pop - n); this.dead(n); S.sick += n * 3; this.count('badw', n); this.log(this.W.bad(n), 'bad'); this.on('leave', n); }
   }
   raidDo(i) {
