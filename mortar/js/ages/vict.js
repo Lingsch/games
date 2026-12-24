@@ -264,6 +264,8 @@ export const VICT = {
     { id: 'tuber', t: 'Clerks who live in the new villas walk for an hour and a half every morning. They ask for 12 more squares of tunnel.', test: 'count', k: 'tubes', q: 12, pay: 170, ok: G => G.idea('cutcov') }, { id: 'modelr', t: 'A judge has visited a house where nine people sleep in one bed. He asks you to build a model dwelling.', s: 'a model dwelling', test: 'more', q: 1, pay: 140, now: G => G.S.b.filter(b => b.md && b.done >= 1).length - (G.S.mdq ?? 0), ok: G => { G.S.mdq = G.S.b.filter(b => b.md && b.done >= 1).length; return G.pop > 200; } }
   ],
   contracts: { tools: [14, 54], clothes: [8, 34], soap: [16, 60], brick: [140, 440], beer: [60, 180], bread: [70, 220], biscuits: [40, 140], tea: [6, 26], sugar: [30, 120], books: [5, 18], meat: [24, 90], fish: [30, 120], cloth: [12, 44], coal: [140, 480], grain: [140, 460] },
+  // what no workshop in this city makes, and what the barges can bring
+  bought: ['glass'], cargo: CARGO,
   hints: [
     { id: 'west', t: 'The river runs from the west to the east, and the wind blows the same way. Good streets belong in the west, and whatever smokes or smells belongs in the east.', go: 'value', b: 'Show me', once: 1, ok: () => false },
     { id: 'wharf', t: 'Your wharf brings coal up the river. Tap it to choose what the barges bring. Two or three wharves can feed and heat a small town.', go: 'find:wharf', ok: G => G.S.b.filter(b => b.k === 'wharf').length > 1 || G.year > 2 },

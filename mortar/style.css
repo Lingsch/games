@@ -66,3 +66,6 @@ table{width:100%;border-collapse:collapse}td,th{padding:5px 4px;text-align:right
 @media (max-height:480px){#panel,#info{top:var(--st);max-height:none;bottom:calc(var(--sb) + 64px)}#job .ft{left:auto;right:var(--sr);top:calc(var(--st) + 52px);width:284px;align-content:center;overflow-y:auto}}
 img:not([src]){visibility:hidden}
 @media (max-width:345px){#chips button{padding:0 4px;gap:3px;font-size:13px}}
+
+@media (max-width:360px){#place .row:has(>.t){flex-wrap:wrap}#place .row>.t{flex:1 0 100%}}
+#place .row .t b{overflow-wrap:anywhere}

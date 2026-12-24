@@ -245,6 +245,8 @@ export const ELIZ = {
     { id: 'roads', t: 'The mud in the lanes is so deep that carts get stuck in it. People ask for 14 more squares of street.', test: 'count', k: 'paths', q: 14, pay: 50 }, { id: 'leather', t: 'The glovers have a large order from a duke. They ask for 24 leather.', test: 'have', good: 'leather', q: 24, pay: 96, min: 1 }, { id: 'glassr', t: 'A lord wants a house with more glass than wall, and his neighbor has already started on one. He asks for 30 glass.', test: 'have', good: 'glass', q: 30, pay: 120, min: 2, ok: G => G.idea('glass') }
   ],
   contracts: { grain: [120, 420], cloth: [10, 40], beer: [40, 140], brick: [100, 320], fish: [40, 140], leather: [8, 30], pewter: [10, 40], silk: [3, 9], sugar: [12, 40], glass: [10, 40], books: [3, 10], tools: [10, 30], paper: [30, 100], spice: [2, 7], fuel: [80, 300], furs: [3, 9] },
+  // what no workshop in this city makes
+  bought: ['iron', 'wax'],
   hints: [
     { id: 'field', t: 'Plant a grain field. It is sown in autumn and cut in summer, and until then you live on what is in the granary.', go: 'build:field', ok: G => G.S.b.some(b => b.k === 'field') },
     { id: 'saw', t: 'Build a sawpit where there are trees. Homes, shops and ships are all made of timber, and what you started with will not last long.', go: 'build:wood', ok: G => G.S.b.some(b => b.k === 'wood') },
