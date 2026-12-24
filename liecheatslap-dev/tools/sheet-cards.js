@@ -1,0 +1,7 @@
+import { render } from '../src/art/cards.js'; import * as S from '../src/content/slap.js'; import * as L from '../src/content/lie.js'; import * as H from '../src/content/shared.js';
+export function sheet(x,w,h,arg){ x.fillStyle='#3a332b'; x.fillRect(0,0,w,h); let list=[]; const [k,from='0',n='60',cw='90']=arg.split(',');
+ if(k==='faces'){ for(const s of 'SHDC') for(const r of [1,2,5,7,9,10,11,12,13]) list.push(['face',{rank:r,suit:s}]); ['lapis','carnelian','alabaster','basalt','gold','iron','malachite','natron'].forEach((u,i)=>list.push(['face',{rank:i+2,suit:'SHDC'[i%4],up:u,seal:['red','gold','blue','violet'][i%4]}])); list.push(['face',{rank:0}]); }
+ if(k==='backs') list=H.BACKS.map(b=>['back',{id:b.id}]);
+ if(k==='slap') list=S.JOKERS.map(j=>['joker',{game:'slap',id:j.id,r:j.r}]); if(k==='lie') list=L.JOKERS.map(j=>['joker',{game:'lie',id:j.id,r:j.r}]);
+ if(k==='items'){ S.GODS.forEach(g=>list.push(['god',{game:'slap',combo:g.combo}])); L.GODS.forEach(g=>list.push(['god',{game:'lie',combo:g.combo}])); [...H.SPELLS,...S.SPELLS,...L.SPELLS].forEach(s=>list.push(['spell',{id:s.id}])); H.CURSES.forEach(s=>list.push(['curse',{id:s.id}])); [...H.AMULETS,...S.AMULETS,...L.AMULETS].forEach(s=>list.push(['amulet',{id:s.id}])); H.JARS.forEach(s=>list.push(['jar',{id:s.id}])); }
+ list=list.slice(+from,+from+ +n); const W=+cw,G=8,per=Math.floor((w-G)/(W+G)); list.forEach(([kind,o],i)=>{ const px=G+(i%per)*(W+G),py=G+Math.floor(i/per)*(W*1.4+G); try{ x.drawImage(render(kind,o,W*2),px,py,W,W*1.4);}catch(e){console.log(kind,JSON.stringify(o),e.message)} }); }

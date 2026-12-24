@@ -1,0 +1,42 @@
+// Things that open over the game: the big card view, panels, questions, short notices.
+import { h, tap, rich, sfx, set, num, zoom } from './core.js';
+import { goodPicture, picture, DPR } from './cards.js';
+import { portrait, LOOKS } from '../art/looks.js';
+import { icon } from './icons.js';
+
+export const RAR = { C: 'Common', U: 'Uncommon', R: 'Rare', L: 'Legendary', common: 'Common', uncommon: 'Uncommon', rare: 'Rare', legendary: 'Legendary' };
+export function overlay(cls, build, o = {}) { // resolves when closed
+  return new Promise(done => { const root = h('div.over.' + cls); const close = v => { if (root.closing) return; root.closing = true; removeEventListener('keydown', key, true); root.classList.add('out'); setTimeout(() => root.remove(), set.calm ? 0 : 150); done(v); }; const key = e => { const tops = document.querySelectorAll('.over:not(.out)'); if (tops[tops.length - 1] !== root) return; if (e.key === 'Escape') { e.stopImmediatePropagation(); if (!o.stay) close(); } else if (!e.target.closest?.('.over')) e.stopPropagation(); }; root.closeNow = close; addEventListener('keydown', key, true);
+    let dn = null; root.addEventListener('pointerdown', e => dn = e.target); root.addEventListener('click', e => { if (e.target === root && dn === root && !o.stay) close(); }); root.append(build(close)); document.querySelector('#app').append(root); requestAnimationFrame(() => root.classList.add('in')); root.querySelector('button')?.focus?.({ preventScroll: true }); });
+}
+export const btn = (label, fn, cls = '') => h('button.btn' + (cls ? '.' + cls.replace(/ /g, '.') : ''), { tap: e => { sfx('click'); fn(e); } }, label);
+export function bigPortrait(id, w = 170, mood = {}) { const c = h('canvas.bigface'), D = Math.min(3, DPR * zoom); c.width = w * D; c.height = w * 1.16 * D; c.style.width = w + 'px'; c.style.height = w * 1.16 + 'px'; portrait(c.getContext('2d'), c.width, c.height, id, mood, { lw: 1.7 }); return c; }
+export const TELL = { pause: 'Takes a moment longer', rush: 'Hurries', eyes: 'Looks away', touch: 'Touches the face', tap: 'Drums the fingers', smile: 'Smiles', talk: 'Talks more', stiff: 'Goes still' };
+
+// One card, big, with its words. Blow up from anywhere in the game.
+export function detail(o) {
+  const { game, run, kind } = o; let id = o.id, i = o.i; const J = kind === 'joker' && i != null ? run.s.jokers[i] : null; if (J) id = J.id;
+  return overlay('detail', close => {
+    const w = Math.min(220, innerWidth * .52, innerHeight * .4); let pic, name, text, tag = '', extra = [];
+    if (kind === 'rival') { const g = game.gatekeepers[id], r = g || game.rivals[id]; pic = o.plain ? bigPortrait('shades', w) : bigPortrait(id, w); name = o.plain ? 'A stranger' : r.name; tag = g ? r.title : r.trade; text = g ? run?.text('gatekeeper', id) || game.text('gatekeeper', id) : o.plain ? 'Says nothing about themselves.' : r.habit; if (!g && !o.plain && r.tell) extra.push(h('p.sub', 'Tell: ', h('b.k-b', TELL[r.tell] || r.tell))); }
+    else if (kind === 'card') { pic = picture('face', o.card, w); name = o.name || cardName(o.card); text = cardText(game, o.card); if (o.card.up || o.card.seal) tag = [o.card.up && game.materials?.[o.card.up]?.name, o.card.seal && game.cartouches?.[o.card.seal]?.name].filter(Boolean).join(', '); }
+    else { const def = { joker: game.jokers, god: game.gods, spell: game.spells, curse: game.curses, amulet: game.amulets, jar: game.jars, combo: game.combos }[kind]?.[id] || {}; pic = goodPicture(game, { kind, id }, w); name = def.name || id; text = run ? run.text(kind, id, J ? i : undefined) : game.text(kind, id); tag = kind === 'joker' ? (RAR[def.rarity || def.r] || '') + ' joker' : { god: 'God card', spell: 'Spell', curse: 'Curse', amulet: 'Amulet', jar: 'Jar', combo: 'New combo' }[kind] || ''; const f = (J || o).finish; if (f) extra.push(h('p.sub', h('b.fin-' + f, game.finishes?.[f]?.name || f), ': ', rich(game.text('finish', f)))); if (J && run.s.jokers.length > 1 && o.actions) extra.push(h('p.sub', 'Jokers count from left to right.')); if (def.use) extra.push(h('p.sub', def.use === 1 ? 'Tap it at the table to use it, once a round.' : `Tap it at the table to use it, ${def.use === 2 ? 'twice' : def.use + ' times'} a round.`)); if (o.lore || def.line) extra.push(h('p.sub.line', def.line)); }
+    const wrap = h('div.bigpic', { style: { width: w + 'px' } }, pic); const f = (J || o).finish; if (f) wrap.append(h('i.fin.' + f)); const acts = [];
+    if (o.use) acts.push(btn('Use', () => { close(); o.use(); }, 'gold')); for (const a of o.actions || []) acts.push(btn(a.label, () => { close(); a.fn(); }, a.cls || '')); acts.push(btn('Close', () => close(), 'quiet'));
+    return h('div.sheet.card', wrap, h('div.words', h('h2', name), tag ? h('div.tagline.r-' + (kind === 'card' ? 'c' : (tag[0] || 'c').toLowerCase()), tag) : null, h('p', rich(text)), ...extra, h('div.acts', ...acts)));
+  });
+}
+const RN = ['Joker', 'Ace', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Jack', 'Queen', 'King'], SN = { S: 'Spades', H: 'Hearts', D: 'Diamonds', C: 'Clubs' };
+export const cardName = c => c.up === 'basalt' ? 'Basalt block' : c.rank ? `${RN[c.rank]} of ${SN[c.suit]}` : 'Joker';
+export const RANKWORD = RN;
+export const cardText = (game, c) => [c.up && game.text('material', c.up), c.seal && game.text('cartouche', c.seal)].filter(Boolean).join('. ') || `{+${c.rank === 1 ? 11 : c.rank > 10 ? 10 : c.rank} chips} when it scores`;
+export function ask(title, text, yes = 'Yes', no = 'No') { return overlay('ask', close => h('div.sheet', h('h2', title), h('p', rich(text)), h('div.acts', btn(yes, () => close(true), 'red'), btn(no, () => close(false), 'quiet')))); }
+export function toast(text, pic, ms = 2600) { let box = document.querySelector('.toasts'); if (!box) document.querySelector('#app').append(box = h('div.toasts')); const el = h('div.toast', pic || null, h('span', rich(text))); box.append(el); setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 260); }, ms); }
+
+// A table's rule in one short line. Nothing for the ordinary one. full: the whole explanation, where there is room
+const many = r => RN[r] + (r === 6 ? 'es' : 's'), PLAIN = ['all', 'standard', 'normal', 'count', 'rank'], SHORT = {
+  skips: 'The rank jumps by three', updown: 'One rank up or down', stuck: 'Same rank until somebody calls', free: 'Any rank but the last one', suit: 'Spades, Hearts, Clubs, Diamonds', color: 'Red one turn, black the next', parity: 'Odd one turn, even the next',
+  opposites: 'Combos must mix red and black', climb: 'Slap one higher than the last', fall: 'Slap one lower than the last', suits: 'Slap three of a suit in a row', odds: 'Combos count only on odd cards', evens: 'Combos count only on even cards', magic: r => `Slap two cards that add to ${r.number}`, cursed: r => `${many(r.rank)} are cursed`, patience: 'No slaps before five cards', flipped: 'Jacks give 4 chances, aces only 1',
+};
+const PAIR = { climb: 'One higher', fall: 'One lower', suits: 'Three of a suit', magic: r => `Add to ${r.number}`, opposites: 'red with black', odds: 'Only odd cards', evens: 'Only even cards', patience: 'not before five cards', cursed: r => `${many(r.rank).toLowerCase()} are cursed`, flipped: 'Jacks give 4 chances' };
+export function ruleLine(r, full) { if (!r) return ''; if (r.hidden) return full ? 'Hidden rule. Work out what can be slapped' : 'Hidden rule'; if (PLAIN.includes(r.id) && !r.cursed) return ''; if (full && !r.cursed) return r.text; const ids = String(r.id).split('+').filter(x => !PLAIN.includes(x)); if (ids.length > 1 && !full) { const t = ids.map(id => typeof PAIR[id] === 'function' ? PAIR[id](r) : PAIR[id] || '').filter(Boolean).join(', '); return t[0].toUpperCase() + t.slice(1); } const w = r.cursed?.words, one = id => { const t = SHORT[id]; return typeof t === 'function' ? t(r) : t; }; return [...String(r.id).split('+').filter(x => !PLAIN.includes(x)).map(id => one(id) || r.text || r.name), w && `${w[0].toUpperCase() + w.slice(1)} are cursed`].filter(Boolean).join('. '); }

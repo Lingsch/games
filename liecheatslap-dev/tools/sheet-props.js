@@ -1,0 +1,3 @@
+import { mural, C } from '../src/art/kit.js'; import { P } from '../src/art/props.js';
+const opt={card:{s:'H'},boat:{mast:1},basket:{fill:C.gold},gate:{bar:1},sun:{rays:1},moon:{full:0},jar:{wave:1},suit:{s:'S'},pyramid:{},stair:{broken:1},scales:{tilt:10}};
+export function sheet(x,w,h){ x.fillStyle=C.plaster; x.fillRect(0,0,w,h); const k=Object.keys(P).filter(i=>!['net2','bell','oil'].includes(i)),n=13,s=w/n; mural(x,w,h,1.6,'q',a=>k.forEach((id,i)=>a.at((i%n+.5)*s,(Math.floor(i/n)+.5)*s,s/125,0,b=>{b.k=.92;P[id](b,opt[id]||{})}))); x.fillStyle='#000'; x.font='10px sans-serif'; k.forEach((id,i)=>x.fillText(id,(i%n)*s+4,(Math.floor(i/n)+1)*s-3)); }

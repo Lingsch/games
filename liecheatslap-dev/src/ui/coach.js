@@ -1,0 +1,18 @@
+// Short tips the first time something happens. Each shows once and can be turned off.
+import { h, store, set, rich } from './core.js';
+const T = {
+  slap: {
+    start: ['Tap your stack to play a card. When the top cards make a combo, {slap the pile} before anyone else does.', 9000], combo: ['That’s a {combo}. Slap the pile.', 3600], score: ['Cards add {chips}, combos add {mult}. Chips times mult is your score.', 6500],
+    challenge: ['A {face card} or an ace. The next player has to play another one, or lose the pile.', 6500], burned: ['A wrong slap {burns} one of your cards. It goes under the pile.', 5000], edge: ['No cards left. Slap a combo and you’re back in.', 5000], bluff: ['That slap was a {fake}, to make you burn a card. Watch their faces, they give it away.', 7000], fake: ['You can fake too. Press {Fake}, and a rival who falls for it burns a card.', 6500],
+  },
+  lie: {
+    start: ['Pick up to four cards and play them face down as the {rank} you’re asked for. True or not is up to you.', 10000], call: ['Think they’re lying? {Call it} before the next play. Call wrong and the pile is yours.', 7000], score: ['Cards add {chips}, what you did adds {mult}. Chips times mult is your score.', 6500],
+    sus: ['The eye on a face shows how much they {suspect you}. When it’s wide open, tell the truth: if they call you, it pays well.', 8000], caught: ['Caught, so the pile is yours. A {heavy hand} makes everything score less.', 6000], tell: ['Did you see that? Everybody has a {tell}, and it mostly shows when they lie. Tap a face to read up on it.', 8000],
+  },
+  any: { gate: ['Score the {bet} to win a table. Win three to pass a gate. At the third sits a {gatekeeper}, who bends the rules.', 9000], market: ['Spend your gold here. {Jokers} change how you score. Tap anything to read it before you buy.', 8000], items: ['{Items} wait here until you use them. Tap one to see what it does.', 6500] },
+};
+export function coach(app) {
+  const seen = new Set(store.get('seen', [])); let box, last = -1e9;
+  const say = (game, id) => { if (!set.tips) return; const k = game + '.' + id, t = T[game][id]; if (!t || seen.has(k) || (box?.isConnected && performance.now() - last < 3500)) return; last = performance.now(); seen.add(k); store.set('seen', [...seen]); box?.remove(); const el = box = h('div.coach', { 'data-id': id }, rich(t[0])); app.screen.el.append(el); setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 300); }, t[1]); };
+  return { say, table(s) { const g = s.game.id; if (app.run.s.mode === 'classic' && seen.size > 3) return; setTimeout(() => app.screen === s && say(g, 'start'), 1200); const go = s.pump.bind(s); s.pump = () => { const n = s.events.length; go(); }; const hook = (type, id, test) => { const f = s['on_' + type]; s['on_' + type] = function (e) { if (!test || test(e, s)) say(g, id); return f?.call(s, e); }; }; const after = (type, id, test) => { const f = s['on_' + type]; s['on_' + type] = async function (e) { await f?.call(s, e); if (!s.over && !s.dead && (!test || test(e, s))) say(g, id); }; }; if (g === 'slap') { hook('land', 'combo', e => e.combos?.length > 0 && s.scale === 1); hook('challenge', 'challenge'); hook('burn', 'burned', e => e.seat === 0 && e.why === 'wrong'); hook('edge', 'edge'); hook('bluff', 'bluff', e => e.seat > 0); after('score', 'score', e => e.seat === 0); hook('land', 'fake', () => app.run?.s.stats.rounds > 0 && s.t.view().bluff.ready); } else { hook('claim', 'call', e => e.seat > 0); hook('caught', 'caught', e => e.seat === 0); hook('suspicion', 'sus'); hook('turn', 'sus', e => e.seat === 0 && s.t.view().lap > 2); after('score', 'score', e => e.seat === 0); hook('tell', 'tell', e => !['pause', 'rush'].includes(e.tell)); } } };
+}

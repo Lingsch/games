@@ -1,0 +1,5 @@
+// node tools/wk.mjs <query> <WxH> <outprefix> <script.js>  : same as play.mjs, but in WebKit
+import fs from 'node:fs'; import { openWebKit } from './webkit.mjs'; const [,, query = '', size = '390x700', out = 'shots/wk', script] = process.argv, [w, h] = size.split('x').map(Number), wait = ms => new Promise(r => setTimeout(r, ms));
+const p = await openWebKit({ w, h, dist: process.env.DIST }); let code = 0; const shot = name => p.screenshot({ path: `${out}-${name}.png` });
+try { await p.goto(query); await p.waitForFunction(() => document.body && document.body.classList.contains('ready')); if (script) { const r = await new Function('p', 'shot', 'w', 'h', 'wait', 'process', 'return (async()=>{' + fs.readFileSync(script, 'utf8') + '})()')(p, shot, w, h, wait, process); if (r !== undefined) console.log('=>', typeof r === 'string' ? r : JSON.stringify(r)); } else { await wait(1500); await shot('0'); } const e = await p.errors(); if (e.length) { code = 1; console.log(e.length + ' page errors'); e.forEach(x => console.log(x)); } } catch (e) { code = 1; console.log('FAILED', e.stack.slice(0, 1200)); }
+await p.close(); process.exit(code);

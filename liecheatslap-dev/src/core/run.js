@@ -1,0 +1,677 @@
+// A run: gates, tables, gold, the shop, items and saves. Knows nothing about slapping or lying: the game it is
+// given supplies decks, jokers, rivals and the table itself (see src/core/slap/game.js for the shape).
+import { Rng } from './rng.js';
+import { Effects, jokerSources, freshState } from './effects.js';
+import { SPELL_LOGIC, CURSE_LOGIC, AMULET_MODS, OMEN_LOGIC, worksOnDeck } from './items.js';
+import { isCourt } from './cards.js';
+
+const copy = o => (o == null ? o : JSON.parse(JSON.stringify(o)));
+const ok = { ok: true };
+const no = why => ({ ok: false, why });
+const KINDS = ['small', 'big', 'gatekeeper'];
+
+export const FINISH_PRICE = { gilded: 2, painted: 3, jeweled: 5, ka: 5 };
+const FINISH_CHANCE = [['gilded', 0.020], ['painted', 0.014], ['jeweled', 0.005], ['ka', 0.003]];
+const RARITY = { C: 70, U: 25, R: 5 };
+
+export const GAME_LIST = {};                    // filled by index.js, so a saved run can find its game again
+
+export class Run {
+  constructor(state, game = GAME_LIST[state.game]) {
+    this.s = state;
+    this.game = game;
+    this.rng = new Rng(state.rng);
+    this.table = null;
+    this.log = [];
+    this.fx = new Effects(() => this.sources(), { say: (e, text) => this.did({ type: 'joker', i: e.i, id: e.id, text }), die: e => this.destroyJoker(e.key) });
+  }
+
+  // ---------------------------------------------------------------- starting, saving
+
+  static start(o) {
+    const game = GAME_LIST[o.game || 'slap'];
+    if (o.seed == null) throw new Error('A run needs a seed');
+    const deck = game.decks[o.deck] ? o.deck : 'standard';
+    const heart = Math.max(1, Math.min(8, o.heart || 1));
+    const mode = o.mode || 'run';
+    const run = new Run({
+      v: 1, game: game.id, mode, seed: String(o.seed), rng: Rng.from(o.seed, 'run').s, deck, heart,
+      gate: 1, round: 0, gates: o.gates || 8, endless: false, phase: 'offer',
+      gold: o.gold == null ? 4 : o.gold,
+      jokers: [], items: [], amulets: [], omens: [], thin: 0, used: null,
+      cards: game.startCards(deck), combos: {}, known: [...game.startCombos],
+      rules: copy(o.rules || {}), shared: !!o.shared, rivals: o.rivals || null,
+      locked: o.profile ? o.profile.locked(game.id) : [], touched: false,
+      keepers: {}, offer: null, shop: null, jar: null, after: null, amulet: null, found: {}, wonCards: [], nextKey: 1, nextCard: 1,
+      stats: { rounds: 0, tables: 0, skipped: 0, godsUsed: 0, spellsUsed: 0, cursesUsed: 0, jokersBought: 0, spent: 0, mostGold: 0, keepers: 0, combos: {}, best: {} },
+      result: null,
+    }, game);
+    if (run.s.shared) run.s.rules.shared = true;
+    if (mode === 'classic') { run.s.rules = { ...game.classicRules(o), ...run.s.rules }; run.s.gates = 1; }
+    run.deal();
+    return run;
+  }
+
+  save() {
+    const out = copy(this.s);
+    if (this.table && this.s.phase === 'table') out.table = this.table.save();
+    return out;
+  }
+
+  static load(obj) {
+    const state = copy(obj), saved = state.table;
+    delete state.table;
+    const run = new Run(state);
+    if (saved) {
+      run.table = run.game.Table.load(saved);
+      // the table works on the run's own jokers, items and levels, not on copies
+      Object.assign(run.table.s, { jokers: run.s.jokers, items: run.s.items, combos: run.s.combos });
+      run.link();
+    }
+    return run;
+  }
+
+  link() { this.table.stock = (kind, id) => this.make(kind, id); this.table.dirty(); }
+
+  // Small events for the screen, collected while something happens. take() hands them over.
+  did(e) { this.log.push(e); }
+  collect() { const l = this.log; this.log = []; return l; }
+
+  // ---------------------------------------------------------------- effects
+
+  sources() {
+    const list = [];
+    for (const id of this.s.amulets) if (AMULET_MODS[id]) list.push({ by: 'amulet', i: -1, id, key: id, st: {}, def: AMULET_MODS[id] });
+    list.push(...jokerSources(this.s.jokers, this.game.jokerLogic));
+    return list;
+  }
+  dirty() { this.fx.dirty(); if (this.table) this.table.dirty(); }
+  val(name, base, x = {}) { return this.fx.val(name, base, { run: this, ...x }); }
+  odds(n, of) { return this.rng.chance(n / of); }
+
+  // ---------------------------------------------------------------- tables
+
+  stream(...label) { return Rng.from(this.s.seed, ...label); }
+
+  // Which gatekeeper stands at a gate. Nobody comes twice until everybody has been.
+  keeperAt(gate, skip = null) {
+    const s = this.s;
+    if (s.keepers[gate] && s.keepers[gate] !== skip) return s.keepers[gate];
+    const all = Object.values(this.game.gatekeepers), final = gate % 8 === 0 || (gate === s.gates && !s.endless);
+    let list = all.filter(b => (final ? b.last : !b.last && b.gate <= gate) && b.id !== skip && this.game.keeperFits(this, b.id));
+    if (!list.length) list = all.filter(b => b.id !== skip);
+    const fresh = list.filter(b => !Object.values(s.keepers).includes(b.id));
+    return (s.keepers[gate] = this.stream('keeper', gate, skip || '').pick(fresh.length ? fresh : list).id);
+  }
+  changeKeeper() { const was = this.keeperAt(this.s.gate); delete this.s.keepers[this.s.gate]; this.keeperAt(this.s.gate, was); this.did({ type: 'gatekeeper', id: this.s.keepers[this.s.gate], was }); }
+
+  betAt(gate, round) {
+    const list = this.game.bets, over = Math.max(0, gate - list.length);
+    let bet = list[Math.min(gate, list.length) - 1] * [1, 1.5, 2][round];
+    if (over) bet *= Math.pow(2.4, over) * Math.pow(1.12, over * over);
+    return bet * this.game.levelRules(this.s.heart, this.s.rules).bets * (this.game.decks[this.s.deck].bets || 1) * (this.game.tableBet ? this.game.tableBet(this, gate, round) : 1);
+  }
+
+  // Lay out the next table
+  deal() {
+    const s = this.s;
+    const { gate, round } = s, classic = s.mode === 'classic';
+    const keeper = round === 2 && !classic ? this.keeperAt(gate) : null;
+    let bet = classic ? 0 : this.betAt(gate, round);
+    const mod = keeper && this.game.keeperLogic[keeper] && this.game.keeperLogic[keeper].mods;
+    if (mod && mod.bet) bet = mod.bet(bet);
+    const offer = {
+      gate, round, kind: classic ? 'classic' : KINDS[round],
+      bet: bet > 1e6 ? Number(bet.toPrecision(3)) : bet > 2000 ? Math.round(bet / 100) * 100 : Math.round(bet / 10) * 10,
+      pay: classic ? 0 : 3 + round, gatekeeper: keeper,
+      omen: round < 2 && !classic ? this.omenAt(gate, round) : null,
+    };
+    Object.assign(offer, this.game.seat(this, offer));
+    s.offer = offer;
+    s.phase = 'offer';
+    this.dirty();
+  }
+  omenAt(gate, round) {
+    const ids = Object.keys(this.game.omens).filter(id => gate > 1 || !['o_debt', 'o_mirror'].includes(id) || round > 0);
+    const r = this.stream('omens', gate).shuffle(ids);
+    return r[round];
+  }
+
+  offer() { return copy(this.s.offer); }
+
+  // Sit down
+  sit() {
+    const s = this.s;
+    if (s.phase !== 'offer') return null;
+    this.collect();
+    this.fx.fire('sit', { run: this });
+    this.dirty();
+    this.table = this.game.makeTable(this, s.offer);
+    this.link();
+    s.phase = 'table';
+    s.stats.tables++;
+    return this.table;
+  }
+
+  // Skip a gambler's table for its omen
+  skipTable() {
+    const s = this.s;
+    if (s.phase !== 'offer' || !s.offer.omen) return no('phase');
+    this.collect();
+    const id = s.offer.omen, omen = OMEN_LOGIC[id];
+    s.stats.skipped++;
+    this.own('omen', id);
+    this.fx.fire('skip', { run: this });
+    if (omen.waits) s.omens.push(id);
+    this.advance();
+    this.deal();
+    if (omen.now) omen.now(this);              // may open a jar, which comes back to this offer
+    if (id === 'o_door') this.deal();
+    return { ok: true, omen: id, did: this.collect() };
+  }
+
+  advance() {
+    const s = this.s;
+    if (++s.round > 2) { s.round = 0; s.gate++; s.amulet = null; }
+  }
+
+  // After the end event: count up what the round paid
+  settle() {
+    const s = this.s, t = this.table;
+    if (s.phase !== 'table' || !t || t.s.phase !== 'over') return null;
+    this.collect();
+    const r = t.result(), lines = [], { won } = r;
+    if (t.s.touched) s.touched = true;
+    s.gold = r.gold; s.used = t.s.used || s.used;
+    const pay = (why, amount, more = {}) => { if (amount) lines.push({ why, amount, ...more }); };
+
+    for (const id of r.broken) { const c = s.cards.find(x => x.id === id); if (c) this.removeCard(c); }
+    for (const c of r.added) this.addCard(c);
+    this.tally(r);
+
+    if (won) {
+      s.stats.rounds++;
+      pay('round', s.offer.pay);
+      if ((r.why === 'sweep' || r.why === 'empty') && s.mode !== 'classic') pay('sweep', this.game.sweepPay(this));
+      this.game.sealsAtEnd(this, r, pay);
+      const rate = this.val('interestRate', 1), units = Math.min(Math.floor(Math.max(0, s.gold) / 5), this.val('interestMax', 5));
+      if (s.mode !== 'classic') pay('interest', rate * units);
+      if (s.offer.gatekeeper) {
+        s.stats.keepers++;
+        for (const o of s.omens.filter(x => x === 'o_debt')) pay('omen', 15, { id: o });
+        s.omens = s.omens.filter(x => x !== 'o_debt');
+      }
+    }
+    for (const e of [...this.fx.sources()]) {
+      this.fx.run(e, 'settle', { run: this, t: r, won, pay: n => { if (won) pay('joker', n, { i: e.i, id: e.id }); } });
+    }
+    let total = 0;
+    for (const l of lines) total += l.amount;
+    s.gold += total;
+    s.stats.mostGold = Math.max(s.stats.mostGold, s.gold);
+    s.wonCards = won ? r.won$ : [];
+    for (const p of s.offer.rivals) this.own(p.id === s.offer.gatekeeper ? 'gatekeeper' : 'rival', p.id);
+
+    if (!won) { s.phase = 'lost'; s.result = { won: false, why: r.why }; }
+    else if (s.mode === 'classic') { s.phase = 'won'; s.result = { won: true, why: r.why }; }
+    else if (s.offer.gatekeeper && s.gate === s.gates && !s.endless) { s.phase = 'won'; s.result = { won: true, why: r.why }; }
+    else this.openShop();
+    const out = { won, why: r.why, score: r.score, bet: r.bet, lines, total, gold: s.gold, did: this.collect(), stats: copy(r.stats) };
+    this.table = null;
+    this.dirty();
+    return out;
+  }
+
+  // Add one table's numbers to the run's
+  tally(r) {
+    const a = this.s.stats, b = r.stats;
+    for (const k in b) if (typeof b[k] === 'number') a[k] = (a[k] || 0) + b[k];
+    for (const k in b.combos) a.combos[k] = (a.combos[k] || 0) + b.combos[k];
+    for (const k in b.best) a.best[k] = Math.max(a.best[k] || 0, b.best[k]);
+    a.best.roundScore = Math.max(a.best.roundScore || 0, r.score);
+    this.game.feats(this, r, a);
+  }
+
+  endless() {
+    if (this.s.phase !== 'won' || this.s.mode === 'classic') return no('phase');
+    this.s.endless = true;
+    this.openShop();
+    return ok;
+  }
+
+  // Leave the shop
+  leave() {
+    if (this.s.phase !== 'shop') return no('phase');
+    this.collect();
+    this.fx.fire('leaveShop', { run: this });
+    this.s.shop = null;
+    this.advance();
+    this.deal();
+    return ok;
+  }
+
+  // ---------------------------------------------------------------- making things
+
+  key(letter) { return letter + this.s.nextKey++; }
+  // Something is yours now: remember it for the collection
+  own(kind, id) { const f = this.s.found, l = f[kind] || (f[kind] = []); if (!l.includes(id)) l.push(id); }
+  pushJoker(j) { this.s.jokers.push(j); this.own('joker', j.id); this.dirty(); this.did({ type: 'jokerNew', key: j.key, id: j.id }); return j; }
+  jokerRoom() { return this.val('jokerRoom', 5); }
+  itemRoom() { return this.val('itemRoom', 2); }
+  jokerSpace() { return this.jokerRoom() - this.s.jokers.filter(j => j.finish !== 'ka').length; }
+  itemSpace() { return this.itemRoom() - this.s.items.length; }
+
+  // Do you play with a deck of your own? If not, nothing that changes one is ever on offer
+  ownDeck() { return !this.game.ownDeck || this.game.ownDeck(this); }
+
+  // A joker, god, spell or curse, by id or at random
+  make(kind, id = null, { rarity = null, rng = this.rng, not = [] } = {}) {
+    const g = this.game, s = this.s;
+    if (kind === 'joker') {
+      const own = new Set([...s.jokers.map(j => j.id), ...not]);
+      if (!id) {
+        const free = Object.values(g.jokers).filter(j => !own.has(j.id) && (rarity === 'L' ? j.r === 'L' : j.r !== 'L' && !s.locked.includes(j.id)) && this.game.jokerFits(this, j.id));
+        const r = rarity || rng.weighted(Object.keys(RARITY), k => RARITY[k]);
+        const list = free.filter(j => j.r === r);
+        id = (rng.pick(list.length ? list : free.length ? free : Object.values(g.jokers).filter(j => j.r !== 'L')) || {}).id;
+      }
+      if (!g.jokers[id]) return null;
+      return { key: this.key('j'), id, state: freshState(g.jokerLogic[id]), finish: null };
+    }
+    const pool = { god: g.gods, spell: g.spells, curse: g.curses }[kind];
+    if (!pool) return null;
+    if (!id) {
+      const own = new Set([...s.items.map(i => i.id), ...not]);
+      const all = Object.values(pool).filter(x => kind === 'god' || this.ownDeck() || !worksOnDeck(x)), list = all.filter(x => !own.has(x.id) && (kind !== 'god' || g.godUseful(this, x)));
+      const pick = rng.weighted(list.length ? list : all, x => (x.rare ? 0.25 : 1));
+      id = pick && pick.id;
+    }
+    return pool[id] ? { key: this.key('i'), id, kind } : null;
+  }
+
+  addJoker(id, o = {}) {
+    if (this.jokerSpace() <= 0) return null;
+    const j = this.make('joker', id, o);
+    if (!j) return null;
+    if (o.finish) j.finish = o.finish;
+    return this.pushJoker(j);
+  }
+  copyJoker(j) {
+    if (this.jokerSpace() <= 0) return null;
+    const twin = { ...copy(j), key: this.key('j') };
+    if (twin.finish === 'ka') twin.finish = null;
+    return this.pushJoker(twin);
+  }
+  destroyJoker(key) {
+    const i = this.s.jokers.findIndex(j => j.key === key);
+    if (i < 0) return;
+    const [j] = this.s.jokers.splice(i, 1);
+    this.dirty();
+    this.did({ type: 'jokerGone', key, id: j.id, i });
+  }
+  setFinish(j, finish) { if (!j) return; j.finish = finish; this.dirty(); this.did({ type: 'joker', key: j.key, id: j.id, finish }); }
+  addItem(kind, id = null, not = []) {
+    if (this.itemSpace() <= 0) return null;
+    const it = this.make(kind, id, { not });
+    if (!it) return null;
+    this.s.items.push(it);
+    this.did({ type: 'item', key: it.key, id: it.id, kind });
+    return it;
+  }
+
+  anyMaterial(rng = this.rng) { return rng.pick(Object.keys(this.game.materials)); }
+  anySeal(rng = this.rng) { return rng.pick(Object.keys(this.game.cartouches)); }
+  anyFinish(rng = this.rng) { return rng.weighted(FINISH_CHANCE, x => x[1])[0]; }
+  rollFinish(rng) {
+    const rate = this.val('finishRate', 1);
+    let r = rng.next();
+    for (const [id, p] of FINISH_CHANCE) { r -= p * rate; if (r < 0) return id; }
+    return null;
+  }
+
+  // Cards in your deck
+  addCard(card) {
+    const c = { id: 'n' + this.s.nextCard++, rank: card.rank, suit: card.suit, owner: 0, up: card.up || null, seal: card.seal || null };
+    this.s.cards.push(c);
+    this.did({ type: 'cardNew', card: { ...c } });
+    this.fx.fire('cardAdded', { run: this, card: c });
+    return c;
+  }
+  removeCard(card) {
+    const i = this.s.cards.indexOf(card);
+    if (i < 0) return;
+    this.s.cards.splice(i, 1);
+    this.did({ type: 'cardGone', id: card.id });
+    this.fx.fire('cardRemoved', { run: this, card });
+  }
+  changeCard(card, change) {
+    const was = { ...card };
+    Object.assign(card, change);
+    this.did({ type: 'card', card: { ...card }, was });
+  }
+
+  // Raise a combo (or a read) by some levels
+  raise(id, by = 1) {
+    const c = this.s.combos[id] || (this.s.combos[id] = { level: 1, uses: 0, xp: 0 });
+    c.level += by;
+    this.did({ type: 'combo', id, level: c.level });
+    if (this.table) this.table.dirty();
+  }
+  levelOf(id) { return this.s.combos[id] ? this.s.combos[id].level : 1; }
+  mostUsed() {
+    const list = this.game.levelIds(this).filter(id => Object.values(this.game.gods).some(g => g.combo === id));
+    return list.sort((a, b) => ((this.s.combos[b] || {}).uses || 0) - ((this.s.combos[a] || {}).uses || 0))[0];
+  }
+
+  pay(amount, why) {
+    if (!amount) return;
+    this.s.gold += amount;
+    this.s.stats.mostGold = Math.max(this.s.stats.mostGold, this.s.gold);
+    this.did({ type: 'gold', amount, why, total: this.s.gold });
+  }
+
+  // ---------------------------------------------------------------- the shop
+
+  canAfford(price) { return price <= 0 || this.s.gold - price >= -this.val('debt', 0); }
+  priced(base) { return Math.max(1, Math.round(base * this.val('priceMult', 1))); }
+  fullPrice(j) { return this.game.jokers[j.id].price + (FINISH_PRICE[j.finish] || 0); }
+  sellPrice(j) { const p = this.fullPrice(j); return this.val('sellFull', false) ? p : Math.max(1, Math.floor(p / 2)); }
+  worth(kind, i) { const x = (kind === 'joker' ? this.s.jokers : this.s.items)[i]; return !x ? 0 : kind === 'joker' ? this.sellPrice(x) : this.val('sellFull', false) ? 3 : 1; }
+  rerollPrice() { return this.s.shop.free ? 0 : Math.max(0, this.val('reroll', 5) + this.s.shop.rerolls); }
+
+  openShop() {
+    const s = this.s;
+    s.phase = 'shop';
+    const shop = s.shop = { rerolls: 0, free: s.omens.includes('o_wheel'), goods: [], won: [], jars: [], amulet: null };
+    const rng = this.stream('shop', s.gate, s.round);
+    this.stockGoods(rng);
+    // omens that wait for a shop
+    if (s.omens.includes('o_guest')) this.gift({ rarity: 'U', price: 0 }, rng);
+    if (s.omens.includes('o_prince')) this.gift({ rarity: 'R', half: true }, rng);
+    s.omens = s.omens.filter(o => !['o_wheel', 'o_guest', 'o_prince'].includes(o));
+    // a few of the cards you took this round
+    const taken = rng.sample((this.ownDeck() && s.wonCards) || [], 40).sort((a, b) => this.game.cardWorth(b) - this.game.cardWorth(a));
+    const thief = this.game.trick(s.deck) === 'thief' && this.game.id === 'slap';
+    const pick = [...taken.slice(0, 1), ...rng.sample(taken.slice(1), thief ? 4 : 2)];
+    shop.won = pick.map(card => ({ key: this.key('g'), kind: 'card', card: { ...card, id: 'offer' + s.nextKey, owner: 0 }, price: this.priced(this.cardPrice(card)), sold: false }));
+    if (thief && taken.length) shop.free1 = true;                             // the Thief takes one of them for nothing
+    const kinds = Object.values(this.game.jars);
+    for (let i = 0; i < 2; i++) {
+      const jar = rng.weighted(kinds.filter(k => !shop.jars.some(x => x.id === k.id) && (k.holds !== 'card' || this.ownDeck())), k => (k.id === 'curse' ? 0.35 : k.id.endsWith('_big') ? 0.5 : 1));
+      shop.jars.push({ key: this.key('g'), kind: 'jar', id: jar.id, price: this.priced(jar.price), sold: false });
+    }
+    if (!s.amulet) {
+      const free = Object.values(this.game.amulets).filter(a => !s.amulets.includes(a.id) && (!a.needs || s.amulets.includes(a.needs)) && this.game.amuletFits(this, a.id));
+      const a = this.stream('amulet', s.gate).pick(free);
+      if (a) s.amulet = { id: a.id, sold: false };
+    }
+    if (s.amulet) shop.amulet = { key: this.key('g'), kind: 'amulet', id: s.amulet.id, price: this.priced(this.game.amulets[s.amulet.id].price), sold: s.amulet.sold };
+  }
+
+  gift({ rarity, price, half }, rng) {
+    const j = this.make('joker', null, { rarity, rng, not: this.s.shop.goods.map(g => g.id) });
+    if (!j) return;
+    this.s.shop.goods.push({ key: this.key('g'), kind: 'joker', id: j.id, finish: null, price: half ? Math.max(1, Math.round(this.fullPrice(j) / 2)) : price, sold: false, gift: true });
+  }
+
+  stockGoods(rng) {
+    const s = this.s, shop = s.shop, n = this.val('shopSlots', 3);
+    const unknown = this.game.combosToLearn(this);
+    const kinds = [['joker', 20], ['god', 5], ['spell', 5], ['card', this.ownDeck() ? 2.5 : 0], ['combo', unknown.length ? 3 : 0]];
+    shop.goods = shop.goods.filter(g => g.gift && !g.sold);
+    const have = kind => shop.goods.filter(g => g.kind === kind).map(g => g.id);
+    let left = n;
+    if (s.gate === 1 && s.round === 0 && !shop.rerolls) { shop.goods.push(this.good('joker', rng, [])); left--; }     // the first shop always has a joker
+    while (left-- > 0) {
+      const kind = rng.weighted(kinds, k => k[1])[0];
+      const g = this.good(kind, rng, have(kind), unknown);
+      if (g) shop.goods.push(g);
+    }
+  }
+
+  good(kind, rng, not, unknown = []) {
+    const base = { key: this.key('g'), kind, sold: false };
+    if (kind === 'combo') { const id = rng.pick(unknown.filter(x => !not.includes(x))); return id ? { ...base, id, price: this.priced(6) } : null; }
+    if (kind === 'card') {
+      const card = this.newCard(rng, 0.45);
+      return { ...base, card, price: this.priced(this.cardPrice(card)) };
+    }
+    const it = this.make(kind, null, { rng, not });
+    if (!it) return null;
+    if (kind !== 'joker') return { ...base, id: it.id, price: this.priced(3) };
+    const finish = this.rollFinish(rng);
+    return { ...base, id: it.id, finish, price: this.priced(this.fullPrice({ id: it.id, finish })) };
+  }
+
+  // A card out of nowhere, sometimes with something special about it
+  newCard(rng, special = 0.35) {
+    const c = rng.pick(this.game.startCards(this.s.deck));
+    return { id: 'offer' + this.s.nextKey++, rank: c.rank, suit: c.suit, owner: 0, up: rng.chance(special) ? this.anyMaterial(rng) : null, seal: rng.chance(special * 0.35) ? this.anySeal(rng) : null };
+  }
+  cardPrice(c) { return 1 + (isCourt(c) || c.rank === 1 ? 1 : 0) + (c.up ? 1 : 0) + (c.seal ? 1 : 0); }
+
+  shop() {
+    const s = this.s;
+    if (!s.shop) return null;
+    const dress = g => ({ ...copy(g), can: !g.sold && this.canAfford(g.price), name: g.kind === 'card' ? null : this.name(g.kind, g.id), text: g.kind === 'card' ? null : this.text(g.kind, g.id) });
+    return {
+      reroll: this.rerollPrice(), canReroll: this.canAfford(this.rerollPrice()),
+      goods: s.shop.goods.map(dress), won: s.shop.won.map(w => ({ ...dress(w), price: s.shop.free1 ? 0 : w.price, can: !w.sold && (s.shop.free1 || this.canAfford(w.price)), free: !!s.shop.free1 })),
+      jars: s.shop.jars.map(dress), amulet: s.shop.amulet ? dress(s.shop.amulet) : null,
+    };
+  }
+
+  buy(key) {
+    const s = this.s, shop = s.shop;
+    if (s.phase !== 'shop' || !shop) return no('phase');
+    this.collect();
+    const g = [...shop.goods, ...shop.won, ...shop.jars, shop.amulet].find(x => x && x.key === key);
+    if (!g) return no('phase');
+    if (g.sold) return no('sold');
+    const free = shop.won.includes(g) && shop.free1, price = free ? 0 : g.price;
+    if (!this.canAfford(price)) return no('gold');
+    if (g.kind === 'joker') {
+      if (this.jokerSpace() <= 0 && g.finish !== 'ka') return no('room');
+      const j = this.make('joker', g.id);
+      j.finish = g.finish || null;
+      if (!j.finish && s.omens.includes('o_shine')) { j.finish = this.anyFinish(); s.omens.splice(s.omens.indexOf('o_shine'), 1); }
+      s.stats.jokersBought++;
+      this.pushJoker(j);
+    } else if (g.kind === 'god' || g.kind === 'spell' || g.kind === 'curse') {
+      if (this.itemSpace() <= 0) return no('room');
+      s.items.push({ key: this.key('i'), id: g.id, kind: g.kind });
+    } else if (g.kind === 'card') this.addCard(g.card);
+    else if (g.kind === 'combo') { s.known.push(g.id); this.did({ type: 'known', id: g.id }); }
+    else if (g.kind === 'amulet') { s.amulets.push(g.id); s.amulet.sold = true; this.own('amulet', g.id); this.dirty(); }
+    g.sold = true;
+    if (free) shop.free1 = false;
+    if (price) { s.gold -= price; s.stats.spent += price; }
+    this.fx.fire('buy', { run: this, good: g });
+    if (g.kind === 'jar') this.openJar(g.id);
+    return { ok: true, did: this.collect() };
+  }
+
+  sell(kind, i) {
+    const s = this.s;
+    if (s.phase === 'won' || s.phase === 'lost') return no('phase');
+    if (kind === 'joker' && s.phase === 'table') return no('phase');
+    const list = kind === 'joker' ? s.jokers : s.items, x = list[i];
+    if (!x) return no('phase');
+    this.collect();
+    const price = this.worth(kind, i);
+    list.splice(i, 1);
+    if (kind === 'joker') s.stats.sold = (s.stats.sold || 0) + 1;
+    s.gold += price;
+    this.dirty();
+    this.fx.fire('sell', { run: this, kind, x });
+    return { ok: true, price, did: this.collect() };
+  }
+
+  reroll() {
+    const s = this.s;
+    if (s.phase !== 'shop') return no('phase');
+    const price = this.rerollPrice();
+    if (!this.canAfford(price)) return no('gold');
+    this.collect();
+    s.gold -= price; s.stats.spent += price;
+    s.stats.rerolls = (s.stats.rerolls || 0) + 1;
+    s.shop.rerolls++;
+    this.stockGoods(this.stream('shop', s.gate, s.round, 'again', s.shop.rerolls));
+    this.fx.fire('reroll', { run: this });
+    return { ok: true, did: this.collect() };
+  }
+
+  move(from, to) {
+    const list = this.s.jokers;
+    if (!list[from] || to < 0 || to >= list.length) return no('phase');
+    list.splice(to, 0, list.splice(from, 1)[0]);
+    this.dirty();
+    return ok;
+  }
+
+  // ---------------------------------------------------------------- jars
+
+  openJar(id) {
+    const s = this.s, jar = this.game.jars[id], rng = this.rng, cards = [], kind = jar.holds;
+    if (kind === 'god' && this.val('eye', false)) {
+      const god = Object.values(this.game.gods).find(g => g.combo === this.mostUsed());
+      if (god) cards.push({ kind, id: god.id });
+    }
+    while (cards.length < jar.size) {
+      if (kind === 'card') { cards.push({ kind, card: this.newCard(rng, 0.5) }); continue; }
+      const it = this.make(kind, null, { not: cards.map(c => c.id) });
+      if (!it) break;
+      cards.push({ kind, id: it.id, ...(kind === 'joker' ? { finish: this.rollFinish(rng) } : null) });
+    }
+    s.jar = { id, picks: jar.picks, size: jar.size, cards: cards.map(c => ({ ...c, taken: false })), back: s.phase === 'jar' ? s.jar.back : s.phase };
+    s.phase = 'jar';
+    this.did({ type: 'jar', id });
+  }
+
+  jar() {
+    const s = this.s;
+    if (!s.jar) return null;
+    return { ...copy(s.jar), name: this.game.jars[s.jar.id].name, cards: s.jar.cards.map(c => ({ ...copy(c), name: c.kind === 'card' ? null : this.name(c.kind, c.id), text: c.kind === 'card' ? null : this.text(c.kind, c.id) })) };
+  }
+
+  take(i, targets = []) {
+    const s = this.s, c = s.jar && s.jar.cards[i];
+    if (s.phase !== 'jar' || !c) return no('phase');
+    if (c.taken) return no('sold');
+    this.collect();
+    if (c.kind === 'joker') {
+      if (this.jokerSpace() <= 0 && c.finish !== 'ka') return no('room');
+      const j = this.make('joker', c.id); j.finish = c.finish || null;
+      this.pushJoker(j);
+    } else if (c.kind === 'card') this.addCard(c.card);
+    else {
+      const def = this.definition(c.kind, c.id);
+      if (def.table) {                                         // table spells can't be used here, so they go into your items
+        if (this.itemSpace() <= 0) return no('room');
+        s.items.push({ key: this.key('i'), id: c.id, kind: c.kind });
+      } else {
+        const can = this.check(c.kind, c.id, targets);
+        if (!can.ok) return can;
+        this.cast(c.kind, c.id, targets);
+      }
+    }
+    c.taken = true;
+    if (--s.jar.picks <= 0) this.closeJar();
+    return { ok: true, did: this.collect() };
+  }
+  skip() { if (this.s.phase !== 'jar') return no('phase'); this.closeJar(); return ok; }
+  closeJar() { const s = this.s; s.phase = s.jar.back; s.jar = null; }
+
+  // ---------------------------------------------------------------- items
+
+  definition(kind, id) { return { god: this.game.gods, spell: this.game.spells, curse: this.game.curses }[kind][id]; }
+  chosen(targets) { return (targets || []).map(id => this.s.cards.find(c => c.id === id)); }
+
+  // Can this god, spell or curse be used on these cards?
+  check(kind, id, targets = []) {
+    if (kind === 'god') return ok;
+    const def = this.definition(kind, id), logic = (kind === 'spell' ? SPELL_LOGIC : CURSE_LOGIC)[id];
+    if (def.table || !logic) return no('phase');
+    const cards = this.chosen(targets), need = def.targets || { min: 0, max: 0 };
+    if (cards.some(c => !c) || new Set(targets).size !== targets.length || cards.length < need.min || cards.length > need.max) return no('targets');
+    if (logic.can && !logic.can(this, cards)) return no(need.max ? 'targets' : 'room');
+    return ok;
+  }
+  cast(kind, id, targets = []) {
+    const s = this.s;
+    if (kind === 'god') {
+      s.stats.godsUsed++;
+      this.raise(this.game.gods[id].combo, this.val('godLevels', 1));
+      this.fx.fire('god', { run: this, id });
+    } else {
+      s.stats[kind === 'spell' ? 'spellsUsed' : 'cursesUsed']++;
+      (kind === 'spell' ? SPELL_LOGIC : CURSE_LOGIC)[id].run(this, this.chosen(targets));
+      this.fx.fire('cast', { run: this, kind, id });
+    }
+    if (kind !== 'curse' && id !== 's_again') s.used = id;
+    this.own(kind, id);
+  }
+
+  canUse(i, targets = []) {
+    const s = this.s, it = s.items[i];
+    if (!it || s.phase === 'won' || s.phase === 'lost') return no('phase');
+    if (s.phase === 'table' && it.kind !== 'god') return no('phase');          // at the table only gods and table spells work
+    // the item's own space comes free when it is used
+    s.items.splice(i, 1);
+    const r = this.check(it.kind, it.id, targets);
+    s.items.splice(i, 0, it);
+    return r;
+  }
+  useItem(i, targets = []) {
+    const can = this.canUse(i, targets);
+    if (!can.ok) return can;
+    this.collect();
+    const [it] = this.s.items.splice(i, 1);
+    this.cast(it.kind, it.id, targets);
+    return { ok: true, did: this.collect() };
+  }
+
+  // ---------------------------------------------------------------- words
+
+  name(kind, id) { return this.game.name(kind, id); }
+
+  // The words for a thing. For a joker you own (i), or a god, with its current value at the end.
+  text(kind, id, i = null) {
+    let out = this.game.text(kind, id, this);
+    const j = kind === 'joker' && i != null ? this.s.jokers[i] : null, logic = j && this.game.jokerLogic[j.id];
+    if (j && j.id === id && logic) {
+      const x = { run: this, t: this.table, gold: this.table ? this.table.s.gold : this.s.gold };
+      let now = logic.now ? logic.now({ st: j.state, i }, x) : null;
+      if (logic.copies) {
+        const e = this.fx.sources().find(q => q.by === 'joker' && q.i === i && !q.finish);
+        now = e && e.as !== j.id ? `{${this.game.jokers[e.as].name}}` : 'nothing';
+      }
+      if (now) out += ` (now ${now})`;
+    }
+    return out;
+  }
+
+  // ---------------------------------------------------------------- the test panel
+
+  // Go straight to a table, or hand yourself things: { gate, round, gatekeeper, gold, joker, finish, god, spell, curse, amulet, card, combo, level }
+  cheat(o) {
+    const s = this.s;
+    s.touched = true;
+    this.collect();
+    if (o.gold != null) s.gold = o.gold;
+    if (o.joker) { const j = this.make('joker', o.joker); if (j) { j.finish = o.finish || null; s.jokers.push(j); this.dirty(); } }
+    for (const kind of ['god', 'spell', 'curse']) if (o[kind]) { const it = this.make(kind, o[kind]); if (it) s.items.push(it); }
+    if (o.amulet && !s.amulets.includes(o.amulet)) { s.amulets.push(o.amulet); this.dirty(); }
+    if (o.card) this.addCard(o.card);
+    if (o.combo && !s.known.includes(o.combo)) s.known.push(o.combo);
+    if (o.level) this.raise(o.level, 1);
+    if (o.gate || o.round != null || o.gatekeeper) {
+      this.table = null; s.shop = null; s.jar = null;
+      if (o.gate) s.gate = o.gate;
+      if (o.round != null) s.round = o.round;
+      if (o.gatekeeper) { s.round = 2; s.keepers[s.gate] = o.gatekeeper; }
+      this.deal();
+    }
+    return { ok: true, did: this.collect() };
+  }
+}

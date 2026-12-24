@@ -1,0 +1,2 @@
+import { drawBoard, BOARD } from '../src/art/boards.js'; import { render } from '../src/art/cards.js';
+export function sheet(x,w,h){ Object.keys(BOARD).forEach((id,i)=>{ const c=drawBoard(id,390,700,1); const s=.5; const px=(i%6)*200+4,py=Math.floor(i/6)*356+4; x.drawImage(c,px,py,195,350); ['S','H','D'].forEach((q,j)=>x.drawImage(render('face',{rank:[7,12,1][j],suit:q},140),px+50+j*18,py+120+j*4,64,90)); }); }

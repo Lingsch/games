@@ -1,0 +1,2 @@
+import { portrait, LOOKS, handArt } from '../src/art/looks.js';
+export function sheet(x,w,h){ x.fillStyle='#222'; x.fillRect(0,0,w,h); const k=Object.keys(LOOKS); k.forEach((id,i)=>{ const n=13,s=88; x.save(); x.translate(8+(i%n)*(s+6),8+Math.floor(i/n)*(s*1.16+18)); portrait(x,s,s*1.16,id,i%5===1?{eye:.45,brow:1}:i%5===2?{mouth:'smile'}:i%5===3?{look:1}:i%5===4?{mouth:'talk'}:{}); x.fillStyle='#fff'; x.font='10px sans-serif'; x.fillText(id,2,s*1.16+12); x.restore(); }); x.drawImage(handArt(150,'#a4552f'),1060,470); }

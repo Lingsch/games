@@ -1,0 +1,3 @@
+import { Brush, mural, C } from '../src/art/kit.js'; import { P } from '../src/art/props.js'; import { bust } from '../src/art/people.js';
+export function sheet(x, w, h) { x.save(); x.scale(w / 100, h / 100); x.fillStyle = '#24449c'; x.fillRect(0, 0, 100, 100);
+  mural(x, 100, 100, w / 100, 'icon', a => { a.lw = 1.9; for (let i = 0; i < 18; i++) a.at(50, 58, 1, i * 20, b => b.s('-1.5,0! -9,-110! 9,-110! 1.5,0!', i % 2 ? '#2c52b4' : '#1f3c8c', 0)); a.o(50, 50, 39, C.gold); a.o(50, 50, 35, '#b23a24'); a.at(35, 50, .62, -16, b => P.card(b, { s: 'S' })); a.at(52, 46, .62, 4, b => P.card(b, { s: 'H' })); a.at(60, 58, .74, 20, b => P.hand(b)); }, { wear: .3 }); x.restore(); }

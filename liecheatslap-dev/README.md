@@ -1,0 +1,196 @@
+# Lie, Cheat and Slap handoff
+
+24 December 2026, version 1.1.1. The same text is in Rod's doc "Lie, Cheat and Slap handoff" on claude.ai, where he may have added to it.
+
+## Where it stands
+
+Version 1.1.1 is finished and live at https://lingsch.github.io/games/liecheatslap/. It is one web page with two card games in it, built the way Balatro is: jokers, a market, and a bet that keeps rising. Both games play from the first table through the eighth gate.
+
+| | Slap | Lie |
+|---|---|---|
+| Card game underneath | Egyptian Ratscrew | Bullshit |
+| Jokers | 102 | 100 |
+| Decks | 36 | 34 |
+| Gatekeepers (bosses) | 17 | 17 |
+| Trials (ready-made hard runs) | 12 | 12 |
+
+Both games have eight levels of difficulty. They share 12 tables and 24 card backs, and nothing else carries over.
+
+Still untested: a real phone, the sound by ear, save sync with Rod's own key, and the difficulty with real people. The win rates were tuned with simulated players.
+
+## Picking it up
+
+This folder, `liecheatslap-dev` in https://github.com/Lingsch/games, is the whole source. The page players open is in `../liecheatslap`. It is built from here and never edited by hand.
+
+1. Get push access to the repo and clone it.
+2. Run the setup script. It installs what is missing, builds the game to `dist/index.html` and runs the 325 engine tests.
+3. Read `DECISIONS.md` first. Read `LIE.md` before changing Lie, and `CONTRACT.md` before touching the engine.
+
+```
+git clone https://github.com/Lingsch/games /home/claude/games
+cd /home/claude/games/liecheatslap-dev
+bash tools/setup.sh          # "bash tools/setup.sh webkit" adds Safari's engine for testing
+```
+
+## The game in short
+
+You are dead, and eight gates of card players stand between you and the western horizon. Each gate has three tables: two gamblers, then a gatekeeper with a power of its own. Every table sets a bet. Reach it and you get paid and visit the market. Miss it and the run is over.
+
+The market sells jokers, god cards that level up what scores, jars (packs), spells, curses, amulets that last the whole run, and in Slap the cards you won from rivals.
+
+Slap: everyone feeds one pile, and the first hand down on a double, a sandwich, a run or another combo takes it. You score the combo's chips plus every card in the pile, times the mult. Face cards start a challenge, and winning one scores the pile without a slap. A wrong slap burns your cards.
+
+Lie: everyone is dealt from your deck, and the rank to claim goes up by one each turn. You put one to four cards face down and say how many there are. A caught liar takes the pile. A wrong caller takes it and misses a turn. You score when your play passes, when you catch a liar, and when somebody calls you and it was true.
+
+Each difficulty level keeps everything above it in this table:
+
+| Level | Slap adds | Lie adds |
+|---|---|---|
+| 1 Feather | One slow rival, you flip your own cards, slap back in without limit | One trusting rival, no clock |
+| 2 Reed | A flip timer, up to two rivals | Four seconds to call, up to two rivals |
+| 3 Clay | Each wrong slap burns one card more than the last, two slap-backs a round | Get caught and you draw a card too, one more each time |
+| 4 Granite | Rivals race you to the bet, up to three rivals | Rivals race you to the bet, up to three rivals |
+| 5 Bronze | Cards deal on the beat, one slap-back a round, up to four rivals | Ten seconds to play, up to four rivals |
+| 6 Lead | Faster every 40 cards, every rival fakes slaps, up to five rivals | Suspicion never fades, the call clock shrinks, up to five rivals |
+| 7 Gold | 25 slaps a round, everyone pays a card every 40 cards | Five lies a round, everyone draws a card each lap |
+| 8 Devourer | Ends after 50 piles, no slapping back in, up to six rivals | Tells can be faked, you lose when a rival runs out, up to six rivals |
+
+Beside the main run there is Classic (plain rules, no market), Trials, Custom (any deck and rules, no unlocks), and a test panel.
+
+## What Rod decided
+
+These answers are the spec. `DECISIONS.md` has them in full, with every deck and combo.
+
+Both games
+
+- The run works like Balatro's, and jokers do the same jobs.
+- Two games, switched on the title screen. Only tables and card backs carry over.
+- One to six rivals. They never hold jokers, but each gatekeeper has its own advantage.
+- Eight levels carry the pressure, and the harder ones earn decks, jokers, marks, backs and tables.
+- About 30 decks: one-face decks, 26-card decks, trick decks, rule decks and a few with two rules. Rule decks are harder and give no bonus for it.
+- Custom runs are open from the start. A test panel can change rules, hand out any joker or card, jump to any gate, and slow or pause time.
+- How rivals are shown stays a switch (named regulars, only gatekeepers, strangers) until he has tried each.
+
+Slap
+
+- A slap scores the combo plus the whole pile. Two combos at once multiply, and faster slaps pay a little more.
+- Whoever wins a face-card challenge scores the pile.
+- Won piles keep their order, so memory pays.
+- Combos level up by use and with Egyptian god cards.
+- Out of cards means out, unless the level or a joker lets you slap back in.
+- Rival stacks grow with each gate. The top rivals are too fast to beat by hand, and jokers that freeze or slow them are the answer.
+- Rivals bluff with a tell you can learn.
+- Knocking a rival out pays gold, and the market sells cards you won.
+
+## Calls made while building
+
+Rod went to sleep with "just use what I've answered and vibes the rest". Claude made these calls that night, and Rod can change any of them.
+
+Both games
+
+- The world: a card hall for the dead, painted like a tomb. Levels are how heavy your heart is.
+- 24 trials, a reward (an omen) for skipping a table, and a look at your nearest unlocks after each run.
+- Using the test panel in a normal run stops that run from earning unlocks. It still saves.
+- Progress and runs follow the player between devices. Settings stay on each device.
+- The word you shout is a setting: Bullshit, Cheat or Liar.
+
+Slap
+
+- Taking every card at the table also wins the round.
+- Runs count from three cards. Rod's answer said four.
+- A table closes after 600 cards, and starts to hurry after 160.
+- 25 slaps a round on Gold, and 50 piles on Devourer.
+
+Lie
+
+- Everyone is dealt from your one deck, so your changes to it are your secret.
+- Emptying your hand wins the round. If a rival does it first you get one last turn, except on Devourer.
+- An eye on each rival shows how much they suspect you, and tells show on their faces.
+- A big pile pays more. Tuning added three more bonuses: for a small hand, for false cards that get past, and for a crowded table.
+- A wrong caller misses a turn.
+- A table closes after 25 to 30 laps.
+
+## How the code is laid out
+
+The engine in `src/core` knows nothing about the screen. Every frame the screen calls `tick`, asks `drain` what happened, and draws what `view` returns. The engine is seeded, so the same seed and the same moves always give the same game.
+
+`slap/` and `lie/` in this table mean the two folders inside `src/core`.
+
+| To change | Go to |
+|---|---|
+| A joker's name, text, price or rarity | `src/content/slap.js`, `src/content/lie.js` |
+| What a joker does | `jokers.js` in `slap/` and `lie/`. How effects are built: `src/core/effects.js` |
+| Wording of spells, curses, amulets, omens, jars, rivals, tables and backs | `src/content/shared.js` |
+| What spells, curses, amulets and omens do | `src/core/items.js` |
+| Decks | `slap/decks.js`. For Lie, names in `src/content/lie.js` and cards in `lie/decks.js` |
+| Difficulty levels | `levels.js` in `slap/` and `lie/` |
+| The bet at each gate | `bets` in `game.js`, in `slap/` and `lie/` |
+| What scores, and how much | `slap/combos.js`, `lie/reads.js` |
+| Gatekeepers' powers, how rivals play | `gatekeepers.js` and `rivals.js` in both folders |
+| What unlocks what | `unlocks.js` in both folders |
+| Trials | `src/content/trials.js` |
+| Gates, market, prices, saving a run | `src/core/run.js` |
+| The table on screen | `src/ui/table.js` for both games, then `src/ui/slap.js` and `src/ui/lie.js` |
+| Menus, gates, settings | `src/ui/menus.js`, `src/ui/sheets.js` |
+| The market and payouts on screen | `src/ui/market.js` |
+| Pictures, all drawn in code | `src/art/` |
+| Sound and music, all made in code | `src/audio/audio.js` |
+
+In any text, words inside curly braces are highlighted on screen, as in `{+4 mult}`.
+
+## Testing and publishing
+
+Build with `node tools/build.mjs --dev` before any browser check. `tools/TESTING.md` explains the tools in more detail. Rod wants test runs handed to a Sonnet helper while the main chat keeps working.
+
+| Check | Command | Clean result |
+|---|---|---|
+| Engine rules | `npm test` | 325 pass |
+| Every screen, with real taps | `node tools/flows.mjs` | 268 fine, 0 failed |
+| The same in Safari's engine | `WK=1 node tools/flows.mjs slap`, then `lie` | 134 fine each |
+| Text that is cut off or off the screen | `G=slap node tools/play.mjs "" 390x844@1 shots/fit tools/fit.js`, then `G=lie` | 0 kinds of trouble |
+| Every joker, gatekeeper and deck at a table | `G=slap SECS=600 node tools/play.mjs "" 390x700@1 shots/ev tools/every.js`, then `G=lie` | 0 with trouble |
+| Balance, Slap | `node tools/sim.mjs runs 4 standard average 200` | the table below |
+| Balance, Lie | `node tools/liesim.mjs hearts standard good 100` | the table below |
+
+Runs won by simulated players with the Standard deck, 200 runs a cell in Slap and 100 in Lie, version 1.1.1:
+
+| Level | Slap, average | Slap, sharp | Lie, beginner (`plain`) | Lie, good | Lie, sharp |
+|---|---|---|---|---|---|
+| 1 Feather | 97% | 100% | 85% | 99% | 97% |
+| 2 Reed | 95% | 100% | 36% | 86% | 93% |
+| 3 Clay | 83% | 99% | 31% | 87% | 91% |
+| 4 Granite | 31% | 87% | 15% | 66% | 81% |
+| 5 Bronze | 14% | 75% | 5% | 65% | 77% |
+| 6 Lead | 3% | 56% | 2% | 31% | 68% |
+| 7 Gold | 0% | 12% | 0% | 15% | 50% |
+| 8 Devourer | 0% | 2% | 0% | 9% | 27% |
+
+The simulated players shop and play by simple rules. Use these numbers to see what a change did, not to predict how real people will do.
+
+To publish: raise `version` in `package.json`, then run `tools/publish.sh "what changed"`. It pulls the newest site, puts the new page in `liecheatslap`, updates this game's version in `games.js`, and pushes both together with this source to `main` and `gh-pages`. The page is live about two minutes later. `DRY=1 tools/publish.sh "test"` shows what would change without pushing.
+
+## Traps that already cost time once
+
+- Never rename an id. Saved runs, unlocks, pictures and save sync look everything up by id. Names and wording can change freely.
+- Test with real taps. A see-through layer once made every button in the big card view dead, and scripted presses did not notice.
+- Class names are global. All styles are in `src/ui/style.css`. Reusing `.words`, and later `.two`, broke a screen each time.
+- Look at the extremes after any layout change: a small phone (375x548), a phone held sideways (844x390), six rivals, a full row of jokers, and Bigger text.
+- The games site is shared. Other chats push to it several times a day. Touch only `liecheatslap`, `liecheatslap-dev` and this game's entry in `games.js`, and never `sync.js`.
+- iPhones first. The build targets Safari 15, so newer browser features need a fallback. Sound only starts after a touch.
+- WebKit is slow in Claude's workspace. It draws 10 to 15 frames a second there, so give a sheet time to finish sliding before tapping it, and don't judge speed by it.
+- The words are our own. Balatro's joker names, wording, pictures and sounds are never used. The game says gates, gatekeepers, gold and the market. What scores in Lie is called Moves on screen and `reads` in the code.
+
+## Open points
+
+For Rod
+
+- Play one table of each game on a phone. Does a slap feel fast enough, and do the bets feel fair?
+- Listen to the sounds and the music.
+- Turn on save sync on two devices and check that a run follows you.
+- Pick how rivals are shown. The switch is under Settings, Rivals.
+- Read "Calls made while building" and say what to change.
+
+For the next session
+
+- Even out the top levels, if Rod agrees. Slap's Gold and Devourer are far harder than Lie's. The dials are `bets` in `game.js` and each level's numbers in `levels.js`.
+- An idea, not built: two people slapping on the same phone.

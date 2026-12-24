@@ -1,0 +1,165 @@
+// The Slap game: content from src/content plus the logic in this folder, in the shape the shared run layer expects.
+import * as TEXT from '../../content/slap.js';
+import * as SHARED from '../../content/shared.js';
+import { byId, nameOf, textOf } from '../words.js';
+import { worth, isCourt } from '../cards.js';
+import { COMBOS, START_COMBOS, EXTRA_COMBOS } from './combos.js';
+import { DECKS, deckCards } from './decks.js';
+import { HEARTS, levelRules } from './levels.js';
+import { RIVALS, GATEKEEPERS } from './rivals.js';
+import { makeRule, describeRule, fits, SECRETS } from './rule.js';
+import { JOKER_LOGIC } from './jokers.js';
+import { KEEPER_LOGIC } from './gatekeepers.js';
+import { JOKER_GOALS } from './unlocks.js';
+import { Table } from './table.js';
+
+// What a joker needs from the deck to be any use. Jokers that could never work are not offered.
+const NEEDS = {
+  carnelian_bead: { suit: 'H' }, gold_ring: { suit: 'D' }, obsidian_flake: { suit: 'S' }, papyrus_stem: { suit: 'C' },
+  twin_fish: { combo: 'double' }, barley_loaf: { combo: 'sandwich' }, tally_stick: { combo: 'ten' }, coiled_asp: { combo: 'topbottom' },
+  wedding_cup: { combo: 'marriage' }, capsized_boat: { combo: 'sixnine' }, stone_stair: { combo: 'run' },
+  wide_net: { combo: 'sandwich', free: true }, broken_stair: { combo: 'run', free: true }, crooked_sum: { combo: 'ten', free: true }, palace_gossip: { combo: 'marriage', free: true },
+  carved_triad: { free: true, learn: ['triple', 'four'], faces: true }, flood_marker: { free: true, learn: ['flush'] }, hand_mirror: { free: true, learn: ['mirror'] }, moon_calendar: { free: true, learn: ['fifteen', 'twentyone'] },
+  spear_bearer: { high: true }, war_chariot: { high: true }, barred_gate: { high: true, chances: 2 }, side_door: { high: true }, hostage_taker: { high: true },
+  young_soldier: { rank: 11 }, lady_of_the_house: { rank: 12 }, old_king: { rank: 13 }, first_stone: { rank: 1 },
+  mirror_lake: { court: true }, face_thief: { court: true }, court_jeweler: { court: true },
+  small_drum: { low: [2, 5] }, river_stones: { low: [1, 5] }, scribes_palette: { low: [6, 10] },
+  black_land: { color: 'black' }, red_land: { color: 'red' }, balanced_scales: { color: 'both' }, four_corners: { suits: 4 },
+};
+
+const KEEPS_DECK = ['embalmer', 'grave_digger', 'isis'];              // all they do is change your deck
+
+// Triples and Fours count face cards in a row, so they make no sense with none of them, or with little else
+const someFaces = run => { const f = run.s.cards.filter(isCourt).length / Math.max(1, run.s.cards.length); return f > 0 && f < 0.4; };
+const baseOf = deck => { const r = DECKS[deck].rule || []; return r.includes('shifting') || r.includes('hidden') ? 'any' : r.includes('climb') || r.includes('fall') ? 'climb' : r.includes('suits') ? 'suits' : r.includes('magic') ? 'magic' : 'combos'; };
+
+export const SLAP = {
+  id: 'slap', name: 'Slap',
+  hearts: HEARTS, decks: DECKS, combos: COMBOS, startCombos: START_COMBOS, extraCombos: EXTRA_COMBOS,
+  rivals: RIVALS, gatekeepers: GATEKEEPERS,
+  jokers: byId(TEXT.JOKERS.map(j => ({ ...j, ...(JOKER_GOALS[j.id] || null) }))), gods: byId(TEXT.GODS),
+  spells: byId([...SHARED.SPELLS, ...TEXT.SPELLS]), curses: byId(SHARED.CURSES),
+  amulets: byId([...SHARED.AMULETS, ...TEXT.AMULETS]), omens: byId(SHARED.OMENS), jars: byId(SHARED.JARS),
+  materials: byId(SHARED.MATERIALS), cartouches: byId(SHARED.CARTOUCHES), finishes: byId(SHARED.FINISHES),
+  levelRules, Table, jokerLogic: JOKER_LOGIC, keeperLogic: KEEPER_LOGIC, bestScore: 'pileScore',
+
+  name(kind, id) { return nameOf(SLAP, kind, id); },
+  text(kind, id, run) { return textOf(SLAP, kind, id, run); },
+
+  // Bets of the first table at gates 1 to 8. The second is half as much again, the gatekeeper double.
+  bets: [1400, 3800, 7200, 12500, 20000, 33000, 56000, 92000],
+
+  sweepPay: () => 3,                                    // gold for winning by taking every card
+  startCards: deckCards,
+  cardWorth: worth,
+  trick: deck => DECKS[deck].trick || null,
+
+  // Which combos can score, and so be raised, in this run
+  levelIds(run) {
+    const base = baseOf(run.s.deck), known = run.s.known.filter(id => !COMBOS[id].level);
+    const list = base === 'climb' ? ['run'] : base === 'suits' ? ['flush'] : base === 'magic' ? ['ten'] : base === 'any' ? [...new Set([...known, 'flush'])] : known;
+    return [...list, ...(run.s.deck === 'nofaces' ? [] : ['challenge'])];
+  },
+  godUseful(run, god) { return SLAP.levelIds(run).includes(god.combo); },
+  combosToLearn(run) {
+    if (!['combos', 'any'].includes(baseOf(run.s.deck))) return [];
+    return EXTRA_COMBOS.filter(id => !run.s.known.includes(id) && (!['triple', 'four'].includes(id) || someFaces(run)));
+  },
+  // Gatekeepers that would do nothing on this deck stay away from it
+  keeperFits(run, id) {
+    const { deck } = run.s;
+    if (id === 'sobek') return ['combos', 'any'].includes(baseOf(deck));                       // lives for Doubles
+    if (id === 'khnum') return deck !== 'nofaces';
+    if (id === 'wepwawet') return deck !== 'nofaces' && deck !== 'jacks';                      // nothing to answer, or only one chance anyway
+    return true;
+  },
+  amuletFits: () => true,
+  // With one deck for the whole table your own is never played
+  ownDeck: run => !run.s.rules.shared,
+  jokerFits(run, id) {
+    const need = NEEDS[id], { deck, cards } = run.s;
+    if (KEEPS_DECK.includes(id) && !SLAP.ownDeck(run)) return false;
+    if (id === 'second_heart') return levelRules(run.s.heart, run.s.rules).comebacks >= 0;
+    if (!need) return true;
+    const base = baseOf(deck), free = base === 'combos' || base === 'any', has = f => cards.some(f);
+    if (need.free && !free) return false;
+    if (need.combo && !(free || (need.combo === 'run' && base === 'climb') || (need.combo === 'ten' && base === 'magic' && false))) return false;
+    if (need.combo === 'marriage' && !need.free && !(has(c => c.rank === 12) && has(c => c.rank === 13))) return false;
+    if (need.combo === 'sixnine' && !(has(c => c.rank === 6) && has(c => c.rank === 9))) return false;
+    if (need.combo === 'ten' && !has(c => c.rank >= 1 && c.rank <= 9)) return false;
+    if (need.learn && need.learn.every(x => run.s.known.includes(x))) return false;
+    if (need.suit && !has(c => c.suit === need.suit)) return false;
+    if (need.rank && !has(c => c.rank === need.rank)) return false;
+    if (need.high && !has(c => c.rank === 1 || c.rank > 10)) return false;
+    if (need.chances && deck === 'jacks') return false;                          // a Jack's one chance can't get any smaller
+    if (need.court && !has(isCourt)) return false;
+    if (need.faces && !someFaces(run)) return false;
+    if (need.low && !has(c => c.rank >= need.low[0] && c.rank <= need.low[1])) return false;
+    const red = has(c => c.suit === 'H' || c.suit === 'D'), black = has(c => c.suit === 'S' || c.suit === 'C');
+    if (need.color === 'red' && !red) return false;
+    if (need.color === 'black' && !black) return false;
+    if (need.color === 'both' && !(red && black)) return false;
+    if (need.suits && new Set(cards.map(c => c.suit).filter(Boolean)).size < need.suits) return false;
+    return true;
+  },
+
+  classicRules: o => ({ shared: true, race: false, slaps: 0, piles: 0, rivals: (o.rules && o.rules.rivals) || 3 }),
+
+  // Who sits down at a table, with how many cards, and the slap rule for the round
+  seat(run, offer) {
+    const s = run.s, { gate, round } = offer, rules = levelRules(s.heart, s.rules), rng = run.stream('seats', gate, round);
+    const max = Math.max(1, Math.min(6, rules.rivals)), min = Math.min(max, rules.rivalsMin || 1);
+    const far = Math.min(1, ((gate - 1) * 3 + round) / 14);
+    let n = s.mode === 'classic' ? max : Math.min(max, min + Math.floor((max - min + 0.999) * far));
+    if (n > min && s.mode !== 'classic' && round < 2 && rng.chance(0.25)) n--;
+    const ids = offer.gatekeeper ? [offer.gatekeeper] : [];
+    const people = Object.values(RIVALS).filter(p => p.gate <= gate || s.mode === 'classic'), last = s.offer ? s.offer.rivals.map(p => p.id) : [];
+    while (ids.length < n) {
+      const free = people.filter(p => !ids.includes(p.id));
+      ids.push(rng.weighted(free, p => (last.includes(p.id) ? 0.05 : 1) * (p.gate === gate ? 2.5 : 1 / (1 + 0.25 * (gate - p.gate)))).id);
+    }
+    const g = Math.min(1.3, (gate - 1) / 7);
+    const size = [14 + 24 * g, 17 + 26 * g, 22 + 30 * g][round];
+    const rivals = ids.map((id, i) => ({
+      seat: i + 1, id, name: GATEKEEPERS[id] ? GATEKEEPERS[id].name : RIVALS[id].name,
+      cards: rules.shared ? null : Math.min(60, Math.round(size * (i === 0 && offer.gatekeeper ? 1 : 0.92) / (1 + 0.16 * (n - 1)) * rng.range(0.93, 1.07))),
+    }));
+    let secret = null;
+    if ((DECKS[s.deck].rule || []).includes('hidden')) secret = run.stream('secret', gate).pick(SECRETS.filter(x => fits(x, s.cards)));
+    const rule = makeRule(DECKS[s.deck].rule || [], run.stream('rule', gate, round), s.cards, secret);
+    return { rivals, slapRule: rule, rule: describeRule(rule) };
+  },
+
+  makeTable(run, offer) {
+    const s = run.s;
+    return Table.start({
+      seed: `${s.seed}/${offer.gate}/${offer.round}`, deck: s.deck, heart: s.heart, gate: offer.gate, round: offer.round,
+      gatekeeper: offer.gatekeeper, rules: s.rules, rule: offer.slapRule, bet: offer.bet, gold: s.gold,
+      cards: s.cards, jokers: s.jokers, combos: s.combos, known: s.known, amulets: s.amulets,
+      items: s.items, itemRoom: run.itemRoom(), used: s.used, short: 3 * s.thin,
+      rivals: offer.rivals, prefix: `g${offer.gate}${offer.round}-`,
+    }, table => { table.stock = (kind, id) => run.make(kind, id); });
+  },
+
+  // Cartouches that pay at the end of a round you won
+  sealsAtEnd(run, r, pay) {
+    const held = new Set(r.held);
+    for (const c of run.s.cards) {
+      if (!held.has(c.id)) continue;
+      if (c.seal === 'gold') pay('cartouche', 2, { card: c.id });
+      if (c.seal === 'blue') { const combo = run.mostUsed(), god = Object.values(SLAP.gods).find(g => g.combo === combo); if (god) run.addItem('god', god.id); }
+    }
+  },
+
+  // Numbers that only unlock goals care about
+  feats(run, r, a) {
+    const up = (k, n = 1) => { a[k] = (a[k] || 0) + n; }, best = (k, n) => { a.best[k] = Math.max(a.best[k] || 0, n); };
+    up('cardsTaken', r.won$.length);
+    best('knockouts', r.stats.knockouts);
+    if (!r.won) return;
+    best('rivals', run.s.offer.rivals.length);
+    if (r.left <= 5) up('closeCalls');
+    if (r.keeper && !r.wrongs) up('cleanKeepers');
+    if (r.keeper && run.s.gate === run.s.gates && !run.s.endless && run.jokerSpace() <= 0) up('winsFullRow');
+  },
+};
