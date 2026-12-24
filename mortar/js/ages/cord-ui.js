@@ -15,7 +15,7 @@ export const LENS = {
   honest: G => [G.S.b.filter(b => G.def(b).sell && b.done >= 1).flatMap(b => G.tiles(b).map(i => [...xy(G, i), b.hon >= .85 ? GR : b.hon >= .65 ? YE : RD])), 'Green sellers are honest, yellow ones cheat a little, red ones cheat everybody. The circles are inspectors.']
 };
 const ring = (G, k) => k === 'people' || k === 'pray' ? G.S.b.filter(b => G.def(b).pray && b.done >= 1).map(b => [...G.mid(b), G.radius(b), F(G, G.def(b).pray).c]) : k === 'honest' ? G.serve.inspect || [] : [];
-export function lens(a, k) { const G = a.G; a.setTool(null); a.select(null); a.hud.panel(null); a.show = k; a.lens = () => a.view.marks(LENS[k](G)[0], true); a.lens(); a.view.circles(ring(G, k).map(([x, y, r, c]) => ({ x, y, r, c: c || '#ffffff' }))); a.hud.say(LENS[k](G)[1]); }
+export function lens(a, k) { const G = a.G; a.setTool(null); a.select(null); a.hud.panel(null); a.show = k; a.lens = () => a.view.marks(LENS[k](G)[0], true); a.lens(); a.view.circles(ring(G, k).map(([x, y, r, c]) => ({ x, y, r, c: c || '#ffffff' }))); a.hud.legend(LENS[k](G)[1]); }
 const lay = a => a.setTool({ mode: 'lay', k: 'acequia' });
 // ---- the two bad evenings: a crowd in front of one quarter, and soldiers without their pay
 const left = (G, u) => pl(Math.max(1, Math.ceil(u - G.S.t)), 'day'), tryIt = (H, G, f, soft) => () => { const why = f(); if (why) { snd.play('no'); H.say(/[.!?]$/.test(why) ? why : why + '.', 'bad'); H.draw?.(true); return !!soft?.test(why); } snd.play('goal'); H.draw?.(true); };

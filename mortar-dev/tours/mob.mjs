@@ -1,0 +1,4 @@
+// a crowd in the middle of the city, or a strike at the docks. C town, K crowd or strike, Z zoom
+import { city } from './lib.mjs';
+export default async T => { const { js, shot, wait } = T, e = process.env, K = e.K || 'crowd'; await city(T, e.C || 'v16', 'London'); await js(() => { app.setSpeed(0); app.hud.panel(null); app.G.S.nohint = 1; });
+  console.log(await js((K, z) => { const G = app.G, S = G.S, c = G.L.start; if (K === 'crowd') S.crowd = { u: S.t + 5 }; else S.strike = { u: S.t + 5 }; const b = K === 'strike' && S.b.find(b => b.k === 'dock' && b.done >= 1), [x, y] = b ? G.mid(b) : [c.x, c.y]; app.view.zoom = z; app.view.tx = x; app.view.ty = y; app.light(1, true); return b ? 'dock' : 'middle'; }, K, +(e.Z || 9))); await js(() => { const v = app.view, r = v.r, R = r.render; r.render = () => {}; for (let i = 0; i < 90; i++) { app.town.step(.05, 1, 0); v.draw(.05, .12); } r.render = R; }); await wait(400); await shot('mob_' + K); };

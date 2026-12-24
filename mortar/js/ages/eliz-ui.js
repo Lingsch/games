@@ -14,7 +14,7 @@ export const LENS = {
   old: G => [G.homes().map(b => [b.x, b.y, b.fnd ? '#b88ae0' : PA]), 'Purple homes are Catholic, as far as anybody has found out.']
 };
 const RING = { sick: 'pesth', show: 'play', guild: 'hall' };
-export function lens(a, k) { const G = a.G; a.setTool(null); a.select(null); a.hud.panel(null); a.show = k; a.lens = () => a.view.marks(LENS[k](G)[0], true); a.lens(); a.view.circles(RING[k] ? G.S.b.filter(b => (b.k === RING[k] || (k === 'show' && b.k === 'globe')) && b.done >= 1).map(b => { const [x, y] = G.mid(b); return { x, y, r: G.radius(b), c: '#ffffff' }; }) : []); a.hud.say(LENS[k](G)[1]); }
+export function lens(a, k) { const G = a.G; a.setTool(null); a.select(null); a.hud.panel(null); a.show = k; a.lens = () => a.view.marks(LENS[k](G)[0], true); a.lens(); a.view.circles(RING[k] ? G.S.b.filter(b => (b.k === RING[k] || (k === 'show' && b.k === 'globe')) && b.done >= 1).map(b => { const [x, y] = G.mid(b); return { x, y, r: G.radius(b), c: '#ffffff' }; }) : []); a.hud.legend(LENS[k](G)[1]); }
 const tryIt = (H, G, f, soft) => () => { const why = f(); if (why) { snd.play('no'); H.say(/[.!?]$/.test(why) ? why : why + '.', 'bad'); H.draw?.(true); return !!soft?.test(why); } snd.play('goal'); H.draw?.(true); };
 const hot = (p, l) => h('div.box.hot', p.map(t => t.nodeType ? t : h('p', h('b', t))), h('div.btns', l.map(([t, f, c]) => btn(t, f, { cls: c || 'soft' }))));
 // ---- the things that will not wait

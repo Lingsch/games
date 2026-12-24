@@ -16,7 +16,7 @@ export const LENS = {
   clean: G => [G.homes().map(b => [b.x, b.y, b.has?.clean ? GR : RD]), 'The night men empty the yards of green homes. The circles show how far they get in a night.']
 };
 const RING = { power: b => b.k === 'wheel' || b.k === 'engine', pumps: b => b.k === 'pump', haul: b => b.k === 'wharf' || b.k === 'goodsy', clean: b => b.k === 'nsoil' };
-export function lens(a, k) { const G = a.G; a.setTool(null); a.select(null); a.hud.panel(null); a.show = k; a.lens = () => a.view.marks(LENS[k](G)[0], true); a.lens(); a.view.circles(RING[k] ? G.S.b.filter(b => RING[k](b) && b.done >= 1).map(b => { const [x, y] = G.mid(b); return { x, y, r: G.radius(b), c: '#ffffff' }; }) : []); a.hud.say(LENS[k](G)[1]); }
+export function lens(a, k) { const G = a.G; a.setTool(null); a.select(null); a.hud.panel(null); a.show = k; a.lens = () => a.view.marks(LENS[k](G)[0], true); a.lens(); a.view.circles(RING[k] ? G.S.b.filter(b => RING[k](b) && b.done >= 1).map(b => { const [x, y] = G.mid(b); return { x, y, r: G.radius(b), c: '#ffffff' }; }) : []); a.hud.legend(LENS[k](G)[1]); }
 const tryIt = (H, f, s = 'goal') => () => { const why = f(); if (typeof why === 'string' && why) { snd.play('no'); H.say(/[.!?]$/.test(why) ? why : why + '.', 'bad'); } else snd.play(s); H.draw?.(true); };
 const hot = (p, l) => h('div.box.hot', p.map(t => t.nodeType ? t : h('p', h('b', t))), h('div.btns', l.filter(Boolean).map(([t, f, c]) => btn(t, f, { cls: c || 'soft' }))));
 // one choice out of a few, each with a line about what it means

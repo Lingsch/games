@@ -9,7 +9,7 @@ const state = (G, b) => { switch (b.k) { case 'garden': return [1, 2, 1, 0][G.se
 // every second and third house is a little different
 const VAR = new Set(['home', 'bake', 'ale', 'tailor', 'store', 'office', 'school', 'brew', 'soap', 'match', 'mhall', 'press', 'post', 'guard', 'omni', 'bond', 'ins']);
 export function key(G, b) {
-  const d = G.def(b), m = d.model || b.k; if (b.k === 'home') return b.md ? ['mdwell', 0, tag(G, 'home', b.id % 3)] : ['home', b.lv, tag(G, 'home', b.id % 3)]; if (d.coll) return null; if (d.stages) return [m, b.stage + (b.done >= 1 ? 1 : 0)]; return [m, state(G, b), VAR.has(b.k) ? tag(G, b.k, b.id % 3) : null];
+  const d = G.def(b), m = d.model || b.k; if (b.k === 'home') return b.md ? ['mdwell', 0, tag(G, 'home', b.id % 3)] : ['home', b.lv, tag(G, 'home', b.id % 3)]; if (d.coll) return null; if (d.stages) return [m, b.stage + (b.done >= 1 ? 1 : 0) + (opens(G, b) ? 1 : 0)]; return [m, state(G, b), VAR.has(b.k) ? tag(G, b.k, b.id % 3) : null];
 }
 // a holiday on every corner is seen in the first square, or else in the market
 const where = G => { const l = G.S.last; return !l || !(l.u > G.S.t) ? '' : l.at !== 'any' ? l.at : G.S.b.some(b => b.k === 'square' && b.done >= 1) ? 'square' : 'market'; };
@@ -20,6 +20,15 @@ export const worn = (G, b) => { const s = soot(b) / 6, h = b.k === 'home' && !b.
 // the bridge goes on to the other bank by itself. These are the squares that it crosses, and boats keep out of them
 const far = (G, b) => { const [w, h] = G.size(b.k, b.r), n = G.n, on = []; let k = 0; for (; k < 14; k++) { let wet = 0; for (let i = 0; i < 2; i++) { const [x, y] = b.r === 3 ? [b.x + i, b.y + h + k] : b.r === 1 ? [b.x + i, b.y - 1 - k] : b.r === 2 ? [b.x + w + k, b.y + i] : [b.x - 1 - k, b.y + i]; if (!G.inb(x, y)) return [-1, []]; if (G.L.t[y * n + x] === WATER) { wet++; on.push(y * n + x); } } if (!wet) break; } return k < 14 ? [k, on] : [-1, []]; };
 const ends = b => b.k === 'tbridge' && (b.stage || 0) + (b.done >= 1 ? 1 : 0) > 3;
+const opens = (G, b) => ends(b) && far(G, b)[0] >= 0, at = (G, b, x, y) => { const [cx, cy] = G.mid(b), r = b.r * PI / 2, c = Math.round(Math.cos(r)), s = Math.round(Math.sin(r)); return [cx + x * c - y * s, cy + x * s + y * c]; };
+// between the two towers there is room for a ship
+export const locks = G => { const b = G.S.b.find(b => opens(G, b)); return b ? new Set([-.5, .5].map(y => { const [a, c] = at(G, b, -1.5, y); return Math.floor(c) * G.n + Math.floor(a); })) : null; };
+// a ship with masts waits until the road is up. A rowing boat goes under it
+export const waits = (T, b) => { const K = T.teams.get('leaf'); if (!K || !b.big || !T.gt) return false; const k = b.path.findIndex(i => T.gt.has(i)); if (k < 0 || b.i > k + 2.4 || b.i < k - 3.6) return false; K.want = T.t + .5; return K.o < .93 && b.i > k - 1.9 && b.i < k - .2; };
+function leaves(T, dt, sp) {
+  const G = T.G, M = T.teams, b = G.S.b.find(b => opens(G, b)); let K = M.get('leaf'); if (!b) { if (K) { K.B.del(K.a); K.B.del(K.c); M.delete('leaf'); } return; } if (!K) { const B = T.beast('leaf'); K = { own: 1, l: [], o: 0, want: 0, B, a: B.add(0, 0, -9), c: B.add(0, 0, -9) }; M.set('leaf', K); } const o = clamp(K.o + (K.want > T.t ? 1 : -1) * dt * Math.min(3, sp) * .42); if (o === K.o && K.set === b.id) return; K.o = o; K.set = b.id;
+  const t = o * o * (3 - 2 * o) * 1.28, r = b.r * PI / 2, z = T.v.height(...G.mid(b)) + .34; K.B.pitch(K.a, ...at(G, b, -.65, 0), z, r + PI, t); K.B.pitch(K.c, ...at(G, b, -2.15, 0), z, r, t);
+}
 export const barred = G => { const b = G.S.b.find(ends); return new Set(b ? far(G, b)[1] : []); };
 export const extra = (G, b) => { const l = []; if (ends(b)) { const n = far(G, b)[0]; if (n >= 0) l.push(['tbridgex', n]); } if (b.ch && b.done >= 1) l.push(['sickflag', 0]); if (showing(G, b)) l.push(['c_' + b.k, G.S.last.id === 'guy' ? 1 : 0]); return l.length ? l : null; };
 export const ship = G => G.A.boats[G.S.b.some(b => b.k === 'dock' && b.done >= 1) ? 2 : 1];
@@ -60,4 +69,13 @@ function air(T, dt, sp) {
   const G = T.G, v = T.v, S = G.S; if (!v.gfx || !sp) return; T.air = (T.air || 0) - dt; if (T.air > 0) return; T.air = .30; const el = G.idea('elec') && S.b.some(b => b.k === 'powerst' && b.done >= 1 && b.w); if (!el) for (const b of S.b) if (b.k === 'stn' && b.on && b.w && Math.random() < .3) { const [cx, cy] = G.mid(b), r = b.r * PI / 2, x = cx - .88 * Math.cos(r), y = cy - .88 * Math.sin(r); if (Math.hypot(x - v.tx, y - v.ty) > v.hw * 1.8) continue; v.puff({ x, y, z: v.height(x, y) + .10, vx: G.wind[0] * .12, vy: G.wind[1] * .12, vz: .42, s: .12, gs: .46, l: 2.2, c: [.86, .85, .83], a: .42 }); }
   if (S.fog > S.t) for (let i = 0; i < 3; i++) { const x = v.tx + (Math.random() - .5) * v.hw * 3.4, y = v.ty + (Math.random() - .5) * v.hw * 3.4; v.puff({ x, y, z: .35 + Math.random() * .7, vx: G.wind[0] * .10, vy: G.wind[1] * .10, vz: .01, s: 1.1 + Math.random(), gs: .22, l: 7, c: [.72, .66, .46], a: .30 }); }
 }
-export const life = (T, dt, sp) => { traffic(T, dt, sp); trains(T, dt, sp); air(T, dt, sp); };
+// people who have come together: in the middle of the city when they demand something, and in front of the dock gates during a strike
+export function mob(T, k, at, n = 44) {
+  const M = T.teams, G = T.G, N = G.n; let C = M.get('mob'); if (C && C.k !== k) { for (const o of C.p) o.B.del(o.id); M.delete('mob'); C = null; } if (!k) return; if (!C) {
+    const [cx, cy] = at(), l = []; for (let r = 0; r < 7 && l.length < 16; r++) for (let i = -r; i <= r; i++) for (let j = -r; j <= r; j++) { if (Math.max(Math.abs(i), Math.abs(j)) !== r) continue; const x = cx + i, y = cy + j, q = y * N + x; if (G.inb(x, y) && !G.occ[q] && G.L.t[q] === 0) l.push([x, y, Math.hypot(i, j) - (G.path[q] ? 1.5 : 0)]); } if (!l.length) return; l.sort((a, b) => a[2] - b[2]); const R = T.R, q = l.slice(0, Math.max(5, Math.ceil(n / 6)));
+    C = { own: 1, l: [], k, p: Array.from({ length: n }, (_, i) => { const [x, y] = q[i % q.length], X = x + R.r(.08, .92), Y = y + R.r(.08, .92), rz = Math.atan2(cy + .5 - Y, cx + .5 - X) + R.r(-.5, .5), red = i % 7 === 3, B = red ? T.beast('redflag') : T.man(i % 5, ''); return { B, id: B.add(X, Y, T.z(X, Y), rz, R.r(1.1, 1.24)), x: X, y: Y, rz, ph: R() * 6, sc: red ? 1.2 : R.r(1.1, 1.24), red }; }) }; M.set('mob', C);
+  }
+  for (const o of C.p) o.B.set(o.id, o.x, o.y, T.z(o.x, o.y) + Math.max(0, Math.sin(T.t * 3.2 + o.ph)) * .03, o.rz, o.sc, o.sc, o.red ? .09 * Math.sin(T.t * 2.1 + o.ph) : 0);
+}
+const gather = T => { const G = T.G, S = G.S, c = G.L.start; mob(T, S.crowd ? 'crowd' : S.strike ? 'strike' : '', () => { if (!S.strike || S.crowd) return [c.x, c.y - 1]; const d = S.b.find(b => b.k === 'dock' && b.done >= 1), i = d ? door(T, d) : -1; if (i >= 0) return [i % G.n, i / G.n | 0]; if (!d) return [c.x, c.y - 1]; const [x, y] = G.mid(d); return [Math.floor(x), Math.floor(y)]; }); };
+export const life = (T, dt, sp) => { traffic(T, dt, sp); trains(T, dt, sp); air(T, dt, sp); leaves(T, dt, sp); gather(T); };

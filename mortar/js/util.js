@@ -27,3 +27,5 @@ export const SPOT = { berries: ['berry patch', 'berry patches', 'pick'], flint: 
 // one coin and many coins, one book and many books
 export const coins = (A, n) => { const m = A.money.toLowerCase(); return n === 1 ? m.replace(/arii$/, 'arius').replace(/idi$/, 'idus').replace(/s$/, '') : m; }, gn = (g, n) => (n === 1 && g.n1 ? g.n1 : g.n).toLowerCase();
 export const many = (n, w, ws) => n + ' ' + (n === 1 ? w : ws || w + 's');
+// Enkidu the builder, and later on: Mary Hall, a builder
+export const who = (A, c) => A.leader.comma ? `${c.n}, ${c.t}` : `${c.n} the ${c.t}`;

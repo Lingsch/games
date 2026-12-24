@@ -5,6 +5,8 @@ export const words = (g, t, x, y, px, c = '#fff5df', bg = 'rgba(40,24,12,.72)') 
 export const poly = (g, l, c) => { g.fillStyle = c; g.beginPath(); l.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); g.fill(); }, stroke = (g, l, c, w) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); l.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); }, label = (g, t, x, y, px, c, al = 'center', w = 700) => { font(g, px, w); g.textAlign = al; g.textBaseline = 'middle'; g.fillStyle = c; g.fillText(t, x, y); };
 export const mixc = (a, b, t) => { const p = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)), A = p(a), B = p(b); return '#' + A.map((v, i) => Math.round(lerp(v, B[i], t)).toString(16).padStart(2, '0')).join(''); }, dk = (c, t = .25) => mixc(c, '#1c1410', t), lt = (c, t = .25) => mixc(c, '#fff6e4', t);
 // lines of text that have to fit into a width
+// a word that has to fit into a space: it gets smaller until it does
+export const fitL = (g, t, x, y, px, max, c, al = 'center', w = 800) => { font(g, px, w); while (px > 8 && g.measureText(t).width > max) font(g, px -= .5, w); label(g, t, x, y, px, c, al, w); };
 export const wrapT = (g, t, w) => { const l = []; let s = ''; for (const q of t.split(' ')) { if (s && g.measureText(s + ' ' + q).width > w) { l.push(s); s = q; } else s = s ? s + ' ' + q : q; } if (s) l.push(s); return l; };
 // ---- somebody who stands or sits in front of you. s is how tall they are, and (x, y) is where their feet are
 export function fig(g, x, y, s, p) {

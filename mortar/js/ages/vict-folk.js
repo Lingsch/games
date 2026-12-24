@@ -27,6 +27,8 @@ export const MOVE = {
 };
 const horseH = b => { horseS(b, 0, 0, 0, 0, '#6e4630'); b.tube([[.085, 0, .13], [.095, 0, .32]], .050, '#3a2f28', 8); };
 export const BEASTS = { cow: MB.cow2, cow2: MB.cow, horse: horseH, ox: horseH, barrow: MOVE.barrow, omnibus0: b => MOVE.omnibus(b, 0), omnibus1: b => MOVE.omnibus(b, 1), omnibus2: b => MOVE.omnibus(b, 2), cab0: b => MOVE.cab(b, 0), cab1: b => MOVE.cab(b, 1), cab2: b => MOVE.cab(b, 2), dray: MOVE.dray, van0: b => MOVE.van(b, 0), van1: b => MOVE.van(b, 1), van2: b => MOVE.van(b, 2), pumpcar: b => MOVE.engine(b, 1), loco0: b => MOVE.loco(b, 0), loco1: b => MOVE.loco(b, 1), loco2: b => MOVE.loco(b, 2), loco3: b => MOVE.loco(b, 3), tender0: b => MOVE.tender(b, 0), tender1: b => MOVE.tender(b, 1), tender2: b => MOVE.tender(b, 2), tender3: b => MOVE.tender(b, 3), coach0: b => MOVE.coach(b, 0), coach1: b => MOVE.coach(b, 1), coach2: b => MOVE.coach(b, 2), wagon0: b => wagon(b, 0), wagon2: b => wagon(b, 2) };
+// a red flag on a long pole, and somebody to hold it
+BEASTS.redflag = b => { man(b, 0, 0, 0, '#4a4a42', 3); b.tube([[.07, -.06, .16], [.10, -.07, .86]], .008, '#8a6a48', 4); const F = (u, h) => [.10 - .30 * u, -.07 + .03 * Math.sin(u * 6), h]; for (let i = 0; i < 4; i++) for (const s of [-1, 1]) b.face([F(i / 4, .84), F((i + 1) / 4, .84), F((i + 1) / 4, .64), F(i / 4, .64)], '#c23a2e', [0, s * 4, .7]); };
 export const beast = k => make(b => { if (!BEASTS[k]) throw Error('no beast ' + k); BEASTS[k](b); });
 // ---- on the river: a waterman, a barge with brown sails, and a paddle steamer
 export const boat = k => make(b => {

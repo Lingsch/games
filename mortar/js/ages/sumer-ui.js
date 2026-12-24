@@ -16,7 +16,7 @@ export const LENS = {
   flood: G => [G.floodMap(.62).map(i => [i % G.n, i / G.n | 0, '#5a9fd6']), G.place.storms ? 'An ordinary storm brings the sea in over the blue squares. Sea walls and raised ground stop it.' : 'An ordinary flood reaches the blue squares. Levees and raised ground stop it.'],
   walls: G => [G.S.b.filter(b => G.muddy(b) && (b.done >= 1 || b.ruin)).flatMap(b => G.tiles(b).map(i => [i % G.n, i / G.n | 0, b.ruin ? '#5a4a40' : (b.wear || 0) < .3 ? '#7fc45a' : b.wear < .6 ? '#e6d45a' : '#ee7a48'])), 'Green walls are sound, yellow ones can be rebuilt, orange ones will not last long.']
 };
-export function lens(a, k) { const G = a.G; a.setTool(null); a.select(null); a.hud.panel(null); a.show = k; a.lens = () => a.view.marks(LENS[k](G)[0], true); a.lens(); a.hud.say(LENS[k](G)[1]); }
+export function lens(a, k) { const G = a.G; a.setTool(null); a.select(null); a.hud.panel(null); a.show = k; a.lens = () => a.view.marks(LENS[k](G)[0], true); a.lens(); a.hud.legend(LENS[k](G)[1]); }
 const LAND = {
   fields(H, G) {
     const S = G.S, a = H.app, F = fields(G), n = F.length, e = hope(G), salty = F.filter(b => (b.salt || 0) > .3).length, dry = F.filter(b => !G.drinks(b)).length, rest = F.filter(b => b.rest && b.rest === G.fy).length, can = S.can.length, off = S.can.filter(i => !G.wet[i]).length, silt = S.can.filter(i => (S.silt[i] || 0) > .6).length, rots = new Set(F.map(b => +b.rot || 0)), all = rots.size === 1 ? [...rots][0] : -1, sp = G.place.springs;

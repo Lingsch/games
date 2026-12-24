@@ -11,7 +11,7 @@ export const LENS = {
   tall: G => [G.homes().filter(b => b.lv).map(b => [b.x, b.y, ['#7fc45a', '#e6d45a', '#ee9a48', '#f26a50'][G.floors(b) - 3]]), 'Green houses have 3 floors, yellow 4, orange 5 and red 6. The higher they are, the better they burn, and sometimes one falls.'],
   lime: G => [G.S.aq.map(i => { const c = G.S.clog[i] || 0; return [...xy(G, i), c >= 1 ? '#5a4a40' : c > .65 ? '#ee7a48' : c > .3 ? '#e6d45a' : '#7fc45a']; }), 'Green channels are clean, yellow and orange ones are filling with lime, and dark ones are choked.']
 };
-export function lens(a, k) { const G = a.G; a.setTool(null); a.select(null); a.hud.panel(null); a.show = k; a.lens = () => a.view.marks(LENS[k](G)[0], true); a.lens(); if (k !== 'water' && k !== 'lime') a.view.circles((k === 'tall' ? G.serve.guard || [] : []).map(([x, y, r]) => ({ x, y, r, c: '#ffffff' }))); a.hud.say(LENS[k](G)[1]); }
+export function lens(a, k) { const G = a.G; a.setTool(null); a.select(null); a.hud.panel(null); a.show = k; a.lens = () => a.view.marks(LENS[k](G)[0], true); a.lens(); if (k !== 'water' && k !== 'lime') a.view.circles((k === 'tall' ? G.serve.guard || [] : []).map(([x, y, r]) => ({ x, y, r, c: '#ffffff' }))); a.hud.legend(LENS[k](G)[1]); }
 const lay = (a, k) => a.setTool({ mode: 'lay', k }), crest = c => ic('crest', 'l', c);
 const CITY = {
   water(H, G) {
