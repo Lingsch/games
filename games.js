@@ -7,6 +7,16 @@ window.SITE = {
 
 window.GAMES = [
   {
+    title: "Last Flight Out",
+    folder: "lastflight",
+    version: "Build 1.0",
+    updated: "December 2026",
+    kind: "Zombie survival on real streets",
+    blurb: "San Antonio, Texas, street by street, down to the real buildings. Two million people lived here and nearly all of them are still walking. Live the day it falls apart from behind a register, a desk, a clinic door or the brake handle of a coaster. Then get home, keep your people fed, wall yourselves in, and cross the city to a runway where one helicopter is still flying. Crowds fill the squares, and herds of thousands walk the highways. Go around them, hide until they pass, or drive. Once it is on your phone it plays without a connection.",
+    facts: ["2 million dead, herds of thousands", "6 stories or free roam", "3 map sizes, up to the real city", "Plays offline"],
+    accent: "#58c792"
+  },
+  {
     title: "Time and Mortar",
     folder: "mortar",
     version: "Build 6.0",
