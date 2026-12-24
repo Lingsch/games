@@ -39,7 +39,7 @@ export const SLAP = {
   rivals: RIVALS, gatekeepers: GATEKEEPERS,
   jokers: byId(TEXT.JOKERS.map(j => ({ ...j, ...(JOKER_GOALS[j.id] || null) }))), gods: byId(TEXT.GODS),
   spells: byId([...SHARED.SPELLS, ...TEXT.SPELLS]), curses: byId(SHARED.CURSES),
-  amulets: byId([...SHARED.AMULETS, ...TEXT.AMULETS]), omens: byId(SHARED.OMENS), jars: byId(SHARED.JARS),
+  amulets: byId([...SHARED.AMULETS, ...TEXT.AMULETS]), omens: byId(SHARED.OMENS), jars: byId(SHARED.bundles('slap')),
   materials: byId(SHARED.MATERIALS), cartouches: byId(SHARED.CARTOUCHES), finishes: byId(SHARED.FINISHES),
   levelRules, Table, jokerLogic: JOKER_LOGIC, keeperLogic: KEEPER_LOGIC, bestScore: 'pileScore',
 

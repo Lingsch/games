@@ -9,8 +9,9 @@ for (const game of ['slap', 'lie']) {
     assert.equal(Object.keys(markSet(game)).length, 16);
     assert.ok(r.s.cards.every(c => !c.mark && !c.up && !c.seal));
     r.openShop();
-    const targets = r.s.cards.slice(0, 2).map(c => c.id);
-    assert.ok(r.inscribe(r.scribe().ids[0], targets).ok);
+    r.openJar('mark_big');
+    assert.ok(r.take(0, [r.s.cards[0].id]).ok);
+    assert.ok(r.take(1, [r.s.cards[1].id]).ok);
     r.leave();
     const org = r.s.cards.filter(c => c.mark);
     assert.equal(org.length, 2);
@@ -29,44 +30,33 @@ for (const game of ['slap', 'lie']) {
     assert.ok(Run.load(legacy).table.view().seats.length);
   });
 
-  test(game + ': scribe limits, choice, payment and resuming a shop', () => {
-    const r = shopping({ game, gold: 50 }), a = r.scribe(), ids = r.s.cards.filter(c => !c.mark).slice(0, 2).map(c => c.id);
-    assert.equal(a.ids.length, 3); assert.equal(new Set(a.ids).size, 3);
-    assert.equal(r.inscribe('bad',ids).ok, false);
-    const other = r.s.cards.at(-1);
-    other.mark = a.ids[2];
-    for (const targets of [[], ['bad'], [ids[0],ids[0]], [other.id]]) assert.equal(r.inscribe(a.ids[0],targets).ok,false);
-    delete other.mark;
-    assert.equal(r.s.gold,50);
-    r.reroll(); assert.deepEqual(r.scribe(),a);
-    assert.equal(r.inscribe(a.ids[1],ids).ok,true);
-    assert.equal(r.s.gold,43);
-    assert.equal(r.s.stats.spent,7);
-    const saved = Run.load(r.save());
-    assert.equal(saved.s.cards.filter(c => c.mark).length,2);
-    assert.equal(saved.scribe().used,true);
-    saved.leave(); saved.openShop(); assert.equal(saved.scribe().used,true);
-    assert.equal(saved.inscribe(a.ids[0],ids).why,'sold');
-    saved.cheat({gate:2}); saved.openShop(); assert.equal(saved.scribe().used,false);
-    saved.openJar('card'); assert.ok(saved.jar().cards.some(c => c.card.mark));
-  });
-
-  test(game + ': a god or spell and a joker on each stall, including rerolls', () => {
-    for (let n = 0; n < 30; n++) {
-      const r = shopping({ game, seed: 'goods'+n, gold: 80 });
-      const goods = () => r.shop().goods.filter(x => !x.gift);
-      const one = goods()[1].kind;
-      assert.ok(['god','spell'].includes(one));
-      const recent = goods().filter(g => g.kind === 'joker').map(g => g.id);
-      for (let j = 0; j < 3; j++) {
-        assert.equal(goods().length,3); assert.equal(goods()[0].kind,'joker');
-        assert.ok(['god','spell'].includes(goods()[1].kind));
-        r.reroll();
-        if (!j) assert.ok(!recent.includes(goods()[0].id));
-      }
-      r.leave(); r.openShop();
-      assert.equal(goods()[1].kind, one === 'god' ? 'spell' : 'god');
+  test(game + ': each mark pick needs a separate unmarked card and survives a mid-choice save', () => {
+    const r = shopping({ game }), targets = r.s.cards.slice(0, 2).map(c => c.id);
+    r.openJar('mark_big');
+    const { cards, picks } = r.jar();
+    assert.equal(picks, 2);
+    assert.equal(cards.length, 5);
+    assert.equal(new Set(cards.map(c => c.id)).size, 5);
+    for (const c of cards) {
+      assert.ok(markPool(r).includes(c.id));
+      assert.equal(c.name, markSet(game)[c.id].name);
+      assert.equal(c.text, markSet(game)[c.id].text);
     }
+    for (const bad of [[], ['missing'], targets, [targets[0], targets[0]]]) {
+      assert.equal(r.take(0, bad).ok, false);
+    }
+    assert.equal(r.jar().picks, 2);
+    assert.ok(r.take(0, [targets[0]]).ok);
+    const saved = Run.load(JSON.parse(JSON.stringify(r.save())));
+    assert.deepEqual(saved.jar(), r.jar());
+    assert.equal(saved.take(0, [targets[1]]).why, 'sold');
+    assert.equal(saved.take(1, [targets[0]]).ok, false);
+    assert.equal(saved.jar().picks, 1);
+    assert.ok(saved.take(1, [targets[1]]).ok);
+    assert.equal(saved.s.phase, 'shop');
+    assert.equal(saved.s.cards.length, 52);
+    assert.deepEqual(saved.s.cards.filter(c => c.mark).map(c => c.mark), [cards[0].id, cards[1].id]);
+    assert.equal(saved.take(2, [saved.s.cards[2].id]).ok, false);
   });
 
   test(game + ': swap quotes are harmless, sale proceeds count and the slot stays put', () => {
@@ -135,7 +125,6 @@ test('A retrigger repeats chips but cannot farm a once-per-table reward', () => 
   const r = score({ before:t=>Object.assign(t.s.pile[0].card,{mark:'loaf',seal:'red',up:'lapis'}) });
   assert.equal(r.cards.filter(c=>c.up==='lapis').length,2);
   assert.equal(r.cards.filter(c=>c.gold).length,1);
-  assert.ok(shopping({shared:true}).scribe());
   assert.equal(markPool(run({deck:'nofaces'})).includes('eye'),false);
   assert.equal(markPool(run({game:'lie',deck:'singles'})).includes('mask'),false);
 });

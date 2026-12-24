@@ -88,7 +88,7 @@ export function playRun({ game = 'slap', deck = 'standard', heart = 1, seed = 'B
       run.useItem(i, def.targets ? cards(def.targets.max) : []);
     }
   };
-  const jar = () => { for (let guard = 0; run.s.phase === 'jar' && guard < 12; guard++) { const list = run.jar().cards.map((c, i) => ({ c, i })).filter(x => !x.c.taken); const { c, i } = rng.pick(list); const def = c.kind === 'spell' || c.kind === 'curse' ? run.definition(c.kind, c.id) : {}; const r = run.take(i, def.targets ? cards(def.targets.max) : []); if (!r.ok && guard > 6) run.skip(); } };
+  const jar = () => { for (let guard = 0; run.s.phase === 'jar' && guard < 12; guard++) { const list = run.jar().cards.map((c, i) => ({ c, i })).filter(x => !x.c.taken); const { c, i } = rng.pick(list); const def = c.kind === 'spell' || c.kind === 'curse' ? run.definition(c.kind, c.id) : {}; const r = run.take(i, c.kind === 'mark' ? run.s.cards.filter(k => !k.mark).slice(0, 1).map(k => k.id) : def.targets ? cards(def.targets.max) : []); if (!r.ok && guard > 6) run.skip(); } };
   const value = id => { const j = run.game.jokers[id]; return { C: 1, U: 1.7, R: 2.4, L: 4 }[j.r] + (MULTS.has(id) ? 1.2 : 0) + (TIME.has(id) ? (heart - 3) * 0.45 : 0) - (LATER.has(id) ? 0.8 : 0); };
   while (!['won', 'lost'].includes(run.s.phase)) {
     if (run.s.phase === 'jar') { jar(); continue; }

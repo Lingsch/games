@@ -3,7 +3,6 @@
 import { Rng } from './rng.js';
 import { Effects, jokerSources, freshState } from './effects.js';
 import { SPELL_LOGIC, CURSE_LOGIC, AMULET_MODS, OMEN_LOGIC, worksOnDeck } from './items.js';
-import { isCourt } from './cards.js';
 import { markPool } from './marks.js';
 
 const copy = o => (o == null ? o : JSON.parse(JSON.stringify(o)));
@@ -69,8 +68,6 @@ export class Run {
     const state = copy(obj), saved = state.table;
     delete state.table;
     const run = new Run(state);
-    // A 1.2 save can already be in the market or inside one of its jars.
-    if (state.shop && !state.shop.cards) run.stockCards();
     if (saved) {
       run.table = run.game.Table.load(saved);
       // the table works on the run's own jokers, items and levels, not on copies
@@ -393,66 +390,39 @@ export class Run {
   worth(kind, i) { const x = (kind === 'joker' ? this.s.jokers : this.s.items)[i]; return !x ? 0 : kind === 'joker' ? this.sellPrice(x) : this.val('sellFull', false) ? 3 : 1; }
   rerollPrice() { return this.s.shop.free ? 0 : Math.max(0, this.val('reroll', 5) + this.s.shop.rerolls); }
 
-  // A fixed choice of two different marks and one plain card in every market.
-  // A separate stream and keys preserve all other rolls, including when upgrading old saves.
-  stockCards() {
-    const s = this.s, rng = this.stream('card-stall', s.gate, s.round);
-    const faces = rng.sample(this.game.startCards(s.deck).filter(c => c.rank), 3);
-    const marks = rng.sample(markPool(this), 2);
-    s.shop.cards = faces.map(({ rank, suit }, i) => {
-      const key = `deck-${s.gate}-${s.round}-${i}`;
-      const card = { id: key, rank, suit, owner: 0, ...(marks[i] ? { mark: marks[i] } : {}) };
-      return { key, kind: 'card', card, price: this.priced(this.cardPrice(card)), sold: false };
-    });
-  }
-
-  // Keep enough for two hands even on a short deck.
+  // Destruction is an item or joker effect. There is no repeatable market service.
   canCut(n) { return this.s.cards.length - n >= 14; }
 
-  removal() {
+  // Win both regular tables to see a god and a spell each gate. Either can
+  // appear on the counter or inside a sealed offer of that category.
+  featuredKind() {
     const s = this.s;
-    if (s.phase !== 'shop' || !s.shop || !this.ownDeck() || s.mode === 'classic') return null;
-    return { price: this.priced(Math.min(10, 2 + (s.stats.trims || 0))), used: !!s.shop.removed, enough: this.canCut(1) };
+    if (s.round === 2) return null;
+    return (s.round === 0) === this.stream('incense', s.gate).chance(0.5) ? 'god' : 'spell';
   }
 
-  trim(id) {
-    const offer = this.removal();
-    if (!offer) return no('phase');
-    if (offer.used) return no('sold');
-    const card = this.s.cards.find(c => c.id === id);
-    if (!card || !offer.enough) return no('targets');
-    if (!this.canAfford(offer.price)) return no('gold');
-    this.collect();
-    this.s.shop.removed = true;
-    this.s.stats.trims = (this.s.stats.trims || 0) + 1;
-    this.s.gold -= offer.price;
-    this.s.stats.spent += offer.price;
-    this.removeCard(card);
-    return { ok: true, did: this.collect() };
-  }
-
-  // The scribe stays for the whole gate. Rerolling or reloading never refreshes the choices.
-  scribe() {
-    const s = this.s;
-    if (s.phase !== 'shop' || !this.ownDeck() || s.mode === 'classic') return null;
-    const rng = this.stream('scribe', s.gate);
-    return { price: this.priced(2), ids: rng.sample(markPool(this), 3), used: s.markedGate === s.gate };
-  }
-
-  inscribe(id, targets) {
-    const offer = this.scribe();
-    if (!offer || !offer.ids.includes(id)) return no('phase');
-    if (offer.used) return no('sold');
-    if (!this.canAfford(offer.price)) return no('gold');
-    if (!Array.isArray(targets) || targets.length < 1 || targets.length > 2 || new Set(targets).size !== targets.length) return no('targets');
-    const cards = this.chosen(targets);
-    if (cards.some(c => !c || c.mark)) return no('targets');
-    this.collect();
-    for (const card of cards) this.changeCard(card, { mark: id });
-    this.s.markedGate = this.s.gate;
-    this.s.gold -= offer.price;
-    this.s.stats.spent += offer.price;
-    return { ok: true, did: this.collect() };
+  stockBundles() {
+    const s = this.s, shop = s.shop, rng = this.stream('bundles', s.gate, s.round);
+    const blank = s.cards.filter(c => !c.mark).length;
+    const types = ['joker', 'spell', 'god', 'card', 'curse', ...(blank ? ['mark'] : [])];
+    const picks = [];
+    if (s.round < 2) {
+      // Introduce adding a card, then marking an existing one. Later gates vary the order.
+      const cardsFirst = s.gate === 1 || this.stream('deck-order', s.gate).chance(.5);
+      picks.push(!blank || (s.round === 0) === cardsFirst ? 'card' : 'mark');
+      const feature = this.featuredKind();
+      if (!shop.goods.some(g => g.kind === feature)) picks.push(feature);
+    }
+    while (picks.length < 2) {
+      const remaining = types.filter(k => !picks.includes(k));
+      picks.push(rng.weighted(remaining, k => k === 'curse' ? 0.4 : k === 'joker' ? 1.5 : 1));
+    }
+    shop.jars = picks.map(kind => {
+      const big = this.game.jars[kind + '_big'] && (kind !== 'mark' || blank >= 2)
+        && (s.gate > 1 || s.round === 2) && rng.chance(.25);
+      const def = this.game.jars[kind + (big ? '_big' : '')];
+      return { key: this.key('g'), kind: 'jar', id: def.id, price: this.priced(def.price), sold: false };
+    });
   }
 
   openShop() {
@@ -461,21 +431,17 @@ export class Run {
     const shop = s.shop = { rerolls: 0, free: s.omens.includes('o_wheel'), goods: [], won: [], jars: [], amulet: null };
     const rng = this.stream('shop', s.gate, s.round);
     this.stockGoods(rng);
-    this.stockCards();
     // omens that wait for a shop
     if (s.omens.includes('o_guest')) this.gift({ rarity: 'U', price: 0 }, rng);
     if (s.omens.includes('o_prince')) this.gift({ rarity: 'R', half: true }, rng);
     s.omens = s.omens.filter(o => !['o_wheel', 'o_guest', 'o_prince'].includes(o));
-    // a few of the cards you took this round
-    const taken = rng.sample((this.ownDeck() && s.wonCards) || [], 40).sort((a, b) => this.game.cardWorth(b) - this.game.cardWorth(a));
-    const thief = this.game.trick(s.deck) === 'thief' && this.game.id === 'slap';
-    const pick = [...taken.slice(0, 1), ...rng.sample(taken.slice(1), thief ? 4 : 2)];
-    shop.won = pick.map(card => ({ key: this.key('g'), kind: 'card', card: { ...card, id: 'offer' + s.nextKey, owner: 0 }, price: this.priced(this.cardPrice(card)), sold: false }));
-    if (thief && taken.length) shop.free1 = true;                             // the Thief takes one of them for nothing
-    const kinds = Object.values(this.game.jars);
-    for (let i = 0; i < 2; i++) {
-      const jar = rng.weighted(kinds.filter(k => !shop.jars.some(x => x.id === k.id) && (k.holds !== 'card' || this.ownDeck())), k => (k.id === 'curse' ? 0.35 : k.id.endsWith('_big') ? 0.5 : 1));
-      shop.jars.push({ key: this.key('g'), kind: 'jar', id: jar.id, price: this.priced(jar.price), sold: false });
+    this.stockBundles();
+    // Only Slap's Thief deck has a separate free pick from captured cards.
+    if (s.game === 'slap' && this.game.trick(s.deck) === 'thief' && s.wonCards?.length) {
+      const taken = rng.sample(s.wonCards, 40).sort((a, b) => this.game.cardWorth(b) - this.game.cardWorth(a));
+      shop.won = [taken[0], ...rng.sample(taken.slice(1), 4)].map(card =>
+        ({ key: this.key('g'), kind: 'card', card: { ...card, id: 'offer' + s.nextKey, owner: 0 }, price: 0, sold: false }));
+      shop.free1 = true;
     }
     if (!s.amulet) {
       const free = Object.values(this.game.amulets).filter(a => !s.amulets.includes(a.id) && (!a.needs || s.amulets.includes(a.needs)) && this.game.amuletFits(this, a.id));
@@ -492,10 +458,9 @@ export class Run {
   }
 
   stockGoods(rng) {
-    const s = this.s, shop = s.shop, n = this.val('shopSlots', 3);
+    const s = this.s, shop = s.shop, n = this.val('shopSlots', 2);
     const unknown = this.game.combosToLearn(this);
-    // Winning both regular tables guarantees a god and a spell across the two markets.
-    const kinds = [['joker', 18], ['god', 3], ['spell', 3], ['card', this.ownDeck() ? 4 : 0], ['combo', unknown.length ? 5 : 0]];
+    const kinds = [['joker', 12], ['god', 4], ['spell', 4], ['combo', unknown.length ? 4 : 0]];
     shop.goods = shop.goods.filter(g => g.gift && !g.sold);
     const have = kind => shop.goods.filter(g => g.kind === kind).map(g => g.id);
     const put = kind => {
@@ -504,20 +469,16 @@ export class Run {
       else if (kind !== 'joker') shop.goods.push(this.good('joker', rng, have('joker')));
     };
     put('joker');
-    const godFirst = this.stream('incense', s.gate).chance(0.5);
-    const god = shop.rerolls || s.round === 2 ? rng.chance(0.5) : (s.round === 0) === godFirst;
-    put(god ? 'god' : 'spell');
-    for (let i = 2; i < n; i++) put(rng.weighted(kinds, k => k[1])[0]);
+    for (let i = 1; i < n; i++) {
+      const feature = i === 1 && !shop.rerolls && this.featuredKind();
+      put(feature && rng.chance(.38) ? feature : rng.weighted(kinds, k => k[1])[0]);
+    }
     s.recentJokers = [...(s.recentJokers || []), ...have('joker')].slice(-5);
   }
 
   good(kind, rng, not, unknown = []) {
     const base = { key: this.key('g'), kind, sold: false };
     if (kind === 'combo') { const id = rng.pick(unknown.filter(x => !not.includes(x))); return id ? { ...base, id, price: this.priced(6) } : null; }
-    if (kind === 'card') {
-      const card = this.newCard(rng, 0.45);
-      return { ...base, card, price: this.priced(this.cardPrice(card)) };
-    }
     const it = this.make(kind, null, { rng, not, recent: this.s.recentJokers });
     if (!it) return null;
     if (kind !== 'joker') return { ...base, id: it.id, price: this.priced(3) };
@@ -525,21 +486,32 @@ export class Run {
     return { ...base, id: it.id, finish, price: this.priced(this.fullPrice({ id: it.id, finish })) };
   }
 
-  // A card out of nowhere, sometimes with something special about it
-  newCard(rng, special = 0.35, marked = false) {
-    const c = rng.pick(this.game.startCards(this.s.deck));
-    return { id: 'offer' + this.s.nextKey++, rank: c.rank, suit: c.suit, owner: 0, up: rng.chance(special) ? this.anyMaterial(rng) : null, seal: rng.chance(special * 0.35) ? this.anySeal(rng) : null,
-      ...(marked || rng.chance(0.25) ? { mark: rng.pick(markPool(this)) } : null) };
+  // Two distinct visible marks, a plain card, and a wider choice in large bundles.
+  cardChoices(size, rng) {
+    const faces = rng.sample(this.game.startCards(this.s.deck).filter(c => c.rank), size);
+    const marks = rng.sample(markPool(this), size === 3 ? 2 : 3);
+    return rng.shuffle(faces.map(({ rank, suit }, i) => {
+      const special = i !== size - 1;
+      const card = { id: 'offer' + this.s.nextKey++, rank, suit, owner: 0,
+        up: special && rng.chance(.35) ? this.anyMaterial(rng) : null,
+        seal: special && rng.chance(.12) ? this.anySeal(rng) : null,
+        ...(marks[i] ? { mark: marks[i] } : {}) };
+      return { kind: 'card', card };
+    }));
   }
-  cardPrice(c) { return 1 + (isCourt(c) || c.rank === 1 ? 1 : 0) + (c.up ? 1 : 0) + (c.seal ? 1 : 0) + (c.mark ? 1 : 0); }
+
+  fitsBundle(g) {
+    const bundle = g.kind === 'jar' && this.game.jars[g.id];
+    return bundle?.holds !== 'mark' || this.s.cards.filter(c => !c.mark).length >= bundle.picks;
+  }
 
   shop() {
     const s = this.s;
     if (!s.shop) return null;
-    const dress = g => ({ ...copy(g), can: !g.sold && this.canAfford(g.price), name: g.kind === 'card' ? null : this.name(g.kind, g.id), text: g.kind === 'card' ? null : this.text(g.kind, g.id) });
+    const dress = g => ({ ...copy(g), can: !g.sold && this.canAfford(g.price) && this.fitsBundle(g), name: g.kind === 'card' ? null : this.name(g.kind, g.id), text: g.kind === 'card' ? null : this.text(g.kind, g.id) });
     return {
       reroll: this.rerollPrice(), canReroll: this.canAfford(this.rerollPrice()),
-      cards: s.shop.cards.map(dress), goods: s.shop.goods.map(dress), won: s.shop.won.map(w => ({ ...dress(w), price: s.shop.free1 ? 0 : w.price, can: !w.sold && (s.shop.free1 || this.canAfford(w.price)), free: !!s.shop.free1 })),
+      goods: s.shop.goods.map(dress), won: s.shop.won.map(w => ({ ...dress(w), price: s.shop.free1 ? 0 : w.price, can: !w.sold && (s.shop.free1 || this.canAfford(w.price)), free: !!s.shop.free1 })),
       jars: s.shop.jars.map(dress), amulet: s.shop.amulet ? dress(s.shop.amulet) : null,
     };
   }
@@ -572,9 +544,10 @@ export class Run {
     const s = this.s, shop = s.shop;
     if (s.phase !== 'shop' || !shop) return no('phase');
     this.collect();
-    const g = [...shop.goods, ...shop.cards, ...shop.won, ...shop.jars, shop.amulet].find(x => x && x.key === key);
+    const g = [...shop.goods, ...shop.won, ...shop.jars, shop.amulet].find(x => x && x.key === key);
     if (!g) return no('phase');
     if (g.sold) return no('sold');
+    if (!this.fitsBundle(g)) return no('targets');
     const free = shop.won.includes(g) && shop.free1, price = free ? 0 : g.price;
     if (!this.canAfford(price)) return no('gold');
     if (g.kind === 'joker') {
@@ -591,7 +564,7 @@ export class Run {
     else if (g.kind === 'combo') { s.known.push(g.id); this.did({ type: 'known', id: g.id }); }
     else if (g.kind === 'amulet') { s.amulets.push(g.id); s.amulet.sold = true; this.own('amulet', g.id); this.dirty(); }
     g.sold = true;
-    if (free) shop.free1 = false;
+    if (free) { shop.free1 = false; shop.won = []; }
     if (price) { s.gold -= price; s.stats.spent += price; }
     this.fx.fire('buy', { run: this, good: g });
     if (g.kind === 'jar') this.openJar(g.id);
@@ -640,12 +613,13 @@ export class Run {
 
   openJar(id) {
     const s = this.s, jar = this.game.jars[id], rng = this.rng, cards = [], kind = jar.holds;
+    if (kind === 'card') cards.push(...this.cardChoices(jar.size, rng));
+    if (kind === 'mark') cards.push(...rng.sample(markPool(this), jar.size).map(id => ({ kind, id })));
     if (kind === 'god' && this.val('eye', false)) {
       const god = Object.values(this.game.gods).find(g => g.combo === this.mostUsed());
       if (god) cards.push({ kind, id: god.id });
     }
     while (cards.length < jar.size) {
-      if (kind === 'card') { cards.push({ kind, card: this.newCard(rng, 0.5, cards.length === 0) }); continue; }
       const it = this.make(kind, null, { not: cards.map(c => c.id) });
       if (!it) break;
       cards.push({ kind, id: it.id, ...(kind === 'joker' ? { finish: this.rollFinish(rng) } : null) });
@@ -671,7 +645,12 @@ export class Run {
       const j = this.make('joker', c.id); j.finish = c.finish || null;
       this.pushJoker(j);
     } else if (c.kind === 'card') this.addCard(c.card);
-    else {
+    else if (c.kind === 'mark') {
+      if (!Array.isArray(targets) || targets.length !== 1) return no('targets');
+      const [card] = this.chosen(targets);
+      if (!card || card.mark) return no('targets');
+      this.changeCard(card, { mark: c.id });
+    } else {
       const def = this.definition(c.kind, c.id);
       if (def.table) {                                         // table spells can't be used here, so they go into your items
         if (this.itemSpace() <= 0) return no('room');

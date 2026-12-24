@@ -97,7 +97,7 @@ Winning on harder levels earns new decks, new jokers, a mark on that deck, and n
 
 ## Shop
 
-Money comes from rounds and knockouts and buys jokers, god cards, combos and cards for the deck. The shop always offers a few of the cards you won from rivals that round.
+Money comes from rounds and knockouts and buys jokers, god cards, combos and cards for the deck. With Slap’s Thief deck you can choose one of the cards won from rivals each round.
 
 Jokers can freeze rivals, give a half-second reaction moment to use once a round, give extra slap-backs, steal face cards, duplicate the deck, and so on, on top of the usual chips, mult, money and retrigger jobs.
 
@@ -112,7 +112,7 @@ Jokers can freeze rivals, give a half-second reaction moment to use once a round
 
 You are dead. Past the western horizon is a card hall where the dead wait for the scales, and nobody gets by on a clean heart. You play your way down through eight gates of the night. Each gate is three tables: two gamblers, then a gatekeeper. Straight, atmospheric writing. Not jokey, not grim.
 
-Words on screen: gates (antes), gatekeeper (boss), gold (money), jars (packs), spells (tarot-type items), curses (big power with a price), amulets (permanent upgrades for the run), hearts (difficulty: Feather, Reed, Clay, Granite, Bronze, Lead, Gold, Devourer), boards (table designs), backs. Jokers stay "jokers" because that is Rod's word.
+Words on screen: gates (antes), gatekeeper (boss), gold (money), Papyrus Scrolls and Farm Boxes (sealed choices), spells (tarot-type items), curses (big power with a price), amulets (permanent upgrades for the run), hearts (difficulty: Feather, Reed, Clay, Granite, Bronze, Lead, Gold, Devourer), boards (table designs), backs. Jokers stay "jokers" because that is Rod's word.
 
 Look: painted tomb walls. Flat mineral colors (lapis, malachite, ochre, carnelian, gold, lamp black, limestone), bold ink outlines, worn plaster texture, figures in profile. Cards have normal suits and big plain ranks so they read at speed; Jacks, Queens and Kings are Egyptians. Slap is lapis and torch-red, Lie is malachite and violet night.
 
@@ -140,10 +140,16 @@ Look: painted tomb walls. Flat mineral colors (lapis, malachite, ochre, carnelia
 
 Rod requested steeper gates, a real chance to lose on Feather, reasons to change a full joker row, more frequent god cards and one-use items, and 16 types of playing card bonus. Each game gets its own set. Slap uses hieroglyphs. Lie uses emoji, including a cow for honest play and poop for a successful bluff.
 
-A scribe in the market marks up to two cards per gate for two gold. A mark stays with the card and can coexist with a material and a cartouche. The market lets you compare and swap jokers without selling first. Later gates introduce specialists, reward evolving builds and offer more uncommon and rare jokers.
+A mark stays with the card and can coexist with a material and a cartouche. The market lets you compare and swap jokers without selling first. Later gates introduce specialists, reward evolving builds and offer more uncommon and rare jokers.
 
 ## 1.3 shared decks and playing cards
 
 Rod wants shared dealing by default in every mode, bigger hieroglyphs and emoji, and no random bonuses at the start. Players must be able to buy and remove playing cards. Existing runs keep their deck and dealing settings. Classic keeps its traditional rules.
 
-Each market has Buy cards, Mark cards and Remove card. Two marked cards and one plain card are always available independent of joker rolls. Buying adds a new card. Marking changes up to two owned cards. Removing costs 2 gold initially, increases by 1 per paid removal up to 10 and is limited to one per visit with at least 14 cards left. These tuning choices limit the advantage of a tiny shared deck. The player reviews the exact card and cost before removal.
+## 1.4 market and offline play
+
+Rod found that guaranteed card removal was too powerful and requested a shop built around themed choices. The new market replaces all three fixed services. Find removal through spells, curses and jokers. Two offers can be rerolled, with more slots from amulets. Each market also displays two sealed choices and the gate’s amulet. Slap has Papyrus Scrolls. Lie has Farm Boxes. The artwork and category labels show the type of reward. The player pays before seeing the choices. The Thief deck keeps its free pick from captured cards.
+
+The first two regular wins offer a choice of playing cards and a choice of marks, in that order. Later gates vary the order. A mark pick applies to one unmarked card. Cards and marks are available in shared and separate play.
+
+The game should work offline, including both modes, markets and local progress. Settings reports readiness once the installed game is cached. A standalone HTML build also runs locally.

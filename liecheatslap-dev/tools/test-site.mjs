@@ -5,4 +5,17 @@ const device = async (name, key) => { const c = await b.newContext({ viewport: {
 const A = await device('A', true); await A.p.evaluate(() => { game.profile.s.shared.back = 'cobra'; game.saveProfile(); game.newRun({ deck: 'standard', heart: 1, seed: 'SYNCME1' }); }); await A.p.waitForTimeout(400); const seed = await A.p.evaluate(async () => { await RodSync.now(); return [game.run.s.seed, Object.keys(localStorage).filter(k => k.startsWith('lcs')).join()]; }); console.log('A', seed, 'gists', Object.keys(gists).length);
 const B = await device('B', true); console.log('B sees', await B.p.evaluate(() => [game.savedRun('slap'), game.profile.s.shared.back, document.querySelector('.plays')?.textContent].join(' | ')));
 const C = await device('C', false); await C.p.waitForTimeout(1500); console.log('C worker', await C.p.evaluate(async () => { const r = await navigator.serviceWorker.ready; return [r.active?.state, await caches.keys()].join(' '); })); await C.p.reload(); await C.p.waitForTimeout(800); await C.c.setOffline(true); await C.p.reload(); await C.p.waitForFunction(() => document.body.classList.contains('ready'), null, { timeout: 15000 }); console.log('C offline', await C.p.evaluate(() => [document.title, typeof RodSync, !!document.querySelector('.logo')].join(' | '))); await C.p.screenshot({ path: '/tmp/s/site-offline.png' });
+await C.p.locator('.nav:has-text("Settings")').tap();
+await C.p.locator('.offlineinfo:text("Ready offline")').waitFor({ timeout: 5000 });
+await C.p.locator('.settings .closex').tap();
+await C.p.evaluate(async () => {
+  await game.newRun({ deck: 'standard', seed: 'OFFLINE', gold: 20 });
+  game.run.openShop(); game.saveRun(true); game.route();
+});
+await C.p.locator('.sealed .openprice').first().tap();
+await C.p.locator('.jc:has(.markname) .btn').first().tap();
+await C.p.reload();
+await C.p.locator('.plays .btn:has-text("Continue")').tap();
+await C.p.waitForFunction(() => game.run?.s.cards.length === 53 && game.run.s.cards.some(c => c.mark));
+console.log('Offline indicator, sealed purchase, reload and resume passed');
 console.log(calls.length, 'calls'); await b.close();

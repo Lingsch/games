@@ -84,7 +84,7 @@ export const AMULETS = [
   { id: 'knot2', name: 'Great Knot', price: 10, needs: 'knot1', text: 'Interest can pay up to {20 gold} a round' },
   { id: 'plume1', name: 'Plume', price: 10, text: 'Jokers with a finish turn up {twice as often}' },
   { id: 'plume2', name: 'Double Plume', price: 10, needs: 'plume1', text: 'Jokers with a finish turn up {four times as often}' },
-  { id: 'eye1', name: 'Eye of Horus', price: 10, text: { slap: 'God jars always hold the god of {your most used combo}', lie: 'God jars always hold the god of {your most used move}' } },
+  { id: 'eye1', name: 'Eye of Horus', price: 10, text: { slap: 'God scrolls always include the god of {your most used combo}', lie: 'God boxes always include the god of {your most used move}' } },
   { id: 'eye2', name: 'Both Eyes', price: 10, needs: 'eye1', text: { slap: 'Every god card raises its combo {two levels}', lie: 'Every god card raises its move {two levels}' } },
 ];
 
@@ -92,30 +92,50 @@ export const AMULETS = [
 export const OMENS = [
   { id: 'o_guest', name: 'Omen of the Guest', text: 'The next market has a {free uncommon joker}' },
   { id: 'o_prince', name: 'Omen of the Prince', text: 'The next market has a {rare joker} at half price' },
-  { id: 'o_gods', name: 'Omen of the Gods', text: 'Open a {god jar} now' },
-  { id: 'o_scribe', name: 'Omen of the Scribe', text: 'Open a {spell jar} now' },
-  { id: 'o_stranger', name: 'Omen of the Stranger', text: 'Open a {joker jar} now' },
+  { id: 'o_gods', name: 'Omen of the Gods', text: { slap: 'Open a {god scroll} now', lie: 'Open a {god box} now' } },
+  { id: 'o_scribe', name: 'Omen of the Scribe', text: { slap: 'Open a {spell scroll} now', lie: 'Open a {spell box} now' } },
+  { id: 'o_stranger', name: 'Omen of the Stranger', text: { slap: 'Open a {joker scroll} now', lie: 'Open a {joker box} now' } },
   { id: 'o_debt', name: 'Omen of the Debt', text: 'Beat this gate’s gatekeeper to earn {15 gold} on top' },
   { id: 'o_mirror', name: 'Omen of the Mirror', text: '{Doubles your gold}, adding 25 at most' },
   { id: 'o_school', name: 'Omen of the School', text: { slap: 'Raises a random combo you know by {3 levels}', lie: 'Raises a random move by {3 levels}' } },
   { id: 'o_shine', name: 'Omen of the Bright Face', text: 'The next joker you buy comes with a {finish}' },
   { id: 'o_door', name: 'Omen of the Other Door', text: 'A {different gatekeeper} stands at this gate' },
   { id: 'o_wheel', name: 'Omen of the Turning Wheel', text: 'Rerolls are {free} at the next market' },
-  { id: 'o_grave', name: 'Omen of the Grave', text: 'Open a {curse jar} now' },
+  { id: 'o_grave', name: 'Omen of the Grave', text: { slap: 'Open a {curse scroll} now', lie: 'Open a {curse box} now' } },
 ];
 
-// The four canopic jars and one that should stay shut.
+// Keep stable internal product IDs for omens, the shop, and an open selection.
 export const JARS = [
-  { id: 'joker', name: 'Falcon Jar', holds: 'joker', text: 'Choose {1 of 2} jokers', price: 4, picks: 1, size: 2 },
-  { id: 'joker_big', name: 'Great Falcon Jar', holds: 'joker', text: 'Choose {1 of 4} jokers', price: 6, picks: 1, size: 4 },
-  { id: 'god', name: 'Baboon Jar', holds: 'god', text: 'Choose {1 of 3} gods', price: 4, picks: 1, size: 3 },
-  { id: 'god_big', name: 'Great Baboon Jar', holds: 'god', text: 'Choose {2 of 5} gods', price: 8, picks: 2, size: 5 },
-  { id: 'spell', name: 'Human Jar', holds: 'spell', text: 'Choose {1 of 3} spells and use it at once', price: 4, picks: 1, size: 3 },
-  { id: 'spell_big', name: 'Great Human Jar', holds: 'spell', text: 'Choose {2 of 5} spells and use them at once', price: 8, picks: 2, size: 5 },
-  { id: 'card', name: 'Jackal Jar', holds: 'card', text: 'Choose {1 of 3} cards for your deck', price: 4, picks: 1, size: 3 },
-  { id: 'card_big', name: 'Great Jackal Jar', holds: 'card', text: 'Choose {2 of 5} cards for your deck', price: 8, picks: 2, size: 5 },
-  { id: 'curse', name: 'Sealed Jar', holds: 'curse', text: 'Choose {1 of 2} curses and use it at once', price: 5, picks: 1, size: 2 },
+  { id: 'joker', holds: 'joker', price: 4, picks: 1, size: 2 },
+  { id: 'joker_big', holds: 'joker', price: 6, picks: 1, size: 4 },
+  { id: 'god', holds: 'god', price: 4, picks: 1, size: 3 },
+  { id: 'god_big', holds: 'god', price: 8, picks: 2, size: 5 },
+  { id: 'spell', holds: 'spell', price: 4, picks: 1, size: 3 },
+  { id: 'spell_big', holds: 'spell', price: 8, picks: 2, size: 5 },
+  { id: 'card', holds: 'card', price: 4, picks: 1, size: 3 },
+  { id: 'card_big', holds: 'card', price: 8, picks: 2, size: 5 },
+  { id: 'mark', holds: 'mark', price: 4, picks: 1, size: 3 },
+  { id: 'mark_big', holds: 'mark', price: 8, picks: 2, size: 5 },
+  { id: 'curse', holds: 'curse', price: 5, picks: 1, size: 2 },
 ];
+
+export function bundles(game) {
+  const slap = game === 'slap', theme = slap ? 'Papyrus Scroll' : 'Farm Box';
+  const labels = { joker: 'Jokers', god: 'God cards', spell: 'Spells', card: 'Playing cards', mark: slap ? 'Glyphs' : 'Emoji', curse: 'Curses' };
+  const notes = {
+    joker: 'Keep a joker or swap one from your row.',
+    god: 'Raise a ' + (slap ? 'combo' : 'move') + ' right away.',
+    spell: 'Cast each spell now. Table spells go into your items.',
+    card: 'Add your picks to the deck. At least two cards have marks.',
+    mark: 'Put each mark on one unmarked card in your deck.',
+    curse: 'Use the curse immediately. Read its cost before choosing.',
+  };
+  return JARS.map(j => {
+    const label = labels[j.holds], large = j.id.endsWith('_big');
+    return { ...j, label, large, name: (large ? 'Large ' : '') + theme + ' · ' + label,
+      text: `Choose {${j.picks} of ${j.size}}. ${notes[j.holds]} You pay before you see the choices.` };
+  });
+}
 
 // The regulars. `gate` is the first gate they sit down at.
 // slap: speed (below 1 is quicker), loves and slow (combos), sloppy (wrong slaps), fake (how often they bluff).

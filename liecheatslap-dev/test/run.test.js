@@ -22,7 +22,7 @@ test('bets climb, tables fill up and stacks grow', () => {
 
 test('the shop', () => {
   const r = run({ seed: 'SHOP' }); r.sit().give({ score: 1e9 }); const s = r.settle(); assert.equal(s.lines[0].why, 'round'); assert.equal(r.s.phase, 'shop');
-  let shop = r.shop(); assert.equal(shop.goods.length, 3); assert.equal(shop.goods[0].kind, 'joker', 'the first shop always has a joker'); assert.equal(shop.jars.length, 2); assert.ok(shop.amulet);
+  let shop = r.shop(); assert.equal(shop.goods.length, 2); assert.equal(shop.goods[0].kind, 'joker', 'the first shop always has a joker'); assert.equal(shop.jars.length, 2); assert.ok(shop.amulet);
   for (const g of [...shop.goods, ...shop.jars, shop.amulet]) { assert.ok(g.price > 0 && g.name && g.text || g.kind === 'card', JSON.stringify(g)); }
   r.s.gold = 0; assert.equal(r.buy(shop.goods[0].key).why, 'gold'); r.s.gold = 100;
   assert.ok(r.buy(shop.goods[0].key).ok); assert.equal(r.buy(shop.goods[0].key).why, 'sold'); assert.equal(r.s.jokers.length, 1); assert.equal(r.s.gold, 100 - shop.goods[0].price);
@@ -33,11 +33,23 @@ test('the shop', () => {
   assert.ok(r.move(5, 0).ok); assert.equal(r.s.jokers[0].id, 'jackal_pup'); assert.equal(r.move(0, 9).ok, false);
 });
 
-test('cards won from rivals can be bought, and the thief gets one free', () => {
+test('only the Thief gets a choice of captured cards, with one free pick', () => {
   for (const deck of ['standard', 'thief']) {
-    const r = run({ deck, seed: 'won' }); const t = r.sit(); playSlap(t, { person: PEOPLE.sharp }); assert.ok(r.settle().won); const { won } = r.shop();
-    assert.ok(won.length >= 1); r.s.gold = 50; const c = won[0]; assert.equal(c.price === 0, deck === 'thief'); assert.ok(r.buy(c.key).ok); assert.equal(r.s.cards.length, 53); assert.equal(r.s.cards[52].owner, 0); assert.equal(r.s.cards[52].rank, c.card.rank);
-    assert.equal(r.s.gold, 50 - c.price); if (deck === 'thief' && won[1]) assert.ok(r.shop().won[1].price > 0, 'only one is free');
+    const r = run({ deck, seed: 'won' });
+    playSlap(r.sit(), { person: PEOPLE.sharp });
+    assert.ok(r.settle().won);
+    const { won } = r.shop();
+    if (deck === 'standard') { assert.deepEqual(won, []); continue; }
+    const gold = r.s.gold, c = won[0];
+    assert.ok(c && c.free && c.price === 0);
+    assert.ok(r.buy(c.key).ok);
+    assert.equal(r.s.gold, gold);
+    assert.equal(r.s.cards.length, 53);
+    assert.equal(r.s.cards.at(-1).owner, 0);
+    assert.equal(r.s.cards.at(-1).rank, c.card.rank);
+    assert.deepEqual(r.shop().won, []);
+    for (const stale of won) assert.ok(!r.buy(stale.key).ok);
+    assert.equal(r.s.cards.length, 53);
   }
 });
 
@@ -62,7 +74,7 @@ test('classic, shared and custom', () => {
   const x = run({ mode: 'custom', deck: 'red', rules: { rivals: 5, rivalsMin: 5, slaps: 9, deal: 'beat' } }); assert.equal(x.offer().rivals.length, 5); assert.equal(x.sit().view().slaps, 9);
 });
 
-test('cards, deck spells and card jars are available in shared and separate runs', () => {
+test('deck spells and sealed card offers are available in shared and separate runs', () => {
   const cardwork = (g, kind, id) => (kind === 'spell' && !!g.spells[id].targets) || (kind === 'curse' && (!!g.curses[id].targets || ['c_oneface', 'c_onesuit', 'c_grave', 'c_royal'].includes(id))) || (kind === 'joker' && ['embalmer', 'grave_digger', 'isis'].includes(id));
   const look = o => {
     let cards = 0, work = 0, seen = 0; const kinds = new Set();

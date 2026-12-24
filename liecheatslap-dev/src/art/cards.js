@@ -1,3 +1,4 @@
+import { drawGoods, drawMarkChoice } from './market.js';
 import { drawMark } from './marks.js';
 // Every card in the game: playing cards, jokers, gods, spells, curses, amulets, jars, backs.
 import { C, Brush, mural, pave, canvas, rng, shade, shape } from './kit.js';
@@ -188,16 +189,6 @@ const CURSE_ART = {
   c_grave: a => P.mummy(a), c_ennead: a => { for (let i = 0; i < 9; i++) a.at(-28 + (i % 3) * 28, -28 + Math.floor(i / 3) * 28, .26, 0, b => P.star(b)); }, c_soul: a => { a.at(0, 0, .94, 0, b => B.vulture(b)); }, c_guest: a => a.at(0, 6, .9, 0, b => head(b, { beast: 'serpent', hair: 'none' }, { mouth: 'gape' })), c_crypt: a => P.gate(a, { open: 1 }), c_ink: a => P.ink(a), c_royal: a => { a.at(0, 14, .8, 0, b => head(b, { hair: 'nemes', beard: 'false', skin: C.dead }, { eye: .1 })); },
 };
 const AMULET_ART = { loop: a => P.ankh(a), scales: a => P.scales(a), scarab: (a, g) => B.scarab(a, { wings: g }), case: a => P.scroll(a), djed: a => P.djed(a), knot: a => P.knot(a), plume: a => P.feather(a, { c: C.turq }), eye: a => P.wedjat(a), falcon: a => B.falcon(a), cobra: a => B.cobra(a), cat: a => B.cat(a), ear: a => P.ear(a, { c: C.turq }) };
-const JAR_LID = { joker: ['falcon', C.lapis], god: ['baboon', C.grey], spell: ['human', C.man], card: ['jackal', C.black], curse: ['serpent', C.wine] };
-
-function drawJar(a, id) {
-  const [k, c] = JAR_LID[id.replace('_big', '')], big = id.endsWith('_big');
-  a.at(0, big ? 6 : 12, big ? 1.06 : .9, 0, b => {
-    b.s('-26,-12! 26,-12! 31,18 20,54! -20,54! -31,18', id.startsWith('curse') ? C.dkstone : C.bone); b.r(-28, -17, 56, 7, C.gold); if (big) { b.r(-29, 26, 58, 4, C.gold, .8); b.r(-26, 40, 52, 4, C.gold, .8); }
-    for (let i = 0; i < 3; i++) b.r(-9 + i * 0, -2 + i * 12, 18, 8, [C.lapis, C.red, C.lapis][i], .7); b.at(0, -38, .62, 0, q => head(q, k === 'human' ? { hair: 'bob' } : { beast: k, hair: 'none' })); if (id.startsWith('curse')) { b.l('-26,0 26,34', 4, C.red); b.l('26,0 -26,34', 4, C.red); }
-  });
-}
-
 const drawers = {
   face: (x, px, o) => drawFace(x, px, o, o.four),
   back: (x, px, o) => drawBack(x, px, o.id),
@@ -206,7 +197,8 @@ const drawers = {
   spell: (x, px, o) => { frame(x, px, ['#8a5a24', '#f0dcab'], a => { a.r(-60, -80, 120, 160, '#ecdcb0', 0); for (let i = 0; i < 24; i++) a.l(`-50,${-70 + i * 6} 50,${-69 + i * 6}`, .4, '#d3bd86'); for (const y of [-46, 48]) for (let i = 0; i < 8; i++) a.r(-38 + i * 10, y, 5, 7, i % 3 ? C.ink : C.red, 0); a.at(0, 2, .74, 0, b => (SPELL_ART[o.id] || P.scroll)(b)); }, o.id); },
   curse: (x, px, o) => { frame(x, px, ['#1a1420', '#a03a5a'], a => { a.r(-60, -80, 120, 160, '#3a2440', 0); a.at(0, 0, 1, 0, b => { for (let i = 0; i < 12; i++) b.at(0, 0, 1, i * 30, c => c.s('-2,0! -10,-110! 10,-110! 2,0!', '#4b2d50', 0)); }); a.at(0, 2, .78, 0, b => (CURSE_ART[o.id] || P.ink)(b)); }, o.id); },
   amulet: (x, px, o) => { const g = o.id.endsWith('2'); frame(x, px, g ? ['#9a6a12', '#ffe08a'] : ['#6d2442', '#dd8d74'], a => { a.r(-60, -80, 120, 160, g ? '#6d2442' : '#a5566c', 0); a.l('-44,-62 -20,-40 0,-34 20,-40 44,-62', 2.4, C.gold); a.o(0, 6, 40, g ? C.gold : C.bone); a.at(0, 6, .56, 0, b => AMULET_ART[o.id.slice(0, -1)](b, g)); }, o.id); },
-  jar: (x, px, o) => { frame(x, px, ['#6f6555', '#e3b04b'], a => { a.r(-60, -80, 120, 160, o.id.startsWith('curse') ? '#3a2440' : '#7fa39a', 0); a.r(-60, 50, 120, 40, '#8c6a3a', 0); a.l('-60,50 60,50', 1); drawJar(a, o.id); }, o.id); },
+  jar: (x, px, o) => drawGoods(frame, x, px, o),
+  mark: (x, px, o) => drawMarkChoice(frame, x, px, o),
   combo: (x, px, o) => { const E = { double: '7S 7H', ten: '6D 4C', sandwich: '7S 2H 7D', topbottom: '9C 9H', marriage: 'KH QS', sixnine: '6S 9D', run: '4S 5H 6D', triple: '8S 8H 8D', four: '5S 5H 5D 5C', flush: '3H 9H KH', mirror: '4S 7H 7C 4D', fifteen: '8S 7H', twentyone: '9S 7H 5D' }[o.id] || 'AS AH';
     frame(x, px, ['#2b7d78', '#a5d6c8'], a => { a.r(-60, -80, 120, 160, '#55b8aa', 0); for (let i = 0; i < 12; i++) a.at(0, 0, 1, i * 30, c => c.s('-2,0! -12,-120! 12,-120! 2,0!', '#63c4b6', 0)); const L = E.split(' '), n = L.length, w = n > 3 ? 38 : 44; L.forEach((t, i) => { const r = { A: 1, J: 11, Q: 12, K: 13 }[t.slice(0, -1)] || +t.slice(0, -1), c = render('face', { rank: r, suit: t.slice(-1) }, Math.round(w * px * 1.4)); a.c.save(); a.c.translate((i - (n - 1) / 2) * (n > 3 ? 15 : 20), Math.abs(i - (n - 1) / 2) * 5 - 2); a.c.rotate((i - (n - 1) / 2) * .16); a.c.drawImage(c, -w / 2, -w * .7, w, w * 1.4); a.c.restore(); }); }, 'combo' + o.id); },
 };

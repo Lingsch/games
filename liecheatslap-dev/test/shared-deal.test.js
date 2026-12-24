@@ -6,15 +6,16 @@ const ids = cards => cards.map(c => c.id).sort();
 
 test('the default Slap deal uses the edited deck exactly once, including after saves', () => {
   const r = shopping({ gold: 50, rules: { rivals: 3, rivalsMin: 3 } });
-  const offers = r.shop().cards;
-  assert.ok(r.buy(offers.find(x => x.card.mark).key).ok);
-  assert.ok(r.buy(offers.find(x => !x.card.mark).key).ok);
+  r.openJar('card_big');
+  const choices = r.jar().cards;
+  assert.ok(r.take(choices.findIndex(x => x.card.mark)).ok);
+  assert.ok(r.take(choices.findIndex(x => !x.card.mark)).ok);
   const card = r.s.cards.at(-1);
-  const glyph = r.scribe().ids[0];
-  assert.ok(r.inscribe(glyph, [card.id]).ok);
+  r.openJar('mark');
+  assert.ok(r.take(0, [card.id]).ok);
   r.cast('spell', 's_lapis', [card.id]);
   r.changeCard(card, { seal: 'red' });
-  assert.ok(r.trim(r.s.cards[0].id).ok);
+  r.cast('spell', 's_forgetting', [r.s.cards[0].id]);
   const saved = resume(r);
   saved.leave();
   const t = saved.sit();

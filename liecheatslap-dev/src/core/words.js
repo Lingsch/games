@@ -1,11 +1,14 @@
 // Names and words for everything in a game, shared by both. Words come from src/content.
 
+import { markSet } from './marks.js';
+
 const TABLES = {
   joker: 'jokers', god: 'gods', spell: 'spells', curse: 'curses', amulet: 'amulets', omen: 'omens', jar: 'jars', combo: 'combos',
   deck: 'decks', gatekeeper: 'gatekeepers', material: 'materials', cartouche: 'cartouches', finish: 'finishes', rival: 'rivals',
 };
 
 export function define(game, kind, id) {
+  if (kind === 'mark') return markSet(game.id)[id];
   if (kind === 'heart') return game.hearts[id - 1];
   const table = game[TABLES[kind]];
   return table && table[id];

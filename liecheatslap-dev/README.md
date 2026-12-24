@@ -1,18 +1,21 @@
 # Lie, Cheat and Slap handoff
 
-24 December 2026, version 1.3.0. This revision supersedes the 1.2.1 handoff.
+24 December 2026, version 1.4.0. This revision supersedes the 1.3.0 handoff.
 
-## Shared decks and the market in 1.3.0
+## Markets and offline play in 1.4.0
 
-New runs share one deck by default. Slap lets you turn this off in setup or Custom. Lie and Classic always share. Standard starts plain and special decks keep their own rules. Old saves keep their existing cards, marks and dealing choice. Even a save in an old market gets the new offers. Classic has no market.
+New runs share one deck by default. Slap lets you turn this off in setup or Custom. Lie and Classic always share. Standard starts plain and special decks keep their own rules. Classic has no market.
 
-The market shows the number of cards and marks in the run. At the top are three actions.
-
-| Action | Effect |
+| Market area | How it works |
 |---|---|
-| Buy cards | Two cards with different marks and one plain card at every market. Buy individually for 1 to 3 gold before discounts. These offers are separate from the joker row and stay put on reroll. |
-| Mark cards | Choose one of three marks and apply it to one or two unmarked cards once per gate. Costs 2 gold total before discounts. |
-| Remove card | Review one card and confirm removal for the rest of the run. Once per market. Costs 2 gold initially, then 1 more per use up to 10 before discounts. Leave at least 14 cards. |
+| Main row | Starts with two offers, including a joker. Ankh upgrades expand the row. Reroll replaces the main offers and keeps unclaimed omen gifts. |
+| Papyrus Scrolls in Slap, Farm Boxes in Lie | Two different categories per visit. Check category, price and number of picks before paying. The contents stay hidden until opened. Unused picks are lost when you leave. |
+| Amulet | One offer stays for the gate. Buying it takes it off sale for the rest of that gate. |
+| Thief in Slap | Keep one free card from the cards you won from rivals. |
+
+Every pair of regular markets offers an opportunity to get a god and a spell. One regular market sells a playing card selection, the other a choice of marks if your deck still has room. The order is cards then marks in the first gate. Later gates vary the order. Gatekeeper markets have two random categories. The basic card selection offers two different marked cards and a plain one. Each mark pick applies one symbol to a card you already have. To thin your deck find the Spell for Being Forgotten, the Curse of the Hungry Grave or Slap’s Grave Digger. Each must leave at least 14 cards.
+
+Open the site online and check Settings for Ready offline. On a phone launch from the installed home screen icon while connected once before going offline. The service worker stores the complete game even if icons or the optional sync helper fail. The one-file build from `node tools/build.mjs` runs without a server, uses local saves and has no remote dependencies. Run `node tools/build.mjs --site` for the installed version.
 
 Cards enter the next deal and can go to any seat at a shared table. In Lie they can also start in the well. Deck shows a filtered list of your marked cards with larger pictures and the bonuses they grant. Tap any card to enlarge it. The marks on ordinary faces now span 42% of card width. Crowded Lie hands use a 34% or 36% mark and keep it near the exposed corner.
 
@@ -20,11 +23,11 @@ Cards enter the next deal and can go to any seat at a shared table. In Lie they 
 
 Open Guide on the title or Game guide from Pause. Search the selected game, or browse Basics, Combos or Moves, The run and Bosses. Tap a gatekeeper’s rule at a gate, Rule explained on their portrait, or a combo or move in its list to see its entry. The guide uses the same examples in every location. Switching games inside it leaves the run alone.
 
-X closes the current menu. At the gate or market it saves and leaves. A jar asks before discarding unclaimed picks. In Settings, Rival card speed adjusts future rival play delays from 0.5× to 3× in steps of 0.25×. Default is 1×. This preference stays on the device. It leaves valid slap windows, planned hand actions, grace periods, player timers and calls alone. Counting speed is separate.
+X closes the current menu. At the gate or market it saves and leaves. Closing a scroll or box with X asks before discarding unclaimed picks. In Settings, Rival card speed adjusts future rival play delays from 0.5× to 3× in steps of 0.25×. Default is 1×. This preference stays on the device. It leaves valid slap windows, planned hand actions, grace periods, player timers and calls alone. Counting speed is separate.
 
 ## Where it stands
 
-Play both games at https://lingsch.github.io/games/liecheatslap/. The eight gates now have steeper bets and shorter windows to score. Each market offers at least one joker and a god card or spell. When the row fills, select Swap to see your trade credit and confirm the net cost. The replacement takes the same position.
+Play both games at https://lingsch.github.io/games/liecheatslap/. The eight gates now have steeper bets and shorter windows to score. Each market has at least one joker and two sealed offers. When the row fills, select Swap to see your trade credit and confirm the net cost. The replacement takes the same position.
 
 | | Slap | Lie |
 |---|---|---|
@@ -59,7 +62,7 @@ It needs Node 22 or newer. The browser checks use Google Chrome at `/usr/bin/goo
 
 You are dead, and eight gates of card players stand between you and the western horizon. Each gate has three tables: two gamblers, then a gatekeeper with a power of its own. Every table sets a bet. Reach it and you get paid and visit the market. Miss it and the run is over.
 
-The market sells plain and marked playing cards, jokers, god cards that level up what scores, jars (packs), spells, curses, amulets that last the whole run, and in Slap the cards you won from rivals.
+The market sells jokers, god cards, spells, combos, sealed choices and amulets. Sealed choices can also bring new playing cards, marks and curses.
 
 Slap: everyone feeds one pile, and the first hand down on a double, a sandwich, a run or another combo takes it. You score the combo's chips plus every card in the pile, times the mult. Face cards start a challenge, and winning one scores the pile without a slap. A wrong slap burns your cards.
 
@@ -103,7 +106,7 @@ Slap
 - Out of cards means out, unless the level or a joker lets you slap back in.
 - Rival stacks grow with each gate. The top rivals are too fast to beat by hand, and jokers that freeze or slow them are the answer.
 - Rivals bluff with a tell you can learn.
-- Knocking a rival out pays gold, and the market sells cards you won.
+- Knocking a rival out pays gold. The Thief deck can keep a captured card.
 
 ## Calls made while building
 
@@ -135,7 +138,7 @@ Lie
 
 ## Changes in 1.2
 
-A card can have a mark, a material and a cartouche at the same time. Open Deck and choose All 16 marks for a guide. Card jars always have at least one marked option. See the 1.3.0 section for the current dealing and market rules.
+A card can have a mark, a material and a cartouche at the same time. Open Deck and choose All 16 marks for a guide. Card selections always include at least two marks. See the 1.4.0 section for the current dealing and market rules.
 
 | Gate | Standard Feather Slap boss | Standard Feather Lie boss with one rival |
 |---|---:|---:|
@@ -159,9 +162,9 @@ The engine in `src/core` knows nothing about the screen. Every frame the screen 
 | To change | Go to |
 |---|---|
 | A joker's name, text, price or rarity | `src/content/slap.js`, `src/content/lie.js`. Each game's god cards, gatekeepers, and own spells and amulets are worded there too |
-| Card bonuses, badges and scribe | `src/core/marks.js`, `src/art/marks.js`, `src/core/run.js`, `src/ui/market.js` |
+| Card bonuses, badges and sealed offers | `src/core/marks.js`, `src/art/marks.js`, `src/art/market.js`, `src/core/run.js`, `src/ui/market.js` |
 | What a joker does | `jokers.js` in `slap/` and `lie/`. How effects are built: `src/core/effects.js` |
-| Wording of what both games share: spells, curses, amulets, omens, jars, rivals, tables, backs | `src/content/shared.js` |
+| Wording of what both games share: spells, curses, amulets, omens, scrolls and boxes, rivals, tables, backs | `src/content/shared.js` |
 | What spells, curses, amulets and omens do | `src/core/items.js`, then `spells.js` and `amulets.js` in both folders |
 | Decks | `slap/decks.js`. For Lie, names in `src/content/lie.js` and cards in `lie/decks.js` |
 | Difficulty levels | `levels.js` in both folders. Lie's wording is in `src/content/lie.js` |
@@ -186,7 +189,7 @@ Build with `node tools/build.mjs --dev` before any browser check. `tools/TESTING
 
 | Check | Command | Clean result |
 |---|---|---|
-| Engine rules | `npm test` | 397 pass |
+| Engine rules | `npm test` | 398 pass |
 | Every screen, with real taps | `node tools/flows.mjs` | 268 fine, 0 failed |
 | The same in Safari's engine | `WK=1 node tools/flows.mjs slap`, then `lie` | 134 fine each |
 | Text that is cut off or off the screen | `G=slap node tools/play.mjs "" 390x844@1 shots/fit tools/fit.js`, then `G=lie` | 0 kinds of trouble |
@@ -194,8 +197,10 @@ Build with `node tools/build.mjs --dev` before any browser check. `tools/TESTING
 | Balance, Slap | `node tools/sim.mjs runs 1 standard average 200` | Compare with the results below |
 | Balance, Lie | `node tools/liesim.mjs hearts standard good 100` | Compare hearts on the same seeds |
 | Guide and menus | `node tools/play.mjs "" 390x760@1 shots/guide tools/guide.js` | Search, illustrations, nested exits, speed and saves |
-| Shared deck market | `G=slap node tools/play.mjs "" 390x760@1 shots/buy tools/card-market.js`, then Lie with Bigger text | Purchase, cancel, remove, mark, reload, inspect marks and deal |
+| Shared deck market | `G=slap node tools/play.mjs "" 390x760@1 shots/buy tools/card-market.js`, then Lie with Bigger text | Reroll, open, add, reload, cancel, mark, inspect marks and deal |
 | Marks and swaps | `G=lie node tools/play.mjs "" 375x548@2 shots/lie tools/marks.js`, then Slap at 844x390 | 16 guide rows, 2 successful trades, return to the table |
+
+In 1.4.0 the average Slap bot won 22 of 50 Standard Feather runs and the good Lie bot won 26 of 50. Both can now spend mark picks. The installed build and the standalone file passed cold offline launch and resume checks in Chromium with the server stopped.
 
 In 1.3.0, 36 paired seeds on shared Standard Feather showed how easily sweeps bypassed the late bets. Reducing the late deal limit brought the sharp bot from 18 victories without shopping to 2. With ordinary shopping, the average bot won 15 of 36 and the sharp bot won 24. These bots do not use the new playing card offers or pay for removals. Treat these as regression checks. Human results will vary.
 

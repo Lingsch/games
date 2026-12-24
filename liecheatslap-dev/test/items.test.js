@@ -71,7 +71,7 @@ const own = (...ids) => r => ids.forEach(amulet => r.cheat({ amulet }));
 const withA = (...ids) => { ids.forEach(i => done.add(i)); const r = shopping(); own(...ids)(r); return r; };
 test('amulets of the shop', () => {
   const size = r => { r.leave(); r.sit().give({ score: 1e9 }); r.settle(); return r.shop().goods.length; };
-  assert.deepEqual([size(withA()), size(withA('loop1')), size(withA('loop1', 'loop2'))], [3, 4, 5]);
+  assert.deepEqual([size(withA()), size(withA('loop1')), size(withA('loop1', 'loop2'))], [2, 3, 4]);
   assert.deepEqual([withA('scales1').priced(8), withA('scales1', 'scales2').priced(8)], [6, 4]);
   assert.deepEqual([withA().rerollPrice(), withA('scarab1').rerollPrice(), withA('scarab1', 'scarab2').rerollPrice()], [5, 3, 1]);
   assert.deepEqual([withA('case1').itemRoom(), withA('case1', 'case2').itemRoom()], [3, 4]);
@@ -110,7 +110,7 @@ test('omens', () => {
   assert.equal(run({}).skipTable().ok, true); const b = run(); b.cheat({ round: 2 }); assert.equal(b.offer().omen, null); assert.equal(b.skipTable().ok, false, 'gatekeepers cannot be skipped');
 });
 
-test('jars', () => {
+test('each sealed offer grants the indicated number of choices', () => {
   for (const jar of JARS) {
     done.add('jar_' + jar.id);
     const r = shopping({ seed: jar.id }); r.openJar(jar.id); const j = r.jar();
@@ -119,7 +119,8 @@ test('jars', () => {
     let left = jar.picks;
     for (let i = 0; i < jar.size && r.s.phase === 'jar'; i++) {
       const c = j.cards[i], def = c.kind === 'spell' || c.kind === 'curse' ? r.definition(c.kind, c.id) : {}, n = def.targets ? def.targets.max : 0;
-      const out = r.take(i, r.s.cards.slice(0, n).map(x => x.id)); if (out.ok) left--; else assert.ok(['room', 'targets'].includes(out.why), c.id + out.why);
+      const targets = c.kind === 'mark' ? [r.s.cards[i].id] : r.s.cards.slice(0, n).map(x => x.id);
+      const out = r.take(i, targets); if (out.ok) left--; else assert.ok(['room', 'targets'].includes(out.why), c.id + out.why);
     }
     if (r.s.phase === 'jar') { assert.ok(left > 0); r.skip(); } else assert.equal(left, 0);
     assert.equal(r.s.phase, 'shop');

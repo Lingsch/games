@@ -5,7 +5,7 @@ import { overlay, btn, detail, toast, ask, sheetHeading, closeButton, bigPortrai
 import { icon } from './icons.js';
 import { MARKS } from '../core/marks.js';
 import { badge } from '../art/marks.js';
-import { Screen, markList, trialOf, comingUp, unlockName, thumb, head, Shelf, WHYNOT, cant, showDid, pickCards, showDeck, showCombos, deckFan, heartJar } from './menus.js';
+import { Screen, trialOf, comingUp, unlockName, thumb, head, Shelf, WHYNOT, cant, showDid, pickCards, showDeck, showCombos, deckFan, heartJar } from './menus.js';
 import { drawHall } from '../art/hall.js';
 import { Brush, mural, canvas, C, shade } from '../art/kit.js';
 import { P } from '../art/props.js';
@@ -59,98 +59,147 @@ export class Market extends Screen {
   constructor(app) { super(app, 'market', app.run.s.game); this.build(); music('market', { mode: app.run.s.game }); if (app.run.s.phase === 'jar') setTimeout(() => this.jar(), 60); }
   resized() { this.build(); }
   build() {
-    const { app } = this, run = app.run, G = run.game, s = run.s; if (s.phase === 'jar' && this.el.firstChild) return; const sh = run.shop(), W = Math.min(vw(), 860), flat = vw() > vh() * 1.15 && vh() < 540; this.shelf = new Shelf(app, run, { onChange: () => this.build() }); const won = sh.won.filter(x => !x.sold); const broad = vw() > vh() * 1.15 && !flat, shelfH = this.shelf.jw * 1.4 + 31; const oneRow = broad ? Math.min((vw() * .92 - 168) / (sh.goods.length + 2.64 + .72 * won.length), (vh() - 192 - 105 - shelfH) / 1.4, 132) : 0; const wide3 = oneRow >= 96 ? oneRow : broad ? clamp(Math.min((W - 110) / (sh.goods.length + 2.7) - 8, (vh() - 192 - (won.length ? 142 : 105) - shelfH) / (won.length ? 2.41 : 1.4)), 58, 132) : Math.min((W - 40) / Math.max(3, sh.goods.length) - 7, (vh() - 162 - 226 - this.shelf.jw * 1.4 - 31) / 2.66, 132), names = !won.length && !flat && wide3 >= 88 || oneRow >= 96; /* with nothing won from rivals there is room for bigger goods and their names */ const gw = names || broad ? wide3 : clamp(Math.min((W - 40) / Math.max(3.35, sh.goods.length + .3) - 7, vh() * .128), 58, 132), jw = gw * .88, top = this.body?.scrollTop || 0;
-    const tile = (g, w, free) => { const swap = fullRow(run, g); const el = h('div.good' + (g.sold ? '.sold' : ''), { style: { width: w + 'px' } }); if (g.sold) { el.append(h('div.gone', { style: { height: w * 1.4 + 'px' } })); return el; } const pic = h('div.gp', { style: { height: w * 1.4 + 'px' } }, goodPicture(G, g, w), g.finish ? h('i.fin.' + g.finish) : null, g.gift ? h('i.gift', 'Omen') : null); tap(pic, () => { sfx('click'); this.look(g); }); el.append(pic); if (names) el.append(h('b.gn', g.name || (g.card ? cardName(g.card) : ''))); el.append(h('button.price' + (!swap && g.can === false ? '.off' : '') + (swap ? '.swap' : ''), { 'aria-label': `${swap ? 'Trade for' : 'Buy'} ${g.name || 'card'} for ${g.price} gold`, tap: () => this.buy(g, el) }, swap ? ['Swap', h('span.pr', icon('ring'), String(g.price))] : free || g.free || g.price === 0 ? 'Free' : [icon('ring'), String(g.price)])); return el; };
-    this.el.classList.toggle('flat', flat); this.el.classList.toggle('broad', broad); this.goldEl = h('b', num(s.gold));
-    const reroll = btn(['Reroll', h('span.pr', icon('ring'), String(sh.reroll))], () => { const r = run.reroll(); if (r.ok) { sfx('shuffle'); this.build(); app.saveRun(true); this.el.querySelector('.goods')?.animate([{ transform: 'translateY(-10px)', opacity: .3 }, { transform: 'none', opacity: 1 }], 200); } else { sfx('no'); toast(WHYNOT[r.why]); } }, 'a small'); reroll.classList.toggle('off', sh.canReroll === false);
-    const count = s.cards.filter(c => c.mark).length;
-    const summary = h('span', s.cards.length + ' cards · ' + count + ' marked');
-    this.body = h('div.body', this.deckBar(sh), h('div.stall', h('div.sech', summary, reroll), h('div.goods', sh.goods.map(g => tile(g, gw)))), h('div.two', h('div.stall', h('div.sech', h('span', 'Jars')), h('div.goods', sh.jars.map(g => tile(g, jw)))), sh.amulet ? h('div.stall.am', h('div.sech', h('span', 'Amulet')), h('div.goods', tile(sh.amulet, jw))) : null), won.length ? h('div.stall', h('div.sech', h('span', won.some(x => x.free) ? 'You won these. One is free' : 'Won from rivals')), h('div.goods.won', won.map(g => tile(g, jw * .82, g.free)))) : null, this.shelf.el);
-    this.el.replaceChildren(stall(s.game, innerWidth, innerHeight), head('The market', () => app.pauseMenu(null), h('div.purse', icon('ring'), this.goldEl), () => app.title()), this.body, h('footer.duo', btn('Deck', () => showDeck(run), 'quiet'), btn(s.game === 'lie' ? 'Moves' : 'Combos', () => showCombos(run), 'quiet'), btn('Next table', () => { run.leave(); app.saveRun(true); app.route(); }, 'gold'))); this.body.scrollTop = top;
+    const { app } = this, run = app.run, G = run.game, s = run.s;
+    if (s.phase === 'jar' && this.el.firstChild) return;
+    const sh = run.shop(), W = Math.min(vw() - 24, 900), H = vh() - safe().t - safe().b, top = this.body?.scrollTop || 0;
+    const wide = W >= 565 && W > H * .94, flat = wide && H < 540;
+    const won = sh.won.filter(x => !x.sold), n = sh.goods.length;
+    this.shelf = new Shelf(app, run, { onChange: () => this.build() });
+    const w = wide ? clamp(Math.min((W - 110) / (n + 3), flat ? (H - 288) / 1.4 : H * .19), 65, 138)
+      : clamp(Math.min((W + 10) / Math.max(3, n) - 10, (H - 420) / 2.8), 65, 130);
+    const boxW = wide ? w : Math.min(w, Math.floor((W - 42) / 3));
+    const tile = (g, width) => {
+      const bundle = g.kind === 'jar' ? G.jars[g.id] : null, swap = fullRow(run, g);
+      const el = h('div.good' + (g.sold ? '.sold' : ''), { style: { width: width + 'px' } });
+      const name = g.name || (g.card ? cardName(g.card) : '');
+      const height = width * 1.4 + 'px';
+      if (g.sold) {
+        el.append(h('div.gone', { style: { height } }, bundle ? 'Opened' : 'Sold'));
+        return el;
+      }
+      const pic = h('button.gp', { style: { height }, 'aria-label': 'Inspect ' + name,
+        tap: () => { sfx('click'); this.look(g); } }, goodPicture(G, g, width),
+        g.finish ? h('i.fin.' + g.finish) : null, g.gift ? h('i.gift', 'Omen') : null);
+      const label = bundle ? h('b.gn.bundlelabel', bundle.holds === 'card' && width < 104 ? 'Cards' : bundle.label, h('small', 'Pick ' + bundle.picks + ' of ' + bundle.size)) : h('b.gn', name);
+      const cost = h('span.pr', icon('ring'), String(g.price));
+      const action = swap ? 'Swap' : bundle ? 'Open' : g.price === 0 ? 'Free' : '';
+      const price = h('button.price' + (swap ? '.swap' : '') + (bundle ? '.openprice' : ''), {
+        'aria-label': `${swap ? 'Trade for' : bundle ? 'Open' : 'Buy'} ${name} for ${g.price} gold`,
+        tap: () => this.buy(g),
+      }, action, g.price ? cost : null);
+      if (!swap && !g.can) {
+        price.classList.add('off');
+        price.disabled = true;
+        if (bundle?.holds === 'mark' && !run.fitsBundle(g)) price.textContent = 'No room';
+      }
+      el.append(pic, label, price);
+      return el;
+    };
+    this.el.classList.toggle('compact', !wide && H < 620);
+    this.el.classList.toggle('flat', flat);
+    this.el.classList.toggle('broad', wide && !flat);
+    this.goldEl = h('b', num(s.gold));
+    const reroll = btn(['Reroll', h('span.pr', icon('ring'), String(sh.reroll))], () => {
+      const r = run.reroll();
+      if (!r.ok) return toast(WHYNOT[r.why]);
+      sfx('shuffle'); this.build(); app.saveRun(true);
+      if (!set.calm) this.el.querySelector('.goods')?.animate([{ transform: 'translateY(-10px)', opacity: .3 }, { transform: 'none', opacity: 1 }], 200);
+    }, 'a small');
+    reroll.classList.toggle('off', !sh.canReroll);
+    const theme = s.game === 'slap' ? 'Papyrus Scrolls' : 'Farm Boxes';
+    const summary = h('span', s.cards.length + ' cards · ' + s.cards.filter(c => c.mark).length + ' marked');
+    const offers = h('div.stall.counter', h('div.sech', summary, reroll), h('div.goods', sh.goods.map(g => tile(g, w))));
+    const sealed = h('div.two',
+      h('div.stall.sealed', h('div.sech', theme), h('div.goods', sh.jars.map(g => tile(g, boxW)))),
+      sh.amulet ? h('div.stall.am', h('div.sech', 'Amulet'), h('div.goods', tile(sh.amulet, boxW))) : null);
+    const loot = won.length ? h('div.stall.loot', h('div.sech', 'Thief · Keep one free'),
+      h('div.goods.won', won.map(g => tile(g, Math.min(88, boxW * .8))))) : null;
+    this.body = h('div.body', offers, sealed, loot, this.shelf.el);
+    this.el.replaceChildren(stall(s.game, innerWidth, innerHeight),
+      head('The market', () => app.pauseMenu(null), h('div.purse', icon('ring'), this.goldEl), () => app.title()), this.body,
+      h('footer.duo', btn('Deck', () => showDeck(run), 'quiet'),
+        btn(s.game === 'lie' ? 'Moves' : 'Combos', () => showCombos(run), 'quiet'),
+        btn('Next table', () => { run.leave(); app.saveRun(true); app.route(); }, 'gold')));
+    this.body.scrollTop = top;
   }
-  // A separate counter keeps playing cards visible without taking any joker or item slots.
-  deckBar(sh) {
-    const { run } = this.app, ink = run.scribe(), cut = run.removal();
-    if (!ink || !cut) return null;
-    const left = sh.cards.filter(g => !g.sold), marks = left.filter(g => g.card.mark);
-    const cost = n => h('span.pr', icon('ring'), String(n));
-    return h('div.deckbar',
-      btn(['Buy cards', h('small', marks.length ? marks.map(g => badge(g.card.mark, 24)) : left.length ? 'Plain card' : 'Sold out')],
-        () => this.cardShop(), 'small gold cardstore'),
-      btn(['Mark cards', h('small', ink.used ? 'Next gate' : [badge(ink.ids[0], 23), cost(ink.price)])],
-        () => this.mark(), 'small scribe' + (ink.used ? ' quiet' : '')),
-      btn(['Remove card', h('small', cut.used ? 'Next market' : cut.enough ? cost(cut.price) : '14 card min.')],
-        () => this.remove(), 'small quiet trim'));
+  look(g) {
+    const run = this.app.run, swap = fullRow(run, g), bundle = g.kind === 'jar';
+    const label = swap ? 'Compare and swap' : !g.price ? 'Take it' : (bundle ? 'Open' : 'Buy') + ' for ' + g.price;
+    const buy = { label, cls: !swap && !g.can ? 'off' : 'gold', fn: () => this.buy(g) };
+    detail({ game: run.game, run, kind: g.kind, id: g.id, card: g.card, finish: g.finish, actions: [buy], lore: 1 });
   }
-  async cardShop() {
-    const { run } = this.app, sh = run.shop();
-    const choice = await overlay('cardshop', close => {
-      const row = g => {
-        const c = g.card, name = cardName(c), effect = MARKS[c.mark]?.name || 'Plain';
-        const pic = h('button.gp', { 'aria-label': 'Inspect ' + name + ', ' + effect,
-          tap: () => detail({ game: run.game, run, kind: 'card', card: c }) }, picture('face', c, 96));
-        const buy = btn(g.sold ? 'Sold' : 'Buy for ' + g.price + ' gold', () => close(g), 'small gold' + (g.can ? '' : ' off'));
-        buy.disabled = !g.can;
-        return h('div.cardoffer', pic, h('div', h('h3', name), h('b', effect), h('p', rich(cardText(run.game, c))), buy));
-      };
-      const shared = run.s.game === 'lie' || run.s.rules.shared;
-      return h('div.sheet', h('h2', 'Buy cards'), h('p', rich(`You have {${run.s.gold} gold}. Cards join ${shared ? 'the shared deck and can go to any player' : 'your deck'} at the next deal. Tap a card to enlarge it.`)),
-        h('div.cardoffers', sh.cards.map(row)), h('div.acts', btn('Back to market', () => close(), 'quiet')));
-    });
-    if (choice && run === this.app.run) await this.buy(choice);
-  }
-  async remove() {
-    const { app } = this, run = app.run, offer = run.removal();
-    if (!offer) return;
-    if (offer.used) return toast('You can remove another card at the next market.');
-    if (!offer.enough) return toast('Keep at least 14 cards in your deck.');
-    if (!run.canAfford(offer.price)) return toast(WHYNOT.gold);
-    const ids = await pickCards(run, { name: 'Remove a card', removal: true, targets: { min: 1, max: 1 },
-      text: `Once per market, spend {${offer.price} gold} to take one card out of the deck for this run. The price rises by 1 each time, up to 10 before discounts.` });
-    if (!ids || app.run !== run) return;
-    const card = run.s.cards.find(c => c.id === ids[0]);
-    if (!card) return;
-    const name = cardName(card);
-    await detail({ game: run.game, run, kind: 'card', card, name: 'Remove ' + name + '?',
-      actions: [{ label: 'Remove for ' + offer.price + ' gold', cls: 'red', fn: () => {
-        if (app.run !== run) return;
-        const r = run.trim(card.id);
-        if (!r.ok) return toast(WHYNOT[r.why] || 'Could not remove that card.');
-        app.saveRun(true); this.build(); sfx('sell');
-        toast(`Removed {${name}}. ${run.s.cards.length} cards left.`, picture('face', card, 34));
-      } }] });
-  }
-  async mark() {
-    const { app } = this, run = app.run, offer = run.scribe();
-    if (!offer) return;
-    if (offer.used) return toast('The scribe returns at the next gate. You can still buy marked cards.');
-    if (!run.s.cards.some(c => !c.mark)) return toast('Every card is already marked.');
-    if (!run.canAfford(offer.price)) return toast(WHYNOT.gold);
-    const id = await overlay('scribeview', close => h('div.sheet', h('h2', 'The scribe'),
-      h('p', rich(`Once per gate, spend {${offer.price} gold} to mark up to two cards. Choose one mark for both.`)),
-      markList(run.s.game, offer.ids, close), h('div.acts', btn('Cancel', () => close(), 'quiet'))));
-    if (!id) return;
-    const def = { ...MARKS[id], id, inscribe: true, targets: { min: 1, max: 2 } };
-    const targets = await pickCards(run, def, ids => ids.every(k => run.s.cards.some(c => c.id === k && !c.mark)));
-    if (!targets) return;
-    const r = run.inscribe(id, targets);
-    if (!r.ok) return toast(WHYNOT[r.why]);
-    app.saveRun(true); sfx('power'); this.build();
-    toast(`${targets.length === 1 ? 'One card' : 'Two cards'} marked with {${def.name}}`, badge(id, 32));
-  }
-  look(g) { const run = this.app.run, swap = fullRow(run,g); const buy = { label: swap ? 'Compare and swap' : g.free || g.price === 0 ? 'Take it' : `Buy for ${g.price}`, cls: !swap && g.can === false ? 'off' : 'gold', fn: () => this.buy(g) }; detail({ game: run.game, run, kind: g.kind, id: g.id, card: g.card, finish: g.finish, actions: [buy], lore: 1 }); }
-  async buy(g, el) { const { app } = this, run = app.run, r = fullRow(run,g) ? await tradePicker(run, g, g.key) : run.buy(g.key); if (!r) return; if (!r.ok) { sfx('no'); toast(r.why === 'room' ? (g.kind === 'joker' ? 'No room for another joker. Sell one first.' : 'No room. Use or sell an item first.') : WHYNOT[r.why] || 'Not now.'); return; } sfx('buy'); app.saveRun(true); if (run.s.phase === 'jar') { roll(this.goldEl, run.s.gold, 200); this.jar(); return; } showDid(run, (r.did || []).filter(d => !['gold', 'jokerNew', 'item', 'cardNew', 'jar'].includes(d.type))); if (g.kind === 'card') toast(`{${cardName(g.card)}} joins your deck`, picture('face', g.card, 34)); this.build(); pop(this.goldEl, 1.3); }
+  async buy(g) { const { app } = this, run = app.run, r = fullRow(run,g) ? await tradePicker(run, g, g.key) : run.buy(g.key); if (!r) return; if (!r.ok) { sfx('no'); toast(r.why === 'room' ? (g.kind === 'joker' ? 'No room for another joker. Sell one first.' : 'No room. Use or sell an item first.') : WHYNOT[r.why] || 'Not now.'); return; } sfx('buy'); app.saveRun(true); if (run.s.phase === 'jar') { roll(this.goldEl, run.s.gold, 200); this.jar(); return; } showDid(run, (r.did || []).filter(d => !['gold', 'jokerNew', 'item', 'cardNew', 'jar'].includes(d.type))); if (g.kind === 'card') toast(`{${cardName(g.card)}} joins your deck`, picture('face', g.card, 34)); this.build(); pop(this.goldEl, 1.3); }
   async jar() { await openJar(this.app); this.app.saveRun(true); if (this.app.run.s.phase === 'jar') return; if (this.app.run.s.phase !== 'shop') this.app.route(); else this.build(); }
 }
 
-export function openJar(app) { // also used when an omen opens one at the gate
-  const run = app.run, G = run.game; sfx('jar'); return overlay('jarov', close => { const box = h('div.sheet.big.jarbox'); const draw = first => { const j = run.jar(); if (!j || run.s.phase !== 'jar') { close(); return; } const n = j.cards.length, w = clamp(Math.min((Math.min(vw(), 760) - 60) / Math.min(n, vw() < 520 ? 3 : 5) - 12, vh() * .2), 72, 140);
-      const leave = async () => {
-        const yes = await ask('Leave this jar?', 'You’ll lose the remaining picks. Anything you already took stays yours.', 'Leave jar', 'Keep choosing');
-        if (yes && app.run === run && run.s.phase === 'jar') { run.skip(); close(); }
+// Omens and purchased scrolls or boxes use the same picker. Cards stay hidden until opened.
+export function openJar(app) {
+  const run = app.run, G = run.game, noun = G.id === 'slap' ? 'scroll' : 'box';
+  sfx('jar');
+  return overlay('jarov', close => {
+    const box = h('div.sheet.big.jarbox');
+    const leave = async () => {
+      const yes = await ask('Leave this ' + noun + '?', 'You’ll lose the remaining picks. Anything you already took stays yours.', 'Leave ' + noun, 'Keep choosing');
+      if (yes && app.run === run && run.s.phase === 'jar') { run.skip(); close(); }
+    };
+    const take = async (i, c, def) => {
+      let t = [];
+      if (def?.targets && !def.table) {
+        t = await pickCards(run, def, ids => def.inscribe
+          ? ids.length === 1 && run.s.cards.some(k => k.id === ids[0] && !k.mark)
+          : run.check(c.kind, c.id, ids));
+        if (!t || app.run !== run) return;
+      }
+      const r = fullRow(run, c) ? await tradePicker(run, c, i) : run.take(i, t);
+      if (!r) return;
+      if (!r.ok) {
+        sfx('no');
+        toast(r.why === 'room' && !def?.targets && c.kind !== 'spell' && c.kind !== 'curse'
+          ? 'No room for that. Sell something first.' : cant(c.id, r.why));
+        return;
+      }
+      app.saveRun(true); sfx('power');
+      if (c.kind === 'mark') toast(`${cardName(run.chosen(t)[0])} now has {${c.name}}`, badge(c.id, 36));
+      else if (c.card) toast(`{${cardName(c.card)}} joins your deck`, picture('face', c.card, 36));
+      else showDid(run, (r.did || []).filter(d => !['jokerNew', 'item'].includes(d.type) || c.kind === 'spell' || c.kind === 'curse'));
+      draw(false);
+    };
+    const draw = first => {
+      const j = run.jar();
+      if (!j || run.s.phase !== 'jar') { close(); return; }
+      const kind = G.jars[j.id].holds, n = j.cards.length;
+      const w = clamp(Math.min((Math.min(vw(), 760) - 64) / Math.min(n, vw() < 520 ? 3 : 5) - 10, vh() * .22), 72, 140);
+      const choice = (c, i) => {
+        const name = c.card ? cardName(c.card) : c.name;
+        const def = c.kind === 'mark' ? { ...MARKS[c.id], id: c.id, inscribe: true, targets: { min: 1, max: 1 } }
+          : c.id ? { god: G.gods, spell: G.spells, curse: G.curses, joker: G.jokers }[c.kind]?.[c.id] : null;
+        const text = c.card ? cardText(G, c.card) : c.text;
+        const pic = h('div.gp', { style: { height: w * 1.4 + 'px' }, 'aria-label': 'Inspect ' + name },
+          goodPicture(G, c, w), c.finish ? h('i.fin.' + c.finish) : null);
+        const el = h('div.jc' + (c.taken ? '.taken' : ''), { style: { width: w + 'px' } }, pic);
+        if (!c.taken) {
+          const swap = fullRow(run, c), label = swap ? 'Swap' : c.kind === 'mark' ? 'Apply' : c.card ? 'Add' : 'Take';
+          tap(pic, () => {
+            sfx('click');
+            detail({ game: G, run, kind: c.kind, id: c.id, card: c.card, finish: c.finish,
+              actions: [{ label: swap ? 'Compare and swap' : label, cls: 'gold', fn: () => take(i, c, def) }] });
+          });
+          el.append(h('b.jn', name), c.card?.mark ? h('b.markname', MARKS[c.card.mark].name) : '',
+            h('p.jt', rich(text)), btn(label, () => take(i, c, def), 'gold small'));
+        } else el.append(h('b.jn', 'Taken'));
+        if (first && !set.calm) el.animate([{ transform: 'translateY(30px) scale(.7)', opacity: 0 }, { transform: 'none', opacity: 1 }],
+          { duration: 240, delay: i * 55, easing: 'cubic-bezier(.2,1.3,.4,1)', fill: 'backwards' });
+        return el;
       };
-      box.replaceChildren(sheetHeading(j.name, leave), h('p.sub', j.picks > 1 ? `Take ${j.picks}.` : 'Take one.'), h('div.jarcards', j.cards.map((c, i) => { const name = c.name || (c.card ? cardName(c.card) : run.name(c.kind, c.id)), def = c.id ? { god: G.gods, spell: G.spells, curse: G.curses, joker: G.jokers }[c.kind]?.[c.id] : null, text = c.text || (c.id ? run.text(c.kind, c.id) : c.card ? cardText(G, c.card) : ''); const el = h('div.jc' + (c.taken ? '.taken' : ''), { style: { width: w + 'px' } }, h('div.gp', { style: { height: w * 1.4 + 'px' } }, goodPicture(G, c, w), c.finish ? h('i.fin.' + c.finish) : null)); if (!c.taken) { tap(el.firstChild, () => { sfx('click'); detail({ game: G, run, kind: c.kind, id: c.id, card: c.card, finish: c.finish, actions: [{ label: fullRow(run,c) ? 'Compare and swap' : 'Take it', cls: 'gold', fn: () => take(i, c, def) }] }); }); el.append(h('b.jn', name), h('p.jt', rich(text)), btn(fullRow(run,c) ? 'Swap' : 'Take', () => take(i, c, def), 'gold small')); } if (first) el.animate([{ transform: 'translateY(60px) scale(.4)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, delay: i * 70, easing: 'cubic-bezier(.2,1.3,.4,1)', fill: 'backwards' }); return el; })), h('div.acts', btn(j.cards.some(c => c.taken) ? 'Leave the rest' : 'Take nothing', () => { run.skip(); sfx('click'); close(); }, 'quiet'))); };
-      const take = async (i, c, def) => { let t = []; if (def?.targets && !def.table) { t = await pickCards(run, def, tt => run.check ? run.check(c.kind, c.id, tt) : true); if (!t) return; } const r = fullRow(run,c) ? await tradePicker(run, c, i) : run.take(i, t); if (!r) return; if (r.ok) app.saveRun(true); if (!r.ok) { sfx('no'); toast(r.why === 'room' && !def?.targets && c.kind !== 'spell' && c.kind !== 'curse' ? 'No room for that. Sell something first.' : cant(c.id, r.why)); return; } sfx('power'); showDid(run, (r.did || []).filter(d => !['jokerNew', 'item'].includes(d.type) || c.kind === 'spell' || c.kind === 'curse')); draw(false); }; draw(true); return box; }, { stay: true });
+      const note = kind === 'mark' ? 'Choose a mark, then a card to put it on.'
+        : kind === 'card' ? 'Add your picks to the deck for the next deal.' : 'Tap a picture for details.';
+      box.replaceChildren(sheetHeading(j.name, leave), h('p.sub', h('b', j.picks + (j.picks === 1 ? ' pick left. ' : ' picks left. ')), note),
+        h('div.jarcards', j.cards.map(choice)),
+        h('div.acts', btn(j.cards.some(c => c.taken) ? 'Leave the rest' : 'Take nothing', () => { run.skip(); sfx('click'); close(); }, 'quiet')));
+    };
+    draw(true);
+    return box;
+  }, { stay: true });
 }
 
 function weighing(w) { const c = canvas(w * DPR, w * .86 * DPR), x = c.getContext('2d'); x.scale(w * DPR / 100, w * DPR / 100); const a = new Brush(x, 1.5); a.at(50, 46, .84, 0, b => P.scales(b, { l: q => P.heartjar(q), r: q => P.feather(q) })); c.style.width = w + 'px'; c.style.height = w * .86 + 'px'; return c; }

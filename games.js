@@ -31,7 +31,7 @@ window.GAMES = [
   {
     title: "Lie, Cheat and Slap",
     folder: "liecheatslap",
-    version: "Build 1.3.0",
+    version: "Build 1.4.0",
     updated: "December 2026",
     kind: "Two card roguelites in one",
     blurb: "You are dead, and the only way past the western horizon is through eight gates of card players. In Slap you play Egyptian Ratscrew: everybody feeds one pile, and the first hand down on a double, a sandwich or a run takes it. In Lie you play Bullshit: cards go down face down, somebody says what they are, and you decide whether to believe it. Meet the bet, get paid, buy jokers that bend the rules, and sit down at the next table.",

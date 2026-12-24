@@ -34,7 +34,7 @@ test('resuming a Lie table counts the opening deck once across shared hands, the
   assert.deepEqual(restored.plain.map(c => c.id).sort(), cards.map(c => c.id).sort());
 });
 
-test('trimming below 42 replaces a scheduled Forty-Two with a suitable final keeper', () => {
+test('a destruction spell that leaves fewer than 42 cards replaces a scheduled Forty-Two with a suitable final keeper', () => {
   const r = run({ game: 'lie' });
   r.s.gate = 8;
   r.s.round = 1;
@@ -42,7 +42,8 @@ test('trimming below 42 replaces a scheduled Forty-Two with a suitable final kee
   r.s.keepers[8] = 'fortytwo';
   r.openShop();
   assert.equal(r.keeperAt(8), 'fortytwo');
-  assert.ok(r.trim(r.s.cards[0].id).ok);
+  r.cheat({ spell: 's_forgetting' });
+  assert.ok(r.useItem(0, [r.s.cards[0].id]).ok);
   r.leave();
   const boss = r.offer().gatekeeper;
   assert.notEqual(boss, 'fortytwo');

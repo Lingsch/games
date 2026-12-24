@@ -282,7 +282,7 @@ run.text(kind, id, i)   // the words. With i, for a joker you own, the current v
 run.name(kind, id)
 ```
 
-kinds for `text` and `name`: joker god spell curse amulet omen jar combo deck heart gatekeeper material cartouche finish rival. `GAME.text(kind, id)` works without a run.
+kinds for `text` and `name`: joker god spell curse amulet omen jar mark combo deck heart gatekeeper material cartouche finish rival. `GAME.text(kind, id)` works without a run.
 
 `run.s.phase` is `'offer'`, `'table'`, `'shop'`, `'jar'`, `'won'` or `'lost'`.
 
@@ -294,14 +294,15 @@ kinds for `text` and `name`: joker god spell curse amulet omen jar combo deck he
 
 ### Shop
 
-`run.shop()` returns (every good also has `can`: affordable and unsold):
+The two Papyrus Scrolls or Farm Boxes keep the internal key `jars`. Each game defines a category, price, size, pick count and title per product. A mark selection needs one unmarked target for each pick. The `can` flag on each offer reflects affordability, available targets and sold state.
+
+The following object is returned by `run.shop()`.
 
 ```js
 {
   reroll: 5, canReroll: true,
-  cards: [{ key, kind:'card', card, price, sold:false, can }], // two marked and one plain, independent of rerolls
-  goods: [{ key, kind:'joker'|'god'|'spell'|'card'|'combo', id, card, finish, price, sold:false, can, gift, name, text }],   // gift: from an omen
-  won:   [{ key, kind:'card', card, price, sold:false, can, free }],   // cards you took from rivals this round. free: the Thief deck's free one
+  goods: [{ key, kind:'joker'|'god'|'spell'|'combo', id, card, finish, price, sold:false, can, gift, name, text }],   // gift: from an omen
+  won:   [{ key, kind:'card', card, price, sold:false, can, free }],   // Slap Thief only. Choose one captured card for free.
   jars:  [{ key, kind:'jar', id, price, sold:false, can, name, text }],
   amulet: { key, kind:'amulet', id, price, sold:false, can, name, text } | null     // one a gate
 }
@@ -311,15 +312,13 @@ kinds for `text` and `name`: joker god spell curse amulet omen jar combo deck he
 |---|---|
 | `run.buy(key)` | buys it. A jar opens at once: phase 'jar' |
 | `run.sell('joker'\|'item', i)` | sells it for `run.worth(kind, i)`. Any time except jokers at the table |
-| `run.reroll()` | new goods |
+| `run.reroll()` | Replace the main row only. The two sealed offers, gate amulet and unclaimed gifts remain. |
 | `run.jar()` | the open jar: `{ id, name, picks, size, cards:[{ kind, id, card, finish, name, text, taken }] }`. `picks` counts down |
 | `run.take(i, targets)` / `run.skip()` | take one from the jar / close it. Gods, spells and curses work at once, table spells go to your items |
 | `run.check(kind, id, targets)` | could this god, spell or curse be used on these cards? For jars |
 | `run.canUse(i, targets)` / `run.useItem(i, targets)` | the same for item i. `targets` is a list of card ids from `run.s.cards`, how many is in the definition's `targets: { min, max }`. God cards also work in the middle of a round |
-| `run.scribe()` | Returns `{price, ids, used}` while shopping with either dealing setting. The three choices are stable for the gate. |
-| `run.inscribe(id, targets)` | Give one or two distinct unmarked cards this mark, once per gate. |
-| `run.removal()` | Returns `{price, used, enough}` at the market. Price rises by 1 per paid removal, from 2 to 10 before discounts. |
-| `run.trim(id)` | Pay to remove a playing card by deck ID. Once per market, leaving at least 14 cards. |
+| `run.take(i, [id])` | For a mark choice, apply it to exactly one unmarked card by ID. A playing card choice adds that card to the deck. |
+| `run.canCut(n)` | Check whether a destruction effect leaves at least 14 cards. The market offers no paid removal service. |
 | `run.tradeQuote(key, i)` | Check a full-row exchange without changing the run. Positive net costs gold. Negative net earns gold. Use a shop good key or jar index. |
 | `run.trade(key, i)` | Sell joker i, buy or take the offer and put it at i. Sale and purchase effects apply. |
 | `run.move(from, to)` | reorders jokers |

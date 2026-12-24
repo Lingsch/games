@@ -25,7 +25,8 @@ function sequence(cards, mini = false) {
 }
 
 function shared(g) {
-  const slap = g === 'slap';
+  const slap = g === 'slap', theme = slap ? 'Papyrus Scrolls' : 'Farm Boxes';
+  const container = slap ? 'scroll' : 'box', marks = slap ? 'Glyphs' : 'Emoji';
   return [
     { id: 'vocab', title: 'Reading a card', terms: 'suits rank number face pip jack queen king ace spades clubs hearts diamonds red black',
       paragraphs: ['The {rank} is the letter or number in the corner. The {suit} is the symbol next to it. Hearts and diamonds are red. Clubs and spades are black. Four-color suits in Settings change their appearance only.',
@@ -46,9 +47,11 @@ function shared(g) {
       paragraphs: ['{Chips} are the starting points. {Mult} is the number you multiply them by. For example, 30 chips with 4 mult earns 120 points.',
         'With 4 mult, a {+2 mult} bonus brings it to 6. A {×2 mult} bonus doubles it to 8. If both apply in that order, you get 12 mult.',
         'Open {' + (slap ? 'Combos' : 'Moves') + '} to see the current levels in this run. Using one repeatedly raises its level. A matching god card raises it immediately.'] },
-    { id: 'market', section: 'run', title: 'What to buy at the market', terms: 'joker swap trade sell order gold interest reroll slots jar spell god card amulet curse consumable deck buy remove cut trim mark shared',
-      paragraphs: ['Tap something to see what it does before buying it. Gold carries forward and earns interest. A reroll changes the main row. The playing cards stay on offer until you leave.',
-        'Choose {Buy cards} to see two marked cards and one plain card. Use {Mark cards} to put a bonus on cards you own. Use {Remove card} once per market to take a card out of your deck for this run. Removal starts at 2 gold and rises by 1 each time, up to 10 before discounts. You must leave at least 14 cards.',
+    { id: 'market', section: 'run', title: 'What to buy at the market', terms: 'joker swap trade sell order gold interest reroll slots scroll box packs jar spell god card amulet curse consumable deck buy remove cut trim mark shared',
+      paragraphs: ['The first row starts with two offers. Tap a picture to see what it does. Reroll replaces only that row. The amulet stays for the gate. Gold carries forward and earns interest.',
+        `Below the offers are two {${theme}}. Check the category and pick count, then pay to see what’s inside. A {Pick 1 of 3} offer lets you keep just one choice. Leaving gives up the remaining picks. You don’t get the gold back.`,
+        `Open a {Playing cards} ${container} to add a card, or a {${marks}} ${container} to mark one you already have. The first two regular wins of Gate 1 introduce them in that order.`,
+        'To remove cards, look for the {Spell for Being Forgotten}. It destroys up to two cards you choose. The {Curse of the Hungry Grave} destroys five at random and pays 20 gold. These effects need to leave 14 cards.' + (slap ? ' {Grave Digger} destroys your lowest card after each round while you have more than 14.' : ''),
         'Jokers count from left to right. Drag them to change the order. When the row is full, tap {Swap} to compare the new joker with yours. Check the price after trade credit before confirming.'],
       goods: [
         ['joker', 'Jokers', 'Stay in your row. Most work automatically. Tap an active joker at the table to use its power.'],
@@ -56,13 +59,13 @@ function shared(g) {
         ['spell', 'Spells', 'Use once to change cards or bend a table rule. Read the card to see when to play it.'],
         ['curse', 'Curses', 'A powerful effect with a cost. Check what you give up first.'],
         ['amulet', 'Amulets', 'Give a benefit for the rest of the run.'],
-        ['jar', 'Jars', 'Choose from the cards inside. The jar tells you how many picks you have.'],
+        ['jar', theme, 'The symbol and label tell you what’s inside. A gold border marks a larger selection.'],
       ] },
     { id: 'marks', section: 'run', title: slap ? 'All 16 hieroglyphs' : 'All 16 emoji marks',
       terms: 'mark cards scribe card bonuses material cartouche seal glass ' + Object.values(markSet(g)).map(m => m.name + ' ' + m.icon + ' ' + m.text).join(' '),
       paragraphs: ['Each playing card can have one {mark}, one material and one cartouche. Tap the card in your deck to read its bonuses. A mark stays on that card for the run.',
         'Standard starts with plain cards. Everyone shares one deck by default, so any player can be dealt a marked card. In Classic there is no market.',
-        'At any market, choose {Buy cards} for cards that already have a bonus. Once per gate, choose {Mark cards} and put the same symbol on up to two unmarked cards for 2 gold total. Check {Deck} to see all your marks.'] },
+        `At the market look for {${theme}}. {Playing cards} always offers at least two marked cards. {${marks}} lets you choose a bonus and apply it to an unmarked card. Each pick marks one card. Open {Deck} to see all your marks.`] },
   ];
 }
 
