@@ -45,6 +45,7 @@ scripts if they live elsewhere.
 | `p_held` (what the four ruins put into a town) | `buildh.py` | `packheld.py` | `art/props/held.bin` |
 | `p_hole` (the sixteen ways down, and what stands in their rooms) | `buildo.py` | `packhole.py` | `art/props/hole.bin` |
 | `p_realm`, `emb` (banners and shields with twelve signs) | `buildr.py` | `packrealm.py` | `art/props/realm.bin`, `js/realmsign.js` |
+| `p_music` (ten instruments, the bow, the beater and the hat of a band; Build 18.1) | `buildmu.py` | `packmu.py` | `art/props/music.bin`, held by `js/bandart.js` |
 | `g_tiles g_deep g_wall g_bake` (the ground and the floors underground) | `g_bake.py` | `gpack.py` | `art/ground/*` |
 | `people/` (the sixteen peoples) | see below | `export3.py`, `packwear.py` | `art/folk/*`, `js/folk.js` |
 
