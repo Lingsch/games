@@ -100,7 +100,7 @@ export const JOKERS = [
   J('practiced_liar', 'Seasoned Fibber', 'U', 6, 'Gains {+1 mult} for every lie that passes'),
   J('fishing_cat', 'Fishing Cat', 'U', 6, 'Gains {+8 chips} for every bait'),
   J('old_magistrate', 'Old Sheepdog', 'R', 8, 'Gains {x0.05 mult} for every catch'),
-  J('temple_dues', 'Harvest Offering', 'U', 6, 'Gains {x0.1 mult} every time a god card is used'),
+  J('temple_dues', 'Harvest Offering', 'U', 6, 'Gains {x0.1 mult} every time a Tractor Card is used'),
   J('candle_end', 'Barn Lantern', 'C', 5, '{+80 chips}, 4 fewer each time a play of yours passes. Burns out at nothing'),
   J('fresh_bread', 'Fresh Biscuits', 'C', 4, '{+12 mult}, 2 less every lap. Fresh again each round'),
   // --- chance
@@ -117,7 +117,7 @@ export const JOKERS = [
   J('short_memory', 'Copycat', 'C', 4, '{+60 chips} if you play the same number of cards as your previous play'),
   J('ox_cart', 'Hay Wagon', 'U', 6, 'On a Catch or Bait, every marked card scores {two more times}', { needsMark: true, minGate: 2 }),
   J('linen_bond', 'Electric Fence', 'U', 7, 'Once a round, a lie with a marked card {cannot be called}', { needsMark: true, minGate: 2 }),
-  J('milk_jar', 'Milk Can', 'U', 6, 'Sell another joker at the market for a {god card}. Once per visit, if you have room', { minGate: 2 }),
+  J('milk_jar', 'Milk Can', 'U', 6, 'Sell another joker at the market for a {Tractor Card}. Once per visit, if you have room', { minGate: 2 }),
   J('oil_wick', 'Hot Coals', 'C', 5, 'Heat gives {four times} its usual mult for {3 rounds}', { minGate: 2 }),
   J('brass_bell', 'Dinner Bell', 'U', 7, 'The next time a rival can call you this round, {one will}', { use: 1, minGate: 3 }),
   J('river_delta', 'Mixed Flock', 'U', 7, '{x2 mult} when you play at least two cards and all their suits differ', { minGate: 3 }),
@@ -135,19 +135,20 @@ export const JOKERS = [
   J('medjed', 'Moss, the Ghost Cat', 'L', 20, 'You cannot be called when a play leaves you holding {an even number} of cards'),
 ];
 
+// Tractor Cards raise moves. Keep the shared item IDs for existing decks and saves.
 export const GODS = [
-  { id: 'g_truth', combo: 'truth', name: 'The White Hen', line: 'One egg, right on time' },
-  { id: 'g_twin', combo: 'twin', name: 'The Twin Calves', line: 'Two sets of tracks in the dew' },
-  { id: 'g_whole', combo: 'whole', name: 'The Harvest Sow', line: 'Every piglet accounted for' },
-  { id: 'g_half', combo: 'half', name: 'The Pie Thief', line: 'Half a pie and an empty windowsill' },
-  { id: 'g_white', combo: 'white', name: 'The Snow Hare', line: 'One white lie in the frost' },
-  { id: 'g_bold', combo: 'bold', name: 'The Raging Ram', line: 'Two horns through a fence' },
-  { id: 'g_whopper', combo: 'whopper', name: 'The County Champ', line: 'A fish the size of a tractor' },
-  { id: 'g_catch', combo: 'catch', name: 'The Barn Owl', line: 'A mouse in every shadow' },
-  { id: 'g_bait', combo: 'bait', name: 'The Pond King', line: 'A worm worth biting' },
-  { id: 'g_web', combo: 'web', name: 'The Silk Spinner', line: 'Three flies in a row' },
-  { id: 'g_proof', combo: 'proof', name: 'The Bloodhound', line: 'Three prints in the mud' },
-  { id: 'g_lastword', combo: 'lastword', name: 'The Dawn Rooster', line: 'The last word before sunup' },
+  { id: 'g_truth', combo: 'truth', name: 'Straight Plow', line: 'One pass down the center.' },
+  { id: 'g_twin', combo: 'twin', name: 'Twin Wheels', line: 'Two tracks on each side.' },
+  { id: 'g_whole', combo: 'whole', name: 'Hay Baler', line: 'Every last stalk.' },
+  { id: 'g_half', combo: 'half', name: 'Half-Track', line: 'Wheels in front, tracks behind.' },
+  { id: 'g_white', combo: 'white', name: 'Snowplow', line: 'A little white lie covers the driveway.' },
+  { id: 'g_bold', combo: 'bold', name: 'Red Ram', line: 'That gate used to swing open.' },
+  { id: 'g_whopper', combo: 'whopper', name: 'Big Rig', line: 'They had to widen the barn door.' },
+  { id: 'g_catch', combo: 'catch', name: 'Bale Fork', line: 'Caught it before it rolled downhill.' },
+  { id: 'g_bait', combo: 'bait', name: 'Seeder', line: 'Give them something to peck at.' },
+  { id: 'g_web', combo: 'web', name: 'Hay Rake', line: 'One more pass and it all comes together.' },
+  { id: 'g_proof', combo: 'proof', name: 'Field Roller', line: 'You can see where it went.' },
+  { id: 'g_lastword', combo: 'lastword', name: 'Night Shift', line: 'The last lights in the field.' },
 ];
 
 // Each farm gate has a regular with a house rule.

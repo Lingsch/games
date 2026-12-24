@@ -27,6 +27,8 @@ function sequence(cards, mini, game) {
 
 function shared(g) {
   const slap = g === 'slap', theme = slap ? 'Papyrus Scrolls' : 'Farm Boxes';
+  const G = GAMES[g], levelCard = slap ? 'god card' : 'Tractor Card';
+  const legends = Object.values(G.jokers).filter(j => j.r === 'L');
   const container = slap ? 'scroll' : 'box', marks = slap ? 'Glyphs' : 'Emoji';
   return [
     { id: 'vocab', title: 'Reading a card', terms: 'suits rank number face pip jack queen king ace spades clubs hearts diamonds red black',
@@ -48,11 +50,26 @@ function shared(g) {
         'The {bet} is the number of points you need at this table. Losing a table ends your run. Winning earns gold to spend in the market. The next table starts at zero points.',
         'Skip a regular table to take the offered {omen} immediately. You give up that table’s payout and visit to the market. You must face the gatekeeper.',
         'Use {Save and leave} in the pause menu to finish later. On the gate and market screens, the X saves and takes you to the title. Classic is a single unsaved game.'] },
-    { id: 'points', section: 'run', title: 'Chips, mult and levels', terms: 'score points multiply god cards combo move scoring level up',
+    { id: 'points', section: 'run', title: 'Chips, mult and levels', terms: 'score points multiply combo move scoring level up ' + levelCard,
       paragraphs: ['{Chips} are the starting points. {Mult} is the number you multiply them by. For example, 30 chips with 4 mult earns 120 points.',
         'With 4 mult, a {+2 mult} bonus brings it to 6. A {×2 mult} bonus doubles it to 8. If both apply in that order, you get 12 mult.',
-        'Open {' + (slap ? 'Combos' : 'Moves') + '} to see the current levels in this run. Using one repeatedly raises its level. A matching god card raises it immediately.'] },
-    { id: 'market', section: 'run', title: 'What to buy at the market', terms: 'joker swap trade sell order gold interest reroll slots scroll box packs jar spell god card amulet curse consumable deck buy remove cut trim mark shared',
+        'Open {' + (slap ? 'Combos' : 'Moves') + '} to see the current levels in this run. Using one repeatedly raises its level. A matching ' + levelCard + ' raises it immediately.'] },
+    ...(!slap ? [{
+      id: 'tractors', section: 'run', title: 'Tractor Cards', terms: 'upgrades level moves ' + Object.values(G.gods).map(d => d.name).join(' '),
+      paragraphs: [
+        'Each {Tractor Card} levels up one move for the rest of the run. Open a Tractor Card {Farm Box} to apply your pick immediately. A card you buy from the market row goes into your items until you use it.',
+        'For example, {Straight Plow} raises Plain Truth. Every Plain Truth you play after that starts with more chips and mult. Open {Moves} to check your levels.',
+      ],
+      goods: Object.values(G.gods).map(d => ['god', d.name, G.text('god', d.id), d.id]),
+    }] : []),
+    { id: 'legends', section: 'run', title: 'Legendary jokers', terms: 'legendaries rarity rare ' + legends.map(j => j.name).join(' '),
+      paragraphs: [
+        'Look for {' + G.curses.c_soul.name + '} in a {Curses} ' + (slap ? 'Papyrus Scroll' : 'Farm Box') + '. The {' + G.omens.o_grave.name + '} omen also lets you open one. Rerolling the joker row will never turn up a Legendary.',
+        'Take the curse to trade your cheapest joker for a random {Legendary}. If you have no jokers, you still get one. A full row is fine. If your cheapest joker takes up no space, its replacement can fit there too.',
+      ],
+      goods: legends.map(j => ['joker', j.name, G.text('joker', j.id), j.id]),
+    },
+    { id: 'market', section: 'run', title: 'What to buy at the market', terms: 'joker swap trade sell order gold interest reroll slots scroll box packs jar spell amulet curse consumable deck buy remove cut trim mark shared ' + levelCard,
       paragraphs: ['The first row starts with two offers. Tap a picture to see what it does. Reroll replaces only that row. The amulet stays for the gate. Gold carries forward and earns interest.',
         `Below the offers are two {${theme}}. Check the category and pick count, then pay to see what’s inside. A {Pick 1 of 3} offer lets you keep just one choice. Leaving gives up the remaining picks. You don’t get the gold back.`,
         `Open a {Playing cards} ${container} to add a card, or a {${marks}} ${container} to mark one you already have. The first two regular wins of Gate 1 introduce them in that order.`,
@@ -60,7 +77,7 @@ function shared(g) {
         'Jokers count from left to right. Drag them to change the order. When the row is full, tap {Swap} to compare the new joker with yours. Check the price after trade credit before confirming.'],
       goods: [
         ['joker', 'Jokers', 'Stay in your row. Most work automatically. Tap an active joker at the table to use its power.'],
-        ['god', 'God cards', 'Use one to level up its ' + (slap ? 'combo.' : 'move.')],
+        ['god', slap ? 'God cards' : 'Tractor Cards', 'Use one to level up its ' + (slap ? 'combo.' : 'move.')],
         ['spell', 'Spells', 'Use once to change cards or bend a table rule. Read the card to see when to play it.'],
         ['curse', 'Curses', 'A powerful effect with a cost. Check what you give up first.'],
         ['amulet', 'Amulets', 'Give a benefit for the rest of the run.'],
@@ -140,9 +157,9 @@ function article(g, t) {
       g === 'slap' && t.id !== 'vocab' && cards.length > 1
         ? h('div.orderline', (t.id === 'turnover' || t.keeper === 'khepri') ? h('strong', i ? 'After' : 'Before') : null, 'Bottom → Top') : null,
       sequence(cards, false, g), h('figcaption', text))),
-    t.goods ? h('div.kinds', t.goods.map(([kind, name, desc]) => {
-      const id = Object.keys(G[kind + 's'])[0];
-      return h('div.kind', h('div', { style: { width: '47px' } }, goodPicture(G, {kind, id}, 47)), h('p', h('b', name + '. '), desc));
+    t.goods ? h('div.kinds', t.goods.map(([kind, name, desc, item]) => {
+      const id = item || Object.keys(G[kind + 's'])[0];
+      return h('div.kind', h('div', { style: { width: '47px' } }, goodPicture(G, {kind, id}, 47)), h('p', h('b', name + '. '), rich(desc)));
     })) : null,
     t.id === 'marks' ? h('div.marklist', Object.entries(markSet(g)).map(([id, m]) =>
       h('div.markrow', badge(id), h('div', h('h3', m.name), rich(m.text))))) : null,

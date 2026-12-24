@@ -105,7 +105,19 @@ export class Table extends BaseTable {
     this.arm();
   }
 
-  static load(obj) { return new Table(copy(obj)); }
+  static load(obj) {
+    const t = new Table(copy(obj)), s = t.s;
+    // Older versions could save a scheduled play from an emptied stack, even
+    // after that empty play had reached the pile. Never discard real cards.
+    const missing = (s.air && !s.air.card) || s.pile.some(e => !e.card);
+    if (missing && s.phase !== 'over') {
+      if (!s.air?.card) s.air = null;
+      s.pile = s.pile.filter(e => e.card);
+      s.early = false; s.back = null; s.prev = null;
+      if (!s.air && !s.settle) t.arm();
+    }
+    return t;
+  }
 
   // ---------------------------------------------------------------- effects in play
 
@@ -274,6 +286,8 @@ export class Table extends BaseTable {
   play(seat) {
     const s = this.s, p = s.seats[seat];
     s.due = null; s.wait = null;
+    // A loaded timer can predate a burn or theft that emptied this stack.
+    if (!p.stack.length) return this.arm();
     const card = p.stack.shift();
     s.back = { seat, turn: seat, last: s.last, challenge: copy(s.challenge) };
     this.fx.fire('play', { t: this, seat, card });
@@ -495,6 +509,13 @@ export class Table extends BaseTable {
     this.emit('slaps', { left: s.slapsLeft });
   }
 
+  // Reschedule only a pending play. During land() the new challenge has
+  // not been read yet. After a capture a play can be due on an empty pile.
+  checkTurn(p) {
+    const s = this.s;
+    if (s.wait && !s.air && !s.settle && s.phase !== 'over' && s.turn === p.seat && !p.stack.length) this.arm();
+  }
+
   // Cards go face down to the bottom of the pile
   burn(seat, n, why = 'effect') {
     const s = this.s, p = s.seats[seat], cards = p.stack.splice(0, Math.min(n, p.stack.length));
@@ -505,8 +526,7 @@ export class Table extends BaseTable {
     if (seat === 0) { s.burned += cards.length; s.stats.burned += cards.length; }
     this.fx.fire(seat === 0 ? 'burned' : 'rivalBurned', { t: this, seat, cards, why });
     if (seat === 0) for (const c of cards) if (c.seal === 'violet') this.makeItem('spell');
-    // Whoever was about to play may have nothing left to play
-    if (!s.air && !s.settle && s.phase !== 'over' && !p.stack.length && s.turn === seat && s.pile.length) this.arm();
+    this.checkTurn(p);
     return cards.length;
   }
 
@@ -764,7 +784,7 @@ export class Table extends BaseTable {
       got.push(card);
       this.emit('steal', { from: seat, card, ...(why ? { why } : null) });
     }
-    if (got.length && !p.stack.length && s.turn === seat && !s.air && !s.settle && s.pile.length) this.arm();
+    if (got.length) this.checkTurn(p);
     return got.length;
   }
 

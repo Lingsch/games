@@ -160,3 +160,10 @@ The game should work offline, including both modes, markets and local progress. 
 - Lie has its own farm decks, art, rivals, goals, equipment names, boards and backs. Only Slap uses the Egyptian theme and its four single-rank court decks.
 - Seat the player with at least two independent rivals in Bullshit. When the twins share one hand, add another rival. When the fifth hen leaves the Henhouse, offer a final play. Stallion gives that last play as soon as the first hen leaves.
 - Guide → Materials lists all eight materials in each game, with plain and upgraded examples, timing, and the spell that applies each one. Both the deck and the enlarged card link to the guide.
+
+## 24 December 2026, version 1.5.1
+
+- Keep both burn effects and their original prices. Change Ember Bowl and Burnt Offering to Rare.
+- Keep the five existing Legendary jokers for each game. Explain how to get them in the guide. A full row must still receive its Legendary when the sacrificed joker takes up no space.
+- Lie calls its move upgrades Tractor Cards and shows a different tractor for each move. Keep the existing item keys and leave Slap’s God Cards alone.
+- Before the player’s burn animation starts, save the run if it supports saves. Release the deck animation when leaving a table.

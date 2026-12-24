@@ -73,8 +73,8 @@ export const JOKERS = [
   J('linen_wrapping', 'Linen Wrapping', 'C', 4, 'Your first wrong slap each round {burns nothing}'),
   J('second_heart', 'Second Heart', 'U', 6, 'You can slap back in {one more time} each round'),
   J('reed_boat', 'Reed Boat', 'U', 5, 'When you would lose a round, come back with {10 cards} instead. Then it sinks'),
-  J('ember_bowl', 'Ember Bowl', 'C', 4, '{+3 mult} for every card you have burned this round'),
-  J('burnt_offering', 'Burnt Offering', 'U', 6, 'Gains {+5 chips} for every card you burn'),
+  J('ember_bowl', 'Ember Bowl', 'R', 4, '{+3 mult} for every card you have burned this round'),
+  J('burnt_offering', 'Burnt Offering', 'R', 6, 'Gains {+5 chips} for every card you burn'),
   // --- cards, yours and theirs
   J('pickpocket', 'Pickpocket', 'C', 5, 'When you win a pile by slapping, take {1 card} from the rival with the most'),
   J('face_thief', 'Face Thief', 'U', 7, 'At the start of a round, steal {a face card} from every rival'),

@@ -47,6 +47,7 @@ export const slapTopics = [
     id: 'mistakes', title: 'Wrong slaps and burned cards', terms: 'penalty late missed hint burn live dead face down out of cards strike comeback slap back in',
     paragraphs: [
       'Slap without a valid combo and you {burn} a card. It goes face down under the pile. The winner collects it. Only the unburned cards, called {live cards}, form combos and normally earn points. From Clay on, each wrong slap burns one more card than the last.',
+      'Two {Rare} jokers reward burns. {Ember Bowl} adds 3 mult per card burned this round. {Burnt Offering} gains 5 chips per card burned and keeps that bonus between rounds.',
       'Out of cards? Watch {Cards to get back in}. Slap a combo before that count runs out. Three wrong slaps with an empty stack cost you the round. Feather lets you make repeated comebacks. Devourer allows none.',
       'On Feather and Reed, turn on {Show combos I missed} in Settings to learn the patterns as you play.',
     ],

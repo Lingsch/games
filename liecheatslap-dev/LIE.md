@@ -20,7 +20,7 @@ The mirror that ties the two games together: in Slap you win outright by TAKING 
 
 ## Scoring
 
-Total = (base chips + card chips) x mult. These are "reads", they level up exactly like combos in Slap (by use, and with god cards).
+Total = (base chips + card chips) x mult. These are "reads", they level up exactly like combos in Slap (by use, and with Tractor Cards).
 
 Your own play, scored when it passes uncalled. Card chips are the real values of the cards you played.
 
@@ -79,6 +79,10 @@ Every rival carries a suspicion of you, 0 to 100, shown to the player in four st
 Each rival has one tell, shown on their portrait or in how they play. The tell shows when they lie with a reliability from about 60% (good liars) to 95% (bad ones), and shows by accident on the truth 5% to 25% of the time.
 
 Kinds: `pause` (takes longer than usual before playing), `rush` (plays quicker than usual), `eyes` (looks away), `touch` (touches face or crown), `tap` (drums fingers), `smile`, `talk` (adds words to the claim), `stiff` (goes completely still). Emit an event a moment before or with the play so the screen can act it out. `fakeTells` lets rivals show it on purpose while honest.
+
+## Tractor Cards
+
+Each move has its own Tractor Card. A Farm Box applies the upgrade when you choose a card. A purchase from the main market row stays in your item slots until used. The Windmill gives two levels per card. The shared engine still uses the original item IDs.
 
 ## Ribbons
 

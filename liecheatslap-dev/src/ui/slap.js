@@ -9,13 +9,26 @@ const FACES = { 1: 'Ace', 11: 'Jack', 12: 'Queen', 13: 'King' }, WORD = ['no', '
 
 export class SlapTable extends TableScreen {
   build() {
-    super.build(); const v = this.t.view(); this.pile = [];
+    super.build(); const v = this.t.view(); this.pile = []; this.savedBurns = v.burned;
     this.mine = new CardEl({ rank: 1, suit: 'S' }, 90, { up: false, back: this.back }); this.mine.el.classList.add('mine'); this.mineN = h('b.minecnt', num(v.seats[0].cards)); this.mineRing = h('i.dial'); this.mine.el.append(this.mineRing); this.under = [0, 1].map(() => h('i.under')); this.mine.el.prepend(...this.under); this.myTurn = h('div.myturn', 'Tap to play');
     this.dock = h('div.dock', this.bluffB = h('button.fake', { 'aria-label': 'Fake a slap', tap: () => this.bluff() }, icon('fake'), h('span', 'Fake'))); this.el.insertBefore(this.dock, this.layer);
     this.pileC = h('div.pilec'); this.first = h('div.first', h('span', 'First')); this.field.append(this.first, this.pileC); this.zone = h('div.zone', { 'aria-label': 'Slap the pile' }); this.layer.before(this.mine.el, this.mineN, this.myTurn); this.field.append(this.zone);
     this.zone.addEventListener('pointerdown', e => { if (e.button) return; e.preventDefault(); this.slap(e.timeStamp, e.clientX, e.clientY); });
     this.mine.el.addEventListener('pointerdown', e => { if (e.button) return; e.preventDefault(); this.flip(e.timeStamp); });
-    v.pile.forEach((p, i) => { const c = this.make(p.card, !p.dead && !p.dark); c.dead = p.dead; this.pile.push(c); }); this.hands = {};
+    v.pile.forEach((p, i) => { const c = this.make(p.card, !p.dead && !p.dark, p.dead); this.pile.push(c); }); this.hands = {};
+  }
+  pump() {
+    // The engine has finished the turn. Save before starting any burn effects.
+    if (this.t.s.burned !== this.savedBurns) {
+      this.savedBurns = this.t.s.burned;
+      this.app.saveRun(true);
+    }
+    super.pump();
+  }
+  destroy() {
+    // The player's stack owns a spring and an input listener outside this.cards.
+    this.mine.remove();
+    super.destroy();
   }
   restore(v) { super.restore(v); if (v.challenge) { this.ch = v.challenge; this.drawPlaque(); } this.turn = v.turn; if (v.phase === 'deal') this.on_turn({ seat: v.turn, wait: v.wait, ms: Math.max(v.due || 0, v.rules?.flipTime || this.t.s?.rules?.flipTime || 2600) }); }
   key(e) { if (this.paused || e.repeat) return; const k = e.key.toLowerCase(); if (k === ' ' || k === 's') { e.preventDefault(); this.slap(e.timeStamp); } else if (k === 'f' || k === 'enter' || k === 'd') { e.preventDefault(); this.flip(e.timeStamp); } else if (k === 'b') this.bluff(); else if (k === 'escape' || k === 'p') this.pause(); else if (k >= '1' && k <= '9') { const o = this.jk[+k - 1]; if (o?.j.active) this.useJoker(+k - 1); } }
@@ -25,15 +38,20 @@ export class SlapTable extends TableScreen {
     if (this.mine.w !== mw || full) { this.mine.w = mw; this.mine.el.style.width = mw + 'px'; this.mine.el.style.height = mw * 1.4 + 'px'; this.mine.el.style.marginLeft = -mw / 2 + 'px'; this.mine.el.style.marginTop = -mw * .7 + 'px'; this.mine.paint(); }
     this.mine.sp.jump(L.mx, L.my, 0, 1); this.mineN.style.left = L.mx + mw / 2 - 8 + 'px'; this.mineN.style.top = L.my - mw * .7 - 6 + 'px'; this.myTurn.style.left = L.mx + 'px'; this.myTurn.style.top = L.my + mw * .7 + 4 + 'px'; this.dock.style.top = L.dock.y + 'px'; this.dock.style.height = L.dock.h + 'px'; this.dock.style.left = (L.wide ? L.mx + mw * .5 + 26 : 10) + 'px';
     Object.assign(this.zone.style, { left: f.x + (L.wide ? 0 : 0) + 'px', top: f.y + 'px', width: f.w + 'px', height: f.h + 'px' }); this.el.style.setProperty('--coachb', this.H - (L.py - L.cw * .7) + 8 + 'px'); this.pileC.style.left = L.px + 'px'; this.pileC.style.top = L.py + L.cw * .7 + 13 * (L.k || 1) + 'px'; this.first.style.left = f.x + (L.wide ? 16 : 10) + 'px'; this.first.style.top = L.py + L.cw * .7 - 58 + 'px';
-    if (full) { const old = this.pile; this.pile = old.map(c => { const n = this.make(c.card, c.up); n.dead = c.dead; c.remove(); return n; }); } this.settle(true); this.showFirst(true); if (full) warmFaces(this.run.s.cards, L.cw);
+    if (full) { const old = this.pile; this.pile = old.map(c => { const n = this.make(c.card, c.up, c.dead); c.remove(); return n; }); } this.settle(true); this.showFirst(true); if (full) warmFaces(this.run.s.cards, L.cw);
   }
-  make(card, up) { const c = new CardEl(card, this.L?.cw || 130, { up, back: card.owner ? this.backOf(card.owner) : this.back, k: 420, d: 30 }); c.sp.rr = rand(-4.5, 4.5); c.sp.yy = rand(-4, 4); this.field.insertBefore(c.el, this.zone || null); this.cards.set(card.id, c); return c; }
+  make(card, up, dead = false) { const c = new CardEl(card, this.L?.cw || 130, { up, dead, back: card.owner ? this.backOf(card.owner) : this.back, k: 420, d: 30 }); c.sp.rr = rand(-4.5, 4.5); c.sp.yy = rand(-4, 4); this.field.insertBefore(c.el, this.zone || null); this.cards.set(card.id, c); return c; }
   backOf(seat) { const B = ['reeds', 'sun', 'cobra', 'waves', 'pyramids', 'ankh']; return B[(seat - 1) % 6]; }
   seatAt(s) { return s ? { x: this.rivals[s].cx, y: this.rivals[s].cy + this.L.ph * .2 } : { x: this.L.mx, y: this.L.my }; }
   slot(j) { const L = this.L, n = Math.min(this.pile.filter(c => !c.dead).length, 5), shift = (n - 1) * L.dx / 2, k = Math.min(j, 4); return { x: L.px + shift - k * L.dx, y: L.py }; }
   settle(jump) { // top card on the right, the ones before it peeking out to the left
     const live = this.pile.filter(c => !c.dead); let z = 1; for (const c of this.pile) { c.z(z++); } live.slice().reverse().forEach((c, j) => { const p = this.slot(j); c.sp.to(p.x, p.y + c.sp.yy, c.sp.rr, 1); if (jump) c.sp.jump(); c.el.style.display = j > 7 ? 'none' : ''; });
-    this.pile.filter(c => c.dead).forEach((c, i) => { const p = this.slot(Math.min(live.length, 4)); c.sp.to(p.x - this.L.dx * .3 + (i % 3) * 5, p.y + 12, c.sp.rr * 2 - 6, .96); if (jump) c.sp.jump(); });
+    const bottom = this.slot(Math.min(live.length, 4));
+    this.pile.filter(c => c.dead).forEach((c, i) => {
+      c.showBurn(i < 3);
+      c.sp.to(bottom.x - this.L.dx * .3 + (i % 3) * 5, bottom.y + 12, c.sp.rr * 2 - 6, .96);
+      if (jump || i >= 3) c.sp.jump();
+    });
   }
   showFirst(redo) { const f = this.pile.find(c => !c.dead), live = this.pile.filter(c => !c.dead).length, on = f && live > 5 && f.up; if (!on) { this.first.classList.remove('on'); this.firstId = null; return; } if (this.firstId !== f.card.id || redo) { this.firstId = f.card.id; this.first.querySelector('.pic')?.remove(); const c = new CardEl(f.card, 40); c.sp.gone(); this.first.append(c.in.firstChild); this.first.classList.add('on'); } }
   // --- what you do
@@ -46,7 +64,7 @@ export class SlapTable extends TableScreen {
   hand(seat, soft) { // a hand comes down on the pile
     const L = this.L, w = L.cw * 1.02, me = seat === 0, look = me ? null : LOOKS[this.rivals[seat].id], from = this.seatAt(seat), key = seat + '|' + w; let c = this.hands[key]; if (!c) c = this.hands[key] = handArt(Math.round(w * DPR), me ? '#a4552f' : look.hand || '#a4552f', me ? false : seat % 2 === 0); const el = h('div.hand', { style: { width: w + 'px', height: w * 1.1 + 'px' } }); const cv = document.createElement('canvas'); cv.width = c.width; cv.height = c.height; cv.getContext('2d').drawImage(c, 0, 0); el.append(cv);
     const top = this.slot(0), tx = me && this.at ? clamp(this.at.x, top.x - L.cw * .5, top.x + L.cw * .5) : top.x + rand(-10, 10), ty = me && this.at ? clamp(this.at.y, top.y - L.cw * .5, top.y + L.cw * .5) + 10 : top.y + rand(-10, 10), a = Math.atan2(ty - from.y, tx - from.x) * 180 / Math.PI + 90, T = (x, y, s) => `translate(${x - w / 2}px,${y - w * .55}px) rotate(${a}deg) scale(${s})`; this.layer.append(el);
-    const mx = tx + (from.x - tx) * .45, my = ty + (from.y - ty) * .45; el.animate([{ transform: T(mx, my, 1.5), opacity: .2 }, { transform: T(tx, ty, 1), opacity: 1, offset: soft ? .3 : .22, easing: 'ease-out' }, { transform: T(tx, ty, 1), opacity: 1, offset: .62 }, { transform: T(mx, my, 1.12), opacity: 0 }], { duration: soft ? 420 : 460, easing: 'cubic-bezier(.3,0,.2,1)' }).onfinish = () => el.remove(); return { x: tx, y: ty };
+    const mx = tx + (from.x - tx) * .45, my = ty + (from.y - ty) * .45; el.animate([{ transform: T(mx, my, 1.5), opacity: .2 }, { transform: T(tx, ty, 1), opacity: 1, offset: soft ? .3 : .22, easing: 'ease-out' }, { transform: T(tx, ty, 1), opacity: 1, offset: .62 }, { transform: T(mx, my, 1.12), opacity: 0 }], { duration: soft ? 420 : 460, easing: 'cubic-bezier(.3,0,.2,1)' }).onfinish = () => { cv.width = cv.height = 0; el.remove(); }; return { x: tx, y: ty };
   }
   top() { return this.pile[this.pile.length - 1]; }
   // --- what happens
@@ -74,12 +92,12 @@ export class SlapTable extends TableScreen {
   }
   async on_score(e) { if (e.seat !== 0) return; this.clearPlaque(); if (e.how !== 'slap') { this.shout('Challenge won', 'gold', 800); sfx('won'); } await this.count(e, id => this.cards.get(id)); }
   async on_win(e) {
-    this.clearPlaque(); const to = this.seatAt(e.seat), me = e.seat === 0, r = this.rivals[e.seat], P = this.pile; this.pile = []; this._pn = 0; this.pileC.textContent = ''; this.first.classList.remove('on'); this.firstId = null; this.had = null; sfx(me ? 'sweep' : 'lose'); const show = P.slice(-9); for (const c of P) if (!show.includes(c)) { this.cards.delete(c.card.id); c.remove(); } show.forEach((c, i) => { c.glow(null); c.el.style.display = ''; setTimeout(() => c.face(false, 100), 40 + i * 8); setTimeout(() => c.sp.toss(to.x, to.y, rand(-30, 30), me ? this.L.mw / this.L.cw : .4, 230, 30).then(() => { if (this.cards.get(c.card.id) === c) this.cards.delete(c.card.id); c.remove(); }), i * 12); }); await wait(me ? 250 : 270); if (me) { this.mine.sp.kick(3); this.mineN.textContent = num(e.stack); pop(this.mineN, 1.4); } else r?.count(e.stack); if (!me && r) r.nudge(8); this.saveSoon();
+    this.clearPlaque(); const to = this.seatAt(e.seat), me = e.seat === 0, r = this.rivals[e.seat], P = this.pile; this.pile = []; this._pn = 0; this.pileC.textContent = ''; this.first.classList.remove('on'); this.firstId = null; this.had = null; sfx(me ? 'sweep' : 'lose'); const show = P.filter(c => !c.dead || c.in.firstChild).slice(-9); for (const c of P) if (!show.includes(c)) { this.cards.delete(c.card.id); c.remove(); } show.forEach((c, i) => { c.glow(null); c.el.style.display = ''; setTimeout(() => c.face(false, 100), 40 + i * 8); setTimeout(() => c.sp.toss(to.x, to.y, rand(-30, 30), me ? this.L.mw / this.L.cw : .4, 230, 30).then(() => { if (this.cards.get(c.card.id) === c) this.cards.delete(c.card.id); c.remove(); }), i * 12); }); await wait(me ? 250 : 270); if (me) { this.mine.sp.kick(3); this.mineN.textContent = num(e.stack); pop(this.mineN, 1.4); } else r?.count(e.stack); if (!me && r) r.nudge(8); this.saveSoon();
   }
   saveSoon() { this.app.saveRun(); }
   async on_wrong(e) { const p = this.hand(e.seat, 1), r = this.rivals[e.seat]; sfx('wrong'); if (e.seat === 0) { buzz([12, 40, 24]); this.shake(6); this.flash('rgba(178,58,36,.34)', 260); this.label(WHY[e.why] || 'Wrong slap', p.x, p.y - this.L.cw * .3, 'bad', 1500); await wait(150); } else { r.set({ mouth: 'gape', brow: -1 }, 900); if (now() - (this.fooledAt || -1e9) > 700) this.label('{' + r.name + '} slapped wrong', this.L.px, this.L.py - this.L.cw * .86, 'jt', 1100); } }
   on_late(e) { this.hand(0, 1); sfx('late'); const s = (e.ms / 1000).toFixed(2); this.label(e.by ? `${this.nameOf(e.by)} was ${s} s quicker` : `Too late by ${s} s`, this.L.px, this.L.py + this.L.cw * .62, 'miss', 1200); }
-  async on_burn(e) { const from = this.seatAt(e.seat), r = this.rivals[e.seat]; e.cards.forEach((card, i) => { const c = this.make(card, false); c.dead = true; this.pile.unshift(c); c.sp.jump(from.x, from.y, 0, .5); }); this.settle(); if (r) r.count(e.left); else { this.mineN.textContent = num(e.left); pop(this.mineN, .7); } if (e.why !== 'toll') { this.label('Burned {' + (e.cards.length === 1 ? 'a card' : e.cards.length + ' cards') + '}', from.x, from.y + (e.seat ? this.L.ph * .5 : -this.L.mw), 'bad', 1000); this.fx.burst(from.x, from.y, { n: 8, c: ['#c94f2c', '#e3b04b'], v: 160 }); } sfx('burn'); }
+  async on_burn(e) { const from = this.seatAt(e.seat), r = this.rivals[e.seat]; e.cards.forEach((card, i) => { const c = this.make(card, false, true); this.pile.unshift(c); c.sp.jump(from.x, from.y, 0, .5); }); this.settle(); if (r) r.count(e.left); else { this.mineN.textContent = num(e.left); pop(this.mineN, .7); } if (e.why !== 'toll') { this.label('Burned {' + (e.cards.length === 1 ? 'a card' : e.cards.length + ' cards') + '}', from.x, from.y + (e.seat ? this.L.ph * .5 : -this.L.mw), 'bad', 1000); this.fx.burst(from.x, from.y, { n: 8, c: ['#c94f2c', '#e3b04b'], v: 160 }); } sfx('burn'); }
   on_bluff(e) { if (e.seat === 0) { this.hand(0, 1); sfx('fake'); const n = e.fooled?.length || 0; if (n) this.fooledAt = now(); this.label(n ? `Fooled {${n === 1 ? this.nameOf(e.fooled[0]) : WORD[n] || n}}` : 'Nobody fell for it', this.L.px, this.L.py + this.L.cw * .62, n ? 'gr' : 'miss', 1000); } else { const r = this.rivals[e.seat], p = this.hand(e.seat, 1); r?.nudge(14); sfx('fake'); r?.words('Fake', 700); } }
   on_slow(e) { this.el.style.setProperty('--slow', '1'); this.el.classList.add('slow'); sfx('slow'); clearTimeout(this.slowT); this.slowT = setTimeout(() => this.el.classList.remove('slow'), e.ms); }
   async on_rewind(e) { const c = this.cards.get(e.card.id), to = this.seatAt(e.seat); if (!c) return; this.pile = this.pile.filter(x => x !== c); c.face(false, 80); sfx('rewind'); this.had = null; await c.sp.toss(to.x, to.y, 0, .5, 220, 20); this.cards.delete(e.card.id); c.remove(); this.settle(); this.rivals[e.seat]?.count(this.rivals[e.seat].n + 1); }
@@ -102,7 +120,7 @@ export class SlapTable extends TableScreen {
   on_strike(e) { this.label(e.left + ' strikes left', this.L.px, this.L.py + this.L.cw * .62, 'bad', 1000); }
   on_dawn(e) { this.shout(e.left + ' cards till dawn', 'red', 1600, 'The table closes when the sun is up'); sfx('edge'); } on_lap() {} on_slaps(e) { this.slapsLeft = e.left; } on_piles(e) { if (e.left <= 3) this.label(e.left + (e.left === 1 ? ' pile left' : ' piles left'), this.W / 2, this.L.field.y + 60, 'bad', 1100); }
   on_speed(e) { this.label('Faster', this.W / 2, this.L.field.y + 60, 'bad', 1000); sfx('faster'); beat({ pace: e.pace }); }
-  async on_toll(e) { this.label('Everyone pays a card', this.W / 2, this.L.field.y + 60, 'bad', 1200); for (const p of e.cards) { const from = this.seatAt(p.seat), c = this.make(p.card, false); c.dead = true; this.pile.unshift(c); c.sp.jump(from.x, from.y, 0, .5); const r = this.rivals[p.seat]; if (r) r.count(Math.max(0, r.n - 1)); } this.settle(); sfx('burn'); this.mineN.textContent = num(this.t.view().seats[0].cards); }
+  async on_toll(e) { this.label('Everyone pays a card', this.W / 2, this.L.field.y + 60, 'bad', 1200); for (const p of e.cards) { const from = this.seatAt(p.seat), c = this.make(p.card, false, true); this.pile.unshift(c); c.sp.jump(from.x, from.y, 0, .5); const r = this.rivals[p.seat]; if (r) r.count(Math.max(0, r.n - 1)); } this.settle(); sfx('burn'); this.mineN.textContent = num(this.t.view().seats[0].cards); }
   async on_end(e) { this.over = true; this.clearPlaque(); this.myTurn.classList.remove('on'); music_end(e.won); const W = { bet: 'Bet met', sweep: 'Clean sweep', cards: 'Out of cards', race: 'Beaten to the bet', slaps: 'Out of slaps', piles: 'Out of piles', time: 'Out of time', dawn: 'Dawn' }; this.shout(W[e.why] || (e.won ? 'Won' : 'Lost'), e.won ? 'gold' : 'red', 1900, e.won ? (e.why === 'sweep' ? 'Every card at the table is yours' : num(e.score) + ' of ' + num(e.bet)) : 'The run ends here'); if (e.won) { this.fx.burst(this.W / 2, this.H * .45, { n: 90, c: ['#e3b04b', '#f7dc8c', '#3ba99c', '#c94f2c'], v: 640, up: 160 }); this.shake(12); } else { this.el.classList.add('lost'); for (const r of Object.values(this.rivals)) if (!r.out) r.set({ mouth: 'smile' }); } await wait(1700); if (!this.dead) this.app.settle(); }
   // --- every frame
   draw(v) {

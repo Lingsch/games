@@ -1,4 +1,4 @@
-// Each type has the same seal on the Nile and on the farm. The binding,
+// The upgrade seal takes the shape of a tractor on the farm. The binding,
 // paper and timber change with the market, and gold trim denotes larger lots.
 import { C, shade } from './kit.js';
 import { P } from './props.js';
@@ -30,6 +30,11 @@ function seal(a, kind, farm, large, ink) {
     a.p('M-5 7 Q-7 -6 0 -15 Q7 -6 5 7Z', C.lapis);
     a.p('M-11 6 Q0 3 11 6 V11 Q0 8 -11 11Z', C.gold);
     for (const [x, y] of [[0, -14], [-15, -3], [15, -3]]) a.o(x, y, 3, C.gold, .8);
+  } else if (kind === 'god' && farm) {
+    a.r(-11,-12,11,13,'#9edbe1',.85).r(-13,-14,15,3,C.red,.8,null,1);
+    a.r(8,-10,2,10,C.ink,.7).r(-14,-3,30,11,'#e34a2a',1,null,2);
+    a.l('2,0 13,0',1,C.goldhi);
+    for (const [x,y,r] of [[-8,6,8],[10,9,5]]) a.o(x,y,r,C.black,.9,C.white).o(x,y,r*.56,C.goldhi,0);
   } else if (kind === 'god') {
     a.at(0, 0, .39, 0, b => P.ankh(b, { c: C.goldhi }));
     glint(a, 12, -10, .55); glint(a, -12, 10, .42);

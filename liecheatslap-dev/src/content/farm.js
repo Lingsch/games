@@ -16,7 +16,7 @@ export const MATERIALS = farm(shared.MATERIALS, {
 
 export const CARTOUCHES = farm(shared.CARTOUCHES, {
   red: 'Red Ribbon', gold: 'Gold Ribbon', blue: 'Blue Ribbon', violet: 'Purple Ribbon',
-});
+}, { blue: 'Hold this when you win the round to get a {Tractor Card} for your most used move' });
 
 export const FINISHES = farm(shared.FINISHES, {
   gilded: 'Polished', painted: 'Barn Red', jeweled: 'Prizewinning', ka: 'Stowaway',
@@ -36,7 +36,11 @@ export const SPELLS = farm(shared.SPELLS, {
   s_south: 'Sweet Cherries', s_east: 'Diamondback', s_north: 'Dig a Ditch', s_west: 'Four-Leaf Clover',
   s_names: 'Harvest Moon', s_voices: 'Twin Sprouts', s_purse: 'Cash Crop', s_market: 'Market Day',
   s_company: 'Help Wanted', s_again: 'Second Helping', s_shine: 'Show Polish',
-}, conversions);
+}, {
+  ...conversions,
+  s_names: 'Gives you {2 Tractor Cards} if there is room',
+  s_again: 'Gives you a copy of {the last spell or Tractor Card} you used',
+});
 
 export const CURSES = farm(shared.CURSES, {
   c_thin: 'Hitchhiker', c_jewels: 'Best in Show', c_twin: 'Two-Headed Calf', c_oneface: 'Family Resemblance',
@@ -53,10 +57,14 @@ export const AMULETS = farm(shared.AMULETS, {
   scarab1: 'Wagon Wheel', scarab2: 'Tractor Tire', case1: 'Saddlebag', case2: 'Saddlebags',
   djed1: 'Auction Bell', djed2: 'Auction Block', knot1: 'Savings Tin', knot2: 'Strongbox',
   plume1: 'Fair Ticket', plume2: 'Golden Ticket', eye1: 'Weathercock', eye2: 'Windmill',
+}, {
+  case1: '{1 more} space for Tractor Cards, spells and curses',
+  eye1: 'Tractor Card boxes always include the card for {your most used move}',
+  eye2: 'Every Tractor Card raises its move {two levels}',
 });
 
 export const OMENS = farm(shared.OMENS, {
   o_guest: 'Stray at the Gate', o_prince: 'Prize Bull', o_gods: 'Morning Crow', o_scribe: 'Seed Delivery',
   o_stranger: 'New Neighbor', o_debt: 'Bounty', o_mirror: 'Double Harvest', o_school: 'One-Room School',
   o_shine: 'Show Day', o_door: 'Changing Shifts', o_wheel: 'Free Rides', o_grave: 'Black Cloud',
-});
+}, { o_gods: 'Open a {Tractor Card} Farm Box now' });

@@ -407,8 +407,6 @@ const pictures = {
   fine_print:'book', scarlet_ink:'ticketTag', reed_case:'belt', short_memory:'bunefer', ox_cart:'wagon', linen_bond:'bolt', milk_jar:'milk',
   oil_wick:'fire', brass_bell:'bell', river_delta:'tiaa', empty_net:'barn', gamblers_teeth:'hori', scroll_rack:'cup',
   mimic_ibis:'kenna', old_echo:'barn', maat:'kawit', set:'henut', anubis:'iti', apep:'swallower', medjed:'cat',
-  g_truth:'hen', g_twin:'holstein', g_whole:'pig', g_half:'raccoon', g_white:'rabbit', g_bold:'ram', g_whopper:'bull',
-  g_catch:'owl', g_bait:'frog', g_web:'spider', g_proof:'dog', g_lastword:'rooster',
   s_lapis:'berries', s_carnelian:'sauce', s_malachite:'pea', s_alabaster:'egg', s_basalt:'stone', s_gold:'honey', s_iron:'shoe', s_natron:'dandelion',
   s_rising:'sprout', s_sinking:'frost', s_becoming:'apple', s_forgetting:'shears', s_south:'cherry', s_east:'diamond', s_north:'shovel',
   s_west:'clover', s_names:'moon', s_voices:'sprout', s_purse:'coin', s_market:'stall', s_company:'hat', s_again:'eggs', s_shine:'ribbon',
@@ -451,13 +449,123 @@ function label(a,ink,o) {
   c.fillText(text,0,53,81);
   c.restore();
 }
-const pairs = new Set(['g_twin','c_twin','pair_of_oxen','s_voices','case2','s_alabaster','s_company']);
+// Tractor Cards use the same move IDs as the level rewards in older saves.
+// The axle line is shared so the implements and front wheels meet the field.
+const tractors = {
+  truth:    ['#62aa21','#fbd54c','#73b6d0', 1],
+  twin:     ['#b92f25','#f5e9c7','#fbbe75', 0],
+  whole:    ['#c44123','#ffde75','#85cdb9', 1],
+  half:     ['#e99a1b','#efe8c1','#9daccf', 0],
+  white:    ['#3176b9','#f1f2ed','#81b6ce',-1],
+  bold:     ['#ec281b','#ffe4ae','#f89a62',-1],
+  whopper:  ['#174f65','#ffac27','#e8a073', 0],
+  catch:    ['#f5b225','#cf5223','#85b7da',-1],
+  bait:     ['#168576','#ffd66a','#efb2a0', 1],
+  web:      ['#7c4480','#fff2bc','#77b9c3', 1],
+  proof:    ['#3666a6','#f7b34c','#add998', 1],
+  lastword: ['#f07d24','#ffe7ae','#25325c', 0],
+};
+function tire(a,hub) {
+  a.o(0,0,14.4,'#403e42',1.2);
+  for(let i=0;i<12;i++)a.at(0,0,1,i*30,b=>b.p('M-4 -12L-2 -16H3L5 -12',coal,.85));
+  a.o(0,0,11.7,'#26222a',.65).o(0,0,9.6,hub,.95).o(0,0,4.3,shade(hub,-.3),.65);
+  a.arc(0,0,7.4,195,295,.9,cream).o(0,0,1.8,steel,.48);
+  for(let i=0;i<5;i++)a.at(0,0,1,72*i,b=>b.o(0,-6,1,coal,0));
+}
+function implement(a,key,body) {
+  a.r(-47,8,27,4,coal,.95);
+  if(key==='truth') {
+    a.l('-46,10 -46,20',2.5);
+    a.p('M-55 9Q-44 10 -38 16Q-42 25 -61 24Q-52 19 -55 9Z',steel);
+    a.p('M-58 23Q-44 19 -41 15',null,1,cream);
+  } else if(key==='whole') {
+    a.p('M-62 5H-53V-7Q-33 -13 -34 9V16H-62Z',body);
+    a.r(-63,0,17,11,gold,.9,null,2).l('-58,0 -58,11',.9,dark);
+    a.at(-46,17,.45,0,wheel);
+  } else if(key==='bait') {
+    a.p('M-61 -3H-35L-42 10H-55Z',gold).r(-63,-7,28,5,body,.95,null,1);
+    for(let i=0;i<3;i++)a.at(-58+i*7,10,1,0,b=>b.l('2,0 -1,10',1.8).o(-1,10,3.3,steel,.7));
+  } else if(key==='web') {
+    a.l('-54,-8 -40,11',2.1);
+    for(let x=-57;x<=-41;x+=5)a.at(x,0,1,0,b=>b.p('M0 2L-2 18Q-3 23 -6 20',null,1.25));
+    a.r(-59,0,22,5,gold,.9);
+  } else if(key==='proof') {
+    a.r(-57,0,21,22,steel,1,null,3).r(-56,4,18,4,cream,0);
+    a.e(-55,11,7,11,coal,1).e(-55,11,4,7,gold,.8);
+    a.l('-55,11 -45,-3 -33,-3 -21,11',1.7);
+  }
+}
+function machine(a,key,body,hub,tool) {
+  const night=key==='lastword', big=key==='whopper';
+  if(tool===1)implement(a,key,body);
+  if(key==='twin')a.at(-25,5,1,0,b=>tire(b,hub));
+  if(key==='whole'||key==='web'||night)a.o(-19,-32,3.6,'#ff991e');
+  // Glass cab, steering wheel, roof and exhaust.
+  a.p('M-26 3L-24 -26H-3L5 1Z',night?'#ffcc61':'#92d6eb',1.4);
+  a.p('M-22 -23H-14L-22 -11ZM-12 -23H-8L-19 -6H-22Z','#ffffffa0',0);
+  a.l('-8,-25 -5,0',1.2).r(-29,-30,32,6,body,1.2,null,2).l('-25,-28 -2,-28',.75,cream);
+  a.l('-4,1 -8,-9',1.6).l('-11,-7 -5,-11',1.5);
+  for(const x of big?[9,17]:[13])a.at(x,0,1,0,b=>{
+    b.r(-2,-23,4,22,coal).r(-3,-20,6,11,steel,.85,null,1).l('0,-23 3,-25',1.8);
+  });
+  a.r(-28,2,58,11,coal,1,null,3);
+  a.p('M-32 4V-7L-25 -10H-7L1 -9H25Q31 -9 31 0V9H-31Z',body,1.35);
+  a.l('2,-6 24,-6',1,hub).r(2,1,12,5,coal,.65,null,1);
+  for(const x of [5,8,11])a.l(x+',2 '+x+',5',.6,steel);
+  a.r(26,-4,5,12,coal,.85,null,1).o(29,-4,3,'#fff6ae',.85);
+  a.p('M-32 -3 Q-13 -23 1 0 L-3 3 Q-14 -14 -30 3Z',body);
+  if(key==='half'){
+    a.p('M-32 22Q-45 20 -37 8L-23 -3Q-11 -10 -4 1L4 11Q8 22 -4 22Z',coal,1.5);
+    for(const x of [-31,-18,-5])a.at(x,13,.51,0,wheel);
+    for(let x=-32;x<1;x+=6)a.l(x+',20 '+(x+2)+',22',1.1,steel);
+  } else a.at(-16,5,1.02,0,b=>tire(b,hub));
+  if(key==='bold'||key==='white'){
+    a.l('20,10 43,15',4).l('20,10 43,15',2,steel);
+    a.p('M39 -4L52 -4Q45 13 60 21H40Q35 9 39 -4Z',key==='white'?red:body,1.15);
+    a.l('41,18 55,18',1.4,cream);
+  }
+  a.at(21,big?8:11,big ? .87 : .68,0,b=>tire(b,hub));
+  if(key==='catch'){
+    a.p('M-2 8L18 -16H39L39 -10H20L4 11Z',body).o(2,7,2.2,steel,.8);
+    a.l('39,-23 39,-5 58,-5',2.1);
+    a.r(40,-23,18,16,gold,1,null,2).l('46,-23 46,-8',.85,dark).l('54,-23 54,-8',.85,dark);
+  }
+  if(night){
+    a.p('M28 -3L70 -21V15Z M3 -26L68 -39V-13Z','#ffec984f',0);
+    for(const [x,y] of [[2,-26],[29,-3]])a.o(x,y,4,'#fff5b3',1).at(x,y,.7,0,b=>star(b,C.white));
+  }
+}
+function tractorCard(a,o,key){
+  const [body,hub,sky,tool]=tractors[key], night=key==='lastword', snow=key==='white';
+  const mirror=['web','twin','proof','bold','half'].includes(key);
+  a.r(-50,-65,100,135,sky,0);
+  a.at(0,0,1,0,b=>{
+    b.o(24,-35,14,night||snow?cream:'#ffe47b',0);
+    if(night) {
+      b.o(19,-39,12,sky,0);
+      for(const [x,y] of [[-30,-38],[-8,-49],[13,-19],[-40,-15],[5,-34]])b.at(x,y,.46,0,t=>star(t));
+    } else {
+      b.p('M-51 -37Q-43 -46 -34 -43Q-23 -54 -12 -43Q-3 -44 0 -37Z M11 -22Q15 -29 27 -27Q40 -34 50 -23Z','#fff9e4bf',0);
+      b.p('M-6 -32Q-2 -33 0 -30Q2 -34 6 -34M4 -42Q7 -43 9 -41Q10 -44 14 -44',null,.85);
+    }
+    b.p('M-50 6Q-22 -12 4 1Q31 -11 50 -8V32H-50Z',night?'#41457b':snow?'#c8e5ed':'#729345',.75);
+    b.p('M-50 8Q-4 -3 50 14V48H-50Z',night?'#282441':snow?'#f6faf6':'#e4ae51',.8);
+    for(let i=-3;i<=3;i++)b.p('M0 8L'+(i*23-6)+' 45H'+(i*23+6)+'Z',night?'#613e60':snow?'#abcddc':'#b55b29',0);
+    b.e(0,23,41,5,'#31192370',0);
+    const scale=tool ? .84 : 1.08;
+    b.at(tool*10,22-22*scale,scale,0,t=>machine(t,key,body,hub,tool));
+  },mirror);
+  label(a,'#1c4050',o);
+}
+
+const pairs = new Set(['c_twin','pair_of_oxen','s_voices','case2','s_alabaster','s_company']);
 const bosses = new Set(['maat','set','anubis','apep','medjed']);
 export function farmGood(a,kind,o) {
   const id=o.id || 'g_'+o.combo, seed=rng(id);
+  if(kind==='god')return tractorCard(a,o,o.combo || id.slice(2));
   const index=Math.floor(seed()*inks.length),ink=inks[index], bg=paper[index];
   const motif = pictures[id] || 'flower', draw=art[motif];
-  const cursed=kind==='curse', charm=kind==='amulet', fancy=kind==='god'||bosses.has(id), upgraded=charm&&id.endsWith('2');
+  const cursed=kind==='curse', charm=kind==='amulet', fancy=bosses.has(id), upgraded=charm&&id.endsWith('2');
   const cloth=kind==='spell', plain=kind==='joker'&&!fancy, pair=pairs.has(id);
   const night=['night_porter','old_echo','oil_wick','candle_end','s_names'].includes(id);
   const ground = cursed?'#341f3b':fancy?'#285879':charm?upgraded?'#905122':'#226762':night?'#2c325e':bg;
@@ -498,8 +606,8 @@ export function farmGood(a,kind,o) {
       if(id==='doorstop') a.at(-14,10,.5,-22,art.fence);
     }
   } else {
-    const mood = {mouth: id==='straight_face'?'flat':id==='g_bold'||cursed?'grim':seed()<.5?'smile':'flat',
-      brow: cursed||id==='g_bold'?1:0, look:seed()*1.1-.4 };
+    const mood = {mouth: id==='straight_face'?'flat':cursed?'grim':seed()<.5?'smile':'flat',
+      brow: cursed?1:0, look:seed()*1.1-.4 };
     const bust=b=>farmBust(b,motif,mood);
     if (pair) mirror(a,b=>b.at(19,1,.49,9,bust));
     else a.at(0,fancy?4:5,fancy ? .79 : .86,0,bust,seed()<.5);

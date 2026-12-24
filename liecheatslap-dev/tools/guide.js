@@ -27,6 +27,17 @@ await p.reload(); await p.waitForFunction(()=>document.body.classList.contains('
 await tap('.nav:has-text("Guide")'); await shot('guide');
 for (const [mode, name, spell] of [['Slap', 'Sky Iron', 'Spell of Sky Iron'], ['Lie', 'Horseshoe', 'Lucky Horseshoe']]) {
   await tap('.gmodes button:has-text("' + mode + '")');
+  await tap('.gtabs button:has-text("The run")');
+  await tap('[data-topic=legends]');
+  expect(await p.locator('.gtopic .kind').count()===5,'five legendary jokers');
+  expect((await p.locator('.gtopic').innerText()).includes(mode==='Slap'?'Curse of the Open Mouth':'Wolf at the Door'), 'legendary source');
+  await tap('.gback');
+  if(mode==='Lie') {
+    await tap('[data-topic=tractors]');
+    expect(await p.locator('.gtopic .kind').count()===12,'tractor card for each move');
+    expect(!/\bgods?\b/i.test(await p.locator('.gtopic').innerText()),'farm names');
+    await tap('.gback');
+  }
   await tap('.gtabs button:has-text("Materials")'); await shot(mode + '-materials');
   expect(await p.locator('.gtabs').evaluate(e=>e.scrollWidth<=e.clientWidth+1), 'tab widths');
   expect(await p.locator('[data-topic^="material-"]').count()===8,'eight materials');

@@ -121,7 +121,7 @@ export const JARS = [
 
 export function bundles(game) {
   const slap = game === 'slap', theme = slap ? 'Papyrus Scroll' : 'Farm Box';
-  const labels = { joker: 'Jokers', god: 'God cards', spell: 'Spells', card: 'Playing cards', mark: slap ? 'Glyphs' : 'Emoji', curse: 'Curses' };
+  const labels = { joker: 'Jokers', god: slap ? 'God cards' : 'Tractor Cards', spell: 'Spells', card: 'Playing cards', mark: slap ? 'Glyphs' : 'Emoji', curse: 'Curses' };
   const notes = {
     joker: 'Keep a joker or swap one from your row.',
     god: 'Raise a ' + (slap ? 'combo' : 'move') + ' right away.',

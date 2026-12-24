@@ -58,8 +58,13 @@ export const CURSE_LOGIC = {
     can: run => run.jokerSpace() > 0 || run.s.jokers.length > 0,
     run: run => {
       const cheap = [...run.s.jokers].sort((a, b) => run.game.jokers[a.id].price - run.game.jokers[b.id].price)[0];
+      // Pick the reward before charging for it. If the row is full and the
+      // sacrifice uses no slot, its replacement must use no slot either.
+      const gift = run.make('joker', null, { rarity: 'L' });
+      if (!gift) return;
       if (cheap) run.destroyJoker(cheap.key);
-      run.addJoker(null, { rarity: 'L' });
+      if (run.jokerSpace() <= 0) gift.finish = 'ka';
+      run.pushJoker(gift);
     },
   },
   c_guest: { can: run => run.jokerSpace() > 0, run: run => { run.addJoker(null, { rarity: 'R' }); run.pay(-Math.max(0, run.s.gold), 'curse'); } },

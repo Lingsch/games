@@ -176,7 +176,7 @@ export const JOKER_LOGIC = {
   milk_jar: { on: { sell: ({ run, kind }, me) => {
     const shop = run.s.shop;
     if (kind !== 'joker' || !shop || shop.milk?.includes(me.key) || !run.addItem('god')) return;
-    (shop.milk ||= []).push(me.key); me.say('God card');
+    (shop.milk ||= []).push(me.key); me.say('Tractor Card');
   } } },
   oil_wick: {
     init: () => ({ n: 3 }),

@@ -12,7 +12,7 @@ export const JOKER_GOALS = {
   gold_tooth:       { goal: 'Hold 40 gold at once', need: { best: 'gold', n: 40 } },
   one_voice:        { goal: 'Get away with 4 cards at once', need: { stat: 'fourPassed', n: 1 } },
   overloaded_donkey: { goal: 'Win a round holding 15 cards or more', need: { stat: 'heavyWins', n: 1 } },
-  temple_dues:      { goal: 'Use 10 god cards', need: { stat: 'godsUsed', n: 10 } },
+  temple_dues:      { goal: 'Use 10 Tractor Cards', need: { stat: 'godsUsed', n: 10 } },
   doorstop:         { goal: 'Lose a round to a rival who goes out', need: { stat: 'outlasted', n: 1 } },
   // rare
   balanced_heart:   { goal: 'Tell 100 truths that pass', need: { stat: 'truthsPassed', n: 100 } },

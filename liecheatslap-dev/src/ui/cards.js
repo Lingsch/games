@@ -5,11 +5,14 @@ import { canvas } from '../art/kit.js';
 
 export const DPR = Math.min(2.5, window.devicePixelRatio || 1);
 const bank = new Map(); let bytes = 0;
+// Leave room for the board and particles on phones. The last cache entry
+// must survive eviction so picture() can copy it onto the table.
+const maxBytes = matchMedia('(pointer:coarse)').matches ? 48 * 1024 * 1024 : 9e7;
 function master(kind, o, w) {
   const key = kind + '|' + w + '|' + (kind === 'face' ? [o.game || '', o.rank, o.suit, o.up || '', o.seal || '', o.mark || '', o.markFit || '', set.four ? 4 : 2] : [o.game || '', o.id || o.combo, o.r || '']).join(',');
   let c = bank.get(key); if (c) { bank.delete(key); bank.set(key, c); return c; }
   c = render(kind, kind === 'face' ? { ...o, four: set.four } : o, w); bank.set(key, c); bytes += c.width * c.height * 4;
-  while (bytes > 9e7 && bank.size > 30) { const [k, v] = bank.entries().next().value; bank.delete(k); bytes -= v.width * v.height * 4; v.width = 0; }
+  while (bytes > maxBytes && bank.size > 1) { const [k, v] = bank.entries().next().value; bank.delete(k); bytes -= v.width * v.height * 4; v.width = 0; }
   return c;
 }
 export function picture(kind, o, css, big = true) { // a fresh canvas showing that card, css pixels wide
@@ -32,12 +35,31 @@ export class CardEl {
   constructor(card, w, o = {}) {
     this.card = card; this.game = o.game; this.w = w; this.up = o.up ?? true; this.back = o.back || 'lotus';
     this.in = h('div.in'); this.el = h('div.card', { style: { width: w + 'px', height: w * 1.4 + 'px', marginLeft: -w / 2 + 'px', marginTop: -w * .7 + 'px' } }, h('div.sh'), this.in);
-    this.paint(); this.sp = new Spr(this.el, o);
+    this.dead = !!o.dead;
+    if (!this.dead) this.paint();
+    this.sp = new Spr(this.el, o);
   }
-  paint() { this.in.replaceChildren(this.up ? picture('face', { ...this.card, game: this.game, markFit: this.markFit }, this.w, false) : picture('back', { id: this.back }, this.w, false)); this.el.classList.toggle('isback', !this.up); }
+  releasePicture() {
+    const old = this.in.firstElementChild;
+    if (old?.tagName === 'CANVAS') old.width = old.height = 0;
+    this.in.replaceChildren();
+  }
+  paint() {
+    if (this.removed) return;
+    this.releasePicture();
+    this.in.append(this.up ? picture('face', { ...this.card, game: this.game, markFit: this.markFit }, this.w, false)
+      : picture('back', { id: this.back }, this.dead ? Math.min(this.w, 64) : this.w, false));
+    this.el.classList.toggle('isback', !this.up);
+  }
+  // All burns keep their place in the pile. Only exposed backs need pixels.
+  showBurn(visible) {
+    this.el.style.display = visible ? '' : 'none';
+    if (!visible && this.in.firstChild) this.releasePicture();
+    if (visible && !this.in.firstChild) this.paint();
+  }
   face(up, ms = 0) { if (this.up === up) return; this.up = up; if (!ms || set.calm) { this.paint(); return; } const a = [{ transform: 'scaleX(1)' }, { transform: 'scaleX(.04)' }], b = [a[1], a[0]], sh = this.el.firstChild; sh.animate(a, { duration: ms / 2, easing: 'ease-in' }).onfinish = () => sh.animate(b, { duration: ms / 2, easing: 'ease-out' }); this.in.animate(a, { duration: ms / 2, easing: 'ease-in' }).onfinish = () => { this.paint(); this.in.animate(b, { duration: ms / 2, easing: 'ease-out' }); }; }
   change(card) { this.card = card; this.paint(); }
   z(n) { this.el.style.zIndex = n; return this; }
   glow(c) { this.el.classList.toggle('glow', !!c); if (c) this.el.style.setProperty('--gl', c); return this; }
-  remove() { this.sp.gone(); this.el.remove(); }
+  remove() { this.removed = true; this.sp.gone(); this.releasePicture(); this.el.remove(); }
 }

@@ -31,7 +31,7 @@ window.GAMES = [
   {
     title: "Lie, Cheat and Slap",
     folder: "liecheatslap",
-    version: "Build 1.5.0",
+    version: "Build 1.5.1",
     updated: "December 2026",
     kind: "Two card roguelites in one",
     blurb: "Slap your way through the gates of ancient Egypt in Egyptian Ratscrew. Spot doubles, sandwiches and runs before your rivals do. Or take a seat at the county fair for Bullshit. Slip a bluff past the farm animals, call their lies and empty your hand. Each deck has eight difficulties to beat.",

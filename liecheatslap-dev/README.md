@@ -1,6 +1,16 @@
 # Lie, Cheat and Slap handoff
 
-24 December 2026, version 1.5.0. This revision supersedes the 1.4.0 handoff.
+24 December 2026, version 1.5.1. This revision supersedes the 1.5.0 handoff.
+
+## Burn fixes, rare jokers and Tractor Cards
+
+Slap releases the player's deck animation when the table closes. Only three overlapping burned backs keep pictures. Every card stays in the engine, including its place, owner and bonuses. A player burn saves the current run before animation. Classic and test tables retain their existing save rules.
+
+A burn during a landing now waits for the new challenge to resolve before deciding who plays next. A pending play is rescheduled if a burn or theft empties that seat's stack. Older saves with an empty play in flight or in the pile can resume.
+
+Ember Bowl and Burnt Offering are Rare. Their effects and prices are unchanged. Each game has five Legendary jokers. Look for Curse of the Open Mouth in a Curses scroll, or Wolf at the Door in a Curses box. If the cheapest joker takes no slot and the row is full, the replacement keeps that feature.
+
+Lie's 12 Tractor Cards raise its 12 moves. Slap uses God Cards. Internal IDs stay the same so cards, unlocks and saves carry over. In the guide, The run lists Tractor Cards and Legendary jokers.
 
 ## Farm tables, deck records and the materials guide
 
@@ -23,7 +33,7 @@ New runs share one deck by default. Slap lets you turn this off in setup or Cust
 | Amulet | One offer stays for the gate. Buying it takes it off sale for the rest of that gate. |
 | Thief in Slap | Keep one free card from the cards you won from rivals. |
 
-Every pair of regular markets offers an opportunity to get a god and a spell. One regular market sells a playing card selection, the other a choice of marks if your deck still has room. The order is cards then marks in the first gate. Later gates vary the order. Gatekeeper markets have two random categories. The basic card selection offers two different marked cards and a plain one. Each mark pick applies one symbol to a card you already have. To thin your deck find the Spell for Being Forgotten, the Curse of the Hungry Grave or Slap’s Grave Digger. Each must leave at least 14 cards.
+Every pair of regular markets offers a God Card or Tractor Card and a spell. One regular market sells a playing card selection, the other a choice of marks if your deck still has room. The order is cards then marks in the first gate. Later gates vary the order. Gatekeeper markets have two random categories. The basic card selection offers two different marked cards and a plain one. Each mark pick applies one symbol to a card you already have. To thin your deck find the Spell for Being Forgotten, the Curse of the Hungry Grave or Slap’s Grave Digger. Each must leave at least 14 cards.
 
 Open the site online and check Settings for Ready offline. On a phone launch from the installed home screen icon while connected once before going offline. The service worker stores the complete game even if icons or the optional sync helper fail. The one-file build from `node tools/build.mjs` runs without a server, uses local saves and has no remote dependencies. Run `node tools/build.mjs --site` for the installed version.
 
@@ -72,7 +82,7 @@ It needs Node 22 or newer. The browser checks use Google Chrome at `/usr/bin/goo
 
 You are dead, and eight gates of card players stand between you and the western horizon. Each gate has three tables: two gamblers, then a gatekeeper with a power of its own. Every table sets a bet. Reach it and you get paid and visit the market. Miss it and the run is over.
 
-The market sells jokers, god cards, spells, combos, sealed choices and amulets. Sealed choices can also bring new playing cards, marks and curses.
+The market sells jokers, spells, combos, sealed choices and amulets. Buy God Cards in Slap or Tractor Cards in Lie. Sealed choices can also bring new playing cards, marks and curses.
 
 Slap: everyone feeds one pile, and the first hand down on a double, a sandwich, a run or another combo takes it. You score the combo's chips plus every card in the pile, times the mult. Face cards start a challenge, and winning one scores the pile without a slap. A wrong slap burns your cards.
 
@@ -171,7 +181,7 @@ The engine in `src/core` knows nothing about the screen. Every frame the screen 
 
 | To change | Go to |
 |---|---|
-| A joker's name, text, price or rarity | `src/content/slap.js`, `src/content/lie.js`. Each game's god cards, gatekeepers, and own spells and amulets are worded there too |
+| A joker's name, text, price or rarity | `src/content/slap.js`, `src/content/lie.js`. God Cards and Tractor Cards, gatekeepers, and each game’s spells and amulets are worded there too |
 | Card bonuses, badges and sealed offers | `src/core/marks.js`, `src/art/marks.js`, `src/art/market.js`, `src/core/run.js`, `src/ui/market.js` |
 | What a joker does | `jokers.js` in `slap/` and `lie/`. How effects are built: `src/core/effects.js` |
 | Shared item effects and game-specific names | `src/content/shared.js`, `src/content/farm.js` and `src/content/lie.js` |
@@ -206,6 +216,7 @@ Build with `node tools/build.mjs --dev` before any browser check. `tools/TESTING
 | Every joker, gatekeeper and deck at a table | `G=slap SECS=600 node tools/play.mjs "" 390x700@1 shots/ev tools/every.js`, then `G=lie` | 0 with trouble |
 | Balance, Slap | `node tools/sim.mjs runs 1 standard average 200` | Compare with the results below |
 | Balance, Lie | `node tools/liesim.mjs hearts standard good 100` | Compare hearts on the same seeds |
+| Burns and recovery | `node tools/play.mjs "" 393x852@3 shots/burn tools/burn.js` | 25 burns, Rare tags, saved pile, Continue and the next deal |
 | Guide and menus | `node tools/play.mjs "" 390x760@1 shots/guide tools/guide.js` | Search, illustrations, nested exits, speed and saves |
 | Shared deck market | `G=slap node tools/play.mjs "" 390x760@1 shots/buy tools/card-market.js`, then Lie with Bigger text | Reroll, open, add, reload, cancel, mark, inspect marks and deal |
 | Marks and swaps | `G=lie node tools/play.mjs "" 375x548@2 shots/lie tools/marks.js`, then Slap at 844x390 | 16 guide rows, 2 successful trades, return to the table |
