@@ -1,5 +1,5 @@
 // Lie, Cheat and Slap, kept on the device so it plays without a connection. Online, the newest page always wins.
-const V = 'lcs-3017320a036c', FILES = ['./', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const V = 'lcs-c79c65360701', FILES = ['./', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => e.waitUntil((async () => { const c = await caches.open(V); await Promise.all(FILES.map(async f => { const r = await fetch(f, { cache: 'reload' }); if (!r.ok) throw new Error(f); await c.put(f, r); })); try { const r = await fetch('../sync.js', { cache: 'reload' }); if (r.ok) await c.put('../sync.js', r); } catch {} self.skipWaiting(); })()));
 self.addEventListener('activate', e => e.waitUntil((async () => { for (const k of await caches.keys()) if (k.startsWith('lcs-') && k !== V) await caches.delete(k); await self.clients.claim(); })()));
 self.addEventListener('fetch', e => {
