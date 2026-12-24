@@ -7,7 +7,7 @@ Rules of the design: DECISIONS.md. Rules of Lie: LIE.md. Engine interface: CONTR
 Write your own scripts and pictures in your own folder (given to you). Do not edit src, tools, test or dist. Do not run git. Do not message anybody but the one who sent you.
 
 ## Opening the game
-    cd /home/claude/games/liecheatslap-dev
+    cd liecheatslap-dev
     DIST=<path to the index.html you were given> node tools/play.mjs "<query>" <W>x<H>@<scale> <picture prefix> <script.js> 2>&1 | grep -v -i -E "proxy|google|allow|domain|README"
 
 `script.js` is the body of an async function with `p` (the Playwright page), `shot(name)` (saves `<prefix>-<name>.png`), `wait(ms)`, `w`, `h`, `process`. Anything you `console.log` in the page or script is printed. Page errors are printed as PAGE ERROR.

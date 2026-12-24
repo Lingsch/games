@@ -23,14 +23,16 @@ Still untested: a real phone, the sound by ear, save sync with Rod's own key, an
 This folder, `liecheatslap-dev` in https://github.com/Lingsch/games, is the whole source. The page players open is in `../liecheatslap`. It is built from here and never edited by hand.
 
 1. Get push access to the repo and clone it.
-2. Run the setup script. It installs what is missing, builds the game to `dist/index.html` and runs the 325 engine tests.
+2. Run the setup script, which takes about a minute. It installs what is missing, builds the game to `dist/index.html` and runs the 325 engine tests.
 3. Read `DECISIONS.md` first. Read `LIE.md` before changing Lie, and `CONTRACT.md` before touching the engine.
 
 ```
-git clone https://github.com/Lingsch/games /home/claude/games
-cd /home/claude/games/liecheatslap-dev
+git clone https://github.com/Lingsch/games
+cd games/liecheatslap-dev
 bash tools/setup.sh          # "bash tools/setup.sh webkit" adds Safari's engine for testing
 ```
+
+It needs Node 22 or newer. The browser checks use Google Chrome at `/usr/bin/google-chrome`, and publishing uses Python 3. Claude's workspace has all three.
 
 ## The game in short
 
@@ -118,16 +120,16 @@ The engine in `src/core` knows nothing about the screen. Every frame the screen 
 
 | To change | Go to |
 |---|---|
-| A joker's name, text, price or rarity | `src/content/slap.js`, `src/content/lie.js` |
+| A joker's name, text, price or rarity | `src/content/slap.js`, `src/content/lie.js`. Each game's god cards, gatekeepers, and own spells and amulets are worded there too |
 | What a joker does | `jokers.js` in `slap/` and `lie/`. How effects are built: `src/core/effects.js` |
-| Wording of spells, curses, amulets, omens, jars, rivals, tables and backs | `src/content/shared.js` |
-| What spells, curses, amulets and omens do | `src/core/items.js` |
+| Wording of what both games share: spells, curses, amulets, omens, jars, rivals, tables, backs | `src/content/shared.js` |
+| What spells, curses, amulets and omens do | `src/core/items.js`, then `spells.js` and `amulets.js` in both folders |
 | Decks | `slap/decks.js`. For Lie, names in `src/content/lie.js` and cards in `lie/decks.js` |
-| Difficulty levels | `levels.js` in `slap/` and `lie/` |
+| Difficulty levels | `levels.js` in both folders. Lie's wording is in `src/content/lie.js` |
 | The bet at each gate | `bets` in `game.js`, in `slap/` and `lie/` |
 | What scores, and how much | `slap/combos.js`, `lie/reads.js` |
 | Gatekeepers' powers, how rivals play | `gatekeepers.js` and `rivals.js` in both folders |
-| What unlocks what | `unlocks.js` in both folders |
+| What unlocks what | Jokers: `unlocks.js` in both folders. Decks: where the decks are. Tables and backs: `src/core/profile.js` |
 | Trials | `src/content/trials.js` |
 | Gates, market, prices, saving a run | `src/core/run.js` |
 | The table on screen | `src/ui/table.js` for both games, then `src/ui/slap.js` and `src/ui/lie.js` |
