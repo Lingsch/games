@@ -27,7 +27,7 @@ export class City extends Metro {
   // ---- borrowing
   maxLoan() { return this.built('bank').length ? Math.round((900 + this.S.pop * 2.6) / 100) * 100 : 0; } interest() { return Math.max(1, Math.round(this.S.loan * .013)); }
   borrow(q) { const S = this.S; if (!this.built('bank').length) return 'You need a bank first'; if (S.banks > S.t) return 'No bank lends anything now'; if (S.loan + q > this.maxLoan()) return 'The bank will not lend you more than that'; S.loan += q; S.m += q; return ''; }
-  repay(q) { const S = this.S; q = Math.min(q, S.loan); if (!q) return ''; if (S.m < q) return 'Not enough ' + this.A.money.toLowerCase(); S.loan -= q; S.m -= q; return ''; }
+  repay(q) { const S = this.S; q = Math.min(q, S.loan); if (!q) return ''; if (S.m < q) return 'Not enough ' + this.moneyN; S.loan -= q; S.m -= q; return ''; }
   // ---- current: what the power stations can give, and what the city takes
   grid() { const S = this.S; let s = 0, u = 0; for (const b of S.b) { if (b.done < 1) continue; const D = this.def(b); if (D.pw && b.w) s += D.pw * Math.min(1, b.w / D.wk) * (1 + (this.mod.pw || 0)) * (this.pwK?.(b, D) ?? 1); if (D.el && (!D.wk || b.w)) u += D.el; if (D.home && b.has?.power) u += (b.occ || 0) * (this.hdef(b).el || 0); } this.pwS = s; this.pwU = u; this.power = u ? Math.min(1, s / u) : 1; }
   // ---- cars. Everyone who has one drives to where the work is, along the streets, and all of them at the same hour

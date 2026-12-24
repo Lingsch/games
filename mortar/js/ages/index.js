@@ -1,7 +1,7 @@
 // The ages. What a page needs to talk about an age is always here: its names, places, costs and texts.
 // The heavy parts (rules, models, screens, jobs, music) are fetched when somebody plays or looks at that age, and the rest follow quietly in the background.
-import { CAVES } from './caves.js'; import { SUMER } from './sumer.js'; import { ROME } from './rome.js'; import { CONST } from './const.js'; import { CORD } from './cord.js'; import { ELIZ } from './eliz.js'; import { MILLS } from './mills.js'; import { VICT } from './vict.js'; import { D20 } from './d20.js'; import { D30 } from './d30.js'; import { D40 } from './d40.js'; import { D50 } from './d50.js'; import { D60 } from './d60.js';
-export const BUILT = { caves: CAVES, sumer: SUMER, rome: ROME, const: CONST, cordoba: CORD, eliz: ELIZ, mills: MILLS, vict: VICT, d20: D20, d30: D30, d40: D40, d50: D50, d60: D60 };
+import { CAVES } from './caves.js'; import { SUMER } from './sumer.js'; import { ROME } from './rome.js'; import { CONST } from './const.js'; import { CORD } from './cord.js'; import { ELIZ } from './eliz.js'; import { MILLS } from './mills.js'; import { VICT } from './vict.js'; import { D20 } from './d20.js'; import { D30 } from './d30.js'; import { D40 } from './d40.js'; import { D50 } from './d50.js'; import { D70 } from './d70.js'; import { D60 } from './d60.js';
+export const BUILT = { caves: CAVES, sumer: SUMER, rome: ROME, const: CONST, cordoba: CORD, eliz: ELIZ, mills: MILLS, vict: VICT, d20: D20, d30: D30, d40: D40, d50: D50, d60: D60, d70: D70 };
 // an age that is still being made can only be reached with ?dev in the address
 if (location.search.includes('dev')) Object.assign(BUILT, {});
 const PARTS = {
@@ -17,7 +17,8 @@ const PARTS = {
   d30: () => [import('./d30-art.js'), import('./d30-view.js'), import('./d30-ui.js'), import('./d30-jobs.js'), import('./d30-music.js'), import('./d30-game.js')],
   d40: () => [import('./d40-art.js'), import('./d40-view.js'), import('./d40-ui.js'), import('./d40-jobs.js'), import('./d40-music.js'), import('./d40-game.js')],
   d50: () => [import('./d50-art.js'), import('./d50-view.js'), import('./d50-ui.js'), import('./d50-jobs.js'), import('./d50-music.js'), import('./d50-game.js')],
-  d60: () => [import('./d60-art.js'), import('./d60-view.js'), import('./d60-ui.js'), import('./d60-jobs.js'), import('./d60-music.js'), import('./d60-game.js')]
+  d60: () => [import('./d60-art.js'), import('./d60-view.js'), import('./d60-ui.js'), import('./d60-jobs.js'), import('./d60-music.js'), import('./d60-game.js')],
+  d70: () => [import('./d70-art.js'), import('./d70-view.js'), import('./d70-ui.js'), import('./d70-jobs.js'), import('./d70-music.js'), import('./d70-game.js')]
 };
 export const ART = {}, UI = {}, JOB = {}, SONG = {};
 const wait = {};
