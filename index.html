@@ -173,7 +173,7 @@
     $("syncText").textContent = on
       ? "Saves on this device are stored in your GitHub account and follow you to your other devices. Nothing else to do."
       : "Turn it on and your saves follow you between phone and computer on their own. One-time setup per device.";
-    $("syncList").innerHTML = on ? games.map(function(g){ var i = S.info(g.folder); return "<li><span>"+esc(g.title)+"</span><span>"+(i.linked ? "synced "+ago(i.when) : "syncs when you next play")+"</span></li>"; }).join("") : "";
+    $("syncList").innerHTML = on ? games.map(function(g){ var i = S.info(g.sync || g.folder); return "<li><span>"+esc(g.title)+"</span><span>"+(i.linked ? "synced "+ago(i.when) : "syncs when you next play")+"</span></li>"; }).join("") : "";
     $("syncBtns").innerHTML = on
       ? '<button type="button" class="pri" id="bQr">Add another device</button><button type="button" id="bCopy">Copy key</button><button type="button" id="bOff">Turn off here</button>'
       : '<button type="button" class="pri" id="bOn">Turn on save sync</button>';

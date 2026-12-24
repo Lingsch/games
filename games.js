@@ -7,6 +7,28 @@ window.SITE = {
 
 window.GAMES = [
   {
+    title: "Last Flight Out 3D",
+    folder: "../San-Antonio-/lastflight",
+    sync: "lastflight3d",
+    version: "v1.0",
+    updated: "December 2026",
+    kind: "Zombie survival, story and free roam",
+    blurb: "Thursday of Fiesta week, and you're at work when it starts. Fourteen jobs, from a register at H‑E‑B to a barge on the River Walk, each with its own way out. Get home through the real San Antonio at full size, board up the house, choose who rides along, and be at the airfield for the last helicopter. Or stay, and hold the city.",
+    facts: ["14 jobs, one weekend", "37 by 37 miles, full size", "151 Fiesta medals"],
+    accent: "#58c792"
+  },
+  {
+    title: "Two-One-Oh",
+    folder: "../San-Antonio-/twooneoh",
+    sync: "twooneoh",
+    version: "v1.0",
+    updated: "December 2026",
+    kind: "City life and crime",
+    blurb: "Build a life in San Antonio, any life. Work real shifts, buy a house and furnish it, cook, marry, run a business or run for office. Or fall in with a crew, take a car, and find out how fast the police come. Twelve stories cross each other, and you can ignore every one of them and just drive.",
+    facts: ["84 jobs, 121 skills", "13 backgrounds, 12 stories", "The same full-size city"],
+    accent: "#f2b63c"
+  },
+  {
     title: "Lie, Cheat and Slap",
     folder: "liecheatslap",
     version: "Build 1.1.1",
