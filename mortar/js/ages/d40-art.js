@@ -267,8 +267,10 @@ export const LOOKS = {
 };
 // the buildings that were here before, and the ones that look like others elsewhere
 const VI = { bake: 'bake', brew: 'brew', store: 'store', wood: 'wood', docks: 'dock', market: 'market', pub: 'ale', hosp: 'hosp', guard: 'guard', fireb: 'fireb', graves: 'graves', school: 'school', lib: 'lib', bank: 'bank', dept: 'dept', term: 'term', variety: 'theat', foot: 'foot', park: 'park', square: 'square', fishm: 'fishm' }, CI = { dairy: 'dairy', cold: 'cold', steelm: 'steelm', glassw: 'glassw', subst: 'subst', yard: 'freight', hotel: 'hotel', press: 'press', cinema: 'movie', gaum: 'palace', playg: 'playg' }, SI = { wmain: 'pump', palais: 'dance', lido: 'pool', zoo: 'zoo' };
+// a block of council flats and a prefab are homes, but they have cards of their own in the building list
+const AS = { council: 5, prefab: 6 };
 export const model = (id, lv = 0, look) => make(b => {
-  const [l, v] = (look || '').split('~'); if (id === 'home') { b.swap = look ? { ...VARY[+v || 0], ...(LOOKS[l] || {}) } : null; HOMES[lv](b, +v || 0); return; }
+  if (AS[id]) { lv = AS[id]; id = 'home'; } const [l, v] = (look || '').split('~'); if (id === 'home') { b.swap = look ? { ...VARY[+v || 0], ...(LOOKS[l] || {}) } : null; HOMES[lv](b, +v || 0); return; }
   if (WORKS[id]) { WORKS[id](b, lv); return; } if (CROWD[id]) { CROWD[id](b, lv); return; } if (D[id]) { b.swap = LOOKS[l] || null; D[id](b, lv, +v || 0); return; } if (DECOR[id]) { DECOR[id](b, lv); return; }
   if (VI[id]) { b.swap = { ...SOOT, ...(LOOKS[l] || {}) }; since(b, () => V40[VI[id]](b, lv, +v || 0)); return; } if (CI[id]) { b.swap = { ...LOND, ...(LOOKS[l] || {}) }; C40[CI[id]](b, lv, +v || 0); return; } if (SI[id]) { b.swap = LOOKS[l] || null; S40[SI[id]](b, lv, +v || 0); return; }
   const f = DV[id] || DC[id] || V40[id] || C40[id]; if (!f) throw Error('no model ' + id); b.swap = C40[id] && !DV[id] ? LOND : SOOT; f(b, lv, +v || 0); });
