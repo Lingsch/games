@@ -14,6 +14,28 @@ Keep the existing HD, rig, timing and interactive object standards. Include plac
 
 **Cycle report.** State what changed, where and how a player can try it, what remains unpublished or untested, which roadmap goal it advances, and the next three planned builds. Include branch, revision, tests, blockers and next owner. Update your handoff and end replies with the three project links.
 
+## Art 19 · Ground, light, the sixteen peoples, cities · live December 23, 2026 CT
+
+Eleven builds after Art 18, each checked against the build before it. Live as [Wayfarer 17.3](https://github.com/Lingsch/games/commit/6be24a81673ef13d828472b331e3019bfd86c72c). [Blender sources and picture sheets](https://github.com/Lingsch/games/tree/wayfarer-art/wayfarer/art/studies/armoury-18) are on wayfarer-art: peoples, cities, deep places and realm banners in `peoples-and-cities`, the rest beside Art 18; the README says which script makes which file.
+
+| Build | What it holds |
+|---|---|
+| 16.41, 16.42 | Town walls, gates and great structures as models; ships, the coast, the landmarks of the Vale and of the far towns |
+| 16.44 | The Vale after it falls, the old forts, the Keep of Mourne, Saltmarrow harbour |
+| 16.45 | New ground for every land and for floors underground, a light engine of its own, sky and weather light (`ground.js`, `lume.js`) |
+| 16.46 | Weapons that swing where the player aims, for every type (`swing.js`). Combat is felt in the hands: the weapon is what hits |
+| 16.47 | Everything that stands somewhere can be used, lifted, searched or taken (`everything.js`, `thingkinds.js`, `art/things.json`) |
+| 16.48 | The sixteen peoples made again, with a character maker with sliders, and all clothes and armour fitted to them (`folk.js`, `folkwear.js`, `creation.js`). **Rod's choice of 22 December, 21:45, "So much better": smooth simple heads, eyes, brows and mouth drawn flat on the skin, hard edges to the shadows. Locked.** Not realism (19:49), not caricature (21:39). Every people keeps its own build, head, ears, horns, tail and skin |
+| 17.0 | Cities of the Far Lands from the seed: 24 building styles, walls, districts, a room behind every door, and four ways in which a ruin changes a town it holds (`cityplan.js`, `cityart.js`, `cityrooms.js`, `cityhold.js`) |
+| 17.1, 17.2 | What is left of the Vale; three to seven deep places in every land with eleven kinds of last chamber (`saga.js`, `deeps.js`), the land map |
+| 17.3 | The whole script again, and hands that close round what they hold: an open and a closed hand had been drawn over each other, and fingers did not turn with the wrist. Holes in forearms beside a jerkin are gone |
+
+**In testing as 18.0:** banners and guards of realms, a homestead with eleven buildings, scaffolds, the work at the forge, bottles, halls of twelve societies. The models are in the same folder.
+
+**Known small flaws.** The simple version of an apron, seen from a good way off, is ragged. A fur cap comes down over a trollkin's eyes. The collar of the desert robe shows teeth when the head turns. Specks can show under a jerkin's collar.
+
+**Not checked.** A real phone or real frame rate.
+
 ## Art 18 · The whole game's art · live December 22, 2026 CT
 
 On December 21 Rod asked for an overnight pass: "upgrade every single bit of art the game has as well as anything we might need going forward", at least 15 to 20 designs of every weapon and armour type, and everything for the characters, the creator and the Far Lands. He attached the master art checklist. That list calls creator additions frozen; his newer message was taken as lifting that. Eight builds went to main and gh-pages, each after a regression run against the build before it; the last is [16.40 at d900d58](https://github.com/Lingsch/games/commit/d900d58b50e5d5e89c81178dac2deba30008d633). [Blender sources, bench and 65 picture sheets](https://github.com/Lingsch/games/tree/wayfarer-art/wayfarer/art/studies/armoury-18) are on wayfarer-art; its README says which script makes which file.
