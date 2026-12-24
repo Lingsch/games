@@ -5,7 +5,7 @@ import { G, S, X, on, dayOf, damp, pick } from './core.js';
 import { ITEMS, SKILLS } from './data.js';
 import * as R from './rules.js';
 import { NPCS } from './people.js';
-import { SKILL_IC } from './ui.js';
+import { SKILL_IC, icon } from './ui.js';
 import { V } from './vfx.js';
 
 const P = () => G.player;
@@ -24,23 +24,29 @@ X.climb = (p, I, rise, dt) => { if (p.ride || p.boat || p.swim || !(Math.hypot(I
   const cost = 9 * (1 - R.sk('climb') / 160) * (R.hasPerk('climb', 1) ? .65 : 1) * (R.hasPerk('climb', 4) ? .15 : 1); if (rise > 2.2 + R.sk('climb') * .05 && !R.hasPerk('climb', 3)) return false;
   p.st = Math.max(0, p.st - cost * dt * 4); p.climbing = true; R.gain('climb', dt * 1.5); return true; };
 { const was = X.moveK; X.moveK = p => (was ? was(p) : 1) * (p.climbing ? (R.hasPerk('climb', 2) ? .6 : .4) : 1); }
-// ---------- Swimming: dive (press sneak while swimming), hold your breath, find what the water keeps ----------
-const DIVE = [['gem_pearl', 30], ['gold', 30], ['x_ring', 6], ['x_cup', 10], ['x_goblet', 5], ['m_silk', 4], ['gem_sapphire', 3], ['gem_amber', 8], ['j_ring_silver', 4]];
+// ---------- Swimming: dive (press sneak while swimming), hold your breath, and look for what the water keeps ----------
+// Build 18.2: whoever dives goes down to the floor, however deep it is, and swims a little over it. Jump takes you up for as long as you hold it, and you
+// sink again slowly when you let go; sneak once more, and you come up for good. What lies on the floor is seafloor.js; it used to be a throw of the dice here.
 X.swimTire = () => R.hasPerk('swim', 4) ? 0 : 1 - R.sk('swim') * .005;
-let breath = 1, found = 0;
-X.diveY = (p, I, dt) => { const c = G.cell; if (!p.dive || !p.swim) { p.diveD = damp(p.diveD || 0, 0, 4, dt); breath = Math.min(1, breath + dt * .3); return p.diveD; }
-  const floor = c.hgt(p.x, p.z), room = Math.max(0, (c.water ?? 0) - 1.28 - floor - .6); p.diveD = damp(p.diveD || 0, Math.min(room, 6), 2.5, dt);
-  breath -= dt / (12 * (R.hasPerk('swim', 2) ? 2 : 1) * (1 + R.sk('swim') / 100) * (R.fxP('waterBr') > 0 ? 99 : 1)); R.gain('swim', dt * .4);
+const SINK = 2.8, RISE = 3.7, AIR = 26; let breath = 1, hang = 0;
+export const airTime = () => AIR * (R.hasPerk('swim', 2) ? 2 : 1) * (1 + R.sk('swim') / 100);
+X.diveY = (p, I, dt) => { const c = G.cell, d0 = p.diveD || 0; let v = 0;
+  if (!p.dive || !p.swim) { p.diveV = damp(p.diveV || 0, d0 > .02 ? -RISE * 1.15 : 0, 6, dt); p.diveD = Math.max(0, d0 + p.diveV * dt); if (!p.diveD) p.diveV = 0; if (d0 < 1) breath = Math.min(1, breath + dt * .4); return p.diveD; }
+  const floor = Math.max(c.hgt(p.x, p.z), X.seaTop?.(p.x, p.z, p.y) ?? -99), room = Math.max(0, (c.water ?? 0) - 1.28 - floor - .5), up = I.jumpHeld && !G.cut && !G.menu;
+  if (up) { v = -RISE; hang = 1.4; } else if ((hang -= dt) > 0) v = SINK * .12; else v = SINK * (d0 > 1.5 && hang > -2 ? .45 : 1);
+  p.diveV = damp(p.diveV || 0, v, 5, dt); p.diveD = Math.min(room, Math.max(0, d0 + p.diveV * dt)); if (p.diveD >= room) p.diveV = Math.min(p.diveV, 0); if (up && p.diveD < .06) { p.dive = false; p.diveD = 0; }
+  if (p.diveD > .85) S.stats.deepest = Math.max(S.stats.deepest || 0, Math.round((p.diveD + 1.28) * 10) / 10);
+  const air = X.airAt?.(p) || 0; breath = Math.min(1, breath + dt * (air - 1 / (airTime() * (R.fxP('waterBr') > 0 ? 99 : 1)))); R.gain('swim', dt * .4);
   if (breath <= 0) { breath = 0; if ((p.drown2 = (p.drown2 || 0) + dt) > 1) { p.drown2 = 0; X.toast?.('You need air.', 'warn', 'air'); p.hp -= 6; } }
-  if (p.diveD > 1.5 && (found -= dt) < 0) { found = 2.5; const key = `${Math.round(p.x / 25)},${Math.round(p.z / 25)}`, dv = S.dove || (S.dove = {}); if (dv[key] !== dayOf() && Math.random() < .25 + R.sk('swim') * .004 + (R.hasPerk('swim', 3) ? .2 : 0)) { dv[key] = dayOf();
-    let tot = DIVE.reduce((a, b) => a + b[1], 0), r = Math.random() * tot, got = DIVE[0][0]; for (const [id, w] of DIVE) if ((r -= w) <= 0) { got = id; break; }
-    if (ITEMS[got] || got === 'gold') { const n = got === 'gold' ? 5 + ((Math.random() * 25) | 0) : 1; R.addItem(got, n); X.toast?.(`On the bottom: ${got === 'gold' ? `${n} coin` : ITEMS[got].name}.`, 'loot'); R.gain('swim', 4); V.splash?.(p.x, c.water ?? 0, p.z, 4); } } }
   return p.diveD; };
 X.breath = () => breath;
 // a breath bar while under
 let bar = null; { const was = X.hud; X.hud = dt => { was?.(dt); const p = P(); if (!p) return; const show = p.swim && (p.diveD || 0) > .3;
   if (!bar) { bar = document.createElement('div'); bar.style.cssText = 'position:fixed;left:50%;top:64%;width:90px;height:7px;margin-left:-45px;border-radius:4px;background:rgba(10,18,24,.55);border:2px solid rgba(255,255,255,.8);overflow:hidden;z-index:4;display:none'; bar.innerHTML = '<i style="display:block;height:100%;background:#8fd8ff"></i>'; document.body.appendChild(bar); }
-  bar.style.display = show ? 'block' : 'none'; if (show) bar.firstChild.style.width = Math.round(breath * 100) + '%'; }; }
+  bar.style.display = show ? 'block' : 'none'; if (show) { const i = bar.firstChild, low = breath < .25; i.style.width = Math.round(breath * 100) + '%'; i.style.background = low && Math.sin(G.time * 9) > 0 ? '#ff8a6a' : '#8fd8ff'; }
+  // the button that sneaks on land takes you under in the water, and says so; and whoever is out of their depth for the first time is told how
+  const b = p.swim ? p.dive ? 'surf' : 'dive' : 'sneak'; if (G.touch && b !== btn) { btn = b; const e = document.getElementById('bSnk'); if (e) e.innerHTML = icon(b); }
+  if (p.swim && !p.dive && !S.hints?.dive && !G.threat && G.cell && G.cell.water - G.cell.hgt(p.x, p.z) > 2.6) { if ((out += dt) > 1.2) X.hint?.('dive', 'Going under', G.touch ? 'The button with the arrow into the waves takes you down to the bottom. Hold the jump button to rise, and let go to sink. Press the arrow again to come up for good. The blue bar is your breath.' : 'Press C to go down to the bottom. Hold Space to rise, and let go to sink. Press C again to come up for good. The blue bar is your breath.'); } else out = 0; }; } let btn = 'sneak', out = 0;
 // ---------- Hunting ----------
 on('kill', (e, byMe) => { if (!byMe || !e.def?.beast || e.def?.owned || e.team === 'summon') return; R.gain('hunt', 4 + (e.lvl || 1));
   const mult = R.hasPerk('hunt', 4) ? 2 : R.hasPerk('hunt', 1) ? 1.5 : 1 + R.sk('hunt') * .004; if (mult > 1 && e.loot) for (const it of e.loot) if (/^(m_|f_meat|f_venison)/.test(it[0])) it[1] = Math.max(it[1], Math.round(it[1] * mult + (Math.random() < mult % 1 ? 1 : 0))); });

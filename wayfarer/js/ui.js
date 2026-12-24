@@ -15,7 +15,7 @@ import { wake } from './audio.js';
 export const $ = id => document.getElementById(id);
 export const el = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
 // ---------- pictographs ----------
-const IC = { sword: 'M4 20l3-3M5 14l5 5M8 16L20 4l-4 1L6 15', axe: 'M6 20L16 6M13 4c4 0 7 3 7 7l-5-1-3-3z', mace: 'M5 19l8-8M12 8a4 4 0 1 0 8 0a4 4 0 1 0-8 0M16 2v2M22 8h-2M20 4l-1.2 1.2', spear: 'M4 20L17 7M15 4h5v5l-4 1z', bow: 'M6 3c9 2 13 8 12 18M6 3l12 18M4 13l9-2',
+const IC = { hook: 'M14 3a1.8 1.8 0 1 0 .01 0M14 6.6V15a4.6 4.6 0 0 1-9.2 0v-2M4.8 13l-2 3.2M4.8 13l3 2.2', dive: 'M12 2.5v11M7.8 9.4l4.2 4.2 4.2-4.2M3 18.5c1.5-1.4 3-1.4 4.5 0s3 1.4 4.5 0 3-1.4 4.5 0 3 1.4 4.5 0', surf: 'M12 21.5v-11M7.8 14.6l4.2-4.2 4.2 4.2M3 5.5c1.5-1.4 3-1.4 4.5 0s3 1.4 4.5 0 3-1.4 4.5 0 3 1.4 4.5 0', sword: 'M4 20l3-3M5 14l5 5M8 16L20 4l-4 1L6 15', axe: 'M6 20L16 6M13 4c4 0 7 3 7 7l-5-1-3-3z', mace: 'M5 19l8-8M12 8a4 4 0 1 0 8 0a4 4 0 1 0-8 0M16 2v2M22 8h-2M20 4l-1.2 1.2', spear: 'M4 20L17 7M15 4h5v5l-4 1z', bow: 'M6 3c9 2 13 8 12 18M6 3l12 18M4 13l9-2',
   shield: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z', helm: 'M5 14a7 7 0 0 1 14 0v5h-4v-4H9v4H5z', armor: 'M8 4l4 2 4-2 4 3-2 4-2-1v10H8V10l-2 1-2-4z', boots: 'M8 4h5v9l5 3v3H8z', hand: 'M8 20v-8M8 12V6M11 12V4M14 12V5M17 13V8M8 20h7l2-7',
   potion: 'M10 3h4M10 3v5l-4 8a3 3 0 0 0 3 5h6a3 3 0 0 0 3-5l-4-8V3M8 15h8', food: 'M5 13a7 5 0 0 1 14 0v4H5zM9 10v2M12 9v3M15 10v2', leaf: 'M5 19c0-9 5-14 14-14 0 9-5 14-14 14zM5 19l9-9', ore: 'M4 17l4-8 5-3 7 5-2 7H7zM8 9l4 5 8-3M12 14l-5 4',
   book: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8h6', key: 'M4 14a4 4 0 1 0 8 0a4 4 0 1 0-8 0M11 11l9-8M17 5l2 2M15 7l2 2', coin: 'M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0M12 8v8M10 10h3a1.5 1.5 0 0 1 0 3h-2', gem: 'M7 4h10l4 6-9 11L3 10zM3 10h18M9 4l3 6 3-6',
@@ -55,7 +55,7 @@ export function open(node, o = {}) { const m = $('modal'), prev = onCloseFn, kep
 let wasLocked = false;
 export function close() { const m = $('modal'); if (m.classList.contains('hide')) return; m.classList.add('hide'); m.innerHTML = ''; G.menu = null; G.paused = false; const f = onCloseFn; onCloseFn = null; if (f) f(); for (const e of G.ents) e.talking = false;
   if (wasLocked && !G.touch && !G.creator) queueMicrotask(() => { if (isOpen() || document.pointerLockElement) return; const cv = $('c'); try { const pr = cv?.requestPointerLock(); if (pr && pr.catch) pr.catch(() => {}); } catch (er) { /* fine */ } wasLocked = false; }); }
-export const isOpen = () => !$('modal').classList.contains('hide');
+export const isOpen = () => !$('modal').classList.contains('hide'); X.closeMenu = () => close();
 // a card: { title, sub, body (html), foot (html), cls, tabs }
 export function card(o) { const c = el(`<div class="card ${o.cls || ''}"><header><h2>${o.title || ''}</h2>${o.sub ? `<small>${o.sub}</small>` : ''}${o.noX ? '' : `<button class="x flat" data-a="close">${icon('x')}</button>`}</header>${o.tabs || ''}<div class="body">${o.body || ''}</div>${o.foot ? `<footer>${o.foot}</footer>` : ''}</div>`); return c; }
 // clicks: every element with data-a="name" calls acts.name(dataset, element)

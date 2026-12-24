@@ -143,7 +143,7 @@ function light(c, dt) {
   st.sun[0] = U.uSunCol.value.r; st.sun[1] = U.uSunCol.value.g; st.sun[2] = U.uSunCol.value.b; st.night = n;
   // the specks
   if (!fx) { fx = speckMesh(); G.scene?.add(fx); } if (fx && !fx.parent && G.scene) G.scene.add(fx);
-  const show = !!k && amt > .02 && k.n > 0; fx.visible = show;
+  const show = !!k && amt > .02 && k.n > 0 && !G.under; fx.visible = show;
   if (show) { const u = fx.material.uniforms; u.uAmt.value = (.45 + amt * .55) * k.a; u.uPx.value = k.px / Math.max(320, innerWidth); u.uFall.value = k.fall; u.uWob.value = k.wob; u.uDrift.value.set(k.drift[0], k.drift[1]); u.uDir.value.set(k.dir[0], k.dir[1], k.dir[2]); u.uCol.value.setRGB(k.col[0], k.col[1], k.col[2]).multiplyScalar(1 - n * .45);
     fx.geometry.setDrawRange(0, Math.floor(fx.userData.n * k.n * amt * (G.quality === 0 ? .6 : 1)) * 6); }
   env.rain = k && k.wet ? amt : 0; const p = G.player;

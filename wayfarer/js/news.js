@@ -2,6 +2,16 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 18.2', 'Under the water', ['You can dive to the floor now, in the lake, in the sea and in the waters of the Far Lands. The light changes as you go down, the sound goes dull, and the weed leans over with the current. Sneak takes you under. Hold jump to rise, let go to sink, and press sneak again to come up for good.',
+    'Kelp and grass and coral grow there, each in the water that suits it. There are oysters to be opened, and conches, sponges, starfish and dulse, and here and there something that somebody has dropped. When three days have gone by there is something new.',
+    'There are sixteen kinds of fish. They go off when you come at them, and if you hold still they come back to see who you are. Some of them can be caught with your hands. There is a shark as well.',
+    'In a few places air comes up out of the ground, and you can breathe there for as long as you like.']],
+  ['Build 18.2', 'A rod and a line', ['Fishing is not a throw of the dice any more. You cast, and you watch the float. When it goes right under, you pull. A small fish comes straight out. A large one has to be brought in: hold to reel, and let go when it runs, or the line parts.',
+    'What bites is what swims there. Every fish is weighed, and your best of each kind is in the journal, under your deeds.',
+    'If you have a rod of your own you can fish from any bank, from a pier, and from your boat. Aldous sells them at Dunmere, Old Pike in Halwick, and Ness at Gullsend. Aldous and Cobb stand there with rods in their hands now.']],
+  ['Build 18.2', 'What lies at the bottom', ['The lake took a chapel in the flood of sixty-one. The walls are still standing, and so are some of the pews.',
+    'The Merry Gull lies in two halves, off the Shoals. The top of her mast stands out of the water, and her master kept a log.',
+    'Shellhome has a lower town. The sea-folk put their lamps out when a stranger comes. If they have a reason to be glad of you, then the lamps are lit, the doors are open, and you can breathe there. Eight of them have something to say to you, and two of them have something to ask.']],
   ['Build 18.1', 'Somebody is playing', ['In the evening there is music in the inns. Three people sit in a corner with a fiddle, a lute and a drum, or with a squeezebox, or with a whistle and a small harp. It depends on where you are. What you hear is what they are playing, and you can hear it through the door when you come up the street.',
     'There are eleven tunes, and each of them has a name and a reason. Ask what it is called. Ask for a quick one or a slow one, and put a coin in the hat. Some of the guests get up and dance, and when a tune is over people clap.',
     'The bands of the four lands go round the inns, and now and then they have a night off. If you talk to them, they may tell you something about themselves. The towns in the Far Lands have bands of their own, unless one of the four holds the town.',

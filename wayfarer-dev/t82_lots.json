@@ -36,10 +36,10 @@
    "expect": "true"
   },
   {
-   "js": "(() => { H.setH(12); wf.Gm.enterCell('vale', { x: -18, z: 240, yaw: 0 }); wf.step(6); CALM(); const fs = wf.G.cell.objs.find(o => o.kind === 'fishing'); const p = wf.G.player; p.x = fs.x; p.z = fs.z - 1; wf.step(2); const ts = []; for (let i = 0; i < 6; i++) { wf.G.fishing = null; p.act = null; wf.G.focus = { ob: fs }; wf.Gm.interact(); ts.push(+(wf.G.fishing ? wf.G.fishing.t : -1).toFixed(2)); } const rodTs = ts.slice(); wf.R.removeItem('x_goodrod', 1); const ts2 = []; for (let i = 0; i < 6; i++) { wf.G.fishing = null; p.act = null; wf.G.focus = { ob: fs }; wf.Gm.interact(); ts2.push(+(wf.G.fishing ? wf.G.fishing.t : -1).toFixed(2)); } wf.G.fishing = null; window.ROD = { max: Math.max(...rodTs), noRodMax: Math.max(...ts2) }; return { rodTs, ts2, errs: T.errs() }; })()"
+   "js": "(() => { H.setH(12); wf.Gm.enterCell('vale', { x: -18, z: 240, yaw: 0 }); wf.step(6); CALM(); const fs = wf.G.cell.objs.find(o => o.kind === 'fishing'); const p = wf.G.player; p.x = fs.x; p.z = fs.z - 1; wf.step(2); const ts = []; for (let i = 0; i < 6; i++) { wf.X.reelIn(); p.act = null; wf.G.focus = { ob: fs }; wf.Gm.interact(); ts.push(+(wf.G.fishing ? wf.G.fishing.bite : -1).toFixed(2)); } const rodTs = ts.slice(); wf.R.removeItem('x_goodrod', 1); const ts2 = []; for (let i = 0; i < 6; i++) { wf.X.reelIn(); p.act = null; wf.G.focus = { ob: fs }; wf.Gm.interact(); ts2.push(+(wf.G.fishing ? wf.G.fishing.bite : -1).toFixed(2)); } wf.X.reelIn(); window.ROD = { max: Math.max(...rodTs), noRodMax: Math.max(...ts2) }; return { rodTs, ts2, errs: T.errs() }; })()"
   },
   {
-   "expect": "ROD.max <= 4.8 && ROD.max > 0"
+   "expect": "ROD.max > 0 && ROD.max <= 8.7 && ROD.noRodMax > ROD.max"
   },
   {
    "js": "(() => { const w = wf.G.cells.vale.millWheel; if (!w) return { wheel: false }; const m = wf.G.cells.vale.spots.mill; wf.Gm.enterCell('vale', { x: m.x - 9, z: m.z + 9, yaw: 0 }); wf.step(4); const r0 = w.rotation.x; wf.step(30); const still = Math.abs(w.rotation.x - r0) < 1e-6; wf.S.world.flags.raceOpen = 1; wf.step(30); const turned = Math.abs(w.rotation.x - r0) > .5; const p = wf.G.player; wf.G.camYaw = Math.atan2(p.x - (m.x - 5.6), p.z - (m.z + 2.9)); wf.G.camPitch = .15; wf.step(2); wf.Gm.render(); window.WH = { still, turned }; return { still, turned, errs: T.errs() }; })()",

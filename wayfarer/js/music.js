@@ -17,7 +17,7 @@ const FAMILY = { shire: 'vale', elder: 'vale', sky: 'vale', dream: 'vale', empir
   fire: 'east', peaks: 'east', giant: 'east', godbones: 'east', under: 'east', dead: 'east' };
 const R = (a, b) => a + Math.random() * (b - a);
 
-let ac = null, bus = null, pool = [], sting = null, unlocked = false;
+let ac = null, bus = null, clear = null, pool = [], sting = null, unlocked = false; const WET = new Set(['under_water', 'lowpart', 'lowpart2']), left = {}; let wetOn = 0;
 let cur = null, quietUntil = 0, lastCtx = '', lastLand = 'vale', fight = null, recent = {}, boatTurn = 0, now = 0;
 
 function el() {
@@ -28,7 +28,7 @@ function el() {
 }
 function setup() {
   if (bus || !ac) return;
-  bus = ac.createGain(); bus.gain.value = vol(); bus.connect(ac.destination);
+  bus = ac.createGain(); bus.gain.value = vol(); bus.connect(X.soundOut?.() || ac.destination); clear = ac.createGain(); clear.gain.value = vol(); clear.connect(ac.destination);      // what belongs under the water is not made dull by it
   pool = [el(), el()]; sting = el();
 }
 const vol = () => (S.opts?.musicVol ?? 70) / 100 * 0.75;
@@ -48,14 +48,14 @@ function start(id, { fade = 2.5, loop = false, level = 1 } = {}) {
   const tr = TRACKS[id]; if (!tr) return null;
   const s = pool[0] === cur ? pool[1] : pool[0];
   if (s === cur) return null;
-  s.a.pause(); s.a.loop = loop; s.a.src = BASE + tr[0]; s.a.currentTime = 0; s.id = id; s.level = level;
+  s.a.pause(); s.a.loop = loop; s.a.src = BASE + tr[0]; s.a.currentTime = 0; s.id = id; s.level = level; if (s.g && clear) { s.g.disconnect(); s.g.connect(WET.has(id) ? clear : bus); }
   if (s.g) s.g.gain.value = 0; else s.a.volume = 0; s.band = 0; if (s.f) { s.f.frequency.cancelScheduledValues(0); s.f.frequency.value = 20000; }
-  s.a.play().catch(() => {});
+  s.a.play().catch(() => {}); { const q = left[id]; if (q && now - q[1] < 240 && q[0] < tr[1] - 25) { const go = () => { if (s.id === id) try { s.a.currentTime = q[0]; } catch (e) { /* from the beginning, then */ } }; if (s.a.readyState > 0) go(); else s.a.addEventListener('loadedmetadata', go, { once: true }); } delete left[id]; }      // whoever comes up for air and goes down again hears it go on
   gain(s, level, fade); recent[id] = now;
   if (cur) stop(cur, fade);
   cur = s; return s;
 }
-function stop(s, fade = 2) { if (!s) return; gain(s, 0, fade); const a = s.a, id = s.id; setTimeout(() => { if (s.id === id && s.want === 0) a.pause(); }, fade * 1000 + 200); if (cur === s) cur = null; }
+function stop(s, fade = 2) { if (!s) return; if (WET.has(s.id) && s.a.currentTime > 4) left[s.id] = [s.a.currentTime, now]; gain(s, 0, fade); const a = s.a, id = s.id; setTimeout(() => { if (s.id === id && s.want === 0) a.pause(); }, fade * 1000 + 200); if (cur === s) cur = null; }
 function playSting(id) { const tr = TRACKS[id]; if (!tr || !sting) return; sting.a.pause(); sting.a.loop = false; sting.a.src = BASE + tr[0]; sting.a.currentTime = 0; sting.id = id; if (sting.g) sting.g.gain.value = 0.9; else sting.a.volume = .9; sting.a.play().catch(() => {}); }
 const has = id => !!TRACKS[id];
 
@@ -74,7 +74,7 @@ function where() {
   return { land, fam, kind: 'land' };
 }
 // places with a piece of their own, whatever land they lie in (Build 18.1): a town that one of the ruins holds, from the walls inward; the makers' table; a homestead
-function special(c, p) { if (c.dungeon) return null; const L = c.far || c.city?.land, k = L && !L.makers ? X.cityHeld?.(c.far ? c : { id: L.id, far: L }) : ''; if (k && has('held_' + k) && (!c.far || Math.hypot(p.x, p.z) < (c.plan?.R || 40) + 6)) return 'held_' + k;
+function special(c, p) { if (c.dungeon) return null; { const t = X.wetFor?.() || 0; wetOn = wetOn ? t > 0 : t > 4.5; if (wetOn) { const id = X.lowTown?.() || 'under_water'; if (has(id)) return id; } } const L = c.far || c.city?.land, k = L && !L.makers ? X.cityHeld?.(c.far ? c : { id: L.id, far: L }) : ''; if (k && has('held_' + k) && (!c.far || Math.hypot(p.x, p.z) < (c.plan?.R || 40) + 6)) return 'held_' + k;
   const t = X.lastTest?.table; if (t && t.c === c && Math.hypot(p.x - t.P.x, p.z - t.P.z) < 26 && has('table')) return 'table'; const s = S.world?.stead; if (s && !s.lost && s.cell === c.id && Math.hypot(p.x - s.x, p.z - s.z) < 34 && has('stead')) return 'stead'; return null; }
 const famOf = l => l.startsWith('far_') ? (FAMILY[l.slice(4)] || 'vale') : l === 'vale_fallen' ? 'vale' : l;
 
@@ -93,7 +93,7 @@ function exploreTrack(w, night) {
 X.musicTick = (dt, night = 0, title = false) => {
   now += dt;
   if (!ac || !unlocked) return;
-  if (bus) bus.gain.setTargetAtTime(vol(), ac.currentTime, .1);
+  if (bus) { bus.gain.setTargetAtTime(vol(), ac.currentTime, .1); clear.gain.setTargetAtTime(vol(), ac.currentTime, .1); }
   const off = S.opts?.mute || S.opts?.music === false;
   if (off) { if (cur) stop(cur, 1); fight = null; return; }
   if (title) {

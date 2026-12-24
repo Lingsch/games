@@ -74,6 +74,8 @@ export function levelUp(spend = {}) { S.lvl++; S.lvlPts -= 10; S.lvlReady = S.lv
 // ---------- the pack ----------
 export const itemCount = id => id === 'gold' ? S.gold : (S.inv.find(i => i.id === id)?.n || 0);
 export function addItem(id, n = 1, stolen = false) { if (!ITEMS[id] || n <= 0) return; if (id === 'gold') { S.gold += n; emit('item', id, n); return; } let e = S.inv.find(i => i.id === id); if (!e) S.inv.push(e = { id, n: 0, s: 0 }); e.n += n; if (stolen) { e.s = (e.s || 0) + n; S.stats.stolen += n; } emit('item', id, n); }
+// whoever asks for fish does not mind which kind
+export const FISHES = ['f_fish', 'f_mack', 'f_cod', 'f_bream', 'f_carp', 'f_reef'], fishCount = () => FISHES.reduce((a, k) => a + itemCount(k), 0), takeFish = n => { for (const k of FISHES) { const m = Math.min(n, itemCount(k)); if (m > 0) { removeItem(k, m); n -= m; } } };
 export function removeItem(id, n = 1) { if (id === 'gold') { if (S.gold < n) return false; S.gold -= n; return true; } const e = S.inv.find(i => i.id === id); if (!e || e.n < n) return false; e.n -= n; e.s = Math.min(e.s || 0, e.n);
   if (e.n <= 0) { S.inv.splice(S.inv.indexOf(e), 1); let ch = false; for (const k in S.eq) if (S.eq[k] === id) { delete S.eq[k]; ch = true; } if (ch) X.regear?.(); } return true; }
 export const isEquipped = id => { for (const k in S.eq) if (S.eq[k] === id) return true; return false; };
@@ -124,6 +126,7 @@ export function useItem(id) {
   if (d.use === 'bedroll') { if (!G.cell?.outdoor) { X.toast?.('Not indoors. There are beds for that.', 'warn'); return false; } if (G.threat || G.combatT > 0) { X.toast?.('Not with something hunting you.', 'warn'); return false; } X.sleep?.({ name: 'Bedroll' }); return true; }
   if (d.use === 'whistle') return !!X.whistle?.();
   if (d.use === 'hook') return !!X.hookUse?.();
+  if (d.use === 'rod') return !!X.fish?.();
   if (d.use === 'picto') return !!X.picto?.();
   if (d.use === 'glider') return !!X.glide?.();
   if (d.use === 'stick') return !!X.throwStick?.();
@@ -157,6 +160,7 @@ export const RECIPES = [
   R('cook', 'f_jam', [['i_hollin', 3], ['i_honey', 1]], 15, 7), R('cook', 'f_eggs', [['f_egg', 2]], 0, 3), R('cook', 'f_honeycake', [['i_wheat', 2], ['i_honey', 1], ['f_egg', 1]], 25, 8), R('cook', 'f_sunbread', [['i_wheat', 3], ['i_sunwort', 1]], 20, 7),
   R('cook', 'f_pikepie', [['f_pike', 1], ['i_wheat', 2]], 30, 9), R('cook', 'f_huntpot', [['f_meat', 2], ['f_turnip', 1], ['i_tuskroot', 1]], 35, 10), R('cook', 'f_emberstew', [['f_meat', 1], ['f_turnip', 1], ['i_ashthistle', 2]], 45, 11),
   R('cook', 'f_duskcap', [['i_duskcap', 2], ['f_fish', 1]], 30, 9), R('cook', 'f_feast', [['f_roastduck', 1], ['f_pie', 1], ['f_cheese', 1], ['f_ale', 1]], 60, 16), R('cook', 'f_ham', [['f_meat', 3], ['m_wood', 1]], 40, 10), R('cook', ['f_ration', 2], [['f_meat', 1], ['i_wheat', 2]], 5, 5),
+  R('cook', ['f_grilled', 2], [['f_cod', 1]], 0, 4), R('cook', 'f_grilled', [['f_mack', 1]], 0, 3), R('cook', 'f_grilled', [['f_bream', 1]], 0, 4), R('cook', 'f_grilled', [['f_reef', 1]], 0, 4), R('cook', ['f_grilled', 2], [['f_carp', 1]], 5, 4), R('cook', ['f_grilled', 8], [['f_tuna', 1]], 15, 10), R('cook', 'f_chowder', [['f_cod', 1], ['f_turnip', 1]], 12, 6), R('cook', 'f_chowder', [['f_oyster', 3], ['f_turnip', 1]], 15, 7), R('cook', 'f_chowder', [['f_crab', 1], ['f_turnip', 1]], 15, 6),
   R('smith', ['k_whet', 2], [['o_iron', 1]], 0, 4), R('tan', 'k_armorkit', [['m_hide', 1], ['m_leather', 1]], 10, 7), R('tan', ['k_bandage', 2], [['m_cloth', 1]], 0, 3),
 ];
 for (const [mk, m] of Object.entries(MATS)) { if (mk === 'rusty' || mk === 'bark' || mk === 'lamp') continue; const ing = mk === 'kiln' ? 'g_kiln' : 'g_' + mk, lv = m.need || 0;

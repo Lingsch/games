@@ -239,6 +239,7 @@ function saddle(p, I, dt) { const a = p.act; if (a) { if (!a.saddle) { p.act = n
 export function playerCombat(dt) {
   const p = P(), I = G.input, w = curWeapon(), bow = w?.wtype === 'bow'; p.comboT = Math.max(0, (p.comboT || 0) - dt); p.iframe = Math.max(0, (p.iframe || 0) - dt); p.flurry = Math.max(0, (p.flurry || 0) - dt); p.buf = Math.max(0, (p.buf || 0) - dt); p.heldT = I.atk ? (p.heldT || 0) + dt : 0; p.readyT = Math.max(0, (p.readyT || 0) - dt); G.slowT = Math.max(0, (G.slowT || 0) - dt); X.fightTick?.(dt);
   if (p.ride) { p.blocking = false; p.aim = 0; if (!bow && R.hasPerk('ride', 3) && saddle(p, I, dt)) return; if (I.atkDown || I.cast || I.roll) X.getDown?.(); return; }      // nobody fights from Thursday: reach for a weapon and you are on your feet
+  if (G.fishing) { p.blocking = false; p.aim = 0; p.buf = 0; return; }      // both hands on the rod (angling.js)
   if (p.barrel) { p.blocking = false; p.aim = 0; if (I.atkDown || I.cast || I.roll || I.alt) X.barrelOut?.(); return; }
   if (p.boat && X.boatFire?.(I)) { p.blocking = false; p.aim = 0; return; }      // aboard the warship, the attack key fires the guns      // out of the barrel first, then the fighting
   if (X.carryTick?.(I)) { p.aim = 0; if (p.act) { p.act.t += dt; if (p.act.t >= p.act.dur) p.act = null; } return; }

@@ -7,11 +7,11 @@ import {express} from './creation.js';
 // "look" (people, build, face, hair, outfit, gear) so no two need be alike. One merged mesh per bone, posed in code.
 import * as THREE from './three.js';
 import { GB, shade, mix } from './geo.js';
-import { swimPose, climbPose, sailPose, stow } from './swim.js';
+import { swimPose, merPose, climbPose, sailPose, stow } from './swim.js';
 import { playing } from './bandart.js';
 import { charMat, faceMat } from './toon.js';
 import { faceTex, FACE_FRAME } from './atlas.js';
-import { mulberry32, strSeed, clamp, TAU, damp } from './core.js';
+import { mulberry32, strSeed, clamp, TAU, damp, X } from './core.js';
 import { templateFor, bodyFrom, moveExtra } from './charmodels.js';
 import { folkBody, folkFace, folkTick, folkHands, folkReady, paintOf } from './folk.js'; import { folkFor } from './folkwho.js';
 import { HEAVY_CLIPS } from './heavy-clips.js';
@@ -458,14 +458,15 @@ export function animate(m, dt, st) { unswing(m);
   if (m.gear.offhand) { T.armL[0] = -.55; T.foreL[0] = -.75; }
   if (st.sneak) { by -= m.folk ? .22 : .16; T.spine[0] += .48; T.head[0] -= .4; for (const k of ['legL', 'legR']) T[k][0] -= .5; for (const k of ['shinL', 'shinR']) T[k][0] += .95; T.armL[0] -= .3; T.armR[0] -= .3; T.footL[0] = T.footR[0] = -.4; }
   if (st.air) { T.legL = [-.7, 0, 0]; T.legR = [-.25, 0, 0]; T.shinL = [1.1, 0, 0]; T.shinR = [.6, 0, 0]; T.armL = [-.5, 0, .9]; T.armR = [-.5, 0, -.9]; }
-  stow(m, !st.dead && (st.swim || st.glide || st.climb || st.boat || st.ride && !st.act && !st.aim));
-  if (st.swim) ({ by, bz, brx, brz } = swimPose(m, T, p, st, sp, dt)); else if (st.climb) ({ by, bz, brx, brz } = climbPose(m, T, p, sp, dt)); else if (st.boat) sailPose(T, p);      // swim.js
+  stow(m, !st.dead && (st.swim || st.glide || st.climb || st.boat || st.work === 'angle' || st.ride && !st.act && !st.aim));
+  if (st.swim) ({ by, bz, brx, brz } = (st.mer ? merPose : swimPose)(m, T, p, st, sp, dt)); else if (st.climb) ({ by, bz, brx, brz } = climbPose(m, T, p, sp, dt)); else if (st.boat) sailPose(T, p);      // swim.js
   if (st.ride) { const g = Math.min(1, sp / 6); by = (m.folk ? (st.mountSurface ?? st.ride + .52) / m.root.scale.y - m.folk.seat : m.creation && st.mountSurface != null ? st.mountSurface / m.creation.scale - m.creation.seatBase : st.ride) + Math.abs(Math.sin(p.t * (5 + sp))) * .04 * g; T.spine = [.05 + g * .16, 0, 0]; T.head = [-g * .1, 0, 0]; T.legL = [-.95, 0, .5]; T.legR = [-.95, 0, -.5]; T.shinL = [1.25, 0, 0]; T.shinR = [1.25, 0, 0]; T.footL = [0, 0, 0]; T.footR = [0, 0, 0]; T.armL = [-.8, 0, .14]; T.armR = [-.8, 0, -.14]; T.foreL = [-.5, 0, 0]; T.foreR = [-.5, 0, 0]; }
   if (st.glide) { by = 0; T.armL = [-2.9, 0, .85]; T.armR = [-2.9, 0, -.85]; T.foreL = [-.15, 0, 0]; T.foreR = [-.15, 0, 0]; T.legL = [.25, 0, .05]; T.legR = [.45, 0, -.05]; T.shinL = [.35, 0, 0]; T.shinR = [.55, 0, 0]; T.spine = [-.08, 0, 0]; T.head = [-.15, 0, 0]; }      // hanging under Hobb's glider
   if (st.sit) { by = m.folk ? (st.seatSurface ?? .47) / m.root.scale.y - m.folk.seat : m.creation ? (st.seatSurface ?? .49) / m.creation.scale - m.creation.seatBase : by - .3; T.legL = [-1.5, 0, .08]; T.legR = [-1.5, 0, -.08]; T.shinL = [1.5, 0, 0]; T.shinR = [1.5, 0, 0]; T.armL = [-.5, 0, .1]; T.armR = [-.5, 0, -.1]; T.foreL = [-.7, 0, 0]; T.foreR = [-.7, 0, 0]; }
   const plays = playing(m, T, p, st.dead || st.sleep || st.act ? null : st.work); st.plays = plays && st.work !== 'hand' && st.work !== 'harp';      // Build 18.1: an instrument (bandart.js)
   if (plays) by += m.hop || 0;
   else if (st.work === 'hammer') { const k = Math.sin(p.t * 6); T.armR = [-1.3 + k * .7, 0, -.1]; T.foreR = [-.9 + k * .4, 0, 0]; T.spine[0] = .12 - k * .06; }
+  else if (st.work === 'angle') X.anglePose?.(m, T, st, p);
   else if (st.work === 'dig') { const k = Math.sin(p.t * 3.2); T.spine[0] = .5 + k * .25; T.armR = [-1.0 - k * .5, 0, .25]; T.armL = [-1.2 - k * .5, 0, -.25]; T.foreR = [-.5, 0, 0]; T.foreL = [-.4, 0, 0]; T.head[0] = -.2; }
   else if (st.work === 'sweep' || st.work === 'hoe') { const k = Math.sin(p.t * 3); T.spine = [.25, k * .25, 0]; T.armR = [-.9, 0, .3 + k * .2]; T.armL = [-.7, 0, -.2 + k * .2]; T.foreR = [-.6, 0, 0]; T.foreL = [-.9, 0, 0]; }
   else if (st.work === 'sing') { T.head[0] = -.35 + Math.sin(p.t * 2) * .08; T.armL = [-.4, 0, .5]; T.armR = [-.4, 0, -.5]; T.foreL = [-1.2, 0, 0]; T.foreR = [-1.2, 0, 0]; }

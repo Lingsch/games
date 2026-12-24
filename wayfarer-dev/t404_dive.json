@@ -1,0 +1,41 @@
+{
+ "url": "wayfarer/index.html",
+ "viewport": [
+  1000,
+  640
+ ],
+ "ready": "!!window.wf && !!document.querySelector('#title button')",
+ "timeout": 900,
+ "steps": [
+  {
+   "js": "wf.R.newGame({ name: 'Tester', people: 'human', calling: 'sellsword', look: { seed: 'face1' } }); document.getElementById('title').classList.add('hide'); wf.G.titleCam = false; wf.Gm.startGame(); wf.S.opts.noDelve = true; wf.S.opts.hints=false; wf.S.world.flags.tutDone=1; wf.S.quests.first={st:100}; document.getElementById('hud').classList.remove('hide'); window.w=n=>new Promise(r=>setTimeout(r,n)); window.run=async n=>{for(let k=0;k<n;k++){wf.step(1);if(k%6===0)await w(20)}}; window.BT=wf.X.bandTest; window.btn=t=>{const b=[...document.querySelectorAll('#modal .row, #modal button')].find(b=>b.textContent.includes(t));if(!b)return 'NO '+t+' | '+[...document.querySelectorAll('#modal .row')].map(b=>b.textContent).join(' / ');b.click();return 'ok'}; window.say=()=>document.querySelector('#modal .say')?.textContent||''; window.shut=()=>{const x=[...document.querySelectorAll('#modal .row')].find(b=>/Goodbye/.test(b.textContent));if(x)x.click();else if(wf.G.menu)document.querySelector('#modal [data-a=close]')?.click()}; 1; window.run=async n=>{const r=wf.G.renderer,f=r.render;r.render=()=>{};try{for(let k=0;k<n;k++){wf.step(1);if(k%12===0)await w(8)}}finally{r.render=f}wf.step(1);await w(8)}; window.key=(c,d)=>window.dispatchEvent(new KeyboardEvent(d?'keydown':'keyup',{code:c,bubbles:true})); window.tap=async c=>{key(c,1);await run(2);key(c,0);await run(2)}; window.errs=()=>(window.wfErrors||[]).slice(0,5); window.toasts=()=>[...document.querySelectorAll('#toasts > *')].map(e=>e.textContent).join(' | '); window.TS=[]; {const t0=wf.X.toast; wf.X.toast=(t,...a)=>{TS.push(String(t));return t0(t,...a)}} window.at=async(x,z,yaw=0,hh=12)=>{const {G,Gm,S}=wf;S.clock=1440*2+hh*60;Gm.enterCell('vale',{x,z,yaw});const p=G.player;p.x=x;p.z=z;p.yaw=yaw;G.camYaw=yaw+Math.PI;await run(12)}; window.under=async(x,z,yaw=0,hh=12,n=110)=>{await at(x,z,yaw,hh);const p=wf.G.player;p.st=100;p.hp=S0hp();p.dive=true;await run(n);return p.diveD}; window.S0hp=()=>wf.R.maxHp(); window.T9=()=>wf.S.quests; window.tpc=(npc,q)=>wf.X.topics(npc).find(t=>t.q.includes(q)); 1"
+  },
+  {
+   "js": "(async()=>{const {G,Gm,X,S,R}=wf,_r=G.renderer,_f=_r.render;_r.render=()=>{};try{await at(-40,300);const p=G.player;const sw=p.swim;await tap('KeyC');const d0=p.dive;await run(90);const a=p.diveD,u=!!G.under,far=S.stats.deepest;key('Space',1);await run(24);const b=p.diveD;key('Space',0);await run(70);const c=p.diveD;await tap('KeyC');await run(80);window.A1={sw,d0,a,u,far,b,c,up:p.diveD,dive:p.dive,un:!!G.under};return JSON.stringify(A1)}finally{_r.render=_f;wf.step(1);await w(30)}})()",
+   "expect": "A1.sw&&A1.d0&&A1.a>1.5&&A1.u&&A1.far>2.5&&A1.b<A1.a-.8&&A1.c>A1.b+.5&&A1.up===0&&!A1.dive&&!A1.un"
+  },
+  {
+   "js": "(async()=>{const {G,Gm,X,S,R}=wf,_r=G.renderer,_f=_r.render;_r.render=()=>{};try{await under(-40,300,.6);const {U}=await import('/wayfarer/js/toon.js');window.A2={fog:U.uFogFar.value,sea:U.uSea.value.y,wind:U.uWind?.value,sky:0,fish:X.fishTest.shoals.length,lies:X.floorTest.lies().length,err:errs()};return JSON.stringify(A2)}finally{_r.render=_f;wf.step(1);await w(30)}})()",
+   "wait": 300,
+   "shot": "dive_lake.png",
+   "expect": "A2.fog<90&&A2.sea>.5&&A2.fish>=2&&A2.err.length===0"
+  },
+  {
+   "js": "(async()=>{const {G,Gm,X,S,R}=wf,_r=G.renderer,_f=_r.render;_r.render=()=>{};try{const p=G.player;p.an.speed=0;await run(40);const H=p.model.pose.swH;key('KeyW',1);await run(16);const H2=p.model.pose.swH,v=p.an.speed;key('KeyW',0);window.A3={H,H2,v};return JSON.stringify(A3)}finally{_r.render=_f;wf.step(1);await w(30)}})()",
+   "expect": "A3.H>.8&&A3.H2<.5&&A3.v>.8"
+  },
+  {
+   "js": "(async()=>{const {G,Gm,X,S,R}=wf,_r=G.renderer,_f=_r.render;_r.render=()=>{};try{await under(-40,300,.6,12,40);const p=G.player;const b0=X.breath();await run(60);const b1=X.breath();TS.length=0;const h0=p.hp;await run(800);window.A4={b0,b1,b2:X.breath(),hurt:h0-p.hp,said:TS.filter(t=>/need air/.test(t)).length,bar:!!document.querySelector('#breath, .breath')};p.hp=S0hp();p.dive=false;const m0=X.musicTest.where().land;await run(90);A4.b3=X.breath();await run(210);A4.mus=[m0,X.musicTest.where().land];return JSON.stringify(A4)}finally{_r.render=_f;wf.step(1);await w(30)}})()",
+   "expect": "A4.mus[0]==='under_water'&&A4.mus[1]==='vale'&&A4.b1<A4.b0&&A4.b2===0&&A4.hurt>5&&A4.said>=1&&A4.b3>.3"
+  },
+  {
+   "js": "(async()=>{const {G,Gm,X,S,R}=wf,_r=G.renderer,_f=_r.render;_r.render=()=>{};try{const F=X.floorTest;let L=[],n=0;for(const [x,z] of [[-40,300],[-70,300],[-20,280],[-90,310]]){await under(x,z,.6,12,60);L=F.lies().filter(f=>f.k!=='weed');if(L.length)break}const p=G.player,f=L[0];window.A5={n:L.length};if(!f)return JSON.stringify(A5);const cnt=()=>S.inv.reduce((a,q)=>a+(q.n||1),0)+S.gold;p.x=f.x+.4;p.z=f.z;p.dive=true;await run(60);const pr=F.pool.find(o=>o.f===f&&!o.gone);const c0=cnt();for(let i=0;i<3;i++){if(!pr||F.lies().indexOf(f)<0)break;pr.act(pr);await run(6)}const d1=F.lies().includes(f);const key1=Object.keys(S.dove||{}).length;A5={n:L.length,k:f.k,name:pr&&pr.name,verb:pr&&pr.verb,got:cnt()-c0,d1,key1};S.clock+=1440*4;const kept=Object.keys(S.dove).length>0;X.seaAgain();for(const [x,z] of [[p.x,p.z],[-40,300],[-70,300],[-20,280],[-90,310]]){await under(x,z,.6,12,40);if(F.lies().length){A5.back=kept;break}}A5.err=errs();return JSON.stringify(A5)}finally{_r.render=_f;wf.step(1);await w(30)}})()",
+   "expect": "A5.n>0&&A5.name&&A5.got>0&&!A5.d1&&A5.key1>0&&A5.back&&A5.err.length===0"
+  },
+  {
+   "js": "(async()=>{const {G,Gm,X,S,R}=wf,_r=G.renderer,_f=_r.render;_r.render=()=>{};try{await under(-40,300,.6,12,60);const T=X.fishTest,p=G.player;const near=()=>Math.min(...T.shoals.flatMap(s=>s.f.filter(f=>!f.gone).map(f=>Math.hypot(f.x-p.x,f.y-p.y-.8,f.z-p.z))));p.st=100;await run(120);const calm=near();key('KeyW',1);key('ShiftLeft',1);await run(30);key('KeyW',0);key('ShiftLeft',0);const fear=T.fear();let got=0;const r0=Math.random;for(let k=0;k<30&&!got;k++){p.hp=S0hp();const s=T.shoals.find(s=>T.KIND[s.k].get&&s.f.some(f=>!f.gone));if(!s){await run(10);continue}const f=s.f.find(f=>!f.gone);p.x=f.x-.4;p.z=f.z;p.diveD=Math.max(0,-1.28-(f.y-.8));await run(4);if(T.held()){const n0=S.stats.handFish||0;Math.random=()=>.01;T.grab();Math.random=r0;await run(24);got=(S.stats.handFish||0)-n0}}window.A6={calm,fear,got,err:errs()};return JSON.stringify(A6)}finally{_r.render=_f;wf.step(1);await w(30)}})()",
+   "shot": "dive_fish.png",
+   "expect": "A6.calm<14&&A6.fear>.2&&A6.got>0&&A6.err.length===0"
+  }
+ ]
+}

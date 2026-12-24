@@ -21,7 +21,7 @@ export const gearReady = load('gear.bin?v=2').then(a => load('larder.bin?v=1').t
 const own = id => GEARX.has(id) || GOODS.has(id);
 export const hasGear = id => !!head[id];
 // the model an item is drawn with: its own, or for a spell the book or scroll of its school and rank
-const ALSO = { wicklamp: 'wicklamp0', x_broom: 'broom', x_tincrown: '' };
+const ALSO = { wicklamp: 'wicklamp0', x_broom: 'broom', x_rod: 'x_goodrod', x_tincrown: '' };
 export const goodsOf = (id, it, sp) => GOODS.has(id) ? id : id in ALSO ? ALSO[id] : sp && (it.type === 'scroll' || it.type === 'book') ? `${it.type === 'scroll' ? 'scroll' : 'tome'}_${sp.sch}_${sp.tier}` : it?.key && !GEARX.has(id) ? 'z_key' : id;
 export const whenGear = (id, f) => { if (head[id]) f(); else if (own(id)) { waiting.push([id, f]); ask(id); } else if (!settled) waiting.push([id, f]); };
 // one design at a time; a file that will not come is let go, and asked for again another day

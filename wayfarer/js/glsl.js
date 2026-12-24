@@ -84,7 +84,8 @@ Gd groundHere(vec3 tint){
   }
   if (pv > .015) { float st = vKind.y, L = st < .5 ? 7. : st < 1.5 ? 8. : st < 2.5 ? 2. : st < 3.5 ? 9. : 10.; vec3 pc = st < .5 ? vec3(.71, .675, .61) : st < 1.5 ? vec3(.73, .745, .765) : st < 2.5 ? vec3(.80, .56, .35) : st < 3.5 ? vec3(.58, .62, .49) : vec3(.27, .27, .31);
     Gd t = lay(L, P, gsz(L), pc * mix(vec3(1.10, 1.04, .94), vec3(.86, .92, 1.), smoothstep(.36, .64, na.g)) * (.88 + .24 * nb.b), 1.); if (st < 1.5) t.c = mix(t.c, vec3(.34, .46, .20) * (.6 + .9 * t.h), smoothstep(.50, .66, na.b * .6 + nb.a * .4) * smoothstep(.40, .12, t.h) * .85); if (st > 3.5) t.e = vec3(1., .42, .08) * smoothstep(.30, .06, t.h) * .85; if (pv < .985) over(g, pv, t, .16); else g = t; }
+  { float sd = uSea.x - vW.y; if (sd > .25) { float w = smoothstep(.35, 1.5, sd + (na.b - .5) * 1.4) * (1. - smoothstep(.30, .75, rk) * .8); if (w > .01) { Gd t = wild(3., P, 4., mix(vec3(.90, .83, .62), vec3(.56, .60, .47), smoothstep(.44, .64, na.r)) * (.84 + .30 * nb.g), .9, mb); over(g, w, t, .2); } } }      // nothing but sand and silt grows on the floor of a lake
   g.c *= .80 + .40 * mac; float wet = uWet * (.55 + .45 * (1. - g.h)); g.c *= 1. - .34 * wet; g.n *= 1. - .5 * wet * (1. - g.h);
-  if (vW.y < 0.) g.c = mix(g.c, g.c * vec3(.55, .78, .88), smoothstep(0., -1.6, vW.y));
+  if (vW.y < uSea.x && uSea.y < .5) g.c = mix(g.c, g.c * vec3(.55, .78, .88), smoothstep(0., -1.6, vW.y - uSea.x));
   return g;
 }`;

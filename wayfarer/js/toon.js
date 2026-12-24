@@ -17,7 +17,7 @@ export const U = {
   uCamPos: { value: new THREE.Vector3() }, uWind: { value: new THREE.Vector3(.11, 0, .08) }, uGlow: { value: 0 }, uArr: { value: null }, uArn: { value: null },
   uPL: { value: Array.from({ length: NL }, v4) }, uPLc: { value: Array.from({ length: NL }, () => new THREE.Vector4()) }, uNL: { value: 0 }, uPolar: { value: ONE },      // the small lights; each has a row in uPolar that says how far it sees, all round
   uSh0: { value: NOSH }, uSh1: { value: NOSH }, uShD: { value: NOSH }, uShM0: { value: new THREE.Matrix4() }, uShM1: { value: new THREE.Matrix4() }, uShMD: { value: new THREE.Matrix4() }, uShP: { value: new THREE.Vector4(0, .001, .001, .001) }, uShOff: { value: .05 },      // shadows: close by, far off, and of whatever moves
-  uBounce: { value: new THREE.Color(.94, .95, .9) }, uWet: { value: 0 }, uNz: { value: ONE }, uCl: { value: new THREE.Vector4(0, 0, 0, .0042) }, uTop: { value: ONE }, uTopP: { value: new THREE.Vector4(0, 0, 0, 0) }, uTopY: { value: 0 }, uMist: { value: new THREE.Vector4(0, 0, 5, .016) }, uFoot: { value: new THREE.Vector4(0, -99, 0, .9) },
+  uBounce: { value: new THREE.Color(.94, .95, .9) }, uWet: { value: 0 }, uNz: { value: ONE }, uCl: { value: new THREE.Vector4(0, 0, 0, .0042) }, uTop: { value: ONE }, uTopP: { value: new THREE.Vector4(0, 0, 0, 0) }, uTopY: { value: 0 }, uMist: { value: new THREE.Vector4(0, 0, 5, .016) }, uSea: { value: new THREE.Vector4(0, 0, 0, 0) }, uFoot: { value: new THREE.Vector4(0, -99, 0, .9) },
   uRel: { value: 1 }, uG: { value: one3([128, 128, 128, 128]) }, uGn: { value: one3([128, 128, 255, 255]) }, uGq: { value: new THREE.Vector4(1, 1, 0, 0) },      // the ground (ground.js)
 };
 
@@ -137,7 +137,7 @@ vec3 heldBase(vec3 b, vec3 n, float ground){
 `;
 const FRAG = /* glsl */`
 precision highp float; precision mediump sampler2DArray;
-uniform vec3 uSunDir, uSunCol, uShade, uFogCol, uCamPos, uTint, uCharDir, uCharShade; uniform float uFogNear, uFogFar, uFogMax, uBand, uSoft, uRim, uFlash, uAlpha, uGlow, uLit;
+uniform vec3 uSunDir, uSunCol, uShade, uFogCol, uCamPos, uTint, uCharDir, uCharShade; uniform float uTime, uFogNear, uFogFar, uFogMax, uBand, uSoft, uRim, uFlash, uAlpha, uGlow, uLit;
 #ifdef USE_ARR
 uniform highp sampler2DArray uArr, uArn; uniform float uRel;
 #endif
@@ -153,7 +153,7 @@ varying vec3 vCol; varying vec3 vN; varying vec3 vW; varying vec2 vUv; varying f
 ${DRAWN}
 #endif
 ${MEADOW}
-uniform vec4 uMist;
+uniform vec4 uMist; uniform vec4 uSea;      // the level of the water, whether the view is below it, how the light plays there (under.js)
 ${LUME}
 ${HELD}
 #ifdef USE_FX
@@ -259,9 +259,12 @@ void main(){
   #else
   c = min(c, .82) + .18 * (1. - exp(-max(c - .82, 0.) * 4.2));      // bright light settles into the colour instead of burning it white
   #endif
+  if (uSea.y > .5 && vW.y < uSea.x) { float dp = uSea.x - vW.y; vec2 q = vW.xz + vW.y * .45; float v = abs(texture(uNz, q * .118 + uTime * vec2(.012, .008)).r + texture(uNz, q * .143 - uTime * vec2(.010, .013)).g - 1.), up = clamp(n.y * .8 + .3, 0., 1.);      // the light that the waves throw on the floor
+    c += base * uSunCol * smoothstep(.13, .0, v) * up * uSea.z * exp(-dp * .10) * .72; c *= mix(vec3(1.), vec3(.52, .82, .94), 1. - exp(-dp * .16)); }
   c = mix(c, vec3(1.), uFlash);
   { vec3 vd = vW - uCamPos; float vl = max(length(vd), .001), hz = smoothstep(uFogNear, uFogFar, vD) * uFogMax; if (uMist.x > 0.) hz = max(hz, uMist.x * (1. - exp(-vl * uMist.w)) * smoothstep(uMist.y + uMist.z, uMist.y, vW.y));      // haze with distance, mist in the hollows at dawn, and both of them bright towards the sun
-    c = mix(c, mix(uFogCol, uSunCol, uShP.x * .40 * pow(max(dot(vd / vl, uSunDir), 0.), 5.)), hz); }
+    vec3 fc = uSea.y > .5 ? uFogCol * mix(.56, 1.5, smoothstep(-.6, .95, vd.y / vl)) : uFogCol;      // under water it is lighter overhead and darker below
+    c = mix(c, mix(fc, uSunCol, uShP.x * .40 * pow(max(dot(vd / vl, uSunDir), 0.), 5.)), hz); }
   gl_FragColor = vec4(c, uAlpha);
 }`;
 
@@ -342,7 +345,7 @@ export function waterMat() {
         float day = clamp(uSunDir.y * 3. + .35, 0., 1.);
         c *= mix(uShade * 1.05, uSunCol, day * .85 + .15);
         c = mix(c, uFogCol, smoothstep(uFogNear, uFogFar, vD) * uFogMax);
-        gl_FragColor = vec4(c, .93);
+        gl_FragColor = vec4(c, mix(.66, .93, smoothstep(.25, 2.2, vDepth)));      // over the shallows one sees what is under them
       }`,
     transparent: true, depthWrite: false,
   });

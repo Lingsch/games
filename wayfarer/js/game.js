@@ -153,7 +153,7 @@ export function enterCell(id, at = {}, first) {
   G.cell = c; syncDisplay(c); if (c.oakWeb) c.oakWeb.visible = !S.world.flags.oakOpen; c.sync?.(); G.scene.add(c.group); c.group.add(p.model.root); c.group.add(p.shadow); if (!G.ents.includes(p)) G.ents.push(p);
   const sp = at.x !== undefined ? at : (c.spots.in || { x: 0, z: 0 }); p.x = sp.x; p.z = sp.z; p.y = c.hgt(p.x, p.z); p.yaw = sp.yaw !== undefined ? sp.yaw : c.outdoor ? p.yaw : Math.PI; p.vx = p.vz = p.vy = 0; p.swim = false; p.act = null; p.boat = !!(first && id === 'vale' && S.world.boat?.on); if (S.world.boat) S.world.boat.on = p.boat; G.boatV = 0;
   if (!c.outdoor) c.backTo = at.back || c.backTo || c.b?.door || { x: 2, z: 60, yaw: Math.PI };
-  G.camYaw = p.yaw + Math.PI; G.camPitch = c.outdoor ? .28 : c.dungeon ? .56 : .66; G.camDist = c.outdoor ? 5.6 : c.dungeon ? 7 : 8.5; camD = G.camDist; camT.set(p.x, p.y + 1.5, p.z); G.lockOn = null; G.focus = null; G.fishing = null;
+  G.camYaw = p.yaw + Math.PI; G.camPitch = c.outdoor ? .28 : c.dungeon ? .56 : .66; G.camDist = c.outdoor ? 5.6 : c.dungeon ? 7 : 8.5; camD = G.camDist; camT.set(p.x, p.y + 1.5, p.z); G.lockOn = null; G.focus = null; if (G.fishing) X.reelIn?.();
   for (const o of c.loose || []) { o.gone = !!S.world.taken[o.id]; if (o.mesh) o.mesh.visible = !o.gone; } syncPots(c);
   if (!c.outdoor) for (const o of c.objs) if (o.kind === 'plant' && o.plant.mesh) o.plant.mesh.visible = !X.picked(o.id);
   c.dropObs = []; for (const d of S.world.drops) if (d.cell === id) addDropOb(c, d);
@@ -168,7 +168,7 @@ function updatePlayer(dt) {
   p.stun = Math.max(0, (p.stun || 0) - dt); const held = p.fx.some(f => f.id === 'hold') || p.stun > 0;
   let mx = I.mx, my = I.my; if (G.cut) { mx = my = 0; I.jumpTap = false; } if (p.seat) { if (Math.hypot(mx, my) > .3 || I.jumpTap) { X.stand?.(); I.jumpTap = false; } else { mx = my = 0; p.x = p.seat.x; p.z = p.seat.z; p.yaw = p.seat.yaw; p.vx = p.vz = 0; } } if (G.crow) { G.crow.mx = mx; G.crow.flap = G.crow.flap || !!I.jumpTap; mx = my = 0; I.jumpTap = false; } const mag = Math.min(1, Math.hypot(mx, my)); if (mag > 1e-3) { mx /= Math.max(1, Math.hypot(I.mx, I.my)); my /= Math.max(1, Math.hypot(I.mx, I.my)); }
   const a = G.camYaw + (X.reel?.(p) || 0), dx = -Math.sin(a) * my + Math.cos(a) * mx, dz = -Math.cos(a) * my - Math.sin(a) * mx, enc = R.carried() > R.carryMax(), ath = R.sk('athletics');
-  if (I.sneakTap && !p.swim && !p.ride) { p.sneak = !p.sneak; X.sfx?.('ui'); } if (p.swim || p.ride) p.sneak = false; if (I.sneakTap && p.swim) p.dive = !p.dive; if (!p.swim) p.dive = false;      // Build 15.0: sneak while swimming dives
+  if (I.sneakTap && !p.swim && !p.ride) { p.sneak = !p.sneak; X.sfx?.('ui'); } if (p.swim || p.ride) p.sneak = false; if (I.sneakTap && p.swim) p.dive = !p.dive; if (!p.swim) { p.dive = false; p.diveD = p.diveV = 0; }      // Build 15.0: sneak while swimming dives
   const sprint = !p.ride && I.sprint && mag > .5 && p.st > 1 && !enc && !p.sneak && !p.blocking && !p.act && !p.aim && p.grounded;
   let spd = p.swim ? (2.3 + R.sk('swim') * .025) * (R.hasPerk('swim', 1) ? 1.5 : 1) * (R.hasPerk('athletics', 2) ? 1.33 : 1) : p.sneak ? 1.9 + R.sk('sneak') * .014 : sprint ? 6.9 + ath * .022 : 4.5 + ath * .012;
   spd *= Math.max(.3, mag) * (p.swim ? 1 : 1 + (R.at('spd') - 40) * .004) * (X.moveK?.(p) ?? 1); if (p.blocking) spd *= .5; if (p.act?.slow) spd *= p.act.slow; if (p.aim > 0) spd *= .45; if (enc) spd = Math.min(spd, 1.3); spd *= (1 - Math.min(.8, R.fxSum(p.fx, 'slow') / 100)) * (1 + R.fxP('swift') / 100) * (S.cheat?.fast ? 3 : 1);
@@ -180,7 +180,7 @@ function updatePlayer(dt) {
   if (mag > .05 && !held && !p.act?.swing && !p.act?.roll && !p.aim && !(G.lockOn && (p.blocking || G.combatT > 0))) p.yaw += angDiff(p.yaw, Math.atan2(dx, dz)) * Math.min(1, dt * (p.ride ? 5 : p.glide ? 2.2 : 13));
   else if (G.lockOn && !G.lockOn.dead && !p.act?.roll && (p.blocking || G.combatT > 0)) p.yaw += angDiff(p.yaw, Math.atan2(G.lockOn.x - p.x, G.lockOn.z - p.z)) * Math.min(1, dt * 10);
   if (p.glide) { const s = 7.6 * (1 + .25 * Math.cos(angDiff(p.yaw, WIND.yaw))); p.vx = damp(p.vx, Math.sin(p.yaw) * s, 2.5, dt); p.vz = damp(p.vz, Math.cos(p.yaw) * s, 2.5, dt); }      // a glider goes where you face, better with the wind
-  if (mag > .1 && G.fishing) { G.fishing = null; X.toast?.('You reel in.'); }
+  if (mag > .3 && G.fishing) X.reelIn?.('You reel in.');
   // step, with the ground, walls and water all having a say
   const ox = p.x, oz = p.z, oh = c.hgt(ox, oz); p.x += p.vx * dt; p.z += p.vz * dt; if (!p.seat?.collider && !((p.glide || p.float) && p.y - oh > 11)) c.col.resolve(p, p.ride ? .6 : p.r, p.y);      // high on the glider you are over the roofs
   let gh = p.boat ? (c.water ?? 0) + .25 + (c.boat?.bob || 0) + (c.boat?.deck || 0) + (c.boat?.trim || 0) : c.hgt(p.x, p.z); const step = Math.hypot(p.x - ox, p.z - oz);
@@ -188,7 +188,7 @@ function updatePlayer(dt) {
   if (p.ride && c.water != null && gh < c.water - .5 && gh < oh) { p.x = ox; p.z = oz; gh = oh; p.vx = p.vz = 0; X.toast?.('Thursday does not swim.', 'warn', 'noswim'); }
   const wl = c.water; if (wl != null && gh < wl && R.fxP('waterWalk') > 0) gh = wl;      // Build 13.3: water walking
   const deep = wl != null && gh < wl - 1.25;
-  if (deep) { p.glide = false; if (!p.swim) { p.swim = true; V.splash(p.x, wl, p.z, 10); X.sfx?.('splash'); } p.y = damp(p.y, wl - 1.28 - (X.diveY?.(p, I, dt) || 0), 8, dt); p.vy = 0; p.grounded = false; if (step > .01 && Math.random() < dt * 4) V.splash(p.x, wl, p.z, 2); }
+  if (deep) { p.glide = false; if (!p.swim) { p.swim = true; V.splash(p.x, wl, p.z, 10); X.sfx?.('splash'); } p.y = damp(p.y, wl - 1.28 - (X.diveY?.(p, I, dt) || 0), 8, dt); if (p.diveD > .4) p.y = Math.max(p.y, c.hgt(p.x, p.z) + .34); p.vy = 0; p.grounded = false; if (step > .01 && Math.random() < dt * 4) V.splash(p.x, wl, p.z, 2); }
   else { if (p.swim) { p.swim = false; p.grounded = true; p.y = Math.max(p.y, gh); }
     if (p.grounded) p.glide = false;
     if (I.jumpTap && p.barrel) X.barrelOut?.();      // and out you leap
@@ -209,8 +209,7 @@ function updatePlayer(dt) {
   p.mp = Math.min(mmp, p.mp + dt * (.5 + mmp * .012) * (1 + (R.at('wil') - 40) * .015) * (X.needK?.('mpr') ?? 1)); if (!(G.combatT > 0) && (X.needK?.('hpr') ?? 1) > 0) p.hp = Math.min(mhp, p.hp + dt * (.25 + mhp * .002)); p.hp = Math.min(p.hp, mhp); p.st = Math.min(p.st, mst);
   if (p.bound) { p.bound.t -= dt * (G.combatT > 0 && X.hasTree?.('bi_fight') ? 0 : 1); if (p.bound.t <= 0) { p.bound = null; X.regear(); X.toast?.('The bound blade fades.'); } }
   if (p.fx.some(f => f.id === 'invis') && (p.act?.swing)) p.fx = p.fx.filter(f => f.id !== 'invis');
-  if (G.fishing) { G.fishing.t -= dt; if (G.fishing.t <= 0) { const fl = G.fishing; G.fishing = null; if (fl.big && Math.random() < .12) { X.toast?.('Something takes the line, and then it takes the rod, and then it comes up to look at you. It has only the one eye.', 'warn'); V.splash(p.x, 0, p.z + 2.5, 16); X.sfx?.('splash'); G.shake = Math.max(G.shake || 0, .5); riseThing(p.x + Math.sin(p.yaw) * 8.5, p.z + Math.cos(p.yaw) * 8.5); }
-    else if (Math.random() < .5 + R.sk('forage') * .005) { fishCatch(fl, Math.random()); R.gain('forage', 4); V.splash(p.x, 0, p.z + 2.5, 8); } else X.toast?.('There is nothing on it. The lake has kept it.'); } }
+  X.angle?.(dt, p, I);
 }
 // what bites: perch, mostly; pearls, pike and eels sometimes; the golden carp once
 export function fishCatch(fl, r) {
@@ -369,6 +368,7 @@ function openStorage(o) {
 // Pressed while a blow is still finishing: it is kept for half a second, and done as soon as your hands are free
 let useQ = 0; const soon = () => { const p = G.player; if (!p.act || !G.focus || G.menu || p.dead) return false; useQ = G.time + .5; return true; };
 export function interact() {
+  if (G.fishing) return;      // E pulls (angling.js)
   if (G.focus?.precise && (!G.input.precise || (!G.cell.roomAsset?.visible && !byOrchard(G.cell)) || S.opts.art === false)) return;
   if (G.focus?.thing && !G.player.carry) return soon() || X.useThing(G.focus.thing);
   if (useDisplay(commit) || G.focus?.ob?.kind === 'display' || X.carryKey?.()) return;
@@ -432,7 +432,7 @@ export function interact() {
   if (o.kind === 'dig') { if (!S.inv.some(e => ITEMS[e.id].tool === 'shovel')) { X.toast?.('The earth is soft here. Somebody has dug it, not long ago. You would need a shovel.', 'warn'); X.sfx?.('deny'); return; } S.world.flags['dug_' + o.id] = 1; p.act = { name: 'chop', t: 0, dur: .7, hitU: 2 }; V.dust(o.x, o.y, o.z, 7); X.sfx?.('land'); R.gain('athletics', 8); emit('unearth', o.id); return; }
   if (o.kind === 'touch') { if (o.act) return o.act(o); X.toast?.(o.say || 'Nothing happens.'); X.sfx?.('ui'); emit('look', o.id); return; }
   if (o.kind === 'boat') return p.boat ? (c.boat.haul ? haulUp() : leaveBoat()) : boardBoat(o);
-  if (o.kind === 'fishing') { if (G.fishing) return; const rod = R.itemCount('x_goodrod') > 0; G.fishing = { t: (3 + Math.random() * 5) * (rod ? .6 : 1), luck: (o.luck || 0) + (rod ? .04 : 0), big: o.big }; p.yaw = 0; p.act = { name: 'cast', t: 0, dur: .6, hitU: 2 }; X.toast?.('You cast a line and wait.'); return; }
+  if (o.kind === 'fishing') return X.fish?.(o);      // angling.js
   if (o.kind === 'climb') { if (o.up && R.sk('acrobatics') < o.need && R.sk('athletics') < o.need + 15) { X.toast?.(`You get a third of the way up, and you cannot hold on. (Acrobatics ${o.need})`, 'warn'); X.sfx?.('deny'); return; }
     p.x = o.to.x; p.z = o.to.z; p.yaw = o.to.yaw; p.y = c.hgt(p.x, p.z); p.vx = p.vz = p.vy = 0; p.grounded = true; if (o.up) { R.gain('acrobatics', 12); X.toast?.('You climb, hand over hand. Do not look down.'); } X.sfx?.('land'); return; }
   if (o.kind === 'sealed' && o.id === 'folly') { const b = G.ents.find(e => e.key === 'plumb' && !e.dead); if (b) return X.talk?.(b); }
@@ -611,8 +611,8 @@ let tA = 0, tB = 0, tSave = 60, tSmoke = 0, tFire = 0, tWind = 2;
 const rideLift = p => { const q = p.ride.model; return q?.seat ? (q.body.position.y + q.seat) * q.root.scale.y / p.model.root.scale.y - .56 : .36; };
 function animEnt(e, dt) {
   const m = e.model, st = e.ast || (e.ast = {}), p = G.player; st.speed = e.an.speed; st.dead = e.dead ? Math.min(1, e.deadT / .55) : 0; st.act = e.act ? { name: e.act.name, u: Math.min(1, e.act.t / e.act.dur), c: S.opts?.newAnim === false ? null : e.act.clip, hk: e.act.hk, dir: e.act.dir, h: e.act.hitU > 1 ? .55 : e.act.hitU, k: e.act.heavy ? 1.45 : e.act.lunge ? 1.25 : 1, upper: e.act.upper } : null; st.hurt = e.hurt;
-  if (e === p) { st.work = G.busk ? 'fiddle' : p.gesture ? p.gesture.name : null; st.sit = !!p.seat; st.sneak = p.sneak; st.block = p.blocking; st.air = !p.grounded && !p.swim; st.swim = p.swim; st.dive = p.diveD || 0; st.climb = !!p.wc; st.boat = !!p.boat; if (p.wc) st.air = false; st.aim = p.aim || 0; st.push = !!p.pushing && !p.act; st.mood = null; st.ride = p.ride ? rideLift(p) : 0; if (p.ride) st.air = false; st.glide = !!p.glide; if (p.glide) st.air = false; const t = G.lockOn || G.focus?.ent || G.focus?.ob; st.look = t && t !== p && !G.menu ? lookAt(p, t, 9) : 0; if (!st.look && p.an.speed < .1 && !p.act && !p.swim) st.look = glance(p); }
-  else { const busy = e.ai.tgt || e.goal || e.ai.alertT > 0 || e.dead; st.talk = e.talking; st.work = e.bear || (busy ? null : e.pose?.act && e.pose.act !== 'sit' ? e.pose.act : e.work || null); st.sit = !busy && e.pose?.act === 'sit'; st.sleep = e.asleep && !e.dead; st.bedY = .52; st.graze = e.ai.graze && !e.ai.tgt; st.air = !!e.fly; st.aim = e.act?.name === 'shoot' ? 1 : 0; st.mood = e.yielded ? 'hurt' : e.ai.tgt ? 'angry' : null;
+  if (e === p) { st.work = G.busk ? 'fiddle' : G.fishing ? 'angle' : p.gesture ? p.gesture.name : null; st.sit = !!p.seat; st.sneak = p.sneak; st.block = p.blocking; st.air = !p.grounded && !p.swim; st.swim = p.swim; st.dive = p.diveD || 0; st.diveV = p.diveV || 0; st.climb = !!p.wc; st.boat = !!p.boat && !G.fishing; if (p.wc) st.air = false; st.aim = p.aim || 0; st.push = !!p.pushing && !p.act; st.mood = null; st.ride = p.ride ? rideLift(p) : 0; if (p.ride) st.air = false; st.glide = !!p.glide; if (p.glide) st.air = false; const t = G.lockOn || G.focus?.ent || G.focus?.ob; st.look = t && t !== p && !G.menu ? lookAt(p, t, 9) : 0; if (!st.look && p.an.speed < .1 && !p.act && !p.swim) st.look = glance(p); }
+  else { const busy = e.ai.tgt || e.goal || e.ai.alertT > 0 || e.dead; st.talk = e.talking; st.work = e.bear || (busy ? null : e.pose?.act && e.pose.act !== 'sit' ? e.pose.act : e.work || null); st.sit = !busy && e.pose?.act === 'sit'; st.sleep = e.asleep && !e.dead; st.bedY = .52; st.graze = e.ai.graze && !e.ai.tgt; st.air = !!e.fly; st.aim = e.act?.name === 'shoot' ? 1 : 0; st.mood = e.yielded ? 'hurt' : e.ai.tgt ? 'angry' : null; if (e.sea) X.seaBody?.(e, st);      // the people of the lower town (drowned.js)
     st.look = m.kind !== 'human' || busy || e.asleep ? 0 : e.sees || e.talking ? lookAt(e, p, 7) : !st.work && !st.sit && e.an.speed < .1 ? glance(e) : 0;
     if ((st.work === 'sing' || st.work === 'fiddle') && Math.random() < dt * 1.5 && dist(e, p) < 40) { V.note(e.x, e.y + 2, e.z); if (st.work === 'sing' && Math.random() < .3) X.sfx?.('sing'); } }
   st.hurtA = e.hurtA || 0; const rx = S.opts?.newAnim === false ? null : reactNow(e, dt);
@@ -636,20 +636,20 @@ function updateCamera(dt) {
   X.bowFrame?.(dt); if (X.camMode?.(dt, cam)) { U.uCamPos.value.copy(cam.position); U.uSee.value.set(cam.position.x, cam.position.y, cam.position.z, 0); X.cutCam?.(cam); return; }
   const ak = X.aimK?.(dt) || 0, fk = X.fightView?.(dt) || 0, [fvx, fvz] = X.fightAt?.() || [0, 0];      // a foe close ahead: the view lifts, and looks between the two of you (melee.js)
   const t = G.lockOn; if (t) { if (t.dead || t.gone || dist(t, p) > 34) G.lockOn = null; else G.camYaw += angDiff(G.camYaw, Math.atan2(p.x - t.x, p.z - t.z) + (X.fightSide?.(t) || 0)) * (1 - Math.exp(-4.5 * dt)); }
-  const ca = X.camAt?.(); if (ca) { camT.x = damp(camT.x, ca.x, 9, dt); camT.z = damp(camT.z, ca.z, 9, dt); camT.y = damp(camT.y, ca.y, 9, dt); } else { camT.x = damp(camT.x, p.x + fvx, 16, dt); camT.z = damp(camT.z, p.z + fvz, 16, dt); camT.y = damp(camT.y, p.y - fk * .25 + (p.sneak ? 1.2 : 1.55) * p.model.L.h + (p.swim ? .5 : p.ride ? .45 : p.glide ? .45 : 0), 10, dt); }
+  const ca = X.camAt?.(); if (ca) { camT.x = damp(camT.x, ca.x, 9, dt); camT.z = damp(camT.z, ca.z, 9, dt); camT.y = damp(camT.y, ca.y, 9, dt); } else { camT.x = damp(camT.x, p.x + fvx, 16, dt); camT.z = damp(camT.z, p.z + fvz, 16, dt); camT.y = damp(camT.y, p.y - fk * .25 + (p.sneak ? 1.2 : 1.55) * p.model.L.h + (p.swim ? .5 - 1.2 * Math.min(1, (p.diveD || 0) / 1.2) : p.ride ? .45 : p.glide ? .45 : 0), 10, dt); }
   const pit = G.camPitch + Math.max(0, (X.fightPitch?.() ?? .54) - G.camPitch) * fk, cp = Math.cos(pit), dx = Math.sin(G.camYaw) * cp, dy = Math.sin(pit), dz = Math.cos(G.camYaw) * cp; let d = G.camDist + (4.1 - G.camDist) * ak;      // Build 12.3: further back while aiming, so the archer and the bow both read
   let lift = 0, wall = false;       // outdoors a wall behind you pulls the view in, and lifts it so your own head is not all you see; underground the view stays high, over the walls
-  if (c.outdoor || c.far || c.makers) { for (let s = 1.7; s < d; s += .5) if (c.col.blocked(camT.x, camT.z, camT.x + dx * s, camT.z + dz * s)) { d = Math.max(1.5, s - .9); wall = true; break; } camD = d < camD ? d : damp(camD, d, 5, dt); d = camD; if (d < 2.8) lift = (2.8 - d) * .65 * (1 - ak); }
-  const sx = Math.cos(G.camYaw) * 1.3 * ak, sz = -Math.sin(G.camYaw) * 1.3 * ak; let cx = camT.x + dx * d + sx, cy = camT.y + dy * d + lift + .3 * ak, cz = camT.z + dz * d + sz; if (c.outdoor || c.far || c.makers) { const gy = c.hgt(cx, cz) + .45; if (cy < gy) cy = gy; if (c.water != null && cy < c.water + .3) cy = c.water + .3; }
+  if (c.outdoor || c.far || c.makers) { for (let s = 1.7; s < d; s += .5) if (c.col.blocked(camT.x, camT.z, camT.x + dx * s, camT.z + dz * s)) { d = Math.max(1.5, s - .9); wall = true; break; } if (p.swim && p.diveD > .85 && X.seaDist) d = X.seaDist(c, camT, dx, dz, d); camD = d < camD ? d : damp(camD, d, 5, dt); d = camD; if (d < 2.8) lift = (2.8 - d) * .65 * (1 - ak); }
+  const sx = Math.cos(G.camYaw) * 1.3 * ak, sz = -Math.sin(G.camYaw) * 1.3 * ak; let cx = camT.x + dx * d + sx, cy = camT.y + dy * d + lift + .3 * ak, cz = camT.z + dz * d + sz; if (c.outdoor || c.far || c.makers) { const gy = c.hgt(cx, cz) + .45; if (cy < gy) cy = gy; if (c.water != null) cy = X.seaCam ? X.seaCam(c, p, cy, gy) : Math.max(cy, c.water + .3); }
   cam.position.set(cx, cy, cz); if (G.shake > 0) { G.shake = Math.max(0, G.shake - dt * 2.6); const k = G.shake * G.shake * .2; cam.position.x += (Math.random() - .5) * k; cam.position.y += (Math.random() - .5) * k; cam.position.z += (Math.random() - .5) * k; }      // a jolt when you are hit hard
   { const f = (G.fov0 || 52) + (p.ride ? clamp((p.an.speed - 6.5) / 3.5, 0, 1) * 7 : 0) - ak * (4 + (p.aim || 0) * 7); const nr = wall ? clamp(d * .42, .2, 1) : .2; if (Math.abs(cam.near - nr) > .01) { cam.near = nr; cam.updateProjectionMatrix(); } if (Math.abs(cam.fov - f) > .05) { cam.fov = damp(cam.fov, f, 3, dt); cam.updateProjectionMatrix(); } }      // the view opens out at a gallop. With a wall close behind the view, whatever sticks out of that wall (a sill, a step, a sign) is not drawn across it
   cam.lookAt(camT.x + sx, camT.y + .3 * ak, camT.z + sz); U.uCamPos.value.copy(cam.position); U.uSee.value.set(camT.x, camT.y - .3, camT.z, c.dungeon ? 1.7 : X.seeThru?.(p) || (c.outdoor || c.far ? -1.2 : 0)); X.cutCam?.(cam);
 }
 function updateLights(dt) {
   clearLights(); const p = G.player, c = G.cell, L = [], fl = .92 + Math.sin(G.time * 11) * .05 + Math.sin(G.time * 23.7) * .04;
-  if (S.eq.light || R.hasFxP('light')) addLight(p.x, p.y + 1.8, p.z, 12.5, 1.0 * fl, .8 * fl, .45 * fl);
+  if (S.eq.light || R.hasFxP('light')) addLight(p.x, p.y + 1.8, p.z, 12.5, 1.0 * fl, .8 * fl, .45 * fl); else if (R.fxP('light') > 0) addLight(p.x, p.y + 1.7, p.z, 9.5, .74, .78, .62);      // a cloak with some of the daylight in it
   for (const f of c.fires) { const d = Math.hypot(f.x - p.x, f.z - p.z); if (d < 36) L.push([d, f.x, f.y + .4, f.z, 10, f.c || [1, .62, .28]]); }
-  for (const f of c.glows || []) { if (f.dusk && !(env.night > .25)) continue; const d = Math.hypot(f.x - p.x, f.z - p.z); if (d < 26) L.push([d + 4, f.x, f.y + .3, f.z, 6, f.c]); }      // candles, tanks and the like: they shine a little, and nobody is warmed or seen by them
+  for (const f of c.glows || []) { if (f.dusk && !(env.night > .25)) continue; const d = Math.hypot(f.x - p.x, f.z - p.z); if (d < 26) L.push([d + 4, f.x, f.y + .3, f.z, f.r || 6, f.c]); }      // candles, tanks and the like: they shine a little, and nobody is warmed or seen by them
   if (c.outdoor) { const n = env.night; for (const q of c.lamps) { const lit = !S.world.lampsOut[q.id]; q.flame.visible = lit && n > .15; if (!lit || n < .25) continue; const d = Math.hypot(q.x - p.x, q.z - p.z); if (d < 32) L.push([d + 3, q.x, q.y, q.z, 9.5, [.95 * n, .78 * n, .45 * n]]); } }
   if (c.quayLamps && env.night > .12) {
     const n = (env.night - .12) / .88;
@@ -664,8 +664,8 @@ function updateLights(dt) {
   L.sort((a, b) => a[0] - b[0]); for (const l of L.slice(0, 7)) addLight(l[1], l[2], l[3], l[4], l[5][0] * fl, l[5][1] * fl, l[5][2] * fl);
   if (c.outdoor && env.rain > .05) for (let i = 0; i < 2; i++) if (Math.random() < env.rain) { const x = p.x + (Math.random() - .5) * 18, z = p.z + (Math.random() - .5) * 18, y = c.hgt(x, z); if (y > (c.water || -99)) V.drip(x, y, z); }
   X.rain?.((env.rain || 0) * (c.outdoor ? 1 : .3));
-  if (c.outdoor) { tWind -= dt; if (tWind <= 0) { tWind = 1.4 + Math.random() * 3.2; const a = Math.random() * TAU, r = 7 + Math.random() * 20; V.wind(p.x + Math.sin(a) * r - 4, p.y + 1.5 + Math.random() * 5, p.z + Math.cos(a) * r - 3); if (Math.random() < .5) V.leaf(p.x + Math.sin(a) * r * .6, p.y + 4, p.z + Math.cos(a) * r * .6); } }
-  if (c.outdoor && env.night > .7 && !(env.rain > .1) && Math.random() < dt * 8) { const a = Math.random() * TAU, r = 2 + Math.random() * 12, x = p.x + Math.sin(a) * r, z = p.z + Math.cos(a) * r, y = c.hgt(x, z); if (y > (c.water ?? -99) + .2 && Math.hypot(x, z) > 58 && landOf(x, z) !== 'east') V.firefly(x, y + .4 + Math.random() * 1.3, z); }      // fireflies over the fields at night
+  if (c.outdoor && !G.under) { tWind -= dt; if (tWind <= 0) { tWind = 1.4 + Math.random() * 3.2; const a = Math.random() * TAU, r = 7 + Math.random() * 20; V.wind(p.x + Math.sin(a) * r - 4, p.y + 1.5 + Math.random() * 5, p.z + Math.cos(a) * r - 3); if (Math.random() < .5) V.leaf(p.x + Math.sin(a) * r * .6, p.y + 4, p.z + Math.cos(a) * r * .6); } }
+  if (c.outdoor && !G.under && env.night > .7 && !(env.rain > .1) && Math.random() < dt * 8) { const a = Math.random() * TAU, r = 2 + Math.random() * 12, x = p.x + Math.sin(a) * r, z = p.z + Math.cos(a) * r, y = c.hgt(x, z); if (y > (c.water ?? -99) + .2 && Math.hypot(x, z) > 58 && landOf(x, z) !== 'east') V.firefly(x, y + .4 + Math.random() * 1.3, z); }      // fireflies over the fields at night
   if (c.outdoor && c.water != null && Math.random() < dt * .6) { const a = Math.random() * TAU, r = 8 + Math.random() * 24, x = p.x + Math.sin(a) * r, z = p.z + Math.cos(a) * r; if (c.hgt(x, z) < c.water - 1.2) V.splash(x, c.water, z, 2); }      // fish rising
   tSmoke -= dt; if (tSmoke <= 0) { tSmoke = .55; for (const e of c.emit) if (Math.hypot(e.x - p.x, e.z - p.z) < 110 && !X.coldHearth?.(e)) V.smoke(e.x, e.y, e.z); }
   tFire -= dt; if (tFire <= 0) { tFire = .09; for (const f of c.fires) if (!f.day && Math.hypot(f.x - p.x, f.z - p.z) < 30) V.fire(f.x, f.y, f.z, .5, f.c); if (S.eq.light === 'torch' && p.model.mounts.off) V.fire(p.x + Math.sin(p.yaw + 1.2) * .35, p.y + 1.55 * p.model.L.h, p.z + Math.cos(p.yaw + 1.2) * .35, .3); }

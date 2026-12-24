@@ -47,11 +47,11 @@ Object.assign(LORE, {
 // ---------- the Far Lands: people talk about their own land (Build 11.8) ----------
 // In a far land the seed has already made the land's name, its look, its ruler, its trouble, its god, its deep
 // place and its towns. Anyone living there can tell you about them, in plain words.
-import { G, X } from './core.js';
+import { G, X } from './core.js'; import { fill } from './farscript.js';
 const capF = t => t ? t.charAt(0).toUpperCase() + t.slice(1) : t;
 const nrmF = raw => String(raw || '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9 ?]/g, ' ').replace(/\s+/g, ' ').trim();
 const hasW = (t, s) => !!s && t.includes(nrmF(s).replace(/^the /, ''));
-const fillF = (t, L) => String(t || '').replace(/\{R\}/g, L.ruler?.name || 'the ruler').replace(/\{L\}/g, L.name).replace(/\{T\}/g, L.town).replace(/\{[NP]2?\}/g, L.folkNames?.[0]?.name || 'somebody').replace(/\{G\}/g, L.god || 'the god').replace(/\{[A-Z0-9]+\}/g, 'someone');
+const fillF = (t, L) => fill(String(t || '').replace(/\{R\}/g, L.ruler?.name || 'the ruler'), L, () => .3);
 const dot = t => { t = String(t || '').trim(); return !t ? t : /[.!?]$/.test(t) ? t : t + '.'; };
 function farSay(text) { const L = G.cell?.far; if (!L || L.makers) return null; const R0 = L.ruler || {}, T = L.threat || {}, D = L.dungeon || {};
   if (/\b(where am i|what is this place|what place is this|tell me about (here|this place|this land|your land|the land)|this land|what land|what country|where is this)\b/.test(text))
