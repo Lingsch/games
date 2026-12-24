@@ -5,7 +5,7 @@ import { Effects } from './effects.js';
 
 const EPS = 1e-6;
 export const copy = o => (o == null ? o : JSON.parse(JSON.stringify(o)));
-export const bare = c => ({ id: c.id, rank: c.rank, suit: c.suit, owner: c.owner, up: c.up || null, seal: c.seal || null, ...(c.temp ? { temp: true } : null) });
+export const bare = c => ({ id: c.id, rank: c.rank, suit: c.suit, owner: c.owner, up: c.up || null, seal: c.seal || null, ...(c.mark ? { mark: c.mark } : null), ...(c.temp ? { temp: true } : null) });
 
 export class BaseTable {
   constructor(state) {

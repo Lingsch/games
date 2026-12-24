@@ -17,6 +17,9 @@ const x1 = v => Math.round((1 + v) * 1000) / 1000;
 const plus = (v, what) => `{+${Math.round(v * 100) / 100} ${what}}`;
 const times = v => `{x${Math.round(v * 100) / 100} mult}`;
 
+const mosaic = combos => 4 * Math.min(6, Object.values(combos).filter(c => c.level >= 3).length);
+const scales = run => Math.min(7, run.s.stats.sold || 0);
+
 // Can four different cards of the pile stand for the four suits?
 function fourSuits(s) {
   const lists = SUITS.map(k => s.cards.map((c, i) => (s.suit(c, k) ? i : -1)).filter(i => i >= 0));
@@ -199,6 +202,45 @@ export const JOKER_LOGIC = {
   flood_marker: learns('flush'),
   hand_mirror: learns('mirror'),
   moon_calendar: learns('fifteen', 'twentyone'),
+
+  // --- table tricks and late market offers
+  river_heron: pile((s, t) => { if (t.s.lastWin?.seat > 0) s.chips(110); }),
+  raised_palm: {
+    mods: { fool: (v, { t }) => t.s.bluff.used ? v : Math.min(1, v + 0.45) },
+    on: { fooled: ({ t }, me) => { if (t.s.stats.fooled === 1) { t.addGold(4, 'joker'); me.say('+4 gold'); } } },
+  },
+  glyph_cutter: perCard(c => c.mark, s => s.chips(45)),
+  ink_rubbing: again(c => c.mark),
+  flood_priest: { on: { won: ({ t, cards }, me) => {
+    if (cards.length >= 10 && !t.s.saved[me.key] && t.makeItem('god')) { t.s.saved[me.key] = true; me.say('God card'); }
+  } } },
+  night_lamp: {
+    init: () => ({ n: 3 }),
+    on: {
+      pile: ({ s, t }) => { if (!t.s.stats.wrongs) s.xmult(1.8); },
+      settle: (x, me) => { if (me.grow('n', -1) <= 0) me.die(); },
+    },
+    now: me => n(me) === 1 ? '{1 round left}' : '{' + n(me) + ' rounds left}',
+  },
+  ferryman: {
+    ...use(1, ({ t }, me) => { t.addGold(-3, 'joker'); t.s.saved[me.key] = true; me.say('Next slap x3'); }, ({ t }) => t.s.gold >= 3),
+    ...pile((s, t, me) => {
+      if (s.how === 'slap' && t.s.saved[me.key]) { s.xmult(3); delete t.s.saved[me.key]; }
+    }),
+  },
+  mirror_bank: again(c => c.owner > 0),
+  paved_court: { ...pile((s, t) => s.mult(mosaic(t.s.combos))), now: (me, { run }) => plus(mosaic(run.s.combos), 'mult') },
+  vault_key: pile((s, t) => s.xmult(t.s.keeper ? 2.5 : 0.85)),
+  market_scales: {
+    // Sales are tracked by the run, including those made before buying the Scales.
+    init: () => ({ n: 0 }),
+    on: {
+      sit: ({ run }, me) => { me.grow('n', scales(run) - n(me)); },
+      pile: ({ s }, me) => { s.xmult(x1(0.2 * n(me))); },
+    },
+    now: (me, { run }) => times(1 + 0.2 * scales(run)),
+  },
+  twin_horizons: pile(s => s.combos.length >= 2 ? s.xmult(2.5) : s.chips(25)),
 
   // --- copies
   your_own_shadow: { copies: 'right' },

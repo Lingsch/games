@@ -20,12 +20,12 @@ export const KEEPER_LOGIC = {
   khnum: { mods: { cardChips: (v, { card }) => (isCourt(card) ? 0 : v) } },
   nephthys: { on: { play: ({ t, seat, card }) => {
     const m = t.s.mine;
-    if (seat && t.s.seats[seat].id === 'nephthys' && m && t.rng.chance(0.5)) Object.assign(card, { rank: m.rank, suit: m.suit, up: m.up, seal: m.seal, copied: true });
+    if (seat && t.s.seats[seat].id === 'nephthys' && m && t.rng.chance(0.5)) Object.assign(card, { rank: m.rank, suit: m.suit, up: m.up, seal: m.seal, mark: m.mark || null, copied: true });
   } } },
   sekhmet: { on: { lostPile: ({ t, seat }) => { const p = t.s.seats[seat]; if (p.id === 'sekhmet') { p.boost *= 0.93; t.emit('quicken', { seat }); } } } },
   set: { on: { lostPile: ({ t, seat }) => { if (t.s.seats[seat].id === 'set' && t.you.stack.length > 1) { t.rng.shuffle(t.you.stack); t.emit('shuffle', { seat: 0, by: seat }); } } } },
   medjed: { blinds: true },
-  geb: { mods: { bet: v => v * 1.5 } },
+  geb: { mods: { bet: v => v * 1.25 } },
   apep: { mods: { darkAfter: v => (v > 0 ? Math.min(v, 800) : 800), hurry: v => v + 0.1 } },
   ammit: { on: { taking: ({ t }) => t.eat(Math.floor(t.s.pile.length / 2)) } },
   osiris_boss: { on: { dying: ({ t, p }) => {

@@ -31,7 +31,7 @@ export const KEEPER_LOGIC = {
   quiet: { mods: { quiet: (v, { p }) => p.id === 'quiet' } },
   twins: {},
   swallower: { on: { took: ({ t, p }) => { if (is(t, p, 'swallower')) t.cap(p, 10); }, start: ({ t }) => { for (const p of t.rivals) if (is(t, p, 'swallower')) t.cap(p, 10); }, lap: ({ t }) => { for (const p of t.rivals) if (is(t, p, 'swallower')) t.cap(p, 10); } } },
-  weigher: { mods: { bet: v => v * 1.5 } },
+  weigher: { mods: { bet: v => v * 1.25 } },
   maat_boss: { on: { forces: ({ t, play, able, who, worst }) => { if (play.lie && play.prev) who.p = ordered(t, able, 'maat_boss') || worst; } } },
   anubis_boss: { on: { pile: ({ s, t }) => { if (t.s.told.lies > t.s.told.truths) s.xmult(0.5); } } },
   // Six people run out of cards quickly, so a judge who does just leaves, and only the hardest heart ends it there

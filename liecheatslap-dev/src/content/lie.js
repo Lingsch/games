@@ -111,6 +111,19 @@ export const JOKERS = [
   J('loose_count', 'Loose Count', 'U', 6, 'Twin Truths count as {Whole Truths} and Bold Lies as {Whoppers}'),
   J('close_enough', 'Close Enough', 'R', 9, 'Cards one rank away count as {the truth}'),
   J('fine_print', 'Fine Print', 'R', 9, 'A play with at least one true card {counts as the truth} when you are called'),
+  // --- table tricks and late market offers
+  J('scarlet_ink', 'Scarlet Ink', 'C', 5, 'Each marked card you play gives {+8 mult} when it scores', { needsMark: true }),
+  J('reed_case', 'Reed Case', 'C', 5, 'Catch a liar for a {spell}. Once a round, if you have room'),
+  J('short_memory', 'Short Memory', 'C', 4, '{+60 chips} if you play the same number of cards as your previous play'),
+  J('ox_cart', 'Ox Cart', 'U', 6, 'On a Catch or Bait, every marked card scores {two more times}', { needsMark: true, minGate: 2 }),
+  J('linen_bond', 'Linen Bond', 'U', 7, 'Once a round, a lie with a marked card {cannot be called}', { needsMark: true, minGate: 2 }),
+  J('milk_jar', 'Milk Jar', 'U', 6, 'Sell another joker at the market for a {god card}. Once per visit, if you have room', { minGate: 2 }),
+  J('oil_wick', 'Oil Wick', 'C', 5, 'Heat gives {four times} its usual mult for {3 rounds}', { minGate: 2 }),
+  J('brass_bell', 'Brass Bell', 'U', 7, 'The next time a rival can call you this round, {one will}', { use: 1, minGate: 3 }),
+  J('river_delta', 'River Delta', 'U', 7, '{x2 mult} when you play at least two cards and all their suits differ', { minGate: 3 }),
+  J('empty_net', 'Empty Net', 'U', 7, '{x2.5 mult} on a Catch if you hold none of what they claimed', { minGate: 3 }),
+  J('gamblers_teeth', 'Gambler’s Teeth', 'R', 8, 'A lie that risks a call and passes gives {x2.25 mult}. Suspicion rises {50% faster}', { minGate: 4 }),
+  J('scroll_rack', 'Scroll Rack', 'R', 8, '{x0.2 mult} more for each Move at level 2 or higher, up to {x2.2 mult}', { minGate: 4 }),
   // --- copies
   J('mimic_ibis', 'Mimic Ibis', 'R', 9, 'Copies the joker to its {right}'),
   J('old_echo', 'Old Echo', 'R', 9, 'Copies your {leftmost} joker'),
@@ -152,7 +165,7 @@ export const BOSSES = [
   { id: 'quiet', name: 'The Quiet One', title: 'who barely speaks', gate: 3, text: 'You are not told {how many cards} he plays' },
   { id: 'twins', name: 'The Twins of the Gate', title: 'who share one hand', gate: 3, text: 'Two gatekeepers with {one hand} between them. They never call each other' },
   { id: 'swallower', name: 'The Swallower', title: 'who is never full', gate: 4, text: 'Never holds more than {10 cards}. The rest vanish' },
-  { id: 'weigher', name: 'The Weigher', title: 'who leans on the scale', gate: 4, text: 'The bet is {half again as large}' },
+  { id: 'weigher', name: 'The Weigher', title: 'who leans on the scale', gate: 4, text: 'The bet is {25% higher}' },
   { id: 'maat_boss', name: 'Maat', title: 'who is Truth', gate: 8, last: true, text: 'A second lie in a row is {always called}' },
   { id: 'anubis_boss', name: 'Anubis', title: 'Keeper of the Scales', gate: 8, last: true, text: 'While your lies outnumber your truths, your mult is {halved}' },
   { id: 'fortytwo', name: 'The Forty-Two', title: 'all together', gate: 8, last: true, text: 'Six judges who {share one suspicion}. One who runs out of cards just leaves' },
@@ -172,7 +185,7 @@ export const SPELLS = [
 ];
 
 export const DECKS = [
-  { id: 'standard', name: 'Standard', text: '52 cards, nothing added.', start: true },
+  { id: 'standard', name: 'Standard', text: 'All 52 cards in four suits.', start: true },
   { id: 'jacks', name: 'Jacks', text: 'Every face card and ace is a Jack.', start: true },
   { id: 'pairs', name: 'Pairs', text: 'Two of every rank. Three of anything is always a lie.', start: true },
   { id: 'queens', name: 'Queens', text: 'Every face card and ace is a Queen.', goal: 'Win a run with the Jacks deck' },

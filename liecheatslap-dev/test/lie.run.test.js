@@ -18,7 +18,7 @@ test('tables fill up with the heart, and the bet you were shown is the bet you g
   for (let heart = 1; heart <= 8; heart++) {
     const max = LIE.levelRules(heart).rivals; let most = 0, r = run({ heart, seed: 'fill' + heart });
     through(r, o => { const own = o.gatekeeper && chairs(o.gatekeeper); if (!own) most = Math.max(most, o.rivals.length); assert.ok(own || o.rivals.length <= max, `${heart}: ${o.rivals.length}`); if (o.gatekeeper) assert.equal(o.rivals[0].id, o.gatekeeper, 'the gatekeeper has the first chair'); else assert.equal(new Set(o.rivals.map(p => p.id)).size, o.rivals.length);
-      const shown = r.betAt(o.gate, o.round) * (o.gatekeeper === 'weigher' ? 1.5 : 1); assert.ok(Math.abs(o.bet - shown) <= shown * 0.03 + 5, `${o.bet} ${shown}`); assert.equal(r.keeperAt(o.gate), o.gatekeeper || r.keeperAt(o.gate)); });
+      const shown = r.betAt(o.gate, o.round) * (o.gatekeeper === 'weigher' ? 1.25 : 1); assert.ok(Math.abs(o.bet - shown) <= shown * 0.03 + 5, `${o.bet} ${shown}`); assert.equal(r.keeperAt(o.gate), o.gatekeeper || r.keeperAt(o.gate)); });
     assert.equal(most, max, 'heart ' + heart);
   }
   const small = through(run({ deck: 'pairs', heart: 8 }), o => assert.ok(o.gatekeeper || o.rivals.length <= 2, 'a small deck seats fewer people')); assert.notEqual(small.s.keepers[8], 'fortytwo');

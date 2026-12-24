@@ -18,6 +18,8 @@ const times = v => `{x${Math.round(v * 100) / 100} mult}`;
 const grows = (moment, by, use, words) => ({ init: () => ({ n: 0 }), on: { [moment]: (x, me) => { me.grow('n', by); me.say(words(n(me))); }, pile: ({ s }, me) => { use(s, n(me)); } }, now: me => words(n(me)) });
 const you = t => t.you.hand.length;
 
+const rack = combos => x1(0.2 * Math.min(6, Object.values(combos).filter(c => c.level >= 2).length));
+
 export const JOKER_LOGIC = {
   // --- plain and suits
   stray_dog: pile(s => s.mult(4)),
@@ -154,6 +156,44 @@ export const JOKER_LOGIC = {
   loose_count: bends('loose'),
   close_enough: bends('near'),
   fine_print: bends('fine'),
+
+  // --- table tricks and late market offers
+  scarlet_ink: perCard((c, s) => c.mark && s.played.includes(c), s => s.mult(8)),
+  reed_case: { on: { catch: ({ t }, me) => {
+    if (!t.s.once[me.key] && t.makeItem('spell')) { t.s.once[me.key] = true; me.say('Spell'); }
+  } } },
+  short_memory: {
+    on: {
+      pile: ({ s, t }, me) => { if (s.own && s.play.n === t.s.once[me.key]) s.chips(60); },
+      settled: ({ t, maker }, me) => { if (maker === 0) t.s.once[me.key] = t.s.play.n; },
+    },
+  },
+  ox_cart: again((c, { s }) => c.mark && (s.how === 'catch' || s.how === 'bait'), 2),
+  linen_bond: { on: { sealed: ({ t, play }, me) => {
+    if (!play.lie || t.s.once[me.key] || !t.s.pile.slice(-play.n).some(e => e.card.mark)) return false;
+    t.s.once[me.key] = true; me.say('Sealed'); return true;
+  } } },
+  milk_jar: { on: { sell: ({ run, kind }, me) => {
+    const shop = run.s.shop;
+    if (kind !== 'joker' || !shop || shop.milk?.includes(me.key) || !run.addItem('god')) return;
+    (shop.milk ||= []).push(me.key); me.say('God card');
+  } } },
+  oil_wick: {
+    init: () => ({ n: 3 }),
+    mods: { heatMult: v => v * 4 },
+    on: { settle: (x, me) => { if (me.grow('n', -1) <= 0) me.die(); } },
+    now: me => n(me) === 1 ? '{1 round left}' : '{' + n(me) + ' rounds left}',
+  },
+  brass_bell: {
+    ...use(1, ({ t }, me) => { t.s.once[me.key] = true; me.say('Call coming'); }, ({ t }) => t.s.phase === 'turn' && t.s.turn === 0 && !t.openPlay() && !t.s.sealed),
+    on: { forces: ({ t, who, worst }, me) => {
+      if (t.s.once[me.key] && !who.p) { who.p = worst; delete t.s.once[me.key]; }
+    } },
+  },
+  river_delta: pile(s => { if (s.played.length >= 2 && new Set(s.played.map(c => c.up === 'basalt' ? null : c.suit).filter(Boolean)).size === s.played.length) s.xmult(2); }),
+  empty_net: pile((s, t) => { if (s.how === 'catch' && !t.you.hand.some(c => t.trueFor(0, c, s.play.claim))) s.xmult(2.5); }),
+  gamblers_teeth: { ...pile((s, t) => { if (s.lie && t.risky(s.play)) s.xmult(2.25); }), mods: { susRise: v => v * 1.5 } },
+  scroll_rack: { ...pile((s, t) => s.xmult(rack(t.s.combos))), now: (me, { run }) => times(rack(run.s.combos)) },
 
   // --- copies
   mimic_ibis: { copies: 'right' },

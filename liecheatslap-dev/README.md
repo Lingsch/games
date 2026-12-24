@@ -1,15 +1,16 @@
 # Lie, Cheat and Slap handoff
 
-24 December 2026, version 1.1.1. The same text is in Rod's doc "Lie, Cheat and Slap handoff" on claude.ai, where he may have added to it.
+24 December 2026, version 1.2.0. This revision supersedes the 1.1.1 handoff.
 
 ## Where it stands
 
-Version 1.1.1 is finished and live at https://lingsch.github.io/games/liecheatslap/. It is one web page with two card games in it, built the way Balatro is: jokers, a market, and a bet that keeps rising. Both games play from the first table through the eighth gate.
+Play both games at https://lingsch.github.io/games/liecheatslap/. The eight gates now have steeper bets and shorter windows to score. Each market offers at least one joker and a god card or spell. When the row fills, select Swap to see your trade credit and confirm the net cost. The replacement takes the same position.
 
 | | Slap | Lie |
 |---|---|---|
 | Card game underneath | Egyptian Ratscrew | Bullshit |
-| Jokers | 102 | 100 |
+| Jokers | 114 | 112 |
+| Playing card marks | 16 hieroglyphs | 16 emoji |
 | Decks | 36 | 34 |
 | Gatekeepers (bosses) | 17 | 17 |
 | Trials (ready-made hard runs) | 12 | 12 |
@@ -23,7 +24,7 @@ Still untested: a real phone, the sound by ear, save sync with Rod's own key, an
 This folder, `liecheatslap-dev` in https://github.com/Lingsch/games, is the whole source. The page players open is in `../liecheatslap`. It is built from here and never edited by hand.
 
 1. Get push access to the repo and clone it.
-2. Run the setup script, which takes about a minute. It installs what is missing, builds the game to `dist/index.html` and runs the 325 engine tests.
+2. Run the setup script, which takes about a minute. It installs what is missing, builds the game to `dist/index.html` and runs the engine tests.
 3. Read `DECISIONS.md` first. Read `LIE.md` before changing Lie, and `CONTRACT.md` before touching the engine.
 
 ```
@@ -100,7 +101,7 @@ Slap
 
 - Taking every card at the table also wins the round.
 - Runs count from three cards. Rod's answer said four.
-- A table closes after 600 cards, and starts to hurry after 160.
+- In a run the first rival allows 180 cards on Feather or 165 on higher hearts. Allow 40 more for each additional rival before applying the deck’s pacing adjustment. Classic retains its 600-card limit.
 - 25 slaps a round on Gold, and 50 piles on Devourer.
 
 Lie
@@ -110,7 +111,24 @@ Lie
 - An eye on each rival shows how much they suspect you, and tells show on their faces.
 - A big pile pays more. Tuning added three more bonuses: for a small hand, for false cards that get past, and for a crowded table.
 - A wrong caller misses a turn.
-- A table closes after 25 to 30 laps.
+- Dawn comes after 22 laps on Feather or 21 on the higher hearts.
+
+## Changes in 1.2
+
+Four playing cards start marked in a new run with your own deck. A card can have a mark, a material and a cartouche at the same time. Open Deck and choose All 16 marks for a guide. In the market, Mark cards lets you choose one of three marks and put it on up to two unmarked cards for two gold total before discounts. The scribe is available once per gate. Card jars always have at least one marked option. Classic and shared Slap decks stay plain. Earlier saves keep the cards they already had and can visit the scribe.
+
+| Gate | Standard Feather Slap boss | Standard Feather Lie boss with one rival |
+|---|---:|---:|
+| 1 | 2,800 | 1,200 |
+| 2 | 6,800 | 3,800 |
+| 3 | 12,800 | 7,600 |
+| 4 | 24,000 | 12,600 |
+| 5 | 44,000 | 20,000 |
+| 6 | 84,000 | 32,000 |
+| 7 | 160,000 | 51,000 |
+| 8 | 300,000 | 80,000 |
+
+Geb and the Weigher add 25% to their own bets. The Forty-Two have a crowd adjustment. Winning both regular tables in a gate guarantees both a god card and a spell across the two original stalls. The last five offered jokers are avoided when another suitable joker is available in the same rarity. The rare weight rises from 5% to 12% over the eight gates.
 
 ## How the code is laid out
 
@@ -121,6 +139,7 @@ The engine in `src/core` knows nothing about the screen. Every frame the screen 
 | To change | Go to |
 |---|---|
 | A joker's name, text, price or rarity | `src/content/slap.js`, `src/content/lie.js`. Each game's god cards, gatekeepers, and own spells and amulets are worded there too |
+| Card bonuses, badges and scribe | `src/core/marks.js`, `src/art/marks.js`, `src/core/run.js`, `src/ui/market.js` |
 | What a joker does | `jokers.js` in `slap/` and `lie/`. How effects are built: `src/core/effects.js` |
 | Wording of what both games share: spells, curses, amulets, omens, jars, rivals, tables, backs | `src/content/shared.js` |
 | What spells, curses, amulets and omens do | `src/core/items.js`, then `spells.js` and `amulets.js` in both folders |
@@ -146,15 +165,18 @@ Build with `node tools/build.mjs --dev` before any browser check. `tools/TESTING
 
 | Check | Command | Clean result |
 |---|---|---|
-| Engine rules | `npm test` | 325 pass |
+| Engine rules | `npm test` | 366 pass |
 | Every screen, with real taps | `node tools/flows.mjs` | 268 fine, 0 failed |
 | The same in Safari's engine | `WK=1 node tools/flows.mjs slap`, then `lie` | 134 fine each |
 | Text that is cut off or off the screen | `G=slap node tools/play.mjs "" 390x844@1 shots/fit tools/fit.js`, then `G=lie` | 0 kinds of trouble |
 | Every joker, gatekeeper and deck at a table | `G=slap SECS=600 node tools/play.mjs "" 390x700@1 shots/ev tools/every.js`, then `G=lie` | 0 with trouble |
-| Balance, Slap | `node tools/sim.mjs runs 4 standard average 200` | the table below |
-| Balance, Lie | `node tools/liesim.mjs hearts standard good 100` | the table below |
+| Balance, Slap | `node tools/sim.mjs runs 1 standard average 200` | Compare with the results below |
+| Balance, Lie | `node tools/liesim.mjs hearts standard good 100` | Compare hearts on the same seeds |
+| Marks and swaps | `G=lie node tools/play.mjs "" 375x548@2 shots/lie tools/marks.js`, then Slap at 844x390 | 16 guide rows, 2 successful trades, return to the table |
 
-Runs won by simulated players with the Standard deck, 200 runs a cell in Slap and 100 in Lie, version 1.1.1:
+In 1.2 on Standard Feather, the average Slap bot won 105 of 200 runs with the full joker pool. With a new profile and 100 seeds, the average Slap bot won 52 and the good Lie bot won 56. Neither won a run when skipping the market entirely. The good Lie bot won 33 of the same 100 seeds when allowed to shop but forbidden to sell jokers. Bots do not routinely use the scribe. Check with human players before retuning. Gold and Devourer remain particularly difficult in Slap. In Lie, Reed and Clay tested similarly and the six-judge finale was easier for the good bot.
+
+Historical baseline for 1.1.1 only. These percentages came from 200 runs per Slap cell and 100 per Lie cell.
 
 | Level | Slap, average | Slap, sharp | Lie, beginner (`plain`) | Lie, good | Lie, sharp |
 |---|---|---|---|---|---|

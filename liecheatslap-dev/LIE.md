@@ -153,4 +153,9 @@ Four rules came out of thousands of simulated runs. Without them a pile in your 
 3. Crowd. Your own plays get x0.4 more for every rival past the first. Bigger tables have bigger bets too.
 4. Call wrong and you take the pile, miss your next turn, and cannot call until it has gone by. The same goes for rivals.
 
-On Feather, a rival who runs out of cards draws four more instead of leaving, once a round. Dawn comes after 25 to 30 laps. In Classic, whoever holds the fewest cards at dawn wins.
+On Feather, a rival who runs out of cards draws four more instead of leaving, once a round. Dawn comes after 22 laps on Feather and 21 on higher hearts. In Classic, whoever holds the fewest cards at dawn wins.
+
+
+## Playing card marks in 1.2
+
+The 16 emoji marks are in `src/core/marks.js`. Cow checks the truth of its own card against the claim. Poop checks whether its own card was false and got through. Both can pay on different cards in the same half-truth. Neither pays just because a card was already in a pile that later scored. Only the ordinary face of a visible card reveals its mark. The in-game guide is under Deck and How to play.

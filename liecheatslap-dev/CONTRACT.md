@@ -29,7 +29,7 @@ import { GAMES, SLAP, LIE, Run, Profile } from './src/core/index.js';
 
 ## Card
 
-`{ id, rank, suit, owner, up, seal }`. `rank` 1 ace to 13 king, 0 is a Joker card. `suit` `'S' 'H' 'D' 'C'` or null. `owner` is the seat that brought it. `up` is a material id or null (`'lapis'`...), `seal` a cartouche id or null. `temp:true` marks a copy that only lasts this round. On the Glass deck every card of yours is glass, draw that from the deck. Ids are unique inside a run and stay the same for a card's whole life, so key your card elements on them.
+`{ id, rank, suit, owner, up, seal, mark? }`. `rank` 1 ace to 13 king, 0 is a Joker card. `suit` `'S' 'H' 'D' 'C'` or null. `owner` is the seat that brought it. `up` is a material id or null (`'lapis'`...), `seal` a cartouche id or null. `temp:true` marks a copy that only lasts this round. The optional `mark` references a game-specific mark in `src/core/marks.js`. It stacks with both other properties. On the Glass deck every card of yours is glass, draw that from the deck. Ids are unique inside a run and stay the same for a card's whole life, so key your card elements on them.
 
 ## Slap table: one round
 
@@ -94,7 +94,7 @@ Every event has `type` and `at`.
 { type:'toll', cards:[{seat:0,card:{...}},{seat:1,card:{...}}] }  // everyone paid a card to the pot
 { type:'slaps', left:6 }                              // limited slaps: how many you have left
 { type:'piles', left:4 }                              // limited piles: how many are left
-{ type:'dawn', left:100 }                             // the night is nearly over: 100, 50 and 20 cards before the round is lost (rules.dawn, 600 cards; most rounds take 40 to 150)
+{ type:'dawn', left:100 }                             // the night is nearly over: 100, 50 and 20 cards before the round is lost (rules.dawn varies by heart, deck and rival count)
 { type:'rules', changed:['deal'] }                    // after t.set
 { type:'end', won:true, why:'bet', score:539, bet:300, gold:3, ms:74210 }
 ```
@@ -315,6 +315,10 @@ kinds for `text` and `name`: joker god spell curse amulet omen jar combo deck he
 | `run.take(i, targets)` / `run.skip()` | take one from the jar / close it. Gods, spells and curses work at once, table spells go to your items |
 | `run.check(kind, id, targets)` | could this god, spell or curse be used on these cards? For jars |
 | `run.canUse(i, targets)` / `run.useItem(i, targets)` | the same for item i. `targets` is a list of card ids from `run.s.cards`, how many is in the definition's `targets: { min, max }`. God cards also work in the middle of a round |
+| `run.scribe()` | Returns `{price, ids, used}` while shopping with a personal deck. The three choices are stable for the gate. |
+| `run.inscribe(id, targets)` | Give one or two distinct unmarked cards this mark, once per gate. |
+| `run.tradeQuote(key, i)` | Check a full-row exchange without changing the run. Positive net costs gold. Negative net earns gold. Use a shop good key or jar index. |
+| `run.trade(key, i)` | Sell joker i, buy or take the offer and put it at i. Sale and purchase effects apply. |
 | `run.move(from, to)` | reorders jokers |
 | `run.cheat({...})` | test panel: any of `gold`, `joker` (and `finish`), `god`, `spell`, `curse`, `amulet`, `card:{rank,suit,up,seal}`, `combo` (learn), `level` (raise), and `gate`, `round`, `gatekeeper` to jump to a table |
 

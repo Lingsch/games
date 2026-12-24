@@ -38,14 +38,14 @@ export const BASE_RULES = {
 };
 
 const CHANGES = [
-  { mercy: 1, bets: 0.92 },
-  { mercy: 0, callClock: 4000, rivals: 2, trust: 1.1, bets: 1.5, dawn: 26, patience: 23 },
-  { caughtDraw: 1, caughtGrow: 1, trust: 1, bets: 1.8, dawn: 25, patience: 23 },
-  { race: true, rivals: 3, raceCards: 30, bets: 2.1 },
-  { turnClock: 10000, rivals: 4, trust: 0.95, raceCards: 24 },
+  { mercy: 1, bets: 1, dawn: 22, patience: 20 },
+  { mercy: 0, callClock: 4000, rivals: 2, trust: 1.1, bets: 1.2, dawn: 21, patience: 19 },
+  { caughtDraw: 1, caughtGrow: 1, trust: 1, bets: 1.3 },
+  { race: true, rivals: 3, raceCards: 30, bets: 1.4 },
+  { turnClock: 10000, rivals: 4, trust: 0.95, raceCards: 24, bets: 1.5 },
   { fade: 0, clockShrink: 0.08, rivals: 5, trust: 0.9, raceCards: 21 },
   { lies: 5, toll: 1, raceCards: 17 },
-  { rivals: 6, rivalsMin: 3, fakeTells: 0.18, rivalOut: 'end', trust: 0.85, raceCards: 14 },
+  { rivals: 6, rivalsMin: 3, fakeTells: 0.18, rivalOut: 'end', trust: 0.85, raceCards: 15 },
 ];
 export const HEARTS = WORDS.map((h, i) => ({ ...h, n: i + 1, rules: CHANGES[i] }));
 

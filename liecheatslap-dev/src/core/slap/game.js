@@ -47,7 +47,9 @@ export const SLAP = {
   text(kind, id, run) { return textOf(SLAP, kind, id, run); },
 
   // Bets of the first table at gates 1 to 8. The second is half as much again, the gatekeeper double.
-  bets: [1400, 3800, 7200, 12500, 20000, 33000, 56000, 92000],
+  // From gate four on, each base bet is at least 80% higher than its counterpart
+  // a gate earlier. Even a normal gatekeeper after Geb asks for a step up.
+  bets: [1400, 3400, 6400, 12000, 22000, 42000, 80000, 150000],
 
   sweepPay: () => 3,                                    // gold for winning by taking every card
   startCards: deckCards,
@@ -132,9 +134,17 @@ export const SLAP = {
 
   makeTable(run, offer) {
     const s = run.s;
+    // Give Feather a 15-card cushion, then allow an extra lap per additional rival.
+    // Rarer combos use the deck's race pacing. Classic, custom and authored trials
+    // keep their own time limits.
+    const rules = { ...s.rules };
+    if (s.mode === 'run' && rules.dawn == null) {
+      const base = s.heart === 1 ? 180 : 165;
+      rules.dawn = Math.round((base + 40 * (offer.rivals.length - 1)) * (DECKS[s.deck].slow || 1));
+    }
     return Table.start({
       seed: `${s.seed}/${offer.gate}/${offer.round}`, deck: s.deck, heart: s.heart, gate: offer.gate, round: offer.round,
-      gatekeeper: offer.gatekeeper, rules: s.rules, rule: offer.slapRule, bet: offer.bet, gold: s.gold,
+      gatekeeper: offer.gatekeeper, rules, rule: offer.slapRule, bet: offer.bet, gold: s.gold,
       cards: s.cards, jokers: s.jokers, combos: s.combos, known: s.known, amulets: s.amulets,
       items: s.items, itemRoom: run.itemRoom(), used: s.used, short: 3 * s.thin,
       rivals: offer.rivals, prefix: `g${offer.gate}${offer.round}-`,

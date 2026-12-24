@@ -13,7 +13,7 @@ export const SPELL_LOGIC = {
   s_lapis: turn('lapis'), s_carnelian: turn('carnelian'), s_malachite: turn('malachite'), s_alabaster: turn('alabaster'),
   s_basalt: turn('basalt'), s_gold: turn('gold'), s_iron: turn('iron'), s_natron: turn('natron'),
   s_rising: step(1), s_sinking: step(-1),
-  s_becoming: { can: (run, [a, b]) => a && b && a.id !== b.id, run: (run, [a, b]) => run.changeCard(a, { rank: b.rank, suit: b.suit, up: b.up, seal: b.seal }) },
+  s_becoming: { can: (run, [a, b]) => a && b && a.id !== b.id, run: (run, [a, b]) => run.changeCard(a, { rank: b.rank, suit: b.suit, up: b.up, seal: b.seal, mark: b.mark || null }) },
   s_forgetting: { can: (run, cards) => run.s.cards.length - cards.length >= 5, run: (run, cards) => cards.forEach(c => run.removeCard(c)) },
   s_south: wind('H'), s_east: wind('D'), s_north: wind('S'), s_west: wind('C'),
   s_names: { can: run => run.itemSpace() > 0, run: run => { for (let i = 0; i < 2; i++) run.addItem('god'); } },

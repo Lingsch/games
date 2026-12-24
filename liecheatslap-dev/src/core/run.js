@@ -4,6 +4,7 @@ import { Rng } from './rng.js';
 import { Effects, jokerSources, freshState } from './effects.js';
 import { SPELL_LOGIC, CURSE_LOGIC, AMULET_MODS, OMEN_LOGIC, worksOnDeck } from './items.js';
 import { isCourt } from './cards.js';
+import { markPool, markStarters } from './marks.js';
 
 const copy = o => (o == null ? o : JSON.parse(JSON.stringify(o)));
 const ok = { ok: true };
@@ -12,7 +13,11 @@ const KINDS = ['small', 'big', 'gatekeeper'];
 
 export const FINISH_PRICE = { gilded: 2, painted: 3, jeweled: 5, ka: 5 };
 const FINISH_CHANCE = [['gilded', 0.020], ['painted', 0.014], ['jeweled', 0.005], ['ka', 0.003]];
-const RARITY = { C: 70, U: 25, R: 5 };
+// Later stalls have a better chance of a specialist, even on the first heart.
+const rarityAt = gate => {
+  const n = Math.min(7, Math.max(0, gate - 1));
+  return { C: 70 - n * 3, U: 25 + n * 2, R: 5 + n };
+};
 
 export const GAME_LIST = {};                    // filled by index.js, so a saved run can find its game again
 
@@ -48,6 +53,7 @@ export class Run {
     }, game);
     if (run.s.shared) run.s.rules.shared = true;
     if (mode === 'classic') { run.s.rules = { ...game.classicRules(o), ...run.s.rules }; run.s.gates = 1; }
+    markStarters(run);
     run.deal();
     return run;
   }
@@ -265,15 +271,18 @@ export class Run {
   ownDeck() { return !this.game.ownDeck || this.game.ownDeck(this); }
 
   // A joker, god, spell or curse, by id or at random
-  make(kind, id = null, { rarity = null, rng = this.rng, not = [] } = {}) {
+  make(kind, id = null, { rarity = null, rng = this.rng, not = [], recent = [] } = {}) {
     const g = this.game, s = this.s;
     if (kind === 'joker') {
       const own = new Set([...s.jokers.map(j => j.id), ...not]);
       if (!id) {
-        const free = Object.values(g.jokers).filter(j => !own.has(j.id) && (rarity === 'L' ? j.r === 'L' : j.r !== 'L' && !s.locked.includes(j.id)) && this.game.jokerFits(this, j.id));
-        const r = rarity || rng.weighted(Object.keys(RARITY), k => RARITY[k]);
-        const list = free.filter(j => j.r === r);
-        id = (rng.pick(list.length ? list : free.length ? free : Object.values(g.jokers).filter(j => j.r !== 'L')) || {}).id;
+        const pool = Object.values(g.jokers).filter(j => (rarity === 'L' ? j.r === 'L' : j.r !== 'L' && !s.locked.includes(j.id))
+          && (!j.minGate || s.gate >= j.minGate) && (!j.needsMark || (this.ownDeck() && s.cards.some(c => c.mark)))
+          && this.game.jokerFits(this, j.id));
+        const free = pool.filter(j => !own.has(j.id)), weights = rarityAt(s.gate);
+        const r = rarity || rng.weighted(Object.keys(weights), k => weights[k]);
+        const list = free.filter(j => j.r === r), fresh = list.filter(j => !recent.includes(j.id));
+        id = rng.pick(fresh.length ? fresh : list.length ? list : free.length ? free : pool)?.id;
       }
       if (!g.jokers[id]) return null;
       return { key: this.key('j'), id, state: freshState(g.jokerLogic[id]), finish: null };
@@ -282,8 +291,10 @@ export class Run {
     if (!pool) return null;
     if (!id) {
       const own = new Set([...s.items.map(i => i.id), ...not]);
-      const all = Object.values(pool).filter(x => kind === 'god' || this.ownDeck() || !worksOnDeck(x)), list = all.filter(x => !own.has(x.id) && (kind !== 'god' || g.godUseful(this, x)));
-      const pick = rng.weighted(list.length ? list : all, x => (x.rare ? 0.25 : 1));
+      const useful = Object.values(pool).filter(x => kind === 'god' ? g.godUseful(this, x) : this.ownDeck() || !worksOnDeck(x));
+      const list = useful.filter(x => !own.has(x.id));
+      // A practiced move gets a modest edge. Leave room for new builds.
+      const pick = rng.weighted(list.length ? list : useful, x => x.rare ? 0.25 : kind === 'god' && s.combos[x.combo]?.uses ? 1.6 : 1);
       id = pick && pick.id;
     }
     return pool[id] ? { key: this.key('i'), id, kind } : null;
@@ -331,7 +342,7 @@ export class Run {
 
   // Cards in your deck
   addCard(card) {
-    const c = { id: 'n' + this.s.nextCard++, rank: card.rank, suit: card.suit, owner: 0, up: card.up || null, seal: card.seal || null };
+    const c = { id: 'n' + this.s.nextCard++, rank: card.rank, suit: card.suit, owner: 0, up: card.up || null, seal: card.seal || null, ...(card.mark ? { mark: card.mark } : null) };
     this.s.cards.push(c);
     this.did({ type: 'cardNew', card: { ...c } });
     this.fx.fire('cardAdded', { run: this, card: c });
@@ -379,6 +390,30 @@ export class Run {
   worth(kind, i) { const x = (kind === 'joker' ? this.s.jokers : this.s.items)[i]; return !x ? 0 : kind === 'joker' ? this.sellPrice(x) : this.val('sellFull', false) ? 3 : 1; }
   rerollPrice() { return this.s.shop.free ? 0 : Math.max(0, this.val('reroll', 5) + this.s.shop.rerolls); }
 
+  // The scribe stays for the whole gate. Rerolling or reloading never refreshes the choices.
+  scribe() {
+    const s = this.s;
+    if (s.phase !== 'shop' || !this.ownDeck() || s.mode === 'classic') return null;
+    const rng = this.stream('scribe', s.gate);
+    return { price: this.priced(2), ids: rng.sample(markPool(this), 3), used: s.markedGate === s.gate };
+  }
+
+  inscribe(id, targets) {
+    const offer = this.scribe();
+    if (!offer || !offer.ids.includes(id)) return no('phase');
+    if (offer.used) return no('sold');
+    if (!this.canAfford(offer.price)) return no('gold');
+    if (!Array.isArray(targets) || targets.length < 1 || targets.length > 2 || new Set(targets).size !== targets.length) return no('targets');
+    const cards = this.chosen(targets);
+    if (cards.some(c => !c || c.mark)) return no('targets');
+    this.collect();
+    for (const card of cards) this.changeCard(card, { mark: id });
+    this.s.markedGate = this.s.gate;
+    this.s.gold -= offer.price;
+    this.s.stats.spent += offer.price;
+    return { ok: true, did: this.collect() };
+  }
+
   openShop() {
     const s = this.s;
     s.phase = 'shop';
@@ -417,16 +452,21 @@ export class Run {
   stockGoods(rng) {
     const s = this.s, shop = s.shop, n = this.val('shopSlots', 3);
     const unknown = this.game.combosToLearn(this);
-    const kinds = [['joker', 20], ['god', 5], ['spell', 5], ['card', this.ownDeck() ? 2.5 : 0], ['combo', unknown.length ? 3 : 0]];
+    // Winning both regular tables guarantees a god and a spell across the two markets.
+    const kinds = [['joker', 18], ['god', 3], ['spell', 3], ['card', this.ownDeck() ? 4 : 0], ['combo', unknown.length ? 5 : 0]];
     shop.goods = shop.goods.filter(g => g.gift && !g.sold);
     const have = kind => shop.goods.filter(g => g.kind === kind).map(g => g.id);
-    let left = n;
-    if (s.gate === 1 && s.round === 0 && !shop.rerolls) { shop.goods.push(this.good('joker', rng, [])); left--; }     // the first shop always has a joker
-    while (left-- > 0) {
-      const kind = rng.weighted(kinds, k => k[1])[0];
+    const put = kind => {
       const g = this.good(kind, rng, have(kind), unknown);
       if (g) shop.goods.push(g);
-    }
+      else if (kind !== 'joker') shop.goods.push(this.good('joker', rng, have('joker')));
+    };
+    put('joker');
+    const godFirst = this.stream('incense', s.gate).chance(0.5);
+    const god = shop.rerolls || s.round === 2 ? rng.chance(0.5) : (s.round === 0) === godFirst;
+    put(god ? 'god' : 'spell');
+    for (let i = 2; i < n; i++) put(rng.weighted(kinds, k => k[1])[0]);
+    s.recentJokers = [...(s.recentJokers || []), ...have('joker')].slice(-5);
   }
 
   good(kind, rng, not, unknown = []) {
@@ -436,7 +476,7 @@ export class Run {
       const card = this.newCard(rng, 0.45);
       return { ...base, card, price: this.priced(this.cardPrice(card)) };
     }
-    const it = this.make(kind, null, { rng, not });
+    const it = this.make(kind, null, { rng, not, recent: this.s.recentJokers });
     if (!it) return null;
     if (kind !== 'joker') return { ...base, id: it.id, price: this.priced(3) };
     const finish = this.rollFinish(rng);
@@ -444,11 +484,12 @@ export class Run {
   }
 
   // A card out of nowhere, sometimes with something special about it
-  newCard(rng, special = 0.35) {
+  newCard(rng, special = 0.35, marked = false) {
     const c = rng.pick(this.game.startCards(this.s.deck));
-    return { id: 'offer' + this.s.nextKey++, rank: c.rank, suit: c.suit, owner: 0, up: rng.chance(special) ? this.anyMaterial(rng) : null, seal: rng.chance(special * 0.35) ? this.anySeal(rng) : null };
+    return { id: 'offer' + this.s.nextKey++, rank: c.rank, suit: c.suit, owner: 0, up: rng.chance(special) ? this.anyMaterial(rng) : null, seal: rng.chance(special * 0.35) ? this.anySeal(rng) : null,
+      ...(marked || rng.chance(0.25) ? { mark: rng.pick(markPool(this)) } : null) };
   }
-  cardPrice(c) { return 1 + (isCourt(c) || c.rank === 1 ? 1 : 0) + (c.up ? 1 : 0) + (c.seal ? 1 : 0); }
+  cardPrice(c) { return 1 + (isCourt(c) || c.rank === 1 ? 1 : 0) + (c.up ? 1 : 0) + (c.seal ? 1 : 0) + (c.mark ? 1 : 0); }
 
   shop() {
     const s = this.s;
@@ -459,6 +500,30 @@ export class Run {
       goods: s.shop.goods.map(dress), won: s.shop.won.map(w => ({ ...dress(w), price: s.shop.free1 ? 0 : w.price, can: !w.sold && (s.shop.free1 || this.canAfford(w.price)), free: !!s.shop.free1 })),
       jars: s.shop.jars.map(dress), amulet: s.shop.amulet ? dress(s.shop.amulet) : null,
     };
+  }
+
+  // Compare a full row with a market or jar joker. Check the actual sale in
+  // isolation first. Removing a lending joker, for example, can erase credit.
+  tradeQuote(key, i) {
+    const s = this.s, old = s.jokers[i];
+    if (this.jokerSpace() !== 0 || !old || old.finish === 'ka') return no('room');
+    const offer = s.phase === 'shop' ? s.shop.goods.find(g => g.key === key) : s.phase === 'jar' ? s.jar.cards[key] : null;
+    if (!offer || offer.kind !== 'joker' || offer.finish === 'ka' || offer.sold || offer.taken) return no('phase');
+    const check = Run.load(this.save()), sale = check.sell('joker', i);
+    if (!sale.ok || check.jokerSpace() < 1) return no('room');
+    const price = offer.price || 0, net = price - sale.price;
+    const affordable = check.canAfford(price);
+    return { ok: affordable, why: affordable ? null : 'gold', net, credit: sale.price };
+  }
+
+  trade(key, i) {
+    const quote = this.tradeQuote(key, i);
+    if (!quote.ok) return quote;
+    const sale = this.sell('joker', i);
+    const r = this.s.phase === 'jar' ? this.take(key) : this.buy(key);
+    // Preserve left-to-right effects and the slots around the traded joker.
+    this.move(this.s.jokers.length - 1, i);
+    return { ...r, net: quote.net, did: [...sale.did, ...r.did] };
   }
 
   buy(key) {
@@ -538,7 +603,7 @@ export class Run {
       if (god) cards.push({ kind, id: god.id });
     }
     while (cards.length < jar.size) {
-      if (kind === 'card') { cards.push({ kind, card: this.newCard(rng, 0.5) }); continue; }
+      if (kind === 'card') { cards.push({ kind, card: this.newCard(rng, 0.5, cards.length === 0) }); continue; }
       const it = this.make(kind, null, { not: cards.map(c => c.id) });
       if (!it) break;
       cards.push({ kind, id: it.id, ...(kind === 'joker' ? { finish: this.rollFinish(rng) } : null) });

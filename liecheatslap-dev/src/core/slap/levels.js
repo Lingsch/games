@@ -24,7 +24,7 @@ export const BASE_RULES = {
   comebackCards: 24,    // how many cards you get to do it
   // pressure
   race: false,          // rivals score too, first to the bet takes the round
-  raceCards: 60,        // how many cards' worth of piles a rival needs to reach the bet
+  raceCards: 72,        // how many cards' worth of piles a rival needs to reach the bet
   lap: 40,              // cards dealt at the table per lap
   hurry: 0,             // each lap deals this much faster
   toll: 0,              // cards everyone pays into the pot each lap
@@ -53,9 +53,9 @@ export const HEARTS = [
   { key: 'clay', name: 'Clay',     text: 'Every wrong slap burns one more card than the last. You can slap back in twice a round.', rules: { burnGrow: 1, quick: [1300, 780], comebacks: 2 } },
   { key: 'granite', name: 'Granite',  text: 'The race: rivals score their piles too, and the first to the bet takes the round. Up to three rivals.', rules: { race: true, rivals: 3, quick: [1200, 700] } },
   { key: 'bronze', name: 'Bronze',   text: 'Cards deal themselves on the beat. You can slap back in once a round. Up to four rivals.', rules: { deal: 'beat', rivals: 4, pace: 1000, quick: [1100, 620], comebacks: 1 } },
-  { key: 'lead', name: 'Lead',     text: 'The deal gets faster every 40 cards, and every rival fakes slaps. Up to five rivals.', rules: { hurry: 0.08, rivals: 5, bluffs: 1.5, quick: [1000, 540] } },
-  { key: 'gold', name: 'Gold',     text: 'You get 25 slaps a round, and everyone pays a card into the pile every 40 cards.', rules: { slaps: 25, toll: 1, quick: [920, 480] } },
-  { key: 'devourer', name: 'Devourer', text: 'A round ends after 50 piles, and there is no slapping back in. Up to six rivals.', rules: { rivals: 6, rivalsMin: 2, piles: 50, comebacks: 0, quick: [840, 400] } },
+  { key: 'lead', name: 'Lead',     text: 'The deal gets faster every 40 cards, and every rival fakes slaps. Up to five rivals.', rules: { hurry: 0.08, rivals: 5, bluffs: 1.5, quick: [1020, 560] } },
+  { key: 'gold', name: 'Gold',     text: 'You get 25 slaps a round, and everyone pays a card into the pile every 40 cards.', rules: { slaps: 25, toll: 1, quick: [1010, 550] } },
+  { key: 'devourer', name: 'Devourer', text: 'A round ends after 50 piles, and there is no slapping back in. Up to six rivals.', rules: { rivals: 6, rivalsMin: 2, piles: 50, comebacks: 0, quick: [940, 500] } },
 ];
 HEARTS.forEach((h, i) => { h.id = h.n = i + 1; });
 

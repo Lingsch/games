@@ -235,3 +235,24 @@ footer.duo .btn{white-space:nowrap}@media(max-width:430px){footer.duo .btn{font-
 #app:not(.attable)>.toasts{top:auto;bottom:calc(var(--sb) + 86px)}
 .pairs .two.btn{min-height:50px;padding:7px 4px 8px}.pairs .two.btn small{font-size:11.5px;font-family:var(--body);font-weight:400}
 .howo{padding:calc(var(--st) + 10px) calc(var(--sr) + 10px) calc(var(--sb) + 10px) calc(var(--sl) + 10px)}.howsheet{position:relative;width:min(760px,100%);height:100%;display:flex;flex-direction:column}.howsheet .body{position:relative;inset:auto;flex:1;min-height:0;padding:0 0 30px}.howsheet .acts{margin-top:8px}
+
+/* Card marks and joker trades */
+.markhead,.markrow,.traderow,.credit{display:flex;align-items:center;gap:12px}
+.markhead{margin-top:12px;justify-content:space-between}
+.marklist,.tradelist{display:grid;gap:6px;margin-top:12px}
+.markrow,.traderow{border:1.5px solid #b99962;background:#f8edd5;border-radius:10px;padding:10px;text-align:left;width:100%;line-height:1.25}
+.markrow canvas,.traderow .gp{flex:none}
+.markrow>div,.traderow>div{min-width:0}
+.markrow h3,.traderow h3{font-size:17px;margin:0 0 3px}
+.markgo{margin-left:auto;color:#806125;font-size:26px}
+.markrow.down,.traderow.down,.traderow[aria-pressed=true]{background:#ffe19b;box-shadow:inset 0 0 0 2px #94601a}
+.scribeview .sheet,.trade .sheet,.markguide .sheet{width:min(100%,510px)}
+.inscribe .dc.marked{opacity:.42}
+.market .btn.scribe{padding:4px 10px;gap:6px}
+.price.swap{font-size:13px;background:#a5d6c8;gap:4px}.price.swap .pr{gap:1px}.price.swap .icon{width:11px;height:13px}
+.traderow .gp{width:44px;height:61.6px}
+.traderow.incoming{background:#d1e5d7;border-color:#408264}
+.traderow p{font-size:.93em}
+.credit{margin-left:auto;gap:3px;font:900 17px/1 Lintel;color:#795106}
+.credit .icon{height:17px;width:17px}
+.trade .acts,.markguide .acts,.inscribe .acts{z-index:3}

@@ -1,6 +1,7 @@
 // One round of Slap: a time-driven table. Nothing in here knows about screens or clocks; the caller moves time on.
 import { Rng } from '../rng.js';
 import { jokerSources } from '../effects.js';
+import { scoreMark, markSet } from '../marks.js';
 import { BaseTable, copy, bare } from '../table.js';
 import { Tally } from '../tally.js';
 import { chipsOf, isHigh, isSuit } from '../cards.js';
@@ -179,7 +180,7 @@ export class Table extends BaseTable {
     }
     if (s.air) see(s.air.at, 'land');
     if (s.edge && s.edge.until != null) see(s.edge.until, 'edge');
-    if (s.settle) see(s.settle.at, 'take');
+    if (s.settle) see(s.settle.at, s.settle.how === 'dawn' ? 'dawn' : 'take');
     see(s.due, 'play');
     return best;
   }
@@ -189,6 +190,7 @@ export class Table extends BaseTable {
     if (what === 'hand') return this.hand(p);
     if (what === 'thaw') { p.frozen = 0; if (s.pile.length) this.planOne(p); return; }
     if (what === 'land') return this.land();
+    if (what === 'dawn') { s.settle = null; return this.lose('time'); }
     if (what === 'take') { const { by, how } = s.settle; s.settle = null; return this.take(by, how, { rank: s.challenge && s.challenge.rank }); }
     if (what === 'play') return this.play(s.turn);
     if (what === 'edge') { this.emit('comeback', { ok: false }); s.edge = null; this.lose('cards'); }
@@ -215,6 +217,15 @@ export class Table extends BaseTable {
     } else {
       seat = s.seats[s.turn].stack.length ? s.turn : this.after(s.turn);
       if (seat == null) return this.unanswered(s.last, 'last');
+    }
+    // Dawn stops the next deal, not the final score. An unanswered challenge above
+    // resolves normally, and a combo on the last card gets the usual slap window.
+    if (s.dealt >= s.rules.dawn) {
+      if (this.found().length) {
+        s.settle = { how: 'dawn', at: s.at + Math.max(200, this.val('grace')) };
+        return;
+      }
+      if (this.lose('time') || s.wait != null || s.settle) return; // a rescue can arm the next deal
     }
     s.turn = seat;
     const deal = this.val('deal');
@@ -262,7 +273,7 @@ export class Table extends BaseTable {
     s.prev = { at: s.at, combos: this.found() };
     s.pile.push({ card, dead: false, at: s.at });
     s.last = seat; s.landAt = s.at; s.dealt++;
-    if (seat === 0) s.mine = { rank: card.rank, suit: card.suit, up: card.up, seal: card.seal };
+    if (seat === 0) s.mine = { rank: card.rank, suit: card.suit, up: card.up, seal: card.seal, mark: card.mark || null };
     this.seen = null;
     if (s.peek > 0) s.peek--;
     for (const p of this.rivals) {
@@ -312,10 +323,9 @@ export class Table extends BaseTable {
       this.emit('speed', { factor: +(s.hurry * (1 + 0.1 * s.restless)).toFixed(3), pace: Math.round(this.pace()), why: 'late' });
     }
     if (s.edge && s.edge.until == null && --s.edge.cards <= 0) s.edge.until = s.at + 1100;
-    // Nothing lasts past dawn
+    // Warn before dawn. arm() gives the last card a chance to score.
     const dawn = s.rules.dawn - s.dealt;
-    if (dawn <= 0) this.lose('time');
-    else if (dawn === 100 || dawn === 50 || dawn === 20) this.emit('dawn', { left: dawn });
+    if (dawn === 100 || dawn === 50 || dawn === 20) this.emit('dawn', { left: dawn });
   }
 
   payToll(n) {
@@ -624,12 +634,13 @@ export class Table extends BaseTable {
       const card = live[i], at = { t: this, s: x, card, i };
       const nothing = this.fx.val('cardVoid', null, at);
       if (nothing) { x.step({ by: 'gatekeeper', id: s.keeper, card: card.id, chips: 0, text: nothing }); continue; }
-      x.repeats = card.seal === 'red' ? 1 : 0;
+      x.repeats = (card.seal === 'red' ? 1 : 0) + (card.mark && markSet(s.game)[card.mark]?.score.again ? 1 : 0);
       this.fx.fire('again', at);
       const times = 1 + x.repeats;
       for (let k = 0; k < times; k++) {
         x.step({ by: 'card', card: card.id, ...(k ? { again: true } : null), chips: this.fx.val('cardChips', chipsOf(card), at) });
         this.material(x, card);
+        if (card.mark) scoreMark(x, card, k);
         this.fx.fire('card', { ...at, k });
       }
     }

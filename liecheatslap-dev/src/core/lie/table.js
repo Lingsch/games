@@ -1,6 +1,7 @@
 // One round of Lie. Turns, claims, calls and suspicion. Time only matters for the clocks and for how long rivals think.
 import { Rng } from '../rng.js';
 import { jokerSources } from '../effects.js';
+import { scoreMark, markSet } from '../marks.js';
 import { BaseTable, copy, bare } from '../table.js';
 import { Tally } from '../tally.js';
 import { chipsOf, isCourt, isJoker } from '../cards.js';
@@ -758,12 +759,13 @@ export class Table extends BaseTable {
     cards.forEach((card, i) => {
       const at = { t: this, s: x, card, i }, nothing = this.fx.val('cardVoid', null, at);
       if (nothing) { x.step({ by: 'gatekeeper', id: s.keeper, card: card.id, chips: 0, text: nothing }); return; }
-      x.repeats = card.seal === 'red' ? 1 : 0;
+      x.repeats = (card.seal === 'red' ? 1 : 0) + (card.mark && markSet(s.game)[card.mark]?.score.again ? 1 : 0);
       this.fx.fire('again', at);
       const times = 1 + x.repeats;
       for (let k = 0; k < times; k++) {
         x.step({ by: 'card', card: card.id, ...(k ? { again: true } : null), chips: this.fx.val('cardChips', chipsOf(card), at) });
         this.material(x, card);
+        if (card.mark) scoreMark(x, card, k);
         this.fx.fire('card', { ...at, k });
       }
     });

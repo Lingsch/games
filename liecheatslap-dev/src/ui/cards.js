@@ -6,7 +6,7 @@ import { canvas } from '../art/kit.js';
 export const DPR = Math.min(2.5, window.devicePixelRatio || 1);
 const bank = new Map(); let bytes = 0;
 function master(kind, o, w) {
-  const key = kind + '|' + w + '|' + (kind === 'face' ? [o.rank, o.suit, o.up || '', o.seal || '', set.four ? 4 : 2] : [o.game || '', o.id || o.combo, o.r || '']).join(',');
+  const key = kind + '|' + w + '|' + (kind === 'face' ? [o.rank, o.suit, o.up || '', o.seal || '', o.mark || '', set.four ? 4 : 2] : [o.game || '', o.id || o.combo, o.r || '']).join(',');
   let c = bank.get(key); if (c) { bank.delete(key); bank.set(key, c); return c; }
   c = render(kind, kind === 'face' ? { ...o, four: set.four } : o, w); bank.set(key, c); bytes += c.width * c.height * 4;
   while (bytes > 9e7 && bank.size > 30) { const [k, v] = bank.entries().next().value; bank.delete(k); bytes -= v.width * v.height * 4; v.width = 0; }
@@ -18,7 +18,7 @@ export function picture(kind, o, css, big = true) { // a fresh canvas showing th
 export const warm = (kind, o, css) => master(kind, o, Math.round(css * DPR / 4) * 4);
 
 // Paint faces ahead of time, a few per frame, so nothing hitches when it first turns over
-let warming = 0; export function warmFaces(cards, css) { const id = ++warming, list = []; for (const s of 'SHDC') for (let r = 1; r < 14; r++) list.push({ rank: r, suit: s }); for (const c of cards || []) if (c.up || c.seal || !c.rank) list.push(c); const go = () => { if (id !== warming) return; const t = performance.now(); while (list.length && performance.now() - t < 7) warm('face', list.shift(), css); if (list.length) setTimeout(go, 34); }; setTimeout(go, 260); }
+let warming = 0; export function warmFaces(cards, css) { const id = ++warming, list = []; for (const s of 'SHDC') for (let r = 1; r < 14; r++) list.push({ rank: r, suit: s }); for (const c of cards || []) if (c.up || c.seal || c.mark || !c.rank) list.push(c); const go = () => { if (id !== warming) return; const t = performance.now(); while (list.length && performance.now() - t < 7) warm('face', list.shift(), css); if (list.length) setTimeout(go, 34); }; setTimeout(go, 260); }
 
 // A thing in the shop, a jar or your row: joker, god, spell, curse, amulet, jar, card
 export function goodPicture(game, g, css) {

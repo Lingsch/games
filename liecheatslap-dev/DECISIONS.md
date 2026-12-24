@@ -4,7 +4,7 @@ Rod's answers, plus calls made by Claude (marked CALL). Newest answers are added
 
 ## Pitch
 
-Balatro's run structure on an Egyptian Ratscrew table. Browser game, phone first (iPhone Safari), also computer. All art and sound made in-house in code. No emoji anywhere. Straight writing, not jokey. American spelling. Jokers do the same jobs as Balatro's, but every name, wording, picture and sound is our own. Never reuse Balatro's names, text, art, layout or sounds.
+Balatro's run structure on an Egyptian Ratscrew table. Browser game, phone first (iPhone Safari), also computer. All art and sound made in-house in code. Emoji are reserved for playing card marks in Lie. Straight writing, not jokey. American spelling. Jokers do the same jobs as Balatro's, but every name, wording, picture and sound is our own. Never reuse Balatro's names, text, art, layout or sounds.
 
 ## Where rules live
 
@@ -121,9 +121,9 @@ Look: painted tomb walls. Flat mineral colors (lapis, malachite, ochre, carnelia
 - Taking every card at the table also wins a Slap round. Emptying your hand also wins a Lie round. A rival who empties theirs first ends it: you get one last turn (from Devourer on, not even that).
 - Lie deals everybody from your one deck. Suspicion is a visible eye on each rival, tells show on their faces, and the pile heats up: more cards, more mult for your next play.
 - Runs are three cards or more. Broken Stair lets runs skip a rank.
-- A table closes at "dawn" so nobody can grind for ever: 600 cards in Slap (it starts to hurry after 160), 25 to 30 laps in Lie.
+- A table closes at "dawn" so nobody can grind for ever: 180 cards for one Standard Slap rival on Feather and 165 on other hearts, plus 40 per additional rival and a deck adjustment. Lie allows 22 laps on Feather and 21 on other hearts.
 - Gold heart is 25 slaps a round, Devourer is 50 piles a round.
-- 36 Slap decks and 34 Lie decks (asked: about 30), 102 and 100 jokers, 17 gatekeepers each, 12 omens (skip rewards), 24 card backs, 12 tables.
+- 36 Slap decks and 34 Lie decks (asked: about 30), 114 and 112 jokers, 17 gatekeepers each, 12 omens (skip rewards), 24 card backs, 12 tables.
 - Trials: 12 ready-made runs per game with something wrong from the start. Same machinery as Custom, with a mark when beaten. Open from the start, no unlocks.
 - After a run you see the three unlocks you are closest to.
 - Using the test panel in a normal run stops that run from earning unlocks. It still saves.
@@ -134,3 +134,10 @@ Look: painted tomb walls. Flat mineral colors (lapis, malachite, ochre, carnelia
 - The gate shows the people you are about to face, the gatekeeper in a gold frame. Sideways phones get two columns, without the finished tables.
 - The market writes names under the goods where there is room (always in Lie, on computers in both games).
 - The games site's save-sync label only shows on the title, in the gap above the two games.
+
+
+## 1.2 balance and playing cards
+
+Rod requested steeper gates, a real chance to lose on Feather, reasons to change a full joker row, more frequent god cards and one-use items, and 16 types of playing card bonus. Each game gets its own set. Slap uses hieroglyphs. Lie uses emoji, including a cow for honest play and poop for a successful bluff.
+
+The initial tuning gives new runs four marked cards. A scribe in the market marks up to two cards per gate for two gold. A mark stays with the card and can coexist with a material and a cartouche. Classic and shared Slap decks have no marks. The market lets you compare and swap jokers without selling first. Later gates introduce specialists, reward evolving builds and offer more uncommon and rare jokers.

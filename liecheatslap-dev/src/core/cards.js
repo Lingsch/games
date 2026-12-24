@@ -1,4 +1,4 @@
-// Cards are plain objects: { id, rank, suit, owner, up, seal }.
+// Cards are plain objects: { id, rank, suit, owner, up, seal, mark? }.
 // rank 1 is an ace, 11 to 13 are Jack, Queen and King, 0 is a Joker card with no suit.
 // up is a material (basalt has no rank or suit, malachite is every suit), seal a cartouche.
 

@@ -303,6 +303,78 @@ it('isis', () => {
   assert.equal(r.s.cards.length, 53); const c = r.s.cards[52]; assert.equal(c.rank, 13); assert.ok(c.up);
 });
 
+it('river_heron', () => {
+  const t = table({ jokers: ['river_heron'], pile: '7S 7H' });
+  assert.equal(score({ t }).joker.chips, 0);
+  lay(t, '7S 7H'); t.hit(1, 200); t.drain();
+  assert.equal(score({ t: lay(t, '7S 7H') }).joker.chips, 110);
+  assert.equal(score({ t: lay(t, '7S 7H') }).joker.chips, 0);
+});
+it('raised_palm', () => {
+  const t = table({ jokers: ['raised_palm'], pile: '4S 7H', rivals: [{ id: 'ipuy', cards: 10 }, { id: 'baki', cards: 10 }] });
+  assert.equal(t.fx.val('fool', 0.25, { t }), 0.7);
+  t.rng.chance = () => true; assert.ok(t.bluff());
+  assert.equal(t.s.stats.fooled, 2); assert.equal(t.s.gold, 14, 'paid once even with two rivals');
+  assert.equal(t.fx.val('fool', 0.25, { t }), 0.25);
+});
+it('glyph_cutter', () => {
+  gives('glyph_cutter', {}, {});
+  gives('glyph_cutter', { before: t => { t.s.pile[0].card.mark = 'eye'; t.s.pile[1].card.mark = 'ankh'; } }, { chips: 90 });
+});
+it('ink_rubbing', () => {
+  const t = table({ jokers: ['ink_rubbing', 'glyph_cutter'], pile: '7S 7H' });
+  t.s.pile[0].card.mark = 'ankh'; t.s.pile[0].card.seal = 'red';
+  assert.equal(score({ t }).sum(1).chips, 135, 'mark, seal and rubbing stack on the same card');
+});
+it('flood_priest', () => {
+  const t = table({ jokers: ['flood_priest'], pile: '7S 7H', items: [{ kind: 'god', id: 'g_double' }], itemRoom: 1 });
+  const big = '2S 3H 4S 6D 5C 9S JC QD 7S 7H';
+  score({ t: lay(t, big) }); assert.equal(t.s.items.length, 1); t.s.items.pop();
+  score({ t: lay(t, '7S 7H') }); assert.equal(t.s.items.length, 0);
+  score({ t: lay(t, big) }); assert.equal(t.s.items.pop().kind, 'god');
+  score({ t: lay(t, big) }); assert.equal(t.s.items.length, 0);
+});
+it('night_lamp', () => {
+  gives('night_lamp', {}, { xmult: 1.8 });
+  gives('night_lamp', { before: t => { t.s.stats.wrongs = 1; } }, {});
+  const r = run(); r.cheat({ joker: 'night_lamp' });
+  for (let n = 3; n; n--) { assert.equal(r.s.jokers[0].state.n, n); r.sit().give({ score: 1e9 }); r.settle(); r.leave(); }
+  assert.equal(r.s.jokers.length, 0);
+});
+it('ferryman', () => {
+  assert.equal(table({ jokers: ['ferryman'], gold: 2 }).use(0), false);
+  const t = table({ jokers: ['ferryman'], gold: 3, pile: 'QS 4D 2S' });
+  assert.ok(t.use(0)); assert.equal(t.s.gold, 0); assert.equal(t.use(0), false);
+  assert.equal(score({ t, how: 'challenge' }).joker.steps, 0);
+  const resumed = SLAP.Table.load(t.save());
+  assert.equal(score({ t: lay(resumed, '7S 7H') }).joker.xmult, 3);
+  assert.equal(score({ t: lay(resumed, '7S 7H') }).joker.steps, 0);
+});
+it('mirror_bank', () => {
+  const result = score({ jokers: ['mirror_bank'], pile: '4C! 7S 7H!' });
+  assert.deepEqual(result.cards.filter(c => c.again).map(c => c.card), ['p0', 'p2']);
+});
+it('paved_court', () => {
+  gives('paved_court', { combos: { ten: { level: 2 }, sandwich: { level: 3 }, challenge: { level: 5 } } }, { mult: 8 });
+  gives('paved_court', { combos: Object.fromEntries(SLAP.startCombos.map(k => [k, { level: 4 }])) }, { mult: 24 });
+});
+it('vault_key', () => {
+  gives('vault_key', { keeper: 'sobek' }, { xmult: 2.5 });
+  gives('vault_key', {}, { xmult: 0.85 });
+});
+it('market_scales', () => {
+  const r = shopping();
+  const sell = () => { r.cheat({ joker: 'mud_brick' }); assert.ok(r.sell('joker', r.s.jokers.length - 1).ok); };
+  for (let i = 0; i < 3; i++) sell();
+  r.cheat({ joker: 'market_scales' }); assert.match(r.text('joker', 'market_scales', 0), /x1.6 mult/);
+  for (let i = 0; i < 6; i++) sell();
+  r.leave(); assert.equal(score({ t: lay(r.sit(), '7S 7H') }).joker.xmult, 2.4);
+});
+it('twin_horizons', () => {
+  gives('twin_horizons', { pile: '5S 5H' }, { xmult: 2.5 });
+  gives('twin_horizons', { pile: '3D 7S 7H' }, { chips: 25 });
+});
+
 test('every joker has a test, and the ones that grow say their value', () => {
   assert.deepEqual(JOKERS.map(j => j.id).filter(id => !seenTests.has(id)), []);
   assert.deepEqual(JOKERS.map(j => j.id).filter(id => !SLAP.jokerLogic[id]), []);

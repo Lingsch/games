@@ -46,9 +46,18 @@ export const LIE = {
   text(kind, id, run) { return textOf(LIE, kind, id, run); },
 
   // Bets of the first table at gates 1 to 8 with one rival. The second is half as much again, the gatekeeper double.
-  bets: [450, 1450, 2900, 4700, 6700, 9400, 12300, 15700],
-  // A bigger table has more liars to catch and pays your own lies better, so it asks for more
-  tableBet: (run, gate, round) => Math.pow(1.32, (round === 2 && run.keeperAt(gate) === 'fortytwo' ? 5 : LIE.tableSize(run, gate, round)) - 1),
+  bets: [600, 1900, 3800, 6300, 10000, 16000, 25500, 40000],
+  // Price the whole gate for its expected crowd. A randomly empty chair must not
+  // flatten the next bet. Extra chairs add to the crowd bonus, so charge linearly.
+  tableBet(run, gate, round) {
+    const s = run.s, rules = levelRules(s.heart, s.rules);
+    const max = Math.max(1, Math.min(6, rules.rivals, Math.floor(s.cards.length / 7) - 1));
+    const min = Math.min(max, rules.rivalsMin || 1);
+    let seats = min + (max - min) * Math.min(1, (gate - 1) / 5);
+    // The Forty-Two start with six judges, but they can leave during the round.
+    if (round === 2 && run.keeperAt(gate) === 'fortytwo') seats = Math.max(seats, 5);
+    return 1 + 0.35 * (seats - 1);
+  },
   tableSize(run, gate, round) {
     const s = run.s, rules = levelRules(s.heart, s.rules), classic = s.mode === 'classic', max = Math.max(1, Math.min(6, rules.rivals)), min = Math.min(max, rules.rivalsMin || 1);
     const chair = round === 2 && !classic ? chairs(run.keeperAt(gate)) : null, far = Math.min(1, ((gate - 1) * 3 + round) / 14);
@@ -67,6 +76,7 @@ export const LIE = {
   combosToLearn: () => [],
   jokerFits(run, id) {
     const need = NEEDS[id], { cards, deck } = run.s, has = f => cards.some(f), claim = DECKS[deck].claim;
+    if (id === 'river_delta' && (DECKS[deck].max === 1 || new Set(cards.filter(c => c.suit).map(c => c.suit)).size < 2)) return false;
     if (RANKED.includes(id) && ['suit', 'color', 'parity'].includes(claim)) return false;
     if (id === 'court_gossip' && new Set(cards.filter(isCourt).map(c => c.rank)).size < 2) return false;
     if (id === 'palm_reader' && DECKS[deck].trick.includes('silence')) return false;

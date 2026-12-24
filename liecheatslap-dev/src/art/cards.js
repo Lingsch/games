@@ -1,3 +1,4 @@
+import { drawMark } from './marks.js';
 // Every card in the game: playing cards, jokers, gods, spells, curses, amulets, jars, backs.
 import { C, Brush, mural, pave, canvas, rng, shade, shape } from './kit.js';
 import { B } from './beasts.js';
@@ -62,6 +63,7 @@ function drawFace(x, px, card, four) {
     else for (const [i, j] of PIPS[card.rank]) a.at(50 + i * 14, 70 + j * 44, .18, j > 0 ? 180 : 0, b => b.p(SUIT[card.suit], ink, 0));
   }, { wear: .35, grain: .4 });
   if (card.seal) { const a = new Brush(x, 1.2); a.at(84, 22, .2, 0, b => { b.r(-26, -44, 52, 80, SEALS[card.seal], 1, null, 24); b.r(-30, 38, 60, 8, SEALS[card.seal], 1); b.at(0, -4, .62, 0, c => (card.seal === 'red' ? P.flame : card.seal === 'gold' ? P.ankh : card.seal === 'blue' ? P.star : P.scroll)(c, { c: C.bone })); }); }
+  if (card.mark) drawMark(x, card.mark, 17.5, 70, 29);
   edge(x, pp.edge);
 }
 

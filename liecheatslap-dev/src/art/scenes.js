@@ -144,6 +144,28 @@ export const SLAP_ART = {
   flood_marker: ['turq:0', ['river', 0, 6, 1.1], ['column', 0, -10, 1], ...['S', 'S', 'S'].map((s, i) => ['suit', -28 + i * 28, 40, .18, 0, { s, c: C.white, lw: 0 }])],
   hand_mirror: ['wine:0', ['mirror', 0, 4, 1.1]],
   moon_calendar: ['night:0', ['stars'], ...[0, 1, 2, 3, 4, 5, 6, 7].map(i => a => { const t = i * 45 * Math.PI / 180; a.at(Math.sin(t) * 30, -Math.cos(t) * 38, .24, 0, b => P.moon(b, { full: i === 0 || i === 4 })); }), ['moon', 0, 0, .56, 0, { full: 1 }]],
+  river_heron: ['sky:28', ['sun', -20, -34, .58], ['river', 0, 28], ['papyrus', -32, 4, .52, 0, { n: 2 }], a => {
+    a.l('-11,12! -12,34! -4,34', 2); a.l('-5,12! 8,21! -3,34', 2);
+    a.limb([6,4,14, 18,-10,9, 3,-25,6, 13,-36,8], C.bone);
+    a.s('10,-32 4,-40 14,-44 23,-40 22,-33', C.white);
+    a.s('21,-39! 42,-31! 21,-34!', C.ochre); a.o(16,-38,2.5,C.ink,0); a.l('12,-43 -2,-42 -10,-32', 2);
+    a.s('10,-5 8,10 -6,18 -20,14 -38,18! -26,4 -16,-6', C.white);
+    a.s('6,0 -6,9 -32,13! -16,-2', C.sky); a.l('-8,3 -23,9', 1.4, C.lapis);
+  }, ['fish', 18, 46, .32, 0, { c: C.gold }]],
+  raised_palm: ['red:0', ['rays', -4, 10, 1, 0, { c: C.rose }], ['hand', 0, 12, 1.06, -8, { c: C.pale }], a => a.at(4, 20, .32, 0, b => { const lw = b.lw; b.lw *= .36; P.wedjat(b); b.lw = lw; })],
+  glyph_cutter: ['turq:0', a => { a.r(-32,-46,64,96,C.sand,2,null,12); a.r(-26,-40,52,84,C.bone,1,null,8); }, ['ankh', -3, -6, .65, 0, { c: C.lapis }], ['blade', 20, 30, .6, -45]],
+  ink_rubbing: ['wine:0', ...[-1,1].flatMap(f => [a => a.at(f*10, f*16, 1, f*11, b => b.r(-24,-32,48,64, f<0 ? C.ink : C.bone, 1)), ['scarab', f*10, f*16, .48, f*11, { c: f<0 ? C.gold : C.ink }]])],
+  flood_priest: ['blue:0', ['moon', -24, -36, .5, 0, { full: 1 }], ['face', 0, 14, .83, 0, { skin: C.pale, hair: 'shaved', crown: 'reeds', beard: 'false', wear: 'wraps' }], ['river', 0, 32, 1, 0, { c: C.turq, l: C.aqua }], ['lotus', 18, 34, .37, 0, { stem: 0, c: C.white }]],
+  night_lamp: ['night', ['stars'], ['halo', 0, -9, .94, 0, { c: C.dusk }], ['halo', 0, -9, .64, 0, { c: C.ochre }], ['lamp', 0, 10, 1.05]],
+  ferryman: ['dusk:25', ['stars'], ['moon', 22, -34, .62], ['river', 0, 25], ['fig', -10, -6, .72, 0, m({ pose: 'offer', head: { hair: 'wrap', beard: 'full' }, hold: a => a.at(2, 10, .95, -20, b => P.oar(b)) })], ['boat', 0, 23, .84, 0, { c: C.gold }]],
+  mirror_bank: ['gold:0', ['palm', -18, -20, .7], ['pyramid', 18, -8, .48], ['river', 0, 6, 1, 0, { c: C.turq, l: C.aqua }], a => { a.c.save(); a.c.globalAlpha = .6; a.c.translate(0,12); a.c.scale(1,-1); a.at(-18,-20,.7,0,b => P.palm(b)); a.at(18,-8,.48,0,b => P.pyramid(b)); a.c.restore(); }, ['boat', 0, 5, .46, 0, { c: C.brick }]],
+  paved_court: ['blue:0', a => {
+    for (let i=-5; i<=5; i++) for (let j=-3; j<=3; j++) a.at(j*16+(i%2)*8, i*11, 1, 0, b => b.s('0,-11! 8,0! 0,11! -8,0!', [C.lapis,C.aqua,C.rose,C.turq][(i+j+12)%4], .8));
+    a.o(0,0,29,C.gold); a.o(0,0,24,C.lapis);
+  }, ['lotus', 0, 8, .46, 0, { stem: 0, c: C.white }]],
+  vault_key: ['night', ['stars'], ['gate', 0, 14, .86, 0, { open: 1 }], ['ankh', 0, -5, .87, 24]],
+  market_scales: ['green', ['scales', 0, -4, .86, 0, { tilt: -6, l: b => P.card(b, { back: C.wine }), r: b => P.coins(b, { n: 4 }) }], ['sack', -22, 32, .44, 0, { mark: a => P.coins(a) }]],
+  twin_horizons: ['red:0', ['rays', 0, -6, .8, 0, { c: C.ochre }], ['sun', 0, -11, .78, 0, { c: C.goldhi }], a => { a.r(-46,0,92,70,C.night,0); a.l('-46,0 46,0', 2); }, ['moon', 0, 29, .68], ['pyramid', -33, -16, .45], ['pyramid', 33, -16, .45], ['star', -27, 18, .2], ['star', 28, 38, .2]],
   your_own_shadow: ['gold', ['shadow', 18, 2, .9, 0, { pose: 'stand' }], ['fig', -14, 2, .9, 0, m({ pose: 'stand', head: { hair: 'bob' } })]],
   first_memory: ['rose:0', ['hand', 0, 2, 1.06, 0, { c: C.brick }], ['stars', 0, 0, 1]],
   osiris: ['green:0', ['rays', 0, 40, 1, 0, { c: '#a3c47c' }], ['face', 0, 20, .86, 0, { skin: C.green, hair: 'none', crown: 'atef', beard: 'false', wear: 'wraps' }]],
@@ -247,6 +269,21 @@ export const LIE_ART = {
   loose_count: ['gold', ['necklace', 0, -30, .5], ...[0, 1, 2, 3, 4, 5, 6].map(i => a => a.o(-30 + (i * 23) % 62, 14 + (i * 17) % 28, 5.4, [C.lapis, C.red, C.turq][i % 3]))],
   close_enough: ['sky:0', a => { a.o(0, -4, 38, C.white); a.o(0, -4, 27, C.red); a.o(0, -4, 16, C.white); a.o(0, -4, 6, C.red); }, ['bow', -6, 14, .7, -24]],
   fine_print: ['lime:0', a => { for (let r = 0; r < 11; r++) a.l(`-36,${-52 + r * 8} ${36 - (r * 13) % 20},${-52 + r * 8}`, 1.2, r % 4 ? C.ink : C.red); }, a => { a.o(12, 18, 22, C.aqua, 2.4); a.l('27,34 42,52', 6); a.l('27,34 42,52', 4, C.brick); }, ['wedjat', 12, 18, .3]],
+  scarlet_ink: ['lime:0', ['scroll', -6, 0, .88, -5], a => { a.s('-14,-6 -26,-14 0,-14 8,-32 12,-10 30,-8 16,4 22,20 0,12 -14,28 -10,8 -28,2', C.red); a.o(26,16,4,C.red); }, ['feather', 18, -16, .75, 38, { c: C.turq }]],
+  reed_case: ['turq', ['papyrus', 0, -12, .84, 0, { n: 5 }], a => { a.r(-20,-10,40,54,C.ochre,1.5,null,4); for (let j=-15;j<=15;j+=5) a.l(j+',-8 '+j+',42',1,C.golddk); for (const y of [-6,32]) a.r(-21,y,42,7,C.red); }, a => a.at(0, 12, .3, 0, b => { const lw = b.lw; b.lw *= .36; P.wedjat(b); b.lw = lw; })],
+  short_memory: ['violet:0', ['card', -16, -20, .76, -15, { s: 'D' }], ['card', 14, 14, .8, 14, { s: 'D' }], ['cloud', -20, 42, .56, 0, { c: C.lilac }]],
+  ox_cart: ['sand', ['sun', 22, -36, .52], ['card', -26, -4, .44, -10, { s: 'H' }], ['card', -14, -4, .44, 14, { s: 'D' }], ['chariot', -24, 20, .54], ['ox', 14, 19, .59]],
+  linen_bond: ['blue:0', ['halo', 0, 0, .98, 0, { c: C.lapis }], ['bandage', -5, -8, .96], ['knot', 14, 18, .72, 20]],
+  milk_jar: ['green', ['barley', -26, 6, .62], ['barley', 26, 6, .62], ['jar', 0, -2, 1.03, 0, { c: C.white, wave: 1 }], ['ox', 0, -5, .34, 0, { c: C.ochre }]],
+  oil_wick: ['wine:0', ['rays', 0, 16, 1, 0, { c: C.red }], ['jar', -20, -16, .67, 124, { c: C.lapis }], a => { a.l('4,0 8,10 10,20', 3.8, C.gold); a.o(9,26,2.5,C.gold,0); }, ['flame', 20, 2, .77], ['bowl', 6, 32, .82]],
+  brass_bell: ['dusk:0', ['arcs', 8, 3, .81, 0, { c: C.goldhi }], ['arcs', -8, 3, .81, 180, { c: C.goldhi }], a => a.at(0, 2, 1, -12, b => {
+    b.o(0,-39,10,C.gold); b.o(0,-39,5,C.dusk); b.s('-32,22! -22,2 -18,-22 0,-35 18,-22 22,2 32,22!',C.gold);
+    b.l('-20,4 0,-3 20,4', 3, C.golddk); b.e(0,22,32,7,C.golddk); b.o(2,28,9,C.gold); b.l('-12,-16 -14,-2',3,C.goldhi);
+  })],
+  river_delta: ['green:0', a => { for (const offset of [-38,0,38]) { const path = '0,70 0,12 '+offset+',-32 '+offset+',-65'; a.l(path,16,C.lapis); a.l(path,11,C.sky); a.l(path,2,C.white); } }, ['boat', 0, 18, .51, 0, { cabin: 1 }], ['papyrus', -20, -26, .37], ['papyrus', 20, -24, .4]],
+  empty_net: ['sky:24', ['river', 0, 24], ['net', 0, -12, .84, -10], ['fish', -12, 44, .43, 8, { c: C.gold }]],
+  gamblers_teeth: ['black:0', ['dots', 0, -6, 1, 0, { c: C.brick }], ['lips', 0, -2, .96], a => { for (let i=-2;i<=2;i++) a.s((9*i-4)+',-4! '+(9*i+4)+',-4! '+(9*i+4)+',5 '+(9*i-4)+',5', i ? C.bone : C.gold, 1); }, ['star', 8, -10, .25]],
+  scroll_rack: ['red', ...[-24,0,24].map((x,i) => ['scroll', x, -18+(i%2)*15, .62, 0, { seal: 1 }]), ['table', 0, 12, .92], ['scroll', 0, 32, .55, -8, { seal: 1 }]],
   mimic_ibis: ['green', ['ibis', -12, 2, .84], a => { a.c.save(); a.c.globalAlpha = .5; a.at(20, 2, .84, 0, b => B.ibis(b), true); a.c.restore(); }],
   old_echo: ['stone:0', ['ear', 0, 0, 1], ['arcs', -44, 0, .6, 0]],
   maat: ['sky:0', ['halo', 0, -8, 1.1, 0, { c: C.goldhi }], ['face', 0, 20, .8, 0, { skin: C.woman, hair: 'long', crown: 'feather', wear: 'dress', wearc: C.red }]],

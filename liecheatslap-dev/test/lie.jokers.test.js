@@ -192,8 +192,80 @@ it('anubis', () => { const t = sit({ jokers: ['anubis'], due: 7, others: ['2S 7C
 it('apep', () => { const r = reckon({ jokers: ['apep'], how: 'caught', play: '9H', pile: '2S 3S 4S 5S' }); assert.equal(r.t.you.hand.length, 5); assert.equal(own(r.t), 0.1); assert.equal(of(r.events, 'swallowed')[0].cards.length, 5); assert.equal(of(r.events, 'took').length, 0); assert.equal(r.t.s.gone.length, 5); gives('apep', { state: { apep: { n: 0.5 } } }, { xmult: 1.5 }); });
 it('medjed', () => { const t = sit({ jokers: ['medjed'], due: 7, wary: true, hand: '9H KS 2C 3H 4H' }); say(t, '9H'); assert.equal(t.s.play.sealed, true, 'four cards left'); const u = sit({ jokers: ['medjed'], due: 7, wary: true, hand: '9H KS 2C 3H 4H' }); say(u, '9H KS'); assert.equal(u.s.play.sealed, false); const z = sit({ jokers: ['medjed'], due: 7, hand: '9H', wary: true }); say(z, '9H'); assert.equal(z.s.play.sealed, false, 'going out can always be called'); });
 
+it('scarlet_ink', () => {
+  gives('scarlet_ink', { before: t => { t.you.hand[0].mark = 'cow'; } }, { mult: 8 });
+  gives('scarlet_ink', { how: 'bait', pile: '2H 3D', before: t => { t.s.pile[0].card.mark = 'cow'; } }, {});
+});
+it('reed_case', () => {
+  const t = sit({ jokers: ['reed_case'], due: 7 });
+  reckon({ t, how: 'catch' }); assert.equal(t.s.items.pop().kind, 'spell');
+  reckon({ t, how: 'catch' }); assert.equal(t.s.items.length, 0);
+});
+it('short_memory', () => {
+  const t = sit({ jokers: ['short_memory'], due: 7 });
+  assert.equal(reckon({ t, play: '7S' }).joker.steps, 0);
+  t.turnTo(0); assert.equal(reckon({ t, play: '9H' }).joker.chips, 60);
+  t.turnTo(0); assert.equal(reckon({ t, play: '7H KS' }).joker.steps, 0);
+});
+it('ox_cart', () => {
+  const before = t => { t.you.hand[0].mark = 'cow'; t.s.pile[0].card.mark = 'poop'; };
+  for (const [how, count] of [['play', 0], ['bait', 4], ['catch', 2]]) {
+    const got = reckon({ jokers: ['ox_cart'], pile: '4S 5H', how, before });
+    assert.equal(got.cards.filter(step => step.again).length, count);
+  }
+});
+it('linen_bond', () => {
+  const t = sit({ jokers: ['linen_bond'], due: 7, wary: true });
+  for (const c of t.you.hand) c.mark = 'poop';
+  say(t, '7S'); assert.equal(t.s.play.sealed, false); settled(t);
+  t.s.pos = 6; t.turnTo(0); say(t, '9H'); assert.equal(t.s.play.sealed, true); settled(t);
+  t.s.pos = 6; t.turnTo(0); say(t, 'KS'); assert.equal(t.s.play.sealed, false);
+});
+it('milk_jar', () => {
+  const r = market({ gold: 50 });
+  for (const joker of ['milk_jar', 'stray_dog', 'lotus_pond', 'plain_speaker', 'scarlet_ink']) r.cheat({ joker });
+  const key = r.shop().goods[0].key, before = r.save();
+  assert.ok(r.tradeQuote(key, 1).ok); assert.deepEqual(r.save(), before, 'quotes cannot mint god cards');
+  assert.ok(r.trade(key, 1).ok); assert.equal(r.s.items[0].kind, 'god');
+  r.sell('joker', 1); assert.equal(r.s.items.length, 1, 'once per market visit');
+  r.leave(); r.openShop(); r.sell('joker', 1); assert.equal(r.s.items.length, 2);
+});
+it('oil_wick', () => {
+  const r = lieRun(); r.cheat({ joker: 'oil_wick' });
+  for (let n = 3; n; n--) { assert.equal(r.s.jokers[0].state.n, n); const t = r.sit(); assert.equal(t.heatOf(t.val('heat')), 4); t.give({ score: 1e9 }); r.settle(); r.leave(); }
+  assert.equal(r.s.jokers.length, 0);
+  assert.equal(sit({ jokers: ['oil_wick'], keeper: 'shades' }).heatOf(12), 0);
+});
+it('brass_bell', () => {
+  const t = sit({ jokers: ['brass_bell'], due: 7, wary: true });
+  assert.ok(t.use(0)); assert.equal(t.use(0), false); say(t, '7S');
+  assert.equal(t.s.play.caller.seat, 1); assert.equal(of(settled(t), 'score')[0].how, 'bait');
+  assert.equal(t.forced({ seat: 0 }, t.rivals), null);
+  assert.equal(sit({ jokers: ['brass_bell'], turn: 1 }).use(0), false);
+});
+it('river_delta', () => {
+  gives('river_delta', { play: '7S 9H 2C' }, { xmult: 2 });
+  gives('river_delta', { play: '7H 9H' }, {}); gives('river_delta', { play: '7H' }, {});
+  assert.equal(LIE.jokerFits(lieRun({ deck: 'singles' }), 'river_delta'), false);
+});
+it('empty_net', () => {
+  gives('empty_net', { how: 'catch', hand: '2S 4H' }, { xmult: 2.5 });
+  gives('empty_net', { how: 'catch', hand: '7S 4H' }, {});
+});
+it('gamblers_teeth', () => {
+  gives('gamblers_teeth', { play: '9H' }, { xmult: 2.25 });
+  gives('gamblers_teeth', { play: '9H', before: t => t.seal() }, {});
+  gives('gamblers_teeth', { play: '7S' }, {});
+  const t = sit({ jokers: ['gamblers_teeth'], due: 7 }), start = t.rivals[0].sus;
+  say(t, '9H'); assert.equal(t.rivals[0].sus - start, 3);
+});
+it('scroll_rack', () => {
+  gives('scroll_rack', { combos: { half: { level: 1 }, bait: { level: 2 }, bold: { level: 5 } } }, { xmult: 1.4 });
+  gives('scroll_rack', { combos: Object.fromEntries(Object.keys(LIE.combos).map(k => [k, { level: 2 }])) }, { xmult: 2.2 });
+});
+
 test('every Lie joker has logic, a test and words that say what it does now', () => {
-  assert.equal(JOKERS.length, 100); const missing = JOKERS.filter(j => !LIE.jokerLogic[j.id]).map(j => j.id); assert.deepEqual(missing, []); assert.deepEqual(Object.keys(LIE.jokerLogic).filter(id => !LIE.jokers[id]), []);
+  assert.equal(JOKERS.length, 112); const missing = JOKERS.filter(j => !LIE.jokerLogic[j.id]).map(j => j.id); assert.deepEqual(missing, []); assert.deepEqual(Object.keys(LIE.jokerLogic).filter(id => !LIE.jokers[id]), []);
   for (const j of ['nervous_laugh', 'maat', 'set', 'old_reputation', 'gold_tooth', 'crowd_pleaser']) seen.add(j);
   assert.deepEqual(JOKERS.filter(j => !seen.has(j.id)).map(j => j.id), []);
   // anything whose worth changes shows it
