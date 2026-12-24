@@ -2,7 +2,7 @@
 import { WATER } from '../land.js';
 import { clamp, lerp, route } from '../util.js';
 import { STACKS } from './vict-art.js';
-import { ways, back, touch, track } from './mills-view.js';
+import { ways, back, touch, track, points } from './mills-view.js';
 const PI = Math.PI, D4 = [[1, 0], [0, 1], [-1, 0], [0, -1]];
 export const tag = (G, k, v = '') => { const t = [k === 'home' && G.S.look || '', v]; return t.some(x => x !== '' && x !== 0) ? t.join('~') : null; };
 const state = (G, b) => { switch (b.k) { case 'garden': return [1, 2, 1, 0][G.season]; case 'church': return b.god || 0; case 'pump': case 'fount': return b.shut ? 1 : 0; } return 0; };
@@ -27,12 +27,14 @@ export const ship = G => G.A.boats[G.S.b.some(b => b.k === 'dock' && b.done >= 1
 export const chimney = (G, b) => { const f = STACKS[b.k]; if (!f) return null; const [X, Y, Z, s, d] = b.md ? [-.32, -.34, 1.36, .32, .30] : f(b.k === 'home' ? b.lv : 0), r = b.r * PI / 2, c = Math.cos(r), q = Math.sin(r), [cx, cy] = G.mid(b); return { x: cx + X * c - Y * q, y: cy + X * q + Y * c, z: Z, s, d, w: G.wind }; };
 // ---- the rails, square by square: [model, which one, turn, lift]
 const FLAT = 16 * 40, roadX = (G, i) => { const n = G.n, x = i % n, y = i / n | 0, p = (a, b) => G.inb(x + a, y + b) && G.path[(y + b) * n + x + a]; return p(1, 0) || p(-1, 0); };
+// the open end of a terminus: the rails go on into it
+const hall = (G, j, k) => { const b = G.byId.get(G.occ[j]); return b && b.done >= 1 && b.r === k && G.def(b).side === 'rail'; };
 export function tile(G, i) {
-  if (!G.rail?.[i]) return []; const n = G.n, x = i % n, y = i / n | 0, S = G.S, l = []; let m = 0; for (let k = 0; k < 4; k++) { const X = x + D4[k][0], Y = y + D4[k][1]; if (G.inb(X, Y) ? G.rail[Y * n + X] : (S.rsrc || []).includes(i)) m |= 1 << k; } const e = m & 5, s = m & 10, r = e && !s ? 1 : s && !e ? 0 : roadX(G, i) ? 0 : 1, wet = G.L.t[i] === WATER; l.push(['trk', m + FLAT, 0, wet ? .05 : 0]); if (wet) l.push(['trb', 0, 1 - r]); else if (G.path[i]) l.push(['xing', 0, 1 - r]); return l;
+  if (!G.rail?.[i]) return []; const n = G.n, x = i % n, y = i / n | 0, S = G.S, l = []; let m = 0; for (let k = 0; k < 4; k++) { const X = x + D4[k][0], Y = y + D4[k][1]; if (G.inb(X, Y) ? G.rail[Y * n + X] || hall(G, Y * n + X, k) : (S.rsrc || []).includes(i)) m |= 1 << k; } const e = m & 5, s = m & 10, r = e && !s ? 1 : s && !e ? 0 : roadX(G, i) ? 0 : 1, wet = G.L.t[i] === WATER; for (const q of points(G, i, m)) l.push(['trk', q + FLAT, 0, wet ? .05 : 0]); if (wet) l.push(['trb', 0, 1 - r]); else if (G.path[i]) l.push(['xing', 0, 1 - r]); return l;
 }
 // one train at a time comes in on each line, stands for a while, and backs out again
 function trains(T, dt, sp) {
-  const G = T.G, S = G.S, M = T.teams, C = M.get('rail') || { own: 1, l: [], m: new Map(), t: 0, k: 0 }; M.set('rail', C); C.t -= dt; if (C.t <= 0) { C.t = 1.5; C.go = []; const Y = S.b.filter(b => b.k === 'term' && b.done >= 1 && b.on && b.w); if (Y.length) for (const s of S.rsrc || []) { const P = ways(G, G.rail, [s]), w = Y.map(b => touch(G, b, G.rail).filter(i => P.has(i)).map(i => back(P, i)).sort((a, b) => a.length - b.length)[0]).filter(l => l && l.length > 2); if (w.length) C.go.push([s, w]); } }
+  const G = T.G, S = G.S, M = T.teams, C = M.get('rail') || { own: 1, l: [], m: new Map(), t: 0, k: 0 }; M.set('rail', C); C.t -= dt; if (C.t <= 0) { C.t = 1.5; C.go = []; const H = S.b.filter(b => G.def(b).side === 'rail' && b.done >= 1), sg = H.map(b => b.id + '.' + b.r + '.' + b.x + '.' + b.y).join(); if (sg !== C.sg) { const l = new Set([...(C.at || []), ...H.flatMap(b => touch(G, b, G.rail))]); C.sg = sg; C.at = H.flatMap(b => touch(G, b, G.rail)); for (const i of l) T.tile(i); } const Y = S.b.filter(b => b.k === 'term' && b.done >= 1 && b.on && b.w); if (Y.length) for (const s of S.rsrc || []) { const P = ways(G, G.rail, [s]), w = Y.map(b => touch(G, b, G.rail).filter(i => P.has(i)).map(i => back(P, i)).sort((a, b) => a.length - b.length)[0]).filter(l => l && l.length > 2); if (w.length) C.go.push([s, w]); } }
   const off = m => { for (const o of m.o) o.B.del(o.id); }; for (const [s, m] of C.m) if (!C.go.some(q => q[0] === s)) { off(m); C.m.delete(s); }
   for (const [s, w] of C.go) {
     let m = C.m.get(s); if (!m) C.m.set(s, m = { o: [], w: T.t < 4 ? 0 : 1.5 }); if (!m.way) { m.w -= dt * sp; if (m.w > 0) continue; const c = C.k++ % 4, q = 3 + C.k % 3, L = C.k % 5 === 4 ? ['wagon2', 'wagon0', 'wagon2', 'wagon0', 'wagon2'] : ['coach' + c % 3, 'coach1', 'coach' + c % 3, 'coach1', 'coach2']; m.way = T.R.pick(w); m.d = 1; m.o = [['loco' + c, 0], ['tender' + c, .47], ...L.slice(0, q).map((k, i) => [k, .95 + i * (k[0] === 'w' ? .43 : .54)])].map(([k, at]) => { const B = T.beast(k); return { B, id: B.add(0, 0, -9, 0, .001), at }; }); m.u = T.t < 6 ? m.way.length * .6 : 0; m.w = 0; }

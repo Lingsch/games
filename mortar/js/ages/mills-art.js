@@ -109,7 +109,7 @@ const CHURCH = [
 ];
 // ---- the canal and the rails, square by square
 const UP = .2, sst = u => { const t = Math.min(1, Math.max(0, (u - .32) / .36)); return t * t * (3 - 2 * t); }, DIR = [[1, 0], [0, 1], [-1, 0], [0, -1]];
-const LINES = {
+export const LINES = {
   // v: which sides the water goes on to
   can: (b, v) => { const w = .31, c = '#5f7f80'; b.box(0, 0, -.16, w * 2, w * 2, .185, c); DIR.forEach(([p, q], k) => { const u = .405; if (v >> k & 1) { b.box(p * u, q * u, -.16, p ? .19 : w * 2, q ? .19 : w * 2, .185, c); for (const s of [-1, 1]) b.box(p * u + (q ? s * (w + .025) : 0), q * u + (p ? s * (w + .025) : 0), -.16, p ? .19 : .05, q ? .19 : .05, .215, ST2); } else b.box(p * (w + .025), q * (w + .025), -.16, p ? .05 : w * 2 + .1, q ? .05 : w * 2 + .1, .215, ST2); }); for (const s of [-1, 1]) for (const t of [-1, 1]) b.box(s * (w + .025), t * (w + .025), -.16, .05, .05, .215, ST3); },
   // a lock: this square is low, and the one toward +x is a step higher

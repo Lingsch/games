@@ -24,10 +24,12 @@ export const chimney = (G, b) => { const f = STACKS[b.k]; if (!f) return null; c
 // ---- the canal and the rails, square by square: [model, which one, turn, lift]
 const roadX = (G, i) => { const n = G.n, x = i % n, y = i / n | 0, p = (a, b) => G.inb(x + a, y + b) && G.path[(y + b) * n + x + a]; return p(1, 0) || p(-1, 0); };
 const across = (G, i, m) => { const e = m & 5, s = m & 10; return e && !s ? 1 : s && !e ? 0 : roadX(G, i) ? 0 : 1; };
+// where a line joins another one the train goes round a bend: first the straight way through, then the bend, toward the side that the edge of the map is on
+export function points(G, i, m) { const l = [0, 1, 2, 3].filter(k => m >> k & 1); if (l.length !== 3) return [m]; const j = l.find(k => !(m >> (k + 2) % 4 & 1)), p = ways(G, G.rail, G.S.rsrc).get(i) ?? -1, d = p < 0 ? -1 : D4.findIndex(([a, b]) => a + b * G.n === p - i); return [m & ~(1 << j), ...(d < 0 || d === j ? l.filter(k => k !== j) : [d]).map(k => 1 << j | 1 << k)]; }
 export function tile(G, i) {
   const n = G.n, x = i % n, y = i / n | 0, l = [], S = G.S, wet = G.L.t[i] === WATER, road = G.path[i], at = k => { const X = x + D4[k][0], Y = y + D4[k][1]; return G.inb(X, Y) ? Y * n + X : -1; };
   if (G.cut[i]) { let m = 0; const up = []; for (let k = 0; k < 4; k++) { const j = at(k); if (j < 0 ? (S.csrc || []).includes(i) : G.cut[j]) m |= 1 << k; if (j >= 0 && G.cut[j] && G.lvl[j] > G.lvl[i]) up.push(k); } l.push(['can', m]); for (const k of up) l.push(['lock', 0, k]); if (road) l.push(['cbr', 0, across(G, i, m)]); }
-  if (G.rail[i]) { let m = 0, v = 0, p = 1; for (let k = 0; k < 4; k++) { const j = at(k), on = j < 0 ? (S.rsrc || []).includes(i) : G.rail[j]; if (on) m |= 1 << k; v += ((on && j >= 0 ? clamp(G.lvl[j] - G.lvl[i], -1, 1) : 0) + 1) * p; p *= 3; } const deck = wet || G.cut[i], r = across(G, i, m); l.push(['trk', m + 16 * v, 0, deck ? .05 : 0]); if (deck) l.push(['trb', 0, 1 - r]); else if (road) l.push(['xing', 0, 1 - r]); }
+  if (G.rail[i]) { let m = 0, v = 0, p = 1; for (let k = 0; k < 4; k++) { const j = at(k), on = j < 0 ? (S.rsrc || []).includes(i) : G.rail[j]; if (on) m |= 1 << k; v += ((on && j >= 0 ? clamp(G.lvl[j] - G.lvl[i], -1, 1) : 0) + 1) * p; p *= 3; } const deck = wet || G.cut[i], r = across(G, i, m); for (const q of v === 40 ? points(G, i, m) : [m]) l.push(['trk', q + 16 * v, 0, deck ? .05 : 0]); if (deck) l.push(['trb', 0, 1 - r]); else if (road) l.push(['xing', 0, 1 - r]); }
   return l;
 }
 // somebody who walks over a canal goes up and down again

@@ -63,7 +63,7 @@ export class VictGame extends Metro {
   }
   // ---- fog
   fogs() { const S = this.S, il = [0, .5, 1, 1.3, 1.6][this.sl.ill], s = this.season; if (S.fog > S.t || S.fog < 0 && S.fog > -5) return; if (S.fogOn && S.fog <= S.t) { S.fogOn = 0; this.log(this.W.fogOver, 'good'); this.dirty = true; this.on('fog', 0); return; } if (!il || s < 2 || S.pop < 300 || S.t - S.fogT < 20) return; if (this.R() < .045 * il * (1.3 * Math.min(1.2, (this.avgSmoke || 0) * 1.6) + Math.min(1, S.pop / 2600)) * Math.max(.3, 1 + (this.mod.smoke || 0))) this.fogStart(this.R.i(3, 6)); }
-  fogStart(n) { const S = this.S; S.fog = S.t + n; S.fogT = S.t; S.fogOn = 1; this.count('fogs'); this.log(this.W.fog, 'bad'); this.buff('fog', { mood: -2, sick: .28, trade: -.06, safe: -.25 }, n, 'Fog'); this.on('fog', 1); }
+  fogStart(n) { const S = this.S; S.fog = S.t + n; S.vis = { k: 'pea', u: S.fog }; S.fogT = S.t; S.fogOn = 1; this.count('fogs'); this.log(this.W.fog, 'bad'); this.buff('fog', { mood: -2, sick: .28, trade: -.06, safe: -.25 }, n, 'Fog'); this.on('fog', 1); }
   stinks() { const S = this.S, on = this.season === 1 && (this.stench || 0) > 1.05 && S.pop > 300 && this.sl.ill > 0; if (on && !(S.stinkU > S.t)) { S.stinkU = S.t + 6; if (S.t - S.stinkT > 20) { this.log(this.W.stink, 'bad'); this.count('stinks'); this.on('stink', 1); } S.stinkT = S.t; } if (S.stinkU > S.t) { S.sweet = 0; S.stk = 1; this.buff('stink', { mood: -3 - 3 * Math.min(1.5, this.stench - 1), arrive: -.35, sick: .06 }, 2, 'The stink from the river'); } else { if (S.stk) { S.stk = 0; this.log(this.W.stinkOver, 'good'); this.on('stink', 0); } if (S.pop >= 500) S.sweet++; } }
   // ---- cholera: it sits in one pump, or in the river in front of a waterworks
   cholera() {
