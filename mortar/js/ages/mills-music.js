@@ -1,6 +1,6 @@
 // Manchester's music: a hymn for a works band in four parts, a clog hornpipe over the noise of a loom, a square piano in somebody's front room,
 // and a quickstep with drums when the band has got its breath back. The tune is new every few minutes, and every season has its own key and its own chords.
-const MAJ = [0, 2, 4, 5, 7, 9, 11], MIN = [0, 2, 3, 5, 7, 8, 10], CH = { I: [0, 4], ii: [2, 3], iii: [4, 3], IV: [5, 4], V: [7, 4], vi: [9, 3], i: [0, 3], III: [3, 4], iv: [5, 3], VI: [8, 4], VII: [10, 4] }, ch = s => s.split(' ').map(k => CH[k]);
+export const MAJ = [0, 2, 4, 5, 7, 9, 11], MIN = [0, 2, 3, 5, 7, 8, 10], CH = { I: [0, 4], ii: [2, 3], iii: [4, 3], IV: [5, 4], V: [7, 4], vi: [9, 3], i: [0, 3], III: [3, 4], iv: [5, 3], VI: [8, 4], VII: [10, 4] }, ch = s => s.split(' ').map(k => CH[k]);
 // one row for each season: the lowest note, the scale, two chords for each of eight bars, and how fast
 const SEA = [
   { r: 116.5, sc: MAJ, c: ch('I I IV I I vi ii V V I IV ii I V I I'), k: 1 }, { r: 98, sc: MAJ, c: ch('I V vi iii IV I V V I V vi IV I V I I'), k: .96 },
@@ -8,8 +8,9 @@ const SEA = [
 ];
 // how many steps each part has, and how long a step is
 const PART = [[64, .60], [192, .128], [128, .232], [256, .124]], LOOP = PART.reduce((a, p) => a + p[0], 0);
-export default K => {
-  const { C, tone, hiss, drum, flute, env, mus, wet, dual } = K; let T = null, at = -1;
+// the instruments, and how a tune is made. The Victorians play on them too
+export const band = K => {
+  const { C, tone, hiss, drum, env, mus, dual } = K;
   // brass: it opens as it is blown, and there are always two people on a part who do not quite agree
   const brass = (f, t, d, v, br = 1) => { const g = C.createGain(), lp = C.createBiquadFilter(), bd = C.createBiquadFilter(), a = Math.min(.055, d * .25); lp.type = 'lowpass'; lp.Q.value = .8; lp.frequency.setValueAtTime(f * 1.3, t); lp.frequency.linearRampToValueAtTime(Math.min(5200, f * 5.2 * br), t + a * 1.5); lp.frequency.linearRampToValueAtTime(Math.min(3600, f * 3.4 * br), t + d); bd.type = 'peaking'; bd.frequency.value = f < 200 ? 480 : 1150; bd.Q.value = 1; bd.gain.value = 4; lp.connect(bd); bd.connect(g); g.connect(dual); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(v, t + a); g.gain.setValueAtTime(v * .82, t + Math.max(a, d * .72)); g.gain.linearRampToValueAtTime(.0001, t + d); for (const [k, q] of [[1, .62], [1.004, .38]]) { const o = C.createOscillator(), h = C.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(f * k * .988, t); o.frequency.linearRampToValueAtTime(f * k, t + a); h.gain.value = q; o.connect(h); h.connect(lp); o.start(t); o.stop(t + d + .05); } };
   const fiddle = (f, t, d, v) => { const g = C.createGain(), lp = C.createBiquadFilter(), o = C.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime(f * .985, t); o.frequency.linearRampToValueAtTime(f, t + .03); let n = o; for (const [q, Q, G] of [[470, 2, 4], [1050, 2, 5], [2900, 1.6, 6]]) { const b = C.createBiquadFilter(); b.type = 'peaking'; b.frequency.value = q; b.Q.value = Q; b.gain.value = G; n.connect(b); n = b; } lp.type = 'lowpass'; lp.frequency.value = Math.min(5200, f * 8); n.connect(lp); lp.connect(g); g.connect(dual); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(v, t + .022); g.gain.linearRampToValueAtTime(v * .7, t + d * .7); g.gain.linearRampToValueAtTime(.0001, t + d); o.start(t); o.stop(t + d + .04); hiss(t, .016, v * .35, { f: Math.min(6000, f * 6), q: 2, to: dual }); };
@@ -22,6 +23,10 @@ export default K => {
   // two places in each bar where the tune has to be. It rises in the first half, and comes home in the second
   const tune = (S, R, hi = 24) => { const l = []; let p = R.pick([12, 16, 19]); for (let i = 0; i < 16; i++) { const c = S.c[i], up = i < 5 || (i > 7 && i < 11); p = i > 13 ? 12 : i === 7 ? near(R.pick([14, 11, 19]), c) : near(Math.max(9, Math.min(hi, p + R.pick(up ? [2, 3, 4, 5, -2] : [-2, -3, -4, 2, 3]))), c); l.push(p); } return l; };
   const go = (S, P, i, n, R) => { const c = S.c[i], a = P[i], z = P[(i + 1) % 16], l = [a]; let p = a; for (let k = 1; k < n; k++) { const left = n - k, d = z - p; let s = Math.abs(d) > left * 1.6 ? Math.sign(d) : R() < .6 ? Math.sign(d) || 1 : R.pick([1, -1]); if (p > 26) s = -1; if (p < 7) s = 1; p = R() < .16 && left > 1 ? near(p + s * 4, c) : step(S, p, s, c); l.push(p); } return l; };
+  return { brass, fiddle, piano, clog, loom, side, big, plate, tones, pc, has, step, near, under, tune, go };
+};
+export default K => {
+  const { C, tone, hiss, drum, flute, env, mus, wet, dual } = K, { brass, fiddle, piano, clog, loom, side, big, plate, tones, pc, has, step, near, under, tune, go } = band(K); let T = null, at = -1;
   return (n, t, st, R) => {
     let m = n % LOOP, sec = 0; while (m >= PART[sec][0]) m -= PART[sec++][0]; const s = st.season, S = SEA[s], late = st.night > .5, soft = late ? .6 : 1, b = PART[sec][1] * S.k * (late ? 1.1 : 1), f = p => S.r * 2 ** (p / 12); if (!T || (n % LOOP === 0 && n) || at !== s) { at = s; const a = tune(S, R), q = tune(S, R), r = tune(S, R, 26); T = { a, q, r, h: [a, q].flatMap(P => P.map((_, i) => go(S, P, i, 4, R))), w: [r, a].flatMap(P => P.map((_, i) => go(S, P, i, 4, R))), k: Array.from({ length: 32 }, () => R.i(0, 5)) }; }
     const low = c => c[0] > 7 ? c[0] - 12 : c[0];

@@ -1,9 +1,9 @@
 // The ages. What a page needs to talk about an age is always here: its names, places, costs and texts.
 // The heavy parts (rules, models, screens, jobs, music) are fetched when somebody plays or looks at that age, and the rest follow quietly in the background.
-import { CAVES } from './caves.js'; import { SUMER } from './sumer.js'; import { ROME } from './rome.js'; import { CONST } from './const.js'; import { CORD } from './cord.js'; import { ELIZ } from './eliz.js'; import { MILLS } from './mills.js';
+import { CAVES } from './caves.js'; import { SUMER } from './sumer.js'; import { ROME } from './rome.js'; import { CONST } from './const.js'; import { CORD } from './cord.js'; import { ELIZ } from './eliz.js'; import { MILLS } from './mills.js'; import { VICT } from './vict.js';
 export const BUILT = { caves: CAVES, sumer: SUMER, rome: ROME, const: CONST, cordoba: CORD };
 // an age that is still being made can only be reached with ?dev in the address
-if (location.search.includes('dev')) { BUILT.eliz = ELIZ; BUILT.mills = MILLS; }
+if (location.search.includes('dev')) { BUILT.eliz = ELIZ; BUILT.mills = MILLS; BUILT.vict = VICT; }
 const PARTS = {
   caves: () => [import('./caves-art.js')],
   sumer: () => [import('./sumer-art.js'), import('./sumer-view.js'), import('./sumer-ui.js'), import('./sumer-jobs.js'), import('./sumer-music.js'), import('./sumer-game.js')],
@@ -11,7 +11,8 @@ const PARTS = {
   const: () => [import('./const-art.js'), import('./const-view.js'), import('./const-ui.js'), import('./const-jobs.js'), import('./const-music.js'), import('./const-game.js')],
   cordoba: () => [import('./cord-art.js'), import('./cord-view.js'), import('./cord-ui.js'), import('./cord-jobs.js'), import('./cord-music.js'), import('./cord-game.js')],
   eliz: () => [import('./eliz-art.js'), import('./eliz-view.js'), import('./eliz-ui.js'), import('./eliz-jobs.js'), import('./eliz-music.js'), import('./eliz-game.js')],
-  mills: () => [import('./mills-art.js'), import('./mills-view.js'), import('./mills-ui.js'), import('./mills-jobs.js'), import('./mills-music.js'), import('./mills-game.js')]
+  mills: () => [import('./mills-art.js'), import('./mills-view.js'), import('./mills-ui.js'), import('./mills-jobs.js'), import('./mills-music.js'), import('./mills-game.js')],
+  vict: () => [import('./vict-art.js'), import('./vict-view.js'), import('./vict-ui.js'), import('./vict-jobs.js'), import('./vict-music.js'), import('./vict-game.js')]
 };
 export const ART = {}, UI = {}, JOB = {}, SONG = {};
 const wait = {};

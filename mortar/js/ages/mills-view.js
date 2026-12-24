@@ -39,10 +39,10 @@ function turning(T, dt, sp) {
   for (const k of on) { const b = G.byId.get(+k.slice(1)), [id, X, Y, Z, q, side] = AXLE[b.k], [cx, cy] = G.mid(b), r0 = b.r * PI / 2, c = Math.cos(r0), s = Math.sin(r0), px = cx + X * c - Y * s, py = cy + X * s + Y * c, z = Z + v.height(cx, cy), rz = r0 + (side ? PI / 2 : 0); let m = M.get(k); if (!m) { const B = T.beast(id); M.set(k, m = { own: 1, a: b.id * 1.7, l: [{ B, id: B.add(px, py, z, rz, 1) }], new: 1 }); } const go = b.done >= 1 && b.w && !(side ? 0 : ice); if (go) m.a += dt * sp * q * (side ? Math.sin(T.t * .35 + b.id) : 1); if (go || m.new) { m.l[0].B.roll(m.l[0].id, px, py, z, rz, m.a); m.new = 0; } }
 }
 // ---- the shortest way along a canal or along the rails, from the edge of the map to every square of it
-function ways(G, A, src) { const n = G.n, P = new Map(), q = []; for (const i of src || []) if (A[i]) { P.set(i, -1); q.push(i); } for (let k = 0; k < q.length; k++) { const i = q[k]; for (const [a, b] of D4) { const x = i % n + a, y = (i / n | 0) + b, j = y * n + x; if (G.inb(x, y) && A[j] && !P.has(j)) { P.set(j, i); q.push(j); } } } return P; }
-const back = (P, i) => { const l = []; while (i >= 0) { l.push(i); i = P.get(i); } return l.reverse(); };
+export function ways(G, A, src) { const n = G.n, P = new Map(), q = []; for (const i of src || []) if (A[i]) { P.set(i, -1); q.push(i); } for (let k = 0; k < q.length; k++) { const i = q[k]; for (const [a, b] of D4) { const x = i % n + a, y = (i / n | 0) + b, j = y * n + x; if (G.inb(x, y) && A[j] && !P.has(j)) { P.set(j, i); q.push(j); } } } return P; }
+export const back = (P, i) => { const l = []; while (i >= 0) { l.push(i); i = P.get(i); } return l.reverse(); };
 // the squares of the line that touch a building
-const touch = (G, b, A) => { const n = G.n, [w, h] = G.size(b.k, b.r), l = []; for (let i = -1; i <= w; i++) for (let j = -1; j <= h; j++) { if ((i < 0 || i === w) === (j < 0 || j === h)) continue; const x = b.x + i, y = b.y + j; if (G.inb(x, y) && A[y * n + x]) l.push(y * n + x); } return l; };
+export const touch = (G, b, A) => { const n = G.n, [w, h] = G.size(b.k, b.r), l = []; for (let i = -1; i <= w; i++) for (let j = -1; j <= h; j++) { if ((i < 0 || i === w) === (j < 0 || j === h)) continue; const x = b.x + i, y = b.y + j; if (G.inb(x, y) && A[y * n + x]) l.push(y * n + x); } return l; };
 // narrow boats go from the edge of the map to a wharf and back again, each behind a horse
 function canal(T, dt, sp) {
   const G = T.G, v = T.v, S = G.S, n = G.n, M = T.teams, C = M.get('canal') || { own: 1, l: [], m: [], t: 0 }; M.set('canal', C); C.t -= dt; if (C.t <= 0) { C.t = 1.5; const W = S.b.filter(b => G.def(b).side === 'cut' && b.done >= 1 && b.on && b.w), P = W.length ? ways(G, G.cut, S.csrc) : null; C.go = W.map(b => { const l = touch(G, b, G.cut).filter(i => P.has(i)).map(i => back(P, i)).sort((a, b) => a.length - b.length)[0]; return l?.length > 2 ? l : null; }).filter(Boolean); }
@@ -56,8 +56,9 @@ function canal(T, dt, sp) {
   }
 }
 // a place on the rails: u squares along a way, on the straight, around a bend, or up a slope
-function track(G, l, u) {
-  const n = G.n, e = l.length - 1, k = clamp(Math.floor(u), 0, e), f = u - k, i = l[k], x = i % n + .5, y = (i / n | 0) + .5, go = (a, b) => [b % n - a % n, (b / n | 0) - (a / n | 0)], b1 = k < e ? go(i, l[k + 1]) : null, A = k ? go(l[k - 1], i) : b1 || [1, 0], B = b1 || A, ha = k ? G.lvl[l[k - 1]] - G.lvl[i] : 0, hb = k < e ? G.lvl[l[k + 1]] - G.lvl[i] : 0, z = (G.lvl[i] + (f < .5 ? ha * sst(.5 - f) : hb * sst(f - .5))) * UP + (G.L.t[i] === WATER || G.cut[i] ? .05 : 0);
+const LV = (G, i) => G.lvl ? G.lvl[i] : 0;
+export function track(G, l, u) {
+  const n = G.n, e = l.length - 1, k = clamp(Math.floor(u), 0, e), f = u - k, i = l[k], x = i % n + .5, y = (i / n | 0) + .5, go = (a, b) => [b % n - a % n, (b / n | 0) - (a / n | 0)], b1 = k < e ? go(i, l[k + 1]) : null, A = k ? go(l[k - 1], i) : b1 || [1, 0], B = b1 || A, ha = k ? LV(G, l[k - 1]) - LV(G, i) : 0, hb = k < e ? LV(G, l[k + 1]) - LV(G, i) : 0, z = (LV(G, i) + (f < .5 ? ha * sst(.5 - f) : hb * sst(f - .5))) * UP + (G.L.t[i] === WATER || G.cut?.[i] ? .05 : 0);
   if (A[0] === B[0] && A[1] === B[1]) return [x + A[0] * (f - .5), y + A[1] * (f - .5), z, Math.atan2(A[1], A[0])]; const s = A[0] * B[1] - A[1] * B[0], a = Math.atan2(-B[1], -B[0]) + s * f * PI / 2; return [x + (B[0] - A[0]) / 2 + .5 * Math.cos(a), y + (B[1] - A[1]) / 2 + .5 * Math.sin(a), z, a + s * PI / 2];
 }
 // one train at a time comes in on each line, stands for a while, and backs out again

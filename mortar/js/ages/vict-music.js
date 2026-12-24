@@ -1,0 +1,40 @@
+// The Victorians' music: a barrel organ on the corner, a piano in a music hall, a cornet in the park, and at the end the bells, which are rung in every order that there is.
+// The tunes are new every few minutes, and every season has its own key and its own chords.
+import { band, MAJ, MIN, ch } from './mills-music.js';
+const SEA = [
+  { r: 130.8, sc: MAJ, c: ch('I I V V V V I I I IV IV I ii V I I'), k: 1 }, { r: 116.5, sc: MAJ, c: ch('I vi ii V I vi ii V IV IV I vi ii V I I'), k: .95 },
+  { r: 98, sc: MIN, c: ch('i i iv i V V i i VI III iv i V V i i'), k: 1.04 }, { r: 103.8, sc: MAJ, c: ch('I iii IV I ii V I V I iii IV iv I V I I'), k: 1.12 }
+];
+// how many steps each part has, and how long a step is
+const PART = [[192, .162], [256, .118], [144, .205], [150, .245]], LOOP = PART.reduce((a, p) => a + p[0], 0);
+export default K => {
+  const { C, tone, hiss, env, mus, wet, dual } = K, { brass, piano, side, big, plate, near, step, under, tune, go } = band(K); let T = null, at = -1;
+  // pipes that are fed by a crank: always equally loud, and a little out of tune with each other
+  const pipe = (f, t, d, v, o = 0) => { const g = C.createGain(), lp = C.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = Math.min(4200, f * 4.5); lp.connect(g); g.connect(dual); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(v, t + .018); g.gain.setValueAtTime(v * .92, t + Math.max(.02, d - .03)); g.gain.linearRampToValueAtTime(.0001, t + d); for (const [k, q, w] of [[1, .50, 'triangle'], [2.007, .24, 'triangle'], [1.004, .16, 'square'], [3.01, .07, 'sine']]) { const s = C.createOscillator(), h = C.createGain(); s.type = w; s.frequency.value = f * k * (1 + o); h.gain.value = q; s.connect(h); h.connect(lp); s.start(t); s.stop(t + d + .03); } hiss(t, .020, v * .20, { f: Math.min(5000, f * 5), q: 1.2, to: mus }); };
+  // a small organ with pedals in somebody's front room
+  const reed = (f, t, d, v) => { const g = C.createGain(), lp = C.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = Math.min(1700, f * 4); lp.connect(g); g.connect(dual); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(v, t + d * .22); g.gain.linearRampToValueAtTime(v * .8, t + d * .75); g.gain.linearRampToValueAtTime(.0001, t + d); for (const k of [1, 1.0045]) { const s = C.createOscillator(); s.type = 'sawtooth'; s.frequency.value = f * k; s.connect(lp); s.start(t); s.stop(t + d + .05); } };
+  // a church bell: five tones that do not belong together, and one that you think you hear
+  const bell = (f, t, v) => { for (const [k, q, d] of [[.5, .34, 4.2], [1, .40, 2.6], [1.19, .26, 2.0], [1.5, .15, 1.5], [2, .34, 1.4], [2.62, .10, .8], [3.01, .08, .6]]) { const s = C.createOscillator(), g = env(t, .003, v * q, d, wet); s.type = 'sine'; s.frequency.value = f * k; s.connect(g); s.start(t); s.stop(t + d + .05); } hiss(t, .02, v * .25, { f: 2600, q: 1, to: wet }); };
+  // six bells. From one row to the next no bell moves by more than one place
+  const rows = () => { const l = [[0, 1, 2, 3, 4, 5]]; for (let i = 0; i < 11; i++) { const q = l.at(-1).slice(), sw = i % 2 ? [1, 3] : [0, 2, 4]; for (const j of sw) [q[j], q[j + 1]] = [q[j + 1], q[j]]; l.push(q); } return l; };
+  return (n, t, st, R) => {
+    let m = n % LOOP, sec = 0; while (m >= PART[sec][0]) m -= PART[sec++][0]; const no = Math.floor(n / LOOP); if (!T || at !== no * 10 + st.season) { at = no * 10 + st.season; T = [0, 1, 2].map(i => tune(SEA[(st.season + (i === 1 ? 3 : 0)) % 4], R, i === 1 ? 26 : 24)); T.x = [0, 1, 2].map(i => T[i].map((_, j) => go(SEA[(st.season + (i === 1 ? 3 : 0)) % 4], T[i], j, i === 1 ? 6 : i ? 5 : 6, R))); T.b = rows(); }
+    const S = SEA[(st.season + (sec === 1 ? 3 : 0)) % 4], b = PART[sec][1] * S.k * (.92 + .08 * (1 - st.night)), late = st.night > .5, f = p => S.r * 2 ** (p / 12), low = c => c[0] > 7 ? c[0] - 12 : c[0];
+    if (sec === 0) {
+      // the barrel organ: a waltz, with a trill wherever the pin block has room for one
+      const e = m % 6, bar = Math.floor(m / 6), i = bar % 16, c = S.c[i], l = T.x[0][i], end = i === 15, slow = end && bar > 20 ? 1 + e * .12 : 1, v = late ? .046 : .062; if (e === 0) pipe(f(low(c) - 12), t, b * 1.8, v * .95); if ((e === 2 || e === 4) && !(end && bar > 20)) for (const x of [c[1], 7]) pipe(f(((c[0] + x) % 12) + 0), t, b * .8, v * .40, .003); if (end) { if (e === 0) pipe(f(24), t, b * 5, v); } else { const long = i % 4 === 3 && e > 0 || i % 2 === 1 && e % 2, note = l[e]; if (e === 0 || !long) { const d = i % 4 === 3 ? b * 5 : i % 2 ? b * 1.9 : b * .92; if (i % 8 === 6 && e < 4 && e % 2 === 0) for (let q = 0; q < 6; q++) pipe(f(12 + (q % 2 ? step(S, note, 1, c) : note)), t + q * b * .31, b * .31, v * .8); else if (!(i % 8 === 6 && e < 4)) { pipe(f(12 + note), t, d, v); if (bar > 15 && e % 2 === 0) pipe(f(12 + under(note, c)), t, d, v * .55, .004); } } } if (Math.random() < .10) hiss(t, .05, .006, { f: 900, q: 2, to: mus }); return b * slow;
+    }
+    if (sec === 1) {
+      // the music hall: the left hand jumps, and the right hand does not think about it
+      const e = m % 8, bar = Math.floor(m / 8), i = bar % 16, c = S.c[i], l = T.x[1][i], end = i === 15, turn = bar > 15, v = late ? .052 : .076; if (e % 4 === 0) piano(f((e ? low(c) - 5 : low(c)) - 12), t, v * 1.0, .5); if (e % 4 === 2) for (const x of [0, c[1], 7]) piano(f((c[0] + x) % 12 + 0), t, v * .50, .22); const P = [0, 0, 1, 0, 2, 0, 3, 4], on = i % 4 === 3 ? e === 0 || e === 3 : i % 2 ? e !== 1 && e !== 5 : e !== 1; if (end) { if (e === 0 || e === 4) { piano(f(12), t, v * 1.1, .7); piano(f(24), t, v, .7); } } else if (on) { const p = 12 + l[i % 2 ? P[e] : Math.min(5, e * .75 | 0)]; piano(f(p), t, v * (e % 4 ? .85 : 1.05), .6); if (turn && e % 2 === 0) piano(f(p + 12), t, v * .5, .5); } if (turn && !late) { if (e % 4 === 0) hiss(t, .05, .020, { f: 420, q: 1, to: mus }); if (e % 4 === 2) for (let q = 0; q < 3; q++) hiss(t + q * .012, .030, .016, { f: 1500 + q * 400, q: 1.4, to: mus }); } return b;
+    }
+    if (sec === 2) {
+      // the park on a Sunday: a cornet, three horns and a drum with a cloth over it
+      const e = m % 6, bar = Math.floor(m / 6), i = bar % 16, c = S.c[bar === 23 ? 15 : i], l = T.x[2][i], v = late ? .044 : .068, end = bar === 23; if (e === 0) { brass(f(low(c) - 0), t, b * 1.9, v * .70, 1.1); if (!late) big(t, .045); } if ((e === 2 || e === 4) && !end) for (const x of [c[1], 7]) brass(f(12 + ((c[0] + x) % 12) - (S.r > 110 ? 12 : 0)), t, b * .9, v * .30, .7); if (end) { if (e === 0) { brass(f(12), t, b * 5.4, v * 1.1); brass(f(12 + c[1]), t, b * 5.4, v * .5); } } else { const len = i % 4 === 3 ? (e === 0 ? 5 : 0) : i % 2 ? [2, 0, 2, 0, 1, 1][e] : [3, 0, 0, 1, 1, 1][e]; if (len) { const p = l[Math.min(4, i % 2 ? e >> 1 : e ? e - 2 : 0)], up = S.r < 110 ? 12 : 0; brass(f(p + up), t, b * len * .93, v * 1.05, 1.0); if (bar > 15) brass(f(under(p, c, 3) + up), t, b * len * .93, v * .5, .85); } } if (!late && e && e % 2 === 0) side(t, .006); return b;
+    }
+    // the bells over the roofs, while somebody holds long notes on a small organ
+    const row = Math.floor(m / 7) , e = m % 7, half = Math.floor(row / 2), c = S.c[(row >> 1) % 16]; if (row < 20 && e < 6) { const r = row < 3 ? 0 : row > 17 ? 0 : (row - 3) % 12, k = T.b[r][e], P = S.sc === MIN ? [19, 17, 15, 14, 12, 10] : [21, 19, 17, 16, 14, 12]; bell(f(P[k] + (S.r > 110 ? 0 : 12)), t, late ? .032 : .048); } if (e === 0 && row % 2 === 0 && row < 20) { const d = b * 13.4, v = late ? .015 : .019; for (const x of [low(c), ((c[0] + c[1]) % 12), ((c[0] + 7) % 12)]) reed(f(x), t, d, v); reed(f(12 + near(T[2][half % 16] - 0, c) % 24), t, d, v * .9); }
+    // the street outside
+    if (st.night < .5 && R() < .008) { const l = R.i(6, 11), k = R.r(.13, .17); for (let i = 0; i < l; i++) hiss(t + i * k + (i % 2) * .04, .022, .018, { f: i % 2 ? 1450 : 1100, q: 5, to: mus }); } if (st.night > .6 && R() < .004) tone(330 + R() * 30, t, .9, .006, { a: .12, to: wet }); if (st.wet > .2 && R() < .4) hiss(t, b * 2, .012, { f: 3800, q: .4, a: .2, to: mus }); if (row === 20 && e === 2) plate(t, .004); return b;
+  };
+};

@@ -1,0 +1,3 @@
+// the colored maps of an age. C town, K keys, N name, Z zoom, M module
+import { city } from './lib.mjs';
+export default async T => { const { js, shot, wait } = T, e = process.env, n = e.N || 'p'; await city(T, e.C || 'v14', 'London'); await js(() => { app.setSpeed(0); app.hud.panel(null); const G = app.G; G.S.t = Math.floor(G.S.t / 24) * 24 + 9.4; app.light(1, true); }); for (const k of e.K.split(',')) { await js(async (k, m, z) => { const M = await import('../mortar/js/ages/' + m + '-ui.js').catch(() => import('./js/ages/' + m + '-ui.js')); app.view.zoom = z; M.lens(app, k); }, k, e.M || 'vict', +(e.Z || 16)); await wait(500); await shot('ln_' + k + '_' + n); } };
