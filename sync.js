@@ -119,6 +119,7 @@
     if (f.truncated) { var r = await fetch(f.raw_url, { cache: "no-store" }); if (!r.ok) throw new Error("couldn't read the stored save"); text = await r.text(); }
     return await unpackDoc(text);
   }
+  function foreign(remote) { if (!G.keys || !G.keys.length) return false; var o = JSON.parse(remote.dataStr); return !G.keys.some(function (k) { return k in o; }); }
   function newRev() { return Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8); }
   async function push(id, str, keepalive) {
     var st = state(), at = st.at || Date.now(), rev = newRev();
@@ -155,6 +156,8 @@
       var id = await findGist(G.game);
       var remote = id ? await fetchDoc(id) : null;
       if (!remote) id = LS.get(gistKey(G.game));
+      // a stored save without a single one of this game's own keys was put there by something else: it never replaces what is here
+      if (remote && foreign(remote)) { lastRemoteCheck = Date.now(); if (!empty) await push(id, str, opt.keepalive); lastSync = Date.now(); problem = null; return; }
       lastRemoteCheck = Date.now();
       if (!remote) { if (!empty) await push(id, str, opt.keepalive); }
       else if (remote.rev === st.rev) { if (dirty) await push(id, str, opt.keepalive); }
