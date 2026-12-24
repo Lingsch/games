@@ -44,26 +44,57 @@ function court(a, rank, suit, ink) {
   a.r(29, 67.6, 63, 4.8, C.gold, .8); for (let i = 0; i < 8; i++) a.s(`${29 + i * 8},72! ${33 + i * 8},68! ${37 + i * 8},72!`, ink, 0); a.r(29, 9, 63, 122, null, 1, null, 2);
 }
 function drawFace(x, px, card, four) {
+  const stacked = card.mark && card.markFit === 'stacked';
   const up = card.up || '', pp = paper[up] || paper[''], ink = INKS[four ? 'four' : 'two'][card.suit] || C.ink, blank = up === 'basalt';
   base(x, px, pp.fill, 'face' + up);
   if (pp.over) { x.save(); plate(x); x.clip(); const a = new Brush(x, 1.4); pp.over(a, rng(up)); x.restore(); pave(x, 'grain', W, H, .3, .5); }
   mural(x, W, H, px, card.rank + (card.suit || 'j'), a => {
     a.lw = 1.5;
-    if (blank) { a.at(50, 70, .5, 0, b => { b.ink = '#26231f'; P.pyramid(b); }); return; }
+    if (blank) { a.at(card.mark ? 65 : 50, 70, .5, 0, b => { b.ink = '#26231f'; P.pyramid(b); }); return; }
     if (card.rank === 0) { // the wild Joker: the mouse who dines like a lord
       a.r(10, 9, 80, 122, '#e9cfa0', 0); a.r(10, 98, 80, 33, C.ochre, 0); a.at(50, 60, .86, 0, b => { b.at(-6, 28, .5, 0, c => P.chair(c)); b.at(0, -4, .8, 0, c => B.mouse(c)); b.at(34, -16, .4, 14, c => P.lotus(c)); }); a.r(10, 9, 80, 122, null, 1, null, 2);
       a.c.fillStyle = C.red; a.c.font = '900 15px Lintel'; a.c.textAlign = 'center'; a.c.fillText('JOKER', 50, 125); return;
     }
     const r = RANKS[card.rank];
-    for (const f of card.rank > 10 ? [0] : [0, 1]) { a.c.save(); if (f) { a.c.translate(W, H); a.c.rotate(Math.PI); } a.c.fillStyle = ink; a.c.font = `900 ${card.rank === 10 ? 27 : 32}px Lintel`; a.c.textAlign = 'center'; a.c.letterSpacing = card.rank === 10 ? '-3.2px' : '0px'; a.c.fillText(r, card.rank === 10 ? 14.8 : 16, 31.5); a.c.letterSpacing = '0px'; a.at(16, 44.5, .165, 0, b => b.p(SUIT[card.suit], ink, 0)); a.c.restore(); }
+    for (const f of card.rank > 10 ? [0] : [0, 1]) {
+      if (!f && stacked) {
+        // Above another row the only exposed area is the upper-left corner.
+        a.c.save();
+        a.c.fillStyle = ink; a.c.textAlign = 'center';
+        a.c.font = `900 ${card.rank === 10 ? 18 : 24}px Lintel`;
+        if (card.rank === 10) a.c.letterSpacing = '-1.5px';
+        a.c.fillText(r, 12, 23);
+        a.at(26, 15, .11, 0, b => b.p(SUIT[card.suit], ink, 0));
+        a.c.restore();
+        continue;
+      }
+      a.c.save(); if (f) { a.c.translate(W, H); a.c.rotate(Math.PI); } a.c.fillStyle = ink; a.c.font = `900 ${card.rank === 10 ? 27 : 32}px Lintel`; a.c.textAlign = 'center'; a.c.letterSpacing = card.rank === 10 ? '-3.2px' : '0px'; a.c.fillText(r, card.rank === 10 ? 14.8 : 16, 31.5); a.c.letterSpacing = '0px'; a.at(16, 44.5, .165, 0, b => b.p(SUIT[card.suit], ink, 0)); a.c.restore(); }
     if (card.rank === 1) { // the winged disc
+      // Give the mark the left wing without covering the central suit.
+      if (card.mark) { a.c.save(); a.c.translate(23, 14); a.c.scale(.8, .8); }
       for (const f of [0, 1]) a.at(50, 70, 1, 0, b => { for (let i = 0; i < 8; i++) b.s(`10,${-9 + i * 2.6}! ${44 - i * 1.6},${-15 + i * 4.4} ${45 - i * 1.8},${-10 + i * 4.8} 10,${-5 + i * 2.8}!`, [C.turq, C.lapis, C.red][i % 3], .6); for (let i = 0; i < 6; i++) b.s(`8,${-11 + i * 3.6}! ${26 - i},${-14 + i * 4.6} ${27 - i},${-10 + i * 4.8} 8,${-7 + i * 3.8}!`, [C.gold, C.sand][i % 2], .6); }, f);
-      a.o(50, 70, 21, pp.fill, 1.4, C.ink); a.o(50, 70, 18.6, null, 1.2, C.gold); a.at(50, 70, .34, 0, b => b.p(SUIT[card.suit], ink, 0)); }
-    else if (card.rank > 10) court(a, card.rank, card.suit, ink);
-    else for (const [i, j] of PIPS[card.rank]) a.at(50 + i * 14, 70 + j * 44, .18, j > 0 ? 180 : 0, b => b.p(SUIT[card.suit], ink, 0));
+      a.o(50, 70, 21, pp.fill, 1.4, C.ink); a.o(50, 70, 18.6, null, 1.2, C.gold); a.at(50, 70, .34, 0, b => b.p(SUIT[card.suit], ink, 0));
+      if (card.mark) a.c.restore();
+    }
+    else if (card.rank > 10) {
+      if (stacked) { a.c.save(); a.c.translate(9, 0); a.c.scale(.9, 1); }
+      court(a, card.rank, card.suit, ink);
+      if (stacked) a.c.restore();
+    }
+    else for (const [i, j] of PIPS[card.rank]) {
+      // Tuck the inner rows beside the mark and leave the corner indices clear.
+      let cx = 50 + i * 14, cy = 70 + j * 44, size = .18;
+      if (card.mark) {
+        if (Math.abs(j) < 1) { cx = 62 + i * 9; size = card.rank >= 9 ? .14 : .16; }
+        else { cx = i ? 50 + i * 13 - j * 4 : 50; cy = 70 + j * 46; size = .16; }
+      }
+      a.at(cx, cy, size, j > 0 ? 180 : 0, b => b.p(SUIT[card.suit], ink, 0));
+    }
   }, { wear: .35, grain: .4 });
   if (card.seal) { const a = new Brush(x, 1.2); a.at(84, 22, .2, 0, b => { b.r(-26, -44, 52, 80, SEALS[card.seal], 1, null, 24); b.r(-30, 38, 60, 8, SEALS[card.seal], 1); b.at(0, -4, .62, 0, c => (card.seal === 'red' ? P.flame : card.seal === 'gold' ? P.ankh : card.seal === 'blue' ? P.star : P.scroll)(c, { c: C.bone })); }); }
-  if (card.mark) drawMark(x, card.mark, 17.5, 70, 29);
+  if (stacked) drawMark(x, card.mark, 20, 43, 36);
+  else if (card.mark && card.markFit === 'narrow') drawMark(x, card.mark, 19, 73, 34);
+  else if (card.mark) drawMark(x, card.mark, 23.5, 76, 42);
   edge(x, pp.edge);
 }
 

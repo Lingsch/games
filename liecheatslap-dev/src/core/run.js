@@ -4,7 +4,7 @@ import { Rng } from './rng.js';
 import { Effects, jokerSources, freshState } from './effects.js';
 import { SPELL_LOGIC, CURSE_LOGIC, AMULET_MODS, OMEN_LOGIC, worksOnDeck } from './items.js';
 import { isCourt } from './cards.js';
-import { markPool, markStarters } from './marks.js';
+import { markPool } from './marks.js';
 
 const copy = o => (o == null ? o : JSON.parse(JSON.stringify(o)));
 const ok = { ok: true };
@@ -39,21 +39,22 @@ export class Run {
     const deck = game.decks[o.deck] ? o.deck : 'standard';
     const heart = Math.max(1, Math.min(8, o.heart || 1));
     const mode = o.mode || 'run';
+    // Lie and Classic always split one deck. An explicit Slap opt-out applies only to this run.
+    const shared = game.id === 'lie' || mode === 'classic' || (o.shared ?? o.rules?.shared ?? true);
     const run = new Run({
       v: 1, game: game.id, mode, seed: String(o.seed), rng: Rng.from(o.seed, 'run').s, deck, heart,
       gate: 1, round: 0, gates: o.gates || 8, endless: false, phase: 'offer',
       gold: o.gold == null ? 4 : o.gold,
       jokers: [], items: [], amulets: [], omens: [], thin: 0, used: null,
       cards: game.startCards(deck), combos: {}, known: [...game.startCombos],
-      rules: copy(o.rules || {}), shared: !!o.shared, rivals: o.rivals || null,
+      rules: copy(o.rules || {}), shared, rivals: o.rivals || null,
       locked: o.profile ? o.profile.locked(game.id) : [], touched: false,
       keepers: {}, offer: null, shop: null, jar: null, after: null, amulet: null, found: {}, wonCards: [], nextKey: 1, nextCard: 1,
       stats: { rounds: 0, tables: 0, skipped: 0, godsUsed: 0, spellsUsed: 0, cursesUsed: 0, jokersBought: 0, spent: 0, mostGold: 0, keepers: 0, combos: {}, best: {} },
       result: null,
     }, game);
-    if (run.s.shared) run.s.rules.shared = true;
     if (mode === 'classic') { run.s.rules = { ...game.classicRules(o), ...run.s.rules }; run.s.gates = 1; }
-    markStarters(run);
+    if (game.id === 'slap') run.s.rules.shared = shared;
     run.deal();
     return run;
   }
@@ -68,6 +69,8 @@ export class Run {
     const state = copy(obj), saved = state.table;
     delete state.table;
     const run = new Run(state);
+    // A 1.2 save can already be in the market or inside one of its jars.
+    if (state.shop && !state.shop.cards) run.stockCards();
     if (saved) {
       run.table = run.game.Table.load(saved);
       // the table works on the run's own jokers, items and levels, not on copies
@@ -102,7 +105,7 @@ export class Run {
   // Which gatekeeper stands at a gate. Nobody comes twice until everybody has been.
   keeperAt(gate, skip = null) {
     const s = this.s;
-    if (s.keepers[gate] && s.keepers[gate] !== skip) return s.keepers[gate];
+    if (s.keepers[gate] && s.keepers[gate] !== skip && this.game.keeperFits(this, s.keepers[gate])) return s.keepers[gate];
     const all = Object.values(this.game.gatekeepers), final = gate % 8 === 0 || (gate === s.gates && !s.endless);
     let list = all.filter(b => (final ? b.last : !b.last && b.gate <= gate) && b.id !== skip && this.game.keeperFits(this, b.id));
     if (!list.length) list = all.filter(b => b.id !== skip);
@@ -267,7 +270,7 @@ export class Run {
   jokerSpace() { return this.jokerRoom() - this.s.jokers.filter(j => j.finish !== 'ka').length; }
   itemSpace() { return this.itemRoom() - this.s.items.length; }
 
-  // Do you play with a deck of your own? If not, nothing that changes one is ever on offer
+  // Both shared and separate decks can be changed in the market.
   ownDeck() { return !this.game.ownDeck || this.game.ownDeck(this); }
 
   // A joker, god, spell or curse, by id or at random
@@ -390,6 +393,44 @@ export class Run {
   worth(kind, i) { const x = (kind === 'joker' ? this.s.jokers : this.s.items)[i]; return !x ? 0 : kind === 'joker' ? this.sellPrice(x) : this.val('sellFull', false) ? 3 : 1; }
   rerollPrice() { return this.s.shop.free ? 0 : Math.max(0, this.val('reroll', 5) + this.s.shop.rerolls); }
 
+  // A fixed choice of two different marks and one plain card in every market.
+  // A separate stream and keys preserve all other rolls, including when upgrading old saves.
+  stockCards() {
+    const s = this.s, rng = this.stream('card-stall', s.gate, s.round);
+    const faces = rng.sample(this.game.startCards(s.deck).filter(c => c.rank), 3);
+    const marks = rng.sample(markPool(this), 2);
+    s.shop.cards = faces.map(({ rank, suit }, i) => {
+      const key = `deck-${s.gate}-${s.round}-${i}`;
+      const card = { id: key, rank, suit, owner: 0, ...(marks[i] ? { mark: marks[i] } : {}) };
+      return { key, kind: 'card', card, price: this.priced(this.cardPrice(card)), sold: false };
+    });
+  }
+
+  // Keep enough for two hands even on a short deck.
+  canCut(n) { return this.s.cards.length - n >= 14; }
+
+  removal() {
+    const s = this.s;
+    if (s.phase !== 'shop' || !s.shop || !this.ownDeck() || s.mode === 'classic') return null;
+    return { price: this.priced(Math.min(10, 2 + (s.stats.trims || 0))), used: !!s.shop.removed, enough: this.canCut(1) };
+  }
+
+  trim(id) {
+    const offer = this.removal();
+    if (!offer) return no('phase');
+    if (offer.used) return no('sold');
+    const card = this.s.cards.find(c => c.id === id);
+    if (!card || !offer.enough) return no('targets');
+    if (!this.canAfford(offer.price)) return no('gold');
+    this.collect();
+    this.s.shop.removed = true;
+    this.s.stats.trims = (this.s.stats.trims || 0) + 1;
+    this.s.gold -= offer.price;
+    this.s.stats.spent += offer.price;
+    this.removeCard(card);
+    return { ok: true, did: this.collect() };
+  }
+
   // The scribe stays for the whole gate. Rerolling or reloading never refreshes the choices.
   scribe() {
     const s = this.s;
@@ -420,6 +461,7 @@ export class Run {
     const shop = s.shop = { rerolls: 0, free: s.omens.includes('o_wheel'), goods: [], won: [], jars: [], amulet: null };
     const rng = this.stream('shop', s.gate, s.round);
     this.stockGoods(rng);
+    this.stockCards();
     // omens that wait for a shop
     if (s.omens.includes('o_guest')) this.gift({ rarity: 'U', price: 0 }, rng);
     if (s.omens.includes('o_prince')) this.gift({ rarity: 'R', half: true }, rng);
@@ -497,7 +539,7 @@ export class Run {
     const dress = g => ({ ...copy(g), can: !g.sold && this.canAfford(g.price), name: g.kind === 'card' ? null : this.name(g.kind, g.id), text: g.kind === 'card' ? null : this.text(g.kind, g.id) });
     return {
       reroll: this.rerollPrice(), canReroll: this.canAfford(this.rerollPrice()),
-      goods: s.shop.goods.map(dress), won: s.shop.won.map(w => ({ ...dress(w), price: s.shop.free1 ? 0 : w.price, can: !w.sold && (s.shop.free1 || this.canAfford(w.price)), free: !!s.shop.free1 })),
+      cards: s.shop.cards.map(dress), goods: s.shop.goods.map(dress), won: s.shop.won.map(w => ({ ...dress(w), price: s.shop.free1 ? 0 : w.price, can: !w.sold && (s.shop.free1 || this.canAfford(w.price)), free: !!s.shop.free1 })),
       jars: s.shop.jars.map(dress), amulet: s.shop.amulet ? dress(s.shop.amulet) : null,
     };
   }
@@ -530,7 +572,7 @@ export class Run {
     const s = this.s, shop = s.shop;
     if (s.phase !== 'shop' || !shop) return no('phase');
     this.collect();
-    const g = [...shop.goods, ...shop.won, ...shop.jars, shop.amulet].find(x => x && x.key === key);
+    const g = [...shop.goods, ...shop.cards, ...shop.won, ...shop.jars, shop.amulet].find(x => x && x.key === key);
     if (!g) return no('phase');
     if (g.sold) return no('sold');
     const free = shop.won.includes(g) && shop.free1, price = free ? 0 : g.price;

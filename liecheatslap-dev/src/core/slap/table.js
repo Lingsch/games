@@ -22,6 +22,10 @@ const FASTEST = 170;    // nobody slaps quicker than this
 const FAKER = 0.03;     // on the harder hearts everybody fakes, at least this often a card
 const EPS = 1e-6;
 
+// owner is the seat dealt the card, for card backs and effects like Far Bank.
+// A shared card is still part of the run's deck even if it started with a rival.
+const fromDeck = card => card.owner === 0 || !!card.shared;
+
 export class Table extends BaseTable {
   constructor(state) {
     super(state);
@@ -38,11 +42,11 @@ export class Table extends BaseTable {
     const heart = o.heart || 1;
     const rng = Rng.from(seed, 'slap');
     const rules = levelRules(heart, o.rules);
-    const mine = (o.cards || deckCards(deck)).map(c => ({ ...bare(c), owner: 0 }));
+    const mine = rng.shuffle((o.cards || deckCards(deck)).map(c => ({ ...bare(c), owner: 0 })));
     const guests = (o.rivals && o.rivals.length ? o.rivals : [{ id: 'ipuy', cards: 12 }]).slice(0, 6);
     const prefix = o.prefix || '';
 
-    const seats = [{ seat: 0, id: 'you', name: 'You', stack: rng.shuffle(mine) }];
+    const seats = [{ seat: 0, id: 'you', name: 'You', stack: rules.shared ? [] : mine }];
     guests.forEach((g, i) => {
       const seat = i + 1;
       seats.push({
@@ -52,9 +56,12 @@ export class Table extends BaseTable {
       });
     });
     if (rules.shared) {
-      const all = rng.shuffle(deckCards(deck).map(c => ({ ...c, up: null, seal: null })));
-      seats.forEach(p => { p.stack = []; });
-      all.forEach((c, i) => { const p = seats[i % seats.length]; c.owner = p.seat; p.stack.push(c); });
+      mine.forEach((card, i) => {
+        const p = seats[i % seats.length];
+        card.owner = p.seat;
+        card.shared = true;
+        p.stack.push(card);
+      });
     }
     seats.forEach(p => { p.start = p.stack.length; p.wrongs = 0; });
 
@@ -559,7 +566,7 @@ export class Table extends BaseTable {
 
     const cards = s.pile.map(e => e.card), back = [];
     s.pile = []; s.challenge = null; this.seen = null;
-    const kept = me ? cards : cards.filter(c => (c.up === 'natron' && c.owner === 0 ? (back.push(c), false) : true));
+    const kept = me ? cards : cards.filter(c => (c.up === 'natron' && fromDeck(c) ? (back.push(c), false) : true));
     p.stack.push(...kept);
     if (this.val('order') === 'shuffle') this.rng.shuffle(p.stack);
     if (me) for (const c of cards) if (c.owner !== 0 && !s.taken.some(x => x.id === c.id)) s.taken.push(bare(c));
@@ -764,7 +771,11 @@ export class Table extends BaseTable {
   // Copies of cards that exist only for this round
   copies(cards) { return cards.map(c => ({ ...bare(c), id: `${this.s.prefix}x${this.s.nextId++}`, owner: 0, temp: true })); }
   addToStack(cards) { this.you.stack.push(...cards); if (cards.length) this.emit('extra', { cards, stack: this.you.stack.length }); }
-  yourDeck() { const s = this.s, own = c => c.owner === 0 && !c.temp; return [...s.seats.flatMap(p => p.stack), ...s.pile.map(e => e.card), ...s.gone].filter(own); }
+  yourDeck() {
+    const s = this.s, cards = [...s.seats.flatMap(p => p.stack), ...s.pile.map(e => e.card), ...s.gone];
+    if (s.air) cards.push(s.air.card);
+    return cards.filter(c => fromDeck(c) && !c.temp && !s.broken.includes(c.id));
+  }
 
   // Khepri turns the cards over: what was on the bottom is on top. Burned cards stay where they are.
   turnOver() {
@@ -796,7 +807,11 @@ export class Table extends BaseTable {
     const s = this.s, i = s.pile.findIndex(e => e.card.id === card.id);
     if (i >= 0) s.pile.splice(i, 1);
     s.gone.push(card);
-    if (card.owner === 0 && !card.temp) s.broken.push(card.id);
+    if (fromDeck(card) && !card.temp) {
+      s.broken.push(card.id);
+      // A card may already have been captured on an earlier trip around the table.
+      s.taken = s.taken.filter(c => c.id !== card.id);
+    }
     this.seen = null;
     this.emit('shatter', { card });
   }
@@ -900,8 +915,8 @@ const DECK_TRICKS = {
   oracle: { mods: { oracle: true } },
   blackout: { mods: { darkAfter: 1100 } },
   glass: {
-    mods: { cardChips: (v, { card }) => (card.owner === 0 ? v * 3 : v) },
-    on: { card: ({ t, s, card, k }) => { if (!k && card.owner === 0 && t.odds(1, 30) && !s.shattered.includes(card)) s.shattered.push(card); } },
+    mods: { cardChips: (v, { card }) => (fromDeck(card) ? v * 3 : v) },
+    on: { card: ({ t, s, card, k }) => { if (!k && fromDeck(card) && t.odds(1, 30) && !s.shattered.includes(card)) s.shattered.push(card); } },
   },
 };
 

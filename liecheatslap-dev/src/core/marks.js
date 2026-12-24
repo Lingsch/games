@@ -69,15 +69,6 @@ export function markPool(run) {
     return true;
   });
 }
-export function markStarters(run) {
-  if (!run.ownDeck() || run.s.mode === 'classic') return;
-  const rng = run.stream('marks', 'deal'), cards = rng.sample(run.s.cards, 4);
-  const pool = markPool(run);
-  const basics = run.s.game === 'slap' ? ['ankh', pool.includes('eye') ? 'eye' : 'lotus'] : ['cow', 'poop'];
-  // No accidental losses, item drops or luck rolls in a starting deck.
-  const ids = [...basics, ...rng.sample(pool.filter(id => !basics.includes(id) && !['scroll','book','bomb','flame','dice'].includes(id)), 2)];
-  cards.forEach((c, i) => { c.mark = ids[i]; });
-}
 export function scoreMark(x, c, k) {
   const action = markSet(x.t.s.game)[c.mark]?.score;
   if (typeof action !== 'function') return;

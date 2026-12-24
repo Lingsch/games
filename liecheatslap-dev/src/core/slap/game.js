@@ -76,8 +76,8 @@ export const SLAP = {
     return true;
   },
   amuletFits: () => true,
-  // With one deck for the whole table your own is never played
-  ownDeck: run => !run.s.rules.shared,
+  // A shared table deals the run's deck, so the market can change it too.
+  ownDeck: run => run.s.mode !== 'classic',
   jokerFits(run, id) {
     const need = NEEDS[id], { deck, cards } = run.s;
     if (KEEPS_DECK.includes(id) && !SLAP.ownDeck(run)) return false;
@@ -110,7 +110,8 @@ export const SLAP = {
   // Who sits down at a table, with how many cards, and the slap rule for the round
   seat(run, offer) {
     const s = run.s, { gate, round } = offer, rules = levelRules(s.heart, s.rules), rng = run.stream('seats', gate, round);
-    const max = Math.max(1, Math.min(6, rules.rivals)), min = Math.min(max, rules.rivalsMin || 1);
+    // A trimmed shared deck must still put a card in every occupied seat.
+    const max = Math.max(1, Math.min(6, rules.rivals, rules.shared ? s.cards.length - 1 : 6)), min = Math.min(max, rules.rivalsMin || 1);
     const far = Math.min(1, ((gate - 1) * 3 + round) / 14);
     let n = s.mode === 'classic' ? max : Math.min(max, min + Math.floor((max - min + 0.999) * far));
     if (n > min && s.mode !== 'classic' && round < 2 && rng.chance(0.25)) n--;
@@ -134,12 +135,12 @@ export const SLAP = {
 
   makeTable(run, offer) {
     const s = run.s;
-    // Give Feather a 15-card cushion, then allow an extra lap per additional rival.
-    // Rarer combos use the deck's race pacing. Classic, custom and authored trials
-    // keep their own time limits.
+    // A single deck makes a sweep much easier than separate, growing stacks.
+    // On Feather shorten each later gate by eight flips, keeping the opening
+    // cushion and extra laps for crowds and slower decks.
     const rules = { ...s.rules };
     if (s.mode === 'run' && rules.dawn == null) {
-      const base = s.heart === 1 ? 180 : 165;
+      const base = s.heart === 1 ? 180 - (rules.shared ? 8 * Math.min(7, offer.gate - 1) : 0) : 165;
       rules.dawn = Math.round((base + 40 * (offer.rivals.length - 1)) * (DECKS[s.deck].slow || 1));
     }
     return Table.start({

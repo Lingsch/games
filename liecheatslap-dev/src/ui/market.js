@@ -63,14 +63,67 @@ export class Market extends Screen {
     const tile = (g, w, free) => { const swap = fullRow(run, g); const el = h('div.good' + (g.sold ? '.sold' : ''), { style: { width: w + 'px' } }); if (g.sold) { el.append(h('div.gone', { style: { height: w * 1.4 + 'px' } })); return el; } const pic = h('div.gp', { style: { height: w * 1.4 + 'px' } }, goodPicture(G, g, w), g.finish ? h('i.fin.' + g.finish) : null, g.gift ? h('i.gift', 'Omen') : null); tap(pic, () => { sfx('click'); this.look(g); }); el.append(pic); if (names) el.append(h('b.gn', g.name || (g.card ? cardName(g.card) : ''))); el.append(h('button.price' + (!swap && g.can === false ? '.off' : '') + (swap ? '.swap' : ''), { 'aria-label': `${swap ? 'Trade for' : 'Buy'} ${g.name || 'card'} for ${g.price} gold`, tap: () => this.buy(g, el) }, swap ? ['Swap', h('span.pr', icon('ring'), String(g.price))] : free || g.free || g.price === 0 ? 'Free' : [icon('ring'), String(g.price)])); return el; };
     this.el.classList.toggle('flat', flat); this.el.classList.toggle('broad', broad); this.goldEl = h('b', num(s.gold));
     const reroll = btn(['Reroll', h('span.pr', icon('ring'), String(sh.reroll))], () => { const r = run.reroll(); if (r.ok) { sfx('shuffle'); this.build(); app.saveRun(true); this.el.querySelector('.goods')?.animate([{ transform: 'translateY(-10px)', opacity: .3 }, { transform: 'none', opacity: 1 }], 200); } else { sfx('no'); toast(WHYNOT[r.why]); } }, 'a small'); reroll.classList.toggle('off', sh.canReroll === false);
-    const ink = run.scribe();
-    const scribe = ink && !ink.used ? btn([badge(ink.ids[0], 23), 'Mark cards', h('span.pr', icon('ring'), String(ink.price))], () => this.mark(), 'small quiet scribe') : h('span', ink ? 'Cards marked' : 'On the stall');
-    this.body = h('div.body', h('div.stall', h('div.sech', scribe, reroll), h('div.goods', sh.goods.map(g => tile(g, gw)))), h('div.two', h('div.stall', h('div.sech', h('span', 'Jars')), h('div.goods', sh.jars.map(g => tile(g, jw)))), sh.amulet ? h('div.stall.am', h('div.sech', h('span', 'Amulet')), h('div.goods', tile(sh.amulet, jw))) : null), won.length ? h('div.stall', h('div.sech', h('span', won.some(x => x.free) ? 'You won these. One is free' : 'Won from rivals')), h('div.goods.won', won.map(g => tile(g, jw * .82, g.free)))) : null, this.shelf.el);
+    const count = s.cards.filter(c => c.mark).length;
+    const summary = h('span', s.cards.length + ' cards · ' + count + ' marked');
+    this.body = h('div.body', this.deckBar(sh), h('div.stall', h('div.sech', summary, reroll), h('div.goods', sh.goods.map(g => tile(g, gw)))), h('div.two', h('div.stall', h('div.sech', h('span', 'Jars')), h('div.goods', sh.jars.map(g => tile(g, jw)))), sh.amulet ? h('div.stall.am', h('div.sech', h('span', 'Amulet')), h('div.goods', tile(sh.amulet, jw))) : null), won.length ? h('div.stall', h('div.sech', h('span', won.some(x => x.free) ? 'You won these. One is free' : 'Won from rivals')), h('div.goods.won', won.map(g => tile(g, jw * .82, g.free)))) : null, this.shelf.el);
     this.el.replaceChildren(stall(s.game, innerWidth, innerHeight), head('The market', () => app.pauseMenu(null), h('div.purse', icon('ring'), this.goldEl), () => app.title()), this.body, h('footer.duo', btn('Deck', () => showDeck(run), 'quiet'), btn(s.game === 'lie' ? 'Moves' : 'Combos', () => showCombos(run), 'quiet'), btn('Next table', () => { run.leave(); app.saveRun(true); app.route(); }, 'gold'))); this.body.scrollTop = top;
+  }
+  // A separate counter keeps playing cards visible without taking any joker or item slots.
+  deckBar(sh) {
+    const { run } = this.app, ink = run.scribe(), cut = run.removal();
+    if (!ink || !cut) return null;
+    const left = sh.cards.filter(g => !g.sold), marks = left.filter(g => g.card.mark);
+    const cost = n => h('span.pr', icon('ring'), String(n));
+    return h('div.deckbar',
+      btn(['Buy cards', h('small', marks.length ? marks.map(g => badge(g.card.mark, 24)) : left.length ? 'Plain card' : 'Sold out')],
+        () => this.cardShop(), 'small gold cardstore'),
+      btn(['Mark cards', h('small', ink.used ? 'Next gate' : [badge(ink.ids[0], 23), cost(ink.price)])],
+        () => this.mark(), 'small scribe' + (ink.used ? ' quiet' : '')),
+      btn(['Remove card', h('small', cut.used ? 'Next market' : cut.enough ? cost(cut.price) : '14 card min.')],
+        () => this.remove(), 'small quiet trim'));
+  }
+  async cardShop() {
+    const { run } = this.app, sh = run.shop();
+    const choice = await overlay('cardshop', close => {
+      const row = g => {
+        const c = g.card, name = cardName(c), effect = MARKS[c.mark]?.name || 'Plain';
+        const pic = h('button.gp', { 'aria-label': 'Inspect ' + name + ', ' + effect,
+          tap: () => detail({ game: run.game, run, kind: 'card', card: c }) }, picture('face', c, 96));
+        const buy = btn(g.sold ? 'Sold' : 'Buy for ' + g.price + ' gold', () => close(g), 'small gold' + (g.can ? '' : ' off'));
+        buy.disabled = !g.can;
+        return h('div.cardoffer', pic, h('div', h('h3', name), h('b', effect), h('p', rich(cardText(run.game, c))), buy));
+      };
+      const shared = run.s.game === 'lie' || run.s.rules.shared;
+      return h('div.sheet', h('h2', 'Buy cards'), h('p', rich(`You have {${run.s.gold} gold}. Cards join ${shared ? 'the shared deck and can go to any player' : 'your deck'} at the next deal. Tap a card to enlarge it.`)),
+        h('div.cardoffers', sh.cards.map(row)), h('div.acts', btn('Back to market', () => close(), 'quiet')));
+    });
+    if (choice && run === this.app.run) await this.buy(choice);
+  }
+  async remove() {
+    const { app } = this, run = app.run, offer = run.removal();
+    if (!offer) return;
+    if (offer.used) return toast('You can remove another card at the next market.');
+    if (!offer.enough) return toast('Keep at least 14 cards in your deck.');
+    if (!run.canAfford(offer.price)) return toast(WHYNOT.gold);
+    const ids = await pickCards(run, { name: 'Remove a card', removal: true, targets: { min: 1, max: 1 },
+      text: `Once per market, spend {${offer.price} gold} to take one card out of the deck for this run. The price rises by 1 each time, up to 10 before discounts.` });
+    if (!ids || app.run !== run) return;
+    const card = run.s.cards.find(c => c.id === ids[0]);
+    if (!card) return;
+    const name = cardName(card);
+    await detail({ game: run.game, run, kind: 'card', card, name: 'Remove ' + name + '?',
+      actions: [{ label: 'Remove for ' + offer.price + ' gold', cls: 'red', fn: () => {
+        if (app.run !== run) return;
+        const r = run.trim(card.id);
+        if (!r.ok) return toast(WHYNOT[r.why] || 'Could not remove that card.');
+        app.saveRun(true); this.build(); sfx('sell');
+        toast(`Removed {${name}}. ${run.s.cards.length} cards left.`, picture('face', card, 34));
+      } }] });
   }
   async mark() {
     const { app } = this, run = app.run, offer = run.scribe();
-    if (!offer || offer.used) return;
+    if (!offer) return;
+    if (offer.used) return toast('The scribe returns at the next gate. You can still buy marked cards.');
     if (!run.s.cards.some(c => !c.mark)) return toast('Every card is already marked.');
     if (!run.canAfford(offer.price)) return toast(WHYNOT.gold);
     const id = await overlay('scribeview', close => h('div.sheet', h('h2', 'The scribe'),

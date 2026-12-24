@@ -91,7 +91,7 @@ Winning on harder levels earns new decks, new jokers, a mark on that deck, and n
 
 - Run: the main game.
 - Classic: plain ratscrew, one shared 52-card deck, no shop, last one holding cards wins.
-- Shared deck switch on any run: one 52-card deck split between everyone; the shop then changes jokers and combos but not cards.
+- Both games share one deck by default. Slap offers separate decks in setup and Custom. Shared runs use the actual edited deck in play.
 - Custom run: any deck, any rules, any rivals, open from the start, earns no unlocks.
 - Test panel: switch any rule mid-run, give yourself any joker or card, jump to any ante or boss, slow or pause time, and switch how rivals are presented (named regulars, a few types, only bosses are characters, no characters) so Rod can feel out which is right.
 
@@ -121,7 +121,7 @@ Look: painted tomb walls. Flat mineral colors (lapis, malachite, ochre, carnelia
 - Taking every card at the table also wins a Slap round. Emptying your hand also wins a Lie round. A rival who empties theirs first ends it: you get one last turn (from Devourer on, not even that).
 - Lie deals everybody from your one deck. Suspicion is a visible eye on each rival, tells show on their faces, and the pile heats up: more cards, more mult for your next play.
 - Runs are three cards or more. Broken Stair lets runs skip a rank.
-- A table closes at "dawn" so nobody can grind for ever: 180 cards for one Standard Slap rival on Feather and 165 on other hearts, plus 40 per additional rival and a deck adjustment. Lie allows 22 laps on Feather and 21 on other hearts.
+- A table closes at "dawn" so nobody can grind for ever: 180 opening cards for one Standard Slap rival on Feather and 165 on other hearts, plus 40 per additional rival and a deck adjustment. In regular shared Slap runs on Feather the base falls by 8 each gate, to 124 at gate 8. Lie allows 22 laps on Feather and 21 on other hearts.
 - Gold heart is 25 slaps a round, Devourer is 50 piles a round.
 - 36 Slap decks and 34 Lie decks (asked: about 30), 114 and 112 jokers, 17 gatekeepers each, 12 omens (skip rewards), 24 card backs, 12 tables.
 - Trials: 12 ready-made runs per game with something wrong from the start. Same machinery as Custom, with a mark when beaten. Open from the start, no unlocks.
@@ -140,4 +140,10 @@ Look: painted tomb walls. Flat mineral colors (lapis, malachite, ochre, carnelia
 
 Rod requested steeper gates, a real chance to lose on Feather, reasons to change a full joker row, more frequent god cards and one-use items, and 16 types of playing card bonus. Each game gets its own set. Slap uses hieroglyphs. Lie uses emoji, including a cow for honest play and poop for a successful bluff.
 
-The initial tuning gives new runs four marked cards. A scribe in the market marks up to two cards per gate for two gold. A mark stays with the card and can coexist with a material and a cartouche. Classic and shared Slap decks have no marks. The market lets you compare and swap jokers without selling first. Later gates introduce specialists, reward evolving builds and offer more uncommon and rare jokers.
+A scribe in the market marks up to two cards per gate for two gold. A mark stays with the card and can coexist with a material and a cartouche. The market lets you compare and swap jokers without selling first. Later gates introduce specialists, reward evolving builds and offer more uncommon and rare jokers.
+
+## 1.3 shared decks and playing cards
+
+Rod wants shared dealing by default in every mode, bigger hieroglyphs and emoji, and no random bonuses at the start. Players must be able to buy and remove playing cards. Existing runs keep their deck and dealing settings. Classic keeps its traditional rules.
+
+Each market has Buy cards, Mark cards and Remove card. Two marked cards and one plain card are always available independent of joker rolls. Buying adds a new card. Marking changes up to two owned cards. Removing costs 2 gold initially, increases by 1 per paid removal up to 10 and is limited to one per visit with at least 14 cards left. These tuning choices limit the advantage of a tiny shared deck. The player reviews the exact card and cost before removal.

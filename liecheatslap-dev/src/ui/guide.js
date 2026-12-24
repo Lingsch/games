@@ -46,8 +46,9 @@ function shared(g) {
       paragraphs: ['{Chips} are the starting points. {Mult} is the number you multiply them by. For example, 30 chips with 4 mult earns 120 points.',
         'With 4 mult, a {+2 mult} bonus brings it to 6. A {×2 mult} bonus doubles it to 8. If both apply in that order, you get 12 mult.',
         'Open {' + (slap ? 'Combos' : 'Moves') + '} to see the current levels in this run. Using one repeatedly raises its level. A matching god card raises it immediately.'] },
-    { id: 'market', section: 'run', title: 'What to buy at the market', terms: 'joker swap trade sell order gold interest reroll slots jar spell god card amulet curse consumable',
-      paragraphs: ['Tap something to see what it does before buying it. Gold carries forward and earns interest. A reroll costs gold and changes the offers.',
+    { id: 'market', section: 'run', title: 'What to buy at the market', terms: 'joker swap trade sell order gold interest reroll slots jar spell god card amulet curse consumable deck buy remove cut trim mark shared',
+      paragraphs: ['Tap something to see what it does before buying it. Gold carries forward and earns interest. A reroll changes the main row. The playing cards stay on offer until you leave.',
+        'Choose {Buy cards} to see two marked cards and one plain card. Use {Mark cards} to put a bonus on cards you own. Use {Remove card} once per market to take a card out of your deck for this run. Removal starts at 2 gold and rises by 1 each time, up to 10 before discounts. You must leave at least 14 cards.',
         'Jokers count from left to right. Drag them to change the order. When the row is full, tap {Swap} to compare the new joker with yours. Check the price after trade credit before confirming.'],
       goods: [
         ['joker', 'Jokers', 'Stay in your row. Most work automatically. Tap an active joker at the table to use its power.'],
@@ -60,7 +61,8 @@ function shared(g) {
     { id: 'marks', section: 'run', title: slap ? 'All 16 hieroglyphs' : 'All 16 emoji marks',
       terms: 'mark cards scribe card bonuses material cartouche seal glass ' + Object.values(markSet(g)).map(m => m.name + ' ' + m.icon + ' ' + m.text).join(' '),
       paragraphs: ['Each playing card can have one {mark}, one material and one cartouche. Tap the card in your deck to read its bonuses. A mark stays on that card for the run.',
-        'A new Standard run starts with four marked cards. Choose {Mark cards} at the market once per gate. Pick a symbol and put it on up to two unmarked cards for 2 gold total. ' + (slap ? 'Classic and shared Slap decks have' : 'Classic has') + ' no marks.'] },
+        'Standard starts with plain cards. Everyone shares one deck by default, so any player can be dealt a marked card. In Classic there is no market.',
+        'At any market, choose {Buy cards} for cards that already have a bonus. Once per gate, choose {Mark cards} and put the same symbol on up to two unmarked cards for 2 gold total. Check {Deck} to see all your marks.'] },
   ];
 }
 

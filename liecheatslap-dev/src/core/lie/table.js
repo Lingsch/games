@@ -24,6 +24,7 @@ const PLAUSIBLE = [1, 0.75, 0.35, 0.12, 0.06, 0.03, 0.015, 0.008];        // and
 export const stepOf = value => (value < 25 ? 0 : value < 50 ? 1 : value < 75 ? 2 : 3);
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+const inRound = s => [...s.seats.flatMap(p => p.shares == null ? p.hand : []), ...s.pile.map(e => e.card), ...s.well];
 
 // How likely somebody is to call a claim of n cards. pt: how likely it is that you have them, as far as they can tell.
 // sus: how much they suspect you, 0 to 100. pile: cards already there. nerve: how little a big pile scares them. left: cards you have left
@@ -49,7 +50,9 @@ export class Table extends BaseTable {
     super(state);
     this.logic = { spells: TABLE_SPELLS };
     this.styles = state.seats.map(p => (p.seat ? styleOf(p.id) : null));
-    this.plain = deckCards(state.deck);                 // what rivals believe the deck is
+    // Rivals know the composition of the edited deck at the deal. Rebuild it
+    // on resume, counting retired cards and excluding temporary extras.
+    this.plain = [...inRound(state), ...state.gone].filter(c => !c.temp);
     this.lie(state.mode);
   }
 
@@ -71,7 +74,7 @@ export class Table extends BaseTable {
     const cursed = def.cursed && all.length > 2 ? pick.pick(all) : null;
 
     const seats = [{ seat: 0, id: 'you', name: 'You', hand: [], miss: false, mute: false }];
-    guests.slice(0, 6).forEach((g, i) => {
+    guests.slice(0, Math.min(6, cards.length - 1)).forEach((g, i) => {
       const style = styleOf(g.id);
       seats.push({ seat: i + 1, id: g.id || null, name: g.name || style.name, hand: [], shares: g.shares || null, out: false, miss: false, score: 0, sus: style.wary, noCall: 0, barred: false, shown: [], called: -1 });
     });
@@ -96,12 +99,13 @@ export class Table extends BaseTable {
   begin(o) {
     const s = this.s, hands = s.seats.filter(p => p.shares == null), total = s.well.length;
     const size = o.rules && o.rules.handSize ? o.rules.handSize : this.def.hand || s.rules.handSize;
-    const share = s.norm = Math.max(3, Math.min(size, Math.floor(total / hands.length)));
-    for (const p of hands) {
-      // fewer cards for you, but never fewer than six, or a crowded table would be over in one turn
-      const n = p.seat ? Math.min(share + s.rules.rivalCards, Math.floor((total - share) / Math.max(1, hands.length - 1))) : Math.max(Math.min(share, 6), Math.min(share + this.fx.val('dealt', 0, { t: this }) + (o.short || 0), total - 3 * (hands.length - 1)));
-      p.hand = s.well.splice(0, Math.min(n, s.well.length));
-    }
+    // A saved offer (especially the six judges) can predate deck removals.
+    // Reserve a share for every rival before applying extra cards to your hand.
+    const share = s.norm = Math.min(size, Math.floor(total / hands.length)), others = hands.length - 1;
+    const mine = clamp(share + this.fx.val('dealt', 0, { t: this }) + (o.short || 0),
+      Math.min(share, 6), total - Math.min(share, 3) * others);
+    const theirs = Math.min(share + s.rules.rivalCards, Math.floor((total - mine) / Math.max(1, others)));
+    for (const p of hands) p.hand = s.well.splice(0, p.seat ? theirs : mine);
     this.hide(this.you.hand);
     this.emit('start', { bet: s.bet, seats: s.seats.map(p => ({ seat: p.seat, id: p.id, name: p.name, cards: this.hand(p).length })), hand: this.mine(), well: s.well.length });
     this.emit('rule', this.rule());
@@ -825,7 +829,7 @@ export class Table extends BaseTable {
     s.touched = true;
     for (const [name, value] of Object.entries(change)) {
       if (name === 'claim' && MODES[value]) {
-        const all = [...s.seats.flatMap(p => (p.shares == null ? p.hand : [])), ...s.pile.map(e => e.card), ...s.well];
+        const all = inRound(s);
         s.mode = value; this.lie(value); s.cursed = null; s.order = orderOf(MODES[value].kind, all); s.pos = 0; s.said = null;
         this.emit('rule', this.rule());
         if (s.phase === 'turn') this.turnTo(s.turn);
@@ -881,7 +885,7 @@ export class Table extends BaseTable {
   }
   // Cards of the claimed kind you have no idea about
   unseen(claim) {
-    const s = this.s, fits = c => isTrue(c, claim), all = [...s.seats.flatMap(p => (p.shares == null ? p.hand : [])), ...s.pile.map(e => e.card), ...s.well];
+    const s = this.s, fits = c => isTrue(c, claim), all = inRound(s);
     const known = [...this.you.hand, ...s.pile.filter(e => e.seat === 0 || e.up).map(e => e.card), ...this.rivals.flatMap(p => (p.shares == null ? p.hand.filter(c => p.shown.includes(c.id)) : []))];
     return all.filter(fits).length - known.filter(fits).length;
   }

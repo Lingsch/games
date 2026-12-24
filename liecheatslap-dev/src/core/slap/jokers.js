@@ -138,7 +138,7 @@ export const JOKER_LOGIC = {
     init: () => ({ n: 0 }),
     on: {
       settle: ({ run }, me) => {
-        if (me.copy || run.s.cards.length <= 5) return;
+        if (me.copy || !run.canCut(1)) return;
         const low = [...run.s.cards].sort((a, b) => worth(a) - worth(b))[0];
         run.removeCard(low); me.grow('n', 2); me.say(plus(n(me), 'mult'));
       },

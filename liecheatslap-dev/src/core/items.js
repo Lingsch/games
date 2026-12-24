@@ -14,7 +14,7 @@ export const SPELL_LOGIC = {
   s_basalt: turn('basalt'), s_gold: turn('gold'), s_iron: turn('iron'), s_natron: turn('natron'),
   s_rising: step(1), s_sinking: step(-1),
   s_becoming: { can: (run, [a, b]) => a && b && a.id !== b.id, run: (run, [a, b]) => run.changeCard(a, { rank: b.rank, suit: b.suit, up: b.up, seal: b.seal, mark: b.mark || null }) },
-  s_forgetting: { can: (run, cards) => run.s.cards.length - cards.length >= 5, run: (run, cards) => cards.forEach(c => run.removeCard(c)) },
+  s_forgetting: { can: (run, cards) => run.canCut(cards.length), run: (run, cards) => cards.forEach(c => run.removeCard(c)) },
   s_south: wind('H'), s_east: wind('D'), s_north: wind('S'), s_west: wind('C'),
   s_names: { can: run => run.itemSpace() > 0, run: run => { for (let i = 0; i < 2; i++) run.addItem('god'); } },
   s_voices: { can: run => run.itemSpace() > 0, run: run => { for (let i = 0; i < 2; i++) run.addItem('spell', null, ['s_voices']); } },
@@ -52,7 +52,7 @@ export const CURSE_LOGIC = {
     can: run => run.s.cards.some(c => c.suit),
     run: run => { const suit = run.rng.pick(SUITS); for (const c of run.s.cards) if (c.suit && c.suit !== suit) run.changeCard(c, { suit }); run.pay(-Math.ceil(Math.max(0, run.s.gold) / 2), 'curse'); },
   },
-  c_grave: { can: run => run.s.cards.length >= 10, run: run => { for (const c of run.rng.sample(run.s.cards, 5)) run.removeCard(c); run.pay(20, 'curse'); } },
+  c_grave: { can: run => run.canCut(5), run: run => { for (const c of run.rng.sample(run.s.cards, 5)) run.removeCard(c); run.pay(20, 'curse'); } },
   c_ennead: { run: run => { for (const id of run.game.levelIds(run)) run.raise(id, 1); run.pay(-Math.max(0, run.s.gold), 'curse'); } },
   c_soul: {
     can: run => run.jokerSpace() > 0 || run.s.jokers.length > 0,

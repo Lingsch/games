@@ -6,7 +6,7 @@ import { canvas } from '../art/kit.js';
 export const DPR = Math.min(2.5, window.devicePixelRatio || 1);
 const bank = new Map(); let bytes = 0;
 function master(kind, o, w) {
-  const key = kind + '|' + w + '|' + (kind === 'face' ? [o.rank, o.suit, o.up || '', o.seal || '', o.mark || '', set.four ? 4 : 2] : [o.game || '', o.id || o.combo, o.r || '']).join(',');
+  const key = kind + '|' + w + '|' + (kind === 'face' ? [o.rank, o.suit, o.up || '', o.seal || '', o.mark || '', o.markFit || '', set.four ? 4 : 2] : [o.game || '', o.id || o.combo, o.r || '']).join(',');
   let c = bank.get(key); if (c) { bank.delete(key); bank.set(key, c); return c; }
   c = render(kind, kind === 'face' ? { ...o, four: set.four } : o, w); bank.set(key, c); bytes += c.width * c.height * 4;
   while (bytes > 9e7 && bank.size > 30) { const [k, v] = bank.entries().next().value; bank.delete(k); bytes -= v.width * v.height * 4; v.width = 0; }
@@ -34,7 +34,7 @@ export class CardEl {
     this.in = h('div.in'); this.el = h('div.card', { style: { width: w + 'px', height: w * 1.4 + 'px', marginLeft: -w / 2 + 'px', marginTop: -w * .7 + 'px' } }, h('div.sh'), this.in);
     this.paint(); this.sp = new Spr(this.el, o);
   }
-  paint() { this.in.replaceChildren(this.up ? picture('face', this.card, this.w, false) : picture('back', { id: this.back }, this.w, false)); this.el.classList.toggle('isback', !this.up); }
+  paint() { this.in.replaceChildren(this.up ? picture('face', this.markFit ? { ...this.card, markFit: this.markFit } : this.card, this.w, false) : picture('back', { id: this.back }, this.w, false)); this.el.classList.toggle('isback', !this.up); }
   face(up, ms = 0) { if (this.up === up) return; this.up = up; if (!ms || set.calm) { this.paint(); return; } const a = [{ transform: 'scaleX(1)' }, { transform: 'scaleX(.04)' }], b = [a[1], a[0]], sh = this.el.firstChild; sh.animate(a, { duration: ms / 2, easing: 'ease-in' }).onfinish = () => sh.animate(b, { duration: ms / 2, easing: 'ease-out' }); this.in.animate(a, { duration: ms / 2, easing: 'ease-in' }).onfinish = () => { this.paint(); this.in.animate(b, { duration: ms / 2, easing: 'ease-out' }); }; }
   change(card) { this.card = card; this.paint(); }
   z(n) { this.el.style.zIndex = n; return this; }

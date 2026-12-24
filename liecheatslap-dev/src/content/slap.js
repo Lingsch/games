@@ -122,7 +122,7 @@ export const JOKERS = [
   J('flood_priest', 'Flood Priest', 'U', 6, 'Win a pile of 10 or more cards for a {god card}. Once a round, if you have room', { minGate: 2 }),
   J('night_lamp', 'Night Lamp', 'C', 5, '{x1.8 mult} until your first wrong slap each round. Lasts {3 rounds}', { minGate: 2 }),
   J('ferryman', 'The Ferryman', 'U', 7, 'Pay {3 gold} for {x3 mult} on your next successful slap this round', { use: 1, minGate: 3 }),
-  J('mirror_bank', 'Far Bank', 'U', 7, 'Cards that came from rival decks score {one more time}', { minGate: 3 }),
+  J('mirror_bank', 'Far Bank', 'U', 7, 'Cards originally dealt to a rival score {one more time}', { minGate: 3 }),
   J('paved_court', 'Mosaic Court', 'U', 7, '{+4 mult} per combo at level 3 or higher, up to {+24 mult}', { minGate: 3 }),
   J('vault_key', 'Gate Key', 'R', 8, '{x2.5 mult} against gatekeepers. {x0.85 mult} at other tables', { minGate: 4 }),
   J('market_scales', 'Market Scales', 'R', 8, '{x0.2 mult} more for each joker sold this run, up to {x2.4 mult}', { minGate: 4 }),

@@ -12,15 +12,20 @@ export function drawMark(ctx, id, x, y, size) {
   ctx.translate(x, y);
   ctx.scale(size / 100, size / 100);
   const a = new Brush(ctx, 3.5);
-  a.o(0, 0, 48, C.gold, 1.1);
-  a.o(0, 0, 41, glyph ? '#cae6df' : '#fff3d5', .8, glyph ? C.lapis : C.wine);
+  a.o(0, 0, 47.5, C.gold, 1.3);
+  a.o(0, 0, 40, glyph ? '#cceee8' : '#fff2cc', 1, glyph ? C.lapis : C.wine);
   if (glyph) {
-    a.lw = ['wedjat', 'waves'].includes(mark.icon) ? 1.05 : 1.9;
-    a.at(0, 0, .72, 0, b => P[mark.icon](b, { rays: true }));
+    a.lw = ['wedjat', 'waves'].includes(mark.icon) ? 1.4 : 2.5;
+    const scale = { pyramid: .62, scroll: .69, scales: .66, moon: 1.02, star: .83, flame: .81, boat: .69 }[mark.icon] || .76;
+    a.at(0, 0, scale, mark.icon === 'feather' ? 23 : 0, b => P[mark.icon](b, { rays: true }));
   } else {
     ctx.font = '60px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+    // Emoji fonts have different bearings and baselines across platforms.
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(mark.icon, 0, 4);
+    const m = ctx.measureText(mark.icon);
+    const dx = (m.actualBoundingBoxLeft - m.actualBoundingBoxRight) / 2;
+    const dy = (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
+    ctx.fillText(mark.icon, dx || 0, dy || 0);
   }
   ctx.restore();
 }

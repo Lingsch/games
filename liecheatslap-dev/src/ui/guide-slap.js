@@ -14,8 +14,8 @@ export const slapTopics = [
   {
     id: 'win', title: 'How to win before dawn', terms: 'bet score target sweep classic race knockout deadline till dawn laps automatic timer deal pace difficulty hearts',
     paragraphs: [
-      'Win by reaching the {bet}, your target score for this table. You can also win by taking every card for a {clean sweep}. In Classic you share one deck and must take every card.',
-      '{Till dawn} counts cards left to play across the whole table. On Standard with one rival on Feather, you have 180 plays. The warning appears with 100 left. You can still slap the last card if it makes a combo. If dawn comes before you win, you lose the table.',
+      'Win by reaching the {bet}, your target score for this table. You can also win by taking every card for a {clean sweep}. Everyone shares one deck by default. You can switch to separate decks in setup. In Classic you must take every card.',
+      '{Till dawn} counts cards left to play across the whole table. On Standard with one rival on Feather, you start with 180 plays. With a shared deck, each new gate gives you 8 fewer plays, down to 124. The warning appears with 100 left. You can still slap the last card if it makes a combo. If dawn comes before you win, you lose the table.',
       'Reed adds a timer that flips your card if you wait. From Bronze on, cards play themselves. On Lead and above, the deal speeds up each lap of 40 cards.',
       'From Granite on, rivals race you to the bet. Gold limits you to 25 slaps, including mistakes. Devourer adds a limit of 50 piles.',
     ],

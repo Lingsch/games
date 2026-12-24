@@ -62,7 +62,7 @@ test('classic, shared and custom', () => {
   const x = run({ mode: 'custom', deck: 'red', rules: { rivals: 5, rivalsMin: 5, slaps: 9, deal: 'beat' } }); assert.equal(x.offer().rivals.length, 5); assert.equal(x.sit().view().slaps, 9);
 });
 
-test('one deck for the whole table: nothing on sale is a card or works on cards', () => {
+test('cards, deck spells and card jars are available in shared and separate runs', () => {
   const cardwork = (g, kind, id) => (kind === 'spell' && !!g.spells[id].targets) || (kind === 'curse' && (!!g.curses[id].targets || ['c_oneface', 'c_onesuit', 'c_grave', 'c_royal'].includes(id))) || (kind === 'joker' && ['embalmer', 'grave_digger', 'isis'].includes(id));
   const look = o => {
     let cards = 0, work = 0, seen = 0; const kinds = new Set();
@@ -76,8 +76,10 @@ test('one deck for the whole table: nothing on sale is a card or works on cards'
     }
     assert.ok(seen > 1500 && kinds.has('joker') && kinds.has('jar')); return [cards, work];
   };
-  assert.deepEqual(look({ shared: true }), [0, 0]); assert.deepEqual(look({ mode: 'custom', rules: { shared: true } }), [0, 0], 'the switch of a custom run does the same');
-  const own = look({}); assert.ok(own[0] > 50 && own[1] > 50, 'with a deck of your own they are all there: ' + own);
+  for (const o of [{}, { shared: false }, { mode: 'custom', rules: { shared: true } }]) {
+    const [cards, work] = look(o);
+    assert.ok(cards > 50 && work > 50, JSON.stringify({ o, cards, work }));
+  }
 });
 
 test('jokers that could never work on a deck are not offered', () => {

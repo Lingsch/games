@@ -7,10 +7,13 @@ for (const game of ['slap', 'lie']) {
   test(game + ': marks survive a deal, a save, a copy and a market visit', () => {
     const r = run({ game });
     assert.equal(Object.keys(markSet(game)).length, 16);
+    assert.ok(r.s.cards.every(c => !c.mark && !c.up && !c.seal));
+    r.openShop();
+    const targets = r.s.cards.slice(0, 2).map(c => c.id);
+    assert.ok(r.inscribe(r.scribe().ids[0], targets).ok);
+    r.leave();
     const org = r.s.cards.filter(c => c.mark);
-    assert.equal(org.length, 4);
-    assert.equal(new Set(org.map(c => c.mark)).size, 4);
-    assert.deepEqual(org, run({ game }).s.cards.filter(c => c.mark));
+    assert.equal(org.length, 2);
     const t = r.sit(), state = t.save();
     const dealt = [...state.seats.flatMap(x => x.stack || x.hand || []), ...(state.well || [])];
     for (const c of org) assert.equal(dealt.find(v => v.id === c.id).mark, c.mark);
@@ -30,14 +33,17 @@ for (const game of ['slap', 'lie']) {
     const r = shopping({ game, gold: 50 }), a = r.scribe(), ids = r.s.cards.filter(c => !c.mark).slice(0, 2).map(c => c.id);
     assert.equal(a.ids.length, 3); assert.equal(new Set(a.ids).size, 3);
     assert.equal(r.inscribe('bad',ids).ok, false);
-    for (const targets of [[], ['bad'], [ids[0],ids[0]], [r.s.cards.find(c => c.mark).id]]) assert.equal(r.inscribe(a.ids[0],targets).ok,false);
+    const other = r.s.cards.at(-1);
+    other.mark = a.ids[2];
+    for (const targets of [[], ['bad'], [ids[0],ids[0]], [other.id]]) assert.equal(r.inscribe(a.ids[0],targets).ok,false);
+    delete other.mark;
     assert.equal(r.s.gold,50);
     r.reroll(); assert.deepEqual(r.scribe(),a);
     assert.equal(r.inscribe(a.ids[1],ids).ok,true);
     assert.equal(r.s.gold,43);
     assert.equal(r.s.stats.spent,7);
     const saved = Run.load(r.save());
-    assert.equal(saved.s.cards.filter(c => c.mark).length,6);
+    assert.equal(saved.s.cards.filter(c => c.mark).length,2);
     assert.equal(saved.scribe().used,true);
     saved.leave(); saved.openShop(); assert.equal(saved.scribe().used,true);
     assert.equal(saved.inscribe(a.ids[0],ids).why,'sold');
@@ -129,7 +135,7 @@ test('A retrigger repeats chips but cannot farm a once-per-table reward', () => 
   const r = score({ before:t=>Object.assign(t.s.pile[0].card,{mark:'loaf',seal:'red',up:'lapis'}) });
   assert.equal(r.cards.filter(c=>c.up==='lapis').length,2);
   assert.equal(r.cards.filter(c=>c.gold).length,1);
-  assert.equal(shopping({shared:true}).scribe(),null);
+  assert.ok(shopping({shared:true}).scribe());
   assert.equal(markPool(run({deck:'nofaces'})).includes('eye'),false);
   assert.equal(markPool(run({game:'lie',deck:'singles'})).includes('mask'),false);
 });

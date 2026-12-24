@@ -1,6 +1,20 @@
 # Lie, Cheat and Slap handoff
 
-24 December 2026, version 1.2.1. This revision supersedes the 1.2.0 handoff.
+24 December 2026, version 1.3.0. This revision supersedes the 1.2.1 handoff.
+
+## Shared decks and the market in 1.3.0
+
+New runs share one deck by default. Slap lets you turn this off in setup or Custom. Lie and Classic always share. Standard starts plain and special decks keep their own rules. Old saves keep their existing cards, marks and dealing choice. Even a save in an old market gets the new offers. Classic has no market.
+
+The market shows the number of cards and marks in the run. At the top are three actions.
+
+| Action | Effect |
+|---|---|
+| Buy cards | Two cards with different marks and one plain card at every market. Buy individually for 1 to 3 gold before discounts. These offers are separate from the joker row and stay put on reroll. |
+| Mark cards | Choose one of three marks and apply it to one or two unmarked cards once per gate. Costs 2 gold total before discounts. |
+| Remove card | Review one card and confirm removal for the rest of the run. Once per market. Costs 2 gold initially, then 1 more per use up to 10 before discounts. Leave at least 14 cards. |
+
+Cards enter the next deal and can go to any seat at a shared table. In Lie they can also start in the well. Deck shows a filtered list of your marked cards with larger pictures and the bonuses they grant. Tap any card to enlarge it. The marks on ordinary faces now span 42% of card width. Crowded Lie hands use a 34% or 36% mark and keep it near the exposed corner.
 
 ## Guide and controls in 1.2.1
 
@@ -45,7 +59,7 @@ It needs Node 22 or newer. The browser checks use Google Chrome at `/usr/bin/goo
 
 You are dead, and eight gates of card players stand between you and the western horizon. Each gate has three tables: two gamblers, then a gatekeeper with a power of its own. Every table sets a bet. Reach it and you get paid and visit the market. Miss it and the run is over.
 
-The market sells jokers, god cards that level up what scores, jars (packs), spells, curses, amulets that last the whole run, and in Slap the cards you won from rivals.
+The market sells plain and marked playing cards, jokers, god cards that level up what scores, jars (packs), spells, curses, amulets that last the whole run, and in Slap the cards you won from rivals.
 
 Slap: everyone feeds one pile, and the first hand down on a double, a sandwich, a run or another combo takes it. You score the combo's chips plus every card in the pile, times the mult. Face cards start a challenge, and winning one scores the pile without a slap. A wrong slap burns your cards.
 
@@ -107,12 +121,12 @@ Slap
 
 - Taking every card at the table also wins the round.
 - Runs count from three cards. Rod's answer said four.
-- In a run the first rival allows 180 cards on Feather or 165 on higher hearts. Allow 40 more for each additional rival before applying the deck’s pacing adjustment. Classic retains its 600-card limit.
+- In a normal run the first rival allows 180 cards on Feather or 165 on higher hearts. With one shared deck on Feather, subtract eight per gate after the first, down to 124. Allow 40 more for each additional rival before applying the deck’s pacing adjustment. Classic retains its 600-card limit.
 - 25 slaps a round on Gold, and 50 piles on Devourer.
 
 Lie
 
-- Everyone is dealt from your one deck, so your changes to it are your secret.
+- Everyone draws from your edited deck. Rivals know how many of each rank are possible when deciding whether to call.
 - Emptying your hand wins the round. If a rival does it first you get one last turn, except on Devourer.
 - An eye on each rival shows how much they suspect you, and tells show on their faces.
 - A big pile pays more. Tuning added three more bonuses: for a small hand, for false cards that get past, and for a crowded table.
@@ -121,7 +135,7 @@ Lie
 
 ## Changes in 1.2
 
-Four playing cards start marked in a new run with your own deck. A card can have a mark, a material and a cartouche at the same time. Open Deck and choose All 16 marks for a guide. In the market, Mark cards lets you choose one of three marks and put it on up to two unmarked cards for two gold total before discounts. The scribe is available once per gate. Card jars always have at least one marked option. Classic and shared Slap decks stay plain. Earlier saves keep the cards they already had and can visit the scribe.
+A card can have a mark, a material and a cartouche at the same time. Open Deck and choose All 16 marks for a guide. Card jars always have at least one marked option. See the 1.3.0 section for the current dealing and market rules.
 
 | Gate | Standard Feather Slap boss | Standard Feather Lie boss with one rival |
 |---|---:|---:|
@@ -172,7 +186,7 @@ Build with `node tools/build.mjs --dev` before any browser check. `tools/TESTING
 
 | Check | Command | Clean result |
 |---|---|---|
-| Engine rules | `npm test` | 377 pass |
+| Engine rules | `npm test` | 397 pass |
 | Every screen, with real taps | `node tools/flows.mjs` | 268 fine, 0 failed |
 | The same in Safari's engine | `WK=1 node tools/flows.mjs slap`, then `lie` | 134 fine each |
 | Text that is cut off or off the screen | `G=slap node tools/play.mjs "" 390x844@1 shots/fit tools/fit.js`, then `G=lie` | 0 kinds of trouble |
@@ -180,7 +194,10 @@ Build with `node tools/build.mjs --dev` before any browser check. `tools/TESTING
 | Balance, Slap | `node tools/sim.mjs runs 1 standard average 200` | Compare with the results below |
 | Balance, Lie | `node tools/liesim.mjs hearts standard good 100` | Compare hearts on the same seeds |
 | Guide and menus | `node tools/play.mjs "" 390x760@1 shots/guide tools/guide.js` | Search, illustrations, nested exits, speed and saves |
+| Shared deck market | `G=slap node tools/play.mjs "" 390x760@1 shots/buy tools/card-market.js`, then Lie with Bigger text | Purchase, cancel, remove, mark, reload, inspect marks and deal |
 | Marks and swaps | `G=lie node tools/play.mjs "" 375x548@2 shots/lie tools/marks.js`, then Slap at 844x390 | 16 guide rows, 2 successful trades, return to the table |
+
+In 1.3.0, 36 paired seeds on shared Standard Feather showed how easily sweeps bypassed the late bets. Reducing the late deal limit brought the sharp bot from 18 victories without shopping to 2. With ordinary shopping, the average bot won 15 of 36 and the sharp bot won 24. These bots do not use the new playing card offers or pay for removals. Treat these as regression checks. Human results will vary.
 
 In 1.2 on Standard Feather, the average Slap bot won 105 of 200 runs with the full joker pool. With a new profile and 100 seeds, the average Slap bot won 52 and the good Lie bot won 56. Neither won a run when skipping the market entirely. The good Lie bot won 33 of the same 100 seeds when allowed to shop but forbidden to sell jokers. Bots do not routinely use the scribe. Check with human players before retuning. Gold and Devourer remain particularly difficult in Slap. In Lie, Reed and Clay tested similarly and the six-judge finale was easier for the good bot.
 

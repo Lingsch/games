@@ -25,6 +25,19 @@ test('Slap dawn allows for extra rivals and slower decks, respecting explicit ru
   assert.equal(dawn({ mode: 'classic' }), 600);
 });
 
+test('only shared Feather runs tighten dawn each gate, stopping at gate eight', () => {
+  const dawn = (gate, opts = {}) => {
+    const r = run({ shared: true, ...opts });
+    r.cheat({ gate });
+    return r.sit().view().dawn;
+  };
+  assert.deepEqual([1, 2, 5, 8, 9].map(gate => dawn(gate)), [180, 172, 148, 124, 124]);
+  assert.equal(dawn(8, { shared: false }), 180);
+  assert.equal(dawn(8, { heart: 2, rules: { rivals: 1 } }), 165);
+  assert.equal(dawn(8, { rules: { dawn: 215 } }), 215);
+  assert.equal(dawn(8, { mode: 'custom' }), 600);
+});
+
 function lastCard(first, bet = 1, jokers = []) {
   const t = table({ bet, jokers, rules: { dawn: 2 } });
   t.you.stack[0].rank = first;

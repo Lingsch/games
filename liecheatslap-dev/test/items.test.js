@@ -44,7 +44,7 @@ it('s_again', () => {
 it('s_shine', () => { let n = 0; for (let i = 0; i < 300; i++) n += cast('s_shine', { seed: 'sh' + i, before: r => r.cheat({ joker: 'mud_brick' }) }).r.s.jokers[0].finish ? 1 : 0; assert.ok(n > 75 && n < 125, 'one in three: ' + n); });
 
 const row = r => ['mud_brick', 'jackal_pup', 'war_chariot'].forEach(joker => r.cheat({ joker }));
-it('c_thin', () => { const { r } = cast('c_thin', { before: row }); assert.equal(r.s.jokers.filter(j => j.finish === 'ka').length, 1); r.leave(); assert.equal(r.sit().you.stack.length, 49, 'three cards short from now on'); });
+it('c_thin', () => { const { r } = cast('c_thin', { before: row }); assert.equal(r.s.jokers.filter(j => j.finish === 'ka').length, 1); r.leave(); assert.equal(r.sit().you.stack.length, 23, 'three cards short of a shared half-deck'); });
 it('c_jewels', () => { const { r } = cast('c_jewels', { before: row }); assert.deepEqual(r.s.jokers.map(j => j.finish), ['jeweled']); });
 it('c_twin', () => { const { r } = cast('c_twin', { before: row }); assert.equal(r.s.jokers.length, 2); assert.equal(r.s.jokers[0].id, r.s.jokers[1].id); assert.notEqual(r.s.jokers[0].key, r.s.jokers[1].key); });
 it('c_oneface', () => { const { r } = cast('c_oneface'); const f = r.s.cards.filter(c => c.rank > 10); assert.equal(f.length, 12); assert.equal(new Set(f.map(c => c.rank)).size, 1); assert.equal(r.s.cards.filter(c => c.rank === 1).length, 4); });
@@ -141,7 +141,7 @@ test('materials', () => {
 
 test('cartouches', () => {
   const r1 = score({ pile: '7S 7H', before: t => { t.s.pile[0].card.seal = 'red'; } }); assert.equal(r1.cards.filter(c => c.card === 'p0').length, 2); done.add('t_red');
-  const r = run(); r.s.cards[0].seal = 'gold'; r.s.cards[1].seal = 'gold'; r.s.cards[2].seal = 'blue'; r.s.combos.marriage = { level: 1, uses: 4, xp: 0 }; const t = r.sit(); t.s.gone.push(t.you.stack.splice(t.you.stack.findIndex(c => c.id === r.s.cards[1].id), 1)[0]);
+  const r = run({ shared: false }); r.s.cards[0].seal = 'gold'; r.s.cards[1].seal = 'gold'; r.s.cards[2].seal = 'blue'; r.s.combos.marriage = { level: 1, uses: 4, xp: 0 }; const t = r.sit(); t.s.gone.push(t.you.stack.splice(t.you.stack.findIndex(c => c.id === r.s.cards[1].id), 1)[0]);
   t.give({ score: 1e9 }); const s = r.settle(); assert.deepEqual(s.lines.filter(l => l.why === 'cartouche').map(l => l.amount), [2]); assert.deepEqual(r.s.items.map(i => i.id), ['g_marriage']); done.add('t_gold'); done.add('t_blue');
   const v = table({ pile: '7S 2H' }); v.you.stack[0].seal = 'violet'; v.miss(0, 300); assert.equal(v.s.items.length, 1); assert.equal(v.s.items[0].kind, 'spell'); done.add('t_violet');
 });

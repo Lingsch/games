@@ -29,7 +29,7 @@ import { GAMES, SLAP, LIE, Run, Profile } from './src/core/index.js';
 
 ## Card
 
-`{ id, rank, suit, owner, up, seal, mark? }`. `rank` 1 ace to 13 king, 0 is a Joker card. `suit` `'S' 'H' 'D' 'C'` or null. `owner` is the seat that brought it. `up` is a material id or null (`'lapis'`...), `seal` a cartouche id or null. `temp:true` marks a copy that only lasts this round. The optional `mark` references a game-specific mark in `src/core/marks.js`. It stacks with both other properties. On the Glass deck every card of yours is glass, draw that from the deck. Ids are unique inside a run and stay the same for a card's whole life, so key your card elements on them.
+`{ id, rank, suit, owner, up, seal, mark? }`. `rank` 1 ace to 13 king, 0 is a Joker card. `suit` `'S' 'H' 'D' 'C'` or null. `owner` is the original seat it was dealt to. In Slap, `shared:true` on a dealt card identifies a card from the common run deck even if a rival started with it. `up` is a material id or null (`'lapis'`...), `seal` a cartouche id or null. `temp:true` marks a copy that only lasts this round. The optional `mark` references a game-specific mark in `src/core/marks.js`. It stacks with both other properties. On the Glass deck every card of yours is glass, draw that from the deck. Ids are unique inside a run and stay the same for a card's whole life, so key your card elements on them.
 
 ## Slap table: one round
 
@@ -266,7 +266,7 @@ Keys for the custom run and the test panel: `rivals`, `rivalsMin`, `handSize` (1
 
 ```js
 const run = Run.start({ game:'slap', deck:'standard', heart:1, seed:'KHUFU7', profile });
-// also: mode:'classic'|'custom', shared:true (one deck split between everybody; your own deck is never played, so nothing on sale is a card or works on cards), rules:{...} laid over the heart's, gates:8
+// also: mode:'classic'|'custom'|'trial', shared:true by default (set false for separate Slap stacks outside Classic), rules:{...} laid over the heart's, gates:8
 run.s         // plain state: game, deck, heart, gate, round, gold, jokers, items, cards, combos, known, amulets, omens, phase, stats, result. Read it, don't write it
 run.game      // SLAP or LIE
 run.offer()   // next table, see below
@@ -299,6 +299,7 @@ kinds for `text` and `name`: joker god spell curse amulet omen jar combo deck he
 ```js
 {
   reroll: 5, canReroll: true,
+  cards: [{ key, kind:'card', card, price, sold:false, can }], // two marked and one plain, independent of rerolls
   goods: [{ key, kind:'joker'|'god'|'spell'|'card'|'combo', id, card, finish, price, sold:false, can, gift, name, text }],   // gift: from an omen
   won:   [{ key, kind:'card', card, price, sold:false, can, free }],   // cards you took from rivals this round. free: the Thief deck's free one
   jars:  [{ key, kind:'jar', id, price, sold:false, can, name, text }],
@@ -315,8 +316,10 @@ kinds for `text` and `name`: joker god spell curse amulet omen jar combo deck he
 | `run.take(i, targets)` / `run.skip()` | take one from the jar / close it. Gods, spells and curses work at once, table spells go to your items |
 | `run.check(kind, id, targets)` | could this god, spell or curse be used on these cards? For jars |
 | `run.canUse(i, targets)` / `run.useItem(i, targets)` | the same for item i. `targets` is a list of card ids from `run.s.cards`, how many is in the definition's `targets: { min, max }`. God cards also work in the middle of a round |
-| `run.scribe()` | Returns `{price, ids, used}` while shopping with a personal deck. The three choices are stable for the gate. |
+| `run.scribe()` | Returns `{price, ids, used}` while shopping with either dealing setting. The three choices are stable for the gate. |
 | `run.inscribe(id, targets)` | Give one or two distinct unmarked cards this mark, once per gate. |
+| `run.removal()` | Returns `{price, used, enough}` at the market. Price rises by 1 per paid removal, from 2 to 10 before discounts. |
+| `run.trim(id)` | Pay to remove a playing card by deck ID. Once per market, leaving at least 14 cards. |
 | `run.tradeQuote(key, i)` | Check a full-row exchange without changing the run. Positive net costs gold. Negative net earns gold. Use a shop good key or jar index. |
 | `run.trade(key, i)` | Sell joker i, buy or take the offer and put it at i. Sale and purchase effects apply. |
 | `run.move(from, to)` | reorders jokers |
