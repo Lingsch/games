@@ -90,7 +90,7 @@ X.regear = () => { const p = G.player; if (!p) return; const old = p.model, m = 
 // somebody else's clothes, changed as they stand (perkwork.js)
 X.reclothe = (e, gear) => { const m = e.model; if (!m || m.kind !== 'human' || !m.Lk || e === G.player) return false; const n = buildHuman(m.Lk, gear), par = m.root.parent; n.root.position.copy(m.root.position); n.root.rotation.copy(m.root.rotation); n.root.scale.copy(m.root.scale); if (par) { par.add(n.root); par.remove(m.root); } disposeModel(m); e.model = n; e.h = n.height; return true; };
 export function startGame() {
-  for (const e of G.ents.slice()) removeEnt(e); if (G.cell) G.scene.remove(G.cell.group); G.cell = null; G.ents.length = 0;
+  for (const e of G.ents.slice()) removeEnt(e); for (const k in G.cells) G.scene.remove(G.cells[k].group); G.cell = null; G.ents.length = 0;      // the Vale stands behind the title: it has to go when a saved game begins in another place, or it is drawn right through that place
   const model = buildHuman(playerLook(), shownGear()), p = G.player = { id: 'pc', t: 'pc', name: S.name, team: 'pc', x: S.pos.x, y: 0, z: S.pos.z, yaw: S.pos.yaw || 0, hp: S.hp, mp: S.mp, st: S.st, fx: S.fx || [], r: .36, h: model.height, model, an: { speed: 0 }, vx: 0, vy: 0, vz: 0, grounded: true, cd: 0, hurt: 0, ai: null };
   p.shadow = new THREE.Mesh(shadowGeo, shadowMat); p.shadow.renderOrder = 1; G.paused = false; G.menu = null; p.dead = false;
   if (S.opts?.q != null && S.opts.q !== G.quality) { G.quality = S.opts.q; resize(); }

@@ -39,7 +39,7 @@ window.GAMES = [
   {
     title: "Wayfarer",
     folder: "wayfarer",
-    version: "Build 17.3",
+    version: "Build 17.4",
     updated: "December 2026",
     kind: "Open-world RPG, solo",
     blurb: "The Vale of Hulrouhn in cartoon 3D, a hundred years after the summoner wars. No class and no main road: twenty-five skills that rise as you use them, a town that keeps its own hours, and a Watch that keeps count. Talk, trade, forge, brew, pick locks, pick pockets, dig up graves, take work from five houses, pay the fine or run. Nearly anyone can die, and the story carries on without them. All 132 people of the four lands have a past of their own, and they will tell you about it when they know you. Past the Vale lies a whole world made from your own seed, with walled cities where every door opens, deep places under every land, and four apocalypses that spread from town to town.",

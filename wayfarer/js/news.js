@@ -2,6 +2,7 @@
 import { X, esc } from './core.js';
 import { card, bind, open } from './ui.js';
 export const NEWS = [
+  ['Build 17.4', 'Where you left off', ['A game that was saved in an inn, a house, a dungeon or a far town came back with the Vale drawn through it. The paving of Halwick lay over the floor and hid most of what was there. It is gone now, and those places also run faster after you continue.']],
   ['Build 17.3', 'What people say', ['The script has been written again, from the first cell to the far side of the world: about 190,000 words. It is told straight now. People say what has happened to them, and they take the time to say it.',
     'All 126 people of the four lands have new greetings, new stories of their own, and new words in every quest that they give you.',
     'So do the Far Lands. The rulers, the quest steps, the jobs, what is going on in the town, whom you meet on the road, and what the four ruins ask of you have all been written anew.',
