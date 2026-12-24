@@ -20,7 +20,7 @@ export const worn = (G, b) => { const s = soot(b) / 6, h = b.k === 'home' && !b.
 // the bridge goes on to the other bank by itself. These are the squares that it crosses, and boats keep out of them
 const far = (G, b) => { const [w, h] = G.size(b.k, b.r), n = G.n, on = []; let k = 0; for (; k < 14; k++) { let wet = 0; for (let i = 0; i < 2; i++) { const [x, y] = b.r === 3 ? [b.x + i, b.y + h + k] : b.r === 1 ? [b.x + i, b.y - 1 - k] : b.r === 2 ? [b.x + w + k, b.y + i] : [b.x - 1 - k, b.y + i]; if (!G.inb(x, y)) return [-1, []]; if (G.L.t[y * n + x] === WATER) { wet++; on.push(y * n + x); } } if (!wet) break; } return k < 14 ? [k, on] : [-1, []]; };
 const ends = b => b.k === 'tbridge' && (b.stage || 0) + (b.done >= 1 ? 1 : 0) > 3;
-export const block = G => { const b = G.S.b.find(ends); return new Set(b ? far(G, b)[1] : []); };
+export const barred = G => { const b = G.S.b.find(ends); return new Set(b ? far(G, b)[1] : []); };
 export const extra = (G, b) => { const l = []; if (ends(b)) { const n = far(G, b)[0]; if (n >= 0) l.push(['tbridgex', n]); } if (b.ch && b.done >= 1) l.push(['sickflag', 0]); if (showing(G, b)) l.push(['c_' + b.k, G.S.last.id === 'guy' ? 1 : 0]); return l.length ? l : null; };
 export const ship = G => G.A.boats[G.S.b.some(b => b.k === 'dock' && b.done >= 1) ? 2 : 1];
 // where smoke comes out of a building, how thick and how black it is, and which way it goes

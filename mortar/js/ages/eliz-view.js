@@ -17,7 +17,7 @@ export const sig = (G, b) => (b.k === 'field' ? stage(G, b) : state(G, b)) + (b.
 export const worn = (G, b) => { if (b.k !== 'home') return null; const t = 1 + (b.id * 37 % 11 - 5) * .010, u = 1 + (b.id * 53 % 7 - 3) * .007; return [t, t, t * u]; };
 // the old bridge goes on to the other bank by itself. These are the squares that it crosses, and boats keep out of them
 const far = (G, b) => { const [w, h] = G.size(b.k, b.r), n = G.n, on = []; let k = 0; for (; k < 10; k++) { let wet = 0; for (let i = 0; i < 2; i++) { const [x, y] = b.r === 3 ? [b.x + i, b.y + h + k] : b.r === 1 ? [b.x + i, b.y - 1 - k] : b.r === 2 ? [b.x + w + k, b.y + i] : [b.x - 1 - k, b.y + i]; if (!G.inb(x, y)) return [0, []]; if (G.L.t[y * n + x] === WATER) { wet++; on.push(y * n + x); } } if (!wet) break; } return k < 10 ? [k, on] : [0, []]; };
-export const block = G => { const b = G.S.b.find(b => b.k === 'bridgeh' && (b.stage || 0) + (b.done >= 1 ? 1 : 0) > 0); return new Set(b ? far(G, b)[1] : []); };
+export const barred = G => { const b = G.S.b.find(b => b.k === 'bridgeh' && (b.stage || 0) + (b.done >= 1 ? 1 : 0) > 0); return new Set(b ? far(G, b)[1] : []); };
 export const extra = (G, b) => { const l = []; if (b.k === 'bridgeh' && (b.stage || 0) + (b.done >= 1 ? 1 : 0) > 0) { const n = far(G, b)[0]; if (n) l.push(['bridgex', n]); } if (b.pe && b.done >= 1) l.push(['redcross', (G.S.pest.shut ? 1 : 0) + (b.lv > 2 ? 2 : 0)]); if (showing(G, b)) l.push(['c_' + b.k, G.S.last.id === 'maypole' ? 1 : 0]); return l.length ? l : null; };
 export const ship = G => G.A.boats[1];
 // the old wall: which of its neighbors a square joins, with a tower now and then, and a gate where the road goes through
