@@ -1,9 +1,9 @@
 // The ages. What a page needs to talk about an age is always here: its names, places, costs and texts.
 // The heavy parts (rules, models, screens, jobs, music) are fetched when somebody plays or looks at that age, and the rest follow quietly in the background.
 import { CAVES } from './caves.js'; import { SUMER } from './sumer.js'; import { ROME } from './rome.js'; import { CONST } from './const.js'; import { CORD } from './cord.js'; import { ELIZ } from './eliz.js'; import { MILLS } from './mills.js'; import { VICT } from './vict.js'; import { D20 } from './d20.js'; import { D30 } from './d30.js'; import { D40 } from './d40.js'; import { D50 } from './d50.js'; import { D60 } from './d60.js';
-export const BUILT = { caves: CAVES, sumer: SUMER, rome: ROME, const: CONST, cordoba: CORD, eliz: ELIZ, mills: MILLS, vict: VICT, d20: D20, d30: D30, d40: D40, d50: D50 };
+export const BUILT = { caves: CAVES, sumer: SUMER, rome: ROME, const: CONST, cordoba: CORD, eliz: ELIZ, mills: MILLS, vict: VICT, d20: D20, d30: D30, d40: D40, d50: D50, d60: D60 };
 // an age that is still being made can only be reached with ?dev in the address
-if (location.search.includes('dev')) Object.assign(BUILT, { d60: D60 });
+if (location.search.includes('dev')) Object.assign(BUILT, {});
 const PARTS = {
   caves: () => [import('./caves-art.js')],
   sumer: () => [import('./sumer-art.js'), import('./sumer-view.js'), import('./sumer-ui.js'), import('./sumer-jobs.js'), import('./sumer-music.js'), import('./sumer-game.js')],

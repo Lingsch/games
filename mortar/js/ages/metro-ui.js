@@ -2,6 +2,8 @@
 import { h, ic, btn, meter } from '../ui.js'; import { fmt, clamp } from '../util.js'; import { snd } from '../sound.js';
 export const pl = (n, w, ws) => fmt(n) + ' ' + (Math.round(n) === 1 ? w : ws || w + 's'), line = (i, t, sub, v, bad, f, c) => h((f ? 'button' : 'div') + '.ln', f ? { type: 'button', onclick: f } : null, ic(i, '', c || (bad ? '#b83a2a' : '#8a5a34')), h('span.t', t, sub ? h('small', sub) : null), v === undefined ? null : h('b' + (bad ? '.bad' : ''), v)), row = (n, k, bad, v) => h('div.row', { style: 'margin:7px 0' }, h('span', { style: 'width:104px' }, n), meter(k, bad ? 'a' : ''), h('b.num', v)), sec = t => h('div.sec', t), dim = (...t) => h('p.dim', ...t);
 export const W = G => G.A.w.c, M_ = G => G.A.money.toLowerCase(), GR = '#4fd86a', YE = '#e6d45a', RD = '#f26a50', PA = '#e4dcc6', left = (G, u) => pl(Math.max(1, Math.ceil(u - G.S.t)), 'day'), sgn = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(Math.round(v)), n0 = v => fmt(Math.round(v));
+// so much is wanted and so much there is. Once it is not enough the two numbers are said in words
+export const enough = (u, s) => u > s * 1.004 && Math.round(u) > Math.round(s) ? `${n0(u)} wanted, ${n0(s)} made` : `${n0(u)} of ${n0(s)}`;
 export const tiles = (G, l, c) => l.flatMap(b => G.tiles(b).map(i => [i % G.n, i / G.n | 0, typeof c === 'function' ? c(b) : c]));
 export const tryIt = (H, f, s = 'goal') => () => { const why = f(); if (typeof why === 'string' && why) { snd.play('no'); H.say(/[.!?]$/.test(why) ? why : why + '.', 'bad'); } else snd.play(s); H.draw?.(true); };
 export const hot = (p, l) => h('div.box.hot', p.map(t => t.nodeType ? t : h('p', h('b', t))), h('div.btns', l.filter(Boolean).map(([t, f, c, off]) => btn(t, f, { cls: c || 'soft', off: !!off }))));

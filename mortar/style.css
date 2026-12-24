@@ -17,6 +17,10 @@ h1,h2,h3,p{margin:0}h2{font-size:20px;letter-spacing:-.01em}h3{font-size:16px}.d
 @media (max-width:560px){#chips{order:3}#chips button{padding:0 7px;font-size:14px}#date small{font-size:11px}#speed button{width:37px}}
 #feed{position:absolute;left:var(--sl);top:calc(var(--st) + 50px);max-width:min(330px,72vw);display:flex;flex-direction:column;gap:5px;pointer-events:none!important}@media (max-width:560px){#feed{top:calc(var(--st) + 98px)}}
 #feed div{background:rgba(251,246,234,.94);border-radius:10px;padding:6px 10px;font-size:13.5px;box-shadow:var(--sh);border-left:4px solid var(--line);animation:fin .25s}#feed .good{border-color:var(--good);color:var(--ink)}#feed .bad{border-color:var(--bad);color:var(--ink)}#feed .event{border-color:var(--gold)}#feed .news{border-color:#4f8fa8}@keyframes fin{from{opacity:0;transform:translateX(-12px)}}#feed .out{opacity:0;transition:opacity .5s}
+/* a long story takes four lines. Whoever taps it can read all of it */
+#feed .long{pointer-events:auto;cursor:pointer}#feed .long span:last-child{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+/* while something is being placed, the news takes one line, so that it does not lie on top of the spot */
+#ui:has(#place) #feed div:nth-child(n+2){display:none}#ui:has(#place) #feed div span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* bottom bar */
 #bar{position:absolute;left:50%;transform:translateX(-50%);bottom:var(--sb);display:flex;background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:4px;width:min(520px,calc(100vw - 16px))}#bar button{flex:1;flex-direction:column;gap:1px;background:none;font-size:12px;min-height:52px;padding:0;border-radius:14px;position:relative}#bar button .ic{width:24px;height:24px}#bar button.on{background:var(--acc);color:#fff;box-shadow:none}#bar b{position:absolute;top:2px;right:calc(50% - 24px);background:var(--bad);color:#fff;border-radius:9px;font-size:11px;min-width:18px;height:18px;line-height:18px;padding:0 4px}
 /* sheets */
@@ -71,3 +75,5 @@ img:not([src]){visibility:hidden}
 
 @media (max-width:360px){#place .row:has(>.t){flex-wrap:wrap}#place .row>.t{flex:1 0 100%}}
 #place .row .t b{overflow-wrap:anywhere}
+/* while something is being placed at least half of the screen belongs to the map. What does not fit can be scrolled */
+#place{max-height:50vh;max-height:50dvh}#place>*{flex:none}#place>.notes{flex:0 1 auto;min-height:0;overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}@media (max-height:720px){#place .what{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}}

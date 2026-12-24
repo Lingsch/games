@@ -1,0 +1,4 @@
+// News of a small and of a large event, as they lie on the map. K="event event", C town, CN name
+import { city } from './lib.mjs';
+export default async T => { const { js, shot, wait } = T, e = process.env; await city(T, e.C || 'h9', e.CN || 'Houston'); await js(() => { app.setSpeed(0); app.hud.panel(null); });
+  for (const k of (e.K || 'seven62').split(' ')) { await js(k => app.G.event1(k, Math.floor(app.G.S.t)), k); await wait(500); console.log(k, await js(() => [...document.querySelectorAll('#feed>div')].map(d => d.className + ' ' + Math.round(d.getBoundingClientRect().height)).join(' | ') + ' card ' + !!document.querySelector('.modal'))); await shot('toast_' + k); if (e.TAP) { await js(() => document.querySelector('#feed .long')?.click()); await wait(400); await shot('toast_' + k + '_t'); } await js(() => { for (let m; (m = document.querySelector('.modal'));) m.shut?.() ?? m.remove(); }); } };
