@@ -37,7 +37,7 @@ scripts if they live elsewhere.
   (`lab.py SCRIPT.js OUT.png`; `mkicons.py` draws the item pictures; `measure.mjs` measures the sixteen peoples' bodies).
 - `sheets/`: pictures of all of it.
 
-## `peoples-and-cities/` (Builds 16.41 to 17.4)
+## `peoples-and-cities/` (Builds 16.41 to 18.1)
 | Sources | Build | Pack | In the game |
 |---|---|---|---|
 | `p_dress p_ship p_vale p_build p_fort p_small p_fall` (what dresses the towns, the coast, the houses and the four falls) | `buildp.py`, `buildh.py`, `buildo.py` | `packprops.py` | `art/props/*.bin` |
