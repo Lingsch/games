@@ -7,6 +7,16 @@ window.SITE = {
 
 window.GAMES = [
   {
+    title: "Lie, Cheat and Slap",
+    folder: "liecheatslap",
+    version: "Build 0.9",
+    updated: "December 2026",
+    kind: "Two card roguelites in one",
+    blurb: "You are dead, and the only way past the western horizon is through eight gates of card players. In Slap you play Egyptian Ratscrew: everybody feeds one pile, and the first hand down on a double, a sandwich or a run takes it. In Lie you play Bullshit: cards go down face down, somebody says what they are, and you decide whether to believe it. Meet the bet, get paid, buy jokers that bend the rules, and sit down at the next table.",
+    facts: ["202 jokers, 70 decks", "8 levels of difficulty, 24 trials", "Plays offline"],
+    accent: "#e0674a"
+  },
+  {
     title: "Last Flight Out",
     folder: "lastflight",
     version: "Build 1.0",
