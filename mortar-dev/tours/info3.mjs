@@ -1,0 +1,3 @@
+// how much there is to draw: calls and triangles for the towns in C at three distances
+import { city } from './lib.mjs';
+export default async T => { const { js, wait, shot } = T; for (const c of (process.env.C || 'd27').split(',')) { await city(T, c, 'Testing'); await js(() => { app.setSpeed(0); app.hud.panel(null); }); for (const z of (process.env.Z || "30,16,8").split(",").map(Number)) { await js(z => { app.view.zoom = z; }, z); await wait(900); console.log(c, 'zoom', z, await js(() => { const i = app.view.r.info; return JSON.stringify({ calls: i.render.calls, tris: i.render.triangles, geos: i.memory.geometries, batches: Object.keys(app.view.B).length, walkers: app.town.w.length }); })); if (process.env.N) await shot("i3_" + (process.env.N) + c + z); } } };

@@ -282,7 +282,7 @@ export const VICT = {
     { id: 'goals', t: 'Look at Goals. There is a story to follow, and people will ask you for things.', go: 'goals', b: 'Look', once: 1, when: G => G.S.story.told || G.S.tasks.length, ok: () => false }
   ],
   places: {
-    thames2: { n: 'London', d: 'The biggest city in the world, on a slow brown river with a tide. The wind comes from the west, and so do the people with money.', set: 'thames', gods: 'london', start: 1, norock: 1, wide: 2, leafy: .85, stones: 1, wind: [.72, .69], itm: { 2: 8, 3: 8, 4: 14, 5: 24 }, herds: [], rule: 'Whatever you put into the river in the west comes past the east.', pal: { uHi: .4, uBank: '#8a8562', uSand: '#a89f80', uPath: '#9c958c', uRock: '#8f9490', uWat: '#6d7a6c', uWat2: '#84907e', season: { grass: ['#7aa857', '#8aac5a', '#a09b56', '#e6eaec'], grass2: ['#8bb463', '#9bb766', '#afa862', '#dae0e4'], leaf: ['#ffffff', '#f4ffdc', '#ffb870', '#e4e8ec'] } } }
+    thames2: { n: 'London', d: 'The biggest city in the world, on a slow brown river with a tide. The wind comes from the west, and so do the people with money.', set: 'thames', gods: 'london', start: 1, norock: 1, wide: 2, leafy: .85, stones: 1, wind: [.72, .69], itm: { 2: 8, 3: 8, 4: 14, 5: 24 }, herds: [], rule: 'Whatever you put into the river in the west comes past the east.', pal: { bare: 1, uHi: .4, uBank: '#8a8562', uSand: '#a89f80', uPath: '#9c958c', uRock: '#8f9490', uWat: '#6d7a6c', uWat2: '#84907e', season: { grass: ['#7aa857', '#8aac5a', '#a09b56', '#e6eaec'], grass2: ['#8bb463', '#9bb766', '#afa862', '#dae0e4'], leaf: ['#ffffff', '#ffffff', '#ffffff', '#ffffff'] } } }
   },
   beasts: {}
 };

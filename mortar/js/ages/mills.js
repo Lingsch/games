@@ -269,7 +269,7 @@ export const MILLS = {
     { id: 'goals', t: 'Look at Goals. There is a story to follow, and people will ask you for things.', go: 'goals', b: 'Look', once: 1, when: G => G.S.story.told || G.S.tasks.length, ok: () => false }
   ],
   places: {
-    manchester: { n: 'Manchester', d: 'Three small rivers, a great deal of rain, and hills to the east where the weavers live. Until now this was a small market town.', set: 'pennine', gods: 'town', start: 1, rise: .40, wide: 0, leafy: .8, stones: 1, wind: [.78, .62], norock: 1, itm: { 2: 14, 3: 6, 4: 12, 5: 22, 6: 13 }, nospring: 1, herds: [], rule: 'The wind blows to the east. Whoever lives there breathes what you build.', pal: { uHi: .4, uBank: '#87855f', uSand: '#a8a083', uPath: '#8f8a84', uRock: '#8a8a82', uWat: '#66766c', uWat2: '#7d8c80', season: { grass: ['#7aa556', '#88ac58', '#9c9a54', '#e4e8ea'], grass2: ['#8ab162', '#97b464', '#aca660', '#d8dee2'], leaf: ['#ffffff', '#f4ffdc', '#ffb870', '#e2e6ea'] } } }
+    manchester: { n: 'Manchester', d: 'Three small rivers, a great deal of rain, and hills to the east where the weavers live. Until now this was a small market town.', set: 'pennine', gods: 'town', start: 1, rise: .40, wide: 0, leafy: .8, stones: 1, wind: [.78, .62], norock: 1, itm: { 2: 14, 3: 6, 4: 12, 5: 22, 6: 13 }, nospring: 1, herds: [], rule: 'The wind blows to the east. Whoever lives there breathes what you build.', pal: { bare: 1, uHi: .4, uBank: '#87855f', uSand: '#a8a083', uPath: '#8f8a84', uRock: '#8a8a82', uWat: '#66766c', uWat2: '#7d8c80', season: { grass: ['#7aa556', '#88ac58', '#9c9a54', '#e4e8ea'], grass2: ['#8ab162', '#97b464', '#aca660', '#d8dee2'], leaf: ['#ffffff', '#ffffff', '#ffffff', '#ffffff'] } } }
   },
   beasts: {}
 };

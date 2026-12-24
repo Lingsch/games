@@ -2,6 +2,7 @@
 import { PI, TAU, TR, CR, RD, WH, BR, ST, ST2, TV, MA, WD, WD2, DK, GN, GN2, WA, GO, BL, IR, SA, CLAY, GLS, amph, sack, make, tone, rng, sheep, jar, basket, palm } from './rome-kit.js';
 import { portrait } from './people.js';
 import { DECOR as SD } from './sumer-art.js';
+import { P as KP, lf } from '../kit.js';
 const legs = (b, c, x, y, h, r = .016) => { for (const [i, j] of [[x, y], [x, -y], [-x, y], [-x, -y]]) b.box(i, j, 0, r * 2, r * 2, h, c); };
 const horse = (b, c, m = tone(c, .6)) => { b.ball(0, 0, .22, .072, c, 1, [1.9, .85, 1.05]).tube([[.11, 0, .25], [.18, 0, .37]], [.040, .028], c, 6).ball(.21, 0, .385, .030, c, 1, [1.8, .8, .9]).tube([[.10, 0, .31], [.16, 0, .41]], .014, m, 4).tube([[-.13, 0, .25], [-.19, 0, .11]], [.014, .008], m, 4); legs(b, tone(c, .85), .095, .034, .17); };
 export const BEASTS = {
@@ -27,7 +28,7 @@ export function person(k = 0, prop) {
   });
 }
 // ---- what grows here
-const setOf = (pines, leaves, its, size = 1) => { const all = { ...pines, ...leaves, ...its }; return { geo: Object.fromEntries(Object.entries(all).map(([k, f]) => { let g; return [k, () => g ||= f()]; })), pine: Object.keys(pines), leaf: Object.keys(leaves), item: [null, 'berry', 'flint', 'reeds', 'stone', 'tuft'], size }; };
+const setOf = (pines, leaves, its, size = 1) => { const all = { ...pines, ...leaves, ...its }; return { geo: Object.fromEntries(Object.entries(all).map(([k, f]) => { let g, h; return [k, () => KP.low ? h ||= f() : g ||= f()]; })), pine: Object.keys(pines), leaf: Object.keys(leaves), item: [null, 'berry', 'flint', 'reeds', 'stone', 'tuft'], size }; };
 const scrub = (c = '#a8a25e', f) => make(b => { for (let i = 0; i < 7; i++) { const a = i * .9; b.tube([[0, 0, 0], [.10 * Math.cos(a), .10 * Math.sin(a), .13 + .02 * (i % 3)]], [.012, .003], i % 2 ? c : tone(c, .86), 4); if (f && i % 2) b.ball(.10 * Math.cos(a), .10 * Math.sin(a), .15 + .02 * (i % 3), .020, f, 1); } }), reedsOf = (c = '#8fa05c') => make(b => { const q = rng(4); for (let i = 0; i < 12; i++) { const x = q.r(-.28, .28), y = q.r(-.28, .28), h = q.r(.24, .42); b.tube([[x, y, 0], [x + q.r(-.03, .03), y + q.r(-.03, .03), h]], [.011, .006], i % 3 ? c : tone(c, .85), 4); if (i % 2) b.ball(x, y, h, .022, '#a5845c', 1, [.8, .8, 2.2]); } }), rocks = c => make(b => { b.ball(-.05, 0, .05, .13, c, 1, [1.2, 1, .75], 3, .3); b.ball(.11, .06, .03, .08, tone(c, .92), 1, [1.2, 1, .7], 5, .3); });
 // a stone pine: a bare trunk and a flat green umbrella
 const stonepine = (s, k) => make(b => { b.tube([[0, 0, 0], [.03 * k, .01, .30 * s], [.01, 0, .62 * s]], [.045, .034, .026], '#8a6448', 6); b.tube([[.02, 0, .46 * s], [.14, .08, .64 * s]], [.022, .014], '#8a6448', 4).tube([[.02, 0, .48 * s], [-.12, -.08, .64 * s]], [.022, .014], '#8a6448', 4); b.ball(0, 0, .72 * s, .30 * s, '#5f8148', 1, [1.15, 1.1, .42], 3 + k, .22); b.ball(.10, .07, .77 * s, .20 * s, '#6d9152', 1, [1.1, 1, .42], 5 + k, .22); });

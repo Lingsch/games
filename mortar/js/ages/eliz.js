@@ -263,7 +263,7 @@ export const ELIZ = {
     { id: 'goals', t: 'Look at Goals. There is a story to follow, and people will ask you for things.', go: 'goals', b: 'Look', once: 1, when: G => G.S.story.told || G.S.tasks.length, ok: () => false }
   ],
   places: {
-    london: { n: 'London', d: 'An old wall, a brown river, and one bridge. The Queen lives up the river, the ships lie down the river, and everything else is in between.', set: 'thames', gods: 'parish', start: 1, norock: 1, wide: 3, leafy: .85, stones: 1, ring: 12, itm: { 2: 14, 3: 10, 4: 14, 5: 26 }, herds: [], rule: 'The aldermen rule inside the wall. Outside it you can do what you like.', pal: { uHi: .4, uBank: '#8f8a62', uSand: '#b9b088', uPath: '#b0a898', uRock: '#8f9490', uWat: '#6f8480', uWat2: '#8a9a92', season: { grass: ['#7fae57', '#8fb05a', '#a5a154', '#e8edf0'], grass2: ['#90ba63', '#a0bb66', '#b5ad60', '#dde4e8'], leaf: ['#ffffff', '#f4ffdc', '#ffb870', '#e6ecee'] } } }
+    london: { n: 'London', d: 'An old wall, a brown river, and one bridge. The Queen lives up the river, the ships lie down the river, and everything else is in between.', set: 'thames', gods: 'parish', start: 1, norock: 1, wide: 3, leafy: .85, stones: 1, ring: 12, itm: { 2: 14, 3: 10, 4: 14, 5: 26 }, herds: [], rule: 'The aldermen rule inside the wall. Outside it you can do what you like.', pal: { bare: 1, uHi: .4, uBank: '#8f8a62', uSand: '#b9b088', uPath: '#b0a898', uRock: '#8f9490', uWat: '#6f8480', uWat2: '#8a9a92', season: { grass: ['#7fae57', '#8fb05a', '#a5a154', '#e8edf0'], grass2: ['#90ba63', '#a0bb66', '#b5ad60', '#dde4e8'], leaf: ['#ffffff', '#ffffff', '#ffffff', '#ffffff'] } } }
   },
   beasts: {}
 };

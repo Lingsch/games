@@ -1,5 +1,5 @@
 // Elizabethan London's own shapes: steep gables, black oak in white plaster, floors that stick out over the street, brick chimneys and windows of many small panes.
-import { make, tone } from '../kit.js';
+import { make, tone, lf } from '../kit.js';
 import { rng } from '../util.js';
 import { cs, tiled as tiledR, lean as leanR, sack, logs, slabs, pegs, crane, scaff, sheep, basket, post, awn } from './rome-kit.js';
 import { on, behind } from './cord-kit.js';
@@ -40,7 +40,7 @@ const flag = (b, x, y, z, h, c = W, o = {}) => { b.cyl(x, y, z, .009, h, WD, .00
 // a painted board that hangs over the street
 const sign = (b, x, y, z, c = RD, k = GO, i = 0) => { b.tube([[x, y, z + .10], [x + .13, y, z + .10]], .007, IR, 4); b.box(x + .085, y, z, .085, .012, .085, c); for (const s of [-1, 1]) { if (i % 4 === 0) b.ball(x + .085, y + s * .008, z + .043, .026, k, 1, [1, .25, 1]); else if (i % 4 === 1) b.box(x + .085, y + s * .008, z + .018, .040, .004, .050, k); else if (i % 4 === 2) b.face([[x + .055, y + s * .009, z + .015], [x + .115, y + s * .009, z + .015], [x + .085, y + s * .009, z + .072]], k, [x + .085, y - s, z + .04]); else { b.box(x + .085, y + s * .008, z + .035, .056, .004, .014, k); b.box(x + .085, y + s * .008, z + .014, .014, .004, .056, k); } } };
 // trees and gardens of a wet green country
-const oak = (b, x, y, z = 0, s = 1, c = DG, k = 0) => b.at(x, y, z, k * 1.3, s, () => { b.tube([[0, 0, 0], [.015, .01, .20]], [.050, .036], '#5f4a38', 6); for (const [i, j, h, r] of [[0, 0, .40, .20], [.14, .05, .32, .14], [-.13, -.06, .33, .15], [.02, .13, .33, .13], [.03, -.13, .30, .12]]) b.ball(i, j, h, r, i > .1 || j > .1 ? tone(c, 1.12) : c, 1, [1.05, 1.05, .82], 4 + k, .24); });
+const oak = (b, x, y, z = 0, s = 1, c = DG, k = 0) => b.at(x, y, z, k * 1.3, s, () => { b.tube([[0, 0, 0], [.015, .01, .20]], [.050, .036], '#5f4a38', 6); for (const [i, j, h, r] of [[0, 0, .40, .20], [.14, .05, .32, .14], [-.13, -.06, .33, .15], [.02, .13, .33, .13], [.03, -.13, .30, .12]]) b.ball(i, j, h, r, i > .1 || j > .1 ? tone(c, 1.12) : c, 1, [1.05, 1.05, .82], 4 + k, .24, lf(i > .1 || j > .1 ? tone(c, 1.12) : c)); });
 const apple = (b, x, y, z = 0, s = 1, f = '#c9402f', c = GN2, k = 0) => b.at(x, y, z, k * 1.1, s, () => { b.tube([[0, 0, 0], [.012, .006, .14]], [.028, .022], '#6f5742', 5); b.ball(0, 0, .25, .135, c, 1, [1.08, 1.08, .84], 5 + k, .2); if (f) for (let i = 0; i < 9; i++) { const a = i * 2.4 + k, h = .19 + (i * 5 % 7) * .022, r = .132 * Math.sqrt(Math.max(.25, 1 - ((h - .25) / .14) ** 2)); b.ball(r * Math.cos(a), r * Math.sin(a), h, .020, f, 0); } });
 const yew = (b, x, y, z = 0, s = 1) => b.at(x, y, z, 0, s, () => { b.cyl(0, 0, 0, .026, .08, WD, .022, 5); b.lathe(0, 0, .06, [[.05, 0], [.115, .10], [.105, .24], [.06, .36], [.004, .43]], '#3f5f3a', 8); });
 const topi = (b, x, y, z = 0, s = 1, k = 0) => b.at(x, y, z, 0, s, () => { b.cyl(0, 0, 0, .012, .06, WD, .012, 5); if (k % 2) { b.ball(0, 0, .11, .055, HG, 1).ball(0, 0, .20, .040, HG, 1).ball(0, 0, .265, .026, HG, 1); } else b.lathe(0, 0, .045, [[.060, 0], [.052, .06], [.004, .20]], HG, 7); });

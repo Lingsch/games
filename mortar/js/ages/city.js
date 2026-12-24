@@ -18,7 +18,7 @@ export class City extends Metro {
     const pr = C.p * this.mk() * this.cargoK(c) * Math.max(.5, 1 - (this.mod.trade || 0) * .5), q = C.q * (D.imp || 1) * k / D.wk * this.slow(b, D) * (1 + (this.mod.trade || 0) * .5); if (S.m < q * pr + 4) { b.why = 'There is no money to pay for the freight'; return; } S.m -= q * pr; this.gain(c, q); b.note = this.slow(b, D) < 1 ? this.W.late || 'It is slow in this weather.' : `Bringing in ${this.A.goods[c].n.toLowerCase()}.`; S.wharfd = (S.wharfd || 0) + q * pr;
   }
   // ---- offices: the better the address, and the more there is to buy and sell in this city, the more they earn
-  boom() { return 1 + Math.min(.8, this.S.b.filter(b => this.def(b).trade && b.w && b.done >= 1).length * .07); } bad() { return 1; }
+  boom() { if (this._bT !== this.S.t) { this._bT = this.S.t; let n = 0; for (const b of this.S.b) if (b.w && b.done >= 1 && this.def(b).trade) n++; this._bV = 1 + Math.min(.8, n * .07); } return this._bV; } bad() { return 1; }
   office(b, D, k, d) { const S = this.S, p = (D.rent || .62) * k * this.boom() * (.72 + .55 * clamp(this.valAt(b), 0, 1.3)) * (1 + (this.mod.office || 0)) * this.bad() * (1 - .20 * clamp(b.jm || 0)); S.m += p * this.rate(D.grp) * 5 * this.T.office * this.yield1(); b.earn = lerp(b.earn || 0, p / d, .05); this.of = (this.of || 0) + p; }
   // ---- borrowing
   maxLoan() { return this.built('bank').length ? Math.round((900 + this.S.pop * 2.6) / 100) * 100 : 0; } interest() { return Math.max(1, Math.round(this.S.loan * .013)); }
@@ -38,7 +38,9 @@ export class City extends Metro {
     for (let i = 0; i < z; i++) if (J[i]) J[i] /= this.laneCap(i); const lost = hs.map(() => 0); for (const [P, D, q, w] of trees) { const T = new Float32Array(z); for (const i of q) if (P[i] >= 0) T[i] = T[P[i]] + clamp(J[i] - .55, 0, 1.6); hs.forEach((b, i) => { if (b.sq >= 0 && P[b.sq] !== -2) lost[i] += w * T[b.sq] / Math.max(5, D[b.sq]); }); }
     let s = 0, o = 0; hs.forEach((b, i) => { b.jm = clamp(lost[i] * 1.5); s += b.jm * at[i]; o += at[i]; }); this.jamAvg = o ? s / o : 0; this.cars = cars; let m = 0; for (let i = 0; i < z; i++) m = Math.max(m, J[i]); this.jamMax = m; for (const b of S.b) if (!this.def(b).home) { const [x, y] = this.mid(b), q = this.nearPath(x, y); b.jm = q < 0 ? 0 : clamp((J[q] - .7) * .8); }
   }
-  reach() { super.reach(); for (const b of this.homes()) { const [x, y] = this.mid(b); b.yd = this.S.b.some(q => this.def(q).move && q.w && q.done >= 1 && Math.hypot(this.mid(q)[0] - x, this.mid(q)[1] - y) <= this.radius(q) + .4) ? 1 : 0; } }
+  // a city that has just been opened has full streets at once, and not only when the next day begins
+  refresh() { super.refresh(); if (this.jamT < 0 && this.cls) this.traffic(); }
+  reach() { super.reach(); const Y = this.S.b.filter(q => this.def(q).move && q.w && q.done >= 1).map(q => [...this.mid(q), this.radius(q) + .4]); for (const b of this.homes()) { const [x, y] = this.mid(b); b.yd = Y.some(q => Math.hypot(q[0] - x, q[1] - y) <= q[2]) ? 1 : 0; } }
   valMore(V) { const n = this.n; for (let i = 0; i < n * n; i++) if (this.jam[i] > .5) { const x = i % n, y = i / n | 0, q = .05 * Math.min(1.6, this.jam[i]); for (const [a, b] of N4) if (this.inb(x + a, y + b)) V[(y + b) * n + x + a] -= q; } const near = (F, k) => { for (let i = 0; i < n * n; i++) if (F[i]) { const x = i % n, y = i / n | 0; for (const [a, b] of N4) if (this.inb(x + a, y + b)) V[(y + b) * n + x + a] -= k; } }; if (this.rl) near(this.rl, .035); if (this.nets.el) near(this.nets.el, .030); this.valMore2?.(V); }
   eff(b, d) { let e = super.eff(b, d); if (this.power < 1 && d.el) { e *= .45 + .55 * this.power; if (this.power < .85) b.why ||= this.W.dark; } return e * (d.truck ? 1 - .22 * clamp(b.jm || 0) : 1); }
   // ---- through the day: what comes in by itself, what is burned, and what the trains and streetcars take in

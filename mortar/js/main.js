@@ -136,7 +136,7 @@ class App {
   }
   play(k) { this.hud.panel(null); this.select(null); snd.music(k !== 'drum'); this.job = runJob(this, k, () => { this.job = null; this.last = 0; snd.music(true); this.save(); }); }
 }
-const yearOf = G => G.A.yearName ? G.yearName(G.year) : 'year ' + (G.year + 1);
+const yearOf = G => G.A.yearName ? G.yearName(G.cal()) : 'year ' + (G.year + 1);
 // a grown camp for the title, laid out by hand
 function demoCamp() {
   const A = BUILT.caves, G = Game.fresh(A, { seed: 'green river', map: { size: 1 }, place: 'valley', sl: allAt(1), name: 'demo' }), S = G.S, c = G.L.start, B = (k, x, y, r = 3, o = {}) => { const [w, q] = G.size(k, r); for (let i = 0; i < w; i++) for (let j = 0; j < q; j++) if (!G.inb(c.x + x + i, c.y + y + j) || G.L.t[(c.y + y + j) * G.n + c.x + x + i] !== 0 || G.occ[(c.y + y + j) * G.n + c.x + x + i]) return; const b = G.raw(k, c.x + x, c.y + y, r); Object.assign(b, { done: 1 }, o); };
