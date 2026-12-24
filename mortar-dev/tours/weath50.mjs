@@ -1,0 +1,6 @@
+// The river with three days of rain in it, and a hot wind from the desert
+import { city } from './lib.mjs';
+export default async T => { const { js, shot, wait } = T; await city(T, 'a24x', 'Los Angeles'); const run = (s, k = 1) => js((s, k) => { const v = app.view, r = v.r, R = r.render; r.render = () => {}; for (let i = 0; i < s * 20; i++) { app.town.step(.05, k, 0); v.draw(.05, .12); } r.render = R; }, s, k), at = (x, y, z) => js((x, y, z) => { app.view.zoom = z; app.view.tx = x; app.view.ty = y; app.light(1, true); }, x, y, z);
+  await js(() => { app.setSpeed(0); app.hud.panel(null); app.G.R = Object.assign(() => .02, app.G.R); app.G.flood50(.9); }); await at(50, 47, 8); await run(4); await wait(400); await shot('we_flood'); await at(44, 40, 14); await run(2); await wait(300); await shot('we_flood2');
+  await js(() => { const G = app.G, S = G.S; S.wetU = 0; for (const b of S.b) b.mud = 0; S.santa = { u: S.t + 5 }; S.santaT = S.t; S.vis = { k: 'dust', u: S.t + 5 }; G.on('santa50', 1); const l = G.homes().filter(b => G.up(b) > 1).slice(0, 5); for (const b of l) { b.burn = 1; G.on('burn', b); } window.H = l[0]; }); const h = await js(() => H ? [H.x, H.y] : [78, 35]); await at(h[0], h[1], 9); await run(4); await wait(400); await shot('we_wind');
+};

@@ -13,7 +13,7 @@ export const showing = (G, b) => { const k = where(G); return !!k && b.done >= 1
 const soot = b => Math.round(clamp(b.so || 0) * 5), CR = new Set(['parkp', 'beach', 'palace', 'ballr']), sold = (G, b) => b.row && b.done >= 1 && b.lv === 1 && (b.occ || 0) < 3;
 export const sig = (G, b) => state(G, b) + 's' + soot(b) + (b.mud > G.S.t ? 'm' : '') + (b.sh ? 'f' : '') + (sold(G, b) ? 'v' : '') + (b.k === 'letters' ? G.S.name : '') + (showing(G, b) ? 'h' + G.S.last.id : '');
 export const worn = (G, b) => { const s = soot(b) / 5, h = b.k === 'home', t = (h ? 1 + (b.id * 37 % 11 - 5) * .009 : 1) * (1 - .20 * s), u = h ? 1 + (b.id * 53 % 7 - 3) * .007 : 1; return [t, t * (1 - .01 * s), t * u * (1 - .07 * s)]; };
-export const extra = (G, b) => { const l = [], d = G.def(b), [w, h] = [d.w || 1, d.h || 1]; if (b.mud > G.S.t) l.push(['mud5', (w - 1) * 10 + h]); if (b.k === 'letters' && b.done >= 1) l.push(['name5', 0, 0, G.S.name]); if (b.sh && b.done >= 1) l.push(['crew5', 0]); if (sold(G, b)) l.push(['sold5', 0]); if (grows(b)) l.push(['crane20', 0, 1.62]); if (showing(G, b) && CR.has(b.k)) l.push(['c_' + b.k, 0]); return l.length ? l : null; };
+export const extra = (G, b) => { const l = [], d = G.def(b), [w, h] = [d.w || 1, d.h || 1]; if (b.mud > G.S.t) l.push(['mud5', (w - 1) * 10 + h]); if (b.k === 'letters' && b.done >= 1) l.push(['name5', 0, 0, G.S.name]); if (b.sh && b.done >= 1) l.push(['crew5', 0]); if (sold(G, b)) l.push(['sold5', 0]); if (grows(b)) l.push(['crane20', 0, 2.03]); if (showing(G, b) && CR.has(b.k)) l.push(['c_' + b.k, 0]); return l.length ? l : null; };
 export const ship = G => G.S.b.some(b => b.k === 'pier' && b.done >= 1) ? G.A.boats[1] : null;
 export const barred = G => G.rset5 ||= new Set(G.L.river || []);
 export const under = () => false;
@@ -84,7 +84,13 @@ function sky(T, dt, sp, night) {
     if (k === 'studio' && b.sh && Math.random() < .10) { const [X, Y] = P(1.45, .30); v.puff({ x: X, y: Y, z: z + .5, vz: 0, s: .34, gs: .1, l: .25, c: [1, .97, .85], a: .7, g: 1 }); }
   }
 }
+// since October 1957 a small light crosses the sky, and everybody who stands in a garden looks up
+const SPUT = at(1957, 10, 5);
+function dot(T, dt, sp, night) {
+  const G = T.G, v = T.v, M = T.teams, C = M.get('sput') || { own: 1, l: [], w: 14, u: 0 }; M.set('sput', C); if (!C.id) { C.w -= dt * sp; const now = T.sput; if (!now && (C.w > 0 || G.dates() < SPUT || night < .5)) return; T.sput = 0; C.u = 0; C.a = -.35 + Math.random() * .7 + (Math.random() < .5 ? PI : 0); C.k = (Math.random() - .5) * .7; C.B = T.beast('sput5'); C.id = C.B.add(0, 0, -20, 0, .001); }
+  C.u += dt / 9; const q = v.hw * 2.3 * (C.u * 2 - 1), k = v.hw * C.k, c = Math.cos(C.a), s = Math.sin(C.a); if (C.u > 1) { C.B.del(C.id); C.id = 0; C.w = 34 + Math.random() * 30; return; } C.B.set(C.id, v.tx + q * c - k * s, v.ty + q * s + k * c, 7, C.a, v.hw * (.33 + .05 * Math.sin(C.u * 90)));
+}
 export const life = (T, dt, sp, night = 0) => {
   const G = T.G, S = G.S, wet = S.wetU > S.t, bus = S.b.some(b => b.k === 'busg' && b.done >= 1 && b.w), red = S.red !== 1 && S.b.some(b => b.k === 'redb' && b.done >= 1 && b.w); if (T.wet5 !== wet) { const first = T.wet5 === undefined; T.wet5 = wet; if (!first || wet) for (const i of G.L.river || []) T.tile(i); } if (T.st5 !== S.works.stack) { const first = T.st5 === undefined; T.st5 = S.works.stack; if (!first) for (const i of S.fwy) T.tile(i); }
-  traffic(T, dt, sp, { cars: CARS, work: WORK, barn: bus ? 'busg' : 'redb', bus: q => red && (!bus || q % 2) ? 'red5' : 'bus5' + (q >> 1) % 2, fire: 'fire5', w: .20, few: S.alert > 1 || S.noCar > S.t ? .5 : 1 }); trains(T, dt, sp); rapid(T, dt, sp); flights(T, dt, sp); eye(T, dt, sp); surf(T, dt, sp); lights(T, dt, sp, night); sky(T, dt, sp, night);
+  traffic(T, dt, sp, { cars: CARS, work: WORK, barn: bus ? 'busg' : 'redb', bus: q => red && (!bus || q % 2) ? 'red5' : 'bus5' + (q >> 1) % 2, fire: 'fire5', w: .20, few: S.alert > 1 || S.noCar > S.t ? .5 : 1 }); trains(T, dt, sp); rapid(T, dt, sp); flights(T, dt, sp); eye(T, dt, sp); surf(T, dt, sp); lights(T, dt, sp, night); sky(T, dt, sp, night); dot(T, dt, sp, night);
 };

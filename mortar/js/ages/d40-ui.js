@@ -126,7 +126,7 @@ export const UI = {
   },
   // where a new one would do most good
   good(G, t) {
-    const k = t.k, d = G.A.b[k], s = d?.span && G.siteOf(k); if (s) { t.r = s[2]; return [s[0], s[1]]; } const c = G.L.start, far = (x, y) => Math.hypot(x - c.x, y - c.y);
+    const k = t.k, d = G.A.b[k] || {}, s = d.span && G.siteOf(k); if (s) { t.r = s[2]; return [s[0], s[1]]; } const c = G.L.start, far = (x, y) => Math.hypot(x - c.x, y - c.y);
     if (d.shelter && !d.stages) { G.shelters(); return best(G, k, t.r ?? 3, (x, y) => within(G, x, y, d.r, b => (b.nd || 0) > .5 && !b.an).reduce((n, b) => n + b.nd, 0) - far(x, y) * .1); } if (k === 'search') return best(G, k, 3, (x, y) => (G.S.b.some(b => b.k === 'gunb' && Math.hypot(G.mid(b)[0] - x, G.mid(b)[1] - y) < 5) ? 6 : 0) - far(x, y) * .1); if (k === 'ball') return best(G, k, 3, (x, y) => G.S.b.reduce((n, b) => n + ((G.def(b).aim || 0) > .8 && Math.hypot(G.mid(b)[0] - x, G.mid(b)[1] - y) < 7 ? 1 : 0), 0) * 2 - far(x, y) * .1); if (k === 'decoyf') return best(G, k, 3, (x, y) => far(x, y) - within(G, x, y, 5).length * 3, 40);
     if (k === 'ward' || k === 'resc') return best(G, k, t.r ?? 3, (x, y) => within(G, x, y, d.r).length - G.S.b.filter(b => b.k === k && Math.hypot(G.mid(b)[0] - x, G.mid(b)[1] - y) < d.r * 1.5).length * 9 - far(x, y) * .1); if (k === 'gunb') return best(G, k, 3, (x, y) => -Math.abs(far(x, y) - 13)); return goodSpot(G, t);
   },

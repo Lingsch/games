@@ -1,0 +1,4 @@
+// node same50.mjs save|check : plays two Los Angeles cities, and compares every number, to prove that moving the rules of the car cities into their own class changed nothing
+import { play } from './bot-d50.mjs'; import { readFileSync, writeFileSync } from 'fs'; import { hash } from '../mortar/js/util.js'; const F = new URL('./tmp/same50.json', import.meta.url), out = {};
+for (const [s, l, y] of [['a', 0, 12], ['b', 2, 16], ['q', 4, 9]]) { const r = play(s, l, y), d = r.G.dump(); out[[s, l, y].join()] = [hash(d), Math.round(r.G.pop), Math.round(r.G.m ?? r.G.S.m), d.length]; }
+if (process.argv[2] === 'save') { writeFileSync(F, JSON.stringify(out)); console.log(out); } else { const o = JSON.parse(readFileSync(F)); let bad = 0; for (const k in o) if (JSON.stringify(o[k]) !== JSON.stringify(out[k])) { bad++; console.log('DIFFERENT', k, o[k], out[k]); } console.log(bad ? bad + ' cities changed' : 'all ' + Object.keys(o).length + ' cities identical'); }
