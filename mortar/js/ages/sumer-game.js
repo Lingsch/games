@@ -1,6 +1,6 @@
 // Sumer's own rules, on top of the shared ones in sim.js: canals and silt, floods, fields and salt, debts on clay tablets,
 // mudbrick that wears away, a city that rises on its ruins, and the favour of the gods.
-import { Game } from '../sim.js'; import { WATER, GRASS } from '../land.js'; import { clamp, lerp } from '../util.js'; import { SUMER, GODS, CROPS } from './sumer.js';
+import { Game } from '../sim.js'; import { WATER, GRASS } from '../land.js'; import { clamp, lerp, tried } from '../util.js'; import { SUMER, GODS, CROPS } from './sumer.js';
 const N4 = [[1, 0], [-1, 0], [0, 1], [0, -1]], MAXUP = 6;
 export class SumerGame extends Game {
   setup() {
@@ -118,7 +118,7 @@ export class SumerGame extends Game {
   // ---- fire: reed goes up, brick does not
   ignite(b) { if (b.lv > 0 && this.R() < .7) return; super.ignite(b); }
   jobFree(k) { return super.jobFree(k); }
-  jobDone(k, score) { const S = this.S, out = {}, q = clamp(score), y = 1 + this.year * .06; S.jobs[k] = this.seasonNo; if (k === 'plough') { const F = S.b.filter(b => b.k === 'field'); for (const b of F) if (this.season === 2 && b.rest !== this.fy) b.sow = Math.min(1, (b.sow || 0) + .5 * q); this.buff('ploughed', { crop: .10 * q }, 24, 'You drove the oxen'); S.gm.farm = Math.min(100, S.gm.farm + 7 * q); out.barley = Math.round((20 + 50 * q) * y); } if (k === 'tablet') { this.addIdeas(4 + 14 * q); S.gm.priest = Math.min(100, S.gm.priest + 5 * q); if (this.avail('tablets')) out.tablets = Math.round(2 + 6 * q); } if (k === 'game') { this.buff('game', { mood: 2 + 5 * q }, 6, q > .6 ? 'You won at the game' : 'You played the game'); S.gm.merch = Math.min(100, S.gm.merch + 6 * q); } if (k === 'seal') { this.count('sealcut'); this.buff('sealcut', { trade: .08 }, 24, 'A new seal'); S.gm.merch = Math.min(100, S.gm.merch + 6); } for (const g in out) this.gain(g, out[g]); const m = Math.round((8 + 34 * q) * y); S.m += m; out.$ = m; return out; }
+  jobDone(k, score) { const S = this.S, out = {}, q = clamp(score), y = 1 + this.year * .06; S.jobs[k] = this.seasonNo; if (k === 'plough') { const F = S.b.filter(b => b.k === 'field'); for (const b of F) if (this.season === 2 && b.rest !== this.fy) b.sow = Math.min(1, (b.sow || 0) + .5 * q); this.buff('ploughed', { crop: .10 * q }, 24, 'You drove the oxen'); S.gm.farm = Math.min(100, S.gm.farm + 7 * q); out.barley = Math.round((20 * tried(q) + 50 * q) * y); } if (k === 'tablet') { this.addIdeas(4 + 14 * q); S.gm.priest = Math.min(100, S.gm.priest + 5 * q); if (this.avail('tablets')) out.tablets = Math.round(2 * tried(q) + 6 * q); } if (k === 'game') { this.buff('game', { mood: 2 + 5 * q }, 6, q > .6 ? 'You won at the game' : 'You played the game'); S.gm.merch = Math.min(100, S.gm.merch + 6 * q); } if (k === 'seal') { this.count('sealcut'); this.buff('sealcut', { trade: .08 }, 24, 'A new seal'); S.gm.merch = Math.min(100, S.gm.merch + 6); } for (const g in out) this.gain(g, out[g]); const m = Math.round((8 * tried(q) + 34 * q) * y); S.m += m; out.$ = m; return out; }
 }
 SUMER.Game = SumerGame; SUMER.purse = G => 32 + G.pop * .13;
 // the first canal is already there when you arrive: from the river out into empty land, with room for fields on both sides

@@ -12,10 +12,12 @@ export class City extends Metro {
   setPath(x, y, on) { const i = y * this.n + x; if (!on && this.nets.ave?.[i]) { this.nets.ave[i] = 0; this.S[this.A.nets.ave] = this.S[this.A.nets.ave].filter(j => j !== i); } const r = super.setPath(x, y, on); if (r) this.jamT = -9; return r; }
   // ---- freight. A yard or a wharf brings in one thing, and you choose which
   slow() { return 1; } cargoK() { return 1; }
-  stockTo(g) { return g === this.A.fuel ? Math.max(300, (this.burn1 || 0) * 30 + 240) : this.A.goods[g].food ? Math.max(500, this.S.pop * 26) : this.limit(g); }
+  stockTo(g) { return g === this.A.fuel ? Math.max(300, (this.burn1 || 0) * 30 + 240) : this.A.goods[g].food ? Math.max(500, this.S.pop * 26) : Math.min(this.limit(g), 110 + this.S.pop * .7); }
+  // fuel and food are bought as long as there is any money. Everything else has to wait until there is more of it, so that something is left for building
+  purse1(c) { return c === this.A.fuel || this.A.goods[c].food ? 4 : 30 + this.S.pop * .10; }
   ship(b, D, k) {
     const S = this.S, c = b.cg || D.cargo[0], C = this.A.cargo[c]; if (D.side === 'rail' && !b.on) { b.why = this.W.noT; return; } if ((S.g[c] || 0) >= this.stockTo(c) || (S.g[c] || 0) >= this.cap(c) * .96) { b.why = 'Enough in store for now'; return; }
-    const pr = C.p * this.mk() * this.cargoK(c) * Math.max(.5, 1 - (this.mod.trade || 0) * .5), q = C.q * (D.imp || 1) * k / D.wk * this.slow(b, D) * (1 + (this.mod.trade || 0) * .5); if (S.m < q * pr + 4) { b.why = 'There is no money to pay for the freight'; return; } S.m -= q * pr; this.gain(c, q); b.note = this.slow(b, D) < 1 ? this.W.late || 'It is slow in this weather.' : `Bringing in ${this.A.goods[c].n.toLowerCase()}.`; S.wharfd = (S.wharfd || 0) + q * pr;
+    const pr = C.p * this.mk() * this.cargoK(c) * Math.max(.5, 1 - (this.mod.trade || 0) * .5), q = C.q * (D.imp || 1) * k / D.wk * this.slow(b, D) * (1 + (this.mod.trade || 0) * .5); if (S.m < q * pr + this.purse1(c)) { b.why = S.m < q * pr + 4 ? 'There is no money to pay for the freight' : 'It waits until there is more money'; return; } S.m -= q * pr; this.gain(c, q); b.note = this.slow(b, D) < 1 ? this.W.late || 'It is slow in this weather.' : `Bringing in ${this.A.goods[c].n.toLowerCase()}.`; S.wharfd = (S.wharfd || 0) + q * pr;
   }
   // ---- offices: the better the address, and the more there is to buy and sell in this city, the more they earn
   boom() { if (this._bT !== this.S.t) { this._bT = this.S.t; let n = 0; for (const b of this.S.b) if (b.w && b.done >= 1 && this.def(b).trade) n++; this._bV = 1 + Math.min(.8, n * .07); } return this._bV; } bad() { return 1; }

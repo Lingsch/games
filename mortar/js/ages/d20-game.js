@@ -1,6 +1,6 @@
 // The 1920s' own rules, on top of city.js: whiskey and what the city does about it, three gangs and the streets they own, towers that grow floor by floor,
 // shares in the companies of the city, bands that people get tired of, and the line that says who may live where.
-import { WATER } from '../land.js'; import { clamp, lerp } from '../util.js'; import { City, N4 } from './city.js'; import { D20, CREEDS, RUNS, WET, GANGS, FIRMS, BANDS, DOOR, PRICE, LINE, FLOORS } from './d20.js';
+import { WATER } from '../land.js'; import { clamp, lerp, tried } from '../util.js'; import { City, N4 } from './city.js'; import { D20, CREEDS, RUNS, WET, GANGS, FIRMS, BANDS, DOOR, PRICE, LINE, FLOORS } from './d20.js';
 const WANT = ['beer', 'hooch', 'clothes', 'milk', 'meat', 'bread', 'candy', 'radios', 'books'], YR = 96;
 D20.creeds = CREEDS; D20.nets = { rail: 'rail', el: 'ele', ave: 'avn' };
 export const TUNE = D20.tune = { pull: [1.95, 1.40, .95, .45, .24], strain: [7.5, 9.5, 11.5, 14.5, 19], tax: [-.30, -.18, -.06, .04, .30], stop: [2800, 1400], big: 2300, good: .50, fine: .82, office: .46, cap: 15, heat: .066, firm: 15, hall: .062 };
@@ -115,7 +115,7 @@ export class D20Game extends City {
   lawSlots() { return 1 + Math.min(5, Math.floor(this.S.pop / 520)); }
   jobDone(k, score) {
     const S = this.S, out = {}, q = clamp(score), y = 1 + this.dates() * .16; S.jobs[k] = this.turnNo; this.count('jobs'); if (k === 'rivet') { this.buff('rivet', { build: .10 + .25 * q }, 16, 'A gang that never drops one'); S.gm.yards = Math.min(100, S.gm.yards + 2 + 5 * q); } if (k === 'books') { S.bookJ = .10 + .28 * q; S.gm.reform = Math.min(100, S.gm.reform + 2 + 6 * q); for (const g of S.gangs || []) g.p = Math.max(5, g.p - 5 * q); this.addIdeas(3 + 6 * q); } if (k === 'horn') { this.buff('horn', { fame: .06 + .16 * q, mood: 1 + 2 * q }, 16, 'You sat in with the band'); S.gm.belt = Math.min(100, S.gm.belt + 2 + 5 * q); } if (k === 'dial') { this.buff('dial', { mood: 1 + 3 * q }, 12, 'A clear night on the radio'); this.addIdeas(4 + 9 * q); }
-    const m = Math.round((26 + 88 * q) * y); S.m += m; out.$ = m; return out;
+    const m = Math.round((26 * tried(q) + 88 * q) * y); S.m += m; out.$ = m; return out;
   }
 }
 D20.Game = D20Game; D20.purse = G => 38 + G.pop * .046; D20.walk = 9;

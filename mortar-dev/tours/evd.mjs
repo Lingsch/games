@@ -1,0 +1,3 @@
+// the cards of large dated events: C town, K events, N name
+import { city } from './lib.mjs';
+export default async T => { const { js, shot, wait } = T, e = process.env; await city(T, e.C || 'd14', 'Town'); await js(() => { app.setSpeed(0); app.hud.panel(null); app.G.S.nohint = 1; app.cfg.notes = true; }); for (const k of e.K.split(',')) { console.log(k, await js(k => { const G = app.G, ev = G.A.events[k]; if (!ev) return 'no such event'; G.on('event', k); return ev.n; }, k)); await wait(500); await shot('ed_' + (e.N || '') + k); await js(() => { for (let m; (m = document.querySelector('.modal'));) m.shut(); }); await wait(200); } };

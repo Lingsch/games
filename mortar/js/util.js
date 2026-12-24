@@ -29,3 +29,5 @@ export const coins = (A, n) => { const m = A.money.toLowerCase(); return n === 1
 export const many = (n, w, ws) => n + ' ' + (n === 1 ? w : ws || w + 's');
 // Enkidu the builder, and later on: Mary Hall, a builder
 export const who = (A, c) => A.leader.comma ? `${c.n}, ${c.t}` : `${c.n} the ${c.t}`;
+// what a job pays before skill counts: nothing for somebody who only looked on
+export const tried = q => Math.max(0, Math.min(1, (q - .13) * 6));

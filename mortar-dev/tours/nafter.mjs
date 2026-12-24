@@ -1,0 +1,4 @@
+// a color map, Done, and then a need from the People panel: the old colors must not come back. C town, M module
+import { city } from './lib.mjs';
+export default async T => { const { js, shot, wait } = T, e = process.env; await city(T, e.C || 'v16', 'London'); await js(() => { app.setSpeed(0); app.hud.panel(null); }); const say = async t => console.log(t, JSON.stringify(await js(() => [app.show, !!app.lens, document.querySelector('#legend')?.innerText.slice(0, 70)])));
+  await js(async m => { const M = await import('../mortar/js/ages/' + m + '-ui.js').catch(() => import('./js/ages/' + m + '-ui.js')); M.lens(app, 'value'); }, e.M || 'vict'); await wait(900); await say('map'); await js(() => document.querySelector('#legend button')?.click()); await wait(700); await say('done'); await js(() => app.needs('water')); await wait(4200); await say('need'); await shot('na_2'); };
