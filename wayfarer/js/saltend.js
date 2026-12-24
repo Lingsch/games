@@ -78,7 +78,7 @@ X.mourneKeep = () => {
   '#.##.#.#.##.#',
   '#....#E#....#',
   '#############'], 'dead', (() => { const s = spot('mourne'); return { x: s.x, z: s.z - 22, yaw: 0 }; })(), (c, ch, x, z, { gb }) => {
-    if (ch === 'G') { if (!put(gb, 'mk_throne', { p: [x, 0, z - .7] })) { gb.box(3.4, 1, 2, { p: [x, .5, z - 1], col: [0x2a2a36, 0x5a5a6a] }); gb.box(2.4, 3.6, .5, { p: [x, 2.2, z - 1.8], col: [0x1a1a22, 0x3a3a46] }); for (let k = 0; k < 4; k++) gb.ico(.3, 0, { p: [x - 1.5 + k, 3.9, z - 1.8], col: 0x7affc8, glow: 1 }); } c.col.add({ x, z: z - 1, hw: 1.7, hd: 1, yaw: 0 }); c.fires.push({ x, y: 3, z: z - 1, c: [.5, 1, .8] });
+    if (ch === 'G') { if (!put(gb, 'mk_throne', { p: [x, 0, z - .7] })) { gb.box(3.4, 1, 2, { p: [x, .5, z - 1], col: [0x2a2a36, 0x5a5a6a] }); gb.box(2.4, 3.6, .5, { p: [x, 2.2, z - 1.8], col: [0x1a1a22, 0x3a3a46] }); for (let k = 0; k < 4; k++) gb.ico(.3, 0, { p: [x - 1.5 + k, 3.9, z - 1.8], col: 0x7affc8, glow: 1 }); } c.col.add({ x, z: z - 1, hw: 1.7, hd: 1, yaw: 0 }); c.fires.push({ x, y: 3, z: z - 1, c: [.5, 1, .8], day: 1 });
       if (X.darkMode?.()) c.objs.push({ kind: 'touch', id: 'throne', x, y: 0, z: z + 1.4, r: 2.6, name: 'Orvane, the Gravelord', verb: 'Speak', act: () => X.throne?.() }); else c.mobs.push({ mob: 'gravelord', x, z: z + 1 }); }
     if (ch === 'b') c.mobs.push({ mob: 'bonegiant', x, z });
     if (ch === 's') c.mobs.push({ mob: 'siren', x, z }, { mob: 'ghostcrew', x: x + 1.4, z });

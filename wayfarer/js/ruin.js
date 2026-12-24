@@ -98,7 +98,7 @@ function open(c, x, z, r, homes, rough = .7) { if (landOf(x, z) !== 'vale') retu
   for (const o of c.objs) if (!o.ruin && Math.hypot(o.x - x, o.z - z) < r + 1.4) return false; return true; }
 
 // what each ending does to a house. The marks are laid on its walls and roof as they really stand (burnt.js)
-const MARK = {
+export const MARK = {
   // doors and windows boarded from outside, dead ivy and pale moss, grave-candles on the step
   choir(c, b, dx) { front(b, dx, 'r_boards', .42, 1, 1.3); for (const sx of [-1, 1]) { const x = sx * (b.w * .5 - 1.5); if (Math.abs(x - dx) >= 1.6) front(b, x, 'r_xboard', .5 + (b.o?.h || 3) * .58, 1, null, .6); }
     for (const [yaw, L] of SIDES(b)) for (let i = 0; i < 2; i++) { const u = yaw === 0 ? (i ? 1 : -1) * (L / 2 - .55) : (rnd.n() - .5) * (L - 1.2); onWall(b, yaw, u, .34, wall, 'r_moss', [1 + rnd.n() * .7, .8 + rnd.n() * 1.1, 1], 1.1); }
@@ -123,7 +123,7 @@ const light = (c, b, x, y, z, col) => { const [X0, Z0] = world(b, x, z); c.fires
 function front(b, x, n, y, s, probe, half = .5) { let z = -99; for (const d of [-half, 0, half]) { const h = meets(b, x + d, probe ?? y, b.d / 2 + 6, 0, 0, -1, 12); if (h && h.nz > .5) z = Math.max(z, h.z); } if (z > 0) lay(n, x, y, z + .012, 0, s, 0, 46); }
 
 // the ground of each ending
-const LAND = {
+export const LAND = {
   // graves opened in the streets, and pale fires between them
   choir(c, n, homes, far) { for (let i = 0; i < n * 2; i++) { const q = far(8, 140, 1.2); if (!q) continue; const yaw = rnd.n() * 6; lie(c, 'r_grave', q.x, q.z, yaw, .95 + rnd.n() * .2, 80, 1.1);
       if (i % 5 === 0) { const s = Math.sin(yaw), k = Math.cos(yaw), x = q.x + 1.25 * k - .75 * s, z = q.z - 1.25 * s - .75 * k, y = c.hgt(x, z); lay('r_bowl', x, y, z, rnd.n() * 6, 1.15, 0, 90); solid(c, { x, z, r: .4, low: true }); c.fires.push({ x, y: y + .85, z, c: [.55, 1, .8], ruin: 1 }); } } },
@@ -153,7 +153,7 @@ function build(c) { const f = F(), R0 = RUINS[f.line]; built = { cell: c, line: 
   if (R0.flood) built.level = c.hgt(h.x, h.z) + .42;
   LAND[f.line](c, n, homes, far);
   // the notes, and the last one tells what went the way it did
-  const notes = [...R0.notes, ['A letter, never sent', ['Somebody wrote this in the days after, meaning to send it to family over the hills.', ...(f.mods.length ? f.mods.slice(0, 4) : ['None of it had to happen the way it did. I keep thinking that. None of it had to.'])]]];
+  const notes = [...R0.notes, ['A letter, never sent', R0.last || ['Somebody wrote this in the days after, meaning to send it to family over the hills.', ...(f.mods?.length ? f.mods.slice(0, 4) : ['None of it had to happen the way it did. I keep thinking that. None of it had to.'])]]];
   notes.forEach(([title, lines], i) => { let q = null; for (let k = 0; k < 14 && !q; k++) { const t = around(15 + i * 25, 30 + i * 30); if (open(c, t.x, t.z, .5, homes, .5) && !taken.some(o => Math.hypot(o.x - t.x, o.z - t.z) < o.r + 1)) q = t; } q = q || around(15 + i * 25, 30 + i * 30); let y = c.hgt(q.x, q.z);
     if (built.level != null && level(q.x, q.z) > y + .05) { gb.push(q.x, y - .02, q.z, rnd.n() * 6); P.crate(gb); gb.pop(); solid(c, { x: q.x, z: q.z, r: .5, low: true }); y += .8; }      // kept out of the water
     lay('r_note', q.x, y, q.z, rnd.n() * 6, 1.1, 0, 40); c.objs.push({ kind: 'touch', id: 'ruinnote' + i, verb: 'Read', x: q.x, y, z: q.z, r: 1.6, name: title, act: () => X.say?.(title, lines), ruin: 1 }); });
@@ -165,7 +165,7 @@ function build(c) { const f = F(), R0 = RUINS[f.line]; built = { cell: c, line: 
   for (const o of X.wreckTest?.BR || []) if (o.build?.model === 'stall' && landOf(o.x, o.z) === 'vale' && !kept(o.x, o.z, 0)) { o.ruin = 1; gb.push(o.x, c.hgt(o.x, o.z), o.z, o.yaw || 0); T.add('r_stall', { t: o.build.opts?.t || [0xb84a3a] }, PLAIN.r_stall, [], gb.M, 60, 'fall', 160); gb.pop(); }
   for (const b of homes) { if (safe.some(s => Math.hypot(s.p.x - b.x, s.p.z - b.z) < s.r)) continue; gb.push(b.x, b.y, b.z, b.yaw || 0); MARK[f.line](c, b, b.o?.doorX ?? 0); gb.pop(); }      // a safe place keeps its houses whole
   if (gb.P.length) built.group.add(gb.mesh(M.world)); built.street = T; T.raise({ group: built.group }, M.world); for (const q of T.list) q.own = T; if (c.street) c.street.list.push(...T.list); gb = T = null; c.group.add(built.group); }
-function unbuild() { if (!built) return; const c = built.cell; c.group.remove(built.group); if (c.street) c.street.list = c.street.list.filter(q => q.own !== built.street); for (const q of built.street.list) { q.near?.dispose(); q.far.dispose(); } built.water?.geometry.dispose(); for (const o of built.solid) o.off = true; for (const [q, was] of built.stalls) q.at = was; for (const o of X.wreckTest?.BR || []) if (o.ruin) { delete o.ruin; if (o.mesh) o.mesh.visible = !o.gone; }
+function unbuild() { if (!built) return; const c = built.cell; c.group.remove(built.group); if (c.street && built.street) c.street.list = c.street.list.filter(q => q.own !== built.street); for (const q of built.street?.list || []) { q.near?.dispose(); q.far.dispose(); } built.water?.geometry.dispose(); for (const o of built.solid) o.off = true; for (const [q, was] of built.stalls || []) q.at = was; for (const o of X.wreckTest?.BR || []) if (o.ruin) { delete o.ruin; if (o.mesh) o.mesh.visible = !o.gone; }
   c.fires = c.fires.filter(f => !f.ruin); if (c.glows) c.glows = c.glows.filter(f => !f.ruin); c.emit = c.emit.filter(e => !e.ruin); c.objs = c.objs.filter(o => !o.ruin); built = null; pools = []; }
 // nobody is left to light a hearth
 X.coldHearth = e => !!built && !e.ruin && landOf(e.x, e.z) === 'vale';
@@ -181,6 +181,7 @@ X.ruinBossDown = e => { if (!e?.ruinBoss) return; const w = S.world.vfall; w.bos
 // ---------- every frame ----------
 let tB = 0, embT = 0;
 { const t0 = X.questTick; X.questTick = dt => { t0?.(dt); const f = F(), c = G.cell; if (!f || !c || c.id !== 'vale') { if (built && (!f || c?.id !== 'vale')) unbuild(); return; }
+  if (S.world.vfall.clean) { if (built) unbuild(); return; }      // it has been put back (quiet.js)
   if (!built || built.cell !== c || built.line !== f.line) { if (built) unbuild(); build(c); }
   const p = G.player; if (!p || X.playerLand?.() !== 'vale') return;
   tB -= dt; if (tB <= 0) { tB = 1; bossTick(); for (const e of G.ents) if (e.ruinBoss && e.dead && !S.world.vfall.bossDown) X.ruinBossDown(e); }
@@ -188,7 +189,7 @@ let tB = 0, embT = 0;
   if (f.line === 'harron') { embT -= dt; if (embT <= 0) { embT = .25; V.burst(p.x + (Math.random() - .5) * 16, p.y + 4 + Math.random() * 4, p.z + (Math.random() - .5) * 16, [1, .5, .2], 2, .6); } }
   if (!f.seenSafe) for (const z of safeZones()) if (Math.hypot(z.p.x - p.x, z.p.z - p.z) < z.r) { f.seenSafe = 1; X.toast?.(z.why, 'quest'); } }; }
 // the air of the ruin, laid over the hour's own light
-X.afterEnv = (dt, c) => { const f = F(); if (!f || !c?.outdoor || c.id !== 'vale' || X.playerLand?.() !== 'vale') return; const R0 = RUINS[f.line], k = S.world.vfall.closed ? .24 : S.world.vfall.bossDown ? .55 : .85;
+X.afterEnv = (dt, c) => { const f = F(); if (!f || S.world.vfall.clean || !c?.outdoor || c.id !== 'vale' || X.playerLand?.() !== 'vale') return; const R0 = RUINS[f.line], k = S.world.vfall.closed ? .24 : S.world.vfall.bossDown ? .55 : .85;
   U.uFogCol.value.lerp(C(R0.fog), k); U.uSunCol.value.multiply(new THREE.Color(...R0.sun).lerp(new THREE.Color(1, 1, 1), 1 - k)); U.uShade.value.lerp(new THREE.Color(...R0.shade), k);
   SKY.uTop.value.lerp(C(R0.sky[0]), k); SKY.uMid.value.lerp(C(R0.sky[1]), k); SKY.uBot.value.lerp(C(R0.sky[2]), k); SKY.uStars.value *= 1 - k; for (const m of env.cmat || []) m.color.lerp(C(R0.sky[2]).lerp(C(R0.fog), .35), k * .85);
   U.uFogNear.value = Math.min(U.uFogNear.value, R0.near / k * .85); U.uFogFar.value = Math.min(U.uFogFar.value, R0.far / k * .85); };

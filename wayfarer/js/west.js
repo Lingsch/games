@@ -95,7 +95,7 @@ function build(cell) {
     for (let i = 0; i < 6; i++) { const a = i * 1.05 + .3, r = 6 + (i % 3) * 4; g.push(x0 + Math.cos(a) * r, y - 2, z0 + Math.sin(a) * r, a, (7 + i % 2 * 2) / 7, 0, .2 + (i % 3) * .12); great(g, 'x_rib', gm => { gm.torus(7, .55, 6, 18, { p: [0, 0, 0], col: [0x2a2a34, 0x6a7080] }); gm.torus(7, .12, 4, 18, { p: [0, 0, .5], col: 0x7affc8, glow: 3 }); }, 'west', 140); g.pop(); }
     for (let i = 0; i < 14; i++) { const a = i * 2.4, r = 3 + (i % 5) * 3.4; g.push(x0 + Math.cos(a) * r, y, z0 + Math.sin(a) * r, a, .85 + (i % 4) * .14); great(g, 'x_shard', gm => { for (let k = 0; k < 4; k++) gm.cone(.18, .9 + k * .3, 5, { p: [Math.sin(k * 1.7) * .3, .4 + k * .12, Math.cos(k * 1.7) * .3], r: [Math.sin(k) * .3, 0, Math.cos(k) * .3], col: [0x5ab0c0, 0xb8f4ff], glow: 3 }); }, 'west', 60); g.pop(); }
     for (let i = 0; i < 6; i++) { const a = i * 1.05 + .3, r = 6 + (i % 3) * 4; cell.col.add({ x: x0 + Math.cos(a) * r, z: z0 + Math.sin(a) * r, r: 1.2 }); }
-    cell.objs.push({ kind: 'touch', id: 'starwreck', x: x0 + 2, y, z: z0 + 4, r: 3, name: 'Something That Fell', verb: 'Touch', act: () => X.starWreck?.() }); cell.fires.push({ x: x0, y: y + 2, z: z0, c: [.4, 1, .85] }); sp('crater', x0, z0 + 16); }
+    cell.objs.push({ kind: 'touch', id: 'starwreck', x: x0 + 2, y, z: z0 + 4, r: 3, name: 'Something That Fell', verb: 'Touch', act: () => X.starWreck?.() }); cell.fires.push({ x: x0, y: y + 2, z: z0, c: [.4, 1, .85], day: 1 }); sp('crater', x0, z0 + 16); }
 }
 EXTRA.push(build);
 
@@ -121,7 +121,7 @@ const BUILD = {
       if (ch === 'g') { gb.push(x, 0, z - 1.2); gb.torus(1, .2, 6, 14, { p: [0, 1.4, 0], col: [0x6a5a4a, 0xa88a5a] }); for (let i = 0; i < 8; i++) gb.box(.3, .3, .3, { p: [Math.cos(i * .785) * 1.2, 1.4 + Math.sin(i * .785) * 1.2, 0], col: 0x6a5a4a }); gb.pop();
         c.objs.push({ kind: 'touch', id: 'gear' + x + '_' + z, x, y: 0, z: z - .3, r: 2, name: 'A Great Gear-Wheel', verb: 'Turn', act: o => X.turnGear?.(o) }); }
       if (ch === 'L') { gb.push(x, 0, z); for (const [a, b] of [[-1.6, -1.6], [1.6, -1.6], [-1.6, 1.6], [1.6, 1.6]]) gb.cyl(.14, .16, 4.4, 6, { p: [a, 2.2, b], col: [0x4a3a2a, 0x7a5a3a] }); gb.box(3.4, .2, 3.4, { p: [0, .1, 0], col: [0x5a4a3a, 0x8a6a48], tile: TILE_P(), uvS: .5 }); gb.cyl(.03, .03, 4.4, 4, { p: [0, 2.4, 0], col: 0x2a2a2a }); gb.pop();
-        c.objs.push({ kind: 'touch', id: 'liftup', x, y: .2, z: z + 1.8, r: 2.4, name: 'The Lift', verb: 'Ride up', act: () => X.liftUp?.() }); c.fires.push({ x, y: 3, z, c: [1, .8, .5] }); }
+        c.objs.push({ kind: 'touch', id: 'liftup', x, y: .2, z: z + 1.8, r: 2.4, name: 'The Lift', verb: 'Ride up', act: () => X.liftUp?.() }); c.fires.push({ x, y: 3, z, c: [1, .8, .5], day: 1 }); }
       if (ch === 'w') gb.box(1.8, .9, 1.2, { p: [x, .45, z], col: [0x4a4a52, 0x7a7a82] });
     }); },
 };
@@ -138,7 +138,7 @@ QD.west2 = { name: 'The Undercity', mark: () => null, stages: {
 QD.west3 = { name: 'Up the Lift', mark: () => null, stages: { 10: 'The lift goes up, and Ell does not know what is at the top of it. Nobody has been in it for a hundred years.', 100: 'The lift came out in a country of red rock, on the far side of the Vale\'s west wall.' } };
 QD.west4 = { name: 'Two Badges and a Feather', mark: s => s === 10 ? spot('lifthead') : s === 20 ? spot('ironwater') : s === 30 ? spot('hollow') : null, stages: {
   10: 'There were two people at the top of the lift. One was a deputy of the Combine, and the other was a scout of the Hollowfolk, and each of them would like me to go with them and not with the other.',
-  20: 'I went with Deputy Pask, to Ironwater. It is the Combine\'s town. The Sheriff there wants to see me.', 30: 'I went with Ketta, to the Hollow, where the Hollowfolk live. Mother Ash wants to look at me.', 100: 'I have met some of the people who run the Red Reach. None of them told me that there were any others.' } };
+  20: () => S.plus?.start === 'west' ? 'I came in to Ironwater on the ore wagon. It is the Combine\'s town. There is a Sheriff, and he wants to see me.' : 'I went with Deputy Pask, to Ironwater. It is the Combine\'s town. The Sheriff there wants to see me.', 30: 'I went with Ketta, to the Hollow, where the Hollowfolk live. Mother Ash wants to look at me.', 100: 'I have met some of the people who run the Red Reach. None of them told me that there were any others.' } };
 // the hatch
 X.follyHatch = () => {
   const watched = flag('follyEnd') === 'watch';

@@ -5,9 +5,11 @@ import { ICONS } from './iconlist.js';
 import { ITEMS, SPELLS } from './data.js';
 import { X } from './core.js';
 
-const AT = new Map(ICONS.map((k, i) => [k, i])), V = 1, sheets = [], url = k => new URL(`../art/icons/icons-${k}.webp?v=${V}`, import.meta.url).href;
+const AT = new Map(ICONS.map((k, i) => [k, i])), V = 1, sheets = [], url = k => new URL(`../art/icons/icons-${k}.webp?v=${k === 3 ? 2 : V}`, import.meta.url).href;
+// papers, cups and the like that share a picture with something they look like
+const SAME = { q_valelist: 'x_receipt', q_vale_choir: 'x_amaletter', q_vale_folly: 'x_amaletter', q_vale_harron: 'x_amaletter', q_vale_river: 'x_amaletter', q_orders_lich: 'x_writ', q_orders_gold: 'x_writ', q_orders_green: 'x_writ', q_orders_titan: 'x_writ', x_charter: 'x_giltbill', v_cup: 'x_cup', f_saltfish: 'f_saltcod', x_stakes: 'm_shaft', w_sweeper: 'x_broom' };
 // which picture an item has: its own, that of the plain thing a better one was made from, or for a spell the book or scroll of its school
-export function picKey(id) { if (!id) return null; const b = String(id).replace(/\+[123]$/, ''); if (AT.has(b)) return b; const d = ITEMS[id] || ITEMS[b]; if (!d) return null; const sp = SPELLS[d.spell]; if (sp) { const k = `${d.type === 'scroll' ? 'scroll' : 'tome'}_${sp.sch}_${sp.tier}`; return AT.has(k) ? k : null; } if (d.base && AT.has(d.base)) return d.base; return d.key ? 'z_key' : null; }
+export function picKey(id) { if (!id) return null; if (ITEMS[id]?.charm) return picKey(ITEMS[id].base); const b = SAME[id] || String(id).replace(/\+[123]$/, ''); if (AT.has(b)) return b; const d = ITEMS[id] || ITEMS[b]; if (!d) return null; const sp = SPELLS[d.spell]; if (sp) { const k = `${d.type === 'scroll' ? 'scroll' : 'tome'}_${sp.sch}_${sp.tier}`; return AT.has(k) ? k : null; } if (d.base && AT.has(d.base)) return d.base; return d.key ? 'z_key' : null; }
 export const hasPic = id => typeof document !== 'undefined' && !!picKey(id);
 function sheet(k) { const s = sheets[k]; if (s) return s.ok; const im = new Image(), o = sheets[k] = { ok: false }; im.onload = () => { o.ok = true; swap(k); }; im.onerror = () => { sheets[k] = null; }; im.src = url(k); return false; }
 const html = i => { const c = i % 16, r = (i >> 4) % 16; return `<i class="itp" style="background-image:url(${url(i >> 8)});background-position:${(c / 15 * 100).toFixed(3)}% ${(r / 15 * 100).toFixed(3)}%"></i>`; };

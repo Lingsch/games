@@ -20,6 +20,8 @@ export const renown = () => Math.min(250, Math.round(5 * Object.values(S.quests 
 export const infamy = () => Math.round(RP().inf || 0);
 const renT = r => r < 15 ? 'nobody much' : r < 40 ? 'known' : r < 80 ? 'well thought of' : 'a hero of the Vale';
 const infT = i => i < 15 ? '' : i < 40 ? 'talked about' : i < 80 ? 'feared' : 'a villain';
+X.repGain = n => { const r = RP(); r.ren = Math.max(0, (r.ren || 0) + n); };      // a deed that people talk about
+X.infGain = n => { const r = RP(); r.inf = Math.max(0, (r.inf || 0) + n); }; X.infamyNow = () => infamy();      // and one that they talk about more quietly
 X.repLine = () => { const r = renown(), i = infamy(); if (r < 1 && i < 1) return ''; return `Renown ${r}, ${renT(r)}.${i >= 1 ? ` Infamy ${i}${infT(i) ? `, ${infT(i)}` : ''}.` : ''}`; };
 X.repDisp = n => { const r = renown(), i = infamy(); if (n.fence) return i >= 25 ? 10 : 0; return (r >= 25 ? 8 : 0) + (r >= 80 ? 7 : 0) - (i >= 25 ? 10 : 0) - (i >= 80 ? 10 : 0); };
 

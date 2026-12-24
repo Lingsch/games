@@ -5,7 +5,7 @@
 //   Bramblemoor: wolves in Ottery's barley.  Cragwick: Harl's beacon night, Agna's brother at Fort Kell.
 //   Gull Isle: Dunstan's grandad's cairn.
 // Places they need (a body, a cairn, crates, a sealskin, a figure on the ropewalk) are built into the outdoor map here.
-import { G, S, X, on, dayOf, hourOf, pick } from './core.js';
+import { G, S, X, on, dayOf, hourOf, pick, lapsed } from './core.js';
 import * as R from './rules.js';
 import * as Gm from './game.js';
 import { EXTRA, PH } from './places.js';
@@ -117,7 +117,7 @@ QD.ss_harl = { name: 'Beacon Night', mark: s => s === 10 || s === 15 ? spot('cra
   15: 'The drowned are coming up the cliff, at Cragwick.', 20: 'We held them, at Cragwick. I should speak to Harl.', 100: 'Harl lit the beacon for me. He said that he had never lit it because he was glad before.' } };
 topic('harl', 'Seen anything?', () => !st('ss_harl'), ['There were ships with no lamps on them. That is four times, this month. And after the ships there are the drowned. They come up the path, one behind another, and they do not make any noise, and they look at the houses.', 'Would you come back here when it is dark? You would only have to stand by the tower. I have been doing it by myself. I have got so that I do not know whether I have really seen a thing, and I would like somebody to say to me, "Yes. I saw that."'], () => set('ss_harl', 10));
 topic('harl', 'It is over', () => st('ss_harl') === 20, ['They have gone. That is all of them, for tonight. You did see them? It was not only me? Thank you. You do not know what that is worth.', 'I would like you to have this. It is from the garrison at Kell. I was one of them, before the fort fell. I was sent down for more oil. I was away for an hour.'], () => { pay(150); give('a_helm_steel'); set('ss_harl', 100); disp('harl', 25); });
-let harlWave = [];
+let harlWave = []; on('enter', () => { if (lapsed(harlWave)) { harlWave = []; if (st('ss_harl') === 15) set('ss_harl', 10); } });
 // ---------- 12. The Brother at Fort Kell (Agna) ----------
 QD.ss_agna = { name: 'The Brother at Fort Kell', mark: s => s === 10 ? spot('fortkell') : s === 20 ? spot('cragwick') : null, stages: {
   10: 'Agna Gale\'s brother is called Wil. He went to Fort Kell, to dig for the old garrison\'s pay chest. That was a month ago.',

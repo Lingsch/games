@@ -128,14 +128,15 @@ X.talkView = (card, o) => { if (S.opts?.oldTalk) return; const { e } = o, chips 
   // more to ask (nothing removed), typing, business
   more.unshift(mk('What do you know about me?', 'what do you know about me')); more[0].classList.remove('pri');
   if (more.length) { const m = document.createElement('details'); m.style.cssText = 'margin-top:6px'; m.innerHTML = `<summary style="cursor:pointer;font-size:14px">More to ask (${more.length})</summary>`; m.appendChild(row('', more)); wrap.appendChild(m); }
-  const box = card.querySelector('#saybox'); if (box) { box.style.display = S.opts?.typeOpen ? '' : 'none'; const tb = document.createElement('button'); tb.textContent = box.style.display ? 'Type something' : 'Hide typing'; tb.addEventListener('click', ev => { ev.stopPropagation(); const show = box.style.display === 'none'; box.style.display = show ? '' : 'none'; S.opts = S.opts || {}; S.opts.typeOpen = show; tb.textContent = show ? 'Hide typing' : 'Type something'; if (show) box.focus(); }); tools.unshift(tb); }
+  const box = card.querySelector('#saybox'); if (box) { box.style.display = S.opts?.typeOpen ? '' : 'none'; const tb = document.createElement('button'); tb.textContent = box.style.display ? 'Type something' : 'Hide typing'; tb.addEventListener('click', ev => { ev.stopPropagation(); const show = box.style.display === 'none'; box.style.display = show ? '' : 'none'; S.opts = S.opts || {}; S.opts.typeOpen = show; tb.textContent = show ? 'Hide typing' : 'Type something'; if (show) box.focus(); else if (box.value) { box.value = ''; box.dispatchEvent(new Event('input')); } }); tools.unshift(tb); }
   if (biz.length) wrap.appendChild(row('Business', biz));
   wrap.appendChild(row('', [...tools, ...(bye ? [bye] : [])], ';opacity:.85'));
   // colour every talk button by what is left to learn behind it, and remember which one was pressed
   { const skip = new Set([...biz, ...tools, ...(bye ? [bye] : [])]); for (const b of wrap.querySelectorAll('button')) { if (skip.has(b)) continue; const k = b.textContent.trim(); paint(e, b, k); b.addEventListener('click', () => { lastAsk = { e: e.key, k }; }, true); } }
   chips.replaceWith(wrap);
   // the box's word-filter looked for .chips buttons; keep it working over the new rows
-  if (box) box.addEventListener('input', () => { const ws = box.value.toLowerCase().split(/\s+/).filter(w => w.length > 1), bs = [...wrap.querySelectorAll('button')]; for (const x of bs) x.style.display = !ws.length || ws.some(w => x.textContent.toLowerCase().includes(w)) ? '' : 'none'; });
+  // (Goodbye and the tools stay where they are, and if no question has your words in it then all of them stay)
+  if (box) { const stay = new Set([...tools, ...(bye ? [bye] : [])]); box.addEventListener('input', () => { const ws = box.value.toLowerCase().split(/\s+/).filter(w => w.length > 1), bs = [...wrap.querySelectorAll('button')].filter(x => !stay.has(x)), hit = bs.filter(x => ws.some(w => x.textContent.toLowerCase().includes(w))); for (const x of bs) x.style.display = !ws.length || !hit.length || hit.includes(x) ? '' : 'none'; }); }
 };
 // ---------- what you have heard, and who would know ----------
 // Learned when you tap a word about someone's past. Another person can be asked about it; whether they know depends on

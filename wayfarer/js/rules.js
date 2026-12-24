@@ -21,7 +21,10 @@ export function newGame(o) {
   S.hot = [S.spells[0] ? { t: 'spell', id: S.spells[0] } : null, S.spells[1] ? { t: 'spell', id: S.spells[1] } : null, { t: 'item', id: 'p_heal' }, itemCount('p_mana') ? { t: 'item', id: 'p_mana' } : { t: 'item', id: 'f_bread' }].filter(Boolean);
 }
 export function save() { const p = G.player; if (p) { S.hp = p.hp; S.mp = p.mp; S.st = p.st; S.fx = p.fx.map(f => ({ id: f.id, mag: f.mag, t: f.t, a: f.a || 0 })); S.pos = { x: +p.x.toFixed(2), z: +p.z.toFixed(2), yaw: +p.yaw.toFixed(2) }; S.cell = G.cell?.id || 'vale'; if (G.cell && !G.cell.outdoor) S.pos.out = G.cell.backTo; }
-  try { localStorage.setItem(KEY, JSON.stringify(S)); return true; } catch (e) { console.warn('save failed', e); return false; } }
+  const put = () => { localStorage.setItem(KEY, JSON.stringify(S)); return true; };
+  try { return put(); } catch (e) { if (S.talkLog?.length > 60) { S.talkLog.splice(0, S.talkLog.length - 60); try { return put(); } catch (e2) { /* it was not that */ } }      // no room: the record of what has been said is the first thing to go
+    console.warn('save failed', e); if (!(noRoom > Date.now())) { noRoom = Date.now() + 60000; X.toast?.('The game could not be saved. The browser has no more room for it.', 'warn'); } return false; } }
+let noRoom = 0;
 function retireAppleClue(save){
   const flags=save.world.flags;
   if(flags){
@@ -41,7 +44,7 @@ export const keepOpts = () => { try { localStorage.setItem(OPTS, JSON.stringify(
 export const hasSave = () => { try { return !!localStorage.getItem(KEY); } catch (e) { return false; } };
 
 // ---------- skills ----------
-export const sk = k => S.skills[k].v;
+export const sk = k => S.skills[k]?.v ?? 5;
 export const hasPerk = (k, rank) => X.perkGate ? X.perkGate(k, rank) : S.skills[k].v >= rank * 25;      // Build 14.1: outside magic, a perk counts once it is taken (perks.js)
 export const xpNeed = v => 6 + Math.pow(v, 1.5) * .55;
 // ---------- the seven stats ----------
@@ -82,7 +85,7 @@ export function equip(id, quiet) {
 }
 export function gearOf(eq) { const g = {}, L = id => ITEMS[id]?.look; for (const k of ['weapon', 'shield', 'head', 'chest', 'legs', 'feet', 'hands', 'back']) if (eq[k] && L(eq[k])) g[k] = L(eq[k]); if (eq.left && L(eq.left)) g.offhand = L(eq.left); else if (eq.light) g.offhand = { type: eq.light === 'lantern' ? 'lantern' : 'torch' }; return g; }
 export function carried() { let w = 0; for (const e of S.inv) { const d = ITEMS[e.id]; let wt = d.wt * e.n; if (d.type === 'armor' && isEquipped(e.id)) { if (d.cls === 'heavy') wt *= hasPerk('heavy', 3) ? 0 : hasPerk('heavy', 1) ? .5 : 1; else if (d.cls === 'light' && hasPerk('light', 2)) wt = 0; } w += wt; } return w; }
-export const carryMax = () => Math.round((110 + maxSt() * .5 + (at('str') - 40) * 1.5 + fxP('feather')) * (hasPerk('athletics', 3) ? 1.25 : 1));
+export const carryMax = () => S.world?.nocount ? 1e6 : Math.round((110 + maxSt() * .5 + (at('str') - 40) * 1.5 + fxP('feather')) * (hasPerk('athletics', 3) ? 1.25 : 1));
 export const wearing = fac => { const c = ITEMS[S.eq.chest]; return !!c && c.faction === fac; };
 
 // ---------- effects and what they add up to ----------
@@ -94,6 +97,7 @@ function eqFx(id) { let s = 0; for (const k in S.eq) { const d = ITEMS[S.eq[k]];
 export const maxHp = () => Math.round(S.base.hp + (at('end') - 40) + fxP('fortHp'));
 export const maxMp = () => Math.round((S.base.mp + (at('int') - 40) * 1.2 + fxP('fortMp')) * (X.needK?.('mp') ?? 1));
 export const maxSt = () => Math.round((S.base.st + (at('end') - 40) * .5 + (at('agi') - 40) * .5 + fxP('fortSt')) * (X.needK?.('st') ?? 1));
+X.rulesMaxSt = () => maxSt();
 export function armorRating() { let ar = 0, n = 0, light = 0; for (const slot of ['head', 'chest', 'legs', 'feet', 'hands', 'back', 'shield']) { const d = ITEMS[S.eq[slot]]; if (!d || !d.ar) continue; const s = d.cls === 'heavy' ? sk('heavy') : d.cls === 'light' ? sk('light') : d.cls === 'medium' ? (sk('heavy') + sk('light')) / 2 : 30; ar += d.ar * (.45 + s / 100 * .9) * (X.wearK?.(S.eq[slot]) ?? 1); if (slot !== 'shield' && slot !== 'back') { n++; if (d.cls === 'light') light++; } }
   if (light >= 4 && hasPerk('light', 4)) ar *= 1.5; if (hasPerk('leather', 4) && light) ar *= 1.1; ar *= X.treeAr?.() ?? 1; return ar + (X.bareAr?.() || 0) + fxP('armor') + fxP('stoneform'); }
 export const armorKinds = () => { const o = { heavy: 0, light: 0 }; for (const slot of ['head', 'chest', 'legs', 'feet', 'hands']) { const d = ITEMS[S.eq[slot]]; if (d && o[d.cls] !== undefined) o[d.cls]++; else if (d?.cls === 'medium') { o.heavy += .5; o.light += .5; } } return o; };      // medium armour is half of each: mail over leather teaches you both
@@ -132,7 +136,7 @@ export function useItem(id) {
   if (d.type === 'weapon' || d.type === 'shield' || d.type === 'armor' || d.type === 'ammo' || d.use === 'torch' || d.wear) { equip(id); return true; }
   return false;
 }
-const cookFx = (f, d) => d.type === 'food' && f[2] && hasPerk('cooking', 2) ? [f[0], f[1], f[2] * 2] : f;
+const cookFx = (f, d) => { if (d.type !== 'food') return f; const q = [...f]; if (q[2] && hasPerk('cooking', 2)) q[2] *= 2; if (S.world?.spoon && q[1] && !EFFECTS[q[0]]?.bad) q[1] *= 2; return q; };      // the spoon: last.js
 
 // ---------- loot and containers ----------
 export function rollLoot(table, seed) { const r = seed != null ? mulberry32(seed) : Math.random, out = []; for (const [id, ch, mx] of table) if (r() < ch) out.push([id, mx ? 1 + Math.floor(r() * mx * .999) : 1]); return out; }
@@ -183,6 +187,6 @@ export const moveRunes = (from, to) => { for (const T of [S.runed, S.runed2]) if
 
 // ---------- trade ----------
 export const dispOf = n => { const st = S.npc[n.id] || {}; let d = (n.disp ?? 50) + (st.disp || 0) + (at('per') - 40) * .25 + fxP('charm') * .5 + (S.fac[n.faction] > 0 ? 15 : 0) - Math.min(40, S.bounty / 25) + (X.repDisp?.(n) || 0) + (X.dispK?.(n) || 0); if (PEOPLES[S.people].outcast && n.people !== 'sallow' && !n.kind) d -= 15; if (n.people && n.people === S.people && S.people !== 'human') d += 10; return clamp(Math.round(d), 0, 100); };
-export const buyPrice = (d, n) => Math.max(1, Math.ceil(d.val * clamp(2.0 - sk('merc') * .008 - (at('per') - 40) * .004 - dispOf(n) * .005 - (hasPerk('merc', 1) ? .1 : 0) - (X.priceK?.() || 0), 1.05, hasPerk('merc', 4) ? 1.4 : 2.2)));      // Build 15.0: Mercantile, not Speech
-export const sellPrice = (d, n) => Math.max(d.val ? 1 : 0, Math.floor(d.val * clamp(.22 + sk('merc') * .004 + (at('per') - 40) * .002 + dispOf(n) * .002 + (hasPerk('merc', 1) ? .06 : 0) + (hasPerk('merc', 3) ? .08 : 0) + (X.priceK?.() || 0) * .6, .1, .9)));
+export const buyPrice = (d, n) => Math.max(1, Math.ceil(d.val * clamp(2.0 - sk('merc') * .008 - (at('per') - 40) * .004 - dispOf(n) * .005 - (hasPerk('merc', 1) ? .1 : 0) - (X.priceK?.(n, d) || 0), 1.05, hasPerk('merc', 4) ? 1.4 : 2.2)));      // Build 15.0: Mercantile, not Speech
+export const sellPrice = (d, n) => Math.max(d.val ? 1 : 0, Math.floor(d.val * clamp(.22 + sk('merc') * .004 + (at('per') - 40) * .002 + dispOf(n) * .002 + (hasPerk('merc', 1) ? .06 : 0) + (hasPerk('merc', 3) ? .08 : 0) + (X.priceK?.(n, d) || 0) * .6, .1, .9)));
 export const journal = text => { S.journal.unshift({ d: dayOf(), t: text }); if (S.journal.length > 140) S.journal.length = 140; X.toast?.('Journal updated', 'quest'); };

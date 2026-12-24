@@ -8,7 +8,7 @@
 //   Counting Engine. At the end: shut it down (it sleeps), take its power for the Reach (it serves, for now), or let it
 //   finish counting and call home (the dark way: something very far away hears).
 //   The epilogue decides who runs the Reach, by the side you took and what you did at the Heart.
-import { G, S, X, on, dayOf, hourOf, pick } from './core.js';
+import { G, S, X, on, dayOf, hourOf, pick, lapsed } from './core.js';
 import * as R from './rules.js';
 import * as Gm from './game.js';
 import { PH } from './places.js';
@@ -29,7 +29,7 @@ const AMB = [];
 function ambush(q, stage, at, mobs, next, o = {}) { AMB.push({ q, stage, at, mobs, next, r: o.r || 32, night: o.night, say: o.say, done: o.done, ents: [] }); }
 function ambTick() {
   for (const a of AMB) {
-    if (st(a.q) !== a.stage) { a.ents = []; continue; } const at = typeof a.at === 'function' ? a.at() : a.at; if (!at) continue;
+    if (st(a.q) !== a.stage) { a.ents = []; continue; } const at = typeof a.at === 'function' ? a.at() : a.at; if (!at) continue; if (lapsed(a.ents)) { for (const m of a.ents) if (!m.dead && !m.gone) Gm.removeEnt(m); a.ents = []; }
     if (!a.ents.length) { if (!near(at, a.r) || (a.night && !night())) continue;
       for (const [mk, n, name, hpM] of a.mobs) for (let i = 0; i < n; i++) { const q = Gm.safeSpot(at.x + (i - n / 2) * 3, at.z - 12 - (name ? 3 : 0)), m = Gm.spawnMob(mk, q.x, q.z, {}); if (name) m.name = name; if (hpM) { m.hp = m.hpMax = Math.round(m.hpMax * hpM); m.lvl += 2; } m.hostilePC = true; m.ai.tgt = G.player; a.ents.push(m); }
       X.toast?.(a.say || 'Trouble.', 'warn'); X.sfx?.('alarm'); continue; }
@@ -110,7 +110,7 @@ X.buildCell = id => id === 'deepcut' ? dungeon('deepcut', 'Deepcut, Below the Di
   if (ch === 'l') c.mobs.push({ mob: 'listener', x, z }, { mob: 'listener', x: x + 1.5, z: z + 1 });
   if (ch === 's') c.mobs.push({ mob: 'hollowshell', x, z });
   if (ch === 'C') { c.objs.push({ kind: 'touch', id: 'cranespot', x, y: 0, z, r: 3, name: 'Baron Crane', verb: 'Speak', act: () => X.craneTalk?.() }); gb.push(x, 0, z); for (let i = 0; i < 6; i++) gb.cone(.3, 1.6 + i % 3 * .6, 5, { p: [Math.cos(i) * 2, .8, Math.sin(i) * 2], col: [0x3a5a6a, 0x9ae8f0], glow: .6 }); gb.pop(); }
-  if (ch === 'H') { gb.push(x, 0, z); gb.sph(1.4, 12, 9, { p: [0, 1.8, 0], col: [0x2a6a7a, 0x9affe8], glow: 1 }); for (let i = 0; i < 4; i++) gb.torus(2.2 + i * .4, .1, 4, 18, { p: [0, 1.8, 0], r: [i * .8, i * .5, 0], col: 0x6a7080 }); gb.pop(); c.col.add({ x, z, r: 2 }); c.fires.push({ x, y: 2, z, c: [.4, 1, .9] });
+  if (ch === 'H') { gb.push(x, 0, z); gb.sph(1.4, 12, 9, { p: [0, 1.8, 0], col: [0x2a6a7a, 0x9affe8], glow: 1 }); for (let i = 0; i < 4; i++) gb.torus(2.2 + i * .4, .1, 4, 18, { p: [0, 1.8, 0], r: [i * .8, i * .5, 0], col: 0x6a7080 }); gb.pop(); c.col.add({ x, z, r: 2 }); c.fires.push({ x, y: 2, z, c: [.4, 1, .9], day: 1 });
     c.objs.push({ kind: 'touch', id: 'enginecore', x, y: 0, z: z + 2.6, r: 2.6, name: 'The Heart of the Counting Engine', verb: 'Look', act: () => X.engineHeart?.() }); }
   if (ch === '.' && (Math.round(x * 3 + z * 7) % 13 === 0)) { gb.push(x, 0, z); for (let k = 0; k < 3; k++) gb.cone(.12, .7 + k * .3, 5, { p: [Math.sin(k * 2) * .3, .35, Math.cos(k * 2) * .3], col: [0x3a5a6a, 0x9ae8f0], glow: .4 }); gb.pop(); }
 }) : B0?.(id) || null;

@@ -46,6 +46,10 @@ export const emit = (e, ...a) => { for (const f of L[e] || []) { try { f(...a); 
 // an animal's strike: draws back first (the warning), reaches full stretch exactly when the blow lands (h), then recovers
 export const strike = (u, h = .55) => { const a = h * .62; if (u < a) return -.35 * Math.sin(u / a * Math.PI / 2); if (u < h) { const t = (u - a) / (h - a); return -.35 + 1.35 * t * t * (3 - 2 * t); } const t = Math.min(1, (u - h) / .38); return 1 - t * t * (3 - 2 * t); };
 export const hourOf = () => (S.clock / 60) % 24;                 // S.clock counts game minutes since day 1, 00:00
+// a fight that somebody walked out of, through a door: whoever was in it has gone, and is not dead, so it has to begin again
+export const lapsed = L => !!L?.length && L.some(e => e.gone && !e.dead);
+// under the open sky: the Vale and its three neighbours are one place, and every far land is a place of its own
+export const openAir = c => !!c && !!(c.outdoor || c.land === 'far');
 export const dayOf = () => Math.floor(S.clock / 1440) + 1;
 export const isNight = () => { const h = hourOf(); return h < 5.5 || h >= 20.5; };
 export const fmtTime = () => { const h = Math.floor(hourOf()), m = Math.floor(S.clock % 60); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };

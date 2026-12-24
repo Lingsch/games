@@ -6,7 +6,7 @@
 //   Ysa Marrow, by Granny Wenlow's: her crow, Tuppence, has flown; he likes shiny things, and the Shrine has a brass bowl.
 // Each has opinions. What you do while they are with you moves their approval; far enough down and they leave; far
 // enough up and they give you something of theirs. They talk on the road, and to each other.
-import { G, S, X, on, dayOf, pick } from './core.js';
+import { G, S, X, on, dayOf, pick, lapsed } from './core.js';
 import * as R from './rules.js';
 import * as Gm from './game.js';
 import { GB } from './geo.js';
@@ -87,7 +87,7 @@ topic('moth', 'You look like you lost something', () => !flag('mothRing'), ["In 
   () => { setFlag('mothRing'); const ev = S.world.cont.evidence || (S.world.cont.evidence = []); if (!ev.some(q => q[0] === 'x_mothring')) ev.push(['x_mothring', 1]); R.journal("Moth's mother's ring is in the evidence chest at the Watch-House."); });
 topic('moth', "Your mother's ring", () => has('x_mothring') && !flag('mothFriend'), ['...', 'You have got it. That is it. There is the place where it was mended. ...Would you look the other way for a moment? Thank you. I had thought that I would never have it on again.'], () => { R.removeItem('x_mothring', 1); setFlag('mothFriend'); const s = S.npc.moth = S.npc.moth || {}; s.disp = (s.disp || 0) + 30; R.journal('I gave Moth her mother\'s ring.'); });
 // ---------- Hesk stops running ----------
-let collectors = [];
+let collectors = []; on('enter', () => { if (lapsed(collectors)) collectors = []; });
 topic('hesk', 'Waiting for someone?', () => !flag('heskAsk') && !flag('heskFree'), ['I am waiting for the Gilded Hand. I used to work for Gharro. When I left I had three months\' pay in my pocket, and I had not done the three months. He sends people to fetch it. I do not blame him for that.', 'I have moved house four times, and I do not want to do it again. They will come along this road. Would you stand here with me, when they do?'], null,
   () => [{ t: 'I will stand with you.', then: () => { setFlag('heskAsk'); const h = G.ents.find(q => q.key === 'hesk'); if (h && G.cell.outdoor) setTimeout(() => callCollectors(h), 4000); return { lines: ['Then we will wait for them. They always come at the same hour. I used to be the one who told them when to go.'] }; } }, { t: 'Not my fight.', then: () => null }]);
 function callCollectors(h) { collectors = []; for (let i = 0; i < 2; i++) { const a = i * 2.2 + 1, q = Gm.safeSpot(h.x + Math.sin(a) * 16, h.z + Math.cos(a) * 16), m = Gm.spawnMob('hunter', q.x, q.z, {}); m.name = 'Gilded Collector'; m.hostilePC = true; m.ai.tgt = G.player; collectors.push(m); } Gm.bark(collectors[0], 'Ironside! He wants his money back. You ought to have come alone.'); }

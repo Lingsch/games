@@ -8,7 +8,7 @@ import { X } from './core.js';
 import * as R from './rules.js';
 import { GEARX } from './gearlist.js';
 
-const W = { dagger: [5, 1.55, 1.25, 2, 10, 'blade'], sword: [11, 1, 1.75, 8, 30, 'blade'], axe: [12, .92, 1.6, 10, 28, 'hafted'], mace: [13, .86, 1.55, 12, 30, 'hafted'], hammer: [20, .62, 1.95, 22, 45, 'hafted', 1], spear: [11, 1.02, 2.5, 9, 24, 'spear'], bow: [10, 1, 40, 5, 30, 'archery', 1], staff: [7, 1.05, 2.2, 6, 40, 'spear', 1] };
+const W = { dagger: [5, 1.55, 1.25, 2, 10, 'blade'], sword: [11, 1, 1.75, 8, 30, 'blade'], axe: [12, .92, 1.6, 10, 28, 'axe'], mace: [13, .86, 1.55, 12, 30, 'mace'], hammer: [20, .62, 1.95, 22, 45, 'mace', 1], spear: [11, 1.02, 2.5, 9, 24, 'spear'], bow: [10, 1, 40, 5, 30, 'archery', 1], staff: [7, 1.05, 2.2, 6, 40, 'spear', 1] };
 const LOOKS = { dagger: 'dagger', sword: 'sword', axe: 'axe', mace: 'mace', hammer: 'hammer', spear: 'spear', bow: 'bow', staff: 'staff' };
 export const ARMS = {
   frost: [1.45, { resFrost: 15 }, [

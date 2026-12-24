@@ -186,7 +186,7 @@ ITEMS.q_valelist ||= { id: 'q_valelist', name: 'The List of Names', type: 'misc'
 for (const k in SITE) ITEMS['q_vale_' + k] ||= { id: 'q_vale_' + k, name: cap(W.KNOW[k].need.replace(/^the /, '')), type: 'misc', val: 0, wt: 1, quest: 1, d: W.KNOW[k].item };
 
 // ---------- every frame ----------
-export function start() { const v = V(); if (st(SQ) || !F()) return false; if (!folk().length) return false; role('keeper'); role('lost'); v.start = dayOf(); set(SQ, 10); return true; }
+export function start() { if (F()?.line === 'you') return false; const v = V(); if (st(SQ) || !F()) return false; if (!folk().length) return false; role('keeper'); role('lost'); v.start = dayOf(); set(SQ, 10); return true; }
 let t = 0, seen = null; function tick(dt) { const f = F(), c = G.cell, p = G.player; if (!f || !p || !c) return; if (rite) riteTick(dt, p); if ((t -= dt) > 0) return; t = .4; const s = st(SQ);
   if (!s) { if (!G.menu && dayOf() > f.day && !(c.id === 'vale' && X.playerLand?.() === 'vale')) start(); return; }
   if (c.id !== 'vale') { if (camp) { camp = null; chief = null; } if (town && town.c !== c) town = town.c === G.cells.vale ? town : null; }

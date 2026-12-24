@@ -48,8 +48,10 @@ export function examine(slot, selection) {
       g=new T.BufferGeometry();
       for (const key of ['position','normal','color']) {
         const a=node.geometry.attributes[key];
-        g.setAttribute(key,new T.BufferAttribute(a.array.slice(range.start*3*a.itemSize,
-          range.end*3*a.itemSize),a.itemSize,a.normalized));
+        const st=a.isInterleavedBufferAttribute?a.data.stride:a.itemSize, off=a.offset||0,
+          from=range.start*3, n=(range.end-range.start)*3, out=new a.array.constructor(n*a.itemSize);
+        for (let i=0;i<n;i++) for (let q=0;q<a.itemSize;q++) out[i*a.itemSize+q]=a.array[(from+i)*st+off+q];
+        g.setAttribute(key,new T.BufferAttribute(out,a.itemSize,a.normalized));
       }
     } else g=g.clone();
     geometries.push(g);

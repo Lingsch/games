@@ -3,7 +3,7 @@ import { G, S, X } from './core.js';
 import * as Gm from './game.js';
 import * as R from './rules.js';
 import * as C from './combat.js';
-import { $, initInput, poll } from './ui.js';
+import { $, initInput, poll, card, bind, open } from './ui.js';
 import { title } from './screens.js';
 import './errlog.js';
 import './quests.js';
@@ -120,6 +120,7 @@ import './talk2.js';
 import './fallen.js';
 import './arcana.js'; import './spellart.js'; import './perks.js'; import './character.js'; import './fight.js'; import './foes.js'; import './crafts.js'; import './armory.js'; import './clothes.js'; import './survive.js'; import './locks.js'; import './fates.js'; import './circle.js'; import './college.js'; import './news.js'; import './logsync.js'; import './chargallery.js'; import './artfx.js'; import './music.js'; import './perkwork.js'; import { preload as preloadPeople } from './charmodels.js'; setTimeout(() => { try { preloadPeople(); } catch (e) { } }, 500);      // Build 13.3: the new magic
 import './cheats.js';
+import './realms.js'; import './realmtown.js'; import './yours.js'; import './last.js'; import './reckon.js'; import './again.js'; import './mend.js'; import './shops.js'; import './quiet.js'; import './forge.js'; import './order.js'; import './cradle.js'; import './cup.js'; import './heap.js'; import './fellow.js'; import './tags.js'; import './wares.js'; import './heirs.js'; import './stead.js'; import './renew.js'; import './charm.js'; import './need.js'; import './serve.js'; import './welcome.js'; import './ways.js';      // Builds 17.4 to 17.9: after all the rest, because they put something round what is already there
 import './audio.js';
 import './wildart.js';      // the trees, rocks and plants as models, near by
 import './meadow.js';       // grass and flowers
@@ -151,6 +152,8 @@ try {
   addEventListener('resize', Gm.resize); addEventListener('orientationchange', () => setTimeout(Gm.resize, 250));
   document.addEventListener('visibilitychange', () => { if (document.hidden) { if (playing()) R.save(); } else last = performance.now(); });
   addEventListener('pagehide', () => { if (playing()) R.save(); });
+  // A phone that takes the picture away mostly gives it back when you return, and ground.js fills it again. If it does not, then say so, and open the game anew.
+  { const cv = G.renderer.domElement; let t = 0; const look = () => { if (document.hidden) { t = setTimeout(look, 1500); return; } if (!G.renderer.getContext().isContextLost()) return; open(bind(card({ title: 'The picture is gone', cls: 'sm', noX: true, body: '<p class="say">Your phone has taken back the memory that the picture was drawn in. Nothing is lost. The game was saved when it happened.</p>', foot: '<button class="pri" data-a="anew">Open it again</button>' }), { anew: () => location.reload() }), { name: 'lost' }); }; cv.addEventListener('webglcontextlost', () => { if (playing()) R.save(); clearTimeout(t); t = setTimeout(look, 5000); }); cv.addEventListener('webglcontextrestored', () => clearTimeout(t)); }
   window.wf = { G, S, X, Gm, R, C, step: (n = 1, dt = 1 / 30) => { for (let i = 0; i < n; i++) { poll(); Gm.update(dt); X.questTick?.(dt); } } };      // a handle for testing from the console
   title(); requestAnimationFrame(frame);
 } catch (e) { console.error(e); fade.classList.remove('out'); fade.textContent = 'Wayfarer could not start: ' + (e?.message || e); (window.wfErrors = window.wfErrors || []).push(String(e?.stack || e)); }

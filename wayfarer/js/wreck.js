@@ -18,7 +18,7 @@ import { GB } from './geo.js';
 import { TILE } from './atlas.js';
 import { ITEMS } from './data.js';
 import { EXTRA, PH, BUILDINGS } from './places.js';
-import { landOf, inPlay, hgt } from './world.js';
+import { landOf, inPlay, hgt, env } from './world.js';
 import { DELVE } from './delve.js';
 import { modelled, propGeo, plainGeo } from './propart.js';
 import { put, hasProp, forget, loadProps } from './props.js';
@@ -106,13 +106,23 @@ const canBurn = b => { const l = landOf(b.x, b.z); return l !== 'south' && l !==
 function char(b, c) { if (b._char) { b._char.visible = true; return; } const on = b._char = new THREE.Group(); let k = 0; c.group.add(on); const rn = () => hash2(b.x + k++ * 1.7, b.z, 11) % 1;
   const lay = () => { const g = new GB(); k = 0; g.push(b.x, b.y, b.z, b.yaw || 0); scorch(b, (n, x, y, z, yaw, s, tilt) => { g.push(x, y, z, yaw, s, tilt); if (!put(g, n)) BURN[n](g); g.pop(); }, rn); g.pop(); for (const m of on.children) m.geometry.dispose(); on.clear(); if (g.P.length) on.add(g.mesh(M.world)); forget(); };
   lay(); if (!hasProp('r_soot')) loadProps('fall').then(ok => { if (ok) lay(); }); }      // soot over the openings and the roof gone through (burnt.js)
-function torch(b, c) { BURNT()[b.key] = dayOf(); b.fireT = 26; b.heat = 0; char(b, c); const dr = c.objs.find(o => o.kind === 'door' && o.to === 'in_' + b.key); if (dr) { const id = dr.lockId || dr.cid; if (id) { S.world.unlocked[id] = 1; (S.world.bashed = S.world.bashed || {})[id] = dayOf() + 3; } }
-  X.toast?.(`${b.name || 'The house'} is alight.`, 'warn'); X.sfx?.('land'); G.shake = .4; S.stats.arson = (S.stats.arson || 0) + 1; if (b.owner && b.owner !== 'nobody') Gm.commit('theft', 90); for (const e of G.ents) if (e.ai && !e.dead && Math.hypot(e.x - b.x, e.z - b.z) < 30) e.ai.alertT = 6; X.hint?.('arson', 'Fire spreads', 'Wooden houses burn. The door will stand open and the walls will stay black for six days, and the Watch call it arson: the fine is large. Stone, in the south and east, does not catch.'); }
+// where the flames come out: over the same windows, and through the same places in the roof, that will be black afterwards
+function flamesOf(b) { const F = [], s = Math.sin(b.yaw || 0), k0 = Math.cos(b.yaw || 0); let k = 0; try { scorch(b, (n, x, y, z, yaw, sc) => { const roof = n === 'r_hole', up = roof ? .15 : .7 + (Array.isArray(sc) ? sc[1] : sc) * .7, o = roof ? 0 : .22, lx = x + Math.sin(yaw) * o, lz = z + Math.cos(yaw) * o; F.push({ x: b.x + lx * k0 + lz * s, y: b.y + y + up, z: b.z - lx * s + lz * k0, roof }); }, () => hash2(b.x + k++ * 1.7, b.z, 11) % 1); } catch (e) { console.error('fire', e); } if (!F.length) for (let i = 0; i < 6; i++) F.push({ x: b.x + (Math.random() - .5) * b.w, y: b.y + (b.o?.h || 3) + 1.5, z: b.z + (Math.random() - .5) * b.d, roof: true }); return F; }
+let tF = 0, smk = 0; function blaze(b, c) { const F = b.flames || (b.flames = flamesOf(b)), t = 1 - b.fireT / 26, w = 1 - Math.min(1, (b.wet || 0) / 16) * .7, wall = F.filter(f => !f.roof), roof = F.filter(f => f.roof), r = a => (Math.random() - .5) * a, any = L => L[(Math.random() * L.length) | 0];
+  for (let i = 0, n = Math.round((2 + t * 3) * w); i < n && wall.length; i++) { const f = any(wall.slice(0, 2 + Math.ceil(wall.length * (.3 + t)))); V.fire(f.x + r(.5), f.y + r(.5), f.z + r(.5), (1 + t * .9) * w); } if (t > .12 && roof.length) for (let i = 0, n = Math.round((1 + t * 4) * w); i < n; i++) { const f = any(roof.slice(0, 1 + Math.floor(roof.length * t * 1.6))); V.fire(f.x + r(1), f.y + Math.random() * .8, f.z + r(1), (1.3 + t * 1.8) * w); }
+  if (++smk % 3 === 0) { const f = any(roof.length ? roof : wall), g = .20 + (1 - w) * .5; V.puff(f.x, f.y + 1.6 + t * 1.5, f.z, 1, [g, g * .94, g * .9], 2.2 + t * 1.6); }
+  if (!b.lit) { const f = wall[0] || F[0]; c.fires.push(b.lit = { x: f.x, y: f.y, z: f.z, house: b.key }); } }
+const quench = (b, c) => { if (b.lit) { const i = c.fires.indexOf(b.lit); if (i >= 0) c.fires.splice(i, 1); b.lit = null; } b.flames = null; };
+// alight: it can still be saved, for as long as fireT lasts (mend.js: people run for water, and yours counts)
+function torch(b, c) { b.fireT = 26; b.wet = 0; b.heat = 0;
+  X.toast?.(`${b.name || 'The house'} is alight.`, 'warn'); X.sfx?.('land'); G.shake = .4; S.stats.arson = (S.stats.arson || 0) + 1; if (b.owner && b.owner !== 'nobody') Gm.commit('theft', 90); for (const e of G.ents) if (e.ai && !e.dead && Math.hypot(e.x - b.x, e.z - b.z) < 30) e.ai.alertT = 2; X.hint?.('arson', 'Fire spreads', 'Wooden houses burn. For a little while a house that is alight can still be saved: people will run for water, and so can you. Water and frost put it out. If it is lost it stands black for a week, and then a foreman comes to put it back. The Watch call it arson, and the fine is large. Stone, in the south and east, does not catch.'); }
+function lose(b, c) { BURNT()[b.key] = dayOf(); b.fireT = 0; char(b, c); X.houseLost?.(b); X.fireDone?.(b); X.sfx?.('land'); G.shake = .5; X.toast?.('The roof goes in. There is nothing more that anybody can do for it.', 'warn'); const dr = c.objs.find(o => o.kind === 'door' && o.to === 'in_' + b.key); if (dr) { const id = dr.lockId || dr.cid; if (id) { S.world.unlocked[id] = 1; (S.world.bashed = S.world.bashed || {})[id] = dayOf() + 3; } } }
 let tB = 0;
-{ const t0 = X.fightTick; X.fightTick = dt => { t0?.(dt); const c = G.cell; if (!c?.outdoor) return; const p = G.player; if ((tB -= dt) > 0) return; tB = .5;
-  for (const b of Object.values(BUILDINGS)) { if (!b.w || Math.abs(b.x - p.x) > 120 || Math.abs(b.z - p.z) > 120) continue; const d0 = BURNT()[b.key], on = d0 != null && dayOf() - d0 < 6;
+{ const t0 = X.fightTick; X.fightTick = dt => { t0?.(dt); const c = G.cell; if (!c?.outdoor) return; const p = G.player; if ((tF -= dt) <= 0) { tF = .09; for (const b of Object.values(BUILDINGS)) if (b.fireT > 0) { if (Math.hypot(b.x - p.x, b.z - p.z) < 75) blaze(b, c); } else if (b.lit) quench(b, c); } if ((tB -= dt) > 0) return; tB = .5;
+  for (const b of Object.values(BUILDINGS)) { if (!b.w || Math.abs(b.x - p.x) > 120 || Math.abs(b.z - p.z) > 120) continue; const d0 = BURNT()[b.key], on = X.mendOn ? X.mendOn(b.key, d0) : d0 != null && dayOf() - d0 < 6;
     if (on) char(b, c); else if (b._char) { b._char.visible = false; if (d0 != null) delete BURNT()[b.key]; }
-    if (b.fireT > 0) { b.fireT -= .5; const h = (b.o?.h || 3) + 1; for (let i = 0; i < 3; i++) V.fire(b.x + (Math.random() - .5) * b.w, b.y + h + Math.random(), b.z + (Math.random() - .5) * b.d, 1.6); }
-    if (on || !canBurn(b)) continue; const R0 = Math.max(b.w, b.d) / 2 + 1.4; let hot = false; for (const f of c.burns || []) if (Math.hypot(f.x - b.x, f.z - b.z) < R0 + f.r * .5) { hot = true; break; }
+    if (b.fireT > 0 && ((b.wet || 0) >= 16 || env.rain > .5 && b.fireT < 14)) { b.fireT = 0; b.heat = 0; X.fireDone?.(b); X.toast?.('It is out. The wall is black, and the roof is still there.', 'quest'); S.stats.firesOut = (S.stats.firesOut || 0) + 1; }
+    if (b.fireT > 0) { b.fireT -= .5; X.fireFight?.(b, .5); if (b.fireT <= 0) { lose(b, c); continue; } }
+    if (on || b.fireT > 0 || !canBurn(b)) continue; const R0 = Math.max(b.w, b.d) / 2 + 1.4; let hot = false; for (const f of c.burns || []) if (Math.hypot(f.x - b.x, f.z - b.z) < R0 + f.r * .5) { hot = true; break; }
     if (hot) { b.heat = (b.heat || 0) + 1; V.fire(b.x, b.y + (b.o?.h || 3) * .7, b.z, 1); if (b.heat >= 7) torch(b, c); } else if (b.heat > 0) b.heat -= .5; } }; }
-X.wreckTest = { BR, smash, show, torch, BURNT, canBurn };
+X.wreckTest = { BR, smash, show, torch, lose, BURNT, canBurn };

@@ -51,7 +51,7 @@ export function perceives(e, t) { if (S.cheat?.ghost && t === P() && !(e.ai?.tgt
 // Nothing can hurt a child (17.3): they are out of the way before it lands, and they go and tell somebody. Little Wat
 // is dead already, and one end of his story is a blow, so he is not counted.
 function spared(e) { e.alarm = 14; e.ai.tgt = null; if ((e.tellCd || 0) > G.time) return; e.tellCd = G.time + 15; Gm.bark(e, kid(e.key, 'mam')); Gm.commit('assault', 0, e); }
-export function damage(src, tgt, amt, o = {}) {
+export function damage(src, tgt, amt, o = {}) { if (tgt.kid) return 0;      // a child of your own (cradle.js)
   if (tgt.t === 'npc' && isChild(tgt.npc) && !tgt.npc.look.kind) { if (src === P() && !o.dot && amt > 0) spared(tgt); return 0; }
   if (tgt.dead || amt <= 0 && !o.fx) return 0; const ch = S.cheat; if (ch) { if (tgt === P() && ch.god) return 0; if (src === P() && ch.oneHit && tgt !== P()) { amt = Math.max(amt, (tgt.hp + 50) * 5); o = { ...o, magic: true }; } }      // the testing menu
   const p = P(), el = o.el || 'phys', d = tgt.def || {};
@@ -61,6 +61,7 @@ export function damage(src, tgt, amt, o = {}) {
     const ar = (tgt.t === 'npc' ? (ITEMS[tgt.npc.gear?.chest]?.ar || 2) * 1.3 : d.person ? (ITEMS[d.model?.[2]?.chest]?.ar || 2) * 1.2 : (d.lvl || 1) * .8) + fxMag(tgt, 'armor');
     if (el === 'phys') amt *= 1 - Math.min(.75, ar * .012 * (1 - (o.pierce || 0)));
     if (el === 'phys' && tgt.model.gear?.shield && !o.sneak && !o.unblock && !tgt.act && src && Math.abs(angDiff(tgt.yaw, Math.atan2(src.x - tgt.x, src.z - tgt.z))) < 1.1 && !(tgt.stun > 0)) { if (o.brk || o.power || (tgt.def?.wall && o.stagger)) { tgt.stun = Math.max(tgt.stun || 0, tgt.def?.wall ? 1.8 : 1); tgt.act = null; react(tgt, 'break'); X.impact?.('break', src, tgt); if (src === p) X.toast?.('Guard broken.', 'skill', 'gbreak'); V.burst(tgt.x, tgt.y + 1.2, tgt.z, [1, .8, .4], 10, 5); } else if (tgt.def?.wall || Math.random() < (src === p ? .7 : .28)) { amt *= tgt.def?.wall ? .04 : .15; V.block(tgt.x, tgt.y + 1.2, tgt.z); react(tgt, 'hit'); X.impact?.('guard', src, tgt); X.sfx?.('block'); if (src === p) { X.toast?.(tgt.def?.wall ? 'A shield-bearer. Nothing gets past the front: break the guard with a held blow, stagger them, or get round the side.' : 'Blocked. Break the guard with a held blow, or get behind.', '', 'shieldtip'); if (tgt.def?.wall) X.hint?.('shieldwall', 'Shield-bearers', 'A shield-bearer blocks every blow from the front. Hold the attack for a heavy blow to break the guard, stagger them (hammers, maces, a thrown pot), or dodge round to the side or back.'); } } }
+    if (tgt.tally > 0 && src === p && !o.dot && amt > 0 && X.tallyHit) amt = X.tallyHit(tgt, amt);      // a mark (reckon.js)
     if (src === p) { p.lastHit = tgt; if (tgt.brawl && X.brawlHit) { const r = X.brawlHit(tgt, amt, o); amt = r.amt; if (r.foul && !o.dot) provoke(tgt); } else if (!o.dot) provoke(tgt); }
     else if (src && !tgt.ai.tgt) tgt.ai.tgt = src;
     if (src) tgt.lastBy = src;
@@ -330,7 +331,7 @@ export function updateShots(dt) {
       const ey = e.y + (e.h || 1.6) * .55; let qx = s.x, qy = s.y, qz = s.z; { const dx = s.x - px, dy = s.y - py, dz = s.z - pz, L2 = dx * dx + dy * dy + dz * dz; if (L2 > .04) { const u = Math.max(0, Math.min(1, ((e.x - px) * dx + (ey - py) * dy + (e.z - pz) * dz) / L2)); qx = px + dx * u; qy = py + dy * u; qz = pz + dz * u; } }      // the whole path this frame, so a fast arrow cannot pass through
       if (Math.abs(qy - ey) < (e.h || 1.6) * .6 && Math.hypot(qx - e.x, qz - e.z) < e.r + .32) { hit = e; s.x = qx; s.y = qy; s.z = qz; break; } }
     if (!hit && (s.y < c.hgt(s.x, s.z) + .05 || c.col.blocked(px, pz, s.x, s.z) && s.y < 5)) end = true;
-    if (hit || end) {
+    if (hit || end) { X.shotEnd?.(s, hit);
       if (hit === p && s.owner !== p && p.blocking && p.blockT < .3 && !s.area) { const old = s.owner; s.owner = p; s.vx *= -1.15; s.vz *= -1.15; s.vy = Math.abs(s.vy) * .3 + 1; s.life = 3; s.dmg *= 1.5; if (old && !old.dead) { const dd = Math.hypot(old.x - s.x, old.z - s.z) || 1, sp2 = Math.hypot(s.vx, s.vz); s.vx = (old.x - s.x) / dd * sp2; s.vz = (old.z - s.z) / dd * sp2; } X.toast?.('Sent back.', 'skill', 'parry'); X.sfx?.('anvil'); V.burst(p.x, p.y + 1.2, p.z, [1, 1, .7], 10, 5); continue; }
       if (hit) { let dmg = s.dmg; const o = { el: s.el, ranged: s.ranged, magic: s.magic, silver: s.silver, fx: s.fx, kb: .3, only: s.only };
         if (s.owner === p && s.arrow) { if (s.sneak && hit.ai && !hit.ai.tgt) { const m = R.hasPerk('archery', 4) && s.power > .95 ? 3.5 : 2.5; dmg *= m; o.sneak = true; X.toast?.(`Sneak attack, ${m} times the harm`, 'skill', 'sneakhit'); R.gain('sneak', 7); X.sneakFlash?.(hit, m); } if (s.power > .95 && R.hasPerk('archery', 3)) o.stagger = .7; if (s.y > hit.y + (hit.h || 1.6) * .8 && hit.ai) { dmg *= 2; o.stagger = Math.max(o.stagger || 0, 1); X.toast?.('Headshot.', 'skill', 'headshot'); S.stats.headshots = (S.stats.headshots || 0) + 1; s.head = 1; } X.hitMark?.(s.head); }

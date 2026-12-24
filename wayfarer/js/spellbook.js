@@ -13,6 +13,7 @@
 export const NEW_SKILLS = {
   alter: { n: 'Alteration', g: 'Magic', d: 'Changing what is already there: skin into bark and iron, weight into nothing, water into a floor, the air into something that holds you up.', perks: ['Apprentice spells', 'Journeyman spells', 'Expert spells', 'Master spells'] },
   conj: { n: 'Conjuration', g: 'Magic', d: 'Calling things that come when called: beasts, spirits, stone, and the dead. The second article of the Fourfold Law allows four.', perks: ['Apprentice spells', 'Journeyman spells', 'Expert spells', 'Master spells'] },
+  reck: { n: 'Reckoning', g: 'Magic', d: 'The makers\' own school. It does sums on what is there. Nobody teaches it but the Clerk.', perks: ['Apprentice spells', 'Journeyman spells', 'Expert spells', 'Master spells'] },
   myst: { n: 'Mysticism', g: 'Magic', d: 'Magic that works on magic, and on where you are: sensing, marking, returning, turning spells back, and asking the Four to take you home.', perks: ['Apprentice spells', 'Journeyman spells', 'Expert spells', 'Master spells'] },
 };
 
@@ -281,7 +282,7 @@ function addScrolls({ SPELLS, ITEMS, LOOT }) {
   add('coffin', pickN([...by(0, dark), ...by(1, dark)], 6, 19), .05); add('urn', pickN(by(1, dark), 4, 23), .04); add('coffin', pickN(by(2, dark), 3, 29), .02, 'st_');
   add('shelf', pickN(by(0, legal), 6, 31), .03, 'st_'); add('shelf', pickN(by(1, legal), 6, 37), .02, 'st_');
   add('vault', pickN(by(4, legal), 3, 41), .15, 'st_'); add('camp', pickN(by(1, legal), 4, 43), .04);
-  for (const s of ['firebolt', 'frost', 'holyspark', 'nettlelash']) add('chestGood', [s], .02, 'w_' + 'staff_');
+  for (const s of ['firebolt', 'frost', 'holyspark', 'nettlelash']) add('chestGood', [s], .02, 'w_' + 'staff_'); for (const s of ['spark', 'lightning', 'icespear', 'fireball', 'callwolf']) add('chestGood', [s], .01, 'w_' + 'staff_');
 }
 
 // ---------------- Build 13.7: the elements meet (oil, water, mud, steam) ----------------
@@ -294,16 +295,27 @@ const LIST3 = [
   ['flashfreeze', 'Flash Freeze', 'blast', 1, 26, 'bolt', { dmg: 18, el: 'frost', spd: 26, col: c(.6, .9, 1), fx: [['wet', 1, 6]] }, 'Water and cold together. It freezes far faster than frost alone.'],
 ];
 
+const REC = c(.95, .85, .5);
+// ---------------- Reckoning (reckon.js) ----------------
+const LIST4 = [
+  ['tally', 'Tally', 'reck', 0, 14, 'tally', { col: REC }, 'Marks something. Your next five blows on it count for a third more, and the fifth one crosses it through.'],
+  ['carryover', 'Carry Over', 'reck', 1, 26, 'carry', { amt: 60, col: REC }, 'Sixty health, now. A little later it will be wanted back.'],
+  ['halving', 'Halve', 'reck', 2, 48, 'halve', { col: REC }, 'Takes half of whatever something has left. Very large things only lose a tenth.'],
+  ['correction', 'Correction', 'reck', 3, 62, 'undo', { col: REC }, 'Puts you back where you were eight seconds ago, and as you were.'],
+  ['equals', 'Equals', 'reck', 3, 80, 'equals', { area: 14, col: REC }, 'Adds up the health of everybody near you, and shares it out evenly. You are one of them.'],
+  ['strikeout', 'Strike Out', 'reck', 4, 120, 'strike', { col: REC }, 'Something that is weak enough, or nearly finished, is crossed out. It leaves nothing behind, and nobody remembers it.'],
+];
+
 export function addSpellbook(T) {
   const { SKILLS, SKILL_KEYS, SPELLS, TIER_NEED, CALLINGS, EFFECTS } = T;
   for (const [k, s] of Object.entries(NEW_SKILLS)) if (!SKILLS[k]) { SKILLS[k] = s; SKILL_KEYS.push(k); }
   Object.assign(EFFECTS, NEW_EFFECTS);
   if (TIER_NEED.length < 5) TIER_NEED.push(100);
   for (const [k, sch] of Object.entries(MOVED)) if (SPELLS[k]) SPELLS[k].sch = sch;
-  for (const [id, n, sch, tier, cost, kind, x, d] of [...LIST, ...LIST2, ...LIST3]) SPELLS[id] = { n, sch, tier, cost, kind, ...x, d };
+  for (const [id, n, sch, tier, cost, kind, x, d] of [...LIST, ...LIST2, ...LIST3, ...LIST4]) SPELLS[id] = { n, sch, tier, cost, kind, ...x, d };
   // callings that live by calling things learn the school that calls them
   if (CALLINGS.druid) CALLINGS.druid.maj = ['druid', 'conj', 'spear', 'forage', 'alchemy'];
   if (CALLINGS.gravesinger) CALLINGS.gravesinger.maj = ['necro', 'conj', 'illusion', 'sneak', 'blade'];
   if (T.ITEMS && T.LOOT) addScrolls(T);
 }
-export const SPELL_LIST = [...LIST, ...LIST2, ...LIST3];
+export const SPELL_LIST = [...LIST, ...LIST2, ...LIST3, ...LIST4];

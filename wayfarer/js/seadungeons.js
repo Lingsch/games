@@ -54,7 +54,7 @@ export function dungeon(id, name, map, theme, out, fill) {
     if (!floor(i - 1, j)) gb.plane(S4, 4.4, { p: [x - 2, 2.2, z], r: [0, Math.PI / 2, 0], col: th.wall, tile: TILE.stone, uvS: .4 }); if (!floor(i + 1, j)) gb.plane(S4, 4.4, { p: [x + 2, 2.2, z], r: [0, -Math.PI / 2, 0], col: th.wall, tile: TILE.stone, uvS: .4 }); }
     if (ch === 'w') pool.push([x, z]);
     if (ch === 'E') { c.spots.in = { x, z: z - 1 }; if (!stand(c, 'd_up', { p: [x, 0, z + 2], ry: Math.PI, t: [th.wall[1]], sd: 1 })) { gb.push(x, 0, z + 1.9); gb.box(2, 2.7, .2, { p: [0, 1.35, 0], col: 0x4a3020 }); gb.plane(1.5, 2.3, { p: [0, 1.15, -.12], r: [0, Math.PI, 0], col: 0xcfe4f4, glow: 1 }); gb.pop(); }
-      c.objs.push({ kind: 'door', x, y: 0, z: z + 1.2, r: 1.8, to: 'vale', out, name: 'Out' }); c.fires.push({ x, y: 2.2, z: z + 1, c: [.7, .85, 1] }); }
+      c.objs.push({ kind: 'door', x, y: 0, z: z + 1.2, r: 1.8, to: 'vale', out, name: 'Out' }); c.fires.push({ x, y: 2.2, z: z + 1, c: [.7, .85, 1], day: 1 }); }
     if ((i * 7 + j * 3) % 11 === 0 && ch === '.' && !floor(i, j - 1)) { sconce(x + .8, z - 1.75); sconces.add(i + ',' + j); }
     fill?.(c, ch, x, z, { gb, sconce, px, pz }); }
   gb.plane(cols * S4 + 60, rows * S4 + 60, { p: [0, -.06, 0], r: [-Math.PI / 2, 0, 0], col: 0x1a1612, tile: TILE.cave, uvS: .25 });
@@ -78,7 +78,7 @@ const BUILD = {
       '#m.....m..#',
       '#.##.E.##.#',
       '###########'], 'white', { x: s.x, z: s.z - 4, yaw: Math.PI }, (c, ch, x, z, { gb, sconce }) => {
-      if (ch === 'G') { gb.cyl(.9, 1.1, 1.2, 10, { p: [x, .6, z], col: [0x8a7a5a, 0xd9a441] }); gb.cyl(.7, .7, 1.4, 10, { p: [x, 1.9, z], col: 0xfff6c8, glow: 1, open: true }); c.col.add({ x, z, r: 1.1 }); c.fires.push({ x, y: 2, z, c: [1, .95, .6] });
+      if (ch === 'G') { gb.cyl(.9, 1.1, 1.2, 10, { p: [x, .6, z], col: [0x8a7a5a, 0xd9a441] }); gb.cyl(.7, .7, 1.4, 10, { p: [x, 1.9, z], col: 0xfff6c8, glow: 1, open: true }); c.col.add({ x, z, r: 1.1 }); c.fires.push({ x, y: 2, z, c: [1, .95, .6], day: 1 });
         c.objs.push({ kind: 'touch', id: 'greatlamp', x: x + 1.6, y: 0, z, r: 2.2, name: 'The Great Lamp', verb: 'Light', act: () => X.greatLamp?.() }); }
       if (ch === 'K') c.mobs.push({ mob: 'drownedkeeper', x, z });
       if (ch === 'm') c.mobs.push({ mob: 'drowned', x, z }, { mob: 'drowned', x: x + 1.4, z: z + 1 });

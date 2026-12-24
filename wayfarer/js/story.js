@@ -9,7 +9,7 @@
 //   your enemies hunting you: a bounty, murders, sides you crossed and the lands you let fall all send people after you.
 //   and more: treasure rumours, travelling merchants with odd goods, festivals in towns that are doing well.
 // Everything lives in S.world.saga; quests are made on the fly as QD['gq'+n] and rebuilt after a load.
-import { G, S, X, on, dayOf, hourOf, pick } from './core.js';
+import { G, S, X, on, dayOf, hourOf, pick, lapsed } from './core.js';
 import * as R from './rules.js';
 import * as Gm from './game.js';
 import { ITEMS } from './data.js';
@@ -89,7 +89,7 @@ function finish(g, line) { g.state = 100; set(g.id, 100); if (g.reward) pay(g.re
 export const ACT = new Map();
 function genTick() {
   for (const g of SG().gen) { if (g.state === 100 || st(g.id) !== 10) continue; const at = g.at && spot(g.at);
-    if (g.mobs && at) { let a = ACT.get(g.id); if (!a && near(at, g.kind === 'raid' || g.kind === 'retake' ? 60 : 34)) { a = []; for (const [mk, n, name, hpM] of g.mobs) for (let i = 0; i < n; i++) { const q = Gm.safeSpot(at.x + (i - n / 2) * 3 + rnd(3), at.z - 14 - (name ? 4 : 0)), m = Gm.spawnMob(mk, q.x, q.z, {}); if (name) m.name = name; const k = Math.max(1, 1 + (lvl() - (m.lvl || 1)) * .07) * (hpM || 1); m.hp = m.hpMax = Math.round(m.hpMax * k); m.hostilePC = true; m.ai.tgt = G.player; a.push(m); } ACT.set(g.id, a); X.toast?.(g.kind === 'raid' ? `They are here. ${g.name}!` : g.kind === 'rescue' ? 'You can hear voices. There is somebody tied to a tree.' : g.kind === 'bounty' ? `${g.mobs[g.mobs.length - 1][2]} turns round, and smiles at you.` : 'There they are.', 'warn'); X.sfx?.('alarm'); }
+    if (g.mobs && at) { let a = ACT.get(g.id); if (lapsed(a)) { for (const m of a) if (!m.dead && !m.gone) Gm.removeEnt(m); ACT.delete(g.id); a = null; } if (!a && near(at, g.kind === 'raid' || g.kind === 'retake' ? 60 : 34)) { a = []; for (const [mk, n, name, hpM] of g.mobs) for (let i = 0; i < n; i++) { const q = Gm.safeSpot(at.x + (i - n / 2) * 3 + rnd(3), at.z - 14 - (name ? 4 : 0)), m = Gm.spawnMob(mk, q.x, q.z, {}); if (name) m.name = name; const k = Math.max(1, 1 + (lvl() - (m.lvl || 1)) * .07) * (hpM || 1); m.hp = m.hpMax = Math.round(m.hpMax * k); m.hostilePC = true; m.ai.tgt = G.player; a.push(m); } ACT.set(g.id, a); X.toast?.(g.kind === 'raid' ? `They are here. ${g.name}!` : g.kind === 'rescue' ? 'You can hear voices. There is somebody tied to a tree.' : g.kind === 'bounty' ? `${g.mobs[g.mobs.length - 1][2]} turns round, and smiles at you.` : 'There they are.', 'warn'); X.sfx?.('alarm'); }
       else if (a && a.every(m => m.dead)) { ACT.delete(g.id); if (g.giver) { set(g.id, 20); X.toast?.(QD[g.id].stages[20], 'quest'); } else finish(g, QD[g.id].stages[100]); }
       else if (a && !near(at, 140)) { for (const m of a) if (!m.dead) Gm.removeEnt(m); ACT.delete(g.id); } }
     if (g.kind === 'skirmish' && at && near(at, 34) && !g.chosen) { g.chosen = 'ask'; X.sagaSide?.(g); } else if (g.kind === 'skirmish' && g.chosen === 'ask' && !g.won && at && !near(at, 60)) g.chosen = null;

@@ -95,7 +95,9 @@ export function startGame() {
   p.shadow = new THREE.Mesh(shadowGeo, shadowMat); p.shadow.renderOrder = 1; G.paused = false; G.menu = null; p.dead = false;
   if (S.opts?.q != null && S.opts.q !== G.quality) { G.quality = S.opts.q; resize(); }
   for (const s of SPAWNS) s.ents = null; for (const k in G.cells) if (k !== 'vale') delete G.cells[k]; ponySync();
-  enterCell(S.cell || 'vale', { x: S.pos.x, z: S.pos.z, yaw: S.pos.yaw, back: S.pos.out }, true);
+  // where it was saved; if that place is not there any more (a newer build may have taken it away), the town that it was in; and if that fails too, the Vale
+  { const was = S.cell || 'vale', out = S.pos.out, far = /^(?!far_)[a-z]+_(\d+)_(\d+)/.exec(was), door = out ? { x: out.x, z: out.z, yaw: out.yaw } : null, L = [[was, { x: S.pos.x, z: S.pos.z, yaw: S.pos.yaw, back: out }]]; if (far) L.push([`far_${far[1]}_${far[2]}`, door || {}]); if (was !== 'vale') L.push(['vale', !far && door || { x: 2, z: 60, yaw: Math.PI }]);
+    for (const [id, at] of L) try { enterCell(id, at, true); if (id !== was) X.toast?.('The place where you stopped is not there any more. You are outside.', 'warn'); break; } catch (e) { if (id === L[L.length - 1][0]) throw e; console.warn(`a game saved in ${id}: ${e.message}`); if (G.cell) G.scene.remove(G.cell.group); G.cell = null; delete G.cells[id]; G.ents.length = 0; } }
   // Build 12.2: towns were rebuilt, so an old save may stand where a building now is; step out of it
   { const c = G.cell, pl = G.player; if (c?.outdoor && c.col?.resolve && pl) { const q = { x: pl.x, z: pl.z }; c.col.resolve(q, .6); if (Math.hypot(q.x - pl.x, q.z - pl.z) > .01) { pl.x = q.x; pl.z = q.z; } } }
 }
@@ -124,7 +126,7 @@ function updateSchedules() {
   const c = G.cell, h = hourOf(), p = G.player;
   for (const id in NPCS) { const n = NPCS[id]; if (!npcAlive(id) || FL().includes(id)) continue; const pl = whereIs(n, h), here = !pl.gone && pl.cell === c.id, e = G.ents.find(q => q.key === id);
     if (e && (e.dead || e.hostilePC || e.talking || e.ai.tgt || e.alarm > 0)) continue; const k = plKey(pl);
-    if (here && !e) { const rp = resolvePlace(c, n, pl), d = doorOf(c, n, null), far = !d || Math.hypot(d.x - p.x, d.z - p.z) > 70; const ne = spawnNPC(id, far ? rp : { x: d.x, z: d.z }); ne.plKey = k; if (far) settle(ne, rp); else { ne.goal = rp; ne.path = null; } }
+    if (here && !e) { const rp = resolvePlace(c, n, pl), d = doorOf(c, n, null), far = !d || Math.hypot(d.x - p.x, d.z - p.z) > 70 || Math.hypot(d.x - rp.x, d.z - rp.z) > 240; /* (whoever lives in another land now does not come out of the old front door first) */ const ne = spawnNPC(id, far ? rp : { x: d.x, z: d.z }); ne.plKey = k; if (far) settle(ne, rp); else { ne.goal = rp; ne.path = null; } }
     else if (e && e.plKey !== k) { e.plKey = k; e.asleep = false; e.pose = null; e.path = null; e.leaveT = 0;
       if (here) { e.goal = resolvePlace(c, n, pl); e.leaving = false; } else { const d = doorOf(c, n, pl); if (!d || dist(e, p) > 70) { removeEnt(e); continue; } e.goal = { x: d.x, z: d.z }; e.leaving = true; } }
   }
@@ -164,7 +166,7 @@ function updatePlayer(dt) {
   const p = G.player, I = G.input, c = G.cell; if (p.dead) { p.deadT = (p.deadT || 0) + dt; return; }
   p.stun = Math.max(0, (p.stun || 0) - dt); const held = p.fx.some(f => f.id === 'hold') || p.stun > 0;
   let mx = I.mx, my = I.my; if (G.cut) { mx = my = 0; I.jumpTap = false; } if (p.seat) { if (Math.hypot(mx, my) > .3 || I.jumpTap) { X.stand?.(); I.jumpTap = false; } else { mx = my = 0; p.x = p.seat.x; p.z = p.seat.z; p.yaw = p.seat.yaw; p.vx = p.vz = 0; } } if (G.crow) { G.crow.mx = mx; G.crow.flap = G.crow.flap || !!I.jumpTap; mx = my = 0; I.jumpTap = false; } const mag = Math.min(1, Math.hypot(mx, my)); if (mag > 1e-3) { mx /= Math.max(1, Math.hypot(I.mx, I.my)); my /= Math.max(1, Math.hypot(I.mx, I.my)); }
-  const a = G.camYaw, dx = -Math.sin(a) * my + Math.cos(a) * mx, dz = -Math.cos(a) * my - Math.sin(a) * mx, enc = R.carried() > R.carryMax(), ath = R.sk('athletics');
+  const a = G.camYaw + (X.reel?.(p) || 0), dx = -Math.sin(a) * my + Math.cos(a) * mx, dz = -Math.cos(a) * my - Math.sin(a) * mx, enc = R.carried() > R.carryMax(), ath = R.sk('athletics');
   if (I.sneakTap && !p.swim && !p.ride) { p.sneak = !p.sneak; X.sfx?.('ui'); } if (p.swim || p.ride) p.sneak = false; if (I.sneakTap && p.swim) p.dive = !p.dive; if (!p.swim) p.dive = false;      // Build 15.0: sneak while swimming dives
   const sprint = !p.ride && I.sprint && mag > .5 && p.st > 1 && !enc && !p.sneak && !p.blocking && !p.act && !p.aim && p.grounded;
   let spd = p.swim ? (2.3 + R.sk('swim') * .025) * (R.hasPerk('swim', 1) ? 1.5 : 1) * (R.hasPerk('athletics', 2) ? 1.33 : 1) : p.sneak ? 1.9 + R.sk('sneak') * .014 : sprint ? 6.9 + ath * .022 : 4.5 + ath * .012;
@@ -238,6 +240,7 @@ export function bark(e, text) { X.bark?.(e, text); }
 const passing = t => { const A = String(t).match(/[^.!?]+[.!?]+(\s|$)/g) || [t]; let out = ''; for (const q of A) { if (out && (out + q).length > 72) break; out += q; if (out.length > 34) break; } return out.trim(); };
 function makePath(e, g) { const pts = [], town = q => Math.hypot(q.x, q.z) < 45.5; if (G.cell.outdoor && town(e) && town(g) && Math.hypot(g.x - e.x, g.z - e.z) > 12) { const acc = q => Math.abs(q.x) < Math.abs(q.z) ? { x: 0, z: q.z } : { x: q.x, z: 0 }, a = acc(e), b = acc(g); pts.push(a); if ((a.x === 0) !== (b.x === 0)) pts.push({ x: 0, z: 0 }); pts.push(b); } pts.push(g); return pts; }
 export function npcIdle(e, dt, spd) {
+  if (e.srv && X.srvStep?.(e, dt)) return;      // carrying a cup across the room (serve.js)
   const n = e.npc, p = G.player, A = e.ai, dp = dist(e, p), c = G.cell;
   if (n.guard && S.bounty > 0 && !e.hostilePC && !G.menu && !p.dead && !(R.wearing('watch') && dp > 2.6 && S.bounty < 500)) { const see = C.perceives(e, p); A.chase = see ? 5 : (A.chase || 0) - dt;
     if (A.chase > 0) { if (S.bounty > 2000 || S.world.flags.resist === dayOf()) { e.hostilePC = true; bark(e, 'There! Take them down!'); return; } e.asleep = false;
@@ -271,6 +274,7 @@ X.movedGoods = o => {
   bark(e,'Put that back!');
 };
 export function commit(type, val = 0, victim, except, goods) {
+  if (type === 'theft' && goods?.item) X.stolen?.(goods, val);      // shops.js: somebody will miss it
   const p = G.player, W = []; for (const e of G.ents) if (e.t === 'npc' && !e.dead && e.law && !e.asleep && !e.sagaHelp && e !== except && (e === victim || C.perceives(e, p))) W.push(e);
   // Record only first-hand recognition. Other witnesses still use normal law.
   if (type==='theft' && goods?.item && goods.owner) {
@@ -288,6 +292,7 @@ export function clearCrime() { S.bounty = 0; delete S.world.flags.resist; for (c
 function confiscate() { const ev = S.world.cont.evidence = S.world.cont.evidence || []; let n = 0; for (const e of S.inv.slice()) if (e.s > 0) { const k = Math.min(e.s, e.n); ev.push([e.id, k]); n += k; e.s = 0; R.removeItem(e.id, k); } return n; }
 export function payFine(frac = 1, keep = false) { const cost = Math.round(S.bounty * frac); if (S.gold < cost) return false; S.gold -= cost; const n = keep ? 0 : confiscate(); clearCrime(); X.toast?.(`You have paid ${cost}.${n ? ` They have taken back ${n} stolen thing${n > 1 ? 's' : ''}.` : ''}`); X.sfx?.('coin'); return true; }
 export function goToJail() {
+  if (X.jailFree?.()) { const n = confiscate(), b = Math.round(S.bounty / 2); clearCrime(); S.bounty = b; S.stats.jailed++; passTime(26 - hourOf() > 0 ? 26 - hourOf() : 4, false, true); enterCell('vale', { x: 8.2, z: -20, yaw: -Math.PI / 2 }); X.toast?.(`Somebody came by at two in the morning, and had a key.${n ? ' What you stole is still in the evidence chest.' : ''} They are looking for you (${b}).`, 'quest'); return { days: 0, lost: [] }; }      // a friend with a key (order.js)
   const days = clamp(Math.ceil(S.bounty / 120), 1, 7), n = confiscate(), keys = Object.keys(S.skills).filter(k => S.skills[k].v > 6); let lost = [];
   for (let i = 0; i < days && keys.length; i++) { const k = keys.splice((Math.random() * keys.length) | 0, 1)[0]; S.skills[k].v--; S.skills[k].xp = 0; lost.push(k); }
   clearCrime(); S.stats.jailed++; passTime(days * 24 - hourOf() + 8, false, true); enterCell('vale', { x: 8.2, z: -20, yaw: -Math.PI / 2 });
@@ -296,7 +301,7 @@ export function goToJail() {
 export function resist() { S.world.flags.resist = dayOf(); S.bounty += 100; for (const e of G.ents) if (e.npc?.guard && dist(e, G.player) < 60) { e.hostilePC = true; e.ai.tgt = G.player; } }
 
 // ---------- what you can touch ----------
-const ownerAlive = o => !!o && o !== 'nobody' && o !== 'gilt' && o !== 'choir' && (NPCS[o] ? npcAlive(o) : true) && !(S.fac[o] > 0);
+const ownerAlive = o => !S.world?.allMine && !!o && o !== 'nobody' && o !== 'gilt' && o !== 'choir' && (NPCS[o] ? npcAlive(o) : true) && !(S.fac[o] > 0);
 export const owned = o => ownerAlive(o.owner);
 function closedNow(o) { if (!o.hours) return false; const h = hourOf(), [a, b] = o.hours, hh = h < a && b > 24 ? h + 24 : h; return !(hh >= a && hh < b); }
 export function lockState(o) { const closed = closedNow(o), id = o.lockId || o.cid; if (!o.lock && !closed) return null; if (closed ? S.world.unlocked[id + '@' + dayOf()] : S.world.unlocked[id]) return null; return { lvl: closed ? Math.max(o.lock || 0, 2) : o.lock, key: !!o.key && R.itemCount(o.key) > 0, id: closed ? id + '@' + dayOf() : id, closed }; }
@@ -305,7 +310,7 @@ function updateFocus() {
   for (const o of c.objs) { if (o.gone) continue; const dx = o.x - p.x, dz = o.z - p.z; if (dx > 8 * far || dx < -8 * far || dz > 8 * far || dz < -8 * far) continue; if (o.kind === 'plant' && X.picked(o.id)) continue; if (o.kind === 'dig' && S.world.flags['dug_' + o.id]) continue;
     const d = Math.hypot(dx, dz); if (d > o.r * (o.kind === 'item' || o.kind === 'container' ? far : 1) || Math.abs((o.y || 0) - p.y) > 3.6) continue; const a = d < .7 ? 0 : Math.abs(angDiff(fy, Math.atan2(dx, dz))); if (a > 1.9) continue; const s = d + a * 1.1 - (o.kind === 'door' ? .3 : o.kind === 'item' ? .9 : 0); if (s < bs) { bs = s; best = { ob: o }; } }
   for (const e of G.ents) { if (e === p || e.gone) continue; const d = dist(e, p); if (d > 2.6 + e.r) continue; if (e.dead) { if (!(e.loot && e.loot.length)) continue; } else if (e.def?.catchme) { /* the fair's piglet can be grabbed at */ } else if (e === p.ride || ((e.def?.mount || e.def?.pet) && !e.ai.tgt && !e.hostilePC && !(e.ai.alertT > 0))) { /* a pony will be ridden, a dog patted */ } else if (X.canHail?.(e)) { /* a necromancer can speak to the dead */ } else if (!e.yielded && (e.t !== 'npc' || e.hostilePC || C.hostile(e, p))) continue;
-    const mine = e === p.ride; if (mine && p.an.speed > 2.2) continue; const a = mine ? 0 : Math.abs(angDiff(fy, Math.atan2(e.x - p.x, e.z - p.z))); if (a > 1.8) continue; const s = mine ? 6 : d + a * 1.1 - .5; if (s < bs) { bs = s; best = { ent: e }; } }
+    const mine = e === p.ride; if (mine && p.an.speed > 2.2) continue; const a = mine ? 0 : Math.abs(angDiff(fy, Math.atan2(e.x - p.x, e.z - p.z))); if (a > 1.8) continue; const s = mine ? 6 : d + a * 1.1 - .5 - (e.t === 'npc' && !e.dead && !e.yielded ? 2 * clamp((.45 - a) / .15, 0, 1) : 0); if (s < bs) { bs = s; best = { ent: e }; } }      // somebody you are looking at comes before what lies on the counter between you
   G.focus = X.thingFocus ? X.thingFocus(best, bs) : best;      // everything.js: whatever else is standing there
   if (useQ) { if (G.time > useQ || G.menu || p.dead) useQ = 0; else if (!p.act && G.focus) { useQ = 0; interact(); } }
 }
@@ -330,7 +335,7 @@ export function focusInfo(f) {
     case 'casement': return {name:o.name,verb:o.open?'Close':'Open',sub:'Pick the plants below the sill'};
     case 'door': if (o.rubble && !S.world.flags[o.rubble]) return { name: o.name, verb: 'Clear the fall', sub: 'caved in' }; if (o.web && !S.world.flags[o.web]) return { name: o.name, verb: 'Burn the webs', sub: 'webbed shut' }; return { name: o.name, verb: lv || (o.returnStreet || o.to === 'vale' ? 'Leave' : 'Enter'), red: !!lk && !lk.key && owned(o) };
     case 'container': return { name: o.name, verb: knowsDeskCode(o,lk) ? 'Try combination' : lv || (G.cell.chests?.get(o)?.open ? 'Browse' : 'Open'), red: owned(o) }; case 'celldoor': return { name: o.name, verb: lv || 'Pass', red: !!lk && !lk.key };
-    case 'item': { const it = ITEMS[o.item]; return { name: it.name + (o.n > 1 ? ` (${o.n})` : ''), verb: owned(o) ? 'Steal' : 'Take', red: owned(o), val: it.val }; }
+    case 'item': { const it = ITEMS[o.item], own = owned(o), sale = own && X.forSale?.(o, o.item, o.n); return { name: it.name + (o.n > 1 ? ` (${o.n})` : ''), verb: sale ? 'Buy' : own ? 'Steal' : 'Take', red: own && !sale, val: sale ? sale.n : it.val }; }
     case 'plant': { const pl = PLANTS[o.plant.kind]; return { name: pl.n, verb: owned(o) ? 'Steal' : pl.tool ? 'Mine' : 'Pick', red: owned(o) }; }
     case 'bed': return { name: o.name, verb: 'Sleep', red: owned(o) && !o.rent }; case 'seat': return { name: o.name, verb: 'Sit' }; case 'ferry': return { name: o.name, verb: 'Ring' }; case 'station': return { name: o.name, verb: 'Use' }; case 'waystone': return { name: o.name, verb: S.world.ways[o.id] ? 'Travel' : 'Touch' };
     case 'well': return { name: o.name, verb: 'Drink' }; case 'shrine': return { name: o.name, verb: 'Pray' }; case 'board': return { name: o.name, verb: 'Read' }; case 'lamp': return { name: o.name, verb: S.world.lampsOut[o.id] ? 'Light' : 'Snuff' };
@@ -408,12 +413,12 @@ export function interact() {
   }
   if (o.kind === 'container') { if (lk) return tryLock(o, lk, picked => { if (picked && owned(o)) commit('lockpick', 0); openStorage(o); }); X.sfx?.('open'); return openStorage(o); }
   if (o.kind === 'celldoor') { const pass = () => { X.sfx?.('door'); p.z = p.z < o.z ? o.z + 1.1 : o.z - 1.1; p.x = o.x; camT.set(p.x, p.y + 1.5, p.z); emit('pass', o.lockId || o.cid); }; if (lk) return tryLock(o, lk, picked => { if (picked) commit('lockpick', 0); pass(); }); return pass(); }
-  if (o.kind === 'item') { if (o.movable && S.world.displayPositions) delete S.world.displayPositions[o.id]; const own = owned(o), it = ITEMS[o.item]; R.addItem(o.item, o.n, own); o.gone = true; if (o.mesh) o.mesh.visible = false; if (o.drop) { const i = S.world.drops.indexOf(o.drop); if (i >= 0) S.world.drops.splice(i, 1); } else S.world.taken[o.id] = 1;
+  if (o.kind === 'item') { const sale = owned(o) && X.forSale?.(o, o.item, o.n); if (sale && !X.buyShelf(sale, o.item, o.n, o.id)) return; if (o.movable && S.world.displayPositions) delete S.world.displayPositions[o.id]; const own = owned(o) && !sale, it = ITEMS[o.item]; R.addItem(o.item, o.n, own); o.gone = true; if (o.mesh) o.mesh.visible = false; if (o.drop) { const i = S.world.drops.indexOf(o.drop); if (i >= 0) S.world.drops.splice(i, 1); } else S.world.taken[o.id] = 1;
     p.act = { name: 'pickup', t: 0, dur: .32, hitU: 2 }; X.sfx?.(o.item === 'gold' ? 'coin' : 'pick'); X.toast?.(`${it.name}${o.n > 1 ? ' ×' + o.n : ''}`, 'loot'); if (own) commit('theft', it.val * o.n,undefined,undefined,o); emit('take', o.item); return; }
   if (o.kind === 'plant') { const pl = PLANTS[o.plant.kind]; if (pl.tool && !S.inv.some(e => ITEMS[e.id].tool === pl.tool)) { X.toast?.('You need a pickaxe.', 'warn'); return; }
     let n = pl.n2 ? pl.n2[0] + Math.floor(Math.random() * (pl.n2[1] - pl.n2[0] + 1)) : 1; if (R.hasPerk('forage', 4) || (R.hasPerk('forage', 1) && Math.random() < .35)) n *= 2; const own = owned(o); R.addItem(pl.give, n, own); S.world.picked[o.id] = dayOf(); if (o.plant.mesh) o.plant.mesh.visible = false;
     p.act = { name: pl.tool ? 'chop' : 'pickup', t: 0, dur: pl.tool ? .6 : .34, hitU: 2 }; X.sfx?.(pl.tool ? 'anvil' : 'pick'); X.toast?.(`${ITEMS[pl.give].name}${n > 1 ? ' ×' + n : ''}`, 'loot'); R.gain('forage', pl.tool ? 4 : 3); if (own) commit('theft', ITEMS[pl.give].val * n + 2); emit('take', pl.give); return; }
-  if (o.kind === 'bed') { if (G.combatT > 0) { X.toast?.('Not while something is trying to kill you.', 'warn'); return; } if (o.rent && !(S.world.flags.rent > S.clock) && !S.world.flags.innRoom) { X.toast?.('You have to pay for the bed first.', 'warn'); return; } return X.sleep?.(o); }
+  if (o.kind === 'bed') { if (G.combatT > 0) { X.toast?.('Not while something is trying to kill you.', 'warn'); return; } if (o.rent && !(S.world.flags.rent > S.clock) && !S.world.flags.innRoom) { if (X.payBed) X.payBed(o); else X.toast?.('You have to pay for the bed first.', 'warn'); return; } return X.sleep?.(o); }
   if (o.kind === 'station') return X.craft?.(o.st, o);
   if (o.kind === 'waystone') { if (!S.world.ways[o.id]) { S.world.ways[o.id] = 1; V.burst(o.x, o.y + 2.4, o.z, [.5, .9, 1], 16, 3); X.sfx?.('cast'); X.toast?.('The waystone will know you now.', 'quest'); emit('way', o.id); return; } return X.waystone?.(o); }
   if (o.kind === 'well') { if (X.heldWater?.(o)) return; p.st = R.maxSt(); X.sfx?.('drink'); X.toast?.('It is cold. It tastes of stone.'); return; }
@@ -583,11 +588,11 @@ export function passTime(hours, sleeping, quiet) {
 export function northRecovery() {
   return !!(S.world.vfall?.fall && !S.world.flags.necropolis && BUILDINGS.schapel && X.playerLand?.() === 'north');
 }
-export function reviveAtTemple(lost) {
+export function reviveAtTemple(lost) { const kept = X.carriedHome?.(); if (kept) lost = 0;
   const p = G.player; S.gold = Math.max(0, S.gold - lost); p.dead = false; p.deadT = 0; p.act = null; p.glide = false; p.barrel = false; p.boat = false; if (S.world.boat) S.world.boat.on = false; if (p.ride) getDown(true); p.fx = []; G.combatT = 0; G.threat = false; G.lockOn = null;
   for (const e of G.ents) if (e.ai?.tgt === p) { e.ai.tgt = null; e.ai.alertT = 0; if (e.t !== 'npc') e.hostilePC = false; }
   S.clock += 12 * 60; S.stats.deaths = (S.stats.deaths || 0) + 1; p.hp = R.maxHp() * .5; p.mp = R.maxMp() * .5; p.st = R.maxSt(); const w = X.farWake?.(); if (w) enterCell(w.id, w.at); else { if (S.world.far?.cur) S.world.far.cur = null; } if (!w) enterCell(northRecovery() ? 'in_schapel' : BUILDINGS.temple ? 'in_temple' : 'vale');
-  X.toast?.(w ? w.toast : `You wake up in the temple. ${lost} coin has gone to the Four.`); emit('revived'); R.save();
+  X.toast?.(w ? w.toast : kept ? 'You wake up in the temple. Two people from the meeting carried you here, and have gone home again. Nothing is missing.' : `You wake up in the temple. ${lost} coin has gone to the Four.`); emit('revived'); R.save();
 }
 export function refreshPlants() { for (const ch of chunks) if (ch.built) for (const pl of ch.plants) if (pl.mesh) pl.mesh.visible = !X.picked(pl.id); }
 
@@ -606,7 +611,7 @@ const rideLift = p => { const q = p.ride.model; return q?.seat ? (q.body.positio
 function animEnt(e, dt) {
   const m = e.model, st = e.ast || (e.ast = {}), p = G.player; st.speed = e.an.speed; st.dead = e.dead ? Math.min(1, e.deadT / .55) : 0; st.act = e.act ? { name: e.act.name, u: Math.min(1, e.act.t / e.act.dur), c: S.opts?.newAnim === false ? null : e.act.clip, hk: e.act.hk, dir: e.act.dir, h: e.act.hitU > 1 ? .55 : e.act.hitU, k: e.act.heavy ? 1.45 : e.act.lunge ? 1.25 : 1, upper: e.act.upper } : null; st.hurt = e.hurt;
   if (e === p) { st.work = G.busk ? 'fiddle' : p.gesture ? p.gesture.name : null; st.sit = !!p.seat; st.sneak = p.sneak; st.block = p.blocking; st.air = !p.grounded && !p.swim; st.swim = p.swim; st.aim = p.aim || 0; st.push = !!p.pushing && !p.act; st.mood = null; st.ride = p.ride ? rideLift(p) : 0; if (p.ride) st.air = false; st.glide = !!p.glide; if (p.glide) st.air = false; const t = G.lockOn || G.focus?.ent || G.focus?.ob; st.look = t && t !== p && !G.menu ? lookAt(p, t, 9) : 0; if (!st.look && p.an.speed < .1 && !p.act && !p.swim) st.look = glance(p); }
-  else { const busy = e.ai.tgt || e.goal || e.ai.alertT > 0 || e.dead; st.talk = e.talking; st.work = busy ? null : e.pose?.act && e.pose.act !== 'sit' ? e.pose.act : e.work || null; st.sit = !busy && e.pose?.act === 'sit'; st.sleep = e.asleep && !e.dead; st.bedY = .52; st.graze = e.ai.graze && !e.ai.tgt; st.air = !!e.fly; st.aim = e.act?.name === 'shoot' ? 1 : 0; st.mood = e.yielded ? 'hurt' : e.ai.tgt ? 'angry' : null;
+  else { const busy = e.ai.tgt || e.goal || e.ai.alertT > 0 || e.dead; st.talk = e.talking; st.work = e.bear || (busy ? null : e.pose?.act && e.pose.act !== 'sit' ? e.pose.act : e.work || null); st.sit = !busy && e.pose?.act === 'sit'; st.sleep = e.asleep && !e.dead; st.bedY = .52; st.graze = e.ai.graze && !e.ai.tgt; st.air = !!e.fly; st.aim = e.act?.name === 'shoot' ? 1 : 0; st.mood = e.yielded ? 'hurt' : e.ai.tgt ? 'angry' : null;
     st.look = m.kind !== 'human' || busy || e.asleep ? 0 : e.sees || e.talking ? lookAt(e, p, 7) : !st.work && !st.sit && e.an.speed < .1 ? glance(e) : 0;
     if ((st.work === 'sing' || st.work === 'fiddle') && Math.random() < dt * 1.5 && dist(e, p) < 40) { V.note(e.x, e.y + 2, e.z); if (Math.random() < .3) X.sfx?.(st.work === 'fiddle' ? 'fiddle' : 'sing'); } }
   st.hurtA = e.hurtA || 0; const rx = S.opts?.newAnim === false ? null : reactNow(e, dt);
@@ -662,7 +667,7 @@ function updateLights(dt) {
   if (c.outdoor && env.night > .7 && !(env.rain > .1) && Math.random() < dt * 8) { const a = Math.random() * TAU, r = 2 + Math.random() * 12, x = p.x + Math.sin(a) * r, z = p.z + Math.cos(a) * r, y = c.hgt(x, z); if (y > (c.water ?? -99) + .2 && Math.hypot(x, z) > 58 && landOf(x, z) !== 'east') V.firefly(x, y + .4 + Math.random() * 1.3, z); }      // fireflies over the fields at night
   if (c.outdoor && c.water != null && Math.random() < dt * .6) { const a = Math.random() * TAU, r = 8 + Math.random() * 24, x = p.x + Math.sin(a) * r, z = p.z + Math.cos(a) * r; if (c.hgt(x, z) < c.water - 1.2) V.splash(x, c.water, z, 2); }      // fish rising
   tSmoke -= dt; if (tSmoke <= 0) { tSmoke = .55; for (const e of c.emit) if (Math.hypot(e.x - p.x, e.z - p.z) < 110 && !X.coldHearth?.(e)) V.smoke(e.x, e.y, e.z); }
-  tFire -= dt; if (tFire <= 0) { tFire = .09; for (const f of c.fires) if (Math.hypot(f.x - p.x, f.z - p.z) < 30) V.fire(f.x, f.y, f.z, .5, f.c); if (S.eq.light === 'torch' && p.model.mounts.off) V.fire(p.x + Math.sin(p.yaw + 1.2) * .35, p.y + 1.55 * p.model.L.h, p.z + Math.cos(p.yaw + 1.2) * .35, .3); }
+  tFire -= dt; if (tFire <= 0) { tFire = .09; for (const f of c.fires) if (!f.day && Math.hypot(f.x - p.x, f.z - p.z) < 30) V.fire(f.x, f.y, f.z, .5, f.c); if (S.eq.light === 'torch' && p.model.mounts.off) V.fire(p.x + Math.sin(p.yaw + 1.2) * .35, p.y + 1.55 * p.model.L.h, p.z + Math.cos(p.yaw + 1.2) * .35, .3); }
 }
 export function update(dt) {
   const p = G.player, c = G.cell; if (!p || !c) return; let sdt = dt; if (G.hitStop > 0) { G.hitStop -= dt; sdt = dt * .06; }

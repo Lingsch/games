@@ -238,7 +238,7 @@ let spawnT = 0;
 function ruin(dt) { const v = VF(); if (!v.fall || v.closed || G.cell?.id !== 'vale' || X.playerLand?.() !== 'vale' || G.menu) return; spawnT -= dt; if (spawnT > 0) return; spawnT = 3;
   const p = G.player; if (!p || p.dead) return; const F = FALLS[v.fall.line], mine = G.ents.filter(e => e.ruin && !e.ruinBoss && !e.dead && !e.gone);
   for (const e of mine) if (Math.hypot(e.x - p.x, e.z - p.z) > 120) Gm.removeEnt(e);
-  const ease = X.sagaEase?.(); if (mine.length >= (ease ? 1 : S.world.vfall.bossDown ? 2 : 3) + Math.ceil(v.fall.sev / 2) * (S.world.vfall.bossDown ? 1 : 2)) return; const a = Math.random() * Math.PI * 2, r = 26 + Math.random() * 18, x = p.x + Math.sin(a) * r, z = p.z + Math.cos(a) * r;
+  const ease = X.sagaEase?.() || v.fall.line === 'you'; if (mine.length >= (ease ? 1 : S.world.vfall.bossDown ? 2 : 3) + Math.ceil(v.fall.sev / 2) * (S.world.vfall.bossDown ? 1 : 2)) return; const a = Math.random() * Math.PI * 2, r = 26 + Math.random() * 18, x = p.x + Math.sin(a) * r, z = p.z + Math.cos(a) * r;
   if (landOf(x, z) !== 'vale' || X.ruinSafe?.(x, z) || X.ruinSafe?.(p.x, p.z)) return; const mk = F.mobs[Math.floor(Math.random() * F.mobs.length)], d = MOBS[mk]; if (!d) return;
   const L = ease ? (S.lvl || 1) + 2 : Math.max(30, (S.lvl || 1) + 14), kx = L / Math.max(1, d.lvl), e = Gm.spawnMob(mk, x, z, { r: 30 });
   e.ruin = 1; e.lvl = L; e.def = { ...d, dmg: Math.round((d.dmg || 8) * Math.min(6, 1 + kx * .35)), loot: [['gold', .8, 40]] }; e.hp = e.hpMax = Math.round(d.hp * Math.min(12, 1 + kx * .6)); e.name = d.n + ' of the ruin'; }
@@ -254,7 +254,7 @@ QD.vtrouble = { name: "The Vale's Troubles", mark: s => { if (s !== 10 && s !== 
   stages: { 10: 'Four things in the Vale need looking into. Wick hears singing at the old graves after dark. Gharro\'s builder will not come down from the tower on the hill. Sister Maren has a jar for the hermit in the tower, and people say the hermit\'s floor hums. Widow Harrow says there is a drowned chapel under Dunmere. Any of them could be the one that matters.',
     20: 'I have taken up one of the Vale\'s troubles. The others are still out there, and none of them is going to wait for me.',
     30: 'I saw one of the Vale\'s troubles through to its end. The Vale ought to be quieter for it. It is not.',
-    100: () => { const f = VF().fall; return f ? `The Vale is gone: ${FALLS[f.line].title.toLowerCase()}. I got out, and there is no going back to the Vale as it was.` : 'The Vale is gone.'; } } };
+    100: () => { const f = VF().fall; return f?.line === 'you' ? 'There are no troubles left in the Vale. There is nobody left there to have them.' : f ? `The Vale is gone: ${FALLS[f.line].title.toLowerCase()}. I got out, and there is no going back to the Vale as it was.` : 'The Vale is gone.'; } } };
 let tV = 0;
 function thread(dt) { if ((tV -= dt) > 0 || !S.world) return; tV = 1.5; const v = VF(), s = st('vtrouble');
   if (v.fall) { if (s && s < 100) set('vtrouble', 100); return; }
@@ -286,6 +286,7 @@ function tick(dt) {
   if (v?.fall && Math.random() < .3) return X.playerLand?.() === 'vale' ? null : `People are still coming in from the Vale, with what they could carry. ${FALLS[v.fall.line].title}, they say, and nobody wants to say more than that.`;
   return r0?.(); }; }
 
+export const tools = { VF, suits, endQuests };      // the fifth one (quiet.js) uses them too
 // for tests and the dev panel
 X.vfall = { state: () => S.world.vfall || null, on: () => fallOn(), lines: () => KEYS.map(k => ({ k, ended: LINES[k].ended(), grade: LINES[k].grade() })),
   doomed: () => (VF().due ? doomed() : null), shape: k => shape(k), suits: k => suits(NPCS[k]), folk: () => valeFolk(), now: () => { if (!VF().due) return null; VF().due = dayOf(); tick(0); return VF().fall || null; } };

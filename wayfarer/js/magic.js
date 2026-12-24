@@ -24,7 +24,7 @@ X.runeCut = r => { const f = R.RUNE_FX[r]; if (!f) return; const a = learn('w', 
 // ---------- enchanted things ----------
 const reg = () => S.ench || (S.ench = { n: 0, items: {} });
 function make(id, e) {
-  if (!ITEMS[e.base]) X.gradeVariant?.(e.base); const b = ITEMS[e.base]; if (!b) return null; const W = e.w ? WEAPON_FX[e.fx] : ARMOUR_FX[e.fx];
+  if (!ITEMS[e.base]) X.gradeVariant?.(e.base); const b = ITEMS[e.base]; if (!b) return null; const W = e.w ? WEAPON_FX[e.fx] : ARMOUR_FX[e.fx]; if (!W) return null;
   ITEMS[id] = { ...b, id, name: `${b.name} of ${W[1]}`, val: Math.round(b.val + 25 * e.mag / W[0] * 10), ench: e, ...(e.w ? { hit: [e.fx, e.mag] } : { fx: { ...(b.fx && !Array.isArray(b.fx) ? b.fx : {}), [e.fx]: e.mag } }) }; return id;
 }
 X.enchScan = () => { for (const [id, e] of Object.entries(reg().items)) make(id, e); };

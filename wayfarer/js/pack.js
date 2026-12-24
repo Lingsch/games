@@ -69,7 +69,7 @@ X.packHtml = (mSel, mCat, itemDetail) => {
   const items = list.length ? (P.view === 'tiles' ? `<div class="pk-grid">${list.map(tile).join('')}</div>` : `<div class="rows">${list.map(line).join('')}</div>`) : `<p class="dim">${slotSel ? 'Nothing you carry fits there.' : q ? 'Nothing by that name.' : 'Nothing of that kind.'}</p>`;
   const sel = mSel && S.inv.some(e => e.id === mSel) ? mSel : null; if (sel) P.seen[sel] = 1;
   const det = sel ? itemDetail(sel).replace('<div class="chips"', `${compare(sel)}<div class="chips"`).replace('</div></div>', `<button data-a="pkfav" data-id="${sel}">${P.fav[sel] ? 'Unstar' : 'Star'}</button></div></div>`) : '';
-  return `<div class="pk-top"><p class="dim">Carrying ${Math.round(R.carried())} of ${R.carryMax()} · Armour ${Math.round(R.armorRating())} · ${S.gold} coin</p></div>${cats}
+  return `<div class="pk-top"><p class="dim">Carrying ${Math.round(R.carried())} of ${S.world?.nocount ? 'as much as you like' : R.carryMax()} · Armour ${Math.round(R.armorRating())} · ${S.gold} coin</p></div>${cats}
     <div class="pk-bar">${SORTS.map(([k, n]) => `<button class="${P.sort === k ? 'on' : ''}" data-a="pksort" data-id="${k}">${n}</button>`).join('')}<button data-a="pkview">${P.view === 'tiles' ? 'List' : 'Tiles'}</button>${G.touch ? '' : `<input id="pkq" placeholder="Find…" value="${esc(P.q || '')}">`}${slotSel ? `<button class="on" data-a="pkslot" data-id="${slotSel}">Showing: ${SLOTS.find(s => s[0] === slotSel)[1]} ✕</button>` : ''}</div>
     ${det}<div class="pk-wrap">${doll}<div>${items}</div></div>`;
 };

@@ -9,6 +9,11 @@ export const hexRGB = h => { _c.set(h); return [_c.r, _c.g, _c.b]; };
 export const mix = (a, b, t) => { _c.set(a); _c2.set(b); _c.lerp(_c2, t); return _c.getHex(); };
 export const shade = (h, k) => { _c.set(h); _c.multiplyScalar(k); _c.r = Math.min(1, _c.r); _c.g = Math.min(1, _c.g); _c.b = Math.min(1, _c.b); return _c.getHex(); };
 
+// Which way a corner faces, and its colour: a byte for each of the three numbers and one to spare, where four were used for each. The Vale has four million corners, and a phone has to hold them twice.
+// A colour that is brighter than white stays as it is.
+const small = (L, dir) => { const n = L.length / 3; if (!dir) for (let i = 0; i < L.length; i++) if (!(L[i] >= 0 && L[i] <= 1.003)) return new THREE.BufferAttribute(new Float32Array(L), 3);
+  const A = new (dir ? Int8Array : Uint8Array)(n * 4); for (let i = 0, o = 0; o < A.length; i += 3, o += 4) { const k = dir ? 127 / (Math.hypot(L[i], L[i + 1], L[i + 2]) || 1) : 255; for (let q = 0; q < 3; q++) { const v = Math.round(L[i + q] * k); A[o + q] = v > 255 ? 255 : v; } }
+  return new THREE.InterleavedBufferAttribute(new THREE.InterleavedBuffer(A, 4), 3, 0, true); };
 export class GB {
   constructor() { this.P = []; this.N = []; this.C = []; this.UV = []; this.FX = []; this.M = new THREE.Matrix4(); this.st = []; }
   get count() { return this.P.length / 3; }
@@ -74,8 +79,7 @@ export class GB {
   }
   build(noFx) {
     const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(this.P), 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(this.N), 3));
-    g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(this.C), 3));
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(this.P), 3)); g.setAttribute('normal', small(this.N, true)); g.setAttribute('color', small(this.C));
     if (!noFx) { g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(this.UV), 2)); g.setAttribute('aFx', new THREE.BufferAttribute(new Float32Array(this.FX), 3)); }
     g.computeBoundingSphere(); g.computeBoundingBox(); return g;
   }

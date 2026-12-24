@@ -7,7 +7,7 @@
 //   Drowned Steps; the Thorn Sisters; What the God Is; the Sunken Throne; the High Priestess; the Green Father; the
 //   Thornwild's Queen. If the south falls (thirty days away), the god wakes and its people become godlings.
 import { great } from './propart.js';
-import { G, S, X, on, dayOf, hourOf, TAU, hash2 } from './core.js';
+import { G, S, X, on, dayOf, hourOf, TAU, hash2, lapsed } from './core.js';
 import * as R from './rules.js';
 import * as Gm from './game.js';
 import { EXTRA, PH } from './places.js';
@@ -64,7 +64,7 @@ function build(cell) {
   { const f = flat('moontemple'), x0 = f.x, z0 = f.z;
     for (const [r, h] of [[10.3, .26], [9.75, .52], [9.25, .78], [8.75, 1.02]]) cell.plat.push({ x: x0, z: z0 - 4, r, y: S4(x0, z0 - 4) + h });      // four low steps up to its floor
     big('j_moon', x0, z0 - 4, 0, 140, g2 => { g2.cyl(9, 9.5, 1, 24, { p: [0, .5, 0], col: [0xb8b8c8, 0xe8e8f0], tile: TILE.stone, uvS: .35 }); for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; g2.cyl(.4, .45, 5, 8, { p: [Math.cos(a) * 7.5, 3.5, Math.sin(a) * 7.5], col: [0xb8b8c8, 0xe8e8f0], tile: TILE.stone, uvS: .4 }); } g2.torus(7.5, .5, 6, 24, { p: [0, 6.2, 0], r: [Math.PI / 2, 0, 0], col: [0xa8a8b8, 0xd8d8e8] }); g2.cyl(.9, .9, .2, 20, { p: [0, 1.1, 0], col: 0xe8f0ff, glow: .6 }); });
-    for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; cell.col.add({ x: x0 + Math.cos(a) * 7.5, z: z0 - 4 + Math.sin(a) * 7.5, r: .5 }); } cell.fires.push({ x: x0, y: f.y + 2, z: z0 - 4, c: [.28, .33, .42] });
+    for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; cell.col.add({ x: x0 + Math.cos(a) * 7.5, z: z0 - 4 + Math.sin(a) * 7.5, r: .5 }); } cell.fires.push({ x: x0, y: f.y + 2, z: z0 - 4, c: [.28, .33, .42], day: 1 });
     building('smoon', 'The Moon House', x0 + 16, z0 + 4, -Math.PI / 2, { style: 'stone', wall: 0xd8d8e0, roof: 0x5a6a9a, w: 8, d: 7, kind: 'temple', owner: 'tahla', hours: [0, 24] });
     sp('moontemple', x0, z0 + 8); }
   // ruins: the Ape Ruins, the Sun Shrine (the way down to the Drowned Steps), the Sunken Throne
@@ -107,6 +107,7 @@ topic('kaya', 'I came down the river', () => st('south1') === 10, () => male() ?
 // the stockade and the pit
 X.captured = () => { close(); const s = spot('stockpit'); Gm.enterCell('vale', { x: s.x, z: s.z, yaw: 0 }); SW().pit = 0; X.toast?.('They tie your hands. It is a long walk. At the end of it there is a gate, made out of sharpened stakes, and a woman who does not look at you while she opens it.', 'warn'); return true; };
 let pit = null;
+on('enter', () => { if (lapsed(pit)) pit = null; if (lapsed(apes)) apes = null; if (lapsed(raid)) raid = null; });
 const PITW = [['jaguar', 2], ['jaguar', 3], ['thornsister', 2]];
 function pitTick() { if (st('south2') !== 20 || !near(spot('stockpit'), 30)) return; const w = SW();
   if (!pit) { if ((w.pit || 0) >= PITW.length) return; const [mk, n] = PITW[w.pit], s = spot('stockpit'); pit = []; for (let i = 0; i < n; i++) { const q = Gm.safeSpot(s.x - 3 + i * 3, s.z - 4), m = Gm.spawnMob(mk, q.x, q.z, {}); m.hostilePC = true; m.ai.tgt = G.player; pit.push(m); } X.toast?.(`They push you down into the pit. This is round ${w.pit + 1} of ${PITW.length}.`, 'warn'); return; }
@@ -169,7 +170,7 @@ X.buildCell = id => id === 'steps' ? dungeon('steps', 'The Drowned Steps', ['###
   : id === 'thronedeep' ? dungeon('thronedeep', 'Inside the Sunken Throne', ['###############', '#.....#A#.....#', '#.s.#.#.#.#.s.#', '#...#.....#...#', '###.###.###.###', '#t..#.....#..t#', '#.#.#.....#.#.#', '#.#...###...#.#', '#s..#.....#..s#', '###.#..E..#.###', '###############'], 'jungle', { x: spot('throne').x, z: spot('throne').z, yaw: 0 }, (c, ch, x, z, { gb }) => {
     if (ch === 's') c.mobs.push({ mob: 'thornsister', x, z }, { mob: 'thornsister', x: x + 1.4, z: z + 1 }); if (ch === 't') c.mobs.push({ mob: 'walkingtree', x, z });
     if (ch === 'A') { gb.push(x, 0, z); gb.sph(1.3, 12, 9, { p: [0, 1.8, 0], col: [0x2a7a3a, 0x9aff8a], glow: 1 }); for (let i = 0; i < 4; i++) gb.torus(2.1 + i * .4, .1, 4, 18, { p: [0, 1.8, 0], r: [i * .8, i * .5, 0], col: 0x3a4a3a }); for (let i = 0; i < 8; i++) gb.cyl(.2, .3, 4, 5, { p: [Math.cos(i) * 3, 2, Math.sin(i) * 3], r: [Math.sin(i) * .4, 0, Math.cos(i) * .4], col: 0x5a4a2a }); gb.pop();
-      c.col.add({ x, z, r: 2 }); c.fires.push({ x, y: 2, z, c: [.4, 1, .5] }); c.objs.push({ kind: 'touch', id: 'greenaltar', x, y: 0, z: z + 2.6, r: 2.8, name: 'The Heart of the Throne', verb: 'Approach', act: () => X.ixmelAltar?.() }); } })
+      c.col.add({ x, z, r: 2 }); c.fires.push({ x, y: 2, z, c: [.4, 1, .5], day: 1 }); c.objs.push({ kind: 'touch', id: 'greenaltar', x, y: 0, z: z + 2.6, r: 2.8, name: 'The Heart of the Throne', verb: 'Approach', act: () => X.ixmelAltar?.() }); } })
   : B0?.(id) || null;
 
 // ---------- the south, fallen: the god wakes, and makes godlings ----------

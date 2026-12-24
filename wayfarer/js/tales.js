@@ -5,7 +5,7 @@
 //   Companions (offered while they travel with you): fifteen, one each, Vale and Salt Coast.
 // Most of the fights are "ambushes": when you reach the place (at night, for some) the trouble turns up; kill all of
 // it and the quest moves on; walk away and it is gone, to come back next time.
-import { G, S, X, on, hourOf } from './core.js';
+import { G, S, X, on, hourOf, lapsed } from './core.js';
 import * as R from './rules.js';
 import * as Gm from './game.js';
 import { Q } from './quests.js';
@@ -22,7 +22,7 @@ const AMB = [];
 function ambush(q, stage, at, mobs, next, o = {}) { AMB.push({ q, stage, at, mobs, next, r: o.r || 30, night: o.night, say: o.say, done: o.done, ents: [] }); }
 function ambTick() {
   for (const a of AMB) {
-    if (st(a.q) !== a.stage) { a.ents = []; continue; } const at = typeof a.at === 'function' ? a.at() : a.at; if (!at) continue;
+    if (st(a.q) !== a.stage) { a.ents = []; continue; } const at = typeof a.at === 'function' ? a.at() : a.at; if (!at) continue; if (lapsed(a.ents)) { for (const m of a.ents) if (!m.dead && !m.gone) Gm.removeEnt(m); a.ents = []; }
     if (!a.ents.length) { if (!near(at, a.r) || (a.night && !night())) continue;
       for (const [mk, n, name, hpM] of a.mobs) for (let i = 0; i < n; i++) { const q = Gm.safeSpot(at.x + (i - n / 2) * 3 + (name ? 0 : 2), at.z - 10 - (name ? 3 : 0)), m = Gm.spawnMob(mk, q.x, q.z, {}); if (name) m.name = name; if (hpM) { m.hp = m.hpMax = Math.round(m.hpMax * hpM); m.lvl += 2; } m.hostilePC = true; m.ai.tgt = G.player; m.tale = a.q; a.ents.push(m); }
       X.toast?.(a.say || 'Something is coming.', 'warn'); X.sfx?.('alarm'); continue; }

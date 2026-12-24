@@ -1,7 +1,7 @@
 // Wayfarer: life in the Red Reach (Build 6.1). Wild things (coyotes, dust scorpions, a bear gone red with dust, and
 // Listeners at the crater by night), Sheriff Vantry's posse as a guild, three companions who can also be courted
 // (Ketta of the Hollow, Deputy Lyle Pask, and Lark Vossel of the Red Mesa), and eight smaller stories.
-import { G, S, X, on, dayOf, hourOf, pick } from './core.js';
+import { G, S, X, on, dayOf, hourOf, pick, lapsed } from './core.js';
 import * as R from './rules.js';
 import * as Gm from './game.js';
 import { EXTRA, PH } from './places.js';
@@ -23,7 +23,7 @@ const AMB = [];
 function ambush(q, stage, at, mobs, next, o = {}) { AMB.push({ q, stage, at, mobs, next, r: o.r || 30, night: o.night, say: o.say, done: o.done, ents: [] }); }
 function ambTick() {
   for (const a of AMB) {
-    if (st(a.q) !== a.stage) { a.ents = []; continue; } const at = typeof a.at === 'function' ? a.at() : a.at; if (!at) continue;
+    if (st(a.q) !== a.stage) { a.ents = []; continue; } const at = typeof a.at === 'function' ? a.at() : a.at; if (!at) continue; if (lapsed(a.ents)) { for (const m of a.ents) if (!m.dead && !m.gone) Gm.removeEnt(m); a.ents = []; }
     if (!a.ents.length) { if (!near(at, a.r) || (a.night && !night())) continue;
       for (const [mk, n, name, hpM] of a.mobs) for (let i = 0; i < n; i++) { const q = Gm.safeSpot(at.x + (i - n / 2) * 3, at.z - 10 - (name ? 3 : 0)), m = Gm.spawnMob(mk, q.x, q.z, {}); if (name) m.name = name; if (hpM) { m.hp = m.hpMax = Math.round(m.hpMax * hpM); m.lvl += 2; } m.hostilePC = true; m.ai.tgt = G.player; a.ents.push(m); }
       X.toast?.(a.say || 'Trouble.', 'warn'); X.sfx?.('alarm'); continue; }
